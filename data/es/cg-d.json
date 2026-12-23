@@ -1,0 +1,771 @@
+{
+ "es" : true,
+ "sec" : [
+  {
+   "bloques" : [
+    {
+     "p" : "Tres medios de transporte complementarios forman la red comercial de la Europa Mítica. El viaje por mar es el más barato, en dineros por milla, y el método más rápido para los trayectos largos. El viaje por río cuesta aproximadamente el doble que el viaje por mar, porque las barcas fluviales son más pequeñas que las naves de altura y llevan más tripulantes por tonelada de carga. El viaje por camino es entre ocho y veinte veces más caro que el viaje por mar, y mucho más penoso."
+    },
+    {
+     "p" : "Los viajeros de muchas rutas emplean los tres medios para reducir la demora y el gasto. En las rutas más cortas es corriente que los pasajeros o la carga desembarquen en un puerto de mar, viajen tierra adentro por el sistema fluvial y luego continúen por camino hasta su destino final. El transporte fluvial es tan rápido y barato que en algunas zonas —en las rutas que cruzan los Alpes, por ejemplo— los mercaderes se trasladan, junto con su carga, del caballo al barco y de nuevo al caballo varias veces. Los lugares donde se efectúan estos transbordos suelen convertirse en aldeas."
+    },
+    {
+     "h" : "Viaje"
+    },
+    {
+     "h" : "Caminos"
+    },
+    {
+     "p" : "La red de calzadas romanas casi ha desaparecido. Los viajeros han vuelto a las rutas que se seguían antes de que los intransigentes romanos tendieran sus caminos rectos por todo el continente. Los caminos se enroscan ahora por las crestas de los montes y serpentean junto a los ríos, en busca de puentes y vados poco profundos."
+    },
+    {
+     "p" : "Los caminos son de tres tipos. Los caminos de tierra apenas son más que sendas y por lo común pueden dar paso a las bestias de carga mientras el tiempo se mantenga bueno. Algunos permiten el paso de carros ligeros, en terreno llano y con buen tiempo. Los caminos de grava son poco frecuentes, pero resultan aptos para las bestias de carga con cualquier tiempo, y para los carros ligeros cuando el terreno es relativamente llano y el tiempo despejado. Muchos caminos de grava tienen cunetas de drenaje a ambos lados."
+    },
+    {
+     "p" : "Los caminos pavimentados son raros, pero son aptos para los carros incluso con mal tiempo."
+    },
+    {
+     "h" : "Puentes"
+    },
+    {
+     "p" : "Los puentes de la Europa Mítica son raros y suelen ser de madera. Los puentes de piedra, que garantizan un paso fácil sobre un río, son tan raros que en torno a cualquier puente nuevo situado en una ruta importante surgen con rapidez pequeñas poblaciones. En las estaciones de tormentas, las rutas se desplazan sorprendentes distancias para incluir el nuevo puente."
+    },
+    {
+     "c" : "Construcción"
+    },
+    {
+     "p" : "Construir y mantener un puente es muy caro. Muchos puentes cobran peaje, pero lo que este reporta casi nunca basta para resarcir al dueño del puente del coste de su construcción. Algunos nobles reservan una parcela de tierra cuyos ingresos pagan la construcción y el mantenimiento del puente. Construir un puente se considera una forma de caridad, y los ricos dejan a menudo dinero en sus testamentos para ayudar a mantener los pocos puentes que existen o para contribuir a levantar otros nuevos. Unos pocos de los puentes más grandes, en las ciudades, tienen tiendas y casas en los bordes, y los alquileres contribuyen a su conservación."
+    },
+    {
+     "p" : "Muchos puentes tienen en uno de sus extremos una capilla y una casa del puente, esta última un edificio donde se cobran los peajes y se guardan los materiales con que se mantiene el puente. Los atienden los empleados del señor propietario del puente o la cofradía del puente. Una cofradía de puente es como un pequeño gremio de personas que ayudan a mantenerlo. Es un acto de caridad, pero los miembros de la cofradía son a menudo gente que depende del puente para ganarse la vida."
+    },
+    {
+     "c" : "Defensa"
+    },
+    {
+     "p" : "Los puentes de madera pueden incendiarse para impedir su uso, pero un puente de piedra es una vía de invasión que requiere defensas. Una sola torre suele bastar, puesto que los invasores no pueden hacer valer su fuerza contra ella salvo por el estrecho paso del puente. Cuando se acerca un ejército, los campesinos próximos al puente saben que deben remar con sus barcas hasta la orilla segura del río."
+    },
+    {
+     "c" : "Barcas de paso y vados"
+    },
+    {
+     "p" : "Las zonas sin puentes tienen a veces barcas de paso, que son más lentas y cuestan más a cada viajero. Los barqueros suelen tener derecho hereditario a su oficio. Se mantienen con los peajes y con tierras de labor. Dar dinero, además del peaje, para sostener el paso en barca es un acto de caridad que fomentan la Iglesia y las autoridades civiles."
+    },
+    {
+     "p" : "Un vado es un lugar poco profundo de un río por donde puede cruzar quien esté dispuesto a mojarse. Los vados bastan para la mayoría de los peregrinos, pero son inútiles para la mayoría de los comerciantes. Las bestias de carga que llevan mercancías impermeables, o que pueden mojarse y secarse sin daño, pueden usar los vados. Los carros suelen encontrarlos impracticables. Los cursos de agua más hondos que el eje del carro, o con fondo fangoso, no pueden ser cruzados por carros."
+    },
+    {
+     "h" : "Paradas"
+    },
+    {
+     "p" : "Cerca de las grandes ciudades, a lo largo de las principales rutas comerciales, hay posadas aproximadamente cada ocho millas. Esta distancia se considera adecuada para un tercio de la jornada de viaje de un pasajero. La posada ofrece a mercaderes y pasajeros un lugar donde detenerse. Pueden dar agua y pienso a sus monturas, comer y comprar los suministros menores que necesiten. Las posadas pequeñas son poco más que casas grandes, donde el viajero comparte cama con la familia del posadero. Las posadas mayores, en particular las de las ciudades, ofrecen alojamiento menos abarrotado a quienes estén dispuestos a pagarlo."
+    },
+    {
+     "p" : "Algunos lugares donde lo mejor sería hacer parada no son sitios cómodos donde residir. Estas paradas, y algunas otras, están atendidas por hospicios. La Iglesia gestiona los hospicios como acto de caridad. Estas instituciones suelen pagar a gente del lugar para que guíe a los viajeros, para que acuda al rescate en terrenos peligrosos y para que mantenga los caminos y las señales. Los hospicios sin dotaciones considerables andan siempre cortos de dinero. A veces los superiores de un hospicio envían «cuestores». Estos monjes mendigan a las personas ricas y poderosas los fondos que el hospicio necesita."
+    },
+    {
+     "c" : "Posaderos"
+    },
+    {
+     "p" : "Los dueños de las posadas más grandes, dentro de las ciudades, prestan muchos servicios además del alojamiento y la manutención."
+    },
+    {
+     "p" : "Muchas posadas grandes disponen de espacio de almacenamiento que puede usarse como almacén de mercancías."
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "Los posaderos de las ciudades suelen actuar como agentes de los cambistas. Las pequeñas cantidades de moneda pueden cambiarse al instante, y el dinero con que se paga el servicio del posadero no tiene por qué ser de la moneda local. Los posaderos pueden actuar como testigos de las transferencias de cuenta, cuando dos clientes de un mismo banquero acuerdan traspasarse dinero entre sus cuentas. Los posaderos pueden poner en contacto a compradores y vendedores de carga. Cada parte de la transacción paga al posadero una pequeña comisión por esta ayuda. Algunos posaderos se especializan en clientes de una nacionalidad concreta y prestan servicios de traducción a sus huéspedes. Los posaderos pueden contratar gente en nombre de un cliente. Los viajeros suelen necesitar guías, y artesa-"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "• nos que reparen sus vehículos. Los posaderos también pueden presentar a gente de profesiones menos recomendables. El posadero no cobra a sus huéspedes por este servicio, pero los trabajadores contratados suelen pagar una gratificación por la recomendación."
+    },
+    {
+     "h" : "Ríos"
+    },
+    {
+     "p" : "El mapa de las principales rutas comerciales de la Europa Mítica demuestra la importancia de los ríos para el comercio, pero resulta algo engañoso, pues solo traza las rutas que siguen quienes viajan entre ciudades. A lo largo del cauce principal, que muestra el mapa, una fina filigrana de arroyos, afluentes, lagos y corrientes envuelve cada río. Estos permiten que una ciudad situada en el río extraiga recursos de toda la cuenca fluvial. Estos afluentes sin cartografiar son una parte vital de la red económica de Europa. También proporcionan a los comerciantes locales lugares y recursos útiles, accesibles mediante la Habilidad Conocimiento de Área, como se describe más adelante."
+    },
+    {
+     "c" : "Folclore de los ríos"
+    },
+    {
+     "p" : "Cada río está rodeado por una serie de mitos. Pueden servir como ideas inspiradoras para historias."
+    },
+    {
+     "p" : "El Danubio estuvo encarnado en tiempos antiguos en una diosa feérica, y sus ninfas guardan grutas llenas de sus tesoros y puertas de entrada a Arcadia. Sus hijos, los Tuatha de Danu, son el pueblo feérico de Irlanda. El Elba está embrujado por una Cacería Salvaje con una líder femenina, llamada Frau Wode, y unos barqueros espectrales llevan pasajeros invisibles a través del río."
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "Una isla cercana a la desembocadura del Loira fue un colegio de sacerdotisas druídicas en los años anteriores a la formación de la Orden. El joven dios solar Faetón se ahogó en el Po tras caer del carro solar, y su cuerpo nunca ha sido recuperado. El Rin está embrujado por la Lorelei, una ninfa que con su canto lleva a los hombres a su perdición. El Ródano termina en el salvaje e inhóspito delta de la Camarga, donde un caballo fantasmal guarda una despensa de hasta 100 niños malvados."
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "h" : "Conocimiento de Área: el entorno rural como recurso"
+    },
+    {
+     "p" : "La Habilidad Conocimiento de Área sirve para encontrar personas, recursos y lugares dentro de una ciudad o de su entorno rural. Los personajes que superan con éxito una tirada de Inteligencia + Conocimiento de Área contra los Factores de Dificultad que figuran en la tabla de Factores de Dificultad de Conocimiento de Área saben cómo contactar con personas o encontrar recursos, pero necesitan otras Habilidades, como Encanto o Regatear, para adquirir bienes a bajo precio o convencer a la gente de que preste su ayuda. Los personajes que pasan la mayor parte del tiempo en una ciudad, como los artesanos, restan 3 a las tiradas de Conocimiento de Área para encontrar material en el entorno rural. Los personajes que pasan la mayor parte del tiempo en el entorno rural, como los transportistas locales o los personajes que viven en alianzas rurales, restan 3 para encontrar cosas en la ciudad."
+    }
+   ],
+   "pags" : "80-82",
+   "id" : "d-transporte",
+   "n" : "Medios de transporte"
+  },
+  {
+   "id" : "d-navegacion",
+   "pags" : "82-86",
+   "n" : "Vasos, ríos y tierra",
+   "bloques" : [
+    {
+     "p" : "Las embarcaciones descritas a continuación tienen capacidades de carga basadas en el tonelaje. Un tonel es un barril grande de vino, y una tonelada de carga ocupa tanto espacio y capacidad de carga como un tonel."
+    },
+    {
+     "h" : "Vehículos terrestres"
+    },
+    {
+     "p" : "Un caballo lleva una carga de unas 400 libras (0,15 toneladas) y cuesta media libra. Un carro de dos ruedas, tirado por dos o tres caballos, tiene una carga máxima de entre media y tres cuartos de tonelada. Cuesta un doceavo de libra (veinte dineros). Estos carros distribuyen material voluminoso dentro de las regiones locales. Uno puede llevar un solo barril de vino. Los carros de cuatro ruedas, tirados por seis caballos, pueden llevar cargas de hasta 1,25 toneladas y cuestan un sexto de libra (cuarenta dineros). Los carros de cuatro ruedas requieren caminos excelentes y puentes fiables. Los carros más grandes son mucho más caros que los ligeros, pues tienen ruedas y ejes con llantas de hierro. Los caminos lisos, anchos y pavimentados, como los que una alianza podría crear mágicamente, permiten carros con tiros de seis caballos que pueden arrastrar 1,75 toneladas y cuestan una libra cada uno."
+    },
+    {
+     "p" : "El transporte terrestre requiere mucho menos personal que el marítimo. Una sola persona puede guiar y atender con eficacia a tres bestias de carga si va a pie con un ronzal en la primera, o a seis si va montada. Cada carro, sin embargo, requiere un conductor. Los carros que recorren largas distancias suelen llevar un segundo conductor, que se turna con el primero y hace de guardia."
+    },
+    {
+     "h" : "Barcazas fluviales"
+    },
+    {
+     "p" : "El tamaño de las barcazas varía por toda Europa, porque su tamaño máximo depende de la profundidad de su río o lago. Las mayores barcazas del Támesis, por ejemplo, son capaces de hacer comercio de cabotaje y llevan unas 20 toneladas hasta Londres."
+    },
+    {
+     "h" : "Factores de Dificultad de Conocimiento de Área"
+    },
+    {
+     "p" : "6+ Una tienda que vende cualquier producto o servicio común, deseado por todos, y los lugares donde pueden conseguirse bienes gratis, como los sitios de pesca y de caza"
+    },
+    {
+     "p" : "Cualquier camino importante, barca de paso, vado, puerto de montaña o puente"
+    },
+    {
+     "p" : "Cualquier peligro importante para el viaje por la ruta principal"
+    },
+    {
+     "p" : "Cualquier posada importante"
+    },
+    {
+     "p" : "El comportamiento adecuado como participante menor en las fiestas"
+    },
+    {
+     "p" : "9+ Una tienda que vende cualquier bien o servicio deseado solo por un sector de la sociedad. Algunos ejemplos son los herradores, los toneleros o los armeros. Este es también el nivel necesario para contactar con la mayoría de los magos de setos."
+    },
+    {
+     "p" : "Caminos de grava o pavimentados más pequeños"
+    },
+    {
+     "p" : "Peligros para el viaje dentro de la región, fuera de los caminos y ríos principales"
+    },
+    {
+     "p" : "La mayor posada u hospicio cerca de cada aldea"
+    },
+    {
+     "p" : "Personas con Reputación de 6+"
+    },
+    {
+     "p" : "Costumbres locales cuyo desconocimiento es ilegal o despreciado"
+    },
+    {
+     "p" : "12+ Una tienda que vende bienes deseados solo por un grupo reducido de la sociedad. Algunos ejemplos son cualquier cosa relacionada con el comercio de libros, los cosméticos o los tejidos de lujo."
+    },
+    {
+     "p" : "El camino a cualquier lugar mundano de la región"
+    },
+    {
+     "p" : "Zonas peligrosas de villas o ciudades, y la manera correcta de atravesarlas"
+    },
+    {
+     "p" : "Pequeños hospicios o posadas a lo largo de la ruta, su calidad, y los lugares donde un mercader podría acampar con comodidad a lo largo de la ruta"
+    },
+    {
+     "p" : "Personas con Reputación de 3+"
+    },
+    {
+     "p" : "Leyes o costumbres locales que harán que el personaje se gane poco a poco una mala Reputación si las ignora"
+    },
+    {
+     "p" : "15+ Una persona que vende un servicio o producto ilegal y perseguido activamente. Entre ellos figuran los ladrones, los secuestradores y los herbolarios dispuestos a vender veneno ilícito."
+    },
+    {
+     "p" : "18+ Una persona que vende servicios considerados atroces, por ejemplo matones dispuestos a cometer un asesinato"
+    },
+    {
+     "p" : "Sendas menores o los caminos a asentamientos desiertos"
+    },
+    {
+     "p" : "Personas o lugares concretos de mala fama, donde otros viajeros han sufrido. El sufrimiento, en este caso, puede ser tan grave como un asesinato o tan leve como camas incómodas y bebidas aguadas."
+    },
+    {
+     "p" : "Dónde conseguir la mejor habitación en cualquier época del año y dónde buscar refugio cuando el tiempo es demasiado malo para viajar"
+    },
+    {
+     "p" : "Cualquier persona que sea públicamente miembro de alguna comunidad de la ruta. Puede que el personaje necesite tomarse el tiempo de preguntar a los lugareños, pero con esta tirada superada sabe a quién preguntar."
+    },
+    {
+     "p" : "Las alianzas públicas, los tratos comerciales y los lazos matrimoniales entre personas notables (Reputación de 3+)"
+    },
+    {
+     "p" : "Quién manda de verdad y cómo conocerlo. Este Factor de Dificultad se usa en lugares donde se sabe de sobra que el poder real lo ostentan particulares, que controlan a testaferros que ocupan los cargos públicos."
+    },
+    {
+     "p" : "Caminos considerados bajo influencia sobrenatural, como las sendas feéricas o los caminos negros"
+    },
+    {
+     "p" : "Factores que hacen peligrosos ciertos lugares durante un breve tiempo, antes de que vuelvan a ser seguros. Esto incluye lugares que se cargan de energía mística en ciertas noches, pero también el conocimiento de la ronda de los alguaciles locales o de los métodos de los inspectores de aduanas."
+    },
+    {
+     "p" : "Cómo contactar con personas mundanas que se han esforzado por mantenerse en el anonimato, como contrabandistas o bandidos"
+    },
+    {
+     "h" : "Coca"
+    },
+    {
+     "p" : "Lo ideal es que tengan tres tripulantes, pero muchas llevan solo un hombre y un muchacho. Las mayores barcazas de Pisa también se dedican al comercio de cabotaje y son aproximadamente del mismo tamaño. Como sus mercancías remontan el Arno, se emplean tres tamaños distintos de barcaza, cada uno más pequeño a medida que el río se hace menos profundo, y la más pequeña tiene solo una vigésima parte de la capacidad de las barcazas de mar. Las gabarras, que sirven para desembarcar la carga de naves demasiado grandes para atracar en el muelle, varían de tamaño, pero las que se encuentran en el Wash inglés miden unos 25 pies de largo y pueden llevar ocho toneladas de carga."
+    },
+    {
+     "h" : "Naves de mar"
+    },
+    {
+     "p" : "La buza es una lejana descendiente del knarr vikingo. Es, comparativamente, un diseño pequeño, largo y estrecho, de poco calado. La buza se usa habitualmente en el comercio local de cabotaje. También se utiliza para la pesca. Lleva unas 20 toneladas y tiene ocho tripulantes o menos."
+    },
+    {
+     "p" : "La coca es la principal nave mercante del Atlántico, el mar del Norte y el Báltico. Las cocas tienen a veces el fondo plano, para posarse en el suelo cuando baja la marea y poder descargarse directamente en carros. Las cocas están construidas a tingladillo: las tablas de sus cascos se solapan. La inmensa mayoría de las cocas llevan 20 toneladas, pero también se usan para el comercio y la guerra algunas cocas mayores, que llevan entre 100 y 140 toneladas. Los transportes de grano a granel son aún mayores, pero las cocas capaces de manejar más de 240 toneladas son excepcionalmente raras. Un puñado de hombres puede gobernar una nave de vela de 20 toneladas. Una coca de 100 toneladas tiene una docena de tripulantes. Una coca de 240 toneladas tiene 18 o más tripulantes."
+    },
+    {
+     "p" : "La galera es una nave de un solo mástil, impulsada por bancadas de remos. Las galeras son populares entre las potencias marítimas italianas y algunos estados sucesores de Bizancio. Las galeras típicas tienen unos 160 tripulantes, en su mayoría remeros, a todos los cuales se paga. La gran tripulación, y sus provisiones, limita drásticamente el espacio de carga, a entre 20 y 30 toneladas, lo que las hace adecuadas solo para cargamentos de lujo. Estas tripulaciones deben reponer agua y provisiones cada semana. Las galeras tienen dos ventajas: pueden viajar casi tan rápido como una nave de vela, sea cual sea el viento, y sus grandes tripulaciones disuaden a los piratas. Las galeras representan menos del 5% del transporte marítimo del Mediterráneo. Las galeras cuestan veinticinco veces su capacidad de carga en toneladas, con la tripulación completa."
+    },
+    {
+     "p" : "La nao es la principal nave mercante del Mediterráneo. Sigue un diseño romano, pero tiene aparejo latino, una idea tomada de los árabes, y puede tener hasta tres mástiles. Se usan velas latinas porque navegan más cerca del viento. Las naos están construidas a tope: las tablas de sus cascos quedan a ras unas con otras. La nao media lleva 20 toneladas de carga, pero muchas naves llevan en torno a 100 toneladas."
+    },
+    {
+     "p" : "Un puñado de naves del Mediterráneo pueden llevar más carga que los tipos detallados arriba. Génova posee dos, que emplea para traer de vuelta las mercancías que se reúnen en Chipre y que representan la suma de la producción colonial de todo el Próximo Oriente. Venecia tiene también dos naves de 250 toneladas, que usa como parte de su viaje anual del grano a Egipto. El tamaño máximo de una nave en el Mediterráneo es de 800 toneladas, pero esas naves nunca se explotan comercialmente: sirven como barcazas de grano subvencionadas para sus respectivas ciudades. En tiempos difíciles, la mayoría de los comerciantes prefiere"
+    },
+    {
+     "h" : "Galera"
+    },
+    {
+     "h" : "Nao"
+    },
+    {
+     "p" : "emplear muchas naves más pequeñas para repartir el riesgo."
+    },
+    {
+     "p" : "Los personajes jugadores que lleguen a los límites de la construcción naval descubrirán que los romanos usaban naves de 1200 toneladas para transportar grano. Estas naves solo podían navegar en la estación de vientos favorables, en el Mediterráneo sin mareas, a unas 20 millas por día. Eran tan caras de mantener, y tan vulnerables una vez que Roma perdió la capacidad de reprimir la piratería en todo el Mediterráneo, que se usaron en su lugar naves de 500 toneladas. Muchos venecianos y genoveses piensan que incluso las naves de 250 toneladas son poco prácticas por su tamaño para el comercio mundano. Con una pequeña ayuda mágica, sin embargo, las naves del tamaño de las barcazas romanas de grano son viables."
+    },
+    {
+     "p" : "Las naves del sur usan velas latinas, que son más difíciles de manejar que las velas cuadras empleadas en el norte, por lo que tienen tripulaciones mayores. Una"
+    },
+    {
+     "p" : "nao de 20 toneladas suele tener seis tripulantes, mientras que una nave de 100 toneladas necesita 18, y una nao de 240 toneladas tiene 30 tripulantes. Una enorme barcaza de grano del sur necesita 150 tripulantes, pero puede tener muchos más."
+    },
+    {
+     "p" : "Una nave de vela cuesta cuatro libras por cada diez toneladas de carga que puede llevar. Esto no incluye el espacio de carga adicional que un mercader puede liberar navegando con menos que la tripulación completa."
+    },
+    {
+     "h" : "Comparación de velocidades de viaje"
+    },
+    {
+     "p" : "Las cifras siguientes son intervalos. La cifra más baja supone que la embarcación puede avanzar bien, estorbada solo por algún terreno o clima malo ocasional. La cifra más alta supone un terreno excelente y un clima propicio. Los jugadores que investiguen por su cuenta deben tener en cuenta que todas las distancias y velocidades se dan en millas estándar, no náuticas."
+    },
+    {
+     "p" : "Las barcazas fluviales recorren de 8 a 10 millas por día, más deprisa río abajo que río arriba. Los ríos con corrientes especialmente fuertes aumentan esta disparidad. La mayoría de las cargas por camino recorren de 15 a 25 millas por día. Los mercaderes a caballo que llevan cargas ligeras, con caballo de carga, recorren quizá 24 millas por día. Los coches que llevan personas recorren entre 18 y 24 millas por día, y la incomodidad aumenta con la velocidad. Los correos expertos (jinetes solos a caballo) recorren unas 30 millas por día. Las naves de vela recorren aproximadamente de 60 a 80 millas por día. Las naves extremadamente grandes son, sin embargo, mucho más lentas. El viaje por mar depende también en gran medida del tiempo."
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "Muchas empresas se quedan paradas semanas esperando a que mejore el tiempo. Los correos dispuestos a reventar a sus caballos, con un suministro constante de monturas de relevo, han llegado a veces a las 90 millas por día."
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "h" : "Comparación de costes de viaje"
+    },
+    {
+     "p" : "A un par de magi y media docena de grogs les cuesta una libra viajar con un mercader durante dos semanas. Un grupo de aventureros paga, por tanto, seis libras por fletar una nave pequeña con tripulación durante una estación. Ocupan en torno a una tonelada de capacidad de carga. Esto incluye provisiones para quince días, que se renuevan cuando es posible. Las naves que van pegadas a la costa y se reabastecen con regularidad pueden llevar menos comida y agua, de modo que un grupo de ocho pasajeros requiere solo media tonelada de espacio de carga. Los barcos piratas suelen funcionar así, pues les permite tener tripulaciones más numerosas."
+    },
+    {
+     "p" : "Las alianzas que poseen naves suelen tener marineros entre sus grogs. Si los grogs del grupo actúan como parte de la tripulación normal durante el viaje, no reducen el espacio de carga. Ocupan, en cambio, plazas de la tripulación. Los capitanes por lo general se niegan a despedir a miembros de su tripulación para que los magi rebajen su pasaje haciendo que los grogs paguen el viaje con su trabajo."
+    },
+    {
+     "p" : "La tradición marinera dice que da mala suerte tener a bordo a un mago, de modo que los magi necesitan disimular su condición si no quieren dañar la moral de la tripulación. Los magi conocidos pueden verse obligados a ofrecer el doble de la tarifa habitual por el pasaje, e incluso así solo podrán contratar a capitanes lo bastante desesperados como para correr riesgos serios con la seguridad de sus naves y tripulaciones."
+    },
+    {
+     "p" : "El viaje por río cuesta el doble que el viaje por mar."
+    },
+    {
+     "p" : "El viaje por camino cuesta entre ocho y 20 veces más que el viaje por mar, según la distancia al destino, el riesgo que entrañe y la posibilidad de cargamentos laterales y de retorno lucrativos."
+    },
+    {
+     "p" : "Gran parte del coste del viaje se destina a pagar comida, herramientas y alojamiento. Un comerciante local o un capitán de nave que lleve pasajeros suele poder embolsarse como beneficio un 10% de sus costes de viaje."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "p" : "El combate entre naves en la Europa Mítica suele consistir en que un agresor aborda a su víctima y las dos tripulaciones traban una melé en un espacio angosto. Los piratas y las naves de guerra tienen ventaja al abordar porque no llevan carga y pueden destinar ese espacio a más combatientes. En la Europa medieval hay artillería ligera de a bordo, pero rara vez es capaz de hundir naves enemigas. Embestir y segar remos con vigas salientes son las alternativas habituales al abordaje, pero solo son eficaces en las galeras."
+    },
+    {
+     "h" : "Ablandar al enemigo"
+    },
+    {
+     "p" : "La artillería de a bordo se usa para matar marineros enemigos. Un ataque con éxito con una balista (ballesta gigante) mata a un tripulante enemigo. Tiene un alcance de seiscientas yardas y tarda diez asaltos en recargarse, de modo que el número de enemigos que pueden abatirse así depende del ritmo al que se aproximen las naves. Un ataque con éxito con una catapulta ligera tiene un alcance de 200 yardas y lanza afiladas astillas de la cubierta, que incapacitan a (dado simple / 2) enemigos. También tarda diez asaltos en recargarse. Cada pieza de artillería, y toda la munición que razonablemente podría esperarse que use en un viaje normal, requiere un cuarto de tonelada de espacio de carga. Las naves no pueden montar más de una pieza de artillería por cada 20 toneladas de espacio de carga, y la artillería disparada contra una melé mata sin distinción a amigos y enemigos."
+    },
+    {
+     "p" : "Las galeras están diseñadas para embestir al enemigo y luego ciar para separarse de la nave asediada antes de que se hunda. Las galeras pueden desmontar sus mástiles, lo que impide que se vuelquen cuando la galera embiste. Las naves de vela no pueden ni arriar sus mástiles ni ciar con eficacia, de modo que embestir con una nave de vela es condenarla a quedar enredada, y probablemente a la destrucción si la otra nave se hunde. Los dos capitanes comparan tiradas de (dado de estrés + Inteligencia + Profesión + hasta 3 por tripulaciones con experiencia) y el vencedor embiste de lleno, siega los remos o escapa sin daño. Una nave embestida de lleno zozobra en (5 veces un dado simple) minutos."
+    },
+    {
+     "p" : "Segar remos es una maniobra de combate en la que una galera usa un espolón especialmente diseñado para cortar los remos de una galera contraria por encima de la línea de flotación. Los extremos de los remos restallan cuando esto ocurre e incapacitan a (2 veces un dado simple) remeros del adversario, que queda incapaz de avanzar hasta que se calan remos nuevos de la bodega o del costado indemne."
+    },
+    {
+     "h" : "Abordaje y melé"
+    },
+    {
+     "p" : "Si una nave depredadora intenta dar alcance a una víctima que huye, los dos capitanes comparan tiradas de (dado de estrés + Inteligencia + Profesión + hasta 3 por tripulaciones con experiencia). El capitán vencedor tiene la oportunidad de abordar a la víctima o la de escabullirse de su perseguidor. Diversos factores que favorezcan a uno u otro bando pueden modificar estas tiradas. Por ejemplo, los piratas prefieren naves más pequeñas y rápidas que los mercaderes, lo que les da una bonificación, mientras que los mercaderes que huyen pueden recibir una bonificación por la niebla o por la lluvia con aguanieve."
+    },
+    {
+     "p" : "La melé entre piratas y tripulaciones mercantes se resuelve con las reglas de combate en grupo de la página 172 de ArM5. Los piratas no suelen atacar a menos que cuenten con la ventaja numérica o puedan sorprender a una nave desprevenida para vencer a su tripulación antes de que organice la defensa. Los mercaderes, a su vez, tienen algunas ventajas: sus naves son a menudo mucho mayores que las embarcaciones ligeras y veloces que usa la mayoría de los piratas. La mayor altura les otorga una bonificación de +3 a los Totales de Ataque y Defensa hasta que son abordados. Entonces, la cubierta de la nave mercante hace de campo de batalla y, en circunstancias excepcionales, la nave mercante podría separarse de la nave pirata. Esto divide el combate en dos mitades desiguales, con un pequeño grupo de piratas atrapado con la tripulación mercante."
+    },
+    {
+     "p" : "El tamaño de la tripulación es una de las grandes ventajas de las naves de guerra. Las naves que han de navegar lo bastante lejos como para que la tripulación"
+    },
+    {
+     "h" : "Fuego griego"
+    },
+    {
+     "p" : "El fuego griego es una sustancia pegajosa e inflamable que no se puede apagar con agua. La armada bizantina, antes de la caída de Constantinopla, empleaba sifones y vasijas de cerámica lanzadas con catapultas para incinerar las naves enemigas. El secreto de la fabricación del fuego griego, o de un brebaje similar elaborado por imitación por alquimistas árabes, está muy celosamente guardado. Los personajes podrían conseguirlo como parte de una historia importante."
+    },
+    {
+     "p" : "requiera provisiones, en particular agua, pueden tener ocho tripulantes añadidos por cada tonelada de espacio de carga perdida. Las naves repletas de gente que no requiere provisiones, por ejemplo incursores de una población cercana, pueden tener 16 tripulantes añadidos por cada cuarto de tonelada de carga a la que se renuncie. En las naves pequeñas, esto multiplica enormemente el tamaño de la tripulación. Las casas ricas podrían plantearse emparejar una nave de guerra con una nave de suministros, para poder dotarla de una tripulación muy densa."
+    },
+    {
+     "h" : "Monstruos marinos"
+    },
+    {
+     "p" : "Este libro carece de extensión suficiente para detallar la variedad de criaturas que podrían asaltar una nave. La mayoría de las criaturas pequeñas carecen de la capacidad de perforar madera curada y, por tanto, no pueden afectar directamente al casco. Las de tamaño humano pueden ser capaces de hacer pequeñas perforaciones en el casco, con tiempo. Los agujeros que hacen son lo bastante pequeños como para ser tapados antes de que la nave zozobre, y la tripulación suele poder atacar a la criatura mientras trabaja. Frente a las criaturas pequeñas, las naves son muy resistentes."
+    },
+    {
+     "p" : "A las criaturas de Tamaño +4 y superior les resulta fácil destruir las naves. Las naves son tan grandes que los ataques cuerpo a cuerpo contra ellas aciertan automáticamente, y las armas de proyectil tienen una bonificación de +6 al ataque. Los ataques de golpeo o aplastamiento deforman el armazón de la nave, abren sus costuras y permiten que el casco se inunde. En resumen, las naves son tan vulnerables a los grandes monstruos como lo son los cestos de pan a los humanos: un gran monstruo que golpea o aplasta una nave se trata como un efecto ambiental, muy parecido a un incendio. Destruirá la nave en un cierto número de asaltos, elegido por el narrador, a menos que los personajes jugadores se ocupen de él antes."
+    },
+    {
+     "h" : "Comercio marítimo"
+    },
+    {
+     "p" : "El comercio marítimo de la Europa Mítica se divide en dos regiones, el norte y el sur. La región sur incluye el Mediterráneo y el mar Negro, que están separados por el Bósforo, el estrecho de Constantinopla. La región norte incluye la costa atlántica, el Canal de la Mancha, el mar del Norte y el Báltico. Las tierras musulmanas de Iberia separan las dos regiones. La región sur es la más rica de las dos, pues tiene mayor población y volumen de comercio. Las dos regiones están también unidas por rutas terrestres a través de los Alpes y por rutas fluviales orientales."
+    },
+    {
+     "p" : "Los gobernantes mundanos pueden restringir los viajes. El Estrecho de Gibraltar puede ser cruzado por naves musulmanas, con ayuda mágica o con una historia. Génova tiene un tratado con los gobernantes de la zona que permite pasar cada año a un puñado de sus naves, a un coste enorme. Los genoveses defienden este privilegio por la fuerza. Los viajes al mar Negro desde el Mediterráneo obligan a los personajes a pasar por Constantinopla, que ha concedido a Venecia el monopolio comercial de gran parte del mar Negro. El viaje por el Báltico está limitado por el Reino de Dinamarca y por las coaliciones locales de mercaderes, aunque es posible si un socio del Báltico avala la expedición."
+    },
+    {
+     "p" : "La mayor parte del comercio marítimo, y por tanto de los viajes, se realiza en pequeñas naves de vela, por una mezcla de razones tecnológicas y económicas. Las naves de la región norte están construidas a tingladillo con azuelas, lo que limita su tamaño máximo. Las naves de la región sur usan dos remos de gobierno gemelos en lugar de timones montados en el centro, lo que, de nuevo, restringe su tamaño máximo efectivo. Las naves mayores solo pueden atracar en puertos de aguas profundas, que son raros. Las naves pequeñas pueden navegar por los ríos hasta puertos situados aguas arriba, como Londres, y pasan menos tiempo en puerto esperando carga. Emplear naves pequeñas reparte el riesgo con más eficacia que usar una sola nave grande."
+    },
+    {
+     "p" : "En las dos regiones se usan distintos tipos de naves. Las galeras no se usan actualmente en el Atlántico, aunque no hay ninguna razón estructural para ello. Si tu saga sigue la historia real, con el tiempo los genoveses enviarán una flota anual de galeras a Southampton y a los Países Bajos. Del mismo modo, las cocas no se usan para el comercio mediterráneo, aunque los piratas vascos las emplean en las zonas islámicas de Iberia y, de nuevo, si tu saga sigue la historia real, la Hansa enviará flotas de cocas al Mediterráneo."
+    },
+    {
+     "c" : "Añadir lugares al mapa de comercio terrestre y a las tablas de comercio naval"
+    },
+    {
+     "p" : "La manera más fácil de añadir un lugar al mapa terrestre es usar internet para hallar la distancia directa, en millas, entre el nuevo sitio y"
+    },
+    {
+     "h" : "Tablas de comercio naval"
+    },
+    {
+     "p" : "Estas tablas dividen Europa en seis regiones, unidas por cruces. Un cruce es un lugar por el que una nave debe pasar para ir de una región de Europa a otra. Un jugador que diseñe un viaje simplemente suma los tiempos hasta cada cruce y luego hasta el puerto final."
+    },
+    {
+     "p" : "Brujas"
+    },
+    {
+     "p" : "Brujas 0 11 8 7 4 32 8 11"
+    },
+    {
+     "p" : "Dublín 11 0 12 17 12 36 7 9"
+    },
+    {
+     "p" : "Edimburgo (Leith) 8 12 0 9 9 38 13 9"
+    },
+    {
+     "p" : "Hamburgo 7 17 9 0 9 38 10 7"
+    },
+    {
+     "p" : "Londres 3 11 8 8 1 32 5 17"
+    },
+    {
+     "p" : "París 27 31 33 33 5 0 35 34"
+    },
+    {
+     "p" : "Cruce de Bretaña 7 5 13 10 9 40 0 16"
+    },
+    {
+     "p" : "Cruce de Skagarek 9 17 9 7 12 39 16 0"
+    },
+    {
+     "p" : "Bilhorod"
+    },
+    {
+     "p" : "Bilhorod 0 3 2 10 5 6"
+    },
+    {
+     "p" : "Constanza 3 0 6 12 1 4"
+    },
+    {
+     "p" : "Kaffa 2 6 0 7 7 7"
+    },
+    {
+     "p" : "Trebisonda 10 12 7 0 15 10"
+    },
+    {
+     "p" : "Varna 5 1 7 15 0 3"
+    },
+    {
+     "p" : "Cruce de Constantinopla 6 4 7 10 3 0 las tablas continúan en la página siguiente los lugares circundantes del mapa. Divide esa distancia entre 12 para el viaje por camino. Divídela entre seis para el viaje por río a favor de la corriente, o entre ocho para el viaje contra la corriente. Estos divisores incluyen una penalización del 20% a la velocidad de viaje, que compensa los meandros de caminos y ríos. Lo más fácil es examinar las rutas en un mapa,"
+    },
+    {
+     "p" : "Cruce de Skagarek"
+    },
+    {
+     "p" : "Edimburgo (Leith)"
+    },
+    {
+     "p" : "Cruce de Bretaña"
+    },
+    {
+     "p" : "Hamburgo"
+    },
+    {
+     "p" : "Londres"
+    },
+    {
+     "p" : "Dublín"
+    },
+    {
+     "p" : "París"
+    },
+    {
+     "p" : "Constantinopla"
+    },
+    {
+     "p" : "Constanza"
+    },
+    {
+     "p" : "Trebisonda"
+    },
+    {
+     "p" : "Cruce"
+    },
+    {
+     "p" : "Varna"
+    },
+    {
+     "p" : "Kaffa y si el trayecto es sobre todo por camino, o sobre todo por río, trátalos como exclusivamente por camino o por río."
+    },
+    {
+     "p" : "Para el viaje por mar, divide la distancia directa entre 60."
+    },
+    {
+     "p" : "Las Tablas Navales usan millas estándar, no náuticas. Los jugadores que investiguen por su cuenta pueden encontrar distancias expresadas en millas náuticas,"
+    },
+    {
+     "p" : "Cruce de Skagarek"
+    },
+    {
+     "p" : "Danzig"
+    },
+    {
+     "p" : "Lübeck"
+    },
+    {
+     "p" : "Reval"
+    },
+    {
+     "p" : "Riga"
+    },
+    {
+     "p" : "Danzig 0 6 8 6 8"
+    },
+    {
+     "p" : "Lübeck 6 0 12 10 5"
+    },
+    {
+     "p" : "Reval 8 12 0 6 13"
+    },
+    {
+     "p" : "Riga 6 10 6 0 12"
+    },
+    {
+     "p" : "Cruce de Skagarek 8 5 13 12 0"
+    },
+    {
+     "p" : "Cruce de Gibraltar"
+    },
+    {
+     "p" : "Cruce de Bretaña"
+    },
+    {
+     "p" : "Burdeos"
+    },
+    {
+     "p" : "Lisboa"
+    },
+    {
+     "p" : "Sevilla"
+    },
+    {
+     "p" : "Burdeos 0 14 21 6 19"
+    },
+    {
+     "p" : "Lisboa 14 0 7 13 5"
+    },
+    {
+     "p" : "Sevilla 19 5 0 18 5"
+    },
+    {
+     "p" : "Cruce de Bretaña 6 13 20 0 18"
+    },
+    {
+     "p" : "Cruce de Gibraltar 19 5 7 18 0 cada una de las cuales es algo más larga que 1,15 millas estándar. Las distancias de las Tablas Navales incluyen el viaje por tierra desde un puerto hasta la ciudad indicada. El ejemplo extremo es la cifra de comercio marítimo de París, que incluye un viaje de 230 millas en barcaza por el Sena."
+    },
+    {
+     "h" : "Tablas de comercio naval (continuación)"
+    },
+    {
+     "p" : "Argel"
+    },
+    {
+     "p" : "Argel 0 5 10 8 11 10 3 10 10 4 8 12 12 8"
+    },
+    {
+     "p" : "Barcelona 5 0 7 4 11 11 3 7 8 3 10 13 14 9"
+    },
+    {
+     "p" : "Génova 10 7 0 4 6 8 9 1 4 10 17 9 11 9"
+    },
+    {
+     "p" : "Marsella 8 4 4 0 9 9 6 4 6 7 14 11 12 9"
+    },
+    {
+     "p" : "Nápoles 11 11 6 9 0 3 11 5 21 13 19 3 5 6"
+    },
+    {
+     "p" : "Palermo 10 11 8 9 3 0 10 7 4 13 18 2 4 4"
+    },
+    {
+     "p" : "Palma 3 3 9 6 11 10 0 9 9 3 9 12 13 8"
+    },
+    {
+     "p" : "Pisa 10 7 1 4 5 7 9 0 3 10 17 8 9 8"
+    },
+    {
+     "p" : "Roma 10 8 4 6 21 4 9 3 0 11 18 5 7 6"
+    },
+    {
+     "p" : "Valencia 4 3 10 7 13 13 3 10 11 0 8 15 15 11"
+    },
+    {
+     "p" : "Cruce de Gibraltar 8 10 17 14 19 18 9 17 18 8 0 20 20 16"
+    },
+    {
+     "p" : "Cruce de Mesina 12 13 9 11 3 2 12 8 5 15 20 0 1 6"
+    },
+    {
+     "p" : "Cruce de Siracusa 12 14 11 12 5 4 13 9 7 15 20 1 0 5"
+    },
+    {
+     "p" : "Cruce de Túnez 8 9 9 9 6 4 8 8 6 11 16 6 5 0"
+    },
+    {
+     "p" : "Acre"
+    },
+    {
+     "p" : "Acre 0 6 22 3 12 23 26 16 19 19 24"
+    },
+    {
+     "p" : "Alejandría 6 0 7 6 10 20 23 14 16 16 20"
+    },
+    {
+     "p" : "Creta (Heraclión) 22 7 0 8 5 13 17 9 10 9 5"
+    },
+    {
+     "p" : "Chipre (Lárnaca) 3 6 8 0 10 22 25 15 18 18 22"
+    },
+    {
+     "p" : "Esmirna 12 10 5 10 0 16 19 5 12 12 17"
+    },
+    {
+     "p" : "Split 23 20 13 22 16 0 4 19 9 9 14"
+    },
+    {
+     "p" : "Venecia 26 23 17 25 19 4 0 22 12 13 18"
+    },
+    {
+     "p" : "Cruce de Constantinopla"
+    },
+    {
+     "p" : "16 14 9 15 5 19 22 0 16 15 20"
+    },
+    {
+     "p" : "Cruce de Mesina 19 16 10 18 12 9 12 16 0 1 6"
+    },
+    {
+     "p" : "Cruce de Siracusa 19 16 9 18 12 9 13 15 1 0 5"
+    },
+    {
+     "p" : "Cruce de Túnez 24 20 5 22 17 14 18 20 6 5 0"
+    },
+    {
+     "p" : "Marsella"
+    },
+    {
+     "p" : "Barcelona"
+    },
+    {
+     "p" : "Palermo"
+    },
+    {
+     "p" : "Nápoles"
+    },
+    {
+     "p" : "Génova"
+    },
+    {
+     "p" : "Palma"
+    },
+    {
+     "p" : "Roma"
+    },
+    {
+     "p" : "Pisa"
+    },
+    {
+     "p" : "Creta (Heraclión)"
+    },
+    {
+     "p" : "Alejandría"
+    },
+    {
+     "p" : "(Lárnaca)"
+    },
+    {
+     "p" : "Chipre"
+    },
+    {
+     "p" : "Esmirna"
+    },
+    {
+     "p" : "Split"
+    },
+    {
+     "p" : "Gibraltar"
+    },
+    {
+     "p" : "Siracusa"
+    },
+    {
+     "p" : "Mesina"
+    },
+    {
+     "p" : "Valencia"
+    },
+    {
+     "p" : "Cruce"
+    },
+    {
+     "p" : "Cruce"
+    },
+    {
+     "p" : "Cruce"
+    },
+    {
+     "p" : "Cruce"
+    },
+    {
+     "p" : "Túnez"
+    },
+    {
+     "p" : "Constantinopla"
+    },
+    {
+     "p" : "Siracusa"
+    },
+    {
+     "p" : "Mesina"
+    },
+    {
+     "p" : "Cruce"
+    },
+    {
+     "p" : "Cruce"
+    },
+    {
+     "p" : "Cruce"
+    },
+    {
+     "p" : "Cruce"
+    },
+    {
+     "p" : "Venecia"
+    },
+    {
+     "p" : "Túnez"
+    }
+   ],
+   "n" : "Combate naval y comercio marítimo",
+   "id" : "d-maritimo",
+   "pags" : "86-90"
+  }
+ ],
+ "fuente" : "«Cities and Guilds» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)"
+}

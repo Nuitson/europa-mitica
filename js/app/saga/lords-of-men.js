@@ -4,7 +4,7 @@
    (cada una exporta CALC: {id de pestaña: () => [nodos]}). Solo hay PDF en inglés: el texto va en inglés, literal. «Lords of Men»
    (Atlas Games, 2011; © Trident, Inc. d/b/a Atlas Games). */
 import { h } from '../base.js';
-import { destino, enLibro } from '../libroguia.js';
+import { destino, enLibro, fetchLibro } from '../libroguia.js';
 import { page } from '../views.js';
 import { tablaDe } from './tradiciones.js';
 import { CALC as CA } from './lomcalc_a.js';
@@ -13,10 +13,11 @@ import { CALC as CC } from './lomcalc_c.js';
 import { CALC as CD } from './lomcalc_d.js';
 import { CALC as CE } from './lomcalc_e.js';
 import { CALC as CF } from './lomcalc_f.js';
+import { resaltarDudosos } from '../dudosos.js';
 
 const GRUPOS = [['a', 'Política y títulos (caps. II a IV)', CA], ['b', 'Ocio noble: caza, caballos, torneos (cap. V)', CB], ['c', 'Señoríos y campesinos (caps. VI y VII)', CC], ['d', 'Combate de masas y asedios (cap. VIII)', CD], ['e', 'Reglas de combate opcionales (cap. IX)', CE], ['f', 'Armas y armaduras (suplemento)', CF]];
 let DATOS = null;
-const cargar = () => DATOS || (DATOS = Promise.all(GRUPOS.map(g => fetch('data/lom-' + g[0] + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))
+const cargar = () => DATOS || (DATOS = Promise.all(GRUPOS.map(g => fetchLibro('data/lom-' + g[0] + '.json')))
   .catch(e => { DATOS = null; throw e; }));
 
 function texto(S) {
@@ -39,9 +40,10 @@ function viewLordsOfMen(k) {
   document.title = 'Señores de Hombres — Europa Mítica';
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
   page.append(h('h1', { class: 'doc-title', text: 'Señores de Hombres' }),
-    h('p', { class: 'doc-blurb', text: 'El libro «Lords of Men», con su texto (en inglés, literal) y calculadoras: la política y los títulos de la nobleza, el ocio noble (caza, caballos, torneos), los señoríos y los campesinos, el combate de masas y los asedios, las reglas de combate opcionales y las armas y armaduras. Sus fichas de animales están en el Bestiario; sus hechizos, en el catálogo; y sus Virtudes y Defectos, en el compendio.' }), area);
+    h('p', { class: 'doc-blurb', id: 'lom-blurb', text: 'El libro «Lords of Men», con su texto (en inglés, literal) y calculadoras: la política y los títulos de la nobleza, el ocio noble (caza, caballos, torneos), los señoríos y los campesinos, el combate de masas y los asedios, las reglas de combate opcionales y las armas y armaduras. Sus fichas de animales están en el Bestiario; sus hechizos, en el catálogo; y sus Virtudes y Defectos, en el compendio.' }), area);
   area.appendChild(h('p', { class: 'note', text: 'Cargando…' }));
   return cargar().then(Ds => {
+    const bl = document.getElementById('lom-blurb'); if (bl && Ds.every(D => D.es)) bl.textContent = bl.textContent.replace('(en inglés, literal)', '(traducido al castellano)'); resaltarDudosos(area, 'lom');
     const L = [];
     Ds.forEach((D, i) => (D.sec || []).map(t => enLibro('lom', t)).filter(Boolean).forEach(t => L.push({ t, g: GRUPOS[i], D }))); // sin lo que se fue a las guías (libroguia.js)
     if (!L.length) { area.replaceChildren(h('p', { class: 'note', text: 'Todavía no hay pestañas.' })); return; }

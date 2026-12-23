@@ -1,0 +1,1154 @@
+{
+ "sec" : [
+  {
+   "n" : "Introducción al capítulo",
+   "bloques" : [
+    {
+     "h" : "Capítulo siete: universidades"
+    },
+    {
+     "p" : "La palabra latina «universitas» significa simplemente un conjunto de individuos unidos por vínculos fraternales, regionales, religiosos o profesionales. Esos grupos —a menudo gremios de artesanos y menestrales— se reunían para obtener algún tipo de autonomía que los protegiera de la injerencia secular, eclesiástica o municipal. Las agrupaciones de eruditos son, en su forma larga, «universitas magistrorum et scholarium» (universidad de maestros y escolares), y buscan independencia frente a las intromisiones sociales y políticas externas en su búsqueda del saber. Para diferenciarse de otros tipos de escuelas, y para reflejar su naturaleza colectiva, las primeras universidades usaban en sus cartas fundacionales la expresión «studium generale». Para los fines de juego de Ars Magica, el término «universidad» se referirá exclusivamente a las instituciones y al sistema educativo descritos en este capítulo."
+    },
+    {
+     "p" : "El siglo XIII es el comienzo de una oleada de universidades medievales. En 1220 hay nueve, pero su número se duplicará en veinte años y se cuadruplicará en cuarenta, si tu saga sigue la historia medieval. Las universidades son populares y están muy concurridas, y producen hombres instruidos de diversos rangos y calibres. El papa Honorio III ha concedido varios privilegios a París y Bolonia, las dos universidades más destacadas, y ha sugerido que todos los estudiosos clérigos asistan a una u otra universidad para asegurar su conocimiento de teología o de derecho. Su predecesor, el papa Inocencio III, fue un hombre de universidad. Reyes, príncipes y burgueses de las ciudades ven por igual en las universidades modelos institucionales útiles, y buscan la manera de sacar ventajas personales de esas instituciones autónomas."
+    },
+    {
+     "p" : "Este capítulo detalla las universidades de la Europa Mítica en 1220. Ofrece descripciones de los estudiantes, los cursos, el plan de estudios y el tiempo necesario para obtener una licencia para enseñar. También incluye información sobre los maestros, sus deberes y responsabilidades, y reglas que permiten a los personajes jugadores seguir ambas vocaciones."
+    }
+   ],
+   "id" : "e-intro",
+   "pags" : "90"
+  },
+  {
+   "n" : "Virtudes y Defectos nuevos",
+   "bloques" : [
+    {
+     "h" : "Virtudes y Defectos nuevos"
+    },
+    {
+     "p" : "Con esta mayor atención a los personajes universitarios y eruditos, se ofrecen varias Virtudes nuevas de Estatus Social que reflejan multitud de carreras y posiciones sociales. Por regla general, estas Virtudes solo están disponibles para personajes masculinos. Las excepciones a esta regla se indican en las descripciones."
+    },
+    {
+     "p" : "Un personaje de Ars Magica suele tener una sola Virtud de Estatus Social, y debes elegir la que se ajuste con más exactitud. Escoger la Virtud de Estatus Social más apropiada es importante sobre todo durante la creación del personaje. Las Virtudes de Estatus Social pueden cambiar a medida que el personaje avanza en su carrera, y no es necesario volver a equilibrarlas después de la creación. Por ejemplo, un personaje empieza como un simple estudiante, con la Virtud menor que debe equilibrarse dentro del total de sus Virtudes y Defectos. Tras muchas sesiones de juego, se convierte en Magister in Artibus. No es necesario recalcular ahora las Virtudes y Defectos del personaje por tener una Virtud mayor de Estatus Social."
+    },
+    {
+     "p" : "Todo estudiante universitario recibe el privilegio de fuero eclesiástico (benefit of clergy): ha tomado las órdenes menores, está tonsurado y viste como un clérigo, y goza del estatus legal de ser juzgado conforme al derecho canónico. Los estudiantes de una escuela municipal no reciben este privilegio, pero todas las universidades detalladas en este capítulo exigen que sus estudiantes tomen las órdenes menores."
+    },
+    {
+     "p" : "La carrera de un escolástico profesional empieza en la etapa de baccalaureus, que dura tres años, seguida de la etapa de estudiante-maestro, un programa de cinco años cuyo término satisfactorio convierte al escolástico en magister in artibus. Algunos continúan dos años más como estudiantes especialistas, hasta llegar a ser doctor en (facultad). Tomar la Virtud Baccalaureus, Magister in Artibus o Doctor en (Facultad) significa que el personaje ha llegado a un cierto punto final de su carrera, y recibe un número fijo de puntos de experiencia adicionales, como describen las Virtudes. Un personaje estudiante-maestro debe tener la Virtud Baccalaureus y seguir aún su carrera académica. Un estudiante especialista debe tener la Virtud Magister in Artibus, y también continúa su formación."
+    },
+    {
+     "p" : "Varias Virtudes nuevas otorgan puntos de experiencia en Habilidades Académicas. Los personajes escolásticos están instruidos por defecto, por lo que no es necesario elegir la Virtud Instruido para ellos. Así, cualquier personaje con una Virtud de Estatus Social que otorgue puntos de experiencia en Habilidades Académicas puede comprar Habilidades Académicas con cualesquiera puntos de experiencia durante la creación del personaje. Puedes elegir Instruido además de una Virtud escolástica de Estatus Social, y recibir los puntos de experiencia adicionales que dan ambas Virtudes. El personaje debe haber tenido un maestro excepcional durante su vida fuera de escena (la creación del personaje) antes de entrar en juego."
+    },
+    {
+     "h" : "Virtudes nuevas"
+    },
+    {
+     "c" : "Baccalaureus"
+    },
+    {
+     "n" : "Estatus Social, menor"
+    },
+    {
+     "p" : "El personaje ha completado un programa de tres años en una universidad y ha recibido el grado de baccalarius artium (bachiller en artes). Suele tener entre 16 y 19 años, y dispone de 90 puntos de experiencia que puede gastar en Latín y Artes Liberales: 30 puntos de experiencia por cada año de estudios terminado. Sus decisiones futuras son variadas una vez obtenido el grado: puede prolongar su carrera universitaria, impartiendo lecciones extraordinarias mientras trabaja hacia su grado de magister in artibus; enseñar en una escuela catedralicia o secular; hacerse preceptor particular de una familia noble; o buscar empleo en círculos eclesiásticos o seculares. El personaje tiene una Reputación académica de 1."
+    },
+    {
+     "p" : "Esta Virtud es compatible con las Virtudes Mago Hermético, Fraile mendicante y Sacerdote."
+    },
+    {
+     "c" : "Bedel"
+    },
+    {
+     "n" : "Estatus Social, menor"
+    },
+    {
+     "p" : "El personaje es ayudante de un decano de la universidad. Es un vecino de la ciudad o un estudiante de mérito empleado por la universidad para portar las insignias universitarias en los desfiles, cobrar cuotas y multas, leer los avisos obligatorios en las asambleas de la universidad y anunciar las disputationes. El personaje puede comprar Habilidades Académicas durante la creación del personaje."
+    },
+    {
+     "c" : "Maestro de escuela catedralicia"
+    },
+    {
+     "n" : "Estatus Social, mayor"
+    },
+    {
+     "p" : "El personaje enseña en una escuela catedralicia, una de las muchas que salpican la Europa Mítica. Tiene al menos (30 – Inteligencia) años y debe tener puntuaciones de 5 en Latín y Artes Liberales, y de al menos 3 en Enseñanza. Puede aprender cualquier Habilidad Académica y enseñarla a sus alumnos. Por lo general no es un hombre de universidad, sino que se formó en una escuela catedralicia. Recibe 240 puntos de experiencia adicionales, que pueden gastarse en Habilidades Académicas y Enseñanza. El personaje tiene una Reputación académica de 2."
+    },
+    {
+     "p" : "Esta Virtud es compatible con las Virtudes Baccalaureus y Sacerdote. Los personajes con grados universitarios superiores deben tomar esas Virtudes en su lugar; un maestro o un doctor no gana ningún estatus adicional por enseñar en una escuela catedralicia."
+    },
+    {
+     "c" : "Doctor en (Facultad)"
+    },
+    {
+     "n" : "Estatus Social, mayor"
+    },
+    {
+     "p" : "El personaje se ha graduado en una de las facultades superiores de una universidad —medicina, derecho civil o canónico, o teología—, habiendo recibido ya su licencia de magister in artibus, y puede instruir a otros estudiantes. El personaje puede enseñar en cualquier parte, incluso en una universidad a la que no asistió. Es la licencia educativa más alta de la Europa Mítica. Un doctor en medicina recibe también el título de magister in medicina (véase el Capítulo cuatro: Medicina), pues suele haberse formado en una de las universidades del sur."
+    },
+    {
+     "p" : "Un personaje que empieza el juego con esta Virtud debe tener al menos (27 – Inteligencia) años. Debe tener una puntuación de 5 en Latín, Artes Liberales y la Habilidad que corresponda al grado de su facultad. El personaje ha pasado diez años en una universidad y recibe 300 puntos de experiencia adicionales, que deben gastarse en Latín y Habilidades Académicas. También empieza el juego con una Reputación académica de 3."
+    },
+    {
+     "p" : "Como otros personajes que trabajan, debe dedicar dos estaciones al año a ejercer su profesión, ya sea enseñando o trabajando en un tribunal secular o eclesiástico. Se permiten tanto la Virtud Rico como el Defecto Pobre, pero los jugadores deben decidir qué calamidad sufrió un erudito tan instruido si es Pobre, por lo cual recibe una Mala Reputación de nivel 2."
+    },
+    {
+     "p" : "Esta Virtud es compatible con las Virtudes Mago Hermético, Fraile mendicante y Sacerdote."
+    },
+    {
+     "c" : "Jurista"
+    },
+    {
+     "n" : "Estatus Social, menor"
+    },
+    {
+     "p" : "El personaje es un juez, abogado o procurador; en esencia, un jurista medieval en alguna capacidad. En la creación del personaje puede comprar las Habilidades Latín, Artes Liberales y Ley civil y canónica. No tiene por qué haberse formado en una universidad: puede haber recibido su educación en escuelas privadas, con preceptores o en una escuela catedralicia, y no necesita tener ningún grado. Si es clérigo, trabaja en un ámbito eclesiástico: la curia papal, el Colegio de Cardenales, o la oficina de un obispo o arzobispo. Si es laico, trabaja para un príncipe secular o para el municipio de una ciudad."
+    },
+    {
+     "p" : "Esta Virtud es compatible con las Virtudes Baccalaureus, Magister in Artibus y Doctor en (Facultad), pues un jurista puede tener formación universitaria. También es compatible con las Virtudes Sacerdote y Fraile mendicante."
+    },
+    {
+     "c" : "Lupus (el Lobo)"
+    },
+    {
+     "n" : "Estatus Social, menor"
+    },
+    {
+     "p" : "El personaje está empleado por la universidad para vigilar a los estudiantes y asegurarse de que hablen solo latín en sus colegios y albergues. Es miembro de la comunidad urbana donde se encuentra la universidad. Puede empezar el juego con puntuaciones en Latín o Artes Liberales, aunque una puntuación superior a 1 en Artes Liberales sería rara. Si no está casado, puede vivir con los estudiantes; pero si tiene familia, vive con ella, y posee llaves de los alojamientos de los estudiantes que le permiten entrar sin avisar."
+    },
+    {
+     "c" : "Magister in Artibus"
+    },
+    {
+     "n" : "Estatus Social existente, mayor"
+    },
+    {
+     "p" : "Además de la descripción de esta Virtud en las reglas normales (ArM5, pág. 45), el personaje empieza con una Reputación académica de 2. Esta Virtud es compatible con las Virtudes Mago Hermético, Fraile mendicante y Sacerdote."
+    },
+    {
+     "c" : "Nuncio"
+    },
+    {
+     "n" : "Estatus Social, gratuita"
+    },
+    {
+     "p" : "El personaje es un nuntius (mensajero), encargado de llevar mensajes, correo y donativos en dinero entre los estudiantes y sus familias. Está empleado por una nación universitaria y no tiene por qué estar instruido. Le afectan con normalidad la Virtud Rico y el Defecto Pobre. El personaje puede ser hombre o mujer, aunque viajar es obviamente más peligroso para una mujer sola."
+    },
+    {
+     "c" : "Estudiante Prestigioso"
+    },
+    {
+     "n" : "General, menor"
+    },
+    {
+     "p" : "El personaje es hijo de un noble o de un próspero mercader, matriculado en una universidad especializada en derecho civil o en medicina. Lo acompaña un pequeño grupo de criados, dos o tres sirvientes que atienden sus necesidades mientras está en la universidad. Fue formado en Artes Liberales y Latín por un preceptor particular, y puede comprar Habilidades Académicas en la creación del personaje. El personaje debe tomar una Virtud de Estatus Social que refleje en qué punto se halla del proceso educativo."
+    },
+    {
+     "c" : "Estudiante Simple"
+    },
+    {
+     "n" : "Estatus Social, menor"
+    },
+    {
+     "p" : "El personaje es un estudiante universitario que aún no ha obtenido ningún grado. Suele tener entre 14 y 16 años y encontrarse en algún punto de su programa universitario. Recibe 30 puntos de experiencia por cada año completado, que puede aplicar a Latín o Artes Liberales. Si ha terminado su segundo año de estudios, se halla en la posición liminar de solicitar un empleo o continuar su formación."
+    },
+    {
+     "p" : "Más de la mitad de todos los estudiantes universitarios son Estudiantes Simples."
+    },
+    {
+     "c" : "Maestro Universitario de Gramática"
+    },
+    {
+     "n" : "Estatus Social, menor"
+    },
+    {
+     "p" : "El personaje está empleado por una universidad para enseñar gramática a sus miembros más jóvenes. Puede ser de cualquier edad y de cualquier sexo. Puede comprar las Habilidades Académicas Latín y Artes Liberales en la creación del personaje, y debe tener una puntuación en Enseñanza. Debe enseñar dos estaciones al año."
+    },
+    {
+     "h" : "Defectos nuevos"
+    },
+    {
+     "c" : "Estudiante Fallido"
+    },
+    {
+     "n" : "Historia, menor"
+    },
+    {
+     "p" : "El personaje ha estudiado para una licencia universitaria concreta y ha suspendido su examen final. Si aprobó exámenes anteriores, puede tener una Virtud escolástica de Estatus Social que muestre hasta dónde llegó. (Obviamente, esta no puede ser Doctor en (Facultad).) El personaje tiene una Mala Reputación académica de 2."
+    },
+    {
+     "c" : "Mal Discutidor"
+    },
+    {
+     "n" : "General, menor"
+    },
+    {
+     "p" : "Al personaje le cuestan mucho las disputationes y sufre una penalización de –3 en las tiradas de dado de la disputatio."
+    },
+    {
+     "c" : "Rector/Procurador"
+    },
+    {
+     "n" : "Historia, mayor"
+    },
+    {
+     "p" : "El personaje es el líder representativo de su facultad o de su nación, según sea maestro o estudiante. Es responsable de la conducta de sus colegas y está obligado a ocuparse de sus asuntos académicos. El personaje debe tener una Virtud de Estatus Social que determine su lugar dentro de la universidad. Puede esperar pasar mucho tiempo resolviendo los asuntos de sus compañeros."
+    },
+    {
+     "c" : "Decano de la Universidad"
+    },
+    {
+     "n" : "Historia, mayor"
+    },
+    {
+     "p" : "El personaje es la cabeza de una universidad, y ya ha obtenido su licencia de doctor en (facultad). Ha sido elegido para dirigir la universidad, supervisando los asuntos exteriores con la ciudad y los asuntos internos entre estudiantes y maestros. Aunque prestigioso, el cargo impone serias exigencias al tiempo del personaje, que puede esperar muchas interrupciones en su docencia durante el curso. El personaje debe tener la Virtud Doctor en (Facultad), tener al menos 40 años y no puede tener el Defecto Pobre ni ningún otro Defecto que otorgue una Mala Reputación."
+    }
+   ],
+   "id" : "e-virtudes",
+   "pags" : "90-92"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "La universidad"
+    },
+    {
+     "p" : "Una universidad es un grupo de maestros y estudiantes que han obtenido para su organización un grado de autonomía respecto de las autoridades papales o imperiales. En otros modelos educativos, la enseñanza se centra en un único maestro. Las universidades se centran en el grupo, y ningún educador posee por sí solo la influencia última en la universidad. Esta es la distinción más importante entre las universidades y las escuelas catedralicias, municipales y privadas. No se define por ninguna estructura física ni propiedad común, sino por los derechos conferidos a los eruditos reunidos. Debe tener al menos dos ramas de enseñanza, llamadas facultades y descritas en detalle más adelante: una de ellas, la Facultad de Artes, y la otra, una de las facultades superiores: medicina, derecho civil y canónico, o teología. Las universidades son establecimientos urbanos. Tienen vínculos, acuerdos y tensiones con los gobernantes eclesiásticos, imperiales, seculares y municipales. Su autonomía es paradójica, pues sin esas estructuras políticas externas no existirían."
+    },
+    {
+     "p" : "Hay dos tipos de universidades: la universidad dirigida por los estudiantes y la universidad de maestros. También pueden distinguirse geográficamente. Las universidades de maestros son universidades del norte, como Oxford, Cambridge y París, mientras que las universidades del sur suelen ser de estudiantes, como Bolonia, Montpellier y Salamanca. Pero incluso dentro de estas amplias definiciones, no hay dos universidades exactamente iguales, con los mismos estatutos, reglamentos, cursos ofrecidos y grados concedidos."
+    },
+    {
+     "p" : "Ambos tipos de universidades se reflejan mutuamente en sus estatutos para maestros y estudiantes; la distinción está en quién establece los estatutos, no en cuáles son. Más adelante se dan ejemplos de estos estatutos. Los personajes de Ars Magica deben seguir los estatutos de maestros o de estudiantes según determine la Virtud de Estatus Social del personaje, y no según el tipo de universidad. En el sur tiende a haber más estatutos para los maestros que para los estudiantes, y en el norte más normas para los estudiantes que para los maestros. A medida que avanza la Edad Media, los dos tipos de universidad convergerán en un único tipo de organización."
+    },
+    {
+     "c" : "Universidad de estudiantes"
+    },
+    {
+     "p" : "La Universidad de Bolonia es el modelo de este tipo de universidad. Las universidades de estudiantes existen en el sur: Italia, el sur de Francia y España. Bolonia es el modelo más puro, con Montpellier a poca distancia. Las universidades ibéricas están estrechamente aliadas con el poder del rey de la provincia, de modo que, aunque están estructuradas como universidades de estudiantes, son menos autónomas y están más ligadas a su gobernante local. Las universidades del sur suelen enseñar medicina y derecho como su principal dedicación. La mayoría de los maestros son laicos, a quienes se ha concedido el derecho a ser tratados legalmente como clérigos, pero que a menudo tienen otros negocios o intereses económicos."
+    },
+    {
+     "p" : "El studium generale fue formado por los estudiantes. Al principio, un gran porcentaje de los estudiantes eran extranjeros en la ciudad de la universidad, sin derechos de propiedad ni recurso legal por los bienes confiscados. Los ciudadanos urbanos tenían ciertos derechos que los estudiantes querían imitar, y sus esfuerzos colectivos se dirigieron a adquirir y mantener la paridad social con los vecinos de la ciudad. En segundo lugar, los estudiantes estaban decididos a fijar las normas de su formación, y la universidad se gestiona según las presiones estudiantiles. Aunque existen estatutos que garantizan su buen comportamiento, hay muchos más reglamentos para los maestros, que deben cumplirlos para conservar su puesto. La atención se centra en la calidad de la enseñanza, los textos establecidos y los plazos fijados para estudiarlos, la responsabilidad de los profesores respecto a su docencia y el mantenimiento de un entorno de vida seguro para la continuación de sus estudios."
+    },
+    {
+     "p" : "El órgano de gobierno de la universidad está formado por estudiantes veteranos, elegidos entre el cuerpo estudiantil por sus iguales. Muchos de los agentes de regulación y de cumplimiento son estudiantes. Aunque la cabeza de la universidad es un maestro, es elegido por el gobierno estudiantil electo."
+    },
+    {
+     "p" : "Algunos ejemplos de los muchos estatutos impuestos a los maestros son:"
+    },
+    {
+     "l" : [
+      "Los maestros deben ser puntuales en sus lecciones.",
+      "Los maestros no pueden faltar a más de una lección por curso.",
+      "Un maestro debe preparar enseñanza original para sus cursos, y no puede limitarse a repetir la información de un curso al siguiente.",
+      "Un maestro no puede leer directamente del texto durante su lección, sino que debe ofrecer comentarios y argumentos que glosen el texto.",
+      "Un maestro solo puede ausentarse de la ciudad una semana al año.",
+      "Un maestro no debe casarse. Si está casado, debe cumplir igualmente todos los demás estatutos.",
+      "Un maestro debe asistir a todas las reuniones de la universidad y observar todas las fiestas religiosas.",
+      "Un maestro debe desfilar en las procesiones religiosas con el personal de la universidad.",
+      "Un maestro debe organizar una disputatio al menos una vez por curso.",
+      "Un maestro debe asistir a los exámenes de los estudiantes de su facultad.",
+      "Un maestro debe conservar una buena reputación ante la ciudad y la universidad, y ha de ser de moral irreprochable."
+     ]
+    },
+    {
+     "c" : "Universidad de maestros"
+    },
+    {
+     "p" : "En el norte de la Europa Mítica fueron los maestros quienes buscaron en un principio el derecho a enseñar ante las ciudades y los poderes políticos. Buscando primero librarse de la autoridad del canciller en el sistema de escuelas catedralicias, más tarde incluyeron disposiciones para regular la vida de sus estudiantes. También desean controlar sus propias carreras, de modo que no se los pueda trasladar por la Europa Mítica al capricho de un maestro eclesiástico."
+    },
+    {
+     "p" : "La Universidad de París es el modelo de este tipo de universidad, copiado por Oxford y Cambridge y popular al norte de los Alpes. Las universidades del norte se centran en las artes liberales y la teología. La mayoría de los maestros son clérigos instruidos. No reciben salario, sino que se les proveen prebendas (un porcentaje concedido de los ingresos de una catedral) o beneficios (derechos sobre las ganancias agrícolas y los diezmos de una diócesis o parroquia). El papa ha permitido recientemente que el rector de una parroquia, el perceptor habitual del beneficio, viva apartado de ella. Este arreglo le proporciona ingresos de un lugar donde no tiene que residir."
+    },
+    {
+     "p" : "La universidad está gobernada por los maestros en todos los niveles salvo el más bajo, que permite un gobierno estudiantil representativo. Los maestros fijan las normas de la enseñanza, el plan de estudios y los horarios de las lecciones. También elaboran estatutos que definen la conducta adecuada de los estudiantes."
+    },
+    {
+     "p" : "Algunos de los estatutos para estudiantes son:"
+    },
+    {
+     "l" : [
+      "Los estudiantes deben llevar hábito académico y no pueden vestir de manera ostentosa.",
+      "Los estudiantes no pueden portar armas.",
+      "Un estudiante no puede ir a caballo a las lecciones.",
+      "Un estudiante no puede tener perros como mascotas ni afectar otros tipos de comportamiento noble.",
+      "Los estudiantes no deben jugar.",
+      "Un estudiante debe estar en su residencia al caer la noche.",
+      "No se permite la entrada de mujeres en las residencias de los estudiantes.",
+      "Un estudiante debe hablar siempre latín, en clase y en su residencia.",
+      "Todos los estudiantes deben asistir a las reuniones obligatorias de la universidad.",
+      "Un estudiante debe tener sus propios libros de texto.",
+      "Un estudiante debe estar matriculado en su facultad y prestar su Juramento de Matrícula.",
+      "Un estudiante no puede ausentarse de la universidad más de una semana, salvo durante las «Vacaciones Grandes» que tienen lugar en verano.",
+      "Si se le impone una multa, el estudiante debe pagarla con prontitud, normalmente en litros de vino."
+     ]
+    }
+   ],
+   "id" : "e-universidad",
+   "n" : "La universidad: de estudiantes y de maestros",
+   "pags" : "92-93"
+  },
+  {
+   "pags" : "93-94",
+   "n" : "Estructura: facultades, naciones y hospicios",
+   "bloques" : [
+    {
+     "h" : "Estructura de la universidad"
+    },
+    {
+     "p" : "Como cualquier institución, las universidades se subdividen en organizaciones menores. Los subgrupos principales son las facultades, seguidas de las naciones. Algunas universidades, en concreto París y Bolonia, tienen además hospicios, un subgrupo estudiantil adicional de reciente creación. Toda universidad tiene facultades, la mayoría tiene naciones, y solo París y Bolonia tienen hospicios. El número de cada subdivisión varía. Por ejemplo, París tiene cuatro naciones y Oxford solo dos."
+    },
+    {
+     "c" : "Facultades"
+    },
+    {
+     "p" : "Una facultad es el curso completo de estudios necesario para obtener una licencia en una materia concreta. Hay cuatro facultades: una Facultad de Artes, que toda universidad tiene, y las facultades de medicina, de derecho canónico o civil, y de teología. Las facultades se clasifican según su carácter religioso percibido, unido a la dignidad intelectual y la utilidad social que cada una otorga. La teología se juzga la más alta, con la medicina y el derecho empatadas en segundo lugar. Las tres se consideran empeños académicos superiores a las artes liberales. Las facultades superiores exigen además un grado en Artes Liberales. La Facultad de Artes solo enseña Artes Liberales, y las facultades superiores enseñan únicamente la materia que les da nombre. El derecho se agrupa en una sola facultad, incluso en la rara situación en que se enseñan tanto el derecho canónico como el civil. Los cursos de derecho canónico y civil son lo bastante distintos para justificar facultades separadas, pero no las tienen."
+    },
+    {
+     "p" : "Cada facultad está dirigida por un rector, el maestro de más edad que aún enseña, aunque nominalmente lo eligen los demás profesores de su facultad. Sus deberes son muchos, desde manejar las minucias de las finanzas cotidianas y las disputas estudiantiles hasta supervisar la concesión de grados y las relaciones políticas con los funcionarios de la Iglesia, los príncipes seculares y los dirigentes de la ciudad. En algunos casos se llama también canciller al rector, imitando el título del representante de la catedral. En otros, el rector es en realidad el canciller, que suele ser nombrado por el obispo. Está infinitamente ocupado, y se sirve de un grupo de ayudantes, llamados bedeles, para hacer recados y desempeñar funciones menores. Es el primero en desfilar en las procesiones de los días de fiesta, y debe ser un ejemplo de entereza moral y virtud. Uno de los rectores es elegido rector de la universidad, a menudo llamado decano, aunque no siempre. El decano es la cabeza representativa de la institución y trata con los reyes y el papa para recibir nuevos privilegios de enseñanza y conservar los existentes."
+    },
+    {
+     "caja" : "Títulos de las facultades",
+     "p" : [
+      "La versión completa de doctor en (facultad) para cada facultad es la siguiente:",
+      "Doctor in theologia (teología)",
+      "Doctor in legibus (derecho)",
+      "Doctor in medicina (medicina)",
+      "En muchas universidades se usan indistintamente los títulos correspondientes de magister in (facultad)."
+     ]
+    },
+    {
+     "c" : "Naciones"
+    },
+    {
+     "p" : "Las naciones son conjuntos de estudiantes que proceden de una misma zona geográfica. Al principio, los estudiantes extranjeros no tenían ningún derecho legal en la ciudad de la universidad. Un estudiante boloñés que asistiera a la Universidad de Bolonia no tenía que preocuparse por ello, pues ya era ciudadano de la comuna, pero su compañero de Milán sí. Esta situación llevó a los estudiantes extranjeros de Bolonia a buscar el derecho de constituirse en un studium generale, subdividido en naciones representativas que correspondían a su lugar de origen."
+    },
+    {
+     "p" : "Las naciones viven, estudian y se divierten juntas, y ofrecen a los estudiantes extranjeros la familiaridad del hogar mediante su asociación estudiantil. Han obtenido los mismos derechos que los ciudadanos locales y ya no tienen que temer la discriminación legal. Por comodidad, los estudiantes locales se han organizado también en naciones, aunque legalmente no lo necesiten. Así, la Universidad de París tiene una Nación Francesa."
+    },
+    {
+     "p" : "Las naciones están dirigidas por un procurador, un estudiante mayor elegido para actuar como representante de la nación ante los maestros, que tiene poderes tanto administrativos como financieros."
+    },
+    {
+     "p" : "No todos los estudiantes de una nación estudiarán en la misma facultad. Las procesiones religiosas se agrupan por facultades, de modo que las naciones no desfilarán juntas. Aun así, para la mayoría de los miembros de una nación este vínculo es más fuerte que el de la facultad."
+    },
+    {
+     "c" : "Hospicios"
+    },
+    {
+     "p" : "Un hospicio, a veces llamado «colegio», es un edificio financiado por un benefactor que proporciona alojamiento y manutención a un pequeño grupo de estudiantes. En 1220 hay solo unos pocos, y existen en las Universidades de Bolonia y París. Son casas dominicas o están financiados por otros mecenas eclesiásticos. En los años venideros, los señores seculares fundarán hospicios para estudiantes seculares, pero esta práctica es prematura en 1220. Los hospicios son sobre todo para estudiantes eclesiásticos pobres o de inteligencia excepcional. La mayoría de los estudiantes deben buscar su propia residencia. Los colegios para estudiantes seculares no aparecen históricamente hasta mediados de siglo."
+    },
+    {
+     "p" : "Cada hospicio admite un número determinado de estudiantes residentes y un encargado laico. Los hospicios suelen alojar de ocho a veinte estudiantes, todos de la misma orden religiosa. Los miembros se llaman «colegiales» (en latín, socii), que viven, comen, estudian y se relacionan juntos, sin dejar de mantener su regla religiosa. En teoría, los hospicios ofrecen un refugio seguro frente a las pruebas y tentaciones de la vida urbana."
+    }
+   ],
+   "id" : "e-estructura"
+  },
+  {
+   "n" : "Relaciones con la Iglesia, el rey y la Orden de Hermes",
+   "bloques" : [
+    {
+     "h" : "Relaciones exteriores"
+    },
+    {
+     "p" : "Por muy dura que haya sido su independencia, una universidad no existe en un vacío social. Hay relaciones entre la Iglesia, el Estado y la Orden de Hermes. Todos estos vínculos son a la vez beneficiosos y, en ocasiones, problemáticos. Una universidad se esfuerza por su autonomía, trabajando dentro del sistema para garantizar la seguridad personal y económica de sus miembros. La Iglesia y el Estado desean mantener el control de los nombramientos universitarios, promoviendo a compañeros afines y suprimiendo a los eruditos polémicos o demasiado francos. Ambos ven en las universidades un medio de mantener el statu quo."
+    },
+    {
+     "c" : "La Iglesia"
+    },
+    {
+     "p" : "La mayoría de las universidades dependen en última instancia de la Iglesia, porque las licencias académicas solo puede concederlas el canciller del obispo. Aunque el grado se conceda basándose únicamente en el reconocimiento del comité de maestros, es el canciller quien está facultado para conferir el título efectivo de maestro o doctor. Los pocos que no reciben sus grados de los cancilleres los reciben de un rey, de modo que existe una relación similar. Desde este punto de vista, las universidades están sujetas al dirigente eclesiástico de la diócesis."
+    },
+    {
+     "p" : "Son, en esencia, una extensión de la Iglesia, tanto como centro de formación de futuros clérigos como ámbito de pensamiento intelectual. Asolada por herejías recientes, sobre todo la de los albigenses, la Iglesia confía en las facultades de teología para interpretar correctamente las Escrituras y los diversos comentarios de los escolásticos. Las órdenes mendicantes, en especial los dominicos en 1220, han entrado en las universidades y aprenden junto a los laicos y el clero regular. Muchos maestros lo ven como una intrusión, ya que los frailes han jurado fidelidad entre sí y no a un maestro, y pueden ser algunos de los alumnos más exigentes a los que enseña. Sin embargo, es la voluntad del papa, de modo que negarse a enseñar a los frailes es inútil. La mayoría de las universidades están dispuestas a conceder al papa un poco de poder político sobre su institución, y a exigirle más a cambio."
+    },
+    {
+     "c" : "El rey"
+    },
+    {
+     "p" : "Las universidades deben su autonomía política a Federico I Barbarroja, que concedió a los eruditos boloñeses la libertad de moverse por todo el Sacro Imperio Romano y residencias seguras una vez llegados a su destino. Esta primera concesión real de protección, otorgada en 1190, ha sido copiada por toda la Europa Mítica occidental, y muchos reyes conceden a los eruditos residentes protección real, inmunidades legales y privilegios de viaje, sea cual sea su nacionalidad."
+    },
+    {
+     "p" : "Como a las universidades les interesa la aplicación intelectual y espiritual del saber más que la práctica, no suponen gran amenaza para los reyes y príncipes reinantes. Los estudiantes alborotadores son un problema para el alguacil del rey, más que para el rey en persona. Solo en los casos más graves intervendrá un rey. La mayoría se contenta con dejar que los eruditos piensen y enseñen dentro de sus aulas de suelo cubierto de paja. Una universidad aumenta la reputación de un rey como soberano ilustrado. Políticamente, la universidad también puede usarse como instrumento contra el papa. En algunos casos, sobre todo en las universidades españolas, el rey nombra al cabildo catedralicio de canónigos regulares, a veces con el consejo del obispo, y tiene influencia sobre el canciller."
+    },
+    {
+     "p" : "La tensión que existe se manifiesta a nivel de la ciudad, entre eruditos y vecinos. Los ciudadanos del lugar tienen que tratar directamente, a veces a diario, con los eruditos residentes. Los estudiantes traen riqueza a una ciudad, pero hacen exigencias a veces difíciles de soportar. El control de los alquileres, los precios de los libros y la comida, y los horarios de las tabernas son objeto de agrias disputas. Si surgen problemas, es el alguacil de la ciudad quien tiene que ocuparse. A pesar de las molestias, los burgueses de la ciudad suelen apreciar el modo en que los miembros de la universidad refuerzan las finanzas locales."
+    },
+    {
+     "c" : "La Orden de Hermes"
+    },
+    {
+     "p" : "Tanto las universidades como la Orden de Hermes se interesan por el conocimiento —el académico por un lado y el arcano por el otro—, de modo que es natural que cada una vigile a la otra. A la Orden le interesan más las universidades que al revés, y observa tanto los métodos de enseñanza como las áreas de conocimiento que se imparten. Las fórmulas ideadas por los filósofos naturales son interesantes, pero en general la Orden las ve como efectos menores que hasta un simple aprendiz puede imitar con magia."
+    },
+    {
+     "p" : "Por otra parte, las universidades proporcionan una reserva de posibles empleados para las alianzas. Los baccalaurei pueden ser contratados como instructores particulares, contables o autócratas encargados de supervisar las necesidades administrativas de una alianza. Los estudiantes simples pueden convertirse en escribas, viviendo y trabajando en la alianza bajo una regulación menos estricta que con un príncipe secular. Con el auge del comercio mundano de libros, muchas alianzas han aumentado el número de escribas que copian libros académicos para poder comerciar con las copias. Los estudiantes universitarios están además acostumbrados a vivir lejos de casa, de modo que la transición de la ciudad a la alianza es relativamente fácil."
+    },
+    {
+     "p" : "Se sabe que las alianzas situadas cerca de ciudades universitarias han colado a miembros suyos en la universidad para recibir formación gratuita. Esto es más común en las alianzas pobres que no tienen recursos para contratar a un maestro. Las universidades son lo bastante grandes para que un estudiante solitario «robe» discretamente una educación sentándose en silencio al fondo de un aula y tomando notas. Lo habitual es que la alianza envíe a un escriba poco instruido, aunque se han dado casos de un magus que envía a su aprendiz a una universidad para aprender latín básico y Artes Liberales; sin embargo, los aprendices sin el Don Silencioso son propensos a llamar la atención."
+    },
+    {
+     "p" : "Más fascinantes son las bibliotecas que guardan los maestros universitarios. La universidad no mantiene por sí misma una biblioteca, a diferencia de las escuelas catedralicias y monásticas. En su lugar, cada maestro usa su biblioteca personal como fuente para su enseñanza. Ocultos bajo montones de material académico hay «libros secretos»: volúmenes que los maestros han reunido pero que no incluyen en su plan de estudios ni siquiera en su catálogo de títulos. La mayoría de los eruditos son notorios bibliófilos, y reúnen libros de cualquier materia solo por el hecho de poseerlos. En la biblioteca personal de un maestro pueden encontrarse summae y tractatus sobre las Artes Herméticas, a menudo simplemente porque son libros. Unos pocos maestros encuentran los textos herméticos lecturas interesantes aunque excéntricas, muchos los consideran basura o una incomprensión demencial de las formas platónicas, y un gran porcentaje de maestros raspa las páginas hasta dejarlas limpias y las reutiliza para sus propios fines."
+    },
+    {
+     "p" : [
+      "Un magus vecino ha descubierto que un maestro universitario posee una summa sobre Herbam, y ha cerrado un trato clandestino con uno de sus estudiantes para que copie la obra, pues el Don del magus le impide hacerlo él mismo. El estudiante finge copiar otra obra, para aplacar las sospechas de su maestro, mientras copia todo el tiempo el tomo deseado. Pasa una estación y la estratagema parece funcionar. El estudiante promete al magus que tendrá la copia terminada al final de una segunda estación.",
+      "Cuando llega el momento de la entrega, el estudiante no se presenta en el lugar de la cita. Discretas indagaciones de los compañeros del magus revelan que el estudiante fue descubierto y huyó en plena noche, temeroso de la reprimenda de su maestro. Sin saber cómo responder a esta situación, el magus visita la alianza de los jugadores y confiesa su situación a los personajes jugadores. Tiene el Don estridente y se niega a entrar en la ciudad universitaria para investigar la desaparición del estudiante. ¿Adónde ha ido el estudiante y, lo que es más importante, tiene consigo la copia del libro que prometió hacer?"
+     ],
+     "caja" : "Semilla de historia: el trato sin entregar"
+    }
+   ],
+   "id" : "e-relaciones",
+   "pags" : "95-96"
+  },
+  {
+   "pags" : "96-97",
+   "n" : "Vida estudiantil",
+   "id" : "e-estudiante",
+   "bloques" : [
+    {
+     "h" : "Vida estudiantil"
+    },
+    {
+     "p" : "Tras llegar a su destino, un estudiante debe encontrar un maestro bajo el que registrarse. Incluso en el sistema educativo comunal de las universidades del sur, todo estudiante debe estar vinculado a un maestro concreto, que tiene la responsabilidad de supervisar los estudios y la vida privada del estudiante y asume cierta responsabilidad legal por su conducta civil. No hay requisitos educativos previos para ser aceptado, y a los estudiantes se los juzga solo por su carácter moral. Naturalmente, los regalos de unos padres acomodados pueden engrasar este proceso. Una vez encontrado un maestro, el estudiante debe matricularse en la universidad, lo que supone pagar una cuota de entrada y prestar el Juramento de Matrícula ante el maestro. Cada maestro lleva un registro privado de los estudiantes que le han jurado obediencia, y en 1220 ese registro sigue siendo propiedad privada del maestro. Las universidades no elaborarán registros de todos sus estudiantes hasta finales del siglo. Un maestro suele tener de veinte a treinta estudiantes jurados."
+    },
+    {
+     "p" : "Aunque es necesario encontrar un maestro, no es vital matricularse antes de asistir a las clases. Muchos estudiantes, en particular los que carecen de fondos, hacen acuerdos verbales con un maestro, prometiendo vivir según los estatutos de la universidad y matricularse en ella antes de que acabe su carrera académica. La matrícula implica pagar una cuota, firmar el registro del maestro y prestar el Juramento de Matrícula, en el que el estudiante debe jurar obedecer a su maestro y los estatutos de la universidad, promover el bienestar de la universidad y renunciar a la venganza privada ante la injusticia, tanto académica como privada. Para prestar un juramento vinculante, el estudiante debe tener al menos 16 años, lo que obliga a los más jóvenes a esperar hasta alcanzar la mayoría de edad legal."
+    },
+    {
+     "p" : "Como los registros son privados, no todos los maestros saben quiénes son todos los estudiantes de una universidad, ni siquiera si un estudiante concreto está matriculado, ni si está legalmente vinculado a la universidad. Los estudiantes estudian con el conjunto de maestros de una facultad, aprendiendo, por ejemplo, gramática con un maestro y lógica con otro. Una elevada proporción de estudiantes por maestro y los registros privados permiten a algunos hombres colarse para obtener una educación en la universidad. Estos falsi scholares, o falsos escolares, suelen ser hombres de la localidad que pueden deslizarse con facilidad en el aula vestidos con ropas de estudiante. Reciben una educación sin pagarla nunca ni vincularse a la universidad mediante juramentos. Los falsos escolares son comunes en las Facultades de Artes, y menos en las facultades superiores, que tienen una proporción menor de estudiantes por maestro."
+    },
+    {
+     "p" : "Una vez aceptado por un maestro, se matricule o no, el estudiante busca la nación que lo representa y se une a sus compañeros. Vivirá con esos jóvenes hasta completar su programa educativo. Disfruta del alquiler y la cuota de manutención fijos de la nación, y de la compañía de sus paisanos. También asumirá sus prejuicios y participará lealmente en las bromas contra otras naciones."
+    },
+    {
+     "p" : "Hay además un grupo de estudiantes llamados estudiantes pobres, que no pueden pagar ni la más modesta de las enseñanzas. La Iglesia se considera responsable de la instrucción de los laicos, de modo que concede a un puñado de estudiantes capaces la oportunidad de realizar estudios superiores. Los estudiantes pobres suelen vivir en condiciones miserables y asistir a una Facultad de Artes. Nótese que esto no es lo mismo que el Defecto Estudiante mediocre, que hace hincapié en la capacidad de aprendizaje del estudiante y no en sus ingresos."
+    },
+    {
+     "p" : "Además de las lecciones, se espera que los estudiantes asistan a misa diaria y al sermón semanal que se pronuncia los domingos. Las lecciones ordinarias empiezan al amanecer. Las imparten los maestros en una casa que alquilan para ese fin. Se proporcionan toscas mesas y sillas de madera para los estudiantes, y en invierno se esparce paja fresca por la sala. Se espera que el estudiante traiga una copia del texto sobre el que el maestro da la lección, además de plumas y tinta para tomar notas personales en los márgenes. Las lecciones no son interactivas: el maestro dicta y los estudiantes toman notas frenéticamente. La asistencia es obligatoria, pero no siempre se anotan las ausencias. Algunos maestros emplean a un ayudante para señalar a los estudiantes ausentes, pero muchos simplemente llegan y se lanzan a su exposición preparada. A los estudiantes que llegan tarde se les niega la entrada, y a los que alborotan se los despide. El maestro da la lección durante dos o tres horas, tras las cuales se despide a los estudiantes, que pueden deambular hasta la hora de comer."
+    },
+    {
+     "p" : "Las universidades siguen un plan de estudios estricto, y cada texto está aprobado por los maestros y por los superiores eclesiásticos que puedan tener. Pocos estudiantes son lo bastante ricos para comprar el texto. La mayoría alquila a un librero unas pocas páginas del texto que el maestro tratará, y hace copias personales. La carga de cursos es grande, y copiar textos es una tarea diaria. También reescriben las notas tomadas durante la clase, convirtiéndolas de garabatos apresurados en ideas legibles y lógicas. Como el estudiante está asistiendo a clases durante la misma estación, tarda más que con las reglas normales de copia (ArM5, pág. 166). En conjunto, tarda el doble de lo normal, de modo que un personaje puede copiar con cuidado medio tractatus u obtener puntos iguales a 3 + Profesión: Escriba/2 para acumular hacia una summa. Si el personaje copia deprisa, puede copiar un tractatus y medio en una estación u obtener 9 + 1,5 veces su puntuación en Profesión: Escriba en puntos acumulados hacia el nivel de una summa. Copiar deprisa sigue reduciendo en 1 la Calidad del texto original. El Capítulo dos: Artes Liberales trata los textos de autoridad usados en el plan de estudios de cada disciplina de las Artes Liberales, y el apéndice «Quién es quién en filosofía» enumera el Nivel y la Calidad de esos textos."
+    },
+    {
+     "p" : "Después de comer se dan las lecciones extraordinarias, que duran hasta última hora de la tarde. Estas lecciones no las imparten los maestros, sino los baccalaurei, los estudiantes-maestros y los estudiantes especialistas, a los miembros más jóvenes. Los funcionarios de la universidad regulan menos las lecciones extraordinarias que las ordinarias, de modo que los temas pueden variar considerablemente. Los profesores basan sus lecciones en comentarios recientes sobre los textos de autoridad y no en los originales, por lo que las lecciones son más vivas y actuales. A veces se enseñan alquimia y astrología, así como otras clases esotéricas de filosofía natural. Estas lecciones no cumplen ningún requisito para ninguna licencia; son optativas, pensadas tanto para atraer a las mentes jóvenes como para dar a los nuevos profesores experiencia en el aula. Como pueden ser polémicas, son extraordinariamente populares entre los estudiantes. Tras estas lecciones, los estudiantes tienen unas horas libres antes de la cena, que toman juntos en su colegio o en sus habitaciones alquiladas."
+    },
+    {
+     "p" : "El esquema de lecciones ordinarias por la mañana y extraordinarias por la tarde no es universal entre las universidades, y los distintos tipos de lecciones se dan en horas y lugares diferentes. Por ejemplo, la Universidad de París tiene predilección por reunir a los estudiantes en los prados de las afueras de la ciudad. Sin embargo, la distinción académica entre los dos tipos de lecciones es universal: las lecciones ordinarias cuentan para una licencia y las extraordinarias no."
+    },
+    {
+     "p" : "Un día a la semana, los estudiantes participan en un debate formal llamado disputatio. Se selecciona a ciertos estudiantes para debatir entre sí o con un maestro. Es la prueba para ver si han comprendido sus estudios. Las disputationes varían en dificultad según la materia, la personalidad del maestro y la edad de los participantes. Las disputationes semanales no pueden suspenderse, en sentido estricto, aunque los participantes pueden desde luego hacerlo mal. El maestro las usa para medir el progreso de los estudiantes."
+    },
+    {
+     "p" : "Los estudiantes también se reúnen periódicamente para tratar asuntos importantes para su colegio, su nación y su facultad. Estas reuniones organizadas las dirige el procurador de la nación. Este se asegura de que se cumplan los estatutos de la universidad e impone multas a los estudiantes que han cometido infracciones. Las multas se pagan en litros de vino y no en dinero. Los procuradores de las diversas naciones actúan también como consejeros del decano de la universidad, asesorándolo en los asuntos administrativos que atañen a los estudiantes."
+    },
+    {
+     "p" : "La enseñanza, la comida y el alquiler suelen costar a un estudiante dos libras míticas al año. Los libros, el pergamino y el material de escritura cuestan normalmente otras dos libras míticas. Estos precios fluctúan ligeramente, siendo más elevados en Bolonia y París y más bajos en Salerno y Arezzo."
+    },
+    {
+     "p" : "Un personaje estudiante dedica dos estaciones al año a estudiar y tiene dos estaciones «libres», como cualquier otro personaje de Ars Magica (ArM5, pág. 163). Esta abstracción sirve para mantener a los personajes académicos en línea con los demás personajes de Ars Magica. Históricamente, las universidades daban clases durante la mayor parte del año, con descansos considerables por las fiestas religiosas y uno más largo en verano."
+    },
+    {
+     "caja" : "Falsos escolares",
+     "p" : [
+      "Si lo desea, un personaje puede intentar obtener una educación universitaria de manera ilegal, haciéndose pasar por estudiante y sin pagar las cuotas de matrícula obligatorias. Debe vestir como un estudiante, lo que no es difícil, y colarse discretamente en las lecciones y participar en las disputationes. Como la mayoría de las universidades tienen un gran número de maestros y estudiantes visitantes, no es tan difícil como parece.",
+      "Cada estación, el jugador debe hacer una tirada de Comunicación + Embaucar + dado de estrés contra un Factor de Dificultad de 9 para hacer pasar al personaje por un estudiante normal. Se aplican a esta tirada las penalizaciones del Don. Si la tirada tiene éxito, el estudiante obtiene la misma cantidad de puntos de experiencia que un estudiante normal. Si la tirada fracasa, el estudiante no asiste a las disputationes —por miedo a ser descubierto— y obtiene solo la mitad de los puntos de experiencia normales. Si la tirada es una pifia, el personaje es descubierto y capturado, y llevado ante los tribunales de la municipalidad. Según el personaje, los demás personajes jugadores podrían organizar un rescate deslumbrante para recuperar a su compañero."
+     ]
+    },
+    {
+     "caja" : "Aprendizaje académico y puntos de experiencia",
+     "p" : [
+      "Por lo general, un personaje obtiene puntos de experiencia en una sola Habilidad o Arte por estación, con independencia de que esos puntos se obtengan por práctica, enseñanza, entrenamiento o exposición. Las aventuras rompen esta regla, y permiten a los jugadores repartir los puntos de experiencia ganados en una historia entre cualquier Arte o Habilidad que el personaje haya usado. El aprendizaje académico es otra excepción, y permite a los personajes repartir los puntos de experiencia ganados entre más de una Habilidad.",
+      "Cada vez que un personaje obtiene puntos de experiencia por recibir enseñanza de una Habilidad Académica, el jugador puede aplicar esos puntos de experiencia a la Habilidad Académica concreta que se enseñó, o a Latín o Enseñanza. Debe poner al menos la mitad de los puntos de experiencia ganados en la Habilidad Académica enseñada, y repartir el resto como desee. Si al personaje se le enseña Latín, el jugador puede poner también algunos de esos puntos de experiencia en Artes Liberales, ya que el latín se enseña con los clásicos y mostrando la destreza gramatical y retórica de los autores antiguos. Si un jugador pone en Artes Liberales puntos de experiencia ganados con la enseñanza de Latín, debe poner al menos la mitad en Latín.",
+      "Esta es una práctica habitual en una universidad para personajes estudiantes sin formación previa en Latín."
+     ]
+    },
+    {
+     "caja" : "Semilla de historia: sobre la naturaleza de la magia",
+     "p" : [
+      "Un estudiante avanzado de una universidad cercana ha empezado a enseñar Teoría Mágica a sus compañeros como parte de una serie de lecciones extraordinarias. El grupo se reúne en un burdel después de cenar, abarrotando una habitación alquilada y escuchando al instructor. La hora o el lugar de la reunión no resultan tan extraños como la materia, lo que hace que la dueña del burdel se pregunte si sus inquilinos se traen algo turbio entre manos. Está considerando informar a los maestros de la universidad, a las autoridades de la ciudad o al clero local. Un encuentro casual con un grog de la alianza lleva el asunto a la atención de los magi.",
+      "Esto plantea serias preguntas. ¿Quién es este estudiante avanzado? ¿Por qué enseña Teoría Mágica, y por qué un grupo de estudiantes se interesa lo bastante como para escucharlo? ¿Tiene el Don el maestro o alguno de los estudiantes? ¿Qué hacía el grog en un burdel, para empezar?",
+      "En realidad, el instructor es un magus, Theopholus de la Casa Jerbiton. Tiene el Don Silencioso y enseña Teoría Mágica a los estudiantes para ver si alguno tiene una inclinación natural hacia ella. Quizá una persona así tendría también el Don Silencioso. Aunque no encuentre a nadie con el Don, aún puede rastrear el rebaño universitario en busca de escribas, copistas y otros miembros potencialmente útiles para la alianza. Lo hace sin la autoridad de su alianza, con la esperanza de aumentar su poder personal en casa volviendo con un aprendiz o con nuevos empleados. Tus magi podrían encontrar inaceptables sus intromisiones."
+     ]
+    }
+   ]
+  },
+  {
+   "id" : "e-ciudad",
+   "bloques" : [
+    {
+     "h" : "Ciudad contra universidad"
+    },
+    {
+     "p" : "Con una carga tan pesada de trabajo académico, cuesta imaginar que los estudiantes tuvieran tiempo de meterse en líos. Pero, como todos los jóvenes, lo encuentran. Los resentimientos se extienden como una espesa niebla entre los estudiantes y los vecinos de la ciudad. Los estudiantes consideran a los lugareños torpes, perezosos y mezquinos, mientras que los ciudadanos piensan que los estudiantes son unos privilegiados, ociosos y arrogantes. Los prejuicios raciales tiñen ambas perspectivas, entendiendo por «raza» la comunidad o zona de la que alguien procede, pues las naciones encuentran molestos a los lugareños y los vecinos resienten la protección legal y la intrusión urbana de los extranjeros. Los maestros universitarios y los dirigentes de la ciudad hacen cuanto pueden por mantener esta tensión a fuego lento, pero a veces fracasan y la violencia se derrama a las calles."
+    },
+    {
+     "p" : "Muchos estatutos estudiantiles tienen por objeto prevenir esa violencia, de ahí la prohibición de beber, jugar y visitar a las mujeres de la localidad. Cada nación ha impuesto un toque de queda que sus miembros deben cumplir. Sin embargo, los estatutos suelen ignorarse y es fácil escabullirse de las habitaciones alquiladas. Para muchos jóvenes, la llamada de la vida nocturna urbana es demasiado fuerte para resistirla. Fuera del alcance de rectores y procuradores, los estudiantes tienen sus tabernas y garitos de juego favoritos. Ciertos burdeles atienden específicamente a estudiantes y maestros universitarios, y ofrecen un mínimo de discreción a los clientes individuales."
+    },
+    {
+     "p" : "Si tu saga transcurre en una ciudad universitaria, las rivalidades entre ciudad y estudiantes ofrecen emocionantes momentos de tensión y de resolución de conflictos. Los personajes jugadores no tienen por qué ser estudiantes o ciudadanos, y pueden ser simplemente transeúntes inocentes que, por desgracia, están en el lugar equivocado cuando estalla la violencia. Los insultos y las injurias llevan pronto a puñetazos y patadas, y una pelea sin intención de matar puede convertirse fácilmente en espadas desenvainadas. Por lo general, los implicados no llevan armas encima, pues las prohíben tanto las leyes de la universidad como las de la ciudad, sino que corren a casa, reúnen armas y compañeros, y buscan a los ofensores en plena noche. Esto ha ocurrido más de una vez en una ciudad universitaria, y probablemente seguirá ocurriendo durante años."
+    }
+   ],
+   "n" : "Ciudad contra universidad",
+   "pags" : "98"
+  },
+  {
+   "pags" : "98",
+   "n" : "Gilpatrick, estudiante de París (ficha)",
+   "id" : "e-gilpatrick",
+   "bloques" : [
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Gilpatrick, p. 98]"
+    }
+   ]
+  },
+  {
+   "n" : "Exámenes",
+   "bloques" : [
+    {
+     "h" : "Exámenes"
+    },
+    {
+     "p" : "Los estudiantes universitarios hacen un solo examen por etapa de su carrera académica. No hay exámenes periódicos ni regulares, y el estudiante típico estudia tres años antes de someterse a su único examen. Este examen, llamado examen privado, es exhaustivo. El futuro graduado es examinado ante todos los maestros de su facultad, que le plantean cuestiones complejas y puntos de debate a los que debe responder y que debe defender. En teoría, esas cuestiones abarcan toda la carrera académica del candidato hasta la fecha. Es un examen oral que dura un día entero o más, al término del cual los maestros deciden si el candidato ha demostrado conocimientos suficientes para recibir el grado anhelado. La mayoría de los candidatos suspende, tanto porque el examen es dificilísimo como porque suspender significa pasar otro año estudiando si quieren volver a intentarlo. Eso supone otro año de matrícula y gastos de manutención, buena parte de los cuales va a parar a los maestros examinadores."
+    },
+    {
+     "p" : "Tras el examen privado viene un examen público. Una vez aprobado el privado, el candidato debe participar en el examen público, un procedimiento sumamente ceremonioso que se celebra ante todos los miembros de la universidad. Pronuncia una lección ante el auditorio, deliberadamente parecida a la que impartiría a una clase, y en ella muestra su estilo docente y su dominio de la materia. Al final del examen público, el candidato recibe su licencia de manos del canciller diocesano o del agente secular facultado para concederla. No puede suspender el examen público, y aunque es una mera formalidad, es una formalidad necesaria. Aunque tras superar el examen privado ya podría tener derecho a su licencia, el documento mismo se entrega después del examen público."
+    },
+    {
+     "p" : "No todos los estudiantes que aprueban el examen privado se presentan al público. El problema es que el candidato debe costear la ceremonia, incluidos el banquete obligatorio y los regalos que se hacen a cada uno de los maestros de su facultad. Toda la ceremonia puede costar una libra mítica entera, y más en los grados superiores. La dificultad del examen privado y el coste del público hacen que muy pocos de los estudiantes que emprenden el camino hacia un grado académico lleguen a completarlo. La única carrera que está absolutamente vedada a un estudiante sin grado es la docencia universitaria. Aunque un grado ayuda a conseguir empleo, no es imprescindible. Tampoco garantiza un empleo fuera de la universidad una vez terminados los estudios."
+    },
+    {
+     "h" : "Aprobar los exámenes"
+    },
+    {
+     "p" : "Los exámenes son disputationes deliberativas, tal como se explica más abajo en la sección sobre la Disputatio. Los personajes que han dedicado el tiempo de estudio exigido pueden presentarse a un examen privado. Si tu saga es lo bastante académica y a tu compañía le gustaría jugar varias disputationes contra el personaje candidato, puedes seguir las reglas de la sección Disputatio. Si, en cambio, prefieres dedicar el tiempo a otros aspectos de la saga, basta con calcular el Total de examen del personaje candidato al final de la estación para ver si aprueba su examen privado. El personaje debe haber pasado en una universidad el tiempo exigido antes de que se le permita presentarse. Un candidato al bachillerato debe haber pasado tres años en la universidad, un candidato a magister in artibus cinco más, y un candidato a doctor in (facultad) diez años en total."
+    },
+    {
+     "p" : "El personaje debe tener además una puntuación mínima en Buena Reputación académica antes de que los maestros le permitan intentar el examen privado. También deben tenerse en cuenta las Malas Reputaciones. Si la Mala Reputación es académica, réstala de la Buena Reputación académica para ver si el personaje alcanza el mínimo exigido. Una Mala Reputación: Borracho, por ejemplo, no tendría por qué restar a una Buena Reputación: Estudiante aplicado. Un candidato al bachillerato necesita una Buena Reputación académica de al menos 1, un candidato a magister in artibus de 2, y un candidato al doctorado, una puntuación mínima de 3."
+    },
+    {
+     "p" : "Calcula Comunicación + Habilidad académica + Buena Reputación académica – Mala Reputación pertinente del personaje candidato. La Habilidad académica es específica de cada licencia. El Factor de Dificultad depende de la licencia que se desea obtener."
+    },
+    {
+     "f" : "Total de examen de licencia de Baccalaureus: Comunicación + Artes Liberales + Buena Reputación académica – Mala Reputación académica + dado de estrés vs. 6"
+    },
+    {
+     "f" : "Total de examen de licencia de Magister in Artibus: Comunicación + Artes Liberales + Buena Reputación académica – Mala Reputación académica + dado de estrés vs. 12"
+    },
+    {
+     "f" : "Total de examen de licencia de Doctor in (facultad): Comunicación + Habilidad académica de la facultad (Teología, Medicina, o Ley canónica o civil) + Buena Reputación académica – Mala Reputación académica + dado de estrés vs. 12"
+    },
+    {
+     "p" : "No hay una mecánica de juego para aprobar el examen público: es solo cuestión de que el personaje candidato disponga de los fondos para pagarlo. El examen público de una licencia de bachillerato cuesta una libra mítica, el de magister in artibus cuesta tres y el de doctor in (facultad) cuesta cinco libras míticas."
+    }
+   ],
+   "id" : "e-examenes",
+   "pags" : "98-100"
+  },
+  {
+   "pags" : "100-101",
+   "n" : "Carreras",
+   "id" : "e-carreras",
+   "bloques" : [
+    {
+     "h" : "Carreras"
+    },
+    {
+     "p" : "Tras graduarse, muchos estudiantes universitarios buscan una carrera. Solo unos pocos siguen estudiando y pasan de simples estudiantes a maestros-estudiantes y quizá a estudiantes especialistas. La mayoría de los estudiantes clérigos encuentra con toda probabilidad un puesto en la corte de un cardenal o en la casa de un obispo, y unos pocos afortunados consiguen empleo en la curia papal. Esta oficina se encarga de las numerosas bulas, cartas, correspondencia, concesiones de tierras, beneficios y otros documentos jurídicos del papa, y ha crecido de manera constante a medida que crecía el poder de la Iglesia occidental. Cada documento se copia muchas veces, para los archivos papales y para múltiples envíos, y la curia emplea a cientos de escribas, juristas y copistas. Otras cortes eclesiásticas funcionan del mismo modo, aunque a escala mucho menor."
+    },
+    {
+     "p" : "Otros clérigos instruidos ocupan parroquias y diócesis, y ponen su saber de letras al servicio de su rebaño. Con frecuencia se disputan con los vecinos laicos la propiedad de tierras y las herencias, en especial con los que tienen medios y poder político, y el clérigo debe ser capaz de litigar contra los juristas, igual de instruidos, que trabajan para el señor secular. Algunos clérigos graduados siguen trabajando para la universidad, como maestros de gramática, bedeles o en otros puestos de mando intermedio."
+    },
+    {
+     "p" : "Los graduados laicos buscan casi las mismas funciones en las cortes de los señores o de las ciudades. Tanto la corte francesa como la angevina están creciendo y emplean abogados, administradores, jueces y juristas. Como una manzana podrida estropea el cesto, en cuanto una facción política tiene un letrado, sus rivales querrán otro para hacerle frente. El comercio de libros también crece, y muchos estudiosos laicos encuentran un empleo provechoso con los gremiales como copistas y escribas. Varios se hacen preceptores particulares y enseñan gramática y matemáticas elementales a los hijos de nobles y de ricos ciudadanos."
+    },
+    {
+     "p" : "Las alianzas herméticas también emplean a laicos instruidos, y este saber está más extendido de lo que la Orden desearía. Varios autócratas de alianza son hombres de universidad, y muchos escribas fueron simples estudiantes que aprendieron de las artes liberales lo justo para resultar útiles."
+    },
+    {
+     "p" : "El capítulo seis, «Educación institucional», ofrece mecánicas de juego para los estudiantes universitarios que buscan un empleo provechoso."
+    },
+    {
+     "p" : [
+      "Un grupo de magi, seducidos por las prácticas burocráticas de reyes y obispos, ha convencido a la Casa Guernicus de que sería bueno un registro escrito, de acceso público, con los nombres de todos los magi herméticos. Sostienen además que limitarse a que cada maga pronuncie su Juramento de Hermes es problemático, y que todo magus y toda maga deberían firmar un Juramento de Hermes por escrito, que se compilaría y guardaría en Durenmar. El Tribunal Romano de 1207 ha concedido la primera prerrogativa, pero no se ha dejado convencer por la segunda.",
+      "Este mismo grupo está decidido a registrar el nombre de todos los magi de Europa Mítica y, mientras tanto, a defender su causa de los juramentos escritos en otros Tribunales. Esperan reunir apoyos suficientes para presentar su propuesta en el próximo Gran Tribunal. Ya hay reticencias en las Casas: Ex Miscellanea considera la propuesta absurda y está segura de que hay segundas intenciones, Bjornaer detesta la intromisión en su Casa y en su Misterio, y Bonisagus, una Casa en general conservadora, se resiste porque es algo nuevo. Las Casas Guernicus y Mercere, que quizá ya tengan recopilaciones así, son reacias a compartir esa información con la Orden.",
+      "Los personajes jugadores se ven inextricablemente implicados: son justo los suficientes para impulsar la propuesta o aplastarla para siempre. Con suerte, el grupo estará dividido, lo que permitirá a los partidarios ganarse favores con sobornos y promesas futuras. Si tu saga no está orientada a la política, el registro incompleto podría conducir a pistas sobre magi desaparecidos y olvidados. Los Buscadores querrían echar un vistazo a esa lista. Algunos magi, que quizá se entretienen con cosas que es mejor dejar en paz, preferirían no figurar en ella y se irían a la deriva hacia los márgenes de la memoria hermética para proseguir sus investigaciones de legalidad ambigua."
+     ],
+     "caja" : "Semilla de historia: ¿el fin del juramento oral?"
+    }
+   ]
+  },
+  {
+   "n" : "La vida de un maestro",
+   "id" : "e-maestro",
+   "bloques" : [
+    {
+     "h" : "La vida de un maestro"
+    },
+    {
+     "p" : "Los maestros son profesionales formados: hombres que han recibido una rigurosa formación académica y han seguido hasta enseñar en una universidad. La mayoría, aunque no todos, se educó en una universidad. Hay excepciones en las escuelas del sur, donde cirujanos y juristas famosos enseñan medicina y derecho, y en las escuelas del norte, donde un maestro carismático puede surgir de las escuelas catedralicias. La mayoría de los maestros empieza a enseñar hacia los treinta años."
+    },
+    {
+     "p" : "Los maestros son los principales responsables de enseñar las Habilidades académicas, mediante sus lecciones diarias y sus disputationes semanales. Existen estatutos para mantener fresca su enseñanza y que no caigan en la rutina. La lección de cada día debe prepararse de antemano, pues el maestro no puede instruir a sus estudiantes con apuntes. Debe conocer a fondo el texto fuente, que explicará poco a poco a sus estudiantes a lo largo del curso. En teoría, no debe comentar más páginas de las que un estudiante pueda copiar en una noche. Lo ideal es que el estudiante copie tres o cuatro páginas de un texto y que el maestro las comente en la clase del día siguiente. Como las lecciones no son interactivas, el maestro recibe poca información sobre su estilo docente o el ritmo de su enseñanza, y avanza a su paso en lugar de al de los estudiantes."
+    },
+    {
+     "p" : "Cada semana, el maestro debe celebrar y supervisar una disputatio, ya sea entre estudiantes o disputando él mismo contra un solo estudiante. Si su clase es pequeña, la celebra en la sala alquilada donde enseña. Para las clases más numerosas y las disputationes más importantes, la celebra en la iglesia que la universidad usa para congregaciones, asambleas y otros actos de mayor envergadura."
+    },
+    {
+     "p" : "La carga académica incluye también velar por que las copias de los textos autorizados sean exactas. La copia más fiable de un texto se utiliza para hacer copias segundas, que luego los estudiantes alquilan para hacer sus propias copias. Los maestros deben asegurarse de que estas copias segundas sean exactas."
+    },
+    {
+     "p" : "Varios asuntos administrativos ocupan también a los maestros. Cada uno es responsable de un grupo de estudiantes y hace de consejero personal de cada uno, supervisando sus estudios y su progreso académico. También actúa como su juez si el estudiante es sorprendido quebrantando una ley de la ciudad o de la universidad. Maestros y estudiantes tienen derecho a ser juzgados según la ley eclesiástica, por lo que el maestro debería tener una puntuación en Ley canónica. Si no la tiene, remitirá el caso a un superior universitario o a un clérigo de la ciudad que posea la aptitud necesaria: el canciller de la catedral de la ciudad, el arcediano o el obispo."
+    },
+    {
+     "p" : "Los maestros se encargan asimismo de la reformatio, la práctica de revisar los estatutos, las clases y las lecciones de la universidad e imponer las reformas necesarias. Siempre crítica consigo misma, la universidad examina de manera rutinaria su organización y su cuerpo de conocimientos para garantizar la exactitud y la estabilidad educativa. Los comités de reforma están formados por estudiantes y maestros, pero son estos últimos quienes soportan mayor presión para mantener el alto nivel de su institución y de su profesión."
+    },
+    {
+     "p" : "Los maestros tienen además el monopolio de sus puestos profesionales. Eligen por consenso a quién se acepta como maestro, derecho que arrebataron de las manos de las administraciones eclesiásticas y seculares. Los maestros que ocupan puestos docentes, llamados cátedras y financiados con beneficios eclesiásticos, son los maestros residentes. El puesto de un maestro residente está garantizado mientras él quiera, normalmente hasta que es demasiado viejo para enseñar. Sus colegas pueden destituirlo, pero la destitución debe fundarse en su mala conducta, en escritos heréticos o en ausencias excesivas."
+    },
+    {
+     "p" : "Los maestros visitantes son profesores que enseñan por un tiempo limitado, normalmente un año, y cobran un salario. Un maestro visitante no forma parte de ningún comité de la universidad, no acepta estudiantes en un registro personal y no tiene garantizado un puesto cuando termina su contrato. Suele contratársele para enseñar gramática elemental u otros fundamentos de una facultad superior. Los profesores visitantes suelen ser extranjeros, formados en otra universidad como magisters in artibus, con una Buena Reputación como docentes o como máxima autoridad en una materia concreta."
+    },
+    {
+     "p" : "Así como los estudiantes se dividen sobre todo en naciones, los maestros se dividen en facultades. Cada universidad tiene un número fijo de cátedras dotadas para maestros de cada facultad, que suele oscilar entre seis y una docena. A esa cifra se suman otros tantos maestros visitantes, la mitad otra vez, que cumplen la obligación de su contrato y quizá compiten por una cátedra que pronto quedará vacante. En una universidad grande, con cuatro facultades, podría haber hasta 30 maestros residentes y otros tantos maestros visitantes."
+    },
+    {
+     "p" : "Los personajes maestros deben enseñar dos estaciones de cada año y, como los demás personajes normales, reciben dos estaciones «libres» para dedicarse a otros intereses. Ganan puntos de experiencia de exposición por las estaciones que pasan enseñando."
+    }
+   ],
+   "pags" : "101"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Herejía"
+    },
+    {
+     "p" : "La herejía es una opinión o doctrina que expresa una visión distinta de la que sostiene la fe, y también la adhesión a esas visiones. Así pues, la herejía consiste en tener una opinión heterodoxa y expresarla. La Iglesia se opone con vehemencia a las doctrinas que amenazan su ortodoxia universal y, desde su formación, ha adoptado una postura firme contra los herejes. El pensamiento escolástico radical corre el riesgo de ser tenido por herético, y las consecuencias son drásticas. El castigo menor es la destrucción del libro y de todas sus copias, y la promesa de abandonar los pensamientos heréticos. El mayor y más terrible es ser quemado vivo. Mientras los académicos intelectuales tejen sus argumentos, a menudo enmarañados, deben vigilar sin cesar que sus teorías no se desvíen hacia la herejía."
+    },
+    {
+     "p" : "Esto no significa que no haya sitio para el pensamiento libre u original. Las autoridades de la Iglesia reconocen que no es pecado investigar la obra de Dios con métodos racionales. Muchas teorías que al principio parecen herejía son meros errores y solo necesitan corrección, no supresión ni censura. Por ejemplo, la teoría de que hubo dos predeterminaciones, una buena y otra mala, es solo un error, que corrigió Juan Escoto en el siglo IX. Dos de las teorías de Pedro Abelardo sí eran herejías, sin embargo, y Bernardo de Claraval condenó sus obras a las llamas."
+    },
+    {
+     "p" : "Dos de los herejes impenitentes más importantes del siglo XIII fueron profesores de París, magisters in artibus que seguían en la universidad persiguiendo su licencia en teología. Ambos enseñaban una especie de filosofía panteísta, según la cual Dios y el universo son uno: «Dios es todo y todo es Dios». Esto violaba la idea de que Dios es distinto y está fuera de la realidad. También negaba la transustanciación (que la eucaristía se convierte en el cuerpo de Cristo), entre otras ideas teológicas fundamentales. El primer hereje, Amaury de Bène, tenía un seguimiento considerable. Cuando se descubrió su secta de clérigos, sacerdotes y laicos y se averiguó su herejía, fue suprimida. A Amaury, muerto cuatro años atrás, se le exhumó, se le excomulgó y sus huesos fueron arrojados a tierra no consagrada. Cuatro de sus seguidores fueron encarcelados de por vida, y otros seis fueron entregados a las autoridades seculares para ser quemados en la hoguera."
+    },
+    {
+     "p" : "El segundo hereje es David de Dinant. Su herejía fue descubierta en 1215 por el cardenal Robert Caurçon tras leer su libro, Quaternuli («cuadernillos de notas»). Confiscado su libro, David se negó a retractarse de sus creencias y huyó de la ciudad durante la noche. Se ignora su paradero actual. Mientras que las teorías de Amaury eran solo heréticas, las de David son además infernales. Los Quaternuli son un tractatus que describe la Virtud Infernal: Incantación, con una Calidad de 13. La Incantación es una Habilidad sobrenatural Infernal (véase Realms of Power: The Infernal, página 104) que otorga el Método impío: Incantación. Corre el rumor de que David está escribiendo un segundo libro que detalla un Poder impío. La combinación de ambos, el Método impío y un Poder impío, puede causar efectos ruinosos."
+    }
+   ],
+   "id" : "e-herejia",
+   "n" : "Herejía",
+   "pags" : "101-102"
+  },
+  {
+   "pags" : "102",
+   "n" : "Comentarios de lecciones",
+   "bloques" : [
+    {
+     "h" : "Comentarios de lecciones"
+    },
+    {
+     "p" : "Un personaje docente puede querer valerse de un escriba para registrar sus lecciones académicas. Estos apuntes pueden encuadernarse en un tractatus que ofrezca comentarios sobre la Habilidad académica que enseñaba el maestro. Si se hace en la misma estación en que el personaje enseña, tanto el personaje docente como el escriba se consideran en trabajo y reciben puntos de experiencia de exposición por la estación (ArM5, página 165). Al final de la estación, el escriba produce un tractatus con una Calidad igual a la Comunicación del personaje docente más la mitad de la puntuación del escriba en Profesión (Escriba)."
+    },
+    {
+     "f" : "Calidad del comentario de lecciones: Comunicación del maestro + Profesión (Escriba) del escriba/2"
+    },
+    {
+     "p" : "Un personaje puede dedicar luego una estación adicional a revisar su comentario de lecciones. Es algo parecido a glosar un texto (véase Covenants), pero con más reescritura. Al terminar, la calidad del tractatus aumenta en uno. También se aplican las bonificaciones de las Virtudes relativas a la escritura."
+    },
+    {
+     "f" : "Calidad del comentario de lecciones revisado: Calidad original + 1 + bonificaciones de las Virtudes"
+    },
+    {
+     "p" : "Los comentarios de lecciones nunca alcanzarán la calidad de un tractatus escrito por el propio hombre de escuela. La ventaja es que no cuentan para el número de tractatus ordinarios que un personaje puede escribir. Un personaje puede producir un número de comentarios de lecciones igual a su puntuación en la Habilidad académica correspondiente. Por ejemplo, un erudito con Artes Liberales 4 puede escribir 2 tractatus y producir 4 comentarios de lecciones."
+    },
+    {
+     "p" : "A veces las Habilidades arcanas se enseñan del mismo modo que las Habilidades académicas. Si un maestro, mundano o magus, enseña una Habilidad arcana a más de un estudiante, puede valerse de un escriba para hacer un comentario de lecciones. La enseñanza de las Artes herméticas es mucho más interactiva, y de esas estaciones de instrucción no pueden hacerse comentarios."
+    }
+   ],
+   "id" : "e-comentarios"
+  },
+  {
+   "pags" : "103",
+   "id" : "e-reputaciones",
+   "bloques" : [
+    {
+     "h" : "Reputaciones académicas"
+    },
+    {
+     "p" : "A medida que un erudito aumenta sus conocimientos, también aumenta su reputación en el mundo académico. Como los intereses académicos se extienden más allá de los círculos educativos, la reputación de un hombre de escuela influye en el mundo secular y atrae su atención. Las Reputaciones académicas pueden ser buenas y malas, y un personaje puede tener a la vez una Buena y una Mala Reputación académica. Pedro Abelardo, por ejemplo, habría tenido a la vez una excelente Buena Reputación académica: Lógico y una considerable Mala Reputación: Discutidor."
+    },
+    {
+     "p" : "Todo personaje que recibe educación institucional durante la creación de personaje tiene una puntuación de Buena Reputación académica de 0. Los personajes con la Virtud Famoso pueden, con el acuerdo de la compañía, tener una Reputación académica inicial de 4. Para la mayoría de los personajes, los que no siguen una carrera académica, esta Reputación es insignificante y no hace falta anotarla. Es vital para los personajes con vocación académica, y puede interesar a cualquier personaje hermético que trate con personajes escolásticos. Una Reputación académica se acumula como una Habilidad, aumentada por puntos de experiencia obtenidos únicamente mediante hechos académicos. Los puntos de experiencia de Reputación académica no pueden usarse para otra cosa que para subir Reputaciones académicas."
+    },
+    {
+     "p" : "Una Buena Reputación académica aumenta mediante el estudio. Cada vez que un personaje hace cualquiera de las cosas siguientes, gana un punto de experiencia de Reputación académica:"
+    },
+    {
+     "l" : [
+      "Escribir una summa cuyo nivel sea igual a la mitad de la puntuación de la Habilidad correspondiente",
+      "Escribir un tractatus",
+      "Escribir dos comentarios de lecciones",
+      "Traducir al latín un texto académico",
+      "Aumentar su puntuación en Artes Liberales, Philosophiae, Teología o Ley civil y canónica (véase más abajo la excepción para la Ley común)",
+      "Glosar un texto que se utiliza en el plan de estudios de una escuela",
+      "Ser aceptado como estudiante por una escuela o un maestro",
+      "Obtener un puesto docente",
+      "Obtener un cargo eclesiástico",
+      "Hacer algo académico que la compañía juzgue excepcionalmente notable durante una aventura"
+     ]
+    },
+    {
+     "p" : "Un personaje formado en Ley común gana un punto de experiencia de Reputación académica por escribir una summa o un tractatus sobre la Ley común y por aumentar su puntuación en esa Habilidad. Sin embargo, esto solo se aprecia en Inglaterra. Un personaje así debería tener una segunda Buena Reputación académica que abarque su reputación en Inglaterra."
+    },
+    {
+     "p" : "Algunos ejemplos de Buenas Reputaciones académicas son: Buen lógico, Buen gramático, Buen disputador, Aprendiz veloz, Escritor prolífico, Lector cautivador, Platonista fervoroso, Aprendiz entusiasta y Alumno apasionado."
+    },
+    {
+     "p" : "Las injurias se oyen más alto que los elogios, y es fácil ganar una Mala Reputación académica. La lista siguiente describe diversos actos y los puntos de experiencia resultantes que aumentan una Mala Reputación académica. Los narradores pueden aumentar el número de puntos de experiencia si el acto es especialmente infame o se repite con frecuencia."
+    },
+    {
+     "l" : [
+      "Verse obligado a dejar un puesto académico otorga 5 puntos de experiencia",
+      "No escribir una summa en un plazo de cinco años otorga 5 puntos de experiencia",
+      "No escribir un tractatus o un comentario de lecciones en un plazo de dos años otorga 1 punto de experiencia",
+      "Perder un beneficio o una prebenda clerical otorga 5 puntos de experiencia",
+      "Perder un cargo clerical otorga 10 puntos de experiencia",
+      "Ser sorprendido en actividades inmorales otorga al menos 5 puntos de experiencia.",
+      "Estancarse otorga a un personaje 1 punto de experiencia por año. Un personaje se estanca cuando no hace nada para avanzar en su erudición. Si pasa un año y el personaje no gana ningún punto de experiencia para una Buena Reputación académica, gana 1 punto de experiencia para una Mala Reputación académica"
+     ]
+    },
+    {
+     "p" : "Algunos ejemplos de Malas Reputaciones académicas son: Matemático mediocre, Astrónomo mediocre, Estudiante discutidor, Estudiante distraído, Absentista, Disputador beligerante, Escritor reacio y Caligrafía miserable."
+    },
+    {
+     "p" : "Estudiar, aumentar o escribir sobre las Artes herméticas no otorga puntos de experiencia de Reputación académica, por lo que la mayoría de los magi desdeña cualquier Buena Reputación académica que pueda tener. La Reputación académica de una maga no pesa en ninguna reunión hermética. Sin embargo, algunos magi sí cultivan intereses eruditos, con la consiguiente ganancia de Reputación académica, en especial los magi de la Casa Jerbiton. Los que lo hacen obtienen los mismos beneficios que los académicos corrientes a medida que aumentan su Reputación académica."
+    }
+   ],
+   "n" : "Reputaciones académicas"
+  },
+  {
+   "pags" : "103-104",
+   "n" : "Disputatio",
+   "id" : "e-disputatio",
+   "bloques" : [
+    {
+     "h" : "Disputatio"
+    },
+    {
+     "p" : "Una disputatio (plural, disputationes) es un estilo de debate o disputa verbal sumamente formal que los escolásticos usan como ejercicio de entrenamiento para los estudiantes y en combates de esgrima dialéctica entre eruditos consumados. Basándose en los escritos retóricos de Cicerón, dos contendientes sostienen un argumento estructurado para demostrar un punto, una opinión o una cuestión académica. Todo erudito universitario participa en disputationes, y algunos han alcanzado gran renombre por su habilidad en estos debates teóricos."
+    },
+    {
+     "p" : "Los académicos usan las disputationes en ambientes académicos. Hay tres tipos de disputationes: epidícticas, que intentan elogiar o empañar a un adversario; deliberativas, que expresan un punto de vista u opinión; y forenses, usadas en lo judicial para acusar o defender en una cuestión legal. Un magister engreído podría entablar una disputatio epidíctica con un profesor recién llegado para mostrar al cuerpo estudiantil que él sigue siendo el instructor más prestigioso; los estudiantes avanzados de teología podrían tener una disputatio deliberativa sobre si los animales tienen alma; y un magister acusado podría tener una disputatio forense con los dirigentes de su universidad para defenderse de cargos de adulterio."
+    },
+    {
+     "p" : "El primer contendiente se llama el oponente, el defensor, el respondiente, y ambos contendientes se llaman disputadores. Los disputadores debaten hasta que uno demuestra que el argumento del otro es inadecuado o erróneo, derrotando así a su rival y ganando la disputatio. Toda disputatio tiene un juez, alguien más versado en el tema que se va a disputar: un estudiante mayor en las disputas de clase, un magister anciano en las disputationes de profesores o un juez experimentado en los debates forenses. Este juez plantea entonces una serie de preguntas pertinentes al tema disputado. El disputador elegido como oponente hace la primera declaración, a la que el respondiente replica en su defensa. Luego el respondiente ofrece su contraargumento, y el oponente le responde."
+    },
+    {
+     "p" : "Este intercambio de la declaración del oponente y la réplica del respondiente, y de la declaración del respondiente y la réplica del oponente, constituye un intercambio de la disputatio. Una vez terminado, el juez plantea una segunda pregunta y los disputadores emprenden un segundo intercambio. Las disputationes tienen un número fijo de preguntas, determinado de antemano y que suele ser de siete, nueve o doce. Mecánicamente, ambos intercambios se tratan como una ronda, aunque es una abstracción para regir el ritmo de la disputatio, pues cada declaración y su refutación podrían llevar varios minutos. El intercambio empieza cuando el oponente hace su primera declaración y termina cuando se defiende de la declaración del respondiente."
+    }
+   ]
+  },
+  {
+   "n" : "Disputatio básica",
+   "bloques" : [
+    {
+     "h" : "Disputatio básica"
+    },
+    {
+     "p" : "En la quinta edición de Ars Magica, una disputatio se resuelve muy parecido a un Certamen entre magi. Los disputadores intentan desgastar los argumentos de su adversario y dejar simbólicamente «inconsciente» su argumento lógico. Los argumentos de un disputador tienen 5 niveles de Fatiga, igual que el personaje. Cuando un disputador ha perdido esos 5 niveles de Fatiga, su adversario gana. Pero solo el argumento cae inconsciente."
+    },
+    {
+     "p" : "Una disputatio depende de cinco totales generados para cada disputador. Estos totales se generan combinando una Característica concreta con una Habilidad concreta. La Habilidad depende del tema debatido e incluye Artes Liberales, Philosophiae, Teología y Ley civil y canónica. A diferencia del Certamen, las disputationes no tienen Total de Iniciativa, pues el oponente y el respondiente se determinan antes de que empiece la disputatio. El oponente suele elegirse porque es el favorito del juez o del público, o porque tiene una Buena Reputación académica más alta que el erudito elegido como respondiente."
+    },
+    {
+     "f" : "Total de Ataque: Comunicación + Habilidad + dado de estrés"
+    },
+    {
+     "f" : "Total de Defensa: Percepción + Habilidad + dado de estrés"
+    },
+    {
+     "f" : "Ventaja de Ataque: Total de Ataque – Total de Defensa (si el Total de Ataque es mayor)"
+    },
+    {
+     "f" : "Total de Debilitamiento: Inteligencia + Ventaja de Ataque"
+    },
+    {
+     "f" : "Total de Resistencia: Presencia + Reputación académica positiva más alta"
+    },
+    {
+     "p" : "Los niveles de Fatiga perdidos no son fatiga real para los personajes, pero imponen las penalizaciones normales a su disputatio como si fueran fatiga corriente. Ciertas Virtudes y Defectos influyen en las disputationes, y solo en las disputationes, del modo siguiente:"
+    },
+    {
+     "l" : [
+      "Defecto en el Habla penaliza el Total de Ataque con –2",
+      "Perspicaz reduce en un punto las penalizaciones por niveles de Fatiga perdidos",
+      "Endeble penaliza las tiradas con un –1 acumulativo a partir de la primera ronda de la disputatio",
+      "Pedagogo suma +3 al Total de Ataque de una disputatio deliberativa",
+      "Ininteligible penaliza el Total de Ataque con –6",
+      "Alentador suma +3 al Total de Ataque de una disputatio epidíctica",
+      "Mirada penetrante suma +3 al Total de Debilitamiento",
+      "Maña con (Habilidad) suma +2 a la tirada, si la Virtud coincide con la Habilidad de la disputatio; es solo el efecto normal de la Virtud",
+      "Déficit de Atención penaliza el Total de Defensa con –3",
+      "Voluntad de Hierro suma +3 al Total de Resistencia"
+     ]
+    },
+    {
+     "p" : "El oponente calcula su Total de Ataque y lo compara con el Total de Defensa del respondiente. Si el Total de Ataque es mayor, aplica su Total de Debilitamiento contra el Total de Resistencia del respondiente para determinar si este pierde algún nivel de Fatiga simbólico. Luego el respondiente calcula su Total de Ataque y lo compara con el Total de Defensa del oponente, siguiendo el mismo procedimiento descrito arriba para determinar si el oponente pierde niveles de Fatiga. Cuando un disputador ha perdido todos sus niveles de Fatiga simbólicos, ha perdido la disputatio."
+    },
+    {
+     "p" : "Una disputatio termina cuando uno de los disputadores pierde todos sus niveles de Fatiga, o al llegar al número de intercambios acordado. Si al terminar la disputatio ninguno de los disputadores ha perdido todos sus niveles de Fatiga, gana el que haya perdido menos niveles de Fatiga. Si ambos han perdido el mismo número de niveles de Fatiga, la disputatio termina en tablas, sin que ninguno obtenga una victoria decisiva."
+    },
+    {
+     "p" : "Al final de la disputatio, ambos contendientes deben hacer una tirada de Vitalidad + dado de estrés para ver si han perdido fatiga real y si, a causa de la disputatio, han llegado a agotarse en exceso. El Factor de Dificultad es el número de intercambios (rondas) de la disputatio. Esta fatiga perdida es real, no simbólica como la que se pierde durante una disputatio, y una tirada fallida supone la pérdida de 1 nivel de Fatiga a largo plazo. Una pifia en esta tirada añade más pérdidas de niveles de Fatiga a largo plazo, 1 por cada 0 en los dados de pifia. Esto es importante si alguno de los contendientes participa a continuación en una segunda disputatio inmediata. Tanto los niveles de Fatiga a largo plazo «reales» como los niveles de Fatiga «simbólicos» aplican penalizaciones a las tiradas de la disputatio."
+    },
+    {
+     "f" : "Comprobación de sobreesfuerzo en la disputatio: Vitalidad + dado de estrés vs. Factor de Dificultad igual al número de rondas de la disputatio"
+    }
+   ],
+   "id" : "e-disputatio-basica",
+   "pags" : "104"
+  },
+  {
+   "pags" : "104-105",
+   "bloques" : [
+    {
+     "h" : "Disputatio avanzada"
+    },
+    {
+     "p" : "Como las disputationes se usan en gran variedad de situaciones, el narrador puede imponer modificadores especiales a los contendientes. El modificador más común es que el juez declare que los contendientes de una disputatio deben hacer declaraciones sumamente precisas, que muestren su conocimiento del tema argumentado. Cada Total de Ataque debe superar un Factor de Dificultad, fijado por el narrador para expresar la dificultad de las declaraciones. Los Totales de Ataque que queden por debajo del Factor de Dificultad se consideran declaraciones incorrectas que el respondiente no necesita refutar, con lo que la parte de la ronda correspondiente al oponente se desperdicia. El Factor de Dificultad podría ser 6 en una disputatio deliberativa entre simples estudiantes, 9 en una entre bachilleres, o 12 para un candidato que disputa con sus maestros para obtener su licencia (véase más abajo). Las disputationes forenses suelen tener un Factor de Dificultad así, cuyo valor depende del delito del acusado."
+    },
+    {
+     "p" : "Otra variación extraña es que, en las disputationes epidícticas y deliberativas, el juez puede pedir preguntas del público para sustituir una o más de las suyas. En ese caso, el narrador genera un Total de Ataque contra el Total de Defensa del oponente, determina una ventaja y procede como de costumbre. Luego hace lo mismo con el respondiente. Ninguno de los disputadores puede devolver una declaración al público, lo que en la práctica significa que ambos deben sufrir «ataques» gratuitos del público. Un intercambio termina cuando ambos disputadores se han defendido."
+    },
+    {
+     "p" : "En Adviento y Cuaresma, las universidades celebran disputationes públicas. Tanto el oponente como el respondiente atienden las preguntas del público, una tras otra, sin ofrecer réplica ni contraargumento a la sucesión de preguntas. Estas disputationes, que se celebran en ambientes académicos, en universidades o escuelas catedralicias, duran todo el día. Gana el disputador que aguanta más."
+    },
+    {
+     "p" : "Para determinar los Totales de Ataque y de Debilitamiento de un público, los únicos totales de disputatio que importan puesto que no responde a declaraciones, ten en cuenta que un público típico estará lleno de hombres de escuela —colegas maestros y estudiantes— y no de la chusma común que evoca la idea de una multitud medieval. Tira un dado de estrés (sin pifia) para determinar el Total de Ataque. Suma 6 en una disputatio deliberativa, la situación más común en la que un juez podría pedir preguntas del público, y suma 3 en las disputationes epidícticas. Suma un modificador adicional de +3 en las disputationes de Adviento y Cuaresma, a las que asiste mucha gente. El narrador puede hacer tiradas nuevas para cada «ataque» y cada ronda, si lo desea, o conservar los valores existentes. En el juego, esto significaría que un miembro del público hace más de una pregunta antes de que el juez elija a otro."
+    },
+    {
+     "p" : "Por último, el examen privado de un candidato a graduado es una disputatio contra un tribunal de magisters. Él es el respondiente en esta disputatio y debe defender sus declaraciones ante los magisters reunidos. No tiene que ganar la disputatio, pero debe conseguir mantener su argumento «consciente» hasta el último intercambio. Tras esta primera disputatio, debe disputar con los demás maestros hasta que todos lo hayan interrogado. Es un ejercicio agotador que solo supera una cuarta parte de los candidatos que reúnen los requisitos. En términos de juego, el narrador debe determinar el número de magisters del tribunal (de cuatro a ocho) y el número de intercambios en que cada uno se enfrentará al personaje (de siete a diez). Superar la comprobación de sobreesfuerzo en la disputatio cobra una importancia capital a medida que el candidato pasa de un maestro al siguiente."
+    },
+    {
+     "p" : "Las disputationes son exhibiciones vistosas y flagrantes, entretenidas e instructivas, pero no cambian los códigos legales ni las leyes. Los funcionarios de la Iglesia y los potentados seculares tienen procesos mucho más exigentes y lentísimos para tales cambios y, aunque puede influirles un argumento dramático, acabarán promulgando leyes basadas en otros criterios."
+    },
+    {
+     "p" : "Los personajes deberían recibir algún beneficio por participar en una disputatio y ganarla. El ganador de una epidíctica o una deliberativa recibe un punto de experiencia con el que puede aumentar una Buena Reputación académica positiva, o bien obliga al perdedor a ganar un punto de experiencia que se aplicará a una Mala Reputación académica. El ganador de una disputatio forense demuestra su causa, ya sea su inocencia o la culpabilidad de otro. Las recompensas de puntos de experiencia por disputatio no deben concederse más de una vez por estación."
+    },
+    {
+     "p" : [
+      "La Casa Tytalus tiene también un sistema de debate, perfeccionado con el tiempo, por el que goza de fama de contar con los mejores debatientes de la Orden de Hermes. Este sistema, detallado en el capítulo de Tytalus de Houses of Hermes: Societates, es similar al sistema académico de la disputatio, pero no es una copia exacta. Gracias a este sistema más flexible, un magus Tytalus puede argumentar al instante al estilo de los académicos. Lo contrario no es cierto: un hombre de escuela formado solo puede argumentar en el tipo de disputatio que se detalla aquí.",
+      "Si un personaje académico y un personaje Tytalus llegan a entablar un debate, deja que cada uno use su estilo de debate. Calcula los Totales de Debate del personaje Tytalus según las reglas de Houses of Hermes: Societates. Usa las reglas de disputatio de aquí para calcular los Totales de Disputatio del personaje académico. Desarrolla el debate de la manera habitual, de un lado a otro, permitiendo que el personaje Tytalus cambie sus tácticas de debate. El académico está limitado a su estilo más rígido.",
+      "Como las disputationes son situaciones sociales, el Don de una maga puede penalizar su trato con agentes mundanos. Los narradores deben determinar si procede una penalización de –3, según la situación. Sin duda procede si la disputatio se celebra ante un público. Si se celebra solo ante un juez, acostumbrado al disputador con el Don, la penalización puede ignorarse."
+     ],
+     "caja" : "Las disputationes de los hombres de escuela y los debates de la Casa Tytalus"
+    }
+   ],
+   "id" : "e-disputatio-avanzada",
+   "n" : "Disputatio avanzada"
+  },
+  {
+   "pags" : "105",
+   "bloques" : [
+    {
+     "h" : "Universidades concretas"
+    },
+    {
+     "p" : "Las cuatro universidades más grandes y famosas de Europa Mítica son Bolonia, París, Oxford y Montpellier. Existen varias universidades menores y se fundarán muchas más en un futuro cercano. En 1220, las universidades menores son Salerno, Reggio y Arezzo en Italia, Palencia y Salamanca en España, y Cambridge en Inglaterra. Aunque son más pequeñas que las cuatro más famosas, no son mezquinas, y varios cientos de estudiantes asisten a sus lecciones."
+    }
+   ],
+   "id" : "e-especificas",
+   "n" : "Universidades concretas (introducción y comparativa)"
+  },
+  {
+   "pags" : "105-108",
+   "n" : "París",
+   "bloques" : [
+    {
+     "h" : "París"
+    },
+    {
+     "p" : "Los parisinos afirman que la Universidad de París la fundó Carlomagno como una prolongación de su Escuela Palatina, y que el fantasma de su profesor más famoso, el inglés Alcuino de York, sigue rondando las aulas. No les gusta que les recuerden que la Escuela Palatina estaba en Aquisgrán, no en París. En el siglo XI, París era famosa por tres escuelas, cada una con su propia sucesión de maestros dinámicos: la escuela catedralicia de Notre Dame, dirigida por Guillermo de Champeaux; la colegiata de Santa Genoveva, donde enseñó Pedro Abelardo; y la iglesia de los canónigos regulares de San Víctor. La escuela catedralicia fue ganando popularidad hasta superar a las otras dos, que dejaron de atraer estudiantes a medida que prosperaba aquella. París era una ciudad de maestros, y fue su gran número, unido al éxito de la escuela catedralicia, lo que condujo a la universidad."
+    },
+    {
+     "p" : "Los maestros, que primero enseñaban en la isla de la Cité, una isla del río Sena en pleno centro de París, se trasladaron para evitar el control dominante del canciller del obispo. Cruzaron a la orilla izquierda y viven en una zona llamada calle del Fouarre, «la calle de la paja», por la paja que cubre el suelo de las aulas de los maestros. Esta parte de París, un conjunto destartalado de casas apiñadas y callejas retorcidas, pronto se llamará el Barrio Latino por el zumbido perpetuo de los estudiantes hablando."
+    },
+    {
+     "p" : "A diferencia del sur, con su actitud permisiva, la Universidad de París es conservadora, hierática y dogmática. Centrada en la teología, es casi una prolongación de la Iglesia y, aunque lucha por su autonomía, adopta actitudes muy parecidas a las de los eclesiásticos. Como sus predecesores, muchos de los maestros son miembros regulares del clero, sacerdotes que se han consagrado a la enseñanza. No perpetúan las ambiguas afiliaciones clericales de los estudiantes, sino que toman las órdenes sagradas y reciben beneficios. De hecho, ningún maestro residente de la Universidad de París puede cobrar de la matrícula de los estudiantes, y cada uno recibe sus ingresos mediante beneficios concedidos por el obispo."
+    },
+    {
+     "p" : "París es una universidad de maestros, que dictan las reglas para sí mismos y para sus estudiantes. En París hay cuatro facultades: las de Artes, Teología, Derecho y Medicina. De las cuatro, París es más conocida por formar teólogos, y la única licencia doctoral que concede es la de doctor in theologia. Aunque se presenta como la universidad ideal, no se enseña todo curso de instrucción ni se emplea todo texto fuente disponible. En 1219 se prohibió a los maestros enseñar derecho civil, vetado por el papa Honorio III, molesto por la creciente popularidad de esa materia. También se ha prohibido a la universidad enseñar el Nuevo Aristóteles, y prefiere su plan de estudios más conservador."
+    },
+    {
+     "p" : "Más de 5.000 estudiantes asisten a la universidad. Se dividen en cuatro naciones: Francia, Normandía, Picardía y la nación de Inglaterra, que incluye a los estudiantes alemanes y a los que proceden de cualquier región no cubierta por las otras tres. Su estructura y sus responsabilidades reflejan las de sus hermanos boloñeses, pero no tienen el poder político que tienen los estudiantes del sur. Los maestros han ganado la batalla entre el gremio de estudiantes y el gremio de maestros, y mantienen celosamente su ventaja. Existen unos pocos hospicios, todos para estudiantes eclesiásticos. Además de los hospicios dominicos, están Saint-Thomas du Louvre, Saint-Honoré y Dix-huits («Los Dieciocho»)."
+    },
+    {
+     "p" : "En 1200, un terrible brote de rivalidad entre la ciudad y la universidad se saldó con la muerte de varios estudiantes y ciudadanos, el caso más grave hasta la fecha. Los maestros buscaron la protección de la corona y se les concedió el derecho a suspender las lecciones y dejar de enseñar si consideraban que los funcionarios de la ciudad vulneraban sus derechos. Esto ha dejado un resentimiento persistente, en especial en el preboste de París, el principal burgués, y en el canciller de Notre Dame, Phillipus de Grevia. El canciller tiene el poder de conferir grados y de excomulgar a los miembros de la universidad, y usa esos derechos para mantener su influencia sobre los maestros universitarios. Estos, a su vez, buscan la protección imperial y papal contra el abuso que el canciller hace de sus privilegios. En 1220, un decreto papal ha exigido que el canciller conceda los grados basándose únicamente en la recomendación de los maestros, y ha declarado que está obligado a seguir sus recomendaciones. Esto no ha hecho sino agravar la tensión."
+    },
+    {
+     "p" : "Otra fuente de conflicto son los frailes dominicos recién llegados, que viven aparte en hospicios privados pero estudian los mismos textos con los mismos maestros. Los dominicos son extremadamente ortodoxos en sus opiniones y se atienen estrictamente a la autoridad papal y a las reglas de su Orden. Están siempre dispuestos a criticar a un profesor que intente incorporar a sus lecciones ideas posiblemente heréticas."
+    },
+    {
+     "h" : "Una saga en París"
+    },
+    {
+     "p" : "Las partidas ambientadas en París se verán afectadas por la tensión constante entre los estudiantes y los ciudadanos. Aunque ha remitido desde su punto álgido, siguen estallando pequeñas escaramuzas entre estudiantes y ciudadanos. El Barrio Latino atraerá sin duda la atención de los magi vecinos, pues es un lugar de libros y saber. También es un lugar de bebida y juego, hogar de ladrones y prostitutas. Los personajes jugadores de visita están expuestos a todo tipo de alborotos urbanos en las calles casi sin ley de París por la noche."
+    },
+    {
+     "p" : "Maestros y estudiantes están repartidos por el Barrio Latino, regidos solo por su adhesión personal a los estatutos de la universidad. Los personajes podrían querer contratar a uno como preceptor personal. Como los estudiantes avanzados imparten las lecciones extraordinarias, sobre todo las que tratan de alquimia y astrología, sus residencias personales son un cebo tentador para los personajes herméticos interesados en esas artes. Si el canciller conoce a los personajes jugadores, podría reclutarlos para sus nefandos planes de desacreditar a los maestros de la universidad. Agitar las calles es fácil; desacreditar a un maestro es más complicado, aunque un magus puede tener los medios para hacerlo. Por otro lado, los maestros podrían buscar ayuda mágica en sus luchas contra el canciller y el preboste, pues la ayuda del rey y la del papa suele tardar en llegar y a veces es ineficaz."
+    }
+   ],
+   "id" : "e-paris"
+  },
+  {
+   "n" : "Bolonia",
+   "id" : "e-bolonia",
+   "bloques" : [
+    {
+     "h" : "Bolonia"
+    },
+    {
+     "p" : "Según la leyenda, la Universidad de Bolonia fue fundada en 433 por el emperador Teodosio II, que concedió a un grupo de maestros el derecho a enseñar. Las instituciones de enseñanza privadas nunca se extinguieron en el norte de Italia, y muchas ciudades del norte mantenían una tradición de escuelas municipales dirigidas por instructores privados. Bolonia siempre ha tenido fama por el estudio de las artes liberales, pero fue el énfasis en el derecho, que se desarrolló en el siglo XI, lo que de verdad puso a la universidad en el mapa, de la mano de dos figuras importantes: el jurista Irnerio y el monje Graciano."
+    },
+    {
+     "p" : "Muchas ciudades italianas siguieron usando el derecho romano como base de su sistema jurídico. En 1135, las Pandectas de Justiniano, una colección exhaustiva de códigos legales, se descubrieron en Amalfi. Otros códigos legales, traídos de Rávena, llegaron a Bolonia, donde Irnerio empezó a enseñarlos a sus estudiantes. Carismático e intelectual, Irnerio fue el primero en enseñar el Corpus Iuris Civilis, la colección completa del derecho romano tal como se practicaba en el Imperio, centrándose en la sección más gruesa e importante, llamada el Digesto. Por la misma época, el monje benedictino Graciano completó su Decretum, una colección similar de leyes eclesiásticas. Acudieron manadas de estudiantes para estudiar derecho civil o canónico, y empezó la fama de Bolonia como la mejor escuela de derecho de Europa Mítica."
+    },
+    {
+     "p" : "En comparación con las escuelas del norte, Bolonia se tiene por una escuela de espíritu libre, laxa y revolucionaria: una escuela de laicos. Es un conjunto de universidades y naciones, todas unidas por el objetivo común de la educación. Es una universidad dirigida por estudiantes, y las naciones estudiantiles toman muchas de las decisiones de la universidad. Los maestros no están del todo a su merced: en Bolonia existe desde hace tiempo un gremio de maestros que se enfrentó a los gremios de estudiantes en cada recodo del camino de su desarrollo. Los gremios de estudiantes son enormes, y su terrible amenaza de boicot y de marcha se impuso al gremio más pequeño de los maestros."
+    },
+    {
+     "p" : "Hay muchas naciones estudiantiles en Bolonia, de las cuales las dos principales son la Ultramontana, de los estudiantes de más allá de los Alpes, y la Citramontana, formada por las naciones de lombardos, toscanos y romanos, esta última con los campanios. Los estudiantes boloñeses no se unen a una nación, pues ya están protegidos por los derechos urbanos que les confiere su ciudadanía. La proporción de estudiantes por maestro es grande, a veces de cien a uno, y aunque nunca hay tantísimos maestros enseñando, asisten literalmente miles de estudiantes. Los gremios de estudiantes y de maestros han llegado a una alianza incómoda, aceptando las necesidades del otro. Sin embargo, a la menor provocación, cualquier nación estudiantil está lista para huir de Bolonia y llevarse a otra parte su colección de estudiantes."
+    },
+    {
+     "p" : "Bolonia tiene una Facultad de Derecho, en la que se enseñan tanto el derecho civil como el canónico, y una Facultad de Artes y Medicina. La universidad no enseña teología, cuya importancia ha sido sustituida por el énfasis en el derecho canónico. Todos los maestros son ciudadanos boloñeses, una de las vías por las que el obispo y su canciller compiten por el control de la universidad. Mientras que las naciones estudiantiles son verdaderamente democráticas, y cada semestre los estudiantes eligen un procurador que los dirija, los maestros se rigen por un monopolio. Eligen quién llega a ser profesor y mantienen tan corta como pueden la rienda de su organización. Aun así, tienen en cuenta la opinión de los estudiantes, pues una elección impopular podría provocar un alboroto."
+    },
+    {
+     "p" : "La enseñanza se concentra en torno a la gran catedral de San Pietro, situada en el centro de la ciudad amurallada. Casi 40.000 personas tienen a Bolonia por hogar, lo que la convierte en una de las mayores ciudades del occidente de Europa Mítica. La población crece y se extiende más allá de las murallas, recién terminadas. Casi 6.000 estudiantes viven en la zona norte de la ciudad. Durante las reuniones obligatorias de la universidad, se congregan en San Pietro, abarrotan la catedral y se desbordan por las calles."
+    },
+    {
+     "p" : "El actual rector de la Facultad de Artes es Boncompagno, un célebre retórico que ha escrito varios tractatus sobre diversas materias. Sigue vibrante y entusiasta pese a rondar los sesenta años, y está ahora a la cabeza de un tema muy debatido. Boncompagno opina que la universidad debería tener un «cuerpo» que albergue su «cabeza» intelectual, y propone a la universidad y al gobierno de la ciudad que levanten un edificio dedicado al saber. Se le opone por todos los frentes, pero Boncompagno es persistente."
+    },
+    {
+     "p" : "El rector de la Facultad de Derecho, Azo, ha muerto hace poco y aún no se ha elegido a su sustituto. Los dos favoritos son Accursio, un renombrado comentarista, y Odofredo, un gran debatiente. Ambos se han enriquecido enormemente con su cargo escolástico y poseen lujosas casas urbanas y extensas granjas fuera de las murallas. Sus colegas de facultad son reacios a nombrar a uno por encima del otro como rector, pues ambos son elecciones populares. Para zanjar la disputa, ambos han anunciado que escribirán un digesto completo, que incluirá todos los comentarios, glosas, notas y exposiciones legales anteriores sobre el derecho civil. En 1220, estos proyectos están en marcha."
+    },
+    {
+     "p" : "Al mismo tiempo, el podestà de Bolonia, Guglielmo de Pusterla, ha prohibido prestar juramento a organizaciones ajenas a la ciudad, e ilegalizado el juramento de matrícula que los estudiantes deben hacer a sus maestros. Desea que los maestros presten juramento a la ciudad, prometiendo no marcharse si lo hacen los estudiantes. Pero sin estudiantes los maestros no tienen ingresos y son reacios a hacer tal promesa al podestà. Han suplicado ayuda al papa, y Honorio III ha dicho a los eruditos que resistan al podestà por medios no violentos."
+    },
+    {
+     "h" : "Una saga en Bolonia"
+    },
+    {
+     "p" : "Las partidas ambientadas en Bolonia o cerca de ella podrían verse pronto envueltas en estas tensiones. La alianza es un tercero conveniente que cualquier facción estaría interesada en usar para resolver la disputa a su favor. Sorprendería que una alianza cercana no tuviera vínculos con la universidad, lo que convierte a los maestros de la universidad en los candidatos probables para pedir ayuda a los magi. Con su conocimiento rudimentario de los hechiceros eruditos, los maestros están seguros de que los magi pueden lanzar hechizos para hacer cambiar de opinión al podestà. Su problema podría resolverse con un ademán de la mano. Los magi, recordando su Juramento de Hermes, deberían mostrarse reacios a intervenir y alterar mágicamente la situación."
+    },
+    {
+     "p" : "El anuncio del papa Honorio III de que los maestros deben resistir por medios no violentos indica que la situación se ha vuelto violenta. Estudiantes armados luchan con los agentes del podestà y se ha derramado sangre en varias ocasiones. Recorrer de noche la zona norte de la ciudad es peligroso, y maestros y estudiantes podrían pedir a la alianza uno o dos guardias armados que los protejan. Es probable que prometan toda suerte de favores a cambio: copiar libros, dinero y otros regalos o servicios."
+    },
+    {
+     "p" : "Tanto Accursio como Odofredo podrían pedir ayuda para elaborar sus compilaciones. Ambos son ricos, poderosos y egocéntricos, y cualquiera de los dos podría pedir una ayuda que no es del todo ética. Ninguno comprende por completo la magia, así que sus peticiones podrían ser fantásticas. Odofredo podría pedir a los magi que atrapen a Accursio en un hechizo que lo suspenda en el tiempo, mientras que Accursio podría pedirles que se lleven mágicamente a Odofredo a Islandia, ganando tiempo mientras su rival vuelve a casa. Históricamente, Accursio fingió estar enfermo y se retiró a su granja cercana. Creyendo enfermo a su rival, Odofredo perdió el tiempo, con el plan de empezar su digesto en cuanto oyera que Accursio estaba lo bastante bien para trabajar. Accursio completó entonces su digesto bajo ese disfraz. En tu saga, Accursio podría pedir vivir con los magi y usar su biblioteca y su scriptorium para terminar su obra. Los agentes de Odofredo intentarían infiltrarse en la alianza para vigilar al erudito recluido."
+    },
+    {
+     "caja" : "La naturaleza de los estudiantes",
+     "p" : [
+      "Los ingleses son borrachos y cobardes; los franceses, orgullosos, blandos y afeminados; los alemanes, pendencieros y malhablados; los normandos, vanidosos y altivos; los de Poitou, traidores y avaros; los borgoñones, brutos estúpidos; los bretones, frívolos y volubles; los lombardos, avaros, rencorosos y malintencionados; los romanos, viciosos y violentos; los sicilianos, tiránicos y crueles; los de Brabante son ladrones y los flamencos, disolutos.",
+      "— Jacques de Vitry, comentando sobre los estudiantes que viven en el Barrio Latino a comienzos del siglo XIII"
+     ]
+    }
+   ],
+   "pags" : "108-109"
+  },
+  {
+   "id" : "e-montpellier",
+   "bloques" : [
+    {
+     "h" : "Montpellier"
+    },
+    {
+     "p" : "Montpellier tiene una larga historia como escuela de medicina, visitada por estudiosos errantes a lo largo de los siglos X y XI. Situada en el sur de Francia, goza de una ventaja geográfica que favorece el trato con los intelectuales judíos y árabes. Algunos dicen que la escuela se formó en el siglo VIII, cuando los sarracenos rechazados por Carlos Martel y en retirada dieron origen a la universidad. Ya sea por su situación o por su historia, Montpellier se apoya más en los textos árabes traducidos de Avicena que en las autoridades que emplean otras universidades, ya sea Galeno o Hipócrates."
+    },
+    {
+     "p" : "Montpellier se convirtió en feudo independiente de Francia en 1204, lo que la hace parecerse más a la organización dirigida por los estudiantes de Bolonia que a la escuela de maestros de París. Aunque se la conoce como universidad, no recibirá concesión papal ni fundación formal hasta 1289. La ciudad está gobernada por la familia de los Guillems, vasallos de los condes de Melgueil y firmes partidarios del papado. Esto refuerza aún más el parecido con Bolonia. La mayor parte del tiempo, los Guillems dejan que la universidad se gobierne a sí misma, siempre que mantenga los lazos debidos con el papa Honorio III."
+    },
+    {
+     "p" : "Montpellier cuenta con dos facultades, la de artes y la de medicina, y con tres naciones: Provenza, Borgoña y Cataluña. Ofrece algunos cursos de derecho civil, pero no tiene una facultad reconocida para esa rama del saber. El rector Bassianus hace lo posible por aumentar la reputación de la Facultad de Artes, pero es la Facultad de Medicina la que atrae a estudiantes de cerca y de lejos, y su fama como escuela de medicina por excelencia solo la rivaliza Salerno. En la actualidad, Montpellier no concede licencias a sus candidatos a maestro, aunque esta situación cambiará en 1220. Ahora mismo, el legado cardenal Conrado de Urach se encuentra en Montpellier, preparándose para anunciar los deseos del papa sobre unos estatutos concretos para la universidad. El obispo de Maguelona pasará a ser la única autoridad de la universidad y nombrará a un canciller que conceda las licencias a los candidatos idóneos. Hasta entonces, Guillem VIII había permitido que cualquiera enseñase medicina en Montpellier. El nuevo canciller contará con el consejo de los dos rectores de la universidad y de un procurador de una de las naciones de estudiantes."
+    },
+    {
+     "h" : "Una saga en Montpellier"
+    },
+    {
+     "p" : "Una saga ambientada en Montpellier en 1220 empezará sin duda por las repercusiones políticas de los anuncios del legado cardenal. Personajes universitarios y nobles buscarán a los magi para pedirles que ayuden a influir en esos nombramientos. Los Guillems incluso podrían pedir a los magi que hagan cambiar de opinión al legado cardenal. Aunque son partidarios del papa, los nuevos estatutos sacan por completo a la universidad de sus manos. El nombramiento de un único estudiante entre los cientos que viven en las tres naciones provocará sin duda un alboroto. La institución, antaño pacífica, es ahora un hervidero de maestros angustiados y estudiantes nerviosos."
+    },
+    {
+     "p" : "Montpellier es un centro de estudios médicos, y estos también influirán en la saga. Cada estudiante debe pasar un año estudiando anatomía, algo que se hace mejor con cadáveres. La ciudad solo permite a la universidad usar dos cadáveres al año, muchísimos menos de los necesarios, y los estudiantes han respondido comprando cuerpos ilegalmente para sus estudios. Los magi, sospechosos por su Don, son buscados con naturalidad. Los estudiantes esperan que los misteriosos personajes jugadores puedan ayudarles con su macabra necesidad."
+    },
+    {
+     "p" : "Basándose en las enseñanzas de Avicena, la facultad de medicina adopta un enfoque más práctico de la medicina y las enfermedades que el que otras universidades aplican a sus materias. Por ello, bien podrían descubrir una nueva plaga en sus primeras fases. Los magi herméticos pueden estar muy bien preparados para ocuparse de estas cosas, y la universidad podría mantener buenas relaciones con los magi por si surge algo así. Su apoyo se paga permitiendo a los magi usar la biblioteca de Montpellier: una gran colección de libros judíos, árabes, hebreos y latinos sobre medicina, artes liberales y diversos temas menos recomendables. En Montpellier se estudian tanto la alquimia como la astrología, lo que llena el registro de estudiantes de aspirantes a filósofos naturales."
+    }
+   ],
+   "n" : "Montpellier",
+   "pags" : "109-111"
+  },
+  {
+   "pags" : "111",
+   "id" : "e-oxford",
+   "bloques" : [
+    {
+     "h" : "Oxford"
+    },
+    {
+     "p" : "Aunque toda universidad tiene su propia leyenda de origen, ninguna se compara con los fantásticos mitos que se cuentan sobre la creación de Oxford. Tras sobrevivir a la caída de Troya, Bruto navegó hasta Inglaterra llevando consigo al rey Mempric y a un grupo de eruditos griegos. Se asentó un tiempo en Wiltshire antes de trasladarse a Oxford. La colonia prosperó y, en el siglo IX, fue reconocida legalmente por Alfredo el Grande, rey de Wessex. Son menos los que se molestan en refutar este mito que los de otras universidades, ya que Oxford no fue un gran centro de saber antes del siglo XIII ni tiene una catedral monumental, que fue el trampolín de la mayoría de las demás universidades medievales. Sean cuales sean sus orígenes, Oxford creció enormemente durante el siglo XII, cuando el rey Enrique II retiró el permiso a los estudiosos para cruzar el canal de la Mancha. En plena disputa con Tomás Becket, los maestros parisinos respaldaron al arzobispo expulsando de sus escuelas a todos los estudiosos ingleses. Varios viajaron a Oxford, entre ellos algunos profesores franceses."
+    },
+    {
+     "p" : "La universidad de Oxford se parece mucho a la de París: una universidad dirigida por los maestros que copia todos los estatutos, obligaciones y privilegios de la universidad francesa. Sin embargo, la mayor parte de la tensión que ocupa a la universidad de París no se da en Oxford, y existe una extraña armonía entre maestros y estudiantes, y entre la universidad y tanto la Iglesia como el rey. Esto no significa que nunca surjan tensiones, pero en conjunto la universidad vive en paz. Oxford tiene las cuatro facultades, cada una dirigida por un rector, y una de las cuatro ejerce de decano de la universidad. Tiene dos naciones: los Australes, que viven al sur del río Trent e incluyen a irlandeses y galeses, y los Borealis, norteños procedentes de más allá del río e incluidos los escoceses. No hacen falta naciones continentales, pues ni un solo estudiante procede de más allá del canal de la Mancha."
+    },
+    {
+     "p" : "Como no hay catedral, el canciller es en realidad un miembro de la universidad, por lo general el erudito más destacado, nombrado por el obispo de Lincoln. Al ser un hombre de la universidad, el canciller no está enfrentado con el decano, como ocurre en otras universidades, y, como Lincoln queda tan lejos de Oxford, tampoco suele estarlo con el obispo. El cargo de canciller se ha inventado hace poco y en 1220 aún no se ha cubierto. El primer canciller de Oxford, nombrado históricamente en 1221, será Robert Grosseteste, célebre erudito y matemático. Nacido en 1168, Grosseteste tiene 52 años y, históricamente, le espera una larga vida, llena de honores y logros por venir."
+    },
+    {
+     "p" : "El gran momento de conflicto tuvo lugar en 1209, cuando la mayoría de los estudiantes y maestros huyeron de Oxford y fundaron una nueva universidad en Cambridge. Las tensiones ya eran fuertes, pues el papa Inocencio III había excomulgado al rey Juan en 1208. Un año después, sin la protección de los sacerdotes, tres brujas infernalistas se colaron en la ciudad y sembraron semillas de maldad y lujuria. Al reconocer su naturaleza demoníaca, un joven estudiante mató a una de ellas, pero fue apresado por el alguacil, poseído, y una turba de ciudadanos furiosos. El joven fue encarcelado y el canciller exigió su liberación. Por ser estudiante, solo podía ser juzgado conforme al derecho canónico. El alguacil se negó y ahorcó al muchacho. Sin demora, la mayoría de la población escolar huyó a Cambridge. No regresaron hasta 1218, mucho después de que el rey Juan, de mala gana, se reconciliara con el papa y se levantara el entredicho. Sin embargo, había pasado tiempo suficiente para dar una base estable a la Universidad de Cambridge."
+    },
+    {
+     "h" : "Una saga en Oxford"
+    },
+    {
+     "p" : "Ambientar una saga en Oxford es ideal para los grupos que quieran explorar el entorno universitario sin la violencia frecuente que acosa a otras ciudades. Una saga así exploraría el saber, la relación entre la universidad y la alianza hermética, y la adaptación de partes interesantes de una organización a la otra. Sin miedo a las herejías, Oxford cuenta con gran número de filósofos naturales, cuya filosofía experimental podría atraer fácilmente la atención de un magus. Los filósofos naturales estarían ansiosos por examinar la biblioteca de una alianza, preguntándose si alguna de las extrañas obras de los magi podría ampliar su comprensión del mundo natural."
+    },
+    {
+     "p" : "Existe cierta tensión entre la ciudad y la universidad, y pueden producirse pequeños actos de violencia. Las agresiones más brutales se dan entre las dos naciones: los escoceses y los galeses no se llevan bien con los ingleses, y los irlandeses no se llevan bien con nadie. Históricamente, este conflicto llegó a ser tan grande que las dos naciones fueron abolidas en 1270. Si tu saga refleja la historia, son cincuenta años de peleas de taberna y duelos de espada a medianoche."
+    },
+    {
+     "p" : "Una saga también podría girar en torno a la extraña armonía que reina en Oxford. Quizá los mitos de origen sean ciertos y un persistente espíritu pagano difunda una sensación de paz e ilustración. Merlín profetizó que «la sabiduría florecería en Oxford», y tal vez aquel gran hechicero sabía algo que ahora permanece oculto. Oxford venera a santa María; podría ser la benevolencia de la santa lo que mantiene a salvo a la gente. Por otro lado, el demonio que estaba detrás de las brujas de 1209 podría estar arrullando a la población con una falsa sensación de seguridad, a la espera del momento de desatar nuevos estragos."
+    }
+   ],
+   "n" : "Oxford"
+  },
+  {
+   "n" : "Cambridge",
+   "bloques" : [
+    {
+     "h" : "Cambridge"
+    },
+    {
+     "p" : "Antes de la llegada de los maestros y estudiantes de Oxford en 1209, Cambridge era apenas un pequeño conjunto de escuelas de gramática y una escuela monástica. Estos instauraron enseguida los estatutos y cursos de su universidad, que echaron raíces tan firmes que la Universidad de Cambridge continuó después de que los estudiosos de Oxford regresaran a su casa en 1218. La matrícula descendió durante dos años, pero en 1220 crece de forma constante. Los regentes del rey Enrique III animan a los maestros parisinos a venir a enseñar a Cambridge, y muchos aceptan la oferta y el salario que la acompaña. La universidad está supervisada por el obispo de Ely, que la controla con más firmeza que su par, el obispo de Lincoln, a Oxford."
+    },
+    {
+     "p" : "En Cambridge no hay naciones de estudiantes y solo se imparten dos facultades: artes y teología. Aparte de eso, Cambridge se rige de forma muy parecida a su universidad hermana. Tanto el rey como el obispo hacen mucho por asegurar la pacífica continuidad de esta reciente tradición educativa."
+    },
+    {
+     "p" : "En el ámbito hermético, Cambridge es famosa por Schola Pythagoranis, una alianza jerbiton que existe en la ciudad desde hace casi un siglo. Los magi dicen que fueron decisivos para traer a la ciudad a los estudiosos de Oxford que huían en 1209, lo cual puede ser cierto. La alianza se gobierna como una escuela, sin edificio central, y los magi, aprendices y gente de la alianza viven en edificios separados por toda la ciudad. Los magi aceptan y enseñan a estudiantes sin el Don, sobre todo como ardid para que la población no sospeche su verdadera naturaleza, y algunos magi ejercen como maestros invitados para los estudiantes de Cambridge. La filosofía natural es un curso extraordinario muy popular que atrae al aula a filósofos naturales, hechiceros y algún que otro magus. La alianza insiste en que todos sus miembros tengan el Don Gentil y solo a regañadientes permite que visitantes con el Don estudien con ellos. Edward de Milton es el jefe nominal de Schola Pythagoranis, un archimago jerbiton y buen amigo del renombrado erudito Robert Grosseteste. Su registro personal de estudiantes muestra que Grosseteste estudió con él durante dos años, a finales del siglo XII."
+    }
+   ],
+   "id" : "e-cambridge",
+   "pags" : "111-112"
+  },
+  {
+   "pags" : "112",
+   "n" : "Salerno",
+   "bloques" : [
+    {
+     "h" : "Salerno"
+    },
+    {
+     "p" : "Salerno es más una escuela que una universidad, pues, pese a su tamaño y reputación, carece de las estructuras institucionales de las demás universidades. Durante los siglos IX y X, Salerno mantuvo un estrecho contacto con el Imperio bizantino, conservando su lengua y sus tradiciones griegas. Fundada en un lugar de aguas termales de virtudes curativas naturales, Salerno conserva en el siglo XIII la tradición médica de la antigua Roma. Se especializa exclusivamente en medicina y ofrece instrucción en otras materias solo como paso previo a la formación médica."
+    },
+    {
+     "p" : "Aunque es famosa y rivaliza con Montpellier como la escuela de medicina más renombrada de Europa Mítica, no es grande: solo tiene una docena de maestros y un par de cientos de estudiantes. Los maestros de Salerno prefieren las autoridades griegas a la sabiduría extranjera y basan sus lecciones en Galeno e Hipócrates. Sí utilizan los escritos médicos de Constantino el Africano, traducidos del árabe, pero ignoran otras fuentes árabes."
+    },
+    {
+     "p" : "Salerno es una excepción a la norma que prohíbe a las mujeres asistir a la universidad, y por ello cuenta con un grupo de mujeres que estudian medicina. Conocidas como «las Mujeres Salernitanas», este grupo es famoso como obstetras y cirujanas. Su habilidad ha atraído a su clima meridional a más de un enfermo del norte, y cuenta la leyenda que curaron a Roberto, duque de Normandía, de la grave herida que recibió en la Primera Cruzada."
+    },
+    {
+     "p" : "Salerno es una escuela estable y pacífica, que sufre la variedad habitual de problemas que afligen a las demás universidades, pero carece de la tensión que existe en Bolonia o en París. Las verdaderas pruebas de Salerno llegarán en 1224, si tu saga sigue la historia real, cuando Federico II de Nápoles instituya su Universidad de Nápoles y recurra a los maestros de Salerno para que enseñen en su nueva creación."
+    }
+   ],
+   "id" : "e-salerno"
+  },
+  {
+   "pags" : "112",
+   "n" : "Arezzo, Reggio y Vicenza",
+   "bloques" : [
+    {
+     "h" : "Arezzo, Reggio y Vicenza"
+    },
+    {
+     "p" : "Estas universidades italianas son pequeñas copias de la Universidad de Bolonia. Todas empezaron como escuelas municipales, pero se convirtieron en universidades cuando estudiosos boloñeses abandonaron su ciudad natal por diversas disputas y se establecieron en ellas. La Universidad de Vicenza tuvo una vida muy corta: comenzó en 1204 y terminó cuando los estudiosos regresaron a Bolonia en 1210. Reggio y Arezzo siguen existiendo y ambas compiten con Bolonia, intentando atraer a maestros y estudiantes de allí. Pero a ninguna de las dos le va especialmente bien. Ambas han conservado sus estatutos universitarios, aunque los volubles estudiosos boloñeses han vuelto desde entonces a su casa. Reggio está situada al noroeste de Bolonia y enseña exclusivamente derecho. Arezzo, fundada en 1215 justo al sur de Florencia, ofrece facultades de derecho, medicina y artes. Tanto Arezzo como Reggio son universidades dirigidas por los estudiantes, con estatutos similares a los de Bolonia."
+    }
+   ],
+   "id" : "e-arezzo"
+  },
+  {
+   "pags" : "112-113",
+   "bloques" : [
+    {
+     "h" : "Palencia y Salamanca"
+    },
+    {
+     "p" : "Las dos universidades españolas se diferencian de todas las demás porque ambas son instituciones reales, fundadas por un rey y supervisadas por su autoridad. La mezcla cultural de pensadores judíos, cristianos y musulmanes en España ha dado lugar a una larga tradición de maestros particulares y escuelas catedralicias. La mayor parte de las traducciones de fuentes extranjeras y antiguas se hicieron en España, antes de filtrarse a los demás centros intelectuales de Europa Mítica. Santo Domingo estudió teología en la escuela catedralicia de Palencia a finales del siglo XII. Los soberanos han concedido desde hace tiempo gran importancia a la educación personal, propia y de sus familias. Viendo la popularidad de otras universidades, los reyes de León y de Castilla han fundado universidades en sus reinos, convirtiendo en universidades propiamente dichas unas escuelas catedralicias ya famosas."
+    },
+    {
+     "p" : "Palencia fue fundada por el rey Alfonso VIII de Castilla en 1208, por lo que solo tiene una docena de años cuando comienza una saga canónica de Ars Magica. La mayoría de los profesores proceden de París y Bolonia, atraídos a Palencia por la invitación del rey y la promesa de un lucrativo salario docente. Tello, el obispo de Palencia, colabora con Alfonso para asegurar la estabilidad de su incipiente universidad. Palencia está organizada como una universidad dirigida por los maestros, aunque algunos de los máximos privilegios de estos quedan atenuados por el control del obispo. Tello se esfuerza por reducir la tensión habitual entre decano y canciller. Ha permitido que los maestros formen un consejo que asesora al canciller, pero este tiene la última palabra en cualquier asunto problemático."
+    },
+    {
+     "p" : "Palencia tiene tres facultades: artes, derecho canónico y teología. Las licencias las concede el obispo, por la autoridad real del rey. París y Bolonia consideran que estas licencias son inferiores a las suyas y no permiten que los maestros y doctores graduados en Palencia enseñen en sus universidades. El actual rey, Fernando III, querría cambiar esto y pide al obispo Tello que ruegue al papa Honorio III la autoridad papal para conceder licencias universales. Fernando pide también que una cuarta parte de los diezmos que recauda para la Iglesia se destine a pagar los salarios de los maestros. Al papa le interesa ayudar a Palencia, pues ve su ayuda como una extensión del poder papal, pero se muestra reacio a permitir licencias universales. París tiene el monopolio de los grados en teología y, como está tan estrechamente unida al papado, Honorio querría que siguiera siendo así."
+    },
+    {
+     "p" : "Salamanca es otra creación real, fundada por Alfonso IX de León en 1218. Su motivación fue egoísta: estaba cansado de ver cómo sus súbditos más instruidos abandonaban su ciudad para estudiar en otras universidades y rara vez volvían a su tierra. No le interesa la aprobación papal y concede las licencias solo por su propia autoridad. Salamanca la dirigen los maestros pero, como en Palencia, el poder de decisión último pertenece al canciller de la escuela catedralicia. En 1220, Salamanca no es próspera y apenas sobrevive a sus primeros años."
+    },
+    {
+     "p" : "En Salamanca se dan dos prácticas muy extrañas. Además de las facultades de artes, derecho y teología, la universidad ofrece un grado en música, que forma una facultad aparte del resto de las artes liberales. Otras universidades consideran dudoso y apenas práctico este grado, pues solo permite al estudioso enseñar en Salamanca. En segundo lugar, y más extraño aún, la universidad permite que las mujeres estudien junto a los hombres. Siguen sin poder estudiar derecho ni teología, aunque muchas se cuelan sin dificultad en las lecciones ordinarias, pero son plenamente acogidas en las facultades de artes y de música. Los estudiantes varones toman a veces esta acogida al pie de la letra y, como es natural, surgen problemas."
+    }
+   ],
+   "id" : "e-espana",
+   "n" : "Palencia y Salamanca"
+  },
+  {
+   "pags" : "113",
+   "n" : "Universidades futuras",
+   "id" : "e-futuras",
+   "bloques" : [
+    {
+     "h" : "Universidades futuras"
+    },
+    {
+     "p" : "París, Bolonia, Oxford y sus versiones menores han preparado el escenario para las universidades, y el siglo XIII verá nacer muchas más. Las nuevas universidades son «plantadas» o «enjambradas». Las plantadas son las fundadas por un poder político, como las universidades españolas: el rey desea una universidad en su reino y la crea. Los enjambres son grandes migraciones de estudiosos que abandonan una universidad existente y fundan una nueva en la ciudad donde se instalan. Cambridge es un ejemplo de universidad enjambrada, como lo son Arezzo y Vicenza. Ningún tipo de universidad nueva es más estable ni tiene garantizada una vida más larga que la otra, ni escapa a las tensiones habituales de los entornos universitarios. Un rey fuerte ayuda a que prospere una universidad plantada, pero esta queda a merced de la fortuna del rey. Una universidad enjambrada tiene más probabilidades de éxito si se instala en una ciudad que ya cuenta con una escuela catedralicia, aunque no fuera ese el caso de Cambridge."
+    },
+    {
+     "p" : "La siguiente lista muestra las fechas de fundación de muchas universidades históricas. Que ocurran o no en tu Europa Mítica depende de ti."
+    },
+    {
+     "l" : [
+      "1222 – Universidad de Padua, enjambrada por estudiosos boloñeses",
+      "1224 – Universidad de Nápoles, plantada por Federico II",
+      "1229 – Universidad de Toulouse, plantada (por coacción) por el conde Raimundo VII",
+      "1235 – Universidad de Orleans, plantada por Honorio III, sobre la famosa escuela catedralicia",
+      "1238 – Universidad de Salisbury, enjambrada tras una disputa entre los maestros y el legado papal, y abandonada enseguida cuando los estudiosos regresaron a Oxford",
+      "1245 – Universidad de la curia romana, plantada por el papa Inocencio IV",
+      "1245 – Universidad de Valencia, plantada por Jaime I el Conquistador",
+      "1246 – Universidad de Siena, enjambrada por estudiosos boloñeses",
+      "1248 – Universidad de Piacenza, fundada sobre una escuela municipal y plantada por la bula papal de Inocencio IV",
+      "1250 – Universidad de Angers, famosa escuela catedralicia que enseñaba derecho civil, reforzada por enjambres parisinos, ya que la enseñanza del derecho civil se ha prohibido en París",
+      "1254 – Universidad de Sevilla, fundada sobre una escuela catedralicia y plantada por el arcediano local",
+      "1261 – Universidad de Northampton, enjambrada cuando los estudiosos de Oxford se marcharon tras la habitual disputa con los ciudadanos. Tuvo una vida muy corta, pues el rey exigió el regreso de los estudiosos a Oxford en 1264",
+      "1290 – Universidad de Lisboa, plantada por el rey Dionisio"
+     ]
+    }
+   ]
+  },
+  {
+   "n" : "Láminas sin texto (pp. 99 y 110)",
+   "bloques" : [
+    {
+     "n" : "Las páginas 99 y 110 del libro son láminas a toda página: en el PDF solo traen la cabecera y el número de página, sin texto que copiar."
+    },
+    {
+     "n" : "[Diagrama: ilustración a toda página (sin texto en el PDF), p. 99]"
+    },
+    {
+     "n" : "[Diagrama: ilustración a toda página (sin texto en el PDF), p. 110]"
+    }
+   ],
+   "id" : "e-laminas",
+   "pags" : "99, 110"
+  }
+ ],
+ "fuente" : "«Art & Academe» (Atlas Games, 2008; © Trident, Inc. d/b/a Atlas Games)",
+ "es" : true
+}

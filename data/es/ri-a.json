@@ -1,0 +1,752 @@
+{
+ "sec" : [
+  {
+   "bloques" : [
+    {
+     "h" : "El mal mítico"
+    },
+    {
+     "p" : "Bienvenido a Realms of Power: The Infernal, el segundo de la serie de suplementos de la quinta edición de Ars Magica dedicados a los reinos sobrenaturales de Europa Mítica. En The Infernal explorarás el mal insidioso que acecha más allá de los límites de la Égida del Hogar de cada alianza, que trama la perdición del alma inmortal de toda persona y que ansía y fomenta cualquier clase de actividad vil e inmoral que pueda imaginarse. Desde los demonios nacidos en los pozos más profundos del Infierno hasta los poderosos ángeles caídos del Cielo, este libro explora los ejércitos del Reino Infernal, que buscan humillar a los poderosos y cubrir la tierra de sombras. Desde las pobres almas descarriadas por sus artimañas hasta la gente depravada que sirve al Diablo a cambio de poder temporal, este libro explora a los seguidores del Reino Infernal, que buscan extender su corrupción como una pestilencia. Y desde la magia de las altas y poderosas torres de los magi hasta los milagros de la humilde iglesia parroquial, este libro explora a los enemigos del Reino Infernal, a los que lo Infernal no dejará de combatir hasta derrotarlos."
+    },
+    {
+     "h" : "¿Qué es este libro?"
+    },
+    {
+     "p" : "Realms of Power: The Infernal es un recurso pensado para ayudar a los narradores y jugadores de Ars Magica a incorporar el Reino Infernal a sus sagas. Complementa, amplía y actualiza las secciones «The Infernal Realm» (ArM5, página 186) e «Infernal Creatures» (ArM5, páginas 196–198) del libro básico. Aunque el material se basa en creencias y prácticas del mundo real, no pretende ser un manual de ocultismo ni una obra de referencia histórica. Las historias que este libro fomenta son obras de ficción, protagonizadas por personajes imaginarios que se ven envueltos en actividades que pueden resultar aterradoras o inmorales, y se comparten entre jugadores lo bastante maduros para decidir por sí mismos qué está bien y qué está mal."
+    },
+    {
+     "p" : "Está organizado para leerse mejor de principio a fin, empezando por esta introducción, y divide el material por su aplicación, de modo que los jugadores puedan saltar a distintas secciones durante la partida según sus necesidades. La primera parte, «The Nature of Evil», contiene reglas generales para tratar con el Reino Infernal, con información sobre el pecado y la redención, la influencia infernal, las auras y la vis infernal. Las legiones del Infierno y sus capacidades se encuentran en la segunda parte, «That Which Is Evil», con demonios de ejemplo e ideas para introducirlos en una saga. La tercera parte, «Those Who Do Evil», incluye reglas para los personajes asociados al Reino Infernal, las Virtudes y Defectos infernales, y formas de combinar el poder infernal con la magia hermética."
+    },
+    {
+     "p" : "En su mayor parte, este libro está formado por material enteramente nuevo para Ars Magica, con información de ambientación y muchas reglas nuevas propias de la quinta edición. Los elementos inspirados en ideas de suplementos de ediciones anteriores del juego se han revisado y reescrito en profundidad para esta encarnación. Aun así, las historias y ambientaciones publicadas con anterioridad que incorporan el Reino Infernal a Europa Mítica siguen siendo compatibles con las sugerencias de juego que aquí se presentan, con unas pocas modificaciones, casi siempre mecánicas."
+    }
+   ],
+   "pags" : "4",
+   "id" : "a-intro",
+   "n" : "El mal mítico y este libro"
+  },
+  {
+   "n" : "Usar el libro: tentar, desafiar, asustar",
+   "id" : "a-usar",
+   "pags" : "4-5",
+   "bloques" : [
+    {
+     "h" : "Usar este libro"
+    },
+    {
+     "p" : "Ars Magica se centra en el mito y la magia, en una ambientación donde el Reino Infernal suele resultar menos inmediato y a los jugadores les preocupan más el estudio, la aventura, el encantamiento y el descubrimiento. El papel del Reino Infernal suele ser el de antagonista, una amenaza que hay que evitar o resolver con rapidez y contundencia. ¿Cómo puede este libro mejorar esa ambientación? He aquí algunas sugerencias para incorporar el Reino Infernal a una partida de ese tipo."
+    },
+    {
+     "c" : "Tentar a los personajes"
+    },
+    {
+     "p" : "Los magi suelen ser la fuerza que mueve una saga, y su búsqueda de mayor poder y más magia puede llevarlos a la corrupción, pues ningún poder sobrenatural es tan fácil de obtener como los infernales. Muchos pueden parecer relativamente poco problemáticos: desagradables, sí, pero el desagrado se supera con facilidad. Los magi pueden toparse con lo Infernal mientras buscan vis, o incluso mientras estudian sus Artes mágicas. Otros personajes, incluso los grogs, pueden ver en el Reino Infernal una forma fácil de mejorar sus capacidades y quizá de ponerse a la par de sus señores herméticos."
+    },
+    {
+     "c" : "Desafiar a los personajes"
+    },
+    {
+     "p" : "Como fuente de antagonistas, el Reino Infernal no tiene rival. Es bastante fácil construir una aventura apoyándose solo en un demonio que se interesa por algo muy querido por los personajes. Los demonios pueden hacer política, meterse en la cabeza de la gente y causar un daño increíble cuando se lo proponen. Si los personajes no tienen un medio de «tratar» con los demonios, pronto se darán cuenta de cuánto lo necesitan."
+    },
+    {
+     "c" : "Asustar a los personajes"
+    },
+    {
+     "p" : "En pocas palabras, lo Infernal es aterrador. Los horrores se congregan más allá de los límites de la alianza y, en el mundo exterior, los demonios pueden estar en cualquier parte y en todas. Incluso pueden filtrarse más allá de las defensas por medios insidiosos como los Rasgos de Personalidad, las maldiciones y, por supuesto, la mancha misma del pecado. El pavor y el miedo pueden mejorar de forma notable una historia cuando vienen a cuento, y el Reino Infernal sin duda da buenos sustos."
+    }
+   ]
+  },
+  {
+   "id" : "a-sutiles",
+   "n" : "Corrupciones sutiles y en la oscuridad",
+   "bloques" : [
+    {
+     "h" : "Corrupciones sutiles"
+    },
+    {
+     "p" : "Otra forma de usar el Reino Infernal en Ars Magica es cambiar con sutileza el enfoque de una saga ya en marcha, haciendo de lo Infernal una parte más destacada de la ambientación. Como lo vas a jugar con un grupo de jugadores, asegúrate de que estén dispuestos a aceptar este nuevo rumbo, pues puede que no sea lo que quieren hacer con sus personajes. O, si juegas en una compañía con varios narradores, puedes hacer que uno de ellos adopte el Reino Infernal como centro de atención, y que este jugador supervise el mal como un aspecto más del entorno compartido. He aquí algunos métodos que puedes emplear para «corromper» la partida y hacer de lo Infernal un tema más prominente."
+    },
+    {
+     "c" : "Corromper la historia"
+    },
+    {
+     "p" : "Los narradores que busquen una aventura de temática infernal encontrarán muchas sugerencias a lo largo de este libro, entre ellas ganchos argumentales y antagonistas que pueden dar lugar a conflictos interesantes con solo un sencillo conjunto de rasgos y Poderes. Muchos demonios son activos y agresivos, y no están dispuestos a coexistir en paz con los magi ni con otros personajes. También tienen la costumbre de colarse en lugares donde no se los quiere. Sus agentes son igualmente entrometidos y cumplen sus órdenes allí donde ellos no pueden llegar. Si los jugadores no se ocupan de estas cosas con rapidez, un problema accesorio puede convertirse en una amenaza terrible. Así, un solo demonio o un solo personaje alineado con el Reino Infernal puede crear un suceso interesante que se resuelva en una única sesión de juego."
+    },
+    {
+     "c" : "Corromper la saga"
+    },
+    {
+     "p" : "El Reino Infernal puede convertirse en el eje de una larga serie de historias, que incorporen todo tipo de tramas, secretos y turbias intrigas del inframundo. Los habitantes del Reino Infernal son ideales para introducir en una saga una sensación generalizada de pavor. Este tipo de tema crea un ambiente emocionante, distinto del tono habitual de Ars Magica, que resalta las cualidades toscas y medievales de la historia en el mundo anterior a la era moderna. Cuanto más interviene el Reino Infernal en tu versión de Europa Mítica, más se vuelve la vida de los personajes miserable, brutal y breve, incluso desesperada."
+    },
+    {
+     "c" : "Corromper a los personajes"
+    },
+    {
+     "p" : "Puede que la mejor manera de incorporar lo Infernal a tu partida sea mediante personajes que, de un modo u otro, se han alineado con el Reino Infernal. Pueden ser personajes de la historia que solo participan de forma tangencial en la saga, o incluso personajes jugadores con inclinación al mal. Quizá tengan Virtudes y Defectos infernales que los hagan parecer impíos a los demás, que indiquen un interés infernal por su destino o que les den mayor influencia sobre los demonios y los Poderes demoníacos. Pueden guardar rencor a lo Infernal y tratar de frustrarlo o destruir a sus siervos en cada ocasión. O quizá tengan un secreto malvado y sean ellos mismos infernalistas. Este libro contiene muchas ideas sobre cómo pueden los jugadores incorporar el Reino Infernal a sus personajes, y esas elecciones suelen sugerir por sí solas buenas direcciones para la saga."
+    },
+    {
+     "c" : "En la oscuridad"
+    },
+    {
+     "p" : "Un recurso narrativo interesante en una saga con este tipo de rumbo consiste en incorporar lo Infernal a la ambientación de modo que los jugadores permanezcan a oscuras sobre los detalles de su intervención. Un gran mal que acecha entre las sombras inspira paranoia y política social que pueden desembocar en una poderosa interacción entre personajes y en nuevas metas para los jugadores. Con todo, conviene hablar de este enfoque con la compañía antes de empezar, para que los jugadores estén preparados para la experiencia y puedan ponerse en el estado de ánimo adecuado. En una saga concebida desde el principio para integrar lo Infernal, a los jugadores les resulta mucho más fácil renunciar al control total de sus personajes para permitir sorpresas emocionantes más adelante."
+    },
+    {
+     "h" : "Una nota final"
+    },
+    {
+     "p" : "Como The Infernal trata del mal mítico, a menudo te centrarás en ideas e imágenes que muchos jugadores pueden encontrar perturbadoras. Esto puede aumentar la tensión al incrementar tu implicación emocional en la partida, pero también puede ofender a los jugadores y hacerles la experiencia desagradable o incluso dolorosa. Quizá convenga establecer algunas normas básicas para las circunstancias que exijan un «fundido a negro», en el que la escena termina sin describir con detalle ciertos sucesos. Esto cumple dos propósitos: ayuda a asegurar que ningún jugador se sienta incómodo a nivel personal al interpretar una escena determinada, y además da al narrador una idea mejor de qué elementos de la historia pueden tener un fuerte efecto emocional en los demás jugadores de la partida. Por ejemplo, un jugador puede dejar claro que le incomoda mucho la idea del sacrificio humano. Así, el narrador sabe que no debe detenerse demasiado en esa idea durante la partida, pero también sabe que el concepto del sacrificio humano afectará negativamente a ese jugador. Los antagonistas que cometan sacrificios le parecerán mucho más malvados, y le resultará mucho más satisfactorio ayudar a derrotarlos."
+    }
+   ],
+   "pags" : "5-6"
+  },
+  {
+   "bloques" : [
+    {
+     "p" : "Los siguientes libros se citan aquí como material de consulta de los autores y también como lecturas recomendadas para los jugadores interesados en saber más sobre las diversas formas de mal que se manifestaron en la Edad Media y en Europa Mítica."
+    },
+    {
+     "h" : "Bibliografía"
+    },
+    {
+     "l" : [
+      "Bamberger, B.J. (1952) Fallen Angels: The Soldiers of Satan’s Realm. Jewish Publications Society",
+      "Carus, Paul (1900) The History of the Devil and the Idea of Evil. The Open Court Publishing Company, Chicago",
+      "Cavendish, R. (1975) The Powers of Evil in Western Religion, Magic and Folk Belief. Routledge & Kegan Paul Ltd., Londres",
+      "Chart, David (2002) The Black Monks of Glastonbury. Atlas Games, Roseville, Minnesota",
+      "Christie, Niall; Dahl, Erik; Ryan, Matt; y White, Alexander (2005) Realms of Power: The Divine. Atlas Games, St. Paul, Minnesota",
+      "Davidson, G. (1967) A Dictionary of Angels; including the Fallen Angels. Free Press, Nueva York",
+      "Earley, Christopher (1992) The Maleficium. White Wolf, Stone Mountain, Georgia",
+      "Gettings, F. (1988) Dictionary of Demons: A Guide to Demons and Demonologists in Occult Lore. Guild Publishing, Londres",
+      "Hentges, Peter (1993) The Tribunals of Hermes: Iberia. White Wolf Game Studio, Stone Mountain, Georgia",
+      "Jung, L. (1926) Fallen Angels in Jewish, Christian and Mohammedan Literature. Kessinger Publishing",
+      "Link, Aaron y Snead, John (1997) Hedge Magic. Atlas Games, Roseville, Minnesota",
+      "Ogden, Daniel (2002) Magic, Witchcraft, and Ghosts in the Greek and Roman Worlds: A Sourcebook. Oxford University Press, Nueva York",
+      "Rose, Elliot (1962) A Razor for a Goat: A Discussion of Certain Problems in the History of Witchcraft and Diabolism. University of Toronto Press, Toronto",
+      "Russell, Jeffrey Burton (1972) Witchcraft in the Middle Ages. Cornell University Press, Ithaca, Nueva York",
+      "Russell, Jeffrey B. (1980) A History of Witchcraft: Sorcerers, Heretics, and Pagans. Thames and Hudson Inc, Nueva York",
+      "Shirley, Mark y Woods, David (2003) Land of Fire and Ice. Atlas Games, Roseville, Minnesota",
+      "Tweet, Jonathan y Nephew, John (1998) Festival of the Damned: Anniversary Edition. Atlas Games, Roseville, Minnesota"
+     ]
+    }
+   ],
+   "pags" : "6",
+   "n" : "Bibliografía",
+   "id" : "a-biblio"
+  },
+  {
+   "bloques" : [
+    {
+     "n" : "Capítulo uno"
+    },
+    {
+     "h" : "El Reino Infernal"
+    },
+    {
+     "p" : "Este capítulo ahonda en el origen y la naturaleza del mal. Se exponen aquí las reflexiones de teólogos de todas las confesiones sobre los tipos de mal y sobre cómo llegó a existir el mal en un universo creado por un Dios supremamente bueno. El capítulo explora también la naturaleza del propio Reino Infernal y las manifestaciones de su corrupción en la tierra en forma de auras, regiones y vis contaminada por lo Infernal."
+    },
+    {
+     "h" : "El origen del mal"
+    },
+    {
+     "p" : "Pero el Shaitán le hizo una sugerencia maligna; dijo: «¡Oh, Adán! ¿Quieres que te guíe al árbol de la inmortalidad y a un reino que no se corrompe?»"
+    },
+    {
+     "n" : "— Corán 20:120"
+    },
+    {
+     "p" : "Mal y Reino Infernal son términos sinónimos; aunque el primero pueda considerarse una cualidad y el segundo un lugar, en realidad se refieren exactamente a lo mismo: la suma de toda la oposición a los deseos y necesidades de los individuos y, por tanto, la fuente de todos los sufrimientos del mundo. Todo mal es negativo y no positivo; no resulta de la adquisición de algo, sino de la pérdida o privación de algo. El mal implica una deficiencia de perfección, por lo que no puede existir en Dios, que es por naturaleza infinitamente bueno; se encuentra solo en los seres finitos que, por provenir de la nada, están sujetos a la privación y, por la oposición que encuentran, son susceptibles de aumento o disminución de la perfección que posean en un principio. Los teólogos dividen el mal en tres clases: moral, físico y metafísico. En primer lugar, el mal moral es el acto de la libre voluntad contra el orden moral prescrito por Dios, y la acción que resulta de esa desviación del bien. Los pecados de omisión —no actuar deliberadamente cuando se puede y se debe— son una variedad del mal moral. El mal moral es un mal objetivo, que impide a un ser realizar el potencial de su naturaleza. Es decir, el mal moral no es malo porque Dios lo prohíba; más bien, Dios lo prohíbe porque es malo."
+    },
+    {
+     "p" : "El mal físico priva al sujeto al que afecta de algún bien natural, e incluye todo lo que causa daño al hombre, ya sea por una lesión directa en el cuerpo, por frustrar sus deseos o por impedir su desarrollo espiritual a causa de las condiciones sociales. Así, la enfermedad, el accidente y la muerte son males físicos, pero también lo son la pobreza y la opresión, que surgen de una sociedad imperfecta (y por tanto dependen a menudo del mal moral). El sufrimiento mental, como la ansiedad, la decepción y la depresión, forma también parte del mal físico que surge de la disposición natural y de las circunstancias sociales."
+    },
+    {
+     "p" : "Las limitaciones o privaciones impuestas por la propia naturaleza constituyen el mal metafísico. Muchos no considerarían el mal metafísico un verdadero mal, pues es la negación de un bien mayor o la limitación de unos seres finitos por otros seres finitos. Así, la necesidad de los animales depredadores de matar y el sufrimiento que causa un clima desértico constituyen ambos mal metafísico. La diferencia con el mal físico es que esta privación o limitación de un ser se debe a la propia naturaleza del ser. Ahogarse no es un mal físico, porque los humanos (a diferencia de los peces) no tienen una naturaleza que les permita respirar bajo el agua, aunque les sería útil. Sin embargo, carecer de la capacidad de respirar bajo el agua supone una privación para el hombre que se ahoga y es, por tanto, un mal metafísico. Es un mal del que nadie salvo el Creador puede responder."
+    },
+    {
+     "caja" : "La magia y el mal metafísico",
+     "p" : [
+      "La magia se usa a menudo para adquirir capacidades que no son de otro modo capacidades humanas naturales, como los hechizos que permiten respirar bajo el agua, volar, transformarse en animal y similares. El objetivo del magus es, por tanto, superar los límites de su propia naturaleza, es decir, vencer el mal metafísico. En Europa Mítica —donde se sabe que la magia existe— este objetivo aparentemente noble puede ayudar a explicar por qué la Iglesia recela tanto de la magia. Solo Dios está enteramente libre de mal metafísico, de modo que algunos ven el uso de la magia de este modo como un intento de ser como Dios, pero sin su ayuda: un trágico error de soberbia. Algunos magi cristianos sostienen que la privación del Don en los mundanos constituye por sí misma un mal metafísico, pero eso también parece peligrosamente cercano a un exceso de presunción."
+     ]
+    },
+    {
+     "p" : [
+      "El mal y el pecado no son lo mismo. Solo el mal moral constituye una conducta pecaminosa, es decir, obrar de un modo que no está de acuerdo con la razón informada por la ley divina. Así, sufrir no es pecado, pero es mal físico. Causar sufrimiento es un mal moral y, por tanto, un pecado. Para más información, véase el capítulo 2: Pecado y redención."
+     ],
+     "caja" : "El mal y el pecado"
+    },
+    {
+     "h" : "La fuente de todo mal"
+    },
+    {
+     "p" : "Dios juzgó mejor sacar el bien del mal que no permitir que existiera mal alguno."
+    },
+    {
+     "n" : "— San Agustín, Enchiridion, XXVII"
+    },
+    {
+     "p" : "Si el mundo puede considerarse obra de un Dios todo benevolencia, todo sabiduría y todopoderoso, ¿por qué causa o permite el sufrimiento? ¿Cuál es la causa del mal moral, físico y metafísico? Si el mal es aquello que no debería existir, algunos eruditos postulan que el Reino Infernal podría considerarse un aborto, un intento fallido de creación. Sin embargo, esta hipótesis niega la omnipotencia y la omnisciencia de Dios, y la mayoría de las religiones divinas corrientes la consideran blasfema. Dios ciertamente no pudo ser obligado a crear el mal, pues es omnipotente. Tampoco pudo crear el mal por ignorancia, pues es omnisciente. Todas las religiones divinas han tenido que afrontar la espinosa cuestión de cómo llegó a existir el mal y de cuál es su relación con el Creador."
+    },
+    {
+     "p" : "La noción de que el mal es inherente a la materia, independiente de Dios y en cierto sentido opuesto a él puede encontrarse en muchas de las concepciones puramente racionales de la filosofía griega, como en las enseñanzas de Pitágoras, Empédocles y Heráclito. Aristóteles acepta que el mal es un aspecto necesario de los cambios constantes de la materia y que, por tanto, no tiene existencia real: no es una cosa, sino una construcción filosófica. Quienes tienen una inclinación religiosa más que racional postulan, en cambio, dos principios mutuamente opuestos, uno la fuerza del bien y otro la fuerza del mal. La relación entre estas dos fuerzas (y su relación con el hombre) varía según la religión; la más antigua de las religiones divinas, el zoroastrismo, sostiene que el bien y el mal son iguales en poder, aunque el bien está destinado a vencer al mal y expulsarlo del mundo. Un desarrollo de esta postura es que el mundo material es un instrumento del mal, razón por la cual persiste el mal físico y el mal moral lo impregna todo, y que existe un universo igual de bien al que podemos acceder al morir. Las variaciones sobre este tema conducen a los gnósticos, a los primeros cristianos gnósticos y a los maniqueos (y a sus sucesores, como los bogomilos y los cátaros)."
+    },
+    {
+     "p" : "Sin embargo, las tres grandes religiones divinas atribuyen de manera uniforme el mal moral a la acción de la libre voluntad y el mal físico a la acción de los demonios. (El mal metafísico, donde se reconoce, es un límite impuesto por el Creador.) El mal moral del pecado, aunque permitido por Dios, no se debe de ningún modo a él; su causa es el abuso de la libre voluntad por parte de los ángeles y los hombres. El hombre mismo ha provocado el mal que sufre al transgredir la ley de Dios. El mal es el defecto del bien, y Dios permite que exista no por lo que es, sino por lo que hace: el castigo de los malvados y la prueba de los buenos."
+    },
+    {
+     "p" : "El Reino Infernal, pues, como encarnación del mal, es un reflejo distorsionado de la Creación de Dios. No tiene energía propia y es parasitario de la luz divina para su actividad. El Reino Infernal sería inofensivo de no ser por la humanidad, cuyos pecados le proporcionan poder suficiente para traer la catástrofe al mundo. Aunque el Reino Infernal no es una entidad independiente de Dios, frustra el desarrollo espiritual del mundo de Dios. Como inclinación al mal, arrastra al hombre al pecado y oculta la santidad como una cáscara."
+    },
+    {
+     "p" : [
+      "En los escritos de los cabalistas judíos se dice que, cuando Dios creó (o más bien emanó) el mundo, le fue necesario limitar su poder. De no haberlo hecho, no habría existido un mundo en el que pudieran existir entidades finitas y mortales, ni diferenciación entre la Divinidad infinita y su creación. Sin embargo, al restringir de este modo su misericordia sin límites con la justicia divina, Dios definió un punto donde la Creación está y donde la Creación no está: el otro lado (en hebreo, sitra achra), o Reino Infernal. Los cabalistas afirman que el Reino Infernal se halla a la izquierda de Dios, en el hueco del gran abismo, y que lo gobiernan los Príncipes del Mal. Se compone de diez esferas impías (llamadas qlippot, o «cáscaras»), que son perversiones de las diez esferas sagradas (las sefirot) que gobiernan la creación de Dios."
+     ],
+     "caja" : "El otro lado"
+    }
+   ],
+   "pags" : "7-8",
+   "id" : "a-origen",
+   "n" : "El origen del mal"
+  },
+  {
+   "pags" : "8-10",
+   "bloques" : [
+    {
+     "h" : "El lugar del castigo"
+    },
+    {
+     "p" : "Apartaos de mí, malditos, al fuego eterno preparado para el Diablo y sus ángeles."
+    },
+    {
+     "n" : "— Evangelio de Mateo 25:41"
+    },
+    {
+     "p" : "El Reino Infernal no es solo el origen de la tentación mortal y del mal físico, sino también el lugar donde quienes han dado la espalda a Dios son encarcelados y atormentados por sus pecados. Este es el aspecto del Reino Infernal que se conoce comúnmente como Infierno. Lo pueblan las almas de los humanos condenados y los demonios, que son tanto reclusos de las prisiones del Infierno como agentes del castigo. Algunos discrepan en que los demonios puedan cumplir a la vez los papeles de torturadores y torturados, y por eso postulan el estatus divino de ciertos tipos de demonios, como los Vengadores del Mal y los Acusadores (véase el capítulo 4: Las legiones infernales). Sin embargo, muchos teólogos admiten que los demonios pueden ocupar ambos papeles, y que Dios permite a los demonios caminar por la tierra para poner a prueba a la humanidad, pero que, incluso entonces, no escapan al tormento de sus pecados, sino que sienten el ardor del fuego del infierno en sus almas dondequiera que estén."
+    },
+    {
+     "p" : "La Sagrada Escritura emplea dos términos bastante distintos para el Infierno. La Gehena (traducida como Tartarus en latín) es un lugar de fuego del infierno y azufre, donde el llanto, el crujir de dientes y el tormento son eternos para las almas condenadas a vivir allí. Es el lugar que más a menudo describen Jesús y los Apóstoles al hablar de la condenación que aguarda a quienes pecan. Sin embargo, la Escritura habla también del Sheol (traducido como Hades e Infernus en latín); este término se refiere a un lugar de oscuridad eterna, donde los muertos no son castigados físicamente, sino privados del Cielo: un tormento del alma más que del cuerpo. Equivale al limbo de la creencia cristiana, que es el destino de los justos que mueren en pecado original, pero no en pecado mortal. El Sheol se usa también como hipóstasis de «la tumba», en referencia a la muerte en general."
+    },
+    {
+     "h" : "El Reino Infernal y el Infierno"
+    },
+    {
+     "p" : "La cosmología cristiana sitúa el Infierno lo más lejos posible de la morada de Dios, pues los condenados están completamente alejados del amor de Dios. Aunque Dios es omnipresente, se dice que mora en el Cielo, de modo que el Infierno, que es un estado de separación de Dios, se oculta en los abismos oscuros de la tierra, apartado de la luz divina. Para los cristianos, el Infierno es el lugar de castigo después de la muerte y combina, por tanto, la Gehena y el Sheol. Cuando los teólogos emplean el término Infierno, pueden referirse a uno de cuatro lugares distintos:"
+    },
+    {
+     "l" : [
+      "El Infierno en sentido estricto (Infernus), el lugar de castigo tanto de los demonios como de las almas de los hombres condenados.",
+      "El limbo de los niños (limbus parvolorum), que acoge a quienes mueren solo en pecado original, sin pecado mortal personal, y sufren por el pecado de Adán.",
+      "El limbo de los Padres (limbus patrum), en el que las almas de los justos que murieron antes de Cristo esperaban su admisión en el Cielo y, mientras permanecían allí, sufrían por el pecado original. El Descenso a los infiernos es una creencia común en Europa Mítica, según la cual Jesús, durante los tres días previos a su resurrección, descendió al Infierno y liberó a los habitantes del limbo de los Padres, de modo que ahora está vacío.",
+      "El Purgatorio (purgatoria), donde las almas de los justos que murieron en pecado venial son purificadas mediante el sufrimiento antes de su admisión en el Cielo. Contiene también a las almas que han sido perdonadas de sus pecados, pero murieron antes de completar su penitencia."
+     ]
+    },
+    {
+     "p" : "La Iglesia oriental sostiene que todo esto es cierto, pero también que el Infierno es el mismo lugar que el Cielo: morar en presencia de Dios por la eternidad y experimentar directamente Su amor. Que se viva como placer o como tormento depende de la disposición de cada uno hacia Dios."
+    },
+    {
+     "p" : "Tanto el judaísmo rabínico como el islam sitúan el Infierno en un rincón del Reino Divino, o en el segundo de los siete cielos, aunque la opinión popular es que es solo el lugar donde se aprisiona a los demonios; las almas humanas van a otra parte."
+    },
+    {
+     "p" : "En el islam, el Infierno tiene siete puertas y siete moradas, y las almas atormentadas se segregan según sus creencias. Gehennom, el primer grado de tormento, está reservado a los musulmanes; Ladha, a los cristianos; Hothama, a los judíos; Saïr, a los sabeos; Sacar, a los zoroastrianos; Gehin, a los idólatras y paganos; y Haoviath, la séptima y más profunda parte del abismo, a los hipócritas que fingen una religión distinta de la que guardan en el corazón."
+    },
+    {
+     "p" : "El judaísmo sostiene también que el Infierno tiene siete grados de tormento por frío, fuego y desesperación, y que el alma condenada a él atraviesa una diversidad de castigos en cada reino. El Sheol es las profundidades de la tierra, donde el hombre está separado del amor de Dios; Abaddon es la Perdición; Titahion, el Cieno Inmundo; Bar Shasketh, el Foso de la Destrucción; Tzelmoth, la Sombra de la Muerte; Shaari Moth, las Puertas de la Muerte; y Gehinnom es el Infierno propiamente dicho. Nadie ha de permanecer en el Infierno para siempre; pasados doce meses, un ángel los rescata y los lleva al Paraíso. Solo tres pecados condenan al Infierno hasta que sus tormentos consumen al pecador para siempre: negar la existencia de Dios, negar la autoridad de lo Divino sobre la humanidad y rechazar la resurrección de los muertos."
+    },
+    {
+     "p" : [
+      "Un motivo habitual en las leyendas es la posibilidad de escapar de los tormentos del Infierno. Las historias que implican un rescate del Infierno no son adecuadas para todos los estilos de saga, aunque algunas compañías pueden disfrutar mucho planeando y llevando a cabo la liberación de un personaje querido. Historias así son adecuadas, en realidad, para sagas de fantasía más épica, y deben ser objeto de varias sesiones de juego. Lo primero que hay que considerar es si un alma puede salvarse. El destino de las almas tras la muerte lo decide el decreto divino y es, por tanto, infalible. No hay posibilidad de que un alma sea enviada al Infierno por error, dada la omnisciencia de Dios. Sin embargo, es posible que la acción de lo Infernal atrape injustamente a un alma en el Infierno. Un demonio podría arrastrar consigo un alma al Foso, o el personaje podría quedar atrapado en una regio devoradora (véase Regiones infernales, más abajo). En esos casos, un rescate podría ser posible, aunque extremadamente difícil. Primero está la cuestión de llegar a las Puertas del Infierno, pasar a los guardianes que allí hayan puesto Dios o el Diablo, y luego localizar el alma concreta entre los millones de condenados. El viaje de vuelta es igual de duro, y es probable que los rescatadores sean perseguidos por los demonios encargados del castigo y del cautiverio de los pecadores."
+     ],
+     "caja" : "¿Un viaje sin retorno?"
+    },
+    {
+     "p" : [
+      "En el siglo XIII circuló ampliamente por Europa un tratado titulado Espurgatoire seint Patritz (El Purgatorio de San Patricio). Marie de France lo tradujo a la lengua vernácula a finales del siglo XII y describe una visión mística de los tormentos del Infierno. En el poema, unos demonios arrastran a un caballero por el Infierno, donde presencia el sufrimiento de los pecadores en una serie de tormentos distintos. Solo escapa de unirse a cada tormento manteniéndose fiel a su fe. Los castigos que ve son los siguientes:",
+      "• Pecadores clavados a la tierra con clavos de fuego en cada mano y cada pie, pisoteados por demonios",
+      "• Pecadores atados por serpientes de fuego mientras sapos inmundos les pican en el corazón",
+      "• Pecadores atravesados por tantas agujas que sería difícil encontrar un trozo de piel libre",
+      "• Pecadores colgados de cadenas de hierro ardiente por garfios que les atraviesan los miembros con que pecaron: los ojos, la garganta, los brazos o partes más tiernas del cuerpo",
+      "• Pecadores empalados en gran número en garfios fijados a inmensas ruedas, que los demonios hacen girar sobre un lago de fuego",
+      "• Pecadores sumergidos hasta los ojos, la boca o el ombligo en calderos de plomo hirviendo",
+      "• Pecadores sentados en una profunda charca de agua helada mientras un hedor repugnante les asalta las narices",
+      "• Pecadores que vuelan arriba y abajo en un foso de humo ardiente y fétido",
+      "El caballero acaba escapando al cruzar un puente estrecho sobre un lago profundo, y entrevé brevemente el paraíso antes de volver a la Tierra para completar su penitencia."
+     ],
+     "caja" : "La geografía del Infierno"
+    }
+   ],
+   "id" : "a-castigo",
+   "n" : "El lugar del castigo y el Infierno"
+  },
+  {
+   "id" : "a-aura",
+   "n" : "Auras infernales",
+   "pags" : "10-11",
+   "bloques" : [
+    {
+     "h" : "Auras infernales"
+    },
+    {
+     "p" : "Las auras infernales son regiones de mal destilado que emanan del Reino Infernal como los zarcillos de un tumor. Son lugares donde los poderes del Infierno han logrado afianzarse, ya sea por la acción del pecado o por la intervención directa de poderes infernales. En la mayor parte del mundo, el mal se ve obligado a ser insidioso y sutil en sus actividades; en las auras infernales, en cambio, esas ataduras desaparecen y el mal reina sin freno."
+    },
+    {
+     "p" : "Con fuerzas de aura bajas (1–2), las auras infernales pueden ser difíciles de reconocer. Los ánimos pueden caldearse y viejas discusiones pueden resurgir. Quienes son más introvertidos en su comportamiento tienden a volverse paranoicos o a caer en una honda depresión. Los narradores deberían pedir con más frecuencia tiradas de Personalidad, para frenar estos impulsos inusuales. Estos efectos se intensifican en las auras infernales moderadamente poderosas (3–5), pero esas auras tienen además un efecto físico sobre el entorno. El crecimiento natural de las plantas se atrofia, y abunda la vegetación venenosa y las setas. Los malos humores flotan en el aire y los objetos se cubren de una película grasienta. En las auras aún más poderosas (6–8), el paisaje puede quedar retorcido hasta resultar irreconocible y peligroso para la salud. En las regiones salvajes, el fruto enfermizo de los árboles retorcidos puede ser venenoso al tacto, y abundan los animales depredadores, sin miedo alguno a la humanidad y llenos de sed de sangre. Si el aura está bajo tierra, probablemente hace un calor asfixiante y el suelo puede escupir llamas. Los demonios abundan en tales auras (aunque rara vez se los percibe) y emplean su Poder de Visión (Envisioning) (véase el capítulo 4: Las legiones infernales, Poderes comunes) para crear delirios que atormenten al visitante. Las auras infernales más poderosas (9–10) son, literalmente, el Infierno en la tierra. Cada momento que los humanos se demoran en ellas los bombardean alucinaciones infernales y poderosas Obsesiones (véase el capítulo 4: Las legiones infernales, Poderes comunes). El riesgo de sufrir graves daños es constante, no solo por el terreno traicionero, sino también por los habitantes demoníacos, que suelen residir en sus formas físicas más burdas y entregarse a todo tipo de actividades horribles."
+    },
+    {
+     "c" : "Auras infernales en juego"
+    },
+    {
+     "p" : "Un aura infernal suele tener un foco, un centro desde el que irradia el mal. Puede ser algo tan simple como el lugar físico donde ocurrió un acto malvado, o tan complejo como un altar a dioses falsos erigido por un culto de adoradores de demonios. El aura emana de ese foco en todas direcciones, pero suele seguir las reglas de la geografía mundana. Así, un aura infernal puede detenerse ante una pared o una puerta cercanas al foco, aunque se extienda más lejos del foco cuando nada la obstruye. Del mismo modo, un aura infernal en una casa puede extenderse por un pasillo o subir unas escaleras, aunque quizá no afecte a las habitaciones vecinas que están más cerca del foco. Algunas auras infernales pueden aumentar de fuerza cerca del foco, mientras que otras tienen la misma fuerza dondequiera que se extiendan. Las primeras suelen haberse formado hace poco, mientras que las del segundo tipo han tenido más tiempo para saturar el lugar de corrupción. La fuerza de un aura infernal es irrelevante para determinar la zona sobre la que se extiende; un aura poderosa puede ocupar una diminuta bodega, mientras que un aura baja puede extenderse por todo un bosque."
+    },
+    {
+     "p" : "Todas las auras infernales aumentan en uno por la noche. También se intensifican en las noches impías, ganando puntos adicionales de fuerza. Lo que constituye un día impío varía de una región a otra. Por ejemplo, en los países de habla alemana se tiene el 30 de abril por la Walpurgisnacht, la noche en que las brujas se reúnen para adorar a su señor. En otras tierras, la víspera de Todos los Santos es un momento en que toda clase de demonios, brujas y fantasmas vagan por la tierra."
+    },
+    {
+     "p" : "Las auras infernales en las comunidades judías disminuyen un punto durante el Shabbat (de la puesta de sol del viernes a la puesta de sol del sábado), siempre que toda la comunidad observe las reglas del Shabbat. Si un solo judío quebranta el Shabbat, ningún aura infernal contenida en su comunidad se ve afectada. Las fiestas religiosas judías no afectan a las auras infernales, a menos que coincidan con un Shabbat."
+    },
+    {
+     "p" : "Todas las auras infernales en tierras cristianas ganan un punto de fuerza el miércoles anterior a la Pascua, cuando Judas conspiró formalmente con las autoridades contra Cristo. Este aumento persiste durante el jueves y el día del Viernes Santo. Al anochecer del Viernes Santo, todas las auras infernales se reducen temporalmente a una fuerza de cero, y el Dominio suele fluir para llenar el vacío espiritual. Esta situación dura hasta el lunes de Pascua, momento en el que, a lo largo de la semana siguiente, las auras infernales recobran poco a poco la fuerza a ritmo constante, hasta volver a sus valores de reposo."
+    },
+    {
+     "p" : "En las tierras islámicas, en la Noche del Destino (Laylat al-Qadr, el día 27 del Ramadán), los ángeles y el Espíritu de Alá descienden a la tierra en conmemoración de la revelación del Corán a Mahoma. En consecuencia, todas las auras infernales caen temporalmente a cero hasta el amanecer, momento en que vuelven a dos puntos por debajo de su nivel anterior hasta el final del Ramadán, cuando el ayuno de un mes se rompe con la celebración del ‘Id al-Fitr. Una vez acabado el Ramadán, las auras infernales vuelven a sus niveles anteriores."
+    },
+    {
+     "p" : "Las auras infernales en regiones afectadas por un Interdicto (véase Realms of Power: The Divine, capítulo 4: Cristianismo mítico) aumentan en 1."
+    },
+    {
+     "p" : "Sea cual sea el origen del aumento de un aura infernal, nunca puede aumentar a un valor superior a 10."
+    },
+    {
+     "p" : "Las auras infernales pueden coexistir con auras más fuertes procedentes de otros reinos. Mientras la fuerza del aura infernal sea igual o inferior a la del otro aura, no tiene ningún efecto ni influencia, como si no existiera. Estas bolsas de mal residen dentro de auras más poderosas como manchas podridas en una fruta por lo demás sana. Las únicas tiradas a las que afectan estas auras son las que podrían dar lugar a un aumento del aura infernal (véase más abajo)."
+    },
+    {
+     "p" : "Cuando un aura infernal reside dentro de un aura más fuerte, suele ser de naturaleza temporal. El aura sobrenatural dominante ejerce su influencia sobre la zona y erosiona el aura infernal más débil, a menos que la mantenga una presencia activa del mal. Un aura infernal no se erosiona si es igual en fuerza al aura dominante y, de noche, cuando todas las auras infernales aumentan un punto de fuerza, el aura infernal se convierte en el aura dominante y adquiere todos los efectos habituales de un aura infernal. En el caso de las auras infernales más débiles que el aura dominante, hace falta un número de años igual a la fuerza del aura infernal para que pierda un punto de fuerza por efecto del aura más fuerte en cuyo seno reside. Así, en un aura del Dominio de 4 o más, un aura infernal de 3 se erosiona hasta una fuerza de 2 en tres años. Dos años después será un aura de fuerza 1, y un año más la verá desaparecer por completo."
+    },
+    {
+     "p" : "Esta disminución de un aura infernal solo ocurre si el aura permanece latente y desatendida. Las auras infernales dentro de auras más fuertes no se desvanecen si las mantiene activamente la presencia de mal manifiesto, por ejemplo, la presencia de un demonio o de un poderoso encantamiento infernal. Una tirada de corrupción exitosa (véase más abajo) también impide la degradación de un aura infernal débil."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Un antro de iniquidad",
+        "1"
+       ],
+       [
+        "El escenario de un asesinato espantoso",
+        "2"
+       ],
+       [
+        "Una encrucijada donde se entierra a los suicidas",
+        "3"
+       ],
+       [
+        "Una fosa de peste",
+        "4"
+       ],
+       [
+        "Un templo subterráneo establecido por un culto diabólico",
+        "5"
+       ],
+       [
+        "El sanctum de un poderoso infernalista",
+        "6"
+       ],
+       [
+        "Un lugar donde fueron asesinados 1.000 inocentes",
+        "7"
+       ],
+       [
+        "Haceldama, donde Judas se suicidó",
+        "8"
+       ],
+       [
+        "Las Puertas del Infierno",
+        "9"
+       ]
+      ],
+      "cab" : [
+       "Ejemplo",
+       "Valor"
+      ],
+      "t" : "Ejemplos de auras infernales"
+     }
+    }
+   ]
+  },
+  {
+   "pags" : "11-12",
+   "bloques" : [
+    {
+     "h" : "Formación de un aura infernal"
+    },
+    {
+     "p" : "Las auras infernales resultan con mayor frecuencia de los esfuerzos inconscientes de la humanidad. Es raro que alguien se proponga deliberadamente crear un aura impía; lo habitual es que surjan de forma espontánea de las acciones pecaminosas de gente malvada. Aun así, los versados en los caminos de lo Infernal saben que los actos malvados atraen al mal y pueden contribuir a la formación o al fortalecimiento de un aura infernal."
+    },
+    {
+     "p" : "Cuando se comete un pecado grave, uno que pone en peligro el alma del pecador (véase el capítulo 2: Pecado y redención), existe la posibilidad de que surja un aura infernal o de que aumente un aura infernal ya existente. El narrador debe hacer una tirada de corrupción, que resulta más difícil si la zona tiene ya un aura. La fuerza del aura más fuerte actual se suma al Factor de Dificultad de la tirada de corrupción, incluso si el aura más fuerte es de origen infernal."
+    },
+    {
+     "f" : "Tirada de corrupción: dado de estrés + fuerza del aura infernal temporal"
+    },
+    {
+     "f" : "Factor de Dificultad (para mantener el aura infernal): 3 + fuerza del aura dominante"
+    },
+    {
+     "f" : "Factor de Dificultad (para aumentar el aura infernal): 6 + fuerza del aura dominante"
+    },
+    {
+     "p" : "Si la tirada de corrupción supera el Factor de Dificultad para mantener un aura infernal, cualquier aura infernal que resida dentro de un aura sobrenatural más fuerte reinicia su cuenta de erosión de la fuerza del aura. Si no hay en ese lugar ningún aura infernal, o si el aura infernal es la más fuerte presente, una tirada de corrupción que solo alcance el Factor de Dificultad de mantenimiento no tiene efecto."
+    },
+    {
+     "p" : "Ejemplo: tras una tirada de corrupción que solo alcanza el Factor de Dificultad de mantenimiento, un aura infernal temporal de 4 que alcanzó ese nivel hace tres años tardará otros cuatro años en erosionarse hasta un aura de 3."
+    },
+    {
+     "p" : "Si la tirada de corrupción supera el Factor de Dificultad para aumentar el aura, la zona gana un aura infernal de 1; o, si ya hay un aura infernal presente, esta aumenta en 1. Si esto hace del aura infernal el aura más alta del lugar, esta se convierte en el aura dominante y sustituye a cualquier aura que hubiera antes. Si aún hay presente un aura sobrenatural más fuerte, el aura infernal está sujeta a erosión, como se detalló antes. Una vez que el aura infernal ha superado el aura que existiera previamente en la zona, deja de actuar como bonificador a las tiradas de corrupción."
+    },
+    {
+     "p" : "A los infernalistas no siempre les resulta cómodo depender de que existan auras previas ni esperar a que se formen sin ayuda. Los diabolistas con Conocimiento infernal 2 o más saben que las auras infernales pueden generarse atrayendo la atención del Infierno, y pueden aprender ritos de corrupción. Estos ritos varían de un practicante a otro, pero invariablemente implican velas, el canto de nombres profanos, la ejecución de actos obscenos y quizá un sacrificio. Los detalles de los ritos de corrupción pueden aprenderse de los demonios, descubrirse en libros inmundos o recibirse de otros infernalistas. Descubrir la existencia y la composición de los ritos de corrupción requiere Conocimiento infernal, pero su ejecución no. El éxito o el fracaso de estos ritos no tiene nada que ver con los ornamentos del ritual; de hecho, estos son del todo innecesarios. Los ritos de corrupción no suponen ninguna diferencia en el éxito o el fracaso de una tirada de corrupción: se limitan a formalizar la comisión de un pecado mortal, haciendo posible una tirada de corrupción. Sin embargo, un infernalista que realiza un rito de corrupción puede añadir Puntos de Confianza para influir en el resultado, y un rito de corrupción que incluya un sacrificio recibe la bonificación indicada en el capítulo 9: Personajes infernales, Sacrificio. Un rito de corrupción no puede realizarse con éxito más de una vez por estación."
+    },
+    {
+     "caja" : "Ejemplo de creación de un aura infernal",
+     "p" : [
+      "En una casa de ciudad, un hombre, en un arrebato de furia, mata a toda su familia. Cada uno de los seis asesinatos da lugar a una tirada de corrupción, con dados de estrés sin modificar (porque no hay aura infernal temporal) que salen 12, 4, 6, 9, 4 y 3. El Factor de Dificultad para crear una nueva aura infernal en un aura del Dominio de fuerza 3 es 9, lo que significa que el escenario de los sangrientos asesinatos adquiere de inmediato un aura infernal de 2 (una por cada una de las tiradas de corrupción exitosas). La casa es evitada y queda abandonada.",
+      "Algo más de dos años después, un diabolista descubre el aura, que tras dos años de abandono se ha reducido a fuerza 1. Decide convertir la casa abandonada en su nueva guarida. Realiza en ella un rito de corrupción, cometiendo un pecado atroz, y debe tirar un dado de estrés +1 (aura infernal temporal) contra un Factor de Dificultad de 6 (3 + Dominio 3) para evitar que el aura infernal siga decayendo, o de 9 (6 + Dominio 3) para aumentar la fuerza actual del aura. Tras varios intentos que no logran alcanzar el Factor de Dificultad más alto, sacrifica un macho cabrío negro, lo que le da un +6 a la tirada y hace que el total supere 9; el aura sube, por tanto, a 2. El siguiente rito también tiene éxito sin sacrificio (hecho con un dado de estrés + 2), y el aura vuelve a subir a 3. El aura infernal sigue sin ser dominante de día (y por tanto no suma a ningún uso de los Poderes del infernalista); sin embargo, supera al Dominio por la noche, de modo que el Dominio ya no la erosionará. En cuanto el siguiente rito de corrupción tenga éxito, el aura infernal será la más fuerte del lugar. A partir de entonces, los intentos de aumentar el aura infernal se hacen con un dado de estrés sin modificar, porque ya no hay aura infernal temporal presente, y esta tirada debe superar un Factor de Dificultad de (6 + aura infernal)."
+     ]
+    }
+   ],
+   "id" : "a-formacion",
+   "n" : "Formación de un aura infernal"
+  },
+  {
+   "n" : "Efectos de un aura infernal",
+   "id" : "a-efectos",
+   "pags" : "12-13",
+   "bloques" : [
+    {
+     "h" : "Efectos de un aura infernal"
+    },
+    {
+     "p" : "Las auras infernales son una plaga para quienes se extravían en sus dominios. A menudo son la morada de demonios, pero, incluso sin tales peligros, los incautos pueden caer presa de sus propias pasiones oscuras. Solo las auras infernales que se han convertido en las auras dominantes de su lugar tienen efectos sobrenaturales sobre sus residentes. Además, un aura infernal temporal no puede mancharse de pecado ni portar una corrupción (véase más abajo)."
+    },
+    {
+     "p" : "Todas las auras infernales permanentes tienen los siguientes efectos:"
+    },
+    {
+     "l" : [
+      "Todos los usos de Poderes sobrenaturales se ven afectados por los modificadores descritos en ArM5, página 183.",
+      "Las heridas abiertas tienden a infectarse y a supurar en zonas de mal concentrado. Quien entre en un aura infernal con heridas sin curar y permanezca al menos un día, o quien sufra una herida dentro del aura, sufre un penalizador a la tirada de recuperación de esas heridas igual a la fuerza del aura. Del mismo modo, las enfermedades y las lesiones debidas a privaciones sufren el mismo penalizador en las tiradas de recuperación; además, las enfermedades nunca mejoran si se las atiende en un aura infernal: trata todos los resultados de Mejora en la Tabla de Recuperación como resultados de Estable. La curación normal se reanuda al abandonar el aura, pero al menos una tirada de recuperación se ve penalizada por el aura infernal."
+     ]
+    },
+    {
+     "p" : "Obsérvese que todos los humanos —incluso los afiliados al Reino Infernal— sufren estos efectos."
+    },
+    {
+     "c" : "Reacciones mágicas a lo Infernal"
+    },
+    {
+     "p" : "Las criaturas que pertenecen al Reino de la Magia (es decir, que tienen un Poder mágico) suelen reconocer las auras infernales por lo que son —la ilusión de falsas promesas— y tienden a evitar estos lugares. Sin embargo, quienes están afiliados al Reino de la Magia son quizá los que más riesgo corren en las auras infernales. Mientras que los Poderes mágicos se ven en realidad inhibidos por un aura infernal, la naturaleza del Infierno es engañar, y un practicante de la magia dentro de un aura así puede sentir un falso aumento de poder y creer que su magia fue más potente de lo que en realidad fue. Un magus que lanza con éxito un hechizo formulario pero pierde Fatiga por el penalizador del aura no se da cuenta de esa pérdida de inmediato, a menos que haga una tirada de Percepción + Teoría de la Magia contra un Factor de Dificultad de (9 + fuerza del aura). En cambio, la fatiga se hace evidente más tarde, cuando intenta una acción física. Algunos demonios que habitan en auras infernales usan su control sobre el delirio para dar la apariencia de un poder adicional (véase el capítulo 6: Los demonios como engañadores, Enervadores). La expresión manifiesta de un aura infernal fuerte puede tener un efecto seductor sobre los magi que no la reconocen por lo que es, y los demonios residentes pueden susurrarles la promesa de un poder mayor."
+    },
+    {
+     "c" : "Reacciones divinas a lo Infernal"
+    },
+    {
+     "p" : "Los seres que pertenecen o están afiliados al Reino Divino sienten con mayor frecuencia repugnancia si recurren a la fuente de su poder dentro de un aura infernal. Sus sentidos están más sintonizados con los signos de corrupción, y pueden ver objetos manchados de sangre, notar un sabor repugnante en la boca u oír los débiles gritos de almas torturadas que delatan la naturaleza inmunda del lugar en el que se han extraviado. Todo personaje de fe firme y afiliado al Reino Divino recibe una bonificación de +3 a todas las tiradas de Percepción que revelarían la naturaleza corrupta del aura. Sin embargo, esta clarividencia no siempre es algo positivo, pues es más probable que tales personajes se vean afectados por el horror del pecado que los rodea."
+    },
+    {
+     "p" : "Aunque el desvelamiento del mal manifiesto puede ser una experiencia desgarradora, quienes tienen una fe firme pueden sentir cómo esta forma un escudo contra la corrupción de un aura infernal. Quienes poseen Fe verdadera son capaces de ver a través de la falsedad que los rodea y de trascender esas preocupaciones menores, sabiendo que el poder de Dios supera con mucho el poder que los envuelve. Aunque sufren los efectos generales de un aura infernal enumerados arriba, los personajes con una Puntuación de Fe de al menos 1 son inmunes a los efectos adicionales que imponen las distintas variedades de aura infernal (véase más abajo)."
+    },
+    {
+     "c" : "Reacciones feéricas a lo Infernal"
+    },
+    {
+     "p" : "De todos los poderes sobrenaturales, las auras infernales son las más duras con quienes pertenecen o están afiliados al Reino feérico. El Reino Infernal desconcierta a los feéricos. Los fae son amorales por naturaleza; no obedecen ningún código moral, de modo que apartarse del comportamiento correcto carece de sentido para ellos. Cuando actúan de forma moralmente ambigua, los feéricos lo hacen por malicia y por rencor, no para servir a algún propósito mayor. Los demonios, en cambio, encarnan el concepto mismo de la inmoralidad, es decir, pervierten deliberadamente la conducta buena y correcta en un esfuerzo por apartar a los seres de la salvación. Como los feéricos derivan su comportamiento de la imaginación, las esperanzas y los miedos humanos, suelen aterrorizarles el mal puro e inhumano que irradia el Reino Infernal; queda muy lejos de su comprensión."
+    },
+    {
+     "p" : "Es excepcionalmente improbable que los feéricos se demoren en las auras infernales; ni siquiera los más crueles de los fae oscuros pueden igualar la malevolencia de los demonios. La expresión de los Poderes sobrenaturales de origen feérico suele ser débil e ineficaz en las auras infernales."
+    }
+   ]
+  },
+  {
+   "n" : "Auras manchadas y corrompidas",
+   "id" : "a-manchadas",
+   "pags" : "13-16",
+   "bloques" : [
+    {
+     "h" : "Auras manchadas"
+    },
+    {
+     "p" : "Un aura manchada tiene resonancia con una conducta pecaminosa concreta. No todas las auras infernales están manchadas, pero muchas lo están; las auras infernales suelen surgir de la práctica de un crimen execrable determinado, y la mancha guarda relación con esa fechoría en particular. Además, quienes ejercen influencia infernal (véase el capítulo 2: Pecado y redención) pueden manchar un aura según sus propias inclinaciones. Un aura infernal solo puede tener una mancha a la vez."
+    },
+    {
+     "p" : "Las manchas se representan asignando al aura un Rasgo de Personalidad pecaminoso, y todos los que están dentro del aura sufren un modificador a sus Rasgos de Personalidad igual a la fuerza del aura. Así, en un aura infernal de 3 manchada con Gula, un personaje con Gula +1 actúa como si tuviera un rasgo de Gula +4, y uno con Templado +2 tiene en la práctica Templado –1. Estas emociones y sentimientos antinaturales son sutiles, y el personaje no tiene motivo alguno para sospechar la influencia de lo sobrenatural. Sin embargo, hay que informar al jugador de los cambios en los Rasgos de Personalidad de su personaje, para que pueda adoptar la conducta adecuada. En concreto, los personajes se sienten inclinados a cometer pecados en los que antes no habían pensado. Entregarse a un pecado que coincide con la mancha de un aura es automáticamente un acto ritualizado de ese pecado, y por tanto inflige un punto de Informidad y otorga un punto de Confianza (véase el capítulo 2: Pecado y redención)."
+    },
+    {
+     "p" : [
+      "En la ciudad de Lübeck, en el norte de Alemania, hay una elegante taberna llamada Das Goldene Kalb. Algo menos conocido es su negocio secundario: en el piso de arriba hay varias estancias discretas y opulentas, donde un grupo de cortesanas satisface los apetitos y perversiones de ciertos clientes selectos y adinerados. La taberna pertenece a un miembro de la Casa Jerbiton. Una magia sutil ayuda mucho a la empresa y la convierte en un negocio muy lucrativo. Por ejemplo, los visitantes ricos que prueban el vino suelen notar que sus deseos se avivan de forma extraña. El tercer negocio del dueño, y el más delicado, es el crimen y la extorsión: ha reunido información con la que chantajear a numerosos ciudadanos respetables (y también a magi, por cierto). Naturalmente, los clérigos de la zona están bien sobornados y los Quaesitores se mantienen alejados del establecimiento. Las estancias del piso de arriba de Das Goldene Kalb tienen un aura infernal de fuerza 3, manchada con Lujuria."
+     ],
+     "caja" : "Ejemplo de aura manchada: Das Goldene Kalb"
+    },
+    {
+     "p" : "Ejemplo: Un personaje entra en Das Goldene Kalb (véase el recuadro), que está manchado con Lujuria. Antes no era propenso a este pecado, pero ahora siente crecer la pasión dentro de sí. Si, bajo la influencia de este rasgo, comete un pecado de Lujuria acorde con su nuevo rasgo de Lujuria +3 (como el adulterio), gana un punto de Confianza a costa de un punto de Informidad."
+    },
+    {
+     "h" : "Auras corrompidas"
+    },
+    {
+     "p" : "Algunas auras están tan empapadas de maldad que se convierten en lugares que encarnan la práctica de ciertos pecados. Al fomentar esos pecados dentro de sus límites, la corrupción del aura se refuerza aún más y asegura así su propia existencia. Las auras corrompidas son auras manchadas de forma permanente; un infernalista no puede eliminar ni alterar su mancha. Estas auras tienen siempre una fuerza de al menos 3, y ejercen un efecto corruptor que va más allá del que aporta su mancha."
+    },
+    {
+     "p" : "En términos generales, las auras corrompidas se dividen en tres grupos: las auras disolutas fomentan los pecados de autocomplacencia e indolencia, las auras malévolas fomentan los pecados de perversión y exceso, y las auras pérfidas promueven los pecados de engaño malicioso. Cada aura corrompida debe tener una o más características especiales que incitan al pecado. En las secciones siguientes se dan algunos ejemplos de estas características, pero se anima a los narradores a idear las suyas."
+    },
+    {
+     "c" : "Auras disolutas"
+    },
+    {
+     "p" : "Un aura disoluta surge del ejercicio de una autocomplacencia extrema. Estas auras son quizá las más peligrosas para los mundanos, pues son seductoras. En lugar de fomentar el mal directamente, promueven la debilidad de voluntad, la rendición a los apetitos y la inacción. Las auras disolutas están manchadas con Rasgos de Personalidad egoístas como Pereza, Lujuria y Gula."
+    },
+    {
+     "p" : "Lo más habitual es que las auras disolutas surjan de la repetición de pecados menores en un mismo lugar, en particular pecados egoístas o de autocomplacencia. Las tabernas de los muelles, los burdeles, los lugares de cita de los amantes adúlteros y los garitos de juego son ejemplos de lugares propensos a la formación de auras disolutas."
+    },
+    {
+     "p" : "Ejemplos de características de las auras disolutas:"
+    },
+    {
+     "l" : [
+      "No se pueden gastar puntos de Confianza en esta aura.",
+      "Si un personaje desea escapar de la influencia seductora del aura, debe superar una tirada de Personalidad que se oponga a la mancha del aura, con un Factor de Dificultad igual a (3 + fuerza del aura).",
+      "Un personaje que se ha entregado al pecado en el aura desea volver, y, si se le presenta la ocasión, debe hacer una tirada de Personalidad con un Factor de Dificultad igual a (6 + fuerza del aura) para vencer ese deseo.",
+      "Un personaje que se ha entregado al pecado en el aura sufre un cambio permanente de 1 punto en el Rasgo de Personalidad relacionado con la mancha del aura.",
+      "Cada tirada de Personalidad para resistir los efectos del aura cuesta un nivel de Fatiga, tanto si la tirada tiene éxito como si fracasa. (Este efecto es adecuado para auras más fuertes.)"
+     ]
+    },
+    {
+     "c" : "Auras malévolas"
+    },
+    {
+     "p" : "Las auras malévolas son lugares de una crueldad casi consciente, burlas retorcidas del mundo mundano. Todo lo que hay en ellas es áspero al tacto, o venenoso, o ambas cosas. Pueden ser inquietantemente silenciosas, sin aves ni insectos, con el gemido grave de un viento frío como único sonido. O bien pueden ser lugares de ruidos sobrenaturales: aullidos, gritos aleatorios o quejidos de dolor. Es habitual encontrar en estas auras animales deformes, criaturas retorcidas cuyas mentes pervertidas están llenas de odio y de un deseo de infligir dolor. Las auras malévolas están manchadas con pecados de violencia y apetito pervertido, que fomentan la ira, la destrucción, la crueldad, la malicia, la herejía y similares."
+    },
+    {
+     "p" : "Las auras malévolas suelen deberse a pecados especialmente execrables o a sucesos horribles. Un asesinato cruel y premeditado, la matanza de inocentes o el campo de batalla de una guerra librada por lucro: todo ello puede dar lugar a un aura malévola."
+    },
+    {
+     "p" : "Ejemplos de efectos de un aura malévola:"
+    },
+    {
+     "l" : [
+      "La fuerza del aura se suma a cualquier total de Daño.",
+      "Todas las actividades físicas dentro del aura sufren un número de dados de pifia adicionales igual a la fuerza del aura. Cualquier pifia en una actividad física probablemente cause una herida dolorosa: una sola pifia produce una Herida Leve, una pifia doble una Herida Media, y así sucesivamente.",
+      "Las criaturas que pueden soportar vivir en el aura se corrompen por su propia naturaleza (véase Las legiones infernales: bestias corruptas). En las auras fuertes, esto puede ocurrir de la noche a la mañana.",
+      "Las viejas heridas causadas por entidades infernales se reabren. Un personaje que haya sufrido una Herida Incapacitante a manos de un demonio, por lejano que sea el momento, la ve reaparecer como una Herida Media, y las Heridas Graves se manifiestan como Heridas Leves. Las heridas menos graves que una Herida Grave reaparecen como rasguños y cortes."
+     ]
+    },
+    {
+     "c" : "Auras pérfidas"
+    },
+    {
+     "p" : "Las auras pérfidas encarnan los pecados que traicionan la confianza. Se forman en lugares donde el engaño ha triunfado sobre la verdad, lugares donde la traición o el mal consejo han llevado a un gran mal. Insolencia y orgullo son las palabras clave de estas auras; se forman en lugares donde el mal ha vencido al bien, principalmente por la intervención directa de poderes infernales. Estas auras se encuentran sobre todo dentro del Dominio, donde han arrebatado territorio a Dios. Las auras pérfidas están manchadas con pecados como el hurto, la traición, la blasfemia, el engaño o la hipocresía."
+    },
+    {
+     "p" : "Las auras pérfidas también pueden crearse cuando el poder infernal se manifiesta directamente en la tierra. La profanación de un altar o la aparición de un demonio mayor dan lugar a un aura infernal débil, que luego puede aumentar con nuevos actos malvados."
+    },
+    {
+     "p" : "Ejemplos de efectos de un aura pérfida:"
+    },
+    {
+     "l" : [
+      "Las mentiras resultan más creíbles en esta aura; todos los intentos de detectar una mentira suman la fuerza del aura al Factor de Dificultad.",
+      "Los seres que pertenecen al Reino Infernal o están afiliados a él reciben un punto de Confianza temporal al entrar en el aura, aunque normalmente no puedan tener Confianza. Este punto desaparece si el ser abandona el aura sin gastarlo.",
+      "Todo personaje que falle una tirada modificada por la Confianza dentro del aura es golpeado por el desprecio aturdidor del Infierno: pierde de inmediato todos sus puntos de Confianza restantes y queda aturdido durante un asalto por cada 2 puntos perdidos. Mientras está aturdido, el personaje no puede realizar ninguna acción salvo usar una defensa de Esquivar contra ataques físicos. Como los puntos de Confianza se gastan después de la tirada pero antes de conocer su resultado final, este efecto es raro pero atroz."
+     ]
+    },
+    {
+     "p" : [
+      "Liddesdale",
+      "Liddesdale es un valle de las Tierras Fronterizas escocesas destinado a ser el lugar más sangriento de Britania. Con colinas empinadas al este y al oeste, el suelo llano del valle permanece envuelto en sombras durante buena parte del día. Dentro del valle, el cielo parece siempre del gris férreo de una tormenta inminente. El Liddeswater, el pequeño río del valle, corre perezoso y serpenteante por el centro, bordeado de alisos, sauces y abedules raquíticos que nunca parecen tener hojas. Los lugareños temen entrar en Liddesdale, pero apenas tienen necesidad de hacerlo —su ganado se niega a adentrarse en el valle— y, aunque Liddesdale es un paso entre las colinas, hay otros al este y al oeste que todos prefieren. Parte de la fama del valle procede de su único habitante. El castillo de Hermitage se agazapa amenazador en el centro del valle; debe su nombre a los monjes cuyos huesos yacen en sus cimientos. Es el hogar de lord David de Soulis, senescal hereditario de Escocia, de quien se rumorea que cabalga en las noches de luna nueva, acompañado de su familiar Robyn Redcap y de una jauría de perros demoníacos, en busca de almas inocentes que sacrificar a su amo demoníaco. Liddesdale está en un aura infernal malévola de fuerza 3, manchada con Miedo. Hasta el suceso inesperado más leve puede obligar a todos los presentes a hacer tiradas de Valiente (el Factor de Dificultad depende de la situación), y un fallo hace que el personaje huya del valle hasta caer agotado.",
+      "El osario de san Helix",
+      "Esta cripta bajo la iglesia de san Helix era un osario lleno de huesos de clérigos muertos hace mucho. Desde que el nuevo sacerdote se hizo cargo, la mayoría de los huesos se han sacado de la cripta y se usan para decorar la iglesia: dibujos en espiga hechos con huesos de piernas revisten los muros, hay columnas de cráneos y arcos de costillas. El padre Theophagus dice que así se recuerda a los feligreses su propia mortalidad. Entretanto, el antiguo sacerdote ha convertido la cripta en su taller, donde invoca a demonios al servicio de su verdadero amo. La antigua aura Divina se ha corrompido hasta convertirse en un aura infernal pérfida de 4 (manchada con hipocresía), y por la noche esta aura sale reptando de la cripta y cubre también los límites de la iglesia (que de día conserva un aura del Dominio de 3). Mientras permanece en el aura, el padre Theophagus tiene siempre al menos un punto de Confianza, hasta que falla una tirada modificada por la Confianza. Entonces adquiere temporalmente el Defecto Poca Determinación hasta que haga un sacrificio a lo Infernal."
+     ],
+     "caja" : "Ejemplos de auras corrompidas"
+    }
+   ]
+  },
+  {
+   "n" : "Regiones infernales",
+   "id" : "a-regiones",
+   "pags" : "16-17",
+   "bloques" : [
+    {
+     "h" : "Regiones infernales"
+    },
+    {
+     "p" : "Las regiones infernales son los lugares que Dios ha puesto bajo la supervisión de lo Infernal. Mientras que las auras infernales son lugares de maldad concentrada, las regiones infernales son las antecámaras del propio Infierno y sirven a un propósito completamente distinto de los gobernantes del Infierno. Las regiones infernales se forman cuando la presencia Divina se retira y las Autoridades —el coro angélico encargado de regular la Creación (véase Realms of Power: The Divine, capítulo 2: El Cielo y la Tierra)— dejan de visitar el lugar. Las regiones infernales son lugares donde se abandonan la esperanza y la felicidad. En una regio infernal es imposible mantener un talante alegre, e imposible recibir ninguna clase de placer."
+    },
+    {
+     "p" : "Debido a la separación de la voluntad de Dios, los personajes que obtienen poder sobrenatural de lo Divino ven suspendidos esos poderes. Aunque los efectos pasivos de tales poderes se mantienen (como la Resistencia Mágica que otorga la Fe Verdadera), los personajes no pueden invocar a Dios para pedir auxilio, solicitar la intercesión de los santos ni ejercer la Influencia Santa (véase Realms of Power: The Divine, capítulo 3: Bendecidos por Dios, para los detalles de estas capacidades Divinas). Los Poderes Sagrados y la Magia Sagrada sufren una penalización a sus tiradas igual a la fuerza del aura de la regio infernal, pese a la interacción habitual entre reinos (ArM5, página 183). No es que Dios no pueda responder a las llamadas de sus fieles; es que, por la razón que sea, a los personajes que están dentro de regiones infernales se les niegan tales dones. Las únicas excepciones son los milagros, que son testimonio de la misericordia de Dios y alcanzan incluso al pozo del Infierno."
+    },
+    {
+     "p" : "Si una regio tiene como nivel más bajo un aura infernal que no es el aura dominante del lugar, esa aura infernal no está sujeta a los efectos normales de erosión por parte del aura más fuerte (véase Auras infernales en juego, más arriba)."
+    },
+    {
+     "p" : "Como se explicó en la sección sobre el origen del mal, el Infierno tiene dos aspectos que se reflejan en dos tipos de regio infernal. Las regiones tartáreas son las que reflejan el tormento del Infierno, mientras que las regiones abisales representan la privación de Dios. Se dice que algunas regiones infernales conducen realmente al Infierno; si es cierto, nunca se ha registrado el emplazamiento de tales regiones. Si alguna vez se llegara al Infierno a través de una regio infernal, los efectos de las regiones tartáreas y de las abisales se manifestarían con toda su fuerza. Puede haber otras variedades de regiones infernales que representen una retirada distinta del poder de Dios de la tierra."
+    },
+    {
+     "c" : "Regiones tartáreas"
+    },
+    {
+     "p" : "Las regiones tartáreas son lugares de fuego del Infierno. Este fuego no necesita combustible; de hecho, quema rocas, agua y otras sustancias que normalmente no arden. Se agrupa en lagos de fuego y puede recubrir cualquier superficie, sea cual sea su orientación. El calor es insufrible, y todos los niveles de Fatiga sufridos dentro de la regio se tratan como Fatiga a largo plazo, que no puede recuperarse hasta salir de la regio. Los objetos metálicos se calientan hasta tal punto que queman la piel desprotegida, y los efectos del hechizo de Creo Ignem El calor de la forja abrasadora deben aplicarse a todo personaje que lleve cantidades considerables de metal. Las llamas, si se tocan directamente, causan entre +5 y +35 de daño por fuego, según la parte del cuerpo que cubran. Todo daño por fuego o calor sufrido en una regio tartárea aumenta en una cantidad igual a la suma de los Rasgos de Personalidad pecaminosos de la víctima, contando como pecaminosas las puntuaciones negativas en rasgos no pecaminosos. Así, un personaje con Generoso –3 e Ira +1 sufre 4 puntos más de daño por el fuego del Infierno, mientras que uno con Generoso +3 e Ira –1 no sufre daño adicional, pues no tiene Rasgos de Personalidad pecaminosos."
+    },
+    {
+     "c" : "Regiones abisales"
+    },
+    {
+     "p" : "Las regiones abisales son lugares donde se retiran los mismos dones que Dios hizo a la humanidad. El aliento de vida, la chispa de la inspiración, los dones de la razón: todo ello disminuye. Estos lugares abandonados de Dios son desolados y anodinos, y producen un embotamiento de los sentidos capaz de volver loco a un hombre. Los rasgos mundanos del paisaje parecen desvanecerse hasta la insignificancia; quienes se internan en tales parajes terribles vagan tambaleándose por el espanto de la retirada de sus facultades humanas. Hay frío en el aire, pero no un frío físico (pues el sentido del tacto, como todos los sentidos, ha quedado reducido), sino el frío de la tumba, que mina la voluntad y las fuerzas. Cada una de las ocho Características se reduce en un número de puntos igual a la fuerza del aura en una regio abisal, y este efecto dura mientras el personaje permanezca dentro de sus límites. Por cada día que pase en una regio abisal, el personaje debe hacer una tirada de Inteligencia contra un Factor de Dificultad igual a la fuerza del aura. Un fallo indica que le sobreviene la locura, y el personaje adquiere uno de los siguientes Defectos: Compulsión, Fantasía, Depresivo, Miedo, Obsesión, Prohibición, Simplón e Inseguro. Los efectos de estos Defectos no son permanentes, salvo que la tirada de Inteligencia fuera una pifia; en caso contrario, se desvanecen en un número de semanas igual a la fuerza del aura."
+    },
+    {
+     "caja" : "La regio devoradora",
+     "p" : [
+      "Se rumorea que algunas regiones infernales no tienen un emplazamiento fijo, sino que vagan al azar por el mundo. Estas regiones parecen atraídas por las almas malvadas, y se dice que se abren en torno a una persona, la engullen junto con quienes están muy cerca y después desaparecen. De todas las historias de regiones que llegan directamente a las Puertas del Infierno, parece lo más probable que estas regiones sean de ese tipo y entreguen a sus víctimas directamente a su castigo eterno. Sin embargo, no tienen por qué conducir todas directamente al Infierno; algunas podrían retener a sus víctimas durante semanas o meses y luego devolverlas a la tierra. Se ha sugerido que estas regiones devoradoras podrían ser una manifestación del Vituperio (véase el capítulo 9: Personajes infernales), que da al hechicero infernal un anticipo de los tormentos que le aguardan. O bien estas regiones pueden ser un método del Diablo para asegurarse de que un alma especialmente malvada llegue hasta él, o pueden estar dirigidas por Dios para librar al mundo de la corrupción antes de que se extienda aún más. Más aterrador todavía: estas regiones podrían ser verdaderamente aleatorias."
+     ]
+    },
+    {
+     "caja" : "Ejemplo de regio infernal: el valle de Hinnom",
+     "p" : [
+      "El valle de Hinnom se encuentra inmediatamente al sur y al oeste de Jerusalén. En tiempos paganos, en el valle se adoraba a Moloc (véase el capítulo 5: Los demonios como corruptores, Adramelech) con sacrificios de niños. El profeta Josías profanó ritualmente el valle esparciendo sobre él huesos humanos y otras impurezas, y puso fin a aquellas religiones espantosas. Hinnom pasó a ser el lugar donde los cuerpos de criminales y malhechores se quemaban junto con otros desechos en piras perpetuas. Debido a la profanación ritual y a los montones de basura que ardían eternamente, el nombre del valle —en hebreo, ge-hinnom— pasó a usarse para designar el lugar del tormento eterno en el fuego: la Gehena.",
+      "En la Jerusalén del siglo XIII las piras han desaparecido, pero Hinnom se ha convertido en la cloaca común de Jerusalén, a la que van a parar sus aguas residuales para ser arrastradas por las aguas del río Cedrón, y en una trampa donde se recoge toda su inmundicia sólida. Con el calor del sol, a uno se le podría perdonar que confundiera este lugar con el propio Infierno solo por el olor. Todo el valle tiene un aura infernal de 3, corrompida con Malevolencia. Sin embargo, este es solo el nivel más bajo de una de las regiones tartáreas más poderosas de Europa Mítica. Hay dos niveles superiores, con auras de fuerza 5 y 8.",
+      "En los dos niveles superiores de la regio, los fuegos del valle siguen ardiendo. En el nivel intermedio, de fuerza 5, el suelo del valle está cubierto de la grasa que ha goteado de los cadáveres en llamas, mezclada con los desechos de la ciudad, los montones de ceniza y los huesos carbonizados. Los montones de basura alcanzan varios pisos de altura, y en muchos de ellos arden fuegos que pueden brotar de su interior en momentos impredecibles. En el nivel más alto los fuegos están por todas partes, y la grasa y las aguas residuales se han consumido sobre los huesos hasta formar un humo espeso y venenoso que llena la capa de la regio y que tiene efectos idénticos a los del hechizo de Creo Auram Coronas de humo fétido. El nivel superior de la regio contiene templos dedicados al Diablo y a los demonios más poderosos, y los infernalistas pueden hacer peregrinaciones impías a este lugar para proclamar su lealtad al Infierno y aprender de los muchos demonios que han hecho del valle de Hinnom su hogar.",
+      "En el valle de Hinnom se sitúa Aceldama («el campo de sangre»), el lugar donde Judas Iscariote se ahorcó. Los sumos sacerdotes de Jerusalén compraron más tarde el campo con las 30 monedas de plata que Judas había arrojado. Aceldama es un portal directo al nivel más alto de la regio para quienes estén dispuestos a repetir el suicidio de Judas con un ahorcamiento simulado."
+     ]
+    }
+   ]
+  },
+  {
+   "id" : "a-deformacion",
+   "n" : "Deformación infernal y sus causas",
+   "pags" : "17-18",
+   "bloques" : [
+    {
+     "h" : "Informidad infernal"
+    },
+    {
+     "p" : "La Informidad es la respuesta de todo ser a la interacción con un reino sobrenatural. Los Poderes y las auras infernales pueden causar Informidad, igual que el contacto con efectos místicos poderosos del Reino de la Magia, del Reino feérico o del Reino Divino. Sin embargo, la Informidad es también resultado del pecado, pues el pecado pone a un personaje bajo el dominio del Reino Infernal. Los puntos de Informidad de fuentes infernales no hace falta contabilizarlos aparte de los adquiridos de otros reinos. No obstante, si los puntos de Informidad de un personaje proceden sobre todo de fuentes infernales (como la práctica de conductas pecaminosas), el personaje tiende a adquirir efectos de Informidad asociados a su conexión con el Reino Infernal. La Informidad infernal suele traducirse en Defectos que fomentan la conducta pecaminosa y dificultan resistir los impulsos inmorales."
+    },
+    {
+     "p" : "Puntuación de Informidad 1: El personaje adquiere un Defecto de Personalidad Menor que refleja su obsesión con la conducta pecaminosa. Son especialmente adecuados los Defectos Mayores Avaricia, Envidia, Gula, Odio, Lujuria, Soberbia e Ira tomados como Defectos Menores. También son apropiados los Defectos de Personalidad Menores Fantasía, Obsesión y Compulsión. Un personaje propenso a muchos pecados veniales menores bien podría adquirir Inseguro."
+    },
+    {
+     "p" : "Puntuación de Informidad 3: Si la fuente de Informidad del personaje es sobre todo el pecado, en particular si esos pecados son veniales, adquiere Ofensivo para los Animales con este nivel de Informidad. Si los puntos de Informidad derivan sobre todo de pecados mortales o del trato con poderes infernales, adquiere Impuro."
+    },
+    {
+     "p" : "Puntuación de Informidad 5: Con este nivel de Informidad, el personaje adquiere una Virtud Sobrenatural Menor concedida por los poderes infernales a sus siervos más devotos. Suele ser una de la lista siguiente: Enardecedor de Multitudes, Protección infernal, Cambio de Género, Dechado por el pecado y Bendiciones infernales (Menor)."
+    },
+    {
+     "p" : "Puntuación de Informidad 6+: Con este nivel de pecado, el Infierno está ansioso por hacerse con esta alma malvada. Envejecimiento rápido es una penalización habitual, como lo es Endeble. A veces se envía un demonio al personaje para asegurarse de que no se arrepienta, lo que da como resultado Plagado por un demonio."
+    },
+    {
+     "h" : "Causas de la Informidad infernal"
+    },
+    {
+     "p" : "La Informidad infernal puede resultar de la práctica del pecado o de la exposición a fuerzas infernales poderosas, como auras fuertes o hechicería infernal. Por supuesto, los puntos de Informidad también pueden proceder de fuentes mágicas, feéricas e incluso Divinas, pero un personaje sufre los efectos de la Informidad infernal si la mayoría de los puntos de Informidad que contribuyen a este nivel de Informidad proceden de influencia infernal."
+    },
+    {
+     "c" : "Pecar"
+    },
+    {
+     "p" : "Como se describe en otro lugar (capítulo 2: Pecado y redención), cada vez que un personaje ritualiza un pecado para adquirir puntos de Confianza, gana un punto de Informidad."
+    },
+    {
+     "c" : "Auras infernales"
+    },
+    {
+     "p" : "Las auras y regiones infernales poderosas otorgan puntos de Informidad (ArM5, página 167), salvo que el personaje posea Poderes infernales o Habilidades Sobrenaturales de origen infernal; en ese caso es inmune a la Informidad de las auras infernales, pero no a la de otras fuentes."
+    },
+    {
+     "c" : "Poderes infernales"
+    },
+    {
+     "p" : "Los Poderes de los seres infernales pueden causar Informidad; si el nivel del Poder es 30 o más, o si un demonio gasta 6 o más puntos de Poder al activarlo, los objetivos adquieren un punto de Informidad por Efecto Místico Poderoso (ArM5, página 168)."
+    },
+    {
+     "c" : "Pifias"
+    },
+    {
+     "p" : "Se gana un punto de Informidad por cada cero en un dado de pifia al usar un Poder impío o una Habilidad Sobrenatural infernal. Las pifias mágicas que se producen en un aura infernal también pueden considerarse causa de puntos de Informidad de origen infernal."
+    }
+   ]
+  },
+  {
+   "pags" : "18-19",
+   "bloques" : [
+    {
+     "h" : "Vis infernal"
+    },
+    {
+     "p" : "La vis puede contaminarse con el poder del Infierno por su cercanía a zonas de maldad concentrada o porque procede de los cuerpos de demonios abatidos. Solo los hechiceros afiliados al Reino Infernal pueden usar esta vis con impunidad; todos los demás deben guardarse de la corrupción del Infierno. La vis contaminada por lo Infernal, examinada con magia hermética, parece vis normal, y la contaminación no puede detectarse. Como la vis normal, se presenta en varios «sabores» que corresponden a las Artes Herméticas. Sin embargo, al usarla para potenciar magia no infernal, conlleva un riesgo añadido."
+    },
+    {
+     "p" : "Los estudiosos de lo Infernal dentro de la Orden reconocen tres tipos de vis infernal; cada tipo ofrece un riesgo de uso progresivamente mayor. Sin embargo, solo los magi cautos que tengan puntuación en Conocimiento del Poder Infernal serán conscientes de estas divisiones, y la mayoría de los magi ni siquiera se dan cuenta de que la vis pueda ser corrompida por lo Infernal de este modo, al menos hasta que sufren los efectos de su uso."
+    },
+    {
+     "p" : "Todos los tipos de vis infernal pueden ejercer un efecto sobre un magus si este permanece demasiado cerca de ella durante más de una estación. Pasar una estación o más trabajando con vis infernal, o llevarla encima en contacto personal estrecho, impone al magus un Rasgo de Personalidad temporal. El rasgo concreto depende del origen de la vis. Si procede del cadáver de un demonio, guarda relación con el Poder de Obsesión del demonio (véase el capítulo 4: Las legiones infernales, Poderes comunes). Si, en cambio, la vis se obtuvo dentro de un aura infernal, lleva un rasgo apropiado a esa aura, si lo hay. Si no se da ninguno de los dos casos, el narrador debe asignar un Rasgo de Personalidad adecuado. El rasgo impuesto empieza con una puntuación de +1, o aumenta en 1 el rasgo si el magus ya lo posee. Si el magus actúa conforme a este Rasgo de Personalidad entregándose al pecado (y ganando Confianza, véase el capítulo 2: Pecado y redención), el cambio en el Rasgo de Personalidad es permanente. En caso contrario, el Rasgo de Personalidad desaparece cuando cesa el contacto con la vis infernal. Sabiendo que ceder a esa pasión le hizo sentirse bien (por la ganancia de Confianza), el magus es más propenso a ceder de nuevo."
+    },
+    {
+     "c" : "Vis infesta"
+    },
+    {
+     "p" : "La menos peligrosa de las variedades de vis infernal que encuentran los magi es la llamada vis infesta («vis insegura»), resultado de la contaminación de la vis por el poder de lo Infernal. Si la vis procedente de fuera de un aura infernal se lleva a una y permanece allí al menos un año, absorbe la contaminación del aura y se transforma de forma permanente en vis infesta. Además, la vis procedente de los cadáveres de demonios menores (de menos de 10 de Poder) y de bestias corruptas es, de ordinario, vis infesta."
+    },
+    {
+     "p" : "Un magus hermético que usa vis infesta no corre ningún peligro adicional al de usar vis en bruto; es decir, un dado de pifia adicional por peón de vis. Sin embargo, si una operación mágica con vis infesta resulta en pifia, la pifia es más grave de lo que cabría esperar. Estas pifias suelen causar daño al lanzador o ponerlo de algún otro modo en peligro. Estudiar a partir de vis infesta no entraña más peligro que los Rasgos de Personalidad alterados y las mayores consecuencias de una pifia."
+    },
+    {
+     "p" : "Cuando se usa vis infesta en un encantamiento, este peligro adicional solo se manifiesta si el magus experimenta con el encantamiento (ArM5, p. 107). Se tira para el resultado de la experimentación como de costumbre, pero en lugar de tirar de nuevo para Desastres, Efectos secundarios y Efectos modificados, el narrador debe elegir el resultado más peligroso o desagradable. El Poder infundido queda corrompido por el Reino Infernal y funciona de un modo inesperado y desagradable. Un resultado de Descubrimiento aplica puntos de experiencia a Conocimiento del Poder Infernal."
+    },
+    {
+     "p" : "Los lanzadores de hechizos con alineamiento infernal pueden usar vis infesta sin sufrir ninguno de estos efectos adversos."
+    },
+    {
+     "c" : "Vis sordida"
+    },
+    {
+     "p" : "La vis sordida («vis inmunda») es una destilación débil de la maldad misma, y es la vis infernal que los magi herméticos encuentran con más frecuencia, pues se manifiesta de forma espontánea en un aura infernal, igual que la vis que se halla en auras Mágicas o Feéricas. La vis sordida también puede obtenerse de los cadáveres de demonios de poder moderado (Poder 10–25)."
+    },
+    {
+     "p" : "Como es más potente que la vis normal, es quizá la más peligrosa. Cada peón de vis sordida usado para potenciar un total de lanzamiento suma cinco a la tirada, en lugar del +2 de la vis normal. Sin embargo, es una sustancia peligrosa para los hechiceros no alineados con el Reino Infernal, pues las pifias son más probables y más graves. Usar vis sordida conlleva siempre tres dados de pifia adicionales por peón usado, y aunque el magus disponga de algún método para reducir el número de dados de pifia que se tiran —por ejemplo, una Virtud o la maestría de un hechizo—, el jugador tira de todos modos un mínimo de dados de pifia igual al número de peones usados. Cuando se produce una pifia, siempre es más grave, como se describe en vis infesta. Un magus puede estudiar Artes Herméticas a partir de vis sordida y ganar un bonificador de +1 a la Calidad de la Fuente (ArM5, página 165) por cada peón de vis sordida usado. Sin embargo, estudiar a partir de vis sordida conlleva la misma mayor probabilidad de una pifia peligrosa y el mismo efecto sobre los Rasgos de Personalidad que la vis infesta."
+    },
+    {
+     "p" : "Cuando se usa vis sordida para preparar un objeto para el encantamiento, la actividad parece desarrollarse según lo previsto, pero diez niveles de efectos del objeto quedan corrompidos por cada peón de vis sordida usado. Los efectos invertidos en el objeto preparado deben usar las reglas de Experimentación al encantarse, hasta que se agoten los niveles de efectos contaminados. Los niveles contaminados se usan siempre primero, y los resultados de la experimentación se resuelven como se describe en vis infesta, más arriba."
+    },
+    {
+     "p" : "La vis sordida no inflige ninguno de estos efectos adversos a los Poderes Sobrenaturales derivados del Reino Infernal, pero tampoco estos reciben los beneficios a los Totales de Lanzamiento y a la Calidad de la Fuente; para los infernalistas, la vis sordida tiene los mismos efectos que la vis normal."
+    },
+    {
+     "c" : "Vis prava"
+    },
+    {
+     "p" : "La forma más vil y concentrada de vis infernal se llama vis prava, o «vis perversa». Este tipo de vis puede hallarse en auras infernales fuertes (fuerza 5 o superior). Un magus hermético puede extraer vis de Vim de un aura infernal (de cualquier fuerza) como si fuera un aura Mágica (ArM5, página 94); sin embargo, esa vis es automáticamente vis prava. Además, la vis obtenida del cadáver de un demonio poderoso (con un Poder superior a 25) es también de este tipo. Es sumamente peligrosa de usar para cualquiera que no esté alineado con el Reino Infernal: toda tirada que use vis prava es automáticamente un cero, lo que obliga a comprobar de inmediato si hay pifia, tirando dos dados de pifia adicionales por cada peón de vis prava usado; hay un mínimo de dados de pifia igual al número de peones usados, sin importar Virtudes, maestría de hechizos y similares. Por tanto, las pifias al usar vis prava son más de diez veces más probables que al usar vis normal. Como antes, las pifias con vis contaminada por lo Infernal son siempre desagradables y peligrosas para el lanzador. Además de este efecto, intentar estudiar a partir de vis prava inflige un punto de Informidad por peón empleado, además de influir en los Rasgos de Personalidad, como se ha descrito arriba."
+    },
+    {
+     "p" : "Si se usa para preparar un objeto para el encantamiento, incluso un solo peón de vis prava contamina todo el objeto, de modo que cualquier efecto infundido en él se trata como si se hubiera sacado una pifia en la tabla de Experimentación. Lo mismo vale para los efectos infundidos con vis prava. Así, el único resultado de usar vis prava en el laboratorio es el Desastre experimental."
+    },
+    {
+     "p" : "La vis prava se evapora en un aura Divina de fuerza 5 o más, o cuando la bendice una persona dotada de la autoridad de Dios (un sacerdote ordenado, por ejemplo). En manos de un hechicero alineado con el Reino Infernal, la vis prava ofrece un bonificador de +5 a los Totales de Lanzamiento por cada peón empleado, y no entraña más probabilidad de pifia que el riesgo normal de un dado de pifia adicional por peón usado. Además, la Calidad de la Fuente del Estudio de vis recibe un bonificador de +1 por cada peón de vis prava usado."
+    },
+    {
+     "p" : [
+      "Carolus de Tytalus usa sin saberlo tres peones de vis sordida de Vim y cinco peones de vis normal de Vim al abrir un objeto para el encantamiento. Su primer efecto infundido es de nivel 20, y por tanto agota 20 de los niveles contaminados, lo que obliga a una tirada de experimentación. Si su jugador saca un cero en la tabla de Experimentación, debe tirar seis dados de pifia adicionales (tres por cada uno de los dos peones). El segundo efecto que infunde también es de nivel 20, pero como agota los últimos diez niveles contaminados del objeto, se hace otra tirada de experimentación. Una pifia en esta tirada solo exige tres dados de pifia adicionales. Los encantamientos posteriores no usan casillas contaminadas, así que el encantamiento prosigue con normalidad."
+     ],
+     "caja" : "Ejemplo: encantar con vis sordida"
+    },
+    {
+     "p" : [
+      "• La vis contaminada por lo Infernal no es muy conocida en la Orden de Hermes, pues su fuente más común son los cadáveres de demonios, y los abatidos con el olvido eterno del demonio no dejan cadáver. Esto da al narrador muchas oportunidades de hacer pasar vis infernal por vis normal.",
+      "• Los personajes reciben un pago en vis de otro magus, que resulta ser vis contaminada. Esto llevaría naturalmente a sospechar del carácter del proveedor, pero ya no se le encuentra. O quizá los propios personajes entreguen sin saberlo la vis a otros magi, de modo que sean ellos quienes acaben siendo investigados.",
+      "• Un magus ha estudiado extensamente un Arte a partir de vis infernal, sin conocer su naturaleza. ¿Puede fiarse realmente del conocimiento que ha adquirido?"
+     ],
+     "caja" : "Semillas de historia"
+    }
+   ],
+   "id" : "a-vis",
+   "n" : "Vis infernal"
+  }
+ ],
+ "es" : true,
+ "fuente" : "«Realms of Power: The Infernal» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)"
+}

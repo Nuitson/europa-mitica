@@ -3,16 +3,17 @@
    (lo hacen herramientas/cg_a.py … cg_f.py) y las calculadoras en cgcalc_b.js y cgcalc_e.js (cada una exporta CALC: {id de pestaña: () => [nodos]}).
    Solo hay PDF en inglés: el texto va en inglés, literal. «Cities and Guilds» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games). */
 import { h } from '../base.js';
-import { destino, enLibro } from '../libroguia.js';
+import { destino, enLibro, fetchLibro } from '../libroguia.js';
 import { page } from '../views.js';
 import { tablaDe } from './tradiciones.js';
 import { CALC as CB } from './cgcalc_b.js';
 import { CALC as CE } from './cgcalc_e.js';
+import { resaltarDudosos } from '../dudosos.js';
 
 const GRUPOS = [['a', 'Introducción y ciudades (cap. I)', {}], ['b', 'Trabajo y gremios (caps. II y III)', CB], ['c', 'Artesanos (cap. IV)', {}],
   ['d', 'Viajes y navegación (cap. V)', {}], ['e', 'Ferias, mercaderes y comercio (caps. VI y VII)', CE], ['f', 'Bienes y precios (cap. VIII y apéndice)', {}]];
 let DATOS = null;
-const cargar = () => DATOS || (DATOS = Promise.all(GRUPOS.map(g => fetch('data/cg-' + g[0] + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))
+const cargar = () => DATOS || (DATOS = Promise.all(GRUPOS.map(g => fetchLibro('data/cg-' + g[0] + '.json')))
   .catch(e => { DATOS = null; throw e; }));
 
 function texto(S) {
@@ -35,9 +36,10 @@ function viewCitiesGuilds(k) {
   document.title = 'Ciudades y Gremios — Europa Mítica';
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
   page.append(h('h1', { class: 'doc-title', text: 'Ciudades y Gremios' }),
-    h('p', { class: 'doc-blurb', text: 'El libro «Cities and Guilds», con su texto (en inglés, literal) y calculadoras: las ciudades y sus cartas, el trabajo y los gremios, los artesanos y su producción, los viajes y la navegación, las ferias y el comercio, y los bienes y precios. Sus fichas de PNJ de gremio están en el Bestiario; y sus Virtudes y Defectos, en el compendio.' }), area);
+    h('p', { class: 'doc-blurb', id: 'libro-blurb', text: 'El libro «Cities and Guilds», con su texto (en inglés, literal) y calculadoras: las ciudades y sus cartas, el trabajo y los gremios, los artesanos y su producción, los viajes y la navegación, las ferias y el comercio, y los bienes y precios. Sus fichas de PNJ de gremio están en el Bestiario; y sus Virtudes y Defectos, en el compendio.' }), area);
   area.appendChild(h('p', { class: 'note', text: 'Cargando…' }));
   return cargar().then(Ds => {
+    const bl = document.getElementById('libro-blurb'); if (bl && Ds.every(D => D.es)) bl.textContent = bl.textContent.replace('(en inglés, literal)', '(traducido al castellano)'); resaltarDudosos(area, 'cg');
     const L = [];
     Ds.forEach((D, i) => (D.sec || []).map(t => enLibro('cg', t)).filter(Boolean).forEach(t => L.push({ t, g: GRUPOS[i], D })));
     if (!L.length) { area.replaceChildren(h('p', { class: 'note', text: 'Todavía no hay pestañas.' })); return; }

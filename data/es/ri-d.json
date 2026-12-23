@@ -1,0 +1,1825 @@
+{
+ "fuente" : "«Realms of Power: The Infernal» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "es" : true,
+ "sec" : [
+  {
+   "n" : "Introducción y falsos poderes",
+   "id" : "d-intro",
+   "pags" : "80-82",
+   "bloques" : [
+    {
+     "h" : "Capítulo nueve: Personajes infernales"
+    },
+    {
+     "p" : "Casi tan aterradores como las criaturas aliadas del Reino Infernal son los mortales que siguen al Diablo, por elección o por azar, pues obtienen muchos Poderes sobrenaturales nuevos que pueden emplear al servicio del Infierno, aunque también pueden heredar trabas sobrenaturales propias de su lealtad infernal. Además, aprenden nuevas destrezas que les ayudan a practicar el mal y, con el tiempo, ellos mismos pueden llegar a convertirse en criaturas del Reino Infernal."
+    },
+    {
+     "p" : "Las Virtudes y los Defectos que se describen a continuación pueden tomarse durante la creación del personaje si este guarda alguna relación con lo Infernal. No es necesario que sea un infernalista —es decir, que esté aliado con el Reino Infernal—, aunque algunos exigen que tenga Defectos infernales especiales de trasfondo y otros forman parte de un conjunto de Poderes que requieren varias Virtudes para surtir efecto (véanse el capítulo 10: Los maleficia y el capítulo 11: Ars Goetia). Aquí se resumen, y en los capítulos siguientes se explican con más detalle."
+    },
+    {
+     "h" : "Poderes falsos"
+    },
+    {
+     "p" : "La mayoría de las Virtudes, los Defectos y las Habilidades sobrenaturales están asociados a un único reino en particular. Es decir, aunque las Premoniciones podrían proceder de cualquier reino de poder, las Premoniciones de un personaje concreto se deben a un reino en particular. Sin embargo, el Reino Infernal es divisivo y insidioso, y por eso los personajes pueden tener Poderes especiales alineados con los Reinos de la Magia o Feérico, pero sutilmente manchados por lo Infernal. Estos se llaman Poderes falsos. Desde un punto de vista práctico, los Poderes falsos no se diferencian de cualquier otra Virtud o Defecto sobrenatural, salvo en que los Poderes Divinos (y algunos Infernales) los perciben como impíos. Por ejemplo, un Poder falso de cambio de forma podría ser feérico a efectos de las bonificaciones y penalizaciones de interacción entre reinos, y parecer asociado al Reino Feérico al someterlo a una investigación mágica o feérica. Sin embargo, el Poder se revelaría como impío al ser investigado por un personaje con el Poder Divino de Sentir lo santo y lo profano."
+    },
+    {
+     "p" : "Las criaturas mágicas y feéricas también pueden tener Poderes falsos. Un espíritu mágico asociado a la enfermedad y un malvado duende feérico podrían ser criaturas con Poder no Infernal, pero tener Poderes manchados que los hacen parecer malignos. Estos Poderes corrompen la naturaleza del ser, y un personaje santo capaz de percibir su impiedad probablemente concluiría que es Infernal."
+    },
+    {
+     "p" : "Por este aspecto falso, muchas personas de Europa Mítica creen que todos los que poseen tales capacidades son malvados, y los persiguen cuando los descubren. Esta reacción puede explicar por qué muchos en la Edad Media consideran demoníacas a todas las criaturas mágicas y feéricas: su atención al Reino Divino puede cegarlos ante las sutilezas de los demás y difuminar las distinciones entre reinos hasta el punto de que solo pueden percibir si un Poder dado es Divino o no."
+    },
+    {
+     "p" : "Otros creen que los Poderes falsos son simplemente Poderes que comparten una simpatía mística con el Reino Infernal, pero que no son realmente malignos, como prueba el hecho de que no interactúan con las auras igual que los Poderes Infernales. Las criaturas de la oscuridad, la guerra, la pasión y la muerte tienen muchas cualidades en común con los demonios, pero eso no las convierte necesariamente en agentes del Diablo. Del mismo modo, un bandido que solo roba a los avaros o una prostituta de buen corazón pueden usar sus Poderes virtuosamente, aunque el origen de tales Poderes parezca dudoso."
+    },
+    {
+     "p" : "Por fortuna para los magi con este tipo de capacidades, el argumento de que los Poderes falsos no son necesariamente Infernales tiene cierto peso dentro de la Orden de Hermes, y las acusaciones de tratos con demonios pueden no ser condenatorias sin pruebas que las corroboren y demuestren que los seres son en verdad demonios. Hay muchos magi que tratan con criaturas del inframundo, entre ellas fantasmas, espíritus de la naturaleza de la muerte y la podredumbre, bestias feroces, cambiaformas de mala reputación, hadas asociadas a la oscuridad y al miedo, y dioses y monstruos paganos; a pesar de que estos seres puedan parecer impíos, el trato con ellos es una tradición bien asentada entre los magi herméticos."
+    },
+    {
+     "p" : "El uso repetido de Poderes sobrenaturales en auras infernales puede acabar convirtiéndolos en Poderes falsos mediante la Informidad, lo que representa una corrupción del Poder tras una larga asociación con lo Infernal. Los Poderes también pueden volverse falsos por pifias sobrenaturales o por la interferencia de agentes infernales. Véase más abajo el Defecto Poder falso, que ofrece una opción para personajes iniciales con Poderes falsos."
+    },
+    {
+     "p" : [
+      "El Reino Divino se opone por completo al Reino Infernal; ve como enemigo a cualquiera y a cualquier cosa asociada a lo Infernal, y desea convertirlo o destruirlo. Los seres Divinos suelen tratar los Poderes de los Reinos de la Magia y Feérico como neutrales: o bien tienen la misma opción entre el bien y el mal que los seres humanos, o bien son como animales que no tienen existencia en el más allá y, por tanto, no participan en el conflicto espiritual entre Dios y el Diablo. El Reino Infernal, en cambio, no considera neutral a nadie. Encarna la destrucción y el caos, y se opone a todo y a todos, incluso a sus propios agentes. Las criaturas mágicas y feéricas son a menudo el blanco de sus malvados designios. Pero el Infierno no solo daña a quienes odia, pues también los corrompe y los atrae a su servicio. Muchos demonios son ángeles caídos, pero otros son hadas o seres mágicos que también han sido transformados. El Infierno engrosa continuamente sus filas con criaturas tomadas de donde puede conseguirlas.",
+      "Los Poderes falsos representan una de las tretas más insidiosas del Infierno. Como lo Divino debe oponerse a lo Infernal dondequiera que pueda, manchar a los seres mágicos o feéricos le fuerza la mano. Ya no pueden fingir ser ajenos a la guerra entre el bien y el mal, porque a ojos de lo Divino apoyan al enemigo al beneficiarse de su poder. Por eso los Poderes falsos parecen impíos ante la investigación Divina: lo Divino puede identificar la presencia de lo Infernal, por leve que sea, y la rechaza. Por suerte para la mayoría de los personajes, manchar Poderes no es algo que demonios o infernalistas puedan hacer con mucha facilidad, pues requiere una atención infernal dedicada o una exposición prolongada al Reino Infernal.",
+      "Manchar lo Divino",
+      "Algunos susurran que las fuerzas del Infierno pueden incluso manchar los Poderes concedidos por lo Divino, de modo que un santo parezca Infernal o un ángel inspire el mismo hedor de impiedad que un demonio. La mayoría se resiste a creerlo, pero teme que pueda ser cierto."
+     ],
+     "caja" : "¿Verdadero o falso?"
+    },
+    {
+     "c" : "Compañeros míticos"
+    },
+    {
+     "p" : "En Ars Magica, los magi y otros personajes con el Don son intrínsecamente más poderosos que la gente mundana, y por eso, por razones de equilibrio de juego, suelen considerarse superiores a los personajes compañeros. Sin embargo, a veces un jugador quiere diseñar un personaje sin el Don que aun así pueda rivalizar con un magus, y bien puede jugar con este compañero especial como personaje principal. Estos personajes se llaman Compañeros míticos y siguen reglas ligeramente distintas durante la creación del personaje."
+    },
+    {
+     "p" : "Los Compañeros míticos tienen una Virtud gratuita especial que describe lo que los hace únicos y, como los magi, reciben un punto de Virtud adicional que describe su enfoque especial. El jugador puede entonces tomar hasta diez puntos de Defectos como de costumbre, pero para ellos cada uno de estos Defectos vale el doble en Virtudes, de modo que un Compañero mítico con diez puntos de Defectos puede tener hasta 21 puntos de Virtudes. La Virtud gratuita que describe al personaje suele especificar cómo pueden gastarse algunos de estos puntos y a veces incluye otras limitaciones, como Virtudes y Defectos prohibidos y puntuaciones requeridas en determinadas Habilidades tomadas durante la creación del personaje. Los Compañeros míticos no pueden tomar el Don."
+    },
+    {
+     "c" : "Virtudes y Defectos manchados"
+    },
+    {
+     "p" : "Algunas de las Virtudes y Defectos que se enumeran a continuación se clasifican como manchados. Son para los personajes que han sido manchados por demonios, como se describe más abajo en Personajes manchados. Las Virtudes y los Defectos manchados pertenecen también a otra categoría, como Sobrenatural, y los personajes que no están manchados pueden tomarlos durante la creación del personaje o recibirlos como consecuencia de la Informidad infernal. Sin embargo, un personaje no debería empezar con más de la mitad de sus Virtudes o Defectos iniciales manchados. Esto significa no más de cinco puntos de Defectos manchados y cinco puntos de Virtudes manchadas (o diez puntos de Virtudes para los Compañeros míticos)."
+    }
+   ]
+  },
+  {
+   "id" : "d-virtudes-a",
+   "n" : "Virtudes nuevas (Ablación a Libertinaje)",
+   "pags" : "82-84",
+   "bloques" : [
+    {
+     "h" : "Virtudes nuevas"
+    },
+    {
+     "tabla" : {
+      "t" : "Virtudes nuevas",
+      "cab" : [
+       "Categoría",
+       "Virtudes"
+      ],
+      "filas" : [
+       [
+        "Mayor, Hermética",
+        "Magia Ctónica, Hechicería hermética"
+       ],
+       [
+        "Mayor, Artes goéticas",
+        "Ablación, Atadura, Dominar, Convocación"
+       ],
+       [
+        "Mayor, Métodos impíos",
+        "Libertinaje, Encantamiento"
+       ],
+       [
+        "Mayor, Poderes impíos",
+        "Consumición, Diablería, Efusión, Maldición, Fantasmagoría, Psicomaquia"
+       ],
+       [
+        "Mayor, Sobrenatural",
+        "Amorfo, Ceremonia, Magia Ctónica, Dominar animales, Sangre demoníaca, Mal de Ojo, Inmunidad a enfermedades, Bendición infernal, Sentir Pasiones"
+       ],
+       [
+        "Mayor, Manchada",
+        "Amorfo, Dominar animales, Sangre demoníaca, Hechicería hermética, Inmunidad a enfermedades, Bendición infernal"
+       ],
+       [
+        "Menor, Sobrenatural",
+        "Amorfo, Poder demoníaco, Poderes demoníacos, Cambio de género, Bendición infernal, Herencia infernal"
+       ],
+       [
+        "Menor, Manchada",
+        "Amorfo, Afinidad con (pecado), Mente retorcida, Seductor de multitudes, Cambio de género, Bendición infernal, Herencia infernal, Entrenado por demonios, Tesoro maldito"
+       ],
+       [
+        "Menor, General",
+        "Afinidad con (pecado), Mente retorcida, Seductor de multitudes, Entrenado por demonios, Tesoro maldito"
+       ],
+       [
+        "Especial",
+        "Niño Demoníaco, Diabolista, Convocador"
+       ]
+      ]
+     }
+    },
+    {
+     "c" : "Ablación"
+    },
+    {
+     "f" : "Mayor, Arte goético"
+    },
+    {
+     "p" : "Combinada con Convocación, la Ablación permite a un hechicero absorber para sí el poder de un demonio o de otro espíritu. Esta Virtud abre para él el Arte de la Ablación en 0; su mecánica se encuentra en el capítulo 11: Ars Goetia."
+    },
+    {
+     "c" : "Amorfo"
+    },
+    {
+     "f" : "Mayor o Menor, Sobrenatural, Manchada"
+    },
+    {
+     "p" : "El personaje puede adoptar cualquier forma humana, siempre que no pertenezca de manera identificable a un ser humano concreto. Desarrolla esta capacidad porque su cuerpo ha adquirido la propiedad casi gaseosa de la carne demoníaca, de modo que cualquier cambio aparente de tamaño o de forma física es cosmético y no afecta a las características del personaje. Algunas personas amorfas pueden elegir una única forma a medianoche, que es la versión Mayor de la Virtud. Su versión Menor solo permite al personaje cambiar de forma tras haber realizado un acto significativo ligado a la Obsesión de su creador. El personaje solo puede volver a su forma de nacimiento eligiéndola una vez cumplidas las condiciones de la transformación, o cambiando de forma de modo involuntario al morir o al pisar suelo sagrado."
+    },
+    {
+     "c" : "Afinidad con (pecado)"
+    },
+    {
+     "f" : "Menor, General, Manchada"
+    },
+    {
+     "p" : "Esta Virtud comodín sirve para los efectos menores que los demonios conceden a sus víctimas para que pequen con más eficacia y, por tanto, con más frecuencia. Cada afinidad con un pecado concreto suma +3 a todas las tiradas en una circunstancia muy limitada ligada a la Obsesión de un demonio. Como ejemplos, los personajes pueden tener afinidad para robar carteras, para cometer adulterio con habilidad o para envenenar a la gente."
+    },
+    {
+     "c" : "Atadura"
+    },
+    {
+     "f" : "Mayor, Arte goético"
+    },
+    {
+     "p" : "La Atadura es el Arte de forzar a un demonio o a un espíritu incorpóreo similar a entrar en un objeto físico o en una persona, con muy diversos fines. Se combina con Convocación para producir un efecto, como se describe en el capítulo 11: Ars Goetia. Tomar esta Virtud abre la puntuación del personaje en el Arte de la Atadura en 0."
+    },
+    {
+     "c" : "Magia Ctónica"
+    },
+    {
+     "f" : "Mayor, Hermética, Sobrenatural"
+    },
+    {
+     "p" : "Algo en la magia del personaje es muy siniestro u oscuro y, por ello, puede beneficiarse de muchos aspectos del Reino Infernal aunque no sea realmente malvado. Esto otorga al personaje la Habilidad sobrenatural Magia Ctónica en 1 y tiene otros beneficios, que se describen más abajo en Habilidades nuevas y en el capítulo 12: Magia negra."
+    },
+    {
+     "c" : "Dominar animales"
+    },
+    {
+     "f" : "Mayor, Sobrenatural, Manchada"
+    },
+    {
+     "p" : "El personaje puede ordenar mentalmente a ejemplares mundanos de una especie de animal asociada por lo general al demonio que lo manchó. En cualquier momento, el personaje puede dar órdenes a hasta 12 animales de tamaño humano, e incluso mandarles hacer cosas suicidas. Los animales más pequeños pueden ser dominados en cantidades mucho mayores, de modo que algunos personajes pueden controlar enjambres de insectos o cientos de ratas."
+    },
+    {
+     "c" : "Dominar"
+    },
+    {
+     "f" : "Mayor, Arte goético"
+    },
+    {
+     "p" : "Un hechicero con el Arte de Dominar puede convocar demonios que actúan según sus instrucciones, combinándolo con Convocación como se describe en el capítulo 11: Ars Goetia. Esta Virtud abre la puntuación del personaje en Dominar en 0."
+    },
+    {
+     "c" : "Consumición"
+    },
+    {
+     "f" : "Mayor, Poder impío"
+    },
+    {
+     "p" : "Esta Virtud otorga al personaje la Habilidad sobrenatural Consumición en 1. Véase el capítulo 10: Los maleficia para más información sobre este Poder impío."
+    },
+    {
+     "c" : "Mente retorcida"
+    },
+    {
+     "f" : "Menor, General, Manchada"
+    },
+    {
+     "p" : "El personaje ha estado expuesto tantas veces a las maquinaciones de los demonios que ha desarrollado una idea de cómo funcionan sus mentes. Obtiene una bonificación de +3 a todas las tiradas de Conocimiento infernal para determinar lo que hará un demonio, y tiene una intuición, similar a la de la Virtud Sentido común, que le impide hacer tonterías al tratar con demonios."
+    },
+    {
+     "c" : "Corrupción"
+    },
+    {
+     "f" : "Mayor, Sobrenatural"
+    },
+    {
+     "p" : "Algunos infernalistas pueden enseñar conocimientos corruptos, algo que esta Virtud hace posible. Otorga al personaje la Habilidad sobrenatural Corrupción en 1. Véase Habilidades nuevas, más abajo, para los detalles."
+    },
+    {
+     "c" : "Ceremonia"
+    },
+    {
+     "f" : "Mayor, Sobrenatural"
+    },
+    {
+     "p" : "El personaje puede dirigir o unirse a oscuros rituales de los maleficia que permiten a un grupo de infernalistas trabajar juntos para producir un efecto más poderoso. Esta Virtud otorga al personaje la Habilidad sobrenatural Ceremonia en 1, que se describe con más detalle más abajo en Habilidades nuevas."
+    },
+    {
+     "c" : "Libertinaje"
+    },
+    {
+     "f" : "Mayor, Método impío"
+    },
+    {
+     "p" : "Esta Virtud otorga al personaje la Habilidad sobrenatural Libertinaje en 1. Este Método impío se describe con más detalle en Habilidades nuevas y en el capítulo 10: Los maleficia."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Sangre demoníaca"
+    },
+    {
+     "f" : "Mayor, Sobrenatural, Manchada"
+    },
+    {
+     "p" : "El personaje tiene a un demonio como progenitor y fue concebido para una tarea específica por su madre o su padre Infernal. Por ello es un ser Infernal y posee una puntuación de Poder Infernal (Corpus) de 5. Esto le concede Resistencia Mágica. Su cuerpo contiene además un peón de vis de Corpus, que solo puede extraerse una vez muerta. Es inmune a la Informidad de cualquier clase, no necesita comer ni beber y no puede engendrar hijos; sin embargo, sufre los impulsos naturales asociados a estas actividades y puede tener que hacer tiradas de Personalidad para vencer sus deseos."
+    },
+    {
+     "p" : "Dispone de hasta 30 niveles de Poderes Infernales que puede invocar gastando puntos de Poder. Diseña los efectos con las pautas de los maleficia (véase el capítulo 10: Los maleficia), teniendo en cuenta los Poderes del progenitor demonio. El coste en Poder de cada Poder es igual a su magnitud dividida entre dos (pero siempre al menos un punto). Pueden ser efectos constantes diseñados de la manera habitual (duración Sol, dos usos al día y un Desencadenante ambiental; véase ArM5, página 99); su reserva de Poder se reduce siempre en el coste de este Poder, y ella no puede desactivarlo. El total de Iniciativa de cada Poder es la Rapidez del personaje."
+    },
+    {
+     "p" : "Puede ignorar su verdadera herencia, en cuyo caso probablemente tiene el Defecto Fantasía o el Defecto Ignorancia manufacturada para explicar sus notables capacidades. La estrecha atención del Infierno hace que deba compensar esta Virtud con el Defecto Mayor Vida trágica (véase Personajes manchados, más abajo). El personaje puede aprender Conocimiento infernal durante la creación del personaje sin necesidad de tomar la Virtud Menor Conocimiento arcano."
+    },
+    {
+     "p" : "Casi siempre la acompaña un demonio menor, que suele permanecer en forma espiritual, velando por ella; si es necesario, la protege en nombre de su creador y progenitor. Este demonio es un ruach (capítulo 5: Demonios como corruptores), que puede usar su Poder de Infortunio para arruinar a sus enemigos. Si ella ignora su herencia demoníaca, o bien se considera extraordinariamente afortunada, o bien cree que el demonio que la acompaña es un espíritu Mágico o Divino. Sin embargo, este demonio acompañante significa que su progenitor demoníaco siempre puede encontrarla y está al tanto de lo que hace."
+    },
+    {
+     "p" : "La vida de un personaje con Sangre demoníaca es corta: aproximadamente la mitad que la de un humano de sangre pura. Su edad efectiva (que se aplica como si fuera su edad real al crear un ritual de Longevidad y al hacer tiradas en la tabla de Envejecimiento) aumenta dos años por cada año que pasa, y debes hacer dos tiradas de envejecimiento cada año una vez que su edad efectiva llega a 35. No hay forma de detener o frenar esto salvo los rituales de Longevidad, si logra convencer a alguien de que haga uno para ella. Sin embargo, no muestra los efectos del envejecimiento: los puntos de Envejecimiento que adquiera no se aplican a sus Características, aunque siguen contando como puntos de experiencia hacia la Decrepitud."
+    },
+    {
+     "p" : "No puedes tomar la Virtud Bendición infernal; la Virtud Poderes demoníacos sustituye a esa Virtud para quienes tienen sangre demoníaca. No puedes tomar ninguna Virtud que la afilie a un reino distinto del Infernal (véase el recuadro). Tampoco puedes tomar la Virtud Resistente a la edad ni el Defecto Envejecimiento rápido. No puede tener hijos y, por tanto, no puede tener Dependientes de este tipo. Los grogs no deberían tomar esta Virtud."
+    },
+    {
+     "c" : "Poder demoníaco"
+    },
+    {
+     "f" : "Menor, Sobrenatural"
+    },
+    {
+     "p" : "Solo puedes tomar esta Virtud si tu personaje tiene la Virtud Sangre demoníaca. Su Poder Infernal aumenta en 2 puntos. A su muerte, su cuerpo contiene un número de peones de vis de Corpus igual a su (Poder Infernal / 5), redondeando hacia arriba. Puedes tomar esta Virtud más de una vez, aunque no puede suponer más de la mitad del total de Virtudes del personaje."
+    },
+    {
+     "c" : "Poderes demoníacos"
+    },
+    {
+     "f" : "Menor, Sobrenatural"
+    },
+    {
+     "p" : "Solo un personaje con la Virtud Sangre demoníaca puede tener Poderes demoníacos. Obtiene 20 niveles adicionales de Poderes Infernales, además de los niveles que concede la Sangre demoníaca. Ten en cuenta que esta Virtud difiere sustancialmente de la Virtud Bendición infernal (véase más abajo), en que los Poderes pueden ser abiertamente místicos en lugar de imitar otras Virtudes. También puedes tomar esta Virtud más de una vez, aunque no puede suponer más de la mitad del total de Virtudes del personaje."
+    },
+    {
+     "caja" : "Personajes con puntuación de Poder",
+     "p" : [
+      "Los personajes con una puntuación de Poder no son humanos en sentido estricto. Ningún ser con puntuación de Poder puede tener Virtudes que lo afilien a otro reino, pues son miembros de pleno derecho del reino sobrenatural que les da su Poder. Esto incluye el Don, la Fe verdadera, la Sangre feérica, la Sangre de los Nephilim (véase Realms of Power: The Divine) y cualquier Virtud sobrenatural que se nutra de fuentes de un reino distinto del de su Poder. Ni siquiera pueden tomar versiones corruptas de estas Virtudes, como el Don falso. Si un personaje recibe Resistencia Mágica de más de una fuente, estos totales no se acumulan, aunque procedan del mismo reino (el Poder Infernal y un Poder Infernal, por ejemplo); simplemente se usa el total más alto. Los personajes con puntuación de Poder son inmunes a toda Informidad (véase Informidad y no humanos, ArM5, página 168). Sin embargo, pueden gastar un punto de su reserva de Poder para usar cualquier Habilidad o Poder que normalmente acarrea Informidad (como Encantamiento o ganar Confianza mediante el pecado). Quienes tienen una puntuación de Poder son inmunes a los contragolpes sobrenaturales de su reino, como el Crepúsculo, la Hybris, la Vituperación y similares, pero aun así sufren las demás consecuencias de una tirada fallida o pifiada al usar sus Poderes."
+     ]
+    }
+   ],
+   "pags" : "84-85",
+   "n" : "Sangre demoníaca, Poder demoníaco y Poderes demoníacos",
+   "id" : "d-sangre"
+  },
+  {
+   "pags" : "85",
+   "bloques" : [
+    {
+     "c" : "Niño Demoníaco"
+    },
+    {
+     "f" : "Especial"
+    },
+    {
+     "p" : "Esta Virtud no tiene coste y solo puede tomarla un Compañero mítico nacido de progenitores demoníacos. Véase Hijos del Diablo, más abajo, para los detalles."
+    },
+    {
+     "c" : "Diablería"
+    },
+    {
+     "f" : "Mayor, Poder impío"
+    },
+    {
+     "p" : "Esta Virtud otorga al personaje la Habilidad sobrenatural Diablería en 1. Véase el capítulo 10: Los maleficia para más información sobre este Poder impío."
+    },
+    {
+     "c" : "Diabolista"
+    },
+    {
+     "f" : "Especial"
+    },
+    {
+     "p" : "Esta Virtud no tiene coste y solo puede tomarla un Compañero mítico que ha entregado su alma al Reino Infernal. Para los detalles, véase el capítulo 10: Los maleficia, Diabolistas."
+    },
+    {
+     "c" : "Efusión"
+    },
+    {
+     "f" : "Mayor, Poder impío"
+    },
+    {
+     "p" : "Esta Virtud otorga al personaje la Habilidad sobrenatural Efusión en 1. Véase el capítulo 10: Los maleficia para más información sobre este Poder impío."
+    },
+    {
+     "c" : "Seductor de multitudes"
+    },
+    {
+     "f" : "Menor, General, Manchada"
+    },
+    {
+     "p" : "El personaje tiene una versión de la Virtud Alentador que solo puede usarse para manipular a la gente hacia actos malvados. Parece más un demagogo que un héroe y no puede controlar a un grupo una vez que lo ha llevado al frenesí. El seductor obliga a los individuos de un grupo a hacer tiradas de Rasgo de Personalidad del pecado concreto que intenta evocar, con una bonificación de +5 o más."
+    },
+    {
+     "c" : "Cambio de género"
+    },
+    {
+     "f" : "Menor, Sobrenatural, Manchada"
+    },
+    {
+     "p" : "Cada medianoche, el personaje puede elegir cambiar de género. Sus formas masculina y femenina se mantienen constantes a lo largo de las transformaciones y suelen parecer parientes consanguíneos entre sí. Los Rasgos de Personalidad del personaje pueden variar ligeramente entre una forma y otra. Los personajes embarazados no pueden usar este Poder."
+    },
+    {
+     "c" : "Hechicería hermética"
+    },
+    {
+     "f" : "Mayor, Hermética, Manchada"
+    },
+    {
+     "p" : "Por enseñanza o por intuición, el personaje es capaz de traducir con facilidad sus conocimientos de hechicería a magia hermética. Siempre que estudia una de las cuatro Artes goéticas (Ablación, Atadura, Dominar o Convocación), obtiene también la mitad de puntos de experiencia en Rego. Del mismo modo, siempre que estudia una forma de Conocimiento sobrenatural (Conocimiento del Dominio, Conocimiento feérico, Conocimiento infernal o Conocimiento de la Magia), recibe la mitad de puntos de experiencia en Vim."
+    },
+    {
+     "p" : "El personaje no necesita tener abierta ninguna de las Artes goéticas para tomar esta Virtud, aunque es evidente que es el doble de útil si la tiene."
+    },
+    {
+     "c" : "Mal de Ojo"
+    },
+    {
+     "f" : "Mayor, Sobrenatural"
+    },
+    {
+     "p" : "El personaje tiene la capacidad de maldecir a sus enemigos haciendo funestas predicciones sobre su futuro, que tienden a cumplirse. Esto le otorga la Habilidad sobrenatural Mal de Ojo en 1, descrita con más detalle más abajo en Habilidades nuevas."
+    },
+    {
+     "c" : "Inmunidad a enfermedades"
+    },
+    {
+     "f" : "Mayor, Sobrenatural, Manchada"
+    },
+    {
+     "p" : "El personaje está marcado como propiedad de un demonio muy poderoso, y los demonios menores que causan la mayoría de las enfermedades se niegan a dañarlo. Incluso los personajes que se vuelven contra sus amos conservan esta protección, porque la marca es indeleble y los demonios de las enfermedades no suelen ser muy listos. Unas pocas enfermedades, por ejemplo las enviadas como azote por Dios, lo afectan de manera normal."
+    }
+   ],
+   "id" : "d-virtudes-b",
+   "n" : "Virtudes nuevas (Niño Demoníaco a Inmunidad a enfermedades)"
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Bendición infernal"
+    },
+    {
+     "f" : "Mayor o Menor, Sobrenatural, Manchada"
+    },
+    {
+     "p" : "Por la asociación del personaje con demonios o con una tradición Infernal (véase el capítulo 13: Tradiciones infernales), ella ha sido afectada por los Poderes Infernales de un demonio o ha sido objeto de uno o más maleficia impíos (véase el capítulo 10). Estos efectos le resultan beneficiosos en su mayor parte, y quizá son una recompensa o un señuelo por su servicio al Infierno."
+    },
+    {
+     "p" : "Si es una Virtud Menor, recibes 60 niveles de efectos impíos, diseñados como si se hubieran lanzado sobre el personaje con alcance Toque, probablemente con duración Abandonada (capítulo 10: Los maleficia; Nuevos alcances, duraciones y objetivos), con el límite de que ningún efecto puede superar el nivel 40. Si es una Virtud Mayor, recibes 120 niveles de efectos, y el nivel máximo de un efecto es el 60. Estos efectos deben corresponder a los Métodos y Poderes de que dispone la tradición Infernal del personaje (véase el capítulo 13) o parecer apropiados para un demonio con el que el personaje esté familiarizado. Si estas bendiciones proceden directamente de un demonio, debes determinar igualmente el nivel del efecto de la misma manera que si fueran maleficia."
+    },
+    {
+     "p" : "Puedes tomar esta Virtud más de una vez, y el total de niveles puede sumarse, de modo que dos Virtudes Menores te dan 120 niveles, aunque sigues limitado a efectos de nivel 40. Como es una Virtud manchada, no puedes tomarla más de cinco veces (o diez, si el personaje es un Compañero mítico)."
+    },
+    {
+     "p" : "He aquí algunas bendiciones comunes. Todas, por supuesto, están sujetas a la aprobación del narrador y deben examinarse para determinar si desequilibrarían tu saga."
+    },
+    {
+     "l" : [
+      "Habilidad infernal (Libertinaje, Fantasmagoría, nivel 20): el cuerpo del personaje se transforma para darle una capacidad antinatural (como alas, un miembro adicional, colmillos retráctiles u ojos que ven en la oscuridad), aunque no funciona en el Dominio ni cuando se la somete a una circunstancia infrecuente como la sal, el agua corriente o el hierro.",
+      "Confianza infernal (Libertinaje, Psicomaquia, nivel 20): el personaje obtiene un punto de Confianza adicional.",
+      "Artefacto infernal (Encantamiento, Efusión, nivel 40): el personaje posee un artefacto encantado para producir un efecto impío de hasta nivel 15.",
+      "Grandeza infernal (Encantamiento, Diablería, nivel 60): el personaje recibe los efectos de una Virtud Mayor apropiada, como Inmunidad Mayor, Sabiduría de (tipo de terreno) o Rico.",
+      "Salud infernal (Encantamiento, Consumición, nivel 40): el personaje obtiene una bonificación de +3 a todas las tiradas de Envejecimiento a expensas de otra persona, que recibe una penalización de –3. Si esta víctima muere, su bendición deja de ser eficaz.",
+      "Poderes infernales (Encantamiento, Diablería, nivel 40): el personaje recibe los efectos de una Virtud Menor apropiada, como Afinidad con (Habilidad), Características mejoradas, Maña con (Habilidad) o Seguro de sí mismo.",
+      "Protección infernal (Encantamiento, Diablería, nivel 40): el personaje tiene una puntuación de Resistencia Mágica de 15.",
+      "Proeza infernal (Libertinaje, Consumición, nivel 40): el personaje ha aumentado la eficacia de su cuerpo, lo que le da una bonificación de +3 a la Absorción o al Daño, pero suma 3 a su Carga; o aumenta en 3 su Iniciativa, Ataque o Defensa, pero penaliza sus tiradas de Fatiga en la misma cantidad."
+     ]
+    },
+    {
+     "p" : "Tomar esta Virtud otorga además al personaje 3 puntos de Informidad y un punto de experiencia en una Reputación infernal pertinente."
+    },
+    {
+     "p" : "Es marginalmente posible que el personaje tenga bendiciones que no sabe que son Infernales, ya que en Europa Mítica la gente no sabe cuántos puntos de Virtudes y Defectos tiene y, por tanto, ella puede pensar que la ha recompensado un poder benévolo. Sin embargo, esto exige que no haya aceptado la absolución de lo Divino desde que obtuvo estos Poderes y que tenga algún tipo de trasfondo Infernal que explique por qué se la ha mantenido a oscuras sobre esto. Cuando descubra la verdad, deberá decidir si desea continuar como infernalista o arrepentirse y perder sus Poderes para siempre."
+    }
+   ],
+   "pags" : "85-86",
+   "id" : "d-bendicion",
+   "n" : "Bendición infernal"
+  },
+  {
+   "n" : "Virtudes nuevas (Herencia infernal a Tesoro maldito)",
+   "id" : "d-virtudes-c",
+   "bloques" : [
+    {
+     "c" : "Herencia infernal"
+    },
+    {
+     "f" : "Menor, Sobrenatural, Manchada"
+    },
+    {
+     "p" : "Las herencias infernales son objetos mágicos que el personaje hereda de un diabolista o, más raramente, encuentra. El personaje dispone del objeto sin tener que tratar con el demonio que lo creó. El objeto es extremadamente útil de alguna manera, pero cada uso acerca a su dueño al personaje, pues el demonio intenta recuperar su tesoro."
+    },
+    {
+     "p" : "La mayoría de las herencias infernales tienen un único efecto y suelen activarse mediante un acto menor de pecado, o con la intención de pecar. Como pauta, cada herencia puede crear una vez al día un efecto equivalente a un hechizo hermético de nivel 25. Los objetos que producen efectos menos poderosos pueden usarse con más frecuencia a discreción de la compañía."
+    },
+    {
+     "c" : "Encantamiento"
+    },
+    {
+     "f" : "Mayor, Método impío"
+    },
+    {
+     "p" : "Esta Virtud otorga al personaje la Habilidad sobrenatural Encantamiento en 1. Este Método impío se describe con más detalle en Habilidades nuevas y en el capítulo 10: Los maleficia."
+    },
+    {
+     "c" : "Maldición"
+    },
+    {
+     "f" : "Mayor, Poder impío"
+    },
+    {
+     "p" : "Esta Virtud otorga al personaje la Habilidad sobrenatural Maldición en 1. Véase el capítulo 10: Los maleficia para más información sobre este Poder impío."
+    },
+    {
+     "c" : "Entrenado por demonios"
+    },
+    {
+     "f" : "Menor, General, Manchada"
+    },
+    {
+     "p" : "Un personaje entrenado por demonios aprende más deprisa de lo posible para quienes estudian con maestros humanos, pero los demonios solo enseñan las Habilidades que encajan con sus planes para el personaje. Los personajes adiestrados por demonios pueden superar el nivel máximo de Habilidad para una edad dada que establecen las reglas de creación de personajes. Los alumnos de demonios también pueden tener Habilidades que suelen estar restringidas a trasfondos propicios. Quienes han sido entrenados por demonios no reconocen la naturaleza sobrenatural de sus maestros: muchos consideran sus excepcionales capacidades una expresión de su superioridad innata sobre los demás. Esta actitud es especialmente común en niños aquejados de Soberbia. Los personajes entrenados tienen 50 puntos de experiencia adicionales para gastar en cualquier Habilidad. Los personajes pueden adquirir esta Virtud varias veces y obtienen otros 50 puntos de experiencia cada vez. Los personajes entrenados hasta tal extremo saben que sus maestros son figuras sobrenaturales, pero a menudo tienen el Defecto Ignorancia manufacturada."
+    },
+    {
+     "c" : "Fantasmagoría"
+    },
+    {
+     "f" : "Mayor, Poder impío"
+    },
+    {
+     "p" : "Esta Virtud otorga al personaje la Habilidad sobrenatural Fantasmagoría en 1. Véase el capítulo 10: Los maleficia para más información sobre este Poder impío."
+    },
+    {
+     "c" : "Psicomaquia"
+    },
+    {
+     "f" : "Mayor, Poder impío"
+    },
+    {
+     "p" : "Esta Virtud otorga al personaje la Habilidad sobrenatural Psicomaquia en 1. Véase el capítulo 10: Los maleficia para más información sobre este Poder impío."
+    },
+    {
+     "c" : "Sentir Pasiones"
+    },
+    {
+     "f" : "Mayor, Sobrenatural"
+    },
+    {
+     "p" : "El personaje puede ver en el corazón y la mente de los demás y conocer sus debilidades, sus miedos y sus malos pensamientos. Esto le otorga la Habilidad sobrenatural Sentir Pasiones en 1, descrita con más detalle más abajo en Habilidades nuevas."
+    },
+    {
+     "c" : "Convocador"
+    },
+    {
+     "f" : "Especial"
+    },
+    {
+     "p" : "Esta Virtud no tiene coste y solo puede tomarla un Compañero mítico que ha sido formado como aprendiz de hechicero. Véase el capítulo 11: Ars Goetia para los detalles."
+    },
+    {
+     "c" : "Convocación"
+    },
+    {
+     "f" : "Mayor, Arte goético"
+    },
+    {
+     "p" : "Esta Virtud otorga al personaje el Arte primario del Ars Goetia, la Convocación. Empieza con este Arte en 0 y puede aumentarlo mediante el estudio y la práctica. Combinada con las demás Artes goéticas, le permite atar, destruir y controlar demonios y otros espíritus, como se describe en el capítulo 11: Ars Goetia."
+    },
+    {
+     "c" : "Tesoro maldito"
+    },
+    {
+     "f" : "Menor, General, Manchada"
+    },
+    {
+     "p" : "El personaje ha heredado o adquirido una vasta cantidad de tesoro, pero está maldito y causa daño. Este tesoro podría proceder de un antepasado que hizo un trato con demonios o que los engañó para quedarse con su dinero. Podría haber sido robado de uno de los depósitos secretos que mantienen los demonios para tener riquezas a mano con las que tentar a los humanos. Una persona manchada que se rebela y cambia el Defecto Vida trágica por el Defecto Atormentado por entidad sobrenatural podría sentirse tentada a conservar parte del valioso atrezo que se le proporcionó para su papel. El tesoro es suficiente para que el personaje pueda convertirlo en una fuente de la Virtud Rico. Como ejemplos, el personaje podría comprar un barco y hacerse comerciante, o comprar terrenos en una ciudad y convertirse en arrendador."
+    },
+    {
+     "p" : "La dificultad es que la riqueza está maldita, por lo que carece del aumento natural de abundancia que es un don de Dios. Si se cambia por otros objetos de valor, la maldición pasa a estos objetos. Cualquier empresa en la que se invierta acabará fracasando. Cualquier edificio que se compre con ella acabará ardiendo. Si se usa con un fin no pecaminoso, el tesoro se destruye a sí mismo: el oro entregado a la caridad se convierte en arena, y los barcos que transportan provisiones a los hambrientos se lanzan por sí solos contra las rocas."
+    },
+    {
+     "p" : "La riqueza puede usarse para comprar los servicios de personas que, por tener alma, eligen su propio destino. Sin embargo, sigue en pie la limitación de que la riqueza solo permite gastarse de forma pecaminosa, así que probablemente acabará en manos de gente amoral, codiciosa, envidiosa y peligrosa."
+    }
+   ],
+   "pags" : "86-87"
+  },
+  {
+   "n" : "Defectos nuevos (Habilidades corruptas a Destino maligno)",
+   "id" : "d-defectos-a",
+   "bloques" : [
+    {
+     "h" : "Defectos nuevos"
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Mayor, Personalidad",
+        "Depravación"
+       ],
+       [
+        "Mayor, Historia",
+        "Destino maligno, Descendencia corrupta, Vida trágica, Poderes vengativos"
+       ],
+       [
+        "Mayor, Sobrenatural",
+        "Poder falso"
+       ],
+       [
+        "Mayor, Manchado",
+        "Poder falso, Repelente, Descendencia corrupta, Poderes vengativos"
+       ],
+       [
+        "Mayor, General",
+        "Repelente"
+       ],
+       [
+        "Menor, Hermético",
+        "Artes corruptas, Hechizos corruptos"
+       ],
+       [
+        "Menor, Personalidad",
+        "Depravación"
+       ],
+       [
+        "Menor, Historia",
+        "Familiar demoníaco, Amigo impío, Ignorancia manufacturada"
+       ],
+       [
+        "Menor, Sobrenatural",
+        "Habilidades corruptas"
+       ],
+       [
+        "Menor, Manchado",
+        "Habilidades corruptas, Artes corruptas, Hechizos corruptos, Amigo impío, Ignorancia manufacturada, Marcas de bruja"
+       ],
+       [
+        "Menor, General",
+        "Sin tradición, Marcas de bruja"
+       ]
+      ],
+      "t" : "Defectos nuevos",
+      "cab" : [
+       "Categoría",
+       "Defectos"
+      ]
+     }
+    },
+    {
+     "c" : "Habilidades corruptas"
+    },
+    {
+     "f" : "Menor, Sobrenatural, Manchado"
+    },
+    {
+     "p" : "Un Vigilante (véase el capítulo 6: Demonios como engañadores) enseñó al personaje una o más de sus Habilidades, o estas llegaron a ella por alguna otra fuente de estudio corrupta. El uso de una Habilidad corrupta para una acción egoísta o pecaminosa recibe una bonificación de +3 a la tirada. Superar una tirada gracias a esta bonificación (es decir, cuando sin ella la tirada habría fallado) significa que el personaje adquiere de inmediato 5 puntos de experiencia en esa Habilidad. Sin embargo, los usos de la Habilidad que sean neutrales o desinteresados reciben una penalización de –3, y si fallas la tirada por esa penalización, el personaje pierde 5 puntos de experiencia en la Habilidad."
+    },
+    {
+     "p" : "Cualquier uso de una Habilidad corrupta es un acto impío, que los Poderes Divinos pueden detectar. Solo puedes tomar este Defecto una vez, aunque puedes elegir que afecte a varias Habilidades si lo deseas."
+    },
+    {
+     "c" : "Artes corruptas"
+    },
+    {
+     "f" : "Menor, Hermético, Manchado"
+    },
+    {
+     "p" : "El personaje ha estudiado una de las Artes herméticas a partir de una fuente corrupta. El uso de un Arte corrupta para una acción egoísta o pecaminosa recibe una bonificación de +3 al total de lanzamiento y al total de penetración del personaje. Superar una tirada gracias a esta bonificación (es decir, cuando sin ella la tirada habría fallado) significa que adquiere de inmediato 5 puntos de experiencia en esa Arte. Sin embargo, los usos del Arte que sean neutrales o desinteresados reciben una penalización de –3, y si fallas la tirada por esa penalización, pierde de inmediato 5 puntos de experiencia en el Arte."
+    },
+    {
+     "p" : "Cualquier uso de un Arte corrupta mancha la magia del personaje y hace que parezca impía. Solo puedes tomar este Defecto una vez, aunque puede afectar a varias Artes."
+    },
+    {
+     "c" : "Hechizos corruptos"
+    },
+    {
+     "f" : "Menor, Hermético, Manchado"
+    },
+    {
+     "p" : "El personaje ha aprendido al menos 30 niveles de hechizos formulaicos de una fuente que ha sido corrompida de algún modo. El uso de un hechizo corrupto para una acción egoísta o pecaminosa recibe una bonificación de +3 al total de lanzamiento y al total de penetración del personaje. Superar una tirada gracias a esta bonificación (es decir, cuando sin ella el hechizo habría fallado o habría costado Fatiga) significa que adquiere de inmediato 5 puntos de experiencia hacia el dominio de ese hechizo. Sin embargo, los usos del hechizo que sean neutrales o desinteresados reciben una penalización de –3, y si fallas la tirada o él se fatiga por esa penalización, pierde de inmediato 5 puntos de experiencia. Si esto diera como resultado una experiencia negativa, olvida el hechizo por completo."
+    },
+    {
+     "p" : "Cualquier uso de un hechizo corrupto está manchado y parece impío. Solo puedes tomar este Defecto una vez, aunque puede afectar a tantos hechizos del personaje como desees."
+    },
+    {
+     "c" : "Familiar demoníaco"
+    },
+    {
+     "f" : "Menor, Historia"
+    },
+    {
+     "p" : "El personaje está ligado a un famulus, un demonio familiar que posee a un animal y puede prestarle sus sentidos o enmascarar la mancha maligna de sus Poderes. (Véase el capítulo 5: Demonios como corruptores, Famuli, para la descripción de estas criaturas y un ejemplo, Lickspitten.) Este familiar demoníaco no es leal al personaje ni se preocupa por su bienestar, y a menudo tiene sus propios objetivos y necesidades. A veces el personaje puede necesitar negociar con él, o incluso amenazarlo, para recibir su ayuda."
+    },
+    {
+     "p" : "A discreción del narrador, este Defecto puede tomarse para representar otros tipos de demonios con los que el personaje mantiene una relación estrecha, como un guardián, un maestro o un amante. Cuanto más poderoso sea el demonio, más se esperará que haga el personaje para ganarse su ayuda, y menos implicado estará el demonio con ella en el día a día."
+    },
+    {
+     "c" : "Depravación"
+    },
+    {
+     "f" : "Mayor o Menor, Personalidad"
+    },
+    {
+     "p" : "El personaje procura socavar la religión siempre que puede y, en general, trata de evitar el Dominio. Podría pecar en público, enseñar información falsa sobre los preceptos de la fe o mostrar un desdén evidente por las cosas sagradas. No es necesariamente un infernalista; podría ser que simplemente desprecie la religión organizada, deteste el Reino Divino o no crea en Dios. Incluso podría dejarse convencer para asistir a los oficios, aunque no se toma nada de ello en serio y es probable que perturbe la ceremonia con su incomodidad y su ignorancia."
+    },
+    {
+     "c" : "Destino maligno"
+    },
+    {
+     "f" : "Mayor, Historia"
+    },
+    {
+     "p" : "El Reino Infernal se ha interesado por el personaje, pero él no sabe cómo ni por qué. Quizá uno de sus Poderes sea en realidad Infernal, o unos demonios conspiren contra él, o esté convencido de que algo maligno lo acecha."
+    },
+    {
+     "p" : "No puede hablar de ello abiertamente por miedo a que lo acusen de infernalismo, pero debe estar siempre en guardia contra las fuerzas oscuras que sabe que un día vendrán a por él."
+    },
+    {
+     "p" : "El narrador usará este Defecto para introducir sutilmente el Reino Infernal en tu personaje, sin que conozcas los detalles. Podrías tener uno de los otros Defectos de este capítulo, o una combinación de varios Defectos Menores, o incluso un Defecto que cambia periódicamente. El personaje podría estar simplemente Atormentado por demonios o ser Susceptible a lo Infernal. A lo largo de la historia puede que acabes descubriendo cuál es su Defecto, pero hasta entonces solo te acosa la certeza de que algo en él no va bien."
+    }
+   ],
+   "pags" : "87-88"
+  },
+  {
+   "id" : "d-falso-poder",
+   "n" : "Defecto: Poder falso",
+   "pags" : "88-89",
+   "bloques" : [
+    {
+     "c" : "Poder falso"
+    },
+    {
+     "f" : "Mayor, Sobrenatural, Manchado"
+    },
+    {
+     "p" : "Una de las Virtudes sobrenaturales del personaje está asociada al Reino Infernal además del reino al que normalmente se asociaría, lo que hace que parezca impía al someterla a una investigación Divina o Infernal (véase Poderes falsos, más arriba). Esta cualidad podría deberse a algo inherente al Poder, o quizá a la interferencia de agentes Infernales."
+    },
+    {
+     "p" : "Este Defecto puede aplicarse a Virtudes sobrenaturales que definen el trasfondo del personaje, como la Sangre feérica, la Magia Diedne o incluso el Don (véase el capítulo 12: Magia negra, El Don falso). En estos casos, la falsedad impregna todo el ser del personaje y hace que todo lo que hace parezca impío a quienes tienen la capacidad de percibirlo."
+    },
+    {
+     "p" : "El Poder falso suele quedar sutilmente alterado por su aspecto Infernal, lo que lo vuelve más siniestro o negativo. He aquí algunos ejemplos:"
+    },
+    {
+     "l" : [
+      "(Falsas) Premoniciones: la mancha del Poder de Premoniciones del personaje lo deja vulnerable a la manipulación Infernal, aunque el personaje tenga Resistencia Mágica. Muchas de las premoniciones del personaje son exactas y perseguir las historias que evocan suele valer la pena. Estas valiosas percepciones a menudo llevan a los personajes a fiarse de las mentiras que un demonio ofrece a través del Poder para manipular su respuesta ante acontecimientos cruciales.",
+      "(Falsa) Clarividencia: el personaje tiene una probabilidad especial de ver a través de una ilusión o un engaño cuando lo que ve lo llevaría a pecar. A veces puede ver a través de obstáculos mundanos si la información obtenida lo tentara a actos pecaminosos.",
+      "(Falso) Cambiaformas: el personaje puede cambiar de forma, pero solo en animales asociados típicamente a lo Infernal, como un gato, un lobo, un cuervo o una rata. Con estas formas, parece impío a quienes pueden reconocer esa cualidad."
+     ]
+    },
+    {
+     "p" : "Es muy posible que el personaje no sepa que su Poder es falso. Cuando lo descubra, puede verse en un dilema moral. La mayoría de la gente considera pecado usar por cualquier motivo Poderes asociados al Reino Infernal, y lo tacharía de infernalista si descubriera la naturaleza de su Poder. Sin embargo, su Poder está asociado también a otro reino, lo que dificulta reconocerlo como Infernal y deja en el aire si el Poder es malvado de por sí o simplemente está manchado por asociación. Quizá el personaje cree que no es malo usar sus Poderes mientras no persiga fines malvados con ellos."
+    },
+    {
+     "p" : "Una vez que el personaje reconoce que el Poder tiene un aspecto impío, puede optar por tratarlo como un Poder Infernal en cualquier momento, usando la columna de Poder Infernal de la tabla de interacción entre reinos y obteniendo así una bonificación en las auras infernales. Esto también puede otorgarle otros beneficios: como otros infernalistas, puede aumentar su total de lanzamiento con sacrificios y usar una Ceremonia Infernal para incluir a otros en la activación. Sin embargo, al hacerlo se disipa toda ilusión sobre el reino del Poder: incluso los Poderes mágicos y feéricos pueden reconocer que es Infernal."
+    },
+    {
+     "p" : "Si el personaje se da cuenta de que su Poder está corrompido, puede decidir buscar ayuda en lo Divino. El arrepentimiento sincero y la participación en alguna forma de absolución ceremonial permiten al personaje perder este Defecto, aunque ello le quita también la Virtud que modifica. Es una penitencia pesada, pero es la única manera de exorcizar la influencia maligna del Reino Infernal y, por supuesto, hay recompensas mucho mayores en el Cielo."
+    },
+    {
+     "p" : "Este Defecto puede tomarse varias veces, una por cada Virtud sobrenatural apropiada que posea el personaje, pero en cada caso posterior como Defecto Menor y no como Mayor. Ten en cuenta también que este Defecto no puede aplicarse a Virtudes sobrenaturales que ya están afiliadas al Reino Infernal, y que la compañía puede no permitir que se aplique a Virtudes derivadas de lo Divino."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Amigo impío"
+    },
+    {
+     "f" : "Menor, Historia, Manchado"
+    },
+    {
+     "p" : "Un demonio menor se hace pasar por amigo del personaje. El demonio adopta una forma agradable, pero suele ser invisible para cualquiera, salvo para su protegido, que carezca de las Virtudes apropiadas. Muchos de estos demonios son presentados durante la infancia a las personas manchadas a las que protegerán y controlarán. Se convierten en compañeros de juegos de la niñez."
+    },
+    {
+     "p" : "La persona manchada no ha negociado los servicios del demonio. En cambio, el personaje recibe los servicios de su amigo como parte del plan de su amo para guiarlo hacia un destino trágico. Si el demonio siente que la vida del personaje corre peligro, puede buscar ayuda adicional de su amo. La persona manchada cree que el demonio solo desea lo mejor para ella. Muchos ignoran la verdadera forma del demonio."
+    },
+    {
+     "c" : "Ignorancia manufacturada"
+    },
+    {
+     "f" : "Menor, Historia, Manchado"
+    },
+    {
+     "p" : "La persona manchada tiene una Fantasía, igual que el Defecto del libro básico, pero su creencia errónea es sostenida por un grupo de demonios menores que le proporcionan un flujo constante de pruebas que la respaldan. Distintos grupos de demonios crean fantasías diversas para las personas manchadas. Muchas de ellas creen tener un destino glorioso, y que el mundo sonríe a sus esfuerzos, porque los demonios hacen que lo parezca. Los cazadores de demonios herméticos han encontrado más de un niño que creía ser el último vástago de una casa noble."
+    },
+    {
+     "p" : "En cada historia, el personaje recibe un suceso afortunado menor que confirma su visión color de rosa de la vida. Los sucesos afortunados menores son situaciones que los demonios pueden preparar de forma subrepticia de antemano. Pueden incluir que el personaje llegue a una posada donde queda libre la última habitación, que encuentre abierta una puerta importante o que una brasa de la chimenea se apague misteriosamente sola sobre los juncos del suelo."
+    },
+    {
+     "c" : "Sin tradición"
+    },
+    {
+     "f" : "Menor, General"
+    },
+    {
+     "p" : "El personaje es un infernalista que no pertenece a una tradición Infernal (véase el capítulo 13: Tradiciones infernales), pues sus creencias son demasiado inusuales para clasificarlas bajo una filosofía global. Aun así puede aprender Habilidades sobrenaturales Infernales de otros personajes que estén dispuestos a enseñárselas, aunque siempre con una penalización a su total de avance: en esencia, no tiene Habilidades favorecidas."
+    },
+    {
+     "c" : "Repelente"
+    },
+    {
+     "f" : "Mayor, General, Manchado"
+    },
+    {
+     "p" : "El personaje ha desarrollado una de las características físicas de su creador demoníaco, que causa miedo y repulsión a los humanos normales. El personaje hace todas las tiradas que requieren confianza con una penalización de –6. También obtiene una ventaja menor de la característica repelente. Como ejemplos, un personaje con cuernos, garras o colmillos podría aprender a usarlos en la melé, un personaje con escamas podría tener una bonificación de +3 a la Absorción, y un personaje con ojos demoníacos podría ver en la oscuridad."
+    },
+    {
+     "c" : "Descendencia corrupta"
+    },
+    {
+     "f" : "Mayor, Historia, Manchado"
+    },
+    {
+     "p" : "El personaje tiene un hijo que ha sido marcado por un demonio poderoso para cosas grandes, pero desagradables. El personaje debe luchar no solo contra los siervos que el demonio envía para subvertir al niño, sino también contra la propia tendencia del niño hacia el mal."
+    }
+   ],
+   "pags" : "89-90",
+   "id" : "d-defectos-b",
+   "n" : "Defectos nuevos (Amigo impío a Descendencia corrupta)"
+  },
+  {
+   "pags" : "90",
+   "bloques" : [
+    {
+     "c" : "Vida trágica"
+    },
+    {
+     "f" : "Mayor, Historia"
+    },
+    {
+     "p" : "La vida del personaje ha sido manipulada por demonios para asegurar que actúe de cierta manera en respuesta a acontecimientos importantes, normalmente en perjuicio propio y de un modo que favorezca los objetivos de un demonio en particular. Esto significa que es un personaje manchado (véase Personajes manchados, más abajo)."
+    },
+    {
+     "p" : "Las personas manchadas se producen como herramientas para influir en acontecimientos cruciales. Este Defecto representa dos factores: es probable que ocurran los acontecimientos que los demonios han diseñado a la persona para influir, y la persona ha sido diseñada y condicionada para comportarse de forma predecible cuando llegue su momento del destino. Es probable que, en su momento del destino, las personas manchadas elijan pecar y causen así terribles sucesos. Las repercusiones de la tragedia que provocan suelen dañar a la propia persona manchada. La predisposición al pecado en el momento crucial del personaje debe representarse con un Rasgo de Personalidad pecaminoso."
+    },
+    {
+     "p" : "Las personas manchadas llevan vidas difíciles, pero no están condenadas desde el momento de su concepción. Tienen cinco fuentes de esperanza."
+    },
+    {
+     "l" : [
+      "Los demonios no prevén el futuro, sino que lo predicen mediante juicios extremadamente hábiles. Los sucesos arbitrarios pueden arruinar sus planes.",
+      "El proceso de crear y adiestrar a las personas manchadas contiene factores aleatorios. Entre ellos están los Defectos heredados, como Mancillado por el mal o Desfigurado, que son dolorosos en lo personal pero podrían alejar al personaje de su destino diseñado.",
+      "Las relaciones del personaje con otros humanos aportan también elementos impredecibles. Lo más significativo es que los humanos virtuosos pueden notar la tendencia de la persona manchada hacia cierto tipo de pecado y enseñarle a resistirla.",
+      "Los humanos tienen libre albedrío. Pese a todo engaño, la persona manchada conserva el poder de elegir no cometer pecados. Puede que no lo comprenda, o que sienta que el pecado que cometió es menor y está justificado dada la situación en la que se le presentó la elección, pero la elección sigue siendo suya de manera total y absoluta.",
+      "Por último, los agentes de lo Divino se entrometen en los planes de los señores Infernales."
+     ]
+    },
+    {
+     "p" : "Los personajes manchados están diseñados para situaciones concretas. Los personajes que luchan con éxito contra su destino descubren que su creador no suele poder fabricar una situación alternativa para la que la persona manchada esté perfectamente hecha. El personaje manchado pierde el Defecto Vida trágica, pero normalmente obtiene en su lugar el Defecto Atormentado por entidad sobrenatural, pues el señor demoníaco descarga su rencor sobre el personaje."
+    },
+    {
+     "c" : "Poderes vengativos"
+    },
+    {
+     "f" : "Mayor, Historia, Manchado"
+    },
+    {
+     "p" : "El personaje tiene uno o más Poderes no Infernales por los que el Reino Infernal se ha interesado personalmente."
+    },
+    {
+     "p" : "Siempre que usa uno de estos Poderes de una manera que no es pecaminosa, tiene un desagradable efecto secundario. Este es siempre perjudicial y a menudo reconociblemente Infernal, y su gravedad varía según la aplicación del Poder, de modo que las obras sumamente buenas causan un mal aún más terrible. El efecto no está vinculado de forma evidente al uso del Poder y, de hecho, puede parecer completamente ajeno. Sin embargo, siempre se manifiesta aproximadamente al mismo tiempo que el uso del Poder, aunque el personaje puede no ser consciente de ello."
+    },
+    {
+     "p" : "Algunos posibles efectos secundarios son:"
+    },
+    {
+     "l" : [
+      "Enfermedad y dolencias entre las personas o los animales de la zona.",
+      "Llagas abiertas y otras heridas dolorosas.",
+      "Desconfianza y mala reputación entre los desconocidos.",
+      "Auras infernales en la zona circundante.",
+      "Rasgos de Personalidad negativos o pecaminosos.",
+      "Dados de pifia adicionales en un tipo concreto de tirada.",
+      "Demonios que provocan de pronto estragos en la región."
+     ]
+    },
+    {
+     "p" : "Las fuerzas que ejercen la venganza no pueden atravesar la Resistencia Mágica ni efectos como la Égida del Hogar que mantienen alejados a los demonios, pero aun así pueden percibir cuándo estos Poderes se usan para el bien y toman represalias como pueden."
+    },
+    {
+     "p" : "Puede que el personaje desconozca estas circunstancias, pero una vez que advierte la relación entre su Poder y estos efectos secundarios, estos suelen parecerle mucho peores, pues la paranoia y la culpa pueden hacer que se preocupe por el daño potencial que sus Poderes pueden causar. El Infierno espera que esto haga que usar el Poder para el bien parezca un sacrificio demasiado grande."
+    },
+    {
+     "p" : "Los Poderes vengativos pueden tomarse como Defecto Hermético, aplicable a la magia hermética. En ese caso, el efecto se desencadena siempre que el personaje realiza magia exenta de pecado. Sin embargo, se asocia más comúnmente a las Habilidades sobrenaturales."
+    },
+    {
+     "c" : "Marcas de bruja"
+    },
+    {
+     "f" : "Menor, General, Manchado"
+    },
+    {
+     "p" : "El personaje tiene desfiguraciones menores que quienes conocen bien el saber popular reconocen como propias de los diabolistas. Estas marcas pueden ocultarse con la ropa. A los personajes tenidos por brujas se les culpa de las desgracias y pueden ser expulsados de las ciudades o muertos."
+    }
+   ],
+   "n" : "Defectos nuevos (Vida trágica a Marcas de bruja)",
+   "id" : "d-defectos-c"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Habilidades nuevas"
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Sobrenatural"
+      ],
+      "t" : "Habilidades nuevas",
+      "filas" : [
+       [
+        "Ceremonia*"
+       ],
+       [
+        "Magia Ctónica*"
+       ],
+       [
+        "Consumición*"
+       ],
+       [
+        "Corrupción*"
+       ],
+       [
+        "Libertinaje*"
+       ],
+       [
+        "Diablería*"
+       ],
+       [
+        "Efusión*"
+       ],
+       [
+        "Mal de Ojo*"
+       ],
+       [
+        "Encantamiento*"
+       ],
+       [
+        "Maldición*"
+       ],
+       [
+        "Fantasma*"
+       ],
+       [
+        "Psicomaquia*"
+       ],
+       [
+        "Sentir Pasiones*"
+       ],
+       [
+        "Nombre Verdadero de (demonio)*"
+       ]
+      ]
+     }
+    },
+    {
+     "c" : "Ceremonia*"
+    },
+    {
+     "p" : "Esta Habilidad se usa junto con otra Habilidad Sobrenatural Infernal, o con un Método y un Poder Infernales, para producir un efecto mayor. El personaje debe reunir a un grupo y decidir qué efecto van a llevar a cabo. Como la Ceremonia aumenta la potencia del poder infernal, al menos uno de los participantes debe poseer la Habilidad Sobrenatural necesaria (a este personaje se le llama personaje focal) y, si se trata de un Poder, cada miembro del grupo debe realizar el Método que el personaje usaría normalmente para activarlo. Por ello, a la hora de evaluar el efecto, todos los participantes se consideran el lanzador."
+    },
+    {
+     "p" : "El grupo puede nombrar a un personaje como su líder. La puntuación de Ceremonia del líder determina cuántos otros pueden contribuir al efecto. Pueden participar más personajes, pero sus puntuaciones no se cuentan en el total y no se les trata como el lanzador. Los personajes con una Puntuación de Jerarquía mayor que la de todos los demás miembros del grupo deben dirigir siempre; no pueden participar a menos que los dirija un personaje de rango aún más alto."
+    },
+    {
+     "p" : "Otra posibilidad es que el grupo se reúna sin líder. En ese caso, el grupo genera un modificador de grupo sumando todas sus puntuaciones de Ceremonia y restando el número total de participantes, que en las ceremonias infernales debe ser siempre de 13 (12 participantes y el personaje focal). Este modificador de grupo se aplica al total del personaje focal, y puede ser positivo o negativo según lo bien que sepan trabajar juntos los miembros del grupo."
+    },
+    {
+     "f" : "Modificador de grupo: suma de las puntuaciones de Ceremonia – 13"
+    },
+    {
+     "p" : "Haya o no líder, todos los participantes suman entonces sus puntuaciones en la (Característica + Habilidad) o (Característica + Método) correspondiente al total del personaje focal. Si un participante no tiene la Habilidad o el Método pertinentes, solo suma su puntuación en la Característica. Una vez aplicada esta bonificación, el personaje focal resuelve el efecto de la manera habitual."
+    },
+    {
+     "p" : "Ten en cuenta que, si todos los personajes de un aquelarre tienen una puntuación de al menos 1 en Ceremonia, siempre les conviene reunirse sin líder; pero, como la Ceremonia es una Habilidad Sobrenatural, un grupo de trece que la posean todos es rarísimo. Lo más habitual es que dos o tres infernalistas con la Habilidad engañen a otros para que se unan a ellos en el ritual impío."
+    },
+    {
+     "p" : "Especialidades: con un Poder o Habilidad concretos, en circunstancias particulares, con un grupo o líder específicos (Sobrenatural)"
+    },
+    {
+     "c" : "Magia Ctónica*"
+    },
+    {
+     "p" : "Esta Habilidad Sobrenatural solo pueden aprenderla los magi."
+    },
+    {
+     "p" : "El personaje es capaz de recurrir al poder de lo Infernal con su magia, lo que le reporta numerosos beneficios, descritos en el Capítulo 12: Magia negra. Puedes sustituir esta Habilidad por Teoría Mágica cuando realice magia oscura o siniestra en el laboratorio, y también puedes sumar su puntuación en esta Habilidad a su Teoría Mágica o a sus Artes para determinar cuánta vis puede emplear, siempre que toda esa vis proceda de una fuente infernal."
+    },
+    {
+     "p" : "Especialidades: un tipo concreto de actividad de laboratorio, uso de vis infernal (Sobrenatural)"
+    },
+    {
+     "c" : "Consumición*"
+    },
+    {
+     "p" : "Mediante ritos oscuros, el personaje puede manipular la energía de los seres vivos y canalizarla a través de sí mismo o de otro (véase el Capítulo 10: Los maleficia)."
+    },
+    {
+     "p" : "Especialidades: un objetivo específico, un efecto concreto, en ciertas circunstancias (Sobrenatural)"
+    },
+    {
+     "c" : "Corrupción*"
+    },
+    {
+     "p" : "El personaje es hábil para llevar a otros al mal sin que se den cuenta. Esto le permite comunicarse de modos que pervierten a su público, enseñando conocimientos corruptos e influyendo en quienes atienden su mensaje. Estas prácticas se basan en la influencia ceremonial y la personal (véase el Capítulo 2: Pecado y tentación) y tienen tres efectos."
+    },
+    {
+     "p" : "En primer lugar, puede ejercer influencia ceremonial sobre cualquiera que la escuche, incluidos desconocidos y personajes jugadores. Gastando un Punto de Confianza, puede invocar un Rasgo de Personalidad concreto en quien la oiga hablar o la vea interpretar alguna obra original."
+    },
+    {
+     "p" : "En segundo lugar, puede ejercer influencia personal mediante la palabra escrita. Su influencia es tan insidiosa que quienes pasan una estación estudiando lo que escribe pueden adquirir un Rasgo de Personalidad apropiado, igual que si ella hubiera pasado una estación corrompiéndolos en persona."
+    },
+    {
+     "p" : "En tercer lugar, puede enseñar versiones corruptas de Habilidades o Artes, lo que da a sus alumnos los Defectos Habilidades Corruptas o Artes Corruptas si no resisten su instrucción. Puedes aplicarlo a cualquier libro que escriba, o a las Artes y Habilidades que enseñe o entrene en persona."
+    },
+    {
+     "p" : "Cuando usa Corrupción, tira un dado (de estrés o simple, según la situación) y suma sus puntuaciones de Comunicación y Corrupción. Conviene anotar este total en algún punto de la descripción de un texto corrupto. Si otro personaje sospecha que lo están corrompiendo o intenta resistirse al efecto, puede hacer una tirada de Percepción + Conocimiento Infernal contra ese total para evitar ganar el Defecto o el Rasgo de Personalidad, aunque siga ganando la experiencia. Si falla, la estación se desperdicia. Si pifia, puede ganar el Defecto de todos modos."
+    },
+    {
+     "p" : "Especialidades: influencia ceremonial, influencia personal, enseñanza"
+    },
+    {
+     "c" : "Libertinaje*"
+    },
+    {
+     "p" : "El personaje concentra su voluntad mediante un acto físico, normalmente ceremonial de algún modo. Esta actividad es lo bastante extenuante como para hacerle perder un nivel de Fatiga a largo plazo o sufrir una Herida Leve, y recurre a su Vitalidad para la tirada de maleficium (véase el Capítulo 10: Los maleficia)."
+    },
+    {
+     "p" : "Especialidades: afectar a una persona determinada, una forma concreta de libertinaje, durante largos periodos de tiempo (Sobrenatural)"
+    },
+    {
+     "c" : "Diablería*"
+    },
+    {
+     "p" : "El personaje puede ejercer control sobre los espíritus, los demonios y el Reino Infernal (véase el Capítulo 10: Los maleficia)."
+    },
+    {
+     "p" : "Especialidades: tipo de seres afectados, un efecto específico, en circunstancias particulares (Sobrenatural)"
+    },
+    {
+     "c" : "Efusión*"
+    },
+    {
+     "p" : "El personaje ejerce poder sobre el mundo físico mediante la discordia y la malicia, cambiando las propiedades de los materiales inorgánicos y controlando poderosas fuerzas de la naturaleza (véase el Capítulo 10: Los maleficia)."
+    },
+    {
+     "p" : "Especialidades: causar un efecto específico, un tipo concreto de material o fenómeno, en circunstancias específicas (Sobrenatural)"
+    }
+   ],
+   "pags" : "91-92",
+   "id" : "d-hab-a",
+   "n" : "Habilidades nuevas (Ceremony a Effusion)"
+  },
+  {
+   "n" : "Habilidad: Hex (maldición)",
+   "id" : "d-hex",
+   "bloques" : [
+    {
+     "c" : "Mal de Ojo*"
+    },
+    {
+     "p" : "El personaje puede causar daño o ruina a sus enemigos. Tiene tres maneras de activar este Poder: mirando a su víctima a los ojos y proclamando su propósito en voz lo bastante alta para que la oiga; trazando sobre su objetivo signos y símbolos ocultos temporales que indiquen el oscuro destino que pretende; u obteniendo una Conexión Arcana con su objetivo y fabricando una representación reconocible que pueda canalizar el efecto mediante magia simpática."
+    },
+    {
+     "p" : "Para echar el mal de ojo a un objetivo, el personaje debe dejar clara su voluntad: debe declarar sus deseos a la víctima en voz alta, o indicar por escrito los detalles del maleficio sobre el objetivo o muy cerca de él, o hacer a la representación algo parecido a lo que quiere que le ocurra al objetivo. El mal de ojo siempre tiene un componente físico (entre las prácticas habituales están hacer nudos en una cuerda, escupir o echar al objetivo el «mal de ojo» con la mirada)."
+    },
+    {
+     "p" : "También debes establecer un plazo para el mal de ojo, que va desde un efecto inmediato hasta un maleficio que afectará a la tercera generación de descendientes de la víctima. En general, cuanto antes se manifiesta el efecto, menos potente es, y cuanto más se retrasa el maleficio, más poderoso acabará siendo. Por ello debes aplicar siempre el modificador por retraso al total de Mal de Ojo."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Retraso",
+       "Modificador"
+      ],
+      "t" : "Modificador por retraso",
+      "filas" : [
+       [
+        "instante",
+        "–12"
+       ],
+       [
+        "hora",
+        "–9"
+       ],
+       [
+        "día",
+        "–6"
+       ],
+       [
+        "semana",
+        "–3"
+       ],
+       [
+        "mes",
+        "0"
+       ],
+       [
+        "estación",
+        "+3"
+       ],
+       [
+        "año",
+        "+6"
+       ],
+       [
+        "generación",
+        "+9"
+       ],
+       [
+        "toda la vida",
+        "+12"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "Cuando hayas planteado el mal de ojo como corresponde, tira Inteligencia + Mal de Ojo + bonificación de aura + modificador por retraso y compara el resultado con el Factor de Dificultad de la tabla de Efectos del Mal de Ojo. La gravedad de estos efectos es comparable a la de los efectos de pifiar una tirada con un número concreto de 0 en los dados de pifia, como se indica en la tabla. Si pifias la tirada de Mal de Ojo, el maleficio aún puede producirse, pero con resultados impredecibles y no deseados, que quizá afecten al propio personaje o a alguien cercano a ella. O bien puede sufrir Puntos de Informidad, pérdida de Fatiga u otros efectos desafortunados."
+    },
+    {
+     "f" : "Mal de Ojo: dado de estrés + Inteligencia + Mal de Ojo + bonificación de aura + modificadores"
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "6+",
+        "Leve (1 pifia)",
+        "Fracaso automático en una tarea importante"
+       ],
+       [
+        "12+",
+        "Seria (2 pifias)",
+        "Ceguera repentina"
+       ],
+       [
+        "18+",
+        "Mayor (3 pifias)",
+        "Enfermedad debilitante"
+       ],
+       [
+        "24+",
+        "Crítica (4 pifias)",
+        "Todas las Características reducidas en 3"
+       ],
+       [
+        "30+",
+        "Terminal (5 pifias)",
+        "Muerte súbita"
+       ]
+      ],
+      "t" : "Efectos del Mal de Ojo",
+      "cab" : [
+       "Factor de Dificultad",
+       "Gravedad",
+       "Ejemplo"
+      ]
+     }
+    },
+    {
+     "p" : "Una posible víctima puede evitar los efectos de un mal de ojo buscando algún tipo de protección sobrenatural, normalmente de lo Divino. Si un personaje recibe la absolución en una ceremonia religiosa, todos los males de ojo dirigidos contra él quedan deshechos para siempre. Los personajes también pueden eliminar el mal de ojo con otros efectos sobrenaturales, como un hechizo de Perdo Vim, una bendición feérica o un milagro sagrado. Trata el mal de ojo como si tuviera un nivel de hechizo igual al número de dados de pifia que aproxima multiplicado por 10, de modo que un mal de ojo serio es un efecto de nivel 20 y uno crítico, de nivel 40."
+    },
+    {
+     "p" : "El Mal de Ojo suele ser un Falso Poder (véase Falsos Poderes, más arriba) asociado a los Reinos de la Magia o Feérico. Es decir, suele usar la columna de la Magia o la feérica de la tabla de interacción entre reinos, pero aparece como un Poder impío cuando se la somete a métodos de investigación Divinos o Infernales. También existen versiones puramente Infernales del Poder, así como versiones Mágicas o Feéricas no tocadas por lo Infernal. Sin embargo, estas versiones «puras» del Mal de Ojo son raras, pues a los demonios les encanta mancillar este Poder."
+    },
+    {
+     "p" : "Especialidades: una duración específica, un método de echar el mal de ojo, un efecto concreto (Sobrenatural)"
+    }
+   ],
+   "pags" : "92"
+  },
+  {
+   "n" : "Habilidades nuevas (Incantation a Psychomachia)",
+   "id" : "d-hab-b",
+   "pags" : "92-94",
+   "bloques" : [
+    {
+     "c" : "Encantamiento*"
+    },
+    {
+     "p" : "Mediante palabras, frases y oraciones blasfemas, el personaje invoca el poder de lo Infernal. Debe entonar su ritual en voz alta o detallar por escrito los términos del maleficium (véase el Capítulo 10: Los maleficia). Esto suma su Comunicación a tu tirada y requiere que gaste un punto de Confianza para hacer realidad el efecto."
+    },
+    {
+     "p" : "Especialidades: al invocar nombres, por escrito, afectar a un tipo concreto de objetivo (Sobrenatural)"
+    },
+    {
+     "c" : "Maldición*"
+    },
+    {
+     "p" : "El personaje sabe castigar a sus enemigos con maldiciones diabólicas que los estorban e incluso los destruyen mediante el poder de lo Infernal."
+    },
+    {
+     "p" : "Especialidades: un efecto concreto, castigar a un tipo específico de pecador, un tipo concreto de objetivo (Sobrenatural)"
+    },
+    {
+     "c" : "Fantasma*"
+    },
+    {
+     "p" : "El personaje puede crear y controlar ilusiones demoníacas que parecen perfectamente sólidas."
+    },
+    {
+     "p" : "Especialidades: causar un efecto específico, una imagen concreta, en circunstancias específicas (Sobrenatural)"
+    },
+    {
+     "c" : "Psicomaquia*"
+    },
+    {
+     "p" : "El personaje puede poseer y distorsionar la mente, haciendo que la gente vea cosas que no existen, actúe movida por sus bajos deseos y obedezca sus órdenes."
+    },
+    {
+     "p" : "Especialidades: afectar a un tipo concreto de persona, en circunstancias particulares, una emoción específica (Sobrenatural)"
+    }
+   ]
+  },
+  {
+   "pags" : "94",
+   "bloques" : [
+    {
+     "c" : "Sentir Pasiones*"
+    },
+    {
+     "p" : "El personaje puede percibir la personalidad y los deseos de un ser inteligente reconociendo e identificando los distintos matices de pátina en su alma. Una tirada de Percepción + Sentir Pasiones contra un Factor de Dificultad de 9 le permite percibir la emoción más poderosa que experimenta en ese momento la persona, y una tirada contra un Factor de Dificultad de 15 le permite identificar el Rasgo de Personalidad más dominante del personaje. El efecto debe penetrar la Resistencia Mágica del objetivo si este tiene algún tipo de protección sobrenatural y, como es una Habilidad Sobrenatural, le afectan las auras."
+    },
+    {
+     "f" : "Sentir Pasiones: dado de estrés + Percepción + Sentir Pasiones + aura"
+    },
+    {
+     "p" : "Mediante un examen cuidadoso, el personaje también puede reconocer las pasiones de las personas de la zona cercana, lo que le permite centrarse en la fuente de emoción más poderosa a la vista, normalmente el personaje con el Rasgo de Personalidad más alto (o más bajo). Para ello se requiere sacar 12 o más en la tirada de Sentir Pasiones."
+    },
+    {
+     "p" : "El personaje también puede saber si un aura tiene pátina (o temple, véase Realms of Power: The Divine, página 38) y de qué tipo o tipos, superando un Factor de Dificultad de 6."
+    },
+    {
+     "p" : "Al sentir las pasiones, el personaje suele poder reconocer espíritus incorpóreos. Puedes tratar Sentir Pasiones como Segunda Vista cuando intente reconocer la presencia de seres invisibles o sin cuerpo. Sin embargo, esto no le permite ver a través de las ilusiones, ni siquiera las de emociones intensas, y no puede ver realmente a los espíritus, solo percibir su proximidad."
+    },
+    {
+     "p" : "Además, esta Habilidad permite al personaje Sentir lo Santo y lo Profano de forma limitada, de modo muy parecido a la Virtud Sentir el Bien y el Mal (ArM5, página 67). Puede saber que algo es santo o impío, pero no distinguir entre ambos. Siente la presencia emocional asociada a lo Divino o a lo Infernal, pero no puede determinar su origen sobrenatural. Así, podría tomar por un ángel a un demonio de forma hermosa, o por un demonio a un ángel de aspecto temible. Sin embargo, identificando las emociones o deseos principales del objetivo, normalmente puedes hacerte una buena idea del reino al que está asociado, suponiendo que el personaje pueda penetrar su Resistencia Mágica."
+    },
+    {
+     "p" : "Sentir Pasiones es un Falso Poder (véase Falsos Poderes, más arriba) o está asociado a lo Infernal. La presencia de mancha infernal es lo que permite que funcione el aspecto de Sentir lo Santo y lo Profano. Si la compañía permite que los Poderes Divinos sean falsos, esta puede ser la versión falsa de Sentir el Bien y el Mal."
+    },
+    {
+     "p" : "Especialidades: auras, emociones, Rasgos de Personalidad, en una zona cercana (Sobrenatural)"
+    },
+    {
+     "c" : "Nombre Verdadero de (ser)*"
+    },
+    {
+     "p" : "No es una Habilidad propiamente dicha, sino un marcador de posición para el conocimiento obtenido estudiando Conocimiento Infernal. Al aprender el Nombre Verdadero de un ser, el personaje puede afectarlo como si tuviera una Conexión Arcana permanente con él. Lo aprende estudiando el Conocimiento (del Reino) apropiado, que le enseña el Nombre Verdadero cuando ha ganado 5 puntos de experiencia, y le da además un punto de experiencia gratuito en esa Habilidad Arcana. Para más información, véase el Capítulo 4: Legiones infernales, Nombres Verdaderos. (Especial)"
+    }
+   ],
+   "n" : "Habilidades: Sense Passions y True Name",
+   "id" : "d-sentir"
+  },
+  {
+   "n" : "Afiliaciones de reino",
+   "id" : "d-afiliacion",
+   "pags" : "93",
+   "bloques" : [
+    {
+     "h" : "Afiliaciones de reino"
+    },
+    {
+     "p" : "Aquí figuran todas las Virtudes y Defectos Sobrenaturales a los que hace referencia este libro, cada una con su reino sobrenatural asociado a efectos de evaluar la interacción entre reinos. En las que aparecen en el libro básico, se trata de las versiones Infernales de esas Virtudes. Todas se leen como impías si se las somete a una investigación Divina, cualquiera de ellas puede obtenerse mediante Informidad Infernal (véase el Capítulo 1: El Reino Infernal) y muchas pueden aprenderse de un maestro de una tradición Infernal (véase el Capítulo 13)."
+    },
+    {
+     "p" : "Algunas habilidades (Dominar Animales o Amorfo, por ejemplo) no implican tiradas ni totales, por lo que las penalizaciones de aura no suelen ser relevantes. Aun así, están afiliadas al Reino Infernal. Algunas de las nuevas habilidades descritas en este libro también podrían estar afiliadas a otros reinos; Dominar Animales podría ser un Poder Feérico o Mágico, por ejemplo. En ese caso, el texto ambiental del Poder debería cambiarse para que sea menos oscuro y corrupto, pero la mecánica puede usarse tal cual."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Ablación",
+        "Infernal",
+        "Capítulo 11"
+       ],
+       [
+        "Amorfo",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Atadura",
+        "Infernal",
+        "Capítulo 11"
+       ],
+       [
+        "Ceremonia",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Magia Ctónica",
+        "Infernal y Magia",
+        "Capítulo 12"
+       ],
+       [
+        "Dominar Animales",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Dominar",
+        "Infernal",
+        "Capítulo 11"
+       ],
+       [
+        "Consumición",
+        "Infernal",
+        "Capítulo 10"
+       ],
+       [
+        "Habilidades Corruptas",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Artes Corruptas",
+        "Magia",
+        "Véase más arriba"
+       ],
+       [
+        "Corrupción",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Libertinaje",
+        "Infernal",
+        "Capítulo 10"
+       ],
+       [
+        "Sangre Demoníaca",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Poder Demoníaco",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Poderes Demoníacos",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Diablería",
+        "Infernal",
+        "Capítulo 10"
+       ],
+       [
+        "Fascinación",
+        "Infernal",
+        "ArM5 p. 65, Capítulo 13"
+       ],
+       [
+        "Efusión",
+        "Infernal",
+        "Capítulo 10"
+       ],
+       [
+        "Sangre Feérica Falsa",
+        "Feérico",
+        "Véase Falsos Poderes, más arriba"
+       ],
+       [
+        "Magia Falsa",
+        "Magia",
+        "Capítulo 12"
+       ],
+       [
+        "Falso Poder",
+        "Feérico o Magia",
+        "Véase más arriba"
+       ],
+       [
+        "Falsas Premoniciones",
+        "Feérico o Magia",
+        "Véase Falsos Poderes, más arriba"
+       ],
+       [
+        "Falsa Segunda Vista",
+        "Feérico o Magia",
+        "Véase Falsos Poderes, más arriba"
+       ],
+       [
+        "Falso Cambiaformas",
+        "Feérico o Magia",
+        "Véase Falsos Poderes, más arriba"
+       ],
+       [
+        "Cambio de Género",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Magia Goética",
+        "Magia",
+        "Capítulo 12"
+       ],
+       [
+        "Hechicería Hermética",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Mal de Ojo",
+        "Feérico, Infernal o Magia",
+        "Véase más arriba"
+       ],
+       [
+        "Inmunidad a Enfermedad",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Encantamiento",
+        "Infernal",
+        "Capítulo 10"
+       ],
+       [
+        "Bendición Infernal",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Herencia Infernal",
+        "Infernal",
+        "Véase más arriba"
+       ],
+       [
+        "Maldición",
+        "Infernal",
+        "Capítulo 10"
+       ],
+       [
+        "Fantasma",
+        "Infernal",
+        "Capítulo 10"
+       ],
+       [
+        "Psicomaquia",
+        "Infernal",
+        "Capítulo 10"
+       ],
+       [
+        "Sentir Pasiones",
+        "Feérico, Infernal o Magia",
+        "Véase más arriba"
+       ],
+       [
+        "Cambiaformas",
+        "Infernal",
+        "ArM5 p. 67, Capítulo 13"
+       ],
+       [
+        "Invocación",
+        "Feérico, Infernal o Magia",
+        "Cap. 11"
+       ]
+      ],
+      "t" : "Afiliaciones de reino",
+      "cab" : [
+       "Habilidad",
+       "Afiliación(es) de reino",
+       "Referencia"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Infernalistas"
+    },
+    {
+     "p" : "El Reino Infernal acoge en su esfera a todo el mundo, y resulta ridículamente fácil obtener sus Poderes."
+    },
+    {
+     "p" : "Incluso es posible que un personaje empiece con una asociación con un reino y se vuelva Infernal, con su naturaleza sobrenatural transformándose de maneras sutiles en respuesta a la influencia corruptora del mal. Por ejemplo, si un phouka feérico se deleita tentando a los mortales al pecado y pecando él mismo, con el tiempo empieza a perder su conexión con Arcadia y a ocupar un puesto entre las fuerzas del Infierno. Un fantasma que sigue pecando y corrompiendo a otros al pecado se convierte en un espíritu Infernal. Los Poderes de estos seres siguen siendo en esencia los mismos, pero pueden cambiar de maneras sutiles acordes con su nueva identidad de demonios. Esto significa que, cuando un personaje con Poder Divino, Feérico o de la Magia se convierte en infernalista, su Puntuación de Poder pasa a ser Poder Infernal."
+    },
+    {
+     "p" : "Es lógico pensar que también sería posible la conversión en sentido contrario. Puede ser cierto, pero, si lo es, es rarísimo. Parte de unirse al Reino Infernal consiste en renunciar a todos los lazos con los demás. Probablemente es imposible que un ser Infernal vuelva a la Magia o a lo Feérico tras convertirse en demonio, porque, una vez que un personaje pasa a ser jugador en el juego cósmico del bien contra el mal, no puede retirarse. Sin embargo, sí puede cambiar de bando; lo Divino siempre acoge a los tránsfugas que se pasan a su causa, y la misericordia de Dios es absoluta si el pecador se arrepiente y se esfuerza por mejorar. Se dice, no obstante, que los verdaderos demonios son incapaces de virtud, y por eso todos ellos han sido desterrados del Cielo por toda la eternidad. Se cree que muchos otros seres sobrenaturales carecen de alma inmortal, por estar ya muertos o no ser de este mundo, y por tanto la misericordia de Dios puede valerles de poco si, cuando mueren, dejan de existir."
+    },
+    {
+     "h" : "Jerarquía"
+    },
+    {
+     "p" : "El rango es muy importante para los demonios, pues influye en cómo se tratan entre sí; un duque del Infierno debe someterse a un príncipe, aunque conspire contra él, porque el príncipe tiene autoridad sobre el duque, su subordinado. Estos rangos tienen poco significado para los humanos, salvo por su parecido con el rango feudal. No obstante, a medida que los infernalistas empiezan a tratar con demonios y con el Reino Infernal, también empiezan a ganar notoriedad en el Infierno. Muchos de ellos creen que esto se traduce en un lugar en la jerarquía infernal, ya que los demonios de menor categoría obedecen antes sus órdenes."
+    },
+    {
+     "p" : "Así, lo Infernal tiene su propia categoría de Reputación, que representa lo que las demás fuerzas del Infierno piensan en general del personaje. No hace falta ser infernalista para ganar esa reputación, pues un personaje que derrota a muchos demonios podría ser considerado una amenaza y ganar una reputación como Peligroso 3 (Infernal). Sin embargo, todo infernalista adquiere enseguida una Reputación Infernal, pues es un resultado natural de tratar con demonios, y estas Reputaciones aumentan y disminuyen como se describe en ArM5, página 167."
+    },
+    {
+     "p" : "Todo personaje que empiece con Habilidades, Virtudes o Defectos Infernales o con mancha infernal puede empezar con una Reputación Infernal apropiada de nivel 1. Las Reputaciones Infernales se consideran siempre beneficiosas para el personaje, aunque dificulten el trato con los demonios, y por ello no pueden tomarse junto con Defectos que otorguen mala Reputación, como Infame."
+    },
+    {
+     "p" : "Los infernalistas y los demonios tienen también una Puntuación de Jerarquía, que se usa en muchas de las fórmulas que determinan los resultados de sus Poderes. Es simplemente igual a la puntuación de la Reputación más alta que posea el personaje. Representa la mayor autoridad del personaje sobre los demonios y los poderes Infernales, pero también una mala voluntad general y un deseo rencoroso de lo Infernal de verlo caer, y un mayor sufrimiento si el Infierno llega a hacerse con él."
+    }
+   ],
+   "pags" : "94-95",
+   "n" : "Infernalistas y jerarquía",
+   "id" : "d-infernalistas"
+  },
+  {
+   "id" : "d-vituperacion",
+   "n" : "Vituperación",
+   "pags" : "95",
+   "bloques" : [
+    {
+     "h" : "Vituperación"
+    },
+    {
+     "p" : "Cuando un infernalista gana de golpe 2 o más Puntos de Informidad, o cada vez que intenta canalizar el poder de lo Infernal y no logra controlarlo, su mente y su cuerpo pueden verse desbordados por el poder Infernal, lo que le causa gran dolor y sufrimiento. A veces basta para causar un daño duradero y dejar terribles cicatrices. El personaje debe aplicar la siguiente fórmula para determinar si sufre efectos negativos."
+    },
+    {
+     "f" : "Vitalidad + Concentración + Puntuación de Confianza + dado de estrés contra"
+    },
+    {
+     "f" : "Puntuación de Informidad + número de Puntos de Informidad ganados + Puntuación de Jerarquía + aura local + dado de estrés (sin pifia)"
+    },
+    {
+     "p" : "Si lo logra, pasados dos minutos el infernalista consigue controlar las fuerzas sobrenaturales malignas que lo atacan y no sufre males a largo plazo. Si no, esas fuerzas toman el control de él, lo arrancan de la consciencia y le desgarran temporalmente la mente y el cuerpo en pedazos. Mientras dura, es como si estuviera en el Infierno, torturado por un dolor intenso y una emoción aterradora. Quizá ve imágenes horribles, revive recuerdos culpables o simplemente es maltratado sin piedad."
+    },
+    {
+     "p" : "Esta tortura física y espiritual puede durar solo unos minutos o muchos años, según la Puntuación de Informidad del personaje (usa la tabla de duración del Crepúsculo del mago, ArM5, página 88). Durante ese tiempo puede convertirse en espíritu o incluso desaparecer por completo. Su cuerpo puede quedarse donde está, permanecer del todo en silencio o gritar sin cesar de agonía, o ser poseído por un demonio mientras dure."
+    },
+    {
+     "p" : "Cuando termina la Vituperación, el personaje regresa y debe hacer una tirada de envejecimiento, pero suma su Puntuación de Informidad modificada a su total. Los rituales de longevidad y otros efectos que prolongan la vida del personaje no entran en esta fórmula, ya que no funcionan durante este periodo de abuso sobrenatural. Sin embargo, si la vituperación dura una estación o menos, el personaje puede aplicar el modificador por sus condiciones de vida del año anterior (ArM5, página 170), pues esto influye en su salud general."
+    },
+    {
+     "f" : "Tirada de envejecimiento: dado de estrés (sin pifia) + (edad / 10, redondeado hacia arriba) – modificador por condiciones de vida + Puntuación de Informidad"
+    },
+    {
+     "p" : "Una vez superada la prueba, la Puntuación de Confianza del personaje puede aumentar en uno, si es menor que su Puntuación de Informidad o su Decrepitud. Esto representa cómo la aterradora experiencia endurece la determinación del personaje y aumenta su confianza en sí mismo. El personaje también gana tantos Puntos de Confianza como Puntos de Informidad ganó, aunque no si pifió la tirada para evitarla. Por estos motivos, un infernalista podría optar por aceptar la Vituperación sin tirar para evitarla, con el fin de fortalecer su voluntad."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Sacrificio"
+    },
+    {
+     "p" : "Todos los infernalistas pueden realizar sacrificios rituales para aumentar la potencia de sus Poderes. Mediante una ceremonia malvada en la que se inmoviliza y mata a una víctima, a menudo lentamente y por medios macabros como arrancarle el corazón, el personaje dedica la ofrenda al Reino Infernal, lo que añade una bonificación al total de su efecto. Esta bonificación varía según el tipo de sacrificio, como se muestra en la tabla siguiente, y suele añadir aproximadamente una hora a la duración del ritual."
+    },
+    {
+     "tabla" : {
+      "t" : "Sacrificio",
+      "cab" : [
+       "Sacrificio",
+       "Bonificación"
+      ],
+      "filas" : [
+       [
+        "efigie del objetivo",
+        "+2"
+       ],
+       [
+        "animal",
+        "+4"
+       ],
+       [
+        "animal negro",
+        "+6"
+       ],
+       [
+        "humano",
+        "+8"
+       ],
+       [
+        "humano inocente",
+        "+10"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : [
+      "Un diablo fue una vez a un confesor y le confesó sus pecados. Cuando terminó, el confesor declaró que era imposible, que no podía haber cometido todos esos actos en mil años. El diablo respondió que, en efecto, era mucho más viejo que mil años, pues era uno de los demonios que cayeron con Lucifer. El confesor le preguntó si quería hacer penitencia, y dijo que sí, siempre que la penitencia no fuera demasiado pesada para él. «Bien», replicó el confesor, «inclínate tres veces al día diciendo: “Dios, mi Señor y Creador, he pecado contra ti; perdóname”».",
+      "«No», dijo el diablo, «eso sería demasiado humillante para mí».",
+      "— Cuento popular alemán medieval"
+     ],
+     "caja" : "La penitencia del diablo"
+    }
+   ],
+   "pags" : "95",
+   "n" : "Sacrificio",
+   "id" : "d-sacrificio"
+  },
+  {
+   "id" : "d-profanar",
+   "n" : "Profanar lo santo",
+   "bloques" : [
+    {
+     "h" : "Profanar lo santo"
+    },
+    {
+     "p" : "Hay un gran poder en los atributos del Reino Infernal, sobre todo cuando corrompe los mecanismos de lo Divino, y muchos infernalistas han descubierto que este Poder puede recolectarse como una importante fuente de vis Infernal, por repugnante que el proceso resulte a los ajenos. Cualquiera puede profanar, igual que cualquiera puede recoger vis de una fuente de vis, pero lo más habitual es que lo hagan infernalistas y magi seducidos por el poder que buscan más vis para su magia."
+    },
+    {
+     "p" : "Profanar es el proceso por el cual una persona abusa místicamente de algo santo, mancillándolo con el mal y haciendo surgir poder Infernal. Debe tratarse de un objeto claramente asociado a lo Divino: algo que ha sido bendecido por un personaje santo, o que es un símbolo de fe. El objeto profanado se convierte en un recipiente de este poder Infernal y produce vis que todos los magi pueden detectar y usar, aunque con efectos secundarios malignos, ya que conserva su naturaleza Infernal; normalmente es vis infesta (véase el Capítulo 1: El Reino Infernal, Vis Infernal), aunque un objeto especialmente santo podría convertirse en vis sordida, o incluso en vis prava."
+    },
+    {
+     "p" : "Profanar un objeto santo cuesta al personaje un punto de Confianza. Hay muchos tipos de objetos sagrados que pueden profanarse así, pero por lo general cada cosa produce un peón de vis asociado a una Forma apropiada a su naturaleza. Así, profanar puede verse como la transformación efectiva de un punto de Confianza y un objeto santo en un peón de vis. Por ejemplo, un infernalista podría recoger una copa de agua bendita de la pila de una iglesia y contaminarla, gastando un punto de Confianza para transformarla en un peón de vis impío de Aquam."
+    },
+    {
+     "p" : "Si el objeto que se va a profanar es una reliquia santa, su Fe sustituye al Punto de Confianza requerido; el personaje no tiene que gastarlo para permitir la transformación. Sin embargo, el personaje que la profana debe tener una Puntuación de Confianza mayor que la Puntuación de Fe de la reliquia para lograrlo. Por ejemplo, una reliquia santa con una Puntuación de Fe de 3 requiere un personaje con una Puntuación de Confianza de 4 para convertirla en vis. De lo contrario, la reliquia se resiste. Es muy probable que profanar una reliquia granjee la enemistad del santo asociado; véase Realms of Power: The Divine para los detalles de lo que el santo puede hacer a modo de castigo."
+    },
+    {
+     "p" : "La aplicación más común de la profanación en Europa Mítica es profanar la Hostia, el cuerpo de Cristo del sacramento de la Eucaristía. Cuando el sacerdote da al personaje infernalista el pan transubstanciado, este lo esconde en la mejilla en lugar de comerlo como se le indica. Después, este objeto bendito se quema, se entierra o se echa a perder de algún modo, lo que destruye su santidad y lo convierte en un peón de vis de Corpus. Este tipo de infernalismo lo practica ocasionalmente incluso la gente corriente, ignorante del mal que hace, pues a menudo cree que la Hostia bendecirá sus campos o hará las veces de amuleto protector. Podrían cometerse actos igualmente horribles contra los símbolos sagrados de cualquier fe: los infernalistas podrían profanar los iconos religiosos de la Iglesia oriental, por ejemplo, o el pan especial que los judíos medievales cuecen para celebrar la Pascua. Incluso es posible hacerlo sin querer: los cruzados podrían profanar los lugares sagrados musulmanes en su celo por conquistar y desmoralizar al infiel, dejando atrás ruinas profanadas ricas en poder Infernal."
+    },
+    {
+     "p" : "En el mundo de Europa Mítica, orientado a lo cristiano, no es difícil imaginar que la gente corriente atribuya a veces estas prácticas profanadoras a todos los miembros de una religión contraria, o a miembros de otros grupos marginados como los herejes e incluso los hechiceros. Los infernalistas y los demonios suelen alentar estas suposiciones, pues a veces empujan a los perseguidos a intentar precisamente esas profanaciones: ¿qué tienen que perder, si sus perseguidores suponen de todos modos que son infernalistas?"
+    },
+    {
+     "p" : "Los rituales de profanación diseñados específicamente para producir vis llevarían sin duda a los personajes a ser quemados o ahorcados como brujos si el público en general los descubriera, y casi con toda seguridad condenarían sus almas al Infierno. Aun así, el canto de sirena de la vis ilimitada, gratis para quien la tome, es una llamada tentadora al pecado. En tiempos desesperados, cuando una alianza va necesitando más vis de la que se consigue con facilidad, es comprensible que los magi se permitan atender su voz malvada."
+    }
+   ],
+   "pags" : "96"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Personajes manchados"
+    },
+    {
+     "p" : "Los demonios pueden intervenir en la creación de niños para atraerlos bajo su influencia. La atención del demonio mancha al niño, lo que puede hacer que parezca haber heredado algunas de las propiedades del demonio. Los mal instruidos, incluida la propia persona manchada, pueden atribuir esas propiedades a la sangre demoníaca. Los demonios suelen decir a los manchados que comparten un parentesco de sangre, como forma de manipulación emocional. Los niños manchados crecen hasta convertirse en herramientas que los demonios emplean en sus tramas."
+    },
+    {
+     "c" : "Orígenes de los niños manchados"
+    },
+    {
+     "p" : "Los demonios eligen qué niños manchar, tomándolos de cuatro fuentes. A veces los demonios disponen que mujeres malvadas sean impregnadas por hombres malvados, llevando el semen de unos a otras. Algunos demonios poseen cuerpos humanos y crean niños usando las capacidades naturales de esos cuerpos. Algunos niños son marcados por actos de gran maldad. Otros tienen la desgracia de estar cerca de adultos malvados que han atraído la atención de los demonios. Todos estos niños están manchados de modo similar."
+    },
+    {
+     "p" : "Los demonios que recogen el semen de los malvados y lo manipulan para que produzca niños manchados suelen hacerlo adoptando una forma femenina seductora y seduciendo luego a un hombre malvado. Después el demonio cambia de género y usa ese semen para dejar embarazada a una mujer. La semilla, transportada y sustentada en el cuerpo del demonio, queda contaminada por su influencia. Pueden hallarse más detalles de este proceso en el Capítulo 5: Los demonios como corruptores, íncubos y súcubos. Los íncubos son demonios serviles, y a menudo se les ordena asegurar la concepción de un niño por parte de un demonio más poderoso que actuará como padre del niño."
+    },
+    {
+     "p" : "Las personas poseídas están bajo el dominio de un demonio. Sus cuerpos suelen estar deformados para expresar la naturaleza espiritual de la criatura. Si una persona poseída comete una violación, o encuentra una pareja dispuesta, puede engendrar un niño que herede algunos de sus atributos físicos en el momento de la concepción. Esos atributos, tomados de un cuerpo deformado, contienen reflejos de la naturaleza del demonio."
+    },
+    {
+     "p" : "Los actos de gran maldad cometidos contra un niño o contra su madre durante el embarazo pueden permitir que un demonio ejerza su influencia sobre ese niño. Algunos niños son dedicados a los demonios al nacer por padres diabolistas que les niegan el sacramento del bautismo. El maltrato infantil, en particular, hace vulnerables a las víctimas a la influencia, pero otras formas de sufrimiento, como la hambruna o la enfermedad, pueden excitar a los demonios relacionados con esas desgracias. Los niños, en sus primeros años, son casi incapaces de los grandes pecados que atraen a esos demonios, pero sus padrinos tienen el deber de guiarlos lejos de las acciones que permitirían que se los manchara."
+    },
+    {
+     "p" : "Los niños nacidos de padres malvados a veces atraen la atención de los demonios por encontrarse cerca de quienes estos consideran interesantes. Estos niños heredan defectos de sus padres. El demonio se interesa por los padres a causa de esos defectos, y por eso puede parecer que el niño tiene la mancha del demonio, sobre todo si los pecados de los padres son vicios ocultos."
+    },
+    {
+     "c" : "Usos demoníacos de los personajes manchados"
+    },
+    {
+     "p" : "Los demonios no manchan a los niños al azar; su progenie son herramientas. El tiempo que lleva crear a una persona manchada resta tiempo a las demás tramas de los demonios implicados, por lo que solo se las diseña para tramas de gran importancia. A veces las personas manchadas se emplean en travesuras triviales, siempre que no les impidan cumplir el destino para el que fueron diseñadas."
+    },
+    {
+     "p" : "Las tramas que llevan a los demonios poderosos a manchar niños son extraordinariamente enrevesadas. Los demonios no pueden predecir el futuro con exactitud perfecta, pero a menudo lo parece. Su capacidad de observar a los mortales en lugares muy distantes, y su enorme acervo de experiencia sobre las debilidades humanas, les permite hacer deducciones sobre el curso general de la historia. De vez en cuando, los demonios deciden que pueden hacer el mayor daño no tentando a un humano disponible para que cumpla cierto papel en cierto momento, sino creando un agente que encaje exactamente en ese papel. Estos agentes a menudo ignoran que son progenie de demonios y sirven a su causa a ciegas."
+    },
+    {
+     "p" : "Algunos magi herméticos temen que exista una segunda clase de personas manchadas: las criadas como una raza de siervos voluntarios. Estos siervos entregan a sus propios hijos como siervos y pueden llegar a ser lo bastante numerosos como para que los excedentes respecto a las necesidades inmediatas del demonio puedan gastarse en tramas comparativamente poco importantes. Estas familias manchadas pueden ser difíciles de destruir, porque matar a todos los adultos de la tribu es arduo y, una vez hecho, el magus se queda con la disyuntiva de asesinar a un grupo de niños manchados por lo Infernal, pero inocentes, o de ocuparse de su crianza."
+    },
+    {
+     "p" : "Los teóricos sugieren que algunas personas manchadas son fruto de simples travesuras. Las crean como daño incidental los íncubos o los espíritus poseedores cuando se presenta la ocasión. Aunque no hay ningún plan para ellos antes de su concepción, los amos de estos demonios menores suelen encontrar una vida trágica adecuada para estos niños manchados. Pueden ser una especie de regalo entre demonios subordinados y sus amos, o una mercancía de intercambio entre demonios superiores."
+    },
+    {
+     "p" : [
+      "Los personajes jugadores manchados tienen el Defecto Vida Trágica (véase Defectos nuevos, más arriba) o el Defecto Atormentado por Entidad Sobrenatural. El primero es adecuado para los personajes que aún viven bajo el control de su creador demoníaco. El segundo Defecto es para quienes se han rebelado contra el designio del demonio y se han ganado su enemistad. Algunos personajes no jugadores logran librarse de su creador demoníaco. No tienen ninguno de los dos Defectos, pero ningún personaje manchado empieza a jugar independiente y sin amenazas.",
+      "Todos los personajes manchados deberían tener al menos una Virtud o Defecto de manchado. Los personajes jugadores pueden tomar hasta cinco puntos de cada (véase Virtudes y Defectos de los manchados, más arriba)."
+     ],
+     "caja" : "Defectos clave de los manchados"
+    }
+   ],
+   "pags" : "96-97",
+   "id" : "d-manchados",
+   "n" : "Personajes manchados"
+  },
+  {
+   "n" : "Inevitablemente defectuosos, peones y marionetas",
+   "id" : "d-peones",
+   "pags" : "97-99",
+   "bloques" : [
+    {
+     "c" : "Inevitablemente defectuosos"
+    },
+    {
+     "p" : "Los demonios que diseñan personas manchadas controlan mal el proceso, pues gran parte de él se produce mediante la perversión de medios naturales. Algunos procesos, como la herencia, son azarosos, de modo que cierto elemento de aleatoriedad es inevitable. La mayoría de los demonios saben acomodar sus planes a las imperfecciones de sus herramientas."
+    },
+    {
+     "p" : "Los demonios eligen con cuidado a la madre y al padre de su persona manchada. Disponen un padre o madre sustituto con propiedades deseables que el niño pueda absorber y expresar. Se aseguran de que el niño nazca en una situación y afronte retos vitales que lo templen para su uso final. Los demonios no pueden garantizar que este proceso funcione: se limitan a crear la situación en la que las fuerzas de la herencia y la elección tienen más probabilidades de favorecerlos."
+    },
+    {
+     "p" : "La aleatoriedad de la herencia, y las inevitables expresiones del libre albedrío, pueden impedir que la persona exprese los rasgos que el demonio desea. Se intenta una acción correctiva, ya sea tentando a la persona hacia los rasgos deseados, o disponiendo que sea fundamental en una trama completamente distinta de aquella para la que fue creada. En el peor de los casos, la trama del demonio continúa con el personaje sustituido por un peón menos idóneo, pero aún utilizable."
+    },
+    {
+     "p" : "La mayoría de las personas manchadas tienen rasgos que sus diseñadores no quisieron incluir. El principal es el defecto Impuro. Este Defecto suele aparecer cuando el demonio, o sus siervos, distorsionan demasiado al humano. El niño puede heredar otros Defectos de su padre adoptivo demoníaco, entre ellos Desfiguraciones que reflejan la forma preferida del padre, o cualquiera de sus vulnerabilidades."
+    },
+    {
+     "c" : "Peones y marionetas"
+    },
+    {
+     "p" : "Los demonios suelen controlar a sus personas manchadas mediante una mala educación y defectos de carácter. Sus peones son criados para ver el mundo de forma distorsionada. Sus creencias equivocadas controlan su conducta, al influir en lo que consideran actos morales y sesgar su estimación de la probabilidad de éxito de los distintos cursos de acción. Como segunda salvaguarda, la mayoría de las personas manchadas tienen defectos de personalidad que los demonios usan tanto como mecanismo para controlar la conducta del peón en situaciones críticas como como mecanismo interno para inclinarlo hacia caminos pecaminosos."
+    },
+    {
+     "p" : "Los demonios, mentirosos consumados, encuentran muchas maneras de controlar el modo de pensar de sus creaciones. Afirmar ser el padre de la persona manchada, por ejemplo, intenta cultivar una relación que se usa para ejercer influencia emocional. Algunos señores demoníacos escogen a un siervo para que desempeñe el papel parental, pues la mancha precisa que sufre el niño depende de la naturaleza del demonio que actúa de padre. Algunos demonios fingen ser espíritus guardianes, guías personales o amigos imaginarios de la infancia."
+    },
+    {
+     "p" : "A los niños manchados se les suele inculcar una pasión, de modo que se hacen cómplices de su propia destrucción. Estos vicios dificultan que la persona manchada comprenda el rumbo que lleva su vida y lo evite. Si la persona toma decisiones que desvían su vida del plan del demonio, su vicio se manipula para reforzar la obediencia."
+    },
+    {
+     "p" : "Unos pocos demonios controlan a sus peones distorsionando su idea de cómo funciona el mundo. Los siervos del demonio, bajo diversas apariencias, interactúan con la persona manchada en momentos cruciales de su vida, confirmando una visión del mundo ilusoria. Estos personajes son menos útiles como agentes dentro del Dominio que otros. Algunos carecen del sentido común que la gente medieval desarrolla durante la infancia, y que permite evitar peligros sencillos y desenvolverse en situaciones complejas. Otros han empezado a darse cuenta de que su vida sigue un patrón narrativo. Se desconciertan y desorientan cuando —en lugares donde el demonio tiene poco poder— el mundo parece menos complaciente."
+    },
+    {
+     "p" : "Unas pocas personas manchadas tienen controladores físicos. Son demonios menores que residen en ellas o cerca de ellas y aseguran su obediencia a las órdenes mediante la enfermedad y el dolor. Estas criaturas huyen del cuerpo durante los sacramentos, por lo que son ineficaces en comunidades sanas de creyentes. Sin embargo, los magi podrían encontrarlas en alianzas que no animan a sus siervos a asistir con regularidad a los sacramentos."
+    }
+   ]
+  },
+  {
+   "n" : "Ejemplos de personajes manchados",
+   "id" : "d-ejemplos",
+   "bloques" : [
+    {
+     "h" : "Ejemplos de personajes manchados"
+    },
+    {
+     "p" : "La mayoría de los intentos demoníacos de crear personas manchadas aptas para el Defecto Vida Trágica fracasan. De los personajes de ejemplo que se dan a continuación, solo uno sigue el camino diseñado para él desde antes de su nacimiento. Los demonios encuentran usos alternativos para los productos de sus intentos fallidos."
+    },
+    {
+     "c" : "Albert, un mercader"
+    },
+    {
+     "p" : "Diseño: Albert fue concebido mientras su padre deliraba por una fiebre causada por un demonio de poder moderado. Esto lo ha marcado, pero su creador accidental no tiene un gran papel que Albert deba cumplir. En su lugar, lo ha preparado para muchos papeles menores en los planes de otros demonios superiores."
+    },
+    {
+     "p" : "Método: El amo de Albert lo ha hecho un tipo agradable, fácil de llevar al error por sus amigos, y lo ha puesto bajo la tutela de un demonio menor. Este protege a Albert de todo daño físico, inhibe sus intentos periódicos de reforma espiritual y lo controla cuando es necesario. El controlador de Albert se hace pasar por un mercader llamado Aldo. Son amigos y, cuando Aldo está «en la ciudad», celebran juntos. Aldo pasa a su amigo rumores rentables y oportunidades de diversión. El demonio que finge ser Aldo observa a Albert invisible gran parte del tiempo y coloca obstáculos espirituales en su camino."
+    },
+    {
+     "p" : "Paquete de Virtudes y Defectos: Rico; Amigo Impío; Debilidad (la adulación de los amigos); Habilidades Corruptas"
+    },
+    {
+     "c" : "Elspeth, una comadrona"
+    },
+    {
+     "p" : "Diseño: Elspeth es una niña que fue dedicada a un demonio al nacer. La criaron diabolistas, para impedir su bautismo. Fue escogida para ser la amante de un poderoso cardenal, pero se manchó demasiado para que ese plan tuviera éxito durante su adolescencia."
+    },
+    {
+     "p" : "Método: Elspeth quedó muy manchada durante su infancia, por lo que los demonios no pueden usarla para sus planes cataclísmicos. En cambio, trabaja como comadrona en una ciudad pequeña, dedicando recién nacidos a su demonio."
+    },
+    {
+     "p" : "Paquete de Virtudes y Defectos: Sabio; Toque Curativo Menor (infecciones posparto); Contactos sociales; Ignorancia Manufacturada (cree gozar del favor de un dios pagano); Pío (la religión fingida de su demonio); Desfigurado (los pies y las piernas muestran muchas quemaduras cicatrizadas en un patrón de maltrato evidente)"
+    },
+    {
+     "c" : "Jochim, hijo de un noble"
+    },
+    {
+     "p" : "Diseño: Un señor demoníaco sabe que es probable que el pueblo mongol invada Occidente dentro de unas décadas. Piensa que esto causará un gran daño, y quiere debilitar a los estados que primero se opongan a la invasión. Para ayudar en ello desea criar a dos poderosos nobles que libren una guerra inútil justo antes de que su reino debilitado afronte las primeras incursiones mongolas. Jochim es uno de esos nobles."
+    },
+    {
+     "p" : "Método: El plan del demonio es a largo plazo. El padre de Jochim, el hijo mayor de un gran terrateniente, padeció paperas de niño y es estéril. Un íncubo adoptó su forma e impregnó a la madre de Jochim con la semilla de un cruzado. El íncubo ha manchado la semilla para hacer de Jochim una figura heroica. El padre de Jochim debe morir antes del momento del destino de Jochim, para que este herede el papel de su padre. Todas las personas manchadas tienen defectos de personalidad que permiten dirigir sus vidas y los predisponen al pecado. El de Jochim es el orgullo por su posición, sus privilegios y sus habilidades. El creador de Jochim espera poder convencer al joven de que asesine él mismo a su padre, pero no es vital para los planes del demonio."
+    },
+    {
+     "p" : "Paquete de Virtudes y Defectos: Noble Hacendado; Famoso (como comandante de hombres), Alentador, Entrenado por Demonios (enseñado por un demonio que se hace pasar por un veterano de guerra); Soberbia (Mayor), Vida Trágica (destinado a dirigir a un bando en una guerra inútil, contra un enemigo tan igualado como puedan proporcionar los demonios, justo antes de la invasión mongola)"
+    },
+    {
+     "c" : "Sor Andrea, una rebelde"
+    },
+    {
+     "p" : "Diseño: El tío de sor Andrea era hechicero, y ella llamó la atención de uno de sus espíritus. La estaban preparando como la hija consentida de un noble menor, destinada a empobrecer a su pueblo con los impuestos para sostener su gusto por las galas. De niña le inculcaron avaricia y bastante vanidad."
+    },
+    {
+     "p" : "Método: Andrea fue capaz de reconocer su Ignorancia Manufacturada y rebelarse contra ella. Tras una difícil década de persecución, encontró refugio en un convento, donde el demonio al que se resistía no podía hacerle daño. Ha profesado y se niega a abandonar su refugio, pero ayuda a los personajes que le piden consejo."
+    },
+    {
+     "p" : "Paquete de Virtudes y Defectos: Mente Retorcida, Letrado, Voluntad de Hierro; Votos Monásticos"
+    },
+    {
+     "c" : "Tiberius, víctima del pecado ancestral"
+    },
+    {
+     "p" : "Diseño: Tiberius es el hijo menor de una familia noble a quien un sueño llevó a abrir la tumba de su bisabuelo. La tumba contenía los huesos pulverizados de su antepasado, pero también una espada mágica y una bolsa de dinero aparentemente inagotable. Guiado por el fantasma de su abuelo, Tiberius busca ganar la fama suficiente para poder seguir a su abuelo al servicio de la oscura orden de magos capaces de frenar el envejecimiento casi por completo."
+    },
+    {
+     "p" : "Tiberius no es, en sí mismo, una persona manchada, aunque su abuelo sí lo era. El demonio que envió el sueño, y que ahora guía las búsquedas de Tiberius, desea manipularlo lo menos posible por ahora. Tiberius no tiene ni el Defecto Vida Trágica ni el Defecto Atormentado por Entidad Sobrenatural."
+    },
+    {
+     "p" : "Método: El demonio Valefar ha diseñado a Tiberius como un cepo para magi. A Tiberius se le ha proporcionado un guía, un arma mágica y muchísimo más dinero del debido. Con estas herramientas, el demonio espera que gane la fama suficiente para entrar al servicio de un grupo de magi como capitán de su turba. Una vez que sea un miembro de confianza de la alianza, su «abuelo» lo atará más estrechamente al servicio del Infierno."
+    },
+    {
+     "p" : "Paquete de Virtudes y Defectos: Herencia Infernal (la espada de Tiberius tiene un filo mágico, pero su demonio planea que la pierda cuando haya encontrado un arma mejor), Tesoro Maldito (la riqueza de Tiberius parece comportarse con normalidad, porque su función es tenderle un cepo a los magi; su demonio se encargará de que también pierda este objeto antes de que los magi herméticos lo examinen); Fantasía (cree que sus aventuras ayudan a la gente de manera significativa), Amigo Impío (Tiberius conoció a su «amigo», que finge ser el fantasma de su abuelo, mucho más tarde en la vida de lo habitual)"
+    }
+   ],
+   "pags" : "98"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Los hijos de los demonios"
+    },
+    {
+     "p" : "Cuando los ángeles caídos fueron castigados por su rebelión y se convirtieron en demonios, quedaron malditos con una naturaleza caída. Al no participar ya de una forma espiritual pura, compartían rasgos con los humanos; a saber: el deseo de comer, una vida mortal y la capacidad de reproducirse. Los demonios en forma física se deleitan en la fornicación y, cuando se entregan a esos actos entre ellos, pueden engendrar más demonios a un ritmo alarmante. Una de las razones por las que el mundo está poblado de demonios son los apetitos antinaturales de la forma física. Incluso hay algunas demonios hembra capaces de yacer con varones humanos y engendrar más demonios. Tales hijos pertenecen siempre a la Orden de los Tentadores, que se cuentan entre los demonios más débiles, pero que a menudo tienen una visión singular de la psique humana y están entre los mejores corruptores de la humanidad."
+    },
+    {
+     "p" : "Sin embargo, también puede ocurrir que un demonio se una a un humano y engendre un hijo de ascendencia mixta, todavía humano en lo esencial, pero imbuido de Poderes del Infierno. Estos hijos mestizos son raros, porque el acto sexual con fines de reproducción es un acto de creación (salvo cuando su propósito es hacer más demonios), y por tanto contrario a la naturaleza de un demonio. Además, no todos los demonios son capaces de tener un hijo con una pareja humana, y en cualquier caso crear a un humano de sangre demoníaca es un acto voluntario del demonio; no puede suceder por accidente. El demonio debe esforzarse mucho para que todas las fuerzas profanas se alineen exactamente en el momento oportuno, normalmente en un marco ritual. El hijo de sangre demoníaca se crea, pues, por una razón concreta y con una planificación cuidadosa por parte del progenitor. Hay muchas tareas que los demonios no pueden llevar a cabo y que quizá no quieran confiar a un esbirro humano corriente. Por último, no existe una raza infernal equivalente a los Nephilim (humanos de ascendencia angélica; véase Realms of Power: The Divine, pp. 16-17, 34-35 y 66), porque todos los humanos con sangre demoníaca son estériles."
+    },
+    {
+     "c" : "Personajes con sangre demoníaca"
+    },
+    {
+     "p" : "Los hijos demoníacos no interesan al Infierno, pues no tienen mayor propensión al pecado que cualquier otro humano. Como tienen libre albedrío, también pueden buscar la salvación, y ello pondría a una criatura imbuida del poder del Infierno al servicio del Cielo, una situación que los Poderes del Infierno querrían evitar a toda costa."
+    },
+    {
+     "p" : "Sin embargo, un humano de sangre demoníaca tiene más tentaciones en su camino que muchos otros humanos, debido a su naturaleza básica. Un personaje con sangre demoníaca no puede reproducirse, aunque siente el impulso de hacerlo. Del mismo modo, no necesita comer ni beber, pero aun así padece hambre y sed. Por ello le resulta más fácil a un personaje así caer presa de esos impulsos y entregarse a los pecados de la lujuria y la gula, que no cumplen ninguna función legítima y, por tanto, son pecaminosos. No obstante, un humano de sangre demoníaca no es más propenso a obrar mal que cualquier otro humano y, pese a tener un poder que procede de una fuente infernal, no está necesariamente destinado al Infierno."
+    },
+    {
+     "p" : "Los humanos de sangre demoníaca son excelentes personajes del narrador, enemigos con los que desafiar a un grupo de personajes jugadores. Tienen muchos de los Poderes de los demonios, pero menos de sus limitaciones y restricciones. Con el acuerdo del narrador, un jugador también puede crear un personaje de sangre demoníaca, pero, con la atención intensamente concentrada de los poderes de las tinieblas sobre ellos, estos personajes suelen tener vidas breves y trágicas. Una vez que han cumplido el propósito para el que fueron creados, lo normal es que los destruyan. Ese es también su destino si se muestran resistentes a la manipulación de las fuerzas del Infierno o muestran algún interés por la redención. La sección sobre el control de los hijos manchados (Peones y marionetas, más arriba) sirve de inspiración para saber cómo controlan los demonios la vida de los de sangre demoníaca. Sin embargo, con mucho esfuerzo, un corazón resuelto y una buena dosis de suerte, un personaje con sangre demoníaca puede alcanzar la libertad frente a las fuerzas del Infierno derrotando a su progenitor y frustrando sus planes. Esto puede ser una excelente motivación para un jugador a quien le guste el tipo de personaje del «héroe imperfecto». Un personaje de sangre demoníaca no puede tener El Don, porque es miembro del Reino Infernal y, por tanto, no puede estar afiliado al Reino de la Magia; para interpretar a un aprendiz o magus marcado por el Infierno, usa las reglas de los hijos manchados (más arriba) y de El Don Falso (capítulo 12: Magia negra)."
+    }
+   ],
+   "pags" : "99-100",
+   "n" : "Los hijos de los demonios y la sangre demoníaca",
+   "id" : "d-hijos"
+  },
+  {
+   "n" : "Compañero mítico: Niño Demoníaco",
+   "id" : "d-devilchild",
+   "bloques" : [
+    {
+     "h" : "Compañero mítico: Niño Demoníaco"
+    },
+    {
+     "p" : "Los Niños Demoníacos son criaturas de demonios especialmente poderosos, que los crean con una tarea concreta. Son figuras trágicas: potentes en capacidades infernales, pero condenadas a una vida breve manipulada por su progenitor demoníaco. Sin embargo, sus almas no pertenecen al Infierno pese a su ascendencia, y tienen libre albedrío para elegir entre el bien y el mal. Creados como armas en el conflicto entre el Cielo y el Infierno por las almas de la humanidad, los Niños Demoníacos pueden ser poderosas herramientas del mal, y sus creadores demoníacos los mantienen bajo firme control. No obstante, los Niños Demoníacos también pueden ser grandes instrumentos del bien si buscan la redención, y si llegan a ser conocidos por las fuerzas del Cielo, bien pueden convertirse en objetivo de salvación o de destrucción. Esto suele dar lugar a los Defectos de Historia Atormentado por un Ángel o Molestias sobrenaturales."
+    },
+    {
+     "p" : "Los Niños Demoníacos son muy poderosos y se recomiendan para sagas de alto poder o con magi veteranos. La Virtud Niño Demoníaco se toma en lugar de El Don, de modo que estos personajes no pueden ser magi, pero, como otros personajes Compañeros míticos, ocupan el lugar del magus de un jugador en la saga. La Virtud Niño Demoníaco es una Virtud gratuita (como El Don) que, igual que las Virtudes de Compañero mítico de otras fuentes de Ars Magica, concede al jugador dos puntos para gastar en Virtudes por cada punto que gaste en Defectos. También concede una Virtud Menor gratuita, lo que permite un máximo de 21 puntos de Virtudes por 10 puntos de Defectos. Sin embargo, el Compañero mítico Niño Demoníaco tiene algunas elecciones obligatorias de Virtudes y Defectos."
+    },
+    {
+     "p" : "Virtudes obligatorias: todos los Niños Demoníacos deben tomar las siguientes Virtudes:"
+    },
+    {
+     "l" : [
+      "Niño Demoníaco (gratuita — Virtud de Compañero mítico)",
+      "Sangre Demoníaca (Mayor, Sobrenatural)",
+      "Maña con Astucia (Menor, General)"
+     ]
+    },
+    {
+     "p" : "Defectos obligatorios: todos los Niños Demoníacos deben tomar el siguiente Defecto:"
+    },
+    {
+     "l" : [
+      "Vida Trágica (Mayor, Sobrenatural)"
+     ]
+    },
+    {
+     "p" : "Los Niños Demoníacos pueden tomar tres puntos más de Virtudes sin coste (para equilibrar el Defecto Mayor obligatorio con seis puntos de Virtudes) y pueden tomar siete puntos adicionales de Defectos, cada uno de los cuales concede dos puntos de Virtudes. Cualquiera de las Debilidades demoníacas (véase el capítulo 4: Las legiones infernales, Debilidades) puede tomarse como Defecto de Maleficio menor."
+    },
+    {
+     "c" : "Malachi, hijo de un demonio"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Malachi, hijo de un demonio, p. 101]"
+    },
+    {
+     "p" : "Aspecto: Malachi es un joven esbelto de una belleza llamativa. Es alto, de piel sana y limpia, ojos azules y una melena negra como el ala de un cuervo. Prefiere vestir ropas negras con joyas de plata."
+    },
+    {
+     "p" : "Malachi fue creado por el demonio Abrigor (un Falso Dios) para levantar un ejército de las tinieblas. Lo crio como a un hijo propio un rico mercader inglés, uno de los leales siervos de Abrigor. Impulsado por las falsas visiones que le inflige su ruach (de cuya presencia no es consciente), Malachi recorre ahora Europa en busca de objetos de poder que lo ayuden a cumplir su destino de ser un gran caudillo de hombres; entre ellos, un amuleto que impide que el acero le atraviese la piel y un anillo que lo vuelve irresistible para las mujeres. Sin que Malachi lo sepa, sus objetos de poder son baratijas sin valor; sus supuestos efectos proceden de su linaje. Cada una de sus búsquedas termina, en realidad, liberando a un demonio de su encierro. Si el demonio logra su liberación permanente durante su noche de libertad (destruyendo lo que lo ataba, o a quien lo ataba), queda ligado al servicio de Abrigor."
+    },
+    {
+     "p" : "Malachi es inmaduro en su actitud ante la vida; pese a su aspecto, solo tiene nueve años. Padece los impulsos de su cuerpo adolescente sin tener la madurez emocional para afrontarlos y, por eso, las mujeres que caen rendidas ante su asombrosa belleza suelen ser víctimas de su Poder de El esclavo obediente. Ha descubierto que tiene la capacidad de controlar a las personas —puede inspirarlas con sus palabras e influir en sus emociones—, pero por ahora usa estos Poderes para fines mezquinos y frívolos."
+    },
+    {
+     "p" : "Malachi no es ahora una gran amenaza, pero tiene el potencial de volverse poderoso cuando alcance la madurez psicológica suficiente para dirigir sus Poderes a un propósito concreto. Puede formar con rapidez un ejército de seguidores leales, todos entregados a aumentar su poder, mientras libera demonios para su padre. Su vulnerabilidad a la obsidiana, compartida con Abrigor, podría resultar su perdición. Por otra parte, con la influencia adecuada, Malachi podría madurar igualmente hasta convertirse en una fuerza del bien, si logra superar su vanidad y su deseo de controlar a los demás."
+    },
+    {
+     "p" : "Malachi puede introducirse en una saga mediante la liberación de un demonio cerca de la alianza de los personajes. Aparece al principio como un joven ambicioso con un instinto notable para las emociones ajenas, y los personajes pueden creer en un primer momento que está de verdad destinado a convertirse en un caudillo de hombres."
+    }
+   ],
+   "pags" : "100-101"
+  }
+ ]
+}

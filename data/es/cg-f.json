@@ -1,0 +1,747 @@
+{
+ "sec" : [
+  {
+   "bloques" : [
+    {
+     "p" : "Los bienes a granel son los que se comercian en enormes volúmenes entre sus lugares de producción y las ciudades que los consumen. Entre ellos están la sal, los alimentos, la bebida, el aceite de cocina, el combustible, la madera y los materiales industriales. La mayoría de las ciudades no pueden cubrir estas necesidades básicas con los productos de su entorno, aunque muchas complementan el comercio internacional con bienes de producción local. El beneficio de los bienes a granel es modesto pero seguro, incluso en los trayectos cortos."
+    },
+    {
+     "p" : "El alumbre es un mineral que fija los tintes. Es vital para los oficios del paño y se importa en grandes cantidades al norte de Italia y a Flandes. El mejor alumbre viene de Asia Menor. La isla de Quíos, que los venecianos tomaron tras la Cuarta Cruzada, domina el comercio. Una pequeña cantidad de alumbre procede de la propia Europa, pero no sirve para fabricar tejidos caros."
+    },
+    {
+     "p" : "El control del suministro de alumbre es uno de los pilares principales sobre los que descansa el poder comercial de Venecia. El monopolio del alumbre es vital para la riqueza de la clase dirigente veneciana. Si se descubre una fuente nueva y su proveedor está dispuesto a pactar con los venecianos una distribución exclusiva, quizá se evite la guerra. Los agentes a sueldo de Venecia intentarán apoderarse de cualquier fuente nueva de alumbre que esté en manos de una potencia hostil."
+    },
+    {
+     "p" : "Los tres precios que da la tabla corresponden, respectivamente, al alumbre adulterado con sal, al alumbre europeo y al alumbre asiático. No existe la clase cara de alumbre."
+    },
+    {
+     "p" : "El latón y el bronce se usan para fundir objetos grandes, como puertas, campanas, estatuas y atriles de iglesia. También sirven para vajilla, herramientas y adornos cuando conviene un metal más duradero y menos caro que la plata. En usos menos artísticos, el latón se emplea además para los alambres de las cardas de lana y para fabricar alfileres. Una variante importante del bronce es el bronce de campana, que contiene más cobre, por lo que es más duro y tiene mejor sonido. Los mejores objetos de latón y de bronce se fabrican en Bélgica."
+    },
+    {
+     "p" : "El latón se hace con cobre y un mineral llamado calamina. La calamina pesa tanto, y hace falta en tal proporción, que el latón solo se funde donde abundan la calamina y el combustible. Por eso los yacimientos aprovechables de calamina son muy raros. Una alianza capaz de extraer este mineral a bajo coste, con minería o calor mágicos, podría convertirse rápidamente en proveedora regional de objetos de latón. La ligereza y la durabilidad del latón lo hacen especialmente adecuado para crear objetos mágicos."
+    },
+    {
+     "p" : "El bronce se obtiene mezclando cobre y estaño. Suele fundirse cerca de la mina de cobre, y el estaño se trae de fuera. El bronce se usa como sustituto barato del latón ornamental."
+    },
+    {
+     "p" : "El combustible es cualquier sustancia que se quema para dar calor. Los precios de la tabla siguiente corresponden, respectivamente, a la leña, el carbón vegetal y el carbón marino."
+    },
+    {
+     "p" : "El combustible habitual en Europa es la leña. En algunas zonas se echa sin procesar a los ríos, para que la corriente la lleve hasta los molinos cercanos a sus consumidores. Los mercaderes que transportan leña por el agua a veces se limitan a dejarla flotar, guiándola con cabos que arrastran desde una barca."
+    },
+    {
+     "p" : "El carbón vegetal, que es el combustible normal de la tabla de precios, es leña que se ha calentado durante mucho tiempo para reducir su humedad."
+    },
+    {
+     "p" : "El carbón mineral pesa tanto en relación con su valor que solo se exporta desde los lugares donde el yacimiento queda muy cerca de un río o del mar. Los habitantes de Europa Mítica lo llaman a menudo «carbón marino». Su extracción exige enormes cantidades de madera para apuntalar las galerías, y hay muchos yacimientos que los magi herméticos podrían hacer rentables con magia y que hoy siguen sin explotarse por falta de madera barata para el entibado. El carbón marino se exporta desde el norte de Inglaterra y desde Renania, pero se desconoce en muchas partes de Europa, donde se usa carbón vegetal."
+    },
+    {
+     "p" : "El cobre es un metal blando y rojizo que debe su nombre a la isla de Chipre. En la Antigüedad se forjaba en armas de bronce, pero en Europa Mítica se emplea sobre todo para rebajar la plata. La aleación de plata y cobre se llama vellón y es mucho más resistente que la plata pura, aunque se empaña con rapidez. La joyería de vellón suele llevar un 10 % de cobre, pero las monedas, que han sufrido frecuentes devaluaciones, pueden llegar a tener hasta un 90 % de cobre."
+    },
+    {
+     "p" : "El cobre sirve también para hacer objetos de bronce y de latón, para obtener ciertos colores de tinte y para teñir el vidrio. Se usa además como alternativa más barata que la plata o el oro en los esmaltes. Es tradicional hacer de cobre las veletas, sobre todo las que tienen forma de gallo."
+    },
+    {
+     "p" : "El algodón se cultiva sobre todo en las zonas de Europa reconquistadas a los musulmanes. Se recolecta durante unas seis semanas al año, a partir de octubre. La calidad decae mucho hacia el final de la temporada. El algodón es un cultivo valioso porque, al limpiarlo e hilarlo, solo pierde una décima parte de su peso, lo que compara muy bien con la lana sucia o los capullos de seda."
+    },
+    {
+     "p" : "El pescado es un alimento muy popular, porque la Iglesia ha decretado que puede comerse en los días de ayuno y los viernes. Se conserva en salazón, ahumado o en escabeche, y puede comprarse prácticamente en cualquier lugar de Europa. Los pescadores de toda Europa tienen muchas extrañas habilidades sobrenaturales, desarrolladas como protección frente a los peligros de su oficio. También se consideran especialmente favorecidos por lo Divino, porque al menos cuatro de los apóstoles eran pescadores."
+    },
+    {
+     "p" : "El cultivo del lino lo introdujeron en Europa los musulmanes. Esta planta sirve para fabricar tela de lino. El papel se hace con tela de lino desechada. Las semillas del lino pueden triturarse para obtener aceite de linaza, que se usa como barniz. El lino es extremadamente sensible a la magia: muchas tradiciones populares de las hogueras de San Juan consisten en saltar sobre el fuego para que el lino crezca hasta la altura de las llamas, o hasta la altura del salto. El lino abunda más durante el último mes del otoño."
+    },
+    {
+     "p" : "Los alimentos incluyen todo lo que sea razonablemente nutritivo y apto para el consumo humano. Muchas zonas exportan algún alimento en particular. La mayoría de los alimentos son de temporada, pero el momento de mayor disponibilidad varía según el tipo."
+    },
+    {
+     "p" : "La peletería de variedades baratas entra en la Europa continental desde Irlanda y el norte de Rusia, donde se vende en barriles de mil piezas. Se usa para guarnecer prendas caras. Rusia la proporciona durante todo el año. Los barriles rusos incluyen a veces extrañas pieles de animales desconocidos en el resto de Europa."
+    },
+    {
+     "p" : "En toda Europa Mítica se cultivan cereales de muchas clases. El trigo es el cereal dominante en Europa. La cebada rinde más, pero solo crece en mejores suelos. El centeno y la avena, más resistentes, se cultivan en las zonas más frías. El arroz se considera una especia en Europa Mítica. La mejor época del grano son septiembre y octubre. El grano ocupa un lugar tan central en la vida de los europeos que su cultivo está plagado de influencias feéricas."
+    },
+    {
+     "p" : "El cáñamo es una fibra vegetal fuerte y relativamente basta con la que se fabrican tejidos duraderos. Se usa mucho para hacer cuerda y lona, esta última descrita como paño de cáñamo normal en la tabla de precios siguiente. Crece bien en una amplia variedad de climas y suelos, por lo que se cultiva desde Noruega hasta Italia, tanto como cultivo principal como en pequeñas parcelas que permiten a una granja hacerse sus propias cuerdas."
+    },
+    {
+     "p" : "La cuerda debe fabricarse en un edificio especializado, llamado cordelería, que sea al menos tan largo como la cuerda que se va a hacer, porque no existe ninguna técnica no mágica para enrollar la cuerda a medida que se fabrica. Las cuerdas que necesitan los grandes navíos son larguísimas, de modo que las cordelerías adecuadas son caras de construir y suelen pertenecer a nobles. En las zonas donde el poderío naval es importante, como Venecia, el gobernante controla las cordelerías. La mejor época del cáñamo es octubre."
+    },
+    {
+     "p" : "El hierro es un metal fuerte y barato. Su mineral solo puede extraerse con provecho cuando está cerca de un transporte por agua y de combustible para la fundición. Con ayuda mágica podrían hacerse viables muchos ricos yacimientos."
+    },
+    {
+     "p" : "El plomo es un metal blando con una increíble variedad de usos. Es maleable y funde con facilidad, de modo que se emplea para fabricar soldadura y cañerías. Se encuentra en el peltre, en la plata y el oro rebajados, y en el vino como conservante. Los escribas, magi incluidos, reglan las páginas con plomo antes de escribir. También se usa en muchos pigmentos blancos, por lo que está presente en la pintura y los cosméticos."
+    },
+    {
+     "p" : "Sin embargo, el plomo es un veneno insidioso. Los eruditos romanos comentaron el cretinismo que se daba en las familias de los mineros del plomo, y los magi herméticos saben que el plomo destruye poco a poco la cordura de quienes se exponen a él. La fundición del plomo produce además olores sulfurosos desagradables. Muchas ciudades no permiten fundiciones de plomo en sus inmediaciones. Las alianzas pueden encontrar rentable producir esta mercancía útil pero peligrosa. Los yacimientos de plomo suelen contener trazas de plata, lo que hace más atractiva su explotación."
+    },
+    {
+     "p" : "El aceite se usa para cocinar, para el alumbrado y en la industria textil. El aceite más barato, el sebo, es un subproducto del matadero. El aceite de cocina barato del Mediterráneo procede de las aceitunas. Se cosecha en invierno y alcanza sus precios máximos de noviembre a marzo. En las zonas más frías se usa mantequilla como alternativa. El aceite caro procede de las ballenas."
+    },
+    {
+     "p" : "La pez es la resina de los pinos, extraída mediante una combustión lenta y sin llama. Es vital para las industrias y el comercio navales. Se usa para forrar el interior de los recipientes impermeables. También sirve para proteger del agua la cuerda, la lona y la madera. Puede usarse pura, pero a menudo se mezcla con aceite de linaza para obtener un barniz. Esta mezcla, muy popular para pintar casas, es extremadamente inflamable. La pez ardiendo se emplea en la guerra y resulta especialmente eficaz contra las estructuras de madera."
+    },
+    {
+     "p" : "La potasa es el residuo alcalino que queda al quemar ciertas plantas. La potasa oriental es insustituible para producir vidrio de calidad y jabones de lujo. Como el alumbre, la potasa fina es una mercancía cuyo control Venecia está dispuesta a disputar con la guerra. Una fuente más cercana a Venecia que Asia Menor reduciría los gastos del comercio del vidrio y aumentaría el volumen producido sin bajar apreciablemente el precio, siempre que Venecia conservara el control de la producción y del transporte. La potasa europea barata se hace con árboles como el olmo."
+    },
+    {
+     "p" : "La sal se obtiene hirviendo salmuera de pozos en cubetas de plomo de unos tres pies de lado. Al hervir la salmuera, se forman escamas de sal en el fondo de la cubeta. Un trabajador debe rasparlas, porque si la capa se vuelve demasiado gruesa, la cubeta se sobrecalienta y se funde. Las cubetas dañadas, sin embargo, se refunden fácilmente en otras nuevas. La sal solo puede extraerse en las zonas donde hay combustible suficiente para las cubetas. Desde época romana se conoce también un método menos eficaz, que usa vasijas de barro en un horno."
+    },
+    {
+     "p" : "En algunas zonas la sal se extrae de minas. Ser enviado a las minas de sal era uno de los castigos más severos para los esclavos romanos, ya que la mortalidad era muy alta. Las antiguas minas de sal suelen estar encantadas. Las antiguas minas de sal de los Alpes demuestran que los habitantes anteriores a los romanos siempre extraían la sal en panes con forma de corazón, por razones que se desconocen."
+    },
+    {
+     "p" : "La sal hace sabrosos el pan y otros alimentos feculentos. La producción de carne y pescado en salazón requiere una sal que pese aproximadamente una cuarta parte que la carne. La sal es una mercancía útil porque se desea en todas las villas y, a diferencia de muchos otros bienes a granel, no se pudre ni se pasa. Los mundanos no suelen extraer la sal directamente del agua del mar, porque requiere demasiado combustible. Algunos construyen salinas artificiales, creando salmuera que luego hierven, pero es un proceso que exige mucho trabajo. La magia hermética, que permite calentar sin combustible, convierte el agua del mar en una fuente práctica de sal."
+    },
+    {
+     "p" : "La seda en bruto se cría en muchas zonas del Mediterráneo. La seda se produce siempre que hay una reserva de hojas de morera, de modo que la mejor época empieza un mes después del comienzo de la primavera y termina cuando las plantas pierden la hoja en otoño."
+    },
+    {
+     "p" : "Los pellejos son un subproducto de la carnicería y la caza. Se exportan en mayor cantidad desde los bosques de Rusia. Su mejor época sigue a la matanza de otoño. Los pellejos se convierten en cuero."
+    },
+    {
+     "p" : "La madera aserrada es la leña que se ha cortado en tablas y secado. Las distintas maderas tienen propiedades diversas que las hacen más o menos adecuadas para diversos estilos de construcción. Las maderas caras, anotadas en la tabla de precios siguiente, son maderas raras y hermosas que se emplean para revestimientos y para tallar muebles caros."
+    },
+    {
+     "p" : "El estaño se usa para fabricar latón y peltre. Su mineral se extrae en Cornualles y Renania. Es tan importante para la economía inglesa que los mineros del estaño vieron codificados sus antiguos privilegios en 1201: pueden cavar en las tierras de cualquier persona, desviar arroyos para facilitar su trabajo y desoír cualquier convocatoria de comparecencia, salvo la del alguacil del rey."
+    },
+    {
+     "p" : "La cera es un subproducto de la producción de miel y se usa para fabricar velas para los ricos. Por lo general no vale lo bastante como para transportarla a grandes distancias. Su mejor época es la primavera. Las ceras caras se perfuman y se tiñen para hacer velas caras o lacres de sellar distintivos. La «cera» barata de la tabla de precios siguiente es en realidad sebo, una grasa de matadero en la que se mojan juncos."
+    },
+    {
+     "p" : "El vino se produce en las zonas más cálidas de Europa y se envía en grandes cantidades a las más frías."
+    },
+    {
+     "p" : "Los precios de la lana bajan en primavera. La lana más valiosa procede de Inglaterra, aunque la ibérica es casi igual de fina, y muchas otras zonas producen lanas bastas."
+    },
+    {
+     "h" : "Bienes manufacturados"
+    },
+    {
+     "p" : "Los volúmenes de bienes manufacturados dignos de comercio se producen en las grandes ciudades de Europa y en dos regiones industriales, situadas en el norte de Italia y en Flandes. Las dos regiones industriales se comunican por encima de los Alpes, una ruta cara. Los bienes circulan también entre ellas, en cantidades mucho menores, por el mar Negro y por las tierras musulmanas de la península ibérica. Algunos mercaderes predicen que, si continúa la Reconquista en Iberia, la ruta atlántica será más fiable y aumentará el número de naves que la sigan."
+    },
+    {
+     "p" : "Un conjunto de ciudades-estado domina el norte de Italia. La más poderosa es Venecia, que domina el comercio con Constantinopla y el Levante. Los mercaderes de Génova rivalizan con los de Venecia, y los genoveses han sembrado Oriente de colonias, que proporcionan productos agrícolas, sirven de puntos de reabastecimiento a los comerciantes y ofrecen puertos amigos en tiempo de guerra. Lucca es famosa por sus banqueros y sus sedas, y es la más rica de las ciudades del norte de Italia, aparte de Venecia. Los orfebres de Siena son célebres en toda Europa. Milán está providencialmente cerca de las minas de hierro del sur de los Alpes y es famosa por sus armamentos. Florencia es conocida por su paño de lana barato y por las incursiones de sus mercaderes en la industria lanera de Flandes. Los mercaderes de Pisa son famosos, y la ciudad goza del favor del emperador del Sacro Imperio. Además hace de puerto para Florencia, que no tiene salida al mar."
+    },
+    {
+     "p" : "La zona industrial del norte de Europa es más pequeña que la italiana, pero sigue siendo considerable. Se centra en Flandes y Brabante, aunque se extiende más allá de ellos hacia muchas tierras vecinas. Esta región se halla a medio camino entre Londres, París y las ciudades emergentes del Báltico y de Renania. Sus ciudades clave son Arras, que es el principal puerto de las importaciones de lana inglesa, y Brujas, que es su mayor centro manufacturero."
+    },
+    {
+     "p" : "La cerámica se hace aplicando calor a arcilla moldeada. La alfarería es la forma más comerciada en Europa Mítica, pero también se envían en cantidad tejas y ladrillos, sobre todo desde Flandes."
+    },
+    {
+     "p" : "El paño de algodón es un tejido ligero que se usa para la ropa interior, la ropa de verano y la ropa de cama. Lo produce una industria centrada en el norte de Italia, y el algodón rivaliza con la lana barata como material de vestir para los pobres."
+    },
+    {
+     "p" : "El mejor vidrio se importa de Oriente, pero Constantinopla y Venecia producen vidrio más barato y menos transparente. La producción de vidrio requiere arena pura, combustible barato y excelente potasa o cal."
+    },
+    {
+     "p" : "Los objetos de hierro abarcan una gran variedad de herramientas resistentes al fuego y a los golpes."
+    },
+    {
+     "p" : "El cuero son simplemente pieles de animales curtidas. Es valioso como material de vestir porque es más duradero e impermeable que el tejido. El pergamino se hace estirando y rasurando pieles que de otro modo se convertirían en cuero."
+    },
+    {
+     "p" : "El lino es un tejido que se usa para la ropa de cama y para las prendas que van pegadas a la piel. Los linos más bastos se emplean para prendas y tejidos más baratos."
+    },
+    {
+     "p" : "El papel es una superficie para escribir hecha de pulpa de madera o de trapos de lino. No es duradero, pero resulta cómodo para registros temporales."
+    },
+    {
+     "p" : "El peltre es una aleación de estaño, cobre y plomo que se usa para piezas ornamentales, como alternativa más barata al vidrio o la plata."
+    },
+    {
+     "p" : "Los tapices y los bordados son paños pesados que muestran dibujos de colores. En los tapices, procedentes sobre todo del Levante y de África, el dibujo va tejido en la tela. Inglaterra es especialmente famosa por sus bordados, en los que el hilo de color se cose sobre un trozo de lana fina para crear dibujos semejantes a los de los tapices."
+    },
+    {
+     "h" : "Bienes de lujo"
+    },
+    {
+     "p" : "Los poderosos usan los bienes de lujo para exhibir su posición. En muchas partes de Europa está prohibido que los pobres posean estos símbolos de rango. La ropa, en particular, suele estar regulada, pero las mujeres de la clase mercantil son sorprendentemente hábiles para encontrar resquicios legales que les permitan seguir llevando telas, pieles y adornos prohibidos."
+    },
+    {
+     "p" : "Los precios que se dan más abajo para los tejidos caros corresponden a artículos raros y lujosos hechos con esa tela. El algodón, el lino y la lana finos son sustitutos más baratos de la seda, pero resultan carísimos en comparación con la lana y el algodón bastos que usa la gente más pobre. La seda más fina, el damasco, la pintan a mano artesanos orientales y se vende por piezas."
+    },
+    {
+     "p" : "El ámbar aparece arrojado por el mar en las costas del Báltico, donde se dice que son los escombros de los muros del castillo submarino de una princesa feérica. También se extrae en Hungría. Su función es ornamental."
+    },
+    {
+     "p" : "Los tintes y las tintas proceden de una gran variedad de fuentes. El más caro, un púrpura, sale de una sola glándula de un marisco del Mediterráneo. El bermellón, un rojo caro, procede de un insecto que los romanos tomaban por un gusano. Otros tintes importados proceden de minerales o de plantas raras. Los pobres usan tintes de flores y de ocre."
+    },
+    {
+     "p" : "Las pieles de variedades más caras suelen entrar en Europa por el mar Negro. Se usan para guarnecer la ropa de los ricos."
+    },
+    {
+     "p" : "Las gemas no suelen proceder de Europa. Las gemas auténticas valen tanto que solo la alta nobleza puede comprarlas con facilidad. Las piedras semipreciosas, que la tabla de precios recoge como gemas baratas, se usan en joyería, pero también se muelen para obtener pintura cara y se emplean en mosaicos y otros ornamentos."
+    },
+    {
+     "p" : "El oro se extrae de forma irregular en Renania, Hungría y Transilvania. La mayor parte del oro de Europa viene del corazón de África. Ya no se acuñan monedas de oro en ningún lugar de Europa, aunque el besante oriental sigue circulando en lo que queda del Imperio."
+    },
+    {
+     "p" : "Los caballos se usan para el transporte y el trabajo. Los buenos caballos de guerra son carísimos."
+    },
+    {
+     "p" : "El marfil viene de la India, sobre todo a través de Armenia y de África. El mejor marfil tallado procede de París."
+    },
+    {
+     "p" : "Las perlas son la mercancía más cara que se comercia con regularidad en Europa. Las mejores perlas proceden del mar de Arabia. En los ríos de Europa se recogen perlas más pequeñas, menos lustrosas y de forma irregular. Escocia y Rusia son especialmente famosas por ellas, aunque se encuentran unas pocas en otras zonas. En la tabla de precios siguiente, las perlas normales son perlas de río o perlas árabes de mala calidad. No hay perlas baratas; en su lugar se da el precio de las perlas falsas."
+    },
+    {
+     "p" : "El azafrán se enumera aparte de las demás especias porque es mucho más caro. El mejor azafrán se importa a Europa, mientras que el azafrán normal se produce en el Mediterráneo oriental. Hay un mercado fuerte de azafrán adulterado con las partes no aromáticas de la flor del azafrán o con otras especias amarillas, como la cúrcuma."
+    },
+    {
+     "p" : "La seda es la más ligera, suave y lujosa de las fibras que se encuentran en Europa. Se usa para prendas, forros y cualquier ocasión en que convenga una riqueza ostentosa, como los estandartes o el equipo de torneo. La seda barata se cría en Europa, mientras que la normal viene de Asia. La seda más cara es el damasco. Es una seda pintada de la más alta calidad, que toma su nombre de Damasco, donde se produce buena parte de ella."
+    },
+    {
+     "p" : "La plata se usa para acuñar moneda, pero también para la vajilla de plata. Las monedas de plata, y algunos lingotes, están hechos de vellón, que suele llevar un 10 % de cobre, pero puede llegar a llevar hasta un 90 %."
+    },
+    {
+     "p" : "Los esclavos llegan a Europa sobre todo desde Rusia y"
+    },
+    {
+     "p" : "el norte de África. Las esclavas jóvenes son las más caras de Europa, mientras que en Arabia se prefieren los esclavos varones, a quienes se cría como trabajadores. La esclavitud sigue existiendo en las tierras árabes, Sicilia, el sur de Italia, Rusia, el sur de Francia y el sur de Iberia. Transportar esclavos requiere un tonelaje extraordinario, puesto que también hay que transportar su comida y su agua."
+    },
+    {
+     "p" : "El jabón, hecho en Iberia con aceite de oliva y potasa, es el más barato de los bienes de lujo que se transportan por Europa. La gente más pobre usa el jabón negro y barato de Alemania."
+    },
+    {
+     "p" : "Las especias incluyen las medicinales y las culinarias. El término se usa de forma amplia en Europa Mítica y comprende tres estratos de precio. La fruta seca (pasas de Corinto, higos, ciruelas pasas y pasas), las almendras y el arroz son la clase más barata. La pimienta y el azúcar son la clase normal. Las especias aromáticas, como la canela, los clavos, el jengibre y el macis, cuestan mucho más. Los campesinos usan alternativas locales, como la sal, el vinagre, la mostaza, las cebollas y el ajo."
+    },
+    {
+     "p" : "Las armas se fabrican en la mayoría de las capitales de los reinos de Europa. La zona de Milán es famosa por la calidad de sus armamentos y por su capacidad de producir enormes cantidades de armas por encargo."
+    },
+    {
+     "h" : "Fuentes comerciales de bienes"
+    },
+    {
+     "p" : "Las siguientes listas de fuentes comerciales de bienes incluyen solo los lugares que los mercaderes consideran útiles para comprar grandes volúmenes de material, a precios que permiten un transporte rentable. La mayoría de los bienes pueden encontrarse en cualquier ciudad grande y se hallan de forma intermitente en los centros menores. Las menciones en cursiva señalan las regiones famosas por exportar un artículo. Si una mercancía está marcada como barata, solo hay disponibles bienes estándar y deficientes a ese precio, mientras que las marcadas como finas incluyen versiones superiores y excelentes."
+    },
+    {
+     "p" : "El pescado es un caso excepcional. Cualquier villa costera puede proporcionarlo a un precio exportable. Algunos lugares son especialmente famosos por su pescado, y se enumeran a continuación."
+    },
+    {
+     "h" : "África"
+    },
+    {
+     "p" : "Principales puertos (Alejandría, Túnez, Argel): tintes, oro, tintas, marfil, potasa barata, especias baratas, cera, lana"
+    },
+    {
+     "h" : "Mar Báltico"
+    },
+    {
+     "p" : "Todas las zonas: ámbar, grano, pez,"
+    },
+    {
+     "p" : "madera aserrada, leña Dinamarca (Copenhague, Aarhus):"
+    },
+    {
+     "p" : "alimentos (ganado), cuero, caballos, potasa barata, esclavos Noruega (Oslo, Bergen): alimentos"
+    },
+    {
+     "p" : "(mantequilla), hierro, cuero, pellejos, madera aserrada, leña; también célebre por sus gerifaltes Rusia (Nóvgorod, Pskov): pescado"
+    },
+    {
+     "p" : "(esturión), peletería barata, potasa barata, cera Costa meridional (Danzig, Lübeck,"
+    },
+    {
+     "p" : "Reval y Riga): pescado (arenque), grano, pez, cera Suecia (Åbo, Estocolmo): cobre, hierro"
+    },
+    {
+     "h" : "Mar Negro"
+    },
+    {
+     "p" : "(Excluida Romania)"
+    },
+    {
+     "p" : "Todas las zonas: grano, sal, esclavos Bulgaria (Trnovo, Varna): oro,"
+    },
+    {
+     "p" : "grano Crimea (Kaffa): peletería, esclavos, cera Trebisonda (Trebisonda): algodón,"
+    },
+    {
+     "p" : "marfil, seda, especias"
+    },
+    {
+     "h" : "Islas Británicas"
+    },
+    {
+     "p" : "Todas las zonas: alimentos (queso), grano,"
+    },
+    {
+     "p" : "cuero Escocia (Edimburgo, Aberdeen):"
+    },
+    {
+     "p" : "pescado (bacalao), perlas normales (Tay), lana Irlanda (Cork, Dublín): lino, peletería Inglaterra (Bristol, Londres, Scarborough, Southampton): ámbar, latón, carbón, bordados, plomo, lana en bruto fina, plata (el excedente de lana crea una sobreabundancia de plata en la economía), estaño"
+    },
+    {
+     "h" : "Francia"
+    },
+    {
+     "p" : "(Incluidas Calais y Gascuña, excluida la zona industrial de Flandes y Bélgica) Costa atlántica (Nantes, Bayona, Burdeos): lino, sal, vino barato Norte (Calais, Ruan, París,"
+    },
+    {
+     "p" : "Reims, Troyes): tinte (rubia), tinte (pastel), grano, marfil tallado, tela de lino, lana en bruto, paño de lana Sur (Marsella, Narbona,"
+    },
+    {
+     "p" : "Salins-les-Bains, Tolosa): tinte, sal, esclavos, vino"
+    },
+    {
+     "h" : "Alemania"
+    },
+    {
+     "p" : "Todas las zonas: tinte, carbón, hierro, pez,"
+    },
+    {
+     "p" : "potasa barata, madera aserrada Bohemia (Praga): cobre, objetos"
+    },
+    {
+     "p" : "de vidrio baratos, peltre, plata (sobre todo en Jihlava después de 1222), cera"
+    },
+    {
+     "p" : "Centro (Fráncfort, Núremberg,"
+    },
+    {
+     "p" : "Ratisbona, Salzburgo): cobre, plomo, sal, plata (sobre todo en Freiberg y Goslar), vino Norte (Colonia, Hamburgo):"
+    },
+    {
+     "p" : "latón y objetos de latón, sal, armas baratas Sur: lino, madera aserrada, vino"
+    },
+    {
+     "h" : "Tierra Santa y Asia Menor jónica"
+    },
+    {
+     "p" : "Principales puertos y ciudades (Beirut,"
+    },
+    {
+     "p" : "Esmirna, Rodas, Nicosia, Tiro): alumbre, algodón, tinte (índigo y otros), potasa, azafrán, especias, azúcar (sobre todo en Chipre), seda fina, tapices"
+    },
+    {
+     "h" : "Iberia"
+    },
+    {
+     "p" : "Todas las zonas salvo Mallorca: tinte"
+    },
+    {
+     "p" : "(pastel, carmesí), hierro, aceite de oliva, papel, cera, lana Sur musulmán y Aragón (Balansyia, Barcelona, Cartagena, Ishbiliyah, Malaqah, Qadis): algodón, lino, tela de lino, seda barata, esclavos, especias baratas (sobre todo arroz), azúcar, vino Reino de Mallorca (islas"
+    },
+    {
+     "p" : "Baleares e Ibiza): cerámica, sal Norte y centro (Lisboa, Oporto, La Coruña, Salamanca, Toledo): jabón, armas"
+    },
+    {
+     "h" : "Italia, islas adyacentes y Dalmacia"
+    },
+    {
+     "p" : "Costa oriental del Adriático (Ragusa,"
+    },
+    {
+     "p" : "Spalato, Venecia, Zara): alumbre, paño (de todos los tipos), pescado, vidrio, hierro, joyas, sal, naves"
+    },
+    {
+     "p" : "Islas: sal, algodón (en pequeñas cantidades), seda barata, vino Zona industrial del norte (Milán,"
+    },
+    {
+     "p" : "Florencia, Siena): paño barato (de todos los tipos), tinte, orfebrería de oro, papel, cerámica, caballos de guerra, armas Sur (Nápoles, Roma): aceite de oliva,"
+    },
+    {
+     "p" : "seda barata, vino Villas alpinas meridionales: cobre,"
+    },
+    {
+     "p" : "hierro, plomo, estaño (en pequeñas cantidades)"
+    },
+    {
+     "h" : "Países Bajos"
+    },
+    {
+     "p" : "Principales puertos y ciudades (Arras,"
+    },
+    {
+     "p" : "Bruselas, Brujas, Gante, Lieja, Utrecht): latón (Lieja), cobre, tinte (pastel, rubia), tela de lino, paño de seda barato, tapices, madera aserrada, paño de lana (sobre todo cosido en lujosos calzones de Brujas)"
+    },
+    {
+     "h" : "Romania y los estados sucesores bizantinos en Europa y las islas del Egeo"
+    },
+    {
+     "p" : "Romania (Constantinopla): miel, aceite de oliva, perfumes, sal, seda en bruto, paño de seda barato, esclavos, especias, cera, vino Creta: azafrán (en pequeñas cantidades), vino"
+    },
+    {
+     "h" : "Sur de Rusia, Polonia y Hungría"
+    },
+    {
+     "p" : "Rusia (Kiev): peletería, pescado (esturión),"
+    },
+    {
+     "p" : "potasa barata, perlas normales, madera aserrada, leña Polonia (Poznan, Breslavia, Cracovia): lana Hungría (Zagreb, Pecs, Belgrado,"
+    },
+    {
+     "p" : "Buda, Brasso, Esztergotti, Kolozsavar, Pozsony, Szeged, Temsevar): cobre, alimentos"
+    },
+    {
+     "p" : "(ganado), oro (en pequeñas cantidades), cuero"
+    },
+    {
+     "h" : "Lugares tan lejanos que lindan con lo mítico"
+    },
+    {
+     "p" : "En todas partes: gemas (el tipo varía según el lugar) Islandia: halcones India: diamantes, tinte (palo brasil y otros), marfil, pimienta, otras especias Golfo Pérsico: gemas, perlas, azafrán,"
+    },
+    {
+     "p" : "seda, esclavos Serica: seda, especias"
+    }
+   ],
+   "id" : "f-bienes",
+   "n" : "Bienes de Europa",
+   "pags" : "134-140"
+  },
+  {
+   "n" : "Precios de los bienes",
+   "pags" : "140-143",
+   "id" : "f-precios",
+   "bloques" : [
+    {
+     "p" : "La lista que empieza en la página siguiente da un precio universal para muchas mercancías. Todos los precios están en Libras Míticas de plata por tonel o tonelada. Algunos artículos no se venden nunca por toneladas, como se indica, pero se enumeran a efectos de comparación. Esto permite a los jugadores cuyos personajes producen riqueza por medios mágicos determinar el valor de los bienes que crean. Las categorías se describen con más detalle en Covenants, página 71, pero los jugadores deben suponer que los bienes deficientes los usan los pobres, los estándar son los que usa la mayoría de la gente, los superiores los usan los ricos y los caros solo son adecuados para los más ricos."
+    },
+    {
+     "p" : "La tabla tiene una serie de huecos. La categoría más alta, impecable, no se usa aquí. Una tonelada de material de esta calidad es difícil de conseguir o de vender. Muchas entradas carecen de valor para excelente. Las almohadillas (#) indican que no se pueden obtener toneladas de esas mercancías con calidad excelente. Las mercancías con asterisco (*) se venden con distintos grados de pureza, que alejan el precio del precio medio. La plata, por ejemplo, suele venderse como una aleación llamada vellón, que lleva como mucho un 10 % de cobre. La plata más o menos rebajada de lo habitual tiene un precio que refleja su contenido de metal."
+    },
+    {
+     "h" : "Pesos y medidas"
+    },
+    {
+     "p" : "Las mercancías secas suelen medirse por peso, en libras, para la venta al por menor. Dieciséis onzas equivalen a una libra, o 1/2,420 de tonelada. Muchos mercaderes del continente usan un sistema distinto, el de Troyes, en el que la libra se divide en 12 onzas, más grandes."
+    },
+    {
+     "p" : "El grano se vende al por menor por volumen, en bushels. Cuatro pecks equivalen a un bushel, que es un octavo de quarter, o 1/640 de tonelada. La lana se mide por sacas. Cada saca está pensada para llenar un carro. Las medias sacas las cargan las bestias de tiro."
+    },
+    {
+     "p" : "La cerveza y el vino se miden en galones y se transportan en toneles. Ocho pintas equivalen a un galón, que es aproximadamente 1/120 de pipa, o aproximadamente 1/240 de tonel. Un tonel define el peso de una tonelada."
+    },
+    {
+     "p" : "El paño se mide por longitud, en yardas o anas. Treinta y seis pulgadas equivalen a tres pies, o una yarda. Un ana puede llegar a 45 pulgadas, pero varía mucho. El paño ligero, como la seda, tiene más longitud por tonelada que el tejido pesado, como la lona."
+    },
+    {
+     "p" : "16 onzas = 1 libra = 1/2,420 de tonelada"
+    },
+    {
+     "p" : "4 pecks = 1 bushel = 1/8 de quarter = 1/640 de tonelada"
+    },
+    {
+     "p" : "8 pintas = 1 galón = aproximadamente 1/120 de pipa = aproximadamente 1/240 de tonel"
+    },
+    {
+     "p" : "36 pulgadas = 3 pies = 1 yarda"
+    },
+    {
+     "p" : "Mercancía Deficiente Estándar Superior Caro Notas"
+    },
+    {
+     "p" : "Alumbre * 200 400 #"
+    },
+    {
+     "p" : "Objetos de latón 150 300 600 1500"
+    },
+    {
+     "p" : "Cobre * * * 200"
+    },
+    {
+     "p" : "Paño de algodón 100 200 400 10,000 El algodón fino es raro y sustituye a la seda."
+    },
+    {
+     "p" : "Algodón en bruto 40 50 100 250"
+    },
+    {
+     "p" : "Tinte 10 50 20,000 Se vende en botellas de distintos tamaños"
+    },
+    {
+     "p" : "Combustible 1 2 3 n/d"
+    },
+    {
+     "p" : "Pescado 50 75 100 # Los pescados más caros, ballenas y esturiones, suelen pertenecer al rey por derecho."
+    },
+    {
+     "p" : "Lino en rama 20 45 90 250"
+    },
+    {
+     "p" : "Peletería y pellejos 1 50 100 250"
+    },
+    {
+     "p" : "Alimentos 1 10 20 50"
+    },
+    {
+     "p" : "Gemas 2,000 (falsas)"
+    },
+    {
+     "p" : "Objetos de vidrio # 1,500 2,000 2,500"
+    },
+    {
+     "p" : "Oro * * * 24,200 Se vende por libras, a unas diez libras de plata por libra de oro"
+    },
+    {
+     "p" : "Grano 1 5 10 25"
+    },
+    {
+     "p" : "Paño de cáñamo 45 60 100 #"
+    },
+    {
+     "p" : "Cáñamo en bruto 15 20 25 #"
+    },
+    {
+     "p" : "Caballos 2 4 8 64 Dos caballos por tonelada"
+    },
+    {
+     "p" : "Tinta 10 25 50 10,000 Piedras semipreciosas molidas, que se venden a una libra por cuatro onzas, en peso seco"
+    },
+    {
+     "p" : "Hierro * * * 120"
+    },
+    {
+     "p" : "Objetos de hierro y armas"
+    },
+    {
+     "p" : "125 250 500 2,500"
+    },
+    {
+     "p" : "Plomo * * * 60"
+    },
+    {
+     "p" : "Cuero 150 250 500 2,500"
+    },
+    {
+     "p" : "Paño de lino 125 175 350 1,750"
+    },
+    {
+     "p" : "Aceite 2 10 20 100"
+    },
+    {
+     "p" : "Papel 75 150 300 #"
+    },
+    {
+     "p" : "Perlas 5 (falsas) 80,000 120,000 n/d Se venden por onzas: 2 libras la onza las perlas de río, 3 libras la onza las perlas de mar"
+    },
+    {
+     "h" : "Tabla de precios de los bienes"
+    },
+    {
+     "p" : "10,000 80,000 100,000 Se venden por onzas: 2 1/2 libras la onza las finas, 2 libras la onza las normales continúa en la página siguiente"
+    },
+    {
+     "h" : "Tabla de precios de los bienes (continuación)"
+    },
+    {
+     "p" : "Mercancía Deficiente Estándar Superior Caro Notas"
+    },
+    {
+     "p" : "Objetos de peltre 375 750 1,500 # No se conoce el peltre caro; quienes pueden permitírselo compran vajilla de plata."
+    },
+    {
+     "p" : "Pez 1 2 4 20"
+    },
+    {
+     "p" : "Potasa 20 # # 400 La potasa solo tiene formas barata y cara."
+    },
+    {
+     "p" : "Alfarería 20 70 140 700"
+    },
+    {
+     "p" : "Azafrán * * * 25,000 Solo rara vez se vende por toneladas"
+    },
+    {
+     "p" : "Sal * * * 120"
+    },
+    {
+     "p" : "Tela de seda 12,500 25,000 50,000 # Se vende por rollos"
+    },
+    {
+     "p" : "Seda en bruto 300 500 600 #"
+    },
+    {
+     "p" : "Plata 250* 1,650* 2,200* 2,420"
+    },
+    {
+     "p" : "Esclavos 1 2 4 # Los esclavos cuestan entre 5 y 10 libras cada uno."
+    },
+    {
+     "p" : "Jabón 0.5 1 5 10"
+    },
+    {
+     "p" : "Especias 5 50 1,500 2,000"
+    },
+    {
+     "p" : "Tapices 100 3,000 6,000 #"
+    },
+    {
+     "p" : "Madera aserrada 2.5 5 10 25"
+    },
+    {
+     "p" : "Estaño * * * 250"
+    },
+    {
+     "p" : "Cera 2 5 10 #"
+    },
+    {
+     "p" : "Vino 5 10 20 50"
+    },
+    {
+     "p" : "Paño de lana 50 150 300 3,000"
+    },
+    {
+     "p" : "Lana en bruto 25 50 100 500"
+    },
+    {
+     "p" : "A diferencia de otros juegos de rol de fantasía, Ars Magica no se ha preocupado normalmente por los precios de los bienes comunes. Las posesiones personales de un personaje las determinan su Virtud Posición social y la idea que tenga la compañía de los objetos iniciales adecuados, más que la cantidad de monedas corrientes que le tintineen en la bolsa. Sin embargo, con el nuevo énfasis en artesanos y mercaderes, las historias pueden derivar hacia el terreno de los gastos personales y del dinero disponible para gastar. Una feria será más divertida para un grog si tiene doce sueldos para gastar, por ejemplo, que si el narrador hace un gesto vago y dice: «tienes lo suficiente para una daga y una noche de borrachera»."
+    },
+    {
+     "p" : "Esta sección detalla el dinero medieval y ofrece una lista de precios sugerida para los bienes comunes. Los precios se enumeran para dar ambiente a las historias, a fin de ayudar a los narradores a hacerse una idea de cuánto costará una daga concreta al personaje de un jugador. Estos precios no deben usarse para detallar los ingresos anuales de mercaderes o artesanos."
+    }
+   ]
+  },
+  {
+   "pags" : "143-144",
+   "n" : "Moneda medieval y lista de precios",
+   "id" : "f-lista",
+   "bloques" : [
+    {
+     "p" : "En una saga de Ars Magica se usan dos tipos de dinero: el dinero real en forma de monedas y las monedas de cuenta. Las monedas de cuenta son más fáciles de definir, porque solo existen en los libros de contabilidad. Aunque usan los mismos valores que el dinero en moneda, las monedas de cuenta son un método para intercambiar una cantidad determinada de un tipo de bien por otro. Así, en lugar de determinar cuántas vacas, ovejas o barriles de vino vale un lote de espadas, es más fácil determinar un valor monetario para las espadas y para el artículo con el que se cambian. Las monedas de cuenta son un sistema para determinar el valor de los bienes y sirven como método para calcular esos valores y llevar su contabilidad."
+    },
+    {
+     "h" : "Lista de precios"
+    },
+    {
+     "p" : "El sistema usado en Occidente continúa las reformas monetarias creadas por Carlomagno a finales del siglo VIII. Carlomagno fijó como base de su sistema monetario una libra de plata. Esta libra se subdividía en 20 solidi de plata (sueldos), y cada solidus se dividía en 12 denarii de plata (dineros). Esta relación sigue sin cambios en 1220, con 12 dineros por sueldo y 20 sueldos por libra. La marca es otra moneda de cuenta occidental, equivalente a dos tercios de una libra. En Occidente ni la marca ni la libra existen físicamente: son solo monedas de cuenta."
+    },
+    {
+     "p" : "Circulan diversas monedas, acuñadas por reyes, príncipes y algunas pocas villas, cada una con ligeras diferencias de peso y de tipo de cambio respecto a las demás. Aunque las monedas reales difieren, los artesanos y mercaderes occidentales usan convenientemente los mismos términos latinos para describir las distintas monedas. Tanto si el dinero se llama penny en Inglaterra, denier en Francia o pfennig en Alemania, en los registros se escribe denarius. Esta uniformidad permite un sistema universal de valores de las monedas, sea cual sea el lugar donde se ambiente una saga. En latín, una libra es una libra, un sueldo un solidus y un dinero un denarius, y la proporción entre estas unidades monetarias era universalmente 1:20:240. Las monedas orientales se basan en la misma moneda romana que usó Carlomagno, pero de otra manera. El solidus romano no era de plata, sino de oro, una mercancía demasiado rara para las muchas monedas que acuñó Carlomagno. Pero el oro no era raro en Oriente, y los árabes y los bizantinos pudieron continuar la tradición de las monedas de oro. Un besante, o «solidus de Bizancio», es una moneda de oro, como lo es el denar árabe (denarius sin la terminación latina «ius»). Ambas monedas de oro valen aproximadamente 10 sueldos occidentales."
+    },
+    {
+     "p" : "En Occidente, una Libra Mítica equivale a 20 Sueldos Míticos y 240 Dineros Míticos. En Oriente, una Libra Mítica equivale a dos Besantes o Denares Míticos."
+    },
+    {
+     "p" : "Los precios de un bien concreto fluctúan por toda Europa Mítica, según la disponibilidad de materias primas en una zona y las inclinaciones de los artesanos que viven allí. Aun así, existe una jerarquía de precios, y los zapatos son"
+    },
+    {
+     "p" : "Artículo Precio estándar"
+    },
+    {
+     "p" : "Arco largo 15 sueldos"
+    },
+    {
+     "p" : "Carreta 10 dineros"
+    },
+    {
+     "p" : "Cota de malla, completa 2 libras"
+    },
+    {
+     "p" : "Cota de malla, parcial 1 libra"
+    },
+    {
+     "p" : "Silla 8 dineros"
+    },
+    {
+     "p" : "Orinal 20 dineros"
+    },
+    {
+     "p" : "Arcón con cerradura 2 y 1/2 libras"
+    },
+    {
+     "p" : "Daga 6 dineros"
+    },
+    {
+     "p" : "Galón de cerveza medio dinero"
+    },
+    {
+     "p" : "Mandoble 13 sueldos"
+    },
+    {
+     "p" : "Cuero grueso, completo 2 y 1/2 sueldos"
+    },
+    {
+     "p" : "Cuero grueso, parcial 15 dineros"
+    },
+    {
+     "p" : "Casa, lujosa 50 libras"
+    },
+    {
+     "p" : "Casa, campesina 2 libras"
+    },
+    {
+     "p" : "Casa, urbana 5 libras"
+    },
+    {
+     "p" : "Escamas de cuero, completa 10 sueldos"
+    },
+    {
+     "p" : "Escamas de cuero, parcial 5 sueldos"
+    },
+    {
+     "p" : "Hogaza de pan medio dinero"
+    },
+    {
+     "p" : "Espada larga 10 sueldos"
+    },
+    {
+     "p" : "Libros no herméticos 11 sueldos más baratos que las espadas casi en todas partes. No todo artículo que desea un personaje puede encontrarse, y estos son solo unos pocos ejemplos. Las compañías deben extrapolar a partir de estos listados para llegar a precios apropiados"
+    },
+    {
+     "p" : "Par de zapatos 6 – 16 dineros"
+    },
+    {
+     "p" : "Broquel 3 sueldos"
+    },
+    {
+     "h" : "Lista de precios"
+    },
+    {
+     "p" : "Artículo Precio estándar"
+    },
+    {
+     "p" : "Escudo triangular 8 sueldos"
+    },
+    {
+     "p" : "Rodela 8 dineros"
+    },
+    {
+     "p" : "Espada corta 3 sueldos"
+    },
+    {
+     "p" : "Pala 4 dineros"
+    },
+    {
+     "p" : "Túnica, teñida 8 sueldos"
+    },
+    {
+     "p" : "Túnica, forrada de piel 13 sueldos"
+    },
+    {
+     "p" : "Túnica, campesina 16 dineros"
+    },
+    {
+     "p" : "Túnica, de lana 5 sueldos"
+    },
+    {
+     "p" : "Carro 20 dineros"
+    },
+    {
+     "p" : "Ajusta el precio de un artículo según su calidad."
+    },
+    {
+     "p" : "Calidad Multiplicador"
+    },
+    {
+     "p" : "Deficiente x0.5"
+    },
+    {
+     "p" : "Estándar x1"
+    },
+    {
+     "p" : "Superior x2"
+    },
+    {
+     "p" : "Excelente x5"
+    },
+    {
+     "p" : "Sobrenatural x5 o más para los bienes no listados. Es difícil encontrar precios históricos de los bienes del siglo XIII, y no debes sentir que haces nada mal si te inventas los precios de bienes concretos."
+    }
+   ]
+  }
+ ],
+ "fuente" : "«Cities and Guilds» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "es" : true
+}

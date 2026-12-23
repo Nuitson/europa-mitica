@@ -1,0 +1,495 @@
+{
+ "sec" : [
+  {
+   "id" : "d-limites",
+   "bloques" : [
+    {
+     "p" : "El siglo XIII es una gran época de saber. El amor sciendi, el «amor por el saber», ha florecido en el pecho de muchos y ha hecho que el conocimiento mismo sea valioso. La gente sigue el camino de la razón para mejorarse y para alcanzar una comprensión más profunda de su fe. El cambio de los valores sociales y el ligero aumento de la movilidad social han permitido también que los hombres instruidos ganen importancia. Las reformas de la Iglesia y los imperios reales necesitan los servicios de las profesiones letradas para su bienestar político, lo que hace a esos hombres indispensables y muy estimados. Los títulos profesionales son adornos prestigiosos. Los académicos saben moverse por el enmarañado terreno legal de los derechos de propiedad y las herencias, asuntos importantes para quien posee tierras, y abordar también las cuestiones teológicas de fes y opiniones diferentes. Los eclesiásticos buscan armonizar la filosofía cristiana con la filosofía pagana mediante el estudio académico, sistematizando creativamente ambas en un único cuerpo de conocimiento. «Fe a través de la Razón» es la consigna del siglo."
+    },
+    {
+     "p" : "En el siglo XIII hay variadas oportunidades de educación. El saber ya no es posesión exclusiva del clero, y muchos laicos reciben una educación institucional de calidad. Las universidades, cumbre de la enseñanza superior, se tratarán con más detalle en el próximo capítulo. Son pocas en el siglo XIII, y la mayoría de las personas instruidas se han formado en otras instituciones. Para participar en la mayoría de las instituciones que se describen aquí no hace falta una nueva Virtud o Defecto. Más bien, permiten a los jugadores determinar con más exactitud dónde recibieron su instrucción sus personajes instruidos."
+    },
+    {
+     "h" : "Los límites de la educación"
+    },
+    {
+     "p" : "La mayoría de los hombres eruditos siguen un camino de formación, desde humildes comienzos hasta las grandes alturas de la enseñanza universitaria. Las instituciones no universitarias no están pensadas para ofrecer todo el alimento académico que necesita un estudioso. Solo se enseñan ciertos tipos de instrucción en instituciones concretas. Para reflejarlo, los personajes iniciales tienen un límite en lo altas que pueden ser sus Habilidades Académicas, según el tipo de institución a la que asistieron. Asistir a cualquiera de estas escuelas exige que el personaje tenga la Virtud Educado."
+    },
+    {
+     "p" : "Algunas Habilidades Académicas quedan totalmente excluidas de ciertas instituciones. Por ejemplo, la Filosofía no se enseña en las escuelas parroquiales. La tabla siguiente muestra hasta qué nivel llegan las Habilidades Académicas de un instructor típico, que es el límite de la puntuación de un estudiante, así como las materias académicas que se le permiten según su trasfondo. Cada institución tiene un curso principal y otro secundario de materias académicas. Las materias principales son aquellas en cuya enseñanza se centra la institución, mientras que las secundarias se enseñan de manera periférica. Las materias secundarias quedan limitadas a la mitad del límite de puntuación habitual indicado a continuación, redondeando hacia arriba. Además de estos límites de puntuación, las puntuaciones de los personajes iniciales están limitadas también por su edad (ArM5, página 31)."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Institución",
+       "Límite",
+       "Materias principales",
+       "Materias secundarias"
+      ],
+      "t" : "Límites por institución (p. 79)",
+      "filas" : [
+       [
+        "Escuela parroquial rural",
+        "2",
+        "Artes Liberales, Latín",
+        ""
+       ],
+       [
+        "Escuela parroquial urbana",
+        "3",
+        "Artes Liberales, Latín",
+        "Teología"
+       ],
+       [
+        "Escuela catedralicia",
+        "6",
+        "Artes Liberales, Latín, Teología",
+        "Derecho canónico, Filosofía"
+       ],
+       [
+        "Escuela monástica",
+        "4",
+        "Artes Liberales, Latín, Teología",
+        "Medicina, Filosofía"
+       ],
+       [
+        "Escuela municipal (Italia)",
+        "5",
+        "Artes Liberales, Latín, Medicina o Derecho civil",
+        "Filosofía, Teología"
+       ],
+       [
+        "Escuela imperial (España)",
+        "5",
+        "Artes Liberales, Latín, Griego, Hebreo",
+        "Medicina, Filosofía"
+       ],
+       [
+        "Tutor privado",
+        "6",
+        "Artes Liberales, Latín (normalmente)",
+        "Cualquier Habilidad Académica"
+       ],
+       [
+        "Corte real",
+        "4",
+        "Artes Liberales, Latín",
+        "Filosofía, Teología"
+       ]
+      ]
+     }
+    }
+   ],
+   "n" : "Los límites de la educación",
+   "pags" : "79"
+  },
+  {
+   "id" : "d-parroquiales",
+   "n" : "Escuelas parroquiales",
+   "bloques" : [
+    {
+     "h" : "Escuelas parroquiales"
+    },
+    {
+     "p" : "Europa Mítica está dividida en miles de parroquias, la división más pequeña de la responsabilidad eclesiástica. Lo ideal es que cada una tenga una pequeña iglesia y un sacerdote encargado de las necesidades espirituales de los habitantes. En la práctica, muchas parroquias se ajustan a este modelo. Sin embargo, incluso en el corazón de la civilización occidental quedan todavía muchas tierras salvajes, enormes bosques y vastas marismas, extensiones yermas, costas hostiles y leguas de montañas abruptas. Muchos de estos lugares están habitados, pero sus rústicos y toscos moradores viven sin la ayuda del sermón ni del consejo del clero. Otros han caído en las funestas garras de agentes infernales, igual que hay quienes han sucumbido a intervenciones feéricas o mágicas."
+    },
+    {
+     "p" : "A un párroco se le encomienda sobre todo administrar los sacramentos a su rebaño y guiarlo por las peligrosas corrientes del pecado y del vicio humanos. Debe además gestionar los asuntos económicos de su parroquia y mantenerla a flote financieramente, procurando que sus feligreses aporten los diezmos debidos. Se presume que sabe leer y escribir, sobre todo para poder decir misa correctamente y cumplir los demás requisitos litúrgicos de su cargo."
+    },
+    {
+     "p" : "Como tiene cierta instrucción, el párroco está obligado a enseñar a leer y escribir a los niños y niñas de su parroquia que tengan talento. Esos alumnos aptos deben poder además pagar su educación, lo que significa que solo los hijos e hijas de campesinos acomodados disfrutan de esta oportunidad. La mayoría de los alumnos son niños, pero si el sacerdote se muestra dispuesto también se puede enseñar a adultos. El coste no es despreciable: el sacerdote de una parroquia rural cobrará a un alumno una décima parte de una libra mítica al año, mientras que su equivalente urbano cobra hasta una quinta parte de una libra mítica. Estas cuotas casi nunca se pagan en moneda, sino en alimentos, ganado o bienes producidos."
+    },
+    {
+     "p" : "Las escuelas parroquiales ofrecen un mero cimiento para el saber futuro. El sacerdote enseña gramática y poco más. Todas las clases se imparten en latín. Esta práctica se instituyó al principio solo para instruir a los futuros sacerdotes, pero la mayoría de ellos comprenden que la educación ha alcanzado tanta consideración que muchos de sus laicos se beneficiarán incluso del más pequeño dominio de las letras. Animan a los alumnos brillantes a continuar sus estudios y hacerse clérigos, pero no lo exigen ni condicionan a ello su acuerdo de instruir a un niño."
+    },
+    {
+     "p" : "En la poesía popular se critica a menudo a los párrocos por ser ignorantes, con apenas la instrucción justa para leer la misa y uno o dos sacramentos más. Por desgracia para sus alumnos, esto es cierto en algunas regiones, donde el sacerdote tiene solo unos conocimientos exiguos y es un maestro pésimo."
+    },
+    {
+     "p" : "Un personaje puede hacerse alumno de una escuela parroquial si él o sus padres (si es un niño) logran convencer al sacerdote de que merece esa instrucción. El personaje y sus padres deben gozar de buena consideración en la comunidad, pues a los descontentos notorios se les reprenderá en lugar de enseñarles. Usando las Características y Habilidades del padre o tutor del personaje, el jugador hace una tirada de Presencia + Regatear o Encanto o Embaucar + dado de estrés contra un Factor de Dificultad de 6 para una parroquia rural y de 9 para una urbana. Con éxito se entra en el aula del sacerdote, y con fracaso el sacerdote lo deniega, aunque el personaje puede intentarlo de nuevo al año siguiente. Si se pifia esta tirada, ese sacerdote en concreto no aceptará nunca al personaje como alumno."
+    },
+    {
+     "f" : "Asistir a una escuela parroquial: Presencia + Regatear o Encanto o Embaucar + dado de estrés contra 6 (parroquia rural) o 9 (parroquia urbana)"
+    },
+    {
+     "p" : "Si el padre o tutor es rico, el narrador puede permitir una bonificación de +1 a +3 a la tirada del jugador, según el tamaño de la contribución que el solicitante esté dispuesto a hacer."
+    },
+    {
+     "p" : "Un personaje estudiante estudia dos estaciones al año con el párroco. La duración de su estancia en una escuela parroquial depende de su personalidad y de su tenacidad en los estudios. Si es aplicado, el sacerdote lo enseñará de tres a seis años, según la capacidad del maestro. Si el estudiante es perezoso, el sacerdote lo enseñará mientras los padres le paguen, quizá de dos a cuatro años."
+    }
+   ],
+   "pags" : "79, 81"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Escuelas catedralicias"
+    },
+    {
+     "p" : "Las escuelas catedralicias fueron la cumbre del saber institucional en los siglos XI y XII, y servían a la vez de refugios intelectuales para brillantes eruditos y sus discípulos y de centros de formación en las destrezas académicas esenciales para los futuros clérigos. Siguen cumpliendo esas funciones, pero han sido superadas como modelo educativo por excelencia por las universidades, que están emancipadas del control eclesiástico directo. Muchos eruditos famosos se formaron en escuelas catedralicias, y la mayoría continuó su carrera enseñando en su alma mater o en otras escuelas catedralicias. Fueron islas de saber en el errático vagar de los eruditos, que exprimían todo el conocimiento posible del maestro de una escuela catedralicia antes de pasar a la siguiente. Varias escuelas catedralicias se hicieron famosas por las materias que impartían y por los maestros que atraían. Por ejemplo, la escuela catedralicia de Chartres sigue siendo conocida por sus cursos de filosofía natural."
+    },
+    {
+     "p" : "El gran reformador de la Iglesia, el papa Gregorio VII, decretó en 1079 que todas las catedrales debían hacer obligatoria la enseñanza para los sacerdotes. Esto sentó las bases de luminarias de la escolástica como Pedro Abelardo, que enseñó en la escuela catedralicia de Santa Genoveva de París; Guillermo de Conches y Thierry de Chartres, que enseñaron ambos en Chartres; Pedro Lombardo, que enseñó en la Bolonia y la París preuniversitarias; y Juan de Salisbury, otro graduado de las escuelas catedralicias parisinas. Más tarde, la presión eclesiástica buscó un enfoque único y sistemático en la enseñanza de las escuelas catedralicias, con materias útiles para el clérigo recién formado que debía moverse por los intrincados aspectos legales y teológicos de las reformas del papa Gregorio. Cuando el interés secular por el saber y el derecho se desarrolló en los siglos XI y XII, las escuelas catedralicias empezaron a aceptar estudiantes no clérigos. Las escuelas catedralicias siguen siendo faros de actividad intelectual, pese al énfasis que las florecientes universidades reciben de la atención papal y secular."
+    },
+    {
+     "p" : "La catedral es el centro físico de la comunidad religiosa de la diócesis. Además de su función principal como pieza central religiosa para los fieles, sirve de edificio donde instruir a los alumnos interesados. Esto difiere de las universidades, que son más una corporación de hombres que una estructura edificada. La enseñanza se imparte en la catedral cuando no se usa para otros fines religiosos. Algunas de las escuelas catedralicias más famosas en 1220 son Toledo en Castilla; Burdeos, Poitiers, Chartres, Ruan, Reims y Tournai en Francia; Milán, Rávena, Florencia y Roma en Italia; Monreale y Palermo en Sicilia; Canterbury y York en Inglaterra; y Utrecht, Worms, Maguncia, Metz, Espira, Bamberg y Magdeburgo en el Sacro Imperio Romano Germánico. La mayoría de las ciudades universitarias con catedral tienen también una escuela catedralicia de buena reputación."
+    },
+    {
+     "p" : "Las catedrales son obras de arte monumentales que requieren décadas de construcción. No es raro que una parte de la catedral esté en obras mientras otras partes están en uso. Este centro de actividad es un buen lugar para que los personajes académicos conozcan a personajes artistas, pintores, escultores y los cientos de otros especialistas que aportan arte para embellecer el edificio."
+    },
+    {
+     "p" : "Asistir a una catedral es parecido a ser aceptado en una escuela parroquial. Si un personaje desea ingresar en una escuela catedralicia, el jugador hace una tirada de Presencia + Regatear, Encanto, Embaucar o Intriga + un dado de estrés contra un Factor de Dificultad de 12. El éxito, el fracaso y la pifia se determinan igual que para asistir a una escuela parroquial (véase más arriba). La Habilidad usada para determinar el éxito marcará el tono de la carrera académica del estudiante en la institución. Quienes entraron regateando tendrán que «venderse» continuamente, mientras que quienes entraron con encanto deberán seguir encandilando al director. Como los maestros de las escuelas catedralicias pueden permitirse ser exigentes, el jugador debe restar el valor de cualquier mala Reputación que tenga su personaje."
+    },
+    {
+     "f" : "Asistir a una escuela catedralicia: Presencia + Regatear, Encanto, Embaucar o Intriga + dado de estrés – mayor mala Reputación contra 12"
+    },
+    {
+     "p" : "Igual que en las escuelas parroquiales, los narradores pueden permitir una bonificación de +1 a +3 a la tirada por contribuciones excepcionalmente valiosas entregadas al maestro de la escuela catedralicia."
+    },
+    {
+     "p" : "Una catedral está regida por una estricta jerarquía de clérigos llamada cabildo catedralicio. El cabildo difiere en su composición por toda Europa Mítica. Los miembros del cabildo son sacerdotes o canónigos: laicos que han recibido órdenes menores y han sido nombrados por el obispo o por el soberano reinante para atender las necesidades de la catedral. La división entre sacerdotes y canónigos no es universal. En algunas zonas, como España y el sur de Francia, el cabildo está formado por entre doce y veinte canónigos y solo unos pocos son verdaderos sacerdotes. En Inglaterra, la mitad de los cabildos catedralicios se componen solo de canónigos, y la otra mitad están dirigidos por monjes, un raro caso en que el clero regular supervisa a sus hermanos del clero secular. El cabildo catedralicio y su personal se reúnen a diario para cantar las horas litúrgicas, atender las necesidades administrativas de la diócesis y gestionar los intereses políticos de la catedral, del obispo y del arcediano. Hay cuatro puestos o «dignidades» que forman la dirección organizativa del cabildo catedralicio, sea cual sea la división exacta entre clero regular y secular. El tesorero lleva y gestiona las finanzas y custodia los tesoros de la catedral: las reliquias, los documentos y los objetos religiosos. El chantre dirige el coro. El prepósito encabeza el cabildo como mano derecha del obispo, responsable de sus deberes religiosos en su ausencia y de guiar la catedral en su conjunto. El cuarto puesto es el de canciller."
+    },
+    {
+     "p" : "El canciller es el segundo cargo más poderoso del cabildo y el directamente responsable de supervisar los programas educativos de la catedral. Su deber principal es firmar y sellar todos los documentos oficiales de la catedral, por lo que debe comprender su intención y su propósito. En muchos casos el canciller tiene formación universitaria y conoce ese modelo de enseñanza. Rara vez es sacerdote. El canciller contrata a los maestros que enseñarán en la escuela catedralicia. Tiene la autoridad última para elegirlos, y aunque el cabildo catedralicio pueda plantear objeciones sobre un maestro concreto, el canciller no está obligado a atender sus preocupaciones. En teoría, el obispo puede anularlo, pero las relaciones concretas varían. Si el canciller fue nombrado por un rey y no por el obispo, puede ignorar la autoridad de este."
+    },
+    {
+     "p" : "En muchos casos, el canciller nombra a un único maestro para enseñar en una escuela catedralicia, que da su lección por la mañana al grupo de estudiantes que se han comprometido con él. Si la catedral es grande o muy popular, se contratará a un segundo maestro y los estudiantes se dividirán entre laicos y clérigos. También cabe la posibilidad de que el canciller contrate a hombres y mujeres para enseñar gramática básica a los alumnos jóvenes. Este es uno de los pocos papeles que los sistemas medievales de educación reservan a las mujeres académicamente formadas. Los estudiantes no hacen exámenes, pero sí participan en disputationes, y permanecen con el maestro hasta que este decide que sus estudios han terminado. Normalmente es tras un número fijo de años de estudio con un único maestro. Se supone que los estudiantes de las escuelas catedralicias no pagan por su educación. En su lugar, el maestro recibe un beneficio por su esfuerzo, que puede ser muy lucrativo. En la práctica, los estudiantes pueden esperar pagar su educación mediante sobornos sutiles, gastos de manutención y el coste del material."
+    },
+    {
+     "p" : "El canciller elige al maestro de la escuela catedralicia por su reputación, sus obras escritas y su experiencia docente. Los motivos políticos, los lazos familiares y el mecenazgo prestigioso pueden influir en la decisión de un canciller. Para llegar a ser maestro de una escuela catedralicia, un personaje tendrá que impresionar al canciller. Esa meta da lugar a una buena historia si el personaje es un académico que busca un puesto de enseñanza, y puede atraer también a otros tipos de personajes. Si hay otras historias más urgentes, o la compañía no desea interpretar un suceso así, al final de este capítulo se ofrece una mecánica para conseguir un puesto de maestro en una catedral."
+    },
+    {
+     "p" : "Como un magister in artibus, el maestro de una escuela catedralicia debe enseñar dos estaciones de cada año, con dos estaciones «libres» en las que puede dedicarse a sus propios intereses. Por lo general, buscará mejorar sus credenciales y conocimientos académicos. A diferencia de sus equivalentes universitarios, el maestro de una escuela catedralicia es fácilmente reemplazable. Además de mantenerse en las buenas gracias del canciller, afronta el peligro de otros escolásticos que pueden amenazar su puesto. El método más común es que un nuevo maestro, recién llegado a la ciudad, atraiga a varios estudiantes con sus brillantes lecciones. Intenta quitar a tantos estudiantes de la escuela catedralicia como pueda. Los maestros residentes de la escuela catedralicia suelen exigir una disputatio pública con el recién llegado para zanjar de una vez por todas quién es el mejor maestro."
+    },
+    {
+     "p" : "Un maestro carismático de una escuela catedralicia atraerá a cierto número de estudiantes. Una vez que obtiene el puesto, el narrador tira un dado simple por cada punto de Presencia + la mayor Reputación académica buena del maestro. El total de estos dados simples es el número de estudiantes que llegan para recibir instrucción. Cada vez que aumenta la mayor Reputación académica buena del maestro, el narrador tira un dado simple y lo suma al número de estudiantes que ya asisten. Las Reputaciones académicas se explican en el próximo capítulo. Un maestro puede enseñar a un número de estudiantes igual a cinco veces la Habilidad Enseñanza del personaje (ArM5, página 164). Si el maestro atrae a más estudiantes de los que puede enseñar, se encuentra en un apuro y debe buscar algún medio, normalmente un ayudante, que le auxilie."
+    },
+    {
+     "p" : "No hay una duración estándar fija para la estancia de un estudiante en una escuela catedralicia. Como no hay licencia que obtener, tampoco hay un plan de estudios fijo, aunque la mayoría de los maestros se atienen a enseñar las autoridades de cada disciplina. Asistir un año a una escuela catedralicia cuesta a un personaje una libra mítica."
+    },
+    {
+     "caja" : "Semilla de historia: el profesor insoportable",
+     "p" : [
+      "Siguiendo el consejo de su rey, el canciller local ha nombrado a un maestro para enseñar en la catedral. El obispo y el resto del cabildo catedralicio no lo aprecian, y los estudiantes lo encuentran polémico y problemático. Sin embargo, el obispo tiene mayores preocupaciones en su diócesis y no está disponible para escuchar las quejas de los estudiantes. Como nadie atiende sus protestas, los estudiantes envían a uno de ellos a la alianza, en apariencia para ver si los magi pueden ayudarles, pero en secreto buscando un nuevo maestro. En la alianza, el estudiante comenta que los magi parecen tan extraños o «contaminados» como el maestro de la catedral.",
+      "El maestro tiene el Don, lo que bastaría por sí solo para despertar el interés de los magi personajes jugadores. Un maestro con el Don, de unos treinta años y con toda clase de conocimientos académicos, podría ser un excelente aprendiz. Los jugadores deberían sospechar que hay algo más en la historia. ¿Cómo está relacionado el maestro con el canciller y el rey local para merecer tal puesto pese a las consecuencias sociales de su Don? ¿Lo ha detectado antes algún magus y, de ser así, por qué no está afiliado de algún modo a la Orden? Quizá sea un magus renegado o huérfano que se oculta en medio de la ciudad bajo este inocuo disfraz."
+     ]
+    }
+   ],
+   "n" : "Escuelas catedralicias",
+   "id" : "d-catedralicias",
+   "pags" : "81-82, 84"
+  },
+  {
+   "n" : "Mujeres eruditas",
+   "bloques" : [
+    {
+     "h" : "Mujeres eruditas"
+    },
+    {
+     "p" : "En el mundo medieval, las opciones educativas de las mujeres son limitadas. Las escuelas monásticas nunca aceptan alumnas, ni tampoco las escuelas catedralicias ni las universidades. Las escuelas parroquiales y urbanas aceptan alumnas, pero la mayoría de los estudiantes serán varones. Hay tutores privados disponibles según el trasfondo del personaje, y las cortes reales enseñan a los hijos de los vasallos reales y nobles sin hacer distinción por el sexo del estudiante."
+    },
+    {
+     "p" : "A pesar de estas restricciones, existen oportunidades para las mujeres eruditas. Los conventos enseñan a alumnas, siguiendo los límites de las escuelas monásticas. La escuela de medicina de Salerno acepta alumnas que desean hacerse médicas. También podrían hacerse excepciones en Europa Mítica que no reflejen la historia medieval real; puedes permitir que una escuela catedralicia acepte eruditas si beneficia a tu saga. Si decides admitir alumnas en instituciones por lo demás vedadas, ten presente que las autoridades gobernantes mantendrían separados a los hombres de las mujeres."
+    }
+   ],
+   "id" : "d-mujeres",
+   "pags" : "81"
+  },
+  {
+   "id" : "d-ordenes",
+   "bloques" : [
+    {
+     "h" : "Órdenes sagradas"
+    },
+    {
+     "p" : "La Iglesia católica está dividida en órdenes: rangos de puestos que tienen autoridad e importancia sobre los inferiores. En 1220 hay ocho órdenes del clero: tres mayores y cuatro menores. Las órdenes mayores son los obispos, los sacerdotes, los diáconos y los subdiáconos. Las órdenes menores son los acólitos, los exorcistas, los lectores y los ostiarios (a veces llamados «porteros»). Aparte del sacerdote y el obispo, estas órdenes no están definidas con exactitud, y los deberes, la descripción y la obligación de cada una aún no han sido fijados por el derecho canónico. De hecho, solo hace poco que Inocencio III reconoció a los subdiáconos como parte de las órdenes mayores, cuando antes se consideraban menores."
+    },
+    {
+     "p" : "Recibir las órdenes mayores supone un voto de castidad, recibir la tonsura y atenerse al breviario, los libros canónicos de la misa, las horas litúrgicas y el Salterio. Quienes pertenecen a las órdenes mayores deben permanecer célibes. Recibir las órdenes menores significa que el hombre es tonsurado, viste como un clérigo y promete mantener una vida cristiana. Las órdenes menores otorgan privilegios eclesiásticos, pero no exigen que quien las recibe permanezca célibe ni que continúe una carrera en el clero. Un hombre soltero con órdenes menores puede recibir un beneficio, pero debe renunciar a él si se casa. Los críticos aseguran que es engañosamente fácil recibir las órdenes menores y que estar sujeto a ellas no garantiza que no se observe mala conducta."
+    },
+    {
+     "p" : "Un oblato es una persona, normalmente un niño, ofrecida a un monasterio y que se ha consagrado a Dios. Se le tonsura y recibe beneficios eclesiásticos, como su equivalente en las órdenes menores del clero secular. Un oblato todavía no ha hecho los votos de pobreza, castidad y obediencia. Además, haber sido oblato no garantiza que a una persona se la acepte como monje y se le pida hacer los votos. En 1220, la condición de oblato se está eliminando gradualmente del derecho canónico por vía legislativa."
+    }
+   ],
+   "n" : "Órdenes sagradas",
+   "pags" : "82"
+  },
+  {
+   "id" : "d-monasticas",
+   "n" : "Escuelas monásticas",
+   "bloques" : [
+    {
+     "h" : "Escuelas monásticas"
+    },
+    {
+     "p" : "Separado de la sociedad, un monasterio provee todas las necesidades de su comunidad y de su éxito. Como ya había servido de refugio aislado para proteger la literatura bíblica y eclesiástica, instruir a los miembros presentes y futuros era un paso pequeño. Los monasterios fueron pioneros de la educación y, durante varios siglos, los clérigos fueron los únicos miembros de la sociedad con fama de saber escribir y leer."
+    },
+    {
+     "p" : "De las diversas órdenes monásticas de comienzos del siglo XIII, los benedictinos son los más interesados en el estudio académico y la enseñanza. Entre los frailes, los dominicos también se interesan por la educación. Su orden se basa en predicar sermones religiosos a los laicos, en lengua vulgar, apoyados en un razonamiento teológico riguroso. Fundados para combatir la herejía, es esencial que comprendan bien las artes liberales y la teología. Los franciscanos serán tan académicos como sus hermanos de hábito negro en los años venideros."
+    },
+    {
+     "p" : "Todos los monjes hacen votos de pobreza, castidad y obediencia, pero el saber no forma parte de la obligación del monje. Algunas de las órdenes más estrictas, especialmente los cistercienses, anteponen el trabajo manual a la educación. Los superiores monásticos sí necesitan una formación, sin embargo, para tratar con éxito con el papa y con sus vecinos eclesiásticos y seculares."
+    },
+    {
+     "p" : "Las escuelas monásticas son reacias a aceptar laicos como estudiantes, y prefieren centrarse en sus propios hermanos. Algunas extienden esta prohibición al clero regular, insistiendo en que solo los miembros de su orden se beneficien de su programa educativo. No es una regla universal. Muchos monasterios benedictinos permiten estudiar a laicos, aunque ninguno ofrece una invitación abierta ni acepta grandes números de ellos. La mayoría de los estudiantes que estudian en monasterios siguen como monjes, ya sea en el monasterio donde fueron instruidos o en otra institución similar. Para determinar si un personaje es aceptado en una escuela monástica, usa la fórmula para ingresar en una escuela catedralicia, pero baja el Factor de Dificultad a 9."
+    },
+    {
+     "p" : "Los monasterios son aún más reacios a dejar que sus miembros salgan a educarse. Los cartujos viven en estricta clausura y son quizá el ejemplo extremo, pero las demás órdenes monásticas son igualmente cerradas. A finales del siglo XI, el papa prohibió a los monjes abandonar sus monasterios para dedicarse a las artes y las letras, pero esto está cambiando. Al comenzar una saga canónica, los frailes dominicos están fundando hospicios en las ciudades universitarias, casas pensadas expresamente para que los frailes se beneficien de una educación."
+    },
+    {
+     "p" : "El maestro es siempre un hermano monje, igual que los bibliotecarios y copistas que pueden ayudar a los estudiantes. Los estudiantes suelen ser muchachos que no han hecho votos monásticos y que solo han recibido la tonsura y acordado participar en los oficios religiosos de los hermanos. Hay poca relación con los forasteros, salvo alguna visita ocasional. Los estudiantes aprenden Artes Liberales y Latín usando la Biblia y las exégesis bíblicas, con un énfasis decreciente en los autores clásicos. La enseñanza del Derecho canónico se ha trasladado a la universidad. El saber monástico se centra en preparar al individuo para los oficios de la Iglesia y en sentar las bases para el estudiante que desee ampliar su formación en una universidad."
+    },
+    {
+     "p" : "Las escuelas monásticas interesan más a los personajes herméticos por sus bibliotecas que por sus programas educativos. El responsable de la biblioteca y del scriptorium es el precentor, un monje mayor con otros deberes religiosos. El scriptorium bulle de actividad, con monjes en diversas etapas de su formación copiando libros. Los monasterios tienen muchos libros en sus colecciones, y el permiso para leer cualquier volumen concreto debe darlo el precentor. Los precentores no catalogan su colección y confían solo en la memoria para encontrar un texto, de modo que en sus bibliotecas pueden existir tesoros literarios de toda clase. Más de un magus ha sido sorprendido intentando hurgar en estos tomos recluidos."
+    },
+    {
+     "p" : [
+      "Un maestro monástico se ha convencido de que hay estilos y temas parecidos entre las glosas bíblicas de Pedro Lombardo y los comentarios de un famoso escritor hermético. Está reuniendo todas las obras del magus hermético que puede encontrar, y descubre que la alianza de los jugadores alberga una excelente copia de una de ellas. Mediante cartas y una visita personal, pide a los magi que le presten el libro para hacer una copia.",
+      "Los personajes deberían desconfiar. Sin embargo, hay en juego ramificaciones mayores que los intereses de un monje. ¿Hay una conexión entre un magus eminente y un clérigo famoso en toda Europa Mítica? El monje sugiere que podrían ser la misma persona. De ser así, ¿podría la lectura de las «Sentencias» de Pedro Lombardo llevar a un avance sobre la supresión de la magia por parte del Reino Divino? Aunque esta conexión sea espuria, dejar que el monje tome prestado un libro podría permitir a uno de los magi entrar en la biblioteca del monasterio, y quién sabe qué se podría encontrar allí."
+     ],
+     "caja" : "Semilla de historia: una conexión improbable"
+    }
+   ],
+   "pags" : "84-86"
+  },
+  {
+   "pags" : "86",
+   "id" : "d-silencio",
+   "bloques" : [
+    {
+     "h" : "Las reglas del silencio y de la lectura"
+    },
+    {
+     "p" : "Los monjes viven bajo un código estricto, llamado «Regla», que dicta cuándo rezan, duermen, comen y hablan. Por consiguiente, muchos monjes desarrollan un lenguaje de signos para comunicarse entre ellos en los momentos de silencio. Estos signos tan eficaces pueden parecer ridículos a otros. El signo de «incienso» son dos dedos metidos en las fosas nasales, y el de «pescado» es una mano que se menea como un pez nadando. Los personajes monásticos pueden conocer la Habilidad Lenguaje de signos, equivalente a una lengua viva, pero no tan accesible. El lenguaje de signos monástico no es universal, y solo lo entienden los monjes de un monasterio concreto. Aun así, un personaje que lo aprendió en un monasterio podría enseñarlo a otros personajes, importándolo a una alianza, por ejemplo."
+    },
+    {
+     "p" : "Los monjes benedictinos están obligados a leer un libro entero durante la Cuaresma. Como hay más libros que monjes, los monasterios prestan copias de sus libros. El destinatario habitual es un benedictino, pero los monasterios prestarán libros a otras personas, siempre que se den las debidas garantías por si el libro no regresa. Estas bibliotecas de préstamo ofrecen un vínculo entre cualquier monasterio y sus vecinos seculares y herméticos."
+    }
+   ],
+   "n" : "Reglas del silencio y de la lectura"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Santo Domingo y San Francisco"
+    },
+    {
+     "p" : "Cuando comienza una saga canónica de Ars Magica, tanto santo Domingo como san Francisco están vivos. Domingo predica contra la herejía en Lombardía, convirtiendo a miles de herejes con sus sermones sinceros y sus milagros, y Francisco vive cerca de Asís, ayudando a crecer a su recién fundada orden. Las dos órdenes mendicantes son recientes. La Orden de Domingo se estableció en 1216 por el papa Inocencio III, el mismo pontífice que dio a Francisco la aprobación verbal para iniciar su Orden franciscana. Aunque son una orden mendicante en activo, los franciscanos todavía no han recibido la aprobación oficial del papa para su formación. Históricamente, esta llega en 1223."
+    },
+    {
+     "p" : "Domingo, un escolástico formado en la escuela catedralicia de Palencia, ha decidido que los miembros de su Orden deben recibir una educación ejemplar, y ha tomado medidas para lograrlo. Creó un hospicio en París en 1217, un pequeño edificio que alojaba a un puñado de eruditos dominicos que asistían a la universidad. Un año después viajó a Bolonia e hizo lo mismo. Siguiendo el celo de su líder, los dominicos tienen apetito de educación y exprimen con avidez el saber académico de cualquier fuente disponible. Los franciscanos aún no han sido picados por el gusanillo escolástico, pero lo serán, y en los años venideros los eruditos franciscanos estarán a la cabeza del mundo académico."
+    },
+    {
+     "p" : "Estos son acontecimientos recientes, y son del todo posibles los desvíos y los comienzos en falso. Unos dominicos curiosos podrían presentarse en una alianza, sobre todo una conocida por su prolífica creación o comercio de libros, interesados en los muchos tomos disponibles. Centrados en la teología y en la doctrina cristiana correcta, se interesarán igualmente por casi cualquier manuscrito. Las interacciones podrían llevar a un encuentro con el propio Domingo. Históricamente, muere el 6 de agosto de 1221, pero en tu saga puede pasar cualquier cosa."
+    }
+   ],
+   "n" : "Santo Domingo y San Francisco",
+   "id" : "d-domingo",
+   "pags" : "84"
+  },
+  {
+   "id" : "d-julian",
+   "n" : "El hermano Julián",
+   "bloques" : [
+    {
+     "h" : "El hermano Julián"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): el hermano Julián, p. 85]"
+    }
+   ],
+   "pags" : "85"
+  },
+  {
+   "pags" : "86-87",
+   "n" : "Escuelas urbanas",
+   "bloques" : [
+    {
+     "h" : "Escuelas urbanas"
+    },
+    {
+     "p" : "Algunas ciudades nunca perdieron su inclinación por la educación pública, heredada de la Antigüedad y de las prácticas del Imperio romano, y siguen manteniendo escuelas municipales en el siglo XIII. Son más comunes en las ciudades lombardas del norte de Italia: Milán, Pavía, Bolonia, Módena y otras grandes ciudades a lo largo del río Po. Las escuelas municipales se interesan sobre todo por la aplicación práctica del saber y se centran en el derecho y las artes liberales. A veces se puede estudiar medicina, pero no teología ni derecho canónico. Las escuelas siguen una fórmula muy básica: los estudiantes pagan un salario a un único maestro, que lo más probable es que sea un jurista en ejercicio."
+    },
+    {
+     "p" : "Los estudiantes no son clérigos sino laicos: hijos e hijas de ciudadanos que pueden costear el salario del maestro. Los maestros son ciudadanos notables, por lo general desconocidos fuera de las murallas de la ciudad. Dan su lección a partir de un texto, normalmente uno de los autores de referencia, y los estudiantes toman apuntes. Las escuelas municipales no tienen grandes bibliotecas y dependen de la biblioteca personal del instructor, ni tampoco tienen códigos y estatutos extensos para los participantes. Estudiantes y maestro son ciudadanos de la comuna y ya tienen un cuerpo de normas al que atenerse. Los estudiantes extranjeros son raros y, aunque se les puede aceptar en una escuela, no tienen derechos legales en la ciudad. A los gobiernos municipales simplemente no les importa cómo se trate a los extranjeros dentro de sus murallas. Este fue uno de los motivos principales que llevaron a la formación de los gremios de estudiantes y, finalmente, de las universidades. Para determinar si un personaje es aceptado en una escuela urbana, usa la fórmula para ingresar en una escuela catedralicia, pero baja el Factor de Dificultad a 9 si el aspirante es ciudadano de la ciudad de la escuela. Si es extranjero, el Factor de Dificultad es 12."
+    },
+    {
+     "p" : "Los maestros no tienen más derechos que los de un ciudadano normal. Un maestro enseña mientras pueda atraer estudiantes y mantenerse en las buenas gracias del gobierno de la ciudad: el podestá en las comunas italianas. Un maestro intentará tener tantos estudiantes como pueda enseñar con competencia (la puntuación de Enseñanza del maestro multiplicada por cinco). Otros maestros pueden abrir sus propias escuelas, y un maestro no tiene voz en el asunto. Los maestros nuevos suelen intentar quitar estudiantes a los demás, y el podestá solo interviene si estos enfrentamientos estallan en violencia."
+    },
+    {
+     "p" : "Las escuelas municipales interesan sobre todo a los magi herméticos con inclinación por aprender derecho civil. Aunque el Código de Hermes prohíbe a los magi interferir con los mundanos, sería ridículo pensar que los magi no tratan con ellos. Algunos magi se interesan por las prácticas jurídicas mundanas, sobre todo cuando invaden sus alianzas y sus propiedades de renta. Asistir a las escuelas urbanas cuesta menos —un cuarto o un tercio de una libra mítica al año— y el magus que asiste no tiene que vivir con los estudiantes ni jurar un juramento de matrícula (un juramento formal prestado a un maestro para ser su estudiante). El único inconveniente es superar los aspectos negativos del Don de un magus."
+    },
+    {
+     "p" : [
+      "Un hada de la ciudad ha echado una maldición sobre una escuela urbana, que convierte a los estudiantes en perros por la noche. Transformados, salen de sus casas y se congregan en la casa del maestro antes de vagar por las calles. El maestro cree que sus alumnos están malditos por un demonio, pero todos los intentos de los exorcistas por detener las transformaciones han fracasado. Los perros son una molestia, pero el maestro espera que la maldición pase con el tiempo. Hace poco mataron a uno de los perros. Al amanecer, el cadáver volvió a transformarse en el cuerpo del hijo de uno de los nobles menores de la ciudad, que ha acusado al maestro de brujería y asesinato. La esposa del maestro suplica a los personajes que ayuden a liberar al maestro encarcelado, proclamando su inocencia. La investigación puede revelar la maldición del hada, con la que los personajes deberían lidiar para concluir con éxito la aventura."
+     ],
+     "caja" : "Semilla de historia: una plaga de perros"
+    }
+   ],
+   "id" : "d-urbanas"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Instructores privados"
+    },
+    {
+     "p" : "Hay muchos instructores privados en Europa Mítica: hombres y algunas mujeres que se ganan la vida trabajando para un mecenas, normalmente instruyendo a sus hijos o a miembros de su corte. Los maestros suelen ser hombres de universidad que han recibido una educación pero no han obtenido una licencia para enseñar en una universidad. También son juristas y abogados jóvenes que complementan sus ingresos como tutores privados. Los reyes contratan a maestros de más edad para instruir a sus hijos, enseñándoles modales además de las nociones básicas de la lectura. La idea del caballero cortés —que los príncipes deben formarse en las letras además de en la guerra— gana aceptación social."
+    },
+    {
+     "p" : "Los instructores privados son también el tipo de maestro más común en una alianza hermética. Libre de los lazos de la escuela catedralicia o de la universidad, tiene libertad para proseguir sus propios estudios mientras gana unos ingresos estables enseñando Latín y Artes Liberales a los aprendices. Con algo de instrucción también podría enseñar Teoría Mágica y otras Habilidades Arcanas, y la mayoría de las bibliotecas de las alianzas contienen libros que le ayudan en su aprendizaje inicial."
+    },
+    {
+     "p" : "No hay una Virtud específica para un personaje que desee ser instructor privado. Cualquier personaje maestro del narrador comprado con los puntos de construcción de la alianza se considera un instructor privado (ArM5, página 72). Los jugadores que deseen que su personaje sea instructor privado deben crear un personaje con la educación adecuada y simplemente determinar quién es su empleador. El personaje tendrá que trabajar para su empleador dos estaciones de cada año. Los personajes que quieran hacerse instructores privados durante la partida pueden seguir las reglas que se indican a continuación."
+    }
+   ],
+   "n" : "Instructores privados",
+   "id" : "d-privados",
+   "pags" : "87"
+  },
+  {
+   "n" : "Traducciones",
+   "bloques" : [
+    {
+     "h" : "Traducciones"
+    },
+    {
+     "p" : "En el siglo XII se recuperaron muchísimas obras perdidas del saber filosófico gracias al hábil oficio de diversos traductores que trabajaban en Occidente. Las preferidas con mucho fueron las obras de Aristóteles, cuyas obras recién traducidas fueron llamadas el Nuevo Aristóteles por los líderes escolásticos. Se tradujo también un gran cuerpo de otros textos, la mayoría de los cuales se creían escritos por Aristóteles pero en realidad eran comentarios de otros autores a las obras del Filósofo. España es el centro de las obras traducidas del árabe, Italia y Constantinopla lo son de los textos griegos, y Sicilia es famosa por ambas."
+    },
+    {
+     "p" : "Traducir textos académicos es sumamente difícil. El traductor tiene que conocer las distinciones entre los diferentes significados de las palabras comunes; por ejemplo, la palabra griega para «pero» puede traducirse por varias palabras latinas que significan cosas ligeramente distintas. Debe además inventar palabras nuevas para las extranjeras y tratar de captar ideas complicadas con palabras que no estaban hechas para expresar el mismo concepto. Por ello, las traducciones requieren tiempo y una considerable habilidad."
+    },
+    {
+     "p" : "Para traducir un texto de una lengua a otra, un personaje tiene que hablar con fluidez ambas lenguas, lo que exige puntuaciones de al menos 5. Debe tener además un mínimo de 2 en Artes Liberales, ya que las traducciones del latín al griego y del latín al árabe usan dos escrituras y alfabetos distintos. Con Artes Liberales 1 es posible traducir un texto a una lengua que use el mismo alfabeto, por ejemplo del latín al inglés. Aunque no es una práctica común, se han dado casos en que un mecenas encarga que se traduzcan textos latinos populares a su lengua nativa."
+    },
+    {
+     "p" : "Traducir un tractatus lleva una estación. Para traducir una summa, el personaje acumula un número de puntos igual a su puntuación de Comunicación + Lengua, usando la Lengua de la que traduce, no a la que traduce. Cuando los puntos acumulados igualan el nivel de la summa, el texto queda traducido. Los textos traducidos ven reducida su Calidad en 2: uno por las diferencias de lengua y otro por las diferencias culturales. Si el personaje solo tiene las cualificaciones mínimas para traducir (Griego 5, Latín 5, Artes Liberales 2 para un texto griego), los textos traducidos ven reducida su Calidad en 1. Si el traductor domina con elegancia ambas lenguas (Lengua 6), la Calidad del texto traducido no se reduce por las diferencias de lengua. Si el personaje no ha vivido en la cultura de la que se traduce el texto —no tiene un Conocimiento de (Área) de al menos 3—, la copia traducida pierde 1 punto de Calidad. Así, si un personaje tiene Griego 6, Latín 6, Artes Liberales 2 y Conocimiento de Grecia 3, puede traducir textos griegos al latín sin reducción en las puntuaciones de Calidad de los textos."
+    },
+    {
+     "p" : "Los textos sobre las Artes herméticas traducidos por magi son más fáciles, pues muchos de los conceptos y teorías ya le resultan familiares al traductor. El latín es la lengua original de la Orden de Hermes, pero existen traducciones griegas en el este de Europa Mítica y copias árabes en el Levante y en zonas del sur de Italia y de España. Se aplican las reglas anteriores, pero la Calidad solo se reduce en 1 si el traductor tiene las puntuaciones mínimas de lengua, y no es necesario haber vivido en la cultura de la lengua del autor original."
+    }
+   ],
+   "id" : "d-traducciones",
+   "pags" : "87"
+  },
+  {
+   "pags" : "87-88",
+   "id" : "d-musulmanas",
+   "n" : "Escuelas musulmanas",
+   "bloques" : [
+    {
+     "h" : "Escuelas musulmanas"
+    },
+    {
+     "p" : "En general, la cultura islámica tiene en más alta estima el saber que sus vecinos occidentales, aunque esto está cambiando en el siglo XIII. El Profeta dijo: «Adquirir conocimiento es una obligación para todo musulmán», y la sociedad islámica medieval lo asume por completo. Los musulmanes piensan desde hace tiempo que la población debe ser educada, una idea todavía ajena a los occidentales, y tienen una larga historia de instituciones educativas para atender esa necesidad. Los pensadores musulmanes debaten la importancia de la fe, la razón y las ideas de los filósofos antiguos con tanta vehemencia como los filósofos occidentales, aunque en general parecen más tolerantes con las ideas ajenas a su fe que sus equivalentes occidentales. No es universal. El escritor del siglo XI al-Ghazali rechazó con firmeza las ideas de Aristóteles, Platón y Sócrates en su libro «La incoherencia de los filósofos», afirmando que los antiguos griegos eran infieles cuyas ideas eran dañinas para los creyentes. En el siglo XII, Averroes refutó las afirmaciones de al-Ghazali en su libro «La incoherencia de la incoherencia», pero esto no puso fin al debate entre los eruditos musulmanes."
+    },
+    {
+     "p" : "Lo ideal es que todo niño musulmán reciba una educación. A los siete años, los niños se reúnen en casa de un maestro, que es siempre un hombre religioso, y se sientan a sus pies para memorizar el Corán. No toman apuntes ni hacen sus propias copias, sino que escuchan y recitan las lecciones diarias. Las lecciones se imparten siempre en árabe, y los alumnos aprenden los fundamentos de la gramática y la retórica además de la instrucción religiosa. Los maestros se financian de forma privada, y es la comunidad quien paga su salario, no los padres de cada alumno. Repartir la carga económica entre toda la comunidad la hace más llevadera para cada familia y permite que la mayoría de los niños obtengan las bases de la lectura y la escritura. En la realidad, no todos los niños van a la escuela. Las familias más pobres llevan a sus hijos al negocio familiar en lugar de enviarlos a la escuela. En comparación con la sociedad occidental, sin embargo, muchos más campesinos corrientes saben leer y escribir."
+    },
+    {
+     "p" : "La enseñanza superior en el mundo musulmán refleja la estructura universitaria, sin los episodios recurrentes de violencia y disturbios. Tiene además una tradición mucho más larga, pues existe desde el siglo X como extensión educativa del poder político del califa reinante. La escuela, llamada madrasa, está unida a una mezquita y dirigida por líderes religiosos. La madrasa está dotada de forma privada, a veces con la tumba del fundador dentro de ella, y se sostiene con las cuotas de los estudiantes. Jami’at al-Qarawiyyin, en Marruecos, es la madrasa más antigua que existe, mientras que la Casa de la Sabiduría (Bayt al-Hikma) de Bagdad es la más famosa. La Casa de la Sabiduría es un centro de traducción al árabe de textos sirios, persas y griegos, centrado en la ciencia. Históricamente, la Casa de la Sabiduría es destruida en 1258 por los mongoles invasores."
+    },
+    {
+     "p" : "Los maestros de las madrasas siguen una organización religiosa, lo que evita muchas de las tensiones que hay en las universidades occidentales entre los maestros y los cancilleres de las catedrales, los obispos y los señores seculares. Los estudiantes comienzan sus estudios en el curso hifz, memorizando el Corán si aún no lo han hecho, y continúan después con los cursos de ‘alim. Los estudiantes de ‘alim estudian Artes Liberales, Derecho islámico y Teología islámica, además de cursos opcionales de Latín, Griego, Medicina e historia musulmana. Otros intereses académicos son la filosofía natural, la magia natural, la alquimia, la astrología y la adivinación, todos ellos considerados temas adecuados de la exploración erudita. No se conceden licencias ni títulos, aunque los estudiantes musulmanes estudian el mismo tiempo que los occidentales. Al terminar sus estudios, el estudiante es aceptado como erudito y puede enseñar en una madrasa o desempeñar otros cargos religiosos."
+    },
+    {
+     "p" : "Los eruditos musulmanes se interesan mucho más por la ciencia y la religión occidentales que los occidentales por las suyas. No es raro encontrar a un ‘alim (erudito) musulmán versado en Teología cristiana o dispuesto a debatir puntos teológicos con un clérigo. Su aceptación de los extranjeros los convierte en focos de los textos traducidos, pues traducen los libros de la antigua Grecia al árabe y al latín. Pocas otras instituciones académicas traducen textos, aunque algunas escuelas catedralicias empiezan a hacerlo. Los escritos de Aristóteles están al alcance de los eruditos musulmanes desde el siglo VI, lo que los hace más aristotélicos en sus opiniones que sus equivalentes occidentales, pues han rechazado muchas ideas platónicas y neoplatónicas en favor de los argumentos del Filósofo."
+    }
+   ]
+  },
+  {
+   "id" : "d-judias",
+   "n" : "Escuelas judías",
+   "bloques" : [
+    {
+     "h" : "Escuelas judías"
+    },
+    {
+     "p" : "La educación judía se detalla suficientemente en el suplemento de Ars Magica «Realms of Power: The Divine» (página 132) y aquí solo recibirá un resumen para que el cuadro quede completo. Como las escuelas musulmanas, las escuelas judías son cerradas, dirigidas por y para miembros de la comunidad judía. Los musulmanes son más tolerantes con los estudiantes extranjeros que las escuelas judías, lo que no sorprende si se considera el trato que los judíos han recibido a manos de cruzados y reyes."
+    },
+    {
+     "p" : "Los estudiantes judíos reciben su instrucción del rabino local, en una escuela llamada yeshivá, aprendiendo gramática e instrucción judía mediante el estudio del Talmud y la Mishná. Los estudiantes son varones y suelen estudiar con un compañero. Un maestro o un estudiante avanzado trabaja con ellos, ofreciendo una enseñanza más personalizada que la habitual en las instituciones medievales. Se pueden encontrar grandes yeshivás en Córdoba y Granada, así como en otras populares ciudades españolas. Son también famosas las yeshivás de Arlés, en el sur de la Provenza, y de Narbona, en Cataluña."
+    },
+    {
+     "p" : "La erudición judía ha dado muchas figuras importantes en el estudio de la filosofía. Domina el grupo Maimónides (rabino Moisés ben Maimón), que escribió «Guía de perplejos» en 1190 y la terminó 14 años antes de su muerte. Es una gran summa sobre filosofía y teología judías, muy imbuida de ideas aristotélicas, y ha provocado controversia entre los eruditos judíos. Traducida del árabe al hebreo por Samuel ibn Tibbon, ha hecho que los judíos franceses y alemanes, que aún no han leído al Nuevo Aristóteles, discutan con vehemencia con sus colegas españoles. Han tachado a Maimónides de hereje y han arrojado sospechas sobre todas sus obras escolásticas. Esta controversia maimonidiana empeorará cuando el libro se traduzca al latín."
+    }
+   ],
+   "pags" : "88-89"
+  },
+  {
+   "pags" : "88",
+   "id" : "d-fe",
+   "bloques" : [
+    {
+     "h" : "Fes en guerra"
+    },
+    {
+     "p" : "El respeto de los eruditos por la educación y el saber les permite discutir abiertamente de teología con quienes se oponen a sus respectivas fes. Debido a la exaltación de la razón, los hombres de escuela creen poder convertir a los paganos inteligentes mediante argumentos lógicos. Esto ha dado lugar a varios libros que explican por qué una fe determinada es la «correcta». Los personajes pueden participar en estos debates, motivados por el amor a su Dios o por la fama que reportan tales intercambios. Cristianos, musulmanes y judíos participan en estos diálogos."
+    },
+    {
+     "p" : "Un personaje puede escribir un libro que argumente contra una fe, usando su comprensión de su propia fe y sus postulados sobre la falsedad de la fe opuesta. Debe tener una puntuación en Teología, referida a su propia fe, y una puntuación en la Habilidad Teología de la otra fe. Por ejemplo, un filósofo cristiano necesita una puntuación en Teología y en Teología islámica para escribir un libro sobre los errores de los musulmanes. El tema de ese libro es siempre la Teología que profesa el autor, la que defiende. Se pueden escribir tanto summae como tractatus, con las reglas habituales para escribir esa clase de libros (ArM5, página 165). Sin embargo, el personaje debe hacer la media de las puntuaciones de las dos Habilidades de Teología para determinar el nivel máximo de la summa, o el número de tractatus que puede escribir con argumentos contra otra fe."
+    },
+    {
+     "p" : "Los personajes pueden también participar en disputationes teológicas con eruditos de otra religión. Determina qué Teología (cristiana, islámica, judaica) se tratará para decidir qué Habilidad usar al calcular los totales de las disputationes (véase el capítulo siete: Universidades)."
+    },
+    {
+     "p" : "Convertir al oponente es raro, pero desafiarlo ya es de por sí loable. Siempre que un personaje intenta una empresa así, recibe el doble de la cantidad normal de puntos de experiencia de Reputación académica."
+    }
+   ],
+   "n" : "Fe contra fe: libros y disputas"
+  },
+  {
+   "n" : "Conseguir un puesto de enseñanza",
+   "bloques" : [
+    {
+     "h" : "Conseguir un puesto de enseñanza"
+    },
+    {
+     "p" : "Una educación formal no garantiza trabajo. A pesar de los elogios de los maestros, la mayoría de la gente es contratada por su rango social, su linaje y su red de conocidos. Los empleadores prefieren dar el puesto a los hijos de sus amigos antes que a otros candidatos, quizá mejor cualificados. Los clérigos lo tienen más fácil, pues la Iglesia asume cierta responsabilidad por sus miembros. Para los laicos, encontrar empleo puede resultar frustrante, con una competencia feroz y rechazos imprevistos. Hasta la Orden de Hermes sigue prácticas de contratación parecidas."
+    },
+    {
+     "p" : "Lo mejor es resolver la búsqueda de empleo de cualquier personaje jugador mediante una historia, y no con una tirada de dado. Esa historia consistiría en viajar a la zona y conocer al posible empleador y a su personal actual. Este se interesa por la formación académica del personaje, pero más aún por su carácter moral, su lealtad y su círculo de amistades. Cenará con él y lo observará mientras se mueve por la corte o la casa, y presenciará su trato con los demás cortesanos. Las entrevistas herméticas pueden ser aún más extrañas. ¿Participan los magi en la simple contratación de un escriba, o se deja esa decisión al autócrata de la alianza? Las alianzas y las auras mágicas atraen a criaturas y personajes singulares, y el aspirante podría asombrarse ante la abigarrada tripulación de empleados que se reúne en una alianza típica."
+    },
+    {
+     "p" : "Por el contrario, una compañía puede decidir que otras historias son más divertidas y preferir confiar a una tirada de dado las posibilidades de empleo de un personaje. En ese caso, el jugador debe hacer que su personaje dedique una estación a buscar trabajo y luego realizar una tirada de Presencia + Habilidad apropiada + dado de estrés contra un Factor de Dificultad variable según el puesto deseado. La Habilidad apropiada depende del tipo de empleo que se busque. Algunos ejemplos son Enseñanza para un puesto docente en una escuela municipal o secular, Profesión: Escriba para un trabajo de copista, y Artes Liberales, Filosofía o Teología para un puesto en una universidad o escuela catedralicia (según la facultad en la que se aspire a enseñar). Los términos universitarios se explican por completo en el capítulo siguiente, y se ofrecen aquí para facilitar la consulta futura."
+    },
+    {
+     "p" : "El jugador puede añadir +1 a su tirada si tiene una Virtud menor de Estatus social o una Virtud general que represente educación, privilegio o prestigio, y +3 si es una Virtud mayor de Estatus social. Solo se permite una bonificación basada en Virtudes. Se suma la mejor Reputación académica positiva del personaje y se resta su peor Reputación académica negativa. Si la tirada tiene éxito, el personaje ha encontrado un empleo remunerado. Si falla, la estación se pierde. Si resulta una pifia, la estación se pierde y el personaje sufre una Herida media o una mala Reputación al ser rechazado por el empleador."
+    },
+    {
+     "f" : "Conseguir un puesto de clérigo: Presencia + Habilidad apropiada + buena Reputación académica + bonificación por Virtudes – mala Reputación académica + dado de estrés vs. Factor de Dificultad variable"
+    },
+    {
+     "tabla" : {
+      "t" : "Conseguir un puesto de clérigo (p. 89)",
+      "cab" : [
+       "Factor de Dificultad",
+       "Puesto"
+      ],
+      "filas" : [
+       [
+        "12",
+        "Jurista secular, copista"
+       ],
+       [
+        "15",
+        "Maestro municipal, monástico o de la corte real"
+       ],
+       [
+        "18",
+        "Magister in artibus, doctor en (facultad) o maestro de escuela catedralicia"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "Los puestos de magister in artibus y de doctor en (facultad) exigen que el aspirante posea la licencia correspondiente. Para enseñar en una escuela monástica es necesario ser monje."
+    }
+   ],
+   "id" : "d-puesto",
+   "pags" : "89"
+  }
+ ],
+ "fuente" : "«Art & Academe» (Atlas Games, 2008; © Trident, Inc. d/b/a Atlas Games)",
+ "es" : true
+}

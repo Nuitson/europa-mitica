@@ -5,7 +5,7 @@
    inglés, literal; las fichas de los demonios ya están, traducidas, en el Bestiario (reino infernal). «Realms of Power: The Infernal» (Atlas Games, 2006;
    © Trident, Inc. d/b/a Atlas Games). */
 import { h } from '../base.js';
-import { destino, enLibro } from '../libroguia.js';
+import { destino, enLibro, fetchLibro } from '../libroguia.js';
 import { page } from '../views.js';
 import { tablaDe } from './tradiciones.js';
 import { CALC as CA } from './ricalc_a.js';
@@ -14,10 +14,11 @@ import { CALC as CC } from './ricalc_c.js';
 import { CALC as CD } from './ricalc_d.js';
 import { CALC as CE } from './ricalc_e.js';
 import { CALC as CF } from './ricalc_f.js';
+import { resaltarDudosos } from '../dudosos.js';
 
 const GRUPOS = [['a', 'El reino infernal: auras, regiones y vis (introducción y cap. 1)', CA], ['b', 'Pecado, el Diablo y los demonios (caps. 2 a 4)', CB], ['c', 'Los demonios en la saga y las bestias corruptas (caps. 5 a 8)', CC], ['d', 'Personajes infernales (cap. 9)', CD], ['e', 'Maleficia, Ars Goetia y magia negra (caps. 10 a 12)', CE], ['f', 'Tradiciones infernales (cap. 13)', CF]];
 let DATOS = null;
-const cargar = () => DATOS || (DATOS = Promise.all(GRUPOS.map(g => fetch('data/ri-' + g[0] + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))
+const cargar = () => DATOS || (DATOS = Promise.all(GRUPOS.map(g => fetchLibro('data/ri-' + g[0] + '.json')))
   .catch(e => { DATOS = null; throw e; }));
 
 function texto(S) {
@@ -40,9 +41,10 @@ function viewReinoInfernal(k) {
   document.title = 'El Reino Infernal — Europa Mítica';
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
   page.append(h('h1', { class: 'doc-title', text: 'El Reino Infernal' }),
-    h('p', { class: 'doc-blurb', text: 'El libro «Realms of Power: The Infernal», con su texto (en inglés, literal) y calculadoras: las auras, regiones y vis infernales, el pecado y la tentación, el Diablo y los demonios, los demonios en la saga, los personajes infernales, los maleficia, el Ars Goetia, la magia negra y las tradiciones infernales. Las fichas de los demonios están en el Bestiario (reino infernal); sus hechizos, en el catálogo; y sus Virtudes y Defectos, en el compendio.' }), area);
+    h('p', { class: 'doc-blurb', id: 'libro-blurb', text: 'El libro «Realms of Power: The Infernal», con su texto (en inglés, literal) y calculadoras: las auras, regiones y vis infernales, el pecado y la tentación, el Diablo y los demonios, los demonios en la saga, los personajes infernales, los maleficia, el Ars Goetia, la magia negra y las tradiciones infernales. Las fichas de los demonios están en el Bestiario (reino infernal); sus hechizos, en el catálogo; y sus Virtudes y Defectos, en el compendio.' }), area);
   area.appendChild(h('p', { class: 'note', text: 'Cargando…' }));
   return cargar().then(Ds => {
+    const bl = document.getElementById('libro-blurb'); if (bl && Ds.every(D => D.es)) bl.textContent = bl.textContent.replace('(en inglés, literal)', '(traducido al castellano)'); resaltarDudosos(area, 'ri');
     const L = [];
     Ds.forEach((D, i) => (D.sec || []).map(t => enLibro('ri', t)).filter(Boolean).forEach(t => L.push({ t, g: GRUPOS[i], D }))); // sin lo que se fue a las guías (libroguia.js)
     if (!L.length) { area.replaceChildren(h('p', { class: 'note', text: 'Todavía no hay pestañas.' })); return; }

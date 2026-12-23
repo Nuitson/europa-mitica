@@ -1,0 +1,1733 @@
+{
+ "fuente" : "«Lords of Men» (Atlas Games, 2011; © Trident, Inc. d/b/a Atlas Games)",
+ "sec" : [
+  {
+   "bloques" : [
+    {
+     "p" : "El eje de Ars Magica es contar historias, y el campo de batalla no es una excepción. Este capítulo ofrece reglas para reunir ejércitos y librar batallas con los personajes jugadores en el centro de la acción, de modo que su determinación y su espíritu combativo decidan el resultado de la jornada."
+    },
+    {
+     "h" : "Ejércitos medievales"
+    },
+    {
+     "p" : "En toda Europa Mítica, los ejércitos se componen de tropas que pertenecen a las mismas grandes categorías. Los caballeros son las tropas mejor armadas y, a menudo, las mejor entrenadas del campo de batalla. Los sargentos son caballería más ligera: soldados profesionales a sueldo de un noble o de un señor rico."
+    },
+    {
+     "p" : "La infantería es la base sobre la que se construyen las formaciones, mientras que los arqueros hacen dudar incluso a las tropas más rápidas y mejor pertrechadas. Las levas son los soldados más humildes y escasos, reclutados casi siempre a toda prisa y mal equipados. También aportan la mano de obra en las operaciones de asedio. El tren de bagaje reúne a cocineros, escribanos, esposas, niños, sacerdotes, cirujanos y armeros: todo lo que el ejército necesita para sostenerse en campaña."
+    },
+    {
+     "p" : "Los personajes sufren un modificador de –1 a las Condiciones de Vida por cada año en el que pasen al menos una estación en un ejército en campaña. Tras un año entero en un ejército en campaña, los personajes deben hacer una tirada de evitar enfermedades según Art & Academe, página 46."
+    },
+    {
+     "p" : "Es importante que un capitán lleve al campo una mezcla de unidades. De cada diez unidades, un capitán suele procurar desplegar dos de caballería, tres de arqueros, tres de infantería y dos de levas."
+    },
+    {
+     "p" : "Por cada diez unidades del ejército (redondeando hacia arriba), el ejército necesita además una unidad de bagaje. Por cada unidad de bagaje que falte respecto de la cantidad exigida (por ejemplo, si se pierden unidades de bagaje en la batalla), los personajes que dirigen el ejército sufren una penalización de –1 a cualquier total basado en su Habilidad de Liderazgo."
+    },
+    {
+     "p" : "El número total de grupos de combate del ejército (véase más adelante) es importante y conviene anotarlo para usarlo después."
+    },
+    {
+     "h" : "Reunir un ejército"
+    },
+    {
+     "p" : "Los ejércitos se nutren de tres fuentes principales. El núcleo del ejército de un noble procede de su casa y de sus vasallos. Se complementa con mercenarios. Los señores que gobiernan una región pueden además obtener fuerzas adicionales de sus aliados."
+    },
+    {
+     "c" : "Vasallos"
+    },
+    {
+     "p" : "El tamaño y la composición de las fuerzas que un señor puede reunir varían por toda Europa Mítica, pero la tabla siguiente muestra el número medio de grupos de combate estándar (cada uno de cinco hombres plenamente equipados) que pueden reunirse en las regiones fuertemente feudales."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Título",
+       "Caballeros",
+       "Sargentos",
+       "Infantería y arqueros",
+       "Levas (en sus propias tierras)"
+      ],
+      "t" : "Vasallos: grupos de combate estándar que puede reunir un señor",
+      "filas" : [
+       [
+        "Noble terrateniente pobre o medio",
+        "0",
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "Noble terrateniente rico",
+        "1",
+        "1",
+        "10",
+        "10"
+       ],
+       [
+        "Gran barón",
+        "4",
+        "4",
+        "40",
+        "40"
+       ],
+       [
+        "Conde",
+        "10",
+        "10",
+        "100",
+        "100"
+       ],
+       [
+        "Duque",
+        "25",
+        "25",
+        "150",
+        "150"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "Hay que tener en cuenta que el elemento de caballería de estas fuerzas puede renovarse durante una guerra. Por ejemplo, si un señor tiene seis caballeros en su casa y cinco de ellos mueren en una carga de caballería que sale mal, el señor puede nombrar sin más a sus sustitutos, lo que no le cuesta dinero. Las levas de campesinos pueden renovarse de manera similar, si el señor consigue reclutar más campesinos fuera de sus tierras."
+    },
+    {
+     "p" : "El mando de los ejércitos vasallos se ve entorpecido por las tradiciones, como el tiempo que la tropa debe permanecer en el campo o la distancia a la que puede alejarse de su hogar. Muchos señores permiten a sus vasallos pagar una tasa, llamada escudaje, en lugar de acudir a la llamada. Eso permite al señor contratar mercenarios, que son más caros pero ofrecen mayor flexibilidad estratégica."
+    }
+   ],
+   "pags" : "102",
+   "n" : "Ejércitos y vasallos",
+   "id" : "d-ejercito"
+  },
+  {
+   "n" : "Aliados y Affinity",
+   "id" : "d-aliados",
+   "bloques" : [
+    {
+     "c" : "Aliados"
+    },
+    {
+     "p" : "Un personaje que tenga un aliado o un agente por una Virtud o por un suceso de la historia puede reclamar las fuerzas de ese aliado o agente, con la aprobación de la compañía."
+    },
+    {
+     "c" : "Affinity"
+    },
+    {
+     "p" : "Un personaje que actúa como líder de una región puede valerse de su autoridad personal y de su carisma para atraer a nobles menores a su hueste. Estos aliados esperan ser bien tratados tras la victoria, y sus exigencias políticas pueden convertirse después en ganchos de historia. El éxito del personaje al atraer a otros nobles a su estandarte se representa multiplicando sus fuerzas vasallas básicas (antes de considerar el escudaje o los mercenarios) por una cierta proporción. El resultado suele proporcionar tropas adicionales que apoyan a las suyas."
+    },
+    {
+     "p" : "Un personaje que desee pedir apoyo a sus aliados hace una tirada simple de Presencia + Liderazgo + puntuación de Affinity y busca el resultado —que corresponde a la proporción por la que se multiplica su fuerza básica— en la tabla de tropas aliadas."
+    },
+    {
+     "h" : "Tabla de tropas aliadas"
+    },
+    {
+     "p" : "La proporción de la tabla siguiente se aplica como modificador al tamaño del ejército vasallo del propio noble. Para que quede claro: un personaje debe sacar más de 12 para reunir fuerzas aliadas que superen su propia fuerza básica."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Total",
+       "Proporción"
+      ],
+      "t" : "Tabla de tropas aliadas",
+      "filas" : [
+       [
+        "6",
+        "La mitad"
+       ],
+       [
+        "12",
+        "Igual"
+       ],
+       [
+        "18",
+        "Doble"
+       ],
+       [
+        "24",
+        "Triple"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "La tabla siguiente sugiere modificadores a esta tirada."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Situación",
+       "Modificador"
+      ],
+      "filas" : [
+       [
+        "Reunir un ejército en invierno",
+        "–3"
+       ],
+       [
+        "Reunir un ejército en época de cosecha",
+        "–1"
+       ],
+       [
+        "El mismo señor reunió un ejército la estación anterior",
+        "–3"
+       ],
+       [
+        "El mismo señor reunió un ejército antes en el mismo año (no acumulable con la estación anterior, arriba)",
+        "–1"
+       ],
+       [
+        "Reunir un ejército durante una cruzada activa",
+        "–3"
+       ],
+       [
+        "El señor tiene la Virtud Rico",
+        "+1"
+       ],
+       [
+        "El señor tiene el Defecto Pobre",
+        "–1"
+       ],
+       [
+        "El señor tiene la Virtud Alentador",
+        "+3"
+       ],
+       [
+        "El señor tiene el Defecto Subordinados Complicados",
+        "–2"
+       ],
+       [
+        "Las tierras de la Affinity están amenazadas",
+        "+1"
+       ],
+       [
+        "El señor está en rebeldía contra su propio señor natural",
+        "–2"
+       ],
+       [
+        "El señor tiene una Virtud social Mayor",
+        "+3"
+       ],
+       [
+        "El señor tiene una Virtud social Menor",
+        "+1"
+       ],
+       [
+        "El señor tiene un Defecto social Menor",
+        "–1"
+       ],
+       [
+        "El señor tiene un Defecto social Mayor",
+        "–3"
+       ],
+       [
+        "La promesa de riquezas o de un título (el botín de una ciudad, por ejemplo)",
+        "+3"
+       ]
+      ],
+      "t" : "Modificadores a la tirada de aliados"
+     }
+    }
+   ],
+   "pags" : "102-103"
+  },
+  {
+   "id" : "d-merc",
+   "n" : "Mercenarios y presupuesto",
+   "pags" : "103-104",
+   "bloques" : [
+    {
+     "h" : "Presupuesto para mercenarios"
+    },
+    {
+     "p" : "Vivir al borde mismo de la insolvencia es algo que se espera del estilo de vida noble. Por fortuna, los nobles ven la contratación de mercenarios como una manera apropiada de mostrar su riqueza, de modo que pueden contratarlos con el dinero que suele gastarse en los lujos de la vida, como las buenas comidas y los entretenimientos. Esto no rebaja el nivel de vida del señor, aunque puede inquietar a los personajes dependientes de su casa. En tiempos de paz, un señor que gasta todo su dinero en soldados se considera un bruto. En tiempos de guerra, el hombre que gasta demasiado de su dinero en cualquier cosa que no sean soldados pasa por un adolescente."
+    },
+    {
+     "p" : "La tabla siguiente muestra la cantidad media de dinero, en libras míticas, que un noble puede gastar en tropas mercenarias según su riqueza."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Noble terrateniente",
+        "0",
+        "2",
+        "5"
+       ],
+       [
+        "Barón",
+        "0",
+        "40",
+        "100"
+       ],
+       [
+        "Conde (earl)",
+        "0",
+        "100",
+        "250"
+       ],
+       [
+        "Duque",
+        "0",
+        "250",
+        "500+"
+       ]
+      ],
+      "t" : "Presupuesto medio para mercenarios (libras míticas)",
+      "cab" : [
+       "Título",
+       "Pobre",
+       "Medio",
+       "Rico"
+      ]
+     }
+    },
+    {
+     "p" : "Los personajes que carecen de dinero sobrante suficiente a veces piden préstamos con su fuente de ingresos como garantía. Un personaje Pobre no puede hacerlo. Un personaje de fortuna media puede pasar a ser Pobre y, a cambio, tomar prestado en moneda cinco veces el presupuesto medio para mercenarios de alguien de su clase. Este préstamo puede saldarse con el botín de guerra o mediante historias."
+    },
+    {
+     "p" : "Un personaje Rico puede pasar a ser de fortuna media y recibir cinco veces la diferencia entre los presupuestos para mercenarios de un rico y de uno medio de su clase, o bien puede pasar a ser Pobre y tomar prestadas cinco veces la cantidad del presupuesto de una persona Rica de su clase."
+    },
+    {
+     "p" : "Hay que tener en cuenta que estas transacciones dependen de que haya un banquero con dinero suficiente para prestar al personaje, o con crédito suficiente para pagar a quienes el personaje quiera pagar, así como (en ambos casos) del poder para cobrarse las tierras del personaje si este incumple el préstamo. Algunos reyes y algunos bancos tienen tanto poder, como los banqueros de la Iglesia. Las transacciones de esta magnitud pueden tardar muchas semanas en completarse, por lo que no son adecuadas para una guerra relámpago."
+    },
+    {
+     "p" : "En la mayoría de las regiones los señores no pueden vender fácilmente sus tierras para conseguir fondos adicionales. En aquellas donde la venta de tierras es posible, la parte del rey en cualquier transacción suele ser tan grande que el valor de tales operaciones resulta dudoso."
+    },
+    {
+     "caja" : "Los artículos de guerra",
+     "p" : [
+      "La Iglesia ha emitido dos proclamas que atañen directamente a la conducción de la guerra. La Paz de Dios (Pax Dei) intenta proteger a ciertas clases de personas que deben quedar libres de violencia: principalmente los pobres, los eclesiásticos y los mercaderes. La Tregua de Dios (Treuga Dei) restringe los días en que puede hacerse la guerra, de modo que los viernes, los domingos, los días santos y la Cuaresma quedan exentos de combate.",
+      "Quebrantar la Pax Dei o la Treuga Dei se considera un acto poco cristiano, igual que la ejecución de prisioneros. Los capitanes que temen por su alma, y quienes piden la bendición de los santos, hacen bien en respetar estos artículos de guerra, pero los caminos más fáciles suelen resultar más atractivos."
+     ]
+    },
+    {
+     "caja" : "Chevauchée",
+     "p" : [
+      "La chevauchée es una táctica que se emplea para debilitar la determinación de una población y para provocar al ejército enemigo a presentar batalla. Se asola el territorio enemigo, se queman las cosechas y se expulsa a la gente de sus tierras hacia la relativa seguridad de las ciudades y los castillos. La chevauchée no solo asegura territorio y provisiones para el ejército que asuela, sino que además se los niega al enemigo. Incluso los ejércitos que defienden pueden dejar destrucción a su paso, pues estropean las cosechas y envenenan los pozos para negárselos al invasor. Esta táctica se usa por toda Europa Mítica y el Levante.",
+      "La tierra sometida a una chevauchée queda expuesta a la enfermedad y al hambre, con los campos arruinados y el ganado y la población por igual pasados a cuchillo. Quienes regresan a una zona así sufren un modificador de –2 a las Condiciones de Vida (además de cualquier modificador existente) en su siguiente tirada de Envejecimiento. En casos extremos, algunas zonas pueden desarrollar un aura Infernal Malévola (véase Realms of Power: The Infernal, páginas 11 y 15)."
+     ]
+    },
+    {
+     "p" : [
+      "La tabla siguiente enumera los costes de los grupos de combate mercenarios típicos."
+     ],
+     "caja" : "Unidades mercenarias"
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Tipo",
+       "Libras míticas",
+       "Valor"
+      ],
+      "filas" : [
+       [
+        "Caballeros",
+        "15",
+        "Costoso"
+       ],
+       [
+        "Sargentos",
+        "5",
+        "Costoso"
+       ],
+       [
+        "Infantería",
+        "2",
+        "Estándar"
+       ],
+       [
+        "Arqueros",
+        "2",
+        "Estándar"
+       ],
+       [
+        "Levas",
+        "1",
+        "Económico"
+       ]
+      ],
+      "t" : "Unidades mercenarias"
+     }
+    },
+    {
+     "p" : [
+      "La Iglesia también puede intentar reunir un ejército para una cruzada. Se financia con sus propias órdenes sagradas, con los vasallos de sus tierras y con la obediencia de quienes viven bajo su protección. Un personaje con la Virtud Clérigo Mayor (véase Realms of Power: The Divine, página 93) se considera que tiene una Affinity igual a la del noble más destacado de su diócesis o sede. Hace una tirada de influencia sagrada (véase Realms of Power: The Divine, página 38) y compara su total con la tabla de tamaño del ejército."
+     ],
+     "caja" : "Cruzados"
+    },
+    {
+     "caja" : "Alianzas",
+     "p" : [
+      "El capítulo cinco de Covenants ofrece pautas para el coste de mantener una fuerza armada. Los precios de las unidades que figuran aquí solo se usan cuando la alianza recluta fuerzas mercenarias adicionales. En ese caso, la alianza está limitada únicamente por la cantidad de dinero que pueda reunir o conjurar."
+     ]
+    }
+   ]
+  },
+  {
+   "pags" : "104-105",
+   "bloques" : [
+    {
+     "h" : "Gestas heroicas"
+    },
+    {
+     "p" : "Las batallas se juegan como una serie de viñetas, cada una con un personaje jugador como fuerza decisiva. El éxito de ese personaje refleja el éxito del ejército en su conjunto."
+    },
+    {
+     "p" : "Estas reglas usan o bien las reglas de combate estándar de ArM5, capítulo 11, o bien las reglas opcionales de combate del capítulo nueve de este libro. Salvo que se indique otra cosa, cada personaje jugador participante es el jefe o la vanguardia de un grupo de combate de combatientes de destreza similar. También debe nombrarse a un comandante general del ejército, que puede ser un personaje jugador o un personaje del narrador."
+    },
+    {
+     "caja" : "Ganar la batalla desde lejos",
+     "p" : [
+      "Estas reglas dan por supuesto que los personajes jugadores desempeñan un papel activo y decisivo en el combate. Cuando no sea así, el narrador debe limitarse a decidir el resultado de la batalla, basándose en dos factores: primero, las exigencias de la historia más amplia en la que se inscribe la batalla; segundo, las acciones que los personajes jugadores hayan emprendido para influir en ella."
+     ]
+    },
+    {
+     "p" : [
+      "Las batallas se desarrollan siguiendo estos pasos:"
+     ],
+     "caja" : "El curso de la batalla"
+    },
+    {
+     "l" : [
+      "1. Los comandantes determinan la Ventaja territorial.",
+      "2. Se determina y se asigna el modificador de Peso numérico.",
+      "3. El narrador asigna y resuelve como un encuentro de combate un evento de batalla para cada personaje jugador participante, por turno. Tras cada evento de batalla se cuentan las bajas de ambos bandos y, opcionalmente, se vuelve a calcular el modificador de Peso numérico.",
+      "4. Se decide la victoria y se describe el desenlace de la batalla."
+     ]
+    },
+    {
+     "p" : [
+      "Los personajes con ciertos estatus o Virtudes, como Caballero Banneret o Capitán Mercenario, tratan siempre a su compañía como un único grupo de combate, sea cual sea el modificador de Peso numérico."
+     ],
+     "caja" : "Caballeros banneret y capitanes mercenarios"
+    },
+    {
+     "h" : "Ventaja territorial"
+    },
+    {
+     "p" : "Antes de la batalla, ambos ejércitos compiten por la ventaja territorial generando un Total de despliegue mientras despliegan sus fuerzas."
+    },
+    {
+     "f" : "Total de despliegue: Inteligencia + Conocimiento de la zona + dado de estrés"
+    },
+    {
+     "p" : "Si lo desea, el comandante de un ejército puede encargar a un lugarteniente que determine el mejor terreno. En ese caso, es el lugarteniente quien genera el Total de despliegue. Si el comandante no está conforme con el consejo de su lugarteniente, puede generar entonces su propio Total de despliegue. Sin embargo, si lo hace, el comandante debe usarlo, aunque sea más bajo que el de su lugarteniente."
+    },
+    {
+     "p" : "La ventaja territorial se calcula al comienzo de la batalla a partir de los Totales de despliegue de cada bando, y no cambia hasta que uno de los dos abandona el campo."
+    },
+    {
+     "f" : "Ventaja territorial: Total de despliegue – Total de despliegue del enemigo"
+    },
+    {
+     "p" : "Los narradores deben designar rasgos concretos del campo de batalla (una capilla, una serie de colinas, un puente, etc.). Estos proporcionan los escenarios de los eventos de batalla. También deben tenerse en cuenta las auras sobrenaturales presentes. Las auras Infernales, por ejemplo, tienen efectos dañinos e insidiosos que hacen que las heridas se abran con más facilidad o que se favorezca el maltrato de los prisioneros (véase Realms of Power: The Infernal, página 10)."
+    },
+    {
+     "h" : "Usar la magia para obtener ventaja"
+    },
+    {
+     "p" : "La magia ayuda a conseguir la ventaja territorial, por ejemplo desorientando a las tropas enemigas con una niebla, desviando un arroyo para facilitar una marcha forzada o incluso alterando los desniveles del propio campo de batalla. Suma la mayor magnitud de cualquier hechizo empleado para afectar al terreno o al despliegue de las tropas al Total de despliegue del bando aliado."
+    },
+    {
+     "h" : "Peso numérico"
+    },
+    {
+     "p" : "El tamaño de un ejército se mide en grupos de combate estándar de cinco individuos. Si el ejército de la compañía supera en número al ejército enemigo, la compañía obtiene una bonificación a los totales de evento generados durante esta batalla. Si la ventaja es del enemigo, la compañía sufre una penalización. La magnitud de estas bonificaciones y penalizaciones se determina con la tabla que comienza en lo alto de la columna siguiente."
+    },
+    {
+     "tabla" : {
+      "t" : "Peso numérico (Weight of Numbers)",
+      "filas" : [
+       [
+        "1:1",
+        "ninguna"
+       ],
+       [
+        "3:2",
+        "±1"
+       ],
+       [
+        "2:1",
+        "±2"
+       ],
+       [
+        "3:1",
+        "±3"
+       ],
+       [
+        "4:1",
+        "±4"
+       ]
+      ],
+      "cab" : [
+       "Proporción entre los tamaños de los ejércitos (redondeada a la baja)",
+       "Bonificación/penalización"
+      ]
+     }
+    },
+    {
+     "p" : "Esta bonificación se calcula al comienzo de la batalla, pero debe recalcularse durante ella para tener en cuenta las bajas de ambos bandos."
+    }
+   ],
+   "id" : "d-despliegue",
+   "n" : "Ventaja territorial y peso numérico"
+  },
+  {
+   "id" : "d-eventos",
+   "n" : "Eventos de batalla",
+   "pags" : "105-107",
+   "bloques" : [
+    {
+     "h" : "Eventos de batalla"
+    },
+    {
+     "p" : "Los eventos de batalla representan los puntos de acción decisivos durante la batalla. Son los momentos heroicos que los veteranos y los cronistas relatarán cuando la batalla haya terminado."
+    },
+    {
+     "p" : "El narrador decide cómo se espacian estos eventos de batalla. Distintos eventos pueden tener lugar con unos minutos de diferencia o en días consecutivos. Ni siquiera tienen por qué ocurrir en el mismo campo de batalla. Podría jugarse un evento que describa cómo se retrasan los refuerzos enemigos para llegar a la batalla, y otros que describan cómo se arrolla a la fuerza principal, más pequeña y ahora sin apoyo."
+    },
+    {
+     "p" : "Dondequiera y cuandoquiera que se sitúen, cada etapa de la batalla tiene un Factor de Dificultad objetivo que aumenta conforme avanza la batalla. Aunque lo habitual son tres eventos, los narradores pueden variar ese número con libertad."
+    },
+    {
+     "tabla" : {
+      "t" : "Factor de Dificultad de batalla de cada etapa",
+      "filas" : [
+       [
+        "Trabados en combate",
+        "9"
+       ],
+       [
+        "Ventaja o revés",
+        "12"
+       ],
+       [
+        "Victoria o derrota inminente",
+        "15"
+       ]
+      ],
+      "cab" : [
+       "Descripción",
+       "Factor de Dificultad de batalla"
+      ]
+     }
+    },
+    {
+     "p" : "La compañía elige un personaje jugador protagonista para cada etapa de la batalla, sobre cuyos esfuerzos se centra la historia en ese momento. Ese personaje intenta ganar el evento calculando un Total de evento al menos igual al Factor de Dificultad de batalla, como se indica a continuación."
+    },
+    {
+     "p" : "El Total de evento se basa en gran medida en una Bonificación de evento, que el personaje genera eligiendo libremente y sumando una Maniobra, un Enemigo y un Tamaño. Estos factores elegidos definen a su vez los detalles concretos del evento que el personaje debe superar o soportar para ganarlo."
+    },
+    {
+     "p" : "Si lo desea, un personaje puede elegir una combinación de Maniobra, Enemigo y Tamaño que no baste para superar el Factor de Dificultad de batalla. El evento se juega igualmente, pero en ese caso los jugadores no tienen esperanza de ganarlo en conjunto."
+    },
+    {
+     "f" : "Total de evento: Aguante + Liderazgo + Ventaja territorial + bonificación de Peso numérico + Bonificación de evento"
+    },
+    {
+     "f" : "Bonificación de evento: Maniobra + Enemigo + Tamaño"
+    },
+    {
+     "p" : "Por ejemplo, durante la etapa «Trabados en combate» de una batalla, un personaje con Aguante +2 y Liderazgo 4, con una Ventaja territorial de 1 y sin bonificación de Peso numérico, necesita una Bonificación de evento de al menos 2 para alcanzar el Factor de Dificultad de batalla de 9."
+    },
+    {
+     "p" : "Se supone que la compañía tiene la iniciativa (en lugar de la tirada de Iniciativa) al comenzar un evento de batalla, pero puede ceder la iniciativa en ese evento para obtener una bonificación de +1 al Total de evento. Salvo que se indique otra cosa, cada evento de batalla dura cinco asaltos de combate."
+    },
+    {
+     "c" : "Maniobra"
+    },
+    {
+     "p" : "La Maniobra describe el tipo de acción que los personajes deben emprender durante el evento de batalla."
+    },
+    {
+     "p" : "Defender (+0): Los personajes reciben un asalto enemigo o deben defender un lugar, un objeto o a una persona bajo ataque. El éxito se decide derrotando a los atacantes o resistiendo durante un número de turnos que fija el narrador. Si los personajes se retiran o mueren, el lugar, objeto o personaje defendido cae en poder del enemigo y el evento se pierde. Los personajes que defienden suelen contar con algunas defensas, como estacas, muros o incluso edificios enteros, que les proporcionan bonificaciones en combate."
+    },
+    {
+     "p" : "Atacar (+1): Los personajes atacan la línea o la posición del enemigo. El éxito se decide derrotando o poniendo en fuga a los oponentes."
+    },
+    {
+     "p" : "Sortear el peligro (+2): Esta maniobra sirve para todos los eventos que incluyen actividades distintas del combate directo, como trepar a una torre bajo ataque para encender una almenara, cruzar un río a nado o alcanzar una colina para cargar y disparar con seguridad un trabuquete."
+    },
+    {
+     "p" : "Tomar (+3): Los personajes deben atacar la línea o la posición del enemigo como paso previo para derrotar o capturar un lugar, un objeto o un personaje determinado, que luego debe defenderse de un contraataque. El objetivo del ataque puede estar además defendido por un grupo adicional de oponentes. Estos eventos suelen durar más de cinco asaltos."
+    },
+    {
+     "p" : "Gesto heroico (+4): Es una hazaña audaz de temeraria valentía. Si el personaje que lo encabeza muere durante un Gesto heroico, el evento se gana y el jugador debe describir cómo esa muerte asegura la victoria. El evento se pierde si muere cualquier otro personaje jugador. El narrador debe fijar condiciones de victoria adicionales para que el personaje que encabeza la acción tenga una oportunidad de salir con vida."
+    },
+    {
+     "c" : "Tamaño"
+    },
+    {
+     "p" : "El Tamaño de un evento de batalla describe el número de grupos de combate que los personajes deben derrotar antes de poder ganar el evento."
+    },
+    {
+     "p" : "El modificador de Peso numérico modifica el tamaño de los grupos de combate que intervienen en el evento de batalla. Si la compañía tiene la ventaja, cada uno de sus grupos de combate cuenta con cinco combatientes más tantos individuos adicionales como indique el modificador de Peso numérico. Si la compañía está en inferioridad numérica, los grupos de combate enemigos se componen de cinco individuos más los adicionales de la bonificación."
+    },
+    {
+     "p" : "Menor (+0): Los personajes se enfrentan a un grupo de combate estándar de la mitad de tamaño que el suyo, aproximadamente."
+    },
+    {
+     "p" : "Igual (+1): Los personajes se enfrentan a un único grupo de combate."
+    },
+    {
+     "p" : "Superados en número (+2): Los personajes se enfrentan a dos grupos de combate."
+    },
+    {
+     "p" : "Abrumados (+3): Los personajes se enfrentan a tres grupos de combate."
+    },
+    {
+     "p" : "Solo ante el enemigo (+4): Un único personaje da un paso al frente para hacer frente al enemigo, o asume el desafío él solo, contra una desventaja abrumadora, por lo general un grupo de combate completo."
+    },
+    {
+     "c" : "Enemigo"
+    },
+    {
+     "p" : "El Enemigo de un evento de batalla describe el tipo de oponentes a los que los personajes deben enfrentarse."
+    },
+    {
+     "p" : "Económico (+0): Los oponentes de los personajes son tropas económicas, en forma de levas."
+    },
+    {
+     "p" : "Estándar (+1): Los personajes se enfrentan a tropas de coste estándar, como infantería o arqueros."
+    },
+    {
+     "p" : "Costoso (+2): Los personajes se enfrentan a individuos o grupos costosos, como caballeros o sargentos."
+    },
+    {
+     "p" : "Especial (+3): Los personajes deben enfrentarse a personajes enemigos principales (que probablemente estarán defendidos), a tropas sobrenaturales o a otros fenómenos peligrosos, como el fuego, un edificio que se derrumba, etc."
+    },
+    {
+     "p" : "Bagaje (+4): Atacar el bagaje puede inclinar la batalla en uno u otro sentido. Puede evitar la derrota atrayendo tropas o sellar la victoria aplastando la moral. Los personajes que elijan este Enemigo ganan 1 punto de experiencia hacia una mala Reputación. El bagaje suele estar guardado por tropas económicas."
+    },
+    {
+     "h" : "Heridas y desgaste"
+    },
+    {
+     "p" : "Al final de cada evento de batalla, el bando derrotado pierde un número de grupos de combate igual a la característica de Tamaño del evento multiplicada por la bonificación de Peso numérico del bando vencedor (si es positiva), lo que representa los esfuerzos del bando vencedor en otros puntos del campo de batalla. El tipo de las unidades perdidas debe corresponder a la característica de Enemigo del evento. (Estas pérdidas se suman a las que se sufran en el curso del propio evento.)"
+    },
+    {
+     "p" : "Además, el comandante del bando perdedor debe hacer una tirada de Moral (véase el capítulo nueve: reglas opcionales de combate) contra un Factor de Dificultad de 6. Si falla, el comandante puede intentar reagrupar a sus fuerzas (Factor de Dificultad 9) al comienzo del evento siguiente. Si también falla, se aplican al ejército perdedor los comportamientos de los grupos Desordenados o En fuga."
+    },
+    {
+     "p" : "Los personajes jugadores pueden intentar reagrupar a un ejército que flaquea. Puede jugarse un evento de historia adicional (sin Factor de Dificultad objetivo) en el que uno o más personajes asuman el mando. Alternativamente, puede hacerse una tirada simple para asumir el liderazgo en combate."
+    },
+    {
+     "p" : "Las reglas de Moral del capítulo nueve: reglas opcionales de combate también pueden aplicarse durante los eventos de batalla a medida que los grupos de combatientes reciben daño. Las tiradas hechas durante el evento afectan solo al grupo o grupos implicados."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Eventos de batalla de ejemplo"
+    },
+    {
+     "c" : "Escaramuza"
+    },
+    {
+     "f" : "Bonificación de evento +0 · Maniobra: Defender, Tamaño: Menor, Enemigo: Económico"
+    },
+    {
+     "p" : "El personaje debe defenderse de una emboscada de exploradores enemigos, intentar romper el contacto y regresar con su tropa. Los refuerzos enemigos llegarán dentro de cinco asaltos, y entonces el peso de sus tropas será abrumador. Si los personajes se defienden y rompen el contacto en cinco asaltos, o si se derrota a las tropas abrumadoras, el evento se gana. El evento se pierde si muere el personaje que lo encabeza."
+    },
+    {
+     "n" : "(+0 Defender, +0 Menor, +0 Económico)"
+    },
+    {
+     "c" : "Mantener la línea"
+    },
+    {
+     "f" : "Bonificación de evento +2 · Maniobra: Defender, Tamaño: Igual, Enemigo: Estándar"
+    },
+    {
+     "p" : "El personaje debe recibir la carga enemiga y mantener la línea. El grupo enemigo se emplea a fondo en el ataque. El evento se pierde si el personaje es empujado hacia atrás, se ve obligado a romper el contacto o muere bajo el embate."
+    },
+    {
+     "n" : "(+0 Defender, +1 Igual, +1 Estándar)"
+    },
+    {
+     "c" : "Salvamento"
+    },
+    {
+     "f" : "Bonificación de evento +5 · Maniobra: Sortear el peligro, Tamaño: Menor, Enemigo: Especial"
+    },
+    {
+     "p" : "Uno de los caballeros del personaje cae del caballo y rueda hasta el río. El personaje debe rescatarlo antes de que se ahogue. Los narradores pueden exigir tiradas de Atletismo para llegar hasta el río, tiradas de Nadar para encontrar al caballero que se hunde y más tiradas de Atletismo para arrastrarlo hasta la orilla. Una vez que el caballero ha sido llevado a la orilla, hay que rechazar a tropas enemigas. Todas las tiradas de este evento se hacen con dados de estrés y con dos dados de pifia. El evento se pierde si el caballero se ahoga o si la corriente arrastra al personaje durante el intento de rescate. Usa las reglas de privación de ArM5, página 180, para fijar la duración máxima de este evento."
+    },
+    {
+     "n" : "(+2 Sortear el peligro, +0 Menor, +3 Especial)"
+    },
+    {
+     "c" : "Descarga"
+    },
+    {
+     "f" : "Bonificación de evento +5 · Maniobra: Atacar, Tamaño: Superados en número, Enemigo: Costoso"
+    },
+    {
+     "p" : "La caballería enemiga se prepara para una carga. El grupo de arqueros del personaje debe soltar flechas contra ella para frenar su avance. La caballería parte a treinta pasos de distancia. Cada asalto en que se les inflija una herida leve se les impide avanzar; en caso contrario, avanzan 15 pasos por asalto. El evento se gana si la caballería es contenida, incapaz de atacar. Si llegan a la línea del personaje, su ataque puede formar parte del evento siguiente."
+    },
+    {
+     "n" : "(+1 Atacar, +2 Superados en número, +2 Costoso)"
+    },
+    {
+     "c" : "Rodeados"
+    },
+    {
+     "f" : "Bonificación de evento +5 · Maniobra: Defender, Tamaño: Abrumados, Enemigo: Costoso"
+    },
+    {
+     "p" : "El personaje y su grupo de combate quedan separados de su unidad y el enemigo se les echa encima. El grupo debe defenderse de una fuerza enemiga abrumadora durante cinco asaltos de combate mientras llega ayuda. Si los grupos enemigos son aniquilados o rechazados, o si el personaje sobrevive hasta que llegan los refuerzos, el evento se gana. El evento se pierde si el personaje muere."
+    },
+    {
+     "n" : "(+0 Defender, +3 Abrumados, +2 Costoso)"
+    },
+    {
+     "c" : "Rescate"
+    },
+    {
+     "f" : "Bonificación de evento +6 · Maniobra: Tomar, Tamaño: Menor, Enemigo: Especial"
+    },
+    {
+     "p" : "El capitán enemigo queda separado de su propia formación. Un único grupo de combate enemigo Costoso se interpone entre el personaje y el capitán extraviado. El personaje debe abrirse paso a través del grupo que defiende y trabar combate con el capitán, forzando su rendición."
+    },
+    {
+     "n" : "(+3 Tomar, +0 Menor, +3 Especial)"
+    },
+    {
+     "c" : "Finta"
+    },
+    {
+     "f" : "Bonificación de evento +7 · Maniobra: Sortear el peligro, Tamaño: Abrumados, Enemigo: Costoso"
+    },
+    {
+     "p" : "El personaje debe tomar una pequeña fuerza y ofrecer un blanco al flanco enemigo. Debe trabar combate con ellos como pueda en el primer asalto, y luego romper el contacto y alejarlos del grueso del ejército. Las reglas para romper el contacto figuran en ArM5, página 173. Cada grupo de combate enemigo intenta atacar en cada asalto. Una vez roto el contacto, el enemigo persigue. Si el personaje que encabeza la acción rompe el contacto y sobrevive cinco asaltos, el enemigo ha sido atraído lejos y el flanco queda abierto. Si el personaje no logra romper el contacto o muere en la acción, el evento fracasa."
+    },
+    {
+     "n" : "(+2 Sortear el peligro, +3 Abrumados, +2 Costoso)"
+    },
+    {
+     "c" : "Capturar el estandarte"
+    },
+    {
+     "f" : "Bonificación de evento +8 · Maniobra: Tomar, Tamaño: Superados en número, Enemigo: Especial"
+    },
+    {
+     "p" : "Los enemigos se reagrupan una y otra vez en torno a su estandarte. Si se consigue capturarlo, la moral flaqueará. El personaje debe trabar combate con el abanderado enemigo, montado, y con los hombres de armas que lo defienden. El estandarte contiene un artefacto sobrenatural que parece espolear a los defensores y redobla sus esfuerzos pese a las heridas. El evento solo se gana si se captura el estandarte."
+    },
+    {
+     "n" : "(+3 Tomar, +2 Superados en número, +3 Especial)"
+    },
+    {
+     "c" : "Una maniobra «heroica»"
+    },
+    {
+     "f" : "Bonificación de evento +9 · Maniobra: Sortear el peligro, Tamaño: Abrumados, Enemigo: Bagaje"
+    },
+    {
+     "p" : "El personaje debe llevar a su unidad por el bosque que cubre su flanco izquierdo, eliminando a los exploradores enemigos antes de que den la alarma. Una vez en posición, debe salir de la espesura y atacar el bagaje enemigo."
+    },
+    {
+     "p" : "El personaje que encabeza la acción debe eliminar primero, uno por uno, a los tres centinelas sin alertar a los demás. Después debe dirigir un ataque contra la zona del bagaje enemigo. No hay límite de tiempo para esta parte del evento. Destruir o poner en fuga a tres grupos de combate obliga a huir al resto, y obliga al enemigo a hacer una tirada de Disciplina (Factor de Dificultad 9) para evitar que su flanco quede en desorden al regresar para proteger el bagaje."
+    },
+    {
+     "n" : "(+2 Sortear el peligro, +3 Abrumados, +4 Bagaje)"
+    },
+    {
+     "c" : "Solo contra muchos"
+    },
+    {
+     "f" : "Bonificación de evento +11 · Maniobra: Gesto heroico, Tamaño: Solo ante el enemigo, Enemigo: Especial"
+    },
+    {
+     "p" : "El personaje, solo, debe defender la torre de entrada en llamas durante cinco asaltos, impedir que el enemigo (tropas estándar) irrumpa y cubrir la retirada de sus hombres. Se considera que el personaje defiende el paso a través de la torre de entrada, de modo que las tropas atacantes no pueden rebasarlo. Si el personaje muere antes de que pasen los cinco asaltos, o consigue mantener al enemigo a raya, la torre de entrada se derrumba y sella el paso."
+    },
+    {
+     "n" : "(+4 Gesto heroico, +4 Solo ante el enemigo, +3 Especial)"
+    }
+   ],
+   "pags" : "106-108",
+   "n" : "Eventos de ejemplo",
+   "id" : "d-ejemplos"
+  },
+  {
+   "id" : "d-secuelas",
+   "n" : "Secuelas de la batalla",
+   "pags" : "108-109",
+   "bloques" : [
+    {
+     "h" : "Secuelas de la batalla"
+    },
+    {
+     "p" : "Cada batalla se libra por un objetivo, como defender la ciudad, tomar el puente o destruir las máquinas de asedio enemigas. Si el enemigo cede o pierde por completo, se alcanza el objetivo. Una batalla victoriosa otorga a los personajes vencedores un Punto de Confianza por cada evento de batalla ganado, hayan participado o no en él. El jefe del ejército gana además 1 punto de experiencia hacia una Reputación adecuada."
+    },
+    {
+     "p" : "Después de una batalla, los heridos son atendidos por los muchos cirujanos que hay entre los seguidores del campamento. Puede darse por supuesto que hay a mano un cirujano con una Habilidad igual a la del arma principal del personaje para atenderlo. Art & Academe, página 43, ofrece más información sobre el tratamiento de las heridas. Tras el tratamiento, quienes tengan penalizaciones totales por heridas de –6 o más no pueden viajar, y quienes las tengan de –3 o más pueden viajar pero no pueden mantener el paso del ejército."
+    },
+    {
+     "p" : "Los prisioneros capturados en el campo de batalla corren dos suertes muy distintas según su clase. A los hombres de rango se los suele rescatar: se los despoja de armas y armadura y se los libera a cambio de la promesa de pago. Los soldados sin posición son ejecutados (como hizo Ricardo Corazón de León con 3.000 hombres en Acre) o mutilados. Los reyes de Europa oriental, en particular, emplean la ceguera de los cautivos como escarmiento para otros."
+    },
+    {
+     "p" : "Los personajes con cierta posición social pueden reclamar los rescates de los prisioneros que capturen en el campo de batalla, mientras que los personajes inferiores suelen tener que renunciar a tales derechos. Aunque los magi no están protegidos por la etiqueta de clase, su poder e influencia son tales que cualquier magus capturado en batalla probablemente será rescatado por su alianza en lugar de ser muerto o mutilado."
+    },
+    {
+     "p" : "Las batallas se libran casi siempre durante las horas de luz, y las fuerzas suelen retirarse del campo al caer la tarde. Si la jornada no se ha ganado ni perdido, rige una tregua temporal y se recogen del campo los muertos y los heridos."
+    },
+    {
+     "caja" : "Semilla de historia: El rescate de un mago",
+     "p" : [
+      "Un joven magus, despojado de su talismán, llega a la alianza. Admite que se vio envuelto en un conflicto por su propia ingenuidad y confiesa también, avergonzado, que fue capturado y se pagó su rescate. Su captor ha prometido devolverle el talismán a cambio de algo que el magus sencillamente no puede proporcionar. Pide ayuda a la alianza para recuperar tanto su talismán como su buen nombre."
+     ]
+    }
+   ]
+  },
+  {
+   "id" : "d-unidades",
+   "n" : "Unidades estándar",
+   "pags" : "108",
+   "bloques" : [
+    {
+     "h" : "Grupos de combate estándar"
+    },
+    {
+     "p" : "Los grupos de caballeros, sargentos e infantería se tratan como grupos entrenados, mientras que las unidades de arqueros, levas y bagaje no están entrenadas. Sin embargo, un grupo que sirve unido durante una estación se trata en adelante como entrenado. Se supone que cada grupo se compone de cinco individuos."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Unidad",
+       "Arma",
+       "Inic.",
+       "Atq.",
+       "Def.",
+       "Daño",
+       "Abs.",
+       "Bonificación de grupo"
+      ],
+      "filas" : [
+       [
+        "Caballero",
+        "Lanza, escudo triangular (M)",
+        "+1",
+        "+17",
+        "+16",
+        "+6",
+        "+10",
+        "+15"
+       ],
+       [
+        "Caballero",
+        "Espada larga, escudo triangular (M)",
+        "+2",
+        "+16",
+        "+16",
+        "+7",
+        "+10",
+        "+15"
+       ],
+       [
+        "Sargento",
+        "Lanza corta, rodela (M)",
+        "+2",
+        "+12",
+        "+9",
+        "+8",
+        "+7",
+        "+12"
+       ],
+       [
+        "Sargento",
+        "Espada larga, rodela (M)",
+        "+1",
+        "+10",
+        "+8",
+        "+7",
+        "+7",
+        "+12"
+       ],
+       [
+        "Infantería",
+        "Hacha de asta",
+        "+1",
+        "+13",
+        "+7",
+        "+13",
+        "+5",
+        "+9"
+       ],
+       [
+        "Infantería",
+        "Maza, rodela",
+        "+1",
+        "+11",
+        "+9",
+        "+10",
+        "+5",
+        "+9"
+       ],
+       [
+        "Arquero",
+        "Arco corto",
+        "+0",
+        "+10",
+        "+6",
+        "+8",
+        "+1",
+        "+0"
+       ],
+       [
+        "Arquero",
+        "Arco largo",
+        "–1",
+        "+11",
+        "+6",
+        "+10",
+        "+1",
+        "+0"
+       ],
+       [
+        "Arquero",
+        "Ballesta",
+        "+6",
+        "+12",
+        "+11",
+        "+8",
+        "+1",
+        "+0"
+       ],
+       [
+        "Arquero",
+        "Hacha de mano, broquel",
+        "+1",
+        "+9",
+        "+6",
+        "+6",
+        "+1",
+        "+0"
+       ],
+       [
+        "Leva",
+        "Lanza corta, rodela",
+        "+3",
+        "+6",
+        "+6",
+        "+7",
+        "+2",
+        "+0"
+       ],
+       [
+        "Leva",
+        "Cuchillo",
+        "+1",
+        "+5",
+        "+6",
+        "+4",
+        "+2",
+        "+0"
+       ],
+       [
+        "Bagaje",
+        "Porra",
+        "–2",
+        "+5",
+        "+1",
+        "+5",
+        "+3",
+        "+0"
+       ]
+      ],
+      "t" : "Grupos de combate estándar"
+     }
+    },
+    {
+     "c" : "Tropas mercenarias"
+    },
+    {
+     "p" : "La tabla anterior enumera las características de las unidades estándar de cada tipo, pero a lo largo de la época de Ars Magica existen también tropas especializadas, desde los arqueros galeses con arco largo hasta los piqueros flamencos o los ballesteros genoveses. Sus características de combate pueden diferir de las anteriores, y estos soldados son muy buscados como mercenarios. Y, por supuesto, al tratarse de Europa Mítica, siempre existe la posibilidad de que los ambiciosos o los incautos desplieguen unidades extrañas y sobrenaturales."
+    },
+    {
+     "p" : "La mayoría de los ejércitos dependen de fuerzas mercenarias para una gran parte de su contingente hábil. Como cabe esperar de hombres a los que se paga por luchar y matar, la conducta de muchas tropas mercenarias deja mucho que desear. Hace casi treinta años, Ricardo Corazón de León intentó crear un ejército permanente a sueldo empleando soldados profesionales para lo que iba a ser su último choque con las fuerzas de Felipe II de Francia. Su ejército incluía hombres de armas galeses, mercenarios de Brabante e incluso guerreros sarracenos. Los caballeros de Ricardo recibían un sueldo al día, mientras que sus sargentos montados recibían cuatro dineros al día, el doble de los dos dineros diarios que ganaba la infantería."
+    }
+   ]
+  },
+  {
+   "n" : "Magia en batalla y batalla de ejemplo",
+   "id" : "d-magia",
+   "bloques" : [
+    {
+     "h" : "Magia en el campo de batalla"
+    },
+    {
+     "p" : "El campo de batalla es un lugar ruidoso y confuso. Los posibles objetivos de los hechizos de un magus chocan y se mezclan con sus aliados, y le estorban continuamente la vista. Un magus que participa en una batalla debe hacer una tirada de Concentración contra un Factor de Dificultad de 12 para lanzar hechizos. Un magus que aún no ha entrado en combate o que observa la melé desde lejos debe hacer una tirada de Concentración contra un Factor de Dificultad de 9 para lanzar hechizos. Una batalla es siempre una situación de tensión."
+    },
+    {
+     "c" : "Objetivo: Grupo"
+    },
+    {
+     "p" : "El objetivo hermético Grupo representa un conjunto continuo y reconocible de hasta diez individuos. Este objetivo rara vez es útil en una batalla. Aunque estas reglas describen los grupos de combate como de un tamaño fijo, en el campo nunca están dispuestos de manera tan sencilla, sino que casi siempre se presentan como una masa unida con otras tropas. Sin embargo, si una unidad de cualquier tipo puede separarse del ejército, entonces puede lanzarse un hechizo con el objetivo Grupo, gastando una magnitud en aumentar el tamaño del objetivo (hasta 100 individuos), para afectar a todos los grupos de combate de esa unidad."
+    },
+    {
+     "c" : "Objetivo: Límite"
+    },
+    {
+     "p" : "El objetivo Límite estándar abarca una zona aproximadamente circular de 100 pasos de diámetro. Además, debe estar delimitada por un límite natural o artificial bien definido. Eso rara vez basta para abarcar un campo de batalla completo, ni es probable que el campo de batalla esté delimitado de manera conveniente. Aumentar en una magnitud el nivel del hechizo eleva el diámetro a unos 300 pasos."
+    },
+    {
+     "h" : "Batalla de ejemplo"
+    },
+    {
+     "p" : "Las fuerzas de Milán se han concentrado contra el ejército veronés, más numeroso, de la compañía. Ninguno de los bandos ha obtenido Ventaja territorial al desplegar sus tropas. La batalla se abre con un evento de batalla de Factor de Dificultad 9. El personaje que lo encabeza tiene un Aguante + Liderazgo (batalla) de 5 y un modificador de Peso numérico de +2. Necesita una Bonificación de evento de +2 para alcanzar el Factor de Dificultad. El narrador describe la carga enemiga; el personaje debe Mantener la línea (+0 Defender, +1 Igual, +1 Estándar). Como vanguardia de su grupo de combate, el personaje traba un encuentro de combate con un único grupo de combate enemigo más pequeño que el suyo (puesto que su ejército supera en número al enemigo). La suerte le acompaña y el grupo enemigo es puesto en fuga rápidamente. El enemigo es rechazado y sufre bajas."
+    },
+    {
+     "p" : "Algún tiempo después, los combates se han intensificado. El segundo personaje que encabeza un evento tiene también un Aguante + Liderazgo (batalla) de 5, y el modificador de Peso numérico sigue siendo +2. Pero el Factor de Dificultad es ahora 12, por lo que se requiere una Bonificación de evento de al menos +5. El narrador describe cómo el comandante del personaje ha quedado rodeado y es derribado de su caballo. Se usa el evento Salvamento, que proporciona la bonificación de +5 necesaria. El personaje resuelve el evento con éxito y el ejército se reagrupa en torno a su comandante."
+    },
+    {
+     "p" : "Casi de inmediato, los caballeros enemigos se preparan para una carga contra el flanco izquierdo. El último personaje que encabeza un evento, un caballero experimentado, tiene un Aguante + Liderazgo (batalla) de 7, con el mismo modificador de +2 de Peso numérico. Como el Factor de Dificultad es ahora 15, necesita una Bonificación de evento de +6. La carga enemiga ha dejado expuesto al comandante enemigo. Aprovechando la ocasión, el personaje intenta capturar al comandante enemigo y cobrar su Rescate (+3 Tomar, +0 Menor, +3 Especial). Mientras el grupo de combate del personaje se enfrenta a los guardaespaldas del comandante, el personaje traba combate singular con el comandante. Pese a recibir heridas, el personaje derriba a su oponente de su caballo y fuerza su rendición. Con la caída de su comandante, las tropas enemigas o bien huyen o bien se someten a rescate, y la jornada está ganada."
+    }
+   ],
+   "pags" : "109"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Arte del asedio"
+    },
+    {
+     "p" : "Suele ser el intento de capturar castillos lo que determina el rumbo de las campañas militares, porque los castillos que quedan en manos enemigas pueden servir de base para lanzar contraataques y de punto de reunión para las tropas del adversario. Esta sección describe cómo puede el poder militar tomar o defender castillos, ciudades amuralladas y otros lugares fortificados. No abarca, sin embargo, las negociaciones ni la diplomacia, que deben interpretarse."
+    },
+    {
+     "p" : "Corresponde a la compañía decidir cuándo un castillo se vuelve por fin indefendible. Los personajes jugadores deben tener siempre la oportunidad de darle la vuelta a la situación mediante eventos de la historia. Un castillo puede caer solo para ser reconquistado por una fuerza de socorro o gracias al subterfugio de los personajes jugadores."
+    },
+    {
+     "h" : "Castillos"
+    },
+    {
+     "p" : "Los castillos se describen con detalle en Covenants. Aquí se repite una versión reducida de ese material."
+    },
+    {
+     "h" : "Todo castillo envía un mensaje"
+    },
+    {
+     "p" : "Los castillos cumplen tres funciones. Un castillo sirve de refugio frente a las fuerzas militares, de modo que defiende el territorio. Un castillo sirve de base de operaciones para los ejércitos, de modo que amenaza a sus vecinos. Y un castillo cuesta una fortuna construirlo y mantenerlo, y en muchos lugares exige el permiso del rey para levantarlo, de modo que comunica la posición de su dueño. Un castillo, pues, es una reclamación de poder político respaldada por la amenaza de la fuerza."
+    },
+    {
+     "p" : "Una brigada de caballeros, apoyada por un castillo, puede recorrer unas veinte millas al día. Esto significa que puede asaltar objetivos situados hasta a diez millas y volver a sus cuarteles antes del anochecer. Todos los que viven dentro de ese radio, o tienen intereses en él, se enteran enseguida de la existencia del castillo. Las autoridades temporales y espirituales de una región no pueden ignorar ningún castillo."
+    },
+    {
+     "h" : "Opciones gratuitas"
+    },
+    {
+     "p" : "Un personaje con la Virtud Noble Hacendado o Gran Noble puede elegir cualquiera de estas opciones para describir su fortaleza sin gastar dinero adicional cada año."
+    },
+    {
+     "p" : "Isla: El señorío está rodeado de agua por todas partes, de modo que el señor no tiene edificios defensivos. El agua es lo bastante poco profunda como para vadearla en algunos puntos, pero estos se protegen fácilmente con tropas de proyectiles."
+    },
+    {
+     "p" : "Casa señorial: Se detalla en los párrafos sobre las salas señoriales del capítulo seis: Feudos señoriales."
+    },
+    {
+     "p" : "Fuerte circular: Es el tipo de castillo más primitivo. Empieza con la excavación de un foso enorme, en algunos casos de veinte pies de profundidad y de anchura. La tierra de la excavación se amontona y se apisona para formar un talud de hasta 15 pies de altura. Sobre el talud se coloca un muro de piedra delgado y sin adarve."
+    },
+    {
+     "p" : "Dentro del anillo hay edificios de madera, entre ellos una torre baja de escaso valor defensivo. Algunos fuertes circulares dividen el espacio defendido en dos recintos. El recinto interior alberga al gobernante del fuerte y a su séquito, y el exterior a sus criados y partidarios."
+    },
+    {
+     "p" : "Un fuerte circular no puede resistir mucho tiempo un asalto militar decidido, pues carece de la elevación que ayuda a los defensores de otros tipos de castillo, pero sí puede servir de base de operaciones para una fuerza de caballeros, así que los invasores no pueden esquivarlo."
+    },
+    {
+     "p" : "Torre pequeña: La casa señorial es una torre pequeña, de cuatro pisos, con una o dos estancias por piso. La torre está unida a un patio fortificado en el que se mete el ganado en tiempos de peligro. Los señoríos más grandes rodean esta torre con dependencias, que son de madera y carecen de valor defensivo. Un muro de piedra, de seis pies de altura y sin adarve, rodea estos edificios."
+    },
+    {
+     "p" : "Las torres permiten a sus habitantes ver a las fuerzas que se acercan desde más lejos y aumentan el campo de tiro de los magi y los arqueros, pero son mucho menos cómodas para vivir que las casas señoriales. El señor puede tener una sala en el patio y usar la torre como almacén, retirándose a ella solo ante una amenaza inmediata."
+    },
+    {
+     "p" : "Una torre pequeña no puede servir de base de operaciones para grandes grupos militares, y solo alarma a los terratenientes menores."
+    },
+    {
+     "h" : "Castillos menores"
+    },
+    {
+     "p" : "Los castillos menores pueden ser elegidos por los personajes que sean Nobles Hacendados o Grandes Nobles. Los personajes que mantengan estos castillos deben pagar dos libras al año para conservar sus fortificaciones, con cargo al dinero que, según se describe en el capítulo dos: Política, pueden gastar con frivolidad. También pueden querer contratar guardias adicionales, a razón de una libra por hombre y año para criados mediocres."
+    },
+    {
+     "c" : "Torre del homenaje abierta (shell keep)"
+    },
+    {
+     "p" : "La torre del homenaje abierta es una modificación del castillo de mota y patio de armas (motte-and-bailey). La mota es un montículo artificial de tierra, de entre diez y cien pies de altura, sobre el que se construye una torre de madera. Esta torre domina y defiende un patio rodeado por un foso, un terraplén y una empalizada de madera. Ese patio se llama bailey o patio de armas. Algunos nobles todavía construyen castillos de mota y patio de armas en 1220."
+    },
+    {
+     "p" : "La mayoría de los castillos de mota y patio de armas se han reforzado con obra de piedra desde su construcción. Un problema para el noble que planea mejoras es que la mota domina el patio de armas, y por tanto no se la puede ignorar, pero no es lo bastante firme para sostener un torreón de piedra como los de los castillos más modernos. Estos nobles suelen construir una torre del homenaje abierta."
+    },
+    {
+     "p" : "Una torre del homenaje abierta es un muro de piedra, normalmente de dos pisos de altura, que sustituye a la empalizada de madera de lo alto de la mota. El muro es delgado en comparación con otras fortificaciones, de entre ocho y quince pies, y tiene un adarve almenado. Algunas estructuras de este tipo son tan grandes que no está claro si son una torre del homenaje abierta o un pequeño recinto interior: Restormel, en Cornualles, mide 40 yardas de ancho. Dentro del anillo se levantan edificios. Suelen ser de madera, o de piedra delgada, y carecen de uso defensivo, pero son mucho más espaciosos, ventilados y cómodos para vivir que los de una torre del homenaje convencional. El centro del anillo de edificios suele ser un patio."
+    },
+    {
+     "p" : "La empalizada de madera que rodea el patio de armas también se sustituye, por un muro grueso de piedra de unos diez pies de altura. Este tiene un adarve almenado. La entrada al castillo está ahora en el piso más bajo de una torre cuadrada de dos pisos de altura."
+    },
+    {
+     "c" : "Torreón del homenaje (tower keep)"
+    },
+    {
+     "p" : "La mayoría de los torreones del homenaje se construyeron durante el siglo XII y suelen tener cuatro pisos de altura y planta cuadrada o rectangular. Se entra por una escalera exterior que da al segundo piso. El torreón suele estar coronado por almenas. Los torreones más recientes pueden ser poligonales o, lo más reciente, de planta redonda."
+    },
+    {
+     "p" : "Como ejemplo de tamaño, los dos torreones más grandes de cada tipo en Britania son Pembroke y Colchester. Pembroke mide 80 pies de altura y 53 pies de diámetro, y sus muros tienen 16 pies de grosor en la base. El torreón de Colchester mide 151 pies de largo y 111 de ancho, y tiene más de tres pisos de altura. Los castillos con obras de esta escala asombran a la nobleza local."
+    },
+    {
+     "p" : "La gran torre del castillo está rodeada por un patio, que contiene edificios de madera o piedra sin valor táctico. El muro del patio es de piedra gruesa y mide unos diez pies de altura. Está coronado por un adarve almenado. Una torre pequeña, de dos pisos de altura, defiende la puerta."
+    },
+    {
+     "h" : "Murallas y torres albarranas"
+    },
+    {
+     "p" : "Los grandes castillos solo los poseen los Grandes Nobles o sus oficiales. Los jugadores que elijan estos castillos deben pagar gastos adicionales para mantener sus fortificaciones. Un castillo cuesta cinco libras al año de mantenimiento, y el personaje debe además contratar infantería adicional como guardias. Muchos castillos tienen tierras anejas que ayudan a sufragar este enorme gasto."
+    },
+    {
+     "p" : "Una muralla es un muro almenado alrededor de un patio de armas. Mide unos treinta pies de altura y entre ocho y veinte pies de grosor. Tiene un paramento exterior de sillares y un núcleo relleno de cascajo. Las torres albarranas protegen la muralla."
+    },
+    {
+     "p" : "La mayoría de las torres albarranas construidas antes de 1200 tienen sección cuadrada. Las torres redondas y semicirculares son las preferidas en las construcciones actuales. La mayoría de las torres son edificios cerrados, pero algunas —en particular las semicirculares— no tienen fábrica en la cara interior, de modo que, si son capturadas, no ofrecen cobertura al enemigo. Otras están cerradas hasta que alcanzan el nivel del parapeto, y a partir de ahí quedan abiertas."
+    },
+    {
+     "p" : "Un castillo puede tener tantas torres albarranas como convenga a la compañía. Framlingham tiene 13 torres, dos de ellas para su puerta, mientras que otros castillos levantados en la misma época son patios de armas rectangulares con una torre gruesa en cada esquina y dos en la puerta. Tener una docena de torres tiene dos inconvenientes: son caras de construir, mantener y guarnecer, y declaran a todos los nobles cercanos que su dueño pretende gobernar algún día el condado. Cada torre adicional hace que un castillo sea más difícil de ignorar."
+    },
+    {
+     "c" : "Alternativas a la torre del homenaje para castillos con murallas"
+    },
+    {
+     "p" : "Las defensas de las murallas son tan formidables que el papel de la torre del homenaje cambia en respuesta a ellas. La torre sigue pudiendo ayudar a defender los muros y servir de refugio si estos se pierden, pero muchos constructores de castillos reducen esos papeles y buscan alternativas a la torre del homenaje o a la torre del homenaje abierta para las fortificaciones con murallas."
+    },
+    {
+     "p" : "Una torre maestra (hall keep) es un edificio de piedra largo y bajo que es, estructuralmente, una forma evolucionada de la sala señorial. Suele tener dos pisos de altura y un número limitado de puntos de entrada para minimizar los defensores necesarios para mantenerla. Una torre maestra, a falta de un montículo oportuno, no es tan alta como las murallas, lo que limita su utilidad para los arqueros. Su gran ventaja es que es la forma más espaciosa y cómoda de torre del homenaje."
+    },
+    {
+     "p" : "Un castillo cuadrangular (courtyard castle) se centra en la defensa del patio de armas y prescinde por completo de la torre del homenaje. Los jugadores que diseñen castillos cuadrangulares pueden tomar otra estructura grande, como una puerta fortificada o un foso, en lugar de una torre del homenaje. La mayoría de los dueños de un castillo cuadrangular planean, en el peor de los casos, replegarse a su torre más fuerte, que suele ser la puerta fortificada."
+    },
+    {
+     "p" : "Una puerta fortificada (gatehouse keep) es un edificio grande, normalmente de tres pisos de altura, que sirve a la vez de puerta y de torre del homenaje del castillo. Su nivel más bajo se dedica al almacenamiento y a la entrada al patio de armas. El nivel intermedio se usa como vivienda y para el mecanismo del puente levadizo y del rastrillo, y contiene las buhederas. El señor y su familia habitan el nivel más alto."
+    },
+    {
+     "c" : "Barbacana y foso"
+    },
+    {
+     "p" : "A efectos de juego, una barbacana es una serie de obras que limitan el acceso de un invasor a la puerta fortificada. Incluye muros y patios de barbacana, que canalizan al invasor hacia un espacio estrecho dominado por arqueros. Incluye barreras como rastrillos, puentes levadizos, calzadas abatibles, buhederas, trampas de foso y cualquier otro artefacto diabólico que se les ocurra a los personajes jugadores para matar invasores."
+    },
+    {
+     "p" : "Un foso es una masa de agua de al menos veinte pies de anchura y seis de profundidad que rodea el castillo. La función principal de un foso es impedir que los enemigos minen bajo los muros del castillo. Los muros pueden alzarse directamente desde el foso o desde una berma, que es un pequeño anillo de tierra que separa el foso del castillo. Si el foso desagua con rapidez en una masa de agua natural, como un arroyo o un lago, su agua es fresca. En caso contrario, un foso es una zanja estancada que probablemente sea una cloaca al aire libre. Muchos castillos no tienen foso y usan zanjas en su lugar. Un foso no tiene gastos de mantenimiento: es una opción gratuita para los personajes con castillos que tienen murallas."
+    },
+    {
+     "p" : "Los fosos se usan a menudo para reforzar las defensas de la puerta. Algunos castillos tienen una barbacana en una pequeña isla separada de la puerta fortificada por el foso. Otros tienen calzadas sobre el foso que se acercan a la puerta fortificada de manera indirecta, exponiendo a los atacantes al fuego de ballesta desde los muros."
+    },
+    {
+     "p" : "La barbacana y el foso están incluidos en el coste de un castillo con murallas. Un castillo pequeño que carezca de estos elementos, pero que tenga una barbacana y un foso, cuesta dos libras más de mantenimiento que un castillo pequeño normal."
+    }
+   ],
+   "pags" : "109-111",
+   "n" : "Castillos",
+   "id" : "d-castillos"
+  },
+  {
+   "id" : "d-ficha",
+   "n" : "Guarnición, defensas y suministros",
+   "pags" : "111-112",
+   "bloques" : [
+    {
+     "h" : "Descripción de los castillos"
+    },
+    {
+     "p" : "Un castillo se describe mediante tres características principales: Guarnición, Defensas y Suministros. Cada característica tiene una medida de calidad y un intervalo. Los intervalos van de «día» a «año», y el intervalo más corto de un castillo determina con qué frecuencia se juegan los eventos clave del asedio cuando está sitiado."
+    },
+    {
+     "c" : "Guarnición"
+    },
+    {
+     "p" : "La Guarnición del castillo se mide en grupos de combate, normalmente una combinación de infantería y levas, aunque los castillos más grandes incluyen también caballeros, sargentos y arqueros."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Unidades",
+       "Intervalo",
+       "Peso numérico",
+       "Ejemplo"
+      ],
+      "filas" : [
+       [
+        "10 o menos",
+        "Día",
+        "+1",
+        "castillo de mota y patio de armas"
+       ],
+       [
+        "11 a 20",
+        "Semana",
+        "+2",
+        "castillo pequeño"
+       ],
+       [
+        "21 a 40",
+        "Mes",
+        "+3",
+        "castillo grande o ciudad amurallada"
+       ],
+       [
+        "41 o más",
+        "Estación",
+        "+4",
+        "ciudad"
+       ]
+      ],
+      "t" : "Guarnición"
+     }
+    },
+    {
+     "p" : "Las unidades de la guarnición deben describirse como en la guerra de campo. La guarnición defensora también puede incluir máquinas de asedio (véase Máquinas de asedio)."
+    },
+    {
+     "c" : "Defensas"
+    },
+    {
+     "p" : "Las Defensas describen tanto las murallas del castillo como otras obras defensivas concretas, movimientos de tierra o fosos. Su calidad se mide con los grados presentados en Cities & Guilds, p. 67. En este caso la calidad representa la antigüedad, el mantenimiento y la extensión de las defensas, además de la calidad inherente de su construcción."
+    },
+    {
+     "p" : "Los encantamientos defensivos permanentes suman además +1 a la bonificación de defensa total."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Calidad de la defensa",
+       "Intervalo",
+       "Bonificación de defensa",
+       "Ejemplo"
+      ],
+      "t" : "Defensas",
+      "filas" : [
+       [
+        "Deficiente",
+        "Día",
+        "+1",
+        "Defensas improvisadas"
+       ],
+       [
+        "Estándar",
+        "Semana",
+        "+2",
+        "Cualquier opción gratuita de castillo"
+       ],
+       [
+        "Superior",
+        "Mes",
+        "+3",
+        "Cualquier opción de castillo menor"
+       ],
+       [
+        "Excelente",
+        "Estación",
+        "+4",
+        "Cualquier opción de gran castillo"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "Con independencia de la forma y la construcción reales del castillo, se considera que cada castillo tiene cuatro lados o muros, correspondientes a los puntos cardinales."
+    },
+    {
+     "p" : "El tamaño del castillo, junto con su bonificación de defensa, determina cuántos niveles de daño tiene cada muro, según la tabla siguiente."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "+5 a +8",
+        "Una casa, una torre de vigía, una barbacana o una torre del homenaje abierta",
+        "3"
+       ],
+       [
+        "+9 y mayor",
+        "Un castillo fortificado, una población o una ciudad",
+        "4"
+       ]
+      ],
+      "t" : "Niveles de daño de cada muro",
+      "cab" : [
+       "Tamaño",
+       "Ejemplo",
+       "Modificador de niveles de daño"
+      ]
+     }
+    },
+    {
+     "p" : "La bonificación de defensa del castillo se multiplica por el modificador de niveles de daño de la tabla anterior para determinar los niveles de daño del castillo. Los muros de una ciudad fortificada (con la opción de gran castillo de murallas) tienen cada uno 4 x 4 = 16 niveles de daño, mientras que los muros de un torreón del homenaje tienen 3 x 3 = 9 niveles de daño."
+    },
+    {
+     "c" : "Suministros"
+    },
+    {
+     "p" : "Los Suministros incluyen los alimentos, el agua y las materias primas almacenados dentro del castillo, y la capacidad del castillo para reabastecerse. Los castillos casi nunca quedan completamente aislados, pues un ejército sitiador rara vez es lo bastante grande para rodear un terreno que suele ser difícil y poroso."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Calidad de los suministros",
+       "Intervalo",
+       "Bonificación de condiciones de asedio",
+       "Ejemplo"
+      ],
+      "filas" : [
+       [
+        "Deficiente",
+        "Semana",
+        "+1",
+        "Fácil de rodear"
+       ],
+       [
+        "Estándar",
+        "Mes",
+        "+3",
+        "Grandes reservas"
+       ],
+       [
+        "Superior",
+        "Estación",
+        "+5",
+        "Situado junto a un río"
+       ],
+       [
+        "Excelente",
+        "Año",
+        "+7",
+        "Situado junto al mar"
+       ]
+      ],
+      "t" : "Suministros"
+     }
+    },
+    {
+     "p" : "Conviene señalar que un castillo con suministros excelentes puede resistir un asedio durante años. Pueden jugarse historias que ofrezcan la oportunidad de mejorar o reducir la calidad de los suministros, como organizar un bloqueo para impedir el reabastecimiento por mar."
+    }
+   ]
+  },
+  {
+   "n" : "Vida bajo asedio y bloqueo",
+   "id" : "d-bloqueo",
+   "bloques" : [
+    {
+     "h" : "La vida bajo asedio"
+    },
+    {
+     "p" : "Un asedio empieza con la llegada del ejército atacante a la zona del castillo. Esto da a los defensores tiempo para retirar los suministros y la guarnición al interior de las defensas. Un castillo conserva solo los recursos que lo sostienen durante el asedio; los niños, los enfermos y los ancianos suelen ser enviados fuera de los castillos que esperan un asedio. Las ciudades, al ser más difíciles de cercar, tienen mejores suministros y rara vez envían fuera a su población. Pero esto suele significar que son más sensibles a las privaciones que una guarnición de soldados, y pueden inclinarse por pedir capitulación al ejército sitiador."
+    },
+    {
+     "p" : "Los personajes sitiados sufren un modificador de –2 a las Condiciones de Vida cada año en el que al menos una estación transcurre bajo asedio."
+    },
+    {
+     "c" : "Bloqueo"
+    },
+    {
+     "p" : "Los castillos bien defendidos rara vez pueden tomarse sin graves pérdidas. En esos casos es preferible rendir por hambre a la guarnición. Y con tanta gente y tan poco espacio, aunque conseguir comida suficiente no sea un problema, deshacerse de los desechos suele serlo."
+    },
+    {
+     "p" : "Para bloquear un castillo, el ejército sitiador debe asignar unidades al menos a tres de sus muros. Esto basta para restringir el movimiento de entrada y salida del castillo y limitar el reabastecimiento eficaz. Los castillos que no pueden ser rodeados de esta manera no pueden ser sometidos a bloqueo."
+    },
+    {
+     "p" : "Un castillo sometido a bloqueo al final de un intervalo de comprobación, según lo determinen sus características de suministros, hace una tirada de suministros."
+    },
+    {
+     "f" : "Tirada de suministros: bonificación de condiciones de asedio + dado de estrés"
+    },
+    {
+     "f" : "Factor de Dificultad: 3 + modificadores de peso numérico de la guarnición + número de años bajo asedio"
+    },
+    {
+     "p" : "Una tirada fallida reduce en un nivel la característica de suministros del castillo, lo que a su vez aumenta la frecuencia con que deben hacerse las comprobaciones de suministros. En una pifia en la tirada de suministros, estalla alguna enfermedad dentro del castillo. Los dados de pifia son 1 más el número de estaciones completas pasadas bajo asedio."
+    },
+    {
+     "p" : "A menos que intervenga un evento de la historia, el castillo se rinde tras fallar una tirada de suministros teniendo suministros deficientes. En caso contrario, todos los personajes jugadores del castillo sitiado hacen pruebas de privación según ArM5, p. 180."
+    },
+    {
+     "h" : "Poner sitio"
+    },
+    {
+     "p" : "Un asedio se representa en el juego mediante una serie de eventos decisivos. El primero se juega cuando se establece el cerco, y los siguientes a intervalos determinados por la más baja de las características del castillo."
+    },
+    {
+     "p" : "El ejército sitiador es proactivo y elige cómo atacará el castillo. Hay tres opciones: minar los muros, lanzar un asalto de artillería o escalar las defensas. Por su parte, la guarnición del castillo rara vez es pasiva, y puede responder a estas tácticas haciendo una salida, contraminando o incluso lanzando un asalto de artillería propio. Los intentos de entrar mediante subterfugios y engaños se dejan mejor como oportunidades de interpretación."
+    },
+    {
+     "p" : "A diferencia de las batallas, donde la victoria puede decidirse con facilidad, los asedios tienen una duración natural y la guarnición del castillo no puede permanecer indefinidamente sin apoyo. Las reglas de bloqueo descritas más arriba se desarrollan a la vez que cualquier esfuerzo militar."
+    },
+    {
+     "p" : [
+      "Si no es importante seguir un asedio concreto con gran precisión, en lugar de hacer tiradas individuales conviene tirar por lotes. Por ejemplo, para las tiradas de un castillo con suministros deficientes, tira cuatro dados para resolver rápidamente el paso de un mes. O, si el castillo tiene suministros estándar, tira tres dados cada estación."
+     ],
+     "caja" : "Hacer las tiradas de suministros"
+    },
+    {
+     "p" : [
+      "Una ciudad cercana está sitiada y algunos de sus ancianos, jóvenes y enfermos huyen a la alianza en busca de refugio. Tras concederles acceso, la gente de la alianza parece atraída por el apuro de la ciudad. ¿Cómo hacen frente los magi a las peticiones de la gente de la alianza de reabastecer a la ciudad sitiada?"
+     ],
+     "caja" : "Semilla de historia: Refugiados"
+    }
+   ],
+   "pags" : "112-113"
+  },
+  {
+   "id" : "d-minado",
+   "n" : "Despliegue de tropas y minado",
+   "pags" : "113-114",
+   "bloques" : [
+    {
+     "h" : "Despliegue de tropas"
+    },
+    {
+     "p" : "En un asedio, cada ejército puede designar cualquier número de sus unidades como zapadores, artillería o soldados. Las unidades de artillería y los soldados son los habituales, pero los zapadores suelen sacarse de las levas. Es importante llevar la cuenta de estas unidades, porque ciertos ataques solo pueden realizarse si el ejército tiene unidades del tipo adecuado."
+    },
+    {
+     "p" : "Empezando por el ejército sitiador y siguiendo con la guarnición del castillo, ambos bandos asignan sus unidades a los cuatro muros del castillo. Por simplicidad se sugiere que estos despliegues no cambien durante el asedio, pero algunas compañías pueden querer redistribuirlos antes de cada evento. Cualquier muro que la guarnición deje sin defender puede, si el ejército sitiador despliega hombres en él, provocar una escalada sin defensa (véase Escalada, más abajo)."
+    },
+    {
+     "h" : "Minado"
+    },
+    {
+     "p" : "Si el ejército sitiador tiene al menos una unidad de zapadores, puede intentarse minar los muros del castillo. En cada intento de minado se ataca un solo muro."
+    },
+    {
+     "p" : "A una distancia segura de los muros, se cava hacia el castillo la mina, sostenida por postes de madera. Una vez bajo los muros, el túnel se llena de leña seca y yesca y se le prende fuego. Cuando los soportes se queman, el túnel se derrumba y arrastra consigo un tramo de muro."
+    },
+    {
+     "f" : "Total de ataque de la mina: Inteligencia + Profesión (Zapador) + dado de estrés"
+    },
+    {
+     "f" : "Defensa del castillo: Inteligencia + Profesión (Zapador) + bonificación de defensa + dado de estrés"
+    },
+    {
+     "p" : "Si el castillo tiene foso, trata la calidad de la defensa como un grado superior a efectos de determinar la bonificación de defensa. Si el total de ataque de la mina supera la defensa del castillo, el ataque de mina tiene éxito."
+    },
+    {
+     "p" : "Un ataque de mina con éxito reduce en un grado la calidad de la defensa del castillo. Una pifia en la tirada de defensa reduce la calidad de la defensa un grado adicional, mientras que una pifia en el ataque aniquila a la unidad de zapadores (o requiere un evento de la historia de rescate para salvarlos)."
+    },
+    {
+     "p" : "Los narradores pueden querer desarrollar más estos eventos. Es habitual que el castillo contramine a los zapadores enemigos y derrumbe él mismo los túneles antes de que sus enemigos tengan ocasión de afectar a los muros del castillo. Y en ocasiones los zapadores de ambos bandos acaban luchando por el control de los túneles."
+    }
+   ]
+  },
+  {
+   "n" : "Máquinas de asedio y artillería",
+   "id" : "d-maquinas",
+   "bloques" : [
+    {
+     "h" : "Máquinas de asedio"
+    },
+    {
+     "p" : "Las máquinas de asedio se usan tanto para introducir fuerzas en un castillo como para derribar sus muros. Una balista es una ballesta grande montada sobre un armazón. Da potencia y precisión, y suele emplearse como arma de francotirador y para lanzar cuerdas por encima de los muros del castillo. Una mangana es una catapulta de tensión que dispara piedras en una trayectoria baja y a gran velocidad desde una cuchara en forma de cuenco en el extremo de un único brazo. Se usan sobre todo para bombardear muros y puertas, pero también pueden volverse contra ejércitos en campo abierto. Un trabuco usa un enorme contrapeso en un extremo de un brazo largo para lanzar piedras desde una honda situada en el otro extremo, en una trayectoria alta y arqueada."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "",
+       "Inic",
+       "Atq",
+       "Def",
+       "Daño",
+       "Dotación",
+       "Alcance",
+       "Libras míticas",
+       "Coste"
+      ],
+      "filas" : [
+       [
+        "Balista",
+        "+5",
+        "+5",
+        "6*",
+        "+15**",
+        "3",
+        "50",
+        "5",
+        "Caro"
+       ],
+       [
+        "Mangana",
+        "–3",
+        "+3",
+        "6*",
+        "+20**",
+        "5",
+        "20–150",
+        "10",
+        "Caro"
+       ],
+       [
+        "Trabuco",
+        "–4",
+        "+1",
+        "6*",
+        "+25**",
+        "5",
+        "50–200",
+        "15",
+        "Caro"
+       ]
+      ],
+      "t" : "Máquinas de asedio"
+     }
+    },
+    {
+     "n" : "* Como estas máquinas son esencialmente estáticas, la Defensa no se tira, sino que es un Factor de Dificultad."
+    },
+    {
+     "n" : "** Se trata como daño ajeno al combate (véase ArM5, p. 181)."
+    },
+    {
+     "c" : "Notas"
+    },
+    {
+     "p" : "Balista: Recargar una balista es una Acción Extendida de dos asaltos (según las acciones de combate del capítulo ocho, Reglas opcionales de combate) que requiere a toda la dotación."
+    },
+    {
+     "p" : "Mangana y trabuco: Cuando se usan contra los muros de un castillo, una mangana o un trabuco siguen las reglas descritas en la sección Artillería. En el combate normal, ambas armas atacan a grupos de combate y no a individuos. Recargar estas armas lleva dos minutos y requiere a toda la dotación."
+    },
+    {
+     "p" : "El coste de estas armas en libras míticas representa el de construirlas in situ o el de transportarlas desde un arsenal central. También representa el coste de aprovisionar munición suficiente, lo que, en el caso de las catapultas, exige cuadrillas de canteros y un ejército de carros que lleven la piedra hasta las máquinas."
+    },
+    {
+     "h" : "Artillería"
+    },
+    {
+     "p" : "La artillería puede emplearse contra los muros del castillo si el ejército sitiador incluye al menos una mangana o un trabuco. Estos ataques se basan en las reglas de bienes dañados de Cities & Guilds, p. 77. Las máquinas de asedio atacan en grupos de hasta cinco máquinas, y un impacto con éxito inflige un número de niveles de daño igual al tamaño del grupo. Cada grupo hace una sola tirada de ataque en cada evento de artillería. En un mismo evento de artillería pueden atacarse varios muros, siempre que la fuerza atacante tenga máquinas suficientes para ello."
+    },
+    {
+     "f" : "Ataque de artillería: Inteligencia + Habilidad Arma de asedio + bonificación de ataque de la máquina + dado de estrés"
+    },
+    {
+     "f" : "Defensa del castillo: Inteligencia + Profesión (Ingeniero de asedio) + bonificación de defensa + dado de estrés"
+    },
+    {
+     "p" : "Un ataque tiene éxito si el ataque de artillería supera la defensa del castillo."
+    },
+    {
+     "p" : "Cuando un muro ha quedado reducido a cero niveles de daño, el castillo deja de beneficiarse de su bonificación de defensa en ese muro."
+    },
+    {
+     "p" : [
+      "Un noble poderoso empieza a talar árboles de un bosque mágico cercano para construir máquinas de asedio. Si se le planta cara, accede a parar, pero a un precio: quiere que los magi usen su magia y abran una brecha en el castillo."
+     ],
+     "caja" : "Semilla de historia: Construcción"
+    }
+   ],
+   "pags" : "112-114"
+  },
+  {
+   "pags" : "114",
+   "bloques" : [
+    {
+     "h" : "Habilidades nuevas"
+    },
+    {
+     "c" : "Profesión (Zapador)"
+    },
+    {
+     "p" : "La planificación y ejecución de las operaciones de tunelado para minar los muros de un castillo se rigen por la Habilidad Profesión (Zapador). Incluye la ubicación de las minas, la coordinación de los obreros y el incendio final de los túneles. También abarca las actividades de contraminado, que se usan para defenderse del arte del zapador. Esta Habilidad no puede usarse sin entrenamiento, aunque los personajes con Profesión (Minero) pueden dirigir operaciones de minado con tres dados de pifia."
+    },
+    {
+     "p" : "Especialidades: tipos concretos de muro. (General)"
+    },
+    {
+     "c" : "Profesión (Ingeniero de asedio)"
+    },
+    {
+     "p" : "La Habilidad Profesión (Ingeniero de asedio) describe la capacidad de diseñar y construir máquinas de asedio, así como el conocimiento de la ingeniería defensiva. La mayoría de los ingenieros de asedio supervisan la construcción en lugar de construir ellos mismos los artefactos. Los ingenieros de asedio tienen mucha demanda entre los clientes ricos que necesitan defensas contra el asedio, y entre los ejércitos que necesitan abrir brecha en esas defensas."
+    },
+    {
+     "p" : "Especialidades: balistas, manganas, trabucos, torres de asedio, muros de castillo. (Académica)"
+    },
+    {
+     "c" : "Arma de asedio"
+    },
+    {
+     "p" : "La Habilidad Arma de asedio rige el manejo de las armas de asedio, ya sea individualmente en el caso de las máquinas pequeñas, o como jefe de una dotación en el de las grandes."
+    },
+    {
+     "p" : "Especialidades: balistas, manganas, trabucos. (Marcial)"
+    },
+    {
+     "p" : [
+      "Algunos castillos tienen defensas clave fuera de sus estructuras principales que la fuerza atacante debe tomar antes de poder asaltar el castillo mismo. La Torre Maldita del asedio de Acre, en 1191, es uno de esos ejemplos. Un castillo menor adicional, comprado por separado, puede servir eficazmente para defender a otro mayor asociado. En estos casos, el ejército sitiador debe tomar primero la estructura defensiva menor antes de pasar al castillo principal. Estos elementos tienen su propia bonificación de defensa, pero dependen de los suministros y de la guarnición del castillo mayor."
+     ],
+     "caja" : "Opción: defensas externas"
+    }
+   ],
+   "id" : "d-habilidades",
+   "n" : "Habilidades nuevas y defensas externas"
+  },
+  {
+   "pags" : "114-116",
+   "bloques" : [
+    {
+     "h" : "Escalada"
+    },
+    {
+     "p" : "La forma más directa de asaltar un castillo es la escalada, en la que el ejército atacante escala los muros del castillo con torres de madera, escalas y cuerdas."
+    },
+    {
+     "p" : "El comandante sitiador puede usar una escalada para tantear puntos débiles y mermar la guarnición, en cuyo caso se juega un único evento de batalla en el intervalo de comprobación en curso. O bien el atacante puede intentar tomar el castillo en una sola batalla, en cuyo caso se aplican las reglas de batalla normales con los muros del castillo como telón de fondo."
+    },
+    {
+     "p" : "En el caso de un evento en el que el atacante simplemente trata de ganar el castillo en una sola batalla, la guarnición defensora obtiene algunas ventajas. El modificador de peso numérico de la característica de guarnición se usa en lugar de un modificador de peso numérico basado en la cantidad de unidades del bando defensor, y la bonificación de defensa del castillo se usa en lugar de la ventaja territorial. En algunos casos conviene que el ejército atacante derribe las defensas mediante minado y artillería antes de intentar un asalto así."
+    },
+    {
+     "p" : "Las reglas de eventos de batalla presentadas antes en este capítulo deben usarse para determinar el resultado de un asalto de escalada, con las siguientes modificaciones:"
+    },
+    {
+     "l" : [
+      "La escalada involucra solo a las tropas asignadas al muro designado.",
+      "Cada victoria del bando atacante reduce en un nivel la característica de guarnición del castillo (a partir del siguiente evento del asedio).",
+      "El ejército atacante debe usar una torre o escalas para escalar cualquier muro que siga en pie.",
+      "El ejército atacante no puede atacar a las tropas de impedimenta."
+     ]
+    },
+    {
+     "p" : "Si el ejército atacante gana una batalla contra un muro deficiente, abre brecha en el castillo, que pasa a ser el telón de fondo de una batalla normal según las reglas de batalla presentadas antes en este capítulo."
+    },
+    {
+     "h" : "Contraataque"
+    },
+    {
+     "p" : "Como respuesta a cualquier acción de los sitiadores, o como acción durante el bloqueo, la guarnición puede enviar tropas a atacar directamente al enemigo. Estas acciones tienen un Factor de Dificultad de batalla de 9. No se aplican ni la ventaja territorial ni el peso numérico. La fuerza que sale debe abandonar el castillo, alcanzar su objetivo y volver a la seguridad de los muros. La intención es atacar y eliminar ciertas tropas (operaciones de minado visibles, artillería de asedio, etc.). Un evento con éxito retira esas unidades del ejército enemigo. Las unidades de impedimenta de los sitiadores suelen estar defendidas y por tanto no pueden ser objetivo."
+    },
+    {
+     "p" : "La guarnición también puede usar las máquinas de asedio que tenga para atacar las máquinas de asedio del atacante. Las máquinas se atacan una por una. Cada impacto fuerza una prueba de daño contra el total de ataque, con pérdida de niveles de daño según el tamaño del grupo atacante. Si no se usan las reglas de daño de Cities & Guilds, supón que un solo impacto de una mangana o un trabuco basta para destruir una máquina de asedio."
+    },
+    {
+     "caja" : "Armas y defensas de la escalada",
+     "p" : [
+      "Las torres de asedio se construyen sobre bases con ruedas que pueden acercarse a los muros del castillo. Permiten a las tropas hacerse con una posición en los muros mientras están protegidas de los arqueros. Una vía más directa es usar escalas y cuerdas para escalar los muros. Es mucho más peligroso, pero puede hacerse más deprisa y avanzar a más tropas. Un gato es un cobertizo móvil cubierto que se usa para proteger a las tropas atacantes de la guarnición del castillo mientras se colocan al pie de los muros. Los arietes se tratan como armas contundentes. Usar un ariete contra la puerta de un castillo fuerza una prueba de estrés (véase Cities & Guilds, p. 77) contra el total de ataque de Pelea de la vanguardia.",
+      "Los incendiarios los emplean sobre todo los defensores para disuadir a los atacantes de escalar los muros. El agua hirviendo, el aceite y la arena caliente son de uso común. Trata cada uno de ellos como un arma contundente a efectos de Iniciativa y totales de Ataque, pero usa la tabla de calor y corrosión para el daño (véase ArM5, p. 181). Por supuesto, cualquier cosa imaginable puede arrojarse desde los muros en defensa contra una escalada, y las compañías deben sentirse libres de explorar su creatividad."
+     ]
+    }
+   ],
+   "id" : "d-escalada",
+   "n" : "Escalada y salida"
+  },
+  {
+   "pags" : "115",
+   "bloques" : [
+    {
+     "h" : "Eventos de asedio de ejemplo"
+    },
+    {
+     "c" : "Subir las escalas"
+    },
+    {
+     "f" : "Bonificación de evento +7 · Maniobra: Correr el guantelete, Tamaño: Abrumado, Enemigo: Estándar"
+    },
+    {
+     "p" : "El personaje debe subir por las escalas mientras los defensores lo acosan con flechas y aceite hirviendo. El personaje es el tercero en la escala, y gana cobertura parcial gracias a los dos soldados que lo preceden. Llegar a lo alto de la escala lleva tres asaltos, y cada uno exige una tirada de estrés de Destreza + Escalar contra un Factor de Dificultad de 6. Una vez arriba, el personaje debe mantener su posición contra un grupo de combate de tropas estándar durante dos asaltos más, mientras llegan el resto de sus hombres."
+    },
+    {
+     "n" : "(+2 Correr el guantelete, +3 Abrumado, +2 Estándar)"
+    },
+    {
+     "c" : "Abrir las puertas"
+    },
+    {
+     "f" : "Bonificación de evento +8 · Maniobra: Correr el guantelete, Tamaño: Estoy solo, Enemigo: Caro"
+    },
+    {
+     "p" : "Dentro del castillo (por ejemplo, tras el evento Subir las escalas descrito antes), el personaje ve a un grupo de defensores reforzando las puertas, que sufren la presión de la fuerza atacante desde el exterior. El personaje debe verterles encima agua hirviendo antes de que los hombres de armas que las defienden suban las escaleras y lo ataquen. Verter el agua exige una tirada de estrés de Fuerza + Atletismo contra un Factor de Dificultad de 9. Hay tres dados de pifia. En una pifia, el personaje se baña a sí mismo con el agua hirviendo. La fuerza atacante llegará en tres asaltos. Si para entonces los defensores se han dispersado, los atacantes podrán abrir brecha en la puerta."
+    },
+    {
+     "n" : "(+2 Correr el guantelete, +4 Estoy solo, +2 Caro)"
+    },
+    {
+     "c" : "Capturar al mariscal"
+    },
+    {
+     "f" : "Bonificación de evento +9 · Maniobra: Tomar, Tamaño: Abrumado, Enemigo: Especial"
+    },
+    {
+     "p" : "El caballero mariscal que controla el castillo cabalga al frente de tres grupos de caballeros que intentan arrollar al personaje y a su grupo. El personaje debe derribar al mariscal y matarlo u obligarlo a rendirse. Para complicar las cosas, la ruta de escape del personaje está bloqueada."
+    },
+    {
+     "n" : "(+3 Tomar, +3 Abrumado, +3 Especial)"
+    }
+   ],
+   "id" : "d-eventos-asedio",
+   "n" : "Eventos de asedio de ejemplo"
+  },
+  {
+   "n" : "Secuelas del asedio y magia de asedio",
+   "id" : "d-secuelas-asedio",
+   "bloques" : [
+    {
+     "h" : "Secuelas"
+    },
+    {
+     "p" : "Con el castillo tomado y el asedio terminado, los nuevos amos del castillo deciden su destino. El comportamiento del vencedor es algo que debe interpretarse, pero los castillos y las ciudades suelen sufrir más cuanto más tiempo resisten. Los responsables de haber resistido el asedio corren el riesgo de ser apresados y muertos. Es probable que otros hombres de valor sean puestos a rescate, ya sea encarcelados en el lugar o sacados del castillo como rehenes del atacante. Los civiles probablemente sean robados, y algo peor, por el ejército victorioso. A menos que escape, la guarnición defensora suele ser ahorcada como escarmiento para otros."
+    },
+    {
+     "p" : "Según su ubicación, su importancia y las necesidades de la campaña en general, lo habitual es que la fuerza atacante nombre a un gobernador y deje una fuerza en el castillo para asegurarlo."
+    },
+    {
+     "h" : "Magia de asedio"
+    },
+    {
+     "p" : "Al verse sitiados por una decidida fuerza milanesa, los magi de Castro Selvaggio trabajaron juntos para crear varios hechizos y rituales que los ayudaran a resistir más que sus atacantes. Los siguientes textos de laboratorio sobrevivieron al saqueo del castillo. No se sabe con exactitud cómo cayó el castillo, pero las sospechas recayeron enseguida sobre los rivales milaneses de la alianza."
+    },
+    {
+     "c" : "Conjuración del pan"
+    },
+    {
+     "f" : "CrHe 35 · A: Toque, D: Momentáneo, O: Grupo, Ritual"
+    },
+    {
+     "p" : "Este ritual crea pan suficiente para sustentar durante una estación a una alianza de tamaño moderado. El pan es una ciabatta de larga duración que se conserva si se guarda bien. El ritual basta para dar una bonificación de +7 a todas las tiradas de suministros que haga un castillo sitiado en esa estación."
+    },
+    {
+     "n" : "(Base 3, +1 Toque, +2 Grupo, +5 tamaño)"
+    },
+    {
+     "c" : "Alzar la bandera veronesa"
+    },
+    {
+     "f" : "CrIm 30 · A: Voz, D: Solar, O: Grupo"
+    },
+    {
+     "p" : "Este hechizo crea la ilusión de diez hombres de armas veroneses guarneciendo los muros del castillo. Cada soldado se mueve y habla (aunque parecen tener acento veronés, no forman palabras inteligibles), pero nunca se aparta de su puesto. Con este hechizo, los magi veroneses engañaron a la fuerza milanesa haciéndole creer que todos los muros del castillo estaban protegidos."
+    },
+    {
+     "n" : "(Base 2, +2 Voz, +2 Solar, +2 Grupo, +2 movimiento y complejidad)"
+    },
+    {
+     "c" : "Levantar el asedio"
+    },
+    {
+     "f" : "ReMe 30 · A: Conexión arcana, D: Solar, O: Individuo"
+    },
+    {
+     "p" : "Con una conexión arcana con el comandante sitiador, este hechizo le sugiere una visión pesimista de cualquier evaluación del asedio. El efecto no es repentino, sino que se refuerza a lo largo del día mientras el comandante repasa el asedio. Si el comandante supera una tirada simple de Inteligencia + Liderazgo contra un Factor de Dificultad de 12, resiste las sugerencias del hechizo."
+    },
+    {
+     "n" : "(Base 5, +4 Conexión arcana, +1 Solar)"
+    },
+    {
+     "c" : "Sellar la brecha"
+    },
+    {
+     "f" : "CrTe 20 · A: Toque, D: Momentáneo, O: Individuo, Ritual"
+    },
+    {
+     "p" : "Este ritual conjura un tramo de muro con la forma marcada durante el lanzamiento del hechizo. Está pensado para unirse a los tramos contiguos de fortificaciones existentes y reparar muros que ya estaban en pie. El hechizo basta para reparar un único tramo de muro derrumbado por minado o por un asalto de artillería (restaura hasta cinco niveles de daño)."
+    },
+    {
+     "n" : "(Base 3, +1 Toque, +2 tamaño, +1 delicadeza, nivel mínimo de ritual 20)"
+    }
+   ],
+   "pags" : "116"
+  }
+ ],
+ "es" : true
+}

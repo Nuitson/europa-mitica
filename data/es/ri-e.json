@@ -1,0 +1,2278 @@
+{
+ "es" : true,
+ "sec" : [
+  {
+   "pags" : "102-103",
+   "id" : "e-maleficium",
+   "bloques" : [
+    {
+     "h" : "Capítulo diez: los maleficia"
+    },
+    {
+     "p" : "Los poderes malignos que practican la mayoría de los infernalistas se llaman maleficia (plural; aproximadamente, «artes malignas»). Este término designa los efectos infernales que se asemejan a los hechizos herméticos y que requieren dos Habilidades Sobrenaturales para lanzarse: un Método, que describe lo que debe hacer el infernalista para provocar el efecto y que además determina qué Característica se aplica a su total, y un Poder, que describe el tipo de efectos que produce esa actividad. Ambos se combinan en una fórmula muy parecida a la de la magia hermética."
+    },
+    {
+     "f" : "Maleficium: dado de estrés + Característica + Método + Poder + bonificación del aura"
+    },
+    {
+     "p" : "Cuando un personaje desea lanzar un maleficium, primero debe describir el efecto que pretende. Eso incluye elegir un Método y un Poder, y decidir el Alcance, la Duración y el Objetivo del efecto. Los maleficia usan los mismos parámetros que la magia hermética, con Alcance Personal, Duración Momentánea y Objetivo Individuo por defecto, y se modifican del mismo modo. Se compara el efecto con las directrices que siguen para determinar el nivel objetivo, y el jugador suma las puntuaciones de su personaje y tira un dado de estrés. Si este total es mayor o igual que el nivel objetivo, el efecto se manifiesta espontáneamente tal como se pretendía."
+    },
+    {
+     "p" : "Si el total no alcanza el Nivel objetivo del maleficium —o, peor aún, si el personaje pifia—, suceden cosas muy malas. El Infierno descarga maliciosamente su estrago sobre el aspirante a infernalista. Trata una tirada fallida como una pifia por cada diez niveles, o fracción, que le falten al infernalista. Es muy parecido a pifiar un hechizo hermético, y la gravedad de los efectos negativos varía según la gravedad de la pifia. El personaje recibe además un Punto de Informidad por cada pifia o por cada diez niveles que le falten, y si un personaje obtiene así dos o más Puntos de Informidad, debe comprobar si sufre Vituperación (véase el capítulo 9: Personajes infernales: Vituperación)."
+    },
+    {
+     "p" : "Los personajes pueden mitigar algo estas circunstancias con su Puntuación de Jerarquía. El infernalista puede sustituir su Total de maleficium por (Puntuación de Jerarquía x 10), pero solo para determinar las consecuencias de fallar la tirada. Por ejemplo, supongamos que un infernalista intenta un efecto de nivel 30, pero solo saca un total de 18. Normalmente recibiría 2 Puntos de Informidad y tendría que comprobar si sufre Vituperación, pero si tuviera una Puntuación de Jerarquía de 3, estaría a salvo y no sufriría ningún efecto adverso. Si tuviera una Puntuación de Jerarquía de 2, solo recibiría 1 Punto de Informidad y sufriría las penalizaciones de una sola pifia."
+    },
+    {
+     "p" : "Tras soportar cualquiera de esas otras penalizaciones por el fallo, el infernalista que realmente haya pifiado la tirada del maleficium dispone de una estación para conseguir un alma para el Infierno. Es decir, debe procurar la muerte de una persona en estado de pecado mortal, asegurándose de que no se arrepienta en el último momento. Si no lo consigue en una estación, el Diablo cobra lo que se le debe: el personaje infernalista muere en su lugar, y su corazón se detiene en cuanto expira el plazo. Algunos infernalistas, ante esta situación, aprovechan el tiempo para buscar la redención con la esperanza de escapar del tormento eterno por la gracia de Dios, pero muy pocos lo logran, y la mayoría prefiere seguir viviendo y busca a otro que ocupe su lugar."
+    },
+    {
+     "p" : "Los actos desinteresados realizados con maleficia llevan aparejado un castigo inherente por abusar del poder del Infierno. Trata al infernalista como si poseyera el Defecto Poderes Vengativos (véase el capítulo 9: Personajes infernales); así se garantiza que, siempre que el personaje haga algo virtuoso con sus Métodos y Poderes impíos, haya consecuencias malignas. Esto no ocurre necesariamente cuando el personaje hace algo que no es obviamente pecaminoso, pero los actos como ayudar a personajes santos o servir desinteresadamente al bien común siempre tienen un precio."
+    },
+    {
+     "p" : "Los maleficia se evalúan como los demás Poderes Sobrenaturales al enfrentarse a la Resistencia Mágica y se consideran efectos de Vim a efectos de las bonificaciones de Forma. Los afectan las auras según la columna Infernal de la tabla de interacción de los reinos, y siguen las mismas reglas que la magia hermética para mantener la concentración, elegir objetivos, el momento del lanzamiento, la Penetración, etcétera. Un maleficium no tarda necesariamente más en lanzarse que un hechizo hermético, aunque algunos Métodos requieren tiempo de preparación adicional y por tanto es imposible usarlos con rapidez."
+    }
+   ],
+   "n" : "Los maleficia: fórmula y fallos"
+  },
+  {
+   "n" : "Métodos impíos: Libertinaje y Encantamiento",
+   "id" : "e-metodos",
+   "bloques" : [
+    {
+     "h" : "Métodos impíos"
+    },
+    {
+     "p" : "Los dos Métodos asociados a los maleficia se conocen como Libertinaje y Encantamiento. Son, en esencia, las «Técnicas» de los efectos infernales: describen lo que debe hacer el infernalista para invocar el poder del Reino Infernal."
+    },
+    {
+     "c" : "Libertinaje"
+    },
+    {
+     "p" : "Libertinaje significa que el personaje debe realizar un ritual maligno para lanzar el maleficium, lo que le exige corromper su propio cuerpo, entregándose a una actividad pecaminosa con tal pasión que sufre un nivel de Fatiga a largo plazo o una Herida Leve. Esta ceremonia le permite invocar desde su interior el poder necesario para el efecto, a partir de su pasión y sus deseos, avivados por la oleada de excitación que acompaña a los actos malvados. Con este Método se usa la Vitalidad del personaje en la tirada del maleficium."
+    },
+    {
+     "p" : "Este Método es lento cuando se usa con la fatiga, pues el infernalista suele necesitar unos dos minutos para ponerse en el estado de ánimo adecuado. El gasto de energía necesario procede a veces de realizar la actividad asociada al pecado, pero con más frecuencia nace del ardor y la pasión del infernalista; por ejemplo, puede concentrarse con tanta fuerza en revivir sus pecados que acaba agotándose. El infernalista puede optar en cambio por sufrir una herida, quizá cortándose para convocar la emoción con un dolor agudo, y esta es una técnica mucho más rápida, comparable a la velocidad de la magia hermética."
+    },
+    {
+     "p" : "Como parte de este Método, el personaje también puede realizar rituales impíos más largos de lo normal, que pueden aumentar el total del efecto con el tiempo, normalmente varias horas, días o incluso semanas. Cuando el personaje ha terminado el ritual de activación, no tiene que tirar el dado, sino que puede volver a empezar el ritual pagando los mismos costes que antes. Esto le permite gastar Puntos de Confianza adicionales en el efecto —normalmente, un personaje solo puede gastar en una única acción tantos Puntos de Confianza como su Puntuación de Confianza—. Cada vez que prolonga el ritual, se trata como una acción nueva, lo que le permite gastar más Puntos de Confianza para reforzar el efecto (aunque prolongar el ritual añade también un dado extra a la reserva potencial de dados de pifia). Solo se tira el dado una vez para todo el ritual, cuando se declara que ha terminado."
+    },
+    {
+     "p" : "Además, este Método le permite alargar aún más la duración del ritual de lanzamiento, de modo que realice el maleficium a lo largo de toda una estación. Esto permite al personaje sumar su Conocimiento Infernal al total, igual que los magi suman su Teoría de la Magia a sus Totales de laboratorio. Como una actividad de laboratorio, esto limita lo que más puede hacer el personaje durante esa estación, ya que debe dedicar la mayor parte del tiempo a cometer los actos pecaminosos necesarios para el efecto; pero cuando se completa la ceremonia no se tira dado alguno: no hay posibilidad de pifiar la tirada. Si se pagan los costes del ritual varias veces, el personaje aún puede gastar Puntos de Confianza adicionales durante la estación."
+    },
+    {
+     "c" : "Encantamiento"
+    },
+    {
+     "p" : "El infernalista entona palabras de poder o nombres de espíritus, recurriendo directamente al poder del Reino Infernal, y usa su Comunicación para la tirada. Esto le cuesta un Punto de Confianza; debe concentrar su voluntad en el maleficium para canalizar las fuerzas del Infierno. Como alternativa, puede recibir un Punto de Informidad si comete un pecado adecuado a uno de sus Rasgos de Personalidad mientras realiza el rito (con las reglas para ganar Confianza del capítulo 2: Pecado y redención, Ganar Confianza mediante el pecado). Ten en cuenta que este coste no cuenta para el número de Puntos de Confianza que puede gastar en una acción concreta: puede gastar en la tirada tantos Puntos de Confianza como su Puntuación de Confianza, si lo desea."
+    },
+    {
+     "p" : "Encantamiento le permite además reconocer la vis y aprovecharla en sus rituales, de forma muy parecida a como los magi herméticos usan la vis para reforzar sus hechizos. Cada peón de vis que gasta al lanzar el maleficium le da una bonificación de +2 a su total de lanzamiento, siempre que el tipo de vis sea de algún modo adecuado al efecto. El número de peones que puede usar en un solo maleficium está limitado a su (Encantamiento + Poder). Ten en cuenta también que esta vis debe ser de naturaleza infernal; la vis mágica o feérica es impredecible cuando se usa con estos fines y, como mínimo, aporta el doble de dados de pifia. La vis asociada al Reino Divino no puede usarse en absoluto, a menos que haya sido profanada (como se describe en el capítulo 9: Personajes infernales, Profanar lo sagrado)."
+    }
+   ],
+   "pags" : "102-104"
+  },
+  {
+   "id" : "e-parametros",
+   "bloques" : [
+    {
+     "p" : [
+      "Debido a las propiedades inusuales de los efectos impulsados por el Reino Infernal, existen algunos parámetros de hechizo adicionales para los maleficia, además de los incluidos en las reglas de la magia hermética. Se describen a continuación. Cualquier infernalista puede incorporarlos a un maleficium al diseñar el efecto.",
+      "Encrucijada (Alcance): Se sabe que el Diablo favorece los lugares donde un camino cruza otro, quizá porque representan una elección entre dos sendas. Este Alcance permite al personaje afectar a un objetivo que esté en un camino, desde otro camino que lo cruce, y por lo demás es como el Alcance de la magia feérica Camino (ArM5, pág. 92), salvo que con este Alcance puede haber cualquier número de caminos que se crucen entre sí. Ten en cuenta que el lanzador infernal no puede afectar a objetivos que estén en su mismo camino. Es más eficaz cuando se lanza en una intersección, ya que allí puede afectar a objetivos de ambos caminos. El Alcance Encrucijada se considera del mismo nivel que el Alcance Voz.",
+      "Maldito (condición) (Duración): En lugar de hacer que un efecto tenga lugar de inmediato, el infernalista puede lanzarlo como un efecto condicional con esta Duración. Así se asegura de que el efecto solo se manifieste en respuesta a una circunstancia poco común, que se expone con claridad a la víctima como parte del hechizo. Por ejemplo, una serie de maldiciones podría especificar que una criada curiosa sufrirá un dolor horrible si alguna vez cuenta a alguien una ceremonia concreta que presenció, o si pronuncia el nombre del lanzador, o si pone un pie en una iglesia. El efecto de la maldición también puede tener como objetivo algo distinto de la persona afectada por la condición, siempre que ambos objetivos estén dentro del alcance del efecto cuando se lanza. Por ejemplo, se puede maldecir a un noble para que su hija muera si alguna vez confiesa sus pecados. Si el objetivo o la víctima tiene Resistencia Mágica, el efecto debe penetrar en el momento del lanzamiento para surtir algún efecto, y puede ser disipado mediante Poderes que deshacen otros Poderes antes de que el efecto llegue a cumplirse. La Duración (condición) tiene el mismo nivel que la Duración Solar, pero además requiere una segunda Duración para describir el efecto desencadenado.",
+      "Abandonado (Duración): El efecto surge al instante y es esencialmente permanente: dura mientras el objetivo siga manchado por el poder de lo Infernal. El arrepentimiento del objetivo cancela el efecto de inmediato y a veces puede hacer que sea como si el efecto nunca hubiera ocurrido. La Duración Abandonado tiene el mismo nivel que la Duración Anual, aunque, como un ritual Momentáneo, no puede ser disipada.",
+      "Pasión (Objetivo): Un efecto con este Objetivo actúa sobre un grupo de personas a través de sus pasiones, afectando solo a quienes se inclinan hacia una virtud o un vicio concretos, que se integra en el hechizo. Cada personaje dentro del área objetivo debe tirar un dado simple y sumar o restar los Rasgos de Personalidad que correspondan. Quien obtenga un total de 6 o más resulta afectado. El Objetivo Pasión tiene el mismo nivel que el Objetivo Grupo y se modifica igualmente según el tamaño del área afectada."
+     ],
+     "caja" : "Alcances, Duraciones y Objetivos infernales"
+    },
+    {
+     "p" : [
+      "Richard de Glastonbury (véase más adelante) pretende concederse una bendición infernal, el poder de distinguir el bien del mal. Esto se representará mediante la obtención de la Habilidad Sobrenatural Sentir el Bien y el Mal. Es un efecto de Encantamiento/Diablería de base 15, y lo lanzará con Alcance Personal, Duración Abandonado y Objetivo Individuo, lo que lo convierte en un maleficium de nivel 35. Encantamiento está asociado a la Comunicación, y la puntuación de Richard es 5. Recitará pasajes corrompidos de las Escrituras (Encantamiento 5 + 1 por su especialidad) para invocar su bendición infernal (Diablería 5 + 1 por su especialidad), desde un aura infernal de nivel 5. Debe gastar un punto de Confianza para activar el efecto, y puede gastar hasta dos puntos adicionales si hace falta, para una bonificación de +6. Esto le da un total de lanzamiento de 22 antes de tirar, y necesita sacar un 7 o más para tener éxito.",
+      "Por desgracia, su jugador saca un 0, una posible pifia. Debe tirar seis dados, uno más cinco por el aura, y por fortuna ninguno de ellos es una pifia. Sin embargo, su total de lanzamiento sigue siendo solo 22, que es inferior al Nivel objetivo – 10. Esto le haría sufrir de todos modos los efectos de dos pifias, con lo que recibiría 2 Puntos de Informidad y tendría que comprobar si sufre Vituperación. Por ello gasta un Punto de Confianza para subir su total a 25, que basta justo para asegurarse de que sufre una sola pifia. Recibe un Punto de Informidad y descubre que está temporalmente Impuro, como si tuviera el Defecto Menor."
+     ],
+     "caja" : "Ejemplo: Richard de Glastonbury"
+    }
+   ],
+   "n" : "Alcances, Duraciones y Objetivos infernales (y un ejemplo)",
+   "pags" : "103"
+  },
+  {
+   "pags" : "104",
+   "n" : "Maleficia poderosos y nuevos Métodos y Poderes",
+   "bloques" : [
+    {
+     "caja" : "Maleficia poderosos",
+     "p" : [
+      "Como la fórmula de los maleficia usa Habilidades y no Artes para generar un total de lanzamiento, y las puntuaciones de Habilidad superiores a 5 son raras, los infernalistas suelen estar limitados a efectos de nivel bastante bajo. Sin embargo, hay varias cosas que pueden hacer para aumentar sus totales en circunstancias especiales y darse ventaja cuando de verdad importa. Entre ellas:",
+      "Ceremonia: Un grupo de infernalistas con un líder fuerte es una fuerza a tener en cuenta, pues pueden aunar su poder. Todos los participantes aportan al total sus puntuaciones en el Método asociado y, si son especialmente hábiles trabajando en grupo, también pueden generar bonificaciones adicionales.",
+      "Confianza: La posibilidad de prolongar el ritual y gastar más Confianza da al infernalista la oportunidad de acumular muchos Puntos de Confianza mediante el pecado y gastarlos todos para reforzar un único efecto poderoso.",
+      "Jerarquía: Los infernalistas con gran reputación o infamia en el Infierno pueden aspirar a efectos de nivel relativamente alto, confiando en sus puntuaciones de Jerarquía para protegerse de las consecuencias si la fortuna les falla.",
+      "Sacrificio: Un sacrificio ritual aporta una bonificación que va desde un aumento menor hasta un refuerzo considerable, y cualquier infernalista puede realizarlo.",
+      "Vis: La vis es tan valiosa para los infernalistas como para los magi, quizá incluso más, pues pueden usarla para reforzar sus totales de lanzamiento. Esto es un fuerte incentivo para que profanen reliquias sagradas, se entrometan en los asuntos de los magi e incluso maten demonios.",
+      "Múltiple: Se pueden combinar cualquiera de estas técnicas, o todas, para lograr efectos verdaderamente impresionantes."
+     ]
+    },
+    {
+     "p" : [
+      "Estos Métodos y Poderes no pretenden ser la última palabra sobre las capacidades infernales en Europa Mítica, y los narradores pueden diseñar con libertad Métodos y Poderes adicionales si lo desean. Por razones mecánicas, cada Método nuevo debe asociarse al menos a dos Poderes, y cada Poder nuevo debe usar al menos un Método. Los Métodos suelen tener un pequeño beneficio secundario, además de permitir los maleficia, y por supuesto deben especificar la Característica que se usará en el total.",
+      "En lugar de crear un Método completamente nuevo, quizá prefieras basar una nueva Habilidad en un Método existente, asociándola a una actividad distinta. Por ejemplo, podría existir una forma de Encantamiento que consistiera en entonar canciones disonantes en alabanza del Infierno. En lugar de costar Confianza a los infernalistas, podría exigirles actuar con cierto nivel de destreza, superando primero una tirada de Presencia + Música contra un Factor de Dificultad de 9. Por lo demás, este Método se combinaría con los distintos Poderes igual que lo hace normalmente Encantamiento."
+     ],
+     "caja" : "Nuevos Métodos y Poderes"
+    }
+   ],
+   "id" : "e-potentes"
+  },
+  {
+   "n" : "Consumición",
+   "id" : "e-consumicion",
+   "bloques" : [
+    {
+     "h" : "Poderes impíos"
+    },
+    {
+     "p" : "Hay seis Poderes impíos, cada uno de los cuales se combina con un Método impío para describir un efecto. Describen, a grandes rasgos, el tipo de cosas que puede hacer un infernalista con la fuerza sobrenatural que genera. A continuación se incluyen directrices para cada combinación de Método y Poder, y efectos de ejemplo que dan ideas de los maleficia que podrían lanzar los infernalistas."
+    },
+    {
+     "h" : "Consumición"
+    },
+    {
+     "p" : "Los poderes infernales no pueden crear nada real; solo pueden torcer, corromper y destruir. Consumición es, por tanto, la capacidad de aprovechar la vida y la salud de los seres vivos y volverlas hacia fines malignos. Mediante Libertinaje, un infernalista puede transformar la carne y la sangre, cambiando la forma de su cuerpo y de su espíritu; Encantamiento le permite robar vida a otros, curándose y restaurándose a su costa."
+    },
+    {
+     "p" : "El fallo tiende a perjudicar al infernalista, pues el Infierno deforma el cuerpo y la mente. Puede verse atrapado en una forma inferior, deforme o mutilada, o incluso sufrir Vituperación."
+    },
+    {
+     "c" : "Estos darán su poder y su fuerza a la bestia"
+    },
+    {
+     "n" : "Libertinaje, Consumición, nivel 20 · Alc: Toque, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "El infernalista realiza un ritual de corrupción del cuerpo, que implica al menos a otra persona, y que aumenta permanentemente en 1 la puntuación de Fuerza del objetivo, aunque sin superar 0, y reduce también permanentemente en 1 la puntuación de Fuerza de la víctima, sin bajar de –1."
+    },
+    {
+     "n" : "(Base 5: +1 Toque, +2 víctima)"
+    },
+    {
+     "c" : "Una copa de oro llena de abominaciones"
+    },
+    {
+     "n" : "Libertinaje, Consumición, nivel 25 · Alc: Voz, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Mediante este insidioso efecto, que a menudo incluye una canción o un baile lascivos, el infernalista insemina a una mujer con material tomado de un hombre; ambos deben estar dentro del alcance. Que esta semilla dé fruto depende de las circunstancias normales."
+    },
+    {
+     "n" : "(Base 15: +2 Voz)"
+    },
+    {
+     "c" : "Quebranta el cuerpo, doblega la voluntad / uno puede herir, otro matar"
+    },
+    {
+     "n" : "Encantamiento, Consumición, nivel 30 · Alc: Visual, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Este maleficium cura al instante una Herida Leve de cualquier ser vivo dentro del alcance, y maldice a una persona a la vista con la misma clase de herida. En esencia, roba la salud de la víctima para restaurar al objetivo. Si la víctima o el objetivo tiene alguna clase de Resistencia Mágica, el infernalista debe penetrar sus defensas para que esto surta algún efecto."
+    },
+    {
+     "n" : "(Base 15: +3 Visual)"
+    },
+    {
+     "c" : "Arroja tu alma mortal / y guárdala a salvo en vasija mortal"
+    },
+    {
+     "n" : "Encantamiento, Consumición, nivel 50 · Alc: Voz, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Para lanzar este maleficium, el personaje debe realizar un ritual infernal que corrompe un recipiente —un objeto que contiene vis infernal, el cual debe estar al alcance de su voz— y transfiere permanentemente su alma al objeto. Esto hace que se convierta en una Conexión Arcana fija con él y, mientras permanezca entero e intacto, no puede morir. Cada vez que sufriría una herida mortal o no sobreviviría a una crisis de envejecimiento, recibe un Punto de Informidad y experimenta automáticamente Vituperación en su lugar. Después, su espíritu regresa a su cuerpo, a menos que este haya sido destruido por completo, en cuyo caso probablemente se convierte en fantasma. Si el objeto que oculta su alma llega a romperse o se usa como vis, muere de inmediato."
+    },
+    {
+     "n" : "(Base 40: +2 Voz)"
+    },
+    {
+     "p" : [
+      "Cuando estas directrices hablan de una víctima, suelen referirse a un segundo objetivo vivo dentro del alcance del efecto. Normalmente es una persona, aunque puede afectar a un animal añadiendo una magnitud adicional al efecto, o a una planta añadiendo dos magnitudes (las plantas suelen limitarse a marchitarse y morir cuando las afectan estos poderes). La víctima puede ser incluso el propio lanzador, que siempre está dentro del alcance. Si la víctima tiene Resistencia Mágica, el efecto debe penetrarla para surtir algún efecto sobre el objetivo.",
+      "Los efectos que dan al objetivo una bonificación numérica suelen manifestarse como cambios físicos en su cuerpo, que lo hacen parecer más fuerte, más robusto o más sano. En algunos casos, estos cambios pueden resultar extremadamente antinaturales y hacer que el objetivo parezca deforme o inhumano."
+     ],
+     "caja" : ""
+    },
+    {
+     "h" : "Directrices de Consumición"
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "General",
+        "Suma la magnitud del efecto al Daño y a la Absorción del objetivo, y también a su Carga."
+       ],
+       [
+        "",
+        "Resta la magnitud del efecto de la Carga, y también de su Daño y su Absorción."
+       ],
+       [
+        "",
+        "Suma la magnitud del efecto a la Iniciativa, el Ataque y la Defensa del objetivo, pero réstala de todas sus tiradas de Fatiga."
+       ],
+       [
+        "",
+        "Suma la magnitud del efecto a todas las tiradas de Fatiga, pero réstala de la Iniciativa, el Ataque y la Defensa."
+       ],
+       [
+        "",
+        "Da al objetivo una bonificación a las tiradas de Recuperación, y a la víctima una penalización, igual a ([la magnitud del efecto + 2] x 3)."
+       ],
+       [
+        "1",
+        "Aumenta temporalmente en 1 una de las Características del objetivo, hasta un máximo de 0, y reduce en 1 la puntuación de la víctima en esa misma Característica, hasta no menos de –1. Las magnitudes adicionales pueden sumar 1 a la cantidad en que se aumentan y reducen estas Características, o aumentar y reducir en 1 las puntuaciones máximas (aunque esto nunca puede superar +6/–6)."
+       ],
+       [
+        "2",
+        "Da al objetivo una bonificación de +1 a las tiradas de Recuperación, y a la víctima una penalización de –1."
+       ],
+       [
+        "3",
+        "Da al objetivo una bonificación de +3 a las tiradas de Recuperación, y a la víctima una penalización de –3."
+       ],
+       [
+        "4",
+        "Da al objetivo una bonificación de +6 a las tiradas de Recuperación, y a la víctima una penalización de –6."
+       ],
+       [
+        "5",
+        "Aumenta permanentemente en 1 una de las Características del objetivo, hasta un máximo de 0, y reduce en 1 la puntuación de la víctima en esa misma Característica, hasta no menos de –1. Las magnitudes adicionales pueden sumar 1 a la cantidad en que se aumentan y reducen estas Características, o aumentar y reducir en 1 las puntuaciones máximas (aunque esto nunca puede superar +6/–6)."
+       ],
+       [
+        "10",
+        "Transfiere el dolor a una víctima, dándole temporalmente las penalizaciones por Fatiga y Heridas del objetivo."
+       ],
+       [
+        "",
+        "Intercambia los niveles de Fatiga de un objetivo con los de una víctima."
+       ],
+       [
+        "15",
+        "Hace que un objetivo y una víctima intercambien temporalmente sus cuerpos."
+       ],
+       [
+        "",
+        "Hace que una mujer quede embarazada de un hombre."
+       ],
+       [
+        "",
+        "Lleva una planta a la madurez de la noche a la mañana, haciendo que otra planta se marchite."
+       ],
+       [
+        "20",
+        "Lleva un animal a la madurez de la noche a la mañana, envejeciendo a otro animal en la misma medida."
+       ],
+       [
+        "",
+        "Lleva a una persona a la madurez de la noche a la mañana, envejeciendo a otra persona el mismo número de años."
+       ]
+      ],
+      "cab" : [
+       "Nivel",
+       "Efecto"
+      ],
+      "t" : "Libertinaje/Consumición"
+     }
+    },
+    {
+     "tabla" : {
+      "t" : "Encantamiento/Consumición",
+      "cab" : [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas" : [
+       [
+        "General",
+        "Da al objetivo una bonificación a las tiradas de una Habilidad concreta igual a la magnitud del efecto. Esto penaliza también las tiradas de la víctima en la misma cantidad."
+       ],
+       [
+        "",
+        "Da al objetivo una bonificación, y a la víctima una penalización, a las tiradas de Envejecimiento igual a (la magnitud del efecto – 5); debe lanzarse con Duración Anual o Abandonado."
+       ],
+       [
+        "5",
+        "Anima un cadáver."
+       ],
+       [
+        "",
+        "Restaura permanentemente un nivel de Fatiga del objetivo haciendo que una víctima pierda un nivel de Fatiga."
+       ],
+       [
+        "10",
+        "Transfiere permanentemente una enfermedad o dolencia de un objetivo a una víctima."
+       ],
+       [
+        "",
+        "Restaura permanentemente un nivel de Fatiga a largo plazo del objetivo haciendo que una víctima pierda un nivel de Fatiga a largo plazo."
+       ],
+       [
+        "15",
+        "Cura permanentemente una Herida Leve del objetivo y causa una Herida Leve a una víctima."
+       ],
+       [
+        "",
+        "Transfiere permanentemente una crisis de envejecimiento leve de un objetivo a una víctima."
+       ],
+       [
+        "20",
+        "Cura permanentemente una Herida Media del objetivo y causa una Herida Media a una víctima."
+       ],
+       [
+        "",
+        "Transfiere permanentemente las secuelas debilitantes de una enfermedad, un veneno o una lesión de un objetivo a una víctima."
+       ],
+       [
+        "",
+        "Transfiere permanentemente una crisis de envejecimiento seria de un objetivo a una víctima."
+       ],
+       [
+        "25",
+        "Cura permanentemente una Herida Grave del objetivo y causa una Herida Grave a una víctima."
+       ],
+       [
+        "",
+        "Sustituye permanentemente un miembro o un sentido perdido del objetivo por uno del cuerpo de una víctima."
+       ],
+       [
+        "",
+        "Transfiere permanentemente una crisis de envejecimiento mayor de un objetivo a una víctima."
+       ],
+       [
+        "30",
+        "Cura permanentemente una Herida Incapacitante del objetivo y causa una Herida Incapacitante a una víctima."
+       ],
+       [
+        "",
+        "Transfiere permanentemente una crisis de envejecimiento crítica de un objetivo a una víctima."
+       ],
+       [
+        "35",
+        "Cura permanentemente todas las heridas del objetivo y mata a una víctima."
+       ],
+       [
+        "",
+        "Transfiere permanentemente una crisis de envejecimiento terminal de un objetivo a una víctima."
+       ],
+       [
+        "40",
+        "Transfiere permanentemente un Punto de Decrepitud de un objetivo a una víctima."
+       ],
+       [
+        "",
+        "Transfiere permanentemente el alma del lanzador a un objeto especialmente preparado dentro del alcance, protegiéndolo de la muerte."
+       ]
+      ]
+     }
+    }
+   ],
+   "pags" : "105-106"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Diablería"
+    },
+    {
+     "p" : "Desde los primeros tiempos, la humanidad ha buscado un gran poder en el mundo sobrenatural y ha recurrido a la naturaleza de los cuatro reinos para cumplir sus deseos. Diablería representa la influencia infernal sobre los reinos sobrenaturales, y mediante ella los infernalistas pueden aprender a afectar a demonios y a otras criaturas sobrenaturales, invocándolos y resistiéndolos con Libertinaje, y dándoles órdenes con Encantamiento. A diferencia de la Ars Goetia descrita en el capítulo 11, estos efectos se limitan a los seres que estén dentro del alcance del maleficium; el infernalista debe tener una Conexión Arcana para afectar a una criatura que no pueda percibir, aunque algunos demonios responden a las invocaciones por voluntad propia."
+    },
+    {
+     "p" : "Los maleficia de Diablería que otorgan Poderes al objetivo suelen tener Duración Abandonado (véase el recuadro Alcances, Duraciones y Objetivos infernales, más arriba), con lo que se convierten esencialmente en efectos constantes. En cierto sentido, un poco de Infierno se instala en el alma del personaje, manchándolo de maldad pero concediéndole a cambio una bendición de poder infernal. Estas bendiciones infernales se pierden para siempre si el infernalista llega a redimirse de algún modo o a buscar el perdón de Dios, y se tratan como si el personaje tuviera el Defecto Poderes Vengativos (véase más arriba): usarlas para algo que no sea pecaminoso siempre acarrea consecuencias negativas."
+    },
+    {
+     "p" : "El fallo con los efectos de Diablería puede invocar al demonio equivocado, retirar la protección del lanzador contra él o liberar a un demonio de un encantamiento para que actúe a su antojo. También puede dar al lanzador Defectos apropiados o quitarle parte de sus puntos de experiencia."
+    },
+    {
+     "c" : "Y hace que todos reciban una marca"
+    },
+    {
+     "n" : "Libertinaje/Diablería, nivel 25 · Alc: Visual, Dur: Solar, Obj: Ind"
+    },
+    {
+     "p" : "El personaje hace que un objeto se convierta, mientras dure este efecto, en una Conexión Arcana temporal con cualquier criatura sobrenatural que pueda ver. Esto además mancha ligeramente el objeto, haciendo que resulte impío a las personas capaces de percibir el Reino Infernal."
+    },
+    {
+     "n" : "(Base 4: +3 Visual, +2 Solar)"
+    },
+    {
+     "c" : "Que la imagen de la bestia hable"
+    },
+    {
+     "n" : "Libertinaje/Diablería, nivel 35 · Alc: Con. Arc., Dur: Conc, Obj: Ind"
+    },
+    {
+     "p" : "Durante el lanzamiento del maleficium, el personaje debe trazar un círculo en el suelo y permanecer fuera de él. Cuando termina, puede invocar la imagen de un demonio con el que tenga una Conexión Arcana, que también puede verla, oírla y hablarle si así lo decide. Esto crea un conducto místico entre ambos que dura mientras ella se concentre, de modo que el demonio puede afectarla con sus Poderes como si la tocara. Si el demonio no desea que lo molesten, el personaje podría enfurecerlo con este efecto y, posiblemente, sufrir su ira."
+    },
+    {
+     "n" : "(Base 10: +4 Con. Arc., +1 Conc)"
+    },
+    {
+     "c" : "Y el dragón le dio su poder"
+    },
+    {
+     "n" : "Encantamiento/Diablería, nivel 40 · Alc: Toque, Dur: Abandonado, Obj: Ind"
+    },
+    {
+     "p" : "Este maleficium permite al personaje recurrir a los poderes de lo Infernal para que alguien a quien toca reciba los efectos de una Virtud Menor, una que conozca lo bastante como para describir lo que hace. Esta bendición infernal puede durar potencialmente para siempre, mientras el objetivo no busque la absolución, pero de este modo solo pueden concederse Virtudes Generales o Sobrenaturales adecuadas, y solo si no dependen de algún modo de los antecedentes del personaje. Virtudes como Educado o Educación Privilegiada no son aceptables. Además, si la Virtud es sobrenatural, es un Poder Infernal."
+    },
+    {
+     "n" : "(Base 15, +1 Toque, +4 Abandonado)"
+    },
+    {
+     "c" : "Jaula de toda ave inmunda y aborrecible"
+    },
+    {
+     "n" : "Encantamiento/Diablería, nivel 50 · Alc: Voz, Dur: Abandonado, Obj: Ind"
+    },
+    {
+     "p" : "El personaje ordena a una criatura sobrenatural al alcance de su voz que la sirva por completo y obedezca todas sus órdenes, lo cual debe hacer mientras dure el efecto, suponiendo que ella supere su Resistencia Mágica. Si la criatura llega a recibir la absolución, queda libre de su control."
+    },
+    {
+     "n" : "(Base 20, +2 Voz, +4 Abandonado)"
+    },
+    {
+     "p" : [
+      "Cuando estas directrices hablan de una criatura sobrenatural, se refieren a una entidad concreta con una puntuación de Poder Mágico, Feérico o Infernal. Diablería no puede afectar a lo Divino."
+     ],
+     "caja" : ""
+    },
+    {
+     "h" : "Directrices de Diablería"
+    },
+    {
+     "tabla" : {
+      "t" : "Libertinaje/Diablería",
+      "cab" : [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas" : [
+       [
+        "General",
+        "Disipa efectos mágicos, infernales o feéricos de nivel inferior a (el nivel de este efecto – 10)."
+       ],
+       [
+        "",
+        "Impide que una criatura sobrenatural con Poder inferior a (el nivel del efecto – 10) cruce un círculo claramente definido o afecte con sus Poderes a quienes estén al otro lado del límite, a menos que el lanzador permita expresamente que el efecto pase."
+       ],
+       [
+        "",
+        "Protege a un objetivo contra todas las criaturas sobrenaturales con Poder de (el nivel del efecto – 10) y contra sus Poderes."
+       ],
+       [
+        "3",
+        "Ve a través de los ojos de una criatura sobrenatural, mientras esa criatura esté dentro del alcance del efecto."
+       ],
+       [
+        "4",
+        "Convierte un objeto en una Conexión Arcana temporal con una persona o cosa dentro del alcance de este efecto, incluido un demonio."
+       ],
+       [
+        "5",
+        "Percibe a todas las criaturas con Poder dentro del alcance del efecto."
+       ],
+       [
+        "10",
+        "Abre un portal espiritual entre el personaje y un ser sobrenatural dentro del alcance, permitiéndoles verse y oírse mientras dure el efecto."
+       ],
+       [
+        "15",
+        "Libera a un ser infernal de su cautiverio: un demonio que ha sido desterrado o atado de algún modo queda temporalmente libre mientras dure el efecto."
+       ],
+       [
+        "20",
+        "Crea un aura infernal de nivel 1. Cada magnitud adicional la aumenta en uno, hasta un máximo de 5."
+       ],
+       [
+        "25",
+        "Crea una regio infernal de nivel 1. Cada magnitud adicional la aumenta en uno, hasta un máximo de 5."
+       ]
+      ]
+     }
+    },
+    {
+     "tabla" : {
+      "t" : "Encantamiento/Diablería",
+      "filas" : [
+       [
+        "General",
+        "Da a una persona, un objeto o un área una Resistencia Mágica igual al nivel del efecto + 5, que no se suma a otras formas de resistencia."
+       ],
+       [
+        "",
+        "Restaura la reserva de Poder de un demonio en el nivel del efecto + 10, siempre que penetre su Resistencia Mágica."
+       ],
+       [
+        "3",
+        "Obliga a una criatura sobrenatural invisible a hacerse visible."
+       ],
+       [
+        "4",
+        "Ata a una criatura sobrenatural a los términos de un contrato."
+       ],
+       [
+        "5",
+        "Obliga a una criatura sobrenatural dentro del alcance a manifestarse en presencia del personaje."
+       ],
+       [
+        "10",
+        "Obliga a una criatura sobrenatural a responder a una pregunta."
+       ],
+       [
+        "15",
+        "Obtiene un Poder Falso que duplica los efectos de una Virtud Menor."
+       ],
+       [
+        "",
+        "Obliga a una criatura sobrenatural a cumplir la voluntad del lanzador; este puede darle una orden, que ella debe seguir al pie de la letra mientras dure el efecto."
+       ],
+       [
+        "",
+        "Traslada vis en bruto de un objeto a otro."
+       ],
+       [
+        "20",
+        "Domina a una criatura sobrenatural; debe obedecer todas las órdenes del lanzador mientras dure el efecto."
+       ],
+       [
+        "",
+        "Mancha permanentemente la vis con el poder de lo Infernal, produciendo vis infesta."
+       ],
+       [
+        "25",
+        "Mancha permanentemente la vis con el poder de lo Infernal, produciendo vis sordida."
+       ],
+       [
+        "30",
+        "Mancha permanentemente la vis con el poder de lo Infernal, produciendo vis prava."
+       ],
+       [
+        "35",
+        "Obtiene un Poder Falso que duplica los efectos de una Virtud Mayor."
+       ],
+       [
+        "",
+        "Obtiene un Poder Falso que duplica el Don."
+       ]
+      ],
+      "cab" : [
+       "Nivel",
+       "Efecto"
+      ]
+     }
+    }
+   ],
+   "id" : "e-diableria",
+   "n" : "Diablería",
+   "pags" : "106-108"
+  },
+  {
+   "id" : "e-efusion",
+   "bloques" : [
+    {
+     "h" : "Efusión"
+    },
+    {
+     "p" : "Se cree que el Reino Infernal tiene una fuerte conexión con el mundo físico, hasta el punto de que muchos en Europa Mítica enseñan que la tierra es el reino del Diablo, y que Dios preside el espíritu y la vida eterna. Quizá el Poder Infernal de Efusión haya evolucionado a partir de estas oscuras asociaciones. O quizá Efusión sea simplemente una extensión de los poderes del Infierno, del calor atormentador y el hielo frío que torturan a los condenados. Sea cual sea su origen, este Poder permite a los infernalistas afectar a los elementos de forma antinatural. Libertinaje da control sobre las fuerzas invisibles y los elementos más cálidos, fuego y aire, mientras que Encantamiento afecta a las formas frías de la materia básica, agua y tierra."
+    },
+    {
+     "p" : "Efusión no puede producir nada vivo; actúa sobre materiales básicos o fuerzas inmateriales, pero sobre nada más, aunque esas fuerzas y materiales puedan afectar a su vez a los seres vivos. De hecho, Efusión no puede crear nada en realidad; puede avivar un fuego o hacer que un objetivo se caliente tanto que se prenda espontáneamente, pero no crea llamas de la nada. Puede traer un objeto a la mano del infernalista, pero ese objeto debe existir ya en el mundo. Los infernalistas pueden usar estos Poderes para crear vientos o reunir nubes, pero lo hacen simplemente controlando el aire que los rodea, y no pueden crear aire en realidad."
+    },
+    {
+     "p" : "Los fallos con Efusión suelen implicar la pérdida de control sobre los elementos, que se comportan caóticamente, con efectos indeseados que perjudican al lanzador o que destruyen con malicia las pertenencias del infernalista."
+    },
+    {
+     "c" : "Preparada la piedra, su don ha de otorgar; con la más vil artería la hace encantar"
+    },
+    {
+     "n" : "Encantamiento/Efusión, General · Alc: Toque, Dur: Anual, Obj: Ind"
+    },
+    {
+     "p" : "El personaje lanza este hechizo sobre un objeto o sustancia, abriéndolo en esencia a una forma de encantamiento infernal. Durante este proceso, lanza un segundo maleficium, de nivel menor o igual que este efecto, que el objeto absorbe y mantiene mientras dure el efecto. Si el objeto se rompe o se consume durante ese año, todos los maleficia que se hayan infundido en él se liberan como si los hubiera lanzado la persona que lo activó."
+    },
+    {
+     "p" : "Este maleficium puede realizarse varias veces, lo que permite al personaje encantar un objetivo con varias «cargas» distintas, y cada vez que lo hace se renueva la duración del encantamiento."
+    },
+    {
+     "n" : "(Efecto base: +1 Toque, +4 Anual)"
+    },
+    {
+     "c" : "La oscuridad tiene poder sobre todas las cosas generales / el tiempo, el viento y todos los cursos variables"
+    },
+    {
+     "n" : "Libertinaje/Efusión, nivel 20 · Alc: Visual, Dur: Conc, Obj: Ind"
+    },
+    {
+     "p" : "Este efecto reúne vientos violentos, lo bastante potentes para levantar a una persona por el aire y llevarla por el cielo a gran velocidad. El personaje debe concentrarse en estos vientos para controlarlos, y no puede hacerlo si se alejan volando fuera de su vista. La mayoría de los infernalistas lanzan este efecto sobre sí mismos, surcando la noche para llegar a sus reuniones malignas, aunque se dice que no deben pronunciar el nombre de Cristo mientras están en el aire, o perderán su sostén y caerán de inmediato al suelo."
+    },
+    {
+     "n" : "(Base 4: +3 Visual, +1 Conc)"
+    },
+    {
+     "c" : "Rodad, nubes, y que el trueno grite, y golpee con llamas desde el cielo vacío"
+    },
+    {
+     "n" : "Libertinaje/Efusión, nivel 25"
+    },
+    {
+     "p" : "El personaje invoca una poderosa tormenta eléctrica desde un cielo despejado, con vientos huracanados y rayos. Tarda solo unos minutos en formarse mientras ella se concentra. No tiene control alguno sobre la tormenta, aunque cuando deja de concentrarse esta empieza a disiparse y, unos minutos después, el tiempo no muestra señal de que haya habido una tormenta."
+    },
+    {
+     "n" : "(Base 3: +3 Visual, +1 Conc, +2 Grupo)"
+    },
+    {
+     "c" : "Conjuro esto, por inmundo decreto, en su misma semejanza hacia mí"
+    },
+    {
+     "n" : "Encantamiento/Efusión, nivel 25 · Alc: Con. Arc., Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "El personaje extiende la mano e invoca hacia ella cualquier objeto que pueda ver o con el que tenga una Conexión Arcana. El objeto aparece al instante en su mano, de modo que, si es un arma o una herramienta, puede usarlo de inmediato."
+    },
+    {
+     "n" : "(Base 5: +4 Con. Arc.)"
+    },
+    {
+     "caja" : "",
+     "p" : [
+      "Los efectos antinaturales, como los fenómenos invocados de una forma ajena a su contexto natural, suelen añadir dos magnitudes adicionales al nivel."
+     ]
+    },
+    {
+     "h" : "Directrices de Efusión"
+    },
+    {
+     "tabla" : {
+      "t" : "Libertinaje/Efusión",
+      "filas" : [
+       [
+        "General",
+        "Ablanda un objeto, dándole una penalización al Daño o a la Protección igual a la magnitud del efecto."
+       ],
+       [
+        "",
+        "Hace que las llamas sean más calientes o el humo más corrosivo, sumando el nivel de este efecto a su valor de Daño."
+       ],
+       [
+        "1",
+        "Prende algo extremadamente inflamable, como aceite."
+       ],
+       [
+        "",
+        "Calienta un objeto hasta que esté tibio al tacto."
+       ],
+       [
+        "",
+        "Aumenta la intensidad de un fenómeno natural, convirtiendo nubes de lluvia en una tormenta eléctrica o neblina en niebla."
+       ],
+       [
+        "2",
+        "Controla fenómenos naturales menores, como la neblina, la luz de la luna, una brisa o una llovizna."
+       ],
+       [
+        "",
+        "Prende algo muy inflamable, como hojas secas."
+       ],
+       [
+        "",
+        "Calienta un objeto hasta que esté caliente al tacto."
+       ],
+       [
+        "3",
+        "Controla fenómenos naturales normales, como el viento, la lluvia, el humo o la niebla."
+       ],
+       [
+        "",
+        "Prende algo inflamable, como la madera."
+       ],
+       [
+        "",
+        "Calienta un objeto lo suficiente para hacer hervir agua."
+       ],
+       [
+        "4",
+        "Controla fenómenos naturales intensos, como el trueno, los vendavales, un monzón o las llamas abiertas."
+       ],
+       [
+        "",
+        "Seca por completo algo mojado."
+       ],
+       [
+        "",
+        "Calienta un objeto lo suficiente para ponerlo al rojo vivo."
+       ],
+       [
+        "5",
+        "Controla fenómenos naturales muy intensos, como un rayo, una explosión, un huracán o un tornado."
+       ],
+       [
+        "",
+        "Prende algo poco inflamable, como el cuero."
+       ],
+       [
+        "",
+        "Calienta un objeto lo suficiente para fundir acero."
+       ],
+       [
+        "",
+        "Protege a un objetivo contra un único tipo de fenómeno natural (fuego, viento, lluvia, rayos)."
+       ],
+       [
+        "10",
+        "Prende algo apenas inflamable, como la carne."
+       ],
+       [
+        "15",
+        "Protege a un objetivo contra todas las formas de fenómenos naturales (fuego, viento, lluvia, rayos)."
+       ]
+      ],
+      "cab" : [
+       "Nivel",
+       "Efecto"
+      ]
+     }
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas" : [
+       [
+        "General",
+        "Endurece un objeto, dándole una bonificación al Daño o a la Protección igual a la magnitud del efecto."
+       ],
+       [
+        "",
+        "Prepara un objeto para aceptar un maleficium de este nivel de efecto o inferior; el infernalista lanza el maleficium sobre el objeto, y este mantiene el efecto en estasis mientras dure, activándolo cuando el objeto es destruido."
+       ],
+       [
+        "",
+        "Mueve un objeto con rapidez en la dirección que el lanzador desee, con fuerza suficiente para causar un daño igual al nivel del efecto."
+       ],
+       [
+        "1",
+        "Reduce la intensidad de los fenómenos naturales, haciendo que cese la lluvia o se calmen los vientos."
+       ],
+       [
+        "2",
+        "Enfría un objeto hasta que esté frío al tacto."
+       ],
+       [
+        "",
+        "Controla una sustancia de forma natural, o la cambia por algo de forma y sustancia similares."
+       ],
+       [
+        "3",
+        "Enfría un objeto lo suficiente para helar agua."
+       ],
+       [
+        "",
+        "Controla una sustancia de forma ligeramente antinatural, o la cambia por algo de forma y sustancia distintas pero relacionadas."
+       ],
+       [
+        "",
+        "Mueve un objeto lentamente en una dirección, siempre que la superficie pueda soportar su peso."
+       ],
+       [
+        "4",
+        "Enfría un objeto lo suficiente para extinguir las llamas."
+       ],
+       [
+        "",
+        "Mueve un objeto lentamente en la dirección que el lanzador desee."
+       ],
+       [
+        "",
+        "Controla una sustancia de forma muy antinatural, o la cambia por algo de forma y sustancia muy distintas."
+       ],
+       [
+        "5",
+        "Enfría un objeto lo suficiente para quemar la carne (congelación)."
+       ],
+       [
+        "",
+        "Transporta un objeto hasta el tacto del personaje."
+       ],
+       [
+        "",
+        "Protege a un objetivo contra una única forma de material natural no vivo (piedra, madera, hueso, metal, agua)."
+       ],
+       [
+        "10",
+        "Controla una sustancia de forma muy antinatural."
+       ],
+       [
+        "",
+        "Transporta un objeto al instante hasta un punto situado a un máximo de cinco pasos del lanzador."
+       ],
+       [
+        "15",
+        "Mueve un objeto con rapidez en cualquier dirección que el lanzador desee."
+       ],
+       [
+        "",
+        "Protege a un objetivo contra todos los materiales naturales no vivos (piedra, madera, hueso, metal, agua)."
+       ],
+       [
+        "",
+        "Transporta un objeto al instante hasta 50 pasos."
+       ],
+       [
+        "20",
+        "Transporta un objeto al instante hasta 500 pasos."
+       ],
+       [
+        "25",
+        "Transporta un objeto al instante hasta una legua."
+       ],
+       [
+        "30",
+        "Transporta un objeto al instante hasta siete leguas."
+       ],
+       [
+        "35",
+        "Transporta un objeto al instante a cualquier lugar donde el lanzador haya estado antes, o con el que tenga una Conexión Arcana."
+       ]
+      ],
+      "t" : "Encantamiento/Efusión"
+     }
+    }
+   ],
+   "n" : "Efusión",
+   "pags" : "107-109"
+  },
+  {
+   "pags" : "109-110",
+   "n" : "Maldición",
+   "bloques" : [
+    {
+     "h" : "Maldición"
+    },
+    {
+     "p" : "Se dice que el Diablo es un experto en maldecir, y que sus seguidores pueden adquirir parte de su pericia por asociación. Maldición incluye las maldiciones generales, como las que hacen que caigan males sobre el objetivo, y las maldiciones destructivas, capaces de asolar cuanto haya dentro del alcance. Las primeras se invocan mediante Encantamiento; las segundas se basan en Libertinaje."
+    },
+    {
+     "p" : "Algunas maldiciones son casi lo contrario de las bendiciones infernales (descritas más arriba en Diablería). Estas maldiciones infernales suelen tener Duración Abandonado, de modo que permanecen activas hasta que la víctima consigue disiparlas de algún modo, normalmente mediante un agente Divino u otro Poder Infernal."
+    },
+    {
+     "p" : "Cuando un efecto de Maldición penaliza las tiradas de un personaje, se manifiesta como un aura de mala suerte y mala voluntad a su alrededor. Todo tipo de efectos superficiales pueden acompañar al maleficium: se rompen los espejos, aúllan los perros y aparecen moscas y alimañas al paso de la víctima. Estos efectos secundarios cosméticos pueden darle alguna idea de lo que ocurre y sirven para que los efectos resulten menos mecánicos."
+    },
+    {
+     "p" : "Los fallos de Maldición pueden dañar en su lugar al lanzador, o perjudicar a alguien cercano a él."
+    },
+    {
+     "c" : "Como vasijas de alfarero serán quebrados en pedazos"
+    },
+    {
+     "n" : "Libertinaje/Maldición, nivel 15 · Alc: Voz, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "El lanzador concentra su poder en un objetivo y le causa una Herida Media, lo bastante grave para lisiar un miembro hasta que se cure."
+    },
+    {
+     "n" : "(Base 5, +2 Voz)"
+    },
+    {
+     "c" : "Al discípulo hay que forzar a aprender / y así el gusano empieza a volverse"
+    },
+    {
+     "n" : "Encantamiento/Maldición, nivel 20 · Alc: Toque, Dur: Solar, Obj: Ind"
+    },
+    {
+     "p" : "Mientras dure este efecto, el objetivo sufre una penalización de –1 a todas las tiradas de dado, y un dado de pifia adicional siempre que saque un cero."
+    },
+    {
+     "n" : "(Efecto base: +1 Toque, +2 Solar)"
+    },
+    {
+     "c" : "Por eso en un solo día vendrán todas sus plagas"
+    },
+    {
+     "n" : "Libertinaje/Maldición, nivel 30 · Alc: Voz, Dur: Maldito/Momentáneo, Obj: Ind"
+    },
+    {
+     "p" : "La infernalista concentra su voluntad en una persona viva y le advierte de que morirá si hace una cosa concreta poco común, como «si te acercas a menos de diez pies de mí» o «si comes una pera». Si el efecto penetra su Resistencia Mágica, la maldición lo afecta y, si alguna vez desobedece su instrucción, cae muerto al instante."
+    },
+    {
+     "p" : "La infernalista también puede lanzar el efecto de modo que tenga como objetivo a otra persona dentro del alcance, quizá alguien muy cercano a la persona a quien maldice. No puede haber duda en la mente de ningún testigo de que está lanzando una maldición maligna y, se cumpla o no, la identifica claramente como bruja."
+    },
+    {
+     "n" : "(Base 20: +2 Voz, +2 Maldito)"
+    },
+    {
+     "c" : "Con ceniza de la tarde y rocío de la mañana alejo de ti tus encantos"
+    },
+    {
+     "n" : "Encantamiento/Maldición, nivel 50 · Alc: Voz, Dur: Solar, Obj: Ind"
+    },
+    {
+     "p" : "La infernalista pronuncia una terrible maldición contra una víctima y le hace perder los beneficios de una de sus Virtudes Mayores mientras dure el efecto. Puedes especificar el tipo de Virtud (Hermética, Sobrenatural, General) a la que deseas que afecte; si no, el narrador elige una Virtud adecuada. Si es una Habilidad Sobrenatural, es como si la víctima no tuviera puntuación en ella. Si es otra Virtud, es simplemente como si la víctima no la tuviera. Esta maldición puede incluso apuntar al Don, haciendo imposible que un magus practique la magia, pero solo si no tiene otras Virtudes Sobrenaturales a las que pueda afectar la maldición."
+    },
+    {
+     "n" : "(Base 30: +2 Voz, +2 Solar)"
+    },
+    {
+     "h" : "Directrices de Maldición"
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas" : [
+       [
+        "3",
+        "Estorba a los objetivos sin herirlos realmente, haciéndolos andar mal o nublando sus sentidos mientras dure el efecto."
+       ],
+       [
+        "",
+        "Hace que un objetivo pierda un nivel de Fatiga."
+       ],
+       [
+        "4",
+        "Inflige una Herida Leve, causando también un gran dolor."
+       ],
+       [
+        "",
+        "Destruye un único objetivo no vivo."
+       ],
+       [
+        "5",
+        "Inflige una Herida Media, lisiando también un miembro."
+       ],
+       [
+        "",
+        "Destruye un objetivo vivo pero inanimado, como una planta."
+       ],
+       [
+        "10",
+        "Inflige una Herida Grave, destruyendo también un sentido importante, como la vista o el oído."
+       ],
+       [
+        "",
+        "Contagia a una persona o un animal una enfermedad grave."
+       ],
+       [
+        "15",
+        "Inflige una Herida Incapacitante, causando también un daño terrible al cuerpo y un Punto de Decrepitud."
+       ],
+       [
+        "20",
+        "Fulmina a una persona o un animal."
+       ]
+      ],
+      "t" : "Libertinaje/Maldición"
+     }
+    },
+    {
+     "tabla" : {
+      "t" : "Encantamiento/Maldición",
+      "cab" : [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas" : [
+       [
+        "General",
+        "Da al objetivo una penalización a todas las tiradas de dado igual a la magnitud del efecto, además de tantos dados de pifia adicionales siempre que el objetivo saque un 0."
+       ],
+       [
+        "",
+        "Da al objetivo una penalización igual al doble de la magnitud del efecto a todas las tiradas de un tipo concreto (una Habilidad, las tiradas de Envejecimiento, las tiradas de Recuperación, los Rasgos de Personalidad, etc.), y el mismo número de dados de pifia adicionales siempre que el objetivo saque un 0 en ese tipo de tirada."
+       ],
+       [
+        "",
+        "Maldice un objeto de modo que, al usarlo, da a quien lo empuña una penalización a las tiradas y un número de dados de pifia adicionales igual a la magnitud del efecto, con un máximo de –3."
+       ],
+       [
+        "5",
+        "Reduce en 1 una de las Características del objetivo, hasta no menos de 0. Cada paso adicional de reducción es una magnitud adicional, y la penalización máxima puede reducirse de forma similar, pero hasta no menos de –6."
+       ],
+       [
+        "10",
+        "Suprime los efectos de una Virtud Menor."
+       ],
+       [
+        "15",
+        "Da al objetivo los efectos de un Defecto Menor."
+       ],
+       [
+        "30",
+        "Suprime los efectos de una Virtud Mayor."
+       ],
+       [
+        "35",
+        "Da al objetivo los efectos de un Defecto Mayor."
+       ]
+      ]
+     }
+    }
+   ],
+   "id" : "e-maldicion"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Fantasma"
+    },
+    {
+     "p" : "Aunque los infernalistas no pueden crear nada real con sus Poderes, sí pueden crear ilusiones de cosas que parecen tan reales que es casi imposible distinguirlas de la verdad. Mediante Libertinaje pueden conjurar esas ilusiones o transformar cosas sólidas en fantasmas, mientras que Encantamiento les permite controlar cómo perciben lo que los rodea, e incluso hacer predicciones verosímiles sobre el futuro a partir del conocimiento infernal del presente."
+    },
+    {
+     "p" : "Lo Divino y las expresiones del poder de Dios deshacen los fantasmas con facilidad. Si un fantasma se ve afectado de algún modo por lo Divino, se disipa de inmediato, y los fantasmas no pueden afectar a cosas Divinas cuando se lanzan. Los fantasmas no pueden sobrevivir en el Dominio."
+    },
+    {
+     "p" : "Además, los fantasmas de un infernalista son siempre vulnerables a un tipo adicional de material, elegido cuando se aprende por primera vez la Habilidad Fantasma. Consulta los ejemplos de debilidades que tienen los demonios (capítulo 4: Las legiones infernales); son el tipo de defectos a los que son susceptibles los fantasmas de un infernalista. Si un fantasma con esta debilidad entra alguna vez en contacto con ese material, se disipa de inmediato."
+    },
+    {
+     "p" : "Un fallo puede producir un objetivo del tipo equivocado o herir de algún modo al lanzador. Quizá el fantasma parezca tener voluntad propia, o incluso se comporte con agresividad."
+    },
+    {
+     "c" : "Pues son espíritus de demonios, que hacen señales"
+    },
+    {
+     "n" : "Encantamiento/Fantasma, nivel 10 · Alc: Pers, Dur: Conc, Obj: Ind"
+    },
+    {
+     "p" : "Mientras dure, el personaje puede ver a través del engaño infernal y percibir a las criaturas malignas tal como son, de un modo muy parecido a como los personajes con Segunda Vista ven a través de las ilusiones mágicas y feéricas. Esto no lo protege de los fantasmas, aunque sí puede reconocerlos como tales. Cuando se lanza este efecto, anota su Penetración, pues los demonios y otras criaturas de falsa apariencia pueden ser capaces de resistirlo."
+    },
+    {
+     "n" : "(Base 5, +1 Conc)"
+    },
+    {
+     "c" : "Convoca formas de lujuria y deseo, y alza un fantasmal corcel con presteza"
+    },
+    {
+     "n" : "Libertinaje/Fantasma, nivel 20 · Alc: Toque, Dur: Sol, Obj: Ind"
+    },
+    {
+     "p" : "Este sencillo maleficium conjura un caballo fantasmal, con silla y arreos si así se desea, que dura hasta la salida o la puesta del sol. Puede cargar con el peso del personaje y correr tan veloz como un caballo de verdad, aunque no puede entrar en el Dominio y está limitado además de otra manera, según la debilidad del infernalista. Por ejemplo, quizá no pueda cruzar agua corriente, o no pueda tocar a un inocente."
+    },
+    {
+     "n" : "(Base 5: +1 Toque, +2 Sol)"
+    },
+    {
+     "c" : "Vi salir de la boca del dragón tres espíritus inmundos a manera de ranas"
+    },
+    {
+     "n" : "Encantamiento/Fantasma, nivel 20 · Alc: Pers, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "El personaje se sienta en estado de meditación y concentra sus pensamientos en los espíritus demoníacos que velan sobre las distintas horas. Debe tener en mente una pregunta que se refiera a hechos del día anterior o del siguiente (como «¿Cómo se ensangrentó esta espada?» o «¿Qué presagia el tiempo para mañana?»). Entonces recibe una visión que responde a la pregunta de forma críptica, mediante imágenes oscuras y malevolencia, en la que puede ser maltratado o escarnecido por espíritus que se deleitan viéndolo sufrir por el saber que busca."
+    },
+    {
+     "p" : "Estos demonios no pueden ver realmente el futuro, pero perciben la mayor parte de lo que ocurre en el mundo y a menudo pueden hacer conjeturas muy astutas sobre sucesos que todavía no han tenido lugar. Si no pueden responder a una pregunta, lo más probable es que inventen algo y disfruten enormemente viendo cómo el personaje intenta dar sentido a su engaño. Así pues, las preguntas muy concretas tienden a dar resultados más exactos que las vagas."
+    },
+    {
+     "n" : "(Base 20)"
+    },
+    {
+     "c" : "Para agitar el espíritu, el corazón y el temor, un espectro de sombra caza aquí dentro"
+    },
+    {
+     "n" : "Libertinaje/Encantamiento, nivel 40 · Alc: Arc, Dur: Conc, Obj: Ind"
+    },
+    {
+     "p" : "La infernalista envía una criatura fantasmal a los pensamientos de una persona con la que tiene una Conexión Arcana. La criatura suele ser una bestia salvaje o un trasgo. El fantasma puede comportarse como ella disponga, distrayendo la concentración del objetivo con ruidos imaginarios y cosas por el estilo. El objetivo puede ver y oír al fantasma dentro de su mente, o sentir que le da un golpecito en el costado o se le sienta encima, y puede interactuar directamente con él concentrando en él sus pensamientos. Los infernalistas suelen usar este efecto para enviar la semblanza de un demonio a los sueños de una persona dormida."
+    },
+    {
+     "p" : "El fantasma es un ser de pesadilla e imaginación, pero tiene identidad propia fuera de la persona y puede abandonar su mente, aunque carece de sustancia. Puede llevarse consigo a la persona si esta decide marchar, dejando su cuerpo atrás y viajando con el fantasma en forma de espíritu, normalmente a lomos de él. En este estado fantasmal, el objetivo puede ver y oír lo que ocurre a su alrededor en el mundo físico, pero no puede interactuar con ello de ningún modo. Cuando el efecto termina, regresa de inmediato a su cuerpo y despierta como de una pesadilla."
+    },
+    {
+     "n" : "(Base 5: +4 Arc, +1 Sol, +2 efecto inusual)"
+    },
+    {
+     "p" : [
+      "Los fantasmas especialmente intrincados, como los que imitan un sujeto reconocible o los que tienen componentes sensoriales complejos, como palabras claras o piezas móviles, añaden una magnitud adicional al efecto. Producir un fantasma que pueda moverse o actuar bajo la dirección mental del personaje añade dos magnitudes.",
+      "Transformar un objetivo animado (algo que puede moverse por sí mismo) en un objeto inanimado también es más difícil y exige dos magnitudes adicionales. Con el tiempo, sin embargo, el objetivo empieza a recobrar su movilidad a menos que el infernalista se concentre regularmente en el efecto. Por ejemplo, una persona puede ser transformada en piedra, pero si se la descuida unos días esa piedra puede empezar a moverse y a parecerse a una persona, a medida que su naturaleza esencial empieza a imponerse de nuevo sobre el fantasma.",
+      "La forma final de un objetivo transformado en fantasma suele tener propiedades reconocibles en común con su verdadera forma. Por ejemplo, una persona transformada en animal puede ser extremadamente expresiva y conservar quizá otras cualidades humanas, como la capacidad de hablar o de caminar erguida. Los modificadores de Tamaño también se aplican al nivel del efecto si hay una diferencia significativa entre la forma original y la nueva."
+     ],
+     "caja" : ""
+    },
+    {
+     "h" : "Pautas de Fantasma"
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "General",
+        "Crea un fantasma peligroso, como fuego o veneno, que causa +(nivel base del hechizo) de Daño al contacto."
+       ],
+       [
+        "2",
+        "Transforma a un objetivo para darle una capacidad menor, como garras u ojos de gato."
+       ],
+       [
+        "",
+        "Enmascara el olor o el sabor del objetivo."
+       ],
+       [
+        "3",
+        "Transforma a un objetivo para darle una capacidad mayor, como alas o un miembro adicional."
+       ],
+       [
+        "",
+        "Oculta todos los sonidos que haga el objetivo."
+       ],
+       [
+        "4",
+        "Transforma a un objetivo para darle una capacidad sobrenatural, como un aliento de fuego o un toque venenoso."
+       ],
+       [
+        "",
+        "Hace al objetivo completamente invisible."
+       ],
+       [
+        "5",
+        "Crea un fantasma, o transforma a un objetivo en un fantasma."
+       ],
+       [
+        "",
+        "Hace al objetivo completamente indetectable."
+       ],
+       [
+        "10",
+        "Crea un fantasma con Poder Infernal 5, o transforma a un objetivo en un fantasma con Poder Infernal 5. Cada 5 puntos adicionales de Poder aumentan en una la magnitud del efecto."
+       ],
+       [
+        "",
+        "Separa el espíritu del objetivo de su cuerpo, como si estuviera en un sueño en vigilia."
+       ]
+      ],
+      "cab" : [
+       "Nivel",
+       "Efecto"
+      ],
+      "t" : "Libertinaje/Fantasma"
+     }
+    },
+    {
+     "tabla" : {
+      "t" : "Encantamiento/Fantasma",
+      "cab" : [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas" : [
+       [
+        "2",
+        "Huele o saborea a distancia."
+       ],
+       [
+        "3",
+        "Adquiere la capacidad de percibir espíritus."
+       ],
+       [
+        "",
+        "Oye sonidos a distancia."
+       ],
+       [
+        "4",
+        "Ve a distancia."
+       ],
+       [
+        "5",
+        "Ve a través de las ilusiones infernales."
+       ],
+       [
+        "20",
+        "Obtiene una visión ominosa de un suceso ocurrido en el último día o que es probable que ocurra en el próximo día."
+       ],
+       [
+        "25",
+        "Obtiene una visión ominosa de un suceso ocurrido en la última semana o que es probable que ocurra en la próxima semana."
+       ],
+       [
+        "30",
+        "Obtiene una visión ominosa de un suceso ocurrido en el último mes o que es probable que ocurra en el próximo mes."
+       ],
+       [
+        "35",
+        "Obtiene una visión ominosa de un suceso ocurrido durante la vida del infernalista o que es probable que ocurra durante el resto de su vida."
+       ]
+      ]
+     }
+    }
+   ],
+   "id" : "e-fantasma",
+   "n" : "Fantasma",
+   "pags" : "110-111"
+  },
+  {
+   "n" : "Psicomaquia",
+   "bloques" : [
+    {
+     "h" : "Psicomaquia"
+    },
+    {
+     "p" : "La Psicomaquia es el Poder Infernal sobre la mente y las emociones, que permite al lanzador influir e incluso controlar a las personas y a otros seres vivos. Encantamiento permite al lanzador leer y controlar directamente los corazones y las mentes, y con Libertinaje el lanzador puede cambiar la personalidad del objetivo: no se limita a hacerle pecar, sino que consigue que quiera pecar."
+    },
+    {
+     "p" : "Un fallo suele dejar al lanzador confuso, o inflama sus propias pasiones en lugar de las ajenas. También puede irritar al objetivo, o afectarlo de un modo distinto al que pretendía."
+    },
+    {
+     "c" : "Ha caído la gran Babilonia, y se ha hecho morada de demonios"
+    },
+    {
+     "n" : "Libertinaje/Psicomaquia, nivel 15 · Alc: Toque, Dur: Sol, Obj: Ind"
+    },
+    {
+     "p" : "El lanzador mancha un aura infernal con un rasgo de tu elección a +3."
+    },
+    {
+     "n" : "(Efecto base: +1 Toque, +2 Sol)"
+    },
+    {
+     "c" : "Y los hombres no se arrepintieron de sus obras"
+    },
+    {
+     "n" : "Encantamiento/Psicomaquia, nivel 10 · Alc: Ojo, Dur: Conc, Obj: Ind"
+    },
+    {
+     "p" : "El lanzador puede reconocer si una persona es más mala o más buena percibiendo su emoción más poderosa. La mira a los ojos mientras lanza el maleficium y llega a conocer su Rasgo de Personalidad dominante, u otra emoción por la que se halle influida en ese momento."
+    },
+    {
+     "n" : "(Base 4, +1 Ojo, +1 Conc)"
+    },
+    {
+     "c" : "Ellos harán desolada y desnuda a la ramera, y devorarán sus carnes"
+    },
+    {
+     "n" : "Libertinaje/Psicomaquia, nivel 45 · Alc: Voz, Dur: Sol, Obj: Grupo"
+    },
+    {
+     "p" : "Todos los miembros de un grupo de personas son presa de una emoción poderosa, especificada como parte del hechizo, que suele ser de naturaleza pecaminosa. Cada uno adquiere un Rasgo de Personalidad apropiado a +3 mientras dure el efecto. Hasta que este se disipe, esas personas se vuelven mucho más receptivas a los pecados asociados con el rasgo, y de hecho pueden comportarse de un modo completamente ajeno a su carácter en pos de sus deseos."
+    },
+    {
+     "n" : "(Base 15: +2 Voz, +2 Sol, +2 Pecado)"
+    },
+    {
+     "c" : "Yo los haré de la sinagoga de Satanás; yo haré que se postren ante tus pies"
+    },
+    {
+     "n" : "Encantamiento/Psicomaquia, nivel 50 · Alc: Voz, Dur: Sol, Obj: Grupo"
+    },
+    {
+     "p" : "El lanzador da una orden sencilla a un grupo de personas, que deben obedecerla mientras dure el efecto. Ejemplos: «Atacad a cualquiera que pase por aquí», «Viajad a la alianza de Semita Errabunda y capturad a la mujer Isabelle que vive allí» o «Postraos y adorad este ídolo hasta que llegue el legado»."
+    },
+    {
+     "n" : "(Base 20: +2 Voz, +2 Sol, +2 Grupo)"
+    },
+    {
+     "h" : "Pautas de Psicomaquia"
+    },
+    {
+     "tabla" : {
+      "t" : "Libertinaje/Psicomaquia",
+      "cab" : [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas" : [
+       [
+        "General",
+        "Mancha un aura infernal con un valor igual a (la magnitud del efecto + 3), con un máximo de +6."
+       ],
+       [
+        "2",
+        "Hace un cambio menor en las emociones del objetivo (por ejemplo, transformar la tristeza en desesperación)."
+       ],
+       [
+        "3",
+        "Hace un cambio mayor en las emociones del objetivo (por ejemplo, transformar la determinación en paranoia)."
+       ],
+       [
+        "4",
+        "Aumenta o reduce un Rasgo de Personalidad de un personaje en un paso, hasta un máximo de +3 o –3."
+       ],
+       [
+        "",
+        "Cambia por completo las emociones del objetivo (por ejemplo, transformar la ira en euforia)."
+       ],
+       [
+        "5",
+        "Aumenta o reduce un Rasgo de Personalidad de un personaje en un paso, hasta un máximo de +4 o –4."
+       ],
+       [
+        "",
+        "Da al objetivo un Rasgo de Personalidad temporal a +1."
+       ],
+       [
+        "",
+        "Da al objetivo un Punto de Informidad."
+       ],
+       [
+        "10",
+        "Aumenta o reduce un Rasgo de Personalidad de un personaje en un paso, hasta un máximo de +5 o –5."
+       ],
+       [
+        "",
+        "Da al objetivo un Rasgo de Personalidad temporal a +2."
+       ],
+       [
+        "",
+        "Da al objetivo 2 Puntos de Informidad, lo que puede desencadenar Vituperación o Crepúsculo."
+       ],
+       [
+        "",
+        "Enloquece al objetivo mientras dure el efecto."
+       ],
+       [
+        "15",
+        "Aumenta o reduce un Rasgo de Personalidad de un personaje en un paso, hasta un máximo de +6 o –6."
+       ],
+       [
+        "",
+        "Da al objetivo un Rasgo de Personalidad temporal a +3."
+       ],
+       [
+        "",
+        "Hace que el objetivo gane un Punto de Confianza, siempre que tenga menos de (su Puntuación de Confianza × 5)."
+       ],
+       [
+        "",
+        "Da al objetivo 3 Puntos de Informidad."
+       ],
+       [
+        "20",
+        "Da al objetivo 4 Puntos de Informidad."
+       ],
+       [
+        "25",
+        "Da al objetivo 5 Puntos de Informidad."
+       ]
+      ]
+     }
+    },
+    {
+     "tabla" : {
+      "t" : "Encantamiento/Psicomaquia",
+      "filas" : [
+       [
+        "2",
+        "Percibe si un efecto sobrenatural es Divino o Infernal, pero sin distinguir entre ambos."
+       ],
+       [
+        "3",
+        "Forma palabras en la mente del objetivo."
+       ],
+       [
+        "",
+        "Percibe si un aura está manchada, y la identifica."
+       ],
+       [
+        "4",
+        "Introduce un pensamiento o un deseo en la mente del objetivo."
+       ],
+       [
+        "",
+        "Percibe una emoción poderosa."
+       ],
+       [
+        "5",
+        "Obliga al objetivo a actuar según sus deseos inmediatos."
+       ],
+       [
+        "",
+        "Retuerce los sentidos del objetivo, haciendo que perciba solo lo que el lanzador dirija."
+       ],
+       [
+        "10",
+        "Impregna todas las respuestas del objetivo de un deseo concreto."
+       ],
+       [
+        "",
+        "Obliga al objetivo a mentir como el lanzador ordene, y a creer que ha dicho la verdad."
+       ],
+       [
+        "15",
+        "Controla la conducta del objetivo mientras este se halle dentro del alcance."
+       ],
+       [
+        "20",
+        "Da al objetivo una orden sencilla, que este obedece lo mejor que puede."
+       ],
+       [
+        "25",
+        "Da al objetivo una orden compleja, que este obedece lo mejor que puede."
+       ],
+       [
+        "30",
+        "Controla por completo la mente y las emociones del objetivo."
+       ]
+      ],
+      "cab" : [
+       "Nivel",
+       "Efecto"
+      ]
+     }
+    }
+   ],
+   "id" : "e-psicomaquia",
+   "pags" : "111-112"
+  },
+  {
+   "pags" : "112-113",
+   "n" : "Compañero mítico: el diabolista",
+   "id" : "e-diabolista",
+   "bloques" : [
+    {
+     "h" : "Compañero mítico: el diabolista"
+    },
+    {
+     "p" : "Todo el mundo ha oído las historias del hombre que reza y reza a Dios pidiendo ayuda, pero no recibe ningún milagro, y que por fin, desesperado, se vuelve hacia el Diablo, el cual aparece ante sus ojos y le promete el deseo de su corazón a cambio de su alma inmortal. En Europa Mítica este tipo de trato es bien conocido entre los estudiosos de lo oculto, y muchos creen que se puede cerrar en cualquier lugar y con cualquiera, pues los demonios están ansiosos por enseñar los maleficia a quienes estén dispuestos a condenarse a cambio de poder. Tal es la potencia del Reino Infernal, que puede convertir incluso a un humilde campesino en una figura mítica, rival de los magi y de los santos."
+    },
+    {
+     "p" : "Para convertirse en diabolista, un personaje solo tiene que participar en una breve ceremonia con un demonio: debe declarar su creencia en Satanás, renunciar formalmente a Dios y sellar la relación con un juramento. Esto alinea al personaje con el poder de lo Infernal y lo transforma, en esencia, en un Compañero mítico. Con el tiempo recibirá bendiciones infernales de las fuerzas del Infierno a cambio de su servicio, y esta ayuda demoníaca suele representarse ganando Virtudes y perdiendo Defectos. Este proceso puede producirse durante el juego, pero también es posible hacerlo en la creación del personaje, tomando el doble de puntos de Virtudes que de Defectos, como hacen todos los Compañeros míticos."
+    },
+    {
+     "p" : "Virtudes obligatorias: un diabolista debe tomar la siguiente Virtud:"
+    },
+    {
+     "l" : [
+      "Diabolista (Gratuita, Virtud especial)"
+     ]
+    },
+    {
+     "p" : "Debe tomar también una de las siguientes Virtudes, que recibe sin coste:"
+    },
+    {
+     "l" : [
+      "Conocimiento arcano (Menor, General)",
+      "Erudito del (Infernal) (Menor, General)",
+      "Sabio (Menor, Estatus Social)"
+     ]
+    },
+    {
+     "p" : "Si el personaje ha tomado la Virtud Sobrenatural Mayor Sangre Demoníaca o el Defecto de Historia Mayor Pasado Diabolista, puede sustituirla por otra Virtud Menor."
+    },
+    {
+     "p" : "Esto le deja diez puntos de Defectos para gastar, que equilibran hasta 20 puntos más de Virtudes. La mitad de esas Virtudes deben gastarse en Virtudes Sobrenaturales concedidas por lo Infernal, pues así es como el personaje obtiene su condición de Compañero mítico. Suelen ser los Métodos y Poderes asociados con los maleficia, o Virtudes como Bendición Infernal que proceden de una estrecha asociación con una tradición infernalista."
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Richard de Glastonbury, diabolista, p. 113]"
+    },
+    {
+     "p" : "Richard fue dejado a la puerta de la abadía de Glastonbury por alguien de un criterio notablemente pobre. Lo criaron monjes diabolistas, y su excepcional capacidad de comunicación no tardó en llamarles la atención. Siempre cuestionaba la fe y pedía explicaciones. Las explicaciones que recibía, sin embargo, no eran las que habría dado la Iglesia. Poco a poco lo fueron alejando de la verdad y lo dejaron enredarse en redes teológicas de su propia invención. Al cabo, cuando su pensamiento ya hacía que pareciera permisible, lo iniciaron en los maleficia. Como creía que no había nada malo en controlar a los servidores del poder del universo, y que los dones que le traían eran puros, no tardó en convertirse él mismo en diabolista. Los pecados que comete son sobre todo de blasfemia e idolatría, pues se ha convencido de que no son pecados en absoluto."
+    },
+    {
+     "p" : "Richard piensa que es su deber buscar la verdad que se esconde tras todos los misterios del Cielo y de la tierra, y llevar la iluminación a todos los que carecen de ella. Tiene un enorme orgullo intelectual y es sumamente reacio a considerar la posibilidad de estar equivocado en nada. Es un maestro en reinterpretar lo que dijo en el pasado para que concuerde con lo que ahora parece ser el caso. Richard hablará con cualquiera, pero desdeña enseguida a quienes considera estúpidos. Si lo arrastran a una conversación sobre su teología, se muestra entusiasta y bastante menos cauto de lo que debería. Esto es especialmente cierto si su interlocutor parece compartir sus opiniones."
+    },
+    {
+     "p" : "Todas las Bendiciones Infernales de Richard son Poderes Infernales, entre los que figuran las siguientes Virtudes Menores: Afinidad con Artes Liberales, Afinidad con Enseñanza, Afinidad con Teología, Comunicación Excelente, Inteligencia Excelente (×2), Características mejoradas (×6), Maña con Artes Liberales, Maña con Enseñanza y Maña con Teología. Se lo ha diseñado con más Defectos de Historia de los que se permiten normalmente, para representar las cualidades únicas de su crianza en la abadía de Glastonbury, y con dos Defectos Menores adicionales, que ha adquirido por la Informidad infernal (Fantasía y Habilidades Corruptas)."
+    }
+   ]
+  },
+  {
+   "pags" : "114",
+   "n" : "Ars Goetia: las artes goéticas",
+   "id" : "e-goetia",
+   "bloques" : [
+    {
+     "h" : "Capítulo once: Ars Goetia"
+    },
+    {
+     "p" : [
+      "Cuando hayas entrado en la tierra que el SEÑOR tu Dios te da, no aprenderás a hacer según las abominaciones de aquellas naciones.",
+      "No sea hallado en ti [ninguno] que haga pasar a su hijo o a su hija por el fuego, [ni] quien practique adivinación, ni agorero, ni sortílego, ni hechicero, ni encantador, ni quien consulte a los espíritus familiares, ni mago, ni nigromante.",
+      "— Deuteronomio 18:9–11"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "La Ars Goetia (literalmente, «el arte aullante») se supone originada en el mundo antiguo, y muchos creen que deriva de las artes secretas practicadas por Salomón y por la pitonisa de Endor en la Biblia. A quienes aprenden las Artes Goéticas se los suele llamar hechiceros, una palabra que tiene connotaciones muy negativas en toda Europa Mítica. Por esta razón, los practicantes de la goecia pueden llamarse a sí mismos «invocadores» o «taumaturgos», términos algo menos estigmatizados, pero este prejuicio es difícil de superar, pues sus Poderes suelen asociarse con los oscuros espíritus de la noche y con extrañas fuerzas ocultas."
+    },
+    {
+     "c" : "Las Artes Goéticas"
+    },
+    {
+     "p" : "Las Artes Goéticas usan una mecánica de estudio y de lanzamiento de hechizos similar a la del sistema de magia hermética, aunque en realidad son Poderes Sobrenaturales. Cuatro Artes componen la Ars Goetia: Invocar, Ablación, Atadura y Mando. Pueden aprenderse como Habilidades Sobrenaturales, aunque se abren a 0 en lugar de a 1 y aumentan como Artes, normalmente estudiando libros o aprendiendo de un maestro."
+    },
+    {
+     "p" : "Los hechiceros también usan Penetración con estas Artes, y la calculan de un modo muy parecido a los magi herméticos o a otros infernalistas. Es decir, multiplican su puntuación de Penetración por un modificador que aumenta según su vínculo simpático con el objetivo. Como otros infernalistas, un personaje que use las Artes Goéticas puede incorporar un sacrificio a su ritual para reforzar el efecto."
+    }
+   ]
+  },
+  {
+   "n" : "Invocar (Summoning)",
+   "id" : "e-invocar",
+   "bloques" : [
+    {
+     "h" : "Invocar"
+    },
+    {
+     "p" : "Invocar es el Arte de atraer a un espíritu a la presencia del infernalista, transportándolo hasta él para que pueda negociar con el espíritu o dirigirle otros Poderes. El hechicero puede invocar con este Arte a cualquier criatura incorpórea con Poder, y también puede afectar a seres incorpóreos que hayan adoptado temporalmente una forma física mediante alguna variante de la posesión, aunque no invoca el cuerpo al hacerlo. La excepción son los demonios, que tienen cuerpos corpóreos hechos de puro espíritu y que, por tanto, pueden invocarse con este Arte."
+    },
+    {
+     "p" : "Para empezar, el personaje debe trazar un círculo en el suelo. Muchos hechiceros encienden velas a lo largo de los lados de sus círculos para ver con más facilidad si el borde está intacto. Otros preparativos especiales, como incienso, cánticos rituales o dibujar formas adicionales dentro del círculo (es común una estrella de cinco puntas) o palabras alrededor del perímetro, pueden ayudarlo a centrar su mente en el efecto, reduciendo la dificultad de mantener la concentración una vez invocado el espíritu. Suele ser una bonificación de +1 a +3 a sus tiradas de Vitalidad + Concentración, y las bonificaciones mayores requieren más tiempo y materiales especializados."
+    },
+    {
+     "p" : "Para invocar a un espíritu concreto, el hechicero debe tener una Conexión Arcana con él (en el caso de los demonios, esto casi siempre significa que ha memorizado su Nombre Verdadero). El Total de Invocación se basa en su Presencia y en su puntuación en el Arte de Invocar, e incorpora además su conocimiento del reino sobrenatural del espíritu. La fórmula incluye también el Total de Penetración, con el modificador de Penetración aumentado por tener una Conexión Arcana."
+    },
+    {
+     "f" : "Total de Invocación: dado de estrés + Presencia + Invocar + Conocimiento del reino + aura + (Penetración × multiplicador de Penetración)"
+    },
+    {
+     "p" : "Si el hechicero invoca a un demonio, suma su (Puntuación de Jerarquía × 5) al Total de Invocación, y el narrador suma la (Puntuación de Jerarquía × 5) del demonio al Nivel objetivo."
+    },
+    {
+     "f" : "Invocación de un demonio: Total de Invocación + (Puntuación de Jerarquía del hechicero × 5) contra Nivel objetivo + (Puntuación de Jerarquía del demonio × 5)"
+    },
+    {
+     "p" : "El personaje puede, en cambio, invocar a un espíritu no específico de los alrededores, lanzando su hechicería como una red al océano y recogiendo lo que caiga en ella. Esto se llama rastreo. Se basa en su conocimiento de la zona para llamar a un espíritu, con muy poco control sobre qué clase de espíritu responde. Lo normal es que atraiga a un espíritu afiliado al mismo reino que su Poder de Invocar, con un Poder aproximadamente igual a la mitad de su Total de Invocación, aunque es más probable que invoque a un espíritu cercano que a uno más lejano. Si lo usa en un aura sobrenatural, probablemente invoque a un espíritu asociado al reino de esa aura."
+    },
+    {
+     "p" : "Rastrear el Dominio o zonas sin aura sobrenatural tiende a sacar a la luz demonios con una frecuencia inquietante, pues los de bajo rango son bastante comunes en esos lugares. No tienen por qué aparecer necesariamente como demonios, pues muchos de ellos pueden ocultar su verdadera forma. Por eso suele ser poco prudente rastrear una zona sin tener alguna idea de qué clase de criatura se invocará."
+    },
+    {
+     "f" : "Total de rastreo: dado de estrés + Presencia + Invocar + Conocimiento del Área + aura + Penetración"
+    },
+    {
+     "p" : "El tiempo que se tarda en contactar con un espíritu varía según la distancia que lo separa del hechicero; si está en la misma región general (el mismo bosque, ciudad o campo de batalla, por ejemplo) solo se tardan unos minutos, pero pueden hacer falta horas para llegar a un espíritu que esté a más de un día de viaje, y varios días o incluso semanas para contactar con un espíritu en otro país. Durante este tiempo el hechicero debe mantener la concentración o la invocación fracasa, y el esfuerzo le cuesta siempre un nivel de Fatiga."
+    },
+    {
+     "p" : "Cuando hayas determinado el total final, el narrador debe compararlo con la puntuación de Poder del espíritu. Si el total del hechicero es al menos el doble del Poder, el espíritu es invocado y aparece dentro del círculo, donde el lanzador puede verlo. Puede oírlo, y él puede oírlo cuando habla. Debe permanecer allí hasta que él lo despida, devolviéndolo al lugar de donde vino y poniendo fin a la invocación, o hasta el siguiente mediodía o medianoche, lo que ocurra primero."
+    },
+    {
+     "p" : "Si el Total de Invocación o de rastreo no es el doble del Poder del espíritu, pero es al menos igual al Poder del espíritu, el espíritu es invocado, pero el hechicero debe mantener la concentración en el efecto o el espíritu es libre de quedarse o marcharse cuando quiera. Solo es perceptible mientras él se concentra, de modo que si rompe su concentración puede volverse invisible y seguir acechando cerca mientras parece haberse ido."
+    },
+    {
+     "p" : "Mientras el espíritu permanece en el círculo, no puede afectar con sus Poderes al hechicero ni a nada que esté fuera del perímetro. A menudo un espíritu furioso espera invisible dentro de un círculo trazado deprisa hasta que este se erosiona o acumula polvo suficiente para romper la línea, y entonces, al verse libre, se venga del hechicero o de cualquiera que esté cerca. El hechicero también puede bajar brevemente su protección concentrándose, para dejar pasar un efecto, de forma muy parecida a como un magus puede dejar pasar un efecto a través de su Parma Magica."
+    },
+    {
+     "p" : "Una pifia en la tirada de Invocar puede invocar a un espíritu distinto del que pretendía, o invocar a un demonio que finge ser su objetivo. También puede significar que el círculo o el ritual de invocación tienen un defecto, de modo que, aunque el espíritu es invocado, nada le impide atacar. O bien la invocación puede limitarse a hacer que el hechicero gane Puntos de Informidad y quizá le obligue a comprobar la Vituperación."
+    },
+    {
+     "f" : "Nivel objetivo de Invocación o de rastreo: Poder del espíritu × 2"
+    },
+    {
+     "p" : "Una vez invocado un espíritu, el hechicero tiene muchas opciones interesantes sobre qué hacer con él. La actividad más común es negociar con él. Le ofrece algo que desea a cambio de su ayuda, y el espíritu decide si lo ayuda o no. Lo mejor es interpretar este proceso, pero si hace falta una mecánica, resulta adecuada una tirada enfrentada de Comunicación + Pacto, modificada por las Reputaciones que correspondan. Los espíritus pueden ofenderse mucho si se los molesta sin un fin que valga la pena, así que es prudente que el hechicero prepare algo valioso para el intercambio antes de comenzar una invocación."
+    },
+    {
+     "p" : "El hechicero también puede aprovechar la ocasión para afectar al espíritu con sus otros Poderes, como Ablación, Atadura o Mando, cada uno de los cuales se describe más abajo. Estas Artes son más eficaces con un espíritu retenido en un círculo de invocación, y si el espíritu es libre, probablemente se marchará en lugar de someterse al efecto, a menos que lo haya aceptado como parte de un trato o intercambio."
+    },
+    {
+     "p" : "Ten en cuenta que, si el Total de Invocación o de rastreo no era al menos el doble del Nivel objetivo, interactuar con el espíritu de cualquier modo, incluso simplemente hablar con él, exige una tirada de Vitalidad + Concentración para mantener el círculo (consulta la Tabla de Concentración, ArM5 página 82). Como se ha dicho, hay elementos que el hechicero puede integrar en el efecto para facilitarle mantener la concentración, pero es mejor no tener que tirar, pues siempre existe la posibilidad de una pifia."
+    },
+    {
+     "p" : [
+      "El Arte de Invocar no es necesariamente un Poder Infernal (aunque Ablación, Atadura y Mando sí lo son); como otros Poderes Sobrenaturales, suele asociarse con la Magia o con lo Feérico y usa una de esas columnas en la tabla de interacción de auras. Sin embargo, por sus siniestras asociaciones con los espíritus y el inframundo, Invocar está siempre manchado: los Poderes Divinos de investigación perciben su uso como impío, aunque forme parte de otro reino. Aun así, sigue siendo muy apropiado para personajes que practican la nigromancia, invocan espíritus de la naturaleza o estudian los misterios mágicos de la teúrgia y los synthemata (consulta The Mysteries Revised Edition). Futuros suplementos de Ars Magica pueden incluir otras formas de Invocar que no sean impías por asociación (como las que llaman a hadas o animales), con Artes de invocación afines que los personajes puedan usar para obligarlos a servir."
+     ],
+     "caja" : "Invocar y otros reinos"
+    }
+   ],
+   "pags" : "114-115"
+  },
+  {
+   "pags" : "115-117",
+   "n" : "Ablación (Ablating)",
+   "bloques" : [
+    {
+     "h" : "Ablación"
+    },
+    {
+     "p" : "Ablación es el proceso de desgarrar al espíritu, aferrarlo y robarle parte de su esencia, haciendo más fuerte al hechicero y dejando al espíritu considerablemente más débil. Es siempre un Poder Infernal, y siempre irrita al espíritu, porque reduce de forma permanente su puntuación de Poder, y cada vez que el personaje lo usa casi con certeza se gana un enemigo de por vida (y quizá más allá). Los espíritus nunca aceptan este tipo de efecto como parte de un trato."
+    },
+    {
+     "p" : "Durante la ablación, el hechicero debe soportar poderosas fuerzas que son atraídas a su cuerpo, y el conocimiento del reino sobrenatural del espíritu mejora su capacidad de adaptarse a ellas. Si pifias la tirada de estrés, el personaje sufrirá casi con certeza Vituperación."
+    },
+    {
+     "f" : "Total de Ablación: dado de estrés + Vitalidad + Ablación + Conocimiento del reino + aura + (Penetración × multiplicador de Penetración)"
+    },
+    {
+     "p" : "Para obtener resultados, el Total de Ablación debe superar la puntuación de Poder del espíritu si este está retenido en un círculo de invocación, o superar el doble de su puntuación de Poder si no lo está. Si se ejerce la ablación sobre un demonio, puedes sumar la (Puntuación de Jerarquía × 5) del personaje al Total de Ablación, y el narrador también debe sumar la (Puntuación de Jerarquía × 5) del demonio al Nivel objetivo."
+    },
+    {
+     "f" : "Nivel objetivo de Ablación: Poder del espíritu, o Poder del espíritu × 2"
+    },
+    {
+     "p" : "Anota la cantidad en que el Total de Ablación excede el Nivel objetivo. El narrador resta esa cantidad de la puntuación de Poder del espíritu, debilitándolo de forma permanente, y el personaje recibe un número de Puntos de Ablación igual a esa cifra dividida entre cinco, redondeando hacia abajo. Si este total es mayor que la puntuación de Poder del espíritu, se usa en su lugar la puntuación de Poder."
+    },
+    {
+     "f" : "Puntos de Ablación: (Total de Ablación – Nivel objetivo de Ablación) / 5, o Poder del espíritu / 5"
+    },
+    {
+     "p" : "Estos Puntos de Ablación pueden gastarse en uno de los efectos siguientes, que representan las distintas maneras en que el hechicero puede canalizar el poder del espíritu y aprovechar así el Poder que le ha arrebatado. Salvo que se indique otra cosa, todos estos efectos son permanentes."
+    },
+    {
+     "l" : [
+      "Confianza: el hechicero gana esta cantidad de Puntos de Confianza, pero no más de (su Puntuación de Confianza × 5). También puedes gastar estos Puntos de Ablación en su Puntuación de Confianza como puntos de experiencia, aumentándola como si fuera una Habilidad.",
+      "Capacidad: puedes gastar Puntos de Ablación en las Características apropiadas, igual que los puntos recibidos en la creación del personaje o de la Virtud Características Buenas. Esto no puede elevar sus puntuaciones por encima de las del espíritu.",
+      "Salud: el hechicero puede curar al instante sus heridas: 5 puntos curan una Herida Grave, 3 puntos curan una Herida Media y 1 punto cura una Herida Leve. Un punto también puede restablecer de inmediato un nivel de Fatiga a largo plazo.",
+      "Inmortalidad: suma esta cantidad como bonificación de Longevidad a las tiradas de envejecimiento del hechicero (aunque no a las asociadas con la Vituperación). Esta bonificación no es acumulativa y dura solo hasta que sufra una crisis de envejecimiento.",
+      "Perspicacia: el hechicero recibe parte de los pensamientos y recuerdos del espíritu, lo que le da una visión de sus planes, su pasado y sus intenciones. Cuanto más Poder se le arrebate, más sabe el personaje.",
+      "Conocimiento: el hechicero gana cinco veces esa cantidad de puntos de experiencia en un Arte o una Habilidad apropiados, aunque esto no puede exceder las puntuaciones del propio espíritu. Esto sustituye a cualquier otro estudio en que el personaje se halle ocupado durante la estación, pues el nuevo conocimiento lo distrae de otros proyectos.",
+      "Poder: el hechicero gana esta cantidad de puntos de Poder Infernal (aunque el espíritu esté en realidad asociado con otro reino), pero esta cantidad no puede exceder la antigua puntuación de Poder del espíritu ni tu (Puntuación de Confianza × 5). Algunos personajes no pueden hacerlo; consulta el capítulo 9: Personajes infernales, Personajes con puntuaciones de Poder, para ver las restricciones sobre qué tipos de personajes pueden tener Poder Infernal.",
+      "Potencia: el hechicero gana un Poder que posee el espíritu o que es apropiado a la naturaleza del espíritu. Si el hechicero tiene Poder Infernal, puede activar el Poder con él. Si no lo tiene, se manifiesta en cambio como una Virtud o un Defecto apropiados.",
+      "Vis: el hechicero extrae del espíritu esta cantidad de peones de vis, de un Arte apropiado a su naturaleza. Este vis es siempre Infernal, normalmente vis sordida o vis prava (consulta el capítulo 1: El Reino Infernal, Vis infernal)."
+     ]
+    },
+    {
+     "p" : "El personaje también aumenta una Reputación infernal apropiada en este número de puntos de experiencia, y gana un Punto de Informidad por experimentar un efecto sobrenatural poderoso."
+    },
+    {
+     "p" : "Tras la ablación, si el espíritu no ha sido destruido, es devuelto de inmediato al lugar desde donde fue invocado originalmente. Si sabe quién es el hechicero o dónde encontrarlo, este puede esperar que su venganza no se haga esperar."
+    },
+    {
+     "p" : "Es una manera muy rápida de ganar estatus en el Infierno, pues la infamia vale tanto como el respeto entre los demonios. Muchos personajes encuentran que los beneficios de la ablación son lo bastante poderosos para tentarlos a cruzar la línea que separa «matar a los demonios» de «quedarse con sus cosas»."
+    },
+    {
+     "p" : [
+      "Tratar a sabiendas con demonios es una propuesta muy peligrosa, pues sin salvaguardas sobrenaturales que obliguen a cumplir, no tienen obligación alguna de atenerse a sus promesas y es muy probable que traicionen al hechicero. El pago que esperan a cambio de sus servicios suele ser abiertamente pecaminoso y consiste en peticiones repugnantes como profanar una iglesia o matar a un inocente. Y por si fuera poco, los demonios suelen dar la vuelta a la situación y amenazar en cambio al hechicero, proponiendo tratos como «Quema la aldea, o convenceré a todos los de la región de que violaste a tus hermanas, ¡aunque no tengas ninguna hermana!». Los demonios tienen un gran poder a su disposición, pero es muy difícil obtener algo de ellos sin cometer, a cambio, actos horribles que traspasan todos los límites.",
+      "Algunos demonios astutos pueden ser más sutiles. Pueden aceptar ayudar a un hechicero por un precio relativamente bajo con el fin de corromperlo, de hacerle creer que los demonios «no son tan malos» o de mantener la ilusión de pertenecer a otro reino. Por supuesto, hacer el mal incluye su propia pena, pues el mero hecho de dejarse afectar por un Poder Infernal mancha el alma del personaje, aunque no supiera que trataba con un demonio, y ningún trato es malo para el demonio si implica que el personaje sale pecador. Una vez que ha establecido una relación con el hechicero y lo ha hecho depender de su ayuda, es mucho más fácil aumentar la presión y conducirlo a la depravación y la corrupción totales."
+     ],
+     "caja" : "Negociar con demonios"
+    }
+   ],
+   "id" : "e-ablacion"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Atadura"
+    },
+    {
+     "p" : "Atadura es el Arte Goético de cambiar a un espíritu para que pase a formar parte de una persona o de una cosa. El hechicero fuerza al espíritu a entrar en el objetivo, modificándolo para que se ajuste a su nuevo tamaño, forma y naturaleza. Esto requiere una mente astuta, y el conocimiento del reino del espíritu también resulta útil. Pifiar este tipo de efecto puede dañar al espíritu, arruinar al objetivo o quizá hacer que el espíritu se una a otro objetivo."
+    },
+    {
+     "f" : "Total de Atadura: dado de estrés + Inteligencia + Atadura + Conocimiento del reino + aura + (Penetración × multiplicador de Penetración)"
+    },
+    {
+     "p" : "Para lograr atar a un espíritu dentro de un círculo de invocación, el hechicero debe exceder con su Total de Atadura la puntuación de Poder del espíritu, aunque si el espíritu es complaciente y permite el efecto sin resistirse, basta con que evite pifiar. Si no está en un círculo de invocación, debe duplicar su puntuación de Poder, o simplemente exceder su Poder si no se resiste. Si ata a un demonio, puede sumar su (Puntuación de Jerarquía × 5) a su Total de Atadura, y el narrador también debe sumar la (Puntuación de Jerarquía × 5) del demonio al Nivel objetivo."
+    },
+    {
+     "f" : "Nivel objetivo de Atadura: Poder del espíritu"
+    },
+    {
+     "p" : "Si la atadura tiene éxito, el espíritu no puede abandonar el objetivo, aunque, a diferencia de los efectos del Poder Posesión de un demonio, el espíritu puede recuperar Poder y activar cualquiera de sus Poderes mientras está atado. También es consciente de lo que lo rodea: puede usar los sentidos del objetivo de la atadura para oír o ver lo que se dice en su presencia o sentir cuándo se toca al objetivo. La mayoría de los espíritus pueden incluso comunicarse con el objetivo; si están atados a una persona, normalmente pueden gastar un punto de Poder para hablar directamente en sus pensamientos. Sin embargo, pasan a ser esencialmente parte del objetivo, y mientras están allí no pueden ser detectados."
+    },
+    {
+     "p" : "Atar así a un espíritu tiene varios beneficios inherentes. Lo más notable es que una persona con un espíritu atado a ella, o que toca un objeto en el que hay un espíritu atado, puede aprovechar el Poder del espíritu como Resistencia Mágica. Se puede atar cualquier número de espíritus a un único objetivo, pero solo puede usarse como Resistencia Mágica la puntuación de Poder más alta, y este valor no es acumulativo con ninguna otra clase."
+    },
+    {
+     "p" : "Un espíritu atado a un objeto actúa como una especie de ancla para otros efectos infernales, incluidos los maleficia. Es parecido a la manera en que los magi herméticos preparan un objeto como dispositivo investido. La atadura puede contener un número de niveles de hechizo igual a la (Poder × 5) del espíritu; el hechicero debe dedicar una estación a preparar al espíritu para el efecto y luego debe realizar con éxito el ritual que lo lanza. Usa las reglas de laboratorio (ArM5, páginas 95–100) para determinar el número de usos por día, si el espíritu mantiene la concentración, etcétera. Los magi herméticos pueden tratar a un espíritu atado como si el objeto fuese ya un objeto investido abierto al encantamiento, con un número de peones de vis de Vim igual al Poder del espíritu."
+    },
+    {
+     "p" : "Cuando un espíritu está atado a una persona, esta puede aprender con el tiempo a aprovechar sus Habilidades. El personaje puede gastar puntos de experiencia en las Habilidades que comparte con el espíritu como si tuviera Afinidad con esa Habilidad, siempre que el espíritu tenga una puntuación mayor. Además, si el personaje puede aprender una Habilidad Sobrenatural que posee el espíritu, al estudiarla puede reducir a la mitad la penalización de estudio que se aplica normalmente."
+    },
+    {
+     "p" : "Además, un personaje con un espíritu atado puede aprender a usar los Poderes y los puntos de Poder del espíritu. Cada Poder se aprende como una Habilidad Sobrenatural, aunque no hay penalización de aprendizaje por tener otros Poderes. Una vez obtenido el Poder, el personaje puede gastar puntos de experiencia en él, aumentando su puntuación como una Habilidad. Cuando el personaje ha alcanzado en el Poder una puntuación igual al número de puntos de Poder necesarios para activarlo, puede usarlo como si fuera el espíritu, gastando los puntos de Poder del espíritu como si fueran suyos."
+    },
+    {
+     "p" : "Salvo cuando experimenta Vituperación, un personaje con un espíritu atado no necesita hacer ninguna tirada de envejecimiento, pues su vida se prolonga con el Poder del espíritu. Sin embargo, gana un Punto de Informidad cada año por estar bajo un efecto sobrenatural constante. Además, un infernalista que ata a sí mismo a un demonio suele adquirir una Reputación infernal de un rango igual a la Puntuación de Jerarquía del demonio atado. Por último, la persona debe tratar los Rasgos de Personalidad del espíritu como si fueran suyos, y a menudo se descubre actuando en respuesta a las sugerencias del espíritu."
+    },
+    {
+     "p" : "Si la persona o la cosa a la que está atado un espíritu es destruida, el espíritu queda libre. En el caso de un objeto, normalmente basta con romperlo en pedazos, aunque es más seguro reducirlo a polvo. Los animales y las personas deben ser destruidos más a fondo, normalmente mediante cremación, porque un espíritu poseedor puede apoderarse de un cuerpo cuando su espíritu original lo abandona por cualquier razón, incluidas la inconsciencia, la Vituperación y la muerte."
+    },
+    {
+     "p" : "Muy pocos espíritus aceptan una atadura; los que lo hacen suelen esperar algo de gran valor a cambio de su sacrificio. Los espíritus que han estado atados mucho tiempo suelen tener muy mal carácter y estar desorientados cuando se los libera de su encarcelamiento, y es tan probable que ataquen a sus libertadores como que les den las gracias."
+    }
+   ],
+   "id" : "e-atadura",
+   "n" : "Atadura (Binding)",
+   "pags" : "117"
+  },
+  {
+   "n" : "Mando (Commanding)",
+   "bloques" : [
+    {
+     "h" : "Mando"
+    },
+    {
+     "p" : "Con el Arte de Mando, el hechicero puede dar una orden a un espíritu, que este debe obedecer. Esto exige que recurra a su habilidad para comunicar sus deseos, y también a su conocimiento del reino del espíritu. Si la tirada se pifia, puede liberar al espíritu de su control, enfurecerlo o debilitarlo a él."
+    },
+    {
+     "f" : "Total de Mando: dado de estrés + Comunicación + Mando + Conocimiento del reino + aura + (Penetración × multiplicador de Penetración)"
+    },
+    {
+     "p" : "Para dar una orden a un espíritu en un círculo de invocación, el hechicero debe exceder con su Total de Mando la puntuación de Poder del espíritu, aunque si el espíritu ha aceptado seguir sus instrucciones (quizá como parte de un trato) y deja pasar el efecto a través de su Resistencia Mágica, solo tiene que evitar pifiar. Si el espíritu no está dentro de un círculo de invocación, debe duplicar su puntuación de Poder, o solo excederla si el espíritu no se resiste. Si el espíritu invocado es un demonio, suma su (Puntuación de Jerarquía × 5) a su Total de Mando, y el narrador debe sumar la (Puntuación de Jerarquía × 5) del demonio al Nivel objetivo."
+    },
+    {
+     "f" : "Nivel objetivo de Mando: Poder del espíritu"
+    },
+    {
+     "p" : "El espíritu solo permanece bajo la influencia del hechicero hasta que ha completado su tarea, momento en que queda libre para volver al lugar desde donde fue invocado. Sin embargo, suele haber una breve ventana de tiempo antes de que el espíritu se vaya, suficiente para que el hechicero, si está presente, desarrolle esa tarea; una orden como «Mata un cerdo y tráemelo» puede seguirse con una orden relacionada, como «Ásame este cerdo», sin liberar al espíritu de su servicio."
+    },
+    {
+     "p" : "Una orden, sin embargo, solo tiene fuerza durante un breve lapso, hasta el mediodía o la medianoche, y todas las órdenes deben reiterarse en esos momentos si la tarea no ha terminado todavía. De nuevo hay un breve período de unos minutos antes de que el espíritu se marche en el que el hechicero puede reforzar la orden si está presente. Así, las órdenes abiertas como «Guarda esta puerta» solo siguen en vigor un breve tiempo sin la intervención periódica del hechicero."
+    },
+    {
+     "p" : "La orden más común es «Sígueme». Esta indica al espíritu que viaje pacíficamente tras el hechicero hasta que este le dé otra orden que lo libere de su obligación. No necesita renovar esta orden cada día, aunque si viaja a un lugar al que el espíritu no puede seguirlo, este queda libre. Los invocadores poderosos suelen ir acompañados de grandes séquitos de tales espíritus."
+    },
+    {
+     "p" : "Otras órdenes comunes son:"
+    },
+    {
+     "l" : [
+      "«Aconséjame»: cualquier espíritu invocado puede ser obligado a responder preguntas con sinceridad, aunque puede omitir hechos o engañar al hechicero de otras maneras. Una vez que este tiene su respuesta, el espíritu queda libre.",
+      "«Ayúdame»: el espíritu se une al hechicero mientras dure la orden y aumenta una de sus Características, Habilidades o Artes hasta la puntuación del espíritu.",
+      "«Vete»: el espíritu regresa al lugar desde donde fue invocado, pero en su estado incorpóreo, y no puede adoptar una forma física durante el resto de la duración de la orden. Si el espíritu había poseído a una persona o estaba atado a un objeto, esto lo libera en esencia. Algunos espíritus pueden estar agradecidos por ello; otros, enfurecidos.",
+      "«Comulga conmigo»: el espíritu se une al hechicero y comparte sus recuerdos mientras dure la orden, lo que le permite percibir sucesos pasados desde el punto de vista del espíritu. De este modo también puede ver visiones del futuro, aunque estas se basan en lo que el espíritu imagina que ocurrirá a partir de los acontecimientos actuales, y no en ninguna clase de verdad sobrenatural.",
+      "«Glorifícame»: el hechicero gana una Reputación infernal, de un rango igual a la Puntuación de Jerarquía del espíritu, mientras dure la orden.",
+      "«Cúrame»: el espíritu remienda temporalmente una única herida, aunque esta se reabre cuando termina la orden.",
+      "«Viaja»: el espíritu viaja a cualquier lugar que el hechicero especifique, suponiendo que tenga el poder de hacerlo y sepa cómo llegar. Muchos espíritus infernales pueden viajar a un lugar al instante si se les da una Conexión Arcana con él, y cubren la distancia mucho más deprisa que una persona.",
+      "«Actúa para mí»: el espíritu intenta usar cualquiera de sus Poderes o Habilidades según se le indique, normalmente para lograr un objetivo concreto.",
+      "«Protégeme»: el hechicero se une al espíritu y gana su puntuación de Poder como Resistencia Mágica. Es muy parecido a tener al espíritu atado, como en Atadura, más arriba, salvo que es solo un efecto temporal y debe renovarse dos veces al día.",
+      "«Regresa en paz»: el espíritu regresa al lugar desde donde fue invocado y, a partir de entonces, no puede dañar directamente al hechicero a menos que este lo invoque de nuevo.",
+      "«Enséñame»: el espíritu instruye al hechicero en una Habilidad. Si la orden se renueva dos veces al día durante una estación, esta experiencia es experiencia de Enseñanza; en caso contrario, esta instrucción puede tratarse como una fuente de Aventura, aunque el hechicero no puede exceder la puntuación del espíritu en la Habilidad que estudia."
+     ]
+    },
+    {
+     "p" : "Se pueden combinar acciones, como en «Viaja a Semita Errabunda y mata a Moratamis», pero deben enunciarse sucintamente en una sola orden. Los demonios son célebres por su astucia con las palabras y se deleitan retorciendo las instrucciones para que tengan consecuencias imprevistas. Los espíritus también conservan su discreción y, salvo instrucciones claras en contrario, pueden cumplir las órdenes como mejor les parezca. Así, una instrucción como «Destrúyete» puede no ser eficaz, pues el espíritu puede planear y ejecutar la instrucción muy despacio, asegurándose de que no se logre antes de que expire la duración de la orden."
+    },
+    {
+     "p" : "A la mayoría de los espíritus no les gusta que se les mande sin recibir algo a cambio, y suelen guardar rencor al hechicero si los ha mantenido a su servicio durante un tiempo especialmente largo."
+    }
+   ],
+   "id" : "e-mandar",
+   "pags" : "117-119"
+  },
+  {
+   "n" : "Compañero mítico: el invocador",
+   "id" : "e-invocador",
+   "bloques" : [
+    {
+     "h" : "Compañero mítico: el invocador"
+    },
+    {
+     "p" : "Los primeros hechiceros fueron con toda probabilidad los Sho’elim ’ov, literalmente «prestatarios de espíritus» o «consultores de espíritus». Eran invocadores y nigromantes judíos versados en lo oculto, que se mencionan incluso en varios capítulos de la Biblia. Los hombres y mujeres de esta siniestra profesión vivían en los márgenes de la sociedad y a menudo se los retrataba como villanos y monstruos en las fábulas judías, porque su capacidad de contactar y hablar con los muertos estaba expresamente prohibida por las santas leyes de la Torá."
+    },
+    {
+     "p" : "Sus artes oscuras se extendieron a otras culturas, sin embargo, y hacia 1220 un hechicero ya no es exclusivamente un sho’el ’ov. Pueden encontrarse personajes versados en los secretos de la hechicería en muchas zonas del mundo, aunque rara vez son admirados o respetados y suelen ser considerados forasteros y parias dondequiera que van. En la mayoría de los casos viven como ermitaños, atendidos por los numerosos servidores fantasmales a los que mandan, y quienes pueden ver espíritus tal vez presencien cómo esas formas se reúnen en torno al amo como una especie de jauría espectral. A menudo alimentan su envidia y su orgullo, despreciando a quienes no tienen su don o su maldición, pero están demasiado orgullosos de sus Artes para renunciar a ellas."
+    },
+    {
+     "p" : "A veces nacen niños con talento para mandar e invocar a los espíritus, que aumentan con la práctica o con tutela infernal, pero la mayoría de los invocadores aprenden de un maestro y suelen quedar ligados a su servicio hasta que este muere. Muchos de estos invocadores tienen un guardián fantasmal que actúa como su espíritu familiar, aunque la preocupación de este por ellos no es necesariamente recíproca. Con frecuencia el espíritu está atado al invocador contra su voluntad, y en muchos casos este espíritu es el antiguo maestro del invocador. En cualquier caso, el invocador puede aprender a menudo secretos adicionales sobre el mundo de los espíritus de este mentor fantasmal."
+    },
+    {
+     "p" : "Virtudes obligatorias: un Invocador debe empezar con las siguientes Virtudes:"
+    },
+    {
+     "l" : [
+      "Invocador (Gratuita – Virtud especial)",
+      "Invocar (Mayor, Arte Goética)"
+     ]
+    },
+    {
+     "p" : "Además, el personaje recibe sin coste una de estas Virtudes Menores:"
+    },
+    {
+     "l" : [
+      "Conocimiento arcano (Menor, General)",
+      "Erudito del (Infernal) (Menor, General)",
+      "Sabio (Menor, Estatus Social)"
+     ]
+    },
+    {
+     "p" : "Si el personaje toma el Defecto Mayor Pasado Diabolista o la Virtud Mayor Sangre Demoníaca, puede sustituirla por otra Virtud Menor."
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Nicolai, el Invocador, p. 119]"
+    },
+    {
+     "p" : "Nicolai creció en una pequeña aldea lituana. Sus padres, como muchos de su aldea, seguían la antigua religión precristiana de la región. Nicolai comparte esa fe, pero es comprensiblemente reacio a hablar de ello. Cuando era joven, su aldea fue destruida por caballeros cristianos en una de sus periódicas «cruzadas» contra los paganos bálticos. Se convirtió en un vagabundo, en busca de conocimiento, poder y fortuna. En Kiev llamó la atención de un mercader ambulante que también era invocador. Nicolai viajó con él muchos años y por fin se marchó por su cuenta. Se ha convertido en un próspero mercader, y saca partido de su habilidad para cerrar tratos. Por un precio invoca espíritus y negocia con ellos, pero solo cuando la recompensa basta para que le merezca la pena. Sus pecados suelen estar asociados con la codicia y la avaricia, aunque es relativamente virtuoso y no le gusta tratar con espíritus infernales si puede evitarlo."
+    }
+   ],
+   "pags" : "119"
+  },
+  {
+   "pags" : "120",
+   "n" : "Magia negra y el Código de Hermes",
+   "id" : "e-magianegra",
+   "bloques" : [
+    {
+     "h" : "Capítulo doce: Magia negra"
+    },
+    {
+     "p" : "La magia que se ocupa del Reino Infernal suele llamarse nigromancia (que a veces se confunde con la «necromancia»), es decir, «magia negra». Los magi herméticos suelen referirse a ella como «diabolismo», pues es esencialmente la magia que trata con diablos, y «magia oscura» es otro nombre corriente. Todos estos términos describen, en esencia, la magia que trata de algún modo con demonios, aunque conviene señalar que, metafísicamente, la magia negra sigue formando parte del Reino de la Magia, por más que a menudo esté contaminada por lo Infernal. Es decir, sigue siendo magia hermética, no un Poder Infernal."
+    },
+    {
+     "p" : "La Orden de Hermes prohíbe tratar con demonios. Exhibir cualquier tipo de Poder Infernal suele considerarse prueba de que un magus ha tratado con demonios y, por tanto, ha puesto en peligro su alma, algo que el Juramento Hermético prohíbe expresamente. También se consideran reprobables los hechizos que invocan o dan poder a los demonios. Como ocurre con cualquier crimen hermético, los amigos íntimos pueden creer en circunstancias atenuantes, sobre todo si el magus se esfuerza mucho por emplear sus Poderes malignos solo para el bien o afirma ser inocente de toda falta; pero, como se sabe que los Poderes Infernales permiten mentir con facilidad sin posibilidad de ser descubierto, esa defensa no resulta muy creíble en ninguna indagación oficial. Todo magus que posea a sabiendas un Poder Infernal debería tomar el Defecto Secreto Oscuro, pues la Orden casi con toda seguridad lo perseguirá y lo destruirá si ese hecho llega a saberse."
+    },
+    {
+     "p" : "Por supuesto, los magi también pueden practicar la magia negra sin ningún Poder Infernal, simplemente dirigiendo sus Artes contra los demonios. Eso también quebranta el Código, pues sigue siendo, literalmente, «tratar con demonios», aunque la Orden rara vez actúa contra magi que solo se defienden. Sin embargo, tras el descubrimiento del diabolismo en la Casa Tytalus a principios del siglo X, la mayoría de los magi empezó a limitar sus hechizos dirigidos contra demonios a efectos de Perdo Vim que los destruyen a Alcance de Voz y efectos de Rego Vim que los mantienen alejados, ya que ambos tipos de hechizo están claramente pensados para la defensa propia. Trescientos años después, sin embargo, otras aplicaciones han empezado a colarse de nuevo en los grimorios de Vim, como efectos de Rego que sujetan a un demonio en su sitio u otros que lo obligan a hacer la voluntad del magus. En apariencia, esta clase de hechizos puede proteger al magus y a sus compañeros, al aprisionar al demonio u ordenarle que los deje en paz, pero los magi con este tipo de interés suelen despertar las sospechas de los Quaesitores y tienden a ser vigilados muy de cerca."
+    }
+   ]
+  },
+  {
+   "pags" : "120-121",
+   "id" : "e-venatores",
+   "bloques" : [
+    {
+     "h" : "Cazadores de demonios"
+    },
+    {
+     "p" : "Algunos magi deciden forzar los límites del Código y salir en busca de demonios. Tienen muchos motivos distintos: por deporte, por venganza o quizá para ser quienes golpeen primero. La Orden no parece tener una postura oficial sobre los cazadores de demonios, pues ha habido dictámenes del Código Periférico tanto a favor como en contra, y la mayoría de los Tribunales prefieren evaluar sus actos caso por caso. En términos generales, es un crimen hermético provocar a los demonios, aunque destruirlos se considera un acto loable."
+    },
+    {
+     "h" : "Los Venatores"
+    },
+    {
+     "p" : "Los Venatores («Cazadores») son un grupo de magi que se han consagrado a erradicar a los demonios. A veces se llaman a sí mismos magi apotropaicos, es decir, «quienes conjuran o combaten el mal». Estos magi no transmiten sus secretos y técnicas del modo habitual, de maestro a aprendiz; en cambio, buscan magi gravemente atribulados por demonios y les ofrecen sus conocimientos como un «aprendizaje avanzado». En consecuencia, los Venatores pueden pertenecer a cualquier Casa, suelen llevar al menos una década fuera de su aprendizaje y a menudo están especializados en Vim. Al instruir a un nuevo Venator, el mentor veterano suele dedicar uno o más años a enseñar a su pupilo lo que sabe de los demonios y del Arte de Vim, y después se marcha de nuevo en persecución del enemigo. No mantienen contacto formal entre sí después, por lo que no puede decirse que formen realmente una tradición ni una societas."
+    },
+    {
+     "p" : "Estos magi gozan de mala reputación en la Orden de Hermes, y cualquier matademonios dedicado probablemente se gane el título (y la puntuación de Reputación) de Venator, sea o no miembro del grupo. Esta mala imagen procede de dos fuentes. En primer lugar, los Quaesitores tienen serias reservas sobre ellos: opinan que se adentran demasiado en el saber del Reino Infernal y se vuelven así susceptibles a la corrupción. Es cierto que algunos de los hechizos que conocen serían igualmente útiles para los diabolistas. En segundo lugar, los políticos de la Orden temen que los cazadores de demonios fanáticos provoquen al Infierno y vuelvan la atención del Diablo más plenamente hacia los magi herméticos. De hecho, uno de los Venatores más infames de todos los tiempos, Rudolphus de la Casa Bonisagus, fue sometido a una Marcha de magos en 1151 d. C. por perseguir a los demonios hasta tal punto que puso en peligro a la Orden cuando estos volvieron su ira contra ella (véase Houses of Hermes: True Lineages, Casa Quaesitor, «Tratos con diablos»)."
+    },
+    {
+     "p" : "Los cazadores de demonios pueden caer mal a algunos en la Orden, pero lo Infernal los aborrece de verdad. Cada demonio que derrotan aumenta su mala Reputación entre los demonios, de modo que los Venatores suelen tener una Puntuación de Jerarquía elevada. Esto a menudo juega a su favor."
+    }
+   ],
+   "n" : "Cazadores de demonios y los Venatores"
+  },
+  {
+   "n" : "Hechizos apotropaicos",
+   "id" : "e-apotropaicos",
+   "bloques" : [
+    {
+     "h" : "Hechizos apotropaicos"
+    },
+    {
+     "p" : "Hay dos hechizos que forman parte del repertorio de todo cazador de demonios. El olvido eterno del demonio despoja a un demonio de su Poder, pero son pocos los magi capaces de destruir a un demonio con un solo lanzamiento de este hechizo, porque los hechizos de nivel alto, que son los que más daño hacen, suelen tener mala Penetración y por eso es improbable que lleguen siquiera a afectar al demonio. Así pues, el cazador de demonios dedicado conoce varias versiones de este hechizo, de distintos niveles."
+    },
+    {
+     "p" : "El segundo hechizo habitual, Círculo de protección contra demonios, tiene un problema parecido, pero necesita ser de nivel alto para surtir mucho efecto. Este hechizo también puede usarse para atrapar demonios en su interior, aunque pocos son tan complacientes como para quedarse quietos mientras el magus traza el círculo necesario. Por eso este hechizo suele emplearse con más éxito junto con una Protección vigilante: el círculo puede dejarse trazado y listo, y una vez que el demonio ha sido atraído a su lugar, se activa la protección."
+    },
+    {
+     "p" : "Estos son otros ejemplos de hechizos que la mayoría de los magi de la Orden de Hermes consideran cuestionables, ya sea por demasiado hostiles a los demonios o por servir bien al diabolismo."
+    },
+    {
+     "h" : "Creo Vim"
+    },
+    {
+     "c" : "Avivar las llamas infernales"
+    },
+    {
+     "n" : "CrVi Gen · Alc: Voz, Dur: Sol, Obj: Ind"
+    },
+    {
+     "p" : "Este hechizo restituye mágicamente parte del Poder Infernal de un demonio y suma (el nivel del hechizo – 10) a su Reserva de Poder, siempre que el efecto penetre la Resistencia Mágica del demonio. Estos puntos de Poder adicionales no pueden superar la puntuación de Poder del demonio."
+    },
+    {
+     "p" : "Se sabe que este hechizo existe entre los magi infernalistas, y solo se menciona a los estudiantes de lo Infernal para que sepan qué esperar."
+    },
+    {
+     "n" : "(Efecto base, +2 Voz, +2 Sol)"
+    },
+    {
+     "c" : "Arrancar el pelo de la barbilla del macho cabrío"
+    },
+    {
+     "n" : "CrVi 20 · Alc: Voz, Dur: Sol, Obj: Ind"
+    },
+    {
+     "p" : "Este hechizo crea una Conexión Arcana temporal con un demonio concreto que esté al alcance de la voz del lanzador, lo que le permite penetrar con más facilidad su Resistencia Mágica con hechizos adicionales. Esta conexión es intangible, una especie de conducto y no un objeto físico, por lo que no puede fijarse en el laboratorio y no otorga por sí misma ninguna bonificación a la Penetración. Por eso, obligar a un demonio a revelar al magus su Nombre Verdadero es todavía mejor."
+    },
+    {
+     "n" : "(Base 4, +2 Voz, +2 Sol)"
+    },
+    {
+     "h" : "Intellego Vim"
+    },
+    {
+     "c" : "Susurros sulfurosos"
+    },
+    {
+     "n" : "InVi 30 · Alc: Arc, Dur: Conc, Obj: Ind"
+    },
+    {
+     "p" : "El lanzador puede hablar con cualquier demonio con el que tenga una Conexión Arcana. Mientras dure el hechizo, el demonio puede verlo y oírlo como si estuviera ante él, igual que el lanzador puede verlo y oírlo a él. No se transmite nada del entorno del demonio ni del lanzador, y cada uno debe hablar en voz alta para que el otro lo oiga."
+    },
+    {
+     "n" : "(Base 5, +4 Arc, +1 Conc)"
+    },
+    {
+     "p" : [
+      "Los personajes se topan con un antiguo círculo creado con Círculo de protección contra demonios, quizá en una alianza abandonada hace mucho. El círculo parece vacío, y es posible que los personajes ni siquiera vean que está inscrito en el suelo. El círculo contiene un demonio, que se halla ahora en forma espiritual y por tanto es invisible a la vista mortal. El demonio lleva aquí mucho tiempo y está ansioso por escapar y vengarse."
+     ],
+     "caja" : "Gancho argumental: Un plato que se sirve muy frío"
+    },
+    {
+     "h" : "Muto Vim"
+    },
+    {
+     "c" : "Castigo temprano para la bruja pecadora"
+    },
+    {
+     "n" : "MuVi(Ig) Gen · Alc: Voz, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Este hechizo destruye en un breve destello de llama blanca un efecto Infernal que pese sobre la persona de un infernalista, siempre que el efecto tenga un nivel inferior al nivel de este hechizo + 5 + un dado de estrés (sin pifia). Las llamas infligen puntos de daño iguales a la mitad del nivel del efecto destruido. Si el Poder Infernal no tiene nivel, su nivel efectivo es (5 x puntuación de Habilidad Sobrenatural) o (5 x puntos de Poder gastados). Los Poderes Infernales de efecto constante que no requieren gasto de Poder no pueden verse afectados por este hechizo. Se usa sobre todo contra infernalistas que se han envuelto en encantamientos protectores con sus Poderes malignos."
+    },
+    {
+     "n" : "(Efecto base, +2 Voz, +1 requisito)"
+    },
+    {
+     "c" : "La tinaja perversa"
+    },
+    {
+     "n" : "MuVi Gen · Alc: Voz, Dur: Sol, Obj: Ind"
+    },
+    {
+     "p" : "Este hechizo transforma a un demonio de Poder no superior a (el nivel de este hechizo – 10) de modo que queda atado a un objeto físico, normalmente una tinaja o vasija hueca de barro y sellada. El efecto es similar al Arte goético de Atadura: el demonio pasa a formar parte del objeto mientras el hechizo siga activo, y solo se libera si se rompe el objeto o termina el efecto."
+    },
+    {
+     "p" : "Este efecto suele imbuirse en un dispositivo con un encantamiento menor, diseñado para funcionar de forma constante, de modo que en teoría el efecto puede durar para siempre. A menudo se fabrica con muchos usos diarios, lo que permite retener a varios demonios a la vez."
+    },
+    {
+     "n" : "(Efecto base, +2 Voz, +2 Sol)"
+    },
+    {
+     "h" : "Perdo Vim"
+    },
+    {
+     "c" : "Atar las manos del diablo"
+    },
+    {
+     "n" : "PeVi Gen · Alc: Toque, Dur: Sol, Obj: Hab"
+    },
+    {
+     "p" : "Este hechizo dificulta el funcionamiento de los Poderes Infernales en la habitación que afecta. Todos los Totales de Lanzamiento de maleficia se reducen en (el nivel de este hechizo – 15). Los demás Poderes Infernales que dependen de una Habilidad Sobrenatural se reducen del mismo modo. Un demonio debe gastar (la magnitud de este hechizo – 3) puntos de Poder adicionales para activar cualquiera de sus Poderes, aunque no se ven afectados los Poderes que normalmente no tienen coste. Este hechizo se usa a menudo para apresar a demonios o infernalistas."
+    },
+    {
+     "n" : "(Efecto base, +1 Toque, +2 Sol, +2 Hab)"
+    },
+    {
+     "c" : "Exorcizar al espíritu inmundo"
+    },
+    {
+     "n" : "PeVi Gen · Alc: Voz, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Este hechizo actúa contra un demonio que esté poseyendo en ese momento a un ser humano (véase el capítulo 4: Las legiones infernales, Poderes comunes). Si el hechizo penetra el Poder Infernal del demonio, este pierde de su Reserva de Poder de Posesión un número de puntos igual al nivel de este hechizo menos el Poder del demonio. Si con ello la Reserva de Poder de Posesión queda reducida a cero, el demonio abandona a su huésped y la posesión termina. Si el energúmeno tiene su propia Resistencia Mágica, deben penetrarse ambas resistencias para que el hechizo surta efecto."
+    },
+    {
+     "n" : "(Efecto base +2 Voz)"
+    },
+    {
+     "c" : "Látigo del siervo castigado"
+    },
+    {
+     "n" : "PeVi 15 · Alc: Voz, Dur: Sol, Obj: Ind"
+    },
+    {
+     "p" : "Este hechizo, si penetra la Resistencia Mágica, quita 5 puntos de Poder a un demonio. Es una experiencia dolorosa, y puede usarse para forzar la obediencia como se haría al azotar a un animal recalcitrante. Por eso es uno de los hechizos más peligrosos que puede conocer un miembro de la Orden, y levanta fuertes sospechas de diabolismo."
+    },
+    {
+     "n" : "(Efecto base, +2 Voz)"
+    },
+    {
+     "h" : "Rego Vim"
+    },
+    {
+     "c" : "Conminación al espíritu jurado al infierno"
+    },
+    {
+     "n" : "ReVi Gen · Alc: Arc, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Este hechizo convoca a un demonio de Poder no superior al nivel del hechizo. Crea un conducto mágico entre el magus y el demonio mediante el Nombre Verdadero del demonio (que es esencial para este hechizo), y el demonio se ve obligado a viajar casi al instante hasta el lugar donde se encuentra el magus a través de ese conducto. Si el magus ha preparado un círculo arcano, como el del hechizo Círculo de protección contra demonios, puede obligar al demonio a aparecer dentro de él."
+    },
+    {
+     "n" : "(Efecto base, +4 Arc)"
+    },
+    {
+     "c" : "Limpiar la vis verminosa"
+    },
+    {
+     "n" : "ReVi 15 · Alc: Toque, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Este hechizo se usa para hacer que la vis de procedencia Infernal sea segura para un magus hermético. Transfiere la vis de su forma física original a un objeto que el magus elige y que se toca con la vis original. Ese objeto debe tener forma y material suficientes (ArM5, p. 97) para poder contener la vis transferida. Sin embargo, este hechizo no funciona exactamente como creen los Venatores: la vis muy corrompida por lo Infernal conserva cierta medida de su mancha. La vis prava pasa a ser vis sordida, la vis sordida pasa a ser vis infesta, y solo la vis infesta pasa a ser vis normal (véase el capítulo 1: El Reino Infernal, Vis infernal). Obsérvese que lanzar este hechizo también acarrea los dados de pifia adicionales propios de manipular vis infernal, aunque la vis infernal no se consuma al lanzarlo."
+    },
+    {
+     "n" : "(Base 10, +1 Toque)"
+    },
+    {
+     "c" : "Mandar al espíritu vil"
+    },
+    {
+     "n" : "ReVi 20 · Alc: Voz, Dur: Conc, Obj: Ind"
+    },
+    {
+     "p" : "El lanzador puede obligar a un demonio a obedecer sus órdenes mediante la intimidación y la fuerza de su voluntad. Si el hechizo penetra la Resistencia Mágica de la criatura, se hace una tirada de Comunicación + Liderazgo, sumando como bonificación la Puntuación de Jerarquía del lanzador. El narrador resta la Puntuación de Jerarquía del demonio y usa el total para determinar la fuerza del efecto, aunque cualquier resultado que no sea una pifia produce siempre al menos unos efectos mínimos."
+    },
+    {
+     "n" : "(Base 5, +2 Voz, +1 Conc)"
+    },
+    {
+     "h" : "Pautas apotropaicas"
+    },
+    {
+     "tabla" : {
+      "t" : "Pautas apotropaicas",
+      "cab" : [
+       "Técnica y Forma",
+       "Nivel",
+       "Efecto"
+      ],
+      "filas" : [
+       [
+        "Creo Vim",
+        "General",
+        "Restituye la Reserva de Poder de un demonio en (el nivel del hechizo + 10), siempre que el hechizo penetre su Resistencia Mágica."
+       ],
+       [
+        "Creo Vim",
+        "4",
+        "Crea una Conexión Arcana temporal con un demonio que esté al alcance."
+       ],
+       [
+        "Intellego Vim",
+        "5",
+        "Habla con un demonio."
+       ],
+       [
+        "Muto Vim",
+        "General",
+        "Ata a una persona o a un objeto un demonio con Poder igual a (el nivel del hechizo + 10)."
+       ],
+       [
+        "Perdo Vim",
+        "General",
+        "Reduce el Total de Lanzamiento de un tipo concreto de magia (como los Poderes Infernales) lanzada por el objetivo en el (nivel + 2 magnitudes) del hechizo. (Obsérvese que el Alcance de Voz suma dos magnitudes al nivel de un hechizo, de modo que esto es un penalizador igual al nivel del hechizo en un hechizo de Alcance de Voz.) Si dos o más de estos hechizos afectan a un mismo objetivo, solo surte efecto el más alto; los penalizadores no se suman. El hechizo debe penetrar la Resistencia Mágica del objetivo para tener efecto."
+       ],
+       [
+        "Perdo Vim",
+        "",
+        "Reduce la Reserva de Poder de un objetivo en (el nivel del hechizo + 10), siempre que el hechizo penetre la Resistencia Mágica de la criatura."
+       ],
+       [
+        "Rego Vim",
+        "General",
+        "Convoca a un demonio con Poder Infernal inferior a (el nivel del hechizo + 20), como efecto de Ritual."
+       ],
+       [
+        "Rego Vim",
+        "5",
+        "Ordena a un demonio que haga la voluntad del lanzador."
+       ]
+      ]
+     }
+    },
+    {
+     "h" : "Maestría apotropaica"
+    },
+    {
+     "p" : "Esta nueva habilidad especial de maestría de hechizo (véase ArM5, p. 87) la aprenden muchos magi que persiguen demonios, normalmente para ayudar a destruirlos o a ahuyentarlos. Sin embargo, también es útil para los magi infernalistas y por eso suele enseñarse en secreto para no atraer la persecución de los Quaesitores."
+    },
+    {
+     "p" : "Permite al lanzador sumar su (puntuación de Maestría x Puntuación de Jerarquía) al nivel del efecto producido por el hechizo con maestría. Solo puede tomarse para hechizos que afectan directamente al Poder Infernal, como El olvido eterno del demonio o Círculo de protección contra demonios. Los hechizos como Égida del hogar, que no especifican el tipo de Poder al que afectan, no son aptos."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Forma o material",
+       "Bonificación",
+       "Efecto"
+      ],
+      "filas" : [
+       [
+        "Amuleto con los sigilos de ángeles*",
+        "+7",
+        "proteger contra demonios"
+       ],
+       [
+        "Amuleto con los sigilos de ángeles*",
+        "+7",
+        "desterrar demonios"
+       ],
+       [
+        "Latón",
+        "+4",
+        "demonios, diablos y ángeles"
+       ],
+       [
+        "Vela de grasa de cabra",
+        "+3",
+        "invocar demonios"
+       ],
+       [
+        "Vela negra",
+        "+2",
+        "invocar demonios"
+       ],
+       [
+        "Tiza azul",
+        "+2",
+        "protecciones contra demonios"
+       ],
+       [
+        "Cincoenrama",
+        "+3",
+        "ahuyentar demonios"
+       ],
+       [
+        "Cruz",
+        "+5",
+        "alejar lo sobrenatural"
+       ],
+       [
+        "Cruz",
+        "+5",
+        "causar daño a criaturas Infernales"
+       ],
+       [
+        "Cruz",
+        "+5",
+        "desterrar demonios"
+       ],
+       [
+        "Incienso",
+        "+4",
+        "limpiar un lugar de influencia Infernal"
+       ],
+       [
+        "Incienso",
+        "+3",
+        "Perdo Vim"
+       ],
+       [
+        "Plomo",
+        "+3",
+        "invocar o atar espíritus"
+       ],
+       [
+        "Filacteria",
+        "+5",
+        "proteger a quien la lleva"
+       ],
+       [
+        "Zafiro",
+        "+2",
+        "Perdo Vim contra espíritus"
+       ],
+       [
+        "Plata",
+        "+3",
+        "proteger a los espíritus"
+       ],
+       [
+        "Azufre",
+        "+4",
+        "demonios"
+       ],
+       [
+        "Tablilla",
+        "+2",
+        "mandar a los espíritus"
+       ]
+      ],
+      "nota" : "*Para fabricar un amuleto así hace falta una tirada de Inteligencia + Conocimiento del Poder Infernal o Divino contra un Factor de Dificultad de 12, o de 6 si el personaje tiene la Habilidad Sobrenatural Crear Amuletos (véase Realms of Power: The Divine, p. 137).",
+      "t" : "Bonificaciones de forma y material"
+     }
+    }
+   ],
+   "pags" : "121-123"
+  },
+  {
+   "id" : "e-ctonica",
+   "bloques" : [
+    {
+     "h" : "Magia infernal"
+    },
+    {
+     "p" : "Hay muchas maneras de que la magia de un magus quede estrechamente alineada con el Reino Infernal, de forma voluntaria o involuntaria. Puede que su foco tenga una simpatía mística con lo Infernal, o que practique en secreto rituales Infernales en busca de más poder. Puede incluso practicar una forma corrompida de magia, fruto de una crianza contaminada o de una maldición trágica. A continuación figuran tres formas distintas de magia Infernal, cada una de ellas muy adecuada tanto para magi infernalistas reacios como entusiastas."
+    },
+    {
+     "c" : "Magia ctónica"
+    },
+    {
+     "p" : "Algunos magi practican una clase de magia asociada de forma periférica al Reino Infernal por su negatividad, aunque no es propiamente diabólica. Esta magia baja, o magia ctónica, se asocia más con los dioses del inframundo y los espíritus de la noche que con los siervos del Infierno. Tales seres no son necesariamente malvados, pero tienen una reputación sombría y en las leyendas a menudo se los confunde con demonios. Aun así, los Poderes ctónicos solo son ambiguamente Infernales y, por tanto, pueden ser poseídos y practicados por magi más siniestros sin que se los acuse de inmediato de diabolismo."
+    },
+    {
+     "p" : "El magus ctónico se sintoniza tanto con las auras Mágicas como con las Infernales, por lo que no gana puntos de Informidad de ninguna de ellas y obtiene los beneficios de ambas. También puede aprovechar plenamente la vis infernal sin sufrir ninguna de las consecuencias negativas. Sin embargo, por esta asociación su magia queda contaminada, igual que si tuviera el Defecto Falso Poder: sus hechizos parecen impíos cuando los investigan Poderes Divinos o Infernales, aunque no parecen Infernales a la detección mágica y feérica."
+    },
+    {
+     "p" : "Para los cazadores de demonios, los invocadores de espíritus, los maestros de protecciones y los nigromantes, esta Virtud es excepcionalmente útil, pues les permite aprovechar sin temor la vis que a menudo encuentran en lugares malignos y garantiza que su magia no sufra penalizadores en las auras donde es más probable que la usen. Muchos magi ya tienen una reputación muy malvada, aunque estén totalmente entregados a su magia y no tengan ningún interés en servir al Infierno, y por eso este penalizador no es en realidad ningún penalizador para ellos, siempre que eviten a los agentes de lo Divino."
+    },
+    {
+     "p" : "Esta forma de magia está representada sobre todo por una Habilidad Sobrenatural: Magia Ctónica. Esta Habilidad puede sustituir a la puntuación del personaje en Teoría Mágica al realizar trabajo de laboratorio que implique efectos oscuros o siniestros, y puede sumarse a su puntuación en Teoría Mágica o en el Arte apropiado para determinar cuántos peones de vis infernal puede usar a la vez. Pueden aprenderla los magi que pertenezcan a un linaje, tradición o societas apropiados (véase el capítulo 13: Tradiciones infernales), tomarse como Virtud hermética durante la creación del personaje, o iniciarse como parte de un Culto Mistérico apropiado (véase The Mysteries Revised Edition para reglas que pueden adaptarse a este fin)."
+    },
+    {
+     "p" : "Esta Virtud tiene otros beneficios, pero todos ellos hacen que la magia del personaje sea claramente un Poder Infernal cuando se usa, reconocible como tal tanto por los Poderes mágicos y feéricos como por los Divinos e Infernales, aunque sigue beneficiándose de las auras Mágicas. Puede usar en sus hechizos los Alcances, Duraciones y Objetivos especiales asociados a los maleficia; es decir, tiene acceso al Alcance Encrucijada, la Duración Maldito, la Duración Abandonado y el Objetivo Pasión. Si tiene Métodos o Poderes impíos, puede sustituir con sus puntuaciones en esas Habilidades las de Filosofía y Artes Liberales al lanzar los rituales apropiados, siempre que realice las acciones necesarias asociadas a ellos. Se usan las pautas de los maleficia para determinar qué Método y Poder (y qué Técnica y Forma) hacen falta para un efecto concreto. Un magus ctónico también puede actuar como personaje focal de un ritual que use la Habilidad Ceremonia, sumando a su Total de Lanzamiento, como de costumbre, las Características y las puntuaciones de Método de los demás participantes. Y puede ligar a un demonio como su familiar si así lo desea."
+    },
+    {
+     "p" : "Por último, un magus ctónico siempre puede sumar su puntuación de Arte más baja dos veces a su Total de Laboratorio o Total de Lanzamiento, como si tuviera un foco mágico aplicable. Para activarlo debe realizar algún tipo de acto pecaminoso justo antes o durante el lanzamiento, que influye en el hechizo y pasa a formar parte de él. Debe ser algo que el propio lanzador sepa que es perverso o malvado (aunque no necesariamente un pecado mortal) y debe realizarse deliberadamente. A menudo esto implica idolatría, sacrilegio, palabras profanas o blasfemia: maldecir al objetivo, invocar a dioses oscuros o un sacrificio repugnante. Si el personaje ya tiene duplicada su puntuación de Arte más baja (por un foco mágico, por ejemplo), este efecto la triplica; es decir, un magus ctónico con Magia Diedne sumaría su Arte más bajo tres veces al lanzar un hechizo espontáneo con Fatiga."
+    }
+   ],
+   "n" : "Magia infernal: la magia ctónica",
+   "pags" : "123-124"
+  },
+  {
+   "pags" : "124",
+   "bloques" : [
+    {
+     "h" : "Magia goética"
+    },
+    {
+     "p" : "Los magi que han estudiado el Ars Goetia pueden adaptar sus Artes a la magia hermética, y se trata en realidad de una conversión bastante sencilla, pues las Técnicas y Formas ya permiten invocar y controlar espíritus con las Artes de Rego y Vim."
+    },
+    {
+     "p" : "Al realizar una invocación, o al afectar de otro modo a un espíritu invocado con las Artes goéticas, un magus puede sustituir su puntuación en Invocación, Ablación, Atadura o Dominar por su puntuación en Rego. También puede usar su puntuación en Vim en lugar de su puntuación en Conocimiento del Poder (Reino) en la fórmula que emplea el Arte goético. Debe poseer realmente las Artes goéticas en cuestión para hacerlo."
+    },
+    {
+     "p" : "Además, un magus que posea el Arte de Invocación puede establecer un vínculo con un espíritu como su familiar, y puede usar su puntuación en Invocación u otro Arte goético como la Técnica asociada, junto con cualquier Forma apropiada, para el Total de Laboratorio."
+    },
+    {
+     "p" : "Por último, los magi goéticos pueden aprender un nuevo tipo de habilidad de maestría de hechizo para cualquiera de sus hechizos de Rego Vim que invoquen espíritus, la cual representa su capacidad de combinar con más destreza su conocimiento del Ars Goetia con su magia hermética."
+    },
+    {
+     "c" : "Maestría goética"
+    },
+    {
+     "p" : "Esta habilidad especial solo puede tomarse para hechizos que afectan a espíritus: demonios, fantasmas, sombras feéricas u otros seres incorpóreos con puntuación de Poder."
+    },
+    {
+     "p" : "El lanzador puede sumar a su Total de Lanzamiento, cada vez que lance este hechizo, una de sus puntuaciones en Invocación, Dominar, Atadura o Ablación (la de estas cuatro Artes que resulte más apropiada al efecto del hechizo asociado). También suma su (Puntuación de Jerarquía x 5) a su Total de Penetración cuando lance este hechizo sobre un demonio. En tales casos, el narrador debe restar además al resultado la (Puntuación de Jerarquía x 5) del demonio."
+    },
+    {
+     "p" : "Esta habilidad contamina el hechizo por asociación con las Artes goéticas, y siempre parece un Poder impío cuando es sometido a Poderes Divinos o Infernales de investigación."
+    }
+   ],
+   "id" : "e-goetica",
+   "n" : "Magia goética"
+  },
+  {
+   "pags" : "124-125",
+   "id" : "e-falsa",
+   "bloques" : [
+    {
+     "h" : "Falsa magia"
+    },
+    {
+     "p" : "Lo Infernal tiene la capacidad de corromper e imitar los Poderes de otros reinos, y una de sus aplicaciones más insidiosas se da en personajes que tienen una versión del Don distinta de la de los demás personajes, una que ha sido corrompida a fondo por poderes Infernales. Este «Don Falso» incluye todos los beneficios y penalizaciones de la versión mágica: el personaje sufre desconfianza, sospecha y envidia entre la población mundana, y aunque puede aprender Habilidades Sobrenaturales mágicas, por su asociación con el Reino Infernal estas son en realidad Falsos Poderes que siempre parecen impíos a los Poderes Divinos o Infernales de investigación."
+    },
+    {
+     "p" : "Al exponerse a la Informidad, en lugar de sufrir el Crepúsculo, un personaje con el Don Falso debe pasar por la Vituperación. Si alguna vez confiesa la naturaleza de su Don y acepta la absolución espiritual, permitiendo que su alma se limpie de pecado y se exorcicen las influencias Infernales que corrompieron su misma naturaleza, pierde el Don por completo. Eso le impide además usar cualquier Habilidad Sobrenatural que haya aprendido con el Don, incluidas las Artes herméticas."
+    },
+    {
+     "p" : "La falsa magia es una posesión trágica, porque una vez que el personaje se da cuenta de la naturaleza Infernal de sus poderes, puede decidir que usarlos por cualquier motivo es una forma de infernalismo. Y, sin embargo, muy pocas personas elegirían renunciar a sus poderes en una situación parecida, y quizá el personaje pueda justificar la mancha de sus pecados como una especie de desagradable efecto secundario de su Don: condenado por su asociación con el Reino Infernal, pero no realmente malvado. Es un camino fascinante y trágico de interpretar, pues el personaje debe aceptar poco a poco que aquello que casi por completo lo define como persona en Europa Mítica es una mentira."
+    },
+    {
+     "p" : "El Don Falso no tiene coste, como su equivalente mágico, aunque exige el Defecto Falso Poder (véase el capítulo 9: Personajes infernales). Si el personaje no es un magus, también puede empezar con una Habilidad Sobrenatural gratuita como de costumbre, pero esta es automáticamente otro Falso Poder, y no toma de nuevo el Defecto Falso Poder para modificarla."
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Releganta, maga de magia negra, p. 125]"
+    },
+    {
+     "p" : "Releganta creció en una pequeña aldea leonesa, en las tierras desnudas y asoladas por la guerra del noroeste de Iberia. Su madre era una hechicera popular versada en brujería, que usaba con mesura sus artes de maldición para proteger a su familia y a sus vecinos de las incursiones periódicas, pero aun así tenía mala fama en la región y sus esfuerzos no eran admirados. Murió cuando su hija (entonces conocida como Raquel) aún era adolescente, y su padre volvió a casarse poco después. En los años siguientes, Raquel pasó a ser conocida solo como una ramera salvaje e independiente. Una noche su aldea recibió la visita de un forastero siniestro, de mediana edad, un hombre oscuro y taciturno que pareció interesarse por Raquel. La sedujo, o quizá fue ella quien lo sedujo a él, y tras su marcha ella descubrió que seguía consumida por el deseo hacia él. Algo se había despertado en ella durante su encuentro, una extraña aura de poder en torno a ella que los demás percibieron y detestaron enseguida, y huyó de su aldea persiguiendo al hombre que sería su maestro, un magus llamado Rasus de Flambeau. Cuando lo alcanzó, él aceptó tomarla como alumna, para mostrarle cómo usar el Don que acababa de manifestarse. Le enseñó las Artes herméticas y, al mismo tiempo, alentó su lujuria."
+    },
+    {
+     "p" : "Releganta es una persona extremadamente sexual y tiene ideas muy pecaminosas sobre el sexo y las relaciones sexuales. No sabe relacionarse con los hombres de ningún otro modo que no sea como posibles parejas sexuales, y considera que la idea del sexo es parte integral de su magia: alimenta sus hechizos con su pasión y sus fantasías. Sabe muy poco de otras mujeres, pero supone que no sienten lo mismo que ella; cree que su lujuria es una especie de castigo, un precio que paga por la capacidad de obrar magia. Sabe cómo asustar a quienes la amenazan y es hábil en crear Conexiones Arcanas en pequeñas figuras de cera (a las que llama «juguetes») con las que castiga a quienes cree que lo merecen. Su Sigilo del mago es una sensación de vacío o de vértigo en sus víctimas, representada por la forma espiral con la que también marca sus posesiones."
+    },
+    {
+     "p" : "Releganta no sabe que Rasus es un infernalista, y no sabe realmente qué significa eso. Por lo que ha visto, él no trata con diablos, sino con fantasmas y espíritus. Después de que preste su Juramento Hermético en el Tribunal, es posible que salgan a la luz pruebas de las malas acciones de su antiguo maestro, y si es así, él huirá de la asamblea de magi junto con los demás infernalistas descubiertos de su alianza. Ella podría marcharse con él, o él podría abandonarla. Si se queda, estará bajo gran sospecha y será vigilada con atención por culpa de su infame maestro, aunque, aparte de que su magia parezca impía a quienes tienen poderes Divinos, no hay en ella nada obviamente Infernal."
+    }
+   ],
+   "n" : "Falsa magia: el Don falso"
+  }
+ ],
+ "fuente" : "«Realms of Power: The Infernal» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)"
+}

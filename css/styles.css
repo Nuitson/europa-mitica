@@ -132,6 +132,8 @@ h1.doc-title { font: 400 clamp(34px, 4.6vw, 52px)/1.2 var(--f-head); color: var(
 .doc-meta a:hover { text-decoration: underline; }
 .doc-meta svg { width: 12px; height: 12px; }
 .doc-blurb { font: italic 400 19px/1.45 var(--f-body); color: var(--ink-2); margin: 10px 0 0; max-width: 62ch; }
+.dudoso { background: rgba(255, 213, 0, .38); color: inherit; border-radius: 2px; padding: 0 1px; cursor: help; }
+.dudosos-aviso { display: block; margin: 10px 0 0; font: 400 14px/1.4 var(--f-body); color: var(--ink-2); }
 
 .tabs-wrap {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--paper);

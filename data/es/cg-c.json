@@ -1,0 +1,930 @@
+{
+ "fuente" : "«Cities and Guilds» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "es" : true,
+ "sec" : [
+  {
+   "bloques" : [
+    {
+     "p" : "Los artesanos corrientes son trabajadores independientes que ejercen su oficio por su cuenta y por su propio interés económico. Los artesanos rurales deben este derecho a su señor local o a su supervisor eclesiástico: sus señores feudales son dueños de sus talleres, por los que pagan una renta. Los artesanos urbanos son dueños de su propio taller y de sus herramientas, y por ello pagan impuestos municipales. Los artesanos forman aprendices que continúen su oficio, y esos jóvenes aprendices suelen ser hijos del artesano. Los artesanos monásticos trabajan en"
+    },
+    {
+     "h" : "Compañeros frente a grogs"
+    },
+    {
+     "p" : "Se tiende a suponer que los personajes compañeros de Ars Magica deben ser de rango social más alto que los grogs. No tiene por qué ser así. Compañeros y grogs se definen por su papel en la narración: si quieres que tu personaje sea protagonista central de las historias de la compañía, sea cual sea su rango de artesano, hazlo compañero. Si tu personaje es solo un participante menor en la saga, hazlo grog. Los maestros artesanos pueden ser grogs, y los aprendices pueden ser compañeros. Eso sí, debes respetar el número máximo de Virtudes y Defectos de los personajes grogs y compañeros."
+    },
+    {
+     "p" : "condiciones similares, aunque sus aprendices, como es natural, no son parientes suyos, sino otros jóvenes eclesiásticos a quienes un superior de la Iglesia manda aprender un oficio concreto."
+    },
+    {
+     "p" : "A los artesanos rurales y forasteros se les prohíbe a menudo vender los excedentes en la villa local, pues solo los artesanos residentes tienen ese derecho. Los artesanos rurales viven decentemente de su oficio, pero nada que ver con sus contemporáneos urbanos. Los artesanos eclesiásticos, normalmente monjes que sirven a Dios con el trabajo manual, pueden vender sus productos en la villa, gobierne o no un gremio ese oficio en particular. La Iglesia tiene este derecho universal en todas las zonas urbanas."
+    },
+    {
+     "p" : "Un personaje artesano corriente debe tener la Virtud Social gratuita Artesano. Todo personaje artesano debería tener una puntuación en una Habilidad de Manufactura que cubra su oficio. Ese artesano no es miembro de un gremio porque su oficio no se ha incorporado al sistema gremial. Aunque es posible, es raro que un artesano medieval domine más de una manufactura. Todo oficio es exigente y requiere enormes cantidades de tiempo y energía para dominarlo. Además, desarrollar varias Habilidades de Manufactura va en contra del orgullo íntimo que el artesano siente al practicar un oficio concreto."
+    },
+    {
+     "p" : "Regatear es también una Habilidad esencial para un personaje artesano, que negocia el precio de sus materias primas y también discute el de sus productos acabados. Regatear y Manufactura son las dos únicas Habilidades obligatorias para un artesano medio que no pertenezca a un gremio. Los personajes miembros de un gremio necesitan Habilidades adicionales para cubrir las complicaciones añadidas de su vida."
+    },
+    {
+     "p" : "Los personajes artesanos pueden formar aprendices en su oficio, normalmente miembros de su familia. Estos aprendices no están limitados por el sexo, y los artesanos que no pertenecen a un gremio pueden saltarse los papeles tradicionales de género que imponen los gremios. Si un herrero solo tiene una hija, por ejemplo, puede formarla a ella. Los artesanos sin hijos pueden tomar como aprendiz a otro joven. Un artesano corriente puede tener a la vez un número de aprendices igual a su puntuación de Liderazgo. Aunque no tenga Liderazgo, un artesano siempre puede tener al menos un aprendiz."
+    },
+    {
+     "p" : "La mayoría de los artesanos que viven en alianzas son artesanos corrientes. A pesar de sus entornos a menudo extraños, las alianzas ofrecen a los artesanos un hogar seguro y tranquilo donde practicar su oficio. Como los magi se concentran en empresas mágicas, su gobierno es bastante laxo, y los artesanos gozan de considerable libertad en sus asuntos. Los eclesiásticos pueden ser exigentes, los nobles caprichosos y los gobiernos urbanos restrictivos. Si bien la alianza reclama sin duda parte de los bienes del artesano, y lo más probable es que sea dueña de su taller, los productos se intercambian por la renta, y los artesanos de la alianza no tienen que dar alojamiento y manutención como sus colegas rurales y urbanos."
+    },
+    {
+     "h" : "Jornaleros"
+    },
+    {
+     "p" : "A quienes realizan tareas corrientes pero no crean productos acabados se les llama jornaleros. Europa Mítica está inundada de gente así, que realiza tareas diversas, desde los trabajos más desagradables, como cavar zanjas, limpiar letrinas y acarrear basura, hasta los puestos más prestigiosos, como atender a obispos, cocinar para príncipes y servir a los regidores de la villa. Las cuadrillas de jornaleros son un fenómeno urbano. Gran parte del trabajo cotidiano necesario para mantener en marcha una aldea rural lo hacen sus propios vecinos, aunque grupos de trabajadores migrantes recorren Europa Mítica en busca de trabajo agrícola temporal."
+    },
+    {
+     "p" : "Un personaje jornalero debe tener la Virtud de Estatus Social gratuita Jornalero. No tiene una Habilidad de Manufactura, sino una Habilidad de Profesión que cubre las actividades con las que se gana la vida. Su puntuación de Profesión cubre sus negociaciones sobre el jornal, de modo que no necesita forzosamente una puntuación en Regatear, aunque podría serle útil en otras actividades urbanas. Una puntuación en Don de gentes podría beneficiar aún más esta y otras relaciones sociales."
+    },
+    {
+     "h" : "Artesanos de la alianza"
+    },
+    {
+     "p" : "La mayoría de las alianzas de Ars Magica incluyen un puñado de artesanos, ya sean especialistas comprados con los Puntos de"
+    },
+    {
+     "p" : "Construcción de la alianza, o los grogs, y quizá compañeros, de los jugadores. Las alianzas suelen situarse en los márgenes de la sociedad medieval, imitando a aldeas y pequeños señoríos feudales, aunque esto depende del tipo de alianza que hayas escogido para tu saga. Como la propia alianza, los artesanos de los covenfolk ocupan una zona gris en la estructura social medieval típica, y conviene que determines los detalles de cada artesano. No tiene por qué ser un trabajo arduo ni extenso, pero debe hacerse antes de que esos artesanos traten con la gente de la ciudad."
+    },
+    {
+     "p" : "El método más sencillo es hacer de todo artesano un artesano corriente. Puede formar aprendices que continúen su oficio y no tiene que atenerse a ninguna restricción gremial de las descritas en este libro. Si la dirección de la alianza es indulgente, el artesano podría formar a otros en su campo. Esto debería decidirse según los sucesos de las historias a lo largo de la saga. Esta opción ignora las relaciones entre artesanos y gremios, pero solo hasta que un gremio cercano se fije en los personajes."
+    },
+    {
+     "p" : "Los artesanos de la alianza podrían ser personas expulsadas de un gremio o que lo encontraron demasiado restrictivo. Un artesano de la alianza podría ser un oficial que no encontró trabajo en la villa y decidió trabajar en la alianza. Se le trata como a un artesano corriente, pero mantiene sus relaciones con un gremio cercano. Esta opción tiene lo mejor de ambos mundos: permite a los narradores incluir gremios cuando den lugar a una historia interesante, sin obligar a los gremios a tratar constantemente con la alianza. Un ejemplo más dinámico sería hacer de un artesano especializado un maestro expulsado que ejerce ilegalmente su oficio en la alianza. Un artesano podría ser un aprendiz fugado que, ya mayor y competente en su oficio, sigue siendo vulnerable a un maestro vengativo. Podría ser un maestro o un oficial que huye de sus responsabilidades —por ejemplo, enormes multas atrasadas— y se esconde en la alianza. Cualquiera de ellos podría ser un Gancho de alianza (ArM5, página 72), pues implican a la alianza en historias en cuanto se descubre la identidad del artesano."
+    },
+    {
+     "p" : "Las alianzas que obtienen sus ingresos de un oficio deberían considerar también cómo encajan en el esquema general de los artesanos de Europa Mítica. Para evitar graves problemas, los artesanos deberían ser maestros legales del gremio que viven fuera de la villa pero trabajan según las normas del gremio. Así pueden vender sus productos en la villa sin dificultades. Si no son miembros del gremio, no pueden vender sus productos en la villa, y debes determinar dónde los venden. Quizá acudan a las ferias anuales y paguen un impuesto municipal más alto por participar. O, al contrario, los productos podrían venderse todos ilegalmente, eludiendo las normas comerciales locales y abasteciendo a compradores cuidadosamente escogidos. De nuevo, debes decidir cuánto trato quieres con los gremios locales y con qué frecuencia quieres que ese trato afecte a las historias. Los miembros legales de un gremio dan pie a menos historias, mientras que las prácticas ilegales o dudosas deberían dar pie a más."
+    },
+    {
+     "h" : "Fabricar objetos"
+    },
+    {
+     "p" : "La vida de un artesano transcurre en su taller, inclinado sobre su banco de trabajo de sol a sol, y con frecuencia lo llaman de su labor clientes curiosos y posibles compradores. La semana de trabajo se interrumpe con la misa del domingo, cuando las tiendas cierran ese día, y con otros días santos y festividades religiosas anuales que rompen el calendario laboral. Aun así, la mayoría de los días se encuentra al artesano trabajando en su taller."
+    },
+    {
+     "p" : "Los productos acabados se fabrican a lo largo del año, con picos y valles estacionales según el oficio. Las reglas con las que se determina la cantidad y la calidad de la producción de un artesano de Ars Magica funcionan por estaciones, igual que las demás actividades de larga duración que emprenden los personajes del juego. Todo oficio artesano tiene un componente estacional, pues ninguna actividad medieval está del todo libre de los cambios de estación de su base agrícola. Mientras que los magi herméticos podrían trabajar potencialmente todas las estaciones del año, los artesanos solo trabajan tres, y una estación es de «temporada baja». Si su oficio exige que trabajen en temporada baja, como los panaderos, que cuecen pan todos los días, las reglas de producción se vuelven más difíciles. A efectos de la cantidad total de bienes producidos en un año, a los personajes del narrador solo se les permiten tres estaciones de trabajo efectivo. Se trata, sin embargo, de una abstracción, y los jugadores no deben dar por supuesto que un artesano"
+    },
+    {
+     "h" : "La Habilidad de Manufactura"
+    },
+    {
+     "p" : "Según las reglas básicas de Ars Magica, la Habilidad de Manufactura de un personaje debería definirse por el material con que trabaja y no por su ocupación (página 64). Así, la Habilidad Manufactura (Herrero) sería incorrecta, y debería figurar más correctamente como Manufactura (Hierro forjado). Esto es problemático. Primero, contradice los ejemplos publicados de personajes artesanos que anotan su ocupación como la forma de su Habilidad de Manufactura. Segundo, algunas ocupaciones trabajan con una variedad de materiales: un bordador de éxito trabaja con tafetán, terciopelo, raso y seda de lujo. Ceñirse estrictamente a la descripción básica obligaría a algunos personajes a gastar puntos de experiencia en Habilidades de Manufactura similares, relevantes pero en última instancia innecesarias. Por último, los adultos que viven en Europa Mítica saben que un herrero trabaja con hierro forjado, y para ellos la ocupación es sinónima del material empleado. Como nosotros no tenemos ese conocimiento intrínseco, esta sección da información sobre los materiales básicos usados en los oficios medievales corrientes. Por todas estas razones, un artesano debería definir sus Habilidades de Manufactura por su vocación y no por el material, salvo cuando el material en que es experto sea raro y no lo puedan usar varios tipos de artesanos."
+    },
+    {
+     "p" : "Los herreros trabajan el hierro forjado o el colado. El hierro forjado es mineral de hierro extraído que se funde sin añadirle carbono. Es bastante blando y maleable, y sirve para hacer clavos, herraduras, no hace absolutamente nada durante una estación al año."
+    },
+    {
+     "p" : "Se supone que los artesanos personajes del narrador están ocupados trabajando en sus talleres, y solo necesitan bisagras de puerta, cerraduras, llaves y algunos aperos agrícolas. El hierro colado está saturado de carbono, procedente sobre todo del carbón vegetal. Se funde y se vierte en moldes para hacer calderos, utensilios de cocina y motivos decorativos para edificios."
+    },
+    {
+     "p" : "El acero es una mezcla de carbono y hierro, y lo emplean espaderos y armeros para fabricar los pertrechos de guerra. Los artesanos mundanos aún no han averiguado cómo controlar con exactitud la mezcla de hierro y carbono en la fundición inicial, de modo que luego hay que probar el hierro para conocer sus propiedades exactas. Mientras que el hierro forjado y el colado son fáciles de obtener, el acero es mucho más difícil."
+    },
+    {
+     "p" : "Las pieles de animales las convierten los peleteros en pieles de moda y otras prendas. También las transforman los curtidores en cuero acabado. El cuero se usa para una gran variedad de productos, entre los que los más corrientes son zapatos, sillas de montar, vainas, bolsas, arneses, guantes y cubiertas de libros."
+    },
+    {
+     "p" : "Los tejedores emplean un telar y una rueca para tejer la lana esquilada de las ovejas y obtener tela de lana utilizable, que los sastres cortan y cosen para hacer prendas. Los tejedores producen también algodón a partir de la planta del algodón, y lino a partir del lino. Estos materiales los tiñen luego los tintoreros, que usan una variedad de sustancias naturales para teñirlos de forma permanente de colores concretos. Los sastres, llamados también «pañeros», usan lana y lino para hacer prendas. La lana es el material más común en la ropa medieval. El lino debía seguir estas reglas cuando se les pedía hacer un objeto concreto, o cuando los personajes jugadores les encargaban un cargamento de mercancías. Los personajes artesanos emplean estas reglas para deter- se usaba para ropa interior a modo de túnica, sábanas y prendas exteriores de los ricos. Algunos sastres trabajan también la seda, un artículo de lujo que llega del Próximo Oriente y de ciertas fuentes italianas."
+    },
+    {
+     "p" : "El oro y la plata se baten hasta dejarlos planos, o se funden y se vierten en moldes para darles forma. Los orfebres, tanto del oro como de la plata, conocen ambas técnicas. El oro se convierte en cálices, candeleros, joyas y diversos objetos religiosos. La plata se convierte en botellas, cuencos, cálices, fuentes, cubertería, salseras y patenas de comunión, además de las joyas típicas, que aún son muy corrientes."
+    },
+    {
+     "p" : "Los techadores usan el plomo para cubrir catedrales, edificios monásticos y las viviendas de los ricos. Los peltreros usan plomo y peltre, una aleación de estaño con cobre o con plomo, para fundir iconos religiosos, entre ellos crucifijos y pilas, así como otros elementos arquitectónicos decorativos. Los recipientes de peltre y de plomo son objetos comunes en los laboratorios herméticos."
+    },
+    {
+     "p" : "Los joyeros usan joyas y otras piedras preciosas para adornar anillos, coronas, tronos, ornamentos eclesiásticos y nobiliarios, armaduras, brazaletes, broches y cubiertas de libros."
+    },
+    {
+     "p" : "La madera y la piedra se usan de varias maneras además de su uso más evidente como materiales de construcción. Las esculturas y las ruedas de molino se hacen de piedra, y la madera se usa tan extensamente que buena parte de Europa Mítica se está deforestando, lo que preocupa tanto a los magi herméticos como a muchas cortes feéricas."
+    },
+    {
+     "p" : "minar cuántos objetos de su oficio pueden producir, para crear objetos especializados y para fabricar objetos encantados menores, en el caso de quienes tienen la capacidad de hacer tales cosas."
+    },
+    {
+     "h" : "El taller"
+    },
+    {
+     "p" : "Lo primero que necesita un artesano para ejercer su oficio es un taller adecuado. Construir un taller lleva una estación, ya sea partiendo de cero o reformando un edificio existente. El coste de construcción depende del tipo de bienes que se vayan a fabricar. Los talleres de bienes baratos cuestan una Libra Mítica de construir, los de bienes normales cuestan dos y los de bienes caros cuestan cinco."
+    },
+    {
+     "p" : "Los artesanos viven en el mismo edificio en que trabajan. Los talleres urbanos suelen ser edificios de madera de dos plantas, con la tienda en la planta baja y las estancias de vivienda encima. La segunda planta sobresale de la fachada de la inferior y ofrece un voladizo que resguarda la tienda de abajo. La pared que da a la calle tiene grandes ventanas que pueden abrirse para formar mostradores que dan a la calle y permiten al artesano exhibir sus mercancías."
+    },
+    {
+     "p" : "Los artesanos rurales viven en viviendas variadas. Lo más común es un edificio de una sola planta, con el taller delante y la vivienda detrás. En lugar de mostrador y ventana, el artesano rural suele exhibir sus mercancías en una mesa colocada delante de su taller, o colgarlas de postes que sostienen un toldo de paja. El entorno rural da al artesano más espacio para exhibir sus productos, pero el taller propiamente dicho sigue la construcción básica de sus equivalentes urbanos."
+    },
+    {
+     "p" : "El tamaño de un taller está menos fijado para un personaje artesano que el de un laboratorio hermético para un magus (véase Covenants). Un tintorero de ropa necesita más espacio para trabajar que un orfebre. Se supone que el taller de un personaje artesano tiene un tamaño adecuado para el buen funcionamiento de su oficio y para el número de ayudantes que puede emplear. A diferencia de un laboratorio hermético, un taller mayor no aumenta la cantidad de bienes que puede producir un personaje artesano, pues esta depende únicamente de la destreza del artesano y del número de empleados que puede supervisar eficazmente."
+    },
+    {
+     "h" : "Especialización"
+    },
+    {
+     "p" : "La finalidad de las reglas de especialización es permitir que un personaje obtenga una bonificación de +1 en un solo aspecto de una Habilidad más amplia. Los personajes artesanos deberían elegir, entre los muchos objetos que pueden fabricar, uno solo en el que especializarse. Como alternativa, puedes elegir un tipo concreto de actividad del taller en el que se especializa tu personaje, o una calidad concreta de los bienes que tu personaje puede producir (véase Fabricar objetos). Buenos ejemplos son Manufactura (Herrero) (cerraduras), Manufactura (Joyero) (coronas votivas), Manufactura (Bordador) (manteles), Manufactura (Marfil) (altares), Manufactura (Pintor) (miniaturas religiosas), Manufactura (Tejedor) (artículos de mala calidad), Manufactura (Armero) (yelmos excelentes) y Manufactura (Carpintero) (casas residenciales normales)."
+    },
+    {
+     "h" : "Innovación del taller"
+    },
+    {
+     "p" : "Muchos artesanos buscan mejorar su oficio, con la esperanza de aprovechar los últimos avances de la técnica para complementar su formación. Esta información la difunden los inspectores de los gremios y los miembros del oficio que están de visita. Es también uno de los muchos temas que se tratan en la casa del gremio. Aunque muchos artesanos se resisten a incorporar procedimientos nuevos y prefieren fiarse de los métodos probados de sus antepasados, la mayoría acaba viendo las ventajas que la nueva técnica ofrece a su oficio."
+    },
+    {
+     "h" : "Trabajar con materiales afines"
+    },
+    {
+     "p" : "A veces las circunstancias pueden obligar a un personaje artesano a trabajar con materiales que no guardan relación con los que exige su ocupación habitual. Una guerra local podría obligar a un herrero a hacer espadas, o un magus podría pedir a un orfebre que haga un anillo de cobre. Las sustancias exóticas se consideran también ajenas a los materiales habituales de un artesano. Los guarnicioneros no suelen hacer arreos de caballo con piel de dragón, pero pueden hacerlo si se les pide."
+    },
+    {
+     "p" : "Si un personaje artesano usa materias primas ajenas a su oficio, puede seguir empleando su Habilidad de Manufactura para fabricar un objeto dentro de su gama de destrezas. Trata su puntuación de Manufactura como una menos para determinar su éxito. Además, no puede añadir su bonificación por especialización aunque el producto final entre en el ámbito de su especialización. Si se le pide a un artesano que trabaje con un material ajeno a su campo —un espadero al que se pide hacer una espada de piedra, por ejemplo—, la puntuación de Manufactura del personaje sufre una penalización de tres."
+    },
+    {
+     "p" : "Un taller tiene una puntuación de Innovación que empieza en 0. La puntuación de Innovación del taller se suma al Total del taller. Un personaje aumenta su puntuación de Innovación con Puntos de Trabajo. Hacen falta 100 Puntos de Trabajo para subir la Innovación a +1, otros 200 Puntos de Trabajo para una puntuación de Innovación de +2, y otros 300 Puntos de Trabajo para una puntuación de Innovación de +3, la más alta posible. Un taller conserva su puntuación de Innovación mientras exista, de modo que herederos y compradores se benefician de su mejora."
+    },
+    {
+     "p" : "Innovación"
+    },
+    {
+     "p" : "Puntos de trabajo"
+    },
+    {
+     "p" : "Puntuación"
+    },
+    {
+     "p" : "totales"
+    },
+    {
+     "p" : "+1 100"
+    },
+    {
+     "p" : "+2 300"
+    },
+    {
+     "p" : "+3 600"
+    },
+    {
+     "p" : "Mejorar el taller de un personaje lleva una estación, una vez acumulado el número mínimo de Puntos de Trabajo. El personaje no puede trabajar en su taller esa estación, pues se supone que está investigando e instalando la nueva técnica. Puede ganar puntos de experiencia de Práctica por la estación, o experiencia de Aventura si el narrador ha desarrollado una historia que incorpore la nueva innovación."
+    },
+    {
+     "p" : "En 1220, la carretilla es el principal avance técnico. Otras técnicas nuevas de la época son la perforación por percusión, los pozos artesianos, las ratoneras, los espejos de cristal, los molinos de viento y las cifras arábigas. Las gafas se inventarán hacia finales del siglo XIII, pero podrían existir ya en los enclaves herméticos."
+    },
+    {
+     "h" : "Materias primas"
+    },
+    {
+     "p" : "Una vez que tiene un taller adecuado, el artesano debe conseguir las materias primas que necesita su oficio. A veces el acceso a esos materiales lo regula un gremio mediante contratos y suministros específicos, pero a menudo tiene libertad para reunirlos."
+    },
+    {
+     "p" : "Los artesanos personajes del narrador tienen automáticamente los materiales necesarios para producir sus bienes, salvo que una historia concreta que afecte a los personajes disponga otra cosa. Los personajes jugadores empiezan automáticamente con materias primas adecuadas, y solo tienen que preocuparse de materias primas adicionales si quieren mejorar su Total del taller o abrir un taller nuevo."
+    },
+    {
+     "p" : "Todo taller tiene una puntuación de Materias primas, que empieza en 0. Los jugadores pueden gastar Puntos de Trabajo sobrantes para mejorar la puntuación de Materias primas de su taller. Gastar Puntos de Trabajo de este modo significa que el personaje busca una nueva fuente de materias primas, negocia un contrato mejor con un proveedor existente o desarrolla nuevas técnicas para depurar los materiales que recibe. Hacen falta 50 Puntos de Trabajo para subir la puntuación de Materias primas a 1, otros 100 Puntos de Trabajo para subirla a 2, y otros 150 Puntos de Trabajo para subirla a 3, la mejora máxima. A diferencia de la puntuación de Innovación de un taller, la puntuación de Materias primas baja a 0 si el personaje responsable de las mejoras abandona el taller."
+    },
+    {
+     "p" : "Materias primas"
+    },
+    {
+     "p" : "Puntos de trabajo"
+    },
+    {
+     "p" : "Puntuación"
+    },
+    {
+     "p" : "totales"
+    },
+    {
+     "p" : "+1 50"
+    },
+    {
+     "p" : "+2 150"
+    },
+    {
+     "p" : "+3 300"
+    },
+    {
+     "p" : "Mejorar la puntuación de Materias primas de un taller lleva una estación, una vez acumulado el número mínimo de Puntos de Trabajo. El personaje no puede trabajar en su taller esa estación, pues se supone que está buscando o negociando las materias mejoradas. Puede ganar puntos de experiencia de Práctica por la estación, o experiencia de Aventura si el narrador ha desarrollado una historia que incorpore las nuevas materias primas."
+    },
+    {
+     "p" : "A diferencia de las innovaciones, las mejores materias primas hay que mantenerlas. Mantener un negocio con una puntuación de Materias primas positiva cuesta 5 Puntos de Trabajo por cada punto de Materias primas. Este coste adicional se suma al coste normal en Puntos de Trabajo de mantener un negocio durante un año (que es de 36 Puntos de Trabajo)."
+    }
+   ],
+   "id" : "c-artesanos",
+   "pags" : "61-67",
+   "n" : "Artesanos, talleres y encargos"
+  },
+  {
+   "pags" : "67-76",
+   "n" : "Producción artesana y calidad",
+   "bloques" : [
+    {
+     "p" : "En Ars Magica hay cinco calidades de productos terminados: deficiente, estándar, superior, excelente y objetos menores encantados. Los productos de calidad estándar se explican por sí solos, pero las otras cuatro calidades se detallan a continuación."
+    },
+    {
+     "p" : "Para determinar la calidad de los productos que fabrica en una estación, el personaje artesano genera un Total de taller. Es parecido al Total de laboratorio de un magus hermético, y el procedimiento para fabricar productos terminados debería resultar muy similar al de crear hechizos y objetos herméticos. El Total de taller es la suma de la Característica primaria del personaje + su puntuación en la Habilidad de Oficio + las puntuaciones de Innovación y de Materias primas de su taller. Por lo general, este total es relativamente bajo en los personajes recién creados, pero hay muchas maneras de mejorar el Total de taller para llevar a cabo muchas de las actividades más especializadas que están al alcance de los artesanos."
+    },
+    {
+     "p" : "Total de taller: Característica"
+    },
+    {
+     "p" : "primaria + Habilidad + Innovación + Materias primas"
+    },
+    {
+     "p" : "El éxito se mide contra el Nivel de Oficio de la actividad estacional que se desea llevar a cabo. Si el Total de taller iguala o supera el Nivel de Oficio, el personaje produce una cantidad y una calidad concretas de productos terminados. La cantidad exacta de artículos producidos depende del oficio."
+    },
+    {
+     "h" : "Productos terminados"
+    },
+    {
+     "p" : "Un personaje crea productos terminados en una estación comparando su Total de taller con un Nivel de Oficio, y ambos se ven influidos por diversos modificadores. El Nivel de Oficio estándar, que da por supuestos un espacio adecuado, los materiales necesarios y ninguna distracción, es 6. Si el Total de taller es igual a 6, se fabrican productos de calidad estándar. Si el total es inferior a 6, se producen artículos deficientes. Un Total de taller superior a 6 permite al artesano fabricar productos de mejor calidad."
+    },
+    {
+     "h" : "Característica primaria"
+    },
+    {
+     "p" : "Muchas de las fórmulas para artesanos de este capítulo emplean el término «Característica primaria». La Característica primaria de un personaje es la Característica que más se usa en su oficio concreto, normalmente Fuerza o Destreza. Lo habitual es que la Característica primaria que exige un oficio sea la Destreza, que mide la agilidad y la soltura de las manos del personaje, su coordinación entre mano y ojo y su precisión manual. Algunos oficios tienen otras exigencias y emplean la Fuerza (el herrero, el minero o el leñador) o la Vitalidad (el tintorero de paños o el panadero). Una regla práctica habitual es que los artesanos usan Destreza y los jornaleros usan Fuerza. Hay excepciones. Por ejemplo, un pregonero de vinos —un jornalero que recorre los mercados proclamando las virtudes de una cosecha concreta y de la taberna que la sirve— usaría Comunicación. Tu compañía y tú debéis decidir qué Característica es la adecuada para la ocupación de cada personaje."
+    },
+    {
+     "p" : "Nivel de Oficio para artículos deficientes: 3 Nivel de Oficio para artículos estándar: 6 Nivel de Oficio para artículos superiores: 12 Nivel de Oficio para artículos excelentes: 15"
+    },
+    {
+     "p" : "Nivel de Oficio para objetos prodigiosos:"
+    },
+    {
+     "p" : "12 + Magnitud del efecto"
+    },
+    {
+     "p" : "El Nivel de Oficio se ve influido por variables externas que dependen de circunstancias ajenas, que normalmente determina el narrador, por lo que esta puede subir el Nivel de Oficio como estime oportuno. Las materias primas de calidad infe-"
+    },
+    {
+     "h" : "Tabla de producción estacional"
+    },
+    {
+     "p" : "La tabla siguiente muestra cuántos artículos individuales pueden fabricarse en el plazo de una estación, así como el gremio de artesanos encargado de hacer cada uno. Cada lote se basa en un artesano con una puntuación adecuada de 5 en la Habilidad de Oficio. Los personajes con otras puntuaciones fabrican más o menos artículos. Divide la puntuación en la Habilidad de Oficio del personaje entre cinco y multiplica el resultado por el número de artículos que fabricaría un"
+    },
+    {
+     "c" : "Artículos de calidad estándar fabricados en una estación"
+    },
+    {
+     "p" : "Artículo Gremio Coste"
+    },
+    {
+     "p" : "1 cota de malla completa armero Car."
+    },
+    {
+     "p" : "2 espadas largas espadero Car."
+    },
+    {
+     "p" : "8 espadas cortas espadero Est."
+    },
+    {
+     "p" : "2 mandobles espadero Car."
+    },
+    {
+     "p" : "8 escudos triangulares fabricante de escudos Est."
+    },
+    {
+     "p" : "16 rodelas fabricante de escudos Bar."
+    },
+    {
+     "p" : "32 trajes sastre Bar."
+    },
+    {
+     "p" : "15 brazaletes de plata orfebre Car."
+    },
+    {
+     "p" : "8 carros carretero Est."
+    },
+    {
+     "p" : "3 cerraduras cerrajero Car."
+    },
+    {
+     "p" : "30 azadas herrero Bar."
+    },
+    {
+     "p" : "15 rejas de arado herrero Bar."
+    },
+    {
+     "p" : "4 armaduras completas de escamas de cuero curtidor y armero"
+    },
+    {
+     "p" : "18 sillas de montar curtidor Est."
+    },
+    {
+     "p" : "15 barriles tonelero Bar."
+    },
+    {
+     "p" : "Pergamino para 4 libros percamenarius (Gremio de Escribas)"
+    },
+    {
+     "p" : "90 frascos de vidrio vidriero Est."
+    },
+    {
+     "p" : "6 alambiques vidriero Car."
+    },
+    {
+     "p" : "2 casas urbanas* carpintero Car."
+    },
+    {
+     "p" : "artesano básico en una estación. Por último, redondea hacia arriba para obtener el número de artículos producidos. Así, un sastre con Oficio (Sastre) 7 produciría 45 trajes en una estación. 7 dividido entre 5 es 1.4; 1.4 por 32 es 44.8, que se redondea a 45."
+    },
+    {
+     "p" : "En algunos oficios esto no es más que una abstracción útil para determinar cuánto se tarda en fabricar un artículo concreto. Algunos artesanos fabrican una"
+    },
+    {
+     "p" : "Artículo Gremio Coste"
+    },
+    {
+     "p" : "1/2 de una nave* constructor de naves Car."
+    },
+    {
+     "p" : "1/2 de una torre de piedra* cantero Car."
+    },
+    {
+     "p" : "1/5 de un castillo* cantero y carpintero"
+    },
+    {
+     "p" : "1/50 de una catedral* cantero, carpintero y vidriero variedad de artículos en una sola estación. Por ejemplo, un herrero produce más artículos que azadas. Pero, si una compañía necesita saber cuánto se tarda en producir un artículo concreto, divide 72 (que es el número de días de trabajo de una estación, resultado de 12 semanas de seis días) entre el número de artículos fabricados en una estación. Así, se tarda unos dos días y medio en hacer una azada (72 dividido entre 30 es 2.4)."
+    },
+    {
+     "p" : "*La mayoría de estos artículos de mayor tamaño requieren más de una estación, por lo que en una estación solo se completa una fracción. En estos casos, no redondees hacia arriba al ajustar la cantidad producida según la pericia del artesano. En su lugar, redondea a la fracción redonda más cercana. Por ejemplo, un cantero con una pericia de 4 haría 0.4 de una torre de piedra en una estación. La fracción redonda más cercana es 1/3, así que tarda tres estaciones."
+    },
+    {
+     "p" : "Est."
+    },
+    {
+     "p" : "Muchos de estos artículos no puede fabricarlos un solo artesano, y suponen un equipo de artesanos cualificados que trabajan bajo la dirección de un maestro experimentado. La puntuación en la Habilidad del maestro determina el Total de taller y el tiempo empleado. Todos requieren una cuadrilla de jornaleros, un grupo de 1–10 trabajadores sin formación empleados para acarrear ladrillos, madera y otros materiales de construcción. Los maestros del gremio pueden sustituir a uno de los oficiales que pueden emplear, según su puntuación en Liderazgo, por una cuadrilla de jornaleros."
+    },
+    {
+     "p" : "Car."
+    },
+    {
+     "p" : "Car."
+    },
+    {
+     "p" : "Car."
+    },
+    {
+     "p" : "rior, la interferencia mágica, la hambruna, la guerra, la peste y las intrigas de los gremios son ejemplos típicos (véase el recuadro)."
+    },
+    {
+     "h" : "Artículos de calidad deficiente"
+    },
+    {
+     "p" : "Los artículos de calidad deficiente tienen el mismo aspecto y tacto que los de calidad estándar, y por lo común el comprador no puede notar la diferencia entre unos y otros. Los artículos deficientes funcionan exactamente igual que los de calidad estándar. Todo artesano formado puede fabricar artículos deficientes aunque su puntuación en la Habilidad de Oficio sea mínima. No son tan duraderos como los productos corrientes y su fabricación podría acarrear problemas a los artesanos del gremio si los pillan vendiéndolos. La diferencia es que se rompen con más facilidad. En general, si un personaje pifia mientras usa un artículo deficiente, el artículo se rompe, además del efecto normal de la pifia. Un artesano podrá notar la diferencia entre un artículo deficiente y uno estándar mediante una tirada de Percepción + Habilidad de Oficio + dado simple contra un Factor de Dificultad de 6. Solo puede hacerlo con productos que él mismo sería capaz de fabricar."
+    },
+    {
+     "h" : "Artículos superiores"
+    },
+    {
+     "p" : "Los artículos de calidad superior son mejores que los productos terminados estándar: más bonitos, más duraderos y excepcionalmente bien hechos. Los artesanos de gremio suelen tener la pericia suficiente para fabricar artículos superiores con regularidad, ayudados por su personal para aumentar su reputación y sus ingresos anuales. Los artesanos urbanos y rurales excepcionales pueden crear artículos superiores por sí solos."
+    },
+    {
+     "p" : "Los artículos de calidad superior tienen una de sus cualidades mejorada: su resistencia, su durabilidad o su aspecto. Aportan un bonificador de +1 a una actividad concreta cuando se usan. Las prendas y la ropa bellamente"
+    },
+    {
+     "h" : "Niveles de Oficio de los productos terminados"
+    },
+    {
+     "p" : "El Nivel de Oficio estándar que se usa para la fabricación estacional es 6. Puede modificarse, y la tabla siguiente ofrece sugerencias para hacerlo. Todo lo que pueda dificultar de algún modo la producción eleva el Nivel de Oficio. Modificar el Nivel de Oficio"
+    },
+    {
+     "p" : "Situación Nivel de Oficio"
+    },
+    {
+     "p" : "Guerra, hambruna o peste lejanas +1"
+    },
+    {
+     "p" : "Guerra, hambruna o peste activas +3"
+    },
+    {
+     "p" : "Materiales escasos +1"
+    },
+    {
+     "p" : "Interrupciones graves o múltiples +2"
+    },
+    {
+     "p" : "Perder a un empleado +1"
+    },
+    {
+     "p" : "Contratar a un nuevo empleado +1 (solo la primera estación)"
+    },
+    {
+     "p" : "Trabajar en un aura Infernal, Feérica o Mágica +1 confeccionadas permiten a quien las lleva sumar +1 a una tirada social concreta. En los artículos no militares, el jugador debe determinar una situación concreta a la que se aplica este bonificador de +1. Son buenos ejemplos las situaciones que recibirían un bonificador por la especialización de un personaje en una Habilidad. Las capas superiores podrían sumar +1 a una tirada de Encanto para causar una primera impresión, o un tapiz superior podría sumar a una tirada de Etiqueta para tratar con cortesía a los invitados en la sala donde cuelga. Una dieta de pan superior mantenida durante un año entero da un modificador de +1 a las tiradas de Envejecimiento. Las herramientas permiten al artesano sumar +1 a su tirada cuando fabrica un artículo concreto. Los escudos superiores suman +1 a las tiradas de defensa, y una espada superior suma +1 a una tirada de ataque. Una armadura superior concede a quien la lleva +1 al valor de Protección de su armadura."
+    },
+    {
+     "h" : "Artículos de calidad excelente"
+    },
+    {
+     "p" : "Los artículos excelentes suelen hacerse para una persona o un fin concretos."
+    },
+    {
+     "p" : "básico también cambia los Niveles de Oficio de los artículos de distinta calidad. Por ejemplo, si el narrador decide que el Nivel de Oficio básico es 9, el personaje artesano necesita un 15 para fabricar artículos superiores y un 18 para fabricar artículos excelentes."
+    },
+    {
+     "p" : "Cada uno es una obra de arte primorosamente trabajada. Adornan catedrales, visten a obispos, engalanan a legados papales, complementan a las damas y realzan a los caballeros. Tienen bonificadores más altos en el juego que los artículos de calidad superior, cuestan más de comprar y exigen más pericia para crearlos."
+    },
+    {
+     "p" : "Igual que los artículos de calidad superior, los excelentes obtienen bonificadores en una de sus cualidades. A diferencia de aquellos, no se limitan a un bonificador de +1 ni a una única actividad concreta. Para fabricar un artículo excelente, el Total de taller debe igualar o superar el Nivel de Oficio. Por cada 3 puntos que superen el Nivel de Oficio, suma un bonificador adicional de +1 a una cualidad del artículo. Ese bonificador se aplica entonces a toda actividad para la que se use el artículo. El bonificador total máximo que puede tener un artículo excelente está limitado por la puntuación en la Habilidad de Oficio de su creador dividida entre tres, redondeada hacia arriba."
+    },
+    {
+     "p" : "Límite del bonificador total: Habilidad de Oficio /"
+    },
+    {
+     "p" : "3, redondeado hacia arriba"
+    },
+    {
+     "h" : "Sobre los objetos encantados"
+    },
+    {
+     "p" : "Los magi herméticos teorizan que la magia es el reflejo de un reino perfecto, y que los objetos mágicos creados son facsímiles de una única imagen perfecta de un objeto concreto. No todos los magi siguen este pensamiento platónico, pero todos admiten que, al encantar objetos, los efectos mágicos se adhieren con más fuerza a los objetos mejor fabricados."
+    },
+    {
+     "p" : "Si un magus encanta un objeto fabricado —ya sea una bota, una hoja o una escoba—, el objeto debe ser al menos de calidad superior. Los objetos inferiores ensucian el proceso e imponen modificadores negativos al Total de laboratorio. Los artículos corrientes, de calidad estándar, restan uno al Total de laboratorio de una maga, y los artículos deficientes restan tres. Los artículos de calidad superior no afectan al"
+    },
+    {
+     "p" : "Un mandoble excelente suma su bonificador tanto a las tiradas de ataque como a las de defensa. Una armadura excelente aumenta la Absorción de un personaje, y los escudos excelentes aumentan su tirada de defensa. Unos zapatos excelentes podrían sumar el bonificador a las tiradas de Fatiga a largo plazo que se hacen al final de un viaje, los vestidos podrían sumarlo a todas las tiradas de Etiqueta, y un pergamino excelente podría sumarlo a las tiradas de un escriba para hacer un libro. Es necesario cierto arbitraje, y tu compañía y tú determináis las situaciones exactas en que se aplica el bonificador de un artículo excelente."
+    },
+    {
+     "h" : "Objetos prodigiosos"
+    },
+    {
+     "p" : "La magia abunda en Europa Mítica y ha dejado su huella en la sangre de algunos artesanos. Ciertas personas así pueden infundir pequeños encantamientos mágicos a sus creaciones. Sus creadores y el público comprador llaman «prodigiosos» a estos objetos; a los magi herméticos este título les parece grandilocuente. Esta práctica existía mucho Total de laboratorio, mientras que los artículos de calidad excelente suman los bonificadores que tengan al Total de laboratorio de la maga. A estos efectos, los artículos prodigiosos se tratan como artículos superiores. Si un magus hermético encanta un objeto prodigioso, los efectos no herméticos quedan borrados y los sustituye el efecto hermético infundido, más fiable."
+    },
+    {
+     "p" : "Como pocos magi pueden fabricar artículos de calidad superior, muchas alianzas buscan relaciones duraderas con artesanos competentes que puedan proporcionarles las excepcionales baratijas que sus encantamientos necesitan. Todo personaje magus interesado en encantar objetos acabará por preocuparse de los artesanos y de los mercaderes proveedores de la vecindad."
+    },
+    {
+     "p" : "antes de que Bonisagus inventara su teoría mágica, y es más común de lo que muchos magi admiten de buen grado. Gran parte del trabajo original de Bonisagus consistió en imitar los encantamientos de herreros y tejedores con hechizos herméticos menores. Este tipo de obra mágica no es magia hermética, aunque muchos de los efectos resultantes pueden reproducirse con facilidad mediante hechizos formulaicos menores."
+    },
+    {
+     "p" : "Hay varios estilos de magia artesana en Europa Mítica, y la que emplean los artesanos con una gota de magia en la sangre es solo una de las muchas variedades. Algunos de los creadores de objetos mágicos más poderosos han sido incorporados a la Orden de Hermes (véase Houses of Hermes: Societates), pero la mayoría produce objetos demasiado menores para que puedan optar a ser miembros."
+    },
+    {
+     "p" : "Para crear objetos prodigiosos, un personaje debe tener la Virtud sobrenatural Mayor Tocado por el Reino. También debes elegir dos Formas herméticas para el personaje en su creación. Los poderes de todo objeto prodigioso que cree el personaje deben encuadrarse en esas dos Formas, aunque puedes usar cualquier Técnica para determinar la naturaleza exacta del poder infundido."
+    },
+    {
+     "p" : "Aunque estos efectos y su uso se parecen a la magia hermética, el poder que infunde un artesano se basa en fuerzas más antiguas e impredecibles. Hay diferencias esenciales entre los objetos prodigiosos y los objetos encantados de forma hermética, a saber, el funcionamiento predecible de estos últimos y su capacidad de afectar a otras entidades u objetos mágicos. Los objetos prodigiosos carecen de puntuación de Penetración y no pueden afectar a nadie que tenga siquiera la más leve Resistencia Mágica."
+    },
+    {
+     "p" : "Los objetos prodigiosos se hacen para un cliente concreto. Un herrero no tiene a la venta una colección de herraduras prodigiosas, sino que debe crear un juego pensado para un animal determinado. Por esta estrecha asociación, cada objeto prodigioso actúa como una Conexión Arcana con la persona para la que se hizo, y no con su creador. La Conexión Arcana dura hasta que muere el destinatario, y un número de años después. Tira un dado simple a la muerte del destinatario para determinar cuánto más persiste la conexión. Esta conexión puede romperse como cualquier otra, pero, si se rompe, el objeto pierde sus poderes."
+    },
+    {
+     "p" : "Crear un objeto prodigioso requiere al menos una estación, durante la cual el personaje no puede emprender ninguna otra actividad de taller, aunque sí puede trabajar junto a su personal mientras este se ocupa de las tareas corrientes del taller. Puede recibir la ayuda de un ayudante por cada dos puntos que tenga en Liderazgo. El ayudante solo necesita tener puntuación en la Habilidad de Oficio concreta. El proceso comienza tomando las medidas y el peso exactos de la persona que recibirá el objeto, así"
+    },
+    {
+     "h" : "Virtudes sobrenaturales de los artesanos"
+    },
+    {
+     "p" : "Existen tres Virtudes sobrenaturales que solo deberían estar al alcance de los personajes artesanos. Tu compañía puede decidir permitir que otros personajes las tomen en la creación, pero solo el Ojo de Hefesto puede ser útil a un personaje que no tenga una Habilidad de Oficio ni una vocación."
+    },
+    {
+     "p" : "Ojo de Hefesto (Menor): El personaje sabe por instinto cuál es la calidad de un artículo manufacturado. Si el artículo tiene algún defecto, se da cuenta al instante con solo tocarlo. También tiene posibilidades de saber si un objeto es mágico. En el caso de los objetos sobrenaturales fabricados por un artesano, haz una tirada de Percepción + Alerta + dado de estrés contra un Factor de Dificultad de 9. Si tiene éxito, el personaje conoce el poder del objeto. En el caso de objetos encantados de forma hermética, o fabricados por otros hechiceros, haz una tirada de Percepción + Alerta + dado de estrés contra 12. Si tiene éxito, el personaje sabe que el objeto está encantado, pero no tiene idea de cómo ni de cuáles pueden ser sus poderes. Pifiar cualquiera de las dos tiradas da información falsa. Esta Virtud no ofrece ninguna información sobre las acciones o las órdenes necesarias para activar los poderes de un objeto."
+    },
+    {
+     "p" : "Hefesto era un dios pagano de los artesanos, sobre todo de los metalúrgicos. Para los personajes cristianos es más apropiado llamar a esta Virtud el Ojo de san Dunstan."
+    },
+    {
+     "p" : "como recogiendo sus cabellos, su sangre y otros excrementos corporales. Tras elegir las mejores materias primas disponibles, el personaje inicia el proceso de encantamiento."
+    },
+    {
+     "p" : "El Nivel de Oficio de un objeto prodigioso tiene una base de 12. Como los demás productos terminados, el narrador puede modificar el Nivel de Oficio de acuerdo"
+    },
+    {
+     "p" : "Tocado por el Reino (Mayor): Por ascendencia, accidente o intervención sobrenatural, el personaje lleva un poco de magia en la sangre y puede fabricar objetos prodigiosos mediante su oficio. A diferencia del Don, esta capacidad sobrenatural no interfiere en ningún tipo de interacción social. Debes determinar el origen de este poder: Divino, Feérico, Infernal o Mágico. Se le considera afiliado con la situación. Después, estima el nivel que tendría el efecto de un hechizo hermético que reprodujera el poder que el personaje desea infundir, y suma su magnitud al Nivel de Oficio. Los poderes de un objeto prodigioso no son tan flexibles como los de los objetos encantados de forma hermética. El Alcance del efecto debe ser Personal o Toque, al reino que elijas y, por tanto, inmune a la Informidad por la exposición prolongada a las auras de ese reino."
+    },
+    {
+     "p" : "Curación del artesano (Mayor): Como los herreros de las leyendas antiguas, el personaje puede curar heridas por arte de magia tocándolas con las herramientas de su oficio. Es un poder raro y misterioso que los magi herméticos no pueden comprender ni duplicar, y es habitual que esta Virtud siga las líneas de sangre de una familia. Elegir esta Virtud da al personaje la Habilidad Curación del artesano con una puntuación de 1."
+    },
+    {
+     "p" : "Al usar esta Habilidad, cada herida solo puede tratarse una vez, sea cual sea su gravedad. Haz una tirada de Presencia + Curación del artesano + dado de estrés contra un Factor de Dificultad igual al Factor de Dificultad de mejora que determine la Tabla de recuperación de Heridas (ArM5, p. 179). Curar una herida cuesta un nivel de Fatiga a largo plazo. Si tiene éxito, la herida mejora un nivel: las heridas graves pasan a medias, las medias a leves y las leves se curan por completo. Si la tirada falla, no ocurre nada salvo la pérdida de Fatiga. Si la tirada se pifia, el sanador sufre de inmediato una herida similar. La persona herida que recibe la curación gana un Punto de Informidad cada vez que se usa esta Habilidad con ella, tenga éxito o no."
+    },
+    {
+     "h" : "Objetos prodigiosos comunes"
+    },
+    {
+     "p" : "Esta es una lista sugerida de algunos de los efectos mágicos comunes que pueden tener los objetos prodigiosos. Pueden servir de pauta a tu compañía para crear estos encantamientos menores. Cada objeto funciona una vez al día. En los ejemplos se han incluido los Niveles de Oficio. Se determinan mediante la magnitud del efecto hermético + 12."
+    },
+    {
+     "p" : "Bandeja del obispo: Fabricada por un platero, esta bandeja de servir de plata copia los efectos del hechizo El sabor de las especias y las hierbas. Nivel de Oficio 13: Magnitud 1 (Muto Imaginem base 2, +1 Toque, +2 Sol). Brida del caballo parlante: Fabricada por un talabartero, esta brida permite al jinete de un caballo hablar con su montura. Nivel de Oficio 17: Magnitud 5 (Intellego Animal base 10, +1 Toque, + 2 Sol)."
+    },
+    {
+     "p" : "Ayudante del constructor: Esta escalera en miniatura, que se transporta fácilmente en la mochila de un constructor, se despliega hasta alcanzar 15 pies a una orden. Nivel de Oficio 15: Magnitud 3 (Muto Herbam base 3, +2 Sol, +2 por cambio de tamaño de –1 a +1)."
+    },
+    {
+     "p" : "Pan de Carlomagno: El más mínimo bocado de esta hogaza de"
+    },
+    {
+     "p" : "total. Un objeto prodigioso solo puede tener un efecto infundido."
+    },
+    {
+     "p" : "Nivel de Oficio base de un objeto"
+    },
+    {
+     "p" : "sobrenatural: 12 + Magnitud del efecto hermético + modificador por"
+    },
+    {
+     "p" : "número de usos al día"
+    },
+    {
+     "p" : "Para fabricar un objeto prodigioso, el Total de taller debe ser superior al Nivel de Oficio. El Total de taller se ve influido por el tipo de aura en que trabaja el artesano y por el reino del que deriva su capacidad. Suma o resta el modificador adecuado pan otorga a quien lo come un valor increíble, concediéndole +3 a todas las tiradas de Valentía. Nivel de Oficio 17: Magnitud 5 (Rego Mentem base 10, +1 Toque, +2 Sol)."
+    },
+    {
+     "p" : "Yelmo de invisibilidad: Fabricado por un armero, este yelmo vuelve invisible a quien lo lleva. Nivel de Oficio 16: Magnitud 4 (Perdo Imaginem base 4, +1 Toque, +2 Sol, +1 imagen cambiante)."
+    },
+    {
+     "p" : "Anillo del rey Ricardo: Este anillo de oro protege del fuego a quien lo lleva, concediéndole +5 de Absorción. Debe su nombre a Ricardo Corazón de León y al legendario anillo que llevó en la cruzada. Nivel de Oficio 16: Magnitud 4 (Rego Ignem base 4, +1 por hasta +10 de daño, +1 Toque, +2 Sol)."
+    },
+    {
+     "p" : "Broche de Neptuno: Esta piedra preciosa tallada, fabricada por un joyero, impide que quien la lleva se ahogue al permitirle flotar en la superficie del agua. Un exceso de peso, como una armadura, aún puede hundir al nadador. Nivel de Oficio 14: Magnitud 2 (Rego Corpus base 3, +1 Toque, +2 Sol)."
+    },
+    {
+     "p" : "Bufanda de curación: Esta bufanda copia los efectos del hechizo Suturar según la fuerza del aura y la Tabla de interacción de los Reinos (ArM5, p. 183). Si cuenta con un ayudante, suma la mitad de la puntuación del ayudante en la Habilidad de Oficio al Total de taller. A diferencia de las actividades corrientes de taller, el artesano que fabrica un objeto prodigioso solo puede tener un ayudante. Por cada punto en que el Total de taller supere el Nivel de Oficio, el artesano acumula puntos hacia la finalización del objeto. Cuando los puntos acumulados igualan el Nivel de Oficio, el objeto está terminado."
+    },
+    {
+     "p" : "El artesano puede sumar a su Total de taller cualquier bonificador aplicable de los que figuran en la tabla de bonificadores de Forma y"
+    },
+    {
+     "p" : "las heridas. Nivel de Oficio 14: Magnitud 2 (Creo Corpus base 3, +1 Toque, +2 Sol)."
+    },
+    {
+     "p" : "Herraduras del Céfiro: Estas herraduras permiten volar a un caballo, que corre por el cielo como si fuera tierra. Nivel de Oficio 20: Magnitud 8 (Creo Auram base 5, +1 Toque, +2 Sol, +2 muy antinatural, +1 tamaño, +1 requisito de Rego)."
+    },
+    {
+     "p" : "La copa del rey: Esta copa de oro tiembla en la mano de quien la sostiene si se vierte en ella una bebida envenenada. Nivel de Oficio 13: Magnitud 1 (Intellego Aquam base 3, +2 Sol)."
+    },
+    {
+     "p" : "Zapatillas del ladrón: Este calzado permite a quien lo lleva moverse sin hacer ruido. Nivel de Oficio 15: Magnitud 3 (Perdo Imaginem base 3, +1 Toque, +2 Sol, +1 imagen cambiante)."
+    },
+    {
+     "p" : "Capa del lobo: Fabricada por un peletero, esta capa permite a quien la lleva transformarse en lobo. Con la transformación cambia la capa, pero no sus otras ropas ni objetos. Quien la lleva sigue siendo lobo hasta que termina el efecto, al amanecer o al atardecer. Nivel de Oficio 17: Magnitud 5 (Muto Corpus base 10, +1 Toque, +2 Sol)."
+    },
+    {
+     "p" : "Material (ArM5, p. 110) para su objeto prodigioso. Este bonificador está limitado por su puntuación en la Habilidad de Oficio. Si parte de un objeto de calidad excelente, los bonificadores del objeto excelente pueden sumarse al Total de taller si las cualidades mejoradas del objeto prodigioso se parecen a su poder final infundido. Por ejemplo, una capa de calidad excelente que da un bonificador de +2 a las tiradas de Encanto puede sumarse al Total de taller para convertirla en un objeto sobrenatural con un poder similar al del hechizo Aura de presencia ennoblecida."
+    },
+    {
+     "p" : "Un objeto prodigioso solo puede usarlo la persona para quien se fabricó. La magia hermética puede averiguarlo si se investiga el encantamiento del objeto en el laboratorio."
+    },
+    {
+     "p" : "Los objetos prodigiosos tienen activadores verbales para accionar su poder. El portador toca el objeto y recita una palabra o una frase concretas que determinó el artesano durante la fabricación. Los objetos prodigiosos Divinos se activan diciendo una breve oración, los Infernales con un nombre impío, los Feéricos con una canción breve o una oración pagana, y los Mágicos con una frase especial o una palabra arcana."
+    },
+    {
+     "h" : "Ayudantes"
+    },
+    {
+     "p" : "Los personajes artesanos pueden emplear ayudantes para aumentar sus Totales de taller. Los artesanos corrientes suelen tener un aprendiz que los ayuda, y los artesanos de gremio pueden tener varios ayudantes. El número de ayudantes que puede tener un personaje está limitado por su puntuación en Liderazgo. Si el personaje es un artesano corriente, puede tener tantos aprendices como su puntuación en Liderazgo. Si es miembro de un gremio, puede tener aprendices u oficiales en número igual a su puntuación en Liderazgo. Los oficiales son más hábiles que los aprendices, pero solo trabajan para un maestro del gremio. Sea cual sea su Liderazgo, todo artesano puede tener un único aprendiz que lo ayude."
+    },
+    {
+     "p" : "Cada ayudante suma la mitad de su puntuación en la Habilidad de Oficio al Total de taller. Si hay varios ayudantes, suma todas sus puntuaciones en la Habilidad de Oficio antes de dividir entre dos y redondear hacia arriba. Por lo común, los Puntos de Trabajo de los ayudantes no importan, y se da por supuesto que su sustento refleja el del dueño del taller. Si él prospera, ellos prosperan. Sin embargo, los ayudantes que son personajes jugadores sí deben mantener su propio sustento, por lo que los jugadores deben calcular los totales de Puntos de Trabajo de su personaje con independencia de los de su patrón. Los aprendices son la excepción, ya que están aprendiendo el oficio y viven bajo el techo del maestro, y no calculan Puntos de Trabajo."
+    },
+    {
+     "h" : "Manuales de artesanos"
+    },
+    {
+     "p" : "Por lo general, los artesanos medievales no dejaban constancia escrita de su trabajo en el taller. Casi todos los artesanos se forman de la misma manera, lo que vuelve inútiles tales textos. Un herrero formado no necesita leer un libro para aprender a hacer una herradura, y poco podría aportar al oficio en general si detallara su proceso para hacer una. Así pues, a la mayoría de los artesanos no les interesa leer ni escribir un libro sobre su oficio, ni les preocupan los planos exactos de un artículo concreto. De hecho, la mayoría de los artesanos no saben leer ni escribir."
+    },
+    {
+     "p" : "Sin embargo, los artesanos que han tratado con alianzas herméticas han visto el valor de los Textos de laboratorio y su utilidad en las operaciones repetidas y para comunicarse con otros. Estos artesanos a veces sí registran sus procesos de taller, sobre todo al fabricar artículos superiores, excelentes y prodigiosos. Dedican el tiempo necesario para dejar constancia de su trabajo durante la estación en que lo llevan a cabo."
+    },
+    {
+     "p" : "Si lo desea, un personaje puede hacer un manual durante una estación en el que registre las medidas exactas que tomó para fabricar un artículo. Esto le cuesta un Punto de Trabajo. Debe tener una puntuación de al menos 1 en Artes Liberales para crear un manual, pues de lo contrario es analfabeto. No necesita una lengua concreta, y muchos manuales están escritos en la lengua vernácula del artesano. Si la empresa estacional del artesano tuvo éxito, produce un manual con una puntuación igual a un tercio de su puntuación en la Habilidad de Oficio, redondeada hacia arriba. Otros artesanos pueden usar este manual para aumentar sus Totales de Oficio. Un autor no puede beneficiarse de un manual de oficio que él mismo escribió."
+    },
+    {
+     "p" : "Los manuales de oficio puede usarlos cualquier artesano que lleve a cabo la actividad que describe el manual. Debe ser capaz de leer el manual, y en una estación solo puede usarse un manual de oficio. Un manual de oficio suma su puntuación al Total de taller."
+    },
+    {
+     "p" : "En el siglo XIII existen algunos manuales de oficio muy famosos, entre ellos el Dictionarius de John de Garlande, sobre cambistas, fabricantes de broches, fabricantes de copas, joyeros y guarnicioneros, y Sobre las diversas artes del monje Theophius, sobre pintores, vidrieros y metalúrgicos. Ambos manuales suman +4 al Total de taller de un personaje artesano."
+    },
+    {
+     "h" : "Esfuerzo en el taller"
+    },
+    {
+     "p" : "A veces un personaje querrá forzar su capacidad artesana y aspirar a metas que parecen imposibles con sus capacidades y su personal actuales. Esto resulta agotador, pues se deja la espalda trabajando más, descansa menos y pasa las noches en vela en el taller. Los gremios restringen el horario en que puede funcionar un taller, pero toleran que el maestro abuse de estas restricciones si lo hace solo una vez cada dos años, más o menos. Los artesanos que no pertenecen a un gremio no tienen restricciones en sus prácticas de taller."
+    },
+    {
+     "p" : "Cuando un personaje se esfuerza en el taller, suma el resultado de un dado simple"
+    },
+    {
+     "h" : "Resultados del esfuerzo en el taller"
+    },
+    {
+     "p" : "Tirada Resultado"
+    },
+    {
+     "p" : "Pifia Desastre"
+    },
+    {
+     "p" : "0–3 Sin resultados especiales"
+    },
+    {
+     "p" : "4–5 Consecuencias decepcionantes"
+    },
+    {
+     "p" : "6–7 Ningún beneficio"
+    },
+    {
+     "p" : "8 Suceso narrativo"
+    },
+    {
+     "p" : "9 Invento"
+    },
+    {
+     "p" : "10 Reputación aumentada"
+    },
+    {
+     "p" : "12+ Mayor comprensión"
+    },
+    {
+     "p" : "Desastre: Los mayores esfuerzos del personaje han salido terriblemente mal. El narrador determina los resultados exactos, pero la desgracia del personaje equivale a una posible ruina. Por ejemplo, podría arruinar sus existencias, destruir sus materias primas, matar a un oficial en un accidente de taller, ser descubierto por los funcionarios del gremio y afrontar una multa importante, o incendiar su taller."
+    },
+    {
+     "p" : "Sin resultados especiales: La estación transcurre según lo previsto, sin incidentes desafortunados."
+    },
+    {
+     "p" : "Consecuencias decepcionantes: La estación es fructífera, pero el personaje atrae la atención de alguien o de algo que preferiría no haber atraído. O bien algún aspecto de la producción que creía ajeno a su estación se vuelve problemático. Por ejemplo, las materias al Total de taller. Hay riesgos considerables cuando uno se esfuerza en el taller. Por cada estación en que un personaje se esfuerza, el jugador debe hacer una tirada de Envejecimiento, sea cual sea la edad real del artesano. Si tiene menos de 35 años, sustituye el dado de estrés por un dado simple. Aunque la edad real no aumenta, la edad aparente primas se vuelven más difíciles de conseguir durante un año, los ingresos bajan un 10% por saturación del mercado, se gana un enemigo temporal, o los magi le exigen más cuando se fijan en su pericia."
+    },
+    {
+     "p" : "Ningún beneficio: A pesar de sus mejores esfuerzos, el personaje no recibe ningún bonificador al Total de taller en la estación."
+    },
+    {
+     "p" : "Suceso narrativo: Al terminar una estación con éxito, ocurre algo que arrastra al personaje a una historia que debe resolver. Puede implicar directamente al personaje, o bien guardar relación con su personal, sus competidores, sus clientes o sus vecinos."
+    },
+    {
+     "p" : "Invento: Durante su esfuerzo, el artesano descubre una manera de aumentar la producción general de su taller. Destina a la puntuación de Innovación del taller tantos Puntos de Trabajo como indique un dado simple."
+    },
+    {
+     "p" : "Reputación aumentada: La noticia del esfuerzo del artesano se extiende deprisa. Suma a la Reputación de (Oficio) del artesano tantos puntos de experiencia como indique un dado simple."
+    },
+    {
+     "p" : "Mayor comprensión: El artesano descubre más cosas sobre su oficio con el trabajo de la estación y gana puntos de experiencia en su Habilidad de Oficio. Suma el resultado de un dado simple a sus puntos de experiencia en su Habilidad de Oficio."
+    },
+    {
+     "p" : "sí puede, y el personaje también puede acumular Puntos de Envejecimiento. Si tiene menos de 35 años, ignora el aspecto de Crisis del resultado «13» (ArM5, p. 170)."
+    },
+    {
+     "p" : "También debes tirar un dado de estrés en la tabla de Resultados del esfuerzo en el taller cada vez que un personaje se esfuerce en el taller."
+    },
+    {
+     "h" : "Reputaciones"
+    },
+    {
+     "p" : "Un personaje artesano se beneficia de una puntuación positiva de Reputación en lo tocante a su oficio. Una Reputación más alta significa que más gente ha oído hablar de los servicios de un artesano, lo que genera más clientes potenciales e historias por parte del narrador. Cada personaje artesano tiene una Reputación de (Oficio) que empieza en 0. Esta Reputación es más variable que las Reputaciones corrientes y fluctúa al alza y a la baja durante la carrera del personaje."
+    },
+    {
+     "p" : "Cada acto notable que un personaje artesano logra en su profesión le reporta 1 punto de experiencia hacia una Reputación de Oficio positiva, que se construye sobre la escala de Habilidades. En cualquier estación en que un artesano tenga un Total de taller superior en 6 o más puntos al Nivel de Oficio necesario para producir artículos de calidad estándar, el personaje gana 1 punto de experiencia. Fabricar un objeto prodigioso también le concede 1 punto de experiencia. Tu narrador también puede otorgar puntos de experiencia de Reputación como resultado de sucesos de la historia."
+    },
+    {
+     "p" : "Las malas noticias se extienden aún más deprisa que las buenas. Las estaciones sucesivas en que se producen artículos deficientes reducen la Reputación de (Oficio) de un personaje. Si la puntuación se vuelve negativa, dale al personaje una Reputación positiva de mal artesano. Cada estación posterior a la primera en que un personaje fabrica artículos deficientes resta un punto de experiencia a su Reputación de (Oficio), o suma a una Reputación de mal artesano."
+    },
+    {
+     "h" : "Vender los productos terminados"
+    },
+    {
+     "p" : "Una vez fabricado un artículo, se vende desde el taller o se incluye en un lote mayor para su venta. Los artesanos son"
+    },
+    {
+     "h" : "Ejemplo: el taller de Klaus"
+    },
+    {
+     "p" : "Klaus es un personaje artesano de nivel compañero que interpreta Toby. Maestro del Gremio de Espaderos, tiene un aprendiz llamado Gunter y un oficial empleado llamado Hans, ambos personajes del narrador. Toby y su compañía han acordado que la Característica primaria del espadero es la Fuerza, que se usará para calcular los Puntos de Trabajo y los Totales de taller. Klaus tiene Fuerza +3, Espadero 6, Liderazgo 3 y Maña con Espadero. Gunter tiene Fuerza +1 y Espadero 3, y Hans tiene Fuerza +2 y Espadero 5. Ninguno de los personajes tiene el Defecto Pobre ni la Virtud Rico, por lo que cada uno se considera un artesano de situación económica media."
+    },
+    {
+     "p" : "Todos trabajan la primera estación. El taller de Klaus tiene puntuaciones de 0 en Innovación y en Materias primas. Toby decide que tanto Gunter como Hans contribuirán al Total de taller de Klaus. El Total de taller de Klaus es 15: Fuerza (+3) + Espadero (6+2) es igual a 11, más la mitad de las Habilidades responsables de vender sus artículos, ya sea directamente a un cliente o a un mercader que los venderá luego a otro. Poder vender los artículos terminados a buen precio es tan importante para un artesano como poder fabricarlos en primer lugar."
+    },
+    {
+     "p" : "Un gremio tiene fijados intervalos de precios para cada tipo de artículo terminado que regula, un mínimo y un máximo que considera que reflejan de manera justa el esfuerzo que supone fabricar esos productos y la compensación que se debe al artesano para mantenerlo adecuadamente en el modo de vida que el gremio desea. Esta flexibilidad permite que cliente y artesano regateen el precio, rebajando unos cuantos dineros o inclu-"
+    },
+    {
+     "p" : "Espadero de Gunter (3) y de Hans (5), es decir, 4. El grupo fabrica un mandoble de calidad excelente, que tiene un bonificador de +1 a todas sus características de arma. Klaus recibe 33 Puntos de Trabajo: la suma de su Fuerza (+3) + Espadero (6+2), multiplicada por tres. Sin embargo, Klaus debería tener tres empleados en su taller para que funcione como es debido, ya que su Liderazgo debería ser la mitad de su Habilidad Espadero. Al faltarle un ayudante, se restan 3 Puntos de Trabajo a los 33 normales de Klaus, lo que deja un total neto de 30 Puntos de Trabajo. Toby no tiene que calcular los Puntos de Trabajo del aprendiz ni del oficial, que son personajes del narrador. Los tres personajes reciben 2 puntos de experiencia de Exposición cada uno."
+    },
+    {
+     "p" : "Todos trabajan también la segunda estación. Toby decide que quiere tener a mano mandobles de calidades variadas. Hace que Hans trabaje solo, y decide que Gunter ayudará a Klaus. Hans fabrica mandobles de calidad estándar con un yendo unos cuantos artículos más en un lote que proponen comprar. Muchos artículos medievales se venden por lotes, y conseguir 11 espadas por el precio de 10 se considera un buen trato. Los artículos de calidad superior y excelente también se venden más caros, y el gremio no regula el precio de estas mercancías."
+    },
+    {
+     "p" : "La mayoría de las veces los artículos se venden fuera de escena, sin afectar a la historia ni influir directamente en los sucesos de una sesión. Sin embargo, si una situación justifica una interacción de venta concreta, los personajes artesanos pueden hacer una tirada para vender sus productos. Al tratar con un cliente típico, el artesano tira Presencia + Regatear + un dado simple contra un Factor de Dificultad de 9. Si tiene continúa en la página siguiente éxito, el personaje vende el artículo por un 10% más de su coste estándar. Cada punto adicional por encima de 9 aumenta el precio un 10%, hasta un máximo del 50%. Si falla, el personaje recibe el precio estándar. Si el cliente es un personaje importante del narrador, u otro jugador, el artesano hace una tirada de Presencia + Regatear + dado de estrés contra una tirada enfrentada de Comunicación + Regatear + dado de estrés. Si el artesano saca más que su oponente, recibe más dinero según la misma fórmula anterior. Si el cliente saca más, el artesano pierde dinero: se le descuenta un 10% por cada punto de ventaja que el cliente le saque a la"
+    },
+    {
+     "p" : "Total de taller de 7: Fuerza (+2) + Espadero (5). Con la ayuda de Gunter, Klaus fabrica mandobles de calidad superior con un Total de taller de 13: Fuerza (+3) + Espadero (6+2), más la mitad de la Habilidad Espadero de Gunter (3 / 2 = 1.5, que se redondea a 2). Klaus genera otros 30 Puntos de Trabajo. Klaus ha mantenido su sustento en dos estaciones con Puntos de Trabajo de sobra, ya que 30 + 30 – 36 (que es el coste de mantener su negocio) = 24 Puntos de Trabajo. Cada personaje recibe 2 puntos de experiencia de Exposición."
+    },
+    {
+     "p" : "Tras trabajar dos estaciones, los personajes tienen derecho a sus estaciones «libres». Según el contrato de aprendizaje, Gunter necesita recibir instrucción, y Toby decide que se encargará Hans. Klaus sigue trabajando con la esperanza de generar más Puntos de Trabajo. Solo, Klaus únicamente puede fabricar mandobles de calidad estándar. Recibe otros 30 Puntos de Trabajo y 2 puntos de experiencia de Exposición."
+    },
+    {
+     "h" : "Ejemplo: el taller de Klaus (continuación)"
+    },
+    {
+     "p" : "viene de la página anterior"
+    },
+    {
+     "p" : "Hans recibe 2 puntos de experiencia de Exposición por dar instrucción a Gunter, y Gunter recibe 8 puntos de experiencia de Instrucción (Habilidad Espadero de Hans + 3). Klaus ha acumulado 54 Puntos de Trabajo extra. El taller de Klaus es una fuente menor de ingresos, lo que significa que gana 40 Libras Míticas al año. Toby podría guardar los Puntos de Trabajo con la esperanza de hacer Rico a Klaus con el tiempo. También podría gastar 50 de sus Puntos de Trabajo acumulados en mejorar la puntuación de Materias primas del taller. Sin embargo, Klaus tiene la Virtud Tocado por el Reino Divino, y Toby preferiría hacer un objeto prodigioso. Klaus puede infundir efectos de tipo hechizo de Ignem o de Terram (porque Toby eligió estas Formas en la creación del personaje). Quiere hacer un mandoble que brille como un farol a su orden, y cierra un trato con un obispo local para fabricar ese objeto."
+    },
+    {
+     "p" : "En la cuarta estación, pues, Klaus se dispone a fabricar este objeto prodigioso, tirada del artesano, hasta un descuento máximo del 50%. Si pifia, el artesano comete un error terrible y vende el artículo casi por nada, tan desesperado por vender que pierde todo el sentido común."
+    },
+    {
+     "p" : "Vender artículos: Presencia + Regatear + dado simple contra Factor de"
+    },
+    {
+     "p" : "Dificultad 9, o Presencia + Regatear + dado de estrés contra Comunicación + Regatear + dado de estrés"
+    },
+    {
+     "p" : "Esta tirada de dado nunca debería sustituir a las interacciones interpretadas entre artesanos y clientes. A muchas compañías les gusta el intercambio verbal de la pla- con la ayuda de Hans. Como solo un ayudante puede asistir a Klaus, Gunter queda a su aire. El narrador decide que Gunter gana 5 puntos de experiencia de Práctica en Conocimiento de (Área) mientras explora la vida de la ciudad. Con su narrador, Toby diseña el efecto del objeto prodigioso. El efecto imita el hechizo Palma de llama, es base 3, Alcance Personal y +2 Sol, para una magnitud total de 1. El Nivel de Oficio es 12 + 1, es decir, 13. El Total de taller de Klaus, aumentado por el de Hans, es 14. El aura Divina de 3 puntos de la ciudad se suma al Total de taller y lo eleva a 17. Toby calcula que usar un Total de taller de 17 contra un Nivel de Oficio de 13 llevará demasiado tiempo, pues solo acumulará 4 puntos por estación hacia la finalización del objeto, y decide que Klaus se esforzará en el taller."
+    },
+    {
+     "p" : "Toby tira un dado simple y lo suma al Total de taller de Klaus. Toby saca un 9, que, sumado al Total de taller de Klaus (17 + 9 = za del mercado, el bullicioso regateo y la discusión de precios. Usa una tirada de dado para despachar rápidamente una venta, o para zanjar una discusión que amenace con consumir demasiado tiempo de juego."
+    },
+    {
+     "h" : "Servicio básico de jornalero"
+    },
+    {
+     "p" : "Al igual que los artesanos, los jornaleros usan una fórmula estacional parecida para determinar su éxito en su ocupación. En lugar de un Total de taller comparado con un Nivel de Oficio, generan un Total de Labor y lo comparan con un Nivel de Profesión. Ambos se obtienen de manera similar a los totales de los artesanos. El Total de Labor es la"
+    },
+    {
+     "p" : "26), basta para completar el objeto prodigioso en una estación. Si hubiera sacado un número menor, Klaus habría tenido que prolongar su trabajo durante más estaciones, aunque no habría tenido que esforzarse en esas estaciones adicionales. Toby está encantado. El narrador de Toby tira un dado de estrés y consulta los Resultados del esfuerzo en el taller. Su tirada de 5 genera «consecuencias decepcionantes». Determina que el objeto prodigioso ha despertado la envidia de un caballero local, que tiene medios para restringir las materias primas de Klaus. Su Nivel de Oficio base aumentará en +1 durante el año siguiente. El entusiasmo de Toby se apaga. Klaus y Hans reciben 2 puntos de experiencia de Exposición. Como Klaus trabajó en su oficio, recibe otros 30 Puntos de Trabajo, para un total anual de 84 (30 por 4 estaciones, menos 36). Ambos aumentan también sus Reputaciones de Avaro, pues Klaus trabajó las cuatro estaciones del año y Hans trabajó tres."
+    },
+    {
+     "p" : "Característica primaria del personaje jornalero + Habilidad de Profesión, y el Nivel de Profesión tiene una base de 6, que se modifica del mismo modo que los Niveles de Oficio."
+    },
+    {
+     "p" : "Si el Total de Labor de un personaje supera el Nivel de Profesión, presta servicios de calidad estándar durante la estación. Si es inferior a su Nivel de Profesión, sus servicios son deficientes. Puede prestar servicios de calidad superior del mismo modo que un artesano puede fabricar un artículo de calidad superior. Los jornaleros no pueden prestar servicios de calidad excelente ni prodigiosa. Los jornaleros tienen una Reputación de (Profesión), igual que los artesanos tienen una Reputación de (Oficio), y ganan y gastan Puntos de Trabajo para mantener su sustento y ampliar su negocio."
+    }
+   ],
+   "id" : "c-produccion"
+  },
+  {
+   "pags" : "77-79",
+   "n" : "Mercancía dañada y cerraduras",
+   "bloques" : [
+    {
+     "p" : "Los objetos fabricados se rompen, a menudo en el momento menos oportuno, por bien hechos que estén. El desgaste normal se arregla fácilmente con un mantenimiento regular, a cargo de un artesano experto o del propio dueño, que por lo general sabe cómo mantener sus cosas en buen estado."
+    },
+    {
+     "p" : "En muchos objetos fabricados, da igual que se rompan o se dañen durante una historia. Una capa rasgada en una zarza aporta color descriptivo, pero no hace falta resolver esos detalles menores con una tirada de dado. Las reglas que siguen deben aplicarse a los objetos que tengan cierto valor para un personaje, aunque no sea necesariamente un valor monetario. Si la capa de antes fuera un objeto sobrenatural, por ejemplo, cuyo efecto mágico se perdiera al rasgarse, sí habría que hacer una tirada. Igualmente, los bienes y objetos cuya destrucción pueda afectar a una escena concreta —como una espada que se rompe en mitad de una melé— deben estar sujetos a estas reglas."
+    },
+    {
+     "p" : "Cuando un suceso de la historia amenaza con romper un objeto, el jugador hace una tirada de estrés para ver si el objeto sale indemne del percance o resulta dañado. Para hacer una tirada de estrés, se tira un dado de estrés + modificadores contra 15. Si la tirada tiene éxito, el objeto ha salido indemne. Si no, ha resultado dañado. Si la tirada es una pifia, el objeto queda tan dañado que podría romperse."
+    },
+    {
+     "p" : "Tirada de estrés: dado de estrés + modificadores contra Factor de Dificultad 15"
+    },
+    {
+     "p" : "El modificador de la tirada de estrés suele ser la Habilidad del personaje que maneja el objeto. Así, un guerrero veterano tiene más probabilidades de conservar el filo de su espada en combate que un novato. Otros modificadores dependen de la situación, y la lista siguiente ofrece varios ejemplos posibles de modificadores de la tirada de estrés."
+    },
+    {
+     "p" : "Situación Modificador de la tirada de estrés"
+    },
+    {
+     "p" : "Entrenado en el uso del objeto + puntuación de Habilidad"
+    },
+    {
+     "p" : "Reparado previamente –1"
+    },
+    {
+     "p" : "Calidad deficiente –1"
+    },
+    {
+     "p" : "Calidad superior +1"
+    },
+    {
+     "p" : "Calidad excelente +3"
+    },
+    {
+     "p" : "Objeto maravilloso +5"
+    },
+    {
+     "p" : "Objeto encantado herméticamente"
+    },
+    {
+     "p" : "+ magnitud del total de los efectos de hechizo infundidos"
+    },
+    {
+     "p" : "Mala iluminación o mal tiempo"
+    },
+    {
+     "p" : "Tiempo severo o sin luz"
+    },
+    {
+     "p" : "Uso prolongado –3"
+    },
+    {
+     "p" : "Los objetos tienen una cantidad de niveles de daño que depende de su calidad. El Tamaño también influye. La mayoría de los objetos son de Tamaño –1, pero algunos pueden ser considerablemente mayores. Por ejemplo, la mayoría de las armas sencillas son de Tamaño –1, las armas grandes son de Tamaño 0, una casa es de Tamaño +5, un barco puede llegar a Tamaño +8 y un castillo a Tamaño +10 o más. Consultando las tablas siguientes, multiplica el número de niveles de daño base (derivado de la calidad del objeto) por el modificador correspondiente a su Tamaño para determinar cuántos niveles de daño puede soportar un objeto antes de romperse."
+    },
+    {
+     "p" : "Calidad del objeto"
+    },
+    {
+     "p" : "Daño base"
+    },
+    {
+     "p" : "Niveles"
+    },
+    {
+     "p" : "Deficiente 1"
+    },
+    {
+     "p" : "Estándar 2"
+    },
+    {
+     "p" : "Superior 3"
+    },
+    {
+     "p" : "Excelente 4"
+    },
+    {
+     "p" : "Sobrenatural 5"
+    },
+    {
+     "p" : "–1"
+    },
+    {
+     "p" : "Tamaño del objeto Nivel de daño"
+    },
+    {
+     "p" : "Modificador"
+    },
+    {
+     "p" : "–3"
+    },
+    {
+     "p" : "–5 a +1 1"
+    },
+    {
+     "p" : "+2 a +5 2"
+    },
+    {
+     "p" : "+5 a +8 3"
+    },
+    {
+     "p" : "+9 y mayor 4"
+    },
+    {
+     "p" : "Si la tirada de estrés falla, el objeto pierde uno de sus niveles de daño. Si la tirada de estrés es una pifia, el objeto pierde un nivel de daño más otro por cada pifia. Los objetos dañados siguen funcionando con normalidad hasta que pierden todos sus niveles de daño, momento en que quedan rotos. Los objetos de calidad superior y excelente conservan sus bonificaciones aunque estén dañados."
+    },
+    {
+     "p" : "Hay dos situaciones que pueden dañar un objeto y exigir una tirada de estrés. La más común es sacar una pifia en una actividad. Esto ocurre sobre todo en combate, y"
+    },
+    {
+     "p" : "A medida que mercaderes y maestros de gremio acumulan grandes sumas de dinero, invierten en artilugios para proteger sus ganancias. Las cerraduras medievales se parecen mucho a las actuales: son mecanismos metálicos que sirven para cerrar puertas, arcas y grilletes. A pesar de su coste, son relativamente comunes, y la mayoría de los artesanos, mercaderes, clérigos y nobles tienen una o dos cerraduras para guardar sus objetos de valor. La mayoría de las alianzas tienen una puerta o un arca con cerradura para proteger sus reservas de vis. Las cerraduras y las llaves son símbolos importantes de posición y relevancia. A menudo las llaves se llevan colgadas del cuello o se exhiben de algún otro modo para mostrar que su dueño es lo bastante próspero como para tener una riqueza que necesita medidas de seguridad tan costosas."
+    },
+    {
+     "p" : "Históricamente, el Gremio de Cerrajeros no se desarrolló hasta finales del siglo XIV y principios del XV. Durante el siglo XIII, las cerraduras las hacen herreros especializados en fabricar estos mecanismos de seguridad. Para hacer una cerradura, un artesano debe tener puntuación en Artes Liberales y en Manufactura: Herrero, con especialización en cerraduras."
+    },
+    {
+     "p" : "Hacer una cerradura sigue las reglas normales para fabricar bienes acabados, con pequeñas diferencias. Se compara el Total del taller con un Nivel de Manufactura para determinar el éxito de los esfuerzos del artesano. Las cerraduras son muy difíciles de hacer, y el Nivel de Manufactura base es 15, sujeto a las mismas modificaciones que otros Niveles de Manufactura. Por la geometría que exige el mecanismo interior de la cerradura, el personaje puede añadir su puntuación de Artes Liberales al Total de Manufactura."
+    },
+    {
+     "p" : "Como otros objetos fabricados, las cerraduras pueden tener distintas calidades. Como se construyen únicamente para guardar cosas bajo llave, tienen el doble de niveles de daño normales que los objetos corrientes de su Tamaño."
+    },
+    {
+     "h" : "Cerraduras y llaves"
+    },
+    {
+     "p" : "Las cerraduras pueden romperse o forzarse con ganzúa. Una cerradura se rompe golpeándola con un arma o intentando abrirla a tirones. Se hace una tirada de ataque contra un Factor de Dificultad de 12. Se suma el modificador de daño a la ventaja sobre 12. Ese número es el Factor de Dificultad de la tirada de estrés que la cerradura debe hacer para no perder un nivel de daño. Si la tirada de ataque es una pifia, el arma que golpea debe hacer de inmediato una tirada de estrés para evitar quedar dañada."
+    },
+    {
+     "p" : "Desmontar una cerradura a la fuerza —es decir, separar físicamente la barra del mecanismo de cierre— requiere una"
+    },
+    {
+     "p" : "tirada de Fuerza + dado de estrés contra un Factor de Dificultad de 12. Es una hazaña hercúlea que solo rara vez se logra. Se suma la ventaja obtenida sobre 12 a la Característica de Fuerza del personaje para determinar el Factor de Dificultad de la tirada de estrés de la cerradura. Si esta tirada es una pifia, el personaje se hiere a sí mismo y sufre una Herida leve por cada pifia real."
+    },
+    {
+     "p" : "Forzar una cerradura con ganzúa es la manera más fácil de abrirla ilegalmente. El personaje debe tener herramientas que le den acceso al mecanismo de la cerradura, normalmente finas piezas de hierro o acero. Para abrir una cerradura de calidad estándar se hace una tirada de Destreza + Prestidigitación + dado de estrés contra un Factor de Dificultad de 12. El Factor de Dificultad es 9 para una cerradura deficiente, 15 para una superior y 18 para una excelente. Si esta tirada es una pifia, el personaje ha atascado el mecanismo interior de la cerradura, lo que impide nuevos intentos de Prestidigitación."
+    },
+    {
+     "p" : "La magia hermética también puede abrir una cerradura con facilidad mediante el siguiente hechizo:"
+    },
+    {
+     "p" : "La Llave de Teodoro"
+    },
+    {
+     "p" : "ReTe 10 Alc: Toque, Dur: Mom, Obj: Parte Este hechizo abre mágicamente cualquier cerradura. Sea cual sea su complejidad o su calidad, la cerradura se abre de golpe al final del hechizo. Como el mecanismo de cierre está diseñado para moverse de forma natural en una sola dirección para cerrar y abrir, este es un efecto de base 1. Se atribuye al inventor griego del siglo VI, Teodoro de Samos, la creación de las primeras cerraduras en Europa Mítica."
+    },
+    {
+     "p" : "(Base 1, +1 Toque, +2 Parte, +2 por metal)"
+    },
+    {
+     "p" : "cuando ocurre, el narrador puede pedir al jugador una tirada de estrés para el arma, el escudo o la armadura del personaje, según la actividad de combate exacta en la que se haya sacado la pifia. No es obligatorio, y si el narrador tiene una idea mejor para el resultado de la pifia, debe usarla. Si a un grupo de guerreros se le pide una tirada de estrés por una tirada que es pifia y la fallan, solo se ven afectados el arma o la armadura de quien va en la vanguardia."
+    },
+    {
+     "p" : "Un objeto también puede dañarse si se le da un uso antinatural, es decir, si se emplea para una actividad distinta de aquella para la que fue hecho. Cortar leña con una espada, pelear con un candelabro de plata y colgarse de un balcón por una capa encantada son ejemplos de usos antinaturales. Debe prevalecer el sentido común al determinar si un objeto se ha usado de forma antinatural. Golpear una estatua de piedra animada con un espadón, por ejemplo, es un uso antinatural."
+    },
+    {
+     "p" : "Los objetos maravillosos hechos por artesanos dejan de funcionar si sufren cualquier daño. Un objeto mágico de diseño hermético sigue funcionando hasta que se rompe. El jugador debe seguir anotando la pérdida acumulada de niveles de daño, pero no tiene más efecto sobre el objeto que acercarlo a su posible destrucción. La magia hermética no tiene manera de reparar objetos mágicos dañados. Los únicos reparadores conocidos son ciertos magi de la Casa Verditius (véase Houses of Hermes: Mystery Cults)."
+    },
+    {
+     "p" : "Para evitar llevar demasiada contabilidad, se sugiere que el jugador solo anote el daño del objeto principal de su personaje, ya sea una espada, una armadura, un carro o una varita mágica. Llevar la cuenta del daño puede ayudar a interpretar la atención y el cuidado que un personaje dedicaría a su objeto más querido."
+    },
+    {
+     "h" : "Reparación de mercancía dañada"
+    },
+    {
+     "p" : "Un artesano experto puede reparar un objeto dañado. Es un proceso bastante sencillo que no requiere tirada de dado, solo que el objeto esté ausente de manos de su dueño durante un tiempo. Sin embargo, un objeto totalmente roto no puede repararse. Los objetos rotos deben desecharse, pues están demasiado dañados para merecer ningún esfuerzo de reparación."
+    },
+    {
+     "p" : "El artesano debe ser capaz de fabricar el objeto que repara, aunque no tiene por qué haber hecho personalmente el objeto dañado. Los objetos dañados de calidad estándar se reparan automáticamente en una estación. Los objetos de calidad superior y excelente también se reparan automáticamente. Sin embargo, el artesano debe tener una Habilidad de Manufactura igual al doble de la bonificación del objeto para repararlo. Además, debe gastar un Punto de Trabajo por cada nivel de daño que repare."
+    }
+   ],
+   "id" : "c-danados"
+  }
+ ]
+}

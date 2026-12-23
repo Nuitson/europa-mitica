@@ -5,6 +5,7 @@
    texto literal y sus calculadoras. */
 import { h } from './base.js';
 import { tablaDe } from './saga/tradiciones.js';
+import { resaltarDudosos } from './dudosos.js';
 
 const LIBROS = {
   ri: { fuente: 'Realms of Power: The Infernal', pagina: 'reino-infernal', datos: g => 'data/ri-' + g + '.json', calc: g => import('./saga/ricalc_' + g + '.js') },
@@ -65,7 +66,7 @@ function texto(S) {
 }
 
 const CARGADOS = {};
-const cargar = url => CARGADOS[url] || (CARGADOS[url] = fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete CARGADOS[url]; throw e; }));
+const cargar = url => CARGADOS[url] || (CARGADOS[url] = fetchLibro(url).catch(e => { delete CARGADOS[url]; throw e; }));
 
 /* el bloque {t: 'libro', l: 'ri', s: 'e-consumicion'} de una guía: la pestaña del libro (o el trozo que se movió), con sus calculadoras si se movió entera */
 function pinta(n, b) {
@@ -81,6 +82,7 @@ function pinta(n, b) {
       h('p', { class: 'fh', text: L.fuente + ', p' + (/[-,]/.test(String(S.pags)) ? 'p' : '') + '. ' + String(S.pags).replace('-', '–') + ' (texto del libro, en inglés).' }),
       ...(c && c.length ? [h('details', { class: 'cr-card', open: true }, [h('summary', null, h('b', { text: c.length > 1 ? 'Calculadoras' : 'Calculadora' })), ...c])] : []),
       ...texto(T));
+    resaltarDudosos(n, b.l, false);
   }).catch(() => n.replaceChildren(h('p', { class: 'warn', text: 'No se pudo cargar el texto del libro (' + L.datos(g) + ').' })));
 }
 
@@ -88,3 +90,10 @@ function pinta(n, b) {
 const destino = (l, id) => { const m = (MOVIDAS[l] || {})[id]; return typeof m === 'string' ? m : null; };
 
 export { destino, enLibro, MOVIDAS, pinta };
+
+/* El texto de un libro que solo está en inglés (data/<libro>-x.json): con el idioma «Castellano» (EM_I18N.modo === 'es') se carga su traducción,
+   data/es/<libro>-x.json (misma estructura, con "es": true), y si no existe todavía, el original en inglés. */
+export const fetchLibro = ruta => {
+  const dame = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  return window.EM_I18N && window.EM_I18N.modo === 'es' ? dame(ruta.replace(/^data\//, 'data/es/')).catch(() => dame(ruta)) : dame(ruta);
+};

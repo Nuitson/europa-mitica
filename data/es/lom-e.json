@@ -1,0 +1,1891 @@
+{
+ "sec" : [
+  {
+   "pags" : "117-118",
+   "n" : "La ronda de combate y las acciones",
+   "bloques" : [
+    {
+     "n" : "Capítulo nueve"
+    },
+    {
+     "h" : "Reglas opcionales de combate"
+    },
+    {
+     "p" : "Este capítulo amplía las reglas de combate de Ars Magica quinta edición con muchas posibilidades nuevas, entre ellas el movimiento táctico y el combate a caballo. La mayoría de las reglas nuevas que se presentan aquí son opciones que puedes usar en tu saga si quieres un sistema de combate más detallado, o ignorar si prefieres mantener las cosas sencillas."
+    },
+    {
+     "h" : "El asalto de combate"
+    },
+    {
+     "p" : "Ars Magica quinta edición define el asalto de combate en las páginas 171–172. Cada personaje actúa una vez por asalto, en el orden que marca la tirada de Iniciativa. Cada asalto representa unos seis segundos de tiempo en el mundo del juego."
+    },
+    {
+     "p" : "Esta sección presenta reglas más formales que clasifican las acciones habituales de los personajes. La terminología que describe esas categorías (como «acciones» y «acciones rápidas») se usa en el resto del capítulo. Sin embargo, no pasa nada por ignorar las distinciones entre los distintos tipos de acciones si la compañía quiere mantener el combate sencillo."
+    },
+    {
+     "c" : "Cuándo usar asaltos de combate"
+    },
+    {
+     "p" : "Contra lo que sugiere su nombre, los asaltos de combate pueden ser útiles en situaciones que no son combates. El narrador puede usarlos siempre que quiera seguir de cerca, momento a momento, lo que hacen dos o más personajes. Son más útiles en las escenas en que el orden de las acciones de los personajes puede afectar al resultado. Una persecución, un Certamen o incluso una complicada danza cortesana podrían resolverse dividiendo la acción en asaltos y haciendo que cada personaje actúe una vez por asalto, en un orden concreto."
+    },
+    {
+     "c" : "Iniciativa"
+    },
+    {
+     "p" : "Los fundamentos de la iniciativa se explican en ArM5, páginas 171–172."
+    },
+    {
+     "p" : "El narrador debe pedir tiradas de Iniciativa siempre que quiera empezar a usar asaltos de combate. Toda acción que no requiera un arma, incluido el lanzamiento de hechizos, tiene un modificador de Iniciativa del arma de 0."
+    },
+    {
+     "c" : "Cuándo tirar Iniciativa"
+    },
+    {
+     "p" : "Cuando empieza el combate (o cuando el narrador quiere empezar a seguir los acontecimientos por asaltos de combate), se tira Iniciativa por cada personaje presente. Incluso los personajes que no quieren intervenir en la batalla deben tirar Iniciativa y actuar solo en su turno."
+    },
+    {
+     "p" : "Si llegan nuevos personajes a una batalla ya empezada, no hace falta tirar Iniciativa por ellos hasta que estén lo bastante cerca, bien para atacar con proyectiles, bien para llegar a la batalla con el movimiento de un asalto (véase Moverse en combate, más adelante). En ese momento se tira Iniciativa por los recién llegados al principio del primer asalto en que estén al alcance, y sus acciones se insertan en la secuencia de combate como de costumbre."
+    },
+    {
+     "c" : "Acciones en combate"
+    },
+    {
+     "p" : "Una acción es algo que un personaje puede elegir hacer cuando le llega el turno en la secuencia de combate. Las reglas de ArM5 dicen que un personaje puede actuar una vez por asalto (en su turno); estas reglas desarrollan qué significa «actuar». Normalmente, un personaje puede realizar una acción en su turno."
+    },
+    {
+     "p" : "Las acciones incluyen cualquier cosa que, a juicio del narrador, un personaje pueda hacer razonablemente en unos seis segundos. Atacar es una acción; también lo es lanzar un hechizo formulario o espontáneo."
+    },
+    {
+     "p" : "Un personaje solo puede realizar una acción en su turno de la secuencia de combate."
+    },
+    {
+     "c" : "No todo es una acción"
+    },
+    {
+     "p" : "Como una acción es algo que un personaje hace en su turno, no todas las tiradas de dados que hace un jugador corresponden a una acción. En general, las tiradas que exige el narrador (en lugar de las que inicia el jugador) no cuentan como acciones. No hay límite al número de tiradas de dados que un jugador puede hacer en un asalto, porque las tiradas de dados no son necesariamente acciones."
+    },
+    {
+     "c" : "Ejemplos de acciones"
+    },
+    {
+     "p" : "Sería imposible enumerar todas las acciones posibles, pero algunos ejemplos habituales son:"
+    },
+    {
+     "l" : [
+      "Activar un objeto encantado (véase ArM5, página 98)",
+      "Atacar cuerpo a cuerpo",
+      "Atacar con proyectiles",
+      "Lanzar un hechizo (véase ArM5, página 174)",
+      "Moverse (véase Movimiento táctico, más adelante en este capítulo)",
+      "Cargar (véase Atacar, más adelante en este capítulo)",
+      "Ponerse en pie",
+      "Montar a un caballo o desmontar de él",
+      "Recoger un objeto del suelo",
+      "Abrir o cerrar (y atrancar) una puerta o una ventana"
+     ]
+    },
+    {
+     "c" : "Reacciones"
+    },
+    {
+     "p" : "En combate se da con frecuencia la situación de que un personaje tiene que responder de inmediato a algún suceso externo, como hacer una tirada de Defensa para evitar el ataque de un enemigo o una tirada de Concentración para mantener un hechizo. Estas tiradas se llaman reacciones. Las reacciones no son acciones y no interfieren con la capacidad del personaje de realizar una acción más tarde en el mismo asalto."
+    },
+    {
+     "l" : [
+      "Un personaje puede realizar una reacción siempre que el narrador se lo pida, aunque no sea su turno e incluso aunque todavía no haya tenido su primer turno desde que empezó la batalla.",
+      "No hay límite al número de reacciones que un personaje puede intentar en un asalto (aunque puede haber límites prácticos al número de ellas que logre completar con éxito).",
+      "Las reacciones no son acciones, de modo que no cuentan para el límite de una acción por asalto."
+     ]
+    },
+    {
+     "p" : "Algunos ejemplos de reacciones son:"
+    },
+    {
+     "l" : [
+      "Tiradas de Defensa contra ataques entrantes.",
+      "Lanzar un hechizo con Lanzamiento Rápido (véase ArM5, páginas 83 y 174).",
+      "Tiradas de Concentración para mantener un hechizo (véase ArM5, página 82).",
+      "Tiradas de Montar para no caerse de un caballo."
+     ]
+    },
+    {
+     "c" : "Acciones prolongadas"
+    },
+    {
+     "p" : "A veces los personajes quieren hacer algo que lleva un asalto de combate entero de seis segundos, o más. Son las acciones prolongadas. Las diferencias entre una acción y una acción prolongada son:"
+    },
+    {
+     "l" : [
+      "Las acciones prolongadas no pueden retrasarse (véase Retrasar acciones, más adelante en este capítulo).",
+      "Una acción prolongada no termina hasta algún asalto posterior a aquel en que el personaje la empieza.",
+      "Si se usa la regla opcional de las acciones rápidas, un personaje solo puede realizar una acción rápida antes de empezar la acción prolongada o después de terminarla, no mientras está en curso."
+     ]
+    },
+    {
+     "p" : "Algunas acciones prolongadas necesitan dos o más asaltos para completarse. Se describen, por ejemplo, como «una acción prolongada de dos asaltos»."
+    },
+    {
+     "p" : "A efectos de determinar la duración durante la que se realiza una acción prolongada, un asalto empieza en el turno del personaje en la secuencia de combate y termina inmediatamente antes de su turno siguiente. Durante ese tiempo la acción prolongada está en curso de forma continua."
+    },
+    {
+     "p" : "Un personaje puede cesar una acción prolongada en cualquier momento. Si es importante precisar el momento exacto, se usa la opción de interrumpir acciones para determinar cuándo, exactamente, cesa la acción prolongada (véase Retrasar acciones, más adelante en este capítulo)."
+    },
+    {
+     "p" : "Un personaje no puede realizar ninguna otra acción, incluidas las acciones rápidas, mientras lleva a cabo una acción prolongada."
+    },
+    {
+     "p" : "Mientras un personaje realiza una acción prolongada, cualquier distracción (incluido que lo ataquen) obliga al jugador a hacer una tirada de Concentración. Se resuelve de forma parecida a cuando un magus se distrae mientras lanza un hechizo (véase ArM5, página 82), pero el narrador puede querer reducir el Factor de Dificultad si la acción prolongada es bastante sencilla. Si la tirada falla, la acción prolongada fracasa de inmediato y se considera cesada (como se describió antes)."
+    },
+    {
+     "p" : "Los magi pueden lanzar hechizos mientras realizan acciones prolongadas, lo que es una excepción a la regla general que prohíbe actuar durante las acciones prolongadas, pero para ello necesitan una tirada de Concentración contra un Factor de Dificultad fijado por el narrador, y puede que tengan que lanzar el hechizo sin usar las manos."
+    },
+    {
+     "p" : "Ejemplos de acciones prolongadas:"
+    },
+    {
+     "l" : [
+      "Esconderse",
+      "Sacar un objeto de una bolsa o un fardo",
+      "Tensar una ballesta",
+      "Encordar un arco",
+      "Lanzar un hechizo ritual (¡que puede durar cientos de asaltos de combate!)"
+     ]
+    },
+    {
+     "c" : "Opción: acciones rápidas"
+    },
+    {
+     "p" : "Algunas cosas que un personaje podría querer hacer, como desenvainar una daga o gritar una advertencia, llevan bastante menos que un asalto de combate de seis segundos. Con esta regla opcional, tales actividades se llaman acciones rápidas. (Si prefieres no usar esta opción, el narrador debe decidir caso por caso si un personaje puede hacer más de una cosa en un asalto.)"
+    },
+    {
+     "p" : "Como norma general, un personaje puede realizar una acción rápida, además de su acción normal, en su turno. La acción rápida puede ir antes o después de la acción normal. El narrador puede permitir más de una acción rápida si las circunstancias lo justifican."
+    },
+    {
+     "p" : "Como alternativa, un personaje puede realizar hasta cuatro acciones rápidas en su turno en lugar de cualquier acción normal."
+    },
+    {
+     "p" : "Un personaje solo puede realizar una acción rápida en el primer asalto de una acción prolongada, antes de empezar de verdad la acción prolongada. Una vez empezada la acción prolongada, el personaje no puede realizar acciones rápidas hasta que termine."
+    },
+    {
+     "p" : "Ejemplos de acciones rápidas:"
+    },
+    {
+     "l" : [
+      "Desenvainar un arma",
+      "Soltar un objeto",
+      "Coger un objeto de una mesa",
+      "Gritar una orden o una advertencia breve (diez palabras o menos)",
+      "Saltar de la silla (véase Montar y desmontar, más adelante en este capítulo)",
+      "Levantarse desde una posición de rodillas o en cuclillas",
+      "Saltar a la silla",
+      "Transformarse en la forma de bestia interior, o volver de ella (en concreto, la forma exterior de bestia interior; véase ArM5, página 92, y Houses of Hermes: Mystery Cults, página 22).",
+      "Disparar un arco o una ballesta preparados, si la compañía usa las reglas opcionales de proyectiles preparados (véase Opción: proyectiles preparados, más adelante en este capítulo)."
+     ]
+    }
+   ],
+   "id" : "e-ronda"
+  },
+  {
+   "id" : "e-interrupciones",
+   "bloques" : [
+    {
+     "c" : "Retrasar acciones"
+    },
+    {
+     "p" : "Un personaje o un grupo puede elegir retrasar su acción, igual que retrasaría su oportunidad de actuar según las reglas normales de iniciativa (véase ArM5, página 171). Hay muchos motivos para querer hacerlo: un magus cauteloso puede no estar seguro de las intenciones de su oponente y preferir no dar el primer paso agresivo, o un caballero puede decidir defender un puente estrecho y atacar al primer enemigo que intente cruzarlo."
+    },
+    {
+     "p" : "Cuando un personaje decide retrasar su acción, puede actuar con normalidad en cualquier momento posterior, cuando el jugador quiera. Sin embargo, esto no permite al personaje interrumpir de verdad la acción de otro personaje (como sí haría, por ejemplo, un hechizo lanzado con Lanzamiento Rápido). Un personaje que quiere actuar en respuesta a la acción de un oponente debe esperar a que su oponente complete su acción y solo entonces puede realizar una acción propia."
+    },
+    {
+     "p" : "Una acción retrasada puede pasar de un asalto al siguiente. La oportunidad de llevar a cabo una acción retrasada caduca en el siguiente turno del personaje, aunque, por supuesto, el personaje puede elegir retrasar de nuevo si quiere."
+    },
+    {
+     "p" : "Si más de un personaje ha retrasado su acción, el personaje que ha retrasado la suya y tiene el Total de Iniciativa más alto tiene la primera opción de responder a un suceso dado, el siguiente Total de Iniciativa más alto tiene la segunda opción, y así sucesivamente."
+    },
+    {
+     "p" : "Si se usa la opción de las acciones rápidas, un personaje puede elegir retrasar su acción, su acción rápida, o ambas."
+    },
+    {
+     "p" : "La decisión de retrasar una acción no cambia el lugar del personaje en la secuencia de combate en los turnos futuros."
+    },
+    {
+     "p" : "Ejemplo: En una taberna, la confrontación entre Paul, un guerrero de la turba, y dos rufianes, Alan y Bruce, llega a las manos. El jugador de Paul tira bien la Iniciativa y saca un 10. El Total de Iniciativa de Alan es 8 y el de Bruce, 7. Paul es el primero en actuar, pero no sabe si un rufián, o los dos, lo atacarán. Solo quiere golpear a los que le ataquen, así que retrasa su acción. Actúa después Alan, pero no está seguro de enfrentarse a alguien tan duro como Paul, de modo que también retrasa su acción, a la espera de que Bruce dé el primer paso. Bruce, de sangre más caliente, ataca. Paul resiste el ataque. Ahora todos los personajes que retrasaron sus acciones tienen ocasión de responder, por orden descendente de Total de Iniciativa. Paul tiene el Total de Iniciativa más alto de los dos personajes que retrasaron su acción, así que tiene la primera opción de responder. Ataca a Bruce y le asesta un golpe contundente. Luego Alan, que también retrasó su acción, puede responder. Ataca a Paul y falla. Termina el primer asalto de combate. En el asalto siguiente, el Total de Iniciativa de Paul sigue siendo 10 y sigue actuando el primero. El combate avanza según la secuencia normal (de los Totales de Iniciativa más altos a los más bajos) salvo que alguien decida retrasar de nuevo."
+    },
+    {
+     "c" : "Opción: interrumpir acciones"
+    },
+    {
+     "p" : "La secuencia de combate de Ars Magica quinta edición puede dar a veces la ilusión de que un personaje realiza su acción en su turno y luego se queda inmóvil como una estatua mientras todos los demás personajes toman su propio turno. La secuencia de combate por turnos es una comodidad importante que hace jugables las batallas, pero no debe tomarse demasiado al pie de la letra. Desde el punto de vista de los personajes, la acción en el campo de batalla es rápida, caótica y continua."
+    },
+    {
+     "p" : "Normalmente, cuando un personaje retrasa una acción como se ha descrito antes, su acción retrasada se resuelve después de la acción a la que responde. Esta regla opcional da al personaje la posibilidad de interrumpir de verdad la acción de su oponente, de modo que su propia acción se resuelva antes del suceso al que responde. Es parecido a como un hechizo lanzado con éxito con Lanzamiento Rápido se resuelve antes del ataque contra el que el magus se está defendiendo."
+    },
+    {
+     "p" : "Para interrumpir la acción de un oponente, el personaje debe haber retrasado antes su propia acción."
+    },
+    {
+     "p" : "Cuando uno o más personajes que han retrasado sus acciones quieren interrumpir a alguien, cada personaje implicado —incluido el personaje al que se interrumpe— hace una tirada de prioridad de acción (que se describe más adelante). Hacer esta tirada es lo que «gasta» la acción retrasada (en el caso de los que la retrasaron) o la acción desencadenante (en el caso del personaje interrumpido), con independencia de lo que ocurra a partir de ese punto (más información a continuación)."
+    },
+    {
+     "p" : "Quien tenga el Total de Prioridad de Acción más alto resuelve su acción primero. Si hay empate, gana el personaje con la Rapidez más alta. Los personajes que sigan empatados determinan al azar cuál actúa primero."
+    },
+    {
+     "p" : "Se resuelven todas las acciones restantes por orden descendente de Total de Prioridad de Acción. Cada personaje puede elegir responder o no hacer nada, pero un personaje que no hace nada ya no tiene una acción retrasada que usar más tarde, porque hacer la tirada de prioridad de acción «gasta» la acción, como se describió antes (para una excepción, véase Opción: defensores como interceptores, más adelante en este capítulo)."
+    },
+    {
+     "f" : "Total de Prioridad de Acción: Rapidez + Habilidad – Estorbo + dado de estrés"
+    },
+    {
+     "p" : "Para el Total de Prioridad de Acción, cada personaje usa la Habilidad adecuada a la naturaleza de la acción que pretende realizar. Si ataca, usa la Habilidad Marcial correspondiente a su arma. Si se mueve, usa Atletismo; si cabalga, Montar; y así sucesivamente. Los magi que lanzan hechizos usan Finesse como Habilidad pertinente."
+    },
+    {
+     "p" : "Lanzar un hechizo para interrumpir a alguien no es lo mismo que el Lanzamiento Rápido (ArM5, página 83); el Lanzamiento Rápido no exige que el magus haya retrasado antes su acción, pero interrumpir sí. Si el magus pierde la competición de prioridad de acción al intentar interrumpir a alguien, aún puede intentar el Lanzamiento Rápido si lo desea. (Es decir, un magus con una acción retrasada puede tener potencialmente dos intentos de detener un ataque: uno interrumpiendo y, si eso falla, otro con Lanzamiento Rápido.)"
+    },
+    {
+     "p" : "Véase Cargar a pie, más adelante en este capítulo, para las reglas sobre interrumpir a un oponente que intenta cargar."
+    },
+    {
+     "p" : "Ten en cuenta que solo es posible interrumpir una acción prolongada en el asalto en que se empieza, pero recuerda que también se puede frustrar la acción prolongada de un oponente distrayéndolo (véase Acciones prolongadas, antes en este capítulo)."
+    },
+    {
+     "p" : "Ejemplo: Marla, la grog, patrulla un pasillo de la alianza cuando descubre a un intruso embozado. El narrador pide tiradas de iniciativa. El jugador de Marla saca un 9 y la Iniciativa del intruso es 7. Marla desenvaina su espada como acción rápida y retrasa su acción, a la espera de que el intruso haga el siguiente movimiento. El intruso sale corriendo hacia la salida; Marla intenta interrumpirlo y moverse para cortarle la retirada. El narrador les pide a ambos que tiren su Total de Prioridad de Acción usando Rapidez + Atletismo – Estorbo. El jugador de Marla tira bien y saca un 16; el intruso solo saca un 11. Marla se adelanta al intruso y llega a la puerta antes que él. La acción del intruso se gastó en correr hacia la puerta, aunque Marla llegó antes que él, así que termina el primer asalto de combate. Es el segundo asalto y le toca a Marla."
+    },
+    {
+     "c" : "Opción: Lanzamiento Rápido como interrupción"
+    },
+    {
+     "p" : "Si quieres, puedes usar una variante de la regla de interrumpir acciones, presentada antes, para sustituir el Factor de Dificultad normal de la tirada de velocidad del Lanzamiento Rápido (véase ArM5, página 83). Se usa el procedimiento normal de Lanzamiento Rápido (es decir, el magus no necesita haber retrasado su acción), pero se toma el Total de Prioridad de Acción del oponente interrumpido como Factor de Dificultad de la tirada de velocidad del Lanzamiento Rápido."
+    },
+    {
+     "p" : "La principal ventaja de esta opción es que hace que interrumpir acciones y el Lanzamiento Rápido funcionen más o menos de la misma manera, con lo que son más lógicos y fáciles de recordar. También cambia un poco la dinámica del Lanzamiento Rápido y hace el resultado menos previsible. La probabilidad de lograr un Lanzamiento Rápido con esta opción depende del Total de Prioridad de Acción del oponente (que se vuelve a tirar cada vez que un magus intenta interrumpirlo), no de su Total de Iniciativa (que normalmente no cambia a lo largo de una batalla)."
+    }
+   ],
+   "pags" : "118-120",
+   "n" : "Retrasar e interrumpir acciones"
+  },
+  {
+   "id" : "e-movimiento",
+   "bloques" : [
+    {
+     "h" : "Movimiento táctico"
+    },
+    {
+     "p" : "Las reglas de esta sección permiten a las compañías manejar el movimiento de los personajes en el campo de batalla con tanto o tan poco detalle como deseen. Las velocidades exactas de movimiento a menudo no importan, pero en ciertas situaciones, como cuando valerosos caballeros cargan bajo una lluvia de flechas para abatir a los arqueros enemigos, la distancia y el movimiento pueden marcar una gran diferencia en la historia."
+    },
+    {
+     "c" : "Moverse en combate"
+    },
+    {
+     "p" : "Moverse es una acción. Los personajes no pueden moverse y atacar en el mismo asalto, salvo que vayan montados o estén cargando (véanse Cargar a pie y Movimiento a caballo, ambos más adelante en este capítulo). Ten en cuenta también que los personajes que están trabados en combate (ya sea cuerpo a cuerpo o con proyectiles) deben desengancharse para poder moverse (véase Trabarse y desengancharse, más abajo)."
+    },
+    {
+     "p" : "Un personaje que elige moverse como acción puede elegir cualquiera de los siguientes ritmos:"
+    },
+    {
+     "l" : [
+      "El paso (walk) se usa pocas veces en combate. Más a menudo, los personajes caminan así cuando no sospechan peligro.",
+      "La prisa (hurry) es el ritmo habitual en el campo de batalla, equivalente a trotar o a marchar a paso redoblado.",
+      "La carrera (run) es muy rápida, pero cansa. Puede exigirse al personaje una tirada de Fatiga cuando corre; véase ArM5, página 178.",
+      "Cabalgar se describe en Velocidades de movimiento a caballo, más adelante en este capítulo."
+     ]
+    },
+    {
+     "f" : "Paso: 10 + Rapidez − Estorbo pasos por asalto"
+    },
+    {
+     "f" : "Prisa: 2 x (10 + Rapidez – Estorbo) pasos por asalto"
+    },
+    {
+     "f" : "Carrera: 4 x (10 + Rapidez – Estorbo) pasos por asalto"
+    },
+    {
+     "c" : "Movimiento y grupos"
+    },
+    {
+     "p" : "Todas las reglas de movimiento de este capítulo están escritas en términos de personajes individuales, pero se aplican igualmente a los grupos. Los grupos de personajes se mueven juntos como una sola unidad. Su velocidad es la del miembro más lento. Usan las Características y Habilidades de la vanguardia para resolver cualquier tirada relacionada con el movimiento."
+    },
+    {
+     "c" : "Obstáculos, barreras y movimiento"
+    },
+    {
+     "p" : "No te preocupes por el terreno a menos que hacerlo añada emoción a la batalla en lugar de distraer de ella."
+    },
+    {
+     "p" : "El terreno difícil ralentiza de forma considerable el movimiento de un personaje. Por simplicidad, todo terreno difícil reduce el movimiento a la mitad de la velocidad normal (salvo que el narrador decida otra cosa). Son ejemplos de terreno difícil los escombros, la maleza espesa, el agua hasta la rodilla y las pendientes ascendentes de más de unos 45 grados. Las tiradas de Ataque y de Defensa, y las tiradas relacionadas con el movimiento, sufren un dado de pifia adicional cuando el personaje está en terreno difícil. Si usas las reglas avanzadas de combate de grupo de este capítulo, un grupo debe hacer una prueba de Disciplina cuando cruza terreno difícil."
+    },
+    {
+     "p" : "Un peligro es un rasgo del terreno que aumenta la probabilidad de accidentes. Las superficies resbaladizas, desmoronadizas y móviles (como la cubierta de un barco) son los peligros más habituales. El borde de un precipicio o un puente estrecho también contarían como peligro. Los peligros no ralentizan el movimiento, pero añaden un dado de pifia (o más, a discreción del narrador) a cualquier tirada de estrés que el personaje haga mientras está en ellos. Además, los efectos de una pifia son potencialmente más graves cerca de un peligro. (Véase ArM5, página 7, para un análisis de las pifias y sus efectos.) Algunos terrenos, como el barro resbaladizo, son a la vez terreno difícil y peligro."
+    },
+    {
+     "p" : "Un obstáculo es algo que un personaje no puede atravesar, al menos no a un ritmo de movimiento normal. Una valla o una puerta cerrada son obstáculos. Cruzar un obstáculo exige un esfuerzo específico por parte del personaje, como trepar la valla o abrir la puerta. Suele ser una acción y puede requerir o no una tirada de dados, según la naturaleza del obstáculo. En el recuadro se dan algunos ejemplos."
+    },
+    {
+     "c" : "Ejemplos de terreno"
+    },
+    {
+     "p" : "Los siguientes ejemplos cubren algunas situaciones habituales y pueden servir de guía para otros tipos de terreno. Ten en cuenta que algunos terrenos, como el hielo, pueden ser a la vez difíciles y peligrosos."
+    },
+    {
+     "c" : "Terreno difícil"
+    },
+    {
+     "p" : "Velocidad de movimiento reducida a la mitad (redondeando hacia arriba), dado de pifia adicional."
+    },
+    {
+     "l" : [
+      "Maleza espesa",
+      "Hielo",
+      "Escombros",
+      "Pendiente ascendente de 45 grados o más",
+      "Nieve (hasta la rodilla o más)",
+      "Agua (hasta la rodilla o más)"
+     ]
+    },
+    {
+     "c" : "Peligros"
+    },
+    {
+     "p" : "Dado de pifia adicional (o dados), pifia potencialmente más grave."
+    },
+    {
+     "l" : [
+      "Hielo",
+      "Barro resbaladizo",
+      "Precipicio",
+      "Roca suelta o quebradiza",
+      "Pendiente ascendente o descendente de 45 grados o más",
+      "Barco o carro en movimiento",
+      "Campo de batalla sembrado de cadáveres, armas rotas, etc."
+     ]
+    },
+    {
+     "c" : "Obstáculos"
+    },
+    {
+     "p" : "Requieren una acción especial para cruzarlos."
+    },
+    {
+     "tabla" : {
+      "nota" : "* Véase Cities & Guilds, página 78, para más información.",
+      "t" : "Obstáculos",
+      "cab" : [
+       "Acción",
+       "Tipo de acción",
+       "Tirada de estrés",
+       "Factor de Dificultad"
+      ],
+      "filas" : [
+       [
+        "Forzar una puerta normal",
+        "Prol.",
+        "Fue",
+        "9"
+       ],
+       [
+        "Forzar una puerta reforzada",
+        "Prol.",
+        "Fue",
+        "12"
+       ],
+       [
+        "Abrir una puerta o una ventana",
+        "Normal",
+        "no hace falta",
+        "n/d"
+       ],
+       [
+        "Abrir una cerradura con ganzúa",
+        "Prol. de 5 asaltos",
+        "Des + Prestidigitación",
+        "12*"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "La cobertura es un terreno que protege del fuego de proyectiles y ofrece oportunidades de esconderse. La cobertura da una bonificación a la Defensa contra armas de proyectiles. Véase Situaciones del campo de batalla, más adelante en este capítulo, para más detalles."
+    }
+   ],
+   "n" : "Movimiento táctico y terreno",
+   "pags" : "120-121"
+  },
+  {
+   "n" : "Trabarse en combate y defensores",
+   "pags" : "121-122",
+   "id" : "e-trabarse",
+   "bloques" : [
+    {
+     "h" : "Trabarse y desengancharse"
+    },
+    {
+     "p" : "Las dos reglas siguientes son la esencia de trabarse en combate en Ars Magica quinta edición:"
+    },
+    {
+     "l" : [
+      "En general, se considera que un personaje está trabado en combate siempre que está al alcance de un enemigo que quiere atacarlo y puede hacerlo de forma verosímil.",
+      "Una vez trabado, el personaje debe desengancharse para alejarse de su oponente."
+     ]
+    },
+    {
+     "p" : "Los detalles de esta sección aclaran y desarrollan esas definiciones y presentan algunos adornos opcionales. El combate debería funcionar igual de bien si el narrador se limita a esas dos reglas y a su propio criterio."
+    },
+    {
+     "c" : "Trabarse en combate"
+    },
+    {
+     "p" : "Un personaje se traba en combate siempre que está lo bastante cerca de un enemigo para atacar o ser atacado. La distancia exacta que esto representa depende de cómo estén armados el personaje y su enemigo."
+    },
+    {
+     "p" : "Un personaje se traba en cuerpo a cuerpo siempre que hace una tirada de Ataque o de Defensa en combate cuerpo a cuerpo. También puede trabarse al moverse al alcance del arma de un oponente, o cuando un oponente se mueve al alcance de la suya. La distancia que se considera «al alcance» es, en general, de unos dos pasos, aunque puede ser algo mayor para los personajes armados con lanzas y armas semejantes."
+    },
+    {
+     "p" : "De manera similar, un personaje se traba en combate con proyectiles siempre que hace una tirada de Ataque o de Defensa en combate con proyectiles, o cuando está dentro del alcance y de la línea de tiro de los proyectiles de un enemigo."
+    },
+    {
+     "p" : "Estar trabado es un artificio de la mecánica del juego, como el carácter secuencial del asalto de combate. Igual que el asalto secuencial, no debe interpretarse con demasiada literalidad. Un personaje trabado en combate no está clavado en el sitio como por un hechizo. Más bien está luchando por su vida y, cada vez que intenta alejarse, su oponente intenta cerrarle el paso o salirle al encuentro. Estas maniobras y contramaniobras se representan con la tirada de desenganche."
+    },
+    {
+     "c" : "Efectos de estar trabado"
+    },
+    {
+     "p" : "Un personaje (o grupo) trabado en combate cuerpo a cuerpo está ocupado luchando y no puede alejarse de su oponente (o oponentes) sin desengancharse antes."
+    },
+    {
+     "p" : "Un personaje (o grupo) trabado en combate con proyectiles todavía puede moverse, pero con límites. Debe desengancharse para moverse a un lugar donde la línea de tiro del enemigo quede obstruida; es decir, donde haya una mejor bonificación a la Defensa por cobertura."
+    },
+    {
+     "p" : "Cuando un personaje trabado intenta desengancharse y fracasa, su movimiento se detiene durante el asalto y sigue trabado con su oponente (u oponentes) actual."
+    },
+    {
+     "p" : "Ten en cuenta que desengancharse no implica necesariamente que el personaje abandone el combate. Uno podría desengancharse de un oponente para moverse y trabarse con otro."
+    },
+    {
+     "c" : "Trabarse y defensores"
+    },
+    {
+     "p" : "La opción de los defensores (véase ArM5, página 173) permite a un personaje o a un grupo proteger a otro en combate. Esto impide que nadie ataque al personaje protegido."
+    },
+    {
+     "p" : "Según las reglas de ArM5, los defensores son siempre eficaces; un oponente no puede atacar al personaje protegido mientras alguno de sus defensores pueda levantar una espada. Aunque no estén trabados, los atacantes no pueden burlar al defensor para atacar al personaje al que protege."
+    },
+    {
+     "p" : "La opción de los defensores como interceptores (véase Opción: defensores como interceptores, más adelante en este capítulo) es una alternativa a la regla estándar de los defensores. Esta opción exige que el defensor gane una tirada de dados enfrentada para detener a los atacantes que llegan."
+    },
+    {
+     "c" : "Opción: sin traba en el combate con proyectiles"
+    },
+    {
+     "p" : "Las reglas básicas de trabarse y desengancharse se aplican tanto al combate cuerpo a cuerpo como al combate con proyectiles. En el combate con proyectiles, un personaje se traba con un oponente «teniéndolo a tiro»."
+    },
+    {
+     "p" : "Como regla opcional, puedes usar las reglas de trabarse solo para el combate cuerpo a cuerpo."
+    },
+    {
+     "c" : "Opción: sin proyectiles mientras se está trabado cuerpo a cuerpo"
+    },
+    {
+     "p" : "Como regla opcional, puedes no permitir que los personajes trabados cuerpo a cuerpo hagan ataques con proyectiles."
+    },
+    {
+     "c" : "Opción: defensores como interceptores"
+    },
+    {
+     "p" : "Las reglas de los defensores (véase ArM5, página 173) son sencillas de usar, pero a veces pueden dar resultados extraños cuando pocos se defienden de muchos. Un solo defensor puede contener a un atacante o a veinte con la misma eficacia. Esta regla opcional (pero más compleja) es para las compañías a las que no gusta esa consecuencia de la regla estándar. Usa la mecánica de la opción de interrumpir acciones (véase Opción: interrumpir acciones, antes en este capítulo), pero puede usarse aunque la compañía no quiera permitir la interrupción de acciones en otros contextos."
+    },
+    {
+     "p" : "Un personaje o grupo puede realizar una acción prolongada para defender a otro personaje (o un lugar fijo, como una puerta). Mientras esta acción prolongada está en vigor, el defensor vigila un radio de dos pasos a su alrededor. Puede intentar interrumpir, con la regla de interrumpir acciones, a cualquier enemigo que entre en esta zona o que haga un ataque cuerpo a cuerpo contra el personaje al que defiende. Si el defensor interrumpe con éxito al ganar la tirada de prioridad de acción, ese enemigo queda trabado en cuerpo a cuerpo con el defensor. Si el defensor interrumpió con éxito un ataque cuerpo a cuerpo, el atacante debe atacar al defensor en lugar de al objetivo original, o perder su acción por completo."
+    },
+    {
+     "p" : "Un defensor también puede intentar interrumpir los ataques con proyectiles dirigidos contra el personaje al que defiende. Si el intento de interrupción tiene éxito (de nuevo, porque el defensor obtenga un Total de Prioridad de Acción más alto), el ataque con proyectiles se resuelve contra el defensor en lugar de contra el objetivo original. Es un caso en que no debe tomarse demasiado al pie de la letra el carácter secuencial del combate. Defenderse de ataques con proyectiles tiene más que ver con colocarse de modo que se estropee la puntería del oponente que con lanzar el cuerpo en la trayectoria de una flecha que ya está en el aire. Además, el narrador debe impedir que el defensor intercepte ataques con proyectiles que no podría bloquear de forma lógica, como los ataques por la espalda."
+    },
+    {
+     "p" : "Defender es una acción prolongada, de modo que un defensor no puede atacar en el mismo asalto. Sin embargo, sí puede usar el esfuerzo en la defensa. La táctica habitual de un defensor es seguir defendiendo hasta que todos los enemigos estén trabados en cuerpo a cuerpo con él, y entonces empezar a atacarlos."
+    },
+    {
+     "p" : "Un personaje defendido todavía puede atacar. Si lo hace, se traba con su objetivo y el defensor ya no puede bloquear los ataques de ese objetivo. Sin embargo, el defensor todavía puede impedir que otros oponentes ataquen a su protegido."
+    },
+    {
+     "p" : "Un defensor solo puede proteger a otro personaje, y solo mientras ese personaje permanezca a dos pasos o menos de él. No hay límite al número de enemigos que un defensor puede intentar interrumpir en un asalto, aunque tarde o temprano se le acabará la suerte y un enemigo se le colará."
+    },
+    {
+     "p" : "Ejemplo: Ignatio, un grog con escudo, y Victor, un boina roja, llevan un mensaje urgente cuando los asaltan tres salteadores, dos armados con lanzas cortas y uno con un arco. Todos los jugadores tiran Iniciativa y el orden en que actuarán los personajes es: primer salteador, Victor, Ignatio, segundo salteador (el armado con el arco), tercer salteador."
+    },
+    {
+     "p" : "El primer salteador ataca a Victor y lo alcanza, infligiéndole una Herida Leve. En su turno, Victor activa un objeto encantado que lleva (El Escudo Invisible) y que lo protege de las armas de metal. Ignatio no sabe nada de este objeto y declara que actuará como defensor de Victor. El segundo salteador dispara una flecha contra Victor; Ignatio, como defensor de Victor, tiene una oportunidad inmediata de interrumpir. Ignatio y el salteador tiran por la prioridad de acción. El total de Ignatio es 11 (+1 Rapidez + 7 Habilidad Un arma (incluida la especialidad) – 2 Estorbo + 5 tirada de estrés) contra el 8 del arquero (0 Rapidez + 5 Habilidad Arco + 3 tirada de estrés). Ignatio interrumpe el disparo, así que la única opción del arquero es disparar a Ignatio en lugar de a Victor, o malgastar su acción por completo. Dispara a Ignatio y acierta, pero Ignatio no sufre herida gracias a su impresionante Absorción. Ahora ataca el tercer salteador, e Ignatio puede interrumpirlo. Esta vez el salteador gana la tirada de prioridad de acción, de modo que se cuela por delante de Ignatio y ataca a Victor. Sin embargo, su ataque falla por la protección mágica de Victor."
+    },
+    {
+     "p" : "Empieza el segundo asalto. El primer salteador, que atacó a Victor el asalto anterior, intenta hacerlo de nuevo. Ignatio sigue actuando como defensor de Victor porque ser defensor es una acción prolongada, y una acción prolongada dura hasta justo antes del siguiente turno del personaje. Ignatio interrumpe el ataque, esta vez con éxito. El primer salteador queda ahora trabado con Ignatio y tiene que atacar a Ignatio o perder su acción. Lanza un golpe y falla. Ahora es el turno de Victor. Victor cree que ya no necesita la protección de Ignatio, así que desenvaina su espada y ataca al tercer salteador (trabándose con él). Ignatio ya no puede defender a Victor contra ese oponente. En su turno, Ignatio se da cuenta de que él y Victor están trabados cada uno con un oponente, y decide que lo mejor es dejar de defender a Victor y atacar al primer salteador, con el que ya está trabado."
+    }
+   ]
+  },
+  {
+   "id" : "e-desenganche",
+   "bloques" : [
+    {
+     "c" : "Desengancharse"
+    },
+    {
+     "p" : "Las reglas para desengancharse del combate se encuentran en la página 173 de ArM5. En el contexto del combate con proyectiles, resulta útil pensar en desengancharse como «ponerse a cubierto»."
+    },
+    {
+     "c" : "Intentar desengancharse"
+    },
+    {
+     "p" : "Desengancharse es una reacción, no una acción. Un personaje debe desengancharse siempre que intenta una acción de movimiento estando trabado."
+    },
+    {
+     "p" : "Para desengancharse, el personaje debe generar un Total de Defensa, y todos los oponentes que lo han atacado desde el asalto anterior generan Totales de Ataque (como reacción). Si el Total de Defensa del personaje es mayor o igual que el Total de Ataque más alto, el personaje puede moverse con normalidad. En caso contrario, su movimiento se detiene y sigue trabado. El intento fallido de moverse cuenta igualmente como su acción del asalto, de modo que no puede realizar otra (salvo, posiblemente, una acción rápida). Si un personaje fracasa al desengancharse y lo intenta de nuevo en el asalto siguiente, obtiene una bonificación de +3 a su Total de Defensa solo para su tirada de desenganche. Esta bonificación aumenta en +3 cada asalto hasta que el personaje escapa o termina el combate; así, por ejemplo, un personaje que intenta desengancharse durante tres asaltos consecutivos tiene una bonificación de +6 en el tercer asalto. La bonificación vuelve a cero si el personaje ataca o realiza alguna otra acción aparte del movimiento."
+    },
+    {
+     "p" : "Si un personaje se mueve por una trayectoria que lo lleva al alcance, cuerpo a cuerpo o de proyectiles, de un oponente que tiene una acción retrasada, ese oponente puede atacarlo. (Véase Opción: interrumpir acciones, antes en este capítulo. Si no usas esa opción, los oponentes pueden atacar automáticamente al personaje si han retrasado sus acciones.) El personaje que se mueve queda trabado en ese momento, pero puede intentar desengancharse de inmediato y continuar su movimiento."
+    },
+    {
+     "c" : "Desenganche automático"
+    },
+    {
+     "p" : "Un personaje deja de estar trabado en combate automáticamente cuando ocurre cualquiera de las siguientes cosas:"
+    },
+    {
+     "l" : [
+      "Todos los oponentes trabados con él son derribados, muertos, incapacitados o completamente inutilizados de algún otro modo.",
+      "Ningún oponente lo ha atacado desde su último turno. Ten en cuenta que esto implica que un personaje que actúa primero en el orden de iniciativa puede desengancharse automáticamente al comienzo del combate, si lo desea.",
+      "Además, un personaje deja de estar trabado en combate con proyectiles cuando:",
+      "El bando contrario se queda sin munición. Puede que esto no sea evidente de inmediato para el personaje, pero su siguiente intento de desengancharse tendrá éxito automáticamente.",
+      "El personaje (o grupo) se mueve más allá del alcance extremo de las armas de todos los oponentes."
+     ]
+    },
+    {
+     "c" : "Opción: desenganche temerario"
+    },
+    {
+     "p" : "La exigencia de que un personaje se desenganche del combate supone que el instinto de conservación del personaje siempre le impide dar la espalda a un oponente en pleno combate a muerte. Como opción, el narrador puede permitir que los personajes desoigan el instinto de conservación y se limiten a alejarse. Como consecuencia de este acto temerario, el oponente del personaje obtiene un ataque gratuito y el personaje no tiene tirada de Defensa: su Total de Defensa es 0. Huelga decir que esto es sumamente peligroso en la mayoría de las circunstancias, pero puede ser sensato si el personaje goza de inmunidad mágica contra las armas de sus oponentes."
+    }
+   ],
+   "n" : "Desengancharse",
+   "pags" : "122-123"
+  },
+  {
+   "pags" : "123-125",
+   "n" : "Atacar y defenderse",
+   "id" : "e-ataque",
+   "bloques" : [
+    {
+     "h" : "Atacar y defenderse"
+    },
+    {
+     "p" : "Atacar y defenderse son las actividades fundamentales del combate. Esta sección aclara las reglas de Ars Magica quinta edición para entrar en combate y presenta varias variantes nuevas y opcionales de estos elementos básicos del combate."
+    },
+    {
+     "c" : "Atacar"
+    },
+    {
+     "p" : "Atacar, ya sea en cuerpo a cuerpo o con proyectiles, es una acción."
+    },
+    {
+     "c" : "Cargar a pie"
+    },
+    {
+     "p" : "Cargar es una acción que permite a un personaje moverse y hacer un ataque cuerpo a cuerpo en el mismo asalto. El movimiento debe hacerse antes del ataque. También es posible cargar y atacar con un arma arrojadiza de mano, como una jabalina o un hacha arrojadiza, pero no con un arco, una honda ni una ballesta."
+    },
+    {
+     "p" : "Cargar a pie es como combinar el movimiento con un sobresfuerzo en el ataque (véase ArM5, página 173). Si va a pie, el personaje debe gastar un nivel de Fatiga y puede moverse hasta su velocidad de carrera. (Véase Velocidades de movimiento, antes en este capítulo). Si se mueve más rápido que apresurado, puede perder un nivel de Fatiga adicional por correr."
+    },
+    {
+     "p" : "A pie, un personaje que carga gana un bono a su tirada de Ataque cuerpo a cuerpo igual a su Habilidad de combate. Cargar no conlleva ningún otro beneficio ni penalización. En particular, cargar no supone ninguna penalización a la Defensa."
+    },
+    {
+     "p" : "Cargar a través de terreno difícil es menos eficaz. Un personaje que carga a través de terreno difícil aún puede moverse y atacar en el mismo asalto, y aún debe gastar un nivel de Fatiga, pero no gana el bono al Ataque."
+    },
+    {
+     "c" : "Opción: notación condensada para las puntuaciones de combate"
+    },
+    {
+     "p" : "A los jugadores les puede resultar cómodo anotar las puntuaciones de combate en «notación condensada». Para cada arma, se escriben dos números para la puntuación de Defensa, separados por una barra. El primero es solo para el arma, y el segundo para la combinación de arma y escudo. Se rotulan estas líneas como «arma/escudo» (sustituyendo, claro está, por los nombres del arma y del escudo en cuestión)."
+    },
+    {
+     "p" : "Es buena idea incluir en la hoja de personaje una línea aparte con la puntuación de Defensa del escudo del personaje (sin armas), que hace falta contra los ataques con proyectiles."
+    },
+    {
+     "p" : "Por ejemplo, el soldado estándar (véase ArM5, página 22) tiene las siguientes puntuaciones de combate en notación condensada:"
+    },
+    {
+     "f" : "Hacha/Escudo triangular: Iniciativa +0, Ataque +12, Defensa +9/+11, Daño +7"
+    },
+    {
+     "f" : "Puño: Iniciativa –1, Ataque +7, Defensa +7, Daño +1"
+    },
+    {
+     "f" : "Escudo triangular: Defensa +11"
+    },
+    {
+     "p" : "Puede parecer que esto ahorra poco espacio, pero obsérvese que abarca todas las combinaciones posibles de arma y escudo, y que no hace falta recalcular las puntuaciones de combate si, por ejemplo, se rompe el escudo de un combatiente."
+    },
+    {
+     "p" : "Véase Combate montado, más adelante en este capítulo, para las reglas sobre cargar a caballo."
+    },
+    {
+     "c" : "Opción: interrumpir una carga"
+    },
+    {
+     "p" : "Si se usa la opción de acciones de interrupción (véase Opción: acciones de interrupción, antes en este capítulo), un personaje que carga a pie usa su Habilidad de combate como Habilidad pertinente en su Total de Prioridad de Acción. El personaje que interrumpe debe usar Atletismo si intenta apartarse del camino de la carga, o una Habilidad de combate si intenta atacar al personaje que carga. Se puede interrumpir una carga con armas de proyectil o cuerpo a cuerpo."
+    },
+    {
+     "p" : "Si no se usa la regla de acciones de interrupción, esta opción puede usarse igualmente. En ese caso, el personaje que quiera interrumpir una carga debe retrasar su acción, y entonces puede atacar en respuesta a la carga."
+    },
+    {
+     "c" : "Opción: proyectiles listos"
+    },
+    {
+     "p" : "Esta regla opcional funciona con la opción de acciones rápidas (véase Opción: acciones rápidas, antes en este capítulo). Se considera que un personaje armado con cualquier tipo de arco o ballesta, pero no con una honda ni un arma arrojadiza de mano, que tiene el arma desenvainada y una flecha o un virote en la cuerda, tiene un proyectil «listo». Puede disparar como acción rápida en lugar de como acción ordinaria. Entonces puede realizar otra acción en el mismo asalto, incluso, en el caso de un arco, disparar una segunda flecha."
+    },
+    {
+     "p" : "Un arquero puede sacar una flecha de su carcaj, apuntar y disparar, todo en una sola acción. Sin embargo, si lo prefiere, puede encordar una flecha y tensar el arco como una acción, y retrasar una acción rápida para disparar."
+    },
+    {
+     "p" : "Un ballestero carga su arma como parte de la acción prolongada de tensarla, de modo que siempre empieza el asalto siguiente con el arma lista. Una táctica habitual de los ballesteros es tensar el arma detrás de un pavés (un escudo grande que se sostiene solo) o de otra cobertura, asomarse, disparar y volver a agacharse rápidamente tras la cobertura para tensar de nuevo el arma. (Un arquero podría usar la misma táctica, al precio de reducir a la mitad su cadencia de disparo). La única manera de que el ballestero quede expuesto a los proyectiles enemigos es que un enemigo haya retrasado una acción y ataque luego en respuesta a que el ballestero salga de su cobertura. Huelga decir que los personajes con experiencia en combatir a ballesteros hacen exactamente eso."
+    },
+    {
+     "c" : "Opción: ataques de constricción"
+    },
+    {
+     "p" : "Los bestiarios medievales hablan de dragones que estrangulan elefantes con la cola o con sus anillos. Otras bestias fantásticas, como el kraken, también son capaces de realizar ataques de constricción."
+    },
+    {
+     "p" : "Una criatura solo puede constreñir a una víctima de Tamaño inferior al suyo. La constricción se basa en las reglas de presa (véase Combate no letal en ArM5, página 174, u Opción: combate no letal, más adelante en este capítulo). El Total de Ataque se calcula con la Habilidad Pelea, y un ataque de constricción tiene las siguientes características de arma: Iniciativa 0, Ataque +3, Defensa 0, Daño n/d."
+    },
+    {
+     "p" : "Mientras una criatura que tiene a su oponente apresado mantenga la presa, se considera que este está privado de aire (véase ArM5, página 180). La víctima debe hacer una prueba de Aguante cada treinta segundos, es decir, cada cinco asaltos, o sufrir los efectos normales de la privación de aire. La constricción es una manera lenta de matar a un oponente."
+    },
+    {
+     "p" : "Una vez que una criatura ha apresado con éxito a un oponente (y ha empezado a constreñirlo), en los asaltos siguientes puede seguir constriñendo mientras ataca también con otras armas, como sus garras o su mordedura. Estos ataques pueden dirigirse contra la víctima apresada o contra otro oponente."
+    },
+    {
+     "c" : "Defenderse"
+    },
+    {
+     "p" : "Defenderse de un ataque (es decir, generar un Total de Defensa) es una reacción, no una acción. Un personaje que es atacado casi siempre obtiene una tirada de Defensa, aunque no vea venir el ataque (aunque en ese caso sufriría penalizaciones importantes a su Total de Defensa). No hay límite al número de tiradas de Defensa que un jugador puede hacer por su personaje en un asalto."
+    },
+    {
+     "c" : "Defensa sin armas"
+    },
+    {
+     "p" : "Los personajes completamente desarmados usan el Total de Defensa basado en su Habilidad Pelea. Los personajes equipados con un escudo pero sin arma usan el Total de Defensa basado en su Habilidad Un arma."
+    },
+    {
+     "c" : "Personajes indefensos"
+    },
+    {
+     "p" : "El único caso en que un personaje no obtiene una tirada de Defensa es cuando está totalmente indefenso: inconsciente, firmemente atado a una silla, paralizado mágicamente como una estatua, etcétera. En esos casos, si algún oponente fuera tan innoble como para atacar al personaje, su Total de Defensa se trata como –10 (obsérvese que este Total de Defensa es una cifra fija; no hay tirada de dado)."
+    },
+    {
+     "c" : "Opción: Defensa sin dados"
+    },
+    {
+     "p" : "Para que el combate fluya más deprisa y reducir la aritmética necesaria, se puede sustituir el dado de estrés de los Totales de Defensa de los personajes por un valor constante de 6. Es decir, los personajes no tiran Defensa; la Defensa pasa a ser algo parecido a un Factor de Dificultad para la tirada de Ataque."
+    },
+    {
+     "p" : "Esta opción elimina parte de la variabilidad del combate. Suprime la posibilidad de una pifia de Defensa, pero también la de que una tirada de Defensa muy alta rechace un ataque que de otro modo sería inevitable. Tiende a hacer que los personajes con puntuaciones de combate elevadas sean algo más poderosos frente a los combatientes débiles, porque los luchadores más débiles suelen depender de la suerte para vencer."
+    },
+    {
+     "p" : "El narrador puede aplicar esta opción de manera selectiva, por ejemplo, solo a los personajes no jugadores y no a los personajes jugadores, o solo a los oponentes que son «carne de cañón» y no a los villanos principales de la saga."
+    },
+    {
+     "c" : "Opción: sin Defensa para las armas de proyectil"
+    },
+    {
+     "p" : "Todas las armas de la tabla de armas de proyectil tienen un modificador de Defensa de 0, pero un personaje con un arco o una honda en la mano usa la Habilidad de combate de esa arma al tirar un Total de Defensa."
+    },
+    {
+     "p" : "Esto plantea la cuestión de si la destreza con el arco (por ejemplo) hace necesariamente que un personaje esquive mejor las flechas o las estocadas de espada. Algunos jugadores pueden opinar que no tiene mucho sentido aplicar una Habilidad de armas de proyectil a las tiradas de Defensa, sobre todo contra ataques cuerpo a cuerpo."
+    },
+    {
+     "p" : "Si eso es un problema en tu saga, puedes decretar simplemente que las armas de proyectil y sus Habilidades correspondientes no pueden usarse para generar un Total de Defensa. Un personaje que sostiene un arco, una ballesta, una honda, un cuchillo o una piedra usa la Habilidad Pelea para defenderse. Un personaje que sostiene una jabalina o un hacha arrojadiza, que son utilizables en cuerpo a cuerpo, usa la Habilidad Un arma (y el modificador de Defensa del arma correspondiente) para defenderse."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Opción: Evasión"
+    },
+    {
+     "p" : "Las reglas de combate no distinguen entre evitar un ataque bloqueándolo y esquivarlo con agilidad. Ambas formas de defensa están cubiertas por la puntuación de Defensa. Esta regla opcional separa la defensa basada en bloquear y parar de la defensa basada en esquivar; esta última queda cubierta por una nueva puntuación de combate llamada Evasión."
+    },
+    {
+     "p" : "La idea de esta regla opcional es dar a jugadores y narradores opciones nuevas y más flexibilidad al interpretar el combate. El narrador puede decretar que la Defensa es totalmente ineficaz contra ciertos ataques, como el toque de un espíritu incorpóreo o la clava del tamaño de un árbol de un gigante. Lógicamente, debería ser fácil alcanzar con una flecha a un dragón enorme (porque tiene un mal Total de Evasión), pero muy difícil colarse en su guardia para herirle con una espada (porque tiene un buen Total de Defensa). La regla de evasión también da a los jugadores una opción nueva para crear personajes ágiles y ligeros, escaramuzadores (como los almogávares aragoneses), como alternativa a los guerreros pesadamente armados (y pesadamente estorbados)."
+    },
+    {
+     "p" : "Esta regla opcional anula lo que dice la página 172 de ArM5: «La Habilidad de combate… representa la capacidad de esquivar además de la de defenderse con armas». La esquiva y la elusión se representan con un Total de Evasión, que representa la capacidad de esquivar, y la Habilidad de combate (con esta opción) representa solo la capacidad de bloquear y parar. La Evasión puede usarse en lugar de un Total de Defensa contra cualquier ataque. El Tamaño y el Estorbo son factores importantes en el Total de Evasión, a diferencia del Total de Defensa, donde son irrelevantes."
+    },
+    {
+     "p" : "El Total de Defensa, que representa la defensa con armas, pasa a ser utilizable solo contra ataques cuerpo a cuerpo con esta opción. De hecho, puede que la Defensa ni siquiera sea utilizable contra todos los ataques cuerpo a cuerpo; intentar parar con una espada o un escudo la enorme clava de un gigante de treinta pies de altura o el cuerno de un rinoceronte que embiste no parece razonable. El narrador puede decretar que ataques poderosos como estos no pueden contrarrestarse con armas y deben esquivarse con la Evasión."
+    },
+    {
+     "p" : "La Evasión, en cambio, puede usarse contra cualquier ataque. El principal inconveniente de usar la Evasión es que es difícil conseguir un Total de Evasión alto con armadura pesada. Otro inconveniente es que el narrador puede decretar que un personaje no puede usar la Evasión cuando su movilidad está restringida, por ejemplo, cuando lo sujetan firmemente las Manos de la tierra aferradora."
+    },
+    {
+     "p" : "Los escudos pueden combinarse con la Evasión en ciertas circunstancias. Un escudo ayuda en las tiradas de Evasión para evitar flechas que llegan, pero no en las tiradas para evitar que te pise un dragón."
+    },
+    {
+     "f" : "Total de Evasión a pie: Rapidez + Pelea − Tamaño − Estorbo + modificador de Defensa del escudo + dado de estrés"
+    },
+    {
+     "f" : "Total de Evasión montado: Rapidez + Montar − Tamaño − Estorbo + modificador de Defensa del escudo + dado de estrés"
+    },
+    {
+     "p" : "Se puede usar la Evasión con la opción de Defensa sin dados (véase Opción: Defensa sin dados, antes en este capítulo); basta con sustituir el dado de estrés del Total de Evasión por un valor constante de 6."
+    }
+   ],
+   "id" : "e-evasion",
+   "pags" : "125",
+   "n" : "Evasión (opcional)"
+  },
+  {
+   "id" : "e-heridas",
+   "bloques" : [
+    {
+     "c" : "Opción: consecuencias duraderas de las heridas graves"
+    },
+    {
+     "p" : "Esta regla opcional se publicó originalmente en Art & Academe, página 43."
+    },
+    {
+     "p" : "Una Herida Incapacitante es un castigo considerable para el cuerpo, y puede resultar en la pérdida del miembro afectado o en la adquisición de otros Defectos. Las compañías que quieran añadir un grado de peligro extra pueden simular estas heridas aplastantes de la siguiente manera."
+    },
+    {
+     "p" : "Cada vez que se inflige una Herida Incapacitante, el jugador debe hacer de inmediato una tirada de Aguante contra un Factor de Dificultad de 6. Si esta tirada falla, la herida que ha sufrido el personaje tiene una complicación duradera en forma de Defecto Menor. Véanse ejemplos en Intervención quirúrgica, en Art & Academe, página 62, o en Mitigar las heridas mortales, más adelante en este capítulo."
+    },
+    {
+     "p" : "Por supuesto, un personaje que evita la pérdida de un miembro por la propia lesión puede arriesgarse a perderlo por una intervención quirúrgica si la herida empeora (véase Art & Academe, página 62)."
+    },
+    {
+     "c" : "Opción: mitigar las heridas mortales"
+    },
+    {
+     "p" : "En combate pueden pasar cosas malas a los personajes, sobre todo a los grogs. La muerte suele estar a una tirada de dados desafortunada. Las pifias de Defensa son especialmente mortíferas (véase ArM5, página 171). Si en tu saga hay una buena cantidad de combate, puede que el riesgo de perder a un personaje querido (o a un villano odiado) sea mayor de lo que tu compañía quiere aceptar."
+    },
+    {
+     "p" : "De vez en cuando, está bien que el narrador altere el resultado de una tirada de dados, sobre todo si con ello ayuda a la historia. La regla más importante del juego aparece en ArM5, página 6: «En última instancia, Ars Magica es un juego. Si te diviertes con él, lo estás haciendo bien»."
+    },
+    {
+     "p" : "Con ese espíritu, el narrador puede optar por reducir una Herida mayor sufrida por un personaje y darle en su lugar una herida menos grave y un nuevo Defecto que represente alguna mutilación o discapacidad permanente. Por ejemplo, el narrador podría sustituir una herida Incapacitante por una Herida Grave y el Defecto Manco."
+    },
+    {
+     "p" : "Las pifias de Defensa son un buen momento para ejercer esta opción. El narrador puede decidir usarla solo para compañeros o magi, o solo para el personaje o los personajes principales de una historia dada, o no más de una vez por personaje. Es importante tratar con justicia a todos los personajes de los jugadores, así que, si usas esta opción para salvar a un personaje pero no a otro, prepárate para explicar por qué. Mejor aún, comenta esta opción con tu compañía y acordad de antemano cómo la usaréis en vuestra saga."
+    },
+    {
+     "p" : "Como regla general, una Herida Incapacitante puede reducirse a una Herida Grave más un Defecto Menor, mientras que una Herida Mortal puede reducirse a una Herida Incapacitante más un Defecto Menor, o a una Herida Grave más un Defecto Mayor. El narrador puede apartarse de esa pauta según su criterio y las necesidades de la historia."
+    },
+    {
+     "p" : "Entre los Defectos apropiados para aplicar con esta opción se cuentan:"
+    },
+    {
+     "c" : "Defectos Menores"
+    },
+    {
+     "l" : [
+      "Defecto en el Habla",
+      "Desfigurado",
+      "Constitución frágil",
+      "Cojo (Houses of Hermes: Mystery Cults, página 136)",
+      "Tullido",
+      "Desorejado",
+      "Tuerto",
+      "Manco",
+      "Manos temblorosas"
+     ]
+    },
+    {
+     "c" : "Defectos Mayores"
+    },
+    {
+     "l" : [
+      "Ciego",
+      "Lisiado",
+      "Endeble",
+      "Mudo",
+      "Sin manos"
+     ]
+    },
+    {
+     "c" : "Sugerencias para las pifias de combate"
+    },
+    {
+     "p" : "A continuación se dan algunos efectos sugeridos para las pifias de combate, enumerados más o menos en orden creciente de gravedad."
+    },
+    {
+     "l" : [
+      "Dañas tu arma; haz una tirada de estrés (véase El choque de las armas, más adelante en este capítulo, o City & Guild, página 77).",
+      "Te desorientas; pierdes tu próximo turno.",
+      "Tropiezas; –3 a las tiradas de Defensa hasta tu próximo turno.",
+      "El caballo se desboca (si vas montado).",
+      "Se rompe el escudo.",
+      "Se te cae el arma o se rompe la cuerda del arco.",
+      "Chocas con un aliado; ambos sufrís –3 a la Defensa hasta el siguiente turno.",
+      "Caes de bruces.",
+      "Se rompe el arma.",
+      "Caes del caballo (si vas montado).",
+      "Te tuerces un tobillo; recibes una Herida Leve y no puedes correr ni cargar hasta que se cure.",
+      "El caballo cae (si vas montado).",
+      "Golpeas a un aliado."
+     ]
+    }
+   ],
+   "pags" : "125-126",
+   "n" : "Consecuencias duraderas, mitigar heridas y pifias"
+  },
+  {
+   "id" : "e-montado",
+   "bloques" : [
+    {
+     "h" : "Combate montado"
+    },
+    {
+     "p" : "Esta sección amplía el breve tratamiento del combate montado de Ars Magica quinta edición."
+    },
+    {
+     "p" : "Combatir a caballo es el modelo dominante en toda la Europa Mítica. Un guerrero montado disfruta de los siguientes beneficios:"
+    },
+    {
+     "l" : [
+      "Un personaje montado gana un bono situacional tanto a la Defensa como a los Ataques cuerpo a cuerpo igual a su Habilidad Montar o a +3, el que sea menor. El bono al Ataque se aplica solo a los ataques cuerpo a cuerpo. Obsérvese que este bono se aplica tanto si el oponente del personaje montado va montado como si va a pie.",
+      "La montura de un personaje montado realiza una acción cada asalto. Por simplicidad, esto ocurre en el turno del jinete en la secuencia de combate (lo que es más fácil que llevar la cuenta de un turno separado para el caballo). Normalmente, el jinete usa su acción para atacar y el caballo usa la suya para moverse. El jinete decide cuál de las dos acciones va primero. Obsérvese que un personaje montado aún debe desvincularse del combate para alejarse de un oponente.",
+      "Solo un personaje montado puede manejar debidamente una lanza. Para un combatiente desmontado, la lanza funciona como una lanza larga, que es menos eficaz.",
+      "Una carga montada tiene beneficios especiales sobre una carga a pie: es el caballo, no el jinete, quien gasta un nivel de Fatiga, y hay reglas opcionales para derribar al objetivo o hacerlo caer del caballo. (Véanse Cargar a caballo y Opción: impacto de la carga, ambas más adelante en este capítulo).",
+      "Un jinete suele poder realizar acciones prolongadas mientras su caballo se mueve, aunque hacerlo suele exigir una tirada de Destreza + Montar contra un Factor de Dificultad que depende del aire del caballo (véase Efectos del movimiento montado, más adelante en este capítulo)."
+     ]
+    },
+    {
+     "c" : "Monturas sin adiestrar"
+    },
+    {
+     "p" : "Los beneficios de ir montado descritos en el apartado anterior suponen que la montura del personaje está adiestrada para la batalla. La mayoría de los caballos de la Europa Mítica están adiestrados solo para la monta, no para el combate."
+    },
+    {
+     "p" : "El jinete de una montura sin adiestrar no gana el bono situacional del combate montado, porque el caballo no sabe responder a las señales y órdenes importantes."
+    },
+    {
+     "p" : "Un caballo sin adiestrar se desboca automáticamente siempre que se ve envuelto en un cuerpo a cuerpo. Véase Controlar un caballo desbocado, más adelante en este capítulo."
+    },
+    {
+     "c" : "Movimiento montado"
+    },
+    {
+     "p" : "Un caballo tiene cuatro aires, que figuran en la tabla de Velocidades de movimiento a caballo. El caballo puede usar cualquier aire en un asalto dado; no hace falta «coger velocidad» entre estar parado un asalto y galopar al siguiente."
+    },
+    {
+     "p" : "Los caballos tienen cuatro aires, cada uno de los cuales tiene una velocidad de movimiento distinta."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Paso/Ambladura",
+        "7",
+        "8",
+        "10",
+        "12",
+        "15",
+        "18"
+       ],
+       [
+        "Trote",
+        "12",
+        "15",
+        "20",
+        "25",
+        "30",
+        "35"
+       ],
+       [
+        "Medio galope",
+        "20",
+        "25",
+        "30",
+        "35",
+        "45",
+        "50"
+       ],
+       [
+        "Galope",
+        "30",
+        "40",
+        "50",
+        "60",
+        "70",
+        "80"
+       ]
+      ],
+      "cab" : [
+       "Aire",
+       "–3 o menos",
+       "–2 a –1",
+       "0",
+       "+1 a +2",
+       "+3 a +4",
+       "+5"
+      ],
+      "t" : "Velocidades de movimiento a caballo"
+     }
+    },
+    {
+     "c" : "Efectos del movimiento montado"
+    },
+    {
+     "p" : "El aire del caballo afecta a la capacidad del jinete de disparar proyectiles desde el caballo, al daño sufrido por caer del caballo, al Factor de Dificultad de la tirada de Destreza + Montar necesaria para realizar acciones prolongadas y, opcionalmente, a su puntuación de Defensa contra ataques a distancia."
+    },
+    {
+     "p" : "Un caballo debe hacer una prueba de Fatiga cada asalto que se mueve al galope."
+    },
+    {
+     "tabla" : {
+      "t" : "Efectos del movimiento montado",
+      "nota" : "* El bono (pero no el resultado del dado) se duplica si el personaje cae sobre una superficie dura, y se reduce a la mitad si aterriza sobre una superficie blanda, como tierra arada.",
+      "cab" : [
+       "Aire",
+       "Penalizador a los Ataques con proyectiles",
+       "Daño por caída",
+       "Factor de Dificultad de la acción prolongada",
+       "Bono defensivo (opcional)"
+      ],
+      "filas" : [
+       [
+        "Ninguno (parado)",
+        "0",
+        "Tamaño del caballo* + dado de estrés",
+        "0",
+        "0"
+       ],
+       [
+        "Paso/Ambladura o trote",
+        "−1",
+        "(Tamaño del caballo + 2)* + dado de estrés",
+        "6",
+        "+1"
+       ],
+       [
+        "Medio galope",
+        "−3",
+        "(Tamaño del caballo + 4)* + dado de estrés",
+        "9",
+        "+3"
+       ],
+       [
+        "Galope −6",
+        "–6",
+        "(Tamaño del caballo + 6)* + dado de estrés",
+        "12",
+        "+6"
+       ]
+      ]
+     }
+    },
+    {
+     "c" : "Cargar a caballo"
+    },
+    {
+     "p" : "Una carga montada es similar a una carga a pie: el personaje puede moverse y luego atacar en el mismo asalto, y gana un bono a la tirada de Ataque igual a la Habilidad de combate del personaje (además del bono situacional normal del combate montado, igual al menor entre la Habilidad Montar o +3). Por supuesto, como un caballo es más veloz que un ser humano, una carga montada puede recorrer una distancia mayor que una carga de infantería. Además, es el caballo, y no el jinete, quien gasta un nivel de Fatiga. Si se usa la regla opcional del impacto de la carga, el objetivo de la carga puede ser derribado por el impacto."
+    },
+    {
+     "p" : "Un jinete no puede hacer un sobresfuerzo en el mismo asalto en que carga; el objetivo de una carga montada es aprovechar la fuerza y la masa del caballo, no las del jinete. Sin embargo, como un jinete siempre puede moverse y atacar en el mismo asalto (salvo que esté trabado en combate), es posible moverse a caballo y hacer un sobresfuerzo en el Ataque o en la Defensa. Esto puede otorgar el mismo bono de combate que una carga (si el jinete hace el sobresfuerzo en su tirada de Ataque), pero el caballo no tiene que gastar un nivel de Fatiga y la opción del impacto de la carga no entra en juego."
+    },
+    {
+     "p" : "Igual que una carga a pie, una carga montada no puede cruzar terreno difícil y seguir obteniendo el bono al Ataque. Sin embargo, un jinete puede moverse normalmente (es decir, sin cargar) y hacer un sobresfuerzo en el Ataque."
+    },
+    {
+     "c" : "Opción: impacto de la carga"
+    },
+    {
+     "p" : "El impacto de media tonelada de caballo y jinete cargando con furia a más de veinte millas por hora es casi irresistible en el campo de batalla. Con esta regla opcional, siempre que una carga montada alcanza a un objetivo más pequeño que el caballo, ese objetivo puede ser derribado por la tremenda fuerza del golpe, además de sufrir las heridas causadas por el propio golpe."
+    },
+    {
+     "p" : "Si un ataque montado simplemente falla, o si el objetivo resiste el ataque gracias a una protección mágica (como un hechizo de protección, o Parma Magica contra una lanza mágica), no hay colisión y el objetivo no corre peligro de ser derribado."
+    },
+    {
+     "p" : "Cuando la carga montada alcanza, el objetivo debe hacer una tirada de reacción para mantenerse en pie:"
+    },
+    {
+     "f" : "Resistir una carga montado: Destreza + Montar + modificador de silla + dado de estrés contra el Total de Daño (antes de la Absorción) + Tamaño del caballo del atacante"
+    },
+    {
+     "p" : "Un jinete con una silla de borrenes, como las usadas en torneos o en la guerra, gana un bono de +3 a esta tirada. Un jinete sin estribos sufre un penalizador de –3."
+    },
+    {
+     "f" : "Resistir una carga a pie: Fue + Tamaño + Habilidad de combate + dado de estrés contra el Total de Daño (antes de la Absorción) + Tamaño del caballo del atacante"
+    },
+    {
+     "p" : "Si la tirada falla, el objetivo cae de su caballo o es derribado. Cae de bruces, y puede sufrir daño adicional por la caída (véase Caer del caballo, más adelante en este capítulo)."
+    },
+    {
+     "c" : "Disparar proyectiles desde el caballo"
+    },
+    {
+     "p" : "Los caballeros y sargentos de Inglaterra o Francia rara vez intentan disparar arcos o lanzar jabalinas desde el caballo, pero en otras partes de la Europa Mítica los arqueros montados —moros, catafractos bizantinos, székelys húngaros, turcópolos levantinos y mongoles— son habituales. En Iberia, en la Alta Edad Media, tanto la caballería mora como la cristiana se armaban con jabalinas. También hubo ballesteros montados en la Europa histórica, pero no fueron comunes hasta finales del siglo XIV."
+    },
+    {
+     "p" : "La caballería de proyectiles puede ser eficaz, pero incluso los mejores arqueros a caballo son menos precisos que sus equivalentes de infantería. Disparar proyectiles desde un caballo en movimiento siempre conlleva un penalizador al Ataque, que empeora cuanto más rápido es el aire del caballo (véase Velocidades de movimiento a caballo, antes en este capítulo). Sin embargo, como un jinete puede moverse y atacar en el mismo asalto, un arquero montado puede galopar hasta quedar a corta distancia antes de disparar, y luego dar la vuelta y alejarse al galope en el asalto siguiente. Sobre un caballo veloz, un jinete suele poder conseguir el mismo Total de Ataque, o uno mejor, galopando hasta acercarse a su objetivo que si se hubiera quedado quieto y disparado desde larga distancia."
+    },
+    {
+     "p" : "Los personajes con armas de proyectil obtienen los bonos situacionales normales a la Defensa del combate montado (es decir, iguales a su Habilidad Montar, o +3, el que sea menor) gracias a su movilidad. El bono al Ataque del combate montado no se aplica a los ataques con proyectiles."
+    },
+    {
+     "c" : "Acciones de los caballos"
+    },
+    {
+     "p" : "Un caballo de guerra adiestrado puede atacar a oponentes en cuerpo a cuerpo. El caballo no tira Iniciativa por su cuenta; actúa en el turno del jinete. (El jinete decide si completa antes su acción o la de su caballo). Si el jinete desmonta o es sacado a la fuerza de la silla, el caballo empieza a actuar de forma independiente. El jugador o el narrador debe tirar Iniciativa por él en ese momento."
+    },
+    {
+     "p" : "Como un personaje humano, un caballo de guerra obtiene una acción por turno. Por tanto, puede moverse o atacar, pero no ambas cosas. Llevar a un jinete en una carga montada cuenta como la acción del caballo; el caballo no puede atacar también en el mismo asalto. Una vez que su jinete ha llegado a las manos con el enemigo, el caballo puede combatir con independencia de su jinete, usando todo el repertorio de tácticas de combate (incluidos, por ejemplo, el sobresfuerzo y los ataques no letales). Los caballos que tienen una Puntuación de Confianza pueden usar puntos de Confianza en combate; el jugador del jinete decide cuándo hacerlo."
+    },
+    {
+     "p" : "Normalmente, el jinete elige si resuelve primero su propia acción o la del caballo. Pero en la Europa Mítica, ¡un caballo sobrenatural puede tener una puntuación de Inteligencia superior a la del jinete! En ese caso, es el caballo quien decide qué acción va primero y cuándo usar los puntos de Confianza."
+    }
+   ],
+   "pags" : "126-128",
+   "n" : "Combate montado: aires, carga e impacto de la carga"
+  },
+  {
+   "pags" : "128-129",
+   "n" : "Caballos heridos, pánico, desmontar y caídas",
+   "bloques" : [
+    {
+     "c" : "Atacar a los caballos"
+    },
+    {
+     "p" : "Con su ventaja de altura y (normalmente) su armadura pesada, un guerrero montado disfruta de una posición defensiva más fuerte que la mayoría. No puede decirse lo mismo de su caballo: la fuente de la mayor fortaleza de un caballero es también, con frecuencia, su mayor vulnerabilidad."
+    },
+    {
+     "p" : "Los caballeros y nobles de toda la Europa Mítica consideran innoble y deshonroso atacar al caballo de un oponente. Hacerlo en un torneo perjudica sin duda la Reputación de un noble; además, lo priva de un premio valioso. En la guerra total, en cambio, la Reputación y el botín suelen pasar a segundo plano frente a la supervivencia. Los plebeyos que componen la inmensa mayoría de la infantería no se hacen ilusiones sobre la caballerosidad, y no dudan en atacar primero al caballo y después al jinete."
+    },
+    {
+     "c" : "Herir a los caballos"
+    },
+    {
+     "p" : "Un caballo tiene una puntuación de Defensa relativamente baja, al menos comparada con la de un caballero o un sargento adiestrado. Los guerreros rara vez equipan a sus caballos con armadura pesada (los caballos de los catafractos bizantinos, revestidos de armadura de escamas, son la excepción que confirma la regla), aunque los caballos acorazados se hicieron más comunes en la Baja Edad Media de la Europa histórica. Con puntuaciones de Defensa y de Absorción solo moderadas, un caballo suele ser un blanco mucho más fácil que el caballero que lo monta."
+    },
+    {
+     "p" : "Cuando un caballo sufre una herida, los efectos sobre el jinete varían según la gravedad de la herida:"
+    },
+    {
+     "l" : [
+      "Herida Leve: sin efecto sobre el jinete; los penalizadores por Heridas del caballo no estorban los ataques del jinete.",
+      "Herida Media: el caballo puede desbocarse; el jinete debe hacer una tirada de Presencia + Montar contra Factor de Dificultad 9 para controlarlo.",
+      "Herida Grave: el caballo se encabrita o tropieza; el jinete debe hacer una tirada de Destreza + Montar contra Factor de Dificultad 9 o caer de la silla. El caballo se detiene de inmediato y no puede cargar ni moverse más rápido que al trote. Esto aborta una carga, si había alguna en curso. Además, el caballo puede desbocarse; el jinete debe hacer una tirada de Presencia + Montar contra Factor de Dificultad 9 para controlarlo. Un caballo que sufre una Herida Grave suele ser sacrificado después de la batalla.",
+      "Herida Incapacitante o Mortal: el caballo cae al instante; el jinete corre peligro de caer con él. Véase Quedar atrapado bajo un caballo, más adelante en este capítulo."
+     ]
+    },
+    {
+     "c" : "Controlar un caballo desbocado"
+    },
+    {
+     "p" : "Los caballos no adiestrados para la batalla se desbocan siempre que se ven envueltos en un cuerpo a cuerpo. Cualquier caballo se desboca cuando sufre una Herida Media o Grave, o cuando se enfrenta a terrores como la magia en el campo de batalla o un ser aciago de poder sobrenatural (a discreción del narrador)."
+    },
+    {
+     "f" : "Mantener o recuperar el control de un caballo desbocado: Presencia + Montar contra Factor de Dificultad 6 – los penalizadores totales por Heridas del caballo"
+    },
+    {
+     "p" : "Un jinete puede tirar una vez como reacción en el momento en que su caballo se desboca. Si esa tirada falla, el jinete puede hacer otro intento como acción, y puede seguir intentándolo hasta que lo consiga. Una vez controlado, el caballo permanece bajo control hasta que algo nuevo lo haga desbocarse otra vez."
+    },
+    {
+     "p" : [
+      "Un caballero y sus hombres llegan a la alianza buscando a un hombre docto que sane a su caballo, herido en combate semanas atrás. Al examinar la herida, que se resiste obstinadamente a curar, los magi descubren que fue infligida mágicamente y que no podrá curarse hasta la próxima luna llena. Es más, los caballeros llevan el zurrón de un boina roja conocido en la alianza. ¿Cómo se hizo el caballo esa herida y cómo han llegado los caballeros a poseer el zurrón del boina roja?"
+     ],
+     "caja" : "Semilla de historia: la montura herida"
+    },
+    {
+     "p" : "Un caballo desbocado suele intentar desvincularse del combate y huir al galope para ponerse a salvo, pero hay una excepción importante. El instinto natural de un caballo herido o asustado es lanzarse hacia delante lo más rápido posible. Si un caballo es herido en plena carga (por ejemplo, por una acción retrasada de un oponente bajo una regla opcional) y se desboca, su jinete puede completar la carga con normalidad. El caballo sigue desbocado, y se comporta como tal a partir del asalto siguiente."
+    },
+    {
+     "p" : "Salvo en el caso de una carga montada, el jinete de un caballo desbocado no puede atacar ni realizar ninguna acción, salvo intentar recuperar el control o saltar de la silla. También puede caerse voluntariamente del caballo como reacción, pero sufre el daño habitual por la caída."
+    },
+    {
+     "c" : "Opción: bono defensivo para los caballos en movimiento"
+    },
+    {
+     "p" : "Como los caballos son tan veloces, el narrador puede querer hacerlos algo más difíciles de alcanzar con proyectiles cuando se mueven. La tabla de Velocidades de movimiento a caballo recoge un bono defensivo opcional según el aire del caballo. Si se usa la regla opcional de evasión, este bono se aplica a la puntuación de Evasión tanto del caballo como del jinete. En caso contrario, se aplica a sus puntuaciones de Defensa contra ataques con proyectiles."
+    },
+    {
+     "c" : "Montar y desmontar"
+    },
+    {
+     "p" : "Montar o desmontar de un caballo de la manera habitual es una acción, pero no requiere tirada de dados."
+    },
+    {
+     "c" : "Saltar de la silla"
+    },
+    {
+     "p" : "Un personaje puede intentar saltar de la silla como reacción si su caballo se desboca, cae o muere."
+    },
+    {
+     "f" : "Saltar de la silla: Destreza + Atletismo – Estorbo + dado de estrés contra Factor de Dificultad 9"
+    },
+    {
+     "p" : "Si la tirada falla, el personaje permanece en la silla, y es posible que caiga junto con su caballo. Si tiene éxito, el personaje aterriza ágilmente de pie, listo para seguir combatiendo."
+    },
+    {
+     "p" : "Si se usa la regla opcional de acciones rápidas, se puede permitir que los personajes salten voluntariamente de la silla como acción rápida. El fallo en este caso significa que el personaje aterriza mal; es lo mismo que caer de la silla (véase Caer del caballo, más adelante en este capítulo). Una pifia indica algún percance, como una caída especialmente mala (daño extra) o caer con el pie del jinete aún enganchado en el estribo."
+    },
+    {
+     "c" : "Opción: saltar a la silla"
+    },
+    {
+     "p" : "Si se usa la regla opcional de acciones rápidas, se puede permitir que los personajes salten a la silla como acción rápida. Si el jinete no se movió antes de saltar a la silla, puede cabalgar entonces en el mismo asalto. Si el intento falla, el personaje se queda de pie detrás de su caballo."
+    },
+    {
+     "f" : "Saltar a la silla: Fuerza + Atletismo – Estorbo + dado de estrés contra Factor de Dificultad 6"
+    },
+    {
+     "c" : "Caer del caballo"
+    },
+    {
+     "p" : "Cuando un personaje cae de un caballo, sufre daño por caída (véase ArM5, página 181). La cantidad de daño depende del aire del caballo; véase Velocidades de movimiento a caballo, antes en este capítulo."
+    },
+    {
+     "p" : "Siempre que un jinete cae de su caballo, aterriza de bruces. Levantarse es una acción."
+    },
+    {
+     "c" : "Quedar atrapado bajo un caballo"
+    },
+    {
+     "p" : "Si un caballo queda Incapacitado, muere, o es derribado o queda inconsciente, el jinete corre el riesgo de que el caballo caiga sobre él."
+    },
+    {
+     "p" : "Para evitarlo, el jinete puede intentar saltar de la silla como reacción. Si falla, el personaje sufre daño por caída y debe hacer una tirada de Rapidez + Montar – Estorbo + dado de estrés contra Factor de Dificultad 6. Si esta también falla, el caballo cae sobre el jinete e inflige dado de estrés + Tamaño del caballo + 6 de daño. El personaje queda además atrapado bajo el caballo, y hace falta que otro personaje haga una tirada de Fuerza contra Factor de Dificultad (6 + (Tamaño del caballo) para sacarlo."
+    }
+   ],
+   "id" : "e-caballos"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Situaciones de batalla"
+    },
+    {
+     "p" : "Las condiciones en el campo de batalla cambian constantemente. Los personajes de una historia de Ars Magica pueden ponerse a cubierto de las flechas, defender una muralla almenada o librar una melé desesperada en la oscuridad de una catacumba subterránea. Esta sección ofrece sugerencias y pautas sobre cómo hacer que estas situaciones dramáticas influyan en el resultado de la batalla."
+    },
+    {
+     "p" : "Estas reglas pretenden añadir una mayor dimensión táctica al combate. No te sientas obligado a usarlas si a tu compañía no le interesan estas cosas. Hacen el combate más complejo y potencialmente más largo de jugar. Lo mejor es aplicarlas con imaginación y sentido dramático. Lo ideal es que los jugadores visualicen el campo de batalla y se les ocurran maneras creativas de que sus personajes obtengan una ventaja."
+    },
+    {
+     "c" : "Modificadores situacionales generales"
+    },
+    {
+     "p" : "La mayoría de las situaciones de batalla se reducen a un bono a las tiradas de Ataque o de Defensa (o ambas). El bono puede aplicarse solo a un subconjunto limitado de tiradas: por ejemplo, un bono a la Defensa contra ataques con proyectiles, o un bono a las tiradas de Ataque con armas cuerpo a cuerpo de una mano."
+    },
+    {
+     "p" : "Los narradores pueden asignar cualquier valor numérico a un modificador situacional, pero suele ser más fácil elegir simplemente entre +1, +3 y +6. Un modificador de +1 es una ventaja pequeña pero significativa, como defender la cima de una colina en cuerpo a cuerpo. Un modificador de +3 es más sustancial, como combatir a caballo. Un bono de +6 es muy significativo, como atacar a un personaje caído en cuerpo a cuerpo. Solo unas pocas situaciones requieren un bono superior a +6."
+    },
+    {
+     "p" : "Lo mejor es expresar los modificadores situacionales como bonos o penalizadores que se aplican al personaje que está en la situación inusual. Es más claro decir «un personaje subido a un árbol obtiene un bono de +3 a la Defensa» que decir «los enemigos que atacan a un personaje subido a un árbol sufren un penalizador de –3 al Ataque», aunque ambas afirmaciones sean matemáticamente equivalentes."
+    },
+    {
+     "h" : "Situaciones concretas"
+    },
+    {
+     "p" : "Sería imposible enumerar todas las situaciones de combate posibles que podrían surgir de la imaginación de jugadores y narradores. En su lugar, los jugadores deben resolver las situaciones imprevistas por analogía con estos ejemplos."
+    },
+    {
+     "c" : "Cobertura"
+    },
+    {
+     "p" : "En sentido estricto, la cobertura se refiere a un abrigo lo bastante sólido como para detener realmente los ataques que llegan. (El material que simplemente oculta al personaje de la vista, como el follaje o un tapiz, se denomina ocultación en estas reglas. Véase Ocultación, oscuridad e invisibilidad, más adelante en este capítulo)."
+    },
+    {
+     "p" : "El bono a la Defensa por cobertura se aplica tanto contra ataques con proyectiles como cuerpo a cuerpo."
+    },
+    {
+     "p" : "Si un personaje tiene tanto cobertura como ocultación, solo se aplica el bono de Defensa más alto."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Un cuarto",
+        "+3",
+        "De pie detrás de un árbol esbelto"
+       ],
+       [
+        "Una mitad",
+        "+6",
+        "De pie detrás de una esquina o en un vano de puerta abierto"
+       ],
+       [
+        "Tres cuartos",
+        "+9",
+        "De pie detrás de un muro a la altura del pecho"
+       ],
+       [
+        "Casi total",
+        "+12",
+        "De pie detrás de una aspillera o de una puerta entornada"
+       ]
+      ],
+      "cab" : [
+       "Cantidad de cobertura",
+       "Bono a la Defensa",
+       "Ejemplo"
+      ],
+      "t" : "Cobertura"
+     }
+    },
+    {
+     "c" : "Ocultación, oscuridad e invisibilidad"
+    },
+    {
+     "p" : "Los ejércitos de la Europa Mítica suelen evitar combatir en la oscuridad o con niebla. Tales condiciones hacen casi imposible mandar un ejército (al menos por medios no mágicos). En una historia de Ars Magica, por supuesto, los personajes pueden verse luchando contra diabolistas en la penumbra de un templo subterráneo o tendiendo una emboscada a intrusos en medio de una niebla creada mágicamente."
+    },
+    {
+     "p" : "Siempre que un personaje es difícil de ver, ya sea por la oscuridad, por una cortina de follaje o por invisibilidad mágica, gana un bono a la Defensa (o a la Evasión). Si puede atacar cuerpo a cuerpo sin hacerse claramente visible, gana también un bono al Ataque: es difícil defenderse de un ataque que no se ve venir. La magnitud del bono depende de lo bien oculto que esté el personaje."
+    },
+    {
+     "tabla" : {
+      "t" : "Ocultación",
+      "cab" : [
+       "Ocultación",
+       "Ejemplos",
+       "Bono al Ataque cuerpo a cuerpo",
+       "Bono a la Defensa"
+      ],
+      "filas" : [
+       [
+        "Ligera",
+        "Niebla, sombras, luz de luna, maleza, la mitad del cuerpo oculta",
+        "+1",
+        "+3"
+       ],
+       [
+        "Media",
+        "Humo, luz de luna tenue, follaje denso, tres cuartos del cuerpo ocultos",
+        "+3",
+        "+6"
+       ],
+       [
+        "Fuerte",
+        "Noche oscura típica",
+        "+6",
+        "+9"
+       ],
+       [
+        "Total",
+        "Cueva subterránea sin luz",
+        "+9",
+        "+9"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "Estos bonos y penalizadores se aplican tanto al atacante como al defensor."
+    },
+    {
+     "p" : "Houses of Hermes: Societates, páginas 32–33, da reglas detalladas para usar la invisibilidad en combate, que son compatibles con estas reglas y entran en más detalle sobre cómo detectar y atacar a oponentes invisibles."
+    },
+    {
+     "p" : "Además, los personajes que no ven con claridad a sus aliados o su entorno sufren dados de pifia adicionales al Ataque y a la Defensa. Un solo dado de pifia adicional sería apropiado en un campo de batalla con niebla pero por lo demás despejado, mientras que podrían justificarse hasta cuatro o cinco dados de pifia en una melé caótica nocturna en un bosque. La oscuridad tiende a empeorar de forma desproporcionada el terreno difícil o peligroso; un suelo rocoso que añade un dado de pifia a la luz del día podría añadir tres en la oscuridad. Esta es una de las razones por las que los mundanos de la Europa Mítica evitan combatir de noche."
+    },
+    {
+     "c" : "Terreno elevado"
+    },
+    {
+     "p" : "Cuando un personaje combate desde una posición elevada, ya sea sobre el adarve de un castillo o en la escalera de una taberna, disfruta de una ventaja que suele traducirse en un bono de +1 al Ataque y a la Defensa, tanto en combate cuerpo a cuerpo como con proyectiles, contra oponentes situados más abajo que él."
+    },
+    {
+     "p" : "Los personajes montados no suelen tener derecho a este bono, porque la ventaja de altura ya está contemplada en el bono habitual del combate montado (véase ArM5, página 174). Sin embargo, un jinete que carga cuesta abajo por un terraplén empinado sí tendría derecho al bono de terreno elevado."
+    },
+    {
+     "c" : "Fuentes de luz y alcance de visibilidad"
+    },
+    {
+     "p" : "Lo bien que un personaje puede ver a un oponente, y a qué distancia, puede marcar la diferencia en el combate con proyectiles. La mala visibilidad concede niveles crecientes de ocultación a los personajes a mayores distancias. A discreción del narrador, una tirada de Percepción de 9+ puede a veces reducir (en un escalón) el nivel de ocultación debido a la mala visibilidad."
+    },
+    {
+     "p" : "La tabla siguiente da el alcance máximo, en pasos, al que se aplica un nivel dado de ocultación. Por ejemplo, a la luz de la luna un personaje tendría ocultación media a un alcance de veinte pasos, y ocultación fuerte entre 21 y 50 pasos (aunque el narrador no debe sentirse obligado a calcular las distancias al paso exacto)."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Ninguna",
+        "n/d",
+        "3",
+        "10",
+        "n/d",
+        "n/d"
+       ],
+       [
+        "Ligera",
+        "0",
+        "5",
+        "20",
+        "0",
+        "0"
+       ],
+       [
+        "Media",
+        "20",
+        "10",
+        "30",
+        "20",
+        "2"
+       ],
+       [
+        "Fuerte",
+        "50",
+        "15",
+        "50",
+        "40",
+        "4"
+       ],
+       [
+        "Total",
+        "100",
+        "25",
+        "100",
+        "80",
+        "10"
+       ]
+      ],
+      "cab" : [
+       "Condiciones",
+       "Luz de luna",
+       "Luz de antorcha",
+       "Lluvia fuerte",
+       "Niebla",
+       "Humo denso o niebla densa"
+      ],
+      "t" : "Fuentes de luz y alcance de visibilidad"
+     }
+    },
+    {
+     "h" : "Combatir en interiores y en espacios estrechos"
+    },
+    {
+     "p" : "Normalmente, hasta seis oponentes pueden rodear y atacar a un solo defensor (véanse las reglas de combate en grupo en ArM5, página 172; el tamaño máximo de un grupo es seis y un grupo puede atacar a un solo personaje). Los muros y obstáculos similares pueden reducir este número."
+    },
+    {
+     "p" : "No hay bonos específicos por combatir en interiores, pero los campos de batalla en interiores suelen tener rasgos interesantes:"
+    },
+    {
+     "l" : [
+      "Un personaje con la espalda contra un muro solo puede ser atacado por cuatro oponentes a la vez.",
+      "Un personaje que defiende un pasillo o un vano de puerta solo puede ser atacado por dos oponentes desde cada dirección (para un total de hasta cuatro oponentes).",
+      "Los vanos de puerta pueden proporcionar cobertura y las puertas pueden convertirse en obstáculos.",
+      "Los personajes pueden saltar sobre los muebles para obtener ventaja de altura o agacharse tras ellos para ponerse a cubierto.",
+      "Los tapices proporcionan ocultación.",
+      "Los techos bajos y los espacios reducidos dificultan el manejo de lanzas y otras armas grandes (penalizador de −1 a −3 al Ataque y a la Defensa, según el espacio)."
+     ]
+    }
+   ],
+   "id" : "e-situaciones",
+   "pags" : "129-131",
+   "n" : "Situaciones de batalla: cobertura, ocultación, visibilidad y terreno"
+  },
+  {
+   "n" : "Combate no letal y Bruises",
+   "pags" : "131-132",
+   "bloques" : [
+    {
+     "c" : "Opción: combate no letal"
+    },
+    {
+     "p" : "«Combate no letal» es un nombre algo impropio. Las reglas de esta sección cubren ataques que son no letales solo en el sentido de que su intención principal es otra que herir o matar al oponente. Como siempre ocurre en el combate de Ars Magica, el riesgo de una pifia de Defensa o de una tirada de Ataque excesivamente alta significa que un ataque supuestamente «no letal» aún puede acabar en muerte o en heridas graves."
+    },
+    {
+     "p" : "Esta sección es un reemplazo opcional de las reglas de combate no letal de ArM5, pp. 174-175. Introduce dos cambios importantes en el combate no letal: hay una mayor variedad de ataques y maniobras no letales posibles, y los ataques sin armas (la riña) ya no causan pérdida de Fatiga."
+    },
+    {
+     "p" : "Estas reglas sustituyen la pérdida de Fatiga de la riña por una mecánica nueva porque, con las reglas de riña normales de ArM5, agotar los niveles de Fatiga de un oponente puede ser más rápido y fácil que infligirle heridas graves con armas. En ArM5, las criaturas pueden sufrir un número ilimitado de heridas y seguir luchando (al menos hasta el final de la batalla, tras la cual las actividades de un personaje herido quedan restringidas como se describe en ArM5, p. 178). En cambio, todas las criaturas tienen una reserva bastante limitada de niveles de Fatiga y quedan indefensas cuando se agotan. Por tanto, la pérdida de un solo nivel de Fatiga es potencialmente más grave que una sola Herida Leve. Contra magi, caballeros que ya están cansados o criaturas difíciles de herir de gravedad (por su gran Tamaño, su elevada Absorción, o ambas cosas), las reglas de riña normales de ArM5 hacen mucho más rápido desgastar a un oponente causándole pérdida de Fatiga que infligiéndole heridas. Este capítulo corrige ese problema y asegura que los puñetazos a puño limpio sean siempre menos eficaces que los golpes de una maza."
+    },
+    {
+     "c" : "Daño no letal: Bruises"
+    },
+    {
+     "p" : "En lugar de causar pérdida de niveles de Fatiga, o heridas como las armas normales, los ataques no letales, como los puñetazos y las patadas, infligen Bruises. Los Bruises son como las heridas, pero menos graves. Causan penalizadores por Bruise que funcionan igual que los penalizadores por heridas, pero recuperarse de un Bruise es mucho más rápido y fácil que recuperarse de una herida."
+    },
+    {
+     "p" : "La palabra «Bruise» no significa que el personaje sufra literalmente un moratón en la carne, aunque ese puede ser el resultado. El término pretende sugerir un trauma que, aunque sin duda doloroso e incapacitante, pone menos en peligro la vida que las heridas típicas. Sin embargo, un Bruise muy grave puede dejar a un personaje Incapacitado e incluso acabar matándolo."
+    },
+    {
+     "p" : "Calcula el Daño de un ataque no letal como de costumbre, restando la Absorción del objetivo al Total de Daño. Consulta la tabla de Daño de ArM5, p. 171, pero, en lugar de sufrir una herida, el objetivo sufre un Bruise del mismo nivel de gravedad."
+    },
+    {
+     "p" : "La Tabla de Bruises muestra los penalizadores de cada categoría de Bruise y sus estadísticas de recuperación. Las categorías más graves de Bruises dejan heridas normales tras la recuperación del propio Bruise."
+    },
+    {
+     "c" : "Recuperarse de los Bruises"
+    },
+    {
+     "p" : "Un personaje puede recuperarse de los Bruises en un tiempo relativamente corto. Para recuperarse, el personaje debe estar en reposo."
+    },
+    {
+     "p" : "Tras descansar durante el Periodo de recuperación requerido, haz una tirada de recuperación por cada Bruise que tenga el personaje. Usa exactamente el mismo Total de recuperación que para las heridas (véase ArM5, p. 179):"
+    },
+    {
+     "f" : "Total de recuperación: Aguante + puntuación de Medicina o Cirugía del médico + ayuda mágica + dado de estrés"
+    },
+    {
+     "p" : "Si el Total de recuperación iguala o supera el Factor de Dificultad de mejora del Bruise, el Bruise mejora a la categoría siguiente. Los Bruises Graves y peores dejan heridas residuales. La herida solo surte efecto cuando el Bruise mejora por primera vez; aplica su penalizador por heridas solo entonces. Ten en cuenta que un solo Bruise deja una sola herida: un Bruise Incapacitante no deja una Herida Media cuando se cura hasta ser un Bruise Grave y después una Herida Leve cuando se cura hasta ser un Bruise Medio; lo que queda al personaje es una única Herida Media."
+    },
+    {
+     "p" : "A efectos de la curación mágica de Ritual, un Bruise se considera equivalente a la herida residual que dejaría. Tanto el Bruise como la herida residual se curan con el mismo Ritual. Por ejemplo, El toque sanador del cirujano podría curar al instante un Bruise Grave, sin dejar ni Bruise ni herida."
+    },
+    {
+     "tabla" : {
+      "t" : "Tabla de Bruises",
+      "cab" : [
+       "Nivel del Bruise",
+       "Penalizador",
+       "Intervalo de recuperación",
+       "Factor de Dificultad de mejora",
+       "Herida residual"
+      ],
+      "filas" : [
+       [
+        "Leve",
+        "−1",
+        "Un cuarto de hora",
+        "10",
+        "Ninguna"
+       ],
+       [
+        "Medio",
+        "−3",
+        "Una hora",
+        "12",
+        "Ninguna"
+       ],
+       [
+        "Grave",
+        "−5",
+        "Dos horas",
+        "15",
+        "Herida Leve"
+       ],
+       [
+        "Incapacitante",
+        "Inconsciente",
+        "Dos horas",
+        "15",
+        "Herida Media"
+       ],
+       [
+        "Mortal",
+        "Inconsciente",
+        "Dos horas",
+        "15",
+        "Incapacitante"
+       ]
+      ]
+     }
+    },
+    {
+     "c" : "Armas y Bruises"
+    },
+    {
+     "p" : "Los personajes pueden usar armas para infligir Bruises en lugar de heridas, pero sufren un penalizador de −3 a su Total de Ataque cuando lo hacen, por lo incómodo que resulta golpear con el plano de la hoja o con el regatón de la lanza."
+    },
+    {
+     "p" : "Como opción, tu compañía puede permitir que las porras, clavas, bastones, armas improvisadas (como botellas y sillas) y garrotes (pero no las mazas ni los martillos) causen Bruises sin penalizador al Ataque."
+    },
+    {
+     "p" : "Las espadas de madera de práctica, las lanzas de torneo quebradizas y similares también infligen Bruises en lugar de heridas, sin penalizador al Ataque."
+    },
+    {
+     "p" : [
+      "Realms of Power: Magic propone, en la p. 85, otra manera de representar la improbabilidad de derrotar a puñetazos a un dragón de cincuenta pies. Las reglas de ese libro suponen un cambio menos radical del combate sin armas que el material presentado aquí, y son compatibles con las reglas de riña de ArM5.",
+      "Las reglas de combate de la quinta edición de Ars Magica están orientadas a personajes de tamaño humano. Se aplican algunas consideraciones especiales al combate entre humanos y gigantes (u otras criaturas muy grandes). Como se indica en ArM5, p. 192, una diferencia de 3 puntos de Tamaño equivale aproximadamente a una diferencia de diez veces en la masa. Esta ventaja de peso da a los gigantes una ventaja en ciertas situaciones de combate. Por ejemplo, no parece verosímil que un hombre de 175 libras pueda agarrar e inmovilizar con facilidad a un gigante de 1750 libras.",
+      "El narrador puede simplemente dictaminar que intentar golpear, agarrar o desarmar a un gigante es del todo ineficaz. Para un enfoque más complicado, pero menos arbitrario, usa la siguiente regla general: un gigante obtiene una bonificación especial igual al doble de la diferencia entre su Tamaño y el de un oponente menor, que se aplica a las tiradas de Defensa contra la riña y las presas, a las tiradas de Defensa contra ser desarmado, y así sucesivamente. Sin embargo, esta bonificación no se aplica contra los ataques normales con armas cuerpo a cuerpo o de proyectiles."
+     ],
+     "caja" : "Tus brazos son demasiado cortos para boxear con ese gigante"
+    }
+   ],
+   "id" : "e-nolethal"
+  },
+  {
+   "id" : "e-maniobras",
+   "bloques" : [
+    {
+     "h" : "Efectos especiales"
+    },
+    {
+     "p" : "A veces la mejor manera de derrotar a un enemigo no es herirlo, sino desarmarlo o derribarlo de su caballo. Resuelve estas formas indirectas de ataque haciendo una tirada de Ataque normal, enfrentada a una reacción (normalmente Defensa) del objetivo. Cada maniobra requiere una cierta Ventaja de Ataque para tener éxito. Si el atacante logra o supera la Ventaja de Ataque requerida, la maniobra tiene éxito. En las maniobras especiales, cualquiera de los dos personajes puede hacer esfuerzo en el ataque o en la defensa, como de costumbre."
+    },
+    {
+     "p" : "En muchos casos, el defensor puede elegir qué Características y Habilidades usar para frustrar la maniobra, lo que representa, por ejemplo, la elección entre usar la fuerza bruta o la agilidad para escapar de la presa de un oponente. Algunas maniobras son más difíciles que otras; la dificultad inherente de la maniobra se representa mediante la Ventaja de Ataque requerida. Véase la tabla de la página opuesta."
+    },
+    {
+     "p" : "La idea general de las tiradas de dados enfrentadas es una buena manera de resolver situaciones de tu partida que las reglas no pueden prever."
+    },
+    {
+     "p" : "Un derribo o un lanzamiento hace que el defensor caiga tendido mientras el atacante sigue de pie. El defensor no sufre daño a menos que pifie su reacción (en cuyo caso corresponde una Herida Leve). Levantarse es una acción."
+    },
+    {
+     "p" : "Una presa no inflige daño, pero sujeta al defensor de modo que no pueda escapar y sus acciones queden estorbadas. El defensor queda atrapado en una llave o sujeción que dura hasta el comienzo del siguiente turno del atacante. Después, el atacante debe lograr una nueva presa para mantener la sujeción. El defensor apresado sufre un penalizador de –6 a todos los ataques y a la mayoría de las reacciones, incluidas la Defensa y la Evasión, y no puede hacer los gestos de lanzar conjuros. Puede escapar logrando una presa propia, o infligiendo cualquier nivel de herida o de Bruise al personaje que lo sujeta. Es posible hacer una presa estando tendido."
+    },
+    {
+     "p" : "Una inmovilización puede sujetar al objetivo contra el suelo o contra una pared o superficie vertical (como un árbol grande). Para inmovilizar a un objetivo contra el suelo, este debe estar antes tendido, y aunque el atacante puede estar de pie al principio, también acaba tendido durante el intento de inmovilización (tenga éxito o falle). Si la inmovilización tiene éxito, el defensor queda indefenso y no puede realizar ninguna acción (salvo lanzar conjuros o activar objetos encantados, siempre que no requieran gestos). La inmovilización dura hasta la siguiente acción del atacante, cuando este debe lograr una nueva inmovilización para mantener inmovilizado al defensor."
+    },
+    {
+     "p" : "Un placaje hace que el atacante y su oponente caigan tendidos. No se produce daño. Si el placaje falla, ambos personajes siguen de pie, pero si el atacante pifia, cae. Levantarse es una acción."
+    },
+    {
+     "p" : "Un desarme con éxito hace que el arma del oponente caiga al suelo. Para recuperarla, el defensor desarmado debe gastar una acción y desengancharse con éxito."
+    },
+    {
+     "p" : "Cualquiera puede intentar desmontar a un jinete agarrándolo por la pierna y arrastrándolo bruscamente fuera de la silla; también se pueden usar armas de asta y alabardas para desmontar a un jinete. Si lo logra, el jinete cae tendido y sufre el daño de la caída (véase Falling from Horseback, antes en este capítulo)."
+    },
+    {
+     "p" : "La acción de arrebatar el arma deja al atacante con el arma de su oponente en la mano. También puede usarse para agarrar otros objetos, como el bastón de un hechicero."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Maniobra de ejemplo",
+       "Total de Ataque",
+       "Opciones de Defensa",
+       "Ventaja requerida"
+      ],
+      "t" : "Tabla de maniobras de ejemplo",
+      "filas" : [
+       [
+        "Derribar o lanzar",
+        "Ataque de Pelea",
+        "Defensa, Evasión o dado de estrés + Destreza + Pelea + Tamaño",
+        "3"
+       ],
+       [
+        "Presa",
+        "Ataque de Pelea",
+        "Defensa, Evasión o dado de estrés + Fuerza + Pelea + Tamaño",
+        "1"
+       ],
+       [
+        "Inmovilizar",
+        "Ataque de Pelea",
+        "Pelea, Defensa, Evasión o dado de estrés + Fuerza + Pelea + Tamaño",
+        "6"
+       ],
+       [
+        "Placaje",
+        "Ataque de Pelea",
+        "Defensa, Evasión o dado de estrés + Destreza + Pelea + Tamaño",
+        "1"
+       ],
+       [
+        "Desarmar",
+        "Cualquier ataque",
+        "Defensa o Evasión",
+        "9"
+       ],
+       [
+        "Agarrar un objeto que se lleva puesto",
+        "Ataque de Pelea",
+        "Defensa, Evasión o dado de estrés + Fuerza + Pelea + Tamaño",
+        "6"
+       ],
+       [
+        "Desmontar a un jinete",
+        "Ataque de Pelea o con arma",
+        "Defensa, Evasión o dado de estrés + Destreza + Montar",
+        "6"
+       ],
+       [
+        "Arrebatar el arma",
+        "Ataque de Pelea",
+        "Defensa, Evasión o ataque cuerpo a cuerpo",
+        "12"
+       ]
+      ]
+     }
+    },
+    {
+     "caja" : "Semilla de historia: el Gran Angus y el premio",
+     "p" : [
+      "La tarea era sencilla: vigilar el dinero mientras los magi llevaban aparte al mercader para negociar los precios. Pero tras cierta confusión con una banda de acróbatas, una cosa llevó a la otra y ahora el dinero ha desaparecido. Pero hay esperanza. Los grogs pueden ganar la cantidad perdida derrotando al Gran Angus, el púgil de feria, en un combate a puño limpio. La gente del pueblo dice que no se puede, pero solo porque nadie ha vencido jamás al Gran Angus. ¿Hay en el Gran Angus más de lo que parece a simple vista? ¿Y qué hacen los grogs cuando descubran que el dinero del premio ha desaparecido? ¿Con quién descargarán su frustración: con los organizadores del combate o con los acróbatas que empezaron toda la desventura?"
+     ]
+    }
+   ],
+   "n" : "Maniobras especiales",
+   "pags" : "132-133"
+  },
+  {
+   "pags" : "133-134",
+   "n" : "Grupos: entrenamiento acelerado y el líder",
+   "bloques" : [
+    {
+     "h" : "Combate de grupo avanzado"
+    },
+    {
+     "p" : "Las reglas de esta sección amplían las reglas de combate de grupo de ArM5 para añadir algo más de profundidad táctica. Siéntete libre de usar el combate de grupo cuando tenga sentido, o de hacer que los personajes luchen por separado siempre que lo dicten el drama o la preferencia de la compañía."
+    },
+    {
+     "c" : "Entrenamiento de grupo acelerado"
+    },
+    {
+     "p" : "Cualquier grupo puede aprender a luchar unido pasando una estación entrenando junto. Un buen líder puede acortar este tiempo de entrenamiento, ya sea en una emergencia (para prepararse para una aventura o una batalla inminentes) o para entrenar a más de un grupo en una sola estación."
+    },
+    {
+     "f" : "Acortar el tiempo de entrenamiento: Comunicación + Liderazgo + dado de estrés"
+    },
+    {
+     "p" : "El Factor de Dificultad depende del tiempo de entrenamiento disponible. Si la tirada falla, el grupo no puede convertirse en un grupo entrenado hasta el final de la estación. Si pifia, el entrenamiento de la estación se desperdicia. Algunas Virtudes, como Alentador, pueden dar una bonificación si el narrador lo considera oportuno; el Defecto Subordinados complicados probablemente impone un penalizador."
+    },
+    {
+     "tabla" : {
+      "t" : "Tiempo de entrenamiento",
+      "cab" : [
+       "Tiempo de entrenamiento",
+       "Factor de Dificultad"
+      ],
+      "filas" : [
+       [
+        "Dos meses",
+        "6"
+       ],
+       [
+        "Seis semanas",
+        "9"
+       ],
+       [
+        "Un mes",
+        "12"
+       ],
+       [
+        "Quince días",
+        "15"
+       ],
+       [
+        "Una semana",
+        "18"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "Los personajes entrenados siguen ganando experiencia solo al final de la estación (es decir, no hay bonificación de puntos de experiencia por participar en un entrenamiento acelerado). Cuando termina el periodo de entrenamiento, pueden funcionar como un grupo entrenado (véase ArM5, p. 173)."
+    },
+    {
+     "c" : "Las acciones del líder"
+    },
+    {
+     "p" : "Dar órdenes para dirigir a un grupo en combate suele ser una acción rápida. (Si no usas la opción de las acciones rápidas, el líder del grupo puede hacer gratis una tirada de dados relacionada con el mando por asalto.) El líder actúa en el mismo punto de la secuencia de combate que el resto del grupo. Cuando importa si el grupo actúa primero o si el líder hace antes la tirada de Liderazgo, el líder decide en qué orden se tiran los dados."
+    },
+    {
+     "p" : "Si el líder (o cualquier miembro del grupo, para el caso) quiere permanecer en el grupo pero hacer algo distinto de atacar, está permitido. Simplemente no cuentes a esa persona como parte del grupo al calcular la bonificación de combate del grupo ni al resolver el Daño. Por ejemplo, si lucha un grupo de dos grogs más un líder, y el líder decide gastar su acción en algo distinto de atacar (por ejemplo, lanzar un conjuro), entonces la bonificación de combate del grupo queda limitada a +x (en lugar de +y), y cuando el grupo acierta, inflige Daño dos veces en lugar de tres."
+    },
+    {
+     "p" : [
+      "Mientras entrena en el campo de prácticas justo fuera del recinto de la alianza, la turba se convierte en objetivo de algún pasatiempo feérico. Arrebatados de su alianza por una corte de caballeros feéricos, los grogs se enfrentan uno por uno a desafíos marciales, y sus atormentadores les dicen que en cada combate pueden usar su mejor arma. ¿Cuánto tardarán los grogs en descubrir que el trabajo en equipo puede ser su mejor arma?"
+     ],
+     "caja" : "Semilla de historia: el mejor arma"
+    }
+   ],
+   "id" : "e-grupos"
+  },
+  {
+   "id" : "e-moral",
+   "bloques" : [
+    {
+     "h" : "Moral y disciplina"
+    },
+    {
+     "p" : "Estas reglas opcionales debilitan moderadamente la eficacia de los grupos y hacen más importante el papel del líder. Un líder cobra importancia incluso en un grupo sin entrenar."
+    },
+    {
+     "p" : "Las tácticas de grupo eficaces requieren tanto disciplina como moral. En la batalla se ponen a prueba ambas."
+    },
+    {
+     "c" : "Disciplina"
+    },
+    {
+     "p" : "Se requiere una tirada de Disciplina siempre que el grupo se vea tentado de romper la formación, ya sea porque está ejecutando una maniobra delicada o porque el enemigo parece vulnerable (lo que tienta a los miembros del grupo a perseguirlo). Hacer una tirada de Disciplina es una reacción, no una acción. Si una tirada de Disciplina falla, el grupo queda temporalmente desordenado (véase Grupos desordenados, más adelante en este capítulo)."
+    },
+    {
+     "f" : "Disciplina de grupo: Presencia del líder + Liderazgo del líder + dado de estrés"
+    },
+    {
+     "p" : "Si todos los miembros del grupo tienen un Rasgo de Personalidad Leal positivo, el grupo obtiene una bonificación adicional igual a la puntuación de Leal más baja entre los miembros."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Suceso",
+       "Factor de Dificultad"
+      ],
+      "t" : "Factores de Dificultad de Disciplina de ejemplo",
+      "filas" : [
+       [
+        "El grupo se mueve por terreno difícil",
+        "3"
+       ],
+       [
+        "El grupo corre (sin cargar)",
+        "6"
+       ],
+       [
+        "El enemigo se desengancha (sin desbandarse)",
+        "6"
+       ],
+       [
+        "El enemigo se desbanda",
+        "9"
+       ],
+       [
+        "El grupo se desengancha",
+        "9"
+       ],
+       [
+        "El grupo cambia entre combate cuerpo a cuerpo y de proyectiles",
+        "6"
+       ]
+      ]
+     }
+    },
+    {
+     "c" : "Moral"
+    },
+    {
+     "p" : "Todos los grupos deben hacer tiradas de Moral cuando ocurren cosas malas en el campo de batalla. Las tiradas de Moral son reacciones, no acciones. Un grupo que falla una prueba de Moral queda desordenado. Si el grupo ya está desordenado y después falla una prueba de Moral, se desbanda."
+    },
+    {
+     "f" : "Moral de grupo: Presencia del líder + Liderazgo del líder + dado de estrés"
+    },
+    {
+     "p" : "Si todos los miembros del grupo tienen un Rasgo de Personalidad Valiente positivo, el grupo obtiene una bonificación a la tirada de Moral igual a la puntuación de Valiente más baja del grupo."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Recibir heridas de fuego de proyectiles sin tener proyectiles propios",
+        "6"
+       ],
+       [
+        "Ser cargado por una fuerza más o menos igual",
+        "6"
+       ],
+       [
+        "Ser cargado por una fuerza claramente superior",
+        "9"
+       ],
+       [
+        "Ser emboscado o atacado por la retaguardia",
+        "9"
+       ],
+       [
+        "Todos los miembros del grupo llegan a un penalizador por heridas de −3 o peor",
+        "9"
+       ],
+       [
+        "La vanguardia o el líder muere, queda Incapacitado o es anulado por magia",
+        "9"
+       ]
+      ],
+      "t" : "Factores de Dificultad de Moral de ejemplo",
+      "cab" : [
+       "Suceso",
+       "Factor de Dificultad"
+      ]
+     }
+    },
+    {
+     "c" : "Grupos desordenados"
+    },
+    {
+     "p" : "Un grupo que falla una prueba de Disciplina o de Moral queda desordenado. Es una mala situación que deja al grupo vulnerable en combate."
+    },
+    {
+     "p" : "Un grupo entrenado que está desordenado funciona como un grupo sin entrenar. Si falla una segunda prueba de Disciplina, funciona como un grupo sin entrenar desordenado."
+    },
+    {
+     "p" : "Un grupo sin entrenar que está desordenado no puede atacar con eficacia. Solo la mitad de sus ataques (redondeando hacia arriba) pueden acertar, y los demás fallan automáticamente. Es decir, en lugar de infligir daño una vez por cada miembro del grupo, solo lo inflige la mitad de esas veces."
+    },
+    {
+     "p" : "Si un grupo que está desordenado falla una prueba de Moral (pero no una de Disciplina), queda desbandado."
+    },
+    {
+     "c" : "Grupos desbandados"
+    },
+    {
+     "p" : "Un grupo desbandado ha perdido la voluntad de luchar e intenta desengancharse de todos sus oponentes y huir a lugar seguro. Una vez desenganchados del enemigo, no es raro que los miembros de un grupo desbandado se dispersen."
+    },
+    {
+     "p" : "Un grupo puede quedar desbandado si ya está desordenado y después falla una prueba de Moral."
+    },
+    {
+     "c" : "Reagrupar a un grupo"
+    },
+    {
+     "p" : "Si un grupo queda desordenado o desbandado, el líder puede intentar reagruparlo como una acción. Reagruparlo mejora a un grupo desbandado hasta dejarlo meramente desordenado, o devuelve a un grupo desordenado al estado normal."
+    },
+    {
+     "f" : "Reagrupar a un grupo: Presencia + Liderazgo + dado de estrés"
+    },
+    {
+     "p" : "El Factor de Dificultad para reagrupar a un grupo depende de si el grupo está trabado en combate y de cuántas bajas ha sufrido. Una baja es un miembro del grupo que tiene una Herida Media o peor, o que está inconsciente o incapaz de luchar por efectos mágicos."
+    },
+    {
+     "tabla" : {
+      "t" : "Factor de Dificultad de reagrupamiento",
+      "cab" : [
+       "Situación",
+       "Factor de Dificultad de reagrupamiento"
+      ],
+      "filas" : [
+       [
+        "No está trabado en combate",
+        "3"
+       ],
+       [
+        "Recibe fuego enemigo de proyectiles",
+        "6"
+       ],
+       [
+        "Trabado en combate cuerpo a cuerpo",
+        "9"
+       ],
+       [
+        "Desbandado y duramente perseguido",
+        "12"
+       ],
+       [
+        "El grupo ha sufrido bajas",
+        "+1 al Factor de Dificultad"
+       ],
+       [
+        "El grupo ha sufrido un 50 % de bajas o más",
+        "+3 al Factor de Dificultad"
+       ]
+      ]
+     }
+    },
+    {
+     "c" : "Grupos sin líder"
+    },
+    {
+     "p" : "Normalmente, un grupo que pierde a su vanguardia o a su líder se escinde en individuos (véase ArM5, p. 173). Con estas reglas opcionales, un grupo que pierde a su vanguardia o a su líder todavía puede luchar, aunque es probable que quede desordenado."
+    },
+    {
+     "p" : "Un grupo sin vanguardia no puede atacar, pero usa la puntuación de Defensa de su mejor miembro. El líder de un grupo puede designar una nueva vanguardia en mitad de la batalla, como acción rápida. Si lo logra, esto surte efecto de inmediato, y las tiradas futuras del grupo se basan en las estadísticas de la nueva vanguardia. El líder puede elegir automáticamente una nueva vanguardia (sin necesidad de tirada) si el grupo pasa un asalto sin atacar ni defenderse."
+    },
+    {
+     "f" : "Sustituir a una vanguardia en combate: Presencia del líder + Liderazgo del líder + dado de estrés contra Factor de Dificultad 9"
+    },
+    {
+     "p" : "Un grupo sin líder falla automáticamente cualquier prueba de Moral o de Disciplina. Un nuevo líder puede asumir el mando automáticamente si el grupo pasa un asalto sin luchar (es decir, sin hacer ninguna tirada de Ataque ni de Defensa). Como alternativa, un miembro del grupo puede asumir el mando en combate como acción rápida."
+    },
+    {
+     "f" : "Asumir el liderazgo en combate: Presencia + Liderazgo + dado de estrés contra Factor de Dificultad 9"
+    },
+    {
+     "p" : "Si más de un personaje tiene éxito en esta tirada en el mismo asalto, el que obtenga el total más alto se convierte en el líder."
+    }
+   ],
+   "n" : "Disciplina, moral, desorden y derrota de grupos",
+   "pags" : "134-135"
+  }
+ ],
+ "es" : true,
+ "fuente" : "«Lords of Men» (Atlas Games, 2011; © Trident, Inc. d/b/a Atlas Games)"
+}

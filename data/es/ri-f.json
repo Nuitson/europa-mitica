@@ -1,0 +1,606 @@
+{
+ "es" : true,
+ "sec" : [
+  {
+   "pags" : "126-127",
+   "id" : "f-intro",
+   "n" : "Las tradiciones infernales (introducción)",
+   "bloques" : [
+    {
+     "h" : "Capítulo trece: Tradiciones infernales"
+    },
+    {
+     "p" : [
+      "Así pues, cuando recites el Corán, busca refugio en Alá contra el maldito Shaitán. Él no tiene autoridad sobre quienes creen y confían en su Señor. Su autoridad solo alcanza a quienes lo toman por amigo y a quienes asocian otros dioses a Él.",
+      "— Corán 16:98–100"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "Desde la Antigüedad, el hombre ha servido y adorado a criaturas de los pozos del Infierno, por diversos motivos. En algunos casos, los adoradores ignoraban la procedencia de sus deidades —al menos al principio—, pues los dioses pueden ser amos crueles y exigir mucho de sus seguidores. En otros, el culto comenzaba con pleno conocimiento de la naturaleza del dios, pero con la esperanza de saciar la ira de la deidad y desviar su cólera. Los demonios también formaban a veces cultos directamente, reclutando sin disimulo a gente malvada con promesas de poder. No todos los humanos necesitan ser corrompidos para el mal: algunos son malvados por naturaleza, y nada gusta más a los demonios que poner poder en manos de tales canallas. En las secciones siguientes se describen distintas variedades de cultos diabólicos, junto con su potencial argumental."
+    },
+    {
+     "p" : "Muy pocos infernalistas practican solos sus viles poderes: la mayoría se reúne en grupos, a los que pueden llamar aquelarre, sabbat o culto. A efectos de reglas, estos grupos se denominan tradiciones. Al trabajar juntos con fines más o menos parecidos, aumentan la cantidad de mal que son capaces de producir. También pueden apoyarse unos a otros, enseñándose los secretos de su tradición y difundiendo sus conocimientos ocultos. A menudo los infernalistas están asociados con un demonio que actúa como tentador y tutor del grupo. A medida que sus infernalistas se hacen más poderosos, el demonio gana más categoría en el Infierno, y así ambos se benefician de la asociación."
+    },
+    {
+     "p" : "Cualquier personaje compañero o mago que haya sido tocado de algún modo por el mal puede aprender Habilidades Sobrenaturales asociadas al Reino Infernal; basta, por ejemplo, con haber ganado un punto de Informidad de una fuente infernal, o con haber hecho un trato con un demonio. Cualquier Virtud o Defecto Infernal permite aprender estas Habilidades. Esta actividad de estudio sigue las mismas reglas que las de los magos que aprenden Habilidades Sobrenaturales mágicas (ArM5, página 166): hay que restar las puntuaciones del personaje en otras Habilidades Sobrenaturales de la experiencia total ganada en una estación de estudio, y hay que alcanzar una puntuación de 1 en esa estación para aprender la Habilidad. Las tradiciones infernales suelen especializarse en cuatro Habilidades Sobrenaturales (llamadas sus Habilidades predilectas). Los miembros de la tradición pueden aprender estas Habilidades Sobrenaturales sin sufrir penalizador a sus totales de estudio, y no tienen que restar sus puntuaciones en ellas al aprender otras Habilidades Sobrenaturales Infernales. Sin embargo, los personajes solo pueden recibir este beneficio por unirse a una tradición infernal a lo largo de su vida: si aprenden una Habilidad predilecta de una tradición, ya nunca podrán aprender como predilectas las Habilidades predilectas de otras."
+    },
+    {
+     "p" : "Las Habilidades Sobrenaturales Infernales se describen también como Virtudes Sobrenaturales, de modo que pueden tomarse durante la creación del personaje. Los magos también pueden iniciarse en algunas de ellas mediante los ritos corruptos de un Culto Mistérico hermético (para reglas que pueden adaptarse a este fin, véase The Mysteries Revised Edition)."
+    },
+    {
+     "p" : [
+      "Las tradiciones de este libro no pretenden ser una lista exhaustiva de todos los tipos de infernalistas de Europa Mítica, sino meras sugerencias de cómo podría ser uno de estos personajes. Puedes crear con facilidad tus propias tradiciones si lo deseas, y las reglas que siguen son, en esencia, herramientas con las que equipar a estos personajes para que representen mejor sus malvados modos. También es posible crear tradiciones nuevas que sean simplemente una variación de alguna de las aquí incluidas, que sigan una filosofía distinta pero hagan en lo esencial el mismo tipo de cosas.",
+      "Para las Habilidades predilectas, la mayoría de las tradiciones infernales tienen un Método, dos Poderes y otra Habilidad Sobrenatural. Algunas combinan Habilidades Sobrenaturales con Artes Infernales. Al diseñar una tradición, puedes recurrir a las Virtudes del capítulo 9: Personajes infernales, o inventar Métodos o Poderes nuevos. Los Poderes nuevos deben estar asociados al menos a un Método, y un Método nuevo debe estar asociado al menos a dos Poderes. Esto podría significar que algunos de los Poderes presentados en este libro tengan efectos adicionales al combinarse con otros Métodos más secretos.",
+      "Estas tradiciones están pensadas también como grupos «opcionales» de Europa Mítica, ya que solo puede haber un número limitado de infernalistas en el mundo, y por tanto conviene que uses únicamente las que te parezcan apropiadas para tu saga. Sirven sobre todo para inspirarte a la hora de describir cómo sería un grupo de infernalistas de ideas afines. No te sientas limitado por ellas: que este libro sugiera que una tradición determinada practica el infernalismo en la misma región que tu saga no significa que tenga que estar en tu partida."
+     ],
+     "caja" : "Diseñar nuevas tradiciones"
+    },
+    {
+     "h" : "Tradiciones equivocadas"
+    },
+    {
+     "p" : "En el pasado, los demonios han engañado a la humanidad afirmando que son seres benévolos que pueden proporcionar grandes beneficios sobrenaturales y espirituales a cambio de adoración. Es una táctica predilecta de los Espíritus del Engaño y los Embaucadores: unos cuantos trucos sencillos y los hombres te toman por un ser divino. Tales tradiciones son también terreno fértil para los cultos que se forman en torno a los Falsos Dioses, pues enseñan a sus seguidores a creer que no es pecado adorarlos, y así los conducen por la senda de la corrupción y el infernalismo hasta que dependen tanto de sus Poderes que se niegan a vivir sin ellos."
+    },
+    {
+     "p" : "Los infernalistas que son nuevos en una tradición equivocada a menudo no creen que practiquen el mal. Lo que hacen puede no ser pecaminoso y, de hecho, es posible que deseen genuina y sinceramente hacer el bien, pero como para ello emplean el poder del Reino Infernal, los resultados son siempre malvados. Además, los demonios que los engañan para que cometan infernalismo alimentan sus rasgos pecaminosos, como el orgullo y la ira, llevándolos a creer que lo Divino es injusto u opresor y que el fin justifica los medios. Una vez llegados a este punto, los infernalistas equivocados rara vez se arrepienten, pues sus malos modos se han convertido en una forma de vida, y su orgullo y su ira han crecido hasta ser una auténtica vendetta."
+    }
+   ]
+  },
+  {
+   "pags" : "127-129",
+   "bloques" : [
+    {
+     "h" : "Tradición infernal: los luciferinos"
+    },
+    {
+     "f" : "Habilidades predilectas: Libertinaje, Diablería, Maldición, Sentir Pasiones"
+    },
+    {
+     "p" : [
+      "¡Cómo has caído del cielo, oh Lucifer, hijo de la mañana! ¡[Cómo] has sido cortado por tierra, tú que debilitabas a las naciones! Tú dijiste en tu corazón: Subiré al cielo, por encima de las estrellas de Dios levantaré mi trono, y me sentaré en el monte de la congregación, a los lados del norte; subiré sobre las alturas de las nubes y seré semejante al Altísimo. Mas tú serás derribado al Infierno, a los lados del abismo.",
+      "— Isaías 14:12–15"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "Cuando los seres que luego serían demonios se rebelaron contra el Cielo, se dice que los guiaba una figura poderosa e inspiradora llamada Lucifer («el portador de la luz»), por su principado del lucero del alba. Se dice que era un demagogo sin igual entre los ángeles, y de una belleza resplandeciente cuando se envolvía en llamas sagradas, como solía manifestarse. Este gran fuego celestial cayó en desgracia tras ser derrotada la insurrección, y como castigo fue condenado al Infierno por toda la eternidad."
+    },
+    {
+     "p" : "Descontento con el exilio, Lucifer volvió su atención a los asuntos humanos y se esforzó por poner a la humanidad en contra del Dios del Antiguo Testamento, presentándose como un cordero sacrificial llevado al matadero frente a un tirano vengativo y celoso. Muchos de sus primeros seguidores lo vieron como un mesías prototípico en los tiempos anteriores a Cristo. Con la sombra infernal de sus antiguos poderes, podía aparecerse a judíos y gentiles como la visión de un Dios más amable y benévolo, y concederles grandes dones a cambio de su servicio."
+    },
+    {
+     "p" : "La forma más seductora del Diablo ha apartado del camino a muchas personas piadosas a lo largo de los años, personas que a menudo parecen a los demás seguidores leales y apasionados de su fe. De hecho, muchas de ellas ni siquiera saben que se han convertido en infernalistas, pues lo único que saben es que Dios las ha visitado personalmente y les ha hablado, y hacen a ciegas lo que les pide, muy satisfechas de su exaltada condición de instrumentos suyos. Sigue siendo una conducta pecaminosa, aunque no sepan lo que hacen, porque alimentan su orgullo creyéndose especiales a los ojos de Dios; practican el infernalismo al adorar a «Dios» de formas que se apartan de las instrucciones de la fe, creyéndose iniciadas en misterios más profundos de lo Divino; y rezan por milagros que son intrínsecamente egoístas, alentadas por el ánimo personal de «Dios»."
+    },
+    {
+     "p" : "Otros, al descubrir la naturaleza Infernal de su visión de Lucifer, llegan a aceptarlo como su verdadero salvador y caudillo, y renuncian formalmente al Dios del Reino Divino. Aceptan que el Diablo y todos los demás demonios fueron expulsados del paraíso injustamente, y creen que recuperarán su lugar legítimo en los cielos tras el Día del Juicio, mientras que los demás ángeles y su Dios se verán obligados a ocupar el lugar de los demonios en la tierra. Sirviendo a Lucifer, los luciferinos creen que serán invitados a acompañarlo cuando tome posesión de su reino celestial. En alusión a ello, a veces se saludan en sus reuniones secretas con la frase ritual «Que te salude el injuriado Lucifer»."
+    },
+    {
+     "p" : "Otra historia común que difunden estos infernalistas es que san Pablo fue el primer luciferino que ingresó en la Iglesia cristiana. Sostienen que la visión cegadora que recibió como Saulo en el camino de Damasco fue enviada por el propio portador de la luz, una experiencia que, tal como la describe la Escritura, se parece mucho a la forma en que ellos vivieron sus propias epifanías. San Pablo es considerado una especie de santo patrón de su tradición, y su imagen y sus epístolas figuran a menudo de forma destacada en su iconografía y en sus oraciones rituales. Creen que siguen su ejemplo, practicando la fe «verdadera» mientras permanecen ocultos dentro de la Iglesia «falsa», corrompiendo las palabras de su enemigo para apartar a otros de su culto."
+    },
+    {
+     "p" : "Mediante sus Poderes Infernales, los luciferinos aprenden a invocar distintos aspectos de su dios, comulgando con él para recibir instrucción y sus bendiciones. También aprenden a maldecir a sus enemigos igual que los seguidores del Reino Divino los maldicen a ellos. Dada la inversión aceptada de papeles entre demonios y ángeles, y entre el mal y el bien, entre los escalafones superiores se sostiene comúnmente que las acciones que son pecaminosas sobre la tierra son virtuosas bajo ella. Así, los luciferinos suelen practicar sus ritos infernales de noche, en catacumbas y cuevas bajo ciudades y pueblos, donde pueden dar rienda suelta a sus pasiones para gloria de su dios. Se dice, por ejemplo, que un luciferino puede ser virgen sobre la tierra, pero justo lo contrario bajo ella."
+    },
+    {
+     "p" : "En 1220, los luciferinos son más fuertes dentro de la Iglesia cristiana, sobre todo en Alemania, Austria y Bohemia. La ciudad de Colonia tiene una próspera comunidad luciferina, como también Krems, cerca de Viena. Intentan asimismo infiltrarse entre los cátaros del sur de Francia: dado que muchos de los herejes de allí ya se consideran en rebelión contra la Iglesia, razonan que no es un paso tan grande para quienes están aterrados por las Cruzadas y por la quema de sus amigos y vecinos aceptar a un espíritu poderoso y más cercano como el único Dios verdadero."
+    },
+    {
+     "p" : [
+      "Y Saulo, respirando aún amenazas y muerte contra los discípulos del Señor, fue al sumo sacerdote, y le pidió cartas para las sinagogas de Damasco, para que, si hallaba algunos de este camino, hombres o mujeres, los trajese presos a Jerusalén. Mas yendo por el camino, aconteció que, al llegar cerca de Damasco, de repente le rodeó un resplandor de luz del cielo; y cayendo en tierra, oyó una voz que le decía: Saulo, Saulo, ¿por qué me persigues? Él dijo: ¿Quién eres, Señor? Y el Señor dijo: Yo soy Jesús, a quien tú persigues; [te es] dura cosa dar coces contra el aguijón. Él, temblando y atónito, dijo: Señor, ¿qué quieres que yo haga? Y el Señor [le dijo]: Levántate y entra en la ciudad, y se te dirá lo que debes hacer. Y los hombres que iban con él se detuvieron mudos, oyendo a la verdad la voz, pero sin ver a nadie. Y Saulo se levantó del suelo, y abriendo los ojos no veía a nadie; así que, llevándolo por la mano, lo metieron en Damasco. Y estuvo tres días sin ver, y no comió ni bebió.",
+      "— Hechos 9:1–9"
+     ],
+     "caja" : ""
+    },
+    {
+     "caja" : "Gancho argumental: El Apocalipsis inminente",
+     "p" : [
+      "Un grupo de luciferinos de una ciudad cercana a la alianza de los jugadores interpreta el Apocalipsis como el triunfo de lo Infernal sobre Dios cuando lleguen los días finales, con el propio Lucifer apareciendo como la figura de luz vestida de blanco con una espada en la boca que tiene «las llaves del infierno y de la muerte». Sostienen que san Juan confundió a su salvador Infernal con Jesucristo en su famosa visión. Creen también que el simbolismo místico de la Gran Bestia, con su número 666, se refiere a la ciudad de Roma y, por tanto, a la Iglesia romana. Las visiones del último capítulo de la Biblia, tal como ellos las interpretan, describen cómo un luciferino, representado como un cordero con siete ojos y siete cuernos, cumplirá algún día la temible profecía y traerá el fin del mundo.",
+      "Estos heraldos del Apocalipsis han descubierto que pueden romper temporalmente los sellos que mantienen cerrado el gran libro de los cielos, usando sus maleficia para liberar a los demonios atrapados entre sus páginas. Cada sello puede romperse temporalmente con un efecto de nivel 50 (Libertinaje/Diablería, Alc: Arcano, Dur: Luna), siempre que el sello de la página anterior también esté roto, lo que libera de los confines del Infierno, mientras dure, a los demonios descritos en la Biblia. Al ser convocado desde los cielos, cada uno de estos demonios cae a la tierra como una estrella y procede a actuar como se describe en la Biblia (Apoc. 6:17), haciendo su parte para traer el fin del mundo. Si se rompen los siete sellos y se libera a los demonios, los luciferinos creen que nada podrá detener los días finales y que, tras la gran batalla, su amo recuperará su lugar en el Cielo.",
+      "Los luciferinos han empezado a realizar estos ritos, y los personajes van tomando conciencia de ellos a lo largo de varios días, al toparse con los cuatro primeros demonios que salen cabalgando de la ciudad, cada uno de ellos convocado mediante esta ceremonia Infernal. Todos deberían tener Poder Infernal: el primero con una puntuación de 30, el siguiente de 35, y así sucesivamente, con Poderes acordes con su descripción. Si alguno de estos demonios es desterrado o destruido antes de completarse el ritual, los luciferinos no pueden llamar a los demás y tienen que empezar de nuevo. Mientras tanto, los personajes quizá logren determinar de dónde proceden estos seres y ponerle fin."
+     ]
+    },
+    {
+     "tabla" : {
+      "t" : "Sello, demonio y descripción (Gancho argumental: El Apocalipsis inminente, p. 128)",
+      "cab" : [
+       "Sello",
+       "Demonio",
+       "Descripción"
+      ],
+      "filas" : [
+       [
+        "Primero",
+        "jinete blanco",
+        "Y miré, y he aquí un caballo blanco; y el que lo montaba tenía un arco; y le fue dada una corona, y salió venciendo y para vencer."
+       ],
+       [
+        "Segundo",
+        "jinete rojo",
+        "Y salió otro caballo, rojo; y al que lo montaba le fue dado poder de quitar la paz de la tierra, y de que se matasen unos a otros; y se le dio una gran espada."
+       ],
+       [
+        "Tercero",
+        "jinete negro",
+        "Y miré, y he aquí un caballo negro; y el que lo montaba tenía una balanza en la mano."
+       ],
+       [
+        "Cuarto",
+        "jinete pálido",
+        "Y miré, y he aquí un caballo pálido; y el que lo montaba tenía por nombre Muerte, y el Infierno lo seguía. Y les fue dada potestad sobre la cuarta parte de la tierra, para matar con espada, con hambre, con mortandad y con las fieras de la tierra."
+       ],
+       [
+        "Quinto",
+        "falsos santos",
+        "Vi debajo del altar las almas de los que habían sido muertos por causa de la palabra de Dios y por el testimonio que tenían. Y clamaban a gran voz, diciendo: ¿Hasta cuándo, Señor, santo y verdadero, no juzgas y vengas nuestra sangre de los que moran en la tierra?"
+       ],
+       [
+        "Sexto",
+        "heraldo",
+        "Vi también a otro ángel que subía de donde sale el sol, y tenía el sello del Dios vivo; y clamó con gran voz a los cuatro ángeles a quienes era dado hacer daño a la tierra y al mar, diciendo: No hagáis daño a la tierra, ni al mar, ni a los árboles, hasta que hayamos sellado en sus frentes a los siervos de nuestro Dios."
+       ],
+       [
+        "Séptimo",
+        "siete ángeles",
+        "Y vi a los siete ángeles que estaban en pie ante Dios; y se les dieron siete trompetas."
+       ]
+      ]
+     }
+    },
+    {
+     "p" : [
+      "Es perfectamente posible interpretar a un infernalista luciferino que cree por error ser un personaje santo, virtuoso y piadoso. Para mantener la ilusión y lograr así una mejor experiencia para el jugador, el narrador puede cambiar ligeramente algunos de los Poderes del personaje, rotulando Libertinaje, Diablería y Maldición como Pureza, Abjuración y Maldecir. Puede que el jugador no se dé cuenta de que su personaje ha empezado a recorrer el camino del mal, pero puede usar estos Poderes como versiones Infernales de sus equivalentes Divinos (que se encuentran en Realms of Power: The Divine) hasta que descubra la verdad."
+     ],
+     "caja" : "El mal sin saberlo"
+    }
+   ],
+   "id" : "f-luciferinos",
+   "n" : "Los luciferinos"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Tradición infernal: las strigae"
+    },
+    {
+     "f" : "Habilidades predilectas: Libertinaje, Efusión, Fantasma, Ceremonia"
+    },
+    {
+     "p" : "Desde los tiempos más remotos, a muchos demonios les ha parecido rentable usurpar cultos preexistentes que antaño adoraban a una deidad pagana. Como muchos de estos antiguos dioses fueron retirando gradualmente su poder del mundo, a medida que el Dominio invadía el territorio, algunos demonios vieron en ese poder menguante un medio para corromper almas, y ocuparon el lugar del dios, renovando el culto con ostentosas muestras de poder para seducir a sus seguidores. Con el tiempo, el demonio iba modificando sutilmente el culto mediante la manipulación gradual de figuras clave, hasta tener un culto plenamente desarrollado de devotos adoradores. Es un plan que requiere mucho tiempo y sutileza, y lo habitual es que al menos algunos miembros de alto rango lleguen a conocer y consentir el verdadero poder de su tradición, porque los demonios no son famosos por su paciencia ni su moderación (véase el capítulo 4: Las legiones infernales, Demonios en la saga)."
+    },
+    {
+     "p" : "Quizá el ejemplo más famoso de este fenómeno proceda de Roma, en los años posteriores al nacimiento de Cristo, cuando se llegó a creer ampliamente en los círculos eruditos y arcanos que Pan, el dios salvaje de los sátiros y del jolgorio feérico, había muerto. No está claro cómo ni por qué pudo ocurrir, pero muchos lo tomaron como señal de que la magia del mundo antiguo menguaba y de que el poder del monoteísmo se había manifestado. Esto dejó un vacío en el panorama sobrenatural de Europa Mítica, pues con la desaparición de Pan muchos de quienes lo habían adorado como dios de la pasión y de lo salvaje se quedaron sin un foco para su creencia. ¡Una oportunidad así, para ser aprovechada por las artimañas del Diablo! Unas cuantas apariciones escogidas de demonios peludos y cornudos en estos ritos secretos proporcionaron al Infierno un puñado de almas, y reforzaron la idea de que el bosque era un lugar maligno que los justos debían temer visitar."
+    },
+    {
+     "p" : "A medida que otros dioses se desvanecían en la leyenda, los demonios les robaron rápidamente su fama y también a muchos de sus seguidores. De este modo surgió una tradición infernal de mujeres y hombres que adoran a los demonios como si fueran dioses paganos. A menudo se los describía como brujas que cabalgaban por la noche sobre bestias feroces, por el aire sobre vientos antinaturales o a través de los sueños y pesadillas de los virtuosos, siguiendo a un demonio masculino, peludo y salvaje que encajaba fácilmente con la imagen popular de Satanás, o a una temible demonio femenina a la que los eruditos llamaban Herodías (una mujer malvada de la Biblia) o Diana, por la diosa romana de la caza. Estos infernalistas lograron atraer a muchos paganos lejos de sus cultos dedicados a deidades antiguas, a menudo convenciéndolos de que simplemente adoraban otro aspecto del mismo dios o diosa."
+    },
+    {
+     "p" : "La Iglesia condenó a quienes participaban en esta conducta y publicó un documento llamado Canon Episcopi (véase el recuadro). Sin embargo, el documento declaraba erróneamente que estas «cabalgatas nocturnas» eran meras ilusiones, un sueño causado por la falta de fe en Dios. En 1220, la mayoría de los participantes se han dejado arrullar en una falsa seguridad por estas enseñanzas; cuando los despiertan por la noche y los llevan a los oficios Infernales, después pueden convencerse con facilidad de que fue solo un sueño, de que en realidad no hicieron lo que recuerdan y de que todo eran meros trucos del Diablo. No hay motivo para confesar estos actos como pecados, pues creer en ellos equivale a admitir una mente simple y un corazón infiel. Antes bien, se convierten en una oportunidad de explorar con seguridad el lado oscuro de su psique, sin consecuencias aparentes en la vida despierta. Pero están engañados, porque cometen de veras esos pecados, y sufrirán las consecuencias cuando mueran."
+    },
+    {
+     "p" : "Casi todas las regiones del mundo tienen un grupo de estas brujas nocturnas, llamadas normalmente strigae o alguna variante de ese nombre. Cada grupo está dirigido por un infernalista veterano de la tradición, que siempre mantiene una relación especial con un demonio, normalmente del sexo opuesto. Por orden de este, el líder convoca a los demás miembros del aquelarre a un lugar de reunión llamándolos en sueños y atrayéndolos a la ceremonia malvada que concentra su poder Infernal. Esto puede exigir una cacería sangrienta de una víctima inocente, o una orgía en la que cada cual yace en la oscuridad con quien tiene al lado, o una ceremonia en la que todos los participantes deben besar al demonio en el ano (considerado en la Edad Media un humillante acto de sumisión)."
+    },
+    {
+     "p" : "Los líderes de esta tradición son conocidos por usar sus maleficia para convocar grandes animales sombríos sobre los que cabalgar, para viajar grandes distancias por el aire en un abrir y cerrar de ojos y para hacer caer del cielo terribles tormentas e incendios. Además de ayudar a sus demonios familiares en sus malvados planes, estos infernalistas usan sus Poderes para castigar y amenazar a otros, normalmente a quienes creen que les han hecho algún agravio. La venganza es un acicate frecuente. La envidia también es común: muchas strigae atacan otras aldeas, o a veces incluso la suya propia, buscando «saldar cuentas» y zanjar viejas rencillas. Unas pocas strigae trabajan solas, pero lo más frecuente es que se reúnan en grupos de tres, y sus ceremonias nocturnas casi siempre cuentan con 13 participantes."
+    },
+    {
+     "p" : [
+      "Los obispos y sus oficiales deben esforzarse con todas sus fuerzas por desarraigar por completo de sus parroquias el arte pernicioso de la hechicería y el maleficio inventado por el diablo, y, si encuentran a algún hombre o mujer seguidor de esta maldad, expulsarlo vergonzosamente deshonrado de sus parroquias. ... Sin embargo, no debe omitirse que algunas mujeres perversas, ganadas al bando de Satanás y seducidas por engaños e ilusiones de demonios, creen y proclaman que cabalgan sobre bestias en las horas de la noche con Diana, la diosa de los paganos, y una multitud innumerable de mujeres, y que recorren grandes distancias en el silencio de lo más profundo de la noche, y que en ciertas noches son llamadas a este servicio. ... Por lo cual los sacerdotes deben predicar al pueblo ... con toda urgencia, para que comprendan que esto es del todo falso y que tales ilusiones no las engendra el Espíritu Santo, sino el Espíritu Maligno, en las mentes sin fe. ... Cuando [Satanás] se apodera del ingenio de una mujerzuela insignificante ... [él] extravía la mente que tiene cautiva, engañándola en sueños; y esta mente sin fe supone que las cosas vividas solo en la imaginación sucedieron al cuerpo y no al espíritu. ... Quien crea, por tanto, que algo puede ser hecho, o que alguna criatura puede ser cambiada a mejor o a peor, o transformada en otra especie o semejanza, salvo por el Creador mismo que lo hizo todo y por quien todas las cosas fueron hechas, es sin duda un infiel.",
+      "— El Canon Episcopi, (supuestamente) del Concilio de Ancira, año 314 d. C."
+     ],
+     "caja" : ""
+    },
+    {
+     "caja" : "Los Benandanti",
+     "p" : [
+      "En ciertas noches del año, en el nordeste de Italia, algunos aldeanos se van a dormir sabiendo que se encontrarán unos con otros en sueños. Armados con espadas hechas de ramas de hinojo, los Benandanti (como se los conoce) recorren a grandes zancadas el paisaje onírico para combatir a los stregoni, brujas malvadas que buscan sembrar la desgracia. Si tienen éxito, los stregoni no pueden afectar a la aldea con sus malvados hechizos y deben esperar a la siguiente noche aciaga para intentar de nuevo romper las líneas de los Benandanti. Pero si los stregoni triunfan, los aldeanos sufren terribles pesadillas, los niños enferman y mueren, las vacas dejan de dar leche y las cosechas se pierden.",
+      "Al igual que los Benandanti, los stregoni (en singular, strega) son miembros secretos de las mismas aldeas a las que atacan. De día parecen miembros normales de la comunidad. De noche cada strega se transforma en lechuza y vuela a reunirse con sus hermanas. Cada grupo de stregoni de una región está gobernado por un único brujo (el strego) que a menudo pertenece a la pequeña nobleza o es sacerdote, más que campesino. El strego dirige al aquelarre en el culto a los poderes oscuros, normalmente acompañado por varios Lilin y quizá un miembro del orden de las Furias (véase el capítulo 4: Las legiones infernales). El objetivo principal de los stregoni es causar infortunio y caos en la población local por puro odio a la prosperidad ajena. El strego suele tener motivos distintos: a menudo posee el siguiente granero más grande o monopoliza las cosechas de habas de la región.",
+      "Los Benandanti realizan su labor en secreto, pues sus Poderes proceden del mismo reino que los de los stregoni a quienes se oponen. También sostienen opiniones contrarias a la doctrina de la Iglesia, y ser acusado de pertenecer a la secta acarrea al desdichado el ostracismo social. Aun así, los caminantes nocturnos Benandanti siguen saliendo a librar sus batallas contra las brujas para defender el sustento de unos campesinos que los aborrecerían si supieran la verdad. A su vez, la mayoría de los aldeanos ignoran el deber sagrado de los Benandanti. No todos los aldeanos son caminantes nocturnos; para serlo hay que haber nacido con la «cofia» (caul), es decir, con el saco amniótico todavía adherido a la cabeza. Estos personajes desarrollan más tarde los Poderes Infernales que les permiten encontrarse y combatir a los stregoni cuando aparecen en la noche."
+     ]
+    },
+    {
+     "p" : [
+      "Sin saberlo, uno de los personajes nació con una cofia (caul), y mientras se aloja en una aldea acosada por los stregoni, cerca de una de las fuentes de vis de la alianza, se ve arrastrado al rito de los Benandanti. Despierta en medio de un paisaje ondulado, y otros caminantes nocturnos fantasmales aparecen a su alrededor y le entregan un tallo de hinojo. Entonces los stregoni atacan desde el cielo con el aspecto de mujeres con alas y garras de lechuza. Quien muere en una batalla nocturna sufre una parálisis, que debe tratarse como una Debilitación (ArM5, página 180) equivalente a una Herida Media. Si los caminantes nocturnos ganan la batalla, las cosechas están a salvo y la fuente de vis local produce su cosecha anual. Si ganan los stregoni, el vis se corrompe y se convierte en vis prava (véase el capítulo 1: El Reino Infernal, Vis infernal) y probablemente las brujas se lo llevan."
+     ],
+     "caja" : "Gancho argumental: Las batallas nocturnas"
+    }
+   ],
+   "id" : "f-strigae",
+   "n" : "Las strigae y los Benandanti",
+   "pags" : "129-131"
+  },
+  {
+   "pags" : "131-132",
+   "bloques" : [
+    {
+     "h" : "Tradición infernal: los Martillos de las Brujas"
+    },
+    {
+     "f" : "Habilidades predilectas: Ablación, Encantamiento, Psicomaquia, Invocación"
+    },
+    {
+     "p" : [
+      "Quien caía en sus manos solo tenía la opción de una pronta confesión para salvar la vida o una negativa, a la que seguía una rápida hoguera. Se aceptaba cualquier falso testimonio, pero no se concedía defensa justa, ni siquiera a personas de prominencia. El acusado debía confesar que era hereje, que había tocado a un sapo, que había besado a un hombre pálido o a algún monstruo. Muchos cristianos se dejaron quemar inocentes antes que confesar tan viciosos crímenes, de los que sabían que no eran culpables. Los débiles, para salvar la vida, mintieron sobre sí mismos y sobre otras personas, especialmente sobre aquellas de alto rango cuyos nombres les sugería Conrado. Así, hermanos acusaron a sus hermanos, esposas a sus maridos, criados a sus amos. Muchos dieron dinero al clero a cambio de buenos consejos sobre cómo protegerse, y se produjo la mayor confusión.",
+      "— carta al papa Gregorio IX del arzobispo de Maguncia, año 1233 d. C."
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "Esta tradición infernal es muy inusual, pues es un ejemplo de infernalistas que trabajan sobre todo contra otros infernalistas. Sin embargo, como gran parte de la jerarquía del Infierno se basa en que unos demonios combatan a otros para alcanzar dominio sobre ellos, es lógico que algunos infernalistas se comporten del mismo modo. Pocas tradiciones infernales colaboran entre sí; es más probable que se vean como competencia, y los actos atroces cometidos contra otras personas siguen siendo pecaminosos, con independencia del mal que las víctimas hayan podido cometer."
+    },
+    {
+     "p" : "A principios del siglo V, empezó a circular entre ciertos obispos de las aisladas comunidades cristianas que quedaban en el oeste una carta. Era un documento largo, que contenía lo que pretendían ser consejos para combatir a «los envenenadores del norte», la amenaza pagana que había provocado la destrucción del glorioso Imperio cristiano y había sumido a los pueblos y a las tierras en la barbarie. Contaba cómo practicaban magia y encantamientos inmundos, que les permitían cambiar de forma, maldecir a sus enemigos cristianos e invocar el poder de los diablos. Para contrarrestar sus malignos poderes, la carta incluía instrucciones para oraciones y rituales que los obligarían a confesar sus crímenes contra Dios, permitiendo que Cristo salvase sus almas y desterrando para siempre a los espíritus malignos que los servían, liberándolos de la tentación de volver a pecar. Citaba repetidamente Éxodo 22:18 («A la hechicera no dejarás que viva»)."
+    },
+    {
+     "p" : "Se desconoce el origen de la famosa carta; algunas copias estaban firmadas por el emperador bizantino, pero otras se atribuían a eclesiásticos famosos como san Jerónimo y el papa León, y una versión se atribuía, de manera imposible, al gran teólogo Orígenes. Con el tiempo la carta ha cambiado, y en 1220 circulan copias que pretenden haber sido firmadas y enviadas por Carlomagno o por el papa Inocencio III (lo que las hace más creíbles al incluir referencias a las medidas ejecutivas que tomaron contra herejes y brujas)."
+    },
+    {
+     "p" : "El lenguaje de la carta también ha cambiado con los años, nombrando distintas amenazas contra la Iglesia y las tierras cristianas. En la primera línea, la carta se refería originalmente a sí misma, de forma metafórica, como «el martillo del norte», con lo que quería decir que era una herramienta con la que los hombres devotos de Dios podían rechazar a los invasores bárbaros y restaurar la gloria de Roma. Con el tiempo, esto se ha transformado en otras fórmulas, como «el martillo de los infieles», «el martillo de los herejes» e incluso «el martillo de las brujas». Por ello se la llama a veces malleus epistula, o carta-martillo, aunque nunca los miembros de la tradición. De hecho, ninguno de estos infernalistas sabe ni reconoce que practica maleficia y hechicería, y no se comunican entre sí en absoluto."
+    },
+    {
+     "p" : "En el último párrafo, la carta instruye al destinatario para que haga seis copias y las envíe de forma anónima a otros miembros de la Iglesia. Advierte de que, si no se hace así, o si el destinatario pierde o extravía la carta, o se la muestra a alguien más, o habla de ella con otra persona, ocurrirá algo terrible. Los efectos concretos de esta maldición varían: algunas copias predicen la muerte del destinatario, o el triunfo del infiel sobre toda Europa, o incluso el derrumbe de la fe cristiana y la destrucción total del mundo."
+    },
+    {
+     "p" : "El mensaje clave de la carta es que no es pecaminoso torturar o matar a herejes y paganos, sino que, de hecho, es el deber de todo buen cristiano. Puesto que Dios no castiga a los inocentes, no hace daño dar muerte a personas buenas, y de hecho eso acelera su viaje al paraíso. Si hay alguna sospecha de que una persona es infiel, la tortura es un medio fiable de devolverla a la fe, porque al confesar borra la mancha del pecado. Si no es culpable, no sentirá dolor, pues Dios intervendrá para protegerla."
+    },
+    {
+     "p" : "La carta incluye secciones que describen métodos para manipular un juicio, en concreto la sugerencia de que el inquisidor comience preguntando al acusado si cree en el Diablo. También se menciona el uso de ordalías para probar la culpabilidad, como la «prueba del agua fría» (véase Realms of Power: The Divine). Señala asimismo que las mujeres son mucho más propensas que los hombres a desviarse hacia la herejía y la brujería, porque son «más débiles, más frágiles, más dadas a la pasión, menos capaces de razonar y, en general, más estúpidas». No obstante, aconseja que hombres y mujeres sean investigados y castigados con los mismos métodos."
+    },
+    {
+     "p" : "La malleus epistula es, en esencia, una summa (Calidad 26, nivel 1) sobre las cuatro Habilidades predilectas de la tradición, y estudiando el documento durante una estación, los personajes pueden aprender uno de estos poderes, junto con sugerencias para ponerlo en práctica. Estas incluyen obligar a los sospechosos de herejía y brujería a confesar, normalmente mediante muy diversas formas de tortura, y luego quemarlos hasta la muerte; y desterrar demonios (y cualquier tipo de criatura sobrenatural suele considerarse un demonio) obligándolos a manifestarse y celebrando rituales especiales de exorcismo, que suelen incluir campana, libro y vela. Se supone que el éxito llena al infernalista con el poder de Dios, como recompensa por castigar a los malvados."
+    },
+    {
+     "p" : [
+      "Según la leyenda hermética, el primer Primus de la Casa Guernicus, Fenicil, descubrió una extraña carta parecida a la malleus epistula mientras buscaba conocimientos antiguos que pudiera usar para unir a su Casa. Se dice que decidió que la carta era diabólica y, en lugar de incorporarla a sus rituales secretos, la quemó. Más tarde, la describió a algunos de sus seguidores como una idea peligrosa que podría usarse contra los magi. Se le recuerda diciendo que «cuando los necios tienen un martillo, todo les parece un clavo; esta carta maldita es un martillo de brujas, y por eso encontrará brujas en todas partes». En alusión a esta historia, algunos Quaesitores llaman «martillos de brujas» a los inquisidores demasiado celosos, y es lo más parecido a un nombre que posee esta tradición.",
+      "Sin embargo, algunos Quaesitores temen que Fenicil no quemara en realidad la carta, o que otros miembros de la Orden tengan copias de ella. Cuando se desenterró en Iberia la colección de documentos conocida como los pergaminos de Duresca —documentos que parecían sugerir que la Casa Guernicus tenía un plan secreto para hacerse con el control de la Orden—, aquellos Quaesitores que conocían la historia de la carta de Fenicil advirtieron el uso frecuente del término «martillo» en el lenguaje de los pergaminos, especialmente en un punto donde se describe expresamente el Código Periférico como su malleus magorum, el martillo con el que someterían y finalmente destruirían a los demás hechiceros de Europa. Por supuesto, puede ser simple coincidencia, pero sugiere que el autor de los pergaminos, fueran o no falsificaciones, pertenecía a esta tradición Infernal."
+     ],
+     "caja" : "Fenicil y la malleus epistula"
+    },
+    {
+     "caja" : "Los herejes de Orleans",
+     "p" : [
+      "En 1022, en la ciudad de Orleans, se descubrió una herejía de una extensión asombrosa. Un noble del norte de Francia llamado Aréfast tuvo noticia del asunto por su capellán, que había viajado a Orleans y había comprobado de primera mano la corrupción del sacerdocio de allí. Dos de los sacerdotes que conoció tenían fama de gran sabiduría y santidad, pero al recibir instrucción de ellos, el capellán se dio cuenta de su herejía. Cuando Aréfast informó de esto al rey de Francia, se le pidió que investigase el asunto, así que viajó él mismo a Orleans, fingiéndose un sincero buscador de la verdad. No estaba solo: los sacerdotes ya habían ganado otros discípulos de clase alta, y se le dijo que las absurdas enseñanzas que había recibido hasta entonces serían expulsadas de su corazón y recibiría las verdaderas enseñanzas del Espíritu Santo.",
+      "Estas enseñanzas incluían algunas de las mismas herejías que luego se asociarían con el catarismo (véase Realms of Power: The Divine): que los sacramentos del bautismo y la sagrada comunión carecían de valor, que Cristo no nació de una virgen y que no resucitó de entre los muertos. Se decía a los seguidores que creyeran solo lo que podían ver con sus propios ojos y que se dejaran guiar por el Espíritu Santo. Sin embargo, su supuesta maldad no se limitaba a la falsa doctrina. Aréfast afirmó haber presenciado orgías sexuales, la convocación de demonios y la cremación ritual de los niños nacidos de su promiscuo comercio sexual. Las cenizas de estas hogueras se conservaban y, una vez consumidas, permitían al infernalista ver el «verdadero» poder del Espíritu Santo. Tenían poderosas visiones y descubrían que podían ser transportados en un instante de un lugar a otro.",
+      "No puede determinarse si los herejes de Orleans hicieron realmente lo que Aréfast les atribuyó, pero en muchos aspectos sus técnicas coinciden con los métodos inquisitoriales descritos en la malleus epistula, en especial sus acusaciones y el empleo de la tortura para obtener confesiones. En total, fueron arrestados diez sacerdotes adscritos a la catedral de Santa Cruz de Orleans, uno de los cuales había sido confesor de la reina de Francia. Junto con este núcleo, fueron detenidos muchos otros, entre ellos monjas y jóvenes nobles. Los clérigos fueron quemados fuera de las murallas de la ciudad (más tarde se dejó constancia de que reían con regocijo mientras las llamas los consumían). Sin embargo, incluso con la ayuda de Aréfast, al obispo de Orleans le preocupaba que no se hubiera capturado a todos los herejes, y en adelante todos los que habían recibido enseñanzas de ellos fueron sospechosos."
+     ]
+    },
+    {
+     "p" : [
+      "Confirmando los temores del obispo, algunos de los herejes de Orleans escaparon y huyeron a casas seguras donde pudieron ocultarse de quienes querían castigarlos por sus crímenes y seguir enseñando sus peligrosas ideas a sus discípulos. Uno de sus descendientes, un sacerdote, es sospechoso de practicar esta herejía y fue capturado por un martillo de brujas, pero de algún modo logró escapar antes de que empezara la inquisición. Llega a la alianza y pide asilo. Se muestra cauto sobre su pasado, pero si se descubre su historia, afirma que los herejes de Orleans fueron perseguidos injustamente. No niega sus creencias heréticas, que promueven una visión muy escéptica de Dios y del universo, pero asegura que la Iglesia ha fabricado las pruebas de su culto al diablo porque teme la verdad de su mensaje. Por supuesto, si se le permite quedarse, continúa predicando su herejía a todos los que quieran escucharlo."
+     ],
+     "caja" : "Gancho argumental: El legado de Orleans"
+    }
+   ],
+   "n" : "Los Martillos de las Brujas",
+   "id" : "f-martillos"
+  },
+  {
+   "pags" : "133-134",
+   "bloques" : [
+    {
+     "h" : "Tradiciones corruptas"
+    },
+    {
+     "p" : "Hay personas que son sencillamente malvadas y no necesitan que ningún demonio las anime a pecar. Aunque por lo general se considera que los demonios malgastan sus esfuerzos si se ocupan de tales individuos —condenados como ya están—, algunos los manipulan para que corrompan a otros. A medida que esta corrupción se extiende, el demonio puede valerse de la estructura de una religión para controlar a su creciente banda de hombres y mujeres malvados. Esos infernalistas no pueden ignorar del todo la naturaleza pecaminosa de sus actividades, pero quizá suscriban con sinceridad una filosofía que les enseña que sus malas acciones les asegurarán la libertad frente a los tormentos del Infierno."
+    },
+    {
+     "p" : "Otras tradiciones infernales conocen perfectamente la naturaleza de las entidades a las que sirven, pero no lo hacen por amor al mal. En la Antigüedad eran comunes los cultos propiciatorios: gentes que obedecían los dictados de un dios cruel para aplacarlo y evitar la desgracia, o para convencerlo de que se marchara y dejara en paz a su pueblo. Es posible que muchas de estas deidades fueran feéricas o seres mágicos, pero, como su culto implicaba actos malvados (como el sacrificio humano, un rito común para asegurar la fertilidad de los campos y apartar la mirada de las tribus vecinas), esas abominables formas de veneración se mancharon con el poder de lo Infernal, y sus adeptos se convirtieron, sin saberlo, en infernalistas. En cualquier caso, aplacar a un demonio quizá resuelva el problema a corto plazo, pero es una forma de infernalismo, pues corrompe el alma: para evitar el pecado, una persona no debe ceder ante el Diablo, sean cuales sean las consecuencias."
+    },
+    {
+     "h" : "Tradición infernal: los gnósticos oscuros"
+    },
+    {
+     "f" : "Habilidades favorecidas: Diablería, Fascinación, Encantamiento, Fantasma"
+    },
+    {
+     "p" : "De todos los grupos religiosos que fueron surgiendo durante el primer milenio, a los gnósticos es a quienes la Iglesia ha atribuido más mérito en la difusión del culto al diablo. Hay (y ha habido) muchas variedades de gnosticismo, pero casi todas comparten unas cuantas ideas clave: que el mundo es en realidad el Infierno, que la humanidad fue creada por un ángel rebelde y que el Dios aparentemente salvaje y cruel del Antiguo Testamento era en realidad el Diablo. La mayoría de los cultos gnósticos enseñan que Jesucristo es el salvador que liberará las almas humanas atrapadas en el mundo del mal y las llevará al mundo del verdadero Dios."
+    },
+    {
+     "p" : "Algunos de los cultos derivados de la enseñanza gnóstica se han convertido en religiones Divinas, como el catarismo, pues siguen venerando desinteresadamente a un solo Dios por encima de todos los demás, aunque ese Dios no se ajuste exactamente al Dios de la Iglesia cristiana. Sin embargo, hay otros muchos grupos de gnósticos aún activos en la Europa Mítica del siglo XIII que son infernales a sabiendas, con creencias basadas en una filosofía egoísta y pecaminosa. La tradición de los gnósticos oscuros la forman quienes predican que los actos pecaminosos tienen valor moral. Puede que sigan adorando a un solo Dios, pero, como fomentan los actos malvados en su nombre, son infernalistas."
+    },
+    {
+     "p" : "Un ejemplo son los ofitas, una secta gnóstica que adora a la serpiente del paraíso y la honra como símbolo de Dios en todas las cosas. Ven en los sucesos del jardín del Edén el comienzo del mundo que Dios diseñó para el hombre, y se regocijan con el pecado original, que consideran la libertad de seguir los impulsos naturales con espíritu de indagación escolástica. La serpiente del Edén liberó a la humanidad de las cadenas de su prisión sin alegría al animarla a probar el fruto del conocimiento. Enseñan que el hombre debe buscar el paraíso en la tierra siguiendo su consejo y persiguiendo todos los placeres que el mundo ofrece."
+    },
+    {
+     "p" : "Otra secta gnóstica con lazos infernales es la de los Hermanos del Libre Espíritu, nombre que quizá se tomó de los escritos de un profeta medieval llamado Joaquín de Fiore, aunque abarca muchas herejías distintas de filosofías más o menos similares. En esencia, quienes pertenecen a la tradición propugnan abandonarse a los deseos en todo, pero haciéndolo en nombre de Dios. No son simples hedonistas, sino hombres y mujeres que representan a conciencia sus fantasías más depravadas como forma de devoción religiosa."
+    },
+    {
+     "p" : "Estas filosofías derivan del principio teológico de que Dios está en todas partes, un hecho comúnmente aceptado en las creencias medievales. Dios forma por entero parte de su creación y, por tanto, según la Biblia, Dios formaba parte de todo en el jardín del Edén. Así, dicen los ofitas, Dios era parte de la serpiente, lo que hace de la serpiente una parte de Dios. Por consiguiente, Dios es la serpiente, igual que es los árboles, los animales y el hombre y la mujer hechos a su imagen: Dios es el Diablo; son una y la misma cosa, y todo lo que hace en su aspecto diabólico lo hace con un propósito sagrado."
+    },
+    {
+     "p" : "También se sigue de ahí que, si Dios forma parte de todo, todo forma parte de Dios. Así pues, cada persona es Dios. De esto, los pensadores heréticos medievales como los Hermanos del Libre Espíritu deducen que, siendo cada uno de ellos Dios, no necesitan obedecer ley alguna, pues cada cual puede percibir la verdad desde dentro. Dios no puede hacer el mal, así que nada que sientan el deseo de hacer puede ser malo. De hecho, los impulsos de lujuria, avaricia u otros pecados deben satisfacerse cuanto antes, ya que han de proceder realmente de Dios. El único mal es resistirse a esos sentimientos, puesto que son la voz del propio Dios."
+    },
+    {
+     "p" : "Estos herejes infernalistas suelen proceder de la clase instruida de los clérigos: quienes comprenden las enseñanzas de la Iglesia, pero en secreto la rechazan. Muchos son monjes o monjas. En una curiosa inversión de las costumbres cátaras, suelen practicar un ascetismo estricto como neófitos, pero una vez plenamente iniciados se les permite todo, incluidos la fornicación, la homosexualidad y el incesto (incluso sobre el altar mayor). Muchos usan la serpiente como símbolo de sus creencias, y algunos incorporan serpientes vivas a sus rituales devocionales."
+    },
+    {
+     "p" : "Quienes siguen la tradición de los gnósticos oscuros suelen usar sus maleficia para aprender más sobre el mundo que los rodea, y se dice que alcanzan una percepción extraordinaria mediante sus ritos de meditación. A pesar de los actos viles y perversos en que participan con regularidad, son por lo general introvertidos y desapasionados, y sus deseos se inclinan más hacia la ambición, el conocimiento y el poder. Los que extraen bendiciones infernales de los demonios a los que mandan son quienes más se acercan al orden perfecto que imaginó Joaquín de Fiore, pero con el tiempo los resultados son verdaderamente aterradores."
+    },
+    {
+     "caja" : "Joaquín de Fiore",
+     "p" : [
+      "Los escritos y las profecías del semilegendario Joaquín de Fiore se encuentran dispersos por toda la Europa Mítica, pero los infernalistas gnósticos les profesan una reverencia particular. Parece que fue un joven noble mundano de Calabria que se convirtió a la fe cristiana hacia 1175, cuando empezó a tener extrañas visiones proféticas sobre el futuro y el pasado tal como los describen las Escrituras. Fue ordenado sacerdote y tomó los votos de la Orden del Císter. Lo nombraron abad, contra su voluntad, del monasterio de Curazzo, pero huyó de su cargo para dedicarse a la misión que había recibido de Dios.",
+      "Sus escritos y las leyendas que crecieron a su alrededor se convirtieron en una gran masa de tradición popular. Lo que Merlín fue en el campo del romance, el abad Joaquín lo llegó a ser en el de la religión. Podía explicar todos los sentidos misteriosos de la Biblia y predecir el futuro, aunque esas profecías solían ser incoherentes. Interpretaba cada episodio del Antiguo Testamento en términos del Nuevo, y ambos en términos de la historia posterior. Cada personaje o suceso bíblico representaba a alguna persona, acontecimiento o condición del presente, o anticipaba algún estado del hombre o de la Iglesia en el futuro. De ahí enseñaba que había tres períodos del mundo: el período de la Ley o del Padre, el período del Evangelio o del Hijo y el período del Espíritu Santo.",
+      "El segundo período, que según su enseñanza comenzó con el nacimiento de Cristo, está empañado por la avaricia, la lujuria y la falsedad en la Iglesia, y por la desdicha entre el pueblo. Pero este período se acerca a su fin: calculó que en el año 1260 comenzará una nueva era, la jerarquía actual desaparecerá y una nueva orden de monjes tomará el relevo para guiar a la humanidad hacia una época muy distinta. Joaquín lo dedujo calculando que habían de pasar unas cuarenta y dos generaciones desde el nacimiento de Cristo. Llegó a esta conclusión citando la historia de Judit, de quien las Escrituras decían que había permanecido viuda tres años y medio, o cuarenta y dos meses, que son 1260 días. La Biblia dice que para el Señor un día es como un año, y por tanto el año es 1260. Esta fecha cuenta además con el apoyo de otras partes de las Escrituras, entre ellas el Libro de Daniel y el Apocalipsis de san Juan.",
+      "Las fantásticas analogías, predicciones y alegorías del abad Joaquín fueron percibidas por muchos como una condena amarga de la Iglesia y una crítica de todas las formas de religión. En la era venidera, escribió, las observancias eclesiásticas serían superfluas y los hombres vivirían en un éxtasis continuo, sin ataduras a reglas, libres para hacer lo que quisieran cuando el deseo los asaltara. Se decía que estas visiones oscurecían la enseñanza de los piadosos y mermaban la autoridad de la Iglesia en la mente de quienes las abrazaban, y los ensayos de Joaquín fueron condenados como heréticos por el IV Concilio de Letrán, trece años después de su muerte."
+     ]
+    },
+    {
+     "p" : [
+      "El párroco de una iglesia cercana a la alianza es sustituido por un hombre claramente más instruido y carismático que el anterior titular. El nuevo sacerdote es afable y un maestro inspirador, y tiene una actitud liberal hacia la magia que podría granjearle amigos entre los magi. La guía espiritual que ofrece a su rebaño es sorprendentemente libertina: sugiere con sutileza que lo que sienta bien es lo correcto, aunque nunca es abierto en su herejía y, en lo principal, se atiene a la doctrina de la Iglesia. En realidad, el sacerdote es un gnóstico oscuro. Guarda serpientes en un cesto en el sótano de su iglesia, y una de ellas es un Espíritu del Engaño disfrazado. Este demonio va corrompiendo poco a poco la parroquia con su Obsesión, y el sacerdote refuerza esas creencias con sus enseñanzas. La corrupción es un proceso lento, pero a largo plazo dará fruto: toda una parroquia de fieles corrompidos."
+     ],
+     "caja" : "Gancho argumental: una serpiente entre la hierba"
+    }
+   ],
+   "id" : "f-gnosticos",
+   "n" : "Tradiciones corruptas y los gnósticos oscuros"
+  },
+  {
+   "pags" : "134-136",
+   "bloques" : [
+    {
+     "h" : "Tradición infernal: la Hueste Pavorosa"
+    },
+    {
+     "f" : "Habilidades favorecidas: Atadura, Efusión, Encantamiento, Invocación"
+    },
+    {
+     "p" : "Muchos cuentos populares campesinos describen cómo los muertos vuelven a caminar entre los vivos, al servicio de sus amos infernales o para cometer pecados mayores que los que practicaron en vida. Estos relatos quizá nazcan de los actos de esta tradición, cuyos miembros creen que su posición en el Infierno durante la vida se traslada a su posición en el Infierno tras la muerte. Es decir, imaginan que pueden convertirse en fantasmas infernales al morir, pasando a ser en esencia demonios dentro de la jerarquía infernal, y toman medidas para asegurarlo. Por lo general, esto implica atar demonios como sirvientes, y en ocasiones incluso atarlos a sus propios cuerpos."
+    },
+    {
+     "p" : "En cierto sentido, la Hueste Pavorosa es una especie de culto infernal a los santos, en el que los miembros vivos veneran a los muertos, sacándolos del olvido y atándolos a reliquias infernales. Como los seres atados a estos objetos aún pueden usar algunos de sus poderes, aunque penalizados por el Dominio, esas reliquias parecen a menudo obrar milagros creíbles, y muchos infernalistas han hecho fortuna vendiendo falsas reliquias a poderosos nobles, monasterios e iglesias que esperaban sacar provecho de la peregrinación cristiana. La Hueste Pavorosa también invoca espíritus infernales para que habiten en sus siervos y seguidores, en apariencia para velar por ellos y comprobar que no flaquean, y para fortalecer su determinación si dudan. En esencia, sin embargo, es esclavitud, pues ata a esas desdichadas almas a la voluntad de sus amos tan seguro como a los fantasmas, de modo que no puedan huir de su dominio. Es también una forma de pago a los espíritus llamados por la Hueste, a quienes se concede una forma de vida prestada a cambio de su ayuda con los objetivos de los infernalistas de la tradición."
+    },
+    {
+     "p" : "Quizá la práctica más morbosa de la Hueste Pavorosa sea el fenómeno que con el tiempo se conocerá como la danse macabre. Poseídos por espíritus infernales y obligados por ellos a actuar contra su voluntad, grupos de personas se ven a menudo compelidos a saltar y bailar por la tierra en una macabra demostración de la prisa de la muerte. No está claro por qué los seguidores de la tradición les hacen hacer esto, pero el paso de la siniestra procesión sirve de recordatorio a los demás de que la vida es desagradable y breve, y los anima a poner fin a su sufrimiento en la tierra quitándose la vida. Muchos de quienes las ven se sienten inspirados a unirse a la danza y pronto mueren de agotamiento, y quienes no lo hacen quedan convertidos en cascarones rotos de lo que fueron, listos para ser maltratados e iniciados en la tradición. Entre sus filas puede haber también flagelantes rituales, que se azotan hasta perder el sentido en un frenesí de pasión corporal, y campesinos locos, que vagan aturdidos saqueando, incendiando y haciendo exigencias desquiciadas a la nobleza."
+    },
+    {
+     "p" : "Estas procesiones infernales son raras en el siglo XIII, aunque en 1220 ha habido dos casos notables en la memoria reciente, ambos en grandes ferias celebradas en el centro de Alemania. Según los relatos, muchos vieron el inquietante espectáculo como una forma de ascetismo piadoso, y los espectadores admiraron la entereza desapasionada de esas figuras en apariencia fanáticas. Puede que los desdichados obligados a ejecutar la danza logren evitar desesperarse de su condición y soporten de algún modo el tormento de su posesión sin perder la fe, escapando así de la condenación eterna por la gracia de Dios. Sin embargo, la Hueste Pavorosa cree que la mayoría de las personas sometidas a tales horrores acaban aceptándolos e incluso perpetuándolos, o aprovechan cualquier ocasión para poner fin a sus miserables vidas, y así se convierten en infernalistas voluntarios de la causa o en fantasmal grano para su molino impío."
+    },
+    {
+     "caja" : "Los príncipes de Mecklenburg",
+     "p" : [
+      "Los señores y las damas de la noble familia Mecklenburg —que toma el nombre de su sede principal, situada entre Rostock y Lübeck, en el norte de Alemania— fueron en tiempos príncipes de su reino. Su dinastía sorabia se halla ahora en declive, no en último lugar por su culto a un ser llamado Radegast. Los antepasados de los Mecklenburg adoraban a Radegast antes de que el cristianismo llegara a esta región, pero no está claro si Radegast fue siempre un demonio. Puede que fuera en su día un señor feérico que cambió su lealtad al Infierno, o uno de sus antepasados que obtuvo gran poder tras la muerte, o que un demonio que ahora se hace llamar Radegast lo usurpara. Sea cual sea la verdad, los príncipes de Mecklenburg siguen venerándolo, ocultos en su castillo, a salvo de la vista del resto del mundo.",
+      "El conde de Mecklenburg, Adolv, es el cabeza de familia y ahora es muy anciano: su vida se ha prolongado mucho más allá de lo que su cuerpo puede soportar gracias a las «bendiciones» de su dios (que en realidad son espíritus atados a su cuerpo que lo sustentan). El verdadero poder en el castillo lo tienen la condesa Mechthild y su hijo mayor Kaspar, de un matrimonio anterior. Adolv y Mechthild tienen otros cuatro hijos que desprecian el poder que su hermanastro tiene sobre la gestión cotidiana de la provincia, cuando ni siquiera lleva su sangre. Los cinco miembros de la segunda generación de los Mecklenburg tienen familias propias, todas adoradoras de Radegast. Además, hay varios allegados de la familia que también son devotos del demonio.",
+      "Todos los criados que viven dentro de las murallas del castillo participan en los ritos; muchos descienden de familias de largo servicio entregadas a sus amos, y la endogamia es un problema grave tanto entre los nobles como entre los plebeyos. La familia Mecklenburg tiene además sometido su dominio señorial, y aunque los campesinos susurran sobre las oscuras obras de sus señores, muchos los sirven por miedo, si bien se cuidan de atrancar las puertas cada noche. Se dice que la mayoría de los guardias del castillo ya están muertos, pero que sus cuerpos siguen en pie en sus puestos al servicio de la voluntad de sus aterradores amos, poseídos por sombras de lo que fueron.",
+      "Los Mecklenburg son todos infernalistas en alguna medida, miembros de la Hueste Pavorosa. Mechthild es la más poderosa —es extraordinariamente diestra en Invocar y Atar espíritus y tiene una Puntuación de Jerarquía de 7—, pero, para su constante fastidio, su hijo favorito ha aprendido muy poco de su saber y no muestra entusiasmo por él. Su primogénito, en cambio, es con mucho el más poderoso físicamente y ha conseguido dominar a sus hermanastros y hermanastras. Aunque Kaspar es demasiado necio para darse cuenta, Mechthild teme el día en que sus hijastros superen su paranoia y su desconfianza mutua y se alcen como uno solo contra Kaspar. Los príncipes de Mecklenburg serían un excelente enemigo para una alianza de magi. Aunque han perdido gran parte de su poder de antaño, tienen peso político suficiente —y suficiente material de chantaje— para que los personajes no puedan destruirlos con facilidad, ni siquiera quienes conozcan su naturaleza. Su poder infernal también es temible, y es una suerte para la región que la familia esté tan absorbida por las pugnas de poder entre hermanos y hermanas que su influencia no se extienda mucho más allá de los muros de su vasto castillo."
+     ]
+    },
+    {
+     "p" : [
+      "Miklos es el hijo ilegítimo de uno de los Mecklenburg; lo desprecian porque se niega a participar en el culto a Radegast y en los ritos de la Hueste Pavorosa, pero no abandona el castillo porque su madre está retenida allí como rehén. Ella perdió el juicio hace mucho, tras presenciar demasiadas cosas en sus muchos años de sierva. Miklos ronda ahora los veinte años y es propenso a hacer largas excursiones fuera del castillo. Miklos también tiene el Don y posee el potencial de ser un gran magus a pesar de su trasfondo manchado. Si un magus descubre a Miklos, podría tomarlo como aprendiz sin darse cuenta de que viene con mucho equipaje. Una vez que los Mecklenburg descubran adónde ha ido su hijo errante, sin duda querrán recuperarlo."
+     ],
+     "caja" : "Gancho argumental: la oveja blanca"
+    }
+   ],
+   "n" : "La Hueste Pavorosa",
+   "id" : "f-hueste"
+  },
+  {
+   "n" : "Los mulhidun",
+   "id" : "f-mulhidun",
+   "bloques" : [
+    {
+     "h" : "Tradición infernal: los mulhidun"
+    },
+    {
+     "f" : "Habilidades favorecidas: Ablación, Atadura, Dominar, Invocación"
+    },
+    {
+     "p" : "Al norte de la ciudad persa de Mosul, y en las tierras ocupadas por los selyúcidas al este del Imperio bizantino, hay un extenso grupo de adoradores del diablo muy temido por los seguidores del islam. Según la leyenda, adoran a un shaitán (demonio) que los ha engañado haciéndoles creer que es el verdadero gobernante del mundo. No niegan, sin embargo, que Dios hiciera el mundo; lo consideran meramente un artesano, igual que un herrero que fabrica una espada no puede ser considerado un guerrero."
+    },
+    {
+     "p" : "Los mulhidun (en singular, mulhid) veneran a Enais, el Ángel Pavo Real, como la salvación de la humanidad. Enais apagó los fuegos del Infierno y liberó a la humanidad de su esclavitud. Pero en esa tarea liberó también a los demonios del Infierno, y es deber de los mulhidun ejercer control sobre esos espíritus, obligándolos a trabajar como siervos del hombre para impedir que obren el mal. Mediante el poder del Ángel Pavo Real y sus siete deidades subsidiarias (una por cada planeta), los mulhidun invocan y controlan demonios, y los ponen a trabajar."
+    },
+    {
+     "p" : "Por desgracia, una religión que promueve el trato regular con demonios es por definición corrupta, y al seguir la blasfemia de Enais los mulhidun se han corrompido hasta convertirse en una tradición infernal. En lugar de destruir a los demonios por el bien de toda la humanidad, usan su poder sobre ellos con fines egoístas. En lugar de buscar la salvación del espíritu, buscan la comodidad del cuerpo. Se benefician de su trato con los demonios, y eso los hace malvados. Los mulhidun son el coco de las tribus musulmanas que habitan en las colinas de Persia y Armenia. Son el origen de muchos cuentos populares sobre hechiceros malvados que atormentan a tribus temerosas de Dios por pura malicia y que roban vírgenes para sus ritos impíos. La mayoría de los mulhidun son sectarios que veneran al Diablo bajo la forma del Ángel Pavo Real, y en su nombre estudian y practican Poderes infernales que invocan y controlan demonios. No todos los mulhidun usan los demonios para el mal, por supuesto, pero la mayoría los emplea con fines egoístas. Por ejemplo, una tribu mulhid podría tener demonios esclavizados que labran sus campos, escardan los cultivos y realizan trabajos manuales como acarrear agua y construir casas."
+    },
+    {
+     "p" : "Hay dos razones por las que el Infierno permite que continúe esta servidumbre. En primer lugar, al fomentar la pereza entre las tribus mulhid, estas no tienden a buscar la salvación, y aumenta la propensión al pecado de la autocomplacencia. Además, la tentación de usar a los demonios para actos de venganza se vuelve muy grande. En segundo lugar, los mulhidun prosperan en estas tierras duras gracias al apoyo demoníaco, lo que solo sirve para aumentar los celos entre los mulhidun y los musulmanes. El resultado de esos celos es la inestabilidad local y los crímenes de envidia y violencia. Cada pocos años (a menudo cuando las cosas van especialmente mal, como durante una hambruna o una sequía), la comunidad musulmana decide librarse de la amenaza mulhid. Estas yihades las mueven más la codicia y los celos que la piedad, y así la tribu musulmana cae en la trampa del Infierno."
+    },
+    {
+     "p" : "Todos los mulhidun son considerados infernalistas, aunque en una comunidad dada quizá solo haya un puñado de verdaderos hechiceros. Como son capaces de atar demonios a amuletos impíos que al menos parecen otorgar control sobre los esclavos demoníacos, muchos forasteros piensan erróneamente que todos ellos tienen el poder de mandar a los demonios que los sirven."
+    },
+    {
+     "caja" : "Los verdaderos mulhidun",
+     "p" : [
+      "Los yezidíes o yazidíes son miembros kurdos de una pequeña religión de Oriente Próximo que combina elementos del zoroastrismo, el maniqueísmo y el islam con creencias locales preislámicas y unas pinceladas de otras religiones. Se llaman a sí mismos dasin; el nombre yezidí deriva de la palabra pahlavi yazd, que significa «ángel». La mayoría de los yezidíes viven en Irak, pero hay otras comunidades en Siria, Turquía, Irán, Georgia y Armenia.",
+      "En todas las regiones, los yezidíes han sido oprimidos como adoradores del diablo, pues enseñan que Malak Ta’us, el Ángel Pavo Real, se rebeló contra Dios y destruyó su Creación. Sin embargo, creen también que el Ángel Pavo Real se arrepintió de sus pecados y recreó el mundo que había destruido. Sus lágrimas sirvieron para apagar los fuegos del Infierno.",
+      "Los yezidíes son exclusivos y no se casan fuera de su comunidad, ni siquiera con otros kurdos; tampoco aceptan conversos a su religión. Prohíben vestir de azul oscuro y comer lechuga y habas. Sus textos sagrados son el Libro de la Revelación y el Libro Negro, propios de su religión. El miércoles es el día sagrado de los yezidíes, pero el sábado es el día de descanso. El castigo más duro que imponen las comunidades yezidíes es la expulsión, que equivale también a la excomunión, pues el transgresor queda separado del alma de su pueblo.",
+      "En 1162, el jeque Adii ibn Mustafa reformó radicalmente la religión, y quienes profesan esa fe lo consideran un santo. Los mulhidun que se presentan aquí podrían haber surgido de una secta herética anterior a la reforma, pero no pretenden retratar a los adeptos de la fe yezidí."
+     ]
+    },
+    {
+     "p" : [
+      "Los mulhidun se cuentan entre los demonólogos más versados y poseen vasta información sobre el Reino Infernal, incluidos muchos grimorios llenos de Nombres Verdaderos de demonios. Los magi que ansíen descubrir información sobre un demonio concreto podrían verse impulsados a rastrear a un experto mulhid. Sin embargo, distinguir a un mulhid honrado de uno corrupto puede resultar una tarea difícil."
+     ],
+     "caja" : "Gancho argumental: el demonólogo erudito"
+    }
+   ],
+   "pags" : "136-137"
+  },
+  {
+   "n" : "Tradiciones herméticas: los Damhadh-Duidsan",
+   "id" : "f-damhadh",
+   "bloques" : [
+    {
+     "h" : "Tradiciones herméticas"
+    },
+    {
+     "p" : "La Orden de Hermes no es inmune a las artimañas del Diablo, y de hecho han aparecido en la organización, a lo largo de los años transcurridos desde la Fundación, muchos ejemplos de magi que practican el diabolismo y una magia manchada por lo Infernal. En general, a los demonios les encanta corromper a los hechiceros, porque los magi ya poseen poder mágico suficiente para convertirse en armas poderosas al servicio de los objetivos del Infierno, y suelen estar sedientos de aún más poder, de modo que es fácil tentarlos. Además, los magi evitan por lo general el Reino Divino, lo que los hace poco proclives a buscar el arrepentimiento, y a menudo son susceptibles al pecado del orgullo, lo que los hace aún menos propensos a decidir que lo necesitan. En conjunto, los magi son excelentes blancos para la corrupción infernal."
+    },
+    {
+     "p" : "Cuando un grupo de magi con objetivos y trasfondos similares se reúne con regularidad para practicar sus Artes y enseñarse magia unos a otros, se llama societas hermética, y las tres societates que siguen atraen a menudo a magi y otros personajes asociados a la Orden de Hermes que son particularmente susceptibles a la corrupción del Reino Infernal. La mayoría de los Tribunales probablemente no consideraría crimen hermético el mero hecho de pertenecer a un grupo así —ya se base en un linaje infernal, en un Culto de Misterio malvado o en una filosofía inmoral—, pero estos personajes deben esperar que sus sodales y los Quaesitores los traten con suspicacia y los vigilen con atención en busca de señales de actividad infernal si su afiliación llega a ser ampliamente conocida."
+    },
+    {
+     "h" : "Societas infernal: los Damhadh-Duidsan"
+    },
+    {
+     "f" : "Habilidades favorecidas: Consumición, Encantamiento, Maldición, Cambio de forma"
+    },
+    {
+     "p" : "Cuando Pralix lideró su cruzada en las islas británicas para aplastar a Damhan-Allaidh la Araña, se le unió un hechicero de los setos gaélico llamado Damhadh-Duidas (DAH-vi-du-ÍD-as, aproximadamente «escritor de malicia»), que procedía de algún lugar de las islas británicas y descendía de la misma tradición mágica que Damhan-Allaidh. Tallando extrañas runas en árboles y piedras, o escribiendo esos símbolos en su rostro y brazos con tiza o cenizas, podía maldecir a sus enemigos y robarles la vida, curándose a sí mismo e infligiéndoles terribles heridas a cambio."
+    },
+    {
+     "p" : "Muchos piensan que Damhadh-Duidas se unió a la Ordo Miscellanea con la intención de traicionarlos como agente de Damhan-Allaidh. Si fue así, nunca tuvo ocasión, quizá porque Pralix no se fiaba de él y lo vigilaba de cerca, obligándolo a demostrar su lealtad cuando importaba. Ganaron dos batallas de forma decisiva gracias a sus esfuerzos, pero no participó en la ofensiva final contra Damhan-Allaidh (muchos piensan que se debió a que Pralix lo mantuvo en reserva y él no tuvo oportunidad de hacer nada contra ella), de modo que su traición nunca llegó a producirse."
+    },
+    {
+     "p" : "A pesar de su dudosa lealtad, las acciones de Damhadh-Duidas le granjearon el respeto de sus aliados, y entró en la Orden de Hermes como parte de la nueva Casa Ex Miscellanea. Prestó el Juramento con los demás y regresó a Britania. Allí instruyó a dos aprendices, continuando su tradición mágica como un linaje esotérico dentro de la Orden, enseñándoles sus secretos sin revelar su naturaleza infernal. Siempre albergó, sin embargo, un profundo rencor hacia Pralix, y muchos creen que fue en última instancia el responsable de su muerte."
+    },
+    {
+     "p" : "Los pocos miembros de la societas que aún practican el diabolismo de su antepasado lo hacen en secreto, pues no se sabe en general que Damhadh-Duidas fuera infernalista. Los personajes que pertenecen a la tradición probablemente saben que proceden de un linaje manchado, pero los magi de Ex Miscellanea suelen tener mala fama de todos modos, y puede que no sepan con certeza cuáles de sus hermanos y hermanas son infernalistas y cuáles no. Muchos de los magi de este linaje no desean asociarse con los miembros diabólicos de su familia hermética; no estudian las Habilidades favorecidas que forman parte de los maleficia y se esfuerzan mucho por dejar atrás los vestigios de su pasado infernal."
+    },
+    {
+     "p" : "La Sangre de Gigantes es muy común en la tradición —tanto Damhan-Allaidh como Damhadh-Duidas descendían de los gigantes, según la leyenda, y aunque Damhadh-Duidas no manifestó esta Virtud, muchos de sus seguidores proceden de la misma estirpe—. También se dice que aún viven en las tierras más al norte —en Escocia, Escandinavia e Islandia— otros hechiceros no herméticos que descienden de una tradición mágica similar y que también tienen sangre de gigantes. Para diseñar un magus de la tradición de los Damhadh-Duidsan, usa la plantilla de personaje de Ex Miscellanea, tomando Maña con Corpus, Condición necesaria (runas) y, para tus Virtudes y Defectos gratuitos, Cambio de forma, Sangre de Gigantes o Encantamiento. Para un personaje sin el Don que descienda de la misma raza de gentes, podrías diseñar un compañero con una o más de las Habilidades favorecidas de la tradición, o incluso un Compañero mítico con la plantilla de Diabolista (véase el Capítulo 10: Los maleficia)."
+    },
+    {
+     "p" : [
+      "El ogam (se pronuncia OH-yam) es una forma de escritura arcana que practican los Damhadh-Duidsan y otros hechiceros descendientes de tradiciones gaélicas, caracterizada por trazos cortos a lo largo de una línea vertical larga, con cada letra representada por uno a cinco trazos dibujados muy juntos. Quienes escriben con ella suelen tallar las runas en palos cortos, o dibujarlas en el suelo o en su propio cuerpo. La escritura ogam tiene fama de mística, pues la gente corriente solo la ha visto normalmente en lápidas o tablillas de maldiciones, y su origen es desconocido. Algunos piensan que es autóctona de las islas británicas, mientras que otros creen que se basa en el alfabeto romano o en alguna otra forma de escritura de aún más lejos.",
+      "Todos los Damhadh-Duidsan aprenden a inscribir conjuros con este sistema de escritura, y no se necesitan Habilidades especiales para representar ese conocimiento, aparte de una puntuación de al menos 2 en una Lengua, que sirve para pronunciar las letras. No es una escritura muy complicada, pues los Damhadh-Duidsan suelen inscribir solo nombres y fechas sencillos, de modo que los requisitos de puntuación de Habilidad son menos estrictos que para escribir libros."
+     ],
+     "caja" : "La escritura ogam"
+    },
+    {
+     "p" : [
+      "Un personaje que pertenece al linaje de Damhadh-Duidas empieza a experimentar poderosas visiones de ira y desprecio, junto con la imagen de una gran araña atrapada dentro de un bloque de hielo. Mientras observa, el hielo empieza a derretirse y pronto la criatura queda libre, alzándose sobre una gran riada que se estrella hacia él. Habla directamente a su mente: «Soy la Araña, y me conoces. Tienes dos opciones: unirte a mí y expiar la traición cometida por tu antepasado, o estar entre los primeros en caer cuando me alce de mi prisión y recupere mi poder. Voy a por ti, traidor, de eso puedes estar seguro, pues nos unen lazos más fuertes que la sangre y más apretados que la muerte». Siguen una serie de imágenes, entre ellas una piedra negra con lo que parece una runa ogam grabada en su cara y una gran serpiente con colmillos que excava a través del centro de la tierra.",
+      "La investigación de estas inquietantes visiones solo lleva a descubrir que todos los Damhadh-Duidsan las han estado experimentando periódicamente. Otros hechiceros de los setos originarios de las islas británicas podrían recibirlas también, especialmente cualquier magus descendiente hermético de los miembros originales de la Ordo Miscellanea. La Araña es obviamente Damhan-Allaidh, que —al parecer— no fue vencido del todo, y para detener las visiones el personaje debe intentar descubrir qué fue de él tras la batalla del año 814. ¿Quizá las imágenes de la piedra y la serpiente sean pistas que conducen a su último lugar de reposo?"
+     ],
+     "caja" : "Gancho argumental: la telaraña de la Araña"
+    }
+   ],
+   "pags" : "137-138"
+  },
+  {
+   "pags" : "139",
+   "bloques" : [
+    {
+     "h" : "Societas infernal: la Ordo Vagorum"
+    },
+    {
+     "f" : "Habilidades favorecidas: Consumición, Corrupción, Libertinaje, Psicomaquia"
+    },
+    {
+     "p" : "La Iglesia afronta en el siglo XIII un importante problema social y disciplinario causado por el floreciente intelectualismo y el auge de las universidades. Estas instituciones han producido un verdadero ejército de clérigos tonsurados a quienes un exceso de estudios ha echado a perder para el trabajo manual pero que, tras ser despedidos de la escuela y no hallar un beneficio, en lugar de regresar a la clase campesina adoptan la vida degradante de los cómicos y juglares ambulantes, mientras siguen reclamando la limosna y los privilegios del derecho canónico debidos al clero."
+    },
+    {
+     "p" : "Desde luego, este es un comportamiento pecaminoso; es perdonable, pero sigue siendo malo, y sin embargo los vagantes («vagabundos») que lo practican rara vez buscan perdón. Criticados por la jerarquía religiosa por sus costumbres poco cristianas, muchos de estos estudiantes mendigos han formado su propia orden religiosa, la Ordo Vagorum («la Orden de los Vagabundos»), con sus propias reglas, concilios, cánones y credo, todo en burla del clero regular. La mayoría de estos vagantes son bufones inofensivos, pícaros y satíricos que se deleitan burlándose de la organización que tan poco los estima, y publican canciones y poemas que parodian la liturgia en burlesco para entretener al pueblo llano. Este tipo de infernalista de nivel inicial se entrega con facilidad al hedonismo y a los placeres de la carne, y responde al nombre de «goliardo», un título cuyo origen ya está enturbiado por el mito, pero que generalmente se cree que se refiere a un hedonista del siglo X conocido como el obispo Golías."
+    },
+    {
+     "p" : "Su sociedad secreta está estructurada de forma similar a las recién surgidas órdenes mendicantes, con un obispo o «archiprimado» que supervisa a todos los vagabundos itinerantes de una amplia zona y que es responsable de la poca organización que requiere su orden. Estos infernalistas veteranos son quienes enseñan los maleficia a los iniciados en su conventus. Usan esos Poderes para mejorarse a sí mismos, para dar un «buen» ejemplo a los demás y para hacer más atractivos sus modos de vida. También hacen cuanto pueden por que la Iglesia parezca necia y aburrida, difundiendo el mensaje de que la religión es restrictiva, tediosa e intolerante. Después demuestran que el infernalismo es divertido y amistoso, y que todo tipo de cosas que los curas dicen que están mal son en realidad muy buenas para uno. El juego, la bebida, el sexo y el canto son pasatiempos deliciosos que deberían disfrutarse más a menudo, dicen. Relájate, suéltate el pelo y deja que el Diablo te ofrezca un espectáculo. La Ordo Vagorum es sumamente moderna en la Europa Mítica, pues solo se ha convertido en una organización reconocible en los últimos cincuenta años aproximadamente. En 1220 hay esencialmente tres «capítulos»: la orden central de París, que se ha extendido por la mayor parte del norte de Francia; un grupo menor llamado Vagi Scholares («escolares errantes») centrado en Austria y las marcas orientales de los Alpes; y un clan de vagantes del norte de Italia que a veces se llama los Eberhardini. Con todo, todos estos infernalistas son extremadamente móviles y a menudo viajan adonde los lleva el capricho, solos o incluso en grupos de cómicos ambulantes."
+    },
+    {
+     "p" : "La orden vagabunda tiene lazos muy laxos con la Orden de Hermes, a través de los muchos Gorras Rojas que se han unido a los goliardos como una societas Mercere (véase Houses of Hermes: True Lineages, página 93, para más detalles), aunque ninguno de los dos grupos se relaciona con el otro a sabiendas. Entre la chusma circulan algunas leyendas e indicios sobre una orden secreta de hechiceros que velan por ellos, pero tanto los Gorras Rojas como los vagantes infernalistas creen que esas pistas se refieren a ellos mismos, y por eso ven poco motivo para investigarlas más. Aun así, cuesta creer que dos grupos con el mismo nombre y el mismo origen puedan coexistir en la misma parte del mundo sin alguna asociación entre sí, así que quizá haya realmente más en su relación de lo que parece a simple vista."
+    },
+    {
+     "p" : "Tanto los vagantes que son Gorras Rojas como los que no lo son deben seguir los requisitos para unirse a los goliardos presentados en Houses of Hermes: True Lineages. Es decir, deben tomar Letrado o Instruido, y tener alguna Compulsión pecaminosa. También deben tener una Virtud o un Defecto que explique su trasfondo infernal, como Pasado Diabolista o Erudito del Infernal, y pueden tomar como Virtudes durante la creación de personaje cualquiera de las Habilidades favorecidas enumeradas arriba. Para un magus vagante, el personaje debería pertenecer a la Casa Mercere o a la Casa Jerbiton, esta última concebida con fuertes lazos con las universidades."
+    },
+    {
+     "p" : [
+      "Si es cierto, como se dice a menudo entre los Mercere, que Golías fue un Gorra Roja que vivió con los infernalistas en Fudarus, puede que ya sea demasiado tarde para impedir que la Casa se corrompa. Si estos Gorras Rojas infernalistas son un fenómeno localizado, los Gorras Rojas veteranos podrían estar dispuestos a denunciarlos y verlos sometidos a una Marcha de Magi, pero si se han extendido por toda la Orden quizá convenga a los intereses de la Casa mantenerlos en secreto y ocuparse de ellos internamente, ya que su descubrimiento por las demás Casas sumiría su organización en el caos. Han visto cómo tratan los magi a otros acusados de tales crímenes, como los diabolistas Tytalus y, sobre todo, los Diedne, y podrían creer que este escándalo conduciría a su deshonra, disolución y posiblemente incluso ejecución. No pueden permitir que eso ocurra, así que, en cambio, podrían empezar a distanciarse de los goliardos, quizá sugiriendo con discreción que se les permita unirse a la Casa Jerbiton.",
+      "Supongamos que los miembros locales de la Casa Mercere conocen el problema y ya han empezado a ocuparse de él cuando los personajes tropiezan sin querer en medio de todo. De algún modo descubren que un Gorra Roja que visita su alianza es un infernalista —quizá mientras interpreta una canción picante, un personaje sensible a lo Infernal siente la presencia de poderes malignos—. Suponiendo que esta revelación los lleve a contárselo a alguien de la organización de la Casa Mercere, ¿cómo reaccionarán cuando los demás Gorras Rojas de la zona se les acerquen y les rueguen que ignoren los crímenes de su descarriado hermano por el bien de la Orden?"
+     ],
+     "caja" : "Gancho argumental: una casa de mala fama"
+    }
+   ],
+   "n" : "El Ordo Vagorum",
+   "id" : "f-vagorum"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Societas infernal: las Brujas de Tesalia"
+    },
+    {
+     "f" : "Habilidades predilectas: Magia Ctónica, Dominar, Mal de Ojo, Invocación"
+    },
+    {
+     "p" : "Cuando los primeros magi herméticos empezaron a buscar hechiceros exóticos que se unieran a su nueva Orden de Hermes, la mayor resistencia la encontraron en Tesalia, en lo que más tarde sería el Tribunal de Tebas. Las Tesalianas originales eran adoradoras reclusas de siniestros dioses del inframundo; practicaban la hechicería y la nigromancia, y sabían lanzar potentes maldiciones sobre sus enemigos. Los hechiceros herméticos que fueron a buscarlas no lograron vencer a los espíritus que guardaban sus moradas, semejantes a tumbas, y acabaron viéndose obligados a abandonar la campaña."
+    },
+    {
+     "p" : "Nunca ingresaron en la Orden, y todavía sobrevive hoy en la región un pequeño número de estas Tesalianas «salvajes», llamadas «Hijas de Erictón» por los magi que saben de ellas. Moran en los montes Cambunios, en la frontera norte de Tesalia, donde pueden desplazarse con rapidez y sin esfuerzo entre los portales que conducen a regiones feéricas y sus cuevas en los acantilados. Sus costumbres son paganas, pero sus ritos son intrínsecamente egoístas y están llenos de oscura malicia, de modo que la línea que separa sus prácticas del culto a los demonios es muy fina. La mayoría tiene Poderes Infernales y se las considera, por tanto, infernalistas."
+    },
+    {
+     "p" : "Cuando los representantes de Ex Miscellanea llegaron a Grecia casi cien años después, unas cuantas de estas brujas salieron de sus cuevas y aceptaron prestar el Juramento para formar parte de la más reciente de las Casas. Los estragos de la guerra y el avance del Dominio habían ido minando sin pausa su poder, y aunque se habían negado a ingresar en la Orden bajo el estandarte de uno de los Fundadores, una vez que podían hacerlo sin jurar lealtad a ningún magus en particular, muchas se mostraron más dispuestas a aceptar las condiciones."
+    },
+    {
+     "p" : "También pueden encontrarse por toda Europa Mítica otras tradiciones con prácticas muy parecidas a las de las brujas de Tesalia. En las tierras paganas del Tribunal de Novgorod, por ejemplo, hay un grupo de chamanes primitivos conocidos como los Volkhvy, y unos pocos de ellos (los «Koldun») han abandonado sus costumbres paganas para dedicarse a la hechicería. Los magi modernos podrían especular con que los hechiceros proscritos de la Casa Diedne estaban igualmente contaminados, y que quizá su legendaria destreza con los hechizos espontáneos se debía a la naturaleza ctónica de su magia. Trianoma era de Tesalia, y su hermana Veia robó algunos de los secretos de Bonisagus y huyó, tal vez para fundar en otro lugar su propio linaje mágico. Y algunas Tesalianas han procurado distanciarse de sus homólogas griegas y se han extendido a otros Tribunales y Casas que las acepten."
+    },
+    {
+     "p" : "Algunas Tesalianas siguen en contacto con sus hermanas que no ingresaron en la Orden, lo cual suele hacerlas objeto de grandes sospechas de diabolismo. Los Quaesitores y Hoplitas que conocen a las Hijas consideran demoníaca y malvada su historia de nigromancia, y las tienen por enemigas manifiestas de la Orden. Sin embargo, para algunas magas tesalianas las recompensas de mantener relaciones con estas brujas compensan con mucho los riesgos, pues, al pertenecer a la misma tradición infernal, pueden aprender sus Habilidades Sobrenaturales sin penalización. Por supuesto, sostienen con firmeza que no hacen tal cosa, que todos sus Poderes están asociados al Reino de la Magia o al Reino feérico, y que no practican infernalismo de ninguna clase."
+    },
+    {
+     "p" : "Las Tesalianas de Ex Miscellanea deberían empezar con Afinidad con Vim, Invocación y Magia Dolorosa como Virtudes y Defectos gratuitos. También pueden aprender Magia Ctónica durante su aprendizaje, igual que las brujas que pertenecen a otras Casas. Las Hijas de Erictón, personajes pensados como compañeros o compañeros míticos, deben diseñarse como los Maestros de Espíritus (arriba), aunque además deberían tomar Dominar y Mal de Ojo durante la creación del personaje."
+    },
+    {
+     "p" : [
+      "«La salvaje Erictó… dirigió su arte corrupto hacia nuevos ritos. Para ella era un crimen poner su cabeza de muerte bajo el techo de una ciudad, al amparo de los dioses del hogar. Habitaba sepulcros abandonados y se apoderaba de las tumbas tras expulsar a las sombras. Era bienvenida a los dioses del Erebo. Ni los dioses ni el seguir con vida le impedían escuchar las asambleas de los muertos silenciosos ni conocer las moradas estigias y los secretos del sepultado Dis. El rostro de la impía mostraba una repugnante y consumida decrepitud. Su horrible cara cargaba con una palidez estigia y unos mechones sin peinar. El cielo luminoso no la conocía. Pero si la tormenta y las nubes negras borran las estrellas, la Tesalia sale entonces de las tumbas desnudas e intenta capturar los rayos de la noche. Quema las semillas de un campo fértil de trigo con solo pisarlas, y con su aliento destruye brisas que antes no eran portadoras de muerte. No reza a los dioses; no invoca el auxilio de ningún poder con un himno suplicante; nada sabe de entrañas favorables. Se deleita encendiendo fuegos fúnebres sobre los altares, con el incienso que ha robado de la pira encendida. Los dioses le conceden todo ruego criminal a la primera petición, y temen oír su segundo conjuro. Entierra en la tumba almas que todavía viven y gobiernan sus miembros, mientras la muerte alcanza, a su pesar, a aquellos a quienes los hados aún deben años de vida. Hace dar la vuelta al cortejo y trae de vuelta el funeral desde la tumba. Los cadáveres escapan a la muerte. Arrebata de en medio de las piras las cenizas humeantes de los jóvenes, junto con sus huesos ardientes. Recoge la misma antorcha que sostuvieron los padres, los restos del féretro funerario que revolotean en el humo negro, las ropas al deshacerse en pavesas y las cenizas que huelen a miembros quemados. Pero cuando los cadáveres se conservan en sarcófagos de piedra, cuya acción les drena la humedad más íntima y seca los cuerpos, extraída la corrupción de la médula, entonces ejerce ávidamente su crueldad sobre todos los miembros. Hunde las manos en los ojos y se deleita en haber excavado las bolas heladas. Roe las uñas pálidas de la mano reseca. Rompe con las mandíbulas el lazo y sus nudos dañinos. Tironea del ahorcado y raspa las cruces. Desgarra las entrañas azotadas por las tormentas y la médula de los huesos asada por los rayos del sol. Toma el clavo de hierro que atraviesa las manos, la negra materia corrupta que corre por los miembros y la baba cuajada. Se cuelga de los músculos que resisten a su mordisco. Y, si un cuerpo yace en terreno descubierto, ocupa su puesto a su lado antes de que lleguen las fieras y las aves de carroña. No desea segar los miembros con un cuchillo ni con sus propias manos. Más bien espera a que los lobos lo muerdan para arrebatarles los pedazos de las fauces aún secas. Sus manos no dudan en degollar si se requiere sangre viva, de la que brota primero al abrirse una garganta, y sus mesas fúnebres exigen entrañas todavía palpitantes. Se arrancan niños de un vientre abierto en canal, no como quiso la naturaleza, para depositarlos sobre ardientes altares. Siempre que necesita sombras crueles y descaradas, ella misma fabrica los espectros. Toda muerte humana le sirve de algo. Arranca del cuerpo de un joven la mejilla lozana. Corta con la mano izquierda el mechón del adolescente moribundo. A menudo también, en el funeral de un pariente, la espantosa Tesalia se abalanza sobre sus miembros, queridos para ella como son, y, mientras estampa besos en ellos, le arranca trozos de la cabeza. Con los dientes abre la boca, helada y cerrada, y, mordiendo la punta de la lengua que se adhiere a la garganta seca, vierte murmullos entre los labios fríos y envía órdenes secretas y criminales a los espectros estigios.",
+      "— la Farsalia de Lucano, 6:507, escrita en el año 65 d. C."
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : [
+      "En el mundo antiguo, las Tesalianas eran bien conocidas por practicar una forma de hechicería llamada «hacer descender la luna», una especie de magia sexual practicada casi en exclusiva por las brujas. En la literatura se la representa con brujas que bailan desnudas en la oscuridad y luego capturan literalmente la luna y la arrastran hasta la tierra, con el fin de inspirar una atracción erótica antinatural. Este proceso volvía la luna pálida o roja como la sangre, e incluso podía quitarla del cielo durante un breve tiempo. Lo que hacían exactamente se ha perdido en la oscuridad de las edades; algunos escritores medievales sugieren que las brujas predecían los eclipses, otros creen que los provocaban, y otros sostienen que afectaban a la luna de un modo más literal, libres de la incapacidad de la magia para penetrar la esfera lunar.",
+      "Con su hechicería Infernal de hoy, las brujas practican una versión muy distinta del «crimen tesaliano» (como suele llamarse a hacer descender la luna). En lugar de manipular la luna física, su rito hace descender a Selene, una súcubo que lleva el nombre de la diosa griega y que todas las Hijas saben invocar. Se ordena a Selene que use sus poderes para seducir al hombre objeto del deseo de la bruja que la invoca. Después, la bruja o bien instruye al demonio para que adopte la forma de ese hombre y copule con ella como lo hizo con él, saciando su lujuria y quizá quedando embarazada de su semilla; o bien le ordena regresar al cielo, dejando tras de sí una sustancia espumosa llamada virus lunare («jugo de luna») que puede recogerse de la tierra y de las plantas que hay bajo ella. Este líquido se trata como una Conexión Arcana con el hombre al que sedujo, y dura un mes.",
+      "Un uso corriente de esta inusual cosecha es la fabricación de kolossoi, muñecos o figurillas empleados en maleficios de venganza. Estos muñecos se hacen normalmente con una gran variedad de materiales: la cera, la lana y la masa son los más comunes, aunque el plomo, el bronce y la arcilla duran más. Si el virus lunare se añade a la mezcla antes de moldear el muñeco, este se convierte en una Conexión Arcana fija, que dura mientras la figurilla esté entera y siga siendo reconocible como el objetivo. Este proceso es Mágico, no Infernal, aunque, por supuesto, el muñeco puede usarse con fines Infernales."
+     ],
+     "caja" : "Hacer descender la luna"
+    },
+    {
+     "caja" : "Gancho argumental: la mala semilla",
+     "p" : [
+      "A una de las Hijas de Erictón le nace un niño nueve meses después de participar en los ritos de hacer descender la luna, y se descubre que ha sido bendecido con el Don. Ella deja al niño con una de sus hermanas tesalianas, una maga de la Orden de Hermes, con la esperanza de que se críe como hechicero hermético. Sin embargo, el Don del niño es Falso, resultado de las maquinaciones diabólicas que condujeron al embarazo de la bruja, y el niño crecerá con una forma de magia impía. Los demonios esperan manipular con el tiempo al joven aprendiz hasta hacerlo caer en el infernalismo, y obtener así un agente entre los hechiceros de la región. Este trasfondo puede combinarse con las reglas de los personajes manchados (véase el capítulo 9: «Personajes infernales») para crear un concepto de personaje interesante para un magus novel."
+     ]
+    }
+   ],
+   "n" : "Las brujas de Tesalia",
+   "id" : "f-tesalia",
+   "pags" : "140-142"
+  },
+  {
+   "id" : "f-creditos",
+   "n" : "Colaboradores",
+   "bloques" : [
+    {
+     "h" : "Colaboradores"
+    },
+    {
+     "p" : "Erik Dahl escribe código, música y, por supuesto, suplementos de Ars Magica en la tierra de Davis, California. Allí tiene un hogar feliz que comparte con su encantadora esposa, lo cual hace que le resulte un tanto forzado escribir sobre maldad, corrupción, dolor, miseria y todo el divertido material de juego que contiene este libro. Así que, mientras lo leéis, fingid, por favor, que es un alma atormentada encadenada a un escritorio ardiente, azotada sin piedad por su insensible editor de línea, rodeada por un círculo de demonios que alternativamente lo increpan y lo desprecian por el último libro en el que tuvo algo que ver, lamentando cada día haber firmado con su nombre aquel contrato Infernal."
+    },
+    {
+     "p" : "Dedicatoria: A mi cuñado Thomas, el hombre más deliciosamente malvado que conozco."
+    },
+    {
+     "p" : "Timothy Ferguson apareció brevemente para describir unos cuantos demonios y explicar la corrupción de los jóvenes. Luego se marchó, diciendo algo sobre «serpientes» y «cactus». Quiere dar las gracias a los otros dos autores por dejarle meterse en su libro."
+    },
+    {
+     "p" : "El Nombre Verdadero de la desafortunada criatura conocida como Mark Shirley solo lo buscan aquellas almas temerarias que desean modelos individuales de redes sociales y epidémicas. Se le puede interrogar sobre la biología de los mesodepredadores, la literatura nórdica, la teoría de grafos y la lengua de signos británica, y además talla efigies de madera. Cuando se vuelve demasiado aburrido, se le puede devolver a su lugar de origen con música pop y remolacha."
+    },
+    {
+     "p" : "Dedicatoria: De LMS, a Azazael, cuyo pedantismo me hizo malvado; y a B.Z. Bub, cuyos juegos de palabras me obligaron a seguir siendo malvado solo para castigarlo."
+    },
+    {
+     "c" : "Sobre los autores"
+    },
+    {
+     "p" : "Jason Cole asistió dos años a la Academy of Art de San Francisco antes de aceptar una doble beca en el Center for Creative Studies de Detroit. Actualmente cursa el máster en Ilustración del F.I.T."
+    },
+    {
+     "p" : "Kelley Hensing (www.wickiearts.com) se graduó en la Rhode Island School of Design. Crear criaturas y personajes mitológicos es uno de sus temas favoritos. Entre sus fuentes de inspiración están los mitos, los cuentos de hadas y los textos religiosos."
+    },
+    {
+     "p" : "D. Malachi Penney os invita a ver más obras suyas en la red mundial en www.pen-paper.net/artgallery/Malachi/."
+    },
+    {
+     "p" : "Brad McDevitt (www.bradleykmcdevitt.net), veterano de 17 años en el arte de los juegos, ha trabajado para todo el mundo, desde TSR hasta Pinnacle. Vive en Ohio con su esposa Jessica."
+    },
+    {
+     "p" : "Grey Thornberry (www.greystudio.com) es un ilustrador autodiagnosticado (y automedicado) afincado en Brooklyn, Nueva York. «Sobre el arte diría que pocas cosas hay más importantes que una línea bien trazada; sobre mí, que la cafeína es lo único que se interpone entre yo y la persona malvada que realmente soy.»"
+    },
+    {
+     "c" : "Sobre los ilustradores"
+    }
+   ],
+   "pags" : "143"
+  }
+ ],
+ "fuente" : "«Realms of Power: The Infernal» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)"
+}

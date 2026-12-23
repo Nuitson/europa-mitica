@@ -1,0 +1,1062 @@
+{
+ "fuente" : "«Realms of Power: The Divine» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec" : [
+  {
+   "id" : "c-fe",
+   "bloques" : [
+    {
+     "h" : "La Fe verdadera"
+    },
+    {
+     "p" : "Pues en él se revela la justicia de Dios, de fe en fe, como está escrito: «El justo vivirá por la fe»."
+    },
+    {
+     "n" : "Romanos 1:17"
+    },
+    {
+     "p" : "La Fe verdadera es una firmeza personal y recíproca entre el ser humano y lo Divino. Se produce cuando Dios y una persona comparten certeza y confianza mutua. Es decir, la más alta Esencia Universal tiene una confianza infalible en una persona, y esa persona es consciente de lo Divino y está cerca de ello, sin dejar por eso de ser enteramente humana. Es el momento en que la persona es inmanente a la Mente Divina. Todos los santos tuvieron o tienen esta relación."
+    },
+    {
+     "p" : "Un personaje de cualquier religión monoteísta puede tener Fe verdadera; incluso los herejes pueden tenerla, pues su relación personal con Dios puede trascender la doctrina imperfecta y mundana. En Ars Magica, la Fe verdadera se representa mediante la Virtud Mayor, una Puntuación de Fe verdadera y puntos de Fe. Un personaje con Fe verdadera puede rezar para obtener milagros y obtiene resistencia mágica. A medida que crece su fe y se desarrolla su relación con Dios, puede empezar a encarnar virtudes divinas, aprender poderes sagrados o, con el tiempo, ser canonizado."
+    },
+    {
+     "p" : "Solo las personas vivas pueden tener Fe verdadera. Un personaje con Fe verdadera que muere es acogido en el Reino de los Cielos y allí se le inviste de Poder Divino (igual a su Puntuación de Fe verdadera multiplicada por 10), renunciando a su Fe verdadera. Las reliquias también tienen una Puntuación de Fe y puntos de Fe debido a la piedad de la persona a la que estuvieron unidas (ver Reliquias)."
+    },
+    {
+     "p" : [
+      "¿Pueden los infernalistas o los paganos tener Fe verdadera en el Diablo o en Hermes? Y, ya puestos, ¿qué ocurre con el Enigma?",
+      "Como los infernalistas y quienes están alineados con el Reino Infernal se hallan en un profundo estado de pecado, no pueden tener Fe verdadera. No existe la Fe verdadera en el Diablo. La devoción al Diablo es una negación de la fidelidad a Dios, o un rechazo del amor y la atención de Dios.",
+      "En Ars Magica, los dioses paganos de la Grecia clásica, la Roma imperial y los bárbaros celtas, germanos y eslavos estaban en su mayoría alineados con los Reinos Feérico y de la Magia. La Fe verdadera es la entrega al Dios del Reino Divino. Los dioses paganos —los que quedan— ofrecen a sus devotos otros beneficios, como la magia. No es posible tener Fe verdadera en Isis, en Júpiter o en Lug (por ejemplo).",
+      "A lo largo de la historia de Europa Mítica ha habido paganos que pudieron tener Fe verdadera, pues veneraban a un único Creador, infinito y universal. Entre tales figuras pueden contarse Platón, Aristóteles, Apolonio y Plotino.",
+      "Criamon el Fundador escribió que el Enigma es en parte iluminación y en parte lección de vida. Solo en raras ocasiones habló del Enigma como de una deidad y, en consecuencia, pocos de sus seguidores lo consideran divino. Con todo, unos cuantos Criamon pueden creer en el Enigma como la expresión divina de un conocimiento inalcanzable. Esto no es, sin embargo, Fe verdadera, pues el Enigma es un misterio enteramente mágico.",
+      "Los animales no pueden tener Fe verdadera, ya que carecen de la capacidad de una fe razonada, pero pueden ser canonizados y venerados como santos. San Guinefort el Galgo (ver Cristianismo mítico, Santos) no tuvo Fe verdadera en vida, pero por la inescrutable Voluntad de Dios se le concedió un lugar en el Cielo y ahora intercede por los fieles."
+     ],
+     "caja" : "¿Quién puede tener Fe verdadera?"
+    },
+    {
+     "p" : "Un personaje con Fe verdadera es una de las personas más bendecidas de Europa Mítica. Aunque los fieles de todas las tradiciones religiosas se benefician del amor y la atención constante de Dios, solo quienes tienen Fe verdadera ven atendidas sus oraciones de manera regular y fiable por Dios mismo, y no por un intercesor como un ángel o un santo. La Fe verdadera es muy distinta de la piedad o la fe normales, tanto metafísicamente para el personaje como en términos de reglas."
+    },
+    {
+     "p" : "Sin embargo, no es fácil contar con la atención de Dios, y los personajes santos suelen verse sometidos a duras pruebas y tormentos para poner constantemente a prueba su fe. Muchos de ellos son hostigados por sus semejantes, perseguidos por demonios o hadas malignas, o acusados de herejía por la Iglesia. La fuerza de su convicción hace que a menudo choquen con las autoridades y con los poderes sobrenaturales; tener el amor eterno de Dios no garantiza el éxito, ni mucho menos."
+    },
+    {
+     "h" : "La Fe verdadera y el Don"
+    },
+    {
+     "p" : "Los magi herméticos tienen el Don, mediante el cual obran prodigios, pero es una capacidad intrínseca y no algo ganado u obtenido mediante una devoción incesante y el descubrimiento de uno mismo. La Fe verdadera, en cambio, solo se concede a través del más severo sacrificio personal, apartándose de uno mismo y volviéndose por entero hacia Dios. El Don permite a un personaje manipular y realizar magia, y sus efectos inquietan y alarman a los mundanos. La Fe verdadera solo otorga poder poniendo la esencia del personaje en armonía y proximidad con lo Divino. A medida que aumenta la Puntuación de Fe verdadera, es más probable que Dios responda a las oraciones con milagros o conceda protección contra la magia o el mal."
+    },
+    {
+     "p" : "Entre los teólogos herméticos y los investigadores mágicos más eruditos existe la creencia (muy discutida) de que la Fe verdadera —a la que llaman vera fides— es una forma más pura del Don, conocida también como el Don Verdadero. Un grupo de magi llevó a cabo un experimento para averiguar el origen y la naturaleza de la vera fides, pero los resultados no fueron concluyentes y se abandonó al estallar la Guerra del Cisma. Aun así, el Hermetismo conoce la Fe verdadera y entiende que está conectada con el Reino Divino. Aunque no hay consenso, la opinión predominante sostiene que el Don es la intuición activa que el alma de una persona tiene de las leyes secretas de la naturaleza, y que la magia hermética es el «lenguaje» que da efecto a esas leyes. La vera fides, se sostiene, es la forma platónica del Don: aquello a lo que el Don aspira. La exactitud de esta teoría, como tanto en el Hermetismo, es motivo de agrias disputas."
+    },
+    {
+     "p" : "Se sabe que magi herméticos han poseído Fe verdadera, siendo san Nerio de Criamon el más famoso. Tener Fe verdadera no estorba al Don, pero es poco probable que un magus con Fe verdadera use la magia hermética con fines inmorales (ver Magia santa para más detalles sobre los magi interesados en lo Divino, y Cristianismo mítico para más detalles sobre san Nerio)."
+    }
+   ],
+   "pags" : "56-57",
+   "n" : "La Fe verdadera"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Tomar la Virtud Fe Verdadera"
+    },
+    {
+     "p" : "Cualquier personaje de Ars Magica puede tener Fe verdadera eligiéndola durante la creación del personaje, aunque un personaje así debería ser extremadamente raro (desde luego más raro que los personajes con el Don). Debido a las mecánicas nuevas y modificadas de este libro, esta sección cambia la forma en que se presenta la Fe verdadera en Ars Magica 5th Edition, p. 189."
+    },
+    {
+     "p" : "La Fe verdadera, como la Confianza, tiene una Puntuación y unos puntos. Tomar la Virtud Mayor Fe Verdadera otorga una Puntuación de Fe verdadera de 1 y un solo punto de Fe. Solo poseyendo la Virtud Mayor Fe Verdadera puede un personaje tener una Puntuación de Fe verdadera. Cualquier personaje puede poseer cualquier cantidad de puntos de Fe (obtenidos mediante los sacramentos, una peregrinación u otras empresas santas) que, una vez gastados, no se recuperan."
+    },
+    {
+     "p" : "Puedes gastar puntos de Fe como puntos de Confianza (y puedes gastar a la vez tantos puntos de Fe como tu Puntuación de Fe verdadera) o para rezar por un milagro. Si no posees una Puntuación de Fe verdadera, solo puedes gastar un punto de Fe cada vez."
+    },
+    {
+     "p" : "Un personaje con puntos de Fe pero sin Puntuación de Fe verdadera no se beneficia de la Resistencia Mágica. Un personaje con Puntuación de Fe verdadera obtiene una Resistencia Mágica igual a esa puntuación multiplicada por diez."
+    },
+    {
+     "f" : "RESISTENCIA MÁGICA DE LA FE VERDADERA: Puntuación de Fe verdadera x 10"
+    },
+    {
+     "p" : "Cada amanecer recuperas una cantidad de puntos de Fe hasta alcanzar tu Puntuación de Fe verdadera, aunque si ya tienes más puntos de Fe que tu Puntuación de Fe verdadera, no ganas puntos adicionales."
+    },
+    {
+     "c" : "Caracterizar la Fe verdadera"
+    },
+    {
+     "p" : "Más que muchas otras Virtudes, la Fe verdadera debería ser parte integral del ser del personaje. Los personajes no pueden nacer con Fe verdadera, tropezar con ella por casualidad ni recibirla como regalo de un amigo. Algo que el personaje hizo durante su vida lo llevó a obtener una fidelidad tan completa hacia lo Divino que su amor y su dependencia fueron correspondidos."
+    },
+    {
+     "p" : "Antes de tomar Fe verdadera para tu personaje, considera con cuidado cómo esperas que esta Virtud afecte a tu forma de interpretarlo. Piensa en la disposición de la Fe verdadera del personaje: ¿cómo se relaciona con Dios? ¿Cuándo obtuvo tu personaje la Fe verdadera? ¿Qué lo llevó a decidir dedicar su vida a Dios?"
+    },
+    {
+     "p" : "Recuerda también que a los santos no solo los observa Dios, sino también sus adversarios y enemigos. Diablos y demonios, hadas y dragones vigilan asimismo a quienes tienen Fe verdadera, ansiosos por poner a prueba su fe o corromper sus almas. Al tomar Fe verdadera, considera también si tu personaje ha atraído la atención del mundo sobrenatural (lo que implicaría tomar el Defecto apropiado)."
+    },
+    {
+     "h" : "Ganar Fe verdadera durante el juego"
+    },
+    {
+     "p" : "Como la Fe verdadera no tiene una Habilidad correspondiente, no puede enseñarse ni aprenderse, ni obtenerse mediante una iniciación como las de los cultos mistéricos."
+    },
+    {
+     "caja" : "Fe aumentada",
+     "p" : [
+      "Los jugadores pueden querer crear un personaje con una Puntuación de Fe verdadera de dos o más. Tales personajes deberían crearse como Compañeros Míticos, pues las personas con una Puntuación de Fe verdadera superior a uno son muy raras en Europa Mítica. Cada aumento adicional de la Puntuación de Fe verdadera del personaje por encima de la que concede la Virtud Fe Verdadera se considera una Virtud Mayor. Así, tener una Puntuación de Fe verdadera de 2 requiere dos Virtudes Mayores. La mayoría de los personajes santos son bastante ancianos, aunque, por supuesto, existen excepciones, como Francisco de Asís."
+     ]
+    },
+    {
+     "p" : "La Fe verdadera es solo un término del juego. La Iglesia, los imames y los rabinos no emplean la expresión «Fe verdadera», aunque el Hermetismo describe a algunos hombres y mujeres santos como poseedores de vera fides, puesto que pueden detectar y poner a prueba la Resistencia Mágica."
+    },
+    {
+     "p" : "Durante el juego, un personaje puede ganar puntos de Fe o una Puntuación de Fe verdadera mediante una búsqueda o como clímax de una historia importante. Las clases de historias disponibles para los personajes son muchas, desde búsquedas personales de autocomprensión hasta aventureras peregrinaciones a lugares santos de toda Europa Mítica y más allá. El resultado de una búsqueda nunca debería ser seguro."
+    },
+    {
+     "c" : "Descubrimiento de uno mismo"
+    },
+    {
+     "p" : "Una búsqueda de autodescubrimiento debería desafiar los principios fundamentales del personaje, obligándolo a tomar difíciles decisiones morales o éticas. Dios suele poner a prueba a sus seguidores más fuertes con las pruebas más duras, infligiéndoles tragedias: la muerte de seres queridos, el encarcelamiento o la injusticia. Una búsqueda de autodescubrimiento también podría incluir trances místicos y vuelos del alma."
+    },
+    {
+     "p" : "Idea de historia: Al personaje se le tiende una trampa para acusarlo de un crimen terrible —quizá herejía o asesinato— y es condenado sin juicio justo (en el que amigos íntimos o familiares lo condenan), y debe limpiar su nombre mientras descubre al verdadero criminal."
+    },
+    {
+     "c" : "Peregrinación"
+    },
+    {
+     "p" : "Viajar a un lugar santo podría llevar a ganar Fe verdadera. Lo importante en la peregrinación no es solo el destino, sino el viaje: una manifestación física de un viaje metafísico hacia Dios. Los acontecimientos o incidentes que ocurran durante la peregrinación deben diseñarse para poner a prueba la fe del personaje en Dios y su amor por Él. La conducta del personaje debe ser ejemplar pese a cualquier oposición o adversidad. Los narradores pueden quitarse los guantes de seda sin reparos. Una peregrinación emprendida por el personaje con el propósito expreso de ganar Fe verdadera nunca debería tener éxito, ya que la Mano de Dios no puede ser forzada."
+    },
+    {
+     "p" : "Idea de historia: La sagrada reliquia de un monasterio local es robada por un monasterio rival lejano, y un ángel pide al personaje que la recupere."
+    },
+    {
+     "c" : "Adversidad sobrenatural"
+    },
+    {
+     "p" : "Los hombres y mujeres santos de la Biblia fueron puestos a prueba constantemente por Dios. Fueron aterrorizados por diablos o amedrentados por ángeles, y la Europa Mítica de la Edad Media no es una excepción. Los combates con demonios y monstruos, o las instrucciones aterradoras de los ángeles, son pruebas divinas de fe habituales. Es probable que un personaje al borde de ganar Fe verdadera sea tentado diabólicamente con todos los placeres de la carne imaginables, mientras que los ángeles pueden exigirle que renuncie a sus bienes terrenales o repudie a su familia."
+    },
+    {
+     "p" : "Idea de historia: Un demonio con apariencia de ángel exige al personaje que acuse de diabolismo a una comadrona inocente."
+    },
+    {
+     "c" : "Ganar puntos de Fe"
+    },
+    {
+     "p" : "Cualquier personaje puede ganar puntos de Fe en algún momento de su vida. Realizando actos o rituales devotos, un personaje puede ganar puntos de Fe. La manera más habitual de que esto ocurra es mediante la peregrinación a un lugar santo, como La Meca para los musulmanes o Jerusalén para los cristianos y los judíos, y mediante la participación en ritos santos, como los sacramentos."
+    },
+    {
+     "p" : "Los puntos de Fe también pueden ganarse del mismo modo en que los ganan los personajes santos: mediante pruebas de fe o realizando actividades especialmente piadosas."
+    }
+   ],
+   "id" : "c-virtud",
+   "n" : "Tomar la Virtud y ganar la Fe",
+   "pags" : "57-58"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Interpretar a un personaje con Fe verdadera"
+    },
+    {
+     "p" : "Así pues, justificados por la fe, tenemos paz con Dios por medio de nuestro Señor Jesucristo, por quien hemos obtenido también acceso por la fe a esta gracia en la cual nos mantenemos firmes, y nos gloriamos en la esperanza de participar de la gloria de Dios."
+    },
+    {
+     "n" : "Romanos 5:1-2"
+    },
+    {
+     "p" : "Ganar Fe verdadera supone la completa reforma moral del carácter de una persona, lograda sometiendo el alma entera a la autoridad de la Verdad Divina. Un personaje con Fe verdadera recibe certeza en un mundo incierto: una conexión con el Absoluto inmóvil mientras todo lo demás cambia."
+    },
+    {
+     "p" : "La relación concedida al personaje es tan pura que resulta absolutamente sacrosanta e inviolable. La Fe verdadera no puede ser objetivo de la magia ni de los poderes de las criaturas sobrenaturales, y no puede ser detectada, suprimida ni alterada mediante hechizos de Intellego, Perdo o Rego."
+    },
+    {
+     "p" : "Un personaje no necesita ser un Compañero Mítico, ni pertenecer a una tradición que use poderes sagrados, para tener una Puntuación de Fe verdadera. La Fe verdadera es única y distinta de otras formas de bendición Divina, aunque es complementaria y puede potenciar los poderes sagrados u otras virtudes sobrenaturales. No hay límite al número de puntos de Fe que puede tener un personaje, ni techo para la Puntuación de Fe verdadera, aunque cinco es un umbral práctico. Santos como los Apóstoles pudieron tener una Puntuación de Fe verdadera de siete o más, y la Santísima Virgen María pudo tener una Puntuación de diez."
+    },
+    {
+     "c" : "La Fe verdadera y las instituciones"
+    },
+    {
+     "p" : "La Iglesia es una institución santa, y sus sacerdotes están rodeados por el resplandor santo de lo Divino. Los miembros del clero y otras figuras sacerdotales, como los rabinos o los imames, están entre quienes más probablemente ganen Fe verdadera, debido a su constante devoción a lo Divino. Los laicos que ganan Fe verdadera suelen ser también ordenados en el clero, y pueden ascender a posiciones elevadas y respetadas dentro de la Iglesia o de la comunidad religiosa. Muchos obispos ganan Fe verdadera tras toda una vida de piedad y entrega."
+    },
+    {
+     "p" : "Se sabe que muchos reyes, reinas y gobernantes piadosos han tenido Fe verdadera y obrado milagros. Se debate si son gobernantes sabios y exitosos por su conexión con lo Divino, o si obtuvieron esa conexión gracias a su piedad y su fidelidad. Entre los gobernantes que han llegado a santos figuran santa Elena, madre del emperador Constantino el Grande; san Eduardo el Confesor, rey de Inglaterra en el siglo XI; y Nur al-Din, gobernante de Damasco en el siglo XII."
+    },
+    {
+     "p" : "A pesar de que la mayoría de los personajes santos pertenece a una institución religiosa, también son más propensos a sostener creencias polémicas o heterodoxas, que pueden enfrentarlos a las autoridades eclesiásticas. Quienes poseen gran capacidad y fe pueden sobreponerse a esto y aun así recibir la canonización; otros son martirizados o excomulgados, o hallan acogida en otra comunidad de fieles, «herética»."
+    },
+    {
+     "c" : "Pruebas de fe"
+    },
+    {
+     "p" : "Luego volvieron a Listra, Iconio y Antioquía, animando a los discípulos y exhortándolos a permanecer fieles a la fe. «Es necesario que pasemos por muchas tribulaciones para entrar en el reino de Dios», decían."
+    },
+    {
+     "n" : "Hechos 14:21-22"
+    },
+    {
+     "p" : "Una prueba de fe es aquella en la que Dios evalúa el grado de devoción de su seguidor mediante un juicio o una ordalía. Aunque un personaje santo goza de plena convicción por su relación con Dios, sin poner a prueba esa convicción esta nunca podrá crecer ni desarrollarse. La inmovilidad en la virtud es el comienzo del vicio."
+    },
+    {
+     "p" : "Dios no es malicioso, y por eso, por duras o severas que sean Sus pruebas, se imponen precisamente por el amor que siente hacia el personaje. Al superar las pruebas, la fe del personaje madura. Cuanto más alta es la Puntuación de Fe verdadera de un personaje, más duras, más exigentes y más frecuentes son las pruebas."
+    },
+    {
+     "p" : "Las pruebas habituales consisten en la negativa de ayuda, el silencio ante las oraciones o la retirada de los poderes sagrados hasta que se cumpla alguna condición (como hacer penitencia por un pecado, fundar una iglesia, recuperar reliquias o reprender a un señor local pecador) o transcurra un tiempo (un mes o un año, por ejemplo). En términos de juego, el personaje ya no puede gastar puntos de Fe ni usar Virtudes Sagradas mientras dure la prueba."
+    },
+    {
+     "c" : "Crisis de fe"
+    },
+    {
+     "p" : "Resistidle firmes en la fe, sabiendo que vuestros hermanos en todo el mundo soportan los mismos sufrimientos."
+    },
+    {
+     "n" : "1 Pedro 5:9"
+    },
+    {
+     "p" : "Solo Dios es perfecto; por tanto, la fidelidad completa a la voluntad de Dios es imposible, incluso para un personaje santo. En algún momento pecará, dudará o fallará una prueba. No es fácil tener Fe verdadera, y hasta el más leve fallo, desviación o pecado menor puede acarrear la pérdida de la Fe verdadera y de todos sus beneficios. La prueba de fe definitiva es la pérdida de la Fe verdadera."
+    },
+    {
+     "p" : "Cuando un personaje pierde su Fe verdadera, se conoce como crisis de fe. Durante un tiempo, Dios aparta de él su mirada amorosa; durante ese periodo, toda clase de pruebas y tribulaciones asaltan al personaje. El miedo, la incertidumbre y la vergüenza pueden afligir sus pensamientos; puede ver cómo amigos y aliados se apartan de él o lo sospechan de algún crimen, o cómo la guerra, el hambre o la peste le arrebatan a su familia."
+    },
+    {
+     "p" : "A pesar de toda la adversidad, el personaje debe permanecer firme en su amor y devoción imperecederos hacia Dios. Aunque Dios no responda a sus oraciones ni consuele su corazón, el personaje debe regocijarse por las pocas bendiciones que le quedan y mirar a Dios para ser liberado del miedo, la debilidad o el hambre. A un personaje santo puede parecerle que Dios lo ha repudiado, pero no es así. Siempre hay un ángel velando por los personajes santos, dispuesto a recompensar a los justos o castigar a los infieles. No todos, sin embargo, recuperan su fe."
+    },
+    {
+     "p" : [
+      "Las pruebas de fe deben cumplir tres propósitos: desarrollar al personaje santo, impulsar una historia e instruir al personaje en una conducta piadosa y propia de Dios. Bajo la forma de un dilema moral, una prueba de lealtad o una persecución por parte de las autoridades, una prueba de fe pone a prueba la fe de un personaje. Durante ese tiempo, por lo general debe confiar en sus propias capacidades, sin la intercesión de Dios ni de agentes Divinos. Las pruebas de fe también pueden dar al narrador la oportunidad de enviar al personaje a alguna misión, incluso aparentemente imposible, como la conversión de un señor feérico, la recuperación de una reliquia en manos de diabolistas o una peregrinación al lugar del martirio de san Simeón. Si el personaje peca de algún modo, una prueba de fe es también una buena ocasión para que se redima.",
+      "Una prueba de fe es también una buena forma de aumentar la Puntuación de Fe verdadera de un personaje. Como la Fe verdadera es una Virtud, una prueba de fe debería servir para potenciar al personaje o impulsar una historia, y no para castigar al jugador."
+     ],
+     "caja" : "Usos narrativos: las pruebas de fe"
+    },
+    {
+     "p" : [
+      "El jugador cuyo personaje pierde su Fe verdadera tiene la opción de que su personaje sea el centro de atención mientras recupera su Fe verdadera. Durante una crisis de fe, el personaje pierde sus puntos de Fe, sus oraciones quedan sin respuesta y ninguno de sus poderes sagrados funciona.",
+      "No hay aviso de una crisis de fe, ni un plazo fijo hasta que la Puntuación de Fe verdadera regresa, ni una única tarea que la devuelva. Durante una crisis de fe, el personaje debe seguir comprometido con Dios pase lo que pase, por duro o penoso que sea el sufrimiento. A menudo los demonios y los infernalistas asedian a un personaje atribulado, ansiosos por burlarse de él o tentarlo.",
+      "Como las pruebas de fe, una crisis de fe, si el personaje permanece firme, es un buen motivo para permitir un aumento de su Puntuación de Fe verdadera. También podría llevar a la pérdida de parte o de toda la Fe verdadera del personaje, si este se vuelve hacia algún otro Reino en busca de consuelo o seguridad. Las crisis de fe funcionan mejor cuando se acuerdan y negocian con el jugador del personaje."
+     ],
+     "caja" : "Usos narrativos: la crisis de fe"
+    },
+    {
+     "c" : "Personalidad"
+    },
+    {
+     "p" : "La Fe verdadera es la aprehensión absoluta de un Dios inescrutable por medio del alma humana. No puede explicarse ni debatirse racionalmente, salvo mediante los textos revelados e inspirados."
+    },
+    {
+     "p" : "Nada profano puede acercarse a la santidad de Dios. Cuando un personaje tiene Fe verdadera, esta lo purifica, eliminando las impurezas de su alma y sustituyéndolas por la Luz Divina. Esta purificación ayuda en toda actividad de inspiración divina que emprenda el personaje, lo cual se refleja en términos de juego al gastar puntos de Fe como puntos de Confianza."
+    },
+    {
+     "p" : "Los personajes santos deberían tener Rasgos de Personalidad complementarios, como Piadoso, Misericordioso, Amoroso, Compasivo, Valeroso o Moderado, o puntuaciones negativas en los rasgos opuestos. A diferencia de los simples puntos de Fe, perder o alterar los Rasgos de Personalidad no supondrá perder la Puntuación de Fe verdadera, aunque adquirir un Rasgo de Personalidad pecaminoso puede provocar una crisis de fe. Si tu saga no usa Rasgos de Personalidad, al menos tenlo en cuenta al interpretar a tu personaje."
+    },
+    {
+     "p" : "Cuanto más santificado se vuelve un personaje, más se aborrece a sí mismo y más desprecia el pecado, dedicando cada fibra de su ser a Dios y hallando así el verdadero amor propio Divino. A medida que crece su fe, se apoya más y más en Dios y en la pureza que aporta su relación."
+    },
+    {
+     "c" : "Reputación de santidad"
+    },
+    {
+     "p" : "Las leyendas de los santos son más grandes que la vida: son las superestrellas de Europa Mítica. A medida que un personaje santo obra milagros y supera la adversidad, gana una reputación que puede crecer de forma asombrosa. Cada milagro por el que reza con éxito cuenta como una acción notable por cada punto de Fe que posea, siempre que hubiera un testigo. Mientras tenga una Puntuación de Fe verdadera, el personaje no puede ganar una Reputación negativa."
+    },
+    {
+     "p" : "Un santo caído es una persona despreciada, que no es bienvenida en ningún círculo salvo en los niveles más oscuros del Infierno."
+    }
+   ],
+   "id" : "c-jugar",
+   "pags" : "58-60",
+   "n" : "Jugar un personaje con Fe verdadera"
+  },
+  {
+   "n" : "Milagros",
+   "pags" : "60-61",
+   "bloques" : [
+    {
+     "h" : "Milagros"
+    },
+    {
+     "p" : "…con el poder de señales y prodigios, con el poder del Espíritu de Dios…"
+    },
+    {
+     "n" : "Romanos 15:19"
+    },
+    {
+     "p" : "Los milagros son las señales y las acciones de Dios, realizadas directamente o por medio de un agente, como un santo, un ángel, un profeta, una reliquia o un icono. Todos los milagros proceden directamente del Reino Divino como expresiones de la Voluntad de Dios. Por ello trascienden todo poder terrenal o sobrenatural y no pueden ser vencidos ni revertidos por magia de ninguna clase, ni por poder infernal o feérico. La gloria de Dios y el bien de la humanidad son el fin último de todos los milagros. Aunque a veces parezcan obrar el mal, como infligir una plaga a una ciudad impía o cegar a un rey soberbio, siempre confirmarán la verdad de la misión Divina."
+    },
+    {
+     "p" : "Nota: Los milagros por los que se reza son distintos de los realizados por un santo en el Cielo, pues los milagros del santo dependen del Poder Divino, en lugar de depender de la providencia directa de Dios. También son distintos de los poderes sagrados, que son milagrosos pero constituyen habilidades aprendidas concedidas por Dios y no una intercesión directa."
+    },
+    {
+     "p" : "Las siguientes mecánicas para los milagros son opcionales."
+    },
+    {
+     "c" : "Rezar por milagros"
+    },
+    {
+     "p" : "Cualquiera que posea un punto de Fe (por ejemplo, por la Virtud Fe Verdadera, un sacramento o una actividad santa, o por una reliquia) puede rezar por un milagro. Hacerlo no requiere formación ni conocimientos especiales, aunque sí implica un compromiso profundamente espiritual. Si tu personaje no tiene puntos de Fe, solo puede invocar la ayuda de Dios o pedir la intercesión de un santo (ver Invocar la ayuda de Dios y Cristianismo mítico, Santos)."
+    },
+    {
+     "p" : "Para rezar por un milagro, elige un efecto del capítulo de Poderes Santos, gasta un punto de Fe y tira tu Puntuación de Fe verdadera + Concentración + Aura, con la meta de superar el nivel del poder (si no tienes Puntuación de Fe verdadera, sumas solo el Aura)."
+    },
+    {
+     "f" : "REZAR POR UN MILAGRO: Puntuación de Fe verdadera + Concentración + Aura + dado de estrés"
+    },
+    {
+     "f" : "NIVEL: nivel del poder sagrado"
+    },
+    {
+     "p" : "Si la lista de poderes sagrados no cubre lo que se pide en la oración, usa las pautas de hechizos herméticos (Ars Magica 5th Edition, capítulo 9). Pueden gastarse puntos de Fe para aumentar esta tirada, sumando +3 por cada punto gastado; también pueden gastarse puntos de Confianza hasta la Puntuación de Confianza del personaje, como de costumbre. Si el personaje posee una Habilidad de Método Sagrado, puede sustituir por su puntuación en ella la Concentración al rezar."
+    },
+    {
+     "p" : "Los grupos pueden rezar a una por un milagro, usando la Habilidad Sobrenatural Ceremonia, aunque todos ellos deben poseer un punto de Fe. Suma al total la Puntuación de Fe verdadera + Concentración (o Método) de cada participante."
+    },
+    {
+     "p" : "Los milagros tienen una Penetración infinita: un milagro logrado trasciende todos los demás poderes. No puede ser resistido por la Parma Magica, por la Resistencia Mágica sobrenatural, por los poderes de una criatura ni por hechizos. Además, un milagro no puede ser deshecho, alterado ni tomado como objetivo por ningún poder sobrenatural. Asimismo, otros milagros, la magia sagrada y los poderes de los seres Divinos no resistirán ni anularán un milagro. Dios no obra contra sí mismo."
+    },
+    {
+     "p" : "Ejemplo: Mientras el príncipe feérico Dafydd transporta por el aire a Isabelle la Hermosa, ella reza para escapar de sus horribles garras. El narrador decide que su oración es una Intervención de nivel 15, y el jugador de Isabelle argumenta que su necesidad es Grave (–5) y que necesita ayuda Inmediata (+10), lo que eleva el nivel del milagro a 20. Isabelle sobrevuela las tierras de sir Dorigen, que tienen un aura del Dominio de 3, y tiene una Puntuación de Fe verdadera de 1, Concentración 0 y 1 punto de Fe. Gasta el punto de Fe y tira, sumando su Puntuación de Fe (1) más su Concentración (0) más el Dominio (3), y necesita sacar más de 15 con un dado de estrés."
+    },
+    {
+     "c" : "Efectos especiales milagrosos"
+    },
+    {
+     "p" : "Los milagros rara vez son inmediatos o espectaculares. Las oraciones pidiendo ayuda o reprimenda suelen ser sutiles y desarrollarse a lo largo de varios días, semanas o meses. Pedir una ayuda más inmediata aumenta el nivel, como también lo hace pedir cosas nimias o triviales."
+    },
+    {
+     "p" : "Suma el modificador al nivel del milagro."
+    },
+    {
+     "c" : "Plazo"
+    },
+    {
+     "p" : "El plazo es el tiempo que transcurre entre la oración y la manifestación del milagro, no la Duración del milagro."
+    },
+    {
+     "tabla" : {
+      "t" : "Plazo",
+      "filas" : [
+       [
+        "Inmediato (al instante o en unas pocas horas)",
+        "+10"
+       ],
+       [
+        "Día (como la duración hermética)",
+        "+5"
+       ],
+       [
+        "Semana (no más de siete días)",
+        "+0"
+       ],
+       [
+        "Mes (no más de un ciclo lunar)",
+        "–5"
+       ],
+       [
+        "Año (no más de un año natural)",
+        "–10"
+       ],
+       [
+        "Generación (no más de quince años)",
+        "–20"
+       ]
+      ],
+      "cab" : [
+       "Plazo",
+       "Modificador al nivel"
+      ]
+     }
+    },
+    {
+     "c" : "Necesidad"
+    },
+    {
+     "p" : "La necesidad se refiere a lo desesperado o merecedor que es el suplicante, y a lo justa que es la oración."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Necesidad",
+       "Modificador al nivel"
+      ],
+      "filas" : [
+       [
+        "Calamitosa (el suplicante o los sujetos de la oración se hallan en una necesidad personal desesperada, como un asalto de fuerzas sobrenaturales)",
+        "–15"
+       ],
+       [
+        "Extrema (el suplicante hace una petición desinteresada o abnegada, o la oración repararía una gran injusticia, o concedería gran fortaleza o misericordia a muchos creyentes inocentes)",
+        "–10"
+       ],
+       [
+        "Grave (la petición deshará una actividad infernal, beneficiará profundamente a los creyentes o salvará al suplicante de un peligro personal inminente)",
+        "–5"
+       ],
+       [
+        "Beneficiosa (el suplicante está en una búsqueda santa, o la oración estorbaría o detendría una actividad sobrenatural pecaminosa o maliciosa)",
+        "+0"
+       ],
+       [
+        "Frívola (la petición no tiene más fin que hacer la vida de alguien más fácil o cómoda, o el suplicante está en estado de pecado mortal)",
+        "+10"
+       ],
+       [
+        "Impía (el suplicante es pagano, infiel o no creyente, o la petición está motivada por el pecado, como el orgullo o la codicia)",
+        "+20"
+       ]
+      ],
+      "t" : "Necesidad"
+     }
+    },
+    {
+     "c" : "Pifias"
+    },
+    {
+     "p" : "Pifiar una tirada de oración supone la pérdida temporal de todos los puntos de Fe durante un número de semanas igual a las pifias obtenidas. Un personaje sin puntos de Fe que pifie una tirada de oración no verá respondida ninguna oración (ni invocación o intimidación de un santo) durante un número de meses igual al número de pifias obtenidas. Una pifia también puede provocar una tragedia de soberbia (ver Poderes Santos) si procede."
+    },
+    {
+     "c" : "Narrar milagros"
+    },
+    {
+     "p" : "Los milagros pueden ser difíciles de narrar. Un personaje puede rezar por literalmente cualquier cosa, aunque las «oraciones» pecaminosas, como es lógico, quedarán sin respuesta o serán castigadas, a discreción del narrador. Por su origen, los milagros son también el «poder» sobrenatural más potente de Ars Magica; ninguna fuerza —ni el más poderoso archimago, ni un duque del Infierno, ni un monarca feérico— puede oponerse a un milagro."
+    },
+    {
+     "p" : "Por este motivo pueden eclipsar fácilmente el juego y los poderes de otros personajes, en especial de los magi, que deberían ser los personajes principales de una saga. Un personaje con Fe verdadera podría concebiblemente rezar por algo una vez al día, todos los días, hasta que una tirada afortunada concediera la oración. Los narradores pueden (y deben) resistirse a ello tanto como sea necesario para preservar el equilibrio narrativo de la saga."
+    },
+    {
+     "p" : "Por tanto, a diferencia de lanzar un hechizo, los milagros deben negociarse entre el narrador y el jugador del personaje santo. La mano de Dios no puede ser forzada, ni siquiera por una tirada afortunada. Pero Dios también favorece a los fieles con ayuda del Cielo. El personaje reza por algo (como ayuda en la batalla o la curación de un niño enfermo): el jugador puede entonces negociar con el narrador hasta qué punto el milagro es espectacular, oportuno y poderoso, antes de hacer la tirada. Aunque esto se negocie, el narrador tiene la última palabra. Con el acuerdo de la compañía, puede dejarse al narrador como único árbitro, sin necesidad de negociación alguna. Recuerda también que un personaje santo jamás soñaría con esperar la ayuda de Dios de forma incondicional ni con pedir algo egoísta."
+    },
+    {
+     "p" : "Si la tirada no iguala o supera el nivel del milagro, el narrador puede decidir que Dios envía alguna forma de ayuda menor, equivalente a lo que permita la tirada, pero no está obligado a hacerlo."
+    },
+    {
+     "p" : "Al elegir un milagro, los poderes sagrados y los poderes de los santos en el Cielo y de los ángeles resultan especialmente temáticos. Con todo, en última instancia, Dios quiere lo que es mejor para la historia."
+    }
+   ],
+   "id" : "c-milagros"
+  },
+  {
+   "id" : "c-luz",
+   "bloques" : [
+    {
+     "h" : "Encarnar la Luz"
+    },
+    {
+     "p" : "Luz sobre luz; Dios guía hacia Su luz a quien Él quiere."
+    },
+    {
+     "n" : "Corán 24:35"
+    },
+    {
+     "p" : "La Fe verdadera llena de luz Divina a los piadosos, y esta comienza a emanar de ellos mientras viven «cara a cara» con Dios. Cuando se apartan los impedimentos del pecado y la corrupción mundana, el alma del personaje se vuelve hacia las cosas divinas."
+    },
+    {
+     "p" : "Esta entrega a lo divino se manifiesta como luz santa, que aumenta la Puntuación de Fe verdadera del personaje y se basa en las tres virtudes teologales: Devoción, Esperanza y Caridad. (Nota: la virtud teologal «Devoción» es normalmente «Fe», pero se ha cambiado el nombre para evitar confusiones.) Estos poderes son acumulativos y se obtienen cuando el personaje alcanza la Puntuación de Fe verdadera correspondiente."
+    },
+    {
+     "c" : "Devoción: Fe verdadera 2"
+    },
+    {
+     "p" : "La Devoción es una cualidad infusa, por la cual el alma percibe la perfección y la verdad del resplandor Divino."
+    },
+    {
+     "p" : "Cuando un personaje tiene una Puntuación de Fe verdadera de 2, obtiene la Virtud Menor Premoniciones (Ars Magica 5th Edition, p. 47). Además, el personaje puede disipar cualquier ilusión sobrenatural (mágica e Infernal) o encantamiento feérico, sea cual sea su nivel, gastando un punto de Fe."
+    },
+    {
+     "c" : "Esperanza: Fe verdadera 3"
+    },
+    {
+     "p" : "La Esperanza es la confianza inquebrantable en la providencia divina. Es un fortalecimiento por medio de Dios, no solo directamente, sino a través de las obras naturales de la acción divina, que conducen en última instancia hacia la salvación."
+    },
+    {
+     "p" : "Un personaje con una Puntuación de Fe verdadera de 3 suma 6 en lugar de 3 al gastar puntos de Fe como Confianza."
+    },
+    {
+     "p" : "Además, el personaje se vuelve casi inmune a la magia que afecta negativamente a la mente. Su Resistencia Mágica contra hechizos de Mentem (y poderes sobrenaturales similares) se duplica."
+    },
+    {
+     "c" : "Caridad: Fe verdadera 5"
+    },
+    {
+     "p" : "La Caridad es la predisposición a amar a Dios por encima de cualquier otro impulso. Es un móvil infuso que vuelve al personaje enemigo del pecado. Se enciende en él un fuego que apaga el resplandor de toda llama menor: la santidad misma de Dios. Su rostro empieza a brillar suavemente con una luz santa —tan brillante como una vela— que solo puede verse con poca luz o en la oscuridad."
+    },
+    {
+     "p" : "Cuando un personaje alcanza una Puntuación de Fe verdadera de 5, irradia un aura Empírea Divina tangible (ver Cielo y tierra, Auras divinas) con un valor igual a su Puntuación de Fe verdadera menos 4. Así, un personaje con una Puntuación de Fe verdadera de 6 irradiaría un aura Empírea de 2. Esta interactúa con otras auras y poderes sobrenaturales del mismo modo que un aura Divina normal, y puede abrumar a auras menores o ser abrumada por auras mayores. El aura Empírea del personaje se extiende hasta el alcance Voz. Un personaje con esta bendición puede atemperar su aura."
+    }
+   ],
+   "pags" : "61-62",
+   "n" : "Encarnar la Luz"
+  },
+  {
+   "pags" : "62",
+   "n" : "Deformación divina y sus causas",
+   "bloques" : [
+    {
+     "h" : "Informidad divina"
+    },
+    {
+     "p" : "Cuando Moisés bajó del monte Sinaí con las dos tablas del Testimonio en las manos, no sabía que su rostro resplandecía por haber hablado con el Señor."
+    },
+    {
+     "n" : "Éxodo 34:29"
+    },
+    {
+     "p" : "La Informidad divina —como todo lo divino— cambia la vida y es profunda. Las visiones, el hablar en lenguas, los estigmas, los sueños vívidos y las visitas angélicas son síntomas habituales de la Informidad divina."
+    },
+    {
+     "p" : "A medida que la Informidad se vuelve más grave y acusada, sin embargo, los personajes mundanos pueden sufrir transfiguraciones dramáticas, tanto físicas como espirituales, adoptando los aspectos aterradores de los ángeles, o rasgos de personalidad fervorosos y extremos."
+    },
+    {
+     "p" : "Dado que el Dominio es el aura con la que más probablemente interactúa la mayoría de los habitantes de Europa Mítica, es la fuente más común de Informidad mística (ver «Informidad», Ars Magica 5th Edition, p. 167)."
+    },
+    {
+     "p" : "Propia de las tradiciones místicas santas es una forma celestial de Informidad conocida entre los magos santos como el Ascenso divino, codificado por primera vez en el siglo IV por Dionisio el Areopagita, un místico cristiano platónico. Solo quienes practican las artes santas experimentan la Ascensión divina. Se cree que quienes la experimentan están a la vez malditos y bendecidos."
+    },
+    {
+     "h" : "Causas de la Informidad divina"
+    },
+    {
+     "p" : "Hay tres fuentes habituales de Informidad divina: las auras Divinas, los efectos Divinos poderosos y las pifias Divinas. Como con toda Informidad, ten en cuenta la fuente de la Informidad divina al elegir los efectos de la Informidad. No hay diferencia mecánica entre los tipos de Informidad. La Informidad divina simplemente crea un sabor distinto en sus efectos."
+    },
+    {
+     "p" : "Los personajes con poderes sagrados, con Virtudes de fuentes Divinas (como Sentir el Bien y el Mal) o con puntos de Fe no ganan puntos de Informidad de un aura Divina poderosa. Al elegir Virtudes y Defectos para tu personaje, recuerda especificar de qué Reino proceden."
+    },
+    {
+     "p" : "La Informidad divina tiende a producir defectos que castigan a los personajes pecadores y tratan de guiarlos hacia la redención, o que acentúan los extremos piadosos en creyentes ya devotos."
+    },
+    {
+     "p" : "Defectos Menores habituales: Compasivo, Compulsión (oración, autoflagelación), Casto, Desfigurado (cicatrices de estigmas), Determinado (Menor), Miedo (a lo Divino o a lo Infernal), Constitución frágil, Generoso, Humilde, Tullido, Obsesión (Dios, el pecado y los pecadores), Pío (Menor), Blando de corazón, Vulnerable al Poder Divino, Vulnerable al Poder Infernal, Moderado, Visiones."
+    },
+    {
+     "p" : "Defectos Mayores habituales: Ciego, Sordo, Determinado (Mayor), Endeble, Pío (Mayor)."
+    },
+    {
+     "p" : "Los Defectos obtenidos mediante la Informidad no otorgan inmunidad contra la obtención de puntos de Informidad."
+    },
+    {
+     "p" : "Lo Divino también bendice a quienes pasan mucho tiempo bajo su influencia. Las Virtudes Menores obtenidas cuando un personaje alcanza una Puntuación de Informidad de 5 impedirán que siga acumulando puntos de Informidad por exposición a un aura poderosa."
+    },
+    {
+     "c" : "Auras divinas"
+    },
+    {
+     "p" : "Las iglesias grandes y las catedrales son las causas más comunes de Informidad divina en Europa Mítica. Sin embargo, muchas de las personas que viven y rezan en estos lugares poseen también puntos de Fe o capacidades místicas que les impiden ganar puntos de Informidad del aura poderosa de la iglesia. Las auras de cualquier clase con un nivel superior a 5 son muy raras en Europa Mítica, y la mayoría se hallan en torno al pequeño espacio del altar de una iglesia o de un lugar santo similar."
+    },
+    {
+     "c" : "Milagros"
+    },
+    {
+     "p" : "Un personaje que se halle en presencia de un milagro cuyo nivel sea de treinta o más gana un punto de Informidad. Los personajes directamente afectados por milagros (y los santos o fieles que rezan por ellos) no ganan Informidad si el milagro estaba destinado a su beneficio. Los milagros continuos no causan Informidad por exposición constante."
+    },
+    {
+     "c" : "Poderes divinos y sagrados"
+    },
+    {
+     "p" : "Los poderes de los seres Divinos también pueden causar Informidad. Los poderes sagrados, como los que se realizan mediante Métodos y Poderes, también causarán Informidad si el nivel del poder es de treinta o más."
+    },
+    {
+     "c" : "Pifias"
+    },
+    {
+     "p" : "Se gana un punto de Informidad por cada cero en un dado de pifia al usar un poder sagrado o una habilidad sobrenatural divina. Pifiar al rezar por un milagro o al realizar poderes sagrados tiene efectos adicionales (ver Milagros)."
+    }
+   ],
+   "id" : "c-deformacion"
+  },
+  {
+   "n" : "El Ascenso divino y la Ascensión",
+   "pags" : "63",
+   "bloques" : [
+    {
+     "h" : "El Ascenso divino"
+    },
+    {
+     "p" : "Los personajes santos (es decir, los personajes de una tradición santa o que poseen Habilidades Milagrosas) experimentan una forma única de Informidad llamada Ascenso divino, que es el resultado de su formación y su inmersión en las artes místicas santas. El Ascenso divino adopta tres formas comunes —las Tinieblas divinas, la Forma divina y la Unidad divina—, que sustituyen a las reglas normales de «Efectos de la Informidad». Las Tinieblas divinas hacen que el practicante místico santo pierda gradualmente la percepción del mundo mundano; la Forma divina hace que el mago santo adquiera una majestad sagrada o un resplandor que infunde temor reverencial; y la Unidad divina transforma al místico en un ejemplo de una única característica o virtud de Dios."
+    },
+    {
+     "p" : "La mayoría de los personajes santos reverencian la Ascensión divina y la buscan activamente, en particular los místicos sufíes y los cabalistas judíos, creyendo que es un vuelo temporal al Cielo. Quienes la experimentan obtienen una visión singular de la naturaleza del Reino Divino e incluso pueden recibir beneficios sagrados. A diferencia de la magia hermética, no hay un Ascenso «Final». Más bien, los personajes santos se irán volviendo cada vez más Informes hasta que mueran de vejez."
+    },
+    {
+     "p" : "Los personajes que poseen a la vez artes herméticas (o magia de setos) y Habilidades Milagrosas (como Pureza o Magia Sagrada) sufren solo una forma de Informidad única a lo largo de su vida, que se decide mediante negociación entre el narrador y el jugador según cuál resulte más apropiada. Los personajes que solo tienen Fe verdadera o una virtud Divina experimentan meramente la Informidad «genérica», como en Ars Magica 5th Edition, p. 167. Los magi herméticos con Fe verdadera experimentan el Crepúsculo."
+    },
+    {
+     "h" : "Ascensión"
+    },
+    {
+     "p" : "La Ascensión divina puede afectar a cualquier personaje santo que posea un Poder Sagrado o una Habilidad Milagrosa cuando gana dos o más puntos de Informidad en un solo suceso. Cuando esto ocurre, el jugador debe comprobar si el personaje experimenta el Ascenso divino, sumando los puntos de Informidad ganados a su Total de Informidad (y, posiblemente, ajustando su Puntuación de Informidad) y tirando después:"
+    },
+    {
+     "f" : "ASCENSIÓN DIVINA: Presencia + Concentración (o Meditación) + dado de estrés contra Puntuación de Informidad + número de puntos de Informidad ganados + Puntuación de Fe verdadera + aura local + dado de estrés (sin pifia)"
+    },
+    {
+     "p" : "Si el personaje tiene éxito, está demasiado atado al mundo mundano para ascender temporalmente a lo Divino. Si fracasa, «asciende» temporalmente a un lugar Divino."
+    },
+    {
+     "p" : "También se ve afectado por una de las tres formas del Ascenso divino, y gana una cantidad de puntos de Informidad adicionales igual al margen por el que falló la tirada de Ascensión divina (estos puntos de Informidad adicionales no desencadenan nuevas Ascensiones divinas)."
+    },
+    {
+     "p" : "El jugador y el narrador deben elegir qué forma de Ascenso divino (Tinieblas divinas, Forma divina o Unidad divina) es más apropiada para el personaje. El personaje experimentará la misma forma de Ascenso divino durante el resto de su vida."
+    },
+    {
+     "c" : "Experimentar el Ascenso"
+    },
+    {
+     "p" : "Cuando un personaje experimenta la Ascensión divina, siente la sensación mística de ser elevado espiritualmente hacia una oscuridad deslumbrante y un brillo resplandeciente. Los místicos describen este lugar de diversos modos, como el Cielo o quizá una poderosa regio Celestial. Durante el Ascenso, el personaje puede tener visiones aterradoras o edificantes, encontrarse con seres angélicos o santos, con tentadores demoníacos, o simplemente perderse en un éxtasis arrobador. Siéntete libre de interpretarlo."
+    },
+    {
+     "p" : "El personaje permanecerá en este Ascenso durante un número de días (de 24 horas) igual a su Puntuación de Informidad más el total de puntos de Informidad ganados (mínimo 1)."
+    },
+    {
+     "f" : "DURACIÓN BASE DEL ASCENSO: (Puntuación de Informidad + puntos de Informidad ganados) en días"
+    },
+    {
+     "p" : "Un personaje con Fe verdadera resta su Puntuación de Fe del total (aunque el mínimo sigue siendo 1 día)."
+    },
+    {
+     "p" : "Una vez que un personaje santo alcanza una Puntuación de Informidad de seis o más, su duración base del Ascenso aumenta a meses en lugar de días."
+    },
+    {
+     "p" : "Durante este tiempo, el cuerpo del personaje santo puede permanecer en el mundo mundano (en cuyo caso es inmune a todos los poderes sobrenaturales y no puede sufrir enfermedad, privación ni heridas), o bien ser retirado por completo de la tierra y desaparecer hasta que termine el Ascenso (momento en que regresa al lugar en que estaba antes del Ascenso)."
+    },
+    {
+     "p" : "Ejemplo: Dominia la Asceta tiene una Puntuación de Fe verdadera de 1, una Puntuación de Informidad de 0 (0), una Inteligencia de +1 y su Concentración es 0. Gana tres puntos de Informidad por estar cerca de un poderoso poder divino mientras se halla en un aura Empírea de 5, por lo que debe tirar para ver si le afecta el Ascenso divino. El narrador saca 8 en la tirada de Informidad, para un total de 17. Ella saca un 5, para un total de 7, y gana diez puntos de Informidad adicionales y comienza su primer Ascenso divino, que dura doce días (Puntuación de Informidad 0 + puntos de Informidad 13 – Puntuación de Fe 1)."
+    }
+   ],
+   "id" : "c-ascenso"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Tinieblas divinas"
+    },
+    {
+     "p" : "Las Tinieblas divinas, un efecto de Informidad profundamente místico, son la pérdida de la aprehensión del mundo material a cambio de la de lo Divino. Como siempre se producen cuando el personaje Informe se halla en las últimas fases de la Informidad, los magos santos suelen considerarlas semejantes a la forma Divina del Crepúsculo hermético, el último paso antes de que la Informidad se lleve al personaje para siempre."
+    },
+    {
+     "p" : "Cuando un personaje se ve afectado por las Tinieblas divinas, va perdiendo poco a poco su conocimiento y comprensión de lo mundano, pero sobresale en su comprensión de todas las cosas Divinas. Alcanza la altitud máxima del ascenso santo y empieza a sumergirse en la iluminación divina de la trascendencia: las sombras en que reside el Señor más allá de todas las cosas."
+    },
+    {
+     "p" : "Las Tinieblas divinas otorgan al personaje una comprensión del incomprensible Reino Divino y, por tanto, le quitan la capacidad de percibir lo comprensible. Esta pérdida de conocimiento es lo que da a este estado el nombre de «Tinieblas», pues el personaje afectado es arrojado a un estado de oscuridad intelectual, mientras reside espiritualmente en un reino de Luz más allá de la luz."
+    },
+    {
+     "c" : "Efectos de juego"
+    },
+    {
+     "p" : "Un personaje que experimenta las Tinieblas divinas empieza a ver sustituidas sus facultades superiores de razonamiento por una revelación divina directamente intelectualizada. Cada vez que gana puntos de Informidad, gana el mismo número de puntos de experiencia para repartir entre Conocimiento del Dominio, cualquier Habilidad de Poder Sagrado y las puntuaciones de Habilidad de cualquier Virtud de fuente santa (como Sentir el Bien y el Mal o Magia Sagrada)."
+    },
+    {
+     "p" : "Las Tinieblas divinas también provocan la pérdida del conocimiento mundano del personaje. El personaje debe perder el mismo número de puntos de experiencia que ganó por la Informidad en Habilidades de enfoque mundano (como Nadar, Encanto o Profesión)."
+    },
+    {
+     "p" : "Por último, el personaje es ahora un faro para todo tipo de seres del Mundo Invisible: ángeles sin Manto, demonios, hadas y espíritus elementales. Para esos seres, el personaje santo brilla como una antorcha en la noche y los atrae como las abejas al néctar. Su reacción hacia el personaje depende de las circunstancias, del personaje y del ser concreto."
+    },
+    {
+     "p" : "Ejemplo: Dominia ha comenzado su Ascenso divino, y su jugador decide que experimentará las Tinieblas divinas. Como ha ganado un total de diez puntos de Informidad de su Ascenso divino (tres del desencadenante original y siete del propio Ascenso), puede repartir 10 puntos de experiencia entre Habilidades santas. Su jugador decide poner toda la experiencia en su Habilidad de Trascendencia. También debe restar un total de 10 PX de sus Habilidades mundanas, y decide perder 5 PX de su Habilidad de Manejo de animales y 5 PX de su Habilidad de Nadar. Ahora tiene también una Puntuación de Informidad de 1."
+    }
+   ],
+   "id" : "c-gloom",
+   "n" : "Tinieblas divinas (Divine Gloom)",
+   "pags" : "63-64"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Forma divina"
+    },
+    {
+     "p" : "Dios es la santidad encarnada; es Su atributo más intrínseco. Quienes son santos a Sus ojos participan de esa misma majestad, gloria, soberanía e insondable misterio de lo Divino. La Forma divina es la profunda transformación del personaje hacia una Santidad tan pura que carece de mancha o tacha, o de nada que se le parezca."
+    },
+    {
+     "p" : "El personaje se convierte en luz y pureza en sí mismo. Así como Dios «es demasiado puro de ojos para mirar el mal», el personaje es de corazón y mente demasiado puros para albergar un solo pensamiento pecaminoso. Sus pensamientos y acciones ya no son los de un simple mortal; se convierte en el modelo de pureza y santidad."
+    },
+    {
+     "p" : "Al transformarse así, el personaje santo se convierte en una figura de autoridad hierática y majestad, que irradia el más puro esplendor. Ante los ojos mortales, el personaje se transfigura en un brillo casi angélico; su voz es la del Trono en el Cielo y sus acciones son la Voluntad Divina. Para los infieles e impíos, el personaje podría parecer aterrador, mientras que para los fieles o virtuosos su presencia resulta reconfortante, santificadora y edificante. Los demonios y quienes están alineados con el Infierno aborrecen la presencia de quienes llevan la marca de la Forma divina, mientras que los del Reino de la Magia y del Reino Feérico se ven asaltados por sentimientos de respeto, reverencia o timidez ante tal pureza y bienaventuranza."
+    },
+    {
+     "p" : "Si el personaje llegara a actuar de forma contraria a la santa Voluntad de Dios, como quebrantar un Mandamiento o una Ley, realizar algún acto perverso que pondría su alma en estado de Pecado Mortal, o decir o hacer de otro modo algo que ayude a las fuerzas diabólicas o profane algo santo, sufrirá gravemente."
+    },
+    {
+     "c" : "Efectos de juego"
+    },
+    {
+     "p" : "La Forma divina funciona como el Aura de Mando que poseen los reyes y las figuras eclesiásticas de Europa Mítica. La Puntuación de Resistencia Mágica del personaje es igual a su Puntuación de Informidad, y se acumula con la Resistencia Mágica obtenida de una Puntuación de Fe verdadera (aunque no con la de otras fuentes, como la Parma Magica o un Poder Sagrado). Al determinar la bonificación de Absorción del personaje, incluye la Resistencia Mágica de la Fe verdadera antes de dividir entre cinco. La Penetración del personaje es igual a su Puntuación de Informidad, y gana una bonificación adicional igual a su Puntuación de Fe multiplicada por 5."
+    },
+    {
+     "p" : "Un personaje con Forma divina puede sufrir consecuencias graves. La santidad de Dios no será profanada, y quienes lo hagan serán castigados. Toda acción impía (determinada por el narrador) que requiera una tirada debe usar un dado de estrés con un número de dados de pifia adicionales igual a la Puntuación de Informidad del personaje multiplicada por tres."
+    },
+    {
+     "p" : "Las Habilidades o poderes que reducen el número de dados de pifia que tira un personaje, como la Maestría de hechizo o el Séptimo Anillo de Salomón, se aplican antes de cualquier dado de pifia obtenido de la Forma divina (de modo que el personaje tirará siempre al menos tantos dados de pifia como su Puntuación de Informidad, si la actividad es pecaminosa)."
+    },
+    {
+     "p" : "Además, un personaje que comete un pecado venial sufre de inmediato una Herida Leve; un personaje que comete un pecado mortal sufre de inmediato una Herida Media. Estas Heridas no pueden absorberse y deben curarse de forma natural o por milagro; ningún otro poder —mágico, feérico o infernal— puede repararlas."
+    },
+    {
+     "p" : "Ejemplo: Arshaq ibn Kareem el zahid tiene una Puntuación de Fe de 1. Entra en Ascenso divino y experimenta la Forma divina. Tras obtener una Puntuación de Informidad de 1, gana una Resistencia Mágica de 11 (1 de su Puntuación de Informidad y 10 de su Puntuación de Fe verdadera), una bonificación de Absorción de +2 y una Penetración de 6 para su Aura de Mando."
+    }
+   ],
+   "id" : "c-forma",
+   "n" : "Forma divina (Divine Form)",
+   "pags" : "64-65"
+  },
+  {
+   "n" : "Unidad divina y las virtudes",
+   "pags" : "65-66",
+   "bloques" : [
+    {
+     "h" : "Unidad divina"
+    },
+    {
+     "p" : "Hay muchas virtudes: expresiones de la bondad innata del alma que dispone a las personas a obrar el bien. La Ascensión de Unidad divina hace que un personaje santo empiece a ejemplificar o personificar una virtud concreta. Al hacerlo, el personaje empieza a afectar a quienes lo rodean, influyendo no solo en sus personalidades, sino también en el aura."
+    },
+    {
+     "p" : "Este tipo de Ascensión divina es más común entre los practicantes santos cristianos, en particular los ascetas."
+    },
+    {
+     "c" : "Efectos en el juego"
+    },
+    {
+     "p" : "Cuando alguien experimenta la Unidad divina, el jugador debe elegir una virtud concreta que su personaje empezará a personificar. A medida que aumenta su Informidad, la conducta del personaje se distorsiona hacia una forma concreta de buen comportamiento y de pensamiento. Esto, a su vez, afecta al aura y a las personas que rodean al personaje mediante una Influencia Santa inconsciente (ver Influencia Santa) que actúa sobre la gente y sobre el aura divina. El personaje con Informidad suma su puntuación de Informidad a un Rasgo de Personalidad determinado por la virtud que personifica, lo que da como resultado una personalidad extrema y monomaníaca."
+    },
+    {
+     "p" : "Los personajes que pasan una estación o más en compañía habitual del personaje que asciende se ven afectados como si este usara sobre ellos la Influencia Santa, siendo el Rasgo de Personalidad invocado la virtud ejemplificada (se tira como de costumbre para determinar el efecto). El personaje que asciende también cambiará el temple de cualquier aura en la que pase una estación o más, eligiendo el temple más apropiado para la virtud del personaje. Esto puede provocar un Cisma."
+    },
+    {
+     "p" : "Exempla Gratia: En este ejemplo, el jugador de Arshaq ibn Kareem elige la Unidad divina en lugar de la Forma divina y decide personificar la virtud de la Templanza. Con una puntuación de Informidad de 1, Arshaq aumenta su Rasgo de Personalidad Valiente a +4. Pasada una estación, su presencia afecta al aura en la que se encuentra. Tira un dado simple (y saca un 8) + su Presencia (0) + Liderazgo (2) + el Rasgo de Personalidad Valiente (+4), e invoca un temple Valiente de +2."
+    },
+    {
+     "caja" : "Las virtudes",
+     "p" : [
+      "Y ahora permanecen la fe, la esperanza y la caridad, estas tres; pero la mayor de ellas es la caridad.",
+      "1 Corintios 13:13",
+      "Hay un gran número de virtudes, y el orden exacto y la importancia de cada una es un tema muy debatido entre los teólogos. La mayoría de las virtudes proceden de la Biblia y de los textos filosóficos de Platón y Aristóteles. Esta lista no es exhaustiva: puedes desarrollar virtudes propias, más adecuadas a una fe concreta (Romanos 12:6-8 es un posible punto de partida). Las siete más comunes (capitales) son:",
+      "MORALES",
+      "Las virtudes morales (también conocidas como virtudes capitales) son las que moderan el pecado del deseo carnal y sensual, apartando a las personas de la indulgencia y el pecado y acercándolas a la rectitud y a la gracia. Suelen conocerse como las virtudes cardinales.",
+      "• Justicia: La virtud de la Justicia crea respeto hacia los demás; es fuente de piedad, gratitud y deber, así como de perspicacia sobre el comportamiento de las personas",
+      "• Fortaleza: Es la disposición a arriesgarse ante un peligro insuperable en pos de un fin que merece la pena. La virtud de la Fortaleza ayuda a resistir el miedo, ya sea físico, espiritual o social.",
+      "• Templanza: La virtud de la Templanza modera y subordina el deseo inapropiado, concediéndote la capacidad de actuar con libertad y desinterés. En particular, te permite realizar grandes hazañas que benefician a la humanidad entera.",
+      "• Sabiduría: La virtud de la Sabiduría es la grandeza del alma, personifica tu comprensión de la verdad y es el catalizador para alcanzar con prudencia los objetivos deseados mediante un juicio meditado.",
+      "TEOLOGALES",
+      "Las virtudes teologales infunden en el alma rasgos celestiales que proceden directamente del Reino Divino, y no de la bondad humana, como las virtudes capitales. El alma se transforma con las virtudes teologales, lo que permite una participación más plena en lo Divino y una moralidad verdadera.",
+      "• Fe: La virtud de la Fe es la firme seguridad y convicción en lo que no se ve; la aceptación de Dios. Da luz en la oscuridad de la vida y es el libre sometimiento de la voluntad a lo Divino.",
+      "• Esperanza: La virtud de la Esperanza sostiene y fortalece el alma en tiempos de aflicción, abriendo el corazón a la beatitud divina en el más allá.",
+      "• Caridad: También conocida como la virtud del Amor, la Caridad es la entrega completa a lo Divino por encima de todas las cosas, incluido uno mismo. De la Caridad proceden todas las formas menores de amor; en la Caridad se halla el Amor Verdadero, que es la manifestación terrenal del Amor de Dios."
+     ]
+    },
+    {
+     "caja" : "Virtudes islámicas",
+     "p" : [
+      "Dios ordena la justicia, la bondad y la caridad para con los parientes, y prohíbe la lascivia, la conducta reprobable y la opresión. Os exhorta para que reflexionéis.",
+      "Corán 16:90",
+      "Hay un gran número de virtudes islámicas citadas comúnmente, la mayoría de ellas similares o idénticas a las de temática cristiana expuestas aquí. Otras virtudes inspiradas en el Corán podrían ser: la rectitud, la generosidad, la gratitud, el contento, la humildad, la bondad, la cortesía, la pureza, el respeto, la tolerancia, la misericordia, la dignidad, la paciencia, la lealtad y la honradez."
+     ]
+    }
+   ],
+   "id" : "c-unidad"
+  },
+  {
+   "pags" : "66",
+   "n" : "Compañeros míticos y la plantilla Nephilim",
+   "id" : "c-companeros",
+   "bloques" : [
+    {
+     "h" : "Compañeros míticos"
+    },
+    {
+     "p" : "Al jugar a Ars Magica puede que quieras interpretar a un personaje de poder comparable al de un magus hermético sin ser miembro de la Orden de Hermes. En Europa Mítica hay muchas personas con habilidades extrañas y potentes, entre ellas hechiceros no herméticos, ermitaños santos y guerreros de fuerza sobrenatural. En Ars Magica, estos personajes se denominan colectivamente compañeros míticos. Aunque los magi herméticos siguen siendo, por lo general, los personajes más poderosos en cuanto a poder bruto, los compañeros míticos se acercan a un nivel similar y tienen mayor flexibilidad en su construcción."
+    },
+    {
+     "p" : "Si quieres interpretar a un compañero mítico, normalmente deberías hacerlo como alternativa a un personaje magus, aunque el narrador puede ignorar esta pauta según cómo se lleve la saga. Los compañeros míticos se generan igual que los demás personajes compañeros, con algunas excepciones importantes:"
+    },
+    {
+     "l" : [
+      "1. Todos los compañeros míticos toman una Virtud gratuita que especifica su condición. Estas Virtudes son incompatibles entre sí y con el Don, y no están disponibles para los grogs. Sangre de Héroes, en Houses of Hermes: True Lineages, es otro ejemplo de Virtud que señala a un personaje como compañero mítico.",
+      "2. Recibes gratis una Virtud Menor, normalmente especificada por la Virtud de compañero mítico. Además, puedes tomar hasta diez puntos de Defectos, y cada punto de Defectos vale dos puntos de Virtudes. Esto da un máximo de 21 puntos de Virtudes y 10 puntos de Defectos. La mayoría de las Virtudes de compañero mítico exigen que tomes determinadas Virtudes y Defectos; estos cuentan para tu máximo de 21 puntos de Virtudes y 10 puntos de Defectos.",
+      "3. También debes acordar con el narrador un conjunto mínimo de puntuaciones de Habilidad que el personaje debe tener al terminar la generación de personaje. Como en el caso de los magi herméticos, este conjunto de Habilidades debe sumar un total de 90 puntos de experiencia. Ten en cuenta que no son 90 puntos adicionales para gastar, sino una restricción sobre cómo pueden gastarse 90 de tus puntos de experiencia."
+     ]
+    },
+    {
+     "p" : "A continuación hay una plantilla de ejemplo de compañero mítico; podrás encontrar otras en los capítulos de ambientación que siguen."
+    },
+    {
+     "h" : "Compañeros míticos: nefilim"
+    },
+    {
+     "p" : "Los nefilim son los gigantes y héroes divinos de los mitos antiguos. Mientras que los nefilim más antiguos rara vez salen de sus regiones divinas, algunos nefilim más jóvenes abandonan de vez en cuando su hogar para vagar por la tierra y vivir experiencias nuevas. La mayoría de los nefilim «jóvenes» tienen unos ochenta años, que es cuando empieza su edad adulta. Como ejemplo, véase Abbas el Perseguido (en «El Cielo y la Tierra», Seres divinos)."
+    },
+    {
+     "p" : "Nota: Los nefilim son muy poderosos y se recomiendan para sagas de alto poder o con magi ancianos. Si tu compañía se preocupa por el equilibrio de juego, procura que los niveles de edad de los personajes sean más o menos paralelos."
+    },
+    {
+     "p" : "Virtudes obligatorias: Todos los nefilim deben tomar las siguientes Virtudes:"
+    },
+    {
+     "l" : [
+      "Nefilim (gratuita, Virtud de compañero mítico)",
+      "Sangre de los Nephilim (Mayor, Sobrenatural)",
+      "Inmunidad Mayor: enfermedades (Mayor, Sobrenatural)",
+      "Gran Vitalidad (Menor, General)",
+      "Gran Fuerza (Menor, General)",
+      "Características mejoradas (Menor, General)",
+      "Sentir lo santo y lo profano (Menor, Sobrenatural)",
+      "Fuerte Herencia Angelical (Menor, Sobrenatural)"
+     ]
+    },
+    {
+     "p" : "Los nefilim deben tomar cinco puntos de Defectos para pagar estas Virtudes y pueden tomar otros cinco puntos de Defectos, que conceden diez puntos más de Virtudes."
+    },
+    {
+     "p" : "Puntuaciones mínimas de Habilidad: Los nefilim deben empezar a jugar con las siguientes puntuaciones mínimas de Habilidad:"
+    },
+    {
+     "l" : [
+      "Conocimiento del Dominio 4",
+      "Hebreo 1",
+      "Penetración 1",
+      "Sentir lo santo y lo profano 3"
+     ]
+    }
+   ]
+  },
+  {
+   "id" : "c-magia",
+   "bloques" : [
+    {
+     "h" : "Magia santa"
+    },
+    {
+     "p" : "Entonces Saúl dijo a sus criados: Buscadme una mujer que tenga espíritu familiar, para que yo vaya a ella y le pregunte. Y sus criados le dijeron: He aquí, hay en Endor una mujer que tiene espíritu familiar. Y Saúl se disfrazó, y se puso otros vestidos, y se fue con dos hombres, y llegaron de noche a casa de la mujer; y él dijo: Te ruego que me adivines por el espíritu familiar, y me hagas subir a quien yo te diga. Y la mujer le dijo: He aquí, tú sabes lo que Saúl ha hecho, cómo ha exterminado de la tierra a los que tienen espíritus familiares y a los adivinos; ¿por qué, pues, pones lazo a mi vida, para hacerme morir? Y Saúl le juró por el Señor, diciendo: Vive el Señor, que ningún castigo vendrá sobre ti por esto."
+    },
+    {
+     "n" : "1 Samuel 28:7-10"
+    },
+    {
+     "p" : "Un magus devoto de Dios y de Sus obras puede intentar divorciar su magia del pecado condenable de la Soberbia y de la influencia idólatra de las religiones paganas, y asociarla por completo con Dios, invocando Su voluntad mediante la oración y la piedad. Esta magia sagrada es un don que Dios concede a quienes siguen Sus enseñanzas y cumplen Sus obras. Representa una transformación del pensamiento, por la cual el magus llega a creer que la magia hermética es errónea y busca una alternativa. Este proceso es difícil, pues exige que el magus esté dispuesto a reaprender gran parte de lo que ya ha descubierto sobre la magia y las Artes herméticas."
+    },
+    {
+     "p" : "Quienes practican la magia sagrada creen que obran bien, y de hecho a menudo se convierten porque creen que la magia hermética es pecaminosa, pero conviene señalar que la magia no es necesariamente mala en sí misma, ya que la actitud de lo Divino hacia la magia puede variar de una saga a otra. No está claro por qué exactamente Dios penaliza la magia en el Dominio, pero puede deberse a algo distinto del estado del alma del magus. Del mismo modo, aunque la magia sagrada existe en Europa Mítica, queda por ver si es el único tipo de magia hermética que Dios sanciona o simplemente una variedad de magia que funciona más estrechamente con el Dominio."
+    },
+    {
+     "p" : "La magia sagrada no necesita ser milagrosa, pero está impregnada de amor y respeto por Dios. Aunque sirve a lo Divino, la magia sagrada sigue siendo magia. Es importante que los personajes no lleguen a creer que de algún modo están «respaldados» por Dios, o que hablan en nombre de Dios, pues ese es el pecado de presunción, otra forma de Soberbia. La magia sagrada no necesita hacer alarde. El poder de Dios se manifiesta en el mundo que Él creó, y los magi santos se limitan a usar estas herramientas para compartir Su gloria con quienes no pueden verla y proteger a los débiles de quienes los descarríen. La magia sagrada no necesita romper los límites herméticos para lograr estos fines."
+    },
+    {
+     "h" : "Restricciones"
+    },
+    {
+     "p" : "Los personajes que purgan su magia de lo que podrían considerarse «influencias idólatras» deben consagrarse a ella; recorren un camino distinto del de la magia hermética. Abandonan años de formación y comprensión mágicas para ver la Creación de una forma nueva. Para iniciar este viaje, los magi santos deben verse afectados de manera significativa por lo Divino, ya sea mediante la bendición de un santo, la participación en una ceremonia santa, el hecho de presenciar un milagro o la obtención de un punto de Informidad de una fuente divina. Los criterios para ganar un punto de Fe son buenos ejemplos de este tipo de suceso (aunque la Fe Verdadera no es un requisito para la magia sagrada). Gracias a esta experiencia, estos magi se transforman y pueden empezar a aprender a usar su magia para servir a lo Divino."
+    },
+    {
+     "p" : "Esto les permite aprender una nueva Habilidad sobrenatural: Magia Sagrada. Es muy similar a la Teoría Mágica que enseña la Orden, en el sentido de que representa el conocimiento de los personajes sobre cómo usar la magia en armonía con lo Divino. Conservan su conocimiento de la Parma Magica y de sus Artes herméticas, pero deben adaptarlos para servir a su nuevo propósito, y esto exige que, en la práctica, reaprendan a usar su Don."
+    },
+    {
+     "p" : "Los personajes pueden estudiar la magia sagrada con un maestro o una tradición, o emprendiendo una búsqueda espiritual para descubrirla en solitario. Como la magia sagrada es extremadamente rara y no goza de buena reputación en la Orden, encontrar un mentor puede ser difícil. La mayoría de los magi que practican la magia sagrada viven en lugares aislados y rara vez se relacionan con otros. La búsqueda de un maestro, o de la comprensión que permita a los magi conformar su magia a la Voluntad Divina, puede ser el tema de muchas aventuras."
+    },
+    {
+     "p" : "Los magi santos deben entonces reinventar todos sus hechizos formulaicos usando Magia Sagrada antes de poder lanzarlos. Las versiones santas de los hechizos no son iguales a las herméticas, aunque los efectos sean idénticos, si bien a efectos de adaptarlos se consideran similares entre sí. Una vez que han iniciado la magia sagrada, sus totales de laboratorio deben reducirse siempre a la mitad cuando aprenden magia de una fuente hermética, como un libro o un texto de laboratorio."
+    },
+    {
+     "p" : "Asimismo, los magi santos se consideran Incomprensibles cuando quienes practican la magia normal intentan entender o duplicar su obra. Por todo ello, el resto de la Orden suele considerarlos hechiceros de los setos."
+    },
+    {
+     "p" : "Además, los magi santos no pueden usar palabras ni gestos herméticos con su magia, pues se cree que conducen al magus a ritos arraigados de idolatría hermética e invocan el simbolismo de rituales sacrílegos y del encantamiento mundano. En cambio, el magus santo aprende a invocar su magia únicamente con la adoración a Dios. Por tanto, al lanzar, los magi santos reciben todas las penalizaciones a sus totales de magia que sufrirían normalmente al practicar magia sin palabras ni gestos. Suele ser una penalización de –15, aunque Virtudes como Magia discreta siguen aplicándose en estas circunstancias."
+    },
+    {
+     "p" : "Los magi santos también pueden aprender a sustituir las prácticas herméticas por la oración y las ceremonias religiosas, para compensar esta penalización. Para ello deben sacar 15+ en una tirada de dado simple + Presencia + Teología; si tienen éxito, pueden proceder como si hubieran usado palabras y gestos herméticos, y si fallan deben seguir con la penalización de –15. Alternativamente, los personajes santos pueden realizar las acciones asociadas a una Habilidad de Método que posean. Por ejemplo, un personaje con Invocación puede escribir una oración en un trozo de pergamino y gastar un punto de Confianza. Esto puede hacerse con cualquier hechizo y no requiere ninguna otra palabra ni gesto."
+    },
+    {
+     "p" : "Los magi santos no pueden usar la magia sagrada para pecar bajo ninguna circunstancia. Es decir, no pueden quebrantar a sabiendas ningún mandamiento de Dios ni cometer maldad al lanzar sus hechizos, y su magia simplemente no funciona si lo intentan. Quienes se convierten a la magia sagrada aún pueden usar sus hechizos herméticos con efectos pecaminosos, pero la mayoría de los magi santos abandonan por completo su magia hermética, pues creen que es pecaminosa en sí misma y que mancha sus almas igual que el perjurio o el robo. Esta opinión se aplica también a todas las actividades que exijan Teoría Mágica, aunque pueden seguir practicando magia en el laboratorio si usan Magia Sagrada en su lugar."
+    },
+    {
+     "p" : "No es raro, sin embargo, que los magi santos retrocedan y lancen hechizos herméticos, quizá creyendo que sus actos sirven a lo Divino tanto si su magia es santa como si no, y la tentación de volver a las viejas prácticas puede ser una lucha central para los personajes piadosos. Si un magus santo comete repetidamente errores terribles o fracasa de forma estrepitosa en su devoción, el narrador puede decidir que su magia sagrada ha dejado de funcionar por completo. Esta crisis puede exigir medidas drásticas para superarse: el personaje es puesto a prueba y debe demostrar su fe usando solo medios mundanos, y cada nueva recaída le impone penitencias mayores y más largas. Solo reparando el daño y arrepintiéndose sinceramente puede un personaje superar estos deslices."
+    },
+    {
+     "p" : "Los personajes que practican la magia sagrada son blancos tentadores para los demonios y otras criaturas infernales. La magia sagrada actúa como un faro para toda clase de espíritus malignos; identifica al magus como un gran premio y un terrible enemigo. El narrador debe equilibrar la sintonía del personaje con lo Divino con el odio y la tentación del Reino Infernal, y prepararse para urdir su caída a manos de fuerzas oscuras si empieza a desviarse del camino. De hecho, aunque la magia sagrada no surte efecto cuando un magus intenta usarla para el mal, los poderes demoníacos pueden intervenir para alimentar esos hechizos corruptos, condenándolo aún más con sus efectos y quizá engañándolo para que crea que Dios quiere sus malas acciones."
+    },
+    {
+     "p" : "Algunos seres feéricos también pueden verse irritados por la magia sagrada. Los que detestan a la Iglesia y al Dominio por invadir lo que consideran sus tierras pueden despreciar igualmente a los magi santos y acosarlos siempre que viajen por reinos feéricos. Muchos de quienes siguen el camino de la magia sagrada pueden llegar a ver a las hadas como enemigas, pues muchas de estas criaturas apartan a los creyentes de Dios y les enseñan a creer en ilusiones y falsedades. Sin embargo, no todas las hadas se oponen a lo Divino; existen relatos de hadas interesadas en Dios y en la salvación, que viven felices entre gente piadosa."
+    },
+    {
+     "p" : "La Orden de Hermes comprende poco la magia sagrada en su conjunto, pero el concepto no se ve con buenos ojos. Su herencia en el Culto pagano de Mercurio es bastante evidente, y la sugerencia de que la magia hermética es una forma de idolatría o sacrilegio resulta insultante para la mayoría de los magi. La magia sagrada, si se examinara con imparcialidad, probablemente se consideraría inferior en comparación, pues exige muchos sacrificios. Los magi santos reconocen que hay poco valor (y quizá algún peligro) en subrayar las diferencias entre sus prácticas y las de los demás magi. Por eso tienden a ser reclusos en lugar de llamar la atención sobre sus creencias o los defectos de otros."
+    },
+    {
+     "p" : [
+      "RESTRICCIONES",
+      "• No puede usar la magia para pecar",
+      "• Sin palabras ni gestos herméticos",
+      "• Debe reaprender los hechizos herméticos",
+      "• Incomprensible para los ajenos; totales de estudio hermético a la mitad",
+      "• Relaciones sobrenaturales cada vez peores",
+      "BENEFICIOS",
+      "• Sintonizado tanto con las auras Divinas como con las Mágicas",
+      "• Puede usar la Fatiga a largo plazo como vis en los rituales",
+      "• Puede usar el Dominio para las actividades de laboratorio",
+      "• Puede usar las pautas de los poderes santos como pautas de hechizo",
+      "• Nuevas categorías de alcance, duración y objetivo"
+     ],
+     "caja" : "Resumen de la magia sagrada"
+    }
+   ],
+   "pags" : "66-69",
+   "n" : "Magia santa y sus restricciones"
+  },
+  {
+   "pags" : "68",
+   "n" : "Rangos, duraciones y objetivos santos",
+   "bloques" : [
+    {
+     "h" : "Alcances, duraciones y objetivos santos"
+    },
+    {
+     "p" : "Presencia (Alcance): Irradias una especie de aura divina, que no es visible y no tiene efecto sobre los demás salvo que te permite afectar a los objetivos situados dentro de esta zona mediante una extensión santa de ti mismo; no tienes que hablar, como con el alcance Voz. El tamaño de tu aura depende de tu Presencia, como se muestra a continuación."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Presencia",
+       "Distancia"
+      ],
+      "t" : "Presencia",
+      "filas" : [
+       [
+        "+4/+5",
+        "100 pasos"
+       ],
+       [
+        "+2/+3",
+        "50 pasos"
+       ],
+       [
+        "–1/0/+1",
+        "15 pasos"
+       ],
+       [
+        "–2/–3",
+        "5 pasos"
+       ],
+       [
+        "–4/–5",
+        "0 pasos (solo el lanzador)"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "A efectos de calcular el nivel de los hechizos, este alcance es igual a Voz."
+    },
+    {
+     "p" : "Comunión (Alcance): Puedes afectar a aquello sobre lo que se te ha investido de autoridad santa o con lo que estás unido por una ceremonia santa. Por ejemplo, un sacerdote puede afectar a su parroquia, una esposa a su marido, un padrino a su ahijado y un anfitrión a sus invitados. Existe una conexión mística entre vosotros, por lo que este alcance es el mismo que Conexión Arcana."
+    },
+    {
+     "p" : "Recitación (Duración): Es del mismo nivel que Concentración y de efecto muy similar. El hechizo dura mientras el lanzador recita las Escrituras o una oración establecida. Puede leerse de un libro, aunque si se hace de memoria, quizá haga falta una tirada de Inteligencia + Teología para ver cuánto recuerda el lanzador."
+    },
+    {
+     "p" : "Oficio (Duración): El hechizo dura hasta la hora de la siguiente oración formal en la tradición del lanzador. Suele ser aproximadamente tres horas. El hechizo no surte ningún efecto si se lanza durante un momento de oración, que suele incluir el amanecer y el atardecer, o si la tradición no tiene horas diarias de oración. La duración es del mismo nivel que Diámetro."
+    },
+    {
+     "p" : "Devoción (Duración): El hechizo dura mientras continúe una observancia religiosa o una ceremonia devocional. Diferentes miembros de la congregación pueden relevarse en el oficio, lo que permite que continúe indefinidamente, pero el hechizo termina si quienes lo atienden incumplen de algún modo sus deberes. Equivale a Sol."
+    },
+    {
+     "p" : "Sabbat (Duración): El hechizo dura hasta el amanecer del siguiente día de descanso en la tradición del personaje, que para los cristianos de la Edad Media es el domingo. Así, un hechizo lanzado el lunes por la mañana con esta Duración durará seis días completos. Sin embargo, este hechizo no surte ningún efecto si se lanza en el día del sabbat; solo puede lanzarse al día siguiente. La duración es del mismo nivel que Sol."
+    },
+    {
+     "p" : "40 (Duración): El hechizo dura cuarenta días con sus noches, una duración que Dios parece favorecer especialmente y que tiene por ello un significado místico. Equivale en nivel a Luna y termina cuando ha pasado el cuadragésimo primer amanecer o el cuadragésimo primer atardecer."
+    },
+    {
+     "p" : "Ayuno (Duración): El hechizo continúa mientras el personaje ayune, según los términos de su fe. Esto suele significar abstenerse de carne y hacer una sola comida al día. La duración puede prolongarse potencialmente para siempre, aunque termina si el lanzador muere o abandona de otro modo el mundo físico. El lanzador también puede poner fin al efecto a voluntad. Equivale a la duración Luna."
+    },
+    {
+     "p" : "Gracia (Duración): El hechizo dura mientras el lanzador permanezca en estado de gracia, es decir, sin pecado mortal. Los actos que cancelan esta duración pueden ser el homicidio, el perjurio, el robo, el adulterio o el sacrilegio. Es del mismo nivel que Año, aunque en teoría puede durar para siempre si el personaje nunca peca, pues entonces solo termina si el lanzador muere o entra en Crepúsculo."
+    },
+    {
+     "p" : "Pecado (Objetivo): Afectas a un individuo espiritualmente impuro, manchado de pecado mortal. También afecta a los demonios y a los objetos que de algún modo se han vuelto impíos. El hechizo no surte ningún efecto sobre los seres divinos ni sobre objetivos que están en estado de gracia. Es del mismo nivel que Individuo."
+    },
+    {
+     "p" : "Fe (Objetivo): Este hechizo solo afecta a quienes adoran a Dios, o bien a quienes no lo adoran. La mayoría de la gente lo hace; solo los paganos, los no creyentes declarados y los diabolistas están separados del resto. El lanzador puede elegir afectar solo a los adeptos de una fe concreta con una tirada de Delicadeza, suponiendo que tenga algún modo de distinguirlos. Este objetivo equivale a Grupo."
+    },
+    {
+     "p" : "Dominio (Objetivo): Es del mismo nivel que Frontera; afecta a todo lo que está dentro de un aura divina, siempre que la fuente del aura esté al alcance. Por ejemplo, con alcance Voz el lanzador puede afectar a todo lo que hay dentro de un aura que se origina en una iglesia, siempre que pueda oír las campanas de la iglesia. Igualmente, si puede ver la iglesia, puede afectar a todo lo que está en el Dominio que la rodea."
+    }
+   ],
+   "id" : "c-rangos"
+  },
+  {
+   "pags" : "69",
+   "n" : "Beneficios de la magia sagrada y sociedades santas",
+   "id" : "c-beneficios",
+   "bloques" : [
+    {
+     "h" : "Beneficios"
+    },
+    {
+     "p" : "Además de estar llenos de la gracia y el amor de Dios, de cuidar de sus almas inmortales y de ajustarse mejor a las creencias de la mayoría de la sociedad humana de Europa Mítica, los magi reciben otros beneficios, más prácticos, por practicar la magia sagrada."
+    },
+    {
+     "p" : "La magia sagrada está sintonizada tanto con el Reino Divino como con el de la Magia. Esto significa que los magi no reciben penalizaciones en auras infernales y pueden sumar el nivel del aura a sus hechizos en lugares Mágicos y Divinos. En el Reino feérico pueden sumar la mitad de la puntuación del aura a su magia. Los magi siguen asociados con el Reino de la Magia por su Don, y por eso no ganan puntos de Informidad por vivir en un aura Mágica, aunque también pueden vivir en el Dominio sin verse afectados."
+    },
+    {
+     "p" : "Los magi santos pueden lanzar hechizos santos que usen las pautas de los efectos milagrosos, siempre que tengan el Método y el Poder necesarios; el narrador debe asignar una Técnica y una Forma apropiadas, y si el efecto rompe los límites herméticos, debe ser un Ritual. Sin embargo, en lugar de Artes Liberales y Filosofía, suman sus puntuaciones en el Método y el Poder apropiados al realizar rituales o al lanzar ceremonialmente, y estas ceremonias exigen activar el Método apropiado como si se invocara un efecto santo. Los magi santos con la Habilidad sobrenatural Ceremonia (ver Nuevas Virtudes y Defectos) pueden incluir las puntuaciones de Característica y de Método de otros participantes en estos rituales santos."
+    },
+    {
+     "p" : "En lugar de usar vis para alimentar su magia ritual, los magi santos pueden sustituirla por su propia Fatiga a largo plazo. Cada nivel de Fatiga gastado durante un ritual equivale a hasta tres peones de vis de un Arte apropiado, y no pueden recuperarse durante toda la duración del hechizo (nótese que los rituales Momentáneos solo duran un instante, así que esta Fatiga no se pierde para siempre). Cada nivel de Fatiga cambiado por vis añade además una hora a la duración del ritual, que debe pasarse en oración. Los magi pueden usar esta vis especial al lanzar hechizos ceremonialmente, pero no con otros tipos de magia ni en trabajos de laboratorio: hay que gastar vis real para encantar un objeto mágico o estudiar las Artes herméticas."
+    },
+    {
+     "p" : "Los magi santos pueden realizar todas las actividades de laboratorio que normalmente requieren un aura Mágica cuando están dentro del Dominio. Esto incluye extraer vis, aunque esta vis tiende a tener efectos secundarios inusuales e incluso milagrosos, sobre todo cuando la usan otros. Usada fuera de la magia sagrada, la vis santa podría atraer la atención de un santo patrón o de un ángel asociado al aura, o causar efectos extraños que parecen favorecer el plan de Dios. Como mínimo, duplica el número de dados de pifia que la vis añade a la reserva de dados."
+    },
+    {
+     "p" : "Por lo demás, la vis santa puede usarse igual que la vis normal."
+    },
+    {
+     "p" : "Por último, los magi santos disponen de varios Alcances, Duraciones y Objetivos nuevos, que pueden usar en hechizos espontáneos y formulaicos que requieren Magia Sagrada para lanzarse. Muchas de estas categorías dependen de los preceptos de la religión del lanzador, pues convertirse en magus santo cambia la manera en que la magia afecta al mundo. Así, categorías como Año deben interpretarse según el calendario de la fe, no según las estaciones y las estrellas."
+    },
+    {
+     "h" : "Societates santas"
+    },
+    {
+     "p" : "Algunas tradiciones enseñan Magia Sagrada como una de sus Habilidades favorecidas; se llaman societates santas. Suelen estar asociadas con la Orden de Hermes y pueden ayudar a un personaje Dotado a recorrer el humilde camino de una magia alineada con lo Divino. También pueden aceptar a personajes sin el Don, como cualquier tradición santa, formar aprendices en magia sagrada, y son una oportunidad ideal para que los jugadores creen un magus santo durante la creación de personaje. A continuación hay una societas de ejemplo, y otras pueden encontrarse en los capítulos de ambientación posteriores del libro."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Societas santa: Sol Invictus"
+    },
+    {
+     "f" : "Habilidades favorecidas: Maldecir, Ceremonia, Magia Sagrada, Invocación"
+    },
+    {
+     "p" : "En el siglo I d. C., muchos de los antiguos oráculos empezaron a perder prestigio y las peregrinaciones a ellos escasearon."
+    },
+    {
+     "p" : "Muchos creyeron que habían dejado de funcionar por completo porque los dioses habían huido: Plutarco cuenta que un vidente proclamó que «el gran Pan ha muerto», y cuando se difundió la noticia del cese de los oráculos, los romanos llegaron a pensar que, al fin y al cabo, sus dioses no eran inmortales. Si Pan podía morir, también podían hacerlo otros. A muchos de los primeros cristianos les pareció significativo que este suceso pudiera haber coincidido con la resurrección de Cristo."
+    },
+    {
+     "p" : "Los diversos cultos romanos empezaron a fusionarse, uniendo su adoración a muchos dioses bajo una figura central, como Mercurio o Diana. En estos cultos, el dios patrono era el foco dominante, pero no el único venerado; los demás dioses se incluían en diversas fiestas y ritos. Sin embargo, un pequeño grupo de estos sacerdotes vacilantes decidió adorar a un solo dios que gobernaba a todos los demás: lo que creían que era el Dios inmortal supremo. Los influyó sobre todo el culto solar romano de Sol, pero también prácticas egipcias, sirias e incluso del cristianismo primitivo. A medida que se desarrollaba su idea de Dios, también lo hizo Su nombre: Deus Sol Invictus, el sol invicto."
+    },
+    {
+     "p" : "Esta nueva forma de monoteísmo estaba alineada con el Reino Divino, pero conservaba el armazón de las prácticas de los cultos romanos. Ganó adeptos, poder místico e influencia política en el imperio de forma discreta hasta principios del siglo III, cuando el emperador Heliogábalo la declaró religión del Estado. Como otros sacerdotes integraron a regañadientes el culto al invencible Sol en sus ritos, el culto perdió su enfoque y volvió a favorecer a un dios entre muchos en lugar de a un solo Dios por encima de todos. Con esta dilución de propósito, el poder del culto se desvaneció rápidamente, y Heliogábalo fue depuesto cuatro años después, y sus seguidores quedaron deshonrados y dispersos."
+    },
+    {
+     "p" : "Ese podría haber sido el final del culto si quienes eran fieles a la idea de un solo Dios romano no hubieran seguido practicando en secreto, y en el 270 el hijo de una de sus sacerdotisas se convirtió en el nuevo emperador Aureliano. Quería unificar el Imperio y, con ese fin, proclamó de nuevo a Deus Sol Invictus como deidad oficial del Estado romano. Sin embargo, en lugar de ordenar al sacerdocio que adorara a Sol como cabeza de su panteón, declaró que Sol era la suma de los atributos de todos los demás dioses y que, por tanto, debía ser adorado en exclusiva. El emperador instituyó nuevos ritos, concebidos para unir todas las prácticas dispares de los distintos sacerdocios en una única ceremonia de oración común, les construyó uno de los templos más espléndidos de Roma y estableció un colegio dedicado a asegurar su continuidad."
+    },
+    {
+     "p" : "Su sucesor, Constantino, también fue un gran partidario del culto en sus primeros años, pero más tarde se convirtió al cristianismo y cambió la religión oficial del Imperio por la de la Santa Iglesia. Fue una transición fácil, pues los adoradores del sol ya habían dejado preparado el terreno para el monoteísmo, y con el tiempo el culto empezó a parecerse más al cristianismo, mientras que el cristianismo cambió en muchos aspectos para reconfortar a sus recién convertidos romanos."
+    },
+    {
+     "p" : "Las iglesias se construyeron orientadas al este, el día del Señor pasó a ser el domingo, a Dios se le llamaba a menudo Sol Iustitiae (el Sol de Justicia), y la celebración del nacimiento de Cristo se trasladó de la Epifanía (6 de enero) al Natalis Invicti, el día que honraba el nacimiento del dios sol (25 de diciembre)."
+    },
+    {
+     "p" : "A medida que el Dominio se extendía por Europa, los demás cultos flaquearon y acabaron por disolverse o dispersarse, pero Sol Invictus no; quedó mermado, pero siguió ejerciendo influencia, sobre todo en la parte más oriental del imperio. Tras la caída de Roma, los restos del culto sobrevivieron en Siria, buena parte de ese tiempo bajo dominio musulmán. Mantuvieron un templo oculto en Emesa, con tesoros y reliquias que se remontaban al reinado de Heliogábalo, y allí los adeptos de Sol continuaron sus ritos en secreto. Tras la liberación de la ciudad por los cruzados en 1110, un pequeño grupo de ellos decidió emprender una santa peregrinación de regreso a Roma. Allí se establecieron y reanudaron los oficios en templos paganos abandonados, convirtiendo muchos de ellos en iglesias. Siguen llamándose a sí mismos los Invicti, pues, aunque se vieron obligados a soportar el gobierno de extraños en tierras extranjeras, su fe nunca fue conquistada."
+    },
+    {
+     "p" : "En lo teológico, los Invicti difieren del cristianismo solo en unos pocos aspectos. Adoran a Dios como el sol y a Cristo como Su encarnación terrenal. Siguen realizando sacrificios rituales, aunque más como forma de penitencia: ofrecen a Dios animales que representan la idolatría, quemando el becerro de oro en lugar de postrarse ante él. A estas ceremonias sigue la Sagrada Comunión. Reconocen las diferencias entre los reinos Infernal, Mágico y Feérico; a diferencia de la Iglesia, aceptan la idea de que los antiguos dioses existieron y quizá sigan existiendo, pero creen que son mortales y temen a la muerte como los humanos. A quienes ansían adoración —los que apartan a la humanidad de la salvación para reafirmarse en su poder—, los Invicti procuran socavarlos, encarcelarlos e incluso destruirlos siempre que pueden."
+    },
+    {
+     "p" : "A principios del siglo IX, estas extrañas prácticas llamaron la atención de magi de la Orden de Hermes. Se descubrió que varios Invicti poseían el Don y se les invitó a unirse a la Casa Jerbiton durante la expansión que siguió a la Fundación. Su fe inquebrantable, combinada con su instrucción arcana, derivó de forma natural en magia sagrada, y en 1220 su tradición sobrevive como societas hermética, con seguidores y conversos repartidos por el antiguo Imperio romano. Los magi invictinos suelen ejercer de sacerdotes (diakonoi, o «diáconos») para sus pequeñas congregaciones, y como mujeres y hombres tienen el mismo estatus en la Orden, las magae invictinas («diaconisas») administran los sacramentos. Los supervisa un sumo sacerdote o sacerdotisa (episkopos), elegido de entre ellos y con deberes similares a los de un obispo."
+    },
+    {
+     "p" : "Los Invicti son extremadamente impopulares en la Orden, especialmente entre el Culto pagano de Mercurio. Un gran número de magi cree que sus Artes están directamente asociadas con los mismos dioses que los Invicti buscan destruir. La doctrina invictina también les exige importunar con regularidad a las hadas, un crimen hermético por el que pueden ser castigados con severidad si los descubren. Por eso, pertenecer a Sol Invictus exige gran discreción. Los aspirantes deben demostrar su lealtad al culto, normalmente enfrentándose a una poderosa hada, antes de que los sumos sacerdotes les enseñen los diversos poderes asociados a su tradición."
+    },
+    {
+     "p" : "El Culto de Sol Invictus es lo más adecuado para interpretar magi santos que no se adscriban a ninguna religión del mundo real, pues se asocia sobre todo con las costumbres y tradiciones de la Orden de Hermes y casi no tiene reputación ni aceptación fuera de ella. Tiene base cristiana, aunque solo porque la mayoría de los europeos medievales son cristianos, pero no mantiene ninguna asociación formal con la Iglesia. Por tanto, puede adoptarse como societas santa para cualquier magus con la Virtud Magia Sagrada."
+    }
+   ],
+   "id" : "c-sol",
+   "pags" : "70",
+   "n" : "Sociedad santa: Sol Invictus"
+  }
+ ],
+ "es" : true
+}

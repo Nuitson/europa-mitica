@@ -1,0 +1,1286 @@
+{
+ "fuente" : "«Art & Academe» (Atlas Games, 2008; © Trident, Inc. d/b/a Atlas Games)",
+ "sec" : [
+  {
+   "pags" : "67",
+   "n" : "Filosofía experimental: introducción",
+   "id" : "c-intro",
+   "bloques" : [
+    {
+     "h" : "Capítulo cinco: filosofía experimental"
+    },
+    {
+     "f" : "Los empíricos dicen que todas las cosas se descubren por experimentación (empirica), pero nosotros decimos que unas se hallan por experiencia (experimentum) y otras por razón (ratio)"
+    },
+    {
+     "n" : "— Galeno"
+    },
+    {
+     "p" : "La filosofía en la Europa Mítica es ante todo un ejercicio para la mente racional, en particular para quienes siguen a Aristóteles. Una opinión muy extendida sostiene que la verdad y el conocimiento no pueden aprenderse a partir de los datos de los sentidos ni de la experiencia subjetiva. La verdad existe antes que la experiencia individual, así que el conocimiento debe venir de una fuente objetiva e inmutable —la razón y la teoría— y no de un fenómeno subjetivo y cambiante. A quienes se entregan a los experimentos, o empiricae, con frecuencia ni siquiera se les considera verdaderos filósofos. De hecho, el gremio médico llama empírico (empiricus) al médico que carece de formación académica, pues adquirió sus conocimientos mediante empiricae (experimentación) y no mediante la razón."
+    },
+    {
+     "p" : "Los filósofos experimentales son los científicos de la Europa Mítica. Realizan experimentos en las ciencias naturales para obtener resultados prácticos y, a la vez, avanzar en el conocimiento de sus respectivos campos. Sostienen que, al interactuar con el mundo, la experiencia directa puede manipularse, y que ignorar la subjetividad de la experimentación es un crimen contra la verdad. La filosofía experimental no es en el fondo distinta del oficio del herrero, y sus productos no son más mágicos que las espadas o las herraduras, pues derivan, como estas, de los principios naturales de la creación de Dios. Una analogía aún más cercana es el régimen del physicus. Aunque hacen falta formación y conocimientos para diseñar tanto un régimen como un producto de filosofía experimental, ninguno de los dos resultados tiene nada de sobrenatural."
+    },
+    {
+     "p" : "Así pues, los esfuerzos de los filósofos no se ven afectados por las auras sobrenaturales ni necesitan penetrar la Resistencia Mágica para surtir efecto, ni causan Informidad, igual que los regímenes médicos. Ningún aspecto de la magia sobrenatural puede potenciar el funcionamiento de la filosofía experimental: el vis no sirve de nada al filósofo (salvo que además sea un mago de setos o un magus), y los hechizos y poderes no pueden potenciar las empiricae, aunque sí pueden reproducirlas. Sin embargo, la filosofía experimental y la magia no se excluyen mutuamente; más bien al contrario. A lo largo de la historia, hasta culminar en la teoría de Bonisagus, los hechiceros han empleado aspectos filosóficos en su magia. Por ejemplo, los principios naturales que expone la filosofía explican las bonificaciones de Forma y de Material de los objetos: una piedra sanguínea resuena con las heridas por el principio natural de la Simpatía, mientras que una amatista concede su bonificación por Virtudes Ocultas. El lanzamiento ceremonial de hechizos espontáneos combina correspondencias astrológicas y componentes materiales que no son mágicos en sí mismos, pero que hacen más eficaz la magia sobrenatural. Los principios de las Conexiones Arcanas y las Conexiones Simpáticas se deben por entero a los principios de la filosofía natural. En todos estos casos —y en muchos más— la materia que estudia el empiricus es un complemento de la magia hermética, que actúa para potenciar o canalizar su poder al máximo."
+    },
+    {
+     "caja" : "¿Filosofía experimental o magia natural?",
+     "p" : [
+      "En el siglo XIII se usaba el término «magia natural» donde aquí decimos «filosofía experimental» y «empirica», y donde hoy diríamos «ciencia» (aunque de una forma muy distinta de la ciencia moderna). Sin embargo, en un juego como Ars Magica quinta edición, donde el foco recae con tanta fuerza en la magia sobrenatural, el término «magia natural» no ayuda, pues despierta otras connotaciones en la mente del lector. Si lo deseas, puedes llamar magia natural a la materia de este capítulo, como harían los equivalentes históricos de tus personajes. Solo recuerda que la magia natural no es magia sobrenatural y que extrae su poder del mundo natural, no de ningún reino sobrenatural, aunque las leyes del mundo natural en la Europa Mítica actúen de forma distinta a las del mundo que conocemos."
+     ]
+    },
+    {
+     "caja" : "El Lyceum y la experimentación",
+     "p" : [
+      "Los miembros de la societas hermética del Lyceum son racionalistas puros: creen que la naturaleza cambiante del mundo hace imposible extraer conclusiones de la experimentación, y por lo general no se entregan a las empiricae. Del mismo modo, rehúyen la experimentación hermética en el laboratorio y rara vez emprenden investigaciones originales. Los miembros seguidores de Bonisagus pertenecen más a menudo al linaje de Trianoma. Con todo, su sed de conocimiento los convierte en excelentes teóricos, y con frecuencia plantean escenarios en los que la teoría hermética se queda corta, gracias a su superior conocimiento tanto de la filosofía como de la magia. Los avances propiamente dichos quedan en manos de magi menos distinguidos."
+     ]
+    }
+   ]
+  },
+  {
+   "n" : "Principios naturales",
+   "pags" : "68",
+   "bloques" : [
+    {
+     "h" : "Principios naturales"
+    },
+    {
+     "p" : "Lo reconozcan conscientemente o no, todos los que emplean empiricae trabajan a partir de un conjunto de reglas. Los magos primitivos suelen tomarlas por magia, mientras que el filósofo cultivado sabe que son simplemente los principios por los que Dios ha dispuesto que actúe el mundo. Esta sección expone algunos de los más importantes de estos principios, identificados por los filósofos."
+    },
+    {
+     "c" : "Cualidades primeras"
+    },
+    {
+     "p" : "Todas las cosas tienen una cualidad primera que se deriva de la materia de que están hechas y de su forma esencial. La sustancia de un objeto le confiere sus cantidades relativas de calor, frío, humedad y sequedad según la mezcla de elementos que contiene (véase el capítulo tres: Philosophiae, la sección sobre forma, materia y sustancia, para más detalles). Las cualidades primeras son cualquier propiedad de una cosa que se pueda discernir con facilidad mediante los cinco sentidos, y comprenden el color, el peso, la flexibilidad, la dureza, etc."
+    },
+    {
+     "c" : "Contagio"
+    },
+    {
+     "p" : "Además de las cualidades primeras, las sustancias pueden adquirir cualidades segundas por contagio o asociación. Así, las ropas de una persona pueden adoptar las cualidades de quien las lleva, y los vínculos más fuertes de todos se dan entre las piezas que antes formaron parte de otra cosa pero ahora son objetos independientes. Expresado como pars pro toto, «la parte por el todo», lo que adquiere estas cualidades segundas puede usarse para afectar a lo que posee las cualidades primeras. Los magi conocen los productos de este principio como Conexiones Arcanas; sin embargo, no todas las relaciones por contagio son Conexiones Arcanas. Una esposa es una mujer con la cualidad segunda de su marido, igual que el marido es primero un hombre y, en segundo lugar, un marido por contagio. Pero la mayoría de los magi herméticos no pueden aprovechar como Conexiones Arcanas relaciones por contagio tan débiles."
+    },
+    {
+     "c" : "Afinidad"
+    },
+    {
+     "p" : "Las sustancias pueden adoptar cualidades terceras, de modo que, en lugar de limitarse a adquirir cualidades por contacto, las cualidades segundas de la persona se transfieren al objeto. Así, la corona de un rey se conecta con el rey por contagio y luego adquiere por afinidad la majestad inherente a él, y puede usarse para exigir respeto a la gente. Muchas bonificaciones de Forma y de Material que emplean los magi derivan del principio de afinidad: una espada puede usarse para dañar mágicamente a las personas por su afinidad con su uso mundano. Una faceta de la afinidad se expresa a veces como el principio de antipatía: la afinidad puede repeler lo que tiene cualidades opuestas, igual que atrae lo que tiene las mismas cualidades. Así, un tambor hecho con piel de lobo asustará a las ovejas, porque el tambor adopta por afinidad las cualidades de la piel de lobo, y la piel de lobo posee por contagio la cualidad de los lobos de espantar a las ovejas."
+    },
+    {
+     "c" : "Similitud"
+    },
+    {
+     "p" : "En pocas palabras, similia similibus, o «lo semejante a lo semejante»: este principio afirma que un efecto se parece a su causa. Existe una afinidad entre las cosas que comparten cualidades o virtudes semejantes, de modo que una planta o una gema de color rojo probablemente afectará a la sangre, una de sabor picante probablemente afectará a la cólera (el humor más caliente), las plantas húmedas crecen cerca del agua y una flor con forma de ojo curará la vista. Los apotecarios suelen llamar a este principio la doctrina de las signaturas, reconociendo que Dios ha hecho evidentes a los sentidos algunas propiedades de las cosas. Estas son las cualidades manifiestas (es decir, evidentes) de las cosas, a diferencia de las cualidades primeras o las virtudes ocultas. La similitud confiere a muchos objetos sus bonificaciones de Forma y de Material."
+    },
+    {
+     "p" : "A veces la afinidad y la similitud se combinan en un único principio de simpatía, aunque son claramente distintas. Sin embargo, las Conexiones Simpáticas que usan los magi se nutren tanto de la similitud como de la afinidad, así que quizá la categoría tenga su mérito."
+    },
+    {
+     "c" : "Virtudes ocultas"
+    },
+    {
+     "p" : "No todas las propiedades de un objeto vienen determinadas por las cualidades, el contagio, la afinidad o la simpatía. Los objetos tienen también virtutes occultes —virtudes ocultas— que no se explican por su sustancia. Estas cualidades ocultas las otorgan las influencias astrales. Por ejemplo, las hierbas regidas por Venus son buenas para los riñones y los órganos reproductores, que también están regidos por Venus, pero estas virtudes no siempre se transmiten al hombre por simpatía. Todos los zafiros resuenan con la sabiduría porque nacen bajo la influencia de Júpiter, y los rubíes son literalmente marciales por naturaleza. Aunque está alineado con el principio de la astrología (véase más abajo), este principio es distinto: las virtudes ocultas de un objeto las determina su resonancia, ordenada por Dios, y no las circunstancias astrales en el momento de su formación. Las virtudes ocultas son fijas; no varían como varían los astros."
+    },
+    {
+     "c" : "Astrología"
+    },
+    {
+     "p" : "Todas las cualidades de una cosa vienen determinadas por la figura celeste, es decir, la posición de los planetas con respecto a las estrellas fijas en el momento de su creación. Así, el horóscopo natal de una persona puede revelar su complexión y su temperamento, aunque el ejercicio del libre albedrío impide que una estrella determine la vida de un ser humano. El horóscopo natal de un animal puede predecir su destino, como también el horóscopo de inicio de una empresa, aunque el libre albedrío de los humanos puede interferir también en estos destinos. Según este principio, una hierba plantada cuando una estrella cálida como Marte está en ascendente es de temperamento más cálido que la misma hierba cultivada bajo la influencia de otro planeta. Los magi emplean el principio de la astrología en el lanzamiento ceremonial de hechizos espontáneos y también en la ordenación del trabajo de laboratorio. El horario de un magus debe ajustarse al ascenso y al ocaso de las estrellas adecuadas; de lo contrario, la estación se desperdicia (ArM5, pág. 103)."
+    }
+   ],
+   "id" : "c-principios"
+  },
+  {
+   "pags" : "68-69",
+   "n" : "Ligaduras",
+   "bloques" : [
+    {
+     "h" : "Ligaduras"
+    },
+    {
+     "p" : "Una ligadura es un pequeño amuleto que consiste en una bolsita con pergamino, piedras o hierbas, que suele llevarse colgada del cuello. Toda ligadura contiene además una Conexión Arcana o una Conexión Simpática con quien está destinada a afectar. Emplea los principios naturales para ayudar en una acción concreta, que normalmente abarca una sola tirada de dado. Por ejemplo, una ligadura médica podría emplear la resonancia de la piedra sanguínea para ayudar a curar una herida concreta, o una ligadura filosófica podría emplear albahaca para ejercer superioridad sobre una serpiente. Las ligaduras no pueden beneficiar actividades estacionales como el estudio o los Totales de Laboratorio."
+    },
+    {
+     "p" : "Cualquier personaje que conozca una de las artes filosóficas (Artes Liberales, Philosophiae o Medicina) puede hacer una ligadura; no requiere más conocimientos especiales que los adquiridos con el estudio de estas ciencias. Sin embargo, cada ligadura está ligada a una Habilidad concreta, y un personaje no puede hacer, por ejemplo, una ligadura de Medicina a menos que tenga una puntuación de al menos 1 en Medicina, aunque sea capaz de hacer una ligadura vinculada a Philosophiae o a Artes Liberales. Cada ligadura lleva unas horas de montaje, durante las cuales el personaje realiza los cálculos astrológicos pertinentes, localiza objetos con las propiedades ocultas correctas e inscribe en pergamino las oraciones adecuadas. Cada ligadura requiere un Punto de Trabajo de un apotecario (véase La práctica del apotecario, Farmacia). Si no se tiene acceso a las existencias de un apotecario (o si no se usan estas reglas), el erudito debe encontrar o comprar el ingrediente necesario (como se detalla en la sección de Farmacia), lo que puede resultar difícil o incluso imposible según sus circunstancias."
+    },
+    {
+     "p" : "Al crear una ligadura, el personaje debe tener un objetivo claro para ella, incluido un margen de tiempo concreto en el que actuará y la persona que se verá afectada. Muchas ligaduras se hacen para uso inmediato, pero pueden prepararse con hasta un año de antelación. Sin embargo, una ligadura solo funciona durante una ventana de seis horas del día designado. Así, una ligadura de Philosophiae podría diseñarse para ayudar a Carolus de Tytalus a lanzar ceremonialmente un hechizo de Intellego Animal esta mañana; no puede ayudar a Tillitus a lanzar ese mismo hechizo, ni ayudará a Carolus a lanzar en su lugar un hechizo de Intellego Terram, ni siquiera un hechizo de Intellego Animal mañana. Tras montar la ligadura, el jugador debe tirar un dado de estrés y sumar la Inteligencia del personaje y la Habilidad académica correspondiente."
+    },
+    {
+     "f" : "Crear una ligadura: Int + Habilidad académica + dado de estrés"
+    },
+    {
+     "p" : "Una pifia indica que los componentes reunidos obran en sentido directamente contrario a la acción intentada; no solo esa acción recibe una penalización de –2, sino que además recibe dos dados de pifia adicionales. El personaje no sabe que la ligadura ha salido mal. Si el resultado es de nueve o más, se obtiene algún beneficio; compara el total obtenido con la tabla de bonificación de ligaduras para ver qué bonificación recibe el personaje en la acción para la que se hizo la ligadura."
+    },
+    {
+     "p" : "Una ligadura solo tiene un uso; una vez que la bonificación se ha concedido a una tirada, la conjunción particular de acontecimientos sobre la que actuaba el amuleto ha pasado. Sin embargo, los componentes de la ligadura no se consumen, de modo que una gema puede reutilizarse en otra ligadura o devolverse a la joya de la que procedía. Un individuo solo puede tener una ligadura que le otorgue una bonificación en cada momento (incluso las que han salido mal), porque los principios de cada una interfieren con los de la otra."
+    },
+    {
+     "tabla" : {
+      "t" : "Tabla de bonificación de ligaduras",
+      "cab" : [
+       "Factor de Dificultad alcanzado",
+       "Bonificación"
+      ],
+      "filas" : [
+       [
+        "9",
+        "+1"
+       ],
+       [
+        "15",
+        "+2"
+       ],
+       [
+        "24",
+        "+3 (máx.)"
+       ]
+      ]
+     }
+    },
+    {
+     "h" : "Ejemplos de ligaduras"
+    },
+    {
+     "p" : "Las ligaduras solo pueden afectar a aquello que cae bajo la competencia de las Habilidades académicas, pero no es necesario que afecten a una tirada que implique una Habilidad académica. Por ejemplo, una ligadura de Philosophiae puede ayudar en una tirada para descubrir un dato sobre un animal mágico (que es una tirada de Inteligencia + Conocimiento Mágico), y una ligadura de Medicina puede ayudar en las tiradas de cirugía (que son una tirada de Destreza + Cirugía). Los ejemplos que siguen son solo eso, ejemplos; pueden ser posibles otros efectos para otras Habilidades académicas. Los hechizos asistidos por ligaduras deben lanzarse en un momento aproximado que se especifica al hacer la ligadura. Una ligadura no puede ayudar a fabricar otra ligadura."
+    },
+    {
+     "c" : "Artes Liberales: posibles bonificaciones de ligadura"
+    },
+    {
+     "l" : [
+      "Gramática: interpretar o traducir un texto;",
+      "Lógica: resolver un problema o acertijo concreto;",
+      "Retórica: convencer a otros de seguir un curso de acción determinado, lanzar un hechizo de Mentem;",
+      "Aritmética: un cálculo complejo;",
+      "Geometría: tiradas de arquitectura para diseñar un edificio, lanzar un hechizo sobre un lugar;",
+      "Astronomía: calcular un horóscopo, lanzar un hechizo de Intellego;",
+      "Música: interpretar música, componer música."
+     ]
+    },
+    {
+     "c" : "Philosophiae: posibles bonificaciones de ligadura"
+    },
+    {
+     "l" : [
+      "Filosofía natural: comprender una faceta concreta del mundo natural, tiradas para influir en el comportamiento de un animal concreto, lanzar un hechizo sobre un animal o una planta;",
+      "Filosofía moral: argumentar una cuestión política o ética concreta;",
+      "Metafísica: descubrir un dato concreto sobre algo sobrenatural mediante Conocimiento de (Reino), lanzar un hechizo sobre un objetivo sobrenatural o un objeto inanimado o elemental; tiradas de puntería con proyectiles (mágicos o mundanos)."
+     ]
+    },
+    {
+     "c" : "Medicina: posibles bonificaciones de ligadura"
+    },
+    {
+     "l" : [
+      "Heridas: tiradas de intervención quirúrgica, tiradas de cirugía, lanzar un hechizo curativo;",
+      "Enfermedades: evitar contraer una enfermedad concreta, total de pronóstico para combatir una enfermedad, lanzar un hechizo curativo;",
+      "Venenos: bonificación para resistir los efectos de un veneno concreto."
+     ]
+    },
+    {
+     "p" : "Las ligaduras médicas no pueden afectar ni a las tiradas de Recuperación de Heridas ni a las tiradas de Recuperación de enfermedades."
+    }
+   ],
+   "id" : "c-ligaduras"
+  },
+  {
+   "pags" : "69-70",
+   "n" : "Fórmulas: investigarlas y concoctarlas",
+   "bloques" : [
+    {
+     "h" : "Fórmulas"
+    },
+    {
+     "p" : "Las expresiones más poderosas del estudio del empiricus se crean mediante el uso de fórmulas. Un filósofo puede encontrar estas fórmulas durante sus estudios de las Habilidades académicas, o bien desarrollarlas él mismo mediante la experimentación práctica con los conocimientos teóricos que ha adquirido. Una fórmula es una receta, parecida a un Texto de Laboratorio, que describe cómo elaborar uno de tres productos: inceptiones astrológicas (que se aprenden como parte de Artes Liberales), reactivos alquímicos (que se aprenden como parte de Philosophiae) y triacas farmacéuticas (que forman parte del corpus de Medicina)."
+    },
+    {
+     "p" : "Crear uno de estos productos es un proceso de dos etapas. Primero, el filósofo debe investigar la fórmula, ya sea aprendiéndola o inventándola mediante la acumulación de puntos de experiencia. Segundo, el filósofo dedica una o más estaciones en su laboratorio a concoctar el producto que describe su fórmula. Una fórmula se describe de manera similar a un hechizo o un encantamiento herméticos, pero conviene advertir que una fórmula no es un efecto mágico y que los paralelismos con la magia sobrenatural son solo una cuestión de comodidad. Como las demás empiricae, para concoctar una fórmula no se necesita el Don, y los efectos sobrenaturales no pueden ayudar en su creación. El proceso de concoctar una fórmula se parece mucho al trabajo de laboratorio hermético, y no es casualidad, pues los fundamentos del encantamiento hermético se hallan en el ámbito de la filosofía natural."
+    },
+    {
+     "h" : "Investigar fórmulas"
+    },
+    {
+     "p" : "Una fórmula tiene que investigarse antes de poder usarse, y la investigación requiere adquirir puntos de experiencia. Cuando un personaje adquiere puntos de experiencia en Artes Liberales, Philosophiae o Medicina, puede dedicar a aprender una fórmula de esa Habilidad cualquiera de esos puntos, o todos. Cuando la fórmula ha acumulado 5 puntos de experiencia, se ha aprendido y puede usarse para crear una empirica. Como quienes aprenden estas aplicaciones prácticas de sus estudios se distraen de las materias «puras» de la actividad académica, los que conocen muchas fórmulas suelen ser desdeñados por otros eruditos por su conducta de diletantes. Un narrador puede decidir limitar qué fórmulas se pueden aprender de un libro según su materia: es poco probable, por ejemplo, que una summa sobre la curación de heridas contenga los detalles para crear la fórmula de un veneno."
+    },
+    {
+     "p" : "Además de aprender las fórmulas inscritas en las summae y tractatus de las ciencias académicas, también es posible practicar una Habilidad académica durante una estación para aprender una fórmula. En esa estación de práctica, el académico prueba distintas combinaciones de los principios naturales para producir el efecto que desea. De esta estación de experimentación no resulta ningún producto útil, pero el filósofo obtiene 5 puntos de experiencia hacia la fórmula (en lugar de los 4 puntos de experiencia habituales de una estación de Práctica; ArM5, pág. 164), con lo que la aprende en una sola estación. Un filósofo puede aprender una fórmula que no sea capaz de crear."
+    },
+    {
+     "h" : "Concoctar una fórmula"
+    },
+    {
+     "p" : "Para concoctar una fórmula, el filósofo necesita un laboratorio. Es similar a un laboratorio hermético, y el equipo que contiene no desentonaría en el sanctum de un magus. El filósofo necesita al menos 500 pies cuadrados de superficie y un techo de al menos diez pies de altura, bien protegido de los elementos. La única diferencia es que el laboratorio de un magus suele estar situado en un aura de Magia, mientras que el de un filósofo puede hallarse en cualquier parte, pues la fuerza de un aura sobrenatural no afecta a su ciencia. El equipamiento del laboratorio depende mucho de la especialidad del filósofo: un astrólogo tendrá un astrolabio, una esfera armilar y abundantes cartas astrológicas; un alquimista tendrá recipientes y tubos de vidrio, metal y barro, y tarros llenos de sustancias misteriosas; y un médico tendrá hierbas y especias secándose en las vigas. Los filósofos que practican más de un tipo de fórmula tendrán componentes de cada uno."
+    }
+   ],
+   "id" : "c-formulas"
+  },
+  {
+   "id" : "c-total",
+   "bloques" : [
+    {
+     "h" : "El Total de Laboratorio"
+    },
+    {
+     "p" : "Un filósofo genera un Total de Laboratorio que se usa para todas las fórmulas:"
+    },
+    {
+     "f" : "Total de Laboratorio: Inteligencia + Habilidad académica + bonificaciones filosóficas"
+    },
+    {
+     "p" : "La Habilidad usada es Artes Liberales, Philosophiae o Medicina, según el tipo de fórmula que se esté creando (inceptiones, reactivos y triacas, respectivamente)."
+    },
+    {
+     "p" : "Las bonificaciones filosóficas que se suman al Total de Laboratorio nunca pueden superar la Habilidad usada en la fórmula. Estas bonificaciones proceden de tres fuentes:"
+    },
+    {
+     "l" : [
+      "Bonificaciones de Forma y de Material. Los filósofos pueden beneficiarse de las mismas bonificaciones de Forma y de Material que la magia hermética (ArM5, pág. 110, así como las que figuren en otras fuentes de Ars Magica quinta edición). Los objetos empleados de este modo se destruyen durante la creación de la fórmula.",
+      "Modificadores de Riesgo. Un filósofo puede optar por Experimentar igual que un magus (véase ArM5, págs. 107–109). No se suma al Total de Laboratorio una simple tirada de dado, sino solo el Modificador de Riesgo. Tendrás que interpretar los resultados de la Experimentación, procurando excluir todos los elementos sobrenaturales. Por ejemplo, normalmente no puede producirse Informidad a causa de un desastre en el laboratorio de un filósofo.",
+      "Bonificaciones de laboratorio."
+     ]
+    },
+    {
+     "p" : "Las distracciones durante el trabajo de laboratorio afectan a los filósofos exactamente igual que a los magi herméticos (ArM5, pág. 103)."
+    },
+    {
+     "p" : "El Total de Laboratorio se compara con el nivel de la fórmula. Cada fórmula tiene un nivel base, que luego se aumenta en magnitudes según las pautas de la fórmula que se dan más abajo. El nivel final de una fórmula se calcula exactamente igual que el de un hechizo hermético, salvo que una fórmula tiene un único parámetro (Detalle, Alteración o Potencia, según sea una inceptio, un reactivo o una triaca, respectivamente), en lugar del Alcance, la Duración y el Objetivo de un hechizo hermético."
+    },
+    {
+     "p" : "Concoctar una fórmula lleva al menos una estación. Si el Total de Laboratorio iguala o supera el nivel del efecto, el filósofo es capaz de reproducir la fórmula; por cada estación de trabajo en el efecto, el filósofo acumula 1 punto por cada punto en que su Total de Laboratorio supere el nivel de la fórmula. Cuando se han acumulado puntos iguales al nivel del efecto, la fórmula está completa. Así, si el Total de Laboratorio del mago es el doble del nivel del efecto (o más), puede completarse en una sola estación. Un filósofo no necesita trabajar de forma continua en una fórmula que lleve más de una estación; puede repartir el trabajo en todo el tiempo que desee."
+    },
+    {
+     "p" : "Obsérvese que algunas fórmulas son excepcionalmente difíciles: hay que estudiar toda la vida y alinear todos los factores filosóficos para lograrlas. Esas fórmulas son famosas entre los filósofos, y muchos buscan Textos de Laboratorio para acortar el camino hacia tan legendarias preparaciones. En ocasiones, tales búsquedas apartan al personaje de las artes filosóficas y lo encaminan hacia la magia."
+    }
+   ],
+   "n" : "El Total de Laboratorio de un filósofo",
+   "pags" : "70-71"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Replicar fórmulas con magia hermética"
+    },
+    {
+     "p" : "La magia artesanal de Rego (véase Covenants, pág. 49) puede efectuar cualquier cambio que logre un artesano mundano, incluso cuando el magus está limitado por la falta de herramientas, de tiempo o de destreza. Esta magia reordena los ingredientes en bruto para formar la fórmula en un instante. El hechizo necesario para duplicar un reactivo alquímico o una triaca farmacéutica emplea la pauta de Rego (Forma) que controla de manera natural la Forma apropiada, con las siguientes consideraciones de diseño:"
+    },
+    {
+     "l" : [
+      "Se necesita un hechizo distinto para duplicar cada pauta de fórmula. Ensamblar un reactivo alquímico es un hechizo de Rego Terram de nivel base 3 con requisitos de Animal y Herbam. Recrear una triaca farmacéutica es un hechizo de Rego Herbam de nivel base 3 con requisitos de Animal y Terram. Estos requisitos no suponen magnitudes adicionales.",
+      "El magus debe tener la fórmula (escrita o aprendida) del reactivo o la triaca que desea elaborar.",
+      "Al lanzarlo, el magus debe hacer una tirada de Precisión para controlar la reordenación de los materiales. El Factor de Dificultad de esta tirada de Precisión es el nivel de la fórmula + 9 (+3 por usar magia artesanal de Rego, +6 por completar en un instante el trabajo de toda una estación)."
+     ]
+    },
+    {
+     "p" : "Un hechizo de Creo puede tanto crear los componentes como ensamblarlos en la fórmula correcta, pero está sujeto a las mismas restricciones de diseño, incluida la tirada de Precisión. La pauta apropiada es Creo Herbam de nivel 3 con requisitos de Animal y Terram, o Creo Terram de nivel 3 con requisitos de Animal y Herbam. Además, el hechizo debe ser un hechizo de ritual. El Individual base para crear una fórmula produce una sola dosis."
+    },
+    {
+     "p" : "La magia artesanal no puede duplicar las inceptiones astrológicas, pues no implican la combinación de ingredientes en bruto sino el cálculo de posiciones estelares. Como este cálculo debe incluir el horóscopo de la propia inceptio (véase Inceptiones astrológicas, más abajo), la magia tampoco puede duplicar una inceptio preexistente."
+    },
+    {
+     "c" : "Elaborar el tónico sanador"
+    },
+    {
+     "f" : "Rego Herbam 4 · A: Toque, D: Mom, O: Ind · Req: Animal, Terram"
+    },
+    {
+     "p" : "Los ingredientes en bruto de un reconstituyente que otorga un +3 a las tiradas de Recuperación de Heridas se combinan en una triaca, siempre que el lanzador tenga acceso a una fórmula apropiada. El Factor de Dificultad de la tirada de Precisión variará según la Potencia de la triaca; para duplicar la fórmula del emplasto de mostaza (nivel 5, véase más abajo) hace falta un Factor de Dificultad de 16."
+    },
+    {
+     "n" : "(Nivel 3, +1 Toque)"
+    }
+   ],
+   "id" : "c-replica",
+   "pags" : "70",
+   "n" : "Replicar fórmulas con magia hermética"
+  },
+  {
+   "id" : "c-textos",
+   "bloques" : [
+    {
+     "h" : "Textos de Laboratorio"
+    },
+    {
+     "p" : "Cuando un filósofo completa con éxito una fórmula por primera vez, crea un Texto de Laboratorio que detalla con precisión lo que hizo, lo que lo ayudará a duplicar la fórmula en actividades de laboratorio posteriores."
+    },
+    {
+     "p" : "Al usar un Texto de Laboratorio para recrear una fórmula, si el nivel del efecto es mayor que el Total de Laboratorio del filósofo, este no puede reproducir esa fórmula ni siquiera con la ayuda de un Texto de Laboratorio. En caso contrario, crea una copia (o dosis) de la obra por cada cinco niveles (o fracción) de su Total de Laboratorio."
+    },
+    {
+     "f" : "Dosis de fórmulas usando un Texto de Laboratorio: (Total de Laboratorio) / 5 (redondeando hacia arriba)"
+    },
+    {
+     "p" : "Los filósofos guardan celosamente las fórmulas que ellos mismos han inventado, pero guardan aún más celosamente sus preciados Textos de Laboratorio. En raras ocasiones se puede persuadir a un filósofo para que copie sus Textos de Laboratorio para que otros los usen. El procedimiento es exactamente el mismo que para un Texto de Laboratorio hermético (ArM5, pág. 102). Antes de poder reproducir una fórmula a partir de un Texto de Laboratorio que no haya escrito el propio filósofo, este debe aprender primero la fórmula (véase Investigar fórmulas, más arriba). Por eso es práctica común que el filósofo al que se convence de escribir un Texto de Laboratorio redacte también en el mismo volumen un tractatus sobre la Habilidad requerida, y siempre que la Calidad de ese tractatus sea al menos 5, el lector puede aprender la fórmula correspondiente tras una estación de estudio. Los Textos de Laboratorio de fórmulas son muy raros y cuestan un número de Puntos de Construcción de la alianza igual a la mitad de su nivel."
+    },
+    {
+     "p" : [
+      "Si tienes un personaje ya existente con Artes Liberales, Philosophiae o Medicina, puedes optar por reducir su puntuación en una Habilidad a cambio de fórmulas. Cada 5 puntos de experiencia que se resten del total del personaje conceden una fórmula del tipo apropiado."
+     ],
+     "caja" : "Convertir personajes"
+    },
+    {
+     "h" : "Los laboratorios de los filósofos"
+    },
+    {
+     "p" : "A pesar de sus similitudes, los magi y los filósofos no pueden usar automáticamente los laboratorios de los otros; hace falta una estación para reordenar los componentes a su gusto. Sin embargo, un magus hermético que también practique la empirica (algo inusual, pero no imposible) puede organizar su laboratorio de modo que sirva para ambas prácticas."
+    },
+    {
+     "p" : "Si usas las reglas de Covenants, puedes tratar simplemente el espacio de trabajo del filósofo como un laboratorio adicional con una puntuación de Mantenimiento de –3. Un laboratorio así no grava los Puntos de Trabajo (véase el capítulo cuatro: Medicina, Farmacia) del apotecario de la alianza (si lo hay), ya que los ingredientes se compran con los fondos de la alianza. Las Virtudes y Defectos de laboratorio que afectan al Mantenimiento pueden aplicarse también a las existencias de un apotecario. Si la alianza adopta medidas de ahorro o se niega a pagar los ingredientes del apotecario, puede que el personaje tenga que volver a llevar la cuenta de sus existencias de forma explícita."
+    },
+    {
+     "p" : "Muchas de las demás características (incluidas las Virtudes y los Defectos) del laboratorio de un magus pueden aplicarse también al de un filósofo, porque la mayoría de estas bonificaciones y penalizaciones derivan de principios naturales como la Simpatía y la Similitud. Muchas de las bonificaciones a actividades concretas pueden aplicarse también a los filósofos a discreción del narrador, de modo que un rasgo que da una bonificación de Creo o de Herbam a un magus podría dar la misma bonificación a un médico. Estas bonificaciones se incluyen en las bonificaciones filosóficas del Total de Laboratorio y están limitadas por la Habilidad apropiada del personaje. La única diferencia es que un filósofo no puede recibir ningún beneficio de una Virtud o un Defecto Sobrenatural, pero sí puede sufrir los inconvenientes."
+    },
+    {
+     "p" : [
+      "Martin el Alquimista ha aprendido una fórmula de Philosophiae para crear cemento (véase más abajo), que es un reactivo de nivel 5. Martin tiene una Inteligencia de +2, una Philosophiae de 5 con especialidad en Reactivos y una bonificación filosófica de +4. Su Total de Laboratorio es, pues, de 12, suficiente para crear este reactivo en una sola estación. Se pone manos a la obra y, una estación después, ha completado la fórmula. También ha creado un Texto de Laboratorio del proceso, así que cuando dedica otra estación a elaborar el reactivo, esta vez obtiene tres dosis.",
+      "Martin dedica una estación a escribir varios de sus Textos de Laboratorio y entrega una copia del texto del cemento a Berenger, un compañero alquimista. Martin ha escrito además un tractatus sobre Philosophiae que explica cómo alterar la tierra para que sea dura como la roca, con una Calidad de 6 (su Comunicación es 0). Berenger dedica una estación a estudiar el tractatus, con lo que obtiene 6 puntos de experiencia en Philosophiae. Dedica cinco de ellos a aprender la fórmula y el punto restante a su Habilidad de Philosophiae. Berenger ya puede intentar recrear el reactivo con el Texto de Laboratorio de Martin. Sin embargo, Berenger es un alquimista menos hábil que Martin y su Total de Laboratorio es solo de 8, que aun así basta para crear dos dosis del conservante. Sin el Texto de Laboratorio habría acumulado 3 (8 – 5) puntos por estación y, por tanto, habría tardado dos estaciones."
+     ],
+     "caja" : "Ejemplo ampliado de un filósofo en acción"
+    }
+   ],
+   "n" : "Textos de laboratorio y laboratorios de filósofos",
+   "pags" : "71-72"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Inceptiones astrológicas"
+    },
+    {
+     "p" : "Una fórmula astrológica se llama inceptio y se aprende como parte de Artes Liberales. Una inceptio es una carta astrológica diseñada para responder a una pregunta concreta sobre una persona, un objeto o un acontecimiento futuro. Estas cartas requieren una o más estaciones de observación de los astros y largos cálculos para crearse, pero una vez trazadas resulta relativamente fácil usarlas. El astrólogo completa la tabla con el horóscopo de la persona, el objeto o el acontecimiento que es el objetivo de la inceptio, realiza los últimos cálculos y se le revela la respuesta. Así, cada fórmula es de naturaleza genérica cuando se crea y se vuelve específica cuando se usa."
+    },
+    {
+     "p" : "Ejemplo: Francis ha trazado dos inceptiones que abordan la pregunta «¿Goza N de buena salud?», lo que le llevó una estación. Puede usar una con el horóscopo de Grim para descubrir si el soldado sigue vivo («¿Goza Grim de buena salud?») y la otra para hacer la misma pregunta sobre su camarada Branoic («¿Goza Branoic de buena salud?»). También puede guardar la segunda y usarla más adelante en nombre de uno de sus clientes."
+    },
+    {
+     "p" : "Usar la inceptio requiere el horóscopo de natividad del objetivo de la inceptio, lo que significa que el astrólogo debe conocer el lugar y la fecha de nacimiento del objetivo (o de fabricación, si es un objeto; o de inicio, si es un acontecimiento). Calcular un horóscopo de natividad lleva un día, pero solo hace falta calcularlo una vez para cada objetivo. Algunas inceptiones pueden implicar dos objetivos y, por tanto, dos horóscopos. Por ejemplo, «¿Se siente Amelie inclinada a amar a Francis?» necesitaría las natividades de Amelie y de Francis. No pueden combinarse así más de dos objetivos."
+    },
+    {
+     "f" : "Calcular un horóscopo de natividad: Int + Artes Liberales + tirada de dado, contra Factor de Dificultad 9"
+    },
+    {
+     "p" : [
+      "Los personajes que se criaron en una casa acomodada probablemente conocen la fecha de su nacimiento, pues entre la baja nobleza y la nobleza esas cosas se registran y se celebran. Sea cual sea la condición social, muchas personas de la Europa Mítica toman su nombre común o de bautismo del santo del día en que nacieron, y como cada día del año está asignado a un santo, esa fecha vital puede averiguarse con facilidad. Aparte de eso, a menudo se puede hacer una aproximación cercana de la fecha de nacimiento por la proximidad del parto a una fiesta o un acontecimiento importante. El lugar de nacimiento se conoce todavía más a menudo que la fecha. Corresponde al narrador decidir hasta qué punto está extendido en la saga el conocimiento de la propia fecha de nacimiento y qué importancia tiene contar con la fecha exacta (y el lugar) para una inceptio. Como pauta, si la fecha solo se puede acotar a una semana, o el lugar a una aproximación de diez millas, la inceptio debe tratarse como si tuviera una categoría de Detalle menos. Así, una inceptio Breve solo revela información Básica."
+     ],
+     "caja" : "¿Cuándo es mi cumpleaños?"
+    },
+    {
+     "p" : "La opinión sobre las inceptiones dentro de la Orden de Hermes está dividida. Por una parte, la mayoría de los Tribunales no consideran una inceptio como escrutinio, pues no implica ningún uso de magia. Por otra parte, el requisito de la natividad tiende a limitar su uso. La mayoría de los magi conocen la fecha exacta de su nacimiento, y los que no la conocen pueden recurrir a la magia para averiguarla. Sin embargo, esta información suele mantenerse muy oculta, ya que un horóscopo constituye una conexión simpática con el magus. Algunos magi llegan a alterar registros o falsificar pruebas para atrapar a quienes pretendan usar contra ellos estos datos personales. Un magus que además estudie astrología podría usar el siguiente hechizo para adivinar los datos natales de un objetivo."
+    },
+    {
+     "c" : "La investigación genetlialógica"
+    },
+    {
+     "f" : "Intellego Corpus 15 · A: Voz, D: Mom, O: Ind"
+    },
+    {
+     "p" : "El lanzador averigua el lugar y el momento de nacimiento del objetivo. Lanzar este hechizo sobre un magus equivale a declarar la Guerra de Magos, pues no hay ninguna razón honesta para necesitar esta información sin el consentimiento del objetivo. La genetlialogía es el estudio de los días de nacimiento."
+    },
+    {
+     "n" : "(base 5, +2 Voz)"
+    },
+    {
+     "p" : "Obsérvese que es imposible calcular un horóscopo de natividad si se desconocen la fecha y el lugar de nacimiento del objetivo (véase ¿Cuándo es mi cumpleaños? para saber lo fácil que resulta obtener esta información)."
+    },
+    {
+     "p" : "Una vez conocido el horóscopo, se tarda un minuto por nivel de la inceptio en completar el cálculo y revelar las respuestas buscadas. El astrólogo debe disponer de material de escritura para usar una inceptio. Aunque son productos sencillos de pergamino y tinta, las inceptiones astrológicas no pueden copiarse sin más; deben duplicarse mediante el Texto de Laboratorio de la manera habitual. Esto se debe a que una inceptio tiene su propio horóscopo, basado en el día en que se completó. Al usar una inceptio, la relación calculada entre el horóscopo de la propia inceptio y el horóscopo del objetivo (o de los objetivos) es la fuente de la respuesta buscada. Una inceptio que simplemente se copia —en lugar de recrearse con el Texto de Laboratorio— tiene una figura astrológica distinta de la de la inceptio original (se copia en un momento distinto del original y quizá también en otro lugar), y esto invalida los cálculos. Por tanto, las inceptiones copiadas no pueden dar respuestas correctas salvo por casualidad."
+    },
+    {
+     "h" : "Pautas de inceptio"
+    },
+    {
+     "p" : "Una inceptio comparte características con los hechizos de Sentido Mágico, en el sentido de que la información obtenida se transmite directamente al filósofo por medio de sus cálculos. Las inceptiones tienen un único parámetro, llamado Detalle, que describe la calidad de la información transmitida:"
+    },
+    {
+     "l" : [
+      "Binario: una respuesta de una palabra entre dos opciones (+0 magnitudes)",
+      "Básico: proporciona el equivalente a una respuesta de tres palabras (+1 magnitud)",
+      "Breve: proporciona una sola frase de información (+2 magnitudes)",
+      "Exhaustivo: revela toda la información relevante asociada al objetivo de la inceptio (+3 magnitudes)"
+     ]
+    },
+    {
+     "p" : "Una inceptio que pregunte por acontecimientos en un futuro lejano (a más de un mes astrológico) añade 1 magnitud, igual que las preguntas sobre el pasado. Las consultas sobre el futuro cercano (dentro de un mes astrológico) añaden 2 magnitudes. Los acontecimientos futuros que se predicen están sujetos a las acciones de seres con libre albedrío y puede que no lleguen a producirse. Las consultas sobre el presente no añaden magnitudes."
+    },
+    {
+     "l" : [
+      "Nivel 2: averiguar una propiedad visible de una persona o un objeto (p. ej., la ubicación).",
+      "Nivel 3: percibir una propiedad mundana de una persona o un objeto que puede determinarse mediante un examen cercano (estado de conciencia, edad).",
+      "Nivel 4: percibir un dato concreto sobre una persona o un objeto que normalmente no puede determinarse sin una Habilidad apropiada (una emoción, el fabricante de un objeto).",
+      "Nivel 5: percibir información compleja sobre una persona o un objeto que normalmente requeriría un uso prolongado de una Habilidad (la verdad de una afirmación, todas las propiedades de un objeto)."
+     ]
+    }
+   ],
+   "id" : "c-inceptiones",
+   "n" : "Inceptiones astrológicas",
+   "pags" : "72-73"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Ejemplos de inceptiones"
+    },
+    {
+     "p" : "En todas estas inceptiones, los marcadores «N» y «NA» representan las palabras latinas nomen («nombre») y nomen alter («otro nombre»), e indican las personas, los objetos o los acontecimientos representados por los horóscopos empleados para completar la inceptio. Con frecuencia «NA» es el horóscopo del propio astrólogo."
+    },
+    {
+     "c" : "¿Goza N de buena salud?"
+    },
+    {
+     "f" : "Inceptio de nivel 3 · Detalle: Binario"
+    },
+    {
+     "p" : "Consultando las posiciones relativas de Saturno (el planeta de la muerte) y el Sol (el planeta de la vida) en el horóscopo, esta inceptio revela la influencia de qué planeta es más fuerte en la carta de la persona nombrada."
+    },
+    {
+     "n" : "(base 3)"
+    },
+    {
+     "c" : "¿Se siente N inclinado a amar a NA?"
+    },
+    {
+     "f" : "Inceptio de nivel 4 · Detalle: Binario"
+    },
+    {
+     "p" : "Requiere dos horóscopos, uno para cada objetivo. Las casas astrológicas que ocupa Venus en cada horóscopo son compatibles o desfavorables. No revela los sentimientos de los objetivos, solo si sus cartas astrológicas son compatibles."
+    },
+    {
+     "n" : "(base 4)"
+    },
+    {
+     "c" : "¿Ha dicho N la verdad?"
+    },
+    {
+     "f" : "Inceptio de nivel 5 · Detalle: Binario"
+    },
+    {
+     "p" : "La actitud de Mercurio hacia Escorpio en el horóscopo del objetivo determina si es el tipo de persona propensa al engaño y si hoy (es decir, las últimas 12 horas) tiene un aspecto negativo contra la verdad. Juntos, estos datos revelan si predomina la verdad o la falsedad."
+    },
+    {
+     "n" : "(base 5)"
+    },
+    {
+     "c" : "¿Qué tiempo hará mañana en N?"
+    },
+    {
+     "f" : "Inceptio de nivel 5 · Detalle: Básico"
+    },
+    {
+     "p" : "El ángulo entre la Luna y Mercurio, y qué estrellas bisecan en el horóscopo de un acontecimiento que ocurre al día siguiente (como una feria), revela el tiempo probable en ese lugar durante el día venidero."
+    },
+    {
+     "n" : "(base 2, +1 Básico, +2 futuro cercano)"
+    },
+    {
+     "c" : "¿Hará N la guerra?"
+    },
+    {
+     "f" : "Inceptio de nivel 10 · Detalle: Binario"
+    },
+    {
+     "p" : "Esta inceptio requiere el horóscopo de una persona que probablemente inicie una guerra. El aspecto de Marte en el horóscopo indica si cabe esperar guerra o no. Es una inceptio abierta, y a menudo resulta más informativa si se restringe al futuro cercano, ya que mucho puede cambiar en el tiempo que media."
+    },
+    {
+     "n" : "(base 5, +1 futuro lejano)"
+    },
+    {
+     "c" : "¿Cuáles son los verdaderos sentimientos de N?"
+    },
+    {
+     "f" : "Inceptio de nivel 10 · Detalle: Básico"
+    },
+    {
+     "p" : "Venus es el planeta de los sentimientos y las emociones en general, y su actitud hacia los demás astros errantes revela la emoción dominante del objetivo en su horóscopo, según la determine su complexión."
+    },
+    {
+     "n" : "(base 5, +1 Básico)"
+    },
+    {
+     "c" : "¿Cómo reaccionan los habitantes de N ante NA?"
+    },
+    {
+     "f" : "Inceptio de nivel 10 · Detalle: Breve"
+    },
+    {
+     "p" : "Dado el horóscopo de un grupo de personas (como una ciudad), esta inceptio interroga a Mercurio y a Virgo —los astros más estrechamente relacionados con la comunidad y las noticias— para revelar un breve resumen de cómo es probable que reaccionen como grupo ante el acontecimiento o la persona representados por el segundo horóscopo. No revela lo que la gente piensa del objetivo, solo lo que está haciendo."
+    },
+    {
+     "n" : "(base 4, +2 Breve)"
+    },
+    {
+     "c" : "¿Dónde está la persona N?"
+    },
+    {
+     "f" : "Inceptio de nivel 10 · Detalle: Breve"
+    },
+    {
+     "p" : "Esta inceptio revela la ubicación actual de la persona nombrada, dentro de una región de unas 30 millas de ancho y en relación con un rasgo concreto; por ejemplo, «En el condado de Henao, junto a aguas quietas» o «al norte de aquí, en un edificio relacionado de algún modo con la religión». Para descubrir la ubicación de un objeto hace falta una inceptio distinta."
+    },
+    {
+     "n" : "(base 4, +2 Breve)"
+    },
+    {
+     "c" : "¿Cómo va la batalla N?"
+    },
+    {
+     "f" : "Inceptio de nivel 10 · Detalle: Exhaustivo"
+    },
+    {
+     "p" : "Trazando el movimiento de Marte, el astrólogo puede seguir las vicisitudes de una batalla de la que tenga el horóscopo del día en que comienza. La inceptio revela el estado de los combatientes en el momento de la consulta en términos de número relativo de bajas."
+    },
+    {
+     "n" : "(base 3, +3 Exhaustivo)"
+    },
+    {
+     "c" : "¿Quién es el fabricante del objeto N?"
+    },
+    {
+     "f" : "Inceptio de nivel 15 · Detalle: Exhaustivo"
+    },
+    {
+     "p" : "El nodo norte de la Luna es el significador de los comienzos, y Mercurio representa el oficio. La posición de ambos en el horóscopo de un objeto revelará información identificativa sobre su fabricante: su complexión (y, por tanto, su aspecto aproximado), su ocupación, sus intereses y su paradero actual. No es una pregunta sobre el pasado, pues el fabricante es una propiedad presente del objeto interrogado."
+    },
+    {
+     "n" : "(Base 4, +3 Exhaustivo)"
+    },
+    {
+     "c" : "¿Quién fue la causa de la muerte de N?"
+    },
+    {
+     "f" : "Inceptio de nivel 20 · Detalle: Breve"
+    },
+    {
+     "p" : "A partir del horóscopo de un hombre muerto, el astrólogo puede determinar una única característica de la persona más estrechamente asociada con la causa de la muerte, como su complexión (y así dar una buena pista sobre su aspecto físico) o su ubicación aproximada con respecto a la posición del muerto en el momento del asesinato. La naturaleza de la información se determina en el momento de usar la inceptio, y aunque se refiere a una persona distinta del objetivo, los datos de esa persona siguen presentes en la figura celeste del difunto. La inceptio nunca es infalible. Por ejemplo, quien fabricó un veneno puede estar más íntimamente conectado con la muerte que el envenenador, y quien debilitó la correa de una silla de montar que provocó una caída mortal puede estar a millas de distancia del lugar de la muerte. Si en realidad no hubo asesinato, la respuesta puede inducir a error; un amante desdeñado que se suicidó lo hizo por causa de su amada, pero ella no provocó su muerte voluntariamente."
+    },
+    {
+     "n" : "(base 5, +2 Breve, +1 pasado)"
+    },
+    {
+     "p" : [
+      "Las inceptiones pueden resultar perturbadoras, en particular en las aventuras de misterio, aunque, como se tarda una estación o más en crearlas, el narrador debería prever la existencia de inceptiones en su trama e incluso hacerlas parte de la solución. Para minimizar los problemas con estas adivinaciones, hay que procurar que, al diseñar la fórmula, no plantee una pregunta demasiado amplia. Ten en cuenta los siguientes puntos al diseñar una inceptio:",
+      "Un horóscopo revela propiedades y características, no motivaciones. Las inceptiones no pueden leer mentes, pero sí pueden revelar si una persona es de las que podrían enamorarse de otra, o si tiene un fondo falso.",
+      "Los astros solo guardan las respuestas a preguntas indirectas. Por ejemplo, no existe una configuración planetaria que indique asesinato, pero sí hay figuras celestes relacionadas con la muerte. Por ello, una persona puede estar conectada con la muerte de otra sin ser en realidad un asesino.",
+      "Los astros no determinan el destino. Los astros no guían los destinos de los habitantes de la Europa Mítica, simplemente los revelan. Todos los humanos conservan su libre albedrío, y a menudo basta con conocer el propio destino para cambiarlo.",
+      "Los astros no representan absolutos. Incluso una respuesta binaria no es necesariamente «sí» o «no», sino que simplemente revela si el horóscopo está más cerca de una figura celeste o de otra. Así, no se puede averiguar si alguien está muerto o vivo, pero sí se puede descubrir si está más cerca de la muerte o de la vida."
+     ],
+     "caja" : "Consejos para usar inceptiones astrológicas"
+    },
+    {
+     "tabla" : {
+      "t" : "Ejemplos de inceptiones (resumen)",
+      "nota" : "Resumen de las líneas «Nivel», parámetro y «(base …)» de cada ejemplo del libro.",
+      "filas" : [
+       [
+        "¿Goza N de buena salud?",
+        "3",
+        "Binario",
+        "base 3"
+       ],
+       [
+        "¿Se siente N inclinado a amar a NA?",
+        "4",
+        "Binario",
+        "base 4"
+       ],
+       [
+        "¿Ha dicho N la verdad?",
+        "5",
+        "Binario",
+        "base 5"
+       ],
+       [
+        "¿Qué tiempo hará mañana en N?",
+        "5",
+        "Básico",
+        "base 2, +1 Básico, +2 futuro cercano"
+       ],
+       [
+        "¿Hará N la guerra?",
+        "10",
+        "Binario",
+        "base 5, +1 futuro lejano"
+       ],
+       [
+        "¿Cuáles son los verdaderos sentimientos de N?",
+        "10",
+        "Básico",
+        "base 5, +1 Básico"
+       ],
+       [
+        "¿Cómo reaccionan los habitantes de N ante NA?",
+        "10",
+        "Breve",
+        "base 4, +2 Breve"
+       ],
+       [
+        "¿Dónde está la persona N?",
+        "10",
+        "Breve",
+        "base 4, +2 Breve"
+       ],
+       [
+        "¿Cómo va la batalla N?",
+        "10",
+        "Exhaustivo",
+        "base 3, +3 Exhaustivo"
+       ],
+       [
+        "¿Quién es el fabricante del objeto N?",
+        "15",
+        "Exhaustivo",
+        "Base 4, +3 Exhaustivo"
+       ],
+       [
+        "¿Quién fue la causa de la muerte de N?",
+        "20",
+        "Breve",
+        "base 5, +2 Breve, +1 pasado"
+       ]
+      ],
+      "cab" : [
+       "Inceptio",
+       "Nivel",
+       "Detalle",
+       "Base y modificadores"
+      ]
+     }
+    }
+   ],
+   "id" : "c-inc-ejemplos",
+   "n" : "Ejemplos de inceptiones y su uso",
+   "pags" : "73-74"
+  },
+  {
+   "id" : "c-reactivos",
+   "bloques" : [
+    {
+     "h" : "Reactivos alquímicos"
+    },
+    {
+     "p" : "Las fórmulas o reactivos alquímicos se descubren durante las investigaciones en Philosophiae. Un reactivo es una sustancia natural elaborada en el laboratorio mediante la combinación de minerales, vegetales y componentes animales. La sustancia creada puede tener propiedades inusuales, pero no antinaturales. Así, una preparación alquímica puede corroer metal o convertir el agua en hielo, pero esas alteraciones no son más que procesos naturales acelerados; un reactivo no podría, por ejemplo, convertir el agua en metal. Como los cambios que causan los reactivos son naturales, equivalen a una Duración Momentánea, pasada la cual la sustancia reacciona con normalidad según su tipo: el hielo volverá a fundirse en agua, pero la tierra compactada seguirá dura hasta que la erosionen los elementos."
+    },
+    {
+     "p" : "La alquimia actúa directamente sobre las cualidades primarias de sus ingredientes. No puede crear materia nueva, pero sí causar alteración (véase Capítulo tres: Philosophiae, Cambio de cualidad) aumentando la cantidad de partículas calientes, frías, secas o húmedas de un objeto y modificando así sus propiedades naturales. Puede potenciar una propiedad de una sustancia (por ejemplo, hacer más caliente un fuego o más corrosivo un líquido ácido) o librar a la sustancia de esa propiedad (extraer metal puro de una aleación, o separar el agua de mar en cristales de sal y agua clara)."
+    },
+    {
+     "p" : "Los alquimistas reconocen dos tipos de materia. El primero lo llaman materia simple: el material elemental en su forma más básica. La materia simple solo contiene pequeñas mezclas de otros tipos de materia, pero la inmensa mayoría de sus partículas son del mismo tipo. Son ejemplos la tierra y la roca, el aire, el agua o una llama. El segundo tipo es la materia compleja, que tiene en su mezcla elemental porciones considerables de otros tipos de átomos, y da como resultado el vidrio, el metal, la madera, el humo, las nubes, el aceite, el vinagre, el rayo y cosas por el estilo."
+    },
+    {
+     "p" : "La alquimia no puede transformar la sustancia base en otra clase, ni aumentar ni disminuir la cantidad de materia. La tierra que se vuelve irrompible sigue siendo tierra; no se ha convertido en roca. Aunque corren rumores de alquimistas que han logrado convertir el plomo en oro, el verdadero filósofo se burla de tales relatos por imposibles con la sola filosofía."
+    },
+    {
+     "p" : "Para elaborar una fórmula, el alquimista necesita un laboratorio bien provisto. Los ingredientes en bruto de sus reactivos proceden del comercio diario de un apotecario, sea el propio personaje o un contacto suyo. Las necesidades de un alquimista difieren de las de un médico, pues el alquimista suele centrarse en las existencias de minerales del apotecario más que en los productos botánicos que necesita el médico; con todo, los ingredientes son los mismos y solo cambia la cantidad. Cada reactivo alquímico cuesta al negocio de un apotecario 1 punto de Labor por cada 5 puntos (o fracción) del nivel (véase Capítulo cuatro: Medicina, La práctica del apotecario). Si se crean varias dosis, multiplica el nivel del reactivo por el número de dosis antes de dividir entre 5 para obtener los puntos de Labor que cuestan los materiales."
+    },
+    {
+     "h" : "Pautas de los reactivos"
+    },
+    {
+     "p" : "Un reactivo es una preparación alquímica fruto del trabajo de una estación. Al usarse se consume: cada dosis sirve una sola vez. Una vez elaborados, los reactivos se conservan indefinidamente, pero muchos deben almacenarse con cuidado por su naturaleza potencialmente volátil."
+    },
+    {
+     "p" : "Los reactivos se describen con un solo parámetro, la Alteración, que determina la magnitud del cambio natural que el reactivo impone a la materia. Así, alterar la tierra para que sea tan dura como el granito (una roca muy dura) es más difícil que dejarla tan dura como la tiza (una roca blanda, pero aun así más dura que la tierra). El parámetro de Alteración toma uno de los valores siguientes:"
+    },
+    {
+     "l" : [
+      "Ligera: la materia sufre un cambio sutil de aspecto o propiedades, dentro del abanico habitual de ejemplos de esa materia. Por ejemplo, una llama amarilla o anaranjada, o algo tan salado como el agua de mar. Un cambio Ligero no puede afectar a la cantidad de daño que causa la materia (+0 magnitudes).",
+      "Menor: la materia sufre un cambio apreciable de aspecto o propiedades. El cambio debe darse comúnmente en la naturaleza y ser de tipo general. Por ejemplo, tan duro como la roca (pero no como un tipo concreto de roca), tan ácido como el vinagre, tan frío como el hielo. Un cambio Menor puede sumar o restar 5 al daño que causa la materia (+1 magnitud).",
+      "Sustancial: la materia sufre un cambio notable de aspecto o propiedades. El cambio es de un grado poco común en la naturaleza. Por ejemplo, tan duro como el mármol, tan caliente como un manantial volcánico, tan brillante como la plata. Un cambio Sustancial puede sumar o restar 10 al daño que causa la materia (+2 magnitudes).",
+      "Mayor: la materia sufre un cambio total de aspecto o propiedades. El cambio no debe superar los extremos que se dan en la naturaleza. Por ejemplo, tan brillante como el sol, tan seco como el desierto, tan puro como sea posible. Un cambio Mayor puede sumar o restar 15 al daño que causa la materia (+3 magnitudes)."
+     ]
+    },
+    {
+     "p" : "Un reactivo puede afectar a un paso cúbico de materia simple, o a cincuenta pulgadas cúbicas de materia compleja. Sin embargo, puede diseñarse con un modificador de tamaño. Cada magnitud adicional multiplica por diez la cantidad base de materia."
+    },
+    {
+     "tabla" : {
+      "t" : "Tamaño del reactivo (Magnitud / Volumen de materia simple / Volumen de materia compleja)",
+      "cab" : [
+       "Magnitud",
+       "Volumen de materia simple",
+       "Volumen de materia compleja"
+      ],
+      "filas" : [
+       [
+        "+0",
+        "1 paso³",
+        "50 pulgadas³"
+       ],
+       [
+        "+1",
+        "10 pasos³",
+        "500 pulgadas³"
+       ],
+       [
+        "+2",
+        "100 pasos³",
+        "3 pies³"
+       ],
+       [
+        "+3",
+        "1000 pasos³",
+        "1 paso³"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "Las propiedades de la materia pueden cambiarse sin que el objeto parezca cambiar; entre ellas están las cualidades primarias, como caliente, frío, seco o húmedo, y las cualidades secundarias, como la acidez, la densidad, el peso y el color."
+    },
+    {
+     "l" : [
+      "Nivel 3: potenciar o disminuir una cualidad secundaria de materia simple",
+      "Purificar materia simple",
+      "Nivel 4: potenciar o disminuir una cualidad primaria de materia simple",
+      "Nivel 5: potenciar o disminuir una cualidad secundaria de materia compleja",
+      "Purificar materia compleja",
+      "Nivel 10: potenciar o disminuir una cualidad primaria de materia compleja"
+     ]
+    }
+   ],
+   "n" : "Reactivos alquímicos y sus pautas",
+   "pags" : "74-75"
+  },
+  {
+   "n" : "Ejemplos de reactivos alquímicos",
+   "pags" : "75-77",
+   "bloques" : [
+    {
+     "h" : "Ejemplos de reactivos"
+    },
+    {
+     "c" : "Llamas cromáticas"
+    },
+    {
+     "f" : "Reactivo de nivel 4 · Alteración: Menor"
+    },
+    {
+     "p" : "Al espolvorearlo sobre las llamas o mezclarlo con el combustible, este reactivo hace que el fuego arda con otro tono, una alteración menor del color del fuego simple. El alquimista determina el color al elaborar la fórmula. Una dosis del reactivo basta para cambiar el color de un fuego de tamaño medio (como una hoguera de campamento), y las llamas conservan el color hasta que el fuego se apaga."
+    },
+    {
+     "n" : "(base 3, +1 Menor)"
+    },
+    {
+     "c" : "Yesca seca"
+    },
+    {
+     "f" : "Reactivo de nivel 5 · Alteración: Ligera"
+    },
+    {
+     "p" : "Cuando se frota esta sustancia lanosa sobre madera húmeda, la madera se seca lo bastante como para encenderse con facilidad con pedernal y eslabón. Cada aplicación solo basta para secar un puñado de ramitas, pero con eso se puede prender un fuego."
+    },
+    {
+     "n" : "(base 5)"
+    },
+    {
+     "c" : "Cemento"
+    },
+    {
+     "f" : "Reactivo de nivel 5 · Alteración: Sustancial"
+    },
+    {
+     "p" : "Al espolvorear este polvo seco sobre tierra suelta o arena, aumenta la dureza y la cohesión de la materia, de modo que se aglutina y queda tan sólida como el granito. Cada dosis de cemento puede cubrir una superficie de unos tres pasos de diámetro hasta una profundidad de unas seis pulgadas."
+    },
+    {
+     "n" : "(base 3, +2 Sustancial)"
+    },
+    {
+     "c" : "Conservante"
+    },
+    {
+     "f" : "Reactivo de nivel 10 · Alteración: Ligera"
+    },
+    {
+     "p" : "Cuando se pinta sobre madera, este reactivo alquitranado la protege de la podredumbre y el moho y la vuelve poco apetecible para las plagas. Se elaboran unos dos galones de conservante, suficientes para recubrir una choza pequeña o un bote."
+    },
+    {
+     "n" : "(base 5, + 1 Tamaño)"
+    },
+    {
+     "c" : "Sal refrigerante"
+    },
+    {
+     "f" : "Reactivo de nivel 10 · Alteración: Menor"
+    },
+    {
+     "p" : "Cuando se esparcen los cristales salinos de este reactivo sobre la superficie del agua, esta se congela. Se puede crear una capa de hielo de hasta seis pasos de diámetro y unas seis pulgadas de grosor (suficientemente fuerte para sostener a una persona), aunque, si no está anclada a una orilla, la lámina de hielo es inestable. Este reactivo no surte efecto en agua en movimiento, donde la corriente arrastra el hielo sin más. El hielo se derrite con normalidad, según las condiciones del tiempo."
+    },
+    {
+     "n" : "(base 4, +1 Menor, +1 Tamaño)"
+    },
+    {
+     "c" : "Piedra calorífica"
+    },
+    {
+     "f" : "Reactivo de nivel 10 · Alteración: Sustancial"
+    },
+    {
+     "p" : "Cuando se echa al agua, este reactivo con forma de guijarro hace que el agua se transforme en partículas calientes y rompa a hervir en cuestión de segundos. Una sola dosis puede afectar al agua de una bañera llena."
+    },
+    {
+     "n" : "(base 4, +2 Sustancial)"
+    },
+    {
+     "c" : "Vapor sofocante"
+    },
+    {
+     "f" : "Reactivo de nivel 10 · Alteración: Sustancial"
+    },
+    {
+     "p" : "Este reactivo debe guardarse en un frasco taponado. Al abrirlo, libera un gas que amortigua la intensidad de las llamas. Las llamas perderán 10 puntos de daño por el efecto refrigerante del gas; si el daño queda reducido a 0, se extinguen. El gas es pesado y se mantiene cerca del suelo, y en un espacio abierto puede extenderse hasta cubrir 15 pies de diámetro a una altura de dos pies."
+    },
+    {
+     "n" : "(base 3, +2 Sustancial, +1 Tamaño)"
+    },
+    {
+     "c" : "Aceite de humo"
+    },
+    {
+     "f" : "Reactivo de nivel 10 · Alteración: Menor"
+    },
+    {
+     "p" : "Este reactivo debe guardarse en un recipiente sellado, pues al abrirlo el líquido aceitoso se evapora y forma una espesa niebla gris. Una vez evaporado por completo, la niebla llena unos cien pasos cúbicos, el tamaño de una sala grande. Con el aire en calma, esta niebla es de una oscuridad impenetrable, aunque el viento atenúa su efecto."
+    },
+    {
+     "n" : "(base 3, +1 Menor, +2 Tamaño)"
+    },
+    {
+     "c" : "Fuego griego"
+    },
+    {
+     "f" : "Reactivo de nivel 15 · Alteración: Sustancial"
+    },
+    {
+     "p" : "Este reactivo se coloca normalmente en una bola de arcilla con dos compartimentos, que contienen cada una de las dos partes de la fórmula. Al mezclarse (por ejemplo, cuando la arcilla se rompe por un impacto), los componentes arden en una esfera de fuego muy caliente de ocho pies de diámetro que inflige +15 de daño si alcanza a alguien (un fuego así infligiría normalmente +5 de daño). Este fuego no puede apagarse con agua, sino que hay que sofocarlo a golpes."
+    },
+    {
+     "n" : "(base 4, +2 Sustancial, +1 Tamaño)"
+    },
+    {
+     "c" : "Vitriolo"
+    },
+    {
+     "f" : "Reactivo de nivel 15 · Alteración: Sustancial"
+    },
+    {
+     "p" : "Esta fórmula crea dos pintas de ácido fuerte a partir de un ácido más débil, como el vinagre, y varios componentes minerales. Este ácido basta para cubrir un objeto del tamaño de un brazo. Si se vierte sobre una persona, le inflige +10 de daño. Este ácido también disuelve la piedra y el metal común, y pudre la madera al instante; puede afectar a un objeto del tamaño de una varita, una cerradura o una botella pequeña. El ácido disuelve los metales preciosos en unos dos minutos. La única sustancia a prueba de este ácido es el vidrio."
+    },
+    {
+     "n" : "(base 5, +2 Sustancial)"
+    },
+    {
+     "c" : "Acero alquímico"
+    },
+    {
+     "f" : "Reactivo de nivel 20 · Alteración: Sustancial"
+    },
+    {
+     "p" : "Este metal es una forma purificada de hierro creada en el laboratorio del alquimista. Después puede forjarlo cualquier herrero capaz de trabajar el acero. Los objetos hechos con este acero son más duros y resistentes al daño sin que cambie su peso. Una hoja de acero alquímico no necesita afilarse con tanta frecuencia y tiene un +2 al daño. La armadura metálica gana un +2 a su Protección. La fórmula crea reactivo suficiente para hacer una daga; tres dosis bastarían para una espada, y seis dosis para una armadura parcial."
+    },
+    {
+     "n" : "(base 10, +2 Sustancial)"
+    },
+    {
+     "c" : "Lapis Minor"
+    },
+    {
+     "f" : "Reactivo de nivel 20 · Alteración: Mayor"
+    },
+    {
+     "p" : "Esta fórmula crea una piedra rojiza, de textura cérea, cuyo contacto purifica un metal precioso de su aleación. Por ejemplo, el oro adulterado con latón se separa en oro puro, cobre puro y estaño puro. Solo puede alterarse un objeto pequeño, no mayor que una daga."
+    },
+    {
+     "p" : "Se la llama la «Piedra Menor»; los alquimistas llevan mucho tiempo buscando la Piedra Mayor (Lapis Maior), que convertiría en oro los metales comunes puros. Entretanto, pueden extraer las minúsculas cantidades de oro que a menudo hay en otros metales."
+    },
+    {
+     "n" : "(base 5, +3 Mayor)"
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Llamas cromáticas",
+        "4",
+        "Menor",
+        "base 3, +1 Menor"
+       ],
+       [
+        "Yesca seca",
+        "5",
+        "Ligera",
+        "base 5"
+       ],
+       [
+        "Cemento",
+        "5",
+        "Sustancial",
+        "base 3, +2 Sustancial"
+       ],
+       [
+        "Conservante",
+        "10",
+        "Ligera",
+        "base 5, + 1 Tamaño"
+       ],
+       [
+        "Sal refrigerante",
+        "10",
+        "Menor",
+        "base 4, +1 Menor, +1 Tamaño"
+       ],
+       [
+        "Piedra calorífica",
+        "10",
+        "Sustancial",
+        "base 4, +2 Sustancial"
+       ],
+       [
+        "Vapor sofocante",
+        "10",
+        "Sustancial",
+        "base 3, +2 Sustancial, +1 Tamaño"
+       ],
+       [
+        "Aceite de humo",
+        "10",
+        "Menor",
+        "base 3, +1 Menor, +2 Tamaño"
+       ],
+       [
+        "Fuego griego",
+        "15",
+        "Sustancial",
+        "base 4, +2 Sustancial, +1 Tamaño"
+       ],
+       [
+        "Vitriolo",
+        "15",
+        "Sustancial",
+        "base 5, +2 Sustancial"
+       ],
+       [
+        "Acero alquímico",
+        "20",
+        "Sustancial",
+        "base 10, +2 Sustancial"
+       ],
+       [
+        "Lapis Minor",
+        "20",
+        "Mayor",
+        "base 5, +3 Mayor"
+       ]
+      ],
+      "cab" : [
+       "Reactivo",
+       "Nivel",
+       "Alteración",
+       "Base y modificadores"
+      ],
+      "t" : "Ejemplos de reactivos (resumen)",
+      "nota" : "Resumen de las líneas «Level», parámetro y «(base …)» de cada ejemplo del libro."
+     }
+    }
+   ],
+   "id" : "c-reactivos-ej"
+  },
+  {
+   "pags" : "76",
+   "n" : "Purificación alquímica, bonos de forma y material y volúmenes",
+   "id" : "c-purificacion",
+   "bloques" : [
+    {
+     "p" : [
+      "La purificación de sustancias mediante la alquimia puede potenciar los bonos de Forma y Material que derivan del material y no de la forma. Por ejemplo, puede potenciarse el bono de la plata contra los licántropos, pero no el bono de una varita para repeler cosas. Una Alteración Menor puede añadir un +1 al bono, una Alteración Sustancial añade +2 y una Alteración Mayor añade +3. Un alquimista que prepare una fórmula difícil puede dedicar tiempo a potenciar los ingredientes que piensa emplear; por ejemplo, mejorando el bono de purificación del azufre antes de intentar el Lapis Minor. Los miembros del Liceo también han descubierto este efecto y lo han empleado en Encantamientos herméticos. A continuación se dan algunos bonos nuevos de Forma y Material; pueden emplearlos tanto los filósofos como los magi:"
+     ],
+     "caja" : "Bonos de Forma y Material de la purificación alquímica"
+    },
+    {
+     "l" : [
+      "Mercurio: +2 a alterar materia compleja",
+      "Arsénico blanco: +1 a potenciar una cualidad primaria o secundaria",
+      "Sal amoníaco: +1 a disminuir una cualidad primaria o secundaria",
+      "Azufre: +2 a purificar materia",
+      "Vitriolo verde: +1 a alterar materia simple"
+     ]
+    },
+    {
+     "h" : "Guía de conversión de volúmenes"
+    },
+    {
+     "p" : "Cada aumento de tamaño en esta tabla indica aproximadamente un aumento de diez veces en el volumen."
+    },
+    {
+     "l" : [
+      "50 pulgadas cúbicas = 2 pintas, esfera de 4 pulgadas de diámetro, cinco Individuos base de Aquam (veneno), un objeto Pequeño en la tabla de Material y Tamaño (ArM5, p. 97).",
+      "500 pulgadas cúbicas = 2 galones, esfera de 1 pie de diámetro, tres Individuos base de Terram (metal precioso), un objeto Mediano en la tabla de Material y Tamaño.",
+      "3 pies cúbicos = 20 galones, esfera de 2 pies de diámetro, tres Individuos base de Terram (metal común), cinco Individuos base de Aquam (corrosivo), un objeto Grande en la tabla de Material y Tamaño",
+      "1 paso cúbico = 200 galones, esfera de 4 pies de diámetro, un Individuo base de Ignem, un Individuo base de Terram (piedra), cinco Individuos base de Aquam (líquido procesado), un objeto Enorme en la tabla de Material y Tamaño.",
+      "10 pasos cúbicos = 2000 galones, esfera de 8 pies de diámetro, un Individuo base de Terram (tierra), cinco Individuos base de Aquam (líquido natural).",
+      "100 pasos cúbicos = esfera de 6 pasos de diámetro, cinco Individuos base de Aquam (agua).",
+      "1000 pasos cúbicos = esfera de 12 pasos de diámetro, cilindro de 20 pasos de alto y la mitad de ancho, cilindro de 8 pasos de alto y el doble de ancho, estanque de 16 pasos de diámetro y la mitad de profundidad."
+     ]
+    }
+   ]
+  },
+  {
+   "pags" : "77",
+   "n" : "Triacas farmacéuticas y sus pautas",
+   "bloques" : [
+    {
+     "h" : "Triacas farmacéuticas"
+    },
+    {
+     "p" : "El término «triaca» lo usan el vulgo y los médicos mal formados para referirse a una panacea: un remedio soberano contra todas las enfermedades, heridas y venenos. Los charlatanes afirman haber encontrado, o bien elaborado, la triaca, y se la venden a sus confiadas víctimas. Estos ignorantes se limitan a confundir los productos de numerosas fórmulas medicinales dotadas de una capacidad de curación aparentemente milagrosa. En realidad, la mano de Dios solo interviene al conceder a diversas hierbas y piedras el poder de curar, y al conceder al hombre el conocimiento para desvelar esas propiedades ocultas y usarlas con fines terapéuticos. Las fórmulas de las triacas se aprenden como parte de la Habilidad Medicina. Se pueden hallar recetas en muchos libros de texto y manuales de instrucción sobre las artes de la curación. Aunque la Medicina no se usa para curar heridas, existen fórmulas de triacas que pueden curar (o incluso causar) heridas."
+    },
+    {
+     "p" : "Cada triaca requiere ingredientes raros y caros que debe suministrar un apotecario (o que proceden de las existencias del propio personaje, si este tiene él mismo Profesión: Apotecario). Cada triaca cuesta al negocio de un apotecario 1 punto de Labor por cada 5 puntos (o fracción) del nivel (véase Medicina: La práctica del apotecario). Si se crean varias dosis, multiplica el nivel de cada dosis por el número de dosis antes de dividir entre 5 para obtener los puntos de Labor que cuestan los materiales necesarios."
+    },
+    {
+     "h" : "Pautas de las triacas"
+    },
+    {
+     "p" : "Las triacas pueden afectar al cuerpo humano, a los humores y a las facultades, aunque no pueden afectar directamente a ninguno de los sentidos interiores, solo a la facultad sensitiva en conjunto. También puede inventarse una triaca que afecte a animales en vez de a humanos, pero una triaca diseñada para humanos no funcionará con un animal, y viceversa. Una vez elaboradas, las triacas se conservan indefinidamente, pero se echan a perder con facilidad si se guardan en un lugar húmedo o al alcance de las alimañas. Las triacas deben aplicarse externamente o ser ingeridas por el paciente. Se necesitan fórmulas distintas para afectar a las tiradas de Recuperación de Heridas y a las de Recuperación de Enfermedades. Si afecta a las tiradas de Recuperación de Enfermedades, cada triaca es específica de un humor, pero no de una enfermedad, y no surte efecto contra las enfermedades de otro humor."
+    },
+    {
+     "p" : "La fuerza de una triaca se rige por un parámetro llamado Potencia, que describe la gravedad de la herida o dolencia a la que puede ayudar o perjudicar."
+    },
+    {
+     "l" : [
+      "Débil: afecta al dolor u otros síntomas de lesión o enfermedad, o al nivel de Fatiga Sin aliento (Winded) (+0 magnitudes).",
+      "Suave: afecta a una Herida Leve, una enfermedad Menor o el nivel de Fatiga Cansado (Weary) (+1 magnitud).",
+      "Moderada: afecta a una Herida Media, una enfermedad Seria o el nivel de Fatiga Fatigado (Tired) (+2 magnitudes).",
+      "Fuerte: afecta a una Herida Grave, una enfermedad Mayor o el nivel de Fatiga Aturdido (Dazed) (+3 magnitudes).",
+      "Poderosa: afecta a una Herida Incapacitante, una enfermedad Crítica o el nivel de Fatiga Inconsciente (+4 magnitudes)."
+     ]
+    },
+    {
+     "p" : "Una triaca que concede un bonificador a una tirada de Recuperación solo puede afectar a las heridas que indica la Potencia. Así, un personaje con dos Heridas Leves y una Herida Media necesita una triaca con Potencia: Moderada para conceder el bonificador de recuperación a las tres heridas; si la Potencia es solo Suave, únicamente las Heridas Leves reciben el bonificador. Las triacas Débiles tienen un efecto terapéutico: al imitar un síntoma pueden purgar un humor y conceder al paciente la oportunidad de repetir una tirada de Recuperación de Enfermedades fallida, aunque el paciente no puede Mejorar como resultado de esta segunda tirada."
+    },
+    {
+     "l" : [
+      "Nivel 2: conceder un +1 a la próxima tirada de Recuperación de Heridas del paciente.",
+      "Conceder un +1 a la próxima tirada de Recuperación de Enfermedades del paciente contra enfermedades de un humor determinado.",
+      "Nivel 3: aliviar el dolor. El paciente pierde niveles de Fatiga equivalentes a la Potencia, pero el penalizador de Fatiga que esto induce reduce los penalizadores de Herida y de enfermedad.",
+      "Conceder un +3 a la próxima tirada de Recuperación de Heridas del paciente.",
+      "Conceder un +3 a la próxima tirada de Recuperación de Enfermedades del paciente contra enfermedades de un humor determinado.",
+      "Reducir un grado la potencia de un veneno.",
+      "Nivel 4: conceder un +6 a la próxima tirada de Recuperación de Heridas del paciente.",
+      "Conceder un +6 a la próxima tirada de Recuperación de Enfermedades del paciente contra enfermedades de un humor determinado.",
+      "Causar una herida si se falla una tirada de Vitalidad contra un Factor de Dificultad de 6.",
+      "Nivel 5: causar una herida si se falla una tirada de Vitalidad contra un Factor de Dificultad de 9.",
+      "Curar una enfermedad concreta, en un tiempo igual al parámetro de intervalo de la enfermedad.",
+      "Restaurar la fatiga.",
+      "Nivel 10: causar una herida si se falla una tirada de Vitalidad contra un Factor de Dificultad de 12.",
+      "Curar una herida de un origen concreto (por ejemplo, veneno, daño por aplastamiento, daño por perforación). La herida se cura por completo a lo largo de un intervalo normal para esa herida."
+     ]
+    }
+   ],
+   "id" : "c-triacas"
+  },
+  {
+   "pags" : "77-78",
+   "n" : "Ejemplos de triacas",
+   "id" : "c-triacas-ej",
+   "bloques" : [
+    {
+     "h" : "Ejemplos de triacas"
+    },
+    {
+     "c" : "Tónico de oro"
+    },
+    {
+     "f" : "Triaca de nivel 5 · Potencia: Débil"
+    },
+    {
+     "p" : "Este tónico, hecho con cantidades minúsculas de oro, devuelve a un personaje Sin aliento a un estado sin fatiga. No puede afectar a un personaje que haya perdido más de un nivel de Fatiga."
+    },
+    {
+     "n" : "(base 5)"
+    },
+    {
+     "c" : "Trocisco de coloquíntida"
+    },
+    {
+     "f" : "Triaca de nivel 5 · Potencia: Débil"
+    },
+    {
+     "p" : "Esta pastilla dura de polvo comprimido mezclado con goma provoca evacuaciones intestinales inmediatas y violentas si el objetivo falla una tirada de Vitalidad contra un Factor de Dificultad de 9. Un paciente que sufra una enfermedad melancólica y se vea afectado por esta triaca queda purgado de los humores retenidos y puede repetir una tirada de Recuperación de Enfermedades fallida, pero una segunda tirada exitosa solo puede dar un resultado Estable, no una Mejora."
+    },
+    {
+     "n" : "(base 5)"
+    },
+    {
+     "c" : "Cataplasma de mandrágora"
+    },
+    {
+     "f" : "Triaca de nivel 5 · Potencia: Moderada"
+    },
+    {
+     "p" : "Esta pasta espesa, o cataplasma, es un secreto de la Escuela de Salerno que emplea principalmente mandrágora y beleño. Al aplicarla a una parte del cuerpo, el personaje queda Fatigado (pierde tres niveles de Fatiga), pero se reduce en 3 cualquier penalizador de Herida y de enfermedad. La parte del cuerpo permanece insensible hasta que se recuperan los niveles de Fatiga perdidos."
+    },
+    {
+     "n" : "(base 3, +2 Moderada)"
+    },
+    {
+     "c" : "Emplasto de mostaza"
+    },
+    {
+     "f" : "Triaca de nivel 5 · Potencia: Moderada"
+    },
+    {
+     "p" : "Al aplicarlo a una herida, este paño de lino untado con un ungüento que contiene semillas de mostaza molidas (entre otras cosas) concede un +3 a las próximas tiradas de Recuperación de Heridas del paciente para todas las Heridas Medias y Leves, pues extrae la cólera acumulada que causa la inflamación."
+    },
+    {
+     "n" : "(base 3, +2 Moderada)"
+    },
+    {
+     "c" : "Tintura de perejil"
+    },
+    {
+     "f" : "Triaca de nivel 10 · Potencia: Fuerte"
+    },
+    {
+     "p" : "Esta infusión herbal concentrada es un antídoto contra la mordedura de cualquier serpiente. Si se toma inmediatamente después de la mordedura, la herida infligida por el veneno (que debe ser una herida Grave o menor) se trata como de una categoría inferior. Así, si se sufre la mordedura de una víbora (ArM5, p. 180), no se sufre herida alguna."
+    },
+    {
+     "n" : "(base 3, +3 Fuerte)"
+    },
+    {
+     "c" : "Compresa de malva"
+    },
+    {
+     "f" : "Triaca de nivel 15 · Potencia: Suave"
+    },
+    {
+     "p" : "Esta venda fresca de malva y pepino calma las quemaduras y curará cualquier Herida Leve causada por el fuego a lo largo de una semana."
+    },
+    {
+     "n" : "(base 10, +1 Suave)"
+    },
+    {
+     "c" : "Brebaje de litargirio y beleño"
+    },
+    {
+     "f" : "Triaca de nivel 15 · Potencia: Fuerte"
+    },
+    {
+     "p" : "Este veneno combina litargirio y beleño con muchos otros ingredientes desagradables, como cinabrio y un ratón muerto a picaduras de víboras, e inflige una Herida Grave a quien lo bebe, a menos que supere una tirada de Vitalidad contra un Factor de Dificultad de 6."
+    },
+    {
+     "n" : "(base 4, +3 Fuerte)"
+    },
+    {
+     "c" : "Esponja soporífera"
+    },
+    {
+     "f" : "Triaca de nivel 15 · Potencia: Poderosa"
+    },
+    {
+     "p" : "Esta triaca es uno de los secretos más preciados de la Escuela de Salerno. Combina opio, mandrágora, cicuta y beleño (todos ellos venenos terribles si se usan mal) en un auxiliar hipnótico que se empapa en una esponja. Al mantenerla unos minutos contra la boca y la nariz, provoca un sueño profundo. El paciente queda reducido al nivel de Fatiga Inconsciente y permanece así durante dos horas. Cuando el paciente vuelve en sí, el penalizador de Fatiga que sufre se resta de cualquier penalizador de Herida o de enfermedad. Un cirujano que opere a un paciente aturdido con esta triaca tiene un +2 a su tirada de cirugía y tira 2 dados de pifia menos (esto puede reducir los dados de pifia a cero)."
+    },
+    {
+     "n" : "(base 3, +4 Poderosa)"
+    },
+    {
+     "c" : "Ungüento para coagular la sangre"
+    },
+    {
+     "f" : "Triaca de nivel 20 · Potencia: Moderada"
+    },
+    {
+     "p" : "Esta compresa de tormentila y consuelda detiene el flujo de sangre y hace que la carne vuelva a unirse; cura a lo largo de un mes una Herida Media causada por un arma cortante."
+    },
+    {
+     "n" : "(base 10, +2 Moderada)"
+    },
+    {
+     "c" : "Lohoc de pulmón de zorro"
+    },
+    {
+     "f" : "Triaca de nivel 20 · Potencia: Fuerte"
+    },
+    {
+     "p" : "Este lohoc —un medicamento espeso y almibarado hecho con miel hervida— curará la tisis, una enfermedad flemática Mayor, a lo largo de un mes."
+    },
+    {
+     "n" : "(base 5, +3 Fuerte)"
+    },
+    {
+     "tabla" : {
+      "t" : "Ejemplos de triacas (resumen)",
+      "nota" : "Resumen de las líneas «Level», parámetro y «(base …)» de cada ejemplo del libro.",
+      "filas" : [
+       [
+        "Tónico de oro",
+        "5",
+        "Débil",
+        "base 5"
+       ],
+       [
+        "Trocisco de coloquíntida",
+        "5",
+        "Débil",
+        "base 5"
+       ],
+       [
+        "Cataplasma de mandrágora",
+        "5",
+        "Moderada",
+        "base 3, +2 Moderada"
+       ],
+       [
+        "Emplasto de mostaza",
+        "5",
+        "Moderada",
+        "base 3, +2 Moderada"
+       ],
+       [
+        "Tintura de perejil",
+        "10",
+        "Fuerte",
+        "base 3, +3 Fuerte"
+       ],
+       [
+        "Compresa de malva",
+        "15",
+        "Suave",
+        "base 10, +1 Suave"
+       ],
+       [
+        "Brebaje de litargirio y beleño",
+        "15",
+        "Fuerte",
+        "base 4, +3 Fuerte"
+       ],
+       [
+        "Esponja soporífera",
+        "15",
+        "Poderosa",
+        "base 3, +4 Poderosa"
+       ],
+       [
+        "Ungüento para coagular la sangre",
+        "20",
+        "Moderada",
+        "base 10, +2 Moderada"
+       ],
+       [
+        "Lohoc de pulmón de zorro",
+        "20",
+        "Fuerte",
+        "base 5, +3 Fuerte"
+       ]
+      ],
+      "cab" : [
+       "Triaca",
+       "Nivel",
+       "Potencia",
+       "Base y modificadores"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "es" : true
+}

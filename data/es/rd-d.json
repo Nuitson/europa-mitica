@@ -1,0 +1,2192 @@
+{
+ "fuente" : "«Realms of Power: The Divine» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec" : [
+  {
+   "pags" : "71",
+   "bloques" : [
+    {
+     "n" : "Capítulo cuatro"
+    },
+    {
+     "h" : "Cristianismo mítico"
+    },
+    {
+     "p" : "Vino una anciana señora vestida de ropas resplandecientes, con un libro en las manos, y se sentó sola y me saludó: «Buenos días, Hermas». Entonces yo, afligido y llorando, dije: «Buenos días, señora»."
+    },
+    {
+     "p" : "Y ella me dijo: «¿Por qué tan sombrío, Hermas, tú que eres paciente y de buen talante y siempre sonríes? ¿Por qué ese semblante abatido, tan lejos de la alegría?». Y yo le dije: «Porque una excelente señora afirma que he pecado contra ella»."
+    },
+    {
+     "p" : "Ahora bien, hermanos, se me hizo una revelación en sueños por obra de un joven de hermosísimo aspecto, que me dijo: «¿Quién piensas que es la anciana?». Yo digo: «La Sibila». «Te equivocas —dice él—, no lo es». «¿Quién es, entonces?», digo yo. «La Iglesia», dice él. Yo le dije: «¿Por qué entonces es anciana?». «Porque —dice él— fue creada antes que todas las cosas; por eso es anciana; y por ella fue hecho el mundo»."
+    },
+    {
+     "n" : "El Pastor de Hermas (h. 140 d. C.), 2:2-3; 8:1"
+    },
+    {
+     "p" : "Ninguna institución ha tenido mayor efecto sobre la forma del mundo de Ars Magica que la Santa Iglesia, y ninguna otra religión ha cautivado jamás tan por completo los corazones y las mentes de quienes viven en él. El cristianismo afecta a todos los aspectos de la sociedad mundana de la Edad Media, desde los piadosos que trabajan las tierras de Dios hasta los bienaventurados gobernantes que Dios ha puesto por encima de todos. El Dominio vela sobre cada parte de la civilización humana; el arte y la cultura florecen, el mal es castigado y la verdad santa guía los pasos de todo creyente apasionado. Así es la Europa Mítica en 1220 d. C.: es la tierra de Dios, y mientras que quienes le siguen llegarán al paraíso, quienes no lo hagan quedarán atrás o serán pisoteados."
+    },
+    {
+     "p" : "Las secciones que siguen describen cómo se puede usar el cristianismo para enriquecer tu saga de Ars Magica. Historia intenta dar forma a los acontecimientos que han llevado al mundo a la cumbre de la supremacía cristiana. Creencias expone de modo muy general las doctrinas que abrazan los cristianos, con las variantes de la ortodoxia, y Prácticas describe la estructura de la Iglesia y su implicación política con el resto de Europa. De los hombres y mujeres santos que han ascendido al Cielo y velan por los vivos se trata en Santos, y Personajes explora a las gentes y los poderes cristianos que puedes usar o adaptar para tu partida. Por último, los rituales cristianos de sabiduría y estudio transmitidos desde el rey Salomón se encuentran en Ars Notoria. A lo largo del capítulo hallarás también, en recuadros, ganchos argumentales, ejemplos e ideas para llevar el cristianismo a la partida."
+    }
+   ],
+   "id" : "d-intro",
+   "n" : "Cristianismo mítico: introducción"
+  },
+  {
+   "n" : "Historia: los orígenes y el Imperio cristiano",
+   "id" : "d-historia",
+   "pags" : "71-73",
+   "bloques" : [
+    {
+     "h" : "Historia"
+    },
+    {
+     "p" : "«También aquí surgen males en el pueblo cristiano. La fe perece, la religión se deforma, la libertad se confunde, la justicia es pisoteada, los herejes brotan, los cismáticos se envalentonan, los pérfidos se ensañan, los agarenos prevalecen. Con todo, acerca del tránsito eterno dijo Nuestro Señor: “Bienaventurados aquellos siervos a quienes el Señor, cuando venga, halle velando. En verdad os digo que se ceñirá, los hará sentar a la mesa y, pasando, les servirá”»."
+    },
+    {
+     "n" : "— El papa Inocencio III, del sermón de apertura del IV Concilio de Letrán, 1215 d. C."
+    },
+    {
+     "p" : "Es difícil separar la historia del cristianismo de la historia de la Europa Mítica, pues la Iglesia recibe la influencia de las fuerzas políticas, sociales y económicas de la época tanto como influye en ellas. El resumen de los acontecimientos importantes del cristianismo medieval que sigue sirve para dar una idea de lo que llevó a la Iglesia a su elevada posición, no para dar cuenta de toda la forma del mundo tal como es en 1220. Con todo, resulta interesante comparar estos sucesos con otros relatos históricos de la Europa Mítica, como la desintegración del Culto de Mercurio y la fundación del Orden de Hermes. De los paralelismos que siguen pueden extraerse muchas ideas para historias, personajes y alianzas; por ejemplo, véase Bendecidos por Dios, Magia Sagrada, para un grupo de magi con raíces en el cristianismo histórico."
+    },
+    {
+     "h" : "Los orígenes de la Iglesia"
+    },
+    {
+     "p" : "La Iglesia nació en Jerusalén el día de Pentecostés, unos 30 años después del nacimiento de Cristo. Doce apóstoles difundieron entre sus compatriotas la historia de Jesucristo: que era el salvador de la humanidad enviado por Dios, que fue crucificado como un criminal, resucitó y ascendió a los cielos, y que volverá para juzgar a vivos y muertos. Para ganarse su favor, a los judíos y gentiles que se convertían a la nueva religión se les pedía que se arrepintieran de sus antiguos modos y fueran bautizados de nuevo en el nombre de Cristo. Pronto otros tomaron el Evangelio y extendieron la religión a comunidades de todo el Mediterráneo."
+    },
+    {
+     "p" : "Los ancianos de esta nueva Iglesia reunieron cuatro relatos escritos de la vida y muerte de Jesús, junto con muchas cartas de san Pablo que describían la práctica y la doctrina cristianas, narraciones de los actos milagrosos de los apóstoles y otros escritos, entre ellos las revelaciones apocalípticas de san Juan sobre el regreso final de Cristo y el fin del mundo. A esta colección de escritos la llamaron Nuevo Testamento, y la unieron a los libros sagrados judíos, que llamaron Antiguo Testamento. La obra completa pasó a conocerse entre los cristianos como las Escrituras, o la Biblia (de biblia, «libros»), y sirvió de guía «para enseñar, para reprender, para corregir y para instruir en la justicia»."
+    },
+    {
+     "p" : "A medida que crecía el número de cristianos, estos empezaron a distanciarse de los judíos y de otras fes de la época. El secreto con que rodeaban sus ritos sagrados hacía temer lo peor a la gente —se contaba que eran caníbales o que practicaban el incesto en sus ceremonias privadas—, y los cristianos fueron perseguidos por su fe por sus vecinos, en su mayoría paganos, durante los tres siglos siguientes a la crucifixión. Muchos de los primeros santos fueron mártires, ejecutados por negarse a seguir la religión del Estado, y miles de cristianos de los primeros tiempos cayeron bajo la espada romana a causa de sus creencias."
+    },
+    {
+     "h" : "El Imperio cristiano"
+    },
+    {
+     "p" : "En 312, el emperador Constantino puso orden en el Imperio, que se debatía en la crisis, al derrotar a sus rivales en una guerra civil. Sostuvo haber visto en el cielo una cruz resplandeciente con las palabras «Con este signo vencerás», y se convirtió al cristianismo. Durante su reinado promulgó un edicto de tolerancia religiosa, según el cual hombres y mujeres eran libres de adorar como quisieran."
+    },
+    {
+     "p" : "El cristianismo gozó de especial favor durante esta época, y a menudo se le llamó la «Iglesia de Constantino». El Estado intervenía en los asuntos de la Iglesia y esperaba de ella apoyo ideológico, allanando los conflictos de doctrina y convocando concilios. A cambio, la Iglesia obtuvo ventajas materiales y legales del Estado, y contaba con que el emperador combatiera la herejía y el paganismo y dictara prohibiciones contra prácticas como la magia y la adivinación."
+    },
+    {
+     "p" : "Los cristianos empezaron a aceptar la naturaleza sagrada del emperador, a quien muchos consideraban la cabeza del pueblo cristiano. Un modo de vida religioso y puro fue aceptado y admirado por la sociedad, lo que condujo al auge de la peregrinación y del monacato. Pero, a medida que la doctrina de la Iglesia se fijaba mediante la práctica y la ley, surgieron disputas acerca de los detalles. En Oriente estallaron agrias discusiones sobre la divinidad de Cristo y del Espíritu Santo. Para resolver estas cuestiones, los obispos se reunieron repetidamente en concilios para zanjar esta y otras materias, y para organizar la jerarquía de la Iglesia."
+    }
+   ]
+  },
+  {
+   "pags" : "73",
+   "bloques" : [
+    {
+     "h" : "Invasiones y divisiones"
+    },
+    {
+     "p" : "La caída de Roma ante los invasores germánicos en el siglo V significó para muchos el fin del mundo, pues no se creía que la Iglesia pudiera sobrevivir intacta al derrumbe del imperio. Después los musulmanes tomaron Tierra Santa y empezaron también a invadir España, y muchos cristianos desesperaron de que la fe siquiera sobreviviera. En aquellos tiempos caóticos, los monjes mantuvieron viva la chispa del cristianismo, evangelizando y fundando monasterios por toda Europa, y la Iglesia de Oriente continuó la tradición del patriarcado romano en Constantinopla."
+    },
+    {
+     "p" : "En el siglo VIII comenzó un renacimiento en Occidente con la alianza entre el papa Zacarías y Pipino el Breve, que restituyó al papa el poder sobre lo que llegaría a ser los Estados Pontificios. Su hijo Carlomagno continuó esta política, reforzando la unidad de Europa occidental, ensanchando su territorio hacia el este y haciendo retroceder a los árabes hasta el norte de España. En 800, el papa coronó a Carlomagno emperador del Sacro Imperio Romano, mostrando que el cristianismo occidental seguía vivo y que Roma era el centro de la Iglesia de Cristo."
+    },
+    {
+     "p" : "Carlomagno fue mal visto en Oriente, pues un título imperial fuera de Bizancio ensanchaba aún más la brecha entre las Iglesias latina y griega. Con todo, Constantinopla floreció, y el imperio franco perdió su unidad en 843, cuando el tratado de Verdún lo dividió. Nuevas invasiones causaron una desorganización completa en Occidente, pues vikingos, húngaros y sarracenos atacaron Europa desde todas las direcciones."
+    },
+    {
+     "p" : "En el siglo XI, la estabilidad empezó por fin a resurgir. En la mayoría de los casos, el nacimiento de una nueva nación coincidía con el bautismo de su caudillo, y la Iglesia quedó inextricablemente entrelazada con el sistema feudal. Sin embargo, a causa de sus muchas diferencias políticas, culturales y dogmáticas, el cisma entre las Iglesias latina y griega quedó consumado hacia 1054."
+    },
+    {
+     "h" : "El siglo XIII"
+    },
+    {
+     "p" : "En 1220, la cristiandad es una realidad temporal y espiritual, una sociedad fundada por completo en Cristo y en su Iglesia, y se ha hecho lo bastante fuerte para combatir a los enemigos de la fe que desafían su estructura. Fuera están los musulmanes; dentro, los herejes. La cristiandad ha empezado a armarse contra estas amenazas."
+    },
+    {
+     "p" : "Desde la Primera Cruzada, en 1095, la Iglesia ha hecho un esfuerzo concertado para recuperar de manos de los infieles Tierra Santa y Jerusalén, pero errores como el saqueo de Constantinopla lastran las guerras santas. Cuatro cruzadas se han estrellado contra la roca del dominio musulmán de Tierra Santa, y solo la primera puede considerarse exitosa en alguna medida. El nuevo emperador, Federico II, ha prometido encabezar otra cruzada desde Alemania, pero durante muchos años no dará señal de moverse."
+    },
+    {
+     "p" : "El temor a la subversión dentro de la Iglesia ha llevado a duras sanciones contra las doctrinas contrarias al cristianismo romano, que se han convertido en la cruzada albigense en el sur de Francia y pronto conducirán a la fundación de la Inquisición. A causa de las dudas entre los fieles y para respaldar estas medidas, muchos predican un retorno a los preceptos de Cristo en los Evangelios, y se desarrollan nuevas formas de vida religiosa, como los frailes franciscanos y dominicos. Algunas de las mayores obras de la literatura medieval se escribirán más adelante en este siglo, entre ellas la Summa Theologiae de santo Tomás de Aquino y la Divina Comedia de Dante."
+    },
+    {
+     "p" : "Los años venideros encierran gran promesa para los seguidores de Cristo, y prometen gran sufrimiento para quienes se les opongan. La Santa Iglesia asciende a la cima más alta de la autoridad temporal, y su luz santa va en aumento y provoca cambios dramáticos en toda la Europa Mítica."
+    }
+   ],
+   "n" : "Historia: invasiones, divisiones y el siglo XIII",
+   "id" : "d-invasiones"
+  },
+  {
+   "n" : "Guerra santa y calendario de la Iglesia",
+   "id" : "d-guerra",
+   "pags" : "72",
+   "bloques" : [
+    {
+     "caja" : "Guerra santa",
+     "p" : [
+      "Las Escrituras cristianas no contienen normas para guerras sancionadas por la religión; de hecho, la enseñanza y los actos de Cristo parecen excluir la posibilidad de la guerra. Sin embargo, en la historia pronto resultó evidente que los reyes cristianos necesitaban poder hacer la guerra sin poner en peligro sus almas. San Agustín (m. 430) enunció una teoría de la guerra justa, según la cual se podía hacer la guerra contra no cristianos y herejes siempre que la proclamase un miembro legítimo del clero o de las autoridades políticas, la causa fuera justa y no quedase otro medio de resolver la cuestión. Hacia el siglo IX, a la guerra justa se asociaron beneficios espirituales, entre ellos la absolución de los pecados para quienes combatían por el papa, y en el siglo XI el papa Gregorio VII (m. 1085) enunció una teoría de la guerra santa que sirvió de base a la predicación de la Cruzada por Urbano II en Clermont, en 1095. En el siglo XIII, el papado sanciona también las guerras contra no cristianos y herejes dentro de Europa, así como contra los musulmanes en España y Oriente Medio. En 1220, las doctrinas cristianas de la guerra santa se han vuelto sofisticadas e incluyen normas sobre cómo ha de conducirse la guerra y quién puede participar en ella."
+     ]
+    },
+    {
+     "p" : [
+      "Las fiestas cristianas suelen corresponder a acontecimientos de la vida de Cristo o a las festividades de grandes santos. La fiesta más importante de la fe cristiana es la Pascua, el día en que la Iglesia celebra la resurrección de Cristo. Aunque se espera que todo cristiano asista a misa cada domingo en conmemoración de este suceso, están obligados a recibir la comunión una vez al año, y por lo común lo hacen en Pascua; la gente de la alianza, los compañeros e incluso los magi cristianos son muy propensos a participar ese día. Cae en el primer domingo posterior a la primera luna llena después del equinoccio de primavera. Como su fecha varía de un año a otro, la fiesta no tiene día fijo. El domingo anterior se llama Domingo de Ramos, en recuerdo del día en que Jesús entró en Jerusalén, y el viernes intermedio es el Viernes Santo, día de duelo porque conmemora la muerte de Cristo en la cruz.",
+      "Durante los cuarenta días anteriores a la Pascua, los cristianos observan la Cuaresma, en la que a menudo ayunan en memoria del sufrimiento de Cristo en la tierra. A veces se la considera un diezmo espiritual, pues es la décima parte del año en que los cristianos deben prescindir de riquezas y placeres, y se anima a los cristianos a renunciar a algún vicio o lujo para demostrar su piedad. Cincuenta días después de la Pascua se celebra Pentecostés, el día en que el Espíritu Santo se apareció a los apóstoles, llamado a menudo Whitsunday («domingo blanco») por las túnicas blancas que vestían los bautizados en esa fecha. En primavera, pues, los cristianos suelen estar ocupados en celebrar estos dos conceptos —la muerte o el regreso de Cristo—, de modo que es una época del año muy santa.",
+      "La mayoría de los santos populares tienen un día reservado, en el que los cristianos los veneran y celebran un banquete para honrar de modo especial su santidad. Sin embargo, muchos santos fueron martirizados el mismo día, o son venerados en días distintos según la región, y hay demasiados santos para que cada uno tenga una fiesta propia. Por eso la Iglesia celebra el día de Todos los Santos, el 1 de noviembre; es el día en que se recuerda a todos los santos. El Dominio tiende a debilitarse de modo notable en la víspera de una gran fiesta, y por eso muchas iglesias celebran vigilias en las que los piadosos permanecen rezando toda la noche. La víspera de Todos los Santos tiene fama de ser especialmente maligna, pues se dice que espíritus y demonios tientan y acosan a quienes no se quedan en casa.",
+      "La Navidad, fiesta del nacimiento de Cristo, se celebra el 25 de diciembre. Con ella comienza un tiempo santo que dura doce días y termina el 6 de enero, día de la Epifanía y de la manifestación a los Reyes Magos. Este día tiene especial importancia en Oriente, en reconocimiento de los tres sabios que siguieron una estrella para adorar al niño Jesús. Durante estos días se encienden velas y leños de Yule que se mantienen ardiendo, y la gente celebra con fiestas disparatadas y divertidas. El día de los Santos Inocentes (28 de diciembre) a veces se permite a los niños dirigir la Iglesia, y la Fiesta de los Locos suele celebrarse el 1 de enero invirtiendo papeles tradicionales, como los de obispo y bufón, y todo se rinde a la bufonada. En este periodo los límites entre los reinos sobrenaturales se difuminan: los narradores pueden permitir que los Poderes feéricos y mágicos apropiados ignoren las penalizaciones del Dominio durante estos días."
+     ],
+     "caja" : "Calendario de la Iglesia"
+    }
+   ]
+  },
+  {
+   "id" : "d-creencias",
+   "n" : "Creencias, pecado y penitencia",
+   "pags" : "73, 76-77",
+   "bloques" : [
+    {
+     "h" : "Creencias"
+    },
+    {
+     "p" : "Creemos en un solo Dios, Padre todopoderoso, creador de todas las cosas visibles e invisibles;"
+    },
+    {
+     "p" : "Y en un solo Señor Jesucristo, Hijo de Dios, engendrado del Padre, unigénito, es decir, de la sustancia del Padre; Dios de Dios, Luz de Luz, Dios verdadero de Dios verdadero, engendrado, no creado, consustancial con el Padre, por quien todas las cosas fueron hechas, tanto las del cielo como las de la tierra; que por nosotros los hombres y por nuestra salvación bajó del cielo, se encarnó, se hizo hombre, padeció, y resucitó al tercer día, subió a los cielos y ha de venir a juzgar a vivos y muertos."
+    },
+    {
+     "p" : "Y en el Espíritu Santo."
+    },
+    {
+     "p" : "Y a quienes dicen «hubo un tiempo en que no existía» y «antes de ser engendrado no existía» y «fue hecho de la nada», o a quienes pretenden que el Hijo de Dios es «de otra hipóstasis o sustancia», o «creado», o «alterable» o «mudable», la Iglesia católica y apostólica los anatematiza."
+    },
+    {
+     "n" : "— una versión primitiva del Credo de Nicea (325 d. C.)"
+    },
+    {
+     "p" : "El cristianismo medieval abarca a los habitantes de prácticamente todos los rincones de la Europa Mítica; de hecho, podría decirse que, en su mayor parte, la Europa Mítica es la cristiandad. El pueblo llano se define por lo general por su fe y, en consecuencia, existe una asociación clara e inseparable entre el pensamiento religioso y el cotidiano. La Iglesia cristiana lo impregna todo e influye en todos los aspectos de la sociedad medieval."
+    },
+    {
+     "p" : "Su propósito primordial es el culto público y solemne a Dios, el rendir el debido respeto que los hombres deben a su Creador. Esto se considera sabio y apropiado por la gente medieval; Dios es la autoridad suprema y su verdadero soberano, y es deber humilde del campesino y del rey por igual doblar la rodilla ante su Señor supremo. Por eso los monjes renuncian al mundo por una vida de oración, y por eso la Iglesia administra los oficios ceremoniales del culto cristiano. En pocas palabras, Dios exige que el pueblo lo adore."
+    },
+    {
+     "p" : "El objetivo secundario de la Iglesia es la santificación de las almas individuales, el proceso por el que los cristianos pueden crecer espiritualmente, desarrollando su piedad igual que el ejercicio desarrolla su cuerpo. Los teólogos medievales que establecieron la terminología del cristianismo hablaban de la «vida sobrenatural del hombre, la vida del alma por encima de la vida del cuerpo». Para ello existen ceremonias específicas llamadas sacramentos que lo hacen posible. En 1220, el número aceptado era de siete: bautismo, eucaristía, penitencia, confirmación, orden sacerdotal, matrimonio y extremaunción."
+    },
+    {
+     "p" : "Un punto importante de la doctrina medieval es el hecho de que los sacramentos no exigen que el celebrante (la persona que realiza la ceremonia) esté él mismo libre de pecado. Es decir, un sacramento sigue siendo santo incluso cuando lo administra la persona más malvada, vil o pecadora que exista. Es el acto del cristiano que acepta el sacramento lo que da fuerza a la bendición, aunque el sacerdote lo facilita ayudándolo a decidirse a buscarlo. Para tentar a los cristianos al pecado, hay que animarlos a evitar los sacramentos o (peor aún) enseñarles que no tienen ningún efecto. Un cristiano que recibe los sacramentos pero no los acepta está condenado en el más allá."
+    },
+    {
+     "p" : "Todo cristiano sigue siendo pecador, incluso en estado de gracia. De hecho, creen que las personas nacen pecadoras a causa de la Caída de Adán y Eva, lo que se llama pecado original. Por eso los recién nacidos deben ser bautizados poco después del parto, y los niños nacidos muertos son llevados a veces a santuarios donde vuelven milagrosamente a la vida el tiempo justo para el bautismo. La mayoría de los cristianos cometen pecados veniales a diario: pecados leves en su materia, o cometidos sin pleno consentimiento o sin pleno conocimiento de su gravedad. Estos suman, en esencia, tiempo que el alma ha de pasar en el Purgatorio. Algunos ejemplos son tener un pensamiento envidioso, mentir a un amigo o tomar el nombre de Dios en vano sin darse cuenta. En cambio, el pecado mortal aparta a la persona del estado de gracia. Los pecados mortales requieren penitencia y absolución para evitar la condenación. Algunos ejemplos son el homicidio, el robo, el adulterio y la idolatría. Los «siete pecados capitales» son buenos ejemplos de los tipos de conducta que conducen a pecados mortales."
+    },
+    {
+     "p" : "Cuando una persona confiesa sus pecados, el sacerdote le impone una penitencia. Esta sirve para ayudarle a expiar sus impulsos malvados, y el castigo le sirve de recordatorio por si volviera a ser tentado en el futuro. Los actos de penitencia suelen consistir en ayuno, lo que por lo común significa que la persona hace una sola comida al día y se abstiene de carne y de vino. Para la mayoría de los delitos espirituales, el castigo son cuarenta días de ayuno. Los pecados mayores acarrean ayunos más largos, algunos solo a pan y agua, y las prescripciones suelen ser más severas para los clérigos. Las reincidencias exigen también medidas más duras, y el confesor quizá necesite ser creativo con los actos de penitencia que impone, para que el castigo del pecador se ajuste a sus delitos. Algunos actos apropiados son una peregrinación, llevar un cilicio (pieles de animal puestas del revés para que piquen y resulten incómodas al pecador) o dar limosna. Reparar a quienes el pecador ha agraviado es también parte importante de la penitencia."
+    },
+    {
+     "l" : [
+      "Homicidio: matar a otro ser humano, o intentar matarlo, se castiga con entre siete y doce años de ayuno, tres de ellos a pan y agua.",
+      "Fornicación y adulterio: las perversiones sexuales y los actos adúlteros se castigan con entre siete y doce años, hasta cinco a pan y agua. El trato carnal con gentes de la Iglesia se considera adulterio.",
+      "Perjurio: para el perjurio, consciente o inconsciente, se prescriben entre tres y doce años de ayuno.",
+      "Robo: robar se castiga con tan solo cuarenta días si el pecador devuelve lo robado o lo repara, o con hasta doce años si un obispo allana una casa o roba un animal.",
+      "Votos de la Iglesia: los clérigos no deben derramar la sangre de otro (de cuarenta días a un año), ni cazar (de uno a tres años), ni descuidar sus deberes con la Iglesia (siete años, tres a pan y agua).",
+      "Otros pecados: la usura, el aborto, la esclavitud y el incendio provocado se castigan por lo común con tres años, uno a pan y agua. Quienes comen ciertos animales, como perros, zorros o halcones, o carne de un animal que otro animal haya comido, o alimentos contaminados por la muerte o el pecado, deben ayunar de cuatro días a seis semanas."
+     ]
+    },
+    {
+     "caja" : "Interdicto",
+     "p" : [
+      "El interdicto es una especie de excomunión en la que se castiga a toda una región por crímenes contra Dios, por lo general porque un gobernante cristiano se ha negado a respetar los dictados de la Iglesia. Es una maldición terrible, como descubrió Inglaterra en 1208, cuando el papa Inocencio III puso un interdicto sobre el país, prohibiéndole los sacramentos hasta que el rey Juan se arrepintiera de sus crímenes contra la Iglesia. La rebelión de Juan duró varios años, durante los cuales el Dominio menguó y el pueblo sufrió bajo el peso de sus pecados, y a muchos se les negaron matrimonios y entierros apropiados a causa de los actos del rey. La actividad infernal aumentó también, y varias intrigas diabólicas se urdieron sin freno y se descargaron sobre la población mientras el arrogante monarca desafiaba a la Iglesia.",
+      "Un interdicto reduce en 1 cada año el nivel del Dominio en todo el reino hasta que se levanta. El aura que rodea a ciudades y aldeas se retira a medida que las campanas callan, y las auras de las iglesias pueden disminuir hasta casi nada mientras permanezcan vacías."
+     ]
+    },
+    {
+     "caja" : "Los siete pecados capitales",
+     "p" : [
+      "Estos siete apetitos o deseos malignos (Soberbia, Ira, Envidia, Pereza, Lujuria, Gula y Avaricia) son considerados por los filósofos medievales como caminos hacia el pecado mortal, pero no son en sí mismos pecados mortales. Así, el término «pecado mortal» es quizá un nombre inexacto. Se los considera, más bien, facetas inmorales de la personalidad. Ciertamente inspiran pecados veniales, en la medida en que pensar demasiado en ellos es pecaminoso, pero solo son «mortales» en el sentido de que, si se alientan esos pensamientos o se obra conforme a ellos, probablemente se cometerán actos mortalmente pecaminosos. San Gregorio los llamaba los «vicios capitales» (capital en el sentido de importante), y eso quizá los describe con más exactitud, pues son ejemplos extremadamente graves de conducta dudosa.",
+      "Hay también siete virtudes capitales, que contrarrestan los vicios pero no se corresponden con ellos de manera directa. Consisten en cuatro virtudes «cardinales» (Sabiduría, Templanza, Fortaleza y Justicia) y tres virtudes «teologales» (Fe, Esperanza y Caridad). Las virtudes teologales proceden de la Biblia, donde san Pablo las usa para describir cómo deben hacer los cristianos la obra de Dios en la tierra, mientras que las cardinales proceden de la filosofía del mundo antiguo, donde Platón las usa para describir cómo vive una buena vida una sociedad ideal. Juntas forman siete hábitos que describen en términos generales cómo evitar el pecado o expiarlo. Del mismo modo que los vicios no son pecados, las virtudes no describen acciones virtuosas, sino rasgos virtuosos que, cultivados, conducirán a una conducta virtuosa."
+     ]
+    }
+   ]
+  },
+  {
+   "id" : "d-sacramentos",
+   "n" : "Los sacramentos y la excomunión",
+   "pags" : "73-75",
+   "bloques" : [
+    {
+     "caja" : "Excomunión",
+     "p" : [
+      "Excomunión significa «fuera de la comunión», y declara en esencia que el pecador ha abandonado la Iglesia. Puede invocarla cualquier obispo contra aquellos sobre quienes tiene autoridad espiritual, o puede producirse automáticamente cuando un cristiano obra de un modo prohibido o deja de realizar alguna acción importante. Muchas órdenes papales (llamadas «bulas») llevan aparejada la amenaza de excomunión si no se obedecen. Por ejemplo, en 1215, el IV Concilio de Letrán dictaminó que todo cristiano debe recibir los sacramentos de la penitencia y la eucaristía al menos una vez al año o será excomulgado.",
+      "Cuando un personaje es excomulgado de la Iglesia, pierde de inmediato todos los beneficios de los sacramentos y desde entonces se le trata como si nunca hubiera sido bautizado. Cualquier aumento de Confianza o de Puntos de Fe que el personaje haya recibido se pierde de inmediato. Si el personaje se arrepiente y regresa a la Iglesia, el sacramento de la penitencia sirve para levantar la maldición y restaurar la conexión del personaje con el cuerpo de los fieles. Si un excomulgado muere, es enterrado fuera del recinto de la iglesia, a menos que se arrepienta milagrosamente en su lecho de muerte."
+     ]
+    },
+    {
+     "h" : "Los sacramentos"
+    },
+    {
+     "p" : "Los sacramentos pueden considerarse ceremonias santas con un efecto sobrenatural especial. Son como los efectos milagrosos de los poderes santos (véase Instrumentos de Dios, Poderes Santos), aunque no requieren Virtudes ni Habilidades Sobrenaturales adicionales para realizarlos, siempre que el personaje esté ordenado y disponga de los materiales y las instalaciones. Los sacerdotes, por ejemplo, pueden administrar bautismos, la penitencia, la misa y la extremaunción. Los obispos pueden administrar la confirmación, la ordenación y el matrimonio. Nótese que, si bien cualquiera puede realizar en una emergencia un bautismo teológicamente válido, solo la ceremonia de un sacerdote ordenado tiene los efectos adicionales que se describen más abajo."
+    },
+    {
+     "p" : "Los sacramentos solo afectan a quienes participan de buen grado, y por esta razón no tienen niveles de efecto. Es posible que un personaje esté poseído o que por otra causa se le impida recibir un sacramento, pero si un sacerdote lo administra de todos modos y el personaje lo acepta, ningún poder sobrenatural puede resistirlo."
+    },
+    {
+     "p" : "Muchos de los sacramentos otorgan Puntos de Fe. Como se describe en Bendecidos por Dios, Fe Verdadera, estos pueden usarse como si el personaje tuviera Fe Verdadera: pueden gastarse como Confianza, pueden usarse en ciertos rituales que invocan poderes santos y pueden aumentar las probabilidades de que Dios responda a las oraciones por un milagro. No dan al personaje una Puntuación de Fe y, por tanto, no le confieren Resistencia Mágica. Un personaje no puede tener más de un Punto de Fe de un mismo sacramento, de modo que quien gana un Punto de Fe al comulgar no puede ganar otro por esa vía hasta haber gastado el primero."
+    },
+    {
+     "c" : "BAUTISMO"
+    },
+    {
+     "p" : "El bautismo limpia del pecado original y purifica al sujeto de otras influencias malignas como preparación para incorporarse a la fe cristiana. Puede consistir en una inmersión en una gran ceremonia, pero lo habitual en el día a día es rociar al niño con agua bendita. Esta ceremonia expulsa a cualquier espíritu que posea al personaje bautizado y anula todo efecto sobrenatural no permanente sobre el sujeto que no esté asociado al reino Divino. Este sacramento solo tiene este efecto especial si el personaje nunca ha sido bautizado antes. El nombre que se da a una persona en el bautismo no puede usarse como Nombre verdadero para fines mágicos, pues lo protege lo Divino."
+    },
+    {
+     "p" : "Todos los demás sacramentos que siguen exigen que el personaje haya sido bautizado. Si el personaje rompe con la Iglesia, pierde todos estos efectos, aunque puede ser posible renovarlos si se arrepiente de verdad de sus actos. El bautismo crea además una conexión santa entre el sujeto y sus padrinos (o el sacerdote, si no los hay), sobre la que pueden influir algunos poderes santos."
+    },
+    {
+     "c" : "CONFIRMACIÓN"
+    },
+    {
+     "p" : "La confirmación es el sacramento en el que el cristiano recibe el Espíritu Santo, que lo une a Cristo y confirma su lugar en la Iglesia. Tras ser bendecido por el obispo, gana un Punto de Fe como se ha descrito antes. Este beneficio se pierde si el personaje es excomulgado o abandona la Iglesia, y solo debe aplicarse a los personajes que representen su confirmación en la partida; se da por supuesto que los que empiezan a jugar después de ser confirmados (la mayoría) ya han gastado su Punto de Fe. Como el bautismo, la confirmación es un suceso único en la vida de un personaje y no tiene efecto alguno si se recibe más de una vez por cualquier medio."
+    },
+    {
+     "c" : "MATRIMONIO"
+    },
+    {
+     "p" : "El sacramento del matrimonio une a dos personas contra la tentación, refuerza su lealtad mutua y las protege contra el mal, principalmente con el fin de tener hijos. Ambos sujetos reciben un Punto de Fe que pueden usar para reforzar su determinación frente a la tentación o la adversidad, aunque este beneficio se pierde si el matrimonio se declara nulo o pecan contra su cónyuge. Se da por supuesto que los personajes que empiezan a jugar casados ya han gastado este Punto de Fe."
+    },
+    {
+     "p" : "Se cree también que la bendición matrimonial asegura un parto fácil y una descendencia sana si dura hasta que nace un bebé, y une al marido y a la mujer con una conexión santa como la descrita en Bautismo, más arriba."
+    },
+    {
+     "c" : "PENITENCIA"
+    },
+    {
+     "p" : "Es el acto de la confesión, por el cual el cristiano se arrepiente de sus pecados, se los confiesa al sacerdote, recibe una penitencia que cumplir apropiada a la gravedad de sus pecados y es absuelto. El personaje puede sentir como si le hubieran quitado un gran peso de los hombros, y la penitencia impuesta lo llena de resolución espiritual y le concede un punto de Confianza que lo ayude en esa tarea. Hasta que se cumple la penitencia, hay una conexión santa entre el personaje y su confesor, aunque este vínculo se rompe si el sacerdote revela alguna vez a alguien el contenido de la confesión."
+    },
+    {
+     "c" : "LA EUCARISTÍA"
+    },
+    {
+     "p" : "La eucaristía es el más sagrado y santo de los sacramentos, llamado a veces Sagrada Comunión o misa. En una ceremonia que se mantiene oculta a la congregación, el sacerdote cambia las propiedades del pan y del vino en las del cuerpo y la sangre de Cristo. El pueblo come y bebe entonces esto, como Cristo ordenó a los apóstoles para recordarlo, y por este proceso los fieles se unen a Cristo y se hacen uno con Él."
+    },
+    {
+     "p" : "Cuando un cristiano consume este don milagroso, gana un Punto de Fe que representa su comunión con Dios. El personaje debe estar en estado de gracia —es decir, sin pecado mortal— para recibir esta bendición."
+    },
+    {
+     "c" : "ORDENACIÓN"
+    },
+    {
+     "p" : "Ordenación es el nombre que se da al conjunto de ceremonias por las que una persona ingresa en las órdenes sagradas, y se considera un sacramento para llegar a ser diácono, sacerdote u obispo. Como en la confirmación, más arriba, el personaje ordenado recibe un Punto de Fe. Se da por supuesto que los personajes que empiezan a jugar en las órdenes sagradas ya han gastado este Punto de Fe."
+    },
+    {
+     "p" : "Los personajes pueden participar en esta ceremonia más de una vez, ascendiendo de rango dentro de la Iglesia, pero hacerlo no otorga Puntos de Fe adicionales. El sacramento da además al personaje autoridad espiritual sobre un aura, lo que le permite ejercer su influencia santa sobre los habitantes y atemperar el Dominio, y crea una conexión santa entre el personaje ordenado y el obispo que realiza la ceremonia."
+    },
+    {
+     "c" : "EXTREMAUNCIÓN"
+    },
+    {
+     "p" : "Llamada a veces los últimos sacramentos, la extremaunción se administra cuando una persona está a punto de morir, o a veces justo después. Lo absuelve de todos los pecados mortales, como hace la penitencia, y, una vez purificado, le da un Punto de Fe, como la eucaristía."
+    },
+    {
+     "p" : "El sacramento acelera el viaje del alma y del espíritu de la persona hacia el más allá. Así, tras la muerte, una persona a quien se ha administrado la extremaunción no puede ser afectada por otros poderes sobrenaturales durante tres días, lo que suele bastar para ver enterrado el cuerpo en tierra consagrada. El espíritu de una persona que ha recibido sepultura cristiana nunca puede ser afectado por ningún tipo de nigromancia o magia, aunque el cuerpo sí puede serlo si se lo saca físicamente del camposanto."
+    },
+    {
+     "p" : "La Iglesia enseña que toda persona humana está destinada a la vida eterna después de la muerte, y que la existencia terrena prepara para esa vida eterna enseñando a servir a Dios y a aceptar los medios de la propia salvación. Si caes de la gracia por tu propia y libre voluntad, puedes esperar castigo: un estado temporal llamado Purgatorio si te arrepientes, o un lugar permanente en el Infierno si rechazas a Dios por completo."
+    },
+    {
+     "p" : "La Iglesia tiene dos armas poderosas que puede emplear contra quienes la desafían. El anatema, o excomunión, separa a un individuo de la Iglesia y lo expulsa de hecho de la sociedad. Ningún cristiano piadoso puede tener trato alguno con un excomulgado. Se lee por él un oficio de difuntos como si estuviera muerto, su esposa puede dejarlo, sus hijos y vasallos pueden desobedecerlo y los tribunales le niegan justicia. Estas medidas extraordinarias pretenden convencer a los transgresores de su terrible falta y llevarlos a buscar el perdón de la Iglesia, y así ser restituidos a la gracia. Las consecuencias de no hacerlo son nefastas, pues sin absolución el excomulgado sufrirá sin duda castigo eterno por sus pecados mortales cuando muera."
+    },
+    {
+     "p" : "Si esto no trae el arrepentimiento, se recurre a medidas más drásticas: el interdicto excluye a los cristianos de la participación en los sacramentos, como comunidad o incluso como nación entera. Se cierran las iglesias, se vuelven las cruces del revés, se rehúsan matrimonios y entierros, las campanas callan y los sermones dominicales se pronuncian fuera de las puertas de la iglesia. Los niños son bautizados en sus casas. El interdicto castiga no solo al excomulgado, sino también a sus amigos, seguidores, conciudadanos y a quienes le deben juramento de fidelidad, con la esperanza de que lo persuadan de hacer las paces con Dios."
+    },
+    {
+     "caja" : "Gancho argumental",
+     "p" : [
+      "Un magus ha irritado profundamente a miembros de la Iglesia al hablar en público contra las Cruzadas, y el obispo local lo excomulga. Por ello, otros magi presentan cargos contra él en el Tribunal, alegando que su intromisión en asuntos mundanos pone en peligro al Orden, y una maga cristiana que se le opone sugiere que, como ha sido excomulgado, ya no están obligados por sus juramentos, y así registra su reclamación sobre el aprendiz del magus."
+     ]
+    }
+   ]
+  },
+  {
+   "pags" : "77",
+   "bloques" : [
+    {
+     "h" : "Prescripciones contra la magia"
+    },
+    {
+     "p" : "La Iglesia no tiene una opinión unificada sobre el Orden de Hermes ni sobre los magi herméticos; la mayoría de los clérigos ignoran su existencia, y quienes la descubren discrepan sobre cómo tratarlos. Algunos dentro de la Iglesia creen que la magia es beneficiosa —una especie de filosofía natural que solo es maligna si se usa con fines malignos—. Otros consideran la magia diabólica o herética: una forma de idolatría o de sacrilegio."
+    },
+    {
+     "p" : "Tampoco está claro si practicar la magia es pecado. Muchos de los pecados descritos en los penitenciales (libros de consulta para confesores que enumeran las penitencias apropiadas a los actos pecaminosos) atañen a la magia y a lo sobrenatural; los magi herméticos y sus sirvientes deben realizar muchos de estos actos a diario."
+    },
+    {
+     "p" : "Estas prescripciones del Penitencial romano de Halitgar se refieren a la magia en general."
+    },
+    {
+     "l" : [
+      "31. Si alguien causa con su magia la muerte de otro, hará penitencia durante siete años, tres de ellos a pan y agua.",
+      "32. Si alguien ejerce de mago por amor pero no causa la muerte de nadie, si es laico hará penitencia durante medio año; si es clérigo, hará penitencia durante un año a pan y agua; si es diácono, durante tres años, uno de ellos a pan y agua. Pero si por este medio alguien engaña a una mujer respecto al nacimiento de un hijo, cada uno añadirá a lo anterior seis períodos de cuarenta días, para que no se le acuse de homicidio.",
+      "33. Si alguien es conjurador de tormentas, hará penitencia durante siete años, tres de ellos a pan y agua."
+     ]
+    },
+    {
+     "p" : "La magia usada para el sacrilegio se castiga con más severidad, y estos actos los practican a menudo los magi. Los amuletos, por ejemplo, pueden designar cualquier clase de artefacto encantado, y hay prescripciones contra comer y beber en auras mágicas o feéricas, o contra hacer un voto en cualquier lugar que no sea una iglesia."
+    },
+    {
+     "l" : [
+      "34. Si alguien comete sacrilegio —es decir, los que se llaman augures, que rinden respeto a los presagios—, si ha tomado augurios o lo hace por algún artificio maligno, hará penitencia durante tres años a pan y agua.",
+      "35. Si alguien es adivino (a quienes llaman agoreros) y hace adivinaciones de cualquier clase, por ser cosa demoníaca hará penitencia durante cinco años, tres de ellos a pan y agua.",
+      "36. Si en las calendas de enero [día de una fiesta pagana] alguien hace lo que muchos hacen [disfrazarse de ciervo y bailar], llamándolo «en un ciervo», o anda [bajo la apariencia] de un becerro, hará penitencia durante tres años.",
+      "37. Si alguien posee los oráculos que, contra la razón, llaman «Sortes Sanctorum», o cualquier otras «sortes», o con artificio maligno echa suertes con cualquier otra cosa, o practica la adivinación, hará penitencia durante tres años, uno de ellos a pan y agua.",
+      "38. Si alguien hace un voto, o se libera de él, junto a árboles o fuentes o junto a una celosía, o en cualquier lugar que no sea una iglesia, hará penitencia durante tres años a pan y agua, pues esto es sacrilegio o cosa demoníaca. Quien coma o beba en tal lugar hará penitencia durante un año a pan y agua.",
+      "39. Si alguien es hechicero, es decir, si priva a un hombre de su juicio por invocación de demonios, hará penitencia durante cinco años, uno de ellos a pan y agua.",
+      "40. Si alguien fabrica amuletos, cosa detestable, hará penitencia durante tres años, uno de ellos a pan y agua.",
+      "41. Se ordena que las personas que comen de un banquete en los lugares abominables de los paganos y llevan comida de vuelta [a sus casas] y la comen se sometan a una penitencia de dos años, y así emprendan lo que deben cumplir; y [se ordena] probar el espíritu después de cada oblación [el pan y el vino de la eucaristía] y examinar la vida de cada uno.",
+      "42. Si alguien come o bebe junto a un lugar sagrado [pagano], si es por ignorancia, prometerá entonces que no volverá a hacerlo nunca, y hará penitencia durante cuarenta días a pan y agua. Pero si lo hace por desprecio, es decir, después de que el sacerdote le haya advertido de que es sacrilegio, ha comulgado en la mesa de los demonios; si lo hizo solo por el vicio de la gula, hará penitencia durante tres períodos de cuarenta días a pan y agua. Si lo hizo realmente para dar culto a los demonios y en honor de una imagen, hará penitencia durante tres años.",
+      "43. Si alguien ha sacrificado por coacción [en un culto pagano] una segunda o tercera vez, estará sometido durante tres años, y durante dos años participará de la comunión sin la oblación; en el tercer año será recibido en plena [comunión]."
+     ]
+    },
+    {
+     "p" : "Estas restricciones pueden hacer muy difícil que un personaje viva como magus hermético y permanezca libre de pecado, y aunque los magi cristianos pueden tener Fe Verdadera, les supone un desafío singular pertenecer al Orden de Hermes y practicar la magia sin que su fe sea puesta constantemente a prueba."
+    }
+   ],
+   "n" : "Prescripciones contra la magia",
+   "id" : "d-magia"
+  },
+  {
+   "n" : "Purgatorio, caridad y ordalías",
+   "id" : "d-purgatorio",
+   "bloques" : [
+    {
+     "p" : "Solo los más santos de los cristianos ascienden de inmediato al cielo a su muerte, pues se requiere gran fe y sacrificio para expiar todas las transgresiones de la vida. La mayoría de los cristianos esperan ir al Purgatorio cuando mueran. Sin embargo, comportándose con virtud, los cristianos pueden «pagar» el tiempo que de otro modo pasarían allí. Dar limosna, rezar, pagar el diezmo y enseñar a otros son maneras de invertir en el futuro espiritual propio."
+    },
+    {
+     "p" : "Los cristianos pueden también pagar a la Iglesia para que se comporte virtuosamente en su nombre. No importa quién haga las buenas obras, siempre que se hagan en nombre de alguien. Para acelerar su camino al paraíso, los cristianos suelen legar sus tierras a la Iglesia, construir capillas o santuarios o fundar beneficios eclesiásticos en memoria propia. Las iglesias pueden también oficiar misas en nombre de quien haya hecho una donación cuantiosa. De este modo, la Iglesia proporciona un bien valioso que tiene gran demanda en la Edad Media."
+    },
+    {
+     "p" : "Así puede verse que al cristianismo le interesan más las almas individuales que la reforma social; busca mejorar a cada cristiano por sí mismo, no afectar a la estructura de la sociedad en su conjunto. La caridad es para el que da, no para el que recibe, y el valor espiritual de una persona se mide por el grado en que está consagrada a Dios, no por su posición o su autoridad espiritual en el mundo. Los personajes que quieran ser buenos cristianos deben realizar buenas obras y adorar abiertamente a Dios; juzgar o reprender a otros no es necesariamente un comportamiento piadoso."
+    },
+    {
+     "p" : "Esto no quiere decir que la Iglesia esté del todo apartada de los asuntos mundanos. Sí procura reformar las formas más abominables de mala conducta entre el pueblo y dentro de la Iglesia, y a menudo persigue a los de fuera, a los herejes y a los infieles, no porque no se ajusten a la doctrina cristiana, sino porque pueden confundir y extraviar a otros cristianos. Como a la Iglesia le interesa salvar a los individuos y ayudarlos con su deber cristiano para con Dios, quienes no siguen a la Iglesia es como si no existieran, pero quienes enseñan que la Iglesia se equivoca o es ineficaz, o que de otro modo siembran la duda entre la gente, son considerados no solo descarriados, sino peligrosos. Por eso quizá no desaliente aislar y maltratar a los judíos, perdone de antemano a los cruzados que maten al infiel y autorice a las autoridades seculares a castigar a los herejes por sus crímenes contra la Iglesia."
+    },
+    {
+     "caja" : "El reino del Purgatorio",
+     "p" : [
+      "Hay relatos de cristianos que viajaron al Purgatorio antes de morir, por portales que conducen más allá del mundo mortal. Tales lugares son extraños y aterradores, y a menudo están llenos de visiones de personas que soportan grandes sufrimientos por sus pecados, bajo la vigilancia de diablos y ángeles por igual. Estos tormentos son justos y suelen estar asociados a los actos que el pecador cometió en vida: los soberbios cargan pesos enormes, los perezosos deben correr hasta el agotamiento y los glotones son dejados famélicos y expuestos a la intemperie.",
+      "La mayoría de los teólogos de la Europa Mítica asociarían probablemente el Purgatorio con el Reino Divino, pues aunque se parece mucho al Infierno, se dice que limita con las puertas del Cielo. El Purgatorio ayuda a los pecadores a ganarse un lugar junto a Dios, y aunque parezca un lugar impío, tiene un propósito santo. Aunque también podría decirse lo mismo del Reino Infernal, y así quizá el Purgatorio no sea después de todo sino un círculo menor del Infierno."
+     ]
+    },
+    {
+     "caja" : "Ordalía (juicio de Dios)",
+     "p" : [
+      "Los cristianos creen que Dios protege a los buenos y castiga a los malvados, y una manera de demostrarlo es que el acusado en un juicio se someta a una ordalía para probar su inocencia. Era habitual en casos en que la culpa y la ejecución parecían seguras, pues daba al acusado la oportunidad de invocar la intervención de Dios. En los dos últimos siglos los papas han empezado a oponerse a las ordalías, quizá porque son tan susceptibles a los poderes sobrenaturales, y en 1215 se decretó que ningún clérigo debía participar en ellas.",
+      "Con todo, muchos señores y jueces aún sancionan estos actos y confían en que Dios velará por que se haga justicia. Su confianza podría hacer surgir un Temple Justo antes del juicio, lo que quizá dé a esta creencia una validez añadida, pues mejoraría las probabilidades de que los inocentes superen las pruebas y entorpecería a los deshonestos y culpables. Los personajes inspiradores e influyentes pueden invocar tal temple sin la sanción de la Iglesia, de modo que no es imposible que estas condiciones estén en vigor.",
+      "En la Europa Mítica se aceptan muchos tipos de ordalía, y varios se describen a continuación. Cada ceremonia exige que el acusado realice un acto ritual a plena vista del tribunal reunido, y se examinan los efectos de ese acto. Los rituales dan por supuesto que Dios intervendrá para salvar al inocente y, por tanto, si no lo hace, se presume la culpa y se lleva a cabo la ejecución.",
+      "• Prueba del agua fría: en esta, la ordalía más común, el acusado es atado y arrojado a una masa de agua. Si es inocente, flotará. Si es culpable, se ahogará.",
+      "• Juicio del hierro candente: el acusado debe llevar una pieza de hierro al rojo una distancia determinada. Después se le vendan las manos. Si al cabo de tres días sus heridas no se han infectado, queda libre.",
+      "• Prueba del agua hirviendo: el acusado debe sacar una piedra de un caldero hirviendo. De nuevo se examinan sus quemaduras a los tres días, y si están limpias, es inocente.",
+      "• Ordalía de las andas: se usa en casos de sospecha de asesinato; el acusado debe colocarse junto al cuerpo de la víctima o tocarlo. Si es culpable, empezará a manar sangre de la herida mortal. Es un hecho muy sabido, y por eso un asesino puede mostrarse reacio a acercarse al cuerpo de su víctima.",
+      "• Juicio por combate: las dos partes enfrentadas, acusado y acusador, luchan, y se cree que Dios ayuda a vencer al lado que tiene razón. Si el perdedor sobrevive, se le acusa de falsa denuncia. Como los hombres ricos pueden contratar campeones que luchen en su nombre, los monarcas suelen imponer limitaciones estrictas a cuándo y cómo puede usarse esta ordalía; en 1220 se usa rara vez, y solo se ve en circunstancias especiales en tierras de herencia sajona.",
+      "• Ordalía de la cruz: ambas partes, acusado y acusador, se colocan ante la cruz con los brazos extendidos. El primero que deja caer los brazos queda derrotado. Esta prueba nació como medio de resolver disputas entre clérigos y acabó sustituyendo al juicio por combate.",
+      "Los personajes que han sido falsamente acusados de un crimen y no pueden defender su causa de otro modo pueden aceptar una de estas ordalías para exonerarse y rezar a Dios para que su inocencia se demuestre milagrosamente."
+     ]
+    }
+   ],
+   "pags" : "78"
+  },
+  {
+   "pags" : "79-80",
+   "bloques" : [
+    {
+     "h" : "Variaciones del cristianismo"
+    },
+    {
+     "p" : "A lo largo de los años, muchos grandes pensadores y creyentes piadosos han desarrollado ideas alternativas sobre distintos aspectos del cristianismo. Cuando estas ideas chocan con las enseñanzas establecidas de la Iglesia, se las desaconseja siempre que es posible para evitar la confusión entre los seguidores de la fe. Por lo general el error se corrige primero con suavidad, luego con más firmeza, y si el hereje continúa creyendo y obrando de otro modo —o, peor aún, enseña su error a otros—, la Iglesia debe adoptar medidas más drásticas. El objetivo es devolverlos al redil, pero quienes se resisten o continúan en su herejía tras haberse retractado pueden ser quemados en la hoguera."
+    },
+    {
+     "p" : "La herejía era muy común en los primeros tiempos del cristianismo, cuando había muchos puntos de teología en los que los Padres de la Iglesia nunca habían reparado, pero hacia 1220 la mayoría de ellos ya se han resuelto y codificado como doctrina oficial. Aunque de vez en cuando surgen quienes dudan y cuestionan este dogma, suelen quedar aislados en sus creencias; tales disputas eruditas sirven para que la Iglesia crezca y se desarrolle, más que para amenazar su autoridad. Sin embargo, en los últimos cien años ha habido dos grandes herejías que atrajeron a un número considerable de seguidores, tantos que la Iglesia se vio obligada a actuar contra ellas."
+    },
+    {
+     "p" : "Los valdenses eran los seguidores de Pedro Valdo, un rico mercader de Lyon que vivió una epifanía religiosa a finales del siglo XII. Repartió todos sus bienes terrenales y empezó a atender a los pobres y necesitados, y reunió a un buen número de fieles seguidores, muchos de ellos mujeres. En 1179 él y sus hermanos viajaron a Roma y pidieron al papa el derecho a predicar en público. Se les concedió el permiso a regañadientes, con la condición de que fuera el clero quien los invitara a hablar, pero en 1184 fueron declarados herejes por enseñar que los sacramentos no eran válidos cuando los administraban sacerdotes indignos (es una herejía antigua llamada donatismo). También desaconsejaban la veneración de los santos y las reliquias y se oponían a toda forma de matar, ya fuera en la guerra o como castigo criminal."
+    },
+    {
+     "p" : "A pesar de las sanciones, el movimiento se extendió por el sur de Francia y por partes de Italia y de España. En 1192, el obispo de Toul ordenó que todos los valdenses fueran puestos en cadenas y juzgados por el tribunal episcopal. En 1194 el rey de Aragón los desterró a todos de sus tierras, prohibió a sus súbditos darles comida o cobijo, y más tarde autorizó la muerte en la hoguera de los herejes. Siete valdenses sufrieron la pena de muerte en Maurillac en 1214."
+    },
+    {
+     "p" : "El sur de Francia fue también el centro de otra herejía popular, el catarismo. Los cátaros (o albigenses) aparecieron en Europa occidental en el siglo XII, probablemente originarios de los Balcanes. Acabaron concentrándose en la región del Languedoc, aunque también lograron un fuerte arraigo en el Piamonte y en otras partes del mundo, y se convirtieron en una amenaza tan terrible para la Iglesia latina que el papa Inocencio III proclamó una cruzada contra ellos en 1209."
+    },
+    {
+     "p" : "Las creencias cátaras se parecen a las de una herejía más antigua llamada maniqueísmo. Enseñan que en el mundo hay dos poderes espirituales, el bien y el mal, y que toda la materia forma parte del reino del poder del mal, mientras que la bondad es enteramente espiritual. Los cátaros distinguen sus filas entre los perfecti —hombres y mujeres que se esforzaban por vencer su cuerpo físico y convertirse en seres espirituales perfectos— y los simples seguidores, a quienes se exigen normas menos estrictas. Como consideran malo el mundo material, rehúyen las posesiones materiales, juzgan que el sexo y el matrimonio no son adecuados para los perfecti y no comen carne. Los cátaros rechazan muchos de los sacramentos, entre ellos el bautismo y la Eucaristía, y los sustituyen por un ritual de imposición de manos llamado consolamentum. También enseñan que Cristo no tuvo un cuerpo humano genuino, porque eso habría sido malo, y que solo pareció sufrir como lección para quienes lo siguen. Los cátaros recitan el Pater noster y aceptan el Nuevo Testamento, aunque interpretan este último como una crítica de la jerarquía eclesiástica."
+    },
+    {
+     "p" : "Padre nuestro, que estás en el cielo, santificado sea tu nombre, venga a nosotros tu reino. Hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día. Y perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden. Y no nos dejes caer en la tentación, mas líbranos del mal. Amén."
+    },
+    {
+     "n" : "— El Pater Noster («Padre nuestro»), llamado más tarde la oración del Señor"
+    },
+    {
+     "p" : "En el resto de Europa, la mayoría de los cristianos medievales creen en las doctrinas del cristianismo, y los que carecen de poderes santos desean ardientemente vivir por sí mismos los grandes acontecimientos de los que oyen hablar en la liturgia. Los cruzados quieren ver los lugares donde vivieron Cristo y los apóstoles. Los peregrinos viajan a los lugares de reliquias famosas con la esperanza de que un santo los bendiga con una visión o un milagro. Los feligreses asisten a la Misa para presenciar el espectáculo de unas ceremonias misteriosas y sobrenaturales que los acercan al cielo. Los cristianos quieren tocar lo divino, quieren ver con sus propios ojos la gloria de Dios y sentir el poder del Dominio, y la Iglesia, en todas sus formas, hace realidad estos piadosos sueños."
+    }
+   ],
+   "id" : "d-herejias",
+   "n" : "Variaciones del cristianismo: valdenses y cátaros"
+  },
+  {
+   "id" : "d-reliquias",
+   "n" : "Reliquias cristianas",
+   "bloques" : [
+    {
+     "h" : "Reliquias cristianas"
+    },
+    {
+     "c" : "Huesos de dedos y fragmentos de la Vera Cruz"
+    },
+    {
+     "p" : "Posiblemente las más comunes entre las reliquias, los numerosos huesos de dedos de santos y fragmentos de la Vera Cruz pueden encontrarse por toda Europa. Estas son las reliquias que más a menudo otorga la Virtud General Menor Reliquia. Cada una contiene 1 punto de Fe, lo que les da un Poder Divino de 10, y poseen los demás poderes comunes a todas las reliquias (véase Reliquias: los poderes de las reliquias)."
+    },
+    {
+     "c" : "Los huesos de san Martín"
+    },
+    {
+     "p" : "Muchas reliquias cristianas tienen poderes milagrosos de curación. Un ejemplo de ellas son los huesos de san Martín, conservados en la iglesia de San Martín de Tours, en Francia. Mucha gente viaja a esta iglesia para rezar pidiendo curación, y algunos se quedan allí durante años hasta que sus plegarias son atendidas."
+    },
+    {
+     "p" : "Los huesos de san Martín tienen una Puntuación de Fe de 4, lo que les da 4 puntos de Fe y un Poder Divino de 40. Un personaje verdaderamente piadoso (decisión del narrador) que rece pidiendo curación en la iglesia de San Martín recibirá los beneficios de uno o más de los Poderes santos Curar la ceguera, Enderezar a los lisiados y Los fieles sanados, según las dolencias del personaje. Una vez agotado el Poder de las reliquias, no se producirán más milagros de curación hasta el amanecer siguiente, sea cual sea la piedad de quienes recen por ellos."
+    },
+    {
+     "c" : "El manto de Nerius"
+    },
+    {
+     "p" : "Se dice que el magus hermético Nerius reconcilió su poder con Dios y trató de persuadir a otros de que hicieran lo mismo. Su misión lo llevó a viajar por todas partes, y en sus andanzas lo ayudó un manto que le regaló su amicus, un magus de Verditius llamado Ceylan. El manto le daba las fuerzas para caminar durante días sin comer. Tras la muerte de Nerius, el manto pasó al discípulo de este, Valoran, pero tanto él como el manto desaparecieron poco después. Se desconoce dónde se encuentra ahora."
+    },
+    {
+     "p" : "Por haber sido usado por el divinamente favorecido Nerius, el manto ha adquirido poder divino, y ahora tiene una Puntuación de Fe de 3, lo que le da 3 puntos de Fe y un Poder Divino de 30. Además permite a quien lo lleve sobrevivir sin comida mientras lo vista, un poder cuya activación cuesta 4 puntos de Poder."
+    },
+    {
+     "c" : "La Santa Lanza"
+    },
+    {
+     "p" : "Antes de que el cuerpo de Cristo fuera bajado de la cruz, un soldado romano llamado Longinos le atravesó el costado con una lanza. La lanza se perdió después, pero las fuerzas de la Primera Cruzada volvieron a encontrarla en 1098. Los cruzados siguieron llevando la Lanza (que en realidad era un pilum romano, o lanza corta) a la batalla hasta que se perdió en Asia Menor en 1101."
+    },
+    {
+     "p" : "La Lanza es una reliquia poderosa en manos de un cristiano. No solo tiene una Puntuación de Fe de 7, lo que le da 7 puntos de Fe y un Poder Divino de 70, sino que posee además poderes protectores. La Lanza puede usarse para invocar el Poder santo Inmunidad Celestial sobre las 10 personas más cercanas, con un coste aumentado de 15 puntos de Poder."
+    },
+    {
+     "p" : [
+      "Era el día de la preparación de la Pascua, y para que los cuerpos no quedaran en la cruz en sábado (pues aquel sábado era un día grande), los judíos pidieron a Pilato que les quebraran las piernas y los retiraran. Vinieron, pues, los soldados, y quebraron las piernas del primero y luego las del otro que había sido ejecutado en la cruz con Jesús; pero cuando llegaron a Jesús, vieron que ya estaba muerto, y no le quebraron las piernas; pero uno de los soldados le abrió una herida en el costado con una lanza, y al instante salió sangre y agua. Y el que lo vio ha dado testimonio (y su testimonio es verdadero; él está seguro de que dice la verdad) para que vosotros creáis. Estas cosas sucedieron para que se cumplieran las Escrituras: «No le será quebrado ningún hueso». Y otro versículo dice también: «Verán al que fue herido por sus lanzas».",
+      "Juan 19: 31-37"
+     ],
+     "caja" : "La Santa Lanza"
+    }
+   ],
+   "pags" : "79"
+  },
+  {
+   "n" : "Iglesia y claustro: obispos, papa y parroquia",
+   "id" : "d-iglesia",
+   "bloques" : [
+    {
+     "h" : "Prácticas"
+    },
+    {
+     "p" : "Y yo también te digo, que tú eres Pedro, y sobre esta roca edificaré mi iglesia; y las puertas del infierno no prevalecerán contra ella."
+    },
+    {
+     "p" : "Y a ti te daré las llaves del reino de los cielos; y todo lo que atares en la tierra será atado en los cielos; y todo lo que desatares en la tierra será desatado en los cielos."
+    },
+    {
+     "n" : "Mateo 16:18-19"
+    },
+    {
+     "p" : "Entonces ellos dijeron: Señor, aquí hay dos espadas. Y él les dijo: Basta."
+    },
+    {
+     "n" : "Lucas 22:38"
+    },
+    {
+     "p" : "En muchos sentidos la Iglesia cristiana se parece al Cristo terrenal encarnado, pues un mismo cuerpo tiene dos naturalezas separadas y distintas, y representa a la vez al Hombre y a Dios. Cristo era plenamente humano, pero también plenamente Dios. Del mismo modo, la Iglesia medieval ocupa posiciones en ambos lados de muchas cuestiones contemporáneas que dividen el pensamiento religioso de la Europa medieval."
+    },
+    {
+     "h" : "Iglesia y claustro"
+    },
+    {
+     "p" : "Una de las mayores diferencias entre los miembros de la Iglesia es la separación entre el clero secular y el clero regular, dividido en órdenes. El primero atiende a la sociedad humana desde dentro de la sociedad humana, mientras que el segundo adopta un modo de vida que es santo porque está más apartado y sujeto a un conjunto de reglas (de ahí «regular»). Ambas organizaciones se ajustan a una estructura similar, aunque su vida cotidiana es muy distinta."
+    },
+    {
+     "p" : "La Iglesia se desarrolló originalmente a partir de las comunidades primitivas de los días de los apóstoles, en las que los primeros discípulos compartían una vida en común de total devoción cristiana. Cada comunidad estaba sujeta a un líder que atendía sus necesidades espirituales como representante de Cristo en la tierra. A medida que estas comunidades crecían, sus líderes ganaban más influencia, y al extenderse el cristianismo se crearon más líderes para supervisarlas. Hoy este es el papel del obispo, un clérigo con autoridad espiritual sobre una amplia zona, que se llama su diócesis. La iglesia principal del obispo, la catedral, sostiene a un personal administrativo, los canónigos, que eligen a un nuevo obispo cada vez que el cargo queda vacante. En su consagración el obispo recibe los símbolos de su cargo: el báculo pastoral (que se parece al cayado de un pastor), el anillo y la mitra (el tocado del obispo). Los obispos de ciudades muy importantes se llaman arzobispos y supervisan a todos los demás obispos de su región."
+    },
+    {
+     "p" : "Para supervisar con eficacia todas las iglesias y monasterios de su diócesis, el obispo debe visitar una vez cada tres años cada establecimiento del que es responsable. También está obligado a hacer viajes periódicos a Roma para dar cuenta de su administración. El resto del tiempo los obispos bautizan, predican, escuchan confesiones, ayudan a los pobres, actúan como mediadores en disputas feudales, asisten a los concilios de la Iglesia, mantienen correspondencia, aconsejan a los monarcas y de vez en cuando escriben tratados sagrados. Muchos de ellos poseen tierras y deben cumplir además servicios feudales, como recaudar impuestos y llevar a sus caballeros a la batalla."
+    },
+    {
+     "caja" : "Gancho argumental",
+     "p" : [
+      "El obispo de una ciudad cercana a la alianza de los personajes jugadores tiene también rango feudal e interpreta su obligación militar de manera literal, aunque, para acatar la norma canónica que prohíbe a todo clérigo derramar sangre, empuña una pesada maza, igual que el obispo de Bayeux en la batalla de Hastings. Se ha hecho muy popular en su sede y lo perciben como una figura heroica comparable al arzobispo Turpín del Cantar de Roldán. También es muy vehemente contra el infiel y, como tiene poca tolerancia con la hechicería, muestra un desagradable interés por los magi."
+     ]
+    },
+    {
+     "p" : "En el siglo XIII, la primacía del obispo de Roma, el papa, es casi indiscutible. El fundamento de esta pretensión es la declaración de Cristo de que Pedro era la roca sobre la que se edificaría su Iglesia y, como se considera que Pedro fue el primer obispo de Roma, se da por supuesto que transmitió esta autoridad a sus sucesores. Así, el papa tiene la última palabra en cuestiones de dogma y disciplina. Rebelarse contra él equivale a rebelarse contra Dios, pues tiene autoridad espiritual sobre toda la cristiandad. Sus consejeros se llaman cardenales; él los nombra, ellos eligen a su sucesor y forman la corte papal. También envía por toda Europa representantes personales, los legados, para supervisar los asuntos de la Iglesia, y destaca embajadores papales en las cortes de los principales monarcas."
+    },
+    {
+     "p" : "La unidad más pequeña de la diócesis de un obispo se llama parroquia. A menudo tiene más o menos el tamaño de un señorío y está a cargo de un párroco, que con frecuencia es natural de la zona. Atiende a la gente de la parroquia y su obispo lo autoriza a administrar los sacramentos necesarios que afectan a su vida diaria. Su iglesia suele ser un edificio pequeño, rodeado de terreno consagrado en el que están prohibidos los actos de violencia. Dentro no hay sillas ni bancos; la gente se sienta sobre paja en invierno y sobre hierba fresca en verano, y permanece de pie durante la liturgia. Sirve de centro social para la comunidad: la gente se reúne y habla de negocios, se celebran bailes en el atrio, los niños juegan dentro y fuera, y en tiempo de guerra la gente se refugia en ella, a veces con sus muebles y su ganado. La gente de la parroquia tiene mucha familiaridad con Dios y a menudo considera su casa una especie de segundo hogar."
+    },
+    {
+     "p" : "Por debajo del sacerdote en la jerarquía de la Iglesia están los diáconos, los clérigos que cuidan de los fondos de la Iglesia, atienden a los pobres y a los ancianos y asisten al sacerdote en la celebración de la Eucaristía. El cargo sirve como etapa preparatoria para quienes pretenden hacerse sacerdotes, pero también permite que sirvan hombres casados. En las iglesias grandes el diácono cuenta a veces con la ayuda de un subdiácono, que se ocupa de los utensilios de la Misa. Después están las órdenes menores, los clérigos que se encargan de otras tareas en la iglesia: los ostiarios (guardianes de la puerta), los lectores, los exorcistas y los acólitos. Estos últimos son responsables de las velas y del altar y ayudan al subdiácono. Como no intervienen en el santo sacramento, no necesitan ser ordenados por el obispo."
+    },
+    {
+     "caja" : "Exorcismo",
+     "p" : [
+      "En Europa Mítica se sabía que ocurrían posesiones por demonios, y la Iglesia ha establecido oraciones y rituales para ayudar a las víctimas a escapar de su malvado control. Aunque los efectos de Abjuración de las tradiciones santas logran resultados más inmediatos, la ceremonia cristiana de exorcismo también es eficaz porque puede ayudar a la persona a liberarse por sí misma de la influencia infernal. En términos de juego, el rito hace una de dos cosas: o bien permite al personaje poseído hacer una tirada para sacudirse el poder demoníaco, si es un efecto al que se puede resistir de algún modo, o bien es una plegaria por un milagro en favor del personaje afligido.",
+      "El rito cuesta al exorcista un punto de Confianza (o de Fe) para realizarlo debidamente. Según las instrucciones del Ritual Romano, el exorcista debe asegurarse de que la persona está verdaderamente poseída, y no simplemente enferma, y él mismo debe haber sido absuelto de todo pecado antes de empezar. El rito debe realizarse en la iglesia o en algún otro lugar sagrado, con testigos si es posible. Debe evitarse todo interrogatorio al demonio, y las oraciones deben pronunciarse con gran fe, humildad y fervor. Pueden emplearse agua bendita y crucifijo, y si se usan para estos fines, cada uno da un +1 al total del personaje poseído. Cualquier punto de Fe adicional que el exorcista gaste durante el rito cuenta también para la tirada del sujeto."
+     ]
+    }
+   ],
+   "pags" : "80-82"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Monasterios"
+    },
+    {
+     "p" : "Como las parroquias, los monasterios empezaron como organizaciones dirigidas por un hombre santo nominalmente bajo la autoridad de un obispo, tal como ocurrió cuando Benito estableció la Regla que gobernaba cómo vivirían y rendirían culto sus seguidores. Hasta aproximadamente el año 1100, Europa fue ante todo una sociedad compuesta de células distintas en las que la hacienda, la aldea y el señorío eran unidades individuales. El monasterio era una expresión eclesiástica de esta descentralización; cada uno contenía todo lo necesario para el sustento de la vida: campos, ganado, graneros, talleres de artesanos, lagares, dormitorios, biblioteca, refectorio, enfermería y huerto de hierbas, y, dominando el conjunto, la iglesia abacial."
+    },
+    {
+     "p" : "El día de los monjes se dedicaba a tres deberes principales. El opus Dei («obra de Dios») era el primero; consistía en el culto en la iglesia siete veces a lo largo del día, por un total de tres horas y media, y en recibir la Eucaristía a diario. Cuatro horas y media de lectio divina («lectura espiritual») se dedicaban al crecimiento espiritual de los monjes y más tarde se convirtieron en célebres actividades intelectuales. Por último, Benito exigía unas seis horas y media de opus manuum («trabajo manual»), pues se creía que el trabajo duro era una virtud."
+    },
+    {
+     "caja" : "Gancho argumental",
+     "p" : [
+      "Los personajes pasan la noche en un viejo monasterio benedictino, pero los turban sueños y visiones aterradores durante la noche. Los despierta la campana de Maitines, pero les suena muy mal, y cuando se dirigen a la iglesia descubren que los monjes no están allí. Se han dormido durante el oficio nocturno y, por su relajación, el Dominio se ha reducido a casi nada, mientras un aura infernal se ha asentado sobre los terrenos. Fuera, se enfrentan a tres espíritus demoníacos vestidos con hábitos de monje: Decadencia, un demonio gordo y dorado con gruesas cadenas y una boca gigantesca; Sodomía, un diablo nervudo y con garras, mitad humano y mitad lobo; y Apatía, una sombra fría e incorpórea sin rostro."
+     ]
+    },
+    {
+     "h" : "Los oficios"
+    },
+    {
+     "p" : "El horario de los monjes variaba según la estación, pues lo regulaban el sol y lo influían los días de ayuno y el año litúrgico. En invierno solo hacían una comida y los oficios eran más largos. En verano comían dos veces al día y tenían más trabajo y lectura. Un día monástico típico podría ser más o menos así:"
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Hora",
+       "Actividad"
+      ],
+      "filas" : [
+       [
+        "2:00",
+        "levantarse para Maitines"
+       ],
+       [
+        "2:15",
+        "lectura espiritual"
+       ],
+       [
+        "5:00",
+        "Laudes, seguidos de una breve siesta"
+       ],
+       [
+        "5:30",
+        "Prima («hora primera»), seguida del capítulo"
+       ],
+       [
+        "6:00",
+        "lectura espiritual"
+       ],
+       [
+        "8:00",
+        "Tercia («hora tercera») y Misa"
+       ],
+       [
+        "9:30",
+        "trabajo manual"
+       ],
+       [
+        "11:30",
+        "Sexta («hora sexta»), seguida de la Misa mayor"
+       ],
+       [
+        "12:00",
+        "comida (en verano), seguida de una siesta (en verano)"
+       ],
+       [
+        "14:00",
+        "Nona («hora nona»), seguida de la comida (en invierno)"
+       ],
+       [
+        "14:30",
+        "trabajo manual"
+       ],
+       [
+        "17:00",
+        "Vísperas"
+       ],
+       [
+        "18:00",
+        "cena (en verano)"
+       ],
+       [
+        "18:30",
+        "Completas, seguidas del retiro a descansar"
+       ]
+      ],
+      "t" : "Un día monástico típico"
+     }
+    },
+    {
+     "p" : "La Regla exigía a cada monje un doble voto: el de stabilitas loci («estabilidad»), que significaba la residencia permanente en el monasterio de su ingreso en la orden, y el de conversatio morum («conversión de vida»). Además, se entendía que seguiría los tres «consejos evangélicos» de pobreza, castidad y obediencia al abad. El capítulo de los monjes (todos los monjes reunidos para tratar asuntos oficiales) elegía al abad de por vida, que pasaba a ser el único responsable del bienestar de su casa. Este elegía a su vez a un prior como su principal ayudante, además de a un cillerero que se encargaba de los asuntos temporales de la casa, y a decanos, cada uno de los cuales estaba al cargo de diez monjes."
+    },
+    {
+     "p" : "Al principio el capítulo tenía una función negativa: podía vetar una propuesta del abad, pero no podía iniciar acciones a las que este se opusiera. Sin embargo, en el siglo XII esto había cambiado, y la mayoría de los capítulos poseían considerables poderes legislativos. Una de las razones era que muy pocos abades vivían ya en el claustro monástico; en cambio, tenían su propia casa dentro del recinto. No obstante, los obispos suelen poder interferir en estas elecciones y decisiones, y muchos monasterios han solicitado al jefe de la Iglesia una dispensa especial y han obtenido una especie de autonomía por la que solo responden ante el propio papa. Así, se suele considerar que los abades tienen una posición social similar a la de los obispos, y en la Iglesia hay desacuerdo sobre si los obispos tienen control sobre sus casas."
+    },
+    {
+     "p" : "Hay casas benedictinas tanto para hombres como para mujeres; un convento sigue la misma Regla que un monasterio y está a cargo de una abadesa. Las órdenes masculina y femenina se mantienen separadas y distintas, para evitar la tentación entre los sexos (aunque hubo casos de abadías con monjes y monjas viviendo bajo un mismo techo, en alas distintas, y estas casas poco habituales solían estar dirigidas por mujeres), pero como las mujeres no pueden ser ordenadas en la Iglesia, las monjas no están completamente aisladas, ya que dependen de los sacerdotes para administrar los sacramentos y dar guía espiritual."
+    },
+    {
+     "p" : "Dos de los avances más significativos del monacato benedictino fueron la fundación de Cluny en 910 y la del Císter en 1098. Cluny buscó dar énfasis al culto con la exclusión virtual de la lectura y el trabajo, organizar los monasterios en un sistema coherente y liberar a la Iglesia del control de la nobleza. Durante los siglos X y XI la orden de Cluny representó todo lo que había de vital y progresista en el cristianismo. Luego, en el siglo XII, nació la orden cisterciense como reacción a la secularización de la Iglesia y a la corrupción generalizada entre los monjes. Los cistercienses buscaban volver a la sencillez de la Regla de Benito y a los ideales de pobreza y aislamiento. (La orden cisterciense se trata con más detalle en The Broken Covenant of Calebais.)"
+    },
+    {
+     "p" : "Como tantos monjes y eclesiásticos tienen títulos, tierras y riqueza, a menudo resulta difícil distinguirlos de la nobleza. Las situaciones en que los obispos poderosos y los dirigentes del reino entran en conflicto pueden dar lugar a interesantes acontecimientos en el panorama político de Europa Mítica. Con todo, aún mayor que el conflicto entre la Iglesia y el Estado es la brecha entre la cristiandad occidental y la oriental. Este desgarro en el tejido de la Santa Iglesia ha dividido a Europa Mítica desde los primeros días del cristianismo, y muchos temen que este daño nunca pueda repararse."
+    }
+   ],
+   "pags" : "82-83",
+   "id" : "d-monasterios",
+   "n" : "Monasterios y los oficios"
+  },
+  {
+   "id" : "d-este-oeste",
+   "n" : "Este y Oeste: las dos Iglesias",
+   "bloques" : [
+    {
+     "h" : "Oriente y Occidente"
+    },
+    {
+     "p" : "El culto cristiano en Oriente es muy ceremonial y se celebra en iglesias decoradas con hermosos mosaicos y frescos que representan a Cristo y a los santos. Los celebrantes llevan el pan y el vino alrededor de la iglesia mientras cantan los coros, y la consagración de la Eucaristía se oculta a los fieles tras un biombo, lo que la hace más misteriosa y milagrosa. A veces se la llama la fe ortodoxa, para denotar a quienes practican la misma liturgia que el patriarca oriental, y distinguirla de la Iglesia occidental o latina."
+    },
+    {
+     "p" : "Los teólogos orientales tienden a considerar el dogma como un cuerpo fijo de enseñanza que se transmite, pero no está sujeto a cambio ni progreso. San Juan Damasceno (años 670 - 760), el mayor teólogo oriental hasta la fecha, expuso con claridad el cristianismo ortodoxo, con especial referencia a las dos naturalezas de Cristo y a la refutación de la herejía, y defendió la filosofía aristotélica. Enseñó la maternidad divina de María, su exención del pecado original y su asunción corporal al cielo. También subrayó la presencia real del cuerpo y la sangre de Cristo en la Eucaristía, casi hasta excluir el pan y el vino."
+    },
+    {
+     "p" : "En consonancia con esta teología, los cristianos ortodoxos tienden a desconfiar de los aspectos cotidianos de la religión, y su liturgia y su arte están pensados para transportar al creyente fuera del mundo material y hacia lo Divino. Es inherente a su culto el misterio que rodea a las dos naturalezas de Cristo, hombre y Dios, con énfasis en su divinidad. Como se ve a Cristo más como Dios que como hombre, los bizantinos necesitan intermediarios que salven la distancia entre ellos y Él. La Virgen María cumple con mayor relieve esta función, y también los santos."
+    },
+    {
+     "p" : "Una violenta disputa religiosa y política llamada controversia iconoclasta estalló a comienzos del siglo VIII en Bizancio y continuó hasta el siglo IX. Las imágenes (llamadas «iconos» en Oriente) de Cristo, la Virgen María, otros santos y ángeles, empleadas como ayuda para la devoción, se habían hecho muy comunes en Oriente, pero algunos empezaron a protestar contra los excesos en la veneración de estas imágenes, llegando incluso a denunciarla como idolatría. Los monjes defendieron la práctica con fiereza y fueron perseguidos y castigados. Muchos miles de obras de arte religioso de valor incalculable fueron destruidas cuando se incautaron los monasterios."
+    },
+    {
+     "caja" : "Gancho argumental",
+     "p" : [
+      "Un personaje jugador hereda de su parens un objeto extraño: un gran biombo de madera con una puerta en el centro, rodeado de pinturas bidimensionales que representan a tres hombres con círculos dorados tras la cabeza. Supuestamente es muy antiguo, de más de seiscientos años, pero no parece haber envejecido en absoluto. Sus experimentos superficiales han revelado que está protegido por alguna clase de resistencia mágica, y sospecha que es una reliquia santa. No sabe qué hacer con él y ha decidido preguntar a sus sodales si les interesa."
+     ]
+    },
+    {
+     "p" : "Por lo demás, el monacato siempre ha sido extremadamente popular en Oriente y atrae a muchos a sus filas. La vida ascética en una comunidad religiosa se considera por lo general superior al cristianismo corriente, aislada en su mayor parte de la Iglesia institucional. Los eclesiásticos se sacan casi siempre de las filas de los monjes, pues la mayoría de los párrocos están casados y a los obispos se les exige el celibato. Los monasterios bizantinos nunca se dividieron en órdenes, sino que siguen unidos bajo la única Regla de san Basilio de Cesarea, y se gobiernan más o menos del mismo modo que sus homólogos occidentales."
+    },
+    {
+     "p" : "La estructura del clero secular también se mantiene bastante uniforme en Bizancio, aunque durante buena parte de la historia medieval Oriente y Occidente se han considerado Iglesias enteramente separadas. La escisión más dramática ocurrió en 1054, cuando el patriarca oriental publicó acusaciones contra Occidente, citando cuatro errores teológicos entre los que figuraban el uso de pan ácimo en la Eucaristía y el ayuno en sábado, la imposición del celibato al sacerdocio y su práctica de añadir «y del Hijo» («filioque») al Credo de Nicea, lo que sugiere que el Espíritu Santo procede de Cristo además del Padre. El emperador cerró las iglesias occidentales de Constantinopla y ordenó a los monasterios latinos que se atuvieran a las prácticas orientales. El papa protestó que la Iglesia de Roma solo permitía a los griegos sus extrañas costumbres por tolerancia, y envió a tres legados para discutir el asunto, que fueron recibidos con insolencia. Estos excomulgaron al emperador y, a su vez, el patriarca excomulgó a los legados. Tras esta última salva, el polvo teológico se asentó y la separación de las dos Iglesias pareció completa."
+    },
+    {
+     "p" : [
+      "Tanto el patriarca oriental como el papa han tenido autoridad espiritual sobre Bizancio en el pasado, lo que significa que si ambos ejercieran su influencia santa sobre la misma aura y la templaran (lo más probable es que, en el caso del papa, delegando la autoridad espiritual en un intermediario; véase Bendecidos por Dios, Influencia Santa), el Dominio entraría en conflicto y reinaría una gran confusión en Oriente. Quizá esta sea la fuente de buena parte del conflicto entre las dos Iglesias en Oriente.",
+      "La división entre las Iglesias oriental y occidental es evidente también en la distinta sensación que da el Dominio; los personajes familiarizados con uno reconocerán que algo ha cambiado cuando experimenten el otro. Lo Divino oriental es algo más tradicional, más místico, y los oficios parecen un extraño sueño o una visión santa. A los orientales, Occidente les parece más real, vibrante e imponente; es definido, moderno y autoritario."
+     ],
+     "caja" : "Las dos Iglesias"
+    }
+   ],
+   "pags" : "83"
+  },
+  {
+   "n" : "Cruzadas y órdenes militares",
+   "id" : "d-cruzadas",
+   "pags" : "84-85",
+   "bloques" : [
+    {
+     "h" : "Cruzados"
+    },
+    {
+     "p" : "Luego, en 1055, Bagdad fue ocupada por los belicosos turcos selyúcidas, decididos a conquistar tanto del oeste como pudieran. Derrotaron al ejército bizantino en Manzikert en 1071 y se apoderaron de Jerusalén. El emperador pidió humildemente ayuda al papa, que estaba demasiado ocupado con asuntos políticos en su país para prestar asistencia. Durante el cuarto de siglo siguiente los turcos avanzaron hasta Nicea, amenazando las mismísimas puertas de Constantinopla, y de nuevo Oriente envió una súplica de auxilio a Occidente. El papa Urbano II respondió con su famoso llamamiento a la Primera Cruzada."
+    },
+    {
+     "p" : "La respuesta fue entusiasta e instantánea, y 50 000 campesinos se lanzaron a la marcha sin esperar a que la campaña se organizara. Muchos se rasgaron la ropa en forma de cruz —la insignia del cruzado— y avanzaron por Alemania, preguntando en cada ciudad si sería Jerusalén, asolando la campiña y masacrando a miles de judíos en un celo equivocado contra el infiel. Fueron atacados sin piedad en Bulgaria, y los que sobrevivieron fueron exterminados por los turcos. Luego la vanguardia llegó a Constantinopla bajo el mando de varios príncipes franceses, recuperó Nicea y siguió adelante hacia Antioquía. Acabaron conquistando la ciudad y allí descubrieron la santa lanza que había atravesado el costado de Cristo. Esta gran reliquia les dio el valor para continuar hasta Jerusalén, y tomaron la gran ciudad entre una enorme carnicería y destrucción. El día de Navidad de 1100 nació el nuevo Reino Latino de Jerusalén."
+    },
+    {
+     "p" : "Una vez que los cruzados se asentaron en Oriente, empezó el inevitable proceso de asimilación cultural. Los atraía la vida más relajada de los «infieles» y adoptaron sus amplias túnicas de seda, sus baños de vapor y sus turbantes, y tomaron esposas. Cuando Edesa cayó en 1144, Europa se vio de nuevo galvanizada en una cruzada, y los recién llegados se escandalizaron ante la indiferencia que los anteriores expedicionarios mostraban hacia el turco. Más de una vez los guerreros de la primera generación se pusieron del lado de los musulmanes contra sus fervorosos primos. La Segunda Cruzada no logró nada, salvo la captura de Lisboa, en Portugal, por unos marinos alemanes que aprovecharon la ocasión para luchar contra los infieles más cerca de casa."
+    },
+    {
+     "p" : "Un poderoso caudillo sarraceno (Saladino) reconquistó Jerusalén en 1187, y los tres monarcas más fuertes de Europa se sintieron movidos a encabezar la Tercera Cruzada como contraataque. Federico Barbarroja se ahogó de camino a Tierra Santa, Felipe II de Francia enfermó y regresó a su país, y Ricardo I de Inglaterra consiguió negociar una tregua que permitía a los peregrinos visitar la ciudad santa sin ser molestados. Sin embargo, ni estas ni las cruzadas posteriores igualaron jamás el apoyo popular ni los resultados de la Primera Cruzada, y la propia Bizancio ganó poco con ellas, salvo un breve respiro de los ataques turcos. El comportamiento de los occidentales en Asia Menor llevó a muchos bizantinos a preguntarse si los turcos no serían mejores vecinos, y los cruzados empezaron también a quejarse de la doblez de la gente de Oriente."
+    },
+    {
+     "p" : "En 1204, otro ejército se reunió en Europa para una Cuarta Cruzada con el fin de reconquistar los lugares santos de Palestina, pero los venecianos en cuyas naves viajaban convencieron a los latinos de que desviaran su rumbo hacia Constantinopla, a la que el descarriado ejército atacó y saqueó durante tres terribles días. Los tesoros de la ciudad, los libros y las obras de arte conservados desde siglos remotos, se dispersaron y casi todos se destruyeron. Este acto atroz selló de manera absoluta e irrevocable la división entre Oriente y Occidente, aunque también trajo una especie de reunión artificial: el ejército cruzado obligó a los bizantinos a aceptar a un patriarca occidental y a observar los ritos latinos, devolviéndolos a la autoridad espiritual del papa. Esto es solo una medida temporal, pues la ciudad acabará expulsando a los invasores y volverá a sus propias prácticas, pero por ahora Bizancio forma, a su pesar, parte de una única Santa Iglesia de la cristiandad."
+    },
+    {
+     "caja" : "Órdenes militares",
+     "p" : [
+      "La Iglesia animó a los caballeros y soldados de Europa a unirse a la lucha contra los musulmanes mediante cruzadas santas, y se fundaron varias organizaciones de monjes guerreros para ayudar en estos esfuerzos. Seguían una versión de la Regla en la que juraban votos de pobreza, castidad y obediencia, pero, a diferencia de otros monjes, se les permitía e incluso se les alentaba a portar armas y combatir por la Iglesia. En 1220 hay cuatro grandes órdenes de cruzados establecidas en Europa Mítica.",
+      "Los Hospitalarios, o más propiamente los Caballeros Hospitalarios de San Juan de Jerusalén, surgieron para atender el hospital destinado a los peregrinos cristianos, y alcanzaron por primera vez la categoría de orden religiosa tras la conquista de Jerusalén. Siguen la Regla de san Agustín y fueron aprobados en 1113. No se sabe con exactitud cuándo desarrollaron capacidades militares, pero ya estaban bien establecidos como guerreros de la Iglesia en la década de 1180. Llevan como símbolo una cruz de bordes bifurcados.",
+      "Los Templarios, la Orden de los Pobres Caballeros del Templo de Salomón, se fundaron en Jerusalén hacia 1119 y recibieron su Regla en el Concilio de Troyes en 1128. Además de sus actividades de cruzados, los caballeros templarios hacían de banqueros para muchas personas importantes, entre ellas papas y los reyes de Francia y de Inglaterra, y tenían fama de gran riqueza. También se dice que aprendieron extraños poderes en Tierra Santa y practican misterios secretos que solo se enseñan a los iniciados de la orden. Su símbolo es la cruz roja ensanchada.",
+      "La Orden de Santiago fue fundada en 1170 por Fernando II de León en Iberia como cofradía de caballeros. Al año siguiente se los nombró «vasallos y caballeros» del apóstol Santiago, y el papa aprobó formalmente su regla en 1175. Los caballeros participan intensamente en la Reconquista —la reconquista de la península ibérica a los invasores musulmanes—, que hasta ahora ha logrado recuperar la mitad de la tierra, y muchos creen que esto es una señal de que Dios está de su lado.",
+      "Los Caballeros Teutónicos (la Orden del Hospital de Santa María de los Teutónicos de Jerusalén) se fundaron en 1190 como una orden hospitalaria que prestaba servicio cerca de Acre. Sin embargo, en 1198 pasaron a ser una orden militar bajo la influencia de los cruzados alemanes en Tierra Santa, aprobada por el papa en 1199, y en 1230 son invitados a regresar al norte para combatir contra los prusianos paganos, a cambio del señorío sobre la región sometida. Llevan una sencilla cruz negra como símbolo de su orden."
+     ]
+    },
+    {
+     "caja" : "Llamamiento a la cruzada",
+     "p" : [
+      "Debéis llevar socorro a vuestros hermanos que viven en Oriente y necesitan vuestra ayuda, que tantas veces han reclamado. Pues los turcos, un pueblo persa, los han atacado, como muchos de vosotros sabéis... y, ocupando cada vez más las tierras de esos cristianos, los han vencido ya siete veces en batalla, han matado y capturado a muchos, han destruido las iglesias y devastado el reino de Dios... Por eso os ruego y exhorto a que os apresuréis a exterminar a esta raza vil de las tierras de nuestros hermanos y a llevar oportuno auxilio a los adoradores de Cristo... Además, los pecados de quienes allá partan, si pierden la vida en el camino, por tierra o por mar, o combatiendo contra los paganos, serán remitidos en aquella hora. Papa Urbano II, Concilio de Clermont, 1095"
+     ]
+    },
+    {
+     "caja" : "Gancho argumental",
+     "p" : [
+      "Una compañía de juglares ambulantes recrea el apasionado discurso del papa en una obra teatral de gran carga emocional sobre las Cruzadas. La representación es tan poderosa que inspira rasgos de Personalidad Rectos en todo el público, que inicia un motín en la comunidad de los alrededores. La turba acaba marchando contra cualquier hereje o infiel destacado de la zona, lo que podría incluir la alianza de los personajes jugadores."
+     ]
+    }
+   ]
+  },
+  {
+   "n" : "Disidencia y reforma: universidades y frailes",
+   "id" : "d-disidencia",
+   "bloques" : [
+    {
+     "h" : "Disidencia y reforma"
+    },
+    {
+     "p" : "Dondequiera que tenga su sede y sean cuales sean sus prácticas, el cristianismo siempre ha llevado consigo el ideal de reforma, y en el siglo XIII dos grandes movimientos han creado otra poderosa dicotomía en la práctica de la Iglesia. Son el crecimiento de las universidades y la expansión de los frailes, que están llevando a toda la cristiandad a una nueva era de ilustración y de pensamiento religioso."
+    },
+    {
+     "p" : "El aprendizaje depende de estudiantes y de maestros, y el rápido aumento de estos en Europa Mítica ha llevado al desarrollo de instituciones llamadas studia generalia, o universidades. Estas surgieron de escuelas ya existentes en las ciudades mayores, normalmente escuelas eclesiásticas. En la práctica, una universidad es una organización formada por maestros y estudiantes, organizada como un gremio. Los estudios suelen dividirse en cuatro facultades, cada una bajo la jurisdicción de un decano: teología, derecho, medicina y artes. Los docentes enseñan mediante la lectura de un texto, el comentario del texto y, por último, el debate entre los presentes. Un maestro sigue de cerca el progreso de los estudiantes, y un colegio de estudiantes suele ofrecer alojamiento y manutención. El grado de bachiller da derecho al estudiante a enseñar sin abandonar sus propios estudios, mientras que el grado de maestro le concede la autoridad para abrir su propia escuela."
+    },
+    {
+     "p" : "Entre las universidades destacadas en 1220 figuran París, muy conocida por la teología y las artes liberales, y Bolonia, en el norte de Italia, famosa por su énfasis en el derecho y que apenas empieza a ser reconocida por sus logros en medicina. Oxford, en Inglaterra, también va ganando renombre por las matemáticas y empieza a competir con París por la autoridad escolástica en otras materias. Se están formando otras universidades por toda Italia y Francia, y acaba de establecerse una nueva en Salamanca, en España. Estos lugares de saber han reemplazado de manera decisiva a los monasterios como centros de crecimiento intelectual en Europa."
+    },
+    {
+     "p" : "Sin embargo, con todo el afán y la emoción que rodean los esfuerzos de las universidades, los eruditos y los maestros sufren muchas incertidumbres. Los estudiantes han de recurrir a sus amigos y familiares para que los mantengan mientras estudian, y los maestros, a su vez, dependen de los estudiantes para su sustento. Ambas partes acumulan deudas mientras buscan una carrera, normalmente como escribano de un rico patrón si tienen la suerte de encontrar un puesto. Por desgracia, parte de la naturaleza de las universidades es que tienden a atraer a más gente de la que pueden emplear, y es en estas circunstancias donde pueden florecer los frailes, con su llamamiento a la pobreza al servicio de la Iglesia."
+    },
+    {
+     "c" : "Frailes"
+    },
+    {
+     "p" : "Las dos órdenes fundadoras de frailes, la dominica y la franciscana, surgieron casi a la vez. Domingo fundó su orden para combatir la herejía, y creía que, para convertir a la gente común, la Iglesia debía rehuir la pompa de los dignatarios eclesiásticos y adoptar una vida más sencilla, como la de los apóstoles. Su orden era pequeña pero extremadamente bien organizada, y se extendió con rapidez a los centros de estudio académico, de modo que en 1220 tiene capítulos establecidos en París, Bolonia, Roma y otras grandes ciudades. Entretanto, Francisco, el acaudalado hijo de un mercader italiano de paños, renunció a todo lo que tenía para servir a Dios y pidió al papa en 1210 permiso para fundar una nueva orden dedicada a reformar la decadencia de la Iglesia. Llamó a los cristianos a renunciar a toda forma de gloria, riqueza y comodidad mundanas para vivir según los santos Evangelios y seguir el ejemplo de Cristo. Francisco era un líder reacio, pero el movimiento fue tan popular que pronto cientos de franciscanos se extendieron por el continente, especialmente por las grandes ciudades de Europa."
+    },
+    {
+     "p" : "A diferencia de las órdenes de clausura, los franciscanos predican la pobreza más que la obediencia. Viven verdaderamente de la caridad de los demás. Una comunidad de mendigos no puede sobrevivir en el yermo, por lo que tienden a gravitar hacia las ciudades. Sin embargo, la pobreza, tan esencial para los franciscanos, es para los dominicos un mero canal de comunicación. En el curso del siglo siguiente sus filas se engrosan con otros idealistas, eclesiásticos e incluso estudiantes y maestros universitarios que abandonan la búsqueda de un beneficio y dedican en cambio su vida a enseñar en la pobreza."
+    },
+    {
+     "p" : "A lo largo de la historia de la Iglesia y durante toda la Edad Media hay una asombrosa sensación de dualidad: de dos esencias religiosas que coexisten en un único ser. Quizá se deba a que el Espíritu Santo de la cristiandad es la manifestación tanto del Padre como del Hijo, y sus dos naturalezas distintas resultan evidentes para todos los que lo sienten. En Europa Mítica, cualquiera asociado con la Iglesia debe reconocer que representa solo una parte de una gran organización, y que esa organización cambia constantemente sin perder su gran sentido de la tradición y de la historia. Para ser cristiano hay que centrarse en Dios, pero también preocuparse por la humanidad, pues en última instancia son las personas las que componen la fe."
+    }
+   ],
+   "pags" : "85"
+  },
+  {
+   "n" : "Los santos y su culto",
+   "id" : "d-santos",
+   "pags" : "85-87",
+   "bloques" : [
+    {
+     "h" : "Los santos"
+    },
+    {
+     "p" : "¿Osa alguno de vosotros, cuando tiene algo contra otro, ir a juicio delante de los injustos, y no delante de los santos? ¿O no sabéis que los santos han de juzgar al mundo? Y si el mundo ha de ser juzgado por vosotros, ¿sois indignos de juzgar cosas muy pequeñas?"
+    },
+    {
+     "n" : "1 Corintios 6:1-2"
+    },
+    {
+     "p" : "Los santos son hombres y mujeres santos que han muerto y han sido aceptados en el reino de Dios en el cielo. Teológicamente hay cuatro tipos de santos: los santos del Antiguo Testamento, los santos del Nuevo Testamento, los mártires que murieron por su religión y los confesores que llevaron vidas cristianas ejemplares y murieron de muerte natural. Como estos santos fueron mortales en otro tiempo, el laicado medieval se siente más unido a ellos que a Dios y a su Hijo, a quienes se ve apartados de la vida y de su trabajo cotidiano. La gente ha desarrollado una relación especial con los santos, ofreciéndoles respeto y amor a cambio de protección espiritual e intercesión ante Dios. Los santos hacen de intermediarios entre Dios y su rebaño."
+    },
+    {
+     "p" : "Este fenómeno de la gente que adora a los muertos santos se llama culto a los santos, del latín «cultus», que significa «adoración, reverencia, esplendor». La veneración popular de los santos está muy extendida y es común, y la apoyan con entusiasmo la literatura, los desfiles, las peregrinaciones y los banquetes de celebración. Las tumbas de los santos atraen a grandes multitudes, los días de fiesta son grandes celebraciones y los milagros de los santos se recogen en compilaciones literarias que ocupan un lugar importante en la literatura popular en lengua vernácula. Los restos individuales de los santos se separan y se diseminan por toda Europa Mítica (véase Reliquias). Todo esto aviva la intensidad de la devoción que el laicado siente por los santos, a quienes ha hecho patronos de países, ciudades, empresas concretas, gremios de mercaderes, órdenes caballerescas, grupos religiosos e incluso personas individuales. Los magi no son una excepción y han hecho de san Nerius su santo patrón."
+    },
+    {
+     "p" : "Hay una distinción teológica entre la veneración de los santos y la adoración de Dios. Solo a Dios se le adora; a sus santos se los venera: se los adora y se los alaba. Los santos no pueden perdonar a nadie sus pecados. Los santos por sí solos no pueden conceder milagros, sino que lo hacen mediante el poder santo con que Dios los ha investido. Son conductos entre Dios y el hombre, intermediarios que interceden ante Dios por el bien de sus amados seguidores. Los santos no son «dioses menores» ni «semidioses», y por sí mismos no tienen poder alguno. Forman parte de la hueste celestial de Dios."
+    },
+    {
+     "p" : "La «canonización» es el proceso por el cual la Iglesia declara que Dios ha aceptado a una persona como santo. En la Antigüedad, los obispos locales y sus rebaños decidían quién se consideraba santo, y con frecuencia elevaban a hombres y mujeres del lugar a este rango santo. El proceso de canonización se está formalizando en el siglo XIII, y ahora la decisión la toma casi siempre el papa."
+    },
+    {
+     "p" : "El texto de referencia en la Edad Media para las vidas de los santos, La leyenda dorada de Jacobo de la Vorágine, aún no existe en 1220. Escrito hacia 1260, este libro puede seguir sirviendo a jugadores y narradores como un excelente recurso para su saga. Todas las leyendas e historias de la compilación de Jacobo serían históricamente exactas para una saga ambientada a comienzos del siglo XIII."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Una biblioteca cristiana"
+    },
+    {
+     "p" : "Todos los textos cristianos están en latín (o en griego en Oriente) y se encuentran con facilidad en la mayoría de las escuelas catedralicias, universidades y monasterios."
+    },
+    {
+     "c" : "La Biblia"
+    },
+    {
+     "p" : "Summa, Teología (nivel 10, Calidad 3); Summa, Conocimiento de la Iglesia (nivel 3, Calidad 3)"
+    },
+    {
+     "p" : "Autor: el Nuevo Testamento es una colección de libros de distintos autores, entre ellos los cuatro Evangelios de Mateo, Marcos, Lucas y Juan, y los escritos de san Pablo."
+    },
+    {
+     "p" : "Descripción: la Biblia tiene dos partes; la primera es una traducción de la Torá judía y otros escritos sagrados, y se llama Antiguo Testamento. La segunda parte, el Nuevo Testamento, narra la vida y las enseñanzas de Jesucristo mediante los cuatro Evangelios y describe la expansión de su culto por el mundo antiguo. Termina con el Apocalipsis de Juan, una visión profética del fin del mundo, cuando Cristo vendrá de nuevo a juzgar a vivos y muertos."
+    },
+    {
+     "p" : "Como la Biblia contiene la verdadera Palabra de Dios, tiene un nivel mucho más alto del que sería posible escribir. Sin embargo, su Calidad es baja, no porque esté mal escrita, sino porque no está concebida como libro de texto. Es más inspiradora que didáctica, aunque puede estudiarse durante toda la vida de un cristiano y siempre aportará nuevas ideas."
+    },
+    {
+     "c" : "Sentencias (Quatuor libri sententiarum)"
+    },
+    {
+     "p" : "El libro I es una summa sobre Conocimiento divino, nivel 4, Calidad 9; los libros II a IV son una única summa sobre Teología, nivel 5, Calidad 9"
+    },
+    {
+     "p" : "Autor: Pedro Lombardo (aproximadamente 1100-1160)"
+    },
+    {
+     "p" : "Descripción: las Sentencias son una colección de opiniones de los Padres de la Iglesia, destinada sobre todo al estudio. Son cuatro libros en uno; el primero trata de Dios y del concepto de Dios, el segundo aborda la creación y el pecado, el tercero describe la redención y la encarnación, y el cuarto habla de los sacramentos, la muerte y el juicio. Es inmensamente popular como libro de texto de teología de la época y ha inspirado cientos de comentarios."
+    },
+    {
+     "c" : "La ciudad de Dios"
+    },
+    {
+     "p" : "Tractatus, Conocimiento de la Iglesia (Calidad 12)"
+    },
+    {
+     "p" : "Autor: san Agustín de Hipona (354-430)"
+    },
+    {
+     "p" : "Descripción: se considera la mayor obra de uno de los escritores más brillantes del cristianismo. Es un libro de historia inspiradora y filosófica, que se ocupa sobre todo de la caída de Roma y responde a los paganos que la atribuían a la abolición de su culto."
+    },
+    {
+     "c" : "La consolación de la filosofía"
+    },
+    {
+     "p" : "Tractatus, Philosophiae (Calidad 9)"
+    },
+    {
+     "p" : "Autor: Boecio (480-525), escrito mientras estaba preso y a la espera de su ejecución por deslealtad al rey"
+    },
+    {
+     "p" : "Descripción: es un diálogo entre la Filosofía y Boecio que subraya la superioridad de las ciencias sobre la naturaleza pasajera de la gloria mundana. La Iglesia lo tiene en alta estima, pero es también un ejemplo insólito de literatura cristiana, porque Boecio nunca se refiere a su fe ni busca consuelo en Dios."
+    },
+    {
+     "c" : "La jerarquía celeste (Caelestis hierarchia)"
+    },
+    {
+     "p" : "Summa, Conocimiento del Dominio (nivel 4, Calidad 6)"
+    },
+    {
+     "p" : "Autor: se cree que fue Dionisio el Areopagita, un griego convertido por san Pablo, aunque hay dudas al respecto. Algunos eclesiásticos teorizan que lo escribió un ángel, y los seguidores de Deus Sol Invictus (véase Magia Sagrada en el capítulo Bendecidos por Dios) sostienen en privado que el autor pertenecía a su culto."
+    },
+    {
+     "p" : "Descripción: es una guía de la estructura sumamente organizada de lo Divino, que describe los nueve coros angélicos, sus poderes y su jerarquía, y el propósito de Dios al establecerlos. Es una obra importante citada por autores famosos a lo largo de la Edad Media, aunque solo empezó a circular ampliamente en el siglo IX, cuando se tradujo al latín."
+    }
+   ],
+   "pags" : "86",
+   "id" : "d-biblioteca",
+   "n" : "Una biblioteca cristiana"
+  },
+  {
+   "id" : "d-invocar",
+   "n" : "Invocar y amenazar a un santo",
+   "pags" : "87-88",
+   "bloques" : [
+    {
+     "h" : "Invocar a un santo"
+    },
+    {
+     "p" : "Los santos sirven de intercesores para quienes los veneran, y sus devotos los invocan a menudo para que obren milagros. También se invoca con frecuencia a los santos para que intercedan en favor de los difuntos. En términos muy generales, sin embargo, los santos ayudan a los vivos curando a los enfermos, resucitando a los muertos, protegiendo a los laicos de las invasiones y de los desastres naturales, protegiendo a los pobres de la opresión, alejando la tentación y expulsando a los demonios. Los milagros no siempre son grandiosos, y muchos fieles piden a su santo los favores más pequeños, como encontrar un objeto perdido, curar a un familiar enfermo o proteger a un niño. Los milagros son relativamente comunes en la Europa Mítica, y casi todo el mundo ha visto alguno o conoce a alguien que lo ha visto."
+    },
+    {
+     "p" : "Una vez al día puedes pedir ayuda a un santo, con la esperanza de que responda con un milagro. Esta invocación no es un ritual ni una ceremonia precisos, sino simplemente una petición sentida de socorro sobrenatural. Cada cual tiene un santo que le resulta más familiar, y es normalmente a este santo a quien se dirige la súplica. Es el santo patrón de la persona. Durante la Edad Media, las personas, las organizaciones, las aldeas, las ciudades, los oficios e incluso los reinos tenían santos patrones: protectores e intercesores especiales del individuo, del grupo o de la zona. A los individuos se les suele poner en el bautismo el nombre de su santo patrón. Aunque muchas personas de la Europa Mítica tienen santo patrón, no es universal. Muchos magi, por ejemplo, nunca adoptan ninguno."
+    },
+    {
+     "p" : "No estás convocando a un santo. Según la visión medieval, los santos se ciernen invisibles sobre sus tumbas y sobre sus fieles. Invocar a un santo es pedir ayuda concreta a un espíritu divino que ya está presente. Los personajes suelen invocar a su santo patrón o al santo patrón de la zona en la que se encuentran. Si tu petición es lo bastante sincera para el santo, él responderá con un milagro. Todo cristiano puede pedir ayuda a un santo; no se requiere ninguna Habilidad ni Virtud especial. Los milagros de los santos están al alcance de toda la comunidad cristiana."
+    },
+    {
+     "p" : "Para invocar a un santo haces una tirada de Comunicación + Encanto + modificadores + un dado simple contra un Factor de Dificultad de 15 + un dado simple. El dado simple que se suma al Factor de Dificultad representa la mente inefable de Dios y la incapacidad de la humanidad para comprender el Plan Divino. Se añade para conservar el asombro y el misterio de los santos medievales. El narrador debe tirar este dado en secreto y ocultar el resultado a los jugadores."
+    },
+    {
+     "f" : "INVOCAR A UN SANTO: Comunicación + Encanto + modificadores + un dado simple contra 15 + un dado simple"
+    },
+    {
+     "p" : "Si la tirada tiene éxito, el santo usará uno de sus poderes divinos para ayudarte. Los personajes suelen conocer los poderes de sus santos patrones y pedirán y recibirán la ayuda concreta que solicitan. Si la tirada fracasa, no recibes ayuda, pero puedes volver a rogar al santo al día siguiente. También puedes amenazar a un santo que no te haya ayudado (véase más adelante), pero es una medida drástica con consecuencias potencialmente terribles."
+    },
+    {
+     "h" : "Amenazar a un santo"
+    },
+    {
+     "p" : "Los santos pueden parecer caprichosos y reacios a conceder lo que se les pide, incluso en las circunstancias más angustiosas. Durante la Edad Media era muy común amenazar a un santo para obligarlo a ceder, a menudo por obra de los propios monjes encargados de custodiar las reliquias y la tumba del santo. Esta práctica se conocía como «la humillación de un santo». Podía tener consecuencias graves, y varias leyendas cuentan cómo un santo castigó a quien lo amenazaba. En los casos más extremos, un santo llegó a fulminar a un suplicante y lo mató con una maldición u otra imprecación."
+    },
+    {
+     "p" : "Para amenazar a un santo antes tienes que haber fracasado al invocarlo. Si quieres presionar al santo después de que haya rechazado tu invocación, puedes amenazarlo para obligarlo a concederte un milagro concreto. Haces una tirada de Presencia + Liderazgo + modificadores + dado de estrés contra un Factor de Dificultad de 9 + una quinta parte del Poder Divino del santo. Puedes gastar puntos de Confianza en esta tirada, pero no puntos de Fe."
+    },
+    {
+     "f" : "AMENAZAR A UN SANTO: Presencia + Liderazgo + modificadores + dado de estrés contra 9 + Poder Divino del santo/5"
+    },
+    {
+     "p" : "Si la tirada tiene éxito, el santo te concede de inmediato el milagro que buscas. El milagro debe estar dentro del repertorio de poderes del santo."
+    },
+    {
+     "p" : "Si la tirada fracasa, el santo se molesta contigo. No responderá a ninguna de tus súplicas durante un mes. Si el resultado de la tirada queda diez o más puntos por debajo del Factor de Dificultad, el santo te castiga infligiéndote una maldición menor, normalmente una que solo le cuesta al santo 1 punto de su Poder usar, y se niega a concederte ayuda alguna durante toda una estación. Si pifias la tirada, el santo te inflige su maldición."
+    },
+    {
+     "tabla" : {
+      "t" : "Modificadores de la invocación",
+      "filas" : [
+       [
+        "En la tumba del santo",
+        "+1"
+       ],
+       [
+        "En un aura divina",
+        "+ aura divina"
+       ],
+       [
+        "Durante la festividad del santo",
+        "+3"
+       ],
+       [
+        "Peregrinación en honor del santo en el plazo de un año",
+        "+2"
+       ],
+       [
+        "Tocar una reliquia del santo",
+        "+1"
+       ],
+       [
+        "Hacer una donación en dinero",
+        "+1 a +3"
+       ],
+       [
+        "Peligro inminente",
+        "+2"
+       ],
+       [
+        "Fe Verdadera",
+        "+1 por punto de puntuación de Fe"
+       ],
+       [
+        "Acto poco cristiano en el último mes",
+        "–1 a –3"
+       ],
+       [
+        "Ninguna donación en el plazo de un año",
+        "–3"
+       ],
+       [
+        "Haber recibido un milagro en el plazo de un mes",
+        "–20"
+       ],
+       [
+        "Invocar a un santo que no es el santo patrón",
+        "–15"
+       ]
+      ],
+      "cab" : [
+       "Situación",
+       "Modificador"
+      ]
+     }
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Situación",
+       "Modificador"
+      ],
+      "filas" : [
+       [
+        "Dejar a la vista los huesos del santo",
+        "+1"
+       ],
+       [
+        "Azotar o profanar las reliquias del santo",
+        "+2"
+       ],
+       [
+        "Increpar al santo delante de otros",
+        "+1"
+       ],
+       [
+        "Impedir que otros veneren al santo",
+        "+3"
+       ],
+       [
+        "Peligro inminente",
+        "+1"
+       ],
+       [
+        "Haber recibido un milagro en el último mes",
+        "–20"
+       ],
+       [
+        "Amenazar a un santo poco familiar",
+        "–15"
+       ]
+      ],
+      "t" : "Modificadores de la amenaza"
+     }
+    }
+   ]
+  },
+  {
+   "id" : "d-milagros",
+   "n" : "Milagros y maldiciones de los santos",
+   "pags" : "88-89",
+   "bloques" : [
+    {
+     "h" : "Milagros de los santos"
+    },
+    {
+     "p" : "Los milagros son las obras sobrenaturales que los santos pueden realizar por sus fieles. El poder necesario para estos milagros procede de Dios, que ha permitido a los santos obrarlos a su discreción, canalizando Su poder a través de ellos hacia los laicos. Los milagros pueden ser sucesos asombrosos y espectaculares, con luz cegadora, música dulce y aromas fragantes, o pueden ser acontecimientos en apariencia mundanos que casualmente cumplen lo que pide el suplicante."
+    },
+    {
+     "p" : "Los milagros de los santos se expresan en el juego como poderes. Muchos santos tienen poderes parecidos, y la lista siguiente, extraída de las vidas de los santos, contiene muchos poderes apropiados. Los santos mayores tienen la mayoría de los poderes, los santos de área tienen muchos de ellos y los santos locales solo tienen los de menor coste."
+    },
+    {
+     "c" : "Poderes"
+    },
+    {
+     "p" : "Reconocimiento del Mal, 1 punto, Ini +10, Vim. Este poder obliga a cualquier demonio que esté al alcance de la voz del suplicante a declarar su naturaleza infernal, afirmando en voz alta que es un demonio. La Penetración de este milagro (Poder Divino – (5 x coste en puntos de Poder del poder)) debe igualar o superar el Poder Infernal del demonio para ser eficaz."
+    },
+    {
+     "p" : "Aparición, 0 puntos, Ini +20, Imaginem. Este poder permite al santo crear una manifestación física de sí mismo. Sigue siendo inmune al daño físico: las armas y los objetos lo atraviesan sin efecto."
+    },
+    {
+     "p" : "Inmunidad Celestial, 5 puntos, Ini +15, Corpus. Este poder vuelve al receptor completamente inmune al daño físico, ya provenga de la tortura, del combate, de los elementos o de una lesión natural. La protección dura mientras persista la amenaza, pero se disipa una vez que ha pasado el peligro inminente."
+    },
+    {
+     "p" : "Curar la Ceguera, 2 puntos, Ini +3, Corpus. Devuelve la vista de forma permanente, sea cual sea la causa de la dolencia. Este poder puede devolver la vista perdida por la edad. No evita daños futuros."
+    },
+    {
+     "p" : "Expulsar Demonios, 1 punto, Ini +15, Vim. Con este poder el santo puede expulsar a un demonio de una persona o de un lugar, obligando al maligno a regresar al Infierno. Este poder funciona igual que el hechizo hermético El olvido eterno del demonio. El narrador compara el Poder del santo + un dado de estrés (sin pifia) con el Poder del demonio."
+    },
+    {
+     "p" : "Conceder Serenidad, 1 punto, Ini –10, Mentem. Este poder calma a un suplicante agitado o preocupado, aplacando sus miedos y sosegando su ansiedad, y es muy parecido al hechizo hermético Encantamiento del desapego. A diferencia del hechizo, este poder también anula cualquier hechizo de Mentem maligno que esté afectando al objetivo en ese momento."
+    },
+    {
+     "p" : "Curación Masiva, 5 puntos, Ini +0, Corpus. Este poder cura a una multitud de personas de todas sus enfermedades. Curará la ceguera, la cojera, la sordera, cualquier dolencia causada por la edad o la enfermedad y todas las heridas que pueda tener un individuo. No eliminará puntos de Decrepitud ni reparará las Características reducidas por el envejecimiento."
+    },
+    {
+     "p" : "Resucitar a los Muertos, 7 puntos, Ini +0, Corpus. Este poder devuelve la vida a un cadáver, siempre que el alma no haya sido aceptada en el cielo. Puede resucitar a aquellos cuyas almas están en el Purgatorio, o incluso en el Infierno."
+    },
+    {
+     "p" : "Resistir la Tentación, 1 punto, Ini +5, Mentem. Este poder otorga al suplicante una Resistencia Mágica igual al Poder Divino del santo para ayudarle a resistir los poderes infernales de la tentación demoníaca."
+    },
+    {
+     "p" : "Santuario de la Virginidad, 4 puntos, Ini +10, Corpus. Con este poder el santo puede proteger la virginidad de uno de sus seguidores de alguna forma milagrosa. Buenos ejemplos son cegar un instante al agresor, hacer crecer el cabello de la receptora hasta cubrirle el cuerpo con una masa impenetrable, o hacer creer al agresor que un montón de ollas de cocina es la víctima que perseguía."
+    },
+    {
+     "p" : "Azote de Serpientes, 4 puntos, Ini +13, Animal. Este poder expulsa a todas las serpientes y reptiles rastreros de una isla de hasta el tamaño de Irlanda. Además, una vez realizado este milagro, las serpientes naturales no volverán a la isla, y las serpientes mágicas deberán superar la Resistencia Mágica del santo para ser creadas."
+    },
+    {
+     "p" : "Enderezar a los Lisiados, 3 puntos, Ini +10, Corpus. Este poder cura a los cojos y a los deformes físicamente. Repara el daño físico causado por hechizos, pero no elimina la Decrepitud ni los puntos de Informidad."
+    },
+    {
+     "p" : "El Pastor Diligente, 4 puntos, Ini +10, Imaginem. Este poder hace que una imagen del santo aparezca ante un suplicante perdido y lo guíe hasta ponerlo a salvo. Mientras está bajo la protección del santo, el suplicante recibe una Absorción de +10 contra el daño y una Resistencia Mágica de 10 (que no se acumula con otras formas de Resistencia Mágica)."
+    },
+    {
+     "p" : "Los Fieles Restablecidos, 4 puntos, Ini +15, Corpus. Este poder cura al receptor de toda enfermedad y sana todas sus heridas físicas."
+    },
+    {
+     "p" : "El Sudario Incombustible, 3 puntos, Ini +20, Ignem. Este poder vuelve al objetivo inmune al daño del fuego, sea cual sea su tamaño y su potencia."
+    },
+    {
+     "p" : "La Merced del Labrador, 1 punto, Ini +10, Terram. Este poder permite al santo reparar una herramienta rota o reemplazar al instante una que se haya perdido. Las cribas, las azadas y las hachas son ejemplos comunes de herramientas rotas durante el trabajo y reparadas por un santo."
+    },
+    {
+     "p" : "El Salto de los Fieles, 5 puntos, Ini +5, Corpus. Este poderoso poder transporta al instante a una sola persona de un lugar a otro, sea cual sea la distancia, la condición o la situación. Un santo lo usa a menudo para rescatar al ser querido de un suplicante de un cautiverio lejano."
+    },
+    {
+     "p" : "La Abundancia de Mañana, 2 puntos, Ini +0, Herbam. Este poder permite al santo crear al instante comida suficiente para alimentar a una gran multitud, a menudo sacos de grano o panes recién cocidos."
+    },
+    {
+     "c" : "Maldiciones"
+    },
+    {
+     "p" : "Además de poderes milagrosos, los santos también tienen la capacidad de maldecir a quienes amenazan a sus seguidores. Estas maldiciones van desde molestias menores hasta imprecaciones mortales. La mayoría de los santos tienen alguna forma de maldición, y muchos comparten maldiciones parecidas."
+    },
+    {
+     "p" : "Ceguera, 1 punto, Ini +8, Corpus. Esta maldición deja ciego al objetivo y le quita la facultad de ver. Es permanente a menos que se repare con magia o con un milagro."
+    },
+    {
+     "p" : "Ampollas de Humildad, 1 punto, Ini +12, Corpus. Esta maldición cubre al objetivo de forúnculos y llagas que duran una semana. El objetivo sufre un penalizador de –6 a todas las acciones físicas."
+    },
+    {
+     "p" : "Aflicción Disentérica, 5 puntos, Ini +9, Corpus. Esta maldición destruye al objetivo de la forma más miserable, dándole un ataque de disentería tan grave que se le salen todas las entrañas."
+    },
+    {
+     "p" : "Pasmar al Impertinente, 2 puntos, Ini +3, Mentem. Esta maldición hace que el objetivo caiga en un sueño profundo, que dura toda la noche y viene acompañado de fuertes ronquidos. El durmiente despertará por la mañana agotado de roncar, con dos niveles de Fatiga a largo plazo perdidos. Ninguna magia puede despertar al durmiente antes de tiempo."
+    },
+    {
+     "p" : "Humildad del César, 1 punto, Ini +12, Animal o Corpus. Esta maldición sutil hace que el caballo de un jinete lo arroje al suelo. Si el objetivo ya va a pie, cae de bruces de forma ignominiosa."
+    },
+    {
+     "p" : "Ignis Domini, 4 puntos, Ini +18, Ignem. «El Fuego de Dios» es una columna de fuego que cae del cielo y envuelve al objetivo, infligiendo +30 puntos de daño."
+    },
+    {
+     "p" : "Reprender a los Faltos de Fe, 4 puntos, Ini +13, Mentem. Esta maldición intenta devolver al redil al caído amenazándolo de muerte a menos que enmiende su conducta. El santo se aparece en una visión y dice al objetivo que morirá en el plazo de treinta días a menos que deje de realizar alguna conducta concreta poco cristiana. Si el objetivo no enmienda su conducta, morirá."
+    },
+    {
+     "p" : "Castigo del Señor, 4 puntos, Ini +13, Auram. Un rayo surge de las manos del santo e inflige +35 puntos de daño al objetivo, que suele ser el que el suplicante señala en su invocación."
+    },
+    {
+     "p" : "Tragado Vivo y Enviado al Infierno, 5 puntos, Ini +3, Terram. Esta maldición, que se explica por sí sola, obliga a abrirse un abismo bajo los pies del objetivo, creando un conducto directo al Infierno por el que cae el objetivo. El abismo se vuelve a cerrar al instante después."
+    },
+    {
+     "p" : "Aterrar al Incrédulo, 2 puntos, Ini +18, Mentem. Esta maldición provoca miedo en el objetivo, haciendo que tema al santo y a su poder y obligándolo a huir al lugar seguro más cercano. Para superar este terror, que dura hasta el amanecer siguiente, hace falta una tirada de 12+ de Valiente o de otro Rasgo de Personalidad apropiado."
+    },
+    {
+     "p" : "Las Riquezas de la Tierra, 3 puntos, Ini +10, Terram. Este poder convierte de forma permanente palos y piedras en oro y piedras preciosas, con un valor total similar al del hechizo hermético El toque de Midas. Normalmente un santo usa este poder para amenazar a un seguidor y empujarlo hacia una vida más justa, recordándole que sacrifica su recompensa celestial por riquezas en el aquí y ahora."
+    },
+    {
+     "p" : "El Festín de Gusanos, 3 puntos, Ini +5, Corpus. Esta maldición hace que el cuerpo del objetivo se llene de gusanos, causando +10 de daño al principio. El objetivo debe hacer una tirada de estrés de Vitalidad contra un Factor de Dificultad de 12 o perder de forma permanente un punto de Presencia."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Diseñar santos"
+    },
+    {
+     "p" : "La lista de santos venerados por la Iglesia medieval es enorme. Tantos hombres y mujeres santos han sido honrados con la santidad que la Iglesia ha declarado el 1 de noviembre Día de Todos los Santos, una fiesta que conmemora a los cientos de santos locales que pueblan la Europa Mítica. Como es imposible enumerar siquiera los santos importantes en un libro de este tamaño, esta sección detalla reglas útiles para crear un santo."
+    },
+    {
+     "p" : "La Santísima Virgen María, la madre de Cristo, es la santa más venerada de todas. Es la santa más poderosa y tiene un Poder Divino de 100. Por debajo de ella en poder hay tres categorías de santos: santos mayores, santos de área y santos locales. Los santos mayores tienen una puntuación de Poder Divino de 75 y suelen ser apóstoles, santos del Antiguo Testamento o Padres de la Iglesia muy influyentes. Los santos mayores son venerados en toda la Europa Mítica. Los santos de área tienen un Poder Divino de unos 50 y son venerados en grandes zonas: Inglaterra, el Sacro Imperio Romano Germánico y los reinos de la Europa continental. Los santos locales son venerados por la población de una o dos poblaciones y tienen un Poder Divino de 25. Varias ciudades o aldeas pueden venerar al mismo santo local."
+    },
+    {
+     "f" : "SANTO MAYOR: Poder Divino 75"
+    },
+    {
+     "f" : "SANTO DE ÁREA: Poder Divino 50"
+    },
+    {
+     "f" : "SANTO LOCAL: Poder Divino 25"
+    },
+    {
+     "p" : "Los santos de una misma categoría suelen tener poderes parecidos. A menudo, lo único que distingue a unos santos de otros son los detalles de sus vidas y leyendas, no los milagros que obraron. La forma más fácil de que un narrador cree un santo es cambiar simplemente el nombre de uno de los santos de ejemplo que se proporcionan, adecuándolo al lugar de la saga."
+    },
+    {
+     "p" : "Los santos son criaturas Divinas, como se detalla en el capítulo sobre los Reinos del libro básico de Ars Magica, 5.ª edición. Los santos no tienen forma corpórea y no pueden ser dañados por medios físicos. Tienen muchas de las mismas Características y estadísticas, y solo difieren en los poderes y en el Poder Divino. Por lo general, a un santo se le deben dar poderes cuyo coste total en puntos para usarlos sea menor o igual a una quinta parte de su Poder Divino. Sin embargo, esto es solo una regla general, y se anima a los narradores a dar a los santos los poderes que consideren apropiados."
+    },
+    {
+     "c" : "Santo de ejemplo"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Santo (ficha de ejemplo), p. 89]"
+    },
+    {
+     "p" : "Esta plantilla sirve de base para los santos concretos de las páginas siguientes."
+    }
+   ],
+   "pags" : "89",
+   "n" : "Diseñar santos",
+   "id" : "d-disenar"
+  },
+  {
+   "pags" : "90-91",
+   "bloques" : [
+    {
+     "c" : "La Bienaventurada Virgen María"
+    },
+    {
+     "p" : "Santa patrona de los laicos en general y también de los pañeros, los cocineros, los pescadores, las monjas, la protección contra epidemias y desastres naturales, los plateros, los caballeros teutónicos, las vírgenes y las mujeres"
+    },
+    {
+     "p" : "Poder Divino: 100"
+    },
+    {
+     "p" : "Zona de veneración: toda la Europa Mítica"
+    },
+    {
+     "p" : "Poderes: Aparición, Inmunidad Celestial, Curar la Ceguera, Conceder Serenidad, El Sudario Incombustible, El Salto de los Fieles, Reprender a los Faltos de Fe, Resistir la Tentación, Enderezar a los Lisiados, El Pastor Diligente"
+    },
+    {
+     "p" : "La Bienaventurada Virgen María es la madre de Jesucristo. Es la santa más poderosa de la Europa Mítica, goza de una forma de adoración superior a la que reciben los demás santos, y su culto es el más popular de todos. Recibe muchas peticiones de ayuda porque se la considera más compasiva y misericordiosa que Cristo, ya que puede usar su influencia de madre para suavizar Sus juicios."
+    },
+    {
+     "p" : "Los ángeles anunciaron a sus padres su nacimiento, igual que su papel como madre del Hijo de Dios. Pasó los primeros catorce años de su vida recluida en el Templo del Señor, antes de ser confiada a san José, un hombre mayor y viudo. El ángel Gabriel visitó a María y le dijo que era bendita y que concebiría al Hijo de Dios. María salió de su ciudad natal, Nazaret, con su esposo y fue a Belén, donde dio a luz a Jesús en una gruta apartada. Para escapar de la persecución de Herodes, María y su familia huyeron a Egipto. No participó directamente en el ministerio de Cristo, pero estuvo presente en la Pasión. San Ambrosio escribe que María fue la primera en ver la Resurrección del Señor. Al salir de Jerusalén, María se trasladó a Éfeso y vivió allí hasta el final de su vida, cuando los ángeles la elevaron al cielo. La tumba de la Bienaventurada Virgen María está en Éfeso, igual que la casa en la que pasó sus últimos días."
+    },
+    {
+     "c" : "San Pedro, apóstol"
+    },
+    {
+     "p" : "Santo patrón de la Iglesia, los papas y los pescadores"
+    },
+    {
+     "p" : "Poder Divino: 75"
+    },
+    {
+     "p" : "Zona de veneración: Roma y toda la Europa Mítica"
+    },
+    {
+     "p" : "Poderes: Reconocimiento del Mal, Aparición, Inmunidad Celestial, Curar la Ceguera, Expulsar Demonios, Curación Masiva, Resucitar a los Muertos, Santuario de la Virginidad, Aterrar al Incrédulo, La Merced del Labrador, La Abundancia de Mañana"
+    },
+    {
+     "p" : "San Pedro fue el jefe de los apóstoles, venerado por Cristo por su convicción religiosa y testigo de la mayoría de los milagros de Cristo. Pedro fue el primer apóstol elegido por Cristo, obró incontables milagros él mismo y recibió de la mano de Cristo las llaves del Cielo, la piedra sobre la que había de edificarse la Iglesia. Pedro predicó en muchas ciudades y convirtió a miles de paganos a la fe cristiana. En Roma defendió la fe contra Simón el Mago, un hechicero al servicio del emperador Nerón. Pedro disipó repetidamente los demonios que el hechicero usaba para obrar su magia, hasta que el asunto resultó fatal cuando fueron expulsados los demonios que daban al hechicero el poder de volar. Nerón siguió sin convencerse y crucificó a Pedro, que pidió que pusieran su cruz boca abajo como último acto de humildad. Fue enterrado en Roma."
+    },
+    {
+     "c" : "San Martín de Tours"
+    },
+    {
+     "p" : "Santo patrón de los soldados, los caballos, los jinetes y los mendigos"
+    },
+    {
+     "p" : "Poder Divino: 50"
+    },
+    {
+     "p" : "Zona de veneración: Poitiers, Tours, París, Normandía y otras zonas de Francia e Italia"
+    },
+    {
+     "p" : "Poderes: Reconocimiento del Mal, Aparición, Inmunidad Celestial, Expulsar Demonios, Conceder Serenidad, Aterrar al Incrédulo, La Merced del Labrador"
+    },
+    {
+     "p" : "San Martín fue un soldado profesional, nacido en Hungría y formado en Italia. Al entrar en la ciudad de Amiens, Martín dio su capa a un mendigo y esa noche fue recompensado con una visión de Cristo vistiendo la misma capa. Martín abandonó su carrera militar y se hizo soldado de Dios, recorriendo Europa para predicar la Palabra de Dios, combatir la herejía arriana y convertir paganos. Como obispo de Tours, siguió obrando milagros y resistiendo las tentaciones de Satanás. Martín era un hombre sencillo y piadoso, que hizo muchas peregrinaciones a Roma y a otros lugares santos. Murió en el año 800 en Candes, a los 81 años. Su cuerpo fue trasladado a Tours y sepultado en un sarcófago de piedra, sobre el que se construyó una basílica. San Martín es uno de los mayores santos de Francia."
+    },
+    {
+     "c" : "San Guinefort"
+    },
+    {
+     "p" : "Santo patrón de la protección de los niños de la zona"
+    },
+    {
+     "p" : "Poder Divino: 25"
+    },
+    {
+     "p" : "Zona de veneración: una diócesis de Lyon"
+    },
+    {
+     "p" : "Poderes: Ampollas de Humildad, Conceder Serenidad, Resistir la Tentación, Enderezar a los Lisiados, Los Fieles Restablecidos"
+    },
+    {
+     "p" : "San Guinefort no era un hombre, sino un galgo. El señor y la señora del lugar habían dejado al perro a cargo de su hijo recién nacido. Durante su ausencia, una serpiente entró en el cuarto del niño. Al matar a la serpiente, el perro volcó la cuna del niño y salpicó sin querer al niño con la sangre de la serpiente. Al volver al castillo, el señor vio a su hijo inmóvil y cubierto de sangre y, pensando que el perro había atacado al niño, mató al perro. Cuando se aclaró su error, sintió una gran tristeza por su acción precipitada. Enterró a su querido galgo en un pozo y lo hizo cubrir con piedras. La población del lugar, al enterarse de la noble acción del perro, empezó a venerarlo como si fuera un mártir. La devoción de la gente fue tal que Dios se apiadó de ellos y permitió que el perro fuera aceptado entre los santos, de modo que san Guinefort pudo conceder milagros semejantes a los de un santo local corriente."
+    },
+    {
+     "c" : "San Nerio"
+    },
+    {
+     "p" : "Santo patrón de los magi cristianos"
+    },
+    {
+     "p" : "Poder Divino: 50"
+    },
+    {
+     "p" : "Zonas de veneración: alianzas concretas de la Orden de Hermes"
+    },
+    {
+     "p" : "Poderes: Aparición, Inmunidad Celestial, Ignis Domini, El Sudario Incombustible, El Salto de los Fieles"
+    },
+    {
+     "p" : "Las historias de san Nerio circulan por toda la Orden, sobre todo entre los magi cristianos que esperan promover su culto. El relato más común es que san Nerio era un magus Criamon nacido en el Tribunal de Provenza y activo por toda la Europa Mítica. Buscador del Enigma, san Nerio lo descubrió en un pozo secreto escondido en un barranco alpino. En lugar de sucumbir a la visión hipnótica del pozo, san Nerio resistió pidiendo ayuda al ángel Miguel. Bañado en la poderosa Luz del Señor, la oración de san Nerio fue atendida, y salió de las montañas convertido en un santo recién hecho y en un obrador de milagros."
+    },
+    {
+     "p" : "Las diversas historias de sus viajes son milagrosas, y muchos magi las encuentran difíciles de creer por completo. Se cuenta que, gracias a los dones Divinos que recibió de Dios, san Nerio pudo superar muchos de los límites de la magia hermética. Podía curar a los enfermos sin vis, viajar al instante de un lugar a otro y cambiar la naturaleza esencial de las cosas. Nunca perdió un Certamen, ni sus hechizos podían atravesar su protección Divina. Algunos relatos dicen que san Nerio es uno de los protectores de Arcadia, y otras leyendas cuentan sus increíbles aventuras en el Purgatorio."
+    },
+    {
+     "p" : "La historia habitual del martirio de san Nerio es que otros magi envidiaban sus poderes, sobre todo un grupo de la Casa Tremere, que acabó consiguiendo que se declarase una Marcha de magos contra san Nerio. Durante el Tribunal de Normandía de 1039, san Nerio fue martirizado en Fudarus, Domus Magna de la Casa Tytalus, por un conjunto de magos Tremere, Tytalus y Flambeau. Como su protección Divina había resistido todos los ataques, san Nerio proclamó que la Voluntad de Dios es más fuerte que los mezquinos deseos de sus compañeros magi, y salió del círculo de Inmunidad Celestial y murió. Sin embargo, las actas de las reuniones del Tribunal en Fudarus nunca mencionan este suceso. Sea como fuere como terminó su vida, Dios aceptó a san Nerio para que fuera venerado como santo."
+    },
+    {
+     "p" : "Existe un relato autobiográfico de algunos de los viajes de san Nerio; esta colección de doce rollos se encuentra en la Gran Biblioteca de Durenmar."
+    }
+   ],
+   "id" : "d-santos-ej",
+   "n" : "Santos de ejemplo"
+  },
+  {
+   "n" : "Más santos",
+   "id" : "d-mas-santos",
+   "pags" : "91",
+   "bloques" : [
+    {
+     "h" : "Más santos"
+    },
+    {
+     "p" : "Esta es una lista incompleta de santos populares en la Edad Media."
+    },
+    {
+     "c" : "Santos mayores"
+    },
+    {
+     "l" : [
+      "San Pablo, apóstol, santo patrón de Grecia",
+      "San Andrés, apóstol, santo patrón de Escocia, los pescadores y los marineros",
+      "Santiago el Mayor de Compostela, apóstol, santo patrón de España, los peregrinos y los jornaleros",
+      "San Juan Evangelista, apóstol, santo patrón de Asia Menor, la amistad y los escritores",
+      "San Mateo, apóstol, santo patrón de los recaudadores de impuestos, los contables y los banqueros",
+      "Santo Tomás, apóstol, santo patrón de la India, los arquitectos y los agrimensores",
+      "San Judas, apóstol, santo patrón de las causas perdidas",
+      "San Ambrosio, santo patrón de los obispos, el saber y las abejas",
+      "San Jerónimo, santo patrón de los eruditos"
+     ]
+    },
+    {
+     "c" : "Santos de área"
+    },
+    {
+     "l" : [
+      "San Eduardo el Confesor, santo patrón de Inglaterra",
+      "San Patricio, santo patrón de Irlanda",
+      "San Benito de Nursia, santo patrón de Europa, los monjes y los trabajadores del campo",
+      "Santo Tomás Becket, santo patrón de Canterbury",
+      "San Dionisio, santo patrón de París",
+      "San Bonifacio, santo patrón de Alemania, los cerveceros y los sastres",
+      "San Wenceslao, santo patrón de Bohemia"
+     ]
+    },
+    {
+     "c" : "Santos locales:"
+    },
+    {
+     "l" : [
+      "San Finnbarr, santo patrón de Cork",
+      "San Gilberto, santo patrón de Sempringham",
+      "San Godric, santo patrón de Durham y Finchale",
+      "San David de Tesalónica, santo patrón de Tesalónica",
+      "San Kevin, santo patrón de Dublín",
+      "San Eulogio, santo patrón de Córdoba",
+      "Santa Irene, santa patrona de Tesalónica",
+      "San Gotardo, santo patrón de Hildesheim",
+      "San Adalberto, santo patrón de Praga"
+     ]
+    }
+   ]
+  },
+  {
+   "id" : "d-personajes",
+   "n" : "Personajes cristianos",
+   "pags" : "92",
+   "bloques" : [
+    {
+     "h" : "Personajes"
+    },
+    {
+     "p" : "Se piensa que la casa de Dios es una, pero está dividida en tres: unos rezan, otros combaten y otros trabajan. Estas tres partes, que coexisten, no sufren por estar separadas: los servicios que presta una son la condición de la labor de las otras dos; cada una, a su vez, tiene el encargo de socorrer al conjunto. Así, esta triple asamblea no es menos una; y de este modo ha podido triunfar la ley y el mundo disfrutar de la paz."
+    },
+    {
+     "n" : "— Adalberón, obispo de Laón, Poema al rey Roberto, h. 1025 d. C."
+    },
+    {
+     "p" : "Lo más probable es que la mayoría de los personajes de Ars Magica sean cristianos, o al menos hayan sido bautizados como tales. Sin embargo, puede que quieras interpretar personajes más directamente implicados con la Iglesia y la fe cristiana; los distintos tipos de personajes que esto puede incluir se describen a continuación. Las plantillas de personaje que siguen pueden ayudarte a hacerlo con más facilidad, o inspirarte ideas propias, ya que se pueden modificar como convenga."
+    },
+    {
+     "p" : "A continuación se presentan varias Virtudes y Defectos nuevos, y los jugadores deberían poder adaptar muchos Defectos existentes al material de este capítulo. Por ejemplo, los herejes (o los sospechosos de herejía) podrían tomar Enemigos, Infame o Secreto Oscuro, y los magi que quieran llevar una vida cristiana podrían tener un Voto de no usar la magia pecaminosamente."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "MAYOR, HERMÉTICA",
+        "Ars Notoria"
+       ],
+       [
+        "MAYOR, HABILIDADES SOBRENATURALES",
+        "Ars Notoria"
+       ],
+       [
+        "MAYOR, MÉTODO SOBRENATURAL",
+        "Música Sagrada"
+       ],
+       [
+        "MAYOR, ESTATUS SOCIAL",
+        "Clérigo Mayor"
+       ],
+       [
+        "MENOR, ESTATUS SOCIAL",
+        "Hermano Capellán"
+       ],
+       [
+        "MENOR, ESTATUS SOCIAL",
+        "Hermano Caballero"
+       ],
+       [
+        "MENOR, ESTATUS SOCIAL",
+        "Hermano Sargento"
+       ],
+       [
+        "MENOR, ESTATUS SOCIAL",
+        "Cura Oriental"
+       ]
+      ],
+      "t" : "Nuevas Virtudes cristianas",
+      "cab" : [
+       "Categoría",
+       "Virtud"
+      ]
+     }
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Categoría",
+       "Defecto"
+      ],
+      "filas" : [
+       [
+        "MAYOR, HERMÉTICO",
+        "Votos monásticos (hermético)"
+       ],
+       [
+        "MAYOR, HISTORIA",
+        "Excomulgado"
+       ],
+       [
+        "MAYOR, HISTORIA",
+        "Pagano"
+       ],
+       [
+        "MAYOR, HISTORIA",
+        "Sin Bautizar"
+       ],
+       [
+        "MAYOR, SOBRENATURAL",
+        "Pagano"
+       ],
+       [
+        "MENOR, ESTATUS SOCIAL",
+        "Monje Fallido"
+       ],
+       [
+        "MENOR, ESTATUS SOCIAL",
+        "Cristiano Nuevo"
+       ]
+      ],
+      "t" : "Nuevos Defectos cristianos"
+     }
+    },
+    {
+     "tabla" : {
+      "t" : "Habilidades",
+      "filas" : [
+       [
+        "ACADÉMICA",
+        "Ars Notoria*"
+       ],
+       [
+        "ARCANA",
+        "Ars Notoria*"
+       ],
+       [
+        "SOBRENATURAL",
+        "Ars Notoria*"
+       ],
+       [
+        "SOBRENATURAL",
+        "Música Sagrada*"
+       ]
+      ],
+      "cab" : [
+       "Tipo",
+       "Habilidad"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Virtudes"
+    },
+    {
+     "c" : "Ars Notoria"
+    },
+    {
+     "n" : "Mayor, Hermética, Habilidad Sobrenatural"
+    },
+    {
+     "p" : "Al estudiar una de las copias del Libro de Salomón has aprendido el Arte Notoria y puedes recitar las diversas oraciones posibles mediante esos secretos, llamadas los Anillos de Salomón. Obtienes la Habilidad Sobrenatural Ars Notoria 1. Debes tener una puntuación de 4 en Artes Liberales, Latín, Griego, Hebreo y Caldeo, y si coges esta Virtud al crear el personaje, debes tener el Don y ser un magus hermético o tener el Estatus Social de Magister in Artibus, Clérigo o Sacerdote. Recibes 50 puntos de experiencia para ayudarte a alcanzar los requisitos de idiomas, que reflejan la ayuda de diversos maestros que recibiste durante tu aprendizaje o tus días de estudiante."
+    },
+    {
+     "p" : "Consulta Ars Notoria, más adelante en este capítulo, para más información sobre este antiguo arte."
+    },
+    {
+     "c" : "Hermano Capellán"
+    },
+    {
+     "n" : "Menor, Estatus Social"
+    },
+    {
+     "p" : "Eres un sacerdote de una orden de cruzada, que es como los demás sacerdotes salvo que el Voto que se te exige debe incluir obediencia y pobreza, además de castidad. Fuera de tu orden solo respondes ante el papa. Puedes comprar Habilidades Académicas al crear el personaje. Llevas el símbolo distintivo de tu orden en la sobrevesta, que suele ser de color verde."
+    },
+    {
+     "c" : "Hermano Caballero"
+    },
+    {
+     "n" : "Menor, Estatus Social"
+    },
+    {
+     "p" : "Eres un caballero de una orden santa de cruzada, y tu deber es estar preparado para combatir al infiel en cualquier momento. Has hecho voto perpetuo de obediencia, pobreza y castidad, y solo respondes ante tus superiores y ante el papa. A menos que seas Pobre, puedes tener armas y armadura de gran calidad y dos caballos. Puedes tomar Habilidades Académicas y Marciales al crear el personaje. Llevas el símbolo de tu orden en tu sobrevesta distintiva, que suele ser de un blanco puro (templarios, hospitalarios) o de color dorado (caballeros teutónicos)."
+    },
+    {
+     "c" : "Hermano Sargento"
+    },
+    {
+     "n" : "Menor, Estatus Social"
+    },
+    {
+     "p" : "Eres miembro de una orden de cruzada, pero no caballero ni noble. Has hecho voto perpetuo de obediencia, pobreza y castidad, pero puede que no se te exija con tanto rigor como a un hermano caballero. Solo respondes ante tus superiores en la orden y ante el papa. A menos que seas Pobre, puedes tener armas y armadura de gran calidad y dos caballos. También puedes tomar Habilidades Marciales al crear el personaje. Llevas el símbolo distintivo de tu orden en la sobrevesta, que suele ser de color negro o gris."
+    },
+    {
+     "c" : "Cura Oriental"
+    },
+    {
+     "n" : "Menor, Estatus"
+    },
+    {
+     "p" : "Esta Virtud es igual que Sacerdote del libro básico de Ars Magica, 5.ª edición, salvo que el Voto de celibato no es necesariamente obligatorio. Se supone que los sacerdotes orientales no se casan una vez ordenados, pero quienes ya están casados pueden seguir oficiando los sacramentos."
+    },
+    {
+     "c" : "Música Sagrada"
+    },
+    {
+     "n" : "Mayor, Método Sobrenatural"
+    },
+    {
+     "p" : "Esta Virtud te da Música Sagrada 1, una Habilidad Sobrenatural que funciona como Meditación y te permite obtener perspicacia divina mediante la música. Debes interpretar una canción usando tu Presencia + Música y luego usar tu Percepción para interpretar las sensaciones que experimentas. Esta Habilidad la enseñan sobre todo los Cantores (véase Instruments of God, Holy Methods and Traditions)."
+    },
+    {
+     "c" : "Clérigo Mayor"
+    },
+    {
+     "n" : "Mayor, Estatus Social"
+    },
+    {
+     "p" : "Eres el presbítero, arcipreste u obispo de una diócesis, o el abad de un monasterio. Tienes un prestigio considerable, además de mucha autoridad espiritual."
+    },
+    {
+     "p" : "Por tu influencia, eres una figura vital de la comunidad local, con autoridad directa sobre los sacerdotes de la diócesis o del monasterio e influencia sobre figuras seculares como aristócratas poderosos o mercaderes ricos."
+    },
+    {
+     "p" : "Como obispo, puedes ordenar sacerdotes, consagrar altares e iglesias, excomulgar a quienes rompan con la Iglesia y decretar el interdicto dentro de tu sede."
+    },
+    {
+     "p" : "Tienes una Reputación, buena o mala, de nivel 4 en la comunidad y dentro de la Iglesia. También tienes acceso a recursos, sirvientes y ayuda considerables, aunque no a tiempo extra, a menos que compres también la Virtud Mayor Rico (en cuyo caso eres una de las personas más ricas de la Europa Mítica). Es probable que tengas una red de seguidores y partidarios, aunque debes comprar Virtudes o Defectos aparte para representarla. Combinada con Influencia Política, esta Virtud significa que controlas una diócesis o abadía particularmente influyente, como una gran ciudad."
+    },
+    {
+     "p" : "Debes tomar la Virtud Menor Sacerdote o el Defecto Mayor Votos monásticos antes de tomar la Virtud Clérigo Mayor."
+    }
+   ],
+   "pags" : "92-93",
+   "n" : "Virtudes cristianas",
+   "id" : "d-virtudes"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Defectos"
+    },
+    {
+     "c" : "Excomulgado"
+    },
+    {
+     "n" : "Mayor, Historia"
+    },
+    {
+     "p" : "Por tus crímenes contra Dios y la Iglesia, has sido expulsado de tu fe, lo que anula tu bautismo y te aparta de tu comunidad religiosa. Tienes mala reputación de nivel 3 dentro de la Iglesia y no puedes beneficiarte de los sacramentos."
+    },
+    {
+     "c" : "Monje Fallido"
+    },
+    {
+     "n" : "Menor, Estatus"
+    },
+    {
+     "p" : "Fuiste en otro tiempo miembro de una orden de clausura, pero te expulsaron por algún gran pecado o por una incompetencia manifiesta, o quizá huiste y tu abad podría permitirte volver tras un castigo adecuado. Por eso tienes mala reputación de nivel 2 en la zona y dentro de la Iglesia. Ya no tienes que observar tus votos monásticos de pobreza, castidad y obediencia, aunque aún puedes practicarlos porque quizá estén arraigados en tu naturaleza. Puedes tomar Habilidades Académicas al crear el personaje."
+    },
+    {
+     "p" : "Los personajes femeninos pueden tomar este Defecto como Monja Fallida."
+    },
+    {
+     "c" : "Votos monásticos (hermético)"
+    },
+    {
+     "n" : "Mayor, Hermético"
+    },
+    {
+     "p" : "Has hecho votos de pobreza, castidad y obediencia a un superior religioso, lo que significa que no puedes poseer vis y solo debes poseer objetos mágicos funcionales. No puedes casarte, y muchos magi podrían interpretar que eso te impide ligar un familiar. Debes hacer lo que tu maestro te ordene al servicio de tu orden, aunque a cambio puedes esperar ayuda y asistencia cuando la necesites."
+    },
+    {
+     "c" : "Pagano"
+    },
+    {
+     "n" : "Mayor, Sobrenatural, Historia"
+    },
+    {
+     "p" : "No sigues las enseñanzas de la Iglesia y nunca has sido bautizado. Esto suele disgustar a quienes ostentan la autoridad en la Europa Mítica y asusta a la gente común que se entera. No observas las fiestas cristianas y procuras evitar a los clérigos y al Dominio. Por la razón que sea, no puedes fingir que sigues a la sociedad: podrías sufrir graves consecuencias sobrenaturales si tomas la Comunión o aparentas adorar a Cristo. Puedes empezar con Conocimiento Mágico o Conocimiento Feérico, según los detalles de tu fe."
+    },
+    {
+     "c" : "Sin Bautizar"
+    },
+    {
+     "n" : "Mayor, Historia"
+    },
+    {
+     "p" : "Eres un cristiano que nunca ha sido bautizado, por el motivo que sea, quizá porque tienes algún tipo de trasfondo sobrenatural que la ceremonia podría deshacer; muchos magi creen que el bautismo perjudica el Don. Tu fe es lo bastante importante para ti como para que sigas esforzándote por ser virtuoso y asistiendo a misa, aunque no te beneficias de los sacramentos. La mayoría de la gente común que lo descubre te teme y te evita."
+    },
+    {
+     "h" : "Habilidades"
+    },
+    {
+     "c" : "Ars Notoria*"
+    },
+    {
+     "p" : "Has memorizado oraciones y rituales divinos transmitidos desde el rey Salomón que te permiten realizar una especie de magia divina. Especialidades: durante una estación determinada, un anillo concreto. (Académica, Arcana, Sobrenatural)"
+    },
+    {
+     "c" : "Música Sagrada*"
+    },
+    {
+     "p" : "Esta Habilidad se asocia al Método Sagrado de la Meditación y te permite alcanzar un estado mental sobrenatural alabando a Dios con la música. Debes cantar una canción devota, haciendo una tirada de Presencia + Música contra un Factor de Dificultad que depende de las circunstancias. Si tienes éxito, usa tu Presencia para determinar el efecto. Si te distraen durante el ritual, debes hacer una tirada de Concentración para mantener la concentración."
+    },
+    {
+     "p" : "Especialidades: con un efecto determinado, cantar ante un público, afectar a una persona concreta. (Método Sagrado)"
+    }
+   ],
+   "pags" : "93",
+   "n" : "Defectos y Habilidades cristianos",
+   "id" : "d-defectos"
+  },
+  {
+   "n" : "Tradiciones: los Cantores y el Priorato de San Nerio",
+   "id" : "d-tradiciones",
+   "pags" : "93-94",
+   "bloques" : [
+    {
+     "h" : "Tradiciones"
+    },
+    {
+     "c" : "Tradición sagrada: los Cantores"
+    },
+    {
+     "n" : "Habilidades favoritas: Bendición, Música Encantadora, Música Sagrada, Intervención"
+    },
+    {
+     "p" : "Uno de los aspectos más conmovedores y espirituales de las ceremonias cristianas es la música. En las grandes festividades, la iglesia se llena de voces alzadas en devoción a Dios, y el acto se convierte en un espectáculo de sonido. La oración mediante himnos es una práctica extendida en todos los rincones de la fe en Europa, sobre todo en las abadías y catedrales, donde los residentes cantan los oficios cada pocas horas, y muchos cristianos contemplan en privado la belleza y la gracia de Dios cantando melodías suaves y piadosas que arrullan al oyente hasta sumirlo en un estado bendito."
+    },
+    {
+     "p" : "Los Cantores son una tradición principalmente cristiana dedicada a adorar a Dios mediante la música y, a través de ella, a difundir Su misericordia y Su amor entre los demás. Se dice que las canciones de un verdadero Cantor son cautivadoras, y que se asemejan en poder a Música Encantadora. Como todos los buenos cristianos, se esfuerzan por practicar la fe, la esperanza y la caridad en todo momento y por encarnar las virtudes cardinales como ejemplo piadoso para los demás. Suelen reunirse en grandes ciudades o en las grandes abadías y están inseparablemente unidos a la Iglesia."
+    },
+    {
+     "p" : "Como la música es para ellos algo tan sagrado, los Cantores suelen oponerse a las canciones obscenas y estridentes que cantan la gente común y los juglares de la época. Creen que es un error usar los dones de Dios de esa manera: la música debe ser sagrada, dar gracias a Dios y alabar Su bondad, no fomentar la maldad, el engaño y la burla. Como su música sagrada produce efectos divinos milagrosos, temen que la música vil invoque los poderes del Diablo. Por eso los Cantores suelen evitar a los cantantes ajenos a su tradición y no suelen actuar de forma espontánea sin buen motivo."
+    },
+    {
+     "c" : "Societas sagrada: el Priorato de San Nerio"
+    },
+    {
+     "n" : "Habilidades favoritas: Magia Sagrada, Intervención, Premoniciones, Pureza"
+    },
+    {
+     "p" : "Nerio fue un magus francés de la Casa Criamon que muchos creen que se convirtió en santo al morir, y aunque no ha sido canonizado, a menudo se le considera el «santo patrón» de la Orden de Hermes. Hay muchos relatos y mitos de sus hazañas en la tradición hermética: de su fama de ave de mal agüero capaz de predecir dónde golpearía la desgracia, o de su actitud rebelde hacia la Iglesia y sus opiniones poco ortodoxas sobre la liturgia, o de su manto mágico que le permitía caminar durante días sin necesidad de comida. Sus memorias aún circulan entre los magi que se cuestionan la moralidad de la magia y consideran emprender el camino hacia Dios, y hay varios objetos mágicos por toda Europa que parecen ser reliquias suyas."
+    },
+    {
+     "p" : "Los seguidores del Priorato de San Nerio (los neriusianos, para abreviar) buscan convencer a la Iglesia latina de que reconozca la santidad de su epónimo, mientras mantienen en secreto su pertenencia a la Orden de Hermes y evitan la persecución por sus creencias poco habituales. Estas incluyen la tolerancia religiosa hacia las bestias mágicas y los seres feéricos, que sostienen que tienen almas racionales, y que el Jardín del Edén es Arcadia, donde fue creada toda la humanidad. Son una orden monástica que sigue una versión modificada de la Regla benedictina que deja tiempo para el estudio y el trabajo de laboratorio, y han empezado hace poco a adaptarse al movimiento franciscano, que les permite viajar y vivir entre otros magi. Todos los neriusianos toman el Defecto Votos monásticos (hermético)."
+    },
+    {
+     "p" : "Los neriusianos conservan copias de varios hechizos sagrados que su patrón inventó o descubrió, y los enseñan a otros miembros de su tradición. Muchos de estos hechizos tienen raíces en el cristianismo primitivo, y uno de ellos, El Portal Neriusiano, se cree que fue enseñado a Nerio por el ángel Samuil. El Priorato guarda el libro que contiene la copia original de este ritual singular en su casa central, en algún lugar de las montañas del norte de Italia, y se dice que es una poderosa reliquia."
+    },
+    {
+     "c" : "El Portal Neriusiano (CrVI65)"
+    },
+    {
+     "n" : "A: Toque, D: Solar, O: Círculo, Ritual"
+    },
+    {
+     "p" : "Este rito sagrado crea una regio terrestre menor de nivel 1 y una sola capa alrededor del personaje santo que lo realiza, que lo oculta en la práctica del mundo mundano. «Eleva» el área delimitada por un círculo fuera del reino mundano mientras dura el hechizo. Al área del interior del círculo solo se puede acceder con las reglas de las regiones (Ars Magica, 5.ª edición, p. 189-190), aunque el personaje que usa este poder puede entrar y salir a voluntad. En el reino mundano solo es visible el círculo trazado, pero por lo demás parece vacío."
+    },
+    {
+     "p" : "Este hechizo usa Pureza e Intervención para el lanzamiento ceremonial. Las leyendas cuentan que el efecto se usó durante las persecuciones de Diocleciano, en el siglo III, para ocultar a los cristianos de los soldados romanos, y se dice que Nerio desarrolló una variante mayor de este hechizo que le permitía viajar a través de su regio hasta el reino empíreo y regresar a la tierra en un lugar distinto."
+    },
+    {
+     "n" : "(Base 50, +1 Toque, +2 Solar)"
+    }
+   ]
+  },
+  {
+   "pags" : "94",
+   "bloques" : [
+    {
+     "h" : "Compañeros míticos: Perfecti"
+    },
+    {
+     "p" : "Los Perfecti y sus seguidores, los cátaros, son un grupo de hombres y mujeres santos que surgió en el sur de Francia en los siglos XII y XIII. Se consideran cristianos, pero profesan una doctrina dualista contraria a las prácticas romanas. Creen que el mundo físico y el cuerpo son perversos y malvados, mientras que el mundo inmaterial y espiritual de Dios y del alma es bueno y santo. Niegan la encarnación de Cristo y condenan el matrimonio, y mantienen su pureza física extinguiendo todos sus deseos sexuales y subsistiendo con una dieta básicamente vegetariana."
+    },
+    {
+     "p" : "Virtudes y Defectos requeridos: los Perfecti deben empezar con Enemigos (la Iglesia) como Defecto Mayor de Historia. También empiezan con las siguientes Virtudes:"
+    },
+    {
+     "l" : [
+      "Perfecto (Virtud de compañero mítico)",
+      "Pureza",
+      "Clarividencia",
+      "Trascendencia"
+     ]
+    },
+    {
+     "p" : "Esto les deja siete puntos de Defectos, que pueden gastarse para permitir un total de catorce puntos más de Virtudes."
+    },
+    {
+     "p" : "Puntuaciones mínimas de Habilidad: los personajes Perfecti deben gastar 50 de sus puntos de experiencia iniciales para alcanzar estas puntuaciones en las siguientes Habilidades:"
+    },
+    {
+     "l" : [
+      "Conocimiento de la Iglesia 1",
+      "Concentración 1",
+      "Conocimiento del Dominio 1",
+      "Pureza 2",
+      "Teología 2",
+      "Trascendencia 2"
+     ]
+    },
+    {
+     "p" : "Aunque estas incluyen Habilidades Arcanas y Académicas, el personaje debe comprar las Virtudes apropiadas para tomar otras Habilidades de estos tipos. El resto de los puntos de experiencia del personaje pueden gastarse como el jugador considere oportuno."
+    }
+   ],
+   "id" : "d-perfecti",
+   "n" : "Compañero mítico: Perfecti"
+  },
+  {
+   "pags" : "94-95",
+   "bloques" : [
+    {
+     "h" : "Plantillas de grogs"
+    },
+    {
+     "p" : "Los grogs cristianos probablemente asisten a los oficios religiosos con regularidad, tan a menudo como se lo permiten sus señores herméticos. Quizá sea porque nacieron en una parroquia religiosa y tienen familia que espera que vuelvan a casa, o porque son piadosos y se preocupan por sus almas inmortales. Combatir al servicio de los magi puede ser una vocación difícil de explicar a sus confesores, y esto puede ser una fuente de historias interesantes si la alianza entra en conflicto con la Iglesia."
+    },
+    {
+     "c" : "Diácono"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Diácono, p. 94]"
+    },
+    {
+     "p" : "Notas: El diácono ayuda al párroco preparando el altar, cuidando de que la congregación esté en orden y llevándole los utensilios necesarios para los sacramentos. Lee en voz alta la Biblia cuando se lo piden y, si el sacerdote está enfermo, se encarga del sermón leyendo una homilía de alguno de los Padres de la Iglesia. Goza de un favor especial en la congregación y, por eso, se ha vuelto bastante engreído."
+    },
+    {
+     "c" : "Monja curiosa"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Monja curiosa, p. 95]"
+    },
+    {
+     "p" : "Notas: La monja curiosa perteneció a un convento de la zona, pero la abadesa le daba a menudo permiso para recorrer las tierras de alrededor en busca de hierbas y para cuidar a enfermos y heridos. Tiene una habilidad asombrosa para encontrar plantas de virtud especial y para mantenerse lejos de las cosas impuras. Tampoco puede resistirse a investigar lo extraño y lo arcano. Las maravillas de una alianza hermética la han apartado para siempre de la Iglesia: ha roto sus votos de obediencia y nunca volverá. Ayuda a los magi con su oficio y metiéndose en los asuntos de los demás grogs."
+    },
+    {
+     "c" : "Guerrero piadoso"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Guerrero piadoso, p. 95]"
+    },
+    {
+     "p" : "Notas: El guerrero piadoso lucha cuando se le ordena, pero su sentido del deber le impide comportarse sin honor en el campo de batalla, y como prefiere no derramar sangre lucha con una maza. Lleva un collar en forma de cruz, que es una reliquia de un santo que lo protege del daño. Va a la iglesia al menos una vez al año, más a menudo si se lo permiten, y puede que intente convencer a los demás grogs de que corrijan sus pecados."
+    }
+   ],
+   "id" : "d-grogs",
+   "n" : "Plantillas de grogs cristianos"
+  },
+  {
+   "pags" : "95-96",
+   "bloques" : [
+    {
+     "h" : "Plantillas de compañeros"
+    },
+    {
+     "p" : "Los personajes compañeros pueden vivir en la alianza, pero lo más probable es que sean forasteros con fuertes vínculos con los magi. Así, los personajes asociados de algún modo con la Iglesia tienen dos amos, pues a menudo tratan con la Orden, pero también están atados a su institución eclesiástica. Mantener este equilibrio entre su piedad y su sociedad es probablemente su mayor dificultad."
+    },
+    {
+     "c" : "Sacerdote bizantino"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Sacerdote bizantino, p. 95]"
+    },
+    {
+     "p" : "Notas: Al sacerdote bizantino le caben dos puntos más de Virtudes y Defectos. Nació en Constantinopla y encontró su vocación en la Iglesia muy joven. A los 15 años había empezado a estudiar para el sacerdocio cuando la ciudad fue invadida, y a duras penas pudo huir de las llamas y el saqueo. Hoy está ordenado y casado, pues la Iglesia de Oriente permite que los hombres casados sean sacerdotes, pero debe muchos favores a quienes lo ayudaron en los años siguientes, sobre todo a la familia de su mujer."
+    },
+    {
+     "c" : "Caballero templario"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Caballero templario, p. 96]"
+    },
+    {
+     "p" : "Notas: El caballero templario ha jurado no tener bienes propios. Una cicatriz terrible le recorre un lado de la cara, recuerdo de una escaramuza desafortunada en Tierra Santa. Ha vuelto para ayudar a cuidar de los intereses europeos de la orden, aunque al entrar en la Iglesia se distanció de su familia. Le encanta luchar y entra en combate siempre que puede. Tampoco se resiste a la buena vida, y anima a sus vecinos ricos a costear su vicio apoyando sus empresas con su destreza en las armas. Le caben tres Virtudes y Defectos más."
+    },
+    {
+     "c" : "Maestro franciscano"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Maestro franciscano, p. 96]"
+    },
+    {
+     "p" : "Notas: El maestro franciscano estudió en la universidad y se graduó como Magister in Artibus, pero era muy pobre y en esos años acumuló más deudas de las que podría pagar nunca. Por eso entró en la orden franciscana, jurando una vida de obediencia, castidad y, sobre todo, pobreza. Así puede seguir enseñando, aunque tiene planes mayores: ha oído rumores de hombres y mujeres de la Europa Mítica que aún practican antiguos rituales paganos. Cree que puede convertir a cualquiera al cristianismo si pasa el tiempo suficiente con él. Cuando descubra la Orden de Hermes, habrá hallado su verdadero propósito y hará lo posible por mostrarles su error."
+    }
+   ],
+   "n" : "Plantillas de compañeros cristianos",
+   "id" : "d-companeros"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Ars Notoria"
+    },
+    {
+     "p" : "Dios respondió a Salomón: «Porque esto estuvo en tu corazón, y no has pedido posesiones, riquezas, honra ni la vida de los que te aborrecen, y ni siquiera has pedido larga vida, sino que has pedido para ti sabiduría y conocimiento para gobernar a mi pueblo, sobre el cual te he hecho rey, sabiduría y conocimiento te son concedidos…»"
+    },
+    {
+     "n" : "2 Crónicas 1:11-12"
+    },
+    {
+     "p" : "Mucho antes de Bonisagus, el rey Salomón fue el mago más poderoso de los tiempos antiguos. Para aumentar la magia de la que ya disponía, Salomón pidió a Dios conocimiento y sabiduría, en lugar de pedir rayos mágicos o el poder de desatar enjambres de alimañas sobre sus enemigos. Dios respondió a las plegarias de Salomón y envió al ángel Miguel para concederle conocimiento instantáneo y sabiduría Divina."
+    },
+    {
+     "p" : "Apolonio, el más fervoroso discípulo de Salomón, registró los procedimientos exactos que conceden este conocimiento divino: una combinación de figuras arcanas y oraciones mágicas, llamada Ars Notoria o Arte Notoria. Combina recitaciones mágicas y complejas figuras geométricas con oraciones devocionales. Las fórmulas individuales se llaman notae (notas) y las oraciones se llaman orationes. Combinadas, forman anillos, o niveles de sabiduría. Recitar estas oraciones confiere pericia en las artes académicas y virtudes concedidas por la divinidad."
+    },
+    {
+     "p" : "Existen copias del texto de Apolonio. Los lectores Dotados que dominan los complejos anillos pueden alcanzar la sabiduría Divina. El Ars Notoria tiene sus detractores, sobre todo clérigos que afirman que no es más que brujería. Pero el Arte Notoria es un arte más elevado, que se ocupa de algo más que de la mera expulsión de las alimañas domésticas o de convocar chorros de viento para que el hechicero surque el aire. Por su elevado fin, la Iglesia considera que el Ars Notoria opera dentro de la voluntad de Dios, a diferencia de las Artes Herméticas, cuyo estatus es debatido por los teólogos. A principios del siglo XIII, el Ars Notoria se considera santo y no contrario a la comprensión que la Iglesia tiene de la magia."
+    },
+    {
+     "p" : "El Ars Notoria forma parte de una tradición cristiana mística y solo está al alcance de los creyentes cristianos. Aunque tanto el judaísmo como el islam honran a Salomón, Apolonio vinculó firmemente el Arte Notoria con las creencias cristianas, y pide expresamente estos dones mágicos al Dios de los cristianos."
+    }
+   ],
+   "pags" : "97",
+   "n" : "Ars Notoria: Salomón y el Arte Notoria",
+   "id" : "d-notoria"
+  },
+  {
+   "id" : "d-an-texto",
+   "n" : "Ars Notoria: hallar y estudiar el texto",
+   "pags" : "97-98",
+   "bloques" : [
+    {
+     "h" : "Hallar un texto"
+    },
+    {
+     "p" : "El Ars Notoria está escrito en libros titulados «El Libro de Salomón» y «Las Llaves de Salomón». Aunque existen copias, son raras. Se sospecha que hay ejemplares en la Universidad de París, en la judería de Jerusalén y en la biblioteca del obispo de Armagh, en Irlanda, un baluarte de la cristiandad desde el siglo V. Nadie sabe cuántas copias de los textos hay en total. El primer paso para aprender el Arte Notoria es encontrar una de ellas."
+    },
+    {
+     "p" : "Un jugador interesado debe pedir a su narrador que cree una aventura centrada en la búsqueda de una copia del texto. Los lugares donde se sospecha que existen son un buen punto de partida. El texto es difícil de copiar y tendrás que tratar con sus actuales propietarios para poder consultar su ejemplar. Ninguno de ellos desea desprenderse de tan valioso tomo, y ese conflicto daría pie a una excelente historia."
+    },
+    {
+     "p" : "De forma menos entretenida, puedes dedicar una sola estación a buscar una copia del Ars Notoria. Haz una tirada de Inteligencia + Conocimiento del Dominio + dado de estrés contra un Factor de Dificultad de 21. Si tienes éxito, encuentras una copia del libro. Si pifias, viajas a un lugar lejano y descubres un libro distinto, cuyo contenido decide tu narrador. Quizá sea un manuscrito religioso menor que favorezca una herejía vigente, o tal vez una insidiosa añagaza demoníaca oculta en un manuscrito de apariencia inofensiva."
+    },
+    {
+     "f" : "HALLAR UNA COPIA DEL ARS NOTORIA: Inteligencia + Conocimiento del Dominio + dado de estrés contra un Factor de Dificultad de 21"
+    },
+    {
+     "h" : "Estudiar el texto"
+    },
+    {
+     "p" : "Con el libro en las manos, el estudio del Ars Notoria es complicado porque está escrito en cuatro lenguas: latín, griego, hebreo y caldeo, una antigua lengua aramea. El lector necesita un 4 en cada idioma para leer el libro con exactitud. Además, cada lengua usa un alfabeto distinto, de modo que el lector también debe tener una puntuación de al menos 4 en Artes Liberales. Hablar estas cuatro lenguas es vital: traducir las oraciones y las notae a una sola lengua alteraría la naturaleza del tomo y destruiría su magia."
+    },
+    {
+     "p" : "Para quien no tiene el Don, el libro contiene oraciones mágicas y extrañas figuras geométricas compuestas de numerales romanos, cabezas de animales fantásticas, imágenes deformadas de hombres, representaciones del Árbol de la Vida y varios patrones de círculos y nudos entrelazados. Los distintos pasajes alaban a Dios, a Salomón, a las diversas facultades de una mente instruida y a las artes liberales y mecánicas. Parece un breviario extraño, algo poco ortodoxo pero apenas herético."
+    },
+    {
+     "p" : "Los lectores Dotados captan la verdadera intención del libro al darse cuenta de que las diversas fórmulas pueden memorizarse y recitarse. Las oraciones del Ars Notoria están mucho más estructuradas que los rituales herméticos corrientes y deben recitarse en momentos concretos del año. Los beneficios Divinos del Ars Notoria están al alcance tanto de los Dotados herméticos como de los no herméticos. El texto del Ars Notoria se trata como un tractatus de Calidad 20. Esta alta Calidad se debe al talento como autor de Apolonio y a la inspiración Divina de Dios. Para un lector no Dotado, la materia del texto es Conocimiento del Dominio. Un lector Dotado, en cambio, puede leerlo por lo que es, los secretos de Salomón, e intentar aprender la Habilidad sobrenatural Ars Notoria siguiendo las reglas normales para aprender una Habilidad sobrenatural (Ars Magica 5th Edition, p. 166). Si lo consigue, el lector obtiene la Virtud sobrenatural Ars Notoria y una puntuación de 1 en Ars Notoria. Si el total de estudio del lector Dotado es demasiado bajo para aprender el Ars Notoria, ha fracasado en su intento y ha malgastado su estación."
+    },
+    {
+     "p" : "La única forma de aprender el Ars Notoria por primera vez es a partir de una copia de este texto. Esto dificulta que los magi herméticos avanzados lo aprendan. Los magi que desean aprender el Arte Notoria suelen tomar esa decisión al principio de su carrera. Unos pocos tienen la suerte de estudiar el texto durante su aprendizaje, aunque es raro. En la mayoría de las sagas, el practicante más típico del Ars Notoria será un académico o clérigo Dotado que, de algún modo, ha logrado hacer carrera pese a los problemas sociales de su Don."
+    },
+    {
+     "p" : "Los jugadores que deseen que sus personajes empiecen la partida con el Ars Notoria deben tomarla como Virtud sobrenatural Mayor. El personaje debe ser Dotado, y solo los magi, los académicos y los clérigos pueden empezar el juego con esta Virtud (véase Virtudes y Defectos, más arriba)."
+    },
+    {
+     "c" : "Estudio posterior"
+    },
+    {
+     "p" : "El Ars Notoria es una Habilidad y puede aumentarse mediante el estudio como de costumbre. Existen glosas del texto básico, tanto summae como tractatus, escritas por practicantes para uso de sus compañeros. En general, estos textos no contienen nuevos anillos de Salomón, sino observaciones personales y comentarios sobre los rituales existentes. Aunque estas glosas son útiles para aumentar la comprensión del Arte Notoria, no bastan para aprender la Habilidad por primera vez."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Los Anillos de Salomón"
+    },
+    {
+     "p" : "El Arte Notoria combina oraciones y notae en anillos. Las oraciones deben recitarse en su combinación original de lenguas y en momentos concretos del año. El aspirante debe ayunar y vivir devotamente, siguiendo todas las prácticas cristianas, antes de recitar cualquiera de los anillos. El Arte Notoria tiene siete anillos de sabiduría en total, clasificados en niveles del 1 al 7."
+    },
+    {
+     "p" : "Los anillos se basan en la puntuación de recitación de una persona:"
+    },
+    {
+     "f" : "PUNTUACIÓN DE RECITACIÓN: Inteligencia + Ars Notoria + modificador"
+    },
+    {
+     "p" : "Tu puntuación de recitación se ve modificada por varios factores. Vivir con castidad y devoción y confiar en Dios aumenta tu puntuación de recitación, mientras que desconfiar de Dios y comportarte de forma egoísta la reduce. Los modificadores se basan en tu conducta durante la estación anterior a empezar las oraciones del anillo deseado. Recibes bonificaciones o penalizaciones asociadas a tus Rasgos de Personalidad, según hayas actuado o no de acuerdo con ellos. Tu narrador es el árbitro final a la hora de decidir qué bonificaciones y penalizaciones se aplican."
+    },
+    {
+     "p" : "Al recitar un anillo, el éxito se determina por el total de recitación de la persona, que es su puntuación de recitación más un dado de estrés. El Factor de Dificultad necesario para tener éxito depende del nivel del anillo y de la duración deseada de su beneficio. Si tu total de recitación iguala o supera el Factor de Dificultad, tus recitaciones han tenido éxito y recibes los efectos del anillo. Si fallas, puedes intentarlo la estación siguiente. Si pifias, se te ha juzgado indigno. El narrador tiene amplia libertad para asignar las consecuencias de una pifia en el Ars Notoria, que pueden incluir la pérdida de puntos de experiencia en la Habilidad Ars Notoria iguales al Factor de Dificultad buscado, un Defecto Menor que debe expiarse antes de que desaparezca, la pérdida de los beneficios del Ars Notoria que ya tengas, o un período de tiempo durante el cual no puedes realizar más oraciones."
+    },
+    {
+     "p" : "El Factor de Dificultad necesario para tener éxito varía según la oración, su duración deseada y los éxitos anteriores. Es más difícil recitar una oración por primera vez que en las recitaciones sucesivas de la misma oración. Una vez que has recitado con éxito un anillo, has comprendido por completo las notae y oraciones místicas que implica y has aprendido a recitarlo. Esto hace que las recitaciones posteriores de ese anillo sean más fáciles y requieran menos tiempo."
+    },
+    {
+     "f" : "PRIMERA RECITACIÓN DE UN ANILLO DEL ARS NOTORIA: Factor de Dificultad = 6 + 3 veces el nivel del anillo + 1 por estación de duración deseada"
+    },
+    {
+     "f" : "RECITACIONES POSTERIORES DE UN ANILLO CONOCIDO DEL ARS NOTORIA: Factor de Dificultad = 3 + 3 veces el nivel del anillo + 1 por estación de duración deseada"
+    },
+    {
+     "p" : "La primera recitación del grupo de oraciones que componen un anillo de Salomón lleva una estación entera, lo que incluye los requisitos de meditación necesarios y los días de descanso que exige un esfuerzo tan agotador. Algunas de las recitaciones deben realizarse en estaciones concretas, mientras que otras pueden hacerse en cualquier estación. Las recitaciones futuras de un anillo conocido no llevan tanto tiempo: realizar una oración que ya has recitado antes lleva 10 días menos tu puntuación en Ars Notoria. Sea cual sea tu puntuación en Ars Notoria, recitar una oración lleva al menos un día completo."
+    },
+    {
+     "p" : "Los anillos de Salomón deben aprenderse en orden consecutivo. Debes recitar el primer anillo antes del segundo, y así sucesivamente hasta haber recitado con éxito todas las oraciones. Sin embargo, es muy probable que los beneficios de un anillo de nivel inferior se disipen antes de que aprendas el siguiente nivel superior. No importa, y el avance en el Ars Notoria puede continuar. Así, para recitar por primera vez el tercer anillo de Salomón debes haber aprendido ya el primero y el segundo, pero sus beneficios ya no tienen por qué estar vigentes."
+    },
+    {
+     "p" : "Una vez que has aprendido un anillo, puedes volver a realizar las oraciones correspondientes para recibir su beneficio cuando quieras. Tras el orden consecutivo inicial de aprendizaje, los anillos pueden recitarse en el orden que prefieras. Por ejemplo, si has aprendido en orden hasta el sexto anillo, puedes recitar cualquiera de los anillos inferiores en el orden que quieras y durante el tiempo que desees. No puedes «acumular» beneficios: si está en vigor un anillo que concede 100 puntos de experiencia, una segunda estación dedicada a recitarlo solo alargará la duración del anillo, sin duplicar la ganancia de puntos de experiencia."
+    },
+    {
+     "p" : "En la partida, muchos de los beneficios del Ars Notoria son puntos de experiencia ganados en Habilidades Académicas. Como esos puntos de experiencia no son permanentes, tu puntuación crecerá y menguará. Tendrás que llevar un registro cuidadoso en tu hoja de personaje de los puntos de experiencia obtenidos por este método."
+    },
+    {
+     "p" : "Por ejemplo, puede que ya tengas 15 puntos de experiencia en la Habilidad Philosophiae (puntuación de 2). Recitar con éxito la primera oración del Ars Notoria te concederá 100 puntos de experiencia, con lo que tu Habilidad Philosophiae subirá a 6 (115 puntos de experiencia). Más adelante puedes ganar 25 puntos de experiencia mediante el estudio y subir tu Philosophiae a 7 (140 puntos de experiencia). Cuando pierdes el beneficio de tus oraciones, pierdes 100 puntos de experiencia, y te quedan 40 puntos de experiencia y una puntuación de 3 en Philosophiae."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Situación",
+       "Modificador"
+      ],
+      "filas" : [
+       [
+        "Ayuno",
+        "+1/estación"
+       ],
+       [
+        "Castidad",
+        "+1"
+       ],
+       [
+        "Defecto de Personalidad Menor honorable",
+        "+1"
+       ],
+       [
+        "Defecto de Personalidad Mayor honorable",
+        "+3"
+       ],
+       [
+        "Defecto de Personalidad Menor deshonroso",
+        "–1"
+       ],
+       [
+        "Virtud o Defecto Mayor deshonroso",
+        "–3"
+       ],
+       [
+        "Cometer un pecado venial",
+        "–3"
+       ],
+       [
+        "Cometer un pecado mortal",
+        "–9"
+       ],
+       [
+        "Habilidad sobrenatural",
+        "– puntuación en la Habilidad"
+       ],
+       [
+        "Fe Verdadera",
+        "+Puntuación de Fe"
+       ],
+       [
+        "Variable",
+        "(–3 a +3)"
+       ]
+      ],
+      "t" : "Modificadores del Ars Notoria"
+     }
+    },
+    {
+     "c" : "Explicaciones:"
+    },
+    {
+     "p" : "Ayunar es mantener una dieta estricta de pan y agua. Los personajes que deseen ayunar durante una estación deben superar una tirada de Vitalidad + dado de estrés contra un Factor de Dificultad de 6. Por cada estación consecutiva de ayuno, el Factor de Dificultad aumenta en 1. Si fallas esta tirada, el ayuno termina, pues el personaje ya no puede mantener esa dieta rigurosa. Si pifia la tirada, el personaje ha dañado de forma permanente su constitución: gana los puntos de Envejecimiento suficientes para reducir su Vitalidad en un punto."
+    },
+    {
+     "p" : "Castidad significa abstenerse de todo acto o conducta sexual, y es relativamente fácil de cumplir en la partida. Según su Personalidad, un personaje puede tener que hacer las tiradas de Personalidad correspondientes para mantenerse casto."
+    },
+    {
+     "p" : "Un Defecto de Personalidad honorable es el que el narrador decide que contribuye a la benevolencia de Dios."
+    },
+    {
+     "p" : "Ejemplos: compasivo, optimista y pío."
+    },
+    {
+     "p" : "Un Defecto de Personalidad deshonroso es el que el narrador decide que va contra la benevolencia de Dios."
+    },
+    {
+     "p" : "Ejemplos: ambicioso, envidioso, lujurioso e iracundo."
+    },
+    {
+     "p" : "Las Habilidades sobrenaturales Divinas, como Sentir el Bien y el Mal, son una excepción: su puntuación no se resta del total de recitación."
+    },
+    {
+     "p" : "Los narradores pueden premiar o penalizar a los peticionarios según los casos concretos. El Ars Notoria es una forma de Magia Sagrada, así que las acciones realizadas en nombre de lo Divino pueden aumentar el modificador."
+    }
+   ],
+   "pags" : "98-99",
+   "id" : "d-an-recitar",
+   "n" : "Los Anillos de Salomón: cómo se recitan"
+  },
+  {
+   "n" : "Los Anillos de Salomón: del primero al cuarto",
+   "id" : "d-an-anillos1",
+   "bloques" : [
+    {
+     "c" : "El primer Anillo de Salomón"
+    },
+    {
+     "p" : "Este es el primer nivel del Ars Notoria. Esta oración debe realizarse en primavera u otoño. El primer anillo otorga a quien lo recibe un conocimiento completo del arte filosófico y lo convierte en experto en las ciencias aristotélicas. También concede un maravilloso don de elocuencia y retórica, necesario para compartir sus nuevos conocimientos."
+    },
+    {
+     "p" : "Recitar con éxito esta oración te da 100 puntos de experiencia en la Habilidad Académica Philosophiae. También aumenta en 3 puntos tu Característica de Comunicación, hasta un total máximo de +5. Estos 3 puntos se suman directamente a tu Comunicación, como con los hechizos de Creo Mentem, y no se usan como los puntos gastados para comprar las Características iniciales (Ars Magica 5th Edition, p. 30)."
+    },
+    {
+     "c" : "El segundo Anillo de Salomón"
+    },
+    {
+     "p" : "El siguiente conjunto de oraciones es el segundo nivel del Ars Notoria y señala un paso mayor hacia el conocimiento divino. Una recitación con éxito confiere conocimiento teológico y la perspicacia necesaria para comprender la obra de Dios en la tierra."
+    },
+    {
+     "p" : "Con una recitación exitosa del segundo anillo ganas 100 puntos de experiencia en la Habilidad Académica Teología. Tu Característica de Inteligencia también aumenta en 3 puntos, hasta un total máximo de +5."
+    },
+    {
+     "p" : "Este segundo nivel del Ars Notoria debe recitarse en invierno."
+    },
+    {
+     "c" : "El tercer Anillo de Salomón"
+    },
+    {
+     "p" : "El tercer nivel del Ars Notoria concede a quien lo recibe el dominio de las llamadas «Artes Físicas», la curación de la enfermedad y la dolencia. La persona gana 100 puntos de experiencia en la Habilidad Académica Medicina y además recibe gratis la Virtud Mayor sobrenatural Toque Curativo Mayor. Estas oraciones pueden recitarse en cualquier estación."
+    },
+    {
+     "p" : "Como con la Virtud Mayor normal, al recibir este don debes elegir una enfermedad concreta que puedas curar. La enfermedad puede ser de naturaleza mundana o estar causada por espíritus de enfermedad o demonios menores. Ars Magica 5th Edition enumera algunas enfermedades de ejemplo. Otras enfermedades de ejemplo son: disentería, ergotismo, lepra, peste y viruela."
+    },
+    {
+     "p" : "La enfermedad elegida sigue siendo la misma mientras dure este anillo. Puedes elegir una enfermedad distinta la próxima vez que recites el tercer anillo."
+    },
+    {
+     "c" : "El cuarto Anillo de Salomón"
+    },
+    {
+     "p" : "El cuarto anillo del Ars Notoria prepara a quien lo recibe para los grandes misterios que se le revelarán, presentándole a su guía angélico. El arcángel Miguel transmitió originalmente a Salomón los secretos del arte divino de Dios. Al recitar este anillo se convoca a un ángel menor como guía y confidente."
+    },
+    {
+     "p" : "Recitar con éxito el cuarto anillo te concede la Virtud general Mayor Ángel Patrón. Este ángel tiene todos los poderes de un Ángel de la Guarda (Ars Magica 5th Edition, p. 43). También es un excelente maestro, con las siguientes características: Comunicación +3, Artes Liberales 7, Derecho Civil y Canónico 7, Medicina 7, Philosophiae 7, Enseñanza 7 y Teología 7. El ángel está dispuesto a enseñarte las Habilidades académicas que conoce. No las enseñará a nadie más. Según la duración de este anillo, podrías disponer de un excelente maestro durante cierto tiempo."
+    },
+    {
+     "p" : "El ángel convocado es tu ángel personal. Una vez convocado, queda ligado a ti espiritualmente para siempre, incluso después de que te abandone al acabar la duración del anillo. Cada vez que se invoca este anillo aparece el mismo ángel. Te conoce a ti, y conoce tu pasado y tus actos. Si alguna vez piensa que actúas de forma impía o a propósito contra la voluntad de Dios, desaparecerá, y pondrá fin antes de tiempo a la duración del cuarto anillo. También puede anular cualquiera de los efectos de los demás anillos del Arte Notoria, y lo hará para devolverte al camino de la rectitud."
+    }
+   ],
+   "pags" : "99"
+  },
+  {
+   "n" : "Los Anillos de Salomón: del quinto al séptimo y efectos secundarios",
+   "id" : "d-an-anillos2",
+   "pags" : "100",
+   "bloques" : [
+    {
+     "c" : "El quinto Anillo de Salomón"
+    },
+    {
+     "p" : "El quinto nivel del Ars Notoria ofrece conocimiento de la naturaleza de los seres y del reino al que están asociados. Este anillo te permite usar tu Habilidad Ars Notoria para percibir el reino al que está afiliado un ser o criatura determinado, de modo muy parecido a la Virtud sobrenatural Sentir el Bien y el Mal. A diferencia de Sentir el Bien y el Mal, que solo te permite notar la presencia del bien y del mal, este anillo te permite determinar con exactitud el reino al que está afiliado un ser."
+    },
+    {
+     "p" : "Este poder funciona con los seres o criaturas que pertenecen a un reino o están alineados con él. Para determinar a qué reino está vinculada una criatura, debes superar su Resistencia Mágica con una tirada de Percepción + Ars Notoria + dado de estrés. No necesitas penetrar la Resistencia Mágica del objetivo; basta con superarla por 1 punto para determinar con éxito su naturaleza."
+    },
+    {
+     "f" : "SENTIR LA AFILIACIÓN A UN REINO: Percepción + Ars Notoria contra 6 + Resistencia Mágica del objetivo/5"
+    },
+    {
+     "p" : "Si tu tirada supera en cinco o más la Resistencia Mágica del objetivo (no el Factor de Dificultad calculado más arriba), también puedes obtener una visión de los poderes sobrenaturales de esa criatura. El narrador te dirá cuál es su poder más débil. Por cada cinco puntos adicionales por encima de la Resistencia Mágica del objetivo, puedes conocer otro de sus poderes. Si pifias esta tirada, recibes información incorrecta sobre la criatura."
+    },
+    {
+     "p" : "Las oraciones del quinto anillo deben recitarse en verano."
+    },
+    {
+     "p" : "Si esta tirada tiene éxito, los demonios no pueden ocultar su verdadera naturaleza."
+    },
+    {
+     "c" : "El sexto Anillo de Salomón"
+    },
+    {
+     "p" : "Este sexto nivel del Ars Notoria debe recitarse en primavera. Recitar con éxito este anillo te permite prever el futuro mediante la adivinación santa, y te concede la capacidad de atisbar el plan Divino de Dios. A diferencia de la variedad de otros métodos adivinatorios usados en la Edad Media, las adivinaciones logradas mediante el Ars Notoria conciernen sobre todo a las acciones de las personas y a su alineamiento con la Voluntad de Dios. Puedes predecir con éxito el tiempo de mañana, pero, lo que es más importante, puedes ver si una acción inmediata es apropiada a los ojos de Dios. Que tus actos se ajusten o no a esta visión depende de ti."
+    },
+    {
+     "p" : "Antes de formular una pregunta, debes meditar y ayunar durante un día, contemplando en silencio lo que comprendes de la Voluntad Divina. Después haces una tirada de estrés sumando Percepción y Ars Notoria; el resultado debe igualar el nivel de dificultad de la acción en cuestión."
+    },
+    {
+     "f" : "ADIVINACIÓN: Percepción + Ars Notoria contra un Factor de Dificultad variable"
+    },
+    {
+     "p" : "A continuación se enumeran ejemplos de consultas con sus niveles de dificultad."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Tirada",
+       "Naturaleza de la pregunta"
+      ],
+      "nota" : "* Si tienes éxito, puedes sumar tu puntuación en Ars Notoria a tu total de lanzamiento.",
+      "t" : "Ejemplos de consultas",
+      "filas" : [
+       [
+        "9+",
+        "Determinar el tiempo de mañana"
+       ],
+       [
+        "9+",
+        "Responder una pregunta sobre los resultados a corto plazo de una acción personal inmediata"
+       ],
+       [
+        "12+",
+        "Responder una pregunta sobre los resultados a largo plazo de una acción personal inmediata"
+       ],
+       [
+        "12+",
+        "Determinar el momento propicio para realizar un ritual mágico o lanzar un hechizo formulaico*"
+       ],
+       [
+        "12+",
+        "Responder una pregunta sobre los resultados a corto plazo de las acciones de otro"
+       ],
+       [
+        "15+",
+        "Responder una pregunta sobre los resultados a largo plazo de las acciones de otro"
+       ],
+       [
+        "18+",
+        "Determinar algún dato importante sobre el posible futuro de una persona"
+       ]
+      ]
+     }
+    },
+    {
+     "c" : "El séptimo Anillo de Salomón"
+    },
+    {
+     "p" : "La cúspide del Arte Notoria es la comprensión completa de los conocimientos recibidos hasta ahora. En lugar de instalar nuevos conocimientos, el séptimo anillo concede una comprensión perfecta de todo lo que sabes. Tu comprensión de Dios y de tu lugar en Su plan divino te da un entendimiento impecable de las Habilidades que has aprendido. Sabes a la perfección lo que sabes; has alcanzado una unión perfecta entre tu comprensión de Dios y de ti mismo."
+    },
+    {
+     "p" : "Gracias a tu conocimiento perfecto pierdes la posibilidad de fracasar de forma espectacular en cualquier empeño, y conservas la capacidad de triunfar con brillantez. Esto incluye tanto las habilidades intelectuales como las actividades físicas no verbales. En términos de juego, sustituyes todas tus tiradas con dado simple por tiradas con dado de estrés. Además, no puedes pifiar tus tiradas con dado de estrés. Eres inmune a muchas de las nefastas consecuencias de las pifias, entre ellas los puntos de Crepúsculo y los resultados desastrosos en combate."
+    },
+    {
+     "p" : "Ten presente que el mayor pecado cristiano es la Soberbia, y quienes reciben el don del séptimo anillo deben evitar ese pecado a toda costa. Tu ángel patrón vigilará con atención tus actos, esté o no en vigor el cuarto anillo. Si alguna vez siente que abusas de tu conocimiento perfecto, pondrá fin a los efectos del séptimo anillo."
+    },
+    {
+     "c" : "Efectos secundarios beneficiosos"
+    },
+    {
+     "p" : "El Ars Notoria tiene otros beneficios además de las bendiciones directas que ofrecen los anillos. Aprender el Arte Notoria significa que intentas comprender el Reino Divino y operar dentro de él. Cuanto más aprendes, más se alía tu magia con el Reino Divino y menos penalizaciones sufres al practicar magia en un aura divina."
+    },
+    {
+     "p" : "Puedes restar tu puntuación en Ars Notoria de la penalización que se impone al lanzar otros tipos de magia en un reino Divino. Por cada punto de Ars Notoria que tengas, puedes reducir en 3 la penalización Divina que se recibe según la Tabla de interacción entre reinos. Un magus hermético versado en el Arte Notoria podría llegar a eliminar la penalización por lanzar hechizos herméticos en un aura Divina."
+    },
+    {
+     "p" : "Los poderes reales del Ars Notoria se consideran Divinos para determinar cómo interactúan con los demás reinos."
+    },
+    {
+     "p" : "Si tienes en funcionamiento un anillo activo, no recibes puntos de Informidad de un aura divina."
+    },
+    {
+     "c" : "Escribir libros"
+    },
+    {
+     "p" : "Es bastante habitual que los practicantes del Arte Notoria aumenten sus Habilidades Académicas y Características para escribir libros. A menudo este es el objetivo principal del practicante. Nada se lo impide, con algunas salvedades. Los efectos beneficiosos del anillo en cuestión deben estar en vigor durante las estaciones dedicadas a escribir. Un autor no puede interrumpir la escritura para recitar un anillo y prolongar su duración, así que la duración inicial deseada del efecto del anillo debe cubrir todo el período de escritura. Recuerda también que ningún autor puede aprender de sus propios textos. Si un autor escribe un libro verdaderamente estupendo mientras está bajo los efectos de un anillo, no podrá estudiar ese libro una vez que el anillo deje de funcionar."
+    }
+   ]
+  }
+ ],
+ "es" : true
+}

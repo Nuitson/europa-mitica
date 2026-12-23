@@ -1,0 +1,852 @@
+{
+ "sec" : [
+  {
+   "n" : "Trabajo y sustento",
+   "pags" : "38-43",
+   "bloques" : [
+    {
+     "p" : "Un personaje que trabaja para ganarse el sustento obtiene puntos de Trabajo, que representan el tiempo que dedica a atender su negocio. Un personaje no obtiene puntos de Trabajo en una estación en la que hace otra cosa que no sea atender su negocio; es decir, si obtiene experiencia que no sea experiencia de exposición. La única excepción es que algunas historias permiten a un personaje mejorar su negocio, de modo que obtiene puntos de Trabajo y, a la vez, experiencia de aventura (véase «Puntos de Trabajo por historias», más abajo)."
+    },
+    {
+     "p" : "Un personaje obtiene (Característica principal + Manufactura) o (Comunicación + Profesión) puntos de Trabajo por estación trabajada. Esta cifra se multiplica por dos si el personaje es Pobre, por tres si es normal y por seis si es Rico. Mantener los intereses comerciales de un personaje a su nivel actual cuesta 36 puntos de Trabajo. Por tanto, un personaje Pobre trabaja tres estaciones al año, uno normal dos y uno Rico una."
+    },
+    {
+     "h" : "Mejorar la riqueza y la posición social"
+    },
+    {
+     "p" : "Los personajes que acumulan puntos de Trabajo sobrantes pueden gastarlos para mejorar su posición económica y social."
+    },
+    {
+     "p" : "Pasar de Pobre a normal cuesta 120 puntos."
+    },
+    {
+     "p" : "Pasar de normal a Rico cuesta 360 puntos. Un personaje que pasa de Pobre a Rico debe gastar, pues, 480 puntos en total: no puede saltarse el nivel intermedio de ingresos."
+    },
+    {
+     "p" : "Pasar de Rico a Pobre en la clase social inmediatamente superior cuesta 1,080 puntos. Un personaje que atraviesa malos tiempos económicos puede perder su nivel de riqueza o su Virtud de Posición social, y descender a una inferior. Los personajes que pierden su posición económica o social por una crisis o por el fracaso de su negocio suelen verse obligados a vender sus bienes por una fracción de su valor y adquieren mala Reputación entre sus contactos comerciales y sus acreedores. Los personajes que pierden posición social o riqueza suelen conservar la mitad de los puntos de Trabajo necesarios para recuperar esa posición, lo que representa los bienes que lograron salvar. Las crisis especialmente graves pueden no dejar ni eso."
+    },
+    {
+     "p" : "Subir a una banda de ingresos superior cuesta los puntos de Trabajo indicados más arriba, pero también cuesta una estación de tiempo. Esto refleja los preparativos que necesita el personaje para comprar los vehículos, contratar a los empleados y asegurarse los locales propios de un mercader de mayor condición. Pasar a una fuente de ingresos Superior o Legendaria exige además tener éxito en historias explicativas, en las que el mercader es el protagonista. Algunas compañías pueden exigir varias historias para el ascenso."
+    },
+    {
+     "h" : "Exceso de trabajo"
+    },
+    {
+     "p" : "Los personajes pueden acelerar su progreso trabajando más, o gastando menos, de lo que la sociedad exige. Esto les da mala Reputación de impiedad o de avaricia. Los jugadores deben tener presente que las ideas modernas sobre el dinero y el trabajo son ajenas a la Europa Mítica. Las pautas siguientes les ayudarán a reproducir un comportamiento adecuado."
+    },
+    {
+     "p" : "Es moralmente reprobable trabajar en domingo o en días de santos. Un personaje que no es Pobre, pero trabaja tres o más estaciones al año, obtiene una Reputación negativa. Poco importa que persiga un objetivo loable, como mantener a su familia: el tiempo que exige la comunidad, en nombre de lo Divino, tiene preferencia."
+    },
+    {
+     "p" : "Los avaros son quienes incurren en el pecado de la avaricia, que es la negativa a gastar dinero. No importa para qué ahorre el personaje: ahorrar por ahorrar es, discutiblemente, un pecado. Un personaje puede ganarse fama de avaro si trabaja estaciones extra pero no gasta con más largueza. Un personaje Rico puede"
+    },
+    {
+     "h" : "Salvar el negocio de un viejo amigo"
+    },
+    {
+     "p" : "Esta semilla de historia ilustra las ideas medievales sobre el dinero, y es una historia que la mayoría de los jugadores habrán oído antes. Un hombre es muy rico, pero se niega a gastar su dinero como es debido. En vez de eso, lo atesora y pasa horas cada día en su casa de contaduría. En términos de juego, invierte sus puntos de Trabajo en lugar de gastarlos en su nivel de vida. Tiene una esposa joven que querría gastar el dinero, pero su marido se niega a cuidarla como es debido, dándole cosas finas. Ella toma un amante, un joven bribón que tiene como compañero un animal mágico. El animal hace tropezar al avaro en lo alto de la escalera, de modo que cae y muere. La joven pareja se casa, gasta el dinero y vive feliz hasta el fin de sus días en el límite de su crédito."
+    },
+    {
+     "p" : "El giro, para un personaje mercader, es que el viejo avaro era socio también elegir vivir como una persona normal o Pobre, lo que proporciona una estación extra de puntos de Trabajo cada tres años o cada año, respectivamente. Esto impone 1 o 3 puntos de experiencia en una Reputación de avaricia cada año."
+    },
+    {
+     "h" : "Puntos de Trabajo por historias"
+    },
+    {
+     "p" : "Los personajes obtienen puntos de Trabajo adicionales al completar historias que mejoran su posición económica o social. A lo largo de este libro hay esparcidas muchas semillas de aventura, y cada una tiene un valor en estaciones de puntos de Trabajo. Una «estación» equivale a los puntos que el personaje obtendría normalmente de (Característica principal + Manufactura) × multiplicador de Riqueza ner de la empresa que emplea al personaje, o de una empresa en curso. Cuando la joven pareja liquida los bienes del avaro, muchos empleados sufren. Un negociador hábil puede salvar el negocio, y el sustento de los empleados, engañando a la pareja para que venda el negocio por mucho menos de lo que vale. Esto vale una estación de puntos de Trabajo."
+    },
+    {
+     "p" : "Si no se puede engañar a la pareja para que venda todo el negocio, lo arruinan al retirar capital de forma imprudente. Venden los bienes pieza a pieza, a medida que necesitan más fondos para su tren de vida. Un consorcio de mercaderes, con abundante crédito y enorme habilidad, podría arreglarlo para comprar el negocio, pieza a pieza, por menos de lo que vale. Esto no salva el sustento de todos los trabajadores del negocio y entrega a los rivales la cuota de mercado de la empresa, pero permite a los mercaderes mitigar un poco el daño. Esto también reporta una estación de puntos de Trabajo."
+    },
+    {
+     "p" : "Multiplicador de Riqueza o (Comunicación + Profesión) × multiplicador de Riqueza. Los puntos se otorgan a un personaje cuando resuelve la cuestión central de la historia. Los personajes también pueden obtener pequeñas recompensas de puntos de Trabajo por sus acciones durante historias centradas en otros personajes. Es el único método que permite a un personaje obtener puntos de Trabajo y experiencia que no sea de exposición durante la misma estación."
+    },
+    {
+     "p" : "Las semillas de historia para los tipos de mercader más pobres pueden modificarse ligeramente para desafiar a mercaderes más poderosos. Sin embargo, las historias para mercaderes y magi poderosos suelen ser de un alcance demasiado amplio para que los mercaderes más pobres las completen. No obstante, un mercader de más rango puede delegar en los más pobres un papel en la solución del problema de la historia."
+    },
+    {
+     "p" : "Los personajes que sienten poco reparo en matar al pequeño animal asesino y en engatusar a sus benefactores quizá se sorprendan al descubrir que, si se descubre su conspiración para salvar el negocio, se les considera villanos que intentan robar a una joven viuda. Esto se debe a que, para la opinión pública, quienes ahorran dinero son pecadores, y el deseo de la joven viuda de gastar todo el dinero que tiene a su alcance es virtuoso. Esta historia funciona peor en los pocos lugares donde no se tiene esa creencia. El ejemplo principal es Venecia, donde la clase dirigente viste con humildad y tiene casas de buen gusto, porque nadie se atreve a desairarlos por su conducta avara y probablemente pecaminosa."
+    },
+    {
+     "p" : "A modo de guía, las historias reportan:"
+    },
+    {
+     "p" : "Media estación de puntos de Trabajo cuando son una trama secundaria de una historia más importante, de la que se ocupan los magi. Una estación de puntos de Trabajo cuando el mercader afronta un peligro o una penalidad graves para terminar la trama secundaria. Estación y media de puntos de Trabajo cuando la trama secundaria del mercader es decisiva para la conclusión de la historia principal. Dos estaciones de puntos de Trabajo cuando el mercader es el personaje central de la historia. Dos estaciones y media de puntos de Trabajo cuando, si el mercader fracasa, hay graves repercusiones para su ciudad o su alianza."
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "Las historias que se completan con rapidez a veces no impiden que el personaje trabaje para obtener puntos de Trabajo durante una estación."
+    },
+    {
+     "h" : "Invertir tiempo"
+    },
+    {
+     "p" : "Los personajes pueden invertir su tiempo o sus beneficios, representados por los puntos de Trabajo, para mejorar sus negocios. Las inversiones, como el entrenamiento de Habilidades y el trabajo de laboratorio, son esencialmente historias menores en las que participa el personaje sin que la compañía las juegue realmente. En los ganchos de historia no peligrosos que se dan en este libro, se concede una recompensa de puntos de Trabajo si se juega el incidente y una recompensa menor si la historia es solo una inversión."
+    },
+    {
+     "h" : "Dinero e inversión"
+    },
+    {
+     "p" : "Los puntos de Trabajo no pueden convertirse directamente en dinero, porque representan el tiempo del mercader o las recompensas que ha obtenido por emplear bien su tiempo. Esto significa que un punto de Labor de un capo, que dirige un imperio comercial, vale mucho más que un punto de Labor de un tejedor oficial. Dicho esto, como pauta, el personaje medio obtiene unos 6 puntos de Trabajo por estación, multiplicados según su nivel de riqueza. Esto significa que un personaje sin obligaciones que lo limiten podría plantearse vender el producto de una estación de trabajo, o renunciar a ella, por la cuarta parte de sus ingresos anuales."
+    },
+    {
+     "p" : "Esto significa que 6 puntos de Trabajo de una persona Pobre, o 12 de una"
+    },
+    {
+     "p" : "persona normal, o 36 de una persona Rica, valen:"
+    },
+    {
+     "p" : "Unas 2,5 libras para un personaje con una fuente de ingresos Trivial, y mucho menos para quienes no alcanzan ingresos Triviales. Unas 5 libras para un personaje con una fuente de ingresos Menor. Unas 10 libras para un personaje con una fuente de ingresos Modesta. Unas 25 libras para un personaje con una fuente de ingresos Típica. Unas 63 libras para un personaje con una fuente de ingresos Superior. Unas 250 libras para un personaje con una fuente de ingresos Legendaria."
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "Los personajes pueden usar esta tabla para invertir dinero en un negocio, pero por lo general no pueden usarla para convertir sus puntos de Trabajo en Libras Míticas. Para la mayoría de los mercaderes no hay forma práctica de vender así momentos de su tiempo sobrante, aunque los artesanos sí pueden: véase el capítulo 4: Manufacturas, para los detalles."
+    },
+    {
+     "p" : "Con el crecimiento de la población de las ciudades y la creciente autonomía de gobierno de muchos centros urbanos, los artesanos medievales han desarrollado organizaciones para proteger y sustentar su oficio común. Un gremio es una comunidad de trabajadores, tanto empleados como empleadores, que se dedican todos al mismo medio de vida. Hay tres tipos de gremios: gremios de oficio, gremios de servicios y gremios de mercaderes. Los gremios de oficio son grupos de artesanos que producen bienes acabados, y los gremios de servicios son grupos de jornaleros que prestan un servicio. Los mercaderes también se agrupan en gremios, pero estos difieren un poco de los de oficio y de servicios y se detallan en el capítulo 7: Comercio."
+    },
+    {
+     "p" : "Un gremio existe para proteger a sus miembros. Establece el proceso de fabricación, protege a sus miembros y regula los precios de los artículos acabados. Los gremios medievales son organizaciones corporativas que incluyen a todas las personas que intervienen en la producción del oficio, pero el número de miembros está limitado, y se permiten cantidades concretas de aprendices, oficiales y maestros. Los gremios de oficio incluyen a herreros, carpinteros, canteros, pañeros, panaderos, tintoreros y armeros, por citar solo unos pocos. Los gremios de servicios incluyen a leñadores, pregoneros de vino, criados, arrieros y compañeros de viaje."
+    },
+    {
+     "p" : "Los gremios son un rasgo común de la sociedad urbana. Muchas villas tienen al menos un gremio, que vela por un solo oficio o grupo de mercaderes. Las villas más grandes tienen varios gremios. Aunque esto beneficia a los miembros de los gremios, también confunde nociones arraigadas de la sociedad medieval. La idea tradicional de una sociedad tripartita —los que rezan (clérigos), los que guerrean (nobles) y los que trabajan (todos los demás)— se va enturbiando. Algunos maestros de gremio son más ricos que los nobles, y su éxito económico les da tanto poder político como a sus antiguos señores, o más. Sumada al auge de las herejías, al reciente movimiento de los predicadores mendicantes, a la fallida Cuarta Cruzada y a la desagradable cruzada albigense, la aparición de los gremios agita aún más un ambiente social ya de por sí turbulento."
+    },
+    {
+     "h" : "Gremios"
+    },
+    {
+     "p" : "Los gremios son poderosos contribuyentes políticos y económicos de la villa en que existen. Las cuotas del gremio y las multas impuestas se acumulan hasta formar una suma considerable de dinero. Con ese fondo los gremios construyen casas del gremio, edificios grandiosos que se usan para celebrar sus numerosas reuniones de negocios y banquetes festivos. No se escatima en gastos en la casa del gremio, pues la ornamentación y las decoraciones arquitectónicas reflejan el prestigio y la importancia del gremio."
+    },
+    {
+     "p" : "Los gremios también procuran ingresos limitados a los trabajadores indigentes o impedidos y a sus familias, y pagan los funerales de los miembros fallecidos. Celebran ceremonias religiosas en honor de su santo patrón, y algunos incluso mantienen escuelas para los hijos de los miembros del gremio. Otros fondos se emplean en hacer aportaciones cuantiosas a la villa, que las usa para construir murallas, torres de guardia y puentes, así como para otras reformas urbanas. Algunas villas exigen a los gremios, además de estas aportaciones económicas, que cada miembro dedique un tiempo fijo a patrullar de noche las murallas. Aunque no son guerreros capaces, estos vigías pueden velar por la villa dormida y estar atentos a señales de problemas, como incendios, ladrones o ejércitos invasores nocturnos."
+    },
+    {
+     "p" : "Aunque todos los gremios funcionan con los mismos principios, no todos son iguales, y existe una jerarquía de gremios. Los gremios que producen un artículo más caro que otros tienen más peso político en su villa. El decano de los mercaderes de lana tiene una voz más respetada en los concejos que el decano de los cinturoneros. El éxito económico confiere posición social."
+    },
+    {
+     "p" : "Los gremios no son entidades internacionales. El Gremio de Herreros de París tiene mucho en común con el Gremio de Herreros de Venecia, pero no están conectados de manera oficial, y a un miembro del gremio parisino le está tan prohibido trabajar en"
+    },
+    {
+     "h" : "Edad y Habilidades de los miembros del gremio"
+    },
+    {
+     "p" : "Buena parte del rango de un miembro del gremio depende de su edad, que también debería indicar los años que lleva trabajando en su oficio. La tabla siguiente ofrece una pauta aproximada de las puntuaciones de Habilidad de Manufactura adecuadas para un miembro del gremio según su edad y su rango. También"
+    },
+    {
+     "p" : "Edad Rango en el gremio Habilidad de Manufactura Secundaria"
+    },
+    {
+     "p" : "10–20 Aprendiz 3 – sugiere una Habilidad secundaria necesaria para ciertos rangos de personajes de gremio. También puede ayudar a determinar la Habilidad de Manufactura adecuada de un personaje inicial. Son solo sugerencias y no deben usarse para imponer límites arbitrarios a la saga de ninguna compañía."
+    },
+    {
+     "p" : "20–30 Oficial 5 2 (Regatear)"
+    },
+    {
+     "p" : "30–40 Maestro 5–6 3 (Regatear)"
+    },
+    {
+     "p" : "40–50 Maestro veterano 7 3 (Liderazgo)"
+    },
+    {
+     "p" : "50+ Decano 7 5 (Liderazgo)"
+    },
+    {
+     "p" : "Habilidad"
+    },
+    {
+     "p" : "Venecia como cualquier otra persona que no pertenezca al gremio veneciano."
+    },
+    {
+     "p" : "Por último, los gremios son más que simples organizaciones de trabajadores del mismo oficio. Sus miembros viven en el mismo barrio, rezan en la misma iglesia y adoptan al santo patrón del gremio. Los lazos de estas familias extensas superan el taller, y los miembros comen, rezan y se divierten juntos. Además de ofrecer un entorno de trabajo seguro, un gremio inculca a sus miembros un mayor sentido de identidad. Los miembros desfilan juntos en las fiestas, decoran el local del gremio a porfía durante las semanas santas y comparten el mismo programa político que sus compañeros."
+    },
+    {
+     "h" : "Aprendizajes de duración abusiva"
+    },
+    {
+     "p" : "Algunos gremios exigían aprendizajes más largos a los jóvenes que aprendían su oficio. En lugar de los siete años habituales de aprendizaje, usa las duraciones que figuran en la tabla siguiente. Pasados los siete años habituales, los personajes aprendices reciben dos estaciones de experiencia de exposición y dos estaciones libres al año. Estas estaciones libres suelen dar puntos de experiencia de práctica; los personajes no reciben puntos de experiencia de entrenamiento adicionales. Los puntos de experiencia de estas estaciones extra de aprendizaje pueden aplicarse a la puntuación de Manufactura del personaje, pero también deben usarse para aumentar sus Habilidades de Conocimiento del Gremio y Liderazgo, así como"
+    }
+   ],
+   "id" : "b-trabajo"
+  },
+  {
+   "id" : "b-gremios",
+   "pags" : "43-51",
+   "n" : "Gremios: miembros y cargos",
+   "bloques" : [
+    {
+     "p" : "Los miembros de un gremio se dividen en aprendices, oficiales, maestros, maestros mayores y el maestro del gremio, el decano. Los gremios eligen a sus propios dirigentes entre sus miembros y obtienen el derecho legal a tener sus propios tribunales, donde pueden dirimirse los litigios entre miembros y los de clientes descontentos. Para asegurarse de que todos los miembros del gremio siguen los procedimientos adecuados, los gremios cuentan con una junta de cargos cuya responsabilidad es vigilar a sus miembros. Los cargos del gremio se escogen entre los maestros mayores. Cada gremio los llama de una manera distinta y, aunque «regidor» y «alguacil» son títulos comunes, muchos gremios los llaman sencillamente «cargos». Regulan tanto las actividades internas del gremio como sus asuntos externos."
+    },
+    {
+     "p" : "Cada miembro de un gremio firma el registro del gremio, que consigna su nombre como una segunda o incluso tercera lengua viva. Esto es un abuso del poder del gremio, que mantiene a trabajadores cualificados para engrosar las arcas del maestro."
+    },
+    {
+     "p" : "Gremio Duración del aprendizaje"
+    },
+    {
+     "p" : "Tintorero, sastre, cantero"
+    },
+    {
+     "p" : "8"
+    },
+    {
+     "p" : "Carpintero, herrero"
+    },
+    {
+     "p" : "9"
+    },
+    {
+     "p" : "Cerrajero, carnicero, pintor"
+    },
+    {
+     "p" : "10"
+    },
+    {
+     "p" : "Carretero, armero 11"
+    },
+    {
+     "p" : "Platero, fabricante de arcas, librero"
+    },
+    {
+     "p" : "12 y rango en el gremio. Puede contener otros datos, según el gremio, como los años que el miembro lleva participando en el gremio, la ubicación de su taller y el número de aprendices y oficiales de su taller. Tener su nombre en el registro del gremio es una marca fundamental de pertenencia, y la eliminación de su nombre significa que ha sido expulsado del gremio, con las más severas consecuencias."
+    },
+    {
+     "p" : "Existen varias Virtudes de Estatus Social nuevas para que las compañías puedan incorporar los gremios a sus sagas. Si quieres que tu personaje sea miembro de un gremio, debes elegir una Virtud de Estatus Social adecuada. Si quieres que tu personaje ingrese en un gremio durante su carrera, debes elegir la Virtud de Estatus Social Artesano y hacer que ingrese en el gremio a través de historias."
+    },
+    {
+     "p" : "Además de una Habilidad de Manufactura, los miembros de un gremio necesitan puntuaciones en otras Habilidades. Los oficiales necesitan al menos una puntuación de 1 en Conocimiento del Gremio, los maestros necesitan un 2, y los maestros mayores y los decanos deben tener una puntuación de 3 en Conocimiento del Gremio. Liderazgo es importante para los miembros del gremio que pretendan emplear a varios trabajadores en sus talleres para cumplir los requisitos del gremio. Artes Liberales es necesaria para los personajes maestros del gremio, que manejan contratos escritos, inventarios detallados y una gran acumulación de documentos normativos del gremio. Estos documentos están escritos sobre todo en la lengua vernácula del artesano, por lo que no hace falta una puntuación en latín, aunque resulta útil para los numerosos manuales de oficio redactados por artesanos eclesiásticos."
+    },
+    {
+     "h" : "Conocimiento del Gremio"
+    },
+    {
+     "p" : "Conocimiento del Gremio es una Habilidad de Conocimiento de (Organización) que abarca las reglas y los estatutos del gremio. Los personajes pueden hacer tiradas de Conocimiento del Gremio cuando sienten curiosidad por aspectos de su oficio o de sus compañeros de gremio. También pueden usar Conocimiento del Gremio al informarse sobre otros gremios. Una tirada de Conocimiento del Gremio con éxito puede revelar datos de lo más variado: si otro gremio gana poder, si un oficial contratado hace poco vale la pena, lo próspero que es el decano del gremio, rumores sobre el origen de la materia prima de un competidor y qué sucesos funestos pueden haber llevado a la expulsión de un compañero maestro. Especialidades: aprendices, oficiales, maestros, pertenencia al registro, normas de trabajo."
+    },
+    {
+     "h" : "Aprendices de gremio"
+    },
+    {
+     "p" : "Los aprendices de gremio son muchachos que aprenden su oficio de un artesano experimentado del gremio. La mayoría de los aprendices aprenden de su"
+    },
+    {
+     "h" : "Julian, aprendiz de carpintero"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Julian, Apprentice Carpenter, p. 44]"
+    },
+    {
+     "p" : "Julian es un muchacho pequeño pero bien formado, de rostro amable. Tiene unos brillantes ojos azules que escudriñan sin cesar lo que lo rodea. Julian suele llevar consigo su sierra, señal evidente de que es un carpintero profesional; los trabajadores campesinos de la madera llevan hachas."
+    },
+    {
+     "p" : "Julian es aprendiz de carpintero. A pesar de su tendencia natural a abandonar sus tareas, ha rendido bien durante cinco años y espera convertirse en oficial dentro de dos más. Quizá su maestro lo escogió por su capacidad innata para percibir objetos encantados, más que por ninguna muestra de extrema competencia."
+    },
+    {
+     "p" : "La curiosidad de Julian es una buena manera de implicarlo en una historia. Se fija enseguida en los desconocidos entre la multitud, sobre todo si tienen un aire sospechoso (como el Don). También vaga lejos de la villa, siguiendo una extraña inclinación o un rastro mágico. Es lo bastante audaz, o lo bastante necio, para actuar según sus visiones, lo que podría llevarlo a la alianza."
+    },
+    {
+     "p" : "Julian sirve como personaje jugador, aunque en ese caso conviene sustituir su Defecto de Historia Visiones por otro Defecto general adecuado, ya que los grogs no deben tomar Defectos de Historia, o bien convertirlo en compañero."
+    },
+    {
+     "p" : "normas mucho más estrictas que los aprendices ajenos al gremio."
+    },
+    {
+     "p" : "Los personajes aprendices de gremio al empezar deben comprar la Virtud de Estatus Social Menor Aprendiz de gremio. Los personajes ajenos al gremio deben tener la Virtud de Estatus Social Gratuita Artesano. Ambos tipos de aprendices deben tener entre 10 y 18 años, aunque pueden darse casos raros de personajes que empiecen su aprendizaje más tarde. Como el aprendiz vive con su maestro, no puede recibir la penalización o el beneficio del Defecto Pobre ni de la Virtud Rico hasta que se haya convertido en artesano normal u oficial."
+    },
+    {
+     "p" : "El aprendizaje dura siete años, durante los cuales el aprendiz vive con su maestro y realiza las tareas que este le asigna, incluidas todo tipo de labores serviles. Si el aprendiz es hijo del maestro, la vida puede no parecer tan distinta: duerme bajo el techo de su maestro y come a su mesa. Las condiciones pueden ser peores para los aprendices sin parentesco. Como los aprendices carecen de derechos legales, están indefensos ante las normas que les impone su maestro, y algunos viven apenas mejor que esclavos."
+    },
+    {
+     "p" : "Durante estos siete años, el aprendiz recibe formación de su maestro y trabaja sin descanso en su oficio. Trabajando codo con codo con su maestro, el aprendiz va aprendiendo poco a poco a ser un artesano competente. Para reflejar de forma abstracta este proceso de aprendizaje con las reglas normales de avance (véase ArM5, p. 163), un personaje aprendiz recibe cada año dos estaciones de experiencia de Exposición, una estación de experiencia de Práctica y una estación de Entrenamiento. Supón que el maestro tiene una Habilidad de Manufactura de 5, de modo que la estación de entrenamiento da 8 puntos de experiencia y la estación de Práctica da 4 puntos de experiencia. Así, el aprendiz termina su aprendizaje con una puntuación de 5 en su Habilidad de Manufactura. Los aprendices aprenden más que lo básico de su oficio durante su estancia con el maestro. Puedes aplicar cualquier punto de experiencia de Exposición a las siguientes Habilidades: Regatear, Socializar, Encanto, Concentración, Manufactura, Don"
+    },
+    {
+     "p" : "de Gentes, Conocimiento del Gremio, Embaucar, Intriga y Conocimiento de la ciudad. No puedes aplicar ninguno de estos puntos de experiencia a Habilidades académicas o arcanas, pero sí a cualquier Habilidad sobrenatural que el aprendiz pueda tener por otras Virtudes."
+    },
+    {
+     "p" : "Los aprendices de gremio que no siguen el oficio de su padre participan en algún tipo de contrato formal. Los aprendices son «vendidos» a un maestro, a menudo para saldar una deuda. Si una familia no puede pagar su cuantiosa deuda con un carpintero, este puede aceptar a su hijo como aprendiz como pago parcial o total. Algunas familias «compran» un aprendizaje, ofreciendo al maestro una suma de dinero para que acepte y forme a su hijo en los modos del oficio. Por último, un niño listo puede llamar la atención de un maestro, que entonces decide formar al joven hábil en su campo."
+    },
+    {
+     "p" : "A los aprendices se los puede despedir con tanta facilidad como se los acepta. Si por alguna razón —cualquiera— el maestro ya no desea formar al aprendiz, echa al joven de su taller. Si el aprendiz forma parte de un gremio, su nombre se borra del registro del gremio. Lo único que se lo impediría al maestro sería haber firmado un contrato con los padres del joven, aceptando cierta cantidad de dinero por tomar al niño como aprendiz de gremio. El maestro puede devolver esa suma, o alegar que el joven era demasiado torpe para ser formado y que sus padres pierden la cuota. Los maestros también pueden intercambiar aprendices con otros maestros, comprarle un aprendiz a otro maestro o simplemente cedérselos a otro maestro del gremio. El aprendiz no tiene absolutamente ni voz ni voto en el asunto."
+    },
+    {
+     "p" : "El aprendizaje de gremio termina a los siete años. Algunos maestros someten a sus aprendices a una prueba antes de reconocer que su aprendizaje ha terminado, exigiéndoles que hagan una pieza de aprendiz, un objeto de su oficio hecho únicamente por ellos mismos. El aprendiz hace una tirada de Característica principal + Habilidad de Manufactura + dado de estrés contra un Factor de Dificultad de 9. Si tiene éxito, ha demostrado pericia suficiente para ascender a oficial."
+    },
+    {
+     "p" : "Pieza de aprendiz: Habilidad de Manufactura + Característica principal + dado de estrés contra Factor de Dificultad 9"
+    },
+    {
+     "p" : "Una pieza de aprendiz es un producto tosco que jamás se pondría a la venta. Sin embargo, es un objeto útil y funcional, y el aprendiz puede usarlo o regalárselo a un joven de su edad."
+    },
+    {
+     "p" : "Los pocos desafortunados que fracasan al hacer su pieza de aprendiz siguen sirviendo a su maestro otra estación, momento en que pueden intentar otra pieza. Si un aprendiz no supera esta prueba al cumplir los 20 años, es despedido por incompetente. Obtiene la mala Reputación de Incompetente 3 en la ciudad donde fue aprendiz. A estos desdichados se los encuentra a veces empleados en una alianza, dispuestos a trabajar para los siniestros supervisores Dotados antes que afrontar una vida sin trabajo alguno."
+    },
+    {
+     "h" : "Oficiales"
+    },
+    {
+     "p" : "Los oficiales son artesanos que han sido formados como aprendices por un maestro del gremio y a quienes su gremio ha facultado legalmente para ejercer su oficio. Los oficiales poseen las herramientas necesarias para su oficio y tienen derecho legal a trabajar para ganarse la vida. Cada oficial tiene su propia marca personal para señalar los bienes que ha fabricado. Como miembro del gremio, un oficial puede trabajar para un maestro, haciendo con él un contrato vinculante por un jornal fijo durante un tiempo estipulado. Puede supervisar a los aprendices del maestro y vender sus obras en el taller del maestro."
+    },
+    {
+     "p" : "Los personajes oficiales deben comprar la Virtud de Estatus Social Menor Oficial. Deben tener al menos veinte años al crear el personaje, y no hay límite máximo a la edad de un personaje inicial. La Habilidad de Manufactura de un personaje inicial debe ser al menos 5."
+    },
+    {
+     "p" : "Los oficiales dejan de vivir con los maestros que los formaron. Como adultos jóvenes, son responsables de su propio alojamiento y de sus comidas. Los aspectos rutinarios de la vida reclaman su atención, como buscar esposa, formar una familia y participar en su comunidad como ciudadanos responsables."
+    },
+    {
+     "p" : "El aspecto fundamental de la vida de un oficial es su jornal. Los jornales diarios varían considerablemente, según el tipo de oficio, la duración del contrato de trabajo y la habilidad negociadora del oficial. La edad y la destreza cuentan para algo, y los oficiales con experiencia ganan más que sus compañeros recién salidos del aprendizaje. Los jornales se fijan por contrato. Los contratos duran de uno a varios años, según el tipo de producto, la relación entre el maestro y el oficial y la"
+    },
+    {
+     "h" : "Marca del artesano"
+    },
+    {
+     "p" : "Cada artesano del gremio tiene su propia marca personal con la que identifica los objetos que ha fabricado. Esta marca, llamada también «sello» o «punzón» en los países del norte, es un pequeño carácter o letra estilizada que identifica al artesano ante el gremio. El objeto terminado se estampa con este sello, o se borda, talla o corta en el objeto según su naturaleza. El artesano obtiene su marca cuando se convierte en oficial. Los maestros obtienen una marca nueva al alcanzar ese rango, una que indica su nivel de pericia y les permite vender sus productos a precios más altos."
+    },
+    {
+     "p" : "Las marcas pueden falsificarse, lo que permite a artesanos no cualificados vender sus bienes con el nombre de otro. Quien sea sorprendido haciéndolo se expone a una multa severa, al embargo de sus bienes y a la expulsión del gremio. Los artesanos tramposos pueden vender productos de calidad inferior con la marca de otro maestro para dañar su reputación."
+    },
+    {
+     "p" : "Un bien marcado sirve como Conexión Arcana con quien lo fabricó, que una mujer del lugar ha echado un maleficio a su marido, y pide a los magi que deshagan el funesto hechizo. Puede que se equivoque, y que su marido se cure con hechizos rituales de Creo Corpus. Pero si la mujer del lugar de verdad echó el maleficio al marido, ¿es una simple fabricante de talismanes populares o una hechicera más poderosa que opera en la villa? Quizá ocurre algo más siniestro, y otro oficial o un maestro hostil ha pagado a la mujer para que embruje al marido."
+    },
+    {
+     "p" : [
+      "Una esposa angustiada se presenta en la alianza pidiendo ayuda. Su marido, oficial orfebre, lleva varios meses enfermo. Su contrato, como el de la mayoría de los oficiales, establece que debe trabajar un número determinado de horas al día, seis días a la semana, y que no cobra cuando no trabaja, ya sea por enfermedad, por fiestas religiosas o por otras circunstancias atenuantes. Los médicos no logran aliviar su dolencia y su salud empeora de forma constante. Su esposa está segura de que algo que la mayoría de los artesanos mundanos no tienen en cuenta, pero que a los magi les interesa mucho. La duración de la Conexión Arcana depende del tiempo que llevó fabricar cada producto y de si tiene cualidades sobrenaturales o no. Los objetos que tardan unos días en hacerse son una Conexión Arcana que dura una semana o dos, los construidos en una semana duran un mes, y los objetos complicados que requieren estaciones forman una Conexión Arcana que dura unos años. La Conexión Arcana con un objeto sobrenatural también dura unos años.",
+      "Las marcas pueden falsificarse con magia hermética y las marcas existentes pueden alterarse con facilidad. Las marcas de oficial pueden transformarse en marcas de maestro, lo que permitiría vender el objeto a un precio más alto. Es un efecto de nivel base 1 para la magia de Rego Animal y Rego Herbam, y de nivel base 2 para la magia de Rego Terram. Por desgracia, no es tan fácil imitar una marca exacta; para ello hace falta una tirada de Precisión contra un Factor de Dificultad de 18.",
+      "las condiciones económicas imperantes en la villa.",
+      "Negociar un buen contrato es una habilidad esencial para todo oficial. Para obtener un contrato favorable, el jugador del oficial hace una tirada de estrés de Comunicación + Regatear + (edad / 10, redondeando hacia arriba) contra un Factor de Dificultad variable. El gremio fija el jornal máximo que se permite a un oficial, y las mejores tiradas reciben una mayor proporción de esa cantidad, representada por el número de puntos de Trabajo obtenidos. El contrato del oficial también afecta al número de puntos de Trabajo que gana en una estación.",
+      "Hacer un contrato: Comunicación + Regatear + (edad/10, redondeando hacia arriba) + un dado de estrés",
+      "Resultado de la tirada Puntos de Trabajo del oficial",
+      "Pifia El maestro rechaza el contrato",
+      "3 –2",
+      "6 –1",
+      "9 0",
+      "12 +1",
+      "15 +2",
+      "Modificadores del contrato +1 El oficial fue aprendiz del maestro y tiene buena relación con él –1 El oficial fue aprendiz del maestro y tiene mala relación con él +1 La Habilidad de Manufactura adecuada es 6 o",
+      "7 +2 La Habilidad de Manufactura adecuada es 8+ –2 El gremio ha impuesto multas al oficial por malas prácticas",
+      "El gremio controla rigurosamente el número de oficiales que pueden emplear los maestros en conjunto. Puede haber casos en que un oficial sea lo bastante capaz y afable para encontrar un empleo provechoso, pero el cupo de oficiales en activo de la villa esté completo. Incapaz de trabajar en su villa natal, el oficial puede viajar a otra ciudad para buscar empleo. Si la nueva villa no tiene gremio de su oficio, puede abrir taller y trabajar en consecuencia. Si la villa tiene gremio y hay sitio para otro oficial, puede solicitar el ingreso. Para ello debe hacer una pieza de aprendizaje que demuestre su destreza, igual que tuvo que hacer para superar su aprendizaje. El Factor de Dificultad de esta pieza debe aumentarse de 9 a 12.",
+      "Pasar de oficial a maestro es una propuesta costosa. Los gremios exigen a los maestros pagar una suma enorme de dinero y, aunque varía de un gremio a otro, la mayoría exige una cantidad igual a los ingresos anuales del oficial. Sin embargo, el dinero por sí solo no hace a un maestro. Como el número de miembros está controlado, el oficial necesita que un maestro defienda su causa en el gremio. Los maestros mayores votan, y una mayoría de ellos debe aceptar al oficial para que ingrese. Es una operación compleja, enturbiada por las relaciones personales, las experiencias pasadas y uno o dos sobornos discretos, y sería una historia ideal para un personaje jugador oficial.",
+      "El oficial debe pagar una cuota anual a su gremio. La cuota varía entre gremios, y los más lucrativos exigen cuotas anuales más altas. Los oficiales que se retrasan en sus cuotas son expulsados de su gremio y pierden el derecho a trabajar.",
+      "Los personajes oficiales avanzan en puntos de experiencia por estación igual que"
+     ],
+     "caja" : "Semilla de historia: «Quien no trabaja, no cobra»"
+    },
+    {
+     "h" : "Obano, oficial espadero"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Obano, Journeyman Swordsmith, p. 47]"
+    },
+    {
+     "p" : "Obano es un oficial de pelo oscuro y nariz chata, originario de Aragón. Es extremadamente fuerte, con bíceps gruesos y el pecho ancho. Sus manos y brazos están cubiertos de cicatrices, ganadas en la fragua mientras aprendía su oficio."
+    },
+    {
+     "p" : "Obano trabaja en la villa para un maestro con el que está bastante contento. Está orgulloso de pertenecer a su oficio y piensa que trabajar para el gremio es una posición de gran estima. Está tan feliz de ser miembro del gremio que se eriza si alguien habla con desprecio de la organización. Se ha visto envuelto en varias peleas de borrachos con artesanos de otros gremios, en especial con los que preceden al gremio de espaderos en las procesiones religiosas."
+    },
+    {
+     "p" : "Su antiguo maestro trataba de forma ilegal con sus proveedores, y Obano tiene pruebas de esta práctica deshonesta. Su antiguo maestro sabe que lo que Obano sabe podría acarrearle problemas, sobre todo ahora que este gana prestigio entre los miembros del gremio. Como el maestro goza de buena fama, Obano sabe que los demás maestros del gremio no protegerán necesariamente al oficial frente a él; sus Contactos sociales le proporcionan trabajo, poco más. Tanto el deseo del antiguo maestro de borrar los recuerdos de Obano como el deseo de Obano de obtener protección podrían implicar a los personajes jugadores."
+    },
+    {
+     "h" : "Maestros del gremio"
+    },
+    {
+     "p" : "Los personajes maestros deben tener la Virtud de Estatus Social Menor Maestro de gremio. Deben tener al menos veinticinco años al crear el"
+    },
+    {
+     "h" : "Doolin, maestro pañero del gremio"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Doolin, Guild Master Clothier, p. 48]"
+    },
+    {
+     "p" : "Doolin es un pañero bien vestido, de nariz ganchuda y ojos oscuros y taciturnos. Es un hombre de energía inagotable, que se nota en su paso ligero y sus gestos nerviosos."
+    },
+    {
+     "p" : "Doolin es un maestro pañero que vive en París y prospera en su oficio. Lleva ocho años siendo maestro de buena reputación y aspira a ser maestro mayor. Gracias a su destreza, ha podido confeccionar con regularidad ropa de excelente calidad desde hace varios años."
+    },
+    {
+     "p" : "Doolin está interesado en contratar nuevo personal, pues despidió a su antiguo personal en un arrebato para «buscar sangre nueva». Está atento a cualquier noticia de nuevos pañeros. Con la ayuda de un hada vagabunda llamada Argantael, Doolin podría enterarse de que hay un artesano excelente vinculado a la alianza. También le interesaría vestir a los magi con sus exquisitas, y costosas, prendas."
+    },
+    {
+     "p" : "Argantael le cuenta a Doolin que existe una sociedad de hechiceros que se rodean de una misteriosa pompa. Le susurra que hay grandes reuniones donde se congregan hechiceros de toda la Europa Mítica, y Doolin sueña con monopolizar el atuendo formal para tales ocasiones. Sin embargo, no le interesaría abandonar París, así que si su empresa de ropa llegara a ser realidad podría necesitar un socio mercader."
+    },
+    {
+     "p" : "personaje (Aprendiz de gremio u Oficial) con la Virtud Maestro de gremio si alcanzan este rango."
+    },
+    {
+     "p" : "Igual que los oficiales, los maestros tienen derecho a ejercer su oficio y a poseer sus propias herramientas. Un maestro también puede construir un taller en el que forma aprendices y emplea oficiales. Un maestro puede emplear un número de aprendices y oficiales igual a su puntuación de Liderazgo. Él, sus oficiales y sus aprendices trabajan codo con codo, sumando sus esfuerzos para sostener la prosperidad del taller. Un maestro con poco personal, que emplea a menos trabajadores que su puntuación de Liderazgo, genera menos puntos de Trabajo por estación. Resta 3 puntos de Trabajo por cada trabajador ausente de los puntos de Trabajo que el maestro acumula en una estación."
+    },
+    {
+     "p" : "Los maestros tienen voz en el gremio y se espera que expresen sus opiniones. Tienen derecho a asistir a las reuniones del gremio, aunque no están obligados. La mayoría lo hace, pues toda decisión del gremio acabará afectando a sus vidas. No están obligados a viajar, de modo que los miembros del gremio que viven fuera de la villa no tienen que desplazarse a ella para las reuniones. No se amonesta a los maestros por no asistir a las reuniones en la casa del gremio."
+    },
+    {
+     "p" : "Se espera que los maestros paguen cuotas anuales al gremio, y los maestros que se atrasan en ellas son multados. Si no se ponen al día en sus cuotas, un maestro puede ser expulsado del gremio."
+    },
+    {
+     "p" : "Es raro que un maestro viva en una alianza, ya que su gremio opera en un entorno urbano y él está íntimamente implicado en su oficio, su gremio y su villa. Tener su taller en la alianza exigiría una estrecha proximidad entre la alianza y la villa. Es más probable que un personaje maestro viva en la villa y tenga otros lazos con la alianza. Podría aportar fondos a la alianza a cambio de ayuda mágica, por vínculos familiares o por otras obligaciones políticas o pasadas."
+    },
+    {
+     "h" : "Maestros mayores"
+    },
+    {
+     "p" : "Los maestros mayores llevan diez años o más ejerciendo su oficio como maestros. Conservan todos los derechos que tenían como maestros, y el mayor cambio es el peso que tienen sus opiniones en las reuniones del gremio. Son los hombres a quienes los demás miembros se remiten ante dilemas gremiales desconcertantes o complicados."
+    },
+    {
+     "p" : "Los personajes maestros mayores deben tener al menos treinta y seis años al crear el personaje y una Habilidad de Manufactura de 7 o más. Su Habilidad de Liderazgo debe ser la mitad de su puntuación de Manufactura, y deben tener puntuación tanto en Regatear como en Conocimiento del Gremio. Deben tener la Virtud de Estatus Social Mayor Maestro Mayor o haber alcanzado su rango durante el juego."
+    },
+    {
+     "p" : "Los maestros mayores tienen la opción de poseer más de un taller, una operación muy lucrativa si se gestiona bien. Lo habitual es que un maestro mayor dirija un taller, con oficiales y aprendices, y supervise un segundo taller dirigido por un oficial capataz. Hay varias maneras de que un maestro mayor obtenga un taller adicional. Primero, puede construir uno sin más si cuenta con el permiso de su gremio. O el gremio puede cederle el taller de un maestro expulsado. También puede ocurrir que un maestro caído en desgracia le ofrezca vender su taller a un maestro mayor y quedarse como capataz para el nuevo dueño. Por último, un maestro mayor próspero también puede comprar a otro maestro, ofreciendo una suma lucrativa por su taller. Los personajes maestros mayores pueden gestionar de forma efectiva un número de talleres igual a la mitad de su puntuación de Liderazgo, redondeando hacia arriba."
+    },
+    {
+     "h" : "Cargos del gremio"
+    },
+    {
+     "p" : "Los maestros mayores ejercen como cargos del gremio, hombres elegidos para supervisar el funcionamiento ordinario del gremio y velar por que los miembros cumplan sus normas. Los cargos del gremio aprueban la admisión tanto de oficiales como de maestros, reconociendo legalmente su posición a petición de otro maestro. Son testigos de la firma del recién nombrado artesano en el registro del gremio y aceptan su cuota de inscripción. También les corresponde cobrar las demás cuotas que adeudan los miembros del gremio, incluidas las cuotas anuales y las multas impuestas. Las quejas contra los maestros se presentan ante los cargos, que están autorizados a resolver legalmente tales pleitos. Las quejas más comunes son que un producto es inferior y está por debajo de la calidad estándar del gremio, o que un envío de mercancías entregado era menor de la cantidad estipulada. La queja se presenta ante un cargo del gremio concreto o ante la junta de cargos. Se asigna a un cargo para que investigue la queja, con los recursos de que disponga, antes de que la junta determine la culpa o inocencia del maestro acusado. Los cargos imponen una multa o, en los casos más extremos, expulsan al maestro del gremio."
+    },
+    {
+     "p" : "Los cargos del gremio están facultados para hacer contratos con otros gremios, con señores seculares y con otras partes externas. Las materias primas de muchos gremios las suministra otro gremio. El gremio de picapedreros abastece a los canteros, los herreros suministran hierro forjado a los armeros y los productores de lana abastecen a los gremios textiles. Los contratos entre proveedores y productores son documentos minuciosos que determinan con todo detalle la cantidad y el plazo de entrega de las materias primas, así como el coste."
+    },
+    {
+     "p" : "Los cargos del gremio también hacen contratos con compañías de mercenarios empleadas para proteger los intereses y las inversiones del gremio. Los gremios suelen tener derecho a contratar mercenarios, que sirven de guardias y ejecutores para maestros concretos. No es raro ver a un par de soldados contratados rondando por la periferia sombría de la fragua de un herrero, o a una pequeña banda de guardias bien equipados cabalgando junto a un cargamento de tapices de seda. Los mercenarios, por su naturaleza, pueden causar ciertos problemas, y son una rica fuente de historias y aventuras."
+    },
+    {
+     "p" : "Cada gremio elige a un puñado de maestros como cargos del gremio. La mayoría de los gremios tienen seis cargos, aunque no es raro que haya más o menos. Los cargos se eligen de formas muy diversas. En algunas villas donde hay un señor poderoso, París por ejemplo, el señor elige a los cargos del gremio de entre la reserva de maestros disponibles que componen el gremio. Los miembros del gremio no tienen voz en este nombramiento y deben aceptar las elecciones del señor. En otras villas son los maestros del gremio quienes eligen a los cargos, que deben ser aprobados por el señor antes de aceptar su puesto. En las villas que han alcanzado un equilibrio de poder entre los gobernantes de la villa y los príncipes seculares, los cargos son elegidos por el propio gremio. Los maestros son propuestos para el cargo y deben ganar una elección del gremio para ocupar su escaño."
+    },
+    {
+     "p" : "Los cargos del gremio conservan su cargo durante seis meses, tras los cuales vuelven a la reserva de candidatos a maestro mayor. Entonces se elige una nueva junta de cargos siguiendo el procedimiento que use el gremio. Los maestros que dejan la junta pueden volver de inmediato, con lo que en la práctica son reelegidos. Algunos gremios limitan el número de mandatos consecutivos que puede servir un cargo, pero la mayoría no. Los gremios de la República de Florencia son célebres por amañar las elecciones del gremio, permitiendo que los mismos cargos gobiernen el gremio y lo encaminen hacia rumbos ventajosos para sus fortunas personales. En teoría, todos los maestros del gremio acabarán siendo cargos durante un mandato o dos. Como la memoria dura más que los mandatos, esto anima a los cargos a tratar con justicia a sus compañeros, que muy bien podrían juzgarlos en un futuro próximo."
+    },
+    {
+     "p" : "Los cargos del gremio tienen el poder de «despojar del hábito» a los maestros. Esta expresión, tomada de las órdenes clericales, significa que un maestro es expulsado del gremio y pierde su derecho a ejercer su oficio. Se le confiscan las herramientas y el taller. Aunque eran suyos —los había comprado y construido, respectivamente—, la pérdida de su pertenencia al gremio significa que no puede usarlos legalmente y que quedan confiscados en favor del gremio. Su taller se concede a otro maestro, normalmente un maestro mayor que pueda gestionar varios talleres. Sus aprendices se colocan con otros maestros o simplemente se los despide, y sus oficiales deben hacer nuevos contratos con otros maestros para asegurarse trabajo. Es un procedimiento drástico que solo se emplea contra los peores infractores."
+    },
+    {
+     "p" : "De entre los cargos del gremio se escoge a uno o dos para servir de inspectores, cuya responsabilidad principal es hacer inspecciones periódicas de los talleres y las mercancías de los miembros del gremio. Los inspectores comentan sus inspecciones con los demás cargos, y el grupo decide si debe imponerse alguna multa a los posibles infractores. Las decisiones de los cargos del gremio se toman por mayoría de votos, y el decano desempata si es necesario. Esto se hace con la máxima seriedad. Los inspectores hacen inspecciones sin previo aviso para coger a los maestros desprevenidos y desprotegidos. Los productos de calidad inferior se confiscan en el acto, con una multa igual al valor de las mercancías impuesta al maestro."
+    },
+    {
+     "p" : "Si quieres que tu personaje sea cargo del gremio o inspector, debe tener la Virtud de Estatus Social Mayor Maestro Mayor. Como la mayoría de los gremios cambian de cargos con frecuencia, no hace falta ninguna otra mecánica de juego. Tu narrador puede dirigir una historia o dos en las que tu personaje alcance su objetivo, o limitarse a permitirle que ya ocupe ese puesto. Las historias en las que tu personaje es inspector pueden ser tan entretenidas como una historia sobre cómo obtuvo ese puesto."
+    },
+    {
+     "h" : "Decano del gremio"
+    },
+    {
+     "p" : "A la cabeza de cada gremio se sienta el decano del gremio, un miembro veterano elegido para representar políticamente al gremio. Cada gremio usa títulos distintos para designar al decano del gremio; «hansgraf» y «doyen» son títulos muy usados en el norte. En algunas zonas se suele llamar a los gremios la Casa del (oficio), y el decano del gremio es conocido como el Conde de la Casa del (oficio)."
+    },
+    {
+     "p" : "Un decano se elige por uno de varios medios, que suelen depender de lo autónomo que sea el gobierno de la villa respecto a los nobles o reyes poderosos vecinos. Una villa completamente autónoma permite a los gremios elegir a sus propios decanos. Los maestros mayores y los cargos del gremio eligen a uno de sus miembros para que se eleve sobre los demás. En las villas controladas por un señor secular, el noble gobernante escoge al decano de entre los miembros veteranos, y los propios gremios tienen poco que decir al respecto."
+    },
+    {
+     "p" : "Los decanos son destituidos del mismo modo en que son elegidos, ya sea por el señor que los colocó en su alta posición o por voto unánime de los maestros mayores. Aunque esto pueda parecer claro, a menudo es difícil"
+    },
+    {
+     "h" : "Banco, decano del gremio de orfebres"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Banco, Dean of the Goldsmith’s Guild, p. 51]"
+    },
+    {
+     "p" : "Banco es alto y delgado, con una ligera encorvadura por los años pasados inclinado sobre su banco de trabajo. Camina con porte regio, como corresponde a su rango en el gremio, y va ataviado con las mejores modas de Roma. No ha envejecido bien, y su rostro y sus manos están arrugados, curtidos y huesudos."
+    },
+    {
+     "p" : "Banco es miembro de la gran familia romana de los Savelli, como lo es el actual papa, Honorio III. Banco lleva dos años como decano del gremio de orfebres, nombramiento que obtuvo por su destreza artesana, sus tres prósperos talleres y la influencia de sus lazos familiares. Entre su clientela hay obispos, cardenales y el propio papa. Banco pasa buena parte de sus días reuniéndose con miembros del gremio, supervisando sus propios talleres, tratando con su familia y siguiendo personalmente sus propios y ambiciosos planes."
+    },
+    {
+     "p" : "Por su habilidad para fabricar objetos maravillosos, Banco se interesa por otros objetos encantados, en particular los hechos por magi herméticos. Le encantaría aprender a fabricar auténticos objetos mágicos, y envía en secreto a miembros del gremio a investigar otros métodos de producción mágica. Sin duda visitaría las alianzas cercanas y posiblemente hospedaría a magi visitantes, agasajándolos con buen vino y bebidas más fuertes para sonsacarles sus secretos."
+    },
+    {
+     "p" : "Banco es un personaje compañero adecuado para un jugador."
+    },
+    {
+     "p" : "Los personajes decanos deben empezar con la Virtud de Estatus Social Mayor Decano del gremio, o haber alcanzado ese estatus tras varios episodios de juego. Si se crea un personaje así en la creación de personajes, debe tener al menos 50 años, una Habilidad de Manufactura de al menos 7 y puntuaciones de 5 o más en Regatear, Liderazgo y Conocimiento del Gremio. También debes elegir Virtudes y Defectos que representen las conexiones políticas del personaje que lo ayudaron a llegar a su posición."
+    },
+    {
+     "p" : "Un decano recibe una gran asignación anual de su gremio. Esta asignación va de 20 a 40 libras, y puede incluir propiedades como una casa grande o un taller adicional. Los decanos son de las personas más ricas de la villa, y a primera vista se los puede confundir con nobles menores o clérigos bien vestidos."
+    },
+    {
+     "p" : "La vida del decano transcurre entre reuniones con cargos, miembros del gremio, gobernantes de la villa, eclesiásticos y nobles seculares. Negocia los numerosos contratos y privilegios que desea su gremio, tratando con las partes mencionadas para aumentar la estabilidad y los ingresos de su gremio. Firma todos los documentos y contratos del gremio, y es responsable de toda interacción externa en la que participe el gremio. Él y su personal propio organizan los banquetes de las fiestas y las procesiones de los días santos, debatiendo con los demás maestros del gremio el lugar de su gremio en la procesión. Le interesa saber cómo funcionan los gremios paralelos de otras villas y viaja a visitar a maestros de gremio extranjeros que comparten su oficio, o los recibe."
+    }
+   ]
+  },
+  {
+   "n" : "Gremios: mujeres, tipos y oficios",
+   "pags" : "52-60",
+   "bloques" : [
+    {
+     "p" : "Si una mujer quiere un oficio, más le vale hacerse monja."
+    },
+    {
+     "p" : "— el papa Eugenio III, en 1145"
+    },
+    {
+     "p" : "Los gremios están segregados por sexos, y solo un pequeño porcentaje de ellos acepta miembros femeninos. La mayoría admite únicamente a hombres; las excepciones son los gremios textiles y los de cervecería. El proceso para que una mujer ingrese en uno de estos gremios es el mismo que para un hombre: la vía ordinaria del aprendizaje y la condición de oficial. En los gremios que admiten mujeres, su ascenso es limitado. Es raro que una mujer llegue a maestra y tenga su propio taller. Incluso cuando una mujer alcanza la condición de maestra, la ley le prohíbe ocupar un cargo en el gremio. De las pocas que llegan a maestras, aún son menos las que llegan a maestras mayores. Que una mujer llegue a ser decana de su gremio es un hecho casi único."
+    },
+    {
+     "p" : "Sin embargo, incluso en un entorno laboral tan limitante existen oportunidades para sortear las restricciones de los gremios y ascender en el escalafón. El método más común para entrar en un gremio exclusivamente masculino es el nepotismo. Todo maestro tiene derecho a formar a sus hijos en su oficio, sean hijos o hijas, de modo que un maestro puede aceptar a su hija como aprendiz. Legalmente, debe inscribir su propio nombre en el registro del gremio en lugar del de su hija. La pertenencia al gremio se da, pues, siempre a través del nombre del padre, que ocupa dos asientos en el registro. A través del nombre de su padre, la hija participa en el gremio como cualquier miembro varón, con los mismos derechos, obligaciones y beneficios. Mientras su padre siga siendo miembro del gremio en regla, ella puede usar su nombre y ascender hasta las más altas cotas de la dirección gremial."
+    },
+    {
+     "p" : "La segunda vía para que las mujeres entren en gremios restringidos es el matrimonio. Si su marido es miembro del gremio, ella puede ingresar en él usando el nombre de este en el registro. Aunque llegue tarde al aprendizaje, tiene todo el derecho a aprender el oficio del gremio y, con el tiempo, a convertirse en oficial y quizá en maestra. Mientras su marido siga vivo y en regla con el gremio, ella puede ejercer su oficio."
+    },
+    {
+     "p" : "Estas mujeres siempre necesitan un nombre masculino en el registro del gremio. Una vez inscritas, el nombre masculino concreto puede cambiar, pasando de un padre a un hijo o de un marido a un cuñado. Algunas mujeres han logrado traspasar su pertenencia de sus maridos a sus hijos, a quienes han aceptado como aprendices y que, como miembros varones, son patrocinadores masculinos admisibles para sus madres. Las mujeres astutas encuentran muchas maneras de seguir en el registro del gremio a pesar de la muerte de su patrocinador, momento en que los nombres bajo los que figuran inscritas se eliminan del registro."
+    },
+    {
+     "p" : "En realidad, las oportunidades de ascenso son mejores para las mujeres que ejercen en un gremio exclusivamente masculino que para las de los gremios que admiten miembros femeninos. Para el gremio, el miembro se considera varón pese a su sexo real. El ascenso dentro de la organización interna del gremio se basa en la destreza, la calidad de los productos, el peso político y las maniobras, y no hay límite a las alturas a las que estas capacidades pueden elevar a una miembro femenina."
+    },
+    {
+     "p" : "Para tu saga de Ars Magica, esto significa que cualquier personaje, sea cual sea su sexo, puede desempeñar el papel de artesano que el jugador desee. La Virtud general gratuita Patrocinador masculino de gremio permite a los personajes femeninos participar en cualquier"
+    },
+    {
+     "h" : "Defectos de estatus social de los artesanos"
+    },
+    {
+     "p" : "Algunos artesanos han caído en desgracia o han tomado en el pasado decisiones desafortunadas que han perjudicado su estatus social. Puedes elegir uno de los siguientes Defectos en lugar de las Virtudes que se ofrecen más adelante para el estatus social de tu personaje. Recuerda que todo personaje debe tener una Virtud o un Defecto de Estatus Social."
+    },
+    {
+     "p" : "Maestro fracasado (Menor): por mala gestión o por prácticas comerciales ilegales, el personaje ha hundido su taller. Debe trabajar como oficial si quiere ejercer su oficio legalmente en la villa. El personaje tiene una mala Reputación de 4 en la villa, y le será difícil recuperar su condición legal de maestro."
+    },
+    {
+     "p" : "Oficial fracasado (Menor): el personaje ha sido expulsado de su gremio por prácticas pasadas ilegales o dudosas. No puede ejercer su oficio en la villa ni vender allí sus productos. Se espera que busque otro medio de vida, aunque ningún otro gremio lo aceptará, así que muchos de estos hombres tienen que encontrar la manera de ejercer su oficio ilegalmente. Tiene una mala Reputación de 2 en la villa."
+    },
+    {
+     "p" : "gremio que elija el jugador, seleccionando cualquier Virtud de Estatus Social de gremio. Como el personaje está ligado al nombre masculino del registro, esto también ofrece al narrador posibles historias, ya que la amenaza de que el miembro varón pierda su pertenencia afectará directamente al personaje."
+    },
+    {
+     "p" : "Los artesanos que no pertenecen a un gremio pueden ser de cualquier sexo, a elección exclusiva del jugador que crea al personaje."
+    },
+    {
+     "h" : "Virtudes de estatus social de gremio"
+    },
+    {
+     "p" : "El sistema gremial introduce varias divisiones sociales nuevas entre los artesanos de la Europa Mítica. Las siguientes Virtudes de Estatus Social incorporan los puestos de los gremios. Para que el conjunto sea completo, se incluyen aquí todas las Virtudes de Estatus Social de artesano disponibles."
+    },
+    {
+     "p" : "Jornalero (Gratuita): el personaje es un trabajador cualificado que ejerce un oficio que presta un valioso servicio a su comunidad, pero con el que no se produce ningún bien acabado. A diferencia de un campesino, que es un trabajador agrícola que se ocupa de tareas muy variadas, el jornalero se concentra en una actividad concreta para ganarse la vida, ya sea acarrear leña, lavar ropa, limpiar letrinas, cargar equipajes o servir comida."
+    },
+    {
+     "p" : "Artesano (Gratuita): el personaje es un artesano general, tal como se describe en las reglas básicas (ArM5, página 41). Es un adulto que ejerce un oficio o un joven que lo aprende de su maestro. Puede vivir en el campo o en un entorno urbano. Si vive en una villa, su oficio no está representado por ningún gremio. El personaje puede ser hombre o mujer y de cualquier edad apropiada."
+    },
+    {
+     "p" : "Patrocinador masculino de gremio (Gratuita, Virtud general): el padre o el marido de la personaje es un artesano agremiado y le ha permitido entrar en su campo de trabajo, que por lo demás está vedado a las mujeres. La personaje puede trabajar en su oficio, siguiendo los mismos procedimientos que los trabajadores varones. Todos los gremios admiten a estos miembros, de modo que puede ejercer cualquier oficio que desee. Para representar su situación en el sistema gremial, el personaje debe elegir una Virtud Social de gremio aparte, además de esta Virtud general gratuita."
+    },
+    {
+     "h" : "Gremios de oficio"
+    },
+    {
+     "p" : "Los gremios de oficio existen en los centros urbanos de economía próspera y con predilección por un oficio concreto, a menudo basada en los recursos locales. Los oficios más prestigiosos y rentables están organizados en gremios. Los gremios semejantes que existen en villas distintas no están conectados, aunque tengan reglamentos parecidos para sus miembros. Así pues, no existe un único gremio internacional de laneros"
+    },
+    {
+     "p" : "Aprendiz de gremio (Menor): el personaje es un joven de entre 10 y 20 años que aprende su oficio de un maestro o de un oficial del gremio. Ha firmado con su maestro un contrato que le garantiza la formación. El personaje no puede beneficiarse ni del Defecto Pobre ni de la Virtud Rico, ya que es, en esencia, propiedad de su maestro hasta que pase a la categoría de oficial. La mayor parte de su tiempo se emplea de la manera que determine su maestro."
+    },
+    {
+     "p" : "Oficial de gremio (Menor): el personaje es un artesano agremiado formado y puede ejercer su oficio en la villa bajo la supervisión del gremio. Trabaja para un maestro a cambio de un jornal."
+    },
+    {
+     "p" : "Maestro de gremio (Menor): el personaje es maestro de un gremio y puede ejercer legalmente su oficio en la villa y contratar oficiales que trabajen para él. Participa en las actividades del gremio y se le considera miembro en regla. Puedes elegir Habilidades Académicas al crear el personaje."
+    },
+    {
+     "p" : "con casas del gremio en varias villas de Flandes, sino varias entidades gremiales independientes, cada una compuesta por sus propios maestros. La única excepción es el gremio de canteros (véase «Canteros», más adelante en este capítulo)."
+    },
+    {
+     "p" : "Los gremios de oficio se organizan en torno a una Habilidad de Manufactura concreta, aunque pueden incluir a trabajadores con destrezas auxiliares. Por ejemplo, el gremio de trabajadores del metal y de la madera incluye a herreros y carpinteros, cada uno de los cuales puede especializarse en un aspecto particular de su oficio. A medida que avance tu saga, los gremios pueden restringir la gama de artesanos que aceptan, y de los que ya no se incluyen en el original pueden surgir otros gremios. Por ejemplo, a finales del siglo XIII el gremio de herreros puede aceptar solo a herreros, excluyendo a los claveteros, los hebilleros y los cerrajeros, cada uno de los cuales debe formar su propio gremio."
+    },
+    {
+     "p" : "Maestro mayor (Mayor): el personaje lleva varios años siendo un próspero maestro del gremio y ha alcanzado una posición de autoridad en él. Conoce los asuntos del gremio y participa en su autogobierno. Puede poseer varios talleres y emplear a un gran número de trabajadores. Puedes elegir Habilidades Académicas al crear el personaje."
+    },
+    {
+     "p" : "Decano del gremio (Mayor): el personaje es la máxima autoridad de su gremio, el hombre que toma muchas de las decisiones importantes que afronta el gremio y lo representa políticamente. El personaje interviene en la política de la villa, en los contactos comerciales a largo plazo y en las negociaciones con otros gremios y con los artesanos locales. La población de la villa lo considera un miembro importante y prestigioso de su comunidad. Puedes elegir Habilidades Académicas al crear el personaje."
+    },
+    {
+     "p" : "No todos los oficios artesanos de una villa están regidos por un gremio; solo los más lucrativos o evidentes merecen este nivel de organización. En el siglo XIII histórico esto fue cambiando con los años, y el éxito del gremio organizado fue adoptado por casi todo tipo de artesanos. La tabla adjunta ofrece una guía aproximada del número de gremios de una villa en función de su población. Es muy aproximada, ya que influyen otras consideraciones, como la situación de la villa respecto a las rutas comerciales más frecuentadas, en el número de gremios que una villa"
+    },
+    {
+     "h" : "Número de gremios en una villa"
+    },
+    {
+     "p" : "Población Gremios en 1220 Gremios en 1250 Gremios en 1300"
+    },
+    {
+     "p" : "1.000 o menos 0–1 0–2 1–3"
+    },
+    {
+     "p" : "10.000 o menos 0–3 3–5 5–10"
+    },
+    {
+     "p" : "20.000 o menos 5–10 50–200 100–300"
+    },
+    {
+     "p" : "50.000 o menos 5–20 50–300 100–500 puede tener. Además, los acontecimientos de tu saga pueden influir en la adopción de gremios en una zona concreta. Por lo general, el primer gremio reconocido de cualquier villa es un gremio de mercaderes, seguido de los gremios de oficio y, mucho después, de los gremios de servicios."
+    },
+    {
+     "p" : "Los gremios que se dedican a operaciones a gran escala que producen bienes comunes tienden a desarrollarse antes que los que trabajan con artículos especializados. Los gremios de canteros, de laneros y de herreros son buenos ejemplos de gremios que probablemente aparezcan pronto en la historia de una villa. Otros ejemplos de gremios posibles en una villa de buen tamaño en 1220 son los de zapateros, sastres, joyeros, carpinteros, tejedores, toneleros, panaderos, vaineros, silleros, carniceros, cerveceros, pintores, jueces y médicos."
+    },
+    {
+     "p" : "En las sagas que empiezan en 1220, los gremios corresponden por lo general directamente a una Habilidad de Manufactura concreta y permiten que sean miembros todos los trabajadores que ejercen ese oficio. En las sagas ambientadas a finales del siglo XIII o principios del XIV, los gremios se definen cada vez más en función de especializaciones de la Habilidad de Manufactura. Por ejemplo, una saga de 1220 podría incluir un único gremio de herreros, mientras que una de 1300 podría tener en su lugar gremios de cerrajeros, herradores y claveteros. Del mismo modo, en 1220 un gremio de escribas podría incluir a percamenarii (fabricantes de pergamino), copistas, iluminadores, encuadernadores y libreros, pero a finales del siglo XIII cada una de estas divisiones del trabajo puede tener su propio gremio. Lo mismo podría ocurrir con un gremio de productores de lana, que podría dividirse en gremios de esquiladores, blanqueadores, tintoreros, tejedores, bataneros (que doblan y prensan el paño), sastres y ropavejeros."
+    },
+    {
+     "h" : "Gremios de servicios"
+    },
+    {
+     "p" : "Los gremios de servicios se organizan en torno a un servicio determinado y no a un bien producido, pero, a pesar de esta evidente diferencia, funcionan de manera similar a sus hermanos los gremios de oficio. Los primeros gremios de servicios, llamados a veces gremios profesionales, fueron los de médicos, abogados y jueces. Estos hombres bien formados prestan servicios especializados y caros, y se han agrupado para asegurarse de cobrar unos honorarios razonables. Al trabajar en campos tan lucrativos y ser personas muy instruidas, tienen los recursos económicos e intelectuales para formar gremios. Además, muchos de ellos mantienen lazos con nobles ricos, mercaderes y otros gobernantes urbanos, lo cual también facilitó el temprano desarrollo de sus gremios."
+    },
+    {
+     "p" : "Los gremios de servicios de profesiones más bajas y humildes no se desarrollaron históricamente hasta principios del siglo XIV. El modelo gremial resulta tan rentable que todos los grupos de profesiones quisieron copiar su sistema de trabajo regulado, y a finales del siglo XIII se produjo una cascada de grupos de servicios profesionales que se organizaron en gremios, empezando por los más prestigiosos y descendiendo por la escala social. Aunque históricamente sea un anacronismo, no hay razón para que tu saga de 1220 no incluya uno o dos gremios de servicios incipientes, sobre todo si consideras que tales grupos aportarán algo a tu saga. Estos gremios podrían organizar a porteadores, posaderos, lavanderas, blanqueadores, figoneros, mozos de antorcha (que llevan antorchas para guiar a los viajeros por la noche), prostitutas, criadas, nodrizas, barberos o aguadores."
+    },
+    {
+     "p" : "Los personajes que participan en gremios de servicios deben ajustarse a todas las reglas normales de los gremios de oficio, incluidos los rangos de los miembros, la duración del aprendizaje y los derechos y responsabilidades de cada tipo de miembro. Sustituye el requisito de puntuaciones concretas en una Habilidad de Manufactura por el requisito de la misma puntuación en una Habilidad de Profesión. En lugar de talleres, los personajes de gremios de servicios dirigen reservas de mano de obra, cuadrillas de empleados que ayudan al maestro jornalero."
+    },
+    {
+     "h" : "Gremios concretos"
+    },
+    {
+     "p" : "Las secciones siguientes detallan varios gremios que pueden encontrarse en cualquier entorno urbano de la Europa Mítica. El espacio impide tratar con detalle los centenares de gremios que existen en la Europa Mítica, y esta sección ofrece solo una muestra."
+    },
+    {
+     "h" : "Herreros"
+    },
+    {
+     "p" : "Los herreros están impregnados del poder místico del hierro. El herrero es con frecuencia el hombre más fuerte de la aldea y a menudo el más viril. Se cree que algunos herreros pueden curar o maldecir con un toque, y que otros pueden cambiar el tiempo. Cada herrero es maestro de la fragua y el cubo, del fuelle y el martillo, y hace poderosos a los demás."
+    },
+    {
+     "p" : "Los herreros fabrican herramientas, lo que significa que hacen capaces a otros de proezas fantásticas. Un niño con la pieza de hierro adecuada puede talar un árbol, labrar un campo o matar a un lobo. El poder del hierro, aprovechado por los herreros, consiste en que un ser humano puede imponer su voluntad al mundo, siempre que el hierro tenga la forma apropiada. Las criaturas feéricas rehúyen el hierro, porque expresa el deseo humano de remodelar la tierra."
+    },
+    {
+     "p" : "Los herreros trabajan el mineral de hierro para convertirlo en herramientas, herraduras y otros herrajes acabados. También suministran a los armeros y a los espaderos varillas y alambre de acero. Son pocas las zonas que extraen hierro, que se obtiene sobre todo de depósitos aluviales en los pantanos y al que se llama, con romanticismo, «hierro de turbera». El hierro en bruto se coloca en un hoyo, se cubre y se funde con carbón vegetal. Unos desagües construidos en el hoyo permiten que el hierro fundido salga y se recoja. El hierro fundido contiene algo de carbono, lo que lo convierte en una especie de acero tosco. Los herreros medievales no pueden controlar la cantidad de carbono que contiene el hierro, y solo por casualidad una parte es lo bastante resistente para usarse en armas y armaduras."
+    },
+    {
+     "p" : "El taller de un herrero es humeante, maloliente, ruidoso y caluroso. El hierro se calienta hasta que se vuelve maleable y después se golpea con el martillo para darle forma, lo que suele exigir varias sesiones de calentado y martilleo. Además de herraduras, los herreros fabrican clavos, pernos, llantas de ruedas, ollas y rejas de arado. También hacen los muchos aperos agrícolas que usa la sociedad medieval: hoces, guadañas y hachas. La mayoría de estos artículos pueden comprarse directamente al artesano, y un buen herrero tiene a la venta una variedad de piezas. Una de las cosas más importantes que fabrica un herrero es el alambre. Los trozos calientes de hierro carburado se hacen pasar por un tablón con un agujero, estirándolos en varillas que vuelven a pasar por agujeros cada vez más pequeños hasta alcanzar el grosor deseado. El alambre se vende a los armeros, que lo tejen en los eslabones de acero que forman una cota de malla."
+    },
+    {
+     "p" : [
+      "Un herrero está acosado por un ser feérico que se cuela con regularidad en su taller y le roba una herramienta, dejando en su lugar una réplica de arcilla. Dado que el herrero usa muchas clases de punzones, leznas y martillos, la sustitución no se nota de inmediato, y el herrero no tiene idea de cuántas veces ha venido el ser feérico. El robo se descubre cuando el herrero usa una de las falsificaciones y esta se rompe al instante.",
+      "Pide ayuda a los magi para ocuparse de estos robos y les enseña las herramientas de repuesto que ha encontrado. Una rápida investigación muestra que las herramientas que no se han roto contienen cada una un peón de vis de Rego. Esto debería crear motivaciones contrapuestas en los magi. El herrero es un viejo amigo de la alianza y necesita su ayuda, pero el atractivo del vis podría hacer que los magi quisieran que el ser feérico siguiera robando las herramientas del herrero. Los magi ingeniosos hallarán la manera de satisfacer ambos deseos.",
+      "Por el ruido de sus talleres, el gremio prohíbe a los herreros trabajar antes del amanecer o después del anochecer. También hay restricciones especiales en torno a sus fraguas, pues un incendio descontrolado puede reducir una villa a cenizas en cuestión de horas. Los inspectores del gremio revisan el taller, las herramientas y las materias primas del herrero, así como la calidad de sus productos acabados.",
+      "Los aprendices no están obligados a presentar una pieza de aprendiz ni a superar ningún tipo de examen final. Para convertirse en oficial, al aprendiz le basta con cumplir la duración de su aprendizaje.",
+      "El santo patrón de los herreros es san Dunstán, cuya fiesta es el 19 de mayo."
+     ],
+     "caja" : "Semilla de historia: un ladrón en la noche"
+    },
+    {
+     "h" : "Curtidores"
+    },
+    {
+     "p" : "Los curtidores trabajan entre despojos y excrementos para hacer cuero con las pieles desolladas de los animales. Los vecinos ricos exigen que los curtidores trabajen fuera de las villas, por el olor del proceso de curtido. Sin embargo, en cuanto el proceso termina, los ricos compran cuero en abundancia. Los posibles compradores encuentran el camino hasta la «Calle de los Curtidores» siguiendo la nariz. Los curtidores saben que cada zapato, cada libro, cada brida estuvo en su día cubierto de mierda. Suelen ser almas alegres, poco dadas a idolatrar a los ricos. Al fin y al cabo, el mismo Dios es un curtidor (Génesis 3:21)."
+    },
+    {
+     "p" : "Los curtidores compran pieles sin tratar a cazadores, agricultores y otros campesinos. Las pieles se tienden sobre una viga de madera y se les quita laboriosamente el pelo y la lana con un cuchillo romo. Una vez eliminado el pelo, la piel se ablanda frotándola con excremento de paloma o de perro, que luego se lava en tinas de salvado fermentado. Si el cuero se desea para una prenda especialmente suave, la túnica de un noble por ejemplo, el proceso se repite. El cuero acabado se cuelga fuera del taller del curtidor para que los clientes lo inspeccionen. Producir cuero acabado con estos métodos lleva mucho tiempo, y un curtidor típico acepta de buen grado más encargos de los que puede atender. Su cuero se vende a zapateros, silleros, vaineros y armeros."
+    },
+    {
+     "p" : "El gremio inspecciona los talleres de los curtidores en cuanto a calidad y seguridad. Los barriles de excremento deben estar tapados y los baños ácidos fermentados deben estar contenidos. La calidad de la materia prima y del material acabado se examina minuciosamente en busca de defectos, pelos que hayan pasado inadvertidos y pequeños desgarros de los cuchillos. Todo género sospechoso se confisca."
+    },
+    {
+     "p" : "Los aprendices de curtidor deben ser capaces de curtir una piel por sí solos al final de su aprendizaje, y deben producir una pieza de cuero acabada antes de quedar liberados del aprendizaje."
+    },
+    {
+     "p" : "Los curtidores son útiles para una alianza porque son guías de una comunidad que se oculta en cada ciudad. Este grupo legal, pero despreciado, recicla los desechos. Cuanto más rica es la ciudad, más desechos produce y mayor se hace esta comunidad. Estas personas denostadas habitan espacios que la ignorancia deliberada de la sociedad educada ha vuelto secretos. Desempeñan funciones vitales para la salud y la vida de la ciudad, como retirar las aguas residuales y barrer las calles, y, sin embargo, por trabajar con inmundicias se ven obligadas a vivir en los márgenes de la ciudad o a trabajar de noche. Los curtidores pueden ayudar a las alianzas a ponerse en contacto con esta comunidad y a desenvolverse en ella."
+    },
+    {
+     "p" : "El santo patrón de los curtidores es san Bartolomé, cuya fiesta es el 24 de agosto."
+    },
+    {
+     "h" : "Vidrieros"
+    },
+    {
+     "p" : "Los vidrieros practican el arte de la fragilidad. El vidrio se destruye, tanto al crearlo como al usarlo, con un instante de descuido. Es el material de lo efímero y de los reflejos. Los ricos lo usan para hermosos adornos que, con un solo resbalón o golpe, pueden quedar destruidos."
+    },
+    {
+     "p" : "Quienes fabrican vidrio no comparten las características de su material. Los grandes imperios de la Europa Mítica han sido siempre la fuente del mejor vidrio: el oficio se quiebra con cada imperio. En 1220, los mejores sopladores de vidrio de Europa residen en la Serenísima República de Venecia. El vidrio veneciano requiere la mejor potasa de Asia, y esto ha llevado a la guerra con los genoveses y los romanos de Oriente. Antes de Venecia, Constantinopla fue la fuente del vidrio más transparente, y antes que ella, la Roma imperial. Los sopladores de vidrio son personas meticulosas y distantes que se pasan horas cada día contemplando en silencio las llamas, y luego dan forma al fuego líquido con su aliento."
+    },
+    {
+     "p" : "El vidrio se hace calentando mezclas de cenizas y arena en una serie de tres tipos distintos de hornos. El primer horno calienta la mezcla, contenida en crisoles de arcilla blanca. Cuando la mezcla está fundida, se extiende en el horno de recocido, es decir, de enfriamiento. El tercer horno se usa para aplanar y extender el vidrio, así como para soplar recipientes de vidrio. La limpieza del taller y la pureza de las cenizas y la arena son de suma importancia."
+    },
+    {
+     "p" : "El vidrio se produce en láminas grandes y planas, que luego se venden a pintores de vidrio, vidrieros de ventanas y otros del ramo de la construcción. Los recipientes se fabrican por encargo, de modo que un vidriero puede exhibir solo recipientes de muestra en lugar de recipientes ya hechos, listos para su inmediata"
+    },
+    {
+     "p" : [
+      "Un vidriero tiene fama de fabricar artículos excepcionalmente duraderos, y se le encarga suministrar a una maga su cristalería hermética. Tras trabajar unas estaciones en su laboratorio recién construido, la maga advierte que sus actividades acabadas presentan leves defectos. Los hechizos inventados despiden olor a azufre al lanzarse y los objetos creados tienen efectos secundarios malévolos. La investigación revela que la mayor parte de su cristalería tiene una ligera mácula infernal.",
+      "venta. En la Europa Mítica, los magi se cuentan entre los clientes más frecuentes de los vidrieros, que producen la variedad de frascos, alambiques y recipientes necesarios para los laboratorios herméticos.",
+      "Como su trabajo requiere varios hornos, los vidrieros no trabajan en la propia villa. Sus talleres están fuera de las murallas, normalmente en un bosque cercano donde abundan las materias primas (ceniza de madera de haya) y se reduce al mínimo el peligro de sus fraguas. Los maestros y los oficiales viven en la villa, y vuelven a sus casas dejando a los aprendices la custodia del taller durante la noche. Los aprendizajes son largos, de ocho a diez años, y el aprendiz debe producir una pieza de aprendiz acabada antes de ser considerado para la condición de oficial.",
+      "Los santos patronos de los vidrieros son san Lucas (fiesta el 18 de octubre) y san Marcos (fiesta el 25 de abril)."
+     ],
+     "caja" : "Semilla de historia: una posesión insidiosa"
+    },
+    {
+     "h" : "Armeros"
+    },
+    {
+     "p" : "La armadura simboliza la barrera que separa a la nobleza de la clase mercantil en ascenso. Al armero suele estarle prohibido usar el producto de su trabajo. Mientras que un vidriero puede beber en un vaso de vidrio, o un tejedor vestir ropa que él mismo ha hecho, los armeros no tienen derecho a llevar armadura. Muchas comunas urbanas imponen restricciones sobre quién puede llevar armadura legalmente, y solo la nobleza y las autoridades de la villa tienen ese derecho."
+    },
+    {
+     "p" : "Cuando se le pide cuentas, el vidriero jura su inocencia. Sin que él lo sepa, un demonio habita en su horno, engañándolo con la esperanza de tentar su alma hacia el infierno mediante la soberbia y la codicia. La maga puede hacer caso omiso de la situación y comprar su vidrio a un artesano más lejano, o intentar destruir al demonio. Quizá haya una manera de que el horno conserve su capacidad de fabricar vidrio superior sin la influencia infernal, y ese sería el desenlace más deseable."
+    },
+    {
+     "p" : "La armadura es el uniforme de la autoridad. Representa la riqueza de la clase terrateniente. Muchos mercaderes procuran que sus hijos sean armados caballeros, porque el verdadero poder, en la Europa Mítica, se sostiene por la fuerza. Hasta Dios tiene un ejército de ángeles. La fe de los piadosos es como una armadura, según se señala en Efesios, así que el mismo Dios es armero."
+    },
+    {
+     "p" : "A medida que Europa se ha enriquecido y los ejércitos han crecido, sus gobernantes han animado a muchas gentes comunes a llevar armadura. Algunos mercaderes son ya lo bastante ricos para mantener pequeñas escoltas que carecen de la autoridad que encarna la armadura. Cuando grandes grupos de mercaderes reúnen fondos, son capaces de crear pequeños ejércitos que carecen por completo de la fuente de honor que fluye por los vínculos caballerescos hasta los reyes. Esto plantea una cuestión moral a cada armero: ¿debe vender solo a quienes tienen derecho legal a llevar armadura o a quienes tienen dinero para pagarla?"
+    },
+    {
+     "p" : "Los armeros compran varillas de acero a los herreros, las calientan en una fragua y luego enrollan el acero en torno a barras de hierro. Las espirales se cortan después para formar los centenares de anillas de acero necesarios para hacer una cota de malla, el tipo de armadura más popular y el más rentable. Las anillas se enlazan luego en patrones entrelazados para formar camisas, lorigas y armaduras completas de malla. El taller de un armero se parece, en aspecto y sonido, al de un herrero, con una fragua, una variedad de martillos y herramientas y el constante ruido del martilleo."
+    },
+    {
+     "p" : "La cota de malla no suele hacerse a medida, sino que se confecciona para ajustarse al cliente medio. Se hace deliberadamente holgada, y los pliegues sueltos del acero ofrecen protección adicional. Sin embargo, puede hacerse a medida, y los nobles ricos encargan a veces a un armero una armadura de ajuste exacto. Los hombres corpulentos también deben encargar una armadura de tamaño especial, que les cuesta por lo general cinco veces lo que una cota normal. Los hombres enormes, que se alzan como gigantes, deben pagar diez veces el coste de una armadura corriente para conseguir una que les quede bien."
+    },
+    {
+     "p" : "Un armero tiene en su taller dos o tres variedades de cada armadura listas para la venta, lo que permite una venta inmediata. Estas piezas de exhibición muestran además su destreza y la calidad de sus armaduras, por lo que el armero se resiste a vender la última armadura de un tipo. Aun así, poderoso caballero es don dinero, y la mayoría de los armeros cede ante un comprador insistente."
+    },
+    {
+     "p" : "En el taller de un armero se venden todos los tipos de armadura. Ciertos tipos de armadura de cuero y acolchada no los hace por entero el armero, que recibe estos artículos ya confeccionados de los gremios de curtidores o de pañeros. El armero remata los productos, sujetando las piezas con remaches de acero, articulaciones reforzadas de acero o protección adicional para hombros y cuello. Aunque en un armero puede comprarse todo tipo de armadura, este no fabrica ni vende escudos ni yelmos."
+    },
+    {
+     "p" : "El aprendiz de armero debe ser capaz de construir por sí solo una cota de malla completa antes de poder ser considerado para la condición de oficial. Los inspectores del gremio examinan la calidad de los eslabones de acero, los remaches individuales que mantienen unido cada eslabón y las existencias, comprobando que no se venda como nueva la armadura reparada."
+    },
+    {
+     "p" : "El santo patrón de los armeros es san Eloy, cuya fiesta es el 1 de diciembre."
+    },
+    {
+     "h" : "Sastres"
+    },
+    {
+     "p" : "La ropa permite a las personas comunicar su papel y su posición. Esto hace que los demás les muestren la deferencia debida. La función de los sastres (también llamados roperos) es, pues, hacer patente, mediante su trabajo, la calidad de quien viste. El sastre permite que el noble parezca noble y que el sacerdote muestre su piedad. La ropa oculta el cuerpo, pero revela la naturaleza de quien la lleva."
+    },
+    {
+     "p" : "El sastre se halla al final de una red extremadamente compleja de acuerdos financieros y logísticos. Los sastres pueden presumir de ser los padrinos de la nueva era de prosperidad de Europa. Los oficios textiles usan materias primas de todo el mundo y alimentan las dos regiones industriales descritas en el capítulo 7: Comercio. Cualquier alteración de estas vías de suministro se refleja en la vida del sastre y en la economía del continente."
+    },
+    {
+     "p" : "Los sastres compran piezas de paño acabadas a los otros gremios textiles, los tejedores de lana y los tintoreros de paños. Con ellas confeccionan las camisas, calzas, túnicas, ropones y vestidos que visten a la población. Además del corte y la costura básicos, los sastres adornan también sus prendas con hilo de plata y de oro, ribetes de piel y otros lujosos aderezos encargados por el comprador."
+    },
+    {
+     "p" : "El taller de un sastre no tiene ropa acabada a la venta. Cada traje se hace expresamente para un cliente. Primero se toman las medidas a los compradores y luego se confecciona la ropa para que les siente exactamente. Aunque de unos ganchos cuelgan muestras, estas sirven solo para mostrar la destreza del sastre. Las capas, en cambio, están a la venta de inmediato, y el sastre tiene una variedad de ellas a mano."
+    },
+    {
+     "p" : "El gremio de sastres admite aprendices y oficiales mujeres, pero limita la condición de maestro exclusivamente a los hombres. El aprendizaje es bastante breve, y la aprendiz debe superar una prueba para poder ser oficial. La prueba incluye coser una variedad de puntadas, hacer costuras complicadas y trabajar con hilo precioso."
+    },
+    {
+     "p" : "Los sastres no arreglan ropa rota. Esta tarea se ha delegado en los remendones. Los inspectores del gremio examinan las prendas expuestas para asegurarse de que son nuevas y no trajes de segunda mano renovados."
+    },
+    {
+     "p" : "El santo patrón de los sastres es el recién canonizado san Homobono, un sastre de Cremona que regalaba ropa a los pobres con regularidad. Su fiesta es el 13 de noviembre."
+    },
+    {
+     "h" : "Zapateros"
+    },
+    {
+     "p" : "Los zapateros hacen posible viajar, lo que permite a la gente llegar a ser más de lo que sería si se quedara en casa. Todo peregrino necesita zapatos cómodos. Todo buscador de aventuras necesita botas robustas. Todo mercader necesita calzado duradero. Los zapatos separan a las personas de la tierra, justo lo bastante para que puedan encontrar otros lugares donde prosperar."
+    },
+    {
+     "p" : "En varias partes de la Europa Mítica, a los zapateros se les llama «cordobaneros», un término derivado del cuero de Córdoba, el cordobán, con el que se hacen la mayoría de los zapatos. Aunque en años pasados el zapatero debía preparar su propio cuero, la división de oficios causada por el sistema gremial lo obliga ahora a comprar su materia prima a un gremio de oficio profesional, normalmente el de curtidores."
+    },
+    {
+     "p" : "Los zapatos medievales son frágiles en comparación con el calzado moderno. Están hechos de cuero blando, con forma de zapatillas. El calzado claveteado del soldado romano quedó atrás hace mucho. La mayoría de la gente gasta sus zapatos en un par de meses, y quienes viajan mucho acaban literalmente con un par cada cuatro semanas. En consecuencia, el taller del zapatero está lleno de zapatos. Algunos se hacen a medida, los llamados zapatos «a encargo», pero la mayoría están ya hechos para el consumo masivo. El zapatero fabrica una variedad de estilos y tamaños, y los clientes compran el par que mejor les sienta. Como se desgastan con facilidad, es costumbre que el comprador adquiera varios pares de zapatos a la vez. Una alianza, por ejemplo, podría comprar de una vez zapatos suficientes para toda la alianza."
+    },
+    {
+     "p" : "Por su naturaleza delicada, la mayoría de los zapatos no se reparan. Los clientes pobres que no pueden permitirse zapatos nuevos llevan su par viejo a un zapatero remendón, un artesano que arregla zapatos pero no los fabrica. La mayoría de los urbanitas tiran sus zapatos gastados, arrojándolos al borde del camino o al pozo negro de la villa. Los inspectores del gremio se aseguran de que no se remienden zapatos de segunda mano y se hagan pasar por nuevos. Si descubren algo así, confiscan todas las existencias de zapatos del zapatero y lo multan con una suma igual a su valor."
+    },
+    {
+     "p" : "Al aprendiz le basta con cumplir la duración de su aprendizaje para alcanzar la condición de oficial."
+    },
+    {
+     "p" : "Los santos patronos de los zapateros son san Crispín y san Crispiniano, dos predicadores romanos del siglo III que hacían zapatos en lugar de vivir de limosnas. Su fiesta es el 25 de octubre."
+    },
+    {
+     "h" : "Canteros"
+    },
+    {
+     "p" : "Muchos canteros llevan una vida de fatiga, pero también de servicio. Son los constructores de castillos, catedrales, puentes y todas las demás grandes obras arquitectónicas. Cada uno de estos edificios tiene un efecto dramático sobre quienes lo rodean, y los canteros pueden enorgullecerse de lo que logra su obra. Muchos firman las piedras colocadas en los cimientos de sus edificios, lo que les proporciona una sutil conexión mística con el lugar."
+    },
+    {
+     "p" : "El oficio de los canteros se describe muchas veces en la Biblia. Algunos canteros creen que Dios dio los secretos del oficio a los judíos para que pudieran construir su Templo. Sea cual sea el origen de sus conocimientos, los canteros saben mucho más que los demás sobre las proporciones de los edificios, el proceso de levantarlos y la construcción de artefactos para elevar y mover pesos de piedra."
+    },
+    {
+     "p" : "Los canteros son el único gremio de oficio que opera a escala internacional, a diferencia de los demás gremios de oficio, que solo operan a escala regional. Esto se debe a la naturaleza de su oficio y al tiempo que lleva construir las enormes catedrales, iglesias, monasterios y castillos por los que son famosos. Los canteros viajan adonde está el trabajo, recorriendo la Europa Mítica en grupos que parecen pequeños ejércitos. En la obra viven en barracones de madera construidos junto al lugar de construcción. Como tardan varios años en terminar un proyecto, estas viviendas provisionales se convierten en residencias casi permanentes."
+    },
+    {
+     "p" : "Se exige a los canteros que conozcan todos los aspectos de su oficio, incluidos el corte de la piedra, el trabajo con yeso y mortero, la colocación de sillares y el seguimiento de planos detallados de construcción. A la cabeza de cualquier fuerza de trabajo está el maestro de obras, un maestro cantero al que se ha encargado dirigir a los centenares de trabajadores que requiere una construcción. Los maestros constructores excepcionales, como se les llama a veces, tienen fama en toda la Europa Mítica."
+    },
+    {
+     "p" : "Los canteros trabajan en estrecha colaboración con el gremio local de carpinteros, que construye las vigas necesarias y los andamios de los obreros que rodean el nuevo edificio, así como la enorme grúa de madera que eleva los sillares a las alturas. La demanda del oficio de herrero también aumenta cuando los canteros construyen en la villa, pues cada día afilan los cinceles y los picos de los canteros. Los panaderos deben producir más pan para alimentar a los obreros y, en general, la construcción de una iglesia o catedral es un gran impulso económico para muchos de los demás artesanos de la villa."
+    },
+    {
+     "p" : "Además de dominar la Habilidad de Manufactura Cantero, los maestros canteros deben dominar también Artes Liberales y Latín para leer los complejos diseños de construcción del maestro de obras. Estas Habilidades se suman a las Habilidades normales que se exigen a los personajes miembros de un gremio. Los aprendizajes de cantero son bastante largos, de ocho a diez años, para enseñar adecuadamente todas las destrezas necesarias del oficio."
+    },
+    {
+     "p" : "Ser cantero es uno de los oficios más peligrosos de la Europa medieval. Los accidentes son frecuentes, desde el aplastamiento leve de unos dedos bajo un bloque de piedra hasta la caída mortal desde lo alto del andamio. El gremio ofrece a los maestros, y a sus familias si es necesario, una compensación económica en caso de accidente. Los aprendices y los oficiales no reciben ninguna remuneración por sufrir un accidente, y muchos de los vagabundos y salteadores que acechan en los caminos de la Europa Mítica son antiguos canteros cuya mutilación les impide trabajar."
+    },
+    {
+     "p" : "San Esteban, el primer mártir cristiano, es el santo patrón de los canteros, y su fiesta es el 26 de diciembre. Los canteros franceses han adoptado también como patrona a santa Bárbara, cuya fiesta es el 4 de diciembre."
+    },
+    {
+     "h" : "Panaderos"
+    },
+    {
+     "p" : "El pan es la mercancía fundamental sin la cual todas las demás carecen de sentido. Los gobernantes de la mayoría de las ciudades se aseguran de que se importen enormes volúmenes de grano y de que los panaderos no hagan nunca huelga, porque la falta de pan siembra el pánico entre la población. Los panaderos saben que, sin pan, una ciudad muere."
+    },
+    {
+     "p" : "El pan es un recipiente de lo sagrado, porque es fundamental para la vida. Los panaderos muy instruidos saben que Jesús nació en una villa cuyo nombre significa «Casa del Pan», pero todos saben que, cuando ofrece su carne en el sacramento, esta tiene la apariencia de pan y no de ninguna otra cosa. En muchos lugares de la Europa Mítica no se ofrece el cáliz de su sangre a los laicos, por lo que el pan es su único modo de participación. Para un panadero es un honor cocer el pan de la vida eterna. Muchas fiestas de santos tienen también panes festivos, y su elaboración es una parte importante del banquete comunitario con que se celebra el día."
+    },
+    {
+     "p" : "Aprender a hacer pan es bastante sencillo, y los aprendices cumplen aprendizajes de duración ordinaria. Por la demanda de pan en la villa, los panaderos llenan sus talleres de oficiales y aprendices. Esto hace que el taller de un panadero esté abarrotado y resulte confuso, con varios muchachos corriendo de un lado a otro siguiendo órdenes."
+    },
+    {
+     "p" : "Los inspectores del gremio examinan el pan de un panadero para comprobar la cantidad de suciedad permitida en una hogaza, cuyo porcentaje fija el gremio. Una pequeña cantidad es aceptable. En épocas de hambruna o de guerra, los maestros del gremio presionan a los cargos del gremio para que aumenten el porcentaje de suciedad de sus hogazas."
+    },
+    {
+     "p" : "El santo patrón de los panaderos es san Honorato de Arlés, cuya fiesta es el 16 de enero. En los años venideros adoptarán también como patrona a santa Isabel de Hungría. Morirá en 1231 y será canonizada cuatro años después. Su fiesta es el 17 de noviembre."
+    },
+    {
+     "h" : "Esclavistas"
+    },
+    {
+     "p" : "El Imperio romano y buena parte de la Europa Mítica altomedieval se construyeron sobre el sudor y el trabajo de los esclavos, y aunque va remitiendo, esta práctica continúa en el siglo XIII. La Iglesia y muchos gobernantes seculares prohíben desde el siglo IX los esclavos cristianos, pero la venta de esclavos no cristianos sigue permitida. Los esclavos proceden de las tierras eslavas, España, África, Constantinopla y las costas del mar Negro."
+    },
+    {
+     "p" : "No toda la Europa Mítica emplea mano de obra esclava, y los países del norte son los que tienen menos esclavos, si es que tienen alguno. Italia, en cambio, sigue abundando en esclavos, y la mayoría de los hogares prósperos poseen uno o dos. Los esclavos no tienen derechos legales y se consideran propiedad de sus dueños."
+    },
+    {
+     "p" : "El gremio de esclavistas es pequeño, pues solo unas pocas zonas se interesan por su mercancía. Se sitúa en una zona gris entre un gremio de oficio, ya que se compra y se vende un «producto», y un gremio de servicios, ya que en realidad no se fabrica nada. Los esclavistas dominan la Navegación y el Liderazgo, y suelen tener puntuaciones altas en Regatear y Astucia. El gremio inspecciona las prácticas de sus miembros más que sus existencias, aunque los esclavos no deben estar enfermos, ser ancianos ni estar lisiados."
+    },
+    {
+     "p" : "Los esclavistas tienen una mentalidad ajena a los jugadores modernos, pero corriente en la Europa Mítica. Según esa visión, la esclavitud no es, en sí misma, algo inmoral. San Pablo, por ejemplo, aconseja a los esclavos que obedezcan a sus amos. San Pablo, y más tarde la Iglesia, exigen que los amos no abusen de sus esclavos. Dentro de la Iglesia, la esclavitud no se considera una distinción importante entre las personas. Algunos papas fueron antiguos esclavos. Cuando la Iglesia tiene poder suficiente, prohíbe la esclavitud por la facilidad con que se abusa de ella."
+    },
+    {
+     "p" : "Como solución provisional, en muchas zonas la Iglesia prohíbe la esclavitud de los cristianos, pero permite esclavizar a los paganos. Esto se ve sobre todo en los estados que bordean el Mediterráneo. Los judíos suelen ser propiedad de nobles poderosos. Por ejemplo, todos los judíos de Inglaterra pertenecen al rey, y este los ha hipotecado hace poco a uno de sus parientes a cambio de un préstamo. La esclavitud es corriente en los países musulmanes."
+    },
+    {
+     "p" : "Los personajes que deseen liberar a esclavos encontrarán aliados en la Iglesia. Tres órdenes de monjes se han dedicado a rescatar esclavos. La más antigua de ellas, la Orden de Montjoie, está en decadencia y negocia ser absorbida por otra orden. Las otras dos son los trinitarios, activos desde 1198, y la Orden de la Merced, fundada en 1218."
+    },
+    {
+     "p" : "Debes tener presente que no todas las compañías agradecerán que se incluya la esclavitud en su saga, y que la compraventa de seres humanos podría resultar desagradable. Los jugadores que deseen interpretar personajes esclavos o esclavistas deberían consultar Guardians of the Forest y usar la Virtud y el Defecto sugeridos en la página 102."
+    }
+   ],
+   "id" : "b-tipos"
+  }
+ ],
+ "fuente" : "«Cities and Guilds» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "es" : true
+}

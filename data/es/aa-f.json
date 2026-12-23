@@ -1,0 +1,1679 @@
+{
+ "es" : true,
+ "fuente" : "«Art & Academe» (Atlas Games, 2008; © Trident, Inc. d/b/a Atlas Games)",
+ "sec" : [
+  {
+   "n" : "Los artistas: introducción",
+   "pags" : "114",
+   "id" : "f-intro",
+   "bloques" : [
+    {
+     "n" : "Capítulo ocho"
+    },
+    {
+     "h" : "Artistas"
+    },
+    {
+     "p" : "Las tenues luces y los tonos apagados de la Edad Oscura han quedado atrás. La Europa Mítica brilla de colores, resuena de música y resplandece con catedrales monumentales. Los reinos se han estabilizado, la Iglesia es poderosa, las ciudades ganan independencia y los hombres instruidos cosechan los frutos del saber extranjero. Las cruzadas han acercado Oriente a Occidente, y las especias, las maravillas científicas, la arquitectura y el arte han llegado a lomos de las espadas sangrientas y de una paz inquieta. Las cosechas son abundantes, el clima es templado, y parece que la civilización ha recobrado la gloria que se hizo añicos cuando las tribus bárbaras arrasaron Roma."
+    },
+    {
+     "p" : "Hay artistas por todas partes. Retratados en las iluminaciones de los manuscritos, entreteniendo a cortes y reyes, decorando iglesias y alianzas, o haciendo malabares ante la multitud del mercado, los artistas se están labrando un lugar en la sociedad. El sistema educativo, en plena evolución, produce e inspira poetas. Los romances —relatos de caballería, hechicería y aventuras— ganan popularidad. En Francia surge un nuevo estilo arquitectónico, que se copia en todo Occidente salvo en la península itálica. En estos tiempos de prosperidad, el arte ensalza a sus mecenas, proclama la historia, y educa y entretiene a las masas."
+    },
+    {
+     "p" : "El arte y el mundo académico van de la mano. Honorio de Autun llamó al arte la literatura de los laicos, y es a través del arte como las ideas principales de los escolásticos se filtran hasta el público en general. La iconografía y los temas recurrentes de las obras transmiten las ideas religiosas y culturales que teólogos y filósofos han meditado a fondo. Los conceptos de proporción, razón y luminosidad, tal como los enseñan la geometría, la música y la física, se han incorporado a la noción general de belleza. Del mismo modo que los eruditos buscan el único modelo correcto del universo, construido por Dios, y lo registran en sus enormes summae, los artistas combinan su comprensión y su destreza con el arte y las ensamblan en enormes catedrales."
+    },
+    {
+     "p" : "En Ars Magica 5.ª edición los artistas se dividen en dos grupos: quienes producen arte y quienes lo interpretan. Esta división no existe en el juego ni existió históricamente; se emplea solo como regla para separar a los personajes que usan una Habilidad de (Manufactura) para su arte de los que usan una Habilidad de (Profesión). No hay ninguna Virtud de estatus social específica que describa la multitud de oficios de los artistas. Los artistas de producción deberían tomar la Virtud gratuita de estatus social Artesano, y los artistas de actuación la Virtud gratuita de estatus social Errante. Algunos casos pueden requerir otras Virtudes de estatus social —un poeta quizá quiera tomar Letrado—, pero Artesano y Errante deberían cubrir la mayoría de las situaciones."
+    },
+    {
+     "p" : "A los efectos de este capítulo, se define como obra de arte todo aquello que un artista produce o interpreta. La obra de arte es lo que hace un artista. Cada obra tiene una Calidad estética que determina cuán bella es. Todo artesano medieval cree que todas sus piezas terminadas son obras de arte, pues se esfuerza por hacer lo mejor que puede, pero por obra de arte se entienden las catedrales, iluminaciones, poemas, tapices, representaciones teatrales, números de acrobacia, vidrieras, iconos religiosos, cuadros y retratos; no las sillas de montar, vainas, zapatos, espadas, armaduras o túnicas. Si el objeto en cuestión tiene un uso mundano y práctico, es un objeto manufacturado. Si es ostensiblemente estético, hecho para complacer los sentidos por encima de todo, es una obra de arte."
+    },
+    {
+     "h" : "Artistas de producción"
+    },
+    {
+     "p" : "Los artistas de producción trabajan el metal, la piedra, la madera, el vidrio, el marfil y los pigmentos para crear obras de arte. Son lo más parecido a los artesanos: regentan talleres, reciben una formación especializada mediante largos aprendizajes y a menudo participan en algún tipo de gremio u organización profesional. Las reglas sobre estas cuestiones se encuentran en City and Guild. Pero, una vez más, Ars Magica establece una distinción entre artesanos y artistas de producción que históricamente no existía."
+    },
+    {
+     "p" : "Los artistas que realizan obras particulares lo hacen para un público selecto: nobles, eclesiásticos, ricos mercaderes y, de vez en cuando, algún magus hermético. El precio de sus obras es exorbitante, lo cual en realidad complace a su clientela. Exhibir arte caro distancia aún más a la élite de las masas, una distinción que fomentan los miembros más destacados de la sociedad. Su arte es especializado y distintivo. Aunque existe un patrón común de excelencia, cada pieza es única dentro de ese marco mental, de modo que un artista puede reconocer la obra de otro con unos pocos minutos de observación."
+    },
+    {
+     "p" : "Un personaje artista puede identificar al autor de una obra con una tirada de Percepción + la Reputación (de artista) del autor + un dado simple contra un Factor de Dificultad de 15. Los personajes que no son artistas pueden identificar una obra concreta con una tirada de Percepción + la Reputación (de artista) del autor + un dado simple contra un Factor de Dificultad de 18. Cuanto mayor es la Reputación profesional de un artista, más fácil es identificar su obra."
+    },
+    {
+     "p" : "A continuación se describen varios oficios artísticos, que destacan los objetos de arte más valorados en la Europa Mítica."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Catedrales"
+    },
+    {
+     "p" : "La mayor de todas las obras de arte es la catedral, que se alza sobre su entorno urbano y se eleva hacia los cielos como muestra de la devoción terrenal del hombre hacia su creador. Las catedrales son monumentos de piedra que se yerguen en los mayores núcleos de población. Las más famosas se levantan en lugares santos y son destino de millares de peregrinos cada año, que acuden a venerar las reliquias de los santos y a maravillarse ante el propio edificio. Aunque esta sección habla en todo momento de catedrales, lo dicho se aplica también a las grandes iglesias abaciales e incluso a algunas de las mayores iglesias colegiatas."
+    },
+    {
+     "p" : "Hay dos estilos de arquitectura medieval, característicos de la construcción de catedrales pero extendidos a otros grandes edificios y a los castillos, llamados románico y gótico. Son términos modernos, útiles para los jugadores que busquen imágenes e ilustraciones. Los personajes hablan del estilo «romano» o «antiguo» frente al estilo «nuevo» o «francés». El estilo antiguo existe en todas partes, mientras que el nuevo es popular en Francia y se extiende con rapidez a otras regiones, salvo Italia, que prefiere el estilo antiguo, que recuerda a la arquitectura de la antigua Roma."
+    },
+    {
+     "p" : "El estilo antiguo se copia de las basílicas bizantinas y romanas y se basa en una planta de cruz que corre de este a oeste. Un transepto va de norte a sur, de modo que la planta parece una cruz tumbada. La nave central recorre toda la catedral y termina en un ábside. Una girola o deambulatorio —un pasillo para exhibir reliquias— rodea la nave. La entrada occidental suele estar flanqueada por dos torres, y del tejado se elevan diversas torres menores y cúpulas. El techo se sostiene sobre bóvedas de cañón: arcos redondeados que parecen medio barril. Los muros tienen que ser gruesos y estar muy próximos entre sí para soportar el peso del techo de piedra. Las ventanas son pequeñas y escasas, pues los huecos debilitan los muros que sostienen el edificio. El interior de una catedral románica es estrecho, sombrío e intimidante."
+    },
+    {
+     "p" : "El nuevo estilo, que nace en la iglesia de San Dionisio, es en esencia más apuntado. Los arcos redondos se sustituyen por arcos apuntados, que concentran el peso del techo en columnas clave en lugar de en muros enteros. Los arbotantes —soportes de piedra que transmiten el peso del techo a apoyos exteriores— eliminan la necesidad de grandes columnas interiores. Como resultado, los muros son más delgados y las ventanas más grandes y numerosas, y se llenan de vidrieras que bañan el interior de luz de colores. Estos avances arquitectónicos permiten que las catedrales de estilo nuevo se alcen muy por encima de sus primas antiguas. Por ejemplo, la catedral de San Pedro de Beauvais, al norte de París, mide más de 150 pies de altura, y la nave de Notre-Dame de París, terminada hace poco, mide 112 pies, con una fachada occidental proyectada de 228 pies. El interior de este tipo de catedral es luminoso, espacioso e imponente. La mayoría de las catedrales en construcción en el norte de la Europa Mítica y en España se levantan en este nuevo estilo."
+    },
+    {
+     "p" : "Una gran comunidad de artistas y artesanos construye las catedrales, todos bajo el diseño final del maestro de obras, el arquitecto responsable del edificio en su conjunto. Este trabaja a su vez en estrecha colaboración con el cabildo catedralicio. Aunque le beneficiaría una educación universitaria, muchos maestros de obras no pasaron por ninguna institución de enseñanza formal. Quienes lo hicieron pueden reforzar su destreza con los principios geométricos aprendidos en el estudio de las artes liberales. Como cada ciudad tiene una sola catedral, el maestro de obras y su compañía de artistas viajan bastante, y pasan de una ciudad a otra cuando se termina una catedral. No están siempre en el camino, sin embargo, pues se tardan varios años, quizá décadas, en completar una catedral, y la mayoría las construye más de un maestro de obras con su equipo."
+    },
+    {
+     "p" : "Además del ejército de artesanos —albañiles, ensambladores, canteros y peones sin cualificar—, equipos de escultores y pintores trabajan con el maestro de obras. Las catedrales están repletas de arte: columnas esculpidas, puertas de hierro, murales pintados, vidrieras y gárgolas en los tejados. Las piezas individuales —vidrieras, capiteles de las columnas, puertas de bronce y pinturas interiores— las financian mecenas concretos. Esto puede dar lugar a una feroz competencia, pues las familias nobles rivalizan entre sí por la obra más magnífica. Los mecenas eclesiásticos y nobles no son los únicos que pagan una catedral; los gremios y los artesanos también aportan fondos. En verdad, hace falta toda una ciudad para construir una catedral, y su coste exorbitante ha dejado a más de una en graves apuros económicos."
+    },
+    {
+     "p" : "El maestro de obras más famoso en 1220 es Villard de Honnecourt, que ha trabajado en las catedrales de Laon, Chartres, Reims y Meux, así como en edificios de Borgoña y Hungría. Posee varios tractatus, que él llama «cuadernos de bocetos», sobre el arte de la cantería. Cada uno de ellos puede estudiarse y actúa como tractatus sobre la Habilidad Manufactura: Cantero, con una Calidad de 7. Hay más información sobre los canteros en City and Guild, página 59."
+    },
+    {
+     "p" : [
+      "En 1220, el cuerpo de la catedral de Chartres está casi terminado. La noble familia Dreux, condes de Bretaña, compite con la familia real de los Capetos para ver quién financia la vidriera más hermosa del transepto sur. La noticia se ha extendido por todas partes, y ambas familias tienen agentes en busca de maestros vidrieros famosos. El encargo de encontrar a un artista así es tan importante que estos agentes irán a cualquier parte, siguiendo el más leve rumor, y bien podrían dar con una alianza. Buscarán a otros artistas famosos, pensando que quien a buen árbol se arrima buena sombra le cobija, con la esperanza de dar con el vidriero más hábil posible.",
+      "Una vez hallados dos vidrieros, tendrán que trabajar casi codo con codo en la obra. El cabildo catedralicio teme que la intensa rivalidad lleve a una familia a estorbar al vidriero de la otra. Contentos de que los vidrieros trabajen, pero interesados en mantener la paz, podrían pedir a los personajes adecuados que vigilen a los artistas. Esta atención aristocrática también podría atraer a otros artistas, siempre a la caza de nuevos patrocinadores y dispuestos a exhibir una muestra de su arte en cualquier momento."
+     ],
+     "caja" : "Idea para relato: una noble rivalidad"
+    }
+   ],
+   "pags" : "114-116",
+   "id" : "f-catedrales",
+   "n" : "Catedrales"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Orfebrería y metales"
+    },
+    {
+     "p" : "Los artistas del metal trabajan el oro, la plata y el bronce para crear objetos religiosos y profanos, y adornan sus obras con piedras preciosas, gemas y esmaltes de colores. Los príncipes seculares lucen coronas y hebillas de cinturón, exhiben elegantes vajillas, y sus caballos llevan monturas decorativas en la silla y las riendas. Los objetos religiosos llenan catedrales e iglesias parroquiales: piezas de metal hechas expresamente para los distintos oficios y veneraciones. Este arte litúrgico incluye frontales de altar, cálices para contener la sangre de Cristo, patenas y copones para la Hostia, candelabros, crucifijos y báculos."
+    },
+    {
+     "p" : "Todas estas piezas tardan mucho en crearse, pues el artista moldea y decora el metal, y repite el proceso indefinidamente hasta que la creación final está terminada. La mayoría de los orfebres se niegan a que se les apremie, y mientras que un tenedor de plata útil podría forjarse en una tarde, uno destinado a la mesa del obispo podría llevar varios meses. El cuidado y la minuciosidad de su trabajo son evidentes al instante, lo que hace que estas obras sean envidiadas y codiciadas. La orfebrería se somete a un escrutinio extremo, y los objetos religiosos se juzgan con los criterios más estrictos y conservadores."
+    },
+    {
+     "p" : "Los plateros y orfebres del oro ocupan el lugar más alto en la jerarquía de los artistas del metal por el brillo de su material. El oro es un símil de la iluminación divina, pues así como la luz inmaterial de Dios ilumina la mente, la luminosidad del oro deleita los ojos. Se considera que el oro es la manifestación material de la luz, y con él se hace una multitud de objetos religiosos y profanos: báculos, cálices, cruces, relicarios, cubiertas de libros sagrados y frontales de altar, así como tronos, coronas, alfileres, hebillas, colgantes, collares y fíbulas (un broche o prendedor). Como el oro es extraordinariamente maleable, se puede aplanar en láminas de pan de oro, que luego se emplea para iluminar libros y en otras decoraciones artísticas."
+    },
+    {
+     "p" : [
+      "Junto con su escuela palatina, la capital de invierno de Carlomagno, Aquisgrán, era famosa por sus orfebres, cuyas tradiciones artísticas no se interrumpieron con la «oscuridad» que ensombreció muchas empresas artísticas e intelectuales tras la caída del Imperio romano. Aquisgrán ha perdido buena parte de su importancia en 1220, pues solo goza de relevancia regional y la gobierna una abadía benedictina cercana. Sus orfebres prosperan, sin embargo, y la abadía está llena de sus obras. Un grupo de eruditos, que visita el scriptorium de la abadía con la esperanza de hallar obras perdidas de Alcuino, admira ruidosamente una pieza en particular: una estatua ecuestre de Carlomagno. Misteriosamente, esta pequeña estatua desaparece pocos días después de que los eruditos se marchen.",
+      "Los monjes benedictinos piden ayuda a los personajes para recuperar la estatua. Desesperados, se la pedirían a cualquier clase de personaje —magus, académico o artista—. Los eruditos dejaron pocos datos sobre sí mismos, y dijeron solo que eran académicos de una de las universidades. Algunas pistas revelarán que se trama algo más pérfido. La estatua ocultaba recortes del cabello de Carlomagno, y los monjes sospechan que los eruditos son en realidad infernalistas que esperan invocar el fantasma del emperador. Los personajes herméticos sospecharían que el alma de Carlomagno está a salvo en el Cielo, pero quizá algún método diabólico desconocido pueda penetrar incluso esa santa protección. Ayudar a la abadía situaría a los personajes en buena posición ante los monjes."
+     ],
+     "caja" : "Idea para relato: el fantasma del emperador muerto"
+    },
+    {
+     "p" : [
+      "Un orfebre cercano a la alianza fabrica crucifijos de oro en los que Cristo está clavado a la cruz con tres clavos, con el pie derecho sobre el izquierdo, en lugar de los cuatro tradicionales, con los pies uno junto al otro. Esto está causando un gran revuelo. Los eclesiásticos lo consideran polémico y quieren que se detenga al hombre. Los señores seglares, en cambio, opinan que el pie elevado da profundidad y realismo a los crucifijos, y los compran tan deprisa como los fabrica. El artista persiste en su obra, para ira de los clérigos de la zona.",
+      "Alguien contrata a los personajes para que intervengan. Podría ser un señor seglar que pide a la alianza que ayude a proteger al hombre de las restricciones que le imponen los clérigos. O los clérigos piden ayuda para ver si los magi disponen de un medio más sutil para detener al artista. El propio artista, aturdido por la presión de ambos lados, podría pedir asilo a la alianza. Si le conceden esa protección, naturalmente él sigue con su obra, y irrita a sus protectores al negarse a callar hasta que pase la tormenta. Los nuevos crucifijos también podrían ser un problema. Un demonio podría estar detrás de toda la trama, poseyendo al hombre y obligándolo a profanar sutilmente lo sagrado con su nueva versión. En ese caso, podría ser un ángel quien pida ayuda a los magi para combatir esta intrusión infernal en el mundo de los hombres. O al revés: un demonio, que se hace pasar por ángel, intenta que los personajes socaven un designio divino para aumentar la devoción."
+     ],
+     "caja" : "Idea para relato: tres clavos o cuatro"
+    }
+   ],
+   "id" : "f-metal",
+   "pags" : "116",
+   "n" : "Orfebrería y metales"
+  },
+  {
+   "pags" : "117",
+   "id" : "f-pintura",
+   "n" : "Pintura",
+   "bloques" : [
+    {
+     "h" : "Pintura"
+    },
+    {
+     "p" : "El pintor trabaja con diversos medios y materias primas para crear varias clases de obras pintadas, como murales, frontales de altar, iconos, tablas de madera decoradas e iluminaciones de libros. Los retratos personales también se ponen de moda, y se ha encargado a varios pintores renombrados que retraten a sus mecenas. Las pinturas son muy populares, y apenas hay una iglesia en la Europa Mítica sin murales y frontales de altar pintados."
+    },
+    {
+     "p" : "Los murales son frescos, palabra italiana que significa «fresco». El pigmento se pinta sobre yeso fresco, que al secarse fija la pintura a la imagen. La mayoría de los murales son franjas narrativas —imágenes enmarcadas que representan personas santas, acontecimientos significativos y conceptos religiosos importantes—. Están muy influidos por el arte bizantino, como toda la pintura, y por toda la Europa Mítica circula un estilo similar."
+    },
+    {
+     "p" : "Las pinturas sobre tabla se pintan en paneles de madera, que a menudo se ensamblan después en frontales de altar de una sola tabla, aunque también son populares los de dos y tres (llamados dípticos y trípticos). Una vez elegida la madera para la tabla y lijada hasta dejarla lisa, el artista dibuja el contorno de la imagen deseada antes de aplicar la pintura. La técnica se llama temple al huevo, por las yemas de huevo que se usan como aglutinante de los pigmentos minerales y vegetales molidos. Las yemas son tan importantes en este proceso que cualquier hechizo hermético inventado para crear una pintura necesita un requisito de Animal. Los hechizos que no tienen ese requisito crean una pintura que parece apagada en comparación."
+    },
+    {
+     "p" : "Los iconos también se pintan sobre tablas de madera. No se ensamblan; son piezas individuales que representan a la Santísima Virgen María, a Jesús o a diversos santos. Los iconos tienen una larga historia y una continuidad de estilo. También son pinturas al temple de huevo, pero representan figuras más estoicas y de aspecto más severo que las pinturas sobre tabla. Muchos están dorados con pan de oro además de pintados, y después se barniza toda la pieza para asegurar su durabilidad."
+    },
+    {
+     "p" : "La mayoría de las pinturas copian el estilo bizantino de figuras de frente y rostros inexpresivos. Solo recientemente los pintores experimentan con la perspectiva humana y pintan las figuras de perfil en lugar de mirando al espectador. Al oscurecer los colores más próximos al borde de la figura, los pintores hacen que parezca redondeada, como si la luz la sombreara y le diera profundidad. Esto se logra más fácilmente con los frescos que con el temple de huevo. Algunos artistas dominan tanto este nuevo estilo emergente que los espectadores creen estar viendo personas reales en lugar de pinturas."
+    },
+    {
+     "p" : "De todos los artistas de producción, los pintores son los que se reparten de manera más equilibrada entre hombres y mujeres. Varias mujeres han alcanzado la fama con sus pinturas, muchas de ellas especializadas en textos iluminados. La pintora más famosa de 1220 es Herrada de Hohenbourg, fallecida hace poco, cuyo libro, el Hortus deliciarum («Jardín de las Delicias»), exhibe muchas de sus iluminaciones."
+    }
+   ]
+  },
+  {
+   "pags" : "117-118",
+   "id" : "f-literatura",
+   "n" : "Literatura vernácula",
+   "bloques" : [
+    {
+     "h" : "Literatura vernácula"
+    },
+    {
+     "p" : "Otra forma de arte muy apreciada es la literatura vernácula. Escrita por poetas profesionales, la literatura vernácula está en la lengua del pueblo: inglés, francés, occitano y alemán, por citar algunos ejemplos. El latín es la lengua de los escritos académicos, oficiales y eclesiásticos, y las lenguas vernáculas se ocupan de lo profano. Las historias narrativas de caballeros, amor, leyendas y fábulas las disfruta un público numeroso."
+    },
+    {
+     "p" : "Hay varios tipos de literatura vernácula en la Europa Mítica. Un cantar de gesta es un poema épico sobre hazañas heroicas y batallas; el más famoso es el Cantar de Roldán. Un lai es un poema más breve que expresa las ideas del amor cortés, y los doce escritos por Marie de France en el siglo XII son los más conocidos. Un «romance» es un poema más largo o una obra en prosa que combina los dos temas de la batalla y el amor, y que suele tener como protagonista a Arturo o a Carlomagno. Un fabliau es un poema cómico más breve —bien un nuevo relato de una de las fábulas de Esopo, bien una pieza más pícara y terrenal, popular entre los espíritus groseros—. Los fabliaux son populares en Flandes y el norte de Francia. También gustan los libros de viajes y de peregrinaciones. Describen lugares extranjeros y sus pueblos, y la sociedad letrada los consume con avidez. Como pocas personas viajan de verdad, también es fácil falsearlos, y están llenos de invenciones. En la Europa Mítica, sin embargo, hasta la descripción más fantasiosa podría ser cierta, con esciápodos de una sola pierna viviendo en el lejano África y guerreros etíopes con colmillos de jabalí."
+    },
+    {
+     "p" : "La literatura vernácula no amenaza a la Iglesia como lo hace la música profana, por lo que no se la juzga con tanta dureza. La poesía religiosa, escrita en latín, hace tiempo que la Iglesia la acepta y la elogia. La poesía de los antiguos paganos —Virgilio, Ovidio, Horacio y Juvenal, por citar a los más populares— es una fuente esencial de educación y muy apreciada por gramáticos y retóricos. La poesía vernácula brota de esta tradición, así como de los cuentos populares y heroicos de cada región. No toda la literatura vernácula está escrita en una lengua vernácula; parte de ella está en latín. Sigue siendo poesía narrativa, sin embargo, y se considera del mismo género que la literatura vernácula."
+    },
+    {
+     "p" : "La literatura vernácula se diferencia de la literatura académica y de la hermética en que no tiene un tema erudito ni mágico, y se lee por placer y no para el avance del conocimiento. La escribe un poeta, no un maestro, y está sujeta a reglas distintas de las aplicables a los libros corrientes de Ars Magica. La literatura vernácula tiene una Calidad estética en lugar de la Calidad de la fuente propia de los libros normales. El poeta puede escribirla en cualquier lengua en la que tenga una puntuación de 5, siempre que tenga la puntuación necesaria en Artes Liberales para escribir en el alfabeto de esa lengua."
+    },
+    {
+     "p" : "Los poetas son a menudo hombres y mujeres instruidos que se educaron en una escuela catedralicia o en una universidad. Muchos proceden de las clases sociales altas, y casi la mitad son nobles menores. Tienen el tiempo y los medios económicos para viajar por la Europa Mítica en busca de nuevos relatos que entretejer con sus propias historias conocidas. Al público medieval le encanta lo familiar y nunca se cansa de oír una vez más su cuento favorito. Los buenos poetas se basan en los viejos favoritos, añaden elementos ligeramente distintos, cambian el énfasis de un personaje a otro y exageran sin medida las hazañas de héroes predilectos como Roldán, Turpín, Carlomagno, el rey Arturo y Gawain."
+    },
+    {
+     "p" : "Un poeta puede estudiar la literatura de otro poeta para aumentar su Habilidad de Manufactura: Poesía, igual que cualquier artista puede estudiar la obra de otro para aumentar su Habilidad, como se detalla más adelante. Otros personajes —los que no tienen interés en ser poetas— también pueden dedicar una estación a leer literatura vernácula. El personaje obtiene puntos de experiencia por exposición que pueden aplicarse a cualquiera de los diversos temas que trate la pieza. Los poemas medievales suelen incluir referencias a autores clásicos, a las artes liberales, a leyendas, a tradiciones locales y a mitología. El narrador debe determinar a qué Habilidades concretas pueden aplicarse los puntos de experiencia por exposición, con predominio de Artes Liberales, Conocimiento de (Área), Conocimiento Mágico y Cultura Feérica. Por ejemplo, el romance en francés antiguo La Mort le Roi Artu («La muerte del rey Arturo») es una obra de arte que puede servir de fuente de estudio para Conocimiento de Inglaterra, Conocimiento Mágico y Cultura Feérica."
+    },
+    {
+     "caja" : "Idea para relato: en busca del Archipoeta",
+     "p" : [
+      "El Archipoeta fue un poeta anónimo del siglo XII, cuyos poemas en latín son picantes, irreverentes y escandalosos. Célebre jefe de la tradición goliárdica de estudiantes poetas errantes, el Archipoeta era ingenioso y satírico, y sembró el libertinaje y la juerga en sus viajes entre Alemania e Italia. Su última residencia conocida fue la escuela de medicina de Salerno, donde se supone que pasó el resto de sus años, aunque ninguna lápida señala su tumba. Además de su leyenda, dejó diez poemas extensos.",
+      "Un astuto magus Bonisagus ha anunciado hace poco que ha «descifrado» los poemas del Archipoeta, y que cada uno de ellos es en realidad un tractatus sobre el Arte de Mentem. Esto ha dado lugar a especulaciones sobre la identidad del Archipoeta, y los magi se preguntan si fue un magus o quizá uno de los raros maestros, artistas míticos con inclinaciones sobrenaturales. Una pareja de buscadores rastrea Salerno en busca de pistas y, pese a su carácter reservado, podrían pedir ayuda a los personajes jugadores."
+     ]
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Artistas de actuación"
+    },
+    {
+     "p" : "La población en general tolera a los artistas de producción porque se parecen mucho a los artesanos. Los intérpretes no gozan de esa tolerancia, y muchos apenas son bien recibidos en las numerosas ciudades y aldeas a las que viajan. Existe una enorme brecha en la aceptación: se ama a los poetas y músicos de corte, que son alabados, mientras que los malabaristas ambulantes, los domadores y los acróbatas son despreciados y vistos como poco más que ladrones itinerantes. Sus actuaciones se disfrutan, pero su estancia resulta incómoda. A mediados del siglo XIII, Tomás de Aquino otorgará legitimidad y dignidad profesional a los intérpretes, en concreto a los juglares, al decir que proporcionan alegría al espectador, lo que en última instancia contribuye a su descanso. En 1220, varios intelectuales y clérigos los desprecian como «esbirros del diablo»."
+    },
+    {
+     "p" : "La mayor parte de las artes de actuación cotidianas —malabarismo, volteretas, acrobacia y números con animales— se aprenden de manera informal, de un mayor a un más joven. Muchos intérpretes van acompañados de sus familias, y es corriente que un progenitor enseñe el oficio a sus hijos. Los intérpretes más refinados, sobre todo los poetas, pueden haber recibido una educación institucional, como algunos músicos. La mayoría de los personajes intérpretes aumentan su Habilidad de (Profesión) mediante experiencia por práctica y no por estudio."
+    },
+    {
+     "p" : "Los intérpretes errantes resultan sospechosos porque no tienen vínculos formales con nadie. No están organizados en gremio, ni se juran lealtad entre sí, sino que son un variopinto surtido de hombres y mujeres empujados al camino por el amor al oficio o para escapar de alguna situación o amenaza. Las compañías de intérpretes pueden ser numerosas, de hasta treinta personas, y algunas aceptan de buen grado a todo el que se presente, aunque carezca de toda aptitud aparente para la actuación. Las compañías son buenos escondites, un hecho que conocen los sheriffs y alguaciles de toda la Europa Mítica. Una compañía así podría ofrecer una excelente tapadera a una alianza errante, cuyos miembros viajan de un lugar a otro, viven en cada sitio una estación o dos y luego siguen su camino. Los magi pasarían inadvertidos y ocultos, y dejarían que sus gentes de la alianza actuaran como agentes mundanos, mientras todos ejercen su oficio."
+    },
+    {
+     "p" : "Hay intérpretes en todas partes: en iglesias, en cortes de reyes, en plazas de mercado y en alianzas. Cualquier gran fiesta o día festivo atrae a compañías de actores. Los públicos prefieren compañías distintas según su posición social. A la gente común le gustan los malabaristas y volteadores, las obras de misterio y de milagros, los juglares, los poetas que recitan poemas vulgares y los domadores de animales. Las cortes nobles y eclesiásticas son más refinadas, pero en general prefieren los mismos tipos de entretenimiento. Los grupos monásticos rara vez permiten que los intérpretes ambulantes los diviertan, pero dejan que los propios monjes y monjas representen obras. La monja Hildegarda de Bingen, fallecida en 1179, fue una célebre poetisa, pintora y compositora de música, y escribió varias obras que representaron las hermanas de su convento."
+    }
+   ],
+   "pags" : "118-119",
+   "id" : "f-actuacion",
+   "n" : "Artistas de actuación"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Malabaristas y acróbatas"
+    },
+    {
+     "p" : "Las profesiones de actuación más comunes son las de malabarista, volteador, acróbata, funámbulo, tragasables, escupefuego y domador de animales, y se encuentran por toda la Europa Mítica. Su hábil control del cuerpo les permite realizar toda clase de proezas para entretener a la multitud: ruedas laterales, caminar con las manos, volteretas y pirámides humanas. Las payasadas y los atuendos extravagantes realzan sus animados números. Envueltos en trajes de colores y a menudo acompañados de un músico, malabaristas y acróbatas son el pilar del entretenimiento medieval."
+    },
+    {
+     "p" : "Los personajes intérpretes ponen puntos de experiencia en una Habilidad de (Profesión) que describe su oficio, como Malabarista o Acróbata. Probablemente también pongan puntos de experiencia en otras Habilidades. Un domador de animales necesita una puntuación en Manejo de Animales y en Profesión: Domador de animales, y un acróbata necesita Atletismo y Profesión: Acróbata. La Habilidad de (Profesión) del personaje cubre lo que atañe a su oficio, mientras que las demás Habilidades generales se aplican a situaciones ajenas a una actuación. Por ejemplo, un personaje acróbata usaría su Habilidad Acróbata en las tiradas que determinan el éxito de un espectáculo, y su Habilidad Atletismo para trepar por un muro en una calle desierta a medianoche. Si la situación se refiere a una sola actividad, el jugador debe usar la puntuación del personaje en una Habilidad general, pero si trata de una característica general de su oficio, el jugador usa la Habilidad de (Profesión) del personaje."
+    },
+    {
+     "p" : "Esta división puede volverse difusa, ya que muchos intérpretes dependen de su físico para ganarse la vida. En situaciones concretas, los jugadores pueden sustituir la Habilidad de (Profesión) por otras Habilidades físicas en las tiradas que pida el narrador. Así, un personaje acróbata podría usar su Habilidad Acróbata en lugar de su Habilidad Atletismo si la situación lo justifica. Por ejemplo, si un caballero carga contra él, el narrador podría aceptar que tiene espacio para esquivarlo con una pirueta, y puede sustituir su Habilidad Pelea por su Habilidad Acróbata para calcular su tirada de esquiva."
+    },
+    {
+     "p" : "La fama de ladrones de los artistas no carece del todo de fundamento. Varias compañías de actores entretienen a una plaza de mercado llena de espectadores, mientras otros miembros circulan entre la multitud desplumándola de sus objetos de valor. Esto podría resultar especialmente atractivo para algunos jugadores, que quizá quieran que sus personajes practiquen esa conducta tan notoria, «vaciar los bolsillos de la multitud». Hay que tener presente, en primer lugar, que los bolsillos todavía no se han inventado; los eruditos llevan sus libros en la capucha de la capa y los mercaderes atan sus bolsas al cinturón. En segundo lugar, la Europa Mítica solo ahora se está convirtiendo en una economía monetaria. La mayoría de los espectadores no llevarán dinero en efectivo, salvo que la compañía actúe en una de las grandes ferias medievales o en una gran ciudad durante una festividad. Si se da una situación así, el narrador debe hacer que los artistas efectúen una tirada de Destreza + Habilidad de (Profesión) + dado de estrés contra un Factor de Dificultad de 12 para ver si logran cautivar a la multitud. El jugador del personaje ladrón hace una tirada de Destreza + Prestidigitación + dado de estrés contra la tirada de Percepción + Atención + dado de estrés de la víctima. Si los artistas han cautivado a la multitud, el ladrón obtiene una bonificación de +3 a su tirada."
+    },
+    {
+     "p" : [
+      "Los clérigos del norte advierten de un grupo de malabaristas llamados «Gleemen», que frecuentan tabernas y casas de bebida, y los acusan de moral relajada y brujería. Este grupo está manchado por lo infernal y posee poderes diabólicos con los que hechiza a la multitud, para robarle o llevarla a obras malvadas. Otros afirman que los Gleemen roban niños y los sacrifican a su patrón demoníaco. ¿Son ciertas estas historias? De serlo, un grupo de Gleemen errantes causaría sin duda problemas a una alianza, al invadir una de sus aldeas y huir con dinero y víctimas. De no serlo, esos mismos malabaristas podrían pedir ayuda a los magi contra la persecución clerical."
+     ],
+     "caja" : "Idea para relato: cuidado con los Gleemen"
+    }
+   ],
+   "pags" : "119",
+   "n" : "Malabaristas y acróbatas",
+   "id" : "f-malabaristas"
+  },
+  {
+   "pags" : "119-120",
+   "id" : "f-domadores",
+   "n" : "Domadores de animales",
+   "bloques" : [
+    {
+     "h" : "Domadores de animales"
+    },
+    {
+     "p" : "Varias clases de artistas usan animales en sus números; los osos bailarines son casi omnipresentes, y también son comunes los perros y ponis amaestrados. En la lejana Constantinopla el público se deleita con monos actores, y en la costa de África los peregrinos pueden ver serpientes bailarinas."
+    },
+    {
+     "p" : "Los animales deben ser adiestrados antes de obedecer las órdenes de un amo. Adiestrar a un animal lleva una estación o más, según el tipo de animal y la destreza del domador. Cualquier personaje con la Habilidad Manejo de Animales puede adiestrar animales mundanos. Adiestrar animales sobrenaturales es más difícil y queda fuera del alcance de los artistas corrientes. Las reglas para adiestrar animales mágicos se encuentran en Realms of Power: Magic. Estas reglas las adaptan, y hacen hincapié en el aspecto mundano del adiestramiento de animales propio de la mayoría de los artistas corrientes."
+    },
+    {
+     "p" : "Un domador mundano genera una cantidad de puntos de adiestramiento en cada estación que dedica a trabajar con un animal. Este total es la Inteligencia del personaje + Manejo de Animales – el Poder de la criatura. Si el personaje tiene la Virtud Empatía Animal, puede añadir al total su puntuación en Empatía Animal. A efectos de adiestramiento, se considera que un animal mundano tiene una puntuación de Poder de 1 + su puntuación de Confianza. El total del personaje debe superar la puntuación de Poder del animal, y los puntos sobrantes se usan para acumular un total igual a ese valor. Cuando los puntos de adiestramiento sobrantes igualan el Poder de la criatura, el animal está adiestrado y obedecerá las órdenes de su amo. Adiestrar animales exige paciencia y constancia por parte del domador. El domador debe perseverar con el animal hasta completar su adiestramiento. Si no puede adiestrar a un animal en una sola estación, debe continuar el adiestramiento. Interrumpir este proceso borra todos los puntos de adiestramiento acumulados."
+    },
+    {
+     "f" : "Puntos de adiestramiento acumulados cada estación: Inteligencia + Manejo de Animales – Poder de la criatura"
+    },
+    {
+     "f" : "Número de puntos necesarios: Poder de la criatura"
+    },
+    {
+     "f" : "Poder de un animal mundano: 1 + puntuación de Confianza"
+    },
+    {
+     "p" : "Una vez adiestrada la bestia, el amo puede darle órdenes, con la esperanza de que se obedezcan. El jugador hace una tirada basada en Presencia + Manejo de Animales + dado de estrés del personaje contra un Factor de Dificultad variable, según el tipo de orden dada. Esta tirada usa un dado de estrés, y una pifia significa que el animal ha vuelto a su comportamiento salvaje y actuará conforme a su naturaleza: huirá, se esconderá o incluso atacará a su amo."
+    },
+    {
+     "f" : "Dar órdenes a las bestias: Presencia + Manejo de Animales + dado de estrés contra un Factor de Dificultad variable"
+    },
+    {
+     "tabla" : {
+      "t" : "Dar órdenes a las bestias: Factor de Dificultad y tarea",
+      "cab" : [
+       "Factor de Dificultad",
+       "Tarea"
+      ],
+      "filas" : [
+       [
+        "0",
+        "El animal hace esta tarea habitualmente («sentarse», «saltar», «tumbarse»)"
+       ],
+       [
+        "3",
+        "La tarea es compleja («ponerse en pie», «hacer cabriolas», «saltar por una serie de plataformas»)"
+       ],
+       [
+        "6",
+        "La tarea es una serie de tareas complejas («bailar»)"
+       ],
+       [
+        "9",
+        "La tarea implica un posible daño («atacar»)"
+       ],
+       [
+        "12",
+        "La tarea implica un acto que pone en peligro la vida («saltar por un aro en llamas»)"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "Los personajes que adiestran animales para usos distintos del espectáculo ambulante también usan estas reglas, pero pueden sustituir Manejo de Animales por Montar si la criatura es una bestia de carga. Dar órdenes a un caballo deja al jinete libertad para usar las manos, por lo que a los jinetes profesionales les resulta provechoso dedicar una estación a adiestrar sus monturas."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Autos de milagros"
+    },
+    {
+     "p" : "Uno de los tipos de entretenimiento público más populares son los autos de milagros. Estos dramas escenificados son recreaciones de escenas bíblicas o de escenas de la vida de los santos, representadas por varios actores y acompañadas por un músico o un pequeño coro. Nacidos en monasterios y conventos, han sido copiados por actores seglares y son enormemente populares. Las obras suelen representarse en latín, con temas tan conocidos que el público puede seguirlas igualmente. Los autos de milagros en lengua vernácula acaban de empezar, sobre todo en York. La obra incluye a varios intérpretes, y los más extravagantes llevan animales vivos al escenario."
+    },
+    {
+     "p" : "Durante el siglo XII, los autos de milagros los representaban miembros del clero ante un público laico, normalmente en las grandes fiestas y días festivos. Un edicto papal de 1210, sin embargo, prohibió a los clérigos subir al escenario. Los autos eclesiásticos se siguieron representando, pero solo dentro de los confines del monasterio o convento. Los actores seglares se apresuraron a llenar el vacío, tomaron el relevo de la actuación y representaron para sus vecinos. Diez años después, los autos de milagros seglares han encontrado un lugar permanente entre los estilos aceptados del entretenimiento medieval."
+    },
+    {
+     "p" : "Los actores de autos de milagros recorren un circuito de poblaciones, y viajan de una a otra cada año. Están en la ciudad más grande durante la festividad religiosa más celebrada, y representan la obra más apreciada de su repertorio. Como la obra suele presentarse a un público que no habla la lengua, los intérpretes son reacios a cambiar una obra o a incorporar ideas nuevas. Como los monjes y las monjas siguen escribiendo autos de milagros, las compañías se interesarán por las obras que se representan en monasterios y conventos. Conseguir entrar en esos actos es difícil, y un intérprete podría disfrazarse de mercader o erudito de visita para ver una obra nueva. Si le gusta, intentará incluirla en las actuaciones de su compañía. Algunas obras se ponen por escrito, lo que facilita su tarea de «robarla»."
+    },
+    {
+     "p" : "En 1220, los autos de milagros los representan artistas profesionales para públicos laicos y monjes y monjas para públicos clericales. La mayoría de los actores seglares son hombres, y varias compañías son unidades familiares, en las que los varones actúan y las mujeres quedan relegadas a otras tareas fuera del escenario. En siglos posteriores esto cambiará, y la gente de cada lugar (todavía principalmente varones) participará en obras establecidas por la cultura. A estas personas se les llamará «mummers», y a sus representaciones, «mumming plays»."
+    }
+   ],
+   "n" : "Autos sagrados (miracle plays)",
+   "pags" : "121",
+   "id" : "f-autos"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Músicos"
+    },
+    {
+     "p" : "En el siglo XIII hay una gran división en la música entre los estilos profano y eclesiástico. La música eclesiástica se basa en el estilo monástico tradicional de siglos anteriores, llamado «canto llano» o canto gregoriano, por el papa san Gregorio I. Es un canto seco y monofónico que entona todo el coro, una sola melodía sin armonía que la acompañe. Todos los oficios u horas de la Iglesia se cantan, lo que hace que el estilo de música sea sumamente importante y esté excesivamente regulado. Cambios llamativos en el siglo X introdujeron la polifonía en los coros eclesiásticos, es decir, la adición de una o más melodías superpuestas al canto básico. La música religiosa actual es más agradable de escuchar y disfrutar, pero los dirigentes de la Iglesia están siempre vigilantes, no vaya a resultar demasiado placentera. San Bernardo de Claraval, un reformador de la Iglesia muy vehemente y popular en el siglo XII, advirtió contra los sonidos e imágenes demasiado chillones, atractivos o mundanos, por faltar al respeto al solemne mensaje de Dios y distraer de él."
+    },
+    {
+     "p" : "La música profana es mucho más animada; las diferencias evidentes son que va acompañada de instrumentos musicales y que a menudo se canta en lengua vernácula. Toda la música eclesiástica carece de acompañamiento y se canta en latín. Basada en las tradiciones orales de las muchas culturas autóctonas de la Europa Mítica, la música profana ofrece una amplia gama de estilos y sonidos. Tiene un sistema de ritmos y armonías mucho más complejo, y suma a la polifonía de la música eclesiástica aún más melodías. La música profana no está sujeta a ningún organismo regulador, y su único juez es el oyente. Los músicos laicos, de los que hay millares, son libres de experimentar con el estilo, el ritmo, la duración y el tono. También se benefician de un gran número de participantes. Mientras que la música eclesiástica es esencialmente la misma en toda la Europa Mítica, la música profana difiere considerablemente de una región a otra, y las sencillas canciones de las naciones francesas pueden recibir la influencia de la música alemana, española e italiana."
+    },
+    {
+     "p" : "Para algunos, sobre todo para los dirigentes de la Iglesia, estas diferencias son tan anchas como un abismo. La música eclesiástica debería mantenerse aparte, sin influencia de los sonidos de la calle y del mercado, y la música profana debería dejar de usar melodías eclesiásticas como base de sus canciones procaces e inmorales. Otros encuentran deliciosa la diversidad, pues una influye en la otra y las evoluciones de ambas resultan más entretenidas y vivificantes. Por lo general, los eclesiásticos de más edad se resisten a los cambios musicales y se resienten del atractivo que la música profana ejerce sobre las masas."
+    },
+    {
+     "p" : "Francia es un hervidero de innovación musical, dentro y fuera de la Iglesia. La notación musical va en aumento, y los cantos de la Iglesia se ponen por escrito en pentagrama con la semibreve, la mínima y la semínima (redonda, blanca y negra). Surge una verdadera ciencia de la teoría musical, que se aparta de la música del quadrivium, centrada en las relaciones matemáticas, y echa a andar por sí sola."
+    },
+    {
+     "p" : "Los músicos vienen de todas partes, desde las atestadas ciudades hasta los campos bucólicos. Los niños cantan mientras juegan, los artesanos cantan mientras trabajan, los nobles y burgueses se entretienen con profesionales y los coros llenan las iglesias a intervalos regulares. Los músicos profesionales, los que se ganan la vida tocando instrumentos, proceden de todos los estratos. Pocos encuentran empleo estable en su región natal, lo que significa que la mayoría de los músicos viajan constantemente. Viajar también les da a conocer estilos de música distintos, y los personajes músicos pueden estudiar esos diferentes estilos, con lo que refuerzan y estimulan sus propias destrezas."
+    },
+    {
+     "p" : [
+      "Debido al carácter más bien insular de la Europa Mítica, los estilos musicales varían considerablemente, y cuanto más lejos de su hogar esté un personaje, más diferente será la música. Todo jugador cuyo personaje sea músico debe determinar el estilo musical básico del personaje, representado por su región de origen. Aunque el pasado del personaje sea ecléctico, el jugador debe decidir qué estilo de música es su base: el estilo normando, el de la Baja Lorena o el toscano, por ejemplo. Los estilos no suelen ser mayores que un condado y sus vecinos.",
+      "Los artistas, incluidos los músicos, pueden estudiar el arte de otro artista para mejorar su destreza, un proceso que se explica con detalle más adelante. Cada vez que un personaje músico dedica una estación a estudiar un estilo de música distinto de su estilo original, recibe una bonificación de estudio única de 1 a 3 puntos de experiencia adicionales, según lo distante que sea el nuevo estilo de la base conocida del personaje. El narrador decide cuán diferente es el nuevo estilo musical determinando a qué distancia del hogar del personaje se halla la fuente. Las fuentes más cercanas otorgan una bonificación de 1 punto, mientras que las extremadamente lejanas ofrecen una de 3 puntos. Por ejemplo, un músico formado en el estilo de los irlandeses recibiría una bonificación de 1 punto al estudiar música de Inglaterra o de Francia, una de 2 puntos al estudiar los estilos musicales de España o Italia, y una de 3 puntos con la música de África o del Levante."
+     ],
+     "caja" : "Estilos de música"
+    },
+    {
+     "p" : [
+      "La Europa Mítica goza de una saludable variedad de instrumentos musicales, influidos por las culturas árabe y judía, y que disfrutan y emplean todo tipo de músicos. Además de las habituales trompetas de metal y los tambores, hay muchas clases de instrumentos. Entre los de viento se cuentan la flauta dulce y la flauta travesera, un sencillo tubo hueco de madera con agujeros para los dedos que se tapan y destapan para producir distintas notas. La flauta de Pan sustituye los agujeros por una serie de tubos huecos atados, de longitudes diferentes. Los instrumentos de cuerda son el laúd y la mandolina, que se puntean con una mano mientras la otra acorta cada cuerda al presionarla contra el mástil de madera. El dulcémele es un instrumento de cuerda que se coloca en horizontal delante del músico, que lo golpea con un macillo de madera. Las liras y arpas son populares y se puntean con las dos manos. La cítara es un arpa pequeña con una caja de resonancia fijada en la parte trasera. Una versión menor, llamada salterio, se transporta fácilmente y es la favorita de los músicos viajeros.",
+      "Entre los instrumentos más extraños se cuenta la zanfona, un violín mecánico que produce un sonido zumbante a la vez que se puntean sus cuerdas. Es un instrumento autóctono de la Europa Mítica, a diferencia de los demás instrumentos comunes, que se han importado a lo largo de los siglos desde África y el Próximo Oriente. La zanfona es popular entre los músicos españoles, franceses y húngaros. Las gaitas son cañas de madera unidas a una bolsa que suministra el aire, y producen una melodía zumbante y obsesionante. Las usan los músicos de Bretaña, de regiones del noroeste de España y de las islas Británicas, sobre todo los escoceses."
+     ],
+     "caja" : "Instrumentos musicales"
+    },
+    {
+     "p" : [
+      "Una de las aldeas cercanas que sirve de fuente de ingresos a la alianza está sumida en la pena. Un músico local, querido por todos, se ha quedado sin voz por obra del párroco, que suplicó al santo local que silenciara al muchacho por el «terrible estruendo y alboroto» que armaba. El párroco reprende sin cesar a los aldeanos por sus bailes despreocupados, sus jolgorios y su amor por la música, sobre todo la de este joven. El alguacil de la aldea pide a los magi que ayuden a devolverle la voz al muchacho.",
+      "La maldición del santo es un poder Divino, y los magi podrían no lograr contrarrestar el efecto. Quizá lo mejor sea intentar convencer al párroco de que los aldeanos no son malvados ni traviesos, y de que su amor por la música no amenaza sus almas. El párroco posee una reliquia que le otorga Resistencia Mágica contra los hechizos que afectan a la mente. Aunque este obstáculo es salvable, tal vez resulte más fácil convencerlo de que la música no es dañina mediante interacciones sociales y ejemplos. Quizá, con una persuasión cuidadosa, el párroco llegue a amar los tonos melodiosos de los músicos profanos."
+     ],
+     "caja" : "Idea para relato: un estruendo terrible"
+    }
+   ],
+   "pags" : "121-123",
+   "id" : "f-musicos",
+   "n" : "Músicos"
+  },
+  {
+   "bloques" : [
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Brogo el Enano, p. 122]"
+    }
+   ],
+   "pags" : "122",
+   "id" : "f-brogo",
+   "n" : "Brogo el enano (trouvère)"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Juglares"
+    },
+    {
+     "p" : "Si los poetas son artesanos de la literatura, los juglares son sus intérpretes. Son una mezcla de músico y poeta: músico porque el juglar actúa ante un público, a veces con acompañamiento musical, y poeta porque compone canciones muy parecidas a la poesía. Muchos juglares crean sus propias canciones, pero no todos. Muchos recitan poemas escritos por otros y que han demostrado ser populares entre los distintos públicos a los que divierten."
+    },
+    {
+     "p" : "Cada región tiene un tipo de juglar propio; los más famosos son los trovadores, los trouvères y los minnesinger."
+    },
+    {
+     "p" : "Los trovadores proceden del sur de Francia, Aquitania, Languedoc y Provenza. Las mujeres trovadoras, llamadas «trobairitz», gozan de tanto respeto como sus homólogos varones. Su poesía es cortés, llena de relatos de amores no correspondidos y del trato caballeroso a las damas, e inspirada en la poesía árabe de sus vecinos. El estilo trovadoresco se extiende por otras partes de la Europa Mítica. Sordello, un poeta italiano en activo que vive en Florencia, empieza a escribir poesía en este estilo. La cruzada albigense, dirigida contra los cátaros heréticos del Languedoc, está destruyendo de hecho la tradición de los trovadores del sur."
+    },
+    {
+     "p" : "En el norte de Francia los juglares se llaman «trouvères», y el más famoso es Chrétien de Troyes. Estos poemas, que suelen centrarse en Arturo y sus pares, tienden a ser menos originales que los de los trovadores, pero igual de populares."
+    },
+    {
+     "p" : "Los «minnesinger» alemanes copian el estilo del norte de Francia, pero su énfasis en el combate caballeresco y el amor sensual ha atraído alguna leve crítica de la Iglesia. Walther von der Vogelweide y Wolfram von Eschenbach son los minnesinger más famosos. Walther vive en Viena, en la corte de Leopoldo VI, y Wolfram en la corte real de Hermann I de Turingia, disfrutando de la fama de su reciente Parzival, que cuenta de nuevo la historia del Santo Grial."
+    },
+    {
+     "p" : "Algunos juglares, como Wolfram von Eschenbach, son también poetas. Un personaje así tendría a la vez una Habilidad de Profesión y una Habilidad de Manufactura, aunque haya cierto solapamiento entre los oficios de juglar y poeta. Tomando a Wolfram como ejemplo, tendría Profesión: Minnesinger y Manufactura: Poesía. Al componer una canción, usaría su Habilidad Profesión: Minnesinger para determinar la Calidad estética de la canción. Al escribir un poema, como el Parzival, usaría su Manufactura: Poesía para determinar la Calidad estética del poema."
+    }
+   ],
+   "pags" : "123",
+   "id" : "f-juglares",
+   "n" : "Juglares (minstrels)"
+  },
+  {
+   "pags" : "123-124",
+   "n" : "Crear arte: la pieza",
+   "id" : "f-crear",
+   "bloques" : [
+    {
+     "h" : "Crear arte"
+    },
+    {
+     "p" : "Todo artista trabaja por la fortuna y la fama. La meta es ser recordado más allá de la propia vida, y la notoriedad perdurable equivale a la inmortalidad. Ya sea un libro o un sillar, una actuación memorable o un poema lírico, la creación de un artista puede llevar su nombre más lejos que sus pasos vacilantes y envejecidos. Se admita o no, esta es la pasión que mueve a todo artista en la Europa Mítica. No tiene por qué ser una meta egocéntrica ni codiciosa. Aunque muchos personajes desean la fama por motivos puramente egoístas, algunos consideran un deber espiritual dar lo mejor de sí mismos, poniéndose a prueba una y otra vez con retos mayores por el bien de su alma."
+    },
+    {
+     "p" : "En la Europa Mítica, la búsqueda de la inmortalidad artística no es solo una metáfora. La Europa Mítica rebosa de seres sobrenaturales: demonios, santos, hadas y bestias mágicas que tienen puestos los ojos en los artistas. Los ángeles contemplan cómo una catedral se alza hacia el Cielo, los demonios escuchan las rimas picantes que se cantan en una taberna en penumbra y las princesas feéricas ríen ante el apuesto hombre que hace malabares con quince mazas en llamas. A medida que un artista avanza en su carrera, si es bueno, atraerá la atención de una musa, un ser sobrenatural interesado en impulsar la carrera del artista e influir sutilmente en su arte. Vigilando, ayudando en secreto y esperando, cuando el artista haya alcanzado la cumbre de su profesión, el ser se lo llevará al reino natal de la criatura y le concederá la inmortalidad. El artista sigue viviendo en los relatos y en el arte, incapaz de regresar de forma permanente al mundo mundano y mantenido con vida en una regio sobrenatural."
+    },
+    {
+     "p" : "En términos de juego, todo personaje artista aspira a alcanzar una Reputación de (artista) de 10, y logra diversos beneficios por el camino. Su Reputación de (artista) crece según la calidad de la obra que sea capaz de interpretar o producir, el poder político de su benefactor y el número de personas que alaban su trabajo. En el sentido más simple, un artista crea una obra y obtiene de ella puntos de experiencia que aumentan su Reputación de (artista)."
+    },
+    {
+     "c" : "La obra de arte"
+    },
+    {
+     "p" : "El primer paso es hacer o crear una obra. Toda obra de arte, sea tangible, como una catedral o un crucifijo dorado, o intangible, como una canción o la representación de un misterio, tiene una puntuación de Calidad estética, igual que la Calidad de un libro (ArM5, página 165). Es un concepto abstracto que sirve solo para determinar cuán agradable resulta estéticamente una obra. La sensibilidad artística medieval no es flexible: la belleza no está en el ojo de quien mira, sino que debe ajustarse a un concepto aceptado de esplendor."
+    },
+    {
+     "p" : "La Calidad estética de una obra se basa en la Destreza + la Habilidad de Manufactura del personaje artista, para las artes de producción, o en la Comunicación + la Habilidad de Profesión, para las artes interpretativas. Por lo general, un artista que produce algo usará Destreza + Manufactura, mientras que un artista que interpreta usará Comunicación + Profesión; un poeta, por ejemplo, usaría Comunicación + Manufactura: Poesía. A este total se suman varias bonificaciones, derivadas de Virtudes y de diversas decisiones, para obtener la Calidad estética final."
+    },
+    {
+     "f" : "Calidad estética: Destreza + Habilidad de Manufactura + bonificaciones O Comunicación + Habilidad de Profesión + bonificaciones"
+    },
+    {
+     "p" : "Hay varias bonificaciones que un jugador puede añadir a la Calidad estética de la obra de su personaje artista."
+    },
+    {
+     "l" : [
+      "Las Virtudes como Inspirational y Free Expression añaden una bonificación de +3.",
+      "Puissant Ability suma +2 a la Habilidad, como es habitual.",
+      "Un artista puede duplicar el tiempo que tarda en crear una obra y recibir una bonificación de +1.",
+      "Un artista puede trabajar horas extra, exigiendo a sus recursos físicos y mentales durante toda la creación de la obra. Recibe una bonificación de +1, pero debe hacer una tirada de envejecimiento en cuanto la obra esté terminada.",
+      "Un artista puede sumar un tercio de su puntuación en Artes Liberales (redondeando hacia arriba) a una obra que incorpore de algún modo el conocimiento de una de las artes liberales.",
+      "Una musa suma +1 por cada 5 puntos de Might legado (véase más adelante).",
+      "Si el artista es un artista legendario o maestro (véase más adelante) y hace su obra en un reino alineado con su naturaleza sobrenatural, puede sumar 1/5 del aura (redondeando hacia arriba) a la Calidad estética de la pieza."
+     ]
+    },
+    {
+     "p" : "Por último, un personaje puede experimentar con su creación para aumentar su Calidad estética. Es arriesgado, pues la apreciación del arte está firmemente arraigada y cualquier desviación probablemente se juzgará herética, de mal gusto o sencillamente fea. Si un jugador decide experimentar, puede tirar un dado simple dividido entre 2 (redondeando hacia arriba) y sumarlo como bonificación. A continuación debe tirar de inmediato un dado de estrés y consultar la tabla de Resultados de la experimentación artística."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Pifia",
+        "Desastre"
+       ],
+       [
+        "0–4",
+        "Obra arruinada"
+       ],
+       [
+        "5–6",
+        "Reputación denigrada"
+       ],
+       [
+        "7–8",
+        "Sin efectos adversos"
+       ],
+       [
+        "9–10",
+        "Obra elogiada"
+       ],
+       [
+        "11+",
+        "Artista elogiado"
+       ]
+      ],
+      "t" : "Resultados de la experimentación artística",
+      "cab" : [
+       "Tirada",
+       "Resultado"
+      ]
+     }
+    },
+    {
+     "p" : "Desastre: Sucede algo indescriptible y terrible que destruye la obra en curso y perjudica al artista. La puntuación de Reputación de (artista) del personaje baja 1 punto entero. Si hay varias pifias, el personaje podría recibir además un Defecto general menor a causa del desastre. Un muro podría caer sobre un arquitecto y dejarlo cojo (Lame), un mecenas furioso podría clavar una pluma en el ojo de un iluminador y dejarlo tuerto (Missing Eye), o un pintor podría quedar desfigurado (Disfigured) por la cal derramada."
+    },
+    {
+     "p" : "Obra arruinada: La creación se echa a perder por la experimentación del artista."
+    },
+    {
+     "p" : "Reputación denigrada: La obra se juzga impropia, grosera o degradante. Pierde 1 punto de Calidad. La Reputación de (artista) del personaje desciende 1 punto entero."
+    },
+    {
+     "p" : "Sin efectos adversos: No ocurre nada malo. El jugador recibe para la Calidad estética de la pieza el beneficio de la tirada del dado simple dividida entre 2."
+    },
+    {
+     "p" : "Obra elogiada: La creación del artista se admira tanto que su Reputación aumenta. El personaje obtiene en su Reputación de (artista) puntos de experiencia iguales a la Calidad estética de la pieza."
+    },
+    {
+     "p" : "Artista elogiado: El arte es tan excelente que el artista obtiene puntos de experiencia suficientes para subir su puntuación de Reputación de (artista) un nivel entero."
+    }
+   ]
+  },
+  {
+   "n" : "Tiempo dedicado a crear",
+   "pags" : "124-125",
+   "id" : "f-tiempo",
+   "bloques" : [
+    {
+     "h" : "Tiempo dedicado a crear"
+    },
+    {
+     "p" : "Las distintas obras de arte requieren tiempos de creación diferentes. Ars Magica usa las estaciones como regla convencional para medir el paso del tiempo, y los personajes artistas siguen una regla similar. El jugador debe consultar la siguiente lista para determinar el tiempo base necesario para crear una obra. En el caso de algunas obras más pequeñas, puede hacerse más de una en una estación; entonces, cada pieza tiene la misma Calidad estética. No figura toda obra plástica o interpretativa imaginable. La categoría por defecto es «estación», y las compañías tendrán que decidir si una obra concreta lleva una estación, un año o décadas."
+    },
+    {
+     "l" : [
+      "Estación: mural, retrato, 2 placas de latón con efigie, relicario pequeño, relieve en piedra, romance, 2 poemas breves, 2 canciones, tapiz, manuscrito iluminado, 2 broches, misterio (obra teatral)",
+      "Año: fachada de piedra, relicario ornamentado, castillo (1 año por punto de Tamaño), iglesia (1 año por punto de Tamaño)",
+      "Décadas: catedral (10 años por punto de Tamaño)"
+     ]
+    },
+    {
+     "p" : "Una vez determinado el tiempo base de construcción, multiplícalo por 1/10 de la Calidad estética prevista de la pieza terminada para obtener el tiempo total necesario. Redondea hacia arriba al dividir la Calidad estética entre 10. En esencia, las piezas con una Calidad estética de 11 a 20 tardarán el doble, y las que superen 21 tardarán el triple."
+    },
+    {
+     "p" : "Al principio esto parecerá extraño, porque los artistas más hábiles tardan más en producir una obra que sus colegas menos diestros. Para un personaje medieval, «mejor» no significa «más rápido». Un artista mejor que su vecino menos hábil ha aprendido más del oficio artístico en cuestión, y esas técnicas y métodos avanzados requieren más tiempo. Todo artista trabaja al máximo de sus capacidades, usando los métodos que conoce, representados por su puntuación de Manufactura o Profesión. Por ejemplo, un artista con Manufactura: Orfebre 8 ha sido formado en procedimientos de trabajo del metal más precisos que un artista con Manufactura: Orfebre 4. Esos procedimientos avanzados llevan más tiempo, por lo que la obra requiere más tiempo de construcción. Quizá el método que usa un personaje con Manufactura: Orfebre 8 para hacer pan de oro sea mucho más laborioso que el de un artista con Manufactura: Orfebre 4, pero produce un pan de oro mucho más fino y agradable a la vista. Cuando el personaje con Manufactura: Orfebre 4 avance en su carrera, aprenderá ese método más depurado y lo usará en su trabajo."
+    },
+    {
+     "p" : "Los ayudantes y los aprendices reducen el tiempo necesario para crear una obra. El personaje creador puede tener tantos ayudantes como su puntuación de Liderazgo. Si la pieza lleva una estación, cada aprendiz reduce ese tiempo en tres días y medio. Si crearla lleva un año, cada ayudante reduce el tiempo en una semana. Si la creación lleva décadas, como una catedral, cada ayudante reduce el tiempo en un mes. Sea cual sea el número de ayudantes, estos no pueden reducir el tiempo de construcción de una pieza a menos de la mitad del tiempo normal necesario. Los ayudantes adicionales solo se estorban unos a otros."
+    },
+    {
+     "p" : "Un personaje artista puede acortar a la mitad el tiempo normal que lleva crear una pieza si así lo desea. Al hacerlo, la Calidad estética de la pieza se divide entre dos. Los ayudantes pueden reducir aún más ese tiempo, pero el mínimo absoluto de construcción de una obra es una cuarta parte del tiempo normal. Siguiendo estas prácticas, un artista puede sin duda producir obras en serie, pero cada pieza queda muy por debajo de su habilidad global. Muy pocos artistas lo consideran un comportamiento apropiado, y la mayoría lo tiene por una práctica vulgar y de mal gusto."
+    },
+    {
+     "p" : "Como otros personajes que no son magi, los artistas disponen de dos estaciones «libres» y dos estaciones de «trabajo» al año (ArM5, página 163). El artista crea su arte durante las estaciones de «trabajo». Si el jugador lo desea, el personaje puede sustituir una o más estaciones «libres» por estaciones de «trabajo». Las estaciones de «trabajo» proporcionan al personaje experiencia de exposición. Si una obra lleva más de dos estaciones, el personaje no tiene por qué renunciar a sus estaciones «libres» y puede, en cambio, posponer el trabajo en la pieza. Tomarse ese descanso podría tensar la relación entre patrocinador y artista, no obstante."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Productores contra intérpretes"
+    },
+    {
+     "p" : "Es fácil entender que un objeto artístico tangible —un tapiz, un edificio o una corona— tiene una calidad de apreciación artística, pero el concepto se vuelve más difícil cuando se aplica a quienes interpretan el arte en lugar de producirlo. Los personajes intérpretes, aquellos que usan una Habilidad de (Profesión) para calcular la Calidad estética de una pieza, generan la calidad de esa interpretación cuando crean por primera vez la rutina, la obra o la canción, sea lo que sea. Esa es entonces la calidad de cada actuación y, en situaciones normales, no hace falta ninguna otra tirada para ver cuán bien la ejecutó el intérprete."
+    },
+    {
+     "p" : "En situaciones anormales —actuar ante un rey, al aire libre bajo un aguacero o ante un dragón, por ejemplo— el narrador podría pedir al jugador una tirada de Comunicación o Destreza (la Característica que resulte más pertinente) + Habilidad de Profesión + dado de estrés contra un Factor de Dificultad igual a la Calidad estética de la pieza dividida entre 2. En la mayoría de los casos el personaje debería tener éxito, y el jugador solo tendrá que preocuparse de una posible pifia."
+    },
+    {
+     "f" : "Ejecutar una interpretación: Comunicación o Destreza + Habilidad de Profesión + dado de estrés contra Calidad estética/2"
+    },
+    {
+     "p" : "Si la tirada tiene éxito, la interpretación es un éxito. Si la tirada falla, la interpretación es aceptable pero deficiente, con las respuestas propias de la situación. Por ejemplo, el benefactor del intérprete lo abandona, un intérprete resbala en un escenario mojado y sufre una herida leve, o el dragón ahuyenta a los personajes. Si la tirada es una pifia, ocurre algo funesto: el rey expulsa a los intérpretes del reino; los intérpretes son apedreados con verduras podridas y mojadas, y alguno recibe una herida grave; o el dragón se come al intérprete."
+    },
+    {
+     "p" : "Las obras de teatro, los conjuntos musicales y otras actuaciones colectivas requieren muchos jugadores. Usa al personaje con la Habilidad de Profesión más alta para hacer la tirada anterior. La Calidad estética la determina el creador de la actuación. Puede darse una situación en la que el productor no sea el intérprete más hábil. Aunque él mismo actúe, usa al participante más hábil para hacer la tirada. Esto permite que un intérprete excelente eclipse al creador de la pieza. Aunque podría llevar la actuación a mayores alturas que el productor, también podría provocar resentimiento en el creador."
+    },
+    {
+     "caja" : "El arte como Conexión Arcana",
+     "p" : [
+      "Debido al tiempo y al trabajo invertidos en crear una obra, cualquier cosa con Calidad estética es una Conexión Arcana con su creador. La Conexión Arcana existe entre el artista y la obra original, de modo que las copias de la obra (un libro copiado, un poema o la representación de un milagro) no son Conexiones Arcanas. El tiempo que dura la Conexión Arcana artística depende del tipo de arte; la Conexión Arcana de una escultura de piedra dura más que la de un poema. Aproximadamente, una obra mantiene una Conexión Arcana con su creador durante un tiempo igual a la mitad del que costó crearla. Por ejemplo, un mural que llevó una estación de pintar será una Conexión Arcana con el pintor durante seis semanas.",
+      "Los ayudantes enturbian la conexión. Resta una semana a la duración de la Conexión Arcana por cada ayudante que tuviera el artista creador. Algunas creaciones son tan complejas, y requieren tantas manos, que no se puede hallar ninguna conexión arcana tangible. Los castillos, las iglesias y las catedrales no son Conexiones Arcanas con el arquitecto que los diseñó ni con el maestro cantero que dirigió su construcción.",
+      "Algunas Conexiones Arcanas serán difíciles de recoger, sobre todo si el artista es un intérprete. Una nueva rutina de acrobacias, por ejemplo, es una Conexión Arcana con el acróbata, pero no es tan fácil de aprehender como una cuchara de plata o un poema en lengua vulgar. Los magi tendrán que usar magia de Imaginem para sostener y conservar los sonidos y las imágenes de la actuación. Por ejemplo, un magus podría usar una variación de La voz cautiva para recoger el poema recitado por un poeta, y las palabras capturadas actuarían como Conexión Arcana con el poeta. Sin embargo, en cuanto el hechizo termina, las palabras se «liberan». Fijar esta conexión exigiría que la maga inventara un artefacto o un hechizo de Ritual para retener la voz indefinidamente.",
+      "Como cualquier Conexión Arcana, la Conexión Arcana entre un artista y su obra puede fijarse, lo que proporciona una Conexión Arcana permanente (ArM5, página 94)."
+     ]
+    }
+   ],
+   "pags" : "125-126",
+   "id" : "f-productores",
+   "n" : "Productores contra intérpretes"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Obras de arte como fuentes de avance"
+    },
+    {
+     "p" : "Como rara vez se escriben libros sobre el oficio de un artista, los personajes artistas pueden estudiar obras de su disciplina para aumentar sus conocimientos. La Calidad estética de una obra funciona como fuente de estudio para los artistas que ejercen la misma profesión. Divide la Calidad estética de la obra entre dos para determinar el total de avance. El personaje que estudia la obra debe dedicar una estación a observarla, tras lo cual obtiene puntos de experiencia en su Habilidad de Manufactura o Profesión. El objeto debe haberse hecho con la misma Habilidad de Manufactura o Profesión en la que el personaje obtiene los puntos de experiencia. Un personaje no puede estudiar su propia obra para obtener puntos de experiencia."
+    },
+    {
+     "p" : "Los intérpretes deben hacer algo más que ver una nueva actuación para estudiarla activamente y obtener puntos de experiencia. Deben practicarla, contemplarla, compararla con ejemplos anteriores de interpretaciones similares y comprender del todo qué la hace nueva e interesante."
+    },
+    {
+     "f" : "Total de avance del arte: Calidad estética/2"
+    }
+   ],
+   "n" : "Obras como fuentes de avance",
+   "pags" : "126",
+   "id" : "f-avance"
+  },
+  {
+   "n" : "Reputación del artista",
+   "pags" : "126",
+   "id" : "f-reputacion",
+   "bloques" : [
+    {
+     "h" : "Reputación del artista"
+    },
+    {
+     "p" : "Todo personaje artista empieza con una Reputación de artista, que debe llevar el nombre de su Habilidad de Profesión o Manufactura. Si el artista tiene varias Habilidades de Manufactura o Profesión, cada una tiene su propia Reputación de artista. Es raro que un artista medieval trabaje en más de un campo; es más propio de los artistas del Renacimiento. La Reputación de artista es flexible: aumenta y posiblemente disminuye a lo largo de la carrera del artista. Una Reputación artística alta significa para el personaje una vida más fácil, mecenas y benefactores más influyentes y prósperos, y la posibilidad de atraer a una musa. La Reputación de artista se desarrolla como una Habilidad, no como un Arte, y aumenta con puntos de experiencia obtenidos expresamente para la Reputación de artista, que suelen derivarse de algún aspecto de la creación de una obra. Otros tipos de puntos de experiencia —por estudio, aventuras, etc.— no pueden usarse para aumentar la Reputación de artista de un personaje."
+    },
+    {
+     "p" : "Los personajes pueden tener, y probablemente tendrán, otras Reputaciones además de una Reputación de artista. Pero para los personajes artistas, la Reputación de artista es lo primordial. Los personajes empiezan la partida con una Reputación de artista de 0, a menos que elijan la nueva Virtud Artistic Renown (descrita más adelante). La Virtud Famous no puede usarse para una Reputación de artista; los personajes con Famous son conocidos por algo distinto de su obra."
+    },
+    {
+     "p" : "La forma más habitual de aumentar la Reputación de artista de un personaje es que cree algo. Cada vez que un artista dedica una estación a crear una obra cuya Calidad estética sea mayor que el triple de su Reputación actual, obtiene un punto de experiencia en su Reputación."
+    },
+    {
+     "f" : "Calidad estética mayor que 3 veces la Reputación de artista = 1 punto de experiencia de Reputación de artista"
+    },
+    {
+     "p" : "Otras formas de obtener puntos de experiencia de Reputación de artista son:"
+    },
+    {
+     "l" : [
+      "Aumentar la Habilidad de Manufactura o Profesión asociada del personaje otorga 1 punto de experiencia de Reputación de artista",
+      "Conseguir un benefactor otorga 3 puntos de experiencia",
+      "Conseguir un patrono otorga 6 puntos de experiencia",
+      "Atraer a una musa otorga, una sola vez, un número de puntos de experiencia igual a la magnitud del Might del patrono",
+      "Celebrar un banquete o un acto que sacrifique una estación de tiempo otorga 1 punto de experiencia",
+      "Convertirse en patrono de otro artista más joven otorga 1 punto de experiencia",
+      "Viajar a un país lejano para estudiar el arte de su cultura otorga 1 punto de experiencia",
+      "Estudiar con un artista cuya puntuación de Reputación de artista sea 2 puntos superior a la del personaje otorga, una sola vez, una bonificación de puntos de experiencia igual a la Reputación de artista del instructor",
+      "Estudiar con una criatura sobrenatural distinta de la musa del personaje otorga puntos de experiencia iguales a la magnitud de la puntuación de Might de la criatura",
+      "Vivir una aventura y hacer personalmente cosas que den a conocer la destreza y la fama del personaje le reporta 1 punto de experiencia de Reputación de artista, además de cualquier otro punto de experiencia que el narrador conceda al jugador"
+     ]
+    },
+    {
+     "p" : "La Reputación de artista también puede disminuir, y hay varias cosas que restan puntos de experiencia a la puntuación de Reputación de un personaje. Es más fácil perder puntos de experiencia de Reputación de artista que ganarlos."
+    },
+    {
+     "l" : [
+      "Perder a un patrono resta 12 puntos de experiencia",
+      "Arruinar o abandonar una obra por experimentación artística cuesta al personaje puntos de experiencia iguales a la Calidad estética presunta de la pieza",
+      "Ser excomulgado, expulsado de su ciudad natal o sufrir cualquier otro suceso que lo excluya de una determinada sociedad cuesta al personaje 15 puntos de experiencia",
+      "Firmar una obra sin la Reputación de (artista) requerida (8) resta 10 puntos de experiencia",
+      "Producir deliberadamente una obra de calidad inferior cuesta al artista 5 puntos de experiencia"
+     ]
+    }
+   ]
+  },
+  {
+   "n" : "Beneficios de la reputación",
+   "pags" : "126-127, 129",
+   "id" : "f-beneficios",
+   "bloques" : [
+    {
+     "h" : "Beneficios de la Reputación"
+    },
+    {
+     "p" : "En cierto modo, una buena Reputación de artista es su propia recompensa. Ayuda al personaje artista a encontrar patronos y benefactores, y determina quién en la zona ha oído hablar del artista. Una buena Reputación de artista es más importante para un artista que las Reputaciones en general para un personaje corriente, porque el artista depende de sus patrocinadores para vivir. Nadie quiere mantener a un juglar, un iluminador o un arquitecto sin talento, y esas pobres almas pasarán su vejez mendigando mendrugos de pan. Por lo común, un artista tiene pocos otros talentos a los que recurrir; si su arte no gusta, pasa hambre."
+    },
+    {
+     "p" : "Tener una Reputación de artista más alta aporta ciertos beneficios adicionales. Cuando la Reputación de artista de un personaje llega a 6, puede sumar +1 a cualquier tirada social en la que su posición impresione o influya en una persona. Cada aumento adicional de la Reputación de artista del personaje confiere un +1 más a esa tirada, de modo que un personaje con una Reputación de artista de 8 obtiene una bonificación de +3 en las interacciones sociales. Esta bonificación es situacional y no puede aplicarse a las actividades estacionales."
+    },
+    {
+     "p" : "Cuando la Reputación de artista de un personaje llega a 7, los poderes sobrenaturales de la Europa Mítica se fijan en él. El personaje atrae a una musa menor (véase el recuadro). Aunque esa criatura quizá ya sintiera curiosidad por el artista, a este nivel de renombre se aferrará a él y se convertirá en su patrona sobrenatural. Un personaje jugador no tiene que aceptar la ayuda de una musa si no lo desea. Una musa no puede imponer su patronazgo a un personaje. Si un personaje no acepta a una musa interesada, no tendrá otra oportunidad hasta que su Reputación de (artista) aumente. No recibe ninguno de los beneficios sobrenaturales, ni las consecuencias, de la musa."
+    },
+    {
+     "p" : "En el juego, el personaje no sabe necesariamente que ha atraído la atención de una musa sobrenatural. A las hadas les gusta ser evidentes y a los demonios, clandestinos; los ángeles son enigmáticos y las criaturas mágicas, autoritarias, pero no existen reglas fijas para los muchos tipos de relaciones entre artista y patrono. Circulan historias sobre las musas sobrenaturales de artistas famosos: a este escultor se le acusa de haber recibido ayuda demoníaca en su tríptico, y aquel otro pinta como si tuviera manos de ángel. Además de prestar ayuda, las musas patronas deberían involucrar a sus protegidos en alguna historia de vez en cuando."
+    },
+    {
+     "p" : "Cuando la Reputación de artista de un personaje llega a 8, se le confiere el exaltado honor de poder firmar su obra. Esto no tiene beneficios mecánicos en el juego, pero para el personaje es un honor sin igual. Al ser vistos como artesanos, a nadie le interesa el artista en sí, solo su obra terminada. Sin embargo, cuando la Reputación de un artista alcanza esas cotas, la gente se interesa de pronto por el hombre tanto como por el objeto fabricado."
+    },
+    {
+     "p" : "Las tiradas de Reputación para ver si alguien ha oído hablar del artista pasan a ser irrelevantes. Todos en la zona saben quién es. El alcance de la fama del artista es comparable al tamaño de su obra o al alcance de su influencia. El constructor de una catedral es conocido en toda la Europa Mítica; un poeta lo será en la región provenzal de Francia y quizá en el Sacro Imperio Romano Germánico; y un fabricante de broches podría ser conocido en el vasto Imperio angevino (Inglaterra y partes de Irlanda y Francia)."
+    },
+    {
+     "p" : "Aunque el Total de artista del personaje no se ve afectado, el personaje sí recibe un aumento de 1 punto en su puntuación de Confianza cuando su Reputación de artista llega a 8. Alcanzar este grado de éxito refuerza el ego y la seguridad en sí mismo de cualquiera."
+    },
+    {
+     "p" : "Cuando un personaje alcanza una Reputación de artista de 9, atrae la atención de una musa más poderosa que actuará como su patrona sobrenatural. La musa menor es apartada en favor de esta criatura más poderosa. Si la musa actual es un personaje jugador, la nueva musa mayor intentará quitarla de en medio por cualquier medio. La nueva musa puede proceder de cualquier reino sobrenatural y, en particular si el artista ha cambiado mucho de personalidad desde que adquirió a la patrona sobrenatural menor, no tiene por qué ser del mismo reino que la patrona anterior. Si la nueva patrona sobrenatural no puede desplazar a un personaje jugador que ya es patrono, se desvanece, vigilando en secreto al artista sin ayudarlo. El personaje jugador sigue siendo el patrono del artista, sin ningún aumento en los posibles dones concedidos al artista."
+    },
+    {
+     "p" : "Esta criatura sobrenatural rechazada seguirá observando al personaje, sin embargo, con la esperanza de llevárselo en última instancia al reino natal de la criatura cuando su Reputación de artista haya superado toda medida terrenal. A diferencia de una musa menor, el personaje es plenamente consciente de este nuevo patrono. Trata a esta musa como el Defecto de historia mayor Plagued by Supernatural Entity, aunque el ser no estorbará ni afligirá directamente al artista. Arrastrará al personaje a historias, ya sea directamente por sus deseos o indirectamente, como resultado de su interés por él."
+    },
+    {
+     "p" : "Una Reputación de artista de 10 significa que el personaje ha llegado a la cima de su carrera. No tiene superiores, solo iguales. Su nombre es conocido en toda la Europa Mítica y su fama puede extenderse incluso a tierras extranjeras: el norte pagano, el este de llanuras y los países islámicos. Obtiene un +3 permanente a la Calidad estética final de su obra, añadido al cálculo normal. No necesita crear obras para ganarse la vida y lo hace solo para su propio placer."
+    },
+    {
+     "p" : "Es extremadamente difícil empañar la Reputación de artista de un personaje así. El mal comportamiento y las obras toscas se ven como excentricidades del artista. Con una Reputación de 10, el personaje ya no pierde puntos de experiencia de Reputación. Su Reputación brilla aunque no haga nada. Se siguen aplicando las reglas para ganar puntos de experiencia de Reputación, pero se ignoran las que restan puntos de experiencia. La musa del artista hará todo lo posible por asegurarse de que el personaje siga con vida mientras su Reputación de artista asciende a 11."
+    },
+    {
+     "p" : "La excepción a esta regla es que se sorprenda a un personaje artista incurriendo en un comportamiento verdaderamente deplorable. Algunos ejemplos son desflorar a la sobrina de un obispo, robar la mitad del tesoro de un rey o dirigir un rito infernal para un rebaño de paganos de un pueblo. Su Reputación de artista se desplomará. Tira un dado simple y resta el resultado de la puntuación de Reputación de artista del personaje (no solo de los puntos de experiencia). Si tiene suerte y su Reputación de artista solo baja unos pocos puntos, de algún modo ha salvado la cara. En cambio, su Reputación de artista podría caer a 0, dejándolo como un estorbo para sus antiguos patronos y una lacra para su profesión en conjunto."
+    },
+    {
+     "p" : "El día fatídico en que la Reputación de artista del personaje llega a 11, se convierte en un artista legendario, y su musa lo saca del mundo mundano y lo lleva al hogar de la criatura, normalmente una regio de nivel alto. Tras todos esos años de ayuda sobrenatural, el artista pasa a formar parte del reino de su musa, y ya no se limita a estar afiliado a él. Algunas musas dejan tras de sí un cadáver mágico, pero a menudo no es necesario, pues al artista desaparecido acabará por dársele por muerto. Se celebrarán banquetes fúnebres y se construirá una cripta. El personaje ya no es un personaje vivo, sino una criatura del reino al que ha sido llevado. Convertirse en artista legendario suele sacar al personaje de la partida, aunque algunas sagas de alto nivel podrían querer seguir permitiendo que un jugador use a su personaje artista legendario. Naturalmente, si un personaje nunca aceptó a una musa como patrona, nada de esto ocurre. Puedes seguir calculando su Reputación de artista, pero los beneficios sustanciales terminan en 10."
+    },
+    {
+     "p" : "Para los artistas con musas Divinas, la muerte no es una estratagema. El personaje muere de verdad y es acogido en el Reino Divino. Sigue convirtiéndose en artista legendario, siguiendo mecánicamente las mismas reglas que los personajes con patronos infernales, feéricos y de la Magia, pero es en realidad un espíritu divino."
+    },
+    {
+     "p" : "Si la musa no logró reemplazar a un patrono menor que fuera personaje jugador, ahora se lanza en picado e intenta secuestrar al artista delante de las narices del patrono. Si el patrono personaje jugador es excepcionalmente poderoso, la patrona sobrenatural reclutará la ayuda de los habitantes de su reino. Si el secuestro tiene éxito, el artista se convierte en artista legendario. Si fracasa, al artista se le niega para siempre este estatus y queda en manos de su patrono personaje jugador."
+    },
+    {
+     "caja" : "Idea de historia de ejemplo: el alma de Flavio",
+     "p" : [
+      "Tras toda clase de pruebas y tribulaciones, la Reputación de poeta del poeta Flavio sube a 7. Flavio tiene los Rasgos de Personalidad Generoso +3 e Iracundo +3. Su jugador y su narrador, sin saber de qué reino debería proceder la patrona sobrenatural de Flavio, deciden que al poeta lo atraen tanto un ángel menor como un demonio. La pareja urde un viaje para Flavio, concedido mediante sueños, que culmina con su llegada a Roma. Acuerdan ofrecerle ayuda en el viaje y observar su comportamiento mientras viaja. Si se muestra más caritativo, el ángel será su patrono. Si se enfada con más frecuencia, lo será el demonio. Ambos urden también situaciones para provocar el comportamiento deseado.",
+      "Flavio, sospechando que esto está ocurriendo, pide a sus amigos magi que lo acompañen. La oferta los seduce y, con arte e ingenio, identifican enseguida la naturaleza de los patronos. ¿Ayudarán a Flavio, guiándolo en una dirección u otra, o se quedarán de brazos cruzados y dejarán que Flavio tome sus propias decisiones? Peor aún: ¿destruirán a ambos seres por su vis y dejarán a Flavio sin ninguno?"
+     ]
+    }
+   ]
+  },
+  {
+   "pags" : "129-130",
+   "id" : "f-legendarios",
+   "n" : "Artistas legendarios",
+   "bloques" : [
+    {
+     "h" : "Artistas legendarios"
+    },
+    {
+     "p" : "Cuando un personaje se convierte en artista legendario, deja de ser un ser vivo y pasa a ser una criatura del reino sobrenatural al que ha sido llevado. Obtiene una puntuación de Might igual al doble de su Habilidad de Manufactura o Profesión más alta, y un número de poderes sobrenaturales igual a esa misma Habilidad de Manufactura o Profesión. La magnitud máxima de cualquier poder individual es igual a la Característica de Destreza o Comunicación del personaje; de nuevo, la Característica que se usó para calcular su Total de artista. Usa las Artes herméticas como guía para la magnitud de los poderes. Es probable que los poderes incluyan las Formas de Imaginem y Mentem, así como la Forma más asociada a su carrera artística: Terram, Herbam, etc. El personaje obtiene su Might y sus poderes asociados en el instante en que su patrono sobrenatural lo saca del reino mundano."
+    },
+    {
+     "p" : "Los artistas legendarios son inmortales. No envejecen ni cambian, pues pasan a formar parte del tejido inmutable de su reino asociado. Esto tiene ventajas e inconvenientes para el personaje. Aunque sigue siendo posible morir a causa de las heridas, es improbable, e incluso las heridas más graves sanarán. Las enfermedades no pueden afectar al personaje, e incluso los hechizos más debilitantes acabarán por desvanecerse, pues el personaje afectado regresa al estado inalterado en que se convirtió en artista legendario. Supón que toda discapacidad física y mental grave desaparece en una estación. Un artista legendario aún puede ser abatido, pero cualquier herida inferior a Muerto sanará sin problemas."
+    },
+    {
+     "p" : "Hay dos inconvenientes, sin embargo. Como ser mítico inmutable, el personaje es vulnerable a los hechizos herméticos que afectan a los seres sobrenaturales. Además, aumentar sus Habilidades es problemático, porque su naturaleza sobrenatural desea constantemente volver al estado exacto en que se hallaba cuando fue aceptado como artista legendario. Los hechizos de Perdo Vim que reducen el Might pueden matar a un artista legendario. Pero, como las heridas, si el Might del personaje no se reduce a 0, «sanará» el Might y recuperará su total completo en un solo día. Los hechizos de Rego Vim, las protecciones y la Égida del Hogar de una alianza pueden atenuar los poderes de un artista legendario e incluso impedirle entrar en una zona (o salir de ella)."
+    },
+    {
+     "p" : "El problema mayor surge cuando un artista legendario desea aumentar sus habilidades. Como las heridas, toda la experiencia obtenida desaparecerá en una estación, lo que dificulta el avance permanente. Hay dos maneras de que un artista legendario conserve los puntos de experiencia obtenidos. La primera consiste en hacer una obra inmediatamente después de una estación en la que el artista legendario haya obtenido puntos de experiencia. La obra sirve de ayuda mnemotécnica sobrenatural para el artista legendario —una extensión de su memoria que le permite retener los puntos de experiencia obtenidos mientras la obra esté con él—. La obra debe llevarla consigo el artista legendario y debe construirse en la estación siguiente a aquella en la que obtuvo la experiencia. Estas condiciones plantean problemas en sí mismas, pues muchos tipos de obra no son portátiles ni pueden construirse en una sola estación. Para resolverlo, un artista legendario construirá algo portátil —un broche, un poema, una danza, una miniatura— y empezará el proceso con mucha antelación a la estación que dedique luego a estudiar. Tras estudiar, dedica una estación a terminar la pieza. A un artista interpretativo puede resultarle difícil, puesto que su arte tiene pocos efectos tangibles. La mayoría lo supera llevando un diario o cuaderno de su proceso creativo. Un dramaturgo escribe diálogos e indicaciones escénicas para los actores, y un juglar anota sus pensamientos y comparaciones con otras piezas musicales. Un malabarista podría usar una maza de madera u otro objeto lanzado como ayuda mnemotécnica."
+    },
+    {
+     "p" : "La obra debe tener una Calidad estética final igual al doble del número de puntos de experiencia recién obtenidos. Si es inferior al número de puntos de experiencia obtenidos, los puntos sobrantes se pierden. Las obras mnemotécnicas se convierten en una Conexión Arcana permanente con el artista legendario. Si se destruyen o se pierden, los puntos de experiencia que «guardaban» se pierden también. Cierta obra interpretativa no corre peligro de sufrir esa pérdida."
+    },
+    {
+     "p" : "La segunda técnica que usan los artistas legendarios para conservar los puntos de experiencia obtenidos es recabar la ayuda de un familiar sobrenatural —una criatura pequeña de su reino asociado que se vinculará con el artista y le servirá de ayuda mnemotécnica—. En primer lugar, el artista legendario debe encontrar una criatura así, tras lo cual dedica tiempo a hacerse amigo de ella y a vincularla a sí. El familiar de un artista se parece a un familiar hermético solo en el nombre y no confiere al artista los mismos beneficios. Sirve únicamente como ayuda mnemotécnica, como extensión del conocimiento del artista. Cada estación dedicada al familiar genera un total basado en la Presencia + Encanto del personaje. Este total se compara con el Might de la criatura, y los puntos que superen la puntuación de Might se acumulan para ganarse la amistad del familiar. Cuando estos puntos excedentes igualan el Might de la criatura, esta servirá como familiar del artista. Si el total de Presencia + Encanto del artista legendario no iguala el Might de la criatura, esta es demasiado poderosa para dejarse convencer de que se convierta en familiar."
+    },
+    {
+     "p" : "Una vez vinculado, el familiar puede «guardar» puntos de experiencia obtenidos para el artista. Cada punto de Might permite al artista retener 5 puntos de experiencia de estudio. El familiar vive con el artista y debe estar presente durante toda la estación en que el artista obtiene experiencia adicional. Si el familiar muere alguna vez, los puntos de experiencia se desvanecen. El número de familiares sobrenaturales de los que un artista legendario puede hacerse amigo está limitado por su puntuación de Liderazgo."
+    },
+    {
+     "p" : "Si tienes acceso a Realms of Power: Magic o a Realms of Power: Faerie, puedes usar las reglas de creación de personajes y de avance que contienen para tratar a los artistas legendarios de esos dos reinos."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Musas"
+    },
+    {
+     "p" : "Las musas son entidades sobrenaturales de los cuatro reinos que buscan a artistas destacados para promover su fortuna. Las musas más famosas son las de Homero: las nueve hijas de Zeus y Mnemosine. Dar gracias a las musas es un motivo habitual en los romances medievales y una práctica común entre los poetas contemporáneos. Más que una categoría específica de seres sobrenaturales, una musa es cualquier entidad sobrenatural de cualquier reino que se vincula a un artista y le concede sus favores. «Musa» es un título, no un tipo de ser sobrenatural. Una musa menor es cualquier criatura sobrenatural que actúa como patrona de un artista y tiene una puntuación de Might de 15 o menos. Una musa mayor tiene una puntuación de Might más alta, con un máximo de 30."
+    },
+    {
+     "p" : "El arte es un mensajero poderoso e influyente, capaz de mostrar una variedad de ideas a un público diverso. El espectador no necesita compartir una lengua ni invertir mucho tiempo para percibir este mensaje; basta con que vea la obra. Los poderes sobrenaturales lo saben y consideran el arte una herramienta de motivación poderosa. Las criaturas sobrenaturales saben que el arte transmite el mensaje más sonoro y más fácil de percibir. Las ideas intelectuales quedan confinadas a un público limitado y culto, y por eso los intelectuales no interesan a las musas. La sociedad hermética es demasiado pequeña. La obra de los artistas, en cambio, puede influir en miles de personas. La principal razón por la que una musa ayuda a un artista es que ello favorece sus intereses."
+    },
+    {
+     "p" : "La segunda razón por la que las musas ayudan a los mortales es que disfrutan de su arte. El arte de influencia divina complace el sentido de la belleza de un ángel, el arte inquietante ayuda a un demonio a ascender en la jerarquía infernal, y el arte apropiado puede fortalecer el papel de un hada. Las criaturas mágicas disfrutan de las deliciosas complejidades del arte creado por medios mágicos. No todas las criaturas sobrenaturales se dejan convencer, y a muchas les trae sin cuidado el reino mundano, pero las que poseen esta inclinación artística pueden convertirse en musas."
+    },
+    {
+     "p" : "Cuando una criatura sobrenatural se convierte en la musa de un personaje, se crea un vínculo sobrenatural entre ambos. Este vínculo permite a la criatura imbuir al artista de poderes sobrenaturales sacrificando temporalmente una parte de su Might. Las musas menores pueden sacrificar 5 puntos de Might y conceder al personaje una Virtud sobrenatural menor. También pueden concederle uno de sus poderes, a un coste en puntos igual al del propio poder. A partir de entonces, el personaje puede usar ese poder una vez al día. Ya se trate de un poder personal o de una Virtud sobrenatural menor, las musas menores están limitadas a 5 puntos que pueden sacrificar temporalmente de este modo. Las musas mayores pueden sacrificar hasta 15 puntos de Might, suficientes para otorgar al personaje una Virtud sobrenatural mayor, tres Virtudes sobrenaturales menores o varios poderes personales. Estos puntos de Might no se recuperan mientras dure el vínculo."
+    },
+    {
+     "p" : "Estos poderes persisten mientras el personaje acepte a la musa como patrona y la musa desee recompensar al artista. Los vínculos duraderos son comunes, pero los cambios de humor podrían poner fin al vínculo en cualquier momento. Si muere el artista o la musa, el vínculo se rompe de inmediato y los poderes concedidos se pierden."
+    },
+    {
+     "p" : "El inconveniente es que este vínculo de patronazgo de una musa otorga puntos de Informidad al receptor. El artista obtiene 1 punto de Informidad al año de una musa menor y 3 de una musa mayor. Los efectos de estos puntos de Informidad se detallan en Ars Magica quinta edición, página 168."
+    },
+    {
+     "p" : "Dado que hay varias formas de que los personajes jugadores tengan una puntuación de Might, también pueden servir de musas para los artistas. Los personajes jugadores musas no pueden legar Might al artista para aumentar la Calidad estética de su obra. Deben trabajar dentro de sus capacidades actuales para ayudar al artista, normalmente orientando hacia él a patrocinadores mundanos más importantes o hallando medios para mejorar la Habilidad artística del artista mediante libros o maestros."
+    }
+   ],
+   "pags" : "129",
+   "n" : "Musas",
+   "id" : "f-musas"
+  },
+  {
+   "pags" : "130-132",
+   "id" : "f-patronos",
+   "n" : "Patronos y benefactores",
+   "bloques" : [
+    {
+     "h" : "Patrocinadores: patronos y benefactores"
+    },
+    {
+     "p" : "Todo artista necesita un patrono o un benefactor, o ambos, para producir obras. El arte no se crea y luego se expone a la espera de que un comprador acaudalado lo adquiera. Toda obra necesita un patrocinador antes de crearse. Esto significa que un personaje artista dedica buena parte de su tiempo a buscar posibles financiadores. Un benefactor es alguien que acepta comprar una sola obra de un artista, y un patrono es alguien que acepta mantener al artista durante un tiempo indeterminado, patrocinando toda su obra. A ambos se les llama patrocinador del artista. Patronos y benefactores aportan el dinero para la pieza encargada, que el artista usará para procurarse materiales, herramientas, ayudantes y suministros diversos, así como comida, alquiler y ropa."
+    },
+    {
+     "p" : "A diferencia de los magi herméticos, que necesitan un laboratorio, y de los artesanos, que necesitan un taller, se supone que los personajes artistas disponen del espacio y los materiales necesarios para hacer su obra una vez que han conseguido un patrocinador. Cualquiera con dinero de sobra puede ser patrocinador de un artista, desde campesinos ricos y mercaderes prósperos hasta príncipes adinerados y clérigos acomodados. No obstante, a medida que crece la Reputación de artista del personaje se aplican ciertos criterios que lo obligan a buscar patrocinadores más ricos y poderosos conforme su carrera florece."
+    },
+    {
+     "p" : "Encontrar un patrocinador lleva una estación, durante la cual se supone que el artista hace todo lo posible por hallar al candidato más adecuado: asistir a banquetes, prodigar halagos, alabanzas e intrigas. El jugador hace una tirada de Comunicación + Regatear + Reputación de artista + dado de estrés contra un Factor de Dificultad de 12 + modificadores. Si tiene éxito, se convierte en cliente del patrocinador. Si la tirada falla, las negociaciones han sido en vano, aunque el personaje puede intentarlo de nuevo con el mismo patrocinador la estación siguiente. Esa petición repetida concede al jugador una bonificación de +3 a la tirada de la estación siguiente. Si la tirada es una pifia, el artista es rechazado de plano y debe buscar otro patrocinador por completo."
+    },
+    {
+     "f" : "Encontrar un patrocinador: Comunicación + Regatear + Reputación de artista + dado de estrés contra 12 + modificadores"
+    },
+    {
+     "p" : "Las situaciones que modifican el Factor de Dificultad son:"
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "–3",
+        "Encontrar un benefactor"
+       ],
+       [
+        "+3",
+        "Pedir a un benefactor que encargue una segunda obra"
+       ],
+       [
+        "+6",
+        "Pedir a un benefactor que encargue obras adicionales después de la segunda"
+       ],
+       [
+        "+9",
+        "Pedir a un benefactor que se convierta en patrono"
+       ],
+       [
+        "0",
+        "Un patrocinador con una Virtud social gratuita"
+       ],
+       [
+        "+3",
+        "Un patrocinador con una Virtud social menor"
+       ],
+       [
+        "+6",
+        "Un patrocinador con una Virtud social mayor"
+       ],
+       [
+        "+x",
+        "La Reputación comercial o social más alta del patrocinador"
+       ]
+      ],
+      "cab" : [
+       "Modificador",
+       "Situación"
+      ],
+      "t" : "Encontrar un patrocinador: modificadores al Factor de Dificultad"
+     }
+    },
+    {
+     "p" : "Al comienzo de su carrera, un artista puede buscar a cualquier patrocinador. A medida que avanza en fama, debe encontrar un patronazgo más influyente. Con una Reputación de artista de 4 o 5, el personaje debe encontrar un patrocinador con una Reputación comercial o social de al menos 2. Cuando su Reputación de artista es 6 o 7, debe encontrar un patrocinador con una Reputación comercial o social de al menos 3 y una Virtud de Estatus social menor, un patrocinador con una Virtud de Estatus social menor y la Virtud general mayor Wealthy, o un patrocinador con una Virtud de Estatus social mayor. Con una Reputación de artista de 8, el artista es demasiado caro para los benefactores de una sola vez y debe encontrar un patrono que tenga una Virtud de Estatus social mayor y, o bien la Virtud general mayor Wealthy, o bien una buena Reputación comercial o social de 4. Las Virtudes de Estatus social menores y mayores deben guardar relación con el rango y la supuesta opulencia en la sociedad medieval. Un Clerk, un Failed Apprentice o un Mendicant Friar (Virtudes de Estatus social menores) probablemente no podrían financiar a un artista, mientras que un Gentleman, un Knight, un Guild Master o un Factor (City & Guild, páginas 53 y 108) probablemente sí."
+    },
+    {
+     "p" : "Un personaje también puede influir en la tirada para encontrar un patrocinador haciendo antes otra tirada para ver cuánto éxito tiene en hallar un candidato probable al que pedir que sea su patrocinador. Esta tirada se hace en la misma estación dedicada a buscar al patrocinador y debe hacerse primero. El jugador puede hacer una tirada de Percepción + Empatía con la Gente + dado de estrés contra un Factor de Dificultad de 12. Si tiene éxito, el jugador puede sumar +3 a la tirada siguiente para conseguir al patrocinador del personaje. Si falla, la segunda tirada se hace como de costumbre. Si la tirada es una pifia, el artista ha escogido al hombre equivocado, que lo rechaza sin necesidad de hacer la segunda tirada."
+    },
+    {
+     "p" : "Los patrocinadores son volubles y hay muchas maneras de perderlos. Si el artista no es diligente, por ejemplo si se toma una estación libre de un proyecto para vivir una aventura o estudiar, el patrocinador lo abandonará con una tirada simple de 6 o más. Si el artista no obtiene puntos de experiencia de Reputación de (artista) al terminar una obra, un benefactor no encargará más piezas, mientras que un patrono sí."
+    },
+    {
+     "p" : "Cuando son personajes jugadores quienes patrocinan a artistas, un personaje del narrador no necesita hacer una tirada de Encontrar un patrocinador. Esto debe resolverse dentro de una historia, y la decisión queda en manos del jugador. Si un personaje jugador decide patrocinar a un artista, debe pagarle al menos una libra mítica por punto de Reputación de artista por la pieza encargada. El narrador debe determinar con precisión cuánto debe gastar el patrocinador según la obra concreta. Las piezas que requieren más de una estación de creación cuestan el doble, el triple o incluso el cuádruple."
+    },
+    {
+     "f" : "Coste de patrocinar una obra (terminada en una estación): al menos 1 libra mítica por punto de Reputación de artista"
+    },
+    {
+     "p" : "Este dinero paga los materiales y además sufraga el sustento y el estilo de vida del artista. El personaje del jugador recibe la pieza terminada y puede ganarse una Reputación de mecenas de las bellas artes si sigue patrocinando artistas."
+    },
+    {
+     "p" : [
+      "La mayoría de las alianzas tienen especialistas, normalmente artesanos extremadamente diestros en su oficio. Como la línea entre artista y artesano es borrosa, un artesano de destreza excepcional podría considerarse un artista, sobre todo por quienes viven fuera de la alianza. El sacerdote local ha reparado en el exquisito trabajo del iluminador, el orfebre, el cantero o lo que sea de la alianza, y se lo ha comentado a su superior, el obispo. El obispo, siempre dispuesto a financiar arte bello para su diócesis, envía un equipo a investigar la alianza.",
+      "Como los artistas y los académicos están vinculados, a menudo mediante conexiones eclesiásticas, esta historia podría incluir toda clase de personajes. El obispo conoce a eruditos y a artistas, y envía a la alianza un equipo mixto. Envía eruditos porque son inteligentes y se fiará de su informe. Los artistas ofrecerán su valiosa opinión crítica sobre el trabajo del especialista.",
+      "Los habitantes de la alianza probablemente se mostrarán recelosos, pues la mayoría de los magi son reacios a mostrar su hogar a extraños. El objetivo del obispo es patrocinar al especialista. Esto probablemente lo apartaría de la alianza durante un tiempo, mientras trabaja en la obra encargada. ¿Está dispuesto a hacerlo? ¿Lo desean los magi? Permitir que el especialista trabaje para el obispo podría generar una amistad duradera, mientras que rechazar la oferta del obispo podría granjearles su enemistad. Esta historia es una buena manera de introducir en tu saga nuevos personajes académicos y artistas."
+     ],
+     "caja" : "Idea de historia: un inversor interesado"
+    }
+   ]
+  },
+  {
+   "id" : "f-artemagia",
+   "pags" : "132",
+   "n" : "Arte y magia",
+   "bloques" : [
+    {
+     "h" : "Arte y magia"
+    },
+    {
+     "p" : "El suplemento Covenants contiene reglas para crear objetos mundanos (página 49), en concreto bienes artesanales, que pueden usarse cuando un magus crea una obra de arte. En la práctica, el magus copia en un instante la obra de un artista, usando una tirada de Finesse para determinar cuánto éxito tiene. Los objetos artísticos tangibles se imitan con facilidad, pero la obra intangible es más difícil y requiere magia de Mentem para colocar la obra en la mente del objetivo. La magia es más útil con las artes de producción que con las interpretativas, aunque se puede manipular con facilidad la percepción que el público tiene de la actuación."
+    },
+    {
+     "p" : "La Calidad estética de una obra creada por medios mágicos es igual al total de Inteligencia + Finesse del lanzador, menos 9. Esto representa una penalización de –3 por usar magia para hacer un trabajo mundano y una penalización de –6 por hacer en un instante el trabajo de una estación. Si la obra llevaría normalmente un año, la penalización total es –12, incluidos –9 por hacer en un instante el trabajo de un año. En cambio, si un artista mundano pudiera completar varias obras en una estación, el magus se enfrenta a una penalización total de –6. Si llevara más de un año, la penalización total es –15. Esto significa que el arte creado por magia rara vez resulta especialmente agradable desde el punto de vista estético."
+    },
+    {
+     "f" : "Calidad estética del arte creado por magia: Inteligencia + Finesse, –6, –9, –12 o –15"
+    },
+    {
+     "p" : "Los artistas mundanos no pueden estudiar el arte creado por magia para obtener puntos de experiencia. Al prescindir del artista, el arte creado por magia no indica el método ni la técnica útiles para los artistas corrientes. El arte creado por magia tiene una Calidad estética solo como forma de comparar su belleza con la de otras obras. Un artista mundano no puede saber automáticamente que una obra se ha hecho por magia, pero un examen más detenido podría alertarlo de su origen antinatural. Estudiarla durante una estación sin duda lo hará."
+    },
+    {
+     "p" : "Esto crea cierta tensión entre los artistas mundanos y los magi que crean arte. En muchas sagas, no toda la población conoce la Orden de Hermes; quizá solo los señores, los eruditos y el clero que viven cerca de una alianza. Los campesinos, los artesanos y los artistas podrían haber oído rumores sobre un grupo organizado de hechiceros, pero muchos ven la magia como una herramienta del diablo. Ver una obra sin los rasgos característicos de su construcción dejará atónitos a muchos artistas y, como mínimo, los desconcertará. ¿Es diabólica, un milagro o algo completamente distinto? Como la mayoría de los magi duda en alborotar a la plebe, los magi que hacen arte no lo difunden: lo conservan para embellecer su alianza o lo usan como regalo para un colega hermético."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Hechizos herméticos"
+    },
+    {
+     "p" : "Estos son algunos de los hechizos que los magi herméticos han inventado para elaborar obras de arte."
+    },
+    {
+     "c" : "El busto del poeta"
+    },
+    {
+     "f" : "ReTe Nivel 5"
+    },
+    {
+     "p" : "A: Toque, D: Mom, O: Ind"
+    },
+    {
+     "p" : "Este hechizo transforma un bloque de piedra en un busto tallado. El lanzador debe tocar tanto el bloque de piedra elegido como a la persona que será el modelo del busto."
+    },
+    {
+     "p" : "(Base 3, +1 por piedra, +1 Toque)"
+    },
+    {
+     "c" : "La miniatura de la inmortalidad"
+    },
+    {
+     "f" : "CrHe(An)(Te) Nivel 20"
+    },
+    {
+     "p" : "A: Voz, D: Mom, O: Ind, Ritual"
+    },
+    {
+     "p" : "Este hechizo crea una miniatura pintada de una persona o de una escena que se halle al alcance de la voz del lanzador. La pintura se realiza sobre una tabla de madera, y los requisitos del hechizo incluyen los pigmentos minerales necesarios y la yema de huevo que sirve para aglutinar la pintura."
+    },
+    {
+     "p" : "(Base 2, +2 Voz, +2 requisitos, +1 complejidad: nivel mínimo de un hechizo ritual)"
+    },
+    {
+     "c" : "Conjurar la casa de Dios"
+    },
+    {
+     "f" : "CrTe Nivel 45"
+    },
+    {
+     "p" : "A: Toque, D: Mom, O: Ind, Ritual"
+    },
+    {
+     "p" : "Este hechizo crea una iglesia que se eleva imponente, con techos de bóveda de cañón o de arista, fachadas con torres impresionantes y vidrieras. Su planta ocupa 19.000 pies cuadrados y sus torres pueden alcanzar los 140 pies de altura. El lanzador determina el diseño exacto de la iglesia a partir de los estilos de la época. Esta iglesia no ha sido consagrada y solo lo es por el estilo arquitectónico del edificio. Que aparezcan de repente iglesias, y más aún si son mayores que muchas catedrales, despertará sin duda las sospechas de la población."
+    },
+    {
+     "p" : "(Base 3, +1 Toque, +6 tamaño, +3 diseño elaborado)"
+    }
+   ],
+   "pags" : "132-133",
+   "n" : "Hechizos herméticos",
+   "id" : "f-hechizos"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "El maestro: un compañero mítico"
+    },
+    {
+     "p" : "Por encima del mar de artistas corrientes se alza un puñado de elegidos dotados de un talento verdaderamente inspirado. Se cuentan historias sobre estos hombres y mujeres excepcionales, no tanto por sus creaciones, que pueden ser brillantes, como por sus vidas y sus numerosas aventuras. Conocido por sus extravagancias y su personalidad exagerada, el artista mítico lleva una vida turbulenta, llena de emoción, sazonada de desesperación y plagada de peligros. A un individuo así se le llama maestro, sea cual sea su medio de expresión."
+    },
+    {
+     "p" : "Nadie sabe por qué los maestros están tocados por una naturaleza tan mágica. A diferencia de la sangre heroica de algunas Boinas Rojas Mercere, o de la sangre mítica de varios magi de la Orden, no hay un vínculo directo entre un maestro y sus antepasados. Algunos sugieren que es el capricho de los viejos dioses o de los señores feéricos lo que impregna de potencial mágico a un artista, y otros especulan con que los Reinos Divino e Infernal escogen a los individuos al azar, jugando a un juego que trasciende el entendimiento mortal. Los maestros reciben sus poderes de uno de los cuatro Reinos sobrenaturales y, como los poderes de muchos maestros son parecidos, a menudo resulta difícil determinar cuál de los cuatro les proporciona sus capacidades sobrenaturales."
+    },
+    {
+     "p" : "Los jugadores pueden interpretar a un maestro, escogiendo al personaje como compañero mítico, de forma similar a los diversos compañeros míticos que existen en otros suplementos de Ars Magica (véase, por ejemplo, Realms of Power: The Infernal, pp. 81-82). El personaje debe tomar la Virtud especial Maestro, que le permite tener el doble de puntos de Virtudes que de puntos de Defectos. Esta Virtud especial también le permite elegir sin coste una de las siguientes Virtudes menores: Afinidad con Habilidad de Manufactura o Profesión, Creatividad, Alentador o Maña con Habilidad de Manufactura o Profesión. La Habilidad de Manufactura o Profesión elegida debe ser el medio principal del arte del artista. El jugador puede entonces comprar hasta 10 puntos de Defectos para el personaje, y cada punto gastado le permite comprar dos puntos de Virtudes. Así pues, un personaje maestro puede tener 21 puntos de Virtudes y 10 puntos de Defectos."
+    },
+    {
+     "p" : "El jugador debe decidir cuál de los cuatro Reinos ejerce su influjo sobre el personaje, que se considera afiliado a ese Reino. Los maestros pueden elegir las Virtudes y Defectos Herméticos que parezcan apropiados. Los maestros no pueden tener el Don, y su afiliación mágica a un Reino no afecta a los mundanos como lo hace el Don. Los maestros también pueden elegir Virtudes y Defectos Heroicos (Houses of Hermes: True Lineages, pp. 103-109). Un personaje maestro debe tener uno de los siguientes Defectos Herméticos: Vulnerable al Poder Divino, Vulnerable al Poder Feérico o Vulnerable al Poder Infernal."
+    },
+    {
+     "p" : "Como un personaje magus, un maestro puede aprender cualquier Habilidad durante la creación del personaje y no está limitado a las elecciones que le permitiría solo su posición social. Su naturaleza precoz les permite aprender habilidades fuera de sus círculos sociales. Sin embargo, puede hacer falta alguna explicación de su pasado para justificar cómo aprendió lo que sabe, y esto debería ser un ejercicio de creatividad lleno de colorido para el jugador del maestro y para la compañía."
+    },
+    {
+     "p" : "Los maestros son raros, quizá uno de cada mil artistas. Aunque no tan raros como la Sangre Heroica que corre por las venas de algunas Boinas Rojas (véase Houses of Hermes: True Lineages), resultaría extraño encontrar a dos o más en una misma saga. Lo recomendable es uno por compañía, pues más disminuirían su singularidad, pero en último término es una decisión que corresponde al narrador y a su grupo."
+    },
+    {
+     "p" : "Los maestros son artistas de renombre, pero ese no es su único papel, y otras Virtudes destacan su estilo de vida fuera del estudio o del taller. Los artistas verdaderamente extravagantes y quisquillosos son más conocidos en el Renacimiento que en la Edad Media, pero los jugadores pueden usar ejemplos del comportamiento de esos artistas anacrónicos como ideas para sus personajes. Leonardo da Vinci, por ejemplo, apenas trabajaba, y prefería dibujar en su cuaderno de bocetos a terminar de verdad las pinturas que le habían encargado. A Brunelleschi le interesaba más su enemistad con su colega Ghiberti que recibir los encargos que se le adjudicaban. Pueden encontrarse muchos magníficos ejemplos de artistas tempestuosos en el libro de Giorgio Vasari del siglo XVI, Las vidas de los artistas. Aunque presenta a pocos artistas medievales, el libro está lleno de ideas para jugadores y narradores, y se encuentra fácilmente en Internet."
+    },
+    {
+     "p" : "Por último, «maestro» es una palabra italiana que designa al maestro de un arte u oficio. Si tu saga se desarrolla principalmente en otra región de la Europa Mítica, quizá quieras usar la palabra que designa al «maestro» en otra lengua vernácula para identificar a este tipo de compañero mítico. Algunos ejemplos son «maestro» en español, «maître» en francés, «meister» en alemán y «mayster» en inglés medio."
+    }
+   ],
+   "pags" : "133",
+   "n" : "El Maestro: compañero mítico",
+   "id" : "f-maestro"
+  },
+  {
+   "id" : "f-virtudes",
+   "pags" : "133-134",
+   "n" : "Nuevas Virtudes y Defectos",
+   "bloques" : [
+    {
+     "h" : "Nuevas Virtudes"
+    },
+    {
+     "p" : "Estas Virtudes y Defectos existen para ayudar a definir a los personajes maestros, aunque puedes permitir que otros artistas mundanos compren algunas de ellas durante la creación del personaje. Aquí se enumeran unos cuantos Defectos de personalidad para ayudar a definir las personalidades caprichosas de los artistas míticos. Pueden estar disponibles para cualquier personaje de Ars Magica si tu compañía así lo desea."
+    },
+    {
+     "c" : "Renombre de Artista"
+    },
+    {
+     "n" : "Virtud general menor"
+    },
+    {
+     "p" : "El personaje ha tenido cierto éxito como artista y comienza la partida con una Reputación de Artista de 2. Solo los personajes con una Reputación de Artista pueden tomar esta Virtud. Los personajes pueden tomar esta Virtud dos veces, para una Reputación de Artista inicial total de 4."
+    },
+    {
+     "c" : "Inclinación Hermética en (Forma)"
+    },
+    {
+     "n" : "Virtud sobrenatural mayor"
+    },
+    {
+     "p" : "El personaje no tiene el Don, pero, por su naturaleza mágica, puede estudiar una Forma hermética y aplicar ese conocimiento en su profesión. La Forma debe ser Herbam, Imaginem, Mentem o Terram, y debe estar relacionada con el tipo principal de obra del artista. El personaje comienza con una puntuación de 0 en el Arte y puede aumentarla con los puntos de experiencia de la creación del personaje, así como por otros medios de estudio durante el juego. Sin embargo, como no comprende la magia hermética, las summae y los tractatus solo le proporcionan la mitad de su Calidad normal. Tener una puntuación en Teoría Mágica elimina esta penalización al estudiar libros. Puede añadir el Bono de Forma de su puntuación a la Calidad Estética de las obras que cree. También puede imbuir algunos efectos mágicos en su obra. Su puntuación en la Forma no ofrece al maestro Resistencia Mágica alguna, pero sí proporciona un Bono de Forma en las situaciones adecuadas (véase ArM5, p. 77)."
+    },
+    {
+     "p" : "Un maestro, y solo un maestro, puede tomar esta Virtud una vez, para una única Forma."
+    },
+    {
+     "c" : "Arte vinculado a la vida"
+    },
+    {
+     "n" : "Virtud sobrenatural mayor"
+    },
+    {
+     "p" : "El personaje está vinculado mágicamente a su obra y puede herirse a sí mismo mientras trabaja para aumentar la Calidad Estética de la pieza. Una herida Leve autoinfligida suma +1, una Media +3 y una Grave +6. Solo puede infligirse un tipo de herida, y la herida no empieza a curarse hasta que la obra esté terminada. Una obra potenciada de este modo sigue siendo una Conexión Arcana permanente con el artista."
+    },
+    {
+     "c" : "Maestro"
+    },
+    {
+     "n" : "Virtud especial gratuita"
+    },
+    {
+     "p" : "El personaje es un maestro, un personaje compañero mítico que sobresale en el arte. Puede elegir sin coste una de las siguientes Virtudes: Afinidad con Habilidad de Manufactura o Profesión, Creatividad, Alentador o Maña con Habilidad de Manufactura o Profesión. El personaje recibe 2 puntos de Virtudes por cada punto gastado en Defectos."
+    },
+    {
+     "c" : "Artista Prolífico"
+    },
+    {
+     "n" : "Virtud sobrenatural menor"
+    },
+    {
+     "p" : "El personaje es extremadamente rápido al crear arte y puede reducir en 1/4 el tiempo que lleva hacer una obra. Así, una obra que normalmente requiere una estación puede producirse en nueve semanas. Trabaja demasiado deprisa para que los ayudantes puedan seguirle el ritmo, y no puede usar ayudantes para reducir el tiempo que lleva crear arte."
+    },
+    {
+     "h" : "Nuevos Defectos"
+    },
+    {
+     "c" : "Naturaleza voluble"
+    },
+    {
+     "n" : "Defecto de personalidad menor"
+    },
+    {
+     "p" : "El personaje oscila entre dos tipos de comportamiento de personalidad directamente opuestos. No hay término medio, de modo que el personaje siempre muestra rasgos de un comportamiento o del otro. Elige un Rasgo de Personalidad con +4 y su opuesto con +4. Los Rasgos de Personalidad habituales son: Alegre y Triste, Enérgico y Perezoso, Seguro de sí y Retraído, u Orgulloso y Humilde."
+    },
+    {
+     "c" : "Fortuna Fluctuante"
+    },
+    {
+     "n" : "Defecto sobrenatural menor"
+    },
+    {
+     "p" : "Las finanzas del personaje suben y bajan como la marea, sin importar el éxito que tenga ni las medidas preventivas que tome. Se le considera con la Virtud Rico un año, y con el Defecto Pobre al siguiente. Además de las preocupaciones monetarias, esto significa que el personaje tendrá que trabajar solo una estación un año, seguido de otro año en el que tendrá que trabajar tres, todo para mantener su sustento. Este ciclo de abundancia y escasez continúa durante toda la vida del personaje, siempre en contra de sus deseos económicos. Cuando más necesita el dinero, no lo tiene, y tiene fondos en abundancia cuando le sobran."
+    },
+    {
+     "c" : "Crédulo"
+    },
+    {
+     "n" : "Defecto de personalidad menor"
+    },
+    {
+     "p" : "El personaje ha pasado tanto tiempo aislado, trabajando en su obra, que los demás lo engañan con facilidad. Por su inexperiencia con la gente, también miente mal. Recibe una penalización de –3 en cualquier tirada de Embaucar o de Percepción que sirva para determinar la verdad o la falsedad."
+    },
+    {
+     "c" : "Aire rebelde"
+    },
+    {
+     "n" : "Defecto sobrenatural menor"
+    },
+    {
+     "p" : "El personaje tiene una inclinación a agitar las situaciones, mejorando los acontecimientos agradables y empeorando los desagradables. Siempre que está en una situación social con varias personas, su más leve comportamiento empuja sutilmente a los demás a conductas extremas. Es el alma de la fiesta o su ruina, según el ánimo predominante entre la concurrencia. Su influencia está ligada a su naturaleza mágica, de modo que quienes tienen Resistencia Mágica no se ven influidos por él."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Imbuir efectos mágicos en la obra de arte"
+    },
+    {
+     "p" : "Los magi y los maestros pueden imbuir efectos semejantes a hechizos en las obras de arte. Este procedimiento no cambia para los magi herméticos, y la Calidad Estética de una pieza se ignora al imbuirle efectos mágicos. La obra de arte puede contener tantos peones de vis como indica la Tabla de Materiales y Tamaño (ArM5, p. 97), pero no más. A muchos magi les gusta que sus objetos encantados sean hermosos, pero la belleza comparativa de un brasero encantado frente a uno normal es irrelevante para los efectos mágicos que puede contener."
+    },
+    {
+     "p" : "Los maestros con la Virtud Inclinación Hermética en (Forma) pueden imbuir efectos semejantes a hechizos en su obra mientras la crean. Puede imbuirse cualquier poder semejante a un hechizo de la Forma concreta. Sin embargo, el Alcance del efecto debe ser Personal, lo que significa que la magia afecta a la obra, y la Duración debe ser un efecto constante (ArM5, p. 99). Puede usarse cualquier Técnica en combinación con la Forma. El poder semejante a un hechizo no puede tener requisitos herméticos, pues son demasiado complicados para que un maestro los imbuya."
+    },
+    {
+     "p" : "Una vez determinado el nivel final de efecto del poder, el jugador compara la Destreza + Habilidad de Manufactura + Forma de su personaje con el nivel final del efecto. Los maestros de las artes escénicas usan su Comunicación + Habilidad de Profesión + Forma para obtener un total. Este total se ve afectado por la Tabla de Interacción de Reinos (ArM5, p. 183). Por cada punto de este total por encima del nivel final de efecto, gana un punto hacia la finalización de la obra mágica. Cuando los puntos acumulados igualan el nivel del efecto, la pieza queda terminada. Algunas obras requieren más de una estación de trabajo para completarse, por lo que imbuir un efecto no tiene por qué prolongar necesariamente el proceso. Los maestros deben invertir su energía en su trabajo mágico, en lugar de vis. Imbuir un efecto mágico en una obra de arte cuesta un nivel de Fatiga por cada 10 niveles del poder semejante a un hechizo. Es una pérdida semipermanente, que persiste mientras el maestro trabaje en la obra."
+    },
+    {
+     "caja" : "Ejemplo de creación de una obra de arte mágica",
+     "p" : [
+      "Grifo, un famoso maestro afiliado al Reino Divino, recibe el encargo de pintar un mural en una pared para el obispo de Milán. La Calidad Estética de la pieza será 18: Destreza (+3) + Habilidad de Pintor 8 + bonos (7): Maña con Pintura (+2) + la Virtud Creatividad (+3) + Bono de Forma (+2) (Inclinación Hermética en Imaginem, con una puntuación de 10). Pintar el mural llevará 2 estaciones.",
+      "Gracias a su Virtud de Inclinación Hermética, Grifo quiere añadir un toque de magia a su mural. El mural representa la crucifixión de Cristo en el monte Calvario. A Grifo le gustaría que de la pintura emanara el sonido de un llanto, que pareciera brotar sangre de las heridas de Cristo y que esa sangre al brotar tuviera olor. El nivel base del efecto es 3, un efecto de Creo Imaginem que afecta a tres sentidos, y el Objetivo es Individuo, aumentado en 1 magnitud por el tamaño del muro. Incluido el efecto constante, el nivel final del efecto es 14 (Base 3, +1 Tamaño, +2 magnitudes, +4 niveles por efecto constante). La Destreza de Grifo (+3) + Habilidad de Pintor (8) + Maña con Pintor (+2) + Inclinación Hermética: Imaginem (10) suman 23. El mural se pinta en una iglesia con un aura Divina de +3, lo que eleva el total de Grifo a 26. Cada estación, Grifo gana 12 puntos hacia la finalización del efecto mágico. Termina de imbuir el efecto mágico en 2 estaciones, el mismo tiempo que le llevó pintar el fresco. Durante las dos estaciones, Grifo queda reducido al nivel de Fatiga Cansado."
+     ]
+    }
+   ],
+   "pags" : "134-135",
+   "id" : "f-instilar",
+   "n" : "Imbuir efectos mágicos en la obra"
+  },
+  {
+   "pags" : "136",
+   "id" : "f-wp-a",
+   "n" : "Quién es quién I: Platón a Ptolomeo",
+   "bloques" : [
+    {
+     "n" : "Apéndice A"
+    },
+    {
+     "h" : "Quién es quién en filosofía"
+    },
+    {
+     "p" : "Un gran número de pensadores influyentes contribuyeron al corpus de conocimiento, tal como lo expresaron y valoraron los escolásticos medievales. Los autores tienden a construir sobre la información y las ideas expresadas por sus predecesores, ya sea sintetizando distintos enfoques filosóficos en uno solo que lo abarque todo, o refutando uno con otro. Esta sección pretende dar a los jugadores una idea elemental de los filósofos relevantes en el siglo XIII, de sus obras más influyentes y de la idea principal de su argumentación filosófica."
+    },
+    {
+     "p" : "La lista siguiente está organizada cronológicamente: empieza por los autores importantes más antiguos y continúa con los filósofos que les siguieron. Tras un breve esbozo histórico, se enumeran las obras importantes de cada autor con sus características de juego correspondientes de la quinta edición de Ars Magica. Los textos marcados con un asterisco (*) están incluidos en los diversos planes de estudios medievales de las escuelas catedralicias y las universidades."
+    },
+    {
+     "p" : "Los libros enumerados están en latín (con algunas excepciones señaladas), traducidos del griego, el árabe o el hebreo. Algunos textos se han traducido dos veces, del griego al árabe y luego al latín, con la consiguiente pérdida de Calidad del texto. Este método de traducir los libros dos veces era habitual en el siglo XII, pero en el XIII la mayoría de los traductores buscan los textos en su lengua original. Leer el texto en su lengua original aumenta su Calidad, y esos casos se indican. Las reglas para traducir textos se encuentran en el Capítulo seis: Educación institucional."
+    },
+    {
+     "p" : "Esta lista no incluye a todos los filósofos o teólogos mencionados en Art & Academe, sino solo a los más importantes. Se incluyen referencias concretas a otros filósofos para ayudar a los lectores en sus propias investigaciones, si desean emprender tales empeños para su saga."
+    },
+    {
+     "c" : "Platón (h. 429-347 a. C.)"
+    },
+    {
+     "p" : "Griego nacido en Atenas y discípulo de Sócrates, Platón escribió una extensa colección de libros, llamados Diálogos, sobre diversos temas filosóficos: el amor, la política, la economía, la literatura, las matemáticas y la ciencia. Sus formas e ideas (los universales) son un fundamento determinante de la filosofía medieval."
+    },
+    {
+     "p" : "Timeo. Obra cosmológica que explica la naturaleza de las cosas, y en su conjunto es un tractatus sobre Filosofía (metafísica). El Timeo en sí no está disponible y se conoce a través del comentario de Boecio (Calidad 9)* y de la traducción de Calcidio (Calidad 8).*"
+    },
+    {
+     "c" : "Aristóteles (384-322 a. C.)"
+    },
+    {
+     "p" : "Nacido en Macedonia y educado en Atenas como discípulo de Platón, Aristóteles es el filósofo más influyente de la filosofía medieval occidental. Su aportación es tan grande que se le llamó «el Filósofo» cuando sus obras se reintrodujeron en el siglo XII. Aristóteles discrepaba de las formas de Platón y proponía en su lugar categorías y silogismos."
+    },
+    {
+     "p" : "Categorías, Sobre la interpretación (la logica vetus). Cada una es un tractatus sobre Artes Liberales, Calidad 10.*"
+    },
+    {
+     "p" : "Metafísica. El primer libro y el tercero son sendos tractatus sobre Filosofía, Calidad 12. El segundo libro es un tractatus sobre Teología pagana, Calidad 10.*"
+    },
+    {
+     "p" : "Ética a Nicómaco. Diez libros que equivalen a una summa sobre Filosofía (moral), Nivel 6, Calidad 10. En 1220 solo están disponibles en latín los libros II y III (trátense como un único tractatus con la Calidad reducida a 4).*"
+    },
+    {
+     "p" : "Sobre el alma. Compuesta por tres libros que equivalen a un tractatus sobre Filosofía, Calidad 10.*"
+    },
+    {
+     "p" : "Física. Compuesta por 8 libros, una summa sobre Filosofía (filosofía natural), Nivel 6, Calidad 10.*"
+    },
+    {
+     "p" : "Primeros analíticos, Segundos analíticos, Sobre las refutaciones sofísticas (la logica nova). Cada una es un tractatus sobre Artes Liberales, Calidad 10.*"
+    },
+    {
+     "p" : "(La Calidad de todas las obras de Aristóteles es 11 si se leen en árabe y 12 si se leen en el griego original.)"
+    },
+    {
+     "c" : "Euclides (h. 300 a. C.)"
+    },
+    {
+     "p" : "Matemático griego que enseñó en Alejandría, la obra de Euclides es el fundamento del estudio de la geometría."
+    },
+    {
+     "p" : "Elementa. 13 libros que equivalen a una summa sobre Artes Liberales, Nivel 4, Calidad 8* (Calidad 9 en griego)."
+    },
+    {
+     "p" : "Optica. Un tractatus sobre Artes Liberales, Calidad 8* (Calidad 9 en griego)."
+    },
+    {
+     "c" : "Cicerón (106-43 a. C.)"
+    },
+    {
+     "p" : "Estadista, orador y filósofo de Roma, Cicerón se considera uno de los grandes escritores de la antigüedad. Creía que las artes liberales eran las raíces mismas de la humanidad."
+    },
+    {
+     "p" : "De inventione. Compuesta por tres libros, cada uno un tractatus sobre Artes Liberales, Calidad 14.*"
+    },
+    {
+     "c" : "Ptolomeo (mediados del siglo III)"
+    },
+    {
+     "p" : "Ptolomeo fue un astrónomo y matemático que enseñó en Alejandría. Su obra astrológica es matemáticamente ingeniosa, aunque limitada por la capacidad de observación de su época. El Almagesto es la obra definitiva sobre astrología en el siglo XIII, tanto en oriente como en occidente."
+    },
+    {
+     "p" : "Libri Almagesti. 13 libros que en conjunto son una summa sobre Artes Liberales (astronomía) Nivel 5, Calidad 6* (Calidad 7 en árabe y Calidad 8 en griego)."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Plotino (h. 205-270)"
+    },
+    {
+     "p" : "Erudito romano, Plotino fue el padre del neoplatonismo."
+    },
+    {
+     "p" : "Enéadas («Las Nueves»). Seis libros de nueve secciones cada uno que sientan las bases de su pensamiento metafísico basado en las ideas de Platón. El conjunto es una summa sobre Filosofía Nivel 4, Calidad 8."
+    },
+    {
+     "c" : "Porfirio (h. 234-h. 305)"
+    },
+    {
+     "p" : "Discípulo de Plotino, Porfirio continuó la tradición de aplicar conceptos neoplatónicos a las ideas y la religión de la antigüedad pagana."
+    },
+    {
+     "p" : "Isagoge. Traducida al latín por Boecio, es un tractatus sobre Artes Liberales, Calidad 5* (Calidad 6 en griego)."
+    },
+    {
+     "c" : "San Agustín de Hipona (354-430)"
+    },
+    {
+     "p" : "Nacido ciudadano pagano del Imperio romano, Agustín se convirtió al cristianismo hacia los treinta años. Retórico de formación, y escribiendo en una época en que el dogma cristiano difería entre oriente y occidente, Agustín escribió prolíficamente sobre la naturaleza de Dios y del cristianismo, prefiriendo siempre demostrar sus creencias de forma lógica. Sus obras son las de mayor autoridad entre todos los Padres de la Iglesia latinos. Además de las filosofías de sus predecesores, Agustín se apoyó con fuerza en las Escrituras, que consideraba la palabra de Dios."
+    },
+    {
+     "p" : "La ciudad de Dios. 22 libros en total; los cinco primeros son una summa sobre Conocimiento del Dominio, Nivel 4, Calidad 10. Los cinco siguientes son una summa sobre Filosofía, Nivel 6, Calidad 10. Y los doce últimos son una summa sobre Teología, Nivel 6, Calidad 10.*"
+    },
+    {
+     "c" : "Donato (finales del siglo IV)"
+    },
+    {
+     "p" : "Maestro gramático y retórico, Donato es quizá más famoso por haber sido el preceptor de san Jerónimo. Su obra es la fuente principal para el estudio de la gramática en la Edad Media."
+    },
+    {
+     "p" : "Ars grammatica. La primera parte, el Ars minor, es una summa sobre Artes Liberales (gramática) Nivel 4, Calidad 15. La segunda parte, el Ars major, es un tractatus sobre Artes Liberales, Calidad 12.*"
+    },
+    {
+     "c" : "Macrobio (finales del siglo IV, principios del V)"
+    },
+    {
+     "p" : "Filósofo, muy probablemente romano, Macrobio escribió un comentario al Somnium Scipionis de Cicerón que describe el cosmos y la vida después de la muerte para los de buen corazón. La moralidad del comentario, pese a su naturaleza pagana, y su información astrológica son muy populares en 1220."
+    },
+    {
+     "p" : "Comentario al Somnium Scipionis («El sueño de Escipión»). Dos libros que funcionan como un tractatus sobre Artes Liberales (astronomía) Calidad 8."
+    },
+    {
+     "c" : "Marciano Capela (principios del siglo V)"
+    },
+    {
+     "p" : "Romano nacido en África, Marciano compuso su De nuptiis philologiae et Mercurii como un tratamiento enciclopédico de las siete artes liberales. Impregnado de alegoría, el libro es también árido y excesivamente pedante, escrito en un complicado latín en verso y en prosa. Pese a ello y a su evidente naturaleza pagana, el libro se usa como manual escolar de Artes Liberales."
+    },
+    {
+     "p" : "De nuptiis philologiae et Mercurii («Las bodas de Filología y Mercurio»). Una colección de nueve libros que suman 1.000 páginas. Los libros I y II son sendos tractatus sobre Filosofía, Calidad 5. Los libros III a IX tratan de las Artes Liberales, un libro por cada arte liberal, cada uno un tractatus de Calidad 5.*"
+    },
+    {
+     "c" : "Boecio (h. 475-524)"
+    },
+    {
+     "p" : "Estadista romano y cristiano, Boecio escribió extensamente sobre matemáticas, ciencia, lógica y teología. Tradujo varios textos de Aristóteles, introduciendo este conocimiento en occidente. Prosiguiendo la obra de Plotino, también vinculó firmemente partes de la teología cristiana con el neoplatonismo. Caído en desgracia ante el rey, fue encarcelado y más tarde ejecutado. Durante su encierro escribió La consolación de la filosofía, un texto enormemente influyente sobre filosofía y metafísica."
+    },
+    {
+     "p" : "La consolación de la filosofía. Cuatro libros que en conjunto forman un tractatus sobre Filosofía, Calidad 9."
+    },
+    {
+     "c" : "Justiniano (482-565)"
+    },
+    {
+     "p" : "Emperador bizantino, Justiniano encargó el Corpus Juris Civilis («Cuerpo de derecho civil»), una enorme compilación de todas las leyes romanas existentes."
+    },
+    {
+     "p" : "Digesto. Esta parte del Corpus Juris Civilis es una summa sobre Derecho Civil y Canónico (Derecho civil), Nivel 5, Calidad 7."
+    },
+    {
+     "p" : "Institutiones. Esta segunda parte del Corpus Juris Civilis se usa como manual de estudiantes, y es un tractatus compilado por Teófilo y Doroteo sobre Derecho Civil y Canónico (Derecho civil), Calidad 8.*"
+    },
+    {
+     "c" : "Prisciano (siglo VI)"
+    },
+    {
+     "p" : "Maestro nacido en Roma y activo en Constantinopla, Prisciano escribió un enfoque detallado y sistemático de la lengua latina."
+    },
+    {
+     "p" : "Institutione grammaticae. Compuesta por 16 libros que forman una summa sobre Artes Liberales (gramática), Nivel 5, Calidad 9.*"
+    }
+   ],
+   "pags" : "137",
+   "id" : "f-wp-b",
+   "n" : "Quién es quién II: Plotino a Prisciano"
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Alcuino de York (h. 735-804)"
+    },
+    {
+     "p" : "Inglés, Alcuino recibió de Carlomagno el encargo de crear y dirigir la Escuela Palatina de Aquisgrán, la capital de Carlomagno. Filósofo competente y de amplias lecturas, Alcuino continuó la tradición de dar gran importancia a la lógica y a la filosofía teológica."
+    },
+    {
+     "p" : "Dialectica. Un tractatus sobre Artes Liberales (lógica), Calidad 9."
+    },
+    {
+     "c" : "Juan Escoto Erígena (h. 800-h. 877)"
+    },
+    {
+     "p" : "Irlandés y excelente traductor de griego, Juan recibió el encargo de intervenir en una controversia sobre la predestinación, refutando la idea herética de que la predestinación era de dos tipos: los buenos predeterminados a ir al cielo y los malvados al infierno. Basando su argumentación en Agustín y Boecio, Juan afirmó que la predestinación no es doble y que Dios, siendo bueno, no podía crear el mal."
+    },
+    {
+     "p" : "Periphyseon («Sobre la naturaleza»). Una summa sobre Teología basada en los Padres de la Iglesia griegos y latinos, Nivel 4, Calidad 8."
+    },
+    {
+     "c" : "Rhazes (al-Razi, 865-924)"
+    },
+    {
+     "p" : "Filósofo persa que escribió extensamente sobre medicina y alquimia. Su libro más influyente —La vida virtuosa (al-Hawi en árabe)— solo está disponible en el mundo islámico y es una enciclopedia de Medicina que abarca anatomía, fisonomía, salud, cirugía, venenos y terapéutica. En el siglo XIII solo están disponibles en traducción latina las obras alquímicas de Rhazes, entre las que figuran, entre otras:"
+    },
+    {
+     "p" : "De salibus et aluminibus. Summa sobre Filosofía, Nivel 3, Calidad 6."
+    },
+    {
+     "p" : "Lumen luminis. Tractatus sobre Filosofía, Calidad 6."
+    },
+    {
+     "p" : "Liber septuaginta. Un libro de 70 fórmulas alquímicas, summa sobre Filosofía Nivel 5, Calidad 6."
+    },
+    {
+     "p" : "Si se leen en el árabe original, aumenta en +1 la Calidad de todos los libros mencionados."
+    },
+    {
+     "c" : "Gerberto de Aurillac / papa Silvestre II (h. 940-1003)"
+    },
+    {
+     "p" : "Rodeado de leyenda, Gerberto es elogiado por su capacidad intelectual entre los intelectuales y tenido por un hechicero diabólico entre los laicos. Fue decisivo para preparar el terreno de los traductores del siglo XII."
+    },
+    {
+     "c" : "Avicena (Abu Ali Sina, 980-1037)"
+    },
+    {
+     "p" : "Autor de supuestamente cientos de libros de filosofía y figura principal del desarrollo intelectual islámico. Su único libro influyente en occidente fue el Canon de medicina, que se convirtió en el texto de referencia sobre Medicina tras su traducción al latín por Gerardo de Cremona."
+    },
+    {
+     "p" : "Canon de medicina. Summa Nivel 6, Calidad 8 (Calidad 9 en árabe).*"
+    },
+    {
+     "c" : "Avicebrón (Salomón ibn Gabirol, h. 1021-h. 1058)"
+    },
+    {
+     "p" : "Poeta y filósofo judío andalusí, uno de los primeros maestros del platonismo, cuya obra La fuente de la vida, traducida al latín, tuvo un gran impacto en el movimiento filosófico escolástico. Esta obra no contenía ningún indicio interno de que su autor fuera judío."
+    },
+    {
+     "p" : "La fuente de la vida (Meqor Hayyim en hebreo, Fons Vitae en latín). Summa sobre Filosofía Nivel 4, Calidad 11."
+    },
+    {
+     "c" : "San Anselmo (1033-1109)"
+    },
+    {
+     "p" : "Filósofo y teólogo, y arzobispo de Canterbury, el mayor logro intelectual de Anselmo fue su prueba ontológica de la existencia de Dios. Continuó las convicciones de Agustín de que la razón nunca sustituye a la fe."
+    },
+    {
+     "p" : "Cur Deus Homo («¿Por qué se hizo hombre Dios?»). Un tractatus sobre Teología, Calidad 8."
+    },
+    {
+     "p" : "Proslogion. Un tractatus sobre Teología que explica la naturaleza y la existencia evidente por sí misma de Dios como «aquello mayor que lo cual nada puede pensarse», Calidad 8.*"
+    }
+   ],
+   "id" : "f-wp-c",
+   "pags" : "137-138",
+   "n" : "Quién es quién III: Alcuino a Anselmo"
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Graciano (siglo XII)"
+    },
+    {
+     "p" : "Jurista canonista de Bolonia, Graciano compiló una obra enorme, la Concordia discordantium canonum («Concordia de los cánones discordantes»), llamada simplemente Decretum. Basada en la Biblia, las bulas papales, el derecho secular romano y los Padres de la Iglesia, es el manual principal para el estudio del Derecho canónico."
+    },
+    {
+     "p" : "Decretum. Seis libros que sirven como summa sobre Derecho Civil y Canónico (Derecho canónico), Nivel 5, Calidad 11.*"
+    },
+    {
+     "c" : "Pedro Abelardo (1079-1142)"
+    },
+    {
+     "p" : "Educado en París y en Chartres antes de convertirse en uno de los maestros más controvertidos del siglo XII, Abelardo marcó la pauta del método escolástico. Bernardo de Claraval lo tachó de hereje y lo obligó a renunciar a sus teorías y a quemar parte de su obra."
+    },
+    {
+     "p" : "Scito te Ipsum («Conócete a ti mismo»). Un tractatus ético sobre el pecado, Filosofía, Calidad 13."
+    },
+    {
+     "p" : "Collationes. Un tractatus que relata el diálogo entre un filósofo judío, uno pagano y uno cristiano sobre los méritos de las leyes de cada religión, Teología, Calidad 13."
+    },
+    {
+     "p" : "Sic et Non («Sí y no» o «A favor y en contra»). Una summa que recoge aparentes contradicciones de la Escritura y de los textos de autoridad, y su reconciliación, Teología Nivel 5, Calidad 13."
+    },
+    {
+     "c" : "Bernardo de Chartres (h. 1080-1167)"
+    },
+    {
+     "p" : "Canciller y maestro de la escuela catedralicia de Chartres, Bernardo fue un destacado defensor de las ideas platónicas. Como muchos, intentó reconciliar a Platón con Aristóteles, inclinándose con fuerza hacia el primero. Fue maestro de varios filósofos influyentes, entre ellos Guillermo de Conches."
+    },
+    {
+     "c" : "Bernardo Silvestre (1085-1178)"
+    },
+    {
+     "p" : "Educado en Chartres y maestro en la escuela catedralicia de Tours, Bernardo escribió un poema cosmológico enormemente popular que ofrecía una interpretación alegórica de la creación."
+    },
+    {
+     "p" : "Cosmographia. Un tractatus literario, que alterna prosa y poesía, sobre la creación del mundo. Filosofía, Calidad 8."
+    },
+    {
+     "c" : "San Bernardo de Claraval (1090-1153)"
+    },
+    {
+     "p" : "Monje cisterciense y locuaz defensor de la Iglesia, Bernardo era decididamente antiintelectual y argumentaba contra los escritos filosóficos de los escolásticos con sus interpretaciones místicas de Dios. Consiguió que se condenaran ciertas obras teológicas de Pedro Abelardo y de otros."
+    },
+    {
+     "c" : "Guillermo de Conches (h. 1100-h. 1150)"
+    },
+    {
+     "p" : "Discípulo de Bernardo de Chartres y maestro en París, Guillermo fue uno de los primeros teólogos del siglo XII en servirse de material árabe traducido."
+    },
+    {
+     "p" : "Philosophia Mundi. Una summa sobre Filosofía que explica cómo las autoridades antiguas (Platón y Boecio especialmente) tenían razón alegóricamente, tal como las entiende un cristiano. Nivel 4, Calidad 7."
+    },
+    {
+     "c" : "Adelardo de Bath (h. 1080-h. 1150)"
+    },
+    {
+     "p" : "De una curiosidad incurable, Adelardo viajó extensamente por tierras árabes, España y el Levante en busca de conocimiento. Más interesado en la ciencia que en la teología, Adelardo contribuyó tanto al método escolástico como a la comprensión general de las ciencias naturales."
+    },
+    {
+     "p" : "Questiones Naturales. Un tractatus sobre Filosofía (metafísica), Calidad 9.*"
+    }
+   ],
+   "pags" : "138-139",
+   "n" : "Quién es quién IV: Graciano a Adelardo",
+   "id" : "f-wp-d"
+  },
+  {
+   "pags" : "139",
+   "id" : "f-wp-e",
+   "n" : "Quién es quién V: Pedro Lombardo a Grosseteste; la Biblia; filósofos futuros",
+   "bloques" : [
+    {
+     "c" : "Pedro Lombardo (h. 1100-h. 1164)"
+    },
+    {
+     "p" : "«El Maestro de las Sentencias», Pedro Lombardo fue un italiano formado en teología en Bolonia, Reims y después París. Mientras enseñaba en la escuela catedralicia de Notre Dame, escribió su monumental Quatuor libri Sententiarum, «El libro de las Sentencias», que abarca toda la doctrina teológica del cristianismo y la unifica como un todo."
+    },
+    {
+     "p" : "El libro de las Sentencias. El libro I es una summa sobre Conocimiento del Dominio, Nivel 4, Calidad 9, y los otros tres libros son una única summa sobre Teología, Nivel 5, Calidad 9.*"
+    },
+    {
+     "c" : "Averroes (Ibn Rushd, 1126-1198)"
+    },
+    {
+     "p" : "Filósofo islámico andalusí cuyo principal impacto en el pensamiento intelectual cristiano fue a través de sus comentarios a casi todas las obras de Aristóteles, que se tradujeron al latín y fueron en parte responsables del Nuevo Aristóteles. También compiló los libros de Galeno, que igualmente fueron restituidos a occidente."
+    },
+    {
+     "p" : "Usa las obras de Aristóteles (más arriba) para los comentarios de Averroes. La Calidad de los distintos comentarios es 12 si se leen en árabe y 11 si se leen en latín."
+    },
+    {
+     "c" : "Maimónides (Moshé ben Maimón, 1135-1204)"
+    },
+    {
+     "p" : "Judío cordobés cuyas aportaciones al pensamiento filosófico y religioso fueron enormemente influyentes, pero se limitaron a la comunidad judía. Su obra más famosa, Guía de perplejos, reconciliaba la teología judía con la filosofía aristotélica."
+    },
+    {
+     "p" : "Guía de perplejos. Una summa escrita en árabe sobre Teología Hebrea (Nivel 6, Calidad 9) y Filosofía (Nivel 3, Calidad 9). Este libro aún no se ha traducido al latín en 1220."
+    },
+    {
+     "c" : "Roberto Grosseteste (h. 1175-1253)"
+    },
+    {
+     "p" : "Famoso profesor de Oxford, que será su primer canciller en 1221. Le importa poco Aristóteles, pero sus colegas lo reconocen ampliamente como un filósofo natural de primer orden, y establece muchos de los procedimientos experimentales de su ciencia, que se usarán en años venideros. Roberto escribió varios tratados científicos influyentes entre 1220 y 1235:"
+    },
+    {
+     "p" : "Tractatus sobre Artes Liberales: De Sphera (astronomía), De lineis, angulis et figures (aritmética). Todos de Calidad 10."
+    },
+    {
+     "p" : "Tractatus sobre Filosofía: De luce («La luz»), De accessione et recessione maris («Las mareas y sus movimientos»), De iride («El arco iris»). Todos de Calidad 10."
+    },
+    {
+     "p" : "Hexaëmeron («Sobre los seis días de la creación»), una summa sobre Filosofía, Nivel 5, Calidad 11, escrita en la década de 1230."
+    },
+    {
+     "p" : "Traducción latina de la Ética a Nicómaco, una summa sobre Filosofía (moral), Nivel 6, Calidad 9."
+    },
+    {
+     "c" : "La Biblia"
+    },
+    {
+     "p" : "Por último, la Biblia es una autoridad citada con frecuencia, considerada por los teólogos cristianos la verdadera Palabra de Dios. A efectos de estudio, la Biblia es una summa sobre Teología (Nivel 10, Calidad 3) y una summa sobre Conocimiento de la Iglesia (Nivel 3, Calidad 3).*"
+    },
+    {
+     "h" : "Filósofos futuros"
+    },
+    {
+     "p" : "En el siglo XIII se están produciendo grandes cambios en los campos del arte y de la vida académica. Que tu versión de la Europa Mítica siga o no esos cambios depende de ti. Históricamente, el siglo XIII produjo algunos intelectuales muy famosos. En 1220 son niños o aún no han nacido. Art & Academe se ha mantenido deliberadamente alejado de sus logros intelectuales, para presentar un ambiente en vísperas de su influencia. Algunas de sus ideas se filtran, lo cual es apropiado. Que fueran los primeros en escribir una teoría concreta no significa necesariamente que fueran los primeros en pensarla. Como el método escolástico se construye sobre todo lo anterior, es realista imaginar que algunas de estas ideas flotaban sueltas en el ambiente intelectual antes de ser solidificadas por esos autores. Art & Academe subraya la diferencia entre la filosofía presente en 1220 y la que está por venir históricamente. Las inclusiones ligeramente anacrónicas se presentan para añadir disfrute a tu partida, de modo que no tengas que esperar 50 años por una idea que podría dar una excelente historia a tu grupo."
+    },
+    {
+     "p" : "La segunda razón por la que los filósofos futuros solo se mencionan de pasada es sencilla: pueden ser uno de tus personajes. Art & Academe aspira a animar y ampliar tu saga, no a hacer afirmaciones definitivas sobre cómo debe desarrollarse tu versión de la Europa Mítica. Los filósofos futuros más notables son: Alberto Magno, un dominico que enseñó en París (1200-1280); Roger Bacon, un franciscano que dio clases en Oxford (1214-1292); y Tomás de Aquino, un dominico que sintetizó por completo las categorías de Aristóteles y los universales de Platón con la teología cristiana (1225-1274). En 1220, Alberto tiene veinte años y posiblemente estudia en París, Roger tiene seis y juega con muñecos de madera en Somerset, y Tomás todavía es solo un brillo en los ojos de su madre. Cómo maduran estos hombres, e incluso si lo hacen, depende de ti."
+    }
+   ]
+  },
+  {
+   "pags" : "140",
+   "id" : "f-glosario",
+   "n" : "Apéndice B: Glosario",
+   "bloques" : [
+    {
+     "n" : "Apéndice B"
+    },
+    {
+     "h" : "Glosario"
+    },
+    {
+     "p" : "Esta es una lista de términos de uso frecuente en Art & Academe, reunidos para ayudar a los lectores a medida que avanzan en la lectura."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Término",
+       "Definición"
+      ],
+      "t" : "Glosario",
+      "filas" : [
+       [
+        "Artes Liberales",
+        "Las siete artes liberales, tal como las definieron los antiguos y las practicaron los eruditos medievales. Se dividen entre el trivium (véase) y el quadrivium (véase)."
+       ],
+       [
+        "Categorías",
+        "Las maneras en que puede ser una sustancia; las diez maneras que definen a un sujeto en la realidad. La sustancia es la más importante, seguida de la cualidad, la cantidad, la relación y (de forma menos significativa) el tiempo, el lugar, la postura, la posesión, la acción y la pasión."
+       ],
+       [
+        "Comentador, El",
+        "Nombre dado a Averroes como el comentarista preeminente de la filosofía aristotélica."
+       ],
+       [
+        "Complexión",
+        "El equilibrio natural de los humores de un individuo, que afecta a la personalidad, la fisonomía y la propensión a la enfermedad. Hay cuatro complexiones básicas: sanguínea, colérica, melancólica y flemática."
+       ],
+       [
+        "Contranaturales",
+        "Cosas que favorecen la discrasia (véase): objetos dañinos, venenos, corrosivos, parásitos, entidades sobrenaturales, etc."
+       ],
+       [
+        "Disputatio",
+        "Método formal de debate entre oponentes académicos, usado para zanjar diferencias filosóficas y con fines didácticos."
+       ],
+       [
+        "Doctor",
+        "Quien se ha graduado en una facultad universitaria (no solo en medicina)."
+       ],
+       [
+        "Discrasia",
+        "Enfermedad; estado de mala salud debido a una sobreabundancia de humores sanos o morbosos."
+       ],
+       [
+        "Empirica",
+        "Resultado práctico de la filosofía experimental (véase)."
+       ],
+       [
+        "Empiricus",
+        "Quien practica la filosofía experimental (véase); un científico (en el sentido moderno). En el caso concreto, un medicus (véase) con escasos conocimientos formales (pero a menudo con una considerable experiencia práctica) de medicina; se usa de manera despectiva o condescendiente."
+       ],
+       [
+        "Eucrasia",
+        "Estado de buena salud, en el que todos los humores están en equilibrio."
+       ],
+       [
+        "Filosofía experimental",
+        "La observación directa del mundo, por oposición a la especulación teórica."
+       ],
+       [
+        "Fórmula",
+        "Un tipo de empirica (véase) resultante del estudio y la actividad de laboratorio; los productos de la investigación alquímica, los cálculos astrológicos o los remedios medicinales."
+       ],
+       [
+        "Facultades",
+        "Cuatro divisiones del saber académico que se enseñan en las universidades: artes liberales, derecho civil y/o canónico, filosofía y teología."
+       ],
+       [
+        "Licencia",
+        "El equivalente medieval de un título académico moderno, que concede a su titular el derecho a enseñar materias concretas en universidades determinadas."
+       ],
+       [
+        "Ligadura",
+        "Un tipo de empirica (véase) concebido para ayudar a una acción mediante la manipulación de las leyes naturales del mundo."
+       ],
+       [
+        "Medicus",
+        "Término general para quien ha recibido formación académica formal en medicina y/o cirugía."
+       ],
+       [
+        "Naciones",
+        "Grupos de estudiantes extranjeros, procedentes de la misma zona general, que viven juntos en una ciudad universitaria."
+       ],
+       [
+        "Magia natural",
+        "Otro término para la filosofía experimental (véase); en realidad no implica magia en el sentido sobrenatural."
+       ],
+       [
+        "No naturales",
+        "Cosas que favorecen la eucrasia (véase): clima, dieta, ejercicio, sueño, emociones, sensaciones. Los no naturales en exceso pueden causar discrasia (véase)."
+       ],
+       [
+        "Juramento de matrícula",
+        "El juramento oficial de un estudiante de ser discípulo de un maestro. A los magi herméticos les está prohibido prestar juramentos de fidelidad fuera de la Orden."
+       ],
+       [
+        "Filósofo, El",
+        "Título dado a Aristóteles, que se hará más común a mediados del siglo XIII."
+       ],
+       [
+        "Physicus",
+        "Un medicus (véase) que ha recibido formación avanzada en medicina y filosofía; no suele usarse para quienes practican la cirugía."
+       ],
+       [
+        "Quadrivium",
+        "La segunda división, o división mayor, de las artes liberales, que comprende la aritmética, la música, la astronomía y la geometría."
+       ],
+       [
+        "Régimen",
+        "Una «receta» para la buena salud, prescrita por un médico. Consiste en actuar sobre los no naturales (véase) para mantener alejada la enfermedad."
+       ],
+       [
+        "Trivium",
+        "La primera división, o división menor, de las artes liberales, que comprende la gramática, la lógica y la retórica. Los estudiantes aprenden estas artes antes de pasar al quadrivium (véase)."
+       ],
+       [
+        "Universales",
+        "Las formas o ideas de Platón, una plantilla perfecta para cualquier sujeto de la realidad. Los universales son inmutables, no tienen principio ni fin, existen fuera de la realidad y solo pueden conocerse mediante la razón."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id" : "f-bibliografia",
+   "pags" : "141",
+   "n" : "Apéndice C: Bibliografía",
+   "bloques" : [
+    {
+     "n" : "Apéndice C"
+    },
+    {
+     "h" : "Bibliografía"
+    },
+    {
+     "p" : "Los libros siguientes se utilizaron en la preparación de este suplemento. Muchos son fáciles de conseguir y resultarán útiles a quienes quieran explorar con más detalle los numerosos temas incluidos."
+    },
+    {
+     "l" : [
+      "Abelson, P. The Seven Liberal Arts: A Study in Medieval Culture. Teachers’ College Columbia University, 1906",
+      "Baldwin, J. The Scholastic Culture of the Middle Ages, 1000-1300. Waveland Press Inc., 1971",
+      "Crosby, A. The Measure of Reality. Cambridge University Press, 1997",
+      "Jordan, W. Europe in the High Middle Ages. Penguin Books, 2002",
+      "Lee D, trad. Timaeus and Critias. Penguin Books, 1965",
+      "Marenbon, J. Early Medieval Philosophy. Routledge & Kegan Paul, 1983",
+      "Power, D. ed. The Central Middle Ages. Oxford University Press, 2006",
+      "Rashdall, H. The Universities of Europe in the Middle Ages. 3 vols. Oxford University Press, 1936",
+      "Ridder-Symoens, H. ed. A History of the University in Europe. Cambridge University Press, 1992",
+      "Ross, L. Artists of the Middle Ages. Greenwood Press, 2003",
+      "Ross, S. Art and Architecture. Lucent Books, 2004",
+      "Schoedinger, A. Readings in Medieval Philosophy. Oxford University Press, 1996",
+      "Stahl, W., ed. Commentary on the Dream of Scipio by Macrobius. Columbia University Press, 1952",
+      "Thorndyke, L. University Records and Life in the Middle Ages. Columbia University Press, 1944",
+      "Wagner, D. ed. The Seven Liberal Arts in the Middle Ages. Indiana University Press, 1983"
+     ]
+    }
+   ]
+  }
+ ]
+}

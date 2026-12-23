@@ -4,6 +4,7 @@
    aa_f.py) y las calculadoras en aacalc_a.js … aacalc_f.js (cada una exporta CALC: {id de pestaña: () => [nodos]}). Solo hay PDF en inglés: el texto
    va en inglés, literal. «Art & Academe» (Atlas Games, 2008; © Trident, Inc. d/b/a Atlas Games). */
 import { h } from '../base.js';
+import { fetchLibro } from '../libroguia.js';
 import { page } from '../views.js';
 import { tablaDe } from './tradiciones.js';
 import { CALC as CA } from './aacalc_a.js';
@@ -12,10 +13,11 @@ import { CALC as CC } from './aacalc_c.js';
 import { CALC as CD } from './aacalc_d.js';
 import { CALC as CE } from './aacalc_e.js';
 import { CALC as CF } from './aacalc_f.js';
+import { resaltarDudosos } from '../dudosos.js';
 
 const GRUPOS = [['a', 'Introducción, artes liberales y filosofía (caps. I a III)', CA], ['b', 'Medicina (cap. IV)', CB], ['c', 'Filosofía experimental: fórmulas, reactivos y triacas (cap. V)', CC], ['d', 'Educación institucional (cap. VI)', CD], ['e', 'Universidades (cap. VII)', CE], ['f', 'Artistas y apéndices (cap. VIII)', CF]];
 let DATOS = null;
-const cargar = () => DATOS || (DATOS = Promise.all(GRUPOS.map(g => fetch('data/aa-' + g[0] + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))
+const cargar = () => DATOS || (DATOS = Promise.all(GRUPOS.map(g => fetchLibro('data/aa-' + g[0] + '.json')))
   .catch(e => { DATOS = null; throw e; }));
 
 function texto(S) {
@@ -36,9 +38,10 @@ function viewArtAcademe(k) {
   document.title = 'Arte y Academia — Europa Mítica';
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
   page.append(h('h1', { class: 'doc-title', text: 'Arte y Academia' }),
-    h('p', { class: 'doc-blurb', text: 'El libro «Art & Academe», con su texto (en inglés, literal) y calculadoras: el trasfondo intelectual, las artes liberales y la filosofía, la medicina, la filosofía experimental (fórmulas, inceptiones astrológicas, reactivos alquímicos y triacas), la educación institucional, las universidades y los artistas. Sus fichas, en el Bestiario; sus hechizos, en el catálogo y en las guías de Artes; y sus Virtudes y Defectos, en el compendio.' }), area);
+    h('p', { class: 'doc-blurb', id: 'libro-blurb', text: 'El libro «Art & Academe», con su texto (en inglés, literal) y calculadoras: el trasfondo intelectual, las artes liberales y la filosofía, la medicina, la filosofía experimental (fórmulas, inceptiones astrológicas, reactivos alquímicos y triacas), la educación institucional, las universidades y los artistas. Sus fichas, en el Bestiario; sus hechizos, en el catálogo y en las guías de Artes; y sus Virtudes y Defectos, en el compendio.' }), area);
   area.appendChild(h('p', { class: 'note', text: 'Cargando…' }));
   return cargar().then(Ds => {
+    const bl = document.getElementById('libro-blurb'); if (bl && Ds.every(D => D.es)) bl.textContent = bl.textContent.replace('(en inglés, literal)', '(traducido al castellano)'); resaltarDudosos(area, 'aa');
     const L = [];
     Ds.forEach((D, i) => (D.sec || []).forEach(t => L.push({ t, g: GRUPOS[i], D })));
     if (!L.length) { area.replaceChildren(h('p', { class: 'note', text: 'Todavía no hay pestañas.' })); return; }

@@ -1,0 +1,2080 @@
+{
+ "sec" : [
+  {
+   "n" : "Qué es el pecado y sus tipos",
+   "id" : "b-pecado",
+   "bloques" : [
+    {
+     "h" : "Capítulo dos: Pecado y tentación"
+    },
+    {
+     "p" : "En un mundo donde los demonios pueden esconderse bajo cualquier piedra, y donde el Dominio protege los hogares del pueblo de Dios contra sus designios infernales, el pecado es un fenómeno reconocible que mancha de verdad el alma del transgresor. Para interpretar a personajes que pecan, y para describir las intrigas de los tentadores que incitan a la gente a hacer el mal, los jugadores deben comprender primero qué significa exactamente el pecado en Europa Mítica."
+    },
+    {
+     "c" : "¿Qué es el pecado?"
+    },
+    {
+     "p" : [
+      "El que comete pecado es del diablo; porque el diablo peca desde el principio. Para esto apareció el Hijo de Dios: para deshacer las obras del diablo.",
+      "— 1 Juan 3:8"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "¿Qué hace que se forme la mancha del pecado? Básicamente, una persona peca de dos maneras: cuando ayuda al Reino Infernal en su oposición a lo Divino, o cuando obra de formas que no sirven a Dios."
+    },
+    {
+     "p" : "La primera forma de pecado es bastante sencilla: imagina a Dios como un rey medieval, con toda la tierra por reino y todos los hombres por súbditos. El Reino Infernal busca sin descanso deponer y desacreditar al rey, de modo que ayudar a sus agentes de cualquier manera es traición contra el soberano sagrado. El pecado es la prueba que deja tras de sí esa traición. Así pues, hacer un trato con un demonio, servir o adorar a un demonio, o usar a sabiendas Poderes Infernales o habilidades contaminadas por lo infernal —aunque sea con buenos fines— es algo malo. Lo Infernal es el enemigo de Dios, y quienes ayudan a su enemigo o reciben socorro de él se convierten también en enemigos suyos."
+    },
+    {
+     "p" : "La segunda forma de pecado no es tan fácil de interpretar, pues lo que constituye un servicio adecuado a Dios es con frecuencia cuestión de fe. Lo que el personaje cree en concreto influye en que sus motivos sean puros o no, y por tanto determina si una acción dada es pecado. En general, los actos pecaminosos son furtivos y egoístas. De ahí se deduce que si un acto debe realizarse en secreto, o proporciona placer al personaje (salvo que sea el placer abstracto que nace de hacer el bien y obrar como es debido), probablemente es pecaminoso. La gente también peca para evitar el dolor o el sacrificio necesarios, a menudo para encubrir sus otros pecados, y de hecho estos pecados de evasión suelen ser los que más pesan en su conciencia."
+    },
+    {
+     "p" : "Los actos que no se cometen al servicio de lo Divino solo están libres de pecado si son verdaderamente desinteresados. Es decir, quien lo entrega todo a la caridad peca igualmente si lo hace por motivos egoístas. También es posible que un personaje con buenas intenciones cometa un acto malo, como ahorcar a un inocente creyendo sinceramente que el acusado cometió un delito, pero eso no es pecaminoso. Siempre corresponde al jugador decidir cómo actúa su personaje, y si la cuestión del pecado es importante para la historia, el narrador debe juzgar si la acción parece egoísta a la vista de las circunstancias."
+    },
+    {
+     "p" : "Esta interpretación del bien y del mal sugiere que adorar desinteresadamente a un dios distinto del que es el foco del Reino Divino no es pecaminoso, siempre que el dios o los dioses así adorados no sean Infernales. Esto es cierto en líneas generales, dependiendo de los métodos de culto. Lo que la Iglesia llama «veneración» es esencialmente un respeto profundo hacia el ser venerado, como el que los cristianos devotos pueden profesar a los santos y los ángeles. Si un personaje pagano se comporta de manera parecida, honrando a sus deidades y héroes sin adorarlos realmente como al Dios Único y Verdadero, probablemente no hay mal en ello. Los personajes dedicados al culto de lo Divino nunca considerarían piadosa esa conducta, pero al menos no es pecaminosa."
+    },
+    {
+     "c" : "Tipos de pecado"
+    },
+    {
+     "p" : "Hay dos grados de pecado: el pecado mortal o grave, y el pecado venial o leve. Los pecados veniales son leves en su materia, cosas como pensamientos impuros o acciones precipitadas que no dañan a nadie más que al pecador, y rara vez tienen consecuencias a largo plazo. Algunos ejemplos son los pensamientos airados, las palabras soberbias o los deseos carnales. Los que más interesan al Reino Infernal son los pecados mortales, actos malvados que dejan una marca negra en el alma. Son los pecados mortales los que los demonios buscan inspirar, pues de sus efectos extraen su poder las criaturas asociadas al Reino Infernal. Los «siete pecados capitales» son buenos ejemplos de conductas que llevan al pecado mortal, como lo son actos tales como matar, mentir, robar y blasfemar."
+    },
+    {
+     "p" : "Ten en cuenta que, como el pecado requiere un acto consciente, o al menos la aceptación del acto como propio, un personaje obligado a comportarse de manera pecaminosa por poderes sobrenaturales no comete pecado. Desde el punto de vista teológico, no es posible que un personaje peque sin querer, aunque sí tiene la responsabilidad moral de sus actos y debe procurar que sus convicciones no le lleven a cometer pecados por ignorancia. Sin embargo, siempre es malo que un personaje apoye al Reino Infernal o reciba ayuda de él, y el personaje que trata con demonios o que usa Poderes que no sabe que son malignos recibe de todos modos una mancha en el alma cada vez que lo hace."
+    },
+    {
+     "p" : "Que un mal concreto sea deliberado o no es a menudo motivo de duda, incluso para los teólogos expertos, pues aun cuando se ven claramente forzados a obrar contra su voluntad, las personas temen con frecuencia haber deseado en secreto el pecado. ¿Es de verdad desinteresado el artesano que trabaja con diligencia en su oficio, cuando con ello obtiene riqueza? ¿Cuánta piedad tiene el erudito que desea el saber y entra en un monasterio para vivir rodeado de libros? ¿Lucha el noble cruzado por la gloria de Dios o por la suya propia? Estas semillas de duda son lo que los tentadores buscan y cultivan, y pueden provocar un intenso examen de conciencia en un personaje inteligente y filosófico, no sea que empiece a percibir todos sus actos como egoístas y acabe aceptando que su pecado constante es inevitable. Esta línea de pensamiento es un camino seguro al Infierno."
+    }
+   ],
+   "pags" : "20-22"
+  },
+  {
+   "n" : "Rasgos pecaminosos: los siete pecados y sus virtudes",
+   "id" : "b-rasgos",
+   "bloques" : [
+    {
+     "c" : "Rasgos pecaminosos"
+    },
+    {
+     "p" : "El deseo de pecar es una de las cualidades más importantes de un personaje infernal, porque además de describir el tipo de cosas que el personaje probablemente hará, también apunta a las razones por las que se volvió malvado en un principio. Estas tendencias se describen mejor, probablemente, con los Rasgos de Personalidad del personaje. Sin embargo, los Rasgos de Personalidad no son pecaminosos en sí mismos. Indican hábitos e inclinaciones, tendencias hacia la conducta egoísta (y la desinteresada) y deseos generales conforme a los cuales el personaje suele querer actuar. Un Poder Infernal que da un Rasgo de Personalidad a una persona la hace sentirse más tentada de entregarse a esa clase de actividad, pero el personaje sigue eligiendo si lo hace o no."
+    },
+    {
+     "p" : "Los personajes tienen Rasgos de Personalidad por dos motivos: para que al jugador le resulte más fácil interpretar las rarezas y los hábitos personales del personaje, y para ayudar al narrador a decidir qué hará el personaje ante una tentación o una elección impulsada básicamente por el deseo. Este último uso puede requerir una tirada de dado simple, modificada por todos los rasgos aplicables, contra un Factor de Dificultad basado en la dificultad de resistir la tentación; o quizá una serie de tiradas enfrentadas de dado simple, cada una modificada por un rasgo apropiado, para determinar cuál de los deseos del personaje es el más fuerte en una situación determinada."
+    },
+    {
+     "p" : "Con este fin, puedes asociar cada uno de los Rasgos de Personalidad de tu personaje con una virtud o un vicio concretos, para que resulte más fácil usar los Rasgos de Personalidad en una saga. De este modo, el narrador puede pedir una tirada para una categoría concreta de rasgo, y resulta más fácil asociar distintas tendencias con conductas muy parecidas. Los siete pecados capitales son un buen modelo para ello, y a continuación se enumeran los rasgos correspondientes, junto a lo que podrían verse como las virtudes que se les oponen, cada una con varios Rasgos de Personalidad relacionados."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Orgulloso",
+        "Arrogante, Altivo, Rebelde, Suspicaz, Vanidoso",
+        "Leal",
+        "Entregado, Fiel, Humilde, Fiable, Confiado"
+       ],
+       [
+        "Iracundo",
+        "Airado, Desesperado, Rencoroso, Vengativo, Violento",
+        "Sereno",
+        "Alegre, Esperanzado, Optimista, Paciente, Pacífico"
+       ],
+       [
+        "Envidioso",
+        "Cruel, Chismoso, Hosco, Celoso, Entrometido",
+        "Bondadoso",
+        "Caritativo, Compasivo, Indulgente, Generoso, Misericordioso"
+       ],
+       [
+        "Perezoso",
+        "Cobarde, Cínico, Indeciso, Holgazán, Tímido",
+        "Valiente",
+        "Audaz, Valeroso, Decidido, Dispuesto, Ferviente"
+       ],
+       [
+        "Lujurioso",
+        "Fanático, Lascivo, Ingenuo, Presuntuoso, Temerario",
+        "Sabio",
+        "Cuidadoso, Cauto, Casto, Práctico, Prudente"
+       ],
+       [
+        "Voraz",
+        "Glotón, Necesitado, Complaciente consigo mismo, Enfermizo, Débil",
+        "Fuerte",
+        "Sano, Piadoso, Firme, Templado, Vigilante"
+       ],
+       [
+        "Avaro",
+        "Ambicioso, Corrupto, Astuto, Retorcido, Manipulador",
+        "Justo",
+        "Ecuánime, Imparcial, Honesto, Honorable, Franco"
+       ]
+      ],
+      "t" : "Rasgos de Personalidad de los siete pecados y de las virtudes que se les oponen (p. 21)",
+      "cab" : [
+       "Rasgo",
+       "Rasgos negativos",
+       "Se opone a",
+       "Rasgos positivos"
+      ]
+     }
+    },
+    {
+     "p" : "Para indicar con qué tipo de virtud o vicio se asocia un Rasgo de Personalidad, basta anotarlo a continuación, por ejemplo: «Entregado +3 (Leal)» o «Cruel +3 (Envidioso)». Al tratar con rasgos opuestos, considera negativo el valor del rasgo. Por ejemplo, Entregado +3 (Leal) significa también que el personaje es Orgulloso –3, y Cruel +3 (Envidioso) equivale a Bondadoso –3."
+    },
+    {
+     "p" : "El personaje puede tener algunos Rasgos de Personalidad del estilo de «Cuenta historias tontas» y «Le gustan los higos» que no encajan del todo en este modelo; esos rasgos pueden dejarse como están, pues no tienen por qué tener ningún efecto mecánico en el juego. En cambio, los rasgos que sí parecen adecuados para la cuestión de la moralidad del personaje pueden aplicarse con mayor efecto cuando se combinan con la influencia Infernal y con otros aspectos de las reglas que tratan de la conducta humana."
+    }
+   ],
+   "pags" : "21"
+  },
+  {
+   "pags" : "22",
+   "bloques" : [
+    {
+     "c" : "Redención"
+    },
+    {
+     "p" : "Si Dios se ofende con facilidad, al menos su perdón se obtiene con facilidad. Después de todo, ha establecido varias organizaciones sagradas, con casas capitulares repartidas por toda Europa Mítica, que ayudan a los pecadores a limpiar su alma de maldad y a volver al camino de la rectitud —en especial la Iglesia cristiana, aunque, por supuesto, los personajes de otras religiones tienen otras opciones—. Si el personaje busca el perdón en uno de estos lugares sagrados, normalmente demostrando su arrepentimiento y prometiendo enmendarse, Dios borra la marca del pecado. Todavía puede haber consecuencias en el más allá, claro; la mayoría de las religiones enseñan que parte del viaje del espíritu incluye un periodo inmediatamente posterior a la muerte en el que, mediante el dolor y el sufrimiento por todos los pecados del personaje, el alma se purifica lo bastante para entrar en el Cielo. Sin embargo, este acto de contrición sigue sustrayendo al personaje del alcance del Infierno, y muchos creen que es eficaz incluso en el último instante antes de expirar."
+    },
+    {
+     "p" : "Esto, pues, parecería ser la ruina de la obra del Diablo, ya que nada ata a un personaje a él de la misma manera. Siempre, por corrupta que sea la persona, por muchas veces que haya renegado de Dios y por apasionadamente que jure servir al Reino Infernal hasta su muerte, puede escapar de las garras del Infierno si se arrepiente de verdad."
+    },
+    {
+     "p" : "Los medios concretos por los que los personajes pueden ser absueltos de sus pecados varían según su fe y su cultura. Los cristianos confiesan sus pecados y aceptan la penitencia adecuada, mientras que los musulmanes y los judíos realizan ayunos rituales de expiación. Para más detalles, véase «Creencias y prácticas» en los capítulos 4, 5 y 6 de Realms of Power: The Divine."
+    },
+    {
+     "caja" : "Tratos con el Diablo",
+     "p" : [
+      "El Reino Infernal hace todo lo posible por ocultar la debilidad esencial de su estrategia —que las personas pueden incumplir los acuerdos sobre su alma inmortal y arrepentirse en cualquier momento— y ha ideado varios métodos para convencerlas de que no lo hagan. Cuando una persona hace un pacto con un demonio, el trato suele sellarse con un juramento, quizá en forma de contrato escrito o promesa ceremonial, y a veces se respalda con una maldición que establece qué cosas terribles ocurrirán si se rompe. Esto no puede impedir la redención del personaje, pero sí puede hacer que incumplir el pacto parezca menos deseable, sobre todo si la consecuencia de buscar el perdón es la muerte inmediata o el sufrimiento de otros. Los demonios esperan también que el sentido del honor del pecador le haga reacio a faltar a su palabra.",
+      "Los demonios especialmente astutos pueden hacer promesas generosas a quienes parecen dispuestos a tratar con ellos, exigir un precio a esos sujetos y luego negarse con malicia a entregar lo prometido. Después de todo, los demonios son maestros del engaño y la mentira, y pocos poderes pueden obligarlos a cumplir su palabra; hasta los diabolistas deberían saber que no se puede confiar en ellos. La brillantez diabólica de esta práctica está en que el suplicante estafado casi siempre busca el perdón, pero el demonio sabe que ese arrepentimiento carece de valor moral: ¿lamenta el pecador haber pecado, o solo lamenta no haber obtenido sus poderes? El demonio espera usar esto para avergonzar al pecador y hacerle callar, para que vuelva a él de rodillas, suplicando sus favores. Un truco predilecto es que el demonio busque al pecador arrepentido solo después de que haya recibido la absolución, y entonces cumpla su parte del trato, tentando de nuevo al objetivo para apartarlo de Dios y deshaciendo su arrepentimiento precipitado al darle aquello por lo que estaba dispuesto a poner en peligro su alma.",
+      "Los demonios y sus agentes pueden intentar también corromper a los devotos, hacer que enseñen mentiras y falsedades a las multitudes, y una estratagema común en las comunidades cristianas es sembrar dudas sobre la eficacia de los sacramentos. Si una persona confiesa sus pecados y comulga, pero no cree que eso tenga efecto alguno sobre su alma, no lo tiene. Esta es una de las razones por las que la Iglesia persiguió como herejes a los valdenses, por ejemplo, pues enseñaban que los sacramentos administrados por sacerdotes malvados eran nulos, y así quienes seguían esta herejía perdían su propia fe en los sacramentos. Esta creencia de que los sacerdotes malvados corrompen la fe sigue estando muy extendida, alentada por demonios y personajes infernales que buscan aprovecharse de este error teológico."
+     ]
+    }
+   ],
+   "id" : "b-redencion",
+   "n" : "Redención y los tratos con el Diablo"
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Influencia infernal"
+    },
+    {
+     "caja" : "",
+     "p" : [
+      "No endurezcáis vuestro corazón, como en la provocación, [y] como en el día de la tentación en el desierto:",
+      "Cuando vuestros padres me tentaron, me probaron, y vieron mi obra.",
+      "Cuarenta años estuve disgustado con [esta] generación, y dije: Es un pueblo que yerra en su corazón, y no ha conocido mis caminos:",
+      "A los cuales juré en mi ira que no entrarían en mi reposo.",
+      "— Salmos 95:8–11"
+     ]
+    },
+    {
+     "p" : "El Reino Infernal está empeñado en la corrupción y la destrucción, y por eso los infernalistas (los personajes asociados a lo Infernal) persiguen a menudo objetivos similares entre las personas de su entorno. La influencia del Diablo es insidiosa, y el mal puede hallarse en todas partes, de modo que una de las capacidades que los personajes obtienen a su servicio es la de inspirar Rasgos de Personalidad malvados en quienes los siguen. Dando mal ejemplo y animando a sus allegados a seguirlos, conducen a otros a la tentación y manchan sus almas con un poco de pecado."
+    },
+    {
+     "p" : "Hay dos maneras de que un personaje ejerza influencia infernal. Una es pasar una estación con un personaje o varios, quizá entregándose a vicios parecidos o estudiando juntos, o incluso simplemente visitándolos brevemente cada día. Por la exposición a la conducta del infernalista, el seguidor adquiere malos hábitos similares. Esto se llama influencia personal. El personaje también puede realizar una breve ceremonia, que incluye una invocación apasionada y una exhortación a su auditorio, y gastar un punto de Confianza. Esto se llama influencia ceremonial, y todos los personajes que tengan al menos Conocimiento infernal 1 saben realizar esa ceremonia."
+    },
+    {
+     "p" : "Ambos métodos requieren que los personajes afectados estén dispuestos a seguir el ejemplo del personaje que influye. Puede que no sepan exactamente lo que hace, pero si escuchan lo que dice y reflexionan sobre lo que les cuenta, es muy probable que acepten las consecuencias. Sin embargo, esto implica un grado de confianza que normalmente procede de una relación estrecha, y por eso solo los personajes con la Virtud Inspirador pueden ejercer influencia ceremonial sobre desconocidos, aunque un personaje con Influencia Política suele contar con la confianza de todos los que están bajo su autoridad. No obstante, es importante señalar que los personajes jugadores que no quieran ser influidos no pueden serlo; si un personaje resiste activamente la influencia infernal, esta no tiene efecto."
+    },
+    {
+     "p" : "La fórmula para determinar los resultados de la influencia infernal es un simple dado + Presencia + Liderazgo, y el resultado de esta tirada determina el valor del nuevo Rasgo de Personalidad que obtiene el objetivo, según la tabla siguiente. Este rasgo puede corresponder a cualquier rasgo pecaminoso, e incluso puede parecerse a cualidades virtuosas (un personaje Violento puede parecer Valiente, por ejemplo). La puntuación se da como valor absoluto; los rasgos adquiridos por influencia pueden ser rasgos virtuosos con puntuaciones negativas, como Valiente –2 o Leal –3."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "9",
+        "+1"
+       ],
+       [
+        "12",
+        "+2"
+       ],
+       [
+        "15",
+        "+3"
+       ],
+       [
+        "18",
+        "+4"
+       ],
+       [
+        "21",
+        "+5"
+       ],
+       [
+        "24",
+        "+6 (máximo)"
+       ]
+      ],
+      "cab" : [
+       "Factor de Dificultad",
+       "Valor del rasgo"
+      ],
+      "t" : "Influencia infernal: dado simple + Presencia + Liderazgo (p. 23)"
+     }
+    },
+    {
+     "p" : "Este nuevo rasgo representa una pasión nueva que se despierta en el personaje. Puede ser muy parecido a un rasgo que el personaje ya posee, lo contrario de un rasgo existente, o no tener ninguna relación con la antigua personalidad del personaje. Los Rasgos de Personalidad obtenidos por influencia son temporales por naturaleza, pues son algo impulsivos, y suelen desvanecerse con el tiempo a menos que los refuercen los actos del personaje. A modo de guía aproximada, los rasgos adquiridos por influencia personal pueden durar hasta un año, mientras que los de la influencia ceremonial suelen desvanecerse en una semana más o menos."
+    },
+    {
+     "p" : "Ten en cuenta que los personajes bajo influencia infernal pueden poseer fácilmente más de tres Rasgos de Personalidad en un momento dado, ya que la mayoría son temporales. Si estos rasgos se vuelven permanentes, el personaje puede acabar con una larga lista de ellos. Esto puede ser difícil de interpretar, pues tantos rasgos poderosos pueden tirar del personaje en direcciones distintas, pero desde luego es posible, y da lugar a un personaje más complejo. Aun así, es buena idea que los jugadores repasen de vez en cuando los rasgos de sus personajes y reduzcan o eliminen los que ya no sean apropiados."
+    }
+   ],
+   "id" : "b-influencia",
+   "pags" : "22-24",
+   "n" : "Influencia infernal"
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Mancha"
+    },
+    {
+     "p" : "Las auras infernales son con frecuencia lugares de emociones poderosas, cargados de deseo y pasión humanos. Los infernalistas pueden extraer estas emociones de un aura Infernal, de modo que todos los que visitan el lugar se contagian de ese sentimiento. Esto se llama manchar, y el resultado es un aura manchada."
+    },
+    {
+     "p" : "Manchar un aura Infernal equivale, en esencia, a darle un Rasgo de Personalidad pecaminoso, y por tanto es una forma de influencia infernal. El personaje pasa una estación dentro del aura, durante la cual se entrega a actos pecaminosos (es una forma de influencia personal), o realiza dentro del aura una breve ceremonia para invocar su voluntad y producir el rasgo directamente (influencia ceremonial). A diferencia de influir en una persona, manchar un aura requiere un dado de estrés, y una pifia en la tirada para manchar un aura suele dar al infernalista puntos de Informidad o Fatiga."
+    },
+    {
+     "f" : "Manchar un aura: dado de estrés + Presencia + Liderazgo"
+    },
+    {
+     "p" : "Un aura manchada tiene un rasgo omnipresente, llamado su mancha, que afecta a todos los que están dentro del aura. Se describe como un Rasgo de Personalidad; un Rasgo de mancha puede ser, por ejemplo, Lujurioso +3 o Piadoso –2. La mancha se suma a los Rasgos de Personalidad similares, haciéndolos más fuertes, y se resta de los rasgos que se oponen a ella, desalentándolos. Todo personaje que no tenga Rasgos de Personalidad similares ni opuestos adquiere simplemente el Rasgo de mancha como Rasgo de Personalidad mientras permanezca en el aura. Esto representa cómo la naturaleza tentadora de lo Infernal actúa continuamente sobre los personajes que caen bajo su influencia."
+    },
+    {
+     "p" : "Un aura infernal solo puede tener una mancha a la vez, y solo la mancha más fuerte de un aura permanece activa. Además, la mancha se desvanece con el tiempo: su valor disminuye en uno cada mañana (en las manchas creadas con influencia ceremonial) o al final de cada estación (en las creadas con influencia personal)."
+    },
+    {
+     "p" : "Algunas auras Infernales especiales tienen una mancha permanente, producida cuando se crearon, y esta nunca se desvanece (véase el Capítulo 1: El Reino Infernal, Auras corrompidas)."
+    }
+   ],
+   "id" : "b-mancha",
+   "pags" : "24",
+   "n" : "Mancha infernal (Tarnish)"
+  },
+  {
+   "id" : "b-confianza",
+   "bloques" : [
+    {
+     "c" : "Ganar Confianza por el pecado"
+    },
+    {
+     "p" : "Para la inmensa mayoría de la gente de Europa Mítica, pecar resulta agradable. Puede ser impío y complaciente, y puede hacerles sentirse culpables después, pero también es algo que muchos buscan y disfrutan. Por ello, los personajes que cometen pecados obtienen a menudo un impulso de autoestima y determinación que en Ars Magica se representa con Puntos de Confianza."
+    },
+    {
+     "p" : "Hay dos maneras de que un personaje gane Confianza mediante el pecado, muy similares a los métodos para influir en otros, pues en esencia consisten en reforzar el pecado con el poder de la voluntad. Ambos métodos requieren que el personaje tenga un Rasgo de Personalidad que indique inclinación por un pecado concreto. El primero exige que el personaje se entregue regularmente al pecado en cada ocasión a lo largo de una estación, de forma muy parecida a un personaje que ejerce influencia personal. Esto puede hacerse mientras se realizan otras actividades, como el estudio o el trabajo de laboratorio. El segundo método requiere una breve ceremonia que incluya un acto ritualizado del pecado, en la que el personaje gana un punto de Informidad infernal. Cualquiera de las dos actividades da un Punto de Confianza al completarse."
+    },
+    {
+     "p" : "Los personajes que no tienen puntuación de Confianza, como los grogs o los personajes con el Defecto Poca Determinación, pueden ganar igualmente estos Puntos de Confianza, aunque no pueden hacer mucho con ellos. Sus jugadores pueden gastar Puntos de Confianza para realizar influencia ceremonial o manchar un aura Infernal. Con la aprobación del narrador, también pueden gastarlos para dar un bonificador de +1 a ciertos tipos de tiradas, como las asociadas a un Rasgo de Personalidad fuerte. Por ejemplo, si un grog ha ganado 3 Puntos de Confianza por varias estaciones de conducta Cruel, podría permitírsele gastar esos Puntos de Confianza en un acto de crueldad excepcional, dándole un bonificador de +3 a su tirada. Sin embargo, el número de Puntos de Confianza que puede gastar en una sola tirada no debería superar su puntuación en el rasgo asociado."
+    },
+    {
+     "p" : "Los pecados necesarios para activar esta forma de influencia infernal varían según la puntuación del personaje en el Rasgo de Personalidad asociado al pecado. Cuanto mayor es el valor del rasgo, más depravado ha de ser el acto necesario para ganar Confianza. En términos generales, los pecados veniales bastan para rasgos de +3 o menos, pero las puntuaciones superiores suelen requerir un pecado mortal, sobre todo si el personaje tiene un Defecto de Personalidad Mayor. Con el tiempo, los Rasgos de Personalidad pecaminosos deberían aumentar si se satisfacen a menudo, pero los detalles de cómo y cuándo cambian estos rasgos quedan para que los resuelvan el narrador y los jugadores."
+    },
+    {
+     "p" : "Ten en cuenta que las auras manchadas ofrecen a los personajes una manera fácil de ganar Confianza, ya que fomentan un pecado concreto y dan automáticamente ese rasgo a los personajes. Por lo general, basta con pasar una estación en un aura manchada para que un personaje sin un Defecto de Personalidad apropiado gane un Punto de Confianza, pues se siente impelido a entregarse a actos apropiadamente pecaminosos mientras está allí. Incluso puede alegar que «el Diablo me obligó» después de arrepentirse de sus actos; lo Infernal lo permite, pues anima a los personajes a volver y pecar de nuevo."
+    },
+    {
+     "p" : [
+      "A efectos de las reglas sobre Rasgos de Personalidad, trata un Defecto de Personalidad Menor como un rasgo de +3, y un Defecto de Personalidad Mayor como un rasgo de +6. Así, los personajes bajo influencia infernal pueden superar de vez en cuando estos Defectos de Personalidad con Rasgos de Personalidad opuestos, aunque necesitan aliento y refuerzo constantes para no volver a sus viejas costumbres: estos rasgos nunca se vuelven permanentes mientras el personaje siga teniendo un Defecto opuesto."
+     ],
+     "caja" : "Defectos de Personalidad"
+    }
+   ],
+   "pags" : "24",
+   "n" : "Ganar Confianza por el pecado"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Capítulo tres: El Diablo y el origen de los demonios"
+    },
+    {
+     "caja" : "",
+     "p" : [
+      "Y cuando dijimos a los ángeles: Postraos ante Adán, se postraron, pero Iblis se negó. Dijo: ¿Por qué habría de postrarme ante aquel a quien Tú has creado de polvo?",
+      "— Corán 17:61"
+     ]
+    },
+    {
+     "p" : "La figura del Diablo —la personificación del mal— es distinta según las enseñanzas que se sigan. Para los judíos es un siervo de Dios; para los cristianos, se rebeló contra Dios antes de la creación de Adán; mientras que el islam enseña que el Diablo se rebeló por la creación del Hombre. El análisis que sigue considera el lugar del Diablo en estas tres religiones Divinas, aunque los conceptos se presentan tal como los entienden comúnmente los seguidores de cada una, no necesariamente según el punto de vista teológico estricto."
+    },
+    {
+     "c" : "El Diablo judío"
+    },
+    {
+     "caja" : "",
+     "p" : [
+      "Yo dije: Vosotros sois dioses, y todos vosotros hijos del Altísimo; pero como hombres moriréis, y como uno de los príncipes caeréis.",
+      "— Salmo 82:6–7"
+     ]
+    },
+    {
+     "p" : "En el judaísmo rabínico, los ángeles carecen de inclinación al mal (yezer ra); tienen un solo corazón (a diferencia del hombre, que tiene un yezer bueno y otro malo). Son absolutamente incapaces de pecar, y por tanto es imposible que el Diablo hubiera sido en otro tiempo un ángel que se rebeló contra Dios y se convirtió en la encarnación del mal. No todos los ángeles estuvieron de acuerdo con los planes de Dios de crear al hombre cuando los consultó, sabiendo que los hombres causarían guerras, dirían mentiras y cometerían maldades, y Satanás fue el jefe de quienes protestaron. Por eso se le encomendó la responsabilidad de acusar al hombre, de dudar de su piedad y de ponerle obstáculos para que caiga y peque. Dios le permitió actuar así; Satanás es una parte necesaria de la jerarquía celestial, y no es más que una herramienta de Dios. No tiene motivos privados para tentar al hombre, ni goza de modo especial con su caída. Dios desea que el hombre sea perfecto, y Satanás acusa y pone a prueba al hombre para que se demuestre su sinceridad o se castigue su inconstancia. Satán (más propiamente ha-Satán) significa «el Adversario», pues su deber es oponerse al hombre, y gobierna un grupo de ángeles llamados satanim para que lo asistan en ello. Fue Satanás quien trató de matar a Moisés (Éxodo 4:24) y quien endureció contra él el corazón del Faraón. También ayudó a los hechiceros egipcios en su duelo mágico contra Moisés y Aarón. Incidentes parecidos abundan en el Antiguo Testamento. Para más información sobre la posibilidad de que Satanás y los satanim sean agentes de la justicia Divina y no personificaciones del mal, véase el Capítulo 4: Las legiones infernales, Vengadores del Mal."
+    },
+    {
+     "p" : "Sin embargo, los judíos tienen una segunda figura en sus enseñanzas demonológicas (más que bíblicas), que a menudo se confunde con Satanás. Sammael, el Ángel Venenoso, es la personificación del mal, el producto inevitable de la sitra achra (véase el Capítulo 1: El Reino Infernal, El Otro Lado). Se le ha equiparado con el propio yezer ra, esa inclinación hacia la maldad que reside en todo ser humano. Sammael era débil al principio de la Creación, tan llena estaba de la Luz de Dios, pero envió a la serpiente al Jardín del Edén para tentar a Eva, y a partir de este primer pecado su poder floreció sobre la tierra. Sammael es el verdadero Diablo tal como lo entienden los cristianos, y el hecho de que estos hayan adoptado el nombre de Satanás para su archidemonio ha contribuido a la confusión entre ambos."
+    },
+    {
+     "p" : "Cuando Adán y Eva fueron expulsados del Jardín del Edén, vagaron por el desierto. Durante este exilio (que duró 130 años), Lilith acudió a Adán y vivió como su concubina. Según la tradición judía, Lilith había sido creada por Dios como la primera esposa de Adán, formada de barro del mismo modo que el propio Adán. Lilith riñó con Adán y se negó a someterse a su voluntad, pues había sido creada como su igual. Huyó del Edén y se convirtió en una de las esposas de Sammael. Cuando Adán perdió el Edén, Lilith volvió con él y le dio cada día cien hijos, todos ellos demonios nacidos de su adulterio. Según los judíos, este es el origen de los demonios, nacidos de la sitra achra cuando el hombre peca. No son ángeles caídos, pues los ángeles no pueden rebelarse contra Dios."
+    },
+    {
+     "c" : "El Diablo cristiano"
+    },
+    {
+     "caja" : "",
+     "p" : [
+      "Y fue arrojado el gran dragón —aquella serpiente antigua que se llama Diablo y Satanás, el seductor de todo el mundo—, arrojado a la tierra, y sus ángeles fueron arrojados con él.",
+      "— Apocalipsis 12:7–9"
+     ]
+    },
+    {
+     "p" : "Para los cristianos, Satanás, más que el adversario del hombre, es el adversario de Dios, y es el nombre del jefe de los demonios y Príncipe del Infierno. A Satanás se le llama también Lucifer («el Portador de la Luz»), testimonio de su origen como ángel de luz."
+    },
+    {
+     "p" : "Cuando Satanás estaba contado entre los ángeles al principio de los tiempos, era excelente en belleza y grande en dignidad. Sin embargo, se enamoró de sí mismo y aspiró a ocupar el lugar del Creador, cometiendo el primer pecado, el de soberbia. Lucifer consiguió que un tercio de la hueste celestial se pusiera de su lado, pero fracasó en sus esfuerzos por incitar a los demás a participar en su intento de destronar al Altísimo. Dios, que conocía el plan de Satanás, lo arrojó con su banda desde su lugar en el cielo al abismo sin fondo. Este acto castigó a la vez a los ángeles rebeldes, al apartarlos de la presencia de Dios, y amonestó a los demás ángeles. El teólogo Aelfric sostuvo en su De Initio Creaturae, del siglo XI, que la rebelión de Lucifer dejó un hueco en la hueste celestial, pues se había llevado consigo a todo su coro angélico, dejando solo nueve coros en lugar de los diez perfectos. Este hueco amenazaba la armonía de la creación, así que Dios creó al hombre como sustituto, para que los santos, surgidos del hombre, ocuparan en el Cielo el lugar de los apóstatas."
+    },
+    {
+     "p" : "Lucifer, transformado en Satanás por su rebelión, trasladó su odio hacia Dios al hombre, que había sido creado a imagen de aquel a quien en realidad despreciaba. Juró vengarse, y lo hizo haciendo que Eva, y con ella Adán, comieran del fruto prohibido. Así fueron expulsados del paraíso y despojados de su gloria divina, lo que permitió que la muerte entrara en el mundo. Satanás fue castigado de nuevo por este acto; Dios convirtió el abismo sin fondo en el tormento del Infierno, haciendo de él una prisión de dolor para Satanás y sus demonios. Sin embargo, Satanás había logrado su objetivo: la humanidad había caído de la gracia de Dios por su pecado original, y por tanto quedaba bajo el poder de Satanás durante toda su vida. Este miserable estado de cosas empeora aún más por los vicios antinaturales de los demonios, que hunden a la raza humana en un cenagal sin fondo de maldad."
+    },
+    {
+     "c" : "El Diablo islámico"
+    },
+    {
+     "p" : [
+      "Di: Me refugio en el Señor de los hombres, el Rey de los hombres, el Dios de los hombres, del mal del susurro del que se escabulle (Shaitan), que susurra en los corazones de los hombres, de entre los yinn y los hombres.",
+      "— Corán 114:1–6"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "Según la cosmología islámica, los yinn fueron los primeros seres que habitaron la tierra. Eran una raza forjada por Dios del fuego sin humo, y habitaron la tierra durante eones en paz y tranquilidad, obedientes y cumpliendo la voluntad del Señor. Pero llegó un día en que la maldad y las malas obras aumentaron entre los yinn, que ignoraron los mandamientos del Creador, y la tierra se llenó de su iniquidad. El Creador decidió poner fin a su reinado y envió una hueste de ángeles que libraron una terrible guerra contra los yinn. Estos ángeles estaban al mando de Iblis, que había permanecido leal a Dios aunque también era uno de los yinn. Iblis era de los siervos más devotos y sabios de Dios, y combatió a los yinn hasta expulsarlos a las islas del mar y a las laderas de las montañas."
+    },
+    {
+     "p" : "En agradecimiento por esta hazaña, Iblis fue hecho señor de la tierra y se convirtió en el jefe de los ángeles que ahora habitaban el mundo. Se llenó de soberbia y se engañó a sí mismo sobre sus propios logros. Sin embargo, el reinado de Iblis sobre el mundo estaba destinado a terminar, pues Dios decidió crear al hombre para que habitara y poblara la tierra. Los ángeles que eran sus amos se negaron a abandonarla, pues se hallaban muy a gusto en ella. Trataron de convencer al Señor de que los dejara allí para alabar eternamente el nombre de Dios, en lugar de poblar la tierra con los hijos del hombre, que caerían en la misma corrupción que los yinn. Pero Dios no se dejó convencer por sus ruegos y creó a Adán. Ordenó a los ángeles que adoraran y obedecieran a Adán, que había sido hecho a su semejanza y colmado de su poder. Iblis, lleno de soberbia, se negó. ¿Por qué iba a ceder su morada a este advenedizo hecho de barro, siendo él un poderoso espíritu del fuego sin humo? Su soberbia y su envidia hacia Adán fueron las causas de su caída, y Dios lo abrasó, lo hizo feo y lo despojó de lo que se le había concedido; maldito, fue expulsado del Cielo al fuego del Infierno. Los que siguieron a Iblis sufrieron la misma suerte. Iblis, llamado ahora Shaitan, juró vengarse, castigar a los hijos del hombre que lo habían humillado tanto, y desde entonces no ha dejado de hacerlo."
+    },
+    {
+     "p" : "Iblis tomó cuatro esposas, las demonias de la prostitución llamadas Lilith, Eisheth Zenunim, Naameh y Agrat bat Mahlat. De estas terribles demonias tuvo cinco hijos que son el azote de la humanidad: Dasim (con dominio sobre la discordia), Al-Awar (el libertinaje), Sut (las mentiras), Tir (los accidentes mortales) y Zalambur (la deshonestidad mercantil)."
+    }
+   ],
+   "id" : "b-diablo",
+   "pags" : "25-26",
+   "n" : "El Diablo judío, cristiano e islámico"
+  },
+  {
+   "pags" : "26-27",
+   "id" : "b-caida",
+   "bloques" : [
+    {
+     "c" : "La caída de los ángeles"
+    },
+    {
+     "p" : "Las leyendas de las tres grandes religiones Divinas hablan de la maldad de los hombres que vivieron justo antes del Diluvio y de cómo transgredieron los mandatos del Creador pecando y adorando ídolos. El Corán y el Libro de Enoc cuentan historias parecidas, de ángeles que acudieron al Señor y rogaron al Creador que les entregara la tierra para habitarla y cultivarla, alegando la corrupción de la humanidad como prueba de su causa. El Creador les dijo que si ocupaban el lugar del hombre en el mundo serían incluso peores que el hombre; arrastrados por la pasión y el atractivo de lo material, los ángeles cometerían pecados peores que los que el hombre cometió jamás. A pesar de esta advertencia, los ángeles pidieron autorización para vivir entre los hombres y devolverlos al culto de Dios, y se les concedió el permiso a regañadientes."
+    },
+    {
+     "p" : "Sin embargo, las predicciones de Dios fueron tan infalibles como siempre. Semyaza y Azael (o Harut y Marut, en el Corán) descendieron a la tierra con una hueste llamada los Vigilantes (también llamados Grigori). Se mezclaron con los hijos de los hombres y pronto pecaron y transgredieron por tentación del Diablo. Enseñaron a la humanidad las prácticas de la hechicería y la guerra, y tomaron esposas mortales con las que engendraron hijos que eran gigantes, de 300 codos de altura. Cuando los ángeles pecadores intentaron regresar al Cielo, cinco arcángeles (Miguel, Gabriel, Rafael, Uriel y Suryal) les negaron la entrada y la luz Divina los rechazó, y cayeron a la tierra para convertirse en ministros y satélites del Diablo. Los hijos nacidos de madres mortales y padres angélicos no pertenecían a ninguna de las dos razas, sino que tenían una naturaleza intermedia, y se llamaron los Nephilim (véase Realms of Power: The Divine, Capítulo 3: Bendecidos por Dios). Los hombres no los aceptaron, igual que sus padres habían sido rechazados en el Cielo, y a su muerte se convirtieron en los demonios terrestres (véase el Capítulo 4: Las legiones infernales)."
+    },
+    {
+     "c" : "Los Electores del Infierno"
+    },
+    {
+     "p" : "A la cabeza de cada uno de los nueve órdenes de demonios hay un archidemonio que dirige a todos los que están bajo él; si alguno puede considerarse rey del Infierno, son ellos. Conocidos por los rabinos como los Maskim, estos nueve demonios, jefes de la rebelión contra Dios, son vistos como el consejo gobernante —los Electores del Infierno— que asesora al Diablo en sus obras. No se dan estadísticas de juego de los Maskim porque no se ocupan de la condenación individual de las almas, sino que coordinan la ejecución de designios mayores mediante los actos de sus subordinados. Baste decir que cada uno tiene un Poder Infernal de 75. Estos ángeles caídos trascienden los nueve órdenes de demonios, aunque comparten características con los demonios a los que gobiernan. Los Maskim son:"
+    },
+    {
+     "p" : "Beelzebub es el Jefe de los Falsos Dioses. Según Psellos, como ángel se llamaba Beelzebul (Señor del Cielo), pero tras la caída pasó a ser Beelzebub (Señor del Estercolero), y a menudo se le representa como una mosca monstruosa. Beelzebub es nombrado a continuación del Diablo en poder y en crímenes. En el Evangelio de Nicodemo, Cristo da a Beelzebub el dominio del inframundo, durante los tres días que pasó allí, en agradecimiento por haberle permitido, contra las objeciones de Satanás, llevar a Adán y a los demás santos cautivos al Cielo."
+    },
+    {
+     "p" : "Pytho es el Príncipe de los Espíritus del Engaño, y ha mentido a profetas y oráculos a lo largo de los tiempos. Se cree que Pytho fue la serpiente del Jardín del Edén, por medio de la cual el Diablo corrompió a Eva."
+    },
+    {
+     "p" : "Belial, Comandante de los Vasos de Iniquidad, llamado también Beliar, es mencionado en el Deuteronomio, los Jueces y 1 Samuel como el espíritu del odio, el engaño y el error, y recibe el título de Príncipe de las Tinieblas. Hace las veces de prelado del Infierno, ha sido equiparado con el Anticristo y vinculado con los horrores de Sodoma y Gomorra."
+    },
+    {
+     "p" : "Dumah, Jefe de los Vengadores del Mal, es llamado el Ángel del Silencio de la Muerte, y es jefe de las miríadas de demonios del Infierno encargados del castigo de las almas de los pecadores. Se dice que es un ángel de mil ojos armado con una vara de fuego."
+    },
+    {
+     "p" : "Semyaza es el Jefe de los Embaucadores, y es el primero entre los impíos Grigori, corrompidos por las tentaciones de la carne. Él y sus compinches fueron los responsables de enseñar a la humanidad los secretos de los Poderes Infernales, y es conocido por varios otros nombres, como Azazael y Uzza."
+    },
+    {
+     "p" : "Meririm, Príncipe de las Potencias Aéreas, señor del trueno y el relámpago en el infierno, es llamado el demonio meridiano, representado por el aire hirviente del ecuador."
+    },
+    {
+     "p" : "Abaddon, de las Furias, es el «ángel del abismo» nombrado en el Libro del Apocalipsis (capítulo 9, versículo 10); cuando suene la quinta trompeta, saldrá del Infierno y destruirá a la humanidad. Los griegos lo conocían como Apolión, que, como Abaddon, significa «el Destructor»."
+    },
+    {
+     "p" : "Astaroth, Príncipe de los Ángeles Acusadores, fue en otro tiempo un serafín, y ahora es un poderoso señor del Infierno y uno de los pocos que se ha permitido ser invocado en la Tierra. Se manifiesta como un hermoso ángel a lomos de un dragón, con una víbora en la mano derecha. Es el Primer Ministro del Infierno y cofirmante de todos los pactos diabólicos."
+    },
+    {
+     "p" : "Ashmodai y Lilith, el Rey y la Reina de los Tentadores, comparten el liderazgo del noveno orden. Lilith fue la concubina de Adán tras su expulsión del Edén, y por medio de él dio a luz a las hordas de tentadores y espíritus malignos. Lilith es representada como una mujer desnuda cuyo cuerpo termina en cola de serpiente, y es enemiga de los niños pequeños. Ashmodai (llamado también Asmodeo) fue el mayor de los hijos de Adán y Lilith, y desde entonces ha ascendido hasta ser el líder del orden en el que nació. Adopta una forma parecida a la de su madre y esposa, aunque alada y de aspecto terrible."
+    }
+   ],
+   "n" : "La caída de los ángeles y los Electores del Infierno"
+  },
+  {
+   "id" : "b-demonios",
+   "bloques" : [
+    {
+     "h" : "Capítulo cuatro: Las legiones infernales"
+    },
+    {
+     "p" : [
+      "Toda la tierra ha sido corrompida por las obras de Azazel: a él atribuye todo pecado.",
+      "— 1 Enoc 10:12"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "Este capítulo describe la naturaleza de la existencia demoníaca, las capacidades y debilidades de tales criaturas, y sus objetivos y designios en la tierra. Toda criatura con una puntuación de Poder Infernal puede llamarse con propiedad demonio, aunque suele distinguirse entre los «verdaderos demonios», que han hecho una elección racional por el mal, y las «criaturas infernales» como las Bestias corruptas, que, privadas de intelecto, fueron hechas malvadas en lugar de elegir serlo."
+    },
+    {
+     "c" : "¿Qué son los demonios?"
+    },
+    {
+     "caja" : "",
+     "p" : [
+      "Revestíos de la armadura de Dios, para poder resistir las estratagemas del diablo. Pues no tenemos que luchar contra la sangre y la carne, sino contra los principados angélicos, las autoridades angélicas, los potentados de las tinieblas de este mundo, las fuerzas espirituales del mal en las regiones celestes.",
+      "— Efesios 6:11–12"
+     ]
+    },
+    {
+     "p" : "Los demonios son criaturas nativas del Reino Infernal, aunque algunos tienen su origen último en el reino mundano (los fantasmas infernales) o incluso en el Reino Divino (los ángeles caídos). Los demonios no solo son los atormentadores de los espíritus de los condenados en el Infierno, sino que ellos mismos sufren los tormentos del fuego del infierno, como castigo por su rebelión contra Dios. Este castigo perdura incluso cuando abandonan los confines del Infierno y vagan por la tierra. Tras el Juicio Final no se les permitirá volver a salir de los confines del Infierno, sino que quedarán plenamente encarcelados por toda la eternidad."
+    },
+    {
+     "p" : "Los demonios no tienen un único origen. Algunos ángeles —los más poderosos príncipes del mal— se unieron a Lucifer en su rebelión original y cayeron al abismo sin fondo del Infierno con su soberano. Más ángeles (los Vigilantes) se sumaron a las filas de los caídos cuando cohabitaron con la humanidad y fueron corrompidos por el Diablo. Estos dos grupos de ángeles son los demonios celestiales: los que habitaron en otro tiempo el Cielo, pero eligieron rechazarlo. Este es ya un grupo cerrado: todos los ángeles han tomado ya su decisión de permanecer en el Cielo. En cambio, los demonios terrestres nunca conocieron el Cielo; son fantasmas infernales o descendientes de demonios. Las leyendas dicen que, después de que Adán y Eva fueran expulsados del paraíso, Adán tomó por consorte a la demonia Lilith, y de esta pareja nacieron muchos demonios terrestres. Otros más nacieron de mujeres mortales cuando los Vigilantes cayeron en desgracia, y aún más demonios han resultado de la cópula entre demonios, y entre demonios y humanos. Las almas condenadas que logran volver a la Tierra para atormentar a los pecadores se cuentan también entre los demonios terrestres. Otro grupo más podrían ser los «ángeles Infernales», que afirman ser ángeles que trabajan en el Infierno por orden de Dios, aunque quienes estudian el saber demoníaco están divididos sobre si estos seres sirven de verdad a Dios o al Diablo. No hay diferencias funcionales entre ninguno de estos grupos."
+    }
+   ],
+   "pags" : "28",
+   "n" : "Qué son los demonios"
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "La forma espiritual de un demonio"
+    },
+    {
+     "p" : "Cuando los demonios cayeron de la gracia de Dios, fueron arrojados al mundo mundano y sus cuerpos angélicos, antes puros, fueron imbuidos de mortalidad. Dejaron de ser seres solo de espíritu, eternos e inmutables. En cambio, se convirtieron en seres con un pie en el mundo espiritual y otro en el material, y padecieron los peligros de una forma mortal. Por eso es posible que un demonio muera, algo imposible para la raza angélica de la que proceden. Las mismas reglas se aplican a todos los demonios terrestres, que tienen la misma dualidad de espíritu y materia que los demonios celestiales."
+    },
+    {
+     "p" : "Sin embargo, los demonios tienen varias ventajas sobre la mayoría de los habitantes del mundo. Todos los demonios (salvo los fantasmas infernales, véase más adelante) pueden adoptar una forma espiritual o una forma física; en la primera están desligados de los efectos del tiempo, pero necesitan la segunda para interactuar con el mundo físico. La forma espiritual de los demonios es tan tenue y enrarecida que normalmente la humanidad no puede percibirla. No es solo que los demonios no puedan verse; no son perceptibles por la vista, el oído, el olfato, el tacto ni el gusto, aunque las Habilidades Sobrenaturales como la Segunda Vista sí pueden percibirlos. Algunos animales poseen esta capacidad de forma natural y reaccionan con fuerza ante la presencia de demonios."
+    },
+    {
+     "p" : "La forma espiritual de un demonio puede compararse con un humo invisible o con un olor (aunque solo por analogía; no les afecta la Forma Auram). Carece de fuerza para ejercer presión sobre ningún objeto físico; por ello, los demonios no pueden manipular la materia mientras tienen esta forma. Los objetos que se mueven hacia el espacio que ocupa un demonio lo empujan a un lado, pero las barreras físicas no suponen ningún obstáculo para ellos. Al estar compuestos de sustancia espiritual y no de materia elemental, los demonios espirituales no se ven afectados por la fuerza centrípeta que mantiene los objetos densos unidos al suelo; por eso su modo habitual de desplazarse es volar, y los demonios espirituales pueden viajar diez veces más rápido que un humano. Los demonios espirituales no pueden sufrir heridas por ningún medio no sobrenatural, aunque sí padecen los penalizadores por heridas que hayan acumulado por magia, o mientras estaban en forma física (véase La forma física de un demonio, más adelante). Los demonios espirituales solo pueden interactuar con las cosas y los seres que los rodean mediante el uso de sus Poderes."
+    },
+    {
+     "p" : "Mientras son espirituales, los demonios no se ven afectados por el paso del tiempo. No envejecen, pero tampoco se recuperan de las lesiones que hayan sufrido. Deben adoptar una forma sólida y esperar el tiempo correspondiente si quieren librarse del daño físico. Sin embargo, los demonios, en cualquiera de las dos formas, pueden recuperar puntos de Poder. Los demonios en su forma espiritual poseen los cinco modos de sensación de los demás seres físicos, pero también pueden percibir a los seres espirituales como si tuvieran la Habilidad Segunda Vista, usando su total de Percepción + Alerta. Un demonio en forma espiritual solo puede ser destruido por efectos que agoten su Poder Infernal (como los hechizos Perdo Vim); cuando su Poder se disipa por completo, está muerto, desaparecido para siempre. Su alma entra en el Infierno como una de las condenadas, para no volver jamás a la tierra."
+    },
+    {
+     "c" : "La forma física de un demonio"
+    },
+    {
+     "p" : "La mayoría de los demonios (tanto los celestiales como los terrestres, pero no los fantasmas infernales) pueden coagular su sustancia en una forma sólida mediante la manifestación de un Poder común a todos los demonios. En esta forma son tan materiales y sustanciales como cualquier otro objeto. Esto permite al demonio interactuar con otra materia, pero también lo hace vulnerable a ella; en esta forma puede herir, pero también ser herido. Los demonios adoptan esta forma para comer, beber y fornicar con la humanidad, cosas en las que algunos de ellos encuentran gran placer. Esta forma suele ser también mejor que la espiritual para tentar a la humanidad. Solo mientras tiene esta forma está un demonio sujeto al tiempo, por lo que tienen que adoptarla para curar sus heridas. Mientras son físicos, los demonios no sufren el envejecimiento natural y, por tanto, no mueren de viejos. Sin embargo, un demonio es susceptible a formas no naturales de envejecimiento, como los hechizos o los Poderes Sobrenaturales. La materia que compone el cuerpo físico del demonio no le pertenece, sino que simplemente es «tomada prestada» del universo; por tanto, los demonios no generan Conexiones Arcanas de ningún tipo a partir de estos cuerpos."
+    },
+    {
+     "p" : "Los demonios normalmente solo pueden crear un único cuerpo físico de apariencia fija. Solo si tienen un Poder que les permita manifestar una forma distinta, o cambiar de forma la actual, pueden aparecer de manera diferente a la descrita."
+    },
+    {
+     "p" : "Los demonios en forma física pueden ser destruidos. Si se les ataca físicamente, con armas o con hechizos que causan daño, mientras están en su forma física, pueden ser muertos como cualquier ser sobrenatural, y es el demonio el que muere, no solo su forma física. El alma demoníaca se dirige directamente al Infierno como todas las almas condenadas, para ser torturada allí por la eternidad. En este caso queda un cadáver, que a menudo contiene vis (normalmente un peón por cada magnitud de Poder Infernal). La forma física de un demonio no posee ninguna resistencia especial a determinados tipos de daño (por ejemplo, el fuego o la enfermedad) salvo que se mencione expresamente en la descripción de la criatura. Sin embargo, al ser enteramente artificial, el cuerpo no tiene necesidades de alimento y no necesita comer ni beber (aunque sí necesita respirar)."
+    }
+   ],
+   "id" : "b-formas",
+   "pags" : "28-29",
+   "n" : "Forma espiritual y forma física del demonio"
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Rasgos demoníacos"
+    },
+    {
+     "caja" : "",
+     "p" : [
+      "Porque esos tales son falsos apóstoles, obreros engañosos, que se disfrazan de apóstoles de Cristo. Y no es de extrañar, pues el mismo Satanás se disfraza de ángel de luz. No es, pues, gran cosa que también sus ministros se disfracen de ministros de justicia; su fin será conforme a sus obras.",
+      "— II Corintios, 11:13–15"
+     ]
+    },
+    {
+     "p" : "Todos los demonios comparten ciertos rasgos, relacionados con su naturaleza y su corrupción innata. Sin embargo, cada orden de demonios comparte además determinadas características, como los niveles máximos de Poder Infernal, los Poderes inherentes y unos Rasgos de Personalidad constantes. Hay que tener en cuenta que los detalles que se dan aquí sirven para ayudar al narrador a crear demonios con los que poner a prueba a sus jugadores; estas reglas no pretenden que los jugadores lleven personajes demoníacos."
+    },
+    {
+     "caja" : "Actualización del bestiario",
+     "p" : [
+      "Debido a las nuevas reglas que se presentan aquí, hay que hacer algunos pequeños cambios en los demonios del capítulo 13 de Ars Magica quinta edición. Esos demonios no siguen necesariamente las reglas de Características que se dan más abajo, por lo que conviene modificarlos para que se ajusten a ellas. Además, hay que asignar cada uno de ellos a uno de los nueve órdenes demoníacos y darle las características generales (Rasgos de Personalidad, Virtudes, Defectos y Poderes) de esos órdenes, así como los Poderes que comparten todos los demonios. Michael es un Tentador cuya Obsesión es Sensible a la burla. Bartholomew es un Espíritu del Engaño con una Obsesión de Avaricia. Aunque Polandrus tiene forma de lobo, no es una Bestia Corrupta, pues posee inteligencia verdadera, de la que carecen esos desdichados. Es, en cambio, una Furia, y su Obsesión es el Secretismo."
+     ]
+    },
+    {
+     "c" : "Rasgos demoníacos comunes"
+    },
+    {
+     "p" : "Todos los demonios poseen al menos 1 punto de Poder Infernal y no pueden estar afiliados ni pertenecer a ningún reino que no sea el Reino Infernal."
+    },
+    {
+     "p" : "Todos los demonios poseen al menos un Rasgo de Personalidad que define el pecado concreto que representan. Este Rasgo puede ser genérico («Orgullo») o específico («Envidia por el color del pelo»), y los demonios poderosos tienden a tener Rasgos más generales."
+    },
+    {
+     "p" : "Ningún demonio es capaz de mostrar por voluntad propia ningún Rasgo de Personalidad virtuoso, aunque quienes pueden controlarlos pueden obligarlos a simular virtud. En concreto, los demonios no pueden mostrar fe, esperanza, caridad, prudencia, templanza, fortaleza ni justicia (véase Los demonios en la saga, más abajo). Un demonio falla automáticamente las tiradas de personalidad (ArM5, página 18) si superarlas le hiciera actuar de manera virtuosa."
+    },
+    {
+     "c" : "Poder demoníaco"
+    },
+    {
+     "p" : "El Poder Infernal de un demonio depende de dos cosas: su orden y su rango. Todos los demonios se dividen en órdenes; convencionalmente hay nueve, a imitación de los nueve coros de ángeles (véase La jerarquía infernal, más abajo, para los detalles de estos órdenes). Los órdenes agrupan a los demonios por su función, pero también por su Poder; los demonios encargados de la corrupción de seres humanos concretos son más débiles que los que tienen naciones enteras bajo su competencia. Sin embargo, existe también un sistema de rango, pues algunos demonios son nombrados (en orden creciente de poder) maestros, señores, duques o príncipes de su orden. Cada rango concede un aumento de Poder Infernal además del asignado por el orden. (En teoría, también es posible que un demonio sea degradado, o incluso despojado de todo rango, y pierda así Poder Infernal.) Estas dos fuentes de Poder Infernal son indistinguibles en juego, pero los rangos más altos son más comunes en los órdenes más poderosos; es rarísimo encontrar a un demonio con poco Poder Infernal que sea además un Príncipe del Infierno."
+    },
+    {
+     "p" : "El Poder Infernal de los nueve órdenes demoníacos, y la frecuencia de los distintos rangos dentro de esos órdenes, son los siguientes:"
+    },
+    {
+     "tabla" : {
+      "t" : "Poder Infernal de los nueve órdenes de demonios y frecuencia de cada rango en ellos (p. 30)",
+      "cab" : [
+       "Orden",
+       "Rango de Poder",
+       "Maestros",
+       "Señores",
+       "Duques",
+       "Príncipes"
+      ],
+      "filas" : [
+       [
+        "Tentadores",
+        "5-20",
+        "inusual",
+        "muy inusual",
+        "imposible",
+        "imposible"
+       ],
+       [
+        "Acusadores",
+        "5-20",
+        "inusual",
+        "inusual",
+        "imposible",
+        "imposible"
+       ],
+       [
+        "Furias",
+        "5-20",
+        "poco común",
+        "inusual",
+        "muy inusual",
+        "imposible"
+       ],
+       [
+        "Potencias Aéreas",
+        "5-25",
+        "poco común",
+        "poco común",
+        "inusual",
+        "muy inusual"
+       ],
+       [
+        "Embaucadores",
+        "5-25",
+        "poco común",
+        "poco común",
+        "inusual",
+        "muy inusual"
+       ],
+       [
+        "Vengadores del Mal",
+        "5-25",
+        "común",
+        "poco común",
+        "inusual",
+        "muy inusual"
+       ],
+       [
+        "Vasos de Iniquidad",
+        "5-30",
+        "común",
+        "poco común",
+        "inusual",
+        "inusual"
+       ],
+       [
+        "Espíritus del Engaño",
+        "5-30",
+        "común",
+        "común",
+        "poco común",
+        "inusual"
+       ],
+       [
+        "Falsos Dioses",
+        "5-30",
+        "común",
+        "común",
+        "común",
+        "poco común"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "El Poder adicional que conceden los títulos se da en la tabla siguiente:"
+    },
+    {
+     "tabla" : {
+      "t" : "Poder Infernal que da cada rango y Reputación equivalente (p. 30)",
+      "cab" : [
+       "Rango",
+       "Poder Infernal adicional",
+       "Puntuación de Reputación equivalente"
+      ],
+      "filas" : [
+       [
+        "Maestro",
+        "+5",
+        "3"
+       ],
+       [
+        "Señor",
+        "+10",
+        "5"
+       ],
+       [
+        "Duque",
+        "+15",
+        "7"
+       ],
+       [
+        "Príncipe",
+        "+20",
+        "9"
+       ]
+      ]
+     }
+    }
+   ],
+   "id" : "b-poder",
+   "pags" : "29-30",
+   "n" : "Rasgos demoníacos y Poder Infernal por orden y rango"
+  },
+  {
+   "n" : "Reputaciones infernales y Jerarquía",
+   "id" : "b-reputacion",
+   "bloques" : [
+    {
+     "c" : "Reputaciones demoníacas"
+    },
+    {
+     "p" : "Además del orden y el rango, los demonios pueden tener también Reputaciones Infernales. Estas Reputaciones son conocidas por otros demonios y por los infernalistas, y representan el poder que se percibe que tiene el demonio en la jerarquía del Infierno. Con frecuencia el rango y la fama van de la mano; la mayoría de los demonios poderosos son conocidos por serlo. Sin embargo, a veces la Reputación de un demonio puede no corresponderse con su Poder Infernal. Esto puede deberse a varias causas. Los demonios son criaturas de engaño, y el poder que dicen tener puede no guardar relación alguna con el que realmente poseen. Las Reputaciones tienden a cambiar con el tiempo a un ritmo distinto del que cambia el poder real del demonio; un demonio celestial que fue una figura importante en la rebelión contra Dios puede tener una gran Reputación, porque los demonios tienen buena memoria, pero poseer en realidad poco rango en el Infierno. O bien un demonio puede evitar deliberadamente ganar una Reputación para poder ocuparse de sus asuntos con la sutileza que da el anonimato. Muchos demonios celestiales reclaman títulos relacionados con el coro angélico al que pertenecieron en origen (véase Realms of Power: The Divine, capítulo 2: Cielo y Tierra)."
+    },
+    {
+     "p" : "Además de las reglas habituales de las Reputaciones (ArM5, páginas 18–19), la puntuación de una Reputación Infernal afecta a la convocación de un demonio por parte de un infernalista (véase el capítulo 11: Ars Goetia, Convocación). La puntuación de Jerarquía de un demonio es la más alta de cualquiera de sus Reputaciones Infernales, incluida la puntuación de Reputación equivalente a cualquier rango que posea el demonio. Así, un demonio con el rango de Señor (equivalente a una Reputación de 5) y una Reputación Infernal de 3 tiene una puntuación de Jerarquía de 5."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "0 – 1",
+        "Tentador de vírgenes, Demonio de las hierbas medicinales, Descubridor de objetos perdidos, Siervo de Lilith"
+       ],
+       [
+        "2 – 3",
+        "Heraldo del Príncipe Astaroth, Barón del Coro de las Potestades, Capitán de 7 Legiones del Infierno, Conocedor de las cosas pasadas"
+       ],
+       [
+        "4 – 5",
+        "Secretario de Lucifer, Marqués del Coro de los Ofanim, Conde del Coro de los Serafines, Comandante de 31 Legiones del Infierno, Demonio de las ciencias"
+       ],
+       [
+        "6 – 7",
+        "General de las Legiones del Infierno, Portaestandarte de Lucifer, Duque del Coro de los Ángeles, Cofirmante de pactos"
+       ],
+       [
+        "8 – 9",
+        "Primer ministro del Infierno, Rey del Norte, Príncipe del Coro de los Tronos, Demonio de Francia"
+       ]
+      ],
+      "t" : "Reputaciones infernales de ejemplo (p. 31)",
+      "cab" : [
+       "Reputación",
+       "Ejemplo"
+      ]
+     }
+    }
+   ],
+   "pags" : "30-31"
+  },
+  {
+   "n" : "Características y Tamaño del demonio",
+   "pags" : "31",
+   "id" : "b-caract",
+   "bloques" : [
+    {
+     "c" : "Características demoníacas"
+    },
+    {
+     "p" : "Los demonios han perdido el estado de inteligencia pura que poseen los ángeles y, en cambio, están encadenados a su intelecto y obligados a recurrir a la razón en lugar de la sabiduría. Por eso suelen tener Características físicas (Fuerza, Vitalidad, Destreza y Rapidez) más altas que las mentales (Inteligencia, Percepción, Presencia y Comunicación). Cuanto más poderoso es un demonio, más desproporcionadas son sus Características físicas respecto a las mentales, y los demonios poderosos no son necesariamente más listos que sus congéneres más débiles. Los demonios disponen de un número de puntos de Característica igual a su Poder Infernal con los que comprar sus Características físicas. También pueden tomarse puntos negativos para ganar el mismo número de puntos positivos, pero el valor mínimo de cualquier Característica física es igual a (Poder Infernal / 5) – 10. No hay puntuación máxima de Característica para un demonio, ni hace falta ninguna Virtud o Defecto para tener Características extremas. Usa la tabla de avance de Artes (ArM5, página 32) para determinar el coste de las Características por encima de +3. Las Características no físicas se compran normalmente con hasta 7 puntos, aunque los demonios especialmente poderosos tienen más de 7 puntos para gastar en estas cuatro Características."
+    },
+    {
+     "f" : "Puntos de Características físicas del demonio: Poder Infernal"
+    },
+    {
+     "f" : "Puntos de Características mentales del demonio: 0 – 7 (posiblemente más para los demonios poderosos)"
+    },
+    {
+     "f" : "Puntuación mínima de Característica física del demonio: (Poder Infernal / 5) – 10"
+    },
+    {
+     "p" : "El Tamaño del demonio viene determinado por su forma física y no siempre está asociado con su poder; es más probable que represente su papel en la corrupción o el tormento de la humanidad."
+    }
+   ]
+  },
+  {
+   "n" : "Poderes de todos los demonios: Coagulación, Obsesión y Visión",
+   "id" : "b-poderes",
+   "bloques" : [
+    {
+     "c" : "Poderes demoníacos"
+    },
+    {
+     "p" : "Todos los demonios tienen los siguientes Poderes:"
+    },
+    {
+     "p" : "Coagulación, 1 punto por cada 10 de Poder (o fracción), Iniciativa –1, Corpus: Este Poder permite a los demonios fabricar un cuerpo sólido a partir de la materia ambiental e informe del universo. Solo pueden tomar con este Poder una única forma concreta (la que se describe en Apariencia en las estadísticas del demonio), salvo que tengan otro Poder que les permita alterarla. Manifestar una forma física lleva un asalto por cada punto de Poder Infernal que posea el demonio; los que tienen un Poder Infernal elevado tienen más fuerza para reunir la materia y obligarla a tomar forma sólida. El demonio puede poner fin a este efecto en cualquier momento, permitiendo que su cuerpo se vuelva más fino y enrarecido, y regresar a su estado natural. La disolución de la forma sólida es casi instantánea y solo exige un asalto de concentración al demonio, aunque esta concentración puede ser interrumpida (usa las reglas de Concentración, ArM5, página 82)."
+    },
+    {
+     "p" : "Las estadísticas de juego de un demonio no cambian, esté en su forma física o en su forma espiritual, aunque un demonio en forma espiritual no puede usar sus Características físicas. Este Poder no puede ser un efecto de Corpus si el cuerpo del demonio es por naturaleza de otra sustancia, como una compuesta de materia elemental, o si tiene forma de animal. En tierras cristianas, los demonios se ven obligados a abandonar su forma coagulada el Sábado Santo (véase Limitaciones religiosas de los demonios, más abajo)."
+    },
+    {
+     "p" : "Obsesión, 1–3 puntos, Iniciativa –5, Vim: Todo demonio posee un pecado concreto —llamado su Rasgo de Obsesión— que puede intentar imponer a un mortal siempre que este se entregue a un pecado venial. Un demonio solo puede usar este Poder cuando hay una grieta en la armadura de la virtud; es decir, cuando una persona se entrega a pensamientos u obras pecaminosos. En esos momentos, el demonio puede imponer su Rasgo de Obsesión si penetra la Resistencia Mágica. La víctima es asaltada por pensamientos pecaminosos y adquiere un Rasgo de Personalidad que los representa, con una puntuación igual al número de puntos de Poder gastados por el demonio (máximo 3). Cuando a la víctima se le presenta la próxima ocasión de actuar según el Rasgo de Obsesión, el jugador de la víctima debe hacer una tirada simple y sumarle el Rasgo de Obsesión; el resultado debe ser inferior a una tirada simple + cualquier otro Rasgo de Personalidad opuesto adecuado para resistir con éxito los impulsos. (Un segundo rasgo similar al impuesto puede actuar en cambio como penalizador.) Si falla la tirada de Obsesión, el Poder del demonio ha fallado y el Rasgo de Obsesión se pierde. Si la tirada de Obsesión es más alta, la víctima cede al pecado y adquiere permanentemente el Rasgo de Obsesión a +1 (o lo aumenta en uno si ya lo poseía). Cualquier nueva caída en este rasgo cuenta como pecaminosa, y no como una acción forzada por un demonio."
+    },
+    {
+     "p" : "Cada demonio solo puede infligir ciertos rasgos, que representan su papel concreto en la corrupción de la humanidad; se enumeran entre los Poderes de la criatura. Debido a su baja Iniciativa, es raro que los demonios usen este Poder en combate físico."
+    },
+    {
+     "p" : [
+      "Bartholomew (ArM5, página 197) tiene el Rasgo de Obsesión de Avaricia. Ve a una monja que recoge limosnas para un orfanato y choca con ella a propósito en la calle. El arrebato de ira de la monja ante su aparente torpeza le da a Bartholomew la puerta que necesita, e impone el rasgo sobre ella, gastando tres puntos de su reserva de Poder. Cuando más tarde ese día la monja cuenta sus dineros, tiene la ocasión de actuar según la codicia inducida por el demonio, así que se ve obligada a hacer una tirada de personalidad de Avaricia. Saca un 5, +3 por el Rasgo de Obsesión, para un total de 8. Su dado opuesto es solo un 6, pero tiene además el Rasgo de Personalidad Generosa, para un total de 9. Resiste el impulso de robar y resuelve rezar con más fervor, horrorizada de haber siquiera considerado semejante acto.",
+      "Al día siguiente, Bartholomew observa a un preboste que esquilma a su señor en impuestos, y le impone su rasgo de Avaricia, gastando de nuevo tres puntos. Al preboste se le presenta de inmediato la ocasión de ser aún más ladrón, así que debe hacer una tirada. Saca un 3 y le suma el Rasgo de Obsesión de +3, para un total de 6. El dado opuesto, un 6, se ve penalizado por el propio Rasgo de Personalidad Codicioso +1 del preboste, y así este roba a su señor incluso más dinero del que pensaba. El rasgo Codicioso del preboste sube a +2, y Bartholomew toma nota de volver por aquí pronto."
+     ],
+     "caja" : "Ejemplo de Obsesión"
+    },
+    {
+     "p" : "Visión, 1 o 5 puntos, Iniciativa +0, Mentem: Este Poder permite a un demonio aparecer en los sueños de un objetivo dormido (en cuyo caso cuesta 1 punto) o hacer que el objetivo experimente un sueño o una visión estando despierto (en cuyo caso cuesta 5 puntos). Un demonio no puede cambiar de golpe un sueño de manera sustancial, sino que lo retuerce poco a poco para que adquiera un tono más oscuro y aterrador, y puede hablar a través de cualquier figura del subconsciente de la víctima. Un sueño en vigilia es más evidente: la víctima sufre una alucinación inmediata y poderosa de lo que el demonio desee. Puede ser tan aterradora que la víctima quede aturdida durante un asalto y deba hacer una tirada de personalidad de Valiente contra un Factor de Dificultad de 9, o tener una reacción extrema, como arcadas, convulsiones o terror abyecto. Esta es la única manera en que un demonio espiritual puede comunicarse con los mortales."
+    }
+   ],
+   "pags" : "31-32"
+  },
+  {
+   "n" : "Posesión",
+   "bloques" : [
+    {
+     "p" : "Muchos demonios (aunque no todos) tienen también el siguiente Poder:"
+    },
+    {
+     "p" : "Posesión, puntos variables, Iniciativa +2, Mentem: Para poseer a un ser humano, el demonio puede gastar cualquier número de puntos de su reserva de Poder para crear una reserva de Poder de Posesión; esos puntos entran realmente en la criatura poseída y el demonio no los regenera hasta que termina la posesión. Cuanto más Poder gasta para usar este Poder, más puede hacer el demonio con su huésped (también llamado energúmeno), pero más débil es la Penetración. Si este Poder vence la resistencia del objetivo, la víctima queda poseída por el demonio y cae bajo su control directo. Si el demonio emplea en una posesión toda su reserva de Poder actual, su forma espiritual entra de hecho en la víctima y reside en su interior (lo que le obliga a perder cualquier forma física). Como alternativa, un demonio puede dividir su conciencia colocando en la víctima solo una parte de su Poder, lo que permite que esa parte posesora actúe con independencia del resto (que permanece en forma espiritual o física). En esta situación, las partes separadas de la conciencia del demonio solo pueden comunicarse la información aprendida desde la división cuando están a la vista unas de otras; en caso contrario, deben considerarse copias independientes de la mente del demonio."
+    },
+    {
+     "p" : "El demonio puede usar cualquiera de sus Poderes para los que tenga puntos suficientes en su reserva de Poder de Posesión, pero estos puntos no se regeneran hasta que termina la posesión. El demonio puede optar por extender su poder sobre su huésped para darle Resistencia Mágica igual al Poder de Posesión; si lo hace, el huésped queda excluido de las protecciones contra seres sobrenaturales igual que si fuera el propio demonio. Lo mismo ocurre si el huésped se encuentra bajo los efectos de uno de los Poderes del demonio. En todas las demás situaciones, el demonio puede «esconderse» dentro del huésped y atravesar esas protecciones con impunidad."
+    },
+    {
+     "p" : "Si el demonio intenta obligar a la víctima a actuar contra su naturaleza, o a usar alguno de los propios Poderes Sobrenaturales del energúmeno, debe gastar puntos de su reserva de Poder de Posesión. Un Poder Sobrenatural (incluido lanzar hechizos) exige 1 punto de Poder por magnitud (para un hechizo o efecto similar); 1 punto de Poder por cada punto de una Habilidad Sobrenatural (como Fascinación); o tantos puntos de Poder como haya gastado el energúmeno. Una acción cuestionable que sea contraria a la naturaleza del huésped exige que el demonio supere la tirada de Rasgo de Personalidad del poseído con un dado de estrés + los puntos de Poder gastados. El narrador puede aplicar un modificador a la tirada de Rasgo de Personalidad según la naturaleza de la orden. Con el tiempo, el ejercicio del Poder de Obsesión del demonio sobre el huésped puede reducir su resistencia a esas acciones cuestionables. Hay que tener en cuenta que el uso de un Poder Sobrenatural puede ser también contrario a la naturaleza de la víctima, en cuyo caso deben pagarse ambos costes."
+    },
+    {
+     "p" : "Cuando la reserva de Poder de Posesión colocada en la víctima llega a cero, la posesión termina. Obsérvese que un ser puede ser poseído con tan solo 1 punto de Poder, siempre que el demonio no quiera hacer demasiado con su huésped. Además, un demonio puede poseer a más de un huésped simultáneamente y dirigir a cada uno de forma independiente. Pueden usarse hechizos de Vim sobre el energúmeno para que el objetivo sea el demonio y no el huésped; estos deben vencer el Poder Infernal del demonio de la manera habitual, pero drenan la reserva de Poder de Posesión, no el Poder Infernal (véase el capítulo 12: Magia negra, Caza de demonios)."
+    }
+   ],
+   "id" : "b-posesion",
+   "pags" : "32-33"
+  },
+  {
+   "pags" : "33",
+   "bloques" : [
+    {
+     "c" : "Los demonios y la magia"
+    },
+    {
+     "p" : "La magia hermética no puede atravesar ningún engaño producido por un demonio, aunque otras variedades de Poderes Sobrenaturales (en especial los Poderes Divinos) pueden muy bien lograrlo. La mentira de un demonio no se detecta con El gélido aliento de la mentira, una ilusión demoníaca no se revela como falsa con Discernir las imágenes de verdad y falsedad, y un demonio que ha cambiado de forma parece una criatura mundana si se usa Ver la forma verdadera. Aunque un magus lance un hechizo de compulsión sobre un demonio, no puede obligarlo a decir la verdad. Esta «protección» frente a las magias que revelan la verdad no requiere un engaño activo por parte del demonio; la presencia del Poder Infernal de un demonio es invisible para la magia hermética, igual que el hedor del Infierno en sus Poderes Infernales. Sin embargo, solo los Poderes Infernales usados por demonios son inmunes a la detección; el uso de Poderes Infernales por humanos puede detectarse con magia hermética."
+    },
+    {
+     "p" : "El Factor de Dificultad de la Habilidad Clarividencia para detectar cosas invisibles por naturaleza (como los espíritus) es normalmente 9. Sin embargo, el engaño de los demonios es tal que este Factor de Dificultad aumenta en la magnitud de su Poder. Si esta Habilidad procede de fuentes no Divinas, puede que no atraviese en absoluto las ilusiones creadas por demonios; en el caso de una Clarividencia de origen Divino, se usa el Factor de Dificultad normal de 6 + la magnitud del Poder para atravesar estos engaños."
+    },
+    {
+     "p" : "Un magus hermético debe ser capaz de percibir a su objetivo para afectarlo (ArM5, página 80; Límites de las Conexiones Arcanas), y un demonio en su forma espiritual no puede percibirse por medios mundanos ni tampoco mediante magia hermética, debido a su engaño inherente. Si se puede engañar a un demonio espiritual para que use sus Poderes Sobrenaturales (y el magus es capaz de detectar el efecto del Poder sin usar magia hermética), entonces el magus puede tomarlo como objetivo de sus hechizos. En caso contrario, debe recurrir a otros recursos, como Clarividencia, Sentir lo santo y lo profano, o Poderes Divinos (propios o ajenos) para revelar al demonio."
+    },
+    {
+     "p" : "Los demonios pueden repelerse con la Forma que figura junto a su Poder Infernal y, si están en forma física, pueden verse afectados por magias correspondientes a esa Forma. Así, además del hechizo de Rego Vim Protección contra demonios, que afecta a todos los demonios, existen Protección contra demonios animales (Rego Animal), Protección contra demonios acuáticos (Rego Aquam), etcétera. Los demonios son en su mayoría seres inteligentes y también pueden ser objetivo de hechizos de Mentem."
+    },
+    {
+     "p" : "El Poder Infernal de un demonio puede manipularse con el Arte de Vim. Los demonios pueden ser atacados, en cualquiera de sus formas, con hechizos de Perdo Vim como El olvido eterno del demonio (o sus equivalentes no herméticos), suponiendo que el objetivo haya sido percibido. El Poder Infernal del demonio se reduce con un lanzamiento con éxito de este hechizo, y el demonio pierde además todos los puntos de su reserva de Poder que excedan su Poder Infernal reducido. A medida que se reduce el Poder Infernal del demonio, los hechizos de Perdo Vim posteriores penetran con más facilidad y tienen mayor efecto. El cuerpo del demonio se va erosionando de verdad con estas magias, y un demonio reducido a un Poder Infernal de cero queda destruido, sin dejar tras de sí ningún cadáver (y, por tanto, ninguna vis). Los demonios, ya sea en forma espiritual o física, pueden ser atacados con estos hechizos y el resultado es el mismo."
+    },
+    {
+     "p" : "Todos los demonios son totalmente inmunes a la magia que los obligue a actuar de manera contraria a sus Rasgos de Personalidad."
+    },
+    {
+     "p" : "Los demonios pueden ser convocados y obligados mediante magia hermética, aunque el Juramento de Hermes lo prohíbe expresamente. Conocer un hechizo que convoque u obligue a un demonio es motivo de expulsión de la Orden y de una Marcha de magos (véase el capítulo 12: Magia negra)."
+    }
+   ],
+   "id" : "b-magia",
+   "n" : "Los demonios y la magia"
+  },
+  {
+   "n" : "Debilidades demoníacas y limitaciones religiosas",
+   "pags" : "33-34",
+   "bloques" : [
+    {
+     "c" : "Debilidades demoníacas"
+    },
+    {
+     "p" : "Todos los demonios son vulnerables a las expresiones del poder de Dios, ya sean los sacramentos de una fe, las plegarias de fieles devotos o las reliquias de los santos. Las reliquias, como objetos supremamente sagrados, son anatema para los demonios. Todas ellas tienen un Poder llamado Azote de lo Infernal, que hace que irradien un aura sobre un área con un radio igual a su Poder Divino (es decir, su puntuación de Fe multiplicada por diez) en pies. Los demonios solo pueden entrar en esta aura si su Poder Infernal supera el Poder Divino, e incluso si logran estar dentro de ella, sufren cada asalto un número de puntos de daño igual al Poder Divino de la reliquia, abrasados por el fuego sagrado que emana de ella (este daño puede absorberse con normalidad). Para más información sobre las reliquias, véase Realms of Power: The Divine, página 43. Un personaje que tenga un foco para sus plegarias (como un rosario, una filacteria o similar) y que invoque con éxito la ayuda de Dios para derrotar a un demonio (véase Realms of Power: The Divine, página 41) obtiene el doble del bono habitual. Cualquier objeto que sea parte intrínseca del culto divino, pero que no sea en sí mismo una reliquia (como la biblia de una iglesia, la Hostia o los rollos de la Torá), es una Vulnerabilidad (véase más abajo) de todos los demonios."
+    },
+    {
+     "p" : "Todos los demonios tienen una debilidad adicional e individual. Estas pueden poner límites a lo que un demonio puede o no puede hacer (en cualquier forma), o bien causar heridas en algunas circunstancias, en cuyo caso solo se ve afectada la forma física. Un personaje con Conocimiento del Poder Infernal que haya tenido alguna exposición previa a conocimientos sobre un demonio dado (por ejemplo, mediante el estudio de un catálogo de demonios) puede hacer una tirada para determinar si ha averiguado la debilidad de ese demonio; es una tirada de Inteligencia + Conocimiento del Poder Infernal contra un Factor de Dificultad de 9 + (Poder / 5). Resta 3 al Factor de Dificultad si el demonio es miembro de una familia, pues todos los miembros de una familia comparten la misma debilidad. Si falla, el personaje no conoce la debilidad de ese demonio, pero puede intentar descubrirla de nuevo cuando aumente su puntuación en Conocimiento del Poder Infernal."
+    },
+    {
+     "p" : "Las debilidades deben elegirse de la lista siguiente:"
+    },
+    {
+     "l" : [
+      "Material o circunstancia aborrecidos: El demonio no soporta un tipo concreto de objeto o sustancia, o una circunstancia concreta. Puede ser un material común como la luz, la sal o el ajo (para los demonios débiles), o algo razonablemente poco común, como herraduras de hierro, objetos a los que se ha dado nombre o amuletos de madera de serbal, para los demonios más poderosos. El material o la circunstancia no inflige ningún daño real, pero si algo así llega a la presencia del demonio, este debe huir o bien gastar un punto de Confianza para permanecer dos minutos. Si no puede hacer ninguna de las dos cosas, un alma valiente o temeraria puede llegar a cerrar un pacto con el demonio aprovechando la ventaja obtenida. Un demonio en presencia de su Material o Circunstancia aborrecidos no puede recuperar los puntos de Poder gastados. Esta debilidad afecta a los demonios tanto en forma espiritual como física, pero los demonios que poseen a un humano resisten mejor sus debilidades y pueden hacer una tirada de Vitalidad contra un Factor de Dificultad de 6 para permanecer en presencia del material aborrecido. Si falla la tirada, el demonio debe hacer que su huésped huya o, si esto no es posible, poner fin a la posesión y huir él mismo.",
+      "Compulsión: El demonio se ve obligado a contar objetos esparcidos al azar; si, por ejemplo, se derrama un tarro de judías en el camino de este demonio, debe contar todas y cada una antes de poder avanzar. Los objetos deben esparcirse a propósito a la vista del demonio para estorbarlo.",
+      "Lo ordenado: El demonio no tiene poder sobre nada que esté sellado, contado, medido o atado. No puede abrir recipientes sellados, robar grano de una fanega (aunque sí puede falsear el pesaje en primer lugar), etcétera. Muchos demonios de la tradición judía tienen esta limitación.",
+      "Grupo protegido: El demonio no puede actuar directamente contra un grupo concreto y razonablemente común de personas. Puede que no pueda afectar a los niños, a los hombres con barba o a las mujeres musulmanas. Ninguno de sus Poderes Sobrenaturales funciona sobre ese grupo y, si se enfrenta a él en combate, solo puede defenderse. Una persona que no es miembro del grupo protegido está a salvo del demonio si permanece dentro de un grupo definido de al menos otras nueve personas protegidas del demonio. Del mismo modo, dos personas vulnerables pueden ocultarse en un grupo de veinte en total, y así sucesivamente.",
+      "Agua corriente: El demonio no puede cruzar agua corriente. Debe ser agua fresca que brote directamente del interior de la tierra: el agua derramada de una jarra no lo detendrá.",
+      "Vulnerabilidad: Una sustancia determinada (véase Material aborrecido para ejemplos apropiados) causa una Herida Leve al demonio con solo tocarlo. Cuanto más poderoso es el demonio, más rara debe ser esta sustancia. Cualquier arma hecha del material al que el demonio es vulnerable le inflige una Herida Leve con un ataque con éxito, además del daño que cause el ataque, incluso si la absorción del demonio absorbe todo el resto del daño. La luz es una Vulnerabilidad común de los demonios débiles."
+     ]
+    },
+    {
+     "p" : [
+      "En tierras cristianas, todos los demonios se ven obligados a abandonar su forma física al amanecer del Sábado Santo (el día entre el Viernes Santo y el Domingo de Pascua); además, ningún demonio puede gastar puntos de Poder desde ese momento hasta el ocaso del Domingo de Pascua. Es un recordatorio de la victoria de Cristo sobre Satanás y de su posterior descenso al Infierno para llevar la buena nueva a las almas allí atrapadas.",
+      "En el caso de las familias judías, si todos los pecados cometidos durante el año anterior por los adultos del hogar son expiados y perdonados en los cinco días que van entre las festividades de Yom Kippur y Sukkot (en septiembre–octubre), entonces todos los demonios que estén afectando a su familia deben huir del hogar y no regresar durante un año.",
+      "Ningún demonio puede usar Poder Infernal alguno para afectar directamente a un musulmán que haya completado el hajj (la peregrinación a La Meca) en el último año. El hajj debe realizarse debida y devotamente para conceder esta inmunidad."
+     ],
+     "caja" : "Limitaciones religiosas de los demonios"
+    }
+   ],
+   "id" : "b-debilidades"
+  },
+  {
+   "n" : "Nombres verdaderos",
+   "pags" : "34-35",
+   "id" : "b-nombres",
+   "bloques" : [
+    {
+     "c" : "Nombres verdaderos"
+    },
+    {
+     "p" : "Los demonios, como los ángeles, tienen nombres secretos que actúan como conexión mística con su esencia espiritual. Nombres como Adramelech, Nithael y Polandrus son solo los nombres comunes de los demonios; estos nombres secretos requieren una fórmula especial de extrañas invocaciones y gestos que lleva solo unos instantes recitar, pero que es muy difícil de aprender. Estos rituales poco habituales se llaman Nombres verdaderos."
+    },
+    {
+     "p" : "Dado que los ángeles y los demonios no tienen cuerpo físico, los Nombres verdaderos son la única forma de Conexión Arcana con ellos que los magi, infernalistas u otros personajes pueden obtener. Esto hace que los Nombres verdaderos sean muy valiosos para quienes desean convocar demonios, así como para quienes desean destruirlos, pues su duración es indefinida y dan al personaje un bono de +5 al Multiplicador de Penetración al penetrar la Resistencia Mágica de una criatura Infernal."
+    },
+    {
+     "p" : "Hay muchos grimorios por toda la Europa Mítica que describen los Nombres verdaderos de demonios, y los personajes pueden aprender también Nombres verdaderos de otros personajes versados en los poderes del Reino Infernal. Para representar este conocimiento, los personajes pueden convertir experiencia en Conocimiento del Poder Infernal en habilidades similares a hechizos, cada una de las cuales se llama «Nombre verdadero de (Ser)». Cada Nombre verdadero cuesta 5 puntos de experiencia, y estos puntos pueden proceder de Práctica, Exposición o Aventura, o de cualquier Total de Avance dedicado por completo a Conocimiento del Poder Infernal. Se puede gastar experiencia en varios Nombres verdaderos en una misma estación, y siempre se recibe 1 punto de experiencia gratuito en Conocimiento del Poder Infernal cuando un personaje aprende por completo el Nombre verdadero de un demonio."
+    },
+    {
+     "p" : "Ejemplo: Moratamis de Guernicus ha encontrado un libro sobre Conocimiento del Poder Infernal que incluye instrucciones para convocar a Gaap, un Príncipe demonio. Sospechando que algún día se encontrará con este demonio, estudia el libro durante una estación y gana 8 puntos de experiencia en Conocimiento del Poder Infernal, y Erik (su jugador) decide que gastará 5 de esos puntos en aprender a recitar el Nombre verdadero de Gaap. El resto va a su puntuación en Conocimiento del Poder Infernal; Erik aumenta su Conocimiento del Poder Infernal en 4 puntos de experiencia (3 puntos restantes, +1 por aprender un Nombre verdadero) y anota «Nombre verdadero de Gaap» en su hoja de personaje. Si Moratamis se encuentra con Gaap, estará preparada."
+    },
+    {
+     "p" : "Algunos magi que han sido iniciados en secretos herméticos especiales saben usar fórmulas llamadas synthemata (véase The Mysteries Revised Edition, capítulo 9: Teurgia), que son parecidas a los Nombres verdaderos pero no exactamente iguales. Un magus que busque un synthemata para un ser cuyo Nombre verdadero conoce puede usar ese Nombre verdadero como Conexión Arcana al investigar el synthemata en el laboratorio, y puede sumar cinco a su total cuando intente intuir o investigar el synthemata del demonio por medios no herméticos."
+    }
+   ]
+  },
+  {
+   "pags" : "35-36",
+   "bloques" : [
+    {
+     "c" : "Los demonios y el libre albedrío"
+    },
+    {
+     "p" : "Todos los demonios poseen libre albedrío como parte esencial de su naturaleza, pero ya han tomado la decisión por el mal (o, según el judaísmo, cumplen la voluntad de Dios siendo malvados). Como los demonios están dominados por sus inclinaciones malvadas, siempre actúan según sus impulsos egoístas y perversos. Los demonios son totalmente corruptos, de modo que las decisiones libres que toman son también totalmente corruptas."
+    },
+    {
+     "p" : "La Confianza es un aspecto del libre albedrío, y representa la capacidad de los demonios de dejar a un lado sus impulsos bajos y actuar de manera racional. No todos los demonios tienen Confianza, de modo que algunos son incapaces de actuar contra los dictados de sus pasiones."
+    },
+    {
+     "p" : "Para más información sobre la personalidad de los demonios, véase Usar demonios en la saga, más abajo."
+    },
+    {
+     "c" : "Demonios, auras y regiones"
+    },
+    {
+     "p" : "La reserva de Poder de un demonio suele reponerse a un ritmo constante, de modo que todo el Poder se restablece en un día; es decir, a un ritmo de Poder Infernal / 24 puntos por hora. Sin embargo, en un aura infernal o una regio, las criaturas Infernales recuperan los puntos de Poder gastados con más rapidez, al ritmo más rápido siguiente:"
+    },
+    {
+     "f" : "Número de horas para recuperar todo el Poder en un aura infernal: 24 – (2 x aura infernal)"
+    },
+    {
+     "f" : "Puntos de Poder recuperados por hora en un aura infernal: Poder Infernal / número de horas"
+    },
+    {
+     "p" : "Así, un demonio con un Poder Infernal de 25 que descansa en un aura infernal de 6 recupera 25 puntos en 12 horas (aproximadamente dos puntos por hora), es decir, el doble de rápido que de costumbre."
+    },
+    {
+     "p" : "Un demonio no puede regenerar ningún Poder en un aura Divina. En todas las demás auras, repone su Poder al ritmo habitual."
+    }
+   ],
+   "id" : "b-voluntad",
+   "n" : "Libre albedrío, auras y regiones"
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "La jerarquía infernal"
+    },
+    {
+     "caja" : "",
+     "p" : [
+      "¡Vergüenza sobre ti, Azazel! Porque la herencia de Abrahán está en el cielo, pero la tuya está sobre la tierra. Porque has escogido y amado esta como morada de tu inmundicia, el Señor Eterno y Poderoso te hizo morador de la tierra, y por ti todo espíritu maligno de mentira, y por ti la ira y las pruebas para las generaciones de los hombres impíos; pues Dios, el Eterno Poderoso, no ha permitido que los cuerpos de los justos estén en tu mano, a fin de asegurar así la vida de los justos y la destrucción de los impuros.",
+      "— Apocalipsis de Abrahán, capítulo 13"
+     ]
+    },
+    {
+     "p" : "Algunos eruditos dividen a los ángeles caídos en órdenes que reflejan los nueve coros angélicos de los que procedían. Otros afirman que todos los demonios proceden de un décimo orden de ángeles, que cayó por completo. Otros más dicen que hay más órdenes (o menos), o que no hay órdenes, o que hay órdenes con nombres y funciones distintos. Naturalmente, los únicos seres que pueden poner orden en este lío de demonología humana son los propios demonios. Sin embargo, todo demonio al que se pregunta cuenta una historia distinta, y nadie que se atreva a preguntar está en condiciones de distinguir la verdad de la mentira cuando la dice un demonio. La consecuencia es que puede haber individuos o grupos de demonios que no encajen en la jerarquía que se detalla a continuación, y el narrador nunca debería sentirse limitado por ella."
+    },
+    {
+     "p" : "Cada uno de los nueve órdenes que se enumeran a continuación tiene un nombre derivado de la tradición judía y de la enseñanza cristiana, y cumple una función concreta en la corrupción del hombre. Todos los órdenes tienen ciertos rasgos en común, como los Rasgos de Personalidad y los Poderes (que se enumeran más abajo), pero cada demonio tiene además rasgos que le son propios. Es más, algunos de estos órdenes pueden contener «familias» de demonios que comparten rasgos entre sí y con el orden en su conjunto."
+    },
+    {
+     "caja" : "Los órdenes demoníacos",
+     "p" : [
+      "Cada uno de los nueve órdenes que se describen a continuación tiene varios nombres distintos, según la lengua de la fuente. Los nombres que se dan a continuación son traducciones de los términos latinos, pero cada orden tiene también un nombre hebreo.",
+      "Falsos Dioses: Pseudothei (singular pseudotheus, griego latinizado); Teraphim (singular teraph, hebreo para «Obscenidades»)",
+      "Espíritus del Engaño: Spiritus mendaciorum (singular y plural, latín); Sheqerim (singular sheqer, hebreo para «los que hablan falsedades»)",
+      "Vasos de Iniquidad: Vasa iniquitatis (singular vas iniquitatis, latín); Rephaim (singular rephah, hebreo para «debilitadores»)",
+      "Vengadores del Mal: Ultores scelorum (singular ultor scelorum, latín); Malakim Habbalah (singular malakhe habbalah, hebreo para «ángeles del castigo»)",
+      "Embaucadores: Praestigiatores (singular praestigiator, latín); Memunim (singular memuneh, hebreo para «los designados»); llamados también los Impostores Prestidigitadores",
+      "Potencias Aéreas: Potestates aeriae (singular potestas aeriae, latín); Gibborim (singular gibboreh, hebreo para «los poderosos»)",
+      "Furias: Furiae (singular furia, latín); Enim (singular eneh, hebreo para «terrores»)",
+      "Acusadores: Criminatores (singular criminator, latín); Mastinim (singular mastin, hebreo para «acusadores»)",
+      "Tentadores: Tentatores (singular tentator, latín); Maligenii (singular maligenius, latín para «espíritus malignos»); Shedim (singular shedeh, hebreo para «espíritus demoníacos»); Kakodaemones (singular kakodaemon, griego para «espíritus inmundos»)"
+     ]
+    },
+    {
+     "caja" : "Fantasmas infernales",
+     "p" : [
+      "A veces, cuando el alma de un humano se une a los condenados en el Infierno, se permite a su espíritu vagar por la tierra como fantasma infernal. Esto se debe a un acuerdo especial con el Infierno, normalmente con el pacto de que el fantasma gane más almas a cambio de la suya. Sin embargo, el fantasma no escapa a los fuegos del tormento; su alma permanece en un estado de castigo perpetuo y el fantasma siente su dolor incluso en la tierra. La distracción de los asuntos terrenales es un alivio diminuto comparado con la magnitud del tormento eterno, pero es un alivio al fin y al cabo.",
+      "Los fantasmas infernales conservan los recuerdos de su vida como humanos y conservan sus pasiones, aunque solo pueden actuar según las pecaminosas. Estos espíritus malignos son miembros de un orden igual que cualquier otro demonio y tienen Poderes en común con esos órdenes. El papel que el fantasma asume en la tierra determina el orden al que pertenece: los fantasmas furiosos empujados al caos se convierten en Furias, los fantasmas atormentadores que desean venganza se convierten en Acusadores, y los Tentadores son almas atrapadas que lamentan su destino. Los fantasmas infernales deben diseñarse como cualquier otro demonio, salvo que no tienen el Poder de Coagulación y, por tanto, carecen de estadísticas físicas.",
+      "Historia",
+      "Un enemigo perverso derrotado por los personajes regresa a la tierra como fantasma infernal. Desea venganza, pero su amo demoníaco le ha encargado la corrupción de los magi que lo enviaron a su perdición. Conciliar estas dos misiones será difícil para una criatura que carece de autocontrol y obediencia."
+     ]
+    }
+   ],
+   "id" : "b-jerarquia",
+   "pags" : "36-37",
+   "n" : "La jerarquía infernal: los nueve órdenes y los fantasmas infernales"
+  },
+  {
+   "n" : "Falsos Dioses",
+   "pags" : "37",
+   "bloques" : [
+    {
+     "c" : "Falsos Dioses"
+    },
+    {
+     "p" : [
+      "Luego el Diablo llevó a Jesús a un monte muy alto y le mostró todos los reinos del mundo en todo su esplendor. «Todo esto te daré —le dijo el Diablo— si te arrodillas y me adoras.»",
+      "— Evangelio de Mateo 4:8–9"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "Los Falsos Dioses usurpan el nombre de Dios exigiendo culto, sacrificio y adoración. Incitan a la humanidad a quebrantar el precepto básico y más importante de cristianos, judíos y musulmanes: no tendrás otro dios sino a Mí. Es un punto muy disputado entre los magi cuántos de los dioses paganos eran en realidad demonios de este orden y, ya puestos, cuáles."
+    },
+    {
+     "p" : "Estos demonios se aparecen en una forma física grata a la vista, con figuras humanas pensadas para tranquilizar a quienes las contemplan; por eso suelen ser apuestos, hermosos o regios. Cuando se manifiestan, siempre los acompaña un animal; no es un ser aparte, sino parte de la propia forma física."
+    },
+    {
+     "l" : [
+      "Poder Infernal: no más de 30",
+      "Rangos: Maestro, Señor y Duque son habituales; Príncipe es poco común",
+      "Rasgos de Personalidad: Orgulloso +6"
+     ]
+    },
+    {
+     "c" : "Poderes"
+    },
+    {
+     "p" : "Ocultar el hedor del Abismo, puntos variables, Iniciativa +3, Vim: Este Poder puede usarse de dos maneras, y ambas afectan a la expresión de otros Poderes Sobrenaturales. En primer lugar, el demonio puede ocultar la naturaleza Infernal de cualquier otro Poder Sobrenatural, haciendo que parezca mágico o feérico. Este Poder se usa sobre la expresión manifiesta de un Poder, para evitar que los hechizos lo reconozcan como de origen Infernal. En segundo lugar, puede usarse sobre Poderes más sutiles para eliminar todo hedor de lo sobrenatural, haciendo que parezcan del todo mundanos. Este Poder cuesta tantos puntos de Poder como el coste original del Poder que se oculta, o tantos puntos de Poder como la magnitud del efecto Infernal si este no cuesta Poder usarlo. Este Poder dura tanto como el Poder al que enmascara."
+    },
+    {
+     "p" : "La riqueza de las naciones, 3 puntos, Iniciativa 0, Terram: El demonio puede convocar riquezas; cada uso de este Poder puede crear una riqueza equivalente a hasta una libra de oro por cada punto de Poder Infernal que posea el demonio. Esta riqueza puede tener cualquier forma —oro, gemas, ricos tapices, marfil, etc.—, pero siempre tiene valor intrínseco, en lugar de ser valiosa por su utilidad (una habitación llena de grano, por ejemplo). Esta riqueza no se crea, sino que se convoca desde otro lugar elegido por el demonio, normalmente para conseguir el mayor efecto corruptor. Puede ser un tesoro real al otro lado de Europa o la bolsa de un hombre que está cerca."
+    },
+    {
+     "p" : "La voz de su amo, puntos variables, Iniciativa +1, Vim: El demonio puede convocar a otros demonios o bestias corruptas al lugar donde se encuentra. Cuesta un punto de Poder por cada punto de Poder Infernal del ser convocado, por lo que se usa con mesura. El demonio no tiene control alguno sobre el demonio que ha convocado."
+    },
+    {
+     "c" : "Historias"
+    },
+    {
+     "l" : [
+      "A los Falsos Dioses les encanta reunir cultos a su alrededor, sobre todo cuando los adoradores desconocen la verdadera naturaleza corrupta de su religión. Un Falso Dios sin adorador es como un perro sin cola. Así que cuando los personajes descubran a uno de estos demonios rondando un paraje desierto, sin humanos y mucho menos sectarios, deberían sospechar... ¡y con razón!",
+      "Los personajes se hacen con riquezas materiales creadas mediante el Poder La riqueza de las naciones de un Falso Dios. ¿Cómo van a justificarlo cuando el dueño original de los bienes reconozca sus posesiones?"
+     ]
+    }
+   ],
+   "id" : "b-dioses"
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Espíritus del Engaño"
+    },
+    {
+     "caja" : "",
+     "p" : [
+      "... Y el espíritu dijo: «Saldré y seré un espíritu de mentira en la boca de todos sus profetas». El Señor dijo: «Ve y engáñalo. Lo conseguirás.»",
+      "— I Reyes 22:22"
+     ]
+    },
+    {
+     "p" : "Los Espíritus del Engaño son la encarnación de las mentiras. Aunque todos los demonios son mentirosos, este orden es la fuente de toda mentira. En concreto, propagan los pecados del lobo, los pecados maliciosos que implican el abuso de la facultad específicamente humana de la razón. Entre ellos están los llamados «fraudes simples», que traicionan la confianza de la humanidad en general, y los «fraudes complejos», que traicionan la confianza de quienes tenían especial motivo para confiar. Así, estos demonios fomentan el robo, la hipocresía, la falsificación, la seducción y el mal consejo (todos ellos fraudes simples), así como la traición, el perjurio, la herejía y la felonía deliberada (fraudes complejos). Se les ha acusado de engañar a los hombres mediante adivinaciones y predicciones, y de ser las voces de los oráculos paganos. Es cierto que tienen más don para la profecía que otros demonios; sin embargo, son también los mentirosos más dotados, para eterna frustración de quienes pretenden obligarlos."
+    },
+    {
+     "p" : "Los Espíritus del Engaño adoptan la forma de serpientes o dragones, a menudo con rasgos humanos, como rostros o brazos. Sin embargo, son también los cambiaformas más hábiles de entre todos los demonios, y pocos los ven en sus formas verdaderas."
+    },
+    {
+     "l" : [
+      "Poder Infernal: no más de 30",
+      "Rangos: Maestro y Señor son habituales, Duque es poco común, Príncipe es inusual",
+      "Rasgos de Personalidad: Digno de confianza –5, Mentiroso +6"
+     ]
+    },
+    {
+     "c" : "Poderes"
+    },
+    {
+     "p" : "Cambiar de forma, 0 puntos, Iniciativa 0, Corpus o Animal: Estos demonios pueden cambiar a voluntad la forma de su manifestación por la de cualquier humano o animal que deseen. Los demonios débiles (Poder 1–20) están limitados a transformarse en un solo tipo de criatura (cualquier forma de varón humano, cualquier forma de ave o cualquier forma de animal con pezuñas, por ejemplo), pero los demonios más poderosos pueden adoptar cualquier forma. El Tamaño de la forma alterada está limitado a lo que es natural para la especie, de modo que un demonio que adopte forma humana adulta debe tener entre Tamaño –2 y +2. Esta transformación no es similar a un hechizo mágico; es una manipulación directa de la materia que compone el cuerpo del demonio y, en consecuencia, la Resistencia Mágica no detiene los ataques físicos de un demonio transformado."
+    },
+    {
+     "p" : "La confianza del inocente, 1 punto, Iniciativa –1, Mentem: El objetivo de este efecto pierde todo juicio y cree una mentira concreta (siempre que sea pasable) hasta que se le presenten pruebas en contrario. Se permite una tirada de Inteligencia contra un Factor de Dificultad de 6 para resistir el efecto."
+    },
+    {
+     "p" : "La lengua bífida de la serpiente, 3 puntos, Iniciativa –1, Mentem: El objetivo cree cualquier mentira, por disparatada que sea, hasta que se la cuenta a otra persona. En ese momento se da cuenta de lo ridícula que suena la falsedad y el Poder demoníaco se rompe. Una tirada de Inteligencia contra un Factor de Dificultad de 9 también revela que la mentira es falsa; la primera tirada se permite una hora después de usar el efecto, y se permiten más tiradas una vez por cada hora siguiente."
+    },
+    {
+     "p" : "El oráculo de la serpiente, 2 puntos, Iniciativa –3, Vim: El demonio puede duplicar los efectos de cualquier hechizo de Intellego por el coste de 2 puntos de Poder. También puede obtener un fragmento de conocimiento del futuro, comprendiendo las consecuencias más inmediatas de cualquier acción concreta."
+    },
+    {
+     "c" : "Historias"
+    },
+    {
+     "l" : [
+      "El hijo menor de un noble empieza a soltar profecías que presagian desgracias para los enemigos de su padre. A medida que esas profecías se cumplen, la gente empieza a considerar al niño un taumaturgo, y el Espíritu del Engaño que causa su presciencia (y el acierto de esas predicciones) se frota las manos de gozo.",
+      "Un miembro de este orden ha convencido a una corte feérica de que debe al Infierno un diezmo (llamado el teind) de un alma mortal cada siete años. Han pasado seis años desde que se pagó por última vez el teind, y las hadas buscan una víctima."
+     ]
+    }
+   ],
+   "id" : "b-engano",
+   "pags" : "38",
+   "n" : "Espíritus del Engaño"
+  },
+  {
+   "n" : "Vasos de Iniquidad",
+   "pags" : "39",
+   "bloques" : [
+    {
+     "c" : "Vasos de Iniquidad"
+    },
+    {
+     "p" : [
+      "Simeón y Leví son hermanos; vasos de iniquidad hay en sus moradas. No entraré en sus conciliábulos ni tomaré parte en sus asambleas, pues mataron hombres en su ira y mutilaron toros por diversión. Maldita sea su ira, porque es tan feroz, y su furor, porque es tan cruel...",
+      "— Génesis 49:5–7"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "Los Vasos de Iniquidad son los inventores de todas las cosas malvadas y de todas las artes perversas; de ellos proceden toda malicia y toda deformidad. Les interesan poco el pecado menudo o el delito menor; son la encarnación de los vicios que el hombre considera más atroces —el odio, la crueldad, el libertinaje y toda emoción negativa llevada a su extremo—. Por ejemplo, el vicio de la lujuria es demasiado simple para uno de estos poderosos seres, que en cambio puede representar la lujuria absoluta y obsesiva que consume el alma y destruye vidas. De igual modo, la ira es demasiado limitada en su alcance; en su lugar, un Vaso de Iniquidad puede encarnar la histeria colectiva que produce motines de destrucción. Sus formas naturales no tienen figura verdadera, sino que son materia informe que porta la forma sustancial del pecado que han elegido. Se sabe que la aparición de tales formas vuelve locos a los hombres (por eso tienen una variedad especial del Poder de Coagulación; véase el recuadro). Sin embargo, pueden envolverse en forma humana cuando lo desean."
+    },
+    {
+     "p" : "Cada Vaso tiene una emoción o un vicio concreto que es su ámbito propio, y sus apariciones en la tierra tienen por objeto propagar ese pecado entre los mortales."
+    },
+    {
+     "l" : [
+      "Poder Infernal: no más de 30",
+      "Rangos: Maestro es lo corriente, Señor es poco común, Duque y Príncipe son inusuales",
+      "Rasgos de Personalidad: Odioso +6, Depravado +6"
+     ]
+    },
+    {
+     "c" : "Poderes"
+    },
+    {
+     "p" : "Forma de maldad, 1 punto por cada 10 de Poder, Ini 0, Mentem: Este Poder es una variedad especial del Poder de Coagulación y lo sustituye en esta orden de demonios. El demonio adopta una forma física sin figura ni dimensiones ni otros accidentes de forma; aunque está compuesta de materia, es el pecado puro hecho visible para los hombres. Esta forma es indescriptible y provoca en quienes la ven una respuesta extrema: se entregan al pecado hasta caer de agotamiento. Las diez personas más cercanas al demonio cuando usa este Poder, si no tienen Resistencia Mágica suficiente, sucumben al pecado que el demonio representa. Cada hora hace falta una tirada de estrés de Vitalidad contra un Factor de Dificultad de 6; un fallo supone la pérdida de un nivel de Fatiga, mientras que un éxito pone fin al dominio del Poder. El Poder también termina si la víctima cae inconsciente. Una pifia indica locura temporal e impone un Defecto de Personalidad Menor acorde con el pecado. Esta forma solo puede mantenerse durante un asalto, tras el cual el demonio debe adoptar forma espiritual o forma humana (con el Poder Forma de hombre, más abajo)."
+    },
+    {
+     "p" : "Forma de hombre, 0 puntos, Ini 0, Corpus: Tras adoptar forma física (véase Forma de maldad, más arriba), el demonio puede cambiar a la forma de cualquier ser humano. Si elige a una persona concreta, el demonio tiene que haberla visto para imitarla con éxito. El demonio puede adoptar la forma espiritual directamente desde la forma humana, disolviendo la materia del mismo modo que se describe en Coagulación."
+    },
+    {
+     "p" : "Obsesión contagiosa, 1 punto por víctima, Ini 0, Mentem: Todo ser humano que sucumbe al Poder de Obsesión de un Vaso de Iniquidad se convierte en portador de ese Poder y puede transmitirlo a cualquiera que pase a ser víctima de su pecado. La Obsesión se resuelve de la manera habitual, salvo que, si el objetivo falla su tirada de personalidad, se vuelve contagioso. Cualquier otra persona que sufra a causa de su nuevo rasgo de personalidad debe hacer ella misma una tirada de resistencia contra el Rasgo de Personalidad de Obsesión inicial, o sucumbir (y convertirse a su vez en portadora). Así, un hombre afligido de Cólera por un demonio contagia a su esposa cuando la increpa por quemarle la cena; ella, a su vez, aflige de Cólera a sus vecinos cuando vienen a quejarse del ruido, y así sucesivamente. Por cada víctima que cae bajo el influjo de la Obsesión, el demonio pierde un punto de su Reserva de Poder, por lejos que se encuentre de la víctima. Cuando el demonio se queda sin Reserva de Poder, la obsesión deja de ser contagiosa, aunque quienes la han sufrido siguen afligidos por el Rasgo de Personalidad, como de costumbre. El contagio también termina si pasa un día sin que ninguna víctima nueva sucumba a la Obsesión. Las Obsesiones poderosas pueden descontrolarse rápidamente, pues el ritmo de contagio de nuevas víctimas supera el ritmo de regeneración de la Reserva de Poder del demonio."
+    },
+    {
+     "c" : "Historia"
+    },
+    {
+     "p" : "Un brote de aparente histeria religiosa lo causa un Vaso de Iniquidad, tanto para presagiar como para encubrir el nacimiento de un niño destinado a ser una poderosa fuerza del mal. Si los personajes reconocen el brote de Obsesión por lo que es, tienen ocasión de detener el mal antes de que sea demasiado poderoso."
+    }
+   ],
+   "id" : "b-vasos"
+  },
+  {
+   "pags" : "39-40",
+   "bloques" : [
+    {
+     "c" : "Vengadores del Mal"
+    },
+    {
+     "p" : [
+      "Nunca se ejecuta sobre el mundo condena alguna, ya sea de aniquilación o de cualquier otro castigo, sin que el ángel destructor esté en medio de la visitación.",
+      "— Zohar I, 63a"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "Los Vengadores del Mal se llaman también a sí mismos los Ángeles del Castigo, y su cometido (o eso dicen) es infligir castigo a los pecadores, tanto en este mundo como en el otro. Afirman que trabajan para Dios; los escritores rabínicos sostienen que en verdad son ángeles y no demonios, y que sirven al Diablo en el castigo de los malvados con el permiso de Dios. Cumplen sus deberes con sombría determinación, sin mostrar placer alguno en el castigo y la tortura de las almas mortales. El peligro está en que quienes han sufrido a sus manos antes de la muerte mortal pueden no buscar la redención, creyendo que su penitencia ya está cumplida, lo cual sin duda los condena al Infierno para ser castigados de nuevo por el mismo pecado. Los Vengadores del Mal aparecen como ángeles inmensos, figuras humanas perfectamente formadas con enormes alas desplegadas, pero sus cuerpos están forjados con cadenas de fuego sólido. Refuerzan el papel que ellos mismos se atribuyen como agentes de Dios adoptando nombres que se parecen a los de los ángeles; por ejemplo, Kushiel (el Riguroso de Dios), Shofiel (el Juez de Dios), Makatiel (la Plaga de Dios), Pusiel (el Fuego de Dios) y Rogziel (la Cólera de Dios). Cada uno de los Ángeles del Castigo tiene un mal concreto del que se venga, o un modo de castigo particular."
+    },
+    {
+     "l" : [
+      "Poder Infernal: no más de 25",
+      "Rangos: Maestro es lo corriente, Señor es poco común, Duque es inusual, Príncipe es muy inusual",
+      "Rasgos de Personalidad: Misericordioso –3, Implacable +5, Desapasionado +4"
+     ]
+    },
+    {
+     "c" : "Poderes"
+    },
+    {
+     "p" : "Castigar al pecador, 5 puntos, Ini +3, Corpus: Un Ángel del Castigo puede infligir a una víctima heridas proporcionales a su nivel de pecado. Si el objetivo ha cometido un pecado mortal del que no se ha expiado, sufre una Herida Grave si este Poder penetra su Resistencia Mágica. Si tiene en la conciencia un pecado venial sin arrepentir, sufre una Herida Media. Una víctima sin ningún pecado pendiente en la conciencia sufre un número de puntos de daño igual a un dado simple más la suma total de todos sus Rasgos de Personalidad pecaminosos, ignorando los signos negativos cuando sea necesario. Por ejemplo, un personaje con Lascivo +2, Codicioso –1 y Pacífico –3 sufre +5 de daño: +2 por el rasgo Lascivo y +3 por el rasgo negativo Pacífico. Codicioso es una conducta pecaminosa, pero este personaje no es codicioso. El total de absorción de este daño es un dado de estrés más Vitalidad. La manifestación física de este Poder varía de un demonio a otro; puede ser una llamarada, una enfermedad que pudre o el golpe de un arma."
+    },
+    {
+     "c" : "Historia"
+    },
+    {
+     "p" : "Un personaje es elegido para recibir las atenciones de un Ángel del Castigo, aunque él cree que no ha hecho nada que las merezca. Ni siquiera confesar los pecados menores que sabe haber cometido hace que el demonio lo deje en paz. Todas las autoridades sobre estos demonios afirman que solo castigan a los malhechores: ¿por qué, entonces, persigue este demonio a un inocente?"
+    },
+    {
+     "caja" : "¿Demonios de Dios o ángeles infernales?",
+     "p" : [
+      "Dos órdenes de demonios, los Vengadores del Mal y los Acusadores, afirman ser ángeles y no demonios. De estas dos órdenes, las pretensiones de la primera son más creíbles que las de la segunda, pero las tareas de ambas concuerdan sin duda con su propósito declarado de perseguir a los malvados y castigar sus crímenes. Dicen que trabajan para Dios, o que trabajan para el Diablo con el permiso de Dios. En efecto, esta última postura es la posición «oficial» del judaísmo rabínico sobre todos los demonios, aunque tanto el judaísmo místico como el popular admiten la existencia de demonios malignos.",
+      "Naturalmente, es imposible determinar la verdad de las protestas de un demonio de que hace la obra de Dios, y un ángel, por supuesto, diría la verdad. Por tanto, los personajes nunca podrán estar seguros de si un Vengador del Mal es de verdad un ángel o un demonio. Desde el punto de vista del juego, sin embargo, tanto los Vengadores del Mal como los Acusadores son demonios, porque tienen Poder Infernal y no Poder Divino. Comparten todas las características de los demonios y no las de los ángeles, y actúan de un modo coherente con una visión demoníaca del mundo, ¡aunque esto no tiene por qué ser evidente para los personajes!"
+     ]
+    },
+    {
+     "caja" : "Los cinco ángeles del castigo",
+     "p" : [
+      "El Midrash Tehillin (un texto místico judío) habla de los cinco ángeles del castigo con que se encontró Moisés en el Segundo Cielo, el lugar del Infierno judío. Estos ángeles castigaban los pecados más abominables para el pueblo judío: Af se ocupa de los asesinos, Hemah venga la idolatría, Meshabber castiga el incesto, Hesmed es el ángel de la aniquilación y Mashith castiga a los malvados mediante la muerte de sus hijos."
+     ]
+    }
+   ],
+   "id" : "b-vengadores",
+   "n" : "Vengadores del Mal"
+  },
+  {
+   "id" : "b-enganadores",
+   "bloques" : [
+    {
+     "c" : "Embaucadores"
+    },
+    {
+     "p" : [
+      "Esta segunda bestia realizaba grandes milagros; hacía descender fuego del cielo a la tierra a la vista de todos. Y engañó a todos los habitantes de la tierra por medio de los milagros que se le permitió realizar en presencia de la primera bestia. La bestia les dijo que erigieran una imagen en honor de la bestia que había sido herida por la espada y que, sin embargo, vivía.",
+      "— Apocalipsis 13:13–14"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "Los Embaucadores (a diferencia de los Espíritus del Engaño) burlan y engañan a la humanidad de maneras muy concretas: imitando los milagros de Dios, concediendo falsas visiones y sirviendo de familiares a hechiceros y brujas. Algunos eruditos, como el rabino Eleazar, que vive en la ciudad de Worms, insisten en que los memunim (como los llaman los judíos) son ángeles delegados y los dispensadores de los sueños. Esto es una prueba de su capacidad de engañar. La forma natural de un embaucador es una grieta irregular de oscuridad, llena de ojos, dientes y órganos palpitantes, aunque es capaz de fabricarse mantos de ilusión que le permiten aparecer bajo cualquier forma. Hacen un uso extenso del Poder de Visionado para conceder falsas visiones y sueños a sus víctimas."
+    },
+    {
+     "l" : [
+      "Poder Infernal: no más de 25",
+      "Rangos: Maestro y Señor son poco comunes, Duque es inusual, Príncipe es muy inusual",
+      "Virtudes y Defectos: Maña con Embaucar",
+      "Rasgos de Personalidad: Creíble +3, Astuto +2"
+     ]
+    },
+    {
+     "c" : "Poderes"
+    },
+    {
+     "p" : "Ilusión, 1 o 5 puntos, Ini +3, Imaginem: Los Embaucadores son los engañadores consumados, y pueden crear ilusiones elaboradas. Una ilusión menor, que afecta a una cantidad Individual de materia (como el propio demonio), cuesta un punto; una ilusión mayor, que llena una habitación, cuesta cinco puntos. Estas visiones siempre tienen algún defecto, sin embargo (huelen mal, solo las puede ver un objetivo, etc.)."
+    },
+    {
+     "p" : "Duplicar la Creación / Percepción / Transformación / Destrucción / Control del mago, puntos variables, Ini +1, Forma variable: Cada Embaucador tiene uno o más de estos Poderes, de los cuales hay uno por cada Técnica de la magia hermética. El demonio puede duplicar cualquier hechizo hermético de la Técnica correspondiente. Esto le cuesta 1 punto de Poder por magnitud. No puede crear ningún efecto de nivel superior a su Poder Infernal, ni duplicar efectos de Ritual."
+    },
+    {
+     "c" : "Historia"
+    },
+    {
+     "p" : "Se descubre que un Embaucador se ha hecho pasar por miembro de la Orden de Hermes durante más de ocho años. Cada acción de ese magus tiene que ser ahora reexaminada para descubrir la intención del demonio. El aprendiz del «magus» corre grave peligro de ser asesinado por hoplitas. ¿Y qué hay del magus verdadero? ¿Cuál fue su suerte? ¿Sigue vivo, y fue de veras un participante involuntario?"
+    }
+   ],
+   "pags" : "41",
+   "n" : "Engañadores"
+  },
+  {
+   "pags" : "41-42",
+   "bloques" : [
+    {
+     "c" : "Potencias aéreas"
+    },
+    {
+     "p" : [
+      "Y después de esto vi cuatro ángeles de pie en los cuatro rincones de la tierra, que retenían los cuatro vientos de la tierra para que no soplase viento alguno sobre la tierra, ni sobre el mar, ni contra ningún árbol. Y vi otro ángel que subía de oriente con el sello del Dios vivo, y clamó con gran voz a los cuatro ángeles a quienes se había dado el poder de hacer daño a la tierra y al mar.",
+      "— Apocalipsis 7:1–2"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "Las Potencias aéreas adoptan la forma de enormes figuras humanas, a menudo compuestas de materia elemental o rodeadas por ella. Provocan truenos y relámpagos, corrompen el aire y causan pestilencias. Son responsables de las tormentas en el mar, los terremotos y los aludes, las ventiscas y las tormentas de fuego; en suma, de todos los desastres naturales que pueden asolar a la humanidad. Estos demonios son notoriamente difíciles de controlar y destruyen sin distinguir."
+    },
+    {
+     "p" : "A pesar de su nombre, las Potencias aéreas no se limitan a las tempestades, los vientos y otros fenómenos meteorológicos. Cada Potencia aérea tiene mando sobre una calamidad natural concreta; así, entre sus filas se cuentan el demonio de los corrimientos de tierra, el demonio del incendio forestal, el demonio del granizo, etcétera."
+    },
+    {
+     "p" : [
+      "Filósofo y teólogo bizantino fallecido en 1079, Psellos es más conocido por su diálogo sobre la naturaleza de los demonios. Describió seis tipos distintos de Potencias aéreas. Los demonios ígneos (llamados también aethnici) tienen su hábitat en el aire superior. Aparecen bajo formas y figuras diversas, como llamas, tizones y lagartos. Los demonios aéreos habitan el aire que nos rodea y tienen el poder de formar cuerpos a partir del aire. Son seres crueles que se ocupan sobre todo de destruir el reino humano con tempestades. Los demonios terrestres son, según Psellos, los ángeles caídos que se deleitan viviendo en secreto junto a la humanidad. La cuarta clase son los demonios acuáticos, que moran en lagos y ríos; los consume la ira y están llenos de turbulencia y de engaño. Los subterráneos están confinados en la tierra, donde habitan cavernas, simas y minas, y provocan terremotos. Por último, los demonios heliófobos son los que odian el sol y nunca aparecen a la luz del día; por eso se los llama también lucifugus («los que huyen de la luz»). Tienen el poder de matar con su aliento o su contacto y, únicos entre los demonios, no tratan con los hechiceros malvados; no se los puede mantener a raya con amuletos.",
+      "De Operationes Daemonum Dialogus, de Miguel Psellos, Summa sobre Conocimiento del Poder Infernal, nivel 5, Calidad 12"
+     ],
+     "caja" : "Miguel Psellos"
+    },
+    {
+     "l" : [
+      "Poder Infernal: no más de 25",
+      "Rangos: Maestro y Señor son poco comunes, Duque es inusual, Príncipe es muy inusual",
+      "Rasgos de Personalidad: Indomable +5"
+     ]
+    },
+    {
+     "c" : "Poderes"
+    },
+    {
+     "p" : "Control elemental; puntos variables; Ini +1; Aquam, Auram, Ignem o Terram: Cada Potencia aérea tiene control sobre un aspecto de las fuerzas elementales de la naturaleza, que emplea para sembrar la destrucción sobre la tierra. Puede crear cualquier efecto de Creo, Muto o Rego adecuado a la Forma elemental que ha elegido (Aquam, Auram, Ignem o Terram), con un coste de 1 punto de Poder por magnitud del efecto. El demonio no puede crear ningún efecto de nivel superior a su Poder Infernal, ni duplicar efectos de Ritual."
+    },
+    {
+     "p" : "Recalcitrancia, 0 puntos, Ini constante, Vim: Todo intento de controlar (pero no de destruir) a una Potencia aérea con cualquier forma de Poder sobrenatural (mágico, Divino o de otro tipo) trata el Poder del demonio como si fuera una vez y media su Poder real o, de otro modo, aumenta en un 50% su Factor de Dificultad. Por ejemplo, hace falta un Círculo de protección contra demonios de nivel 30 para detener a una Potencia aérea de Poder 20."
+    },
+    {
+     "c" : "Historias"
+    },
+    {
+     "l" : [
+      "Mientras una tormenta enorme amenaza con devastar una aldea costera, los personajes corren a desterrar al demonio que yace en su corazón.",
+      "Un diabolista maestro de las Potencias aéreas puede ser un enemigo formidable para la Orden. Al principio, los magi pueden ignorar la presencia demoníaca, pues los desastres naturales, aunque lamentables, ocurren. Sin embargo, cuando el tercer magus de la misma alianza sufre un desgraciado accidente lejos de casa, hasta los más cínicos empiezan a sospechar."
+     ]
+    }
+   ],
+   "id" : "b-potencias",
+   "n" : "Potencias aéreas"
+  },
+  {
+   "n" : "Furias",
+   "pags" : "42-43",
+   "bloques" : [
+    {
+     "c" : "Furias"
+    },
+    {
+     "caja" : "",
+     "p" : [
+      "Hay perversidad en su corazón; continuamente maquina el mal; siembra discordia.",
+      "— Proverbios 6:14"
+     ]
+    },
+    {
+     "p" : "La séptima orden de demonios la forman los diseminadores de la contienda, la discordia, la guerra y la devastación. Representan los pecados del león, es decir, la razón humana sometida por la pasión animal. Estos defectos se llaman también pecados de violencia o de bestialidad, y consisten en el apetito pervertido. Las Furias encarnan a quienes se rinden a sus impulsos; no la ira en sí, sino la ira llevada al extremo, la ira dirigida contra uno mismo, contra sus bienes, contra la naturaleza o contra Dios. Los pródigos que dilapidan sus bienes por puro y desenfrenado deseo de destrucción y desorden, el chismoso que destruye la reputación ajena, el niño cruel que tortura animales, el suicida que descarga su ira sobre sí mismo, el hereje que blasfema contra Dios: todos ellos están inspirados por las Furias."
+    },
+    {
+     "p" : "En consonancia con su naturaleza, las Furias adoptan la forma de mezclas de bruto y humano. Se deleitan empujando a la humanidad hasta el límite, llevándola al punto crítico en que las pasiones toman el control y las víctimas arremeten contra inocentes de todo crimen, como los que aman. Los rabinos las llaman los enim, los terrores, pues nada es más terrible que la pasión que yace bajo la superficie de toda persona racional."
+    },
+    {
+     "l" : [
+      "Poder Infernal: no más de 20",
+      "Rangos: Maestro es poco común, Señor es inusual, Duque es muy inusual",
+      "Rasgos de Personalidad: Iracundo +4, Dueño de sí –6",
+      "Virtudes y Defectos: Berserker"
+     ]
+    },
+    {
+     "c" : "Poderes"
+    },
+    {
+     "p" : "La marea creciente de los humores, 3 puntos, Ini +2, Mentem: La Furia hace que la pasión venza al juicio, y la víctima debe hacer una tirada de estrés contra un Factor de Dificultad de 9, modificado por los Rasgos de Personalidad adecuados (como Calmado o Sensato), para contener la emoción. Este Poder puede afectar a emociones como la ira, la lujuria, el desenfreno, la malicia y similares. Se emplea a menudo inmediatamente después de un uso con éxito del Poder de Obsesión del demonio."
+    },
+    {
+     "p" : "Furia berserker, 1 punto, Ini 0, Mentem: El demonio puede conceder a cualquiera la Virtud Berserker, que persiste hasta que el objetivo se calma."
+    },
+    {
+     "p" : "El aguante del enfurecido, 0 puntos, Ini 0, Corpus: Las Furias no sufren penalizaciones por heridas, salvo en los totales de Defensa."
+    },
+    {
+     "c" : "Historia"
+    },
+    {
+     "p" : "Un niño con el Don, pero gravemente maltratado por su familia y sus iguales, encuentra la manera de invocar sin darse cuenta a Furias que cumplen sus más hondos deseos de venganza. Al principio, sus víctimas son quienes más mal le han hecho, pero la satisfacción de la venganza es demasiado grande y pronto se queda sin objetivos que lo hayan victimizado. Para cuando los personajes lo conocen, chocar con él por la calle puede ser una sentencia de muerte."
+    }
+   ],
+   "id" : "b-furias"
+  },
+  {
+   "id" : "b-acusadores",
+   "bloques" : [
+    {
+     "c" : "Acusadores"
+    },
+    {
+     "caja" : "",
+     "p" : [
+      "Y oí una gran voz en el cielo que decía: «¡Ahora ha llegado la salvación de Dios! ¡Ahora ha mostrado Dios su poder como Rey! ¡Ahora ha mostrado su Mesías su autoridad! Porque ha sido arrojado del cielo el acusador de nuestros hermanos, el que los acusaba ante nuestro Dios día y noche.»",
+      "— Apocalipsis 12:10"
+     ]
+    },
+    {
+     "p" : "Como los Vengadores del Mal, estas criaturas afirman ser ángeles que hacen la obra de Dios en el Infierno. Los «ángeles acusadores» enfrentan a los mortales con las consecuencias de sus pecados pero, a diferencia de sus hermanos más poderosos, parecen deleitarse atormentando a los pecadores. A menudo trabajan con otros demonios, empleando sus Poderes únicos para descubrir los pecados de los mortales. Los Acusadores tienen el aspecto de los demonios tradicionales: figuras de forma humana pero desnudas, con la piel de un color antinatural (escarlata, verde, azul, etc.), el rostro como un pico, cuernos en la cabeza y un par de alas de murciélago."
+    },
+    {
+     "l" : [
+      "Poder Infernal: no más de 20",
+      "Rangos: Maestro y Señor son inusuales",
+      "Rasgos de Personalidad: Cruel +6"
+     ]
+    },
+    {
+     "c" : "Poderes"
+    },
+    {
+     "p" : "La traición del corazón, 2 puntos, Ini 0, Mentem: Los ángeles acusadores pueden ver el corazón de los hombres y extraer sus pensamientos más secretos: los miedos y los pecados de las personas. Cada uso de este Poder revela al demonio un hecho sobre el objetivo que este nunca admitiría. Las personas verdaderamente santas pueden ser inmunes a este Poder si no tienen secretos, por pequeños que sean."
+    },
+    {
+     "p" : "Susurros a la espalda, 2 puntos, Ini 0, Mentem: Igual que el hechizo Penas de la preocupación perpetua, este Poder da a la víctima una emoción insistente, burlona y dolorosa ligada a sus pecados secretos: una recurrente sensación de ansiedad ante la posibilidad de que su secreto sea descubierto y la sospecha de que todo el mundo ya lo sabe y habla del objetivo a sus espaldas. Este Poder dura un mes."
+    },
+    {
+     "c" : "Historia"
+    },
+    {
+     "p" : "Los actos pecaminosos de un magus atraen la atención de un Acusador que atormenta al personaje con desgracias y maldad hasta que repare el mal que ha hecho. Sin embargo, entre tantos actos pecaminosos, ¿cómo sabe el magus cuál debe reparar?"
+    }
+   ],
+   "pags" : "43",
+   "n" : "Acusadores"
+  },
+  {
+   "n" : "Tentadores y espíritus malignos",
+   "pags" : "43-44",
+   "bloques" : [
+    {
+     "c" : "Tentadores y espíritus malignos"
+    },
+    {
+     "p" : [
+      "Y no nos dejes caer en la tentación, mas líbranos del mal: porque tuyo es el reino, y el poder, y la gloria, por siempre. Amén.",
+      "— El padrenuestro"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "La novena orden es la mayor de todas, pues la pueblan los espíritus malignos capaces de propagarse mediante el trato carnal con los mortales. En consecuencia, son los demonios con los que la humanidad tiene más probabilidades de relacionarse, y forman gran parte de la «tropa» de las legiones del Infierno. Revolotean en torno a los pecadores como moscas en torno a la carne podrida, pero incluso los hombres buenos pueden ser asaltados por ellos. Su hogar natural está en las regiones bajas del aire; los antiguos hechiceros griegos los llamaban kakodaemones, para distinguirlos de los kalodaemones, nombre que daban a los espíritus buenos que empleaban en sus prácticas mágicas. Muchas supersticiones de todos los pueblos —cristianos, judíos y musulmanes por igual— se dirigen a evitar el daño que estas miríadas de demonios pueden causar al hombre."
+    },
+    {
+     "p" : "En conjunto, los Tentadores aparecen casi siempre como burlas retorcidas de seres humanos, a menudo de color negro o embadurnados de inmundicia. Muchos tienen una deformidad, como ser ciegos, tener los pies de gallo o tener la cabeza en la parte inferior del torso en lugar de la superior. Los que participan en la tentación del hombre suelen tener una deformidad que puede ocultarse con la ropa. Los Tentadores son responsables de la propagación de los pecados de incontinencia (es decir, del apetito descontrolado). Son pecados menos de maldad deliberada que de incapacidad para elegir con resolución el bien. Son los pecados de la autocomplacencia, la debilidad de voluntad y la fácil cesión al apetito: los pecados del leopardo."
+    },
+    {
+     "p" : "Provocan la lujuria (esto es, la complacencia egoísta en la lujuria —normalmente mutua—, y no la violación, que es un pecado de violencia), la gula, la avaricia, la pereza y la ira (tanto feroz como hosca)."
+    },
+    {
+     "p" : "Los Tentadores pueden dividirse en líneas generales en dos grupos, cada uno con una función distinta. Los demonios conocidos como tentatores son los Tentadores que intentan atrapar a la humanidad en el pecado, mientras que los maligenii son espíritus malignos que actúan contra la humanidad haciendo la vida más peligrosa."
+    },
+    {
+     "l" : [
+      "Poder Infernal: no más de 20",
+      "Rangos: Maestro es inusual, Señor es muy inusual",
+      "Rasgos de Personalidad: Egoísta +5",
+      "Virtudes y Defectos: Voluntad débil"
+     ]
+    },
+    {
+     "c" : "Poderes"
+    },
+    {
+     "p" : "Ninguno específico de la orden en su conjunto"
+    },
+    {
+     "c" : "Historias"
+    },
+    {
+     "l" : [
+      "Un Tentador personal puede fingir amistad hacia su presa para atraerla al pecado. Los mismos celos que provoca el demonio podrían ser su perdición cuando su víctima vea a su «mejor amiga» hablando con otra.",
+      "Una terrible enfermedad afecta a una aldea, pero todos los médicos y curanderas que intentan acercarse son interceptados por espíritus malignos. ¿Por qué querrían estos demonios impedir que se curase la enfermedad? ¿Cómo gana eso más almas para el Infierno?"
+     ]
+    }
+   ],
+   "id" : "b-tentadores"
+  },
+  {
+   "n" : "Usar demonios en tu saga: una vida sin virtud (fe, esperanza y caridad)",
+   "pags" : "44-45",
+   "bloques" : [
+    {
+     "c" : "Usar demonios en tu saga"
+    },
+    {
+     "caja" : "",
+     "p" : [
+      "Para que Satanás no gane ventaja sobre nosotros, pues no ignoramos sus maquinaciones.",
+      "— II Corintios 2:11"
+     ]
+    },
+    {
+     "p" : "La psicología de los demonios es muy distinta de la de los humanos, pues los demonios se rigen por sus pasiones y son del todo inmorales: no tienen inclinación alguna hacia el bien, ni en pensamientos ni en obras. Además, todo el ser de un demonio está orientado a promover un único objetivo supremo: la corrupción de la humanidad. Esta sección describe el papel de los demonios en una saga de Ars Magica y ofrece consejos al narrador para incluir a estos seres como elementos eficaces y dramáticos de una historia."
+    },
+    {
+     "p" : "El mal es un asunto serio. No se recomienda representar a los demonios de manera cómica cuando están en juego las almas de los seres humanos. Aunque muestran muchas de las características del genio del mal estereotipado de la cultura popular, los demonios (los poderosos, al menos) no deberían convertirse en caricaturas de sí mismos. Los villanos demoníacos deberían resultar más bien horrorosos por su inhumanidad. Son capaces de actos de maldad que van más allá de lo que la humanidad puede imaginar, porque carecen de todas las cualidades esenciales de conducta que nos hacen humanos en primer lugar."
+    },
+    {
+     "c" : "Una vida sin virtud"
+    },
+    {
+     "p" : [
+      "El Diablo y los demás demonios fueron creados por Dios con naturaleza buena; pero ellos mismos, por su propia acción, se volvieron malos. El hombre, en cambio, pecó por sugerencia del diablo.",
+      "— IV Concilio de Letrán, 1215, canon 1"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "La moral humana puede verse como una guerra entre la inclinación hacia el mal, producto del pecado original, y la inclinación hacia el bien, que es un don Divino de Dios. Los teólogos judíos las llaman yezer ra y yezer tov, respectivamente. El libre albedrío es la capacidad de elegir entre estas dos inclinaciones. Al igual que los humanos, los ángeles y los demonios también tienen libre albedrío. Sin embargo, los pensamientos de los ángeles están dominados por su inclinación al bien, y nunca los turba su yezer ra, si es que tienen alguno. Siguen teniendo la opción de actuar o no cuando los incita su yezer tov, pero sus pensamientos no están cargados de maldad. Los demonios, por el contrario, son lo opuesto. Su yezer ra domina su inteligencia, y el yezer tov está del todo ausente."
+    },
+    {
+     "p" : "Por esta falta de fortaleza moral, los demonios son incapaces de mostrar virtud alguna; de hecho, son el epítome del vicio. Esto afecta profundamente a cómo se interpretan y a cómo se relacionan con los personajes jugadores. No pueden tratarse como si fueran humanos de moral laxa, pues incluso el más malvado de los humanos comprende la moral, experimenta los sentimientos que provoca la inclinación natural hacia el bien y actúa según esos buenos sentimientos cuando le conviene: esta es la naturaleza misma de la existencia humana. Los demonios, en cambio, son totalmente deficientes en la inclinación al bien; son más bien la encarnación de su inclinación al mal. En concreto, carecen por completo de fe, esperanza, caridad, prudencia, justicia, fortaleza y templanza, y las consecuencias de estas carencias se tratan con detalle más abajo. Un demonio puede superar estas carencias con puntos de Confianza: gastar un punto de Confianza le permite simular una virtud en un caso concreto. Esta simulación de virtud dura lo que dura la situación que la causó, de modo que un demonio normalmente cobarde puede mantenerse firme mientras dure un combate. Del mismo modo, un demonio que odia a los niños podría resistir el impulso de matar al hijo de un sirviente humano, al menos hasta que el humano ya no le sea de ninguna utilidad."
+    },
+    {
+     "p" : "Obsérvese que, aunque esta sección se estructura en torno a las siete virtudes principales de la teología cristiana, estas virtudes son de importancia central para todas las religiones Divinas."
+    },
+    {
+     "c" : "Sin fe"
+    },
+    {
+     "p" : "La fe es la capacidad de comprender y conocer a Dios. Al carecer de fe, los demonios no niegan la existencia de Dios: su poder es claramente evidente, y muchos demonios fueron en otro tiempo ángeles en el Cielo, con experiencia personal directa de la Divinidad. Sin embargo, sí niegan que el gobierno de Dios sea justo. Los demonios abrazan toda clase de creencias heréticas y blasfemas, centradas sobre todo en que Satanás y sus seguidores son objetos legítimos de adoración, y en que Dios y sus ángeles son usurpadores o los injustos vencedores de la guerra en el Cielo. Algunas de estas creencias las transmiten a los humanos y, al hacerlo, fundan cultos Infernales. Los miembros de la orden demoníaca de los Falsos Dioses (véase más arriba) son los objetos de veneración más habituales en tales cultos, cuando no el propio Diablo. La falta de fe implica también una ceguera de la mente que hace a los demonios incapaces de ser disuadidos de sus creencias, sean cuales sean. En efecto, los demonios se mienten a sí mismos y, como son los mentirosos consumados del mundo sobrenatural, estas mentiras son las más difíciles de refutar."
+    },
+    {
+     "p" : "Al carecer de fe, los demonios carecen también de lealtad. Los demonios solo son leales a sus amos mientras estos puedan ejercer un control eficaz sobre ellos. Los demonios son rebeldes natos de corazón, y solo la amenaza de violencia de un demonio más poderoso los mantiene a raya. Por esta razón, los demonios poderosos rara vez reclutan a otros demonios para encargarles tareas menores, pues en cuanto estos lacayos pierden de vista a sus jefes, persiguen sus propios fines. Esto hace muy importantes para los demonios a los seguidores y adoradores humanos; la lealtad a un poder superior (secular o sobrenatural) es una segunda naturaleza para la mayoría de los humanos."
+    },
+    {
+     "c" : "Sin esperanza"
+    },
+    {
+     "p" : "La esperanza es tanto la creencia en la propia capacidad de salvación como en la necesidad de esa salvación. El vicio principal de la falta de esperanza es la presunción de que la incapacidad para la salvación equivale a la falta de necesidad de ella. La falta de esperanza es la fuente primaria del orgullo desmedido de los demonios, que les hace olvidar sus debilidades. Los demonios tienen una seguridad en sí mismos extrema, con una creencia hinchada en sus propias capacidades y una increíble confianza en sí mismos que les impide pedir ayuda cuando de verdad la necesitan. Cuando se enfrentan a un enemigo que creen inferior a ellos, aunque vaya armado con armas poderosas (como reliquias u objetos relacionados con su Debilidad), los demonios luchan hasta el final, convencidos de que vencerán y sin la sabiduría (véase Sin prudencia, más abajo) para retirarse."
+    },
+    {
+     "p" : "La ausencia de esperanza hace también a los demonios propensos a la desesperación. Si se ven frustrados una y otra vez, es más probable que abandonen el esfuerzo que que perseveren. Están más que dispuestos a levantar las manos con desesperación y retirarse, olvidando su potencial innato, e incluso sus Poderes, a causa de su aplastante decepción."
+    },
+    {
+     "c" : "Sin caridad"
+    },
+    {
+     "p" : "La virtud de la caridad concede al hombre sabiduría, alegría, paz y misericordia. Los demonios llenan el vacío que deja la caridad con odio, envidia y discordia. Como no pueden sentir alegría ellos mismos, las criaturas Infernales se esfuerzan por que nadie sea feliz, por pura envidia. La envidia puede ser una pasión que destruye el alma cuando afecta a un humano; los demonios sufren el dolor de la envidia todo el tiempo, una punzada perpetua en el alma que los empuja a hacer víctimas de actos de pura crueldad a quienes han alcanzado la felicidad."
+    },
+    {
+     "p" : "Del mismo modo, los demonios se esfuerzan por destruir la paz con la contienda, el contento con la sedición y el deleite con el escándalo. No soportan ver prosperar el bien; todo lo que el hombre ha hecho, los demonios tienen inclinación a destruirlo. A menudo gastan energías en asuntos menudos, distraídos por sus intentos de aplastar cualquier sentimiento de alegría en los humanos con quienes se topan."
+    },
+    {
+     "p" : "En su sentido más prosaico, la caridad es el aspecto de la inclinación al bien que lleva al hombre a ser amable, y es la fuente del contento que se siente por un acto de bondad. Los demonios no tienen tal inclinación; son completamente egoístas y propensos a la pereza, el pecado de no actuar. Aunque ayudar a otro ser no le causara al demonio daño ni coste alguno, ni exigiera esfuerzo, un demonio no muestra ninguna tendencia a la caridad. Esto limita también su capacidad de colaborar: los demonios de igual rango no unen esfuerzos aunque sus objetivos sean los mismos; solo por la fuerza pueden obtener la ayuda de otros demonios en sus intrigas (y ni siquiera entonces serán leales sus esbirros; véase Sin fe, más arriba). Un demonio más poderoso rara vez interviene para ayudar a un demonio más débil o a un humano engañado, aunque eso suponga la ruina de sus planes. Los demonios no tienen aliados: tienen esbirros o amos."
+    }
+   ],
+   "id" : "b-saga"
+  },
+  {
+   "pags" : "45-47",
+   "bloques" : [
+    {
+     "c" : "Sin prudencia"
+    },
+    {
+     "p" : "La falta de prudencia significa que los demonios no pueden actuar con sensatez. Se apoyan en su inteligencia numinosa, y no en el intelecto o la razón, lo cual puede hacer que sus planes parezcan erráticos. La causa y el efecto carecen de sentido para las entidades espirituales como los demonios (y, ya puestos, los ángeles); no necesitan el pesado razonamiento de la lógica para comprender una situación. Asimismo, el sentido común interviene poco en sus procesos de pensamiento. Un demonio actúa con el conocimiento de que dispone en el instante en que se requiere una decisión. Es como si actuara constantemente según los dictados de la intuición y la inspiración, que es en efecto lo que hace; estas dos cualidades son los destellos de verdadera inteligencia a los que los humanos están limitados."
+    },
+    {
+     "p" : "Mediante la facultad de la prudencia, los humanos alcanzan la sabiduría; es decir, el intelecto templado por la memoria y la experiencia. Los demonios rara vez tienen en cuenta las experiencias pasadas al actuar, y tratan cada situación como si fuera nueva. Son capaces de recordar el pasado; lo que ocurre es que no pueden conectar su memoria con su inteligencia. Por eso los demonios tienden a repetir sus errores y no aprenden de ellos con rapidez. La cautela es también un don que les falta. La cautela nace de la sabiduría y la experiencia, y los demonios son negligentes en extremo. Esto fomenta la temeridad y la imprudencia y, como los demonios no reconocen los límites de sus propias capacidades (véase Sin esperanza, más arriba), son propensos a planes complejos que no son capaces de llevar hasta el final. Incluso si tales planes están dentro de su poder, la falta de fortaleza (véase más abajo) hace que cedan con demasiada facilidad al arreglo rápido y lo arruinen todo con el deseo de gratificación inmediata."
+    },
+    {
+     "p" : "La falta de prudencia es un obstáculo importante para los planes a largo plazo de los demonios. El éxito de los grandes objetivos depende a menudo de aplicar sentido común, sabiduría y cautela. Por fortuna para ellos (y no tanto para la humanidad), los demonios tienen la inteligencia suficiente para darse cuenta de la necesidad de tales virtudes (aunque nunca admiten que hacen falta, porque son cualidades de las que el propio demonio carece). Para mejorar el éxito de sus intrigas más enrevesadas, los demonios suelen animar a los humanos a perseguir sus objetivos por ellos, mientras el demonio asume un «papel de consejero» para asegurarse de que sigue teniendo una mano en el timón."
+    },
+    {
+     "c" : "Sin justicia"
+    },
+    {
+     "p" : "La justicia es la virtud de la religión, la fuente de la piedad, en tanto que Dios hizo el mundo para la humanidad y es justo que se le alabe por ello. De la justicia procede también la verdad y, por tanto, su carencia es la fuente de todo el engaño de la raza demoníaca. La justicia no proporciona la verdad como tal, sino que permite distinguir la verdad de las mentiras. Es por esta profunda falta de justicia por lo que los demonios son mentirosos tan consumados, pues no reconocen de verdad la distinción fundamental entre un enunciado verdadero y uno falso. Es muy difícil pillar a un demonio en una mentira, porque está totalmente convencido de la rectitud de sus palabras en el momento de pronunciarlas. Sin embargo, por esta incapacidad de distinguir la verdad de la falsedad, pueden ser sorprendentemente crédulos para ser criaturas que tratan con la mentira y el engaño con facilidad instintiva."
+    },
+    {
+     "p" : "La justicia distingue también entre lo que está bien y lo que está mal. Sin esta capacidad, los demonios obedecen los dictados de su inclinación al mal sin que ninguna voz contraria les diga qué es lo justo por naturaleza. Por ello los demonios son arbitrarios, hipócritas y pendencieros."
+    },
+    {
+     "c" : "Sin fortaleza"
+    },
+    {
+     "p" : "Los dones clave de la virtud de la fortaleza son la paciencia, la perseverancia y el valor. Sin fortaleza, los demonios son cobardes. Se rinden con facilidad y es probable que huyan cuando se enfrentan a enemigos claramente superiores. Esto contrasta con fuerza con su negativa a abandonar una lucha contra un enemigo inferior (véase Sin esperanza): los demonios son los matones por excelencia. Sin la perseverancia para aferrarse tenazmente a sus objetivos, tienden a abandonar sus planes si se vuelven demasiado complicados o exceden la capacidad del demonio de controlarlos. Esto es útil para los narradores que quieren un villano recurrente: los demonios tienen medios para abandonar fácil y rápidamente una lucha (adoptando forma espiritual), poniéndose a salvo del daño. Los demonios no dudan en abandonar a sus «aliados» cuando los vence la cobardía."
+    },
+    {
+     "p" : "Ante la elección entre herir a alguien ahora o condenarlo dentro de un año, un demonio, al carecer de la paciencia que proporciona la fortaleza, elegiría naturalmente lo primero. La mayoría de los demonios —los insignificantes— hacen exactamente eso, y actúan por impulso y capricho, sin planes a largo plazo. Los demonios más poderosos tienen que esforzarse constantemente por simular paciencia, lo que les permite fijar la mente en objetivos futuros. Por desgracia, su orgullo tiende a hacerles trazar vastos planes elaborados, incapaces de contenerse ante ese adorno adicional. Estos planes se derrumban entonces por completo cuando el planificador aprovecha una oportunidad para obtener una emoción rápida. Esto explica también por qué los demonios incluyen a mortales en sus intrigas: los mortales, por corruptos que sean, siguen siendo capaces de aguantarse y pueden refrenar la impulsividad de sus amos."
+    },
+    {
+     "c" : "Sin templanza"
+    },
+    {
+     "p" : "Como los demonios carecen de templanza, siempre andan tras la gratificación inmediata. Son propensos a todos los vicios de autocomplacencia, como la lujuria, la gula y la embriaguez, y practican todas las formas conocidas de libertinaje. Sin embargo, su búsqueda del placer no se limita a las formas humanas de autogratificación, y lo que los demonios encuentran divertido es materia de pesadillas. Sin ninguna restricción social sobre su imaginación, se sabe que los placeres antinaturales de los demonios han vuelto locos a los hombres."
+    },
+    {
+     "p" : "La templanza es también la virtud que concede mansedumbre y humildad a la humanidad y, como consecuencia de su ausencia, los demonios son jactanciosos, arrogantes y vanidosos. Nada les gusta más que informar a los demás de lo listos que son, y es probable que cedan a este impulso en el momento de su aparente triunfo. Así, no es raro que un demonio pronuncie un discurso triunfal menospreciando los intentos de los personajes por detenerlo y revelando toda la medida de su maldad."
+    },
+    {
+     "p" : "La templanza refrena también la ira. El vicio de la cólera nunca está lejos de la superficie en un demonio. Un demonio frustrado puede entregarse a un arrebato de furia insensata antes de sucumbir a la desesperación, incluso hasta el punto de matar a secuaces valiosos o de desbaratar objetivos a largo plazo."
+    },
+    {
+     "p" : [
+      "Ningún demonio puede hacer lo siguiente:",
+      "• Admitir sus faltas (falta de fe)",
+      "• Ser disuadido de sus creencias (falta de fe)",
+      "• Permanecer leal sin coacción (falta de fe)",
+      "• Mostrar amor a Dios (falta de fe)",
+      "• Reconocer sus propias debilidades (falta de esperanza)",
+      "• Perseverar ante la derrota (falta de esperanza)",
+      "• Pedir ayuda contra un enemigo inferior (falta de esperanza)",
+      "• Experimentar alegría (falta de caridad)",
+      "• Ayudar a otro a experimentar alegría (falta de caridad)",
+      "• Actuar cuando hacerlo beneficiaría a otro (falta de caridad)",
+      "• Anteponer las necesidades de otro a las propias (falta de caridad)",
+      "La mayoría de los demonios no pueden hacer lo siguiente, salvo con un esfuerzo extremo (y gastando un punto de Confianza, que no todos los demonios tienen):",
+      "• Actuar con previsión (falta de prudencia)",
+      "• Aprender de experiencias pasadas (falta de prudencia)",
+      "• Mostrar cautela (falta de prudencia)",
+      "• Fingir seguir una religión Divina (falta de justicia)",
+      "• Actuar de manera justa (falta de justicia)",
+      "• Distinguir el bien del mal (falta de justicia)",
+      "• Mostrar conciencia (falta de justicia)",
+      "• Actuar con valentía ante un enemigo superior (falta de fortaleza)",
+      "• Perseverar en una acción cuando las cosas se tuercen (falta de fortaleza)",
+      "• Resistir los impulsos de sus pasiones (falta de fortaleza)",
+      "• Actuar de manera abstinente, sobria o célibe (falta de templanza)",
+      "• Mostrar mansedumbre o humildad (falta de templanza)",
+      "• Controlar su ira (falta de templanza)",
+      "Algunos demonios pueden simular parte de este último conjunto de conductas sin gastar Confianza. Los especializados en la corrupción de la humanidad suelen poder simular prudencia y templanza, mientras que a los demonios del engaño no les cuestan tanto la prudencia y la fortaleza. El narrador debe determinar si un demonio dado necesita gastar Confianza para realizar un acto virtuoso concreto, pero ningún demonio debería tener carta blanca respecto a una virtud entera."
+     ],
+     "caja" : "Lista de comprobación para interpretar demonios"
+    }
+   ],
+   "id" : "b-saga2",
+   "n" : "Sin prudencia, justicia, fortaleza ni templanza (y la lista para interpretar demonios)"
+  },
+  {
+   "n" : "Ayuda humana",
+   "id" : "b-ayuda",
+   "bloques" : [
+    {
+     "c" : "Ayuda humana"
+    },
+    {
+     "p" : "Como se ha dejado claro en la sección anterior, los demonios necesitan a los humanos para ejecutar sus planes. Los subordinados demoníacos suelen ser más capaces que el humano medio, pero tienen una fuerte inclinación a la rebeldía; incluso si se los controla lo suficiente, se distraen con facilidad y tienden a comprometer planes mayores cuando se les presentan oportunidades de autocomplacencia o de destruir, engañar o corromper a los humanos."
+    },
+    {
+     "p" : "Por esta razón, no toda interacción entre lo Infernal y la humanidad se orienta a la corrupción personal del humano. La corrupción resulta aún más satisfactoria si se consigue convencer al humano de que tiente a otros humanos con el pecado. A un candidato prometedor se le ofrece poder, conocimiento o ambas cosas a cambio de servicio. Incluso puede prometérsele la exención de los tormentos del Infierno, aunque eso no está al alcance de las criaturas Infernales. En esto, el Poder de Visionado de los demonios es de gran utilidad, pues permite al demonio influir en el humano a través de sus sueños, tal vez llevándolo a concebir e iniciar los propios planes del demonio creyendo que son suyos."
+    },
+    {
+     "p" : "Un demonio inteligente coloca a humanos corrompidos en puntos clave de su plan, convirtiéndolos en piezas maestras que protegen los planes del demonio de sus propios fallos de impaciencia, impulsividad, cobardía y falta de sentido común. Los guerreros humanos son menos eficaces, pero más fiables, que los guerreros demonios. Los infernalistas son superiores a los demonios de capacidades similares por las mismas razones. Además, los humanos son capaces de superar las limitaciones inherentes de los demonios, como sus Debilidades específicas o sus dificultades con los miembros de la Iglesia."
+    },
+    {
+     "p" : "Los demonios poderosos han hecho un arte de sugerir planes a los humanos y dejar que se corrompan a sí mismos. La intervención demoníaca se reduce al mínimo absoluto, aportando ajustes, empujones e intervención sobrenatural donde es necesario, pero en general los demonios observan más que actúan."
+    },
+    {
+     "p" : [
+      "• El anciano consejero de un noble, ahora ciego, pasa sus últimos días retirado en un señorío que le cedió con generosidad su antiguo patrón. Recibe visitas regulares del hijo del noble, y conversan sobre cuestiones hipotéticas de moral y política. El «hijo» es, por desgracia, un demonio que aprovecha la capacidad innata de prudencia del humano para guiar sus intrigas.",
+      "• Un demonio asegura el ascenso de su títere clérigo a un alto cargo. Guía a su siervo mediante sueños para lograr sus objetivos, pero el clérigo emplea sus propias tácticas para alcanzarlos.",
+      "• Un Falso Dios reúne a su alrededor a una banda de adoradores devotos, engañados para que lo sirvan con unas pocas ilusiones sencillas. Sabiendo cómo manipular la lealtad de un humano con promesas de riqueza y alegría eterna, los mantiene absolutamente leales, convencidos de tener su lugar en el paraíso aunque mueran al servicio de su dios.",
+      "• Un demonio emplea a dos humanos corrompidos para fomentar sus planes de corromper a más. Cada uno de los lacayos actúa por su cuenta, ignorando la existencia del otro. Inevitablemente, sus planes se solapan, y el demonio fomenta la competencia directa entre ambos: ¡que gane el peor hombre!",
+      "• Un demonio emplea mercenarios como músculo a sueldo. Ignoran su verdadera naturaleza, pero son leales a su moneda."
+     ],
+     "caja" : "Semillas de historia: ayuda humana"
+    }
+   ],
+   "pags" : "47"
+  },
+  {
+   "id" : "b-papel",
+   "bloques" : [
+    {
+     "c" : "El papel de los demonios"
+    },
+    {
+     "p" : "Los poderes del Infierno tienen una sola meta: la corrupción de toda la humanidad. Sin embargo, no puede decirse que todos los demonios compartan un objetivo común. De hecho, con toda verdad puede afirmarse que cada demonio de la Tierra tiene un motivo distinto para estar aquí. En marcado contraste con el Reino Divino, que dirige las fuerzas de Dios como una máquina bien engrasada hacia la salvación del género humano, el Reino Infernal encarna el caos, la discordia, la contienda y el cisma. Los demonios no son jugadores de equipo por naturaleza, a causa de su egoísmo innato, y sus principales bazas son el número abrumador de demonios que actúan en la Tierra y la inclinación natural del hombre al pecado."
+    },
+    {
+     "p" : "Hay tres grandes maneras en que los demonios procuran atrapar a los humanos en beneficio del Infierno: buscan destruir, engañar y corromper."
+    },
+    {
+     "c" : "Los demonios como destructores"
+    },
+    {
+     "p" : "La manera más simple y menos complicada de ganar almas para el Infierno es atormentarlas durante su vida. Los demonios que actúan como Destructores tienen varios modi operandi. Algunos buscan sencillamente matar a los humanos antes de que tengan ocasión de arrepentirse de sus pecados y alcanzar la salvación. Sin embargo, es una estrategia ineficaz, pues un demonio que mata sin discriminar bien puede despachar almas que están en estado de gracia. Solo un pecado mortal sin arrepentimiento condena un alma para siempre; los pecados veniales implican tan solo una estancia en el purgatorio antes de entrar en el paraíso. Tales consideraciones quedan fuera del alcance de los demonios débiles que siguen estas estrategias, procedentes sobre todo de las órdenes de las Furias y los Tentadores."
+    },
+    {
+     "p" : "No obstante, la muerte de un ser querido puede tener un efecto profundo sobre los que quedan atrás, y las muertes absurdas y aleatorias causadas por desastres naturales pueden contribuir mucho a que las comunidades se cuestionen los motivos de un Dios amoroso que permite que los demonios provoquen estas calamidades y, así, ganen más almas para el Infierno a largo plazo. Tal es la meta de las Potencias Aéreas, que infligen desastres naturales precisamente de esa forma aleatoria."
+    },
+    {
+     "p" : "Una táctica alternativa de los Destructores más sutiles es destruir todo lo que la humanidad valora: sus hogares, sus familias, su amor propio. Es una táctica predilecta de los Vasos de Iniquidad, que casi siempre se aseguran de que, al final, sus víctimas tengan la última elección de someterse o no al pecado, porque solo la decisión voluntaria de la acción malvada condena un alma."
+    },
+    {
+     "p" : "Los Destructores son los demonios que menos control tienen sobre sus instintos y pasiones básicos, y suelen tener motivos simples. Los demonios más poderosos los emplean a veces para tareas de mano dura, pero hay que mantenerlos bien sujetos. Los Destructores son objetivos favoritos de los infernalistas para invocarlos y controlarlos, y los usan para el terror y la venganza violenta."
+    },
+    {
+     "p" : "El capítulo 7: Los demonios como destructores da detalles de los demonios especialmente aptos para el papel de Destructores."
+    },
+    {
+     "c" : "Los demonios como engañadores"
+    },
+    {
+     "p" : "Los Engañadores son los demonios que pretenden corromper a la humanidad mediante la falsedad. La mentira y el engaño son formas eficaces de empujar a un humano al pecado. Naturalmente, los maestros del engaño son los Espíritus del Engaño, cuya táctica más habitual es retorcer la visión del mundo de una persona hasta tal punto que cree que la corrupción y el vicio son un camino hacia la salvación. Puede llevar mucho tiempo."
+    },
+    {
+     "p" : "La orden de los Embaucadores se dedica más al engaño simple y a corto plazo que provoca a alguien a pecar, y luego a mantener la creencia de que sus actos fueron justos. Manipulando el orgullo del pecador, los Embaucadores buscan asegurarse de que nunca se arrepienta de sus actos ni busque el arrepentimiento. Los Vigilantes, que se cuentan entre los Embaucadores más poderosos, miran más lejos: pretenden reeducar a la humanidad para que crea que lo profano es mundano y corriente."
+    },
+    {
+     "p" : "La tercera orden de demonios que actúan como Engañadores es la de los Acusadores. Usan sus Poderes para desenterrar los secretos culpables más íntimos de la víctima elegida y luego emplean ese conocimiento para hacerla caer aún más hondo en el pecado. Engañan a sus objetivos con desvíos de atención: les hacen concentrarse en su propia necesidad egoísta de contento personal e ignorar el verdadero camino de la salvación."
+    },
+    {
+     "p" : "Los Engañadores son criaturas de estrategia y planificación, cuando logran refrenar su impulsividad. Tienen que ser sutiles y lentos, y suelen ser eficaces simulando prudencia y fortaleza (normalmente gastando Confianza), aunque los fallos de sabiduría o de paciencia suelen ser la ruina de sus planes."
+    },
+    {
+     "p" : "El capítulo 6: Los demonios como engañadores da detalles de los demonios especialmente aptos para el papel de Engañadores."
+    },
+    {
+     "c" : "Los demonios como corruptores"
+    },
+    {
+     "p" : "Los Corruptores son los demonios que tientan directamente a la humanidad para que peque. La tarea puede ser tan sutil como la de los Engañadores, pues la elección del camino del mal debe hacerse sin coacción sobrenatural. Los Corruptores actúan haciendo del pecado el camino más fácil y atractivo; algunos dirían que su labor está hecha en más de la mitad, dada la inclinación natural al mal que posee el género humano."
+    },
+    {
+     "p" : "Los Falsos Dioses corrompen a la humanidad mediante el pensamiento errado: la hacen abandonar los caminos que llevan a la redención a cambio de la autocomplacencia y la pereza espiritual. Quienes abandonan a Dios no tienen esperanza de salvación, ni acceso al único poder que podría perdonarles sus pecados."
+    },
+    {
+     "p" : "Los Vengadores del Mal son también agentes de la Corrupción. Aunque su papel en el Infierno, atormentando a los pecadores, pudiera ser justo, quienes vienen a la Tierra a castigar a los pecadores se adelantan a la misericordia de Dios y ofrecen una falsa sensación de limpieza moral. Quienes han sufrido bajo el látigo de un Ángel del Castigo (lo sepan o no) suelen considerar que han sufrido por sus pecados y, por tanto, no buscan la redención a través de Dios. Se les hace sentir que Dios les debe la salvación por la dura vida que ha caído sobre ellos por mediación de un demonio que cree estar haciendo la obra de Dios. Es difícil saber quién está más engañado: el atormentador o el atormentado."
+    },
+    {
+     "p" : "La orden de los Tentadores son, en su mayoría, claramente Corruptores especializados. De este grupo salen los corruptores personales, la personificación de la inclinación al mal de una persona, que se opone a su ángel de la guarda y promueve una vida de pecado. No cabe duda de que la elección de la autoindulgencia y los deseos egoístas es más atractiva que la senda austera de la mejora personal, pero de vez en cuando los humanos necesitan un empujoncito para que vean el camino «correcto». Estos demonios, en particular, subrayan lo sencilla y atractiva que resulta una vida de pecado."
+    },
+    {
+     "p" : "Los Corruptores suelen saber refrenar sus impulsos de impaciencia, pues la corrupción se juega a largo plazo, pero sufren mucho por su orgullo."
+    },
+    {
+     "p" : "El capítulo 5: Los demonios como corruptores da detalles de los demonios especialmente aptos para el papel de Corruptores."
+    }
+   ],
+   "pags" : "47-48",
+   "n" : "El papel de los demonios: destructores, engañadores y corruptores"
+  },
+  {
+   "n" : "Directorio de demonios",
+   "pags" : "49",
+   "id" : "b-directorio",
+   "bloques" : [
+    {
+     "h" : "Directorio de demonios"
+    },
+    {
+     "tabla" : {
+      "t" : "Directorio de demonios (p. 49)",
+      "cab" : [
+       "Nombre",
+       "Poder",
+       "Orden",
+       "Familia",
+       "Papel"
+      ],
+      "nota" : "Las erratas del libro se copian: «Architechus» (la ficha del Bestiario es Architectus) y el Poder Infernal 20 de Ataf (su ficha, p. 59, dice 15).",
+      "filas" : [
+       [
+        "Adramelech, Rey del Fuego",
+        "50",
+        "Falsos Dioses",
+        "—",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Aethnici (Familia)",
+        "15",
+        "Potencias Aéreas",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Andrew",
+        "10",
+        "Acusadores",
+        "Fantasma infernal",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Aqrab la Conjuradora",
+        "10",
+        "Embaucadores",
+        "—",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Architechus, el demonio constructor",
+        "25",
+        "Furias",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Ataf el Separador",
+        "20",
+        "Espíritus del Engaño",
+        "—",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Baal-Peor, Señor de la Inmundicia",
+        "30",
+        "Falsos Dioses",
+        "—",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Bael, Destructor de Naciones",
+        "30",
+        "Furias",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Berith el Ennoblecedor",
+        "25",
+        "Espíritus del Engaño",
+        "—",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Bomburkhan",
+        "5",
+        "Tentadores",
+        "Ruchin",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Bordelon, una atormentadora personal",
+        "15",
+        "Acusadores",
+        "—",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Decani (Familia)",
+        "30",
+        "Vengadores del Mal",
+        "—",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Demonios de la Quinta Trompeta (Familia)",
+        "20",
+        "Furias",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Dibbukim (Familia)",
+        "15",
+        "Furias",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Druia, una seductora",
+        "5",
+        "Tentadores",
+        "Íncubos y Súcubos",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Enervadores (Familia)",
+        "20",
+        "Embaucadores",
+        "—",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Famuli (Familia)",
+        "10",
+        "Falsos Dioses",
+        "—",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Fictiles (Familia)",
+        "10",
+        "Potencias Aéreas",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Fimus, demonio guerrero",
+        "10",
+        "Potencias Aéreas",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Forcas",
+        "40",
+        "Embaucadores",
+        "Vigilantes",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Gaap, un Príncipe del Infierno",
+        "10",
+        "Falsos Dioses",
+        "—",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Gavi, un dibbuk",
+        "15",
+        "Furias",
+        "Dibbukim",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Golab, Enemigo de los Serafines",
+        "30",
+        "Vasos de Iniquidad",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Gourmand el Goloso",
+        "15",
+        "Vasos de Iniquidad",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Guazzo, un castigador personal",
+        "10",
+        "Vengadores del Mal",
+        "—",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Hulikang, un agitador",
+        "20",
+        "Vasos de Iniquidad",
+        "Diablos Alegres",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Hutriel, la Vara de Dios",
+        "25",
+        "Vengadores del Mal",
+        "—",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Íncubos y Súcubos (Familia)",
+        "5",
+        "Tentadores",
+        "—",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Dragones Infernales (Familia)",
+        "35",
+        "Espíritus del Engaño",
+        "—",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Fantasmas Infernales",
+        "varía",
+        "Furias, Acusadores o Tentadores",
+        "—",
+        "—"
+       ],
+       [
+        "Lickspitten, un famulus",
+        "10",
+        "Falsos Dioses",
+        "Famuli",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Lilin (Familia)",
+        "15",
+        "Tentadores",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Lucifuges (Familia)",
+        "20",
+        "Potencias Aéreas",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Gusanos (Familia)",
+        "5",
+        "Tentadores",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Mahonin",
+        "5",
+        "Tentadores",
+        "Gusanos",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Mazzikim (Familia)",
+        "15",
+        "Tentadores",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Hombres de Buena Intención (Familia)",
+        "5",
+        "Espíritus del Engaño",
+        "—",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Diablos Alegres (Familia)",
+        "20",
+        "Vasos de Iniquidad",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Metathiax, decano de las enfermedades del riñón",
+        "30",
+        "Vengadores del Mal",
+        "Decani",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "La olla del avaro, perdición del acaparador",
+        "5",
+        "Acusadores",
+        "—",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Morrighu la Bruja Chillona",
+        "10",
+        "Potencias Aéreas",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Naonhaithya",
+        "40",
+        "Vasos de Iniquidad",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Nithael, el Gran Nivelador",
+        "25",
+        "Acusadores",
+        "—",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Nitibus, un corruptor personal",
+        "20",
+        "Tentadores",
+        "Shedim",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Premnemosyne, falsa profetisa",
+        "5",
+        "Espíritus del Engaño",
+        "Hombres de Buena Intención",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Rahab, Príncipe del Mar Primordial",
+        "35",
+        "Potencias Aéreas",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Reveners (Familia)",
+        "20",
+        "Vasos de Iniquidad",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Ruchin (Familia)",
+        "5",
+        "Tentadores",
+        "—",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Sabaoth",
+        "20",
+        "Furias",
+        "—",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Shedim (Familia)",
+        "20",
+        "Tentadores",
+        "—",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Espíritus de Salomón (Familia)",
+        "20",
+        "Embaucadores",
+        "—",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Thaphaboath",
+        "15",
+        "Tentadores",
+        "Mazzikim",
+        "Destructor (capítulo 7)"
+       ],
+       [
+        "Valefar, el demonio de los ladrones",
+        "15",
+        "Tentadores",
+        "—",
+        "Corruptor (capítulo 5)"
+       ],
+       [
+        "Vigilantes (Familia)",
+        "40",
+        "Embaucadores",
+        "—",
+        "Engañador (capítulo 6)"
+       ],
+       [
+        "Xaphan, el herrero del Infierno",
+        "15",
+        "Potencias Aéreas",
+        "—",
+        "Destructor (capítulo 7)"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "fuente" : "«Realms of Power: The Infernal» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "es" : true
+}

@@ -1,0 +1,2164 @@
+{
+ "fuente" : "«Realms of Power: The Divine» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "es" : true,
+ "sec" : [
+  {
+   "pags" : "34-36",
+   "id" : "b-virtudes",
+   "n" : "Personajes santos y Virtudes nuevas",
+   "bloques" : [
+    {
+     "h" : "Capítulo tres: Bendecidos por Dios"
+    },
+    {
+     "p" : [
+      "Porque a uno es dada por el Espíritu palabra de sabiduría; a otro, palabra de ciencia según el mismo Espíritu;",
+      "a otro, fe por el mismo Espíritu; y a otro, dones de sanidades por el mismo Espíritu; a otro, el hacer milagros; a otro, profecía; a otro, discernimiento de espíritus; a otro, diversos géneros de lenguas; y a otro, interpretación de lenguas.",
+      "Pero todas estas cosas las hace uno y el mismo Espíritu, repartiendo a cada uno en particular como Él quiere.",
+      "1 Corintios 12:8-11"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "Los hombres y mujeres santos de los fieles de Dios reciben muchos dones del cielo, y en Ars Magica a estas personas bendecidas se las llama personajes santos, es decir, personajes que poseen poderes y trasfondos alineados con el Reino Divino. Entre ellos figuran Virtudes y Defectos, Habilidades, influencia sobre los demás, el poder de obrar milagros, puntos de Fe, Informidad Divina y magia al servicio de Dios. Este capítulo ofrece reglas para usar estos conceptos en el juego y para interpretar a personajes consagrados al Todopoderoso."
+    },
+    {
+     "h" : "Personajes santos"
+    },
+    {
+     "p" : "Para tener un santo en Europa Mítica, primero hay que diseñar el personaje. Con este fin se presentan aquí muchas Virtudes, Defectos y Habilidades nuevos que puedes usar al crear un personaje, o para modificar personajes ya existentes y acercarlos más a la idea que tienes de ellos en el juego. En capítulos posteriores hay más de estos rasgos, para las cualidades de personaje que suelen asociarse a una fe concreta; los que siguen son universales y están a disposición de cualquier personaje interesado en lo Divino."
+    },
+    {
+     "p" : "Muchas de estas Virtudes y Habilidades están asociadas a unas Habilidades sobrenaturales especiales llamadas Métodos Sagrados y Poderes Santos, y las reglas sobre cómo pueden usarse para obrar milagros se encuentran en Habilidades milagrosas, más adelante en este capítulo."
+    },
+    {
+     "h" : "Virtudes nuevas"
+    },
+    {
+     "tabla" : {
+      "t" : "Virtudes nuevas (índice del libro, p. 35)",
+      "cab" : [
+       "Categoría",
+       "Virtudes"
+      ],
+      "filas" : [
+       [
+        "Mayor, Hermética",
+        "Magia Sagrada"
+       ],
+       [
+        "Mayor, Habilidades sobrenaturales",
+        "Magia Sagrada"
+       ],
+       [
+        "Mayor, Métodos sobrenaturales",
+        "Invocación, Meditación, Pureza"
+       ],
+       [
+        "Mayor, Poderes sobrenaturales",
+        "Abjuración, Bendición, Maldecir, Intervención, Trascendencia, Comprensión, Maravillas"
+       ],
+       [
+        "Mayor, Sobrenatural",
+        "Sangre de los Nephilim"
+       ],
+       [
+        "Mayor, General",
+        "Reliquia poderosa"
+       ],
+       [
+        "Menor, Habilidades sobrenaturales",
+        "Ceremonia"
+       ],
+       [
+        "Menor, Sobrenatural",
+        "Fuerte Herencia Angelical"
+       ]
+      ]
+     }
+    },
+    {
+     "c" : "Abjuración"
+    },
+    {
+     "f" : "Mayor, Poder sobrenatural"
+    },
+    {
+     "p" : "Esta Virtud te permite mandar y controlar a seres sobrenaturales; empiezas con la Habilidad sobrenatural Abjuración 1."
+    },
+    {
+     "c" : "Bendición"
+    },
+    {
+     "f" : "Mayor, Poder sobrenatural"
+    },
+    {
+     "p" : "Mediante la Bendición puedes invocar los aspectos protectores e inspiradores de lo Divino. Al tomar esta Virtud obtienes la Habilidad sobrenatural Bendición 1."
+    },
+    {
+     "c" : "Ceremonia"
+    },
+    {
+     "f" : "Menor, Habilidad sobrenatural"
+    },
+    {
+     "p" : "Esta Habilidad te permite concentrar a un grupo de personas en la oración sagrada, reuniendo sus esfuerzos y haciendo posible así que logren juntos efectos sagrados mayores. Te da la Habilidad sobrenatural Ceremonia 1."
+    },
+    {
+     "c" : "Maldecir"
+    },
+    {
+     "f" : "Mayor, Poder sobrenatural"
+    },
+    {
+     "p" : "Con esta Virtud puedes maldecir a quienes se oponen a la Voluntad Divina; te da la Habilidad sobrenatural Maldecir 1."
+    },
+    {
+     "c" : "Magia Sagrada"
+    },
+    {
+     "f" : "Mayor, Hermética, Habilidad sobrenatural"
+    },
+    {
+     "p" : "Esta Virtud solo está disponible para personajes con el Don. No aprendiste Teoría Mágica; en su lugar empiezas con la Habilidad sobrenatural Magia Sagrada 1, y todos tus hechizos están adaptados de manera especial a tu enfoque divino. Además tienes mala reputación de nivel 3 dentro de la Orden de Hermes como mago de setos."
+    },
+    {
+     "p" : "Véase Magia Sagrada, más adelante en este capítulo, para otras restricciones y beneficios de esta clase de magia."
+    },
+    {
+     "c" : "Intervención"
+    },
+    {
+     "f" : "Mayor, Poder sobrenatural"
+    },
+    {
+     "p" : "Dios ofrece de vez en cuando orientación al mundo mediante signos y prodigios y el poder de la intervención divina. Al tomar esta Virtud obtienes la Habilidad sobrenatural Intervención 1, que te permite provocar efectos similares."
+    },
+    {
+     "c" : "Invocación"
+    },
+    {
+     "f" : "Mayor, Método sobrenatural"
+    },
+    {
+     "p" : "Esta Virtud te da Invocación 1, una Habilidad sobrenatural que te permite usar el Método Sagrado de Invocación y lanzar un dado de estrés para obtener efectos milagrosos."
+    },
+    {
+     "c" : "Meditación"
+    },
+    {
+     "f" : "Mayor, Método sobrenatural"
+    },
+    {
+     "p" : "Esto te da la Habilidad sobrenatural Meditación 1, que puedes usar con tus poderes sagrados para alcanzar una visión de lo Divino mediante el Método Sagrado de Meditación."
+    },
+    {
+     "c" : "Sangre de los Nephilim"
+    },
+    {
+     "f" : "Mayor, Sobrenatural"
+    },
+    {
+     "p" : "Tienes sangre de ángeles en las venas y desciendes de los grandes héroes de la Era Antediluviana, los Nephilim. A menos que tomes la Virtud Compañero mítico, tu herencia está algo diluida, aunque sigue siendo significativa."
+    },
+    {
+     "p" : "Tu Tamaño aumenta a +1, y crece otro +1 por cada siglo que vivas."
+    },
+    {
+     "p" : "Puedes aprender Conocimiento del Dominio durante la creación del personaje sin necesidad de tomar la Virtud Menor Conocimiento arcano."
+    },
+    {
+     "p" : "Envejeces con una lentitud increíble y puedes vivir miles de años. Solo debes hacer una tirada de envejecimiento cada diez años a partir de los 150 años, y recibes un –5 a las tiradas de envejecimiento. No te beneficias de las Pociones de Longevidad ni de ninguna magia o poder sobrenatural que retrase o alivie el Envejecimiento o la Decrepitud. Una vez que ganas tu primer punto de Decrepitud, te resulta cada vez más difícil aprender cosas nuevas: resta tu edad ÷ 10 de todos los Totales de Avance, aunque el Total de Avance de una estación no puede bajar de 1."
+    },
+    {
+     "p" : "Debido a tu gran tamaño, debes comer cantidades enormes de comida (el equivalente a lo que comerían tres personas normales en un día) y tienes el Defecto de Personalidad Menor Gula. Si pasas sin comer aunque solo sea un día, caes en un sueño profundo, una especie de hibernación sobrenatural. Morirás de hambre en (2 + tu Poder Divino) días a menos que te den de comer el equivalente a tu propio peso corporal en comida. (Ten en cuenta que esta Virtud no concede por sí misma Poder Divino; véase Fuerte Herencia Angelical, más adelante.) Tras despertar, sufres una cantidad de niveles de Fatiga a largo plazo perdidos igual al número de días que pasaste sin comer."
+    },
+    {
+     "p" : "No puedes tomar el Don ni la Fe Verdadera, Virtudes o Defectos herméticos, Métodos o Poderes, Virtudes como Sangre de Gigantes, Sangre Mítica o Sangre Feérica, Defectos como Envejecimiento rápido o Licántropo, ni Virtudes o Defectos que afecten a tu Tamaño. Los magi y los grogs no pueden tomar esta Virtud."
+    },
+    {
+     "c" : "Reliquia poderosa"
+    },
+    {
+     "f" : "Mayor, General"
+    },
+    {
+     "p" : "Posees una reliquia inusualmente poderosa, con una Puntuación de Fe de 3. La reliquia tiene además un poder, que debe acordarse con el narrador (véase Reliquias, más adelante). Como en la Virtud General Menor Reliquia, el objeto puede estar incorporado a cualquier otro objeto que poseas, como una espada o un colgante."
+    },
+    {
+     "p" : "Poseer una reliquia tan poderosa es una gran responsabilidad, y tu personaje debe comportarse de manera acorde. Si alguna vez se comporta de forma impía (a juicio del narrador), su reliquia dejará de funcionar hasta que haga la penitencia adecuada."
+    },
+    {
+     "c" : "Pureza"
+    },
+    {
+     "f" : "Mayor, Método sobrenatural"
+    },
+    {
+     "p" : "Al tomar esta Virtud obtienes Pureza 1. Esta Habilidad sobrenatural te permite usar el Método Sagrado de Pureza con tus poderes sagrados para provocar efectos milagrosos."
+    },
+    {
+     "c" : "Fuerte Herencia Angelical"
+    },
+    {
+     "f" : "Menor, Sobrenatural"
+    },
+    {
+     "p" : "Tu herencia angelical es más pura y te concede una Puntuación de Poder Divino y poderes sobrenaturales. Esta Virtud solo puede tomarse si tienes la Virtud Mayor Sangre de los Nephilim."
+    },
+    {
+     "p" : "Eres un ser divino y posees una Puntuación de Poder Divino (Corpus) igual a tu edad dividida entre 20, que aumenta a medida que envejeces. Esto te concede una Puntuación de Resistencia Mágica. Contienes una cantidad de peones de vis de Corpus igual a tu Poder Divino dividido entre 10 (pero siempre al menos un peón) que solo pueden extraerse si estás muerto. Eres también inmune a la Informidad de cualquier clase."
+    },
+    {
+     "p" : "Tienes hasta treinta niveles de poderes sagrados que pueden invocarse gastando puntos de Poder. Diseña los efectos de los poderes con las pautas de los Poderes Santos o de los hechizos herméticos. El coste en Poder de cada poder es igual a su magnitud dividida entre dos (pero siempre al menos un punto). La Iniciativa del poder es tu Rapidez."
+    },
+    {
+     "p" : "Puedes tomar esta Virtud varias veces. Cada vez adicional que la tomas aumenta en treinta el número de niveles de poderes sagrados que puedes invocar, pero no tiene ningún otro efecto; en particular, no aumenta tu Poder Divino."
+    },
+    {
+     "c" : "Trascendencia"
+    },
+    {
+     "f" : "Mayor, Poder sobrenatural"
+    },
+    {
+     "p" : "Este poder te permite superar las limitaciones del mundo físico, mejorando tu cuerpo y tu mente mediante efectos milagrosos. Al tomar esta Virtud obtienes la Habilidad sobrenatural Trascendencia 1."
+    },
+    {
+     "c" : "Comprensión"
+    },
+    {
+     "f" : "Mayor, Poder sobrenatural"
+    },
+    {
+     "p" : "Mediante este poder puedes discernir el plan divino; te da la Habilidad sobrenatural Comprensión 1."
+    },
+    {
+     "c" : "Maravillas"
+    },
+    {
+     "f" : "Mayor, Poder sobrenatural"
+    },
+    {
+     "p" : "Empiezas con la Habilidad sobrenatural Maravillas 1, que te permite conjurar objetos sagrados, criaturas y los elementos por voluntad de Dios."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Defectos nuevos"
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Mayor, Historia",
+        "No Muerto"
+       ],
+       [
+        "Mayor, Sobrenatural",
+        "Eremita, Muerto Viviente"
+       ],
+       [
+        "Menor, Sobrenatural",
+        "No tradicional"
+       ],
+       [
+        "Menor, General",
+        "Apóstata"
+       ]
+      ],
+      "cab" : [
+       "Categoría",
+       "Defectos"
+      ],
+      "t" : "Defectos nuevos (índice del libro, p. 35)"
+     }
+    },
+    {
+     "c" : "Apóstata"
+    },
+    {
+     "f" : "Menor, General"
+    },
+    {
+     "p" : "Te has convertido de una fe a otra o de un conjunto de creencias a otro. Tienes mala reputación de nivel 4 entre los miembros de tu fe anterior, y puede que también recibas cierta desconfianza por parte de tu nueva fe, según lo sincera que parezca tu conversión."
+    },
+    {
+     "c" : "Eremita"
+    },
+    {
+     "f" : "Mayor, Sobrenatural"
+    },
+    {
+     "p" : "No perteneces a ninguna tradición sagrada, pues prefieres explorar por tu cuenta los misterios de lo divino. No puedes aprender Habilidades sobrenaturales de ninguna tradición, sea o no favorecida, ya que tu filosofía tiene fijadas ideas propias sobre cómo influir en lo sobrenatural. Debes tener Fe Verdadera para tomar este Defecto."
+    },
+    {
+     "c" : "No tradicional"
+    },
+    {
+     "f" : "Menor, Sobrenatural"
+    },
+    {
+     "p" : "No perteneces a ninguna tradición sagrada, pues tus prácticas y creencias son demasiado inusuales para clasificarlas bajo una filosofía global. Aun así puedes aprender Habilidades sobrenaturales de otros personajes santos que estén dispuestos a enseñarte, aunque siempre con un penalizador a tu Total de Avance; no tienes Habilidades favorecidas. Debes tener Fe Verdadera para tomar este Defecto."
+    },
+    {
+     "c" : "Muerto Viviente (No Muerto)"
+    },
+    {
+     "f" : "Mayor, Historia, Sobrenatural"
+    },
+    {
+     "p" : "Moriste y fuiste devuelto a la vida mediante un milagro sagrado. Empiezas con al menos tres puntos de Informidad, más un punto de Informidad por cada año transcurrido desde tu resurrección, y recibes automáticamente otro punto de Informidad por cada año que sigas viviendo. Tienes además una reputación de nivel 4 en la zona donde ocurrió el milagro. No recuerdas lo que te sucedió mientras estabas muerto, aunque puede que tengas impulsos virtuosos que no sabes explicar."
+    }
+   ],
+   "n" : "Defectos nuevos",
+   "id" : "b-defectos",
+   "pags" : "35-36"
+  },
+  {
+   "n" : "Habilidades nuevas",
+   "bloques" : [
+    {
+     "h" : "Habilidades nuevas"
+    },
+    {
+     "tabla" : {
+      "t" : "Habilidades nuevas (índice del libro, p. 35)",
+      "cab" : [
+       "Tipo",
+       "Habilidades"
+      ],
+      "filas" : [
+       [
+        "Arcana",
+        "Magia Sagrada*"
+       ],
+       [
+        "Sobrenatural",
+        "Abjuración*, Bendición*, Ceremonia*, Maldecir*, Magia Sagrada*, Intervención*, Trascendencia*, Comprensión*, Maravillas*"
+       ]
+      ]
+     }
+    },
+    {
+     "n" : "*Indica una Habilidad que no puede usarse en absoluto si el personaje no tiene puntuación en ella."
+    },
+    {
+     "c" : "Abjuración*"
+    },
+    {
+     "p" : "Eres hábil en controlar y desterrar a las criaturas sobrenaturales y sus poderes (véase Efectos milagrosos, más adelante en este capítulo)."
+    },
+    {
+     "p" : "Especialidades: tipo de criaturas (ángeles, demonios, fantasmas, hadas), provocar un efecto concreto. (Sobrenatural)"
+    },
+    {
+     "c" : "Bendición*"
+    },
+    {
+     "p" : "Provocas efectos benéficos o protectores asociados con lo divino (véase Efectos milagrosos)."
+    },
+    {
+     "p" : "Especialidades: un efecto concreto, objetivos específicos, en circunstancias especiales. (Sobrenatural)"
+    },
+    {
+     "c" : "Ceremonia*"
+    },
+    {
+     "p" : "Esta Habilidad se usa junto con otra Habilidad sobrenatural Divina o con un Método y un Poder sagrados para producir un efecto mayor. Debes reunir a un grupo y determinar qué vais a hacer. Como aumenta la potencia de los efectos divinos, al menos uno de los participantes debe poseer la Habilidad (este personaje se llama personaje focal) y, si se trata de un Poder, cada miembro del grupo debe usar el Método que el personaje usaría normalmente. Por ello, todos los participantes se consideran el lanzador al evaluar el efecto."
+    },
+    {
+     "p" : "El grupo puede nombrar a un personaje como su líder. La puntuación en Ceremonia del líder determina cuántos otros pueden contribuir al efecto. Otros personajes adicionales pueden participar igualmente en la ceremonia, pero sus puntuaciones no cuentan en el total y no se los trata como lanzadores. Los personajes con autoridad espiritual sobre otros miembros del grupo deben dirigir siempre; no pueden unirse a un grupo a menos que lo dirija un personaje con autoridad espiritual sobre todos ellos."
+    },
+    {
+     "p" : "Como alternativa, cualquier número de personas puede participar en una ceremonia sin líder. En ese caso, el grupo genera un modificador de grupo sumando todas sus puntuaciones en Ceremonia y restando el número total de participantes. Este modificador de grupo se aplica al total del personaje focal, y puede ser positivo o negativo, según cuántas personas se hayan unido a la ceremonia y lo hábiles que sean rezando juntas."
+    },
+    {
+     "f" : "MODIFICADOR DE GRUPO: puntuaciones totales de Ceremonia – número de participantes"
+    },
+    {
+     "p" : "Haya o no líder, todos los participantes suman entonces sus puntuaciones en la (Característica + Habilidad) o (Característica + Método) pertinente al total del personaje focal. Si un personaje no tiene la Habilidad o el Método correspondiente, solo se suma la Característica. Una vez aplicada esta bonificación, el personaje focal lanza el dado y resuelve el efecto de la forma habitual."
+    },
+    {
+     "p" : "Ten en cuenta que si todos los personajes participantes tienen una puntuación de al menos 1 en Ceremonia, es mejor no tener líder, pero como Ceremonia es una Habilidad sobrenatural, esos grupos serán muy raros."
+    },
+    {
+     "p" : "Especialidades: con un cierto Poder o Habilidad, en circunstancias concretas, con un grupo o líder específico. (Sobrenatural)"
+    },
+    {
+     "c" : "Maldecir*"
+    },
+    {
+     "p" : "Puedes provocar efectos negativos asociados con la ira de Dios (véase Efectos milagrosos)."
+    },
+    {
+     "p" : "Especialidades: un efecto concreto, castigar una clase específica de pecado, una clase concreta de objetivo. (Sobrenatural)"
+    },
+    {
+     "c" : "Magia Sagrada*"
+    },
+    {
+     "p" : "Has traducido tus Artes herméticas a una forma de magia compatible con el Dominio y los poderes sagrados."
+    },
+    {
+     "p" : "Especialidades: inventar hechizos, encantar objetos, con un Poder o Arte concreto. (Sobrenatural, Arcana)"
+    },
+    {
+     "c" : "Intervención*"
+    },
+    {
+     "p" : "Haces que lo divino se manifieste en el mundo físico, a menudo con efectos asombrosos (véase Efectos milagrosos)."
+    },
+    {
+     "p" : "Especialidades: provocar un efecto concreto, una imagen particular, en circunstancias específicas. (Sobrenatural)"
+    },
+    {
+     "c" : "Invocación*"
+    },
+    {
+     "p" : "Mediante palabras, frases y oraciones sagradas, puedes invocar el poder de Dios. Debes proclamar tu oración en voz alta o bien dejarla escrita de alguna manera. Esto suma Comunicación a tu tirada y exige gastar un punto de Confianza (o de Fe) para hacer realidad el efecto."
+    },
+    {
+     "p" : "Si lo deseas, puedes lanzar un dado de estrés en lugar de un dado simple al invocar un efecto sagrado. Al hacerlo, en esencia ordenas la ayuda de Dios en lugar de suplicarla, convocando más poder potencial pero arriesgándote a ofenderle más gravemente si resultas indigno."
+    },
+    {
+     "p" : "Especialidades: usando nombres sagrados, por escrito, afectando a una clase concreta de objetivo. (Sobrenatural)"
+    },
+    {
+     "c" : "Meditación*"
+    },
+    {
+     "p" : "Puedes alcanzar un estado extático mediante cánticos o concentrando la mente en una interpretación. Esto lleva aproximadamente una hora, y debes hacer una tirada de Vitalidad cada diez minutos contra un Factor de Dificultad de 6. Una tirada fallida supone perder un nivel de Fatiga, y una pifia interrumpe el ritual. Si tú o el intérprete os distraéis, debes hacer una tirada de Concentración para mantener el enfoque. Cuando el ritual termina, si sigues consciente, sumas tu Inteligencia + Meditación a tu total de efecto."
+    },
+    {
+     "p" : "Tu puntuación en Meditación también aumenta tus probabilidades de pasar temporalmente a formar parte del Reino Divino, pero reduce la penalización por hacerlo. Puedes restar tu puntuación en Meditación de tu tirada para evitar la Ascensión Divina, y esto no aumenta el número de puntos de Informidad adicionales que recibes por la experiencia."
+    },
+    {
+     "p" : "Especialidades: tipo de meditación, una interpretación concreta, afectando a una persona determinada. (Sobrenatural)"
+    },
+    {
+     "c" : "Pureza*"
+    },
+    {
+     "p" : "Mediante un esfuerzo físico intenso y la fuerza de voluntad, puedes provocar efectos milagrosos. Debes realizar una actividad lo bastante extenuante como para hacerte perder un nivel de Fatiga a largo plazo o sufrir una Herida Leve, y usas tu Vitalidad para la tirada de efecto."
+    },
+    {
+     "p" : "También puedes realizar rituales sagrados de duración más larga de lo habitual, con lo que potencialmente aumentas tu total de efecto con el tiempo: normalmente varias horas, días o incluso semanas. Esto puede hacerse con cualquier Método, no solo con efectos de Pureza. Cuando has terminado la actividad de activación asociada al Método de tu efecto, no tienes que lanzar el dado, sino que puedes volver a empezar el ritual, pagando todos los mismos costes que antes. Esto te permite gastar Confianza (o Fe) adicional en un efecto; normalmente, un personaje solo puede gastar en una única acción tantos puntos de Confianza como su Puntuación de Confianza. Cada vez que prolongas un ritual realizando de nuevo la actividad asociada al Método, puedes tratarlo como una acción nueva, lo que te permite gastar puntos de Confianza (o de Fe) adicionales para potenciar el efecto. No lanzas el dado hasta que declaras terminado el ritual."
+    },
+    {
+     "p" : "Especialidades: afectando a una persona determinada, una forma concreta de privación, durante largos períodos de tiempo. (Sobrenatural)"
+    },
+    {
+     "c" : "Trascendencia*"
+    },
+    {
+     "p" : "Puedes superar las limitaciones del mundo físico y así provocar cambios milagrosos en tu mente y tu cuerpo (véase Efectos milagrosos)."
+    },
+    {
+     "p" : "Especialidades: provocar un efecto concreto, en circunstancias particulares, afectando a una parte específica del cuerpo. (Sobrenatural)"
+    },
+    {
+     "c" : "Comprensión*"
+    },
+    {
+     "p" : "Recibes visiones sagradas que pueden darte orientación e información directamente de lo divino (véase Efectos milagrosos)."
+    },
+    {
+     "p" : "Especialidades: sobre una persona concreta, en circunstancias particulares, una cierta clase de información. (Sobrenatural)"
+    },
+    {
+     "c" : "Maravillas*"
+    },
+    {
+     "p" : "Puedes hacer que criaturas vivas, objetos inanimados y fuerzas de la naturaleza se manifiesten mediante el poder de Dios (véase Efectos milagrosos, más adelante)."
+    },
+    {
+     "p" : "Especialidades: provocar un efecto concreto, una clase particular de material, en circunstancias específicas. (Sobrenatural)"
+    }
+   ],
+   "id" : "b-habilidades",
+   "pags" : "35-38"
+  },
+  {
+   "pags" : "38",
+   "id" : "b-influencia",
+   "bloques" : [
+    {
+     "h" : "Influencia santa"
+    },
+    {
+     "p" : "Los personajes asociados con lo divino tienen la capacidad (y la responsabilidad) de cuidar de su pueblo, guiando a sus seguidores lejos del vicio y hacia la virtud. Gran parte de la razón de que tengan tal poder es convertir a otros al culto de Dios y combatir a las fuerzas que tientan a hombres y mujeres a cometer actos malvados. Así pues, llegar a quienes no han oído, predicar a quienes puedan dudar y enseñar a quienes desean saber más son actividades primordiales para los personajes que quieren seguir los pasos de Dios."
+    },
+    {
+     "p" : "Una de las herramientas de que disponen los personajes santos es la capacidad de inspirar Rasgos de Personalidad en quienes los siguen. Esto se hace de dos maneras. Una consiste en pasar una estación con el personaje o los personajes, trabajando o estudiando a su lado, o simplemente visitándolos brevemente cada día. A medida que el personaje santo da buen ejemplo y demuestra un comportamiento positivo de palabra y de obra, el discípulo aprende buenos hábitos. Esto se llama influencia personal. El segundo método consiste en una breve ceremonia en la que el personaje santo reza una oración por sus seguidores e invoca el poder de lo Divino o su propia convicción personal, gastando un punto de Fe o de Confianza. Esto se llama influencia ceremonial."
+    },
+    {
+     "p" : "Ambos métodos exigen además que el personaje santo tenga autoridad espiritual sobre estos seguidores. Esto significa que se le ha confiado la responsabilidad de su bienestar espiritual. La autoridad espiritual suele basarse en un lugar físico; la jurisdicción de un obispo es su sede, por ejemplo, y todos los que viven y rinden culto en esta zona se consideran bajo su autoridad espiritual. También puede aplicarse en otras circunstancias, como entre una madre y su hijo, un maestro y su alumno, o un anfitrión y sus invitados. Los personajes con Influencia Política pueden usar la influencia personal sobre quienes estén bajo su autoridad temporal, y los que tengan la Virtud Alentador pueden ejercer influencia ceremonial sobre cualquiera que esté dispuesto a escucharlos."
+    },
+    {
+     "p" : "Los personajes influidos de este modo deben estar dispuestos a seguir el consejo del personaje santo. Es decir, puede que no sepan exactamente lo que hace, pero confían en él lo bastante como para escuchar lo que dice y reflexionar sobre lo que les indica que hagan. Por lo tanto, los personajes que no quieren ser influidos no pueden verse afectados."
+    },
+    {
+     "p" : "La fórmula para determinar los resultados de la influencia santa es un dado simple + Presencia + Liderazgo, y si se emplea la influencia ceremonial, el punto de Confianza que debe gastarse no suma 3 a la tirada. El resultado determina el valor del nuevo rasgo, según la tabla siguiente."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "9+",
+        "+1"
+       ],
+       [
+        "15+",
+        "+2"
+       ],
+       [
+        "24+",
+        "+3 (máx.)"
+       ]
+      ],
+      "cab" : [
+       "Factor de Dificultad",
+       "Valor"
+      ],
+      "t" : "Influencia santa"
+     }
+    },
+    {
+     "f" : "INFLUENCIA SANTA: dado simple + Presencia + Liderazgo"
+    },
+    {
+     "p" : "Los personajes que ejercen influencia ceremonial pueden usar la Habilidad Ceremonia para aumentar este total (véase Habilidades nuevas, antes en este capítulo)."
+    },
+    {
+     "p" : "Este nuevo rasgo representa una faceta nueva del personaje, aunque puede ser parecida a un rasgo que el personaje ya posee, o incluso lo contrario de un rasgo existente. Estos rasgos nuevos son temporales y se desvanecen con el tiempo a menos que las acciones del personaje los refuercen. Como orientación aproximada, la influencia personal puede producir rasgos que persisten hasta un año, mientras que los de la influencia ceremonial se desvanecen más deprisa y rara vez duran más de una semana."
+    },
+    {
+     "p" : "Ten en cuenta que los personajes sujetos a influencia santa pueden adquirir más de tres Rasgos de Personalidad, sobre todo si son temporales."
+    },
+    {
+     "p" : [
+      "A efectos de las reglas que afectan a los Rasgos de Personalidad, trata un Defecto de Personalidad Menor como un rasgo de +3 y un Defecto de Personalidad Mayor como un rasgo de +6. Así, los personajes bajo influencia santa pueden llegar a veces a vencer estos Defectos de Personalidad con Rasgos de Personalidad opuestos, aunque necesitan ánimo y refuerzo constantes para no volver a sus viejas costumbres; estos rasgos nunca se volverán permanentes mientras el personaje siga teniendo un Defecto opuesto."
+     ],
+     "caja" : "Defectos de Personalidad"
+    }
+   ],
+   "n" : "Influencia santa (Holy Influence)"
+  },
+  {
+   "n" : "Temperamentos (Tempers)",
+   "bloques" : [
+    {
+     "h" : "Temperamentos"
+    },
+    {
+     "p" : "Además de influir en sus seguidores, los personajes santos también pueden influir en el Dominio invocando un temperamento sagrado. Un temperamento es un aspecto particular de lo divino; en cierto sentido, los temperamentos son expresiones en el rostro de Dios que sonríen a un tipo de conducta virtuosa mientras fruncen el ceño ante su contrario. Al invocar un temperamento en un aura del Dominio, el personaje santo fomenta una clase de actividades que sirven a los intereses de Dios y desalienta las actividades que se les oponen."
+    },
+    {
+     "p" : "Invocar un temperamento sagrado (a veces llamado «templar» el aura) es, en esencia, dar al aura un Rasgo de Personalidad virtuoso mediante la influencia santa. Es decir, el personaje pasa una estación dentro del aura prestando servicios a la comunidad y dando buen ejemplo (influencia personal), o bien realiza una breve ceremonia en la que describe la clase de conducta asociada al temperamento que desea invocar (influencia ceremonial). Esto requiere un dado de estrés, y no uno simple: las pifias pueden causar al personaje Informidad, Fatiga o mala reputación entre la población."
+    },
+    {
+     "f" : "TEMPLAR UN AURA: dado de estrés + Presencia + Liderazgo"
+    },
+    {
+     "p" : "Templar produce un Rasgo de Personalidad especial en el aura divina. De hecho, cambia el Dominio para resaltar esa cualidad concreta del carácter de Dios. Dentro de esa aura, el valor del Rasgo de temperamento se suma como bonificación a todas las tiradas compatibles con el propósito del temperamento, y se resta de todas las que van en su contra. Este rasgo también se desvanece con el tiempo: el valor del temperamento disminuye en uno al final de cada día (si se usó influencia ceremonial) o de cada estación (si fue influencia personal), hasta que el aura vuelve a la normalidad. Un personaje santo no puede invocar más de un temperamento a la vez, y cualquier temperamento que ya hubiera invocado es sustituido por uno nuevo."
+    },
+    {
+     "p" : "A continuación se describen siete variedades de temperamento sagrado, con ejemplos del tipo de conducta que recibiría una bonificación o una penalización. Cada tipo está asociado a una clase concreta de actividad buena que se opone directamente a una mala. Esto depende por completo de las circunstancias que rodean las acciones de los personajes en el aura, y el narrador debe procurar juzgarlas según el resultado deseado y no según los detalles de lo que hacen los personajes."
+    },
+    {
+     "c" : "Leal"
+    },
+    {
+     "p" : "La lealtad se aplica en situaciones en las que se pide al personaje que obedezca órdenes o que ayude a un amigo o compañero necesitado. En cierta medida rige la fidelidad y la lealtad, pero es más apropiada cuando se pide al personaje que cumpla una obligación con alguien digno de respeto, o cuando debe renunciar a algo por un bien mayor. Se parece a la Fe, la virtud cristiana que representa la devoción del personaje a Dios y su adhesión a Su orden de las cosas, y contrarresta el vicio capital de la Soberbia, que podría describirse como una independencia perversa. El soberbio se cree mejor que los demás de su comunidad, e incluso mejor que Dios, en tanto que confía más en sus propios poderes y capacidades que en la Voluntad Divina. Muchos magi caen presa de este vicio, considerado a menudo «el principio de todo pecado» porque, al apartarse de Dios, uno se vuelve de forma natural hacia el mal."
+    },
+    {
+     "p" : "Exempla Gratia: Un sacerdote de aldea invoca ceremonialmente un temperamento Leal en su parroquia, para animarla a mantenerse unida durante una cosecha difícil. Dos de los hombres salen juntos a cazar aves y tienen mucho más éxito que un muchacho que solo quiere lucir por su cuenta su destreza con el arco. Sin embargo, cuando la pareja intenta abatir un ciervo que pertenece a su señor, no logra acertarle y se les escapa. Más tarde, cuando se dan cuenta de que falta el muchacho, deciden rastrear la zona y encuentran enseguida las huellas de su paso, y acaban descubriéndolo perdido y vagando sin rumbo por el bosque."
+    },
+    {
+     "c" : "Sereno"
+    },
+    {
+     "p" : "Un temperamento Sereno representa la tolerancia, el optimismo, la comprensión y la disposición a resolver las diferencias. Los personajes serenos promueven el diálogo pacífico, fomentan el debate razonado y buscan un terreno común. Creen en los demás y confían en Dios incluso ante grandes dificultades, haciendo cuanto pueden por vencer la violencia y el odio. Quienes no son serenos pueden acabar cediendo al pecado desesperado de la Ira, y comportarse con rencor y afán de venganza. Estas personas hierven de cólera y rabia, lo que les impide pensar en positivo. Esto puede tener su base en el miedo o la desesperación, pero su medida está en cómo actúan los personajes cuando se topan con la adversidad: los personajes iracundos se vuelven violentos, no cobardes. Un temperamento Sereno se opone a la mayoría de las peleas. La virtud teologal relacionada con este temperamento es la Esperanza, que representa la confianza en Dios y la creencia de que velará por quienes le siguen y los protegerá."
+    },
+    {
+     "p" : "Exempla Gratia: A la parroquia se une una nueva familia, un extraño grupo de refugiados de Oriente. El sacerdote piensa que sería buena idea que todos dejaran a un lado sus prejuicios por un tiempo para conocerlos; templa un aura Serena mediante su influencia personal, y así logra una buena reacción de ellos cuando va a visitarlos. El borracho del pueblo intenta provocar una pelea con el padre de la familia cuando se topa con ellos una tarde en el prado, pero no consigue acertar a su objetivo y pronto cae desplomado de agotamiento."
+    },
+    {
+     "c" : "Bondadoso"
+    },
+    {
+     "p" : "Los personajes bondadosos rebosan amor y buenos sentimientos hacia sus semejantes. Sus acciones se dirigen hacia fuera, normalmente para hacer más cómodos a los demás o ayudarlos en la adversidad, el duelo y el sufrimiento. Atienden a los necesitados, cuidan de los forasteros y velan por los enfermos. Buscan hacer el bien a los demás, como quisieran que los demás hicieran por ellos. Los temperamentos Bondadosos apoyan la misericordia, el perdón y la generosidad. La bondad está ligada a la virtud teologal de la Caridad o amor, que significa hacer la obra de Dios entregando de uno mismo todo lo posible. Contrarresta el vicio capital de la Envidia, que es el deseo celoso de «igualar cuentas» entre uno mismo y otros con quienes se percibe un desequilibrio. Los actos hechos con envidia son odiosos y crueles, pensados sobre todo para castigar y destruir. Se diferencia de la Avaricia en que el envidioso quiere herir a quienes prosperan, no poseer lo que es suyo."
+    },
+    {
+     "p" : "Exempla Gratia: El sacerdote se da cuenta de que los nuevos vecinos han caído en desgracia y anima a su parroquia Bondadosa a compartir con ellos lo poco que tiene. El carpintero del pueblo les hace unos muebles nuevos, de calidad especialmente buena, y en agradecimiento el padre de familia realiza un ritual sagrado destinado a proteger la casa del carpintero de los espíritus malignos, que también resulta más eficaz de lo normal. Cuando una vecina celosa intenta espiarlos, la descubren sin dificultad y la echan, y al resto del pueblo no parecen interesarle sus chismes."
+    },
+    {
+     "c" : "Valiente"
+    },
+    {
+     "p" : "La valentía y el coraje representan la capacidad de los personajes de mantenerse firmes, o de avanzar, ante la oposición o un gran riesgo. Los personajes valientes pueden emprender peligrosas aventuras, trabajar con diligencia en una tarea difícil o cargar con arrojo contra un enemigo. Persisten y persiguen sus ideales cueste lo que cueste, y no se dejan doblegar fácilmente por el miedo o el cansancio. El vicio capital al que se opone este temperamento es la Pereza, una holgazanería física y espiritual que impide a los personajes hacer lo que hay que hacer, sea porque temen las consecuencias de sus actos o porque no pueden creer que vayan a tener éxito. Como la Ira, este vicio suele fundarse en la cobardía, pero en este caso los personajes huirán o se esconderán, o se quedarán petrificados, incapaces de moverse. La virtud cardinal del temperamento es la Fortaleza, en la que el personaje halla el ánimo para seguir adelante y el celo para esforzarse por cosas mayores y mejores."
+    },
+    {
+     "p" : "Exempla Gratia: Unos lobos atacan la aldea, y el sacerdote reza para que Dios auxilie a los hombres y mujeres valientes que luchan por proteger sus hogares. Los que se mantienen firmes ante los animales los derrotan pronto y los mandan de vuelta a la noche. Unos pocos lobos intentan esconderse y volver a colarse en la aldea, pero los guardias, atentos, los atrapan y los ponen en fuga sin dificultad."
+    },
+    {
+     "c" : "Sabio"
+    },
+    {
+     "p" : "Se puede decir que son Sabios los personajes que conocen sus limitaciones y se esfuerzan por superarlas. Se comportan según los métodos tradicionales y probados para vencer la tentación o la necedad, y procuran actuar de forma que den buen ejemplo a los demás. Aunque el conocimiento y la experiencia pueden ayudarlos en esto, poseen además una afinidad innata por lo moralmente correcto y lo incorrecto. Un temperamento Sabio triunfa cuando la razón se impone a los deseos bajos. La Lujuria es el vicio correspondiente, propio de quienes ceden a las necesidades físicas y al abandono temerario de la cautela. Puede indicar placeres carnales, pero también la lujuria por la fantasía y la ilusión, que lleva a la incapacidad de tratar a las personas y las cosas como realmente son, imaginando en cambio lo que podrían ser. La virtud cardinal es la Prudencia, que significa practicidad y castidad, y tener más presentes las consecuencias de los propios actos que la satisfacción de impulsos fugaces."
+    },
+    {
+     "p" : "Exempla Gratia: Al sacerdote le preocupa que la gente de su parroquia se comporte con insensatez durante los festejos tradicionales de las fiestas. Templa el aura para fomentar la Sabiduría. Y, en efecto, una de las mujeres bebe demasiado y se le sube a la cabeza. Baila y bromea, pero sus ocurrencias caen en saco roto, y cuando intenta seducir a un joven, este ve sus descaminadas intenciones y la convence de que se vaya a casa."
+    },
+    {
+     "c" : "Fuerte"
+    },
+    {
+     "p" : "La fortaleza de mente, cuerpo y voluntad indica la capacidad de vencer las distracciones y prescindir del lujo innecesario. Este temperamento rige el autocontrol y cómo afrontan los personajes las dificultades que proceden de su interior. Los personajes fuertes son sanos, practican una virtuosa moderación y contención, y por eso resisten mejor la tentación. El temperamento se opone al vicio capital de la Gula, que indica una apreciación excesiva de la buena vida. Es en esencia la incapacidad de saciarse, una especie de codicia por los placeres del exceso. A diferencia de la Envidia o la Avaricia, la Gula está ligada al deseo, y a diferencia de la Lujuria este deseo es intrínsecamente egoísta y egocéntrico, deliberado más que impulsivo. El glotón es un adicto. Quienes practican la virtud cardinal de la Templanza resisten esta clase de desmesura, que se encuentra no solo en la comida y la bebida, sino en todas las maneras en que los personajes se empujan a sí mismos al pecado."
+    },
+    {
+     "p" : "Exempla Gratia: El invierno se vuelve aún más duro, y la nueva familia teme no tener bastante leña si no la raciona con más cuidado. El padre pide ayuda al sacerdote, que invoca un temperamento Fuerte que hace que todos soporten mejor el frío. Sin embargo, cuando el padre intenta usar sus poderes sagrados para crear más leña no lo consigue, así que en su lugar envía a su hija a buscarla por el campo. Un hada traviesa intenta atraerla a su cabaña, justo más allá de los lindes del Dominio, pero ella resiste con más facilidad la magia feérica y escapa a casa."
+    },
+    {
+     "c" : "Justo"
+    },
+    {
+     "p" : "Este temperamento se ocupa de la equidad y de la decisión de hacer lo correcto a pesar de los deseos y apetencias personales. Los personajes justos aceptan que hay consecuencias para los actos que doblan o ignoran las reglas. Dan a los demás lo que les corresponde y no los privan de aquello a lo que tienen derecho. Estos actos proceden de la virtud cardinal de la Justicia, una especie de ecuanimidad general para con todos. Frente a ella está el vicio capital de la Avaricia, la codicia de bienes materiales y el deseo de tomar más de lo que a uno le corresponde. El personaje avaricioso se preocupa poco por los códigos de conducta y busca en cambio adquirir por cualquier medio necesario, engañando e incluso robando cuando se presenta la oportunidad. A la Avaricia se la llama a veces la raíz de todo pecado, en cuanto que la mayoría de las acciones pecaminosas nacen de un deseo desmedido; por eso se dice que el amor al dinero es la raíz de todos los males."
+    },
+    {
+     "p" : "Exempla Gratia: Al señor de la aldea le preocupa que alguien haya estado cazando en sus cotos sin permiso. El sacerdote promete ayudar en la investigación y templa el aura a la Justicia. Los hombres del señor interrogan a los sospechosos y distinguen rápidamente quién miente y quién dice la verdad, aunque no descubren ninguna información relacionada con el ciervo desaparecido. El hada del bosque descubre pronto que su magia es aún menos eficaz de lo habitual en el Dominio, y la atrapan cuando intenta conducir al ciervo robado a través del bosque."
+    },
+    {
+     "caja" : "Rasgos de Personalidad",
+     "p" : [
+      "Para interpretar personajes santos, ya debes tener alguna idea de cómo se comportan virtuosamente, y esas tendencias probablemente se describen como parte de los Rasgos de Personalidad de tu personaje. Esto te permite saber de un vistazo cómo actúan tus personajes en una situación determinada comparando los valores de los rasgos que parezcan aplicables. También te da una idea de cómo no actúan tus personajes, sobre todo cuando son tentados o manipulados por fuerzas externas. Al determinar qué rasgos son lo bastante parecidos como para llevar a las mismas clases de conducta, y cómo estos rasgos se oponen directamente a otros, puedes comprender mejor a tus personajes e interpretarlos.",
+      "Con este fin, puede que quieras asociar cada uno de los Rasgos de Personalidad de tu personaje con una virtud o un vicio concretos. Los temperamentos aquí enumerados son un buen modelo, ya que resulta cómodo que se correspondan con los diversos temperamentos que pueden invocar los personajes santos; a continuación se enumera cada uno con los vicios que se le oponen, y cada uno tiene varios Rasgos de Personalidad relacionados."
+     ]
+    },
+    {
+     "tabla" : {
+      "t" : "Temperamentos y Rasgos de Personalidad",
+      "cab" : [
+       "Temperamento",
+       "Rasgos positivos",
+       "Se opone a",
+       "Rasgos negativos"
+      ],
+      "filas" : [
+       [
+        "Leal",
+        "Dedicado, Fiel, Humilde, Fiable, Confiado",
+        "Soberbio",
+        "Arrogante, Altivo, Rebelde, Suspicaz, Vanidoso"
+       ],
+       [
+        "Sereno",
+        "Alegre, Esperanzado, Optimista, Paciente, Pacífico",
+        "Iracundo",
+        "Enfadado, Desesperado, Rencoroso, Vengativo, Violento"
+       ],
+       [
+        "Bondadoso",
+        "Caritativo, Compasivo, Indulgente, Generoso, Misericordioso",
+        "Envidioso",
+        "Cruel, Chismoso, Hosco, Celoso, Entrometido"
+       ],
+       [
+        "Valiente",
+        "Atrevido, Valeroso, Decidido, Dispuesto, Fervoroso",
+        "Perezoso",
+        "Cobarde, Cínico, Indeciso, Holgazán, Tímido"
+       ],
+       [
+        "Sabio",
+        "Cuidadoso, Cauteloso, Casto, Práctico, Prudente",
+        "Lujurioso",
+        "Fanático, Lascivo, Ingenuo, Demasiado confiado, Temerario"
+       ],
+       [
+        "Fuerte",
+        "Sano, Piadoso, Desinteresado, Templado, Vigilante",
+        "Voraz",
+        "Glotón, Complaciente, Egoísta, Enfermizo, Débil"
+       ],
+       [
+        "Justo",
+        "Ecuánime, Equitativo, Honesto, Honorable, Franco",
+        "Avaro",
+        "Ambicioso, Corrupto, Taimado, Tortuoso, Manipulador"
+       ]
+      ]
+     }
+    },
+    {
+     "p" : [
+      "Para indicar con qué temperamento o pecado se asocia un Rasgo de Personalidad, basta con anotarlo a continuación: por ejemplo, Dedicado +3 (Leal) o Cruel +3 (Envidioso). Al tratar con temperamentos o pecados opuestos, considera negativo el valor del rasgo. Por ejemplo, Dedicado +3 (Leal) significa también que el personaje es Soberbio –3, y Cruel +3 (Envidioso) equivale a Bondadoso –3.",
+      "No todos los Rasgos de Personalidad tienen que encajar perfectamente en este modelo, pero los que lo hacen pueden aplicarse con mayor efecto cuando se combinan con la influencia santa y otros aspectos del juego que tratan de la conducta humana."
+     ],
+     "caja" : ""
+    }
+   ],
+   "id" : "b-temperamentos",
+   "pags" : "38-41"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Cisma"
+    },
+    {
+     "p" : "Cuando un personaje tiene dos Rasgos de Personalidad que entran en conflicto entre sí, o varios rasgos distintos que podrían aplicarse a la situación actual, el jugador simplemente elige cuál es el más apropiado. Sin embargo, así como es posible que un personaje tenga rasgos en conflicto, también es posible que una misma aura tenga varios temperamentos. Esto ocurre cuando dos líderes distintos tienen autoridad espiritual e invocan temperamentos diferentes en la misma aura, ya sea visitándola ellos mismos o autorizando y enviando delegados. En tales casos, una bonificación y una penalización pueden afectar a la misma acción y anularse entre sí en la práctica. Esto se llama cisma, y ocurre cuando quienes representan a lo Divino se vuelven unos contra otros, normalmente por cuestiones de doctrina, de fe o de herejía opuestas."
+    },
+    {
+     "p" : "En 1220, grandes partes de Europa Mítica están en cisma: Iberia, mientras la Reconquista cristiana hace retroceder a los ejércitos musulmanes; el sur de Francia, tras la condena de la herejía cátara y la declaración de la Cruzada albigense; Bizancio, donde las Iglesias oriental y occidental discrepan irreconciliablemente en cuestiones de doctrina y autoridad; y Tierra Santa, donde cristianos y musulmanes luchan por el control de Jerusalén y otros lugares sagrados para ambas fes. Incluso las grandes ciudades de Europa pueden sufrir conflicto cuando tanto judíos como cristianos influyen en su Dominio compartido."
+    },
+    {
+     "p" : "El cisma es muy perturbador y a menudo provoca sentimientos de confusión, malestar o indiferencia espiritual entre la gente de la zona; por fortuna, no ocurre muy a menudo. Sin embargo, es una buena manera de demostrar cómo fes distintas pueden seguir sirviendo a Dios aunque luchen entre sí."
+    }
+   ],
+   "n" : "Cisma (Schism)",
+   "pags" : "41",
+   "id" : "b-cisma"
+  },
+  {
+   "n" : "Invocar la ayuda de Dios",
+   "bloques" : [
+    {
+     "h" : "Invocar la ayuda de Dios"
+    },
+    {
+     "p" : "Es una práctica común, tanto entre campesinos como entre nobles y clérigos, invocar la ayuda de Dios al emprender alguna empresa. Aunque esta práctica es menos frecuente (si bien no desconocida) en la Europa cristiana, donde la gente suele rezar a los santos para que intercedan ante Dios en su favor, entre musulmanes y judíos, para quienes tales figuras sagradas tienen menos importancia, se hacen frecuentes invocaciones directamente a Dios, con la esperanza de que los ayude en sus esfuerzos."
+    },
+    {
+     "p" : "En esta sección presentamos reglas para invocar la bendición de Dios sobre las empresas. La mecánica pretende ser universal y reflejar las realidades sobre el terreno tanto como la aplicación de la doctrina, incluso cuando la doctrina pueda prohibir a un personaje invocar la ayuda de Dios en una situación dada; por ejemplo, las tres grandes tradiciones religiosas restringen la participación en la guerra santa a los hombres, pero las fuentes históricas dejan claro que las mujeres sí participaban, ya como seguidoras del campamento o a veces en primera línea, y su participación no siempre era desaprobada. A efectos de juego se ha supuesto que cualquier personaje, sea cual sea su género, raza o condición social, puede invocar la ayuda de Dios en cualquier empresa que emprenda. La única otra restricción de juego sobre quién puede invocar la ayuda de Dios es que el personaje debe poder gastar un punto de Confianza; así pues, ni los grogs ni los personajes con el Defecto Mayor General Poca Determinación pueden invocar la ayuda de Dios. Como excepción, cualquier personaje con la Virtud Mayor General Fe Verdadera puede invocar la ayuda de Dios gastando un punto de Fe, aunque no tenga Puntuación de Confianza."
+    },
+    {
+     "p" : "Para invocar la ayuda de Dios, al personaje le basta con pronunciar en voz alta una oración sencilla y gastar el punto de Confianza o de Fe. El jugador debe entonces lanzar un dado de estrés y sumar la Comunicación del personaje y su Habilidad Conocimiento del Dominio."
+    },
+    {
+     "f" : "INVOCAR LA AYUDA DE DIOS: dado de estrés + Comunicación + Conocimiento del Dominio"
+    },
+    {
+     "p" : "Ten en cuenta que buscar la ayuda de Dios debe ser un asunto de reverencia piadosa que no se tome a la ligera, y no hacerlo así puede provocar sin querer la ira divina. Por ello, si el jugador saca un cero, deben lanzarse al menos tres dados de pifia, y los narradores deben hacer que las pifias sean especialmente desagradables y propias de un desfavor divino. El personaje podría quedar de pronto mudo o ciego por su presunción, o volverse torpe o lento de mente, con una penalización a las tiradas de dado. Son solo ejemplos; los narradores pueden imponer otros castigos quizá más adecuados. Sin embargo, debe ser posible eliminar los efectos haciendo la penitencia adecuada."
+    },
+    {
+     "p" : "Compara el total obtenido con la Tabla de bonificación de Ayuda Divina para ver qué bonificación recibe, si recibe alguna, el personaje en las tiradas realizadas durante la escena como resultado de sus esfuerzos. La bonificación puede sumarse a cualquier tirada hecha durante la escena, siempre que se haga clara e inequívocamente para favorecer el objetivo por el que el personaje pidió Ayuda Divina. Dentro de este límite, la bonificación puede aplicarse a cualquier tirada del jugador, incluidas las tiradas de lanzamiento de hechizos, pero dejará de surtir efecto en cuanto el jugador falle una tirada o al final de la escena (según lo dicte el narrador), lo que ocurra primero."
+    },
+    {
+     "tabla" : {
+      "t" : "Tabla de bonificación de Ayuda Divina",
+      "filas" : [
+       [
+        "9+",
+        "+1"
+       ],
+       [
+        "15+",
+        "+2"
+       ],
+       [
+        "24+",
+        "+3 (bonificación máxima)"
+       ]
+      ],
+      "cab" : [
+       "Factor de Dificultad",
+       "Bonificación"
+      ]
+     }
+    },
+    {
+     "p" : "Exempla Gratia: Mansur, el emir musulmán de Semita Errabunda, está a punto de entrar en combate con un caballero cristiano. Decide invocar la ayuda de Dios para el combate, así que pronuncia una breve oración mientras desenvaina la espada. El jugador de Mansur gasta un punto de Confianza y lanza un dado de estrés, sacando un 7. Luego suma la Comunicación de Mansur (2). Su total final es 9, lo que le da apenas una bonificación de +1 a sus tiradas. Niall, el jugador de Mansur, espera no fallar ninguna tirada en un futuro próximo, pues el caballero parece terriblemente peligroso."
+    },
+    {
+     "p" : "Los personajes con autoridad espiritual también pueden invocar la ayuda de Dios en nombre de un grupo de seguidores, que puede ser tan pequeño como un grupo de dos o tres feligreses o tan grande como ¡un ejército entero! Para ello, el personaje debe rezar en esencia en su nombre, bendiciéndolos e invocando su influencia ceremonial. Como en el caso de los individuos, el personaje debe pronunciar una oración pidiendo la ayuda de Dios y gastar un punto de Confianza o de Fe. El jugador debe entonces lanzar un dado de estrés y sumar la Comunicación y el Conocimiento del Dominio del personaje. Consulta la Tabla de bonificación de Ayuda Divina para ver qué bonificación reciben los seguidores del personaje. El personaje que invocó la ayuda divina recibe también esta bonificación."
+    },
+    {
+     "p" : "Los personajes con la Virtud sobrenatural Ceremonia (véase Habilidades nuevas) pueden usar esa Habilidad para aumentar sus totales al dirigir a un grupo en oración. Suma la Comunicación + Conocimiento del Dominio de cada participante al total."
+    },
+    {
+     "p" : [
+      "Las tradiciones judía, cristiana e islámica contienen doctrinas sobre la guerra religiosamente sancionada y su práctica. Como se ha indicado, los personajes pueden invocar la ayuda de Dios en combate; sin embargo, hay una serie de puntos adicionales que deben tenerse en cuenta si desean hacerlo:",
+      "Los personajes pueden invocar la ayuda de Dios en todo tipo de conflicto militar, ya sean simples duelos, escaramuzas de grupo o encuentros en un campo de batalla a gran escala, pero solo pueden hacerlo si el enemigo es considerado un infiel o un hereje. Así, los cristianos latinos, por ejemplo, pueden invocar la ayuda de Dios contra cristianos no latinos además de contra musulmanes, judíos, paganos, etc., mientras que los musulmanes suníes pueden invocar la ayuda de Dios contra musulmanes no suníes, judíos, cristianos, paganos, etc. En el ejemplo dado, Mansur solo puede invocar la ayuda divina contra su oponente porque él es musulmán y su oponente es cristiano. La ayuda de Dios también puede invocarse contra amenazas sobrenaturales que no están afiliadas al reino Divino ni pertenecen a él, como hadas, demonios y magi. Es posible que ambos bandos de una batalla invoquen la ayuda de Dios el uno contra el otro y que ambos lo logren; en tales casos la divinidad decide apoyar a ambos bandos por razones que escapan a la comprensión de los meros mortales. Como apunte, el narrador puede aplicar esta restricción en situaciones ajenas al combate si le parece apropiado.",
+      "Si quien recibe una bonificación de Ayuda Divina forma parte de un Grupo entrenado (véase Ars Magica, quinta edición, págs. 172-173), la bonificación de Ayuda Divina del personaje se suma a la bonificación habitual a las tiradas de combate que genera el grupo. Esto puede hacer que la bonificación de combate del grupo supere el límite habitual de tres veces la puntuación en Liderazgo del líder del grupo, pero si más de un personaje del grupo recibe la ayuda de Dios, solo se aplica a la bonificación de combate del grupo la bonificación de Ayuda Divina más alta. Todas las bonificaciones de Ayuda Divina recibidas por los miembros del grupo se pierden en cuanto el grupo falla una tirada de dado o cuando el grupo se divide, voluntaria o involuntariamente, lo que ocurra primero.",
+      "Consulta los capítulos siguientes sobre las tres tradiciones religiosas para más información sobre las enseñanzas de cada fe acerca de la guerra santa."
+     ],
+     "caja" : "Invocar la ayuda de Dios en la guerra"
+    }
+   ],
+   "pags" : "41-42",
+   "id" : "b-ayuda"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "El aura de mando"
+    },
+    {
+     "p" : "En Ars Magica, los líderes seculares y religiosos no son meros gobernantes de un territorio o de una comunidad religiosa. Son, más bien, figuras designadas por la divinidad, que gobiernan por voluntad de Dios, expresada mediante las ceremonias religiosas por las que se confirman sus cargos. Esas ceremonias las llevan a cabo normalmente los líderes religiosos de las comunidades o sus subordinados. Tanto los gobernantes religiosos como los seculares reciben ciertos beneficios derivados de su posición, que son los siguientes:"
+    },
+    {
+     "l" : [
+      "1. Dios interviene con frecuencia para protegerlos del daño. Reciben una puntuación de Resistencia Mágica con el valor indicado más abajo y una bonificación a su Absorción igual a su puntuación de Resistencia Mágica dividida entre 5.",
+      "2. Tienen un aura de mando que se extiende hasta el alcance de la Voz. Su efecto equivale al del hechizo hermético Aura de autoridad legítima (ReMe 20) y afecta a todo el que esté al alcance del oído del individuo. La Penetración de este poder es 0, lo que significa que la mayoría de los magi herméticos no se verán afectados; de hecho, la mayoría de los magi herméticos sienten poco respeto por las autoridades mundanas."
+     ]
+    },
+    {
+     "p" : "En el mundo cristiano latino, el máximo líder religioso es el papa, con una Resistencia Mágica de 25. Los cardenales tienen una Resistencia Mágica de 20, mientras que los arzobispos tienen una Resistencia Mágica de 10. Los reyes de los países cristianos latinos, una vez coronados por las autoridades religiosas de sus reinos, tienen una Resistencia Mágica de 10."
+    },
+    {
+     "p" : "Hasta la conquista de Constantinopla por la Cuarta Cruzada en 1204, el emperador bizantino, como cabeza de la Iglesia ortodoxa griega, tenía una Resistencia Mágica de 25. Ahora, los pretendientes al Imperio bizantino en Nicea, Trebisonda y el Epiro tienen una Resistencia Mágica de 10, una vez coronados por sus respectivas autoridades religiosas. Los gobernantes de otros Estados cristianos orientales, como Georgia y Armenia, también tienen una Resistencia Mágica de 10 una vez coronados como corresponde. Los patriarcas de la Iglesia ortodoxa griega tienen una Resistencia Mágica de 20, mientras que sus arzobispos o metropolitanos tienen una Resistencia Mágica de 10. Los jefes de las demás Iglesias orientales tienen una Resistencia Mágica de 25, mientras que sus subordinados tienen una Resistencia Mágica de 20 o de 10, según su rango."
+    },
+    {
+     "p" : "En el mundo musulmán, la máxima autoridad religiosa en Bagdad es el califa abasí, que tiene una Resistencia Mágica de 25. Le hacen la competencia los imanes chiíes y el califa almohade, que también tienen una Resistencia Mágica de 25. Los cadíes y muftíes principales de los Estados musulmanes tienen una Resistencia Mágica de 20, mientras que sus subordinados de mayor rango tienen una Resistencia Mágica de 10. Los sultanes musulmanes, una vez investidos oficialmente por sus respectivos líderes religiosos, tienen una puntuación de Resistencia Mágica de 10."
+    },
+    {
+     "p" : "El exilarca de Bagdad, como cabeza de los judíos, tiene una Resistencia Mágica de 25. Los rabinos principales tienen una Resistencia Mágica de 20, mientras que los demás rabinos de rango superior tienen una Resistencia Mágica de 10. Cualquier rey judío tendría una Resistencia Mágica de 10."
+    },
+    {
+     "p" : "Las esposas, una vez coronadas, casadas o investidas como corresponde, tienen una Resistencia Mágica, unas bonificaciones a la Absorción y unas auras de mando iguales a las de sus maridos."
+    },
+    {
+     "p" : "Exempla Gratia: El actual sultán de Egipto, al-Kamil, ha sido investido oficialmente sultán por el califa abasí, al-Nasir. Como resultado, tanto al-Kamil como sus esposas tienen una puntuación de Resistencia Mágica de 10. Su investidura les concede también una bonificación de +2 a la Absorción, e irradian un aura de mando hasta el alcance de la Voz, de modo que todo el que se encuentre al alcance de su oído quedará sujeto al equivalente de Aura de autoridad legítima."
+    },
+    {
+     "p" : "Es habitual, en particular en el mundo cristiano, que los gobernantes lleven reliquias. Estas proporcionan los beneficios indicados en la sección sobre Reliquias de este capítulo. Cabe señalar, en concreto, que la Resistencia Mágica que proporciona la reliquia más poderosa que lleve el gobernante se suma a su Resistencia Mágica inherente y le da una puntuación mayor. Esto no afecta a su puntuación de Absorción ni a su aura de mando."
+    },
+    {
+     "p" : "Exempla Gratia: Enrique I, el rey coronado de Chipre, tiene una Resistencia Mágica inherente de 10. Lleva un gran fragmento de la Vera Cruz, una reliquia que contiene 2 puntos de Fe. Esta reliquia le da una bonificación de +20 a su Resistencia Mágica, con lo que alcanza una Resistencia Mágica total de 30. Sin embargo, su bonificación a la Absorción sigue siendo solo de +2."
+    },
+    {
+     "p" : "Si un líder religioso o secular fuera objeto de excomunión o de sanciones similares, perderá los beneficios descritos más arriba hasta que se tomen las medidas penitenciales oportunas, pero solo si el líder acepta las sanciones como válidas. En realidad, es Dios, y no el clero, quien determina cuánto favor concede a los líderes, y por la misma razón solo Él puede retirárselo. Esto significa que, en la práctica, tales sanciones rara vez tendrán efecto sobre los líderes, pues estos normalmente se consideran justificados al desobedecer a sus autoridades religiosas. No obstante, el narrador puede considerar oportuno retirar los beneficios del aura de mando si un líder se ha granjeado de verdad el desagrado directo de la divinidad, por ejemplo al caer en pecado mortal."
+    },
+    {
+     "p" : [
+      "Es perfectamente posible que los personajes jugadores asciendan por los rangos eclesiásticos o seculares adecuados hasta el punto de ser ellos mismos quienes confieran el aura de mando. Las ceremonias de investidura que se usan en el mundo mítico varían de una región a otra y de una cultura a otra, y van desde ceremonias complicadas que duran muchas horas hasta la simple entrega de una carta o de un título de propiedad. Sin embargo, las reglas que rigen la concesión del aura de mando son las mismas en todos los casos, y son las siguientes.",
+      "1. El personaje solo puede conferir el aura de mando a otro personaje si cuenta con la autorización de sus superiores en la jerarquía correspondiente. Esta regla permite a los narradores impedir que jugadores sin escrúpulos, por ejemplo, coronen a varios grogs para darles a todos Resistencia Mágica.",
+      "2. Un personaje no puede conferir una Resistencia Mágica ni una bonificación a la Absorción mayores que las que él mismo posee. Así, un arzobispo, por ejemplo, no puede investir a un cardenal o a un papa con Resistencia Mágica ni con una bonificación a la Absorción, pues el arzobispo no tiene un aura de mando tan fuerte como la de un cardenal o un papa. Quienes están en lo más alto de la jerarquía, como el papa o el califa, reciben su aura de mando directamente de Dios al ser nombrados.",
+      "3. Durante la ceremonia, el personaje que confiere el aura se convierte en un canal temporal del poder divino, algo que, aunque exaltador, exige también una intensa concentración física y mental. El personaje que confiere el aura debe gastar un punto de Confianza o de Fe para canalizar con éxito las energías divinas; de lo contrario, la ceremonia sencillamente no surte efecto."
+     ],
+     "caja" : "Los personajes jugadores y el aura de mando"
+    }
+   ],
+   "n" : "El aura de mando",
+   "id" : "b-aura",
+   "pags" : "42-43"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Reliquias"
+    },
+    {
+     "p" : "Desde la madera de la Vera Cruz y la Santa Lanza hasta el anillo de sello del Profeta y la serpiente de bronce de Moisés, a los ojos de los practicantes de las tres tradiciones religiosas monoteístas hay ciertos objetos que reciben un respeto y una veneración especiales. Estas reliquias abarcan desde los restos físicos de figuras religiosas importantes, como huesos de los dedos, sangre y cabello, hasta objetos construidos, bendecidos, usados por ellas o dedicados a ellas, como bastones, anillos y ropas, pasando por los recipientes y envolturas en que se guardaban las reliquias originales (conocidos como brandea), que se consideran a su vez impregnados de la santidad de los objetos. Tales reliquias tienen poderes extraños a los que pueden recurrir los fieles en tiempos de necesidad."
+    },
+    {
+     "c" : "Las reliquias en la fe cristiana"
+    },
+    {
+     "p" : "Es en el cristianismo donde las reliquias aparecen con más frecuencia. Desde los primeros días de la fe, los restos físicos de las figuras religiosas y los objetos que estas usaron se han considerado focos de poder divino en el reino terrenal. En 1220, hay una serie de prácticas asociadas a las reliquias. Forman una parte importante del culto a los santos, pues proporcionan representaciones físicas de los santos en el mundo. Como resultado directo, los santuarios e iglesias donde se guardan reliquias son con frecuencia objeto de peregrinaciones, hechas ya sea para buscar ayuda en una dificultad o una enfermedad, ya sea para hacer penitencia por los pecados, aunque los fieles también pueden usar reliquias «portátiles» del mismo modo. Los fieles no solo usan las reliquias para centrar su atención mientras rezan a los santos para que intercedan por ellos ante Dios, sino que las propias reliquias reciben un trato que atestigua que representan, bien la voluntad del santo, bien el descuido del santo hacia las necesidades del pueblo."
+    },
+    {
+     "p" : "A veces las reliquias se someten a un proceso conocido como humillación, por el cual el clero las somete a alguna forma de humillación física, como sacarlas de sus relicarios exteriores (en el caso de reliquias guardadas en recipientes pequeños colocados dentro de otros mayores), dejarlas en el suelo o enterrarlas, o cubrirlas con un paño. Este procedimiento puede servir a uno de dos fines: o bien se «castiga» las reliquias del santo por permitir que la desgracia caiga sobre el pueblo, con la esperanza de que el santo actúe para curar el mal que ha permitido que ocurra, o bien se trata así las reliquias para persuadir a los laicos de que vuelvan a una conducta piadosa o pacífica que pueden haber abandonado. Por ejemplo, en 1060, en Blaringhem, en Flandes, las reliquias de san Ursmaro se pusieron en el suelo de la iglesia para persuadir al señor local, Hugo, de que mostrara clemencia con un caballero que había matado a uno de sus seguidores. Se entendió que las reliquias representaban al santo «suplicando» simbólicamente a Hugo que fuera misericordioso, y este se sintió, en efecto, movido a perdonar al asesino."
+    },
+    {
+     "p" : "Las reliquias se usan también en los procedimientos judiciales, pues a veces se exige a los criminales que juren su inocencia sobre ellas, con la expectativa de que caerá un rayo sobre ellos si cometen perjurio. Del mismo modo, otros juramentos se hacen también sobre reliquias, para reforzar su carácter vinculante."
+    },
+    {
+     "p" : "Al ser objetos de gran poder y valor, las reliquias se trasladan, roban, venden, intercambian o se mueven de algún otro modo, de cuando en cuando, de un lugar a otro. Cuando se ha producido un robo u otra adquisición ilegal, si el intento tiene éxito se suele dar por supuesto que el santo inspiró al delincuente, y que el éxito indica que el santo quería que se movieran las reliquias, por lo que no siempre se intenta recuperarlas."
+    },
+    {
+     "p" : "De vez en cuando también se encuentran varias reliquias que representan lo mismo; por ejemplo, hay varias cabezas de Juan el Bautista repartidas por Europa y por Oriente Próximo. Por lo general, en tales casos lo Divino ha permitido que más de un objeto represente a la misma persona o el mismo objeto, pero los personajes pueden toparse con individuos sin escrúpulos que traten de venderles reliquias falsas (e ineficaces), alegando que son genuinas."
+    },
+    {
+     "c" : "Las reliquias en las fes judía y musulmana"
+    },
+    {
+     "p" : "En realidad, las reliquias son relativamente raras en las fes judía y musulmana. Esto se debe a dos factores influyentes principales. El primero es que ambas tradiciones prohíben estrictamente la idolatría, y la veneración que se concede a las reliquias en el mundo cristiano se parece demasiado a esa clase de culto para la mentalidad judía o musulmana. La segunda razón es que ambas religiones prohíben también estrictamente perturbar las tumbas. Por eso, pocas reliquias judías o musulmanas son restos humanos, y adoptan más bien la forma de otros objetos."
+    },
+    {
+     "c" : "Los poderes de las reliquias"
+    },
+    {
+     "p" : "Todas las reliquias tienen una serie de poderes comunes, que se enumeran a continuación:"
+    },
+    {
+     "l" : [
+      "1. Fe: Todas las reliquias contienen una puntuación de Fe, que le da puntos de Fe que pueden usarse para dar Resistencia Mágica a quien la porta y también como Confianza (para más detalles, véanse Ars Magica, 5.ª edición, capítulo 12: Reinos, El Reino Divino, y la sección sobre la Fe Verdadera de este libro).",
+      "2. Poder Divino: Todas las reliquias tienen una puntuación de Poder Divino, que limita la frecuencia con que pueden usarse sus poderes (lo que impide, en la práctica, que los personajes abusen de ellos). La puntuación de Poder actúa también como Resistencia Mágica de la reliquia contra cualquier hechizo o efecto sobrenatural que la tome directamente como objetivo. El Poder Divino de una reliquia es igual a la puntuación de Fe de la reliquia (o a la puntuación de Fe más alta, si se aplica más de una) multiplicada por 10, y se recupera con cada amanecer.",
+      "3. Azote de lo Infernal: Al ser objetos supremamente santos, las reliquias son anatema para los demonios y sus seguidores. Las reliquias irradian un aura de hostilidad hacia tales criaturas que se extiende un número de pies igual a la puntuación de Poder de la reliquia. Las criaturas del reino Infernal que intenten entrar en esta aura no podrán hacerlo si su Poder Infernal no supera el Poder Divino de la reliquia. Si logran entrar en el aura, cada asalto que permanezcan en ella serán asaltadas por energías divinas que causan una cantidad de daño igual al Poder de la reliquia, aunque su Absorción las protege con normalidad. El ataque va acompañado de efectos visuales adecuadamente dramáticos, como fuego santo, relámpagos o lo que el narrador considere apropiado. Termina en cuanto abandonan el aura. Este poder no afecta a los personajes o criaturas meramente afiliados al reino Infernal, aunque sentirán malestar si manipulan las reliquias durante períodos prolongados."
+     ]
+    },
+    {
+     "p" : "Además, algunas reliquias tienen poderes específicos. En el caso de las reliquias de santos, esos poderes suelen coincidir con los del santo al que pertenecieron. En el caso de otras reliquias, los poderes se confieren directamente por la Voluntad Divina. (Para más información sobre estos poderes, véase Cristianismo mítico, Santos.) Los poderes de la mayoría de las reliquias solo funcionan para los seguidores de una de las fes monoteístas, y tales objetos, aunque no son dañinos para los seguidores de otras religiones (con la excepción de los adoradores de lo Infernal), sencillamente no les sirven de nada inmediato. Sin embargo, hay algunas reliquias que respetan los miembros de dos o incluso de las tres religiones. En tales casos, y en particular cuando una reliquia tiene menos importancia para los seguidores de una tradición que para los de otra, en su descripción debe constar qué poderes están disponibles para los seguidores de cada tradición. Del mismo modo, debe señalarse cuándo los poderes de una reliquia solo funcionarán para un grupo de creyentes dentro de una tradición (como solo los musulmanes chiíes o solo los cristianos ortodoxos griegos). El narrador puede también anular libremente estas reglas, si resulta apropiado para la historia."
+    },
+    {
+     "p" : "Naturalmente, todos los poderes de una reliquia, tanto los comunes como los específicos, dejarán de funcionar en situaciones en que la persona que la porta se comporte de forma impía. Por ejemplo, si quien porta una reliquia portátil se comporta de manera inadecuada, se encontrará incapaz de usar la reliquia hasta que se realice un acto de contrición adecuado. Del mismo modo, toda una comunidad puede verse de repente privada de los beneficios de una reliquia fija si algunos de sus miembros, o todos, se comportan de un modo que ofende a la divinidad; la retirada repentina del favor divino puede servir de advertencia de que algunos de ellos están cometiendo actos de la más negra maldad."
+    },
+    {
+     "h" : "Reliquias de ejemplo"
+    },
+    {
+     "p" : "Las siguientes son reliquias importantes para más de una tradición monoteísta. Para las reliquias que son específicas de una sola de las religiones monoteístas, véanse los capítulos correspondientes."
+    },
+    {
+     "c" : "El Arca de la Alianza"
+    },
+    {
+     "p" : "Construida para transportar las tablas de la Ley que Dios entregó a Moisés, el Arca de la Alianza fue llevada por los judíos durante todo su viaje desde Egipto hasta la Tierra Santa. Con el tiempo se colocó en el debir (el Santo de los Santos) del Templo de Salomón, donde permaneció hasta que la ciudad fue tomada por las tropas de Babilonia en 587 a. C. Qué fue de ella entonces se ignora. Unos dicen que se ocultó, mientras que otros dicen que se la llevaron los babilonios victoriosos. Sea lo que fuere lo que ocurrió, nunca se ha vuelto a encontrar."
+    },
+    {
+     "p" : "El Arca es una reliquia inmensamente poderosa, que los narradores harían bien en usar como eje de una saga o, al menos, de una aventura importante. Para los judíos tiene una puntuación de Fe de 10, lo que le da 10 puntos de Fe y un Poder Divino de 100. También es importante para los cristianos y los musulmanes, para quienes tiene una puntuación de Fe de 7, aunque el Poder Divino sigue siendo 100. Además, el narrador puede dar libremente al Arca los poderes que le parezcan apropiados para los fines de la historia."
+    },
+    {
+     "c" : "La cabeza de Juan el Bautista"
+    },
+    {
+     "p" : "Considerado en el cristianismo precursor de Jesús, y en el islam uno de los profetas que precedieron a Muhammad, Juan el Bautista (Yahya en árabe) fue decapitado, en vida de Cristo, por el rey Herodes a petición de su hija Salomé. Qué fue después de la cabeza es incierto, pero ahora hay varias iglesias y mezquitas que afirman tenerla, tan distantes entre sí como Amiens, en Francia, Constantinopla, en el Imperio bizantino, y Damasco, en Siria. Por supuesto, si Dios ha duplicado milagrosamente la cabeza, es posible que todas sean igual de eficaces como reliquias."
+    },
+    {
+     "p" : "Una cabeza de Juan el Bautista tiene una puntuación de Fe de 5, lo que le da 5 puntos de Fe y un Poder Divino de 50, utilizables por cristianos y musulmanes. La cabeza puede usarse también para invocar los Poderes de los Santos Resistir la tentación y Los fieles sanados."
+    },
+    {
+     "c" : "Nehustán"
+    },
+    {
+     "p" : "Durante sus viajes por el desierto, los israelitas incurrieron en la ira de Dios, que envió entre ellos serpientes de fuego que mataron a muchos. Sin embargo, Moisés intercedió por su pueblo, y Dios le ordenó que levantara una imagen de bronce de una serpiente que sanaría a todos los que la miraran. Esta imagen, llamada después Nehustán, fue llevada por los israelitas consigo a la Tierra Santa, donde le quemaron incienso en su honor. Siglos más tarde, el rey Ezequías la hizo pedazos durante su lucha contra el paganismo."
+    },
+    {
+     "p" : "Qué fue de los pedazos de Nehustán no se sabe. Podría ocurrir, sin embargo, que si se pudieran recuperar, volver a montar la serpiente y hacer los sacrificios religiosos adecuados, la serpiente volviera a ser un conducto del poder de Dios en la tierra. Es probable que la serpiente de bronce reconstruida fuera una reliquia relativamente menor, de máxima utilidad para los judíos pero importante también para los cristianos y los musulmanes, que conceden igualmente importancia a Moisés en la historia de sus fes. Para los judíos, la reliquia tendría una puntuación de Fe de 3, lo que le daría 3 puntos de Fe y un Poder Divino de 30. Para los cristianos y los musulmanes, la puntuación de Fe se reduciría a 2, aunque la puntuación de Poder Divino seguiría siendo 30. La serpiente estaría además imbuida del Poder de los Santos Curación masiva, que se lanzaría sobre cualquier grupo de personas que miraran la serpiente y rezaran juntas para pedir sanación. Una vez agotado el Poder de la serpiente, no realizaría más curaciones hasta el amanecer siguiente."
+    },
+    {
+     "p" : [
+      "Partieron del monte Hor por el camino del mar Rojo, rodeando la tierra de Edom, y el ánimo del pueblo se abatió por el camino. Y clamando contra Dios y contra Moisés, dijeron: «¿Por qué nos habéis sacado de Egipto para venir a morir a este yermo? Porque no hay pan ni hay agua, y este pobre pan nos da asco». Entonces el Señor envió entre el pueblo serpientes venenosas, y sus mordeduras causaron la muerte a gran número de israelitas. Entonces el pueblo vino a Moisés y dijo: «Hemos obrado mal clamando contra el Señor y contra ti; ruega al Señor que aparte de nosotros las serpientes». Y Moisés rogó por el pueblo. Y el Señor dijo a Moisés: «Hazte una imagen de serpiente y ponla sobre un asta; y todo el que haya sido herido por las serpientes, al mirarla, será sanado». Y Moisés hizo una serpiente de bronce y la puso sobre un asta; y todo el que tenía una mordedura de serpiente, después de mirar la serpiente de bronce, era sanado.",
+      "Números 21:4-9"
+     ],
+     "caja" : "Nehustán"
+    }
+   ],
+   "n" : "Reliquias",
+   "pags" : "43-46",
+   "id" : "b-reliquias"
+  },
+  {
+   "id" : "b-efectos",
+   "pags" : "46",
+   "n" : "Efectos milagrosos y tragedias de soberbia",
+   "bloques" : [
+    {
+     "h" : "Efectos milagrosos"
+    },
+    {
+     "p" : "Los personajes asociados con lo divino pueden aprender la capacidad de producir de manera fiable efectos sobrenaturales limitados (aunque milagrosos). Este procedimiento exige combinar dos tipos de Habilidades Sobrenaturales: Métodos y Poderes. Un Método se combina con un Poder para producir un efecto, que se trata de forma muy parecida a lanzar un hechizo hermético o activar un objeto encantado. Los Métodos describen lo que los personajes deben hacer para activar el efecto, mientras que los Poderes describen todos los efectos que son posibles con determinados Métodos."
+    },
+    {
+     "p" : "Para producir un efecto, el personaje debe tener una puntuación de Habilidad tanto en el Poder como en el Método. El jugador diseña el efecto que intenta producir según las pautas que se dan más abajo y anota el nivel resultante. Después, el personaje realiza la actividad asociada al Método y, una vez completada, el jugador tira un dado simple y le suma la siguiente fórmula: (la Característica asociada al Método) + (la puntuación del personaje en el Método) + (la puntuación del personaje en el Poder) + la bonificación del aura, si la hay. Si este resultado iguala o supera el nivel objetivo, el efecto se produce."
+    },
+    {
+     "f" : "TOTAL DEL EFECTO: dado simple + (Característica) + (Método) + (Poder) + bonificación del aura"
+    },
+    {
+     "p" : "Si este total es inferior al nivel objetivo, el efecto no se produce, pero puede haber otros efectos en su lugar, en forma de castigo sobrenatural. Esto se llama tragedia de soberbia. Puede manifestarse como una maldición, una pérdida de Habilidad, fatiga, una herida física o incluso un Defecto. Es también una gran oportunidad para un suceso argumental apropiado. Esta tragedia suele durar solo hasta que el personaje ha expiado de algún modo sus presuntuosos actos o ha hecho las paces, aunque a veces sus efectos son permanentes, según la gravedad de la transgresión."
+    },
+    {
+     "p" : "Los personajes con Fe Verdadera pueden tener menos probabilidades de sufrir tragedias al usar Poderes Santos, pues hay menos presunción en su afán por conseguir efectos milagrosos que superan su comprensión. Pueden sustituir su (puntuación de Fe x 10) por su total del efecto al determinar si sufrirían una tragedia de soberbia. Por ejemplo, un personaje santo intenta un efecto de nivel 30, pero solo obtiene un total de 15. Normalmente, esto podría dar lugar a una tragedia mayor además de no tener efecto, pero si tuviera Fe 3, el personaje estaría a salvo. Si solo tuviera una puntuación de Fe de 2, podría producirse en su lugar una tragedia menor."
+    },
+    {
+     "p" : "A discreción del narrador, los personajes santos pueden sufrir también una tragedia de soberbia cada vez que realicen un acto malvado, transgredan contra su religión o pifien una tirada que implique puntos de Fe. Cualquier reducción de la puntuación de Fe de un personaje podría significar asimismo una tragedia de soberbia, y, a la inversa, estas tragedias podrían ir acompañadas de una pérdida de Fe."
+    },
+    {
+     "p" : [
+      "TRAGEDIA MENOR (–1 A –10)",
+      "• Un Método, un Poder u otra Habilidad Sobrenatural se reduce a la mitad",
+      "• Se obtiene un Defecto Menor, p. ej., Maleficio menor, Miedo, Mala Memoria, Simplón",
+      "• Se sufre una Herida Leve",
+      "• Se reciben tres dados de pifia adicionales en todas las tiradas",
+      "• Se obtiene un punto de Informidad",
+      "TRAGEDIA MAYOR (–11 A –20)",
+      "• Se pierde un Método, un Poder u otra Habilidad Sobrenatural",
+      "• Se obtiene un Defecto Mayor, p. ej., Maleficio mayor, Licántropo, Ciego o Debilitado",
+      "• Se sufre una Herida Grave",
+      "• Se sufre de forma permanente una tragedia menor",
+      "• Se obtiene un punto de Decrepitud",
+      "TRAGEDIA DEFINITIVA (–21 O MÁS)",
+      "• Se pierden todas las Habilidades Sobrenaturales",
+      "• El personaje queda poseído por una criatura sobrenatural",
+      "• Se sufre una Herida Incapacitante",
+      "• Se sufre de forma permanente una tragedia mayor",
+      "• Una terrible plaga, guerra o hambruna afecta a toda la región"
+     ],
+     "caja" : "Tragedias de soberbia"
+    }
+   ]
+  },
+  {
+   "n" : "Métodos y tradiciones",
+   "bloques" : [
+    {
+     "h" : "Métodos y tradiciones"
+    },
+    {
+     "p" : "Los Métodos son los medios para poner en efecto los Poderes. Hay tres tipos de Métodos que un personaje santo podría emplear con este fin."
+    },
+    {
+     "p" : "Invocación: Al dirigirte a Dios y a los servidores de lo Divino, mandarles por sus nombres e implorar su ayuda, puedes hacer que se manifiesten efectos santos. Puede deberse a que oyen tus súplicas e intervienen en tu nombre, o a que tu comprensión de la palabra de Dios es tal que puedes manejar su poder usando su voz. Esto suele depender de la Comunicación, y exige que el personaje invierta Confianza en el efecto."
+    },
+    {
+     "p" : "Meditación: Mediante alguna actividad mundana que ocupa la mente y relaja el cuerpo, concentras tus pensamientos en lo Divino y entras poco a poco en un estado extático en el que puedes examinarte a ti mismo y tus pensamientos e incluso obtener una visión de la Voluntad de Dios. Los efectos asociados a la Meditación suelen basarse en la Inteligencia y son introspectivos e intensamente personales."
+    },
+    {
+     "p" : "Pureza: Puedes crear efectos santos prescindiendo de comida, bebida, sueño u otras necesidades corporales, para purificar tu espíritu y tu carne. Esto te permite provocar cambios en el mundo físico que parecen naturales y, sin embargo, milagrosos, efectos que parecen proceder del interior del objetivo y no del cielo ni de tu propia santidad. La habilidad tiende a exigir gran Vitalidad y suele costar Fatiga a largo plazo para activarse."
+    },
+    {
+     "c" : "Aprender Métodos y Poderes"
+    },
+    {
+     "p" : "Los Métodos y los Poderes se aprenden y se enseñan como Habilidades Sobrenaturales, que suelen estar ligadas a un grupo de personas de ideas afines llamado tradición. Una tradición santa suele basarse en una fe concreta y sugiere el tipo de cosas que hacen los personajes al servicio de lo Divino. Sin embargo, las tradiciones no son en sí mismas religiones, sino actitudes culturales o filosóficas amplias ante los milagros; aunque tienden a atraer a seguidores de ideas afines, personajes de fes distintas pueden pertenecer a la misma tradición."
+    },
+    {
+     "p" : "En el nivel más básico, las tradiciones santas se organizan en torno a las Habilidades divinas que definen cómo sirven a Dios. Se llaman Habilidades predilectas: cada tradición solo prefiere unas pocas Habilidades, normalmente Métodos y Poderes, aunque a veces incluye también otras Habilidades Sobrenaturales. Sus poderes no son necesariamente exclusivos, pues dos tradiciones distintas pueden usar en esencia el mismo Método o Poder, quizá llamándolo con otro término. Las acciones necesarias para activar un Método pueden variar de una tradición a otra, por supuesto. O puede ocurrir que una tradición concreta sea la única fuente de un Método determinado: un secreto que sus adeptos guardan celosamente."
+    },
+    {
+     "p" : "Del mismo modo que los personajes con el Don pueden aprender Habilidades Sobrenaturales Mágicas, los personajes con Fe Verdadera pueden aprender Habilidades Sobrenaturales asociadas con el Reino Divino. Y, si estudian una de las Habilidades predilectas de su tradición, no tienen que restar el total de sus puntuaciones de Habilidades Sobrenaturales de su Total de Avance (como se describe en Ars Magica, 5.ª edición, pág. 166). Sin embargo, los personajes solo pueden recibir este beneficio de una tradición; no hay ninguna ventaja mecánica en unirse a una segunda tradición después de aprender las Habilidades predilectas de otra. Es decir, pueden seguir aprendiendo nuevas Habilidades Sobrenaturales, pero con la penalización de estudio."
+    },
+    {
+     "p" : "Otros personajes pueden unirse a una tradición, pero sin Fe Verdadera no pueden aprender las Habilidades predilectas. Sin embargo, estas Habilidades están también disponibles como Virtudes, y esa es otra manera en que los personajes santos pueden acceder a ellas. Las Virtudes suelen tomarse solo durante la creación del personaje, pero también puede ser posible que una tradición santa inicie a sus miembros en Habilidades Sobrenaturales como si fuera un culto mistérico. Las reglas que pueden adaptarse a este proceso se describirán en un suplemento posterior, The Mysteries (Revised)."
+    },
+    {
+     "p" : "A través de su tradición, los personajes santos pueden acceder también a las Habilidades Arcanas que ayudan a controlar los efectos santos y les enseñan sobre el Reino Divino. Estas suelen incluir Conocimiento del Dominio, Finura y Penetración. Los personajes de la misma tradición suelen enseñarse mutuamente diversas Habilidades Académicas y Generales útiles para sus fines, aunque, por supuesto, cualquier personaje puede aprender estas Habilidades de alguien dispuesto a enseñarlas."
+    },
+    {
+     "p" : "A continuación se describe una tradición santa de ejemplo, y en los capítulos siguientes pueden encontrarse otras tres."
+    },
+    {
+     "c" : "Tradición santa: ascetas"
+    },
+    {
+     "f" : "Habilidades predilectas: Abjuración, Maldecir, Pureza, Clarividencia"
+    },
+    {
+     "p" : "Los ascetas practican la pureza ritual de la mente y del cuerpo y, así, se distancian del mundo físico para acercarse al espiritual. Hacen votos de autosacrificio, normalmente basados en la obediencia y la humildad, y viven su vida según un código de leyes rígido y espiritual que les facilita resistir la tentación y ahuyentar el mal. Muchos ascetas son especialmente conscientes de las fronteras entre los mundos, perciben criaturas que existen solo en espíritu y rara vez se dejan engañar por ilusiones y fantasías."
+    },
+    {
+     "p" : "La mayoría de los ascetas cristianos siguen la Regla de una de las órdenes sagradas, aunque la misma práctica de mortificar la carne para alimentar el alma se encuentra entre los ermitaños y las gentes santas de toda Europa Mítica. Así, los ascetas pueden seguir cualquier fe asociada a lo Divino, y se los encuentra en todas las partes del mundo medieval. Como los muchos hombres y mujeres santos que describen las leyendas altomedievales, están bien protegidos contra los espíritus y sus oraciones atraen poderosas maldiciones sobre sus enemigos. Son una buena opción para un personaje santo «genérico»."
+    },
+    {
+     "caja" : "Crear nuevas tradiciones",
+     "p" : [
+      "Para crear una nueva tradición santa, primero debes averiguar en qué se diferencia de las demás. Esto te ayudará a describir los Métodos o Poderes inusuales asociados con ella. Si inventas un Método nuevo, debes considerar con cuidado cómo interactúa con los Poderes existentes: debería estar asociado al menos con dos de ellos. Es más fácil limitarse a crear una nueva Habilidad Sobrenatural basada en uno de los tres Métodos que se ofrecen aquí. Si diseñas un Poder nuevo, debe estar asociado al menos con un Método. Una vez resueltos estos aspectos, debes asignar a tu nueva tradición un máximo de cuatro Habilidades predilectas, aunque las tradiciones más nuevas o aisladas probablemente tengan menos que las más establecidas."
+     ]
+    }
+   ],
+   "pags" : "46-47",
+   "id" : "b-metodos"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Poderes y efectos"
+    },
+    {
+     "p" : "Un Poder es una Habilidad Sobrenatural asociada con varios efectos relacionados, cada uno con un nivel objetivo y vinculado al menos a un Método. Muchos de estos Poderes se describen más abajo. Los personajes pueden tomar cualquier Poder como Virtud Sobrenatural Mayor, y los que tienen Fe Verdadera pueden aprenderlos de otros miembros de su tradición, como se ha descrito más arriba. Cuando un Poder se activa con un Método, produce un efecto. Más abajo se dan pautas para estos efectos y ejemplos, organizados por el Poder al que están asociados."
+    },
+    {
+     "caja" : "Crear nuevos Poderes y efectos",
+     "p" : [
+      "Los efectos nuevos pueden basarse en las pautas de los hechizos herméticos, y puedes hacerlos más fáciles o más difíciles según cómo imagines que los usan los personajes santos. Cada efecto debe describirse como una combinación de un Método y un Poder, lo que significa que puede ser, sencillamente, parte de un Poder existente, emparejado con un Método concreto. Si parece más apropiado como un Poder completamente nuevo, puedes diseñar una nueva Habilidad Sobrenatural que lo represente, aunque aun así debes elegir un Método que describa cómo invoca el personaje el efecto.",
+      "Por comodidad, debes calcular el alcance, la duración y el objetivo de los efectos santos igual que los de la magia hermética, aunque las tradiciones santas pueden usar categorías distintas (como las que se encuentran en Magia Sagrada, más abajo). Por ejemplo, para afectar a un grupo de objetivos mediante el tacto, sumarías tres magnitudes al nivel dado de un efecto (+1 por Toque y +2 por Grupo). Esto vale también para objetivos de tamaño inusual o para efectos que se dirigen a los sentidos. Como siempre, el narrador puede ajustar libremente el nivel resultante en razón de efectos especialmente intrincados o vistosos, o sencillamente para equilibrar el nivel de poder de la partida.",
+      "Los efectos milagrosos que en la magia hermética exigirían una Conexión Arcana usan en su lugar una conexión santa. En su mayor parte, las conexiones santas se forman mediante ceremonias religiosas y oración. En general, cualquier cosa que una a las personas mediante una ceremonia religiosa puede crear una conexión santa entre ellas. Los objetos y lugares con conexiones santas son más raros; si el personaje está especialmente asociado con ellos, tiene autoridad santa sobre ellos o los ha consagrado en nombre de Dios, puede considerar que tiene una conexión santa con ellos.",
+      "Las limitaciones herméticas a la Duración y el Objetivo no se aplican a los efectos santos, ya que los personajes santos no usan rituales ni necesitan vis. En su lugar, el nivel aumenta en 20. Algunas de estas pautas incluyen la creación con duración permanente, que en la magia exigiría un ritual. A modo de comparación, los efectos santos suelen sumar cuatro magnitudes por un objetivo Límite, una duración Año o una duración permanente. Así, «Curar de forma permanente una Herida Leve» tiene un nivel base de 35 en lugar de 15, y un efecto de nivel 5 que tenga como objetivo un Límite sería de nivel 45 en lugar de 25.",
+      "Los Poderes Santos están asociados con el Reino Divino, pero son, en esencia, solo herramientas que maneja un personaje santo. Para una persona que comete un asesinato o un robo mediante un efecto santo, por ejemplo, es lo mismo que si hubiera matado o robado con sus propias manos. Los personajes que abusan de sus Poderes pueden descubrir que dejan de funcionar, pues Dios no permitirá que se haga un trabajo malvado en su nombre. Aun así, los personajes santos suelen disfrutar de mucho margen mientras sus intenciones sean buenas, pues sirven a Dios por encima de todo, y Dios reconoce que, en circunstancias complicadas, no siempre es fácil distinguir el bien del mal."
+     ]
+    },
+    {
+     "c" : "Combinaciones de efectos por Método"
+    },
+    {
+     "p" : "Los tres Métodos se usan para activar los siete Poderes en las combinaciones siguientes."
+    },
+    {
+     "tabla" : {
+      "t" : "Combinaciones de efectos por Método",
+      "cab" : [
+       "Método",
+       "Poderes"
+      ],
+      "filas" : [
+       [
+        "Invocación",
+        "Abjuración, Bendición, Maldecir, Maravillas"
+       ],
+       [
+        "Meditación",
+        "Bendición, Intervención, Trascendencia, Comprensión"
+       ],
+       [
+        "Pureza",
+        "Abjuración, Maldecir, Intervención, Trascendencia"
+       ]
+      ]
+     }
+    },
+    {
+     "c" : "Combinaciones de efectos por Poder"
+    },
+    {
+     "p" : "Los siete Poderes se combinan con los tres Métodos como se indica a continuación."
+    },
+    {
+     "tabla" : {
+      "t" : "Combinaciones de efectos por Poder",
+      "cab" : [
+       "Poder",
+       "Métodos"
+      ],
+      "filas" : [
+       [
+        "Abjuración",
+        "Invocación, Pureza"
+       ],
+       [
+        "Bendición",
+        "Invocación, Meditación"
+       ],
+       [
+        "Maldecir",
+        "Invocación, Pureza"
+       ],
+       [
+        "Intervención",
+        "Meditación, Pureza"
+       ],
+       [
+        "Trascendencia",
+        "Meditación, Pureza"
+       ],
+       [
+        "Comprensión",
+        "Meditación"
+       ],
+       [
+        "Maravillas",
+        "Invocación"
+       ]
+      ]
+     }
+    }
+   ],
+   "n" : "Poderes y efectos: crear otros nuevos y combinaciones",
+   "pags" : "47-49",
+   "id" : "b-poderes"
+  },
+  {
+   "pags" : "48-49",
+   "id" : "b-abjuracion",
+   "n" : "Poder: Abjuración",
+   "bloques" : [
+    {
+     "h" : "Abjuración"
+    },
+    {
+     "p" : "La Abjuración es el Poder de convocar, controlar y desterrar criaturas sobrenaturales de todo tipo, lo que incluye disipar sus poderes y obligarlas a cooperar. Mediante la abjuración, Dios afirma su autoridad suprema sobre la creación y sobre los mundos natural y sobrenatural. La abjuración es también el testimonio de juramentos y verdades, al obligar a los seres de otro mundo a reconocer la autoridad de Dios y a obedecerle. El objetivo puede gritar de dolor y asombro cuando se ve afectado, o hablar con otra voz que representa su verdadera naturaleza mientras dure el efecto."
+    },
+    {
+     "p" : "La Invocación se usa para obligar a las criaturas a actuar, a menudo forzándolas a usar sus poderes en nombre del personaje santo. La Pureza puede crear un vínculo santo con ellas, o proteger al personaje santo contra su influencia. Las tragedias de soberbia podrían enfurecer al objetivo, liberándolo o convocándolo, o volver más vulnerable al lanzador."
+    },
+    {
+     "c" : "No quebrantaré mi pacto, ni mudaré lo que ha salido de mis labios (Invocación, Abjuración, nivel 20)"
+    },
+    {
+     "f" : "Alc: Pers, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Si se invoca este efecto inmediatamente antes de concluir un acuerdo con un ser sobrenatural, ninguno de los dos puede actuar contra los términos del trato. Esto no obliga a ninguno de los dos a hacer nada, pero sí impide emprender acciones que invaliden el contrato. Por ejemplo, «protegerás esta iglesia» impediría que la criatura dañara el edificio o huyera cuando este fuera atacado, pero no se la obligaría a emprender ninguna acción concreta para defenderlo. El efecto puede disolverse en cualquier momento siempre que ambos estén de acuerdo."
+    },
+    {
+     "p" : "(Base 4, +4 por efecto de ritual)"
+    },
+    {
+     "c" : "Dad al Señor la gloria debida a su nombre; traed ofrenda y venid a sus atrios (Invocación, Abjuración, nivel 50)"
+    },
+    {
+     "f" : "Alc: Arc, Dur: Conc, Obj: Ind"
+    },
+    {
+     "p" : "Mediante una conexión santa, obligas a un ser sobrenatural a presentarse ante ti, convocándolo desde dondequiera que esté, aunque debes penetrar su resistencia para tener éxito. No se obliga al ser a nada más que a atenderte con este efecto, aunque probablemente sienta curiosidad por saber qué quieres. Cuando el efecto termina, el ser queda libre de tu control y, si es de los que se inclinan a ello, puede tratar de vengarse de ti por haberlo convocado."
+    },
+    {
+     "p" : "(Base 5, +4 Arc, +1 Conc)"
+    },
+    {
+     "c" : "El ángel del Señor acampa en derredor de los que le temen, y los defiende (Pureza, Abjuración, nivel 25)"
+    },
+    {
+     "f" : "Alc: Voz, Dur: Sol, Obj: Ind"
+    },
+    {
+     "p" : "Este efecto hace que un ser mágico, feérico o infernal te perciba rodeado de santidad mientras dure el efecto, siempre que penetres su resistencia. Esta sensación es tan poderosa que los demonios deben huir por completo de tu presencia, y los seres de otros reinos no pueden mirarte directamente sin quedar cegados, ni tocarte."
+    },
+    {
+     "p" : "(Base 5, +2 Voz, +2 Sol)"
+    },
+    {
+     "p" : [
+      "Me dijo: «El nombre del Príncipe de la Torá es Yofiel, y todo el que lo busque debe sentarse cuarenta días en ayuno, comer su pan con sal y no comer ninguna clase de impureza; debe hacer veinticuatro inmersiones y no mirar ninguna clase de vestiduras de colores; sus ojos deben estar fijos en el suelo.",
+      "»Y debe rezar con todas sus fuerzas, dirigir su corazón a su oración, sellarse con su propio sello y pronunciar doce expresiones.",
+      "»Debe pronunciar las letras para no sufrir daño;",
+      "»debe alzar los ojos al cielo para no morir;",
+      "»debe ponerse en pie y recitar un nombre y dar alabanza para que el nombre quede grabado en todos sus miembros y la búsqueda de la comprensión esté en su corazón;",
+      "»debe invocar su nombre y rezar en su nombre;",
+      "»debe hacerse un círculo y permanecer dentro de él, para que los demonios no vengan y lo asemejen a los ángeles y lo maten».",
+      "Estuve doce días sentado en ayuno. Cuando vi que no podía resistir, empleé el nombre de cuarenta y dos letras, y Yofiel descendió con ira. Me dijo:",
+      "«¡Hijo de una gota hedionda! No te lo daré hasta que te sientes cuarenta días».",
+      "Entonces me senté cuarenta días y dije tres oraciones por la mañana, tres oraciones al mediodía y tres oraciones por la tarde. Y pronuncié doce expresiones en cada una.",
+      "El último día recé tres veces y pronuncié doce expresiones, y Yofiel descendió y con él ángeles de misericordia, y hicieron que la comprensión morara en mi corazón.",
+      "— extracto del Ma’aseh Merkavah"
+     ],
+     "caja" : "Abjuración"
+    },
+    {
+     "p" : "Cuando estas pautas se refieren a una criatura sobrenatural, se trata de una entidad concreta con una puntuación de Poder."
+    },
+    {
+     "tabla" : {
+      "t" : "Pautas de Abjuración",
+      "filas" : [
+       [
+        "General",
+        "Disipar efectos mágicos, infernales o feéricos de nivel inferior a (el nivel de este efecto + 10).",
+        "Pureza"
+       ],
+       [
+        "General",
+        "Impedir que una criatura sobrenatural con Poder inferior a (el nivel del efecto + 10) cruce un círculo claramente definido o afecte a quienes estén al otro lado del límite.",
+        "Pureza"
+       ],
+       [
+        "General",
+        "Proteger a un objetivo contra todas las criaturas sobrenaturales con Poder de (el nivel del efecto + 10) y contra sus poderes.",
+        "Pureza"
+       ],
+       [
+        "Nivel 4",
+        "Obligar a una criatura sobrenatural a respetar los términos de un contrato.",
+        "Invocación"
+       ],
+       [
+        "Nivel 4",
+        "Crear una conexión santa temporal con una persona o cosa que esté al alcance de este efecto.",
+        "Pureza"
+       ],
+       [
+        "Nivel 5",
+        "Obligar a una criatura sobrenatural que esté al alcance a manifestarse en tu presencia.",
+        "Invocación"
+       ],
+       [
+        "Nivel 5",
+        "Ahuyentar a una criatura sobrenatural no divina. La criatura no puede soportar tu presencia inmediata y no puede volver mientras dure el efecto.",
+        "Pureza"
+       ],
+       [
+        "Nivel 10",
+        "Obligar a una criatura sobrenatural a revelar la verdad, incluso a un demonio; puedes hacerle una pregunta y, si vences la resistencia de la criatura, esta debe responderte con sinceridad.",
+        "Invocación"
+       ],
+       [
+        "Nivel 10",
+        "Abrir un portal espiritual entre tú y un ser sobrenatural que esté al alcance, que permite que os veáis y os oigáis mientras dure el efecto.",
+        "Pureza"
+       ],
+       [
+        "Nivel 15",
+        "Obligar a una criatura sobrenatural a hacer lo que le mandes; puedes darle una orden, que debe cumplir exactamente mientras dure el efecto.",
+        "Invocación"
+       ],
+       [
+        "Nivel 15",
+        "Proteger al objetivo contra todas las criaturas sobrenaturales no divinas.",
+        "Pureza"
+       ],
+       [
+        "Nivel 20",
+        "Obligar a una criatura mundana a hacer lo que le mandes, como se ha dicho.",
+        "Invocación"
+       ],
+       [
+        "Nivel 25",
+        "Obligar a un ser humano a hacer lo que le mandes, como se ha dicho. La orden debe estar dentro de la naturaleza de la persona, como lo demuestran los Rasgos de Personalidad adecuados.",
+        "Invocación"
+       ]
+      ],
+      "cab" : [
+       "Nivel",
+       "Efecto",
+       "Método"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id" : "b-bendicion",
+   "pags" : "49-51",
+   "n" : "Poder: Bendición",
+   "bloques" : [
+    {
+     "h" : "Bendición"
+    },
+    {
+     "p" : "Estos efectos ayudan al objetivo y lo protegen del daño santificándolo y dedicándolo al servicio de Dios. A menudo tienen un efecto perceptible en el objetivo, que quizá brilla un instante con luz santa o resuena con un leve sonido. Las bendiciones sobre una persona o un objeto suelen incluir una declaración concisa de cómo vela Dios por el sujeto y qué clase de ayuda es probable que le dé. Como cualquier efecto sobrenatural, los personajes que estén constantemente bajo la influencia de una bendición ganarán puntos de Informidad a razón de uno por año."
+    },
+    {
+     "p" : "Al diseñar efectos de Bendición, la Invocación atrae ayuda sobrenatural; esto amplía las capacidades del objetivo y refuerza sus esfuerzos con poderes de otro mundo. La Meditación inspira y alimenta al objetivo por medios naturales, acelerando la curación y animando su espíritu. Las tragedias de soberbia con Bendición podrían implicar la obtención de puntos de Informidad o de Defectos."
+    },
+    {
+     "c" : "El Señor te guardará de todo mal; él guardará tu alma (Invocación, Bendición, General)"
+    },
+    {
+     "f" : "Alc: Toque, Dur: Sol, Obj: Ind"
+    },
+    {
+     "p" : "Esta bendición otorga Resistencia Mágica del Reino Divino, igual al nivel del efecto. No tiene efecto si se invoca a un nivel inferior. Esta resistencia no se acumula con la resistencia de otras fuentes, como la Parma Magica o la Fe Verdadera."
+    },
+    {
+     "p" : "(Efecto base, +1 Toque, +2 Sol)"
+    },
+    {
+     "c" : "Prolongarás la vida del rey; sus años serán como muchas generaciones (Meditación, Bendición, General)"
+    },
+    {
+     "f" : "Alc: Toque, Dur: Año, Obj: Ind"
+    },
+    {
+     "p" : "El objetivo recibe, ese año, una bonificación a todas las tiradas de envejecimiento igual a (la magnitud del efecto – 5); es una bonificación de +1 en el nivel 30, de +3 en el nivel 40, de +5 en el nivel 50, y así sucesivamente."
+    },
+    {
+     "p" : "(Efecto base, +1 Toque, +4 Año)"
+    },
+    {
+     "c" : "Mi corazón rebosa de un buen asunto: hablo de las cosas que he compuesto acerca del rey; mi lengua es pluma de escribiente muy ligero (Invocación, Bendición, nivel 20)"
+    },
+    {
+     "f" : "Alc: Pers, Dur: Sol, Obj: Ind"
+    },
+    {
+     "p" : "Hasta que el sol recorra el cielo, estás inspirado por la esencia creadora de lo Divino. Tienes, en esencia, la Virtud Creatividad mientras dure el efecto."
+    },
+    {
+     "p" : "(Base 10, +2 Sol)"
+    },
+    {
+     "p" : [
+      "Isabelle, la hermosa compañera de la alianza de Semita Errabunda, se ha unido a una tradición que practica una variante de la Meditación basada en la Presencia llamada Música Santa (véase Cristianismo mítico, Nuevas Habilidades). También ha aprendido el Poder de Bendición de un ermitaño bondadoso. Sus nuevas puntuaciones de Habilidad son Música Santa 2, Bendición 1.",
+      "Paul, uno de los grogs de la alianza, ha resultado gravemente herido en combate. Isabelle acude a su lado y le canta para calmarle el dolor y ayudarle a recuperarse. Matt, el jugador de Isabelle, decide que intentará obtener una bonificación de +6 a la recuperación, usando la pauta de Bendición de nivel 2 «Dar a un personaje una bonificación de +6 a las tiradas de recuperación». Con alcance Toque y duración Luna, es un efecto de nivel 10.",
+      "La fórmula para activar este poder es (un dado simple + Presencia + Música Santa + Bendición + bonificación del aura), y para usar la Música Santa debe interpretar con competencia una canción meditativa. Acaba por adormecerlo (tirada de dado de 3, +4 Presencia, Música 1), así que tira por el efecto: obtiene un 7 + Presencia (+4) + Música Santa (2) + Bendición (1) + bonificación del aura (0), es decir, 14. Tiene éxito, y Paul recibe la bendición milagrosa de una recuperación más rápida."
+     ],
+     "caja" : "Bendición"
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "General",
+        "Dar a una persona, objeto o zona una Resistencia Mágica igual a (el nivel del efecto + 15), que no se acumula con otras formas de resistencia.",
+        "Invocación"
+       ],
+       [
+        "General",
+        "Invocar una bonificación a todas las tiradas asociadas con una tarea virtuosa igual a (la magnitud del efecto – 3), con un máximo de +3.",
+        "Invocación"
+       ],
+       [
+        "General",
+        "Encantar una herramienta u objeto de modo que la próxima vez que se use con un fin virtuoso dé a quien lo empuñe una bonificación a la tirada igual a (la magnitud del efecto – 3), con un máximo de +3.",
+        "Invocación"
+       ],
+       [
+        "General",
+        "Atemperar un aura divina, con un valor igual a la mitad de (la magnitud del efecto – 3), con un máximo de +3.",
+        "Invocación"
+       ],
+       [
+        "General",
+        "Dar a un personaje una bonificación a las tiradas de recuperación igual a ((la magnitud del efecto + 4) x 3).",
+        "Meditación"
+       ],
+       [
+        "General",
+        "Dar a un personaje una bonificación a las tiradas de envejecimiento igual a la magnitud del efecto; para que surta efecto, debe invocarse con duración Año.",
+        "Meditación"
+       ],
+       [
+        "Nivel 1",
+        "Dar a un personaje una bonificación de +3 a las tiradas de recuperación.",
+        "Meditación"
+       ],
+       [
+        "Nivel 2",
+        "Dar a un personaje una bonificación de +6 a las tiradas de recuperación.",
+        "Meditación"
+       ],
+       [
+        "Nivel 3",
+        "Dar a un personaje una bonificación de +9 a las tiradas de recuperación.",
+        "Meditación"
+       ],
+       [
+        "Nivel 4",
+        "Dar a un personaje una bonificación de +12 a las tiradas de recuperación.",
+        "Meditación"
+       ],
+       [
+        "Nivel 4",
+        "Hacer que el objetivo sienta una emoción poderosa.",
+        "Meditación"
+       ],
+       [
+        "Nivel 5",
+        "Aumentar o disminuir temporalmente un Rasgo de Personalidad de un personaje en un paso, con un máximo de +3 o –3.",
+        "Meditación"
+       ],
+       [
+        "Nivel 10",
+        "Dar al objetivo el equivalente de Creatividad o Alentador mientras dure el efecto.",
+        "Invocación"
+       ],
+       [
+        "Nivel 15",
+        "Transferir un punto de Confianza tuyo al objetivo.",
+        "Meditación"
+       ]
+      ],
+      "cab" : [
+       "Nivel",
+       "Efecto",
+       "Método"
+      ],
+      "t" : "Pautas de Bendición"
+     }
+    }
+   ]
+  },
+  {
+   "pags" : "50-51",
+   "id" : "b-maldicion",
+   "n" : "Poder: Maldecir",
+   "bloques" : [
+    {
+     "h" : "Maldecir"
+    },
+    {
+     "p" : "Las gentes santas no son todas pasivas y bondadosas; también pueden traer la ruina sobre los enemigos de Dios y destruir las partes de su creación que creen que lo ofenden. A menudo se sienten como poderes llegados del mundo antiguo, quizá con un oscurecimiento del cielo, un estruendo de trueno o el crujido de la piedra que acompañan los resultados."
+    },
+    {
+     "p" : "La Invocación atrae el desfavor de Dios, una maldición que obliga al objetivo a superar mayores adversidades para animarlo al arrepentimiento. Suele tratarse de efectos duraderos sin consecuencias inmediatas, pues se limitan a retirar parte de la protección natural que Dios extiende a todos. La Pureza destruye al objetivo al instante, causándole daño, ruina y muerte. En cierto sentido, el personaje santo destierra con su santidad la esencia de aquello que ofende, que deja de existir. Una tragedia de soberbia podría afectar al personaje santo en lugar de al objetivo."
+    },
+    {
+     "c" : "Amó la maldición, y le sobrevino; y no quiso la bendición, y ella se alejó de él (Invocación, Maldecir, General)"
+    },
+    {
+     "f" : "Alc: Voz, Dur: Sol, Obj: Ind"
+    },
+    {
+     "p" : "Este efecto hace que el objetivo sufra una penalización igual a la mitad de (la magnitud del efecto – 3) a todas sus acciones mientras dure el efecto. Es una penalización de –1 en el nivel 20, de –2 en el nivel 30, de –3 en el nivel 40, y así sucesivamente."
+    },
+    {
+     "p" : "(Efecto base, +2 Voz, +2 Sol)"
+    },
+    {
+     "c" : "Por eso Dios te destruirá para siempre; te asolará y te arrancará de tu morada, y te desarraigará de la tierra de los vivientes (Pureza, Maldecir, nivel 40)"
+    },
+    {
+     "f" : "Alc: Voz, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Tu objetivo cae fulminado al instante, sin heridas ni lesiones visibles. Cuidado: salvo que sirvas a la justicia de Dios castigando a quien no tiene redención, o te defiendas de una amenaza mortal, esto es un pecado grave. El asesinato en nombre de Dios nunca queda sin castigo en el más allá, pero puede tener consecuencias también en este mundo."
+    },
+    {
+     "p" : "(Base 30, +2 Voz)"
+    },
+    {
+     "c" : "Que la muerte los sorprenda, y desciendan vivos al infierno, pues hay maldad en sus moradas y en medio de ellos (Pureza, Maldecir, nivel 85)"
+    },
+    {
+     "f" : "Alc: Visual, Dur: Mom, Obj: Lím"
+    },
+    {
+     "p" : "Arrasa por completo una zona, derribando edificios y árboles y matando a todas las personas que se hallen dentro de sus límites. Pocos actos merecen una destrucción semejante, pero invocar esta maldición sobre los enemigos de Dios está sin duda al alcance de quienes lo siguen."
+    },
+    {
+     "p" : "(Base 30, +3 Visual, +4 Lím, +4 por efecto de ritual)"
+    },
+    {
+     "p" : [
+      "Por la mañana, volviendo a la ciudad, [Jesús] tuvo hambre.",
+      "Y viendo una higuera cerca del camino, vino a ella, y no halló nada en ella, sino hojas solamente; y le dijo: Nunca jamás nazca de ti fruto. Y luego se secó la higuera.",
+      "Viendo esto los discípulos, decían maravillados: ¿Cómo es que se secó en seguida la higuera?",
+      "Respondiendo Jesús, les dijo: De cierto os digo, que si tuviereis fe, y no dudareis, no solo haréis esto de la higuera, sino que si a este monte dijereis: Quítate y échate en el mar, será hecho.",
+      "Y todo lo que pidiereis en oración, creyendo, lo recibiréis.",
+      "— Mateo, 21:18-22"
+     ],
+     "caja" : "Maldecir"
+    },
+    {
+     "tabla" : {
+      "t" : "Pautas de Maldecir",
+      "filas" : [
+       [
+        "General",
+        "Reducir el Poder de una criatura sobrenatural en (el nivel del efecto + 10), suponiendo que superes su resistencia.",
+        "Invocación"
+       ],
+       [
+        "General",
+        "Dar a un objetivo la mitad de (la magnitud del efecto + 3) dados de pifia adicionales en todas las tiradas de estrés.",
+        "Invocación"
+       ],
+       [
+        "General",
+        "Imponer a un objetivo una penalización en todas las tiradas de dados igual a la mitad de (la magnitud del efecto + 1), redondeada hacia arriba.",
+        "Invocación"
+       ],
+       [
+        "General",
+        "Imponer a un objetivo una penalización igual a ((la magnitud del efecto + 3) x 3) en todas sus tiradas de recuperación.",
+        "Invocación"
+       ],
+       [
+        "General",
+        "Imponer a un personaje una penalización a las tiradas de envejecimiento igual a (la magnitud del efecto + 5); para cualquier efecto, la duración debe ser Año.",
+        "Invocación"
+       ],
+       [
+        "Nivel 4",
+        "Destruir un solo objeto inanimado.",
+        "Pureza"
+       ],
+       [
+        "Nivel 5",
+        "Estorbar a una persona sin herirla de hecho, volviéndola coja o nublándole los sentidos.",
+        "Pureza"
+       ],
+       [
+        "Nivel 5",
+        "Destruir un árbol u otra clase de planta viva.",
+        "Pureza"
+       ],
+       [
+        "Nivel 10",
+        "Infligir una Herida Leve, que causa gran dolor.",
+        "Pureza"
+       ],
+       [
+        "Nivel 10",
+        "Causar la pérdida de un nivel de Fatiga.",
+        "Pureza"
+       ],
+       [
+        "Nivel 15",
+        "Infligir una Herida Media, que deja lisiado un miembro.",
+        "Pureza"
+       ],
+       [
+        "Nivel 15",
+        "Reducir las capacidades mentales de una persona a las de un niño pequeño.",
+        "Pureza"
+       ],
+       [
+        "Nivel 20",
+        "Infligir una Herida Grave, que destruye un sentido principal, como la vista o el oído.",
+        "Pureza"
+       ],
+       [
+        "Nivel 20",
+        "Dar a una persona o a un animal una enfermedad grave.",
+        "Pureza"
+       ],
+       [
+        "Nivel 30",
+        "Fulminar a una persona o a un animal, que cae muerto al instante.",
+        "Pureza"
+       ]
+      ],
+      "cab" : [
+       "Nivel",
+       "Efecto",
+       "Método"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Intervención"
+    },
+    {
+     "p" : "Estos efectos se asocian con cambios en la naturaleza que pueden resultar tanto inquietantes como inspiradores. En la mayoría de los casos pretenden ahuyentar a quienes profanarían los templos de Dios o servir de conducto para información santa llegada de lo alto. La mayoría de los fenómenos inexplicables y de los sucesos milagrosos asociados con lo divino entran en esta categoría. La Intervención es el modo en que Dios ejecuta directamente su voluntad en el mundo físico y, aunque los personajes pueden controlar estos efectos hasta cierto punto, siempre hay un elemento desconocido en su uso. Es un Poder potente y misterioso."
+    },
+    {
+     "p" : "Mediante la Meditación, el personaje santo puede ver las formas extrañas del mundo espiritual a través del velo que lo ata a la realidad, y hacer que estas apariciones portentosas se vuelvan visibles para otros. Asimismo, mediante la Pureza, un personaje santo puede atraer la esencia de Dios a su propio cuerpo o al de otro, cambiándolo y perfeccionándolo según su voluntad. Ambos Métodos dejan algún tipo de huella en el personaje y en los demás que observan el efecto, transformándolos para siempre con la experiencia. Las tragedias de soberbia podrían causar visiones aterradoras, locura o la atención no deseada de seres sobrenaturales."
+    },
+    {
+     "c" : "El hombre es semejante a la vanidad; sus días son como la sombra que pasa (Meditación, Intervención, nivel 20)"
+    },
+    {
+     "f" : "Alc: Voz, Dur: Conc, Obj: Ind"
+    },
+    {
+     "p" : "Creas la apariencia de un ser humano que dura mientras te concentres. Tiene voz, pero no sustancia, y no puede desplazarse de manera realista desde el lugar donde fue convocado, aunque puedes moverlo dentro del alcance si lo deseas. Puede comportarse de formas inesperadas, pues no está del todo bajo tu control."
+    },
+    {
+     "p" : "(Base 4, +2 Voz, +1 Conc, +1 por sentido adicional)"
+    },
+    {
+     "c" : "Para que viva en adelante para siempre, y nunca vea corrupción (Meditación, Intervención, nivel 25)"
+    },
+    {
+     "f" : "Alc: Pers, Dur: Conc, Obj: Visión"
+    },
+    {
+     "p" : "Puedes percibir la mancha del pecado sobre los seres humanos, que los retuerce y deforma a tus ojos de un modo acorde con sus transgresiones. Por ejemplo, un glotón parecería hinchado y obeso, a un asesino le gotearía sangre de las manos y un mentiroso tendría la lengua bífida. Esto puede permitirte reconocer a los demonios que se hacen pasar por ángeles, pues los verdaderos ángeles carecen de pecado."
+    },
+    {
+     "p" : "(Base 4, +1 Conc, +4 Visión)"
+    },
+    {
+     "c" : "Ten misericordia de mí, oh Señor, porque estoy débil; sáname, oh Señor, porque mis huesos están turbados (Pureza, Intervención, nivel 50)"
+    },
+    {
+     "f" : "Alc: Toque, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Este milagro cura al objetivo de una Herida Grave y recompone al instante el cuerpo allí donde estaba dañado o roto."
+    },
+    {
+     "p" : "(Base 45, +1 Toque)"
+    },
+    {
+     "caja" : "Intervención",
+     "p" : [
+      "[Patricio] predicó por toda Irlanda, pero con resultados muy escasos, así que rogó al Señor que mostrara alguna señal que aterrorizara al pueblo y lo moviera al arrepentimiento. Entonces hizo lo que el Señor le ordenó y, en cierto lugar, trazó un círculo con un bastón; y he aquí que la tierra se abrió dentro del círculo y apareció un pozo profundísimo y ancho. Entonces se le reveló al bienaventurado Patricio que aquel era el lugar del Purgatorio; que quien quisiera descender a él no tendría que hacer otra penitencia ni soportaría otro purgatorio por sus pecados; pero que la mayoría no volvería de allí, y que los que volvieran habrían tenido que permanecer abajo de una mañana a la siguiente. Fueron, en efecto, muchos los que descendieron al pozo y no salieron.",
+      "— Jacobo de la Vorágine, La leyenda dorada"
+     ]
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "General",
+        "Hace que los efectos sobrenaturales activos de nivel igual o inferior a (el nivel de este efecto + 25) se vuelvan perceptibles para uno de tus sentidos, por ejemplo como una visión o un olor; las propiedades de la imagen indican el reino con el que está asociado el efecto y dan alguna idea de su función.",
+        "Meditación"
+       ],
+       [
+        "Nivel 1",
+        "Impedir que un cadáver se descomponga.",
+        "Pureza"
+       ],
+       [
+        "Nivel 3",
+        "Percibir los límites de una regio y, si el objetivo es Visión, cómo entrar en ella o salir de ella.",
+        "Meditación"
+       ],
+       [
+        "Nivel 4",
+        "Percibir el mal de un objetivo por el aspecto de su imagen; cuanto más deforme y malvado se vea a tus ojos, más corrupto está.",
+        "Meditación"
+       ],
+       [
+        "Nivel 4",
+        "Crear una imagen o cambiar una imagen existente, y hacer que se mueva y se comporte como le ordenes. Suele ser algo ajeno y antinatural, incluso aterrador; por ejemplo, animar una estatua o hacer que aparezca la imagen de un ángel. Cada sentido más allá del primero añade una magnitud a este efecto.",
+        "Meditación"
+       ],
+       [
+        "Nivel 5",
+        "Traducir el sonido de palabras desconocidas a una lengua que domines; todos los implicados en el efecto entienden las palabras de forma ligeramente distinta.",
+        "Meditación"
+       ],
+       [
+        "Nivel 5",
+        "Transformar materia inanimada en algo de forma y sustancia similares.",
+        "Pureza"
+       ],
+       [
+        "Nivel 10",
+        "Reparar de forma permanente un objeto inanimado, cerrando rasgaduras y desgarrones y reuniendo las partes separadas, aunque no se restituyen las piezas que faltan.",
+        "Pureza"
+       ],
+       [
+        "Nivel 10",
+        "Convertir de forma permanente una sola cosa inanimada en varios objetos del mismo tamaño, forma y material.",
+        "Pureza"
+       ],
+       [
+        "Nivel 15",
+        "Descubrir el sentido de una escritura desconocida; ves los símbolos como un alfabeto que conoces, con cierta semblanza del significado original, aunque el efecto puede incluir mensajes divinos y censurar pensamientos profanos o malvados.",
+        "Meditación"
+       ],
+       [
+        "Nivel 20",
+        "Acosar al objetivo con imágenes visibles e inquietantes acordes con sus pecados: heridas sangrantes, langostas que lo hostigan, cielos oscurecidos o ríos convertidos en sangre.",
+        "Meditación"
+       ],
+       [
+        "Nivel 20",
+        "Transformar a un objetivo vivo en algo de forma y sustancia similares.",
+        "Pureza"
+       ],
+       [
+        "Nivel 25",
+        "Hacer que se manifieste una señal de la voluntad de Dios respecto al objetivo; puede ser sutil, como una paloma que vuela sobre su cabeza, o manifiesta, como un ángel que ordena que se cumpla una tarea.",
+        "Meditación"
+       ],
+       [
+        "Nivel 30",
+        "Transformar materia viva en materia inanimada o viceversa, como convertir a una persona en piedra o una estatua en un animal; tales criaturas no tienen capacidad de razonar ni de actuar según la experiencia, sino que son dóciles o siguen instrucciones divinas.",
+        "Pureza"
+       ],
+       [
+        "Nivel 30",
+        "Sanar a una persona o a un animal vivos, reuniendo de forma permanente los miembros separados o devolviendo los sentidos perdidos.",
+        "Pureza"
+       ],
+       [
+        "Nivel 35",
+        "Crear una entrada temporal y de sentido único al Purgatorio, como una regio divina; quienes entran suelen buscar información que ha pasado del mundo físico, pero deben expiar debidamente sus pecados terrenales para salir.",
+        "Pureza"
+       ],
+       [
+        "Nivel 35",
+        "Curar de forma permanente una Herida Leve.",
+        "Pureza"
+       ],
+       [
+        "Nivel 40",
+        "Curar de forma permanente una Herida Media.",
+        "Pureza"
+       ],
+       [
+        "Nivel 45",
+        "Curar de forma permanente una Herida Grave.",
+        "Pureza"
+       ],
+       [
+        "Nivel 50",
+        "Crear una regio terrestre de nivel 1. Cada cinco niveles añadidos aumentan en uno el nivel de la regio o añaden una capa adicional. Un personaje que crea una regio puede entrar en ella y salir de ella como si fuera un habitante nativo.",
+        "Pureza"
+       ],
+       [
+        "Nivel 50",
+        "Curar de forma permanente una Herida Incapacitante.",
+        "Pureza"
+       ],
+       [
+        "Nivel 55",
+        "Curar de forma permanente todas las heridas.",
+        "Pureza"
+       ],
+       [
+        "Nivel 60",
+        "Crear una regio celestial de nivel 1.",
+        "Pureza"
+       ],
+       [
+        "Nivel 70",
+        "Devolver la vida a los muertos con todos sus recuerdos y su personalidad aparentemente restaurados, siempre que sus espíritus estén dispuestos y sus cuerpos no se hayan descompuesto: los objetivos regresan con un punto de Informidad por cada alba y cada ocaso transcurridos desde la muerte y, después, ganan otro punto de Informidad por cada año que sigan viviendo. No recordarán nada del más allá, aunque quizá recuerden haber sido fantasmas.",
+        "Pureza"
+       ]
+      ],
+      "cab" : [
+       "Nivel",
+       "Efecto",
+       "Método"
+      ],
+      "t" : "Pautas de Intervención"
+     }
+    }
+   ],
+   "n" : "Poder: Intervención",
+   "id" : "b-intervencion",
+   "pags" : "51-53"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Trascendencia"
+    },
+    {
+     "p" : "La Trascendencia produce cambios espirituales en la mente y en el cuerpo, y estos cambios suelen traducirse también en cambios físicos. El personaje santo viaja en espíritu a otro lugar, más allá de la experiencia humana, y lo que hace allí a menudo afecta a la parte de sí que queda atrás. Es un modo de escapar de los límites de este mundo y acercarse a Dios, pero quienes parten así pueden parecer muertos o comatosos hasta su regreso, y por lo general no recuerdan nada de lo que vieron o vivieron mientras estaban fuera. Es algo similar a la Ascensión Divina (véase Informidad Divina, más abajo), y los personajes que pasan demasiado tiempo en un estado trascendente pueden recibir puntos de Informidad y deben comprobar si sufren otros efectos."
+    },
+    {
+     "p" : "La Meditación es la trascendencia del cuerpo, que permite al personaje abandonar su envoltura física y viajar a otros lugares, vencer la Fatiga y no sentir dolor. La trascendencia del cuerpo requiere Pureza, que permite al personaje santo fortalecer su cuerpo y su espíritu aprovechando el otro mundo. Los personajes que sufren una tragedia de soberbia con Trascendencia pueden quedar atrapados en el mundo espiritual, o su cuerpo y su mente pueden verse afectados, con envejecimiento prematuro, heridas o recuerdos perdidos."
+    },
+    {
+     "c" : "Porque intentaron el mal contra ti; fraguaron maquinaciones, pero no podrán realizarlas (Meditación, Trascendencia, General)"
+    },
+    {
+     "f" : "Alc: Pers, Dur: Conc, Obj: Ind"
+    },
+    {
+     "p" : "Mientras te concentres, no puedes ser objetivo de efectos sobrenaturales de nivel inferior al de este milagro. Los hechizos que te afectarían directamente no hacen nada, como si se lanzaran sobre un objetivo que no está allí. Esto no es Resistencia Mágica; por ejemplo, una piedra creada mágicamente que te arrojen aún puede alcanzarte. Cuando se den cuenta de cómo estás protegido, tus enemigos pueden empezar a apuntar sus hechizos y poderes (Ars Magica, 5.ª edición, pág. 86), lo cual supera con facilidad este efecto."
+    },
+    {
+     "p" : "(Efecto base, +1 Conc)"
+    },
+    {
+     "c" : "Ciertamente todo hombre anda como en vana apariencia; ciertamente en vano se inquietan; amontona riquezas y no sabe quién las recogerá (Meditación, Trascendencia, nivel 30)"
+    },
+    {
+     "f" : "Alc: Pers, Dur: Conc, Obj: Ind"
+    },
+    {
+     "p" : "Puedes abrirte paso a través de obstáculos físicos inanimados mientras dure el efecto, como si vadearas el barro. Esto no hace que te hundas en el suelo ni que atravieses puentes y cosas por el estilo, pues la flotabilidad natural te mantiene sobre los objetos sólidos como la madera sobre el agua, aunque puedes sumergirte a través de ellos si lo deseas."
+    },
+    {
+     "p" : "(Base 25, +1 Conc)"
+    },
+    {
+     "c" : "He aquí, no se adormecerá ni dormirá el que guarda a Israel (Pureza, Trascendencia, nivel 50)"
+    },
+    {
+     "f" : "Alc: Pers, Dur: Año, Obj: Ind"
+    },
+    {
+     "p" : "Este efecto milagroso te permite pasar un año entero sin necesidad de dormir. En la práctica, esto te da dos estaciones adicionales de estudio, aunque cada una se reparte entre otras dos estaciones y, por tanto, la experiencia que ganas debe gastarse en cosas que puedas hacer mientras te dedicas a otras actividades, como la Práctica o la Aventura. También puedes acelerar una actividad estacional dedicándole toda tu atención, de modo que la termines en dos meses en lugar de tres."
+    },
+    {
+     "p" : "(Base 30, +4 Año)"
+    },
+    {
+     "caja" : "Trascendencia",
+     "p" : [
+      "Un día [Hasan de Basora] vio a Rabi‘a [al-‘Adawiyya] cerca de un lago. Arrojó su alfombra de oración sobre la superficie del agua y la llamó: «¡Rabi‘a, ven! ¡Recemos aquí dos rak‘as!».",
+      "«Hasan —replicó Rabi‘a—, cuando exhibes tus bienes espirituales en este mercado mundano, deben ser cosas que tus semejantes sean incapaces de mostrar».",
+      "Y lanzó su alfombra de oración al aire y voló sobre ella.",
+      "«¡Sube aquí, Hasan, donde la gente pueda vernos!», exclamó.",
+      "Hasan, que no había alcanzado aquel grado, no dijo nada. Rabi‘a trató de consolarlo.",
+      "«Hasan —dijo—, lo que tú hiciste también lo hacen los peces, y lo que yo hice también lo hacen las moscas. El verdadero asunto está fuera de ambos trucos. Hay que aplicarse al verdadero asunto».",
+      "— Farid al-Din ‘Attar (m. h. 1230), Historias de santos varones"
+     ]
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Nivel",
+       "Efecto",
+       "Método"
+      ],
+      "filas" : [
+       [
+        "General",
+        "No puedes ser objetivo de hechizos ni poderes de nivel inferior a (el nivel de este efecto + 5).",
+        "Meditación"
+       ],
+       [
+        "General",
+        "Volver el cuerpo más resistente al daño, aumentando la Absorción en (la magnitud del efecto + 3).",
+        "Pureza"
+       ],
+       [
+        "Nivel 2",
+        "Ver con claridad a través de un tipo concreto de material, como el agua, la piedra o la niebla.",
+        "Meditación"
+       ],
+       [
+        "Nivel 4",
+        "No sufrir daño de un solo material, como la madera o el metal.",
+        "Meditación"
+       ],
+       [
+        "Nivel 5",
+        "Percibir sucesos en otro lugar que esté al alcance del efecto, proyectándote básicamente fuera de tu cuerpo.",
+        "Meditación"
+       ],
+       [
+        "Nivel 5",
+        "Caminar sobre la superficie del agua como si fuera sólida.",
+        "Meditación"
+       ],
+       [
+        "Nivel 10",
+        "Ignorar todas las penalizaciones por Fatiga.",
+        "Pureza"
+       ],
+       [
+        "Nivel 10",
+        "Ignorar todas las penalizaciones por heridas.",
+        "Pureza"
+       ],
+       [
+        "Nivel 10",
+        "Sobrevivir sin comida, agua, aire ni cobijo.",
+        "Meditación"
+       ],
+       [
+        "Nivel 10",
+        "Posponer una crisis de envejecimiento leve.",
+        "Pureza"
+       ],
+       [
+        "Nivel 15",
+        "Leer los pensamientos de otro como si estuvieran escritos en un libro. Quizá tardes algún tiempo en comprender el texto entero y descubrir la información que buscas.",
+        "Meditación"
+       ],
+       [
+        "Nivel 15",
+        "Flotar en el aire, desplazándote por él en cualquier dirección a voluntad.",
+        "Meditación"
+       ],
+       [
+        "Nivel 15",
+        "Posponer una crisis de envejecimiento grave.",
+        "Pureza"
+       ],
+       [
+        "Nivel 20",
+        "Comunicarte mentalmente con alguien a quien conoces bien o con quien tienes una conexión santa, como si ambos hablarais en los pensamientos del otro mientras te concentres.",
+        "Meditación"
+       ],
+       [
+        "Nivel 20",
+        "Posponer una crisis de envejecimiento mayor.",
+        "Pureza"
+       ],
+       [
+        "Nivel 25",
+        "Atravesar con suavidad la materia sólida como si fuera líquida.",
+        "Meditación"
+       ],
+       [
+        "Nivel 25",
+        "Recuperar un nivel de Fatiga.",
+        "Pureza"
+       ],
+       [
+        "Nivel 25",
+        "Posponer una crisis de envejecimiento crítica.",
+        "Pureza"
+       ],
+       [
+        "Nivel 30",
+        "Restaurar de forma permanente una mente que ha sido dañada o manipulada.",
+        "Pureza"
+       ],
+       [
+        "Nivel 30",
+        "Volverse inmune a todas las formas de daño físico.",
+        "Meditación"
+       ],
+       [
+        "Nivel 30",
+        "Prescindir del sueño, permaneciendo despierto mientras dure el efecto.",
+        "Pureza"
+       ],
+       [
+        "Nivel 30",
+        "Purgar el cuerpo de todos los venenos, enfermedades y demás influencias malignas, devolviéndolo a un estado enteramente natural.",
+        "Pureza"
+       ],
+       [
+        "Nivel 30",
+        "Posponer una crisis de envejecimiento terminal.",
+        "Pureza"
+       ],
+       [
+        "Nivel 35",
+        "Resolver una crisis de envejecimiento leve.",
+        "Pureza"
+       ],
+       [
+        "Nivel 40",
+        "Viajar a cualquier lugar al alcance en un abrir y cerrar de ojos.",
+        "Meditación"
+       ],
+       [
+        "Nivel 40",
+        "Resolver una crisis de envejecimiento grave.",
+        "Pureza"
+       ],
+       [
+        "Nivel 45",
+        "Resolver una crisis de envejecimiento mayor.",
+        "Pureza"
+       ],
+       [
+        "Nivel 50",
+        "Resolver una crisis de envejecimiento crítica.",
+        "Pureza"
+       ],
+       [
+        "Nivel 55",
+        "Resolver una crisis de envejecimiento terminal.",
+        "Pureza"
+       ]
+      ],
+      "t" : "Pautas de Trascendencia"
+     }
+    }
+   ],
+   "n" : "Poder: Trascendencia",
+   "pags" : "53-54",
+   "id" : "b-trascendencia"
+  },
+  {
+   "pags" : "54-55",
+   "id" : "b-comprension",
+   "n" : "Poder: Comprensión",
+   "bloques" : [
+    {
+     "h" : "Comprensión"
+    },
+    {
+     "p" : "Los personajes con Comprensión pueden conocer información oculta, a menudo sobre el futuro o la Voluntad Divina. Esta información suele ser difícil de entender, incluye datos adicionales engañosos y no siempre tiene en cuenta las posibilidades pecaminosas o mundanas. Y es que, aunque este Poder da una visión singular de la Voluntad de Dios y del futuro, a la mente mortal le es imposible comprender las cosas como las ve Dios. Cuanto más exploras un tema con tu Comprensión santa, menos nítida se vuelve la información, y volver sobre las mismas preguntas traerá más confusión que sabiduría. Los caminos de Dios no son los nuestros, y nunca podremos abarcar del todo sus designios. Así pues, los vislumbres imprudentes de su plan pueden quebrar e incluso destruir la frágil mente humana."
+    },
+    {
+     "p" : "La Meditación es el único Método que permite esta clase de conocimiento profético. Los errores que llevan a tragedias de soberbia con Comprensión suelen implicar información falsa, dañina o incluso abusiva. Podrías percibir sucesos que nunca ocurrieron, revivir recuerdos dolorosos que dejan cicatriz o descubrir secretos peligrosos que no deseabas conocer."
+    },
+    {
+     "c" : "Enséñame, oh Señor, tu camino, y guíame por senda llana a causa de mis enemigos (Meditación, Comprensión, nivel 15)"
+    },
+    {
+     "f" : "Alc: Pers, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Recibes una visión inspiradora que destaca información de la que eres consciente pero que quizá has pasado por alto, a la manera de la Virtud Sentido común. En un sueño que subraya sucesos de tu pasado, el narrador te dice algo que ya sabes y que es aplicable a tu situación actual."
+    },
+    {
+     "p" : "(Base 15)"
+    },
+    {
+     "c" : "Me has de guiar con tu consejo, y después me recibirás en gloria (Meditación, Comprensión, nivel 20)"
+    },
+    {
+     "f" : "Alc: Pers, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Recibes una visión santa que te aconseja qué debes hacer en tu situación actual para seguir más de cerca el designio de Dios. El narrador te la describe, diseñándola de modo que sea críptica y esté llena de simbolismo, para que no se entienda con facilidad. Debería haber alguna pista útil que extraer de la visión si la interpretas correctamente."
+    },
+    {
+     "p" : "(Base 20)"
+    },
+    {
+     "c" : "Me deleito en hacer tu voluntad, Dios mío; sí, tu ley está en medio de mi corazón (Meditación, Comprensión, nivel 35)"
+    },
+    {
+     "f" : "Alc: Pers, Dur: Mom, Obj: Ind"
+    },
+    {
+     "p" : "Este efecto te revela si es voluntad de Dios que emprendas un determinado curso de acción: por ejemplo, proteger una sinagoga o perseguir a un criminal. Si lo es, mientras te dediques a esa actividad no puedes pifiar una tirada de estrés. Trata todos los 0 de los dados de estrés como 0, pero no tires dados de pifia."
+    },
+    {
+     "p" : "(Base 35)"
+    },
+    {
+     "caja" : "Comprensión",
+     "p" : [
+      "La mujer le dijo [al jeque Muhammad al-Basri]: «Oh, maestro mío, tú fuiste uno de los testigos en el acta de mi matrimonio. Ahora he perdido el acta en que se especificaba mi dote. Te ruego que me hagas el favor de venir al tribunal y testificar en mi favor». El jeque respondió: «No lo haré a menos que antes me traigas unos dulces». [...] Ella salió y luego volvió sacando del bolsillo, bajo su manto, un papel en el que iban envueltos unos dulces secos. [...] Él tomó el papel y lo abrió, tirando los dulces, uno tras otro, hasta que el papel quedó vacío. Entonces examinó el papel y vio que era, justamente, el acta de la dote de la mujer.",
+      "Usama ibn Munqidh (m. 1188), El libro del aprendizaje por el ejemplo"
+     ]
+    },
+    {
+     "tabla" : {
+      "t" : "Pautas de Comprensión",
+      "filas" : [
+       [
+        "General",
+        "Reducir el número de dados de pifia que debes tirar en la magnitud de este efecto, prediciendo el mejor momento y las mejores circunstancias para realizar acciones virtuosas.",
+        "Meditación"
+       ],
+       [
+        "Nivel 5",
+        "Realzar los detalles del recuerdo de un suceso del último día, de modo que puedas recordarlo con más facilidad.",
+        "Meditación"
+       ],
+       [
+        "Nivel 10",
+        "Recibir una visión que resume tu situación actual, quizá mostrando emociones contrapuestas, influencias poderosas o un tema dominante.",
+        "Meditación"
+       ],
+       [
+        "Nivel 10",
+        "Realzar los detalles del recuerdo de un suceso del último año, de modo que puedas recordarlo con más facilidad.",
+        "Meditación"
+       ],
+       [
+        "Nivel 15",
+        "Recibir una visión que te da un consejo sencillo sobre tu situación actual, como si poseyeras la Virtud Sentido común.",
+        "Meditación"
+       ],
+       [
+        "Nivel 15",
+        "Volver sobre un recuerdo realzado para buscar detalles significativos que hayas podido pasar por alto.",
+        "Meditación"
+       ],
+       [
+        "Nivel 20",
+        "Recibir una visión que te da un consejo críptico sobre tu situación actual, basado en lo que Dios dice que es mejor para ti.",
+        "Meditación"
+       ],
+       [
+        "Nivel 25",
+        "Recibir una visión que responde a una pregunta concreta sobre tu situación.",
+        "Meditación"
+       ],
+       [
+        "Nivel 30",
+        "Predecir el desenlace más probable de tu situación actual a partir de una acción determinada, resumido en una sola palabra o concepto, como «ruina», «justicia» o «buena fortuna».",
+        "Meditación"
+       ],
+       [
+        "Nivel 35",
+        "Recibir una visión profética sobre sucesos futuros.",
+        "Meditación"
+       ],
+       [
+        "Nivel 35",
+        "Averiguar si es Voluntad de Dios que realices una acción determinada.",
+        "Meditación"
+       ],
+       [
+        "Nivel 40",
+        "Recibir una visión que responde a una pregunta que no se refiere a tu situación actual, sino a circunstancias más generales.",
+        "Meditación"
+       ]
+      ],
+      "cab" : [
+       "Nivel",
+       "Efecto",
+       "Método"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "pags" : "55",
+   "id" : "b-maravillas",
+   "n" : "Poder: Maravillas (inicio)",
+   "bloques" : [
+    {
+     "h" : "Maravillas"
+    },
+    {
+     "p" : "Quienes piden como es debido recibirán los dones de Dios, pues Dios provee a los fieles necesitados. Dios también convoca tormentas, fuego, vientos y otras poderosas fuerzas naturales. Estas maravillas se crean por orden del personaje santo, e incluso él las controla hasta cierto punto, aunque Dios siempre mantiene su mano sobre sus milagros. A veces parece que tales cosas escuchan otra voz y actúan de maneras que el personaje santo no prevé."
+    },
+    {
+     "p" : "Estos efectos usan la Invocación para conjurar y mandar fuerzas divinas por su nombre y su propósito. Cuando un personaje sufre una tragedia de soberbia con Maravillas, podría crear objetos no deseados, como comida podrida, alimañas o barro. O bien el efecto podría producirse igualmente, pero manifestarse por completo fuera de su control."
+    },
+    {
+     "caja" : "Maravillas",
+     "p" : [
+      "Moratamis de Guernicus, maga de Semita Errabunda, presencia un milagro de Maravillas: Samein Guernicus, otro miembro de su Casa, es un magus santo zoroastriano (véase Magia Sagrada, más adelante en este capítulo, e Islam mítico, zoroastrianos). Ella no sabe qué es eso, pues solo conoce su fama de mago de setos, pero siente curiosidad y cierta inquietud al verlo destruir lo que parece un espíritu maligno en el Tribunal.",
+      "La figura fantasmal había aparecido en la sala donde se reunían los magi y había empezado a acosarlos con insultos y burlas, cuando Samein se puso en pie y pronunció una oración en voz alta en lo que sonaba a árabe. Casi de inmediato, una gran luz llenó la sala. La sombra pareció prender fuego y arder en llamas blancas y, aunque trató de resguardarse del resplandor, pronto quedó reducida a cenizas y se desvaneció. En el silencio que siguió, Samein anunció con calma que la criatura no volvería a molestarlos.",
+      "Más tarde, Moratamis habla en privado con Samein, y él le cuenta algunos detalles de las capacidades de su magia. Es franco y directo sobre sus extrañas creencias y poderes, y pronto despierta la curiosidad de ella. Él, a su vez, intuye que ella podría tener la voluntad y la sabiduría necesarias para unirse a su antigua tradición. Ella accede a reunirse con él después del Tribunal para saber más de su fe y de su magia, aunque no promete convertirse."
+     ]
+    }
+   ]
+  }
+ ]
+}

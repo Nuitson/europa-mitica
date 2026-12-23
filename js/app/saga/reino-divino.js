@@ -4,7 +4,7 @@
    Solo hay PDF en inglés: el texto va en inglés, literal; las fichas de los ángeles ya están, traducidas, en el Bestiario (reino divino). «Realms of Power: The Divine»
    (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games). */
 import { h } from '../base.js';
-import { destino, enLibro } from '../libroguia.js';
+import { destino, enLibro, fetchLibro } from '../libroguia.js';
 import { page } from '../views.js';
 import { tablaDe } from './tradiciones.js';
 import { CALC as CA } from './rdcalc_a.js';
@@ -13,10 +13,11 @@ import { CALC as CC } from './rdcalc_c.js';
 import { CALC as CD } from './rdcalc_d.js';
 import { CALC as CE } from './rdcalc_e.js';
 import { CALC as CF } from './rdcalc_f.js';
+import { resaltarDudosos } from '../dudosos.js';
 
 const GRUPOS = [['a', 'El reino divino, el cielo y los ángeles (caps. 1 y 2)', CA], ['b', 'Bendecidos por Dios: Virtudes, reliquias y métodos (cap. 3, primera parte)', CB], ['c', 'Bendecidos por Dios: Fe verdadera, deformación y magia santa (cap. 3, segunda parte)', CC], ['d', 'Cristianismo mítico (cap. 4)', CD], ['e', 'Islam mítico (cap. 5)', CE], ['f', 'Judaísmo mítico (cap. 6)', CF]];
 let DATOS = null;
-const cargar = () => DATOS || (DATOS = Promise.all(GRUPOS.map(g => fetch('data/rd-' + g[0] + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))
+const cargar = () => DATOS || (DATOS = Promise.all(GRUPOS.map(g => fetchLibro('data/rd-' + g[0] + '.json')))
   .catch(e => { DATOS = null; throw e; }));
 
 function texto(S) {
@@ -39,9 +40,10 @@ function viewReinoDivino(k) {
   document.title = 'El Reino Divino — Europa Mítica';
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
   page.append(h('h1', { class: 'doc-title', text: 'El Reino Divino' }),
-    h('p', { class: 'doc-blurb', text: 'El libro «Realms of Power: The Divine», con su texto (en inglés, literal) y calculadoras: auras y regiones divinas, los ángeles, las Virtudes y los métodos de los bendecidos, la Fe verdadera, las reliquias, los santos, y el cristianismo, el islam y el judaísmo míticos.' }), area);
+    h('p', { class: 'doc-blurb', id: 'libro-blurb', text: 'El libro «Realms of Power: The Divine», con su texto (en inglés, literal) y calculadoras: auras y regiones divinas, los ángeles, las Virtudes y los métodos de los bendecidos, la Fe verdadera, las reliquias, los santos, y el cristianismo, el islam y el judaísmo míticos.' }), area);
   area.appendChild(h('p', { class: 'note', text: 'Cargando…' }));
   return cargar().then(Ds => {
+    const bl = document.getElementById('libro-blurb'); if (bl && Ds.every(D => D.es)) bl.textContent = bl.textContent.replace('(en inglés, literal)', '(traducido al castellano)'); resaltarDudosos(area, 'rd');
     const L = [];
     Ds.forEach((D, i) => (D.sec || []).map(t => enLibro('rd', t)).filter(Boolean).forEach(t => L.push({ t, g: GRUPOS[i], D }))); // sin lo que se fue a las guías (libroguia.js)
     if (!L.length) { area.replaceChildren(h('p', { class: 'note', text: 'Todavía no hay pestañas.' })); return; }

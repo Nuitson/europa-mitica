@@ -1,0 +1,1291 @@
+{
+ "es" : true,
+ "fuente" : "«Art & Academe» (Atlas Games, 2008; © Trident, Inc. d/b/a Atlas Games)",
+ "sec" : [
+  {
+   "bloques" : [
+    {
+     "h" : "Capítulo uno: introducción"
+    },
+    {
+     "p" : "Bienvenido a Art & Academe, un suplemento para el juego de rol Ars Magica, quinta edición. Art & Academe describe con detalle el entorno intelectual y artístico de la Europa Mítica de principios del siglo XIII. Con este libro, los jugadores podrán incluir en su saga personajes académicos y artistas, y cosechar los frutos de las actividades intelectuales y creativas de esos personajes. Aquí encontrarás descripciones detalladas del sistema educativo de la clase académica y de las materias que abarca. Unas reglas adicionales darán a los personajes de tu saga acceso al saber filosófico y académico vigente en la época."
+    },
+    {
+     "p" : "Art & Academe ofrece una amplia gama de sugerencias para personajes compañeros: hombres de escuela, sanadores profesionales, artistas e intérpretes. Estos personajes se parecen a los magi en que tienen cosas que hacer en cada sesión (aventura) y formas significativas de desarrollarse con el tiempo (avance a largo plazo). Pero Art & Academe no está pensado exclusivamente para los compañeros; muchos de los sistemas de filosofía, medicina y arte pueden aplicarse al propio magus, dando al jugador intereses y ocupaciones adicionales para su personaje mago."
+    },
+    {
+     "p" : "Este libro comienza con una historia intelectual que recoge los principios básicos de la filosofía medieval y ofrece un «Quién es quién» de los filósofos medievales. En lugar de detallar a todos los pensadores medievales importantes, pretende explicar los conceptos relevantes para los filósofos académicos de 1220."
+    },
+    {
+     "p" : "A continuación viene una visión detallada de las Artes Liberales, las siete artes liberales que constituyen la base establecida de la educación medieval. Las Artes Liberales son el cimiento de los demás empeños eruditos, entre ellos la filosofía y la medicina. El capítulo sobre filosofía medieval describe la realidad tal como la percibían y explicaban los hombres más doctos de la época. El capítulo sobre medicina describe el cuerpo humano, su salud y sus enfermedades. Se explican las dolencias y sus curas, y se evalúan los distintos tipos de daño corporal. Después, Art & Academe detalla un sistema de filosofía experimental, una especie de magia «natural» que produce efectos maravillosos únicamente por el poder intrínseco de cada sujeto, y no por ninguna fuerza arcana o mágica."
+    },
+    {
+     "p" : "Todas estas ciencias académicas se aprenden en la escuela, y las instituciones educativas medievales se detallan en los capítulos seis y siete. La mayoría de los personajes instruidos provendrán de ellas: la omnipresente escuela parroquial, la recogida escuela monástica y las renombradas escuelas catedralicias. Se presentan también escuelas musulmanas y judías para personajes eruditos no cristianos. La cumbre de las instituciones del saber en el siglo XIII es la universidad, y Art & Academe explica la cultura y la vida de los hombres de escuela medievales. Se describen todas las universidades existentes en la Europa Mítica, con los detalles necesarios para que los personajes puedan relacionarse plenamente con ellas. Se ofrecen sugerencias para crear una saga centrada en las mayores universidades. Se dan reglas para los debates formales de los eruditos, que permitirán a tus personajes participar en esta esgrima verbal."
+    },
+    {
+     "p" : "Por último, aunque no menos importante, figura una descripción de los artistas medievales —maestros de las artes plásticas y escénicas— y unas reglas para determinar las cualidades estéticas de sus obras. Se incluyen reglas para seguir su ascenso a la fama, la riqueza y el poder. La vida de un personaje artista puede ser una aventura gloriosa, mientras va de un lado a otro de la Europa Mítica en busca de clientes y de lugares donde exhibir su obra. Se interesa por sus colegas y buscará sus obras para mejorar las suyas. Y a medida que gana renombre atrae la atención de las entidades místicas de la Europa Mítica, criaturas de otros mundos que aprecian la labor del artista tanto como las multitudes de espectadores mundanos. Aquí encontrarás al «maestro», un compañero mítico que puede insuflar dosis de poder mágico en sus creaciones artísticas."
+    },
+    {
+     "p" : "Los apéndices incluyen un «Quién es quién» de los filósofos más importantes para el siglo XIII, con sus obras más influyentes y un breve resumen de sus argumentos filosóficos. Se incluye también un glosario de términos, pensado como punto de apoyo para comprender los tortuosos caminos de los intelectuales medievales y de sus instituciones educativas."
+    },
+    {
+     "p" : "Los autores se han esforzado por que este libro se base en hechos históricos exactos y no anacrónicos para la época. Sin embargo, esos hechos son solo un trampolín para la imaginación de los autores, con la esperanza de ofrecer un suplemento con sabor propio y lleno de ideas para tu saga. Muchas materias académicas complejas se han reducido a su idea esencial y se han tratado someramente, para poner el énfasis en los aspectos míticos de esos temas. La historia en su conjunto se ha recorrido a vuelo de pájaro, en el mejor de los casos, para proporcionar un cimiento a tu juego y no un tratamiento histórico de ninguna materia académica en particular."
+    }
+   ],
+   "pags" : "6",
+   "n" : "Introducción: el libro",
+   "id" : "a-intro"
+  },
+  {
+   "pags" : "6-8",
+   "n" : "Trasfondo intelectual: Platón, Aristóteles y el neoplatonismo",
+   "id" : "a-fondo",
+   "bloques" : [
+    {
+     "h" : "Trasfondo intelectual"
+    },
+    {
+     "p" : "El pensamiento escolástico del siglo XIII se basa en la Antigüedad. Considerada en conjunto, la filosofía medieval —que en su sentido más amplio incluye todo el saber académico y todas las ramas del conocimiento— comienza con el filósofo griego Platón. A diferencia de sus contemporáneos, Platón siguió de manera constante un marco filosófico fijo para formar sus teorías, llegando a conclusiones mediante argumentos lógicos basados en premisas obtenidas de la experiencia, el pensamiento y la observación. La mayoría de los filósofos griegos trataban aspectos de la vida y de la conciencia de uno mismo. Hablaban de la virtud, por ejemplo, como una meta deseable y determinaban los modos en que un hombre podía hacerse virtuoso. Platón afirmó que la Virtud es en sí una cosa: una entidad incorpórea y externa que existe fuera de nuestra realidad. Según Platón, para que una cosa sea verdadera debe existir, o «ser». Su existencia debe ser eterna, sin principio ni fin, universal, siempre la misma y sin cambio, y conocida por la mente, existiendo fuera de los sentidos físicos. Así pues, antes de determinar si un hombre es virtuoso, hay que saber qué es en verdad la Virtud."
+    },
+    {
+     "p" : "Platón llamó a estas verdades externas formas o ideas, y el conjunto de todas ellas es lo que denomina sus universales. De todos los universales, la forma suprema es la forma del Bien. Platón describió la forma del Bien como el principio rector de todas las formas, estableciendo una teoría de la realidad en tres niveles. La forma del Bien crea y define todos los demás universales, conocidos colectivamente como el Intelecto, porque se perciben mediante la razón, y todos los universales juntos crean la realidad, que Platón llama el Alma, puesto que la realidad se percibe mediante los sentidos. Esta teoría tripartita del Bien — el Intelecto — el Alma será aceptada en general por los pensadores posteriores. Los universales son una piedra angular del pensamiento, la filosofía e incluso la teología medievales."
+    },
+    {
+     "p" : "Platón expresa todas estas ideas en el Timeo, su única obra disponible en la Edad Media. Al explicar la naturaleza del universo, Platón invirtió el argumento griego habitual sobre la existencia de su creador. En lugar de decir que, como el mundo es bello y bueno, debe de tener un creador, argumentó primero a favor de un creador bello y bueno, que justamente hace necesaria la formación de nuestra realidad mediante verdades universales. Siendo pagano, Platón no dio nombre a este creador, que según él existía antes del comienzo del mundo. Llamado sencillamente «el Artesano divino», este creador hizo el mundo casi como una única entidad viva, dotada de inteligencia y de alma. Esta creación a un tiempo física, mental y espiritual recibe el nombre de «Alma del Mundo». Esto se ajusta a su teoría triple, que queda como el Artesano divino — el Intelecto — el Alma del Mundo. Sostuvo que el alma del hombre es inmortal y puede regresar al Artesano divino ascendiendo desde el Alma del Mundo, a través del Intelecto, hasta el Artesano divino. Los escritores cristianos hallarán muchos temas similares entre la cosmología cristiana y la de Platón. También hallarán diferencias, que o bien ignorarán o bien sintetizarán en la teología cristiana. Por ejemplo, Platón sostiene que el alma, una vez vuelta al Artesano divino, regresa de nuevo a la realidad, el Alma del Mundo. La reencarnación masiva no forma parte del paradigma cristiano."
+    },
+    {
+     "p" : "Aristóteles, el mejor discípulo de Platón, discrepó de su maestro. Mientras Platón miraba siempre hacia arriba, combinando misticismo y racionalismo, Aristóteles miraba el mundo que lo rodeaba. Enseñó un sistema basado en la observación directa y el análisis lógico. En lugar de creer en universales externos, propuso propiedades internas de la realidad, creando categorías, diez características de las cosas de la realidad. Estas diez categorías son: cantidad, cualidad, relación, tiempo, lugar, postura, posesión, acción, pasión y una categoría más compleja llamada «sustancia». En lógica creó el sistema de silogismos, que consiste en pensar de la forma: si todos los A son B, y todos los B son C, entonces todos los A deben ser C. La lógica y las categorías de Aristóteles son especialmente importantes para el pensamiento intelectual medieval."
+    },
+    {
+     "c" : "Neoplatonismo"
+    },
+    {
+     "p" : "En el siglo III, el escritor Plotino reformuló las ideas místicas de Platón en una filosofía única, sistemática y espiritual. El Artesano divino de Platón era limitado por naturaleza, obligado a trabajar con los elementos que existían en el Caos antes de la creación, pero el «Uno» de Plotino era un verdadero creador, que modelaba la realidad a partir de la nada. En sus Enéadas, Plotino explicó la cosmología triple de Platón como el Uno — la Inteligencia — el Alma. El Uno emana o fluye hacia abajo, hacia el Alma, que puede trascender mediante la transmigración hasta volver al Uno. Los universales son pensamientos en la mente del Uno. Plotino seguía trazando una línea clara entre la realidad externa y la interna, afirmando que el Uno existía fuera de la realidad, como los universales de Platón y su Artesano divino."
+    },
+    {
+     "p" : "El neoplatonismo de Plotino proporcionó el fundamento intelectual para el desarrollo de la teología cristiana primitiva. El cristianismo primitivo no era uniforme; distintas sectas desarrollaron distintas teologías. Como el cristianismo se había convertido en la religión legal del Imperio romano, estas ideas diversas estaban vinculadas a facciones políticas diversas. Donde los emperadores deseaban unir el imperio, los teólogos deseaban unir la fe. No todos los primeros cristianos escribieron para unir la fe, pero muchos lo hicieron, sobre todo los más influyentes."
+    },
+    {
+     "p" : "Retórico de formación y escritor de principios del siglo V, san Agustín empleó el neoplatonismo en sus controversias intelectuales con otras sectas cristianas para demostrar lógicamente su interpretación del cristianismo. Su obra, como la de otros Padres de la Iglesia occidentales, es el fundamento de la teología cristiana del siglo XIII. Dios existe más allá de nuestros sentidos, de forma externa, pero no está alejado de su rebaño, una diferencia importante con respecto a Platón o Plotino. Ni el Artesano divino ni el Uno podían cruzar la línea entre la realidad externa y la interna (la nuestra). Dios puede, y lo hace, y sus milagros son muchos en el mundo de la Europa Mítica. La influencia de san Agustín no puede subestimarse. Además de a Platón y, en menor medida, a Aristóteles, Agustín recurrió a las Escrituras, entretejiéndolas con sus argumentos lógicos como verdad revelada por Dios. Su apoyo en la Biblia y sus argumentos lógicos basados en los mayores pensadores del pasado marcaron la pauta del desarrollo intelectual."
+    },
+    {
+     "p" : "Boecio continuó este tratamiento que combinaba el cristianismo con el neoplatonismo. Escritor prolífico y traductor de textos griegos, comentó extensamente las siete artes liberales. Su obra mayor, escrita mientras estaba preso por traición, es La consolación de la Filosofía, en la que la filosofía, personificada en la figura femenina de Philosophia, lo visita y le dice que no se angustie por su caída de la fortuna ni por su inminente ejecución. Ella ensalza las virtudes del conocimiento y colma de alabanzas a quien busca la inteligencia. La Consolación es sorprendentemente poco religiosa, lo que hizo que los medievales posteriores se preguntaran por el cristianismo de Boecio. Lejos de negar su fe, que había abrazado con firmeza, Boecio escribió La Consolación como una obra maestra poética, en la línea de Virgilio y Ovidio."
+    }
+   ]
+  },
+  {
+   "n" : "Las reformas de Carlomagno y la era de la traducción",
+   "pags" : "8-9",
+   "id" : "a-carlomagno",
+   "bloques" : [
+    {
+     "c" : "Las reformas educativas de Carlomagno"
+    },
+    {
+     "p" : "Los eruditos continuaron las tendencias filosóficas marcadas por san Agustín y Boecio. Los siglos VI a VIII se caracterizan por una filosofía siempre al servicio de ideas y premisas teológicas, y por un énfasis constante en la lógica para demostrar teorías religiosas y metafísicas. Los estudiantes aprendían con maestros individuales, muy al estilo del modelo de la Grecia antigua, en que un maestro instruía a varios discípulos, o incluso del esquema hermético de un parens que instruye a su filius. No era algo universal, y siguieron existiendo otros modelos de educación en algunas zonas (véase el capítulo seis: educación institucional), pero era la norma general. Los filósofos nunca se habrían dado a sí mismos tal título; eran hombres de Iglesia que debatían cuestiones teológicas como la predestinación frente al libre albedrío y si la Eucaristía se transformaba de verdad o solo simbólicamente en la sangre y el cuerpo de Cristo."
+    },
+    {
+     "p" : "A finales del siglo VIII, Carlomagno conoció a un erudito inglés, Alcuino de York, y le pidió que se uniera a su séquito real. Alcuino aceptó y se le encargó crear la Escuela Palatina de Carlomagno en Aquisgrán. Antes, a los niños nobles se les enseñaban la etiqueta cortesana y la táctica militar. Con la guía de Alcuino, se les enseñó además a leer, escribir y pensar de manera académica. Alcuino se convirtió en consejero de Carlomagno en materia de educación y lo ayudó a crear escuelas por todo su vasto imperio. Aunque él mismo nunca llegó a saber escribir, Carlomagno concedió gran importancia al saber. Su imperio funcionaba con el sistema de los «missi», con mensajes y edictos reales que se entregaban en los confines del imperio. Con el tiempo, los propios mensajeros pasaron a llamarse missi. El modelo de mensajeros de Carlomagno se derrumbó con su imperio, pero su modelo educativo se extendió por el norte de la Europa Mítica, copiado primero en las tierras francas y germánicas antes de propagarse a España e Inglaterra."
+    },
+    {
+     "c" : "La era de la traducción"
+    },
+    {
+     "p" : "El saber medieval recibió su siguiente gran cambio a finales del siglo X, con los esfuerzos de Gerberto de Aurillac, que después sería el papa Silvestre II. Erudito nacido en Francia que estudió en Barcelona, Córdoba y Sevilla, Gerberto conoció varios tratados científicos y académicos árabes, que tradujo al latín. Influido por este saber «extranjero», escribió obras revolucionarias sobre lógica y matemáticas. Introdujo el ábaco en Occidente, que facilitaba la aritmética complicada, aunque seguía usando numerales romanos y no empleaba el 0 en sus cálculos. Enseñando en Reims, sus esfuerzos avivaron un nuevo interés por los procedimientos teóricos de la filosofía, y sus discípulos continuaron su obra creando nuevas escuelas catedralicias por toda Francia y desarrollando aún más sus teorías. Los eruditos occidentales empezaron a apreciar las obras académicas de sus vecinos no cristianos."
+    },
+    {
+     "p" : "En el siglo XII, con la retirada de los árabes de parte de España y su completa derrota en Sicilia, el Occidente cristiano pasó a poseer grandes centros del saber árabe. Sus bibliotecas incluían traducciones árabes de obras griegas hasta entonces perdidas para los académicos cristianos, hambrientos de conocimiento, y las obras físicas básicas de Aristóteles, Ptolomeo, Euclides, Platón y Galeno, así como obras árabes originales de Averroes, Avempace y Rasis, entre otros. Traductores del siglo XII como Gerardo de Cremona y Adelardo de Bath ganaron fama y gratitud al producir versiones latinas de estas valiosas obras; a Gerardo se le atribuye la traducción de no menos de 70 tratados, y puso a disposición de Occidente algunas obras que no se habían visto allí en más de doce siglos."
+    },
+    {
+     "caja" : "Semilla de historia: los despojos de Gerberto",
+     "p" : [
+      "Gerberto de Aurillac fue un erudito tan prolífico que su genio asustaba a los supersticiosos lugareños, que daban por hecho que debía de estar aliado con el diablo para alcanzar un saber tan monumental. Cuenta la leyenda que también era un hechicero, aunque las investigaciones de diversos buscadores herméticos no han logrado verificarlo. Sin embargo, les interesan los tesoros que Gerberto supuestamente dejó. Según la leyenda, Gerberto robó un libro de magia a un hechicero sarraceno, del que extrajo varias de sus ideas. Se dice que también hizo una cabeza de oro que respondía «sí» o «no» a cualquier pregunta que se le hiciera. El libro, si existe, no es desde luego hermético, pues fue robado mucho antes de que la Orden de Hermes llegara a algún tipo de paz con los hechiceros árabes. Algunos afirman que la cabeza existe y que la usan los magi Verditius en las complicadas y oscuras iniciaciones de su Culto mistérico, aunque son rumores, como mucho. Los eruditos mundanos también sienten curiosidad por estos artefactos, y suponen que la cabeza de oro funciona mediante ciencias naturales ocultas. Tanto los personajes mundanos como los magi aguzarían sin duda el oído ante rumores que dijeran dónde se encuentran el libro robado o la cabeza de oro."
+     ]
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Escolares errantes"
+    },
+    {
+     "p" : "Con más maestros y más escuelas, la idea de aprender de un único maestro pasó de moda. ¿Para qué quedarse en Chartres cuando en Laon enseñaba un intelectual famoso? Los estudiantes iban de maestro en maestro, saciando su curiosidad y su apasionado afán de saber. Quizá el escolar errante más famoso sea Pedro Abelardo, cuyo agudo intelecto y su temperamento a menudo bilioso lo arrastraron de un maestro a otro. Abelardo nunca rehuyó la ocasión de discutir con sus maestros y se hizo famoso por mostrar sus errores en tratados persuasivos y de una brillantez deslumbrante. Su obra académica a veces se olvida, sin embargo, pues su buen nombre quedó manchado por la herejía y por su escandalosa relación amorosa con su joven alumna, Eloísa."
+    },
+    {
+     "p" : "Como resultado de su mayor interés por el trivium, los hombres de escuela medievales que leían con atención los textos antiguos y patrísticos descubrieron varias contradicciones. Su pensamiento especulativo, unido a la observación personal, condujo a soluciones innovadoras a las cuestiones sobre el hombre, Dios y la naturaleza. Este reciente ingenio, basado en la sabiduría clásica, llevó a Bernardo de Chartres a escribir: «Somos enanos a hombros de gigantes». La analogía es que los eruditos del siglo XIII pueden ver más lejos, pues aunque quizá no sean intelectualmente iguales a los antiguos, apoyar el conocimiento reciente en la sabiduría del pasado conduce a una mayor comprensión."
+    },
+    {
+     "c" : "El método escolástico"
+    },
+    {
+     "p" : "El método y la manera en que los intelectuales medievales piensan, enseñan y argumentan se llama «escolástica», un término contemporáneo usado para distinguir su tipo de intelectualismo del de los griegos de la Antigüedad. Acuñado a partir del latín «scholasticus» (plural: «scholastici»), que designaba al maestro principal de una escuela, el método escolástico procede del intenso énfasis puesto en la dialéctica en la Alta Edad Media. La escolástica está conformada por dos factores: argumentos racionales y lógicos basados en la razón, y una clara distinción entre filosofía y teología."
+    },
+    {
+     "p" : "Procedente de san Agustín y de los demás Padres de la Iglesia, que sintetizaron los escritos paganos en el pensamiento cristiano afirmando que Dios había concedido a Platón y Aristóteles sus ideas, la escolástica es un intento continuo de expresar la realidad en términos razonables y cristianos. La razón en sí es loable, y las verdades de Dios pueden entenderse racionalmente para acrecentar la fe del pensador. Las materias filosóficas están siempre subordinadas a las teológicas, y es difícil encontrar una discusión puramente filosófica que no esté envuelta de algún modo en la teología cristiana. Los escolásticos tienen en gran estima a los escritores anteriores —Platón, Aristóteles y los Padres de la Iglesia en especial— y forman sus propios argumentos a partir de los de ellos. Creen que Dios tiene una sola verdad y que, siguiendo con el pensamiento, la discusión y la comprensión lógica de la teología, pueden alcanzar ese entendimiento."
+    },
+    {
+     "p" : "La escolástica fue duramente condenada en el siglo XII por escritores místicos, eclesiásticos que preferían escribir sobre la contemplación espiritual de Dios. Afirmaban que los escolásticos elevaban la filosofía por encima de la teología y colocaban la razón por encima de la revelación. Ciertos críticos herméticos sostienen que los escolásticos anteponen su adhesión a la autoridad a su razonamiento individual y que han confundido por completo la filosofía pura con la teología. Estas críticas tienen, desde luego, un grano de verdad, pero en conjunto son demasiado severas. Mediante la lógica y la dialéctica, los escolásticos se esfuerzan por ofrecer una demostración filosófica razonable que explique la realidad dentro del marco de la teología cristiana, sin refutar ninguna de las verdades ya expresadas por las autoridades."
+    },
+    {
+     "c" : "El Nuevo Aristóteles"
+    },
+    {
+     "p" : "Antes del siglo XII, las únicas copias de Aristóteles en latín que se conservaban eran sus Categorías y Sobre la interpretación, ambas obras de lógica, traducidas y comentadas por Boecio. Aunque bastaban para transmitir la lógica y los silogismos de Aristóteles, solo las mentes más capaces lograban utilizarlas con eficacia. A partir de 1150 aproximadamente, un puñado de eruditos tradujo las demás obras de Aristóteles, filtradas por las agudas mentes y los comentarios de eruditos árabes y judíos, y se difundieron con rapidez por el occidente de la Europa Mítica. Estas obras, entre ellas los Primeros analíticos, los Segundos analíticos, los Tópicos, las Refutaciones sofísticas, la Física, la Metafísica y De anima (Sobre el alma), reunidas, reciben el nombre de «Nuevo Aristóteles». El Nuevo Aristóteles aclaró mucho los silogismos y su método lógico. Aristóteles afirmaba que un erudito solo sabe algo si conoce los principios de esa cosa y la razón de su existencia. En segundo lugar, Aristóteles ofreció un nuevo enfoque para verificar el conocimiento de una cosa. El pensador ha de descubrir verdades exactas sobre una cosa concreta que luego se apliquen al grupo general, y después asegurarse de que esas verdades son exactas cuando se aplican del grupo a lo concreto."
+    },
+    {
+     "p" : "Aunque la subrayó Aristóteles, llamado «el Filósofo», la observación personal por sí sola no garantiza la verdad. La observación debe apoyarse en argumentos razonables, basados en la Antigüedad y extrapolados por los contemporáneos. Todos coinciden en que los sentidos son demasiado susceptibles a la desinformación y a la ilusión para ser absolutamente fiables. Pero los filósofos no rechazan los sentidos. Lejos de ello, solo exigen que estén respaldados por argumentos definidos racionalmente que incorporen las ideas de los célebres escritos filosóficos paganos y cristianos."
+    },
+    {
+     "p" : "Este nuevo cuerpo de conocimiento ha tenido un profundo efecto en las siete artes liberales y en los hombres que las estudian. El cambio más profundo es el intento de la logica nova (lógica nueva) de sustituir a la logica vetus (lógica antigua) en las escuelas medievales, aunque cada una de las artes liberales se ve afectada en cierta medida. Algunos hombres de escuela son conservadores y se resisten a introducir cambios importantes en el plan de estudios de una escuela. Y el Nuevo Aristóteles no es aceptado por todos los eruditos. En 1220, la Universidad de París ha prohibido enseñar cualquier parte del Nuevo Aristóteles, aunque existen copias de sus obras traducidas. Los cambios concretos que el Nuevo Aristóteles produce en las distintas artes liberales se tratan en el capítulo siguiente."
+    }
+   ],
+   "pags" : "9-10",
+   "n" : "Escolares errantes, escolástica y el Nuevo Aristóteles",
+   "id" : "a-escolastica"
+  },
+  {
+   "n" : "Societates herméticas: el Liceo y el Collegium",
+   "pags" : "10",
+   "id" : "a-societas",
+   "bloques" : [
+    {
+     "h" : "Societas hermética: el Liceo"
+    },
+    {
+     "p" : "El Liceo consta de unos ocho miembros, todavía dirigidos por Venatus Trianomae, que lleva ochenta años desde su Desafío. Apenas se reúnen, debido a su amplia dispersión geográfica, principalmente por los Tribunales meridionales de la Orden, pero se escriben con avidez y componen sus correspondencias en volúmenes que se copian para los nuevos miembros del grupo (véanse las reglas sobre Correspondencias en Covenants, p. 90). Varios miembros del Liceo asisten con regularidad a una universidad —y Venatus aún enseña en una—. A pesar de la insistencia de Aristóteles en la filosofía teórica, práctica y productiva, el Liceo se concentra solo en la primera y promueve activamente el racionalismo mediante el Nuevo Aristóteles y las siete artes liberales. Creen que Bonisagus, como Aristóteles, fue divinamente inspirado y que los avances herméticos que empujan los límites de la Teoría Mágica son innecesarios —Bonisagus previó todas las facetas del mundo cuando ideó la Teoría Mágica, aunque las aplicaciones más arcanas de su teoría aún deben ser reveladas—."
+    },
+    {
+     "p" : [
+      "Cuando los personajes dan por casualidad con un libro raro (quizá uno de los diálogos perdidos de Aristóteles), reciben la visita de Antimedes de Tytalus, miembro del Liceo. Quiere copiar el tomo, pero se niega a ofrecer pago alguno, pues cree que es bueno para todos que vuelva a circular en los círculos académicos. Lo sospechoso, sin embargo, es cómo se enteró de que tenían el libro. La manera en que traten la petición de Antimedes determinará si consiguen un aliado o un enemigo. El Liceo podría resultar útil para una alianza joven por su acceso tanto al conocimiento mundano como al arcano, pero tiene también contactos suficientes para causarles serios problemas."
+     ],
+     "caja" : "Semilla de historia: la exigencia del académico"
+    },
+    {
+     "h" : "Societas hermética: el Collegium"
+    },
+    {
+     "p" : "El Collegium es una societas hermética —un grupo de magi de distintas Casas que comparten un interés común por las ciencias académicas, en particular la Philosophiae—. Se dedican a poner a prueba la naturaleza del mundo tal como la revela la aplicación de la magia, y desean fomentar una mayor comprensión de la filosofía y la tecnología en toda la Orden. Buscan ampliar los límites de la Teoría Hermética mediante la experimentación —en palabras de Xenophon, se dedican a «explorar la asombrosa complejidad del mundo emanado»— y a menudo son entusiastas empirici (véase el capítulo cinco: filosofía experimental). Es probable que la Orden del Gallo Verde (véase The Mysteries, Revised Edition) cuente con al menos un miembro del Collegium."
+    },
+    {
+     "p" : "Hay una docena de miembros activos y un número indeterminado de miembros inactivos que reaparecen de vez en cuando con nuevos resultados. No tienen un líder formal, pero se elige a un secretario por un mandato de diez años para organizar los simposios, las reuniones oficiales del Collegium. El propósito de los simposios es intercambiar los resultados de las investigaciones de los miembros, y asisten a ellos de la mitad a dos tercios de los miembros activos de la societas. Estos simposios suelen celebrarse en una ciudad de los Tribunales de Normandía, de Provenza o del Rin, que son las regiones donde reside la mayoría del Collegium. A menudo el secretario alquila una sala a una universidad o escuela catedralicia, y se invita a ciertos estudiantes o maestros a asistir al menos a una parte del acto."
+    },
+    {
+     "caja" : "Semilla de historia: una biblioteca viviente",
+     "p" : [
+      "Borbygus de Verditius lleva años escribiéndose con un erudito (aliado de la alianza) al que anima en sus investigaciones, aunque el erudito ignora que Borbygus es un magus. Borbygus —miembro del Collegium— invita al erudito a un coloquio para conocer a otros académicos destacados. Por desgracia para los eruditos, acaban de pasar a formar parte de la nueva colección de realia del magus (véase Covenants, p. 102), una colección de «objetos» que sustituye a una biblioteca (en este caso, de Intellego). Borbygus pretende mantener a los eruditos confinados mágicamente hasta reunir una colección lo bastante grande para completar sus estudios, y está seguro de que será la envidia de sus pares."
+     ]
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "El panorama intelectual hermético"
+    },
+    {
+     "p" : "Al desarrollar la magia hermética, Bonisagus no intentó sintetizar la naturaleza de la magia ni sus causas con las filosofías racionales académicas que explican la realidad. Aun así, la magia hermética está muy arraigada en la tradición académica, con su tratamiento sistemático de la teoría y su énfasis en el estudio, la investigación, la experimentación y el registro del saber. Esto contrasta con fuerza con los días previos a Hermes, cuando la magia era con más frecuencia una experiencia religiosa o mística basada en la revelación personal, y el conocimiento se transmitía a menudo de forma oral en lugar de registrarse para la posteridad. Bonisagus estaba muy interesado en el lenguaje: analizó y deconstruyó las fórmulas dialécticas de los rituales latinos del Culto de Mercurio y las sintetizó con las de otros cultos mágicos paganos. Al leer su tratado original resulta evidente que Bonisagus había leído el Timeo y era capaz de comprender el sistema lógico de Aristóteles. No dio más peso a uno que a otro, y se limitó a tomar fragmentos de ambos autores para explicar su teoría de la magia."
+    },
+    {
+     "p" : "Bonisagus escribía de forma tortuosa, empleando ejemplos gnósticos y otros alegóricos para aclarar los puntos más sutiles de la magia hermética. Ciertos pasajes sugieren que creía que Platón había explicado a la perfección la creación y que una mejor comprensión de la creación platónica llevaría a una mejor comprensión de la magia. Otros pasajes implican el punto de vista opuesto: que las categorías de Aristóteles son una forma mejor de entender la magia y que solo dominando el método de Aristóteles puede alcanzarse una comprensión más profunda de ella. Los debates escolásticos del siglo X entre universales y categorías pasaron a la Orden de Hermes, donde un puñado de magi de inclinación académica discutieron la misma distinción a propósito de la teoría mágica de Bonisagus."
+    },
+    {
+     "p" : "La postura platónica fue defendida por una societas hermética llamada Collegium, fundada por Xenophon de Bonisagus. Xenophon opinaba que el Fundador había cometido una injusticia con la Orden al despojar la Teoría Hermética de todo salvo lo esencial. Opinaba (y otros coincidían) que la magia hermética se centraba demasiado en la práctica y no hacía ningún intento de investigar ni de explicar la naturaleza de la magia ni su origen. El Collegium buscó entre las enseñanzas de Plotino y Boecio algún atisbo sobre cuestiones tan graves, y realizó sus propios experimentos para investigar la naturaleza y la fuente de la magia."
+    },
+    {
+     "p" : "Venatus era un magus del Collegium del linaje de Trianoma y había descubierto el Nuevo Aristóteles en la Universidad de Bolonia, antes de que su Don Silencioso se manifestara. Sin embargo, pronto comprobó que la societas no estaba dispuesta a considerar el pensamiento puro como camino hacia la comprensión, y fue ridiculizado abiertamente por su postura aristotélica de que la experiencia no sustituye a la razón. El Collegium simplemente no estaba dispuesto a abandonar su paradigma filosófico en favor del racionalismo. Entre muchas amargas recriminaciones, Venatus (y unos pocos magi jóvenes de ideas afines) se separó del Collegium para formar el Liceo, una nueva societas que tomó su nombre de la célebre escuela de Aristóteles."
+    },
+    {
+     "p" : "Los debates entre el Liceo racionalista y el Collegium empirista resultaron intrigantes al principio y muchos magi herméticos los disfrutaron. Los fundamentalistas de ambos bandos, sin embargo, se tomaron el debate filosófico de forma mucho más personal, empeñándose en tener razón y en demostrar que los otros se equivocaban. Esta pasión hizo los debates desagradables para los miembros de la Orden en general, y muchos hicieron caso omiso de los intercambios injuriosos entre ambos bandos. En 1220 las dos facciones siguen existiendo, cada una intentando ampliar la magia hermética mediante avances académicos concretos y, al mismo tiempo, denigrando al bando contrario."
+    },
+    {
+     "h" : "La magia hermética y los avances filosóficos"
+    },
+    {
+     "p" : "Que Bonisagus utilizara a Platón o a Aristóteles como modelo lógico de la teoría mágica depende por completo de tu saga. Aunque escribió antes del período escolástico, la educación de Bonisagus incluyó a Aristóteles y a Platón, así como a otros autores clásicos. Como compañía, podéis decidir que Bonisagus siguió a Aristóteles y que sintetizar el Nuevo Aristóteles con la Teoría Mágica sería un Avance menor, según las reglas de investigación original sugeridas en Houses of Hermes: True Lineages, p. 26. O bien, si Bonisagus modeló la Teoría Mágica sobre los universales platónicos, tal Avance exigiría sintetizar con la Teoría Mágica las obras de Platón recién halladas. Esto sería más difícil, pues la mayoría de las obras de Platón no se redescubrirán hasta dentro de doscientos años (históricamente, en el siglo XV). Podéis decidir que la Teoría Mágica y las teorías académicas, platónicas y aristotélicas, no afectarán en lo más mínimo a la magia hermética. Paradójicamente, podéis decidir que ambas podrían afectar a la magia hermética: que tanto la Teoría Mágica aristotélica como la platónica son Avances posibles. Tal suceso avivaría los debates entre el Collegium y el Liceo, echando leña al fuego para demostrar qué filósofo influyó más en el fundador."
+    },
+    {
+     "p" : "Intentar crear la Teoría Mágica aristotélica como Avance exigiría que el magus experimentara con cualquier combinación de Formas herméticas e Intellego, pues Aristóteles insiste mucho en conocer una materia. La Teoría Mágica platónica exigiría que el magus experimentara con cualquier Técnica y con las cuatro Formas elementales (Auram, Aquam, Ignem, Terram), pues Platón es tajante respecto a los elementos constitutivos de la realidad. Una vez incorporada debidamente, cualquiera de las dos versiones del Avance —Teoría Mágica aristotélica o Teoría Mágica platónica— permitiría a un personaje magus sumar su puntuación en Artes Liberales a sus Totales de Laboratorio y a sus totales de lanzamiento de hechizos formulares."
+    },
+    {
+     "p" : "Cuando se produce un Avance así, el investigador puede difundir su descubrimiento mediante un tractatus escrito que describa la Teoría Mágica mejorada. Un tractatus así permitirá a cualquier lector incorporar el Avance menor a su propio trabajo de laboratorio."
+    }
+   ],
+   "id" : "a-paisaje",
+   "pags" : "11",
+   "n" : "El panorama intelectual hermético"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Capítulo dos: Artes Liberales"
+    },
+    {
+     "p" : "La tradición medieval de dividir la educación formal en siete artes liberales procede del método romano clásico. Al mantener esta división tradicional, tanto Boecio como Marciano Capela la fijaron en la mente y en los planes de estudio de los eruditos medievales. El trivium (gramática, retórica y lógica) y el quadrivium (aritmética, geometría, música y astrología) son las dos divisiones principales: el trivium se ocupa esencialmente de las palabras y el quadrivium de las matemáticas. A los estudiantes se les enseñan las materias del trivium antes de avanzar a los temas del quadrivium. El siglo XII vio un mayor énfasis en la gramática y la retórica, que proporcionaron una sólida base literaria a los eruditos del siglo XIII."
+    },
+    {
+     "p" : "Esta sección amplía la información sobre las Artes Liberales que aparece en ArM5 (p. 62), desarrollándola y explicándola con la mínima repetición."
+    },
+    {
+     "p" : [
+      "Este capítulo contiene dos Virtudes nuevas, ambas útiles sobre todo para personajes académicos.",
+      "Entrenamiento aristotélico",
+      "General, Menor",
+      "El personaje está formado en el Nuevo Aristóteles: recibió su instrucción de un maestro que empleaba los textos de Aristóteles recién traducidos con preferencia al plan de estudios habitual. El personaje obtiene un bonificador de +1 en las tiradas de Artes Liberales de gramática, lógica y retórica, así como un bonificador de +1 al calcular los Totales de Disputatio. Un magus con esta Virtud puede sumar +1 a sus Totales de Laboratorio si intenta sintetizar el Nuevo Aristóteles con la Teoría Mágica (véase el capítulo uno: la magia hermética y los avances filosóficos). Esta Virtud es compatible con Maña con Artes Liberales.",
+      "Concentración académica (materia)",
+      "General, Menor",
+      "El personaje se ha concentrado en una de las siete materias de las Artes Liberales, con preferencia sobre las otras seis. Puede sumar +3 a su puntuación de Artes Liberales para esa materia. Sin embargo, debe restar 1 a las tiradas y totales de Artes Liberales de las materias en las que no se concentró. Incluye el bono y la penalización en todos los totales en que se use Artes Liberales, incluida la escritura de libros. Esta Virtud es incompatible con la Virtud Maña con Artes Liberales. Maña con Artes Liberales significa que el personaje es especialmente diestro en las siete artes liberales, mientras que Concentración académica significa que el personaje se centró en una de ellas con preferencia sobre las demás.",
+      "Con la aprobación de la compañía, esta Virtud podría extenderse a Philosophiae. No se permite para ninguna otra Habilidad aparte de Artes Liberales y Philosophiae."
+     ],
+     "caja" : "Nuevas Virtudes"
+    }
+   ],
+   "n" : "Artes Liberales y sus nuevas Virtudes",
+   "pags" : "12",
+   "id" : "a-artes"
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Gramática"
+    },
+    {
+     "p" : "La gramática es la primera materia que se enseña en la educación formal, normalmente a estudiantes de corta edad. Además de las destrezas básicas de leer y escribir, la gramática es también el estudio y la apreciación de la literatura clásica. Este es el cimiento de la instrucción académica, y los maestros occidentales incluyen en su plan de estudios ejemplos de vida cristiana correcta. Los dos autores de referencia para enseñar gramática, Donato y Prisciano, usan los clásicos latinos como ejemplos de construcción gramatical excelente. Sin embargo, este gusto por los autores clásicos va decayendo en el siglo XIII, y las antologías sustituyen a los autores originales. Una antología emplea fragmentos de los versos del autor original, pero parafrasea y glosa amplias secciones del texto."
+    },
+    {
+     "p" : "Alejándose aún más de los clásicos, Eberardo de Béthune y Alejandro de Villedieu escribieron de forma independiente gramáticas con un nuevo tipo de instrucción, una gramática métrica basada en poemas latinos. Escritas hacia finales del siglo XII, estas nuevas gramáticas ofrecen una instrucción más fácil para el estudiante novel que los antiguos clásicos. Otros gramáticos siguen esta tendencia, y esta nueva ola de enseñanza gramatical apenas empieza a entrar en las instituciones educativas en 1220. Históricamente, a mediados de siglo estas nuevas gramáticas sustituirán a los autores clásicos en muchas instituciones educativas del norte."
+    },
+    {
+     "p" : "Los gramáticos buscan siempre nuevas fuentes de material de lectura adecuado para sus estudiantes. Fábulas, folclore local y proverbios bíblicos se recopilan como «lectores», textos sencillos que los estudiantes más jóvenes pueden usar para practicar la lectura. Los maestros han comprobado que a sus alumnos les interesan más los cuentos locales que los que son comunes a toda la Europa Mítica, y están dispuestos a investigar por su cuenta para encontrar esas historias. Esto suele implicar recorrer el campo, visitando aldeas y posadas de camino, siempre con la esperanza de oír una historia nueva para su creciente colección. Los rumores sobre un grupo de eruditos que viven en una torre remota bien podrían impulsar a un gramático curioso a visitarlos."
+    },
+    {
+     "p" : "Además de los textos básicos y los lectores, los gramáticos escriben vocabularios (latín: vocabularii) y diccionarios (latín: dictionarii) para ayudar a sus estudiantes. Ambos términos se refieren al mismo tipo de texto, uno que explica términos latinos complicados con palabras y frases más fáciles. Algunos diccionarios llegan a traducir términos latinos a la lengua vernácula, como un diccionario de idiomas moderno. En términos de juego, los diccionarios equivalen a tractatus, y la Habilidad correspondiente es Latín."
+    },
+    {
+     "p" : "El Nuevo Aristóteles ha dado lugar a un nuevo tipo de gramática, llamada gramática especulativa, muy influida por las ideas de la lógica y la dialéctica. Según sus practicantes, la gramática es un espejo de estructuras universales que, estudiadas como es debido, llevan a comprender la naturaleza del pensamiento y, en última instancia, la del ser. La gramática especulativa pretende imitar la estructura divina que el Creador puso en todas Sus obras."
+    },
+    {
+     "c" : "Retórica"
+    },
+    {
+     "p" : "La retórica es la ordenación inteligente de frases y hechos para formar un argumento persuasivo. Alabada en las escuelas filosóficas griegas y en el senado romano, la retórica ocupa un lugar prestigioso entre las siete artes liberales. Herramienta de oradores y abogados, la retórica hacía rico y famoso a un hombre en tiempos pasados. En la Edad Media, la retórica ha perdido la función política que tenía en el Imperio romano. Ahora se usa para redactar documentos formales y como base de los debates verbales de los eruditos medievales."
+    },
+    {
+     "p" : "Cicerón es la autoridad, con su De inventione y su Ad Herennium. De inventione se centra en la política y en cómo se practica correctamente la retórica en el ámbito político. Ad Herennium se centra en los estilos de argumentación y su elocución. (En la Europa Mítica, Ad Herennium es de Cicerón, pues todos en 1220 aceptaban su autoría. En el mundo real se sabe que es de otro escritor, anónimo.) La gran demanda de documentos escritos —epístolas, testamentos, concesiones de tierras, decretos papales, correspondencia y registros de herencias— ha dado lugar al arte de escribir cartas, llamado ars dictaminis, y al arte de redactar documentos, ars dictandi. Ambas artes emplean estilos de composición formalizados para la correcta construcción de un documento, con introducciones, cuerpos y cierres estilizados. Con el aumento de los litigios seculares, la redacción exacta de un documento es especialmente importante. Las reglas de etiqueta cultural, cada vez más elaboradas, exigen también que las cartas y la correspondencia se ajusten a patrones formales. A veces ocurre que se pide al retórico que compuso una carta que también la entregue. Si se le encarga escribir la carta para un superior, es natural que el mismo hombre sea de confianza suficiente para llevarla. Los académicos y los eclesiásticos suelen viajar con más facilidad que otros, pues su condición de clérigos les ofrece cierta protección."
+    },
+    {
+     "caja" : "Semilla de historia: los Hijos de los Pedros, filii petrorum",
+     "p" : [
+      "Los Hijos de los Pedros son un grupo de gramáticos especulativos del norte que se proclaman superiores a los demás maestros académicos, insistiendo en que su método gramatical está más cerca y es más querido de Dios y debería enseñarse en exclusiva. Basan sus estudios en las diversas maneras, o modos, del lenguaje. Son un grupo pequeño, que ha fundado su teoría en dos eruditos de finales del siglo XII (Pedro Helias y Pedro Hispano). Están muy unidos, son discutidores y firmes en sus opiniones. Son además expertos disputadores, y hasta ahora han ganado todas las disputationes en que se han puesto en cuestión sus nociones.",
+      "Los pensadores herméticos se preguntan si son ciertas las afirmaciones de los Hijos de los Pedros, es decir, que sus consideraciones especulativas sobre el lenguaje reflejan una comprensión más completa de la realidad. Los Hijos han sido influidos por el Nuevo Aristóteles. Leer una summa o un tractatus escrito por uno de ellos concederá Puntos de Avance a un magus que intente sintetizar el Nuevo Aristóteles con la Teoría Mágica, 1 punto por summa o tractatus leído. Acceder a esos libros es difícil, por la mentalidad restrictiva del grupo.",
+      "En conjunto, sin embargo, los Hijos de los Pedros se equivocan. Su teoría refleja solo las propiedades gramaticales del latín, y cada teorema individual no se corresponde necesariamente con otra lengua ni con la propia realidad. Su jactancia los ha llevado al orgullo, y Satanás ha «recompensado» en secreto al grupo con la capacidad de ganar muchas de sus disputationes. Un grupo de tentadores demoníacos, especialmente comisionado (véase Realms of Power: The Infernal, p. 43), ha sido enviado a acompañar clandestinamente a los miembros más renombrados; cada demonio tiene el poder de otorgar a quien lo recibe una Virtud Maña con Artes Liberales con mácula infernal, que suele bastar para que el beneficiario gane su disputa."
+     ]
+    }
+   ],
+   "n" : "Gramática y retórica",
+   "pags" : "12-13",
+   "id" : "a-gramatica"
+  },
+  {
+   "n" : "Predicación",
+   "pags" : "13-14",
+   "id" : "a-predicacion",
+   "bloques" : [
+    {
+     "c" : "Predicación"
+    },
+    {
+     "p" : "La retórica tuvo un profundo efecto en los primeros Padres de la Iglesia, especialmente en san Agustín, que usó estilos argumentativos como forma de predicar. En el siglo XIII existen varios textos que desarrollan estas ideas y muestran al predicador cómo influir con más eficacia en su auditorio. Los libros sobre predicación son populares entre la nueva orden mendicante, los dominicos, a quienes se ha encomendado enseñar la fe cristiana a los laicos."
+    },
+    {
+     "p" : "Predicación es una Habilidad de Profesión (Tipo) que los personajes pueden usar para influir emocionalmente en un auditorio. También puede servir como herramienta educativa, enseñando a quien escucha diversos aspectos de su fe religiosa. En 1220, la predicación es casi exclusivamente dominio de los frailes dominicos. Esta clase de predicación no se da en la iglesia, donde los párrocos dirigen la misa y pronuncian sermones en latín. Para que sea eficaz, el auditorio debe tener una puntuación de al menos 4 en una Lengua viva para entender el sermón del predicador."
+    },
+    {
+     "p" : "Los predicadores pueden influir en las emociones de un auditorio para inducir en el grupo una conducta o un curso de acción concretos. Para ello, el personaje pronuncia un sermón, tras el cual el jugador hace una tirada de Comunicación + Predicación + dado de estrés contra un Factor de Dificultad de 12. Si tiene éxito al predicar a un grupo, el grupo seguirá las instrucciones del predicador durante un tiempo limitado. Un fallo significa que el grupo escucha pero no actúa, y una pifia en la tirada significa que el grupo reacciona mal ante el predicador, quizá incluso expulsándolo del lugar. La conducta ha de ser una que el grupo pudiera practicar por su propia voluntad: seguir doctrinas religiosas, no comer carne el Viernes Santo o viajar a una tierra lejana para combatir a los enemigos paganos de Dios. El narrador debería aumentar el Factor de Dificultad para conductas o acciones que parezcan contrarias a los principios de la religión del predicador. El grupo no puede ser mayor que la puntuación de Liderazgo del personaje multiplicada por diez."
+    },
+    {
+     "f" : "Pronunciar un sermón: Comunicación + Predicación + dado de estrés contra 12"
+    },
+    {
+     "p" : "Un personaje predicador también puede instruir a quienes lo escuchan, enseñándoles Teología. Los oyentes deben asistir a los sermones semanales predicados durante una estación entera para recibir instrucción de este modo. Quienes asisten reciben 1 punto de experiencia en Teología, además de los demás puntos de experiencia a los que puedan tener derecho por sus actividades estacionales, aunque esto no puede elevar su puntuación por encima de la del predicador."
+    },
+    {
+     "p" : [
+      "Un párroco local empieza a preocuparse por la intensa predicación de un nuevo fraile dominico, temiendo que sus sermones suenen extraños. En lugar de ensalzar las virtudes cristianas, el fraile predica sobre la lealtad y sobre el deber de los oyentes de informarle de cualquier pensador herético de la zona. Sabiendo que en una torre cercana vive un grupo de extraños eruditos, el párroco teme que el dominico se haga una idea equivocada de ellos.",
+      "Los eruditos son magi, que mantienen una relación agradable con el párroco y con la aldea. El nuevo fraile podría estropearla. Si oye hablar de ellos, exigirá visitarlos, revisar los libros que tengan e interrogar extensamente a sus sirvientes. El párroco teme que esto perturbe la amistad entre ellos y su rebaño. Los vehementes sermones del fraile podrían incluso empujar a los aldeanos a la agresión. El fraile parece tener un mando sobrenatural sobre los aldeanos cuando habla.",
+      "En efecto, puede que el fraile esté poseído por un demonio para usar su predicación autorizada con malos fines. ¿Podrán los personajes jugadores descubrir al controlador infernal y salvar al fraile junto con ellos mismos, o caerán víctimas del taimado plan del demonio? Aún más difícil: puede que el fraile sea piadoso, sincero y algo excesivamente celoso, pero esté por completo libre de influencia infernal."
+     ],
+     "caja" : "Semilla de historia: una voz autorizada"
+    }
+   ]
+  },
+  {
+   "n" : "Lógica y aritmética (con Leonardo de Pisa)",
+   "pags" : "14-15",
+   "id" : "a-aritmetica",
+   "bloques" : [
+    {
+     "c" : "Lógica"
+    },
+    {
+     "p" : "También llamada «dialéctica», la lógica es un método de razonamiento, de construir enunciados verdaderos a partir de verdades previamente reveladas y de discernir el razonamiento verdadero del falso. Hay dos tipos de lógica. Al igual que las diversas partes de la oración, los maestros medievales descomponen la lógica en diversas partes de los argumentos y del pensamiento. Además del silogismo y la causalidad, la instrucción en lógica enseña a los estudiantes sobre definiciones, divisiones, homónimos, modos, figuras del lenguaje y razonamiento probable. La lógica formal es la aplicación práctica de los silogismos y otros razonamientos lógicos, y la lógica teórica es el empleo de deliberaciones razonables sobre la física y la metafísica. Las Artes Liberales solo enseñan la lógica formal, estableciendo una clara distinción entre los dos tipos, y dejan la segunda para los filósofos y teólogos."
+    },
+    {
+     "p" : "Las autoridades usadas antes del redescubrimiento de Aristóteles —Boecio y Porfirio— enseñan solo lógica formal. Con la afluencia de obras traducidas a mediados del siglo XII, Aristóteles sustituyó a las autoridades anteriores como lógico preeminente. Aunque no hace la misma distinción que Boecio y Porfirio, Aristóteles sigue viendo la lógica como una mera herramienta útil para la especulación metafísica. A pesar de ello, las obras de Aristóteles sobre lógica superan con mucho a las de otros. La logica nova, la lógica nueva, ofrece una comprensión más completa tanto de la causalidad como de los silogismos. La enseñanza incompleta de la logica vetus, la lógica antigua, llevó a interpretaciones erróneas. Aunque la metafísica lógica de Aristóteles es poco ortodoxa y la Iglesia la discute, su tratamiento de la lógica formal es aceptado sin reservas en las instituciones educativas medievales. Esto no significa que todos los maestros de 1220 usen el Nuevo Aristóteles, sino que la mayoría de los académicos coinciden en que el Filósofo es la autoridad en lógica."
+    },
+    {
+     "c" : "Aritmética"
+    },
+    {
+     "p" : "Según los escolásticos, la aritmética es superior a los otros tres campos del quadrivium porque los otros tres dependen de ella como fundamento. La aritmética académica solo se ocupa marginalmente de las matemáticas de cálculo, que deja a los contables y a los mercaderes. En cambio, la aritmética escolástica se centra en la teoría de números: la división de los números en pares e impares, perfectos y primos, planos y sólidos. Muy teórica, no se adentra por completo en el misticismo numérico, que practican los cabalistas judíos y ciertos Cultos mistéricos de la Orden de Hermes, aunque esta distinción es a veces difícil de hallar."
+    },
+    {
+     "p" : "La aritmética se basa en el De Arithmetica de Boecio y se apoya mucho en el Heptateuchon del siglo XII, una compilación de Thierry de Chartres de Ptolomeo, Aristóteles, Euclides y las famosas enciclopedias de Isidoro de Sevilla y Casiodoro. Los números son ordenados, definibles y concretos, y sirven de ejemplo a las demás artes liberales, cuyas suposiciones y teorías deberían ser igual de regulares. Muchos números tienen atributos superiores. El 6 es un número perfecto porque puede dividirse entre 1, 2 y 3, cuya suma también da 6. Otros números perfectos son el 28, el 496 y el 8.128. Los números pares e impares pueden clasificarse además en números pares pares y números pares impares. Un número par par es aquel cuyos factores son todos números pares (16), mientras que un número par impar contiene factores pares e impares (14)."
+    },
+    {
+     "p" : "Aunque la aritmética ha permanecido inalterada por el Nuevo Aristóteles, las traducciones del siglo XII sí introdujeron en Occidente los numerales indoarábigos. Los números romanos son engorrosos para el cálculo matemático, incluso con la ayuda del ábaco de Gerberto de Aurillac. Los numerales indoarábigos, incluido el 0, permiten calcular con rapidez hasta las cifras más grandes. Los numerales indoarábigos son más populares entre los mercaderes que entre los eruditos, pero poco a poco se van incorporando al plan de estudios escolástico. Uno de los defensores más influyentes de los nuevos numerales es Leonardo de Pisa (véase el recuadro)."
+    },
+    {
+     "caja" : "Semilla de historia: la sección áurea",
+     "p" : [
+      "Además de en la naturaleza, la sección áurea de Leonardo aparece también en la magia, enterrada pero presente en la teoría hermética de Bonisagus y en las plantas que crecen en los reinos mágicos. Es sencillo aplicar las observaciones de Leonardo a la magia de Herbam. Cualquier personaje que lea el Liber abbaci o reciba instrucción del propio Leonardo y luego dedique una estación a estudiar Herbam puede sumar +1 a los futuros Totales de Laboratorio que incluyan el Arte de Herbam. Basada en incontables observaciones, la obra de Leonardo puede ser utilizada por un magus que desee crear el Avance de la Teoría Mágica aristotélica (véase el capítulo uno: introducción). Los investigadores tendrían que leer primero el Liber abbaci antes de experimentar con efectos de Herbam para obtener Puntos de Avance.",
+      "Como Leonardo es relativamente desconocido en el conjunto de la Europa Mítica, descubrir su texto o su residencia es difícil."
+     ]
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Leonardo Fibonacci of Pisa, p. 15]"
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Música"
+    },
+    {
+     "p" : "En la academia, la música se estudia de forma teórica y matemática, analizando las proporciones y los intervalos del sonido mediante la armonía y el ritmo. Tomando como autoridad el De institutione musica de Boecio, la música se clasifica en tres categorías principales. La musica mundana es la armonía del mundo, los sonidos que emiten las esferas celestes al recorrer sus órbitas y que el oído humano no percibe a causa de la imperfecta naturaleza del hombre. La musica humana es la armonía del cuerpo, la relación entre el cuerpo y el alma, que tiene en cuenta los humores y otras teorías médicas. La musica instrumentalis es la armonía de los instrumentos, incluido el canto."
+    },
+    {
+     "p" : "El principal instrumento para estudiar la música es el monocordio: una sola cuerda tensada sobre una caja de resonancia de madera, con un puente que se desplaza a lo largo de ella. Al deslizar el puente, la cuerda se alarga o se acorta y produce notas distintas. Estas notas se estudian como proporciones entre sí: una octava tiene una proporción de 2:1, una quinta de 3:2 y una cuarta de 4:3. También se estudian las proporciones entre las escalas. Se piensa que este complejo análisis de proporciones refleja la realidad e influye en las emociones humanas."
+    },
+    {
+     "p" : "Los músicos se dividen en clases. Los servidores tocan instrumentos, pero quedan apartados del estudio intelectual de la música porque carecen de razón. Los inventores crean canciones por especulación y no por pensamiento racional. Los jueces comprenden intelectualmente el valor del ánimo, del ritmo y de la melodía, un saber que solo se adquiere en la academia. Estas divisiones elitistas son borrosas, dado el entrelazamiento de la educación y la religión. Los eclesiásticos que entienden la teoría musical componen también himnos y antífonas para los oficios religiosos, entre ellos la misa, las fiestas y los oficios diarios. Esas piezas se interpretan, con lo que cruzan la distinción clásica entre la música ejecutada y la teoría formal. Son populares diversos estilos de notación musical, que permiten registrar los cantos religiosos en libros de canto. Para mantener la uniformidad de los oficios, estos libros de canto se envían por toda la cristiandad occidental. Hay más sobre la música medieval en el capítulo ocho."
+    },
+    {
+     "p" : [
+      "Unos magi de talante académico han inventado un hechizo que permite a quien escucha oír los sonidos normalmente «inaudibles» de los planetas en su órbita. Tras oír esos sonidos, la persona puede componer música sacra de inspiración divina o llegar a comprender mejor los cuerpos celestes. El hechizo plantea un problema: la magia hermética aumenta con facilidad el oído humano, pero queda frenada por el Límite de la Esfera Lunar. Los sonidos proceden de los cielos y quizá no se pueda alterar su volumen, pero sí hacer al oyente más receptivo a ellos.",
+      "Oír el coro silencioso",
+      "Intellego Imaginem 15",
+      "Alc: Per, Dur: Conc, Obj: Oído",
+      "Este hechizo permite al receptor oír apenas los sonidos inaudibles de las órbitas planetarias. Interpretar los sonidos depende del oyente, cuyo jugador hace una tirada de Inteligencia + Artes Liberales + dado de estrés contra un Factor de Dificultad de 12. Si la supera, el jugador obtiene un +3 a la siguiente tirada de astrología de su personaje, o un +3 a la siguiente canción que componga el personaje. Si la tirada es una pifia, el oyente recibe un Punto de Informidad por cada cero de los dados de pifia. Este hechizo solo afecta una vez a la actividad de astrología o de composición señalada; lanzarlo de nuevo para esa misma actividad no surte efecto.",
+      "(Base 3, +1 Conc, +3 Oído,)"
+     ],
+     "caja" : "Musica mundana"
+    }
+   ],
+   "pags" : "15-16",
+   "n" : "Música",
+   "id" : "a-musica"
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Geometría"
+    },
+    {
+     "p" : "La geometría es el estudio de la magnitud inmóvil: líneas, ángulos, figuras, volumen y área. El estudio se divide en tres subcategorías: la geometría teórica trata de las demostraciones geométricas y mide distancias mediante el razonamiento especulativo; la geometría práctica mide superficies, calcula áreas y mide volúmenes; la geometría constructiva abarca la geometría que usan los artesanos y los oficiales, y los maestros académicos la ignoran. Como el comentario de Boecio, tenido por autoridad, a los Elementos de Euclides no contiene demostraciones geométricas, Boecio situó sin querer la geometría práctica por encima de la teórica. Esta situación se mantiene aún en la mayoría de las universidades, reforzada por varios libros sobre geometría práctica, casi todos titulados Practica geometriae. Los académicos no escriben libros sobre geometría constructiva, aunque sí lo hacen diversos artesanos (Cities & Guilds, página 73). Aunque contenga cálculos geométricos, un manual de oficio no puede leerse para aumentar el valor de Artes Liberales de un personaje. La geometría teórica mide la tierra y las estrellas, las circunferencias, las distancias y las órbitas. Como nadie puede tocar las estrellas para medirlas de verdad, sigue siendo un arte especulativo, basado en autores clásicos y en teoremas geométricos. La geometría práctica, en cambio, tiene usos reales. Con una vara de medir corta y un astrolabio, un académico puede determinar la distancia, la altura, la profundidad, el área o el volumen de una superficie o de una figura. Por ejemplo, puede calcular la altura de la muralla de un castillo comparando la longitud de la sombra de la muralla con la de la sombra que proyecta su vara, de altura conocida. Calcular la proporción le dirá la altura de la muralla."
+    },
+    {
+     "p" : "Hacia 1220, los Elementos de Euclides se han traducido por completo, igual que las obras del matemático griego Arquímedes. Llevan circulando cincuenta años, pero aún no han tenido un impacto real sobre los maestros universitarios. Los pocos hombres que han incorporado estas teorías más elaboradas a la geometría, como Jordanus Nemorarius y Leonardo de Pisa, han pasado hasta ahora inadvertidos."
+    }
+   ],
+   "pags" : "16",
+   "n" : "Geometría",
+   "id" : "a-geometria"
+  },
+  {
+   "pags" : "16-19",
+   "n" : "Astronomía",
+   "id" : "a-astronomia",
+   "bloques" : [
+    {
+     "c" : "Astronomía"
+    },
+    {
+     "p" : "La astronomía es el estudio de la magnitud móvil, las órbitas de los planetas y de las estrellas fijas. Las autoridades son el Almagesto de Ptolomeo, en la traducción que hizo Gerardo de Cremona el siglo pasado, y el Timeo de Platón, sobre todo el tratamiento que le da Macrobio en su Comentario al sueño de Escipión. Ambos textos describen con exactitud los cielos físicos, pero discrepan en el orden de Mercurio y Venus en la jerarquía celeste."
+    },
+    {
+     "p" : "Los cielos son una esfera, como evidencia la observación. La esfera más externa es la esfera celeste, morada de las estrellas fijas, ceñida por la Vía Láctea —más correctamente, desde el punto de vista filosófico, el Círculo Lácteo—, una corriente de calor estelar. La esfera celeste está dividida además en diez bandas circulares que son incorpóreas y solo pueden comprenderse con la mente. La primera de estas bandas, el zodíaco, es la única que puede considerarse dotada de anchura; las demás solo tienen longitud. El zodíaco tiene anchura para que los planetas errantes puedan moverse por él y demorarse en él. Cinco de los círculos se llaman paralelos y cortan el zodíaco en oblicuo. El paralelo central es el equinoccial. Dos bandas más cercanas a los polos norte y sur se llaman septentrional y austral, y entre ellas y el equinoccial hay otras dos, llamadas trópicos. Otras dos bandas, llamadas coluros, cruzan la mitad superior de la esfera celeste en el polo norte y discurren en direcciones perpendiculares para dividir los cinco paralelos mayores en cuatro cuadrantes iguales. Las tres bandas restantes no tienen lugar fijo en la esfera celeste: son el meridiano, el punto en que el sol queda justo encima de la cabeza de una persona; el horizonte visible, personal de cada observador; y el horizonte celeste."
+    },
+    {
+     "p" : "La esfera celeste es inmutable y se mueve de este a oeste. Los cinco planetas errantes y los dos planetas brillantes se mueven en sentido contrario, de oeste a este, a una velocidad asombrosa. Bajo la esfera celeste está Saturno, que completa una revolución en treinta años. Después viene Júpiter, con una órbita de doce años. La esfera rojiza de Marte es la siguiente; su órbita es de dos años. Bajo Marte están Mercurio y luego Venus, según Platón, o Venus y luego Mercurio, según Ptolomeo. En Europa Mítica, Ptolomeo tiene razón y Platón se equivoca, un hecho que inquieta a muchos neoplatónicos, que se niegan a aceptar la versión de Ptolomeo. Tanto Venus como Mercurio tienen una órbita de aproximadamente un año."
+    },
+    {
+     "p" : "Bajo Mercurio está el sol, el corazón de los planetas errantes según los poetas. El sol tiene el doble del diámetro de la tierra y está a 523.230 millas de ella. Tiene luz, evidentemente, igual que los planetas que están sobre él, cada uno de los cuales genera luz propia, aunque en menor grado que el sol. El sol marca la frontera entre la esfera lunar, que está por debajo, y la esfera celeste, que está por encima. Arriba, todo es fijo, inmutable e inalterable. Bajo el sol, todo es mutable, cambiante y pasajero. El planeta más bajo, la luna, orbita la tierra cada 28 días y da trece órbitas al año. No tiene luz propia, sino que comparte la del sol."
+    },
+    {
+     "p" : "El cosmos se divide también en región etérea y región elemental, y es la luna la que traza esa frontera. Bajo la luna están las esferas elementales del fuego, el aire, el agua y la tierra, según la teoría de Platón sobre los elementos más simples y atómicos del cosmos visible. Están ordenadas por peso y claridad. El fuego, por ser el más ligero, reside justo bajo la esfera de la luna, seguido del aire, menos denso, del agua, más densa, y de la tierra, la más densa. La tierra misma no se mueve, pues es el «fondo» o centro de las esferas de la realidad, y su diámetro es de 8.720 millas. Por ser el fondo, o lo más pesado, las cosas físicas son atraídas de forma natural hacia la tierra, y por eso caen las cosas terrestres. Las cosas pesadas caen hacia el centro y las más ligeras «caen» hacia el borde del cosmos (la esfera celeste). Las llamas suben porque el fuego, más ligero que la tierra, el agua y el aire, «cae» hacia la esfera del fuego, su lugar natural."
+    },
+    {
+     "p" : "La astronomía toca los círculos eclesiásticos, porque solo por las estrellas puede determinarse la fecha exacta de la Pascua. Los desacuerdos sobre las fechas exactas han provocado largas disputas entre los dirigentes de la Iglesia, e incluso cismas entre países. En los años venideros, Roger Bacon escribirá al papa para pedirle que reforme el actual calendario juliano, con la esperanza de zanjar tales disputas. En 1220, los autores clericales escriben computi (singular, computus), cálculos astrológicos que determinan con exactitud la fecha de la Pascua. Los computi, que toman su nombre de los cálculos matemáticos que contienen, son útiles tanto para los estudiosos como para el público eclesiástico al que se destinan."
+    },
+    {
+     "p" : "El Almagesto es avanzado y difícil de entender, pero contiene las teorías más correctas y las pautas más predecibles para los cálculos astronómicos. El Nuevo Aristóteles facilita la comprensión de la astronomía, pero plantea un problema porque choca con las teorías de Ptolomeo. Las explicaciones aristotélicas prefieren la filosofía racional a los datos observables, y cualquier estudioso inteligente puede comprobar que las estrellas no se mueven exactamente como propone Ptolomeo. Los escolásticos inventan diversas soluciones para corregir la diferencia entre las dos autoridades. Esto es menos problema en el norte, donde la enseñanza del Nuevo Aristóteles está restringida."
+    },
+    {
+     "p" : "La mejor fuente de información astronómica actual es el erudito árabe Mashal al-lal, y existen varios de sus tractatus en 1220. Aún no se han traducido, pero pueden encontrarse en bibliotecas de España y del Levante. Junto con los textos árabes, el astrolabio se ha reintroducido en la Europa Mítica occidental. Este instrumento sirve para determinar las alturas celestes y decir la hora, y es útil también para medir terrenos, pues permite determinar la profundidad de los pozos y la altura de los objetos. Junto con el astrolabio, también se han introducido en occidente el cuadrante y el reloj de sol portátil."
+    },
+    {
+     "caja" : "Semilla de historia: volar a la Luna",
+     "p" : [
+      "Los antiguos calcularon de forma asombrosa el diámetro y la circunferencia de la tierra y de la luna, así como la distancia de la tierra a diversos cuerpos celestes, mediante mediciones geométricas de sombras. Expresaban esas distancias en «estadios», una medida ambigua para los estudiosos del siglo XIII, que prefieren expresar las distancias en millas caminadas en un día. Históricamente, Roger Bacon calculará en la década de 1250 que, caminando 20 millas al día, un hombre tardaría 14 años, 7 meses y 29 días en llegar a pie a la luna, en teoría. Esto concuerda con las mediciones de los antiguos y sitúa la luna a 105.600 millas de la tierra. El sol está a 523.230 millas de la tierra, y las estrellas fijas, a 6.506.125 millas.",
+      "Algunos pensadores herméticos ya han determinado esta distancia y creen posible volar a la luna. Su razonamiento es el siguiente: Alas del viento que se eleva permite a una maga moverse a 40 millas por hora, de modo que podría recorrer 320 millas en una jornada de ocho horas. Volando de sol a sol, cubriría 480 millas en una jornada de 12 horas. Con este segundo cálculo, tardaría 7 meses y 10 días en volar a la luna. Volando sin parar, tardaría solo 3 meses y 20 días. La mayoría de los magi consideran esta idea una locura.",
+      "Una expedición así sería un reto serio, pues el magus debe volar a través de las esferas sublunares del agua, el aire y el fuego. Los pensadores herméticos discrepan en cómo entienden el Límite de la Esfera Lunar: unos dicen que la magia llegará hasta la luna y otros afirman que se detiene justo fuera de la esfera del fuego. Aun si es posible llegar, nada mantendría a un hombre de pie sobre la luna. Como el lugar natural del cuerpo humano es la tierra, el magus caería directamente de la superficie lunar. Véase Astronomía (más arriba) para más información sobre el cosmos.",
+      "Algunos pensadores herméticos postulan que el magus solo tendría que hacer este viaje una vez, para traer un pedazo de la luna y usarlo como conexión arcana, e inventar luego un hechizo parecido a El salto de regreso a casa que lo transporte al instante a la luna. Otros dicen que no funcionaría: como la magia hermética no puede afectar a la esfera lunar, un pedazo de luna no puede servir de conexión arcana. ¿Funciona la magia en la luna? Aunque no pueda afectar a la luna, ¿puede afectar a un hombre que está de pie sobre ella? ¿Está habitada la luna? Aristóteles especuló que, como hay animales en la tierra que viven en la tierra, el aire y el agua, debía de haber en la luna animales que vivieran en el fuego. Son preguntas sin respuesta, y ningún magus ha intentado un viaje así.",
+      "Una saga así debería tener muchas dificultades, para asegurar que llegar a la luna sea un acontecimiento culminante. Los meteoritos y otras «estrellas caídas» no deberían proceder de la luna, lo que niega a los magi una conexión arcana rápida y fácil. El Límite de la Esfera Lunar es un límite real de la magia hermética, de modo que los magi no pueden afectar a la luna ni a sus inmediaciones. Sea de lo que sea la luna, es distinta de la tierra, pues está hecha de un elemento más ligero. Hacer magia en la luna exigiría un avance hermético. La esfera lunar es la división entre la región etérea y la región elemental (véase más abajo), y hacer que la magia funcione en la región etérea está más allá de los poderes mortales, al menos hasta ahora."
+     ]
+    },
+    {
+     "n" : "[Diagrama: ilustración a toda página sin pie ni texto en el PDF, p. 18]"
+    }
+   ]
+  },
+  {
+   "n" : "Sistemas de escritura",
+   "pags" : "19",
+   "id" : "a-escritura",
+   "bloques" : [
+    {
+     "h" : "Sistemas de escritura"
+    },
+    {
+     "p" : "Además de indicar las materias concretas de las artes liberales que conoce un personaje, la Habilidad Artes Liberales abarca también su capacidad de leer y escribir. Cada punto de la puntuación de Artes Liberales de un personaje le permite usar un sistema de escritura, definido como un alfabeto y una escritura propios, además de una lengua distinta. Varias lenguas pueden usar el mismo sistema de escritura. Por ejemplo, conocer el alfabeto latino permite a un personaje escribir en la mayoría de las lenguas vernáculas de la Europa Mítica occidental. Naturalmente, el personaje también debe poder hablar la lengua en que desea escribir."
+    },
+    {
+     "p" : "Históricamente, las lenguas vernáculas experimentan grandes cambios durante los siglos XIII y XIV. El inglés pasa del inglés antiguo (la lengua del Beowulf) al inglés medio (la lengua de Chaucer). Este cambio no es constante, de modo que el inglés del norte de Inglaterra vuelve a ser distinto del inglés del sur. Todos los países atraviesan este proceso, y Francia está especialmente dividida entre la lengua del norte, la langue d’oïl, y la lengua occitana del sur, la langue d’oc. Aunque los sistemas de escritura de todas estas lenguas tienen diferencias sutiles, se parecen lo bastante al sistema de escritura latino como para incluirse en él."
+    },
+    {
+     "p" : "En la Europa Mítica hay varios sistemas de escritura, cada uno con su propio alfabeto y su propia escritura. Ciertos sistemas —el latino, el griego y el árabe— son populares entre los académicos occidentales, que usan textos extranjeros para aumentar su propio saber. Los eruditos orientales prefieren el griego, el árabe y el persa. Los magi herméticos, como es su costumbre, suelen interesarse por una gran variedad de sistemas de escritura. Los sistemas de escritura existentes en la Europa Mítica son:"
+    },
+    {
+     "l" : [
+      "Árabe – Se usa para la lengua del pueblo musulmán en el Próximo Oriente y en España.",
+      "Arameo – Se usa para una lengua antigua, que se cree que era la de Jesús y que aún se emplea en Asiria.",
+      "Armenio – Desarrollado en el siglo V para la lengua de Armenia.",
+      "Copto – Se usa para una lengua religiosa y hablada que solo se encuentra en Egipto y que hoy va cayendo en desuso.",
+      "Cirílico – Basado en el glagolítico y usado en Bosnia, Bulgaria, Macedonia, partes de Rusia, Serbia y los países ucranianos.",
+      "Glagolítico – Creado por los hermanos san",
+      "Cirilo y san Metodio hacia el 860 para escribir la Biblia en una lengua eslava; aún se usa en algunos países eslavos.",
+      "Gótico – Se usaba para la lengua de los godos y los visigodos de los siglos IV a VI; hoy está casi extinto.",
+      "Griego – Se usa para la lengua de los antiguos filósofos y es la lengua oficial del Imperio bizantino.",
+      "Hebreo – Derivado del arameo, se usa para la lengua de los eruditos y clérigos judíos.",
+      "Latino – Se usa para la mayoría de las lenguas de la Europa Mítica occidental, y sobre todo para el propio latín, que en su versión medieval difiere algo del clásico.",
+      "Mongol – Desarrollado en 1208 por un escriba cautivo y basado en el sistema de escritura siríaco, es el sistema de escritura de las tribus mongolas. Históricamente, vuelve a modificarse en 1269 por orden de Kublai Khan.",
+      "Ogham – El sistema, prácticamente extinto, de los celtas, que floreció del siglo IV al VI en Irlanda y Gales.",
+      "Persa – El sistema de escritura usado para la lengua de Persia.",
+      "Runas – El sistema de escritura, casi extinto, de Germania y Escandinavia, llamado el «futhark».",
+      "Siríaco – Se usa para los escritos religiosos de los cristianos que viven en Siria."
+     ]
+    },
+    {
+     "p" : "Cada vez que un personaje aumenta su puntuación de Artes Liberales, puede aprender un nuevo sistema de escritura. Debe contar con una fuente: un maestro o un texto bilingüe. Las fuentes para aprender latín, árabe y griego son comunes, pero no las de otros sistemas de escritura. El acceso depende de dónde se encuentre el personaje. Por ejemplo, es mucho más fácil aprender copto en Egipto que en cualquier otro lugar. Si un jugador quiere que su personaje aprenda un sistema de escritura poco común, el narrador puede exigir que el personaje dedique algo de tiempo de juego a conseguir una fuente adecuada."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Capítulo tres: Philosophiae"
+    },
+    {
+     "p" : "En el siglo XIII la filosofía se ha resuelto en tres ramas. La metafísica es el estudio de la naturaleza de la existencia misma. La filosofía natural es el estudio del mundo, tanto de sus componentes inertes (la geografía y la meteorología) como de los vivos (la botánica y la zoología). Por último, la filosofía moral se ocupa de las cuestiones del bien y del mal, de lo que es justo y de lo que no lo es. Estas tres ramas del estudio científico se tratan con más detalle en este capítulo."
+    },
+    {
+     "p" : "Antes del siglo XIII y del Nuevo Aristóteles, las obras filosóficas giraban en torno a las exposiciones teológicas que san Agustín y Boecio hicieron de Plotino, Porfirio y los demás platónicos, y que aún hoy constituyen buena parte de la filosofía moral. Estos dos autores y sus contemporáneos abordaron asuntos tan graves como el alma, el libre albedrío y los componentes de la felicidad. La cosmología y la filosofía natural, en cambio, fueron principalmente producto de una sola escuela, la escuela de Chartres, que dio escritores como Thierry el Bretón, Guillermo de Conches y Bernardo Silvestre. En conjunto, la escuela de Chartres elaboró un cuerpo de enseñanza sobre la estructura del universo y el lugar del hombre en él, antes de que se tuviera acceso a la nueva ciencia aristotélica. Las obras de la escuela de Chartres siguen siendo hoy entre las principales sobre filosofía natural y cosmología que se enseñan en las universidades de la Europa Mítica."
+    },
+    {
+     "p" : "Por centrales que sean hoy las obras de Aristóteles para la educación y la vida intelectual, en el siglo XIII los teólogos ven con recelo y hostilidad sus obras científicas y filosóficas. El temor a la influencia de Aristóteles procedía de sus libros de filosofía natural, que contienen juicios y opiniones subversivos para la fe y el dogma cristianos. La preocupación más vital de los filósofos medievales —cristianos, musulmanes y judíos por igual— era la afirmación de Aristóteles, con las pruebas que la acompañan, de que el mundo es eterno, sin principio ni fin. Según la visión del mundo de Aristóteles, el alma no sobrevive al cuerpo, y se niega la transubstanciación en la Eucaristía, ya que la sustancia no puede cambiar conservando sus propiedades anteriores; aunque ambas afirmaciones son discutidas por algunos intérpretes de Aristóteles (y esas interpretaciones harán a Aristóteles doctrinalmente aceptable en las décadas venideras). El Filósofo presentó además una visión del mundo regular e inalterable, que negaba la posibilidad de los milagros."
+    },
+    {
+     "p" : "En 1210, un sínodo especial reunido en Sens decretó que la filosofía del Nuevo Aristóteles y todos los comentarios a esas obras no debían leerse en París, ni en público ni en secreto, bajo pena de excomunión. Esta prohibición se repitió en 1215 específicamente para la Universidad de París, y corren rumores de que el papa planea crear una comisión para expurgar los errores doctrinales de Aristóteles. Este edicto solo se aplica a París, pero la influencia de París es tal que la enseñanza de la Philosophiae está desacreditada en toda Europa septentrional, aunque en Italia e Iberia se sigue enseñando y debatiendo abiertamente. El material que se presenta en este capítulo es una síntesis de los puntos principales de la filosofía en la Europa Mítica, tomada sobre todo de Aristóteles, pero matizada por la enseñanza cristiana y complementada con material de fuentes más antiguas, como san Agustín, Boecio y la escuela de Chartres."
+    },
+    {
+     "p" : [
+      "Como el resto de Art & Academe, este capítulo presenta una visión del mundo basada en los hechos y no en la teoría. A diferencia de otros capítulos de este libro, sin embargo, no todas las cuestiones están resueltas. En concreto, los temas metafísicos siguen siendo especulativos y son objeto de debate entre los estudiosos de la época. Aun así, las grandes líneas de la metafísica ya están trazadas. Por ejemplo, un neoplatónico puede disputar la existencia de las categorías de Aristóteles, pero no niega que la sustancia esté hecha de materia y forma. Los dos Límites fundamentales de la Magia —el Límite de lo Divino y el Límite de la Naturaleza Esencial— impiden a los magi ahondar demasiado «entre bastidores» en el funcionamiento del mundo, de modo que los debates metafísicos son tan encendidos en la Orden como entre los filósofos mundanos. Fundamentalmente, no obstante, la teoría hermética es una teoría de la magia, no de la filosofía. La magia funciona del mismo modo tanto si el magus es aristotélico o neoplatónico como si no tiene ningún interés por la filosofía.",
+      "Las ciencias filosóficas prácticas y productivas de la Europa Mítica —en particular la filosofía natural— están en gran medida libres de tal incertidumbre, y las opiniones de los estudiosos del siglo XIII son correctas. Antes de la comprensión moderna (la del siglo XIII), la magia hermética podía producir (y producía) resultados anómalos según la teoría de la época. Tales incoherencias son cada vez menos a medida que ha ido evolucionando el pensamiento científico. Por ejemplo, las Formas herméticas Auram, Animal y Mentem coinciden bastante bien con las filosofías actuales de la meteorología, los animales y la mente humana, respectivamente. Esto no quiere decir que se haya alcanzado una comprensión completa del mundo; aún quedan muchas maravillas por explorar y explicar."
+     ],
+     "caja" : "Hechos frente a teoría"
+    },
+    {
+     "n" : "[Diagrama: ilustración a toda página sin pie ni texto en el PDF, p. 21]"
+    }
+   ],
+   "pags" : "20-21",
+   "id" : "a-filosofia",
+   "n" : "Philosophiae: las tres ramas y el Nuevo Aristóteles"
+  },
+  {
+   "pags" : "22-23",
+   "id" : "a-metafisica",
+   "n" : "Metafísica: formas, materia y sustancia",
+   "bloques" : [
+    {
+     "h" : "Metafísica"
+    },
+    {
+     "p" : "La parte de la filosofía que intenta proponer explicaciones de la existencia, la causalidad y el cambio se llama metafísica. El principal autor en materia de metafísica sigue siendo Aristóteles, que dedicó buena parte de sus escritos a la naturaleza y el propósito de la existencia, sobre todo en la Metafísica. No obstante, como en muchos ámbitos de la academia durante el siglo XIII, se han escrito —o se están escribiendo, por estudiosos como Roberto Grosseteste— nuevos textos sobre el asunto que concilian la teología con el Nuevo Aristóteles, y es esta versión la que se presenta aquí."
+    },
+    {
+     "c" : "Formas, materia y sustancia"
+    },
+    {
+     "p" : "En el momento de la creación, Dios hizo surgir de la nada todas las formas posibles y toda la materia posible. Todo fue creado en este único acto, y desde entonces no ha habido nuevas creaciones. La materia es la materia prima informe del universo. Fue creada originalmente como un único cuerpo grande llamado el Caos (que significa «confusión»), que ocupaba todo el lugar que ocupa ahora el mundo; nada había fuera de él. El Caos estaba formado por partículas que son los componentes mínimos de cualquier objeto, por lo que a veces se las llama átomos, que significa «incortables». Algunas partículas de materia son húmedas y otras, secas. Algunas de las húmedas son calientes y otras son frías, y lo mismo ocurre con las secas. Estos cuatro tipos de partículas, los ladrillos de la materia, son literalmente informes y, por tanto, no pueden percibirse de ningún modo."
+    },
+    {
+     "p" : "Sin forma, la materia es simplemente la potencialidad de que una cosa exista. La forma (que no debe confundirse con una Forma hermética) es el contorno y el diseño —el patrón, por así decir— de aquello en lo que se convertirá la materia. La forma de un perro, por ejemplo, es la esencia misma de la «perridad», lo que hace que un perro sea reconocible como perro sea cual sea su tamaño, su color, su talante y demás. Todas las cosas que han existido, existen o existirán tienen una forma, incluso si carecen de fisicidad, como la Justicia o la Verdad. Hay quien afirma que el alma humana es la forma de cada individuo, aunque esto no es universalmente aceptado. Las formas mismas son inmateriales, igual que la materia carece de forma."
+    },
+    {
+     "p" : "Una cosa llega a existir solo cuando una forma se imprime en la materia (o, más correctamente, la «informa»). La materia informada tiene diez categorías, la primera y más importante de las cuales es la sustancia, que determina sus propiedades. Así, el grado en que una cosa se compone de partículas de materia calientes, frías, húmedas y secas le da sus propiedades físicas; las cosas hechas de muchas partículas calientes tienen poca masa, mientras que las cosas frías tienden a ser pesadas. Las cosas más húmedas que secas son flexibles, mientras que las secas son quebradizas, y así sucesivamente."
+    },
+    {
+     "p" : "Todas las sustancias contienen algunas partículas de los cuatro tipos de materia, pero las sustancias más básicas —los cuatro elementos— están compuestas abrumadoramente por un único tipo. El fuego se compone sobre todo de partículas calientes y secas que adoptan la forma de corpúsculos tetraédricos (literalmente, «cuerpecillos»). El aire está hecho principalmente de corpúsculos octaédricos calientes y húmedos; el agua, de icosaedros fríos y húmedos en su mayoría, y la tierra, de cubos predominantemente fríos y secos. Es habitual llamar partículas de fuego a las partículas calientes y secas por esta asociación (y lo mismo con las demás partículas y elementos), aunque es importante recordar que la sustancia del fuego, por ejemplo, se compone de los cuatro tipos de partículas, aun cuando esté hecha predominantemente de partículas de materia de fuego."
+    },
+    {
+     "p" : "Las otras nueve categorías dan a la sustancia sus características inmateriales. Las categorías de cualidad describen su aspecto, sonido, gusto, sabor y textura; las de cantidad describen su tamaño en términos de número, masa, longitud, etc. Las categorías de relación describen su asociación con otra sustancia, como estar junto a ella o descender de ella; el lugar indica la ubicación física real de la sustancia. La categoría de tiempo indica cuándo existió, existe o existirá una sustancia, como ayer o mañana. La postura describe la relación de las partes de la cosa consigo misma (como estar sentado o de pie); la posesión indica lo que sostiene o con lo que está adornada. Por último, las categorías de acción y pasión indican lo que hace la cosa (como cortar o correr) y lo que se le hace (como ser cortada o ser montada), respectivamente. Así, un caballo podría poseer las categorías de la blancura y de medir 18 palmos de altura, y podría adquirir las de poseer una silla de montar y ser montado."
+    },
+    {
+     "caja" : "El Lyceum, la sustancia y las categorías",
+     "p" : [
+      "El Lyceum (véase el capítulo uno: Introducción) sostiene que el efecto primario de toda magia atañe a las categorías de una cosa. En particular, cree que las Técnicas y Formas de la teoría de Bonisagus se corresponden directamente con las teorías de Aristóteles sobre la forma, la materia y la sustancia. Cree que debería ser posible manipular todas las categorías de una sustancia mediante diversas Técnicas herméticas, pero de las diez categorías que reconoce Aristóteles, solo seis están incluidas actualmente en la práctica hermética, y algunas de ellas funcionan de forma incompleta. El Lyceum no sostiene que la teoría de Bonisagus sea deficiente, sino que lo es la comprensión que la Orden tiene de ella, y procura animar a quienes logran crear nuevos efectos sin necesidad de un avance hermético.",
+      "Para tomar cada categoría por turno:",
+      "Sustancia: La sustancia de un objeto le da su densidad, dureza, maleabilidad, calidez y otras características físicas. En términos mágicos, la sustancia es la Forma hermética bajo la que se incluye el objeto. La magia hermética no afecta directamente a la sustancia, salvo mediante su creación y destrucción. Rego y Muto actúan, en cambio, sobre los valores de la sustancia; es decir, los determinados por las demás categorías.",
+      "Cualidad: Un hombre transformado en cerdo tiene cambiadas todas las categorías de cualidad, de modo que parece, suena, huele, se siente y sabe como un cerdo. Para los sentidos mundanos, por tanto, es un cerdo. Sin embargo, sigue siendo un humano, como revelaría Intellego Corpus. Obsérvese que lo que cambia no son las especies, salvo que se use magia de Imaginem, sino la producción de esas especies por parte de la sustancia. Los cambios naturales de cualidad (como el cambio de color del pelaje de un armiño con la estación) pueden producirse con hechizos de Rego.",
+      "Cantidad: Los valores medibles de una sustancia pueden ser continuos (por ejemplo, longitud, peso) o discretos (por ejemplo, uno, 10). La sustancia aporta aquello que tiene cantidad; así, una piedra es pesada (sustancia), pero tiene una pesadez de 80 libras (cantidad). Los cambios de cantidad continua están bajo el control de Muto; tales cambios rara vez son naturales. La magia hermética aún no ha abarcado los cambios de cantidad discreta; de lo contrario, un hechizo de Muto Terram podría cambiar la cantidad de una moneda de una a dos sin recurrir a Objetivo Grupo.",
+      "Lugar: La ubicación de una sustancia se cambia mediante las aplicaciones más comunes de la Técnica de Rego.",
+      "Tiempo: El momento en que existe la sustancia no puede ser afectado actualmente por la magia hermética, aunque no hay razón teórica para que no pueda serlo. Cambiar el tiempo de un objeto no afecta al paso del tiempo en sí, pero podría cambiar el momento en que una cosa existe. Así, una piedra podría alterarse para que existiera ayer o la semana próxima. Probablemente haría falta inventar una nueva Técnica para lograrlo.",
+      "Acción: Lo que una sustancia está haciendo puede verse afectado mediante la Técnica de Rego. Toda acción debe ser lógicamente posible; por ejemplo, no podría hacerse caer a un objeto que reposa sobre una superficie sólida.",
+      "Pasión: Lo que se le está haciendo a una sustancia queda por ahora fuera del ámbito de la magia hermética, en gran parte porque sus efectos pueden causarse de forma indirecta. Un leño que arde es un ejemplo de sustancia con una pasión; indirectamente, este efecto puede lograrse con hechizos de Ignem. Si fuera posible afectar la pasión directamente, sería un hechizo de Herbam, sin requisitos.",
+      "Postura: Afectar la relación de una sustancia consigo misma es claramente una aplicación de la magia de Rego, que puede hacer que un hombre se siente, se ponga de pie, etc.",
+      "Relación: La conexión entre una sustancia y otra puede ser una relación física (por ejemplo, el hombre está junto al caballo) o metafísica (por ejemplo, el hombre es el dueño del caballo). Los hechizos de Rego pueden afectar indirectamente a la primera mediante la categoría de lugar; al acercar a un hombre a un caballo, el hombre adquiere la categoría relacional de estar junto a él. La segunda clase de relación no puede verse afectada actualmente ni directa ni indirectamente. La teoría hermética sugiere que la magia podría concebiblemente afectar de forma directa a esta categoría, pero probablemente haría falta una nueva Técnica para relacionar las Formas entre sí y producir conexiones simpáticas.",
+      "Posesión: La integración de una Técnica hermética que afecte aquello con lo que una sustancia está adornada podría eliminar la necesidad de requisitos al afectar a una Forma; la ropa de un hombre no es sino categorías de él mismo y, por tanto, debería verse afectada por la Forma Corpus, sin necesidad de Herbam, Animal y Terram para su camisa de lino, su cinto de cuero y sus botones de metal. Además, la posesión podría indicar conexiones arcanas del mismo modo que la relación afecta a las conexiones simpáticas, y las dos categorías podrían combinarse en la misma nueva Técnica."
+     ]
+    },
+    {
+     "c" : "Cosmología"
+    },
+    {
+     "p" : "En el centro mismo del mundo hay una esfera perfecta de tierra, sobre cuya superficie se encuentra toda la vida material. Rodeando por todos lados la esfera de tierra está la esfera de agua que constituye los mares, aunque en algunos lugares la extensa agua penetra en los poros de la tierra y corre bajo ella, dejando tierra seca. Rodeando la esfera de agua está la esfera de aire, y rodeándola, la esfera de fuego. El fuego de esta capa exterior es del tipo más puro que existe, no el fuego humeante de la tierra, y cuando lo ilumina el sol arde con una brillante llama azul que da al cielo su color. Estas cuatro esferas constituyen el mundo sublunar, pues las separa de los cielos la Esfera Lunar descrita por la órbita de la luna. Cada uno de los otros seis planetas tiene una esfera propia, cada una de las cuales envuelve por completo a la anterior, hasta la duodécima y última esfera, la de las estrellas fijas (véase el capítulo dos: Artes Liberales, astrología)."
+    },
+    {
+     "p" : "La constitución de las esferas supralunares, y de hecho de los propios orbes celestes, es materia de conjetura entre los filósofos. La opinión mayoritaria concuerda con Aristóteles en que la tierra, el agua, el aire y el fuego existen solo bajo la esfera de la Luna. Por encima de ese límite hay un quinto elemento llamado éter, que no es ni caliente ni frío, ni seco ni húmedo, y cuyos corpúsculos tienen forma de dodecaedros. Según Aristóteles, el éter existe solo sobre la Esfera Lunar y es lo único que existe allí, por ser la materia constitutiva tanto de las esferas planetarias como de los propios planetas. Hay quien niega la existencia del éter y prefiere que la esfera de fuego se extienda hasta la esfera de las estrellas fijas. En esa cosmología, las esferas de los planetas no existen como entidades reales, sino que son simplemente las órbitas de las estrellas errantes. En la Orden de Hermes el consenso es que Aristóteles tenía razón, y muchos consideran que el Límite de la Esfera Lunar y la esfera de la Luna son una misma cosa: la frontera entre las leyes del mundo mundano, que la magia puede manipular, y las leyes del reino celeste, que son dominio exclusivo de lo Divino."
+    },
+    {
+     "p" : [
+      "El Collegium (véase el capítulo uno: Introducción) rechaza la estrecha asociación que Aristóteles establece entre forma y materia. Fiel a su punto de vista platónico, ve toda la creación como una «emanación» de un principio inefable llamado el Uno. No niega el análisis aristotélico de la unión de materia y forma para constituir la sustancia, pero añade una dimensión moral: todas las cosas solo existen en tanto que son imágenes de las formas que hay en la mente de Dios; son copias más o menos imperfectas de la perfección de Dios.",
+      "El Collegium ve el estudio de la magia como el estudio de la cadena del ser, desde la naturaleza hasta el Uno, un ascenso a través de estados de realidad. Busca conocer la naturaleza como el Intelecto conoce al Uno, y siente un intenso deseo de explicar el funcionamiento del mundo y de buscar lo perfecto investigando lo que tiene en común lo imperfecto. Realiza experimentos para esclarecer fragmentos de saber que se suman a su conocimiento del Uno."
+     ],
+     "caja" : "El Collegium y la metafísica platónica"
+    },
+    {
+     "caja" : "Semilla de historia: fuego del cielo",
+     "p" : [
+      "Un magus que intenta crear un fuego más puro y más caliente hace descender fuego de los cielos (quizá con elaborados efectos meteorológicos; véase más adelante). Este fuego, por su naturaleza pura y sutil, entra de forma natural en los poros de la tierra y se extiende hacia fuera; luego, por su naturaleza separadora, divide la tierra pieza a pieza en su deseo de escapar de ella. Todas las cosas naturales quedan incineradas por la abrasadora furia del fuego. El magus puede haber encontrado el arma perfecta, o bien puede haber conjurado la destrucción de su alianza. Los personajes deben intentar detener la propagación del fuego puro antes de que lo consuma todo."
+     ]
+    }
+   ]
+  },
+  {
+   "n" : "Causalidad y cambio",
+   "pags" : "24-25",
+   "id" : "a-causalidad",
+   "bloques" : [
+    {
+     "h" : "Causalidad y cambio"
+    },
+    {
+     "p" : [
+      "Todas las causas de las cosas son principios; cuando conocemos la causa de una cosa tenemos conocimiento científico de ella: conocer la existencia de una cosa es conocer la razón por la que es.",
+      "— Aristóteles, Metafísica"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "El objeto mismo de la filosofía natural es cómo cambian las cosas y la causa de esos cambios. Aquí «cambios» abarca varios procesos. El cambio sustancial es la generación o la disipación de la sustancia, y hace que algo llegue a existir o desaparezca del mundo. El cambio cuantitativo es la variación de la cantidad de una cosa, que aumenta o disminuye. El cambio cualitativo es la variación de la naturaleza de una cosa, que la transforma de una sustancia en otra. Por último, los cambios locativos alteran la posición física de una cosa. Todos los cambios tienen varios rasgos en común: todos tienen un punto inicial y un punto final, y estos estados han de ser distintos entre sí, pues de lo contrario no se ha producido cambio alguno. La cosa que cambia debe, además, persistir a través del cambio: el cambio no puede ni crear algo de la nada ni eliminar por completo una cosa."
+    },
+    {
+     "p" : "Todos los cambios tienen causas que dan a las cosas a las que afectan sus razones: por qué existe la cosa y qué es. Para el filósofo es de importancia vital comprender la causalidad del cambio. La causa material de una cosa es la materia de la que está hecha. La causa formal de una cosa es la forma que le da un ser definido y hace que sea esta cosa y no otra. La causa eficiente es la que produce el cambio, y quizá sea la más sencilla de entender: es el agente, vivo o no, que actúa como fuente del cambio. La causa eficiente de los objetos naturales suele ser otro individuo de la misma especie; los perros engendran perros y las semillas de manzano dan lugar a manzanos. La causa eficiente de una cosa fabricada es su artífice. El propósito de una cosa se llama causa final: aquello para lo que existe, o la razón por la que se produce el cambio. En todas las cosas naturales, la causa final es realizar su forma de la manera más perfecta posible, ser un ejemplar tan bueno de hombre, caballo, árbol, etc., como las condiciones permitan. No ocurre así con los objetos fabricados. Tomemos el ejemplo de una estatua: su causa material es el mármol, su causa formal es una estatua de Federico Barbarroja, su causa eficiente es el escultor que la talló y su causa final es conmemorar al rey y quizá ganarse su favor."
+    },
+    {
+     "c" : "Cambio de sustancia: generación y destrucción"
+    },
+    {
+     "p" : "Hay cambio respecto a la sustancia cuando una cosa se genera y se destruye. Cuando una persona nace, llega a ser; cuando muere, deja de existir. Lo mismo ocurre cuando se hace una estatua y cuando se la hace pedazos. La forma y la materia de la cosa sobreviven al cambio de sustancia, con lo que se cumple la condición de que todo cambio debe tener algo que persista a través de él. Lo que se crea o se destruye es la sustancia, esa combinación de forma y materia."
+    },
+    {
+     "p" : "El acto de generación rara vez es la creación de una sustancia donde antes no había ninguna (es decir, creación de novo); lo normal es que tome una sustancia preexistente y le imprima una forma nueva, convirtiéndola en una sustancia nueva. Así, cuando se hace una estatua, se parte de la forma del mármol. Al término de su generación, el objeto sigue poseyendo esa forma, pero posee además la forma de una estatua. De modo semejante, cuando el acto de destrucción retira una forma a una sustancia, la estatua hecha pedazos pierde la forma que permitía identificarla como estatua y se queda con la forma del mármol, en lugar de perder toda forma."
+    },
+    {
+     "c" : "Consecuencias de la generación y la destrucción"
+    },
+    {
+     "p" : "Solo los poderes sobrenaturales (como el Arte hermético de Creo) pueden combinar materia y forma para crear, al parecer, algo de novo de la nada. La materia ambiente a partir de la cual se generan mágicamente las cosas está por todas partes, pero sin forma carece de categorías y, por tanto, no posee masa ni dimensiones, ni genera especies sensibles. Un magus no puede usar Creo para crear algo que no puede existir, como un triángulo de cuatro lados: tales cosas no son formas naturales y preexistentes, y quedan fuera de la capacidad de la magia de Creo. Sin embargo, un perro verde es posible, porque «verde» forma parte de la categoría de la cualidad del perro, no de su forma. Además, la magia de Creo no puede hacer que a un gato le crezcan alas, porque las alas no forman parte de la forma del gato, pero sí puede restituir una pierna que le haya sido amputada. Cuando se emplea Creo para curar o reparar, se reafirma la forma original de la sustancia, con lo que se desterran los cambios en las categorías (como las heridas)."
+    },
+    {
+     "p" : "La magia de Perdo disuelve sustancias, no materia. Cuando la forma se separa de su materia, la sustancia deja de existir, pero tanto la forma como la materia de que estaba hecha siguen ahí. Sin embargo, como la forma es inmaterial y la materia carece de forma, el objeto destruido se desvanece. Dado que la magia de Perdo daña las categorías y la sustancia, no puede mejorar un objeto, pues su objetivo se aleja más de su forma ideal."
+    },
+    {
+     "c" : "Cambio de cualidad: alteración"
+    },
+    {
+     "p" : "El proceso de alteración es aquel en que se cambian las propiedades de una sustancia. Una vela de cera se altera cuando se calienta y se vuelve más blanda, y vuelve a alterarse con el frío y se endurece. Estos cambios se producen por alteraciones en las cantidades relativas de partículas calientes, frías, secas y húmedas dentro de un objeto. Los filósofos naturales reconocen que toda sustancia tiene una capacidad digestiva, que es su propensión a cambiar, y una capacidad retentiva, que es su tendencia a seguir igual. La digestión la confieren las partículas calientes y húmedas, de modo que un objeto en el que predominan esas partículas es fácilmente capaz de cambiar. El aire, que es especialmente húmedo y caliente, se condensa sin dificultad en lluvia o se enrarece en rayos. En particular, la humedad da a un objeto su fluidez y su flexibilidad, así que un objeto que se humedece se vuelve más flexible. Las cosas húmedas tienden también a ser volátiles y expansivas, y llenan los espacios que las rodean. El calor anima a las partículas a separarse de las que no se les parecen y a adherirse a las de su propia especie, lo que favorece la alteración. La retención la causan las partículas frías y secas; los objetos con estas propiedades no experimentan alteración de forma natural y solo se dejan alterar accidentalmente con reluctancia. El frío hace que las cosas se mezclen y se coagulen, y la sequedad las fija sólidas: es la cualidad de la rigidez, que da estructura y define la forma, en lugar de ser definida por el entorno. Por eso la roca se rompe en vez de cambiar, y el metal solo se funde porque es más húmedo que otros tipos de tierra, y aun así requiere circunstancias extremas."
+    },
+    {
+     "p" : [
+      "Los conceptos aristotélicos de causalidad son útiles al diseñar hechizos, sobre todo cuando se imitan fenómenos naturales. El objetivo de la magia hermética es siempre la causa material del hechizo, de modo que la Forma hermética correcta puede determinarse considerando aquello que cambia. La causa eficiente se sustituye por la magia. Por ejemplo, más adelante en este capítulo veremos que el aire atrapado bajo tierra es la causa eficiente de los terremotos. La causa material es la propia tierra, por lo que Sacudida de tierra (ArM5, página 156) es un hechizo de Terram y no de Auram. Del mismo modo, Plaga de ranas (véase «Gusanos», más abajo) es un hechizo de Animal: aunque la causa eficiente es el charco en el que las ranas se generan espontáneamente, la causa material (las propias ranas) son animales."
+     ],
+     "caja" : "Causalidad y diseño de hechizos"
+    },
+    {
+     "c" : "Consecuencias de la alteración"
+    },
+    {
+     "p" : "La alteración no cae necesariamente bajo la Técnica hermética de Muto; de hecho, la mayor parte de la alteración consiste en cambios naturales y es competencia de los hechizos de Rego. Por ejemplo, el agua puede convertirse en vapor o en hielo bajo la influencia de Rego, pues ambos son estados naturales del agua: el primero se debe a una alteración de la cantidad de partículas húmedas del agua, y el segundo a la digestión hacia más partículas frías. Rego también puede hacer que una sustancia resista mejor la alteración reforzando su capacidad retentiva. La alquimia (véase el capítulo cinco: filosofía experimental) opera mediante estas alteraciones naturales de la sustancia, por medio del refinado y la purificación."
+    },
+    {
+     "p" : "La Técnica de Muto, en cambio, no actúa mediante la digestión ni la retención; manipula directamente la categoría de la cualidad para alterar las propiedades de una sustancia —como su color, su forma o su densidad— sin que haya un cambio real de sustancia. La forma y la materia originales permanecen inalteradas, de modo que un hombre convertido en cerdo con un hechizo de Muto es simplemente un hombre con las categorías de un cerdo, y sigue pudiendo ser afectado por hechizos de Corpus, así como por hechizos de Animal que se dirijan a su nueva figura. Los miembros de la Casa Bjornaer logran un cambio más profundo; la bestia del corazón parece tener una forma distinta de la figura humana, aunque la materia sigue siendo la misma. Si los magi herméticos llegaran a comprender esto del todo, quizá fuera posible un cambio antinatural permanente."
+    },
+    {
+     "c" : "Cambio de cantidad: crecimiento y disminución"
+    },
+    {
+     "p" : "Igual que un objeto tiene una capacidad digestiva y otra retentiva, tiene también una capacidad atractiva y otra expulsiva; la primera la confieren sus partículas calientes y secas, y la segunda las frías y húmedas. Como todas las sustancias tienen los cuatro tipos de partículas, todas las cosas son capaces de atraer hacia sí más materia (y así crecer) o de expulsar la materia superflua (y así menguar). Los objetos con abundancia de calor y sequedad tienden naturalmente a crecer atrayendo más de sí mismos hacia sí mismos; basta ver la capacidad del fuego para expandirse y crecer con rapidez. A la inversa, un objeto especialmente húmedo y frío disminuye de forma natural su propia sustancia, como el agua, que tiende a evaporarse o a filtrarse si nada se lo impide."
+    },
+    {
+     "p" : "Son las propiedades atractivas de los seres vivos las que les permiten crecer a lo largo de toda su vida, y las fuerzas de atracción y expulsión ordenan también las estaciones, pues hacen que las esferas cálidas del aire y el fuego se expandan en verano a expensas de las esferas frías del agua y la tierra (y a la inversa en invierno)."
+    },
+    {
+     "c" : "Consecuencias del crecimiento y la disminución"
+    },
+    {
+     "p" : "La forma más sencilla de simular el crecimiento con magia es crear más sustancia directamente, informando materia nueva para dar cuenta del cambio de tamaño, y por tanto es un ejercicio de la Técnica de Creo. Muto también puede hacer crecer algo, pero lo hace manipulando las categorías de la cantidad, de modo que un objeto o criatura se vuelve más grande o más pesado sin el correspondiente aumento de sustancia; tal cambio es antinatural y no puede dar lugar a un crecimiento permanente."
+    },
+    {
+     "p" : [
+      "En una facultad de una universidad estalla un debate entre los maestros. ¿Es el tamaño un rasgo de la sustancia o de la cantidad? ¿Puede un objeto hacerse más grande sin aumento de sustancia? ¿Pesaría lo mismo ese objeto, o su peso aumentaría? Lo que empieza como una disputa académica se vuelve algo más cuando se contagia al alumnado, que toma partido con entusiasmo. Pronto los dos bandos recurren a la violencia física, que se extiende a la ciudad y amenaza con ponerse realmente fea (véase el capítulo siete: universidades, la ciudad y los universitarios). Los recursos de una alianza (o incluso la propia alianza) peligran con el tumulto. (Nótese que tales reacciones violentas ante debates académicos no son infrecuentes en la Europa Mítica.) ¿Y la causa de este tumulto? La facultad ha obtenido un objeto encantado con Objeto agrandado. Desde un punto de vista hermético, es importante descubrir cómo llegó este objeto a manos de la universidad y recuperarlo de manos mundanas. El creador del objeto se enfrenta a posibles cargos por poner en peligro a sus sodales de la Orden y, si actuó a propósito, por interferir con los mundanos."
+     ],
+     "caja" : "Semilla de historia: una cuestión de tamaño"
+    }
+   ]
+  },
+  {
+   "n" : "Cambio de lugar: el movimiento",
+   "pags" : "25-27",
+   "id" : "a-movimiento",
+   "bloques" : [
+    {
+     "c" : "Cambio de lugar: el movimiento"
+    },
+    {
+     "p" : "Todo lo capaz de movimiento, animado o inanimado, es movido por algo que se distingue de la cosa movida. Así, el espíritu vivo que hay dentro de una cosa animada es el motor, y el cuerpo de la criatura, lo movido. En los objetos inanimados, en cambio, el motor y lo movido son física y espacialmente distintos entre sí, y es esto lo que separa lo animado de lo inanimado."
+    },
+    {
+     "p" : "En el mundo sublunar, el movimiento natural de los objetos inanimados es siempre en línea recta. Todos los objetos encuentran su propio nivel según el equilibrio de sus elementos, a menos que algo los retenga. Así, una piedra, hecha sobre todo de partículas frías y secas, busca moverse hacia el centro del mundo y reposa en la superficie de la tierra. El agua es relativamente pesada pero no absolutamente pesada (como la tierra), de modo que se eleva sobre la tierra pero se hunde bajo el aire o el fuego. El fuego es absolutamente ligero; al ser un elemento caliente, asciende todo lo que puede alejándose del centro del mundo, mientras que el aire es relativamente ligero y encuentra su propio nivel entre las capas del fuego y del agua. El motor inicial en todo movimiento natural es el generans (o generador) que produjo originalmente el cuerpo que se mueve. Así, el fuego produce fuego (como cuando se prende un leño) y confiere al fuego nuevo todas las propiedades que pertenecen al fuego, incluida la capacidad de ascender de forma natural cuando nada lo estorba."
+    },
+    {
+     "p" : "Además del movimiento natural de los objetos, estos pueden experimentar también movimiento precipitado (llamado también violento o accidental), que es el movimiento contrario al que determina naturalmente el elemento dominante del objeto. El motor inicial del movimiento precipitado suele ser fácil de identificar, pues debe estar en contacto físico con lo que mueve. Así, un hombre es el motor inicial cuando lanza una piedra, y para ello debe vencer la resistencia de la piedra, que nace de su deseo de moverse naturalmente hacia abajo. Pero ¿qué mantiene la piedra en movimiento una vez que ha perdido el contacto con su motor inicial? El motor inicial no solo mueve la piedra, sino también el aire por el que se la lanza. La primera porción de aire empuja la piedra y activa al mismo tiempo la porción de aire contigua, que empuja la piedra un poco más allá, y así sucesivamente. A medida que el proceso continúa, la fuerza motriz de las sucesivas unidades de aire disminuye poco a poco hasta que se llega a una unidad de aire incapaz de activar la siguiente porque su propia resistencia es demasiado grande. En ese momento la piedra empieza a caer con su movimiento natural hacia abajo."
+    },
+    {
+     "p" : "Tanto el fuego como el agua pueden también propagar el movimiento precipitado de un objeto; solo el elemento tierra, que es absolutamente inmóvil, no puede hacerlo. El agua es más densa que el aire y, por tanto, ofrece más resistencia, de modo que el movimiento precipitado no lleva al objeto tan lejos como en el aire antes de que el movimiento natural tome el relevo. El fuego, por otra parte, es menos denso que el aire, y un objeto puesto en movimiento precipitado en la esfera del fuego sigue moviéndose mucho más tiempo del que sería posible en el aire; prueba de ello son los largos años que los cometas o los meteoros permanecen en la esfera del fuego."
+    },
+    {
+     "p" : "Por encima de la esfera lunar, el movimiento puede regirse por reglas distintas. Los filósofos que, siguiendo a Aristóteles, postulan la existencia del éter en el reino celeste teorizan que el movimiento natural del éter es circular y no lineal, y que por tanto la rotación de las esferas celestes es producto de su eterno movimiento natural. Las voces discrepantes que niegan la existencia del éter afirman que la esfera del fuego se extiende hasta el reino celeste y se vuelve cada vez más enrarecida hasta no oponer resistencia alguna a los objetos. En consecuencia, los astros errantes, puestos en movimiento precipitado por el Primer Motor cuando los creó, siguen moviéndose hasta hoy en sus órbitas eternas."
+    },
+    {
+     "c" : "Consecuencias del movimiento"
+    },
+    {
+     "p" : "Puede parecer contrario a la intuición del lector moderno, pero sin un concepto de ímpetu la velocidad de un objeto no guarda relación alguna con la fuerza que lo impulsa. Así, un arma arrojadiza como el proyectil de una honda no puede hacer más daño si se lanza con mayor velocidad; solo importa la fuerza que le imparte el motor inicial. Además, las piedras lanzadas por un hombre fuerte no viajan más deprisa que las lanzadas por uno débil, aunque pueden llegar más lejos porque su capacidad de vencer la resistencia de la piedra y del aire es mayor."
+    },
+    {
+     "p" : "Un objeto impulsado y guiado infaliblemente hacia su blanco con magia de Rego (como La honda invisible) tiene a la magia como motor inicial y subsiguiente, y por tanto le afecta la Resistencia Mágica. Para superar este problema, algunos hechizos de Rego no requieren Penetración, porque funcionan de una de dos maneras. La primera: el objeto puede colocarse en lo alto del aire con magia y luego soltarse, de modo que el movimiento natural (es decir, la caída) lo lleve sobre el blanco deseado. Este método requiere una tirada de Puntería para asegurar que el objeto se suelta en la posición correcta. La segunda: usar la magia como motor inicial de un objeto, pero dejar que el movimiento posterior lo proporcione la fuerza motriz del aire. Este método también requiere una tirada de Puntería, porque el control mágico del objeto debe soltarse lo bastante pronto para que los motores no mágicos hayan tomado el relevo cuando el objeto llegue a su blanco. Algunos miembros de la Casa Flambeau se han hecho expertos en uno u otro método, y pueden encontrarse hechizos de ejemplo que los emplean en Houses of Hermes: Societates, Casa Flambeau."
+    },
+    {
+     "p" : [
+      "Podría lograrse mágicamente el vuelo sostenido de una nave apoyándose en el movimiento natural de los elementos. La creación de fuego (en un espacio cerrado) haría que el objeto ascendiera, mientras que la creación de tierra haría que cayera. Si el equilibrio fuera el correcto, la nave podría surcar los cielos a la altitud que se deseara. Es probable que un magus que construya una nave así cause revuelo entre las comunidades que sobrevuele."
+     ],
+     "caja" : "Semilla de historia: arriba y lejos"
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Enciclopedias"
+    },
+    {
+     "p" : "Una enciclopedia suele componerse de varios libros que contienen una enorme cantidad de datos, pero muy pocos comentarios, teorías o digresiones. En términos de juego, se representan mediante una serie de tractatus, cada uno de los cuales puede estudiarse con independencia de los demás. Algunas de las colecciones más grandes pueden tener más de una docena de libros, pero las escritas hace varios siglos suelen haber llegado hasta nuestros días incompletas, y varios libros pueden ser rarísimos o haberse perdido por completo. Los «libros» que forman una enciclopedia típica son más breves que un tomo normal; cada 5 libros (o fracción) se tratan como un único tractatus sobre un tema dado, y por término medio cada tractatus constituye un volumen aparte. Las enciclopedias se escriben del mismo modo que los tractatus; es la organización de la materia y su carácter seriado lo que hace que se considere enciclopédico el alcance de un tractatus."
+    },
+    {
+     "p" : "Además de usarse como tractatus, las enciclopedias tienen otro uso, quizá más importante: pueden ayudar a investigar un tema determinado. La enciclopedia puede auxiliar la investigación como si fuera una biblioteca por derecho propio (véase Covenants, páginas 98–99, para las reglas de investigación). Un personaje que busca un dato en una enciclopedia y dedica una hora a rastrearla puede hacer una tirada de Inteligencia + Habilidad, con un Factor de Dificultad determinado por lo oscuro de la información buscada. El personaje no necesita tener la Habilidad en cuestión para investigar con una enciclopedia pero, naturalmente, debe saber leer el idioma en que está escrita. Si el personaje no tiene la Habilidad, se considera que vale cero, como si fuera una Habilidad que se puede usar sin entrenamiento. Las enciclopedias grandes dan una bonificación a esta tirada: cada tractatus de una enciclopedia sobre la materia adecuada da una bonificación de +1 a la tirada de Habilidad para esa materia. La extensión de la enciclopedia determina qué temas pueden investigarse; algunas se restringen a Habilidades concretas, o incluso a especialidades concretas de Habilidades. Se puede incluso usar para investigar (pero no para estudiar) una enciclopedia escrita por uno mismo, ya que recoge lo que el autor pudo haber olvidado."
+    },
+    {
+     "p" : "Ejemplo: las Etimologías de Isidoro contienen dos tractatus sobre Philosophiae (filosofía natural), de modo que dan una bonificación de +2 a una tirada de Inteligencia + Philosophiae para descubrir un dato sobre las maravillas del mundo natural, pero no pueden usarse para investigar otras especialidades de Philosophiae."
+    },
+    {
+     "p" : "A continuación se enumeran enciclopedias de ejemplo y los tractatus que las componen. Las especialidades del tema deben ignorarse a efectos de estudio; solo son relevantes para la investigación."
+    },
+    {
+     "l" : [
+      "Las Etimologías, de Isidoro de Sevilla; cuatro tractatus de Calidad 8 (20 libros): Artes Liberales, Philosophiae (filosofía natural) x 2, Medicina.",
+      "Historia natural, de Plinio el Viejo; ocho tractatus de Calidad 6 (37 libros): Philosophiae (metafísica) x 2, Philosophiae (filosofía moral), Philosophiae (filosofía natural) x 5.",
+      "Aforismos, de Hipócrates; dos tractatus de Calidad 7 (7 libros): Medicina x 2.",
+      "Biblioteca, de Focio; cuatro tractatus de Calidad 7 (17 libros): Teología x 2, Conocimiento de la Iglesia (historia), Conocimiento de Europa (historia).",
+      "Quadrivium, de Boecio; dos tractatus de Calidad 8 (6 libros); Artes Liberales (quadrivium) x 2.",
+      "Sobre la división del tiempo, de Beda el Venerable; dos tractatus de Calidad 9 (6 libros); Artes Liberales (aritmética) x 2.",
+      "De Ordinis Hermetici, de Quaertus de Bonisagus, cinco tractatus de Calidad 9 (22 libros); Código de Hermes x 2, Conocimiento de la Orden de Hermes (historia) x 2, Conocimiento de la Orden de Hermes (geografía)."
+     ]
+    }
+   ],
+   "n" : "Enciclopedias",
+   "pags" : "26",
+   "id" : "a-enciclopedias"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Filosofía natural"
+    },
+    {
+     "p" : "Mientras que la metafísica estudia por qué el mundo es como es, la filosofía natural considera lo que el mundo es. Quienes estudian filosofía natural buscan respuestas sobre geografía, geología y meteorología, así como sobre los seres vivos como las plantas, los peces, las aves y los mamíferos. Gran parte de este saber está contenido en las grandes obras de los autores enciclopédicos. La Historia natural de Plinio abarca 37 libros, en el primero de los cuales afirma incluir la sabiduría de más de 2000 libros de no menos de un centenar de autores primarios (y de innumerables fuentes secundarias). La obra de Plinio subraya lo curioso y lo extraño de los fenómenos naturales: 24 libros sobre zoología y botánica; cinco sobre mineralogía; dos sobre geografía; y uno sobre cosmografía y otro sobre la condición humana. Casi tan extensa, y aún más influyente, es la enciclopedia de 20 volúmenes de Isidoro de Sevilla, las Etimologías. Esta vasta obra, como su nombre indica, destaca la importancia de conocer la derivación de una palabra y lo que esta revela sobre la esencia y la estructura de aquello a lo que se refiere."
+    },
+    {
+     "c" : "Geografía"
+    },
+    {
+     "p" : "La geografía es el estudio de la esfera de la tierra y, por asociación, de la esfera del agua que la cubre. Es evidente para todo el que tenga razón que la tierra no es plana, sino una bola. La tierra es el elemento en el centro del mundo, y si fuera plana podría haber algo debajo de ella, lo cual, nos dice la razón, es falso. Además, una ciudad situada en el extremo oriental de una tierra plana tendría la mañana y el mediodía a la vez, pues apenas hubiera salido el sol allí ya estaría en su cénit. Del mismo modo, una ciudad en el extremo occidental tendría una mañana extraordinariamente larga, y luego el mediodía y la puesta de sol ocurrirían simultáneamente. Puesto que para todos los pueblos el tiempo que va de la mañana al mediodía y del mediodía a la puesta de sol es igual de largo, está claro que la tierra es redonda."
+    },
+    {
+     "p" : "La tierra es por naturaleza fría y seca. Sin embargo, la zona central, situada directamente bajo la trayectoria del sol, está abrasada por su calor. Además, los dos polos de la tierra (el ártico, de este lado de la zona tórrida, y el antártico, del otro) están tan alejados del sol que están atados por un hielo perpetuo. Dos partes, no obstante —una entre la zona ártica y la zona tórrida, y otra entre la zona tórrida y la zona antártica—, son aptas para mantener habitantes y se llaman zonas templadas."
+    },
+    {
+     "p" : "Dentro de cada zona templada hay dos áreas habitables. El océano divide la bola de la tierra a lo largo de su ecuador y a lo largo del meridiano que une los dos polos entre sí. Así, el área habitable conocida ocupa solo una cuarta parte del globo terrestre. Su área habitable compañera, en el mismo lado de la zona tórrida pero separada de ella por el meridiano, es la de los antictones. En el mismo lado del meridiano pero separada de él por la zona tórrida están los anteci. Por último, directamente opuestas al área conocida en la bola de la tierra se encuentran las antípodas."
+    },
+    {
+     "p" : "El área habitable conocida está limitada al norte por la zona ártica, al sur por la zona tórrida, y al este y al oeste por las corrientes de marea del océano. Aunque se la llama templada, no lo es de manera uniforme, pues las regiones más cercanas a la zona ártica son frías y húmedas, y las más próximas a la zona tórrida son calientes y secas. La parte oriental es caliente y húmeda y la occidental fría y seca; solo la parte central es uniformemente templada. Se divide en tres partes: Asia, África y Europa. Asia comienza en el este y se extiende al norte hasta el ártico y al sur hasta la zona tórrida. Termina en el oeste en el río Don (que la separa de Europa) y el río Nilo (que la separa de África). De la zona habitable conocida no ocupada por Asia, África toma la porción meridional y Europa la septentrional, y las separa entre sí el mar Mediterráneo. El centro mismo del área habitable se encuentra en Jerusalén, donde confluyen Asia, Europa y África."
+    },
+    {
+     "p" : "El Gran Océano que separa los hemisferios norte y sur del mundo es la fuente de toda humedad; se encuentra en medio de la zona tórrida y rodea la tierra a lo largo del ecuador. El calor excesivo de la zona tórrida hace imposible llegar a ese lugar, y sin embargo la filosofía ha demostrado que existe. En cada meridiano el Gran Océano se divide en dos corrientes: una se dirige al norte y la otra al sur. En el área habitable conocida esto significa que una corriente de marea (llamada mar Índico) se dirige al norte por el este de Asia, y la otra (llamada mar Atlántico) se dirige al norte por el oeste de África y Europa. Cuando estas dos corrientes de marea se encuentran en el norte, el mar es succionado hacia atrás por la colisión, lo que crea el flujo y el reflujo de las mareas. Al rodear la tierra, estas corrientes de marea fluyen hacia el mar del Norte, el Mediterráneo y el mar Negro, el mar Arábigo y el mar Caspio."
+    },
+    {
+     "caja" : "Viajes a lo desconocido",
+     "p" : [
+      "Se desconoce la naturaleza de las otras tres áreas habitables, pero se presume que están pobladas igual que la conocida. Cada una está separada de la región habitable conocida por la zona tórrida, por el meridiano o por ambos. La zona tórrida es una región de calor intenso, pues allí el sol está más cerca de la tierra. Es también el lugar del Gran Océano y fuente de las mareas, y debería suponer un obstáculo considerable, incluso para los magi. El meridiano que corre entre los polos no es más fácil de cruzar; las poderosas corrientes de marea que fluyen del ecuador a los polos generan olas y vientos inmensos, y la región está frecuentada por demonios bajo el control de Meririm, el Diablo del Meridiano (véase Realms of Power: The Infernal, páginas 27 y 42, para más detalles sobre Meririm y su Orden de Poderes Aéreos).",
+      "Se cree comúnmente que la región antipodal (al otro lado de la zona tórrida y del meridiano) alberga en su centro el monte del Purgatorio, directamente opuesto a Jerusalén. Este lugar de contrición y arrepentimiento se alza sobre el Infierno, que se extiende hasta el centro mismo del mundo. Los habitantes de las antípodas, según esta visión, serían los demonios y las almas condenadas que rechazan a Dios y que por ello sufren por sus pecados.",
+      "Sin embargo, el Infierno es solo uno de los tres reinos sublunares, y una posibilidad intrigante es que los dos reinos sobrenaturales no divinos restantes se encuentren en las otras dos regiones habitables. Bajo tal cosmología, el Reino feérico estaría físicamente situado al oeste de Europa, en la región antictona. Cualquier aventurero intrépido que lograra sortear los peligros del meridiano podría entrar físicamente en Arcadia en lugar de depender de la magia feérica para hacerlo. Del mismo modo, un explorador que se dirigiera al sur desde África y que por algún milagro lograra sobrevivir a la zona tórrida se encontraría en el Reino de la Magia, en la región templada de los anteci. Huelga decir que cualquier saga que implique la exploración de las otras regiones templadas (alberguen o no, en realidad, los reinos sublunares) resulta decididamente inusual y es probable que tenga pocos de los rasgos de la Europa Mítica."
+     ]
+    }
+   ],
+   "pags" : "27-28",
+   "n" : "Filosofía natural y geografía",
+   "id" : "a-natural"
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Meteorología"
+    },
+    {
+     "p" : "La meteorología es el estudio de la esfera del aire y, por asociación, de la esfera del fuego que la rodea. El tiempo atmosférico es producto del movimiento de las partículas húmedas y calientes que componen el aire. La lluvia, aunque está compuesta de agua, es producto de la humedad del aire, por lo que es un fenómeno de la esfera del aire. Del mismo modo, el rayo y los fuegos aéreos asociados son producto del calor del aire y, por tanto, son una vez más de naturaleza aérea y no ígnea."
+    },
+    {
+     "p" : "El viento es resultado del movimiento precipitado del aire, que tiene varias causas. El aire puede ser movido por los reflujos de las corrientes de marea, por lo que tiende a haber más viento en la costa. También puede ocurrir que el aire atrapado en las cavernas de la tierra luche por escapar, y el movimiento de su ascenso desde el centro por las fisuras de la tierra crea vientos poderosos. Si este aire no puede escapar de las cavernas de la tierra y encuentra un suelo que cede, lo atraviesa y provoca un terremoto."
+    },
+    {
+     "p" : "El aire enfriado por el frío de la tierra o del agua se transforma en una sustancia acuosa, que es lo que llamamos nube. Cuando los rayos del sol tocan la nube, la separan, pues tal es la naturaleza del calor. Divididas del aire, las partículas acuosas caen a la tierra como lluvia según su propensión natural, y al caer chocan con el aire y causan vientos tormentosos, los más violentos de todos. En ocasiones la lluvia se debe a que el viento levanta humedad de ríos, marismas y lagos; la lluvia de esta clase suele contener ranas o peces. En verano, el calor lleva la humedad levantada por los vientos a las partes altas del cielo, donde encuentra un viento frío y seco. El agua se congela así y se convierte en una sustancia pétrea que luego cae como granizo. En invierno, la humedad no es llevada tan lejos y la enfría en cambio la atmósfera fría, y cae como nieve."
+    },
+    {
+     "p" : "El aire que asciende de la tierra arrastra a veces consigo partículas de tierra que se secan bajo el calor del sol y forman una sustancia pétrea que las nubes llevan en su seno. Cuando las nubes de la parte más alta del cielo chocan entre sí, crean el trueno. Este movimiento produce calor, que enciende el aire hasta convertirlo en una sustancia ígnea. Es la coruscación: destellos de fuego que saltan entre las nubes. Puesto que la naturaleza del fuego es separar, la coruscación hiende las nubes y enciende las piedras que llevan, y estas descienden entonces a la tierra con fuerza violenta y producen el rayo. Los meteoros tienen el mismo origen, pero resultan de colisiones más moderadas entre nubes; por consiguiente, las piedras tienen menos fuerza y se consumen antes de llegar a la tierra. Los cometas tienen un origen completamente distinto; mientras que los meteoros descienden de la atmósfera superior a la inferior, los cometas viajan en sentido opuesto. Son una exhalación terrestre procedente de un lugar caliente, como un volcán, y su movimiento por la atmósfera inferior crea calor y hace que se inflamen. La luz de un cometa, a diferencia de la de un meteoro, se extiende tras él como una larga cabellera."
+    },
+    {
+     "p" : "El fuego aéreo puede crearse también cuando el viento de la atmósfera alta se precipita sobre la humedad quieta de la atmósfera baja; tales fuegos descienden a la deriva para posarse en lugares altos como árboles, mástiles y puntas de lanza. Estos fuegos no tienen piedras en su interior, así que no golpean ni hieren. Difieren en tamaño, forma y color: pueden ocupar la mitad del cielo septentrional, en cuyo caso se los conoce como aurora boreal; o pueden aparecer como bolas o barriles que flotan cerca del suelo, y se llaman pithia."
+    },
+    {
+     "p" : "Después de la lluvia aparece a menudo un arcoíris. Algunos filósofos afirman que está compuesto de sustancia: que es una nube brillante que refleja los colores de los elementos que la impregnan: rojo del fuego; púrpura del aire; azul del agua; y verde de la tierra. Otros sostienen que el arcoíris carece de sustancia y que es, en cambio, una imagen del sol proyectada sobre las nubes. Nadie duda de que la causa final del arcoíris es la promesa hecha por Dios a Noé según se describe en el libro del Génesis."
+    },
+    {
+     "p" : [
+      "Los magi del Collegium usan el ejemplo de la meteorología para refutar la causalidad aristotélica. Al fin y al cabo, si la causa material del rayo es una piedra que se ha incendiado, ¿por qué El conjuro del rayo es un hechizo de Auram? La réplica del Liceo es que la «piedra» es simplemente una aglomeración de partículas frías y secas, y que el «fuego» son partículas calientes y secas, pero que ambos tipos de átomo están contenidos en el aire. Ninguno de los bandos se deja convencer por los argumentos del otro; sin embargo, los fenómenos meteorológicos son indiscutiblemente magia de Auram, y los intentos de recrearlos con otras Formas no han producido resultados creíbles."
+     ],
+     "caja" : "El Collegium y la meteorología"
+    }
+   ],
+   "n" : "Meteorología",
+   "pags" : "28",
+   "id" : "a-meteorologia"
+  },
+  {
+   "pags" : "28-30",
+   "n" : "Seres vivos: plantas, aguas, aire y tierra",
+   "id" : "a-vivos",
+   "bloques" : [
+    {
+     "caja" : "El Collegium y los seres vivos",
+     "p" : [
+      "Algunos magi sostendrían que la definición comúnmente aceptada de vida es insuficiente. Argumentan que todo lo que tiene mente está vivo, y amplían la categoría para incluir espíritus, demonios, hadas, ángeles e incluso objetos inanimados (al fin y al cabo, hechizos como Lo que cuenta la piedra de la mente que reposa permiten conversar con una roca). El Collegium rechaza este punto de vista y admite que una mente pueda existir con independencia de la vida y viceversa. El Collegium sostiene que cuando un magus habla con una roca o con un árbol, habla con el espíritu de ese objeto: una mente incorpórea que, aun así, no está viva. Otros magi no ven necesidad de distinguir entre vida y no vida, puesto que Bonisagus no hizo tal distinción cuando ideó las Formas y no tiene ninguna utilidad significativa en la magia hermética."
+     ]
+    },
+    {
+     "c" : "Los seres vivos"
+    },
+    {
+     "p" : [
+      "Y dijo Dios: Produzca la tierra seres vivientes según su especie, bestias, reptiles y animales de la tierra según su especie. Y fue así.",
+      "— Génesis 1,24"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : "La definición mínima de vida es la capacidad de tomar alimento y de aumentar y disminuir por el propio poder de la cosa, y no como resultado de una acción mecánica exterior. Todas las cosas están compuestas de cuatro tipos de partículas y, por tanto, tienen la capacidad de atraer lo que las nutre, retener lo que se ha atraído, digerir lo que se ha retenido y expulsar lo impuro; pero los seres vivos pueden dirigir estas fuerzas activamente en lugar de padecerlas pasivamente, lo que les permite dirigir sus propios cambios (véase Metafísica, más arriba)."
+    },
+    {
+     "p" : "El grado más bajo y mínimo de participación en la vida es el de la planta, que posee el poder básico de la facultad natural para cambiar por su propio poder y actuar como causa eficiente de otras de su propia especie. En el siguiente escalón de la jerarquía de los seres vivos están aquellos que, además de la facultad natural, tienen la facultad sensitiva y, por tanto, perciben el mundo que los rodea. Hay seres que poseen este poder pero carecen de los poderes consiguientes del deseo y del movimiento para satisfacer sus deseos; son las criaturas inmóviles, como los moluscos, que están a medio camino entre la planta y el animal. La mayoría de los seres con facultad sensitiva poseen movimiento, sin embargo, y componen la clase de los animales. El tercer grado de vida lo ocupan las criaturas racionales, como los humanos y los espíritus. Aunque los animales naturales carecen de racionalidad y de conocimiento, tienen una sabiduría natural nacida de su instinto (véase La mente humana, Estimación, más abajo). Pueden construir moradas, criar a sus pequeños, buscar su alimento, huir del peligro y defenderse del daño. Pueden buscar las hierbas que curarán sus males, y saben cuáles les ayudarán o perjudicarán por medio de la estimación; y sin embargo no puede decirse con verdad que tengan ni intelecto ni razón (véase La mente humana, más abajo)."
+    },
+    {
+     "c" : "Las plantas"
+    },
+    {
+     "p" : "Dios hizo las plantas antes de hacer el sol para que no pareciera que el sol causaba la producción de las plantas, y sin embargo los paganos siguen errando al adorar al sol como originador de las hierbas verdes y los árboles. Las plantas se proveen en beneficio de los humanos: muchas son alimento para los humanos, otras son alimento para los animales que a su vez son alimento para los humanos. Algunas son medicinas para los humanos, otras proporcionan fibra para vestidos, y las plantas más sólidas se usan en edificios y fortificaciones, y como instrumentos de oficio y de guerra."
+    },
+    {
+     "p" : "Las plantas son de dos clases: las hierbas verdes y los árboles frutales. Las propias hierbas son alimento para animales y humanos, y se consume la planta entera; mientras que los árboles dan alimento, como frutos y hojas, que se renueva cada año a partir del cuerpo principal de la planta. Existen también esas espinas, cardos y hierbas venenosas que no pueden ofrecer ningún beneficio a la humanidad. Su origen se atribuye a una de tres causas. La primera es que no existían antes del pecado del hombre, sino que se hicieron después. La segunda es que precedieron al primer crimen del hombre, pero no causaban daño, pues eran incapaces de herir a los humanos mientras estos permanecieron libres de pecado. La tercera es que estas plantas nocivas adquirieron sus formas ásperas y sus cualidades dañinas tras la expulsión del hombre del Edén. Sean cuales sean sus orígenes, el propósito de tales plantas es convencer al hombre de su error y castigarlo por su pecado."
+    },
+    {
+     "p" : [
+      "El hijo de un noble importante está gravemente herido y ninguna ayuda médica puede curarlo. Los personajes no pueden usar la magia para salvarlo, porque no pueden (carecen de los hechizos o de la vis) o no quieren (no siempre es políticamente conveniente que se descubra que uno es un magus). Un erudito sugiere capturar un animal salvaje, herirlo del mismo modo y dejarlo libre. El instinto del animal debería llevarlo a buscar una cura, que los médicos podrían luego aplicar al heredero del señor. Corresponde a los personajes hallar un animal adecuado que represente al muchacho sin ofenderlo, capturarlo y herirlo como corresponde, y luego seguirlo en su errático vagar por los parajes salvajes hasta encontrar una cura. Cuando el animal se interne en una regio, los personajes deberán seguirlo hacia peligros desconocidos para descubrir la cura que necesitan para salvar al joven señor."
+     ],
+     "caja" : "Semilla de historia: una cura por poderes"
+    },
+    {
+     "p" : [
+      "Un erudito se topa con un árbol que no reconoce. Cuenta a sus colegas sus estudios sobre esta planta desconocida: su fruto es desagradable e indigesto, pero no venenoso; ningún animal lo come. La madera es demasiado blanda para cualquier uso, y ni siquiera arde bien. Según todos los criterios, el árbol no tiene utilidad alguna, lo que contraviene la doctrina de que las plantas existen para servir al hombre. Sus hallazgos suscitan interminables debates en los círculos académicos hasta que el obispo se ve obligado a intervenir. Examina el árbol y su conclusión es esta: el propósito del árbol es recordar al hombre la inefabilidad de Dios. Para un magus el propósito del árbol es más transparente: es una fuente de vis, quizá una que es anterior a la visita del erudito. Sin embargo, la atención de los escolásticos ha convertido al árbol en una especie de celebridad local, y muchos visitan esta maravilla natural de camino a la ciudad o de regreso de ella. La atención resulta molesta para los magi que intentan recolectar su vis, sobre todo porque los visitantes suelen llevarse recuerdos del árbol insignificante."
+     ],
+     "caja" : "Semilla de historia: el árbol insignificante"
+    },
+    {
+     "c" : "Criaturas vivas de las aguas"
+    },
+    {
+     "p" : "Las cosas que viven en el agua, aunque puedan vivir también en tierra, se cuentan entre los pisces o peces. Nadar es una forma de reptar: los peces se arrastran por el agua con sus aletas igual que los reptiles se arrastran por la superficie de la tierra. Algunos peces se llaman anfibios si pueden vivir en tierra además de en el agua, y entre tales criaturas se cuentan los cocodrilos, las focas, los castores y las nutrias. Los peces participan en menor medida que los animales terrestres de los poderes aprehensivos del alma viva. Por eso responden peor a su entorno, y por ello tienen menos vida."
+    },
+    {
+     "c" : "Criaturas vivas del aire"
+    },
+    {
+     "p" : "Las aves ocupan el espacio por encima de las esferas terrestre y acuática, pero por debajo de la bóveda ígnea del firmamento. Se sabe que el vuelo de toda ave puede llegar hasta la tierra, pero no todas son capaces de llegar al firmamento; solo las aves nobles, como las águilas, alcanzan tales alturas, e incluso ellas no pueden volar realmente dentro de la esfera del fuego que rodea la tierra. Hay numerosos tipos de aves, que difieren por su clase y sus costumbres: algunas rehúyen al hombre (como la paloma bravía), mientras que otras se deleitan con él (como la golondrina); algunas son audaces (como el halcón), mientras que otras son tímidas (como la codorniz); algunas van en bandadas (como el estornino), mientras que otras son solitarias (como el águila); y algunas saben cantar (como el cisne), mientras que otras solo graznan (como el pato). Y sin embargo todas se llaman aves porque no siguen caminos rectos (a-viae) sino que se desvían por cualquier senda."
+    },
+    {
+     "c" : "Criaturas vivas de la tierra"
+    },
+    {
+     "p" : "Los animales de la tierra fueron hechos de tres clases. La primera clase son los pecora o ganado: animales mansos aptos para el uso del hombre. Esto incluye los animales que Dios destinó a ser bestias de carga y también los que proporcionan alimento, tanto leche como carne. Segundos son los repta o reptiles, que se mueven arrastrando el vientre por la tierra. Por último están las ferae o fieras, aquellos animales terrestres que poseen una fiereza indómita. Algunos filósofos separan de las ferae a los cuadrúpedos, aquellos animales que carecen de la furiosa crueldad de las bestias depredadoras pero que, con todo, son indomables, como los antílopes, los ciervos y las liebres."
+    },
+    {
+     "p" : "Algunos animales son dañinos para el hombre pero, como las plantas venenosas, solo se volvieron perjudiciales después de que el Hombre pecara. Si fueron creados tras la Caída o ya existían pero se volvieron peligrosos después es cuestión de debate entre los filósofos; sea como fuere, su propósito está claro. Los animales dañinos existen para infundir temor y castigar los vicios de la humanidad, a fin de poner a prueba y perfeccionar la virtud."
+    }
+   ]
+  },
+  {
+   "pags" : "30-31",
+   "n" : "Gusanos y generación espontánea",
+   "id" : "a-gusanos",
+   "bloques" : [
+    {
+     "c" : "Gusanos"
+    },
+    {
+     "p" : "Las criaturas vivas de las aguas, el aire y la tierra se multiplican por propagación, pero hay también animales que se multiplican por simple generación. Estas criaturas surgen de los elementos, de las plantas o de la podredumbre, y se llaman vermes o gusanos, de donde viene el nombre «bichos» (vermin). Los ratones son los mayores de los bichos, nacidos de la tierra húmeda; los escorpiones proceden de la tierra seca; otros gusanos terrestres son los ciempiés, las lombrices y las hormigas. Las arañas son gusanos del aire, que producen de su cuerpo largos hilos y nunca cesan de tejer. Las anguilas y las ranas nacen del cieno y del barro de ríos y estanques, y la sanguijuela chupasangre es también un gusano de agua. Los gusanos de hoja incluyen las orugas, las langostas y los escarabajos; nacen de las plantas podridas y consumen vegetación. Los gusanos de carne son los más desagradables, pues viven dentro del hombre y de los seres vivos; el enigramus es un gusano que vive en la cabeza, y el lumbicus mora en el estómago. Los piojos y las pulgas viven sobre la piel, mientras que las abejas y las moscas surgen de la carne podrida."
+    },
+    {
+     "p" : [
+      "La generación de «gusanos» a partir de vegetación, carne, tierra, aire y agua en descomposición es un proceso natural y, por tanto, puede producirse con hechizos de Rego Animal. Solo pueden crearse de forma natural los bichos apropiados al sustrato en bruto. El potencial de la magia hermética para producir bichos es inmenso; un hechizo de Objetivo: Grupo es capaz de producir una masa de animales equivalente a 10 objetivos estándar (animales de Tamaño +1), lo que son unos 2 millones de insectos (Tamaño –15), 50 000 ratones (Tamaño –10), 20 000 ranas (Tamaño –9) o 1000 anguilas (Tamaño –5). Sin embargo, como se trata de un proceso natural, el material de base debe ser capaz de sustentar ese número de criaturas. Un individuo estándar de una Forma dada (el cadáver de un animal de Tamaño +1, una planta de 1 paso en cada dirección, diez pasos cúbicos de suelo, etcétera) puede producir un máximo de 1000 criaturas, sea cual sea su tamaño."
+     ],
+     "caja" : "Generar gusanos"
+    },
+    {
+     "c" : "Nueva pauta de Rego Animal"
+    },
+    {
+     "p" : "Solo se requiere un requisito para el sustrato que da origen a los gusanos si el lanzador no puede percibirlos cuando se generan. Así, se necesita un requisito de Corpus para crear gusanos intestinales, pero no pulgas ni piojos. Para crear gusanos a partir de carne viva, se requiere un requisito de Perdo para pudrir antes la carne."
+    },
+    {
+     "p" : "Nivel 5: hace que surjan bichos por generación espontánea en materia apropiada, como carne, plantas, suelo o agua."
+    },
+    {
+     "caja" : "Plaga de ranas",
+     "p" : [
+      "Rego Animal 20",
+      "Alc: Toque, Dur: Mom, Obj: Grupo",
+      "Un enjambre de ranas se genera espontáneamente en un charco de agua tocado por el lanzador. Un charco de cinco pasos de ancho y dos de profundidad puede producir mil ranas; por cada aumento de volumen de diez veces, se producen diez veces más ranas hasta un máximo de 20 000 (que es una masa de ranas igual a la de diez cerdos). Del mismo modo, un charco más pequeño produce menos ranas: un charco una décima parte del tamaño produce cien ranas, y uno que sea una centésima parte (de aproximadamente un paso de ancho y medio de profundidad) engendra solo 10 ranas. El agua del charco no disminuye por este hechizo.",
+      "(Base 5, +1 Toque, +2 Grupo)"
+     ]
+    },
+    {
+     "p" : [
+      "Rego Animal 20",
+      "Alc: Vista, Dur: Mom, Obj: Ind",
+      "Requisito: Perdo, Corpus",
+      "El objetivo de este hechizo queda infestado de gusanos de carne, que se instalan en sus intestinos. La víctima adquiere de inmediato Gusanos, como se describe en el capítulo cuatro: medicina, enfermedades, salvo que los síntomas se producen de inmediato.",
+      "(Base 5, +1 Vista, +1 requisito de Perdo, +1 requisito de Corpus)"
+     ],
+     "caja" : "La infestación de gusanos"
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "La mente humana"
+    },
+    {
+     "p" : "La mente, alimentada por la facultad sensitiva (véase el Capítulo cuatro: Medicina), es el vínculo entre el cuerpo y el alma. Las funciones de la facultad sensitiva —llamadas en conjunto los sentidos interiores— son los cinco componentes de la mente. Ten en cuenta que los nombres habituales de estos sentidos no coinciden exactamente con el significado que tienen hoy en castellano. El sentido común reúne lo que captan los órganos de los sentidos, y la imaginación lo almacena. La memoria archiva las experiencias y los pensamientos, que la cognición utiliza para tomar decisiones. Por último, la estimativa se ocupa de las respuestas instintivas a los estímulos externos. Cada uno de los sentidos interiores se describe con detalle más abajo. Estos cinco sentidos los posee cualquier ser dotado de facultad sensitiva, no solo los humanos; sin embargo, la mente animal tiene una cognición muy mermada y una estimativa abundante."
+    },
+    {
+     "p" : "La diferencia principal entre la mente de un animal y la de un ser humano es la posesión de un alma, algo exclusivo de los seres racionales, como los humanos, los ángeles y los demonios. El alma aporta tanto la razón (ratio) como el intelecto (intellectus). La razón se ejerce cuando se procede paso a paso para demostrar una verdad que no es evidente por sí misma, y es la función más alta de la cognición cuando trabaja en conjunción con el alma. La razón se vale de lo que aportan todos los sentidos interiores —las especies sensoriales compuestas en el sentido común, las impresiones no sentidas de la estimativa, el recuerdo de sucesos pasados y los poderes imaginativos de la cognición— para llegar a una conclusión a la que ninguna de las partes de la mente por separado puede llegar sola."
+    },
+    {
+     "p" : "El intelecto es la capacidad de comprender, el proceso de revelar lo evidente por sí mismo, una captación simple de una verdad inteligible. Los ángeles están bendecidos con una comprensión perfecta —intelligentia—, pues lo que perciben lo comprenden por completo y no necesitan de la razón para que se les revele. El intelecto es una intelligentia empañada, que ofrece atisbos frecuentes pero fugaces de la verdadera comprensión: el destello de la inspiración y el amanecer de la comprensión. El intelecto es también el órgano de la moralidad y la sede de la conciencia; el alma sabe qué es bueno y qué es malo sin necesidad de lógica."
+    },
+    {
+     "c" : "Sentido común"
+    },
+    {
+     "p" : "El sentido común o vis compositiva recibe todas las formas e imágenes que perciben los sentidos externos y las combina en una única imagen mental común. Esas imágenes compuestas pueden compararse después con las almacenadas en la memoria o retenidas en la imaginación. También juzga el funcionamiento de un sentido, de modo que, cuando vemos, sabemos lo que estamos viendo. La anestesia aísla el sentido común, de modo que se conserva la sensibilidad sin plena consciencia."
+    },
+    {
+     "c" : "Imaginación"
+    },
+    {
+     "p" : "La imaginación o vis imaginativa retiene lo que se ha visto y vivido incluso después de que las impresiones de los sentidos se hayan desvanecido, y sirve de vínculo entre la memoria y la cognición. Lo que reúne el sentido común, lo conserva la imaginación. Se distingue de la memoria en que la imaginación solo almacena imágenes, sin conceptos, ideas ni emociones asociados a ellas. Lo que comúnmente se llama «pensar» es la evocación de imágenes dentro de la imaginación, aunque planear el futuro corresponde a la cognición."
+    },
+    {
+     "c" : "Cognición"
+    },
+    {
+     "p" : "La cognición es la parte de la mente donde se toman las decisiones. Es un receptáculo del juicio que ejerce el alma, que después coordina las demás partes de la mente y del cuerpo para poner en práctica la voluntad del alma. También conocida como vis phantastica, la cognición llega a las decisiones manipulando imágenes mentales tomadas de los demás sentidos interiores, separando y uniendo la información que contienen. La imaginación solo puede retener lo que se ha percibido directamente, mientras que la cognición puede servirse de las percepciones de la imaginación y combinarlas en cosas que nunca se han experimentado, por ejemplo, montañas de esmeraldas o perros voladores. Esta facultad abarca la invención, la planificación del futuro, el diseño y las imágenes poéticas. Los sueños pueden llegar a la mente dormida desde la cognición, pero esta no es su única fuente; algunos se toman de la memoria para repetir sucesos del pasado, y otros vienen directamente del alma."
+    },
+    {
+     "c" : "Estimativa"
+    },
+    {
+     "p" : "La estimativa o vis aestimativa abarca el instinto. Detecta lo práctico, el significado biológico de las cosas. Permite a una vaca reconocer a su ternero o buscar abrigo de la intemperie. Esas decisiones no las forman los poderes del razonamiento, y los sentidos no perciben la amistad ni la enemistad. La estimativa es el instinto de actuar de una manera determinada basándose en el juicio y no en la decisión, por lo que se distingue de la cognición. La cognición se ocupa de las imágenes de los sentidos para abrir el camino a una síntesis y un análisis discursivos de las percepciones sensoriales. La estimativa, en cambio, opera sobre los derivados de las percepciones sensoriales presentes, reconociendo el peligro, el alimento, la amistad y demás —nada de lo cual se percibe directamente— y moviendo de manera adecuada los poderes locomotores. Este sentido es el que causa los estados emocionales de gaudium, laetitia, ira, tristitia y timor (véase el Capítulo cuatro: Medicina, Estados emocionales) como respuesta a la reacción instintiva ante un objeto."
+    },
+    {
+     "c" : "Memoria"
+    },
+    {
+     "p" : "El poder de la memoria o vis memorativa consiste en actuar como tesoro o depósito de la información descubierta por la estimativa, y se relaciona con ella del mismo modo que la imaginación se relaciona con el sentido común. La imaginación es un almacén de imágenes, mientras que la memoria conserva ideas. La memoria es doble: la memoria sensible retiene, reproduce y reconoce representaciones de la experiencia pasada y sitúa esas experiencias en el tiempo. La memoria racional es el poder de la rememoración, la reminiscencia y la evocación activa, y es patrimonio del hombre y no de la bestia."
+    }
+   ],
+   "id" : "a-mente",
+   "pags" : "31-32",
+   "n" : "La mente humana: los cinco sentidos interiores"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "El Arte hermético de Mentem"
+    },
+    {
+     "p" : "El Arte de Mentem opera directamente sobre los cinco sentidos interiores. La mayoría de los magi apenas conocen la filosofía de la mente y no les importa qué sentidos afectan sus hechizos. Sin embargo, los expertos en el Arte han complementado su práctica mágica con una formación filosófica y han ideado hechizos que manipulan la mente inteligente de maneras interesantes e ingeniosas. Esta sección detalla cómo pueden aplicarse a los cinco sentidos interiores las pautas de hechizos de Mentem de Ars Magica quinta edición (págs. 148–152). En términos generales, una pauta existente que menciona emociones opera sobre la estimativa, y una pauta que menciona pensamientos opera sobre la imaginación. Estos dos sentidos, junto con el sentido común, suelen ser más fáciles de afectar con magia que la memoria o la cognición. Estas pautas revisadas pueden inspirar también hechizos de Animal que afecten a las bestias con Astucia, aunque en general los sentidos de la memoria y la cognición son muy inferiores en los animales, y la estimativa es mucho más fuerte."
+    },
+    {
+     "p" : "La magia hermética no puede afectar a las funciones del alma —la razón y el intelecto—, aunque formen parte de la mente pensante. Sin embargo, puede mejorar la inteligencia en conjunto potenciando el funcionamiento de los cinco sentidos, de modo que la razón fluya con más facilidad (como en El don de la razón), o hacer que una mente quede tan absorbida por uno de esos sentidos que la razón no tenga ocasión de intervenir (como en Mente de la bestia). La cognición abarca el sueño tal como se describe más abajo, pero otros hechizos que afectan a los sueños a través de la cognición (como introducir el espíritu del lanzador en el sueño de otro) pueden encontrarse en The Mysteries Revised Edition, págs. 102–113."
+    },
+    {
+     "c" : "Hechizos de Creo Mentem"
+    },
+    {
+     "caja" : "Mírame",
+     "p" : [
+      "CrMe 15",
+      "Alc: Vista, Dur: Mom, Obj: Ind",
+      "Este hechizo crea un pensamiento en la imaginación del objetivo, que le hace mirar directamente al lanzador aunque antes no se hubiera fijado en él. Esa mirada basta para establecer contacto visual. Si está concentrado en otra tarea, el objetivo puede hacer una tirada de Vitalidad + Concentración contra un Factor de Dificultad de 6 para resistirse. Este hechizo se lanza casi siempre sin voz ni gestos, como una forma discreta de llamar la atención de alguien.",
+      "(Base 4, +3 Vista)"
+     ]
+    },
+    {
+     "p" : [
+      "CrMe 25",
+      "Alc: Ojo, Dur: Conc, Obj: Ind",
+      "Este hechizo coloca a una persona alucinada en la mente de otra a través del sentido común. Nadie más puede ver ni oír a la persona que ven y oyen el objetivo. El lanzador determina el aspecto de la alucinación y, concentrándose, puede hacer que actúe como desee. Él mismo, sin embargo, no puede verla.",
+      "(Base 3, +1 Ojo, +1 Concentración, +1 por dos especies sensoriales, +2 movimiento a voluntad, +1 complejidad)"
+     ],
+     "caja" : "Quimera humana de la mente despierta"
+    },
+    {
+     "c" : "Pautas de Creo Mentem"
+    },
+    {
+     "p" : "La pauta de nivel 3 «Forma palabras en la mente de otro» puede crear cualquier especie sensorial en el sentido común de otro (no solo las audibles), con lo que crea una alucinación que solo el objetivo puede percibir. Cada especie adicional cuesta una magnitud, y las alucinaciones especialmente complejas requieren las mismas modificaciones que la creación de imágenes complejas (ArM5, pág. 144)."
+    },
+    {
+     "p" : "La pauta de nivel 4 «Inocula un pensamiento o una emoción en la mente de otro» crea imaginación o estimativa, respectivamente. Crear imaginación pone literalmente pensamientos en la mente de otro. Crear estimativa provoca la emoción de gaudium, laetitia, ira, tristitia o timor (véase el Capítulo cuatro: Medicina, Estados emocionales) sin un estímulo apropiado."
+    },
+    {
+     "p" : "La pauta de nivel 5 «Crea un recuerdo en la mente de otro» también puede crear elementos de cognición. Con ella se puede traer un sueño a una persona dormida, infundirle un plan a largo plazo para el futuro o hacer que aplique su mente a intentar resolver un problema. No puede obligarle a llevar a cabo esos planes."
+    },
+    {
+     "p" : "Las pautas de Creo Mentem que aumentan las Características mentales lo hacen potenciando los cinco sentidos interiores, lo que permite que las funciones racionales del alma se vean menos estorbadas."
+    }
+   ],
+   "pags" : "32",
+   "n" : "El Arte de Mentem y Creo Mentem",
+   "id" : "a-mentem"
+  },
+  {
+   "id" : "a-mentem-in",
+   "pags" : "33",
+   "n" : "Intellego Mentem",
+   "bloques" : [
+    {
+     "c" : "Hechizos de Intellego Mentem"
+    },
+    {
+     "caja" : "Tomar prestados los ojos de otro",
+     "p" : [
+      "InMe 30",
+      "Alc: Arc, Dur: Conc, Obj: Ind",
+      "El lanzador puede ver a través de los ojos de otra persona con la que tiene una Conexión Arcana. Debe penetrar cualquier Resistencia Mágica del objetivo.",
+      "(Base 5, +4 Arc, +1 Concentración)"
+     ]
+    },
+    {
+     "c" : "Pautas de Intellego Mentem"
+    },
+    {
+     "p" : "La pauta de nivel 5 «Percibe una emoción de un ser inteligente» lee la estimativa del objetivo, igual que la de nivel 10 «Percibe todas las emociones de un ser inteligente». Esta pauta también puede leer una única entrada sensorial del sentido común del objetivo."
+    },
+    {
+     "p" : "La pauta de nivel 15 «Lee los pensamientos superficiales de una persona» interroga a la imaginación, y puede usarse también para leer todo el sentido común y percibir así lo que el objetivo esté percibiendo con todos sus órganos de los sentidos."
+    },
+    {
+     "p" : "La pauta de nivel 20 «Lee los recuerdos del día anterior de una persona» también puede leer los planes a corto plazo de la cognición de la persona. Si se lanza mientras el objetivo sueña, los hechizos basados en esta pauta pueden espiar esos sueños."
+    }
+   ]
+  },
+  {
+   "pags" : "33",
+   "id" : "a-mentem-mu",
+   "n" : "Muto Mentem",
+   "bloques" : [
+    {
+     "c" : "Hechizos de Muto Mentem"
+    },
+    {
+     "caja" : "Distracción de la urraca",
+     "p" : [
+      "MuMe 10",
+      "Alc: Ojo, Dur: Sol, Obj: Ind",
+      "Se altera la estimativa del objetivo de modo que los objetos brillantes se le hacen sumamente deseables. Mientras dura el hechizo, cualquier cosa que reluzca lo distrae con facilidad y, si tiene ocasión, se apoderará de esos objetos y los esconderá en algún lugar de su persona. Debe hacer una tirada de Inteligencia + Concentración contra un Factor de Dificultad de 9 para completar una tarea compleja en presencia de un objeto brillante que aún no posee.",
+      "(Base 3, +1 Ojo, +2 Solar)"
+     ]
+    },
+    {
+     "p" : [
+      "MuMe 35",
+      "Alc: Ojo, Dur: Luna, Obj: Ind",
+      "La mente del objetivo se llena de memoria, que domina todas las demás facultades mentales. Revivirá escenas de su pasado y visitará lugares de especial significado, descuidando todo salvo las necesidades básicas de comer, beber y descansar. Durante ese tiempo no puede dedicar esfuerzo mental a ninguna tarea, y solo se le puede sacar momentáneamente de su ensimismamiento si supera una tirada de Inteligencia + Concentración de 9 o más.",
+      "(Base 15, +1 Ojo, +3 Lunar)"
+     ],
+     "caja" : "Perdido en la memoria"
+    },
+    {
+     "caja" : "Reescribir la mente",
+     "p" : [
+      "MuMe 45",
+      "Alc: Voz, Dur: Año, Obj: Ind, Ritual",
+      "Este hechizo cambia por completo la capacidad de pensamiento cognitivo del objetivo; todas sus metas, esperanzas y deseos anteriores quedan apartados en favor del propósito dictado por el magus en el momento de lanzar el hechizo. Mientras dura el hechizo, el objetivo persigue sus nuevas metas con una obstinación fuera de lo común, pero conserva el dominio de sus demás facultades mentales. Este hechizo causa Informidad como efecto constante de gran poder.",
+      "(Base 15, +2 Voz, +4 Anual)"
+     ]
+    },
+    {
+     "c" : "Pautas de Muto Mentem"
+    },
+    {
+     "p" : "Todas las pautas que se refieren a recuerdos pueden afectar también a la imaginación. Cambiar la imaginación hace que el objetivo ignore el centro actual de su atención en favor de algo que elige el lanzador. Debe tratarse de un reenfoque antinatural de la atención para que entre en Muto Mentem; por ejemplo, un cambio importante en la imaginación podría hacer que un soldado en plena batalla se concentrara en la hierba en lugar de en el enemigo."
+    },
+    {
+     "p" : "Todas las pautas que se refieren a emociones (es decir, a la estimativa) pueden afectar también al sentido común y a la cognición. Cambiar la estimativa puede también hacer que el objetivo reaccione de forma inapropiada a un estímulo emocional; por ejemplo, buscando refugio en el agua o huyendo de algo que no es una amenaza. Un cambio importante en el sentido común puede hacer que el objetivo oiga el elogio de un hombre como una condena, o vea una espada como un abadejo. Reescribir por completo el sentido común hace que el objetivo comprenda los sonidos como imágenes visuales, o los olores como sensaciones de dolor (aunque estas no causan daño real). Un cambio importante en la cognición puede reorientar un plan hacia otro fin (venganza contra Carolus en lugar de contra Darius), pero la cognición debe reescribirse por completo para dar a alguien una nueva aspiración, al menos mientras dure el hechizo."
+    },
+    {
+     "p" : "La pauta de nivel 10 «Reescribe por completo los recuerdos de una persona» puede reescribir cualquiera de los cinco sentidos interiores."
+    },
+    {
+     "p" : "La pauta de nivel 15 «Cambia completamente la mente de una persona» puede hacerlo dominando la mente con un sentido concreto; por ejemplo, Mente de la bestia deja a la estimativa al mando de todas las acciones mentales."
+    }
+   ]
+  },
+  {
+   "pags" : "33-34",
+   "id" : "a-mentem-pe",
+   "n" : "Perdo Mentem",
+   "bloques" : [
+    {
+     "c" : "Hechizos de Perdo Mentem"
+    },
+    {
+     "caja" : "El campesino atontado",
+     "p" : [
+      "PeMe 30",
+      "Alc: Ojo, Dur: Sol, Obj: Ind",
+      "Se le arrebata al objetivo toda capacidad de pensar; su imaginación (que controla el pensamiento) queda destruida, y se queda de pie con la boca abierta hasta que termina el hechizo. Solo se ve afectada su imaginación, de modo que, si se le amenaza, actúa según su estimativa.",
+      "(Base 15, +1 Ojo, +2 Solar)"
+     ]
+    },
+    {
+     "caja" : "La turba siempre vigilante",
+     "p" : [
+      "PeMe 35",
+      "Alc: Toque, Dur: Luna, Obj: Grupo",
+      "Este hechizo impide que el grupo objetivo se duerma, sofocando la inclinación a descansar cuando llega el cansancio. El grupo objetivo acumula fatiga de la forma habitual: tras pasar despierto un día entero, cada ocho horas de vigilia provocan la pérdida de un nivel de Fatiga. Así, después de dos días en vela quedarán reducidos a Inconscientes (o antes, si se esfuerzan), momento en que duermen ocho horas y luego despiertan de nuevo.",
+      "(Base 5, +1 Toque, +3 Lunar, +2 Grupo)"
+     ]
+    },
+    {
+     "caja" : "La tabla rasa",
+     "p" : [
+      "PeMe 50",
+      "Alc: Toque, Dur: Año, Obj: Ind",
+      "Este hechizo borra por completo la memoria del objetivo, eliminando todas las ideas almacenadas y todo sentido de su identidad. Conserva todas las Habilidades generales (incluidos los Idiomas), pero pierde el conocimiento de las Habilidades Académicas, Arcanas, Marciales y Sobrenaturales, así como todas las Artes. Su imaginación, que almacena imágenes, no se ve afectada, de modo que reconoce los rostros de las personas que conoce, los lugares donde ha estado y las canciones que ha oído, pero carece de todo conocimiento sobre ellos, como los nombres, las ubicaciones, la importancia emocional y demás. No puede volver a aprender esos recuerdos mientras dure el hechizo.",
+      "(Base 25, +1 Toque, +4 Anual)"
+     ]
+    },
+    {
+     "c" : "Pautas de Perdo Mentem"
+    },
+    {
+     "p" : "A diferencia de los recuerdos, los aspectos destruidos de la imaginación, la cognición, el sentido común y la estimativa se restablecen por sí solos de forma natural."
+    },
+    {
+     "p" : "Todas las pautas que afectan a recuerdos (y no a detalles de los recuerdos) pueden afectar también a la imaginación o a la cognición."
+    },
+    {
+     "p" : "La pauta de nivel 10 «Elimina un recuerdo breve o menor de la mente de una persona» puede hacer que una persona deje de pensar en algo determinado, que descuide una de sus metas o que se desvanezca un sueño."
+    },
+    {
+     "p" : "La pauta de nivel 15 «Elimina un recuerdo grande o importante de la mente de una persona» puede impedir todo pensamiento activo a través de la imaginación, o ahogar el pensamiento creativo o impedir por completo el sueño a través de la cognición."
+    },
+    {
+     "p" : "Todas las pautas que afectan a emociones actúan a través de la estimativa, y pueden afectar también al sentido común. Sofocar la estimativa puede también hacer que una persona descuide los impulsos apetitivos de abrigo, descanso, comida y bebida, aunque la estimativa debe eliminarse por completo para que el objetivo sufra privaciones por ese descuido. Sofocar el sentido común deja al objetivo incapaz de interpretar correctamente un tipo concreto de entrada sensorial: podría ver, pero no ser capaz de entender lo que ve."
+    }
+   ]
+  },
+  {
+   "pags" : "34",
+   "n" : "Rego Mentem",
+   "id" : "a-mentem-re",
+   "bloques" : [
+    {
+     "c" : "Hechizos de Rego Mentem"
+    },
+    {
+     "caja" : "Invocar el sueño",
+     "p" : [
+      "ReMe 20",
+      "Alc: Toque, Dur: Sol, Obj: Ind",
+      "El lanzador toca a una persona dormida y determina el tema de sus sueños esa noche. No puede determinarse el contenido concreto del sueño. Por ejemplo, si el tema es «la muerte», el objetivo podría soñar con la muerte de un ser querido o con las circunstancias de peligro mortal en que se ha visto. Si el tema es «los perros», podría soñar con una querida mascota de su infancia o con ser cazado por los sabuesos del señor. Algunos magi intentan interpretar el significado de los sueños invocados con este hechizo.",
+      "(Base 5, +1 Toque, +2 Solar)"
+     ]
+    },
+    {
+     "caja" : "Buscar la aguja en el pajar",
+     "p" : [
+      "ReMe 20",
+      "Alc: Ojo, Dur: Sol, Obj: Ind",
+      "El objetivo de este hechizo obtiene un +3 a todas las tiradas de Percepción basadas en la vista que se refieran a un objeto o una cualidad concretos definidos en el momento del lanzamiento. Algunos ejemplos podrían ser el color rojo, una persona determinada o una concha de forma inusual. Los magi emplean a menudo este hechizo para ayudar a sus sirvientes a localizar un tipo concreto de vis, siempre que tengan una muestra que enseñarles. No otorga al objetivo ningún sentido adicional, solo más sensibilidad a una característica visual concreta.",
+      "(Base 5, +1 Ojo, +2 Solar)"
+     ]
+    },
+    {
+     "caja" : "Determinación del mago concentrado",
+     "p" : [
+      "ReMe 25",
+      "Alc: Pers, Dur: Sol, Obj: Ind",
+      "El lanzador recibe un +3 a todas las tiradas de Concentración mientras dura este hechizo, pero fracasa automáticamente en cualquier tirada de Inteligencia que no implique Concentración.",
+      "(Base 15, +2 Solar)"
+     ]
+    },
+    {
+     "c" : "Pautas de Rego Mentem"
+    },
+    {
+     "p" : "La pauta de nivel 5 «Controla una emoción natural» y la de nivel 10 «Controla una emoción artificial» operan sobre la estimativa, y pueden afectar también al sentido común. Esos hechizos hacen que el sentido común preste una atención especial a un estímulo sensorial dado; en este contexto, un estímulo antinatural es el que el objetivo no ha experimentado antes."
+    },
+    {
+     "p" : "La pauta de nivel 5 «Inclina a una persona hacia un tipo particular de respuesta» afecta a la imaginación, igual que la de nivel 15 «Controla a un ser humano mientras puedas verlo». Estas pautas no afectan al libre albedrío, pero el lanzador puede influir en el pensamiento presente (y, por tanto, en la acción) o controlarlo. Por ejemplo, la pauta de nivel 5 puede hacer que un vigilante se concentre en un hombre con un carro que entra en la ciudad y no en el grupo de gente armada. Controlar la imaginación puede también mantener un pensamiento en la mente de una persona, aumentando su concentración. Las mismas pautas pueden afectar también a la cognición a través de los sueños; la pauta de nivel 5 permite que el lanzador determine el tema (pero no el contenido) del sueño, y la de nivel 15 puede determinar tema y contenido."
+    },
+    {
+     "p" : "La pauta de nivel 20 «Da una orden compleja a una persona, que intentará completar lo mejor que pueda» controla directamente la cognición, orientando las metas del objetivo hacia las que determina el lanzador."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Filosofía moral"
+    },
+    {
+     "p" : "La filosofía moral se centra en la condición ética, política y económica del hombre. Los debates de filosofía moral no hacen más que empezar en 1220, y históricamente no alcanzarán una importancia apreciable hasta finales del siglo XIII. Todavía se ha escrito poco sobre economía. El Policraticus de Juan de Salisbury es el texto que destaca entre los pocos libros escritos sobre política. Juan describe la diferencia entre un príncipe y un tirano: el príncipe gobierna por amor y sigue la ley superior de la «justicia» (es decir, la Iglesia). Establece la analogía de que el príncipe es la cabeza de la familia. Clérigo él mismo, Juan coloca el derecho eclesiástico por encima de los gobernantes seculares, y buena parte del Policraticus es una justificación de esa jerarquía."
+    },
+    {
+     "p" : "La filosofía moral se discute tanto en los cursos de las artes liberales como en las facultades de teología. El mayor debate enfrenta a ambas facultades, y la Universidad de París está en el centro de él. La facultad de artes sostiene que el hombre puede hallar la felicidad en sí mismo, mediante las buenas acciones y el juicio sensato, mientras que la facultad de teología declara que la felicidad terrenal del hombre es solo un pálido reflejo de la felicidad que se halla en la otra vida. El hombre solo puede encontrar la verdadera felicidad en Dios, dicen. Aunque los eruditos puedan expresar opiniones sobre el papel adecuado de un rey y su gobierno, ningún señor principesco está obligado a escucharlos. Y cuando se debaten los precios justos y la responsabilidad monetaria, cosa que ocurre rara vez, la discusión se queda en la universidad y no llega a la mente de los gremios y los artesanos. La mayoría de las cuestiones morales pueden resolverse atendiendo a las Escrituras y a los escritos patrísticos."
+    },
+    {
+     "c" : "Ética"
+    },
+    {
+     "p" : "La introducción de la Ética a Nicómaco de Aristóteles tuvo menos impacto en el debate filosófico que otros textos del Nuevo Aristóteles, sobre todo porque aún no está traducida en su totalidad. Aristóteles afirma que el hombre puede ser feliz y que su felicidad no depende de ninguna fuerza exterior, como el Dios Único, sino de sus propias acciones y decisiones. Esta ética práctica es modificada más adelante por las ideas del Filósofo sobre la ética teórica, en las que Aristóteles admite que hay una distinción entre la teoría y la práctica de la ética humana. Este último volumen de ética teórica se desconoce en 1220, lo que lleva a los eruditos a creer que la ética práctica de Aristóteles tiene más peso del que se imaginó en un principio."
+    },
+    {
+     "p" : "Antes del Nuevo Aristóteles, Pedro Abelardo escribió extensamente sobre el pecado, el bien y el mal, y estos temas entraban en el ámbito de la filosofía moral. Antes de él, estas cuestiones se habían discutido ampliamente, pero no en un contexto filosófico. Más bien, los comentaristas habían sido moralistas (que recomendaban ciertas conductas en lugar de analizar la moralidad misma), teólogos (que derivaban la moral de las Escrituras) o metafísicos (interesados en los conceptos más que en la conducta). Abelardo intenta explicar qué son en realidad los conceptos morales y cuál es su relación con la elección y la deliberación. Distingue entre la voluntad de pecar y el acto mismo. Aunque ambos son malos, la intención es peor que la acción, puesto que la intención es la causa necesaria de la acción y la acción es inevitable una vez aceptada la intención. Las teorías de Abelardo fueron declaradas heréticas y quemadas, más por la personalidad polémica y egocéntrica del autor que por las ideas expresadas. Son, sin embargo, la definición canónica de pecado en Ars Magica quinta edición (véase Realms of Power: The Infernal)."
+    },
+    {
+     "p" : "En general, los eruditos proponen un vínculo directo entre la cualidad de bondad y el acto de ser, de modo que la cualidad del mal es una privación del bien, o una falta de ser. Así, el mal en sí no existe, sino que es la ausencia de bien en una cosa. Esto repite el sentir neoplatónico de que el Bien universal solo puede crear el bien, no el mal. Todos coinciden en que la tarea de la humanidad es cultivar la bondad, y muchos autores han señalado las acciones exactas con que hacerlo. Por ejemplo, un filósofo judío describió cómo debe comer, dormir, trabajar, hacer ejercicio, evacuar y disfrutar de la intimidad conyugal un hombre. Afirma que todo debe hacerse con moderación, un tema común de los antiguos filósofos griegos."
+    },
+    {
+     "c" : "Conciencia"
+    },
+    {
+     "p" : "Es evidente que los hombres buenos a veces hacen cosas malas, y también ocurre lo contrario, aunque con menos frecuencia. Cada alma es obra de Dios, que ha dado además al hombre ayuda para determinar si sus actos son buenos, y conducen a la salvación, o malos, y conducen a la condenación. Cada hombre ha recibido también el libre albedrío para determinar qué camino tomará cuando se le presenten opciones buenas y malas de actuación. El agente activo al elegir entre el bien y el mal es la conciencia. La conciencia tiene dos aspectos: la synderesis, que es la chispa de conciencia otorgada por Dios, que no puede confundir el bien con el mal y que no está sujeta al libre albedrío; y la conscientia, que está sujeta a la libre elección y puede equivocarse."
+    },
+    {
+     "p" : "La conciencia no es un agente activo, sino más bien una respuesta reactiva a una experiencia o a una elección. El hombre siente las punzadas de la conscientia antecedens cuando se toma la decisión de hacer el mal, y esta sirve de advertencia. La conscientia consequens, más fuerte, sigue a una mala acción y sirve para reencauzar la mala conducta. Un hombre inteligente, que ha convertido su mala voluntad en acciones malas (perversas), debería recordar la experiencia de la conscientia consequens como incómoda y juzgar sus acciones futuras según el malestar de su conducta pasada. El don divino del libre albedrío es fuerte, sin embargo, y muchos hombres se han acostumbrado a reprimir su conscientia y a ignorar los pequeños aguijonazos de la synderesis."
+    },
+    {
+     "c" : "Magia que afecta a la conciencia"
+    },
+    {
+     "p" : "El Arte de Mentem ya afecta a las emociones y los pensamientos del objetivo, y puede anular con facilidad su conciencia. A la mayoría de los magi no les interesan las reacciones de conciencia de sus objetivos. Sin embargo, los magi que cazan demonios han descubierto que despertar la conciencia de un hombre puede librarlo del poder de Obsesión de un demonio (véase Realms of Power: The Infernal, págs. 31-32). Si tiene éxito, el objetivo pierde por completo el Rasgo de Obsesión, tanto si es un Rasgo temporal como permanente. Despertar la conciencia de un hombre no es lo bastante poderoso para eliminar ni alterar los Rasgos de Personalidad que ya existan."
+    },
+    {
+     "c" : "Pautas de Creo Mentem"
+    },
+    {
+     "n" : "Nivel 10: Despierta una punzada de conciencia en la mente de un ser inteligente, anulando la obsesión temporal de un demonio."
+    },
+    {
+     "p" : [
+      "CrMe 20",
+      "Alc: Voz, Dur: Mom, Obj: Ind",
+      "Este hechizo elimina el Rasgo de Personalidad de Obsesión impuesto por el poder de Obsesión de un demonio.",
+      "(Base 10, +2 Voz)"
+     ],
+     "caja" : "Un momento de reflexión"
+    }
+   ],
+   "id" : "a-moral",
+   "pags" : "34-35",
+   "n" : "Filosofía moral, ética y conciencia"
+  }
+ ]
+}

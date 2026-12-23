@@ -1,0 +1,1573 @@
+{
+ "es" : true,
+ "fuente" : "«Lords of Men» (Atlas Games, 2011; © Trident, Inc. d/b/a Atlas Games)",
+ "sec" : [
+  {
+   "bloques" : [
+    {
+     "h" : "Ocio"
+    },
+    {
+     "p" : "La vida de la nobleza es atareada y sus obligaciones son muchas, pero, como todo el mundo, los nobles también se entregan a pasatiempos. Como cuentan con la riqueza y la oportunidad de dedicarse a aficiones e intereses costosos, lo hacen y se vuelven fervientes devotos de diversiones y deportes fastuosos acordes con su rango. Aunque muchas de las actividades de ocio de los nobles las comparten todos los estamentos de la sociedad, la caza, la cetrería y los torneos son sobre todo deportes nobles, y por eso se describen con más detalle en este capítulo, igual que los banquetes que sirven de entretenimiento en las casas nobles."
+    },
+    {
+     "p" : "Los niños juegan como siempre han jugado los niños: explorando los alrededores, peleándose y armando camorra, y jugando con juguetes de madera o con una pelota. De los niños nobles se espera, por supuesto, que muestren dotes de mando, que jueguen con espadas de madera y con el siempre popular caballito de palo, y que imiten la destreza marcial de sus mayores. Algunos niños mueren o se hieren en esos juegos y, aunque la mortalidad infantil es elevada, los padres siguen quedando desconsolados y horrorizados ante tales tragedias, y se desviven por la seguridad de sus pequeños. Los niños nobles juegan sin distinción con los demás niños de la casa. Muchos juegos infantiles populares imitan las ocupaciones de los adultos: se juega a celebrar misa o a celebrar disputas escolásticas de mentirijillas. Algunos juegos, como la gallina ciega (hoodman’s bluff), la comba, hacer bailar peonzas a latigazos, los balancines, el pilla-pilla y andar en zancos, son casi exclusivamente cosa de niños."
+    },
+    {
+     "c" : "Mascotas"
+    },
+    {
+     "p" : "Desde la infancia es corriente tener animales de compañía. A la gente le gustan los animales y, aunque la mayoría de los que se crían son para comer o para el trabajo, todas las clases de la sociedad, incluso los monjes y las monjas, tienen mascotas. Van desde los omnipresentes perros hasta animales como pájaros cantores enjaulados, monos, ardillas y urracas. Estas últimas pueden imitar voces humanas y a menudo se las adiestra para hablar como loros. Las damas nobles prefieren diminutos perros falderos que, claramente, no son animales de trabajo y, por tanto, demuestran su capacidad para gastar en frivolidades y, con ello, su elevada posición. Como en toda la vida noble, lo que se admira es el derroche ostentoso, no la frugalidad."
+    },
+    {
+     "c" : "Actividades al aire libre"
+    },
+    {
+     "p" : "Muchos adultos pasan su tiempo libre practicando diversos deportes. Son populares los juegos de pelota con una pelota de cuero, y algunos emplean bates o guantes pesados. La pelota a mano se juega contra cualquier muro de piedra: los jugadores se turnan para golpear la pelota de modo que rebote de vuelta. El bittle-battle consiste en golpear una pelota con un palo con cabeza, a veces para intentar meterla en un hoyo. También está el stoolball, en el que unas damas sentadas en taburetes de ordeño procuran esquivar una pelota que los hombres les lanzan rodando o a patadas. Los volantes se usan en juegos de raqueta, que son muy populares."
+    },
+    {
+     "p" : "Lanzar piedras a distancia o a puntería es la base de muchos juegos, y son corrientes el levantamiento de pesos y las pruebas de fuerza. El fútbol multitudinario o camp-ball se juega entre pueblos enteros. En invierno, en las tierras del norte es muy popular patinar sobre hielo con patines de hueso, aunque con frecuencia ocurren tragedias cuando el hielo se rompe. Los patinadores se impulsan con dos pértigas de madera, y «justar» con esas pértigas sobre un río helado es un pasatiempo muy popular. De vez en cuando —como ocurre con el patinaje— el hielo se rompe y algún pobre desdichado se ahoga, pero eso parece disuadir muy poco de la práctica. Igual de comunes son los juegos de pelota sobre el hielo y las siempre populares batallas de bolas de nieve."
+    },
+    {
+     "c" : "Juegos de mesa"
+    },
+    {
+     "p" : "También se practican juegos más cerebrales. El ajedrez es un juego corriente, apreciado por su supuesta capacidad de enseñar táctica y estrategia militares. Hay muchas variantes de las reglas del ajedrez, y gran número de jugadores emplean dados, bien para decidir qué piezas pueden moverse, bien para decidir cuánto avanzan ciertas piezas. Se juega mucho a los merels, o juego del molino (nine man’s morris), y también al zorro y las ocas, un juego de tablero emparentado además con uno de los más populares de todos, el tafl. El tafl existe en muchas variantes e implica dos conjuntos de piezas desiguales, uno que defiende y otro que ataca, sobre un tablero de casillas en forma de cruz. El defensor intenta, como en el ajedrez, proteger a su rey, y el atacante, capturarlo. Solo en los últimos cien años ha empezado el ajedrez a desplazar al tafl como juego de estrategia preferido de los nobles, pero ambos se siguen jugando mucho. Emparentado con ellos está el fidchell céltico o «sentido de la madera», otro juego de proteger al rey, en este caso sobre una cuadrícula de siete por siete casillas. Compiten en popularidad con esos juegos las numerosas variantes de las tablas, que se parecen al backgammon. Los de inclinación erudita juegan a la rithmomachia, el juego de los filósofos, otro juego de tablero popular de la época."
+    },
+    {
+     "p" : "Todas las clases juegan a los juegos de mesa, pero la destreza en ellos es más importante para el noble, que así demuestra su comprensión de las artes de la guerra y puede ganarse el respeto por su habilidad. Jugar bien es una gracia social y, aunque la Habilidad Juerga puede permitir ganar, también hace falta Etiqueta para impresionar al oponente en lo que, al fin y al cabo, es un pasatiempo de la buena sociedad."
+    },
+    {
+     "c" : "Apuestas"
+    },
+    {
+     "p" : "Las apuestas son corrientes en Europa Mítica. Aunque los naipes aún no se conocen, son populares muchos juegos de dados. Las reglas del hazard pueden encontrarse en Tales of Mythic Europe, The Ship of Desire. El raffle es aún más sencillo: se lanzan tres dados y gana el total más alto, o los números iguales más altos en dos o tres dados. En «pareja con un as» cada jugador lanza por turno tres dados, y gana el primero que saque una pareja y un uno. Estos son los juegos de dados más sencillos; se conocen docenas más, muchos con reglas bastante más complejas. Es fácil —si se dispone de dados de seis caras— que los jugadores de Ars Magica jueguen a varios juegos medievales auténticos y permitan a quienes superen una prueba de Prestidigitación, o tengan la Virtud Suerte, cambiar un dado al resultado deseado. Incluso sin dados a mano, los habitantes de Europa Mítica jugaban a «cara o cruz» (o, mejor dicho, a «cruz o pila», por los diseños de las monedas)."
+    },
+    {
+     "p" : "La gente apuesta por casi cualquier cosa para aliviar el aburrimiento: desde carreras entre personas o animales hasta el tiempo o el resultado de pruebas de destreza. Los juegos de azar se basan en la Habilidad Juerga; los juegos de habilidad, en la Habilidad Concentración."
+    },
+    {
+     "caja" : "Semilla de historia: Compañeros de ajedrez",
+     "p" : [
+      "Un gran noble tiene dos grandes pasiones: el ajedrez y la guerra, por este orden. Cuando una lucha dinástica amenaza el reino, la decisión del noble de rebelarse contra el rey o permanecer leal bien puede determinar el futuro del reino. Es bien sabido que este noble pasa mucho tiempo jugando al ajedrez con un erudito, un tal Octavian de Tremere. ¿Quebranta Octavian el Código de Hermes por el simple hecho de jugar a juegos de mesa y enseñar ajedrez al noble? ¿Puede alguien hallar respuesta al gambito Coeris, la jugada de la que tanto se enorgullece, y romper su influencia sobre el noble antes de que sea demasiado tarde?"
+     ]
+    },
+    {
+     "caja" : "¿Un juego de azar?",
+     "p" : [
+      "Los dados se hacen normalmente de hueso o de madera, o incluso de arcilla cocida, y por su fabricación no son perfectamente regulares. Por eso, cualquier dado puede estar sutilmente cargado de modo que incluso un jugador honrado puede observar el patrón y usar Percepción + Habilidad Juerga para obtener ventaja sobre un jugador inexperto. La Virtud Suerte también proporciona directamente una bonificación a las tiradas de dados, y la Habilidad Prestidigitación permite manipular los dados y hacer trampas. Más de una pelea ha estallado cuando alguien, sobre todo un forastero, parece ganar bastante más de lo que le corresponde y siguen las acusaciones de trampa. Los problemas de la fabricación de dados se conocen bien y en muchos de los libros sobre juegos de la época se advierte contra los dados trucados."
+     ]
+    }
+   ],
+   "id" : "b-ocio",
+   "n" : "Ocio: juegos, apuestas y deporte",
+   "pags" : "44-46"
+  },
+  {
+   "pags" : "45",
+   "n" : "Mascotas poco comunes",
+   "bloques" : [
+    {
+     "h" : "Algunas mascotas poco comunes"
+    },
+    {
+     "p" : "Algunas mascotas medievales le parecen inusuales a un lector moderno, pero se tenían mucho, incluso entre monjes y monjas. Aquí se dan las características de juego de algunos de estos animales. Sus dueños pueden adiestrarlos. Las Calidades de los animales se describen aquí según las reglas de Houses of Hermes: Mystery Cults, p. 40, pero los modificadores de Habilidad necesarios se resumen aquí para facilitar la consulta. Estas características son para versiones mundanas de estos animales, pero pueden usarse como plantillas para Compañeros Animales Mágicos."
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Magpie, p. 45]"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Monkey, p. 45]"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Squirrel, p. 45]"
+    }
+   ],
+   "id" : "b-mascotas"
+  },
+  {
+   "id" : "b-banquete",
+   "bloques" : [
+    {
+     "h" : "Buena bebida, canto y baile"
+    },
+    {
+     "p" : "Donde hay apuestas hay bebida, y viceversa. Un grupo de hombres del pueblo compra un galón de cerveza a una de las muchas cerveceras, y se emborrachan mientras apuestan, cuentan historias y comparten noticias. El noble dispone de un alcohol bastante mejor, en forma de vino e hidromiel, pero su posición le impide frecuentar la ruda compañía de la casa de la cervecera. En cambio, espera ser entretenido por el personal de su casa, que toca música, canta o cuenta historias. O, alternativamente, se puede contratar a un juglar ambulante para que toque. Muchos salones de castillo tienen una galería donde los ministriles y los comediantes actúan ante los invitados y el anfitrión reunidos. La interpretación se trata en detalle en Art & Academe, capítulo ocho."
+    },
+    {
+     "p" : "Con la música y el canto llega el baile. La forma de danza más popular es la carola, una danza alegre y enérgica que se baila en corro con las manos entrelazadas, en fila o en procesión de parejas con las manos enlazadas. El que dirige, normalmente el músico, se sitúa en el centro y va indicando los movimientos que ejecutan los bailarines. La Iglesia condenó en ocasiones las carolas por el contacto corporal indebido, pero son extremadamente populares, y el baile sigue siendo habitual en las fiestas religiosas e incluso en los oficios en la iglesia. Algunas carolas tenían nombre; la ductia y el rondó eran formas particulares de carola comunes en Francia. Otro baile alegre y ruidoso es la estampie, que se baila a saltitos y pisotones, con un género de música del mismo nombre que interpretan los juglares en Francia. Otro baile novedoso procede de Nápoles: el salterello, un baile nuevo que implica grandes pasos saltarines y brincos, y que es —como la estampie— una moda muy cortesana. La estampie es el primer baile conocido puramente instrumental, mientras que en las carolas lo normal es que bailarines y músicos canten todos a coro. La maestría en el baile es motivo de considerable orgullo y de buenas Reputaciones. Mientras que conocer los pasos de cualquier baile cortesano depende de Etiqueta (los bailes populares locales entran en Conocimiento de (Área)), una buena ejecución depende de la Habilidad Atletismo."
+    },
+    {
+     "h" : "El banquete"
+    },
+    {
+     "p" : "La buena comida siempre se agradece y, con tantos que pueden reclamar la hospitalidad de un señor, el banquete era un rasgo frecuente de la vida noble. Aunque los campesinos suelen celebrar banquetes comunales, a modo de merienda campestre en el pueblo, para señalar fiestas y ocasiones importantes como las bodas, con mucha bebida, baile y comportamientos lascivos, el banquete noble se distingue como un acontecimiento especialmente señalado."
+    },
+    {
+     "p" : "Aunque todas las comidas en las casas nobles se toman en común en el salón, los banquetes son ocasiones especiales en las que se organiza una celebración para entretener a los invitados o señalar una fiesta. Pero, aunque son acontecimientos especiales, los banquetes son también muy frecuentes, y el anfitrión que no ofrece un banquete a un invitado pronto cobrará fama de inhospitalario. En muchos señoríos es también costumbre que el señor ofrezca un banquete público en ciertas fiestas u ocasiones especiales."
+    },
+    {
+     "c" : "Preparar el banquete"
+    },
+    {
+     "p" : "El banquete noble se prepara como cualquier otra comida, en la cocina y en la panadería, que suelen ser edificios independientes construidos fuera del salón para reducir el riesgo siempre presente de incendio. La cocina suele tener bodegas donde guardar la carne colgada. Se cocina en asadores sobre fuego abierto, y un niño pequeño, resguardado del calor por una pantalla de juncos mojados, hace girar el asador. Debajo de la carne se coloca una bandeja metálica para recoger las grasas y los jugos, y no es raro mantener varios fuegos grandes, cada uno con su asador cargado de caza y aves en cocción. Los hornos de piedra se calientan con fuegos encendidos dentro de ellos y, cuando las llamas se han reducido a brasas, se barren y se usan para hornear: se meten dentro pan, pasteles y bollería, que se cuecen a medida que el horno se enfría. Unos brazos giratorios ajustables (una vara curva o una barra de metal) sostienen calderos suspendidos sobre el fuego, donde se preparan salsas, guisos y hervidos, y la temperatura se regula subiendo o bajando el caldero. El personal de cocina lleva unos tenedores metálicos de mango de madera para desgarrar, llamados ganchos de carne, que sirven para probar el guiso y comprobar si la carne está bien hecha. El trabajo en una cocina es extremadamente caluroso. El humo y los vapores salen por una lumbrera de tablas entrelazadas abierta en el tejado. Una vez lista, la comida se pone en cuencos de loza roja o gris, acabada con un vidriado de plomo verdoso y a veces decorada con dibujos sencillos, y se lleva al salón para servirla. Como algunos castillos tienen un personal de hasta trescientos criados, oficiales y otros con derecho consuetudinario a hacer ciertas comidas en el salón del señor, las cocinas están continuamente atareadas y los cocineros son miembros importantísimos de la casa."
+    },
+    {
+     "c" : "La dieta noble"
+    },
+    {
+     "p" : "La carne y el pescado que se sirven en los banquetes suelen estar conservados mediante ahumado, escabeche o salazón, aunque en el caso de los asados se les da un hervor previo que elimina buena parte de la sal antes de cocinarlos. Las especias pueden ser carísimas, sobre todo si se importan desde lejos, pero se usan por el sabor. Con todo, debido a su gran precio se usan en pequeñas cantidades, y por eso gran parte de la comida resulta bastante insípida. No se comen hortalizas de raíz, y se considera poco saludable comer la fruta cruda. (La fruta, en cambio, se sirve a menudo guisada o en conserva.) Aun así, la casa noble puede echar mano de una variada gama de alimentos, todos preparados con bayas y verduras de temporada y grandes cantidades de pan, huevos y productos lácteos."
+    },
+    {
+     "p" : "Aunque los cocineros mezclan con frecuencia sabores dulces y salados en un mismo plato, el orden general del servicio sitúa los platos dulces al final, como postre. Una comida sencilla de las que se sirven en el salón podría abrir con queso de cerdo (pork brawn) con pan y mantequilla, para pasar después a tocino salado con potaje de guisantes, y luego cordero guisado, pollos hervidos y cerdo asado, todo acompañado de productos de temporada. El plato siguiente consistiría en mortrewes, una sopa espesa de carne o pescado picados muy finos, servida junto a un pastel de carne de aves o de conejo y quizá algo de cerdo asado. Por último, se servirían los platos dulces de postre, con manzanas y peras cocidas en pasteles, y queso y bizcochos especiados regados con hidromiel."
+    },
+    {
+     "p" : "Al personal y a los invitados de menor importancia se les servía comida más sencilla, pero aun así en grandes cantidades. Otros alimentos que cabe esperar en la mesa de un noble son la caza, ya sea jabalí o venado; palomas del palomar; higos, aceitunas y naranjas donde los haya; pajarillos cantores y aves mayores como el ganso, el pato y el pavo real; y platos de encurtidos o conservas servidos con pan. En la mesa del señor se servía el pan de trigo más fino, casi blanco, y quienes estaban más abajo en el orden social comían pan inferior, de cebada o de centeno."
+    },
+    {
+     "c" : "Sentar a los invitados y las buenas maneras"
+    },
+    {
+     "p" : "Dentro del salón, junto a ambas paredes hay bancos con caballetes dispuestos delante, de modo que el personal se sienta de espaldas a los muros. El baile y otros entretenimientos tienen lugar en la zona central, mientras que en el extremo principal del salón se coloca una mesa para el señor, su familia y los invitados importantes. La mesa principal la preside una silla en la que se sienta el propio señor, y los invitados se sientan más cerca o más lejos de él por orden de precedencia. La mayoría se sientan en bancos, pero a los invitados importantes se les sienta a veces en taburetes de madera. Colocar a alguien en un puesto demasiado bajo puede tomarse como un insulto, de modo que se usa Etiqueta para decidir el asiento correcto. Las damas comen con los hombres, y todos los de una misma mesa comparten platos similares, y en la mesa principal se sirve la mejor comida. La mesa principal se cubre con un mantel blanco, y los invitados traen sus propios cuchillos para comer y sus servilletas. La comida se sirve desde cuencos sobre tajaderas de pan plano y duro, que hacen de platos, a menudo una para dos invitados. Pueden usarse cucharas y tenedores, aunque estos se emplean sobre todo para servir y no para comer. Un criado circula durante toda la comida con cuencos de agua tibia y paños para lavarse y secarse las manos, y se trae agua tibia limpia para cada plato. Cada mesa tiene su propio salero, con la sal más fina en la mesa principal y sal más gruesa más abajo. La sal se estropea cuando los invitados mojan en ella la comida, aunque la buena etiqueta aconseja evitar esa costumbre y espolvorear en cambio la sal sobre el plato para sazonar la comida."
+    },
+    {
+     "p" : "La etiqueta gana popularidad, y las buenas maneras en la mesa son señal de cuna noble. La conversación cortés, los comentarios amables sobre el anfitrión y la moderación al comer se agradecen siempre, y a los glotones y los zafios se les señala por su comportamiento vil. En las mesas inferiores se da menos importancia a los modales, y cuentan más la buena disposición y la camaradería, reflejadas en la Habilidad Juerga, que los modales elegantes que rige la Habilidad Etiqueta."
+    },
+    {
+     "c" : "La hora de comer"
+    },
+    {
+     "p" : "Los banquetes son una excepción al patrón habitual de comidas. En la mayoría de las casas nobles el desayuno se toma poco después del amanecer, y la comida principal se sirve en algún momento entre las nueve y las once de la mañana, aunque en los climas cálidos se retrasa hacia el mediodía. La cena suele servirse a las seis de la tarde. Un banquete suele tener lugar muy entrada la noche, y las casas nobles a menudo se sientan a la mesa mucho después de ponerse el sol, y comen y beben hasta altas horas de la madrugada. Con múltiples platos y animadores actuando durante todo el tiempo, el banquete tarda muchas horas en concluir, y no es raro que los invitados se queden dormidos o sucumban a la bebida y los tumben en el suelo del salón. Unos pocos banquetes rompen este patrón, sobre todo los que se celebran en fiestas religiosas como la Navidad y la Pascua. Estos banquetes se celebran de día, y a menudo se invita por derecho tradicional a un buen número de arrendatarios e incluso de villanos a comer en el salón de su señor. Sin embargo, tal generosidad no carecía de precio, pues en muchas tierras se exige una tasa —una gallina, varios huevos o cantidades mayores, según la riqueza de los campesinos— para las festividades del señor, se extienda o no una invitación recíproca a comer. Del mismo modo, a los señores se les exige a menudo pagar a sus señores naturales tasas anuales en forma de comida y animales para sostener los banquetes de estos, y ciertos banquetes, como los que señalan una boda noble, son también ocasiones de tributos especiales."
+    },
+    {
+     "c" : "El anfitrión"
+    },
+    {
+     "p" : "Un banquete puede ser una ocasión bulliciosa y animada, o sencilla y digna, según los deseos del anfitrión. Aunque los invitados pueden traer regalos, el anfitrión dicta las costumbres y, en algunos casos, escoge un tema para el banquete; muy de moda en Inglaterra en este momento son los banquetes de temática artúrica."
+    },
+    {
+     "p" : "El nivel de hospitalidad que se ofrece es de enorme importancia. Ofrecer mala hospitalidad a un señor natural o a un igual de visita es un grave insulto, aunque casi todos comprenden las circunstancias difíciles. Se sabe que el banquete supone un gasto considerable, y se advierte a los señores naturales que no exijan hospitalidad con demasiada frecuencia a sus vasallos, no sea que los arruinen con los costes del agasajo. Por otro lado, los reyes de Inglaterra emplean esa exigencia de hospitalidad como método para restringir el poder de sus vasallos. Al presentarse y pedir hospitalidad, pueden empobrecer a un barón potencialmente rebelde (y así disminuir su poder) y, además, vigilar de primera mano lo que ocurre en el señorío de su subordinado. Pero, aunque los costes puedan ser grandes, los banquetes son ocasiones gozosas, y un buen anfitrión que ofrece un banquete fastuoso pronto ganará fama de hospitalario y generoso y, si el banquete es excepcional en comida, entretenimiento y regalos, incluso un punto de Gratitud."
+    },
+    {
+     "p" : "Mantener bien surtida la despensa y asegurarse de que esté bien provista exige un gasto considerable, además de compras en mercados lejanos. El banquete es un ejemplo del derroche ostentoso que distingue al noble y caracteriza su estilo de vida, y hacen falta los regalos de los señores naturales y las concesiones de alimentos para poder agasajar con tanta esplendidez. Por fortuna, el producto de uno de los grandes deportes nobles se consume directamente en la mesa del noble; es decir, la caza contribuye en gran medida a mantener bien surtida la despensa para recibir invitados."
+    },
+    {
+     "p" : [
+      "Una dama noble de visita introduce un baile nuevo en la corte y causa sensación. El baile consiste en saltos, piruetas y espirales en una cadena de bailarines, y es dificilísimo de ejecutar bien, pero cuando por fin se consigue todos los presentes se ven arrebatados por la alegría y una gran excitación. Pero más tarde esa noche, varios de los bailarines se escabullen a encuentros adúlteros, mientras otros se comportan de forma lasciva e impropia en buena compañía. El capellán está horrorizado y presta oído a las afirmaciones susurradas de los culpables, que dicen haber sido hechizados por el baile. ¿Cuál es el secreto del baile, y está la dama implicada en alguna intriga contra la casa?"
+     ],
+     "caja" : "Semilla de historia: El baile nuevo"
+    },
+    {
+     "p" : [
+      "Una hermosa mañana, en la fiesta de san Juan, toda la casa está muy alborotada. El señor natural del noble ha aceptado una invitación para alojarse, y se ha prometido un enorme banquete de exquisito refinamiento para impresionarlo, pues ha surgido una situación muy delicada y se necesita su pleno apoyo. Pero poco después del desayuno se oye un grito: todos los miembros del personal de cocina han desaparecido y una plaga de ratas ha aparecido misteriosamente en el señorío. ¿Se puede acabar con la alimaña, y pueden unos personajes sin experiencia arreglárselas de algún modo para cocinar a tiempo una comida tan enorme? Muchas mujeres del señorío saben cocinar, pero ninguna tiene la pericia para preparar un banquete noble. ¿Por qué ha caído el desastre precisamente hoy, y dónde está la gente de la cocina?"
+     ],
+     "caja" : "Semilla de historia: Ratas en las cocinas"
+    },
+    {
+     "p" : [
+      "Una especia particularmente rara y exótica son las trenzas de damisela, una planta dorada de origen desconocido. Con un banquete importante próximo, un caballero ha dado con el origen de la planta, que crece como el muérdago sobre un roble antiguo del señorío. Encantado, el noble ha ordenado que se coseche y se traiga para adornar el plato principal, un cerdo glaseado con miel, y hacer de un plato delicioso uno verdaderamente suculento. ¿Quiénes son los extraños eruditos a quienes parece disgustar tanto la cosecha, y por qué parecen creer que comer la especia puede tener efectos desafortunados?"
+     ],
+     "caja" : "Semilla de historia: Trenzas de damisela"
+    },
+    {
+     "p" : [
+      "En una oscura noche de invierno, una misteriosa dama llega a la corte con una escolta muy reducida y reclama hospitalidad. Joven, de porte noble y hermosa, se niega a hablar. Su escolta explica que está obligada al silencio por un solemne juramento hasta que se resuelva lo que la aflige, pero no quieren decir —o no saben— qué la aflige. Nadie habla de su rango o dignidad, y con varios invitados importantes presentes, la casa se debate con la cuestión de dónde sentarla, dado que se desconoce su cuna. ¿Y por qué parece tan preocupada por la visitante la anciana nodriza, una mujer con un profundo conocimiento de la historia familiar que se remonta generaciones atrás?"
+     ],
+     "caja" : "Semilla de historia: La damisela silenciosa"
+    },
+    {
+     "p" : [
+      "Cada Navidad es tradición que seis de los arrendatarios principales y seis de los más pobres, además de los hombres libres del señorío, se reúnan en el salón del señor para un banquete fastuoso, con toda la buena cerveza que puedan beber. Este año, sin embargo, el resentimiento y la política de aldea amenazan con desbordarse. Estallan varias riñas que se van enardeciendo cada vez más a medida que se reclama justicia, y una pelea parece inminente. Normalmente el señor zanjaría con rapidez tales necedades, pero a primera hora del día llegó la noticia de que una banda de proscritos había saqueado la iglesia y se había llevado la plata del altar, y la mayoría de los hombres de armas han partido con el señor en su persecución. ¿Podrán las damas de la corte lograr la paz, cuando tantos criados son parientes de los contendientes, o acabará el banquete en pelea?"
+     ],
+     "caja" : "Semilla de historia: Política de aldea"
+    }
+   ],
+   "pags" : "46-48",
+   "n" : "Bebida, música y banquete"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "La caza"
+    },
+    {
+     "p" : "La caza es una actividad común a los nobles de toda Europa Mítica. Mientras que la Iglesia a menudo se opone a los torneos, la caza se considera un ejercicio vigoroso y viril propio de un caballero, y es un pasatiempo que se espera de todos los varones de cuna noble, en el que participan también muchas damas. Cumple tres fines. Primero, se considera una ocupación emocionante y placentera por sí misma, que consume energías que de otro modo podrían gastarse en ocupaciones más pecaminosas. Segundo, es una actividad marcial, y quienes están bien entrenados en las tácticas y destrezas que exige la caza pueden emplearlas en tiempo de guerra, por lo que es una forma de entrenamiento para la función principal del caballero. Por último, hay un beneficio puramente práctico: la presa se lleva a casa para la despensa y, por tanto, la caza cumple un papel importante en la dieta noble y en el sustento de la casa."
+    },
+    {
+     "p" : "Los estamentos inferiores también cazan, aunque fuera de los cazaderos (chases), los vedados (warrens) y las forestas donde los derechos de caza están reservados. La caza en cualquier otro lugar puede capturarla libremente quien tenga la capacidad de hacerlo. (Un cazadero o vedado es una Ventaja menor de Entorno; véase Covenants, p. 23.) En cualquier zona donde los derechos de caza no estén protegidos (como lo estarán cada vez más dentro de un siglo, si la saga sigue la historia mundana), los campesinos cazan y ponen trampas a las piezas con total impunidad. En algunas regiones, como los Pirineos o los bosques de Alemania, los pueblos tienen cazadores especializados que emplean arcos, redes y lazos para atrapar presas y vender la caza en el mercado libre. Sin embargo, dentro de los dominios angevinos y de Francia es costumbre que se hagan concesiones feudales de derechos exclusivos de caza, y grandes partes del campo se designan como vedados o cazaderos, lugares donde la caza está prohibida a todos salvo al noble (o clérigo) que posee el derecho. Dada la importancia económica de la caza, esto es una fuente menor de ingresos y, dado el altísimo prestigio asociado a la caza noble, sobre todo la caza con perros, una concesión de tierras como vedado o cazadero es sumamente prestigiosa y se protege con ferocidad con guardabosques despiadados y, contra los nobles intrusos, con pleitos. Los más protegidos de todos eran las forestas, zonas donde los derechos de caza pertenecían al rey. La designación de forestas en Inglaterra (donde un tercio del país fue declarado foresta durante el reinado del rey Juan) se ha convertido en un importante asunto político. Conviene señalar que una «foresta» no es necesariamente una zona boscosa, sino un término que designa una reserva de caza. La Foresta Real de Dartmoor, en Inglaterra, por ejemplo, está formada por páramos."
+    },
+    {
+     "p" : "Donde hay forestas suele haber también furtivos. Del mismo modo que la caza noble es una ocupación de elevado estatus, el furtivo —que remeda a sus superiores y los priva de sus derechos— es un criminal de elevado estatus, y bandas armadas de furtivos, incluso clérigos y nobles, participan en este lucrativo e ilegal pasatiempo, un insulto considerable a las prerrogativas del propietario de las tierras y, por tanto, castigado con fiereza siempre que es posible. Poseer derechos de caza no es, pues, solo un privilegio y un signo de estatus: también puede exigir gasto y esfuerzo para proteger el derecho y mantenerlo."
+    },
+    {
+     "p" : "La asociación de los lazos, las redes y las trampas con la caza furtiva y con la de los plebeyos hace que todos los nobles condenen esas prácticas como despreciables, y esos enfoques pragmáticos para capturar la caza se consideran signo de baja cuna y de extrema zafiedad. Para la nobleza la caza es un deporte, y se juega con reglas y procedimientos estrictos regidos por una etiqueta cinegética bien establecida, aunque en última instancia la captura de piezas obedezca a razones prácticas, es decir, a la cocina. Los cazadores nobles aceptan la ayuda sobrenatural como parte de las «reglas del juego» y buscan con frecuencia hechizos, amuletos u oraciones que les traigan éxito. Es muy probable que los nobles busquen esa ayuda en cualquier hechicero que sepan que hay en las cercanías. Sin embargo, los hechizos que hacen que la presa simplemente caiga muerta, o que de otro modo no ofrezca una persecución desafiante, se consideran una falta de etiqueta tan grave como el empleo de redes o trampas, y al usarlos solo traen vergüenza y hostilidad, pues arruinan el deporte. De igual modo, solo se buscan los ejemplares más sanos y mejores, ya que no hay estatus ni deporte en cazar una bestia incapaz de ofrecer algo menos que un desafío serio. Los animales viejos, enfermos o cojos podrían ser cazados por clérigos o damas, pero que cualquier otro los persiga acarrea una mala Reputación y la pérdida del respeto de sus iguales."
+    },
+    {
+     "p" : "La caza noble se divide en dos tipos principales, similares en toda Europa Mítica: la caza con perros, y la caza con arco y a puestos (bow and stable)."
+    },
+    {
+     "p" : [
+      "Últimamente la caza va menguando en la foresta de un noble. Anoche aparecieron muertos dos guardabosques, uno al parecer abatido por una espada y el otro con el cráneo aplastado por un garrote o una maza. Está claro que esto no es obra de furtivos campesinos, y que en ello anda alguien de cierta riqueza. Aldeanos asustados dicen haber oído el sonido de cascos y armaduras, como si varios hombres cabalgaran por el bosque de noche, y han empezado a circular susurros sobre diablos en la foresta. ¿Quién es el responsable, y se le puede llevar ante la justicia?"
+     ],
+     "caja" : "Semilla de historia: Furtivos"
+    }
+   ],
+   "id" : "b-caza",
+   "n" : "La caza: derechos, furtivos y etiqueta",
+   "pags" : "48-49, 52"
+  },
+  {
+   "n" : "Perros de caza",
+   "pags" : "49-51",
+   "id" : "b-perros",
+   "bloques" : [
+    {
+     "h" : "Variedades de caza"
+    },
+    {
+     "c" : "Perros de caza"
+    },
+    {
+     "p" : "La caza es un deporte de prestigio que exige mantener perreras especializadas, adiestradores de perros y un gasto considerable. La cría, el cuidado y la adquisición de perros de caza son una preocupación noble y un tema de conversación, aunque gran parte del trabajo lo realicen profesionales a sueldo adscritos a la casa del noble."
+    },
+    {
+     "p" : "Los tipos de perros que se encuentran en las casas nobles muestran una considerable variación de raza y características, pero pueden clasificarse en grupos principales según la función para la que se crían. Las clases principales son los lymers (sabuesos de rastro), los perros de carrera, los galgos, los alanos, los mastines, los liebreros (harriers) y los perros de aves. Los cuatro primeros se emplean en la caza con perros, mientras que los liebreros tienen su papel en la caza con arco y a puestos, y los perros de aves se emplean sobre todo en la cetrería."
+    },
+    {
+     "p" : "Antes de considerar cómo transcurre una cacería, hay que conocer la función y las características de los propios perros. Todos los perros de caza están muy adiestrados, y hacen falta muchas estaciones de trabajo para enseñarles sus cometidos especializados. Esta es la labor de un plebeyo llamado maestro de perreras, un profesional cualificado que ocupa un puesto de elevado estatus en la casa noble, pero no hay vergüenza —y de hecho hay cierto respeto y estatus (representado por la Reputación)— para el noble que participa directamente en el adiestramiento de su propia jauría."
+    },
+    {
+     "p" : "Los lymers, bestias de belfos pesados emparentadas con el actual sabueso, son perros criados por su olfato y su capacidad de moverse en silencio mientras rastrean una presa. Desde muy jóvenes se les enseña a permanecer callados y a reprimir los ladridos y los aullidos mientras siguen un rastro casi imperceptible. Los perros de carrera son los animales que realmente persiguen a la presa, y trabajan en parejas, adiestrados para moverse juntos y luchar en equipo con otras parejas cuando por fin se acorrala a la presa, agotada. Como los lymers, necesitan un buen olfato para seguir el rastro de la presa, pero carecen del sigilo y la contención de los lymers. Muchos perros de carrera se parecen a los actuales foxhounds y los hay de muchos colores. Con mucho, la mejor raza es la de san Huberto, del monasterio suizo de ese nombre, donde el abad cría estos magníficos perros que, aunque lentos, tienen un olfato inigualable para la caza. Los galgos, cuyos mejores ejemplares proceden de Escocia, se usan para alcanzar y derribar la presa, pero son caros y están limitados al norte de Europa. Los irlandeses aportan el lobero de pelaje hirsuto, que desempeña una función parecida. El galgo tiene una velocidad sin igual, pero un olfato pobre, y hay que soltarlo a la vista de la presa o no tardará en perderla. Los alanos (dogos alemanes) son animales poderosos que suelen sacarse para la muerte final, sujetos con correas hasta las últimas fases de la persecución. Son animales de pelea, frescos y dispuestos para la peligrosa tarea de sujetar a la presa hasta que los cazadores puedan asestar el golpe mortal. Los mejores son blancos con manchas negras y, por su temperamento feroz, se los mantiene a menudo con bozal. Donde no hay galgos o loberos, el alano, de estatus inferior, cumple la misma función. Los mastines son perros hirsutos y poderosos, más lentos que un galgo pero criados para la ferocidad y la fuerza, y se usan cuando se afronta una presa peligrosa como el jabalí o el oso. Los mastines pueden ser adversarios formidables incluso para un hombre. Se los tiene como perros guardianes o para proteger los rebaños, son comunes en toda la sociedad, y a veces se emplean en la caza en lugar de los más caros galgos. Los liebreros son perros pequeños que se usan para perseguir liebres y se emplean en la caza con arco y a puestos. Por último, los perros de aves se adiestran para la cetrería. Los mejores proceden de Iberia, y a veces se los llama espagnols o spaniels. Las perreras excepcionales pueden usar también parejas de leopardos con correa, pero eso es rarísimo incluso en Europa Mítica y solo los más ricos pueden permitirse tal extravagancia. Hay, por supuesto, muchas otras razas de perros medievales, desde el perro faldero de las damas hasta animales exóticos de Escandinavia o de Oriente, y existe un comercio considerable, con animales criados e importados de lejos por barco. Cualquier noble podría estar interesado en adquirir un perro de elevado estatus o inusual para sus perreras, y existen muchas variedades regionales de cada uno de estos perros."
+    },
+    {
+     "c" : "Perros y envejecimiento"
+    },
+    {
+     "p" : "En general no hace falta llevar la cuenta de los nacimientos y muertes de cada perro. Sin embargo, en el caso de los perros favoritos, los animales adiestrados y otros perros importantes para la saga puede ser deseable llevar la cuenta de su edad y salud individuales. Los perros medievales pueden esperar vivir hasta catorce años, pero algunos ejemplares excepcionales pueden vivir más."
+    },
+    {
+     "p" : "Un perro empieza a envejecer a los diez años, y a partir de entonces debe hacer una tirada de Envejecimiento cada estación excepto en primavera, en lugar de cada año como un humano. Cada cuatro años el modificador de envejecimiento aumenta en uno. Las perreras proporcionan un modificador positivo de Condiciones de Vida, que representa los cuidados adecuados, la medicina veterinaria y la buena comida y ejercicio. Sin embargo, esto exige una puntuación en la Habilidad Profesión: Maestro de Perreras."
+    },
+    {
+     "h" : "Características de los perros de caza"
+    },
+    {
+     "p" : "Las características de los perros de caza que se presentan aquí se basan en las reglas de Houses of Hermes: Mystery Cults, p. 38, pero pueden usarse plenamente sin ese libro."
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Lymer, p. 50]"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Alaunt, p. 50]"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Greyhound, p. 50]"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Running Dog, p. 50]"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Mastiff, p. 50]"
+    }
+   ]
+  },
+  {
+   "pags" : "51",
+   "n" : "Domar criaturas",
+   "id" : "b-domado",
+   "bloques" : [
+    {
+     "h" : "Domar criaturas"
+    },
+    {
+     "p" : "Domar criaturas es una actividad estacional. Un personaje que la emprende acumula cada estación, para domar a un animal dado, un número de puntos igual a Inteligencia + Manejo de Animales (sin dado). La doma se completa cuando el total acumulado de puntos supera un total igual a 1 + (2 × la puntuación de Confianza de la criatura). Los puntos solo se acumulan entre estaciones consecutivas, de modo que si el personaje hace otra cosa durante una estación, los puntos acumulados se pierden. Los puntos para domar animales no pueden transferirse entre adiestradores. El domador debe poder interactuar a diario con la criatura durante toda la estación."
+    },
+    {
+     "p" : "Si el domador puede generar puntos suficientes para domar a una criatura en una sola estación, puede repartir su total de puntos entre la doma de varias criaturas de la misma especie, pero no puede domar un número de criaturas adicionales superior a su puntuación en la Habilidad Manejo de Animales."
+    },
+    {
+     "p" : "Una vez domado un animal, los personajes con una Característica de Inteligencia pueden darle órdenes. El animal puede recibir órdenes de cualquier personaje que tenga la Habilidad Manejo de Animales, o de un personaje al que el animal sea leal (como se describe en el párrafo siguiente)."
+    },
+    {
+     "p" : "Una vez domada, la criatura adquiere el Rasgo de Personalidad (Leal +0), dirigido hacia el personaje que la domó. Si la criatura ya tenía un Rasgo de Personalidad Leal antes de ser domada, no gana un Rasgo nuevo, sino que el antiguo se centra en el adiestrador y su nivel no cambia. A veces, dar órdenes a un animal exige una prueba de Lealtad y, como es una «interacción social», se aplican las penalizaciones del Don."
+    },
+    {
+     "p" : "Si lo desea, cualquier personaje con la Habilidad Manejo de Animales puede dedicar estaciones adicionales a una criatura ya domada para mejorar o transferir su lealtad. Cada estación adicional de adiestramiento aumenta en +1 el Rasgo de Personalidad Leal, hasta un máximo de +3. Un personaje solo puede mejorar la lealtad de un animal que le es leal. En lugar de aumentar el Rasgo de Personalidad Leal de una criatura con una estación de adiestramiento adicional, el adiestrador puede optar por transferir la lealtad del animal a otro personaje, que también debe estar presente durante la estación. El adiestrador puede incluso transferirse a sí mismo la lealtad del animal si no fue el personaje que originalmente lo domó."
+    },
+    {
+     "p" : "Cualquier personaje con la Habilidad Manejo de Animales puede adiestrar y, por tanto, mejorar las Habilidades de un animal domado mediante las reglas normales de adiestramiento (véase ArM5, p. 164). Como de costumbre, el maestro debe tener en la Habilidad una puntuación mayor que la del animal."
+    },
+    {
+     "p" : "Normalmente, un animal solo puede adiestrarse en Habilidades en las que ya tiene puntuación, pues las demás Habilidades exceden su capacidad, pero la compañía puede relajar esta restricción caso por caso, por ejemplo, para permitir que se enseñe a nadar a un caballo. Al final de cualquier estación dedicada a adiestrar una Habilidad en la que el animal aún no tiene puntuación, haz una prueba de Lealtad para el animal contra un Factor de Dificultad de 6. Si esa prueba de Lealtad fracasa, el animal no obtiene experiencia de adiestramiento y la estación se desperdicia. No se requieren pruebas de Lealtad para mejorar Habilidades ya existentes."
+    }
+   ]
+  },
+  {
+   "n" : "Caza con jauría: de la búsqueda a la muerte",
+   "pags" : "51-53",
+   "bloques" : [
+    {
+     "h" : "Caza con jauría"
+    },
+    {
+     "p" : "La caza con jauría es, con diferencia, la versión más prestigiosa de este deporte y se practica en toda Europa Mítica; de Iberia a Nóvgorod forma parte de la cultura noble. Aunque existen pequeñas variaciones regionales, el formato general es conocido y aceptado por cualquiera que tenga puntuación en la Habilidad Etiqueta."
+    },
+    {
+     "c" : "La búsqueda"
+    },
+    {
+     "p" : "Una cacería formal comienza una hora antes del alba, más o menos, cuando asoma el primer resplandor de luz. Los monteros salen a pie en distintas direcciones con lymers atados con correa para buscar una presa adecuada, un proceso conocido como la búsqueda. Los monteros se habrán reunido la noche anterior en un banquete para debatir y determinar qué presa se cazará, y habrán pasado allí la noche como invitados del anfitrión. La tarea de los monteros es localizar un buen ejemplar de la bestia elegida, en perfectas condiciones, que ofrezca una buena cacería. Cada montero hace una tirada de Percepción + (la Habilidad Cazar del lymer o del montero, la que sea menor) contra Factor de Dificultad 9 para seguir el rastro de una bestia adecuada hasta su guarida. Tras localizar una presa que pudiera servir, el montero no se acerca, sino que tira Presencia + Manejo de animales contra Factor de Dificultad 9 para mantener callado al lymer. A continuación rodea a la presa, recogiendo excrementos y examinando las marcas. El montero hace una tirada de Inteligencia + Cazar contra Factor de Dificultad 9 para establecer la edad y el estado de la pieza y si la bestia es adecuada, y vuelve rápidamente para llegar a tiempo al desayuno de caza."
+    },
+    {
+     "c" : "La asamblea"
+    },
+    {
+     "p" : "Cuando los monteros regresan, los invitados ya se han levantado, y al romper el alba, mientras se sirve el desayuno en una comida llamada la asamblea, cada montero expone por qué la presa que ha encontrado es adecuada para la cacería del día. Los monteros hacen circular por la mesa los excrementos de animal que han recogido para que los invitados los inspeccionen mientras comen. Se examinan con una tirada de Percepción + Cazar contra Factor de Dificultad 12, y el éxito revela mucho sobre la edad, la salud y el tamaño de los animales. Con esta información se elige la presa para la jornada. Se alaba y recompensa al montero que ha tenido éxito, y los invitados salen deprisa a montar."
+    },
+    {
+     "c" : "El relevo"
+    },
+    {
+     "p" : "Tras la asamblea, los lymers vuelven a salir: su función es ahora asegurarse de que la presa no se ha alejado de las inmediaciones y hacer de vigías para la cacería. Entonces los monteros (un papel que los grogs desempeñan admirablemente) llevan a los perros de carrera, los alaunts, los galgos y los mastines a las posiciones acordadas en consulta entre los nobles cazadores y los monteros. Se colocan en parejas (llamadas pares) o en dobles pares (cuatro perros), atados con correa, en puntos cuidadosamente escogidos según la huida prevista de la presa. Conocimiento de área es esencial para comprender la configuración del terreno, y la Habilidad Cazar, para predecir correctamente el errático recorrido del animal perseguido. Si se colocan mal, la jauría principal de perros de carrera puede acorralar a la presa a varias millas de los perros especializados que se usan en las últimas fases de la muerte, lo que puede acarrear que los perros agotados resulten heridos o muertos cuando por fin se acorrale al animal perseguido. Si los perros están bien colocados, hay parejas de refresco disponibles a lo largo de todo el camino del animal, para reforzar a la jauría a medida que los perros cansados se quedan atrás, y se sitúan los galgos y los alaunts. El proceso de colocar a estos perros se llama el relevo."
+    },
+    {
+     "c" : "El hallazgo"
+    },
+    {
+     "p" : "Ahora la jauría principal y los nobles cazadores se ponen en marcha, cabalgando hacia la posición de la presa que han identificado los lymers. Es una buena ocasión para que los nobles cotilleen e intercambien historias de cacerías pasadas, y para que exhiban sus modales y su fino conocimiento de la caza."
+    },
+    {
+     "c" : "La persecución"
+    },
+    {
+     "p" : "Al oír que se acercan los cazadores, el animal huye, los perros dan voz y comienza la persecución. La persecución es una dura prueba para la Habilidad Montar de los cazadores, y una buena equitación es vital. Algunos caen derribados por los obstáculos, otros simplemente no logran mantener el ritmo y se pierden, y otros deciden quedarse atrás y acompañar a las damas. Los perros obedecen las órdenes de los cazadores, y hacen falta pruebas de la Habilidad Manejo de animales para mantenerlos en el rastro, en lugar de que persigan otras presas o se distraigan. (Un animal que desvía a la cacería de la presa deseada se llama «rascal».) Pueden sobrevenir peligros inesperados a los cazadores, y la persecución puede arrastrarlos a la aventura mientras cargan por el campo con empeño único. La duración de la persecución varía y bien puede durar horas, pero al final los cazadores cansados y los caballos y perros exhaustos dan caza a la presa, y el animal —profundamente fatigado y aterrado— se vuelve para plantarles cara. Si hay perros de refresco, o galgos y alaunts disponibles, derriban a la bestia, pero la muerte no la dan los perros, sino los cazadores."
+    },
+    {
+     "p" : "Cada ronda de la persecución representa una hora de acoso y requiere una tirada de estrés de Destreza + Montar contra Factor de Dificultad 6 para mantener a la vista a los perros. Muchos cazadores se rezagan, a veces a propósito. Los perros pierden un nivel de Fatiga por ronda a menos que superen una tirada simple de Aguante + Atletismo contra Factor de Dificultad 12, y lo mismo vale para la presa. Por cada tres rondas de caza, los cazadores deben superar una tirada simple de Aguante + Montar contra Factor de Dificultad 9, o perder un nivel de Fatiga a largo plazo."
+    },
+    {
+     "p" : "Además de acumular Fatiga a largo plazo, los cazadores comprueban si logran dar alcance a la presa. Usa la Percepción de los perros + su Habilidad Cazar + dado de estrés (empleando el mejor total de cualquier perro individual, si difieren) para generar su Total de persecución. Compáralo con la Destreza + Atletismo + bonificación de terreno + dado de estrés de la presa, que representa su Total de evasión. Recuerda incluir todos los modificadores por Fatiga. Los narradores también deben añadir a cada ronda sucesos, encuentros y otros desafíos que representen el terreno por el que transcurre la persecución."
+    },
+    {
+     "f" : "Total de persecución: Percepción del perro + Cazar del perro + dado de estrés – penalizador por Fatiga más bajo entre los perros"
+    },
+    {
+     "p" : "contra"
+    },
+    {
+     "f" : "Total de evasión: Destreza de la presa + Atletismo + bonificación de terreno (empieza en 6) + dado de estrés – penalizador por Fatiga"
+    },
+    {
+     "p" : "Si el Total de evasión es mayor, la presa gana esa ronda; si es mayor el Total de persecución, ganan los perros. En caso de empate, ninguno gana. Si la presa gana cuatro rondas (que no tienen por qué ser consecutivas), escapa. Del mismo modo, si cae la noche antes de que se acorrale a la presa (muy improbable), la presa escapa. Si los perros ganan cuatro rondas (que, de nuevo, no tienen por qué ser consecutivas), han acorralado a la presa, lista para la muerte."
+    },
+    {
+     "c" : "La muerte"
+    },
+    {
+     "p" : "Los cazadores desmontan ahora y se acercan a pie para matar a la presa. El anfitrión suele dar muerte al animal con una espada, aunque puede conceder este honor a uno de sus invitados si lo desea; y con criaturas peligrosas como el oso o el jabalí pueden acercarse todos los cazadores, o incluso llamar a los monteros para que ayuden con lanzas si la situación es lo bastante grave. Lo mejor es resolverlo como una melé, pero como la presa suele estar fatigada, normalmente termina enseguida."
+    },
+    {
+     "c" : "El despiece y la curée"
+    },
+    {
+     "p" : "Una vez muerto el animal, se descuartiza, lo que se conoce como el despiece, y se recompensa a los perros con las vísceras y la sangre: la curée. Hay un conjunto formal de costumbres para esto, representado por la Habilidad Cazar; los cazadores desuellan y despiezan la bestia, y luego los monteros la llevan a la despensa. Los cazadores regresan a casa para el banquete de caza, con suerte satisfechos de una buena jornada, pero si el animal fue acorralado demasiado rápido, todo el proceso puede continuar con otra presa elegida entre las expuestas en la asamblea de aquella mañana."
+    },
+    {
+     "p" : "Por supuesto, no todas las cacerías son tan formales. Los caballeros y la nobleza menor participan a menudo en cacerías bastante informales. No obstante, siempre que es posible se prefiere la caza formal."
+    },
+    {
+     "p" : [
+      "Suponiendo que el animal cazado sea autóctono del entorno por el que se le persigue, tiene buenas posibilidades de escapar. Esto se refleja en una bonificación de terreno de +6 que se suma al Total de evasión de la presa. Puede reducirse de dos maneras: mediante el relevo y mediante las acciones de los cazadores. Estas acciones pueden convertir la bonificación de terreno en un penalizador en una cacería lo bastante larga.",
+      "El relevo",
+      "Cada ronda, todo personaje que haya participado en organizar el relevo debe hacer una tirada de estrés de Inteligencia + Cazar + 6 contra un Factor de Dificultad igual al Total de evasión. Si al menos una tirada tiene éxito, ese personaje decidió apostar perros de refresco en un lugar adecuado, y nuevos perros se unen a la jauría en la ronda siguiente, con lo que el penalizador por Fatiga de los perros se reduce a cero.",
+      "Si la tirada tiene éxito, el mismo personaje puede hacer una tirada de estrés de Inteligencia + Conocimiento de área contra un Factor de Dificultad igual al Total de evasión. Si también tiene éxito, la bonificación de terreno de la presa se reduce en 1 durante el resto de la cacería. La planificación del relevo solo puede reducir la bonificación de terreno en 1 punto por ronda.",
+      "Los cazadores",
+      "Cada ronda, todo cazador que siga con la jauría puede hacer una tirada de estrés de Percepción + Conocimiento de área contra un Factor de Dificultad igual al Total de evasión de la presa en la ronda en curso. Si alguna de estas tiradas tiene éxito, la bonificación de terreno se reduce en 1 durante el resto de la cacería."
+     ],
+     "caja" : "La bonificación de terreno"
+    }
+   ],
+   "id" : "b-jauria"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Caza con arco y a puesto"
+    },
+    {
+     "p" : "La caza con arco y a puesto es muy distinta de la caza con jauría. En ella, los nobles cazadores se dividen en dos grupos: los arqueros, que visten ropas de caza verdes para camuflarse, y los monteros a caballo. Se elige una zona de bosque, preferiblemente con un límite natural, como un río o un acantilado, a cada lado, o con aldeanos de la zona guardando los flancos con palos y piedras, para hacer volver al bosque a cualquier animal que intente huir por ellos. Los arqueros a pie ocupan posiciones en línea a lo ancho de la parte baja de la zona, separados varias yardas unos de otros, y los cazadores a caballo —con un pequeño grupo de ojeadores cuya labor es correr junto a ellos haciendo ruido— hacen lo propio en la parte alta, a una milla más o menos, cerrando el rectángulo."
+    },
+    {
+     "p" : "Los cazadores avanzan ahora lentamente a caballo, levantando la caza. Todos los animales de la zona corren a cubrirse y, al no encontrar escapatoria ni a izquierda ni a derecha, corren hacia delante, hacia donde esperan los arqueros. Cuando la caza entra en su campo de visión, los arqueros apuntan con cuidado y disparan. Si disparan demasiado pronto, sus flechas pueden alcanzar a los cazadores que se aproximan, de modo que normalmente esperan a que las bestias estén casi encima; pero si esperan demasiado y disparan cuando el animal atraviesa su línea, pueden herir a sus propios compañeros arqueros (como, de hecho, sucede con bastante frecuencia)."
+    },
+    {
+     "p" : "De este modo se puede obtener gran cantidad de caza, pero la caza con arco y a puesto carece del estatus de la caza con jauría y en muchas zonas se considera más bien anticuada y zafia. Sin embargo, en partes de los Tribunales de Loch Leglean, Hibernia, Stonehenge, Iberia, Rin y Nóvgorod es una forma de caza perfectamente aceptable socialmente para los nobles, tan aceptable como la caza con jauría."
+    },
+    {
+     "h" : "Historias de caza"
+    },
+    {
+     "p" : "Aunque el desarrollo de una cacería pueda no parecer atractivo para jugarlo, tiene un gran potencial dramático, como muestran los muchos relatos medievales de caza. Una cacería recorre grandes extensiones de naturaleza salvaje llenas de animales mágicos y mundanos, y de muchos peligros que no se encuentran en el señorío, la aldea ni el camino. Reúne a personajes de todos los estratos de la sociedad, que vagan en pequeños grupos, a menudo guiados solo por los gritos lejanos de los perros."
+    },
+    {
+     "p" : "Toda historia de caza debería incluir muchos encuentros y misterios con los que se topan en lo hondo del bosque. La naturaleza salvaje de Europa Mítica es un lugar extraño y peligroso, y ninguna cacería debería parecer segura ni mundana, igual que en los relatos medievales ninguna cacería era prosaica. Es muy posible que los cazadores pasen a ser los cazados si tropiezan con depredadores o enemigos, y en uno de los motivos más comunes del folclore medieval esto ocurre de forma literal, cuando un hechicero o un hada transforma mediante un encantamiento a uno de los cazadores en una bestia de presa. Los magi herméticos que tienen su hogar en la espesura pueden verse importunados por cacerías que llegan a la alianza, sobre todo si la presa se refugia en ella, y dado que las Bestias de Virtud y los animales mágicos son la máxima aspiración de cualquier cazador como presa, hay muchas posibilidades de historias que surjan de la caza."
+    },
+    {
+     "h" : "La presa"
+    },
+    {
+     "p" : "Existen ciertas reglas a la hora de escoger la presa de una cacería. Muchos animales solo se cazan en la estación en que están más sanos, y se evita cazarlos cuando están más débiles o en época de apareamiento, para asegurar las existencias futuras. Siempre se buscan animales sanos, pues matar ejemplares enfermos o pobres es despreciable. Los mejores animales son, por tanto, las Bestias de Virtud, ejemplares señeros de su especie que poseen poderes y capacidades míticos. El orden de preferencia de las presas empieza por los animales mágicos poderosos, inusuales y exóticos (sobre todo los que suponen un gran desafío y amenazan la hacienda); sigue con las Bestias de Virtud; y termina con los mejores ejemplares de animales mundanos."
+    },
+    {
+     "p" : "Aunque no se cace un dragón con perros, muchos animales mágicos son buena presa. El unicornio es casi imposible de atrapar, y aunque atraerlo a campo abierto con el ardid de la virgen es un recurso muy conocido, la persecución posterior rara vez termina en muerte. Quienes logran cazar a un unicornio se benefician sin duda en Reputación."
+    },
+    {
+     "p" : "El ciervo se caza en primavera y verano, y sus magníficas astas son excelentes trofeos. Cuando el animal se vuelve acosado, puede ser un adversario peligroso, y se reconoce ampliamente como un animal excelente para cazar; de hecho, es el objeto de la mayoría de las cacerías. (Las estadísticas se encuentran en The Book of Mundane Beasts, Realms of Power: Magic, páginas 140–144.) El gamo es raro, y el corzo demasiado pequeño para merecer mucha atención. Algunos cazadores han viajado a Escandinavia para perseguir al fabuloso reno, del que se dice que ofrece buena caza."
+    },
+    {
+     "p" : "Para quienes buscan peligro, el malévolo y difícil de matar jabalí es una presa excelente. La temporada va de mediados del verano hasta el otoño, cuando no se puede cazar el ciervo, y aunque en esta peligrosa caza pueden perderse muchos perros e incluso la vida del cazador, el éxito proporciona buena comida. El venablo es una lanza especial con una barra transversal en el asta, pues incluso empalado y moribundo, el feroz jabalí suele hacer un último intento de herir al cazador con sus colmillos."
+    },
+    {
+     "p" : "Quizá aún más peligroso que el jabalí es el oso. Los osos pueden cazarse en verano u otoño o, si se les encuentra y se les saca de su hibernación, incluso en invierno, y solo la primavera es época de veda, mientras las crías son lamidas hasta tomar forma. Los osos tienen gran aguante, y las cacerías de oso pueden durar días y recorrer una docena de millas o más de terreno antes de la terrible batalla final entre los cazadores y el oso. Esta fase final suele tener lugar sin los perros exhaustos, con todos los cazadores atacando juntos al oso, en lugar de que el anfitrión le dé muerte solo, como es habitual con otras criaturas."
+    },
+    {
+     "p" : "Mucho más seguro, sobre todo para quienes no desean alejarse demasiado, es cazar la liebre. Excelente corredora, da una buena persecución a los perros, pero se presta más a que la persigan lebreles como los galgos que perros de carrera, que cazan por el olfato. La liebre se encuentra con frecuencia en los campos de los campesinos en primavera y verano, y a veces se pisotean las cosechas, lo que hace impopular esta cacería entre los labradores."
+    },
+    {
+     "p" : "Los lobos son una presa difícil, pues hay que separarlos de la manada de algún modo. Matarlos tiene poco de honroso (aunque dan buena persecución), pero es una necesidad, pues los lobos son depredadores feroces y una amenaza para hombres y bestias en Europa Mítica. Se les teme y se les odia, y más de un montero se ha convertido en cazado cuando, separado de sus compañeros, ha tropezado con una manada de lobos que lo ha perseguido y devorado a él y a su cansado caballo."
+    },
+    {
+     "p" : "El zorro es conocido por su astucia. Aunque menos amenazante que el lobo, el zorro ofrece buena caza, y a menudo burla a los perros con su picardía y sus engañosas tretas. Cazar zorros es perfectamente aceptable, pero carece del prestigio de cazar el ciervo o el jabalí. A las nutrias se las mira con parecido desdén: se las ve como el equivalente fluvial de los zorros, depredadores a los que hay que matar. La mejor época para cazarlas es el verano o el otoño, cuando el nivel del agua es bajo."
+    },
+    {
+     "p" : [
+      "Durante una cacería en el bosque, una flecha rebota en un ciervo y mata a un noble destacado. El caballero que disparó la flecha es vasallo de otro noble enemistado desde hace mucho con el muerto. ¿Fue un accidente o un asesinato deliberado? El caballero ha sido capturado cuando intentaba huir del país, pero proclama su inocencia ante Dios. Los únicos testigos son el ciervo herido y los árboles silenciosos. Los magi pueden interrogar a cualquiera de los dos con bastante facilidad, pero ¿quién creerá su testimonio?",
+      "Esta idea de historia está tomada directamente de un suceso histórico: la muerte de Guillermo Rufo, rey de Inglaterra, en agosto de 1100, tras recibir accidentalmente un disparo de William Tyrell."
+     ],
+     "caja" : "Semilla de historia: La flecha errante"
+    }
+   ],
+   "id" : "b-arco",
+   "pags" : "53-54",
+   "n" : "Caza con arco y presas"
+  },
+  {
+   "id" : "b-caballos",
+   "bloques" : [
+    {
+     "h" : "Caballos"
+    },
+    {
+     "p" : "Un montero necesita excelentes perros, pero los buenos caballos son esenciales en todos los aspectos de la vida noble. El uso de los caballos va mucho más allá de la caza y el ocio; los viajes, la guerra e incluso algunas labores del campo suelen estar mejor servidos por un buen caballo. Los caballos medievales no se diferencian entre sí por la raza, sino por su idoneidad para determinadas funciones. (Un caballo de guerra no sirve para largos viajes, por ejemplo, y un caballo de labor no sirve para la guerra ni el viaje.) Los caballos se distinguen por el linaje (que suele darse de palabra, aunque a veces se registra por escrito), por el color de la capa y por el país de origen, pero en el nivel más básico un caballo se describe con un nombre que designa su función."
+    },
+    {
+     "p" : "Los caballos, incluso los de labor, son caros de poseer y dan estatus a su dueño. El robo de un caballo suele ser delito capital, y los mercados de caballos han adquirido una reputación turbia en la mayor parte de Europa Mítica. Los tratantes de caballos (o «chalanes», como se les llama en Inglaterra) parecen cosechar de manera uniforme mala fama, de desaprensivos y deshonestos en el mejor de los casos y de auténticos criminales en el peor, de Nóvgorod a Francia; solo en Iberia y el Levante se respeta ampliamente la profesión y goza de buena reputación, por deseables que sean los animales que venden y por hábiles que sean para tasar caballos."
+    },
+    {
+     "p" : "Aunque algunos plebeyos pueden permitirse emplear al caballo, más eficiente, en lugar de los tradicionales bueyes uncidos, el buey sigue siendo el principal animal de labor agrícola en la mayor parte de Europa Mítica. La collera permite que un caballo rinda más que un buey, y las yuntas de caballos de trabajo, conocidos como caballos de tiro, son una imagen cada vez más común en el campo. Los caballos de trabajo son invariablemente yeguas, igual que los empleados para viajar y para tirar de carros y carretas, mientras que muchos caballos de guerra son sementales apreciados por su agresividad y temperamento. La excepción son las tierras musulmanas, en particular Iberia y el Levante, donde se emplean comúnmente yeguas como caballos de guerra por su facilidad de adiestramiento. Cualquiera de los dos sexos puede adaptarse, si está bien adiestrado, a cualquier función dada, pero adiestrar un caballo es una habilidad especializada y muy valorada."
+    },
+    {
+     "c" : "Los tipos de caballos"
+    },
+    {
+     "p" : "Como se ha dicho, los caballos se distinguen por su función y no por su raza. Se ofrecen plantillas de caballos típicas de cada tipo, que el narrador puede modificar para individualizar los caballos disponibles en el mercado o entregados como regalo. Individualizar un caballo puede ser tan sencillo como añadir un nuevo rasgo de Personalidad, añadir una nueva Calidad (véase Houses of Hermes: Mystery Cults, página 40), alterar las Características para reflejar una rapidez o inteligencia inusuales o —en el caso de caballos feéricos o mágicos (aunque también se conocen caballos Divinos e Infernales)— añadir Might y Calidades Mágicas mediante el proceso descrito en Realms of Power: Magic o Realms of Power: Faerie. No debería haber nunca dos caballos idénticos, y cada uno debería tener personalidad y manías propias, ya sea una propensión a comerse los setos o el miedo a los conejos."
+    },
+    {
+     "p" : "Más aún que con otros caballos, no existe un destrero estándar. El término no designa tanto un tipo de caballo como un caballo de calidad excepcional, muy por encima de la norma. Muchos destreros son Caballos de Virtud, y otros tienen poderes alineados con uno de los reinos y poseen el Might correspondiente, pero no hay dos destreros iguales."
+    },
+    {
+     "p" : "Además de diferenciarse por tipo, los caballos se diferencian por país de origen. Los caballos berberiscos del norte de África, de las regiones musulmanas de Iberia o del Levante son magníficos corceles y destreros, igual que los caballos españoles, siendo quizá la mayoría de los destreros sementales de Iberia y, en particular, de Andalucía. El norte de Britania produce ponis fell especialmente buenos, e Islandia es el origen de los mejores ejemplares de este tipo. Hungría es conocida por la calidad de sus caballos de monta, como los palafrenes y los ginetes, y se encuentran buenos rocines en Inglaterra, Irlanda, Francia y Escandinavia. Los Países Bajos y el Tribunal de Nóvgorod producen buenos caballos de tiro, y también destacan las razas inglesas y alemanas."
+    },
+    {
+     "c" : "Caballos"
+    },
+    {
+     "p" : "Las plantillas siguientes describen los tipos de caballo más habituales en Europa Mítica."
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Caballo de guerra noble (destrero), p. 55]"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Caballo de guerra (corcel o rocín), p. 55]"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Caballo de monta (palafrén o ginete), p. 56]"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Caballo de tiro (jaca), p. 56]"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Poni de trabajo (fell o islandés), p. 56]"
+    },
+    {
+     "h" : "El cuidado de los caballos"
+    },
+    {
+     "p" : "Los caballos son extremadamente importantes y valiosos, por lo que su cuidado puede llegar a ser una consideración importante en la saga."
+    },
+    {
+     "c" : "Los caballos y la edad"
+    },
+    {
+     "p" : "Si se usan las reglas de cuadras (véase «Gestión de un establecimiento», más adelante), no hace falta llevar la cuenta de los nacimientos y muertes de cada caballo, aunque unas cuadras deficientes pierden un caballo cada tres años por las malas condiciones, y hay que reponerlo. Sin embargo, en el caso de los destreros, los caballos de guerra favoritos, los animales adiestrados y otros caballos importantes para la saga, puede ser deseable llevar la cuenta de la edad y la salud de cada animal. Los caballos medievales pueden vivir hasta veinte años, pero algunos ejemplares excepcionales pueden llegar a los cincuenta. Un caballo empieza a envejecer a los 14 años y debe hacer una tirada de envejecimiento cada estación a partir de entonces, y no cada año como los humanos. Cada cinco años el modificador de envejecimiento del caballo aumenta en uno."
+    },
+    {
+     "p" : "Las cuadras proporcionan un modificador positivo de Condiciones de Vida, que representa los cuidados adecuados, la veterinaria y la buena comida y ejercicio. Sin embargo, esto requiere puntuación en la Habilidad Profesión: Marshal, como se describe en «Gestión de un establecimiento»."
+    },
+    {
+     "caja" : "Nota sobre tamaño y capacidad",
+     "p" : [
+      "Los caballos se miden en palmos, abreviado «hh». Un palmo son cuatro pulgadas, o aproximadamente diez centímetros, y el caballo se mide desde el suelo hasta lo alto de la cruz, que es el punto más alto del lomo del caballo. En términos modernos, un caballo de hasta 14,2 palmos se clasifica como poni, pero los caballos medievales son más pequeños. Un pura sangre moderno mide de media unos dieciséis palmos, de modo que es ocho pulgadas más alto que los caballos de Europa Mítica. Un caballo puede cargar sin quedar sobrecargado alrededor del 30 % de su peso en libras, de modo que un caballo de 14 hh que pese quizá 1.200 libras puede cargar 400 libras de bienes o jinetes sin verse entorpecido."
+     ]
+    }
+   ],
+   "n" : "Caballos",
+   "pags" : "55-57"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Cetrería"
+    },
+    {
+     "p" : "Aunque la caza es una actividad prestigiosa, hay otra forma de deporte que quizá lo sea aún más. La cetrería, o halconería, es una afición verdaderamente noble, con oportunidades casi infinitas de gastar dinero en adiestrar y equipar aves de presa que se emplean para cazar piezas pequeñas, como conejos, u otras aves."
+    },
+    {
+     "p" : "Las aves empleadas se dividen en dos clases, azores y halcones, aunque los términos «cetrería» y «halconería» se usan como sinónimos con independencia del ave que se emplee realmente. Adiestrar un ave de presa para que obedezca órdenes es una habilidad sumamente especializada, englobada en la Habilidad Manejo de animales, y los nobles ricos aficionados a la cetrería emplean al menos un halconero que adiestre a sus aves y mantienen un edificio para el halconero y las aves. El mantenimiento de las aves exige perchas, un buen suministro de agua y una dieta especializada, todo lo cual encarece el gasto. A menudo se mantiene también un palomar para alimentar a las aves y complementar la dieta de la casa. Conviene señalar, sin embargo, que los palomares son a menudo motivo de disputa entre un señor y sus arrendatarios, pues estos suelen creer que las aves del señor se comen el grano y la semilla de sus campos. Incluso después de todo este gasto, hasta los azores y halcones mejor adiestrados se extravían a veces, y la pérdida de un ave rara causa gran pesar —por no hablar del gasto— a su dueño. Quien encuentre un azor o un halcón puede esperar una recompensa sustanciosa por devolverlo, y en muchas zonas las leyes hacen de cualquier ave extraviada propiedad del señor en cuyas tierras se halle."
+    },
+    {
+     "p" : "Las aves de cetrería suelen vivir en una cámara de la casa del halconero, donde las sujetan a sus perchas con cordones de cuero o seda llamados pihuelas (jesses). El extremo opuesto se coloca en una anilla (terret) que se desliza sobre la percha o puede llevarse en el dedo sobre el guante de cetrería (creep), los grandes guantes de cuero que lleva el cetrero para protegerse las manos de las garras de las aves cuando se las saca a cazar. Una moda nueva, originaria de la corte de Sicilia pero cada vez más extendida, consiste en mantener tranquila al ave con una caperuza, a menudo primorosamente bordada o adornada con joyas."
+    },
+    {
+     "p" : "Las aves de caza son adiestradas primero por halconeros profesionales y luego se las entrena para ser leales a sus dueños (véanse las reglas de adiestramiento de animales anteriores para saber cómo se efectúa este traspaso de lealtad)."
+    },
+    {
+     "p" : "Al cazar, el cetrero sale a caballo con una partida, y se emplean ojeadores o, a veces, perros de muestra para levantar la caza. Las presas van desde conejos y liebres en el suelo hasta aves en vuelo, y los cetreros con experiencia logran que dos aves colaboren para abatir aves grandes como patos y grullas, aunque lo normal son las palomas."
+    },
+    {
+     "p" : "La mecánica de la cacería exige una tirada de Presencia + Manejo de animales del cetrero, mientras suelta el ave y da órdenes. El resultado se determina en la tabla siguiente. Los penalizadores del Don se aplican de forma normal."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Tirada",
+       "Resultado"
+      ],
+      "t" : "Presencia + Manejo de animales",
+      "filas" : [
+       [
+        "0 o menos",
+        "Haz una prueba de Lealtad para el animal. Si falla, el animal se marcha y no vuelve a vérsele jamás."
+       ],
+       [
+        "1–3",
+        "El ave vuela a un árbol cercano y mira al cetrero con extrañeza."
+       ],
+       [
+        "4–6",
+        "El ave ignora su objetivo y se limita a dar vueltas antes de regresar."
+       ],
+       [
+        "7–9",
+        "El ave realiza un único ataque contra su presa, que puede acabar en muerte."
+       ],
+       [
+        "10–12",
+        "El ave ataca con una bonificación de +1 a su tirada de ataque."
+       ],
+       [
+        "13–15",
+        "El ave ataca con una bonificación de +2 a su tirada de ataque."
+       ],
+       [
+        "16–20",
+        "El ave ataca con una bonificación de +3 a su tirada de ataque."
+       ],
+       [
+        "21+",
+        "El ave ataca con una bonificación de +5 tanto a su tirada de ataque como a la de iniciativa, y continúa lanzando ataques adicionales después del primero."
+       ]
+      ]
+     }
+    },
+    {
+     "p" : "Aunque la tradición y la etiqueta atribuyen ciertas aves a ciertas clases sociales, en la práctica las aves se emplean según su disponibilidad y las necesidades de cada función, sin importar el rango social. La cetrería es sobre todo coto de las clases nobles (sin distinción de sexo), aunque algunos clérigos la practican."
+    },
+    {
+     "c" : "Las aves y la edad"
+    },
+    {
+     "p" : "Si se usan las reglas de mews (véase «Gestión de un establecimiento», más adelante), no es necesario llevar la cuenta de los nacimientos y muertes de cada ave, aunque un mews deficiente mata rápidamente a todas sus aves, con una pérdida del veinte por ciento cada estación. Sin embargo, en el caso de las aves adiestradas y de otras aves importantes para la saga, puede ser deseable llevar la cuenta de la edad y la salud de ciertas aves. Los azores y halcones medievales pueden vivir hasta 15 años, pero algunos ejemplares excepcionales pueden llegar a los veinte y pico. Un azor o un halcón empieza a envejecer a los diez años y debe hacer una tirada de envejecimiento cada estación a partir de entonces, y no cada año como los humanos, con una tirada de envejecimiento adicional en invierno durante la muda, cuando cambia el plumaje del ave. Los gavilanes deben hacer una tirada de envejecimiento cada invierno desde su primer año, debido a la extrema fragilidad de estas aves. Cada cuatro años después de los diez, el modificador de envejecimiento aumenta en 1."
+    },
+    {
+     "p" : "Los mews proporcionan un modificador positivo de Condiciones de Vida, que representa los cuidados adecuados, la veterinaria y la buena comida y ejercicio. Sin embargo, esto requiere puntuación en la Habilidad Profesión: Falconer, como se describe en «Gestión de un establecimiento»."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Tipo",
+       "Tamaño",
+       "Fue",
+       "Agu",
+       "Des",
+       "Rap",
+       "Ini",
+       "Ata",
+       "Def",
+       "Daño",
+       "Abs"
+      ],
+      "t" : "Algunas presas típicas",
+      "filas" : [
+       [
+        "Perdiz",
+        "–5",
+        "–10",
+        "0",
+        "+3",
+        "+6",
+        "+6",
+        "+5",
+        "+9",
+        "–9",
+        "0"
+       ],
+       [
+        "Liebre",
+        "–6",
+        "–6",
+        "+1",
+        "+3",
+        "+4",
+        "+4",
+        "n/d",
+        "+4",
+        "n/d",
+        "+1"
+       ],
+       [
+        "Pato",
+        "–3",
+        "-6",
+        "0",
+        "+3",
+        "+4",
+        "+4",
+        "+5",
+        "+7",
+        "–5",
+        "0"
+       ],
+       [
+        "Ganso",
+        "–2",
+        "-4",
+        "+1",
+        "+3",
+        "+3",
+        "+3",
+        "+5",
+        "+6",
+        "–3",
+        "+1"
+       ],
+       [
+        "Faisán",
+        "–2",
+        "–4",
+        "0",
+        "+3",
+        "+4",
+        "+4",
+        "n/d",
+        "+7",
+        "n/d",
+        "0"
+       ],
+       [
+        "Garza",
+        "–2",
+        "–4",
+        "–1",
+        "+4",
+        "+4",
+        "+2",
+        "+3",
+        "+7",
+        "–5",
+        "–1"
+       ],
+       [
+        "Grulla",
+        "–1",
+        "–2",
+        "0",
+        "+3",
+        "+3",
+        "+2",
+        "+5",
+        "+5",
+        "–1",
+        "0"
+       ]
+      ]
+     }
+    },
+    {
+     "caja" : "Semilla de historia: El ave desaparecida",
+     "p" : [
+      "Se ha convocado un concurso de cetrería, con un gran premio que concederá el rey. Una dama que desea participar ha perdido hace poco su ave predilecta, que se esfumó en el aire sobre un prado soleado a plena vista de la partida de cetrería. Está desolada y ofrece un gran premio a quien resuelva el misterio y le devuelva la magnífica ave a tiempo para el concurso."
+     ]
+    },
+    {
+     "h" : "Azores y halcones"
+    },
+    {
+     "p" : "En lugar de dar Características para cada tipo de azor y halcón, la plantilla del gerifalte puede modificarse para representar aves de mejor calidad y razas distintas según convenga y como se describe a continuación. La Característica Tamaño refleja a una hembra, el sexo que más se usa en cetrería. Muchos machos son un Tamaño menor, y suelen pesar entre la mitad y dos tercios del peso corporal de una hembra."
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino mundano): Gerifalte (Falco), p. 59]"
+    }
+   ],
+   "id" : "b-cetreria",
+   "pags" : "57-59",
+   "n" : "Cetrería"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Gestión de un establecimiento"
+    },
+    {
+     "p" : "Los nobles suelen querer disponer de los mejores perros, caballos y aves para su deleite. Las reglas siguientes ofrecen un sistema sencillo para mantener perreras, cuadras y mews, que aquí se denominan indistintamente «establecimientos»."
+    },
+    {
+     "p" : "La calidad de las perreras, cuadras o mews determina su capacidad, la bonificación al modificador de Condiciones de Vida de los animales alojados y el prestigio que otorgan a su dueño. Se da por supuesto que todos los nobles poseen unas cuadras normales sin coste alguno, como parte de sus bienes. Los mews y las perreras deben construirse si se desean. Ten en cuenta que los caballos, jacas, ponis, mulas y caballos de labor de un noble (y de sus visitantes) no suelen requerir más que un establo mínimo —un cercado y una cuadra para pasar el invierno—, por lo que no se aplican a estos animales corrientes estas reglas, pensadas para caballos de guerra y de monta, más valiosos y delicados."
+    },
+    {
+     "p" : "Los establecimientos se definen por una calidad, como «deficiente» o «superior». Cada calidad corresponde a un rango de noble al que suele ser apropiada su posesión."
+    },
+    {
+     "p" : "La calidad de un establecimiento corresponde a una capacidad de animales activos que puede mantener. El número real de animales presentes puede incluir hasta un tercio más de la capacidad en animales inmaduros y reproductores."
+    },
+    {
+     "p" : "Cada establecimiento tiene indicado un coste de mantenimiento anual, pero unas cuadras de nivel apropiado al rango de su dueño pueden mantenerse sin coste. (Así, un caballero que lleva unas cuadras normales no incurre en coste de mantenimiento, ni tampoco un conde que mantiene unas cuadras excelentes. Sin embargo, si una alianza de magi herméticos quisiera poseer algo mejor que unas cuadras normales, o un caballero quisiera mantener unas cuadras superiores, se incurriría en el coste indicado.) Las perreras y los mews siempre requieren el pago del coste de mantenimiento."
+    },
+    {
+     "p" : "El personal son las gentes dedicadas al cuidado y mantenimiento de las cuadras como ocupación principal, que dedican a este cometido al menos tres estaciones al año y suelen tener las Habilidades Manejo de animales, Montar y Cazar."
+    },
+    {
+     "p" : "El modificador de Condiciones de Vida se aplica a los animales, no al personal, pero si es mayor que las Condiciones de Vida vigentes en las viviendas, el personal también se beneficia de él. El modificador de Condiciones de Vida presupone que se dispone de un especialista adecuado (véase «Condiciones de Vida y especialistas», más adelante). Pagar el coste de mantenimiento anual mantiene constante el número de animales, mediante la cría y el adiestramiento. Circunstancias excepcionales, como un brote de enfermedad, pueden reducir el número de animales, igual que no pagar los costes de mantenimiento o una interrupción de suministros, como durante un asedio. Reduce el número de animales en un 15 % (redondea hacia arriba) por cada estación en que no se cumplan estos requisitos. El coste de la compra inicial de los animales no se incluye en el coste de mantenimiento. No pagar el coste de mantenimiento anual hace que el establecimiento descienda de inmediato al nivel de calidad inmediatamente inferior."
+    },
+    {
+     "p" : "Aunque el coste de mantenimiento cubre la reposición de las pérdidas normales, los jugadores pueden querer llevar aparte la cuenta del envejecimiento de los animales superiores y especiales, como se describe en las secciones dedicadas a caballos, perros y aves anteriores en este capítulo."
+    },
+    {
+     "p" : "Unas cuadras superiores o mejores requieren al menos un especialista (un mariscal, un halconero principal o un maestro de perreras) con la Habilidad de Profesión correspondiente. Los establecimientos de calidad real requieren especialistas adicionales."
+    },
+    {
+     "c" : "Las perreras"
+    },
+    {
+     "p" : "El tamaño de las perreras de un noble es un indicador fiable de su prestigio y posición. Aunque hasta un humilde caballero puede tener un galgo como compañero, un mastín para guardar su casa y un par o dos de perros de carrera, de la nobleza con tierras y de la aristocracia superior se espera a menudo que mantengan grandes perreras, a veces a un coste ruinoso. Un gran noble puede poseer de cincuenta a sesenta perros, pero todo montero necesita como mínimo una docena de buenos perros de carrera y un lymer para la cacería. Los demás nobles que participan en una cacería suelen llevar consigo algunos de sus propios perros, y los más valiosos se transportan a menudo en carros especiales. Los reyes y señores naturales pueden exigir, como deber feudal, que sus vasallos mantengan una perrera, para cuando ellos cazan en las inmediaciones. Ay del noble que no proporcione perros de la excelencia adecuada para el deleite de su señor."
+    },
+    {
+     "p" : "Una perrera suele alojar una cierta proporción de tipos de perro, de modo que por cada 12 perros de carrera hay un lymer y tres galgos o alaunts, aunque las cifras son aproximadas. Una perrera normal tiene esta cantidad básica de perros, que constituye el mínimo absoluto para cazar. Una perrera superior tiene de dos a cuatro veces estas cantidades básicas, y una perrera excelente o real, cinco veces o más. Los mastines que se tienen como perros de trabajo suelen estar disponibles si hacen falta, y los perros de muestra y los sabuesos de liebre se mantienen si la caza con aves y la caza con arco y a puesto son aficiones favoritas del dueño de la perrera."
+    },
+    {
+     "c" : "Los mews"
+    },
+    {
+     "p" : "Los halcones y azores se guardan en un mews, una casa reservada a tal fin, donde el halconero y su ayudante viven con las aves. Pueden tener también su propio patio enjaulado y una fuente, y un edificio bajo, parecido a una cuadra, si el mews es lo bastante grande."
+    },
+    {
+     "c" : "Las cuadras"
+    },
+    {
+     "p" : "Los caballos se guardan en cuadras. Consulta la tabla de Cuadras para más información."
+    },
+    {
+     "c" : "Condiciones de Vida y especialistas"
+    },
+    {
+     "p" : "Para que un establecimiento aproveche un modificador positivo de Condiciones de Vida se necesita un individuo con una puntuación en la Habilidad de Profesión correspondiente igual al menos al doble del modificador de Condiciones de Vida. Alternativamente, un individuo sin la Habilidad adecuada puede dedicar una estación cada año a dirigir el establecimiento y conservar así el modificador de Condiciones de Vida, siempre que tenga una puntuación en Manejo de animales de al menos el triple del modificador positivo de Condiciones de Vida."
+    },
+    {
+     "p" : "Cada año, en invierno, debe hacerse una tirada de estrés de Inteligencia + Manejo de animales contra Factor de Dificultad 9, o de Inteligencia + Profesión: Marshal, Profesión: Falconer o Profesión: Master of Kennels, según corresponda, contra Factor de Dificultad 9. Un éxito indica que el establecimiento está bien dirigido. Un fallo provoca un descenso de la calidad del establecimiento en una clase, que no mejora hasta que la tirada se supera en un año posterior, momento en que vuelve a subir una clase hacia su calidad original. Los costes de mantenimiento permanecen en su nivel original pese a una calidad temporalmente inferior por mala gestión. Una pifia indica una catástrofe, de las cuales las más comunes son incendios, brotes de enfermedad entre los animales, robos o una situación que requiera una historia para resolverse."
+    },
+    {
+     "h" : "Tablas de perreras, mews y cuadras"
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Deficiente (posada/granja)",
+        "8",
+        "0",
+        "0",
+        "–1"
+       ],
+       [
+        "Normal (caballero)",
+        "16",
+        "1",
+        "2",
+        "0"
+       ],
+       [
+        "Superior (noble)",
+        "48",
+        "5",
+        "6",
+        "+1"
+       ],
+       [
+        "Excelente (gran noble)",
+        "80",
+        "20",
+        "12",
+        "+2"
+       ],
+       [
+        "Real",
+        "150+",
+        "100",
+        "36",
+        "+3"
+       ]
+      ],
+      "t" : "Perreras",
+      "cab" : [
+       "Calidad",
+       "Capacidad (perros)",
+       "Mantenimiento (libras/año)",
+       "Personal",
+       "Modificador de Condiciones de Vida"
+      ]
+     }
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Calidad",
+       "Capacidad (aves)",
+       "Mantenimiento (libras/año)",
+       "Personal",
+       "Modificador de Condiciones de Vida"
+      ],
+      "t" : "Mews",
+      "filas" : [
+       [
+        "Deficiente (desván)",
+        "3",
+        "0",
+        "0",
+        "–1"
+       ],
+       [
+        "Normal (caballero)",
+        "6",
+        "0",
+        "1",
+        "0"
+       ],
+       [
+        "Superior (noble)",
+        "15",
+        "5",
+        "3",
+        "+1"
+       ],
+       [
+        "Excelente (gran noble)",
+        "30",
+        "10",
+        "5",
+        "+2"
+       ],
+       [
+        "Real",
+        "100",
+        "100",
+        "10",
+        "+3"
+       ]
+      ]
+     }
+    },
+    {
+     "tabla" : {
+      "nota" : "*Los caballeros, sin embargo, no necesitan pagar este mantenimiento, pues ya está calculado en sus gastos.",
+      "filas" : [
+       [
+        "Deficiente (posada/granja)",
+        "3",
+        "0",
+        "0",
+        "–1"
+       ],
+       [
+        "Normal (caballero)",
+        "6",
+        "1 por caballo*",
+        "2",
+        "0"
+       ],
+       [
+        "Superior (noble)",
+        "18",
+        "2 por caballo",
+        "6",
+        "+1"
+       ],
+       [
+        "Excelente (gran noble)",
+        "40",
+        "3 por caballo",
+        "12",
+        "+2"
+       ],
+       [
+        "Real",
+        "250",
+        "5 por caballo",
+        "36",
+        "+3"
+       ]
+      ],
+      "t" : "Cuadras",
+      "cab" : [
+       "Calidad",
+       "Capacidad (caballos)",
+       "Mantenimiento (libras/año)",
+       "Personal",
+       "Modificador de Condiciones de Vida"
+      ]
+     }
+    }
+   ],
+   "id" : "b-establecimientos",
+   "pags" : "58-61",
+   "n" : "Perreras, mews y cuadras"
+  },
+  {
+   "pags" : "61",
+   "n" : "Nuevas Virtudes: Maestro de perreras, Cetrero y Mariscal",
+   "id" : "b-virtudes",
+   "bloques" : [
+    {
+     "h" : "Nuevas Virtudes"
+    },
+    {
+     "c" : "Maestro de perreras"
+    },
+    {
+     "n" : "Estatus social, menor"
+    },
+    {
+     "p" : "El personaje dirige las perreras de un patrón noble y es responsable del adiestramiento, la cría y la salud de los animales. Tiene a sus órdenes el personal adecuado, según el tamaño de las perreras, y a menudo goza del privilegio de cabalgar con la partida de caza. Puede ser considerado un miembro íntimo e importante de la casa noble, pese a su cuna plebeya, y recibir un trato respetuoso acorde con ello. También se espera de él que organice a los monteros —es decir, a los perreros— y que forme a sirvientes o a gente del lugar para desempeñar esa labor. Debería poseer la Habilidad Profesión: Maestro de perreras, que rige el cuidado de los perros, el tratamiento de sus enfermedades y la adquisición y cría de sabuesos. La Habilidad Manejo de Animales se emplea para el adiestramiento de los animales. Un maestro de perreras recibe 50 puntos de experiencia adicionales en la creación del personaje para gastarlos en las Habilidades Manejo de Animales, Etiqueta, Cazar, Latín, Profesión: Maestro de perreras y Montar, y puede tomar Habilidades marciales libremente."
+    },
+    {
+     "c" : "Cetrero"
+    },
+    {
+     "n" : "Estatus social, menor"
+    },
+    {
+     "p" : "El personaje adiestra halcones y azores para un patrón noble y es responsable del adiestramiento, la cría y la salud de los animales. A menudo cuenta con un sirviente personal que le ayuda, y es un miembro importante de la casa noble, tratado con gran respeto. Debería poseer la Habilidad Profesión: Cetrero, que rige el cuidado de las aves, el tratamiento de sus enfermedades y la adquisición y cría de halcones y azores. La Habilidad Manejo de Animales se emplea para el adiestramiento de los azores. Al especialista en aves que no son halcones, como los azores, se le llama austringero."
+    },
+    {
+     "p" : "Un cetrero recibe 50 puntos de experiencia adicionales en la creación del personaje para gastarlos en las Habilidades Manejo de Animales, Conocimiento de (Área), Etiqueta, Cazar, Latín, Profesión: Cetrero y Montar. Muchos cetreros son también Instruidos."
+    },
+    {
+     "c" : "Mariscal"
+    },
+    {
+     "n" : "Estatus social, menor"
+    },
+    {
+     "p" : "Además de su personal no especializado, las caballerizas superiores y de categoría mayor requieren un especialista que coordine el cuidado, la alimentación y el bienestar de los animales. Esta persona se llama mariscal, y el título goza de considerable honor. El Mariscal de Inglaterra es el oficial del rey a cargo de su caballería, pero incluso el mariscal de un barón es un personaje importante, dado el papel vital que desempeñan los caballos en la guerra y la caza, así como en los viajes cotidianos."
+    },
+    {
+     "p" : "Un mariscal debería tomar la Habilidad Profesión: Mariscal, que abarca el conocimiento, la compra y el cuidado de los caballos. Funciona como la Habilidad Medicina para tratar las enfermedades veterinarias y para las operaciones quirúrgicas de estos animales. Un mariscal recibe 50 puntos de experiencia adicionales en la creación del personaje para gastarlos en las Habilidades Manejo de Animales, Etiqueta, Cazar, Latín, Profesión: Mariscal y Montar, y puede tomar Habilidades marciales libremente."
+    },
+    {
+     "p" : "Un mariscal puede supervisar a otros especialistas, entre ellos los herradores, que fabrican las herraduras; los guarnicioneros, que producen los arreos, las guarniciones y las sillas de montar; y el personal adiestrado que se ocupa del aseo diario y de la limpieza de las cuadras."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Romance"
+    },
+    {
+     "p" : "Hay una forma de deporte noble, quizá emparentada con la caza, que suscita más controversia que ninguna otra. Es la práctica de la fin’ amors o, como a veces se la llama, el amor cortés. Originada en Provenza y Borgoña, fue popularizada por Leonor de Aquitania, a través de la cual llegó a Inglaterra y Francia, y hoy es también ampliamente conocida en las regiones que abarcan los Tribunales de Iberia, del Rin y de Roma. Celebrada por los trovadores, la práctica tiene reglas elaboradas, causa un escándalo considerable y es condenada por buena parte de la Iglesia."
+    },
+    {
+     "p" : "En 1174 Andreas Capellanus escribió la obra definitiva sobre la fin’ amors, titulada Incipit liber amoris et curtesie, más a menudo mencionada con el título abreviado De Amore. Este libro fija las reglas del romance, y es evidente por qué la polémica ha perseguido a la obra. Capellanus declara que el verdadero amor entre un hombre y su esposa es imposible, en contra de las enseñanzas de la Iglesia y de los matrimonios aparentemente felices de muchos. Se sigue, para Capellanus, que el amor debe buscarse fuera del hogar conyugal, practicado idealmente en una aventura amorosa entre un pretendiente noble y una dama casada. De hecho, si la dama no está casada y, por tanto, resulta inalcanzable, el amor verdadero no puede florecer."
+    },
+    {
+     "c" : "La búsqueda del amor"
+    },
+    {
+     "p" : "La aventura comienza cuando el noble contempla a una dama de gran valía y belleza y queda cautivado por sus encantos físicos. El espectador pierde de inmediato la compostura y, a partir de ese momento, no está sujeto sino a pensamientos sobre la dama y a la urgente necesidad de ganarse sus favores. El sueño lo abandona y ninguna otra ocupación le resulta estimulante; se entrega por completo a la búsqueda romántica para obtener su amor."
+    },
+    {
+     "p" : "La conquista solo debe lograrse por ciertos métodos. Los principales son una apariencia gallarda, la honestidad de carácter y un hablar fluido y elocuente. Sin embargo, los actos de gran valor o heroísmo inspirados por la dama, o dedicados a ella, forman también parte de la conquista. El amor no conoce fronteras sociales, y un varón —incluso un plebeyo, si es versado en las artes del amor— puede buscar el romance con la dama más noble, incluso con una reina. He aquí otra amenaza para el orden divino de las cosas, y cualquier plebeyo lo bastante presuntuoso como para perseguir el amor de una dama noble corre un riesgo terrible. Solo el clero debería procurar evitar el romance. Igualmente mortal, según Capellanus, es buscar el corazón de una monja, infamia tan vil que destruye la reputación para siempre. Igualmente inaceptable es amar a una ramera, pues eso rebaja el noble romance a una perspectiva grosera y mercantil."
+    },
+    {
+     "p" : "Al principio el enamorado debe adorar a su dama en secreto y aprovechar cualquier ocasión para buscar su compañía y contemplar amorosamente su persona. Con el tiempo llega un momento en que debe declararle su amor, y ella entonces rechaza castamente sus avances, con desdén y frialdad. Incluso si la dama desea ardientemente al enamorado y buscó deliberadamente su atención (pues muchas damas inician el romance con sus actos y sutiles estímulos), debe mostrarse fría y tratar al enamorado como si le causara repugnancia. Él debe entonces demostrar su devoción y perseguirla. La conquista de la dama es sobre todo cuestión de Encanto, pero se esperan regalos apropiados y actuaciones en su honor. Los regalos pueden darse y recibirse, pero el dinero no debe ser el medio para ganar su corazón. En todo momento ambas partes deben ser discretas, y bajo ninguna circunstancia debe el marido de la dama descubrir la aventura. Sirvientes y amigos de confianza hacen de intermediarios, y la Intriga se emplea para concertar encuentros en situaciones convenientemente románticas."
+    },
+    {
+     "p" : "En todo momento el enamorado debe ser celoso y apasionado, y vigilar a sus rivales, sospechando de todos. Debe también rehuir a todas las demás damas, pues perseguir a otra o buscar consuelo en otra parte sería traicionar al amor. Debe obedecer cada capricho y orden de su dama, y demostrar su valía moral, su valentía y, sobre todo, su absoluta devoción. Para él la salvación es su dama; ella es su religión, ella su señora, y él su obediente vasallo en todos los asuntos del corazón."
+    },
+    {
+     "p" : "Por fin la dama se digna concederle su favor al enamorado y la aventura se consuma. En la tradición meridional esto puede implicar una relación sexual plena, y adulterio. Hasta qué punto ocurre realmente se sabe poco, pues las parejas que lo hacen y las que no tienen todas poderosas razones para mantener los hechos en secreto, pero ambas partes corren el riesgo de morir si se descubre la aventura. En Francia e Inglaterra se subraya la naturaleza platónica del amor, y se niega y se denuncia el adulterio, como en el popular romance de Tristán e Isolda, donde su adulterio trae la desgracia sobre los amantes. En estas regiones el romance se ve como un juego casto, y hasta puede ser aprobado con una sonrisa por maridos confiados. Sin embargo, la mayoría de los maridos, atentos a asegurarse de que sus herederos sean verdaderamente suyos, consideran la fin’ amors un pasatiempo peligroso y corruptor, que no ha de practicarse con sus esposas."
+    },
+    {
+     "c" : "Las reglas del amor"
+    },
+    {
+     "p" : "Andreas Capellanus enumera 12 Leyes del Amor."
+    },
+    {
+     "l" : [
+      "Evitarás la avaricia como una pestilencia mortal y abrazarás su contrario.",
+      "Te mantendrás casto por amor a aquella a quien amas.",
+      "No te esforzarás a sabiendas por romper una relación amorosa legítima en la que otro esté comprometido.",
+      "No elegirás como amada a nadie con quien un natural sentido del pudor te prohíba casarte.",
+      "Evitarás por completo la mentira.",
+      "No permitirás que muchos conozcan tu aventura amorosa.",
+      "Obediente en todo a las órdenes de las damas, te esforzarás siempre por aliarte al servicio del amor.",
+      "Al dar y recibir amor, sé modesto en todo momento.",
+      "No hablarás con maledicencia.",
+      "No serás divulgador de aventuras amorosas.",
+      "Serás en todo cortés y educado.",
+      "No excederás los deseos de tu amada."
+     ]
+    },
+    {
+     "p" : [
+      "El amor es un sufrimiento innato, que resulta de la visión y del pensamiento incontrolado sobre la belleza del otro sexo. Este sentimiento hace que un hombre desee, antes que nada, los abrazos del otro sexo, y que logre el cumplimiento total de los mandatos del amor en el abrazo del otro por el deseo común de ambos",
+      "— Andreas Capellanus"
+     ],
+     "caja" : ""
+    },
+    {
+     "p" : [
+      "Los historiadores siguen profundamente divididos sobre hasta qué punto el amor cortés era un ideal y hasta qué punto una realidad en la sociedad medieval. Las compañías deben decidir para su saga si el amor cortés representa un ideal con el que juegan caballeros y damas, o una práctica real. ¿Es el amor cortés un romance platónico idealizado, escenificado sobre todo y aceptado por muchos como inofensivo y entretenido, o una pasión tempestuosa y real que lleva a muchos al adulterio y a la ruina? En algunas sagas el romance no aparecerá en absoluto, siendo meramente algo que cantan los trovadores. En otras será una fuerza real y poderosa; ¡esto es la Europa Mítica, después de todo! Con las fuentes que se conservan nos resulta difícil estar seguros de la verdad, así que la compañía debe decidir si desea emplear el motivo en sus historias. Se aplican tres consideraciones principales.",
+      "Primera, ningún personaje con la Virtud o el Defecto Amor verdadero o Amor perdido puede verse nunca envuelto en un romance, salvo con el objeto de su afecto.",
+      "Segunda, ningún personaje debería verse implicado en una trama secundaria romántica a menos que la busque activamente. Ten en cuenta que un romance puede ser iniciado tanto por una dama como por su pretendiente; de hecho, maquinar para atrapar el amor de un noble es perfectamente aceptable. Aunque Andreas Capellanus escribe sobre todo desde la perspectiva masculina, la dama es una socia de pleno derecho en quien reside, en última instancia, el poder en la relación. Ella puede ponerle fin en cualquier momento, o elegir desdeñar a cualquier posible amante.",
+      "Por último, los romances deberían requerir siempre historias, en lugar de ser algo que «simplemente ocurre». Como dice el viejo tópico, «el camino del amor verdadero nunca es llano», y las complicaciones, las ocasiones para la aventura heroica y las intrigas a la luz de la luna son la materia misma del romance. Deben ser las historias, y no las mecánicas, las que impulsen una relación creciente entre los amantes, y la amenaza siempre presente de ser descubiertos debería añadirle cierto picante."
+     ],
+     "caja" : "¿Es verdadero el amor?"
+    }
+   ],
+   "id" : "b-romance",
+   "n" : "Romance: el amor cortés",
+   "pags" : "61-63"
+  },
+  {
+   "n" : "Patronazgo",
+   "pags" : "63-64",
+   "bloques" : [
+    {
+     "h" : "Patronazgo"
+    },
+    {
+     "p" : "La sociedad medieval funciona a base de una serie de obligaciones y favores entrelazados. El sistema feudal tiene un conjunto de relaciones de vasallaje y señorío que van desde el nivel más bajo de la sociedad hasta el más alto, pero el proceso no es unidireccional, pese a la base jerárquica de la sociedad. Incluso los caballeros y nobles con tierras se esfuerzan por hacer frente con los ingresos de su señorío a los muchos gastos que soportan, y del mismo modo que ofrecen apoyo y justicia a los villanos, cottars y hombres libres que residen en sus propiedades, y reciben a cambio servicio en la reserva señorial, tasas y tributos, así esperan recibir ayuda de sus superiores sociales. Sin una ayuda significativa, muchos nobles menores no podrían disfrutar del modo de vida que llevan. Obsequiar dinero, comida, equipo costoso o incluso concesiones de tierras es algo común y esperado de un señor. Tradicionalmente, los obsequios se hacen en las grandes fiestas religiosas: Navidad, Pentecostés y Pascua. La naturaleza de los regalos puede estar prescrita o quedar a discreción de quienes los hacen."
+    },
+    {
+     "p" : "El patronazgo —el reparto de tierras, dinero, favores y títulos entre los vasallos leales— es una parte vital del juego de la política. Un regalo generoso puede asegurar apoyos tanto como un matrimonio políticamente ventajoso, o más, y los grandes nobles y los reyes emplean este poder con sensatez. Si se concede demasiado, como un feudo hereditario, el noble puede llegar a convertirse en un rival potencialmente peligroso; pero si se da demasiado poco, puede rumiar su resentimiento y empezar a tramar traiciones. El reconocimiento y el estatus son tan importantes como los regalos en dinero. Un banquete en honor de un noble, un título concedido (aunque vaya acompañado de poca riqueza real), un regalo de ropa o incluso un buen caballo entregado públicamente pueden aumentar la reputación de un noble como prudhomme —«un hombre de bien»— y dar lugar, en términos de juego, a un aumento de una Reputación noble positiva. Los favores pueden ser tan intangibles como palabras de amistad, pero quienes entienden la Intriga saben que contar con el oído de un rey genera enemigos celosos además de amigos poderosos."
+    },
+    {
+     "p" : "Es importante reflejar en el juego las costumbres de hacer regalos y conceder mercedes. Los señores deben proporcionar riqueza a sus vasallos, y los personajes jugadores deben beneficiarse de esa largueza, para que sus relaciones feudales no parezcan del todo unilaterales. Los vasallos que se vean atacados o amenazados por otros pueden apelar al rey en busca de justicia y, en algunos casos, incluso recibir ayuda militar (aunque normalmente basta con que se sepa que un noble de alto rango respalda su causa para poner fin a cualquier disputa, no sea que su ira caiga sobre el transgresor)."
+    },
+    {
+     "p" : "Así como un señor es receptor de patronazgo, debe ser también un dador generoso para cimentar alianzas útiles. La Habilidad Intriga permite comprender la complicada política de cualquier situación dada y la influencia que puede ejercer un regalo cuidadosamente elegido. Incluso el más humilde cottar debería recibir (indirectamente) los beneficios de la largueza de su señor, en forma de limosnas o banquetes públicos, pues esto asegura la lealtad de las gentes de la propiedad."
+    },
+    {
+     "p" : "Cuando los personajes dirigen su patronazgo a individuos concretos que pertenecen a cierto grupo social, esto se refleja en una nueva Reputación aplicable a ese grupo social, y mejora un Rasgo de personalidad Leal en el receptor, dirigido hacia el patrón. (Para más información sobre las Reputaciones y la Reputación noble en particular, véase el Capítulo dos: Política, Reputación.) Por ejemplo, si Jonathan Carpenter construye una nueva nave para la ruinosa iglesia parroquial, puede ganar la Reputación Patrón (Clero) y los beneficios de un Rasgo de personalidad Leal +1 (o más) en el sacerdote, así como un solo punto de Gratitud en nombre de la Iglesia por parte del agradecido sacerdote y los feligreses, lo que bien puede resultar útil en futuras historias. (Recuerda que la Iglesia es un gran terrateniente, y que las autoridades eclesiásticas pueden conceder señoríos o ejercer su influencia para ayudarte a obtener un cargo, como cualquier otro señor.) Todos los nobles de ambos sexos deberían entregarse a un patronazgo generoso de las causas que les son queridas, y más de una dama noble ha sido patrona de un artista en apuros, ha pagado hermosas reformas en una iglesia o ha apoyado a un erudito y recibido a cambio un libro que le fue dedicado."
+    },
+    {
+     "p" : "Los principales grupos sobre los que puede influir una Reputación derivada del patronazgo son los tipos enumerados en Ars Magica quinta edición, con dos añadidos. Las Reputaciones pueden referirse a Local (es decir, todos los del entorno), Clero, Orden de Hermes, Nobles o Académicos. También puede patrocinarse a artistas, pero la Reputación así obtenida se aplica a uno de los otros grupos, designado como el público al que se dirige. Quien es conocido por su reputación como generoso patrón de uno de estos grupos puede esperar modificadores positivos en futuras interacciones sociales con otros de la misma clase. Las formas apropiadas de patronazgo para cada uno de estos grupos se tratan por orden en las secciones siguientes."
+    },
+    {
+     "p" : "Las Reputaciones locales se aplican por lo general cuando un noble concede patronazgo a sus propias tierras o a la zona local. La concesión de cartas reales es una forma de patronazgo que ejerce la corona y que eleva su Reputación, pero la mayoría de los nobles, que carecen de autoridad para conceder cartas reales, solo pueden ofrecer banquetes, limosnas o, quizá, la reducción de los tributos feudales, aunque esto último sienta un precedente peligroso y merma el poder del noble. Los actos de caridad bondadosa y de justicia imparcial pueden contribuir mucho a ganar una Reputación positiva, y una pequeña cantidad de plata puede ayudar en tiempos de penuria. La concesión de cargos es una forma muy popular de expresar el patronazgo (véase el Capítulo dos: Política, Cargos). Por desgracia, es poco probable que esta forma de patronazgo reporte puntos de Gratitud."
+    },
+    {
+     "p" : "Actuar como patrón de la Orden de Hermes está plagado de dificultades, que se tratan en el Capítulo cuatro: Interferencia."
+    },
+    {
+     "p" : "El patronazgo a otros nobles suele consistir en hacer regalos a los propios vasallos, como los caballeros, o al señor, con la esperanza de obtener su favor. Cumplir las obligaciones feudales, sin embargo, no es patronazgo. Patronazgo significa un regalo excepcional, ya sea un señorío, un buen caballo o sabueso, o una suma de dinero o alimentos para ayudar en tiempos de apuro. Equipar a los propios caballeros con buenos destreros y armas y armaduras de excelente calidad puede ser un regalo normal, que no merece ningún aumento de Reputación, mientras que conceder una suma de treinta libras a un caballero en dificultades sería un regalo excepcional digno de elogio. Los regalos pueden, no obstante, ofrecerse al señor para ayudar a consolidar la relación. Un halcón de Virtud finamente adiestrado, la piel de una bestia mágica cazada y abatida por la propia mano, o un artefacto mágico o un tesoro antiguo podrían considerarse un regalo digno del señor, y ganar un punto de Gratitud (véase el Capítulo dos: Política, Gratitud), además de experiencia en la propia Reputación noble."
+    },
+    {
+     "p" : "Los artistas son receptores frecuentes de patronazgo y, de hecho, muchos dependen de él para sobrevivir y seguir trabajando. El patronazgo artístico puede parecer extrañamente altruista, pues los artistas generalmente parecen tener poco que ofrecer a cambio, aparte de sus producciones estéticas. Pero, en realidad, el arte es una poderosa fuerza política. Los trovadores, por ejemplo, pueden cantar la distinguida genealogía de un noble, consolidando su pretensión de nobleza e importancia, otorgándole antepasados legendarios de renombre y quizá legitimando futuras reclamaciones legales o hereditarias basadas en esas mismas leyendas. Las armas y el emblema de un noble vistos en obras de arte refinadas pueden dar a conocer a los burgueses de las ciudades cercanas su saber, su cultura y su benigna justicia. El arte que financia un patrón suele celebrarle a él y a su dinastía tanto como al supuesto tema de la obra. La Reputación de un patrón de artistas no aumenta entre los artistas (aunque otros artistas prestan sin duda atención al patronazgo de sus colegas y buscan con entusiasmo el patronazgo de los patrones conocidos), sino entre el grupo al que el patrón desea dirigirse. Pagar a un artista para que produzca murales o estatuas eclesiásticos, por ejemplo, aumenta la reputación ante el clero, mientras que encargar una buena miniatura de su señor mejora la posición ante los círculos nobles. Una historia que aparentemente trata de la leyenda artúrica pero que celebra la valentía de un antepasado como, por ejemplo, matador de dragones, o que conmemora la legendaria belleza de una antepasada, bien puede mejorar la posición ante la comunidad local, e incluso los académicos pueden ser ganados con obras de arte lo bastante refinadas. El patronazgo artístico es, por tanto, extremadamente versátil, pero exige una relación prolongada y un considerable gasto continuado, en comparación con conceder un beneficio a un clérigo o ayudar a un caballero que afronta una hambruna en su señorío tras una terrible plaga de las cosechas. Las reglas completas del patronazgo artístico desde la perspectiva de los receptores se dan en Art & Academe, página 130."
+    },
+    {
+     "p" : "El patronazgo académico puede servir para promover una visión idealizada de su patrón. Sin embargo, apoyar a un erudito tiene también ventajas claras en cuanto al acceso al saber, y ayuda además a la educación de los hijos del patrón. Los nobles no desconocen la importancia de los académicos para extender la influencia política, y por eso muchas obras académicas se dedican a un patrón que patrocinó su escritura. Esta forma de inmortalidad, como el patronazgo artístico, puede emprenderse por motivos puramente altruistas, pero por lo general el patrón disfruta calentándose en la gloria reflejada del éxito de su protegido. Aun así, hay que tener cuidado, pues más de un noble ha apoyado a un académico solo para descubrir que su beneficiario era culpable de herejía o algo peor, y esto puede conducir al desastre."
+    },
+    {
+     "p" : "Es mucho más seguro conceder patronazgo a la Iglesia, normalmente en forma de un monasterio o una iglesia parroquial. La forma más básica de patronazgo es el derecho a nombrar a un sacerdote. Si un noble construye una iglesia en sus tierras, el derecho a nombrar al titular que recibe sus ingresos reside en el noble, no en la Iglesia. Muchas parroquias de toda Europa se crearon así, y estos derechos de nombramiento los heredan los herederos del noble. El derecho de un noble a nombrar clérigos que reflejen sus propias preocupaciones además de los intereses de la Iglesia es muy útil, y proporciona también una forma cómoda de ocuparse de los hijos menores que no van a heredar. De igual modo, el patronazgo de un monasterio, que siempre parece dispuesto a emprender costosas obras, reporta no solo un aliado potencialmente poderoso, sino también un lugar donde retirarse en caso extremo, colocar a las hijas imposibles de casar o buscar asistencia médica. Muchos campesinos prósperos dan dinero a los monasterios como una especie de pensión de jubilación, pagando sumas que les garantizan el derecho a retirarse allí cuando estén demasiado frágiles para trabajar sus tierras y no deseen ser una carga para sus herederos ni depender de ellos. Los nobles tienen menos necesidad de prever esta eventualidad, aunque a los nobles les queda además la consideración del estado de su alma inmortal."
+    },
+    {
+     "p" : "Sea cual sea el patronazgo que se conceda, la generosidad es una virtud noble con importantes beneficios en el mundo real. Los personajes nobles harían bien en considerar las opciones de que disponen y en planificar con cuidado cómo emplear mejor su riqueza para consolidar su posición y favorecer sus objetivos a largo plazo. Ser avaro es algo terrible; la sociedad medieval no valora la frugalidad, sino todo lo contrario. Ser noble es recibir de Dios la custodia de una riqueza. No derramar monedas en la búsqueda de una vida noble es negar la propia posición social, atraer el desprecio de los iguales y, posiblemente, ganarse una mala Reputación."
+    }
+   ],
+   "id" : "b-patronazgo"
+  },
+  {
+   "id" : "b-torneo",
+   "bloques" : [
+    {
+     "h" : "El torneo"
+    },
+    {
+     "p" : "Los torneos del siglo XIII significan tres cosas para quienes toman parte en ellos: experiencia, reputación y riqueza. Los jóvenes caballeros ansían la embriaguez de la batalla, mientras que los patrocinadores nobles buscan reconocimiento y estatus. Los participantes mundanos entran en el torneo con la intención de sacar rescates a los prisioneros, y las humildes clases campesinas obtienen las ganancias que pueden de la nobleza reunida. Pero, por encima de todo, el torneo es el campo de prácticas para la guerra."
+    },
+    {
+     "p" : "Los torneos suelen durar solo uno o dos días. El primer día los caballeros se reúnen, buscan alojamiento, banquetean y socializan. A medida que avanza la tarde y se canta el oficio de vísperas, los caballeros pueden reunirse para las commencailles, pruebas individuales de espada y lanza que continúan mientras dura la luz."
+    },
+    {
+     "p" : "La melé, un combate simulado entre cientos o incluso miles de combatientes divididos en dos equipos, tiene lugar el último día del torneo. En la mañana de la melé, los heraldos recorren las calles y los campamentos llamando a los caballeros a concentrarse. Una vez concentrados, a menudo hay tiempo para que los caballeros más jóvenes reanuden sus commencailles. Esto les permite ser vistos por posibles empleadores y ofrece nuevas ocasiones de reclamar rescate a los oponentes derrotados."
+    },
+    {
+     "p" : "El acto principal comienza con el regars, o revista, en que ambos bandos desfilan con todos sus colores y gritan sus lemas de guerra en una muestra de gran pompa y ceremonia. Los equipos se forman por lo general según líneas nacionales o políticas. Los miembros de cada equipo saben quién ha llegado, quién participará en la melé y junto a qué facciones lucharían naturalmente. La lealtad al equipo se muestra mediante pendones atados a las lanzas o a las bridas. Los heraldos hacen todo lo posible por asegurarse de que los equipos sean más o menos iguales en fuerza, y los caballeros suelen aceptar de buen grado ser reasignados."
+    },
+    {
+     "p" : "Con las líneas contrarias formadas, suena el estor, o señal de carga. Los caballeros, acompañados por una cacofonía de gritos, tambores y trompetas, cargan hacia delante. Al acercarse las líneas, los caballeros bajan las lanzas y eligen sus objetivos. Tras el choque de la carga inicial, los bandos giran y se sumen en la melé."
+    },
+    {
+     "p" : "Al poco tiempo el campo está sembrado de pequeñas peleas, caballeros solitarios en combate individual y grupos que giran unos en torno a otros. Aquí y allá se oye el grito desesperado de «fiance» cuando un caballero se rinde por la fuerza de las armas."
+    },
+    {
+     "p" : "La gran carga enfrenta siempre a dos equipos, pero cada uno de los equipos mayores suele constar de varias compañías más pequeñas. Las prioridades de cualquier caballero en la melé son su propia fortuna y seguridad, seguidas de las de su compañía y, por último, las de su equipo. Pertenecer a un equipo no impide hacer tratos con el adversario. Pese a no combatir nunca codo con codo, Guillermo el Mariscal y el caballero flamenco Roger de Jouy tenían un acuerdo para repartirse los beneficios de todos los rescates que cobraran en un mismo año de torneos."
+    },
+    {
+     "p" : "La noche de la melé se dedica al banquete, y el más prestigioso es el que ofrece el patrocinador del torneo. Allí se anuncian y se entregan los premios."
+    },
+    {
+     "c" : "Organizar un torneo"
+    },
+    {
+     "p" : "Los torneos van desde los grandes acontecimientos de Francia, con miles de caballeros cabalgando en los séquitos de nobles ricos, hasta eventos más modestos con alrededor de un centenar de caballeros, nobles, patrones y patrocinadores presentes. Grandes y pequeños, los torneos se celebran durante todo el año, con las excepciones de la Cuaresma y la época de la cosecha. Incluso en los meses de invierno el circuito está activo, y suele haber un torneo cada dos semanas. Este calendario da a los participantes tiempo para recuperarse de sus heridas y viajar entre las sedes. En cada país se puede encontrar, de media, un torneo grande —de más de mil caballeros— una vez por estación, mientras que un evento de más de tres mil se celebrará probablemente solo una vez al año."
+    },
+    {
+     "p" : "Francia es el corazón de los torneos, sede de los mayores eventos, y caballeros de toda la Europa Mítica viajan allí para competir. Pero también hay torneos dondequiera que se encuentren caballeros y nobles europeos, incluida Tierra Santa. Los torneos de Inglaterra y del Levante, que suelen ser relativamente pequeños, se sitúan casi siempre cerca de ciudades, mientras que el continente prefiere lugares en las fronteras entre nobles vecinos, donde es habitual que ambos patrocinen el evento."
+    },
+    {
+     "c" : "Patronazgo"
+    },
+    {
+     "p" : "Los torneos necesitan patrones ricos que ceden sus tierras, su tiempo y su fortuna para celebrar estos eventos, a menudo frente a la presión de la Iglesia y del Estado. Incluso en Francia, el torneo puede verse como un desafío a la autoridad real. Los participantes en el torneo se arriesgan a la excomunión, y a quienes mueren en estos eventos se les niega a menudo la sepultura cristiana."
+    },
+    {
+     "p" : "Pero tales consideraciones no bastan para impedir que los patrones celebren torneos. Rara vez se desaprovecha la oportunidad de estrechar amistades y vigilar a los enemigos. Y, en cualquier caso, a los nobles se les educa para disfrutar de ciertas cosas, y el torneo las ofrece todas: lucha, banquetes, política y otros entretenimientos."
+    },
+    {
+     "p" : "En 1220 los torneos en Inglaterra son más raros que en el continente. Durante gran parte del siglo anterior, justo después de una guerra civil, el rey Enrique II había prohibido los torneos. No fue hasta 1194 cuando el rey Ricardo permitió que se celebraran, aunque los controlaba mediante la concesión de cartas reales. Incluso en el reinado de Enrique III los torneos son vistos a veces como desafíos a la autoridad real. El atractivo del torneo es tal que los patrones están a menudo dispuestos a celebrar eventos sin licencia."
+    },
+    {
+     "c" : "Costes"
+    },
+    {
+     "p" : "Celebrar un torneo es un negocio costoso. Se emplean mensajeros para atraer participantes; mientras los pregoneros atraen a los caballeros al torneo, los enviados llevan invitaciones escritas a dignatarios selectos. Y entretanto hay que preparar la sede del torneo, con carpinteros y peones que construyen gradas para que los observadores ricos puedan seguir los acontecimientos con comodidad. Los patrones contratan también artistas, cronistas o poetas para registrar sus eventos para la posteridad, y encargan obras de arte que retraten sus torneos bajo la luz más favorable y emocionante. Y, puesto que los torneos atraen a personas poderosas, hay que ofrecer grandes recepciones, banquetes y entretenimientos adecuados. Se espera, y se ofrece, cierta opulencia."
+    },
+    {
+     "p" : "Los patrones otorgan premios a los caballeros que muestran gran valentía y al caballero que se juzga el mejor. A menudo se conceden joyas y objetos de plata y oro. Su valor suele venir de ser inusuales, únicos u obras maestras. A los patrones les encanta entregar premios que no se ven en otros torneos. Los objetos artesanales concedidos como premios nunca son de calidad inferior a la superior (véase City & Guild, página 69). Es habitual conceder como premios animales nobles, a menudo con costosos arreos. Son populares los halcones, los sabuesos y los caballos. A veces los animales se eligen por su valor cómico."
+    },
+    {
+     "p" : "Como regla general, un patrón debería gastar diez libras míticas por cada punto de su Reputación de prudhomme para celebrar un torneo. Cualquier cantidad inferior se considera impropia de su posición."
+    },
+    {
+     "c" : "Patrocinadores de equipos"
+    },
+    {
+     "p" : "Algunos patrocinadores pagan considerables emolumentos a compañías de caballeros para que luchen bajo su estandarte. El patrocinador es responsable de reponer los caballos perdidos, armar a sus hombres y asegurarse de que se paguen todas sus necesidades. Enrique el Joven Rey, hijo de Enrique II de Inglaterra, llevó quinientos caballeros al torneo de Lagny-sur-Marne en noviembre de 1179 a un coste de más de doscientas libras diarias. La mayoría de los nobles pueden esperar pagar cuatro libras míticas por estación por cada caballero contratado para el torneo."
+    },
+    {
+     "c" : "La sede del torneo"
+    },
+    {
+     "p" : "La sede de un torneo se extiende por acres de terreno delimitados por hitos como caminos o aldeas. La mayor parte de este terreno se dedica a la melé, para que la lucha pueda extenderse."
+    },
+    {
+     "p" : "Las lizas, normalmente empalizadas de madera, estacas o terraplenes, marcan los puntos de partida de ambos bandos y se encuentran junto al terreno de la melé. Allí se celebran muchas de las commencailles y buena parte de las justas individuales."
+    },
+    {
+     "p" : "A menudo se construyen gradas cerca de las lizas para ofrecer la mejor vista de los caballeros. Quienes son de cuna más baja deben contentarse con mirar desde las laderas que suelen dominar los campos."
+    },
+    {
+     "p" : "Los recets son refugios seguros, claramente delimitados dentro de los campos de la melé. Dentro de estos recets no se permite luchar, y los caballeros que han sucumbido ante sus enemigos regresan a los recets o a las lizas."
+    },
+    {
+     "c" : "Alojamientos"
+    },
+    {
+     "p" : "Los caballeros que llegan al torneo se dividen en dos equipos, según sus lealtades nacionales o locales, y se disponen dos conjuntos de alojamientos. Cuando el torneo se celebra fuera de una ciudad, se proporcionan alojamientos tanto «dentro» como «fuera» de las murallas, una convención de nombres que se aplica también a los campamentos al aire libre. Los alojamientos se consideran recets, vedados para la melé."
+    },
+    {
+     "p" : "Los precios de las mercancías y el alojamiento en las ciudades que acogen torneos suelen ser muy altos. Se muestra poca deferencia hacia la posición social, y las habitaciones las ocupan enseguida los que llegan pronto. Los ricos suelen enviar agentes por delante para asegurarse de reservar el alojamiento."
+    },
+    {
+     "c" : "El torneo como feria"
+    },
+    {
+     "p" : "El torneo se parece mucho a una feria, con multitudes a las que hay que dar de comer, de beber y entretener. Los armeros, mercaderes de caballos y otros comerciantes locales se aseguran de tener mercancías para los caballeros que pierden monturas y equipo. Carpinteros y peones encuentran trabajo construyendo y desmontando las lizas y las gradas. En la mayoría de los casos estos jornaleros prestan su trabajo a cambio de que se les permita quedarse con los materiales comprados por el patrón. Los cirujanos hacen un negocio floreciente al remendar a los caballeros heridos tras cada ronda de combates."
+    },
+    {
+     "p" : "Los heraldos son fundamentales en el torneo. Van desde humildes pregoneros sin lavar hasta quienes recorren el circuito memorizando los nombres, las divisas y los logros de hombres de valía. Sea cual sea su rango, también hacen de comentaristas, gritando lo que ocurre dentro de la melé. Los heraldos superiores actúan además como jueces durante las commencailles y la melé."
+    },
+    {
+     "c" : "Reglas de la melé"
+    },
+    {
+     "p" : "La melé de un torneo está sujeta a ciertas reglas y costumbres. Los recets, y cualquier aldea e iglesia dentro del campo de la melé, son territorio seguro, y no se permite luchar en ellos. Además, no debe molestarse a quienes no participan. Más allá de estas reglas, hay también puntos de honor que observar. Un noble que inscribe a su compañía en la melé debe cabalgar con ella, y gana poco crédito si no se expone al peligro."
+    },
+    {
+     "p" : "Aunque las reglas del torneo son claras, no siempre se obedecen. Los caballeros pueden ser multados por quebrantar las reglas y, en particular, pueden verse obligados a pagar los daños causados a la propiedad del anfitrión o a las iglesias. La ventaja táctica puede pesar más que esta amenaza, y los caballeros suelen hacer lo que les place. Una conocida táctica solapada consiste en cabalgar hasta las lizas antes del estor, pero no unirse a la melé hasta más tarde, cuando la lucha ha pasado factura a los demás participantes. Los heraldos que actúan como jueces no están por encima del soborno, y se les puede pagar para que miren hacia otro lado, dando rienda suelta a tales caballeros."
+    },
+    {
+     "p" : [
+      "Un bohort es un torneo informal e improvisado, esencialmente una refriega entre amigos y camaradas, que suele celebrarse con armas romas o incluso de madera (estas últimas son muy a menudo simples palos recogidos al borde del camino). La armadura no suele entrar en el espíritu del bohort. Usa las reglas de combate no letal de ArM5, página 174, o las reglas adicionales del Capítulo nueve: Reglas de combate opcionales, Opción: combate no letal.",
+      "Los tirocinia son torneos abiertos a caballeros más jóvenes y menos experimentados, que eliminan la amenaza de ser blanco de veteranos mayores en busca de un rescate fácil. Las reglas de los tirocinia son las mismas que las de los eventos abiertos, pero es raro que haya participantes de más de 25 años.",
+      "En la justa, dos caballeros cabalgan uno contra otro con las lanzas en ristre. La justa suele celebrarse antes de la melé. En algunos torneos puede reservarse un día entero para las justas, lo que proporciona práctica y entretenimiento adicionales. Los rescates ganados y perdidos son los mismos que en la melé. La justa gana popularidad como evento por sí mismo, como medio de eludir las prohibiciones de los grandes torneos."
+     ],
+     "caja" : "Bohorts, tirocinia y justas"
+    },
+    {
+     "caja" : "Semilla de historia: el torneo silencioso",
+     "p" : [
+      "El rey ha prohibido todos los torneos, pero se habla de un circuito privado dirigido por un misterioso patrocinador. Los eventos son solo por invitación y nadie parece saber dónde se celebrarán a continuación. Tras un desliz de piedad, un caballero conocido de la alianza recibe una invitación. El patrocinador es un demonio corruptor, y los equipos que luchan en sus torneos están formados por quienes murieron en torneos, viven en estado de pecado y se les ha negado la gracia de Dios. Tras descubrir la verdad sobre el torneo silencioso, ¿pueden los magi o sus compañeros ayudar a los muertos a hallar liberación? ¿Pueden ser absueltas estas almas desdichadas, o están los caballeros no muertos demasiado arraigados en el pecado para ser salvados? ¿Y por qué el heraldo es un punto de calma en el torbellino Infernal?"
+     ]
+    },
+    {
+     "p" : [
+      "Un noble envía recado a la alianza pidiendo ayuda para atrapar un ave rara que pretende conceder como premio de un torneo. Ha oído hablar de un halcón cuyas plumas arden con la luz del sol, cuyas garras son afiladas como el pedernal, cuyo vuelo es silencioso como el aire y cuyo temple es sereno como un lago estival. El noble es rico y está dispuesto a pagar un precio generoso por el ave. Tras capturarla, la alianza descubre que guarda un secreto sorprendente. ¿Pueden ahora entregar el halcón al señor?"
+     ],
+     "caja" : "Semilla de historia: el halcón de Virtud"
+    },
+    {
+     "p" : [
+      "Un magus de la vecindad patrocina en secreto un equipo de caballeros activo en el circuito local de torneos. Otros caballeros de la zona piden ayuda a la alianza contra el equipo, aparentemente imbatible. Pero ¿qué dice el Código al respecto? ¿Ha dejado el patrocinador hermético al descubierto una debilidad que la alianza pueda utilizar contra él?"
+     ],
+     "caja" : "Semilla de historia: un patrocinador hermético"
+    }
+   ],
+   "pags" : "64-67",
+   "n" : "El torneo: sede, costes y reglas de la melé"
+  },
+  {
+   "n" : "Rescates, compañías, justas y esgrima",
+   "pags" : "67-68",
+   "id" : "b-combate-torneo",
+   "bloques" : [
+    {
+     "c" : "Rescate"
+    },
+    {
+     "p" : "El objetivo de la melé es forzar la rendición, o fiance, y obtener así un rescate, por lo general el caballo del caballero, su armadura o incluso sus armas. También se pueden extraer grandes sumas de dinero, y los ricos deben esperar que se les exija cuentas si pierden en un torneo."
+    },
+    {
+     "p" : "El pago del rescate es cuestión de honor. Quien no cumple lo prometido gana 1 punto de experiencia hacia una Reputación negativa apropiada. Se considera de mala educación exigir un precio demasiado alto a un caballero pobre, joven o inexperto. Hay muchos casos de caballeros obligados por sus iguales a devolver rescates a quienes no podían pagar el precio. Los ricos esperan pagar rescates acordes con su condición, y pueden ofenderse si se les exige uno inferior a su rango."
+    },
+    {
+     "p" : "Es razonable tomar tanto el caballo como la armadura de un caballero rico, una de las dos cosas a un caballero de posibles medios, y quizá las armas a un caballero pobre. No se puede exigir como rescate un servicio, ni tampoco juramentos de lealtad."
+    },
+    {
+     "c" : "Compañías de hombres"
+    },
+    {
+     "p" : "Un caballero independiente es un blanco fácil, así que la mayoría de los caballeros que entran en el torneo lo hacen bajo la protección de una compañía. Las compañías pueden ser de cualquier tamaño, y salen a caballo con colores comunes y bajo un único estandarte para poder ser identificadas. También lanzan cánticos y gritos de guerra, tanto en el estor como durante la melé. Las compañías combaten como grupos adiestrados de normalmente no más de diez individuos (o seis si se usan las reglas de combate del libro básico); las compañías mayores se dividen en grupos más pequeños."
+    },
+    {
+     "p" : "Los caballeros que atacan en grupo suelen intentar separar a su objetivo del grupo que lo defiende. Después lo agarran o le cortan las riendas y se llevan su caballo, con el jinete indefenso, para extraer un rescate. Véanse las reglas de presa en ArM5, página 174. Un jinete agarrado pierde el control de su caballo en favor de sus atacantes."
+    },
+    {
+     "c" : "Combate de torneo"
+    },
+    {
+     "p" : "Los caballeros en la melé deben usar las reglas de daño temporal del capítulo nueve: Reglas de combate opcionales, opción: Combate no letal, pero en el fragor de la batalla la lucha puede volverse más seria. Los personajes pueden elegir asalto a asalto si pretenden usar el combate no letal. Las pifias en el combate no letal casi siempre infligen daño real a una de las partes o a otra."
+    },
+    {
+     "p" : "Toda la gama de maniobras especiales descrita en el capítulo nueve: Reglas de combate opcionales puede emplearse tanto en las commencailles como en la melé. Los combatientes pueden intentar derribar a sus oponentes de la silla, o cortarles las riendas y llevarse sus caballos."
+    },
+    {
+     "c" : "Las commencailles"
+    },
+    {
+     "p" : "Las vísperas, o commencailles, son un escaparate importante del talento individual y otra fuente de rescates para los vencedores. Estas competiciones pueden adoptar varias formas, pero lo más habitual es el combate singular, ya sea justa o esgrima."
+    },
+    {
+     "c" : "Justa"
+    },
+    {
+     "p" : "A la señal de carga, dos caballeros contrarios, ambos montados y armados con lanzas, intentan derribarse mutuamente. Cada carga equivale a un solo asalto de combate, y cada caballero tiene tiempo suficiente entre carga y carga para tomar una lanza o un escudo nuevos. Las pifias pueden provocar la rotura del equipo o heridas al caballo o al jinete. Usa las reglas del impacto de la carga (véase el capítulo nueve: Reglas de combate opcionales, opción: Impacto de la carga) para determinar el resultado de cada carga."
+    },
+    {
+     "p" : "Las reglas de la justa pueden cambiar de un lugar a otro. La más sencilla declara vencedor a quien derriba a su oponente del caballo. En algunos casos, si ambos jinetes siguen en la silla tras un número fijo de pasadas, los jueces pueden declarar un vencedor, quizá por el número de lanzas rotas o por el caballero que recibió el golpe más leve. En otros lugares la justa continúa hasta que uno de los caballeros se rinde. Esto casi siempre significa que el combate va más allá de las lanzas y los caballos, y termina con los dos caballeros luchando a pie."
+    },
+    {
+     "c" : "Esgrima"
+    },
+    {
+     "p" : "Los combates entre dos caballeros a pie suelen librarse en un anillo delimitado con cuerdas. Igual que con la justa, las reglas varían a menudo de una reunión a otra. Algunas restringen la elección de armas, y otras permiten tomar armas nuevas en mitad del combate. El objetivo sigue siendo siempre el mismo: forzar al oponente a ofrecer su fiance."
+    },
+    {
+     "p" : "Es habitual que los hombres de baja cuna demuestren su destreza en peleas a puñetazo limpio. Las alianzas que buscan hombres duros necesitados de empleo los encuentran en las zonas menos decorosas de los torneos."
+    },
+    {
+     "p" : [
+      "Es tarea del heraldo conocer el circuito de torneos, los caballeros que asisten a ellos, y sus divisas, colores y hazañas. El heraldo concienzudo se asegura de estar al tanto de los próximos torneos, y así puede encontrar trabajo como pregonero enviado a anunciarlos. La Habilidad Profesión: Heraldo permite a un personaje reconocer a los caballeros por sus colores y divisas heráldicas, y recordar sus diversas victorias, derrotas e incluso heridas. Esta Habilidad representa el conocimiento que tiene el heraldo de los procedimientos de un torneo, y le ayuda a resolver cuestiones de protocolo y de derecho del torneo. También le permite localizar torneos en cualquier zona en la que tenga una puntuación de al menos 1 en Conocimiento de (Área)."
+     ],
+     "caja" : "Profesión (Heraldo)"
+    },
+    {
+     "p" : [
+      "Los magi de la Casa Verditius suelen enviar agentes a los torneos en previsión de negocios. A lo largo de los años se han creado y vendido muchos encantamientos menores específicamente para el torneo, como riendas que no pueden cortarse, sillas de montar que sujetan firmemente a su jinete, y armas y armaduras de calidad sobrenatural. La mayoría de estos encantamientos están diseñados para durar solo una vida. La legalidad de todo ello es dudosa, y el parecer puede variar de un Tribunal a otro.",
+      "Hay también otros practicantes menores de la magia que ofrecen amuletos y pociones, bendiciones y a veces maldiciones a caballeros ansiosos de ventaja. Los feéricos, además, pueden buscar a aquellos cuyas historias los atraen y alimentan, y ofrecerles armas, armaduras o incluso caballos con poderes inusuales.",
+      "Tanto lo Divino como lo Infernal pueden hallarse también en los torneos. Los devotos invocan a santos patronos y piden protección en el campo y éxito contra sus enemigos. Los incautos o los carentes de escrúpulos pueden pactar con fuerzas diabólicas para asegurarse la victoria, la riqueza y la fama."
+     ],
+     "caja" : "Magia en el torneo"
+    },
+    {
+     "caja" : "Semilla de historia: El artesano",
+     "p" : [
+      "Un Verditius local se queja ante un Quaesitor de que un magus de un Tribunal vecino infringe el Código al cruzar la frontera y vender artefactos encantados a los caballeros en los torneos de la zona. ¿Cuál es la situación legal? ¿Sabe el magus extranjero dónde se venden sus artefactos? ¿Y no se estará convirtiendo el Quaesitor, sencillamente, en un peón en una vendetta entre los dos magi?"
+     ]
+    }
+   ]
+  },
+  {
+   "n" : "La gran carga, la melé y la Reputación",
+   "pags" : "68",
+   "id" : "b-melee",
+   "bloques" : [
+    {
+     "h" : "La gran carga"
+    },
+    {
+     "p" : "Hay dos maneras de resolver la gran carga en la partida. La primera es como una serie de encuentros aleatorios en el campo del torneo. Estos brindan a los personajes oportunidades de cobrar rescates. La segunda es como una batalla entre los dos ejércitos, con los personajes jugadores en las posiciones clave."
+    },
+    {
+     "p" : "Como serie de encuentros aleatorios, los personajes en la melé hacen una tirada de estrés en la Tabla de sucesos de la melé. Si el personaje aprovecha la oportunidad y no pierde (también puede rechazar la oportunidad o intentar desengancharse), tiene la opción de hacer otra tirada en la tabla. Los personajes que cabalgan en una compañía hacen una única tirada colectiva en la tabla."
+    },
+    {
+     "p" : "Los oponentes que se encuentran en el campo van acumulando heridas menores cuanto más se prolonga la melé. En cada suceso a partir del primero, supón que el oponente o los oponentes han sufrido una nueva Herida Leve a corto plazo. Así, si los personajes intentan un tercer suceso, sus oponentes tienen normalmente dos Heridas Leves a corto plazo."
+    },
+    {
+     "c" : "Gran ambición"
+    },
+    {
+     "p" : "Para los personajes que quieren influir en el resultado general de la melé, la compañía debe idear uno o más sucesos de historia basados en cómo quieren los personajes jugadores influir en la batalla. Algunos ejemplos podrían ser dar caza al caballero más antiguo del ejército contrario, defender una posición fija, o barrer el campo persiguiendo a caballeros aislados."
+    },
+    {
+     "p" : "Pueden aplicarse las reglas de combate en masa con las siguientes modificaciones:"
+    },
+    {
+     "l" : [
+      "Los recets y otras zonas fuera de límites se tratan como zonas de bagaje.",
+      "Todo el combate es no letal.",
+      "Las únicas tropas que participan son caballeros, sargentos y hombres de armas.",
+      "No hay ventaja territorial ni bonificación por superioridad numérica."
+     ]
+    },
+    {
+     "p" : "Si los personajes jugadores sobreviven a los sucesos sin rendirse, su bando gana el torneo y obtienen premios y reconocimiento acordes con sus esfuerzos."
+    },
+    {
+     "h" : "Ganar y perder Reputación"
+    },
+    {
+     "p" : "Como se describe en el capítulo dos: Política, un personaje noble procura mejorar su posición y su reputación entre sus iguales nobles, lo que se representa con su Reputación de Prudhomme. Si un personaje logra cualquiera de las siguientes cosas en una estación de torneos, gana la recompensa más alta indicada de puntos de experiencia hacia su Reputación de Prudhomme."
+    },
+    {
+     "l" : [
+      "Cabalgar a la cabeza de una compañía otorga 1 punto de experiencia.",
+      "Extraer un rescate de un oponente de igual fuerza otorga 1 punto de experiencia.",
+      "Realizar una hazaña de audacia (según lo juzgue la compañía) otorga 1 punto de experiencia.",
+      "Realizar una hazaña de honor incuestionable otorga 1 punto de experiencia.",
+      "Extraer un rescate de un oponente más fuerte otorga 2 puntos de experiencia.",
+      "Recibir un premio en el torneo otorga 2 puntos de experiencia."
+     ]
+    },
+    {
+     "c" : "Reputaciones de compañía"
+    },
+    {
+     "p" : "Las hazañas realizadas bajo el estandarte de una compañía alimentan también la Reputación de esa compañía. Las compañías tienen una Reputación que lleva el nombre de su jefe o de su cántico, y que solo se aplica dentro del circuito de torneos."
+    },
+    {
+     "p" : "Para beneficiarse de la Reputación de una compañía, el caballero debe viajar bajo los colores de esa compañía o estar identificado de algún otro modo como miembro (por ejemplo, usando el lema de la compañía)."
+    },
+    {
+     "c" : "Tabla de sucesos de la melé"
+    },
+    {
+     "p" : "Las tiradas en esta tabla tienen un modificador igual a la Reputación de Prudhomme del personaje. El personaje puede además gastar Puntos de Confianza en la tirada, que pueden usarse para modificarla en cualquiera de los dos sentidos. Los dados de pifia de la tirada son iguales a 1 + (1 por cada suceso de melé tirado hasta el momento). Las pifias suelen causar accidentes, como caer de la montura, romper el equipo o herir gravemente a un oponente."
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "0–2",
+        "Un caballero inexperto se presenta como objetivo."
+       ],
+       [
+        "3–4",
+        "Un caballero pobre en solitario se presenta como objetivo."
+       ],
+       [
+        "5–6",
+        "Un caballero de posibles medios en solitario se presenta como objetivo."
+       ],
+       [
+        "7–8",
+        "Un caballero pobre protegido por una compañía se presenta como objetivo."
+       ],
+       [
+        "9–10",
+        "Un caballero de posibles medios protegido por una compañía se presenta como objetivo."
+       ],
+       [
+        "11–12",
+        "Un caballero rico protegido por una compañía se presenta como objetivo."
+       ],
+       [
+        "13–14",
+        "La compañía del personaje es atacada por un grupo de igual tamaño."
+       ],
+       [
+        "15–16",
+        "La compañía del personaje es atacada por una compañía grande de dos grupos de combate."
+       ],
+       [
+        "17+",
+        "La compañía del personaje es atacada por una compañía grande de tres grupos de combate."
+       ]
+      ],
+      "cab" : [
+       "Tirada",
+       "Resultado"
+      ],
+      "t" : "Tabla de sucesos de la melé"
+     }
+    }
+   ]
+  },
+  {
+   "n" : "Patronazgo del torneo, ingresos y premios",
+   "pags" : "69",
+   "id" : "b-premios",
+   "bloques" : [
+    {
+     "c" : "Patronazgo"
+    },
+    {
+     "p" : "Quienes organizan torneos ganan puntos de experiencia hacia su Reputación de Prudhomme. Si varios patronos colaboran para organizar torneos en una estación dada, todos los puntos de experiencia se reparten a partes iguales entre ellos."
+    },
+    {
+     "l" : [
+      "Organizar uno o más torneos en una estación otorga 1 punto de experiencia, o 2 si el evento es particularmente fastuoso.",
+      "Encargar a un artista que deje constancia del evento otorga 1 punto de experiencia adicional (véase Art & Academe, página 123) si la calidad estética de la obra es al menos igual a la Reputación de Prudhomme del patrocinador."
+     ]
+    },
+    {
+     "c" : "Los torneos como ingresos"
+    },
+    {
+     "p" : "Los puntos de trabajo (véase City & Guild, página 38) describen cómo desarrollan su negocio los artesanos, jornaleros y mercaderes. Las mismas reglas pueden aplicarse a los caballeros, pues muchos viven del circuito de torneos en lugar de percibir ingresos de un feudo."
+    },
+    {
+     "p" : "Un caballero andante necesita 36 puntos de trabajo al año para mantenerse. El caballero gana Destreza + Un Arma/Arma Grande puntos de trabajo por estación en el circuito de torneos. La cifra se multiplica por dos si el personaje es Pobre, por tres si es de posibles medios y por seis si es Rico. Esto significa que un caballero andante debe competir en torneos durante un número de estaciones al año determinado por su riqueza. Los caballeros con el Defecto Pobre deben competir en tres estaciones al año, un personaje de posibles medios en dos, y un personaje Rico en una."
+    },
+    {
+     "p" : "Por simplicidad se da por supuesto que las estaciones dedicadas al torneo tienen un balance de victorias, derrotas y premios que garantiza que el personaje obtenga los puntos de trabajo que necesita para mantener su modo de vida. Los personajes pueden gastar cualquier excedente de puntos de trabajo en mejorar su posición económica y social, como se describe en City & Guild, página 38."
+    },
+    {
+     "c" : "Premios"
+    },
+    {
+     "p" : "Ganar premios en un torneo es cuestión de llamar la atención sobre las propias hazañas y logros. Cuando un personaje aumenta su Reputación de Prudhomme, llega a conocimiento del patrono. Los logros marciales se recompensan sin duda, pero también la gran nobleza de espíritu y la generosidad."
+    },
+    {
+     "p" : "Los narradores pueden además querer plantear desafíos concretos de talento y determinación que, si se superan, demuestren el valor de un personaje. Estos deben adaptarse a los personajes jugadores que participan en el torneo. La concesión efectiva de los premios la decide el narrador a su criterio, teniendo en cuenta el carácter del patrono y los esfuerzos de la compañía por llamar la atención sobre sus personajes."
+    },
+    {
+     "p" : "El valor de un premio debe estar en consonancia con la Reputación de su beneficiario. Los narradores deben considerar como base una libra mítica por cada punto de Reputación de Prudhomme."
+    },
+    {
+     "p" : [
+      "Los personajes pueden ganar puntos de trabajo adicionales con historias que involucren torneos. Para un artesano, esto podría significar un caballero que necesita una armadura antes del amanecer, un mercader abusón, o un aprendiz feérico con un don poco común que busca a un maestro artesano para sus propios fines. Para los caballeros, los premios tienen un valor en estaciones, siendo una estación igual a (Destreza + Un Arma/Arma Grande) × multiplicador de riqueza del personaje. Como pauta, las historias otorgan los puntos de trabajo de media estación si son una trama secundaria de una historia mayor, otorgan los puntos de trabajo de una estación entera si el personaje se enfrenta a un peligro o una penalidad graves al resolver la trama secundaria, y otorgan más a medida que aumentan el riesgo del personaje y su implicación en la historia."
+     ],
+     "caja" : "Puntos de trabajo a partir de historias"
+    },
+    {
+     "p" : [
+      "En 1220 el recuerdo de Guillermo el Mariscal sigue vivo, y se lo cita como ejemplo de gran caballero. Gran parte de la fama de Guillermo se forjó en los campos de torneo, pero aunque murió siendo un hombre rico e influyente, su cuna le dio pocas ventajas.",
+      "Sin heredar nada de su padre, Guillermo pasó gran parte de su infancia en la casa del primo de su padre, Guillermo de Tancarville, un influyente noble normando. Tancarville lo introdujo en el torneo, donde desarrolló no solo su destreza en el combate, sino también su tenacidad, su determinación y sus contactos sociales. A pesar de los reveses iniciales que lo sumieron en la pobreza, ganó rescate tras rescate en el campo y pronto Enrique II de Inglaterra le encargó que instruyera a su hijo, Enrique el Rey Joven.",
+      "Aunque el Rey Joven lo recompensó con generosidad, la ambición de Guillermo pudo más que él y no tardó en competir en los torneos bajo su propio estandarte. La promesa de una riqueza aún mayor lo atrajo al lado del conde Felipe de Flandes.",
+      "Pero si bien su lealtad en el circuito de torneos estaba en venta, su lealtad a los sucesivos reyes de Inglaterra jamás flaqueó. (Sirvió a Enrique II, a su hijo Enrique el Rey Joven, a Ricardo y a Juan antes de convertirse en regente de Enrique III.) Fue recompensado con condados, un fructífero matrimonio dinástico y enormes riquezas e influencia política.",
+      "Tan poderoso era Guillermo el Mariscal, conde de Pembroke, que fue elegido regente de Enrique III a la muerte de Juan en 1216. Y a la edad de 70 años, en 1217, dirigió personalmente el combate en el socorro de Lincoln, que condujo a la expulsión de Luis de Francia de las costas inglesas. Guillermo murió dos años después, en 1219.",
+      "La historia de Guillermo el Mariscal es aquella a la que aspira todo caballero que entra en el torneo."
+     ],
+     "caja" : "Guillermo el Mariscal"
+    },
+    {
+     "caja" : "Semilla de historia: El manto pasa de mano",
+     "p" : [
+      "Un caballero anciano busca la manera de ver sus colores cabalgar una vez más por el campo del torneo, y uno de los grogs se muestra sorprendentemente dispuesto a ayudarlo. Armado con la armadura del viejo caballero, montado en su caballo y portando su espada, su lanza y su escudo, el grog se descubre invencible en la melé. Ha cobrado rescate tras rescate y no ha perdido ni un solo combate. Pero los caballeros congregados sospechan y aseguran que hay brujería de por medio. ¿Podrán los magi sacar del torneo a su grog, cada vez más empeñado, y liberarlo de la maldición del viejo caballero?"
+     ]
+    }
+   ]
+  },
+  {
+   "n" : "El dinero en Ars Magica: resumen",
+   "pags" : "70",
+   "bloques" : [
+    {
+     "h" : "El dinero en Ars Magica: resumen"
+    },
+    {
+     "p" : "Ars Magica tiene dos sistemas compatibles para medir la riqueza: un sistema sencillo para las compañías que no quieren dedicar demasiado tiempo a pensar en el dinero, y un sistema basado en llevar la cuenta de los valores aproximados de bienes y servicios en libras míticas."
+    },
+    {
+     "c" : "El sistema sencillo, del libro básico"
+    },
+    {
+     "p" : "En el sistema sencillo, el nivel de riqueza de un personaje es un efecto de su condición social, modificada por Virtudes y Defectos como Rico o Pobre. En Europa Mítica, por ejemplo, un caballero que posee al menos un señorío tiene la Virtud de Estatus Social Noble Hacendado. Un personaje con una extensión de tierra tan grande que requiere infeudación para administrarse con eficacia tiene la Virtud de Estatus Social Gran Noble. En este sistema un personaje es rico o pobre solo en comparación con otras personas de su misma clase social; un campesino rico lo es menos que un rey pobre."
+    },
+    {
+     "p" : "La mayoría de los señores de un señorío no pueden cubrir sus gastos básicos en tiempos difíciles sin el patronazgo de sus señores, o sin buscar ingresos complementarios mediante el saqueo o el bandidaje. Que los señores estén perpetuamente cortos de dinero no les otorga el Defecto Pobre. Su precaria situación económica es, más bien, lo normal para su clase social. Un señor de un señorío solo es pobre si ya ha caído el desastre sobre él y su condición social corre peligro. Los señores ricos de un señorío tienen fuentes de ingresos más allá de un señorío básico. Pueden ser tierras adicionales, o el derecho a cobrar ingresos que suelen estar reservados a los nobles de más rango, como los peajes fluviales o los derechos portuarios."
+    },
+    {
+     "p" : "En el sistema sencillo, los feudos aumentan de valor solo como recompensa por historias. Esta recompensa puede estar directamente relacionada con la historia, o no tener un vínculo evidente dentro del escenario de juego, pero ser acordada como recompensa por la compañía."
+    },
+    {
+     "p" : "Mucha gente en Europa Mítica cree que la abundancia de toda tierra surge —o deja de surgir— de la gracia de Dios. Esto explica, para ellos, por qué los campos de los tiranos solo dan cosechas magras, y por qué durante los periodos de anarquía el hambre está tan extendida. A la inversa, el reinado de reyes sabios y justos es recompensado con cosechas abundantes. Esta idea no se usa por lo general en Ars Magica, pero ofrece una justificación a las compañías que deseen recompensar a los personajes por completar grandes hazañas mejorando el valor de sus tierras."
+    },
+    {
+     "c" : "El sistema de libras míticas, de Covenants"
+    },
+    {
+     "p" : "En este sistema, publicado inicialmente en Covenants, los jugadores llevan sus cuentas en libras míticas. Son unidades de cuenta basadas en el valor de una libra de plata (y no en las monedas que gastan los personajes). Los precios de bienes y servicios están estimados para que las compañías dispongan de cifras aproximadas con las que trabajar. Cada libra mítica puede dividirse en 20 sueldos o 240 dineros. Las monedas reales que los personajes pueden gastar son casi siempre dineros de plata. En resumen, las fuentes tradicionales de ingresos de un señorío equivalen a 20 libras, y los gastos de un caballero son una cantidad similar. Si una alianza tiene un señorío y no debe servicio de caballería por él, entonces es una fuente de ingresos menor."
+    },
+    {
+     "p" : "Los gastos de un caballero pueden calcularse con el sistema dado en Covenants, y las reglas de ese libro pueden usarse para ajustar el presupuesto del feudo. (Esas reglas miden a los habitantes en puntos, y cada punto exige una libra de gasto.) Se considera que los habitantes del señorío son el propio caballero (3 puntos), su familia (en conjunto, 3 puntos), su preboste o mayordomo (2 puntos), su escudero (2 puntos), un par de hombres de armas veteranos (4 puntos) y sus caballos (2 puntos). Paga dos libras al año de diezmo. Esto deja un excedente de dos libras al año, que se considera que cubre gastos excepcionales como el escudaje, caballos nuevos y la reparación de edificios que se incendian. El señor tiene otros criados, pero se les paga con derechos sobre la tierra y no con sus ingresos. Entre ellos están el sacerdote, el molinero, el panadero y, en muchos lugares, el pastor, el porquerizo y el preboste."
+    },
+    {
+     "p" : "Para que un personaje se haga rico gracias a la tierra necesita más de un señorío, preferiblemente sin la correspondiente deuda de servicio de caballería adicional. Los jugadores que no quieran entrar demasiado en los números deben suponer que un caballero obtiene diez libras al año por cada señorío que no deba servicio de caballería. Si se debe servicio de caballería, puede pagarse con escudaje (una multa pagada en lugar del servicio), que cuesta hasta tres libras al año, o cubrirse contratando a un caballero mercenario, que cuesta dos libras, o enviando a un caballero de la mesnada del señor. Los caballeros de la mesnada cuestan unas cinco libras al año de mantenimiento con un nivel de vida caballeresco básico, pero muchos señores pagan mucho más como largueza."
+    },
+    {
+     "p" : "El feudo medio en Inglaterra en 1220 contiene cinco señoríos. La mayoría de estos señoríos están en manos de parientes o vasallos del señor. Se espera que los caballeros vivan algo por encima de sus ingresos, sean estos los que sean, de modo que incluso quienes tienen señoríos adicionales suelen estar crónicamente escasos de dinero, vivir a crédito y depender de la largueza de sus señores. A muchos señores les gusta que las cosas sean así. Esto se trata con más detalle en el capítulo dos: Política."
+    },
+    {
+     "p" : "A medida que avanza el siglo XIII, a menos que los personajes jugadores hagan algo para cambiar radicalmente la sociedad, muchas familias de caballeros caerán en la parte más acomodada de la clase de los hombres libres. Los señoríos únicos serán cada vez más raros a medida que la tierra se concentre en manos de los nobles y de la Iglesia, que por lo general prefieren dar a sus caballeros feudos en metálico."
+    }
+   ],
+   "id" : "b-dinero"
+  }
+ ]
+}

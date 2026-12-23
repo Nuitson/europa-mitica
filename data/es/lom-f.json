@@ -1,0 +1,1427 @@
+{
+ "sec" : [
+  {
+   "pags" : "136-138",
+   "bloques" : [
+    {
+     "h" : "Suplemento: Arms & Armor"
+    },
+    {
+     "p" : "Este suplemento incluye reglas actualizadas para las ballestas, estadísticas de armas y armaduras de la Baja Edad Media, reglas ampliadas para las armaduras y unas pocas reglas opcionales nuevas sobre armas. Además, reimprime algunas reglas relacionadas con las armas de otros suplementos de ArM5 (City & Guild y Ancient Magic) para facilitar la consulta, e incluye tablas unificadas de armas cuerpo a cuerpo y de proyectil que reúnen en un solo lugar todas las armas de estos libros anteriores de ArM5."
+    },
+    {
+     "p" : "Las armas y las armaduras son las herramientas del oficio del guerrero. Hasta los nobles que no combaten en persona tienen interés en el equipamiento de sus caballeros, sargentos y hombres de armas."
+    },
+    {
+     "h" : "Disponibilidad del equipo"
+    },
+    {
+     "p" : "Puede resultar útil a las compañías saber aproximadamente dónde y cuándo se usaron en la Europa histórica ciertas armas y armaduras, sobre todo si quieren situar su saga antes o después en la historia de Europa Mítica. Como un ejemplo más de la utilidad de esta información, el narrador puede querer equipar a un fantasma, a un ser feérico o a otro personaje con el equipo de una época pasada."
+    },
+    {
+     "l" : [
+      "El periodo antiguo, a estos efectos, abarca todo lo anterior al hundimiento del Imperio romano de Occidente, hacia el 480 d. C.",
+      "El periodo altomedieval abarca del siglo VI al siglo X.",
+      "El periodo de la Plena Edad Media empieza en el siglo XI y llega hasta finales del XIII.",
+      "El periodo de la Baja Edad Media comienza a principios del siglo XIV."
+     ]
+    },
+    {
+     "p" : "Unas pocas armas tienen disponibilidad regional. Históricamente, solo eran comunes en ciertas zonas geográficas; véase Notas sobre las armas para una explicación de cada caso."
+    },
+    {
+     "p" : "Se dan estadísticas del equipo de la Baja Edad Media para los jugadores a los que les interesen. Si tu saga empieza en 1220, los magi, con sus Rituales de Longevidad, pueden vivir fácilmente hasta el siglo XIV. Aun así, no hay motivo para que la historia de Europa Mítica tenga que seguir el paralelo de la del mundo real. Puede que prefieras mantener tu saga en la Plena Edad Media para siempre."
+    },
+    {
+     "h" : "Calidad de las armas y armaduras"
+    },
+    {
+     "p" : "City & Guild da reglas con las que los artesanos pueden fabricar bienes de calidad deficiente, estándar, superior o excelente (véase City & Guild, pp. 67–69). Por comodidad, aquí se resumen esas reglas:"
+    },
+    {
+     "l" : [
+      "Los objetos deficientes se rompen con facilidad: quedan destruidos tras fallar una sola tirada de estrés (véase El choque de armas, más adelante, o City & Guild, p. 77).",
+      "La armadura superior concede +1 a la Protección. (La bonificación de un yelmo superior solo se aplica a los ataques dirigidos a la cabeza.) Las armas superiores tienen una bonificación de +1 al Ataque, y los escudos superiores conceden +1 a la Defensa.",
+      "Los objetos de calidad excelente conceden una bonificación de +2, +3 o incluso mayor (véase City & Guild, p. 69). En el caso de las armas, la bonificación se aplica tanto a las tiradas de Ataque como a las de Defensa. •"
+     ]
+    },
+    {
+     "h" : "Reglas nuevas sobre armas"
+    },
+    {
+     "p" : "Para mayor claridad, las armas se clasifican en contundentes, perforantes o cortantes según el tipo de heridas que causan (véase Art & Academe, pp. 43-44). Esto no afecta a su Daño ni a sus demás estadísticas, pero puede ser útil para decidir cómo interactúa el arma con los efectos mágicos u otras reglas. Por ejemplo, el hechizo «Filo de la navaja» (ArM5, p. 154) solo funciona con armas «con filo o punta»."
+    },
+    {
+     "c" : "Armas primitivas y embotadas"
+    },
+    {
+     "p" : "Las armas de piedra hacen menos daño que las de metal. Réstese 2 a sus modificadores de Daño, hasta un modificador de Daño mínimo de +1. En la p. 95 de Ancient Magic se dan las estadísticas de varias armas de piedra."
+    },
+    {
+     "p" : "Las armas cortantes y perforantes pueden embotarse para reducir las heridas en los torneos. Réstese 3 al modificador de Daño de un arma embotada. Esto puede dejar el modificador de Daño por debajo de cero."
+    },
+    {
+     "c" : "Opción: probar con el otro extremo"
+    },
+    {
+     "p" : "Varias armas, como las espadas, pueden infligir dos categorías de daño. Normalmente, quien las empuña puede elegir infligir una u otra, según prefiera."
+    },
+    {
+     "p" : "Como regla opcional, el orden en que se enumeran las categorías de daño en la Tabla de armas pasa a ser significativo. La primera categoría es el modo de uso normal del arma. Aplícase un penalizador de –1 al Ataque si se usa para infligir su otro tipo de daño, por lo incómodo de la maniobra."
+    }
+   ],
+   "n" : "Disponibilidad, calidad y reglas nuevas",
+   "id" : "f-reglas"
+  },
+  {
+   "bloques" : [
+    {
+     "tabla" : {
+      "nota" : "* Una red o un látigo pueden usarse para hacer tropezar, apresar o desarmar, empleando la Habilidad Un arma del portador + el bonificador de Ataque del arma en lugar de Pelea. ** Hay varias variantes de la espada larga, entre ellas la spatha romana tardía (Houses of Hermes: True Lineages, p. 127) y el sable mongol (Ancient Magic, p. 17). *** Una alabarda o un arma de asta pueden usarse para desmontar a un jinete.",
+      "filas" : [
+       [
+        "Sin armas",
+        "Pelea",
+        "0",
+        "0",
+        "0",
+        "0",
+        "n/d",
+        "n/d",
+        "n/d",
+        "Todas",
+        "Ct",
+        "n/d",
+        ""
+       ],
+       [
+        "Patada",
+        "Pelea",
+        "–1",
+        "0",
+        "–1",
+        "3",
+        "n/d",
+        "n/d",
+        "n/d",
+        "Todas",
+        "Ct",
+        "n/d",
+        ""
+       ],
+       [
+        "Guantelete",
+        "Pelea",
+        "0",
+        "0",
+        "1",
+        "2",
+        "–3",
+        "0",
+        "Barato",
+        "Todas",
+        "Ct",
+        "2",
+        ""
+       ],
+       [
+        "Porra",
+        "Pelea",
+        "0",
+        "2",
+        "0",
+        "2",
+        "–2",
+        "1",
+        "Barato",
+        "Todas",
+        "Ct",
+        "1",
+        ""
+       ],
+       [
+        "Daga",
+        "Pelea",
+        "0",
+        "2",
+        "0",
+        "3",
+        "–3",
+        "0",
+        "Barato",
+        "Todas",
+        "P,Co",
+        "2",
+        ""
+       ],
+       [
+        "Cuchillo",
+        "Pelea",
+        "0",
+        "1",
+        "0",
+        "2",
+        "–6",
+        "0",
+        "Barato",
+        "Todas",
+        "P,Co",
+        "2",
+        ""
+       ],
+       [
+        "Hacha",
+        "Un arma",
+        "1",
+        "4",
+        "0",
+        "6",
+        "0",
+        "1",
+        "Estándar",
+        "Todas",
+        "Co",
+        "2",
+        ""
+       ],
+       [
+        "Clava",
+        "Un arma",
+        "1",
+        "2",
+        "1",
+        "3",
+        "–2",
+        "1",
+        "Barato",
+        "Todas",
+        "Ct",
+        "1",
+        ""
+       ],
+       [
+        "Palo de duelo, corto",
+        "Un arma",
+        "2",
+        "4",
+        "1",
+        "2",
+        "–2",
+        "1",
+        "Barato",
+        "Antigüedad",
+        "Ct",
+        "2",
+        "Ancient Magic, p. 95"
+       ],
+       [
+        "Falcón",
+        "Un arma",
+        "1",
+        "4",
+        "1",
+        "4",
+        "0",
+        "1",
+        "Estándar",
+        "Baja Edad Media",
+        "Co",
+        "2",
+        ""
+       ],
+       [
+        "Hacha de mano",
+        "Un arma",
+        "0",
+        "3",
+        "0",
+        "4",
+        "–2",
+        "1",
+        "Barato",
+        "Todas",
+        "Co",
+        "2",
+        ""
+       ],
+       [
+        "Lanza",
+        "Un arma",
+        "2",
+        "4",
+        "0",
+        "5",
+        "0",
+        "2",
+        "Estándar",
+        "Plena Edad Media",
+        "P",
+        "1",
+        ""
+       ],
+       [
+        "Maza",
+        "Un arma",
+        "1",
+        "3",
+        "0",
+        "8",
+        "0",
+        "2",
+        "Estándar",
+        "Todas",
+        "Ct",
+        "2",
+        ""
+       ],
+       [
+        "Maza con cadena",
+        "Un arma",
+        "2",
+        "3",
+        "0",
+        "7",
+        "0",
+        "2",
+        "Estándar",
+        "Alta Edad Media",
+        "Ct",
+        "2",
+        ""
+       ],
+       [
+        "Red*",
+        "Un arma",
+        "–1",
+        "2",
+        "2",
+        "0",
+        "–1",
+        "3",
+        "Estándar",
+        "Antigüedad",
+        "Co",
+        "2",
+        "Guardians of the Forest, p. 134"
+       ],
+       [
+        "Lanza corta",
+        "Un arma",
+        "2",
+        "2",
+        "0",
+        "5",
+        "–1",
+        "1",
+        "Barato",
+        "Todas",
+        "P",
+        "1",
+        ""
+       ],
+       [
+        "Espada corta",
+        "Un arma",
+        "1",
+        "3",
+        "1",
+        "5",
+        "–1",
+        "1",
+        "Estándar",
+        "Todas",
+        "P,Co",
+        "2",
+        ""
+       ],
+       [
+        "Espada larga**",
+        "Un arma",
+        "2",
+        "4",
+        "1",
+        "6",
+        "0",
+        "1",
+        "Caro",
+        "Todas",
+        "Co,P",
+        "2",
+        ""
+       ],
+       [
+        "Broquel",
+        "Un arma",
+        "n/d",
+        "n/d",
+        "1",
+        "n/d",
+        "–2",
+        "1",
+        "Estándar",
+        "Plena Edad Media",
+        "n/d",
+        "2",
+        ""
+       ],
+       [
+        "Rodela",
+        "Un arma",
+        "n/d",
+        "n/d",
+        "2",
+        "n/d",
+        "–1",
+        "2",
+        "Barato",
+        "Todas",
+        "n/d",
+        "1",
+        ""
+       ],
+       [
+        "Escudo triangular",
+        "Un arma",
+        "n/d",
+        "n/d",
+        "3",
+        "n/d",
+        "0",
+        "2",
+        "Estándar",
+        "Plena Edad Media",
+        "n/d",
+        "2",
+        ""
+       ],
+       [
+        "Escudo de infantería",
+        "Un arma",
+        "n/d",
+        "n/d",
+        "4",
+        "n/d",
+        "0",
+        "3",
+        "Estándar",
+        "Antigüedad",
+        "n/d",
+        "2",
+        "Nuevo"
+       ],
+       [
+        "Tridente",
+        "Un arma",
+        "3",
+        "3",
+        "3",
+        "5",
+        "1",
+        "3",
+        "Caro",
+        "Antigüedad",
+        "P",
+        "2",
+        "Guardians of the Forest, p. 134"
+       ],
+       [
+        "Látigo*",
+        "Un arma",
+        "2",
+        "1",
+        "1",
+        "–3",
+        "–2",
+        "2",
+        "Barato",
+        "Todas",
+        "Ct, Co",
+        "1",
+        "Nuevo"
+       ],
+       [
+        "Garrote",
+        "Arma grande",
+        "1",
+        "4",
+        "1",
+        "7",
+        "1",
+        "2",
+        "Barato",
+        "Todas",
+        "Ct",
+        "2",
+        ""
+       ],
+       [
+        "Herramienta de labranza",
+        "Arma grande",
+        "1",
+        "3",
+        "1",
+        "5",
+        "0",
+        "2",
+        "Barato",
+        "Todas",
+        "P,Co",
+        "1",
+        ""
+       ],
+       [
+        "Mayal",
+        "Arma grande",
+        "1",
+        "3",
+        "1",
+        "8",
+        "0",
+        "2",
+        "Barato",
+        "Todas",
+        "Ct",
+        "2",
+        ""
+       ],
+       [
+        "Alabarda***",
+        "Arma grande",
+        "2",
+        "4",
+        "1",
+        "10",
+        "1",
+        "2",
+        "Estándar",
+        "Baja Edad Media",
+        "Co, P",
+        "2",
+        ""
+       ],
+       [
+        "Arma de asta***",
+        "Arma grande",
+        "3",
+        "4",
+        "1",
+        "8",
+        "0",
+        "2",
+        "Estándar",
+        "Plena Edad Media",
+        "Co,P",
+        "2",
+        ""
+       ],
+       [
+        "Hacha de asta",
+        "Arma grande",
+        "1",
+        "5",
+        "0",
+        "11",
+        "1",
+        "2",
+        "Estándar",
+        "Todas",
+        "Co",
+        "2",
+        ""
+       ],
+       [
+        "Lanza larga",
+        "Arma grande",
+        "3",
+        "3",
+        "1",
+        "7",
+        "0",
+        "3",
+        "Barato",
+        "Todas",
+        "P",
+        "1",
+        "Incluye el venablo (boar spear), Lion & Lily, p. 120"
+       ],
+       [
+        "Mandoble",
+        "Arma grande",
+        "2",
+        "5",
+        "2",
+        "9",
+        "1",
+        "2",
+        "Caro",
+        "Baja Edad Media",
+        "Co,P",
+        "2",
+        ""
+       ],
+       [
+        "Cayado",
+        "Arma grande",
+        "2",
+        "3",
+        "3",
+        "2",
+        "–1",
+        "2",
+        "Barato",
+        "Alta Edad Media",
+        "Ct",
+        "2",
+        ""
+       ],
+       [
+        "Martillo de guerra",
+        "Arma grande",
+        "0",
+        "6",
+        "0",
+        "12",
+        "2",
+        "3",
+        "Barato",
+        "Todas",
+        "Ct",
+        "2",
+        ""
+       ]
+      ],
+      "t" : "Tabla de armas cuerpo a cuerpo",
+      "cab" : [
+       "Objeto",
+       "Habilidad",
+       "Ini",
+       "Ata",
+       "Def",
+       "Daño",
+       "Fue",
+       "Carga",
+       "Coste",
+       "Disp.",
+       "Tipos",
+       "Niveles de daño",
+       "Notas"
+      ]
+     }
+    },
+    {
+     "h" : "Descripciones de las armas cuerpo a cuerpo"
+    },
+    {
+     "p" : "Falcón: arma pesada, de una mano, parecida a un machete, que usan los soldados comunes."
+    },
+    {
+     "p" : "Alabarda: similar a un hacha de asta con una púa de acero en lo alto y, normalmente, un gancho para arrastrar a un jinete fuera de su caballo."
+    },
+    {
+     "p" : "Red: una red puede usarse para intentar hacer tropezar, apresar o desarmar, o para desmontar a un jinete. Por lo demás, es un arma bastante ineficaz."
+    },
+    {
+     "p" : "Piedra afilada: arma muy primitiva, usada a veces por seres feéricos y similares. Véase Ancient Magic, p. 95."
+    },
+    {
+     "p" : "Escudo de infantería: escudo grande que solo puede usarse a pie, normalmente de forma ovalada o rectangular. El scutum rectangular y convexo del legionario romano es un escudo de infantería."
+    },
+    {
+     "p" : "Espada bastarda: espada grande de la Baja Edad Media, apta para usarse con una o con dos manos. Si se usa con las dos manos, trátese como un mandoble. Si se usa con una sola mano, su Fue y su Carga siguen siendo +1 y 1, respectivamente, pero todas sus demás estadísticas son las de una espada larga."
+    },
+    {
+     "p" : "Látigo: un látigo no es muy buena arma, pero puede usarse para intentar hacer tropezar, apresar o desarmar, o para desmontar a un jinete."
+    }
+   ],
+   "n" : "Armas cuerpo a cuerpo",
+   "pags" : "137, 139",
+   "id" : "f-cuerpo"
+  },
+  {
+   "n" : "Armas de proyectil y ballestas",
+   "bloques" : [
+    {
+     "tabla" : {
+      "cab" : [
+       "Objeto",
+       "Habilidad",
+       "Ini",
+       "Ata",
+       "Def",
+       "Daño",
+       "Alcance",
+       "Fue",
+       "Carga",
+       "Coste",
+       "Disp.",
+       "Tipos",
+       "Niveles de daño",
+       "Notas"
+      ],
+      "filas" : [
+       [
+        "Hacha arrojadiza",
+        "Arrojadiza",
+        "0",
+        "0",
+        "2",
+        "6",
+        "5",
+        "0",
+        "1",
+        "Estándar",
+        "Todas",
+        "Co",
+        "2",
+        ""
+       ],
+       [
+        "Jabalina",
+        "Arrojadiza",
+        "0",
+        "2",
+        "0",
+        "5",
+        "10",
+        "0",
+        "1",
+        "Estándar",
+        "Todas",
+        "P",
+        "2",
+        ""
+       ],
+       [
+        "Cuchillo",
+        "Arrojadiza",
+        "0",
+        "1",
+        "0",
+        "2",
+        "5",
+        "–2",
+        "0",
+        "Barato",
+        "Todas",
+        "P",
+        "2",
+        ""
+       ],
+       [
+        "Honda",
+        "Arrojadiza",
+        "–3",
+        "1",
+        "0",
+        "4",
+        "20",
+        "–3",
+        "0",
+        "Barato",
+        "Todas",
+        "P",
+        "1",
+        ""
+       ],
+       [
+        "Piedra afilada",
+        "Arrojadiza",
+        "0",
+        "0",
+        "1",
+        "3",
+        "5",
+        "–1",
+        "1",
+        "Barato",
+        "Antigüedad",
+        "Ct, Co",
+        "1",
+        "Ancient Magic, p. 17"
+       ],
+       [
+        "Piedra",
+        "Arrojadiza",
+        "0",
+        "1",
+        "0",
+        "2",
+        "5",
+        "–1",
+        "1",
+        "Barato",
+        "Todas",
+        "Ct",
+        "n/d",
+        ""
+       ],
+       [
+        "Arco corto",
+        "Arco",
+        "–1",
+        "3",
+        "0",
+        "6",
+        "15",
+        "–1",
+        "1",
+        "Estándar",
+        "Todas",
+        "P",
+        "2",
+        ""
+       ],
+       [
+        "Arco compuesto",
+        "Arco",
+        "–2",
+        "4",
+        "0",
+        "7",
+        "30",
+        "2",
+        "2",
+        "Caro",
+        "Todas",
+        "P",
+        "2",
+        "Ancient Magic, p. 17"
+       ],
+       [
+        "Arco de jinete",
+        "Arco",
+        "–2",
+        "5",
+        "0",
+        "8",
+        "15",
+        "2",
+        "2",
+        "Caro",
+        "Todas",
+        "P",
+        "2",
+        "Ancient Magic, p. 17"
+       ],
+       [
+        "Arco largo",
+        "Arco",
+        "–2",
+        "4",
+        "0",
+        "8",
+        "30",
+        "2",
+        "2",
+        "Caro",
+        "Baja Edad Media",
+        "P",
+        "2",
+        ""
+       ],
+       [
+        "Ballesta",
+        "Ballesta",
+        "5",
+        "5",
+        "0",
+        "8*",
+        "25",
+        "1",
+        "2",
+        "Caro",
+        "Plena Edad Media",
+        "P",
+        "2",
+        "Sustituye a Covenants, p. 18"
+       ],
+       [
+        "Ballesta de torno",
+        "Ballesta",
+        "5",
+        "5",
+        "0",
+        "10*",
+        "30",
+        "–1",
+        "3",
+        "Caro",
+        "Plena Edad Media",
+        "P",
+        "2",
+        "Nuevo"
+       ],
+       [
+        "Ballesta de torno pesada",
+        "Ballesta",
+        "5",
+        "5",
+        "0",
+        "12*",
+        "35",
+        "1",
+        "2",
+        "Caro",
+        "Baja Edad Media",
+        "P",
+        "2",
+        "Nuevo"
+       ]
+      ],
+      "t" : "Tabla de armas de proyectil",
+      "nota" : ""
+     }
+    },
+    {
+     "h" : "Uso de las ballestas"
+    },
+    {
+     "p" : "Las ballestas se introdujeron en Covenants (véase Covenants, p. 18). Estas reglas sustituyen a las de ese suplemento anterior."
+    },
+    {
+     "p" : "Las ballestas son fáciles de usar. Los tres dados de pifia adicionales habituales por usar una Habilidad sin entrenar no se aplican a las ballestas."
+    },
+    {
+     "p" : "La Fuerza del usuario no se suma al Daño en el caso de las ballestas. Úsese directamente el valor de Daño que figura en la Tabla de armas de proyectil, sin añadirle nada."
+    },
+    {
+     "p" : "Montar (tensar) una ballesta es una acción extendida. El número de asaltos necesarios depende del tipo de mecanismo de tensado (véase Notas sobre las armas, más adelante en este capítulo)."
+    },
+    {
+     "p" : "Si se usa la opción de proyectiles listos (Ready Missiles), disparar una ballesta cargada es una acción rápida y no una acción. Esto permite al ballestero disparar y luego ponerse a cubierto, o disparar y empezar de inmediato a recargar su arma."
+    },
+    {
+     "h" : "Descripciones de las armas de proyectil"
+    },
+    {
+     "p" : "Ballesta de torno: una ballesta de torno es una ballesta que requiere un dispositivo mecánico para tensarse. Algunas ballestas de torno pueden tensarse en una acción extendida de cuatro asaltos con un torno de manivela. Unas pocas se tensan con aparejo de poleas, que suele ser más lento y requiere una acción extendida de (6–Fue) asaltos. Si se interrumpe el proceso de tensado, el personaje puede reanudarlo más tarde en el punto en que lo dejó."
+    },
+    {
+     "p" : "Ballesta de torno pesada: potente ballesta de torno de la Baja Edad Media con arco de acero. Una ballesta de torno pesada se tensa con un dispositivo mecánico incorporado llamado cranequín. Es una acción extendida de seis asaltos. Si se interrumpe el proceso de tensado, el personaje puede reanudarlo en el punto en que lo dejó."
+    },
+    {
+     "p" : "Ballesta: tensar una ballesta con un gancho de cinturón (el método habitual) es una acción extendida de tres asaltos. Un personaje con Fue +3 o más puede tensarla a mano en una acción extendida de un asalto. En la Baja Edad Media, una palanca incorporada llamada pie de cabra permite al ballestero tensar su arma en una acción extendida de dos asaltos."
+    },
+    {
+     "p" : "Arco corto: es un nombre nuevo y conciso para el arco corto (véase ArM5, p. 177)."
+    },
+    {
+     "p" : "Arco compuesto: esta arma la usan sarracenos, moros y nómadas asiáticos (turcos y mongoles o, en la Alta Edad Media, hunos y magiares). Véase también Ancient Magic, p. 17."
+    },
+    {
+     "p" : "Arco de jinete: arco compuesto compacto, apto para usarse a caballo. Véase Tiro con arco montado, más adelante; véase también Ancient Magic, p. 17."
+    },
+    {
+     "p" : "Arco largo: históricamente, los arcos largos se limitaron a Gales durante casi toda la Plena Edad Media. Se convirtieron en el arma emblemática de los ingleses después de 1283."
+    }
+   ],
+   "pags" : "138-139",
+   "id" : "f-proyectil"
+  },
+  {
+   "id" : "f-clave",
+   "n" : "Clave de las tablas de armas",
+   "bloques" : [
+    {
+     "h" : "Clave de las tablas de armas"
+    },
+    {
+     "p" : "Las tablas de armas cuerpo a cuerpo y de proyectil enumeran las siguientes estadísticas:"
+    },
+    {
+     "l" : [
+      "Habilidad indica la Habilidad que se usa para calcular las puntuaciones de combate al emplear esa arma. Los personajes que no tengan puntuación en la Habilidad del arma pueden usarla sin entrenar; trátese su Habilidad pertinente como cero y añádanse tres dados de pifia adicionales, salvo que el arma sea una ballesta.",
+      "Ini es el modificador de Iniciativa del arma.",
+      "Ata es el modificador de Ataque del arma.",
+      "Def es el modificador de Defensa del arma.",
+      "Daño es el modificador de Daño del arma.",
+      "Alcance es el incremento de alcance del arma de proyectil, en pasos.",
+      "Fue es la Fuerza mínima necesaria para usar el arma con eficacia.",
+      "Carga es la Carga del arma; véase Estorbo (Encumbrance) en ArM5, p. 178.",
+      "Coste indica lo cara que es el arma. La mayoría de los personajes pueden permitirse el equipo Estándar o Barato, pero esto puede verse afectado por sus Virtudes y Defectos.",
+      "Disp. da el periodo (o la región geográfica) en que el arma empezó a usarse de forma generalizada. Véase Disponibilidad del equipo, más adelante.",
+      "Tipos enumera el tipo o los tipos de daño que inflige el arma: contundente (Ct), perforante (P) o cortante (Co).",
+      "Niveles de daño indican cuántos niveles de daño puede soportar el arma antes de romperse. Solo importa cuando se usa la regla opcional El choque de armas, más arriba."
+     ]
+    }
+   ],
+   "pags" : "139"
+  },
+  {
+   "id" : "f-clash",
+   "bloques" : [
+    {
+     "h" : "Opción: el choque de armas"
+    },
+    {
+     "p" : "En la batalla, las armas a veces se rompen. Con las reglas estándar de ArM5, esto solo ocurre en una pifia. Las siguientes reglas opcionales añaden más tensión y caos, pero también complejidad."
+    },
+    {
+     "p" : "Compruébese si se rompe un arma siempre que el Total de Ataque cuerpo a cuerpo del atacante sea exactamente igual al Total de Defensa del defensor. (Recuérdese que en ArM5 esto cuenta como un fallo.)"
+    },
+    {
+     "p" : "Para determinar cuál de las armas puede romperse, tírese Fuerza + Habilidad con el arma + un dado simple por cada personaje. Quien saque menos debe tirar entonces para ver si se le rompe el arma. Si es el defensor quien debe tirar para ver si hay rotura, puede elegir tirar por su arma o por su escudo. Esta tirada de rotura del arma es similar a una tirada de estrés para el equipo (véase City & Guild, p. 77), pero el Factor de Dificultad es más bajo porque las armas están diseñadas, en general, para resistir el uso en combate."
+    },
+    {
+     "f" : "Rotura del arma: dado de estrés + Habilidad con el arma contra Factor de Dificultad 9"
+    },
+    {
+     "p" : "Si la tirada falla, el objeto pierde un nivel de daño. La mayoría de las armas y los escudos tienen dos niveles de daño. Se rompen cuando se pierde el último nivel de daño (pero funcionan con normalidad hasta entonces). Algunas armas, sobre todo las lanzas y las lanzas de caballería, son especialmente frágiles y solo tienen un nivel de daño."
+    },
+    {
+     "p" : "En el caso de las armas improvisadas, como las herramientas manuales o los cuchillos de cocina usados como armas, el Factor de Dificultad de la tirada de rotura es mucho más alto: 15."
+    },
+    {
+     "p" : "City & Guild trata con más detalle el daño al equipo (véase City & Guild, p. 77)."
+    }
+   ],
+   "n" : "Choque de armas (rotura)",
+   "pags" : "138"
+  },
+  {
+   "id" : "f-materiales",
+   "pags" : "139-141",
+   "n" : "Materiales y prendas de armadura",
+   "bloques" : [
+    {
+     "h" : "Reglas ampliadas de armadura"
+    },
+    {
+     "p" : "El libro básico de Ars Magica, quinta edición, ofrece las estadísticas de varios tipos genéricos de armadura (véase ArM5, p. 176). Esta sección amplía esas reglas para incorporar una variedad más amplia de tipos históricos de armadura, y da reglas para construir una armadura con capas de materiales distintos."
+    },
+    {
+     "c" : "Materiales de armadura"
+    },
+    {
+     "p" : "Las siguientes categorías amplían y sustituyen a las descritas en la p. 176 de ArM5. Obsérvese que las estadísticas de estos materiales de armadura son plenamente compatibles con las de ArM5. Estas nuevas categorías se limitan a cubrir una variedad más amplia de materiales históricos de armadura."
+    },
+    {
+     "c" : "Materiales baratos"
+    },
+    {
+     "l" : [
+      "La armadura acolchada suele hacerse de tela de lana o de lino acolchada en capas densas. Otras formas son el fieltro grueso, la gamuza o el cuero rellenos de crines, y las pieles gruesas, como la de oso.",
+      "El cuero endurecido es muy resistente, pero rígido. Úsense también estas estadísticas para materiales similares y semiflexibles, como el cuero sin curtir, o incluso para armaduras feéricas hechas de corteza de árbol."
+     ]
+    },
+    {
+     "c" : "Materiales estándar"
+    },
+    {
+     "l" : [
+      "La armadura reforzada es de cuero o de material acolchado reforzado con muchas placas o anillas pequeñas y duras. Estos refuerzos suelen ser de metal, pero a veces se usan cuerno, hueso y barba de ballena.",
+      "Las escamas rígidas incluyen cualquier tipo de armadura de escamas o lamelar no metálica. La armadura de escamas de cuero endurecido se lleva por toda Europa Mítica; a veces también se usan cuerno y barba de ballena.",
+      "Las escamas de metal incluyen todo tipo de armadura lamelar metálica. La brigantina es, en esencia, un tipo de escamas de metal de la Baja Edad Media."
+     ]
+    },
+    {
+     "c" : "Materiales caros"
+    },
+    {
+     "l" : [
+      "Cota de malla es el término que usarían los personajes de Europa Mítica para la malla de anillas. Las camisas y lorigas de malla existen desde el periodo antiguo; la malla completa es un invento de la Alta Edad Media.",
+      "La armadura de placas se hace con piezas macizas de metal. Los antiguos griegos y romanos tenían corazas y grebas de placas, pero ya en la Alta Edad Media el arnés completo de placas había caído en desuso. La armadura completa de placas que figura en la Tabla ampliada de armaduras es de estilo gótico de la Baja Edad Media (hacia 1400) y tiene una proporción Protección/Carga distinta de la de su equivalente antiguo. Las reglas de diseño complejo de armaduras no cubren la armadura completa de placas del siglo XV.",
+      "Placas y malla es una combinación de malla reforzada con diversas placas de metal. Da mejor protección global que el arnés antiguo, todo de placas. Históricamente, unos pocos ejemplos medievales de petos (llevados sobre la malla) reaparecieron hacia 1200, pero no fueron comunes hasta hacia 1300. Las grebas de placas se añadieron hacia 1320 y la armadura completa de placas apareció hacia 1360."
+     ]
+    },
+    {
+     "c" : "Prendas de armadura"
+    },
+    {
+     "p" : "Estas reglas dividen la armadura en tres componentes, cada uno con estadísticas propias que se suman a las de los demás. Estos componentes son la armadura propiamente dicha, cualquier sobrevesta protectora o grebas que se lleven con ella, y el yelmo."
+    },
+    {
+     "p" : "La Tabla ampliada de armaduras enumera piezas de armadura comunes que se llevaban en Europa Mítica. Es compatible con la Tabla de armaduras de ArM5 (véase ArM5, p. 176) en el sentido de que pueden construirse armaduras parciales y completas con los componentes que aquí se enumeran, y las estadísticas resultan iguales siempre que se hagan ciertas suposiciones sobre el yelmo y la sobrevesta incluidos en las distintas armaduras descritas en ArM5."
+    },
+    {
+     "p" : "La Tabla ampliada de armaduras muestra las tres clases más habituales de prendas de armadura usadas en Europa Mítica en 1220. Véase el Glosario de términos de armadura, más adelante, para las descripciones del jubón, la coraza, el camisote y la loriga. La armadura completa protege las cuatro extremidades, además del torso y la ingle."
+    },
+    {
+     "p" : "Algunas combinaciones de material y prenda figuran como «n/d» en la Tabla ampliada de armaduras porque no es posible hacer una prenda con mangas con materiales rígidos (cuero endurecido o placas). Además, algunos materiales tienen las mismas estadísticas (Protección y Carga) para distintos tipos de prenda. Esto se debe a que el valor de Protección de una armadura tiene más que ver con lo bien que se protegen las zonas vitales que con lo bien que se protegen las extremidades. Véase Diseño complejo de armaduras, más adelante, para más explicaciones."
+    },
+    {
+     "c" : "Opción: penalizador por combatir sin yelmo"
+    },
+    {
+     "p" : "Como se ve en la Tabla ampliada de armaduras, los yelmos no aportan mucho a la Protección de la armadura de un guerrero. De hecho, los casquetes de hierro y las cofias de malla ¡no añaden nada apreciable a la Protección! La razón es que la armadura de un guerrero es tan fuerte como su punto más débil, y si la cabeza está bien protegida por un recio yelmo de hierro, los enemigos concentran sus ataques en el cuerpo, menos protegido."
+    },
+    {
+     "p" : "También vale lo contrario: si el cuerpo de un personaje está bien protegido pero lleva la cabeza descubierta, un enemigo sensato concentra sus ataques en ella. Para reflejar este peligro, añádase un dado de pifia adicional a las tiradas de Defensa (y de Evasión) cuerpo a cuerpo de todo personaje tan insensato como para combatir sin protección en la cabeza."
+    }
+   ]
+  },
+  {
+   "id" : "f-tabla-armaduras",
+   "pags" : "140",
+   "n" : "Tabla ampliada de armaduras",
+   "bloques" : [
+    {
+     "h" : "Tabla ampliada de armaduras"
+    },
+    {
+     "p" : "Súmense la Protección y la Carga de la armadura corporal, del yelmo y de cualquier sobrevesta que se lleve. Consérvense las fracciones hasta el final del cálculo y entonces redondéese hacia arriba al siguiente número entero."
+    },
+    {
+     "tabla" : {
+      "t" : "Armaduras corporales",
+      "filas" : [
+       [
+        "Acolchada",
+        "+1",
+        "1.5",
+        "+1",
+        "1.5",
+        "+1",
+        "1.5",
+        "+1",
+        "1.5"
+       ],
+       [
+        "Cuero endurecido",
+        "+2",
+        "3",
+        "n/d",
+        "n/d",
+        "n/d",
+        "n/d",
+        "+3",
+        "4.5"
+       ],
+       [
+        "Cuero reforzado con metal",
+        "+2",
+        "2",
+        "+2.5",
+        "2.5",
+        "+3",
+        "3",
+        "+3.5",
+        "3.5"
+       ],
+       [
+        "Escamas rígidas",
+        "+2",
+        "2",
+        "+2.5",
+        "2.5",
+        "+3.5",
+        "3.5",
+        "+4.5",
+        "4.5"
+       ],
+       [
+        "Escamas de metal",
+        "+3",
+        "3",
+        "+4",
+        "4",
+        "+5",
+        "5",
+        "+6",
+        "6"
+       ],
+       [
+        "Cota de malla",
+        "+3",
+        "1.5",
+        "+4",
+        "2",
+        "+5",
+        "2.5",
+        "+7",
+        "3.5"
+       ],
+       [
+        "Placas",
+        "+3",
+        "3",
+        "n/d",
+        "n/d",
+        "n/d",
+        "n/d",
+        "+12",
+        "6"
+       ],
+       [
+        "Placas y malla",
+        "+4",
+        "2",
+        "+6",
+        "3",
+        "+8",
+        "4",
+        "+10",
+        "5"
+       ]
+      ],
+      "nota" : "* Las grebas ya están incluidas en la armadura completa indicada; no se suman de nuevo.",
+      "cab" : [
+       "Armadura",
+       "Coraza/Jubón Prot",
+       "Coraza/Jubón Carga",
+       "Camisote Prot",
+       "Camisote Carga",
+       "Loriga Prot",
+       "Loriga Carga",
+       "Completa* Prot",
+       "Completa* Carga"
+      ]
+     }
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Sobrevesta y grebas",
+       "Prot",
+       "Carga",
+       "Coste"
+      ],
+      "nota" : "* Las grebas y las canilleras (jambes) ya están incluidas en la armadura completa indicada; no se suman de nuevo.",
+      "filas" : [
+       [
+        "Gambesón",
+        "+1",
+        "1.5",
+        "Barato"
+       ],
+       [
+        "Coraza de placas",
+        "+2",
+        "2",
+        "Caro"
+       ],
+       [
+        "Grebas de cuero endurecido*",
+        "+1",
+        "+1",
+        "Barato"
+       ],
+       [
+        "Grebas de placas*",
+        "+1",
+        "1",
+        "Caro"
+       ],
+       [
+        "Grebas de placas y malla*",
+        "+2",
+        "0.5",
+        "Caro"
+       ]
+      ],
+      "t" : "Sobrevestas y grebas"
+     }
+    },
+    {
+     "tabla" : {
+      "nota" : "",
+      "t" : "Yelmos",
+      "filas" : [
+       [
+        "Casquete de hierro",
+        "0",
+        "0",
+        "0",
+        "Barato"
+       ],
+       [
+        "Cofia de malla (camal)",
+        "+0.5",
+        "0",
+        "0",
+        "Caro"
+       ],
+       [
+        "Yelmo abierto",
+        "+1",
+        "1",
+        "–1",
+        "Estándar"
+       ],
+       [
+        "Yelmo cerrado",
+        "+2",
+        "2",
+        "–3",
+        "Caro"
+       ],
+       [
+        "Bacinete",
+        "+2",
+        "1",
+        "–1",
+        "Caro (solo Baja Edad Media)"
+       ]
+      ],
+      "cab" : [
+       "Yelmo",
+       "Prot",
+       "Carga",
+       "Penalizador de Percepción",
+       "Coste"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n" : "Glosario de armaduras",
+   "bloques" : [
+    {
+     "h" : "Glosario de términos de armadura"
+    },
+    {
+     "l" : [
+      "Ailettes: placas planas de cuero endurecido que se llevan para proteger la clavícula y el hombro.",
+      "Perpunte (aketon): la chaqueta acolchada que se lleva bajo la loriga de malla; véase también gambesón.",
+      "Bacinete (bascinet): yelmo de la Baja Edad Media que se ajusta a los contornos de la cabeza y el cuello. Suele llevar una visera móvil.",
+      "Brigantina (brigandine): armadura de la Baja Edad Media hecha de pequeñas placas metálicas solapadas, remachadas a una capa exterior de lona o de cuero. Es algo así como una versión del revés de la armadura de escamas.",
+      "Cap-a-pie: literalmente «de la cabeza a los pies»; el término que usarían los personajes para la armadura completa.",
+      "Casquete de hierro (cap, iron): yelmo que protege sobre todo la coronilla y deja el rostro al descubierto.",
+      "Camal (camail): capucha de malla que cubre la cabeza, la frente y la parte inferior del rostro.",
+      "Chapel de fer: término francés para el sombrero de hierro (kettle hat).",
+      "Calzas de malla (chausses): protección de malla para las piernas.",
+      "Coraza de placas (coat of plates): coraza lamelar que históricamente se llevaba sobre la malla entre 1250 y 1300 d. C., aproximadamente. Úsense las estadísticas de una coraza de escamas de metal.",
+      "Cofia de malla (coif): capucha de malla de rostro descubierto.",
+      "Coraza (cuirass): peto y espaldar; el tipo más básico de armadura corporal rígida.",
+      "Cuirboulli: forma de cuero endurecido que se obtiene hirviéndolo en aceite en lugar de en agua.",
+      "Faldar (fauld): protección lamelar de las caderas, que se lleva con la armadura de placas de la Baja Edad Media.",
+      "Gambesón (gambeson): prenda hecha de material acolchado. Podía ser una túnica corta, una sobrevesta sin mangas o una loriga de mangas largas que podía llevarse sobre otra armadura, bajo ella o en lugar de ella. De hecho, no es raro que los caballeros lleven un gambesón ligero (también llamado aketon o jubón de armar) bajo la malla, y otro más pesado encima.",
+      "Guantelete (gauntlet): armadura para las manos.",
+      "Gola (gorget): collar rígido de cuero endurecido (o, en la Baja Edad Media, de hierro) que protege la garganta y el cuello.",
+      "Grebas (greaves): armadura de placas o de cuero endurecido para la parte inferior de las piernas.",
+      "Loriga (hauberk): abrigo de armadura flexible, de mangas largas y hasta la rodilla. Protege el cuerpo, los brazos y la parte superior de las piernas.",
+      "Camisote (haubergeon): túnica acorazada de mangas cortas que cubre solo el torso y los hombros.",
+      "Yelmo abierto (helmet, open): yelmo que protege los lados y la parte posterior de la cabeza, pero deja el rostro al menos medio descubierto.",
+      "Yelmo cerrado (helm): pieza de cabeza de la Plena Edad Media que encierra por completo la cabeza y el cuello en placas de hierro.",
+      "Jaco (jack): jubón de brigantina, común en la Baja Edad Media. También, jaco de cuero.",
+      "Canilleras (jambes): armadura de placas que cubre las piernas.",
+      "Jubón (jerkin): chaqueta corta y sin mangas.",
+      "Sombrero de hierro (kettle hat): casquete de hierro en forma de cuenco con un ala ancha de metal. Muy popular entre los soldados comunes de la Plena y la Baja Edad Media.",
+      "Lamelar (lamellar): placas solapadas sujetas unas a otras y no a una pieza de tela o cuero de base. Las placas pueden ser pequeñas, similares a las de la armadura de escamas, o más grandes, como en una lorica segmentata.",
+      "Lorica hamata: nombre romano del camisote de malla.",
+      "Lorica segmentata: coraza lamelar usada en la Roma imperial, con tiras horizontales de metal que rodean el torso y se solapan como las placas de la cola de una langosta.",
+      "Rodilleras (poleyns): protectores de rodilla hechos de hierro o de cuero endurecido.",
+      "Armadura de anillas (ring armor): armadura altomedieval de cuero reforzado con anillas metálicas que no se solapan.",
+      "Escarpes (sabaton): armadura para los pies.",
+      "Celada (sallet): yelmo redondeado y con visera de la Baja Edad Media.",
+      "Armadura de escamas (scale armor): pequeñas placas sujetas a una capa de material de base. Las placas se solapan en vertical, como las escamas de un pez.",
+      "Brazales (vambraces): armadura para los brazos."
+     ]
+    }
+   ],
+   "pags" : "141",
+   "id" : "f-glosario"
+  },
+  {
+   "n" : "Diseño complejo de armaduras",
+   "bloques" : [
+    {
+     "h" : "Opción: diseño complejo de armaduras"
+    },
+    {
+     "p" : "Estas reglas opcionales permiten a los jugadores crear su propia armadura con cualquier combinación de materiales y calcular su Protección y su Carga. La Tabla ampliada de armaduras basta para equipar a la mayoría de los grogs, caballeros y otros personajes, pero estas reglas pueden resultar útiles para crear armaduras exóticas para seres feéricos y similares, o para reproducir una armadura histórica concreta."
+    },
+    {
+     "p" : "Primero, haz una lista de todos los materiales que componen la armadura. Decide qué partes del cuerpo cubre cada material. Suma los valores de Protección correspondientes a todas las zonas cubiertas por ese material. Algunos materiales en algunas partes del cuerpo corresponden a una Protección de cero. Una vez que tengas el total de Protección de todas las piezas de ese material, multiplícalo por el Factor de Carga de ese material, conservando cualquier fracción, para obtener la Carga total de ese material. Sigue el mismo proceso con todos los demás materiales que se lleven. Por último, suma todos los valores de Protección y de Carga de los distintos materiales y redondea hacia arriba al siguiente número entero."
+    },
+    {
+     "p" : "La razón de que algunas entradas de la tabla sean cero es que algunas partes del cuerpo son más vulnerables que otras. Cubrir el torso, por ejemplo, supone una diferencia relativamente grande para la Protección global, en comparación con cubrir los antebrazos. No es que llevar acolchado en el antebrazo no ayude al antebrazo, sino que llevar acolchado en el antebrazo no ayuda mucho en comparación con ponerlo en el torso. Las zonas no vitales necesitan mucha armadura para obtener un punto de Protección, mientras que la misma armadura sobre una zona vital correspondería a varios puntos de Protección."
+    },
+    {
+     "tabla" : {
+      "cab" : [
+       "Tipo",
+       "Torso",
+       "Caderas y muslos",
+       "Espinillas",
+       "Parte superior de los brazos",
+       "Antebrazos",
+       "Factor de Carga"
+      ],
+      "filas" : [
+       [
+        "Acolchada",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1.5"
+       ],
+       [
+        "Cuero endurecido",
+        "2",
+        "0.5",
+        "0.5",
+        "0",
+        "0",
+        "1.5"
+       ],
+       [
+        "Cuero reforzado con metal",
+        "2",
+        "0.5",
+        "0.5",
+        "0.5",
+        "0",
+        "1"
+       ],
+       [
+        "Escamas rígidas",
+        "2",
+        "1",
+        "0.5",
+        "0.5",
+        "0.5",
+        "1"
+       ],
+       [
+        "Escamas de metal",
+        "3",
+        "1",
+        "0.5",
+        "1",
+        "0.5",
+        "1"
+       ],
+       [
+        "Cota de malla",
+        "3",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0.5"
+       ],
+       [
+        "Placas",
+        "3",
+        "1",
+        "1",
+        "0.5",
+        "0.5",
+        "1"
+       ],
+       [
+        "Placas y malla",
+        "4",
+        "2",
+        "1",
+        "2",
+        "1",
+        "0.5"
+       ]
+      ],
+      "t" : "Tabla de diseño complejo de armaduras",
+      "nota" : ""
+     }
+    }
+   ],
+   "pags" : "142",
+   "id" : "f-compleja"
+  }
+ ],
+ "es" : true,
+ "fuente" : "«Lords of Men» (Atlas Games, 2011; © Trident, Inc. d/b/a Atlas Games)"
+}

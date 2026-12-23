@@ -1,0 +1,1669 @@
+{
+ "sec" : [
+  {
+   "bloques" : [
+    {
+     "n" : "Capítulo uno"
+    },
+    {
+     "h" : "Introducción"
+    },
+    {
+     "p" : "Te damos la bienvenida a The Divine, el primero de los libros de Realms of Power para Ars Magica™, dedicado al Reino Divino y a sus instituciones y seguidores terrenales."
+    },
+    {
+     "p" : "Lo Divino abarca los poderes más elevados y sublimes de Europa Mítica. Da fuerza a las tres grandes religiones —el cristianismo, el islam y el judaísmo—, es la fuente del omnipresente Dominio de Europa Mítica y de innumerables milagros. Alberga a la Hueste Celestial, da cobijo a los santos y otros espíritus sagrados, y recompensa a los virtuosos con seguidores y Fe Verdadera."
+    },
+    {
+     "h" : "¿Qué es este libro?"
+    },
+    {
+     "p" : "Realms of Power: The Divine complementa, amplía y actualiza la sección sobre el Reino Divino y sus instituciones humanas de la quinta edición de Ars Magica."
+    },
+    {
+     "p" : "En sus páginas se detallan la historia, las creencias y las prácticas del cristianismo, el islam y el judaísmo en Europa Mítica, así como información ampliada sobre el Dominio, la Fe Verdadera, los santos, los ángeles y los milagros. Contiene información totalmente nueva sobre los poderes de los hechiceros santos y los magi piadosos, un sistema completo de magia de alineamiento divino y el Ars Notoria del rey Salomón. También ofrece nuevas opciones de personaje para dar más detalle y sabor a tus personajes."
+    },
+    {
+     "c" : "Lo que este libro no es"
+    },
+    {
+     "p" : "Este libro no es una revisión de Pax Dei, el suplemento sobre lo Divino de la tercera edición. No es una revisión de Kabbalah: Mythic Judaism, el libro de consulta de Ars Magica sobre el judaísmo. Y tampoco es una revisión de Blood and Sand, el libro del Tribunal del Levante de la cuarta edición."
+    },
+    {
+     "p" : "Este libro se escribió para sustituirlos por completo. Aunque puedan quedar algunas ideas y conceptos de aquellos, cuando aparecen han sido revisados por entero para la quinta edición."
+    },
+    {
+     "p" : "Además, Realms of Power: The Divine no es un texto religioso. Los autores han procurado ser respetuosos, exactos e imparciales al retratar las religiones del mundo real, pero en última instancia es un suplemento para un juego de rol, no una introducción a las distintas confesiones. La religión es un tema delicado en los juegos (como en cualquier otra parte); aunque Europa Mítica es en muchos aspectos un espejo deformado de la Europa del siglo XIII, en realidad no tienen nada que ver entre sí. Ars Magica transcurre en un mundo enteramente ficticio, no más real que el de cualquier otro juego de fantasía."
+    },
+    {
+     "p" : "Los autores de este libro no pretenden (ni se han propuesto) captar por completo una religión entera en las páginas siguientes, y mucho menos tres. Aunque se menciona a Dios con frecuencia, este libro no busca dar una respuesta definitiva sobre la verdadera naturaleza o el propósito de Dios. En su lugar, se esbozan brevemente la historia, las creencias y las prácticas del cristianismo, el islam y el judaísmo, para ofrecer un marco sobre el que puedan construir jugadores y narradores. A quienes quieran más, al final del libro se les ofrece una bibliografía detallada."
+    }
+   ],
+   "n" : "Qué es este libro",
+   "id" : "a-intro",
+   "pags" : "4"
+  },
+  {
+   "pags" : "4-5",
+   "id" : "a-usar",
+   "bloques" : [
+    {
+     "h" : "Usar este libro"
+    },
+    {
+     "p" : "Ars Magica es un juego de mito y magia, en el que las leyendas y los cuentos populares son reales. Su centro son los hechiceros y sus compañeros. ¿Cómo encajan lo Divino, los ángeles, los santos y Dios en un juego con este énfasis?"
+    },
+    {
+     "c" : "Lo Divino en Ars Magica"
+    },
+    {
+     "p" : "En Ars Magica, es una verdad dentro del juego que Dios existe y reside en el Reino Divino. Los ángeles, los santos y los milagros son todos reales. A través del Dominio, que está presente por igual para el cristianismo, el islam y el judaísmo, Dios protege y guía a sus fieles devotos. Este Dios no es necesariamente el Dios cristiano, judío o musulmán, ni el de los cátaros, los gnósticos, los platónicos, los mandeos sabeos, los zoroastrianos o cualquier otra religión fundada en la adoración de un único Creador universal. En última instancia, aunque las religiones del mundo se contradicen entre sí, el conflicto reside en los mortales, no en el seno de la Hueste Celestial."
+    },
+    {
+     "p" : "Con todo, todos estos grupos poseen ciertas intuiciones y comprensiones de Dios, las suficientes para que se beneficien del Dominio, de los milagros y de la ayuda divina, y para que sus santos y santas posean Fe Verdadera. Ninguna religión de Ars Magica tiene el monopolio de la verdad, y aunque ningún grupo tiene del todo (ni siquiera en su mayor parte) la razón, ninguno se equivoca por completo en su comprensión."
+    },
+    {
+     "p" : "Lo fundamental de lo Divino en Ars Magica es su trascendencia: el Reino Divino se alza él solo, de forma absoluta, por encima y más allá de todos los demás Reinos. Dado que es omnipotente, si quisiera, lo Divino podría aniquilar por completo los batallones del Infierno, o las cortes de Arcadia, o las deidades reunidas del Reino de la Magia. Por razones que solo Dios conoce, se permite que los demás reinos existan e incluso prosperen, aunque el Cielo y el Infierno estén enzarzados en un conflicto amargo e incesante. Por su trascendencia, la verdad del Reino Divino nunca puede ser conocida, ni siquiera por el más poderoso de los ángeles."
+    },
+    {
+     "p" : "Lo Divino busca el mejoramiento de la humanidad y la salvación de las almas. Ángeles, santos, profetas y criaturas sagradas son empleados para animar a los hombres a buscar lo Divino por su propia voluntad. En la tierra existen varias estructuras mundanas que persiguen un propósito similar: la Santa Iglesia, el Talmud y los califatos islámicos. Como instituciones humanas, estas organizaciones de fieles son imperfectas; son puras y corruptas, sinceras e hipócritas. Al poseer poder en la sociedad, atraen a los impíos y a los ambiciosos, pero también están llenas de devotos y santos."
+    }
+   ],
+   "n" : "Usar el libro: lo divino en Ars Magica"
+  },
+  {
+   "pags" : "5-6",
+   "id" : "a-reinos",
+   "bloques" : [
+    {
+     "h" : "El Reino Divino y los otros reinos"
+    },
+    {
+     "p" : "Entre los investigadores herméticos hay muchas teorías sobre la relación entre lo Divino y los demás reinos. Los cuatro reinos son una división que solo reconoce la Orden de Hermes; los teólogos cristianos, los filósofos musulmanes y los rabinos judíos considerarían la clasificación risible u ofensiva, mientras que los herejes y los hechiceros de los setos podrían tener otras divisiones o explicaciones. Lo que es seguro para los pensadores herméticos —una certeza que constituye uno de los cimientos de la Teoría Hermética— es que lo Divino es la fuente, o el más alto, de los reinos (como se explica en la quinta edición de Ars Magica, página 182)."
+    },
+    {
+     "c" : "Magia"
+    },
+    {
+     "p" : "Si los eruditos investigadores herméticos están en lo cierto, el Reino de la Magia está íntimamente conectado con el poder y la bondad de lo Divino. Desde luego, algunos poderosos seres mágicos se parecen a los ángeles, y quizá incluso fueron en su día Divinos. Los seres divinos, como los ángeles, suelen tener poco trato con la Magia; las relaciones son distantes pero no necesariamente hostiles. Por su gran poder, los soberanos del Reino de la Magia se asocian a menudo con el pecado de la Soberbia y, en ocasiones, fomentan una adoración sacrílega de sí mismos o de sus auras. Por estas razones, lo Divino procura recordar al Reino de la Magia la humildad, restringiendo su poder en las zonas sagradas."
+    },
+    {
+     "c" : "Feérico"
+    },
+    {
+     "p" : "Arcadia y sus habitantes no son sino un pálido reflejo de la luz del cielo, o de la chispa divina de la humanidad. Por eso no existe un antagonismo esencial entre el Reino Divino y el Reino feérico, aunque las hadas tienden a rehuir las manifestaciones de lo divino, pues la naturaleza dependiente de los seres feéricos no soporta bien la luz radiante de la verdad del Cielo. Algunos seres feéricos ansían culto y veneración, y lo Divino se opone a esa práctica."
+    },
+    {
+     "p" : "Más que con el Reino de la Magia, es probable que los agentes de lo Divino entren en conflicto con aspectos de lo feérico, sencillamente porque muchas de sus actividades llevan a la gente a cometer pecado. Algunos seres feéricos se han habituado al Dominio y residen en iglesias y sinagogas; esas hadas caminan por una línea muy fina entre ayudar a los fieles y hacer travesuras, de modo que no den la alarma a sus guardianes angélicos."
+    },
+    {
+     "c" : "Infernal"
+    },
+    {
+     "p" : "El conflicto entre el Cielo y el Infierno es eterno e implacable. Las fuerzas diabólicas del Diablo son los enemigos más inflexibles de lo Divino, y buscan sin cesar derrocar el Trono de Dios y hundir el mundo creado en la oscuridad eterna."
+    },
+    {
+     "p" : "Los ángeles patrullan sin piedad las zonas cubiertas por el Dominio en busca de influencia demoníaca, mientras que los santos y los hechiceros sagrados desafían a los siervos del Infierno y deshacen sus intrigas diabólicas. Son las huestes merodeadoras de Satanás aquello de que más se ocupa la Hueste Celestial, aparte de la salvación de las almas."
+    },
+    {
+     "caja" : "Relaciones entre lo divino y lo hermético",
+     "p" : [
+      "Los magi herméticos sabios son plenamente conscientes de que, si lo Divino quisiera, podría destruir a toda la Orden. Por ello, la Orden de Hermes procura mantener relaciones cordiales, o incluso amistosas, con los diversos representantes terrenales del Cielo. Esto lo llevan a cabo sobre todo la Casa Jerbiton y la Casa Guernicus, cuyos miembros y alianzas tratan con regularidad a altos cargos de la Iglesia, tanto en Oriente como en Occidente. La Orden ha tenido un contacto menos amistoso con el islam, en gran parte por la educación cristiana de la mayoría de sus miembros y de los cruzados de Flambeau y Tytalus.",
+      "Los magi de Iberia y de Provenza son los únicos herméticos que mantienen intercambios regulares con los hechiceros y cabalistas judíos y, tras un breve estallido de hostilidades (cuando la Orden intentó obligar a una camarilla de rabinos cabalistas de Barcelona a unirse a ella o morir), existe ahora un tratado de no agresión entre la Orden de Hermes y las comunidades judías de Europa Mítica.",
+      "La mayoría de los herméticos entiende y sabe poco de las capacidades, los poderes o los objetivos de lo Divino. Muchos desdeñan a la Iglesia y a sus sacerdotes. ¿Para qué temer al Dominio cuando se puede vivir siglos, invocar tormentas y arrojar lanzas de fuego? La mayoría apenas piensa en el Reino Divino, tan lejos como están del tañido de las campanas de las iglesias o de la llamada a la oración.",
+      "Los santos son lo bastante raros como para que pocos magi lleguen a encontrarse con uno, y la mayor parte de la actividad hermética tiene lugar lejos del Dominio. Solo los magos que combaten demonios o pasan largo tiempo en ciudades o cerca de lugares sagrados tienen probabilidad de toparse con un ángel o un siervo divino, en cuyo caso pueden agradecer su ayuda y su consejo."
+     ]
+    }
+   ],
+   "n" : "El reino divino y los otros reinos"
+  },
+  {
+   "pags" : "6",
+   "id" : "a-historias",
+   "bloques" : [
+    {
+     "h" : "Usar lo Divino en las historias"
+    },
+    {
+     "p" : "Aunque el Reino Divino es, sencillamente, la fuerza más poderosa de Europa Mítica, conviene evitar la tentación de usar a sus agentes para abrumar a los personajes. Al fin y al cabo, lo Divino es sutil además de grandioso."
+    },
+    {
+     "p" : "En Ars Magica, Dios no es una deidad caprichosa ni impulsiva, sino un ser de insondable majestad espiritual y propósito misterioso. Cada acto Divino se hace con un fin concreto. Reducir el sagrado misterio del Reino Divino a una serie de meras tiradas de dados y fórmulas es privar a tus historias de su esencia."
+    },
+    {
+     "p" : "En definitiva, Dios quiere lo mejor para tu saga. No te sientas limitado en tu representación de lo Divino por ceñirte rígidamente a lo que figura en este libro. Deja que tu instinto te guíe para lograr que tus historias sean satisfactorias y divertidas."
+    },
+    {
+     "c" : "Lo Divino como recurso argumental"
+    },
+    {
+     "p" : "Los santos y los ángeles son excelentes recursos argumentales. Como fuerza misteriosa e inescrutable, lo Divino puede ayudar o estorbar por igual a la alianza y a los personajes de los jugadores. Un ángel podría aparecer para pedir ayuda en la protección de un lugar sagrado o de un noble cercanos frente a la manipulación infernal o la de algún ser feérico malicioso. De este modo, lo Divino puede intervenir en una historia de cualquier temática y no tiene por qué abrumar un enfoque mágico o feérico."
+    },
+    {
+     "p" : "A lo largo de este libro hay numerosos ganchos argumentales dispersos sobre cómo incorporar lo Divino a tu saga."
+    },
+    {
+     "p" : "Recuerda que lo Divino busca elevar y redimir a la humanidad, y esto puede implicar un castigo amoroso, además de ayuda material directa o peticiones de auxilio contra el pecado."
+    },
+    {
+     "c" : "Lo Divino como eje de la saga"
+    },
+    {
+     "p" : "Si lo Divino es el eje de la saga, la mayoría de los personajes deberían estar alineados de algún modo con el Reino Divino, ya sea porque todos interpretan a magos santos o porque tienen una Virtud divina. Una saga así giraría muy probablemente en torno al conflicto del Cielo con el Infierno, con las fuerzas diabólicas como principales antagonistas y adversarios, y con los demás reinos interviniendo solo rara vez. Como lo Divino puede ser mucho más poderoso que los otros reinos, los personajes herméticos pueden quedar relegados a menos que también tengan una conexión con el Reino Divino, como perseguir el objetivo de aprender Magia Sagrada o buscar las perdidas Artes Notorias de Salomón."
+    },
+    {
+     "c" : "Lo Divino incidental"
+    },
+    {
+     "p" : "A menos que la alianza y sus habitantes sean particularmente pecadores, la mayoría de los agentes de lo Divino los dejarán a su aire. Lo Divino se mantiene firmemente en sus propias tierras —en torno a ciudades, aldeas y lugares sagrados—, mientras las hadas juegan en los bosques y los magi combaten con los elementos en las lindes de la civilización. En esta opción, lo Divino solo entra en la historia cuando los personajes lo buscan; la guerra entre el Cielo y el Infierno es en gran medida irrelevante y solo entra en juego cuando los personajes actúan directamente en su dominio, por ejemplo magi soberbios que lanzan hechizos en una catedral o que arrojan una Bola de llama abismal al imán de una mezquita. Incluso en este escenario, lo Divino no es necesariamente hostil a la magia, pero protege a su rebaño."
+    }
+   ],
+   "n" : "Usar lo divino en las historias"
+  },
+  {
+   "pags" : "6",
+   "id" : "a-estructura",
+   "n" : "La estructura del libro",
+   "bloques" : [
+    {
+     "h" : "La estructura de este libro"
+    },
+    {
+     "p" : "The Divine se ha organizado de modo que tenga más sentido si se lee de principio a fin. Primero se tratan las mecánicas, y a continuación el trasfondo y el escenario. El material se divide en dos partes, Lux Dei («la luz de Dios») y Domus Dei («las casas de Dios»). La primera se ocupa de nuevas reglas e ideas pensadas para arrojar luz sobre el funcionamiento de lo Divino en tu saga de Ars Magica, y la segunda contiene información de ambientación para ayudarte a desarrollar historias sobre lo divino en Europa Mítica y a participar en ellas."
+    },
+    {
+     "c" : "Lux Dei: la luz de Dios"
+    },
+    {
+     "p" : "Capítulo 2: El Cielo y la Tierra desarrolla el Dominio y otras auras sagradas, y explora los secretos de las regiones divinas. También describe a los seres celestiales que sirven a la Divinidad —los ángeles— y a otras criaturas celestes que habitan los reinos empíreos."
+    },
+    {
+     "p" : "Capítulo 3: Bendecidos por Dios trata de los personajes santos, incluidos sus poderes sobrenaturales y su influencia espiritual. Incluye nuevas Virtudes y Defectos, ideas para usar la Fe Verdadera y los puntos de Fe, y un modo de que los magi herméticos concilien su poder con el Dominio mediante el secreto de la Magia Sagrada."
+    },
+    {
+     "c" : "Domus Dei: las casas de Dios"
+    },
+    {
+     "p" : "Capítulo 4: Cristianismo mítico desarrolla la Iglesia y sus representantes, los monjes y los frailes, los herejes y las herejías, y la división entre Oriente y Occidente. Incluye ideas para incorporar al juego los ritos de la Iglesia, entre ellos los sacramentos, el exorcismo y la invocación de santos, y dos tipos de personaje de clausura con poderes cristianos. Termina con los antiguos ritos del Arte Notoria del rey Salomón, un camino hacia la sabiduría sagrada para personajes Dotados."
+    },
+    {
+     "p" : "Capítulo 5: Islam mítico explora la fe musulmana a través de la historia, las creencias y las prácticas de sus seguidores. Contiene apartados sobre la ley islámica y sobre los seres sagrados que habitan las tierras y las leyendas musulmanas. Incluye variantes del islam, desde la meditación extática de los sufíes y su visión, de inspiración divina, del reino de Dios, hasta los zoroastrianos y su batalla contra el mal mediante una antigua magia sagrada."
+    },
+    {
+     "p" : "Capítulo 6: Judaísmo mítico presenta información sobre la condición de los judíos en la Edad Media, sobre las escuelas y las sinagogas judías, y explica cómo interpretar las leyes de las escrituras en el contexto del escenario de juego. También habla de una secta judía separada llamada los caraítas, de los Baal Shem que dominan los nombres de Dios y de los grandes misterios de la Cábala, que han empezado a difundirse entre los judíos de Europa Mítica."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "n" : "Capítulo dos"
+    },
+    {
+     "h" : "El Cielo y la Tierra"
+    },
+    {
+     "p" : "En el principio creó Dios los cielos y la tierra."
+    },
+    {
+     "n" : "Génesis 1.1"
+    },
+    {
+     "p" : "El Reino Divino es un lugar de verdad sin fin, incorruptible y perfecto en todos los aspectos, la primera creación y el primer bien. En medio de ese esplendor reside el Cielo, con los ángeles, los santos y todos los fieles adoradores de Dios. El Reino Divino, también llamado el verdadero Empíreo, es la «llama de las llamas» de la que toda cosa divina enciende su luz. Aunque está separado de Dios, pues fue creado por Él, el Reino Divino participa de Su esencia en virtud de su santidad."
+    },
+    {
+     "p" : "Del Reino Divino emana sobre la tierra y por toda ella el aura divina, la luz centelleante del cielo concedida a los fieles. Las auras divinas se manifiestan casi siempre en presencia de una comunidad de creyentes (el Dominio) o en lugares particularmente sagrados no vinculados al culto (los empíreos). Las auras divinas son las más prolíficas de todas las auras y aquellas con las que es más probable que entre en contacto la gente corriente."
+    },
+    {
+     "p" : "Aunque es el aura más poderosa —porque deriva de la autoridad sagrada de Dios—, el aura divina es variable en intensidad. Su mutabilidad deriva de su relación con los fieles a quienes está destinada a nutrir y proteger: cuanto más numeroso o más fiel es el rebaño, más potentes son sus efectos. También la afecta el paso del tiempo: mengua de noche y crece en los días santos y las festividades."
+    },
+    {
+     "p" : "Las auras empíreas suelen manifestarse como esferas que emanan de un punto fijo, mientras que un aura del Dominio se extiende para cubrir el área habitada por los fieles. Nadie sabe con certeza por qué adoptan estas formas, aunque los eruditos herméticos imaginan que es porque la esfera es la más perfecta de las formas y porque el Dominio está destinado a proteger a los adoradores de Dios. Cuando nacen de una fuente inusual, o chocan contra otra aura, las auras divinas pueden tener formas extrañas. Aunque el Dominio puede variar en intensidad, esto no refleja una falta de poder del Reino Divino, que permanece en todo momento inalterado por su emanación sobre la esfera sublunar."
+    },
+    {
+     "p" : "El Dominio es la forma más común de aura divina, pues es el resplandor de la soberanía y la protección de Dios a través de Sus seguidores. El islam, el judaísmo y el cristianismo tienen todos el Dominio, que es indiferenciado en su efecto, aunque cada religión lo provoca de modo distinto. Las confesiones heréticas, como el catarismo o el gnosticismo, también pueden tener un Dominio, al igual que otras religiones monoteístas como el mandeísmo o el zoroastrismo. Las religiones paganas, como las de la Roma imperial o los panteones bárbaros de celtas y eslavos, estaban en su mayor parte dentro de auras feéricas o mágicas."
+    },
+    {
+     "p" : "Un aura empírea es un aura divina intacta por los asuntos del mundo. Se distingue del Dominio solo por su fuente, que suele ser una reliquia o la morada de una poderosa criatura divina."
+    },
+    {
+     "p" : [
+      "Según los cabalistas judíos y ciertos teóricos herméticos, hay cuatro etapas de emanación desde el Reino Divino, conocidas por Isaías 43:7: «Todo aquel que es llamado por Mi nombre, para Mi Gloria [Atzilut], lo he Creado [Beriyah], lo he Formado [Yetzirah] y lo he Hecho [Asiyah]». A medida que la luz de Dios se extiende por la creación, su naturaleza se transforma y se convierte en los reinos sobrenaturales.",
+      "El reino más alto es Atzilut (Emanación), el Reino Divino eterno e inmutable. El siguiente reino es Beriyah (Creación), que los magi herméticos asocian con el Reino de la Magia, la primera separación del Cielo. Justo por encima del mundo material está Yetzirah (Formación), que se considera Arcadia o el Mundo Invisible de ángeles, fantasmas, espíritus y elementales. Por último, Asiyah (Acción) es el mundo mundano en el que existen el mundo y todo el universo material. El Reino Infernal no es un reino por sí mismo, sino un descenso aún mayor desde la Luz, una Oscuridad preternatural casi absoluta conocida como sitra ahra («el otro lado»), que tiene un Árbol rival crecido a partir de las cáscaras («qlippot») de las creaciones anteriores, cuando Adán comió del Árbol del Conocimiento."
+     ],
+     "caja" : "Los cuatro mundos"
+    }
+   ],
+   "n" : "Cielo y tierra: el aura divina",
+   "pags" : "7",
+   "id" : "a-aura-div"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Auras divinas en juego"
+    },
+    {
+     "p" : "Encontrarse con un aura divina es rozar lo divino y participar de su santidad. Sencillamente, no hay experiencia terrenal comparable al resplandor de un aura divina."
+    },
+    {
+     "p" : "El Dominio está presente entre un grupo de fieles devotos. Impregna a las gentes de Europa Mítica, une a las comunidades y satura sus almas de pureza sagrada. El efecto del Dominio es a la vez sutil y abrumador, con una diferencia marcada al pasar de un Dominio moderado a uno poderoso. Un peregrino que se detiene en el umbral de una catedral puede sentir un sentimiento de asombro y esperanza, pero una vez que se sitúa ante el altar, todo sentido de sí mismo queda superado por una experiencia casi mística de sentirse atraído a abrazar lo Divino."
+    },
+    {
+     "p" : "Un aura empírea es la manifestación del Reino Divino separada del culto. Es participar en un lugar o una cosa de santidad, la cualidad más universal de Dios. Las auras empíreas se encuentran sobre todo en lugares sagrados que no están necesariamente vinculados al culto, o irradian de poderosas criaturas divinas o de santos. Es un aura divina más primordial que el Dominio."
+    },
+    {
+     "p" : "Experimentar un aura divina poderosa es una vivencia que cambia la vida, tanto de fieles como de pecadores, pues toca directamente el alma. Aunque la gente siempre se ve profundamente afectada por las auras divinas, no es consciente de inmediato de estar dentro de una (a menos que tenga una Virtud adecuada). Un mago hermético que entre en un Dominio poderoso puede notar poco a poco un dolor en las manos, falta de aliento o incertidumbre sobre la eficacia de su destreza mágica. Las auras divinas también pueden inspirar Rasgos de Personalidad en quienes están dentro de ellas (para más información, véase Bendecidos por Dios, Influencia Santa)."
+    },
+    {
+     "c" : "Reacción mundana ante lo Divino"
+    },
+    {
+     "p" : "Un personaje piadoso que entra en un aura divina se llena de sentimientos positivos dirigidos hacia Dios. A medida que el aura aumenta en intensidad, esos sentimientos pueden vencer el sentido de sí mismo del personaje. El propósito de las auras divinas es glorificar a Dios, de modo que las emociones y las sensaciones espirituales que provoca un aura divina tienden a ser, por ejemplo, el amor desinteresado, el asombro y la maravilla."
+    },
+    {
+     "p" : "La mayoría de los habitantes de Europa Mítica, aunque no sean impíos, han estado expuestos a las auras divinas desde jóvenes."
+    },
+    {
+     "p" : "Aunque nunca se deja de ser sensible a lo Divino, la experiencia puede no ser tan profunda como lo es para los verdaderamente piadosos. Así, un personaje sin rasgos sagrados significativos puede sentir asombro al ver el interior de una catedral o una mezquita, pero puede no sentir intensos sentimientos de amor o devoción."
+    },
+    {
+     "p" : "Los personajes particularmente pecadores (como los que tienen Rasgos de Personalidad malvados, descritos en el capítulo Bendecidos por Dios) sienten el aguijón de su conciencia culpable al entrar en un aura divina. En niveles bajos pueden sentirse inquietos, conscientes de que alguien conoce sus actividades o pensamientos pecaminosos. Un aura divina de nivel alto puede llenar a un personaje pecador de un abrumador sentimiento de culpa y remordimiento, o de miedo al castigo. Muchos pecadores graves se han derrumbado y han confesado ante el altar de la catedral. En las sedes del poder del Dominio, como la basílica de San Pedro en Roma o la gran mezquita de La Meca, son pocos los que permanecen en estado de pecado mortal constante o voluntario."
+    },
+    {
+     "p" : "Algunas personas pueden verse desbordadas por un aura divina poderosa y experimentar un estado temporal de intensa piedad en el que quedan totalmente embriagadas por la experiencia mística de lo Divino. Esto es más habitual al visitar lugares de peregrinación, como el Muro de las Lamentaciones de Jerusalén, la iglesia del Santo Sepulcro y la Cúpula de la Roca, y durante periodos sagrados como la Pascua o el Ramadán."
+    },
+    {
+     "p" : "Durante ese tiempo se sentirán embriagadas y obsesionadas con un lugar sagrado, una reliquia o una figura concretos. Al cabo de unos días sienten poco a poco la necesidad de estar a solas con Dios, son cada vez más sensibles al pecado y al vicio, y notan la necesidad de purificarse constantemente."
+    },
+    {
+     "p" : "Los Dominios de distintas religiones, como el cristianismo, el islam o el judaísmo, u otras como el zoroastrismo, el catarismo o el gnosticismo, no tienen efectos de juego diferentes. Cómo afecta el Dominio a una persona lo determina el individuo, no la religión que sostiene el Dominio. Un obispo que entrase en una mezquita sentiría la misma sensación espiritual que si entrase en una catedral, una sinagoga o un templo del fuego de los magoi."
+    },
+    {
+     "c" : "Reacción mágica ante lo Divino"
+    },
+    {
+     "p" : "Al exponerse a un aura divina, los Dotados sienten su poder mágico zarandeado como la llama de una vela en un viento fuerte, o sufren dolores de cabeza, dolor en las partes del cuerpo que la magia suele afectar o mal genio. Lo más importante es que la soberbia de los magos herméticos (y de otros poderosos practicantes y seres mágicos) queda cuestionada en un aura divina. Bajo la mirada de lo Divino, el poder del Don se siente reducido a una mera chispa tenue."
+    },
+    {
+     "p" : "A pesar de este aparente desagrado celestial, los magi aún pueden experimentar emociones positivas dentro de un aura divina, como una euforia mayor que la emoción que provoca el uso de la magia, o una sensación de introspección reverente semejante a un suceso de Crepúsculo positivo. Aunque les palpiten las manos y les titilen los Dones, algunos magi pueden sentir que sus esfuerzos cobran una perspectiva o un sentido sobrenaturales al estar ante un altar."
+    },
+    {
+     "p" : "Las criaturas mágicas también se sienten disminuidas en un aura divina; acostumbradas a ser seres poderosos con grandes poderes, reciben un recordatorio no deseado de que en el Reino Divino residen seres aún mayores que ellas."
+    },
+    {
+     "c" : "Reacción feérica ante lo Divino"
+    },
+    {
+     "p" : "La mayoría de las hadas encuentran lo Divino desafiante y perturbador. La luz de la verdad que se halla dentro de las auras divinas hace que los seres feéricos sientan como si sus glamures e ilusiones hubieran sido arrancados, y la presencia sensible del bien supremo puede hacerles cuestionar el propósito de su existencia. Con todo, lo Divino es acogedor, y ofrece verdad en lugar de engaño —una honestidad profunda, más radiante que el glamur más brillante—, en la que algunos seres feéricos encuentran consuelo."
+    },
+    {
+     "c" : "Reacción infernal ante lo Divino"
+    },
+    {
+     "p" : "El odio y el miedo caracterizan la opinión infernal sobre las auras divinas. La luz, la verdad y el amor que saturan las auras divinas golpean directamente contra la esencia de los seres infernales, e intensas sensaciones de espanto y de aborrecimiento de sí mismos llenan a los diabolistas y a los afiliados al Infierno. Pese a ello, los diablos y los infernalistas son expertos en ocultar sus verdaderos sentimientos y rara vez muestran lo que puedan estar experimentando. Los demonios son las criaturas de los reinos no divinos con más probabilidad de visitar un aura divina, para tentar, corromper y extender la maldad."
+    }
+   ],
+   "n" : "Auras divinas en juego",
+   "pags" : "7-9",
+   "id" : "a-aura-juego"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Los siete cielos"
+    },
+    {
+     "p" : "Y de allí aquellos hombres me tomaron y me llevaron al sexto cielo, y allí vi siete huestes de ángeles, muy brillantes y muy gloriosos, con sus rostros resplandeciendo más que el resplandor del sol, centelleantes, y no hay diferencia en sus rostros, ni en su conducta, ni en su manera de vestir; y estos disponen los órdenes, y aprenden el curso de las estrellas, y la mudanza de la luna, y la revolución del sol, y el buen gobierno del mundo."
+    },
+    {
+     "n" : "I Henoc 19:1"
+    },
+    {
+     "p" : "Los Salones del Cielo, como su Hueste, están estratificados en siete grandes mansiones celestiales, conocidas como los Siete Cielos. Sobre estos Cielos gobiernan los Príncipes angélicos, los arcángeles."
+    },
+    {
+     "p" : "Shamayim: El más bajo de los Cielos, el Primer Cielo, es la morada de las estrellas etéreas, cada una custodiada por un ángel. Gabriel gobierna Shamayim, una tierra llena de árboles gloriosos y ricas cosechas."
+    },
+    {
+     "p" : "Raqia: El Segundo Cielo aprisiona a muchos ángeles malvados que aún no han sido arrojados al Infierno y está gobernado por Rafael, Galizur y Zachariel. En Raqia están también los planetas."
+    },
+    {
+     "p" : "Shehaqin: Shehaqin está gobernado por Jabniel, Rabacyl y Dalquiel, y por el arcángel Anahel. En el Tercer Cielo se encuentra ahora el Jardín del Edén y crece el Árbol de la Vida (de este árbol vino el maná que socorrió a los hijos de Israel)."
+    },
+    {
+     "p" : "Machonon: En el Cuarto Cielo se hallan la Ciudad de Cristo y la Jerusalén celestial, gobernadas por Miguel. Aquí se encuentra también Sandalphon, ángel de las lágrimas."
+    },
+    {
+     "p" : "Mathey: El verdadero Empíreo y hogar de los Ángeles Vengadores, el Quinto Cielo es la morada de Metatrón y está gobernado por Shatqiel. Es un gran vacío lleno de fuego y humo."
+    },
+    {
+     "p" : "Zebul: El Sexto Cielo es un lugar de tormentas heladas y palacios angélicos cubiertos de nieve, hogar de querubines y fénix. Zachiel y Sabath son los gobernantes de Zebul."
+    },
+    {
+     "p" : "Araboth: El Séptimo Cielo es la morada de los Ángeles del Juicio, los serafines, los querubines y los tronos, y lo gobierna Cassiel. Araboth es lo más cercano a Dios mismo que hay en la creación, y es el lugar donde se encuentra Su Trono."
+    }
+   ],
+   "n" : "Los siete cielos",
+   "pags" : "8",
+   "id" : "a-cielos"
+  },
+  {
+   "pags" : "9-11",
+   "id" : "a-dominion",
+   "n" : "El Dominion: fuerza y alcance",
+   "bloques" : [
+    {
+     "h" : "El Dominio"
+    },
+    {
+     "p" : "Mas la misericordia del Señor es desde la eternidad y hasta la eternidad sobre los que le temen, y su justicia sobre los hijos de los hijos; sobre los que guardan su pacto, y los que se acuerdan de sus mandamientos para ponerlos por obra. El Señor estableció en los cielos su trono, y su reino domina sobre todos."
+    },
+    {
+     "n" : "Salmos 103:17-19"
+    },
+    {
+     "p" : "En lo fundamental, el Dominio es un aura mundana con un propósito mundano. Es el Reino de Dios en la Tierra. Fue el Dominio el que ahuyentó o venció a las demás auras de Europa Mítica en los siglos posteriores a Cristo. Dondequiera que surgía una comunidad de cristianos, el Dominio la seguía, creciendo con rapidez en solo unas pocas generaciones hasta rozar las antiguas auras de los grandes templos de Grecia y Roma y las venerables auras feéricas de los densos bosques de Europa Mítica. Solo el Oriente Próximo había conocido un Dominio como el de los cristianos, pues era el hogar del judaísmo y de los ardientes zoroastrianos persas. La súbita expansión del islam en el siglo VII vio también el crecimiento del Dominio, que se extendía con la llamada a la oración."
+    },
+    {
+     "p" : "El Dominio es el aura divina manifestada para los fieles de Dios y en torno a ellos. No existe sin un cuerpo de adoradores. Brota de las casas terrenales de Dios, las iglesias, las mezquitas y las sinagogas; crece y mengua en ciertos momentos; y se desvanece cuando ya no se rinde culto. Por qué ocurre así es un misterio, pero parece que la intensidad del Dominio está íntimamente ligada a la soberanía de Dios sobre sus seguidores y a la creencia de estos en Él."
+    },
+    {
+     "c" : "Poder del Dominio"
+    },
+    {
+     "p" : "Como se expone en la página 183 de la quinta edición de Ars Magica, las auras varían en poder de 1 a 10. El poder del Dominio irradia desde la iglesia o el lugar de culto de una comunidad (mezquita o sinagoga), donde es más fuerte, hasta el borde de la comunidad, donde es más débil. Como regla general, el Dominio se extiende desde el altar, desde donde se entona el salat o desde los rollos de la Torá, hasta donde alcanza a oírse el tañido de las campanas de la iglesia, la llamada a la oración o la recitación de la Torá, hasta que topa con otra aura más fuerte o llega al límite de la comunidad."
+    },
+    {
+     "p" : "El poder del Dominio dentro de una zona dada variará. Dentro de una iglesia pequeña, por ejemplo, tiene su nivel de aura más fuerte, de 5, en el altar. Este desciende a 4 por toda la iglesia, hasta el umbral del edificio, y la tierra y el cementerio que rodean la iglesia tienen un aura del Dominio de 3. En las iglesias o los lugares de culto grandes puede haber varias zonas con niveles de aura altos y bajos, como en la iglesia de la Santa Sabiduría de Constantinopla —la mayor iglesia de la cristiandad—, donde los numerosos altares, reliquias e iconos hacen que el Dominio varíe entre cinco y, en los lugares más sagrados dentro de este lugar sagrado, 10."
+    },
+    {
+     "p" : "En una ciudad, la mayoría de las viviendas estaría bajo un Dominio de nivel 3, con las zonas de vicio y pecado teniendo un Dominio menor (o incluso ninguno), y las zonas particularmente piadosas, como las próximas a la iglesia o al monasterio, con un Dominio de cuatro. En las afueras de la ciudad el Dominio descendería a dos, y tras unas horas de camino por los campos de la ciudad (suponiendo que el área estuviera habitada por cristianos) el Dominio sería solo de uno. Las iglesias, las mezquitas y las sinagogas suelen tener los Dominios más altos de Europa Mítica. Las ciudades, las villas y las aldeas rara vez tienen niveles de Dominio superiores a 3."
+    },
+    {
+     "p" : "Como otra guía, el Dominio suele ser más fuerte allí donde la gente se reúne a rendir culto en un lugar consagrado (aura 4), con las viviendas de los fieles protegidas por la siguiente aura más fuerte (aura 3), y los lugares de trabajo de los fieles recibiendo el último nivel de Dominio (aura 1 o 2)."
+    },
+    {
+     "caja" : "Ejemplos de poder del Dominio",
+     "p" : [
+      "A continuación se ofrece una guía rápida para determinar la intensidad del Dominio en una zona dada. De noche, réstale uno al nivel, y súmale uno en los días santos (por ejemplo, los domingos). Las mezquitas y las sinagogas de importancia equivalente a la de una iglesia tienen el nivel de Dominio equivalente."
+     ]
+    },
+    {
+     "tabla" : {
+      "filas" : [
+       [
+        "Zona rural",
+        "1"
+       ],
+       [
+        "Villa o fortificación",
+        "2"
+       ],
+       [
+        "Ciudad",
+        "3"
+       ],
+       [
+        "Terreno consagrado",
+        "3-5"
+       ],
+       [
+        "Iglesia pequeña",
+        "4"
+       ],
+       [
+        "Iglesia grande o catedral",
+        "5"
+       ],
+       [
+        "Lugar de peregrinación o veneración",
+        "4-8"
+       ],
+       [
+        "Basílica de San Pedro, iglesia de la Santa Sabiduría, Cúpula de la Roca, monte Sinaí",
+        "5-10"
+       ]
+      ],
+      "t" : "Ejemplos de poder del Dominio",
+      "cab" : [
+       "Zona",
+       "Nivel del aura"
+      ]
+     }
+    },
+    {
+     "caja" : "¿Quién tiene el Dominio?",
+     "p" : [
+      "El Dominio se manifiesta dondequiera que los fieles se reúnen para adorar al creador y sustentador de todas las cosas, sea cual sea su credo, doctrina o escritura. Las tres religiones del Libro (el cristianismo, el islam y el judaísmo) están protegidas por un Dominio. También lo están las comunidades de los cátaros del sur de Francia, los mandeos de Irán, los zoroastrianos de Persia y los herejes de las tres grandes religiones, siempre que la adoración se dirija solo a Dios, aunque esa herejía suele causar un cisma (véase Bendecidos por Dios, Influencia Santa)."
+     ]
+    },
+    {
+     "c" : "Auras en conflicto"
+    },
+    {
+     "p" : "Más que otras auras, el Dominio choca y desafía con regularidad a las auras de otros reinos. Durante la expansión del cristianismo, del islam y del reino de Israel, el Dominio limitó con las auras de la Magia y de lo feérico y presionó contra ellas. Por el propósito y la naturaleza del Dominio, cuando se trata de influir en una zona con el aura de otro reino de igual intensidad, el Dominio se impone al aura contraria; un aura más poderosa, en cambio, sí vencerá al Dominio."
+    },
+    {
+     "p" : "Exempla Gratia: Se construye una iglesia con un Dominio de nivel 4 sobre un antiguo templo pagano de Pan con un aura feérica de 4. El Dominio predominará durante el día. De noche (cuando el Dominio baja a 3) y en los días sagrados de Pan (cuando el aura feérica sube a 5), emerge el aura feérica."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "c" : "Crear un aura del Dominio"
+    },
+    {
+     "p" : "Las auras del Dominio no brotan espontáneamente. Son el resultado de una comunidad de fieles que se reúne para rendir culto. Para crear un aura del Dominio se necesitan tres cosas: un celebrante, un altar consagrado (o algo similar, como los rollos de la Torá y la lámpara de la menorá, o la recitación del Corán) y una congregación. El celebrante debe realizar un rito del Dominio, tras el cual el Dominio comienza a emanar del altar para proteger a la congregación reunida."
+    },
+    {
+     "p" : "Un celebrante debe tener una Virtud Social adecuada (Sacerdote, Rabino o ’Alim, por ejemplo) y una puntuación de 2 o más en la Habilidad Teología o Conocimiento del Dominio. Debe reunir a una congregación de al menos diez creyentes en un lugar consagrado, donde se realiza el ritual apropiado (la Misa en el caso del cristianismo)."
+    },
+    {
+     "p" : "Para que un lugar cristiano quede consagrado, debe ser bendecido por el celebrante o estar construido sobre las reliquias de un santo. Desde el siglo VIII, la Iglesia tiene una fórmula particular para la consagración de un altar, en la que las reliquias se depositan ceremonialmente bajo el altar de la iglesia. Para el judaísmo y el islam basta con que la zona sea bendecida."
+    },
+    {
+     "p" : "Para realizar correctamente un rito del Dominio, el celebrante debe hacer una tirada de dado de estrés y sumarle su Comunicación + Teología (o Conocimiento del Dominio) contra un Factor de Dificultad de 6."
+    },
+    {
+     "f" : "RITO DEL DOMINIO: Comunicación + Teología (o Conocimiento del Dominio) + dado de estrés contra Factor de Dificultad 6"
+    },
+    {
+     "p" : "Los ritos del Dominio realizados con éxito pueden hacer una de dos cosas: consagrar una zona o permitir que el Dominio entre en un lugar. Para realizar la segunda función hay que haber logrado antes la primera; así, para crear un Dominio deben hacerse dos tiradas. No es necesario que la misma persona realice ambos ritos, pero deben realizarse dos ritos del Dominio en una zona para que un Dominio se manifieste."
+    },
+    {
+     "p" : "Tras un segundo rito del Dominio exitoso, se crea un aura del Dominio de nivel 3 al final del oficio, que irradiará hasta donde se oigan las oraciones de la congregación o pueda verse el terreno consagrado. El Dominio perdurará mientras la congregación se reúna y siga rindiendo culto, en general al menos una vez por semana. Pasado un año, si la congregación sigue rindiendo culto cada semana (o con regularidad), el Dominio crece a cuatro; tras una década, el Dominio puede crecer a cinco si la congregación es numerosa y la iglesia es importante y de amplio alcance."
+    },
+    {
+     "p" : "Si un lugar deja de ser un sitio de culto, el Dominio empieza a desvanecerse. En general, el tiempo que tarda en desvanecerse es el mismo durante el cual el lugar fue un sitio de culto regular. Así, si una iglesia se consagrase en lo salvaje, se usase seis meses y luego se abandonase, el Dominio bajaría a cero a lo largo de otros seis meses. En cambio, la basílica de Letrán de Roma ha sido un centro de culto desde hace al menos 900 años, de modo que ni siquiera en una saga de larga duración bajará su Dominio. La caída del aura es constante, de modo que en el primer ejemplo el aura bajaría de cuatro a tres a las seis semanas, a dos a los tres meses, a uno a los cuatro meses y medio, y a cero a los seis meses."
+    },
+    {
+     "p" : "Una pifia en esta tirada puede acarrear Informidad, el desagrado divino o atraer la atención de seres infernales."
+    },
+    {
+     "p" : "Los niveles de Dominio superiores a cinco se logran mediante objetos extremadamente sagrados o las reliquias de santos particularmente ejemplares, que deben tener más de cinco puntos de Fe. El Dominio aumenta en uno por cada punto de Fe que la reliquia posea por encima de cinco."
+    },
+    {
+     "p" : "El Dominio se extenderá también para rodear las viviendas de la congregación, con un nivel de 3, y sus lugares de trabajo (si están en una zona distinta, como los campos o fuera de una población), con un nivel de 2 o 1."
+    },
+    {
+     "caja" : "El Santo de los Santos",
+     "p" : [
+      "Aparte del Dominio, la santidad de la Eucaristía es la siguiente manifestación más ubicua de lo sagrado en Europa Mítica. La Acción de Gracias (eucharistia) es el Sacrificio de la Misa en el que Jesús está verdaderamente presente en el agua y el vino. En la Eucaristía están verdadera y sustancialmente presentes el Cuerpo y la Sangre del Dios-Hombre Cristo para alimento del alma, en razón de la transubstanciación del pan y del vino, que contienen además el sacrificio incruento del Nuevo Testamento.",
+      "Dentro de la Iglesia de Occidente se están afinando las opiniones —a la luz del Concilio de Calcedonia— sobre si Cristo Hombre está o no presente en la Eucaristía. Es evidente que el Cristo divino es omnipresente y se manifiesta en la oblea y el vino, pero no hay una posición clara sobre si el hecho de que Cristo Hombre sea ubicuo en la Eucaristía niega la ortodoxia calcedoniana de que Cristo fue «verdaderamente hombre… sin cambio». ¿Cómo puede un hombre verdaderamente humano dividirse en pedazos y distribuirse por el mundo? Esta cuestión aún no se ha resuelto.",
+      "En Europa Mítica, la oblea y el vino de la comunión se cuentan entre los objetos más sagrados, pues son verdaderamente la sangre y el cuerpo de Cristo, la Palabra de Dios. La sustancia de la oblea y del vino es sustituida milagrosamente por la de Cristo cada vez que el sacerdote pronuncia las palabras de la consagración. La idea de que la transubstanciación es solo alegórica es, en el siglo XIII, relativamente poco común e incluso se considera herética. La piedad popular exige que la congregación presencie este milagro, y se está extendiendo la costumbre de que el sacerdote muestre la Hostia transubstanciada por encima de su cabeza para que pueda ser contemplada.",
+      "En las iglesias cristianas, la Hostia es el foco del culto, por ser la manifestación de Dios Hijo. La Eucaristía irradia un Dominio (no un aura empírea) de cinco hasta el siguiente Viernes Santo; esta aura disminuye en uno cada cinco pasos y desaparece por completo si es profanada de cualquier modo (como si se usa para algún fin supersticioso)."
+     ]
+    },
+    {
+     "p" : [
+      "Construido por los francos en 1103 para vigilar un angosto paso a lo largo de la costa entre Haifa y Acre, Destroit fue tomado por los caballeros templarios a mediados del siglo XII y rebautizado como Athlit. Para llevar a cabo su misión de proteger a los peregrinos que viajan a Jerusalén, los templarios lo están reconstruyendo y ampliando actualmente. Athlit es un lugar apartado del pecado de Acre; sus habitantes y los de sus alrededores son bastante devotos, y esto se refleja en niveles de Dominio algo más altos de lo normal.",
+      "Athlit, el Castillo del Peregrino, se sitúa en la diócesis de Cesarea y está fundado sobre un alto promontorio que domina el mar. En origen una simple torre que impedía que los bandidos atacasen a los peregrinos que viajaban entre Haifa y Acre por el estrecho sendero de la costa, ahora tiene una breve muralla fortificada casi terminada y dos torres más. Durante la construcción se descubrió una muralla antigua que se ha incorporado a la muralla más nueva y pequeña. Las torres miden cien pies de largo, setenta y cinco de ancho y treinta de alto, y entre ellas se extiende una gran muralla. Dentro de las dos grandes torres hay amplias salas abovedadas (donde descansan los peregrinos), una pequeña capilla se sitúa en la torre más cercana al océano, y en el interior se encuentran también suntuosas casas y viviendas para los templarios residentes. Rodean Athlit pesquerías, salinas y viñedos, empresas rentables para los templarios, además de pastos, campos y un pequeño bosque, que producen sanos excedentes incluso en tiempos difíciles.",
+      "La zona que rodea el Castillo del Peregrino —sus pesquerías y viñedos— tiene un nivel de Dominio de 2. Dentro de sus murallas el Dominio sube a 3. El pequeño oratorio del castillo tiene un Dominio de 4 (5 en el altar). A lo largo de la antigua muralla recién descubierta no hay Dominio, pero cualquier otra aura se desvaneció hace mucho."
+     ],
+     "caja" : "Ejemplo de aura del Dominio: Athlit, el Castillo del Peregrino"
+    }
+   ],
+   "n" : "Crear el Dominion; la Eucaristía; Athlit",
+   "id" : "a-dominion-crear",
+   "pags" : "11-12"
+  },
+  {
+   "id" : "a-empireas",
+   "pags" : "12-13",
+   "n" : "Auras empíreas",
+   "bloques" : [
+    {
+     "h" : "Auras empíreas"
+    },
+    {
+     "p" : "Entre ellos había un árbol como ningún otro. Su fragancia superaba toda fragancia, y sus hojas, flores y madera nunca se marchitaban. Su fruto era hermoso, semejante a los dátiles de la palmera. Entonces dije: «¡Qué hermoso es este árbol! Sus hojas son bellas, y sus flores deliciosas a la vista»."
+    },
+    {
+     "n" : "1 Henoc 24:4-5"
+    },
+    {
+     "p" : "Las auras empíreas son menos comunes que el Dominio, pues son manifestaciones del Reino Divino sin la mediación de una congregación. Son más puras que el Dominio y se relacionan con aspectos de Dios que normalmente no encuentran ni consideran Sus adoradores. En la mayoría de los casos se canalizan a través de una poderosa criatura divina, una reliquia o un santo, o en zonas de significado divino no relacionadas con la adoración de Dios. Al encontrarse con un aura empírea, su fuente es su característica más importante. El aura empírea de un ángel desinteresado se sentirá distinta de la del lugar del martirio de un santo, aunque el efecto de juego es el mismo."
+    },
+    {
+     "p" : "Las auras empíreas situadas en lugares y no en torno a personas suelen ser las de zonas habitadas por siervos no humanos de lo divino. La guarida de Lupersus podría ser una madriguera con un aura empírea (baja), suponiendo que permaneciera allí algún tiempo."
+    },
+    {
+     "p" : "En términos de sistema, no hay diferencia entre las auras empíreas y el Dominio. Se distinguen por su fuente y su propósito. Las reliquias depositadas bajo un altar se convierten en el centro del culto mundano y por eso irradian un aura del Dominio en lugar de un aura empírea."
+    },
+    {
+     "c" : "Poder del aura empírea"
+    },
+    {
+     "p" : "Las personas y las reliquias solo irradian un aura empírea cuando tienen cinco o más puntos de Fe (véase Bendecidos por Dios, Fe Verdadera). Un lugar donde haya ocurrido un milagro poderoso, o donde viva una criatura divina, puede quedar bajo un aura empírea."
+    },
+    {
+     "p" : "Las auras empíreas procedentes de milagros tienen un nivel de un punto por cada cinco niveles de milagro por encima de 50. Un milagro de magnitud 50 genera un aura empírea de 1, y un milagro de nivel 65 crea un aura empírea de 4, mientras el efecto del milagro esté presente o siga influyendo en la persona o la zona (obsérvese, no obstante, que el aura empírea es estática y no se mueve). La actividad milagrosa continuada en la zona ayudará a sostener el aura empírea, que se extenderá en una esfera hasta donde alcance el efecto del milagro."
+    },
+    {
+     "p" : "Los lugares donde viven las criaturas divinas también pueden santificarse e irradiar auras empíreas. Si Lupersus, el lobo santo, pasara mucho tiempo (por ejemplo, una estación) en un lugar concreto, ese lugar empezará a desarrollar un aura empírea de 1, que aumenta en uno por cada estación que él pase allí hasta un nivel máximo igual a su Poder Divino dividido entre 10. Como todas las auras empíreas, irradia en una esfera hasta los límites de su morada."
+    },
+    {
+     "p" : [
+      "Cuando el patriarca Henoc fue llevado a ver el cielo y el infierno por dos querubines de fuego, visitó un círculo de montañas en algún lugar de la tierra (muy probablemente en los montes del Cáucaso) donde, sobre el pico más alto, se alzaba un círculo de árboles distintos de cualesquiera otros del mundo. El más espléndido de todos es amado por Dios y a ningún mortal se le permite tocarlo, pues sus raíces están unidas a las del divino Árbol del Mundo, y brotó de una semilla del mayor árbol del Jardín del Edén. Este árbol está custodiado por el arcángel Miguel (véase Ángeles), que se mantiene allí con su espada flamígera hasta que suene la trompeta de Armagedón. En el Día del Juicio el árbol será trasplantado para alzarse ante el templo del Rey eterno, donde sus frutos serán alimento de los elegidos.",
+      "El árbol custodiado por Miguel es una planta sagrada del Jardín del Edén con un Poder Divino de 50. Como ha crecido durante incontables eones, la zona irradia un aura empírea de 5. Los demás árboles que lo rodean son sus retoños. Cada árbol posee un Poder Divino de 5 y, por tanto, no genera auras empíreas propias.",
+      "Aunque Miguel no permitirá que nadie se acerque al árbol mayor ni lo toque, permitirá que los visitantes verdaderamente piadosos de la montaña (los que tengan al menos un punto de Fe, o un Rasgo de Personalidad adecuado, como Pío, con un valor de +3 como mínimo) se acerquen e incluso toquen los árboles menores. A los pecadores y a los no creyentes, Miguel les impide también tocar o acercarse a los árboles menores.",
+      "Consumir el fruto de un árbol menor confiere al personaje el Rasgo de Personalidad Alegre +3 y le permite restar 5 a su siguiente tirada de envejecimiento. Los beneficios de comer el fruto menor no se acumulan, y solo pueden recuperarse (comiendo otro fruto) después de que el personaje sufra una crisis de envejecimiento (véase Ars Magica, quinta edición, Sucesos a largo plazo, Envejecimiento). Plantar la semilla del árbol menor en otro lugar de Europa Mítica producirá un árbol con un Poder Divino de 1, cuyos frutos, al comerlos, crean el Rasgo de Personalidad Alegre +1, o suman +1 al rasgo si ya existe, aunque este efecto solo ocurre la primera vez que se come el fruto."
+     ],
+     "caja" : "Ejemplo de aura empírea: el árbol custodiado por Miguel"
+    }
+   ]
+  },
+  {
+   "n" : "Regiones divinas: las terrestres",
+   "bloques" : [
+    {
+     "h" : "Regiones divinas"
+    },
+    {
+     "p" : "¿No lo sabéis? ¿No lo habéis oído? ¿No se os ha dicho desde el principio? ¿No lo habéis entendido desde los cimientos de la tierra? Él es el que está sentado sobre el círculo de la tierra, cuyos moradores son como langostas; el que extiende los cielos como una cortina, y los despliega como una tienda para morar."
+    },
+    {
+     "n" : "Isaías 40:21-22"
+    },
+    {
+     "p" : "La Biblia y los diversos textos deuterocanónicos relatan historias de regiones divinas: los paraísos sublunares que visitaron santos y profetas. Más que las regiones de otros reinos, las regiones divinas encarnan una virtud o un temperamento sagrado, como la justicia, el honor, el amor o la misericordia. Tienen un propósito: instruir a quienes las visitan o albergar a seres divinos."
+    },
+    {
+     "p" : "Las regiones divinas, como las regiones normales, son reinos de bolsillo, distintos del aura y de la zona que los rodea. Solo pueden visitarlas los habitantes de la regio y sus invitados, o tropezar con ellas por casualidad los incautos. Quienes han regresado de una regio divina suelen contar que la experiencia se parece a subir unas escaleras empinadas o una escala, que los deja sin aliento y mareados."
+    },
+    {
+     "p" : "Algunas regiones divinas surgieron por las oraciones de un santo o de una comunidad devota de creyentes, pero la mayoría las crearon poderosos seres divinos o la Voluntad Divina. Todas las regiones divinas están o estuvieron situadas en un aura divina. El tiempo y el espacio en una regio divina pueden desorientar. Los pequeños niveles inferiores de una regio pueden conducir a vastos niveles superiores, y el tiempo puede transcurrir despacio, o no transcurrir en absoluto. Reliquias de una época pasada —mártires que huían de la persecución romana o soldados de la Primera Cruzada— pueden residir en una regio de aspecto paradisíaco, sin saber de los siglos que han pasado desde que entraron."
+    },
+    {
+     "p" : "Hay dos clases de regiones divinas: las regiones terrestres, ligadas a algún lugar del mundo mundano, y las regiones celestiales, que son lugares espirituales no atados geográficamente a la tierra."
+    },
+    {
+     "p" : "Para las reglas sobre entrar y salir de las regiones, y sobre practicar magia en su interior, consulta Ars Magica, 5.ª edición, pp. 189-90."
+    },
+    {
+     "h" : "Regiones terrestres"
+    },
+    {
+     "p" : "Y después de aquello me llevó lejos del lugar donde había visto estas cosas y, he aquí, un río cuyas aguas eran muy blancas, más blancas que la leche. Y dije al ángel: «¿Qué es esto?». Y dijo: «Este es el lago Aquerusia, donde está la ciudad de Cristo, pero no a todo hombre se le permite entrar en esa ciudad. Pues este es el camino que lleva a Dios»."
+    },
+    {
+     "n" : "Apocalipsis de Pablo, 22"
+    },
+    {
+     "p" : "Iglesias legendarias, cuevas sagradas y lagos santos son lugares donde se hallan regiones terrestres. Son esferas ligadas a un lugar geográfico concreto. Todas las regiones terrestres comparten ciertas características: son versiones santas del mundo al que están ligadas, íntimamente unidas a una virtud, un ideal o un arquetipo sagrado en particular. Son austeras, audaces, desafiantes, sobrecogedoras y humillantes; rara vez son comedidas o discretas. Al entrar incluso en una regio humilde, el personaje advierte enseguida que ha dado con un lugar sagrado."
+    },
+    {
+     "p" : "Es mucho más probable que la mayoría de los habitantes se adentren por casualidad en una regio terrestre que en una celestial. Las regiones terrestres suelen encarnar una virtud o un tema concreto, aunque suelen ser virtudes de la carne, como el valor, el honor o la entereza. Las regiones terrestres se hallan cerca de lugares santos, como iglesias especialmente antiguas y sagradas, o de lugares sagrados más antiguos aún, como el monte Sinaí o el lugar de reposo del Arca de Noé."
+    },
+    {
+     "c" : "Dentro de las regiones terrestres"
+    },
+    {
+     "p" : "Al entrar en una regio terrestre, los visitantes quedarán impresionados por las notables y vívidas diferencias entre el mundo mundano que han dejado y el divino. Las regiones terrestres se parecen al mundo mundano al que están ligadas, pero incluso en una regio de nivel bajo las diferencias son enormes."
+    },
+    {
+     "p" : "Los árboles y las plantas son versiones más puras de sus equivalentes mundanos, grandiosos y luminosos. Los animales, incluso la oveja o el ratón más mansos, pueden ser majestuosos y aterradores, o ejemplos intactos de inocencia y humildad. La luz en una regio terrestre es brillante, clara y apenas soportable. Atraviesa los ojos, impregna el cuerpo y penetra hasta el alma. Incluso la regio más humilde es profunda y conmovedora. Cuanto más potente es la regio, más sobrecogedor y elevado se vuelve el paisaje, pues las flores y las aves cantan los nombres y las virtudes de Dios y se regocijan con una alegría y una gloria indescriptibles."
+    },
+    {
+     "p" : "En las regiones poderosas (las de puntuación cinco o mayor), los rasgos del paisaje se recortan en contraste; los colores son vivos y brillantes, sin gradaciones ni ambigüedades, la luz no deja sombras y los sonidos son sencillos y puros. Los animales y las plantas son grandes e impecables, como los habitantes del Edén."
+    },
+    {
+     "p" : "A estos niveles es probable que incluso el objeto más ínfimo, como las hojas, el agua o las rocas, pueda usarse o destilarse para obtener vis; desde luego, cualquier animal de ese nivel contendría unos cuantos peones, aunque matarlo para recolectarlos provocaría sin duda la ira de los habitantes más poderosos."
+    },
+    {
+     "c" : "Habitantes"
+    },
+    {
+     "p" : "La mayoría de los habitantes nativos de una regio terrestre son seres de carne y hueso: animales divinos o criaturas bíblicas. Los ángeles pueden visitarlas, pero suelen residir en las regiones celestiales. Los habitantes dotados de conciencia de una regio terrestre (incluso los que carecen de Poder Divino) son seres de gran distinción, con ojos de fuego, lenguas de fuego o rostros resplandecientes. A menudo serán criaturas del mito bíblico: gigantes santos de antes del Diluvio Universal o serpientes de bronce, por ejemplo. Los habitantes de una regio representarán o personificarán, casi siempre, de algún modo la virtud de la regio terrestre: leones para el valor, ovejas o perros para la lealtad, palomas para la paz, y así sucesivamente."
+    },
+    {
+     "p" : "No toda regio divina está llena de seres divinos o de monstruos antediluvianos. Algunas pueden ser el hogar de una sola criatura divina. Las regiones terrestres no suelen ser la morada de «cortes» de seres divinos —eso es más común en las regiones celestiales—, sino paraísos terrenales para los servidores del Reino Divino."
+    },
+    {
+     "caja" : "Regio terrestre de ejemplo: el lago Aquerusia",
+     "p" : [
+      "En 2 Corintios 12, el apóstol Pablo recuerda un viaje extático al paraíso. El Apocalipsis de Pablo, una escritura apócrifa descubierta en el siglo IV, narra ese viaje. Desde su hogar en Tarso, dos ángeles de justicia llevaron a Pablo a conocer el cielo.",
+      "A cierta distancia de Tarso hay una tierra de gozo y de luz, llena de abundantes árboles frutales de todas las clases. Muchos de los árboles son muy altos, y la tierra misma brilla como la plata. Más allá de árboles con diez mil ramas y de vides con diez mil dátiles y uvas, hay un río de agua blanquísima que conduce a un vasto lago. En la orilla del lago hay un muelle en el que está atracado un barco dorado, y en la orilla opuesta hay una gran ciudad, ante la cual el arcángel Miguel bautiza a los arrepentidos antes de que entren.",
+      "Esta regio es muy especial, pues conduce a través de varias capas y quizá hasta las mismas puertas del Cielo. La tierra llena de árboles frutales es una regio de nivel 1. Cuando el suelo brilla como la plata se ha llegado a la regio de nivel 3, donde los árboles tienen diez mil ramas y diez mil frutos en cada rama, que representan los dones divinos para los dignos. Si se llega a un río de agua blanca, se ha llegado a la regio de nivel 6.",
+      "Seguir el río conduce a la orilla del lago Aquerusia, cuyo borde es una regio de nivel 8. La orilla opuesta, donde aguarda el arcángel Miguel, es una regio de nivel 10, a la que solo se puede acceder viajando en el barco dorado que atraca en el muelle. Más allá de los muros de la ciudad… solo el apóstol Pablo lo sabe con certeza."
+     ]
+    }
+   ],
+   "pags" : "13-14",
+   "id" : "a-terrestres"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Regiones celestiales"
+    },
+    {
+     "p" : "Y me llevaron a un lugar en el que la gente era como fuego llameante. Cuando querían, se aparecían como hombres. Y luego me llevaron a un lugar de tinieblas… Y vi los lugares de los luminares, los tesoros de las estrellas y del trueno… Vi los tesoros de todos los vientos. Vi cómo Dios había dispuesto toda la creación y los firmes cimientos de la tierra… Entonces observé los cuatro vientos que sostienen la tierra y el firmamento del cielo. Y vi cómo los vientos extienden las bóvedas del Cielo y tienen su puesto entre el cielo y la tierra. Estos son los pilares del Cielo."
+    },
+    {
+     "n" : "1 Enoc 17"
+    },
+    {
+     "p" : "La Bóveda del Cielo, los palacios de los serafines y de los arcángeles, las escaleras que llevan al Reino Divino y los santuarios de los Señores del Polo son ejemplos de regiones celestiales. Las regiones celestiales son la morada de los poderes divinos que sacuden la tierra, vigilan sus movimientos, moderan los rayos del sol, miden la lluvia y guían el curso de los ríos. No están fijas y, aunque a menudo son inconcebiblemente vastas, pueden ser tan modestas como la residencia de los ángeles que custodian una flor, o la brisa incandescente que envuelve y protege a una paloma enviada del cielo."
+    },
+    {
+     "p" : "Entrar en una regio celestial es raro y, por lo general, solo es posible por invitación. La mayoría de las regiones celestiales están guardadas por ángeles o espíritus divinos que expulsan a los intrusos o a los visitantes accidentales. Es más probable que un personaje visite una regio celestial si su ángel de la guarda (o similar) lo lleva allí en una visión o en un sueño, que visitándola en carne y hueso. Además, las regiones celestiales se desplazan de un lugar a otro y puede que no sean accesibles desde el suelo. Su vínculo con el mundo mundano es tenue y depende a menudo del capricho de su poderoso residente angélico."
+    },
+    {
+     "c" : "Dentro de las regiones celestiales"
+    },
+    {
+     "p" : "Para los mundanos que entran en una regio celestial, el entorno puede resultar abrumadoramente simbólico, lleno de fuego, de cantos etéreos o de seres extraños. Otras regiones celestiales inundan a los visitantes mortales de éxtasis o de la sensación de ascender al Cielo, o hacen que cese por completo la percepción de todas las sensaciones, como el tiempo, el dolor, la fatiga o las emociones."
+    },
+    {
+     "p" : "Solo quienes tienen una voluntad firme o son espiritualmente puros pueden conservar los sentidos o comprender un lugar así. Las regiones celestiales son el dominio de poderosos seres divinos, de elaboradas cortes angélicas o de los espíritus santos encargados de supervisar la creación de Dios. Están pensadas para esas criaturas divinas, y por eso hacen pocas concesiones a las flaquezas de la humanidad."
+    },
+    {
+     "p" : "Los hogares de los ángeles no son para simples mortales. Sin protección mística ni puntos de Fe, el personaje que entra en una regio celestial queda abrumado por sensaciones celestiales e incomprensibles. Para poder actuar con normalidad dentro de la regio, el visitante mortal debe superar una tirada de estrés de Vitalidad + Conocimiento del Dominio contra un Factor de Dificultad igual a la puntuación de la regio multiplicada por tres."
+    },
+    {
+     "f" : "SUPERAR LA DESORIENTACIÓN CELESTIAL: Vitalidad + Conocimiento del Dominio + dados de estrés"
+    },
+    {
+     "f" : "FACTOR DE DIFICULTAD DE LA DESORIENTACIÓN CELESTIAL: puntuación de la regio x3"
+    },
+    {
+     "p" : "Un personaje con Parma Magica o alguna otra protección mágica puede añadir esa Habilidad en lugar de Conocimiento del Dominio si es más alta. Los personajes con puntos de Fe pueden gastar uno para ignorar por completo la desorientación celestial. Incluso superar la desorientación celestial no vuelve al personaje inmune a las sensaciones que causa la regio; solo le permite actuar sin penalizador."
+    },
+    {
+     "p" : "Si el personaje supera la desorientación celestial, puede actuar con normalidad."
+    },
+    {
+     "p" : "Fallar la tirada significa que el personaje queda aturdido y abrumado hasta que se marche, y sufre un penalizador a cualquier tirada igual a la puntuación de la regio multiplicada por tres."
+    },
+    {
+     "f" : "PENALIZADOR DE LA DESORIENTACIÓN CELESTIAL: puntuación de la regio x3"
+    },
+    {
+     "p" : "A causa de la esencia desenfrenada de lo Divino, los humanos normales no pueden soportar una exposición prolongada a las regiones celestiales. Pasado un número de horas igual a su Vitalidad + Parma Magica + 3, empiezan a perder Fatiga, a razón de un nivel por hora hasta que se marchan; una vez agotada su Fatiga (es decir, cuando quedan Inconscientes), ganan puntos de Informidad en su lugar, a razón de uno por nivel de la regio cada hora. Si esta ganancia es de dos o más, puede provocar una Ascensión divina (véase Bendecidos por Dios, Informidad divina), en cuyo caso no ganarán más puntos de Informidad hasta que termine su Ascensión."
+    },
+    {
+     "f" : "LÍMITE DE EXPOSICIÓN PROLONGADA: Vitalidad + Habilidad de Parma Magica (o similar) + 3"
+    },
+    {
+     "f" : "PÉRDIDA DE FATIGA TRAS EL LÍMITE DE EXPOSICIÓN: 1 por hora (días para los personajes con Fe Verdadera)"
+    },
+    {
+     "f" : "GANANCIA DE PUNTOS DE INFORMIDAD TRAS PERDER EL CONOCIMIENTO: nivel de la regio por hora (días para los personajes con Fe Verdadera)"
+    },
+    {
+     "p" : "Los personajes con una Puntuación de Fe Verdadera pueden permanecer días en lugar de horas."
+    },
+    {
+     "h" : "Habitantes"
+    },
+    {
+     "p" : "En una regio celestial puede encontrarse toda clase de criaturas bienaventuradas y celestiales, aunque todas comparten un rasgo inherente: son criaturas espirituales. La naturaleza misma de un reino celestial está concebida para criaturas de luz y fuego, de viento y aire."
+    },
+    {
+     "p" : "Consulta Ángeles, más abajo, para más información sobre los habitantes de las regiones celestiales."
+    },
+    {
+     "p" : [
+      "Muy por encima de las ciudades de los fieles de Dios, en un lugar de oscuridad y estrellas, se extiende contra la bóveda del cielo el Tesoro de los Cuatro Vientos. El Tesoro de los Cuatro Vientos es una vasta bóveda llena de fuerzas inimaginables, pues en su interior se almacena cada ráfaga, brisa, vendaval, soplo y tormenta, y dentro de él vuelan grandes aves y volátiles que sobrevivieron al Diluvio. Muchos de los vientos son en sí mismos espíritus divinos que pueden poseer gran conocimiento del mundo. Solo los relámpagos y las lejanas estrellas centelleantes dan luz a este lugar oscuro. Guardan los cuatro portales del Tesoro los servidores de los arcángeles Metatrón, Kemuel, Natanael y Gabriel, que regulan la fuerza y la dirección de los vientos del mundo.",
+      "Los peticionarios fieles podrían convencer a uno de los ángeles de que libere parte del viento en su favor, o de que altere de algún modo la dirección o la fuerza de un viento o de una tormenta. Los cuatro ángeles son especialmente propensos a ayudar a quien tenga puntos de Fe, o a quien prometa cumplir alguna tarea inescrutable para el ángel.",
+      "El Tesoro de los Cuatro Vientos es una regio de una sola capa, de nivel 7."
+     ],
+     "caja" : "Cielo celestial de ejemplo: el Tesoro de los Cuatro Vientos"
+    }
+   ],
+   "n" : "Regiones divinas: las celestiales",
+   "id" : "a-celestiales",
+   "pags" : "14-15"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Crear regiones divinas"
+    },
+    {
+     "p" : "Hay dos maneras de crear una regio divina: mediante criaturas divinas y mediante efectos milagrosos."
+    },
+    {
+     "c" : "Criaturas divinas"
+    },
+    {
+     "p" : "Las entidades divinas poderosas, como los gigantes celestiales y los ángeles, suelen residir en regiones divinas si no moran de forma permanente en el Cielo. Los seres divinos con una puntuación de Poder Divino de 20 o más pueden crear regiones divinas temporales de cualquiera de las dos clases."
+    },
+    {
+     "p" : "La criatura debe gastar al menos 10 puntos de Poder Divino, lo que crea una regio de un solo nivel con puntuación 1. Gastar más Poder Divino crea niveles adicionales o aumenta la puntuación de la regio, a razón de 10 puntos por nivel o por punto de puntuación."
+    },
+    {
+     "p" : "Una regio creada durará un año, tras el cual se volverá inestable y desaparecerá, a menos que la criatura (u otras criaturas divinas, como las que residen en la regio) siga gastando Poder Divino para sostenerla. Cada mes después del primer año debe gastarse el mismo número de puntos de Poder que se gastaron para crearla."
+    },
+    {
+     "c" : "Las artes místicas"
+    },
+    {
+     "p" : "En ocasiones se han creado regiones divinas mediante el milagro de la oración, aunque, con el Dominio ahora dominante en Europa Mítica, es sumamente raro que ocurra el milagro de una regio. También es posible que un personaje santo cree una regio divina con sus propios poderes. Tal hazaña no se ha logrado en la memoria registrada, aunque unos pocos magi santos persiguen esa posibilidad (véase Bendecidos por Dios, Efectos milagrosos, para sus reglas, y Cristianismo mítico, Personajes, para un ejemplo)."
+    },
+    {
+     "c" : "Regiones espontáneas"
+    },
+    {
+     "p" : "Una regio espontánea puede crearse mediante un acto divino especialmente poderoso, ya sea un milagro, un poder santo o el gasto de Poder Divino. Cualquier efecto de décima magnitud o superior puede crear una regio divina temporal, aunque no existe un sistema preciso para ello, aparte de lo que exija la historia."
+    }
+   ],
+   "n" : "Crear regiones divinas",
+   "id" : "a-crear-regio",
+   "pags" : "15-16"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Seres divinos"
+    },
+    {
+     "p" : "No todos los seres con Poder Divino son ángeles. Hay muchas criaturas, tanto terrenales como espirituales, con Poder Divino que no residen en el Cielo o que no tienen cualidades angélicas."
+    },
+    {
+     "p" : "Un ser divino es cualquier criatura que posee Poder Divino. Esto incluye a los santos en el cielo, los unicornios santos, los fénix o los chalkydri, los elementales o espíritus divinos y numerosas criaturas más. La mayoría de los seres divinos residen en la tierra o en regiones terrestres, y solo se relacionan con los humanos con fines concretos. No tienen necesariamente ningún conocimiento especial del Reino Divino, aunque pueden tenerlo. Muchos han llegado a ser seres divinos por asociación desde tiempo inmemorial, mientras que otros pueden haber sido creados con un propósito específico, o haber sido antaño una criatura mundana que fue bendecida."
+    },
+    {
+     "p" : "Hay innumerables seres divinos en Europa Mítica. Cualquier animal o planta puede poseer Poder Divino y tener poderes santos, aunque es probable que residan en regiones terrestres divinas y no en el mundo mundano."
+    },
+    {
+     "h" : "Nefilim"
+    },
+    {
+     "p" : "Los nefilim estaban en la tierra en aquellos días —y también después—, cuando los hijos de Dios se llegaron a las hijas de los hombres y estas les dieron hijos. Fueron los héroes de la antigüedad, hombres de renombre."
+    },
+    {
+     "n" : "Génesis 6:4"
+    },
+    {
+     "p" : "Las historias de ángeles que engendraron con la humanidad se remontan a la época de Noé. Los nefilim fueron los gigantes y héroes de renombre que habitaron la tierra con los hijos de Set antes del Diluvio. A menudo se los conoce como los Poderosos o los Nacidos de la Tierra. Las leyendas afirman que medían trescientos codos de altura (unos 500 pies) y que ayudaron a Nemrod a construir la Torre de Babel. Antes del Diluvio, la mayoría de los nefilim habían sido corrompidos por lo infernal. Todos se ahogaron en el gran diluvio, salvo dos nefilim piadosos que se escondieron en el Arca de Noé."
+    },
+    {
+     "p" : "La mayoría de los nefilim viven ahora en regiones divinas y no son tan grandiosos como sus antepasados. Pertenecen al Reino Divino, pero hay muchos en Europa Mítica que han caído como sus antepasados antediluvianos y ahora son gigantes diabólicos de terribles poderes."
+    },
+    {
+     "p" : "Los nefilim poseen muchas cualidades angélicas, pero disminuidas por el paso del tiempo y por su carne. No envejecen, pero con el tiempo pueden morir, aunque pueden vivir miles de años. Los nefilim son inmunes a las enfermedades y dolencias, pero deben comer prodigiosamente o caen en un profundo letargo y pueden acabar muriendo de hambre. Los nefilim pueden procrear entre sí, y también con humanos y con otras criaturas sobrenaturales de aspecto humano, como los gigantes."
+    },
+    {
+     "p" : "Como los nefilim viven miles de años, pueden alcanzar grandes proporciones y tener muchos poderes divinos que imitan la magia de los setos y los poderes santos. Los rasgos que se dan aquí son los de nefilim relativamente jóvenes."
+    },
+    {
+     "caja" : "Abbas el Perseguido",
+     "p" : [
+      "Alabad al Señor… vosotros, Poderosos, que cumplís su mandato, que obedecéis su palabra.",
+      "Salmo 103:20",
+      "Aspecto: Abbas es un gigante (de unos ocho pies de altura) con ojos como zafiros. Viste ropas arcaicas (de un estilo de hace varios siglos) incrustadas de esmeraldas y plata, e inscritas con palabras y símbolos sagrados. Tiene una barba aceitada y el cabello negro azabache, intrincadamente trenzado y entretejido con hebras de metal precioso.",
+      "Abbas, uno de los nefilim, es el único superviviente de un ataque infernal contra su hogar, una regio terrestre cercana a la alianza de los personajes jugadores. Huyó de la regio en busca de ayuda, pero lo persiguió un ígneo perro del infierno que lo dejó gravemente quemado (y con miedo al fuego). Abbas es un alma bondadosa con amor por la música y una aguda capacidad para juzgar el carácter de una persona. Actualmente cuenta con la enemistad de un poderoso diablo que orquestó el asalto. Abbas busca ayuda para vengar a su familia asesinada, una promesa solemne que hizo a Dios, y puede ver la alianza de los personajes como un posible aliado."
+     ]
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Abbas el Perseguido (Nefilim), p. 16]"
+    },
+    {
+     "caja" : "Chalkydri",
+     "p" : [
+      "Y miré y vi otros elementos voladores del sol, cuyo nombre es Chalkydri, maravillosos y admirables, con pies y colas en forma de león y cabeza de cocodrilo; su aspecto es purpúreo, como el arco iris; su tamaño es de novecientas medidas, sus alas son como las de los ángeles, cada uno tiene doce, y asisten y acompañan al sol, llevando calor y rocío, según les es ordenado por Dios.",
+      "2 Enoc 12:1",
+      "Aspecto: los chalkydri tienen el aspecto de un león con cabeza de cocodrilo. Brillan con una luz púrpura centelleante y tienen seis pares de enormes alas doradas, que parecen hechas de fuego y agua resplandecientes.",
+      "Los chalkydri son criaturas fantásticas que regulan el calor del sol, iluminadas por el brillo de Rafael. Traen el rocío reconfortante y recogen los rayos del sol en sus alas. Se encuentran tanto en las regiones terrestres como en las celestiales, y muy por encima de los asentamientos y ciudades de los mortales, protegiéndolos de la luz abrasadora del sol, o al amanecer, cerca de la tierra, cuando reparten el rocío."
+     ]
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Chalkydri, p. 17]"
+    }
+   ],
+   "n" : "Seres divinos, nefilim y chalkydri",
+   "pags" : "16-17",
+   "id" : "a-seres"
+  },
+  {
+   "pags" : "17-18",
+   "id" : "a-hueste",
+   "bloques" : [
+    {
+     "h" : "La Hueste del Cielo"
+    },
+    {
+     "p" : "Toda dádiva generosa y todo don perfecto viene de lo alto, y desciende del Padre de las luces."
+    },
+    {
+     "n" : "Santiago 1:17"
+    },
+    {
+     "p" : "En medio de la perfección del Reino Divino están los ángeles, criaturas espirituales de bondad inmaculada, imbuidas de santidad y poseedoras de un conocimiento casi perfecto de Dios."
+    },
+    {
+     "p" : "En el momento de la primera Luz, de en medio de la radiante creación del Cielo, fueron creados los ángeles primigenios: Lucifer (o Satán), Miguel, Rafael, Israfel, Gabriel, Uriel, Azrael y los demás príncipes celestiales. Del aliento de Israfel fueron creados los Coros Angélicos, formados para ser enteramente buenos, bienaventurados e inmaculados."
+    },
+    {
+     "p" : "Un ángel, Lucifer el Portador de la Luz, fue puesto al frente de todas las huestes de ángeles, y los superaba en brillo y en conocimiento, de modo que todos los Órdenes Angélicos no eran sino un manto sobre sus hombros."
+    },
+    {
+     "p" : "Por el pecado de Soberbia, Lucifer se rebeló. Aunque había caído de la gracia, un tercio de la Hueste del Cielo cayó con él. La guerra se desató entre la Hueste del Cielo y los Caídos, y terminó cuando Miguel arrojó a Lucifer del Cielo y lo condenó a la prisión del Infierno. Cuándo ocurrió exactamente se desconoce, pues la rebelión es eterna."
+    },
+    {
+     "p" : "Los ángeles restantes sirven al Reino Divino con fidelidad y alegría. Vigilan continuamente a sus hermanos caídos, los diablos, y están enzarzados en un conflicto incesante para defender las almas de la humanidad contra las profanas depredaciones del Infierno."
+    },
+    {
+     "h" : "¿Qué son los ángeles?"
+    },
+    {
+     "p" : "Por esta razón, los santos órdenes de los Seres Celestiales están presentes en el Principio Divino y participan de él en un grado que supera con mucho a todas las cosas que meramente existen, a las criaturas vivas irracionales y a los seres humanos racionales. Pues, moldeándose inteligiblemente a imitación de Dios, mirando de un modo sobremundano a la Semejanza de la Suprema Deidad y anhelando formar el aspecto intelectual de Ella, tienen naturalmente una comunión más abundante con Él, y con incesante actividad tienden eternamente hacia lo alto, por la cuesta empinada, hasta donde se les permite, por el ardor de su incansable amor divino, y reciben el Resplandor Primordial de manera pura e inmaterial, adaptándose a él en una vida enteramente intelectual."
+    },
+    {
+     "n" : "— Dionisio Areopagita, La jerarquía celeste, capítulo IV"
+    },
+    {
+     "p" : "Los ángeles son los mensajeros de Dios, creados para ser agentes de Su Providencia y de Su Voluntad. Son seres compuestos enteramente de intelecto y de vida infalible. Están libres de corrupción, de muerte, de materia, de género y de generación, y son los seres más perfectos que existen."
+    },
+    {
+     "p" : "En sentido estricto, los ángeles de Ars Magica son los habitantes espirituales del Cielo. Están imbuidos de Poder Divino y son los santos mensajeros de la Voluntad de Dios ante la humanidad. Los ángeles se distinguen de otros seres espirituales que poseen Poder Divino por su papel o su cargo. Los ángeles también trascienden las tradiciones religiosas; el Miguel judío es el mismo ser que el Mika’il islámico, por ejemplo. Algunos ángeles tienden a ser más conocidos dentro de una fe que de otra."
+    },
+    {
+     "p" : "Todos los ángeles fueron creados con un propósito y por tanto pertenecen a un coro (algunos ángeles pueden haber sido creados con un propósito que aún no se ha cumplido, como los ángeles de la guarda de personas que todavía no han nacido). Los ángeles no pueden pertenecer a más de un coro a la vez (el coro de los Arcángeles es la excepción). Todo ángel que existe en la actualidad ha existido siempre y existirá siempre. No pueden surgir nuevos ángeles."
+    },
+    {
+     "p" : "Sin embargo, otros seres divinos pueden surgir por circunstancias o por necesidad, como los chalkydri, o los santos que entran en el Cielo."
+    },
+    {
+     "p" : "A menos que tengan un deber concreto que los obligue a abandonarlo, los ángeles de los tres coros más elevados permanecen en el Cielo. Los ángeles de la segunda tríada dividen su tiempo entre las regiones celestiales y el Cielo si tienen responsabilidades en la tierra. Los tres coros menos exaltados de ángeles son los que más tienen que ver con el mundo mundano y sus habitantes."
+    },
+    {
+     "p" : "Aunque los ángeles fueron creados para servir a Dios sin vacilar, tienen muchas responsabilidades que les dan cierta independencia cuando no actúan por orden directa de Dios. Los ángeles fueron hechos con un propósito, pero no tienen por qué cumplir esa tarea todo el tiempo. Un ángel cuyo cometido es proteger una hora solo está ocupado con esa tarea una hora al día. Del mismo modo, los ángeles poderosos, como los arcángeles, pueden realizar múltiples acciones y estar en múltiples lugares a la vez."
+    },
+    {
+     "h" : "Coros angélicos"
+    },
+    {
+     "p" : "De repente apareció con el ángel una gran multitud de la hueste celestial, que alababa a Dios y decía: «Gloria a Dios en las alturas, y en la tierra paz a los hombres en quienes él se complace»."
+    },
+    {
+     "n" : "Lucas 2:13-14"
+    },
+    {
+     "p" : "Hay tres Jerarquías (también conocidas como Órdenes) de ángeles, establecidas por san Dionisio Areopagita. Cada Jerarquía se divide a su vez en tres coros. Los coros angélicos son (del más exaltado al menos): serafines, querubines y tronos; dominaciones, Autoridades y potestades; y principados, arcángeles y ángeles. Todos los ángeles, con independencia de su participación o de su afinidad común con una fe o religión determinada, forman parte de la Jerarquía Angélica."
+    },
+    {
+     "p" : [
+      "Hay disputa sobre la naturaleza precisa de los Órdenes Angélicos, en particular entre los teólogos judíos. Muchos cabalistas y rabinos creen que hay diez coros. De mayor a menor rango, son:",
+      "Chaioth ha-Qadesh: los cuatro Ángeles del Juicio, cada uno de los cuales es mayor que todo el resto de la Hueste Celestial junta, pues están directamente ante Dios. A los Ángeles del Juicio se los conoce a veces como los Vigilantes («Grigori»).",
+      "Ofanim: el nombre hebreo de los tronos, los ofanim («las ruedas») están gobernados por Ofaniel y Rafael y se asocian con la sefirá de Chokmah (Sabiduría).",
+      "Aralim: supuestamente hechos de fuego y hielo (según el Salmo 104:1-4), los aralim (también conocidos como erelim o «los valientes») existen para entonar sin cesar las alabanzas del Señor y gobiernan la hierba, los árboles, la fruta y el grano. Se dice comúnmente que Miguel pertenece al coro de los aralim.",
+      "Chasmalim: conocidos también como las dominaciones, los chasmalim existen en el mundo espiritual gobernado por Metatrón y regulan los deberes de los demás ángeles, además de gobernar la manifestación de la majestad de Dios.",
+      "Serafines: salvo por el cambio de rango, los serafines de la tradición judía no varían.",
+      "Malachim: conocidos también como las «virtudes», los malachim son los reyes o gobernantes del Cielo, y de sus filas cayó Satán. Los malachim obran los milagros de Dios en la tierra.",
+      "Elohim: los «dioses» mencionados en el Antiguo Testamento; elohim es el nombre que se da a los mensajeros de Dios, o al Coro Angélico.",
+      "Bene Elohim: los «hijos de Dios» tienen la bendición de cantar por siempre inefables canciones de alabanza a Dios. Se cree que fueron los Bene Elohim quienes dieron origen a los nefilim.",
+      "Kerubim: los kerubim del Salmo 18:10 son los corceles de Dios, pero por lo demás no difieren de los querubines.",
+      "Ishim: compuestos de fuego blanco, los ishim ensalzan las virtudes de Dios y residen en el Quinto Cielo, pero por lo demás son iguales que los tronos.",
+      "Los ángeles son omnipresentes y llenan casi todos los espacios de la creación, desde el reino del purgatorio hasta los reinos de Europa Mítica y los salones del Cielo. Solo en las zonas alineadas específicamente con otro reino —las que tienen un aura o una regio no divinas— no hay ángeles presentes."
+     ],
+     "caja" : "Otras jerarquías"
+    }
+   ],
+   "n" : "La Hueste del Cielo: qué son los ángeles y los coros"
+  },
+  {
+   "pags" : "18-19",
+   "id" : "a-rasgos",
+   "n" : "Rasgos, poderes y Características de los ángeles",
+   "bloques" : [
+    {
+     "h" : "Rasgos angélicos"
+    },
+    {
+     "p" : "Es algo muy distinto prever los cambios del orden temporal en las leyes eternas e inmutables de Dios, que viven eternamente en su sabiduría, y, por participación en el Espíritu de Dios, conocer la voluntad de Dios, que es supremamente cierta y supremamente poderosa; este privilegio se concede, por una justa distinción, a los santos ángeles. Así son bienaventurados además de eternos. El bien que los hace bienaventurados es Dios, por quien fueron creados; y la participación en su vida y la contemplación de su belleza es su gozo nunca desfalleciente."
+    },
+    {
+     "n" : "San Agustín, La ciudad de Dios, libro X, capítulo 22"
+    },
+    {
+     "p" : "Todos los ángeles comparten ciertos rasgos relacionados con su naturaleza espiritual y su santidad innata. Sin embargo, cada jerarquía de ángeles comparte además ciertas características. Entre ellas están los niveles mínimos de Poder Divino, los poderes inherentes y unos Rasgos de Personalidad constantes."
+    },
+    {
+     "c" : "Rasgos angélicos"
+    },
+    {
+     "p" : "Todos los ángeles poseen al menos un punto de Poder Divino y no pueden estar afiliados ni pertenecer a ningún otro reino que no sea el Divino."
+    },
+    {
+     "p" : "Todos los ángeles poseen el Rasgo de Personalidad «Amor a Dios» +5."
+    },
+    {
+     "p" : "Todos los ángeles pueden, en cualquier momento, convertirse en el conducto divino de un milagro, lo que les permite cumplir la Voluntad de Dios."
+    },
+    {
+     "p" : "Ningún ángel quebrantará mandamiento ni ley divina alguna, ni actuará contra su naturaleza."
+    },
+    {
+     "c" : "Poderes angélicos"
+    },
+    {
+     "p" : "Todos los ángeles poseen los siguientes poderes:"
+    },
+    {
+     "p" : "Manto Angélico, 2 puntos, +12, Corpus: los ángeles usan este poder para manifestarse en el mundo mundano y parecer revestirse de carne mortal. En realidad, esta forma está enteramente formada por su intelecto, pero tiene el aspecto y se comporta exactamente como la carne de verdad. Mientras están en esta forma «material», deben obedecer las Leyes Naturales del mundo mundano, y por tanto están limitados, con puntuaciones de Características y de Absorción, y niveles de Fatiga y de Herida. Aunque los ángeles carecen de género, sus Mantos son casi siempre los de un hombre (salvo que tengan una capacidad específica para adoptar otras formas); mientras llevan su Manto, los ángeles pueden procrear y engendrar o dar a luz hijos (aunque ningún ángel lo ha hecho desde el Diluvio), si bien no envejecen. Si los «matan» mientras llevan su Manto, regresan a su forma espiritual, pero pueden, si lo desean (y tienen los puntos de Poder necesarios), volver a usar este poder de inmediato. El Manto de un ángel puede tener el aspecto de cualquier cosa."
+    },
+    {
+     "p" : "Envolvimiento, 2 o 10 puntos, +10, Vim: cuando los piadosos están en peligro o en tormento, el ángel puede concederles consuelo, otorgándoles un momento de paz y de misericordia. Este poder deja el alma del objetivo completamente a salvo y protegida durante un breve tiempo. Mientras está Envuelto, el alma (y la mente) del objetivo no puede ser objetivo de ningún poder sobrenatural de ninguna clase. Este poder dura solo unos escasos instantes, pero para el objetivo es atemporal y puede parecer que se prolonga toda una vida. Un ángel también puede Envolver el cuerpo de una persona (con un coste de 10 puntos de Poder), volviéndola completamente invulnerable a la magia, al dolor, al daño, a la fatiga, a las heridas o a la muerte, aunque este poder solo dura un período muy breve (no más de un asalto de combate). Este poder se usa más a menudo con un miembro de los fieles que está a punto de ser martirizado o de sufrir terriblemente."
+    },
+    {
+     "p" : "Visión, 1 o 5 puntos, +0, Mentem: este poder permite a los ángeles aparecer en los sueños de un objetivo, o incluso estando este despierto, y transmitirle un mensaje Divino. Es distinto de una visión milagrosa, que se produce por intervención divina directa. Una Visión que tiene lugar mientras el objetivo está despierto cuesta cinco puntos y puede parecer un ensueño, o una visión vívida o aterradora, según el mensaje que el ángel pretenda transmitir. Cualquiera puede ser objetivo de una Visión, piadoso o impío, pagano o infernalista. La Visión puede producirse a cualquier distancia."
+    },
+    {
+     "c" : "Características angélicas"
+    },
+    {
+     "p" : "Los ángeles son criaturas de puro intelecto y razón, pero no son infalibles. Además, algunos ángeles son claramente superiores a otros, como los serafines sobre todos los demás ángeles. Sin usar su poder de Manto Angélico, los ángeles solo pueden interactuar con el mundo físico mediante sus Poderes; no tienen más rasgos que sus Características no físicas. En el Cielo, los grandes ángeles (los tres coros superiores) tienen Características y Habilidades tan grandes que carecen de sentido; mientras están en la tierra con su Manto, sin embargo, a no ser por Voluntad Divina, quedan algo más limitados."
+    },
+    {
+     "p" : "Las Características no físicas de los ángeles (Inteligencia, Percepción, Presencia y Comunicación) vienen determinadas por su puntuación de Poder Divino. Los ángeles con 1-10 de Poder Divino tienen +1 en todas las Características no físicas; los ángeles con 11-20 de Poder Divino tienen +2 en todas las Características no físicas, y así sucesivamente. Por tanto, los ángeles sumamente poderosos con una puntuación de Poder Divino de 90 tienen +9 en sus Características no físicas. Las Características físicas (Vitalidad, Fuerza, Destreza y Rapidez) del Manto de un ángel se determinan mediante el reparto de puntos normal que se expone en Ars Magica, 5.ª edición, página 30 (7 puntos para repartir, aunque los ángeles especialmente poderosos deberían tener más)."
+    },
+    {
+     "caja" : "Actualización del Bestiario",
+     "p" : [
+      "Hay dos seres divinos en el capítulo 13 de Ars Magica, 5.ª edición: Lupersus y Seferiel.",
+      "Lupersus es meramente una criatura divina y no un ángel, y por tanto no tiene rasgos adicionales. Seferiel pertenece tanto al coro de los Ángeles como al de los Arcángeles, y obtiene los rasgos adicionales que se enumeran a continuación."
+     ]
+    }
+   ]
+  },
+  {
+   "pags" : "19-21",
+   "id" : "a-naturaleza",
+   "n" : "Libre albedrío, sentidos, Nombres verdaderos, magia y auras",
+   "bloques" : [
+    {
+     "c" : "Libre albedrío angélico"
+    },
+    {
+     "p" : "Todos los ángeles poseen libre albedrío como parte esencial de su naturaleza. Sin libre albedrío, Satán nunca habría podido caer, y el tercio de la Hueste Celestial no habría podido seguirlo. A diferencia de la humanidad, los ángeles son criaturas de puro intelecto. Esta pureza les concede la capacidad de actuar con completa libertad y juicio, realzada por su proximidad a la Esencia Divina."
+    },
+    {
+     "p" : "Sin embargo, como los ángeles son seres enteramente de bondad y de santidad, siempre actúan de acuerdo con su conocimiento de la Voluntad de Dios. Los ángeles son perfectamente buenos, de modo que las decisiones libres que toman también son perfectamente buenas. Por esta razón, los ángeles no buscan que se los adore y corregirán a quien lo intente. No atienden las oraciones directas, pero los santos les piden a menudo que intercedan en su favor (la Santísima Virgen María lo hace mucho, pues recibe tantas peticiones de ayuda) y muchos ángeles auxiliarán a quien merezca ayuda."
+    },
+    {
+     "p" : "Un ángel, a menos que actúe directamente en nombre de Dios, sigue siendo falible. Por tanto, los ángeles pueden ser heridos e incluso destruidos."
+    },
+    {
+     "p" : "Los ángeles no son verdaderamente inmortales, y en el pasado unos pocos ángeles han visto terminar su existencia en batalla contra demonios o diabolistas, o incluso contra santos y profetas."
+    },
+    {
+     "p" : "En teoría, un ángel podría decidir desobedecer a Dios y caer así, pero eso solo ha ocurrido en un momento de la Existencia. Todos los ángeles que quedan ya han tomado su decisión y permanecen en el Cielo."
+    },
+    {
+     "c" : "Sentidos angélicos"
+    },
+    {
+     "p" : "Los ángeles no tienen sentidos tal como los entendería un humano. Más bien obtienen una comprensión directa de su entorno en virtud de su intelecto angélico. Es esta conciencia la que les concede el movimiento y la capacidad de actuar."
+    },
+    {
+     "p" : "Los ángeles conocen las cosas directamente a través de sus formas, en lugar de depender de las especies (véase Ars Magica, 5.ª edición, p. 79) o de la sensación. Por tanto, su conocimiento de algo es el de la cosa completa (sea un objeto, una idea o una emoción), y no está limitado por los sentidos de un cuerpo, aunque los ángeles no pueden leer los pensamientos de nadie salvo mediante un poder específico."
+    },
+    {
+     "p" : "Los ángeles, por tanto, pueden «ver» en la oscuridad, y pueden «sentir» tanto una ilusión como la verdad que hay tras ella. Los sentidos angélicos no pueden ser objetivo de hechizos herméticos (ni de otros) ni de poderes mágicos, ya que aprehenden con todo su ser (aunque las guardas pueden limitar el alcance del «sentido» de un ángel). La única manera de detener o de estorbar a un ángel para que no «sienta» algo sería destruirlo por completo, o atraparlo en una poderosa guarda mágica."
+    },
+    {
+     "c" : "Movimiento angélico"
+    },
+    {
+     "p" : "Los ángeles se mueven sin ocupar el espacio entre el lugar donde están y el lugar al que desean ir. Su movimiento es instantáneo y no ocupan espacio, puesto que no tienen cuerpo. Mientras llevan su Manto, los ángeles aún pueden moverse instantáneamente, pero preferirán moverse de forma natural."
+    },
+    {
+     "p" : "Por tanto, un número infinito de ángeles podría moverse simultáneamente para ocupar la cabeza de un alfiler, aunque, como no hay un número infinito de ángeles y la mayoría de ellos están ocupados en otras cosas, es poco probable que lo hagan."
+    },
+    {
+     "c" : "Lenguaje angélico"
+    },
+    {
+     "p" : "Aunque los ángeles pueden hablar a la perfección todas las lenguas de la humanidad, solo lo harán cuando lleven su Manto y se vean obligados a ello por necesidad. En lugar de eso, los ángeles se comunican directamente mediante un proceso llamado «iluminación», una expresión espiritual que transmite la esencia de su mensaje directamente al alma. Este habla tiene una Penetración de cero (modificada por cualquier Habilidad de Penetración que tenga el ángel), de modo que los ángeles a menudo tendrán que hablar en una lengua humana a los magi o a las personas con Resistencia mágica."
+    },
+    {
+     "c" : "Nombres verdaderos angélicos"
+    },
+    {
+     "p" : "Cada ángel tiene dos nombres: su nombre común (como Miguel, Uriel, Rafael, etc.) y su Nombre Verdadero. Este es una especie de comprensión sobrenatural del ser, una larga y mística invocación similar a un hechizo hermético. Comprender el Nombre Verdadero de un ángel (o de cualquier ser) otorga un enorme poder oculto sobre él. Los Nombres Verdaderos actúan como conexiones arcanas indefinidas y otorgan una bonificación de +5 al multiplicador de Penetración del lanzador. También pueden tener otros efectos al usarse con magia hermética."
+    },
+    {
+     "p" : "Los Nombres Verdaderos de los ángeles son difíciles de hallar, pero los antiguos demonólogos de Oriente Medio, en particular los magos zoroastrianos (véase Islam mítico, Personajes), lograron descubrir y registrar un gran número de Nombres Verdaderos angélicos (y demoníacos). Pueden existir tomos y grimorios con los Nombres Verdaderos incluso de arcángeles poderosos, y son buenos ganchos argumentales para que los personajes viajen y exploren."
+    },
+    {
+     "c" : "Los ángeles y la magia"
+    },
+    {
+     "p" : "Aunque no son completamente inmunes a la magia hermética, los ángeles están protegidos contra algunos poderes herméticos. Mientras llevan su Manto, los ángeles están en forma «física» y pueden ser objetivo de la Forma indicada junto a su puntuación de Poder Divino, y protegerse contra ella con una guarda. Un ángel en forma puramente espiritual solo puede ser objetivo de Mentem o Vim y verse afectado por ellas, y no tiene niveles de Herida ni de Fatiga. Además, los ángeles son enteramente inmunes a la magia que los haga actuar de un modo contrario a sus Rasgos de Personalidad. Por último, los ángeles pueden ser destruidos de forma permanente reduciendo su Poder Divino a un valor negativo. En toda la historia solo se ha destruido a unos pocos ángeles, y no se conoce ninguno que haya hallado su fin por magia hermética."
+    },
+    {
+     "p" : "A los ángeles no se los puede invocar ni obligar mediante magia, aunque pueden optar por responder a una invocación hermética por sus propias razones. Otras tradiciones mágicas, como la Merkavah judía, pueden obligar a los ángeles a responder a una invocación empleando sus Nombres Verdaderos."
+    },
+    {
+     "p" : "La mayoría de los magi herméticos ignoran en gran medida la capacidad de la magia hermética para afectar a los ángeles, y sostienen la creencia común de que los ángeles, si no son completamente inmunes a la magia hermética, al menos obtienen una protección considerable del Límite de lo Divino."
+    },
+    {
+     "c" : "Los ángeles, las auras y las regiones"
+    },
+    {
+     "p" : "Un ángel conoce automáticamente el tipo y el poder de cualquier aura que encuentre, por la naturaleza de sus sentidos angélicos, aunque no se ve estorbado por ellas de ninguna manera y nunca sufre un efecto negativo de ellas."
+    },
+    {
+     "p" : "Los ángeles pueden entrar a voluntad en las regiones divinas como si fueran habitantes, a menos que se lo impida un ser divino más poderoso. Para entrar en la regio de otro Reino, el ángel debe conocer su existencia. Los ángeles no pueden entrar accidentalmente en una regio, pero pueden ser conducidos a una o buscarla (véase Ars Magica, 5.ª edición, p. 189). Se considera que todos los ángeles tienen una puntuación de Segunda Vista igual a su Poder Divino ÷ 5 a efectos de hallar regiones no Divinas."
+    }
+   ]
+  },
+  {
+   "pags" : "21-22",
+   "id" : "a-coro1",
+   "bloques" : [
+    {
+     "h" : "Serafines"
+    },
+    {
+     "p" : "Vi al Señor sentado sobre un trono alto y sublime, y las orlas de su manto llenaban el templo. Por encima de Él había serafines, cada uno con seis alas: con dos se cubrían el rostro, con dos se cubrían los pies y con dos volaban. Y se llamaban el uno al otro: «Santo, santo, santo es el Señor Todopoderoso; toda la tierra está llena de su gloria». Al sonido de sus voces se estremecieron los quicios y los umbrales, y el templo se llenó de humo."
+    },
+    {
+     "n" : "Isaías 6:1-4"
+    },
+    {
+     "p" : "El nombre «serafines» significa «encender» o «dar calor». Por eso se los conoce a menudo como los Ardientes. Además de tener seis alas, los serafines tienen también dieciséis rostros, cuatro hacia cada punto cardinal (norte, sur, este y oeste). Su incesante revolución en torno a lo Divino los purifica por completo. Son inmutables y radiantes, y emanan un poder iluminador. Su mera presencia disipa y destruye el mal. La función de los serafines en el Cielo, como los más santos y exaltados de todos los ángeles, es dar alabanza constante e incesante a Dios."
+    },
+    {
+     "caja" : "Minucias angélicas",
+     "p" : [
+      "Muchos coros de ángeles tienen la responsabilidad o la autoridad sobre los funcionamientos menores del cosmos, como los bosques, las ciudades o el tiempo atmosférico. Esos ángeles, típicamente dominaciones y Autoridades, solo están presentes en las auras divinas. Aunque querrían controlar (y quizá antaño controlaron) cada faceta del mundo creado, en las zonas cubiertas por auras de la Magia o feéricas esas funciones naturales cuentan con la ayuda de espíritus menores del reino. Es menos probable que los ángeles emprendan acciones directas o manifiestas respecto a sus responsabilidades; en cambio, intentarán obrar con sutileza para proteger lo que tienen a su cargo.",
+      "Un mago que altere el tiempo atmosférico alrededor de una iglesia puede frustrar a las Autoridades presentes en el aura divina, pero esas Autoridades no tendrán influencia sobre las tempestuosas actividades del mago en un bosque feérico o en un valle mágico (aunque otros espíritus que se encuentren allí podrían objetar)."
+     ]
+    },
+    {
+     "caja" : "Serafines",
+     "p" : [
+      "Poder Divino: no menos de 35",
+      "Rasgos de Personalidad: Honesto +4, Incansable +4",
+      "Poderes:",
+      "Fuego Celestial, 1 punto, +15, Ignem: como Pilum de fuego, aunque causa +30 de daño.",
+      "Castigar el Mal, uno o más puntos, +15, Vim: como El olvido eterno del demonio, con el nivel del efecto determinado por el número de puntos de Poder gastados multiplicado por 10. También afecta a los feéricos.",
+      "GANCHO ARGUMENTAL:",
+      "El nombre del serafín Gadiel se descubre en un libro antiguo de la biblioteca de la alianza y tiene el poder de proteger contra los diablos con menos de Poder Infernal diez, si se inscribe en un amuleto o en un círculo. Este descubrimiento de los magi hace que Gadiel advierta la existencia de la alianza, y desciende a la tierra con la forma de una anciana para ver si los magi de la alianza usarán su nombre con sabiduría o no. Si los personajes tratan bien a Gadiel, puede auxiliar a la alianza, o castigarlos si abusan de él."
+     ]
+    },
+    {
+     "h" : "Querubines"
+    },
+    {
+     "p" : "Todo su cuerpo, incluidos la espalda, las manos y las alas, estaba completamente lleno de ojos, como también sus cuatro ruedas. Oí que a las ruedas se las llamaba «las ruedas giratorias». Cada uno de los querubines tenía cuatro rostros: uno era el rostro de un querubín, el segundo el rostro de un hombre, el tercero el rostro de un león y el cuarto el rostro de un águila. Entonces los querubines se elevaron."
+    },
+    {
+     "n" : "Ezequiel 10:12-15"
+    },
+    {
+     "p" : "Los querubines son los receptores de la más alta Sabiduría Divina, y viven en contemplación incesante de la belleza y la magnificencia de Dios. Su nombre denota abundancia o derramamiento de sabiduría, así como «cercanía», y por eso se los conoce como los Torrentes de Sabiduría. Los querubines fueron los guardianes del Arca de la Alianza, del sanctasanctórum del Templo de Salomón, y montaron guardia sobre el cuerpo de Cristo durante los tres días que yació en su tumba."
+    },
+    {
+     "caja" : "Querubines",
+     "p" : [
+      "Poder Divino: no menos de 25",
+      "Rasgos de Personalidad: Contemplativo +4, Sabio +4",
+      "Poderes:",
+      "Perspicacia Divina, 3 puntos, +0, Mentem:",
+      "Puede conceder temporalmente al objetivo el equivalente de las Virtudes Menores Perspicaz, Creatividad o Alentador, que dura hasta que el objetivo vuelva a pecar.",
+      "El Carro, 30 puntos, +1, Auram: cuatro querubines deben usar este poder (y cada uno debe pagar por él), que «inclina los cielos» y permite que una emanación directa del Reino Divino entre en el mundo mundano, envolviendo al objetivo. Con ello, el objetivo queda enteramente purificado, restituido a un estado de perfección sin pecado y de cercanía a Dios como el que disfrutaban Adán y Eva antes de la Caída. Esto elimina todos los puntos de Informidad, de Decrepitud y de Envejecimiento; aumenta la Inteligencia, la Percepción, la Presencia y la Comunicación del objetivo a +3 (si son inferiores); o aumenta en 1 la Puntuación de Fe Verdadera del personaje. Los querubines rara vez usan este poder y solo con los mortales más santos y piadosos.",
+      "GANCHO ARGUMENTAL:",
+      "Un personaje con Fe Verdadera, un Rasgo de Personalidad piadoso elevado o un poder santo potente recibe la visita del querubín Lawidh como prueba de fe. Esta puede ser una oportunidad para que el personaje aumente su Fe Verdadera, o incluso la obtenga. El querubín lleva al personaje a las Puertas del Cielo y allí le ofrece un poderoso reino para gobernar como soberano absoluto (u otra oferta tentadora). Si el personaje rechaza la tentación, Lawidh puede usar El Carro con él."
+     ]
+    },
+    {
+     "h" : "Tronos"
+    },
+    {
+     "p" : "A ti levanto mis ojos, a ti, cuyo Trono está en el Cielo."
+    },
+    {
+     "n" : "Salmo 123:1"
+    },
+    {
+     "p" : "Intactos de toda cosa vil o terrenal, los tronos moran de la manera más plena en las regiones más elevadas del Reino Divino, donde reciben el santo resplandor de Dios. De todos los ángeles, los tronos tienen el conocimiento más íntimo e inmediato de lo Divino, pues son santos espejos del sagrado brillo de Dios, y aparecen como esferas de cristal reluciente. Por ello, son responsables del juicio y de la justicia dentro del Reino Divino. Algunas tradiciones hacen también de los tronos los portadores literales de la majestad y la gloria de Dios en el Cielo, mientras que otras los consideran los árbitros perfectos de la justicia divina, que dictan los veredictos de Dios con absoluta objetividad y sin temor ni favor."
+    },
+    {
+     "caja" : "Tronos",
+     "p" : [
+      "Poder Divino: no menos de 25",
+      "Rasgos de Personalidad: Instruido +4, Severo +4",
+      "Poderes:",
+      "Liberación de los Justos, 5 puntos, +10, Corpus: transporta al instante a un grupo de fieles a un lugar seguro. Este poder solo se usa en beneficio de un grupo de fieles que corren peligro mortal por sus enemigos.",
+      "Justicia Divina, 3 puntos, +1, Mentem: el trono conoce la verdad y el juicio más justo de cualquier caso que se le presente. Los tronos suelen usar este poder antes de usar Espejo Radiante.",
+      "Espejo Radiante, 30 puntos, +0, Auram:",
+      "El trono puede reflejar una parte de la Luz Divina Primordial sobre alguna parte de la creación, lo que aumenta el aura divina en dos puntos y la impregna de un temple justo. Esta aura actúa como otras auras divinas creadas y sin custodia, y se desvanece con el tiempo. El Total de Influencia Santa de un trono que usa este poder es igual a su Poder Divino ÷ 2 (véase Auras divinas y Bendecidos por Dios, Influencia Santa).",
+      "GANCHO ARGUMENTAL:",
+      "Dos dragones inmensamente poderosos mantienen una amarga disputa por la propiedad de una regio situada cerca de la alianza, que aparece una vez cada siglo y que los dragones necesitan para poner sus huevos. Amenazan con destruir (o dañar gravemente) la alianza en su pelea a menos que se pueda recurrir a un poder superior para que medie. Una investigación del pasado de la alianza revela que el único ser lo bastante poderoso para zanjar esta disputa sería un trono, pero hallar la manera de implicar al trono que intervino la última vez exigía recurrir a un santo. ¿Cómo detendrán los personajes a los dragones para que no causen estragos?"
+     ]
+    }
+   ],
+   "n" : "Serafines, querubines y tronos"
+  },
+  {
+   "n" : "Dominaciones, autoridades y potestades",
+   "bloques" : [
+    {
+     "h" : "Dominaciones"
+    },
+    {
+     "p" : "Vi allí una luz muy grande, y huestes ígneas de grandes arcángeles, fuerzas incorpóreas y Dominaciones, órdenes y gobiernos, Querubines y Serafines, Tronos y los de muchos ojos, nueve regimientos, las estaciones de luz de Ioanit, y me asusté…"
+    },
+    {
+     "n" : "2 Enoc 20:1"
+    },
+    {
+     "p" : "Las Dominaciones angélicas representan la libertad frente a la tiranía, el vicio y el pecado. No las estorban ni la inconstancia ni la discordia. El gobierno del Reino Divino es su deber: dirigen el curso de las estrellas, el sol, la luna y las estaciones, miden toda vida en el Cielo y en la tierra, y ordenan a los ángeles menores en sus santas tareas."
+    },
+    {
+     "p" : [
+      "Poder Divino: no menos de 10",
+      "Rasgos de Personalidad: Imperioso +4, Servil –4",
+      "Poderes:",
+      "Dirección Divina, 0 o 5 puntos, +0, Vim: Una Dominación puede ordenar a cualquier ser con Poder Divino igual o inferior al suyo que realice cualquier tarea, use cualquiera de sus poderes o revele cualquier información que posea. Una Dominación también puede ordenar lo mismo a cualquier ser alineado con el Reino Divino (como alguien con Fe Verdadera o Poderes Santos) gastando cinco puntos de Poder. Este poder debe superar cualquier resistencia mágica.",
+      "Liberar al pecador, 5 puntos, +0, Mentem:",
+      "Este poder elimina de forma permanente un Rasgo de Personalidad del objetivo.",
+      "Las Dominaciones solo usan este poder para eliminar Rasgos de Personalidad pecaminosos o destructivos. El objetivo nunca podrá volver a poseer ese Rasgo de Personalidad, ni siquiera mediante magia. (Si tu compañía no usa Rasgos de Personalidad, este poder actúa como el sacramento del Bautismo.)",
+      "GANCHO ARGUMENTAL:",
+      "Un arroyo que abastece de agua a una aldea cercana a la alianza deja de correr después de que un diabolista atrape a la Dominación en una poderosa jaula infernal. Este ángel medía el curso del arroyo y, sin él, la aldea podría verse empujada a la desesperación y al hambre. El señor local pide a los magi de la alianza que, de algún modo, hagan que el arroyo vuelva a fluir."
+     ],
+     "caja" : "Dominaciones"
+    },
+    {
+     "h" : "Autoridades"
+    },
+    {
+     "p" : "Que toda persona esté sometida a las Autoridades que gobiernan …"
+    },
+    {
+     "n" : "Romanos 13:1"
+    },
+    {
+     "p" : "Las Autoridades son ángeles cósmicos que ordenan y regulan toda la creación, y a quienes gobiernan a su vez las Dominaciones. Son la potencia inquebrantable de Dios que brota por toda la existencia."
+    },
+    {
+     "p" : "Las Autoridades están bendecidas por la Iluminación Divina, que les permite llevar a cabo sus tareas sin el menor fallo. Desde la flor más pequeña y la brisa más leve hasta el sol, las esferas planetarias y el cambio de las estaciones, las Autoridades obran mediante la resplandeciente ordenanza de Dios."
+    },
+    {
+     "p" : "Las Autoridades también infunden en los corazones humanos las virtudes mundanas intelectuales, morales y teologales; por eso a estos ángeles se los conoce también como «Virtudes». Debido a su cometido de regular la creación, son las Autoridades quienes con más frecuencia actúan como agentes milagrosos de Dios, y por ello están muy ligadas a los santos. Como sustentan y vigilan el mundo natural, es probable que se den cuenta de cualquier intromisión hermética importante en el clima u otros fenómenos naturales en las zonas cubiertas por el Dominio, aunque su reacción no tiene por qué ser hostil. Las Autoridades (y las Potestades) suelen residir en regiones celestiales divinas (véase Regiones divinas)."
+    },
+    {
+     "p" : [
+      "Poder Divino: no menos de 5*",
+      "Rasgos de Personalidad: De principios +4, Inquebrantable +4",
+      "Poderes:",
+      "Autoridad Divina, 0 puntos, +0, Varía: Una Autoridad tiene conocimiento y mando absolutos sobre un único aspecto de la creación, que define su cargo divino. Puede ser algo tan pequeño como una brizna de hierba o un guijarro insignificante, o un río, un prado, una montaña, una nube o una tormenta, un rayo de luz, un trueno, o incluso las estrellas, los planetas, el sol o el cielo entero. Todas las cosas distintas dentro de un aura divina tienen una Autoridad; las cosas de otras auras tienen otras criaturas sobrenaturales que las gobiernan y protegen, como elementales o hadas menores. Este poder se usa para asegurar el funcionamiento natural de lo que la Autoridad tiene a su cargo; si la Autoridad no lo usara, la cosa se marchitaría o incluso dejaría de existir.",
+      "*La puntuación de Poder Divino de una Autoridad debe reflejar su cargo. Una Autoridad responsable de una flor puede tener Poder Divino 5, mientras que una responsable de una tormenta o de una montaña tiene un Poder de 15 o 20. La Autoridad que supervisa el sol, Galgilliel, tiene un Poder Divino de 70, y la responsable del invierno, Amabael, tiene un Poder Divino de 40.",
+      "GANCHO ARGUMENTAL:",
+      "El señor local planea talar un bosquecillo cercano a una de sus aldeas para hacer sitio a más campos de cultivo, pero, sin que el señor lo sepa, el bosquecillo está guardado por la Autoridad Horobael. Los intentos de Horobael por hacerle una Visión no han logrado que el señor cambie de opinión, así que ahora la Autoridad busca la ayuda de un personaje piadoso de la alianza para salvar la arboleda. Podrían intervenir también las muchas otras Autoridades que protegen otras partes del bosquecillo."
+     ],
+     "caja" : "Autoridades"
+    },
+    {
+     "h" : "Potestades"
+    },
+    {
+     "p" : "Así que quien resiste a las Potestades resiste a la ordenanza de Dios, y los que resisten recibirán sobre sí mismos condenación."
+    },
+    {
+     "n" : "Romanos 13:2"
+    },
+    {
+     "p" : "Antes de la Caída, Lucifer figuraba entre las Potestades (aunque con rango de Arcángel), a las que también se llama «Poderes». Muchos ángeles caídos fueron en su día Potestades, y las Potestades que quedan han asumido desde entonces el papel más activo en el combate contra la presencia diabólica en la creación. Lo hacen reforzando la determinación y la piedad de los humanos y ayudándoles a resistir los pensamientos pecaminosos. Las Potestades mantienen seguros los caminos divinos y conservan el equilibrio y la forma del cosmos y, junto con los arcángeles, constituyen el contingente principal de la Hueste Celestial que se desplegará el Día del Juicio. Si no residen en el Cielo, las Potestades se encuentran en regiones celestiales, desde donde ayudan a los mortales a resistir el mal."
+    },
+    {
+     "caja" : "Potestades",
+     "p" : [
+      "Poder Divino: no menos de 10",
+      "Rasgos de Personalidad: Armonioso +4, Amoroso +4",
+      "Poderes:",
+      "Equilibrio Divino, 1 o más puntos, +1, Varía: Mediante este poder, la Potestad puede intervenir en una trama diabólica para hacer pecar a alguien. Si un demonio crea un deseo pecaminoso en la mente de alguien, este poder permite a la Potestad crear un pensamiento virtuoso en la suya. El coste del poder es igual al coste del poder diabólico al que se opone.",
+      "Sendero Misterioso, 4 puntos, +0, Varía:",
+      "La Potestad puede crear un camino entre dos lugares cualesquiera que un ser no angélico, como un humano o un animal, puede recorrer al instante. Los dos lugares pueden estar tan lejos o tan cerca como la Potestad desee.",
+      "GANCHO ARGUMENTAL:",
+      "Cuando los personajes luchan contra algún enemigo diabólico y se enfrentan a una derrota inminente, los rescata un guerrero desconocido vestido de caballero. El caballero ofrece ayudar en el futuro a la alianza contra los ataques infernales y fomenta poco a poco un comportamiento más piadoso entre los compañeros y los grogs de la alianza."
+     ]
+    }
+   ],
+   "pags" : "22-24",
+   "id" : "a-coro2"
+  },
+  {
+   "pags" : "24-26",
+   "id" : "a-coro3",
+   "bloques" : [
+    {
+     "h" : "Principados"
+    },
+    {
+     "p" : "En los lugares celestiales, muy por encima de todo Principado, Potestad, Autoridad y Dominación, y de todo nombre que se nombra, no solo en este mundo, sino también en el venidero."
+    },
+    {
+     "n" : "Efesios 1:20-21"
+    },
+    {
+     "p" : "Los Principados velan por los asuntos humanos, principalmente por las naciones mortales, los reinos, las ciudades y las regiones geográficas. Toda unidad social, desde una familia hasta una aldea, un ducado y un imperio, tiene un Principado con poder para protegerla, guiarla y cuidarla. Son los ángeles de la guarda de grupos de personas, y no solo de individuos, y mueven muchos corazones y mentes hacia fines divinos. Lo hacen fomentando la oración y la conducta devota, y el respeto a la ley y a los líderes religiosos. Antaño cada nación del mundo, de Roma a Babilonia, tenía un Principado como guardián, pero cuando llegó la Caída todos, salvo el Principado de Israel, se pusieron del lado del Diablo. Hay Principados para todas las naciones, incluso las que aún no se han creado, y solo cayeron los Principados con autoridad sobre las naciones en el apogeo del reino de Israel. Los Principados que quedan se concentran ahora sobre todo en los gobernantes mortales, guiando a reyes y sheriffs hacia la piedad."
+    },
+    {
+     "caja" : "Principados",
+     "p" : [
+      "Poder Divino: no menos de 5",
+      "Rasgos de Personalidad: Burocrático +4, Regio +4",
+      "Poderes:",
+      "Fuerza Incalculable del Cielo, 5 o más puntos, +0, Vim: Investido de una autoridad semejante a la de Dios, un Principado puede ordenar a los poderes menores que huyan de quienes están bajo la protección de Dios durante un día (de un amanecer al siguiente). Los Principados pueden desterrar a todas las criaturas no divinas que se hallen en el dominio del ángel, lo que les impide entrar en la zona o permanecer en ella mientras dure el poder. Afecta a cualquier criatura con una puntuación de Poder que no sea Poder Divino, pero no a las criaturas meramente alineadas con un Reino concreto. El número de puntos de Poder gastados depende del tamaño de la zona afectada. Una familia cuesta 5 puntos de Poder; un caserío o una aldea, 10; una población o una ciudad, 15; un ducado, 20; un reino o una nación, 30; y un imperio, como Bizancio o el Califato islámico, 40 puntos. La Penetración de este poder se duplica contra los seres con Poder Infernal.",
+      "Conmover los corazones de los hombres, 10 o más puntos, +0, Mentem: Los Principados inculcan pensamientos espirituales y santos en cientos e incluso miles de mentes. Funciona de manera similar a Atemperar un aura divina (véase Bendecidos por Dios, Influencia Santa), salvo que el temple creado por el Principado se suma a cualquiera invocado por otra parte. El Principado elige el temple, que tiene un valor de +2. El número de puntos de Poder gastados es el mismo que en Fuerza Incalculable del Cielo. Gastar 5 puntos de Poder adicionales aumenta el temple en uno. Este poder solo puede afectar a zonas y personas que estén bajo un aura divina.",
+      "GANCHO ARGUMENTAL:",
+      "En su trato con la gente del pueblo cercano, los personajes notan un cambio considerable de actitud hacia la alianza. ¿Ha vuelto el Principado de la población a la gente contra ellos? ¿Y qué pueden hacer para enmendarlo?"
+     ]
+    },
+    {
+     "h" : "Arcángeles"
+    },
+    {
+     "p" : "Pues cuando el arcángel Miguel contendía con el Diablo y disputaba sobre el cuerpo de Moisés, no se atrevió a proferir juicio de maldición contra él, sino que dijo: «El Señor te reprenda»."
+    },
+    {
+     "n" : "Judas 1:9"
+    },
+    {
+     "p" : "Aunque son el octavo coro, los arcángeles figuran entre los más santos y principescos de todos los ángeles. Algunas de las figuras más majestuosas del Cielo son arcángeles, como Miguel y Gabriel. Más que en las demás jerarquías angélicas, el cargo de arcángel es un título y no algo ligado a la esencia del ángel, de modo que un querubín o un serafín puede ostentar el cargo de arcángel, mientras que algunos arcángeles fueron creados y existen por completo dentro del coro. Los arcángeles son los jefes del Cielo. La Divinidad majestuosa está unida místicamente a los arcángeles; cada uno de ellos está iluminado por la soberanía de Dios sobre toda la creación. Por eso los arcángeles ocupan en el Cielo un rango superior incluso al de los Serafines o las Dominaciones."
+    },
+    {
+     "p" : [
+      "Los cuatro Arcángeles más famosos, Miguel, Rafael, Uriel y Gabriel, están entre los seres más poderosos de la creación. El islam reconoce como arcángeles solo a Miguel, Gabriel, Israfel y Azrael. Aunque Dionisio el Areopagita enumera como arcángeles a Miguel, Gabriel, Rafael, Uriel, Chamuel, Zadkiel y Jophiel, la Iglesia se encamina a reconocer solo a Miguel, Gabriel y Rafael. Otras listas incluyen a Metatrón, Zerachiel, Remiel, Satqiel, Baraqiel y Sidriel.",
+      "Hay siete príncipes del Cielo —los arcángeles gobernantes, que presiden los siete Cielos—, pero la Hueste de los Arcángeles incluye a los ángeles gobernantes de todos los Coros Angélicos, así como a otros que forman la vanguardia del Cielo.",
+      "Los arcángeles no son omnipotentes, aunque muchos, como Miguel y Gabriel, se acercan a serlo; incluso el temible Azrael estuvo a punto de ser destruido por el patriarca Elías, y solo lo salvó la intervención directa de Dios.",
+      "Israfel: El Ángel de la Trompeta y del Juicio Final, Israfel (que es un Serafín) pondrá fin al mundo soplando una trompeta imponente mientras permanece sobre la roca sagrada de Jerusalén. Maestro de la música, el Señor usó el aliento de Israfel para dar vida al Coro de los Ángeles. Es tan compasivo que se asoma al Infierno seis veces al día y lo asalta un remordimiento tan terrible que llora sin cesar, tanto que el Señor debe impedir por medios milagrosos que sus lágrimas inunden la tierra.",
+      "Metatrón: En otro tiempo el humilde patriarca Enoc (llamado Idris en el Corán), Metatrón fue bendecido por Dios con 1.365.000 bendiciones y es ahora el ángel del Rostro del Señor; es también el Rey de los Ángeles y el Canciller del Cielo. Ser de llama viva, posee 36 pares de alas y 365.000 ojos, y es uno de los tres seres más grandes que existen (junto con Anafiel y Sandalfón). Metatrón es el único ángel (salvo quizá Gabriel) que rivaliza en poder con Miguel, y no pertenece a más coro que el de los Arcángeles.",
+      "Rafael: El más querido de todos los ángeles, Rafael («Dios ha sanado») es el Regente del Sol, jefe de los ángeles de la guarda y pertenece al coro de los Querubines. La responsabilidad especial de Rafael es proteger y nutrir el espíritu de la humanidad, pero también viaja por toda la creación para curar a los enfermos y aliviar las heridas.",
+      "Uriel: El «fuego (o luz) de Dios», Uriel es un Serafín y Arcángel de la Presencia. Como Patrón de la Profecía, se apareció a Noé para advertirle del Diluvio. Uriel es el ángel de ojos claros del terror que vela por los tormentos que se administran en el Infierno. Venerado en algunas zonas de Italia y Francia como san Uriel, fue retirado de la lista de ángeles reconocidos por la Iglesia occidental por el papa Zacarías en el 745.",
+      "Mientras que los coros superiores permanecen ocultos y misteriosos, los arcángeles son la Gloria Divina manifiesta. Encarnan por completo el poder inagotable de la Voluntad de Dios, y participan directamente de la Luz de Dios sin mezcla, que brilla eternamente con rayos tan límpidos que eclipsan incluso al sol.",
+      "Los arcángeles son la vanguardia de la Hueste del Señor, que tomará las armas el Día del Juicio para guerrear contra las fuerzas del Infierno. Un arcángel posee los rasgos que se indican en la ficha de Arcángel de la página siguiente, además de los de su coro original."
+     ],
+     "caja" : "Príncipes angélicos"
+    },
+    {
+     "caja" : "Arcángeles",
+     "p" : [
+      "Poder Divino: no menos de 50",
+      "Rasgos de Personalidad: Radiante +4, Racional +4",
+      "Poderes:",
+      "Luz Irresistible, 20 puntos, +20, Vim:",
+      "Mediante este poder, los Arcángeles combaten contra todas las fuerzas de la oscuridad. Al invocarlo, el Arcángel se llena del Poder de Dios e irradia una porción de la Luz sin freno del Reino Divino, que barre el pecado y abrasa el mal. Este haz de luz golpea a todos los que pueden percibir al Arcángel, infligiendo +40 de daño a todos los seres no divinos (el doble contra criaturas con Poder Infernal) y despojando a los seres no divinos de 10 puntos de Poder. Los seres reducidos a puntos de Poder negativos quedan destruidos de forma permanente. Este poder puede afectar a cualquiera o a todos los seres de los que el Arcángel tenga noticia, y tiene una Penetración igual a la puntuación completa de Poder del Arcángel, sin reducirla del modo habitual.",
+      "Divisibilidad Infinita, 0 puntos +0, Vim: Con este poder, un Arcángel puede estar simultáneamente en cualquier lugar y en todos aquellos donde se lo necesite sin perder lo más mínimo de su poder, dividiéndose en tantas copias perfectas y conscientes de sí mismas como desee, cada una con su propia puntuación de Poder Divino independiente, lo que le permite atender a la vez todos sus muchos deberes. Las copias son conscientes e independientes, saben en todo momento qué hace y qué percibe cada una de las demás, nunca discuten entre sí, y cada una vuelve a fundirse con las otras copias sin vacilar cuando ha cumplido su tarea. De este modo, Miguel puede estar ante las Puertas del Cielo, proteger el cuerpo de Moisés, sostener el Trono de Dios y velar personalmente por sus incontables santuarios de montaña.",
+      "GANCHO ARGUMENTAL:",
+      "Durante el Gran Tribunal, el Arcángel Seferiel (véase Ars Magica 5.ª edición, capítulo 13, Bestiario), vigilante de la Orden de Hermes, se presenta ante los magi reunidos para advertirles de una amenaza terrible que podría devastar Europa (puede ser una amenaza puramente mágica, una mundana como la inminente invasión de los mongoles, o el peligro potencial para la Orden que suponen los recién formados dominicos y la incipiente Inquisición papal)."
+     ]
+    },
+    {
+     "h" : "Ángeles"
+    },
+    {
+     "p" : "Los ángeles, mensajeros de Dios, son los servidores más omnipresentes de lo Divino. Los teólogos han calculado que el número de ángeles supera los doscientos sesenta y seis millones, aunque la cifra exacta nunca podrá conocerse y puede ser aún mayor, ya que cada alma viva tiene su propio ángel de la guarda. Los ángeles son los cuidadores de la humanidad y del mundo. Fueron hechos a imitación de Dios y superan con mucho a los humanos como seres intelectuales y virtuosos. Son radiantes y existen en comunicación abundante con Él. La función de la novena Jerarquía Angélica es volver a los humanos hacia lo Divino, elevar su espíritu y cuidar de sus almas. Cuando muere la persona a su cargo, la consuelan y llevan su alma a su recompensa (o a su castigo)."
+    },
+    {
+     "caja" : "Ángeles",
+     "p" : [
+      "Poder Divino: al menos 1",
+      "Rasgos de Personalidad: Amoroso +4, Compasivo +4",
+      "Poderes:",
+      "Guía Divina, 1 punto, +1, Mentem:",
+      "Con este poder, el ángel puede modificar en 3 (en más o en menos) cualquier tirada de Rasgo de Personalidad que pueda llevar al objetivo a obrar con virtud o piedad.",
+      "Siervo Celestial, 1 punto, +5, Vim:",
+      "Mediante este poder, el ángel puede duplicar todos sus rasgos al oponerse a un ser con Poder Infernal o al combatir contra él. Esto no incluye el total de puntos de Poder del ángel, pero sí su Resistencia Mágica. Este poder dura lo que dure el conflicto.",
+      "GANCHO ARGUMENTAL:",
+      "Un ángel disfrazado de erudito pide ayuda para encontrar las lágrimas de Sandalfón, que cayeron a la tierra cuando murió el profeta Muhammad. Las dos lágrimas son poderosas reliquias divinas y también las busca un aquelarre diabólico, que quiere usarlas como conexiones arcanas con Sandalfón e impedir que lleve al Cielo las oraciones de los fieles."
+     ]
+    },
+    {
+     "h" : "Los grigori, los Vigilantes"
+    },
+    {
+     "p" : "…pues en sus días descendieron a la tierra los ángeles del Señor, los que son llamados Vigilantes, para que instruyeran a los hijos de los hombres y para que hicieran juicio y rectitud sobre la tierra."
+    },
+    {
+     "n" : "Jubileos 4:15-16"
+    },
+    {
+     "p" : "Los Vigilantes («grigori» en hebreo) son el misterioso décimo coro, también llamado los «Hijos de Dios», que permanecieron neutrales durante la Guerra en el Cielo y fueron arrojados a la Tierra y no al Infierno. Su caída en desgracia llegó cuando caminaron entre los hijos de Set y se unieron con mortales. Rechazados por el Cielo pero no condenados al Infierno, los grigori son maestros del saber y del conocimiento terrenal, y ahora vagan por la Tierra avergonzados, disfrazados de mortales con la esperanza de escapar a la atención de los ángeles y otros seres divinos."
+    },
+    {
+     "p" : "Ahora son solo 200, y los Vigilantes aún sirven a un propósito Divino difundiendo sabiduría y conocimiento sagrados, aunque ya no se les concede un lugar en la Jerarquía Celestial. Cuando fueron arrojados a la tierra, quedaron atrapados para siempre en su Manto angélico. Ahora, si los «matan», a menos que tengan Poder Divino suficiente para crear al instante otro Manto, mueren de forma definitiva."
+    },
+    {
+     "p" : "Algunos magi herméticos creen que los grigori fueron los responsables de enseñar a la humanidad el arte de la magia y que los Vigilantes se transformaron en poderosos espíritus mágicos, convirtiéndose en los dioses paganos (o Antiguos), en el origen de los elementales e incluso de los dragones. Se cree ampliamente que algunos grigori completaron la Caída y sirven ahora al Infierno como poderosos demonios."
+    }
+   ],
+   "n" : "Principados, arcángeles, ángeles y grigori"
+  },
+  {
+   "n" : "Dirigir ángeles en las historias",
+   "bloques" : [
+    {
+     "h" : "Dirigir ángeles"
+    },
+    {
+     "p" : "Serán como los ángeles de Dios en el Cielo"
+    },
+    {
+     "n" : "Mateo 22:30"
+    },
+    {
+     "p" : "Los ángeles, como criaturas Divinas y servidores directos de Dios, plantean retos de interpretación únicos. Son criaturas perfectas con una comprensión casi completa del Plan Divino. Son majestuosos, santos, misteriosos, resplandecientes y espirituales. ¿Cómo puedes, como narrador, hacerles justicia? ¿Cómo pueden usarse los ángeles en tu saga? ¿Son meros recursos argumentales o personajes por derecho propio?"
+    },
+    {
+     "c" : "Usos de los ángeles en las historias"
+    },
+    {
+     "p" : "Los ángeles son el deus ex machina definitivo. Pueden aparecer para salvar la situación, sacar de apuros a los personajes de los jugadores o darles información vital sobre cómo derrotar a un demonio que aterroriza la comarca. También aparecen a menudo en la tierra como humanos corrientes, actuando de manera más sutil."
+    },
+    {
+     "c" : "Como personajes"
+    },
+    {
+     "p" : "Los ángeles no resultan muy divertidos como personajes jugadores. Están limitados en lo que pueden hacer y decir. Son seres perfectos sin otras metas, deseos ni anhelos que servir y amar a Dios. En el Cielo no hay política, ni aventuras, ni dramas ni conflictos de personalidad; solo hay una armonía perfecta e interminable."
+    },
+    {
+     "p" : "Lejos de los personajes imperfectos y atormentados por la angustia de otros juegos de rol o de los cómics y películas populares, los ángeles de Europa Mítica son individuos gloriosos y sagrados con un propósito claro y santo. No se quejan, no discuten ni pelean entre sí, sino que cumplen su solemne deber con alegría y amor."
+    },
+    {
+     "p" : "Los ángeles suelen adoptar el Manto de un personaje aparentemente inocuo e integrarse en la sociedad. Un ángel podría infiltrarse en una alianza y convertirse en parte del reparto secundario, ofreciendo consejo o ayuda a los grogs o a los compañeros. También podría hacer de antagonista, intentando detener los hábitos impíos de una alianza o convencerla de que actúe con más devoción."
+    },
+    {
+     "p" : "Algunos ángeles se interesan por las artes ocultas y mágicas, como el Arcángel Seferiel (Ars Magica 5.ª edición, p. 198), y así siguen las acciones de los magi herméticos, mientras que otros pueden estar presentes en las cortes nobles o eclesiásticas, aconsejando y guiando a duques u obispos. Los ángeles también pueden ofrecer su ayuda si los personajes se ven acosados por una amenaza infernal, como un ataque demoníaco o una plaga diabólica."
+    },
+    {
+     "p" : "Los ángeles de la guarda o los ángeles interesados en una comunidad (como un monasterio) o en un dominio (como una baronía o un feudo) pueden adoptar forma humana y caminar entre los habitantes. A menos que exista una necesidad acuciante, estos ángeles rara vez usan sus poderes divinos; prefieren guiar a los mortales para que realicen actos santos por voluntad propia."
+    },
+    {
+     "p" : "Los ángeles recompensan siempre el trato bondadoso que se les dispensa y castigan la crueldad; nunca se sabe si la persona con la que se trata es un ángel disfrazado, así que conviene ser amable."
+    },
+    {
+     "c" : "Como ganchos"
+    },
+    {
+     "p" : "La manera más sencilla de usar a los ángeles en una historia es como gancho (véase Ars Magica 5.ª edición, p. 212). Un ángel podría pedir (disfrazado de humano o en una Visión) que los personajes realicen una tarea para él, como motor de una historia, o aparecer para responder a una oración y dar a los personajes una pista muy necesaria para resolver un misterio. Cada Coro Angélico incluye un gancho argumental como ejemplo."
+    },
+    {
+     "p" : "Los ángeles también pueden ser fuentes melodramáticas de información o de preguntas sin respuesta. Hablar con un ángel, sobre todo durante una Visión o cuando se lo invoca mediante la Merkavah, probablemente incluirá:"
+    },
+    {
+     "l" : [
+      "Profecías terribles;",
+      "Misiones imposibles;",
+      "Instrucciones inexplicables;",
+      "Silencios inescrutables;",
+      "Insultos y burlas;",
+      "Predicciones gozosas;",
+      "Alabanzas a Dios;",
+      "Afirmaciones que suenan profundas pero que por lo demás son incomprensibles;",
+      "Relatos extraños; y",
+      "Cálidos saludos."
+     ]
+    },
+    {
+     "c" : "Como símbolos"
+    },
+    {
+     "p" : "Hacia el siglo XII hubo algunos intentos de equiparar los nueve Coros Angélicos con las jerarquías de la sociedad mortal. Algunos cristianos creen que, cuando un alma va al Cielo, se la puede situar junto al Coro equivalente. Los monjes y sacerdotes contemplativos se situarían junto a los órdenes angélicos más elevados, mientras que los reyes piadosos se encontrarían con los Principados y los Tronos."
+    },
+    {
+     "p" : "Los ángeles también representan ideales o cosas, como la Esperanza o la renovación de la primavera, y por eso podrían aparecer de manera figurada en una historia para presagiar algo; o, a la inversa, cosas mundanas pueden simbolizar la presencia o la intervención de un ángel. Un sueño con Azrael podría anunciar una muerte importante, mientras que un león merodeando cerca de la alianza podría indicar que un Trono o un querubín se ha interesado por las actividades de los magi."
+    },
+    {
+     "h" : "Interpretar ángeles"
+    },
+    {
+     "p" : "Los ángeles pueden ser casi perfectos, pero no son infalibles. Tienen una comprensión profunda de lo Divino, pero no conocen el saber secreto de Dios, y no conocen el futuro ni nada que no hayan experimentado o «percibido». Los ángeles pueden cometer errores, sobrestimar o subestimar a alguien, y ser burlados o engañados. Simplemente, es poco probable que ocurra."
+    },
+    {
+     "p" : "Lo más probable es que los ángeles aparezcan en tu saga de una de dos maneras: bien con el espléndido ropaje de una Visión, bien vestidos con sus Mantos. La mayoría de los ángeles de la guarda (Ars Magica 5.ª edición, p. 43) se comunican con las personas a su cargo mediante Visiones."
+    },
+    {
+     "p" : "Cuando se aparecen en una visión, los ángeles inspiran asombro y temor, y suelen ir ligados a imágenes y símbolos extraños o ajenos. Lee los pasajes bíblicos citados y recorre ambos Testamentos y el Corán. Los ángeles aparecen para transmitir mensajes concretos, dar consejo y dictar el juicio Divino."
+    },
+    {
+     "p" : "Los ángeles también pueden aparecer como personas normales. Cuando lo hacen, su naturaleza angélica queda oculta. Actúan y parecen una persona normal en todos los aspectos. A menos que alguna circunstancia extraordinaria los obligue, rara vez romperán este disfraz, y por tanto su conducta es del todo mundana. Si uno aparece como una sabia anciana lavandera o un valeroso caballero, nada de lo que haga debe hacerlo parecer otra cosa que una lavandera o un caballero. En este caso, un ángel puede interpretarse como cualquier otro personaje no jugador."
+    }
+   ],
+   "pags" : "26-27",
+   "id" : "a-dirigir"
+  },
+  {
+   "pags" : "27-29",
+   "id" : "a-ej1",
+   "n" : "Ángeles de ejemplo: Asuryal, Azrael y Camuel",
+   "bloques" : [
+    {
+     "h" : "Ángeles de ejemplo"
+    },
+    {
+     "h" : "Asuryal, Heraldo de la Liberación"
+    },
+    {
+     "p" : "El ángel del Señor acampa alrededor de los que le temen, y los libra."
+    },
+    {
+     "n" : "Salmos 34:7"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Asuryal, Heraldo de la Liberación, p. 27]"
+    },
+    {
+     "p" : "Apariencia: Asuryal se presenta como un hombre de mediana edad y modales apacibles, vestido normalmente con ropas modestas de la región en que se encuentre. Tiene ojos sabios y, cuando se halla en auras Divinas especialmente poderosas, su piel parece luminiscente."
+    },
+    {
+     "p" : "Asuryal es el Principado que guarda el dominio del señor mundano más cercano a la alianza del personaje. Ha adoptado la forma de un consejero menor del señor y, aunque no realiza ninguna acción divina manifiesta para ayudar al aristócrata, Asuryal aconseja al señor y a quienes lo rodean. Asuryal no tiene por qué ser hostil a los magi de los jugadores ni a los habitantes de la alianza, pero se opondrá a cualquier intento de poner en peligro el gobierno del señor, y puede incluso pedir la ayuda de otros ángeles."
+    },
+    {
+     "h" : "Azrael, el Arcángel de la Muerte"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Azrael, el Arcángel de la Muerte, p. 28]"
+    },
+    {
+     "p" : "Apariencia: Un hombre enorme, de complexión poderosa, de piel pálida y pelo negro, vestido con túnicas oscuras. Porta una lanza."
+    },
+    {
+     "p" : "Azrael (‘Azra’il o ‘Izra’il en el islam) no es el único ángel de la muerte, pero es a la vez el ángel principal de la muerte y uno de los arcángeles. Es también el más fuerte físicamente de los ángeles. Los personajes nunca lo encontrarán en su forma natural, pues es verdaderamente inmenso; se dice que, si se vertieran sobre su cabeza todas las aguas de la tierra, no caería una gota al suelo, y que sus 70.000 pies abarcan los cielos. Por eso lo más probable es encontrarlo con la forma que aquí se describe. El cometido especial de Azrael es la extracción de las almas de los profetas, pero puede encontrárselo recogiendo las de otros. No obstante, convendría que los personajes no estorbaran su labor, porque puede ser despiadado si se lo provoca."
+    },
+    {
+     "h" : "Camuel, el Ángel Oscuro"
+    },
+    {
+     "p" : "Y Jacob se quedó solo, y luchó con él un hombre hasta que rayaba el alba. Y cuando vio que no prevalecía contra él, le tocó en el hueco del muslo; y el hueco del muslo de Jacob se descoyuntó mientras luchaba con él."
+    },
+    {
+     "n" : "Génesis 32:24-25"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Camuel, el Ángel Oscuro, p. 28]"
+    },
+    {
+     "p" : "Apariencia: Camuel parece un hombre alto y musculoso, aunque sin nada llamativo, de edad indeterminada. Tiene sombras profundas alrededor de los ojos y su lengua brilla como la plata."
+    },
+    {
+     "p" : "Camuel («el que ve a Dios») es la misteriosa figura que luchó con el patriarca Jacob (descrito en Génesis 32:24-30), aunque algunas tradiciones dicen que quien luchó aquella noche fue Miguel o Uriel. Camuel es una figura angélica importante, aunque poco conocida, con un pasado triste. Aunque visitó a Jesús en el Huerto de Getsemaní junto con Gabriel, cayó de su exaltada posición de arcángel al intentar impedir que Moisés recibiera la Torá. Por esa decisión inexplicable, Dios permitió a Moisés despojar a Camuel de su gloria y poder angélicos, dejándolo muy disminuido. Ahora sirve como mediador de los fieles, llevando sus oraciones ante los demás Príncipes del Cielo."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Eiael, Ayuda de los Sabios"
+    },
+    {
+     "p" : "Traman maldades en su lecho; se han puesto en un camino que no es bueno; no rechazan el mal."
+    },
+    {
+     "n" : "Salmos 36:4"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Eiael, Ayuda de los Sabios, p. 29]"
+    },
+    {
+     "p" : "Apariencia: Eiael se presenta como un anciano venerable y a la vez imponente, de rostro blanco luminiscente, barba plateada y labios de fuego. Viste ropas impresionantes de la región en que aparezca y lleva una alforja con un sinfín de libros e instrumentos misteriosos. Si lo necesita, Eiael puede reducir su gloria angélica y parecer más corriente."
+    },
+    {
+     "p" : "Cuando los ángeles Harut y Marut revelaron las artes mágicas a la humanidad, según se cuenta en el Corán (2:102), se los envió con el propósito de tentar a los fieles para que los verdaderamente justos resistieran y fueran bendecidos. Después de que las artes mágicas pasaran a manos humanas, a Eiael se le encomendó guardar a los amantes de la sabiduría que practicaban las artes mágicas. Cuando Salomón recibió el Ars Notoria de Miguel, Eiael viajó desde el Cielo con el arcángel."
+    },
+    {
+     "p" : "Eiael tiene un gran conocimiento de todas las artes humanas, sean mágicas o naturales, filosóficas o teológicas. Es a menudo el ángel que guía a los practicantes cuando alcanzan el Cuarto Anillo de Salomón (véase Mythic Christianity, Ars Notoria), pero también puede acompañar a otros ritualistas santos en su búsqueda de la magia sagrada. Con este fin (y a diferencia de otros ángeles), Eiael está dispuesto a dejarse invocar por magos que sean devotos y reconozcan el potencial de pecado de sus artes mágicas, y puede responder a un ritual mágico especial que incluye la recitación del salmo 36. No responde a una invocación pecaminosa."
+    },
+    {
+     "h" : "Gabriel, el Arcángel de la Profecía"
+    },
+    {
+     "p" : "Di (oh, Muhammad, a la humanidad): ¿Quién es enemigo de Jibril? Pues es él quien ha revelado (esta Escritura) a tu corazón con permiso de Alá, confirmando lo que se reveló antes, y como guía y buena nueva para los creyentes."
+    },
+    {
+     "n" : "— Corán 2:97"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Gabriel, Arcángel de la Profecía, p. 30]"
+    },
+    {
+     "p" : "Apariencia: Gabriel suele adoptar la forma de un hombre compasivo y gentil, a veces con alas que le nacen de los hombros o de los brazos."
+    },
+    {
+     "p" : "Más accesible y de talante más intelectual que sus compañeros, el Arcángel Gabriel (Jibril o Jabra’il en el islam) es el mensajero principal de Dios, conocido sobre todo por haber instruido al profeta Daniel, por haber anunciado a la Virgen María la encarnación de Cristo y por haber llevado a Muhammad la revelación del Corán, a quien además aconsejó de continuo. Pueden encontrarlo los personajes que buscan sabiduría, en particular si esa sabiduría es de naturaleza religiosa. Lo más probable es encontrarlo con la forma que aquí se describe; en su forma natural es una figura de 600 alas lo bastante grande como para estar a horcajadas sobre el horizonte."
+    },
+    {
+     "h" : "Kolazonta, el Castigador"
+    },
+    {
+     "p" : "…nuestro padre Aarón, armado con el incensario, corrió por en medio de la multitud del pueblo y venció al ángel de fuego …"
+    },
+    {
+     "n" : "4 Macabeos 7:11"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Kolazonta, el Castigador, p. 30]"
+    },
+    {
+     "p" : "Apariencia: Kolazonta aparece casi siempre como una nube oscura y amenazadora, pero en raras ocasiones puede manifestarse como un hombre de fuego blanco, con venas de llama y ojos de relámpago."
+    },
+    {
+     "p" : "Kolazonta es uno de los ángeles encargados por el Señor de castigar a Sus fieles por sus faltas y, como tal, es un servidor de Uriel, el Ángel del Castigo."
+    },
+    {
+     "p" : "Kolazonta fue el ángel que trajo la plaga sobre los israelitas (en Números 16:46-50) por rebelarse contra Moisés. Aarón derrotó a Kolazonta después de que Moisés le dijera que la plaga había sido levantada. Kolazonta es un ángel sombrío que ejecuta el castigo del Señor sin miedo ni favoritismo. A menudo está presente entre ejércitos o ciudades sitiadas, esperando la orden del Señor para infligir una plaga sobre los pecadores."
+    }
+   ],
+   "n" : "Ángeles de ejemplo: Eiael, Gabriel y Kolazonta",
+   "id" : "a-ej2",
+   "pags" : "29-30"
+  },
+  {
+   "n" : "Ángeles de ejemplo: san Miguel y Midael",
+   "bloques" : [
+    {
+     "h" : "San Miguel, Capitán de la Hueste Celestial"
+    },
+    {
+     "p" : "Pero yo te declararé lo que está inscrito en el libro de la verdad. No hay nadie conmigo que contienda contra estos príncipes, salvo Miguel, vuestro Príncipe."
+    },
+    {
+     "n" : "Daniel 10:21"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): San Miguel, Capitán de la Hueste Celestial, p. 30]"
+    },
+    {
+     "p" : "Apariencia: Miguel aparece casi siempre como un enorme guerrero acorazado, de yelmo reluciente, lanza o espada como un rayo y un gran escudo. Para los piadosos y para los pecadores por igual, es una figura aterradora. También puede aparecer como juez de almas, y lleva una balanza con la que juzga a las almas de los difuntos."
+    },
+    {
+     "p" : "Miguel (Mika’il en el Corán) es el más grande y querido de todos los arcángeles, salvo posiblemente Gabriel y Metatrón, y fue el primer ángel en obedecer la orden de Dios de adorar a Adán."
+    },
+    {
+     "p" : "Es uno de los pocos ángeles nombrados expresamente en las Sagradas Escrituras, en Daniel (10:13 y 12:1), donde es uno de los «príncipes principales» y guardián de Israel, quien (según el Apocalipsis de san Juan, 12:7) en Armagedón encabezaría la carga angélica contra el Anticristo y las fuerzas del Infierno. La epístola de san Judas menciona también la lucha de san Miguel con el diablo por el cuerpo de Moisés, en la que impidió a Satanás profanar la tumba del patriarca. Cuenta la leyenda que fue entonces cuando san Miguel arrojó al rebelde Lucifer al Infierno y ocupó su lugar como jefe de los príncipes del Cielo, lo que convierte a Miguel en el ser más poderoso de la creación. La tradición de la Iglesia afirma también que san Miguel es el ángel que «guarda el camino del árbol de la vida» (Génesis 3:24) montando guardia a las puertas del paraíso, y que fue el ángel que se apareció a Balaam (Números 22:22-35). En la costumbre cristiana, se lo venera como santo que puede interceder ante Dios en favor de los fieles devotos, y en la tradición islámica se sienta a la diestra de Dios, frente a Gabriel."
+    },
+    {
+     "p" : "Con ello, los deberes de san Miguel son dirigir la batalla contra el Diablo, aparecerse a los fieles a la hora de su muerte y ofrecerles la salvación, conducirlos luego al juicio, y proteger y guardar a los elegidos de Dios (que serían las gentes de las tres religiones «del Libro»). Aunque es belicoso, san Miguel es también el patrón de los enfermos y se lo conoce como gran sanador; protege además a los marineros y a muchas cimas de montañas."
+    },
+    {
+     "p" : "San Miguel es un ángel activo y se ha aparecido muchas veces para obrar milagros portentosos. Es conocido en particular por sus muchos manantiales y aguas curativos en Grecia y el Levante, y por ser el protector del río Nilo. San Miguel puede encontrarse por toda Europa Mítica en sus muchos santuarios de montaña, velando por las órdenes de caballería surgidas en su nombre; en las Atalayas del Mundo, siempre vigilante ante los ataques contra la Ciudad de Dios; y también montando guardia en las Puertas del Infierno. San Miguel fue también el ángel que enseñó a Salomón el Ars Notoria."
+    },
+    {
+     "h" : "Midael, Capitán del Ejército Celestial"
+    },
+    {
+     "p" : "Sean vueltos atrás y confundidos los que traman el mal contra mí. Sean como paja ante el viento, con el ángel del Señor empujándolos. Sea su camino oscuro y resbaladizo, con el ángel del Señor persiguiéndolos."
+    },
+    {
+     "n" : "Salmo 35:5-6"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Midael, Capitán del Ejército Celestial, p. 31]"
+    },
+    {
+     "p" : "Apariencia: Midael aparece en la tierra con el aspecto de un caballero o un guerrero. Su naturaleza angélica se nota en su piel de un blanco luminoso y en sus ojos brillantes."
+    },
+    {
+     "p" : "Midael es uno de los capitanes de la hueste celestial, dirigida por Miguel. Es el ángel invocado por David en los salmos 34 y 35, y es el defensor de quienes sufren la persecución de hombres malvados; con frecuencia aparece como un caballero o un gran guerrero para proteger a los inocentes o a los justos de enemigos deshonrosos o de agresores perversos. Posee una gran destreza marcial, pero también es un guerrero astuto y ha derrotado con ingenio y agudeza a muchos oponentes de mayor habilidad o poder que él."
+    }
+   ],
+   "id" : "a-ej3",
+   "pags" : "30-32"
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Munkar y Nakir, los Interrogadores"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Munkar y Nakir, los Interrogadores, p. 32]"
+    },
+    {
+     "p" : "Apariencia: Dos hombres idénticos con túnicas verdes."
+    },
+    {
+     "p" : "Encargados de las almas de los musulmanes muertos, Munkar y Nakir son ángeles que examinan y, si es necesario, castigan a los que están a su cargo en sus tumbas. Preguntan a los muertos qué opinan de Muhammad. Los fieles responderán que es el Mensajero de Dios, tras lo cual los ángeles los dejarán en paz para que esperen el Día del Juicio. En cambio, los incrédulos y los pecadores no sabrán responder, y los ángeles los castigarán golpeándolos durante el tiempo que Dios quiera, en algunos casos hasta el Día del Juicio."
+    },
+    {
+     "h" : "Nasir, el Ayudante"
+    },
+    {
+     "p" : "Como no podía caminar, subí a la montaña a caballo, mientras todas sus laderas estaban cubiertas de trozos de piedra y guijarros que resbalaban hacia atrás bajo las patas del caballo cada vez que los pisaban sus cascos ... Resbaló hacia atrás, con los guijarros y las lascas de piedra deslizándose bajo él, y cayó. Así que desmonté, ayudé al caballo a ponerse en pie y me detuve, incapaz de moverme. En aquel momento bajó hacia mí desde la montaña un hombre que me sujetó de la mano, mientras mi otra mano sujetaba al caballo de carga, hasta que me llevó a la cima. No, por Alá, no supe quién era aquel hombre y no volví a verlo. ... No era otro que un ángel al que Alá, movido por la compasión hacia mí, envió en mi ayuda."
+    },
+    {
+     "n" : "Usama ibn Munqidh (m. 1188), El libro de la enseñanza por el ejemplo"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Nasir, el Ayudante, p. 33]"
+    },
+    {
+     "p" : "Apariencia: Un hombre sin pretensiones, vestido con ropas de viaje muy gastadas."
+    },
+    {
+     "p" : "Nasir es un ángel menor encargado de la seguridad de los viajeros piadosos. Pasa la mayor parte del tiempo ayudando a los necesitados: parece llegar por medios mundanos desde un lugar apenas fuera de la vista, presta la ayuda que puede y se marcha de nuevo antes de que puedan interrogarlo demasiado sobre su origen."
+    },
+    {
+     "h" : "Samuil, Guía Angélico"
+    },
+    {
+     "p" : "Estaba muy angustiado, llorando dormido en mi lecho, y se me aparecieron dos hombres muy grandes, como nunca he visto en la tierra: sus rostros brillaban como el sol, sus ojos eran velas ardientes, de sus bocas salía fuego, sus vestidos y su canto eran diversos, y sus brazos como alas de oro. Se pusieron a la cabecera de mi lecho y me llamaron por mi nombre."
+    },
+    {
+     "n" : "2 Enoc, 1:5-7"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino divino): Samuil, Guía Angélico, p. 33]"
+    },
+    {
+     "p" : "Apariencia: Samuil se presenta como un hombre grande y resplandeciente, cuyo rostro brilla como el sol y cuyos ojos relucen con luz sagrada. Sus brazos parecen alas de oro. Lleva un ceñidor de oro, y sus vestiduras de blanco purísimo están cubiertas de los nombres sagrados de Dios."
+    },
+    {
+     "p" : "Samuil, junto con Raguel, transportó al patriarca Enoc a través de los siete Cielos para presentarse ante Dios. Es responsable de mantener despejado el camino celestial por el que viajan las almas, y también de que los fieles conozcan la palabra y la soberanía del Señor. Dios le encargó ayudar a Enoc a registrar el viaje por los siete Cielos, y sirvió a Enoc mientras el patriarca aún residía en la tierra. Desde que Enoc ascendió al Cielo y se convirtió en Metatrón, Samuil es el responsable de transmitir visiones a santos y profetas. Puede haber sido también uno de los ángeles de justicia que llevaron a san Pablo a los Cielos."
+    }
+   ],
+   "n" : "Ángeles de ejemplo: Munkar y Nakir, Nasir y Samuil",
+   "id" : "a-ej4",
+   "pags" : "32-33"
+  }
+ ],
+ "es" : true,
+ "fuente" : "«Realms of Power: The Divine» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)"
+}

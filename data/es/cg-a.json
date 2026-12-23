@@ -1,0 +1,1129 @@
+{
+ "es" : true,
+ "fuente" : "«Cities and Guilds» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec" : [
+  {
+   "pags" : "5-7",
+   "n" : "Introducción",
+   "bloques" : [
+    {
+     "p" : "A menos que la saga transcurra en los mismos confines del mundo civilizado, los magi y la gente de la alianza entrarán inevitablemente en contacto con los núcleos urbanos y con las actividades que giran en torno a ellos. Aunque haya artesanos cualificados que vivan y trabajen en una alianza, tarde o temprano hará falta algo que deba comprarse fuera: quizá un candelabro de cristal sin defecto para un encantamiento, o un par de guantes de la mejor cabritilla para una maga que ya no soporta el contacto del hierro. Pocas alianzas son autosuficientes siquiera en los productos de todos los días, y se enviará a la gente de la alianza a comprar queso al mercado local o a encargar remesas de vino en una feria anual."
+    },
+    {
+     "p" : "Este libro ofrece información de fondo sobre los centros urbanos de Europa Mítica, las actividades artesanales y los gremios que las controlan, la vida de los mercaderes y el comercio, que es la sangre vital de villas y ciudades."
+    },
+    {
+     "h" : "Introducción"
+    },
+    {
+     "h" : "La Orden de Hermes en Europa Mítica"
+    },
+    {
+     "p" : "Conviene recordar que la Orden de Hermes forma parte del tejido de Europa Mítica. Los nobles y la Iglesia suelen saber que la Orden existe, y los campesinos pueden conocer la alianza de su comarca. Dentro de la villa, sus habitantes también pueden saber de una alianza cercana, en particular si los magi o los grogs frecuentan el mercado; los artesanos de oficios especializados pueden fabricar de vez en cuando material de laboratorio para los magi; y los factores mercantiles pueden tratar con los agentes de compras de la alianza, o incluso adquirirle productos. Por supuesto, es probable que el resto de Europa Mítica esté mal informado y lleno de prejuicios sobre los pormenores de la Orden de Hermes, pero esta es, con todo, un grupo oscuro más que secreto."
+    },
+    {
+     "p" : "Esto significa que a la mayoría de las alianzas les resulta impracticable rehuir todo contacto con el mundo mundano. Los magi o la gente de la alianza que viajan a la villa han de tomar muchas decisiones sobre los conocimientos que revelan, la riqueza material que exhiben y el poder que muestran ante los vecinos. Las alianzas pobladas por un número muy grande de grogs (más de 100) pueden incluso ser tomadas por pequeñas villas por el mundo mundano."
+    },
+    {
+     "p" : "Por fortuna, muchas sentencias de los Tribunales han afirmado que es posible que los magi traten con lo mundano, pero, por la misma razón, muchos magi han sido sancionados por «traer la ruina a [sus]"
+    },
+    {
+     "h" : "Bibliografía"
+    },
+    {
+     "p" : "Backman, C. R. The Worlds of Medieval Europe, Oxford University Press, 2003"
+    },
+    {
+     "p" : "Black, A. Guilds and Civil Society in European Political Thought from the Twelfth Century to the Present, Cornell UP, 1984"
+    },
+    {
+     "p" : "Berger, M., Hildegard of Bingen: on Natural Philosophy and Medicine, D.S. Brewer, 1999"
+    },
+    {
+     "p" : "Botticini y Siow, Why Dowries?, ponencia presentada en la 8.ª Conferencia Anual de la Econometric Society, 2000: http://www.econometricsociety.org/meetings/wc00/ pdf/0200.pdf"
+    },
+    {
+     "p" : "Brooke, C., Luscombe, D., et al. Church and Government in the Middle Ages, Cambridge University Press, 1976 Cameron, D. K. The English Fair, Sutton Publishing, Stroud, 1998"
+    },
+    {
+     "p" : "Dutaillis, C. P. The French Communes in the Middle Ages, North- Holland Publishing Company, 1978"
+    },
+    {
+     "p" : "Epstein, S, Wage Labor & Guilds in Medieval Europe, U. of North Carolina P., 1991"
+    },
+    {
+     "p" : "Fuhrmann, H. Germany in the High Middle Ages, Cambridge University Press, 1986"
+    },
+    {
+     "p" : "Geijer, A. A History of Textile Art, Pitman Press, 1979 sodales». Algunas actividades —inundar el mercado de bienes mágicos o devastar villas, por ejemplo— son claramente infracciones del Código, pero la legalidad de muchas otras activi-"
+    },
+    {
+     "p" : "Gies, J. y Gies, F. Life in a Medieval City, Harper & Row, 1969"
+    },
+    {
+     "p" : "Gies, F., y Gies J. Cathedral, Forge, and Waterwheel: Technology and Invention in the Middle Ages, HarperCollins Publishers, 1994"
+    },
+    {
+     "p" : "Gimpel, J. The Medieval Machine: The Industrial Revolution of the Middle Ages, Barnes & Noble, Inc., 2003"
+    },
+    {
+     "p" : "Le Goff, J., ed. The Medieval World, Collins & Brown, 1996"
+    },
+    {
+     "p" : "Haverkamp, A. Medieval Germany 1056-1273, Oxford University Press, 1988 Llandels, J.G. Engineering in the Ancient World, University of California Press, 1978"
+    },
+    {
+     "p" : "Lloyd, G. E. R., ed. Hippocratic Writings, Penguin Book, Ltd, 1978"
+    },
+    {
+     "p" : "Mackenney, R. Tradesmen and Traders: The World of the Guilds in Venice and Europe, c.1250 – c.1650, Barnes & Noble Books, 1987"
+    },
+    {
+     "p" : "Miller, E. y Hatcher, J. Medieval England: Towns, Commerce and Crafts 1086-1348, Longman, 1995 Moore, E. W. The Fairs of Medieval England, Pontifical Institute of Mediaeval Studies, Toronto, 1985"
+    },
+    {
+     "p" : "National Imagery and Mapping Agency, Distances Between Ports (2001). http://164.214.12.145/ NAV_PUBS/DBP/dbpfirst.pdf ties es discutible. De hecho, la política del Tribunal es un factor muy importante para determinar si una interacción concreta con lo mundano infringe o no el Código. Un magus"
+    },
+    {
+     "p" : "Pfaffenbichler, M. Medieval Craftsmen: Armourers, University of Toronto Press, 1992"
+    },
+    {
+     "p" : "Postan, M. M. Medieval Trade and Finance, Cambridge University Press, 1973 Pounds, N. J. G. An Economic History of Medieval Europe, 2.ª ed. Longman, 1994"
+    },
+    {
+     "p" : "Reeves, C. Pleasures and Pastimes in Medieval England, Sutton Publishing, Stroud, 1995"
+    },
+    {
+     "p" : "Reynolds, S. Kingdoms and Communities in Western Europe 900-1300, Clarendon Press, 1997"
+    },
+    {
+     "p" : "Rowling, M. Life in Medieval Times, Berkley Publishing Group, 1968"
+    },
+    {
+     "p" : "Salzman, L. F. English Trade in the Middle Ages, Oxford University Press, 1931 Schofield, J, y Vince, A. Medieval Towns, Leicester University Press, 1994"
+    },
+    {
+     "p" : "Spufford, P. Power and Profit: The Merchant in Medieval Europe, Thames and"
+    },
+    {
+     "p" : "Hudson, 2002 Theophilus, On Divers Arts, trad. Hawthorne, J., y Smith, C. S., Dover Publications, 1963 que es políticamente poderoso dentro de su Tribunal tiene más margen en sus asuntos con lo mundano, aunque también puede tener más enemigos que buscan una oportunidad de sancionarlo."
+    },
+    {
+     "h" : "Villas y ciudades"
+    },
+    {
+     "p" : "Es un día cálido y soleado en una de las ciudades más grandiosas de Europa Mítica. La luz del sol se cuela entre los edificios apiñados a ambos lados y proyecta sombras marcadas. Victor de Mercere, que ha venido desde la alianza de Semita Errabunda para despachar asuntos de varios de sus residentes, ha estado aquí otras veces y espera sacar el máximo partido a su visita. Lo acompaña, como de costumbre, Aeolus, su vanidoso caballo mágico."
+    },
+    {
+     "p" : "Aeolus procura no pisar los charcos relucientes, que podrían salpicar y ensuciarle el pelaje. Saborea el aroma espeso, tan cargado de olores que no logra distinguir los de ningún otro caballo. La gente va y viene a su alrededor, casi toda demasiado atareada para detenerse a admirar su buena planta. Se pega contra la pared de una casa para dejar pasar un carro cargado y luego sigue su camino, esquivando la humeante boñiga que han dejado los bueyes. En algún lugar a su espalda tañe una campana de iglesia. Desde un callejón a la derecha oye llorar a un niño y voces alzadas, pero no distingue ninguna palabra porque a su izquierda un tendero pregona las excelencias de su mercancía. Pasa por encima de un mendigo que clama por una limosna. Una figura vestida de negro, aferrada a unos cuantos rollos de pergamino, se abre paso a empujones. Aeolus cede el paso a un par de muchachos que arrean un asno cargado, y entonces una mujer grita desde lo alto y el contenido de un cubo cae sobre el camino justo detrás de él."
+    },
+    {
+     "p" : "Victor se siente animado por el bullicio del comercio y la industria que lo rodea y por la perspectiva de enterarse de las últimas noticias de la provincia. Se aparta para dejar pasar el carro y observa que lleva grandes vigas y tablones de madera, lo que le recuerda la nueva casa del gremio que estaba en construcción la última vez que estuvo aquí. Oye la campana y sabe que no debe entretenerse, pero se concede uno o dos minutos para admirar la última moda en zapatos y botas expuesta en el puesto. Deja caer una moneda pequeña en la mano del mendigo, esquiva al asno y sigue a la figura de negro. Tiene que comprar unos pigmentos determinados para Jerome el Escriba; devolver un libro al monasterio más cercano a la puerta norte, donde han terminado hace poco de construir una capilla nueva y magnífica; y, si es posible, dar con un peine lo bastante fino para que Moratamis de la Casa Guernicus lo use en un encantamiento. Después quedará libre para pasar por el castillo y cambiar historias de caza con el hijo mayor de su Señoría. Sin embargo, lo primero que busca es una jarra de cerveza."
+    }
+   ],
+   "id" : "a-intro"
+  },
+  {
+   "pags" : "7-15",
+   "bloques" : [
+    {
+     "p" : "Las villas y las ciudades son lugares complejos, variados y bulliciosos, y aunque el carácter de cada una difiere, es bastante fácil definirlas. Mientras que todas las aldeas y algunas villas aún encajan en el viejo patrón feudal de vida, la mayoría de las villas y todas las ciudades tienen leyes e instituciones claramente distintas de las del campo. Lo que convierte a una población en villa es su carta (véase «Cartas de villa», más abajo) y los derechos que esta le concede, sobre todo en materia de comercio. Una ciudad es una villa grande a la que se ha concedido el derecho de llamarse así. El ciudadano de una villa o ciudad suele tener derecho a que sus hijos reciban instrucción y se ordenen, a casar a sus hijas y a cambiar de oficio. Esta libertad es mayor en las ciudades de Alemania, Italia y partes de Flandes. Es tan grande el poder de algunas ciudades del norte de Italia que gobiernan también el territorio que las rodea, sobre todo para controlar el abastecimiento de alimentos. En Francia y en Inglaterra la monarquía viene apoyando la creciente independencia de los burgueses y acoge a los dirigentes urbanos como aliados con los que contrarrestar el poder de los señores y barones rurales, dueños de tierras."
+    },
+    {
+     "p" : "Las distinciones entre los habitantes de las zonas urbanas se basan en la clase, el gremio y la profesión. Quienes se ganan la vida sirviendo, comerciando o con trabajo manual son menospreciados por los dedicados a la administración, las armas y el clero. Los artesanos libres y los mercaderes urbanos forman una clase burguesa con un poder cada vez mayor para controlar la vida económica y política de su comunidad. El cambio en las estructuras sociales y los sistemas políticos es muy visible en las ciudades. Esto contrasta con la vieja creencia, aún extendida en el campo, de que uno ocupa una posición social y lleva un modo de vida determinados porque así son las cosas. La tensión entre la villa y el campo es más patente en España, Francia y Alemania que en Italia e Inglaterra."
+    },
+    {
+     "p" : "Los ciudadanos se enorgullecen de su villa natal y compiten con las de alrededor por ser la mejor (salvo en Alemania, donde a menudo reina un espíritu de cooperación): contribuyen a los fondos para costear la erección de edificios públicos de prestigio, como catedrales, puentes, murallas, torres y puertos; levantan grandes edificios privados, como palacios, almacenes y casas de gremio; encargan documentos que registren su historia y sus actividades; y poseen un sello propio con el que autenticarlos, que los identifica con claridad con su lugar de origen."
+    },
+    {
+     "h" : "Orígenes"
+    },
+    {
+     "p" : "La antigua civilización griega fomentó la vida urbana y difundió la idea por las tierras del Mediterráneo, donde la adoptaron y ampliaron los etruscos y los romanos. Estos últimos fundaron villas y ciudades por todo su imperio, pero decayeron cuando el imperio se desmoronó, salvo en Bizancio, en las tierras árabes (incluidos el sur y el este de España) y en Italia. Hacia 1220, en muchas partes de Europa Mítica la sociedad atraviesa un período de expansión urbana que comenzó hace cuarenta o cincuenta años, de modo que muchas villas y ciudades tienen gran cantidad de edificios nuevos o muestran signos de hacinamiento. Buen número de villas, en particular en el sur de Europa, han crecido sobre los cimientos de poblaciones romanas, y algunas conservan un vestigio del trazado romano. A menudo han podido aprovechar bien la piedra de construcción reciclada y los característicos ladrillos romanos, finos y rojos, e incluso pueden conservar algunas estructuras antiguas (por ejemplo, véase la ciudad de Tréveris descrita en Guardians of the Forests: The Rhine Tribunal, pp. 129–130). Los magi mercurianos (véase Houses of Hermes: True Lineages, p. 95) prestan especial atención a estas villas como lugares probables donde hallar rastros del Culto de Mercurio. Algunas villas han surgido en emplazamientos naturalmente favorables al comercio, por ejemplo en un río navegable, en un buen lugar para un puente o un puerto seguro, o en el cruce de caminos importantes. Otras se han desarrollado en lugares de peregrinación, o en torno a un castillo o un monasterio. Del mismo modo, un mercado floreciente en un sitio que se ha usado con ese fin desde el principio de los tiempos puede haberse convertido en el núcleo de un asentamiento."
+    },
+    {
+     "p" : "Un fenómeno relativamente nuevo es la villa nueva planificada, fundada por un miembro rico de la nobleza en un emplazamiento de su elección. Un asentamiento así tiene la muralla y los derechos ciudadanos que hacen de él una villa, pero suele carecer de un núcleo evidente. Muchos se fundan por motivos comerciales, otros son sobre todo agrícolas y algunos son políticos. Por ejemplo, se fundan villas nuevas en las zonas fronterizas para reclamar un territorio, y así las usaron los normandos cuando dejaron su huella en Inglaterra y Gales durante los siglos XI y XII (en este último se fundaron 63 villas). Si la saga sigue la historia, la nueva tendencia gana impulso. Las villas nuevas normandas proliferan en Gales e Inglaterra; tanto señores anglonormandos como franceses las promueven en Aquitania y Gascuña para reclamar poder y tierras; y se establecen muchas villas nuevas en Alemania y Europa oriental para introducir nuevos métodos agrícolas en las zonas eslavas y obtener de ellas más impuestos. Muchas no logran atraer actividad económica suficiente para sostenerse. Una alianza cercana bien podría tener motivos para acelerar la decadencia de una villa así o para apoyar su crecimiento."
+    },
+    {
+     "h" : "Cartas de villa"
+    },
+    {
+     "p" : "Una carta de villa distingue a una villa de un montón de edificios hacinados y concede derechos y privilegios, o costumbres, a los vecinos de la villa, que a cambio pagan impuestos. Es el fundamento jurídico y económico de la villa, y es un documento vivo, en el sentido de que pueden hacérsele modificaciones: pueden añadirse o suprimirse privilegios y restricciones. Se conceden cartas a las villas desde hace varios siglos, pero muchas de las grandes ciudades de Europa Mítica vienen de la Antigüedad y por tanto son anteriores a su carta. En su caso, las cartas suelen ratificar derechos preexistentes, y el proceso de negociar la forma exacta de estos «derechos antiguos» puede causar considerables conflictos entre los burgueses y su señor feudal. A veces también se imponen cartas nuevas a villas ya existentes como consecuencia de una conquista militar."
+    },
+    {
+     "h" : "Convertirse en burgués"
+    },
+    {
+     "p" : "Para hacerse vecino o burgués de una villa es necesario, como mínimo, que el personaje viva en ella de forma continuada durante un año y un día, tras lo cual se le reconocen los derechos y privilegios que otorga la carta. Algunas cartas de villa exigen condiciones adicionales para la ciudadanía, por lo general con el fin de restringirla a los ricos. Entre las posibles condiciones adicionales para los aspirantes a ciudadano figuran: poseer tierras, construir una casa, jurar defender la villa, tener un oficio o pertenecer a un gremio. En Toledo y otras villas españolas, la esposa del hombre debe residir de forma permanente en la villa para que él pueda optar a la ciudadanía, lo que impide que los mercaderes itinerantes reclamen la ciudadanía de varias villas. Los habitantes del estamento clerical no pueden convertirse normalmente en ciudadanos de las villas, pues responden ante el derecho canónico, y sus derechos pueden ser inferiores a los de los burgueses."
+    },
+    {
+     "p" : "Además de obtener sus derechos según la carta, hacerse burgués crea una conexión simpática entre el personaje y todos los demás que viven bajo la misma carta (incluidos los de otras villas con cartas de la misma familia). La conexión puede aprovecharse para obtener una bonificación multiplicadora de +1 a la puntuación de Penetración de un ataque mágico (véase ArM5, p. 84). Si un personaje se hace ciudadano de otra villa, se forma una nueva conexión simpática, que lo une a la nueva villa, y la anterior conexión simpática queda cortada."
+    },
+    {
+     "h" : "El señor"
+    },
+    {
+     "p" : "La carta la concede una figura de autoridad: el señor que reclama la soberanía sobre la tierra que ocupa la villa. Por lo general es un rey, un noble menor, un obispo o el abad de un monasterio, pero no hay normas universales sobre quién puede conceder una carta. El único requisito real para ser señor de una carta es reclamar la propiedad de la tierra en la que se asienta la villa. A veces esas reclamaciones son discutibles y causan disputas entre señores. Para evitar la guerra, estas disputas deben a menudo ser dirimidas por alguna parte «neutral», como la Iglesia o un señor feudal de rango superior. A menos que una villa sea muy importante, los señores suelen ser reacios a recurrir a la guerra y recelan de verse arrastrados a un conflicto más amplio, por lo que otros señores vecinos intentan con frecuencia ayudar a encontrar una solución pacífica. Es evidente que los burgueses de una villa prefieren al más generoso de los señores que compiten por conceder la carta y, a veces, sobre todo si la villa es grande, sus preferencias pueden acabar decidiendo un conflicto entre señores de la carta."
+    },
+    {
+     "caja" : "Semilla de historia: los documentos de la carta",
+     "p" : [
+      "Puede extraerse vis de Rego de los documentos de una carta que hayan firmado los representantes de la villa y el señor que la concede. La mayoría de los documentos de cartas de villa proporcionan un solo peón de vis de Rego, marcado por lo Divino, así que este es un método muy poco eficiente de obtener vis, aunque las villas muy grandes pueden proporcionar más. Esta acción puede verse como una injerencia innecesaria en lo mundano, una acusación que la mayoría de los magi no están dispuestos a arriesgar por un rendimiento tan pobre. Sin embargo, es significativo que extraer el vis destruye las conexiones simpáticas creadas por la carta, de modo que un magus paranoico que viva en una villa puede querer destruir los documentos con ese fin. Las cartas se aprecian mucho, de modo que obtener los documentos exige una finura considerable. Los magi que los busquen pueden tener que sustituir los originales por copias, y cosas por el estilo."
+     ]
+    },
+    {
+     "c" : "Señores nobles"
+    },
+    {
+     "p" : "Los señores nobles conceden cartas como medio de control, para asegurar la lealtad y para obtener ingresos. Los reyes de Inglaterra, por ejemplo, dan gran importancia al control de las villas costeras y los puertos marítimos, y por eso han fundado puertos o concedido cartas reales a villas costeras prósperas o de importancia estratégica que habían recibido antes cartas de señores menores (Liverpool, 1208; Newcastle upon Tyne, 1070; Portsmouth, 1194). Del mismo modo, Derby, Leicester, Lincoln, Nottingham y Stamford recibieron todas cartas en los siglos IX y X de manos de reyes daneses como método para consolidar su poder militar"
+    },
+    {
+     "p" : [
+      "Cerca de la alianza se descubre, extraviada, una compañía de soldados vestidos con la librea del señor mundano de la comarca. El capitán de los soldados, un joven caballero ansioso por complacer a su señor, explica que el grupo busca la villa de Nottingwood. La villa pagaba antaño un impuesto al señor en cuyas tierras está construida, pero desde hace siete años el impuesto no se ha visto en el castillo. El propio señor se muestra curiosamente reacio a hacer nada con respecto a este comportamiento, pero el joven capitán está decidido a cobrar el impuesto en persona este año.",
+      "En realidad, Nottingwood ha suscrito un acuerdo de carta con un rey feérico local. A cambio de una esposa mortal y de una fiesta en su honor, celebrada en cada uno de los equinoccios, el rey ha permitido que la villa elija un consejo de siete regidores que la gobiernan. Varios mercaderes feéricos, que venden vino y ganado feéricos, poseen conquista, y en la actualidad los señores cristianos de Iberia están ocupados concediendo cartas a villas recién arrancadas al control del Imperio almohade. Los reyes franceses cuentan con su capacidad para reunir ejércitos tanto en las zonas rurales como en las urbanas, así que suelen conceder cartas reales que incluyen el deber obligatorio de servir en la milicia.",
+      "Los nobles menores conceden cartas sobre todo por ganancia económica, y no por ninguna estrategia militar. Normalmente no necesitan pedir permiso a su superior feudal para conceder una carta, pero siempre existe el riesgo de que una villa especialmente próspera sea reclamada con una carta real. En Francia, mediante un sistema conocido como paragium, pequeños grupos de nobles conceden cartas en asociación. En esta propiedad en Nottingwood, y los vecinos han construido una atalaya en las afueras de la villa, guarnecida por una docena de caballeros feéricos. La mayoría de los burgueses de Nottingwood están bastante satisfechos con este arreglo y tratan con normalidad con las villas de los alrededores, aunque son reacios a hablar de su carta con forasteros. El sacerdote local está preocupado y ha enviado mensajes a su obispo, pero aún no ha recibido respuesta.",
+      "El rey feérico ha lanzado un hechizo sobre el señor mundano de la villa que ha causado su falta de interés por ella, y los caballeros feéricos de la atalaya mantienen ilusiones que impiden que el joven capitán y sus soldados encuentren la villa. Si los magi descubren la verdad de la situación, los burgueses de Nottingwood —o quizá el propio rey feérico— pueden ofrecerse a comprar su complicidad.",
+      "caso, un acuerdo entre los señores, por lo general anterior a la carta de la villa, describe cómo se repartirán los ingresos de la villa. La región francesa de Gascuña está poco desarrollada y es ahora escenario de muchos asentamientos nuevos en crecimiento, de tipo paragium."
+     ],
+     "caja" : "Semilla de historia: la carta feérica"
+    },
+    {
+     "c" : "Señores eclesiásticos"
+    },
+    {
+     "p" : "Los obispos residen en grandes ciudades que ya suelen tener cartas reales, pero conceden cartas a pequeñas villas de sus extensos dominios rurales. Los abades de las órdenes monásticas conceden igualmente cartas a villas de sus dominios rurales, pero conceden muchas menos cartas que los obispos. Las villas con cartas concedidas por señores eclesiásticos están normalmente destinadas a servir de puntos de recogida de la producción rural con destino a la sede de la diócesis, y por eso tienden a seguir siendo pequeñas. Una excepción fue el arzobispo Wichmann de Magdeburgo que, tras una visión de una vasta zona de desarrollo urbano, concedió el siglo pasado cartas a muchas villas de Alemania y Polonia. Brandeburgo, Jüterbog, Leipzig y Stendal recibieron cartas del arzobispo o de otros señores a los que él animó. El arzobispo empleó agentes llamados locatores, que a cambio de privilegios especiales buscaban emplazamientos y colonos para sus villas nuevas. Los locatores siguen siendo empleados por los señores de Alemania y no son raros en otras partes de Europa Mítica."
+    },
+    {
+     "p" : "Las villas con cartas eclesiásticas tienen un aura Divina de 3 dentro de las murallas, una más de lo que cabría esperar normalmente (véase Realms of Power: The Divine, p. 10). Sin embargo, el aura de las iglesias y catedrales de estas villas no se ve afectada por la naturaleza de su carta. Aunque una villa tenga una carta eclesiástica, sigue siendo inusual que los eclesiásticos puedan hacerse ciudadanos, por las contradicciones que ello causaría con el derecho canónico; esto puede significar que la mayoría de los habitantes de la villa no pueden optar a la ciudadanía."
+    },
+    {
+     "c" : "Señores sobrenaturales"
+    },
+    {
+     "p" : "La nobleza feérica también concede cartas, tanto a villas feéricas como mundanas. A veces las villas con carta feérica se encuentran por entero dentro de regiones feéricas y quedan así apartadas del sistema feudal mundano, pero las pequeñas villas aisladas bajo la jurisdicción de nobles mundanos pueden verse ofrecer cartas rivales por señores feéricos locales. Algunas cartas feéricas son meras imitaciones de cartas mundanas y es posible que los habitantes feéricos no comprendan del todo lo que se les ha concedido. Otras villas feéricas, en cambio, están plenamente integradas en la economía mundana local: celebran mercados a los que acuden mercaderes y magi vecinos, eligen a sus oficiales y juzgan a sátiros alborotadores en el tribunal de la villa. Los señores feéricos exigen con frecuencia que los oficiales elegidos de la villa se sometan a una prueba o entrevista en la corte feérica."
+    },
+    {
+     "p" : "Los señores feéricos desaconsejan el culto a lo Divino, pues les resulta inquietante y desconcertante, y por eso las villas mundanas que adoptan cartas feéricas tienen un aura Divina reducida a 1 dentro de las murallas, que puede quedar anegada por un aura feérica más fuerte. Las iglesias de una villa feérica pueden conservar aun así un aura Divina fuerte, preservada por una pequeña y celosa congregación de fieles."
+    },
+    {
+     "p" : "Los demonios también tientan en ocasiones a los vecinos para que suscriban cartas demoníacas. Los demonios usan las cartas para manipular a villas enteras y llevarlas a pactos a cambio de riquezas mundanas. En general, solo las villas pequeñas y aisladas caen bajo cartas demoníacas, pues la presencia de lo Divino es demasiado fuerte en las grandes. Algunas villas tienen una carta demoníaca secreta y otra carta paralela con un señor mundano."
+    },
+    {
+     "p" : "Un demonio de carta típico tiene un Poder Infernal de 15 (Mentem) y puede ofrecer a los vecinos algunos de los servicios siguientes, o todos ellos."
+    },
+    {
+     "p" : "Alivio de las enfermedades: +2 al Modificador de Condiciones de Vida. Ayuda a los mercaderes locales: bonificación de +3 a todos los totales de Regatear o Profesión (Mercader)."
+    },
+    {
+     "p" : "•"
+    },
+    {
+     "p" : "• Realización de trabajos peligrosos o difíciles para los vecinos: la villa polaca de Beuthen tiene"
+    },
+    {
+     "caja" : "Beneficio menor de alianza: villa con carta",
+     "p" : [
+      "La alianza es una villa y el señor local le ha concedido una carta generosa, que la libera de la injerencia y los impuestos mundanos, salvo lo que exija la carta. La gente de la alianza espera poder ejercer libremente sus derechos según la carta, lo que en ocasiones puede interferir con los planes de los magi, que por lo demás pueden controlar la villa, aunque los asuntos diarios de la villa se delegan por lo general en representantes mundanos. La carta no puede obligar a los magi a prestar servicio al señor, pues esto contravendría el precedente del Código Periférico que prohíbe actuar como mago de la corte. No obstante, el señor puede solicitar de vez en cuando el servicio de los magi, y estos pueden tener que defenderse de acusaciones de que son, de hecho, magos de la corte."
+     ]
+    },
+    {
+     "p" : [
+      "La alianza (probablemente por medio de un noble dócil que actúa como intermediario) ha concedido cartas a varias villas, lo que atrae la atención de los señores vecinos —en particular si una carta generosa, o unas condiciones de vida mejoradas mágicamente, provocan inmigración a las villas de la alianza— y los magi, o sus intermediarios, pueden tener que atender peticiones o incluso revueltas de sus vecinos. Esta actividad es claramente una injerencia en el mundo mundano, y los magi deben vigilar de continuo que no se les vea «traer la ruina a sus sodales». Es probable que la alianza y sus villas sean investigadas con frecuencia por los Quaesitores del Tribunal, y las alianzas vecinas también pueden vigilar la situación.",
+      "• una mina de plomo explotada por el demonio Szarlen.",
+      "Esto es un beneficio, pues libera a la alianza de cualquier obligación feudal asociada a la tierra sobre la que está construida, y los magi también se benefician de tener a su alcance comodidades urbanas (mercaderes y artesanos, por ejemplo). El principal beneficio para el señor es que la presencia de los magi probablemente aumentará la prosperidad de la villa, quizá estimulando el crecimiento de otras villas que controla, y aumentará el tráfico sujeto a impuestos en los caminos. El señor también puede imaginar que los magi ayudarán a afrontar las crisis sobrenaturales que ocurran en la zona, aunque bien pueden causar también peligros sobrenaturales.",
+      "Este beneficio es incompatible con el Gancho Urbano (ArM5, p. 74) y no puede ser Desconocido.",
+      "Este gancho solo puede tomarlo una alianza que sea una gran terrateniente, pues la alianza, o sus intermediarios, debe controlar tierras en las que emplazar las villas, y este gancho no puede ser Desconocido.",
+      "A cambio de sus servicios, el demonio podría apropiarse del diezmo que normalmente se concede a la Iglesia, o exigir alguna forma de culto. Las villas con cartas demoníacas no tienen necesariamente un aura Infernal, pero se usan para escenificar otras tramas Infernales.",
+      "Algunas alianzas terratenientes han concedido también cartas a villas de sus tierras (véase el recuadro), pero esto es controvertido y puede interpretarse fácilmente como una injerencia innecesaria en lo mundano."
+     ],
+     "caja" : "Gancho mayor de alianza: señor de la carta"
+    },
+    {
+     "h" : "Privilegios comunes"
+    },
+    {
+     "p" : "Desde la perspectiva de los burgueses, una carta concedida por un noble es muy parecida a una concedida por un eclesiástico; tanto las cartas eclesiásticas como las nobles suelen incluir la mayoría de los privilegios que se describen a continuación. Las cartas concedidas por señores sobrenaturales son más variadas y reflejan la naturaleza del señor de la carta. Normalmente se conceden los mismos derechos a todos los vecinos, aunque algunas cartas distinguen entre burgueses y simples habitantes. A cambio de su carta, los vecinos pagan colectivamente un impuesto anual al señor. Un impuesto típico para una villa de varios cientos de burgueses es de 40 libras (un noble de riqueza media podría cobrar un impuesto de varias villas así). Los señores especialmente avariciosos pueden exigir una cantidad mayor de impuesto, y los señores sobrenaturales podrían exigir un pago no monetario, como esposas mortales o fiestas especiales."
+    },
+    {
+     "p" : "Las cartas de villa ofrecen garantías jurídicas. Por lo general, los burgueses solo pueden ser juzgados por los tribunales de la villa y no tienen obligación de comparecer ante tribunales externos, en especial ante los arbitrarios tribunales feudales. Las cartas también suelen simplificar los procesos judiciales"
+    },
+    {
+     "h" : "Las Costumbres de Lorris"
+    },
+    {
+     "p" : "A Lorris, una pequeña villa de Francia, el rey Luis VI le concedió por primera vez derechos consuetudinarios, que Luis VII confirmó más tarde en 1155. La concesión de derechos incluía:"
+    },
+    {
+     "p" : "Los hombres de la villa tienen la condición de hombres libres, y quien venga de otro asentamiento, incluido un siervo del campo, y permanezca en la villa durante un año y un día, se hace también hombre libre."
+    },
+    {
+     "p" : "Cada hombre de la villa tiene derecho a vender y comerciar con productos y mercancías."
+    },
+    {
+     "p" : "Los hombres de la villa están exentos del servicio en el ejército real. (Este es un derecho muy raro en Francia.)"
+    },
+    {
+     "p" : "Los hombres de la villa están exentos también de otras costumbres e impuestos. La excepción es que deben transportar vino, leña o grano para el rey una vez al año, aunque hacia 1220 los vecinos pueden pagar en su lugar una «multa» de un dinero."
+    },
+    {
+     "p" : "Cada hogar debe pagar al rey una renta anual de seis dineros. Es un gasto importante para poner restricciones a los juicios por ordalía o por combate, o abolirlos, y para fijar límites a las multas que pueden imponer los tribunales; por ejemplo, la ley de Breteuil limita las multas judiciales a la suma de 12 dineros, lo que es importante pero asequible para un burgués de riqueza media. Un marco jurídico estable significa que los mercaderes pueden llevar sus negocios sin temor a la confiscación arbitraria de la mercancía o de las ganancias."
+    },
+    {
+     "p" : "Las cartas conceden también monopolios y exenciones de los peajes feudales para fomentar las actividades de los mercaderes. Las exenciones de peaje pueden aplicarse en todo el territorio de un señor, y los vecinos de villas poderosas la mayoría de los burgueses, pero consideran justa la renta."
+    },
+    {
+     "p" : "La villa está sujeta a la justicia real. Esto significa que la villa, junto con las villas vecinas de la región, está administrada por un bailli, funcionario nombrado por el rey. El bailli actúa como magistrado judicial (véase «Delitos», más adelante), es responsable de mantener las milicias y defensas regionales y cobra rentas y tasas en nombre del rey. Los baillis suelen haber hecho carrera sirviendo al rey, y muchos de los nombrados proceden del ejército del rey, sobre todo los nombrados por Felipe II Augusto, que se hizo rey en 1180 y, si la saga sigue la historia, enferma y muere en 1223. Como el bailli es responsable de una región geográfica extensa, delega muchas de sus funciones en oficiales menores llamados prévôts, nombrados por él mismo o por el rey. Los prévôts tienen responsabilidad sobre un área menor, quizá una sola villa y el campo circundante."
+    },
+    {
+     "p" : "podrían tener exenciones concedidas por muchos señores distintos, que pueden aprovechar cuando están en el extranjero. Una carta puede conceder a los mercaderes permiso para celebrar un mercado o una feria, aunque normalmente con condiciones. Por ejemplo, pueden reservarse proporciones de la mercancía para grupos especiales (los almacenes públicos, los leprosos o los judíos), puede restringirse la venta de algunos productos para preservar los monopolios de otras villas con carta cercanas, pueden fijarse precios, o pueden pagarse al señor o a la villa tasas por los puestos. Por ejemplo, la carta de su villa concede a los mercaderes de Ipswich el monopolio de la compra y venta de piedras de molino en el condado local; evidentemente, esto concede de hecho a los mercaderes el monopolio de la molienda."
+    },
+    {
+     "p" : "Otro derecho muy importante para los mercaderes es el de salvamento. Normalmente, el señor local reclama cualquier cargamento de un naufragio, pero algunas villas han logrado para sus mercaderes amplios derechos de salvamento. Los mercaderes de Lübeck, por ejemplo, han negociado un derecho de salvamento en muchas zonas del Báltico."
+    },
+    {
+     "p" : "Las cartas incluyen también procedimientos para elegir o nombrar a los oficiales de la villa, como regidores, alguaciles, cónsules, coroners, concejales, magistrados, alcaldes, ministeriales, portmen, rectores y prebostes. Se emplean muchos sistemas distintos para elegir a los oficiales de la villa, y cuál se escoja depende del temperamento del señor, del poder relativo de la villa y de su historia. Entre los sistemas posibles están la elección, el nombramiento por el señor, la selección por el señor de entre una lista propuesta por la villa o (raramente) la herencia. El mandato suele ser de un año y un día, pero los oficiales pueden ser nombrados por otros períodos, incluso de por vida. Aparte de la posibilidad de tomar decisiones que los benefician, los oficiales de la villa reciben compensación por su servicio a la villa, en forma de jornal o de derechos adicionales; por ejemplo, el derecho a pastar sus caballos en un prado determinado. Las mujeres suelen quedar excluidas del cargo y de los procesos de selección."
+    },
+    {
+     "p" : "Por último, las cartas de villa suelen regular la compraventa de tierras. En algunas cartas esto está prohibido de plano y, en su lugar, se paga al señor una renta, llamada censo (tenure). Como el censo se paga en dinero, y no en trabajo o en productos, representa una mejora considerable frente a la servidumbre de los campesinos rurales. Sin embargo, la mayoría de las cartas permiten la venta de tierras, pero imponen restricciones sobre a quién puede venderse; por ejemplo, podría permitirse vender tierras solo a residentes, o podría prohibirse a ciertos grupos poseerlas. Algunos señores eclesiásticos han prohibido la venta de tierras de la villa a la Orden de Hermes."
+    },
+    {
+     "h" : "Gobierno de la villa"
+    },
+    {
+     "p" : "El gobierno de una villa lo dicta en teoría la carta, y por lo general los oficiales de la villa toman las decisiones de forma cooperativa para toda la villa. Las decisiones importantes o a largo plazo se toman en asambleas de la villa a las que a veces pueden asistir los ciudadanos corrientes, aunque las decisiones las toman los propios oficiales, normalmente un consejo de regidores o magistrados, posiblemente presidido por un alcalde. Los sistemas dictatoriales son raros, e incluso cuando una carta reserva poderes sustanciales al señor de la carta o a otra persona, la mayor parte de la toma de decisiones se delega en realidad en los oficiales nombrados."
+    },
+    {
+     "p" : "Los oficiales de la villa desempeñan también tareas diarias, como tasar impuestos, fijar precios o celebrar tribunales criminales. A veces los oficiales tienen responsabilidad sobre áreas concretas —por ejemplo, se nombra a los portmen para tasar los peajes en el puerto, los coroners se ocupan sobre todo de tasar el valor de las multas derivadas de muertes violentas (que normalmente van a la corona), los alguaciles celebran los tribunales criminales y los maestros de gremio vigilan el cumplimiento de los estatutos de los gremios de la villa—, pero otros oficiales tienen ámbitos amplios de competencia. Los títulos y funciones exactos de los oficiales de la villa dependen de la lengua local, de la historia y la geografía locales y de las idiosincrasias regionales, que la compañía debería tener en cuenta al elegir los papeles de los oficiales de la villa. Por ejemplo, una villa sin puerto evidentemente no necesita portmen, pero puede tener un oficial encargado de explotar una mina cercana. Otra villa, en la ruta de una peregrinación importante, puede tener un oficial que trabaje con las iglesias locales para que se alimente y aloje a los peregrinos sin causar molestias a los burgueses de la villa. Las Costumbres de Lorris (véase el recuadro), el Fuero de Friburgo (véase el recuadro) y algunos de los perfiles ilustrativos de villas (véase «Perfiles», más adelante) incluyen ejemplos de cómo se organizan los oficiales en villas concretas."
+    },
+    {
+     "h" : "Oficiales de la villa"
+    },
+    {
+     "p" : "Como ser oficial de la villa suele ser un cargo temporal, no resulta realmente adecuado como Virtud o Defecto, y quizá sea mejor incorporarlo a una saga como parte de una historia. Si la compañía lo desea, sin embargo, puede usarse una Virtud basada en la Virtud menor de Estatus Social Magistrado de Ciudad (véase «Delitos»). Para un oficial de villa más general, deben suprimirse tanto el requisito de tener una puntuación en la Habilidad Ley civil y canónica como el beneficio de poder acceder a las Habilidades Académicas durante la creación del personaje."
+    },
+    {
+     "p" : "Durante el siglo XIII la mayoría de las villas crecen con rapidez y, aunque los oficiales de la villa son invariablemente ricos, no proceden exclusivamente de las familias establecidas de la villa: los vecinos recién llegados son igualmente aceptables como oficiales. Los oficiales de la villa pueden ser también miembros de gremios de oficio o de mercaderes, y en muchas villas el límite entre los asuntos de la villa y los del gremio es muy difuso; de hecho, las cartas de villa y las cartas de gremio suelen estar íntimamente entrelazadas. Los representantes de la Iglesia pueden a veces servir como oficiales de la villa, aunque no puedan ser ciudadanos, pero es improbable que dominen la toma de decisiones, salvo en las villas con cartas concedidas por señores eclesiásticos. En algunas villas, en particular en Italia, los oficiales están politizados y forman facciones. Esto puede dar lugar a facciones rivales, respaldadas por familias ricas, que dominan distintos barrios de la villa e impiden un gobierno eficaz."
+    },
+    {
+     "h" : "Familias de cartas de villa"
+    },
+    {
+     "p" : "A veces se concede a una villa la misma carta que a una villa existente, lo que crea familias de villas con leyes similares. Algunas villas hijas son enteramente independientes de su madre, mientras que otras están dominadas políticamente por su progenitora. Algunos ejemplos de familias de leyes de villa son las leyes de Friburgo (véase el recuadro), Lübeck y Cuenca."
+    },
+    {
+     "h" : "El Fuero de Friburgo"
+    },
+    {
+     "p" : "El Fuero de Friburgo fue concedido por primera vez en 1120 por Conrado de Zähringen y ha sido revisado varias veces desde entonces. Friburgo está situada en el borde de la Selva Negra (véase Guardians of the Forests, p. 64) y antes de 1120 el lugar estaba deshabitado, pero reuniendo mercaderes (sobre todo de Colonia) y concediéndoles tierras en la villa, el señor pudo poblarla rápidamente. La carta se ha concedido también a otras varias villas, entre ellas Diessenhofen (1178) y Berna (1191). Las principales disposiciones de la carta son:"
+    },
+    {
+     "p" : "Los ciudadanos originales recibieron del señor parcelas de tierra en la villa y le pagan a cambio una renta anual. Los ciudadanos pueden vender libremente propiedades urbanas, sin restricción —la renta debe pagarla el nuevo propietario—, y el consejo de la villa vende parcelas adicionales (de las que el señor obtiene también una renta anual)."
+    },
+    {
+     "p" : "La villa de Lübeck recibió su carta en 1188 de Federico Barbarroja, emperador y rey de Alemania, que sustituyó a una carta concedida anteriormente por Enrique el León. La carta exhaustiva del emperador detalla la constitución y la administración de la villa e incluye leyes sobre herencia, fortificaciones, acuñación de moneda e impuestos. En 1208 el príncipe Borwin de Mecklemburgo concedió la ley de Lübeck a Rostock, y"
+    },
+    {
+     "p" : "El señor garantiza la paz y el salvoconducto a todos los que visitan el mercado, y rescata las mercancías robadas del mercado."
+    },
+    {
+     "p" : "El señor permite a los ciudadanos el libre uso de los pastos, los arroyos y el bosque cercanos a la villa, aunque, en la práctica, el consejo de la villa controla el acceso."
+    },
+    {
+     "p" : "Los ciudadanos de la villa están libres de las tasas aduaneras feudales y de las restricciones de herencia."
+    },
+    {
+     "p" : "Las disputas se resuelven en un tribunal de la villa o en el tribunal del gremio de mercaderes. (En las villas que han adoptado el Fuero de Friburgo, el tribunal de Friburgo actúa como tribunal de apelación)."
+    },
+    {
+     "p" : "La villa está gobernada por un consejo de 24 coniuratores fori, elegidos de entre los ciudadanos por períodos de un año y un día; por lo general se ratifica el consejo existente. La mayoría de los miembros del consejo son mercaderes y descendientes de los vecinos originales."
+    },
+    {
+     "p" : "El señor nombra varios ministeriales que lo representan, los cuales por lo gen- otras villas bálticas usan también la ley de Lübeck. Los Caballeros Teutónicos, una orden militar monástica terrateniente, desconfían de la carta de Lübeck y promueven entre las villas bálticas su propia carta, menos autónoma."
+    },
+    {
+     "p" : "El fuero de Cuenca contiene mil cláusulas y regula la herencia, el derecho penal, el servicio militar, los derechos de riego y de pastos, el uso de los baños públicos y las relaciones entre cristianos y judíos. Fue concedido a Cuenca por Alfonso VIII de Castilla, en 1190, poco después de que la liberara de los musulmanes. Desde entonces se ha concedido la misma carta a otras varias villas reconquistadas de Iberia."
+    },
+    {
+     "p" : "eral ocupan el cargo durante muchos años. Los ministeriales no son miembros del consejo, pero una misma persona puede ser a la vez concejal y ministerial. Los ministeriales no tienen poder sobre el consejo y tienen responsabilidades militares para con el señor (son sus caballeros), pero estos deberes son hoy meramente nominales."
+    },
+    {
+     "p" : "El consejo nombra de entre sus miembros a un rector, que actúa como alcalde de la villa, y a un causidicus (a veces la misma persona), que es el magistrado que dirige el tribunal de la villa (véase «Delitos»)."
+    },
+    {
+     "p" : "Los ingresos de la villa proceden de varias fuentes: la venta de tierras, las tasas de los titulares de puestos del mercado, las multas judiciales y los bienes de los ciudadanos que mueren sin herederos. El consejo administra las finanzas de la villa, encarga la construcción de edificios públicos y administra los bienes colectivos de la villa, como los pastos cercanos. Cada miembro del consejo se encarga de una de estas funciones del consejo."
+    },
+    {
+     "h" : "Comunas"
+    },
+    {
+     "p" : "Las comunas son villas que se han rebelado contra su señor y han redactado su propia carta; su carta no ha sido concedida, sino tomada. Las cartas de las comunas conceden derechos similares a los de otras cartas, pero el poder último reside en los oficiales de la villa, que se quedan con todos los impuestos recaudados por ella. Muchas villas del norte de Italia son comunas que han aprovechado el conflicto entre el emperador del Sacro Imperio, los señores locales y el Papa para hacerse fuertes e independientes, y las comunas están enredadas en una compleja red de alianzas y enemistades. Algunas villas de Francia y de España son también comunas, pero en Inglaterra no se toleran villas así."
+    },
+    {
+     "p" : "Las comunas pueden ser terratenientes considerables por derecho propio, como la ciudad de Luca, en el norte de Italia. Luca recibió una carta de Enrique IV en 1081, que fue derrocada en"
+    },
+    {
+     "p" : "L E Y E N D A   D E L   M A P A una revuelta comunal en 1115. Desde entonces, la ciudad ha guerreado contra los señores rurales de 30 comarcas vecinas y ha conquistado sus tierras, y en el proceso ha capturado varias villas menores. Hoy existe una tensa tregua entre Luca y la comuna rival de Pisa, a 30 millas al sur."
+    }
+   ],
+   "n" : "Origen y cartas de villa",
+   "id" : "a-origen"
+  },
+  {
+   "pags" : "15-23",
+   "bloques" : [
+    {
+     "p" : "Aunque cada núcleo urbano tiene sus propias características, se pueden hacer algunas generalizaciones válidas, aun cuando todo asentamiento urbano difiera de ellas en al menos algún aspecto."
+    },
+    {
+     "h" : "Topografía"
+    },
+    {
+     "p" : "La mayoría de las ciudades antiguas adoptan la forma de un conjunto muy irregular de"
+    },
+    {
+     "p" : "0"
+    },
+    {
+     "p" : "100 200"
+    },
+    {
+     "p" : "YORK YORK"
+    },
+    {
+     "p" : "CANTERBURY CANTERBURY"
+    },
+    {
+     "p" : "LEYENDA DEL MAPA círculos concéntricos, cada uno marcado por lo que quede de la muralla o del foso que fue en su día el límite exterior. Cerca del centro se hallan el castillo, la catedral y la plaza principal del mercado, y muy próximos los principales edificios administrativos, como la casa del gremio. De allí parten en todas direcciones calles y callejas estrechas y tortuosas, muchas de ellas bordeadas de talleres o tiendas con la vivienda en el piso de arriba. La mayoría de las villas han crecido absorbiendo pequeños asentamientos dispersos, cada uno de los cuales surgió en torno a su propio núcleo, y estos rompen el trazado de las calles sinuosas: un convento o monasterio, una iglesia parroquial o un mercado secundario. Los asentamientos se extienden a ambos lados de los caminos de acceso, más allá del límite señalado de la villa o la ciudad. Las zonas urbanas más nuevas son una excepción, pues casi todas se construyen según un plan, en particular las villas de nueva fundación del este de Alemania."
+    },
+    {
+     "p" : "0"
+    },
+    {
+     "p" : "300 100 200"
+    },
+    {
+     "p" : "0"
+    },
+    {
+     "p" : "300 100 200"
+    },
+    {
+     "p" : "En muchos asentamientos urbanos, la primera construcción del lugar fue una fortificación defensiva de algún tipo (véase Covenants, páginas 11–15, para los detalles de las estructuras de los castillos). El castillo de piedra que domina la villa puede seguir cumpliendo esa función, pero ahora es más probable que se haya reformado como muestra de riqueza y autoridad. Buen número de villas de las tierras que antaño pertenecieron al Imperio romano han crecido sobre los cimientos de un asentamiento romano. A menudo presentan dos núcleos distintos: uno comercial, centrado por lo general en un monasterio, porque allí empezó el mercado de la villa, cuando los monjes vendían el excedente de sus fincas rurales, y otro sobre todo administrativo y eclesiástico. Un castillo puede alzarse sobre los cimientos de un templo romano, pero es más probable que la Iglesia evitara el emplazamiento pagano, de modo que la catedral se levanta cerca de él, pero no encima."
+    },
+    {
+     "p" : "Fuera de las murallas están los cementerios y los hospicios de leprosos. Se sitúan a buena distancia de los muros, por razones de salud, pero una ciudad en crecimiento puede alcanzarlos, así que no es raro encontrar un cementerio antiguo dentro de la muralla en las ciudades más pujantes."
+    },
+    {
+     "p" : "A quien visita una villa o ciudad que no conoce le cuesta orientarse, pues no hay mapas ni señales. El castillo encaramado en una colina, el chapitel de una iglesia o el alminar de una mezquita destacan, pero para llegar a cualquier otro sitio el visitante debe preguntar a los habitantes o guiarse por el oído o el olfato. Los narradores pueden sacar buen partido de lo fácil que resulta que el visitante se desoriente y se pierda en una zona urbana, sobre todo si está acostumbrado a la vida retirada de una alianza."
+    },
+    {
+     "h" : "Defensas"
+    },
+    {
+     "p" : "Villas y ciudades están orgullosas de sus fosos, murallas y torres, que pueden estar ahí más como muestra de prosperidad o símbolo de independencia que por necesidad militar, aunque muchas villas surgieron junto a un castillo y las murallas parten de ese punto fuerte para rodear la población."
+    },
+    {
+     "p" : "En Inglaterra solo unas cien villas tienen algún tipo de defensa que las rodee, que puede ser tan simple como un terraplén, mientras que casi en cualquier otra parte —incluso las pequeñas— tienen muralla. Puede ser una gran muralla cortina de piedra jalonada de torres, una empalizada de madera tras un foso con torres de entrada de piedra donde las vías principales cruzan el límite, o un muro formado uniendo los edificios contiguos. Donde aún se conservan restos de una muralla romana, se aprovechan, quizá reconstruyendo sobre los cimientos antiguos. Muchos lugares utilizan las marismas, las masas de agua existentes y otros accidentes del terreno para reforzar su protección. La responsabilidad sobre las murallas es con no poca frecuencia motivo de disputa. Aunque controlarlas puede ser un honor, mantenerlas es un gasto continuo."
+    },
+    {
+     "p" : "Las puertas de la villa son siempre útiles como lugar donde hacer pagar peaje a quienes entran y salen, de modo que existen incluso donde no hay ningún otro indicio de defensas. Las puertas ofrecen una oportunidad casi irresistible de exhibir orgullo y poder, ya sea el del señor local o el de los órganos de gobierno de la ciudad, así que se diseñan para que resulten imponentes y se adornan con escudos de armas, insignias y cualquier otro símbolo adecuado que grabe en la mente del visitante la gloria y la autoridad de la villa o la ciudad."
+    },
+    {
+     "p" : "A veces las murallas, torres y fosos físicos son una protección insuficiente. En esos momentos, se saca en solemne procesión por la villa las reliquias de santos y mártires que guardan las iglesias locales, mientras se rezan oraciones pidiendo al patrón que acuda en auxilio de la población. Esto cuenta como influencia ceremonial que templa el aura hacia Leal, Sereno o Valiente, según la situación a la que se haga frente (véase Realms of Power: The Divine, páginas 38–40)."
+    },
+    {
+     "h" : "Espacios abiertos"
+    },
+    {
+     "p" : "La distinción entre lo urbano y lo rural se difumina en lo que toca a la agricultura. Dentro de las murallas hay parcelas de tierra para cultivar, a veces solo frutas y hortalizas, pero en algunos casos también cereales. Si la villa está rodeada de tierras de labor, es muy posible que se espere de sus vecinos que ayuden con la cosecha tanto dentro como fuera de la población. Se puede permitir que el ganado paste en terrenos dentro del límite de la ciudad, a cambio de una tasa si no hay pastos comunales, y es frecuente criar gallinas en los patios traseros, a veces junto con cerdos."
+    },
+    {
+     "h" : "Zonas"
+    },
+    {
+     "p" : "En gran medida, quienes se dedican a los mismos oficios viven agrupados. En casos como los carniceros y los curtidores, esto tiene la gran ventaja de confinar la suciedad y el mal olor en un solo barrio. Hay poca tendencia a separar ricos y pobres; como los hombres ricos suelen querer comprar varias parcelas pequeñas sobre las que construir nuevas casas en el centro de la ciudad, los barrios pueden ser muy diversos."
+    },
+    {
+     "p" : "En una gran ciudad, los forasteros, es decir, cualquiera procedente de otra ciudad, y los extranjeros, es decir, cualquiera procedente de otro país, suelen vivir muy cerca unos de otros. Con bastante frecuencia hay una zona donde los judíos tienen sus casas y sus propios edificios públicos, y calles donde viven todos los inmigrantes de una región concreta. Esto puede venir impuesto, pero también ocurre de forma natural, pues los recién llegados acuden a sus compatriotas en busca de empleo y alojamiento."
+    },
+    {
+     "h" : "Calles"
+    },
+    {
+     "p" : "El firme de las calles puede ser de simple tierra apisonada, pero las grandes vías por las que tienen que pasar carros se pavimentan con piedra, ya sean losas o adoquines. Las reparaciones suelen hacerse añadiendo material nuevo sobre el viejo, de modo que la superficie de la calle queda a menudo a mayor altura que las entradas de los edificios contiguos. Es habitual que haya un canal por el centro de la calle para recoger los desperdicios y, si los ciudadanos tienen mucha suerte, también lleva un arroyo que arrastra la basura. Por desgracia, eso no impide que los líquidos corran desde los lados de la calle hasta los portales. Fuera de las vías principales, uno se desplaza por callejones, escaleras y patios. Las calles y plazas reciben su nombre de la actividad que se desarrolla en ellas, del oficio o la nacionalidad de la mayoría de sus habitantes, o de algún lugar o personaje local importante. Los edificios se identifican por la ocupación de su dueño, por el oficio que se ejerce en ellos o por algún símbolo memorable."
+    },
+    {
+     "p" : "El fuego es el gran temor de los habitantes de la villa, de modo que, por seguridad, hay leyes que obligan a apagar o cubrir los fuegos por la noche. Así, las calles quedan muy oscuras y no es descabellado suponer que quien anda a la intemperie está tramando algo malo. La violencia no es inusual, casi siempre en defensa de la propiedad o de la reputación (véase Crimen, más adelante)."
+    },
+    {
+     "h" : "Mercados"
+    },
+    {
+     "p" : "La plaza del mercado puede ser un terreno abierto que otros días se usa para otros fines, como el pastoreo, o un espacio abierto empleado solo para mercados y otras reuniones. En el centro y el sur de Europa, los árboles o los soportales ofrecen allí una sombra bienvenida. En las villas más antiguas, donde apenas queda espacio libre en el centro, los vendedores se instalan a los lados de las calles, y los días de mercado resulta difícil atravesar esa parte de la villa. En circunstancias así, algunas personas usan su propia sala delantera como lugar de venta y se convierten en tenderos."
+    },
+    {
+     "p" : "Es habitual que los animales vivos se vendan aparte de lo demás, y en las mayores zonas urbanas los mercados suelen subdividirse todavía más, de modo que hay áreas especiales para vender algunas de las siguientes mercancías: pan, empanadas; paños, ropa; queso, mantequilla, leche, huevos; pescado; fruta y hortalizas; grano, harina; ganado; carne, tanto de animales domésticos como de caza; aves de corral vivas; madera, incluidos los maderos, los utensilios domésticos, las cestas, las palas y las ruedas de carro; lana, pieles, hilo. Se venden otras cosas, desde luego, pero no tienen un mercado especial dedicado a ellas. Véase el capítulo 6: Ferias y mercados para más información."
+    },
+    {
+     "h" : "Lugares de trabajo"
+    },
+    {
+     "p" : "Los mercaderes ricos poseen o alquilan almacenes y oficinas dentro de la ciudad. Quienes ejercen otros oficios que solo requieren una habitación, como los escribas, es probable que trabajen en su propia vivienda o en una habitación alquilada en cualquier lugar que les convenga. Los artesanos que necesitan talleres pueden alquilar una sala en la planta baja o, si prosperan lo bastante, ser dueños de un taller en torno a un patio en el que también viven. Los oficios que inevitablemente producen fuertes olores, en particular los carniceros, curtidores y tintoreros, se agrupan, y los dos últimos suelen estar situados fuera de las murallas junto con los bataneros. También en las afueras de la zona edificada están los hornos de cal, los molinos de viento y los molinos de agua. Los talleres que fabrican objetos de cerámica, vidrio o metal necesitan fuego, de modo que es probable que se sitúen en las afueras también. Las villas costeras y ribereñas tienen una zona reservada a la fabricación de cuerdas y redes."
+    },
+    {
+     "p" : "La mayoría de las grandes comunidades urbanas se encuentran junto a una vía navegable o a caballo sobre ella, y como el transporte de mercancías en barco es vital para ellas, los embarcaderos y muelles son esenciales. Rara vez son de piedra, por lo que renovar las estructuras de madera de la orilla es una necesidad constante. A medida que crece la demanda de espacio cercano para almacenaje, el muelle tiende a avanzar más hacia el interior del río, ganando terreno y estrechando el cauce, y cada tramo lo modifica su dueño, de modo que las propiedades individuales se expanden a distinto ritmo. Esas zonas son propensas a las inundaciones."
+    },
+    {
+     "p" : "Situar una alianza, o aunque solo sea una casa capitular, en una villa o ciudad sin llamar una atención no deseada es un reto para el conocimiento y la imaginación de cualquier magus. Es más probable encontrar un aura mágica en una regio o bajo tierra, pero incluso aprovechando un lugar así, conviene contar con una forma de entrar y salir discretamente. Hay mucho que decir a favor de esconderse a plena vista. Por ejemplo, si una taberna colinda con una herrería y las estancias de la alianza se encuentran debajo de ambas, hay razones plausibles para que entre y salga mucha gente y para que haya alguna que otra explosión o incendio. Los magi y la gente de la alianza urbanos deben evitar verse arrastrados a la política local, pero a menudo les resulta difícil mantener las distancias con todos los que podrían intentar aprovecharse de ellos o simplemente hacerse sus amigos. Véase Covenants, página 27, para las Trabas y Ventajas sugeridas con las que configurar una alianza urbana."
+    },
+    {
+     "h" : "Lugares de oración"
+    },
+    {
+     "p" : "Casi toda ciudad de tierras cristianas tiene dentro una catedral y varias iglesias parroquiales, además de iglesias y capillas asociadas a fundaciones religiosas concretas. La mayoría de las villas de zonas densamente pobladas se han extendido en torno a al menos dos parroquias, de modo que las iglesias de barrio pueden ser corrientes incluso en núcleos urbanos bastante pequeños, y muchas de las iglesias menores carecen de sacerdote residente y las usan los vecinos solo para sus devociones privadas. En cambio, algunos asentamientos se han expandido en zonas poco pobladas y comprenden una única parroquia grande. Las villas levantan nuevas iglesias con independencia de las órdenes religiosas, y el sacerdote y el pueblo contribuyen a un edificio que es motivo de orgullo cívico. A los individuos ricos les gusta mejorar sus posibilidades de evitar el Infierno haciendo donaciones a la Iglesia, pero el deseo de prestigio terrenal hace que muchos quieran que sus donaciones sean visibles. Últimamente esto ha tomado la forma de pedir que se erija un altar a nombre de esa persona, y muchas iglesias existentes se están modificando para dar cabida a esos altares. Del mismo modo, los gremios pueden pagar capillas dedicadas a sus miembros. Véase el encarte para saber cómo son las iglesias y catedrales."
+    },
+    {
+     "p" : "Las sinagogas judías tienen la forma de un edificio rectangular en forma de sala con la entrada en el muro occidental, en el estilo que esté de moda cuando y donde se levantaron, de modo que por fuera a menudo se parecen superficialmente a las iglesias cercanas. Por dentro tienen una sala abierta para que se reúnan los hombres y una galería para las mujeres."
+    },
+    {
+     "p" : "En las tierras en poder de los moros y los árabes, los lugares de culto son muy distintos (véase Realms of Power: The Divine, página 108). Una mezquita tiene la forma de un patio rectangular amurallado rodeado por tres lados de un pórtico con arcadas, que simboliza el cobijo de las palmeras, con una sala de columnas en el lado que mira a La Meca. En el espacio abierto del patio hay una fuente para las abluciones previas a la oración. El edificio debe incluir una torre alta, o alminar, desde la que se hace la llamada a la oración, y que tradicionalmente se sitúa en el lado más alejado de La Meca. En algunas mezquitas, las zonas porticadas laterales se sustituyen por aulas de enseñanza. Los muros exteriores pueden lucir ladrillo con dibujos o azulejos de vivos colores, y la decoración interior suele ser también muy elaborada, con caligrafía estilizada y patrones geométricos repetidos. Las mezquitas de Damasco y Córdoba son especialmente hermosas."
+    },
+    {
+     "p" : "En las tierras donde es fuerte la influencia del Imperio bizantino, la huella de esa larga herencia es patente. Por ejemplo, Rávena, que tuvo estrechos vínculos con el emperador de Oriente, contiene varias grandes basílicas y pequeños baptisterios donde los mosaicos de colores intensos y minuciosos de los muros y techos interiores, que datan de los siglos V y VI, superan con mucho en brillantez a cualquier pintura mural. La basílica de San Marcos de Venecia se construyó en el siglo XI en estilo bizantino y tiene sus propios mosaicos murales resplandecientes. La basílica exhibe riquezas saqueadas hace muy poco en Constantinopla, durante la Cuarta Cruzada."
+    },
+    {
+     "h" : "Estilos de construcción"
+    },
+    {
+     "p" : "A comienzos del siglo XIII se produce un gran auge de las inversiones en construcción por parte de la Iglesia y de los ciudadanos."
+    },
+    {
+     "p" : "En Francia, Inglaterra, Italia, Alemania y el norte de España, los grandes edificios eclesiásticos llevan unos trescientos años construyéndose más o menos con las mismas pautas. Aunque hay variaciones locales en todas partes, las iglesias suelen tener planta de cruz, campanario, entrada principal en el muro occidental, un ábside redondeado que contiene el altar en el extremo oriental, arcos de medio punto, columnas robustas y, donde pueden permitírselo, pinturas murales de vivos colores y abundante detalle tallado en las superficies. Las imágenes guardan al menos una vaga relación con algún tema religioso, pero pueden ser muy fantasiosas, y las más divertidas se dan en los ambientes monásticos. Las iglesias pensadas sobre todo para los peregrinos, y costeadas por ellos, suelen ser altas y anchas, con grandes ventanales, para que quepa cómodamente en la nave el mayor número posible de personas sin que se sientan ahogadas. Las reliquias se guardan a menudo en una cripta bajo el altar, y por eso al altar se sube por una escalinata. Un deambulatorio despejado permite a los peregrinos rodear la parte trasera del altar, donde pueden venerarse otras reliquias. En cambio, las iglesias urbanas construidas para que las compartan monjas o monjes y los laicos son más alargadas, pues el extremo oriental del edificio se prolonga para alojar a todos los monjes y monjas en su propio espacio aparte."
+    },
+    {
+     "p" : "Junto a ella se alza el palacio del Dogo, en estilo de fortaleza bizantina. La propia Constantinopla tiene la magnífica iglesia del siglo VI dedicada a Santa Sofía (la Santa Sabiduría). Aunque por fuera parece sencilla y maciza, es tan maravillosa su construcción de bóvedas, cúpulas y ventanales vista desde dentro, y tan deslumbrantes sus mosaicos y mármoles de colores, que se ve de inmediato que fue divinamente inspirada."
+    },
+    {
+     "p" : "Recientemente, los arquitectos y constructores de Francia han descubierto que los arcos apuntados les permiten crear estructuras con techos más altos, columnas de aspecto más delicado y muros más delgados. Los arbotantes ayudan a sostener la gran altura. El espacio de muro se sustituye en gran parte por ventanas donde una delicada tracería de piedra rellena de vidrieras produce un efecto casi mágico cuando el sol las atraviesa. Por eso la pintura mural está cayendo en desuso, pero la escultura sigue siendo un medio clave para instruir a los fieles y suele ir también pintada de vivos colores. Los edificios del nuevo estilo tienen con más frecuencia una aguja que una torre."
+    },
+    {
+     "h" : "Variaciones regionales en el diseño de las iglesias"
+    },
+    {
+     "p" : "En Inglaterra, los tejados de los edificios del estilo antiguo suelen ser de madera, y no de la piedra que se usa en Francia. A diferencia de las catedrales francesas, relativamente compactas, las nuevas que se construyen en Inglaterra tienen una nave mucho más larga, transeptos prolongados y ningún ábside oriental."
+    },
+    {
+     "p" : "Las iglesias alemanas son casi todas del estilo antiguo, pues se resiste la influencia francesa. Es más probable que tengan un ábside redondeado en cada extremo, y por eso se accede a ellas por una puerta en uno de los muros laterales. A menudo presumen de varias torres redondas ornamentales, pero son mucho más sobrias que las de otros lugares en lo que se refiere a la decoración interior. Los únicos ejemplos construidos hasta ahora con elementos del nuevo estilo llevan más allá la planta compacta francesa, acercándose a la forma de una iglesia de salón de naves."
+    },
+    {
+     "p" : "La construcción o reconstrucción de una catedral se ve con no poca frecuencia entorpecida por los demonios. Sus actos pueden fomentar la pereza en los trabajadores, vaciar misteriosamente las arcas del individuo o grupo que financia la fase de obra en curso, o llevarse físicamente partes de la estructura. La intromisión de los seres feéricos y mágicos va desde derribar lo construido y atraer lejos a artistas y artesanos hasta limitarse a esconder las herramientas."
+    },
+    {
+     "p" : "Los arquitectos son cada vez más audaces ahora que han adoptado el arco apuntado, que guía la mirada hacia el cielo. No es de extrañar que muchos observadores crean que tales estructuras solo pueden mantenerse en pie con ayuda sobrenatural. Algunos artistas y artesanos han comprendido de verdad los principios del nuevo estilo, pero algunos diseñadores y constructores han recibido ayuda sobrenatural. Una maga de"
+    },
+    {
+     "p" : "En Italia, las iglesias son todas del estilo antiguo y suelen construirse de ladrillo o piedra, a menudo revestidas de mármol si puede costearse, y tienen techumbres de madera. Delicadas arcadas en varios niveles decoran con frecuencia los muros exteriores. Los avances de Francia se han rechazado hasta ahora por inadecuados para el clima italiano, donde la luz es fuerte y el sol abrasador durante buena parte del año, de modo que los muros gruesos y las ventanas pequeñas son una bendición. Además, agrandar las ventanas reduce la superficie disponible para los frescos pintados, tan populares allí como buen medio de recordar a los fieles sus deberes."
+    },
+    {
+     "p" : "La arquitectura eclesiástica de Sicilia refleja la pericia de una mano de obra inusualmente variada, mezcla de los formados en las técnicas de los normandos, los bizantinos y los sarracenos."
+    },
+    {
+     "p" : "la Casa Jerbiton podría ser persuadida de aplicar magia de Terram para ayudar a hacer realidad una visión artística. Se puede enviar ayuda celestial a una persona digna que construya para mayor gloria de Dios. En cuanto a otros, se rumorea que su edificio solo sigue en pie porque el arquitecto ha hecho un pacto con un demonio: un alma es un premio tan valioso que el Infierno está dispuesto a ayudar a la obra del Cielo para conseguir una."
+    },
+    {
+     "p" : "Véase Realms of Power: The Divine, páginas 9–11, para los detalles de cómo estos edificios y las comunidades que rinden culto en ellos afectan a las auras locales."
+    },
+    {
+     "p" : "Los grupos de monjes o monjas que siguen la regla benedictina prefieren vivir en un entorno rural, pero algunas de sus fundaciones han quedado incorporadas a zonas urbanas en expansión. Los monasterios y conventos urbanos tienen un patio interior y claustros para su uso exclusivo, y un patio exterior donde tratan los asuntos con el mundo exterior, además de contar con su propia iglesia. Es bastante frecuente que el entusiasmo de los monjes por relacionarse con la gente de la villa vaya más allá de lo debido. Las murallas que rodean sus edificios sirven para marcar la distinción entre quienes han consagrado su vida al servicio de Dios y el resto de la humanidad, pero esas mismas murallas son a veces una defensa necesaria cuando estalla la fricción, o incluso la violencia, con los vecinos. Monjes y monjas suelen depender de sus señoríos rurales asociados para el sustento cotidiano, y apenas recurren a los mercados ordinarios, pero los más acomodados son ávidos clientes de las grandes ferias para obtener vino y otros lujos (véase el capítulo 6: Ferias y mercados)."
+    },
+    {
+     "p" : "Entre muchos clérigos, las ciudades se ven sobre todo como caldo de cultivo de todos los vicios. Richard of Devizes, un monje que vivía en Winchester, Inglaterra, escribió a finales del siglo XII que Londres albergaba toda clase de gente de mala fama, entre ellos «actores, bufones, moros, aduladores, afeminados, pederastas, cantores, bailarinas, charlatanes, hechiceras, extorsionadores, magos, mendigos y truhanes». Esto quizá diga más del escritor que de la ciudad; sin embargo, es esa fama la que llama a los miembros de las recién fundadas órdenes mendicantes a vivir entre los ciudadanos, combatiendo el pecado con su ejemplo o su oratoria. La orden de los seguidores de san Francisco se fundó en Italia en 1209 y todavía no se ha extendido más allá de Italia y Francia; allí se ve a los frailes predicando en los mercados y las plazas públicas más que en las iglesias. La orden de frailes que viven según la regla de santo Domingo se fundó en 1216, pero aún solo se plantea llevar su lucha contra la herejía a los centros urbanos como predicadores. Los canónigos, por su parte, viven y trabajan junto a las poblaciones urbanas que los sostienen, y se dedican casi siempre a la labor pastoral, incluido el cuidado de los enfermos y los dementes, los ancianos y los leprosos. Aunque la población urbana celebra las mismas fiestas de guardar que todo el mundo, sus festejos se adaptan a su entorno, de modo que es habitual ver una procesión por las calles, quizá tras un estandarte, un crucifijo o la imagen de un santo."
+    },
+    {
+     "h" : "Lugares de estudio"
+    },
+    {
+     "p" : "Como para la mayoría de los puestos de la estructura de la Iglesia cristiana hace falta cierto grado de instrucción, muchos monasterios y catedrales dan alguna enseñanza básica a los niños, bien en sus propios edificios, bien en una escuela de gramática estrechamente asociada. La educación de los niños y los jóvenes tiene mayor prioridad en las comunidades judías, de modo que hay al menos un lugar de estudio para ellos si la ciudad tiene judería (véase Realms of Power: The Divine, páginas 131–132). En las partes del mundo donde es fuerte la influencia árabe, es igualmente importante que los niños aprendan los textos sagrados, por lo que la mezquita ofrece la educación con ese fin."
+    },
+    {
+     "p" : "Las escuelas especializadas y las universidades son muy raras y poco más que reuniones de clérigos interesados en el estudio que se juntan para debatir cuestiones de teología, derecho, filosofía, medicina y artes liberales. París, Oxford, Bolonia, Módena, Montpellier, Reggio, Vicenza, Cambridge, Palencia, Arezzo, Salerno y Salamanca presumen de tener una. Si tu saga sigue la historia real, se fundan otras en Padua (1222), Tolosa (1229),"
+    },
+    {
+     "p" : "Siena (1240) y Valladolid (1250). Cada una es de gran interés para los magi y es probable que, si todavía no hay una alianza de algún tipo en cada una de estas ciudades, la haya dentro de no mucho. Puede que miembros de la Orden participen en la fundación de una o más, en particular magi de la Casa Jerbiton que quizá deseen incorporarse a los círculos académicos. Por otra parte, es muy probable que esos lugares de estudio compitan con la Orden por los libros no herméticos y que se los vea como una amenaza que hay que vigilar de cerca."
+    },
+    {
+     "h" : "Otros edificios públicos"
+    },
+    {
+     "p" : "Los edificios que una ciudad erige para la administración del gobierno, la justicia y el comercio reflejan el poder y la prosperidad de la villa en conjunto y de aquellos burgueses adinerados a quienes gusta gastar dinero por el bien público, ya sea por caridad o por el deseo de lucirse. Así, en algunas partes del norte de Francia, el norte de Italia, Flandes, Alemania, Polonia y Hungría, los principales centros comerciales presumen de edificios públicos más grandiosos que sus catedrales. Las casas de los gremios suelen parecerse a la vivienda de un hombre rico, con una sala principal, cocina y estancias auxiliares, entre ellas áreas de almacenaje y, en raras ocasiones, también una capilla y una cuadra. En algunas de las ciudades más ricas, donde la riqueza de la ciudad procede del comercio de telas, se ha construido una lonja de paños para el intercambio de tejidos; el año pasado se empezó en Ypres una especialmente grandiosa, en el nuevo estilo."
+    },
+    {
+     "p" : "En los países árabes, o en los que están muy bajo su influencia, incluida Iberia, los baños públicos son importantes. Aunque la arquitectura y la decoración son árabes, los componentes del conjunto de baños están inspirados en el sistema romano. En las tierras donde el Imperio de Oriente mantuvo las tradiciones romanas, las casas de baños también son corrientes. También se encuentran con frecuencia cerca de la sinagoga, en la judería de una ciudad. A menudo hay allí también un hospital para esa comunidad. Para los cristianos, los hospitales y hospicios los dirigen órdenes religiosas y suelen ocupar un edificio contiguo a la casa de quienes sirven en ellos, fuera del límite original de la villa. Los primeros años del siglo anterior vieron fundarse muchos hospitales y, aunque en origen se construyeron en el borde de la villa, en muchos casos la zona edificada los ha rodeado."
+    },
+    {
+     "p" : ""
+    },
+    {
+     "p" : "El alojamiento para visitantes es raro a menos que la villa sea un centro de peregrinación, en cuyo caso la Iglesia suele proporcionar instalaciones muy básicas para dormir. Si hay una feria en marcha, cualquiera que pueda hacer sitio lo alquilará a los visitantes (véase el capítulo"
+    },
+    {
+     "p" : "6: Ferias y mercados), y en otras ocasiones algunos se dejarán convencer con dinero para dar al visitante un lugar donde dormir. Los muy ricos que viven en el campo mantienen una casa en la villa para usarla cuando ellos o sus criados tienen que quedarse, por ejemplo para cobrar rentas. Otros se valen de sus contactos para obtener cobijo. Una gran ciudad probablemente tiene alguna posada rudimentaria donde se puede comprar comida y un sitio para dormir en la sala común compartida."
+    },
+    {
+     "h" : "Vivienda"
+    },
+    {
+     "p" : "Todos los ciudadanos, salvo los más acomodados, alquilan su vivienda a quienes son lo bastante ricos para poseer propiedades, ya sea el señor local o un monasterio, un mercader o simplemente un burgués vecino que ha prosperado. Los ciudadanos más pobres, si son solteros, suelen vivir en una pequeña choza de madera al fondo de un patio compartido, o en una habitación sin ventanas del piso de arriba que comparten varias personas. Una familia pobre puede permitirse una o dos habitaciones para dormir, compartiendo con otras familias un horno, una letrina y una fuente de agua, normalmente un pozo o una fuente. Las familias más desahogadas ocupan más habitaciones. Un mercader o artesano aspira a tener su propia casa con fuego de cocina y espacio de almacenaje para él y su familia, sus aprendices y sus criados."
+    },
+    {
+     "p" : "La mayoría de las casas urbanas tienen una fachada muy estrecha y se prolongan hacia el fondo con una habitación angosta tras otra. El hacinamiento creciente en las ciudades más densamente pobladas ha producido viviendas de varios pisos, de hasta cuatro o cinco plantas en partes de París, Florencia, Génova y Siena. La habitación de la planta baja que da a la calle se usa a menudo para algún tipo de negocio. Puede ser el negocio del propio dueño, pero es igual de probable que la sala se alquile a la gente que vive arriba o a alguien completamente distinto. En partes del sur de Francia y de Italia, a menudo ni siquiera se trata como un espacio privado. Por dentro, la mayoría de estas casas son bastante oscuras y sin aire, así que se pasa mucho tiempo al aire libre. Los niños juegan en la calle, las mujeres se reúnen en el pozo para lavar juntas, y los adultos se sientan por la tarde a la puerta de casa a charlar con los vecinos y los transeúntes. Como viven tan cerca unos de otros, la gente suele saber bastante de los asuntos ajenos, lo que puede hacer problemático cualquier tipo de secreto, sobre todo si se quiere evitar sospechas."
+    },
+    {
+     "p" : "Los ciudadanos ricos tienen una casa de estilo similar a las de sus homólogos rurales. Lo habitual es que dos, tres o cuatro edificios se dispongan alrededor de un patio, con un pasadizo abovedado a través del cuerpo que corre a lo largo de la calle para permitir el acceso al interior. Un edificio, el mayor, es la sala, y los otros son estancias de almacenaje y de actividades domésticas. Los dormitorios están en los pisos superiores de los edificios menores. En algunas ciudades alemanas e italianas, los mercaderes más ricos viven en altas casas fortificadas de piedra, con almacenes abajo y vivienda arriba. Las casas urbanas más suntuosas se ocupan a menudo con poca frecuencia, pues sirven de residencias ocasionales en la villa a los más poderosos de la nobleza, a los abades ricos y a los obispos."
+    },
+    {
+     "p" : "Las casas de los acomodados en los países que no son los del Mediterráneo se hacen en gran parte con los mismos materiales que las de las clases más pobres: armazón de madera con relleno de entramado de ramas y barro, y tejado de paja de cereal, juncos o cañas, o de tablillas de madera. En Londres, por ejemplo, pese a una disposición de 1186 que pretendía fomentar el uso de materiales menos expuestos al fuego, imponiendo la mampostería en los muros que separan dos casas contiguas pero independientes y la teja cerámica o la pizarra en los tejados, solo las casas más grandiosas son de materiales incombustibles. En el sur, en torno al Mediterráneo, se usa más a menudo la piedra para construir, ya sea expoliada de antiguas estructuras romanas o recién extraída de la cantera. Es probable que las alianzas urbanas necesiten al menos algunas estructuras de piedra como lugares seguros donde realizar las actividades de laboratorio, pero cualquier muestra de riqueza de ese tipo llama la atención."
+    },
+    {
+     "h" : "Lugar seguro"
+    },
+    {
+     "p" : "En muchas villas, el único edificio de piedra que puede hacerse medianamente seguro es la iglesia. Los mercaderes visitantes que desean poner a salvo su riqueza, sea en mercancías o en moneda, suelen pedir al sacerdote que se la guarde, de modo que queda protegida tanto por la estructura física del edificio como por la santidad del lugar. Quienes tienen algo valioso que proteger y prefieren no tratar el asunto con el clero suelen enterrar sus objetos preciosos en el cementerio parroquial, aprovechando la suposición de que casi nadie se atrevería a robar en un lugar así. La tierra de allí suele estar removida, de modo que rara vez se advierte una nueva zona excavada."
+    },
+    {
+     "p" : "Las casas de las zonas de fuerte influencia árabe están adaptadas al calor del sol del sur. Los gobernantes de las tierras musulmanas viven en grandes palacios fortificados, a menudo austeros por fuera pero muy decorados por dentro con piedra tallada y azulejos de colores vivos con dibujos geométricos. Algunos son inmensos; por ejemplo, el Alcázar de Sevilla incluye un harén lo bastante grande para 800 mujeres, además de los salones de estado y las salas de trabajo. Los espacios habitables cubiertos se organizan en torno a una serie de patios y están pensados para dar sombra. Sistemas de bombeo llevan agua al edificio para alimentar fuentes y estanques. Quienes no son aristócratas viven en calles estrechas donde apenas caben dos asnos, en las que los muros altos dan sombra; pueden tenderse telas de lado a lado para aumentarla. Los más acomodados tienen viviendas similares a las de la nobleza, pero a menor escala, hasta reducirse a un único patio pequeño que da a la calle por una puerta angosta. Las casas más pobres son pequeñas y oscuras, con tejados planos donde los habitantes pueden dormir al fresco de la noche."
+    }
+   ],
+   "n" : "La comuna: estructura y espacios",
+   "id" : "a-comuna"
+  },
+  {
+   "id" : "a-poblacion",
+   "bloques" : [
+    {
+     "p" : "Se dice que la población de una comunidad urbana concreta es mayor cuanto más lejos está, al menos tratándose de ciudades. Para quienes viven en ellas o cerca, la gran mayoría de las ciudades tienen menos de 2.000 habitantes y solo unas sesenta tienen una población del doble o más (véase Perfiles de villas, más adelante). En las tierras que bordean la orilla oriental del Adriático, en Grecia y en Bulgaria, las ciudades antaño grandes se han reducido y la vida urbana ha decaído tanto que solo subsisten pequeñas villas."
+    },
+    {
+     "p" : "En las regiones donde las ciudades crecen con rapidez, hasta uno de cada cuatro habitantes es urbano, mientras que en las zonas con poco entusiasmo por la urbanización solo lo es uno de cada diez. Las oportunidades que ofrece la ciudad a un campesino, libre o no, para cambiar su suerte en la vida son muy conocidas, aunque a menudo exageradas; digan lo que digan las historias, en Europa Mítica todavía no se ha encontrado ninguna ciudad con las calles literalmente pavimentadas de oro. La ciudad de la que se habla puede estar muy lejos, hacia el este, aunque hay quienes aseguran saber que está en Arcadia. Jornaleros, indigentes y vagabundos de todo tipo se sienten atraídos por la vida urbana ante la perspectiva de ganar dinero. Un porcentaje significativo de los habitantes de las villas nació en otra parte y llegó a la villa en su juventud. La mayoría se adapta rápidamente a las condiciones de hacinamiento y adopta las costumbres y la cultura de la comunidad. La ciudadanía se concede a los recién llegados según reglas que varían de una villa a otra (véase Cartas urbanas, «Convertirse en ciudadano», más arriba)."
+    },
+    {
+     "p" : "Las villas y ciudades que cuentan entre sus ciudadanos con caballeros y otros nobles son raras en Saboya, Sicilia, Castilla, León, Portugal, los"
+    },
+    {
+     "p" : "Países Bajos y el norte de Francia, aunque en estos dos últimos hay caballeros que viven en ciudades pero quedan fuera de la jurisdicción de la ciudad. En cambio, muchas villas alemanas tienen ciudadanos que son caballeros. Algunos reyes y príncipes llegan a prohibir que los caballeros se hagan ciudadanos, pues les conviene mantener la distinción, pero cada vez es más difícil hacerlo cumplir, en especial en el Reino de Italia. Donde una villa es débil o un gobernante local especialmente fuerte, los ciudadanos pueden esforzarse por impedir que la nobleza se establezca en una zona urbana o imponerle restricciones, por ejemplo prohibiendo los matrimonios entre nobles y ciudadanos. Las dinastías patricias, basadas en un éxito en los negocios que ha permitido a una familia humilde elevar mucho su posición social, se están fortaleciendo en Flandes, el norte de Francia, partes de Alemania que lindan con el Rin y, sobre todo, en Italia."
+    },
+    {
+     "p" : "Muchísimas de las personas que viven en una ciudad trabajan al servicio de los mercaderes, los artesanos y los religiosos como criados, minoristas, porteadores y escribientes. Una población transitoria de canteros, vidrieros, carpinteros, pintores y escultores de piedra y madera llega cuando hay una gran obra en marcha y puede quedarse varios años, y 1220 es una época en la que se están construyendo o reconstruyendo muchas catedrales. Esos trabajadores cualificados se desplazan siguiendo el trabajo y es muy probable que se marchen antes de terminar la obra si hay un parón en la financiación."
+    },
+    {
+     "h" : "Ocupaciones"
+    },
+    {
+     "p" : "Agricultura Manufactura Servicios Comercio"
+    },
+    {
+     "p" : "Villa pequeña 50% 50% — —"
+    },
+    {
+     "p" : "Villa mediana 10% 50% 30% 10%"
+    },
+    {
+     "p" : "Villa grande 10% 30% 30% 30%"
+    },
+    {
+     "p" : "En unas pocas zonas urbanas un grupo de seres sobrenaturales puede vivir en una regio apartada de las actividades mundanas. Otros optan por implicarse en ciertos aspectos de la vida urbana. Un brownie o un feérico doméstico similar puede ayudar a un artesano en su trabajo, quizá haciendo la labor más fina y detallada. Otro puede ayudar con las ventas procurando que las mercancías se coloquen donde puedan verse o alcanzarse con facilidad. Es probable que toda ciudad albergue a unos cuantos animales naturalmente a gusto en las zonas urbanas pero con características sobrenaturales. Uno de ellos puede ser un gato feérico que de verdad es capaz de robar comida en la cocina, hacer tropezar a alguien en la escalera y vigilar a cada transeúnte mientras parece dormir profundamente al sol, todo a la vez. También están los perros mágicos que encarnan la lealtad y por eso se implican en los asuntos de su dueño, esforzándose por protegerlo o buscando a un niño perdido para guiarlo de vuelta a casa."
+    },
+    {
+     "h" : "Vida familiar"
+    },
+    {
+     "p" : "Aunque las familias urbanas tienden a ser más pequeñas que las rurales, los hijos suelen seguir viviendo con sus padres más tiempo. En muchas partes de Europa, los hombres urbanos se casan bastante tarde y a menudo con mujeres considerablemente más jóvenes que ellos, por lo que las viudas son muy corrientes. Las familias más pobres carecen de fondos para casar a sus hijas, y esto, junto con la soltería prolongada y el gran número de sacerdotes y religiosos, hace que una proporción relativamente alta de la población urbana esté formada por adultos solteros. Uno de los efectos es aumentar las ocasiones de caer en la tentación de los pecados de la carne; otro, tensar la simpatía entre jóvenes y viejos."
+    },
+    {
+     "h" : "Dieta"
+    },
+    {
+     "p" : "La dieta en las villas es similar a la del campo. Sin embargo, el hecho de que todas las villas deban importar una cantidad sustancial de sus alimentos hace que existan algunas diferencias."
+    },
+    {
+     "h" : "Cereales y pan"
+    },
+    {
+     "p" : "Los cereales (trigo, cebada, avena, centeno) son el alimento más común en las villas de Europa Mítica, y se importan del campo cercano o de otras villas. De ellos, el trigo es el más apreciado porque se almacena con facilidad, y muchas villas tienen graneros públicos. Algunas villas italianas usan sus graneros para repartir trigo como limosna caritativa, algo que recuerda a las prácticas de la Roma clásica. Los funcionarios de la villa (respaldados con fondos públicos) suelen garantizar a los mercaderes precios altos por el grano, para asegurar que la villa sea abastecida con preferencia en tiempos de hambruna o escasez. Estas garantías también han permitido a muchos mercaderes hacer fortuna transportando grano en barco."
+    },
+    {
+     "p" : "Los molinos de la villa refinan los cereales para hacer la harina con la que se cuece el pan. Como pocas casas tienen horno, por lo costoso de su instalación y de la leña, es habitual preparar la masa en casa para cocerla en el horno del panadero local. El pan blanco, hecho de trigo muy refinado, es un alimento de alto rango. Sin embargo, la mayoría de los habitantes de la villa comen panes morenos que contienen otros cereales, menos refinados. Los vecinos más pobres, que no pueden permitirse el pan, comen papillas o gachas."
+    },
+    {
+     "h" : "Bebida"
+    },
+    {
+     "p" : "Los cereales también se fermentan para hacer cerveza, pero esta solo se conserva unos pocos días. El vino, hecho de uvas, puede en cambio guardarse al menos varios años y por eso se exporta desde Francia, Italia y España. En casa se bebe a diario cerveza o vino, pero las tabernas son raras y es señal de posición poder permitirse, tanto en tiempo como en dinero, beber mucho alcohol. Las fuentes de agua urbanas suelen estar contaminadas por las industrias de la villa, y por eso los habitantes, si pueden evitarlo, no la beben."
+    },
+    {
+     "h" : "Carne, hortalizas y pescado"
+    },
+    {
+     "p" : "Las carnicerías de la villa sacrifican reses, cerdos y ovejas para el consumo local de carne. El ganado vacuno se trae del campo, aunque unas pocas cabezas se mantienen en la villa por los productos lácteos o se usan como bestias de carga en las villas pobres. Cerdos, ovejas y aves suelen criarse dentro de las murallas de la villa. En las villas pequeñas también se comen animales salvajes (ciervos, jabalíes, liebres y aves silvestres), pero las villas grandes están demasiado pobladas para que la caza aporte cantidades significativas de alimento. Los ricos, en alardes de consumo ostentoso, sazonan su carne con especias caras, como la pimienta, la canela, el jengibre, el clavo, la cubeba (parecida a la pimienta, pero de fuerte aroma a limón) y la galanga (parecida al jengibre). Todas se importan de Oriente, por Constantinopla, y los mercaderes venecianos controlan el comercio de especias dentro de Europa Mítica."
+    },
+    {
+     "p" : "Las hortalizas son baratas y las comen los pobres, que no pueden permitirse la carne, pero los ricos rara vez las comen. En cambio, la fruta fresca se valora como un lujo de temporada y se cultiva en huertos urbanos."
+    },
+    {
+     "p" : "El pescado es un componente importante de la dieta urbana porque, como los peces se crean espontáneamente, eluden las restricciones religiosas sobre el consumo de los productos de la cópula. Algunos peces se crían en estanques urbanos o se pescan en los ríos locales, pero el pescado más común que se come en el norte de Europa es el arenque de alta mar. Muchas villas costeras han desarrollado importantes industrias pesqueras para capturar y procesar (salar, secar y ahumar) arenques para la exportación."
+    },
+    {
+     "h" : "Hambruna"
+    },
+    {
+     "p" : "Las villas están protegidas de los efectos de la hambruna porque pueden importar alimentos por un puerto desde regiones que no la padecen, y los graneros de la villa suavizan las pequeñas fluctuaciones en el suministro de alimentos. Además, los altos precios que alcanzan las mercancías en la villa hacen que el poco alimento disponible en el campo circundante se envíe al mercado de la villa, en lugar de usarse para alimentar a los campesinos hambrientos. Esto explica en parte por qué los funcionarios de la villa actúan para inflar dentro de ella los precios de los productos básicos, como el grano. A menos que se recurra a la rebelión armada, los campesinos poco pueden hacer ante este estado de cosas y, por supuesto, los propietarios de tierras de labor (que a menudo viven en la villa de todos modos) se aseguran de comer bien ellos mismos. Una hambruna que dure años, o que se extienda por una amplia zona geográfica, acabará afectando a los habitantes de la villa y los pobres sufrirán una parte desproporcionada, quizá padeciendo privaciones (véase Enfermedades). Los burgueses ricos resuelven los problemas de la hambruna prolongada emigrando."
+    },
+    {
+     "p" : [
+      "En los días de fiesta, los burgueses ricos de la villa ofrecen un suntuoso banquete en el que se sirve gratis a los pobres de la villa. Sin embargo, durante el último año los burgueses no han podido ofrecer el festín, no porque no puedan costearlo, sino porque algún poder sobrenatural ha estado saboteando los preparativos: la carne que se asa se carboniza, el grano almacenado aparece podrido y el vino se vuelve vinagre. De algún modo, los vecinos deciden que la culpa es de los magi que viven en una alianza cercana a la villa. A menos que los magi descubran con rapidez al saboteador del festín, tendrán que lidiar con un motín, que puede costar la vida a muchos vecinos, causando alarma en las regiones vecinas y consecuencias para los magi en el Tribunal. El saboteador podría ser un feérico, un demonio o quizá los agentes de una alianza rival que intentan provocar un incidente para obtener beneficio político en el Tribunal."
+     ],
+     "caja" : "Semilla de historia"
+    }
+   ],
+   "n" : "Población, familia y dieta",
+   "pags" : "23-25"
+  },
+  {
+   "pags" : "25-28",
+   "id" : "a-enfermedad",
+   "bloques" : [
+    {
+     "p" : "El cuerpo humano se compone de cuatro humores. Cada humor es reflejo de un elemento, una estación y un conjunto de condiciones: la sangre, que corresponde al aire y a la primavera, es caliente y húmeda; la bilis amarilla, el fuego y el ve- rano, es caliente y seca; la bilis negra, la tierra y el otoño, es fría y seca; y la flema, que corresponde al agua y al invierno, es fría y húmeda. El exceso de un humor causa un desequilibrio en el cuerpo, que es la enfermedad, y el tratamiento suele basarse en aplicar un humor que lo contrarreste;"
+    },
+    {
+     "h" : "Anacronismo y enfermedad"
+    },
+    {
+     "p" : "En Europa Mítica la enfermedad la causa, como se ha dicho, un desequilibrio humoral. A veces lo provocan las condiciones de vida, y los humores suelen verse agravados por los demonios y, en ocasiones, por otros agentes sobrenaturales. En particular, las compañías deben tener en cuenta que las enfermedades no las causan virus ni bacterias, que por lo general no son contagiosas y que tampoco las propagan vectores como las alimañas."
+    },
+    {
+     "p" : "por ejemplo, un exceso de bilis negra (fría y seca) puede tratarse aplicando condiciones calientes y húmedas que favorezcan a la sangre. Diagnosticar y prescribir el tratamiento correcto pa pa"
+    },
+    {
+     "p" : "(c ap ti an para una enfermedad se representa con la Habilidad Medicina (ArM5, págs. 66, 179 y 180). Además, los magi pueden diagnosticar y tratar muchas enfermedades con hechizos adecuados de Intellego y de Creo Corpus (ArM5, pág. 130)."
+    },
+    {
+     "p" : "M"
+    },
+    {
+     "p" : "1 n su sp"
+    },
+    {
+     "p" : "Las enfermedades abundan en las villas porque estas contienen fuentes de desequilibrio humoral, en especial el aire corrupto del humo y los olores de los tintes, el estiércol de los animales, las aguas residuales, las curtidurías y las carnicerías. La situación de una villa puede favorecer también un humor determinado; por ejemplo, los habitantes de una villa costera fría y húmeda sufrirán un exceso de flema. Con qué frecuencia exacta hay que someter a un personaje a una prueba de exposición a fuentes de desequilibrio humoral queda a discreción del narrador. Como orientación aproximada, un personaje recién llegado a la villa puede tener que hacer una o dos pruebas durante su primera estación de residencia. Los residentes de largo tiempo contraen sobre todo enfermedades como consecuencia del Envejecimiento: un resultado de enfermedad, indicado por la tirada de crisis (ArM5,"
+    },
+    {
+     "p" : "P b h pág. 170), puede representarse con una enfermedad elegida de entre las que siguen, a discreción del narrador. Ten en cuenta que algunas enfermedades tienen consecuencias aunque el personaje sobreviva a la crisis. Los residentes de largo tiempo pueden contraer también enfermedades si cambia su entorno local (por ejemplo, si se abre una nueva carnicería en el vecindario) y algunas enfermedades (como la fiebre puerperal o la lepra) pueden desencadenarse por las actividades del personaje."
+    },
+    {
+     "h" : "Lepra"
+    },
+    {
+     "p" : "Y el leproso en quien hubiere llaga llevará sus vestidos rasgados y su cabeza descubierta, y embozado traerá el labio, y clamará: ¡Inmundo! ¡Inmundo!"
+    },
+    {
+     "p" : "— Levítico 13:45"
+    },
+    {
+     "p" : "La lepra es una marca divina de condenación que se manifiesta como un exceso de bilis negra y causa lesiones en la piel, garras en manos y pies, ceguera, pérdida de sensibilidad y parálisis en las extremidades y, a veces, locura. En total, de dos a tres millones de personas están infectadas en Europa Mítica. La mala moral, en especial las prácticas sexuales inmorales, contribuye a la aparición de la lepra, y los concebidos durante la menstruación son particularmente vulnerables. Por su origen divino, la lepra no puede curarse salvo por intervención divina, aunque la magia hermética puede aliviar o disimular algunos síntomas."
+    },
+    {
+     "p" : "La lepra inspira un gran temor y la mayoría de las comunidades siguen un decreto emitido por el papa Alejandro III en 1179 y expulsan a sus leprosos. La expulsión de un leproso puede incluir el entierro ritual de sus posesiones, tras el cual la comunidad lo considera muerto. En toda Europa Mítica, la Iglesia mantiene colonias especiales, o leprosarios, para la convalecencia de los leprosos desterrados; solo en Francia hay más de 2.000 leprosarios. En algunas regiones, entre ellas Escocia, se teme tanto a la lepra que los leprosos son ahorcados o quemados en la hoguera."
+    },
+    {
+     "p" : "Las cartas de las villas suelen contener normas para tratar con los leprosos, que pueden incluir derechos especiales de mendicidad o restricciones para ellos. Por ejemplo, en 1204 el rey Juan decretó que una proporción de toda la harina vendida en los mercados de Inglaterra se reservara para los leprosos; otros esperan que los leprosos anuncien su presencia llevando vestimentas elaboradas compuestas por túnicas largas, guantes, calzado y cuernos, o haciendo sonar campanas."
+    },
+    {
+     "p" : "Los leprosos obtienen el Defecto general mayor Lepra. Este Defecto también puede tomarse durante la creación del personaje. La enfermedad causada por el hechizo Maldición de la carne leprosa (ArM5, pág. 133) no es verdadera lepra, pero tiene efectos similares."
+    },
+    {
+     "h" : "Las fiebres palúdicas"
+    },
+    {
+     "p" : "Las fiebres palúdicas (ague) las causa el aire corrupto, y los brotes se concentran en torno a las fuentes urbanas de aire corrupto (en especial las aguas residuales y las curtidurías). Sus síntomas principales son un ciclo regular de escalofríos y fiebre. La duración de cada ciclo indica el tipo de desequilibrio humoral: una fiebre continua indica flema, una fiebre cuotidiana se presenta a diario e indica sangre, una fiebre terciana se presenta cada tercer día (contando el primero) e indica bilis negra, y una fiebre cuartana se presenta cada cuarto día e indica bilis amarilla."
+    },
+    {
+     "p" : "Si se falla una tirada de Vitalidad contra un Factor de Dificultad de 3, 6 o 9 (según la intensidad de la fuente de aire corrupto), el personaje contrae las fiebres, que le infligen una herida. La fiebre continua es la peor y siempre inflige una Herida Grave, mientras que las demás fiebres solo infligen Heridas Medias o Leves. Una enfermedad emparentada, las fiebres de las ciénagas, es endémica en los pantanos."
+    },
+    {
+     "h" : "El fuego de San Antonio"
+    },
+    {
+     "p" : "El fuego de San Antonio es un exceso de sangre causado por un demonio menor de las enfermedades alojado en los intestinos de la víctima. Entre los síntomas están una erupción roja, dolor intestinal, visiones, espasmos musculares, contorsiones y una sensación de quemazón en las extremidades. Con el tiempo los miembros comienzan a pudrirse y la víctima muere."
+    },
+    {
+     "p" : "Si se falla una tirada de Vitalidad contra un Factor de Dificultad de 9, el demonio se ha abierto paso hasta los intestinos del personaje. Estos ataques son mágicos y pueden resistirse con Resistencia Mágica. Una vez instalado en los intestinos, el demonio causa una herida al personaje cada estación: una Herida Leve en la primera, que escala hasta una Herida Mortal en la quinta."
+    },
+    {
+     "p" : "El demonio tiene un Poder de 10 (Corpus) y puede ser exorcizado mediante un ritual que conoce la Orden Hospitalaria de San Antonio, fundada en 1095 y llamada así por un ermitaño egipcio del siglo IV. La orden tiene muchas casas en la Europa continental y una importante casa capitular en Threadneedle Street, en Londres."
+    },
+    {
+     "h" : "Tarantismo"
+    },
+    {
+     "p" : "El tarantismo es un exceso de bilis amarilla, causado por la picadura de una tarántula feérica. La enfermedad desencadena un impulso irresistible de bailar —hasta el agotamiento—, junto con sed, impulsos sexuales inusuales y dolor alrededor de la marca de la picadura. El tarantismo está en"
+    },
+    {
+     "h" : "Modificador de condiciones de vida"
+    },
+    {
+     "p" : "Se aplica un modificador de condiciones de vida a la tirada de Envejecimiento (ArM5, pág. 170). A continuación se dan modificadores adicionales:"
+    },
+    {
+     "p" : "Leproso –2 Vivir en una colonia de leprosos* –1 Trabajar en un oficio de aire corrupto –1 Trabajar en una mina –1"
+    },
+    {
+     "p" : "* Acumulable con «Leproso»."
+    },
+    {
+     "p" : "Por ejemplo, un personaje que vive en una villa (–2, ArM5, pág. 170), es leproso (–2) y trabaja en una curtiduría (oficio de aire corrupto, –1) tiene un modificador total de condiciones de vida de –5."
+    },
+    {
+     "h" : "Defecto general mayor: Lepra"
+    },
+    {
+     "p" : "Un leproso tiene un modificador permanente de –2 a sus condiciones de vida (con un –1 adicional si vive en una colonia de leprosos), y siempre que sufre una crisis de Envejecimiento (ArM5, pág. 170) sufre una Herida Grave además de cualquier otro resultado. Los leprosos no pueden ganar una reputación positiva por el penetrante olor a podredumbre que desprenden."
+    },
+    {
+     "p" : "su peor momento durante el verano, aunque puede tardar años en manifestarse, y la enfermedad aflige sobre todo a mujeres jóvenes."
+    },
+    {
+     "p" : "Un personaje mordido por una tarántula feérica contrae el tarantismo a menos que supere una tirada de Vitalidad contra un Factor de Dificultad de 9. Una vez por estación debe hacerse una tirada de Vitalidad contra un Factor de Dificultad"
+    },
+    {
+     "h" : "Peste Negra"
+    },
+    {
+     "p" : "La Peste Negra, o la peste, no existe en Europa Mítica. Si la saga sigue la historia, la Peste Negra surge en 1347 en Constantinopla. Es un demonio que se aparece como una segadora embozada, aunque es invisible para los sentidos mundanos. La Peste Negra es invocada mediante un ritual infernal, y miembros de la Orden de Hermes podrían contribuir a los intentos anteriores de los infernalistas de invocar la Peste Negra, o evitarlos."
+    },
+    {
+     "p" : "de 3 (o de 6 en verano) por cada personaje afectado. Si la falla, no puede hacer nada durante toda la estación salvo bailar cada día hasta el agotamiento."
+    },
+    {
+     "p" : "El tarantismo no es mortal, pero el personaje necesita cuidados durante sus accesos de baile frenético; como mínimo, otros deben darle de comer. Oír una melodía concreta, la tarantela, cura a quien la escucha, y a menudo a una epidemia de tarantismo le sigue la llegada a la villa de juglares feéricos que se ofrecen a curar la enfermedad… a cambio de un precio."
+    },
+    {
+     "h" : "Fiebre puerperal"
+    },
+    {
+     "p" : "El acto de dar a luz provoca oscilaciones en el equilibrio de humores de una mujer, que la hacen vulnerable al demonio de la fiebre puerperal. Este demonio intenta entrar en el cuerpo de la mujer cuando el niño sale, donde causa escalofríos, fiebre, dolor abdominal, náuseas y, en los casos terminales, una putrefacción de los órganos reproductores que puede extenderse al resto del cuerpo."
+    },
+    {
+     "p" : "Cuando un personaje da a luz se hace una tirada de Vitalidad contra un Factor de Dificultad de 6. Si se falla, el demonio, que tiene un Poder de 10 (Corpus), causa una Herida Grave. Si hubo complicaciones en el parto (parto prolongado, retención de la placenta, concepción durante la menstruación o un niño nacido muerto, por ejemplo), se causa en su lugar una Herida Incapacitante. Este es un ataque mágico y puede resistirse con Resistencia Mágica."
+    },
+    {
+     "h" : "La disentería"
+    },
+    {
+     "p" : "La disentería (el flujo de sangre) es un exceso de flema causado por vivir en condiciones frías y húmedas. Es común en las villas y entre los ejércitos en campaña; sus síntomas son diarrea, escalofríos, calambres, mocos y deposiciones con sangre."
+    },
+    {
+     "p" : "Si se falla una tirada de Vitalidad contra un Factor de Dificultad de 3, 6 o 9 (según la magnitud del exceso de flema), el personaje contrae la disentería y sufre una Herida Media, Grave o Incapacitante, de nuevo según la magnitud del exceso de flema."
+    },
+    {
+     "h" : "Lombrices"
+    },
+    {
+     "p" : "Las lombrices son acumulaciones de excesos del humor sanguíneo. En una persona sana se dispersan enseguida, pero en una persona enfermiza se acumulan y vencen al cuerpo. Los niños y los lactantes son muy susceptibles a las lombrices, pues sus humores corporales están mezclados con la leche."
+    },
+    {
+     "p" : "Un personaje con un exceso de sangre contrae lombrices si falla una tirada de Vitalidad contra un Factor de Dificultad de 6. Esto no causa efectos inmediatos en la salud, pero cada estación debe hacerse al personaje otra tirada de Vitalidad, también contra un Factor de Dificultad de 6. Si falla la tirada estacional, sufre una Herida Media."
+    },
+    {
+     "h" : "Abscesos"
+    },
+    {
+     "p" : "Los abscesos los causa la carencia de humores y son una aflicción común en tiempos de hambruna. La privación causa heridas (véase ArM5, pág. 180) que se manifiestan como pústulas o abscesos en el cuerpo. Las pústulas negras indican una falta de bilis amarilla y se desarrollan a partir de Heridas Incapacitantes por privación. Las pústulas amarillas indican una falta de bilis negra y resultan de Heridas Graves por privación. Las pústulas grises indican una falta de sangre y resultan de Heridas Medias por privación. Las Heridas Leves por privación causan pústulas rojas e indican una falta de flema."
+    }
+   ],
+   "n" : "Enfermedades"
+  },
+  {
+   "bloques" : [
+    {
+     "p" : "A diferencia del campo, donde la población es escasa y todos conocen a sus vecinos, las villas son relativamente anónimas y un personaje puede intentar salirse con la suya incluso tras un asesinato. De hecho, el asesinato no es el delito más grave de Europa Mítica: lo es el robo. Esto se debe a que el asesinato puede ser un «crimen pasional» —y por tanto culpa, sobre todo, de la bebida, de los demonios o de otra locura momentánea—, mientras que el hurto, el robo con allanamiento y el robo con violencia son siempre actos premeditados y, por ello, peores pecados."
+    },
+    {
+     "p" : "Los delitos los cometen personas corrientes, y no existen gremios de ladrones ni otras instituciones criminales semejantes, aunque las bandas de criminales, en particular los salteadores de caminos, pueden actuar en conjunto. Tampoco existen cuerpos de policía formales, pero las villas grandes tienen rondas que patrullan la ciudad, sobre todo de noche, en buena parte para hacer cumplir el toque de queda acompañando a su casa a los borrachos pendencieros. La ronda también interrumpe e intenta detener a cualquier criminal que sorprenda; pero, a diferencia de un cuerpo de policía, la ronda no tiene función investigadora formal y por lo general no intenta resolver delitos ya cometidos, salvo quizá si se cometieron contra la propia ronda. La ronda solo interrumpe los delitos que están en curso."
+    },
+    {
+     "h" : "Procedimiento judicial"
+    },
+    {
+     "p" : "Una de las funciones de la carta de la villa es enumerar los estatutos penales de la villa y prescribir el procedimiento judicial (véase Cartas de las villas, más arriba). Por lo general, los vecinos son juzgados en un tribunal de la villa presidido por un magistrado, cuyo título exacto varía según la región. Una villa media tiene hasta media docena de magistrados, que con frecuencia tienen otras responsabilidades, como tasar los impuestos. En una villa pequeña, los edificios del tribunal pueden servir también de ayuntamiento."
+    },
+    {
+     "p" : "El primer paso de un juicio es una acusación, formulada por el demandante contra el acusado, que admite o niega el delito. El demandante no tiene por qué ser la víctima; en un caso de asesinato el demandante será por lo general un pariente. Si el acusado no está presente en el tribunal, se envía a unos oficiales a encontrarlo y notificarle el caso, y se fija una fecha de juicio. Un acusado que no comparece reiteradamente será declarado culpable en su ausencia. Es perfectamente admisible acusar de un delito a un ser no humano; por ejemplo, un granjero puede acusar al ganado de un vecino de pastar en su campo, o una ninfa puede ser acusada de seducir a los viajeros que pasan junto a su arroyo."
+    },
+    {
+     "p" : "En el momento de la acusación, el tribunal debe decidir si tiene jurisdicción o no. Los tribunales de la villa no tienen jurisdicción sobre un hombre que castiga a su esposa o a sus hijos, ni sobre los funcionarios de la Iglesia, a quienes juzgan sus propios tribunales eclesiásticos con arreglo al derecho canónico. El derecho mercantil y la herejía también se juzgan con arreglo al derecho canónico, por la Iglesia (véase ArM5, pág. 205). El tribunal puede además desestimar un caso que considere frívolo. En los demás casos, el tribunal de la villa reclama jurisdicción sobre los habitantes de la villa. Además, existe una jerarquía regional de villas; así, si un caso afecta a hombres de varias villas, se ve en el tribunal de la villa más importante de la región. Esto solo se aplica en regiones relativamente homogéneas, como gran parte de Inglaterra y Francia. En el norte de Italia, por ejemplo, una gran villa nunca cede su autoridad judicial a sus rivales, y tal antagonismo entre villas puede llevar a un criminal a buscar asilo en una villa rival. Las villas muy pequeñas pueden también remitirse al tribunal de una vecina mayor. A falta de cualquier otro acuerdo, los tribunales de las villas reclaman también jurisdicción sobre los seres sobrenaturales,"
+    },
+    {
+     "h" : "Virtud menor de Estatus social: magistrado de la villa"
+    },
+    {
+     "p" : "El personaje ocupa un puesto de responsabilidad judicial en la villa, con un pequeño personal de funcionarios menores (hasta cinco individuos). El personaje debe ser ciudadano, tener una puntuación de al menos 3 en la Habilidad Ley civil y canónica (o Ley común) y recibe un jornal o goza de privilegios especiales a cambio de sus servicios. Ser magistrado ocupa al personaje dos estaciones cada año, pero queda libre las otras dos. Pueden comprarse Habilidades Académicas para el personaje durante la creación del personaje."
+    },
+    {
+     "h" : "Decisiones del tribunal"
+    },
+    {
+     "p" : "Una sesión del tribunal puede dar lugar a una historia interesante, pero si la compañía quiere decidir un caso con rapidez, haz una tirada de Comunicación + Ley civil y canónica contra un Factor de Dificultad de 6, en nombre del acusado o de su representante. Si la tirada tiene éxito, el acusado es declarado inocente. En Inglaterra se usa en su lugar la Habilidad Ley común. Como se trata de una interacción social, se aplican las penalizaciones por el Don y otras Virtudes y Defectos. El Factor de Dificultad se modifica según lo siguiente:"
+    },
+    {
+     "p" : "El acusado es realmente inocente"
+    },
+    {
+     "p" : "–3"
+    },
+    {
+     "p" : "El acusado tiene mala reputación en el tribunal"
+    },
+    {
+     "p" : "+3"
+    },
+    {
+     "p" : "La mayoría de los testigos creíbles declaran que el acusado es culpable"
+    },
+    {
+     "p" : "+3"
+    },
+    {
+     "p" : "El derecho civil, a diferencia del canónico, puede admitir argumentos basados en la lógica, y por eso la Habilidad Artes Liberales (lógica) puede usarse para influir en que el tribunal considere creíbles o no las declaraciones de un testigo determinado."
+    },
+    {
+     "h" : "Derecho islámico"
+    },
+    {
+     "p" : "Las enseñanzas del islam abordan de forma explícita las cuestiones penales y jurídicas, y por ello el derecho islámico, o al-shari‘a, está bien definido, aunque ciertamente existen diferentes escuelas jurídicas. Las compañías que deseen resolver los casos con el derecho islámico encontrarán más información en The Divine, pág. 105."
+    },
+    {
+     "h" : "Ordalías"
+    },
+    {
+     "p" : "Un acusado que insiste en su inocencia, incluso cuando el tribunal lo declara culpable, puede elegir someterse a una ordalía. Las administra la Iglesia, pues es mediante la intervención divina como se prueba la inocencia del acusado. Las ordalías son arcaicas y muchas cartas de villas las limitan severamente o las prohíben. Véase Realms of Power: The Divine, pág. 78, para más detalles sobre las ordalías."
+    },
+    {
+     "p" : "Ordalía del combate: se libra entre el demandante y el acusado; el vencedor es juzgado justo."
+    },
+    {
+     "p" : "Ordalía del agua fría: el acusado es arrojado a un río; si es inocente, se hunde en lugar de flotar."
+    },
+    {
+     "p" : "Ordalía del agua caliente: el acusado saca una piedra de un caldero de agua hirviendo; si es inocente, las heridas de la ordalía sanan a los tres días."
+    },
+    {
+     "p" : "Ordalía del hierro: el acusado lleva un hierro al rojo vivo a una distancia de nueve pies; si es inocente, las heridas de la ordalía sanan a los tres días."
+    },
+    {
+     "p" : "pero un magistrado que dude de su capacidad para hacer cumplir una decisión puede negarse a ver un caso que implique lo sobrenatural."
+    },
+    {
+     "p" : "Una vez que el tribunal decide que hay un caso que responder, la culpabilidad o inocencia se decide, a menudo con gran rapidez, sobre la base de las declaraciones de los testigos, a veces llamadas juramentos. La fuerza de cada juramento depende del carácter que se atribuya a quien lo presta, y prevalece el bando que reúne la mejor selección de juramentos de apoyo. También pueden presentarse pruebas, en especial bienes incautados que presuntamente fueron robados, pero no existen procedimientos formales para reunir pruebas y muchos tribunales sufragan sus gastos vendiendo los bienes robados confiscados. La ciencia forense no existe y las pruebas obtenidas por medios mágicos suelen tratarse con gran recelo. En algunas villas, en particular en Italia, el magistrado, o un panel de magistrados, decide la culpabilidad, mientras que en otras, sobre todo en el norte de Europa Mítica, decide un jurado de vecinos. Tradicionalmente ha bastado una decisión por mayoría para los paneles o jurados, pero recientemente algunas cartas de villas disponen que se exija una decisión unánime."
+    },
+    {
+     "h" : "Delatores"
+    },
+    {
+     "p" : "Los delatores (approvers) son criminales que confiesan un delito castigado con la horca, pero reducen su condena al destierro acusando a sus cómplices. Este sistema se presta al abuso y es una aberración del derecho común inglés que no se encuentra en otros lugares de Europa Mítica."
+    },
+    {
+     "h" : "Sentencia"
+    },
+    {
+     "p" : "Si un acusado es declarado culpable, el tribunal dicta sentencia. A veces la carta de la villa dicta la sentencia, pero los magistrados suelen tener cierta discreción. Un magistrado puede tener en cuenta circunstancias atenuantes como la provocación o el alcohol, en particular al decidir si una muerte es un asesinato premeditado o un «crimen pasional»."
+    },
+    {
+     "p" : "El hurto, el robo con violencia, el allanamiento de morada, el incendio provocado, el asesinato premeditado y la traición a la villa o al señor se castigan con la muerte. El método normal de ejecución es la horca, pero a veces se decapita, se ahoga o se quema en la hoguera a los culpables. Las ejecuciones se realizan en público, y puede ser necesario mantener preso al criminal hasta el siguiente día de mercado."
+    },
+    {
+     "p" : "El asesinato, la muerte accidental, la violación, las agresiones, el hurto menor y el incumplimiento de las obligaciones de la carta (normalmente el toque de queda, el servicio de milicia y el pago de impuestos) se castigan con multas, que pueden llegar a 50–60 libras —lo que a un burgués medio le llevará toda la vida pagar— o ser tan bajas como unos pocos dineros. Una parte de las multas se paga normalmente a la víctima, o a sus parientes, y el resto lo retiene la villa, o quizá un señor feudal. Si no se paga una multa, el criminal es declarado proscrito (ArM5, pág. 57), y cualquiera puede matarlo libremente a cambio de una recompensa. A veces se inflige una mutilación —la pérdida de un ojo, una oreja o una mano (ArM5, pág. 56)— o un marcado a fuego (ArM5, pág. 52) en lugar de la multa, o además de ella. En los delitos violentos la mutilación puede elegirse para que corresponda con el delito."
+    },
+    {
+     "p" : "A veces los delitos menores (prostitución, mendicidad y hurto menor) pueden castigarse en cambio con la vergüenza y el escarnio públicos, por ejemplo poniendo a la víctima en el cepo o atándola a un poste (picota) durante un tiempo, en un lugar público."
+    },
+    {
+     "h" : "Prisión"
+    },
+    {
+     "p" : "Los edificios del tribunal pueden incluir pequeñas cárceles con celdas para unos pocos reclusos. Los presos esperan a ser juzgados o ejecutados (pues el encarcelamiento no se usa como castigo) y se les da de comer, aunque puede exigírseles que compren sus comidas. Normalmente no se permiten visitas, aparte de los funcionarios de la Iglesia y del tribunal, aunque algunos carceleros se prestan a los sobornos. Las villas sin cárceles pueden mantener a los presos en el cepo durante breves periodos."
+    },
+    {
+     "p" : "Las cárceles también pueden albergar a presos políticos, como prisioneros de guerra ricos retenidos para pedir rescate, pero estos suelen ser prisioneros de nobles y es igual de probable que estén encarcelados en la torre de un castillo o en el campamento de un ejército en campaña."
+    }
+   ],
+   "n" : "Crimen y justicia",
+   "id" : "a-crimen",
+   "pags" : "28-31"
+  },
+  {
+   "id" : "a-ciudades",
+   "n" : "Ciudades de ejemplo",
+   "bloques" : [
+    {
+     "p" : "Con tal concentración de personas, las condiciones pueden estar maduras para la histeria colectiva. Aunque las autoridades están deseosas de que la población se alce en masa en defensa de la ciudad, la multitud puede reaccionar con violencia contra esas mismas autoridades o contra un chivo expiatorio. Los disturbios en las calles suelen dirigirse contra quien destaca por ser distinto, así que cualquiera que tenga el Don corre un riesgo potencial. En épocas de penuria económica, los ciudadanos suelen unirse para desahogar sus sentimientos contra un individuo o grupo determinado. Los magi u otros habitantes de una alianza, o los comerciantes y artesanos claramente más prósperos por su conocida asociación con gente extraña, aunque no se sepa nada de la alianza, son blancos probables de este malestar. El descontento violento puede volverse contra los santos patronos de la villa si parecen descuidar su deber de mediar entre los ciudadanos y su Creador, o fallar de algún otro modo a quienes protegen. En ese caso, la acción del pueblo suele consistir en humillar las reliquias del santo, por ejemplo colocando el relicario que las contiene en el suelo de la iglesia sobre un lecho de espinas hasta que se resuelva el problema (véase Realms of Power: The Divine, pág. 87). Si las condiciones son propicias, un predicador carismático puede mover con facilidad a los vecinos a exhibiciones extravagantes de piedad y a prácticas penitenciales extremas, por ejemplo la flagelación pública en grupo. Las celebraciones también pueden exaltarse en las calles abarrotadas de una ciudad y generar un ambiente de carnaval que, quizá con ayuda de demonios menores, puede arrastrar a la gente de la diversión al pecado."
+    },
+    {
+     "p" : "de la diversión al pecado."
+    },
+    {
+     "h" : "Perfiles de villas"
+    },
+    {
+     "p" : "Las villas más grandes de Europa Mítica, con poblaciones de más de 50.000 habitantes, son Constantinopla, Florencia, Génova, Milán, París y Venecia. Villas algo menores, con poblaciones de más de 20.000, son Barcelona, Bolonia, Brujas, Colonia, Córdoba, Gante, Londres, Siena y Palermo. Varias docenas de villas, la mayoría en Italia, tienen poblaciones de unos 10.000 habitantes (entre ellas Nápoles y Roma), y algunas tienen poblaciones de unos pocos miles, pero la inmensa mayoría de las villas tienen solo unos pocos cientos de habitantes. Si la saga sigue la historia, a lo largo del siglo XIII las poblaciones urbanas crecen muy deprisa, en buena parte por la inmigración desde el campo, y hacia 1300 muchas villas grandes tienen tres o cuatro veces su tamaño actual."
+    },
+    {
+     "p" : "A continuación se ofrecen algunas notas breves sobre villas de diversos tamaños e importancia que los magi podrían visitar. La información sobre las villas más pequeñas (Ipswich, Kolding y Anizy-le-Château) puede trasladarse fácilmente a villas pequeñas de otras regiones, por las compañías a las que no moleste la inexactitud histórica, como también pueden trasladarse algunas de las semillas de historia de las villas mayores."
+    },
+    {
+     "h" : "Florencia"
+    },
+    {
+     "p" : "Florencia (Florentia) fue fundada por Julio César en el 59 a. C. en la confluencia de dos arroyos, el Arno y el Mugone. Fue brevemente un centro del culto a Isis, hasta la conversión al cristianismo en el siglo III, cuando se construyeron dos iglesias, San Lorenzo y Santa Felicita. Hoy hay 48 iglesias en Florencia, pero buena parte de la antigua ciudad romana sigue en pie, con sus baños, pavimentos y un sistema de alcantarillado."
+    },
+    {
+     "p" : "Hoy, Florencia tiene una industria pañera bien desarrollada y una industria bancaria que, si la saga sigue la historia, dominará Europa Mítica en los próximos 50 años. El cielo florentino está horadado por 90 torres, cada una coto de una familia noble. Las alianzas de estas familias, las sociedades de torres, controlan partes de la ciudad, y desde 1216 la ciudad está dividida por una disputa entre dos facciones: los güelfos y los gibelinos. Imitando a las sociedades de torres, los mercaderes de la ciudad formaron en 1182 sus propias sociedades, las Arte dei Mercanti, que se han extendido a muchas otras ciudades. La última pieza en el abarrotado tablero de la política florentina es la comuna, cuyos magistrados son elegidos por periodos de dos meses y que ha gobernado Florencia desde 1138, salvo un breve periodo desde 1185, cuando Federico Barbarroja conquistó el norte de Italia e impuso un marqués. La parálisis de las disputas políticas internas ha llevado a la ciudad a instituir el cargo de podestá: un árbitro forastero al que la ciudad invita a dirigirla en tiempos de amenaza militar exterior."
+    },
+    {
+     "caja" : "Semilla de historia: Florencia",
+     "p" : [
+      "En la Piazza San Firenze, parte del antiguo asentamiento romano, hay un regio mágico dentro del cual se alza el templo romano de Isis. El templo parece abandonado, pero está en buen estado y una alianza podría asentarse en él. La suma sacerdotisa y sus seguidores más cercanos pueden seguir ocupando niveles superiores ocultos del regio, y en el templo pueden encontrarse reliquias tanto del culto a Isis como del culto a Mercurio. Las reliquias de los cultos romanos podrían ser una rica fuente de innovación hermética, pero una alianza asentada en Florencia correría el riesgo de verse envuelta en las disputas que dominan la ciudad."
+     ]
+    },
+    {
+     "h" : "Constantinopla"
+    },
+    {
+     "p" : "La ciudad griega de Bizancio fue fundada en el 658 a. C. por el marino Byzas, en un emplazamiento sugerido por el oráculo de Delfos. Puerta entre Europa y Oriente, es una vibrante ciudad comercial y tiene un mercado de reliquias religiosas. En el año 73 Bizancio pasó a formar parte de la provincia romana de Bitinia y Ponto y, tras una revuelta en el 196, la ciudad fue reconquistada por el emperador romano Septimio Severo, que construyó en ella el Hipódromo, baños y palacios. El emperador Constantino rebautizó la ciudad como Constantinopla en el 324, la declaró nueva capital romana y levantó en ella muchas iglesias y monumentos. El Imperio romano se derrumbó en Occidente, pero con su nueva capital se mantuvo fuerte en Oriente, hasta 1204, cuando los caballeros de la Cuarta Cruzada tomaron Constantinopla. Coronaron a Balduino IX, conde de Flandes, primer emperador del Imperio latino de Constantinopla, pero Balduino no reinó mucho tiempo y en 1205, durante una batalla contra el rey Iván de Bulgaria, desapareció misteriosamente. Se cree que murió, pero hay rumores de que se le ha visto en Flandes. El actual emperador latino es Roberto de Courtney."
+    },
+    {
+     "p" : "Constantinopla está dividida en ocho sectores, cada uno gobernado de forma independiente bajo el control de distintos grupos de cruzados. Los mercaderes venecianos ocupan los tres sectores más favorables y el clero veneciano, que depuso a sus hermanos ortodoxos bizantinos, domina también las numerosas iglesias. Constantinopla ha decaído desde la llegada de los cruzados, pues los beneficios del comercio fluyen ahora hacia Venecia."
+    },
+    {
+     "h" : "Londres"
+    },
+    {
+     "p" : "Londres, la mayor ciudad de Britania, es un centro de comercio situado en el sur de Inglaterra. Londres fue destruida por completo en el año 61 por los"
+    },
+    {
+     "p" : [
+      "Un agente del emperador bizantino, Teodoro Láscaris, que vive exiliado en Nicea, se acerca a la alianza. El agente explica que en la Antigüedad la diosa Hécate salvó a Bizancio del asedio de Filipo de Macedonia, y ofrece una rica recompensa a los magi si ayudan a contactar con la diosa para expulsar a los usurpadores latinos de la ciudad. Hécate es una poderosa criatura feérica que vive en un regio coincidente con"
+     ],
+     "caja" : "Semilla de historia: Constantinopla"
+    },
+    {
+     "caja" : "Semilla de historia: Londres",
+     "p" : [
+      "En los terrenos de la Torre de Londres está la Real Casa de Fieras, que alberga animales exóticos, entre ellos leones, avestruces y cebras, que otros soberanos han regalado al rey de Inglaterra. Una reina feérica, que se hace llamar Titania, ha regalado hace poco al rey de Inglaterra un hipogrifo, pero este ha enfermado, y los agentes del rey acuden a los magi en busca de ayuda. Los magi pueden establecer que el hipogrifo ha sido envenenado por la fuerte aura Divina que emanan las numerosas iglesias de Londres y que morirá en pocas estaciones. La corte del rey no desea insultar a la reina feérica matando su regalo, pero también considera que devolver el hipogrifo o trasladarlo a una finca rural insultaría igualmente a la reina. Al margen de estas consideraciones, los magi pueden preguntarse por qué la reina feérica intercambia regalos con el rey de Inglaterra y qué recibió a cambio.",
+      "romanos, tras la rebelión de la reina Boudica, pero reconstruyeron la ciudad en el año 100, y llegó a tener una población de 30.000 habitantes en vísperas de la retirada de Roma de Britania. Tras la marcha de los romanos, la población de Londres se hundió. Fue saqueada, de nuevo, por los vikingos en 851, luego repoblada por el rey Alfredo en 883, y desde entonces ha vuelto a crecer.",
+      "Londres está muy abarrotada, plagada de ratas, y el fuego destruye regularmente partes de la ciudad. El contaminado río Támesis, a horcajadas del cual se alza el Puente de Londres, atraviesa la ciudad y es una potente fuente de enfermedad. El puente es de piedra y se terminó en 1209. El mayor terrateniente de Londres es la Iglesia, pero la autoridad del cargo público más alto, el alcalde mayor, procede de una carta real. El alcalde preside un consejo de regidores, y el primer alcalde, Henry fitz Ailwyn, ejerció durante 23 años desde 1193. Supervisó la redacción de la primera carta moderna de la ciudad en 1204. En 1215 el rey Juan concedió una carta actualizada, y el actual alcalde mayor, Serlo Le Mercer, tomó posesión en 1218.",
+      "Constantinopla, al que solo puede entrar un personaje que siga un sendero ritual iluminado por una luna creciente. Sin embargo, el método preciso para entrar en el regio de Hécate se ha perdido, y los magi necesitan encontrar un relato arcaico del ritual. Si logran contactar con Hécate, los magi deben convencerla de que ayude al emperador exiliado, y ella se sintió muy ofendida por la conversión de la ciudad al cristianismo bajo los romanos."
+     ]
+    },
+    {
+     "h" : "Brujas"
+    },
+    {
+     "p" : "En 862, el primer conde de Flandes, Balduino I, fue desterrado por secuestrar y casarse con Judith, hija del rey francés Carlos el Calvo. Cuando llegó al emplazamiento de Brujas luchó contra un feroz oso que lo atacó desde el bosque. Balduino salió vencedor, pero el oso, transformado mágicamente, se unió al séquito de Balduino y se convirtió en el primer ciudadano de Brujas."
+    },
+    {
+     "caja" : "Semilla de historia: Brujas",
+     "p" : [
+      "Brujas fue en su día poco más que un castillo que cobraba peajes a los mercaderes que cruzaban el río Reie, pero su suerte cambió en 1134, cuando una tormenta alteró la línea de costa y excavó un canal profundo, el Zwin, que acercó la villa a una milla del mar. Un dragón marino creó la tormenta, en un pacto secreto con Derrick de Alsacia, bisabuelo de la condesa Juana. Dos marineros, que se creía ahogados hace poco, han llegado a la villa afirmando ser emisarios del dragón. Amenazan con volver impracticable el Zwin si no se pagan los peajes acumulados que se deben al dragón.",
+      "La actual señora de la villa es la condesa Juana de Flandes, que no tiene heredero. Está casada con Fernando, príncipe de Portugal, y vive en la cercana villa de Lila.",
+      "Hoy, Brujas es una potencia importante en las industrias de la lana, el tejido y el paño. Un consejo de cargos electos gobierna la ciudad, cobra impuestos y supervisa las obras públicas, entre ellas los canales que unen la ciudad con el mar. Los mercaderes extranjeros pueden poseer propiedades y han empezado a crecer varios enclaves extranjeros fuera de las murallas de la villa propiamente dicha. Los artesanos no pueden poseer propiedades y tienen menos derechos que los mercaderes."
+     ]
+    },
+    {
+     "h" : "Acre"
+    },
+    {
+     "p" : "Acre es el principal puerto del reino de Jerusalén y el centro de la actividad cristiana en Ultramar (Outremer), o Tierra Santa. Es un lugar muy peligroso, que fue conquistado a los musulmanes en 1104, reconquistado por Saladino en 1187 y recuperado de nuevo en 1191 durante la Tercera Cruzada. Acre fue el punto de partida de una reciente cruzada que tomó la ciudad egipcia de Damieta en 1219 —aunque, históricamente, estos cruzados fueron derrotados en 1221—, y Acre y las diversas fortalezas del campo circundante están constantemente en riesgo de ataque de las fuerzas musulmanas. Si la saga sigue la historia, la ciudad es reconquistada de nuevo por fuerzas musulmanas en 1291. La villa interior de Acre está protegida por una muralla y un castillo, y otra muralla y un foso rodean la villa exterior."
+    },
+    {
+     "p" : "El puerto de Acre está rodeado por enclaves de mercaderes pisanos, genoveses, venecianos y marselleses. Cada enclave tiene su propia carta, sus iglesias, fortificaciones, mercados y sistema de impuestos. El paisaje urbano de Acre se complica aún más por la presencia de las órdenes militares: los caballeros hospitalarios de San Juan, los caballeros teutónicos y los Caballeros"
+    },
+    {
+     "p" : [
+      "Una alianza hermética asentada cerca de Acre puede ser confundida con un puesto de una orden militar, en particular si tiene una turba claramente armada, y por ello es probable que sea atacada —probablemente por fuerzas musulmanas, pero posiblemente por una orden militar que busque ganar ventaja sobre sus órdenes rivales—. Si se sabe que hay magi herméticos en Acre o cerca de ella, es probable que se les acerquen una o más facciones cruzadas que buscan asistencia mágica para sus estrategias militares o ayuda para recuperar reliquias capturadas por los musulmanes.",
+      "del Temple, cada una de las cuales controla sus propios sectores de la ciudad. Por último, como Jerusalén no ha sido reconquistada, Acre es la capital nominal del reino de Jerusalén y otro sector de la ciudad está bajo el control del rey. San Francisco de Asís visitó Acre durante su estancia con los cruzados, pero parte hacia Venecia en julio de 1220 para resolver una crisis en la Orden franciscana, y no regresa nunca a Tierra Santa."
+     ],
+     "caja" : "Semilla de historia: Acre"
+    },
+    {
+     "h" : "Ipswich"
+    },
+    {
+     "p" : "Ipswich tiene una población de unos 300 burgueses y es la villa principal del condado de Suffolk. Asentamiento anglosajón en origen, recibió en 1200 una carta del rey Juan de Inglaterra que daba a los vecinos un tribunal, la exención de peajes en toda Inglaterra, un gremio de mercaderes con el monopolio de la molienda en la zona y el derecho a"
+    },
+    {
+     "caja" : "Semilla de historia: Ipswich",
+     "p" : [
+      "Han llegado a los alguaciles de Ipswich noticias de que la alianza cercana muele su propio grano con una piedra de molino mágica. Preocupados por que el monopolio de la villa sobre la molienda corra peligro, los alguaciles envían una delegación a la alianza para investigar. Los alguaciles pretenden destruir, o quizá capturar, la piedra de molino mágica. Está claro que los magi pueden impedirlo con facilidad si lo desean, ya sea matando a los alguaciles o con magia de Imaginem o de Mentem. Sin embargo, si se descubre que los magi han obstaculizado a los alguaciles electos, a la postre puede atraer la ira del rey de Inglaterra, en cuyo nombre actúan los alguaciles.",
+      "elegir a dos alguaciles y cuatro coroners para administrar la villa. A cambio, la villa paga a la corona una cuota anual de 40 libras. Ipswich tiene un gran mercado de grano en Cornhill Street, que vende además carne local, madera, pescado, lana, pan y productos lácteos. El día de mercado es el martes y los comerciantes pagan una cuota anual de tres dineros. En el muelle pueden comprarse productos importados del extranjero, entre ellos hierro de España y de Normandía. La casa del peaje del alguacil, la iglesia de Santa María, la iglesia de San Mildred y los molinos del gremio de mercaderes son los edificios más importantes de la villa. La cárcel del condado se acaba de construir en Ipswich."
+     ]
+    },
+    {
+     "h" : "Kolding"
+    },
+    {
+     "p" : "Kolding es una pequeña villa comercial construida en la cabecera del fiordo de Kolding, en la frontera entre el reino de Dinamarca y el ducado de Schleswig. Actualmente, el rey de Dinamarca"
+    },
+    {
+     "caja" : "Semilla de historia: Kolding",
+     "p" : [
+      "Los vecinos acaban de empezar a planificar la construcción de una iglesia de piedra, dedicada a San Nicolás, que sustituirá a una pequeña iglesia de madera. Se tardará unos 30 años en terminarla, en parte por la intromisión de un rey feérico del invierno local que teme el avance del aura del Dominio. Con el tiempo, los vecinos acuden a la alianza en busca de ayuda para tratar con la molestia feérica. San Nicolás es venerado, en el noroeste de Europa Mítica, por haber resucitado milagrosamente a tres niños que habían sido asesinados por un posadero que los puso en salmuera.",
+      "(Valdemar II) está relativamente seguro, pues tanto Schleswig como el vecino ducado de Holstein están bajo su control, pero esta situación puede no durar mucho (véase Guardians of the Forests, pág. 68). Si la saga sigue la historia, en 1230 el rey de Dinamarca concede una carta plena a Kolding, para garantizar la lealtad de los burgueses frente a Schleswig, y en 1268 se construye en la villa un castillo real, el Koldinghus, para defender Dinamarca de los duques del sur.",
+      "En 1220, Kolding tiene 200 habitantes cuya prosperidad depende tanto de una industria pesquera, basada en el fiordo, como de un mercado semanal de productos agrícolas. La villa controla además el único paso sobre el río Kolding, que debe utilizar el tráfico por carretera entre Dinamarca y Schleswig: es la ruta por carretera que siguen los mercaderes de Alemania, más al sur. Una aduana real cobra impuestos a los mercaderes de ganado que usan el puente de Sønderbro, pero, como la actual carta de la villa es solo rudimentaria, la mayor parte de los impuestos se envían directamente al rey."
+     ]
+    },
+    {
+     "h" : "Anizy-le-Château"
+    },
+    {
+     "p" : "Anizy-le-Château es una villa de 300 habitantes que domina una constelación de catorce villas menores en el Laonnois (al suroeste de Laon, en Francia). En el pasado, las villas fueron gravadas con dureza por su señor, el obispo de Laon, así que en 1174 los vecinos pidieron una carta al rey Luis VII, que la concedió. Esto enfureció al obispo, Roger de Rozoy, que marchó sobre la villa, y en 1177 sus caballeros, en una batalla cerca del molino de la villa, masacraron tanto a la milicia de la villa como a sus aliados de las vecinas villas de Laon y Soissons. El rey confiscó los bienes terrenales del obispo en represalia, pero se vio obligado a retroceder y a revocar la carta de la villa en 1179 porque el primo del obispo, el conde de Henao, era un importante aliado de Inglaterra con el que el rey no quería arriesgarse a un conflicto."
+    },
+    {
+     "p" : "En 1185, el nuevo rey de Francia, Felipe Augusto, convocó al obispo Roger y a representantes de los vecinos. Impuso una carta de compromiso que fijaba las rentas y nombraba un tribunal de 12 échevins para juzgar las disputas entre el obispo y la villa, pero las tensiones aún perduran."
+    },
+    {
+     "h" : "Ilión"
+    },
+    {
+     "p" : "Este puerto, en la costa del Egeo al sur de Constantinopla, tiene magníficas murallas construidas por Poseidón, dentro de las cuales vive una población de 1.000 habitantes. La villa se encuentra en un"
+    },
+    {
+     "p" : [
+      "A pesar de la carta de compromiso, el obispo de Laon sigue imponiendo a la villa una carga fiscal imposible, y los vecinos planean una emigración masiva a la villa de Soissons. Los agentes del obispo lo han descubierto y se acercan a la alianza, que también se encuentra dentro de la diócesis del obispo, para pedirle ayuda en la supresión de la revuelta que se gesta en la villa. Si los magi ayudan al obispo, se exponen a acusaciones de intromisión innecesaria en los asuntos de los mundanos; pero, a la inversa, si no ayudan a los agentes del obispo, este puede intentar expulsar a la alianza de sus tierras."
+     ],
+     "caja" : "Semilla de historia: Anizy-le-Château"
+    },
+    {
+     "caja" : "Semilla de historia: Ilión",
+     "p" : [
+      "Un mercader se acerca en el mercado a una integrante femenina de la alianza. El mercader afirma ser de la villa de Ilión y le habla de un concurso de belleza que celebra Paris, hijo del señor Príamo, durante la feria de pleno verano de Ilión. Convencido de que la belleza de la mujer ganará el concurso, el mercader se ofrece a llevarla a Ilión a cambio de una parte del premio.",
+      "regio feérico al que solo pueden entrar las naves guiadas por pilotos feéricos, e Ilión recibió hace poco una carta de su señor feérico, el anciano Príamo, que afirma descender de Z e u s . La carta de Ilión naves guiadas por pilotos feéricos, y",
+      "A Ilión se le concedió hace poco una car- ta por su señor feérico, el anciano Príamo, que afirma descender de",
+      "Z e u s .",
+      "La carta de Ilión concede a los vecinos un mercado, una asamblea que juzga los casos penales y el derecho a vender propiedades en la villa a cualquiera que pueda probar ascendencia olímpica. Ilión es famosa por su feria de caballos de pleno verano, a la que asisten mercaderes feéricos de toda Arcadia y unos pocos mercaderes mortales privilegiados. Los mercaderes de Ilión viajan regularmente a los mercados de Constantinopla.",
+      "Los eruditos herméticos discrepan sobre si esta es realmente la villa troyana asediada por los antiguos griegos o una mera imitación feérica. La nobleza de la villa prepara periódicamente la villa para el asedio de un ejército hostil, que espera que llegue en el solsticio de invierno, pero, para su desconcierto, el ejército invasor nunca aparece."
+     ]
+    },
+    {
+     "h" : "Más información"
+    },
+    {
+     "p" : "Guardians of the Forests ofrece cierta información sobre las villas situadas en el Tribunal del Rin, y los suplementos de los demás Tribunales proporcionan información pertinente sobre las villas que contienen. Las compañías que deseen ambientar una saga históricamente exacta en una gran ciudad pueden visitar su biblioteca local para obtener más información sobre ella, pues en este texto no hay espacio suficiente para dar todos los detalles de interés."
+    },
+    {
+     "p" : "aparece"
+    }
+   ],
+   "pags" : "31-36"
+  }
+ ]
+}

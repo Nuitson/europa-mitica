@@ -1,0 +1,1534 @@
+{
+ "sec" : [
+  {
+   "id" : "c-feudo",
+   "n" : "El feudo y el señorío: tamaños de la tierra",
+   "bloques" : [
+    {
+     "h" : "Capítulo seis: feudos señoriales"
+    },
+    {
+     "p" : "La sociedad feudal se compone de una serie de relaciones personales. Un hombre poderoso ofrece en préstamo tierras, o algún otro derecho valioso, a un hombre menos poderoso a cambio de su apoyo militar, su consejo y otros beneficios. Entre estos otros beneficios suele figurar una parte de la cosecha de la tierra, y pueden incluirse también servicios como actuar de juez, guarnecer un castillo o recaudar peajes. Tras esta transacción, el hombre más poderoso es el señor natural del menos poderoso, este es el vasallo de su señor natural, y la tierra o el derecho valioso recibe el nombre de feudo."
+    },
+    {
+     "p" : "Este acuerdo se solemniza mediante un ritual llamado ceremonia de encomendación. Durante la ceremonia de encomendación, el señor y el vasallo quedan unidos por juramentos ante testigos mortales y ante Dios. La forma de la ceremonia varía según los lugares y las épocas, pero una versión muy extendida comienza con un acto de homenaje. En él, el futuro vasallo se arrodilla ante el señor y junta las manos en actitud de oración. Entonces el señor coloca sus manos sobre las de su suplicante, envolviéndolas. El suplicante pide entonces convertirse en vasallo y es aceptado."
+    },
+    {
+     "p" : "A continuación, el nuevo vasallo presta al señor un juramento de fidelidad sobre una Biblia o una reliquia sagrada. «Fidelidad» significa «lealtad». El vasallo promete a su señor natural ayuda en la guerra, buen consejo y cualquier otra cosa que sea costumbre en la región. El juramento de fidelidad suele ser breve, de modo que no se detallan los pormenores de qué se debe exactamente ni con qué calendario. En algunas regiones no hay pausa entre el acto de homenaje y el juramento de fidelidad, por lo que este se completa con el vasallo todavía de rodillas. El señor puede responder con un juramento propio, prometiendo tierras y apoyo militar a los grandes vasallos, o apoyo económico a los vasallos menores."
+    },
+    {
+     "h" : "Subinfeudación"
+    },
+    {
+     "p" : "En Inglaterra, que tiene el sistema feudal más sencillo, todas las tierras pertenecen al rey desde la invasión normanda de 1066. Poco después de la Conquista, el rey repartió tierras entre sus partidarios más poderosos a cambio de servicio militar. Aunque la composición de este grupo de familias ha cambiado desde entonces, los vasallos directos del rey (tenants-in-chief) siguen formando la alta nobleza de Inglaterra. En un principio se pretendía que estos vasallos directos conservaran sus tierras solo de por vida, pero en tiempos de dificultades los sucesivos reyes han convertido grandes extensiones de tierra en posesiones hereditarias de familias poderosas."
+    },
+    {
+     "p" : "Cada uno de estos nobles poderosos necesita un ejército personal para cumplir sus obligaciones con el rey. Unos pocos mantienen un ejército permanente pagado en moneda, pero esto es caro y, por tanto, raro. La mayoría ha dividido sus dominios en parcelas más pequeñas, cada una con tierra y trabajadores suficientes para sostener a un guerrero. A su vez, algunas de estas parcelas, una vez desarrolladas, se han dividido aún más."
+    },
+    {
+     "p" : "En la base de esta pirámide de poder se encuentra el caballero individual, con una tenencia personal teóricamente suficiente para mantener su equipo y su modo de vida. La mayoría de los caballeros tienen feudos agrícolas y, a los efectos de este libro, una tenencia así se denomina señorío (manor). El tamaño de un señorío varía según la fertilidad de la tierra, la población que la trabaja y el valor de las cosechas que produce."
+    },
+    {
+     "h" : "El señorío: el feudo modelo"
+    },
+    {
+     "p" : "El feudo básico es un único señorío. Un señorío, a los efectos del juego, comprende la cantidad de tierra que tradicionalmente se necesita para mantener a un caballero, a su familia y a los criados de su casa. Los nobles poderosos tienen otras fuentes menores de ingresos, pero la mayoría de ellos poseen además muchos señoríos por los que no deben el servicio de un caballero. Esto les proporciona el excedente de ingresos necesario para sostener su opulento modo de vida."
+    },
+    {
+     "p" : "El señorío más sencillo consta de una gran sala donde vive el representante del señor, rodeada de tierras de labor y de una aldea. Las aldeas grandes pueden, sin embargo, estar repartidas entre dos o más señoríos. La mayoría de los señoríos tienen todos los elementos descritos en las secciones siguientes, aunque a muchos les falte uno o más de ellos. El Domesday Book registra incluso un señorío que no tenía habitantes: lo cultivaban, a cambio de una tasa, hombres de los señoríos vecinos."
+    },
+    {
+     "caja" : "Caballería",
+     "p" : [
+      "La ceremonia que crea a un caballero y la que crea a un vasallo suelen ir unidas. Esto se debe a que un caballero suele armarse con el entendimiento de que se unirá a la casa de su señor natural y combatirá a su servicio. Es, por tanto, una especie de vasallo menor. La mayoría de estos caballeros se sostienen con un salario que les paga su señor. A los caballeros que alcanzan un favor particular se les puede ofrecer el feudo de tierra más pequeño posible: un señorío."
+     ]
+    },
+    {
+     "h" : "Alternativas al señorío con reserva señorial"
+    },
+    {
+     "p" : "Esta sección describe con detalle un señorío con reserva señorial y alguacil residente. (La reserva señorial —demesne, que se pronuncia «domein»— es la tierra que cultivan por cuenta del señor sus villanos como parte de su renta.) Esto podría dar la impresión de que es el modo dominante de explotación de la tierra en Europa Mítica, pero no lo es, porque depende de un tipo de suelo concreto y de un equilibrio determinado entre el coste de la mano de obra y el precio del grano. El señorío con reserva señorial se considera con tanto detalle en este capítulo porque sus alternativas son más sencillas, y así las compañías pueden diseñarlas tomando como base la información que se ofrece aquí."
+    },
+    {
+     "p" : "La agricultura de campo grande, tal como se describe aquí, ocupa aproximadamente la mitad de las tierras agrícolas de Europa Mítica. Solo es apta para suelos pesados. Se da en la mayor parte del centro de Inglaterra, aunque es rara en el este, el noroeste y las zonas boscosas y montañosas del país. En Francia y Alemania, como orientación aproximada, se da cerca de las grandes ciudades. En las zonas poco aptas para este tipo de cultivo, los agricultores atienden parcelas individuales o bien apacientan ovejas o ganado vacuno. Cada compañía puede, por tanto, elegir cualquier tipo de agricultura para su alianza y limitarse a afirmar que el suelo, la vegetación o la topografía lo hacen la elección adecuada para su comarca."
+    },
+    {
+     "caja" : "¿Qué tamaño tiene un…?",
+     "p" : [
+      "Este recuadro ofrece medidas medias del tamaño de la tierra para ayudar a los jugadores a hacerse una idea de la escala de las propiedades medievales. Los términos empleados son los del inglés regional. Este libro no tiene espacio para describir las miles de formas de división de la tierra que existen en Europa Mítica.",
+      "Un acre es la cantidad de tierra que una sola persona con un buey puede arar en un día. La definición de acre es histórica y anterior al uso de las yuntas de bueyes: en Europa Mítica nadie ara realmente un acre al día con su propio buey. En Europa Mítica el tamaño de los acres varía, incluso dentro de un mismo reino, según la costumbre local. Para simplificar, se considera que un acre mide 4.840 yardas cuadradas. Un acre no tiene una forma determinada, y los labradores prefieren campos que sean tiras largas y estrechas para no tener que girar el arado muy a menudo. Un acre cuadrado mediría un poco menos de setenta yardas por lado. Para la magia de Terram que afecta a la tierra hasta una profundidad de dos pies, esto equivale a un Objetivo Individual con tres modificadores de tamaño.",
+      "Un señorío es la tierra suficiente para mantener a un caballero. Tiene una extensión de unos seiscientos acres, aunque la fertilidad de la tierra, los señoríos que cobran derechos en lugar de cultivar y otras consideraciones pueden aumentar o reducir su tamaño en un tercio sin que se considere excepcional. El señorío prototípico es una única unidad de tierra cuyos residentes hacen cierto uso de los bosques, marismas y aguas que la rodean, pero en la mayoría de las regiones los señoríos lindan en realidad unos con otros, y sus tierras pueden entremezclarse de formas confusas.",
+      "Los ingresos de un caballero con tierras por un señorío típico son de veinte libras al año, obtenidas en una mezcla de trabajo, bienes y dinero. Esto basta para sostener la casa del caballero y mantener su equipo. Los ingresos de un señorío no bastan para afrontar crisis personales, como la necesidad de reponer un caballo de guerra perdido, encargar una armadura completa o rescatar el equipo perdido en un torneo. El sistema señorial está en decadencia en Europa Mítica. Algunos caballeros complementan estos ingresos trabajando como mercenarios, oficiales de un señor, proscritos o piratas.",
+      "Una hida es la cantidad de tierra necesaria para mantener a una familia de campesinos libres acomodados. Incluso aldeas vecinas tienen hidas de tamaños muy distintos. Para hacerse una idea, una hida son de 120 a 144 acres, ajustados según la fertilidad de la tierra y las prácticas agrícolas locales. Una hida produce cuatro libras de ingresos para un señor, normalmente en dinero o en bienes. Los campesinos libres son menos del diez por ciento de la población de la mayoría de los señoríos. Tienen una influencia desmesurada en los asuntos del señorío y a menudo se los elige como jurados en los tribunales señoriales.",
+      "Una virgada (o yardland, o rood) es la cantidad de tierra que una yunta de dos bueyes puede arar en un día. Equivale a un cuarto o a un sexto de hida, es decir, entre 24 y 32 acres. Muchos campesinos, llamados virgateros, arriendan una extensión de este tamaño. Esta cantidad de tierra basta para sostener a una familia de campesinos no libres, que pagan sus tributos en parte mediante servicio en las reservas señoriales del señor. Una virgada deja un pequeño excedente en los años buenos, de modo que un virgatero con una racha de suerte puede ir redimiendo una tras otra sus obligaciones de villanaje. Esto libera dinero adicional y le permite hacerse cargo de más tierra. Es improbable que él mismo llegue a ser libre, pero puede esperar razonablemente que lo sean algún día los hijos de su hijo mayor. Una familia de virgateros, entre servicios, multas, tasas y otras formas de utilidad, vale para un señor aproximadamente una libra al año.",
+      "Algunos campesinos arriendan una extensión de la mitad de una virgada. En una zona limitada de Britania se la llama bovata, y este libro la prefiere al término habitual «media virgada». Los bovateros complementan sus ingresos principales, que suelen proceder de algún otro servicio, cultivando esta pequeña extensión alrededor de sus casas. Los bovateros son, por ejemplo, con frecuencia molineros, prebostes, pastores o criados personales del señorío. Una bovata, en un buen año, puede sostener a una familia de campesinos no libres, pero lo normal es que sirva para complementar los ingresos de una familia cuyo sustento principal procede de otro trabajo.",
+      "Los cottars tienen extensiones de tierra más pequeñas, de diez acres o menos, muy insuficientes para sostener a una familia. Viven alquilando sus servicios como jornaleros o ejerciendo un oficio. Los herreros, por ejemplo, suelen ser cottars: cultivan solo pequeños huertos propios o diminutos trozos de la tierra comunal y viven sobre todo de su oficio.",
+      "Como orientación aproximada, solo un puñado de familias campesinas de cada señorío tienen más de una virgada. El veinte por ciento tiene una virgada completa, el treinta por ciento tiene una bovata y el cincuenta por ciento son cottars. Esto no incluye a los criados sin tierra o con tiras de cottar.",
+      "Una aldea puede ser técnicamente de cualquier tamaño: una aldea se convierte en villa no por su población, sino por los derechos que un noble le concede en una carta. Los habitantes de una villa son libres en el sentido de que no deben los servicios del villanaje. Una aldea es, literalmente, un lugar donde viven villanos. El proceso por el que las aldeas se convierten en villas se trata en City & Guild.",
+      "La aldea media tiene unas sesenta familias, de cinco miembros cada una, y crece muy lentamente. Una aldea media añade solo cinco personas nuevas a su población permanente cada dos años. Las aldeas de más de quinientos habitantes son casi desconocidas.",
+      "Las villas son como aldeas a las que un señor superior ha concedido derechos. El primero de estos derechos, la libertad de los residentes, es lo que distingue a la villa de la aldea. Por tanto, existen villas nuevas con solo un puñado de familias. Algunas villas planificadas fracasan y, durante este proceso, es posible que su población se reduzca a unas pocas familias que acuerdan entonces reintegrarse al señorío del señor que concedió la carta. Una villa «media» tiene quizá trescientos habitantes, lo mismo que una aldea media, aunque muchas villas son más pequeñas y unas pocas son muchas veces mayores. En Inglaterra, el 40% de las villas tienen sus tierras del rey, el 35% de un señor vecino y el 25% de la Iglesia. En el resto de Europa la proporción de las que dependen del rey es mucho mayor.",
+      "Una ciudad es un asentamiento donde hay una catedral."
+     ]
+    },
+    {
+     "p" : "Hay reservas señoriales en poco más de la mitad de los señoríos que emplean el sistema de campo grande. Antes de 1220 era más corriente que la parte de las tierras de cultivo que correspondía al señor, o incluso el señorío entero, se arrendara. Los jugadores que investiguen por su cuenta deben saber que el término de la época para arrendar tierras, en Inglaterra, es «farming», lo cual puede prestarse a confusión."
+    },
+    {
+     "p" : "Las tierras se arriendan por muchas razones. Un señorío que está a cierta distancia del resto de las propiedades de un señor puede, por ejemplo, arrendarse a uno de sus vecinos. Esto proporciona al propietario dinero fácil y al arrendatario economías de escala. Las iglesias y las villas arriendan a veces tierras que lindan con su territorio. Los arrendatarios libres juntan en ocasiones su dinero para arrendar su señorío a un señor lejano, lo que les permite hacerse con el aparato de la justicia local. El arrendamiento es una institución cómoda para el Orden de Hermes, porque pagar por el uso de la tierra no va contra el Código."
+    },
+    {
+     "p" : "El arrendamiento de señoríos pierde favor en 1220, porque la población de Europa está en pleno auge. Hay colonos disponibles para ampliar los señoríos y hacerlos cada vez más valiosos. Los arrendatarios no suelen ampliar los señoríos, porque no ven sentido a soportar el gasto que ello conlleva. La gran población hace que los salarios sean muy bajos y, al mismo tiempo, que los precios de los alimentos sean altos. Es más rentable para un señor cultivar sus propias tierras que arrendarlas."
+    },
+    {
+     "p" : "La manera más rentable de usar las tierras de cultivo en buena parte de Europa es dejar de cultivarlas y dedicarlas a las ovejas. Pasar las tierras de labor a las ovejas mejora notablemente los ingresos de la tierra una vez descontados los gastos. No lo consigue aumentando los ingresos del señor, sino reduciendo sus gastos. Los señoríos dedicados a las ovejas no necesitan prácticamente más personal que la casa inmediata del señor. Según el transporte disponible, algunos nobles que dedican sus tierras a las ovejas derriban sus aldeas para vender la madera y las piedras de las casas. Convertir un señorío de cultivo en un señorío de ovejas provoca, así, un enorme trastorno social."
+    },
+    {
+     "p" : "Incluso con ese potencial de beneficio, pocos señoríos han pasado del cultivo a las ovejas, porque los personajes de Europa Mítica no saben cuánto durará el actual auge del precio de la lana. Por ello, pocos nobles están dispuestos a dar el drástico paso de derribar sus aldeas con la apuesta de que ese auge se mantenga."
+    },
+    {
+     "h" : "Feudos mayores"
+    },
+    {
+     "p" : "Las tierras de los nobles mayores, el excedente que producen y el número de soldados que se espera que aporten se detallan en el Capítulo tres: una comparación de títulos."
+    }
+   ],
+   "pags" : "71-73"
+  },
+  {
+   "id" : "c-mesuage",
+   "n" : "Los edificios del señorío (mesuage principal)",
+   "bloques" : [
+    {
+     "h" : "Mesuage principal"
+    },
+    {
+     "p" : "Un mesuage (la casa y sus anexos) es un pequeño terreno cercado alrededor de una casa. El mesuage principal de una hacienda es el que pertenece al señor. Contiene su sala, las dependencias descritas en las secciones siguientes y un patio cercado. Muchas de las construcciones que se indican a continuación se sitúan dentro del mesuage para aumentar su seguridad. Contienen objetos valiosos, como alimentos y equipo, y su cercanía a la residencia implica que el señor y sus criados personales pueden hacer frente a asaltantes o ladrones. En Europa Mítica muchos trabajadores duermen en sus lugares de trabajo, lo que proporciona seguridad adicional, pero esto es menos acusado en los señoríos, sobre todo en los que tienen bovateros."
+    },
+    {
+     "c" : "Sala"
+    },
+    {
+     "p" : "El edificio principal de un señorío es la sala. Es la residencia del señor, si vive en el señorío, o de su delegado designado, llamado alguacil, si no vive en él. Muchos señores con varios señoríos viajan entre ellos en un gran circuito, agotando en cada uno por turno el excedente de alimentos recogido de las rentas de sus arrendatarios. Se espera que el alguacil mantenga la residencia en buen estado y que sea capaz de desalojar el mejor alojamiento cuando llegue el señor o su mayordomo. De los alguaciles y su personal se trata con considerable detalle en el Capítulo siete: el campesinado. Las salas varían mucho en tamaño, construcción y opulencia, según el valor del señorío y el uso que el señor haga de él."
+    },
+    {
+     "p" : "Este sistema de hacer circular la corte del noble hasta donde se almacena su renta en forma de alimentos está siendo rápidamente eclipsado en las partes de Europa Mítica donde la economía está fuertemente monetarizada. Es una circunstancia afortunada para las alianzas con propiedades agrícolas, porque la mayoría de los magi prefieren permanecer cerca de un laboratorio fijo. La renuencia de la mayoría de los magi a recorrer en circuito sus propiedades ha significado, en el pasado, que no podían aprovechar plenamente los ingresos de sus rentas. La necesidad de vender su excedente y luego usar el dinero para comprar comida más cerca de casa ha sido un gasto obligado. La alta nobleza de Europa prefiere igualmente que sean los habitantes de las villas quienes conviertan en dinero su excedente de alimentos, para poder gastarlo en comida y lujos cerca de las residencias que los nobles prefieren."
+    },
+    {
+     "p" : "La mayoría de las salas no están fortificadas: sirven como simples centros de administración y alojamiento. La inmensa mayoría de las salas se construyen con madera y solo retrasan brevemente a los atacantes. Las que sirven de alojamiento principal de sus señores son más imponentes. En las zonas donde hay, o ha habido, incursiones frecuentes, las casas señoriales son más formidables. En Inglaterra, por ejemplo, algunas casas señoriales que han sobrevivido desde que los normandos sometieron el país están construidas en piedra y tienen fosos defensivos o cercados de agua. De igual modo, en la frontera escocesa, muchos nobles menores viven en torres defensivas."
+    },
+    {
+     "p" : "La sala señorial media es rectangular, de entre 60 y 75 pies de largo y de 30 a 40 de ancho. Pueden añadirse habitaciones adicionales que amplíen este espacio, y a veces se construyen una vez terminada la sala inicial. El eje largo de la sala suele estar orientado de norte a sur. Normalmente una sala tiene dos puertas, una frente a otra, que atraviesan los lados más anchos del edificio cerca de su centro. En las tierras donde son probables las incursiones, las ventanas faltan o son pequeñas."
+    },
+    {
+     "p" : "El espacio interior de la sala suele dividirse en dos secciones. La gran sala, que da al edificio su nombre y su función, es la zona donde comen y, a menudo, duermen los criados personales del señor. Suele contener un hogar que da calor y puede usarse para cocinar, aunque también es frecuente que los señoríos tengan cocinas separadas de la sala. Los hogares se sitúan normalmente sobre el eje largo de la sala, a un tercio de la distancia de uno de los muros más cortos. La gran sala ocupa aproximadamente tres cuartas partes del espacio de una casa larga señorial básica. El espacio restante se separa como cámara del señor."
+    },
+    {
+     "c" : "Recintos para animales"
+    },
+    {
+     "p" : "Dentro del mesuage se guardan muchas clases de animales. Se crían gallinas y gansos para la mesa. Las vacas lecheras pueden ordeñarse aquí para obtener mantequilla. Las ovejas suelen conducirse a un corral dentro del mesuage antes del parto y del esquileo."
+    },
+    {
+     "p" : "Un palomar es un pequeño edificio donde se crían palomas. Un palomar puede contener varios centenares de aves, y los arrendatarios del señor no pueden hacerles daño. En algunas zonas está permitido espantar a las palomas siempre que no se las dañe, de modo que una de las principales tareas de los niños pequeños durante la siembra es lanzar piedras cerca de las aves del señor. A los campesinos se les prohíbe criar estas aves porque podrían alimentarse en la reserva señorial."
+    },
+    {
+     "p" : "En algunas zonas los palomares se mantienen en los campos, pero en muchas otras se guardan dentro del mesuage para evitar el robo de huevos o aves. En algunas zonas se construyen en los pisos superiores de las casas señoriales o de las torres de vigilancia."
+    },
+    {
+     "p" : "Una cuadra es un edificio donde se cuida a los caballos y a otros animales y se guarda su equipo. Los caballos son valiosos como animales de tiro, pero los señores que actúan como caballeros necesitan cuadras más finas para sus caballos de guerra. Las cuadras suelen subdividirse en corrales más pequeños, llamados compartimentos, para evitar que los caballos se hagan daño unos a otros."
+    },
+    {
+     "p" : "Algunos mesuages contienen un corral para el ganado embargado, llamado pinfold. Los animales extraviados son propiedad del señor, pero en algunos señoríos es posible que un arrendatario recupere su animal a cambio de una multa."
+    },
+    {
+     "c" : "Cobertizos"
+    },
+    {
+     "p" : "Un cobertizo es un edificio de trabajo. Suele dividirse en dos niveles, y el superior se emplea para guardar heno, grano, harina u otros productos lejos de los roedores. En un señorío, el cobertizo puede servir de era de trilla. Cuando la trilla ha terminado, se usa a menudo como espacio seco para realizar trabajos propios del tiempo lluvioso, como remendar el equipo. Muchos de los criados menores del señorío duermen en el cobertizo, que es cálido y tiene dentro cómoda paja. A los personajes plebeyos a quienes se ofrece hospitalidad improvisada se los suele alojar en un cobertizo."
+    },
+    {
+     "c" : "Patio cercado (curtilage)"
+    },
+    {
+     "p" : "El patio cercado (curtilage) es la tierra sin techar encerrada dentro del muro del mesuage. Los señores usan este espacio para fines diversos: algunos tienen huertos frutales en su patio, mientras que otros celebran su tribunal en estos patios. El patio cercado de un señorío puede superar el acre, incluso en los señoríos pequeños. En algunos señoríos el patio está rodeado por un foso que sirve para encerrar a los animales y mantener fuera a los depredadores. Normalmente no se concibe como elemento defensivo."
+    },
+    {
+     "caja" : "Semilla de historia: el encantamiento de los cimientos",
+     "p" : [
+      "Muchas salas tienen un encantamiento en sus muros o cimientos para proteger el edificio. Un encantamiento así puede colocarlo una bruja de setos (véase Hedge Magic) o realizarse mediante los sacrificios tradicionales descritos por el folclore local. Estos encantamientos pueden dar pie a historias. Por ejemplo, el cuerpo de un animal sacrificado puede convertirse en el ancla espiritual de un ser feérico que asume el papel de espíritu guardián de la sala. Los personajes pueden verse obligados a proteger el cadáver, o a buscarlo y destruirlo, según lo amistoso que sea el ser feérico anclado a él. En algunas zonas precristianas se emparedaba ocasionalmente a seres humanos en los edificios nuevos. Sus espíritus pueden buscar sepultura, causar travesuras o haberse resignado a su destino y ayudar a los actuales habitantes de la sala.",
+      "En algunas zonas, el encantamiento es una botella de bruja. Las botellas de bruja impiden la entrada en los edificios a los usuarios menores de magia, maldiciéndolos si lo intentan. Estos maleficios son débiles y la magia hermética los resiste con facilidad. Los magi que conocen la existencia de una botella de bruja bien hecha a veces la dejan en su sitio para ver a quién perjudica, como forma de identificar, por ejemplo, a jóvenes con el Don que puedan ser futuros aprendices.",
+      "Las botellas de bruja tienen una amplia variedad de efectos, que pueden simularse con las reglas de Hedge Magic. Estos efectos suelen tener dos componentes: debilitan a la bruja, pero también la marcan. Son comunes los ataques al cuerpo, de modo que las botellas de bruja pueden llenar de forúnculos la cara de una bruja, dejarla ciega, llenarla de tanta orina que reviente, hacerle brotar sangre de la nariz o romperle los huesos de los pies. Si no se dispone de Hedge Magic, se asume que las botellas pueden detectar el poder mágico de maldecir (InVi 10, Penetración 5), así como el Don (InVi 15, Penetración 0), y que tienen un efecto PeCo de hasta nivel 40, con una Penetración de 5, que emplean cuando se activan."
+     ]
+    },
+    {
+     "p" : [
+      "En las grandes haciendas, un castillo puede sustituir a la sala. Los castillos se han descrito con detalle en el suplemento Covenants. En el Capítulo ocho: combate en masa se incluye un resumen de ese material."
+     ],
+     "caja" : "Castillos en lugar de salas"
+    },
+    {
+     "c" : "Estanques de peces"
+    },
+    {
+     "p" : "Los estanques de peces son un rasgo de los mesuages grandes que tienen un arroyo como uno de los límites de su patio cercado, pero que están lejos de pesquerías fluviales o marinas. El pescado desempeña un papel importante en la dieta medieval, pues la Iglesia exige abstenerse de carne los viernes, durante los ayunos y en ciertas fiestas de guardar. Una persona que guarde todos los días requeridos tiene prohibida la carne, pero permitido el pescado, 175 días al año, aunque este grado de abnegación solo se encuentra en los monasterios y entre los pobres. Un señorío no puede cubrir por completo su necesidad de pescado con los estanques, así que la mayoría de los días de pescado se come pescado salado y ahumado, y el pescado fresco sacado de los estanques se reserva para ocasiones especiales. En los señoríos donde hay estanques de peces, a veces se prohíbe pescar sin vigilancia."
+    },
+    {
+     "c" : "Granero"
+    },
+    {
+     "p" : "Es un edificio donde se almacena el grano trillado antes de molerlo hasta convertirlo en harina, y donde se guarda esta. Algunos graneros se levantan sobre pilares pequeños (steedles) para evitar que se infesten de roedores. Otros tienen pilares dentro del edificio que sostienen un falso suelo."
+    },
+    {
+     "p" : "Los graneros son objetivos principales de los asaltantes. El robo de grano permite a un ejército enemigo mantenerse más tiempo en campaña. Quemar un granero causa hambruna, destruye el grano reservado como semilla y arruina el lugar donde se guarda el grano para mantenerlo libre de moho y de roedores."
+    },
+    {
+     "c" : "Cocina"
+    },
+    {
+     "p" : "La cocina del mesuage, y su panadería si el pan no lo suministra el horno comunal de una aldea, suele ser un edificio separado de la sala. Esto reduce el riesgo de que un fuego se propague de la cocina a la sala. La cocina es una de las partes más activas de un señorío, porque sus trabajadores no dejan de faenar cuando se pone el sol ni durante el invierno."
+    },
+    {
+     "c" : "Cercado de hacinas"
+    },
+    {
+     "p" : "El cercado de hacinas (stackyard) es donde se guarda el grano cosechado hasta que se trilla. Está situado dentro del mesuage para evitar robos. La manera de apilar el grano varía por toda Europa, pero una idea común es que una carretada forma una hacina. Cuanto más ancha es una hacina, menos alta necesita ser, pero un tamaño convencional es de doce pies de diámetro, con una pendiente hacia dentro hasta doce pies de altura. Tras apilarlo, se coloca una red sobre el grano y, en algunos lugares, se la carga con una piedra pesada. Durante la semana siguiente la hacina se asienta y, durante ese tiempo, se usan puntales de madera para que conserve una forma estable."
+    },
+    {
+     "p" : "Se usan pilares para elevar las cosechas almacenadas sobre el suelo y evitar que ratas e insectos aniden en el grano. Algunos pilares miden por sí solos una docena de pies de ancho, pero en las haciendas menos ricas los pilares sostienen un armazón de tablas sobre el que descansan las hacinas de grano."
+    },
+    {
+     "p" : "Los cercados de hacinas están vallados con más robustez que otras zonas del mesuage. En muchas regiones, donde los edificios y las vallas son de zarzo y barro, las vallas que rodean el cercado de hacinas tienen el triple del grosor habitual. Este esfuerzo adicional es necesario porque a los bueyes les gusta asaltar los cercados de hacinas. Se sabe que los bueyes se abren paso a empujones a través de las vallas de zarzo corrientes, e incluso de los muros de zarzo de los edificios, para llegar al grano que se seca en el cercado. La facilidad de defensa y las líneas de visión limitadas dentro de los cercados de hacinas los convierten en lugares interesantes para escenificar combates."
+    },
+    {
+     "caja" : "Semillas de historia: palomares",
+     "p" : [
+      "Las palomas son deliciosas; por eso las crían los nobles. Estos manjares atraen tanto a familiares carnívoros como a animales mágicos aptos para convertirse en familiares, de modo que los personajes que impidan las incursiones de tales animales en un palomar pueden ganarse tanto un favor del señor como una criatura mágica.",
+      "Algunos habitantes de Europa Mítica matan cuervos y los cuelgan en lugares destacados para ahuyentar a las palomas. En Italia se colocan cráneos de animales sobre postes en los campos, y en Alemania se usan con el mismo fin tallas de brujas. Cada una de estas prácticas despierta el interés de los poderes feéricos. Matar cuervos y clavarlos sobre un campo puede atraer también el interés del Reino Infernal, cuyos servidores adoptan forma de cuervo.",
+      "El espantapájaros al estilo británico, un muñeco de ropa vieja y paja, no se ha inventado todavía en Europa Mítica. En esta semilla de historia se inventan a causa de un brote local de peste. La peste mata a los viejos y a los jóvenes, de modo que no hay muchachos a quienes contratar como espantapájaros y hay que hacer sustitutos. La idea del espantapájaros se extiende por todo el continente, y los seres feéricos se sienten fuertemente atraídos por ellos porque tienen forma humana, hacen de guardianes y sustituyen a niños que se han perdido. Los espantapájaros son capaces de asumir muchos papeles feéricos nuevos, entre ellos formar ejércitos para dañar a los señores de campesinos descontentos."
+     ]
+    }
+   ],
+   "pags" : "73-75"
+  },
+  {
+   "n" : "Tierras de cultivo, pasto, bosque y bienes del señor",
+   "id" : "c-tierras",
+   "pags" : "75-79",
+   "bloques" : [
+    {
+     "h" : "Tierras de labranza"
+    },
+    {
+     "p" : "La economía de Europa Mítica es esencialmente agrícola. Se está monetarizando, y el comercio hace florecer las ciudades, lo cual permite que gentes coloridas asciendan al poder y reúnan ejércitos para hacerse unos a otros cosas interesantes. Bajo ese drama, sin embargo, el sistema comercial de Europa Mítica es un método para llevar los granos y los paños desde las zonas de producción hasta los centros de población."
+    },
+    {
+     "p" : "Cada parcela de tierra tiene uno de seis estatus legales. Puede ser un alodio, es decir, que el ocupante la posee sin relación feudal alguna. Puede formar parte de la reserva señorial, la tierra reservada para uso del propio señor, que le da ingresos y mantiene su casa. Puede formar parte de la gleba, reservada para el sustento de la Iglesia y sus servidores. Puede estar arrendada a campesinos libres. Puede estar concedida a villanos a cambio de rentas y servicios. Los hombres libres que toman tierra de villanos deben servicios por ella, a pesar de su libertad, aunque por lo general son lo bastante ricos para contratar a un jornalero que haga el trabajo en su lugar. Por último, la tierra puede no estar cultivada; es decir, puede ser baldío."
+    },
+    {
+     "p" : "Los principales tipos de tierra en las zonas muy cultivadas de Europa Mítica son la tierra de labor, el prado, el pasto y el baldío."
+    },
+    {
+     "c" : "Tierra de labor"
+    },
+    {
+     "p" : "La tierra más valiosa es la de labor, que se usa para cultivar cereales y legumbres. Tras la cosecha, esta tierra vuelve al uso común y se emplea como complemento de las tierras dedicadas al pastoreo. En 1220 una cantidad creciente de prado se está convirtiendo en tierra de labor, pero unos pocos nobles se han dado cuenta de que el precio de la lana es tan alto que resulta más rentable forzar la tierra en sentido contrario."
+    },
+    {
+     "p" : "El rendimiento de las granjas es pobre. El cultivo medio de cereal de invierno se siembra a dos fanegas por acre y devuelve el esfuerzo con ocho fanegas de grano. Los cultivos de primavera se siembran a cuatro fanegas por acre y su rendimiento varía, pero ronda las dieciséis fanegas. El cereal de menor rendimiento, la avena, crece en tierras marginales donde otros granos no resultan rentables."
+    },
+    {
+     "p" : "Una fanega mide volumen, no peso, de modo que la cantidad de alimento que representa varía según el grano; pero para el trigo una fanega pesa unas sesenta libras y se convierte en setenta libras de pan."
+    },
+    {
+     "c" : "Prado"
+    },
+    {
+     "p" : "El prado se usa para criar hierba. Se siega y se almacena como heno, para dar de comer al ganado cuando llega el frío. Ningún señorío tiene tanto heno como querría. La provisión de heno determina el tamaño máximo de un rebaño tras el invierno, así que una comunidad con más heno podría aumentar sus rebaños. A menos que se incorpore más tierra al prado mediante mejoras o dejando de sembrar tierra de labor, los rebaños no pueden crecer. La siega del heno es, por tanto, una forma evidente de interferencia económica mágica."
+    },
+    {
+     "c" : "Pasto"
+    },
+    {
+     "p" : "La oveja es el principal animal de pastoreo que se cría en Europa. Una porción de tierra sobre la que se ha concedido el derecho a apacentar ovejas se denomina foldcourse. Como regla general, la tierra muy arbolada puede mantener menos animales de pastoreo que la tierra poco arbolada, y las zonas pantanosas pueden mantener el mayor número de ovejas por acre. Esto se debe a que las ovejas pueden buscar alimento en tierras demasiado pedregosas o encharcadas para el arado."
+    },
+    {
+     "p" : "En Inglaterra, los señores de algunos señoríos pantanosos de Anglia crían ovejas en lugar de cultivar buena parte de su reserva señorial, y tienen rebaños propios de más de un millar de cabezas cada uno. El señor medio tiene un rebaño de seiscientas ovejas, y los señores de zonas muy arboladas suelen tener solo trescientas. Es un rebaño lo bastante pequeño para que lo vigile un solo pastor."
+    },
+    {
+     "p" : "El número de ovejas que tiene una familia campesina varía considerablemente según el tipo de tierra que posea. En algunas zonas se pagan 12 ovejas como renta por cada hide de tierra al año. En otras se permite a las familias campesinas tener seis ovejas, y pagan un cordero al año por ese privilegio. Como regla general, el señor posee dos tercios de las ovejas de cualquier señorío en su rebaño señorial. Las ovejas que pastan los campesinos suelen tener que ser llevadas a la reserva del señor para encerrarlas por la noche. Esto permite al señor cambiar los apriscos de sitio por la reserva y recoger el estiércol para sí. También se apacientan otros animales, pero son más escasos que las ovejas."
+    },
+    {
+     "p" : "Los cerdos son, individualmente, más valiosos que las ovejas, pero se aprecian menos como animales de labranza. Su pastoreo daña la tierra, su estiércol no es tan bueno para los cultivos y carecen del instinto gregario que permite a un solo pastor conducir y vigilar cientos de ovejas. Es habitual soltar a los cerdos en los bosques, sobre todo cuando empiezan a caer las bellotas. Es un derecho, llamado montanera (pannage), por el que el villano paga a su señor. La montanera varía de un cerdo de cada seis a uno de cada diez. En la mayoría de los señoríos, el porquerizo del señor está al cargo de un número de cerdos igual a una cuarta parte del tamaño del rebaño del señor. Es poco trabajo para un empleo continuo, así que el porquerizo puede cuidar también los cerdos de los hombres libres y los villanos."
+    },
+    {
+     "p" : "Las cabras se usan como animales de pastoreo en tierras que no mantendrían ovejas. No prosperan con el rastrojo del verano, lo que limita su utilidad. Tienden a comer cosas que de otro modo comerían los cerdos, y por eso es raro encontrar un señorío que tenga grandes números de ambos. A medida que el bosque se desbroza y se convierte en tierra de labor, el número de cerdos y cabras de un señorío desciende y el de ovejas aumenta."
+    },
+    {
+     "p" : "Los nobles comen carne de vaca con regularidad, pero los campesinos rara vez. Se considera que un buey tarda dos años en ser adiestrado y trabaja durante cuatro, tras lo cual se le sacrifica y se le sala o ahúma para el invierno. Las vacas rara vez se sacrifican antes de que dejen de parir."
+    },
+    {
+     "h" : "La parte del señor: la reserva señorial"
+    },
+    {
+     "p" : "La reserva señorial es la tierra que sus campesinos trabajan en provecho del señor, como parte de su renta. En algunos señoríos la reserva está separada de las tierras de los campesinos, mientras que en otros está entremezclada. Cada sistema tiene sus ventajas: un señor con una reserva separada puede vigilar sus cosechas contra el robo y supervisar con más eficacia a sus jornaleros. Una reserva dispersa entre las franjas de cultivo del señorío se trabaja como los campesinos trabajan sus propias tierras, lo que hace la tarea menos gravosa."
+    },
+    {
+     "p" : "Los villanos hacen aproximadamente una cuarta parte del trabajo necesario para arar, sembrar y cosechar la reserva. El resto lo hacen jornaleros asalariados o los famuli del señor, que visten su librea y se describen en detalle en el Capítulo siete: el campesinado. Los famuli son quienes viven en el señorío, o a quienes el señor está obligado a alimentar, durante una parte sustancial del año. Entre los famuli se cuentan quienes tienen un poco de tierra, como los bovaters, o casi ninguna, y reciben pago en especie por su trabajo."
+    },
+    {
+     "p" : "La reserva del señor es la tierra más fértil del señorío. Su derecho a exigir que todo el ganado de sus arrendatarios paste en el rastrojo de sus cultivos hace también que sea la mejor abonada. Sin embargo, no es la más productiva: esa tierra pertenece a los arrendatarios libres. Muchas de las maneras en que los campesinos libres aumentan su rendimiento exigen mucha mano de obra. Un señor no mantiene suficientes famuli, ni contrata suficientes jornaleros, para despedregar y desherbar su reserva como hacen los arrendatarios libres, porque para él el coste adicional de ese trabajo es mayor que el rendimiento adicional de grano. Los campesinos libres no pierden más que tiempo en esas labores, y por eso las emprenden con más facilidad."
+    },
+    {
+     "c" : "Feria de mercado"
+    },
+    {
+     "p" : "Una feria de mercado es útil tanto para el señor como para sus arrendatarios. Les brinda la oportunidad de intercambiar su excedente agrícola por bienes manufacturados. Con todo, ofrece algo menos de dinero que si el señor lleva él mismo su grano a la ciudad. El acarreo es una de las muchas obligaciones de los villanos. Esto significa que las ferias de mercado son más comunes donde los caminos son malos, el transporte fluvial no está disponible o los viajeros están inseguros por culpa del bandidaje. Los mercados se celebran casi siempre en la reserva del señor, de modo que el estiércol de los animales encerrados para la venta cae en su terreno."
+    },
+    {
+     "p" : "La mayoría de las ciudades con derecho a celebrar feria lo hacen dos veces al año. Las ferias más frecuentes son habituales en las ciudades más ricas, pero la frecuencia de la feria se debe en gran parte al ciclo agrícola, de modo que en las comunidades pequeñas unas ferias más frecuentes sirven de poco. Las ferias se describen con mayor detalle en City & Guild."
+    },
+    {
+     "c" : "Molinos"
+    },
+    {
+     "p" : "En ciertos señoríos, la molienda es una de las mayores fuentes de ingresos del señor, y supera el valor de las cosechas de la reserva. Esto es especialmente cierto en aquellos señoríos donde la reserva ha sido troceada o arrendada en generaciones anteriores."
+    },
+    {
+     "p" : "La tecnología más sencilla con la que se puede moler el grano para hacer harina es la quern, o molino de mano. Las querns estaban extendidas en tiempos romanos y prácticamente todos los campesinos saben fabricar una. Las querns son ilegales en algunos lugares, porque los señores exigen que sus arrendatarios usen el molino señorial. En algunas zonas se permite a los hombres libres usar querns. En otras, la población está demasiado dispersa, o demasiado poco interesada en la agricultura, para que los molinos merezcan la pena, y todo el mundo usa una quern."
+    },
+    {
+     "p" : "Los molinos de los señoríos pequeños no tienen negocio suficiente para mantener al molinero, y es habitual que este tenga un segundo oficio. Muchos poseen tierra, siendo típica una virgate. Un molinero puede tener también un oficio y ejercerlo desde el molino. Algunos molineros son miembros de los famuli, de modo que reciben comida y alojamiento, pero deben al señor trabajo agrícola además de sus deberes como molineros."
+    },
+    {
+     "p" : "A veces los molineros arriendan los molinos. Los pagan con su trabajo y bien con una proporción del grano molido (una tarifa llamada multure), bien con el grano de la tierra que cultivan además de su trabajo en el molino, o bien con pescado. Las rentas de pescado por los molinos de agua son sorprendentemente comunes y cuantiosas. Algunos molineros entregan miles de anguilas al año, o un valor similar en salmón, por el derecho a explotar sus molinos."
+    },
+    {
+     "c" : "Panadería"
+    },
+    {
+     "p" : "A menudo se obliga a los campesinos a usar la panadería del señor. Los panaderos se quedan con una proporción de todo el pan que cuecen. A veces los panaderos arriendan las panaderías a los señores y pagan una tarifa fija por el monopolio del pan del señorío."
+    },
+    {
+     "c" : "Tierras comunales"
+    },
+    {
+     "p" : "Las tierras comunales de una aldea son zonas reservadas al uso de los villanos o, en algunos casos, de todos los residentes. Suelen ser pastos, con un estanque para abrevar al ganado. De este pasto toman a veces estas zonas el nombre de «village green» (prado de la aldea). Sin embargo, la tierra comunal puede incluir edificios o bosques. Una tierra pasa a ser parte del prado comunal por tradición de uso o por haber sido reservada cuando se trazó la aldea. Un prado comunal es útil porque ofrece un lugar de reunión para el tribunal de una aldea grande, un escenario para las ferias de la aldea y espacio para los deportes y los bailes en días de fiesta."
+    },
+    {
+     "p" : "El uso del prado comunal está regulado por el tribunal señorial. Se permite a cada aldeano llevar algo de ganado a pastar en él, pero los demás usuarios del prado, y el guarda de cercados (hayward), vigilan el sobrepastoreo. El número de ovejas o cabras que pueden forrajear en el prado varía según su tamaño y su fertilidad, y ese número de cabezas puede repartirse a partes iguales entre todos los aldeanos o en proporción a sus obligaciones de servicio como villanos. El derecho a llevar algo de ganado al prado, recoger allí un poco de leña y, en algunos casos, plantar pequeños huertos o recoger frutos secos y bayas silvestres sirve para mitigar la pobreza. Las aldeas sin prado comunal tienen costes laborales más baratos, porque más trabajadores han de aceptar el jornal o morirse de hambre."
+    },
+    {
+     "caja" : "La tragedia de los comunes",
+     "p" : [
+      "Los jugadores pueden creer erróneamente que las tierras comunales son lugares desolados, destruidos por el uso excesivo. Tras el periodo de juego, el Movimiento de Cercamientos de Inglaterra popularizó esta idea. Sostenían que cada campesino, actuando en su propio interés, metía ganado adicional en el prado comunal, lo que exigía de este más de lo que podía dar y lo destruía. Esta metáfora es popular en el debate económico sobre muchos problemas medioambientales. La solución del Movimiento de Cercamientos consistía básicamente en entregar el prado comunal a los hidalgos terratenientes vecinos, que podrían cuidarlo como era debido. Esto tenía además el efecto útil, desde su perspectiva, de hacer depender a los campesinos del jornal, con lo que los salarios bajaron.",
+      "En realidad los prados comunales no funcionan así, porque los campesinos no pueden elegir libremente cuántos animales llevan al común. Las tierras comunales están muy reguladas por el tribunal señorial y las defiende la vigilancia de todos los demás aldeanos que usan el prado. Los prados comunales son menos productivos que si se sembraran de trigo en el sentido de que producen menos alimento, pero son más productivos en el sentido de que ofrecen un modesto elemento de seguridad social y un lugar para los actos que exige la vida social de la aldea."
+     ]
+    },
+    {
+     "c" : "Baldío"
+    },
+    {
+     "p" : "En un señorío, el baldío es la tierra que no se siembra. Es vital para la economía señorial porque incluye bosques y marismas. La tierra marginal en el borde del baldío se usa a menudo para pastoreo, se llama pasto y se describió más arriba."
+    },
+    {
+     "p" : "El baldío es el dominio de las hadas. Forma parte del paisaje conocido de la comunidad, pero no queda dentro de los límites de los campos que se bendicen en diversas épocas del año. Los humanos que desbrozan tierra penetran, durante un tiempo al menos, en tierras feéricas para extender el Dominio."
+    },
+    {
+     "c" : "Pesquerías y marismas"
+    },
+    {
+     "p" : "Muchas comunidades obtienen sus ingresos del mar o de las marismas. El pescado y la sal son exportaciones comunes de las zonas costeras. Las obligaciones de los villanos que viven junto al mar varían con la fuerza y la codicia de su señor. Como mínimo, el rey o su representante tiene derecho a lo que dejan los naufragios, a ciertas especies de peces y de aves acuáticas, y a requisar en cualquier momento el barco de cualquier villano. Los grandes nobles suelen tener derecho a exigir los servicios de barcos de las ciudades a las que han concedido fueros."
+    },
+    {
+     "caja" : "Semilla de historia: alistarse en la armada",
+     "p" : [
+      "Proporcionalmente, muchos menos nobles que alianzas tienen barcos propios. Los nobles que poseen naves mercantes pueden prepararlas como transportes de tropas cuando la guerra lo exige, pero incluso eso es raro. Es mucho más habitual que un noble se limite a exigir a una ciudad portuaria el transporte de tropas y luego se presente el día señalado con un ejército movido por la promesa del pillaje en algún lugar muy lejano. Pocas ciudades quieren que esos hombres estén a la vez decepcionados y cerca, y o bien ceden a las exigencias del noble o regatean un precio por el transporte. La posición negociadora de una ciudad así puede parecer débil, pero un señor con una leva feudal está sometido a una presión de tiempo extrema. Incluso un breve asedio echa a perder su temporada de campaña.",
+      "Una alianza se entera de que un poderoso noble ha avisado a una ciudad cercana de que se espera el transporte para cierto día. Puede que la alianza quiera esconder sus propios barcos, ofrecerlos en alquiler o buscar otras formas de sacar provecho de la presencia de un ejército. ¿Podrían engañar al ejército para que atraviese las tierras de un hada problemática o de una alianza rival?"
+     ]
+    },
+    {
+     "p" : "Las marismas son fuente de muchas materias primas útiles. El señor vende el derecho a usar esos recursos o exige que los villanos los recojan en su nombre. El derecho a cortar turba, llamado turbary, alivia el monopolio del señor sobre la leña en algunas zonas. Algunas plantas de marisma, en particular las juncias, dan una paja de techumbre y unos utensilios trenzados superiores. El drenaje de las marismas es una de las principales maneras de poner en producción tierra de labor adicional. Esto se trata con más detalle más adelante, en la sección sobre la roturación (assarting)."
+    },
+    {
+     "c" : "Bosques"
+    },
+    {
+     "p" : "El bosque en el borde de una comunidad es su principal fuente de madera, que se usa como combustible y como recurso básico para fabricar todos los aperos y herramientas. Esto significa que la demanda de madera es insaciable, y los señores racionan cuánta puede recogerse y por qué método. En muchas zonas un campesino puede coger toda la madera que pueda cargar, siempre que esté caída en el suelo o pueda derribarse con una herramienta de mano. Tras las grandes tormentas, los campesinos prudentes se dirigen al bosque en busca de «windfalls», los árboles que ha derribado la tormenta."
+    },
+    {
+     "p" : "A menudo se puede convencer al señor de que venda a un campesino un árbol concreto por una suma pequeña; hacen falta árboles de la forma y el tamaño adecuados para construir los soportes internos de la mayoría de las casas campesinas. Con frecuencia se obliga a los villanos a pagar al señor por el uso de su madera, aunque este servicio suele consistir en cortar y acarrear leña para el señor."
+    },
+    {
+     "p" : "En Inglaterra, gran parte del bosque pertenece a la reserva real, y la mayor parte es coto real (forest), como se describe en el Capítulo cinco: ocio y caza. Con regularidad se envía a un guarda del coto a inspeccionar el bosque del rey. Si, subido a un tocón, puede ver otros dos tocones, tiene derecho a imponer una fuerte multa, por recogida excesiva, a quienes han pagado por el derecho a recoger madera del bosque del rey."
+    },
+    {
+     "p" : "El guarda cobra también a los nobles que han hecho desmontes ilegales en el coto del rey. Esto es tan impopular que en tiempos del rey Juan el pueblo llano de Devon y de Cornualles pagó al rey 2.200 marcas y 20 palafrenes, y 5.000 marcas, respectivamente, para que sus tierras fueran «desaforestadas». Es decir, hicieron que toda la tierra de sus condados enteros fuera reclasificada legalmente como bosque en lugar de coto real, de modo que no se debiera multa alguna por los desmontes."
+    },
+    {
+     "c" : "Parques y pabellones"
+    },
+    {
+     "p" : "Los señores suelen reservar para su disfrute una parte del baldío que rodea un señorío. De esta tierra se obtiene madera y otros recursos útiles, pero también se usa como reserva de caza. El uso de estas zonas se trata con mayor detalle en el Capítulo cinco: ocio y caza."
+    },
+    {
+     "c" : "Cotos de caza menor"
+    },
+    {
+     "p" : "A un nivel menos regio, el derecho a cazar con trampas la caza menor lo posee también el señor y se llama derecho de warren. Así como un señor puede criar palomas y dejarlas darse un festín con las cosechas de sus arrendatarios, del mismo modo tiene derecho a criar tantos animales de caza menor como desee y dejar que se alimenten en las tierras de sus arrendatarios. La caza furtiva es, por tanto, uno de los delitos más populares de Europa Mítica. En algunas zonas los señores han prohibido poseer perros pequeños que sirvan para perseguir liebres por sus madrigueras. Hay registros de tierras de labor abandonadas porque los conejos de un señor las habían destruido."
+    },
+    {
+     "p" : "Las leyes que protegen el warren se extienden a alimañas como los zorros, que no pueden matarse sin permiso del señor, sea cual sea el daño que causen. Los monstruos mágicos, incluidos los posibles familiares y las fuentes de vis, también pueden pertenecer al señor por el derecho de warren."
+    },
+    {
+     "c" : "Derechos mineros"
+    },
+    {
+     "p" : "Ciertos derechos mineros están reservados al rey, y las grandes explotaciones mineras evolucionan rápidamente hasta convertirse en ciudades. Los derechos sobre recursos menores son significativos a escala señorial. Según el principio de que el señor es dueño de todo y tiene derecho a cobrar por el uso de cualquier cosa, cualquier objeto valioso bajo tierra puede dar lugar a una tarifa por su uso. En Europa Mítica un personaje que encuentra una pepita de oro, o incluso una mina de oro, no es su dueño; el hecho de que el señor no sepa que existe no significa que no sea suya. Entre los recursos mineros útiles están la pizarra, la piedra de cantera, el pedernal, la arcilla de alfarero, la tierra de batán y las arcillas colorantes."
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Derechos legales y el tribunal señorial"
+    },
+    {
+     "p" : "Un siervo que lleva una vida típica paga multas con regularidad a su señor. En este caso las multas no son el resultado de un acto criminal, sino una compensación monetaria pagada al señor a cambio de que renuncie a uno de sus derechos. Los señores tienen tantos derechos, y son tan gravosos de administrar, que en la mayoría de los lugares ha resultado más fácil que estas infracciones y resoluciones se conviertan en pagos en dinero."
+    },
+    {
+     "c" : "Entrada en el señorío"
+    },
+    {
+     "p" : "Un campesino paga una tarifa al señor por entrar en el señorío al tomar posesión de una parcela de tierra. Esta tarifa puede variar si la tierra es pobre, si ha de ser roturada o si el villano posee alguna habilidad que el señor busca."
+    },
+    {
+     "c" : "Heriot, mortuary y ofrendas de los laicos"
+    },
+    {
+     "p" : "El heriot es un derecho de defunción que se debe cuando muere el cabeza de una familia. En muchos lugares el heriot es la mejor bestia del campesino, pero en otros se encuentran penas mucho más pesadas. En algunas localidades hasta los hombres libres pagan el heriot. En algunos señoríos la muerte de una esposa también da lugar a un heriot, y en otros un hombre debe un heriot por cada hide que tuviera. En algunos señoríos el heriot es algo menos de la mitad de los bienes del hombre, incluidas muchas de sus mejores bestias, todo lo que poseyera de metal, toda la lana y los costillares de tocino que tuviera y las cosas que su viuda ya no necesitará, como sus herramientas y su ropa. En casos excepcionales el heriot es solo simbólico, una mera muestra de que todo lo que el siervo poseía es del señor de todos modos. En un señorío, por ejemplo, el heriot es el mejor caldero de cobre de la casa."
+    },
+    {
+     "p" : "El mortuary es técnicamente una multa, no un impuesto, pero en muchos lugares se cobra junto con el heriot, de modo que ambos parecen conectados. Es la segunda mejor bestia que poseyera el campesino, o su equivalente negociado. Si no hay segunda mejor bestia, se toman cosechas o herramientas en su lugar."
+    },
+    {
+     "p" : "El mortuary se basa en la suposición de que todo campesino es un ladrón. Se toma para compensar la parte del diezmo de la Iglesia que se supone que el campesino retuvo con astucia durante su vida. Una vez pagado el mortuary, al campesino se le perdona su deuda con la Iglesia y tiene por ello un tránsito más fácil por el Purgatorio. Los siervos de los señoríos monásticos pagan tanto el heriot como el mortuary a un agente de los monjes."
+    },
+    {
+     "p" : "Las ofrendas de los laicos (laity objects) son objetos que los moribundos entregan como regalo a la Iglesia. Entre las ofrendas habituales están la cama en la que muere la persona, su mejor túnica o algún otro objeto dado como caridad. Muchos sacerdotes dan por supuesto que, puesto que estos regalos son costumbre, son obligatorios."
+    },
+    {
+     "p" : "La mayoría de los señores creen que los siervos no pueden hacer testamento. Los siervos no poseen nada; todo lo que creen poseer procede de su trabajo, que se debe al señor, y por tanto no tienen nada que legar. La Iglesia desea cobrar las ofrendas que ofrecen los siervos ricos y no ve razón para no hacerlo, dado que en la práctica los siervos sí poseen bienes personales. Los choques entre los señores locales y los sacerdotes menores por esta cuestión son frecuentes."
+    },
+    {
+     "p" : "Los derechos de defunción golpean con especial dureza a las viudas pobres. Además de la muerte de su marido, la viuda suele perder también sus animales de trabajo, o sus siguientes mejores bienes. Esto significa que le falta tanto mano de obra humana como animal. Dado que su casa se arrienda con trabajo, la pérdida del marido se convierte enseguida en la pérdida del hogar. Las viudas afortunadas se vuelven a casar o caen en las subclases inferiores de la servidumbre. Las menos afortunadas se convierten en vagabundas."
+    },
+    {
+     "c" : "Tallage"
+    },
+    {
+     "p" : "Los señores tienen un derecho llamado tallage, que ejercen con moderación pero que pueden emplear legalmente cuando quieran. Por este derecho un señor puede, en cualquier momento y por cualquier motivo, fijar una suma de dinero que exigir al señorío, y sus villanos están obligados por ley a entregársela, siendo cada villano responsable de una cantidad proporcional a su tenencia de tierra en el señorío. El tallage puede ser tan alto como el señor desee, hasta incluir la venta de todo lo que poseen sus villanos, la recuperación de sus tierras y la venta de su servicio y de su descendencia a otro señor. El tallage no se aplica a los hombres libres, porque las cosas que poseen son suyas, no del señor, y por tanto este no puede exigírselas."
+    },
+    {
+     "p" : "Pocos señores fijan en realidad sumas exorbitantes. Hacerlo provoca que sus siervos huyan del señorío y busquen trabajo en otra parte, robando al marcharse buena parte de la riqueza transportable del señorío. En tiempos de crisis nacional, como las guerras civiles, el tallage es muy alto y sus ingresos se usan para pagar mercenarios. Como muchos señores envueltos en una guerra civil no están seguros de conservar sus señoríos a lo largo de la guerra y de las negociaciones de paz posteriores, toman todo lo que pueden mientras pueden."
+    },
+    {
+     "p" : "En algunos señoríos, los campesinos han convencido al señor de que conmute sus exigencias de tallage por una tarifa fija que se paga cada año. Esto tiene ventajas para ambas partes en tiempos de paz. El señor obtiene su dinero con menos mala voluntad, y los campesinos se libran de la incertidumbre de un tallage a capricho."
+    }
+   ],
+   "pags" : "79-80",
+   "id" : "c-derechos",
+   "n" : "Derechos del señor: entrada, heriot, mortuary y tallage"
+  },
+  {
+   "pags" : "80-81",
+   "bloques" : [
+    {
+     "h" : "El tribunal señorial"
+    },
+    {
+     "p" : "La justicia medieval se divide, simplificando, en tres esferas. Los tribunales de la Iglesia se ocupan de quienes son sacerdotes y de los delitos contra Dios o contra la Iglesia. Los tribunales reales se ocupan de los derechos del rey. Esto incluye el derecho a mantener la paz del rey, lo que permite a los oficiales reales juzgar cualquier cosa que pueda castigarse con la muerte. Entre esos delitos están el asesinato, la violación, el robo con allanamiento y el incendio provocado. Los tribunales señoriales se ocupan de asuntos menores, como las agresiones, los hurtos pequeños y las disputas comerciales entre villanos."
+    },
+    {
+     "c" : "Procedimiento del tribunal"
+    },
+    {
+     "p" : "El tribunal se reúne según la costumbre de cada señorío. En algunos lugares es tan pocas veces como dos al año, o en días fijos a intervalos tradicionales. En otros el tribunal se reúne tan a menudo como el señor o el mayordomo lo juzguen necesario. El anuncio de que habrá tribunal puede hacerse en la iglesia, o el bedel puede ir de puerta en puerta informando a sus vecinos."
+    },
+    {
+     "p" : "El tribunal suele reunirse en la sala del señorío, pero está lejos de ser universal. En muchas zonas un árbol concreto o una parte del común es el lugar tradicional del tribunal. Rara vez se celebran los tribunales en las iglesias, a pesar de su amplitud. El mayordomo convoca el tribunal y vela por los derechos del señor. Le asisten el alguacil y quizá el messor, que mantienen el orden. También le ayuda un escribano que lleva los rollos señoriales, largos registros de casos y deudas anteriores."
+    },
+    {
+     "c" : "Jurados"
+    },
+    {
+     "p" : "El tribunal suele comenzar con la constitución de un jurado. Muchos hombres libres se resisten al deber de formar parte del jurado, aunque se aprecia a los hombres libres como jurados porque se les considera con más tiempo libre que los villanos. Los acuerdos que hacen libres a los hombres incluyen a menudo una cláusula que les obliga a seguir prestando servicio en el jurado."
+    },
+    {
+     "p" : "Un jurado puede servir a tres propósitos, que se describen a continuación."
+    },
+    {
+     "p" : "El jurado más sencillo es un cuerpo de hombres libres reunidos para jurar que se han cumplido todas las obligaciones debidas por los hombres libres del señorío o, alternativamente, para exponer aquellos asuntos que requieren consideración. Los miembros de un jurado así son responsables de la exactitud de su declaración. Pueden ser penalizados si no llaman la atención sobre asuntos que afectan a los derechos del señor."
+    },
+    {
+     "p" : "Con frecuencia se usan jurados para decidir cuestiones de costumbre del tribunal en casos entre villanos, o entre villanos y hombres libres, o entre siervos y el señor. En algunos señoríos hay jurados separados para los asuntos de los hombres libres y los de los villanos. La pertenencia a estos jurados se decide por elección, por nombramiento del señor o por un sistema que mezcla ambos. En otros señoríos estas decisiones las toma el mayordomo o la aclamación de todo el tribunal."
+    },
+    {
+     "p" : "Los jurados de inquisición son grupos de hombres nombrados por el tribunal para investigar un asunto e informar de sus conclusiones en la sesión siguiente. Por ejemplo, en un caso de robo de ovejas se podría pedir al jurado que examine los animales, considere el mantenimiento de las vallas y los setos entre las tierras y use su conocimiento del carácter de los demandantes para llegar a una decisión. Las deliberaciones de los jurados no son privadas. Si algunos miembros del jurado se niegan obstinadamente a entrar en razón, según determine otro jurado distinto, entonces la parte victoriosa en el pleito posterior puede demandar a los miembros del jurado anterior por no haber dado un veredicto unánime."
+    },
+    {
+     "c" : "Disputas"
+    },
+    {
+     "p" : "La mayor parte del trabajo del tribunal consiste en disputas entre siervos o entre siervos y el señor. Las disputas entre siervos proporcionan multas al señor, así que a los villanos les sale más barato llegar por su cuenta a algún acuerdo antes de que el alguacil se entere de la disputa, si pueden. Se paga una multa menor cuando una disputa se resuelve amistosamente fuera del tribunal. Otros villanos retienen deliberadamente las disputas hasta la llegada del tribunal y entonces exigen que sus reclamaciones se comprueben con el rollo del tribunal. Hay una pequeña multa por esto, quizá un par de dineros, que se duplica si se halla que el rollo del tribunal no respalda el argumento del villano. De igual modo, un hombre puede pagar una multa para exigir que el tribunal oiga su caso cuando este podría resolverse sumariamente por uno de los oficiales menores. La resolución del tribunal se hace vinculante, se añade al rollo señorial, y el villano paga aproximadamente un sueldo por el tiempo y las molestias del tribunal, o dos sueldos si el caso se falló en su contra."
+    },
+    {
+     "p" : [
+      "En Francia existe un impuesto llamado gite, que es un banquete para el señor y su séquito con motivo de su llegada en su gira de inspección de sus señoríos. El gite se ha vuelto cada vez más extravagante con el tiempo. En las zonas políticamente inestables el gite es ahora insosteniblemente grande, pero a los nobles no les preocupa porque no esperan conservar sus tierras a largo plazo y por tanto no ven razón para preservarlas. Algunos nobles cobran ahora su gite en moneda, pero eso es difícil de transportar, así que regalan o venden el gite a un amigo, un contacto político o cualquiera que quiera sentirse señor del señorío por un día.",
+      "Una aldea con vínculos con la alianza ha visto cómo un mercader compraba su gite. Los mercaderes que compran el gite de un señorío tienden a ser codiciosos y crueles ese día aunque no lo sean en otros, porque solo tienen un día para vivir los vicios del señorío. La aldea se prepara para que el mercader descienda sobre ella con docenas de personas en su séquito, beba y coma cuanto quieran, mande matar las bestias que quieran y duerma en las casas que quieran. Los campesinos temen además que el mercader y su séquito violen sin distinción e incendien algunos edificios, y que sea el señor —y no los campesinos— quien reciba al final la compensación.",
+      "Sería difícil para los campesinos organizarlo, pero si el mercader pudiera ser emboscado en el bosque, quizá todo saldría bien. El gite cae solo en un día determinado, y aunque el mercader podría simplemente usar a sus guardias para obligar a los campesinos a someterse otro día, eso sería un delito por el que el señor podría, y querría, llevarlo a juicio reclamando enormes daños. Al señor no le importaría que el mercader perdiera su fecha de oportunidad, pues se queda con el precio por el que lo vendió de todos modos. La dificultad son los guardias que traerá cada uno de los amigos del mercader. Sin embargo, los personajes saben dónde pasará la noche el mercader antes del gite, así que tienen cierta posibilidad de emboscarlo durante las 12 horas necesarias para arruinar el banquete."
+     ],
+     "caja" : "Semilla de historia: el gite"
+    },
+    {
+     "c" : "Disputas sobre pesos y medidas"
+    },
+    {
+     "p" : "No hay medidas estándar en ningún reino de Europa Mítica. Esto significa que un personaje obligado a pagar una libra de harina a su señor puede estar dando algo más o algo menos de harina que un campesino equivalente con una deuda equivalente en un señorío vecino. La gente medieval sortea esta carencia de dos maneras: usan medidas naturales y regatean."
+    },
+    {
+     "p" : "Se supone que las medidas naturales son indiscutibles, pero por lo general favorecen al señor por su dominio del tribunal señorial. Entre las medidas naturales hay disposiciones como que el salmón pagado al señor ha de ser «tan grueso como la muñeca de un hombre», que el trigo pagado al señor ha de amontonarse «tan alto como los muslos de un hombre» o que las nueces recogidas para el señor han de llenar «un par de calzas de tamaño mediano». Estas medidas favorecen al señor porque en los casos dudosos corresponde al tribunal señorial decidir la muñeca de qué hombre es demasiado gruesa o demasiado huesuda, qué hombre es demasiado bajo o demasiado alto y las piernas de quién son demasiado gordas o demasiado delgadas para servir de medida natural."
+    },
+    {
+     "p" : "En algunos tribunales cada hombre es su propia medida. Un hombre al que se deben tres puñados de avena por acarrear una carga de avena en su carro tiene suerte si sus manos son grandes. Como elemento limitador, a muchos hombres se les permite llevarse tanto como puedan cargar, siempre que no se derrame nada. Por ejemplo, a muchos segadores de heno se les permite llevarse de su trabajo todo el heno que pueda cargar su guadaña, pero si la guadaña se rompe no obtienen nada y se les multa."
+    },
+    {
+     "caja" : "Semillas de historia: huevos diminutos",
+     "p" : [
+      "Las hadas suelen jugar con las medidas naturales como forma de causar tensión en las comunidades humanas. Por ejemplo, una medida natural popular es el huevo. Muchos campesinos tienen cierto número de huevos incluido en sus obligaciones. Si un hada hace que todos los huevos puestos en un señorío sean del tamaño de un dedal, causa tensión en la comunidad. O bien el señor acepta unos ingresos reducidos, o bien los sirvientes del señor intentan quitar más a los campesinos, que ya tienen menos, para mantener sus ingresos. Este tipo de travesuras lleva a menudo a acusaciones de brujería, de modo que los magi pueden sentir la necesidad de resolver estas situaciones."
+     ]
+    },
+    {
+     "caja" : "Su peso en oro",
+     "p" : [
+      "Un capitán mercenario ha salvado a un monasterio de unos asaltantes, pero el abad aceptó insensatamente pagarle a cambio su peso en oro. El barón local ha exigido estar presente en el pesaje, como árbitro, y que se le permita traer a toda su corte, pues le divertirá. El barón lo ha hecho porque odia al abad, y la procesión de la corte del señor retrasará el pesaje durante un mes. El mercenario se ha retirado a una ciudad cercana para atiborrarse de dulces manjares antes del pesaje oficial.",
+      "El abad reza para que haya un milagro, porque Daniel consiguió amañar un pesaje con la ayuda de Dios. Por si no hay milagro, al abad le gustaría contar con la ayuda de los magi. Ha oído que la comida creada mágicamente no alimenta. Le gustaría que los magi se aseguraran de que su rival no coma más que comida creada mágicamente durante el resto del mes. Eso le ahorraría al abad una buena suma, que repartiría con los magi. Si el capitán realmente pierde peso, el sacerdote les pagará una prima."
+     ]
+    },
+    {
+     "p" : [
+      "Una alianza de Otoño de un Tribunal vecino ha caído y su gente, que en algunos casos está muy aquejada de Informidad, se ha extendido por las ciudades vecinas. Esto ha provocado conflictos con la nobleza y la Iglesia locales. Por ejemplo, una aldea que tiene derecho a tomar un puñado de sal de cada caldero hervido se ha hecho mucho más rica, a expensas del señor local, al convencer de que se instale allí a un hombre con una mano cinco veces mayor de lo normal por la Informidad. Aunque ninguno de los consors con Informidad tiene poderes mágicos, y aunque ya no son estrictamente asunto de la Orden de Hermes, la suma de sus acciones ha perjudicado a una gran proporción de los magnates de la región."
+     ],
+     "caja" : "Consors Informes"
+    }
+   ],
+   "n" : "El tribunal señorial",
+   "id" : "c-tribunal"
+  },
+  {
+   "n" : "Multas, impuestos del sexo y comercio",
+   "id" : "c-multas",
+   "pags" : "81-82",
+   "bloques" : [
+    {
+     "h" : "Multas"
+    },
+    {
+     "p" : "Los campesinos están sujetos a una gran variedad de multas. Estas varían de un señorío a otro, pero a continuación se describen algunas de las más comunes."
+    },
+    {
+     "c" : "Embargo"
+    },
+    {
+     "p" : "Los bienes de un felón pasan automáticamente a ser propiedad de su señor. El felón que huye o es ejecutado deja vacante su tierra. Quien recibe después la tierra paga al señor una cuota por entrar en posesión de ella, de modo que la muerte resulta especialmente lucrativa para los señores, aunque en muchas regiones la pena de muerte está reservada a la alta nobleza. Algunos compran a sus reyes el derecho a ejecutar a los felones."
+    },
+    {
+     "c" : "Impuestos del sexo: merchet, leywrite, childwrite y multas por celibato"
+    },
+    {
+     "p" : "La ley prohíbe que se casen los siervos de señores distintos. Para obtener el permiso del señor, cada siervo paga una multa llamada merchet. El merchet es mayor si la mujer recibe una dote cuantiosa, porque el permiso del señor concede entonces un beneficio mayor al novio. También es mayor si la novia se traslada al señorío del señor de su marido."
+    },
+    {
+     "p" : "El señor de la novia cobra un merchet más alto para compensar no solo la pérdida de su trabajo, sino también la de su prole. Es decir, se la multa porque sus hijos, si los tiene, no serán siervos de su amo. A veces esta multa se reduce cuando los dos señores tienen fincas colindantes y llegan a un acuerdo sobre el reparto de la prole entre sus señoríos."
+    },
+    {
+     "p" : "Los campesinos aborrecen el merchet. Lo ven como un impuesto sobre sus hijos. En teoría, aunque no en la práctica, hasta 1215 la ley de la Iglesia prohibía que se casaran entre sí las personas que tuvieran un parentesco de consanguinidad dentro del séptimo grado. Esto resultó tan inaplicable que en muchos lugares la mayoría de los matrimonios eran legalmente incestuosos y, por tanto, nulos. El papa redujo los grados prohibidos a cuatro, de modo que solo no pueden casarse quienes comparten un tatarabuelo. Como los campesinos viven en aldeas minúsculas y no viajan lejos en toda su vida, sus comunidades son incestuosas o bien pagan continuamente por la sangre nueva que necesitan. En algunos señoríos, los señores exigen merchet incluso cuando se casan sus propios villanos."
+    },
+    {
+     "p" : "Los campesinos que esquivan el merchet sencillamente no casándose se enfrentan a una multa aún más dura: el leywrite. El leywrite, el derecho «por yacer», es en teoría un impuesto por adulterio. El señor lo cobra a la mujer que lo ha privado del merchet al volverse incasable por haber perdido la virginidad. Esto es difícil de probar. El leywrite suele absorber una cuota afín, el childwrite, que es un impuesto sobre el embarazo fuera del matrimonio y se debe cada vez que una sierva soltera queda embarazada. El leywrite es mucho más frecuente que el merchet: es un impuesto particularmente lucrativo."
+    },
+    {
+     "p" : "El celibato tampoco libra de las multas. En muchos señoríos, todo siervo en edad de casarse que lleva más de un año soltero paga una multa anual. Algunos siervos pactan con sus señores una tarifa global para toda una vida sin matrimonio. En otros señoríos se multa con regularidad a los hombres que deciden no casarse con las viudas que sus señores les asignan. Cuando la hija de campesinos libres se vende como sierva, a menudo lo hace con la condición de que no se la obligue a casarse. Los siervos y los hombres libres que mueren sin hijos no pueden, por lo general, legar sus bienes a sus sobrinos: pasan automáticamente a su señor."
+    },
+    {
+     "c" : "Multas por ser multado"
+    },
+    {
+     "p" : "Es ilegal que un campesino malgaste lo que pertenece a su señor. El señor es dueño de todo lo que posee el campesino. Por tanto, si al campesino lo multan en algún lugar ajeno al tribunal señorial, como el tribunal eclesiástico o el tribunal del condado, la multa pagada ha sido robada al señor, y el campesino le debe una compensación equivalente."
+    },
+    {
+     "p" : "Por ejemplo, los pecados pueden acarrear multas en los tribunales eclesiásticos. Un hombre condenado por fornicador, si es villano, debe pagar una multa y luego pagar a su señor una segunda multa por haber pagado la primera. Como otro ejemplo, en algunas partes de Francia se considera una alteración de la paz que una persona llame siervo a otra como insulto, aunque esa persona sea de verdad un siervo. Asimismo, los sinónimos ingeniosos, como «villano», «hombre de servidumbre» o «rusticum», son palabras ilegales y se debe una multa. Esa multa se paga con el dinero del siervo infractor, que pertenece al señor, y por eso se debe una segunda multa."
+    },
+    {
+     "caja" : "Semilla de historia: multas para el rey",
+     "p" : [
+      "El rey de Inglaterra es dueño de toda Inglaterra. (Es algo inusual; por lo general, a los reyes los nobles les deben servicio en distinto grado.) Esto sitúa al rey de Inglaterra en una posición única para incomodar a la Orden de Hermes. En esta semilla de historia lo hace alegando que se le deben las multas que se impongan a los magi de Inglaterra.",
+      "Si se declara culpable a un magus hermético de abusar de un magus de un Tribunal vecino, a menudo se paga una multa. Esto exige que pasen de Inglaterra a otro reino bienes de valor, lo cual priva al rey de lo que es suyo, porque todo lo que sale de Inglaterra le pertenece. Esto significa que se le debe una reparación de igual valor que lo perdido. El rey envía a un representante al Tribunal, cargado de reliquias para asegurarse de que la magia no lo maltrate, a reclamar los derechos del monarca.",
+      "Los personajes tal vez tengan que lidiar con esta petición del rey. Probablemente sea una estratagema para establecer un pago continuo de dinero a cambio de que el rey reconozca la autoridad de los Tribunales herméticos como tribunales de justicia. Sin embargo, el pago podría ser un problema, porque se haría público y sentaría un precedente que otros reyes querrían seguir, al margen de las particulares sutilezas legales de la situación inglesa. Los personajes también podrían buscar a los magi herméticos que arreglaron la intervención del rey. Podrían señalar con el dedo a la Casa Tytalus, cuya domus magna flota, satisfecha de sí misma, frente a la costa de Normandía y es causa de muchas disputas en los Tribunales vecinos. Pero ¿podría haber sido otro, que buscara avergonzar a los Tytalus? Tienen muchos enemigos, y estos se han vuelto tan astutos como ellos."
+     ]
+    },
+    {
+     "p" : [
+      "Un representante del obispo llega con una orden para examinar la alianza de arriba abajo y determinar si cumple con los diezmos de su señor. Muchas de las cosas que acumulan los magi son aptas para el diezmo. El vis surge de los procesos naturales del mundo y, por tanto, es apto para el diezmo. Los magi crean cosas con sus habilidades, como libros y objetos mágicos, de modo que esas cosas también están sujetas a diezmo. ¿Pueden los personajes ocultar sus fuentes de vis al inspector del obispo? ¿Cómo sabe él lo que es el vis? ¿Por qué quiere cobrarlo, en todo caso? ¿Para vendérselo de nuevo a la alianza, o para obligarla a hacer un pequeño favor?"
+     ],
+     "caja" : "Semilla de historia: diezmo de vis"
+    },
+    {
+     "p" : [
+      "El comercio soporta fuertes impuestos, pero solo de la alta nobleza o de los representantes del rey. Los personajes pueden ganar dinero con la manufactura y el comercio. Se tratan con detalle en City & Guild.",
+      "En este suplemento, las fuentes de riqueza no agrícolas se consideran o bien un componente inadvertido de los ingresos agrícolas o bien una bonificación a los ingresos agrícolas del personaje. Por ejemplo, un señorío junto al mar que cuente los peces y las anguilas entre sus ingresos se trata, en las reglas económicas, como un señorío agrícola. Que los bienes que produce para uso de su señor incluyan pescado en lugar de trigo, miel o queso es importante para el colorido de las historias que se cuenten, pero no para la mecánica de estas reglas. Si a ese mismo señorío se le permite explotar una salina como servicio a su señor y usar parte de la sal para pagar sus impuestos, esto se trata como una simple bonificación monetaria.",
+      "Un noble personaje jugador que use el excedente agrícola de sus tierras para dedicarse al comercio local e internacional debe diseñarse con las reglas de City & Guild."
+     ],
+     "caja" : "Comercio"
+    }
+   ]
+  },
+  {
+   "n" : "La Iglesia en el manor",
+   "id" : "c-iglesia",
+   "pags" : "82-84",
+   "bloques" : [
+    {
+     "h" : "La Iglesia"
+    },
+    {
+     "p" : "La religión desempeña un papel importante en la vida de casi todas las personas de Europa Mítica. En las zonas feudales, ese papel consiste en proporcionar los sacramentos que marcan las ocasiones significativas de la vida de cada persona. Cada comunidad tiene un sacerdote local, nombrado por el obispo, con el deber de cuidar de las almas de esa comunidad. Este sacerdote se llama cura, y la parroquia que lo sustenta es su beneficio. En muchas comunidades con varios señoríos hay iglesias, y sacerdotes, distintos para cada señorío. Esto se debe a que las iglesias pertenecen a sus respectivos nobles seglares y se ceden a la Iglesia."
+    },
+    {
+     "p" : "Los curas tienen la obligación de administrar los sacramentos que requiere la vida de la comunidad. Supervisan la celebración de las fiestas de guardar. Cada uno debe predicar cuatro sermones al año, aunque esta norma se hace cumplir muy poco. El cura tiene el deber de mantener las tierras de la Iglesia en las inmediaciones de su rebaño. Los ingresos de estas tierras, y los diezmos de la comunidad, se emplean para el sustento del propio sacerdote, para mantener la fábrica de la Iglesia y para ayudar a los pobres."
+    },
+    {
+     "p" : "Con el tiempo, la función del sacerdote se ha enredado en las estructuras financieras y políticas de la vida medieval. Esto significa que un sacerdote concreto puede ser cura de tierras alejadas entre sí, o de una zona contigua mayor de lo que él puede atender en la práctica. Tales curas pagan a ayudantes para que desempeñen sus funciones religiosas. La Iglesia llama a estos servidores «curas temporales», por contraposición a los «curas perpetuos» a quienes sirven. Por simplicidad, este libro usa «cura» para quien presta los servicios locales y «rector», que significa «gobernante», para quien tiene derecho a cobrar los diezmos."
+    },
+    {
+     "p" : "Es probable que los curas de las parroquias menores tengan una formación pobre según los criterios de la Orden de Hermes. Quizá una quinta parte de todos los sacerdotes locales de Europa Mítica apenas sepan hacer más que repetir los sacramentos de memoria, y no sepan leer latín de forma útil. Los sacramentos de estos sacerdotes son, sin embargo, plenamente eficaces, y estos sacerdotes siguen sirviendo a sus comunidades como árbitros de disputas, testigos de juramentos y administradores de las tierras de la Iglesia. Muchos proporcionan instrucción religiosa mediante sus sermones, y algunos dan una enseñanza básica a los niños."
+    },
+    {
+     "c" : "Atrio"
+    },
+    {
+     "p" : "El atrio desempeña un papel importante en la vida cívica del señorío. Es habitual que, los domingos, muchos aldeanos se reúnan en sus atrios para beber, bailar y cotillear. También se celebran mercados informales en los atrios. Hace cientos de años que los sacerdotes prohíben como pecaminosa la conducta poco solemne en los atrios, pero eso no la ha impedido en la mayoría de las regiones. Los atrios son lugares consagrados, protegidos por lo Divino."
+    },
+    {
+     "c" : "Gleba"
+    },
+    {
+     "p" : "La gleba es la tierra de cultivo reservada al uso de la Iglesia. Puede, como el dominio señorial del señor, estar separada de los campos de los villanos o mezclada con ellos. En las tierras que tienen un señor eclesiástico, como los señoríos de los monasterios, la gleba y el dominio señorial pueden unirse, o la gleba puede dejarse aparte, para uso de ese cura en particular."
+    },
+    {
+     "p" : "Las glebas pueden cultivarse de varias maneras. Pueden arrendarse, lo que evita que la Iglesia tenga que ocuparse de su gestión. Es una opción muy popular en las tierras que tienen un rector lejano y un cura asalariado. En ese caso, suele conservarse como huerto una pequeña porción de tierra en torno a la casa del cura. En muchos casos, el propio sacerdote labra las glebas pequeñas, pero las mayores las labran trabajadores contratados. Si la gleba es lo bastante grande, el sacerdote puede tener un personal permanente de villanos, muy parecido a los famuli del señor del señorío."
+    },
+    {
+     "p" : "El más polémico de los servidores de un cura es la «compañera de hogar». Técnicamente, una compañera de hogar es una mujer para todo, contratada para las labores domésticas. En la práctica, a menudo es una esposa. Siempre que la relación pueda negarse, o que el sacerdote afirme estar arrepentido cuando las autoridades eclesiásticas lo declaran culpable de fornicación, esto no perjudica demasiado las perspectivas de un cura de señorío."
+    },
+    {
+     "c" : "La iglesia y la casa del sacerdote"
+    },
+    {
+     "p" : "Las iglesias parroquiales no son las grandes estructuras de piedra con arcos que se ven en las ciudades. La mayoría se construyen del mismo modo que las casas de los señores de los señoríos, de modo que en las zonas donde las casas señoriales son de madera con techo de paja, las iglesias se hacen igual. El interior de las iglesias suele estar muy decorado. La iglesia es uno de los pocos edificios en los que se considera impropio que duerman los sirvientes del propietario, por lo que los sacerdotes necesitan una residencia distinta del edificio de la iglesia."
+    },
+    {
+     "p" : "Las casas de los curas de las parroquias menores son construcciones endebles. Esto se debe a que los curas de los lugares pequeños no suelen ser más ricos que los villanos, dado que el cura recoge los diezmos, y quizá incluso las cosechas de las tierras de la Iglesia, para el rector y no para su propio uso. El cura recibe un pequeño salario, que complementa cultivando una pequeña parte de la gleba."
+    },
+    {
+     "p" : "Las casas de los curas de los señoríos donde la gleba es más importante, o donde el rector es también el cura, son mucho más sólidas. Los sacerdotes locales de este tipo son tan ricos como los hombres libres prósperos. En algunos casos sus casas son enormes, solo superadas en tamaño por el gran salón, porque alojan a un personal de labradores que cultivan la gleba. Otros sacerdotes ricos se limitan a arrendar la gleba a campesinos que no comparten la casa del rector."
+    },
+    {
+     "p" : "En algunas propiedades más ricas, el señor tiene un confesor personal y una capilla privada. Este sacerdote es miembro del personal doméstico del señor y cobra un salario o se le ofrece cultivar parte del dominio señorial, en lugar de vivir de la gleba. Cuando no administra los sacramentos, el confesor personal suele actuar como secretario, maestro de los niños o administrador de la hacienda. Es posible que el confesor personal de un señor sea también el cura de su señorío, sobre todo si el rector está lejos del señorío y el señor permite que el salario que ofrece a su confesor compense en parte el del cura."
+    },
+    {
+     "caja" : "Semillas de historia: la Hermandad de la Máscara Negra",
+     "p" : [
+      "En Inglaterra el problema de los rectores se siente con más intensidad que en cualquier otra parte de Europa. Mientras el rey Juan estuvo excomulgado, muchos beneficios quedaron vacantes y, cuando juró fidelidad al papa, muchos de ellos se concedieron a funcionarios vaticanos que nunca visitaron Inglaterra. Muchos otros se concedieron a sacerdotes que sí acudieron a sus beneficios, pero que no entendían las costumbres inglesas y eran considerados severos en su interpretación de sus derechos.",
+      "Más o menos en paralelo al período de juego, un noble menor cuya iglesia se concede sin su permiso forma una liga de nobles menores igualmente molestos, llamada la Hermandad. La Hermandad roba y apalea a sacerdotes italianos en su parte del norte de Inglaterra. Al difundirse la noticia de los ataques, otros nobles, sin relación con la Hermandad original, se unen a ellos. Si una organización comparable a la Hermandad aparece en el Tribunal de los personajes jugadores, los magi pueden ser objetivo de ella. Al fin y al cabo, los magi hablan latín y, en muchos casos, se comportan de manera extraña y posiblemente extranjera.",
+      "Los personajes jugadores que intenten dar con los líderes de la Hermandad se enfrentan a varios obstáculos. La Hermandad es más un movimiento social que una organización, así que no tiene un líder último. Sus miembros suelen quedarse con lo que roban, pero muchos de los hermanos han vaciado los graneros del diezmo de las iglesias locales y han dado la comida almacenada allí a los campesinos, por lo que gozan de gran popularidad entre la gente común. Muchos ataques de la Hermandad los escenifican grandes nobles que buscan vengarse de sacerdotes que les desagradan. Si hay una mano coordinadora tras los ataques mejor planificados, es probable que sea alguien del círculo íntimo del rey, que propaga deliberadamente el desorden con fines políticos."
+     ]
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "Mejoras"
+    },
+    {
+     "p" : "Los personajes no mágicos pueden mejorar sus feudos de un número limitado de maneras. La mayoría de los nobles no se molesta en mejorar la tierra si el reino está en disputa. Si los terratenientes no pueden estar seguros de conservar sus tierras, se considera una inversión más prudente la de soldados y castillos que la de mejoras en el terreno. La paz absoluta es rara, pero a veces la guerra se limita a las zonas donde confinan dos reinos, y quienes están muy lejos de las líneas de batalla ven rentables las mejoras."
+    },
+    {
+     "c" : "Roturación"
+    },
+    {
+     "p" : "Los eruditos herméticos saben que el clima de Europa Mítica es notablemente más seco en el siglo XIII que en los años anteriores. Esto ha hecho cultivable una gran cantidad de tierra que antes era marginal. Unida al auge demográfico que vive Europa, una de las formas más sencillas de ampliar un feudo es la roturación: sacar nuevas tierras de cultivo o prados de terrenos baldíos fértiles. Esto se viene haciendo durante buena parte del último siglo, por lo que la tierra marginal es cada vez más escasa."
+    },
+    {
+     "p" : "Un solo trabajador fuerte con las herramientas adecuadas despeja un acre de tierra de arbolado ligero al mes, si no hace ningún otro trabajo. Esto significa que los villanos que roturan tierras trabajan mucho más despacio que un acre al mes, porque sus otras obligaciones tienen prioridad. Muchos señores emplean solo mano de obra local, o contratan a un pequeño equipo de famuli que ayudan con el desbroce y luego se quedan para trabajar el dominio señorial ampliado del señor, de manera que la roturación es un proceso gradual pero continuo, que tarda años en tener un efecto notable."
+    },
+    {
+     "p" : "Hay muchas formas de roturar tierras por medio de la magia. Cambiar la topografía o el tipo de suelo para permitir el cultivo en grandes campos donde antes era imposible, alterar el curso de las aguas para el riego, y eliminar árboles o reducirlos a cenizas son estrategias sencillas y muy populares."
+    },
+    {
+     "p" : "Una alianza que despeje en secreto tierras para sí misma mediante la magia alarma a los señores vecinos. La aparición repentina de tierras de cultivo en una zona que antes era baldía indica a los nobles vecinos que el señor de esas tierras ha contratado una enorme mano de obra. Se da por supuesto que esto causará problemas previsibles cuando esa mano de obra se disperse."
+    },
+    {
+     "caja" : "Roturación rápida",
+     "p" : [
+      "Es posible roturar tierras mucho más deprisa de lo normal contratando a una gran mano de obra y despidiéndola después. Cuando un señor lo hace, surgen muchos problemas. Aumenta la delincuencia menor mientras los forasteros están en el señorío, sobre todo cuando su trabajo llega a su fin. Los trabajadores saben que pronto se marcharán y es poco probable que los atrapen por pequeños robos. Algunos grupos van más allá y organizan robos con allanamiento cuando acaban su trabajo, o se convierten en bandoleros.",
+      "En esta semilla de historia para una alianza de Primavera, una banda de bandoleros ha empezado a asaltar las zonas cercanas. Dicen a las víctimas de sus crímenes que antes eran trabajadores del grupo que roturó las tierras de la alianza. Los magi, sin embargo, saben que roturaron sus propias tierras mediante la magia. Deben encontrar a esta banda, averiguar para quién trabaja y descubrir qué espera lograr ese misterioso individuo culpando a los magi de una serie de delitos. Mientras tanto, los magi deben lidiar con señores locales agraviados, que reclaman una compensación por los daños causados por la imprudente práctica de la alianza de contratar equipos enormes de roturación."
+     ]
+    },
+    {
+     "c" : "Conquista"
+    },
+    {
+     "p" : "Conquistar tierras es raro entre la baja nobleza de la mayor parte de la Europa feudal, porque exige habilidad política y un momento perfecto. Las tierras conquistadas hay que quitárselas a alguien, y el señor del noble desposeído parece débil si no hace nada en respuesta a la conquista. En algunos casos, tales señores se limitan a exigir al invasor una multa y juramento de fidelidad, pero los demás vasallos del señor ven esto como una respuesta lamentable y, al percibir su falta de seguridad, forman coaliciones de apoyo mutuo que a menudo acaban provocándose entre sí hasta la guerra abierta. Todos los nobles lo saben, de modo que, a menos que un señor esté acosado por asuntos más importantes, la conquista rara vez puede prosperar a largo plazo."
+    },
+    {
+     "p" : "Sin embargo, los nobles a menudo están acosados por asuntos más importantes. La conquista puede producirse en épocas de anarquía general, porque no hay ningún señor capaz de impedirla. También puede producirse durante una guerra civil, siempre que el conquistador elija el bando ganador y limite sus depredaciones a los partidarios de la causa rival."
+    },
+    {
+     "c" : "Gestión de la tierra"
+    },
+    {
+     "p" : "Las reglas de este capítulo suponen señoríos controlados por un alguacil competente. Los centros monásticos llevan siglos investigando formas de mejorar el rendimiento de la tierra, y sus conclusiones se han popularizado hace poco entre los terratenientes seglares. En esta sección se supone que los personajes no pueden mejorar sus tierras simplemente gestionándolas mejor, salvo que, durante la creación de la alianza o durante los hechos de las historias, se haya señalado que la alianza está mal administrada."
+    },
+    {
+     "p" : "Los jugadores que usen City & Guild pueden desarrollar negocios en las tierras, con las reglas de ese libro. Sin embargo, los negocios que forman parte del feudo por costumbre, como los molinos y la panadería, ya están incluidos en la fuente de ingresos del señorío."
+    },
+    {
+     "c" : "Matrimonio"
+    },
+    {
+     "p" : "El matrimonio con herederas y viudas es una de las formas más lucrativas de ampliar el feudo de un personaje. Se trata con más detalle en el Capítulo dos: Política."
+    },
+    {
+     "c" : "Compra"
+    },
+    {
+     "p" : "Los personajes pueden comprar tierras a sus vecinos. Esto cuesta entre treinta y cincuenta veces sus ingresos anuales, aunque puede rebajarse si los personajes permiten que el vendedor conserve algunos de los derechos de la tierra o aceptan asumir algunas de sus cargas. Los personajes pueden conseguir un mejor precio pagando en moneda al contado, ya que las grandes transacciones de tierras suelen pagarse a plazos durante muchos años. En algunas zonas, el señor de un terrateniente debe adquirir de su propio señor el derecho a vender la tierra, y este suele exigir una parte del precio, lo que encarece el precio en la misma medida."
+    },
+    {
+     "h" : "Propiedades asimilables a feudos"
+    },
+    {
+     "p" : "En Europa Mítica hay algunas propiedades de tierras que no son feudos, pero que a efectos de estas reglas pueden tratarse como tales."
+    },
+    {
+     "c" : "Alodios"
+    },
+    {
+     "p" : "En Inglaterra y Normandía es ilegal que existan tierras de cultivo fuera del sistema feudal. Cada pedazo de tierra debe tener un señor, y ese señor debe poseerla con permiso del rey. En otras partes de Europa Mítica es posible que una persona posea tierras sin deber lealtad a nadie."
+    },
+    {
+     "p" : "La tierra de la que su señor es propietario absoluto se llama alodio. Las tierras alodiales son importantes para la Orden de Hermes porque todo este sistema de aldeas y señoríos tiene menos de tres siglos, de modo que las alianzas más antiguas de la Orden son anteriores a él y, por lo tanto, son alodios."
+    },
+    {
+     "c" : "Limosnas y obras pías"
+    },
+    {
+     "p" : "La Iglesia es el mayor terrateniente de Europa Mítica, y sacerdotes individuales pueden poseer tierras como si fueran nobles, en nombre de la Iglesia. Parte de las tierras de la Iglesia son alodiales, porque sucesivos grupos de monjes que seguían el modelo benedictino buscaron lugares en la espesura donde asentarse como monasterios, y en torno a esos sitios fueron creciendo las propiedades de los campesinos. En Inglaterra y Normandía esto se considera legalmente imposible, porque todas las tierras se poseen del rey. Hay dos tipos principales de tierras de la Iglesia no alodiales, que se describen en las secciones siguientes."
+    },
+    {
+     "c" : "Tierras de limosna"
+    },
+    {
+     "p" : "Las tierras de limosna son tierras entregadas a la Iglesia para su uso a perpetuidad. Siguen poseyéndose de un gran noble. La Iglesia puede cultivar la tierra u ofrecerla a vasallos. Otros derechos, como el de cobrar peajes, exigir servicio de caballería o quedarse con una parte de las multas de los tribunales locales, permanecen en manos del noble. Esto significa que la Iglesia está obligada a mantener un pequeño ejército permanente y a combatir en ambos bandos de muchas guerras, simplemente para prestar el servicio debido por sus tierras."
+    },
+    {
+     "c" : "Obras pías"
+    },
+    {
+     "p" : "Las obras pías son tierras entregadas a la Iglesia a cambio de determinados servicios. El servicio más popular vinculado a una obra pía es la administración de los sacramentos a los residentes de una parroquia. También pueden incluir misas por el alma del donante original de la tierra, oraciones por el éxito de las empresas de un señor, la provisión de hospitales y hospicios, tareas clericales y la enseñanza de los hijos del señor. Según la ley, si no se prestan estos servicios, el señor puede recuperar la tierra."
+    },
+    {
+     "p" : "Con el tiempo, las obras pías se ofrecen cada vez más a los conventos de monjas. Se consideran más fiables para prestar servicios que los sacerdotes o los monasterios. A ojos de algunos donantes, los hombres se distraen con demasiada frecuencia con asuntos seglares de los que las mujeres quedan excluidas por su sexo."
+    },
+    {
+     "p" : [
+      "Si una obra pía se basa en misas por el alma de un donante difunto, pero el sacerdote no las ha dicho con la frecuencia debida, un tribunal puede confiscar la tierra y devolvérsela al heredero del donante. Si el abad o el obispo locales tienen un poder considerable, es un paso grave con posibles consecuencias políticas. Un señor menor puede, en cambio, pedir al tribunal que declare que la tierra será recuperada a menos que se resarzan las misas no dichas. Cuando esto ocurre, es habitual enviar a la obra pía a un grupo de sacerdotes. Estos dicen muchas misas cada día hasta que se completa el atraso, que puede comprender cientos de misas. A menudo dicen misas adicionales, para que no quepa duda de que la obra pía sigue en manos de la Iglesia. La celebración de tantas misas en estas situaciones atrae a peregrinos y parece reforzar el Dominio.",
+      "Una serie tan intensa de misas es uno de los posibles efectos de que los magi herméticos fomenten la pereza en los sacerdotes. Cuando se está diciendo una maratón de misas en una zona, las criaturas del Reino feérico se comportan de maneras extrañas. Algunas son desplazadas geográficamente por el proceso. Otras fingen ser refugiadas o estar de vacaciones lejos de la ciudad. Algunas parecen enloquecer. De manera similar, los demonios menores abandonan sus guaridas habituales y buscan nuevas víctimas en el campo. Las poderosas criaturas mágicas, que deben permanecer en auras de Magia para evitar verse afectadas por la mundanidad creciente del mundo mortal, pueden encontrar suprimida el aura de su hogar y buscar alojamiento en la alianza."
+     ],
+     "caja" : "Semilla de historia: ponerse al día con las misas"
+    },
+    {
+     "c" : "Ciudades con carta real"
+    },
+    {
+     "p" : "Las ciudades las fundan los señores que poseen la tierra en la que se asienta la ciudad. Los señores las crean por varias razones. La mayor población de una ciudad significa que, aunque el señor no pueda reclamar tanta renta por persona como a los campesinos, igualmente gana más dinero apiñando a más gente en el espacio de la ciudad. Los habitantes de la ciudad también proporcionan un mercado dispuesto para los productos agrícolas que componen buena parte de los impuestos que cobra el señor, lo que permite venderlos con facilidad y convertirlos rápidamente en bienes manufacturados. Los ciudadanos suelen pagar su renta en dinero, lo cual resulta cómodo cuando el señor necesita saldar sus deudas con su señor natural. Las ciudades ya existentes son premios codiciados, porque el señor obtiene todos los beneficios de una ciudad sin ninguno de los costes de fundación."
+    },
+    {
+     "p" : "Algunas ciudades, sin embargo, dependen directamente del rey. Normalmente consiguen este derecho ofreciendo dinero al rey a cambio de una carta durante un período de luchas civiles. Es probable que su oferta se acepte si el señor noble de la ciudad es un rebelde. Una carta real sitúa a la ciudad fuera del alcance de la rapacidad de la aristocracia agraria. El consejo de una ciudad así, representado por su alcalde, puede incluso actuar como un señor feudal."
+    }
+   ],
+   "pags" : "84-86",
+   "id" : "c-mejoras",
+   "n" : "Mejoras, compra y feudos asimilables"
+  },
+  {
+   "id" : "c-pobreza",
+   "n" : "La pobreza en tu saga",
+   "bloques" : [
+    {
+     "h" : "Hablar de la pobreza en tu saga"
+    },
+    {
+     "p" : "Las distintas compañías de jugadores de Ars Magica eligen diferentes grados de realismo para el escenario de sus historias. El material de este libro tiende a lo histórico, más que a lo fantástico. (Se ha elegido esta orientación porque los narradores tienen dificultades para investigar el detalle histórico exacto, pero no para suprimirlo.) La consecuencia de que la postura de este libro sea histórica y no fantástica es que la suerte de los pobres en Europa Mítica parece miserable según los criterios modernos. Peor aún, esa miseria se debe en parte a los personajes ricos, como los personajes jugadores, y a la Iglesia. Las compañías deben hablar de ello y elegir un grado de realismo que se ajuste a las historias que quieren contar."
+    },
+    {
+     "c" : "La elección más sencilla: el campesino feliz"
+    },
+    {
+     "p" : "A muchas compañías les resultará cómodo elegir sin más el nivel de felicidad de los campesinos de su alianza al crearla, como harían con cualquier otra característica. El sistema de diseño de alianzas permite sagas ambientadas en castillos voladores defendidos por caballeros no muertos que montan mantícoras mecánicas, de modo que elegir campesinos felices representa una opción comparativamente mundana. El resto de este capítulo es para las compañías que quieren más realismo, un tono más oscuro y más material que incorporar a los trasfondos de sus compañeros y grogs."
+    },
+    {
+     "c" : "¡No quieres ser porquero! ¡Quieres ver mundo!"
+    },
+    {
+     "p" : "La aspiración de escapar de la pobreza y prosperar está presente en todo el folclore de la época y también funciona como un poderoso motor para los personajes jugadores. Los personajes de origen campesino que sirven en la mayoría de las alianzas descubren que sus condiciones de trabajo son muy superiores a las de la vida campesina."
+    },
+    {
+     "c" : "Los nobles villanos aportan un cambio de ritmo"
+    },
+    {
+     "p" : "Hasta dónde lleva un señor sus derechos, y cuánto daño causa con ello a sus campesinos, es a menudo una cuestión que se deja a la conciencia del señor. En muchos casos, la tolerancia de la sociedad medieval con el abuso de los campesinos fomenta ese mismo abuso."
+    },
+    {
+     "p" : "Los nobles que se comportan de manera villana con sus campesinos pueden proporcionar adversarios cualitativamente distintos de los monstruos y los demonios y que, por tanto, requieren estrategias distintas para vencerlos. Esto permite que los jugadores que quieren que sus personajes maten monstruos y saqueen sus cuerpos compartan el protagonismo con los jugadores que desean diseñar magi de Casas como Merinita, Jerbiton y Criamon, que se centran menos en el combate."
+    },
+    {
+     "c" : "La Iglesia a veces era opresiva"
+    },
+    {
+     "p" : "En este capítulo se presenta a la Iglesia como opresiva según los criterios modernos. La Iglesia del siglo XIII es una institución de su tiempo. Sus miembros, en su mayor parte, creen que muchas actividades que los jugadores modernos consideran opresivas son moralmente justas. Estas actividades se presentan para que las historias y los trasfondos de los personajes puedan plantearse conforme a estas creencias medievales."
+    },
+    {
+     "p" : "En 1220, los funcionarios de la Iglesia también hacen muchas cosas que saben moralmente cuestionables, pero que son menos malas que cualquier alternativa que perciban. Esto es especialmente cierto en cuestiones financieras. Gran parte del trabajo de la curia papal lo realizan sacerdotes no residentes y pluralistas, por ejemplo. La Iglesia sabe que esto no es lo ideal, pero no ve mejor opción, dado que su trabajo es tan importante. La Iglesia del mundo real fue resolviendo estas cuestiones complejas a lo largo de los siglos posteriores al período de juego."
+    },
+    {
+     "p" : "Las compañías no tienen por qué jugar en un escenario con una Iglesia realista. Algunas compañías quizá prefieran una Iglesia guiada constantemente hacia la rectitud por el Espíritu Santo. Para tales compañías, el material de aquí puede servir, en cambio, como ejemplos de los pecados de sacerdotes excepcionales, que pueden ser adversarios en las historias."
+    }
+   ],
+   "pags" : "87"
+  },
+  {
+   "n" : "Clases de campesinos",
+   "id" : "c-clases",
+   "pags" : "88-91",
+   "bloques" : [
+    {
+     "h" : "Capítulo siete: el campesinado"
+    },
+    {
+     "p" : "La vida campesina es desagradable. Los campesinos, en su mayoría, viven una existencia precaria llena de fatiga. Tienen poco margen para mejorar su suerte y, a menudo, carecen de la educación necesaria para saber siquiera cómo podría mejorar. La mayoría de los campesinos no se alejan nunca más de unas pocas millas del lugar donde nacieron."
+    },
+    {
+     "p" : "Los campesinos no son, sin embargo, estúpidos, y muchos aprovechan las oportunidades de escapar de lo peor de su condición. A lo largo de las generaciones, los campesinos han negociado y pagado pequeñas mejoras que alivian lo más duro de sus circunstancias. En 1220, algunos campesinos incluso están libres de servidumbre. Es decir, no están obligados a trabajar para un señor y pueden, en cambio, pagarle por el uso de la tierra."
+    },
+    {
+     "h" : "Clases de campesinos"
+    },
+    {
+     "p" : "En las comunidades campesinas hay una escala ascendente de riqueza y de posición. En general, los campesinos más ricos tienen la posición más alta, y los más ricos son los que poseen más tierra. Algunos de los términos que se usan en esta sección para definir las propiedades de tierra se definen en el Capítulo seis: Feudos señoriales. Esta sección toma como modelo el campesinado inglés, aunque se encuentran papeles sociales similares en la mayor parte de Europa Mítica."
+    },
+    {
+     "c" : "Los desempleados y los jornaleros"
+    },
+    {
+     "p" : "La población de Europa Mítica crece con rapidez en 1220. En la mayoría de las zonas agrícolas, durante todo el tiempo que suele durar una saga, la tasa de desempleo ronda el veinte por ciento fuera de las épocas de siembra y de cosecha. Esta gente acude en masa a las ciudades en busca de una vida mejor, pero a menudo descubre que se le veda el empleo controlado por los gremios. Al carecer de otras habilidades, se vuelve hacia el crimen, de ahí que el término «villano» tenga connotaciones tan negativas."
+    },
+    {
+     "p" : "Muchos jornaleros recorren los caminos en busca de trabajo. Los períodos de mayor actividad agrícola difieren según los cultivos y los animales de pastoreo, de modo que muchos peones persiguen el trabajo de un lugar a otro. Otros se quedan en una sola aldea, donde se sabe que están libres para trabajar algunos días sueltos. Suelen ser las personas más pobres de cualquier aldea."
+    },
+    {
+     "p" : "En Francia, cualquier forastero que viva en un señorío durante más de un año pasa automáticamente a ser villano del señor, a menos que pueda demostrar que es libre o que es villano de otro. Un señor, técnicamente, no tiene permitido dejar morir de hambre a sus villanos, de modo que muchos señores obligan a los pobres a seguir su camino para que no adquieran un derecho a la caridad del señor. Entre los vagabundos y los señores suele alcanzarse un compromiso por el que los pobres itinerantes se mantienen en tierras de la Iglesia, como los lugares de peregrinación. Esto, legalmente hablando, queda fuera del señorío."
+    },
+    {
+     "caja" : "Semilla de historia: los pobres errantes",
+     "p" : [
+      "Los pobres errantes se definen por el hecho de que no proceden de la comunidad: son forasteros. Muchos son simplemente gente pobre. Algunos tienen costumbres extrañas, pero no por ello dejan de ser seres humanos con historias personales de desgracia que pueden cambiar a mejor o a peor cuando se topan con los personajes jugadores. Algunos errantes, sin embargo, son mucho más de lo que parecen. Los santos, e incluso el mismo Dios en algunos cuentos populares, adoptan la forma de mendigos errantes para poner a prueba la moral de quienes profesan el cristianismo, recompensando a los buenos y avergonzando a los hipócritas. También los demonios recorren los caminos y traen consigo tentaciones. Los seres feéricos parecen vagar por los caminos para estar cerca cuando ocurre algo interesante. Algunos seres feéricos roban niños o cierran extraños tratos con señores, prebostes o campesinos concretos, ofreciéndoles tesoros o terrores."
+     ]
+    },
+    {
+     "c" : "Los famuli y otros sirvientes de la casa"
+    },
+    {
+     "p" : "Los famuli son el personal doméstico del señor. Estos siervos incluyen tanto a los peones agrícolas como a quienes prestan un segundo servicio además del trabajo, como el pastor, el porquero y la lechera del señor. Los famuli suelen incluir también al personal de cocina y de limpieza."
+    },
+    {
+     "p" : "El señor aloja y alimenta a los famuli, pero la suya no es una vida de lujo. Los famuli suelen dormir donde trabajan, o en el gran salón. Comen con sencillez y normalmente solo beben agua, salvo en las celebraciones especiales. La comida y el alojamiento que reciben los famuli suelen ser solo para el sirviente: muchos no pueden permitirse casarse."
+    },
+    {
+     "p" : "A muchos miembros de los famuli se les permiten pequeños obsequios según su oficio. A los pastores se les dan corderos de vez en cuando y a las lecheras se les permite llevarse quesos. Sin embargo, estos pequeños regalos no bastan para que un famulus sea tan rico como un villano que cultiva una virgate. Algunos miembros de los famuli completan sus ingresos como bovateros, descritos en el Capítulo seis: Feudos señoriales, lo que les permite casarse."
+    },
+    {
+     "p" : "Es posible ser un sirviente de la casa, como un famulus, sin ser sirviente del señor. Los peones agrícolas que cultivan la gleba en nombre del sacerdote, por ejemplo, son a veces como famuli para él, y viven en su casa y se alimentan con el producto de la gleba. Muchos campesinos libres son lo bastante ricos para tener sus propios sirvientes domésticos. Los miembros de los famuli del señor viven bajo la tutela del alguacil del señor, por lo que normalmente se los considera de posición superior a la de sirvientes similares que trabajan para personas menos influyentes."
+    },
+    {
+     "p" : "Comparar la posición de los famuli con la de los villanos que cultivan su propia tierra es complicado. En las zonas donde los villanos son relativamente ricos y los señores comparativamente tacaños, se considera que los villanos viven mejor y, por tanto, gozan de mayor rango social. En otras zonas, el hecho de que los famuli estén comparativamente a salvo del hambre, y su nivel de vida relativamente alto como destinatarios de la largueza de su señor, los hace socialmente superiores a los villanos. En general, los famuli no pueden permitirse una familia y los villanos con tierra sí, de modo que por esa razón los villanos con tierra pueden considerarse más ricos que los famuli. El servicio entre los famuli puede ser, no obstante, una excelente forma de ascender para el hijo de un villano con tierra, mientras ahorra dinero suficiente y se da a conocer lo bastante como para aspirar a una tierra roturada o a un buen casamiento."
+    },
+    {
+     "caja" : "Semillas de historia: asuntos de los famuli",
+     "p" : [
+      "Las historias de los famuli se parecen a las historias sobre sirvientes de muchos otros géneros. La suya es la visión «de la escalera de servicio» del mundo de la nobleza o de los magi. Los sirvientes conocen íntimamente a sus amos y, aunque les tengan aprecio, reconocen sus debilidades y flaquezas humanas. Las historias ambientadas entre los sirvientes pueden permitir un cambio de ritmo respecto a las historias heroicas que implican a los magi."
+     ]
+    },
+    {
+     "caja" : "Limpiando",
+     "p" : [
+      "Los famuli son los personajes ocultos que limpian el escenario entre los episodios de la vida de los magi. Si una horda de seres feéricos ataca la alianza, son los famuli quienes ordenan después reconstruyendo los muros dañados, lavando la sangre del patio, retirando en carretas los restos que los magi no quieren para sus experimentos y buscando la manera de enterrarlos. Este tipo de historia funciona mejor con alianzas cuyos magi se ocupan de las crisis inmediatas y se retiran enseguida a sus laboratorios."
+     ]
+    },
+    {
+     "c" : "Siervo o villano"
+    },
+    {
+     "p" : "Un siervo o villano es un trabajador agrícola cuya mano de obra pertenece a su señor a cambio del uso de la tierra. Los siervos no son libres: no pueden elegir para quién trabajar ni qué trabajo hacer. Esto significa también que no pueden elegir dónde vivir. La servidumbre se transmite a los hijos de los siervos. Los siervos no son, sin embargo, esclavos, y por eso no se los puede asesinar ni mutilar legalmente por capricho. Es legal, en cambio —y en algunas zonas es lo habitual—, golpear a los siervos sin más. Cierto eclesiástico es famoso por su carácter de santo en parte porque jamás levantó la mano a sus sirvientes."
+    },
+    {
+     "caja" : "La Iglesia apoya la servidumbre",
+     "p" : [
+      "La Iglesia de 1220 no considera malo tener siervos. Incluso la mayoría de los eclesiásticos considera moralmente aceptable la esclavitud, siempre que los amos se mantengan dentro de ciertos límites de conducta. La servidumbre, que es mejor que la esclavitud, cuenta con el apoyo activo de la Iglesia."
+     ]
+    },
+    {
+     "p" : "Los siervos deben a su señor renta, trabajos semanales y trabajos de favor. La renta es tradicionalmente un dinero por acre al año, pero puede ser mucho más alta. Los trabajos semanales de un siervo suelen expresarse como un cierto número de días por semana, pero estos «días» se miden generalmente desde la salida del sol hasta el mediodía. Muchos siervos trabajan cuatro o cinco de estos «días» para sus señores, aunque en algunas zonas trabajan tan solo dos y pagan rentas más altas. Esto es corriente, por ejemplo, en las tierras donde se gana dinero criando ovejas, de modo que el señor apenas necesita más mano de obra agrícola."
+    },
+    {
+     "p" : "En algunos señoríos los campesinos pagan una cuota anual para quedar exentos del trabajo semanal durante un año. Esto se llama censum. Que el censum resulte deseable depende de su precio. En algunos señoríos los campesinos ricos lo aceptan de buen grado, mientras que en otros el tribunal del señorío lo emplea como castigo para quienes trabajan mal o con tardanza."
+    },
+    {
+     "p" : "Los trabajos de favor son días añadidos que, en teoría, se cumplen por amor al señor. El señor, por tradición, suele alimentar a sus trabajadores durante los trabajos de favor. La mayoría de los siervos deben más trabajo semanal o de favor durante la época de la cosecha (agosto y septiembre) que durante el resto del año."
+    },
+    {
+     "p" : "Técnicamente, ningún siervo puede poseer nada: no es dueño de su trabajo y, por lo tanto, no puede ser dueño del fruto de su trabajo. En la práctica, en la mayoría de las zonas los siervos pueden quedarse con parte de lo que producen. La mayor parte la pagan en rentas o multas a sus señores, pero con el tiempo pueden ahorrar dinero suficiente para librarse de algunos de los peores impuestos y cargas a los que se enfrentan."
+    },
+    {
+     "p" : "Como se indica en el Capítulo seis: Feudos señoriales, la posición de los campesinos aumenta a medida que crece la cantidad de tierra que arriendan a cambio de su trabajo. En general, los virgateros son más ricos que los bovateros, que son más ricos que los cottars. Hay, sin embargo, una excepción importante: los artesanos y comerciantes."
+    },
+    {
+     "p" : "Muchos artesanos son miembros de los famuli o tienen pequeñas parcelas de tierra alrededor de sus casas y deben poco o ningún servicio de villano. Molineros, herreros y prebostes son ejemplos de hombres que viven con más holgura que la mayoría de los villanos, pero tienen poca tierra y por eso deben solo servicios de villano menores. Los más inusuales de estos hombres son los ministeriales que se encuentran en algunos ducados alemanes. Estos villanos son caballeros que pagan su sustento con servicio militar. En las zonas de la esfera de influencia normanda se considera impropio armar caballeros a los siervos sin liberarlos antes."
+    },
+    {
+     "c" : "Semilibres"
+    },
+    {
+     "p" : "Un campesino semilibre es una persona libre, hombre o mujer, como se describe más adelante, que ha aceptado el arriendo de tierra de villano de un señor y por tanto debe servicios de villano. Los campesinos semilibres son a veces lo bastante ricos para pagar a un jornalero que cumpla por ellos sus servicios de villano. Un campesino semilibre queda exento de los impuestos y servicios no agrícolas, como un campesino libre."
+    },
+    {
+     "c" : "Campesinos libres"
+    },
+    {
+     "p" : "Un hombre libre o una mujer libre es, en este caso, un trabajador agrícola que no debe servicio al señor por la tierra. La libertad respecto al servicio rara vez es absoluta; la naturaleza exacta de la libertad varía según la costumbre del señorío. Esto significa que en algunas zonas, por ejemplo, los hombres libres siguen estando obligados a actuar como jurados, a formar parte de la leva militar o a supervisar a los trabajadores no libres durante la cosecha. Estas obligaciones varían no solo entre señoríos vecinos, sino entre los hombres libres de un mismo señorío. Muchos campesinos libres deben cada año, en noviembre, una pequeña cuota a la Iglesia, llamada church-scot. Un arrendatario libre puede, en teoría, abandonar su granja en cualquier momento dejando de pagar la renta, pero esto suele dejarlo en la pobreza."
+    },
+    {
+     "p" : "Los hijos de padres libres también son libres. Una persona libre que se casa con una servil hace libre a su cónyuge mientras dure el matrimonio, aunque ella vuelve a su condición servil a la muerte de la pareja o si se separan. Los hijos de una unión así son, normalmente, libres, aunque las costumbres varían. Un campesino libre debe pagar una multa por liberar a su cónyuge mediante el matrimonio, y por lo general puede pactar una multa más alta para asegurarse de que su pareja no vuelva a la condición servil cuando el matrimonio termine."
+    },
+    {
+     "p" : "Los campesinos libres son menos del diez por ciento de la población de la mayoría de los señoríos, pero en algunos señoríos todos los campesinos son libres. Esto es especialmente frecuente en las tierras roturadas y en las ciudades de nueva fundación, donde se ofrece la libertad a los hombres a cambio de su sudor y sus sueldos. Los campesinos libres son más comunes en los señoríos reales, y más en los señoríos seculares que en los eclesiásticos. Esto se debe a que liberar a los villanos es una forma habitual de caridad entre los gobernantes seculares, sobre todo en sus testamentos, pero el derecho canónico prohíbe a los eclesiásticos liberar villanos."
+    }
+   ]
+  },
+  {
+   "pags" : "89-91",
+   "bloques" : [
+    {
+     "c" : "Cargos para villanos"
+    },
+    {
+     "p" : "El menos deseable, y sin embargo el más lucrativo, de los cargos oficiales de un señorío es el de preboste. El preboste es responsable de la supervisión directa del trabajo diario de los villanos del señorío. También es responsable de asegurarse de que cada villano cumpla sus días de trabajo o, si no, de denunciarlo al alguacil. El preboste suele nombrarse cada año por san Miguel (Michaelmas, 29 de septiembre, justo después de la cosecha), aunque algunos prebostes son renombrados año tras año durante décadas."
+    },
+    {
+     "p" : "Los prebostes, en la mayoría de las zonas, deben ser villanos. En muchos tribunales se toma como prueba de que un campesino es siervo y no libre el haber servido como preboste. Lo normal es que los villanos elijan al preboste en el tribunal del señorío, entre los villanos que tienen las mayores propiedades de tierra del señorío. El señor o su mayordomo pueden vetar su elección. Los villanos que se ausentan del tribunal del señorío pueden encontrarse con que se les ha dado el cargo en su ausencia."
+    },
+    {
+     "p" : "A mucha gente no le gusta ser preboste por tres razones principales. El preboste es responsable económicamente de cualquier fallo en la administración del señorío que le correspondiera evitar. Puede ser multado si la gente esquiva el trabajo o roba, o si el equipo se rompe por estar mal mantenido, a menos que pueda multar a otra persona por la falta. El preboste, como quien hace cumplir lo que se debe al señor, es la persona que se asegura de que el resto de su comunidad no tome atajos al trabajar. Como resultado, se le odia por las molestias añadidas que causa y por los pequeños hurtos de tiempo y de material que impide. Por último, ser preboste le quita al villano tiempo del trabajo que podría hacer por su cuenta durante la época de la cosecha."
+    },
+    {
+     "p" : "El cargo es tan impopular que en algunos señoríos hay tierra reservada expresamente para pagar al preboste. En otros señoríos todos los villanos principales pagan una cuota para no tener que tener preboste en absoluto. Esta cuota llega en algunos lugares a un sueldo por cabeza al año. En otros lugares, una persona elegida preboste puede pagar una multa considerable para obligar al tribunal del señorío a escoger a otro."
+    },
+    {
+     "p" : "Los prebostes obtienen riqueza de cinco fuentes. A la mayoría se les perdona toda la renta, o parte de ella. A los prebostes se les suele pagar un pequeño salario: por lo general el doble de lo que se paga a los demás peones, y durante todo el año en lugar de solo en los períodos de cosecha. Este salario se da a veces en grano de la reserva señorial, y puede aumentar con el derecho a ser alimentado por el señor, bien durante todo el año, bien durante las épocas de siembra y de siega. Los prebostes quedan eximidos de muchos servicios al señor, lo que les da tiempo extra para sus propios cultivos y oficios, salvo en la cosecha y la siembra. A los prebostes, como ya se ha dicho, se les puede conceder el uso de ciertas tierras durante su mandato. La última fuente de riqueza de los prebostes es la corrupción, y la mayoría de los villanos consideran que la corrupción entre los prebostes está muy extendida."
+    },
+    {
+     "p" : "Es la corrupción de los prebostes lo que hace necesarias las minuciosas auditorías anuales que preparan las cuentas para el mayordomo. Los prebostes tienen una enorme oportunidad de aceptar sobornos por favores indemostrables, como el derecho a terminar antes el trabajo o a que se les asigne la parte fácil de la siega del heno. También tienen muchas ocasiones de robar directamente al señor. En cualquier caso, un preboste debe al señor cualquier bien o servicio que no se haya cobrado o saldado durante su mandato."
+    },
+    {
+     "p" : "Hay muchos otros cargos para los que el tribunal del señorío elige a villanos. El más importante de ellos es el de messor (o bedel), que suele acumularse con el de hayward. El bedel actúa como brazo ejecutor del preboste. Aplica las costumbres del señorío, cita a la gente ante el tribunal, cobra las multas y avisa a la gente de que se le reclamarán servicios y tallas. El hayward es el supervisor de los trabajadores de la cosecha y el guardián de lo cosechado. También es el encargado de la salud de los pastos, por lo que es quien confisca el ganado extraviado. Al hayward se le paga, como al preboste, con una reducción de su renta, la exención de servicios, el uso de prado reservado y la comida a costa del señor en la época de la cosecha. A veces se le da también grano de siembra gratis. Los haywards suelen tener tierras menos sustanciales que los prebostes, por lo que su recompensa efectiva por el cargo es menor."
+    },
+    {
+     "p" : "Otros cargos menores son el de woodward, que cuida las plantaciones del señor, el de guarda forestal, que cuida el bosque de caza del señor, y el de vaquero. En Anglia Oriental hay campesinos encargados del mantenimiento de los diques. En algunos señoríos el señor nombra a los aradores y estos viven como sus oficiales, aunque en la mayoría de los lugares los aradores de un señor son simplemente famuli. Los catadores de cerveza, que se aseguran de que la cerveza elaborada en el señorío tenga calidad suficiente para venderse, suelen ser mujeres."
+    },
+    {
+     "c" : "Oficiales"
+    },
+    {
+     "p" : "Los oficiales de un señorío ocupan puestos de confianza del señor y administran los asuntos del señorío. Hay una gran confusión de oficiales señoriales. Los mismos títulos se usan en señoríos vecinos para trabajos distintos, y los títulos de un mismo señorío pueden cambiar con el tiempo sin que varíe de forma apreciable la carga de trabajo del oficial. Por regla general, sin embargo, hay dos hombres libres de gran importancia para el funcionamiento del señorío."
+    },
+    {
+     "p" : "El mayordomo, o senescal, es el representante del señor en el señorío. Debe actuar en lugar del señor en los tribunales señoriales y rendir cuentas cada año de los asuntos del feudo, hasta el último huevo. Algunos mayordomos se eligen entre los hombres libres destacados del feudo y, cuando se hace así, el cargo rota para limitar la corrupción. Otros mayordomos pertenecen a la clase profesional de administradores de fincas que empieza a formarse. Suelen ser hombres libres con cierta educación. El cargo de mayordomo es, por ejemplo, un empleo que a menudo toman los hijos menores o ilegítimos de nobles menores que no desean entrar en el sacerdocio."
+    },
+    {
+     "p" : "El mayordomo es el amo de todos los demás sirvientes señoriales del feudo y se le paga muy bien por sus servicios. El pago varía según el tamaño de la finca: desde media libra al año para un hombre libre en un señorío, hasta veinte libras al año para los mayordomos que se mantienen como caballeros, y a vastas concesiones de tierra para quienes actúan como mayordomos de reyes."
+    },
+    {
+     "p" : "El alguacil (o bedel, o sargento) es quien controla el funcionamiento diario del señorío, por medio del preboste. Un alguacil puede ser responsable de un puñado de señoríos, si forman un grupo compacto y es fácil viajar entre ellos. El alguacil responde dos veces al año ante el mayordomo y debe rendir cuentas detalladas de las finanzas del señorío. Los alguaciles son casi siempre hombres libres que viven cerca del señorío y, en la mayoría de los lugares, tienen derecho a vivir en la casa señorial. Los alguaciles son, más que cualquier otro oficial señorial, los más propensos a ser atacados por campesinos agraviados."
+    },
+    {
+     "p" : "Los alguaciles son ricos, para ser campesinos. Un alguacil cobra aproximadamente diez sueldos al año en los feudos más pequeños, aunque esta cantidad puede subir hasta seis libras para los alguaciles que manejan territorios grandes y difíciles para sus amos. Los alguaciles son conocidos por su corrupción, entre otras cosas por no hacer cumplir las leyes y por distorsionar la costumbre para obtener más servicios o dinero de los campesinos."
+    },
+    {
+     "p" : "El término «bailie» se usa en el norte de Francia para describir a un oficial con un papel similar al de un sheriff inglés, y este título suele anglicanizarse como «bailiff». Se trata, sin embargo, de papeles distintos."
+    }
+   ],
+   "n" : "Oficios y oficiales del señorío",
+   "id" : "c-oficios"
+  },
+  {
+   "id" : "c-vida",
+   "n" : "Nivel de vida: casa, comida y lealtad",
+   "bloques" : [
+    {
+     "h" : "Nivel de vida"
+    },
+    {
+     "p" : "El nivel de vida de los campesinos se ve muy afectado por la cercanía de las ciudades. En las zonas donde huir del señorío es viable, los niveles son más altos. A medida que mejoran las condiciones de vida en las ciudades, mejoran también las de las áreas rurales que las rodean. Las secciones siguientes describen con mayor exactitud los señoríos que están a más de dos días de una ciudad importante."
+    },
+    {
+     "c" : "Vivienda"
+    },
+    {
+     "p" : "Muchas casas campesinas tienen una sola habitación. Los campesinos más ricos pueden, sin embargo, tener una alcoba, una despensa, una buttery (un cuarto donde se guarda la bebida alcohólica, no la mantequilla) y una cocina aparte. Muchas casas campesinas contienen un establo, una habitación donde se encierra a los animales."
+    },
+    {
+     "p" : "Las casas campesinas se construyen normalmente levantando un armazón, que sostiene una viga cumbrera, y usando después el entramado de varas y barro para hacer los muros. El armazón, llamado crujía, abarca por lo general una superficie de 15 pies de lado. La casa media tiene dos crujías, aunque varían entre una y cinco, según la riqueza del constructor o la obligación del arrendatario."
+    },
+    {
+     "p" : "El entramado de varas y barro (wattle and daub) es una técnica para levantar muros. Se teje una trama de ramitas que sirve de núcleo del muro. Esta se enluce con capas de barro, o de barro mezclado con paja. Se deja que el muro se seque al sol y a menudo se encala para ahuyentar a las alimañas. Las partes de piedra son raras en las casas campesinas. Las casas de entramado de varas y barro son frágiles: los ladrones las asaltan con regularidad abriéndose paso, literalmente, a golpes por sus muros."
+    },
+    {
+     "p" : "Las casas campesinas suelen cubrirse con paja o con tejas de madera. La paja se obtiene de la paja de los cereales, que es un subproducto de la cosecha de grano. Se considera que la paja de centeno es superior a la de trigo para este fin. En algunas zonas se usan cañas en lugar de paja, porque dan los tejados más duraderos. Los tejados de paja suelen construirse con una pendiente mayor que los de tejas, porque así el agua escurre más deprisa."
+    },
+    {
+     "p" : "Los tejados de paja aíslan bien, pero son ligeramente permeables, por lo que muchos campesinos no tienen chimenea. El humo de sus fuegos asciende a través de la paja y reduce las plagas de insectos. Los tejados de paja son difíciles de apagar una vez que han prendido, sin embargo, y en algunas ciudades se prohíben los tejados nuevos de paja. En Londres, los tejados de paja llevan ahora una capa de yeso por la cara interior, que actúa como retardante del fuego. En otras zonas la paja se asienta sobre una capa de césped, lo que mejora sus propiedades aislantes."
+    },
+    {
+     "caja" : "Semilla de historia: los rollos",
+     "p" : [
+      "Los registros del tribunal del señorío se guardan en rollos de pergamino, y las decisiones especiales se cosen a los rollos. Un campesino que pudiera manipular los rollos, cosiendo un fallo que indicara que él es personalmente libre y solo actúa como villano porque tiene tierra de villano, podría obtener una ventaja sustancial. El principal obstáculo es que el rollo está custodiado y que el villano es analfabeto.",
+      "Un villano presenta a los magi un plan para modificar el rollo. Tiene algo de dinero de un delito, que no puede gastar en público, y lo ofrece a cambio de la ayuda de alguien que sepa escribir en latín. Los magi, al considerar su plan, podrían darle la carta gratis, siempre que él añada también a los rollos otro documento que les favorezca. También podrían darle una ayuda mayor, pues sería embarazoso para ellos que lo atraparan antes de haber hecho las dos adiciones al rollo."
+     ]
+    },
+    {
+     "p" : "La mayoría de las casas campesinas carecen de lujos. El suelo suele ser de tierra apisonada, cubierta de paja. Hay una mesa, unos pocos taburetes y un arcón para la ropa. Algunos campesinos tienen armazones de cama, mientras que otros duermen sobre sacos de paja o de retales de lana. Algunos prefieren dormir en desvanes a los que se sube con una escalera. Los campesinos más ricos tienen más muebles."
+    },
+    {
+     "c" : "Comida y bebida"
+    },
+    {
+     "p" : "El alimento principal de los campesinos es el pan. A veces se hace con trigo, pero en muchas zonas el trigo se cultiva sobre todo para pagar la renta del señor o para vender. Los panes de centeno y de cebada son corrientes. Incluso en las zonas donde los campesinos consumen trigo, su pan suele hacerse de morcajo. El morcajo es una mezcla de la clase más baja del cereal principal del señorío (normalmente trigo o cebada) con algún alimento más barato. Suele ser centeno, pero puede ser cebada o incluso habas."
+    },
+    {
+     "p" : "El segundo alimento básico de los campesinos es el potaje, que es una sopa o un guiso que se hace hirviendo juntas cosas diversas. En muchos lugares el potaje se hace simplemente con copos de avena, pero la cebada, los guisantes y las lentejas son habituales en los potajes, igual que las verduras de huerto, las hierbas y los restos de carne. Las comidas de potaje son más baratas que las de pan porque están exentas de los gastos de molienda y de cocción. El potaje es además una manera más saciante de cocinar cantidades limitadas de grano, porque los potajes ganan volumen con la paja sin aventar que llevan y contienen mucha más agua que el pan."
+    },
+    {
+     "p" : "La carne es escasa en la dieta campesina. Se añade en ocasiones especiales, como las fiestas religiosas y los banquetes tradicionales que ofrece el señor para celebrar el final de la siembra o del plantío. La dieta puede completarse con más carne cazando furtivamente pequeñas piezas, que es uno de los delitos más populares de Europa Mítica. También se añade pescado a la dieta en las zonas donde es fácil conseguirlo. La grasa es igualmente escasa en la dieta campesina."
+    },
+    {
+     "p" : "Hay una línea aproximada que cruza el centro de Europa: al norte de ella los campesinos beben cerveza y al sur beben vino. Ninguno de los dos es, sin embargo, especialmente fuerte. En la mitad de los señoríos de Inglaterra no se da a los famuli ración de cerveza, y beben agua. En la mayoría de los lugares se considera que esto no es seguro. En zonas limitadas la sidra es más común que la cerveza o el vino."
+    },
+    {
+     "p" : "La cerveza es vital para la economía de muchos señoríos. Es una fuente de alimento que se conserva bien y que, a diferencia del pan, está libre de los impuestos del señor. La mayoría de los señoríos tienen catadores de cerveza, que son oficiales menores del tribunal del señorío y velan por que la cerveza no esté demasiado aguada. La mayor parte de la elaboración de cerveza la hacen las mujeres. Las viudas se dedican a veces a este oficio para completar sus ingresos."
+    },
+    {
+     "p" : [
+      "Los campesinos de Europa Mítica no están obligados a ser leales a su señor. La mayoría nunca han visto a su señor y solo ven a su mayordomo dos veces al año. Algunos señores, que tienen la cabeza llena de cuentos poéticos, creen que sus campesinos se sientan en sus chozas bendiciendo a su señor por su caridad y cumplen los trabajos de favor porque quieren tanto a su señor. En Europa Mítica, a menos que tu compañía decida otra cosa, esto es simplemente ingenuo. Los campesinos pueden ser felices o desdichados por las acciones de sus señores, pero nunca son leales a desconocidos. Los campesinos que tratan con sus señores pueden desarrollar un vínculo personal de lealtad, pero es raro.",
+      "Los jugadores acostumbrados a los videojuegos pueden pensar que bajar los impuestos debería hacer más manejables a los campesinos, porque es una mecánica de juego corriente. En Europa Mítica no funciona bien, sin embargo, salvo a muy corto plazo. Los campesinos, cuando se hacen lo bastante ricos para tener tiempo libre, lo emplean en organizarse políticamente. En lugar de acomodarse a sus logros, los villanos ricos se vuelven cada vez más inquietos políticamente. Esto es especialmente cierto si las ciudades cercanas ofrecen mayor libertad personal y un nivel de vida más alto.",
+      "Los criados militares de la casa —la mesnada— son una excepción a la idea de que no se espera lealtad de los sirvientes. Como caballeros, se espera de ellos que sean leales a su señor, siempre que este mantenga su nivel de vida y su dignidad. La lealtad de la mesnada puede seguirse con el sistema que ofrece Covenants, página 38, o simplemente darse por fuerte mientras los tiempos son buenos y menos firme en la dificultad. Los personajes pueden tomar Virtudes y Defectos para cambiar la lealtad de sus subordinados."
+     ],
+     "caja" : "Lealtad campesina"
+    },
+    {
+     "caja" : "Lealtad de la comunidad",
+     "p" : [
+      "Los magi pueden evitar que sus campesinos ricos se inquieten ofreciéndoles un trato mejor que el de la carta real de la ciudad más cercana. Estos campesinos no se vuelven leales a los magi, que probablemente seguirán siendo desconocidos a causa del Don. Pueden, sin embargo, ser leales a la comunidad que los magi crean y gobiernan, o al representante de la comunidad si lo conocen personalmente. Muchos campesinos apoyan a las alianzas simplemente por interés propio. Cuando los magi intentan desarrollar comunidades con niveles de vida muy altos, esto genera resistencia entre los nobles y eclesiásticos vecinos, lo que ofrece oportunidades para historias."
+     ]
+    },
+    {
+     "caja" : "Huida y rebelión",
+     "p" : [
+      "El mecanismo de lealtad que ofrece Covenants, a partir de la página 36, es adecuado para organizaciones de magi, tal vez con algún noble ocasional como par o servidor, que están algo alejadas del resto del mundo. Las reglas de Covenants son adecuadas para las grandes casas de nobles de alto rango, pero no funcionan tan bien para modelar las relaciones de los nobles menores con sus campesinos agrícolas. A los nobles les faltan los medios o la capacidad para proporcionar muchos de los factores que hacen leales a las alianzas, y además carecen de la capacidad de represalia mágica. En su favor, sin embargo, tampoco sufren las penalizaciones sociales del Don.",
+      "Un campesino huye de la tierra cuando le parece que tiene mejores perspectivas en otra parte. Esta decisión puede basarse en factores individuales, como el miedo a ser castigado por un delito concreto, o en factores más amplios, como los rumores de guerra. La presencia de grandes ciudades hace mucho más fácil que los campesinos decidan huir, igual que las historias de huidas con éxito que los viajeros llevan a su aldea con mensajes de quienes se marcharon.",
+      "Los campesinos se rebelan cuando sienten que no tienen otra opción. Las rebeliones son raras, porque suelen acabar mal, con los cabecillas rebeldes condenados a muerte. Esto ocurre a pesar de las leyes que impiden que los nobles menores usurpen la justicia mortal del rey. Sin llegar a la rebelión armada, algunos campesinos optan —como grupo— por negarse a trabajar. A estos villanos se los puede desahuciar y sustituir, pero esto resulta caro para su señor, y este inconveniente lleva a veces a un cambio en su política."
+     ]
+    },
+    {
+     "p" : [
+      "Los jugadores pueden preferir un enfoque más folclórico de la lealtad campesina. En muchas baladas, Dios señala el reinado de un buen rey con cosechas fértiles, mientras que el reinado de un mal rey se ve asolado por la hambruna. De manera similar, si los personajes jugadores son virtuosos y tienen éxito, Dios eleva el nivel de vida de los campesinos en la zona de influencia de la alianza. Los campesinos lo notan y se lo atribuyen a los magi. Esto genera lealtad de la comunidad.",
+      "Las compañías que usan este sistema eligen buenas cosechas en lugar de hacer la tirada anual que pide el sistema de la Libra Mítica (véase Covenants). Como alternativa, los personajes campesinos de las tierras de la alianza, cuando aparecen en las historias, pueden retratarse siempre como felices y ricos. Este sistema no se usa en el resto del capítulo."
+     ],
+     "caja" : "Nada crece para los malvados"
+    }
+   ],
+   "pags" : "91-93"
+  },
+  {
+   "n" : "Pecados de mejora (1): diezmos, rentas y descanso",
+   "id" : "c-pecados1",
+   "pags" : "93-95",
+   "bloques" : [
+    {
+     "h" : "Mejora del nivel de vida"
+    },
+    {
+     "p" : "Un manual para altos eclesiásticos y administradores de fincas enumera los pecados descritos en las secciones siguientes como populares entre los campesinos que buscan aumentar su riqueza material a riesgo de sus almas. Los personajes que cometan cualquiera de estos pecados serán sustancialmente más ricos que sus vecinos más piadosos, pero la piedad costosa es rara en las familias campesinas."
+    },
+    {
+     "c" : "Pagar el diezmo de forma insuficiente"
+    },
+    {
+     "p" : "Una décima parte de todo lo que una persona obtiene debe entregarse a la Iglesia. Dejando aparte las teorías teológicas que limitarían el diezmo al aumento natural de plantas y animales, toda persona debe diezmo, por todo lo que tenga valor, siempre. Se da por supuesto que toda persona miente sobre su diezmo y defrauda a la Iglesia. El mortuorio, un gravamen descrito en el Capítulo seis: Feudos señoriales, se cobra siempre a los moribundos. Su función es arreglar las cuentas entre la Iglesia y el ladrón que está a punto de morir."
+    },
+    {
+     "p" : "Entre las justificaciones campesinas más comunes para pagar menos se cuentan descontar los gastos de recoger la cosecha antes de repartirla, pagar solo por el cultivo principal del campo y no diezmar los subproductos de la cosecha, como la paja, diezmar con la peor fruta o grano en lugar de con la mejor, pagar tarde, entregar el diezmo a una iglesia local en vez de a la iglesia asignada al señorío, o descontar de lo debido por tener un sacerdote de mala calidad."
+    },
+    {
+     "p" : "Los altos cargos de la Iglesia pueden, por misericordia, eximir del diezmo en circunstancias limitadas. Los mendigos, por ejemplo, deben diezmo por las limosnas que recogen. Quedan exentos del pago de las limosnas suficientes para no morir de hambre. Obsérvese que las excepciones nunca pueden concederse uno mismo."
+    },
+    {
+     "p" : "La Iglesia deja cierto margen en el cálculo de las exenciones del diezmo. A quienes creen que morirán de hambre si lo pagan solo se les puede obligar a hacerlo enviando hombres armados a arrestarlos y a embargar sus bienes. Esto resulta, de por sí, costoso, y por eso en algunos señoríos no se considera que merezca la pena. En otros, se piensa que la aplicación estricta es una obligación del señor para el mejoramiento espiritual del campesinado, y por eso se cobran de todos modos diezmos antieconómicos."
+    },
+    {
+     "p" : [
+      "Los campesinos que no pagan el diezmo están malditos. Es decir, sus sacerdotes los excomulgan. El uso extendido de la excomunión atrae demonios a la zona, que presienten una cosecha de almas fácil.",
+      "Un obispo cercano a la alianza ha pronunciado un anatema contra todos los de su sede que le han fallado en materia de diezmos. Como quienes tratan a sabiendas con un excomulgado quedan también excomulgados, ha dejado a gran número de almas fuera de la protección de la Iglesia. Diversas facciones rivales de demonios acuden en masa a su sede y causan problemas a los magi y entre sí. Los personajes pueden poner fin a esto logrando que el obispo levante su prohibición."
+     ],
+     "caja" : "Semilla de historia: Excomunión"
+    },
+    {
+     "caja" : "La economía del diezmo",
+     "p" : [
+      "El diezmo se traga en la práctica el veinte por ciento de los ingresos de la mayoría de los campesinos. Esto se debe a que el diezmo es el diez por ciento de la cosecha del campesino, y no el diez por ciento de lo que le queda una vez contados el grano de simiente para el año siguiente, los jornales de los labradores y los impuestos a su señor. En las zonas donde los rendimientos agrícolas son mayores, el diezmo es menos gravoso, pero en buena parte de Europa Mítica la tierra media rinde menos de cuatro fanegas de grano por cada fanega sembrada. Los señores laicos y los monasterios, como no se deben renta a sí mismos, cultivan a veces tierras aún más marginales que estas.",
+      "Por tradición, el diezmo se reparte de la siguiente manera. Una cuarta parte va al rector del señorío. Otra cuarta parte se destina al sustento de su coadjutor y de los demás sacerdotes. Otra se emplea en el mantenimiento del edificio de la iglesia. Por último, la cuarta parte restante se emplea en alimentar a los pobres. Muchas autoridades, incluso dentro de la Iglesia, afirman que en muchos lugares este sistema no se sigue en la práctica. Señalan las iglesias ruinosas de algunos señoríos y la falta de limosna para los pobres como señales de que los sacerdotes se quedan demasiado para sí.",
+      "Algunos demonios tratan de persuadir a los sacerdotes de que los monjes, al carecer de posesiones personales, son por ello pobres. Por tanto, no sería necesario que la Iglesia diera la última cuarta parte del diezmo a los pobres siervos. Los demonios argumentan que estos merecen menos, porque su trabajo es menos importante que la oración."
+     ]
+    },
+    {
+     "c" : "Pagar al señor menos de lo que se le debe"
+    },
+    {
+     "p" : "La forma más sencilla de que un campesino tenga más dinero es dar al señor menos de lo que se le debe. Esto es difícil donde las rentas son en metálico, pero relativamente sencillo en las zonas donde la renta se paga en especie. Entre las técnicas habituales están entregar al señor los pescados, las frutas o los huevos más pequeños, y el grano de peor calidad."
+    },
+    {
+     "p" : "Una práctica considerada especialmente perniciosa se da cerca de algunas de las capitales de Europa Mítica. Los campesinos de un señor se niegan a la vez a pagar sus impuestos. Esto pone su modo de vida como rehén. Esta táctica por lo general solo funciona si el señor no puede recurrir a la fuerza, por ejemplo si está muy endeudado o necesita el dinero para pagar el escudaje del rey."
+    },
+    {
+     "p" : [
+      "En la forma clásica de retención de impuestos por los campesinos (la que más alarma causa entre los autores de los manuales de administración de fincas), un grupo de campesinos envía una delegación a la capital para contratar a un abogado. Le entregan el dinero que deben a su señor para que argumente contra él ante un tribunal. Si los campesinos ganan, no han perdido nada: los honorarios del abogado son menores que el flujo continuo de pagos que el señor podría exigirles de otro modo. Si gana el señor, de todos modos ha sufrido un gran gasto y una gran perturbación para su servicio doméstico si no tenía dinero en reserva, y es improbable que logre cobrar la cantidad completa que sus campesinos le deben.",
+      "Los personajes se ven implicados porque quien portaba el mensaje de los campesinos es un redcap. Cuando el redcap aparece muerto, los personajes deben determinar quién es el responsable y adónde ha ido a parar el dinero."
+     ],
+     "caja" : "Semilla de historia: Abogados y dinero"
+    },
+    {
+     "c" : "Pagar al señor solo lo que se le debe"
+    },
+    {
+     "p" : "Si un señor recibe solo lo que se le debe por costumbre y por ley, y esto lo lleva a una vida inferior a la que disfrutan sus iguales, es deber moral de sus campesinos darle más. El señor, técnicamente, es dueño de todo lo que ellos poseen de todos modos. Véase el concepto de talla en el Capítulo seis: Feudos señoriales para más detalles."
+    },
+    {
+     "caja" : "Semilla de historia: Salvar una aldea, o ahorrar para una aldea",
+     "p" : [
+      "El señor de una aldea cercana se casa por segunda vez. Exige a los campesinos un impuesto extra para poder dar el tipo de banquete que requiere su nuevo suegro, que es barón. Este impuesto extra empobrecerá la aldea. Los personajes pueden impedirlo, o fomentarlo, para encontrar formas de beneficiarse de la codicia del señor y del sufrimiento de los campesinos.",
+      "Los personajes pueden tratar de impedir que se recaude el impuesto. Pueden hacerlo saboteando el matrimonio. Es difícil, pero no imposible, pues aunque el señor no suele residir en el señorío, estará allí unas semanas antes de que se celebren las nupcias.",
+      "Los personajes pueden, en cambio, animar al noble a empobrecer a su gente. Pueden hacerlo ofreciendo, por medio de intermediarios, delicias y entretenimientos raros y costosos para el banquete. Esto deja a los aldeanos y al señor expuestos a la influencia financiera de la alianza. Permite a la alianza atraer a los artesanos del señorío, e incluso puede dejar la aldea tan al límite que el señor aceptaría una oferta en metálico por ella, o el papel de noble domesticado."
+     ]
+    },
+    {
+     "c" : "No descansar en los días santos"
+    },
+    {
+     "p" : "Abstenerse de trabajar en sabbat y en los días santos de la Iglesia no es un privilegio, sino un deber. Los días santos en los que se prohíbe trabajar a un campesino ocupan en teoría alrededor de una cuarta parte del año. Esto es tan antieconómico que ningún señor del señorío lo respeta, y todos los siervos trabajan en los días santos menores. Se espera que los campesinos que sí se abstienen de trabajar en un día santo recuperen el día debido al señor con su tiempo libre. Igualmente, se considera malo asistir solo a la misa del oficio (por ejemplo, esperando fuera de la iglesia con otros para hacer negocios hasta el momento de la misa, entrando entonces a toda prisa y marchándose de nuevo en cuanto acaba). Reunirse después de la iglesia para beber y bailar se considera asimismo pecaminoso, pero es habitual."
+    },
+    {
+     "c" : "Perjurio en favor de los señores"
+    },
+    {
+     "p" : "Muchos campesinos, como forma de mejorar su bienestar económico, se sienten tentados de mentir en los litigios judiciales en favor de su señor. Esto es especialmente frecuente en las disputas de lindes. Mentir en favor del propio señor en la corte real es una de las formas más rápidas de ganar dinero fácil."
+    },
+    {
+     "p" : [
+      "Un campesino huye a la alianza en busca de protección. Su señor le pidió, junto con un grupo de compurgadores, que mintiera sobre la propiedad de una parcela en disputa. Algunos de los otros que actuaron como testigos han desaparecido, y el campesino cree que los han asesinado. No sabe si su señor los mandó matar para asegurarse de que no puedan decir la verdad a la corte real, o si fue la parte agraviada la que llevó a cabo los asesinatos, como venganza. En verdad es mucho peor que eso: un demonio está asesinando a miembros de ambos bandos de la disputa, con la esperanza de provocar una guerra regional."
+     ],
+     "caja" : "Semilla de historia: Mentir por el señor"
+    },
+    {
+     "c" : "Robar a los vecinos"
+    },
+    {
+     "p" : "Los dos hurtos más comunes en Europa Mítica son los de leña y los de ganado. El ganado robado es relativamente fácil de ocultar, porque todas las ovejas se parecen una vez desolladas. La leña robada es aún más fácil de ocultar: la madera se parece a otra madera y la prueba, literalmente, se esfuma en humo. Los campos comunales ofrecen muchas otras oportunidades de robo. Entre ellas, mover los mojones, arar sin atender a ellos y segar de más, de modo que la guadaña corte un poco de la cosecha del vecino."
+    },
+    {
+     "p" : [
+      "Robar a los vecinos se considera especialmente abyecto si el vecino es frágil, pero esto detiene a pocas personas de inclinaciones criminales, pues los ancianos son víctimas muy fáciles. La alianza ha comprado sin saberlo un burro robado a un anciano que murió cuando el animal lo derribó a coces. Lo robó un vecino cuando el burro salió de su establo después, en busca de hierba. Este animal, por haber causado una muerte, debería entregarse a la Iglesia. En teoría el precio de su venta se emplearía para mantener a los parientes del muerto, pero en la práctica es solo otro impuesto.",
+      "El burro deodand contiene un poco del fantasma del muerto. El fragmento de su espíritu que reside en el deodand está furioso por su muerte. Puede transformar al animal que lo alberga en una criatura espectral similar a un centauro, con los cuartos traseros de un burro. Usa sus poderes para causar problemas en la zona donde se lo tiene, hasta que se entrega a la Iglesia o se lo destruye."
+     ],
+     "caja" : "Semilla de historia: El burro deodand"
+    },
+    {
+     "c" : "Cambiar de sacerdote sin permiso, o descontar el diezmo por sus defectos"
+    },
+    {
+     "p" : "Algunos sacerdotes sin escrúpulos permiten a sus fieles pagar un diezmo incompleto. Esto lleva a los campesinos al pecado y los anima a buscar el sacerdote que les ofrezca las mejores condiciones respecto a su diezmo y demás obligaciones. A los campesinos medievales no se les permite elegir quiénes han de ser sus sacerdotes. Están obligados a aceptar el cuidado de sus almas por la persona que les haya asignado el obispo, sea cual sea su competencia o su piedad."
+    },
+    {
+     "p" : "Incluso un sacerdote local herético debe ser juzgado y destituido por el obispo, no juzgado por laicos. Algunos campesinos lo ignoran y descuentan una multa de su diezmo por las cosas que hace su sacerdote y que están seguros de que son pecados. Esto es inaceptable para la Iglesia. La Iglesia ha dictado, sin embargo, algunas resoluciones que permiten a los feligreses desatender a sus sacerdotes. La más significativa, para la vida diaria de los campesinos, es que se les ordena no asistir a los oficios de los sacerdotes que viven como si estuvieran casados. Aun así, siguen obligados a diezmar en tales casos, aunque la mayoría lo hace con tacañería."
+    },
+    {
+     "caja" : "Semilla de historia: La amante del obispo",
+     "p" : [
+      "Hay un cuento popular sobre la compañera de hogar de un sacerdote que oyó que el obispo iba de camino a reprender a su pareja por vivir con una mujer. Se dice que llenó una cesta de cosas buenas de comer y tomó un atajo por el bosque. Al alcanzar la comitiva del obispo antes de que llegara al pueblo, le preguntaron quién era y adónde iba, sola en el bosque. Ella respondió que llevaba comida a la amante del obispo, de quien había oído que estaba embarazada. El obispo, mortificado por la vergüenza, regresó a su casa.",
+      "Un obispo en buenos términos con el Orden, o al menos en términos neutros, se ha puesto en contacto con la alianza y le pide ayuda. Es el obispo del cuento. Lo extraño, para él, es que en realidad no tiene ninguna amante, y sin embargo todos los que se cruza parecen creer que sí. Su casa tiene una habitación para ella, con una decoración escogida por ella, y ropa que ella parece haber desechado para que la laven las criadas. Una de sus habitaciones se ha convertido en cuarto de niños, y entre una visita y otra alguien la va llenando de muebles y juguetes. No sabe si es algún truco mundano urdido para volverlo loco, si la compañera del sacerdote hizo un trato con los feéricos del bosque, o si lo atormentan los demonios."
+     ]
+    },
+    {
+     "p" : [
+      "En algunas partes de Europa Mítica, quien vive más de un año en las tierras de un señor y carece de prueba escrita de que es libre es automáticamente un villano. Esto puede causar problemas a una alianza que oculta su condición mágica, pues significa que todos los sirvientes de la alianza, e incluso los propios magi, son legalmente propiedad del barón local. Aunque el barón no intente hacer valer su reclamación y obligar a los magi a empuñar el arado, considera que tiene derecho a un pago considerable a cambio de su manumisión."
+     ],
+     "caja" : "Semilla de historia: Reclamar la alianza"
+    }
+   ]
+  },
+  {
+   "n" : "Pecados de mejora (2): hijos, vejez, huida y pobres",
+   "id" : "c-pecados2",
+   "pags" : "95-97",
+   "bloques" : [
+    {
+     "c" : "Abstinencia sexual"
+    },
+    {
+     "p" : "Muchos campesinos limitan el tamaño de su familia mediante la abstinencia o la anticoncepción. Esto es un pecado porque priva al señor de la prole del campesino y reduce el tamaño de la familia disponible para sostener al campesino en su vejez. Los campesinos ancianos sin sustento se convierten en una carga para la economía del señorío o de la Iglesia, de modo que no tener hijos suficientes se considera antisocial."
+    },
+    {
+     "p" : [
+      "Muchas madres de hijos ilegítimos, o de hijos de familias demasiado numerosas, dejan a sus bebés expuestos en lo salvaje, consoladas por la idea de que los feéricos se los llevarán y los criarán. La ausencia de cadáveres en los lugares tradicionales donde se abandona a los niños refuerza esa esperanza.",
+      "Cada lugar tiene su propia explicación. En algunos, los niños son llevados y criados por feéricos, o entregados a madres que desean hijos y no pueden tenerlos. En otros, los feéricos u otros depredadores devoran a los niños. En Transilvania y en los Alpes, estos lugares están vigilados por magi, que descubren que una proporción sorprendente de estos niños tiene el Don. Incluso quienes no lo tienen se convierten en servidores muy leales de las comunidades secretas que los salvaron de la muerte.",
+      "En esta semilla de historia, un noble cuyo hijo ha muerto en la cruzada necesita desesperadamente un heredero. Sabe que tiene un hijo bastardo y lo busca, solo para descubrir que su madre lo abandonó en la Roca de los Expósitos, un lugar feérico cercano a su aldea. Pide a los magi que encuentren a su hijo y lo devuelvan a casa. Quizá se lo hayan llevado los feéricos. Quizá ahora sea un sirviente de la alianza. Quizá los personajes puedan limitarse a escoger a un sirviente adecuado y afirmar que es el hijo perdido que regresa. Si colocan a un falso, con el tiempo regresará el hijo pródigo, lleno de poder feérico y de ganas de travesuras."
+     ],
+     "caja" : "Semilla de historia: Regalo a los feéricos"
+    },
+    {
+     "c" : "Trabajar en la vejez"
+    },
+    {
+     "p" : "Las personas ancianas que trabajan se consideran avariciosas. En cambio, la sociedad espera que cedan sus tierras a sus hijos. En muchos señoríos es costumbre, antes de traspasar la tierra, coser al rollo señorial un contrato escrito. En él se establece con precisión cuánto puede esperar cada año la persona retirada, en grano, queso, dinero y ropa. Casi siempre promete «un sitio junto al fuego». En algunas partes de Europa Mítica se considera ancianas a las personas de más de cuarenta años, pero no se espera que cedan sus tierras hasta una edad más avanzada."
+    },
+    {
+     "p" : [
+      "Los personajes que quebrantan el tabú de trabajar en la vejez atraen a feéricos que representan su miedo a la decrepitud y a la impotencia. Los magi atraen también a estas criaturas, a pesar de que un magus de sesenta años es solo de mediana edad. Estos feéricos, sin experiencia con los magi, no ven a los hechiceros por lo que son en realidad, o al menos fingen no verlo. Esto hace que sus ataques resulten cómicamente ineficaces, aunque sigan siendo molestos."
+     ],
+     "caja" : "Semilla de historia: Feéricos equivocados"
+    },
+    {
+     "c" : "Cambiar de señorío"
+    },
+    {
+     "p" : "La huida es robo, porque el trabajo de un campesino no es suyo para disponer de él como desee. Además, anima a los señores a intentar comprar popularidad igualando el creciente nivel de vida de las ciudades cercanas. La Iglesia tiene opiniones diversas al respecto, pero en buena parte de ella esto se considera un mal, porque la pobreza física conduce a un estado espiritual deseable y porque obliga a los propietarios eclesiásticos a ofrecer por el trabajo agrícola más de lo tradicional, lo que les impide gastar ese excedente en caridad, cruzadas y otras buenas obras. Ofrecer más por el trabajo anima a quienes piden más de lo que por costumbre les corresponde; es decir, anima a los ladrones."
+    },
+    {
+     "c" : "No trabajar duro"
+    },
+    {
+     "p" : "Un campesino está obligado, por las Escrituras, a trabajar con alegría y hasta el límite de sus fuerzas para complacer a su señor. Un campesino que decide no agotarse en sus labores para su señor, sin un corazón lleno de deseo de servir, está en estado de pecado. Un campesino que pacta con su señor no estar obligado a trabajar hasta el agotamiento busca licencia para pecar, y tales licencias son documentos falsos."
+    },
+    {
+     "p" : [
+      "Un barón local lleva a extremos ridículos la idea de que sus sirvientes deben trabajar para él con alegría y de todo corazón, y casi mata a su gente a trabajar. Los personajes son contactados por un agente de un demonio local de la codicia, que hace cuanto puede por ocultar su implicación y conserva el aspecto de un tabernero de la zona. El demonio cree que los campesinos de la región están demasiado agotados para pecar como es debido. Piensa que ya tiene a salvo reclamada el alma del señor, pero lamenta que su experimento le haya costado las almas del campesinado exhausto. El demonio espera que los personajes logren de algún modo intervenir ante el señor para aliviar la carga de los campesinos, de modo que todos puedan volver a pecar libremente."
+     ],
+     "caja" : "Semilla de historia: Hasta los demonios tienen límites"
+    },
+    {
+     "c" : "Ser duro con los peregrinos y los pobres"
+    },
+    {
+     "p" : "Los campesinos están obligados a auxiliar a los peregrinos y a los pobres. Atender a los pobres es cada vez más difícil en Europa Mítica, debido al auge de la población. Algunos campesinos creen que los pobres deben ser mantenidos con el diezmo de la Iglesia. Por tanto, deducen que no es su deber socorrerlos, dado que ellos mismos viven una existencia precaria."
+    },
+    {
+     "p" : "De igual modo, los peregrinos tienden a ser más ricos que los campesinos. Al menos disponen de tiempo libre suficiente para viajar. A algunos campesinos no les queda claro por qué han de ofrecer comida y alojamiento a gente más rica que ellos, que elige fingirse pobre por breve tiempo mientras practica una especie de turismo espiritual. En algunas partes de Europa Mítica se considera además a los peregrinos alborotadores. Se cree que muchos aprovechan el anonimato lejos de sus comunidades de origen para entregarse al robo, a la embriaguez y —en particular— a la fornicación."
+    },
+    {
+     "caja" : "Semilla de historia: La Posada del Buen Descanso",
+     "p" : [
+      "Un personaje de interés para la alianza muere envenenado y los personajes deciden investigar. Descubren que ha habido una serie de envenenamientos, todos de peregrinos que habían rendido culto en un santuario local. Las muertes las causan los seguidores del señor feérico al que estaba consagrado el lugar del santuario antes de la llegada del cristianismo. Regentan un burdel y de vez en cuando matan a los peregrinos que lo visitan. Lo hacen porque su patrón feérico guarda la frontera entre lo profano y lo sagrado, y creen favorecerlo matando a quienes corren riesgo espiritual.",
+      "Algunos peregrinos suponen erróneamente que, como la peregrinación lava algunos de sus pecados, pueden cometer algunos de los más interesantes la noche antes de que concluya la peregrinación y no sufrir mal espiritual alguno. El señor feérico se deja influir más por las historias de creencia común que por la exactitud teológica, y sus seguidores usan un veneno de acción lenta, porque es seguro que no matará a ninguna víctima antes de que complete su peregrinación. Los seguidores del feérico creen que pueden atrapar a los peregrinos justo después de que entren en estado de gracia y matarlos antes de que puedan volver a mancharse."
+     ]
+    }
+   ]
+  },
+  {
+   "bloques" : [
+    {
+     "h" : "La obtención de la libertad"
+    },
+    {
+     "p" : "Para muchos siervos, la libertad es una meta importante. Un siervo libre tiene derecho a poseer bienes, a casarse como desee, a tener hijos que no nazcan en servidumbre y a trabajar en la profesión que elija. Las personas libres son también, en la mentalidad de los europeos míticos, fundamentalmente mejores personas que los siervos. Existe un fuerte sentir en la ley de Europa Mítica de que los siervos son legalmente incompletos, como los niños, los dementes o las mujeres. Por eso, por ejemplo, todos los sacerdotes son libres."
+    },
+    {
+     "p" : "La manumisión, la liberación de siervos por sus señores, cuenta con el favor de la doctrina de la Iglesia, pero rara vez la practican los altos eclesiásticos. Se libera a muchos menos siervos de las tierras de la Iglesia que de las de los gobernantes laicos. Esto se debe a que los señores seculares, al morir o para dar gracias por el nacimiento de un heredero, suelen conceder caridad a los pobres. Una de las formas que toma esa caridad es la manumisión de siervos. Los eclesiásticos casi nunca dan caridad de este modo."
+    },
+    {
+     "c" : "Manumisión por señores laicos"
+    },
+    {
+     "p" : "El proceso por el que los señores laicos conceden manumisiones varía de un reino a otro. En Francia, por ejemplo, un señor solo puede liberar a un siervo si sus superiores feudales, hasta el propio rey, le dan licencia para ello. En Inglaterra no es así: el señor es personalmente dueño del servicio de sus siervos y puede hacer con ellos lo que desee."
+    },
+    {
+     "p" : "La manumisión cuesta lo que el señor quiera que cueste, de modo que el precio varía enormemente según las necesidades financieras de los señores. Es más alto en Inglaterra, donde es popular la explotación directa de la reserva señorial, que en Francia, donde se prefiere arrendar tierras a hombres libres. Es más bajo en las tierras en guerra y más alto en las tierras en paz. Cae enormemente justo antes de organizar una gran campaña. Cae cuando la mano de obra es barata. Si un señor fija un precio de manumisión demasiado alto, muchos de sus campesinos emplean en cambio su riqueza en arrendar tierra adicional. Como regla general, un personaje jugador puede comprar la libertad, para sí y sus descendientes, por entre seis y diez libras."
+    },
+    {
+     "p" : "En muchas zonas, como se cree que técnicamente los siervos no poseen nada, se usa un ritual legal para manumitirlos. El siervo da su dinero a un hombre libre, y ese hombre libre y el señor llegan a un trato por el que se entrega el dinero al señor y este, a cambio, manumite al siervo. Así, el señor no sienta el precedente de que su siervo tuviera derecho a conservar el dinero empleado para comprar su libertad."
+    },
+    {
+     "p" : "Si un muchacho empieza a estudiar para ser sacerdote, es libre. El padre del niño debe entonces una multa al señor. Es mucho menor que la tarifa habitual de manumisión. Para los personajes jugadores, supón que esta suma es de diez sueldos, más la obligación de decir misas por el alma del señor con regularidad. En algunas zonas, si esa persona deja de ser sacerdote —por ejemplo, si lo expulsan del oficio sagrado por escándalo— vuelve a ser siervo."
+    },
+    {
+     "c" : "Manumisión por la Iglesia"
+    },
+    {
+     "p" : "La manumisión de siervos está expresamente prohibida a los altos eclesiásticos, vetada como forma de enajenación de bienes de la Iglesia. Los altos eclesiásticos, en teoría, no poseen bienes propios. Administran, en cambio, los bienes de la Iglesia, que no pueden vender. ¿Cuánto vale el trabajo de toda la vida de un campesino? ¿Cuánto, además, el trabajo de todos sus descendientes, a lo largo de todas las generaciones hasta el día del Juicio? Ningún campesino tiene ese dinero, y por tanto no puede pagar a la Iglesia lo que vale."
+    },
+    {
+     "p" : "Los eclesiásticos más prácticos responden con la idea de que vender bienes de la Iglesia, al precio corriente, no disminuye sus propiedades. Opinan que es justo liberar siervos por dinero, siempre que no se embolsen el dinero ellos mismos. La negativa a liberar a ningún siervo se ve como una forma de mantener a los sacerdotes alejados de esta tentación. La Iglesia, en la práctica, sí manumite siervos, pero casi exclusivamente a cambio de dinero, y solo cuando sus finanzas están excepcionalmente débiles."
+    },
+    {
+     "c" : "Manumisión por pertenencia al gremio de una ciudad"
+    },
+    {
+     "p" : "En muchas zonas es posible hacerse libre perteneciendo durante un tiempo al gremio de una ciudad. La idea de que una persona se hace libre por vivir un año y un día en una ciudad simplifica en exceso este punto legal. Para hacerse libre, la persona no debe alejarse de la ciudad y debe ser aceptada como residente por las autoridades de la ciudad. Esto suele exigir pertenecer a un gremio, lo que, a su vez, suele exigir el apoyo activo de un patrón rico que dé empleo al villano. Es, por tanto, mucho más fácil escapar así de la villanía para los villanos que tienen parientes viviendo en una ciudad."
+    },
+    {
+     "c" : "Manumisión por la fuerza del sentir de la cruzada"
+    },
+    {
+     "p" : "Mucha gente siente que hay algo innoble en obligar a volver a la servidumbre a quien ha combatido por la cruz. Legalmente, un cruzado no tiene derecho a reclamar su libertad. En la práctica, en la mayoría de los reinos, un hombre que ha podido acudir a la cruzada como parte del séquito de un gran señor queda libre por su servicio a Dios."
+    }
+   ],
+   "pags" : "97",
+   "id" : "c-manumision",
+   "n" : "La manumisión"
+  },
+  {
+   "n" : "El año agrícola, mes a mes",
+   "id" : "c-ano",
+   "pags" : "98-101",
+   "bloques" : [
+    {
+     "h" : "El año agrícola"
+    },
+    {
+     "p" : "El año agrícola se divide en cuatro estaciones desiguales según las labores que se realizan en cada una, y estas dependen del clima. A grandes rasgos, el invierno va del 29 de septiembre (primer día del año administrativo) hasta Navidad. Tras Navidad vienen doce días de asueto, y entonces comienza la primavera, que dura hasta Pascua. A Pascua le sigue de nuevo una semana de festejos, y anuncia el verano, que termina a principios de agosto. El otoño dura hasta finales de septiembre."
+    },
+    {
+     "c" : "Rotación de dos o tres hojas"
+    },
+    {
+     "p" : "Todos los villanos trabajan juntos en la siembra y la siega, pero en la mayoría de los señoríos hay parcelas claramente delimitadas que pertenecen a particulares dentro de los grandes campos. La labranza la hacen los individuos, o grupos de hombres que se prestan por turnos bueyes y arados para formar una yunta completa. La siega corre a cargo de cada propietario de cosecha y sus criados."
+    },
+    {
+     "p" : "En un señorío de tres hojas, el trigo o el centeno se siembra en otoño en el primer campo. En el segundo se siembra en primavera un cultivo alternativo, que varía según el clima y el lugar. Entre los más habituales están la avena, las vezas, las habas, los guisantes y la cebada. El tercer campo se deja en barbecho. Al año siguiente, el trigo pasa al campo en barbecho, el cultivo secundario al campo del trigo, y el campo del cultivo secundario queda en barbecho. En el sistema de dos hojas, un campo se deja en barbecho mientras el otro se divide por la mitad y se siembra más o menos como el segundo campo del sistema de tres hojas."
+    },
+    {
+     "p" : "Partes de cualquiera de los campos pueden sembrarse con cultivos distintos del principal elegido para esa estación. El campo se divide en secciones llamadas furlongs, que son rectángulos largos. El tribunal del señorío decide qué se planta en cada furlong, y todos los que poseen tierra en él deben sembrar el cultivo correspondiente. Esto facilita la siembra y la cosecha, y además permite al tribunal del señorío asegurarse de que la aldea tenga el equilibrio adecuado de cultivos."
+    },
+    {
+     "c" : "Agosto y septiembre"
+    },
+    {
+     "p" : "Agosto y septiembre son los meses de la cosecha. Todo siervo debe prestar servicio extra a su señor, lo que puede dificultarle recoger sus propias cosechas. Incluso los hombres libres suelen estar obligados a trabajar en esta época, aunque su labor consiste en supervisar a los jornaleros que han contratado para el trabajo físico. Tras la cosecha, los pobres recorren los campos buscando grano olvidado. Se les permite quedarse con este espigueo como acto de caridad. Después se suelta al ganado en ese campo, para que paste en el rastrojo del trigo. Entonces el campesino lleva su diezmo a la Iglesia y su renta al señor. Por tradición, la cosecha debe estar terminada para San Miguel (29 de septiembre), porque ese es el día del ajuste de cuentas de los impuestos del señorío, no solo para los campesinos, sino también para el preboste, que debe rendir cuentas hasta ese día y que en esa fecha es sustituido o confirmado en el cargo."
+    },
+    {
+     "p" : "En muchos señoríos, los cerdos deben llevar anillas en el hocico después de San Miguel. Así se les impide arrancar las plantas con la nariz. Se espera que cada cerda dé a luz a unas 14 crías al año, de modo que su número crece rápidamente. Los cerdos solo se consideran buen alimento en su segundo año, pero en general son capaces de mantenerse vivos buscando comida por su cuenta durante el invierno. Este hozar puede dañar los cultivos de otros campesinos, de ahí la necesidad de la anilla."
+    },
+    {
+     "p" : "El ganado vacuno se cubre en septiembre. Así las vacas paren cuando termina el invierno."
+    },
+    {
+     "caja" : "Semilla de historia: una nueva cruzada",
+     "p" : [
+      "Las cruzadas son extremadamente caras. Crean problemas a los campesinos que no pueden resistirse a la talla de sus señores (como se describe en el capítulo seis: Feudos señoriales), pero también ofrecen oportunidades a quienes tienen poder suficiente para plantar cara a sus señores. Al comienzo de la Tercera Cruzada, los campesinos de toda Inglaterra descubrieron que sus señores querían mucho dinero y muy deprisa. Vendieron manumisiones y tierras a bajo precio. Estaban dispuestos a conceder rebajas en las cargas y servicios de los villanos. Algunos hasta estaban dispuestos a vender sus tierras de dominio señorial, decididos a hacer fortuna en Tierra Santa o a ser enterrados allí.",
+      "Una nueva cruzada es también una oportunidad para las alianzas con dinero de sobra, o que estén dispuestas a dedicarse a la usura. Las exigencias de los señores de dinero en metálico lo hacen difícil de conseguir. Los usureros responden subiendo sus tipos de interés. Una alianza dispuesta a prestar dinero a los campesinos de la zona a bajo interés podría hacerse muy popular, mientras que una dispuesta a prestarlo al tipo corriente sería impopular, pero comparativamente rica."
+     ]
+    },
+    {
+     "p" : [
+      "El rey Ricardo —que siempre se sintió más a gusto en Normandía que en Inglaterra— dijo al comienzo de la Tercera Cruzada que vendería Londres si encontrara comprador. En Europa Mítica, los reyes no pueden decir tonterías así sin que alguien, o algo, responda a su llamada.",
+      "Los magi podrían haber comprado Londres. En la Orden siempre ha corrido el rumor de que la Casa Tytalus quería aceptar su oferta. En esta época, muchas otras alianzas buscaron cartas del rey que garantizaran sus derechos. También hay en Londres una Casa Mercere que parece prosperar.",
+      "Los seres feéricos habrían comprado de buen grado el derecho a acceder a una parte de Londres, o a toda ella, para su corte. Esto les otorga un Derecho de Entrada, como se describe en Realms of Power: Faerie, que atenúa el efecto del Dominio. También ofrece grandes oportunidades de caza a algunos feéricos oscuros. Los que no pueden cruzar umbrales sin ser invitados quedarían libres para atacar a la gente en sus casas de Londres, porque Ricardo es su casero y puede, por tanto, «invitar a entrar» a quien le plazca.",
+      "Ricardo pudo haber vendido derechos semejantes a demonios, creyendo que eran magi o seres feéricos.",
+      "Los personajes jugadores pueden buscar la escritura de propiedad de Londres si, al hacerse con ella, impiden que un demonio incendie la ciudad o que un feérico malévolo propague una enfermedad. La escritura de Londres se guarda en una regio, estrechamente vigilada por demonios o seres feéricos."
+     ],
+     "caja" : "La escritura de Ricardo"
+    },
+    {
+     "c" : "Octubre"
+    },
+    {
+     "p" : "Con el paso del ganado al campo de trigo, el campo en barbecho queda libre para una tercera labranza, algo más profunda. Una vez terminada, los campesinos se preparan para el invierno. El preparativo más importante es juntar leña. Sirve de combustible, pero también es la materia prima de los trabajos artesanos que los campesinos esperan hacer durante el invierno, entre los que suelen figurar las reparaciones de la casa. A medida que el tiempo empeora, se hace cada vez más trabajo bajo techo. Hay que terminar, por ejemplo, la trilla. Octubre acaba con la víspera de Todos los Santos, Hallowe’en, cuando se cree que los muertos caminan."
+    },
+    {
+     "p" : "Las ovejas se cubren en octubre. Pueden cubrirse antes, pero hacerlo en octubre permite que los corderos nazcan pasado lo peor del invierno."
+    },
+    {
+     "c" : "Noviembre"
+    },
+    {
+     "p" : "El 11 de noviembre se celebra con un banquete San Martín, la Fiesta del Labrador. La matanza anual de las bestias que los campesinos no quieren alimentar durante el invierno empieza, en algunas zonas, ya por San Miguel, pero suele ser tarea de esta parte más tranquila del año. Rara vez se mata a las vacas si aún pueden parir terneros, pero a menudo se sacrifica a los bueyes de más de seis años, pues se considera que han llegado al final de sus fuerzas. Las ovejas solo se matan por falta de forraje, si enferman o en ocasiones especiales, porque se considera que valen más vivas."
+    },
+    {
+     "c" : "Diciembre"
+    },
+    {
+     "p" : "La Navidad suele marcar el final del trabajo de campo, salvo el esparcido de estiércol o de cal agrícola, hasta el enero siguiente. Muchos aprovechan este tiempo para hacer trabajos artesanos, reparar sus casas y engendrar hijos. El tiempo entre Navidad y la Epifanía se dedica a las fiestas y la oración. Es una época en que los señores conceden larguezas a sus seguidores. Los campesinos deben a sus señores sus respetos y parabienes, una especie de impuesto en teoría voluntario, normalmente de aves de corral."
+    },
+    {
+     "p" : [
+      "En muchas zonas se juega a esconder una haba, o una chuchería de plata, en un dulce, y quien encuentra este objeto extraño en su ración es el rey de la fiesta. Algunos creen que, en tiempos antiguos, los paganos mataban a estos reyes de las habas. Los feéricos oscuros, a quienes no importa que una historia sea verdadera o falsa siempre que acabe en gritos y sangre, tienen dificultades para ser admitidos en las comunidades por Navidad, de modo que rara vez cazan a los reyes de las habas. Sin embargo, un rey de las habas que ande errante puede verse perseguido, si su reinado ha terminado, o tratado con la mayor cortesía y colmado de regalos, si a su día aún le queda tiempo.",
+      "Una manera de que los feéricos entren en las tierras humanas durante los 12 días de Navidad es hacerse pasar por mummers. Los mummers son humanos que forman cuadrillas, se ponen máscaras y luego desfilan, piden dinero o se pelean. Muchas cuadrillas de mummers representan obras tradicionales. La mezcla de papeles tradicionales, historias interpretadas con arte y transgresiones que posibilita la identidad fingida atrae a algunos de los feéricos más extraños y oscuros, que solo se descubren si se los obliga a quitarse la máscara.",
+      "En esta semilla de historia, algunos feéricos conspiran para hacer realidad lo que en la obra de los mummers es solo fingimiento. El actor que hace de bobo pierde el juicio durante un año, hasta que vuelve a interpretar el mismo papel. El actor que hace de mujer cambia igualmente de sexo, hasta que ella repite su actuación al año siguiente. Los personajes no saben que estas maldiciones son de duración limitada y buscan la ayuda de los personajes jugadores. En su empeño por deshacer esta jugarreta los ayuda un objeto de la obra: las píldoras del doctor, que devuelven la vida al héroe muerto, ahora pueden curar todas las heridas al instante, y contienen vis de Corpus."
+     ],
+     "caja" : "Semillas de historia: seres feéricos en Navidad"
+    },
+    {
+     "c" : "Enero"
+    },
+    {
+     "p" : "Se celebra un banquete por la reanudación del trabajo, aunque en los climas más fríos hay poco que hacer en los campos por entonces. En muchas zonas se celebran carreras de arados. En Britania, cuadrillas de jóvenes recorren las calles pidiendo dinero para el arado y destrozando los corrales de quienes se niegan. En enero comienza la cría de ganado, con la cubrición de los cerdos y los primeros corderos. En Inglaterra los corderos nacen en marzo, pero en climas más benignos nacen antes."
+    },
+    {
+     "c" : "Febrero"
+    },
+    {
+     "p" : "Cuando el suelo se ha ablandado un poco, la paja sucia que el campesino haya recogido durante el invierno se extiende sobre su tierra, de modo que, cuando el arado voltea la tierra, la paja y el estiércol quedan enterrados. En los señoríos relativamente cálidos y con muchas ovejas, a veces se esquila a las ovejas en este mes para prepararlas para el parto de marzo. En febrero empiezan a parir las vacas."
+    },
+    {
+     "p" : "A mediados de febrero se conmemora el día de la Purificación de la Virgen. Se refiere a una ceremonia que las madres realizan tras dar a luz para quedar espiritualmente limpias y poder volver a entrar en la iglesia. Incluye una procesión con velas, un banquete y —en partes de Francia— comer crepes."
+    },
+    {
+     "p" : "La Candelaria se considera un día excelente para la adivinación por parte de las brujas de los setos. Incluso quienes carecen de talento conocen observancias populares sencillas. Entre ellas, los presagios de tiempos de escasez para quienes ya no tienen la mitad de su harina y su heno, y el fin inmediato del invierno si la Candelaria es lluviosa. La Candelaria es también un día para predecir la muerte de parientes escuchando las campanas de las almas."
+    },
+    {
+     "p" : "Los campesinos advierten de que el verdor con que se adorna la casa por Navidad debe retirarse antes de este día. No hacerlo enfurece a los espíritus de los niños muertos, y este es uno de los muchos relatos sobre el origen de los seres feéricos. Los feéricos expresan su enojo con travesuras o, en el peor de los casos, matando a alguien que vive en la casa. Prefieren matar a los niños, que son como ellos."
+    },
+    {
+     "caja" : "Semilla de historia: acebo y bebé",
+     "p" : [
+      "Una bruja de los setos tiene motivos para vengarse de una dama noble. Colocó una pequeña rama de acebo sobre la ventana del cuarto de los niños del hijo de la dama la última noche de Candelaria. Unos feéricos oscuros, que pudieron entrar en la casa por la invitación del acebo, mataron al niño en su cuna y lo dejaron frío y sin vida, sin una sola marca.",
+      "Sin embargo, la venganza de la bruja aún no ha terminado. Este año planea colocar de nuevo el acebo, para que un feérico con la forma del niño muerto ataque a la madre. Los personajes pueden evitarlo retirando el acebo, o apaciguar del todo a los feéricos encendiendo una vela en cada ventana de la casa de la dama noble. La bruja intentará apagar una de las velas y colgar más acebo. ¿Cómo vigilan los personajes todas las velas a la vez?"
+     ]
+    },
+    {
+     "c" : "Marzo"
+    },
+    {
+     "p" : "Los corderos nacen poco antes de la siembra. Es una época de mucho trabajo en los señoríos que apacientan ovejas, sobre todo en los que prefieren el pastoreo al cultivo. En las fincas con grandes rebaños, los partos se atienden en el pasto, lo que exige más trabajo que en el establo, porque algunas ovejas buscan intimidad para parir. Los humanos suelen poder resolver problemas que de otro modo matarían a la oveja o al cordero, y a veces consiguen injertar corderos huérfanos en ovejas cuyas crías han muerto."
+    },
+    {
+     "p" : "El cultivo principal se siembra en marzo, y esto requiere toda la mano de obra que el señorío pueda aportar. En las zonas donde la última gavilla de grano de la cosecha anterior se guarda, ya sea como haz o convertida en una muñeca de espigas, ahora debe enterrarse con el arado."
+    },
+    {
+     "p" : "Después se rastrilla el campo. Es decir, se pasa por él una herramienta para cubrir las semillas y que no se las coman los pájaros ni los roedores. En algunos señoríos, el cultivo principal es todo trigo; esto ocurre sobre todo en los señoríos ricos donde la cosecha se cultiva para vender en una ciudad cercana. En los señoríos más autosuficientes, solo una cuarta parte del cultivo principal es trigo. El resto es una mezcla de otros cereales y legumbres."
+    },
+    {
+     "p" : "Al comienzo de la Cuaresma, en algunas zonas se celebra un gran banquete para gastar los alimentos prohibidos que no pueden guardarse hasta después de Pascua. Para los campesinos son los huevos, la mantequilla y la leche, que se convierten en tortitas y pasteles. Se organizan carreras de distintas clases y se juega al fútbol de masas. En otras zonas, los campesinos comen simplemente su comida de siempre, tan humilde que se considera apropiado para los días de ayuno."
+    },
+    {
+     "c" : "Abril"
+    },
+    {
+     "p" : "La Pascua es época de procesiones de distintas clases y del velado de la cruz hasta el Viernes Santo. Entre el Viernes Santo y el Domingo de Pascua se celebra una vigilia, y muchos campesinos creen que los poderes Infernales son más fuertes en esos días. Según la Iglesia, la semana posterior a Pascua es de fiesta para los campesinos, aunque la mayoría de los señores no lo aceptan y se limitan a permitirles trabajar ese tiempo en alguna otra semana. Como el tiempo se va calentando, los deportes y los juegos son populares."
+    },
+    {
+     "p" : "En partes de Inglaterra, la semana posterior a Pascua termina con el lunes y el martes de Hocktide. La celebración de Hocktide varía de un lugar a otro, y a veces incluye extraños rituales de flagelación mutua entre maridos y esposas. En su forma más habitual, las mujeres capturan con cuerdas a los viajeros varones y se niegan a soltarlos hasta que pagan un dinero, o en algunos casos un beso, el lunes, y los hombres devuelven el favor el martes. El dinero recaudado se gasta en una buena causa."
+    },
+    {
+     "p" : [
+      "Tres de las muchachas de la aldea están embarazadas. Están muy angustiadas, porque dos de ellas afirman no haber conocido varón, y sus perspectivas de matrimonio han quedado seriamente dañadas. La investigación demuestra que las tres fueron secuestradas en Hocktide por un hombre al que tomaron por su galán, y que cada una le dio un beso como rescate. Cuando nacen sus hijos, resulta evidente que tienen un padre feérico. Los personajes pueden querer proteger a los niños de los maltratos que probablemente seguirán. También pueden buscar al padre, porque no se puede dejar que un satiromaníaco feérico haga travesuras tan cerca de la alianza."
+     ],
+     "caja" : "Semilla de historia: el secuestrador feérico"
+    },
+    {
+     "p" : "En este mes hay que dar al campo en barbecho una labranza superficial para matar las malas hierbas. Empieza el destete, que da paso a la lechería. Nacen los lechones, proceso al que se llama paridera (farrowing)."
+    },
+    {
+     "c" : "Mayo"
+    },
+    {
+     "p" : "Durante este mes los campesinos realizan las labores que exigen las costumbres del señorío. Pueden incluir obras de construcción, mantenimiento o guerra. El mes comienza con la celebración del Primero de Mayo. También es el mes de capturar enjambres de abejas silvestres para formar colmenas."
+    },
+    {
+     "p" : "En algunas zonas, la estricta moral sexual se abandona el Primero de Mayo y la gente pasa la noche en el bosque. Las celebraciones del Primero de Mayo suelen incluir hogueras alrededor de las cuales se baila, o que se saltan. Algunos creen que su centeno crecerá tan alto como lo que salten sobre el fuego, aunque los magi herméticos nunca han demostrado que sea cierto. Los campesinos «traen el mayo» llevando flores y ramas verdes a sus casas por la mañana."
+    },
+    {
+     "p" : [
+      "Cualquier día festivo en que el tiempo lo permita, los campesinos pueden jugar al fútbol. Las reglas del fútbol varían mucho de un lugar a otro. Gana el equipo que devuelva el balón a un lugar designado de su aldea (o a su extremo de la aldea, en un partido jugado por mitades de una misma aldea).",
+      "• Cada bando puede tener un número ilimitado de jugadores. Los jugadores pertenecen a un bando por nacimiento o residencia. Es decir, en muchos lugares los nacidos en la parte pobre de una ciudad deben jugar por esa parte de la ciudad.",
+      "• Está prohibido matar a los jugadores del otro bando, pero golpearlos con cierta fuerza es inevitable.",
+      "• Se permite golpear a los miembros del propio equipo. En algunos señoríos se considera imposible cometer una agresión durante un partido de fútbol, porque la multitud de jugadores borrachos jurará que quien comparezca ante el tribunal del señorío no dio el golpe.",
+      "• Los jugadores pueden invadir las tierras que quieran. Pisotear los cultivos está permitido —pero es una jugada baja— en muchas zonas. Como con las agresiones, no hay manera de repartir culpas."
+     ],
+     "caja" : "Semilla de historia: fútbol de masas"
+    },
+    {
+     "p" : "Muchos campesinos hacen pasar su ganado vacuno u ovino entre dos hogueras del Primero de Mayo para protegerlo de las maldiciones de las brujas de los setos y esto es —en algunas zonas— completamente eficaz. Puede deberse a que las brujas locales a veces se aseguran de que el efecto funcione, para proteger a su aldea de intrusos. Los rituales de Beltaine pueden hechizar a quienes practican la magia, lo que incluye a los magi herméticos que descuidan renovar su Parma Magica mientras están fuera de la Égida de su alianza."
+    },
+    {
+     "p" : "Las Rogativas comienzan cuarenta días después de Pascua. En esos días, los habitantes de una aldea recorren sus lindes y se rezan oraciones en lugares tradicionales. Se lleva a los jóvenes en el recorrido y se los maltrata para que no olviden dónde están los hitos. Pueden sumergirlos en charcas y ríos, aplastarles la cara contra rocas y árboles, o azotarlos en puntos determinados. Se hace por el bien de los muchachos, a menudo por personas que los quieren. Después hay un banquete."
+    },
+    {
+     "caja" : "Semilla de historia: sangre de Rogativas",
+     "p" : [
+      "En las Rogativas siempre hay quien teme que un padre no haga el daño suficiente a su hijo para que recuerde los hitos. En una aldea, la sangre de tantos muchachos vírgenes derramada año tras año sobre una piedra concreta es un sacrificio a un dios pagano casi olvidado. Cuando las Rogativas se vuelven tan laxas que no hay sangre suficiente, la deidad se agita para reclamar el pago de la deuda de la aldea."
+     ]
+    },
+    {
+     "p" : "En mayo o junio se celebra Pentecostés. Este día, 49 días después de Pascua, representa la entrega de los Mandamientos a Moisés y la entrada del Espíritu Santo en los apóstoles antes de que comenzaran el ministerio que se detalla en el Libro de los Hechos. Ese día son populares el banquete, el baile y las carreras de caballos. A Pentecostés suele seguirle una semana de fiestas."
+    },
+    {
+     "c" : "Junio"
+    },
+    {
+     "p" : "En este mes se esquila. Otras tareas también reclaman la atención de los campesinos. En esta época se da al campo en barbecho una segunda labranza superficial. Se considera de mala suerte arar antes de la Fiesta de San Juan (24 de junio) porque se cree que los cardos muertos antes de esa fecha rebrotan el triple."
+    },
+    {
+     "p" : "La víspera de San Juan, la noche anterior a la Fiesta de Juan el Bautista, es una velada mística. En muchas partes de Europa se cree que esa noche los helechos sueltan semillas ardientes, y que si se recogen, el Diablo se ve obligado a aparecer y a entregar una bolsa de dinero. Según otra tradición, los niños corren por la aldea con palos en llamas y prenden fuego a montones de basura para ahuyentar a los dragones que, de otro modo, envenenarían los pozos."
+    },
+    {
+     "p" : "San Juan es el comienzo tradicional de la siega del heno. Cada jornalero puede segar alrededor de un acre al día con buen tiempo. Es vital hacer heno mientras brilla el sol, porque el heno segado se deja secar durante horas. Si se apila todavía húmedo, el heno empieza a pudrirse. Esto genera calor en lo hondo del almiar y, si no se controla, puede hacer que el almiar se incendie. La mayoría del ganado no come heno que huele a humo, de modo que si un solo almiar se prende en un henar, puede arruinar buena parte de la cosecha."
+    },
+    {
+     "c" : "Julio"
+    },
+    {
+     "p" : "Por tradición, el último día de julio es el último de la siega del heno; en agosto el señorío pasa a recoger su cosecha. Muchos señoríos terminan de segar el heno antes, si el tiempo es bueno. Durante julio las mujeres cosechan, preparan e hilan lino, para hacer tela o cuerda. Los hombres escardan sus campos. Para ello usan un par de palos, uno de ellos en horquilla y el otro con una hoja en la punta. A finales de julio, cuando el prado se ha recuperado de la siega del heno, se vuelve a abrir al ganado."
+    },
+    {
+     "caja" : "Semilla de historia: el Día de la Velada",
+     "p" : [
+      "Las veladas son celebraciones en que la gente se queda despierta la noche anterior a un día de fiesta. El Día de la Velada es una velada especial que se celebra en fechas distintas en diversos señoríos. Se celebra la tarde anterior al día del santo patrón de la iglesia del señorío. Los festejos varían según ese santo. En muchas zonas el santo refleja la industria local.",
+      "De manera informal, muchas alianzas de influencia Jerbiton celebran el 26 de septiembre como su Día de la Velada. Es la fiesta de los santos Cipriano y Justina de Antioquía. Cipriano era un hechicero, y quizá un diabolista, que intentó usar sus poderes para seducir a una virgen cristiana, pero renunció al mal cuando sus conjuros fallaron. Es el patrón de la iglesia de Valnastium, la domus magna de la Casa Jerbiton.",
+      "Un personaje se presenta ante los personajes jugadores el Día de la Velada y afirma ser un infernalista arrepentido. Se ofrece a nombrar al noble que lo reclutó y a los demás miembros de su aquelarre. ¿Cómo pueden los personajes jugadores estar seguros de que dice la verdad? ¿Le dan la oportunidad de vivir una vida de expiación, o suponen que es un agente de lo Infernal que intenta alguna maquinación?"
+     ]
+    }
+   ]
+  }
+ ],
+ "es" : true,
+ "fuente" : "«Lords of Men» (Atlas Games, 2011; © Trident, Inc. d/b/a Atlas Games)"
+}

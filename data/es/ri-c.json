@@ -1,0 +1,947 @@
+{
+ "es" : true,
+ "fuente" : "«Realms of Power: The Infernal» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec" : [
+  {
+   "id" : "c-5-falsos-dioses",
+   "bloques" : [
+    {
+     "n" : "Capítulo cinco"
+    },
+    {
+     "h" : "Demonios corruptores"
+    },
+    {
+     "c" : "Adramelech, Rey del Fuego"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Adramelech, Rey del Fuego, p. 50]"
+    },
+    {
+     "p" : "Apariencia: como un rey, coronado de oro y vestido de escarlata. Su pelo es de llamas vivas, su barba de humo y sus ojos, brasas encendidas. Lleva una espada inmensa. Su compañero y montura inseparable es un pavo real enorme, cuyos ocelos de la cola son ojos de fuego encendidos."
+    },
+    {
+     "p" : "Adramelech es un demonio poderoso, uno de los más poderosos del Infierno. Es de origen antiguo: estuvo entre los que cayeron con Satanás y fue el primero en encender los fuegos del Infierno, en un intento de imitar la gloriosa luz del Cielo. En tiempos remotos, los hombres de Tiro y de Cartago lo adoraban como a un dios llamado Moloch. Sus devotos le sacrificaban niños de pecho, pues siente un odio especial hacia los niños. Los mataban colocándolos sobre las manos extendidas de sus inmensos ídolos de bronce, de modo que caían al fuego que ardía debajo de las estatuas. En la actualidad solo se lo ve sobre la tierra por instigación de algún diabolista. Si alguien tiene la temeridad de atacarlo físicamente, puede producir un fuego lo bastante caliente como para fundir el acero y abrasar la carne. No es un demonio particularmente sutil, pero tampoco hay que tomárselo a la ligera."
+    },
+    {
+     "c" : "Baal-Peor, Señor de la Inmundicia"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Baal-Peor, Señor de la Inmundicia, p. 50]"
+    },
+    {
+     "p" : "Apariencia: Baal-Peor se aparece como un hombre desnudo inmensamente gordo, con rollos de grasa que le caen en cascada por el cuerpo. No tiene ni un pelo y su lengua, repulsiva, parece de serpiente. Lleva una serpiente enroscada a la cintura como un cinturón, con la cabeza casi siempre echada sobre el hombro de él."
+    },
+    {
+     "p" : "Baal-Peor (o Belfegor) es un demonio de la riqueza. Crea discordia moviendo las riquezas de los mortales de formas perturbadoras (con el Poder La riqueza de las naciones). Da dinero a los vulnerables, para que los fuertes sientan la tentación de quitárselo. Entrega a otros las posesiones de los poderosos. Esto tienta a quienes las reciben a quedarse con los tesoros robados, y empuja a los poderosos a recuperarlos por la fuerza."
+    },
+    {
+     "p" : "En la Antigüedad, Baal-Peor era adorado menos como un dios de la riqueza que como la encarnación del deseo de consumirlo todo y transformarlo en vileza. Su título, «Señor de las Aberturas», lo describe: una boca que no se llena nunca, que conduce a una defecación sin fin. Los sacerdotes y los peregrinos usaban el espacio ante su estatua como letrina, como forma de culto. Se dice que sus amos enviaron a Baal-Peor a averiguar la verdad de los rumores de que los humanos vivían en dicha conyugal. Intentó vivir como mujer, pero le dieron tanto asco las relaciones matrimoniales que huyó de vuelta al Infierno."
+    },
+    {
+     "c" : "Gaap, un Príncipe del Infierno"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Gaap, un Príncipe del Infierno, p. 52]"
+    },
+    {
+     "p" : "Apariencia: Gaap se aparece como un hombre apuesto y regio, de ojos y pelo negros, vestido solo con una toga holgada. Un murciélago inmenso se le posa en la espalda, con las garras en sus hombros, de modo que al principio parece que las alas son del demonio."
+    },
+    {
+     "p" : "Gaap afirma ser un gran presidente y un poderoso príncipe del Infierno, al mando de 66 legiones de espíritus infernales. Lo que afirma y lo que es verdad cuesta distinguirlo, pero su supuesto rango figura en grimorios infernales copiados y difundidos por toda Europa, así que es una elección popular para las invocaciones. En realidad, Gaap es ineficaz y solo tiene capacidades débiles, pero es un gran orador y muy persuasivo. Resulta útil a los infernalistas que desean conocer los planes del Infierno, pues Gaap suele estar bien al tanto de las diversas intrigas de sus superiores."
+    },
+    {
+     "caja" : "Famuli",
+     "p" : [
+      "Orden: Falsos Dioses",
+      "Los famuli están entre los menores de los Falsos Dioses: son los familiares demoníacos que se dan a algunos diabolistas a cambio de sus servicios (véase el capítulo 9, «Personajes infernales», Nuevas Virtudes). Resultan inestimables para esos hechiceros por su capacidad de ocultar la mancha de los Poderes Infernales. A primera vista, un famulus parece solo un animal pequeño (como un gato, un sapo, un perro pequeño o algo así), pero dentro de la forma animal hay un homúnculo de la mitad de su tamaño (un punto de Tamaño menos), que puede separarse del animal y moverse con independencia. Con el Poder Prestar los sentidos, un famulus puede permitir a su dueño ver u oír lo que percibe el homúnculo, siempre que la parte animal esté en contacto físico con él. El homúnculo guarda un parecido más que casual con el diabolista al que está unido el famulus.",
+      "Un ejemplo de famulus es Lickspitten.",
+      "Poder Infernal: 10 (Animal)",
+      "Debilidad: Agua corriente",
+      "Poderes:",
+      "Prestar los sentidos, 1 punto, Ini 0, Mentem: mientras está en contacto físico con otro ser (el dueño, por ejemplo), el famulus puede prestarle el oído o la vista. El efecto dura indefinidamente, pero se rompe en cuanto quienes escuchan o miran presencian una muestra de sentimiento religioso. Por ejemplo, si una bruja toma prestada la vista y ve a alguien santiguarse o contempla un crucifijo, el poder del demonio falla. Igualmente, si ha tomado prestado el oído, oír campanas de iglesia, el nombre de Dios o la llamada a la oración de una mezquita pone fin al Poder."
+     ]
+    },
+    {
+     "c" : "Lickspitten, un famulus"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Lickspitten, un famulus, p. 54]"
+    },
+    {
+     "p" : "Apariencia: Lickspitten es un gato completamente negro, salvo diez pelos blancos en la barriga que forman una estrella de cinco puntas."
+    },
+    {
+     "p" : "Lickspitten es un famulus típico al servicio de una bruja. Exige que lo alimente con sangre de su propio cuerpo y, a cambio, hace pequeños recados, como ocultar la mancha de sus Poderes impuros y permitirle espiar los planes de sus rivales."
+    },
+    {
+     "p" : [
+      "Los magos de los jugadores matan a un infernalista y encuentran entre sus pertenencias un gato parlante «mágico», encerrado en una jaula con algún propósito siniestro. En realidad, Lickspitten se metió en la jaula cuando vio claro que su antiguo amo iba a morir. Le encantaría convertirse en el familiar de un mago de la Orden…"
+     ],
+     "caja" : "Semilla de historia: Lickspitten"
+    }
+   ],
+   "pags" : "50-55",
+   "n" : "Corruptores: Falsos Dioses y famuli"
+  },
+  {
+   "id" : "c-5-vengadores",
+   "bloques" : [
+    {
+     "n" : "Capítulo cinco: demonios corruptores"
+    },
+    {
+     "p" : [
+      "Orden: Maestros de los Vengadores del Mal",
+      "Los decani son una clase de Ángel del Castigo, todos ellos con el rango de Maestro. Son poderosos demonios de la enfermedad, treinta y seis en total, tres por cada signo del zodiaco. Las enfermedades que causan afectan cada una a un órgano distinto del cuerpo, y las infligen como castigo por el pecado. La expiación no suele bastar para aliviar el dolor; el sufrimiento suele continuar hasta que se recurre al exorcismo. Cada decano tiene como contrapeso a un ángel concreto, capaz de aliviar la enfermedad que inflige, si se lo puede convencer de que interceda en favor de la víctima. Los nombres de los 36 decani, y de los ángeles designados para contrarrestar sus enfermedades, figuran en el Testamento de Salomón. Los decani se aparecen como Vengadores del Mal típicos, pero parecen aquejados de las enfermedades que infligen.",
+      "Un ejemplo de decano es Metathiax.",
+      "Poder Infernal: 30 (Corpus)",
+      "Debilidad: Material aborrecido (un amuleto inscrito con el nombre y el sello del ángel que se le opone)",
+      "Poderes:",
+      "Cabalgar el cuerpo enfermo, 0 puntos, Ini 0, Corpus: funciona igual que el Poder de Posesión, salvo que, cuando un decano posee un cuerpo, el objetivo queda plagado de enfermedad. Cada decano inflige una enfermedad concreta, y ningún cuidado médico o mágico la cura. La única forma de liberar a la víctima es acabar con la posesión. Las enfermedades que inflige la posesión de un decano suelen ser largas y debilitantes: exigen una tirada de Vitalidad contra un Factor de Dificultad de 9 cada semana para no sufrir una Herida Leve, y la tirada de recuperación se basa solo en la Vitalidad. Por lo general, un decano posee a muchas víctimas a la vez, con un solo Punto de Poder cada una, y es capaz de repartir su atención por igual entre todos los energúmenos sin perder capacidad."
+     ],
+     "caja" : "Decani"
+    },
+    {
+     "c" : "Metathiax, decano de las enfermedades del riñón"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Metathiax, decano de las enfermedades del riñón, p. 55]"
+    },
+    {
+     "p" : "Apariencia: Metathiax se aparece como una figura angélica demacrada, hecha de fuego negro y vestida con una túnica roja de capucha azul. Lleva una jarra de agua. Como todos los Vengadores del Mal, su rostro no tiene expresión. Rara vez toma forma física: prefiere atacar a su víctima con sus Poderes."
+    },
+    {
+     "p" : "Metathiax es el decano que inflige las enfermedades de los riñones. Cuando usa su Poder Castigar al pecador, causa a la víctima punzantes dolores abdominales. Las enfermedades que inflige pudren los riñones y la vejiga, y provocan un dolor extremo al orinar y la emisión de sangre. Gobierna el primer tercio del reinado de Cáncer y siempre comienza sus ataques durante la luna llena. Un exorcista experto sabe que los ataques de Metathiax pueden calmarse leyendo poesía, y quienes intentan esa terapia pueden ganar un bonificador a las tiradas de recuperación igual a la mitad de la puntuación en la Habilidad del poeta. El ángel Adonael frustra a Metathiax."
+    },
+    {
+     "c" : "Guazzo, un castigador personal"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Guazzo, un castigador personal, p. 53]"
+    },
+    {
+     "p" : "Apariencia: vestido con una túnica blanca y resplandeciente de fuego blanco, Guazzo suele llevar sus alas de plumas blancas plegadas en torno a su hermoso cuerpo. Lleva una espada de fuego."
+    },
+    {
+     "p" : "Guazzo es un ángel del castigo que elige a un individuo para dedicarle su atención particular (es decir, un desdichado con el Defecto Atormentado por un demonio). Sin embargo, su víctima ignora la condición infernal de su «ángel de la guarda» y cree, en cambio, que está destinada a grandes cosas, por lo que Dios ha enviado a un ángel a velar por ella. Guazzo anima a su protegido a hacer cosas que favorezcan su destino (pero que en realidad favorecen un objetivo más dudoso) y lo castiga en cada ocasión por los defectos de carácter que pueda mostrar. Guazzo solo es apropiado para un personaje cuyo jugador se sienta cómodo con la diferencia entre el conocimiento del jugador y el del personaje."
+    },
+    {
+     "c" : "Hutriel, la Vara de Dios"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Hutriel, la Vara de Dios, p. 54]"
+    },
+    {
+     "p" : "Apariencia: Hutriel, como los demás Malakhe Habbalah, está forjado con cadenas de fuego, en su caso doradas y negras. Lleva una vara de hierro envuelta en cadenas con la que golpea a los malhechores."
+    },
+    {
+     "p" : "Hutriel (la «Vara de Dios») castiga a los pródigos, en particular a quienes derrochan su riqueza. Desprecia a quienes la usan para hacer ostentación de su posición y a quienes la emplean como medio para otros pecados, como la gula y la lujuria. Por desgracia, el celo de Hutriel al perseguir a los derrochadores a menudo alcanza también a quienes son simplemente generosos, y el «ángel» parece no ver la diferencia. Aunque entiende la virtud de la caridad, Hutriel cree que solo los «profesionales», como el clero, están capacitados para identificar a los necesitados y repartir limosnas con imparcialidad; los demás que ejercen la caridad lo hacen (en su opinión) por vanidad. Usa su Obsesión de derroche para tentar a los mortales a la prodigalidad; quienes fallan su prueba están condenados a sufrir sus castigos, pues está claro que necesitan aprender el error de sus caminos y reformarse. Quienes pasan por la reeducación de Hutriel suelen volverse avaros (gracias a su segunda Obsesión, la de tacañería). Este modus operandi es típico de los Vengadores del Mal."
+    }
+   ],
+   "pags" : "52-55",
+   "n" : "Corruptores: Vengadores del Mal y decani"
+  },
+  {
+   "n" : "Corruptores: Tentadores (ruchin, íncubos, shedim, Valefar)",
+   "id" : "c-5-tentadores",
+   "pags" : "51-57",
+   "bloques" : [
+    {
+     "n" : "Capítulo cinco: demonios corruptores"
+    },
+    {
+     "p" : [
+      "Orden: Tentadores",
+      "Los ruchin (en singular, ruach) son los espíritus malignos que causan la desgracia y la mala suerte, a los que en lengua vulgar suele llamarse diablillos. Se dice que cada vez que se comete libremente un pecado se libera un ruach del Infierno, y que se destruye uno cada vez que se realiza un acto desinteresado. Es un triste comentario sobre el estado del mundo que el número de ruchin parezca aumentar día a día.",
+      "Los ruchin se aparecen como alimañas: ratas, murciélagos e insectos, cada uno con una cara humana retorcida. Nunca son mayores que Tamaño –5.",
+      "Un ejemplo de ruach es Bomburkhan.",
+      "Poder Infernal: 5 (Vim)",
+      "Debilidad: Vulnerabilidad (la sal)",
+      "Poderes:",
+      "Infortunio, 0 puntos, Ini 0, Vim: como agentes de la desgracia, la presencia de un ruach trae la peor suerte. En los juegos de puro azar, las probabilidades favorecen siempre al rival del objetivo del diablillo. En otros asuntos en que cuenta más la suerte que el juicio o la destreza, el objetivo recibe un penalizador de –2 a cualquier tirada. Este infortunio dura hasta que el ruach se aburre o lo ahuyentan."
+     ],
+     "caja" : "Ruchin"
+    },
+    {
+     "c" : "Bomburkhan"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Bomburkhan, p. 51]"
+    },
+    {
+     "p" : "Apariencia: Bomburkhan se aparece como un murciélago negro azabache, no más grande que una mano, pero con una cara humana arrugada y retorcida que asoma entre el pelaje negro."
+    },
+    {
+     "p" : "Bomburkhan fue liberado del Infierno después de que la falsa bravuconería de un cruzado condujera a la toma de Jerusalén. Desde entonces disfruta enormemente pinchando el ego hinchado de los orgullosos. Este ruach tiene una capacidad que podría ser tremendamente poderosa, según la magnitud de la vanidad de quien habla. Por ejemplo, si un magus proclama «¡nadie puede romper mi Parma Magica!», un grog cercano podría lanzar de pronto un Pilum de fuego que la atraviese de lado a lado. Por suerte para todos los implicados, este Poder gasta toda la reserva de Poder de Bomburkhan, y este se aburre con mucha facilidad y se marcha en cuanto ha terminado su travesura."
+    },
+    {
+     "p" : [
+      "Orden: Tentadores",
+      "Estas dos manifestaciones de la misma criatura se describen por su papel en el coito. El íncubo, literalmente «el que yace encima», es la forma masculina; el súcubo, «el que yace debajo», la femenina. Son, sin embargo, la misma criatura, que se sirve de su capacidad de cambiar de sexo para recoger la semilla de los hombres malvados y llevarla a las mujeres malvadas. Estos demonios rara vez eligen a quienes están fuera de la edad de la virilidad. Un íncubo o un súcubo se aparece como un ser humano apuesto o hermoso, pero se lo puede distinguir de un humano porque su mano derecha está en el extremo de su brazo izquierdo, y viceversa; lo mismo ocurre con los pies. Estos demonios se esfuerzan por ocultar ese hecho.",
+      "El sexo es una poderosa fuerza corruptora al servicio del Infierno (basta con echar un vistazo al Libro del Levítico), y hay más demonios dedicados a él que los íncubos y súcubos; aunque estos son los más comunes, son también los menos poderosos. Los demonios sexuales más poderosos suelen poder herir a sus objetivos o matarlos al instante.",
+      "Un ejemplo de súcubo es Druia.",
+      "Poder Infernal: 5 (Corpus)",
+      "Virtudes y Defectos: Constitución resistente",
+      "Debilidad: Material aborrecido (la luz)",
+      "Poderes:",
+      "Sexo mudable, 0 puntos, Ini 0, Corpus: estos demonios pueden cambiar de sexo a voluntad.",
+      "Cabalgar el viento, 1 punto, Ini 0, Corpus: este Poder permite al demonio volar velozmente de un lugar a cualquier otro. El Poder dura hasta el final del viaje o hasta el alba. La mayoría de los demonios no se molestan: se descorporizan y generan un cuerpo nuevo en el otro sitio. Los demonios sexuales pueden hacerlo en vez de usar este Poder, pero entonces pierden su carga.",
+      "La cabalgada nocturna, 1 punto, Ini 0, Corpus: el demonio puede «cabalgar» a una víctima durante una noche. Este Poder hace que la víctima yazga, del todo consciente pero incapaz de resistirse, mientras el demonio la asalta. Si el demonio está en forma espiritual, la víctima puede entrever a su agresor como un fantasma. Ser cabalgado por estos demonios cuesta un nivel de Fatiga de largo plazo e impide recuperar cualquier otro nivel de Fatiga durante la noche. A veces una víctima es cabalgada varias noches seguidas y pierde un nivel de Fatiga adicional cada noche. Algunos demonios sexuales poderosos pueden causar heridas, o matar con una sola cabalgada, pero estos espíritus menores no. Otros pueden cabalgar a sus víctimas en sueños. El objetivo recupera la capacidad de moverse al alba."
+     ],
+     "caja" : "Íncubos y súcubos"
+    },
+    {
+     "c" : "Druia la Seductora"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Druia la Seductora, p. 52]"
+    },
+    {
+     "p" : "Apariencia: Druia parece una mujer joven y en forma, con un pelo largo especialmente hermoso."
+    },
+    {
+     "p" : "Entre misiones para demonios superiores, Druia suele trabajar en el comercio sexual. Atormenta a sus clientes, que rara vez buscan ayuda para librarse de ella. Muchos no se dan cuenta de que es algo más que un sueño agotador, y quienes sí lo saben no quieren hablar de las circunstancias en que la conocieron."
+    },
+    {
+     "p" : [
+      "Orden: Tentadores",
+      "Los shedim (en singular, shedeh) son los verdaderos tentadores de la humanidad: a cada ser humano se le asigna uno, en oposición directa a su ángel de la guarda. Sin embargo, la mayoría de la gente no es consciente de su shedeh; quienes tienen el Defecto de historia Mayor Atormentado por un demonio pueden tener shedim de los que son conscientes, que pueden ver y que intentan activamente apartarlos del camino del bien.",
+      "El shedeh se alimenta del yezer ha-ra (la inclinación al mal), que forma parte de toda persona, y es muy difícil librarse de la influencia de un shedeh, pues parece un viejo amigo. Puede susurrar a su objetivo con su Poder Visión, y esos comentarios parecen venir de la propia cabeza de la víctima (y el narrador debe darlos como consejos, sin mencionar para nada a un demonio).",
+      "Un shedeh queda sin poder si su víctima se da cuenta de que la están manipulando y se esfuerza activamente por sacudirse la influencia del demonio. Esto exige gastar un punto de Confianza o un punto de Fe (quizá un punto de Fe adquirido arrepintiéndose de los pecados cometidos bajo la influencia del demonio).",
+      "Un ejemplo de shedeh es Nitibus.",
+      "Poder Infernal: 20 (Vim)",
+      "Debilidad: Grupo protegido (las víctimas que rechazan al demonio de buena gana y por completo, alimentando ese rechazo con un punto de Confianza o de Fe)",
+      "Poderes:",
+      "Aparición, 1 punto, Ini 0, Imaginem: los shedim pueden tomar una forma ilusoria que solo perciben sus víctimas elegidas. Para las víctimas, la forma parece una persona real en todos los aspectos.",
+      "La protección del amigo íntimo, 0 puntos, Ini +3, Mentem: la víctima elegida de un shedeh no puede actuar directamente contra él sin una provocación extrema; sería como atacar a la propia madre. La víctima puede estar tan enfadada con el demonio como quiera, pero oponerse a él físicamente exige un enorme esfuerzo de voluntad, que debe repetirse cada vez que la víctima quiera renovar sus ataques."
+     ],
+     "caja" : "Shedim"
+    },
+    {
+     "c" : "Nitibus, un corruptor personal"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Nitibus, un corruptor personal, p. 56]"
+    },
+    {
+     "p" : "Apariencia: en su verdadero aspecto es un hombre de nariz puntiaguda con una cara a cada lado de la cabeza: una adula a su víctima y la otra critica a los demás. Viste la misma ropa que su víctima, pero no le sienta tan bien. Cuando se cubre con su Poder de Aparición solo se ve una de sus caras cada vez, pero el cuello le gira para cambiar de una a otra."
+    },
+    {
+     "p" : "Nitibus se pega a quienes tienen una inclinación natural a la crítica. Entonces fomenta ese vicio en cada ocasión, susurrando al oído de su víctima para señalarle cualquier oportunidad que de otro modo se le habría escapado de rebajar a los demás y menospreciar sus esfuerzos. Nitibus alimenta la vanidad de su víctima elegida (que sufre el Defecto de historia Atormentado por un demonio), señalándole siempre lo mucho mejor que es que sus iguales."
+    },
+    {
+     "c" : "Valefar, el demonio de los ladrones"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Valefar, el demonio de los ladrones, p. 56]"
+    },
+    {
+     "p" : "Apariencia: Valefar se aparece como un gran león sin pelo con cabeza de hombre."
+    },
+    {
+     "p" : "Los diabolistas tienen muchos usos para Valefar."
+    },
+    {
+     "p" : "Sus Poderes ayudan a la conspiración, y es uno de los demonios que enseñan a fabricar objetos mágicos con los restos de criminales ahorcados. Valefar también sabe encontrar mandrágoras para sus amos. Su imponente presencia física y su conocimiento del robo lo hacen un hábil guardián. Como es de inteligencia relativamente baja, un amo de ingenio vivo lo domina con facilidad. Sin embargo, Valefar no es tan torpe como podría pensarse. Siempre lleva a sus amos a la horca antes de que puedan arrepentirse. Sabe que no es un intrigante hábil, pero conoce a muchos demonios que sí lo son, y está dispuesto a trabajar bajo su dirección, siempre que parezca que trabaja solo. Su limitación incluye a los miembros de la Orden de Hermes, que veneran a Hermes. Por eso odia a los magi herméticos y lanza a su gente contra ellos."
+    },
+    {
+     "caja" : "La mano de gloria",
+     "p" : [
+      "Valefar puede enseñar a cualquier individuo, tenga o no el Don, a hacer una mano de gloria tomando la mano de un asesino ahorcado y sumergiéndola en una cera especialmente preparada. Quienes han recibido la ayuda de Valefar en un robo son donantes particularmente adecuados. A la mano se le ponen velas hechas de una cera nociva, con mechas de pelo de un muerto, de modo que cada dedo pueda encenderse como una vela. Una mano de gloria tiene cinco cargas, una por dedo. Cada una tiene el efecto descrito a continuación, que también puede crearse con magia hermética, como el hechizo Sueño infernal de los condenados. (Como este Poder es idéntico a un posible hechizo hermético, algunos magi fabrican manos de gloria herméticas, que ni siquiera necesitan ser manos; Valefar aborrece a los magi que lo hacen.) El objeto infernal tiene Penetración 0, pero no sufre la debilidad de Valefar a menos que el demonio lo haya fabricado en persona.",
+      "Sueño infernal de los condenados",
+      "Re(In)Me 25",
+      "Pen +0",
+      "Alc: Toque, Dur: Solar, Obj: Estructura",
+      "Una mano de gloria deja inconscientes hasta el amanecer, o hasta que se apague la mano (lo que ocurra antes), a la mayoría de las personas que estén dentro de un edificio, salvo a quien la sostiene. La mano no afecta a las personas valientes o piadosas (con Rasgos de Personalidad apropiados de +3 o más) ni a quienes posean reliquias. Los que quedan inconscientes no pueden ser despertados por medios naturales, lo que permite atarlos o asesinarlos mientras duermen. La mano no puede apagarse con agua, pero sí con leche o con el aliento de quien la encendió. La mano no se enciende si hay alguien despierto en el edificio. Si no se logra encender la mano, no se gasta una carga.",
+      "(Efecto: Base 4, +1 Toque, +3 Estructura, +1 requisito de In)"
+     ]
+    }
+   ]
+  },
+  {
+   "n" : "Engañadores: Acusadores",
+   "pags" : "58-64",
+   "bloques" : [
+    {
+     "n" : "Capítulo seis"
+    },
+    {
+     "h" : "Demonios engañadores"
+    },
+    {
+     "c" : "Andrew, un fantasma infernal"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Andrew, un fantasma infernal, p. 58]"
+    },
+    {
+     "p" : "Apariencia: Andrew solo lo ven quienes tienen Clarividencia (y aquellos a quienes ataca con su Poder de Visión). Se aparece como era en vida, un campesino fornido de nariz deforme, salvo que tiene un par de cuernos y le salen alas de murciélago de los hombros. Lleva un mazo y un puñado de clavos oxidados, cada uno de ocho pulgadas de largo."
+    },
+    {
+     "p" : "Andrew fue ahorcado hace ocho años por asesinar a su esposa y al amante de esta. Este crimen, aunque movido por la pasión, no fue un crimen del momento: Andrew preparó con esmero la situación que causaría más tormento a los adúlteros, los envenenó con una toxina de acción lenta y luego les clavó clavos en los cuerpos retorcidos mientras morían. Ahora Andrew recorre la tierra descubriendo los crímenes de los amantes infieles."
+    },
+    {
+     "c" : "Bordelon, una atormentadora personal"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Bordelon, una atormentadora personal, p. 60]"
+    },
+    {
+     "p" : "Apariencia: Bordelon se aparece como una anciana de rostro severo, con el pelo recogido en un moño tan apretado que le deforma la cara; en él esconde sus pequeños cuernos. Tiene la piel moteada de manchas de la edad y viste un vestido austero que le tapa las pezuñas hendidas y la cola bífida. Adopta los modales de una institutriz severa. Lleva una vara de sauce atada con cuero, que maneja con maestría para infligir el mayor dolor posible."
+    },
+    {
+     "p" : "Bordelon cree que la mansedumbre es una virtud y que quienes se esfuerzan por mejorar son víctimas del orgullo. Su objetivo es aplastar toda ambición e impedir que aquellos a quienes vigila cometan el mismísimo pecado de Satanás. Bordelon elige a un niño al principio de su vida y se convierte en su atormentadora personal (concediéndole el Defecto de historia Atormentado por un demonio). El niño pronto aprende que las apariciones periódicas del demonio son más frecuentes cada vez que intenta destacar entre sus iguales, así que sus víctimas tienden a volverse retraídas, sin ambición y mansas. Siempre que su víctima actúa de un modo que le concedería un punto de Confianza por una mayor valoración de sí misma, puede esperar una visita de Bordelon para castigar la presunción."
+    },
+    {
+     "c" : "La olla del avaro, perdición del acaparador"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): La olla del avaro, perdición del acaparador, p. 62]"
+    },
+    {
+     "p" : "Apariencia: la olla del avaro parece un caldero pequeño de latón, de tres patas. Su superficie suele estar brillante y lisa, pero puede deslustrarse o grabarse dibujos a voluntad. Cuando habla, su voz suena hueca y metálica."
+    },
+    {
+     "p" : "La olla del avaro afirma que su misión es castigar a los ricos codiciosos. Lo hace quitándoles parte de su riqueza y, si no demuestran un cambio de actitud adecuado, infligiéndoles su Poder Obsesión para asegurarse de que lleguen al Infierno. La olla puede hablar y dice tanto a la persona rica a quien roba como a la persona pobre a quien favorece que sus actos son un castigo por la codicia y el maltrato a los pobres."
+    },
+    {
+     "c" : "Nithael, el Gran Nivelador"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Nithael, el Gran Nivelador, p. 63]"
+    },
+    {
+     "p" : "Apariencia: Nithael toma el aspecto de un hombre demacrado, de piel verdiazul y una cara que parece estirada hacia fuera de la cabeza con unas tenazas. Sus piernas acaban en garras de ave. No tiene pelo y rehúye la ropa."
+    },
+    {
+     "p" : "A Nithael le interesan quienes abusan de sus puestos de poder. Disfruta enormemente visitando a príncipes seculares y eclesiásticos que gobiernan por amor al poder, pero no se limita a tan insignes figuras. Todos los que usan el poder de sus cargos —concedido por el nacimiento, por los hombres o por Dios— son sus presas."
+    },
+    {
+     "p" : "Pone a prueba a aquellos a quienes acusa, acudiendo a ellos con una queja legítima, y ay de aquel que le caiga mal. Sus armas principales son sus obsesiones: pasa semanas o meses trabajando para aumentar la vanidad de su víctima, inflando la opinión que tiene de sí misma y haciendo que abuse aún más de su poder. Después pasa a la aversión por sí misma y aplasta su ego. La atormenta mientras duerme con su Poder Visión hasta que es otra mujer del todo, despojada de confianza y temblando de debilidad. Cuando ha terminado con ella, el suicidio parece la única salida."
+    }
+   ],
+   "id" : "c-6-acusadores"
+  },
+  {
+   "id" : "c-6-embaucadores",
+   "pags" : "58-64",
+   "bloques" : [
+    {
+     "n" : "Capítulo seis: demonios engañadores"
+    },
+    {
+     "c" : "Aqrab la Conjuradora"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Aqrab la Conjuradora, p. 58]"
+    },
+    {
+     "p" : "Apariencia: en su forma natural, Aqrab es una nube de humo azul medianoche llena de ojos y de fauces abiertas. Suele envolverse en una ilusión para parecer una mujer árabe de piel azul y pelo azul oscuro, vestida solo con un taparrabos. También puede aparecer como esa misma mujer, pero sin el color azul; en esa forma viste de azul."
+    },
+    {
+     "p" : "Aqrab es una Embaucadora especialmente activa en las tierras del Islam. Se hace pasar por una hechicera o una djinnja dispuesta a enseñar a otros su magia, que incluye, entre otros Poderes, el saber convocar criaturas mágicas. Lo que en realidad hace es ponerlos en el camino de convertirse en diabolistas. Es capaz de enseñar a alumnos con el Don las Habilidades Infernales de Encantamiento y Diablería (véase el capítulo 10, «Los Maleficia») y las Artes goéticas de Convocación y Dominar (véase el capítulo 11, «Ars Goetia»). Quien aprende de ella resta su Poder de la penalización que se aplica a los Totales de estudio al aprender Habilidades sobrenaturales (ArM5, p. 166)."
+    },
+    {
+     "caja" : "Enervadores",
+     "p" : [
+      "Orden: Embaucadores",
+      "Estos demonios rondan a los magos y hacen que su magia parezca más fuerte de lo que es. Fomentan el exceso de confianza. Este aumento de poder se usa a menudo para anular el efecto debilitador habitual sobre los Poderes afines a la Magia en un aura infernal, y a veces incluso para imitar los efectos de un aura de Magia. Los enervadores se aparecen como Embaucadores típicos —tajos de oscuridad llenos de ojos y dientes—, pero además tienen manos desencarnadas y con garras que flotan en la oscuridad.",
+      "Poder Infernal: 20 (Vim)",
+      "Debilidad: Sal",
+      "Poderes:",
+      "Impulso del embaucador, 1 o más puntos, Ini +5, Vim: cuando un demonio usa este Poder, su objetivo es un hechizo lanzado por un mortal. El demonio debe gastar al menos un Punto de Poder en el efecto, pero puede decidir gastar más. También debe penetrar la Resistencia Mágica del lanzador, si la tiene. Por cada punto de Poder que gaste el demonio, el magus obtiene +2 a su Total de Lanzamiento. Sin embargo, el demonio puede manipular en aspectos menores los hechizos potenciados con este Poder, como cambiar el objetivo del hechizo, poner fin a la concentración a su capricho y cosas por el estilo. El hechizo debe seguir dentro de las reglas de los Hechizos Similares (ArM5, p. 101) y no puede ser más poderoso que el nivel del hechizo + los Puntos de Poder gastados, pero por lo demás el demonio es libre de manipular cualquier aspecto del hechizo. Si el jugador del lanzador de hechizos saca un cero mientras está bajo la influencia de este Poder, debe tirar un dado de pifia adicional."
+     ]
+    },
+    {
+     "caja" : "Vigilantes",
+     "p" : [
+      "Orden: Duques de los Embaucadores",
+      "La leyenda de los Vigilantes cuenta que hubo ángeles (llamados colectivamente los Grigori) enviados por Dios a la tierra para instruir a la humanidad. Sin embargo, algunos de estos Grigori empezaron a cohabitar con las hijas de los hombres. Se corrompieron y cayeron de la gracia de Dios, se unieron a las filas de los Embaucadores y enseñaron a la humanidad los secretos de los Poderes Sobrenaturales. Los Vigilantes están entre los miembros más poderosos de la orden y son muy buscados por quienes quieren practicar la magia. Como hay Vigilantes santos (véase Realms of Power: The Divine, p. 26), muchos no se dan cuenta de que estas criaturas enseñan «magia» de una fuente impía. A diferencia de los demás Embaucadores, los Grigori impíos tienen forma humana, aunque son de un negro macizo y más altos que los gigantes; de su forma no se distingue ningún detalle, salvo los cientos de ojos que cubren su piel lisa. Son eternamente silenciosos y comunican sus enseñanzas directamente a la mente de sus alumnos. Todos estos demonios de alto rango tienen el rango de Duque.",
+      "Un ejemplo de Vigilante es Forcas.",
+      "Poder Infernal: 40 (Corpus)",
+      "Debilidad: Lo ordenado",
+      "Poderes:",
+      "La conversación sin palabras, 0 puntos, Ini 0, Mentem: los Vigilantes pueden hablar directamente a la mente de cualquier criatura que vean (si penetran su Resistencia Mágica) y pueden elegir oír cualquier respuesta, mental o verbal, que dé el objetivo.",
+      "Conocimiento corrupto, 2 puntos, Ini –3, Mentem: cuando un Vigilante pasa una estación enseñando una Habilidad (de cualquier tipo, también sobrenatural), usa este Poder para corromper lo que enseña y concede el Defecto Habilidad corrupta (Habilidad) (véase el capítulo 9, «Personajes infernales», Nuevos Defectos). El Poder solo inflige el Defecto si el personaje instruido aumenta la puntuación de la Habilidad gracias a la enseñanza del demonio. Quienes sufren este Poder pronto descubren que obtienen mayores recompensas si usan su Habilidad con fines egoístas o pecaminosos."
+     ]
+    },
+    {
+     "c" : "Forcas"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Forcas, p. 61]"
+    },
+    {
+     "p" : "Apariencia: su forma natural es la de un Vigilante, aunque con su Poder impío de Fantasmagoría (véase el capítulo 10, «Los Maleficia», Fantasmagoría) suele tomar la de un anciano apoyado en un bastón nudoso tallado con muchos ojos que vigilan. Como todos los Vigilantes es mudo, pero se comunica directamente con la mente de sus objetivos mientras finge hablar moviendo la boca como corresponde."
+    },
+    {
+     "p" : "Forcas es muy conocido entre los magos naturales y otros hechiceros de los setos instruidos; dedica su tiempo a enseñarles retórica, lógica y matemáticas, además de los Poderes impíos que conoce. Como muchos Embaucadores, afirma ser un espíritu aéreo (afín al reino de la Magia, y no al Infernal) y aparentemente enseña su saber por buena voluntad. Suele conseguir un famulus (véase el capítulo 5, «Demonios corruptores», Famuli) para cualquiera de sus alumnos que tenga capacidades mágicas, para que el famulus pueda ocultar su naturaleza infernal. Puede volver invisibles a las personas y recuperar bienes perdidos. Sin embargo, a sus alumnos les dice que les enseña a volverse invisibles, cuando en realidad es Forcas quien produce la ilusión, oculto a la vista en su forma descorporizada."
+    },
+    {
+     "caja" : "Espíritus de Salomón",
+     "p" : [
+      "Orden: Embaucadores",
+      "El poderoso rey-mago Salomón mandó a muchos demonios al servicio de Dios. Entre los que convocó había siete espíritus femeninos, que se aparecieron juntos y hablaron con una sola voz. Se llamaron a sí mismos Engaño, Discordia, Batalla, Envidia, Poder, Error y Corrupción. Cada una amenazó al rey Salomón con sus poderes, pero su santidad era demasiado grande y las puso a trabajar en la construcción de su templo.",
+      "Aunque Salomón ató a los demonios con el poder de su sello, desde entonces han escapado a su control y vuelven a vagar por la tierra. Estos demonios nunca aparecen solos y bien podrían ser siete reflejos de un mismo demonio más poderoso.",
+      "Los Siete Espíritus de Salomón toman la forma de mujeres hermosas de largos cabellos rubios, vestidas con finas prendas de seda. Sin embargo, tienen las manos atadas con alambre a la espalda y entre sí, y los ojos son agujeros vacíos. Este aspecto es en realidad el interior de sus cuerpos; si se vuelven del revés muestran su verdadera forma, que es la de siete columnas de oscuridad llenas de ojos y de armas.",
+      "Poder Infernal: 20 (Corpus)",
+      "Debilidad: Material aborrecido (una gema inscrita con el Sello de Salomón)",
+      "Poderes:",
+      "Lo peor que puedes ser, 2 puntos, Ini +0, Mentem: los Espíritus de Salomón pueden infligir a una víctima una de las siete maldiciones que les dan nombre. La Maldición del Engaño impide a la víctima decir la verdad. La Maldición de la Discordia vuelve a la víctima pendenciera por la menor cuestión. La Maldición de la Batalla hace que otros peleen por la víctima. La Maldición de la Envidia hace que otros envidien a la víctima y obren el mal contra ella. La Maldición del Poder llena a la víctima de una ambición y una obsesión abrumadoras por el poder desnudo. La Maldición del Error hace que la víctima malinterprete todo lo que se le dice con seriedad. La Maldición de la Corrupción amplifica el peor rasgo de la víctima hasta proporciones trágicas. Cada maldición debe tratarse como una Maldición Menor y es permanente, a menos que se obligue a los espíritus a retirarla o que la elimine algún agente Divino."
+     ]
+    }
+   ],
+   "n" : "Engañadores: Embaucadores (Aqrab, Forcas y los vigilantes)"
+  },
+  {
+   "n" : "Engañadores: Espíritus del Engaño (Ataf, Berith, dragones, Premnemosyne)",
+   "id" : "c-6-espiritus-engano",
+   "pags" : "59-65",
+   "bloques" : [
+    {
+     "n" : "Capítulo seis: demonios engañadores"
+    },
+    {
+     "c" : "Ataf el Separador"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Ataf el Separador, p. 59]"
+    },
+    {
+     "p" : "Apariencia: la forma natural de Ataf es la de un hombre con cabeza de serpiente. Pero, como demonio cambiaformas, puede adoptar la de cualquier hombre o mujer que conozca, y, al cambiar de forma, adopta también la ropa de su nueva figura."
+    },
+    {
+     "p" : "El campo especial de Ataf es separar a un marido de su esposa. No elige a quienes ya tienen un matrimonio tambaleante; en cambio, victimiza a las parejas cuyo matrimonio parece feliz. Su modus operandi habitual es hacerse pasar por una mitad de la pareja y dejarse ver de forma llamativa por vecinos y amigos comportándose de un modo inapropiado. Ataf prefiere dejar que la sospecha, los celos y los reproches separen al marido y a la esposa, sentimientos que refuerza con sus Obsesiones. Para su eterna frustración, sus Poderes no funcionan con quienes tienen Amor Verdadero: nunca confunden su forma cambiada con la de su amado (solo ven a alguien que se le parece vagamente), y sus demás Poderes se ven afectados de igual modo. Sin embargo, no es capaz de reconocer el Amor Verdadero hasta que sus Poderes fallan; más de uno de sus «proyectos» ha sido derribado por Amantes Verdaderos y, cuando se topa con ellos, suele abandonar su sutileza habitual y arremeter contra ellos con una violencia impropia de él."
+    },
+    {
+     "c" : "Berith el Ennoblecedor"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Berith el Ennoblecedor, p. 59]"
+    },
+    {
+     "p" : "Apariencia: Berith se aparece como un soldado vestido por completo de rojo y montado en un caballo rojo. Siempre lleva corona. Parece un hombre a caballo, pero su parte humana no se separa de la equina."
+    },
+    {
+     "p" : "Berith puede transformar el modo en que parecen las cosas, de manera que aparenten ser más nobles de lo que son. Berith es un mentiroso consumado, porque puede hacer que las ideas parezcan nobles. Es popular entre los alquimistas, porque puede hacer que los metales viles parezcan valiosos y ofrece una instrucción sin valor que parece sabia. La arrogancia de Berith le impide transformarse a sí mismo: su naturaleza demoníaca siempre es evidente y nunca elige manifestarse con otra forma."
+    },
+    {
+     "p" : "El ardid favorito de Berith es la producción de nobles indignos. A veces consigue que maten a un terrateniente y lo sustituye por un sirviente alterado mágicamente. Estos impostores no tienen los recuerdos ni la personalidad de las personas a las que sustituyen y deben trabajar con diligencia para evitar que los descubran. La ilusión de Berith no sobrevive a los sacramentos, así que sus sirvientes suelen fingir que comulgan en privado. Berith también ayuda a menudo a usurpadores a reclamar honores. Su mayor éxito, ayudar a Abimelec a gobernar Israel durante tres años como si fuera su rey, se recoge en el Libro de los Jueces."
+    },
+    {
+     "caja" : "Dragones infernales",
+     "p" : [
+      "Orden: Maestros de los Espíritus del Engaño",
+      "Estos horribles demonios pueden encontrarse rondando parajes salvajes aislados, a menudo montañas y pantanos. Toman la forma de dragones de al menos Tamaño +5, con escamas corroídas de un repugnante tono verde negruzco y inmensas fauces llenas de dientes. Los dragones infernales rara vez tienen alas. Cada dragón tiene al menos una forma humana que adopta con regularidad, y puede interesarse por la población humana local, a menudo explotándola y causando miseria. Muchos usan sus poderes de engaño para provocar guerras entre tierras vecinas, para saciar su hambre de cadáveres. Solo pueden ser enfrentados sin peligro por los puros de corazón, a quienes no pueden dañar; para reclamar esta protección, un personaje debe tener Fe Verdadera o al menos dos Rasgos de Personalidad nobles de +3 o más, y ningún pecado en su conciencia que no haya sido absuelto.",
+      "Poder Infernal: 35 (Animal)",
+      "Debilidad: Grupo protegido (los puros de corazón)",
+      "Poderes:",
+      "Veneno, 0 puntos, Ini +3, Aquam: la saliva de un Dragón Infernal es un veneno horrible que pudre la carne y otros materiales orgánicos. Quien sea mordido por una de estas criaturas, aunque el daño del mordisco fuera absorbido por completo, debe hacer una tirada de Vitalidad contra un Factor de Dificultad de 9 o sufrir una Herida Media. Si la saliva entra en contacto con madera o con cualquier material orgánico más blando (como una armadura de cuero o las correas de cuero de una armadura de metal), lo disuelve en un asalto.",
+      "Envenenar el aire, 8 puntos, Ini +0, Auram: el demonio puede exhalar una nube de humo venenoso que contamina el aire hasta una legua (según el viento dominante). Las plantas que entran en contacto con este humo se marchitan y mueren, y las criaturas sufren +15 de daño por corrosión."
+     ]
+    },
+    {
+     "caja" : "Hombres de Buena Intención",
+     "p" : [
+      "Orden: Espíritus del Engaño",
+      "Los Hombres de Buena Intención son demonios menores que fomentan la relajación espiritual, normalmente mediante excesos de virtud. Promueven la idea de que la Iglesia es demasiado estricta en su interpretación de la Biblia, o demasiado laxa. Sugieren que los vicios menores son inofensivos y, por tanto, no son realmente vicios. Los Hombres de Buena Intención suelen parecer, por lo demás, rectos en sus opiniones, y solo propagan un único vicio.",
+      "En su forma material natural, son serpientes del tamaño de una persona con cabeza de hombre. Cuando usan el Poder Forma de hombre de su orden, solo pueden tomar una única forma, la de un ser humano genérico de un tipo concreto (mercader, soldado, noble, sacerdote, etc.). Sin embargo, cada observador los ve de manera distinta, según las ideas previas del observador sobre ese grupo de individuos. Si una víctima describe a un Hombre de Buena Intención concreto ante un grupo, el resto del grupo ve al demonio como espera verlo, es decir, ajustado a la descripción dada.",
+      "Un ejemplo de Hombre (o, más bien, Mujer) de Buena Intención es Premnemosyne.",
+      "Poder Infernal: 5 (Mentem)",
+      "Debilidad: Grupo protegido (quienes ya están entregados a su vicio)"
+     ]
+    },
+    {
+     "c" : "Premnemosyne, falsa profetisa"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Premnemosyne, falsa profetisa, p. 64]"
+    },
+    {
+     "p" : "Apariencia: esta demonia siempre parece una Sabia, pero, como es propio de su familia de demonios, su aspecto real cambia según las ideas previas de quien la mira."
+    },
+    {
+     "p" : "Premnemosyne es una demonia de la acedia, la versión espiritual del pecado de la pereza. Hace daño propagando falsas profecías. Los sucesos que predice son siempre precipitados: animan a los personajes a evitar implicarse en situaciones que podrían corregir, pues, les asegura, todo acabará bien al final. Premnemosyne anima a la gente a confiar en la Providencia, más allá de todo límite de cautela. A menudo sirve a otros demonios. Su habilidad para predecir el patrón de los sucesos futuros está muy desarrollada y aconseja a los diabolistas sobre el futuro. No es una guerrera y nunca lucha, pero de vez en cuando maniobra para que la gente parezca matarla, y poder así hacerlos acusar de asesinato."
+    },
+    {
+     "p" : "Premnemosyne está actualmente activa en un pueblo pequeño de la Renania, gobernado por un noble bajo influencia diabólica. Difunde cuentos populares sobre un héroe que vendrá a derribarlo, de modo que la gente siente la tentación de esperar a un salvador que nunca llegará."
+    }
+   ]
+  },
+  {
+   "n" : "Destructores: Furias",
+   "bloques" : [
+    {
+     "n" : "Capítulo siete"
+    },
+    {
+     "h" : "Los demonios como destructores"
+    },
+    {
+     "c" : "Architectus, el demonio constructor"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Architectus, el demonio constructor, p. 66]"
+    },
+    {
+     "p" : "Apariencia: La forma natural de Architectus es la de un hombre grande con alas de murciélago, y cuernos, pezuñas y barba de cabra. En esta forma lleva un látigo enorme y aceitoso, que hace restallar como un trueno hacia cada uno de los cuatro puntos cardinales antes de dar órdenes a su hueste de sirvientes. Las cuatro tiras del látigo acaban en pesas llameantes. La forma humana que más usa es la de un hombre muy fornido, con la que hace el primer contacto con sus víctimas. En ella a veces ha dicho que su familia es de Sicilia, donde está una de las entradas a la regio en la que tiene su casa."
+    },
+    {
+     "p" : "Architectus manda una hueste de criaturas menores y las usa para construir caminos y puentes en una sola noche. Suele levantar una obra después de cerrar un trato con un mortal. Por ejemplo, a menudo acepta que, a cambio de su trabajo, se quedará con el primer ser que cruce un puente. Casi siempre la astucia del mortal le arrebata su pago. Architectus recibe con gusto este desenlace, pues con el tiempo cada puente o camino perjudica a quienes viven cerca. Aldeas antes separadas por barrancos pueden saquear los rebaños de las otras. Los mercaderes abren rutas por la zona y traen riqueza y vicio. Los generales las usan para mover sus ejércitos, y sus soldados, que viven sobre el terreno, arrasan el campo. Ese daño suele acabar con la persona que hizo el trato inicial con Architectus. Los mitos sobre cómo se engañó a Architectus para que construyera un camino o un puente nunca incluyen este detalle."
+    },
+    {
+     "p" : "A sus víctimas, Architectus les parece una Furia. Puede interrumpir a voluntad su furia berserker, y su preferencia por planes que tardan décadas en madurar hace difícil clasificarlo. A menudo finge que la luz del día, o el canto del gallo, lo repele, pero no es así: la luz del sol le resulta desagradable, pero puede soportarla si es necesario. A sus sirvientes la luz del sol les resulta dolorosa, pero temen más su látigo que al sol, y por eso, en casos excepcionales, se les puede obligar a trabajar de día."
+    },
+    {
+     "caja" : "Semilla de historia: la hija del demonio",
+     "p" : [
+      "Architectus cría niños, en parte como pasatiempo, pero también como extensión de sus grandes planes. Encuentra a una muchacha huérfana con un fuerte Talento sobrenatural y la cría como hija suya en una regio infernal. La muchacha siempre conoce a un joven héroe del mundo mundano, siempre roba el látigo que cree que manda sobre la horda de demonios de Architectus, y siempre se las arregla para escapar con su galán. Con la horda, controlada por el látigo, construye un gran castillo y llena su tesorería con oro robado como dote, y luego engaña a su colérico padre hasta que este acaba por consentir.",
+      "Las «hijas» de Architectus siempre parecen atraer a héroes de pequeños dominios acosados por un vecino algo más poderoso. La nueva fortaleza y el montón de oro siempre alargan la guerra, porque dan ventaja a la nación adoptiva de la muchacha, aunque solo en pequeña medida. Los castillos y palacios que levantan las hijas de Architectus son focos de tragedia, y él sigue de cerca a sus nietos, porque sus hijas suelen transmitir algunos de sus trucos a sus descendientes. Eso los hace vulnerables a una mayor corrupción."
+     ]
+    },
+    {
+     "c" : "Bael, Destructor de Naciones"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Bael, Destructor de Naciones, p. 67]"
+    },
+    {
+     "p" : "Apariencia: Bael se aparece como una criatura de tres cabezas: de sapo, de gato y de hombre. Su cuerpo es como el de un león, pero sin pelo y sin cola."
+    },
+    {
+     "p" : "Bael es uno de los más terribles de su orden demoníaco. Se arroga el título de Rey, lo cual es claramente irónico, pues busca provocar guerras entre naciones y destruir reinos. Bajo su dirección, los demonios menores hacen que estallen pequeños conflictos entre territorios vecinos, mientras Bael acecha en la corte de uno u otro de los gobernantes y usa su poder para empujar a su víctima a actos precipitados. Prefiere no convertir en esclavos a sus objetivos reales (véase su Poder de El gusano de la mente), pues, al saltarse el libre albedrío, no gana almas para el Infierno."
+    },
+    {
+     "caja" : "Demonios de la Quinta Trompeta",
+     "p" : [
+      "Orden: Furias",
+      "Estos horribles demonios son la fuerza de élite de las Furias, bajo el mando directo de su jefe, Abaddon. Surgirán del Infierno cuando suene la Quinta Trompeta en el fin de los tiempos y devorarán a todos los que queden sobre la tierra (como detalla el Apocalipsis). Hasta ese día, estos demonios hacen incursiones ocasionales en la tierra por orden de su señor o a petición de un mago infernal que quiere sembrar la destrucción entre sus enemigos.",
+      "Estos demonios parecen caballos, pero con rostro de hombre. Llevan coronas de oro, tienen el pelo largo y dientes de león. Lucen un par de alas de murciélago y cola de escorpión. Quienes han estudiado bestiarios los confunden a menudo con mantícoras; sin embargo, las mantícoras no son demonios.",
+      "Poder Infernal: 20 (Animal)",
+      "Debilidad: Material aborrecido (el sonido de un cuerno de latón)",
+      "Poderes:",
+      "Ineludible, 0 puntos, Ini 0, Corpus: Si se les da el comienzo de un rastro de huellas, o una Conexión Arcana con algún objetivo, estos demonios pueden dar caza sin fallo a cualquier presa. El perseguidor no se deja engañar por las argucias habituales, como cruzar agua o volver sobre los propios pasos, pero si el perseguido entra en una iglesia, se pone en presencia de una reliquia con al menos 2 Puntos de Fe, o entra en una protección mágica que supere su Poder (como la Égida del hogar o el Círculo de protección contra demonios), el demonio pierde el rastro de su presa hasta que esta salga.",
+      "Cola de escorpión, 0 puntos, Ini 0, Corpus: Su cola puede golpear a cualquier adversario una vez por asalto de combate, además de cualquier otro ataque. La cola tiene las estadísticas de arma de una lanza larga y, si impacta, inyecta veneno aunque se absorba todo el daño del arma. El veneno tiene un Factor de Dificultad de 9 para resistirlo e inflige una Herida Media. Este veneno disuelve además el metal, la piedra o materiales más débiles como si el objeto hubiera recibido el impacto de Destrucción de la barrera metálica."
+     ]
+    },
+    {
+     "p" : [
+      "Un grupo de luciferinos (véase el capítulo 13: Tradiciones infernales) ha invocado a algunos de estos demonios para confirmar su propia interpretación de los Últimos Días. Sin embargo, no contaban con que los demonios fueran tan poderosos; no pudieron atarlos y fueron devorados. Los demonios siguen rondando la región y sembrando miedo y confusión. Un sacerdote ha reconocido su descripción por el Apocalipsis y ha convencido a su rebaño de que la Quinta Trompeta ya ha sonado."
+     ],
+     "caja" : "Semilla de historia: demonios de la Quinta Trompeta"
+    },
+    {
+     "c" : "Gavi, un dibbuk"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Gavi, un dibbuk, p. 69]"
+    },
+    {
+     "p" : "Apariencia: Ninguna. Con Clarividencia, Gavi se ve como era en vida, un judío rico, pero con unos ojos salvajes en los que brilla la locura. Tiene las manos encorvadas como garras y la boca llena de dientes afilados como dagas."
+    },
+    {
+     "p" : "En vida, Gavi fue un mercader avaro que fue al Infierno por sus pecados. Desesperado por librarse del pecado de la avaricia, convencido de que así podrá entrar en el Cielo, obliga a sus víctimas a cometer locos actos de caridad. Les regala todo su dinero, obliga a otros a quedarse con sus posesiones más preciadas e incluso da de comer a la fuerza a los mendigos."
+    },
+    {
+     "caja" : "Dibbukim",
+     "p" : [
+      "Orden: Furias",
+      "Un dibbuk es un espíritu humano sin cuerpo, propio de la tradición judía, que, a causa de pecados pasados, vaga sin descanso hasta encontrar refugio en el cuerpo de una persona viva a quien el pecado ha hecho vulnerable. Se le puede expulsar mediante el exorcismo, que hace que abandone el cuerpo por el dedo meñique del pie. Como otros fantasmas infernales, un dibbuk no puede coagular un cuerpo material, sino que tiene que acechar invisible hasta ver a uno de los vivos cometer un pecado. Los dibbukim se distinguen de los vivos en que hablan con la voz que tenían en vida y siempre obran de forma errática. Para quienes pueden ver la forma incorpórea de un dibbuk, los dibbukim aparecen como eran en vida, salvo que sus rasgos están mezclados con los de animales depredadores como lobos, leones, osos y buitres.",
+      "Un ejemplo de dibbuk es Gavi.",
+      "Poder Infernal: 15 (Mentem)",
+      "Debilidad: Compulsión",
+      "Poderes:",
+      "Posesión, puntos variables, Ini +2, Mentem: Véase el capítulo 4: Las legiones infernales, Poderes demoníacos."
+     ]
+    },
+    {
+     "c" : "Sabaoth"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Sabaoth, p. 75]"
+    },
+    {
+     "p" : "Apariencia: En su forma natural, los Sabaoth se aparecen como un solo cuervo del tamaño de un águila. Sus ojos son siempre de colores distintos, el izquierdo rojo y el derecho azul. Conservan este rasgo cuando el demonio usa su Poder de La bandada de cuervos."
+    },
+    {
+     "p" : "A Sabaoth se le trata siempre en plural, incluso cuando solo hay uno. Pueden dividirse en una veintena de pájaros menores y, bajo esas formas, causar toda clase de males. Su propósito principal es asegurarse de que las viejas disputas continúen, y procuran que los miembros clave de la disputa conozcan los actos del bando contrario. Sabaoth usa su Poder de Visiones para transmitir información a las víctimas que se propone."
+    }
+   ],
+   "pags" : "66-75",
+   "id" : "c-7-furias"
+  },
+  {
+   "n" : "Destructores: Potencias Aéreas",
+   "pags" : "67-76",
+   "bloques" : [
+    {
+     "n" : "Capítulo siete: Los demonios como destructores"
+    },
+    {
+     "caja" : "Aethnici",
+     "p" : [
+      "Orden: Potencias Aéreas",
+      "En la Antigüedad, los aethnici moraban en las llamas de los fuegos de sacrificio; ahora puede haberlos en cualquier fuego de regiones profanas, en especial en las auras infernales. De forma natural se muestran como figuras vagamente humanas hechas solo de llamas, pero a menudo toman la forma de serpientes o lagartos. Causan travesuras, como hacer saltar chispas de un hogar para que prendan en los materiales cercanos, aunque algunos tienen mayores ambiciones y fomentan la clase de incendios que pueden devorar ciudades enteras.",
+      "Poder Infernal: 15 (Ignem)",
+      "Virtudes y Defectos: Inmunidad Mayor (fuego y calor)",
+      "Debilidad: Vulnerabilidad (el agua)",
+      "Poderes:",
+      "Forma de serpiente, 1 punto, Ini 0, Animal: El aethnicus puede adoptar la forma de cualquier serpiente, lagarto o salamandra. Este Poder dura hasta que el demonio decide volver a su forma.",
+      "Control elemental del fuego, puntos variables, Ini +1, Ignem: Como el Poder común a todas las Potencias Aéreas. Los aethnici prefieren efectos como Fuego de avispas y El salto tembloroso de la llama de la antorcha."
+     ]
+    },
+    {
+     "c" : "Fimus, demonio guerrero"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Fimus, demonio guerrero, p. 68]"
+    },
+    {
+     "p" : "Apariencia: Fimus se aparece como un hombre inmenso que parece hecho de peñascos. Tiene un solo ojo, en el centro de la frente. Lleva una porra inmensa hecha de una estalagmita."
+    },
+    {
+     "p" : "Fimus es solo uno de muchos demonios hermanos (todos con el mismo nombre); su madre produce más cada vez que evacua el vientre. Él y sus hermanos son soldados de a pie y tropas de choque muy apreciadas por otros demonios, porque son guerreros eficaces y demasiado estúpidos para albergar de verdad pensamientos rebeldes. Cada uno de los hermanos tiene un Material aborrecido distinto, según lo que comiera su madre antes de su nacimiento."
+    },
+    {
+     "p" : [
+      "Orden: Potencias Aéreas",
+      "En su forma natural, los fictiles (en singular, fictilis) parecen hechos de arcilla húmeda. Son más grandes que un hombre y tienen miembros toscamente formados, a menudo desparejos, como de animales distintos. Sin embargo, los fictiles son cambiaformas que suelen adoptar la forma de animales —sobre todo domésticos y mascotas— y viven junto a los hombres. A menudo se quedan con una familia durante mucho tiempo y la corrompen sutilmente de muchas maneras menores, casi siempre imponiéndole pequeñas calamidades.",
+      "Poder Infernal: 10 (Terram)",
+      "Virtudes y Defectos: Cambiaformas",
+      "Debilidad: Agua corriente",
+      "Poderes:",
+      "Control elemental de la tierra, puntos variables, Ini +1, Terram: Como el Poder común a todas las Potencias Aéreas. Prefieren efectos como Tierra que ya no se quiebra y Puño demoledor.",
+      "Arruinar el hogar, 1 punto, Ini 0, Herbam: Los fictiles pueden acarrear desgracias a una familia echando a perder la comida, pudriendo los cimientos e incluso agostando las cosechas. Cada uso de este Poder puede destruir tres raciones de comida o una cantidad Individual de materia vegetal. Como alternativa, si se usa a diario durante toda la estación de crecimiento de primavera, puede reducir a la mitad la productividad de un campo de cultivos o de forraje."
+     ],
+     "caja" : "Fictiles"
+    },
+    {
+     "caja" : "Lucífugos",
+     "p" : [
+      "Orden: Potencias Aéreas",
+      "Los lucífugos son una estirpe de demonios que moran por naturaleza en lo hondo de la tierra y prefieren no tener trato con la humanidad. Sin embargo, algunos hechiceros los hacen salir por su capacidad de revelar pensamientos secretos. Los lucífugos necesitan oscuridad absoluta (también se les llama «los que huyen de la luz») y no se sabe cuál es su verdadera forma, si es que la tienen. La mayoría supone que adoptan la forma de sombras o manchas de oscuridad.",
+      "Poder Infernal: 20 (Ignem)",
+      "Debilidad: Vulnerabilidad (la luz)",
+      "Poderes:",
+      "Control elemental del fuego, puntos variables, Ini +1, Ignem: Como el Poder común a todas las Potencias Aéreas. Sin embargo, con este Poder los lucífugos solo pueden afectar a la luz, no al fuego ni al calor, e incluso así no pueden crear luz en absoluto. Prefieren efectos como Penumbra del anochecer y La visión de la luz del calor.",
+      "Robar sangre, 1 punto, Ini +2, Corpus: El toque de un lucífugo hace que la sangre salga del cuerpo de la víctima a través de la piel. Si una tirada de Vitalidad contra un Factor de Dificultad de 3 tiene éxito, el objetivo pierde un nivel de Fatiga; si no, sufre una Herida Leve. La herida se muestra como un cardenal cubierto de sangre.",
+      "Robar pensamientos, 4 puntos, Ini 0, Mentem: Este demonio puede elegir quitar de la mente de una persona un solo hecho, recuerdo o deseo. Este Poder solo funciona una vez para el lucífugo con un mismo objetivo. El pensamiento robado desaparece para siempre, aunque un deseo puede volver de forma natural y los hechos pueden volver a aprenderse."
+     ]
+    },
+    {
+     "c" : "Morrighu, la Bruja Chillona"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Morrighu, la Bruja Chillona, p. 73]"
+    },
+    {
+     "p" : "Apariencia: Morrighu tiene el cuerpo de una corneja carroñera, pero de cintura para arriba es una anciana. Le salen de los hombros unas enormes alas negras. Tiene las orejas largas y puntiagudas, y siempre la acompaña un viento fuerte."
+    },
+    {
+     "p" : "Morrighu es un demonio de la guerra. En otros tiempos era más poderosa, y afirma haber sido una poderosa diosa feérica que recibía adoración a cambio de la victoria. Ahora se ve obligada a prestar sus servicios a los infernalistas que saben de ella, pues es un espíritu útil de tener de su parte, aunque ella misma no sea una gran guerrera. Cabe notar que Morrighu quizá no sea en realidad el resto de una diosa pagana, como afirma."
+    },
+    {
+     "c" : "Rahab, Príncipe del Mar Primordial"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Rahab, Príncipe del Mar Primordial, p. 74]"
+    },
+    {
+     "p" : "Apariencia: Rahab se aparece como un rey poderoso, con el torso desnudo y la piel verdiazul. Tiene el pelo y la barba rizados de algas. Su parte de abajo —que rara vez saca del mar— es como la de un pez o una ballena, pero con unas patas cortas como las de una morsa."
+    },
+    {
+     "p" : "Los hebreos conocen a Rahab como sar shel yam («príncipe del mar primordial»). Como ángel, tenía autoridad sobre los océanos del mundo, pero su naturaleza era tan salvaje y rebelde como el elemento que representaba. Se negó a separar las aguas de arriba y las de abajo en el momento de la Creación, y por eso Dios lo arrojó abajo y se convirtió en demonio. Cuando Moisés sacaba al pueblo hebreo de la tiranía del faraón de Egipto, fue a Rahab a quien Moisés ordenó que abriera el mar Rojo. Sin embargo, el poder de Moisés no bastó para el poderoso demonio, así que Dios derribó de nuevo a Rahab y abrió el mar él mismo. El Poder Infernal de Rahab no se ha recuperado nunca de este milagro, que en la práctica lo degradó de Príncipe a Señor, aunque conserva su antigua reputación."
+    },
+    {
+     "c" : "Xaphan, el herrero del Infierno"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Xaphan, el herrero del Infierno, p. 76]"
+    },
+    {
+     "p" : "Apariencia: A diferencia de las demás Potencias Aéreas, Xaphan es de baja estatura. Se aparece como un hombrecillo vivaracho que parece de latón bruñido, con los carrillos hinchados. De las sienes le salen un par de cuernos enormes, casi un círculo completo cada uno. Lleva un fuelle de latón enorme. Cuando habla, le salen chispas de la boca."
+    },
+    {
+     "p" : "Xaphan afirma que fue él quien sugirió a Satanás que, ya que la rebelión había fracasado, quemara el Cielo para cubrir su huida. Aunque Xaphan no pudo incinerar el Cielo, ahora es el fogonero mayor de los fuegos del Infierno. Xaphan no puede quemar iglesias él mismo, pero es el pecado que más aprecia en los humanos."
+    },
+    {
+     "p" : "Xaphan evita el combate siempre que puede: esquiva a sus enemigos e incinera sus casas mientras duermen. Xaphan odia y teme a los herreros, que le han robado su invención, el fuelle, y la han puesto al servicio de los humanos."
+    }
+   ],
+   "id" : "c-7-potencias-aereas"
+  },
+  {
+   "pags" : "70-75",
+   "bloques" : [
+    {
+     "n" : "Capítulo siete: Los demonios como destructores"
+    },
+    {
+     "c" : "Golab, Enemigo de los Serafines"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Golab, Enemigo de los Serafines, p. 70]"
+    },
+    {
+     "p" : "Apariencia: Como todos los Vasos de Iniquidad, su forma natural es indescriptible: es el odio hecho forma sólida. Quien la ve se siente empujado a entregarse a la profanación de lo que tiene por más sagrado y espiritual. Cuando se aparece como humano, Golab toma la forma de un clérigo obeso, por lo común de algún grupo conocido en la región por su hipocresía u otras faltas morales."
+    },
+    {
+     "p" : "Golab es el adversario declarado de los serafines. Se especializa en la sedición contra Dios, que consigue mediante la emoción del odio. Se deleita provocando disturbios en los días santos, haciendo que los peregrinos atropellen a inocentes en una estampida e incitando a sus víctimas a asesinar al clero."
+    },
+    {
+     "c" : "Gourmand el Goloso"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Gourmand el Goloso, p. 70]"
+    },
+    {
+     "p" : "Apariencia: Gourmand se manifiesta en forma humana como un hombre carnoso de mediana edad. Manchas de comida de colores vivos le ensucian la ropa suntuosa, los dedos regordetes y las comisuras de la boca. Su olor, a fruta podrida, se pega a todo lo que toca y no se va hasta el amanecer. Parece fofo y en mala forma, pero es sorprendentemente rápido y fuerte si tiene que pelear. Su arma preferida es una mano de mortero de basalto, a dos manos."
+    },
+    {
+     "p" : "Gourmand busca más poder sobre los hombres a través del sentido del gusto y de su avidez por las especias valiosas. Favorece muchos planes, pero los que más aprecia son el fomento del comercio por la Ruta de la Seda y la introducción del azúcar en las cocinas de Europa. No es un demonio especialmente poderoso, así que a menudo trabaja con otros más aptos para el conflicto físico."
+    },
+    {
+     "caja" : "Diablos alegres",
+     "p" : [
+      "Orden: Vasos de Iniquidad",
+      "Los diablos alegres son una familia de demonios que animan a los humanos, en particular a los jóvenes, a buscar el placer sin tener en cuenta las consecuencias. Algunos prefieren atormentar a una sola víctima cada vez, usando una mezcla de embriagantes e ilusiones para empujar al joven a cometer actos cada vez más depravados. Otros incitan a grupos de juerguistas hasta convertirlos en turbas báquicas.",
+      "Cuando desvelan su verdadera forma, quienes la presencian se ven empujados a actos de libertinaje y exceso.",
+      "Un ejemplo de diablo alegre es Hulikang.",
+      "Poder Infernal: 20 (Mentem)",
+      "Debilidad: Grupo protegido (la gente solemne)",
+      "Poderes:",
+      "Nubes agradables en la mente, 1 punto, Ini 0, Mentem: El diablo alegre usa este Poder para crear una ilusión en la mente de su víctima. Cada uso le permite envolver en ilusión una cosa o una persona real. Por ejemplo, el demonio puede usar este Poder dos veces sobre dos víctimas para que no se reconozcan. Así se las puede empujar a actividades impropias, como la violencia o el coito. Este Poder también sirve para hacer creer a los hombres que la orina es cerveza o que un cerdo es una muchacha dispuesta."
+     ]
+    },
+    {
+     "c" : "Hulikang, un agitador"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Hulikang, un agitador, p. 71]"
+    },
+    {
+     "p" : "Apariencia: En forma humana, Hulikang tiene el aspecto de un hombretón de cara amoratada y nariz rota. Siempre lleva un gorro y una bufanda de punto, en homenaje a su mayor fechoría."
+    },
+    {
+     "p" : "Hulikang es un diablo alegre especializado en destruir celebraciones públicas, en particular las que incluyen competiciones deportivas. En la primera parte de la celebración, fomenta la embriaguez y las rivalidades entre la multitud. Una vez preparada la multitud, la asusta con la esperanza de que se convierta en una turba violenta. Es especialmente hábil para desbaratar los encuentros deportivos entre aldeas rivales. Hulikang suele trabajar con una compañera, una demonio que se hace llamar Nike, por la antigua diosa griega de la victoria. Cuando actúan en pareja, cada uno reclama la parte de la multitud que apoya a uno de los equipos de una competición e intenta superar la violencia que provoca el otro. También es el capitán de un equipo deportivo formado enteramente por demonios, llamado los Diablos Rojos."
+    },
+    {
+     "caja" : "Semilla de historia: Hulikang",
+     "p" : [
+      "Una fuente de vis toma la forma de una competición deportiva anual entre la alianza y un equipo de seres feéricos. El ganador de la competición recibe como premio el vis. Sin embargo, Hulikang ha descubierto la fuente de vis y, si consigue empujar a la violencia al equipo ganador, el premio pasa a ser vis infesta (véase el capítulo 1: El Reino Infernal, Vis infernal). Esta situación puede durar años antes de que los personajes se den cuenta de que hay un demonio de por medio."
+     ]
+    },
+    {
+     "c" : "Naonhaithya"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Naonhaithya, p. 73]"
+    },
+    {
+     "p" : "Apariencia: La verdadera forma de Naonhaithya es la encarnación visible e indescriptible de la rebelión, que empuja a quienes la ven desvelarse a rebelarse con violencia contra el orden civil y a cometer actos de rebeldía y anarquía. También puede tomar la forma de un hombre inmenso con cabeza de águila y dos pares de alas."
+    },
+    {
+     "p" : "Naonhaithya representa la rebelión y la irreverencia en la creencia zoroástrica; es uno de los siete daevas que se oponen a los siete spentas (los espíritus zoroástricos de la bondad). Allá donde va, este espíritu inmundo esparce la anarquía y la corrupción del buen gobierno."
+    },
+    {
+     "caja" : "Retornantes",
+     "p" : [
+      "Orden: Vasos de Iniquidad",
+      "Estos demonios, cuyo nombre significa literalmente «los que vuelven», tienen la capacidad de reanimar un cadáver y usan este Poder para esparcir el miedo. Los retornantes suelen trabajar juntos, en grupos de tres o más. Carecen del Poder de Forma de hombre y muy rara vez usan su Poder de Forma de maldad, pues prefieren sembrar el horror haciendo que los muertos vuelvan a caminar. Sin embargo, si usan Forma de maldad —como último recurso—, provoca un impulso irresistible de profanar a los muertos. Todos los retornantes comparten el mismo Poder de Obsesión, el Miedo, que pueden extender con el Poder de Obsesión contagiosa de su Orden.",
+      "Poder Infernal: 20 (Corpus)",
+      "Debilidad: Material aborrecido (el ajo)",
+      "Poderes:",
+      "Los muertos que vuelven a caminar, 3 puntos, Ini –4, Corpus: Un retornante puede animar cualquier cadáver o esqueleto intacto al que no se haya dado un entierro Divino adecuado (o que haya sido enterrado con ajo, como algunos acostumbran). No hay límite a lo reciente o antiguo del cadáver, aparte de este requisito. Estos cadáveres tienen Características físicas y Habilidades con armas iguales a las del demonio, y un solo retornante puede animar y controlar tantos cadáveres como le permita su Poder. Sin embargo, como se trata de un Poder sobrenatural, la Resistencia Mágica bloquea los ataques físicos de los cadáveres."
+     ]
+    }
+   ],
+   "id" : "c-7-vasos-iniquidad",
+   "n" : "Destructores: Vasos de Iniquidad"
+  },
+  {
+   "n" : "Destructores: Tentadores (lilin, gusanos, mazzikim)",
+   "bloques" : [
+    {
+     "n" : "Capítulo siete: Los demonios como destructores"
+    },
+    {
+     "p" : [
+      "Orden: Tentadores",
+      "Los lilin (en singular, lil) son los espíritus de la noche que dan pesadillas y ahogan a los niños mientras duermen. Siempre son hembras, y los lilin están entre los demonios que pueden engendrar más demonios por relaciones carnales con un hombre humano. Sus hijos varones son shedim, y sus hijas son lilin. Los lilin plenamente demoníacos tienen el torso de hermosas mujeres y la parte de abajo de serpientes. Los lilin con padre humano tienen el cuerpo enteramente humano, aunque con las piernas peludas como las de una cabra. Cuando los lilin usan su Poder de Visiones para infligir pesadillas, pueden, si el lil así lo quiere, hacerlas tan horribles que la víctima no recupere ningún nivel de Fatiga con el sueño de esa noche.",
+      "Poder Infernal: 15 (Vim)",
+      "Debilidad: Vulnerabilidad (la luz)",
+      "Poderes:",
+      "Robar vida, 1 punto, Ini +2, Corpus: El toque de los labios de una lil causa una marchitez maligna. Si una tirada de Vitalidad contra un Factor de Dificultad de 3 tiene éxito, la víctima pierde un nivel de Fatiga; si no, sufre una Herida Leve.",
+      "Alucinación colectiva, 3 puntos, Ini 0, Imaginem: Los lilin que usan su Poder de Visiones para influir en los sueños de alguien pueden activar este Poder para que otros durmientes se unan al mismo sueño. Pueden combinar muchos sueños para que hasta diez personas vivan la misma pesadilla, o pueden hacer intervenir a otros seres (por lo común otros demonios) como agentes conscientes en los sueños de las víctimas."
+     ],
+     "caja" : "Lilin"
+    },
+    {
+     "c" : "Mahonin"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Mahonin, p. 72]"
+    },
+    {
+     "p" : "Apariencia: Indistinguible de los demás gusanos, Mahonin se aparece como una burla retorcida de un mono sin cola, con las alas iridiscentes de una mosca verde."
+    },
+    {
+     "p" : "Mahonin es un demonio que engaña a sus víctimas para que crean que toda clase de objetos incomibles son lujosos manjares. Sus huéspedes pueden verse consumiendo inmundicias de las letrinas como si fueran la más deliciosa de las sopas, o comiendo cristales rotos con deleite mientras la sangre les corre por la cara. Obligar al energúmeno a consumir semillas de hinojo suele hacer huir a este demonio."
+    },
+    {
+     "p" : [
+      "Orden: Tentadores",
+      "Las larvas de las moscas de la carne recibieron su nombre de estos demonios, y no al revés; el término «agusanado» se usa para indicar a alguien engañado por las fantasías de uno de estos demonios. Los gusanos son demonios diminutos, no más grandes que un grano de trigo, y parecen simios grotescos con alas de mosca. Se comen el cerebro de sus víctimas y provocan fantasías, locura y demencia. A menudo varios de estos demonios poseen a la vez a la misma víctima, cada uno induciendo una Fantasía distinta (véanse los Poderes), y cada uno tiene que ser exorcizado por separado. A los gusanos también se les llama con el nombre griego de astasianos (que significa «sin fijar»), pues enjambran en el aire como mosquitos y están a las órdenes de Beelzebub. Son especialmente útiles para los diabolistas en asuntos de comunicación secreta. Un ejemplo de gusano es Mahonin.",
+      "Poder Infernal: 5 (Animal)",
+      "Debilidad: Material aborrecido (el hinojo)",
+      "Poderes:",
+      "Posesión, puntos variables, Ini +2, Mentem: Véase el capítulo 4: Las legiones infernales, Poderes demoníacos. Los gusanos rara vez tienen reserva de Poder suficiente para controlar eficazmente a sus energúmenos, pero la posesión por un gusano equivale a adquirir el Defecto Fantasía, pues pueden usar su Poder de Visiones para inducir sueños en vigilia sin gastar Poder. Cada gusano que posee a una persona le inflige una Fantasía distinta."
+     ],
+     "caja" : "Gusanos"
+    },
+    {
+     "caja" : "Mazzikim",
+     "p" : [
+      "Orden: Tentadores",
+      "Los mazzikim (en singular, mazzik) son los que dañan al hombre, demonios del yermo que acechan para asaltar a los inocentes. Algunos de los espíritus que los pueblos islámicos llaman «yinn» —en concreto el grupo conocido como shaitans— son sin duda de esta familia de demonios, pues comparten con los mazzikim muchas cualidades. Sin embargo, la mayoría de los yinn se parecen más a los seres feéricos que a los demonios, y conviene tener cuidado antes de tenerlos a todos por malignos. Muchos viajeros o mercaderes llevan consigo a un miembro del clero solo por si acaso. Los mazzikim, con todo, no se limitan en absoluto a las tierras de los árabes, y pueden encontrarse al acecho en cualquier lugar abandonado por el hombre. Su forma es la de un animal salvaje erguido sobre dos patas, con pecho y brazos humanos desnudos.",
+      "Un ejemplo de mazzik es Thaphaboath.",
+      "Poder Infernal: 15 (Animal)",
+      "Debilidad: Grupo protegido (los clérigos)",
+      "Poderes:",
+      "Miedo a los parajes salvajes, 2 puntos, Ini +1, Mentem: La víctima de este Poder sufre un pavor abrumador y, si falla una tirada de estrés de Valiente contra un Factor de Dificultad de 7, huye aterrada hasta quedar exhausta o, si no puede correr, se desploma temblando hasta que sale el sol. Si el mazzik usa este Poder donde lo pueden ver, afecta a todos los que lo vean (hasta diez personas); si no, solo a un objetivo."
+     ]
+    },
+    {
+     "c" : "Thaphaboath"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Thaphaboath, p. 75]"
+    },
+    {
+     "p" : "Apariencia: Thaphaboath se aparece como un hombre enorme con la cabeza y los cuartos traseros de un oso. La piel de los brazos y el torso, sin pelo, está llena de manchas y quemada por el sol, y el pelo pardo y áspero que le cubre del cuello para arriba y de la cintura para abajo está apelmazado de mugre. Lleva una porra inmensa."
+    },
+    {
+     "p" : "Thaphaboath es típico del tipo de demonio reclutado para hacer de «músculo» en los planes de demonios más poderosos. Tiene pocos motivos o ambiciones aparte de su amor por la violencia, y pasa gran parte del tiempo, en su tosca forma física, disfrutando de los placeres de la caza y de matar. Intenta usar su Poder de Obsesión sobre los adversarios de aspecto más fuerte antes de una pelea; si estos sobreviven (y sucumben a su poder), se ven empujados a oprimir a otros con su clara superioridad de fuerza."
+    }
+   ],
+   "pags" : "71-76",
+   "id" : "c-7-tentadores"
+  },
+  {
+   "n" : "Bestias corruptas: reglas y ejemplos",
+   "id" : "c-8-bestias",
+   "bloques" : [
+    {
+     "n" : "Capítulo ocho"
+    },
+    {
+     "h" : "Bestias corruptas"
+    },
+    {
+     "p" : "Las bestias corruptas pueden llegar a serlo de muchas maneras. Algunas son bestias mundanas corrompidas directamente por el poder de un demonio, mientras que otras nacen corruptas de la unión entre un demonio y una bestia. Las criaturas que viven en un aura infernal se corrompen por la propia naturaleza de la zona; esto puede notarse solo en las crías de los animales que se mudan a un aura infernal débil, pero en las auras más fuertes es resultado de la Informidad infernal. Ciertas auras infernales (véase el capítulo 1: El Reino Infernal, Auras infernales) pueden corromper a una criatura de la noche a la mañana. Por último, algunos diabolistas e infernalistas tienen el poder de crear bestias corruptas, ya sea a propósito o como efecto secundario no deseado de sus Poderes."
+    },
+    {
+     "p" : "Para crear las estadísticas de juego de una bestia corrupta, se parte de las de una bestia mundana (por ejemplo, con las reglas de Houses of Hermes: Mystery Cults, páginas 38–43) y se aplica el Defecto Bestia Corrupta, descrito más abajo. Se compensa este Defecto con una Virtud o, si la bestia lleva mucho tiempo corrompida o nació en ese estado, se aplican más Defectos para adquirir más Virtudes. Las Virtudes y los Defectos de las bestias corruptas solo pueden elegirse de la lista siguiente y se describen en las páginas que siguen. El cadáver de una bestia corrupta suele contener un peón de vis por cada 5 puntos de Poder que tuviera."
+    },
+    {
+     "c" : "Bestia Corrupta"
+    },
+    {
+     "f" : "Defecto Sobrenatural Menor, solo animales"
+    },
+    {
+     "p" : "La criatura ha sido corrompida por el poder infernal y adquiere un Poder Infernal de 5. El lado negativo de su carácter sale a la luz y recibe un Rasgo de Personalidad pecaminoso a +6, como Violento, Glotón o Lujurioso. Como parte de la corrupción, la bestia adopta un aspecto repugnante o repelente, que reduce su Presencia a –6. Sin embargo, si el animal intenta asustar o intimidar a un adversario, se trata como si tuviera una Presencia de +6. A pesar de la deformidad de la criatura, es posible (aunque difícil) hacer pasar al animal por un miembro natural de su especie. Por último, la criatura sufre el Defecto Impuro, que afecta a las reacciones de humanos y de otros animales hacia ella. Las bestias corruptas no reaccionan de forma negativa a El Don."
+    },
+    {
+     "c" : "Debilidad demoníaca"
+    },
+    {
+     "f" : "Defecto Sobrenatural Menor, solo bestias corruptas"
+    },
+    {
+     "p" : "La bestia tiene una debilidad parecida a las de los demonios. Se elige una limitación adecuada de la lista del capítulo 4: Las legiones infernales, Debilidades demoníacas. Sin embargo, las bestias corruptas no pueden tener las debilidades Orden ni Compulsión."
+    },
+    {
+     "caja" : "Virtudes y Defectos de las bestias corruptas",
+     "p" : [
+      "Defecto obligatorio: Bestia Corrupta",
+      "Virtudes: Inmunidad Mayor, Poder Infernal Mayor, Ferocidad, Inmunidad Menor, Poder Infernal Menor",
+      "Defectos opcionales: Apariencia Horrorosa, Debilidad demoníaca, Maleficio menor"
+     ]
+    },
+    {
+     "c" : "Ferocidad"
+    },
+    {
+     "f" : "Virtud General Menor, solo animales"
+    },
+    {
+     "p" : "Como los personajes compañeros y magos, el animal tiene una puntuación de Confianza de 1. Sin embargo, solo puede usar la Confianza en situaciones en las que se desencadene su naturaleza corrupta, como al cazar niños o atacar a un sacerdote. Se describe una situación que active la Confianza de la criatura; en tales circunstancias, la criatura tiene 3 Puntos de Confianza. Algunas criaturas tienen esta Virtud sin que derive de una fuente infernal."
+    },
+    {
+     "c" : "Apariencia Horrorosa"
+    },
+    {
+     "f" : "Defecto Sobrenatural Mayor, solo bestias corruptas"
+    },
+    {
+     "p" : "La criatura está horriblemente deformada de alguna manera que supone un gran estorbo en su vida. Tal deformidad puede tener algún pequeño beneficio secundario (una criatura sin esqueleto, por ejemplo, puede filtrarse por las grietas), pero impide que se haga pasar nunca al animal por un miembro de su especie original."
+    },
+    {
+     "p" : [
+      "La criatura tiene un par de alas enormes pero inútiles, que le cuelgan flácidas a los lados del cuerpo.",
+      "La piel de la criatura es transparente, de modo que se ven los órganos palpitando dentro de su carne.",
+      "La criatura tiene cuerpo de serpiente en lugar de cuartos traseros, lo que la obliga a moverse con una combinación de arrastre y reptación.",
+      "La criatura carece de esqueleto interno. Puede obligarse a recuperar su forma original durante breves periodos, pero pronto se desploma en un charco de pelo, dientes y garras, que se arrastra despacio por el suelo.",
+      "Hay una cabeza en cada extremo del cuerpo de la criatura, o en el centro de su espalda."
+     ],
+     "caja" : "Ejemplos de Apariencia Horrorosa"
+    },
+    {
+     "c" : "Poder Infernal Mayor"
+    },
+    {
+     "f" : "Virtud Sobrenatural Mayor, solo bestias corruptas"
+    },
+    {
+     "p" : "Elegir esta Virtud suma 5 al Poder Infernal de la bestia corrupta y le da a la criatura un Poder Infernal, que puede activar gastando puntos de su reserva de Poder. Se diseña el efecto como un Poder Infernal (véase el capítulo 10: Maleficia), con un nivel de efecto que no puede superar el (Poder Infernal + 10) de la bestia corrupta. Un Poder así suele costar su magnitud en puntos de Poder para activarlo y tiene una bonificación de Iniciativa igual a Rapidez + magnitud. Un Poder dado solo es adecuado para esta Virtud si necesita un Total de Penetración para funcionar. (Si no, es un Poder Infernal Menor.) Para calcular un Total de Penetración, véase ArM5, p. 191. Las bestias corruptas pueden tener esta Virtud más de una vez, cada una para un Poder distinto, y el Poder Infernal aumenta por cada Poder adquirido."
+    },
+    {
+     "c" : "Poder Infernal Menor"
+    },
+    {
+     "f" : "Virtud Sobrenatural Menor, solo bestias corruptas"
+    },
+    {
+     "p" : "Elegir esta Virtud suma 2 al Poder Infernal de la bestia corrupta y le da a la criatura un Poder Infernal, que o bien la afecta de forma constante o bien puede activar gastando puntos de su reserva de Poder. Se diseña el efecto como un Poder Infernal (véase el capítulo 10: Maleficia), cuidando de ajustar el nivel para un efecto constante o para mantener la concentración, si procede (e ignorando otras modificaciones del efecto). El nivel de efecto no puede superar el Poder Infernal de la bestia corrupta. Un Poder concedido por esta Virtud suele costar de 0 a 2 puntos de Poder para activarlo y tiene una bonificación de Iniciativa igual a su magnitud. Un Poder dado solo es adecuado para esta Virtud si no necesita un Total de Penetración; si el Poder tuviera que superar la Resistencia Mágica de un objetivo para funcionar (aunque algún objetivo pueda carecer de ella), entonces tiene que ser un Poder Infernal Mayor. Las bestias corruptas pueden tener esta Virtud más de una vez, cada una para un Poder distinto, y el Poder Infernal aumenta por cada Poder adquirido."
+    },
+    {
+     "c" : "Perro de dos cabezas"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Perro de dos cabezas, p. 79]"
+    },
+    {
+     "p" : "Apariencia: Este perro enorme tiene dos cabezas babeantes que le salen de los hombros macizos. Las dos cabezas tienen la maldición de pensar por separado y se odian: a cada una nada le gustaría más que morder a la otra, y si no lo hace es solo porque los cuellos del perro son demasiado cortos. Lo cubre un pelaje gris en las pocas zonas que no le ha comido la sarna, que le ha dejado parches de carne roja, hinchada y purulenta."
+    },
+    {
+     "p" : "Esta bestia corrupta fue creada por un diabolista para que guardara su sanctum. La controla con un amuleto infernal, pero teme el día en que ese amuleto falle, pues sabe que el perro lo odia."
+    },
+    {
+     "c" : "Corcel demoníaco"
+    },
+    {
+     "n" : "[Ficha en el Bestiario (reino infernal): Corcel demoníaco, p. 79]"
+    },
+    {
+     "p" : "Apariencia: Un temible semental negro de ojos inyectados en sangre, con colmillos en la boca y cascos de hierro."
+    },
+    {
+     "p" : "Este caballo es uno de los tres que creó un mago infernalista de un Tribunal de los confines de la Orden mediante aplicaciones repetidas de una versión corrompida de Corcel de la venganza (MuAn 35). Hubo muchos fracasos antes de que lograra crear con éxito estas tres bestias corruptas. Como la versión sin corromper del hechizo es bien conocida, puede usar los corceles ante otros magi con impunidad."
+    }
+   ],
+   "pags" : "77-79"
+  }
+ ]
+}
