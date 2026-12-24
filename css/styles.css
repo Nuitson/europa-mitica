@@ -1367,13 +1367,17 @@ table.lib-t td.num { text-align: right; font-variant-numeric: tabular-nums linin
   .sheet-rail-r { grid-row: 2; margin-top: 34px; }
   .sheet-main { grid-column: 2; grid-row: 1 / span 2; }
 }
-/* wide screens (the sheet is 1400 px or more): the page grows and the side columns take the margins —
-   always the same: left, Characteristics, state and wounds; right, effects in play, Virtues and Flaws */
+/* computer screens (the sheet is 1160 px or more: windows from about 1230 px): the page grows and the side columns take the margins, always the same:
+   left, Characteristics, state and wounds; right, effects in play, Virtues and Flaws. From 1400 px on they are 310 px wide; below,
+   the columns and the gaps narrow a little so that the three still fit, with the text at its size (a creature has only the left one) */
 .page:has(.sheet) { max-width: 1620px; }
-@container sheet (min-width: 1400px) {
-  .sheet-in { grid-template-columns: 310px minmax(0, 1fr) 310px; grid-template-rows: auto; gap: 0 44px; }
+@container sheet (min-width: 1160px) {
+  .sheet:not(.sheet-cr) > .sheet-in { grid-template-columns: clamp(266px, 22.2cqw, 310px) minmax(0, 1fr) clamp(266px, 22.2cqw, 310px); grid-template-rows: auto; gap: 0 clamp(26px, 3.15cqw, 44px); }
   .sheet-rail-r { grid-column: 3; grid-row: 1; margin-top: 0; }
   .sheet-main { grid-column: 2; grid-row: 1; }
+}
+@container sheet (min-width: 1400px) {
+  .sheet-cr > .sheet-in { grid-template-columns: 310px minmax(0, 1fr) 310px; grid-template-rows: auto; gap: 0 44px; }
 }
 
 .sh-sec { display: flex; flex-direction: column; gap: 12px; }
@@ -1390,6 +1394,12 @@ table.lib-t td.num { text-align: right; font-variant-numeric: tabular-nums linin
 .sheet .sh-chars .d { grid-column: 1 / -1; font: italic 400 14px/1.2 var(--f-body); color: var(--ink-3); }
 .sheet .sh-chars .d:empty { display: none; }
 .sheet .sh-chars .alt .v { color: var(--blood-ink); }
+@container sheet (min-width: 1160px) and (max-width: 1399.98px) {   /* narrower side columns: room for «Comunicación» and for the rest of each fatigue level */
+  .sheet .sheet-rail .sh-chars { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 12px; }
+  .sheet .sheet-rail .fat-l { flex-wrap: nowrap; }
+  .sheet .sheet-rail .fat-l > span { min-width: 0; }
+  .sheet .sheet-rail .fat-l .fat-t { display: block; margin-left: 0; white-space: normal; }
+}
 @container sheet (min-width: 600px) and (max-width: 899.98px) {
   .sheet .sh-chars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -1586,6 +1596,7 @@ button.eq-slot:hover { border-color: var(--gold); }
 .eq-armas tr.on th b::after { content: ' · en la mano'; font: 500 11px var(--f-ui); color: var(--gold); }
 .eq-frase { font-style: italic; margin: 0 0 10px; }
 .eq-ropa td input { width: 100%; min-width: 7em; }
+@container sheet (min-width: 1160px) and (max-width: 1399.98px) { .eq-ropa td input { min-width: 5.5em; } }
 .eq-ropa td input, .eq-coin input { border: 1px solid var(--rule-2); border-radius: 6px; padding: 5px 8px; background: var(--card); font: inherit; color: inherit; }
 .eq-ropa td input:focus, .eq-coin input:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
 .eq-inv { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
