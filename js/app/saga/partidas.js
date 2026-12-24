@@ -547,7 +547,7 @@ function openTerminar(id) {
   const rIn = h('textarea', { rows: 8, maxlength: '20000', 'aria-label': 'Resumen' }, ex && !p.resumen ? ex.texto || '' : p.resumen);
   const iSel = h('select', { 'aria-label': 'Imagen' }, [h('option', { value: '' }, 'Sin imagen')].concat(imgs.map(([fid, n]) => h('option', { value: fid, selected: (ex && ex.img ? ex.img.id === fid : fid === (imgs[0] || [])[0]) ? true : null }, n))));
   const prev = h('div', { class: 'par-prev' });
-  const pintaPrev = () => { const src = iSel.value ? fotoSrc(iSel.value) : null; prev.replaceChildren(src ? h('img', { src: src, alt: 'La imagen elegida' }) : h('span', { class: 'note', text: 'Sin imagen.' })); };
+  const pintaPrev = () => { const src = iSel.value ? fotoSrc(iSel.value) : null; prev.replaceChildren(src ? zoomImg(h('img', { src: src, alt: 'La imagen elegida' }), src) : h('span', { class: 'note', text: 'Sin imagen.' })); };
   iSel.addEventListener('change', pintaPrev); pintaPrev();
   const go = h('button', { type: 'button', class: 'btn' }, ex ? 'Guardar en la crónica' : 'Terminar y llevar a la crónica');
   const close = openModal(ex ? 'La partida en la crónica' : 'Terminar la partida', [h('p', { class: 'fh', text: 'Se añade al cronograma de la crónica con su resumen y su imagen, y la partida queda como terminada.' }),

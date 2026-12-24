@@ -9,6 +9,7 @@ import { canWrite, curSeason, esMio, guessCat, numv, sname, snext } from './rule
 import { openModal, pjsSorted, sel } from './core.js';
 import { S } from './state.js';
 import { dibujoLibro, urlImagen } from './imagenlibro.js';
+import { zoomImg } from '../blocks.js';
 import { libroLabel, libroPts, libroProblemas, openLibroEditor } from './libros.js';
 import { openTextEditor, tefo } from './library.js';
 
@@ -35,7 +36,9 @@ const marcaAlianza = (n, blason) => h('span', { class: 'bk-blason' + (blason ? '
 function tarjeta(d, o) {
   o = o || {};
   const src = urlImagen(d.img);
-  const media = h('div', { class: 'bk-media', style: '--a:' + d.color, 'aria-hidden': 'true' }, [src ? h('img', { class: 'bk-img', src: src, alt: '', loading: 'lazy', decoding: 'async' }) : dibujoLibro(d.color, d.abbr),
+  // (the uploaded cover opens big when pressed, unless the whole card is a button)
+  const zoom = !!src && !o.onClick;
+  const media = h('div', { class: 'bk-media', style: '--a:' + d.color, 'aria-hidden': zoom ? null : 'true' }, [src ? (zoom ? zoomImg(h('img', { class: 'bk-img', src: src, alt: 'Imagen de «' + d.titulo + '»', loading: 'lazy', decoding: 'async' }), src) : h('img', { class: 'bk-img', src: src, alt: '', loading: 'lazy', decoding: 'async' })) : dibujoLibro(d.color, d.abbr),
     d.aliada ? marcaAlianza(d.aliada, d.blason) : null]);
   const body = h('div', { class: 'bk-body' }, [
     h('div', { class: 'bk-tags' }, [h('span', { class: 'bk-rank', style: '--a:' + d.color, text: d.insignia }), h('span', { class: 'bk-eye', text: d.eye }),

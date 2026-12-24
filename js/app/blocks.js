@@ -209,26 +209,85 @@ function zoomImg(img, src) {
   img.setAttribute('tabindex', '0');
   img.setAttribute('aria-label', (img.alt ? img.alt + ': ' : '') + 'ampliar la imagen');
   img.title = 'Pulsa para ampliarla';
-  img.addEventListener('click', () => lightbox(src || img.src));
-  img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lightbox(src || img.src); } });
+  img.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); lightbox(src || img.src, img.alt); });
+  img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); lightbox(src || img.src, img.alt); } });
   return img;
 }
-function lightbox(src) {
+/* the image big, with zoom: the wheel, a pinch, the + and − buttons or a double click bring it closer; dragging moves it once it is closer;
+   «Ajustar» (or 0) puts it back. Esc, ✕ or a click outside the image close it */
+function lightbox(src, alt) {
   const opener = document.activeElement;
-  const lb = h('div', { class: 'lightbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Imagen ampliada (pulsa para cerrar)', tabindex: '-1' }, h('img', { src: src, alt: '' }));
+  const img = h('img', { class: 'lb-img', src: src, alt: alt || '', draggable: 'false' });
+  const lienzo = h('div', { class: 'lb-lienzo' }, img);
+  const boton = (txt, label, fn) => h('button', { type: 'button', class: 'lb-b', 'aria-label': label, title: label, onclick: fn }, txt);
+  const menos = boton('−', 'Alejar (−)', () => zoomA(1 / 1.4)), ajustar = boton('Ajustar', 'Ajustar a la pantalla (0)', () => reset()), mas = boton('+', 'Acercar (+)', () => zoomA(1.4));
+  const cerrar = boton('✕', 'Cerrar (Esc)', () => close());
+  const lb = h('div', { class: 'lightbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': alt ? 'Imagen ampliada: ' + alt : 'Imagen ampliada', tabindex: '-1' }, [
+    h('div', { class: 'lb-bar' }, [h('span', { class: 'lb-pie', text: alt || '' }), h('span', { class: 'lb-bs' }, [menos, ajustar, mas, cerrar])]),
+    lienzo,
+    h('p', { class: 'lb-ayuda', text: 'Rueda, pellizco o doble clic para acercar · arrastra para moverte · Esc para cerrar' })]);
+  // the zoom: a scale (1 = fitted to the screen, up to 8) and a shift, kept so that the point under the cursor stays where it is
+  let s = 1, x = 0, y = 0;
+  const pinta = () => {
+    img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    lb.classList.toggle('lb-zoom', s > 1);
+    menos.disabled = s <= 1; ajustar.disabled = s <= 1; mas.disabled = s >= 8;
+  };
+  const reset = () => { s = 1; x = 0; y = 0; pinta(); };
+  const zoomEn = (f, cx, cy) => {
+    const r = lienzo.getBoundingClientRect(), px = cx - r.left - r.width / 2, py = cy - r.top - r.height / 2;
+    const ns = Math.min(8, Math.max(1, s * f));
+    if (ns === 1) { reset(); return; }
+    x = px - (px - x) * ns / s; y = py - (py - y) * ns / s; s = ns; pinta();
+  };
+  const zoomA = f => { const r = lienzo.getBoundingClientRect(); zoomEn(f, r.left + r.width / 2, r.top + r.height / 2); };
+  lienzo.addEventListener('wheel', e => { e.preventDefault(); zoomEn(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX, e.clientY); }, { passive: false });
+  img.addEventListener('dblclick', e => { if (s > 1) reset(); else zoomEn(2.5, e.clientX, e.clientY); });
+  // dragging (one finger or the mouse) and pinching (two fingers)
+  const dedos = new Map();
+  let d0 = 0, s0 = 1, movido = false;
+  const dist = () => { const [a, b] = [...dedos.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+  lienzo.addEventListener('pointerdown', e => {
+    dedos.set(e.pointerId, [e.clientX, e.clientY]); movido = false;
+    if (e.target === img) lienzo.setPointerCapture(e.pointerId);
+    if (dedos.size === 2) { d0 = dist(); s0 = s; }
+  });
+  lienzo.addEventListener('pointermove', e => {
+    const p = dedos.get(e.pointerId);
+    if (!p) return;
+    if (dedos.size === 2) {
+      dedos.set(e.pointerId, [e.clientX, e.clientY]);
+      const [a, b] = [...dedos.values()];
+      if (d0) zoomEn(s0 * dist() / d0 / s, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+      movido = true;
+    } else if (s > 1) {
+      x += e.clientX - p[0]; y += e.clientY - p[1]; dedos.set(e.pointerId, [e.clientX, e.clientY]); pinta();
+      movido = true;
+    }
+  });
+  const suelta = e => { dedos.delete(e.pointerId); if (dedos.size < 2) d0 = 0; };
+  lienzo.addEventListener('pointerup', suelta);
+  lienzo.addEventListener('pointercancel', suelta);
+  // a click outside the image closes it (not the end of a drag)
+  lienzo.addEventListener('click', e => { if (e.target !== img && !movido) close(); });
   let release = () => {};
   const close = () => {
     if (!lb.isConnected) return;
     release(); lb.remove(); document.removeEventListener('keydown', onkey); window.removeEventListener('hashchange', close);
     if (opener && opener.isConnected) opener.focus();
   };
-  const onkey = e => { if (e.key === 'Escape') close(); };
-  lb.addEventListener('click', close);
+  const onkey = e => {
+    if (e.key === 'Escape') close();
+    else if (e.key === '+' || e.key === '=') zoomA(1.4);
+    else if (e.key === '-') zoomA(1 / 1.4);
+    else if (e.key === '0') reset();
+  };
   document.addEventListener('keydown', onkey);
   window.addEventListener('hashchange', close); // Back: the image belongs to the page it was opened on
   document.body.appendChild(lb);
   release = inertOthers(lb);
-  lb.focus();
+  pinta();
+  cerrar.focus();
 }
 R.hero = b => {
   const src = IMG[b.src];

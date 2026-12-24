@@ -5,6 +5,7 @@
 import { ABBR, artOf, artVar, h } from '../base.js';
 import { S } from './state.js';
 import { shrinkImage, toast } from './core.js';
+import { zoomImg } from '../blocks.js';
 
 const IMG_MAX = 700;
 const SUBIDAS = {};   // what was uploaded in this session, to show it before the server has it
@@ -50,7 +51,7 @@ function campoImagen(d, dibujo) {
   const draw = () => {
     if (url) { URL.revokeObjectURL(url); url = null; }
     const src = d._imgFile ? (url = URL.createObjectURL(d._imgFile)) : d._imgQuitar ? null : urlImagen(d.img);
-    prev.replaceChildren(src ? h('img', { src: src, alt: '' }) : dibujo());
+    prev.replaceChildren(src ? zoomImg(h('img', { src: src, alt: 'Imagen de la tarjeta' }), src) : dibujo());
     quitar.hidden = !src;
   };
   fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (f) { d._imgFile = f; d._imgQuitar = false; } fi.value = ''; draw(); });

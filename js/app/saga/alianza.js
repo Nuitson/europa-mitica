@@ -18,7 +18,7 @@ import { detalleSituacion } from '../situacion.js';
 import { FONDOS, fondoDe, pcCapacidad, pcEditor, pcFila, pcFondos, pcProblemas, pcTotal } from './pcedit.js';
 import { hbActive, hbPregen, hbPregenData } from './homebrew.js';
 import { imprimirFicha } from './hojasimp.js';
-import { galeria, miniatura, miniFila, tarjetaImg, tipoTierra } from './imagenes.js';
+import { ampliable, galeria, miniatura, miniFila, tarjetaImg, tipoTierra } from './imagenes.js';
 import { avisosNodos, biblioteca, fuentesIngresos, galeriaFiltrada, graficoVis, laboratorios, tarjetasVis } from './fichaalianza.js';
 import { panelViabilidad } from './alianzaviabilidad.js';
 import { imgVt } from './imagenvt.js';
@@ -709,7 +709,7 @@ function viewFicha(tab, id, ext) {
   if (acts.length) content.appendChild(h('div', { class: 'hoja-strip' }, h('div', { class: 'actions' }, acts)));
   if (aj.porque) content.appendChild(h('p', { class: 'doc-blurb', text: aj.porque }));
   content.appendChild(h('div', { class: 'hoja-head con-img aura-glow', style: '--aura:' + Math.max(0, Math.min(10, sagaAura())) }, [
-    h('div', { class: 'hoja-img' }, miniatura((f.imgs || {}).alianza || null, 'alianza', 'img-l', 'Imagen de la alianza')),
+    h('div', { class: 'hoja-img' }, ampliable(miniatura((f.imgs || {}).alianza || null, 'alianza', 'img-l', 'Imagen de la alianza'))),
     h('div', { class: 'hoja-mods' }, [big('Aura', 'Mágica ' + sagaAura()), big('Regio', f.aura.regio || '—'), big('Aegis', f.aegis || '—')]),
     h('div', { class: 'hoja-datos' }, [h('dl', { class: 'hoja-dl' }, [].concat(...dl.map(([x, v]) => [h('dt', { class: 'lab', text: x }), Array.isArray(v) ? h('dd', null, v.filter(Boolean)) : h('dd', { text: v })]))),
       h('div', { class: 'hoja-aura' }, (() => { const g = auraVis(); g.update({ nivel: sagaAura(), tipo: f.aura.tipo || 'magica', enRegio: !!f.aura.enRegio, regiones: f.aura.regiones || [] }); return g.el; })())])]));

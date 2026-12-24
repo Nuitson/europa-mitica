@@ -9,6 +9,7 @@
    - Hechizos (#libros--hechizos): los textos de laboratorio de hechizos, con lo que hacen las estaciones (saga/library.js).
    Lo que se trae de la hoja guarda en hoja el id que tenía cada fila, para que lo que dicen las estaciones de ella siga valiendo. */
 import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
+import { zoomImg } from '../blocks.js';
 import { ARTS_F, ARTS_T, artOf, DOCS, h, IMG, R, scrollHint } from '../base.js';
 import { page } from '../views.js';
 import { S } from './state.js';
@@ -75,7 +76,7 @@ function viewBiblioteca(tab) {
 /* ---------- Inicio */
 function inicio(content, n) {
   const c = conf(), foto = fotoDe(), master = S.owner === true;
-  const fig = foto ? h('img', { src: foto, alt: 'La biblioteca' }) : h('div', { class: 'bib-sinfoto', text: master ? 'Sin foto: ponla con «Nombre y foto»' : 'Sin foto' });
+  const fig = foto ? zoomImg(h('img', { src: foto, alt: 'La biblioteca' }), foto) : h('div', { class: 'bib-sinfoto', text: master ? 'Sin foto: ponla con «Nombre y foto»' : 'Sin foto' });
   content.appendChild(h('section', { class: 'bib-hero' }, [h('figure', { class: 'bib-foto' }, fig), h('div', { class: 'bib-hero-t' }, [
     h('h2', { class: 'sh-h', text: nombreDe() }), c.d ? h('p', { class: 'doc-blurb', text: c.d }) : null,
     master ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openConf() }, 'Nombre y foto') : null].filter(Boolean))]));
@@ -111,7 +112,7 @@ function openConf(como) {
     prev.innerHTML = '';
     if (url) { URL.revokeObjectURL(url); url = null; }
     const src = d.file ? (url = URL.createObjectURL(d.file)) : d.quitar ? null : srcDe(d.img);
-    if (src) prev.appendChild(h('img', { src: src, alt: '' }));
+    if (src) prev.appendChild(zoomImg(h('img', { src: src, alt: 'La foto de la biblioteca' }), src));
     quitar.hidden = !src;
   };
   fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (f) { d.file = f; d.quitar = false; } fi.value = ''; draw(); });

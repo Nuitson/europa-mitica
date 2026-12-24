@@ -302,8 +302,10 @@ function viewPj(id, tab) {
   // in two lines) takes its place: it sticks under the top, with the tabs just below it
   const pers = (pj.personalidad || []).filter(t => t && String(t.n || '').trim()).map(t => String(t.n) + ' ' + sgn(numv(t.v))).join(' · ');
   const e0 = estadoFisico(pj), rolTxt = [edadTxt(ca, pj.nacimiento) || '', role].filter(Boolean).join(' · ');
+  const retCab = retrato(pj, 'pj-portrait');
+  if (retCab.tagName === 'IMG' && portraitSrc(pj)) { retCab.alt = retCab.alt || 'Retrato de ' + pj.nombre; zoomImg(retCab, retCab.src); }   // (the strip's portrait opens big too)
   const cab = h('div', { class: 'sh-cab-comp', role: 'group', 'aria-label': pj.nombre }, [
-    retrato(pj, 'pj-portrait'),
+    retCab,
     h('div', { class: 'cab-body' }, [
       h('div', { class: 'cab-l1' }, [h('b', { class: 'cab-n', text: pj.nombre }), pers ? h('span', { class: 'cab-p', title: pers, text: pers }) : null, e0.total || e0.fuera ? h('span', { class: 'cab-her', title: 'Malus a las tiradas por heridas y fatiga', text: e0.fuera || 'Malus ' + sgn(e0.total) }) : null].filter(Boolean)),
       h('div', { class: 'cab-l2' }, [h('span', { class: 'cab-r', text: rolTxt }), pj.concepto ? h('span', { class: 'cab-d', title: pj.concepto, text: pj.concepto }) : null].filter(Boolean))])]);

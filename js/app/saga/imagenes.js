@@ -9,6 +9,7 @@ import { CASAS, S } from './state.js';
 import { monogram, openModal, portraitSrc } from './core.js';
 import { guardaImagen, urlImagen } from './imagenlibro.js';
 import { arteDeTexto, artesDePj, defectoArte } from './imagenarte.js';
+import { zoomImg } from '../blocks.js';
 
 // (a magus: the one of its House, mago-<house>, or mago-sincasa; plain «mago» when its House is not known)
 const casaSlug = c => norm(c).replace(/[^a-z]/g, '');
@@ -54,9 +55,17 @@ const conArte = (el, img, tipo, arte) => {
 };
 function miniatura(img, tipo, cls, alt, arte) {
   const el = h('img', { class: 'img-mini ' + (cls || ''), src: imagenDe(img, tipo), alt: alt || '', loading: 'lazy', decoding: 'async' });
+  if (urlImagen(typeof img === 'string' ? { id: img } : img)) el.dataset.propia = '1';   // (an uploaded one, not the one of its kind: it can open big)
   conArte(el, img, tipo, arte);
-  el.addEventListener('error', () => { const d = defecto(tipo); if (!el.src.endsWith(d)) el.src = d; });
+  el.addEventListener('error', () => { const d = defecto(tipo); if (!el.src.endsWith(d)) { el.src = d; delete el.dataset.propia; } });
   return el;
+}
+/* an uploaded picture opens big, with zoom, when pressed; the one of its kind (or anything that is not a picture) stays as it is.
+   Not for a picture inside a link or a button: pressing it does what they do */
+function ampliable(el, alt) {
+  if (!el || el.tagName !== 'IMG' || el.dataset.propia !== '1') return el;
+  if (alt && !el.alt) el.alt = alt;
+  return zoomImg(el);
 }
 
 /* a character's kind for its picture: by its type of sheet, or by its group in the census */
@@ -83,7 +92,7 @@ function retratoDe(p, cls) {
   const pj = p && p.pj ? S.pj[p.pj] : p;
   const src = pj ? portraitSrc(pj) : null, tipo = tipoPj(pj, p && p.g);
   const el = miniatura(null, tipo, cls, '', !src && /^mago/.test(tipo) ? artesDePj(pj) : null);
-  if (src) { el.src = src; if (pj.retratoPos) el.style.objectPosition = (+pj.retratoPos.x || 50) + '% ' + (+pj.retratoPos.y || 20) + '%'; }
+  if (src) { el.src = src; el.dataset.propia = '1'; if (pj.retratoPos) el.style.objectPosition = (+pj.retratoPos.x || 50) + '% ' + (+pj.retratoPos.y || 20) + '%'; }
   return el;
 }
 
@@ -99,7 +108,8 @@ function campoImg(d, tipo, etiqueta, arteFn) {
   const draw = () => {
     if (url) { URL.revokeObjectURL(url); url = null; }
     const propia = d._imgFile ? (url = URL.createObjectURL(d._imgFile)) : d._imgQuitar ? null : urlImagen(d.img);
-    const t = typeof tipo === 'function' ? tipo() : tipo, im = h('img', { src: propia || defecto(t), alt: '' }), ar = !propia && arteFn ? arteFn() : null;
+    const t = typeof tipo === 'function' ? tipo() : tipo, im = h('img', { src: propia || defecto(t), alt: propia ? etiqueta || 'Imagen' : '' }), ar = !propia && arteFn ? arteFn() : null;
+    if (propia) zoomImg(im, propia);
     prev.replaceChildren(im);
     if (ar) defectoArte(t, ar).then(u => { if (u && !d._imgFile && prev.firstChild === im) im.src = u; });
     quitar.hidden = !propia;
@@ -173,7 +183,7 @@ function botonImg(nodo, titulo, img, tipo, alGuardar) {
 /* a land or a possession of the sheet ([name, area, inhabitants, notes, picture]): an area in km², hectares… or a name of terrain is a land */
 const tipoTierra = r => (/\b(km|hect[aá]reas?|ha|acres?|leguas?|fanegas?|jornales?)\b|km²/i.test(String(r[1] || '')) || /^(el |la |los |las )?(valles?|bosques?|pastos?|vega|tierras?|prados?|campos?|monte|sierra|r[ií]o|lago|dehesa|selva|huertas?|vi[nñ]edos?|marjal|ribera)\b/i.test(String(r[0] || '').trim()) ? 'tierra' : 'posesion');
 /* a card of a gallery: the picture, what it is and a line under it */
-const tarjetaImg = (nodo, titulo, sub, nota) => h('figure', { class: 'img-card' }, [nodo, h('figcaption', null, [h('b', { text: titulo }), sub ? h('span', { class: 'fh', text: sub }) : null, nota ? h('span', { class: 'img-card-n', text: nota }) : null].filter(Boolean))]);
+const tarjetaImg = (nodo, titulo, sub, nota) => h('figure', { class: 'img-card' }, [ampliable(nodo, titulo), h('figcaption', null, [h('b', { text: titulo }), sub ? h('span', { class: 'fh', text: sub }) : null, nota ? h('span', { class: 'img-card-n', text: nota }) : null].filter(Boolean))]);
 const galeria = cards => h('div', { class: 'img-gal' }, cards);
 // the small picture of a row
 function miniFila(r, ctx, cls) {
@@ -181,4 +191,4 @@ function miniFila(r, ctx, cls) {
   return x.pj ? retratoDe(x.pj, cls) : miniatura(x.img, x.tipo, cls, '', x.arte);
 }
 
-export { botonImg, cambiaImg, campoImg, defecto, galeria, tarjetaImg, tipoTierra, guardaImagen, imagenDe, imgFila, miniatura, miniFila, retratoDe, retratoPj, tipoPj, TIPOS };
+export { ampliable, botonImg, cambiaImg, campoImg, defecto, galeria, tarjetaImg, tipoTierra, guardaImagen, imagenDe, imgFila, miniatura, miniFila, retratoDe, retratoPj, tipoPj, TIPOS };
