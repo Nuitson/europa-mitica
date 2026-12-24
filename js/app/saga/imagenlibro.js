@@ -44,7 +44,7 @@ async function subirImagen(file) {
 
 /* the field of an editor: shows the picture (or the drawn book), lets choose another one or go back to the drawing.
    d._imgFile / d._imgQuitar are what is pending; guardaImagen turns them into d.img */
-function campoImagen(d, dibujo) {
+function campoImagen(d, dibujo, ayuda) {
   const prev = h('div', { class: 'bk-imgprev' }), fi = h('input', { type: 'file', accept: 'image/*', 'aria-label': 'Imagen de la tarjeta' });
   const quitar = h('button', { type: 'button', class: 'lnk' }, 'Quitar la imagen');
   let url = null;
@@ -57,8 +57,10 @@ function campoImagen(d, dibujo) {
   fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (f) { d._imgFile = f; d._imgQuitar = false; } fi.value = ''; draw(); });
   quitar.addEventListener('click', () => { d._imgFile = null; d._imgQuitar = true; draw(); });
   draw();
-  return h('div', { class: 'fld bk-imgf' }, [h('span', { class: 'fl', text: 'Imagen de la tarjeta' }), prev, h('div', { class: 'bk-imgc' }, [fi, quitar]),
-    h('span', { class: 'fh', text: 'Si no pones ninguna, la tarjeta dibuja un libro con el color del Arte. JPG o PNG; se reduce a ' + IMG_MAX + ' píxeles.' })]);
+  const el = h('div', { class: 'fld bk-imgf' }, [h('span', { class: 'fl', text: 'Imagen de la tarjeta' }), prev, h('div', { class: 'bk-imgc' }, [fi, quitar]),
+    h('span', { class: 'fh', text: (ayuda || 'Si no pones ninguna, la tarjeta dibuja un libro con el color del Arte.') + ' JPG o PNG; se reduce a ' + IMG_MAX + ' píxeles.' })]);
+  el.redibuja = draw;   // (what the drawing shows has changed)
+  return el;
 }
 
 /* on saving: uploads the pending picture and leaves d.img as it has to be written (false if the upload failed) */

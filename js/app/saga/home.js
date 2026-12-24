@@ -105,10 +105,10 @@ function renderSagaSide() {
   const cov = h('ul', null, sd.cov.map(d => h('li', null, sheetLink(d, raw, d === fa ? 'archivo' : ''))));
   const nAl = window.EM_WEB.saga && window.EM_WEB.saga.alianza;
   cov.insertBefore(h('li', null, docLink('#alianza--propia', ICON.sheet, nAl ? 'Ficha de ' + nAl : 'Ficha de la alianza', raw === 'alianza--propia')), cov.firstChild);
-  // the covenant's vis: its sheet «Vis» (saga/alianzahojas.js), with the pawns in the stock
+  // the covenant's vis: its page (saga/vispagina.js), with the pawns in the stock
   const rv = reservaVis();
-  cov.insertBefore(h('li', null, docLink('#alianza--propia--vis', SVG.vis, 'Vis de la alianza', raw === 'alianza--propia--vis', rv.total + (rv.total === 1 ? ' peón' : ' peones'))), cov.firstChild.nextSibling);
-  cov.appendChild(h('li', null, docLink('#armeria', SVG.arm, 'Armería', raw === 'armeria', narm ? String(narm) : '')));
+  cov.insertBefore(h('li', null, docLink('#vis', SVG.vis, 'Vis de la alianza', raw === 'vis' || raw.startsWith('vis--'), rv.total + (rv.total === 1 ? ' peón' : ' peones'))), cov.firstChild.nextSibling);
+  cov.appendChild(h('li', null, docLink('#armeria', SVG.arm, 'Armería', raw === 'armeria' || raw.startsWith('armeria--'), narm ? String(narm) : '')));
   const nli = Object.keys(S.li).length + Object.keys(S.tx).length;
   cov.appendChild(h('li', null, docLink('#libros', ICON.sheet, 'Biblioteca', raw === 'libros' || raw.startsWith('libros--'), nli ? String(nli) : '')));
   cov.appendChild(h('li', null, docLink('#cronica', SVG.cro, 'Crónica', raw === 'cronica', ncro ? String(ncro) : '')));

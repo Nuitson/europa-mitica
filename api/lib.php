@@ -763,13 +763,54 @@ function votoPermitido(array $saga, array $u, string $ruta): array {
     return [$acta, $prop, $mid];
 }
 
+/* lo que un mago guarda en secreto (uso: 'secreto'; js/app/saga/actividades.js): un objeto o una Conexión Arcana de la armería
+   (armeria/{id}, con pj: su mago) y la estación en que lo hizo (avance/{id}.obj o .ca). Solo lo ven su jugador y los másteres */
+function esSecretoAjeno(string $saga, string $uid, ?string $json): bool {
+    $d = json_decode((string) $json);
+    if (!($d instanceof stdClass) || ($d->uso ?? '') !== 'secreto') return false;
+    $f = isset($d->pj) && is_string($d->pj) ? personajeDe($saga, $d->pj) : null;
+    return !$f || $f['autor'] !== $uid;
+}
+function armeriaOculta(string $saga, string $rol, string $uid): array {
+    if ($rol === 'master') return [];
+    $o = [];
+    foreach (consulta("SELECT ruta, datos FROM docs WHERE saga = ? AND ruta LIKE 'armeria/%' AND datos LIKE ?", [$saga, '%secreto%'])->fetchAll() as $f)
+        if (esSecretoAjeno($saga, $uid, $f['datos'])) $o[$f['ruta']] = true;
+    return $o;
+}
+/* las estaciones que los demás reciben sin decir qué se hizo: las del secreto y las otras del mismo objeto (obj.proyecto). {ruta: true} */
+function estacionesReservadas(string $saga, string $rol, string $uid): array {
+    if ($rol === 'master') return [];
+    $o = [];
+    foreach (consulta("SELECT ruta, datos FROM docs WHERE saga = ? AND ruta LIKE 'avance/%' AND datos LIKE ?", [$saga, '%secreto%'])->fetchAll() as $f) {
+        $d = json_decode((string) $f['datos']);
+        if (!($d instanceof stdClass) || (($d->obj->uso ?? '') !== 'secreto' && ($d->ca->uso ?? '') !== 'secreto')) continue;
+        $pj = substr($f['ruta'], 7, (int) strrpos($f['ruta'], '--') - 7);
+        if ((personajeDe($saga, $pj)['autor'] ?? null) === $uid) continue;
+        $o[$f['ruta']] = true;
+        $proy = ($d->obj->uso ?? '') === 'secreto' ? (string) ($d->obj->proyecto ?? '') : '';
+        if ($proy === '') continue;
+        foreach (consulta("SELECT ruta, datos FROM docs WHERE saga = ? AND ruta LIKE 'avance/%' AND datos LIKE ?", [$saga, '%' . $proy . '%'])->fetchAll() as $g)
+            if (str_starts_with($g['ruta'], 'avance/' . $pj . '--') && (json_decode((string) $g['datos'])->obj->proyecto ?? '') === $proy) $o[$g['ruta']] = true;
+    }
+    return $o;
+}
+function sinSecreto(string $json): string {
+    $d = json_decode($json);
+    unset($d->obj, $d->ca, $d->nota);
+    $d->actividad = 'Trabajo de laboratorio reservado';
+    $d->reservado = true;
+    return json_encode($d, JSON_OUT);
+}
+
 function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): Crudo {
     $rev = $saga['rev'];
     if (!empty($p['rev']) && (string) $p['rev'] === $rev) return new Crudo(json_encode(['rev' => $rev, 'igual' => true]));
     $t = ahora();
     $desde = (int) ($p['desde'] ?? 0);
     $ocultos = ocultosPara($saga['id'], $rol, $uid);
-    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid) + votosOcultos($saga['id'], $rol, $uid) + lugaresOcultos($saga['id'], $rol);
+    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid) + votosOcultos($saga['id'], $rol, $uid) + lugaresOcultos($saga['id'], $rol) + armeriaOculta($saga['id'], $rol, $uid);
+    $reservadas = estacionesReservadas($saga['id'], $rol, $uid);
     $trozos = [];
     $rutas = null;
     // (the versions the page already has of what was saved lately: those documents are not sent again)
@@ -780,7 +821,7 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
         $ts = [];
         if ($solo) {
             $st = consulta('SELECT ruta, ' . SQL_DATOS . ', actualizado FROM docs WHERE saga = ? AND ruta IN (' . implode(',', array_fill(0, count($solo), '?')) . ')', array_merge([$saga['id']], $solo));
-            foreach ($st as $f) if (!deOculto($f['ruta'], $ocultos) && !isset($ocultas[$f['ruta']])) { $trozos[] = trozoDoc($saga['id'], $f); $ts[$f['ruta']] = (int) $f['actualizado']; }
+            foreach ($st as $f) if (!deOculto($f['ruta'], $ocultos) && !isset($ocultas[$f['ruta']])) { if (isset($reservadas[$f['ruta']])) $f['datos'] = sinSecreto($f['datos']); $trozos[] = trozoDoc($saga['id'], $f); $ts[$f['ruta']] = (int) $f['actualizado']; }
         }
         return new Crudo('{"docs":{' . implode(',', $trozos) . '},"ts":' . ($ts ? json_encode($ts, JSON_OUT) : '{}') . '}');
     }
@@ -795,7 +836,13 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
     foreach ($st as $f) {
         if (deOculto($f['ruta'], $ocultos) || isset($ocultas[$f['ruta']])) continue;
         if (isset($ya[$f['ruta']]) && (int) $ya[$f['ruta']] === (int) $f['actualizado']) continue;
+        if (isset($reservadas[$f['ruta']])) $f['datos'] = sinSecreto($f['datos']);
         $trozos[] = trozoDoc($saga['id'], $f); $ts[$f['ruta']] = (int) $f['actualizado'];
+    }
+    // (an object that has just become a secret: the page may still hold what its earlier seasons said)
+    if ($desde) foreach (array_keys($reservadas) as $r) if (!isset($ts[$r]) && !deOculto($r, $ocultos)) {
+        $f = consulta('SELECT ruta, datos, actualizado FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $r])->fetch();
+        if ($f) { $f['datos'] = sinSecreto($f['datos']); $trozos[] = trozoDoc($saga['id'], $f); $ts[$r] = (int) $f['actualizado']; }
     }
     return new Crudo('{"rev":' . json_encode($rev) . ',"ahora":' . $t . ',"docs":{' . implode(',', $trozos) . '},"ts":' . ($ts ? json_encode($ts, JSON_OUT) : '{}') . ',"rutas":'
         . ($rutas === null ? 'null' : json_encode($rutas, JSON_OUT)) . '}');
@@ -846,6 +893,10 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
                     if ($que === 'delete') throw new Fallo('permiso', 'Solo quien preparó la partida puede borrarla.');
                     $op->datos->ver = partidaVer($fila['datos']);   // a quién se enseña lo decide su autor
                 }
+            } elseif (str_starts_with($ruta, 'armeria/') && $rol !== 'master') {
+                // (what another magus keeps in secret is not touched, nor is anything hidden in the name of another player's magus)
+                $actual = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
+                if (($actual !== false && esSecretoAjeno($saga['id'], $u['id'], $actual)) || ($que !== 'delete' && esSecretoAjeno($saga['id'], $u['id'], json_encode(($que === 'update' && $actual !== false) ? (object) array_merge((array) json_decode($actual), (array) $op->datos) : $op->datos)))) throw new Fallo('permiso', 'Solo su jugador o un máster guardan ese objeto en secreto.');
             } elseif (str_starts_with($ruta, 'plantillas/') && $rol !== 'master') {
                 throw new Fallo('permiso', 'Solo los másteres suben plantillas.');
             } elseif (str_starts_with($ruta, 'lugares/') && $rol !== 'master') {

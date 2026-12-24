@@ -7,7 +7,7 @@
    Cada movimiento propuesto lleva una marca (auto) para no repetirlo si se vuelve a pasar por esa estación. */
 import { ARTS, h } from '../base.js';
 import { S, SEASONS, tkey } from './state.js';
-import { dbWrite, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
+import { dbWrite, falta, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
 import { canWrite, skey, snext, sname, visDeEstacion } from './rules.js';
 import { finDeAlianza } from './alianza.js';
 import { propuestaPago } from './gobierno.js';
@@ -16,7 +16,7 @@ import { pendientes } from './envejecimiento.js';
 import { propuestasPnj } from './agencia.js';
 import { propuestasInf } from './informidad.js';
 import { aventurasDe } from './escenas.js';
-import { cierraPend, conexionesPendientes, entregasPendientes } from './actividades.js';
+import { cierraPend, conexionDe, conexionesPendientes, entregasPendientes, USOS, visCaDe } from './actividades.js';
 import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
 import { mejoresPendientes } from './mejoralab.js';
 import { aplicaRutinas } from './rutinas.js';
@@ -96,9 +96,25 @@ function hechizosPendientes(a, e) {
 /* everything that waits for the season (a, e) to end, as items { tag, txt, run }: the spells, the books, objects and vis, the Arcane Connections */
 function entregasDe(a, e) {
   const L = hechizosPendientes(a, e).concat(entregasPendientes(a, e), mejoresPendientes(a, e));
-  conexionesPendientes(a, e).forEach(c => L.push({ tag: 'Armería', txt: c.txt, run: async () => { const doc = stamp(c.doc, true); if (!(await dbWrite(() => S.db.doc('armeria/' + c.id).set(doc), null))) return false; localPut('arm', c.id, doc); return true; } }));
+  conexionesPendientes(a, e).forEach(c => L.push({ tag: 'Armería', txt: c.txt, pide: c.pide, run: async uso => {
+    const y = c.pide && uso ? Object.assign({}, c.x, { ca: Object.assign({}, c.x.ca, { uso: uso }) }) : c.x;
+    // (the entry as it is now: its vis may have been handed over a moment ago)
+    const H = [['armeria', 'arm', c.id, stamp(conexionDe(S.pj[y.pj], c.k, y), true)]].concat(y !== c.x ? [['avance', 'av', c.k, stamp(Object.assign({}, S.av[c.k], { ca: y.ca }), false)]] : []);
+    if (y !== c.x && uso === 'secreto' && S.vis['ca-' + c.k]) H.push(['vis', 'vis', 'ca-' + c.k, stamp(Object.assign({}, S.vis['ca-' + c.k], { nota: visCaDe(S.pj[y.pj], c.k, y).nota }), false)]);
+    if (!(await dbWrite(() => { const b = S.db.batch(); H.forEach(([col, , id, d]) => b.set(col + '/' + id, d)); return b.commit(); }, null))) return false;
+    H.forEach(([, key, id, d]) => localPut(key, id, d));
+    return true;
+  } }));
   return L;
 }
+
+/* an object or an Arcane Connection of a season whose player did not say whether it is for common use or a secret: it has to be said here */
+function usoSel(x) {
+  if (!x.pide) return null;
+  x.selUso = h('select', { 'aria-label': 'Uso de ' + x.txt, onchange: ev => { x.uso = ev.target.value; } }, [h('option', { value: '', text: '¿Uso común o secreto?' })].concat(USOS.map(([k, t]) => h('option', { value: k, text: k === 'secreto' ? 'En secreto: solo ' + x.pide + ' y el máster' : t }))));
+  return h('div', { class: 'pasar-uso' }, x.selUso);
+}
+const faltaUso = L => { const x = L.find(y => y.pide && !y.uso); if (x) falta(x.selUso, 'Di si es de uso común o secreto: ' + x.txt + '.'); return !!x; };
 
 /* the window of «Pasar a …»: the pending and the proposed movements, with a tick each */
 async function openPasar(a, e) {
@@ -129,17 +145,19 @@ async function openPasar(a, e) {
       const c = h('input', { type: 'checkbox', checked: true, 'aria-label': x.txt });
       ticks.push([c, x]);
       body.push(h('label', { class: 'pasar-mov' }, [c, h('span', { class: 'pasar-tag', text: x.tag }), ' ' + x.txt]));
+      const u = usoSel(x); if (u) body.push(u);
     });
   }
   const go = h('button', { type: 'button', class: 'btn' }, 'Pasar a ' + sname(na, ne));
   const close = openModal('Pasar a ' + sname(na, ne), body, [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
     if (!canWrite()) return;
+    if (faltaUso(ticks.filter(([c]) => c.checked).map(([, x]) => x))) return;
     go.disabled = true;
     // the advances (each its own write): one done is unticked and locked, so trying again after a failure does not repeat it
     for (const [c, x] of ticks) {
       if (!c.checked || !x.run) continue;
-      if (!(await x.run())) { go.disabled = false; toast('No se pudo guardar un avance; la estación no ha cambiado.'); return; }
+      if (!(await x.run(x.uso))) { go.disabled = false; toast('No se pudo guardar un avance; la estación no ha cambiado.'); return; }
       c.checked = false; c.disabled = true;
     }
     if (!(await cierraPend(a, e))) { go.disabled = false; toast('No se pudo cerrar una entrega; la estación no ha cambiado.'); return; }
@@ -154,4 +172,4 @@ async function openPasar(a, e) {
   });
 }
 
-export { cierraPend, entregasDe, openPasar, pendientesDe, propuestas };
+export { cierraPend, entregasDe, faltaUso, usoSel, openPasar, pendientesDe, propuestas };

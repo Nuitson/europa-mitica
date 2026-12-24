@@ -21,6 +21,7 @@ import { crepPendSec } from './saga/crepusculopend.js';
 import { auraReferencia } from './saga/auras.js';
 import { masterTablas } from './saga/tablas.js';
 import { masterViaje } from './saga/viaje.js';
+import { openCombate, openPeligros } from './saga/combate.js';
 import { masterCorrespondencia } from './saga/correspondenciamaster.js';
 import { botonMenos, conConfianza, openSesionConfianza, puntosDe, puntuacion } from './saga/confianza.js';
 
@@ -34,7 +35,7 @@ import { botonMenos, conConfianza, openSesionConfianza, puntosDe, puntuacion } f
    partidas (saga/galeria.js, saga/partidas.js) y los personajes. */
 const MST = { tipo: null, nivel: null, lugar: null, redraw: null };
 
-const M_TABS = [['escena', 'Sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'], ['tablas', 'Tablas'], ['correspondencia', 'Correspondencia'], ['viaje', 'Viaje'], ['libros', 'Libros', 'dev']];
+const M_TABS = [['escena', 'Sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'], ['tablas', 'Tablas'], ['correspondencia', 'Correspondencia'], ['viaje', 'Viaje'], ['pendiente', 'Pendiente de mover y asignar'], ['libros', 'Libros', 'dev']];
 /* «dev»: only for the developers of the web (accounts with the administrator level) */
 const isDev = () => !!(window.EM_WEB && window.EM_WEB.user && window.EM_WEB.user.admin);
 const mTabs = () => M_TABS.filter(t => t[2] !== 'dev' || isDev());
@@ -79,6 +80,7 @@ function viewMaster(tab, sub) {
   if (cur === 'tablas') { content.appendChild(masterTablas()); return; }
   if (cur === 'correspondencia') { content.appendChild(masterCorrespondencia()); return; }
   if (cur === 'viaje') { content.appendChild(masterViaje()); return; }
+  if (cur === 'pendiente') { content.appendChild(masterPendiente()); return; }
   content.appendChild(h('p', { class: 'doc-blurb', text: 'La sesión de juego en una página: arriba, las partidas; después, el aura de la escena (al aplicarla cambian los totales de lanzamiento de todas las fichas) y la fecha con su cielo; luego, la galería de la sesión, con lo que ven los jugadores; y debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
   content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => window.print() }, 'Imprimir la pantalla'),
     canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openSesionConfianza() }, 'Puntos de Confianza de la sesión') : null]));
@@ -104,6 +106,12 @@ function viewMaster(tab, sub) {
     requestAnimationFrame(() => requestAnimationFrame(ir));   // after it puts back where a page drawn again was
   }
 }
+
+/* «Pendiente de mover y asignar»: tools taken out of where they were (the armoury), until they get a place of their own */
+const masterPendiente = () => h('section', { class: 'm-sec' }, [h('h2', { class: 'm-h', text: 'Pendiente de mover y asignar' }),
+  h('p', { class: 'fh', text: 'Herramientas que estaban en la armería y que aún no tienen su sitio.' }),
+  h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openCombate() }, 'Asistente de combate'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openPeligros() }, 'Peligros y viajes')])]);
 
 /* ---------- OPCIONES: lo que se ajusta de la saga y casi nunca cambia (solo el máster): sus miembros, la invitación y las copias de
    seguridad, la contabilidad de la alianza y las reglas caseras con el material de blogs */

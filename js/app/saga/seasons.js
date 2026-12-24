@@ -21,7 +21,7 @@ import { cierraPend, entregasDe, openPasar } from './estacion.js';
 import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
 import { panelMaestro } from './objetivos.js';
 import { aventurasDe, diasAventura, mesesPerdidos, premioTxt } from './escenas.js';
-import { actividadPanel, extrasOps, recalcAlumnos } from './actividades.js';
+import { actividadPanel, extrasOps, preguntaUso, recalcAlumnos } from './actividades.js';
 import { limiteActividad } from './combate.js';
 import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
 import { PLATA_TXT, VIS_TXT } from './finanzaslibro.js';
@@ -200,10 +200,11 @@ function viewSeasons(slug) {
    The state is one document that several pages write (the season, the aura, the covenant's sheet…): it is saved only if nobody saved it
    after this page read it; if someone did, it is read again and the patch goes over theirs. patch can be a function, asked again then
    (the covenant's sheet merges itself part by part: alianza.js) */
-async function writeEstado(patch, msg, ops) {
+// jugador: a change any player may make (adding a source of vis: alianza.js); the rest is the master's
+async function writeEstado(patch, msg, ops, jugador) {
   // the saga's state has not arrived yet: writing now would rebuild it from defaults and lose the scene aura
   if (!S.seen.estado) { toast('Espera a que lleguen los datos de la saga y vuelve a intentarlo.'); return false; }
-  if (S.owner !== true) { toast('Solo el máster puede cambiar la estación y el aura de la saga.'); return false; }
+  if (S.owner !== true && !(jugador && canWrite())) { toast('Solo el máster puede cambiar la estación y el aura de la saga.'); return false; }
   let doc, ok;
   for (let i = 0; ; i++) {
     doc = Object.assign({ aura: sagaAura() }, S.estado || {}, typeof patch === 'function' ? patch() : patch);
@@ -235,13 +236,16 @@ async function setCurrent(a, e) {
   if (antes.length && (Object.values(S.pj).some(sigue) || ents.length)) {
     const lineas = antes.map(([i, j]) => sname(i, j)).concat(ents.map(x => x.tag + ': ' + x.txt));
     if (!(await confirmar('Marcar ' + sname(a, e) + ' como estación actual', 'Las estaciones que pasan: los grogs que siguen un paquete de experiencia reciben su parte (las que no tengan ya actividad), y se entrega lo que esperaba (hechizos, libros, objetos, vis):', lineas, 'Sí, pasar'))) return;
+    // (what nobody has said whether it is for common use or a secret is asked now, before anything is written)
+    const usos = new Map();
+    for (const x of ents) if (x.pide) { const u = await preguntaUso((/objeto «(.*?)»(, |$)/.exec(x.txt) || [])[1] || x.txt.replace(/^[^:]*: /, ''), x.pide); if (!u) return; usos.set(x.k || x.txt, u); }
     for (const [i, j] of antes) {
       const L = await propuestasPaq(i, j);
       if (!L) return;
       for (const p of L) if (!(await p.run())) { toast('No se pudo guardar un paquete; la estación no ha cambiado.'); return; }
     }
     const ult = antes[antes.length - 1];
-    for (const x of entregasDe(...ult)) if (!(await x.run())) { toast('No se pudo entregar un avance; la estación no ha cambiado.'); return; }
+    for (const x of entregasDe(...ult)) if (!(await x.run(usos.get(x.k || x.txt)))) { toast('No se pudo entregar un avance; la estación no ha cambiado.'); return; }
     if (!(await cierraPend(...ult))) { toast('No se pudo cerrar una entrega; la estación no ha cambiado.'); return; }
   }
   if (await writeEstado({ anio: a, est: e }, 'Estación actual: ' + sname(a, e))) location.hash = '#estaciones';
@@ -897,7 +901,19 @@ function openXpEditor(pjId, anio, est, pre) {
     if (futura && nuevos.length) out.dif = nuevos;
     if (futura && out.mej) out.mejPend = true;   // (the laboratory improvement waits too: mejoralab.js, mejoresPendientes)
     // a book, an object, vis or an Arcane Connection that waits for the season to pass: «pend» (estacion.js hands them over, even if the season is skipped)
-    if (futura && ((out.esc && out.esc.fin) || (out.obj && out.obj.fin) || out.ca || (out.tipo === 'Estudio: vis' && !out.signif && out.visEst) || (out.lab && out.lab.tipo === 'extraer' && numv(out.lab.peones) > 0))) out.pend = true;
+    if (futura && ((out.esc && out.esc.fin) || (out.obj && (out.obj.fin || out.obj.gasto)) || out.ca || (out.tipo === 'Estudio: vis' && !out.signif && out.visEst) || (out.lab && out.lab.tipo === 'extraer' && numv(out.lab.peones) > 0))) out.pend = true;
+    // a finished object or an Arcane Connection: for common use or a secret of its magus? Asked before anything is written
+    if (ac.uso) {
+      let uso = ac.uso.v;
+      if (!uso) {
+        save.disabled = true;
+        uso = await preguntaUso(ac.uso.que, pj.nombre);
+        save.disabled = false;
+        if (!uso) return;
+        d[ac.uso.k].uso = uso;
+      }
+      out[ac.uso.k] = Object.assign({}, out[ac.uso.k], { uso: uso });
+    }
     save.disabled = true;
     // moved to another season: the new entry and the removal of the old one go in one request, never half of it
     let local = [], visDoc = null, visRef = null, visBorra = null, visDoc2 = null, visRef2 = null, visBorra2 = null, tesDoc = null, tesRef = null, tesBorra = null, extra = [];

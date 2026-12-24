@@ -38,10 +38,10 @@ function tarjeta(d, o) {
   const src = urlImagen(d.img);
   // (the uploaded cover opens big when pressed, unless the whole card is a button)
   const zoom = !!src && !o.onClick;
-  const media = h('div', { class: 'bk-media', style: '--a:' + d.color, 'aria-hidden': zoom ? null : 'true' }, [src ? (zoom ? zoomImg(h('img', { class: 'bk-img', src: src, alt: 'Imagen de «' + d.titulo + '»', loading: 'lazy', decoding: 'async' }), src) : h('img', { class: 'bk-img', src: src, alt: '', loading: 'lazy', decoding: 'async' })) : dibujoLibro(d.color, d.abbr),
+  const media = h('div', { class: 'bk-media', style: '--a:' + d.color, 'aria-hidden': zoom ? null : 'true' }, [src ? (zoom ? zoomImg(h('img', { class: 'bk-img', src: src, alt: 'Imagen de «' + d.titulo + '»', loading: 'lazy', decoding: 'async' }), src) : h('img', { class: 'bk-img', src: src, alt: '', loading: 'lazy', decoding: 'async' })) : d.dibujo ? d.dibujo() : dibujoLibro(d.color, d.abbr),
     d.aliada ? marcaAlianza(d.aliada, d.blason) : null]);
   const body = h('div', { class: 'bk-body' }, [
-    h('div', { class: 'bk-tags' }, [h('span', { class: 'bk-rank', style: '--a:' + d.color, text: d.insignia }), h('span', { class: 'bk-eye', text: d.eye }),
+    h('div', { class: 'bk-tags' }, [h('span', { class: 'bk-rank', style: '--a:' + d.color, text: d.insignia }), d.eye ? h('span', { class: 'bk-eye', text: d.eye }) : null,
       d.aliada ? h('span', { class: 'bk-mark bk-aliada', text: 'Biblioteca de ' + d.aliada }) : null,
       ...(d.marcas || []).map(m => h('span', { class: 'bk-mark' + (m.mal ? ' mal' : ''), text: m.t, title: m.title || null })),
       d.cifra != null && d.cifra !== '' ? h('span', { class: 'bk-q' }, [icono(), d.cifraTxt + ' ' + d.cifra]) : null]),
@@ -150,7 +150,7 @@ function cuadricula(items, dibuja, o) {
   const box = h('div', { class: 'bk-lista' });
   const grid = h('div', { class: 'bk-grid' + (o.tres ? ' tres' : '') });
   const cuenta = h('p', { class: 'fh', 'aria-live': 'polite' });
-  const buscar = h('input', { type: 'search', class: 'bk-buscar', placeholder: 'Buscar por título, autor, Arte…', 'aria-label': 'Buscar en las tarjetas' });
+  const buscar = h('input', { type: 'search', class: 'bk-buscar', placeholder: o.buscarTxt || 'Buscar por título, autor, Arte…', 'aria-label': 'Buscar en las tarjetas' });
   const temas = [...new Set(items.map(temaDe).filter(Boolean).map(nombreTema))].sort((a, b) => a.localeCompare(b, 'es'));
   const tipos = [...new Set(items.map(x => tipoTema(temaDe(x))))].sort((a, b) => a.localeCompare(b, 'es'));
   const selTipo = h('select', { 'aria-label': 'Tipo de Arte o Habilidad' });
@@ -216,4 +216,4 @@ function selector(items, valor, onChange, o) {
 const selectorLibros = (items, valor, onChange, o) => selector(items, valor, onChange, o);
 const selectorTextos = (items, valor, onChange, o) => selector(items, valor, onChange, Object.assign({ texto: true }, o));
 
-export { abreLibro, abreTexto, cuadricula, hueco, libroTarjeta, ponLibro, ponTexto, selectorLibros, selectorTextos, textoTarjeta };
+export { abreLibro, abreTexto, cuadricula, filas, tarjeta, hueco, libroTarjeta, ponLibro, ponTexto, selectorLibros, selectorTextos, textoTarjeta };

@@ -93,7 +93,7 @@ function applySagaChange() {
   }
   // never clobber a form being filled in (a character's, or a creature's creation page: saga/criaturaasist.js)
   if (/^pn?j-nuevo(--|$)/.test(raw) || /--(editar|reglas--\w+)$/.test(raw)) { if (!page.querySelector('form.pj-form')) route(true); return; }
-  if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|pnj$|armeria|otras-alianzas$|libros(--|$)|cronica|alianza--|pj--|presentacion$)/.test(raw)) { if (!typing()) route(true); return; }
+  if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|pnj$|armeria|vis(--|$)|otras-alianzas$|libros(--|$)|cronica|alianza--|pj--|presentacion$)/.test(raw)) { if (!typing()) route(true); return; }
   const box = document.getElementById('home-saga');
   if (box) box.replaceWith(homeSaga());
   document.querySelectorAll('.glance').forEach(el => { if (el._g) el.replaceWith(glanceNode(el._g)); });

@@ -10,19 +10,32 @@
      en la biblioteca (libros/esc-{id}).
    - Fijar una Conexión Arcana (avance/{id}.ca: {con, obj, vis}): un peón de Vim (vis/ca-{id}) y, terminada la estación, la
      conexión entra en la armería (armeria/ca-{id}): al guardar si la estación ya ha pasado, si no al pasar de estación
-     (estacion.js). */
+     (estacion.js).
+   - Crear un objeto mágico (avance/{id}.obj: {n, clase, efecto, tec, forma, nivel…, fin}): terminado, entra igual en la armería
+     (armeria/obj-{id}), en la pestaña de su clase (arma, escudo, armadura u otro objeto mágicos).
+   Antes de que entren se pregunta si son de uso común o el mago los guarda en secreto (uso: 'comun' | 'secreto', en obj o ca y en
+   lo de la armería): lo secreto solo lo reciben su jugador y los másteres (api/lib.php, armeriaOculta y estacionesReservadas). */
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { S, tkey } from './state.js';
-import { dbWrite, field, inp, localPut, sel, stamp } from './core.js';
-import { abCost, artCost, calc, clone, curSeason, entriesOf, labTotal, numv, pjCar, skey, sname, traitLevel } from './rules.js';
+import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
+import { esMagico, abCost, artCost, artLvl, habLevel, manaArt, calc, clone, curSeason, entriesOf, labTotal, numv, pjCar, skey, sname, traitLevel } from './rules.js';
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
 import * as P from './pasoregla.js';
 import { ENS_NOTA, LIB_REQ, LIB_SUMMA, LIB_TRACT } from './pasoasist.js';
 import { barraNiveles, clave, matrizLab } from './matrizlab.js';
+import { campoValores, guardaValores } from './valoresarma.js';
+import { MATERIALES, TAMANOS } from '../formamaterial.js';
+import { fymDe, fymSuma, selectorFym } from '../fymselector.js';
 
 const TIPO_CA = 'Laboratorio: fijar una Conexión Arcana';
 const TIPO_OBJ = 'Laboratorio: crear un objeto mágico';
-const OBJ_TXT = 'Un dispositivo encantado menor se crea como se inventa un hechizo: cada estación se acumulan los puntos en que el Total de Laboratorio (en la Técnica y la Forma del efecto) supera el nivel del efecto, y se termina cuando los puntos llegan al nivel. Con un Total de al menos el doble del nivel, se hace en una estación. Hace falta vis de la Técnica o la Forma del efecto: un peón por cada 10 niveles (o fracción).';
+/* the kinds of enchanted item: [obj.enc, name, what it is] */
+const ENCS = [['menor', 'Encantamiento menor', 'Un solo efecto, sin prepararlo, en una estación: el Total tiene que doblar el nivel.'], ['cargas', 'Objeto con cargas', 'Sin vis y en una estación, con usos contados.'],
+  ['imbuido', 'Objeto imbuido', 'Se prepara una estación con vis Vim y luego se le imbuyen efectos, en las que hagan falta.']];
+const OBJ_TXT = { menor: 'Un objeto con un encantamiento menor no se prepara: lleva un solo efecto y se hace en una estación, con un Total de Laboratorio de al menos el doble del nivel del efecto. El vis del efecto no puede pasar del que cabe en el objeto por su material y su tamaño, y después no admite más poderes.',
+  cargas: 'Los objetos con cargas no cuestan vis y se hacen siempre en una estación. Por cada 5 puntos (o fracción) en que el Total de Laboratorio supera el nivel del efecto se obtiene una carga; si lo iguala, una; si no llega, no se puede. No se eligen usos al día: se gastan como se quiera hasta que se acaban. Las cargas se pueden repartir entre objetos idénticos, de cualquier material y tamaño (que siguen dando sus bonos).',
+  imbuido: 'Un objeto imbuido se prepara en una estación con tantos peones de vis Vim como los puntos de su material por el multiplicador de su tamaño, sin pasar de Teoría Mágica × 2. Luego, cada estación acumula los puntos en que el Total de Laboratorio supera el nivel del efecto, y lo imbuye cuando llegan al nivel. Los peones de sus efectos no pueden pasar de los que se usaron al prepararlo.',
+  vis: 'El efecto cuesta un peón de vis de su Técnica o de su Forma por cada 10 niveles o fracción, y se gasta en la primera estación.' };
 const CA_TXT = 'Un magus que posea una Conexión Arcana activa puede hacerla permanente empleando una estación de trabajo en el laboratorio y gastando un peón de vis Vim. La conexión debe estar activa al principio de la estación, sin que sea necesario que permanezca activa durante todo ese tiempo.';
 const SPELL_KEYS = ['n', 'tec', 'forma', 'nivel', 'alc', 'dur', 'obj', 'cat', 'ritual', 'base', 'comp', 'desc', 'etq'];
 const spellOf = t => { const s = {}; SPELL_KEYS.forEach(k => { if (t[k] != null && t[k] !== '' && t[k] !== false) s[k] = t[k]; }); s.nivel = numv(s.nivel); return s; };
@@ -140,6 +153,24 @@ function revisaHechizos(tId, sId, a, e, L) {
 
 /* the panel inside the season's editor. d: the draft of the entry (it keeps ense, apr, esc and ca there); hooks: { meses(),
    conAventura(), poner(r, raw) — the row of the class in the reparto, quitar() } */
+/* from the armoury (armeria.js): what a season made passes from common use to secret or back, in the armoury, in its season and in the note of its vis */
+async function cambiaUso(aid, uso) {
+  const x = S.arm[aid], m = /^(obj|ca)-(.+)$/.exec(String((x && x.auto) || aid));
+  if (!x || !m) return false;
+  const k = m[2], c = m[1], av = S.av[k], pid = x.pj || k.replace(/--[^-]*-\d$/, ''), pj = S.pj[pid];
+  if (!pj) return false;
+  const L = [['armeria', 'arm', aid, Object.assign({}, x, usoDe(pj, k, { uso: uso }))]];
+  if (av && av[c]) {
+    const y = Object.assign({}, av, { [c]: Object.assign({}, av[c], { uso: uso }) });
+    L.push(['avance', 'av', k, y]);
+    if (c === 'ca' && S.vis['ca-' + k]) L.push(['vis', 'vis', 'ca-' + k, Object.assign({}, S.vis['ca-' + k], { nota: visCaDe(pj, k, y).nota })]);
+  }
+  const H = L.map(([col, key, id, d]) => [col, key, id, stamp(d, false)]);
+  if (!(await dbWrite(() => { const b = S.db.batch(); H.forEach(([col, , id, d]) => b.set(col + '/' + id, d)); return b.commit(); }, uso === 'secreto' ? 'Ahora es un secreto de ' + pj.nombre : 'Ahora es de uso común'))) return false;
+  H.forEach(([, key, id, d]) => localPut(key, id, d));
+  return true;
+}
+
 function actividadPanel(d, pj, pjId, base, origId, hooks) {
   const box = h('div', { class: 'lab-box' });
   let tipo = '';
@@ -346,54 +377,167 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.vis ? true : null, onchange: ev => { w.vis = ev.target.checked; } }), h('span', { text: 'Gastar un peón de vis de Vim de la reserva de la alianza' })]));
     const pasada = skey(a(), e()) < skey(...curSeason());
     box.appendChild(fh(pasada ? 'Esta estación ya ha pasado: al guardar, la conexión entra en la armería.' : 'Cuando la estación termine (al pasar a la siguiente), la conexión entra en la armería como imperecedera.'));
+    if (w.uso) box.appendChild(field('En la armería', sel(USOS, w.uso, v => { w.uso = v; }), usoTxt(pj.nombre)));
+    else box.appendChild(fh('Al guardar se pregunta si es de uso común o secreto.'));
     box.appendChild(h('details', {}, [h('summary', { text: 'Fijar una Conexión Arcana' }), fh(CA_TXT)]));
   }
 
-  /* ---- a magic item (a lesser enchanted device): like inventing a spell, with the item's name, its effect and its vis */
+  /* ---- a magic item (ArM5, «Laboratorio», «Encantamientos», págs. 153–158). obj.enc, what kind it is:
+     menor: one effect, in this season, with a Lab Total of at least twice its level, and its vis within what the item holds;
+     cargas: in this season and without vis, one charge for every 5 points (or fraction) the Total exceeds the level, one if it is equal;
+     imbuido: a season to open it (prep, with as many pawns of Vim as it holds) and then its effect, adding up what the Total exceeds the level.
+     Entries written before had no kind: they add up points as those of an invested item already opened */
   const objProyectos = () => {
     const m = new Map();
     entriesOf(pjId).filter(x => x._id !== origId && x.obj && x.obj.proyecto).forEach(x => {
-      const p = m.get(x.obj.proyecto) || Object.assign({}, x.obj, { acc: 0, fin: false });
-      p.acc += numv(x.obj.puntos); p.fin = p.fin || !!x.obj.fin; m.set(x.obj.proyecto, p);
+      const o = x.obj, p = m.get(o.proyecto) || { proyecto: o.proyecto, acc: 0, fin: false, prep: !o.enc };
+      Object.keys(o).forEach(k => { if (!['puntos', 'acumulado', 'fin', 'prep', 'gasto', 'total'].includes(k) && o[k] != null && o[k] !== '' && !(k === 'nivel' && !numv(o[k])) && !(Array.isArray(o[k]) && !o[k].length)) p[k] = o[k]; });
+      p.acc += numv(o.puntos); p.fin = p.fin || !!o.fin; p.prep = p.prep || !!o.prep || !!o.abierto; p.empezado = p.empezado || (!o.prep && numv(o.nivel) > 0);
+      m.set(o.proyecto, p);
     });
+    m.forEach(p => { if (!p.enc) p.enc = 'imbuido'; });
     return m;
   };
+  const encDe = (w, cur) => (cur ? cur.enc : w.enc) || 'imbuido';
+  const mtObj = () => habLevel(base, 'Teoría Mágica');
+  const artesMax = () => [ARTS_T, ARTS_F].reduce((n, L) => n + Math.max(...L.map(x => artLvl(base.arts[x]) + manaArt(base, x))), 0);
+  const cabeDe = w => (String(w.cap == null ? '' : w.cap).trim() !== '' ? Math.max(0, numv(w.cap)) : w.tal ? artesMax() : MATERIALES[numv(w.mat)][1] * TAMANOS[numv(w.tam)][1]);
+  const nivelObj = x => Math.max(0, Math.round(numv(x.nivel)));
+  const simObj = (w, x) => (pj.hechizos || []).find(s => s && s.n === w.sim && artOf(s.tec) === artOf(x.tec) && artOf(s.forma) === artOf(x.forma));
   function calcObj() {
-    const w = d.obj, cur = w.proyecto ? objProyectos().get(w.proyecto) : null, x = cur || w, nivel = numv(x.nivel);
+    const w = d.obj, cur = w.proyecto ? objProyectos().get(w.proyecto) : null, x = cur && cur.empezado ? cur : w, nivel = nivelObj(x), enc = encDe(w, cur), MT = mtObj(), cap = cabeDe(w), av = [];
+    const base0 = { cur, x, nivel, enc, MT, cap, av, pts: 0, acc: cur ? cur.acc : 0, vis: 0, gasto: null, cargas: 0, LT: 0, partes: [] };
+    // the season that opens it: its Vim, and nothing else
+    if (enc === 'imbuido' && !w.abierto && !(cur && cur.prep)) {
+      if (cap > 2 * MT && !w.tal) av.push('Prepararlo cuesta ' + cap + ' peones de Vim y en una estación solo puede usar ' + 2 * MT + ' (Teoría Mágica × 2): no puede prepararlo.');
+      const v = Math.min(cap, w.tal ? 2 * MT : cap);
+      return Object.assign(base0, { prep: true, fin: false, vis: v, gasto: v ? { Vim: v } : null });
+    }
     if (!artOf(x.tec) || !artOf(x.forma) || !nivel) return null;
-    const meses = Math.max(0, Math.min(3, Number(hooks.meses()) || 0));
-    const LT = labTotal(pj, base, x.tec, x.forma, { pjId: pjId, inventar: true, act: ['Objetos'] }).total;
-    let pts = Math.max(0, LT - nivel);
-    if (meses) pts = Math.floor(pts * (3 - meses) / 3);
-    const acc = (cur ? cur.acc : 0) + pts;
-    return { cur, x, nivel, LT, pts, acc, fin: acc >= nivel, vis: Math.ceil(nivel / 10) };
+    const meses = Math.max(0, Math.min(3, Number(hooks.meses()) || 0)), mengua = n => (meses ? Math.floor(n * (3 - meses) / 3) : n);
+    const L = labTotal(pj, base, x.tec, x.forma, { pjId: pjId, inventar: true, act: ['Objetos'] }), partes = L.parts.slice();
+    const f = fymSuma(w.fym, MT), s = simObj(w, x), mas = (t, v) => { if (v) partes.push([t, v]); return v; };
+    const LT = L.total + mas('forma y material', f.vale) + mas('hechizo similar', s ? Math.ceil(numv(s.nivel) / 5) : 0) + mas('su talismán', enc === 'imbuido' && w.tal ? 5 : 0) + mas('otros bonos', Math.round(numv(w.otros)));
+    const out = Object.assign(base0, { LT, partes, vis: enc === 'cargas' ? 0 : Math.ceil(nivel / 10) });
+    if (enc === 'cargas') {
+      if (LT < nivel) av.push('El Total de Laboratorio (' + LT + ') tiene que llegar al nivel del efecto (' + nivel + ').');
+      out.cargas = LT < nivel ? 0 : Math.max(1, Math.ceil(mengua(LT - nivel) / 5)); out.pts = nivel; out.acc = nivel; out.fin = LT >= nivel;
+      return out;
+    }
+    if (out.vis > 2 * MT) av.push('El efecto pide ' + out.vis + ' peones de vis y en una estación solo puede usar ' + 2 * MT + ' (Teoría Mágica × 2).');
+    // (an entry of before says nothing of what the item is made of)
+    if ((!cur || cur.cap != null || cur.mat != null) && out.vis > cap) av.push('El efecto pide ' + out.vis + (out.vis === 1 ? ' peón' : ' peones') + ' de vis y en el objeto ' + (cap === 1 ? 'solo cabe 1.' : 'solo caben ' + cap + '.'));
+    const pts = mengua(Math.max(0, LT - nivel));
+    if (enc === 'menor') {
+      if (LT < 2 * nivel) av.push('Un encantamiento menor se hace en una estación: el Total de Laboratorio (' + LT + ') tiene que llegar al doble del nivel (' + 2 * nivel + '). Con este Total, el efecto más alto es de nivel ' + Math.max(0, Math.floor(LT / 2)) + '.');
+      else if (pts < nivel) av.push('Con los meses de la aventura no le da tiempo: hace ' + pts + ' puntos de los ' + nivel + ', y un encantamiento menor no se puede seguir en otra estación.');
+    } else if (LT <= nivel) av.push('El Total de Laboratorio (' + LT + ') tiene que superar el nivel del efecto (' + nivel + ').');
+    out.pts = Math.min(pts, enc === 'menor' ? nivel : pts); out.acc += out.pts; out.fin = out.acc >= nivel;
+    // (its vis goes in the first season of the effect)
+    if (!(cur && cur.empezado)) { const arte = [artOf(x.tec), artOf(x.forma)].includes(w.visArte) ? w.visArte : artOf(x.forma); out.gasto = { [arte]: out.vis }; }
+    return out;
+  }
+  /* a design of the item generator kept among the projects of the magus: it fills everything in */
+  const disenos = () => (pj.objetivos || []).filter(o => o && o.tipo === 'objeto' && o.objeto && o.objeto.efecto && !o.hecho);
+  function ponDiseno(w, x) {
+    const e = x.efecto || {}, i = MATERIALES.findIndex(m => m[0] === x.material), j = TAMANOS.findIndex(t => t[0] === x.tamano);
+    Object.assign(w, { proyecto: '', n: x.n || '', efecto: [e.n, (x.desc || '').split('\n')[0]].filter(Boolean).join(': '), tec: e.tec || '', forma: e.forma || '', nivel: numv(e.nivel) || '', enc: x.tipo || 'menor', mat: Math.max(0, i), tam: Math.max(0, j),
+      cap: x.tipo !== 'cargas' && i >= 0 && numv(x.capacidad) !== MATERIALES[i][1] * TAMANOS[Math.max(0, j)][1] ? numv(x.capacidad) : '', tal: !!x.talisman, fym: fymDe(x.fym), clase: '', tipo: '', base: '', cob: '', st: null, abierto: false });
   }
   function drawObjeto() {
-    const w = d.obj = Object.assign({ proyecto: '', n: '', efecto: '', tec: '', forma: '', nivel: '' }, d.obj || {});
+    const viejo = d.obj && !d.obj.enc && d.obj.proyecto, w = d.obj = Object.assign({ proyecto: '', n: '', efecto: '', tec: '', forma: '', nivel: '', mat: 1, tam: 1, fym: [], sim: '', otros: '', abierto: !!viejo }, viejo ? { enc: 'imbuido', gastar: false } : { enc: 'menor' }, d.obj || {});
+    if (w.gastar == null) w.gastar = d.obj.gasto !== null;
+    if (!w.visArte && w.gasto) w.visArte = Object.keys(w.gasto)[0] || '';
+    w.fym = fymDe(w.fym);
     const P2 = objProyectos(), abiertos = [...P2.values()].filter(p => !p.fin), cur = w.proyecto ? P2.get(w.proyecto) : null;
     if (!esMago(pj)) box.appendChild(h('p', { class: 'note', text: 'Encantar objetos es trabajo de laboratorio de un magus.' }));
-    if (abiertos.length || cur) box.appendChild(field('Objeto', sel([['', 'Un objeto nuevo']].concat(abiertos.concat(cur && cur.fin ? [cur] : []).map(p => [p.proyecto, 'Continuar «' + p.n + '» · lleva ' + p.acc + ' de ' + p.nivel])), w.proyecto, v => { w.proyecto = v; draw(tipo); })));
+    const llevaTxt = p => 'Continuar «' + p.n + '» · ' + (p.empezado ? 'lleva ' + p.acc + ' de ' + nivelObj(p) : 'ya preparado, falta su efecto');
+    const D = cur ? [] : disenos();
+    if (abiertos.length || cur) box.appendChild(field('Objeto', sel([['', 'Un objeto nuevo']].concat(abiertos.concat(cur && cur.fin ? [cur] : []).map(p => [p.proyecto, llevaTxt(p)])), w.proyecto, v => {
+      const p = v ? P2.get(v) : null;
+      w.proyecto = v;
+      ['mat', 'tam', 'cap', 'tal', 'fym', 'sim', 'otros', 'clase', 'base', 'cob', 'st', 'tec', 'forma', 'nivel', 'efecto'].forEach(k => { if (p && p[k] != null) w[k] = clone(p[k]); });
+      w.tipo = ''; draw(tipo);
+    })));
+    if (D.length) box.appendChild(field('Desde un diseño', sel([['', '—']].concat(D.map((o, i) => [String(i), o.nombre || o.objeto.n])), '', v => { if (v !== '') { ponDiseno(w, D[Number(v)].objeto); draw(tipo); } }), 'Los que guardó en sus proyectos el generador de objetos.'));
+    const enc = encDe(w, cur), prep = enc === 'imbuido' && !w.abierto && !(cur && cur.prep), sigue = !!(cur && cur.empezado);
     const res = h('div', { 'aria-live': 'polite' });
+    let nI = null;
     if (!cur) {
-      box.appendChild(h('div', { class: 'fld-row' }, [field('Objeto', inp(w.n, v => { w.n = v; }, { placeholder: 'Un anillo de plata, un bastón…' }), null, 'w2'),
-        field('Efecto', inp(w.efecto, v => { w.efecto = v; }, { placeholder: 'Lanza de llamas, una vez al día…' }), null, 'w2')]));
+      nI = inp(w.n, v => { w.n = v; if (!w.clase) ponClase(claseDeNombre(v)); fymS.draw(); }, { placeholder: 'Un anillo de plata, un bastón…' });
+      box.appendChild(h('div', { class: 'fld-row' }, [field('Objeto', nI, null, 'w2'), field('Clase de encantamiento', sel(ENCS.map(x => x.slice(0, 2)), enc, v => { w.enc = v; draw(tipo); }), ENCS.find(x => x[0] === enc)[2], 'w2')]));
+      if (enc === 'imbuido') box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.abierto ? true : null, onchange: ev => { w.abierto = ev.target.checked; draw(tipo); } }), h('span', { text: 'Ya está preparado: esta estación le imbuye el efecto' })]));
+    }
+    if (!sigue && !prep) {
+      box.appendChild(field('Efecto', inp(w.efecto, v => { w.efecto = v; }, { placeholder: 'Lanza de llamas, una vez al día…' })));
       box.appendChild(h('div', { class: 'fld-row tri' }, [field('Técnica', sel([['', '—']].concat(ARTS_T), w.tec, v => { w.tec = v; draw(tipo); })),
         field('Forma', sel([['', '—']].concat(ARTS_F), w.forma, v => { w.forma = v; draw(tipo); })),
-        field('Nivel del efecto', inp(w.nivel, v => { w.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
+        field('Nivel del efecto', inp(w.nivel, v => { w.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' }), enc === 'cargas' ? 'Con sus modificaciones (Penetración…), sin usos al día.' : 'Con sus modificaciones: usos al día, Penetración…')]));
     }
+    // (what it is decides its tab in the armoury; the name suggests it until it is chosen)
+    w.tipo = claseObj({ clase: w.clase, n: cur ? cur.n : w.n });
+    const claseS = sel(CLASES_OBJ, w.tipo, v => { w.clase = v; ponClase(v); });
+    const val = campoValores(w, n => { if (nI && !String(w.n || '').trim()) { w.n = n; nI.value = n; if (!w.clase) w.clase = w.tipo; } });
+    const ponClase = v => { w.tipo = v; claseS.value = v; val.ve(); };
+    if (nI) nI.addEventListener('change', () => val.deNombre(w.n));
+    if (!cur && w.n) val.deNombre(w.n);
+    box.appendChild(h('div', { class: 'fld-row' }, [field('Qué es', claseS, 'Decide en qué pestaña de la armería entra'), w.uso ? field('En la armería', sel(USOS, w.uso, v => { w.uso = v; }), usoTxt(pj.nombre)) : null].filter(Boolean)));
+    box.appendChild(val);
+    // what it is made of: how much vis it holds (a charged item holds none)
+    if (enc !== 'cargas') {
+      const capI = inp(w.cap == null ? '' : w.cap, v => { w.cap = v; upd(); }, { type: 'number', min: '0', inputmode: 'numeric' }), ph = () => { capI.placeholder = String(cabeDe(Object.assign({}, w, { cap: '' }))); };
+      ph();
+      box.appendChild(h('div', { class: 'fld-row tri' }, [field('Material', sel(MATERIALES.map((m, i) => [i, m[0] + ' (' + m[1] + ')']), w.mat, v => { w.mat = Number(v); ph(); upd(); })), field('Tamaño', sel(TAMANOS.map((t, i) => [i, t[0] + ' (×' + t[1] + '): ' + t[2]]), w.tam, v => { w.tam = Number(v); ph(); upd(); })),
+        field('Peones que caben', capI, 'Material × tamaño. Cámbialo si es un objeto compuesto' + (enc === 'imbuido' ? ', un talismán o ya lleva otros efectos.' : '.'))]));
+      if (enc === 'imbuido') box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.tal ? true : null, onchange: ev => { w.tal = ev.target.checked; ph(); upd(); } }), h('span', { text: 'Es su talismán (+5 al imbuirlo; caben hasta su Técnica más alta + su Forma más alta, ' + artesMax() + ')' })]));
+    }
+    const fymS = selectorFym({ lista: () => w.fym, tope: mtObj, objeto: () => (cur ? cur.n : w.n), cambia: () => upd() });
+    const X = sigue ? cur : w, sims = (pj.hechizos || []).filter(s => s && s.n && artOf(s.tec) && artOf(s.tec) === artOf(X.tec) && artOf(s.forma) === artOf(X.forma));
+    if (!prep) {
+      box.appendChild(h('details', { class: 'ob-bonos', open: w.fym.length ? true : null }, [h('summary', { text: 'Bonos por forma y material' }), fymS.el]));
+      box.appendChild(h('div', { class: 'fld-row' }, [field('Hechizo similar que conoce', sel([['', sims.length ? 'Ninguno' : 'Ninguno de esa Técnica y Forma']].concat(sims.map(s => [s.n, s.n + ' (+' + Math.ceil(numv(s.nivel) / 5) + ')'])), sims.some(s => s.n === w.sim) ? w.sim : '', v => { w.sim = v; upd(); }), 'Suma su magnitud'),
+        field('Otros bonos', inp(w.otros, v => { w.otros = v; upd(); }, { type: 'number', step: '1', inputmode: 'numeric' }), 'Ayudantes, familiar, la artesanía de un Verditius…')]));
+    }
+    const visBox = h('div');
+    box.appendChild(visBox);
     box.appendChild(res);
-    function upd() {
-      const r = calcObj(), x = cur || w, k = artOf(x.tec) && artOf(x.forma) ? clave(artOf(x.tec), artOf(x.forma)) : '';
-      const mx = matrizLab(pj, base, pjId, { opts: { inventar: true, act: ['Objetos'] }, usado: r ? new Map([[k, r.nivel]]) : new Map(), marca: k ? new Set([k]) : new Set(),
-        titulo: 'Matriz de laboratorio de ' + pj.nombre + (cur ? '' : ' (pulsa una casilla para elegir Técnica y Forma)'), pick: cur ? null : (t, f) => { w.tec = t; w.forma = f; draw(tipo); } });
-      if (!r) { res.replaceChildren(fh('Elige la Técnica, la Forma y el nivel del efecto.'), mx); return; }
-      const av = [];
-      if (r.LT <= r.nivel) av.push('El Total de Laboratorio (' + r.LT + ') tiene que superar el nivel del efecto (' + r.nivel + ').');
-      res.replaceChildren(fh('Total de Laboratorio de ' + tefo(r.x) + ': ' + r.LT + ' − nivel ' + r.nivel + ' = ' + r.pts + ' puntos esta estación' + (r.cur ? ' (llevaba ' + r.cur.acc + ')' : '') + '. Vis: ' + r.vis + (r.vis === 1 ? ' peón' : ' peones') + ' de ' + r.x.tec + ' o ' + r.x.forma + '.'),
-        barraNiveles(Math.min(r.acc, r.nivel), r.nivel, 'Puntos del encantamiento'), mx,
-        warn(av) || okLine(r.fin ? 'Lo termina esta estación: al guardar, el objeto entra en la armería.' : 'Faltan ' + (r.nivel - r.acc) + ' puntos' + (!r.pts ? '.' : Math.ceil((r.nivel - r.acc) / r.pts) === 1 ? ': una estación más a este ritmo.' : ': unas ' + Math.ceil((r.nivel - r.acc) / r.pts) + ' estaciones más a este ritmo.')));
+    /* the vis it costs this season, from the covenant's reserve */
+    function drawVis(r) {
+      visBox.replaceChildren();
+      const g = r && r.gasto, a0 = g && Object.keys(g)[0];
+      if (!g || !g[a0]) return;
+      const n = g[a0], hay = r.prep ? [] : [artOf(r.x.forma), artOf(r.x.tec)];
+      visBox.appendChild(h('div', { class: 'fld-row ob-vis' }, [h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.gastar ? true : null, onchange: ev => { w.gastar = ev.target.checked; } }), h('span', { text: 'Gastar ' + n + (n === 1 ? ' peón' : ' peones') + ' de vis' + (hay.length ? '' : ' de ' + a0) + ' de la reserva de la alianza' })]),
+        hay.length ? sel(hay.map(x => [x, 'de ' + x]), a0, v => { w.visArte = v; }, { 'aria-label': 'De qué Arte es la vis' }) : null].filter(Boolean)));
     }
-    box.appendChild(h('details', {}, [h('summary', { text: 'Encantar un objeto (dispositivo encantado menor)' }), fh(OBJ_TXT)]));
+    let visAntes = null;
+    function upd() {
+      const r = calcObj(), x = sigue ? cur : w, k = !prep && artOf(x.tec) && artOf(x.forma) ? clave(artOf(x.tec), artOf(x.forma)) : '';
+      const vk = JSON.stringify(r && r.gasto); if (vk !== visAntes) { visAntes = vk; drawVis(r); }
+      const mx = prep ? '' : matrizLab(pj, base, pjId, { opts: { inventar: true, act: ['Objetos'] }, usado: r ? new Map([[k, r.nivel]]) : new Map(), marca: k ? new Set([k]) : new Set(),
+        titulo: 'Matriz de laboratorio de ' + pj.nombre + (sigue ? '' : ' (pulsa una casilla para elegir Técnica y Forma)'), pick: sigue ? null : (t, f) => { w.tec = t; w.forma = f; draw(tipo); } });
+      if (!r) { res.replaceChildren(fh('Elige la Técnica, la Forma y el nivel del efecto.'), mx); return; }
+      const cuando = skey(a(), e()) < skey(...curSeason()) ? 'al guardar' : 'cuando pase', peones = r.vis + (r.vis === 1 ? ' peón' : ' peones');
+      if (prep) {
+        res.replaceChildren(fh((w.tal ? 'Preparar su talismán: esta estación, ' + peones + ' de vis Vim' + (r.vis < r.cap ? ' de los ' + r.cap + ' que caben (no puede usar más de ' + 2 * r.MT + ' por estación)' : '') + '.' : 'Preparar el objeto: toda la estación y ' + peones + ' de vis Vim.') + ' El efecto se le imbuye en las estaciones siguientes, con «Continuar».'),
+          warn(r.av) || okLine('El objeto queda preparado para ser encantado.'));
+        return;
+      }
+      const lt = 'Total de Laboratorio de ' + tefo(r.x) + ': ' + r.partes.map(([t, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + t + ' ' + Math.abs(v)).join('') + ' = ' + r.LT + '.';
+      const visT = sigue ? ' El vis se gastó en la primera estación.' : ' Vis: ' + peones + ' de ' + r.x.tec + ' o ' + r.x.forma + '.';
+      const entra = 'el objeto entra en la armería. Al guardar se pregunta si es de uso común o secreto.';
+      if (enc === 'cargas') { res.replaceChildren(fh(lt + ' Supera al nivel (' + r.nivel + ') en ' + Math.max(0, r.LT - r.nivel) + ': una carga por cada 5 puntos o fracción. Sin vis.'), mx, warn(r.av) || h('div', null, [okLine(r.cargas + (r.cargas === 1 ? ' carga' : ' cargas') + ', esta estación: ' + cuando + ', ' + entra), piezas(r)])); return; }
+      res.replaceChildren(fh(lt + (enc === 'menor' ? visT : ' Menos el nivel ' + r.nivel + ' = ' + r.pts + ' puntos esta estación' + (r.cur && r.cur.empezado ? ' (llevaba ' + r.cur.acc + ')' : '') + '.' + visT)),
+        enc === 'menor' ? '' : barraNiveles(Math.min(r.acc, r.nivel), r.nivel, 'Puntos del encantamiento'), mx,
+        warn(r.av) || okLine(r.fin ? 'Lo termina esta estación: ' + cuando + ', ' + entra : 'Faltan ' + (r.nivel - r.acc) + ' puntos' + (!r.pts ? '.' : Math.ceil((r.nivel - r.acc) / r.pts) === 1 ? ': una estación más a este ritmo.' : ': unas ' + Math.ceil((r.nivel - r.acc) / r.pts) + ' estaciones más a este ritmo.')));
+    }
+    /* the charges may be shared out among identical objects (arrows, potions) */
+    function piezas(r) {
+      const n = Math.max(1, Math.min(r.cargas, Math.round(numv(w.piezas)) || 1));
+      w.piezas = n;
+      return r.cargas > 1 ? field('Repartidas entre', sel(Array.from({ length: r.cargas }, (z, i) => [i + 1, i ? (i + 1) + ' objetos idénticos' : 'Un solo objeto']), n, v => { w.piezas = Number(v); }), 'Flechas, pociones…') : '';
+    }
+    box.appendChild(h('details', {}, [h('summary', { text: 'Encantar un objeto: ' + ENCS.find(x => x[0] === enc)[1].toLowerCase() }), fh(OBJ_TXT[enc])].concat(enc === 'cargas' ? [] : [fh(OBJ_TXT.vis)])));
     upd();
   }
 
@@ -447,15 +591,17 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     if (tipo === TIPO_OBJ) {
       const r = calcObj(), w = d.obj;
       if (!r) return { error: 'Elige la Técnica, la Forma y el nivel del efecto.' };
-      if (r.LT <= r.nivel) return { error: 'No se cumplen los requisitos: el Total de Laboratorio (' + r.LT + ') tiene que superar el nivel del efecto (' + r.nivel + ').' };
+      if (r.av.length) return { error: 'No se cumplen los requisitos: ' + r.av[0] };
       const n = r.cur ? r.cur.n : String(w.n || '').trim() || 'Objeto encantado';
-      return { out: { obj: { proyecto: w.proyecto || ('o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), n: n, efecto: r.cur ? r.cur.efecto : String(w.efecto || '').trim(),
-        tec: artOf(r.x.tec), forma: artOf(r.x.forma), nivel: r.nivel, total: r.LT, puntos: r.pts, acumulado: r.acc, fin: r.fin } }, add: [] };
+      return { out: { obj: { proyecto: w.proyecto || ('o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), n: n, efecto: r.x === r.cur ? r.cur.efecto || '' : String(w.efecto || '').trim(),
+        tec: artOf(r.x.tec) || '', forma: artOf(r.x.forma) || '', nivel: r.nivel, total: r.LT, puntos: r.pts, acumulado: r.acc, fin: !!r.fin, clase: w.tipo, enc: r.enc, fym: r.prep ? [] : w.fym,
+        ...(r.enc === 'cargas' ? { cargas: r.cargas, piezas: Math.max(1, Math.min(r.cargas, numv(w.piezas) || 1)) } : Object.assign({ mat: numv(w.mat), tam: numv(w.tam) }, r.prep && w.tal ? { cap: r.vis } : String(w.cap == null ? '' : w.cap).trim() !== '' ? { cap: r.cap } : {})), ...(r.prep ? { prep: true } : {}), ...(w.abierto ? { abierto: true } : {}), ...(w.tal && r.enc === 'imbuido' ? { tal: true } : {}),
+        ...(w.sim && !r.prep ? { sim: w.sim } : {}), ...(numv(w.otros) && !r.prep ? { otros: Math.round(numv(w.otros)) } : {}), ...(guardaValores(w) || {}), ...(r.gasto && Object.values(r.gasto)[0] ? { gasto: w.gastar ? r.gasto : null } : {}) } }, add: [], uso: r.fin ? { k: 'obj', que: n, v: w.uso || '' } : null };
     }
     if (tipo === TIPO_CA) {
       const w = d.ca, con = String(w.con || '').trim();
       if (!con) return { error: 'Escribe con quién o con qué es la Conexión Arcana.' };
-      return { out: { ca: { con: con, obj: String(w.obj || '').trim(), vis: !!w.vis } }, add: [] };
+      return { out: { ca: { con: con, obj: String(w.obj || '').trim(), vis: !!w.vis } }, add: [], uso: { k: 'ca', que: 'Conexión Arcana: ' + con, v: w.uso || '' } };
     }
     return { out: {}, add: [] };
   }
@@ -467,12 +613,45 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
    oldId/old: the entry as it was (or null); id/doc: as it will be (or null). Returns the local updates [[key, id, doc | null]] */
 const libroDe = (pj, id, doc) => { const x = doc.esc; return Object.assign({ n: x.n, tipo: x.tipo, tema: x.tema, calidad: numv(x.calidad), autor: pj.nombre, idioma: x.idioma || 'Latín', prop: pj.nombre,
   nota: 'Escrito por ' + pj.nombre + ', terminado en ' + sname(Number(doc.anio), Number(doc.est)).toLowerCase() + '.', est: id }, x.tipo === 'Summa' ? { nivel: numv(x.nivel) } : {}); };
-const conexionDe = (pj, id, x) => ({ n: 'Conexión Arcana: ' + x.ca.con, tipo: 'Conexión Arcana', cant: 1, donde: 'En la armería',
+/* the kinds of object a magus makes, each to its tab of the armoury; the one its name suggests until it is chosen */
+const CLASES_OBJ = [['Arma mágica', 'Un arma'], ['Escudo mágico', 'Un escudo'], ['Armadura mágica', 'Una armadura'], ['Objeto mágico', 'Otro objeto']];
+const claseDeNombre = n => (/\b(escudo|broquel|adarga|rodela|tarja)/i.test(n) ? 'Escudo mágico' : /\b(armadura|cota|coraza|yelmo|casco|loriga|gambes[oó]n|brigantina|peto)\b/i.test(n) ? 'Armadura mágica'
+  : /\b(espada|daga|pu[nñ]al|cuchillo|hacha|maza|martillo|lanza|arco|ballesta|flecha|virote|alabarda|cimitarra|estoque|mandoble|jabalina|honda|garrote|mangual|tridente)s?\b/i.test(n) ? 'Arma mágica' : 'Objeto mágico');
+const claseObj = o => (CLASES_OBJ.some(c => c[0] === o.clase) ? o.clase : claseDeNombre(String(o.n || '')));
+/* common use or a secret of its magus: asked before it goes into the armoury. o: { titulo, que, quien }; → 'comun' | 'secreto', or null if it is cancelled */
+const USOS = [['comun', 'De uso común'], ['secreto', 'En secreto']];
+const usoTxt = quien => 'De uso común, lo ve toda la alianza en la armería. En secreto, solo ' + quien + ' (su jugador) y el máster: los demás no lo ven en la armería ni en las estaciones.';
+function preguntaUso(que, quien) {
+  return new Promise(ok => {
+    let r = null;
+    const pon = v => () => { r = v; close(); };
+    const close = openModal('¿Uso común o secreto?', [h('p', { text: 'Antes de añadir «' + que + '» a la armería: ¿es de uso común o ' + quien + ' quiere mantenerlo en secreto?' }), h('p', { class: 'fh', text: usoTxt(quien) + ' Se puede cambiar después, desde la armería.' })],
+      [h('button', { type: 'button', class: 'btn', onclick: pon('comun') }, 'De uso común'), h('button', { type: 'button', class: 'btn', onclick: pon('secreto') }, 'Mantenerlo en secreto'), h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+    // (however it is closed: a button, the ×, Escape)
+    const caja = [...document.querySelectorAll('.modal')].pop(), mira = new MutationObserver(() => { if (!caja.isConnected) { mira.disconnect(); ok(r); } });
+    mira.observe(document.body, { childList: true, subtree: true });
+  });
+}
+const usoDe = (pj, k, o) => ({ uso: o.uso === 'secreto' ? 'secreto' : 'comun', pj: k.replace(/--[^-]*-\d$/, ''), donde: o.uso === 'secreto' ? pj.nombre : 'En la armería' });
+/* what is already in the armoury keeps what was changed there: its kind and who carries it, unless the entry itself changes them */
+function conservado(ex, nuevo, antes, ahora) {
+  if (!ex) return nuevo;
+  const o = Object.assign({}, ex, nuevo);
+  if (esMagico(ex) && esMagico(nuevo) && (!antes || claseObj(antes) === claseObj(ahora))) o.tipo = ex.tipo;
+  // (its figures and its charges, bettered or spent in the armoury)
+  if (!antes || JSON.stringify([antes.base, antes.st, antes.cob]) === JSON.stringify([ahora.base, ahora.st, ahora.cob])) ['base', 'st', 'cob'].forEach(k => { if (k in ex) o[k] = ex[k]; });
+  if (antes && ahora && antes.cargas === ahora.cargas && ex.cargas != null) { o.cargas = ex.cargas; o.cant = ex.cant; }
+  if ((ex.uso || 'comun') === nuevo.uso && ex.donde) o.donde = ex.donde;
+  return o;
+}
+const conexionDe = (pj, id, x) => Object.assign(usoDe(pj, id, x.ca), { n: 'Conexión Arcana: ' + x.ca.con, tipo: 'Conexión Arcana', cant: 1,
   nota: [x.ca.obj, 'Fijada por ' + pj.nombre + ' en ' + sname(Number(x.anio), Number(x.est)).toLowerCase() + ' (imperecedera)'].filter(Boolean).join('. ') + '.', auto: 'ca-' + id });
 const caPasada = x => skey(Number(x.anio), Number(x.est)) < skey(...curSeason());
-const objetoDe = (pj, id, doc) => ({ n: doc.obj.n, tipo: 'Objeto mágico', cant: 1, donde: pj.nombre,
-  nota: [doc.obj.efecto, tefo(doc.obj) + ' ' + doc.obj.nivel, 'Encantado por ' + pj.nombre + ' en ' + sname(Number(doc.anio), Number(doc.est)).toLowerCase()].filter(Boolean).join('. ') + '.', nivel: doc.obj.nivel, auto: 'obj-' + id });
-const visCaDe = (pj, id, doc) => ({ anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: pj.nombre + ' fija una Conexión Arcana con ' + doc.ca.con, v: { Vim: -1 }, auto: 'ca-' + id });
+const objetoDe = (pj, id, doc) => Object.assign(usoDe(pj, id, doc.obj), { n: doc.obj.n, tipo: claseObj(doc.obj), cant: doc.obj.cargas ? numv(doc.obj.piezas) || 1 : 1,
+  nota: [doc.obj.efecto, tefo(doc.obj) + ' ' + doc.obj.nivel, 'Encantado por ' + pj.nombre + ' en ' + sname(Number(doc.anio), Number(doc.est)).toLowerCase()].filter(Boolean).join('. ') + '.', nivel: doc.obj.nivel, auto: 'obj-' + id }, doc.obj.cargas ? { cargas: numv(doc.obj.cargas) } : {}, doc.obj.st ? { base: doc.obj.base || '', st: doc.obj.st, cob: doc.obj.cob || '' } : {});
+// (the vis an item takes; its name only when it is of common use: the reserve is seen by everyone)
+const visObjDe = (pj, id, doc) => ({ anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: pj.nombre + (doc.obj.uso === 'comun' ? ' encanta «' + doc.obj.n + '»' : ', trabajo de laboratorio'), v: Object.fromEntries(Object.entries(doc.obj.gasto).map(([k, n]) => [k, -numv(n)])), auto: 'obj-' + id });
+const visCaDe = (pj, id, doc) => ({ anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: doc.ca.uso === 'secreto' ? pj.nombre + ', trabajo de laboratorio' : pj.nombre + ' fija una Conexión Arcana con ' + doc.ca.con, v: { Vim: -1 }, auto: 'ca-' + id });
 /* at the end of a season (estacion.js): what its entries give that waited for it (finished books, enchanted objects, vis spent or extracted),
    one item per entry: { tag, txt, run } */
 /* the entries whose deliveries are due when the season (a, e) ends: its own, those of the seasons skipped since the current one, and the earlier ones that still wait (x.pend: a box unticked) */
@@ -485,8 +664,10 @@ function entregasPendientes(a, e) {
   porEntregar(a, e).forEach(([k, x]) => {
     const pj = S.pj[x.pj]; if (!pj) return;
     const docs = [], txt = [];
+    let pide = null;   // an object nobody has said of whether it is for common use: asked in the window of the season (estacion.js)
     if (x.esc && x.esc.fin && !(S.li || {})['esc-' + k]) { docs.push(['libros', 'li', 'esc-' + k, libroDe(pj, k, x)]); txt.push('libro «' + (x.esc.n || '') + '»'); }
-    if (x.obj && x.obj.fin && !(S.arm || {})['obj-' + k]) { docs.push(['armeria', 'arm', 'obj-' + k, objetoDe(pj, k, x)]); txt.push('objeto «' + (x.obj.n || '') + '»'); }
+    if (x.obj && x.obj.fin && !(S.arm || {})['obj-' + k]) { docs.push(['armeria', 'arm', 'obj-' + k, y => objetoDe(pj, k, y)]); txt.push('objeto «' + (x.obj.n || '') + '»'); if (!x.obj.uso) pide = pj.nombre; }
+    if (x.obj && x.obj.gasto && !(S.vis || {})['obj-' + k]) { docs.push(['vis', 'vis', 'obj-' + k, visObjDe(pj, k, x)]); txt.push('gasta ' + Object.entries(x.obj.gasto).map(([a1, n]) => n + ' de vis de ' + a1).join(', ') + (x.obj.fin ? '' : ' en un objeto')); }
     if (x.ca && x.ca.vis && !(S.vis || {})['ca-' + k]) { docs.push(['vis', 'vis', 'ca-' + k, visCaDe(pj, k, x)]); txt.push('1 peón de Vim de la Conexión Arcana'); }
     if (x.tipo === 'Estudio: vis' && !x.signif && x.visEst && !vis.some(v => v.auto === 'estudio-' + k)) {
       docs.push(['vis', 'vis', null, { anio: Number(x.anio), est: Number(x.est), tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + x.visEst.arte, v: { [x.visEst.arte]: -x.visEst.peones }, auto: 'estudio-' + k }]);
@@ -497,8 +678,11 @@ function entregasPendientes(a, e) {
       txt.push(numv(x.lab.peones) + ' de vis Vim extraído');
     }
     if (!docs.length) return;
-    out.push({ tag: 'Libros y vis', k: k, txt: pj.nombre + ': ' + txt.join(', '), run: async () => {
-      const hechos = docs.map(([col, key, kid, d]) => [col, key, kid || S.db.collection(col).doc().id, stamp(d, true)]);
+    out.push({ tag: 'Libros y vis', k: k, txt: pj.nombre + ': ' + txt.join(', '), pide: pide, run: async uso => {
+      // (the entry as it is now: another delivery may have just changed it)
+      const x1 = S.av[k] || x, y = pide && uso ? Object.assign({}, x1, { obj: Object.assign({}, x1.obj, { uso: uso }) }) : x1;
+      const hechos = docs.map(([col, key, kid, d]) => [col, key, kid || S.db.collection(col).doc().id, stamp(typeof d === 'function' ? d(y) : d, true)]);
+      if (y !== x1) hechos.push(['avance', 'av', k, stamp(y, false)]);
       if (!(await dbWrite(() => { const b = S.db.batch(); hechos.forEach(([col, , kid, d]) => b.set(col + '/' + kid, d)); return b.commit(); }, null))) return false;
       hechos.forEach(([, key, kid, d]) => localPut(key, kid, d));
       return true;
@@ -517,9 +701,11 @@ function extrasOps(b, pj, oldId, old, id, doc) {
   if (oldId && (oldId !== id || !(doc && doc.ca))) { del('armeria', 'arm', 'ca-' + oldId); }
   if (oldId && (oldId !== id || !(doc && doc.ca && doc.ca.vis))) del('vis', 'vis', 'ca-' + oldId);
   if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.fin))) del('armeria', 'arm', 'obj-' + oldId);
-  if (doc && doc.obj && doc.obj.fin && lista('obj-' + id)) put('armeria', 'arm', 'obj-' + id, Object.assign({}, (S.arm || {})['obj-' + id] || {}, objetoDe(pj, id, doc)));
+  if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.gasto))) del('vis', 'vis', 'obj-' + oldId);
+  if (doc && doc.obj && doc.obj.gasto && lista('obj-' + id)) put('vis', 'vis', 'obj-' + id, visObjDe(pj, id, doc));
+  if (doc && doc.obj && doc.obj.fin && lista('obj-' + id)) put('armeria', 'arm', 'obj-' + id, conservado((S.arm || {})['obj-' + id], objetoDe(pj, id, doc), old && old.obj, doc.obj));
   if (doc && doc.ca) {
-    if (caPasada(doc) || (S.arm || {})['ca-' + id]) put('armeria', 'arm', 'ca-' + id, Object.assign({}, (S.arm || {})['ca-' + id] || {}, conexionDe(pj, id, doc)));
+    if (caPasada(doc) || (S.arm || {})['ca-' + id]) put('armeria', 'arm', 'ca-' + id, conservado((S.arm || {})['ca-' + id], conexionDe(pj, id, doc)));
     if (doc.ca.vis && lista('ca-' + id)) put('vis', 'vis', 'ca-' + id, visCaDe(pj, id, doc));
   }
   return local;
@@ -536,7 +722,7 @@ async function cierraPend(a, e) {
 }
 /* at the end of a season (estacion.js): the Arcane Connections fixed in it that are not in the armoury yet */
 function conexionesPendientes(a, e) {
-  return porEntregar(a, e).filter(([k, x]) => x.ca && x.ca.con && S.pj[x.pj] && !(S.arm || {})['ca-' + k]).map(([k, x]) => ({ id: 'ca-' + k, doc: conexionDe(S.pj[x.pj], k, x), txt: S.pj[x.pj].nombre + ': Conexión Arcana con ' + x.ca.con }));
+  return porEntregar(a, e).filter(([k, x]) => x.ca && x.ca.con && S.pj[x.pj] && !(S.arm || {})['ca-' + k]).map(([k, x]) => ({ id: 'ca-' + k, k: k, x: x, pide: x.ca.uso ? null : S.pj[x.pj].nombre, txt: S.pj[x.pj].nombre + ': Conexión Arcana con ' + x.ca.con }));
 }
 
 /* the students of the teachers touched by this request get their px again (one more or one less in the class, or another subject).
@@ -583,4 +769,4 @@ function recalcAlumnos(b, tIds, a, e, cambios) {
   return local;
 }
 
-export { actividadPanel, cierraPend, conexionDe, conexionesPendientes, entregasPendientes, extrasOps, recalcAlumnos, TIPO_CA, TIPO_OBJ };
+export { cambiaUso, claseDeNombre, preguntaUso, USOS, actividadPanel, cierraPend, conexionDe, conexionesPendientes, entregasPendientes, extrasOps, recalcAlumnos, TIPO_CA, TIPO_OBJ, visCaDe };

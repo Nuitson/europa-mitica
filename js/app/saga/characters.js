@@ -47,7 +47,9 @@ import { iconoCat, iconoHab } from './iconos.js';
 import { aplicaRutinas, rutinaLineas } from './rutinas.js';
 import { labSummary } from './library.js';
 import { pjLab } from './laboratory.js';
-import { viewAlianza, viewArmeria, viewOtras } from './covenant.js';
+import { viewAlianza, viewOtras } from './covenant.js';
+import { viewArmeria } from './armeria.js';
+import { viewVisAlianza } from './vispagina.js';
 import { usaAjena } from './alianzactx.js';
 import { viewCronica } from './cronica.js';
 import { viewMaster, viewOpciones } from '../master.js';
@@ -1387,7 +1389,10 @@ function sagaRoute(raw) {
   if (raw === 'estaciones--analisis' || raw.startsWith('estaciones--analisis--')) { viewAnalisis(raw.split('--')[2]); return true; }
   if (raw === 'estaciones' || raw.startsWith('estaciones--')) { viewSeasons(raw.split('--')[1]); return true; }
   if (raw === 'personajes') { viewCharacters(); return true; }
-  if (raw === 'armeria') { viewArmeria(); return true; }
+  if (raw === 'armeria' || raw.startsWith('armeria--')) { viewArmeria(raw.split('--')[1]); return true; }
+  // (its old tabs in the covenant's sheet)
+  if (raw === 'alianza--propia--vis' || raw === 'alianza--propia--fvis') { location.replace(raw === 'alianza--propia--vis' ? '#vis' : '#vis--fuentes'); return true; }
+  if (raw === 'vis' || raw.startsWith('vis--')) { viewVisAlianza(raw.split('--')[1]); return true; }
   if (raw === 'otras-alianzas') { viewOtras(); return true; }
   if (raw === 'libros' || raw.startsWith('libros--')) { viewBiblioteca(raw.split('--')[1]); return true; }
   if (raw === 'cronica' || raw.startsWith('cronica--')) { viewCronica(raw.slice(9)); return true; }

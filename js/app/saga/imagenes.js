@@ -183,7 +183,8 @@ function botonImg(nodo, titulo, img, tipo, alGuardar) {
 /* a land or a possession of the sheet ([name, area, inhabitants, notes, picture]): an area in km², hectares… or a name of terrain is a land */
 const tipoTierra = r => (/\b(km|hect[aá]reas?|ha|acres?|leguas?|fanegas?|jornales?)\b|km²/i.test(String(r[1] || '')) || /^(el |la |los |las )?(valles?|bosques?|pastos?|vega|tierras?|prados?|campos?|monte|sierra|r[ií]o|lago|dehesa|selva|huertas?|vi[nñ]edos?|marjal|ribera)\b/i.test(String(r[0] || '').trim()) ? 'tierra' : 'posesion');
 /* a card of a gallery: the picture, what it is and a line under it */
-const tarjetaImg = (nodo, titulo, sub, nota) => h('figure', { class: 'img-card' }, [ampliable(nodo, titulo), h('figcaption', null, [h('b', { text: titulo }), sub ? h('span', { class: 'fh', text: sub }) : null, nota ? h('span', { class: 'img-card-n', text: nota }) : null].filter(Boolean))]);
+// (href: where its name goes)
+const tarjetaImg = (nodo, titulo, sub, nota, href) => h('figure', { class: 'img-card' }, [ampliable(nodo, titulo), h('figcaption', null, [h('b', null, href ? h('a', { href: href, text: titulo }) : titulo), sub ? h('span', { class: 'fh', text: sub }) : null, nota ? h('span', { class: 'img-card-n', text: nota }) : null].filter(Boolean))]);
 const galeria = cards => h('div', { class: 'img-gal' }, cards);
 // the small picture of a row
 function miniFila(r, ctx, cls) {

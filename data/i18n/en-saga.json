@@ -1,5 +1,17 @@
 {
  "exact": {
+  "Armas mágicas y encantadas": "Magic and enchanted weapons",
+  "Armaduras mágicas y encantadas": "Magic and enchanted armour",
+  "Conexiones Arcanas": "Arcane Connections",
+  "Objetos singulares": "Singular items",
+  "Equipo mundano": "Mundane equipment",
+  "Añadir un arma mágica": "Add a magic weapon",
+  "Añadir una armadura mágica": "Add magic armour",
+  "Añadir una Conexión Arcana": "Add an Arcane Connection",
+  "Añadir un objeto mágico": "Add a magic item",
+  "Añadir un objeto singular": "Add a singular item",
+  "Añadir equipo mundano": "Add mundane equipment",
+  "Las armas, armaduras y objetos de la alianza, mágicos y mundanos, y quién los lleva.": "The covenant's weapons, armour and items, magical and mundane, and who carries them.",
   ", por crear y compartir este material con la comunidad de Ars Magica.": ", for creating and sharing this material with the Ars Magica community.",
   "Actividad de la estación": "Season activity",
   "Al pulsar «Nuevo personaje», los jugadores eligen su papel (mago, compañero o grog) y qué ser es. Los humanos se pueden crear siempre; marca los demás seres que les dejas crear. El máster puede crearlos todos, también como PNJ.": "When they press \"New character\", players choose their role (magus, companion or grog) and what kind of being it is. Humans can always be created; tick the other beings you let them create. The storyguide can create them all, also as NPCs.",
@@ -95,7 +107,17 @@
   "Mediados del s. IX": "Mid 9th century",
   "Mediados del s. XII": "Mid 12th century",
   "En ruinas": "In ruins",
-  "Vis de la alianza": "Covenant vis"
+  "Vis de la alianza": "Covenant vis",
+  "Fuentes de vis": "Vis sources",
+  "Movimientos": "Movements",
+  "Reserva por Arte": "Stock by Art",
+  "Hechizos permanentes": "Permanent spells",
+  "Balance": "Balance",
+  "Reserva": "Stock",
+  "Añadir una fuente de vis": "Add a vis source",
+  "Editar las fuentes de vis": "Edit the vis sources",
+  "Abrir el vis de la alianza": "Open the covenant's vis",
+  "Abrir la armería": "Open the armoury"
  },
  "re": [
   ["^(\\d+) de (\\d+) personajes con el reparto de PX hecho\\.$", "$1 of $2 characters with their XP shared out."],
@@ -121,6 +143,12 @@
   ["^Casa (.+)$", "House $1"],
   ["^En ruinas · (\\d+)$", "In ruins · $1"],
   ["^Vis de la alianza (\\d+) peones?$", "Covenant vis $1 pawn(s)"],
+  ["^Armas mágicas y encantadas · (\\d+)$", "Magic and enchanted weapons · $1"],
+  ["^Armaduras mágicas y encantadas · (\\d+)$", "Magic and enchanted armour · $1"],
+  ["^Conexiones Arcanas · (\\d+)$", "Arcane Connections · $1"],
+  ["^Objetos mágicos · (\\d+)$", "Magic items · $1"],
+  ["^Objetos singulares · (\\d+)$", "Singular items · $1"],
+  ["^Equipo mundano · (\\d+)$", "Mundane equipment · $1"],
   ["^Magi · (\\d+)$", "Magi · $1"]
  ]
 }

@@ -19,7 +19,7 @@ import { FONDOS, fondoDe, pcCapacidad, pcEditor, pcFila, pcFondos, pcProblemas, 
 import { hbActive, hbPregen, hbPregenData } from './homebrew.js';
 import { imprimirFicha } from './hojasimp.js';
 import { ampliable, galeria, miniatura, miniFila, tarjetaImg, tipoTierra } from './imagenes.js';
-import { avisosNodos, biblioteca, fuentesIngresos, galeriaFiltrada, graficoVis, laboratorios, tarjetasVis } from './fichaalianza.js';
+import { armeria, avisosNodos, biblioteca, fuentesIngresos, galeriaFiltrada, graficoVis, laboratorios, tarjetasVis } from './fichaalianza.js';
 import { panelViabilidad } from './alianzaviabilidad.js';
 import { imgVt } from './imagenvt.js';
 import { AEGIS_NIVEL, creaTextoAegis, nivelAegis, textoDelAegis } from './aegis.js';
@@ -28,6 +28,9 @@ import { autoGuardado, restaura } from './autoguardado.js';
 
 /* ---------- the book's data, fetched the first time it is needed */
 let DAT = null, DAT_P = null;
+// the link to a part of a sheet already gone to (viewFicha): leaving it, it can be gone to again
+let IDO = '';
+window.addEventListener('hashchange', () => { if (location.hash !== IDO) IDO = ''; });
 function cargar() {
   if (!DAT_P) DAT_P = fetch('data/alianza.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(d => { d.byId = new Map(d.vt.map(x => [x.id, x])); DAT = d; sagaChanged(); return d; })
@@ -525,6 +528,8 @@ function pcGrupos(f) {
 /* the sheet of the saga's covenant (id: none or «propia») or of another one (id of alianzas/{id}); ext: for another covenant, the tabs
    that go after the sheets ({ tabs: [[key, title]], render(content, key) }) */
 function viewFicha(tab, id, ext) {
+  // (the links to the vis and to the aura, in the index, the front page and Estaciones, open «Sobrenatural» at their part)
+  const parte = { vis: 'vis', aura: 'aura', fvis: 'fuentes' }[tab] || '';
   tab = { aura: 'sob', vis: 'sob', fvis: 'sob', recur: 'tesoreria', ingresos: 'tesoreria', labs: 'tierras' }[tab] || tab;   // (the old tabs of the aura, the vis and the resources are in «Sobrenatural» and «Fuentes de ingresos»)
   usaAjena(id && id !== 'propia' ? id : null);
   const AJ = esAjena(), dA = docAjena(), base = '#alianza--' + (AJ ? id : 'propia');
@@ -619,7 +624,7 @@ function viewFicha(tab, id, ext) {
         content.appendChild(galeriaFiltrada(rows.map(r => {
           const x = AJ ? { texto: String(r[1] || ''), pts: numv(r[2]) } : pcFila(r), txt = x.falta ? String(r[1] || c) + ' (ya no existe)' : x.texto || String(r[1] || c), b = x.libro || null;
           return { v: { Nombre: txt, Puntos: x.coste != null ? x.coste : x.pts || 0, Tema: b ? b.tema : '', Nivel: b ? b.nivel : x.nivel || '', Calidad: b ? b.calidad : '' },
-            card: tarjetaImg(miniFila(r, ctx, 'img-l'), txt, x.coste != null ? 'no cuesta puntos' : (x.pts || 0) + (x.pts === 1 ? ' punto' : ' puntos')) };
+            card: tarjetaImg(miniFila(r, ctx, 'img-l'), txt, x.coste != null ? 'no cuesta puntos' : (x.pts || 0) + (x.pts === 1 ? ' punto' : ' puntos'), null, AJ || x.falta ? '' : c === 'Vis' ? (/^f/.test(String(r[4] || '')) ? '#vis--fuentes' : '#vis') : x.href) };
         }), [{ k: 'Nombre', t: 'texto' }, { k: 'Tema', l: 'Arte o habilidad', t: 'lista' }, { k: 'Nivel', t: 'num' }, { k: 'Calidad', t: 'num' }, { k: 'Puntos', t: 'num' }]));
       });
     }
@@ -638,10 +643,12 @@ function viewFicha(tab, id, ext) {
     const caAura = h('div'), caVis = h('div'), caHeb = h('div');
     viewHoja('aura', caAura, f, can, vtS, GH, c.n);
     const grafVis = graficoVis(fR, ctxF);
-    const hoja = h('div'); viewHoja('vis', hoja, f, can, vtS, GH, c.n);
+    // (the saga's own covenant has its vis in its own page: vispagina.js)
+    let masVis = h('p', { class: 'fh' }, h('a', { href: '#vis', text: 'Abrir el vis de la alianza' }));
+    if (AJ) { const hoja = h('div'); viewHoja('vis', hoja, f, can, vtS, GH, c.n); masVis = h('details', { class: 'sob-mas' }, [h('summary', { text: 'Hoja de vis completa: reserva por Arte y fuentes' }), hoja]); }
     const secciones = [
       sec('Aura y regio', [caAura], 'aura'),
-      sec('Vis', [grafVis || h('p', { class: 'note', text: 'Sin vis todavía.' }), h('details', { class: 'sob-mas' }, [h('summary', { text: 'Hoja de vis completa: reserva por Arte, fuentes y movimientos' }), hoja])], 'vis'),
+      sec('Vis', [grafVis || h('p', { class: 'note', text: 'Sin vis todavía.' }), masVis], 'vis'),
       sec('Fuentes de vis y hechizos permanentes', [tarjetasVis(fR, ctxF)], 'fuentes')];
     const rb = h('div'); secRecur(rb, k => /^(Vis|Objetos encantados)$/.test(k));
     const hr = rb.querySelector('h2'); if (hr) hr.remove();
@@ -649,11 +656,17 @@ function viewFicha(tab, id, ext) {
     // the way to each part
     caja.appendChild(h('nav', { class: 'sob-nav', 'aria-label': 'Partes de lo sobrenatural' }, secciones.map(b => h('button', { type: 'button', class: 'sob-chip', onclick: () => b.scrollIntoView({ behavior: 'smooth', block: 'start' }), text: b.querySelector('h2').textContent })).concat(ir('Sobrenatural') || [])));
     secciones.forEach(b => caja.appendChild(b));
+    if (parte) {
+      const b = secciones.find(x => x.dataset.sob === parte), det = parte === 'vis' ? b.querySelector('details.sob-mas') : null;
+      if (det) det.open = true;
+      // (once on arriving, not each time the page is drawn again)
+      if (S.status === 'ready' && IDO !== location.hash) { IDO = location.hash; setTimeout(() => { if (b.isConnected) b.scrollIntoView({ block: 'start' }); }, 60); }
+    }
   };
   const secIngresos = caja => { nodos(() => fuentesIngresos(fR, ctxF))(caja); secRecur(caja, k => /^Dinero$/.test(k)); };
-  const SECC = { vt: secVT, pc: secPC, tierras: caja => { secTierras(caja); nodos(() => laboratorios(fR, ctxF))(caja); }, bib: nodos(() => biblioteca(fR, ctxF)),
+  const SECC = { vt: secVT, pc: secPC, tierras: caja => { secTierras(caja); nodos(() => laboratorios(fR, ctxF))(caja); }, bib: nodos(() => biblioteca(fR, ctxF)), arm: nodos(() => armeria(fR, ctxF)),
     sob: secSob };
-  const DONDE = { pc: 'Puntos de construcción', tierras: 'Construcciones', bib: 'Biblioteca', tesoreria: 'Tesorería', sob: 'Sobrenatural', vt: 'Ventajas y Trabas' };
+  const DONDE = { pc: 'Puntos de construcción', tierras: 'Construcciones', bib: 'Biblioteca', arm: 'Sobrenatural', tesoreria: 'Tesorería', sob: 'Sobrenatural', vt: 'Ventajas y Trabas' };
   if (cur !== 'ficha') {
     const content = h('div', { class: 'content' });
     const note = statusNote(); if (note) content.appendChild(note);
@@ -1230,6 +1243,21 @@ function pregenPendiente() {
 /* the year's accounts of the covenant from its saved sheet: calcFin's result and the sheet, or null while there is none */
 /* the saga's own covenant, whichever other covenant's sheet is open (alianzactx.js): what the season change and the printed sheets read */
 function conPropia(fn) { const antes = ctxId(); usaAjena(null); try { return fn(); } finally { usaAjena(antes); } }
+// the sheet of the saga's covenant, with its Boons and Hooks and how it is saved, for the page of its vis (vispagina.js)
+const fichaPropia = () => conPropia(() => { const f = fichaDe(); return { f: f, vt: f.vt.map(vtDe), guarda: (g, msg, extra) => guarda(g, extra, msg, null) }; });
+/* new sources of vis for the saga's covenant, from the master or any player: only added at the end of the list, over the sheet as it is
+   saved at that moment, so nothing else of it changes. A saga with no sheet saved yet keeps the one the page shows (the archive's) */
+async function anadeFuentesVis(filas) {
+  if (!canWrite()) return false;
+  if (!guardadaPropia() && fichaArchivo()) { try { await cargar(); } catch (e) { toast('No se han podido cargar los datos de la alianza: prueba otra vez.'); return false; } }
+  return writeEstado(() => conPropia(() => {
+    const st = S.estado && S.estado.ficha, g = st && st.v === 2 && st.hab ? JSON.parse(JSON.stringify(st)) : limpia(fichaDe());
+    g.fin = Object.assign({}, g.fin);
+    g.fin.visf = (Array.isArray(g.fin.visf) ? g.fin.visf : []).concat(filas);
+    return { ficha: g };
+  }), 'Fuente de vis añadida: ' + filas.map(x => x.n).join(', '), null, true);
+}
+const guardadaPropia = () => !!(S.estado && S.estado.ficha);
 function finDeAlianza() {
   if (!(S.estado && S.estado.ficha)) return null;
   return conPropia(() => { const f = fichaDe(), vtE = f.vt.map(vtDe); return { f: f, fin: calcFin(f, calcHab(f), vtE) }; });
@@ -1248,4 +1276,4 @@ function fichaImprimirDe() {
   return { f: f, niv: nivelDe(f), vt: vt, vtE: f.vt.map(vtDe), pc: pc };
 }
 
-export { completaVT, revisa, aplicaPregen, vtVista, balance, cargar, cargarHb, cargarLibGen, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, libGen, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };
+export { anadeFuentesVis, fichaPropia, completaVT, revisa, aplicaPregen, vtVista, balance, cargar, cargarHb, cargarLibGen, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, libGen, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };

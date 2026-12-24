@@ -1,15 +1,13 @@
-/* La alianza y la Orden en la web: la armería (armeria/{id}) y las demás alianzas de
+/* La alianza y la Orden en la web: las demás alianzas de
    cada Tribunal (alianzas/{id}), que añade el máster. Los Tribunales son los trece de la Orden en 1220 (ArM5 cap. 1); la
    alianza de la saga está en el suyo (saga/estado → tribunal; Arazas, en Iberia) y el máster puede ocultar los que no use
    (saga/estado → tribOcultos). */
 import { DOCS, h, LIBROS, scrollHint } from '../base.js';
 import { page } from '../views.js';
 import { S } from './state.js';
-import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjsSorted, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
-import { canWrite, numv } from './rules.js';
+import { falta, field, inp, sagaChanged, sagaCrumbs, sel, statusNote } from './core.js';
+import { canWrite } from './rules.js';
 import { writeEstado } from './seasons.js';
-import { autoGuardado, restaura } from './autoguardado.js';
-import { openCombate, openPeligros } from './combate.js';
 import { cargar as cargarVT, cargarLibGen, datos as datosVT, libGen, viewFicha } from './alianza.js';
 import { detalleSituacion } from '../situacion.js';
 import { TRIBUNALES } from '../tribunales.js';
@@ -158,56 +156,6 @@ function viewOtras() {
   page.appendChild(content);
 }
 
-/* ---------- armoury */
-const ARM_TIPOS = ['Arma', 'Armadura', 'Escudo', 'Munición', 'Objeto mágico', 'Conexión Arcana', 'Equipo', 'Otro'];
-// how many there are: 0 is kept (spent, lost or lent), a missing figure counts as one
-const cantOf = x => x.cant === '' || x.cant == null ? 1 : numv(x.cant);
-function viewArmeria() {
-  page.innerHTML = '';
-  page.appendChild(sagaCrumbs([['Alianza Principal', null], ['Armería', null]]));
-  page.appendChild(h('h1', { class: 'doc-title', text: 'Armería' }));
-  document.title = 'Armería — Europa Mítica';
-  page.appendChild(h('p', { class: 'doc-blurb', text: 'Las armas, armaduras y el equipo de la alianza, y quién los lleva.' }));
-  page.appendChild(h('div', { class: 'actions' }, [canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => openArmEditor(null) }, 'Añadir a la armería') : null,
-    canWrite() ? h('button', { type: 'button', class: 'btn ghost', title: 'Los objetos encantados de «Alianzas» que hacen el trabajo de un habitante: se abren en el generador de objetos, que los guarda aquí', onclick: () => import('../objetos.js').then(m => m.openEjemplos({})) }, 'Objetos encantados de «Alianzas»') : null,
-    S.owner === true ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openCombate() }, 'Asistente de combate') : null,
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => openPeligros() }, 'Peligros y viajes')]));
-  const content = h('div', { class: 'content', style: 'margin-top:18px' });
-  const note = statusNote(); if (note) content.appendChild(note);
-  const L = Object.keys(S.arm).map(id => Object.assign({ _id: id }, S.arm[id]))
-    .sort((a, b) => ARM_TIPOS.indexOf(a.tipo) - ARM_TIPOS.indexOf(b.tipo) || String(a.n || '').localeCompare(String(b.n || ''), 'es'));
-  if (!L.length) content.appendChild(h('p', { class: 'note', text: 'La armería está vacía.' }));
-  else {
-    content.appendChild(h('p', { class: 'fh', text: L.reduce((s, x) => s + cantOf(x), 0) + ' piezas en ' + L.length + (L.length === 1 ? ' entrada' : ' entradas') }));
-    const tb = h('tbody');
-    L.forEach(x => tb.appendChild(h('tr', { 'data-k': 'arm.' + x._id }, [
-      h('td', null, [h('b', { text: x.n }), x.nota ? h('div', { class: 'note', text: x.nota }) : null]),
-      h('td', { text: x.tipo || '' }), h('td', { class: 'num', text: String(cantOf(x)) }), h('td', { text: x.donde || '' }),
-      canWrite() ? h('td', { class: 'act' }, h('button', { type: 'button', class: 'lnk', onclick: () => openArmEditor(x._id) }, 'Editar')) : null])));
-    content.appendChild(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [
-      h('thead', null, h('tr', null, ['Objeto', 'Tipo', 'Cantidad', 'Quién lo lleva o dónde está'].concat(canWrite() ? [''] : []).map(t => h('th', { scope: 'col', text: t })))), tb])));
-  }
-  page.appendChild(content);
-}
-function openArmEditor(id) {
-  const ex = id ? S.arm[id] : null;
-  const d = Object.assign({ n: '', tipo: 'Arma', cant: 1, donde: '', nota: '' }, ex || {});
-  const dl = datalist('dl-arm-donde', ['En la armería'].concat(pjsSorted(true).map(p => p.nombre)));
-  const nIn = inp(d.n, v => { d.n = v; }, { placeholder: 'Espada larga, cota de malla, ballesta…' });
-  const body = [field('Objeto', nIn, null, 'req'),
-    h('div', { class: 'fld-row tri' }, [field('Tipo', sel(ARM_TIPOS, d.tipo, v => { d.tipo = v; })), field('Cantidad', inp(d.cant, v => { d.cant = v; }, { type: 'number', min: '0', inputmode: 'numeric' })),
-      field('Quién lo lleva', inp(d.donde, v => { d.donde = v; }, { list: dl, autocomplete: 'off' }))]),
-    field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Calidad, estado, de dónde viene…' }))];
-  const valida = () => (String(d.n || '').trim() ? null : [nIn, 'Escribe qué es.']);
-  const doc = () => Object.assign({ n: String(d.n || '').trim(), tipo: d.tipo, cant: d.cant === '' || d.cant == null ? 1 : Math.max(0, parseInt(d.cant, 10) || 0), donde: String(d.donde || '').trim(), nota: String(d.nota || '').trim() },
-    ex && ex.nivel ? { nivel: ex.nivel } : {}, ex && ex.auto ? { auto: ex.auto } : {});   // the level of the effects of a magic item, when the covenant's sheet put it there (saga/pcedit.js)
-  saveModal(ex ? 'Armería' : 'Añadir a la armería', 'armeria', 'arm', id, ex, body, () => {
-    const e = valida();
-    if (e) { falta(e[0], e[1]); return null; }
-    return doc();
-  }, null, { valida: valida, doc: doc, recargar: () => openArmEditor(id) });
-}
-
 /* ---------- other covenants */
 function viewAlianza(id, tab) {
   page.innerHTML = '';
@@ -337,49 +285,6 @@ function viewBookCov(id, tab) {
 // create or edit a covenant of the Tribunals: the one creator of alianzas (creadoralianza.js)
 function openAlEditor(id, trib, onSaved, libro) { import('./creadoralianza.js').then(m => m.abrirCreador({ id: id || null, trib: trib, onSaved: onSaved, libro: libro })); }
 
-/* a modal that saves one document of a collection: col (server path), key (in S), build() → the document or null. With ed
-   ({ valida() → [field, reason] or null, doc() → the document, recargar() → the same editor again }), one that exists saves as it
-   changes (autoguardado.js); a new one is still made with its button */
-function saveModal(title, col, key, id, ex, body, build, onSaved, ed) {
-  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const vivo = !!(ex && ed);
-  let auto = null;
-  const actions = [vivo ? null : save, h('button', { type: 'button', class: 'btn ghost', onclick: () => (vivo ? close.ask() : close()) }, vivo ? 'Cerrar' : 'Cancelar')].filter(Boolean);
-  // (the saving stops first, and whatever was saving ends; if it cannot be deleted, the editor opens again, saving as it changes)
-  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
-    if (auto) await auto.apaga();
-    if (await dbWrite(() => S.db.doc(col + '/' + id).delete(), 'Borrado')) { localDel(key, id); close(); }
-    else if (vivo) { close(); if (S[key] && S[key][id]) ed.recargar(); }
-  }));
-  const close = openModal(title, body, actions, () => (auto ? auto.alCerrar() : ''));
-  // the document as it is now with the form's fields over it: what the form does not know (its picture, the marks of the sheet…) stays
-  const sobre = o => Object.assign({}, S[key] && S[key][id], o);
-  if (vivo) {
-    const out = () => Object.assign(ed.doc(), ex.creado ? { creado: ex.creado } : {});
-    auto = autoGuardado({ caja: [...document.querySelectorAll('.modal')].pop(), foto: () => JSON.stringify(out()), valida: ed.valida, rutas: [col + '/' + id], cierra: () => close(),
-      guardar: async () => {
-        if (!(S[key] && S[key][id])) { auto.apaga(); close(); toast('Otra persona lo ha borrado.'); return false; }
-        const o = sobre(out()), ok = await dbWrite(() => S.db.doc(col + '/' + id).set(stamp(o, false)), null);
-        if (ok) localPut(key, id, o);
-        return !!ok;
-      },
-      recargar: como => { close(); if (S[key] && S[key][id]) { ed.recargar(); restaura([...document.querySelectorAll('.modal')].pop(), como); } } });
-    return;
-  }
-  save.addEventListener('click', async () => {
-    const out = build();
-    if (!out) return;
-    if (ex && ex.creado) out.creado = ex.creado;
-    if (ex && !(S[key] && S[key][id])) { close(); toast('Otra persona lo ha borrado.'); return; }
-    const ref = ex ? S.db.doc(col + '/' + id) : S.db.collection(col).doc(), o = ex ? sobre(out) : out;
-    save.disabled = true;
-    const ok = await dbWrite(() => ref.set(stamp(o, !ex)), 'Guardado');
-    save.disabled = false;
-    if (ok) { localPut(key, ref.id, o); close(); if (onSaved) onSaved(ref.id); }
-
-  });
-}
-
 /* ---------- the master's screen: the Tribunals in the side panel and the covenants in each */
 function masterTribunales() {
   const sec = h('section', { class: 'm-sec', 'aria-labelledby': 'm-tr-h' });
@@ -417,4 +322,4 @@ function masterTribunales() {
   return sec;
 }
 
-export { aliadas, blasonDe, imgAlianzaDe, bookCovs, docDeCov, covenantsOf, fichaArchivo, libroF, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, viewArmeria, otrasList, viewOtras };
+export { aliadas, blasonDe, imgAlianzaDe, bookCovs, docDeCov, covenantsOf, fichaArchivo, libroF, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, otrasList, viewOtras };

@@ -1,17 +1,17 @@
 /* Lo que la ficha de la alianza (alianza.js, viewFicha) enseña además de la cabecera, al nivel del editor (creadoralianza.js): los avisos de
    cada parte (con el botón que abre el editor en esa pestaña) y, cada una en su pestaña de la ficha, los laboratorios, las fuentes de ingresos
-   (con el gráfico del dinero), las fuentes de vis y los hechizos permanentes (con el gráfico del vis) y la biblioteca. Las listas se pueden
+   (con el gráfico del dinero), las fuentes de vis y los hechizos permanentes (con el gráfico del vis), la biblioteca y la armería. Las listas se pueden
    buscar, ordenar y filtrar (filtros.js). Todo recibe la ficha del momento (fichaDe) y devuelve nodos; no guarda nada.
    o: { AJ, id, can, propia, niv, pres, balance(vt), abre(pestaña) } */
 import { ABBR, artOf, artVar, h } from '../base.js';
 import { S } from './state.js';
-import { numv, visAnual } from './rules.js';
+import { ARM_CLASES, claseArm, esMagico, numv, visAnual } from './rules.js';
 import { pcFila } from './pcedit.js';
 import { lista } from './filtros.js';
 import { avisosDe, ROLES_VT } from './reglasalianza.js';
 import { nodosDinero, nodosVis } from './graficasalianza.js';
 import { magnitudDe, permanentes, visPermanentes } from './aegis.js';
-import { miniFila, retratoDe } from './imagenes.js';
+import { miniatura, miniFila, retratoDe } from './imagenes.js';
 
 const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 // the symbol of an Art (Technique or Form), as in the vis panels
@@ -124,6 +124,36 @@ function biblioteca(f, o) {
   return S1.length + T1.length + X1.length || o.can ? [titulo('Biblioteca', o, 'Biblioteca'), h('div', { class: 'cov-cats' }, cs)] : [];
 }
 
+/* the armoury of the saga's covenant (armeria/{id}), live: all it holds, by kind, with who carries it; an enchanted item says too what it
+   costs in the Build Points, if it is in them. The rows of enchanted items written by hand, or whose item is gone, go with them */
+function armeria(f, o) {
+  if (!o.propia) return [];
+  const filas = (f.pc || []).filter(r => String(r[0] || '').trim() === 'Objetos encantados'), deFila = {}, sueltas = [];
+  filas.forEach(r => { const id = /^armeria:/.test(String(r[3] || '')) ? String(r[3]).slice(8) : ''; if (id && S.arm[id]) deFila[id] = pcFila(r); else sueltas.push(r); });
+  const L = {};
+  ARM_CLASES.forEach(c => { L[c[0]] = []; });
+  const fila = (v, img, nom, sub, pts) => ({ v: v, el: h('div', { class: 'rp-row sc con-img' }, [img, h('span', { class: 'rp-lig' }, [nom, sub ? h('span', { class: 'fh', text: ' · ' + sub }) : null].filter(Boolean)), pts ? h('span', { class: 'rp-ptx', text: pts }) : null].filter(Boolean)) });
+  const ptx = x => (x.coste != null ? 'no cuesta puntos' : plural(x.pts, 'punto', 'puntos'));
+  Object.keys(S.arm || {}).map(id => [id, S.arm[id]]).filter(([, x]) => x && x.n).sort((a, b) => String(a[1].n).localeCompare(String(b[1].n), 'es')).forEach(([id, x]) => {
+    const n = x.cant === '' || x.cant == null ? 1 : numv(x.cant), p = deFila[id], magico = esMagico(x), cl = claseArm(x)[0];
+    L[cl].push(fila({ Nombre: x.n, Tipo: x.tipo || 'Otro', Cantidad: n, Lleva: x.donde || '', Puntos: p ? p.pts : '' }, miniatura(x.img, magico ? 'objeto' : 'otros', 'img-s', ''),
+      h('a', { href: '#armeria--' + cl, text: x.n }), [magico ? (numv(x.nivel) ? 'efectos de nivel ' + numv(x.nivel) : '') : x.tipo || '', n === 1 ? '' : '× ' + n, x.donde || ''].filter(Boolean).join(', '), p ? ptx(p) : ''));
+  });
+  sueltas.forEach(r => { const x = pcFila(r), nom = x.falta ? 'Ya no existe: ' + (r[1] || 'objeto encantado') : x.texto || 'Objeto encantado';
+    L.objetos.push(fila({ Nombre: nom, Tipo: 'Objeto mágico', Puntos: x.pts }, miniFila(r, { imgs: f.imgs || {}, rec: {} }, 'img-s'), document.createTextNode(nom), x.falta ? '' : 'sin enlazar a la armería', ptx(x))); });
+  const COLS = [{ k: 'Nombre', t: 'texto' }, { k: 'Tipo', t: 'lista' }, { k: 'Cantidad', t: 'num' }, { k: 'Lleva', l: 'Quién lo lleva', t: 'lista' }];
+  const cs = ARM_CLASES.map(([k, t, tipos]) => {
+    const enc = k === 'objetos', mag = !!tipos && k !== 'conexiones', fl = lista(mag ? COLS.filter(c => c.k !== 'Tipo').concat([{ k: 'Puntos', t: 'num' }]) : COLS);
+    fl.pon(L[k], 'Ninguno todavía.');
+    const pts = L[k].reduce((n, i) => n + (numv(i.v.Puntos) || 0), 0);
+    return h('div', { class: 'cov-pj' }, [h('h3', null, [t, h('span', { class: 'cov-pj-n', text: String(L[k].length) })]), pts ? h('p', { class: 'fh', text: plural(pts, 'punto', 'puntos') + ' de Construcción' }) : null, fl.el,
+      o.can ? h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', title: enc ? 'Abre el editor en «Sobrenatural»: allí se crean, se asignan de la armería o salen al azar' : 'Lo guarda en la armería de la alianza',
+        onclick: () => (enc ? o.abre('Sobrenatural') : import('./armeria.js').then(m => m.openArmEditor(null, { tipo: tipos ? tipos[0] : 'Arma' }))) }, 'Añadir…')) : null].filter(Boolean));
+  });
+  if (!Object.values(L).some(x => x.length) && !o.can) return [];
+  return [h('h2', { class: 'sheet-h hoja-h', text: 'Armería' }), h('p', { class: 'fh' }, h('a', { href: '#armeria', text: 'Abrir la armería' })), h('div', { class: 'cov-cats' }, cs)];
+}
+
 // a gallery of cards that can be searched, sorted and filtered: items [{ card, v }]
 function galeriaFiltrada(items, cols) {
   const fl = lista(cols, { cls: 'img-gal' });
@@ -154,4 +184,4 @@ function tarjetasVis(f, o) {
   return h('div', { class: 'cov-cats' }, out);
 }
 
-export { avisosNodos, galeriaFiltrada, personajes, laboratorios, fuentesIngresos, fuentesVis, biblioteca, graficoVis, tarjetasVis };
+export { armeria, avisosNodos, galeriaFiltrada, personajes, laboratorios, fuentesIngresos, fuentesVis, biblioteca, graficoVis, tarjetasVis, permanentesNodos };

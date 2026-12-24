@@ -7,8 +7,7 @@
    - Finanzas (sección 5): las fuentes de ingresos, los gastos anuales calculados con los puntos de habitantes, de
      laboratorio y de armas y armaduras, el ahorro de costes y el balance.
    - Tesorería: los movimientos de antes de la web (los del archivo) y los que se apuntan en la web, con el saldo.
-   - Vis: la reserva por Arte (la del archivo, si la saga lo tiene, y los movimientos de la web), el vis de la saga (lo elige el
-     máster en «Opciones»), las fuentes de vis de Finanzas y todos los movimientos.
+   - Vis: el de otra alianza (la reserva por Arte y sus fuentes); el de la alianza de la saga tiene su página (#vis, vispagina.js).
    Todo va en saga/estado → ficha (hab, aura, fin, tes). «Generar» lo rellena a partir de la creación: los personajes
    de la saga, las Ventajas y Trabas elegidas y los Puntos de Construcción. */
 import { ABBR, ARTS, ARTS_F, ARTS_T, artVar, esc, fmt, h, norm, R, tipOn } from '../base.js';
@@ -16,10 +15,8 @@ import { S, SEASONS } from './state.js';
 import { auraCtx as sagaAura, ctxId, DS, esAjena, fichaCruda } from './alianzactx.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { visPermanentes } from './aegis.js';
-import { calc, canWrite, curSeason, entriesOf, guessCat, habLevel, newId, numv, pjCar, skey, sname, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis } from './rules.js';
-import { contabilidad, extrasEstudio, lsd, openTesEditor, openVisEditor, plataCreada, tesMiniTable, writeEstado } from './seasons.js';
-import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
+import { calc, canWrite, curSeason, entriesOf, esMagico, guessCat, habLevel, newId, numv, pjCar, skey, sname, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt } from './rules.js';
+import { contabilidad, extrasEstudio, lsd, openTesEditor, plataCreada, tesMiniTable, writeEstado } from './seasons.js';
 import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
 import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
@@ -742,7 +739,7 @@ function visSec() {
   });
   sec.appendChild(box);
   sec.appendChild(tablaProd());
-  sec.appendChild(h('p', { class: 'fh' }, [h('a', { href: '#alianza--propia--vis', text: 'La vis de la alianza' })]));
+  sec.appendChild(h('p', { class: 'fh' }, [h('a', { href: '#vis', text: 'La vis de la alianza' })]));
   return sec;
 }
 function viewFinanzas(content, f, vt, guarda) {
@@ -843,7 +840,8 @@ function cuentasDelAnio(content, c) {
 }
 /* the covenant's vis sources (Finanzas, fin.visf): their pawns a year and when they are collected, the rules of the book's ones and
    the book's list; in Finanzas and in the «Vis» sheet */
-function fuentesVis(content, f, guarda) {
+// anadir: what adds sources (any player's, in the saga's own covenant: vispagina.js); without it, the sheet's own save
+function fuentesVis(content, f, guarda, anadir) {
   // the master can leave a source's collection automatic: «Pasar a…» adds its movement without asking (estacion.js)
   const puede = !!guarda && canWrite() && S.owner === true;
   const autoSet = async (L, v, msg) => { const antes = L.map(x => x.auto); L.forEach(x => { x.auto = v ? '1' : ''; }); if (!(await guarda(f, msg))) L.forEach((x, i) => { x.auto = antes[i]; }); };
@@ -867,7 +865,7 @@ function fuentesVis(content, f, guarda) {
   if (puede && f.fin.visf.length) content.appendChild(h('div', { class: 'actions' }, [
     h('button', { type: 'button', class: 'btn', title: 'Al pasar de estación, el movimiento de vis de cada fuente se añade solo, sin preguntar', onclick: () => autoSet(f.fin.visf, true, 'Todas las fuentes de vis automatizadas') }, 'Automatizar todas'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => autoSet(f.fin.visf, false, 'Fuentes de vis sin automatizar') }, 'Quitar lo automático de todas')]));
-  content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openVisLibro(f.fin.visf, guarda && canWrite() ? async filas => { f.fin.visf.push(...filas); return guarda(f, 'Fuente de vis añadida: ' + filas.map(x => x.n).join(', ')); } : null) }, 'Las fuentes de vis del libro'),
+  content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openVisLibro(f.fin.visf, anadir || (guarda && canWrite() ? async filas => { f.fin.visf.push(...filas); return guarda(f, 'Fuente de vis añadida: ' + filas.map(x => x.n).join(', ')); } : null)) }, 'Las fuentes de vis del libro'),
     h('button', { type: 'button', class: 'btn ghost', title: 'El Registro de la Vis de «Alianzas», con estas fuentes y las reservas por Arte, en una pestaña nueva', onclick: () => import('./hojasimp.js').then(m => m.imprimirVis()) }, 'Imprimir el registro de la vis')]));
 }
 /* «Tesorería»: the former Finanzas and Tesorería in one sheet, in the order of the editor's «Tesorería»: the balance and its charts,
@@ -921,32 +919,6 @@ function reservaPorArte(arte, o) {
   return h('div', { class: 'vr' }, [h('div', { class: 'vr-cols' }, [col('Técnicas', ARTS_T), col('Formas', ARTS_F)]),
     sin.length && !o.sinOtros ? h('details', { class: 'vr-sin' }, [h('summary', { text: 'Los otros ' + sin.length + ' Artes (' + (o.sin || 'sin vis') + ')' }), h('p', { class: 'fh', text: sin.join(', ') + '.' })]) : null]);
 }
-function viewVis(content, f, vt, guarda) {
-  if (esAjena()) { viewVisAjena(content, f, vt, guarda); return; }
-  const V = reservaVis(), A = V.archivo, anual = f.fin.visf.reduce((t, x) => t + visAnual(x, f.fin), 0);
-  content.appendChild(R.stats({ items: [{ l: 'Vis en reserva', v: String(V.total), s: 'peones' }, { l: 'Técnicas', v: String(V.tec) }, { l: 'Formas', v: String(V.forma) },
-    { l: 'Fuentes de vis', v: String(anual), s: 'peones al año' }].concat(visPermanentes(f) ? [{ l: 'Hechizos permanentes', v: String(visPermanentes(f)), s: 'peones al año (el Aegis y los demás)' }] : []) }));
-  // (the permanent spells are counted in the editor's charts; the ledger only has what is written in it, so nothing is counted twice)
-  if (visPermanentes(f)) content.appendChild(h('p', { class: 'fh', text: 'Los hechizos permanentes gastan ' + visPermanentes(f) + ' peones al año. No se restan solos de la reserva: apunta cada año el movimiento cuando se lancen.' }));
-  content.appendChild(h('p', { class: 'fh' }, [h('b', { text: 'Vis de la saga: ' + visNivelTxt(f.fin).toLowerCase() + '. ' }),
-    S.owner === true ? h('a', { href: '#opciones--contabilidad', text: 'Se cambia en «Opciones»' }) : document.createTextNode('La elige el máster.'),
-    document.createTextNode(A ? ' La reserva suma la del archivo («' + A.doc.title + '») y los movimientos apuntados en la web.' : '')]));
-  const con = visContaminada();
-  Object.keys(con).forEach(k => content.appendChild(h('p', { class: 'note vis-con' }, [h('b', { text: 'Vis ' + VIS_NOM[k] + ' en la reserva: ' + con[k] + (con[k] === 1 ? ' peón. ' : ' peones. ') }), VIS_AVISO[k]])));
-  const [ca, ce] = curSeason();
-  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openVisEditor(null, ca, ce) }, 'Añadir movimiento de vis'),
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./seasons.js').then(m => m.openVisPlata(ca, ce)) }, 'Vender o comprar vis por plata')]));
-  content.appendChild(h('h3', { text: 'Reserva por Arte' }));
-  content.appendChild(reservaPorArte(V.arte));
-  content.appendChild(h('h3', { text: 'Fuentes de vis' }));
-  if (guarda && canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => editFinanzas(f, guarda, vt, 'visf') }, 'Editar las fuentes de vis')));
-  fuentesVis(content, f, guarda);
-  content.appendChild(h('h3', { text: 'Movimientos' }));
-  // the archive's ledger, which the web's movements follow, or only the web's
-  content.appendChild(R.visledger(A && A.ledger ? Object.assign({}, A.ledger, { live: true }) : { id: 'vis-alianza', live: true, rows: [] }));
-  if (A) content.appendChild(h('p', { class: 'fh' }, ['La hoja del archivo: ', h('a', { href: '#' + A.doc.id + '--' + A.sheet.id, text: A.doc.title + ' · ' + A.sheet.title }), '.']));
-}
-
 /* another covenant's vis: the stock by Art is written by hand (f.visres) and its sources are the ones of its Finanzas */
 function viewVisAjena(content, f, vt, guarda) {
   const arte = {}; ARTS.forEach(a => { arte[a] = numv(f.visres[a]); });
@@ -1011,7 +983,7 @@ const GEN = [['', '—'], 'Hombre', 'Mujer'];
 const TXT_OBJ = 'Una tarea con «lo hace un objeto encantado» la hace un objeto de la armería en lugar de un habitante (como los de «Alianzas», págs. 71–75). Es solo una nota: los puntos de habitante, la lealtad y las cuentas no cambian; si ya no hace falta esa persona, quítala del censo. Un objeto que hace de sirviente o transportista se apunta en «Objetos que hacen de sirvientes o transportistas», y baja cuántos hacen falta.';
 // [value, label] of the armería's enchanted items, and the ones the rows already name
 function objetosArmeria(L) {
-  const ns = Object.keys(DS().arm || {}).map(id => DS().arm[id]).filter(a => a && a.n && (a.tipo === 'Objeto mágico' || numv(a.nivel) > 0)).map(a => String(a.n));
+  const ns = Object.keys(DS().arm || {}).map(id => DS().arm[id]).filter(a => a && a.n && (esMagico(a) || numv(a.nivel) > 0)).map(a => String(a.n));
   (L || []).forEach(p => { if (p.obj && !ns.includes(p.obj)) ns.push(p.obj); });
   return [['', '—']].concat([...new Set(ns)].sort((a, b) => a.localeCompare(b, 'es')).map(n => [n, n]));
 }
@@ -1049,7 +1021,7 @@ function editHabitantes(f, guarda) {
   if (!Array.isArray(hb.objSirv)) hb.objSirv = [];
   const objBox = h('div');
   const drawObj = () => {
-    const arm = Object.keys(DS().arm || {}).map(id => DS().arm[id]).filter(a => a && a.n && (a.tipo === 'Objeto mágico' || numv(a.nivel) > 0)).sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
+    const arm = Object.keys(DS().arm || {}).map(id => DS().arm[id]).filter(a => a && a.n && (esMagico(a) || numv(a.nivel) > 0)).sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
     const aSel = arm.length ? sel([['', 'Uno de la armería…']].concat(arm.map((a, i) => [String(i), a.n + (numv(a.nivel) ? ' (nivel ' + numv(a.nivel) + ')' : '')])), '', () => {}, { 'aria-label': 'Objeto de la armería' }) : null;
     objBox.replaceChildren(tabla(hb.objSirv, [['n', 'Objeto'], ['mag', 'Magnitudes', { cls: 'fa-n', n: true, ph: 'nivel/5' }], ['para', 'Hace de', { o: [['sirvientes', 'Sirvientes'], ['transportistas', 'Transportistas']] }]], () => ({ n: '', mag: '', para: 'sirvientes' }), 'Añadir un objeto'),
       aSel ? h('div', { class: 'actions' }, [aSel, h('button', { type: 'button', class: 'btn ghost', onclick: () => { const a = arm[Number(aSel.value)]; if (!aSel.value || !a) { falta(aSel, 'Elige primero el objeto.'); return; } hb.objSirv.push({ n: a.n, mag: Math.ceil(numv(a.nivel) / 5) || 1, para: 'sirvientes' }); drawObj(); } }, 'Añadirlo')]) : null);
@@ -1289,7 +1261,7 @@ function openGenerar(f, vt, guarda) {
 
 const HOJAS_AJENA = ['ficha', 'vt', 'tierras', 'sob', 'habitantes', 'tesoreria', 'gobierno'];   // the resumen and the concilio need the saga's play: the saga's covenant only
 const hojasDe = () => (esAjena() ? HOJAS.filter(x => HOJAS_AJENA.includes(x[0])) : HOJAS);
-const HOJAS = [['ficha', 'Principal'], ['vt', 'Ventajas y Trabas'], ['pc', 'Puntos de construcción'], ['tierras', 'Construcciones'], ['habitantes', 'Habitantes'], ['bib', 'Biblioteca'], ['sob', 'Sobrenatural'], ['tesoreria', 'Tesorería'], ['resumen', 'Resumen anual'], ['gobierno', 'Gobierno'], ['concilio', 'Concilio']];
+const HOJAS = [['ficha', 'Principal'], ['vt', 'Ventajas y Trabas'], ['pc', 'Puntos de construcción'], ['tierras', 'Construcciones'], ['habitantes', 'Habitantes'], ['bib', 'Biblioteca'], ['arm', 'Armería'], ['sob', 'Sobrenatural'], ['tesoreria', 'Tesorería'], ['resumen', 'Resumen anual'], ['gobierno', 'Gobierno'], ['concilio', 'Concilio']];
 
 /* ---------- «Resumen anual» («Alianzas», apéndice VI, «Hoja del Resumen Anual»): a year of the covenant, from what the web keeps:
    its inhabitants, its wealth (the treasury at the start and the end of the year, and its movements), its vis, the events of the
@@ -1373,10 +1345,10 @@ function viewHoja(tab, content, f, can, vt, guarda, alianza) {
   if (tab === 'habitantes') viewHabitantes(content, f, can, guarda, alianza);
   else if (tab === 'aura') viewAura(content, f);
   else if (tab === 'tesoreria' || tab === 'finanzas') viewTesoreriaUnida(content, f, can, vt, guarda);
-  else if (tab === 'vis') viewVis(content, f, vt, guarda);
+  else if (tab === 'vis') viewVisAjena(content, f, vt, guarda);
   else if (tab === 'resumen') viewResumen(content, f, vt);
   else if (tab === 'gobierno') viewGobierno(content, f, can, vt, guarda);
   else if (tab === 'concilio') viewConcilio(content, f, can);
 }
 
-export { genDe, nacDe, basico, reservaPorArte, graficoHabitantes, personaDe, hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, estudioSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
+export { editFinanzas, fuentesVis, openVisLibro, genDe, nacDe, basico, reservaPorArte, graficoHabitantes, personaDe, hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, estudioSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };

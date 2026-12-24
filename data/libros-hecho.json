@@ -10,7 +10,7 @@
   ["V. Habilidades", "si", "Guía de Habilidades (las 57 del libro): descripción, especialidades, dificultades y tirada. Más 54 Habilidades nuevas y 18 ampliaciones de otros libros (HoH:MC, HoH:S, RoP:M, RoP:F, Magia Antigua, Magia Limítrofe, Magia Rival, Contra la Oscuridad, Guardianes de los Bosques, Leyendas de Hermes, La Cuna y la Media Luna, Arte y Academia, Ciudad y Gremio, La Iglesia, Los Misterios, Grogs): herramientas/habilidades_libros.py."],
   ["VI. Alianzas", "si", "Ficha de la alianza: Ventajas y Trabas compensadas y Puntos de Construcción."],
   ["VII. Magia Hermética", "si", "«Magia Hermética» en la ficha del magus (fatiga, Crepúsculo, Certamen, Concentración, Penetración, Don) y Resistencia Mágica."],
-  ["VIII. Laboratorio", "si", "«Asistentes de laboratorio», generador de objetos mágicos y Guía de creación de objetos.", "#guia-creacion-objetos"],
+  ["VIII. Laboratorio", "si", "«Asistentes de laboratorio», generador de objetos mágicos, Guía de creación de objetos y los Bonos por Forma y Material (pág. 110), con su página.", "#guia-creacion-objetos"],
   ["IX. Hechizos", "si", "Guías de hechizos, generador de hechizos, catálogo (los 359 del libro) y «Asistente de hechizos».", "#guias-hechizos"],
   ["X. El Paso del Tiempo", "si", "Estaciones, reparto de experiencia, escribir libros y enseñar, envejecimiento y Decrepitud."],
   ["XI. Obstáculos", "si", "Asistente de combate, heridas y su recuperación, peligros y viajes."],
@@ -150,6 +150,7 @@
   ["Las Hespérides", "no", "Falta: su página (con el texto y las reglas)."],
   ["Magia Hiperbórea", "no", "Falta: su página (con el texto y las reglas)."],
   ["Magia Rúnica", "no", "Falta: su página (con el texto y las reglas)."],
+  ["Bonos por Forma y Material (págs. 116 y 124)", "si", "En el generador de objetos mágicos y en la actividad «Crear un objeto mágico»."],
   ["Virtudes y Defectos", "parcial", "Los 15 del libro están en el compendio; solo 14 tienen su texto (columna «Descripción»).", "#virtudes-defectos"],
   ["Fórmulas", "si", "Las 18 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
  ]},
@@ -188,6 +189,7 @@
   ["13. Magia mercurial", "no", "Falta."],
   ["14. Cultos mistéricos", "no", "Falta."],
   ["Apéndices: magi inmortales, conversión y daimones", "no", "Falta."],
+  ["Bonos por Forma y Material (págs. 33 y 52)", "si", "En el generador de objetos mágicos y en la actividad «Crear un objeto mágico»."],
   ["Virtudes y Defectos", "parcial", "Los 46 del libro están en el compendio; solo 15 tienen su texto (columna «Descripción»).", "#virtudes-defectos"]
  ]},
  {"ab": "Gr", "nota": "Solo hay PDF en inglés.", "caps": [
@@ -198,12 +200,14 @@
  ]},
  {"ab": "AtD", "nota": "Solo hay PDF en inglés.", "caps": [
   ["Alianzas del Tribunal", "si", "Sus 9 alianzas, con ficha, en la lista de alianzas del Tribunal."],
+  ["Bonos por Forma y Material (pág. 131)", "si", "En el generador de objetos mágicos y en la actividad «Crear un objeto mágico»."],
   ["Virtudes y Defectos", "parcial", "Los 11 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
   ["Fórmulas", "si", "Las 16 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
   ["Capítulos 2–10 (cultura hermética, pueblos, criaturas, tradiciones, relatos)", "no", "Falta."]
  ]},
  {"ab": "GotF", "nota": "Solo hay PDF en inglés.", "caps": [
   ["Alianzas del Tribunal", "si", "Sus 11 alianzas, con ficha, en la lista de alianzas del Tribunal."],
+  ["Bonos por Forma y Material (pág. 33)", "si", "En el generador de objetos mágicos y en la actividad «Crear un objeto mágico»."],
   ["Virtudes y Defectos", "parcial", "Los 12 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
   ["Capítulos I–XII (historia, el bosque, las regiones, relatos)", "no", "Falta."]
  ]},
@@ -214,6 +218,7 @@
  ]},
  {"ab": "TSE", "nota": "Solo hay PDF en inglés.", "caps": [
   ["Alianzas del Tribunal", "si", "Sus 13 alianzas, con ficha, en la lista de alianzas del Tribunal."],
+  ["Bonos por Forma y Material (pág. 45)", "si", "En el generador de objetos mágicos y en la actividad «Crear un objeto mágico»."],
   ["Virtudes y Defectos", "parcial", "Los 8 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
   ["Fórmulas", "si", "Las 7 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
   ["Capítulos 2–12 (historia, la Orden, regiones y paisajes de los reinos)", "no", "Falta."]
@@ -234,6 +239,7 @@
   ["IX. La alianza perdida de Val-Negra", "parcial", "Su historia (774, la Guerra del Cisma), en la Crónica; la alianza en ruinas, con su texto entero (en inglés: el lugar, la fortaleza, el clan Aerie y sus fichas), en la lista de alianzas del Tribunal; la Adulteración de Flambeau y el guardia del Nido (con la tejedora y Rómulo y Remo), traducidos, en el Bestiario.", "#cronica"]
  ]},
  {"ab": "TC&TC", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Bonos por Forma y Material (págs. 91, 107, 117 y 176)", "si", "En el generador de objetos mágicos y en la actividad «Crear un objeto mágico»."],
   ["Virtudes y Defectos", "parcial", "Los 33 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
   ["Fórmulas", "si", "Las 24 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
   ["Capítulos 1–9 (la Orden de Salomón, los yinn, Arabia, Persia, Mesopotamia, la Ruta de la Seda)", "no", "Falta."]

@@ -10,7 +10,7 @@
 import { ABBR, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, falta, field, inp, localPut, sel, stamp, toast } from './core.js';
-import { numv } from './rules.js';
+import { esMagico, numv } from './rules.js';
 import { crearLibro, libroCampos, libroLabel, libroPts, libroProblemas, libros, libroVacio } from './libros.js';
 
 const PC_CATS = ['Biblioteca', 'Textos de laboratorio', 'Vis', 'Objetos encantados', 'Especialistas', 'Construcción', 'Personal', 'Dinero', 'Otros'];
@@ -51,7 +51,7 @@ function pcFila0(r) {
     if (!o) { man.falta = true; return man; }
     if (col === 'libros') return Object.assign(man, { texto: o.n + ' · ' + libroLabel(o), pts: libroPts(o), href: '#libros', libro: o });
     if (col === 'textos') return Object.assign(man, { texto: textoLabel(o), pts: ptsTexto(o.nivel), href: '', nivel: numv(o.nivel) });
-    const niv = numv(dato || o.nivel);
+    const niv = numv(o.nivel) || numv(dato);   // (the armoury's, as a book's; the row's own, if the item has none)
     return Object.assign(man, { texto: o.n + (niv ? ' (efectos de nivel ' + niv + ')' : ''), pts: ptsObjeto(niv), href: '#armeria', nivel: niv });
   }
   if (cat === 'Dinero' && dato !== '') return Object.assign(man, { texto: dato + ' libras de plata', pts: Math.round(numv(dato) / 10) });
@@ -131,7 +131,7 @@ function pcEditor(f, onChange, opt) {
         // chosen: its name, its points and a way to change it
         body.appendChild(h('div', { class: 'pc-lig' }, [h('span', { class: x.falta ? 'bad' : '', text: x.falta ? 'Ya no existe: ' + (r[1] || '') : x.texto }),
           h('button', { type: 'button', class: 'lnk', onclick: () => { r[1] = ''; r[2] = ''; r[3] = ''; r[4] = ''; touch(); draw(); } }, 'Cambiar')]));
-        if (lig === 'armeria') body.appendChild(field('Nivel de los efectos', inp(r[4] || (S.arm[String(r[3]).split(':')[1]] || {}).nivel || '', v => { r[4] = v; touch(); pts.textContent = pcFila(r).pts + ' puntos'; body.querySelector('.pc-lig span').textContent = pcFila(r).texto; }, { type: 'number', min: '0', inputmode: 'numeric' }), '2 puntos por cada 5 niveles de efectos.'));
+        if (lig === 'armeria' && !numv((S.arm[String(r[3]).split(':')[1]] || {}).nivel)) body.appendChild(field('Nivel de los efectos', inp(r[4] || (S.arm[String(r[3]).split(':')[1]] || {}).nivel || '', v => { r[4] = v; touch(); pts.textContent = pcFila(r).pts + ' puntos'; body.querySelector('.pc-lig span').textContent = pcFila(r).texto; }, { type: 'number', min: '0', inputmode: 'numeric' }), '2 puntos por cada 5 niveles de efectos.'));
       } else {
         body.appendChild(elegir(lig, r, () => { touch(); draw(); }, !!(r[1] || r[2])));
       }
@@ -164,7 +164,7 @@ function pcEditor(f, onChange, opt) {
     const wrap = h('div', { class: 'pc-pick' });
     const lista = lig === 'libros' ? libros().map(l => [l._id, l.n + ' · ' + libroLabel(l) + ' (' + libroPts(l) + ' pts)'])
       : lig === 'textos' ? Object.keys(S.tx).map(id => [id, textoLabel(S.tx[id]) + ' (' + ptsTexto(S.tx[id].nivel) + ' pts)'])
-        : Object.keys(S.arm).filter(id => S.arm[id].tipo === 'Objeto mágico').map(id => [id, S.arm[id].n + ' (objeto mágico)']);
+        : Object.keys(S.arm).filter(id => esMagico(S.arm[id])).map(id => [id, S.arm[id].n + ' (' + S.arm[id].tipo.toLowerCase() + ')']);
     const nombres = { libros: 'un libro', textos: 'un texto de laboratorio', armeria: 'un objeto encantado' };
     if (legado) wrap.appendChild(h('p', { class: 'fh', text: 'Esta fila está escrita a mano («' + (r[1] || '') + '», ' + (r[2] || 0) + ' puntos). Enlázala a ' + nombres[lig] + ' para que la ficha lo siga, o déjala así.' }));
     const pick = sel([['', '— Elegir ' + nombres[lig] + ' que ya existe —']].concat(lista, [['+', '＋ Crear ' + nombres[lig] + ' nuevo…']]), '', v => {

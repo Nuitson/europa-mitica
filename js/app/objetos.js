@@ -20,11 +20,12 @@
    o: { pjId (el mago que sale elegido), tec, forma }. Sin saga o sin magos, el Total de Laboratorio y la Teoría Mágica se escriben. */
 import { destello } from './efectos.js';
 import { ABBR, apaga, ARTS_F, ARTS_T, h, load, norm, store } from './base.js';
-import { dbWrite, localPut, openModal, stamp, toast } from './saga/core.js';
+import { openModal, toast } from './saga/core.js';
 import { ALCANCES, DURACIONES, guiaDe, nivelDe, OBJETIVOS, SOLO_RITUAL } from './guias.js';
 import { baseTxt, fichasDeEfectos } from './generador.js';
 import { anadirProyecto, contextoMago, magosProyecto } from './saga/proyectos.js';
-import { FORMA_MATERIAL, FRECUENCIAS, FUENTE, MATERIALES, TAMANOS, TEMPORALES } from './formamaterial.js';
+import { FRECUENCIAS, FUENTE, MATERIALES, TAMANOS, TEMPORALES } from './formamaterial.js';
+import { fymDe, fymTxt, selectorFym } from './fymselector.js';
 import { EJEMPLOS_ALIANZAS } from './objetosalianzas.js';
 import { S } from './saga/state.js';
 import { canWrite } from './saga/rules.js';
@@ -51,12 +52,13 @@ function openObjeto(o) {
   o = o || {};
   const ej = o.ejemplo ? EJEMPLOS_ALIANZAS.find(e => e.id === o.ejemplo) : null;
   const magos = magosProyecto();
-  const g = { tipo: 'imbuido', objeto: '', mat: 1, tam: 1, talisman: false, abierto: false, usados: 0, previos: 0,
+  const g = { tipo: 'imbuido', objeto: '', mat: 1, tam: 1, talisman: false, comps: [], compSuma: false, abierto: false, usados: 0, previos: 0,
     tec: o.tec || '', forma: o.forma || '', base: null, guia: '', alc: 'Toque', dur: 'Momentáneo', obj: 'Individuo', comp: 0, compTxt: '',
     usos: 0, pen: 0, conc: false, restr: false, amb: false, vinc: false, temporal: 0, activacion: '',
-    fym: new Set(), similar: '', simMan: 0, otros: 0, ltMan: '', mtMan: '', n: '', desc: '',
+    fym: [], similar: '', simMan: 0, otros: 0, ltMan: '', mtMan: '', n: '', desc: '',
     mago: magos.some(m => m[0] === o.pjId) ? o.pjId : (magos[0] ? magos[0][0] : '') };
   if (ej) Object.assign(g, { objeto: ej.n, n: ej.n, desc: ej.desc.concat(ej.notas).join('\n\n'), comp: 0, compTxt: '', usos: 0, pen: 0, conc: false, amb: false }, ej.g);
+  g.fym = fymDe(g.fym);
   let ctx = g.mago ? contextoMago(g.mago) : null;
   let modo = load('obj:modo') === 'formulario' ? 'formulario' : 'pasos', paso = 0;
 
@@ -78,15 +80,18 @@ function openObjeto(o) {
   };
   const nivel = () => { const b = nivelEf(); return b == null ? null : b + mods().reduce((s, x) => s + x[1], 0); };
   const mt = () => (ctx ? ctx.mt : String(g.mtMan).trim() === '' ? null : num(g.mtMan));
-  const capacidad = () => (imbuido() && g.talisman && ctx ? ctx.tecMax + ctx.formaMax : MATERIALES[g.mat][1] * TAMANOS[g.tam][1]);
-  const fymLista = () => [...g.fym].map(k => { const [i, j] = k.split(':').map(Number); const e = FORMA_MATERIAL[i]; return [e[0], e[1][j][0], e[1][j][1]]; });
+  // (a compound item: opened with the sum of its parts or with the highest of them)
+  const partes = () => [[g.mat, g.tam]].concat(imbuido() ? g.comps : []).map(([m, t]) => MATERIALES[m][1] * TAMANOS[t][1]);
+  const compuesto = () => imbuido() && !g.talisman && g.comps.length > 0;
+  const capacidad = () => (imbuido() && g.talisman && ctx ? ctx.tecMax + ctx.formaMax : g.compSuma ? partes().reduce((s, x) => s + x, 0) : Math.max(...partes()));
+  const matTxt = () => (compuesto() ? 'compuesto: ' + [[g.mat, g.tam]].concat(g.comps).map(([m, t]) => MATERIALES[m][0].toLowerCase() + ' ' + TAMANOS[t][0].toLowerCase()).join(' + ') : MATERIALES[g.mat][0].toLowerCase() + ', ' + TAMANOS[g.tam][0].toLowerCase());
   const similares = () => (ctx ? ctx.hechizos.filter(s => s.tec === g.tec && s.forma === g.forma) : []);
   /* the Lab Total: { total, parts: [[label, value]] } */
   function lt() {
     const parts = [];
     if (ctx && g.tec && g.forma) ctx.lab(g.tec, g.forma).parts.forEach(p => parts.push(p));
     else if (!ctx && String(g.ltMan).trim() !== '') parts.push(['Total de Laboratorio escrito', num(g.ltMan)]);
-    const fs = fymLista().reduce((s, x) => s + x[1], 0), tope = mt();
+    const fs = g.fym.reduce((s, x) => s + x.b, 0), tope = mt();
     if (fs) parts.push(['forma y material' + (tope != null && fs > tope ? ' (' + fs + ', hasta su Teoría Mágica)' : ''), tope != null ? Math.min(fs, tope) : fs]);
     const sim = ctx ? similares().find(s => s.n === g.similar) : null, simM = sim ? Math.ceil(sim.nivel / 5) : ctx ? 0 : num(g.simMan);
     if (simM) parts.push(['hechizo similar' + (sim ? ' (' + sim.n + ')' : ''), simM]);
@@ -101,6 +106,7 @@ function openObjeto(o) {
     if (L == null || !T.hay) return out;
     const vis = Math.max(1, Math.ceil(L / 10)), tope = mt(), maxVis = tope != null ? tope * 2 : null, cap = capacidad(), fo = g.tec + ' o ' + g.forma;
     if (g.tipo === 'cargas') {
+      if (g.vinc) out.avisos.push('El mecanismo vinculado depende de otro efecto del mismo objeto, y uno con cargas solo tiene uno: hace falta un objeto imbuido.');
       if (T.total < L) out.avisos.push('El Total de Laboratorio (' + T.total + ') tiene que llegar al nivel del efecto (' + L + ').');
       else {
         out.cargas = Math.max(1, Math.ceil((T.total - L) / 5)); out.estaciones = 1;
@@ -109,6 +115,7 @@ function openObjeto(o) {
       return out;
     }
     out.vis = vis;
+    if (g.vinc && g.tipo === 'menor') out.avisos.push('El mecanismo vinculado depende de otro efecto del mismo objeto, y un encantamiento menor solo tiene uno: hace falta un objeto imbuido.');
     if (maxVis != null && vis > maxVis) out.avisos.push('El efecto pide ' + plural(vis, 'peón', 'peones') + ' de vis y en una estación solo puede usar ' + maxVis + ' (Teoría Mágica × 2).');
     if (g.tipo === 'menor') {
       if (vis > cap) out.avisos.push('El efecto pide ' + plural(vis, 'peón', 'peones') + ' de vis y en este objeto solo caben ' + cap + ' (' + MATERIALES[g.mat][0].toLowerCase() + ', ' + TAMANOS[g.tam][0].toLowerCase() + ').');
@@ -120,16 +127,17 @@ function openObjeto(o) {
     // invested device: prepare it (unless it already is), then instil the effect
     const libre = cap - g.usados;
     if (!g.abierto) {
-      if (g.talisman && ctx) out.lineas.push('Prepararlo como talismán: hasta ' + cap + ' peones de vis Vim (su Técnica más alta, ' + ctx.tecMax + ', + su Forma más alta, ' + ctx.formaMax + '); se puede preparar poco a poco, ' + (maxVis != null ? 'como mucho ' + maxVis + ' por estación' : 'por estaciones') + '.');
+      if (g.talisman && ctx) out.lineas.push('Prepararlo como talismán: hasta ' + cap + ' peones de vis Vim (su Técnica más alta, ' + ctx.tecMax + ', + su Forma más alta, ' + ctx.formaMax + '); se puede preparar poco a poco, ' + (maxVis != null ? 'como mucho ' + maxVis + ' por estación' : 'por estaciones') + '. Armonizarlo como talismán es otra estación, con cualquier Total.');
       else {
-        out.lineas.push('Prepararlo: una estación y ' + cap + ' peones de vis Vim (' + MATERIALES[g.mat][0].toLowerCase() + ', ' + MATERIALES[g.mat][1] + ' × ' + TAMANOS[g.tam][0].toLowerCase() + ', ' + TAMANOS[g.tam][1] + ').');
+        out.lineas.push('Prepararlo: una estación y ' + cap + ' peones de vis Vim (' + (compuesto() ? matTxt() + ': ' + (g.compSuma ? 'la suma de ' : 'el más alto de ') + partes().join(' y ') : MATERIALES[g.mat][0].toLowerCase() + ', ' + MATERIALES[g.mat][1] + ' × ' + TAMANOS[g.tam][0].toLowerCase() + ', ' + TAMANOS[g.tam][1]) + ').');
+        if (compuesto() && tope != null && g.comps.length + 1 > tope) out.avisos.push('Un objeto compuesto no puede tener más partes que la Teoría Mágica de quien lo prepara (' + tope + ').');
         if (maxVis != null && cap > maxVis) out.avisos.push('Prepararlo cuesta ' + cap + ' peones de Vim y en una estación solo puede usar ' + maxVis + ' (Teoría Mágica × 2): no puede prepararlo.');
       }
     }
     if (vis > libre) out.avisos.push('El efecto pide ' + plural(vis, 'peón', 'peones') + ' y al objeto le ' + (libre === 1 ? 'cabe 1 más' : 'caben ' + Math.max(0, libre) + ' más') + '.');
     if (T.total <= L) { out.avisos.push('El Total de Laboratorio (' + T.total + ') tiene que superar el nivel del efecto (' + L + ').'); return out; }
     const mult = TEMPORALES[g.temporal][1], pts = (T.total - L) * mult, est = Math.ceil(L / pts);
-    const prep = g.abierto ? 0 : g.talisman && ctx ? (maxVis ? Math.ceil(cap / maxVis) : 1) : 1;
+    const prep = g.abierto ? 0 : g.talisman && ctx ? (maxVis ? Math.ceil(cap / maxVis) : 1) + 1 : 1;
     out.estaciones = prep + est;
     out.lineas.push('Imbuir el efecto: ' + pts + ' puntos por estación (' + T.total + ' − ' + L + (mult > 1 ? ', × ' + mult + ' por ser temporal' : '') + '), ' + plural(est, 'estación', 'estaciones') + ' y ' + plural(vis, 'peón', 'peones') + ' de vis de ' + fo + ' (se gastan la primera).');
     out.lineas.push((prep ? 'En total, ' + plural(out.estaciones, 'estación', 'estaciones') + '. ' : '') + 'Le quedan ' + plural(Math.max(0, libre - vis), 'peón', 'peones') + ' de capacidad para otros efectos.');
@@ -159,7 +167,20 @@ function openObjeto(o) {
   const prIn = h('input', { type: 'number', min: '0', inputmode: 'numeric', value: '0', style: 'width:6em', 'aria-label': 'Efectos ya imbuidos que comparten Técnica o Forma' });
   prIn.addEventListener('input', () => { g.previos = Math.max(0, num(prIn.value)); drawRes(); });
   const capTxt = h('p', { class: 'fh' });
-  const soloImb = h('div', { class: 'fx' }, [
+  // its other parts, in a compound item
+  const compBox = h('div');
+  function drawComps() {
+    const opM = MATERIALES.map(([n, p], i) => [String(i), n + ' (' + p + ')']), opT = TAMANOS.map(([n, m], i) => [String(i), n + ' (×' + m + ')']);
+    const s = (L, v, on, l) => { const x = h('select', { 'aria-label': l }, L.map(([k, t]) => h('option', { value: k, text: t, selected: k === String(v) ? true : null }))); x.addEventListener('change', () => { on(num(x.value)); drawRes(); }); return x; };
+    const suma = h('input', { type: 'checkbox', checked: g.compSuma ? true : null });
+    suma.addEventListener('change', () => { g.compSuma = suma.checked; drawRes(); });
+    compBox.replaceChildren(...g.comps.map((c, i) => h('div', { class: 'gn-fila' }, [s(opM, c[0], v => { c[0] = v; }, 'Material de la parte ' + (i + 2)), s(opT, c[1], v => { c[1] = v; }, 'Tamaño de la parte ' + (i + 2)),
+      h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar la parte ' + (i + 2), onclick: () => { g.comps.splice(i, 1); if (!g.comps.length) g.compSuma = false; drawComps(); drawRes(); } }, '×')])),
+      h('button', { type: 'button', class: 'btn ghost', title: 'Una vara de madera con regatón de hierro y un cuarzo en la punta: todas sus partes dan sus bonos', onclick: () => { g.comps.push([4, 0]); drawComps(); drawRes(); } }, 'Añadir otra parte (objeto compuesto)'),
+      ...(g.comps.length ? [h('label', { class: 'chk' }, [suma, h('span', { text: 'Prepararlo con la suma de sus partes (si no, con la más alta). Se elige al prepararlo y no se cambia.' })])] : []));
+  }
+  drawComps();
+  const soloImb = h('div', { class: 'fx' }, [compBox,
     h('div', { class: 'gn-fila' }, [h('label', { class: 'chk', for: 'ob-tal' }, [talIn, h('span', { text: 'Es su talismán (+5 al encantarlo; cabe su Técnica más alta + su Forma más alta)' })])]),
     h('div', { class: 'gn-fila' }, [h('label', { class: 'chk', for: 'ob-ab' }, [abIn, h('span', { text: 'Ya está preparado (se le añade otro efecto)' })])]),
     h('div', { class: 'gn-fila' }, [h('label', null, [h('span', { class: 'fl', text: 'Peones que ya ocupan sus efectos' }), usIn]), h('label', null, [h('span', { class: 'fl', text: 'Efectos con la misma Técnica o Forma' }), prIn])])]);
@@ -264,40 +285,20 @@ function openObjeto(o) {
   const simConMago = h('label', null, [h('span', { class: 'fl', text: 'Hechizo similar que conoce (suma su magnitud)' }), simS]);
   const simSinMago = h('label', null, [h('span', { class: 'fl', text: 'Magnitud del hechizo similar que conoce' }), simIn]);
   // shape and material: a search over the table and a checkbox for each bonus that suits the effect
-  const fymQ = h('input', { type: 'search', placeholder: 'Buscar: varita, plata, fuego, protección…', 'aria-label': 'Buscar en la tabla de bonos por forma y material' });
-  const fymBox = h('div', { class: 'ob-fym' });
-  const fymSel = h('p', { class: 'fh' });
-  function drawFym() {
-    const w = norm(fymQ.value).split(/\s+/).filter(Boolean);
-    fymBox.replaceChildren();
-    let n = 0;
-    FORMA_MATERIAL.forEach(([obj, bs], i) => bs.forEach(([v, t], j) => {
-      const k = i + ':' + j, on = g.fym.has(k);
-      if (!on && (!w.length || !w.every(x => norm(obj + ' ' + t).includes(x)))) return;
-      if (!on && n >= 40) return;
-      if (!on) n++;
-      const c = h('input', { type: 'checkbox', checked: on ? true : null });
-      c.addEventListener('change', () => { if (c.checked) g.fym.add(k); else g.fym.delete(k); drawFym(); drawRes(); });
-      fymBox.appendChild(h('label', { class: 'chk' + (on ? ' on' : '') }, [c, h('span', null, [h('b', { text: obj + ' ' + sg(v) }), ' ' + t])]));
-    }));
-    if (!fymBox.children.length) fymBox.appendChild(h('p', { class: 'fh', text: w.length ? 'Nada en la tabla con esas palabras.' : '' }));
-    const l = fymLista(), s = l.reduce((a, x) => a + x[1], 0), tope = mt();
-    fymSel.textContent = l.length ? 'Elegidos: ' + l.map(x => x[0] + ' ' + sg(x[1]) + ' (' + x[2] + ')').join(', ') + ' = ' + sg(s) + (tope != null && s > tope ? '; cuenta ' + sg(tope) + ', su Teoría Mágica.' : '.') : 'Marca los bonos del objeto que encajan con el efecto: todos juntos, como mucho su Teoría Mágica.';
-  }
-  fymQ.addEventListener('input', drawFym);
+  const fymS = selectorFym({ lista: () => g.fym, tope: mt, objeto: () => g.objeto, cambia: () => drawRes() });
   const sLab = h('section', { class: 'gn-s' }, [h('h3', { text: 'Laboratorio' }),
     magoS ? h('label', null, [h('span', { class: 'fl', text: 'Mago que lo encanta' }), magoS]) : h('p', { class: 'fh', text: 'Sin una saga abierta con magos, escribe su Total de Laboratorio y su Teoría Mágica.' }),
     manual, manualNota,
-    h('span', { class: 'fl', text: 'Bonos por forma y material' }), fymQ, fymSel, fymBox,
+    h('span', { class: 'fl', text: 'Bonos por forma y material' }), fymS.el,
     h('div', { class: 'gn-fila' }, [simConMago, simSinMago, h('label', null, [h('span', { class: 'fl', text: 'Otros bonos' }), otIn])]),
-    h('p', { class: 'fh', text: 'Otros bonos: familiar, virtudes, ayudantes, especialidad de Teoría Mágica… Si el efecto imita un hechizo con requisitos, súmalos aquí.' })]);
+    h('p', { class: 'fh', text: 'Otros bonos: familiar, virtudes, ayudantes, la artesanía de un Verditius que lo fabrica, especialidad de Teoría Mágica… Si el efecto imita un hechizo con requisitos, súmalos aquí.' })]);
   function drawLab() {
     manual.hidden = manualNota.hidden = !!ctx;
     simConMago.hidden = !ctx; simSinMago.hidden = !!ctx;
     const L = similares();
     simS.replaceChildren(...[h('option', { value: '', text: L.length ? 'Ninguno' : ctx ? 'No conoce hechizos de ' + (g.tec && g.forma ? ABBR[g.tec] + ABBR[g.forma] : 'esa Técnica y Forma') : '—' })]
       .concat(L.map(s => h('option', { value: s.n, text: s.n + ' (' + ABBR[s.tec] + ABBR[s.forma] + ' ' + s.nivel + ', +' + Math.ceil(s.nivel / 5) + ')', selected: s.n === g.similar ? true : null }))));
-    drawFym();
+    fymS.draw();
   }
 
   /* ---------------------------------------------------------------- 5 Nombre y descripción */
@@ -321,7 +322,7 @@ function openObjeto(o) {
     const cap = capacidad();
     capTxt.textContent = cargas() ? 'Un objeto con cargas no guarda vis: sirve cualquier material y tamaño (su forma y material siguen dando bonos).'
       : imbuido() && g.talisman && ctx ? 'Como talismán, le caben ' + cap + ' peones (su Técnica más alta + su Forma más alta), sea cual sea el material.'
-        : 'Le caben ' + cap + ' peones de vis (' + MATERIALES[g.mat][1] + ' × ' + TAMANOS[g.tam][1] + ')' + (imbuido() ? ', que es lo que cuesta prepararlo, en vis Vim.' : ': el vis del efecto no puede pasar de ahí.');
+        : 'Le caben ' + cap + ' peones de vis (' + (compuesto() ? (g.compSuma ? 'la suma de ' : 'el más alto de ') + partes().join(' y ') : MATERIALES[g.mat][1] + ' × ' + TAMANOS[g.tam][1]) + ')' + (imbuido() ? ', que es lo que cuesta prepararlo, en vis Vim.' : ': el vis del efecto no puede pasar de ahí.');
     res.replaceChildren();
     if (!g.tec || !g.forma) { res.appendChild(h('p', { class: 'fh', text: 'Elige el tipo de objeto, la Técnica y la Forma del efecto para empezar.' })); ok(); return; }
     const b = nivelEf(), L = nivel(), M = mods();
@@ -341,7 +342,7 @@ function openObjeto(o) {
   function resumenTxt() {
     const L = nivel(), c = coste(), t = TIPOS.find(x => x[0] === g.tipo)[1];
     const ef = ABBR[g.tec] + ABBR[g.forma] + (L != null ? ' ' + L : '') + (!cargas() && FRECUENCIAS[g.usos][1] ? ', ' + FRECUENCIAS[g.usos][0].toLowerCase() : '');
-    const mat = cargas() ? '' : (imbuido() && g.talisman ? 'talismán' : MATERIALES[g.mat][0].toLowerCase() + ', ' + TAMANOS[g.tam][0].toLowerCase());
+    const mat = cargas() ? '' : (imbuido() && g.talisman ? 'talismán' : matTxt());
     const cuesta = cargas() ? (c.cargas ? plural(c.cargas, 'carga', 'cargas') + ', sin vis' : '') : [c.estaciones ? plural(c.estaciones, 'estación', 'estaciones') : '', imbuido() && !g.abierto ? (g.talisman && ctx ? 'hasta ' : '') + capacidad() + ' peones de Vim para prepararlo' : '', c.vis ? plural(c.vis, 'peón', 'peones') + ' de ' + g.tec + ' o ' + g.forma : ''].filter(Boolean).join(', ');
     return [t, mat, ef + (g.n.trim() ? ' (' + g.n.trim() + ')' : ''), cuesta].filter(Boolean).join(' · ');
   }
@@ -357,8 +358,8 @@ function openObjeto(o) {
     if (g.guia) x.efecto.guia = g.guia;
     if (g.activacion.trim()) x.efecto.activacion = g.activacion.trim();
     if (imbuido() && TEMPORALES[g.temporal][1] > 1) x.efecto.temporal = TEMPORALES[g.temporal][0];
-    const fy = fymLista();
-    if (fy.length) x.fym = fy.map(([o2, v, t]) => o2 + ' ' + sg(v) + ' ' + t);
+    if (compuesto()) x.compuesto = matTxt();
+    if (g.fym.length) x.fym = g.fym.map(fymTxt);
     if (g.desc.trim()) x.desc = g.desc.trim();
     if (c.avisos.length) x.avisos = c.avisos;
     return x;
@@ -376,7 +377,7 @@ function openObjeto(o) {
   const copia = h('button', { type: 'button', class: 'btn ghost' }, 'Copiar');
   const proy = magos.length ? h('button', { type: 'button', class: 'btn' }, 'Añadir a los proyectos del mago') : null;
   // the finished item, straight to the covenant's armoury (a saga open and who can write in it)
-  const arm = S.db && canWrite() ? h('button', { type: 'button', class: 'btn ghost', title: 'Lo guarda en la armería de la alianza como objeto mágico, con el nivel de su efecto' }, 'Añadir a la armería') : null;
+  const arm = S.db && canWrite() ? h('button', { type: 'button', class: 'btn ghost', title: 'Abre el editor de la armería con el objeto puesto: allí se dice si es un arma, un escudo o una armadura, y sus valores' }, 'Añadir a la armería') : null;
   const valido = () => !!(g.objeto.trim() && g.tec && g.forma && g.base != null);
   const pasoOk = i => (i === 0 ? !!g.objeto.trim() : i === 1 ? !!(g.tec && g.forma && g.base != null) : true);
   function ok() {
@@ -411,11 +412,9 @@ function openObjeto(o) {
     const x = diseno(), e = x.efecto;
     const nota = [(e.n && e.n !== x.n ? e.n + ': ' : '') + e.tec + ' ' + e.forma + ' ' + e.nivel + ' · Alcance ' + e.alc + ' · Duración ' + e.dur + ' · Objetivo ' + e.obj + (e.mods.length ? ' · ' + e.mods.join(', ') : '') + '.',
       ej ? '«Alianzas», pág. ' + ej.pag + '.' : '', (x.desc || '').split('\n')[0]].filter(Boolean).join(' ');
-    const out = { n: x.n, tipo: 'Objeto mágico', cant: 1, donde: 'En la armería', nota: nota.slice(0, 1500), nivel: e.nivel || 0 };
-    const ref = S.db.collection('armeria').doc();
-    arm.disabled = true;
-    const ok2 = await dbWrite(() => ref.set(stamp(out, true)), '«' + x.n + '» guardado en la armería');
-    if (ok2) { localPut('arm', ref.id, out); destello(arm, 'hechizo'); } else arm.disabled = false;
+    // (its editor, already filled in: whether it is a weapon, a shield or an armour, and its figures, are said there)
+    const [{ openArmEditor }, { claseDeNombre }] = await Promise.all([import('./saga/armeria.js'), import('./saga/actividades.js')]);
+    openArmEditor(null, Object.assign({ n: x.n, tipo: claseDeNombre(x.n), cant: 1, donde: 'En la armería', nota: nota.slice(0, 1500), nivel: e.nivel || 0 }, x.cargas ? { cargas: x.cargas } : {}), () => { arm.disabled = true; arm.title = 'Ya está en la armería'; destello(arm, 'hechizo'); });
   });
   copia.addEventListener('click', async () => {
     const x = diseno(), e = x.efecto;

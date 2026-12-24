@@ -339,7 +339,7 @@ function merge(ses, arc, st) {
     D.docs.push(alianzaWeb(s));
     node.children.unshift({ d: 'alianza-web' });
     node.glance = node.glance.concat([
-      { l: 'Vis en reserva', v: '0', href: 'alianza--propia--vis', live: 'vis' },
+      { l: 'Vis en reserva', v: '0', href: 'vis', live: 'vis' },
       { l: 'Tesorería (libras)', v: '0', href: 'alianza--propia--tesoreria', live: 'tes' }]);
   }
   D.tree = D.tree.concat([node]);

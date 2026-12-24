@@ -7,7 +7,7 @@ import { ARTS } from '../base.js';
 import { magnitudDe, permanentes } from './aegis.js';
 import { CAT_OF, S, SEASONS, tkey } from './state.js';
 import { toast } from './core.js';
-import { calendarioAlianza, curSeason, labDe, numv, sagaAura, sgn, sname, visAnual, visEstTxt } from './rules.js';
+import { ARM_MAGICOS, calendarioAlianza, curSeason, labDe, numv, sagaAura, sgn, sname, visAnual, visEstTxt } from './rules.js';
 
 /* ---------- the page */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -94,7 +94,7 @@ function abrir(titulo, hacer) {
 const PC_CATS = [['Biblioteca', /^(biblioteca|libros)/], ['Textos de Laboratorio', /^textos/], ['Vis', /^(vis|fuentes de vis|reservas de vis)/], ['Objetos Encantados', /^objetos/],
   ['Especialistas', /^especialistas/], ['Laboratorios', /^laboratorios?/], ['Dinero', /^(dinero|riqueza|tesor)/]];
 const minus = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const ARM_MAG = 'Objeto mágico', ARM_ARMAS = ['Arma', 'Armadura', 'Escudo', 'Munición'];
+const ARM_ARMAS = ['Arma', 'Armadura', 'Escudo', 'Munición'];
 const armeria = tipos => Object.keys(S.arm || {}).map(id => S.arm[id]).filter(x => x && x.n && tipos.includes(x.tipo || 'Otro')).sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
 
 async function hojasFicha() {
@@ -142,7 +142,7 @@ async function hojasFicha() {
   armeria(ARM_ARMAS).forEach(x => armas.push([x.n, '', '', String(x.cant == null || x.cant === '' ? 1 : x.cant), [x.tipo, x.donde, x.nota].filter(Boolean).join('; ')]));
   const p3 = tabla([['Tierras y Posesiones'], ['Notas (Localización, dimensiones, habitantes...)']], f.tierras.map(r => [r[0], [r[1], r[2] ? 'habitantes: ' + r[2] : '', r[3]].filter(Boolean).join('; ')]), 6)
     + tabla([['Objetos Mágicos'], ['Creador', 'm'], ['Año', 'n'], ['Artes', 'n'], ['Nv.', 'n'], ['A/D/O', 'n'], ['Usos', 'n'], ['Efectos y Descripción']],
-      armeria([ARM_MAG]).map(x => [x.n, '', '', '', x.nivel ? String(x.nivel) : '', '', '', [x.nota, x.donde && x.donde !== 'En la armería' ? 'Lo lleva ' + x.donde : ''].filter(Boolean).join(' ')]), 10)
+      armeria(ARM_MAGICOS).map(x => [x.n, '', '', '', x.nivel ? String(x.nivel) : '', '', '', [x.nota, x.donde && x.donde !== 'En la armería' ? 'Lo lleva ' + x.donde : ''].filter(Boolean).join(' ')]), 10)
     + tabla([['Objetos Mundanos'], ['Notas (Cantidad, descripción...)']], armeria(['Equipo', 'Otro']).map(x => [x.n, [numv(x.cant) > 1 ? x.cant + ' unidades' : '', x.donde, x.nota].filter(Boolean).join('; ')]), 8)
     + tabla([['Armas y Armaduras'], ['Puntos', 'n'], ['Coste', 'n'], ['Cantidad', 'n'], ['Notas']], armas, 8);
   // 4 of 4: the calendar and the money

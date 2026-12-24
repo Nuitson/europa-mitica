@@ -152,16 +152,17 @@ async function subir(file) {
 }
 
 /* a list as cards or as a table, as the reader chooses (it is remembered in this browser) */
-const vistaDe = () => (localStorage.getItem('em:bibvista') === 'tabla' ? 'tabla' : 'tarjetas');
-function conVista(content, tabla, tarjetas) {
+const vistaDe = clave => (localStorage.getItem(clave) === 'tabla' ? 'tabla' : 'tarjetas');
+function conVista(content, tabla, tarjetas, clave) {
+  const K = clave || 'em:bibvista';   // (the armoury keeps its own: armeria.js)
   const holder = h('div');
   const bT = h('button', { type: 'button', class: 'btn ghost' }, 'Tarjetas'), bB = h('button', { type: 'button', class: 'btn ghost' }, 'Tabla');
   const draw = () => {
-    const v = vistaDe();
+    const v = vistaDe(K);
     bT.setAttribute('aria-pressed', v === 'tarjetas' ? 'true' : 'false'); bB.setAttribute('aria-pressed', v === 'tabla' ? 'true' : 'false');
     holder.replaceChildren(v === 'tabla' ? tabla() : tarjetas());
   };
-  const pon = v => () => { try { localStorage.setItem('em:bibvista', v); } catch (e) { /* private mode */ } draw(); };
+  const pon = v => () => { try { localStorage.setItem(K, v); } catch (e) { /* private mode */ } draw(); };
   bT.addEventListener('click', pon('tarjetas')); bB.addEventListener('click', pon('tabla'));
   content.appendChild(h('div', { class: 'actions bk-vista', role: 'group', 'aria-label': 'Cómo ver la lista' }, [bT, bB]));
   content.appendChild(holder);
@@ -360,4 +361,4 @@ async function importar(doc, ops) {
   return writeEstado({ biblioteca: out }, null);
 }
 
-export { openEncEditor, viewBiblioteca };
+export { conVista, openEncEditor, viewBiblioteca };

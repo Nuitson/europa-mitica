@@ -11,7 +11,7 @@ import { abLvl, artLvl, calc, canWrite, curSeason, entriesOf, habLevel, labTotal
 import { estres } from './combate.js';
 import { edadEn, envDe } from './envejecimiento.js';
 import { anotaInformidad } from './informidad.js';
-import { FORMA_MATERIAL, MATERIALES, TAMANOS } from '../formamaterial.js';
+import { FORMA_MATERIAL, MATERIALES, REF_BASICO, TAMANOS } from '../formamaterial.js';
 import * as L from './labregla.js';
 import { txLabel, txList } from './library.js';
 import { ERRORES_TXT } from './bibliotecalibro.js';
@@ -387,7 +387,7 @@ function pTal(ctx) {
   }
   const entradas = () => FORMA_MATERIAL[el.o][1];
   const tipos = sel(FORMA_MATERIAL.map((x, i) => [i, x[0]]), 0, v => { el.o = Number(v); el.i = 0; efectos.replaceChildren(...opcs()); }, { 'aria-label': 'Forma o material del talismán' });
-  const opcs = () => entradas().map((e, i) => h('option', { value: String(i), text: '+' + e[0] + ' ' + e[1] }));
+  const opcs = () => entradas().map((e, i) => h('option', { value: String(i), text: '+' + e[0] + ' ' + e[1] + ' · ' + (e[2] || REF_BASICO) }));
   const efectos = h('select', { 'aria-label': 'Sintonización' }, opcs());
   efectos.addEventListener('change', () => { el.i = Number(efectos.value); });
   const add = h('button', { type: 'button', class: 'btn ghost' }, 'Añadir la sintonización');

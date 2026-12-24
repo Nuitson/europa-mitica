@@ -77,13 +77,13 @@ const num = (v, d) => { const n = Number(String(v == null ? '' : v).replace(',',
 const txt = v => String(v == null ? '' : v).trim();
 function equipoDe(pj) {
   const e = (pj && pj.equipo && typeof pj.equipo === 'object') ? pj.equipo : {};
-  const arma = w => ({ t: txt(w.t), n: txt(w.n), d: txt(w.d), hab: HABS.includes(w.hab) ? w.hab : 'Un arma', ini: num(w.ini), ata: num(w.ata), def: num(w.def),
+  const arma = w => conArsenal('arma', { t: txt(w.t), n: txt(w.n), d: txt(w.d), hab: HABS.includes(w.hab) ? w.hab : 'Un arma', ini: num(w.ini), ata: num(w.ata), def: num(w.def),
     dan: num(w.dan), alc: txt(w.alc), fue: w.fue == null || w.fue === '' ? null : num(w.fue), peso: num(w.peso), coste: txt(w.coste), ars: txt(w.ars) });
   const armas = (Array.isArray(e.armas) ? e.armas : []).filter(w => w && (txt(w.t) || txt(w.n))).slice(0, 8).map(arma);
-  const es = e.escudo && (txt(e.escudo.t) || txt(e.escudo.n)) ? { t: txt(e.escudo.t), n: txt(e.escudo.n), d: txt(e.escudo.d), def: num(e.escudo.def),
-    fue: e.escudo.fue == null || e.escudo.fue === '' ? null : num(e.escudo.fue), peso: num(e.escudo.peso), coste: txt(e.escudo.coste), ars: txt(e.escudo.ars) } : null;
-  const ar = e.armadura && (txt(e.armadura.t) || txt(e.armadura.n)) ? { t: txt(e.armadura.t), cob: e.armadura.cob === 'Completa' ? 'Completa' : 'Parcial',
-    n: txt(e.armadura.n), d: txt(e.armadura.d), mag: txt(e.armadura.mag), prot: num(e.armadura.prot), peso: num(e.armadura.peso), coste: txt(e.armadura.coste), ars: txt(e.armadura.ars) } : null;
+  const es = e.escudo && (txt(e.escudo.t) || txt(e.escudo.n)) ? conArsenal('escudo', { t: txt(e.escudo.t), n: txt(e.escudo.n), d: txt(e.escudo.d), def: num(e.escudo.def),
+    fue: e.escudo.fue == null || e.escudo.fue === '' ? null : num(e.escudo.fue), peso: num(e.escudo.peso), coste: txt(e.escudo.coste), ars: txt(e.escudo.ars) }) : null;
+  const ar = e.armadura && (txt(e.armadura.t) || txt(e.armadura.n)) ? conArsenal('armadura', { t: txt(e.armadura.t), cob: e.armadura.cob === 'Completa' ? 'Completa' : 'Parcial',
+    n: txt(e.armadura.n), d: txt(e.armadura.d), mag: txt(e.armadura.mag), prot: num(e.armadura.prot), peso: num(e.armadura.peso), coste: txt(e.armadura.coste), ars: txt(e.armadura.ars) }) : null;
   const ropa = {};
   ROPA.forEach(([k]) => { const r = (e.ropa && e.ropa[k]) || {}; ropa[k] = { p: txt(r.p), m: txt(r.m), c: txt(r.c), e: txt(r.e) }; });
   const mochila = (Array.isArray(e.mochila) ? e.mochila : []).filter(x => x && txt(x.n)).map(x => ({ n: txt(x.n), cant: Math.max(1, Math.round(num(x.cant, 1))), peso: num(x.peso), d: txt(x.d), ars: txt(x.ars) }));
@@ -133,7 +133,59 @@ const tInp = (v, lab, o) => h('input', Object.assign({ type: 'text', value: v ||
 /* ---------- the covenant's armoury (saga/covenant.js, armeria/{id}: n, tipo, cant, donde, nota): its weapons, shields,
    armour and things can be taken. A single one that was in the armoury (or nowhere) then says who carries it, and goes back
    when the character leaves it; a lot of them (cant > 1) keeps saying where they are */
-const ARS_TIPOS = { arma: ['Arma'], escudo: ['Escudo'], armadura: ['Armadura'], objeto: ['Objeto mágico', 'Equipo', 'Munición', 'Otro'] };
+const ARS_TIPOS = { arma: ['Arma', 'Arma mágica'], escudo: ['Escudo', 'Escudo mágico'], armadura: ['Armadura', 'Armadura mágica'], objeto: ['Objeto mágico', 'Objeto singular', 'Equipo', 'Munición', 'Otro'] };
+/* the figures of a weapon, shield or armour of the armoury (its editor, armeria.js): base, the mundane one it is (a name of the tables;
+   '' for one of its own), cob, the armour's coverage, and st, its figures: the basic ones of the table or better. Whoever equips it has
+   them: they are read from the armoury (conArsenal), so a change there reaches the sheet; the sheet keeps a copy in case the piece goes */
+const claseArs = tipo => ['arma', 'escudo', 'armadura'].find(k => ARS_TIPOS[k].includes(tipo)) || '';
+const CAMPOS_ST = { arma: [['hab', 'Habilidad'], ['ini', 'Iniciativa'], ['ata', 'Ataque'], ['def', 'Defensa'], ['dan', 'Daño'], ['alc', 'Alcance'], ['fue', 'Fuerza'], ['peso', 'Carga']],
+  escudo: [['def', 'Defensa'], ['fue', 'Fuerza'], ['peso', 'Carga']], armadura: [['prot', 'Protección'], ['peso', 'Carga']] };
+// the choices of each kind: [title of the group ('' for the main table), names]
+const LOM_T = 'Lords of Men (nombres del libro, en inglés)';
+const basesArs = clase => ({ arma: [['', ARMAS], [LOM_T, ARMAS_X]], escudo: [['', ESCUDOS], [LOM_T, ESCUDOS_X]], armadura: [['', ARMADURAS], [LOM_T, CUERPOS_LOM]] }[clase] || []).map(([t, L]) => [t, L.map(r => r[0])]);
+/* the basic figures of a mundane one, or null if it is in no table; cob, the coverage asked of an armour (→ the one there is) */
+function stBase(clase, base, cob) {
+  if (clase === 'arma') { const r = ARMAS_TODAS.find(x => x[0] === base); return r ? { hab: r[1], ini: r[2], ata: r[3], def: r[4], dan: r[5], alc: String(r[6]), fue: r[7] == null ? null : r[7], peso: r[8], coste: r[9] } : null; }
+  if (clase === 'escudo') { const r = ESCUDOS_TODOS.find(x => x[0] === base); return r ? { def: r[1], fue: r[2] == null ? null : r[2], peso: r[3], coste: r[4] } : null; }
+  if (clase !== 'armadura') return null;
+  const r = ARMADURAS.find(x => x[0] === base), full = !!r && cob === 'Completa' && r[3] != null;
+  if (r) return { prot: full ? r[3] : r[1], peso: full ? r[4] : r[2], coste: r[5], cob: full ? 'Completa' : 'Parcial', cobs: r[3] != null ? 2 : 1 };
+  const c = CUERPOS_LOM.find(x => x[0] === base);
+  return c ? { prot: arriba(c[1]), peso: arriba(c[2]), coste: '', cob: c[3] ? 'Completa' : 'Parcial', cobs: 1 } : null;
+}
+/* the figures of a piece of the armoury, clean; null if nobody has said them */
+function stDe(x) {
+  const clase = x ? claseArs(x.tipo) : '', s = x && x.st;
+  if (!clase || !s || typeof s !== 'object') return null;
+  const o = {};
+  CAMPOS_ST[clase].forEach(([k]) => { o[k] = k === 'hab' ? (HABS.includes(s.hab) ? s.hab : 'Un arma') : k === 'alc' ? txt(s.alc) : k === 'fue' ? (s.fue == null || txt(s.fue) === '' ? null : num(s.fue)) : k === 'peso' || k === 'prot' ? Math.max(0, num(s[k])) : num(s[k]); });
+  return o;
+}
+const stArsenal = (k, clase) => { const x = k && S.arm && S.arm[k]; return x && claseArs(x.tipo) === clase ? stDe(x) : null; };
+function conArsenal(clase, w) {
+  const st = stArsenal(w.ars, clase);
+  if (!st) return w;
+  const x = S.arm[w.ars], b = stBase(clase, x.base, x.cob);
+  // (a body of «Lords of Men» is not in the select of armours: its name is the piece's)
+  Object.assign(w, st, { t: b && !(clase === 'armadura' && !ARMADURAS.some(r => r[0] === x.base)) ? x.base : '', n: w.n || txt(x.n), coste: b ? b.coste : '' });
+  if (clase === 'armadura') w.cob = x.cob === 'Completa' ? 'Completa' : 'Parcial';
+  return w;
+}
+/* in the windows of the sheet: a piece whose figures the armoury says fills them and they are not changed here (ctls: its controls; llena
+   puts the figures); returns whether it had them */
+function fijaArsenal(aSel, clase, ctls, llena) {
+  if (!aSel) return;
+  const nota = h('p', { class: 'fh', role: 'status' });
+  const ve = () => {
+    const w = stArsenal(aSel.value, clase) ? conArsenal(clase, { ars: aSel.value, n: '' }) : null;
+    if (w) llena(w);
+    ctls.forEach(c => { c.disabled = !!w; });
+    nota.textContent = w ? 'Sus valores son los que tiene en la armería: se cambian allí, en «Editar».' : '';
+  };
+  aSel.addEventListener('change', ve);
+  ve();
+  return nota;
+}
 const enArmeria = d => !txt(d) || /^en la armer/i.test(txt(d));
 const cantArs = x => (x.cant === '' || x.cant == null ? 1 : numv(x.cant));
 function arsenalSel(clase, cur, onPick) {
@@ -228,12 +280,16 @@ function openArma(id, eq, i, re) {
     coste.textContent = 'Coste: ' + r[9];
     notaT.textContent = NOTA_ARMA[r[0]] || '';
   });
+  const fijo = fijaArsenal(aSel, 'arma', [tSel, hSel].concat(Object.values(I)), v => {
+    tSel.value = v.t; hSel.value = v.hab; ['ini', 'ata', 'def', 'dan', 'alc', 'peso'].forEach(k => { I[k].value = v[k]; }); I.fue.value = v.fue == null ? '' : v.fue;
+    coste.textContent = v.coste ? 'Coste: ' + v.coste : ''; notaT.textContent = NOTA_ARMA[v.t] || '';
+  });
   const go = i == null ? h('button', { type: 'button', class: 'btn' }, 'Añadir') : null;
   const del = i == null ? null : h('button', { type: 'button', class: 'btn ghost' }, 'Quitar');
   let auto = null;
   if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
   const close = openModal(i == null ? 'Nueva arma' : 'Arma: ' + (w.n || w.t), [
-    aSel ? field('Del arsenal de la alianza', aSel, 'Sus valores salen de la tabla si el nombre es de una (espada larga, lanza…); si no, ponlos a mano.') : null,
+    aSel ? field('Del arsenal de la alianza', aSel, 'Trae los valores que tenga en la armería; si allí no los tiene, los de la tabla cuando el nombre es de una (espada larga, lanza…).') : null, fijo,
     h('div', { class: 'fld-row' }, [field('Arma', tSel), field('Nombre propio', nIn)]),
     h('div', { class: 'eq-stats-in' }, [field('Habilidad', hSel), field('Iniciativa', I.ini), field('Ataque', I.ata), field('Defensa', I.def), field('Daño', I.dan),
       field('Alcance', I.alc), field('Fuerza', I.fue), field('Carga', I.peso)]), coste, notaT,
@@ -284,11 +340,12 @@ function openEscudo(id, eq, re) {
     const r = deTabla(ESCUDOS, x.n);
     if (r) { tSel.value = r[0]; tSel.dispatchEvent(new Event('change')); }
   });
+  const fijo = fijaArsenal(aSel, 'escudo', [tSel].concat(Object.values(I)), v => { tSel.value = v.t; I.def.value = v.def; I.fue.value = v.fue == null ? '' : v.fue; I.peso.value = v.peso; });
   const go = eq.escudo ? null : h('button', { type: 'button', class: 'btn' }, 'Añadir');
   const del = eq.escudo ? h('button', { type: 'button', class: 'btn ghost' }, 'Sin escudo') : null;
   let auto = null;
   if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
-  const close = openModal('Escudo', [aSel ? field('Del arsenal de la alianza', aSel) : null, h('div', { class: 'fld-row' }, [field('Escudo', tSel), field('Nombre propio', nIn)]),
+  const close = openModal('Escudo', [aSel ? field('Del arsenal de la alianza', aSel) : null, fijo, h('div', { class: 'fld-row' }, [field('Escudo', tSel), field('Nombre propio', nIn)]),
     h('div', { class: 'eq-stats-in' }, [field('Defensa', I.def), field('Fuerza', I.fue), field('Carga', I.peso)]),
     h('p', { class: 'fh', text: 'Su Defensa se suma con la habilidad Un arma.' }), field('Descripción', dIn)],
   [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, eq.escudo ? 'Cerrar' : 'Cancelar')].filter(Boolean), () => (auto ? auto.alCerrar() : ''));
@@ -360,11 +417,12 @@ function openArmadura(id, eq, re) {
     const r = deTabla(ARMADURAS, x.n.replace(/\b(cota|armadura) de malla\b/i, 'Cota de malla'));
     if (r) { tSel.value = r[0]; fill(); }
   });
+  const fijo = fijaArsenal(aSel, 'armadura', [tSel, cSel, lomCuerpo, lomSob, lomYel].concat(Object.values(I)), v => { tSel.value = v.t; cSel.value = v.cob; I.prot.value = v.prot; I.peso.value = v.peso; });
   const go = eq.armadura ? null : h('button', { type: 'button', class: 'btn' }, 'Añadir');
   const del = eq.armadura ? h('button', { type: 'button', class: 'btn ghost' }, 'Sin armadura') : null;
   let auto = null;
   if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
-  const close = openModal('Armadura', [aSel ? field('Del arsenal de la alianza', aSel) : null, h('div', { class: 'fld-row' }, [field('Armadura', tSel), field('Cobertura', cSel)]),
+  const close = openModal('Armadura', [aSel ? field('Del arsenal de la alianza', aSel) : null, fijo, h('div', { class: 'fld-row' }, [field('Armadura', tSel), field('Cobertura', cSel)]),
     h('div', { class: 'eq-stats-in' }, [field('Protección', I.prot), field('Carga', I.peso)]),
     h('p', { class: 'fh', text: 'El acolchado y el cuero endurecido solo existen como armadura parcial.' }),
     h('details', { class: 'cr-card', open: w.t === '' && /Lords of Men/.test(w.d) ? true : null }, [h('summary', null, h('b', { text: 'Armadura de «Lords of Men»: cuerpo, sobrevesta y yelmo' })),
@@ -695,4 +753,4 @@ function equipoDeLibro(texto, armas) {
   return limpio(eq);
 }
 
-export { ARMAS, ESCUDOS, ARMADURAS, combate, equipoDe, equipoDeLibro, ropaTxt, viewEquipo };
+export { ARMAS, ESCUDOS, ARMADURAS, basesArs, CAMPOS_ST, claseArs, HABS, stBase, stDe, combate, equipoDe, equipoDeLibro, ropaTxt, viewEquipo };

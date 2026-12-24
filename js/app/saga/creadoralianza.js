@@ -10,7 +10,7 @@ import { lista } from './filtros.js';
 import { arteDeTexto } from './imagenarte.js';
 import { ABBR, apaga, artOf, artVar, ARTS, ARTS_F, ARTS_T, h, norm, R } from '../base.js';
 import { S } from './state.js';
-import { AURA_TIPOS, canWrite, curSeason, isRitual, newId, numv, reservaVis, visAnual } from './rules.js';
+import { AURA_TIPOS, canWrite, curSeason, esMagico as objMagico, isRitual, newId, numv, reservaVis, visAnual } from './rules.js';
 import { confirmButton, confirmar, dbWrite, falta, field as campo, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
 import { auraCtx, usaAjena } from './alianzactx.js';
@@ -1204,7 +1204,7 @@ async function abrirCreador(opts) {
       ids => ids.forEach(k => { const x = fuentes.find(y => y[0] === k)[1]; ponFila('Vis', { ref: 'visf:' + k, nombre: [x.n, x.arte].filter(Boolean).join(', '), dato: 'f' + Math.round(numv(x.peones)) }); }));
   }
   function asignaObjeto() {
-    const cand = Object.keys(S.arm || {}).filter(i => S.arm[i] && S.arm[i].tipo === 'Objeto mágico' && !tieneRef('armeria:' + i))
+    const cand = Object.keys(S.arm || {}).filter(i => objMagico(S.arm[i]) && !tieneRef('armeria:' + i))
       .map(i => [i, S.arm[i].n || 'Sin nombre', numv(S.arm[i].nivel) ? 'efectos de nivel ' + numv(S.arm[i].nivel) + ', ' + ptsObj(S.arm[i].nivel) + ' puntos' : 'sin nivel de efectos (0 puntos)']);
     eligeVarios('Asignar objetos encantados de la web', 'Los objetos mágicos de la armería de la web.', cand, 'No hay objetos mágicos en la armería que no estén ya en esta alianza.',
       ids => ids.forEach(i => filaObjeto({ n: S.arm[i].n, nivel: numv(S.arm[i].nivel) }, i)));

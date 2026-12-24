@@ -2638,6 +2638,11 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .ob-fym { display: grid; gap: 2px; max-height: 220px; overflow-y: auto; border: 1px solid var(--rule-2); border-radius: 6px; padding: 6px 10px; background: var(--card); }
 .gn-s .ob-fym label.chk { font-size: 15px; }
 .ob-fym label.on b { color: var(--blood-ink); }
+.fym { display: grid; gap: 6px; }
+.fym-f { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.fym-f > label { flex: 1 1 auto; min-width: 0; }
+.fym-ref { flex: none; max-width: 45%; text-align: right; color: var(--ink-3, inherit); }
+.ob-vis { align-items: center; }
 .gn-proy { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .gn-proy select { font: 400 15px/1.3 var(--f-body); color: var(--ink); background: var(--card); border: 1px solid var(--rule-2); border-radius: 6px; padding: 6px 8px; max-width: 16em; }
 .gn-niv { display: flex; gap: 12px; align-items: baseline; }
@@ -2662,6 +2667,8 @@ td.mx-go:hover { outline: 2px solid var(--blood-ink); outline-offset: -2px; }
 .env-h { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin-bottom: 6px; }
 .env-row .fld-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .pasar-pend { margin: 4px 0; }
+.pasar-uso { margin: 0 0 6px 28px; }
+.pasar-uso select { max-width: 100%; }
 .pasar-mov { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; cursor: pointer; }
 .pasar-tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; opacity: .7; min-width: 5.5em; }
 .obj-card { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--card); }
@@ -2883,6 +2890,7 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .bk-mark { font: 700 10px/1 var(--f-body, inherit); letter-spacing: .06em; padding: 3px 6px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); border: 1px solid var(--rule); }
 .bk-mark.mal { color: var(--gold); border-color: var(--gold); }
 .bk-title { margin: 0; font: 600 17px/1.25 var(--f-head, inherit); color: var(--ink); }
+.bk-title:has(+ .bk-foot) { padding-bottom: 6px; }
 .bk-desc { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .bk-foot { display: flex; align-items: center; gap: 9px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--rule); }
 .bk-avatar { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 10px/1 var(--f-body, inherit); background: var(--lav); color: var(--lav-ink); }

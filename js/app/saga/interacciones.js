@@ -11,7 +11,7 @@
 import { ARTS, h, norm } from '../base.js';
 import { S, SEASONS } from './state.js';
 import { dbWrite, falta, field, inp, localDel, localPut, openModal, sagaChanged, seasonPicker, sel, stamp, toast } from './core.js';
-import { canWrite, curSeason, numv } from './rules.js';
+import { canWrite, curSeason, esMagico, numv } from './rules.js';
 import { contabilidad } from './seasons.js';
 import { libroDoc, libroLabel, precioLibro } from './libros.js';
 import { retratoDe } from './imagenes.js';
@@ -172,7 +172,7 @@ function limpiaLibro(x) {
 function openObjeto(c, f, guarda, propia, compra) {
   const rec = recDe(c);
   const suyos = (rec.objetos || []).map(o => ['k:' + o.k, o.n + (numv(o.nivel) ? ' (efectos de nivel ' + numv(o.nivel) + ')' : '')]).concat([['otro', 'Otro objeto (escríbelo)']]);
-  const nuestros = Object.keys(S.arm || {}).filter(id => S.arm[id] && S.arm[id].tipo === 'Objeto mágico').map(id => [id, (S.arm[id].n || 'Sin nombre') + (numv(S.arm[id].nivel) ? ' (efectos de nivel ' + numv(S.arm[id].nivel) + ')' : '')])
+  const nuestros = Object.keys(S.arm || {}).filter(id => esMagico(S.arm[id])).map(id => [id, (S.arm[id].n || 'Sin nombre') + (numv(S.arm[id].nivel) ? ' (efectos de nivel ' + numv(S.arm[id].nivel) + ')' : '')])
     .sort((a, b) => a[1].localeCompare(b[1], 'es'));
   const L = compra ? suyos : nuestros;
   if (!L.length) { toast('La armería de ' + propia + ' no tiene objetos mágicos.'); return; }
