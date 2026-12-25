@@ -122,7 +122,7 @@
   {"n": "τελετές ερμής", "tema": "Con. mágico", "tipo": "Summa", "autor": "??", "idioma": "Código", "hoja": "Summas", "o": "duxmollis", "como": "Con. Mágico", "nivel": 6, "calidad": 9},
   {"n": "Putredine", "tema": "Perdo", "tipo": "Summa", "autor": "Theophylaktos Ex Miscellanea", "idioma": "Latín", "hoja": "Summas", "o": "duxmollis", "nivel": 10, "calidad": 9},
   {"n": "Auster", "tema": "Auram", "tipo": "Summa", "autor": "Panettotelius ex Bonisagus", "idioma": "Latín", "hoja": "Summas", "o": "duxmollis", "nivel": 10, "calidad": 9},
-  {"n": "Prædictas Fatales silvam", "tema": "Conocimiento de la Casa Merinita", "tipo": "Summa", "autor": "Eirene ex Miscellanea", "idioma": "Latín", "hoja": "Summas", "o": "duxmollis", "como": "Con. Merinita", "nivel": 3, "calidad": 9},
+  {"n": "Prædictas Fatales silvam", "tema": "Conocimiento de la Casa Merinita", "tipo": "Summa", "autor": "Eirene ex Miscellanea", "idioma": "Latín", "hoja": "Summas", "o": "duxmollis", "como": "Merinita", "nivel": 3, "calidad": 9},
   {"n": "Libri Folia", "tema": "Herbam", "tipo": "Summa", "autor": "Antonius ex Merinita", "idioma": "Latín", "hoja": "Summas", "o": "duxmollis", "nivel": 10, "calidad": 9},
   {"n": "Voluntatem domini ad", "tema": "Rego", "tipo": "Summa", "autor": "Xerzas ex Bonisagus", "idioma": "Latín", "hoja": "Summas", "o": "duxmollis", "nivel": 5, "calidad": 9},
   {"n": "Et qui naturam magicam habet", "tema": "Vim", "tipo": "Summa", "autor": "Pia ex Tytalus", "idioma": "Latín", "hoja": "Summas", "o": "duxmollis", "nivel": 11, "calidad": 9},

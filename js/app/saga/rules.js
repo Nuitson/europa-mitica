@@ -1,7 +1,7 @@
 /* Reglas de ArM5 para las fichas: formas, heridas y fatiga, totales de hechizos y experiencia. */
 import { artOf, ARTS, ARTS_T, DATA, DOCS, h, load, R, store, toNum } from '../base.js';
 import { page } from '../views.js';
-import { CAT_OF, catLengua, KEYP, S, SEASONS, tkey } from './state.js';
+import { CASAS, CAT_OF, catLengua, KEYP, S, SEASONS, tkey } from './state.js';
 import { dbWrite, localPut, stamp } from './core.js';
 import { ledger, shHead } from './characters.js';
 import { AFIN_POR, magiaFx, vdEffects, vdLabel, vdNest } from '../creation/rules.js';
@@ -311,7 +311,9 @@ function entriesOf(id) {
   }
   return (IDX_PJ.get(id) || []).map(k => Object.assign({ _id: k }, S.av[k])).sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
 }
-function guessCat(name) { return CAT_OF[tkey(name)] || catLengua(name) || 'Otras'; }
+/* (the lore of a House goes by the House's name, «Merinita», «Criamon»: an Organization Lore) */
+const LORE_CASAS = new Set(CASAS.map(tkey));
+function guessCat(name) { return CAT_OF[tkey(name)] || catLengua(name) || (LORE_CASAS.has(tkey(name)) ? 'Conocimientos de Organización' : 'Otras'); }
 /* starting xp + every season's allocation → totals per Art, Ability and Warping */
 /* Affinity (ArM5): creation xp in that Ability or Art rises by half, rounded up; season entries store it already applied */
 const afXp = (b, on) => { const m = on === true ? 1.5 : Number(on) || 1; return m > 1 ? Math.ceil(b * m) : b; };
@@ -388,7 +390,8 @@ const HAB_ALIAS = { 'sabiduria-enigmatica': 'sab-enigmatica', 'sab-enigmatica': 
    a character made from a book's sheet (Bestiary: «Completar la ficha») gets the standard one, so what looks it up by name finds it */
 const HAB_CANON = { 'conocimiento-del-poder-infernal': 'Con. infernal', 'conocimiento-infernal': 'Con. infernal', 'conocimiento-magico': 'Con. mágico', 'conocimiento-divino': 'Con. divino', 'conocimiento-del-dominio': 'Con. divino',
   'conocimiento-del-poder-divino': 'Con. divino', 'conocimiento-feerico': 'Con. feérico', 'conocimiento-del-poder-feerico': 'Con. feérico', 'derecho-civil-y-canonico': 'Ley civil y canónica', 'philosophiae': 'Filosofía',
-  'conocimiento-de-la-iglesia': 'Iglesia', 'conocimiento-de-la-orden-de-hermes': 'Orden de Hermes', 'clarividencia': 'Segunda vista', 'sabiduria-enigmatica': 'Sab. Enigmática', 'parma-magica': 'Parma Mágica' };
+  'conocimiento-de-la-iglesia': 'Iglesia', 'conocimiento-de-la-orden-de-hermes': 'Orden de Hermes', 'clarividencia': 'Segunda vista', 'sabiduria-enigmatica': 'Sab. Enigmática', 'parma-magica': 'Parma Mágica',
+  'conocimiento-de-la-casa-merinita': 'Merinita', 'conocimiento-de-organizacion-merinita': 'Merinita', 'con-merinita': 'Merinita' };
 // (the book's «Artes Liberales (corrupta)»: the Flaw «Habilidades corruptas» says it, the name stays the Ability's)
 const habCanon = n => { const t = String(n || '').replace(/\s*\((?:corrupta|corrupto)\)\s*$/i, '').trim(); return HAB_CANON[tkey(t)] || t; };
 function habLevel(c, name) { const k = tkey(name), kc = tkey(habCanon(name)), hb = c.hab.find(x => tkey(x.n) === k) || c.hab.find(x => HAB_ALIAS[k] && tkey(x.n) === HAB_ALIAS[k]) || c.hab.find(x => tkey(habCanon(x.n)) === kc); return (hb ? abLvl(hb.xp) : 0) + manaHab(c, name); }
