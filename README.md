@@ -494,7 +494,7 @@ Si al importar una copia grande falla, sube `post_max_size` en el Selector PHP.
 
 ## Probarla en local
 
-La página no funciona abriendo `index.html` con doble clic (`file://`): necesita el servidor PHP. En local se usa SQLite, así que **no hace falta instalar MySQL** (en el hosting se usa MySQL; el código es el mismo). Sobre los datos: ver «La base de datos compartida en git».
+La página no funciona abriendo `index.html` con doble clic (`file://`): necesita el servidor PHP. En local se usa SQLite, así que **no hace falta instalar MySQL** (en el hosting se usa MySQL; el código es el mismo). Sobre los datos: ver «La base de datos local».
 
 `servir.ps1` arranca el servidor con `router-local.php`, que cierra las mismas puertas que el `.htaccess` de la web (la base de datos `datos/`, `CLAUDE.md`, `api/lib.php`, `api/config.php`, `.git`): en local tampoco se sirven.
 
@@ -525,7 +525,7 @@ return [
 ];
 ```
 
-La base de datos del equipo ya trae las cuentas y sagas que haya (ver «La base de datos compartida en git»). Si todavía no tienes cuenta, créala en la entrada («Crear una cuenta»); para entrar en una saga, pide al máster su enlace de invitación (o dale tu usuario para que te añada). Si necesitas empezar de cero (por ejemplo, para pruebas), borra `datos/europa.sqlite`: se crea vacía en la primera petición; la primera cuenta que registres podrá crear sagas.
+La base de datos local empieza vacía (ver «La base de datos local»). Si todavía no tienes cuenta, créala en la entrada («Crear una cuenta»); para entrar en una saga, pide al máster su enlace de invitación (o dale tu usuario para que te añada). Si necesitas empezar de cero (por ejemplo, para pruebas), borra `datos/europa.sqlite`: se crea vacía en la primera petición; la primera cuenta que registres podrá crear sagas.
 
 En local no hay servidor de correo: con el modo `archivo` de arriba, «He olvidado mi contraseña» no envía nada, sino que escribe el mensaje (con el enlace) en `datos/correo.log`, que git ignora.
 
@@ -533,13 +533,9 @@ En local no hay servidor de correo: con el modo `archivo` de arriba, «He olvida
 
 **Si falla:** el registro de errores de PHP sale en la terminal donde corre `php -S`. Si la web dice que a PHP le faltan extensiones (o el error es «could not find driver»), no estás arrancándola con `servir.bat` (paso 2).
 
-## La base de datos compartida en git
+## La base de datos local
 
-Para que todos tengamos los mismos datos, **la base de datos de local viaja en el repositorio**: es el archivo `datos/europa.sqlite` (SQLite, un único archivo con las cuentas, las sagas, los personajes, las estaciones y los retratos). Por eso el repositorio tiene que ser **privado**: dentro van los datos de la partida, los correos de los usuarios, los hashes de sus contraseñas y la clave con que se firman las sesiones. Quien tenga acceso al repo puede ver todo eso, y con la clave de las sesiones, hacerse pasar por cualquier cuenta.
-
-En el trabajo diario **no se sube**: los commits llevan solo el código (ver «Forma de trabajar»). Solo se sube si se decide expresamente compartir los datos.
-
-**Un solo archivo no se puede fusionar.** Git no sabe mezclar dos versiones de un `.sqlite`: si se comparte, avisaos antes, haced `pull` justo antes de tocar datos y `push` justo al acabar. Cada versión que se sube pesa casi lo que la base de datos entera, así que el repositorio crece con cada una.
+La base de datos de local es el archivo `datos/europa.sqlite` (SQLite, un único archivo con las cuentas, las sagas, los personajes, las estaciones y los retratos). **No va en git** (está en `.gitignore`) y no se sube nunca: lleva los correos de los usuarios, los hashes de sus contraseñas y la clave con que se firman las sesiones. Cada uno tiene la suya; si no existe, se crea vacía en la primera petición.
 
 Dos precauciones:
 
@@ -568,7 +564,7 @@ Las normas completas están en `CLAUDE.md`. En resumen:
 
 **Para que todo encaje**
 
-- **Sin datos:** `datos/europa.sqlite` no va en los commits, y no descartes sus cambios (*Discard changes*): son los datos de tu saga local. Los de verdad están en el dominio; para probar con ellos, descarga una copia en la pantalla del máster del dominio e impórtala en tu web local.
+- **Sin datos:** `datos/europa.sqlite` no está en git: son los datos de tu saga local. Los de verdad están en el dominio; para probar con ellos, descarga una copia en la pantalla del máster del dominio e impórtala en tu web local.
 - **Sin contraseñas:** nunca `api/config.php` (git ya lo ignora) ni claves en el código.
 - Si cambias archivos de la web, sube la versión de `CACHE` en `sw.js`; si añades un módulo, enlázalo en `index.html` y en `FILES` de `sw.js` (ver «Archivos»).
 

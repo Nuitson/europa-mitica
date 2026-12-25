@@ -19,7 +19,8 @@ Seguir siempre estas normas. Detalles de la web en `README.md`.
 
 ## Qué no se toca
 
-- `datos/europa.sqlite` (la base de datos local) e `iniciar-servidor.vbs` **no se incluyen en los commits** salvo que se pida. No descartes sus cambios (*Discard changes* en Fork): son los datos de la saga local.
+- `datos/europa.sqlite` (la base de datos local) está fuera de git (`.gitignore`) y **no se sube nunca**: lleva correos y contraseñas cifradas. No la borres: son los datos de la saga local.
+- `iniciar-servidor.vbs` **no se incluye en los commits** salvo que se pida.
 - `api/config.php`, contraseñas y claves nunca van a git.
 - No se cambian datos de personajes sin que lo decida el usuario. Las pruebas se hacen en la saga de prueba «Arazas 2.1», nunca en la Saga de Arazas, y se borran al terminar.
 
