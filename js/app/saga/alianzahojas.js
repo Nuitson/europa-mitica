@@ -431,7 +431,10 @@ function personaDe(g, pid, pj) {
   const v = (pj.virtudes || []).map(x => norm(x.n || '')).join(' | ');
   const p = { g: g, n: pj.nombre || 'Sin nombre', pj: pid, nac: parseInt(pj.nacimiento, 10) || '' };
   if (pj.genero === 'f' || pj.genero === 'm') p.gen = pj.genero === 'f' ? 'Mujer' : 'Hombre';
-  if (g === 'consejo') { p.ocu = 'Magus' + (pj.casa ? ' de ' + pj.casa : ''); p.don = /don silencioso/.test(v) ? 'Silencioso' : /don estridente/.test(v) ? 'Estridente' : 'Estándar'; }
+  if (g === 'consejo' || g === 'aprendices') {
+    p.ocu = g === 'consejo' ? 'Magus' + (pj.casa ? ' de ' + pj.casa : '') : 'Aprendiz' + (pj.casa ? ' (' + pj.casa + ')' : '');
+    p.don = /don silencioso/.test(v) ? 'Silencioso' : /don estridente/.test(v) ? 'Estridente' : 'Estándar';
+  }
   else if (g === 'animales') p.ocu = 'Ser mágico' + (pj.concepto ? ': ' + pj.concepto : '');
   else p.ocu = pj.concepto || pj.tipo || '';
   return p;

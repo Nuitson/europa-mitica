@@ -590,7 +590,7 @@ async function abrirCreador(opts) {
     usaAjena(id);
     const g = fichaDe(id);
     lista.forEach(([pid, pj]) => {
-      const p = personaDe(k === 'turba' && ES_GROG.has(rol) ? rol : k, pid, pj);
+      const p = personaDe(k === 'turba' && ES_GROG.has(rol) ? rol : k === 'consejo' && pj.tipo === 'Aprendiz' ? 'aprendices' : k, pid, pj);
       if (k === 'companeros' && rol) p.rol = rol;
       g.hab.personas.push(p);
       if (numv(pc) > 0 && esEsp(p)) ponPcPj(p, pc);   // (a specialist at random, with what it costs)
@@ -598,14 +598,14 @@ async function abrirCreador(opts) {
     const ok = await guarda(g, null, msg, id);
     if (ok) {
       pintaPjs(); viab.pinta();
-      if (lista.length && k === 'consejo') { const t = await completaGente(); if (t) { pintaPjs(); viab.pinta(); toast('Con el nuevo magus llegan: ' + t + '.'); } }
+      if (k === 'consejo' && lista.some(([, pj]) => pj.tipo !== 'Aprendiz')) { const t = await completaGente(); if (t) { pintaPjs(); viab.pinta(); toast('Con el nuevo magus llegan: ' + t + '.'); } }
     }
     return ok;
   }
-  // which characters of the saga fit each group: by their type, and a creature by its role (a magical animal: any creature)
+  // which characters of the saga fit each group: by their type (the apprentices, with the magi), and a creature by its role (a magical animal: any creature)
   const encaja = (k, p) => {
     const t = String(p.tipo || ''), papel = (p.criatura || {}).papel;
-    return k === 'consejo' ? /^(Magus|Maga)$/.test(t) || (t === 'Criatura' && papel === 'magus') : k === 'companeros' ? t === 'Compañero' || t === 'Otro' || (t === 'Criatura' && papel === 'companero')
+    return k === 'consejo' ? /^(Magus|Maga|Aprendiz)$/.test(t) || (t === 'Criatura' && papel === 'magus') : k === 'companeros' ? t === 'Compañero' || t === 'Otro' || (t === 'Criatura' && papel === 'companero')
       : k === 'turba' ? t === 'Grog' || (t === 'Criatura' && papel === 'grog') : t === 'Criatura';
   };
   function openDeSaga(k, t) {
