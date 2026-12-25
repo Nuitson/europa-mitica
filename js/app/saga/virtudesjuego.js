@@ -68,8 +68,9 @@ const E = [
   [/^(el-)?don-estridente$|^blatant-gift$/, { g: 'social', cond: 'Quien lo nota se vuelve hostil: −6 a las tiradas y totales de relación social y a negociar para cambiar su reacción; los animales lo ven como una amenaza.' }],
   // estudio
   [/^lector-perceptivo$/, { g: 'estudio', libro: 3, t: 'Estudiando con libros, los trata como de 3 niveles más de Calidad.' }],
-  [/^bono-de-estudio$/, { g: 'estudio', cond: '+2 a la tirada al estudiar vis, o +2 a la Calidad de los textos que estudie (con el entorno que pide su puntuación del Arte).', visDado: 2, libroCond: 2 }],
+  [/^bono-de-estudio$|^study-bonus$/, { g: 'estudio', cond: '+2 a la tirada al estudiar vis, o +2 a la Calidad de los textos que estudie (con el entorno que pide su puntuación del Arte).', visCond: 2, libroCond: 2 }],
   [/^experimentador$/, { g: 'estudio', visDado: 3, t: '+3 a la tirada al estudiar con vis en bruto.' }],
+  [/^obtuso$|^unimaginative-learner$/, { g: 'estudio', visDado: -3, t: '−3 a la tirada al estudiar con vis en bruto.' }],
   [/^pedagogo$/, { g: 'estudio', escribe: 3, alumnos: 5, t: '+3 a la Calidad de los libros que escribe y +5 a los Totales de Avance de quien estudia con él.' }],
   [/^estudiante-competente$/, { g: 'estudio', ense: 5, t: '+5 a su Total de Avance cuando alguien le enseña.' }],
   [/^estudiante-mediocre$/, { g: 'estudio', ense: -3, libro: -3, t: '−3 a los Totales de Avance de enseñanza y de libros (mínimo 1).' }],
@@ -79,8 +80,8 @@ const E = [
 ];
 
 const clave = x => [tkey(x.n || ''), tkey(x.en || '')].filter(Boolean);
-const NUM = ['ag', 'ini', 'ata', 'def', 'dan', 'iniLanz', 'libro', 'libroCond', 'visDado', 'escribe', 'alumnos', 'ense', 'labTexto', 'avent', 'practica'];
-const ESTUDIO = ['libro', 'libroCond', 'visDado', 'escribe', 'alumnos', 'ense', 'labTexto', 'avent', 'practica'];
+const NUM = ['ag', 'ini', 'ata', 'def', 'dan', 'iniLanz', 'libro', 'libroCond', 'visDado', 'visCond', 'escribe', 'alumnos', 'ense', 'labTexto', 'avent', 'practica'];
+const ESTUDIO = ['libro', 'libroCond', 'visDado', 'visCond', 'escribe', 'alumnos', 'ense', 'labTexto', 'avent', 'practica'];
 const COMBATE = ['ag', 'ini', 'ata', 'def', 'dan', 'iniLanz'];
 const AUTO = COMBATE.concat(['tam', 'car', 'lanzMago', 'resiste', 'penDiv']);   // what is added to the figures by itself
 
@@ -256,28 +257,12 @@ function ajustaMalus(pj, pen) {
   return pen < 0 && efectosDe(pj).resiste ? Math.min(0, pen + 1) : pen;
 }
 const hay = pj => efectosDe(pj).it.length > 0;
-/* what the virtues add to a season's activity, for the hint of the form: «Lector Perceptivo: +3 a la Calidad…» */
-function estudioTxt(pj, tipo) {
-  const e = efectosDe(pj), out = [];
-  const t = String(tipo || '');
-  const por = (re) => e.it.filter(x => re.test(tkey(x.n)));
-  if (/^Estudio: (summa|tractatus|textos)/.test(t)) {
-    if (e.libro) out.push('libros: ' + sg(e.libro) + ' a la Calidad o al Total (' + e.it.filter(x => /lector|mediocre/.test(tkey(x.n))).map(x => x.n).join(', ') + ')');
-    if (e.libroCond) out.push('Bono de Estudio: +' + e.libroCond + ' a la Calidad si el entorno lo permite');
-  } else if (t === 'Estudio: vis') {
-    if (e.visDado) out.push(sg(e.visDado) + ' a la tirada (' + por(/experimentador|bono-de-estudio/).map(x => x.n).join(', ') + ')');
-  } else if (t === 'Enseñanza' || t === 'Entrenamiento' || t === 'Entrenar' || t === 'Aprender' || t === 'Enseñar') {
-    if (e.ense) out.push('como alumno ' + sg(e.ense) + ' a su Total (' + por(/estudiante/).map(x => x.n).join(', ') + ')');
-    if (e.alumnos) out.push('como maestro ' + sg(e.alumnos) + ' al Total del alumno (Pedagogo)');
-  } else if (t === 'Práctica') {
-    if (e.practica) out.push('+' + e.practica + ' px a la Práctica (' + por(/independ/).map(x => x.n).join(', ') + ')');
-  } else if (/^Laboratorio: aprender/.test(t)) {
-    if (e.labTexto) out.push(sg(e.labTexto) + ' al Total de Laboratorio con textos ajenos (' + por(/estudiante-aplicado|mal-estudiante/).map(x => x.n).join(', ') + ')');
-  } else if (/^Escribir|^Copiar/.test(t)) {
-    if (e.escribe) out.push('Pedagogo: +' + e.escribe + ' a la Calidad del libro que escribe');
-  }
-  const idioma = /^Estudio: (summa|tractatus|textos)/.test(t) ? ' Leer un libro pide el idioma a 4 y Artes Liberales.' : /^Escribir/.test(t) ? ' Escribir un libro pide el idioma a 5.' : '';
-  return (out.length ? 'Por sus Virtudes y Defectos: ' + out.join('; ') + '.' : '') + idioma;
+/* what reading or writing a book asks for, for the hint of the form (what the Virtues and Flaws do is in condiciones.js) */
+const estudioTxt = t => (t === 'Estudio: textos' ? 'Leer un libro pide el idioma a 4 y Artes Liberales.' : /^Escribir/.test(t || '') ? 'Escribir un libro pide el idioma a 5.' : '');
+/* the pawns that studying vis takes: one per 5 points of the Art or fraction, one at least; a third more with Despilfarrador de vis (12 → 16, 10 → 14) */
+function peonesVis(pj, lv) {
+  const n = Math.max(1, Math.ceil(lv / 5));
+  return ((pj && pj.defectos) || []).some(x => x && clave(x).some(k => /^(despilfarrador-de-vis|waster-of-vis)$/.test(k))) ? Math.ceil(n * 4 / 3) : n;
 }
 /* the advancement total of a student: a teacher's Pedagogo, the student's Competente / Mediocre (min. 1 after a Mediocre) */
 function avanceEnsenado(alumno, maestro, px) {
@@ -295,4 +280,4 @@ function avanceLibro(pj, px) {
 }
 const formaTxt = pj => { const f = formaActiva(pj); return f ? 'En forma de ' + f.n.toLowerCase() : ''; };
 
-export { activos, formaTxt, EF_COMBATE, avanceEnsenado, avanceLibro, ajustaMalus, carEf, efectosDe, efectosOf, estudioTxt, delAnimal, formaAbs, formaActiva, formasOf, hay, humano, modsEfectos, habMagica, magiaCriatura, modsTxt, rasgosEf, repetidos, tamEf };
+export { activos, formaTxt, EF_COMBATE, avanceEnsenado, avanceLibro, ajustaMalus, carEf, efectosDe, efectosOf, estudioTxt, delAnimal, formaAbs, formaActiva, formasOf, hay, humano, modsEfectos, habMagica, magiaCriatura, modsTxt, peonesVis, rasgosEf, repetidos, tamEf };

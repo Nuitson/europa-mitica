@@ -11,7 +11,7 @@
    Los proyectos de los magos (saga/proyectos.js) son objetivos con el diseño entero (campo hechizo u objeto, proyecto: true). */
 import { selectorTextos } from './tarjetalibro.js';
 import { ARTS, artOf, fmt, h } from '../base.js';
-import { avanceEnsenado, avanceLibro, efectosDe } from './virtudesjuego.js';
+import { avanceEnsenado, avanceLibro, efectosDe, peonesVis } from './virtudesjuego.js';
 import { ABIL_STD, CAT_OF, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
 import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, sname, traitLevel } from './rules.js';
@@ -68,7 +68,6 @@ function progreso(pjId, o) {
    season. Quality of the source: stress die + aura. A 0 on the stress die is a botch: as many botch dice as pawns used; two or more
    zeros among them is a double botch (the magus may fall into Twilight). */
 const d10 = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10; };
-const peonesDe = lv => Math.max(1, Math.ceil(lv / 5));
 function tiraVis(peones) {
   let r = d10(), x = 1;
   const caras = [r];
@@ -129,7 +128,7 @@ function opciones(pjId, o, a, e) {
         porque: (l.tipo === 'Tractatus' ? 'Tractatus de calidad ' + l.calidad + '. Solo se lee una vez.' : 'Summa de nivel ' + l.nivel + ' y calidad ' + l.calidad + '.') + (lee ? '' : ' Necesita ' + idi + ' 4 o más y Artes Liberales para leerlo.') + nota });
     });
     if (arte) {
-      const stock = visDe(r), pe = peonesDe(pr.lv);
+      const stock = visDe(r), pe = peonesVis(pj, pr.lv);
       if (stock >= pe) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura() + efectosDe(pj).visDado, dado: true, vis: { arte: r, peones: pe }, porque: 'Dado de estrés + aura ' + sagaAura() + '; gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' (1 por cada 5 niveles; la reserva tiene ' + stock + ' de ' + r + '). Con un 0 en el dado hay pifia: ' + pe + (pe === 1 ? ' dado' : ' dados') + '. Se tira al usarla.' });
     }
     // teachers: another character with a higher score
