@@ -8,7 +8,7 @@ import { botonGaleria } from './galeria.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { retratoDe } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { esMio, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
+import { esMio, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
@@ -40,7 +40,7 @@ import { openXpEditor, viewSeasons } from './seasons.js';
 import { viewAnalisis } from './analisis.js';
 import { borrarPj, exportPj, importButton, replaceButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
-import { viewEquipo } from './equipo.js';
+import { combate, viewEquipo } from './equipo.js';
 import { botones as ritBotones } from './rituales.js';
 import { crepEstadoNota, crepPendNota } from './crepusculopend.js';
 import { conMarcas } from './revision.js';
@@ -63,10 +63,10 @@ import { castCar, castCarTxt } from './homebrew.js';
 import { addSpell, spellCat, spellDiseno, spellInfo, vdInfo } from '../info.js';
 import { openGenerador, openGuiaRapida } from '../generador.js';
 import { viewPresentacion } from './presentacion.js';
-import { tamEf, efectosDe } from './virtudesjuego.js';
+import { delAnimal, efectosDe, esHibrida, formaAbs, formaTxt, humano, tamEf } from './virtudesjuego.js';
 import { panelEfectos } from './virtudesficha.js';
 import { botonInfo, openGuiaHabilidades } from './habilidades.js';
-import { cfAviso, cfCtl } from './cambiaformas.js';
+import { cfAviso, cfCtl, formaFlota } from './cambiaformas.js';
 // the portrait of a character; without one, the figure of its kind (a grog, a servant, a house…) and not its initials
 const retrato = (p, cls) => { const m = monogram(p, cls); return m.tagName === 'IMG' ? m : retratoDe(p, cls); };
 
@@ -203,7 +203,7 @@ function viewPj(id, tab) {
   if (pj.excel && DOCS[pj.excel]) meta.appendChild(h('a', { href: '#' + pj.excel, text: 'Hoja de Excel original' }));
   if (pj.publicado === false) meta.appendChild(h('span', { class: 'badge-cur sin-pub', text: 'Sin publicar' }));
   const fa = formaActiva(pj);
-  if (fa) meta.appendChild(h('span', { class: 'badge-cur forma-on', text: 'En forma de ' + fa.n.toLowerCase() }));
+  if (fa) meta.appendChild(h('span', { class: 'badge-cur forma-on', text: formaTxt(pj) }));
   idBox.appendChild(meta);
   if (pj.concepto) idBox.appendChild(h('div', { class: 'pj-desc' }, h('p', { class: 'doc-blurb', text: pj.concepto })));
   if (latHead) hi.appendChild(latHead);
@@ -219,7 +219,6 @@ function viewPj(id, tab) {
     else {
       acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, (has ? 'Editar la actividad de ' : 'Elegir actividad de ') + sname(ca, ce)));
       if (S.owner === true || !fichaCerrada(pj)) acts.push(h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Editar ficha' }));
-      acts.push(...formaButtons(id, pj));
     }
   }
   if (S.owner === true && canWrite() && !pj.pnj && pj.tipo !== 'Criatura' && pj.publicado !== false) {
@@ -276,7 +275,7 @@ function viewPj(id, tab) {
   }
   head.appendChild(hi);
   // vista móvil: cabecera compacta (retrato, nombre, «Magus · Casa», «Elegir actividad» y «⋯» con el resto de botones); en escritorio no se ve
-  const vmRol = [pj.tipo, pj.casa].filter(Boolean).join(' · '), vmEx = [pj.activo === false ? 'Fuera de juego' : '', pj.enterrado ? 'Enterrado' : '', fa ? 'En forma de ' + fa.n.toLowerCase() : '', pj.publicado === false ? 'Sin publicar' : ''].filter(Boolean);
+  const vmRol = [pj.tipo, pj.casa].filter(Boolean).join(' · '), vmEx = [pj.activo === false ? 'Fuera de juego' : '', pj.enterrado ? 'Enterrado' : '', formaTxt(pj), pj.publicado === false ? 'Sin publicar' : ''].filter(Boolean);
   idBox.appendChild(h('div', { class: 'vm-rol', text: [vmRol].concat(vmEx).filter(Boolean).join(' · ') }));
   const vmAct = puedo(id) ? (pj.tipo === 'Criatura' ? h('button', { type: 'button', class: 'btn vm-act', onclick: () => openCriatura(id) }, 'Editar criatura')
     : h('button', { type: 'button', class: 'btn vm-act', title: sname(ca, ce), onclick: () => openXpEditor(id, ca, ce) }, S.av[id + '--' + ca + '-' + ce] ? 'Editar actividad' : 'Elegir actividad')) : null;
@@ -404,7 +403,7 @@ function viewPj(id, tab) {
     });
     const fa = formaActiva(pj);
     if (fa && (fa.virtudes || []).concat(fa.defectos || []).length) {
-      content.appendChild(h('h3', { text: 'Del ' + fa.n.toLowerCase() + ', mientras está transformado' }));
+      content.appendChild(h('h3', { text: delAnimal(fa).replace(/^d/, 'D') + ', mientras está transformado' }));
       content.appendChild(vdCards((fa.virtudes || []).concat(fa.defectos || []), x => (fa.defectos || []).includes(x) ? 'defecto' : 'virtud', pj.genero));
     }
   } else if (cur === 'varias') {
@@ -422,6 +421,8 @@ function viewPj(id, tab) {
     else content.appendChild(h('p', { class: 'note', text: 'Sin notas.' }));
   }
   page.appendChild(content);
+  // the shapes of a Cambiapieles or Cambiaformas: the floating buttons at the side, in Ficha and in Combate y equipo
+  if ((cur === 'ficha' || cur === 'equipo') && pj.tipo !== 'Criatura' && puedo(id)) { const ff = formaFlota(id, pj); if (ff) page.insertBefore(ff, content); }
   vmPlegables(content, id);   // vista móvil: secciones plegables y tablas en tarjetas
   vmTablas(content, id);
   document.title = pj.nombre + ' — Europa Mítica';
@@ -429,20 +430,19 @@ function viewPj(id, tab) {
 }
 
 /* ---------- the sheet (Ficha tab), laid out as a folio: a margin column with who the character is —Characteristics,
-   confidence, warping, personality, Virtues and Flaws— and a text block with what they can do —the animal form, the
+   confidence, warping, personality, Virtues and Flaws— and a text block with what they can do —the
    Arts tabula (Technique × Form, the casting or lab totals in its cells) and the Abilities. Narrow screens stack it all
    in the order it is used at the table (ficha.css). */
 function pjFicha(content, pj, c, id) {
   const fa = formaActiva(pj);
   const rail = h('div', { class: 'sheet-rail' }), rail2 = h('div', { class: 'sheet-rail sheet-rail-r' }), main = h('div', { class: 'sheet-main' });
   // the side columns, always in the same order: Characteristics; confidence, warping and resistance; wounds and fatigue · effects in play; Virtues and Flaws
-  rail.append(sheetChars(pj, fa), sheetState(pj, c, id), sheetHurt(pj, id));
+  rail.append(sheetChars(pj, fa, c), sheetState(pj, c, id), sheetHurt(pj, id));
   const efs = panelEfectos(pj, id, c);
   if (efs) rail2.appendChild(efs);
   // the personality and the Twilight Scars are in the header, beside the description (viewPj)
   if (esMovil() && String(pj.cicatrices || '').trim()) rail2.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', /^(Magus|Maga)$/.test(pj.tipo || '') ? 'Cicatrices del Crepúsculo' : 'Cicatrices'), h('p', { text: String(pj.cicatrices).trim() })]));
   rail2.appendChild(sheetVd(pj, id));
-  if (fa) main.appendChild(formaBlock(pj, c, fa));
   const hasArts = ARTS.some(a => c.arts[a] > 0);
   if (hasArts || pj.tipo === 'Magus' || pj.tipo === 'Aprendiz') main.appendChild(sheetArts(pj, c, id));
   const malef = sheetMaleficia(pj, c, id);
@@ -454,15 +454,22 @@ function pjFicha(content, pj, c, id) {
   content.appendChild(sheet);
 }
 const shHead = (id, t) => h('h3', { class: 'sh-h', id: id, text: t });
-function sheetChars(pj, fa) {
-  const car = pjCar(pj, fa);
+/* in an animal's shape (pj.formaActiva) the sheet is one: each thing of the animal in its place. Here, its physical Characteristics (with the human ones
+   under them), its Size and the Soak it gives; its Virtues, Flaws and qualities, with the character's (sheetVd); its weapons, in Combate y equipo */
+function sheetChars(pj, fa, c) {
+  const car = pjCar(pj), hu = fa ? pjCar(humano(pj)) : car;
   const sec = h('section', { class: 'sh-sec s-car', 'aria-labelledby': 'sh-car' }, [shHead('sh-car', 'Características')]);
   // the ArM5 pairs side by side: Inteligencia–Percepción, Fuerza–Vitalidad, Presencia–Comunicación, Destreza–Rapidez
   sec.appendChild(h('div', { class: 'chars sh-chars' }, CHARS.map(n => {
-    const v = numv(car[n]), hum = fa && fa.car && n in fa.car ? 'humano ' + sgn(numv(pj.car && pj.car[n])) : '';
+    const v = numv(car[n]), hum = fa && fa.car && n in fa.car ? 'humano ' + sgn(numv(hu[n])) : '';
     return h('div', { class: hum ? 'alt' : null, title: CHAR_DESC[n] || null }, [h('div', { class: 'l', text: n }), h('div', { class: 'v' + (v < 0 ? ' neg' : ''), text: sgn(v) }), h('div', { class: 'd', text: hum })]);
   })));
-  if (fa) sec.appendChild(h('p', { class: 'sh-aside', text: 'Las físicas son las del ' + fa.n.toLowerCase() + '; la mente sigue siendo la suya.' }));
+  if (fa) {
+    const cb = combate(pj, c), ag = numv(cb.ef.ag);
+    sec.appendChild(ledger('forma-st', [{ l: 'Tamaño', n: 'humano ' + sgn(tamEf(humano(pj))), v: sgn(tamEf(pj)) },
+      { l: 'Absorción', n: ['Vitalidad ' + sgn(numv(car.Vitalidad))].concat(cb.prot ? ['armadura ' + sgn(cb.prot)] : [], cb.abs.map(([l, v]) => l + ' ' + sgn(v)), ag ? ['virtudes y efectos ' + sgn(ag)] : []).join(', '), v: sgn(cb.soak) }]));
+    sec.appendChild(h('p', { class: 'sh-aside', text: 'El cuerpo es el ' + delAnimal(fa) + '; la mente y las Habilidades siguen siendo las suyas. ' + (esHibrida(pj) ? 'Es una forma híbrida: puede empuñar armas y llevar escudo y armadura.' : 'La ropa y el equipo no se transforman.'), title: fa.fuente || null }));
+  }
   else if (formasOf(pj).length) {
     const por = String(formasOf(pj)[0].por || '').replace(/\s*\([^)]*\)\s*$/, '');
     sec.appendChild(h('p', { class: 'sh-aside', text: 'Puede transformarse en ' + formasOf(pj).map(x => x.n.toLowerCase()).join(' o ') + (por ? ' gracias a ' + por : '') + '.' }));
@@ -500,7 +507,7 @@ function sheetReglas(pj, c, id) {
 }
 /* o.soak (the Equipo tab): a box for the damage received, whose excess over the Soak becomes the wound */
 function sheetHurt(pj, id, o) {
-  const fa = formaActiva(pj), tam = fa ? numv(fa.tam) : tamEf(pj), r = Math.max(1, 5 + tam);
+  const fa = formaActiva(pj), tam = tamEf(pj), r = Math.max(1, 5 + tam);
   const can = puedo(id) && !!id;
   let e = estadoFisico(pj);
   const sec = h('section', { class: 'sh-sec s-her', 'aria-labelledby': 'sh-her' }, [shHead('sh-her', 'Heridas y fatiga')]);
@@ -514,7 +521,7 @@ function sheetHurt(pj, id, o) {
     sum.classList.toggle('on', !!(e.total || e.fuera));
     sum.appendChild(h('b', { class: e.total || e.fuera ? 'neg' : null, text: e.fuera ? '—' : e.total ? sgn(e.total) : '0' }));
     sum.appendChild(h('span', null, [h('span', { class: 'her-k', text: e.fuera || 'Malus a las tiradas' }),
-      h('small', { text: e.total ? [e.her ? 'heridas ' + sgn(e.her) : '', e.fat ? 'fatiga ' + sgn(e.fat) : ''].filter(Boolean).join(', ') + '; no se aplica a la absorción' : 'Sin heridas ni cansancio que resten' })]));
+      h('small', { text: e.total ? [e.her ? 'heridas ' + sgn(e.her) : '', e.fat ? 'fatiga ' + sgn(e.fat) : '', e.con ? 'contusiones ' + sgn(e.con) : ''].filter(Boolean).join(', ') + '; no se aplica a la absorción' : 'Sin heridas ni cansancio que resten' })]));
   };
   paint();
   const ins = {};
@@ -548,7 +555,7 @@ function sheetHurt(pj, id, o) {
   const rng = [span(1, r), span(r + 1, 2 * r), span(2 * r + 1, 3 * r), span(3 * r + 1, 4 * r), span(4 * r + 1)];
   const grid = h('div', { class: 'her-grid' });
   sec.appendChild(grid);
-  const colW = h('div', { class: 'her-col' }, [h('h4', { class: 'sh-rub', text: 'Heridas' + (fa ? ' con el tamaño del ' + fa.n.toLowerCase() + ' (' + sgn(tam) + ')' : '') })]);
+  const colW = h('div', { class: 'her-col' }, [h('h4', { class: 'sh-rub', text: 'Heridas' + (fa ? ' con el tamaño ' + delAnimal(fa) + ' (' + sgn(tam) + ')' : '') })]);
   const colF = h('div', { class: 'her-col' }, [h('h4', { class: 'sh-rub', text: 'Fatiga' })]);
   grid.appendChild(colW); grid.appendChild(colF);
   const ul = h('ul', { class: 'sh-ledger her-list fx' });
@@ -603,14 +610,17 @@ const vdSub = it => it.depth ? ' '.repeat(it.depth - 1) + '↳ ' : '';
 function sheetVd(pj, id) {
   const sec = h('section', { class: 'sh-sec s-vd', 'aria-label': 'Virtudes y defectos' });
   const cols = h('div', { class: 'sh-vdcols' });
-  const tree = vdNest(pj);
+  const tree = vdNest(pj), fa = formaActiva(pj);
   [['Virtudes', 'virtud', 'Ninguna.', 'sh-v'], ['Defectos', 'defecto', 'Ninguno.', 'sh-d']].forEach(([t, col, none, k]) => {
-    const L = tree[col];
+    // in an animal's shape, its own after the character's
+    const L = tree[col], A = (fa ? (col === 'virtud' ? fa.virtudes : fa.defectos) || [] : []).filter(x => x && String(x.n || '').trim())
+      .map(x => ({ l: vdLabel(x, pj.genero), n: x.nota || '', s: delAnimal(fa), title: x.cat || null, info: () => vdInfo(x, col, pj.genero) }));
     cols.appendChild(h('div', { class: 'sh-vdcol' }, [shHead(k, t),
-      L.length ? ledger('sh-vd', L.map(it => { const x = it.x; const det = String(x.detalle || '').trim(); return { l: vdSub(it) + vdLabel(x, pj.genero), n: det ? (det.length > 70 ? det.slice(0, 68) + '…' : det) : pideNota(x, it.clase) ? 'falta la nota' : '', s: String(x.valor || '').toLowerCase() + (it.clase !== col ? ' · ' + it.clase : '') + (REINO_POW_TXT[x.reino] ? ' · ' + REINO_POW_TXT[x.reino] : ''), title: [x.cat, x.nota].filter(Boolean).join(' — ') || null, info: () => vdInfo(x, it.clase, pj.genero, notaOpts(id, x, it.clase)) }; }))
+      L.length || A.length ? ledger('sh-vd', L.map(it => { const x = it.x; const det = String(x.detalle || '').trim(); return { l: vdSub(it) + vdLabel(x, pj.genero), n: det ? (det.length > 70 ? det.slice(0, 68) + '…' : det) : pideNota(x, it.clase) ? 'falta la nota' : '', s: String(x.valor || '').toLowerCase() + (it.clase !== col ? ' · ' + it.clase : '') + (REINO_POW_TXT[x.reino] ? ' · ' + REINO_POW_TXT[x.reino] : ''), title: [x.cat, x.nota].filter(Boolean).join(' — ') || null, info: () => vdInfo(x, it.clase, pj.genero, notaOpts(id, x, it.clase)) }; }).concat(A))
         : h('p', { class: 'sh-aside', text: none })]));
   });
   sec.appendChild(cols);
+  if (fa && (fa.cualidades || []).length) sec.appendChild(h('p', { class: 'forma-line' }, [h('i', { text: 'Cualidades ' + delAnimal(fa) + ': ' }), fa.cualidades.join(', ') + '.']));
   if (id) sec.appendChild(h('a', { class: 'vd-more', href: '#pj--' + id + '--virtudes', text: 'Ver las notas de cada una' }));
   return sec;
 }
@@ -853,7 +863,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
         if (!ev.dano && puedo(id) && id) {
           const t = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar el daño de Estímulo vital');
           t.addEventListener('click', () => {
-            const fa = formaActiva(pj), tam = fa ? numv(fa.tam) : tamEf(pj), agu = numv(pjCar(pj).Vitalidad) + numv(efectosDe(pj).ag);
+            const fa = formaActiva(pj), tam = tamEf(pj), agu = numv(pjCar(pj).Vitalidad) + numv(efectosDe(pj).ag) + (fa ? formaAbs(pj, fa).reduce((s, x) => s + x[1], 0) : 0);
             const dm = dadoDano(), sk = dadoDano(), dano = 5 * ev.extra + dm.v, abs = agu + sk.v, ex = dano - abs, k = ex > 0 ? nivelHerida(ex, tam) : '';
             const nom = k ? (HER.find(y => y[0] === k) || [])[1] : '';
             ev.dano = { k: k, txt: 'Daño: ' + (5 * ev.extra) + ' + dado ' + dm.tir.join(' → ') + (dm.m > 1 ? ' (×' + dm.m + ')' : '') + ' = ' + dano + ' contra Aguante ' + agu + ' + dado ' + sk.v + ' = ' + abs + ': ' + (k ? 'herida ' + nom.toLowerCase() + '.' : 'no la supera, sin herida.'), hecho: !k };
@@ -928,7 +938,7 @@ function sheetArts(pj, c, id) {
   const mtOf = () => ESP.oscuro && mfx.ctonica ? habLvN('Magia ctónica') : habLvN(teo0);
   const teoOf = () => ESP.oscuro && mfx.ctonica ? 'Magia ctónica' : teo0;
   const labA = magiaAura(pj, c, { tipo: 'magica', nivel: sagaAura() }), labAura = labA.mod;
-  const car = pjCar(pj, formaActiva(pj)); // in another shape, its Characteristics
+  const car = pjCar(pj); // in another shape, its Characteristics
   const int = numv(car['Inteligencia']);
   const carT = t => numv(car[castCar(t)]); // Vitalidad, or with the homebrew rule the Technique's Characteristic
   const carNote = () => castCar('Creo') === 'Vitalidad' ? 'Vitalidad (' + sgn(numv(car['Vitalidad'])) + ')' : castCarTxt();
@@ -1149,7 +1159,7 @@ function sheetAbil(c, id, pj, fa) {
     if (more) sec.appendChild(more);
     return sec;
   }
-  const car = pjCar(pj, fa), e = estadoFisico(pj);
+  const car = pjCar(pj), e = estadoFisico(pj);
   const ctxHab = { c: c, car: car, malus: e.total, pj: pj };
   const note = h('p', { class: 'sh-aside hab-roll', 'aria-live': 'polite' });
   const block = h('div');

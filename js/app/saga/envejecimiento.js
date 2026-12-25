@@ -15,7 +15,7 @@ import { datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pj
 import { autoGuardado, restaura } from './autoguardado.js';
 import { abLvl, abCost, calc, canWrite, entriesOf, esMio, habLevel, numv, pjCar, tiempoTxt } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
-import { efectosDe } from './virtudesjuego.js';
+import { efectosDe, humano } from './virtudesjuego.js';
 import { crcoDeCrisis, decrepitudTxt, informidadCrCo } from './pasoregla.js';
 import { bonoLongevidad } from './labregla.js';
 import { rutinasAnio } from './rutinas.js';
@@ -197,7 +197,7 @@ function supervivencia(p, e) {
       else txt = 'Médico: ' + d.v + ' + Inteligencia + Medicina = ' + t + ' (menos de 6): no ayuda. ';
     }
     if (req.vit == null) { out.textContent = txt + 'Solo se sobrevive con Creo Corpus ' + req.crco + ' (ritual momentáneo).'; return; }
-    const d = dadoEstres(), v = numv(pjCar(p).Vitalidad), t = d.v + v + bono, ok = t >= req.vit;
+    const d = dadoEstres(), v = numv(pjCar(humano(p)).Vitalidad), t = d.v + v + bono, ok = t >= req.vit;
     out.textContent = txt + 'Vitalidad: ' + d.v + ' + ' + v + (bono ? ' ' + (bono > 0 ? '+ ' : '− ') + Math.abs(bono) : '') + ' = ' + t + ' contra ' + req.vit + ': ' + (ok ? 'sobrevive' : 'no basta; solo un hechizo de Creo Corpus ' + req.crco + ' lo salva') + '.';
     destello(go, 'dado');
   });

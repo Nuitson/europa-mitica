@@ -3,12 +3,12 @@ import { artOf, ARTS, ARTS_T, DATA, DOCS, h, load, R, store, toNum } from '../ba
 import { page } from '../views.js';
 import { CASAS, CAT_OF, catLengua, KEYP, S, SEASONS, tkey } from './state.js';
 import { dbWrite, localPut, stamp } from './core.js';
-import { ledger, shHead } from './characters.js';
 import { AFIN_POR, magiaFx, vdEffects, vdLabel, vdNest } from '../creation/rules.js';
 import { spellCat, vdInfo } from '../info.js';
 import { castCar, homebrewOn } from './homebrew.js';
+import { reglaOf } from './reglasoficiales.js';
 import { route } from '../main.js';
-import { ajustaMalus, carEf, tamEf } from './virtudesjuego.js';
+import { ajustaMalus, carEf, formaActiva, formasOf, humano } from './virtudesjuego.js';
 import { labPrestado } from './visitas.js';
 import { conRequisitos, reqDe } from './hechizoregla.js';
 
@@ -123,16 +123,21 @@ function magiaAuraTxt(r) {
 function castAuraTxt(pj, c) { const r = magiaAura(pj, c); return (r.escena && r.lugar ? r.lugar + ', ' : '') + magiaAuraTxt(r); }
 /* ---------- other shapes (Cambiapieles): «Transformarse en …» swaps size, physical Characteristics, natural weapons and
    the animal's Virtues and Flaws for the animal's; the mind, Abilities and the rest of the sheet stay the character's own */
-function formasOf(pj) { return Array.isArray(pj && pj.formas) ? pj.formas.filter(f => f && f.id && f.n) : []; }
-function formaActiva(pj) { const id = pj && pj.formaActiva; return id ? formasOf(pj).find(f => f.id === id) || null : null; }
-function pjCar(pj, f) { const car = carEf(pj, (pj && pj.car) || {}); if (f && f.car) Object.keys(f.car).forEach(k => { car[k] = numv(f.car[k]); }); return car; }
+/* the Characteristics as they are now: in another shape, the physical ones are the animal's (with the magical effects in play on top). In human
+   shape whatever it is now: pjCar(humano(pj)) */
+function pjCar(pj) { const f = formaActiva(pj), car = Object.assign({}, (pj && pj.car) || {}); if (f && f.car) Object.keys(f.car).forEach(k => { if (f.car[k] != null) car[k] = numv(f.car[k]); }); return carEf(pj, car); }
 async function setForma(id, fid) {
   const pj = S.pj[id];
   if (!pj) return false;
-  const f = fid ? formasOf(pj).find(x => x.id === fid) : null;
+  let f = fid ? formasOf(pj).find(x => x.id === fid) : null;
+  const datos = { formaActiva: f ? f.id : null, formaArma: 0, formaHibrida: false };
+  // a shape made from the Bestiary before its Virtues and Flaws were kept in it: made again, complete
+  if (f && /^c[pf]-/.test(f.id) && /^Bestiario de Ars/.test(f.fuente || '') && !Array.isArray(f.virtudes)) {
+    try { const r = await (await import('./cambiaformas.js')).formaDe(f.n, f.id.slice(0, 2)); if (r.completa) { f = r.forma; datos.formas = pj.formas.map(x => (x && x.id === f.id ? f : x)); } } catch (e) { /* as it was */ }
+  }
   const who = String(pj.nombre || '').split(/\s+/)[0];
-  const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(stamp({ formaActiva: f ? f.id : null })), f ? who + ' se transforma en ' + f.n.toLowerCase() : who + ' vuelve a su forma humana');
-  if (ok) localPut('pj', id, Object.assign({}, pj, { formaActiva: f ? f.id : null }));
+  const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(Object.assign({}, datos))), f ? who + ' se transforma en ' + f.n.toLowerCase() : who + ' vuelve a su forma humana');
+  if (ok) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
   return ok;
 }
 /* ---------- wounds and fatigue, marked on the sheet during play (ArM5, Combat and Injury): the penalties of all wounds
@@ -166,9 +171,12 @@ function estadoFisico(pj) {
   const rs = rutinaEst(pj), piso = Math.min(tr.length - 1, rs ? Math.max(0, Math.round(numv(rs.fat))) : 0);
   const fl = Math.min(tr.length - 1, Math.max(piso, Math.max(0, Math.round(numv(pj && pj.fatiga)))));
   const fat = ajustaMalus(pj, tr[fl].p || 0);
-  const fuera = n('muerto') ? 'Muerto' : n('incapacitado') ? 'Incapacitado: no puede actuar' : tr[fl].p === null ? 'Inconsciente' : '';
+  // the Bruises of non-lethal combat (Lords of Men, pp. 131-132), with that rule on: they take away as the wounds do; the worst leave them unconscious
+  const cs = reglaOf('lom-contusiones') && pj && Array.isArray(pj.contusiones) ? pj.contusiones.map(x => x && x.n) : [];
+  const con = cs.length ? ajustaMalus(pj, cs.reduce((t, k) => t + ({ ligera: -1, media: -3, grave: -5 }[k] || 0), 0)) : 0;
+  const fuera = n('muerto') ? 'Muerto' : n('incapacitado') ? 'Incapacitado: no puede actuar' : tr[fl].p === null || cs.includes('incapacitado') || cs.includes('muerto') ? 'Inconsciente' : '';
   // dead: its totals no longer count, and the sheets show them as «—»
-  return { her: her, fat: fat, total: her + fat, fl: fl, piso: piso, tr: tr, n: n, fuera: fuera, muerto: n('muerto') > 0 };
+  return { her: her, fat: fat, con: con, contusiones: cs.length, total: her + fat + con, fl: fl, piso: piso, tr: tr, n: n, fuera: fuera, muerto: n('muerto') > 0 };
 }
 const malusOf = pj => estadoFisico(pj).total;
 function estadoTxt(pj) {
@@ -177,6 +185,7 @@ function estadoTxt(pj) {
   const parts = [];
   if (w.length) parts.push('heridas: ' + w.join(', ') + (e.her ? ' (' + sgn(e.her) + ')' : ''));
   if (e.fl) parts.push('fatiga: ' + e.tr[e.fl].n.toLowerCase() + (e.fat ? ' (' + sgn(e.fat) + ')' : ''));
+  if (e.contusiones) parts.push('contusiones: ' + e.contusiones + (e.con ? ' (' + sgn(e.con) + ')' : ''));
   if (!parts.length) return '';
   return (e.fuera ? e.fuera + '. ' : e.total ? 'Malus ' + sgn(e.total) + ' — ' : '') + parts.join('; ');
 }
@@ -209,33 +218,6 @@ function vdTreeCards(pj, col) {
   const T = vdNest(pj)[col], m = new Map(T.map(t => [t.x, t]));
   return vdCards(T.map(t => t.x), x => m.get(x).clase, pj.genero, x => m.get(x).depth);
 }
-function formaBlock(pj, c, f) {
-  const car = pjCar(pj, f), ab = f.hab || 'Pelea';
-  const hb = c.hab.find(x => tkey(x.n) === tkey(ab));
-  const lv = (hb ? abLvl(hb.xp) : 0) + manaHab(c, ab);
-  const Q = numv(car['Rapidez']), D = numv(car['Destreza']), F = numv(car['Fuerza']), V = numv(car['Vitalidad']);
-  const abs = (Array.isArray(f.absorcion) ? f.absorcion : []).filter(x => Array.isArray(x));
-  const soak = V + abs.reduce((s, x) => s + numv(x[1]), 0);
-  const tam = numv(f.tam), r = 5 + tam;
-  const sec = h('section', { class: 'sh-sec forma', 'aria-labelledby': 'sh-forma' }, [shHead('sh-forma', 'Forma de ' + f.n.toLowerCase())]);
-  sec.appendChild(ledger('forma-st', [
-    { l: 'Tamaño', n: 'humano ' + sgn(tamEf(pj)) + '; las heridas se cuentan con este tamaño', v: sgn(tam) },
-    { l: 'Absorción', n: ['Vitalidad ' + sgn(V)].concat(abs.map(x => x[0] + ' ' + sgn(numv(x[1])))).join(', '), v: sgn(soak) },
-    { l: ab, n: 'su habilidad de combate', v: String(lv) }]));
-  const m = malusOf(pj);
-  sec.appendChild(R.grid({ _k: 'forma-' + f.id, head: ['Arma natural', 'Inic.', 'Atq.', 'Def.', 'Daño'], fcl: true,
-    body: (f.armas || []).map(a => [a.n, sgn(Q + numv(a.ini) + m), sgn(D + lv + numv(a.atq) + m), sgn(Q + lv + numv(a.def) + m), a.dano == null ? '—' : sgn(F + numv(a.dano))]) }));
-  const notas = (f.armas || []).filter(a => a.nota).map(a => a.n + ': ' + String(a.nota).toLowerCase() + '.');
-  sec.appendChild(h('p', { class: 'sh-aside', text: notas.concat(['Iniciativa: Rapidez + arma. Ataque: Destreza + ' + ab + ' + arma. Defensa: Rapidez + ' + ab + ' + arma. Daño: Fuerza + arma.' + (m ? ' Iniciativa, ataque y defensa llevan ya el malus por heridas y fatiga (' + sgn(m) + ').' : '') + ' Sin dado ni otras virtudes. La ropa y el equipo no se transforman.']).join(' ') }));
-  if ((f.cualidades || []).length) sec.appendChild(h('p', { class: 'forma-line' }, [h('i', { text: 'Cualidades: ' }), f.cualidades.join(', ') + '.']));
-  const vd = (f.virtudes || []).concat(f.defectos || []).filter(x => x && String(x.n || '').trim());
-  if (vd.length) {
-    sec.appendChild(h('h4', { class: 'sh-rub', text: 'Virtudes y defectos del ' + f.n.toLowerCase() }));
-    sec.appendChild(ledger('sh-vd', vd.map(x => ({ l: vdLabel(x, pj.genero), n: x.nota || '', s: [(f.defectos || []).includes(x) ? 'defecto' : 'virtud', String(x.valor || '').toLowerCase()].filter(Boolean).join(' ') }))));
-  }
-  if (f.fuente) sec.appendChild(h('p', { class: 'sh-aside', text: 'Fuente: ' + f.fuente }));
-  return sec;
-}
 /* a formulaic spell's casting total: Technique + Form (with Puissant Arts) + Stamina (of the shape the character is in) + aura modifier + mastery;
    with the homebrew rule «lanzamiento-atributos», the Technique's own Characteristic instead of Stamina */
 /* the casting total part by part, [label, value]: the two Arts first. spellTotal is their sum, so what a tooltip lists always matches the figure */
@@ -248,7 +230,7 @@ function spellParts(pj, c, s, aura, cer, foco) {
   if (rq.length) { const r = conRequisitos(t, f, rq, a => artLvl(c.arts[a]) + manaArt(c, a)); tv = r.tec; fv = r.forma; tn = r.usadaT; fn = r.usadaF; }
   const art = (n, v, orig) => [n + (n === orig ? '' : ' (requisito)') + (manaArt(c, n) ? ' (con su Maña)' : ''), v];
   const car = castCar(t);
-  return [art(tn, tv, t), art(fn, fv, f), [car, numv(pjCar(pj, formaActiva(pj))[car])], ['Aura', aura], ['Maestría', domLvl(c, s)],
+  return [art(tn, tv, t), art(fn, fv, f), [car, numv(pjCar(pj)[car])], ['Aura', aura], ['Maestría', domLvl(c, s)],
     [(isRitual(s) ? 'Ritual' : 'Ceremonial') + ': Artes Liberales + Filosofía', ac], ['Heridas y fatiga', malusOf(pj)], ['Acto impío', impioBonus(pj, c, t, f)], ['Foco mágico', foco ? Math.min(tv, fv) : 0]];
 }
 function spellTotal(pj, c, s, aura, cer, foco) {
@@ -549,4 +531,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
   ['mundano', 'Equipo mundano', null, 'Añadir equipo mundano']];
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, esMagico, esMio, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, esMagico, esMio, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

@@ -35,12 +35,19 @@ async function formaDe(nombre, tipo) {
   f.car = { Fuerza: k.Fuerza, Vitalidad: k.Vitalidad, Destreza: k.Destreza, Rapidez: k.Rapidez };
   // the book's figures include the animal's Characteristic and its Pelea; the sheet adds the character's own, so they are taken off here
   const pel = (c.habilidades || []).find(x => tkey(x.n) === 'pelea'), lv = pel ? numv(pel.v) : 0;
-  f.armas = (c.ataques || []).map(x => ({ n: x.n, ini: numv(x.ini) - numv(k.Rapidez), atq: numv(x.ata) - numv(k.Destreza) - lv, def: numv(x.def) - numv(k.Rapidez) - lv, dano: x.dan == null ? null : numv(x.dan) - numv(k.Fuerza) }));
-  const nat = numv(c.aguante) - numv(k.Vitalidad);
+  const cifra = (v, menos) => (v == null || !isFinite(Number(v)) ? null : Number(v) - menos);   // (null: «n/a», it does no damage or does not attack)
+  f.armas = (c.ataques || []).map(x => ({ n: x.n, ini: numv(x.ini) - numv(k.Rapidez), atq: cifra(x.ata, numv(k.Destreza) + lv), def: cifra(x.def, numv(k.Rapidez) + lv), dano: cifra(x.dan, numv(k.Fuerza)) }));
+  // its Virtues and Flaws: «Virtudes y Defectos: A, B (…); C, D Cualidades: …»
+  const vd = /Virtudes y Defectos:\s*(.*?)\s*(?:Cualidades:|$)/.exec(String(c.cualidades || ''));
+  const [vs, ds] = (vd ? vd[1] : '').split(';').map(t => t.split(/,(?![^(]*\))/).map(x => x.trim().replace(/\.$/, '')).filter(Boolean).map(x => { const m = /^(.*?)\s*\((.+)\)$/.exec(x); return m && !/^menor|^mayor/i.test(m[2]) ? { n: m[1], nota: m[2] } : { n: m ? m[1] : x, valor: m ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : '' }; }));
+  f.virtudes = vs || [];
+  f.defectos = ds || [];
+  let nat = numv(c.aguante) - numv(k.Vitalidad);
+  if (nat >= 3 && f.virtudes.some(x => tkey(x.n) === 'duro')) { abs.push(['Duro', 3]); nat -= 3; }
   if (nat > 0) abs.push(['Aguante natural del animal', nat]);
   if (abs.length) f.absorcion = abs;
   if (/\//.test(String(c.fatiga || ''))) f.cansancio = c.fatiga;
-  const q = /Cualidades:\s*(.+?)\.?\s*$/.exec(String(c.cualidades || ''));
+  const q = /Cualidades:\s*(.+?)\.?\s*$/.exec(String(c.cualidades || '').replace(/ · .*$/, ''));
   if (q) f.cualidades = q[1].split(',').map(x => x.trim()).filter(Boolean);
   f.fuente = 'Bestiario de Ars Magica 5, capítulo 13 (' + a.nombre + '). Tamaño, Características físicas, armas y Absorción son del animal; las Habilidades, las del personaje.';
   return { forma: f, completa: true };
@@ -150,4 +157,29 @@ function cfAviso(id, c, pj) {
   return h('p', { class: 'sh-aside cf-aviso', role: 'status' }, ['Cambiaformas: falta elegir ' + (pend === 1 ? 'un animal' : pend + ' animales') + '. ', h('button', { type: 'button', class: 'lnk', onclick: () => openCambiaformas(id) }, 'Elegir')]);
 }
 
-export { cfAviso, cfCtl, esCf, formasDeVirtudes, openCambiaformas, pendientes };
+/* the buttons that change the shape, floating at the side of the sheet (tabs Ficha and Combate y equipo) as those of the Characteristics do at its foot:
+   one for the human shape and one for each animal, by its initials. The one it is in is pressed; an animal's, pressed again, goes back to human.
+   On a phone only the pressed one shows, not to cover the figures: touched, it opens the rest */
+function formaFlota(id, pj) {
+  const L = formasOf(pj), act = formaActiva(pj);
+  if (!L.length || !canWrite()) return null;
+  const usadas = new Set(['Hu']);
+  const ini = n => { const t = n.replace(/[^\p{L}]/gu, ''); for (let i = 1; i < t.length; i++) { const x = t[0].toUpperCase() + t[i].toLowerCase(); if (!usadas.has(x)) { usadas.add(x); return x; } } return t.slice(0, 2); };
+  const caja = h('div', { class: 'forma-flota-in', role: 'group', 'aria-label': 'Transformarse' });
+  const abre = si => { caja.classList.toggle('abierta', si); if (si) document.addEventListener('pointerdown', fuera); else document.removeEventListener('pointerdown', fuera); };
+  const fuera = e => { if (!caja.contains(e.target)) abre(false); };
+  const pon = async fid => {
+    if (window.matchMedia('(max-width: 600px)').matches && !caja.classList.contains('abierta')) { abre(true); return; }
+    abre(false);
+    if ((act ? act.id : null) === fid) return;
+    const B = [...caja.querySelectorAll('button')], antes = B.map(b => b.disabled);
+    B.forEach(b => { b.disabled = true; });
+    if (!(await setForma(id, fid))) B.forEach((b, i) => { b.disabled = antes[i]; });
+  };
+  const b = (txt, f, nombre, on, bloq, tit) => h('button', { type: 'button', class: 'hab-car', 'data-forma': f || 'humana', 'data-n': nombre, 'aria-pressed': String(on), disabled: bloq ? true : null, title: tit, 'aria-label': tit, onclick: () => pon(on ? null : f) }, txt);
+  caja.append(b('Hu', null, 'Forma humana', !act, false, act ? 'Volver a forma humana' : 'Está en forma humana'),
+    ...L.map(f => { const on = !!act && act.id === f.id; return b(ini(f.n), f.id, f.n, on, !!act && !on, on ? 'En forma de ' + f.n.toLowerCase() + ': pulsa para volver a forma humana' : (act ? 'Antes tiene que volver a forma humana: ' : 'Transformarse en ') + f.n.toLowerCase()); }));
+  return h('div', { class: 'forma-flota' }, caja);
+}
+
+export { cfAviso, cfCtl, esCf, formaDe, formaFlota, formasDeVirtudes, openCambiaformas, pendientes };

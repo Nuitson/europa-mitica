@@ -10,7 +10,7 @@ import { ARTS, fmt, h, norm } from '../base.js';
 import { ABIL_CATS, CHARS, S } from './state.js';
 import { toast } from './core.js';
 import { conConfianza, puntuacion } from './confianza.js';
-import { abLvl, artLvl, calc, curSeason, entriesOf, habLevel, HER, malusOf, manaArt, manaHab, numv, pjCar, sagaAura, sgn, spellTotal, domLvl } from './rules.js';
+import { abLvl, artLvl, calc, curSeason, entriesOf, habLevel, HER, malusOf, humano, manaArt, manaHab, numv, pjCar, sagaAura, sgn, spellTotal, domLvl } from './rules.js';
 import { GENERO_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { combate, equipoDe, ropaTxt } from './equipo.js';
 import { spellCat } from '../info.js';
@@ -184,6 +184,7 @@ function rellenar(J, u8, vals, trasfondo) {
 /* ---------- what goes in each field */
 const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
 function valores(J, pj, id) {
+  pj = humano(pj);   // on paper, the character's own shape
   const c = calc(pj, entriesOf(id)), [ca] = curSeason(), saga = (window.EM_WEB && window.EM_WEB.saga) || {};
   const F = J.campos, V = new Map();
   const put = (n, v) => {

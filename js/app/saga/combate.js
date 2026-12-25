@@ -12,6 +12,7 @@ import { combate as combatePj, equipoDe } from './equipo.js';
 import { dadoEstres } from './envejecimiento.js';
 import { tablasDesplegable } from './tablas.js';
 import { destello } from '../efectos.js';
+import { reglaOf } from './reglasoficiales.js';
 import { tamEf } from './virtudesjuego.js';
 
 const d10 = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10; };
@@ -164,6 +165,7 @@ function limiteActividad(pj) {
 const CLAVE = 'em:combate';
 function carga() { try { const e = JSON.parse(sessionStorage.getItem(CLAVE)); if (e && Array.isArray(e.c)) return e; } catch (x) { /* none */ } return { c: [], u: [], ronda: 0, orden: [], turno: 0, log: [], n: 1 }; }
 const MANIOBRAS = [['Desarmar', 9], ['Derribar', 3], ['Quitar un objeto', 6], ['Quitar el arma que empuña', 12]];
+const MANIOBRAS_LOM = [['Derribar o lanzar', 3], ['Agarrar', 1], ['Inmovilizar', 6], ['Placar', 1], ['Desarmar', 9], ['Quitar un objeto puesto', 6], ['Desmontar a un jinete', 6], ['Arrebatar el arma', 12]];
 
 function openCombate() {
   const E = carga();
@@ -171,11 +173,11 @@ function openCombate() {
   const log = t => { E.log.unshift(t); E.log = E.log.slice(0, 60); };
   const C = id => E.c.find(x => x.id === id);
   const FATPEN = [0, -1, -3, -5];
-  const malus = c => { if (c.pj && S.pj[c.pj]) { const e = estadoFisico(S.pj[c.pj]); return e.total; } const hw = c.heridas || {}; return HER.reduce((s, x) => s + (x[2] ? x[2] * numv(hw[x[0]]) : 0), 0) + FATPEN[Math.min(3, numv(c.fl))]; };
+  const malus = c => { if (c.pj && S.pj[c.pj]) { const e = estadoFisico(S.pj[c.pj]); return e.total; } const hw = c.heridas || {}; return HER.reduce((s, x) => s + (x[2] ? x[2] * numv(hw[x[0]]) : 0), 0) + FATPEN[Math.min(3, numv(c.fl))] + (c.con || []).reduce((s, k) => s + ({ ligera: -1, media: -3, grave: -5 }[k] || 0), 0); };
   const fatiga = (t, n) => { if (t.pj && S.pj[t.pj]) saveHurt(t.pj, { fatiga: Math.min(5, numv(S.pj[t.pj].fatiga) + n) }); else t.fl = Math.min(5, numv(t.fl) + n); };
   const hw = c => (c.pj && S.pj[c.pj] ? heridasDe(S.pj[c.pj]) : Object.assign({ ligera: 0, media: 0, grave: 0, incapacitado: 0, muerto: 0 }, c.heridas || {}));
   const setHw = (c, w) => { if (c.pj && S.pj[c.pj]) saveHurt(c.pj, { heridas: w }); else c.heridas = w; };
-  const fuera = c => { const w = hw(c); return w.incapacitado || w.muerto; };
+  const fuera = c => { const w = hw(c); return w.incapacitado || w.muerto || (c.con || []).some(k => k === 'incapacitado' || k === 'muerto') || (c.pj && S.pj[c.pj] && estadoFisico(S.pj[c.pj]).contusiones && estadoFisico(S.pj[c.pj]).fuera); };
   const unidadDe = c => E.u.find(u => u.m.includes(c.id));
   // defenders («grogs escudo»): someone defended can only be hurt once all his defenders are down, or if one of them botches his defence that round
   const defensoresDe = c => (c.defs || []).map(C).filter(Boolean);
@@ -195,10 +197,14 @@ function openCombate() {
   const box = h('div', { class: 'cbt' });
   let close = null;
   const num = (c, k, ph, w) => inp(String(c[k] == null ? '' : c[k]), v => { c[k] = v === '' ? 0 : Number(v); guarda(); }, { type: 'number', inputmode: 'numeric', 'aria-label': ph, placeholder: ph, style: 'width:' + (w || 4.6) + 'em' });
+  // «Defensa sin dados» (Lords of Men, p. 124): a fixed 6 in the Defence
+  const seisFijo = () => ({ v: 6, caras: [6], pifia: false, txt: '6 fijo' });
+  // the manoeuvres of the core book, or those of Lords of Men (p. 133) with that rule on
+  const maniobras = () => (reglaOf('lom-maniobras') ? MANIOBRAS_LOM : MANIOBRAS);
   function tira(c, defensa, proy) {
     const s = statsDe(c), u = unidadDe(c), m = malus(s);
     if (u) u.bonoPx = bonoGrupo(u);
-    const d = estres(1);
+    const d = defensa && reglaOf('lom-defensa-fija') ? seisFijo() : estres(1);
     // against missiles only the shield bonus counts (plus the Combat Ability): not Quickness, nor the weapon's Defense
     const base = defensa ? (proy ? numv(s.hab) + numv(s.esc) : s.def) : s.ata;
     let bono = 0, partes = [];
@@ -255,7 +261,7 @@ function openCombate() {
     if (op.refriega) { ta -= 3; ext.push('refriega −3'); }
     const v = ta - td;
     let txt = c.nombre + ' → ' + obj.nombre + ': ataque ' + a.d.txt + (a.d.pifia ? ' (PIFIA, total 0)' : ' + ' + a.base + (a.malus ? ' ' + sgn(a.malus) : '')) + (ext.length ? ' ' + ext.join(', ') : '') + ' = ' + ta + ' contra defensa' + (proy ? ' (solo escudo y habilidad, contra proyectiles)' : '') + ' ' + dfn.d.txt + (dfn.d.pifia ? ' (PIFIA, total 0)' : ' + ' + dfn.base + (dfn.malus ? ' ' + sgn(dfn.malus) : '')) + ' = ' + td + '. Ventaja ' + v + '. ';
-    if (op.maniobra) { const m = MANIOBRAS.find(x => x[0] === op.maniobra); txt += m ? (v >= m[1] ? 'Logra «' + m[0] + '» (hacía falta ' + m[1] + ').' : 'No logra «' + m[0] + '» (hacía falta ' + m[1] + ').') : ''; }
+    if (op.maniobra) { const m = maniobras().find(x => x[0] === op.maniobra); txt += m ? (v >= m[1] ? 'Logra «' + m[0] + '» (hacía falta ' + m[1] + ').' : 'No logra «' + m[0] + '» (hacía falta ' + m[1] + ').') : ''; }
     else if (op.presa) { if (v > 0) { obj.presa = { por: c.id, f: v + (obj.presa && obj.presa.por === c.id ? obj.presa.f : 0) }; txt += 'Presa con fuerza ' + obj.presa.f + '.'; } else txt += 'No logra apresar.'; }
     else if (op.fraccionar) { txt += v >= 0 ? fracciona(obj, op.partes) : 'No consigue romper el grupo.'; }
     else if (c.presa && c.presa.por === obj.id) { if (v > 0) { c.presa.f -= v; if (c.presa.f <= 0) { c.presa = null; const w = hw(obj); w.ligera += 1; setHw(obj, w); txt += 'Se libera de la presa e inflige una Herida Leve.'; } else txt += 'Fuerza de la presa: ' + c.presa.f + '.'; } else txt += 'Sigue apresado.'; }
@@ -264,6 +270,11 @@ function openCombate() {
         // non-lethal: the wound that a normal blow would do becomes Fatigue (and a lighter wound); the weapon's damage bonus does not count
         const k = nivelHerida(numv(statsDe(c).dan) + v - numv(statsDe(obj).agu), obj.tam), EF = { ligera: [1, null], media: [2, null], grave: [2, 'ligera'], incapacitado: [3, 'ligera'], muerto: [5, 'media'] };
         if (!k) txt += 'Refriega: sin efecto.';
+        else if (reglaOf('lom-contusiones')) {   // Lords of Men, pp. 131-132: a Bruise of that gravity, not Fatigue
+          const P = obj.pj && S.pj[obj.pj];
+          if (P) saveHurt(obj.pj, { contusiones: (Array.isArray(P.contusiones) ? P.contusiones : []).concat([{ n: k }]) }); else obj.con = (obj.con || []).concat([k]);
+          txt += 'Refriega: una contusión ' + { ligera: 'ligera', media: 'media', grave: 'grave', incapacitado: 'que incapacita', muerto: 'mortal' }[k] + '.';
+        }
         else { const e = EF[k]; fatiga(obj, e[0]); if (e[1]) { const w = hw(obj); w[e[1]] += 1; setHw(obj, w); } txt += 'Refriega (' + NOM[k].toLowerCase() + '): ' + e[0] + (e[0] === 1 ? ' nivel' : ' niveles') + ' de Fatiga' + (e[1] ? ' y una ' + NOM[e[1]].toLowerCase() : '') + '.'; }
       } else txt += aplica(obj, v, c, a);
     }
@@ -371,7 +382,7 @@ function openCombate() {
       const o = { sobre: false, dist: 0, mont: 0, refriega: false, presa: false, maniobra: '', fraccionar: false, partes: 2, proy: false };
       const ck = (k, t) => h('label', { class: 'fh' }, [h('input', { type: 'checkbox', onchange: ev => { o[k] = ev.target.checked; } }), ' ' + t]);
       const nIn = (k, t) => h('label', { class: 'fh' }, [t + ' ', inp('0', v => { o[k] = Number(v) || 0; }, { type: 'number', inputmode: 'numeric', style: 'width:4em', min: '0' })]);
-      const man = sel([['', '— ataque normal —']].concat(MANIOBRAS.map(m => [m[0], m[0] + ' (Ventaja ' + m[1] + ')'])), '', v => { o.maniobra = v; });
+      const man = sel([['', '— ataque normal —']].concat(maniobras().map(m => [m[0], m[0] + ' (Ventaja ' + m[1] + ')'])), '', v => { o.maniobra = v; });
       const atk = h('button', { type: 'button', class: 'btn' }, 'Atacar');
       atk.addEventListener('click', () => { if (!obj.value) { toast('No hay objetivo.'); return; } ataca(statsDe(c) === c ? c : C(u.vang), obj.value, o); });
       if (amparados.length) box.appendChild(h('p', { class: 'fh', text: amparados.map(x => x.nombre + ' está defendido por ' + defensoresDe(x).filter(d => !fuera(d)).map(d => d.nombre).join(' y ') + '. «El personaje defendido solo podrá ser herido si los defensores pifian o quedan incapacitados.»').join('. ') + '.' }));

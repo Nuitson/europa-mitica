@@ -11,7 +11,7 @@
 import { h } from '../base.js';
 import { dbWrite, field, inp, localPut, sel, stamp } from './core.js';
 import { S } from './state.js';
-import { curSeason, entriesOf, numv, pjCar, sprev } from './rules.js';
+import { curSeason, entriesOf, humano, numv, pjCar, sprev } from './rules.js';
 import { estres } from './combate.js';
 import { LAB_RUTINAS } from './laboratoriolibro.js';
 
@@ -155,7 +155,7 @@ function rutinaBox(d, pj, pjId, origId, onChange, ponInf, onReparto) {
     }
     // al dejar la Estimulada: la tirada de Vitalidad − Adicto
     if (st.deja) {
-      const fd = 3 * st.r, vit = numv(pjCar(pj).Vitalidad), adi0 = ((pj.personalidad || []).find(t => /adict/i.test(t.n || '')) || {}).v;
+      const fd = 3 * st.r, vit = numv(pjCar(humano(pj)).Vitalidad), adi0 = ((pj.personalidad || []).find(t => /adict/i.test(t.n || '')) || {}).v;
       d.abst = d.abst || {};
       if (d.abst.adicto == null && adi0 != null) d.abst.adicto = adi0;
       const res = h('p', { class: 'fh', 'aria-live': 'polite' });

@@ -5,6 +5,7 @@ import { page } from './views.js';
 import { KEYP, S, TIPOS, TIPOS_PL, tkey } from './saga/state.js';
 import { retratoPj } from './saga/imagenes.js';
 import { confirmButton, falta, field, monogram, openModal, pjsSorted, sagaCrumbs, statusNote, toast } from './saga/core.js';
+import { delAnimal, formaTxt } from './saga/virtudesjuego.js';
 import { edadTxt, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, ceremonialOn, ceremonyToggle, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, isRitual, malusOf, numv, REALM_POW, realmMod, refocusCer, sagaAura, sgn, spellTotal, vdCards, vdTreeCards, impioToggle, magiaAura, magiaAuraTxt } from './saga/rules.js';
 import { writeEstado } from './saga/seasons.js';
 import { spellInfo } from './info.js';
@@ -14,6 +15,7 @@ import { borrarPj } from './saga/pjfile.js';
 import { cargarAstro, cargarIberia, cielo, coordsDe, coordsTxt, cuando, fechaError, hora, iberiaDia, lugarDe, MESES, sucesos } from './astro.js';
 import { contabilidadSec, estudioSec, visSec } from './saga/alianzahojas.js';
 import { seresSec } from './saga/nuevo.js';
+import { cuantasOf, reglasOfSec } from './saga/reglasoficiales.js';
 import { viewGaleria } from './saga/galeria.js';
 import { viewPartidas } from './saga/partidas.js';
 import { ritualesSec } from './saga/rituales.js';
@@ -115,7 +117,7 @@ const masterPendiente = () => h('section', { class: 'm-sec' }, [h('h2', { class:
 
 /* ---------- OPCIONES: lo que se ajusta de la saga y casi nunca cambia (solo el máster): sus miembros, la invitación y las copias de
    seguridad, la contabilidad de la alianza y las reglas caseras con el material de blogs */
-const O_TABS = [['saga', 'Miembros y copias'], ['contabilidad', 'Contabilidad y vis'], ['estudio', 'Estudio'], ['homebrew', 'Homebrew']];
+const O_TABS = [['saga', 'Miembros y copias'], ['contabilidad', 'Contabilidad y vis'], ['estudio', 'Estudio'], ['oficiales', 'Nuevas reglas oficiales'], ['homebrew', 'Homebrew']];
 function viewOpciones(tab) {
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Opciones', null]]));
@@ -125,7 +127,7 @@ function viewOpciones(tab) {
   if (S.owner === true) {
     const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de las opciones' },
       O_TABS.map(([k, t]) => h('a', { class: 'tab', href: k === 'saga' ? '#opciones' : '#opciones--' + k, 'aria-current': k === cur ? 'page' : null,
-        text: t + (k === 'homebrew' && hbCount() ? ' · ' + hbCount() : '') })));
+        text: t + (k === 'homebrew' && hbCount() ? ' · ' + hbCount() : k === 'oficiales' && cuantasOf() ? ' · ' + cuantasOf() : '') })));
     page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
     scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
   }
@@ -139,6 +141,7 @@ function viewOpciones(tab) {
   if (cur === 'saga') { content.appendChild(seresSec()); content.appendChild(masterWeb()); }   // seresSec: which beings the players may create
   else if (cur === 'contabilidad') { content.appendChild(contabilidadSec()); content.appendChild(visSec()); }   // visSec: how much vis the saga has
   else if (cur === 'estudio') content.appendChild(estudioSec());
+  else if (cur === 'oficiales') content.appendChild(reglasOfSec((patch, msg) => writeEstado(patch(), msg), canWrite()));   // the optional rules of the official supplements
   else { content.appendChild(masterHomebrew()); content.appendChild(masterHbContent()); }
 }
 
@@ -644,7 +647,7 @@ function masterCard(p, compact) {
   if (et) card.appendChild(h('p', { class: 'm-her' + (estadoFisico(p).fuera ? ' out' : ''), text: et }));
   if (conConfianza(p)) card.appendChild(h('p', { class: 'm-conf' }, ['Confianza ' + puntuacion(p).v + ' · ' + puntosDe(p) + (puntosDe(p) === 1 ? ' Punto' : ' Puntos'), ' ', botonMenos(id)]));
   const fa = formaActiva(p);
-  if (formasOf(p).length) card.appendChild(h('div', { class: 'actions m-forma' }, [fa ? h('span', { class: 'badge-cur forma-on', text: 'En forma de ' + fa.n.toLowerCase() }) : null].concat(formaButtons(id, p))));
+  if (formasOf(p).length) card.appendChild(h('div', { class: 'actions m-forma' }, [fa ? h('span', { class: 'badge-cur forma-on', text: formaTxt(p) }) : null].concat(formaButtons(id, p))));
   const pers = (p.personalidad || []).filter(t => t && String(t.n || '').trim());
   card.appendChild(h('h3', { class: 'm-sub', text: 'Rasgos de personalidad' }));
   card.appendChild(pers.length ? h('div', { class: 'pers-chips' }, pers.map(t => h('span', { class: 'rep', text: t.n + ' ' + sgn(numv(t.v)) })))
@@ -657,7 +660,7 @@ function masterCard(p, compact) {
     else card.appendChild(h('p', { class: 'note', text: 'Ninguno.' }));
   });
   if (fa && (fa.virtudes || []).concat(fa.defectos || []).length) {
-    card.appendChild(h('h3', { class: 'm-sub', text: 'Del ' + fa.n.toLowerCase() + ', mientras está transformado' }));
+    card.appendChild(h('h3', { class: 'm-sub', text: delAnimal(fa).replace(/^d/, 'D') + ', mientras está transformado' }));
     card.appendChild(vdCards((fa.virtudes || []).concat(fa.defectos || []), x => (fa.defectos || []).includes(x) ? 'defecto' : 'virtud', p.genero));
   }
   const sp = (p.hechizos || []).filter(x => x && String(x.n || '').trim());

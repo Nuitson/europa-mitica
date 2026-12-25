@@ -106,6 +106,18 @@ function modsEfectos(pj) {
   });
   return out;
 }
+/* ---------- the animal shapes (Cambiapieles, Cambiaformas; saga/cambiaformas.js): while one is on (pj.formaActiva), the sheet is the character's and
+   the animal's in one: the animal's Size, physical Characteristics, Soak and Virtues and Flaws; the character's mind, Abilities and everything else */
+function formasOf(pj) { return Array.isArray(pj && pj.formas) ? pj.formas.filter(f => f && f.id && f.n) : []; }
+function formaActiva(pj) { const id = pj && pj.formaActiva; return id ? formasOf(pj).find(f => f.id === id) || null : null; }
+/* the same character in human shape */
+const humano = pj => (pj && pj.formaActiva ? Object.assign({}, pj, { formaActiva: null }) : pj);
+const delAnimal = f => (/^[aeiouáéíóú]?.*a$/i.test(f.n.split(' ')[0]) ? 'de la ' : 'del ') + f.n.toLowerCase();
+/* what the shape adds to the Soak, [[name, value]]: without what the character already has by a Virtue of the same name (Duro is not taken twice) */
+function formaAbs(pj, f) {
+  const suyas = new Set((efectosDe(pj).de.ag || []).map(x => tkey(x[0])));
+  return (Array.isArray(f && f.absorcion) ? f.absorcion : []).filter(x => Array.isArray(x) && nEf(x[1]) && !suyas.has(tkey(x[0]))).map(x => [String(x[0]), nEf(x[1])]);
+}
 function efectosDe(pj) {
   const r = { it: [], tam: null, car: {}, tamPor: [], carPor: {}, penDiv: 1, resiste: false, sinVejez: false, rapido: false, reflejos: false, furia: false, tieneFuria: false, lanz: 0, de: {} };
   NUM.forEach(k => { r[k] = 0; });
@@ -113,17 +125,26 @@ function efectosDe(pj) {
   const pon = (k, n, v) => { (r.de[k] = r.de[k] || []).push([n, v]); };
   if (!pj) return r;
   const mago = pj.tipo === 'Magus';
-  const lista = (pj.virtudes || []).map(x => ['virtud', x]).concat((pj.defectos || []).map(x => ['defecto', x]));
-  lista.forEach(([clase, x]) => {
+  // in an animal's shape: its Virtues and Flaws too (their figures are already in its own; only the rest counts), and those of the human body do not change it
+  const fa = formaActiva(pj), suyas = new Set(), enForma = k => !!(fa && fa.car && fa.car[k] != null);
+  const lista = (pj.virtudes || []).map(x => ['virtud', x]).concat((pj.defectos || []).map(x => ['defecto', x]))
+    .concat(fa ? (fa.virtudes || []).map(x => ['virtud', x, true]).concat((fa.defectos || []).map(x => ['defecto', x, true])) : []);
+  lista.forEach(([clase, x, animal]) => {
     if (!x || typeof x !== 'object') return;
     const ks = clave(x);
     const e = E.find(([re]) => ks.some(k => re.test(k)));
-    if (!e) return;
-    const f = e[1];
-    const nombre = String(x.n || x.en || '').trim() + (x.obj ? ' (' + x.obj + ')' : '');
+    if (!e || (animal && suyas.has(e))) return;
+    suyas.add(e);
+    let f = e[1];
+    if (animal) { const g = {}; ['t', 'cond', 'acc', 'bono', 'g', 'resiste', 'furia', 'reflejos'].forEach(k => { if (f[k] != null) g[k] = f[k]; }); f = g; }
+    else if (fa && ((f.tam != null && fa.tam != null) || (f.car && Object.keys(f.car).some(enForma)))) {
+      const car = {}; Object.keys(f.car || {}).filter(k => !enForma(k)).forEach(k => { car[k] = f.car[k]; });
+      f = Object.assign({}, f, { tam: fa.tam != null ? null : f.tam, car: car, t: 'No cuenta en esta forma: el Tamaño y el cuerpo son los ' + delAnimal(fa) + '.' });
+    }
+    const nombre = String(x.n || x.en || '').trim() + (x.obj ? ' (' + x.obj + ')' : '') + (animal ? ' (' + delAnimal(fa) + ')' : '');
     // estudio: a bonus or malus that only counts when studying (the seasons use it; the sheet's «Efectos en juego» leaves it out)
     // auto: what it does is already added to the figures (its t says just that); edad: it only counts when ageing (the seasons)
-    r.it.push({ n: nombre, clase: clase, t: f.t || '', cond: f.cond || '', acc: f.acc || '', bono: f.bono || 0, vd: x, estudio: ESTUDIO.some(k => f[k]), g: f.g || 'otros', auto: AUTO.some(k => f[k] != null), edad: !!(f.sinVejez || f.rapido) });   // vd: the virtue or flaw, for its tags (virtudesficha.js)
+    r.it.push({ n: nombre, clase: clase, t: f.t || '', cond: f.cond || '', acc: f.acc || '', bono: f.bono || 0, vd: x, estudio: ESTUDIO.some(k => f[k]), g: f.g || 'otros', auto: AUTO.some(k => e[1][k] != null), edad: !!(f.sinVejez || f.rapido) });   // vd: the virtue or flaw, for its tags (virtudesficha.js)
     NUM.forEach(k => { if (f[k]) r[k] += f[k]; });
     COMBATE.forEach(k => { if (f[k]) pon(k, nombre, f[k]); });
     if (f.lanzMago && mago) { r.lanz += f.lanzMago; pon('lanz', nombre, f.lanzMago); }
@@ -158,12 +179,15 @@ function efectosDe(pj) {
 }
 /* the size: what is written on the sheet plus what its Virtues and Flaws of size give (Grande +1, Enano −2…) */
 function tamEf(pj) {
+  const fa = formaActiva(pj);
+  if (fa && fa.tam != null) return nEf(fa.tam);   // in another shape, the animal's
   return (Number(pj && pj.tam) || 0) + (efectosDe(pj).tam || 0);
 }
 /* Characteristics changed by Virtues and Flaws (Enano, Sangre de Gigantes): the sheet's score ± the change, never beyond ±6 */
 function carEf(pj, car) {
   const d = efectosDe(pj).car, out = Object.assign({}, car);
-  Object.keys(d).forEach(k => { out[k] = Math.max(-6, Math.min(6, (Number(out[k]) || 0) + d[k])); });
+  const fa = formaActiva(pj);   // (an animal's score has no such limits)
+  Object.keys(d).forEach(k => { const v = Number(out[k]) || 0; out[k] = fa && fa.car && fa.car[k] != null ? v + d[k] : Math.max(-6, Math.min(6, v + d[k])); });
   return out;
 }
 /* the penalty of wounds and fatigue after Constitución Resistente: one point less (never below 0) */
@@ -208,4 +232,9 @@ function avanceLibro(pj, px) {
   if (e.libro < 0) v = Math.max(1, v + e.libro);
   return v;
 }
-export { EF_COMBATE, avanceEnsenado, avanceLibro, ajustaMalus, carEf, efectosDe, efectosOf, estudioTxt, hay, modsEfectos, modsTxt, tamEf };
+/* a hybrid shape (Muto Animal with a Corpus requisite and the like: upright and with hands): the animal's body, and it can hold weapons and wear a
+   shield and armour. pj.formaHibrida, only while in another shape */
+const esHibrida = pj => !!(pj && pj.formaHibrida && formaActiva(pj));
+const formaTxt = pj => { const f = formaActiva(pj); return f ? 'En forma ' + (esHibrida(pj) ? 'híbrida ' : '') + 'de ' + f.n.toLowerCase() : ''; };
+
+export { esHibrida, formaTxt, EF_COMBATE, avanceEnsenado, avanceLibro, ajustaMalus, carEf, efectosDe, efectosOf, estudioTxt, delAnimal, formaAbs, formaActiva, formasOf, hay, humano, modsEfectos, modsTxt, tamEf };
