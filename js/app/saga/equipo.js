@@ -57,6 +57,10 @@ const ARMAS_TODAS = ARMAS.concat(ARMAS_X);
 const ESCUDOS_X = ARMAS_LOM.filter(r => r[2] == null && r[3] == null && r[5] == null).map(r => [r[0], r[4], r[7], r[8], r[9]])
   .filter(r => !ESCUDOS.some(c => c[1] === r[1] && c[2] === r[2] && c[3] === r[3]));
 const ESCUDOS_TODOS = ESCUDOS.concat(ESCUDOS_X);
+/* the crossbows whose Damage does not add the Strength (Lords of Men, p. 138): always those of that book; those of «Alianzas», which add it, only with
+   the optional rule «Ballestas» switched on */
+const BALLESTAS_LOM = ARMAS_LOM.filter(r => r[1] === 'Ballesta').map(r => r[0]);
+const sinFuerza = w => BALLESTAS_LOM.includes(w.t) || (/ballesta/i.test(w.t) && reglaOf('lom-ballestas'));
 const TIPO_DANO = { C: 'aplastar', P: 'perforar', S: 'cortar' };
 ARMAS_LOM.forEach(r => { if (r[2] != null && !NOTA_ARMA[r[0]] && ARMAS_X.some(x => x[0] === r[0])) NOTA_ARMA[r[0]] = '«Lords of Men», p. ' + (r[1] === 'Arco' || r[1] === 'Ballesta' || r[1] === 'Arrojadiza' ? '138' : '137')
   + ': daño ' + String(r[10]).split(',').map(x => TIPO_DANO[x] || x).join(' o ') + '; época: ' + r[11] + (r[12] ? '; ' + r[12] + ' niveles de daño' : '') + '.'
@@ -146,7 +150,7 @@ function combate(pj, c, eq) {
     const lanz = reglaOf('lom-def-proyectil') && (w.hab === 'Arco' || w.hab === 'Arrojadiza'), enMano = lanz && /jabalina|javelin|hacha|axe/i.test(w.t);
     const hab = habN(w.hab), hd = lanz ? (enMano ? 'Un arma' : 'Pelea') : w.hab, hdv = lanz ? habN(hd) : hab, wd = lanz && !enMano ? 0 : w.def, conEscudo = !!eq.escudo && hd === 'Un arma';
     return { w: w, hab: hab, habDef: { n: hd, v: hdv, arma: wd }, escudo: conEscudo ? eq.escudo.def : 0, falta: w.fue != null && F('Fuerza') < w.fue ? w.fue - F('Fuerza') : 0,
-      ini: F('Rapidez') + w.ini - carga + ef.ini, ata: w.ata == null ? null : F('Destreza') + hab + w.ata + ef.ata, def: F('Rapidez') + hdv + wd + (conEscudo ? eq.escudo.def : 0) + ef.def, dan: w.dan == null ? null : F('Fuerza') + w.dan + ef.dan };
+      ini: F('Rapidez') + w.ini - carga + ef.ini, ata: w.ata == null ? null : F('Destreza') + hab + w.ata + ef.ata, def: F('Rapidez') + hdv + wd + (conEscudo ? eq.escudo.def : 0) + ef.def, dan: w.dan == null ? null : (sinFuerza(w) ? 0 : F('Fuerza')) + w.dan + ef.dan };
   };
   const armas = eq.armas.map(fila);
   // eq: what counts in the fight (in another shape, the natural weapons); abs: what the shape adds to the Soak
@@ -664,7 +668,7 @@ function viewEquipo(content, pj, id, opts) {
     stat('Iniciativa', fig(m.ini + mal), 'Rap ' + fig(cb.car('Rapidez')) + (w.ini ? ' · arma ' + fig(w.ini) : '') + (cb.carga ? ' · carga −' + cb.carga : '') + (cb.ef.ini ? cb.vt + sgn(cb.ef.ini) : '') + malTxt, mal ? 'neg' : ''),
     stat('Ataque', m.ata == null ? '—' : fig(m.ata + mal), 'Des ' + fig(cb.car('Destreza')) + ' · ' + w.hab + ' ' + m.hab + (w.ata ? ' · arma ' + fig(w.ata) : '') + (cb.ef.ata ? cb.vt + sgn(cb.ef.ata) : '') + malTxt, mal ? 'neg' : ''),
     stat('Defensa', fig(m.def + mal), 'Rap ' + fig(cb.car('Rapidez')) + ' · ' + m.habDef.n + ' ' + m.habDef.v + (m.habDef.arma ? ' · arma ' + fig(m.habDef.arma) : '') + (m.escudo ? ' · escudo +' + m.escudo : '') + (cb.ef.def ? cb.vt + sgn(cb.ef.def) : '') + malTxt, mal ? 'neg' : ''),
-    stat('Daño', fig(m.dan), m.dan == null ? 'No hace daño' : 'Fue ' + fig(cb.car('Fuerza')) + (w.dan ? ' · arma ' + fig(w.dan) : '') + (cb.ef.dan ? cb.vt + sgn(cb.ef.dan) : '')),
+    stat('Daño', fig(m.dan), m.dan == null ? 'No hace daño' : (sinFuerza(w) ? 'Sin sumar la Fuerza' : 'Fue ' + fig(cb.car('Fuerza'))) + (w.dan ? ' · arma ' + fig(w.dan) : '') + (cb.ef.dan ? cb.vt + sgn(cb.ef.dan) : '')),
     stat('Absorción', fig(cb.soak), 'Vit ' + fig(cb.car('Vitalidad')) + (cb.prot ? ' · armadura +' + cb.prot : '') + cb.abs.map(([l, x]) => ' · ' + l + ' ' + fig(x)).join('') + (cb.ef.ag ? cb.vt + sgn(cb.ef.ag) : ''))]);
   // «Fatiga ataque» and «Fatiga defensa» (ArM5, overexertion in combat): spend one level of Fatigue before rolling to add the weapon's Ability to the Attack or Defence total.
   // They are switches (aria-pressed): the first press asks, spends the level and adds the Ability; pressed again it stops adding but the Fatigue is NOT given back;
