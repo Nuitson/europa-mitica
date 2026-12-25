@@ -228,7 +228,7 @@ function crear(ctx) {
       const pintaVis = () => { visTxt.textContent = VIS.find(x => x[0] === vis.value)[2] + ' Se cambia luego en «Opciones».'; };
       vis.addEventListener('change', pintaVis);
       pintaVis();
-      // the tribunal of the covenant, with its description and its place on a sketch of Europe
+      // the tribunal of the covenant, with its description and its place on the map of Europe
       const trib = el('select', { id: 's-trib', 'aria-label': 'Tribunal' }, TRIBUNALES.map(([k, n]) => el('option', { value: k, text: n.replace(/^(el|los) /, '').replace(/^./, c => c.toUpperCase()) })));
       trib.value = 'iberia';
       const tribTxt = el('p', { class: 'gate-hint trib-txt' });
@@ -247,7 +247,9 @@ function crear(ctx) {
           el('div', { class: 'gate-fld' }, [el('span', { class: 'gate-lab', text: 'Primera estación' }), el('div', { class: 'gate-pair' }, [est, anio])]),
           fld('s-aura', 'Aura de la alianza', aura)]),
         el('div', { class: 'gate-fld' }, [el('label', { for: 's-vis', class: 'gate-lab', text: 'Vis de la saga' }), vis, visTxt]),
-        fld('s-trib', 'Tribunal de la alianza', trib), el('div', { class: 'trib-box' }, [mapa.el, el('div', { class: 'trib-desc' }, [tribImg, tribTxt])]),
+        fld('s-trib', 'Tribunal de la alianza', trib), el('div', { class: 'trib-box' }, [mapa.el,
+          el('p', { class: 'gate-hint' }, [el('a', { href: 'img/tribunales/europa-mitica-1220.webp', target: '_blank', rel: 'noopener', text: 'Ver el mapa de la Europa Mítica entero' }), el('span', { text: ' · Mapa de Ars Magica 5.ª edición, © Holocubierta Ediciones' })]),
+          el('div', { class: 'trib-desc' }, [tribImg, tribTxt])]),
         el('label', { class: 'gate-chk', for: 's-crear' }, [crear, el('span', { text: ' Al entrar, elegir la plantilla, los recursos y los datos de la alianza' })]),
         el('p', { class: 'gate-hint', text: 'Se abre el creador de alianzas: un ejemplo del libro básico, una situación de «Alianzas» con sus Ventajas y Trabas, y los recursos de partida. Es opcional y se puede hacer más tarde desde la ficha.' }),
         err, el('div', { class: 'gate-act' }, [go, back])]);

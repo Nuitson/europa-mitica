@@ -1,45 +1,58 @@
-/* Los tribunales de la Orden de Hermes: su nombre, una descripción corta y un esquema con su lugar en Europa. Sin dependencias:
+/* Los tribunales de la Orden de Hermes: su nombre, una descripción corta y el mapa con su lugar en Europa. Sin dependencias:
    lo usan la creación de sagas (js/cuenta.js, antes de cargar la aplicación) y las alianzas (saga/covenant.js). */
 const TRIBUNALES = [['hibernia', 'Hibernia'], ['loch-leglean', 'Loch Leglean'], ['stonehenge', 'Stonehenge'], ['normandia', 'Normandía'], ['rin', 'el Rin'],
   ['alpes', 'los Grandes Alpes'], ['provenza', 'Provenza'], ['iberia', 'Iberia'], ['roma', 'Roma'], ['tebas', 'Tebas'], ['levante', 'Levante'],
   ['transilvania', 'Transilvania'], ['novgorod', 'Nóvgorod']];
-/* la descripción y el punto del esquema (x, y sobre un cuadro de 100 × 70) de cada tribunal */
+/* la descripción de cada tribunal */
 const TRIB_INFO = {
-  hibernia: ['Irlanda. Un tribunal de magia muy ligada a lo feérico y a las antiguas tradiciones celtas.', 12, 22],
-  'loch-leglean': ['Escocia. Montañas y lagos con fuerte presencia feérica, tierras salvajes y pocas alianzas.', 22, 12],
-  stonehenge: ['Inglaterra y Gales. Ricos en antiguos lugares de poder y en auras mágicas y feéricas.', 27, 27],
-  normandia: ['Norte de Francia. Un reino poderoso con una Iglesia fuerte: la magia se hace con discreción cerca de ciudades y catedrales.', 33, 36],
-  rin: ['Alemania y el valle del Rin. Bosques profundos, castillos y una de las comunidades herméticas más antiguas, con Durenmar.', 46, 29],
-  alpes: ['Los Alpes y sus valles: Suiza, Austria y el norte de Italia. Montañas, pasos y rutas de comerciantes.', 46, 42],
-  provenza: ['Sur de Francia. Ciudades comerciales, trovadores y herejías, con una Iglesia atenta.', 36, 50],
-  iberia: ['Hispania y Portugal. La frontera de la Reconquista entre cristianos y musulmanes; el tribunal de Arazas.', 18, 57],
-  roma: ['Italia central y del sur. Ciudades-estado, la Iglesia y el peso de las ruinas romanas.', 49, 54],
-  tebas: ['Grecia y los Balcanes, bajo el Imperio bizantino: un tribunal distinto y apartado del resto.', 66, 58],
-  levante: ['Tierra Santa y el Mediterráneo oriental: cruzadas, desierto y una cultura muy distinta.', 86, 64],
-  transilvania: ['Hungría y los Cárpatos. Tierra de frontera y sede de la Casa Tremere.', 63, 40],
-  novgorod: ['Rusia y las tierras eslavas: bosques inmensos, estepa y pocas alianzas.', 74, 15]
+  hibernia: ['Irlanda. Un tribunal de magia muy ligada a lo feérico y a las antiguas tradiciones celtas.'],
+  'loch-leglean': ['Escocia. Montañas y lagos con fuerte presencia feérica, tierras salvajes y pocas alianzas.'],
+  stonehenge: ['Inglaterra y Gales. Ricos en antiguos lugares de poder y en auras mágicas y feéricas.'],
+  normandia: ['Norte de Francia. Un reino poderoso con una Iglesia fuerte: la magia se hace con discreción cerca de ciudades y catedrales.'],
+  rin: ['Alemania y el valle del Rin. Bosques profundos, castillos y una de las comunidades herméticas más antiguas, con Durenmar.'],
+  alpes: ['Los Alpes y sus valles: Suiza, Austria y el norte de Italia. Montañas, pasos y rutas de comerciantes.'],
+  provenza: ['Sur de Francia. Ciudades comerciales, trovadores y herejías, con una Iglesia atenta.'],
+  iberia: ['Hispania y Portugal. La frontera de la Reconquista entre cristianos y musulmanes; el tribunal de Arazas.'],
+  roma: ['Italia central y del sur. Ciudades-estado, la Iglesia y el peso de las ruinas romanas.'],
+  tebas: ['Grecia y los Balcanes, bajo el Imperio bizantino: un tribunal distinto y apartado del resto.'],
+  levante: ['Tierra Santa y el Mediterráneo oriental: cruzadas, desierto y una cultura muy distinta.'],
+  transilvania: ['Hungría y los Cárpatos. Tierra de frontera y sede de la Casa Tremere.'],
+  novgorod: ['Rusia y las tierras eslavas: bosques inmensos, estepa y pocas alianzas.']
 };
 const NS = 'http://www.w3.org/2000/svg';
 const svg = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k])); if (text != null) e.textContent = text; return e; };
 const cap = n => n.replace(/^(el|los) /, '').replace(/^./, c => c.toUpperCase());
 
-/* un esquema de Europa (no a escala) con todos los tribunales y el elegido resaltado; devuelve { el, set(clave) } */
+/* el contorno de cada tribunal sobre img/tribunales/europa.webp (904 × 630) */
+const TRIB_FORMA = {
+  hibernia: 'M147 90L175 90L175 106L173 108L168 108L168 113L174 112L174 115L170 115L168 125L158 129L158 138L163 142L163 150L156 150L146 164L142 162L133 162L131 165L123 165L122 168L119 169L103 169L100 164L94 163L94 150L96 150L96 146L99 144L99 139L101 137L105 139L113 137L113 132L105 131L106 120L113 118L113 111L120 110L121 107L126 107L128 111L133 111L134 104L139 103L141 97L147 96ZM172 148L174 148L173 171L154 172L154 170L157 166L168 164L168 159L165 158L164 151L172 150Z',
+  'loch-leglean': 'M219 38L224 40L224 46L221 47L220 54L214 58L214 60L209 60L209 65L220 63L221 68L227 68L228 74L225 77L225 83L240 84L241 94L221 95L218 98L213 98L213 103L218 110L218 120L180 120L179 118L167 114L151 86L151 83L158 84L160 81L164 81L164 77L167 75L167 68L164 68L163 64L159 64L159 62L165 62L166 55L171 55L174 46L178 43L187 41L188 49L194 49L198 41L207 45L216 45Z',
+  stonehenge: 'M181 120L218 120L220 127L225 129L225 133L228 137L228 148L230 149L229 163L240 166L241 170L244 171L241 183L236 187L236 201L234 202L234 207L242 208L244 205L247 205L243 214L231 214L232 207L227 207L226 211L224 211L224 209L212 209L209 207L203 207L202 210L198 211L191 210L191 207L184 207L180 204L173 204L171 208L161 211L160 206L153 206L149 210L145 210L144 207L140 205L142 200L150 199L151 196L154 195L154 190L158 190L158 187L161 187L161 182L159 182L159 179L155 176L154 170L157 166L168 164L168 159L165 158L164 151L172 150L172 148L176 146L188 147L190 145L189 122L182 122L182 131L179 131L178 133L172 132L175 125L181 123Z',
+  normandia: 'M234 207L269 227L290 247L291 337L236 328L193 313L176 308L178 291L175 290L174 275L146 244L142 239L142 235L147 233L156 234L156 231L158 230L158 234L164 233L172 237L172 240L177 240L177 229L174 229L173 225L176 223L178 225L183 225L185 221L193 222L195 228L200 231L209 231L212 226L226 223L226 221L230 219L230 214Z',
+  provenza: 'M174 307L237 328L291 336L299 356L298 360L295 360L293 364L285 363L285 366L280 366L279 372L272 372L267 375L261 373L257 373L255 367L245 367L245 362L238 362L233 367L228 367L228 383L226 390L221 382L191 361L162 348Z',
+  iberia: 'M82 316L85 317L88 324L92 326L109 329L114 334L120 334L122 336L134 336L136 339L142 339L144 341L149 341L154 345L161 346L194 362L227 383L227 390L218 396L212 397L209 401L195 401L190 403L190 409L168 427L169 439L174 443L174 449L163 451L162 456L157 459L156 465L147 466L139 469L138 474L129 478L98 473L94 475L84 475L82 477L82 484L71 484L73 483L73 477L67 473L66 461L58 451L44 452L40 448L32 448L31 450L29 447L29 443L34 439L35 434L35 422L32 419L34 398L43 390L46 384L46 377L50 376L53 367L54 352L57 345L54 328L59 323L71 323L73 318ZM228 423L235 423L240 429L238 431L225 432L221 442L215 443L214 441L203 437L203 432L213 426L217 426L219 429L224 429L225 425Z',
+  rin: 'M363 139L374 139L369 140L368 149L373 149L373 145L376 143L378 147L381 148L381 154L386 154L387 157L403 155L408 153L409 150L425 145L435 145L437 152L447 151L448 143L451 141L460 141L467 203L480 253L411 278L397 248L379 236L370 235L339 247L289 273L268 227L234 212L236 208L250 205L253 200L256 200L257 196L262 196L264 188L269 185L269 180L272 179L272 168L277 167L279 163L283 163L284 160L287 160L288 158L296 162L303 162L305 159L319 160L321 158L321 153L319 153L316 140L350 141Z',
+  alpes: 'M374 233L397 247L412 278L363 301L358 314L317 316L314 318L289 331L289 272L302 267L338 247Z',
+  roma: 'M357 314L362 326L362 328L358 330L357 337L355 337L355 343L357 346L356 354L358 358L361 359L368 368L379 369L379 378L381 382L380 388L384 392L387 392L388 396L391 396L396 400L408 399L408 410L424 414L426 419L437 422L440 427L443 427L444 441L439 443L435 441L433 434L425 431L418 432L417 443L427 449L428 460L425 463L418 464L418 471L413 473L413 479L410 482L398 482L397 490L399 491L400 497L398 498L397 505L385 504L379 496L369 495L365 493L363 488L350 484L349 476L353 472L364 470L368 471L370 476L384 476L390 472L400 472L402 470L403 461L406 461L406 453L401 447L400 440L387 437L385 435L385 430L381 429L380 425L376 424L371 415L360 415L358 411L353 410L349 401L331 401L328 398L327 390L330 388L330 383L324 378L325 368L322 363L319 363L319 357L314 355L314 353L311 353L309 350L304 350L303 353L300 353L299 363L288 363L287 346L289 345L292 331L316 316ZM310 373L315 377L315 397L312 405L312 410L315 412L317 422L316 439L314 442L315 450L307 452L305 457L296 457L294 454L292 448L293 436L289 422L293 415L301 415L306 411L306 406L300 405L298 387L301 382L307 378L307 374Z',
+  transilvania: 'M479 252L545 272L592 308L593 312L591 312L590 331L584 331L584 358L574 362L574 377L529 373L492 387L474 411L465 436L464 438L450 424L450 421L447 421L447 418L451 418L452 415L452 402L442 393L438 393L431 387L425 386L424 379L418 379L417 384L411 383L411 375L408 371L402 370L399 366L394 364L390 357L390 351L382 350L381 346L372 347L369 342L368 328L362 328L357 312L362 299L366 297L416 275Z',
+  tebas: 'M531 372L574 376L579 382L581 391L587 395L598 394L604 390L627 391L628 386L647 381L651 406L580 481L577 485L577 492L572 491L571 480L578 479L578 471L558 476L558 466L551 463L552 456L553 454L558 454L558 449L553 449L548 445L549 434L539 435L537 432L526 432L520 436L514 435L514 440L517 443L521 443L526 442L528 444L527 448L524 449L524 454L530 455L532 461L535 464L538 464L540 469L551 473L551 480L556 481L556 487L543 489L539 495L534 495L534 486L543 484L545 476L541 476L539 472L532 472L532 479L530 481L522 480L522 483L516 487L520 502L517 504L510 503L508 506L504 504L502 498L494 499L492 497L488 482L479 483L475 480L475 473L473 473L472 465L477 467L477 475L483 475L484 466L481 463L481 454L467 450L464 436L473 411L491 387ZM523 513L534 513L536 515L560 514L561 517L569 517L569 524L563 525L560 528L545 530L541 525L535 523L524 525L522 523Z',
+  levante: 'M728 441L761 490L742 568L710 566L713 561L711 544L715 538L714 523L716 520L716 507L688 507L687 511L681 512L679 515L668 514L663 509L661 506L657 506L652 492L659 492L660 494L667 494L669 492L674 495L683 495L685 491L696 487L696 485L701 485L701 493L704 495L710 495L712 492L716 492L716 487L712 484L714 474L712 474L710 469L699 469L698 467L693 467L689 477L683 479L676 485L667 488L662 488L657 485L655 479L675 448Z',
+  novgorod: 'M457 0L564 0L564 3L586 33L655 105L685 179L699 260L697 271L693 272L688 266L683 266L676 275L669 275L666 280L662 281L662 283L657 286L657 291L662 294L663 297L669 297L669 294L675 293L675 291L691 291L692 283L694 282L695 276L697 276L694 304L689 301L684 301L679 306L672 306L671 313L662 315L658 323L651 327L644 325L642 320L642 317L639 317L639 311L625 311L624 308L629 302L629 297L613 296L612 292L603 293L602 301L594 311L544 272L479 253L464 202L463 187L462 143L464 140L464 132L462 131L461 126L461 105L464 103L464 95L468 90L472 90L472 84L468 81L468 74L470 74L471 64L474 61L484 62L486 55L490 55L490 53L495 53L496 51L502 51L503 49L528 49L529 43L531 43L532 40L538 39L538 34L532 33L532 31L517 31L514 35L511 35L510 38L499 39L497 44L483 47L483 52L481 52L481 48L472 45L472 38L461 34L460 26L463 22L463 17L460 12L460 3L457 2Z'
+};
+/* el «Mapa de los Tribunales» de la edición de Holocubierta, con cada tribunal pulsable y el elegido resaltado; devuelve { el, set(clave) } */
 function mapaTribunales(sel, onPick) {
-  const root = svg('svg', { viewBox: '0 0 100 70', class: 'trib-map', role: 'group', 'aria-label': 'Esquema de los tribunales de Europa, no a escala' });
-  root.appendChild(svg('rect', { x: 0.5, y: 0.5, width: 99, height: 69, rx: 3, class: 'tm-frame' }));
-  const dots = {};
+  const root = svg('svg', { viewBox: '0 0 904 630', class: 'trib-map', role: 'group', 'aria-label': 'Mapa de los Tribunales de Europa: pulsa uno para elegirlo' });
+  root.appendChild(svg('image', { href: 'img/tribunales/europa.webp', x: 0, y: 0, width: 904, height: 630 }));
+  const formas = {};
   TRIBUNALES.forEach(([k, n]) => {
-    const [, x, y] = TRIB_INFO[k];
-    const g = svg('g', { class: 'tm-dot', tabindex: '0', role: 'button', 'aria-label': cap(n) });
-    g.appendChild(svg('circle', { cx: x, cy: y, r: 2.6 }));
-    g.appendChild(svg('text', { x: x, y: y - 4, 'text-anchor': 'middle' }, cap(n)));
+    const g = svg('path', { d: TRIB_FORMA[k], class: 'tm-trib', tabindex: '0', role: 'button', 'aria-label': cap(n) });
+    g.appendChild(svg('title', {}, cap(n)));
     const pick = () => { if (onPick) onPick(k); };
     g.addEventListener('click', pick);
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-    root.appendChild(g); dots[k] = g;
+    root.appendChild(g); formas[k] = g;
   });
-  root.appendChild(svg('text', { x: 98, y: 68, 'text-anchor': 'end', class: 'tm-note' }, 'Esquema, no a escala'));
-  const set = k => Object.keys(dots).forEach(d => dots[d].classList.toggle('on', d === k));
+  const set = k => Object.keys(formas).forEach(d => { formas[d].classList.toggle('on', d === k); formas[d].setAttribute('aria-pressed', String(d === k)); });
   set(sel);
   return { el: root, set: set };
 }
