@@ -10,7 +10,7 @@ import { ABBR, artOf, ARTS_F, ARTS_T, artVar, h, R, scrollHint } from '../base.j
 import { page } from '../views.js';
 import { S } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
-import { ARM_CLASES, ARM_TIPOS, canWrite, claseArm, esMagico, esMio, numv } from './rules.js';
+import { ARM_CLASES, ARM_TIPOS, canWrite, claseArm, esMagico, esMio, numv, quedaArm } from './rules.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { campoImagen, guardaImagen } from './imagenlibro.js';
 import { cuadricula, filas, tarjeta } from './tarjetalibro.js';
@@ -27,9 +27,9 @@ const DEPASO = ' que los magos crean en sus estaciones: entran solas al pasar la
 const AYUDA = { armas: 'Las armas y los escudos' + DEPASO.replace('solas', 'solos'), armaduras: 'Las armaduras' + DEPASO, conexiones: 'Las Conexiones Arcanas que los magos fijan en sus estaciones: entran solas al pasar la estación, de uso común o en secreto.',
   objetos: 'Los demás objetos' + DEPASO.replace('solas', 'solos'), singulares: 'Los objetos que se encuentran en las aventuras: reliquias, artefactos y otras piezas únicas.', mundano: 'Las armas, armaduras y cosas sin magia.' };
 const tabDe = x => claseArm(x)[0];
-// how many there are: 0 is kept (spent, lost or lent), a missing figure counts as one
+// how many there are: a missing figure counts as one; what has 0 is not shown (quedaArm), only in «Ver los que no se muestran»
 const cantOf = x => x.cant === '' || x.cant == null ? 1 : numv(x.cant);
-const objetos = () => Object.keys(S.arm).map(id => Object.assign({ _id: id }, S.arm[id]))
+const objetos = agotados => Object.keys(S.arm).filter(id => quedaArm(S.arm[id]) === !agotados).map(id => Object.assign({ _id: id }, S.arm[id]))
   .sort((a, b) => ARM_TIPOS.indexOf(a.tipo) - ARM_TIPOS.indexOf(b.tipo) || String(a.n || '').localeCompare(String(b.n || ''), 'es'));
 
 /* ---------- the card of an object */
@@ -89,6 +89,14 @@ function abreObjeto(x) {
   const close = openModal(String(x.n || '').trim() || 'Objeto', cuerpo, [edit, gasta, uso, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
 }
 
+/* what has a quantity of 0, for who may write: its editor gives it a quantity again, or deletes it */
+function abreAgotados() {
+  const L = objetos(true);
+  const close = openModal('Objetos con cantidad 0', [h('p', { class: 'fh', text: 'No se muestran en la armería. Pulsa uno para cambiarle la cantidad, y volverá a su pestaña, o para borrarlo.' }),
+    h('ul', { class: 'clean' }, L.map(x => h('li', null, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { close(); openArmEditor(x._id); } }, String(x.n || '').trim() || 'Sin nombre'), h('span', { class: 'fh', text: ' · ' + [x.tipo, x.donde].filter(Boolean).join(', ') })])))],
+    [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+}
+
 /* ---------- the page */
 function viewArmeria(tab) {
   const TABS = pestanas(), T = TABS.find(t => t[0] === tab) || TABS[0], cur = T[0], L = objetos();
@@ -109,6 +117,8 @@ function viewArmeria(tab) {
     content.appendChild(R.stats({ items: TABS.slice(1).map(([k, t]) => ({ l: t, v: String(n[k] || 0) })) }));
     if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openArmEditor(null) }, 'Añadir a la armería'), ejemplos()]));
     lista(content, L, 'La armería está vacía.');
+    const n0 = canWrite() ? objetos(true).length : 0;
+    if (n0) content.appendChild(h('p', { class: 'fh' }, [n0 === 1 ? 'Hay 1 objeto con cantidad 0, que no se muestra. ' : 'Hay ' + n0 + ' objetos con cantidad 0, que no se muestran. ', h('button', { type: 'button', class: 'btn ghost', onclick: abreAgotados }, n0 === 1 ? 'Verlo' : 'Verlos')]));
   } else {
     content.appendChild(h('p', { class: 'doc-blurb', text: AYUDA[cur] }));
     if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openArmEditor(null, { tipo: T[2] ? T[2][0] : 'Arma' }) }, T[3])].concat(cur === 'objetos' ? [ejemplos()] : [])));

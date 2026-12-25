@@ -7,7 +7,7 @@ import { retratoDe, retratoPj } from './imagenes.js';
 import { monogram, pjsSorted, sagaChanged, statusNote } from './core.js';
 import { enfoca, focusPending } from '../views.js';
 import { hbActive, hbSync, hbTitle } from './homebrew.js';
-import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esReserva, porElegir, numv, reservaVis, skey, sname } from './rules.js';
+import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esReserva, porElegir, numv, quedaArm, reservaVis, skey, sname } from './rules.js';
 import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { galeriaFlotante } from './galeria.js';
@@ -123,7 +123,7 @@ function renderSagaSide() {
   box.appendChild(h('div', { class: 'tree' }, u));
   // the covenant: its sheet in the web first (saga/alianza.js), then its spreadsheets in the archive (the old sheet, marked as
   // such, and its vis), and the armoury and the library kept in the web
-  const narm = Object.keys(S.arm).length, fa = fichaArchivo();
+  const narm = Object.values(S.arm).filter(quedaArm).length, fa = fichaArchivo();
   const cov = h('ul', null, sd.cov.map(d => h('li', null, sheetLink(d, raw, d === fa ? 'archivo' : ''))));
   cov.insertBefore(h('li', null, docLink('#alianza--propia', ICON.sheet, 'Ficha', raw === 'alianza--propia')), cov.firstChild);
   // the covenant's vis: its page (saga/vispagina.js), with the pawns in the stock

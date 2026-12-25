@@ -5,7 +5,7 @@
    o: { AJ, id, can, propia, niv, pres, balance(vt), abre(pestaña) } */
 import { ABBR, artOf, artVar, h } from '../base.js';
 import { S } from './state.js';
-import { ARM_CLASES, claseArm, esMagico, numv, visAnual } from './rules.js';
+import { ARM_CLASES, claseArm, esMagico, numv, quedaArm, visAnual } from './rules.js';
 import { pcFila } from './pcedit.js';
 import { lista } from './filtros.js';
 import { avisosDe, ROLES_VT } from './reglasalianza.js';
@@ -134,7 +134,7 @@ function armeria(f, o) {
   ARM_CLASES.forEach(c => { L[c[0]] = []; });
   const fila = (v, img, nom, sub, pts) => ({ v: v, el: h('div', { class: 'rp-row sc con-img' }, [img, h('span', { class: 'rp-lig' }, [nom, sub ? h('span', { class: 'fh', text: ' · ' + sub }) : null].filter(Boolean)), pts ? h('span', { class: 'rp-ptx', text: pts }) : null].filter(Boolean)) });
   const ptx = x => (x.coste != null ? 'no cuesta puntos' : plural(x.pts, 'punto', 'puntos'));
-  Object.keys(S.arm || {}).map(id => [id, S.arm[id]]).filter(([, x]) => x && x.n).sort((a, b) => String(a[1].n).localeCompare(String(b[1].n), 'es')).forEach(([id, x]) => {
+  Object.keys(S.arm || {}).map(id => [id, S.arm[id]]).filter(([, x]) => x && x.n && quedaArm(x)).sort((a, b) => String(a[1].n).localeCompare(String(b[1].n), 'es')).forEach(([id, x]) => {
     const n = x.cant === '' || x.cant == null ? 1 : numv(x.cant), p = deFila[id], magico = esMagico(x), cl = claseArm(x)[0];
     L[cl].push(fila({ Nombre: x.n, Tipo: x.tipo || 'Otro', Cantidad: n, Lleva: x.donde || '', Puntos: p ? p.pts : '' }, miniatura(x.img, magico ? 'objeto' : 'otros', 'img-s', ''),
       h('a', { href: '#armeria--' + cl, text: x.n }), [magico ? (numv(x.nivel) ? 'efectos de nivel ' + numv(x.nivel) : '') : x.tipo || '', n === 1 ? '' : '× ' + n, x.donde || ''].filter(Boolean).join(', '), p ? ptx(p) : ''));

@@ -7,7 +7,7 @@ import { ARTS } from '../base.js';
 import { magnitudDe, permanentes } from './aegis.js';
 import { CAT_OF, S, SEASONS, tkey } from './state.js';
 import { toast } from './core.js';
-import { ARM_MAGICOS, calendarioAlianza, curSeason, labDe, numv, sagaAura, sgn, sname, visAnual, visEstTxt } from './rules.js';
+import { ARM_MAGICOS, calendarioAlianza, curSeason, labDe, numv, quedaArm, sagaAura, sgn, sname, visAnual, visEstTxt } from './rules.js';
 
 /* ---------- the page */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -95,7 +95,7 @@ const PC_CATS = [['Biblioteca', /^(biblioteca|libros)/], ['Textos de Laboratorio
   ['Especialistas', /^especialistas/], ['Laboratorios', /^laboratorios?/], ['Dinero', /^(dinero|riqueza|tesor)/]];
 const minus = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const ARM_ARMAS = ['Arma', 'Armadura', 'Escudo', 'Munición'];
-const armeria = tipos => Object.keys(S.arm || {}).map(id => S.arm[id]).filter(x => x && x.n && tipos.includes(x.tipo || 'Otro')).sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
+const armeria = tipos => Object.keys(S.arm || {}).map(id => S.arm[id]).filter(x => x && x.n && quedaArm(x) && tipos.includes(x.tipo || 'Otro')).sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
 
 async function hojasFicha() {
   const [{ fichaImprimir }, AH, G] = await Promise.all([import('./alianza.js'), import('./alianzahojas.js'), import('./gobierno.js')]);

@@ -10,7 +10,7 @@ import { ARTS, fmt, h, norm } from '../base.js';
 import { ABIL_CATS, CHARS, S } from './state.js';
 import { toast } from './core.js';
 import { conConfianza, puntuacion } from './confianza.js';
-import { abLvl, artLvl, calc, curSeason, entriesOf, habLevel, HER, malusOf, humano, manaArt, manaHab, numv, pjCar, sagaAura, sgn, spellTotal, domLvl } from './rules.js';
+import { abLvl, artLvl, calc, curSeason, entriesOf, habLevel, HER, malusOf, humano, manaArt, manaHab, numv, pjCar, quedaArm, sagaAura, sgn, spellTotal, domLvl } from './rules.js';
 import { GENERO_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { combate, equipoDe, ropaTxt } from './equipo.js';
 import { spellCat } from '../info.js';
@@ -240,7 +240,7 @@ function valores(J, pj, id) {
   put(F.aguante, num(cb.soak));
   if (cb.peso) put(F.carga, cb.peso + (cb.carga ? ' (carga ' + cb.carga + ')' : ''));
   const quien = norm(String(pj.nombre || '').split(/\s+/)[0] || '');
-  const lleva = quien.length >= 3 ? Object.values(S.arm || {}).filter(x => x && x.n && norm(x.donde || '').split(/[^a-z0-9]+/).includes(quien)) : [];
+  const lleva = quien.length >= 3 ? Object.values(S.arm || {}).filter(x => x && x.n && quedaArm(x) && norm(x.donde || '').split(/[^a-z0-9]+/).includes(quien)) : [];
   const di = eq.dinero, bolsa = [di.l ? di.l + ' libras' : '', di.s ? di.s + ' sueldos' : '', di.d ? di.d + ' dineros' : ''].filter(Boolean).join(', ');
   put(F.equipo, [eq.escudo ? 'Escudo: ' + (eq.escudo.n || eq.escudo.t) + ' (Def ' + num(eq.escudo.def) + ')' : '']
     .concat(eq.mochila.map(x => x.n + (x.cant > 1 ? ' (×' + x.cant + ')' : '') + (x.d ? ': ' + x.d : '')))

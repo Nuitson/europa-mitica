@@ -9,7 +9,7 @@ import { enfoca, focusPending, page } from './views.js';
 import { fetchLibro, MOVIDAS } from './libroguia.js';
 import { S, tkey } from './saga/state.js';
 import { openModal } from './saga/core.js';
-import { abLvl, claseArm, sname } from './saga/rules.js';
+import { abLvl, claseArm, quedaArm, sname } from './saga/rules.js';
 import { sagaIndex } from './saga/characters.js';
 import { otrasIds, otrasOcultas, tribHidden, tribName } from './saga/covenant.js';
 import { catInfo, hechCat, vdInfo } from './info.js';
@@ -41,7 +41,7 @@ function deSaga() {
   sagaIndex(e => { if (e.focus) L({ n: e.t, sub: e.sub, href: e.href, foco: e.focus }); else if (/--hechizos$/.test(e.href)) { const n = e.t.split(' · '); L({ n: n[0], sub: e.sub, href: e.href, txt: [n.slice(1).join(' · ')], busca: n[0] }); } });
   Object.values(S.li).forEach(x => L({ n: x.n || 'Libro sin título', sub: 'Biblioteca · ' + [x.tipo, x.tema].filter(Boolean).join(' de '), href: '#libros--' + (x.tipo === 'Summa' ? 'summas' : x.tipo === 'Tractatus' ? 'tractatus' : 'mundanos'), txt: [[x.autor, x.idioma, x.nivel ? 'nivel ' + x.nivel : '', x.calidad ? 'calidad ' + x.calidad : ''].filter(Boolean).join(' · ')], busca: x.n }));
   Object.values(S.tx).forEach(x => L({ n: x.n || 'Texto sin título', sub: 'Biblioteca · ' + (x.clase === 'enc' ? 'Encantamiento' : 'Texto de laboratorio'), href: '#libros--' + (x.clase === 'enc' ? 'encantamientos' : 'hechizos'), txt: [[x.tec, x.forma, x.nivel ? 'nivel ' + x.nivel : '', x.autor].filter(Boolean).join(' · ')], busca: x.n }));
-  Object.values(S.arm).forEach(x => L({ n: x.n || 'Objeto', sub: 'Armería · ' + (x.tipo || 'Objeto'), href: '#armeria--' + claseArm(x)[0], txt: [x.donde, x.nota].filter(Boolean), busca: x.n }));
+  Object.values(S.arm).filter(quedaArm).forEach(x => L({ n: x.n || 'Objeto', sub: 'Armería · ' + (x.tipo || 'Objeto'), href: '#armeria--' + claseArm(x)[0], txt: [x.donde, x.nota].filter(Boolean), busca: x.n }));
   Object.values(S.cro).forEach(x => L({ n: x.titulo || sname(x.anio, x.est), sub: 'Crónica · ' + sname(x.anio, x.est), href: '#cronica--saga', txt: String(x.texto || '').split(/\n+/).filter(Boolean), busca: x.titulo || sname(x.anio, x.est) }));
   Object.values(S.lab).forEach(x => { if (x.dueno && S.pj[x.dueno]) L({ n: x.n || 'Laboratorio de ' + S.pj[x.dueno].nombre, sub: 'Laboratorio · ' + S.pj[x.dueno].nombre, href: '#pj--' + x.dueno + '--laboratorio', sinFoco: true }); });
   const gente = (f, de, href) => (((f || {}).hab || {}).personas || []).forEach(p => { if (p && p.n && !(p.pj && S.pj[p.pj])) L({ n: p.n, sub: 'Habitante de ' + de, href: href + '--habitantes', txt: [p.ocu, p.nota].filter(Boolean), busca: p.n }); });

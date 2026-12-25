@@ -7,7 +7,7 @@ import { S, tkey } from './state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './core.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { activos, delAnimal, efectosDe, formaAbs, formaActiva, habMagica, magiaCriatura, tamEf } from './virtudesjuego.js';
-import { calc, canWrite, entriesOf, estadoFisico, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
+import { calc, canWrite, entriesOf, estadoFisico, habLevel, numv, pjCar, quedaArm, saveHurt, sgn } from './rules.js';
 import { ARMAS_LOM, ARMADURAS_LOM, SURCOATS_LOM, YELMOS_LOM } from './equipolom.js';
 import { ICONOS } from './iconos.js';
 import { esMovil } from './vistamovil.js';
@@ -229,7 +229,7 @@ function fijaArsenal(aSel, clase, ctls, llena) {
 const enArmeria = d => !txt(d) || /^en la armer/i.test(txt(d));
 const cantArs = x => (x.cant === '' || x.cant == null ? 1 : numv(x.cant));
 function arsenalSel(clase, cur, onPick) {
-  const L = Object.entries(S.arm || {}).filter(([, x]) => x && x.n && ARS_TIPOS[clase].includes(x.tipo || 'Otro')).sort((a, b) => String(a[1].n).localeCompare(String(b[1].n), 'es'));
+  const L = Object.entries(S.arm || {}).filter(([k, x]) => x && x.n && (quedaArm(x) || k === cur) && ARS_TIPOS[clase].includes(x.tipo || 'Otro')).sort((a, b) => String(a[1].n).localeCompare(String(b[1].n), 'es'));
   if (!L.length) return null;
   const sel = h('select', { 'aria-label': 'Del arsenal de la alianza' }, [h('option', { value: '' }, '— No es del arsenal —')].concat(L.map(([k, x]) =>
     h('option', { value: k, selected: k === cur ? true : null }, x.n + (cantArs(x) !== 1 ? ' ×' + cantArs(x) : '') + (enArmeria(x.donde) ? '' : ' · lo lleva ' + x.donde)))));
@@ -802,7 +802,7 @@ function viewEquipo(content, pj, id, opts) {
   sb.appendChild(h('p', { class: 'fh', text: '1 libra = 20 sueldos = 240 dineros.' }));
   const quien = String(pj.nombre || '').split(/\s+/)[0].toLowerCase();
   const usados = new Set(eqR.armas.map(x => x.ars).concat([eqR.escudo && eqR.escudo.ars, eqR.armadura && eqR.armadura.ars], eq.mochila.map(x => x.ars)).filter(Boolean));
-  const arm = quien.length >= 3 ? Object.entries(S.arm || {}).filter(([k, x]) => x && x.n && !usados.has(k) && String(x.donde || '').toLowerCase().split(/[^a-záéíóúñü0-9]+/).includes(quien)).map(([, x]) => x) : [];
+  const arm = quien.length >= 3 ? Object.entries(S.arm || {}).filter(([k, x]) => x && x.n && quedaArm(x) && !usados.has(k) && String(x.donde || '').toLowerCase().split(/[^a-záéíóúñü0-9]+/).includes(quien)).map(([, x]) => x) : [];
   if (arm.length) sb.appendChild(h('p', null, [h('b', { text: 'Además, según la armería de la alianza: ' }), arm.map(x => x.n).join(', ') + '.']));
   wrap.appendChild(sb);
   const carga = h('section', { class: 'sh-sec eq-carga', 'aria-labelledby': 'eq-hcar' }, [h('h3', { id: 'eq-hcar', class: 'sh-h', text: 'Carga' }),
