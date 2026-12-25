@@ -762,6 +762,22 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .xst.corr { color: var(--ink-2); background: color-mix(in srgb, var(--ink) 7%, var(--card)); text-transform: none; letter-spacing: .02em; }
 .xst.mal { color: var(--blood); background: color-mix(in srgb, var(--blood) 12%, var(--card)); }
 .t-mal { margin-left: 6px; }
+.xp-row.xp-aqui { outline: 2px solid var(--blood); outline-offset: -3px; }
+/* the number of seasons marked as wrong, on the portrait of the sheet (saga/revision.js, conMarcas) */
+.pj-ret { position: relative; width: fit-content; height: fit-content; }
+.pj-mal { position: absolute; top: -9px; right: -9px; z-index: 2; min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 9px; border: 2px solid var(--paper); border-radius: 99px; background: var(--blood); color: #fff;
+  font: 600 13px/24px var(--f-ui); text-align: center; text-decoration: none; white-space: nowrap; }
+.pj-mal::after { content: ''; position: absolute; inset: -8px; }
+.pj-mal:hover, .pj-mal:focus-visible { background: var(--blood-ink); color: #fff; }
+.sh-cab-comp .pj-ret { flex: none; }
+.sh-cab-comp .pj-mal { top: -4px; right: -12px; min-width: 22px; height: 20px; padding: 0 5px; font-size: 11px; line-height: 16px; }
+.sh-cab-comp .pj-mal::after { inset: -4px; }
+@media (max-width: 600px) {
+  .pj-head .pj-ret { float: left; margin: 6px 14px 4px 0; }
+  .pj-head .pj-ret .pj-portrait { float: none; margin: 0; }
+  .vm-nueva .pj-head .pj-ret { float: none; margin: 0; }
+}
+@media print { .pj-mal { display: none !important; } }
 /* the envelope of the sheet and its letters (correspondencia.js) */
 .btn.sobre { position: relative; display: inline-flex; align-items: center; justify-content: center; padding-left: 12px; padding-right: 12px; }
 .sobre-i { display: flex; }

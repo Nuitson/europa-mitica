@@ -1,7 +1,7 @@
 /* Estaciones: reparto de experiencia, vis y tesorería. */
 import { selectorLibros } from './tarjetalibro.js';
 import { cartasEn } from './correspondencia.js';
-import { openMarcar, quitaMarca, revisionDe } from './revision.js';
+import { enlaceMarca, marcadasDe, openMarcar, quitaMarca, revisionDe, tomaDestino } from './revision.js';
 import { ABBR, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
 import { efectosDe, estudioTxt } from './virtudesjuego.js';
 import { ESTUDIO_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
@@ -56,6 +56,8 @@ function viewSeasons(slug) {
   const todos = pjsSorted(true).filter(p => p.activo !== false || S.av[p._id + k]);
   const pjs = todos.filter(p => !p.pnj), pnjs = master ? todos.filter(p => p.pnj) : [];
   if (!pnjs.length) ESTTAB = 'pj';
+  const destino = tomaDestino();   // (from the ⚠ of a sheet: the row of that character)
+  if (destino && S.pj[destino]) ESTTAB = S.pj[destino].pnj && pnjs.length ? 'pnj' : 'pj';
   const pending = pjs.filter(p => sinActividad(S.av[p._id + k]) && !sigue(p)).length;
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Estación actual', '#estaciones'], [sname(a, e), null]]));
@@ -135,6 +137,10 @@ function viewSeasons(slug) {
         info.appendChild(repChips(ent.reparto));
         if (ent.nota) info.appendChild(h('div', { class: 'note', text: ent.nota }));
         if (revisionDe(ent)) info.appendChild(h('div', { class: 'note warn xa-mal', text: 'El máster dice: ' + (revisionDe(ent).nota || 'hay que revisarla') }));
+        if (revisionDe(ent)) {   // the other marked seasons of the same character, one after another
+          const L = marcadasDe(p._id), sig = L.length > 1 ? L[(L.findIndex(x => x.id === p._id + k) + 1) % L.length] : null;
+          if (sig) info.appendChild(enlaceMarca(sig, { class: 'lnk' }, 'Otra por revisar: ' + sname(Number(sig.ent.anio), Number(sig.ent.est)) + ' ›'));
+        }
       } else {
         info.appendChild(h('div', { class: 'xa muted', text: sigue(p) ? 'Sigue un paquete de experiencia: lo recibe al pasar de estación, salvo que elija otra actividad.' : 'Sin actividad elegida.' }));
         aventurasDe(p, a, e).forEach(x => info.appendChild(h('div', { class: 'xa lab-line', text: 'Puede elegir la aventura. ' + premioTxt(x) })));
@@ -154,6 +160,13 @@ function viewSeasons(slug) {
   if (tabsAct) content.appendChild(tabsAct);
   content.appendChild(actCaja);
   pintaAct(ESTTAB);
+  if (destino) setTimeout(() => {   // (after the page has gone up to the top)
+    const fila = actCaja.querySelector('[data-k="xp.' + destino + '"]');
+    if (!fila) return;
+    fila.scrollIntoView({ block: 'center' });
+    fila.classList.add('xp-aqui');
+    const b = fila.querySelector('.xs button'); if (b) b.focus({ preventScroll: true });
+  }, 80);
   content.appendChild(h('h3', { text: 'Alianza' }));
   const cols = h('div', { class: 'cols', style: '--n:2' });
   const cv = h('div', { class: 'col' }, [h('h4', { text: 'Movimientos de vis' })]);

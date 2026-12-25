@@ -41,6 +41,7 @@ import { imprimirHoja } from './hojapdf.js';
 import { viewEquipo } from './equipo.js';
 import { botones as ritBotones } from './rituales.js';
 import { crepPendNota } from './crepusculopend.js';
+import { conMarcas } from './revision.js';
 import { GENERO_TXT, habReino, magiaFx, pideNota, REINO_POW_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { viewEditor } from '../creation/editor.js';
 import { iconoCat, iconoHab } from './iconos.js';
@@ -187,7 +188,7 @@ function viewPj(id, tab) {
   const head = h('header', { class: 'pj-head' });
   const ret = retrato(pj, 'pj-portrait');
   if (ret.tagName === 'IMG' && portraitSrc(pj)) zoomImg(ret, ret.src);   // pressed, the portrait opens big
-  head.appendChild(ret);
+  head.appendChild(conMarcas(ret, id));   // (with the seasons marked as wrong on it: revision.js)
   const persHead = sheetPers(pj);   // the personality goes up to the name's row (the header's right column; under the name on narrow screens)
   const cicHead = esMovil() ? null : sheetCicatrices(pj);   // the Twilight Scars go with it (a phone keeps them in the Ficha tab)
   const latHead = persHead || cicHead ? h('div', { class: 'pj-lat' + (persHead && cicHead ? ' dos' : '') }, [persHead, cicHead].filter(Boolean)) : null;
@@ -307,7 +308,7 @@ function viewPj(id, tab) {
   const retCab = retrato(pj, 'pj-portrait');
   if (retCab.tagName === 'IMG' && portraitSrc(pj)) { retCab.alt = retCab.alt || 'Retrato de ' + pj.nombre; zoomImg(retCab, retCab.src); }   // (the strip's portrait opens big too)
   const cab = h('div', { class: 'sh-cab-comp', role: 'group', 'aria-label': pj.nombre }, [
-    retCab,
+    conMarcas(retCab, id),
     h('div', { class: 'cab-body' }, [
       h('div', { class: 'cab-l1' }, [h('b', { class: 'cab-n', text: pj.nombre }), pers ? h('span', { class: 'cab-p', title: pers, text: pers }) : null, e0.total || e0.fuera ? h('span', { class: 'cab-her', title: 'Malus a las tiradas por heridas y fatiga', text: e0.fuera || 'Malus ' + sgn(e0.total) }) : null].filter(Boolean)),
       h('div', { class: 'cab-l2' }, [h('span', { class: 'cab-r', text: rolTxt }), pj.concepto ? h('span', { class: 'cab-d', title: pj.concepto, text: pj.concepto }) : null].filter(Boolean))])]);
