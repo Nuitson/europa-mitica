@@ -18,6 +18,7 @@ import { openGenerador } from '../generador.js';
 import { openPlantillas, tomaPlantilla } from '../saga/plantillas.js';
 import { grupoDe, openNuevo, tomaEleccion } from '../saga/nuevo.js';
 import { autoGuardado } from '../saga/autoguardado.js';
+import { ESTATUS, nombresLugares, sitioDe } from '../saga/pnjlugar.js';
 
 /* ---------- editor */
 let EDITOR = null; // {d, isNew} of the form on screen
@@ -161,6 +162,8 @@ function viewEditor(id, override, opts) {
     casaIn.placeholder = herm ? '' : 'Los Abarca, la casa de Urgel…';
   };
   syncCasa();
+  // where the PNJ goes by itself (its covenant's «Habitantes»), and its standing there
+  const sitioAuto = esPnj ? { n: sitioDe(id, { tipo: d.tipo }).n, est: sitioDe(id, { tipo: d.tipo, lugar: d.lugar }).est } : null;
   // «Alianzas», pág. 58: a grog of the covenant that any player may take (Personajes de Reserva, ArM5 pág. 320)
   const resFld = field('De reserva', h('span', { class: 'chk' }, [h('input', { type: 'checkbox', id: 'pj-reserva', checked: d.reserva ? true : null, onchange: ev => { if (ev.target.checked) d.reserva = true; else delete d.reserva; } }), h('span', { text: 'Grog de reserva: lo puede llevar cualquier jugador' })]), 'Personajes de Reserva (ArM5, pág. 320; «Alianzas», pág. 58). «Jugador» queda como quien suele llevarlo.');
   resFld.title = TXT_RESERVA;
@@ -178,8 +181,9 @@ function viewEditor(id, override, opts) {
     resFld,
     h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Año de nacimiento' }), inp(d.nacimiento, v => { d.nacimiento = parseInt(v, 10) || ''; drawAge(); drawHab(); }, { type: 'number', inputmode: 'numeric', id: 'pj-nac' }), ageNote]),
     field('En juego', h('span', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.activo !== false ? true : null, onchange: ev => { d.activo = ev.target.checked; } }), h('span', { text: 'Activo en la saga' })])),
-    // a PNJ belongs to a place or covenant: the PNJ page groups them by it
-    esPnj ? field('Lugar o alianza', inp(d.lugar || '', v => { const t = String(v).trim(); if (t) d.lugar = t; else delete d.lugar; }, { list: datalist('dl-lugares', Object.values(S.pj).filter(p => p.pnj && p.lugar).map(p => p.lugar)), autocomplete: 'off', placeholder: 'Arazas, Zaragoza…' }), 'La página de PNJ los agrupa por lugar o alianza.') : null,
+    // a PNJ belongs to a place or covenant, with a standing there: the side panel and the PNJ page group them by both (pnjlugar.js)
+    esPnj ? field('Lugar o alianza', inp(d.lugar || '', v => { const t = String(v).trim(); if (t) d.lugar = t; else delete d.lugar; }, { list: datalist('dl-lugares', nombresLugares()), autocomplete: 'off', placeholder: sitioAuto.n || 'Arazas, Zaragoza…' }), sitioAuto.n ? 'Vacío, sale en ' + sitioAuto.n + ', que lo tiene en su hoja de Habitantes.' : 'El índice y la página de PNJ los agrupan por lugar o alianza.') : null,
+    esPnj ? field('Estatus', sel([['', 'Automático (' + ESTATUS.find(x => x[0] === sitioAuto.est)[1] + ')']].concat(ESTATUS), d.estatus || '', v => { if (v) d.estatus = v; else delete d.estatus; }), 'Su grupo dentro de ese lugar. En automático, el de la hoja de Habitantes de su alianza o, si no está en ella, el de su tipo.') : null,
     field('Concepto', h('textarea', { rows: 2, oninput: ev => { d.concepto = ev.target.value; } }, d.concepto || ''), null, 'w3')])]));
   // creation rules
   const panel = h('div', { class: 'cc-panel', id: 'cc-panel' });

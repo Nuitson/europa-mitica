@@ -186,6 +186,7 @@ const FILES = [
   'js/app/saga/equipolom.js',
   'js/app/saga/iconos.js',
   'js/app/saga/revision.js',
+  'js/app/saga/pnjlugar.js',
   'js/app/saga/art-academe.js',
   'js/app/saga/reino-infernal.js',
   'js/app/saga/reino-divino.js',

@@ -322,4 +322,4 @@ function masterTribunales() {
   return sec;
 }
 
-export { aliadas, blasonDe, imgAlianzaDe, bookCovs, docDeCov, covenantsOf, fichaArchivo, libroF, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, otrasList, viewOtras };
+export { aliadas, blasonDe, imgAlianzaDe, bookCovs, docDeCov, covenantsOf, fichaArchivo, libroF, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, otrasIds, otrasList, otrasOcultas, viewOtras };

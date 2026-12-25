@@ -14,6 +14,7 @@ import { avisaCartas, sinLeerYo } from './correspondencia.js';
 import { avisaRevisiones, marcadasDe } from './revision.js';
 import { avisaCrepPend, cuantos as crepCuantos } from './crepusculopend.js';
 import { criaturasSorted } from './criaturas.js';
+import { pnjPorLugar } from './pnjlugar.js';
 import { sigue } from './paquetes.js';
 
 /* ---------- side panel, home and live figures on the Excel pages */
@@ -84,7 +85,16 @@ function renderSagaSide() {
   groups.appendChild(foldLi('pj-cria', groupLabel('', 'Criaturas' + (crias.length ? ' · ' + crias.length : '')), subC));
   u.appendChild(foldLi('pjs', docLink('#personajes', SVG.pj, 'Personajes', raw === 'personajes' || raw === 'pj-nuevo'), groups));
   if (pnjs.length || S.owner === true) {
-    const subP = h('ul', null, pnjs.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre })]))));
+    // by place or covenant and, inside, by standing (pnjlugar.js); a standing opens by itself when the character on the page is in it
+    const aqui = p => raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--');
+    const G = pnjPorLugar(pnjs), subP = h('ul');
+    const estatusDe = (g, ul) => { g.estatus.forEach(t => ul.appendChild(foldLi('pnj-' + g.k + '-' + t.k, groupLabel('', t.n + ' · ' + t.lista.length),
+      h('ul', null, t.lista.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': aqui(p) ? 'page' : null }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre })])))), t.lista.some(aqui)))); return ul; };
+    if (G.length === 1 && !G[0].k) estatusDe(G[0], subP);   // (nobody has a place yet)
+    else G.forEach(g => {
+      const txt = '<span>' + esc(g.n) + ' · ' + g.lista.length + '</span>';
+      subP.appendChild(foldLi('pnj-' + (g.k || 'sin'), g.al ? h('a', { class: 't-folder t-group', href: g.al.href, title: 'Ficha de ' + g.n, 'aria-current': '#' + raw === g.al.href ? 'page' : null, html: txt }) : h('div', { class: 't-folder t-group', html: txt }), estatusDe(g, h('ul'))));
+    });
     if (!subP.children.length) subP.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));
     u.appendChild(foldLi('pnjs', docLink('#pnj', SVG.pnj, 'PNJ', raw === 'pnj' || raw === 'pnj-nuevo', pnjs.length ? String(pnjs.length) : ''), subP));
   }

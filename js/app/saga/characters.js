@@ -42,6 +42,7 @@ import { viewEquipo } from './equipo.js';
 import { botones as ritBotones } from './rituales.js';
 import { crepPendNota } from './crepusculopend.js';
 import { conMarcas } from './revision.js';
+import { pnjPorLugar } from './pnjlugar.js';
 import { GENERO_TXT, habReino, magiaFx, pideNota, REINO_POW_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { viewEditor } from '../creation/editor.js';
 import { iconoCat, iconoHab } from './iconos.js';
@@ -142,19 +143,13 @@ function viewPnjs() {
   const all = pjsSorted(true).filter(p => p.pnj && !p.enterrado), crias = criaturasSorted().filter(p => p.pnj && !p.enterrado);
   if (!all.length && !crias.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay PNJ en la saga.' }), master ? h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ pnj: true }) }, 'Crear el primero') : null]));
   const [ca] = curSeason();
-  // grouped by place or covenant (pj.lugar, set in the editor); those without one go last under «Sin lugar»
-  const lugares = [], lugKey = p => tkey(String(p.lugar || '').trim());
-  all.forEach(p => { const k = lugKey(p); if (k && !lugares.some(l => l.k === k)) lugares.push({ k, n: String(p.lugar).trim() }); });
-  lugares.sort((a, b) => a.n.localeCompare(b.n, 'es'));
-  const grupos = lugares.map(l => ({ n: l.n, lista: all.filter(p => lugKey(p) === l.k) }));
-  const sinLugar = all.filter(p => !lugKey(p));
-  if (sinLugar.length) grupos.push({ n: grupos.length ? 'Sin lugar' : '', lista: sinLugar });
+  // by place or covenant and, inside, by standing (pnjlugar.js); those without a place go last under «Sin lugar»
+  const grupos = pnjPorLugar(all);
   grupos.forEach(g => {
-  if (g.n) content.appendChild(h('h2', { class: 'pnj-lugar', text: g.n + ' (' + g.lista.length + ')' }));
-  TIPOS.forEach(t => {
-    const list = g.lista.filter(p => (TIPOS.includes(p.tipo) ? p.tipo : 'Otro') === t);
-    if (!list.length) return;
-    content.appendChild(h('h3', { text: TIPOS_PL[t] }));
+  if (g.k || grupos.length > 1) content.appendChild(h('h2', { class: 'pnj-lugar' }, [g.al ? h('a', { href: g.al.href, text: g.n }) : g.n, ' (' + g.lista.length + ')']));
+  g.estatus.forEach(t => {
+    const list = t.lista;
+    content.appendChild(h('h3', { text: t.n }));
     const grid = h('div', { class: 'docs saga-cards' });
     list.forEach(p => {
       const ob = objetivoTxt(p);
