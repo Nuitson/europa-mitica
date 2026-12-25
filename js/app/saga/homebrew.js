@@ -19,6 +19,9 @@ const HOMEBREW = [
     fuente: 'Homebrew de la saga' },
   { k: 'mana-ensenar', n: 'La Maña cuenta al enseñar, entrenar y escribir',
     desc: 'La puntuación hasta la que puede enseñar o entrenar un personaje, y la que limita sus libros, lleva su Maña: +2 en una Habilidad y +3 en un Arte. Sin esta regla, como en el libro básico (pág. 82), la Maña no se suma ahí. La Maña con Enseñanza o con el idioma en que escribe cuenta siempre: esas Habilidades sí se usan.',
+    fuente: 'Homebrew de la saga' },
+  { k: 'tamano-magico', n: 'El Tamaño por magia cambia Fuerza y Rapidez',
+    desc: 'Cuando un hechizo cambia el Tamaño de alguien (Crecimiento y encogimiento sobrenaturales y los que diseñéis), con +1 o −1 no se tocan sus Características. Desde +2 o −2, cada punto de más da +2 de Fuerza y −1 de Rapidez, y cada punto de menos, −2 de Fuerza y +1 de Rapidez (con +2, Fuerza +2 y Rapidez −1; con +3, Fuerza +4 y Rapidez −2). Repetir el hechizo, o lanzar otro de Tamaño, no suma más: cuenta el más fuerte. Los hechizos de animales «Bestia de tamaño descomunal» y «Bestia de proporciones minúsculas» siguen su propio texto, desde el primer punto. Sin esta regla, solo cambian el Tamaño y el intervalo de las heridas. El Tamaño propio del personaje (Grande, Pequeño…) no cambia nada.',
     fuente: 'Homebrew de la saga' }
 ];
 

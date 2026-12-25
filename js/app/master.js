@@ -21,6 +21,7 @@ import { viewGaleria } from './saga/galeria.js';
 import { viewPartidas } from './saga/partidas.js';
 import { ritualesSec } from './saga/rituales.js';
 import { crepPendSec } from './saga/crepusculopend.js';
+import { lanzMaster } from './saga/efectosmagicos.js';
 import { auraReferencia } from './saga/auras.js';
 import { masterTablas } from './saga/tablas.js';
 import { masterViaje } from './saga/viaje.js';
@@ -76,6 +77,9 @@ function viewMaster(tab, sub) {
   // the Crepúsculos the players resolved, waiting for the scar and the rest (saga/crepusculopend.js)
   const crp = crepPendSec();
   if (crp) content.appendChild(crp);
+  // the spells cast on another player's character, waiting to be accepted (saga/lanzapend.js)
+  const lnz = lanzMaster();
+  if (lnz) content.appendChild(lnz);
   if (gal && sub) { viewGaleria(content, sub); return; }   // one game (saga/partidas.js)
   if (cur === 'libros') { content.appendChild(masterHecho()); content.appendChild(masterLibros()); return; }
   if (cur === 'tribunales') { content.appendChild(masterTribunales()); return; }

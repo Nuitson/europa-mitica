@@ -10,6 +10,7 @@ import { ABIL_CATS, CAT_OF, CHARS, S, tkey } from './state.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { auraNow, auraTxt, canWrite, estadoFisico, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
 import { resistencias } from './resistencia.js';
+import { magiaCriatura, rasgosEf } from './virtudesjuego.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { destello } from '../efectos.js';
 import { confianzaDe, FEROCIDAD } from './bestiarioregla.js';
@@ -134,11 +135,11 @@ function pjCriatura(content, pj, id, ayuda) {
   const aura = auraNow(), rs = resistencias(Object.assign({}, pj, { poder: poder > 0 ? { reino: c.reino || 'magica', puntos: poder } : null }), { hab: [], arts: {} }, aura);
   const res = rs.find(r => r.k === 'poder');
   const rail = h('div', { class: 'sheet-rail' }), main = h('div', { class: 'sheet-main' });
-  const car = pj.car || {}, tam = numv(pj.tam);
+  const car = pj.car || {}, mg = magiaCriatura(pj), tam = numv(pj.tam) + mg.tam;   // mg: what the spells on it change
   // Characteristics (Cunning for an animal), in the pairs of the book
   rail.appendChild(sec('sh-car', 's-car', 'Características', [h('div', { class: 'chars sh-chars' }, CHARS.map(n => {
-    const v = numv(car[n]);
-    return h('div', null, [h('div', { class: 'l', text: n === 'Inteligencia' && c.animal ? 'Astucia' : n }), h('div', { class: 'v' + (v < 0 ? ' neg' : ''), text: sgn(v) }), h('div', { class: 'd', text: '' })]);
+    const m = numv(mg.car[n]), v = numv(car[n]) + m;
+    return h('div', { title: m ? sgn(numv(car[n])) + ' de su ficha y ' + sgn(m) + ' de los hechizos' : null }, [h('div', { class: 'l', text: n === 'Inteligencia' && c.animal ? 'Astucia' : n }), h('div', { class: 'v' + (v < 0 ? ' neg' : ''), text: sgn(v) }), h('div', { class: 'd', text: '' })]);
   }))]));
   // the state: Power, Magic Resistance, the Reserve of Power and its rest, Size, age and Confidence
   const rec = recuperacionDe(c, poder, aura), completa = rec ? rec.horas : 24, noRecupera = 'Aquí no recupera Poder descansando' + (rec && rec.porque ? ' (' + rec.porque + ')' : '') + '.';
@@ -174,6 +175,8 @@ function pjCriatura(content, pj, id, ayuda) {
       ? ledger('sh-pers', l.map(m => { const v = numv(m[2].replace(/[−\s]/g, x => (x === '−' ? '-' : ''))); return { l: m[1], v: sgn(v), neg: v < 0 }; }))
       : h('p', { text: rasgos })]));
   }
+  const rasMag = rasgosEf(Object.assign({}, pj, { personalidad: [] }));   // the Traits a spell gives it
+  if (rasMag.length) rail.appendChild(sec('sh-pers2', 's-pers', 'Rasgos por hechizos', [ledger('sh-pers2', rasMag.map(t => ({ l: t.n, v: sgn(t.v), neg: t.v < 0, title: t.de.join(', ') })))]));
   // Qualities, Virtues and Flaws: one line for each of its parts («Cualidades: …. Virtudes: ….»)
   if (c.cualidades) {
     const partes = String(c.cualidades).split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ][^:.]{1,40}: )/).map(x => /^([A-ZÁÉÍÓÚÑ][^:.]{1,40}): ([\s\S]*)$/.exec(x) || [null, '', x]);
@@ -190,12 +193,13 @@ function pjCriatura(content, pj, id, ayuda) {
   // combat
   // the wounds and fatigue take their malus off Initiative, Attack and Defence (not off Damage nor Soak)
   const est = estadoFisico(pj), cb = [], mal = est.total || 0;
-  const fig = (a, k) => (est.muerto ? '—' : a[k] == null || a[k] === 'n/a' ? 'n/a' : /^[-+−]?\d+$/.test(String(a[k]).trim()) ? sgn(numv(String(a[k]).replace('−', '-')) + (k === 'dan' ? 0 : mal)) : String(a[k]));
+  const fig = (a, k) => (est.muerto ? '—' : a[k] == null || a[k] === 'n/a' ? 'n/a' : /^[-+−]?\d+$/.test(String(a[k]).trim()) ? sgn(numv(String(a[k]).replace('−', '-')) + (k === 'dan' ? 0 : mal) + mg[k]) : String(a[k]));
   if (c.ataques.length) cb.push(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, h('tr', null, ['Ataque', 'Ini', 'Atq', 'Def', 'Daño'].map(t => h('th', { scope: 'col', text: t })))),
     h('tbody', null, c.ataques.map(a => h('tr', null, [h('td', { text: a.n }), ...['ini', 'ata', 'def', 'dan'].map(k => h('td', { class: 'num' + (mal && k !== 'dan' ? ' neg' : ''), text: fig(a, k) }))])))])));
   if (est.muerto) cb.push(h('p', { class: 'sh-aside', text: 'Muerto: sus totales ya no cuentan.' }));
   else if (mal && c.ataques.length) cb.push(h('p', { class: 'sh-aside', text: 'Iniciativa, Ataque y Defensa llevan ya el malus de ' + sgn(mal) + ' por heridas y fatiga.' }));
-  cb.push(ledger('sh-com', [{ l: 'Aguante', v: est.muerto ? '—' : sgn(numv(c.aguante)) }].concat(c.fatiga ? [{ l: 'Fatiga', s: c.fatiga }] : []).concat(c.carga ? [{ l: 'Carga', v: String(c.carga) }] : [])));
+  if (!est.muerto && ['ini', 'ata', 'def', 'dan', 'ag'].some(k => mg[k])) cb.push(h('p', { class: 'sh-aside', text: 'Con lo que suman los hechizos que tiene encima: ' + [['ini', 'Iniciativa'], ['ata', 'Ataque'], ['def', 'Defensa'], ['dan', 'Daño'], ['ag', 'Aguante']].filter(x => mg[x[0]]).map(x => x[1] + ' ' + sgn(mg[x[0]])).join(', ') + '.' }));
+  cb.push(ledger('sh-com', [{ l: 'Aguante', v: est.muerto ? '—' : sgn(numv(c.aguante) + mg.ag) }].concat(c.fatiga ? [{ l: 'Fatiga', s: c.fatiga }] : []).concat(c.carga ? [{ l: 'Carga', v: String(c.carga) }] : [])));
   cb.push(h('p', { class: 'sh-aside', text: 'Heridas con Tamaño ' + sgn(tam) + ': ' + heridasTxt(tam) }));
   main.appendChild(sec('sh-com', 's-com', 'Combate', cb));
   const extra = [['Reputaciones', c.reputaciones], ['Equipo', c.equipo], ['Vis', c.vis], ['Apariencia', c.apariencia]].filter(x => String(x[1] || '').trim());

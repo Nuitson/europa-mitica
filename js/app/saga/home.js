@@ -13,6 +13,7 @@ import { galeriaFlotante } from './galeria.js';
 import { avisaCartas, sinLeerYo } from './correspondencia.js';
 import { avisaRevisiones, marcadasDe } from './revision.js';
 import { avisaCrepPend, cuantos as crepCuantos } from './crepusculopend.js';
+import { avisaLanz } from './lanzapend.js';
 import { criaturasSorted } from './criaturas.js';
 import { pnjPorLugar } from './pnjlugar.js';
 import { sigue } from './paquetes.js';
@@ -54,6 +55,8 @@ function renderSagaSide() {
   avisaRevisiones();
   // a Crepúsculo a player resolved and the master has to decide: the toast, once per new one
   avisaCrepPend();
+  // a spell someone cast on a character of this player: the toast, once each
+  avisaLanz();
   const box = document.getElementById('sagaside'), mbox = document.getElementById('masterside');
   if (!box) return;
   box.innerHTML = '';

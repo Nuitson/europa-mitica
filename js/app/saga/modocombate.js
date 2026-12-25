@@ -6,7 +6,7 @@ import { h } from '../base.js';
 import { S } from './state.js';
 import { inp, openModal, sel, toast } from './core.js';
 import { canWrite, estadoFisico, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
-import { tamEf } from './virtudesjuego.js';
+import { magiaCriatura, tamEf } from './virtudesjuego.js';
 import { estres, nivelHerida } from './combate.js';
 import { cajaDado, dadosDe, dadosVerdad, lee, num } from './crepcomun.js';
 import { ICONOS } from './iconos.js';
@@ -71,9 +71,9 @@ const suma = L => L.reduce((s, x) => s + x[1], 0);
 const RESISTE = { fza: 'Defensa, Evasión o dado de estrés + Fuerza + Pelea + Tamaño', des: 'Defensa, Evasión o dado de estrés + Destreza + Pelea + Tamaño', jin: 'Defensa, Evasión o dado de estrés + Destreza + Montar' };
 
 function movimientos(x) {
-  const { pj, c, eq, cb, id } = x, m = cb.mano, w = m.w, car = cb.car, ef = cb.ef, H = n => numv(habLevel(c, n)), pel = H('Pelea'), tam = numv(tamEf(pj)), carga = cb.carga, L = [];
+  const { pj, c, eq, cb, id } = x, m = cb.mano, w = m.w, car = cb.car, mg = pj.tipo === 'Criatura' && !eq.armas.length ? magiaCriatura(pj).x : null, ef = mg ? Object.assign({}, cb.ef, Object.fromEntries(['ini', 'ata', 'def', 'dan'].map(k => [k, numv(cb.ef[k]) + mg[k]]))) : cb.ef, H = n => numv(habLevel(c, n)), pel = H('Pelea'), tam = numv(tamEf(pj)), carga = cb.carga, L = [];
   const mon = cb.forma ? 0 : Math.min(3, Math.max(0, H('Montar'))), of = reglaOf, nom = w.n || w.t, proy = PROY(w), fa = cb.forma, des = w.hab === 'Pelea',   // (fa: in an animal's shape it fights with natural weapons)
-    virt = k => (ef[k] ? [['virtudes', numv(ef[k])]] : []);
+    virt = k => (ef[k] ? [[cb.vt.slice(3).trim(), numv(ef[k])]] : []);
   const cr = pj.tipo === 'Criatura' && pj.criatura ? (pj.criatura.ataques || []).filter(a => a && String(a.n || '').trim() && /\d/.test(String(a.ata || ''))) : [];
   const cifra = v => numv(String(v == null ? '' : v).replace('−', '-').replace('–', '-'));
   const nat = cr.length && !eq.armas.length;   // una criatura lucha con sus armas naturales: sus cifras ya son totales

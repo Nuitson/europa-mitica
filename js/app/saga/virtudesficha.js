@@ -17,6 +17,7 @@ import { dbWrite, localPut, stamp, toast } from './core.js';
 import { shHead } from './characters.js';
 import { dadoEstres } from './envejecimiento.js';
 import { efectosDe, efectosOf, modsTxt } from './virtudesjuego.js';
+import { afectaTxt } from './afecta.js';
 import { estadoHechizo } from './efectosdur.js';
 import { FX_OBJ, magiaFx, vdEntry, vdFx, vdLabel, vdTarget } from '../creation/rules.js';
 import { puntuacion } from './confianza.js';
@@ -127,10 +128,13 @@ function construye(pj, id, c, o) {
   const auto = [];   // (in the Hechizos tab nothing is added up here: the figures are on the sheet)
   const de = ef.de || {};
   [['ag', 'Aguante'], ['ini', 'Iniciativa'], ['ata', 'Ataque'], ['def', 'Defensa'], ['dan', 'Daño'], ['iniLanz', 'Iniciativa al lanzar']].forEach(([k, l]) => { if (ef[k]) auto.push(l + ' ' + sgn(ef[k]) + fuente(de[k])); });
-  if (ef.tam != null) auto.push('Tamaño ' + sgn(ef.tam) + fuente(de.tam));
+  if (ef.tam != null || ef.tamMag) auto.push('Tamaño ' + sgn((ef.tam || 0) + ef.tamMag) + fuente(de.tam));
   Object.keys(ef.car || {}).filter(k => ef.car[k]).forEach(k => auto.push(k + ' ' + sgn(ef.car[k]) + fuente(de['car:' + k])));   // Sangre de Gigantes, Enano, magical effects
   if (ef.lanz) auto.push('Lanzamiento ' + sgn(ef.lanz) + fuente(de.lanz));
   if (de.penDiv) auto.push('Penetración ÷' + ef.penDiv + ' (' + de.penDiv.map(x => x[0]).join(', ') + ')');
+  if (ef.malus.length) auto.push('sin malus por heridas y fatiga, que se siguen apuntando (' + ef.malus.join(', ') + ')');
+  ef.eq.forEach(p => auto.push(afectaTxt([p]) + ' (' + p.n + ')'));
+  ef.habMag.forEach(p => auto.push(p.q + ' ' + sgn(p.v) + ' (' + p.n + ')'));
   if (ef.resiste) auto.push('un punto menos de malus por heridas y fatiga' + fuente(de.resiste));
   auto.push(...extraAuto);
   if (magia) auto.length = 0;

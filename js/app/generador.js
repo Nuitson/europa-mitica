@@ -17,6 +17,8 @@ import { ABBR, apaga, ARTS_F, ARTS_T, artChip, h, load, norm, store } from './ba
 import { openModal, toast } from './saga/core.js';
 import { anadirProyecto, magosProyecto } from './saga/proyectos.js';
 import { limites } from './saga/hechizoregla.js';
+import { afectaTxt, baseAfecta, vale } from './saga/afecta.js';
+import { editorAfecta } from './saga/afectaed.js';
 import { ALCANCES, basesDe, DURACIONES, ETQ, ETQ_TODAS, etiquetas, grupoDe, guiaDe, magsMax, nivelDe, OBJETIVOS, SOLO_RITUAL } from './guias.js';
 
 const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
@@ -156,7 +158,7 @@ function openGenerador(o) {
       ? 'El efecto que elijas da la base del hechizo: su nivel en la guía.' + (bs ? ' ' + bs : '')
       : 'No hay guía de ' + g.tec + ' ' + g.forma + ' en las hojas; escribe la base a mano.';
     const w = norm(efQ.value).split(/\s+/).filter(Boolean);
-    efBox.replaceChildren(fichasDeEfectos(gd, null, (e, c) => { g.base = e.num; g.guia = (c.nombre ? c.nombre + ': ' : '') + (c.lead ? c.lead + ' ' : '') + e.txt; baseIn.value = ''; pend = false; drawEfecto(); drawRes(); avanza(); },
+    efBox.replaceChildren(fichasDeEfectos(gd, null, (e, c) => { g.base = e.num; g.guia = (c.nombre ? c.nombre + ': ' : '') + (c.lead ? c.lead + ' ' : '') + e.txt; baseIn.value = ''; pend = false; drawEfecto(); ponAfecta(); drawRes(); avanza(); },
       (e, c) => g.guia && g.base === e.num && g.guia === (c.nombre ? c.nombre + ': ' : '') + (c.lead ? c.lead + ' ' : '') + e.txt));
     efBox.querySelectorAll('.gl-c').forEach(c => {
       let vis = 0;
@@ -168,10 +170,10 @@ function openGenerador(o) {
   efQ.addEventListener('input', drawEfecto);
   // elegida la base, se pasa solo a Alcance, duración y objetivo (en el formulario, se desplaza hasta ahí); con la base a mano, al dar Intro o salir del campo
   let pend = false, avanza = () => {};
-  baseIn.addEventListener('input', () => { const v = parseInt(baseIn.value, 10); g.base = v > 0 ? v : null; g.guia = ''; pend = g.base != null; efBox.querySelectorAll('.on').forEach(x => x.classList.remove('on')); drawRes(); });
+  baseIn.addEventListener('input', () => { const v = parseInt(baseIn.value, 10); g.base = v > 0 ? v : null; g.guia = ''; pend = g.base != null; efBox.querySelectorAll('.on').forEach(x => x.classList.remove('on')); ponAfecta(); drawRes(); });
   baseIn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (pend) { pend = false; avanza(); } } });
   baseIn.addEventListener('blur', e => { if (pend && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('button'))) { pend = false; avanza(); } });
-  const cambiaArte = () => { g.tec = tecS.value; g.forma = formaS.value; g.base = null; g.guia = ''; baseIn.value = ''; drawEfecto(); drawRes(); };
+  const cambiaArte = () => { g.tec = tecS.value; g.forma = formaS.value; g.base = null; g.guia = ''; baseIn.value = ''; drawEfecto(); ponAfecta(); drawRes(); };
   tecS.addEventListener('change', cambiaArte); formaS.addEventListener('change', cambiaArte);
 
   /* 3 Alcance, duración, objetivo y complejidad */
@@ -184,7 +186,20 @@ function openGenerador(o) {
   const compT = h('input', { type: 'text', placeholder: 'Tamaño, requisito de Rego, antinatural…', maxlength: '80', 'aria-label': 'Qué añade complejidad' });
   compIn.addEventListener('input', () => { g.comp = Math.max(0, parseInt(compIn.value, 10) || 0); drawRes(); });
   compT.addEventListener('input', () => { g.compTxt = compT.value; });
-  const sRdo = h('section', { class: 'gn-s' }, [h('h3', { text: 'Alcance, duración y objetivo' }),
+  /* what the spell changes (saga/afecta.js), when its base gives, improves or takes away something: it goes with the spell and, on casting it, onto whoever it is cast on */
+  const afEd = editorAfecta({ piezas: [], sug: [] });
+  const afH = h('p', { class: 'fh' });
+  const sAfecta = h('div', { class: 'gn-afecta', hidden: true }, [h('h3', { text: '¿A qué afecta?' }), afH, afEd.el]);
+  let afBase = '';
+  function ponAfecta() {
+    const b = o.poder || !g.tec || !g.forma || g.base == null ? null : baseAfecta(g.tec, g.forma, g.guia, g.base), k = b ? [g.tec, g.forma, g.guia, g.guia ? g.base : ''].join('|') : '';
+    sAfecta.hidden = !b;
+    if (k === afBase) return;   // (the same base: what was chosen stays)
+    afBase = k;
+    afH.textContent = g.guia ? 'Lo que esta base cambia en quien lo recibe. Al lanzarlo desde la ficha, eliges sobre quién y se suma solo.' : 'Con la base a mano: si otorga, mejora o quita algo, dilo aquí. Al lanzarlo desde la ficha, eliges sobre quién y se suma solo.';
+    afEd.pon(b ? b.piezas : [], { sug: b ? b.sug : [] });
+  }
+  const sRdo = h('section', { class: 'gn-s' }, [sAfecta, h('h3', { text: 'Alcance, duración y objetivo' }),
     h('p', { class: 'fh', text: 'Cada uno suma las magnitudes que dice entre paréntesis.' }),
     h('div', { class: 'gn-fila' }, [selRDO('Alcance', ALCANCES, 'alc'), selRDO('Duración', DURACIONES, 'dur'), selRDO('Objetivo', OBJETIVOS, 'obj')]),
     h('div', { class: 'gn-fila' }, [h('label', null, [h('span', { class: 'fl', text: 'Magnitudes de complejidad' }), compIn]), h('label', { class: 'gn-ancho' }, [h('span', { class: 'fl', text: 'Qué las añade' }), compT])]),
@@ -328,6 +343,7 @@ function openGenerador(o) {
     if (esRitual()) { x.ritual = true; if (!o.master && !o.poder) x.pendiente = true; }
     const et = etqAct();
     if (et.length) x.etq = et;
+    if (!sAfecta.hidden) { const af = afEd.piezas().filter(vale); if (af.length) x.afecta = af; }
     return x;
   };
   anadir.addEventListener('click', async () => {
@@ -349,7 +365,7 @@ function openGenerador(o) {
   });
   copia.addEventListener('click', async () => {
     const x = hechizo();
-    const t = x.n + ' (' + x.tec + ' ' + x.forma + ' ' + x.nivel + ')\nAlcance ' + x.alc + ' · Duración ' + x.dur + ' · Objetivo ' + x.obj + (x.nota ? '\nComplejidad: ' + x.nota : '') + (x.desc ? '\n' + x.desc : '');
+    const t = x.n + ' (' + x.tec + ' ' + x.forma + ' ' + x.nivel + ')\nAlcance ' + x.alc + ' · Duración ' + x.dur + ' · Objetivo ' + x.obj + (x.nota ? '\nComplejidad: ' + x.nota : '') + (x.afecta ? '\nAfecta a: ' + afectaTxt(x.afecta) : '') + (x.desc ? '\n' + x.desc : '');
     try { await navigator.clipboard.writeText(t); toast('Copiado.'); } catch (e) { toast('No se pudo copiar.'); }
   });
   const sinGuardar = () => (g.n.trim() || g.desc.trim() || g.base != null) && !cerrando ? 'Hay un ' + que + ' a medias: si cierras, se pierde.' : '';

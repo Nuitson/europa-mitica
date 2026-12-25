@@ -1,4 +1,5 @@
 /* Las descripciones al pulsar: hechizos, virtudes y defectos. */
+import { afectaDe, afectaTxt } from './saga/afecta.js';
 import { artChip, artOf, h, LIBROS, norm, toNum } from './base.js';
 import { S, tkey } from './saga/state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './saga/core.js';
@@ -224,6 +225,7 @@ function spellInfo(pjId, i) {
   const dz = spellDiseno(s);
   if (dz.nivel != null) body.push(h('p', { class: 'info-nota' }, [h('i', { text: 'Nivel: ' }), 'base ' + dz.base + ' + ' + dz.mags + (dz.mags === 1 ? ' magnitud' : ' magnitudes') + ' (' + [[s.alc, dz.a], [s.dur, dz.d], [s.obj, dz.o]].map(([t, v]) => (t || '—') + ' +' + v).concat(dz.comp ? ['complejidad ' + (dz.comp > 0 ? '+' : '−') + Math.abs(dz.comp) + (dz.compTxt ? ' (' + dz.compTxt + ')' : '')] : []).join(', ') + ') = ' + dz.nivel
     + (s.nivel != null && s.nivel !== '' && Number(s.nivel) !== dz.nivel ? '; en la ficha pone ' + s.nivel : '') + '.']));
+  { const af = afectaDe(s, cat).map(afectaTxt).filter(Boolean); if (af.length) body.push(h('p', { class: 'info-nota' }, [h('i', { text: 'Afecta a: ' }), af.join(' o ') + '.'])); }
   if (s.nota) body.push(h('p', { class: 'info-nota' }, [h('i', { text: 'Notas: ' }), String(s.nota)]));
   { const mc = calc(pj, entriesOf(pjId)), ml = domLvl(mc, s), mx = domXp(mc, s); body.push(h('p', { class: 'info-nota', text: 'Maestría ' + ml + (ml ? ' (se suma a la puntuación de lanzamiento y resta dados de pifia)' : ' (sin dominar todavía)') + '. ' + mx + ' px; el nivel ' + (ml + 1) + ' pide ' + 5 * (ml + 1) * (ml + 2) / 2 + '. Se sube en el reparto de una estación con la fila «Maestría: ' + (s.n || 'el hechizo') + '».' })); }
   const actions = [];

@@ -7,6 +7,7 @@ import { h } from '../base.js';
 import { S } from './state.js';
 import { field, openModal, sel, toast } from './core.js';
 import { abLvl, calc, entriesOf, numv, sgn } from './rules.js';
+import { rasgosEf } from './virtudesjuego.js';
 import { dadoEstres } from './envejecimiento.js';
 import { anotaAvance } from './informidad.js';
 import { libraseDe, sumaRep } from './pasoregla.js';
@@ -37,7 +38,7 @@ function openTiradasPers(id) {
   const pj = S.pj[id];
   if (!pj) return;
   const c = calc(pj, entriesOf(id));
-  const rasgos = (pj.personalidad || []).filter(t => t && String(t.n || '').trim());
+  const rasgos = rasgosEf(pj);   // (with what the spells on the character add)
   const reps = c.hab.filter(x => x.cat === 'Reputaciones' && x.xp > 0).map(x => ({ n: x.n, v: abLvl(x.xp), tipo: x.esp || '' }));
   const out = h('p', { class: 'note', 'aria-live': 'polite' });
   const body = [];

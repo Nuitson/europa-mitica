@@ -31,7 +31,7 @@ import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
 import { nivelHerida, openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, openCriatura, pjCriatura, pjCriaturaPoderes, poderDe } from './criaturas.js';
 import { pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
-import { pjEfectos } from './efectosmagicos.js';
+import { dejaEfecto, efNota, openLanzar, pjEfectos } from './efectosmagicos.js';
 import { openNuevo } from './nuevo.js';
 import { viewCreacion } from './criaturaasist.js';
 import { botonMenos, conConfianza, openConfianza, puntosDe, puntuacion } from './confianza.js';
@@ -63,7 +63,7 @@ import { castCar, castCarTxt } from './homebrew.js';
 import { addSpell, spellCat, spellDiseno, spellInfo, vdInfo } from '../info.js';
 import { openGenerador, openGuiaRapida } from '../generador.js';
 import { viewPresentacion } from './presentacion.js';
-import { delAnimal, efectosDe, formaAbs, formaTxt, humano, tamEf } from './virtudesjuego.js';
+import { delAnimal, efectosDe, formaAbs, formaTxt, habMagica, humano, rasgosEf, tamEf } from './virtudesjuego.js';
 import { panelEfectos } from './virtudesficha.js';
 import { botonInfo, openGuiaHabilidades } from './habilidades.js';
 import { cfAviso, cfCtl, formaFlota } from './cambiaformas.js';
@@ -292,14 +292,14 @@ function viewPj(id, tab) {
     // (a person of the Bestiary with Might, Malachi, has its powers on a character's sheet: tipo is not «Criatura», its «criatura» holds them)
     .filter(t => t[0] !== 'poderes' || pj.tipo === 'Criatura' || (pj.criatura && (pj.criatura.poderes || []).length > 0))
     // its Virtues and Qualities, read from its sheet, when it has any
-    .filter(t => pj.tipo !== 'Criatura' || ['ficha', 'poderes', 'equipo', 'notas'].includes(t[0]) || (t[0] === 'virtudes' && tieneVD(pj.criatura)))
+    .filter(t => pj.tipo !== 'Criatura' || ['ficha', 'poderes', 'equipo', 'efectos', 'notas'].includes(t[0]) || (t[0] === 'virtudes' && tieneVD(pj.criatura)))
     .map(t => (t[0] === 'virtudes' && pj.tipo === 'Criatura' ? ['virtudes', 'Virtudes y cualidades'] : t));
   const cur = TABS.some(t => t[0] === tab) ? tab : 'ficha';
   const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + pj.nombre }, TABS.map(([k, t]) => h('a', { class: 'tab', href: '#pj--' + id + '--' + k, 'aria-current': k === cur ? 'page' : null, text: t + (k === 'avance' && entries.length ? ' · ' + entries.length : k === 'hechizos' && (pj.hechizos || []).length ? ' · ' + pj.hechizos.length : '') })));
   const tabsWrap = h('div', { class: 'tabs-wrap' }, tabs);
   // the header is the same, complete, in every tab. Once it has gone up out of the screen, a strip (photo, name, personality, role, age and description
   // in two lines) takes its place: it sticks under the top, with the tabs just below it
-  const pers = (pj.personalidad || []).filter(t => t && String(t.n || '').trim()).map(t => String(t.n) + ' ' + sgn(numv(t.v))).join(' · ');
+  const pers = rasgosEf(pj).map(t => t.n + ' ' + sgn(t.v)).join(' · ');
   const e0 = estadoFisico(pj), rolTxt = [edadTxt(ca, pj.nacimiento) || '', role].filter(Boolean).join(' · ');
   const retCab = retrato(pj, 'pj-portrait');
   if (retCab.tagName === 'IMG' && portraitSrc(pj)) { retCab.alt = retCab.alt || 'Retrato de ' + pj.nombre; zoomImg(retCab, retCab.src); }   // (the strip's portrait opens big too)
@@ -320,6 +320,7 @@ function viewPj(id, tab) {
   const note = statusNote(); if (note) content.appendChild(note);
   const crpN = crepPendNota(id); if (crpN) content.appendChild(crpN);   // a Crepúsculo waiting for the master
   const crpE = crepEstadoNota(id); if (crpE) content.appendChild(crpE);   // what one left for a while (without the Gift, taken away, a tree)
+  const efN = efNota(id); if (efN) content.appendChild(efN);   // spells waiting to be accepted, and the states it is in (invisible, flying…)
   if (cur === 'ficha' && pj.tipo === 'Criatura') pjCriatura(content, pj, id, { hurt: sheetHurt });
   else if (cur === 'poderes') pjCriaturaPoderes(content, pj, id);
   else if (cur === 'ficha') pjFicha(content, pj, c, id);
@@ -510,6 +511,7 @@ function sheetHurt(pj, id, o) {
   const fa = formaActiva(pj), tam = tamEf(pj), r = Math.max(1, 5 + tam);
   const can = puedo(id) && !!id;
   let e = estadoFisico(pj);
+  const sinMalus = efectosDe(pj).malus;   // the spells that take the penalty away (Resistencia del berserker)
   const sec = h('section', { class: 'sh-sec s-her', 'aria-labelledby': 'sh-her' }, [shHead('sh-her', 'Heridas y fatiga')]);
   const sum = h('div', { class: 'her-sum', 'aria-live': 'polite' });
   sec.appendChild(sum);
@@ -520,8 +522,8 @@ function sheetHurt(pj, id, o) {
     sum.innerHTML = '';
     sum.classList.toggle('on', !!(e.total || e.fuera));
     sum.appendChild(h('b', { class: e.total || e.fuera ? 'neg' : null, text: e.fuera ? '—' : e.total ? sgn(e.total) : '0' }));
-    sum.appendChild(h('span', null, [h('span', { class: 'her-k', text: e.fuera || 'Malus a las tiradas' }),
-      h('small', { text: e.total ? [e.her ? 'heridas ' + sgn(e.her) : '', e.fat ? 'fatiga ' + sgn(e.fat) : '', e.con ? 'contusiones ' + sgn(e.con) : ''].filter(Boolean).join(', ') + '; no se aplica a la absorción' : 'Sin heridas ni cansancio que resten' })]));
+    sum.appendChild(h('span', null, [h('span', { class: 'her-k', text: e.fuera || (sinMalus.length ? 'Sin malus, por ' + sinMalus.join(', ') : 'Malus a las tiradas') }),
+      h('small', { text: e.total ? [e.her ? 'heridas ' + sgn(e.her) : '', e.fat ? 'fatiga ' + sgn(e.fat) : '', e.con ? 'contusiones ' + sgn(e.con) : ''].filter(Boolean).join(', ') + '; no se aplica a la absorción' : sinMalus.length ? 'Las heridas y la fatiga se siguen apuntando y volverán a contar cuando acabe el hechizo' : 'Sin heridas ni cansancio que resten' })]));
   };
   paint();
   const ins = {};
@@ -599,10 +601,10 @@ function sheetCicatrices(pj) {
   return h('section', { class: 'sh-sec s-cic', 'aria-labelledby': 'sh-cic' }, [shHead('sh-cic', /^(Magus|Maga)$/.test(pj.tipo || '') ? 'Cicatrices del Crepúsculo' : 'Cicatrices'), h('ul', { class: 'sh-ledger' }, l.map(t => h('li', null, h('span', { text: t }))))]);
 }
 function sheetPers(pj) {
-  const pers = (pj.personalidad || []).filter(t => t && String(t.n || '').trim()), simp = simpatiaDe(pj);
+  const pers = rasgosEf(pj), simp = simpatiaDe(pj);
   if (!pers.length && !simp.length) return null;
   const sec = h('section', { class: 'sh-sec s-pers', 'aria-labelledby': 'sh-pers' }, [shHead('sh-pers', 'Personalidad')]);
-  sec.appendChild(ledger('sh-pers', pers.map(t => ({ l: String(t.n), v: sgn(numv(t.v)), neg: numv(t.v) < 0 ? 1 : 0 })).concat(simp.map(t => ({ l: 'Simpatía: ' + t.n, v: sgn(numv(t.v)), neg: numv(t.v) < 0 ? 1 : 0, title: 'Rasgo de Simpatía feérica. Rango Feérico ' + rangoFeerico(pj) })))));
+  sec.appendChild(ledger('sh-pers', pers.map(t => ({ l: t.n, v: sgn(t.v), neg: t.v < 0 ? 1 : 0, n: t.mag ? sgn(t.mag) + ' por ' + t.de.join(', ') : null })).concat(simp.map(t => ({ l: 'Simpatía: ' + t.n, v: sgn(numv(t.v)), neg: numv(t.v) < 0 ? 1 : 0, title: 'Rasgo de Simpatía feérica. Rango Feérico ' + rangoFeerico(pj) })))));
   return sec;
 }
 /* «↳ » before what another virtue or flaw grants, once per level */
@@ -915,6 +917,8 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n, regioExtrana: regioX.checked, visInfernal: visInf.checked }));
     if (conEv && evPlus(Number(ESP.hz))) lanzado.appendChild(h('p', { class: 'fh' }, 'Con Estímulo vital +5×' + ev.gastado + ' (+' + 5 * ev.gastado + ') ya sumado al lanzamiento; los ' + ev.gastado + (ev.gastado === 1 ? ' nivel' : ' niveles') + ' de Fatiga están gastados. El Estímulo vital queda listo para el siguiente lanzamiento.'));
     if (conEv && ev.gastado) { const antes = ev.extra; Object.assign(ev, { gastado: 0, on: false, extra: 0, dano: ev.dano && !ev.dano.hecho && ev.dano.k ? ev.dano : null }); if (!ev.dano && antes) ev.dano = null; cambia(); if (ev.pinta) ev.pinta(); }
+    // what it does stays on whoever it is cast on (efectosmagicos.js)
+    if (puedo(id) && dejaEfecto(x)) lanzado.appendChild(h('p', { class: 'sp-ef' }, h('button', { type: 'button', class: 'btn', onclick: () => openLanzar(id, { s: x }) }, 'Aplicar el efecto a…')));
     const dn = danoDe(x.desc, x.nota, (spellCat(x) || {}).desc);
     if (dn != null) {
       const tira = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar el daño (dado de estrés +' + dn + ')'), sal = h('p', { class: 'note', 'aria-live': 'polite' });
@@ -1180,7 +1184,7 @@ function sheetAbil(c, id, pj, fa) {
     // Cambiaformas has its animals' button next to the specialty's
     const ce = espCtl(id), cf = cfCtl(id, c, pj);
     const ctl = !cf ? ce : x => { const a = ce ? ce(x) : null, b = cf(x); return a && b ? h('span', null, [a, b]) : a || b; };
-    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, ctl, x => botonInfo(x, ctxHab), e.muerto));
+    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, ctl, x => botonInfo(x, ctxHab), e.muerto, n => habMagica(pj, n)));
     bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.car === habCar)));
   };
   CHARS.forEach(n => bar.appendChild(h('button', { type: 'button', class: 'hab-car', 'data-car': n, title: n + ' ' + sgn(numv(car[n])), 'aria-label': 'Sumar ' + n + ' (' + sgn(numv(car[n])) + ')',
@@ -1306,15 +1310,16 @@ function vdTabla(pj, id, l, col) {
   return h('div', { class: 'tw' }, h('table', { class: 'grid vd-tabla' }, [h('thead', null, h('tr', null, ['Nombre', 'Tipo', 'Valor', 'Nota'].concat(can ? [''] : []).map(t => h('th', { scope: 'col', text: t })))), tb]));
 }
 
-function abilBlock(c, mod, sob, ctl, info, muerto) {
+// mag: what the spells on the character add to an Ability ({ v, de })
+function abilBlock(c, mod, sob, ctl, info, muerto, mag) {
   const groups = {};
   c.hab.forEach(x => { if (habLv(c, x) >= 1) (groups[x.cat || 'Otras'] = groups[x.cat || 'Otras'] || []).push(x); });
   const order = ABIL_CATS.filter(g => groups[g]).concat(Object.keys(groups).filter(g => !ABIL_CATS.includes(g)));
   return h('div', { class: 'abil' + (mod == null ? '' : ' abil-tira') }, order.map(g => h('section', null, [h('h4', null, [iconoCat(g), g])].concat(groups[g].sort((x, y) => x.n.localeCompare(y.n, 'es')).map(x => {
-    const L = abLvl(x.xp), need = abCost(L + 1) - x.xp, b = manaHab(c, x.n), lv = L + b, so = sob ? sob(x.n) : null;
+    const L = abLvl(x.xp), need = abCost(L + 1) - x.xp, b = manaHab(c, x.n), mg = mag ? mag(x.n) : { v: 0, de: [] }, lv = L + b + mg.v, so = sob ? sob(x.n) : null;
     const roll = mod == null ? null : lv + mod + (so ? so.aura : 0);
-    const tags = [b ? 'Maña ' + sgn(b) : '', x.af ? 'Afinidad' : '', x.mult === 1.25 || x.mult > 1.5 ? 'Lingüista' : '', so ? REINO_POW_TXT[so.reino] + (mod == null ? '' : ' · aura ' + sgn(so.aura)) : ''].filter(Boolean);
-    return h('div', { 'data-base': String(L), title: fmt(x.xp) + ' px · faltan ' + fmt(need) + ' para el nivel ' + (L + 1) + (b ? ' · ' + L + ' + ' + b + ' de Maña' : '') + (so ? ' · reino ' + REINO_POW_TXT[so.reino] + ': el aura le da ' + sgn(so.aura) : '') }, [
+    const tags = [b ? 'Maña ' + sgn(b) : '', mg.v ? 'Hechizo ' + sgn(mg.v) : '', x.af ? 'Afinidad' : '', x.mult === 1.25 || x.mult > 1.5 ? 'Lingüista' : '', so ? REINO_POW_TXT[so.reino] + (mod == null ? '' : ' · aura ' + sgn(so.aura)) : ''].filter(Boolean);
+    return h('div', { 'data-base': String(L), title: fmt(x.xp) + ' px · faltan ' + fmt(need) + ' para el nivel ' + (L + 1) + (b ? ' · ' + L + ' + ' + b + ' de Maña' : '') + (mg.v ? ' · ' + sgn(mg.v) + ' por ' + mg.de.join(', ') : '') + (so ? ' · reino ' + REINO_POW_TXT[so.reino] + ': el aura le da ' + sgn(so.aura) : '') }, [
       h('span', null, [iconoHab(x.n, x.cat || g), h('span', { html: esc(x.n) + (x.esp ? ' <em>(' + esc(x.esp) + ')</em>' : '') + tags.map(t => ' <small class="vtag">' + esc(t) + '</small>').join('') }), ctl ? ctl(x) : null, info ? info(x) : null]),
       h('span', { class: 'ab-r' }, [h('small', { text: roll == null ? fmt(x.xp) + ' px' : 'nivel ' + lv }), h('b', { class: roll != null && roll < 0 && !muerto ? 'neg' : null, text: roll == null ? String(lv) : muerto ? '—' : sgn(roll) })])]);
   })))));

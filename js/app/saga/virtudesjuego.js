@@ -7,6 +7,8 @@
      - acción (acc): algo que se hace en la partida (Reflejos Rápidos, Reservas de Fuerza). */
 import { tkey } from './state.js';
 import { agotado } from './efectosdur.js';
+import { afectaTxt, piezasDe } from './afecta.js';
+import { homebrewOn } from './homebrew.js';
 
 const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 
@@ -85,26 +87,82 @@ const AUTO = COMBATE.concat(['tam', 'car', 'lanzMago', 'resiste', 'penDiv']);   
 /* all the effects of a sheet: { it: [{ n, clase, t, cond, acc }], ag, ini, ata, def, dan, tam, iniLanz, lanz, … } */
 /* the magical effects on a character (pj.efectos, the «Efectos mágicos» tab: efectosmagicos.js) and what they change while they last */
 const EF_COMBATE = [['ag', 'Aguante'], ['ini', 'Iniciativa'], ['ata', 'Ataque'], ['def', 'Defensa'], ['dan', 'Daño']];
+const TAM_LIBRE = 1;
 const nEf = v => { const n = Number(v); return isFinite(n) ? n : 0; };
 const sgEf = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 const efectosOf = pj => (Array.isArray(pj && pj.efectos) ? pj.efectos : []).filter(x => x && String(x.n || '').trim());
-// «Fuerza +2, Aguante +3»
-function modsTxt(m) {
-  m = m || {};
-  const car = Object.keys(m.car || {}).filter(k => nEf(m.car[k])).map(k => k + ' ' + sgEf(nEf(m.car[k])));
-  return car.concat(EF_COMBATE.filter(([k]) => nEf(m[k])).map(([k, l]) => l + ' ' + sgEf(nEf(m[k])))).join(', ');
+// «Fuerza +2, Aguante +3»: the figures and the rest (mas, afecta.js) of an effect
+const modsTxt = m => afectaTxt(piezasDe(m));
+/* the effects cast on its familiar (fam) are kept here, but they are not the character's */
+const activos = pj => efectosOf(pj).filter(x => !x.fam && !agotado(x));   // a formulaic spell already spent no longer counts
+/* the same spell cast again on the same one adds nothing: of each thing it changes, only the strongest casting counts; and of all the spells of Size, whatever their name,
+   the one that enlarges the most and the one that shrinks the most. Only the Creo rituals (the perpetual effects) add up, in the Characteristics: one point each time, up
+   to what the ritual can reach (efectosmagicos.js, conTope). [[efecto, [las piezas que cuentan]]] */
+function cuentan(pj) {
+  const L = activos(pj).map(x => [x, piezasDe(x.mods)]), mejor = new Map();
+  const firma = (x, p) => (x.clase !== 'formulaico' && p.k.startsWith('car:') ? '' : (p.k === 'tam' ? '' : tkey(x.n)) + '|' + p.k + '|' + tkey(p.q || '') + '|' + Math.sign(nEf(p.v)));
+  L.forEach(([x, P], i) => {
+    const suma = {};
+    P.forEach(p => { const f = firma(x, p); if (f) suma[f] = (suma[f] || 0) + Math.abs(nEf(p.v)); });
+    Object.keys(suma).forEach(f => { if (!mejor.has(f) || suma[f] > mejor.get(f)[1]) mejor.set(f, [i, suma[f]]); });
+  });
+  return L.map(([x, P], i) => [x, P.filter(p => { const f = firma(x, p); return !f || mejor.get(f)[0] === i; })]);
 }
+// the effects that add nothing because of the above
+const repetidos = pj => new Set(cuentan(pj).filter(([x, P]) => !P.length && piezasDe(x.mods).length).map(([x]) => x));
+/* besides the figures: tam, the Size the magic gives; malus, the spells that take away the penalties of wounds and fatigue; eq, what they do to weapons, shield and armour;
+   rasgo, the Personality Traits; hab, the Abilities ([{ k: clave, q, v, n: de dónde }]); est, the states without figures; mas, all the pieces together */
 function modsEfectos(pj) {
-  const out = { car: {}, ag: 0, ini: 0, ata: 0, def: 0, dan: 0, it: [], de: [] };   // de: [[cifra, de dónde, cuánto]]
-  efectosOf(pj).forEach(x => {
-    const m = x.mods || {}, txt = modsTxt(m);
-    if (!txt || agotado(x)) return;   // a formulaic spell already spent no longer counts
-    Object.keys(m.car || {}).forEach(k => { if (nEf(m.car[k])) { out.car[k] = (out.car[k] || 0) + nEf(m.car[k]); out.de.push(['car:' + k, x.n, nEf(m.car[k])]); } });
-    EF_COMBATE.forEach(([k]) => { out[k] += nEf(m[k]); if (nEf(m[k])) out.de.push([k, x.n, nEf(m[k])]); });
-    const neto = Object.values(m.car || {}).reduce((s, v) => s + nEf(v), 0) + EF_COMBATE.reduce((s, [k]) => s + nEf(m[k]), 0);
+  const out = { car: {}, ag: 0, ini: 0, ata: 0, def: 0, dan: 0, it: [], de: [], tam: 0, malus: [], eq: [], rasgo: [], hab: [], est: [], mas: [] };   // de: [[cifra, de dónde, cuánto]]
+  const tm = { v: 0, n: [] };   // the Size of the spells under the house rule
+  cuentan(pj).forEach(([x, piezas]) => {
+    const txt = afectaTxt(piezas);
+    if (!txt) return;
+    let neto = 0;
+    const car = (c, v) => { if (v) { out.car[c] = (out.car[c] || 0) + v; out.de.push(['car:' + c, x.n, v]); } };
+    const nota = (g, cond, v) => out.it.push({ n: x.n, clase: v < 0 ? 'defecto' : 'virtud', t: '', cond: cond, acc: '', bono: v, g: g });   // a reminder: it counts only in those rolls
+    piezas.forEach(p => {
+      const v = nEf(p.v), q = String(p.q || '').trim();
+      if (p.k.startsWith('car:')) { car(p.k.slice(4), v); neto += v; return; }
+      if (EF_COMBATE.some(([k]) => k === p.k)) { out[p.k] += v; if (v) out.de.push([p.k, x.n, v]); neto += v; return; }
+      out.mas.push(p);
+      if (p.k === 'tam' && v) {
+        out.tam += v; out.de.push(['tam', x.n, v]);
+        if (p.libro) { car('Fuerza', 2 * v); car('Rapidez', -v); }   // the spells on beasts say it themselves: from the first point
+        else { tm.v += v; if (!tm.n.includes(x.n)) tm.n.push(x.n); }
+      } else if (p.k === 'malus') out.malus.push(x.n);
+      else if (['arma', 'armax2', 'escudo', 'prot', 'peso'].includes(p.k)) out.eq.push({ k: p.k, q: q, v: v, n: x.n });
+      else if (p.k === 'rasgo' && q) out.rasgo.push({ n: q, v: v, de: x.n });
+      else if (p.k === 'est' && q) out.est.push({ t: q, de: x.n });
+      else if (p.k === 'hab' && q) out.hab.push({ k: tkey(q), q: q, v: v, n: x.n });
+      else if (p.k === 'tir' && q) nota(/herida|enfermedad|parto|moverse|esfor/i.test(q) ? 'cuerpo' : /vista|ver |o[ií]do|pensar|atenci/i.test(q) ? 'sentidos' : /influir|confianza|sospech|intimid|impresion/i.test(q) ? 'social' : 'otros', sg(v) + ' a las tiradas de ' + q + '.', v);
+      else if (p.k === 'abs' && q) nota('cuerpo', sg(v) + ' al Aguante contra el daño de ' + q + '.', v);
+    });
     out.it.push({ n: 'Efecto mágico: ' + x.n, clase: neto < 0 ? 'defecto' : 'virtud', t: txt + (x.dur ? ' (' + x.dur + ')' : '') + '.', cond: '', acc: '', bono: 0, sumado: true });   // already in the figures
   });
+  // the house rule: one point (TAM_LIBRE), more or less, changes nothing; from the second on, each one gives +2 Strength and −1 Quickness (or the other way round)
+  const pasa = homebrewOn('tamano-magico') ? Math.sign(tm.v) * Math.max(0, Math.abs(tm.v) - TAM_LIBRE) : 0;
+  if (pasa) [['Fuerza', 2 * pasa], ['Rapidez', -pasa]].forEach(([c, v]) => { out.car[c] = (out.car[c] || 0) + v; out.de.push(['car:' + c, tm.n.join(' y ') + ' (Tamaño)', v]); });
   return out;
+}
+// what the spells add to an Ability, by its name ([suma, de dónde])
+const habMagica = (pj, n) => { const L = modsEfectos(pj).hab.filter(x => x.k === tkey(n)); return { v: L.reduce((s, x) => s + x.v, 0), de: L.map(x => x.n) }; };
+/* what the spells change of a creature, whose sheet has its totals already written: each Characteristic goes to the figures it is part of */
+function magiaCriatura(pj) {
+  const m = modsEfectos(pj), c = k => m.car[k] || 0, eq = k => m.eq.filter(p => p.k === k && !p.q).reduce((s, p) => s + p.v, 0);
+  // x: only what comes from the Characteristics and the equipment (the direct bonuses are already in efectosDe); the rest, everything together
+  const x = { ini: c('Rapidez'), ata: c('Destreza'), def: c('Rapidez') + eq('escudo'), dan: c('Fuerza') + eq('arma'), ag: c('Vitalidad') + eq('prot') };
+  return { car: m.car, tam: m.tam, x: x, ini: m.ini + x.ini, ata: m.ata + x.ata, def: m.def + x.def, dan: m.dan + x.dan, ag: m.ag + x.ag };
+}
+/* the Personality Traits as they are now: [{ n, v, mag, de }], the sheet's with what the spells add (and the ones only a spell gives) */
+function rasgosEf(pj) {
+  const L = (Array.isArray(pj && pj.personalidad) ? pj.personalidad : []).filter(t => t && String(t.n || '').trim()).map(t => ({ n: String(t.n), v: nEf(t.v), mag: 0, de: [] }));
+  modsEfectos(pj).rasgo.forEach(r => {
+    let t = L.find(y => tkey(y.n) === tkey(r.n));
+    if (!t) L.push(t = { n: r.n, v: 0, mag: 0, de: [] });
+    t.mag += r.v; t.de.push(r.de);
+  });
+  return L.map(t => Object.assign(t, { v: t.v + t.mag }));
 }
 /* ---------- the animal shapes (Cambiapieles, Cambiaformas; saga/cambiaformas.js): while one is on (pj.formaActiva), the sheet is the character's and
    the animal's in one: the animal's Size, physical Characteristics, Soak and Virtues and Flaws; the character's mind, Abilities and everything else */
@@ -119,7 +177,7 @@ function formaAbs(pj, f) {
   return (Array.isArray(f && f.absorcion) ? f.absorcion : []).filter(x => Array.isArray(x) && nEf(x[1]) && !suyas.has(tkey(x[0]))).map(x => [String(x[0]), nEf(x[1])]);
 }
 function efectosDe(pj) {
-  const r = { it: [], tam: null, car: {}, tamPor: [], carPor: {}, penDiv: 1, resiste: false, sinVejez: false, rapido: false, reflejos: false, furia: false, tieneFuria: false, lanz: 0, de: {} };
+  const r = { it: [], tam: null, car: {}, tamPor: [], carPor: {}, penDiv: 1, resiste: false, sinVejez: false, rapido: false, reflejos: false, furia: false, tieneFuria: false, lanz: 0, tamMag: 0, malus: [], eq: [], habMag: [], est: [], de: {} };
   NUM.forEach(k => { r[k] = 0; });
   // de: where each figure already added comes from, { ag: [[nombre, valor]], 'car:Fuerza': […], resiste: […] } (the sheet's «Ya sumado en las cifras»)
   const pon = (k, n, v) => { (r.de[k] = r.de[k] || []).push([n, v]); };
@@ -174,14 +232,15 @@ function efectosDe(pj) {
   EF_COMBATE.forEach(([k]) => { r[k] += mf[k]; });
   Object.keys(mf.car).forEach(k => { r.car[k] = (r.car[k] || 0) + mf.car[k]; });
   mf.de.forEach(([k, n, v]) => pon(k, n, v));
+  r.tamMag = mf.tam; r.malus = mf.malus; r.eq = mf.eq; r.habMag = mf.hab; r.est = mf.est;
   r.it.push(...mf.it);
   return r;
 }
-/* the size: what is written on the sheet plus what its Virtues and Flaws of size give (Grande +1, Enano −2…) */
+/* the size: what is written on the sheet plus what its Virtues and Flaws of size give (Grande +1, Enano −2…) and what the spells on it do */
 function tamEf(pj) {
-  const fa = formaActiva(pj);
-  if (fa && fa.tam != null) return nEf(fa.tam);   // in another shape, the animal's
-  return (Number(pj && pj.tam) || 0) + (efectosDe(pj).tam || 0);
+  const fa = formaActiva(pj), ef = efectosDe(pj);
+  if (fa && fa.tam != null) return nEf(fa.tam) + ef.tamMag;   // in another shape, the animal's
+  return (Number(pj && pj.tam) || 0) + (ef.tam || 0) + ef.tamMag;
 }
 /* Characteristics changed by Virtues and Flaws (Enano, Sangre de Gigantes): the sheet's score ± the change, never beyond ±6 */
 function carEf(pj, car) {
@@ -190,8 +249,10 @@ function carEf(pj, car) {
   Object.keys(d).forEach(k => { const v = Number(out[k]) || 0; out[k] = fa && fa.car && fa.car[k] != null ? v + d[k] : Math.max(-6, Math.min(6, v + d[k])); });
   return out;
 }
-/* the penalty of wounds and fatigue after Constitución Resistente: one point less (never below 0) */
+/* the penalty of wounds and fatigue after Constitución Resistente: one point less (never below 0); under a spell that takes it away (Resistencia del berserker),
+   none: the wounds and the fatigue are still marked, and they count again when it ends */
 function ajustaMalus(pj, pen) {
+  if (pen < 0 && modsEfectos(pj).malus.length) return 0;
   return pen < 0 && efectosDe(pj).resiste ? Math.min(0, pen + 1) : pen;
 }
 const hay = pj => efectosDe(pj).it.length > 0;
@@ -234,4 +295,4 @@ function avanceLibro(pj, px) {
 }
 const formaTxt = pj => { const f = formaActiva(pj); return f ? 'En forma de ' + f.n.toLowerCase() : ''; };
 
-export { formaTxt, EF_COMBATE, avanceEnsenado, avanceLibro, ajustaMalus, carEf, efectosDe, efectosOf, estudioTxt, delAnimal, formaAbs, formaActiva, formasOf, hay, humano, modsEfectos, modsTxt, tamEf };
+export { activos, formaTxt, EF_COMBATE, avanceEnsenado, avanceLibro, ajustaMalus, carEf, efectosDe, efectosOf, estudioTxt, delAnimal, formaAbs, formaActiva, formasOf, hay, humano, modsEfectos, habMagica, magiaCriatura, modsTxt, rasgosEf, repetidos, tamEf };
