@@ -7,7 +7,7 @@
    version fetches all its files again (cache: 'reload'). When a new version replaces an older one, the open tabs
    reload once, so they stop running the old files.
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v551';
+const CACHE = 'europa-mitica-v552';
 const FILES = [
   './',
   'index.html',
@@ -371,6 +371,30 @@ const FILES = [
   // data/astro.json (600 KB, only the master's screen uses it) is kept the first time it is opened
   'img/defecto/alianza.svg',
   'img/combate.webp',
+  'img/actividades/aprender-hechizo.svg',
+  'img/actividades/aprender.svg',
+  'img/actividades/aventura.svg',
+  'img/actividades/conexion.svg',
+  'img/actividades/copiar.svg',
+  'img/actividades/crear-lab.svg',
+  'img/actividades/descifrar.svg',
+  'img/actividades/ensenar.svg',
+  'img/actividades/entrenar.svg',
+  'img/actividades/entrenarse.svg',
+  'img/actividades/escribir.svg',
+  'img/actividades/exposicion.svg',
+  'img/actividades/extraer.svg',
+  'img/actividades/inventar.svg',
+  'img/actividades/lab-otro.svg',
+  'img/actividades/mejorar-lab.svg',
+  'img/actividades/objetivo.svg',
+  'img/actividades/objeto.svg',
+  'img/actividades/otra.svg',
+  'img/actividades/practicar.svg',
+  'img/actividades/seguir.svg',
+  'img/actividades/textos.svg',
+  'img/actividades/traducir.svg',
+  'img/actividades/vis.svg',
   'img/actividades/laboratorio.jpg',
   'img/actividades/scriptorium.jpg',
   'img/actividades/estudio-textos.jpg',

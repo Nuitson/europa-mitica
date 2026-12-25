@@ -20,7 +20,7 @@ import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { cierraPend, entregasDe, openPasar } from './estacion.js';
 import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
 import { panelMaestro, propuestaDe } from './objetivos.js';
-import { daExposicion, fichaDe, grupo, gruposActividad, nombreTipo, pliega, resumenTxt, seguirCon, tarjeta as tarjetaAct } from './elegiractividad.js';
+import { daExposicion, dibujo, dibujoDe, fichaDe, grupo, gruposActividad, nombreTipo, pliega, resumenTxt, seguirCon, tarjeta as tarjetaAct } from './elegiractividad.js';
 import { aventurasDe, diasAventura, mesesPerdidos, premioTxt } from './escenas.js';
 import { actividadPanel, extrasOps, preguntaUso, recalcAlumnos } from './actividades.js';
 import { limiteActividad } from './combate.js';
@@ -831,7 +831,7 @@ function openXpEditor(pjId, anio, est, pre) {
   };
   const ponCab = () => {
     const f = d.tipo ? fichaDe(d.tipo) : null;
-    cabBox.replaceChildren(h('div', { class: 'act-cab-t' }, [h('span', { class: 'fl', text: f ? f[0] : pr ? 'Aventura' : 'Actividad' }), h('h3', { text: f ? f[1] : pr ? pr.n : 'Sin actividad principal' })]),
+    cabBox.replaceChildren(d.tipo ? dibujoDe(d.tipo) : dibujo(pr ? 'aventura' : 'otra'), h('div', { class: 'act-cab-t' }, [h('span', { class: 'fl', text: f ? f[0] : pr ? 'Aventura' : 'Actividad' }), h('h3', { text: f ? f[1] : pr ? pr.n : 'Sin actividad principal' })]),
       h('button', { type: 'button', class: 'btn ghost', onclick: () => aPaso(1) }, f ? 'Cambiar de actividad' : 'Elegir la actividad'));
   };
   /* the exposure of the work that gives it: its 2 px are written, and the player only chooses the trait */
@@ -974,10 +974,10 @@ function openXpEditor(pjId, anio, est, pre) {
     const mago = /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || ''), x = { pjId, base, mago, lab, act, libros: librosDe, actual: d.tipo, elige: t => { if (t !== d.tipo) elige(t); aPaso(2); } }, at = [];
     if (!existing) {
       const s = seguirCon(x, d.anio, d.est), p = propuestaDe(pjId, d.anio, d.est);
-      if (s) at.push(tarjetaAct(Object.assign({ clase: 'act-atajo', clic: () => { close(); openXpEditor(pjId, d.anio, d.est, s.pre); } }, s)));
-      if (p) at.push(tarjetaAct({ clase: 'act-atajo', n: p.n, da: 'Propuesta para su objetivo: ' + nombreTipo(p.op.tipo), hay: p.op.actividad + (p.op.dado ? ' (la web tira el dado al elegirla)' : p.op.reparto.length && p.op.px ? ' · ' + fmt(p.op.px) + ' px' : ''), clic: () => { close(); p.usa(); } }));
+      if (s) at.push(tarjetaAct(Object.assign({ clase: 'act-atajo', img: 'seguir', clic: () => { close(); openXpEditor(pjId, d.anio, d.est, s.pre); } }, s)));
+      if (p) at.push(tarjetaAct({ clase: 'act-atajo', img: 'objetivo', n: p.n, da: 'Propuesta para su objetivo: ' + nombreTipo(p.op.tipo), hay: p.op.actividad + (p.op.dado ? ' (la web tira el dado al elegirla)' : p.op.reparto.length && p.op.px ? ' · ' + fmt(p.op.px) + ' px' : ''), clic: () => { close(); p.usa(); } }));
     }
-    aventuras().forEach(v => at.push(tarjetaAct({ clase: 'act-atajo', n: 'La aventura «' + v.n + '»', da: 'La experiencia de la estación sale de ella', hay: numv(v.px) ? v.px + ' px para repartir' : '', puesta: !!pr && pr.partida === v.partida, clic: () => { if (!pr || pr.partida !== v.partida) fuente('av:' + v.partida); aPaso(2); } })));
+    aventuras().forEach(v => at.push(tarjetaAct({ clase: 'act-atajo', img: 'aventura', n: 'La aventura «' + v.n + '»', da: 'La experiencia de la estación sale de ella', hay: numv(v.px) ? v.px + ' px para repartir' : '', puesta: !!pr && pr.partida === v.partida, clic: () => { if (!pr || pr.partida !== v.partida) fuente('av:' + v.partida); aPaso(2); } })));
     pasoBox.replaceChildren(...[h('div', { class: 'act-cab' }, [h('div', { class: 'act-cab-t' }, h('h3', { text: '¿Qué hace esta estación?' })), d.tipo || pr ? h('button', { type: 'button', class: 'btn ghost', onclick: () => aPaso(2) }, 'Volver sin cambiarla') : null]),
       heridas ? h('p', { class: 'fh', style: 'color:var(--gold)', text: heridas.txt }) : null,
       !existing && sigue(pj) ? h('p', { class: 'note', text: 'Sigue un paquete de experiencia: si no eliges nada, lo recibe al pasar de estación.' }) : null,

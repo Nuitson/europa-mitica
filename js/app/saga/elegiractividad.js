@@ -25,6 +25,17 @@ const FICHAS = {
   'Copiar un libro': ['Libros', 'Copiar un libro', 'No da px'],
   'Otro': ['Otras', 'Otra actividad', 'Los px que acuerdes con el máster']
 };
+/* the picture of each card (img/actividades/*.svg, drawn by herramientas/dibujos_actividades.py) and the colour of its group (styles.css, .act-c-*) */
+const DIBUJO = {
+  'Estudio: textos': 'textos', 'Estudio: vis': 'vis', 'Aprender': 'aprender', 'Enseñar': 'ensenar', 'Entrenamiento': 'entrenarse', 'Entrenar': 'entrenar', 'Práctica': 'practicar', 'Exposición': 'exposicion',
+  'Laboratorio: extraer vis': 'extraer', 'Laboratorio: aprender de textos': 'aprender-hechizo', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: descifrar un texto': 'descifrar',
+  'Laboratorio: crear o montar un laboratorio': 'crear-lab', 'Laboratorio: mejorar el laboratorio': 'mejorar-lab', 'Laboratorio: crear un objeto mágico': 'objeto', 'Laboratorio: fijar una Conexión Arcana': 'conexion',
+  'Traducir textos de laboratorio': 'traducir', 'Escribir un libro': 'escribir', 'Copiar un libro': 'copiar', 'Enseñanza': 'aprender', 'Aventura': 'aventura'
+};
+const COLOR = { 'Estudiar': 'estudiar', 'Con otra persona': 'persona', 'Por su cuenta': 'cuenta', 'Laboratorio': 'lab', 'Libros': 'libros', 'Otras': 'otras', 'Atajos': 'atajos' };
+// (beside its name, so for a screen reader it says nothing)
+const dibujo = n => h('img', { class: 'act-img', src: 'img/actividades/' + n + '.svg', alt: '', width: '56', height: '56' });
+const dibujoDe = t => dibujo(DIBUJO[tarjetaDe(t)] || (esLab(t) ? 'lab-otro' : 'otra'));
 const GRUPOS = ['Estudiar', 'Con otra persona', 'Por su cuenta', 'Laboratorio', 'Libros', 'Otras'];
 /* the type as a card: summa and tractatus are one, «Estudiar de textos» */
 const tarjetaDe = t => (/^Estudio: (summa|tractatus)$/.test(t || '') ? 'Estudio: textos' : t || '');
@@ -60,9 +71,9 @@ function situacion(x) {
 
 function tarjeta(o) {
   return h('button', { type: 'button', class: 'act-t' + (o.clase ? ' ' + o.clase : ''), disabled: o.no ? true : null, 'aria-pressed': o.puesta ? 'true' : null, 'data-tipo': o.v || null, onclick: o.clic },
-    [h('b', { text: o.n }), o.da ? h('span', { class: 'act-da', text: o.da }) : null, o.no || o.hay ? h('span', { class: o.no ? 'act-no' : 'act-hay', text: o.no || o.hay }) : null]);
+    [o.img ? dibujo(o.img) : dibujoDe(o.v), h('span', { class: 'act-tx' }, [h('b', { text: o.n }), o.da ? h('span', { class: 'act-da', text: o.da }) : null, o.no || o.hay ? h('span', { class: o.no ? 'act-no' : 'act-hay', text: o.no || o.hay }) : null])]);
 }
-const grupo = (n, L) => h('section', { class: 'act-g' }, [h('h3', { text: n }), h('div', { class: 'act-gr' }, L)]);
+const grupo = (n, L) => h('section', { class: 'act-g act-c-' + (COLOR[n] || 'otras') }, [h('h3', { text: n }), h('div', { class: 'act-gr' }, L)]);
 
 /* the cards by group. x: as in situacion, with mago, actual (the type already chosen, never closed) and elige(tipo) */
 function gruposActividad(x) {
@@ -150,4 +161,4 @@ function resumenTxt(base, filas, o) {
   return out.join(' · ');
 }
 
-export { daExposicion, fichaDe, grupo, gruposActividad, nombreTipo, pliega, resumenTxt, seguirCon, tarjeta, tarjetaDe };
+export { daExposicion, dibujo, dibujoDe, fichaDe, grupo, gruposActividad, nombreTipo, pliega, resumenTxt, seguirCon, tarjeta, tarjetaDe };
