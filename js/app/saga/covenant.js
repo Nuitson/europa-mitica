@@ -4,7 +4,7 @@
    (saga/estado → tribOcultos). */
 import { DOCS, h, LIBROS, scrollHint } from '../base.js';
 import { page } from '../views.js';
-import { S } from './state.js';
+import { archivoDe, S } from './state.js';
 import { falta, field, inp, sagaChanged, sagaCrumbs, sel, statusNote } from './core.js';
 import { canWrite } from './rules.js';
 import { writeEstado } from './seasons.js';
@@ -20,7 +20,7 @@ const tribTitle = k => { const n = tribName(k); return 'Tribunal ' + (/^(el|los)
 const sagaTrib = () => (S.estado && S.estado.tribunal) || 'iberia';
 const tribHidden = () => new Set((S.estado && Array.isArray(S.estado.tribOcultos)) ? S.estado.tribOcultos : []);
 /* the covenant's sheet in the saga's archive (Arazas: «Ficha de Arazas»), if it has one */
-function fichaArchivo() { return Object.values(DOCS).find(d => d.saga && d.kind === 'alianza' && /ficha/i.test(d.id + ' ' + d.title)) || null; }
+function fichaArchivo() { if (archivoDe('ficha')) return null; return Object.values(DOCS).find(d => d.saga && d.kind === 'alianza' && /ficha/i.test(d.id + ' ' + d.title)) || null; }
 /* the saga's own covenant: its name and its sheet in the web (saga/alianza.js); the archive's, when there is one, is linked from it */
 function sagaCov() {
   const W = window.EM_WEB, n = (W.saga && W.saga.alianza) || 'La alianza de la saga';
@@ -159,7 +159,8 @@ function viewOtras() {
 /* ---------- other covenants */
 function viewAlianza(id, tab) {
   page.innerHTML = '';
-  if (id === 'propia') { viewFicha(tab); return; }
+  // (the main one, also by the id it had among the others: alianzaprincipal.js)
+  if (id === 'propia' || (S.estado && S.estado.principal && S.estado.principal.id === id)) { viewFicha(tab); return; }
   if (String(id).startsWith('l-')) { viewBookCov(id.slice(2), tab); return; }
   const a = S.al[id];
   if (a) {

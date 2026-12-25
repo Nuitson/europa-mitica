@@ -16,7 +16,7 @@
    Antes de que entren se pregunta si son de uso común o el mago los guarda en secreto (uso: 'comun' | 'secreto', en obj o ca y en
    lo de la armería): lo secreto solo lo reciben su jugador y los másteres (api/lib.php, armeriaOculta y estacionesReservadas). */
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
-import { S, tkey } from './state.js';
+import { conFuera, S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
 import { esMagico, abCost, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, multPx, numv, pjCar, skey, sname, traitLevel } from './rules.js';
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
@@ -664,15 +664,15 @@ function porEntregar(a, e) {
   return Object.keys(S.av || {}).filter(k => { const x = S.av[k], kx = x ? skey(Number(x.anio), Number(x.est)) : 0; return x && (kx === k0 || (kx < k0 && (x.pend || kx >= skey(...curSeason())))); }).map(k => [k, S.av[k]]);
 }
 function entregasPendientes(a, e) {
-  const out = [], vis = Object.values(S.vis || {});
+  const out = [], vis = Object.values(conFuera('vis'));
   porEntregar(a, e).forEach(([k, x]) => {
     const pj = S.pj[x.pj]; if (!pj) return;
     const docs = [], txt = [];
     let pide = null;   // an object nobody has said of whether it is for common use: asked in the window of the season (estacion.js)
-    if (x.esc && x.esc.fin && !(S.li || {})['esc-' + k]) { docs.push(['libros', 'li', 'esc-' + k, libroDe(pj, k, x)]); txt.push('libro «' + (x.esc.n || '') + '»'); }
-    if (x.obj && x.obj.fin && !(S.arm || {})['obj-' + k]) { docs.push(['armeria', 'arm', 'obj-' + k, y => objetoDe(pj, k, y)]); txt.push('objeto «' + (x.obj.n || '') + '»'); if (!x.obj.uso) pide = pj.nombre; }
-    if (x.obj && x.obj.gasto && !(S.vis || {})['obj-' + k]) { docs.push(['vis', 'vis', 'obj-' + k, visObjDe(pj, k, x)]); txt.push('gasta ' + Object.entries(x.obj.gasto).map(([a1, n]) => n + ' de vis de ' + a1).join(', ') + (x.obj.fin ? '' : ' en un objeto')); }
-    if (x.ca && x.ca.vis && !(S.vis || {})['ca-' + k]) { docs.push(['vis', 'vis', 'ca-' + k, visCaDe(pj, k, x)]); txt.push('1 peón de Vim de la Conexión Arcana'); }
+    if (x.esc && x.esc.fin && !conFuera('li')['esc-' + k]) { docs.push(['libros', 'li', 'esc-' + k, libroDe(pj, k, x)]); txt.push('libro «' + (x.esc.n || '') + '»'); }
+    if (x.obj && x.obj.fin && !conFuera('arm')['obj-' + k]) { docs.push(['armeria', 'arm', 'obj-' + k, y => objetoDe(pj, k, y)]); txt.push('objeto «' + (x.obj.n || '') + '»'); if (!x.obj.uso) pide = pj.nombre; }
+    if (x.obj && x.obj.gasto && !conFuera('vis')['obj-' + k]) { docs.push(['vis', 'vis', 'obj-' + k, visObjDe(pj, k, x)]); txt.push('gasta ' + Object.entries(x.obj.gasto).map(([a1, n]) => n + ' de vis de ' + a1).join(', ') + (x.obj.fin ? '' : ' en un objeto')); }
+    if (x.ca && x.ca.vis && !conFuera('vis')['ca-' + k]) { docs.push(['vis', 'vis', 'ca-' + k, visCaDe(pj, k, x)]); txt.push('1 peón de Vim de la Conexión Arcana'); }
     if (x.tipo === 'Estudio: vis' && !x.signif && x.visEst && !vis.some(v => v.auto === 'estudio-' + k)) {
       docs.push(['vis', 'vis', null, { anio: Number(x.anio), est: Number(x.est), tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + x.visEst.arte, v: { [x.visEst.arte]: -x.visEst.peones }, auto: 'estudio-' + k }]);
       txt.push(x.visEst.peones + ' de vis de ' + x.visEst.arte + ' estudiado');
@@ -696,20 +696,21 @@ function entregasPendientes(a, e) {
 }
 function extrasOps(b, pj, oldId, old, id, doc) {
   const local = [];
-  const put = (col, key, k, v) => { b.set(col + '/' + k, stamp(v)); local.push([key, k, v]); };
-  const del = (col, key, k) => { if (S[key] && S[key][k]) { b.delete(col + '/' + k); local.push([key, k, null]); } };
+  // (what stayed with a covenant that is no longer the main one goes on being that covenant's: deAl, alianzaprincipal.js)
+  const put = (col, key, k, v0) => { const fu = (S.fuera[key] || {})[k], v = fu ? Object.assign({}, v0, { deAl: fu.deAl }) : v0; b.set(col + '/' + k, stamp(v)); local.push([key, k, v]); };
+  const del = (col, key, k) => { if (conFuera(key)[k]) { b.delete(col + '/' + k); local.push([key, k, null]); } };
   if (oldId && (oldId !== id || !(doc && doc.esc && doc.esc.fin))) del('libros', 'li', 'esc-' + oldId);
   // (what an entry of a season still to come gives waits until the season passes: pendientesDe… in estacion.js; one already made stays up to date)
-  const lista = k => caPasada(doc) || !!((S.li || {})[k] || (S.arm || {})[k] || (S.vis || {})[k]);
-  if (doc && doc.esc && doc.esc.fin && lista('esc-' + id)) put('libros', 'li', 'esc-' + id, Object.assign({}, (S.li || {})['esc-' + id] || {}, libroDe(pj, id, doc)));
+  const lista = k => caPasada(doc) || !!(conFuera('li')[k] || conFuera('arm')[k] || conFuera('vis')[k]);
+  if (doc && doc.esc && doc.esc.fin && lista('esc-' + id)) put('libros', 'li', 'esc-' + id, Object.assign({}, conFuera('li')['esc-' + id] || {}, libroDe(pj, id, doc)));
   if (oldId && (oldId !== id || !(doc && doc.ca))) { del('armeria', 'arm', 'ca-' + oldId); }
   if (oldId && (oldId !== id || !(doc && doc.ca && doc.ca.vis))) del('vis', 'vis', 'ca-' + oldId);
   if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.fin))) del('armeria', 'arm', 'obj-' + oldId);
   if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.gasto))) del('vis', 'vis', 'obj-' + oldId);
   if (doc && doc.obj && doc.obj.gasto && lista('obj-' + id)) put('vis', 'vis', 'obj-' + id, visObjDe(pj, id, doc));
-  if (doc && doc.obj && doc.obj.fin && lista('obj-' + id)) put('armeria', 'arm', 'obj-' + id, conservado((S.arm || {})['obj-' + id], objetoDe(pj, id, doc), old && old.obj, doc.obj));
+  if (doc && doc.obj && doc.obj.fin && lista('obj-' + id)) put('armeria', 'arm', 'obj-' + id, conservado(conFuera('arm')['obj-' + id], objetoDe(pj, id, doc), old && old.obj, doc.obj));
   if (doc && doc.ca) {
-    if (caPasada(doc) || (S.arm || {})['ca-' + id]) put('armeria', 'arm', 'ca-' + id, conservado((S.arm || {})['ca-' + id], conexionDe(pj, id, doc)));
+    if (caPasada(doc) || conFuera('arm')['ca-' + id]) put('armeria', 'arm', 'ca-' + id, conservado(conFuera('arm')['ca-' + id], conexionDe(pj, id, doc)));
     if (doc.ca.vis && lista('ca-' + id)) put('vis', 'vis', 'ca-' + id, visCaDe(pj, id, doc));
   }
   return local;
@@ -726,7 +727,7 @@ async function cierraPend(a, e) {
 }
 /* at the end of a season (estacion.js): the Arcane Connections fixed in it that are not in the armoury yet */
 function conexionesPendientes(a, e) {
-  return porEntregar(a, e).filter(([k, x]) => x.ca && x.ca.con && S.pj[x.pj] && !(S.arm || {})['ca-' + k]).map(([k, x]) => ({ id: 'ca-' + k, k: k, x: x, pide: x.ca.uso ? null : S.pj[x.pj].nombre, txt: S.pj[x.pj].nombre + ': Conexión Arcana con ' + x.ca.con }));
+  return porEntregar(a, e).filter(([k, x]) => x.ca && x.ca.con && S.pj[x.pj] && !conFuera('arm')['ca-' + k]).map(([k, x]) => ({ id: 'ca-' + k, k: k, x: x, pide: x.ca.uso ? null : S.pj[x.pj].nombre, txt: S.pj[x.pj].nombre + ': Conexión Arcana con ' + x.ca.con }));
 }
 
 /* the students of the teachers touched by this request get their px again (one more or one less in the class, or another subject).
