@@ -6,7 +6,7 @@ import { h } from '../base.js';
 
 export function masterViaje() {
   const box = h('div', { class: 'm-viaje' }, [
-    h('p', { class: 'doc-blurb', text: 'Calculadora de viaje por las calzadas romanas y los caminos medievales (años 1000 a 1400), con rutas marítimas y fluviales, tiempos y costes. Se carga al pulsar el botón.' })]);
+    h('p', { class: 'doc-blurb', text: 'Calculadora de viaje por las calzadas romanas y los caminos medievales (años 1000 a 1400), con rutas marítimas y fluviales, tiempos y costes, y con las alianzas, los lugares de poder y los reinos del Tribunal de Iberia en 1220. Se carga al pulsar el botón.' })]);
   const btn = h('button', { type: 'button', class: 'btn', style: 'margin-top:14px' }, 'Abrir la calculadora');
   btn.onclick = () => {
     const f = h('iframe', { src: 'viaje/index.html', title: 'Calculadora de viaje', style: 'width:100%;height:85vh;border:1px solid var(--rule,#888);border-radius:6px;background:var(--paper,#fff);margin-top:14px' });

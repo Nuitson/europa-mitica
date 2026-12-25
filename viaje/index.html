@@ -43,7 +43,7 @@ fieldset{border:0;padding:0;margin:0}legend.h{font-weight:700;font-size:14px;mar
 #zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
 #zoom button{width:44px;height:44px;font-size:22px;padding:0}
 #hint{position:absolute;left:12px;bottom:10px;font-size:13px;background:color-mix(in srgb,var(--panel) 88%,transparent);padding:4px 10px;border-radius:6px;color:var(--mute)}
-#legend{position:absolute;left:12px;top:12px;font-size:13px;background:color-mix(in srgb,var(--panel) 88%,transparent);padding:6px 10px;border-radius:6px;display:grid;gap:2px}
+#legend{position:absolute;left:12px;top:12px;font-size:13px;background:color-mix(in srgb,var(--panel) 88%,transparent);padding:2px 10px;border-radius:6px;margin:0}#legend summary{min-height:0;line-height:32px}#legend span{display:block;margin-bottom:2px}
 #legend i{display:inline-block;width:26px;height:0;border-top:3px solid var(--road);vertical-align:middle;margin-right:6px}
 #legend i.s{border-top:2px solid var(--road2)}#legend i.a{border-top:4px solid var(--acc)}
 aside{background:var(--panel);padding:16px 18px 28px;border-left:1px solid var(--line)}
@@ -92,6 +92,21 @@ ul{padding-left:20px}
 .rv.raft{stroke-dasharray:2 4;stroke-width:3}
 .rv.conj{opacity:.5}
 .route.rriv{stroke-dasharray:14 4}
+/* Tribunal de Iberia (1220) */
+:root{--ibv:light-dark(#a8740a,#ffcf5a);--ibr:light-dark(#77706a,#a9a199);--ibp:light-dark(#6b3fa0,#c39bff);--ibd:light-dark(#2f7a4d,#7fd6a0)}
+.reino{stroke:var(--mute);stroke-width:1;vector-effect:non-scaling-stroke;fill-rule:evenodd;fill-opacity:.17}
+.front{fill:none;stroke:var(--acc2);stroke-width:2.5;stroke-dasharray:10 5 2 5;vector-effect:non-scaling-stroke}
+.cam{fill:none;stroke:var(--pilc);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.portal{fill:none;stroke:var(--ibp);stroke-width:2;vector-effect:non-scaling-stroke;opacity:.8}.portal.roto{stroke:var(--ibr);stroke-dasharray:3 5}
+.ibg{cursor:pointer}.ibg path{stroke:var(--panel);stroke-width:1.3}.ibg .toca{fill:transparent;stroke:none}
+.ib-viva{fill:var(--ibv)}.ib-ruina{fill:var(--ibr)}.ib-poder{fill:var(--ibp)}.ib-dep,.ib-hosp{fill:var(--ibd)}
+.lbl.lib{font-style:italic;font-weight:700}
+#legend svg{width:16px;height:16px;vertical-align:middle;margin:0 8px 0 5px;overflow:visible}
+#ibcard{position:absolute;right:12px;bottom:12px;width:min(320px,calc(100% - 24px));max-height:46%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;box-shadow:0 4px 18px #0004}
+#ibcard h3{font:700 18px/1.2 Cinzel,serif;margin:0 44px 2px 0}#ibcard p{margin:3px 0;line-height:1.35}
+#ibx{position:absolute;right:6px;top:6px;width:40px;height:40px;min-height:0;padding:0;border:0;background:none;font-size:22px}
+#ibcard a{color:var(--acc2);font-weight:700}
+.aviso{border-left:4px solid var(--acc);padding:4px 0 4px 10px}
 #legend i.r{border-top:3px solid var(--rivc)}#legend i.rf{border-top:3px dotted var(--rivc)}
 .cost{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0}.cost td{padding:3px 0;border-bottom:1px solid var(--line)}.cost td:last-child{text-align:right;white-space:nowrap}.cost tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -102,14 +117,15 @@ ul{padding-left:20px}
 <body>
 <header>
 <h1>Itinerarium: viajes por las calzadas</h1>
-<p>Elige el año, el origen y el destino —o pulsa sobre el mapa— y calcula la ruta por las viejas calzadas romanas, los caminos de peregrinación, los ríos navegables, las almadías y las rutas marítimas a las islas, dividida en jornadas y con su coste para tu partida de Ars Magica.</p>
+<p>Elige el año, el origen y el destino —o pulsa sobre el mapa— y calcula la ruta por las viejas calzadas romanas, los caminos de peregrinación, los ríos navegables, las almadías y las rutas marítimas a las islas, con las alianzas del Tribunal de Iberia, dividida en jornadas y con su coste para tu partida de Ars Magica.</p>
 </header>
 <main>
 <div id="wrap">
-<svg id="map" role="img" aria-label="Mapa de calzadas romanas, rutas marítimas, ríos navegables y caminos de peregrinación con la ruta calculada"><g id="vp"><g id="gl"></g><g id="gr"></g><g id="gsea"></g><g id="griv"></g><g id="groads"></g><g id="gpil"></g><g id="groute"></g><g id="gports"></g><g id="gtowns"></g><g id="gstops"></g><g id="gpins"></g></g></svg>
-<div id="legend"><span><i></i>Calzada principal</span><span><i class="s"></i>Calzada secundaria</span><span><i class="p"></i>Camino de peregrinación</span><span><i class="m"></i>Ruta marítima</span><span><i class="r"></i>Río navegable</span><span><i class="rf"></i>Almadías (solo río abajo)</span><span><i class="a"></i>Ruta calculada</span><span><b class="dot" style="background:var(--ink);width:12px;height:12px"></b>Ciudad ≥10.000 hab.</span><span><b class="dot" style="background:var(--road2)"></b>Villa 5.000–9.999</span><span><b class="dot" style="background:var(--panel);width:8px;height:8px"></b>Pueblo &lt;5.000</span><span><b class="dot anc"></b>Puerto</span></div>
+<svg id="map" role="img" aria-label="Mapa de calzadas romanas, rutas marítimas, ríos navegables y caminos de peregrinación con la ruta calculada"><g id="vp"><g id="gl"></g><g id="gr"></g><g id="gibr"></g><g id="gsea"></g><g id="griv"></g><g id="groads"></g><g id="gpil"></g><g id="gibl"></g><g id="groute"></g><g id="gports"></g><g id="gtowns"></g><g id="gib"></g><g id="gstops"></g><g id="gpins"></g></g></svg>
+<details id="legend" open><summary>Leyenda</summary><span><i></i>Calzada principal</span><span><i class="s"></i>Calzada secundaria</span><span><i class="p"></i>Camino de peregrinación</span><span><i class="m"></i>Ruta marítima</span><span><i class="r"></i>Río navegable</span><span><i class="rf"></i>Almadías (solo río abajo)</span><span><i class="a"></i>Ruta calculada</span><span><b class="dot" style="background:var(--ink);width:12px;height:12px"></b>Ciudad ≥10.000 hab.</span><span><b class="dot" style="background:var(--road2)"></b>Villa 5.000–9.999</span><span><b class="dot" style="background:var(--panel);width:8px;height:8px"></b>Pueblo &lt;5.000</span><span><b class="dot anc"></b>Puerto</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="ib-viva" d="M0-8L7-4V4L0 8L-7 4V-4Z"/></svg>Alianza viva</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="ib-ruina" d="M0-7L6-3.5V3.5L0 7L-6 3.5V-3.5ZM0-3L-2.6-1.5V1.5L0 3L2.6 1.5V-1.5Z"/></svg>Alianza en ruinas</span><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="ib-poder" d="M0-8L2.2-2.2L8 0L2.2 2.2L0 8L-2.2 2.2L-8 0L-2.2-2.2Z"/></svg>Lugar de poder</span></details>
 <div id="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button id="zfit" aria-label="Ver ruta completa" style="font-size:15px">⤢</button></div>
 <div id="hint">Arrastra para mover · rueda o pellizco para zoom · pulsa para fijar un punto</div>
+<div id="ibcard" role="region" aria-label="Lugar del Tribunal de Iberia" hidden></div>
 <div id="load">Cargando calzadas… <span id="prog"></span></div>
 </div>
 <aside>
@@ -117,6 +133,10 @@ ul{padding-left:20px}
 <fieldset><legend class="h">Capa de poblaciones y rutas (año)</legend><div class="seg" id="years"><input type="radio" name="yr" id="y1000" value="1000"><label for="y1000">1000</label><input type="radio" name="yr" id="y1200" value="1200" checked><label for="y1200">1200</label><input type="radio" name="yr" id="y1300" value="1300"><label for="y1300">1300</label><input type="radio" name="yr" id="y1400" value="1400"><label for="y1400">1400</label></div></fieldset>
 <p class="muted" id="ycount" style="margin:6px 0 0"></p>
 <div class="checks"><label><input type="checkbox" id="lsea" checked> Rutas marítimas</label><label><input type="checkbox" id="lpil" checked> Caminos de peregrinación</label><label><input type="checkbox" id="lriv" checked> Ríos y almadías</label><label><input type="checkbox" id="lconj"> Navatas del Cinca (sin documentación medieval)</label></div>
+<fieldset style="margin-top:14px"><legend class="h">Tribunal de Iberia (año 1220)</legend>
+<div class="checks" id="ibcapas"><label><input type="checkbox" id="ibviva" checked> Alianzas vivas</label><label><input type="checkbox" id="ibruina" checked> Alianzas en ruinas</label><label><input type="checkbox" id="ibpoder" checked> Lugares de poder</label><label><input type="checkbox" id="ibreino" checked> Reinos y frontera del Tribunal</label><label><input type="checkbox" id="ibportal"> Portales Mercere</label><label><input type="checkbox" id="ibdep"> Dependencias de las alianzas</label><label><input type="checkbox" id="ibhosp"> Hospitales del Camino</label><label><input type="checkbox" id="ibcam"> Camino de Santiago (trazado detallado)</label></div>
+<p class="muted" style="margin:6px 0 0">Esta capa es siempre la de 1220, sea cual sea el año de arriba. Pulsa un lugar para ver sus datos y usarlo en la ruta, o búscalo en Origen y Destino.</p>
+<details id="ibinfo" style="margin-top:8px"><summary>Reinos y portales de Iberia en 1220</summary><div></div></details></fieldset>
 <label for="a">Origen</label>
 <select id="a"></select>
 <label for="v">Escala (opcional)</label>
@@ -216,7 +236,7 @@ const P=p=>[p[0]*KX*S,-p[1]*S];
 const hav=(a,b)=>{const r=Math.PI/180,dp=(b[1]-a[1])*r,dl=(b[0]-a[0])*r,h=Math.sin(dp/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dl/2)**2;return 2*6371.0088*Math.asin(Math.sqrt(h))};
 const fmt=(x,d=0)=>x.toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d});
 const ll=p=>`${fmt(p[1],2)}°N ${fmt(Math.abs(p[0]),2)}°${p[0]<0?'O':'E'}`;
-let R,B,adj,segs,NV=0,vreal=[],vroute=[],towns,ports,portByNode,pts={a:null,v:null,b:null},pickT='a',route=null,yr='1200',pilSet=new Set();
+let R,B,I=null,adj,segs,NV=0,vreal=[],vroute=[],towns,ports,portByNode,pts={a:null,v:null,b:null},pickT='a',route=null,yr='1200',pilSet=new Set();
 const pop=t=>t.h[yr]||0, alive=i=>pop(towns[i])>0, hab=t=>fmt(pop(t)*1000)+' hab.';
 const pref=()=>(document.querySelector('[name=pref]:checked')||{}).value||'fast';
 const PREFHELP={fast:'Minimiza los días de viaje.',short:'Minimiza los kilómetros, aunque vaya por calzadas secundarias.',main:'Usa calzadas principales siempre que pueda; las secundarias, solo si no hay otra.',main2:'',pil:'Sigue los caminos de peregrinación activos en el año elegido siempre que pueda.'};
@@ -226,21 +246,22 @@ async function getJSON(u,cb){const r=await fetch(u);const rd=r.body.getReader();
 // ---- view ----
 const svg=$('map');let vb=[0,0,1,1];
 function setVB(){svg.setAttribute('viewBox',vb.join(' '));const sc=vb[2]/(svg.clientWidth||800);
-  for(const t of document.querySelectorAll('.lbl')){t.style.fontSize=(12*sc)+'px';t.style.strokeWidth=(3*sc)+'px';const k=t.dataset.k;t.style.display=(k==='2'||k==='p'&&sc<1.3||(k==='1'&&sc<1.1)||sc<0.55)?'':'none'}
+  for(const t of document.querySelectorAll('.lbl')){t.style.fontSize=(12*sc)+'px';t.style.strokeWidth=(3*sc)+'px';const k=t.dataset.k;t.style.display=(k==='2'||k==='p'&&sc<1.3||k==='iq'||(k==='iviva'&&sc<1.5)||((k==='iruina'||k==='ipoder')&&sc<.8)||(k==='1'&&sc<1.1)||sc<0.55)?'':'none'}
   for(const c of document.querySelectorAll('.town'))c.setAttribute('r',(+c.dataset.r||1)*2.6*sc);
   for(const c of document.querySelectorAll('.anc')){const s=4*sc;c.setAttribute('x',+c.dataset.x-s);c.setAttribute('y',+c.dataset.y-s);c.setAttribute('width',2*s);c.setAttribute('height',2*s)}
   for(const c of document.querySelectorAll('.stop'))c.setAttribute('r',4.5*sc);
-  for(const g of document.querySelectorAll('.pg'))g.setAttribute('transform',`translate(${g.dataset.x},${g.dataset.y}) scale(${sc})`)}
+  for(const g of document.querySelectorAll('.pg,.ibg'))g.setAttribute('transform',`translate(${g.dataset.x},${g.dataset.y}) scale(${sc})`)}
 function fit(x0,y0,x1,y1,pad=.08){const w=svg.clientWidth||800,h=svg.clientHeight||600;let bw=(x1-x0)*(1+2*pad),bh=(y1-y0)*(1+2*pad);const ar=w/h;if(bw/bh<ar)bw=bh*ar;else bh=bw/ar;vb=[(x0+x1)/2-bw/2,(y0+y1)/2-bh/2,bw,bh];setVB()}
 function toSvg(e){const r=svg.getBoundingClientRect();return[vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3]]}
 function zoomAt(f,cx,cy){vb=[cx-(cx-vb[0])*f,cy-(cy-vb[1])*f,vb[2]*f,vb[3]*f];setVB()}
 svg.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=toSvg(e);zoomAt(e.deltaY>0?1.2:1/1.2,x,y)},{passive:false});
-const ptrs=new Map();let drag=null,moved=0;
-svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;drag={x:e.clientX,y:e.clientY,vb:[...vb]}});
+if(innerWidth<900)$('legend').open=false;
+const ptrs=new Map();let drag=null,moved=0,tocado=null;   // tocado: what was under the pointer (once captured, the events say it is the map)
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;tocado=e.target;drag={x:e.clientX,y:e.clientY,vb:[...vb]}});
 svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);const r=svg.getBoundingClientRect();
   if(ptrs.size===2){const[p1,p2]=[...ptrs.values()];const o=[...ptrs.entries()].find(([k])=>k!==e.pointerId)[1];const d0=Math.hypot(prev[0]-o[0],prev[1]-o[1]),d1=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);if(d0>0&&d1>0){const[x,y]=toSvg({clientX:(p1[0]+p2[0])/2,clientY:(p1[1]+p2[1])/2});zoomAt(d0/d1,x,y)}moved=99;return}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.hypot(dx,dy));if(moved<5)return;vb[0]=drag.vb[0]-dx/r.width*vb[2];vb[1]=drag.vb[1]-dy/r.height*vb[3];setVB()});
-function up(e){if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(e.type==='pointerup'&&moved<5&&ptrs.size===0&&R){const[x,y]=toSvg(e);onMapClick([x/(KX*S),-y/S],e.target)}if(ptrs.size===1){const[p]=[...ptrs.values()];drag={x:p[0],y:p[1],vb:[...vb]};moved=99}}
+function up(e){if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(e.type==='pointerup'&&moved<5&&ptrs.size===0&&R){const[x,y]=toSvg(e);onMapClick([x/(KX*S),-y/S],tocado)}if(ptrs.size===1){const[p]=[...ptrs.values()];drag={x:p[0],y:p[1],vb:[...vb]};moved=99}}
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 $('zin').onclick=()=>zoomAt(1/1.5,vb[0]+vb[2]/2,vb[1]+vb[3]/2);
 $('zout').onclick=()=>zoomAt(1.5,vb[0]+vb[2]/2,vb[1]+vb[3]/2);
@@ -277,6 +298,26 @@ function drawTowns(){
   const n=list.length,c=list.filter(([t])=>pop(t)>=10).length,ns=R.e.filter(seaActive).length,nr=new Set(R.e.filter(rivActive).map(e=>e[7])).size,np=R.pg.filter(g=>g.y.includes(yr)).length;
   $('ycount').textContent=`Año ${yr}: ${fmt(n)} poblaciones (${c} de 10.000 hab. o más), ${ns} rutas marítimas, ${nr} rutas fluviales y ${np} caminos de peregrinación.`;
   setVB()}
+// ---- Tribunal de Iberia (1220): iberia.json ----
+const IBCAT={viva:['Alianza viva','Alianzas vivas'],ruina:['Alianza en ruinas','Alianzas en ruinas'],poder:['Lugar de poder','Lugares de poder'],dep:['Dependencia de una alianza','Dependencias de las alianzas'],hosp:['Hospital del Camino de Santiago','Hospitales del Camino']};
+const IBICO={viva:'M0-8L7-4V4L0 8L-7 4V-4Z',ruina:'M0-7L6-3.5V3.5L0 7L-6 3.5V-3.5ZM0-3L-2.6-1.5V1.5L0 3L2.6 1.5V-1.5Z',poder:'M0-8L2.2-2.2L8 0L2.2 2.2L0 8L-2.2 2.2L-8 0L-2.2-2.2Z',dep:'M-4.5-4.5H4.5V4.5H-4.5Z',hosp:'M-2-6H2V-2H6V2H2V6H-2V2H-6V-2H-2Z'};
+const IBCOL=['#d08a1c','#3f8f5a','#b8443a','#8a5bb0','#c9b22a','#3a76b0','#7a7a7a'];
+const ibTxt=d=>d.map(([k,v])=>k+': '+v).join('\n');
+function drawIberia(){if(!I)return;const on=k=>$('ib'+k).checked;
+  $('gibr').innerHTML=on('reino')?I.reinos.map((r,i)=>`<path class="reino" fill="${IBCOL[i]}" d="${r.r.map(a=>pathD(a)+'Z').join('')}"><title>${esc(r.n+'\n'+ibTxt(r.d))}</title></path>`).join(''):'';
+  const cam=I.lineas.filter(l=>/^Camino/.test(l.n)),fr=I.lineas.filter(l=>/^Frontera/.test(l.n)),ln=(l,c)=>l.l.map(a=>`<path class="${c}" d="${pathD(a)}"><title>${esc(l.n)}</title></path>`).join('');
+  $('gibl').innerHTML=(on('reino')?fr.map(l=>ln(l,'front')).join(''):'')+(on('cam')?cam.map(l=>ln(l,'cam')).join(''):'')
+    +(on('portal')?I.portales.map(p=>{const[x,y]=P(p.b);return`<path class="portal${p.act?'':' roto'}" d="${pathD([...p.a,...p.b])}"><title>${esc('Portal '+p.n+'\n'+ibTxt(p.d))}</title></path>${/desconocido/.test(ibTxt(p.d))?`<text class="lbl" data-k="iq" x="${x.toFixed(1)}" y="${y.toFixed(1)}">?</text>`:''}`}).join(''):'');
+  $('gib').innerHTML=['hosp','dep','ruina','poder','viva'].filter(on).map(c=>I.puntos.map((o,i)=>{if(o.c!==c)return'';const[x,y]=P(o.p).map(v=>v.toFixed(1));
+    return`<g class="ibg" data-x="${x}" data-y="${y}"><title>${esc(o.n+' — '+IBCAT[c][0])}</title><path class="ib-${c}" d="${IBICO[c]}"/><circle class="toca" data-ib="${i}" r="12"/></g><text class="lbl lib" data-k="i${c}" x="${(+x+5).toFixed(1)}" y="${(+y+7).toFixed(1)}">${esc(o.n)}</text>`}).join('')).join('');
+  setVB()}
+const ibSnap=new Map();
+function ibPoint(i){if(!ibSnap.has(i))ibSnap.set(i,snap(I.puntos[i].p));return{...ibSnap.get(i),ib:i}}
+function ibCard(i){const o=I&&I.puntos[i],c=$('ibcard');c.hidden=!o;if(!o)return;
+  c.innerHTML=`<button type="button" id="ibx" aria-label="Cerrar">×</button><h3>${esc(o.n)}</h3><p class="muted" style="margin:0">${IBCAT[o.c][0]}</p>${o.d.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')}${o.f?`<a id="ibf" href="../#alianza--l-${esc(o.f)}">Ver la ficha de la alianza</a>`:''}`;
+  $('ibx').onclick=()=>{c.hidden=true};
+  const a=$('ibf');if(a)a.onclick=e=>{if(parent!==window){e.preventDefault();parent.location.hash=a.hash}}}   // inside the web, it opens in the web
+function ibInfo(){$('ibinfo').lastElementChild.innerHTML=I.reinos.map(r=>`<p><b>${esc(r.n)}.</b> ${r.d.map(([k,v])=>esc(k+': '+v)).join('. ')}.</p>`).join('')+'<ul>'+I.portales.map(p=>`<li><b>${esc(p.n)}</b>${p.act?'':' (destruido)'}: ${esc((p.d.find(x=>x[0]==='Alianzas conectadas')||['',''])[1])}</li>`).join('')+'</ul>'}
 function refreshYear(){drawLayers();drawTowns();fillSelects()}
 
 // ---- graph ----
@@ -347,21 +388,22 @@ function sub(e,s0,s1){const g=e.geo,c=e.cum;const at=s=>{let k=1;while(k<c.lengt
 // ---- UI ----
 function fillSelects(){
   const opts=towns.map((t,i)=>[t,i]).filter(([t])=>pop(t)>0).sort((a,b)=>a[0].short.localeCompare(b[0].short,'es'));
-  const html=opts.map(([t,i])=>`<option value="${i}">${esc(t.short)} (${fmt(pop(t)*1000)})</option>`).join('')+'<optgroup label="Puertos">'+ports.map((p,k)=>p.town?'':`<option value="p${k}">${esc(p.n)} (puerto)</option>`).join('')+'</optgroup>';
+  const html=(I?Object.keys(IBCAT).map(c=>`<optgroup label="Iberia, 1220: ${IBCAT[c][1].toLowerCase()}">`+I.puntos.map((o,i)=>[o,i]).filter(([o])=>o.c===c).sort((a,b)=>a[0].n.localeCompare(b[0].n,'es')).map(([o,i])=>`<option value="i${i}">${esc(o.n)}</option>`).join('')+'</optgroup>').join(''):'')+'<optgroup label="Poblaciones">'+opts.map(([t,i])=>`<option value="${i}">${esc(t.short)} (${fmt(pop(t)*1000)})</option>`).join('')+'</optgroup><optgroup label="Puertos">'+ports.map((p,k)=>p.town?'':`<option value="p${k}">${esc(p.n)} (puerto)</option>`).join('')+'</optgroup>';
   for(const id of['a','b','v']){const cur=$(id).value;
     $(id).innerHTML=(id==='v'?'<option value="">— Sin escala —</option>':'')+'<option value="map" hidden>Punto del mapa</option>'+html;
-    if(cur===''||cur==='map'||cur[0]==='p'){$(id).value=cur;if(cur==='map')setMapLabel(id,pts[id]);continue}
+    if(cur===''||cur==='map'||cur[0]==='p'||cur[0]==='i'){$(id).value=cur;if(cur==='map')setMapLabel(id,pts[id]);continue}
     if(cur&&alive(+cur))$(id).value=cur;else if(cur){pts[id]=townPoint(+cur);$(id).value='map';setMapLabel(id,pts[id])}}
 }
 function setMapLabel(id,X){const o=$(id).querySelector('option[value=map]');if(o&&X)o.textContent=nameOf(X)}
 function setPick(k){pickT=k;for(const[x,id]of[['a','pa'],['v','pv'],['b','pb']]){$(id).setAttribute('aria-pressed',x===k);$(id).classList.toggle('pri',x===k)}}
 for(const[x,id]of[['a','pa'],['v','pv'],['b','pb']])$(id).onclick=()=>setPick(x);
 function onMapClick(ll_,tgt){let pt;const d=tgt&&tgt.dataset||{};
-  if(d.t!=null){$(pickT).value=String(+d.t);pt=townPoint(+d.t)}
+  if(d.ib!=null){$(pickT).value='i'+d.ib;pt=ibPoint(+d.ib);ibCard(+d.ib)}
+  else if(d.t!=null){$(pickT).value=String(+d.t);pt=townPoint(+d.t)}
   else if(d.port!=null){const k=+d.port;pt=portPoint(k);if(ports[k].town!=null&&alive(ports[k].town)){$(pickT).value=String(ports[k].town);pt=townPoint(ports[k].town)}else $(pickT).value='p'+k}
   else{pt=snap(ll_);$(pickT).value='map';setMapLabel(pickT,pt)}
   pts[pickT]=pt;setPick('b');calc()}
-function readSel(id){const v=$(id).value;if(v==='')return null;if(v==='map')return pts[id];if(v[0]==='p')return portPoint(+v.slice(1));return townPoint(+v)}
+function readSel(id){const v=$(id).value;if(v==='')return null;if(v==='map')return pts[id];if(v[0]==='p')return portPoint(+v.slice(1));if(v[0]==='i')return ibPoint(+v.slice(1));return townPoint(+v)}
 for(const r of document.querySelectorAll('[name=yr]'))r.addEventListener('change',()=>{if(!r.checked||!R)return;yr=r.value;refreshYear();calc(false)});
 for(const r of document.querySelectorAll('[name=pref]'))r.addEventListener('change',()=>{$('prefhelp').textContent=PREFHELP[pref()];calc(false)});
 $('terr').onchange=()=>calc();
@@ -372,12 +414,13 @@ for(const id of['gq','seakm','wait','rdown','rup','rwait','rraft','np','nb','cfo
 for(const id of['lsea','lpil','lriv'])$(id).onchange=()=>drawLayers();
 $('gd').onchange=()=>calc(false);
 $('lconj').onchange=()=>{drawLayers();drawTowns();calc(false)};
-for(const id of['a','b','v'])$(id).onchange=()=>calc();
+for(const id of['a','b','v'])$(id).onchange=()=>{const v=$(id).value;if(v[0]==='i')ibCard(+v.slice(1));calc()};
+$('ibcapas').addEventListener('change',drawIberia);
 $('f').onsubmit=e=>{e.preventDefault();calc(true)};
 $('swap').onclick=()=>{const a=$('a').value,b=$('b').value,pa=pts.a;pts.a=pts.b;pts.b=pa;$('a').value=b;$('b').value=a;setMapLabel('a',pts.a);setMapLabel('b',pts.b);calc(true)};
 
 function nearestTown(p,max=15){let b=null;for(const t of towns){if(!pop(t))continue;const d=hav(p,t.p);if(d<=max&&(!b||d<b.d))b={t,d}}return b}
-function nameOf(X){if(!X)return'';if(X.town!=null)return towns[X.town].short+(alive(X.town)?'':` (no figura en ${yr})`);if(X.port!=null)return'puerto de '+ports[X.port].n;return'punto '+ll(X.p)}
+function nameOf(X){if(!X)return'';if(X.ib!=null)return I.puntos[X.ib].n;if(X.town!=null)return towns[X.town].short+(alive(X.town)?'':` (no figura en ${yr})`);if(X.port!=null)return'puerto de '+ports[X.port].n;return'punto '+ll(X.p)}
 const portName=v=>portByNode.get(v)?.n||'puerto';
 const srcText=(keys,src=R.s)=>(keys||[]).map(k=>src[k]?.[0]).filter(Boolean).join('; ');
 const lsd=d=>{d=Math.round(d);const l=Math.floor(d/240),s=Math.floor(d%240/12),r=d%12;return[l?l+' lb':'',s?s+' s':'',r||!d?r+' d':''].filter(Boolean).join(' ')};
@@ -438,13 +481,15 @@ function calc(fitIt){
   const ctot=C.reduce((s,x)=>s+x[1],0);
   const costHtml=`<h2>Coste estimado</h2><table class="cost">${C.map(([l,v,d])=>`<tr><td>${l} <span class="muted">${d}</span></td><td>${lsd(v)}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td>${lsd(ctot)}</td></tr></table><p><b>En moneda del juego: ${fmt(Math.round(ctot/Math.max(1,+$("clib").value||1500)*1000)/1000)} libras de plata</b> <span class="muted">(1 libra = ${+$('clib').value||1500} d; ajustable. 1 libra = salario anual de un campesino: 5 d/día × 300 jornales.)</span></p><p class="muted">≈ ${fmt(Math.max(1,Math.round(ctot/5)))} jornal${Math.round(ctot/5)>1?'es':''} de peón (5 d/día, Zaragoza, 1301). Precios editables en «Costes del viaje».</p>`;
   const pilNames=R.pg.filter(g=>g.y.includes(yr)).map(g=>{const set=new Set(g.e);return[g.n,pieces.filter(p=>p.t<2&&set.has(p.ei)).reduce((s,p)=>s+p.km,0)]}).filter(x=>x[1]>=25).sort((a,b)=>b[1]-a[1]).map(([n,k])=>`${n} (${fmt(k)} km)`);
+  // places far from any road of the map: the stretch is a straight line, and south of the Strait there are no roads at all
+  const lejos=[A,V,Bp].filter(X=>X&&(X.off>25||X.p[1]<35.95&&X.p[0]<11&&X.off>1)).map(X=>`<p class="aviso"><b>${esc(nameOf(X))}:</b> la calzada o el puerto más cercano del mapa está a ${fmt(X.off)} km. ${X.p[1]<35.95&&X.p[0]<11?'El mapa no tiene caminos en el norte de África, así que ese tramo va en línea recta, también sobre el mar':'Ese tramo va en línea recta, aunque haya mar o montañas'}: toma los días y el coste como orientativos.</p>`).join('');
   const w=x=>(x/km*100).toFixed(1)+'%';
   $('sum').innerHTML=`<h2 style="margin-top:0">${esc(nameOf(A))} → ${esc(nameOf(Bp))}</h2>${V?`<p class="muted">Por ${esc(nameOf(V))}</p>`:''}
   <div class="big"><div><b>${fmt(km)}</b><span>km</span></div><div><b>${fmt(days,1)}</b><span>días de viaje</span></div><div><b>${fmt(km/1.48)}</b><span>millas romanas</span></div></div>
   <div class="bar" aria-hidden="true"><i style="width:${w(kmMain)};background:var(--road)"></i><i style="width:${w(kmSec)};background:var(--road2)"></i><i style="width:${w(kmSea)};background:var(--seal)"></i><i style="width:${w(kmRiv)};background:var(--rivc)"></i><i style="width:${w(kmOff)};background:var(--acc)"></i></div>
   <div class="k">${[['Principal',kmMain],['Secundaria',kmSec],['Mar',kmSea],['Río',kmRiv],['Campo a través',kmOff]].filter(x=>x[1]>=0.5).map(([l,v])=>`${l} ${fmt(v)} km`).join(' · ')}${kmPil>=0.5?` · por camino de peregrinación ${fmt(kmPil)} km`:''}</div>
   <p class="muted">${fmt(perDay,1)} km/jornada por calzada principal${kmSea?`, ${fmt(seaPerDay)} km/día en el mar`:''}${kmRiv?`, río: almadía ${fmt(rraft)}, barca ${fmt(rdown)} abajo y ${fmt(rup)} arriba (km/día)`:''}${nWait+nRw?`, ${nWait+nRw} embarque${nWait+nRw>1?'s':''}`:''} · ${dd} jornada${dd>1?'s':''} (llegada el día ${dd}).</p>
-  ${pilNames.length?`<p>Sigue: ${pilNames.map(esc).join(' · ')}</p>`:''}
+  ${lejos}${pilNames.length?`<p>Sigue: ${pilNames.map(esc).join(' · ')}</p>`:''}
   ${costHtml}
   ${crossings||rivTxt?`<h2>Travesías</h2><ul>${crossings}${rivTxt}</ul>`:''}
   ${stops.length?`<h2>Etapas</h2><ol>${st}<li><b>Jornada ${dd}:</b> llegada a <b>${esc(nameOf(Bp))}</b></li></ol>`:'<p>Se llega en una sola jornada.</p>'}
@@ -471,6 +516,7 @@ const COSTSRC=[
   ['Peajes terrestres: en la Corona de Aragón abundan los aranceles de lezdas y peajes, a diferencia de León y Castilla (sin tarifa por viajero localizada; por defecto, 0)','https://revistas.ucm.es/index.php/ELEM/article/download/ELEM8686220849A/24235/25396']];
 function fillSources(){
   const seen=new Set(),li=[];
+  if(I)li.push(`<li>Tribunal de Iberia: suplemento «El Tribunal de Iberia: Finis Terrae» (Holocubierta Ediciones); posiciones y contornos, simplificados, del mapa «Tribunal de Iberia, año 1220» (cartografía de Carlos Torrealba y Mario Donaire). <a href="${esc(I.fuente)}">Ver el mapa original</a></li>`);
   for(const[k,[t,u]]of Object.entries(R.s))li.push(`<li>Mar: ${esc(t)}. <a href="${esc(u)}">${esc(decodeURIComponent(u).replace(/^https:\/\//,''))}</a></li>`);
   for(const[k,[t,u]]of Object.entries(R.ps))li.push(`<li>Peregrinación: ${esc(t)}. <a href="${esc(u)}">${esc(decodeURIComponent(u).replace(/^https:\/\//,''))}</a></li>`);
   for(const[k,[t,u]]of Object.entries(R.rs))li.push(`<li>Ríos: ${esc(t)}. <a href="${esc(u)}">${esc(decodeURIComponent(u).replace(/^https:\/\//,''))}</a></li>`);
@@ -480,7 +526,7 @@ function fillSources(){
   $('srclist').innerHTML=li.join('')}
 
 (async()=>{
-  try{[B,R]=await Promise.all([getJSON('base.json'),getJSON('roads.json',n=>$('prog').textContent=fmt(n/1024)+' KB')])}
+  try{[I,B,R]=await Promise.all([getJSON('iberia.json').catch(()=>null),getJSON('base.json'),getJSON('roads.json',n=>$('prog').textContent=fmt(n/1024)+' KB')])}
   catch(err){$('load').textContent='No se pudieron cargar los datos.';return}
   const cnt={};for(const t of R.t)cnt[t.n]=(cnt[t.n]||0)+1;
   const CC={Spain:'España',France:'Francia',Portugal:'Portugal',Italy:'Italia',Switzerland:'Suiza',Andorra:'Andorra'};
@@ -490,7 +536,7 @@ function fillSources(){
   const ck=document.querySelector('[name=yr]:checked');if(ck)yr=ck.value;
   $('prefhelp').textContent=PREFHELP[pref()];
   $('gd').innerHTML+=TOLLP.map((t,i)=>`<option value="${i}">${esc(t[0])}</option>`).join('');
-  build();drawBase();refreshYear();fillSources();$('load').remove();
+  build();drawBase();refreshYear();if(I){drawIberia();ibInfo()}else $('ibcapas').parentElement.hidden=true;fillSources();$('load').remove();
   const ix=n=>String(towns.findIndex(t=>t.n===n));
   $('a').value=ix('Barcelona');$('b').value=ix('Santiago');setPick('a');
   fitAll();calc(false);
