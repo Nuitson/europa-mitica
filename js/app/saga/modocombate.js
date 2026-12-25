@@ -66,7 +66,7 @@ function contusionesSec(id, can, soak, tam) {
 
 /* ------------------------------------------------------------------ los movimientos */
 const PROY = w => w.hab === 'Arco' || w.hab === 'Arrojadiza';
-const GRUPOS = [['ata', 'Atacar'], ['man', 'Maniobras'], ['def', 'Defenderse'], ['mov', 'Moverse y el orden'], ['mag', 'Magia'], ['otr', 'Heridas y otros']];
+const GRUPOS = [['ata', 'Atacar'], ['man', 'Maniobras'], ['def', 'Defenderse'], ['mov', 'Moverse y el orden'], ['gru', 'Mandar un grupo'], ['mag', 'Magia'], ['otr', 'Heridas y otros']];
 const suma = L => L.reduce((s, x) => s + x[1], 0);
 const RESISTE = { fza: 'Defensa, Evasión o dado de estrés + Fuerza + Pelea + Tamaño', des: 'Defensa, Evasión o dado de estrés + Destreza + Pelea + Tamaño', jin: 'Defensa, Evasión o dado de estrés + Destreza + Montar' };
 
@@ -87,11 +87,11 @@ function movimientos(x) {
   // atacar
   if (nat) cr.forEach((a, i) => add({ k: 'ata' + i, g: 'ata', n: String(a.n).trim(), ico: 'huella', tl: 'Ataque', partes: [['total de su ficha', cifra(a.ata)]].concat(virt('ata')), esf: 'si', hab: pel, sit: 'ata', contra: 'Defensa', dan: cifra(a.dan) + numv(ef.dan), txt: 'Un ataque con su arma natural.' }));
   if (!nat && fa) cb.armas.forEach((r, i) => { if (r.w.natural && r.ata != null) add({ k: 'ata' + i, g: 'ata', n: r.w.t, ico: 'huella', tl: 'Ataque', partes: [['Des', car('Destreza')], [r.w.hab, r.hab]].concat(r.w.ata ? [['arma', r.w.ata]] : [], virt('ata')), esf: 'si', hab: numv(r.hab), sit: 'ata', contra: 'Defensa', dan: r.dan, sinDan: r.dan == null, txt: 'Un ataque con su arma natural.' + (r.w.d ? ' ' + r.w.d + '.' : '') + (r.dan == null ? ' No hace daño.' : '') }); });
-  if (!nat && !w.natural) add({ k: 'ata', g: 'ata', n: des ? 'Atacar a puñetazos' : proy ? 'Disparar: ' + nom : 'Atacar: ' + nom, ico: des ? 'pelea' : proy ? 'arco' : 'espada', tl: 'Ataque', partes: pAta, esf: 'si', hab: habM, mon: mon, proy: proy, sit: proy ? 'proy' : 'ata', contra: 'Defensa', dan: m.dan,
-    txt: proy ? 'Quien se defiende de un proyectil no suma el arma: solo su Habilidad y el escudo. Cada incremento de alcance completo después del primero resta 3.' + (w.alc ? ' El de esta arma es de ' + w.alc + ' pasos.' : '') : 'Si tu Ataque supera su Defensa, la diferencia es la Ventaja y se suma al Daño.' });
-  if (of('lom-movimiento')) add({ k: 'carga', g: 'ata', n: 'Carga a pie', ico: 'flecha', regla: 'lom-movimiento', tl: 'Ataque', partes: pAta.concat([['carga', habM]]), esf: 'fijo', dificil: habM, sit: 'ata', contra: 'Defensa', dan: nat ? cifra(cr[0].dan) + numv(ef.dan) : m.dan,
+  if (!nat && !w.natural) add({ k: 'ata', g: 'ata', n: des ? 'Atacar a puñetazos' : proy ? 'Disparar: ' + nom : 'Atacar: ' + nom, ico: des ? 'pelea' : proy ? 'arco' : 'espada', tl: 'Ataque', partes: pAta, esf: 'si', hab: habM, mon: mon, proy: proy, sit: proy ? 'proy' : 'ata', contra: 'Defensa', dan: m.dan, arma: des ? null : w,
+    txt: proy ? (of('lom-trabado-sin-tiro') ? 'No se puede disparar si estás trabado cuerpo a cuerpo: antes tienes que retirarte. ' : '') + 'Quien se defiende de un proyectil no suma el arma: solo su Habilidad y el escudo. Cada incremento de alcance completo después del primero resta 3.' + (w.alc ? ' El de esta arma es de ' + w.alc + ' pasos.' : '') : 'Si tu Ataque supera su Defensa, la diferencia es la Ventaja y se suma al Daño.' });
+  if (of('lom-movimiento')) add({ k: 'carga', g: 'ata', n: 'Carga a pie', ico: 'flecha', regla: 'lom-movimiento', tl: 'Ataque', partes: pAta.concat([['carga', habM]]), esf: 'fijo', dificil: habM, arma: des || nat || w.natural ? null : w, sit: 'ata', contra: 'Defensa', dan: nat ? cifra(cr[0].dan) + numv(ef.dan) : m.dan,
     no: sinCarga ? 'No se puede cargar con un arco, una honda o una ballesta.' : '', txt: 'Avanzas hasta ' + 4 * Math.max(0, 10 + car('Rapidez') - carga) + ' pasos y atacas en el mismo asalto. Gasta un nivel de Fatiga y suma tu Habilidad de combate al Ataque; por terreno difícil no la suma. Si vas más rápido que deprisa, correr puede costar otro nivel.' });
-  if (of('lom-montado') && !nat && !fa) add({ k: 'cargam', g: 'ata', n: 'Carga a caballo', ico: 'herradura', regla: 'lom-montado', tl: 'Ataque', partes: pAta.concat([['carga', habM], ['a caballo', mon]]), dificil: habM, sit: 'ata', contra: 'Defensa', dan: nat ? cifra(cr[0].dan) + numv(ef.dan) : m.dan,
+  if (of('lom-montado') && !nat && !fa) add({ k: 'cargam', g: 'ata', n: 'Carga a caballo', ico: 'herradura', regla: 'lom-montado', tl: 'Ataque', partes: pAta.concat([['carga', habM], ['a caballo', mon]]), dificil: habM, arma: des || w.natural ? null : w, sit: 'ata', contra: 'Defensa', dan: nat ? cifra(cr[0].dan) + numv(ef.dan) : m.dan,
     no: sinCarga ? 'No se puede cargar con un arco, una honda o una ballesta.' : '', txt: 'La Fatiga la gasta el caballo y el jinete no puede hacer un sobresfuerzo. Si aciertas a alguien más pequeño que el caballo, tiene que resistir el impacto contra tu Daño (sin restar su Aguante) + el Tamaño del caballo, o cae.' });
   { const libre = des || nat || /porra|garrote|clava|bast[oó]n|club|staff|cudgel/i.test(w.t || ''), con = of('lom-contusiones');
     if (!proy) add({ k: 'ref', g: 'ata', n: 'Refriega (sin matar)', ico: 'pelea', regla: con ? 'lom-contusiones' : '', tl: 'Ataque', partes: pAta.concat(libre ? [] : [['golpear con cuidado', -3]]), esf: 'si', hab: habM, sit: 'ata', contra: 'Defensa', noletal: true, dan: libre || con ? (nat ? dPel : m.dan) : m.dan - numv(w.dan),
@@ -122,12 +122,12 @@ function movimientos(x) {
 
   // defenderse
   const fija = of('lom-defensa-fija'), eva = of('lom-evasion');
-  add({ k: 'def', g: 'def', n: 'Defenderse', ico: 'escudo', tl: 'Defensa', partes: pDef, esf: 'si', hab: habD, mon: mon, sit: 'def', fija: fija, contra: 'Ataque', txt: 'Es una reacción: no gasta tu acción y no hay límite por asalto.' + (eva ? ' Con la Evasión encendida, solo vale contra ataques cuerpo a cuerpo.' : '') });
-  if (!eva) add({ k: 'defp', g: 'def', n: 'Defenderse de proyectiles', ico: 'diana', tl: 'Defensa', partes: (nat ? [['Pelea', pel]] : [[m.habDef.n, m.habDef.v]]).concat(eq.escudo ? [['escudo', eq.escudo.def]] : []), esf: 'si', hab: habD, mon: mon, sit: 'def', fija: fija, contra: 'Ataque', txt: 'Contra flechas y piedras las armas no ayudan: solo cuentan tu Habilidad de combate y el escudo.' });
-  else add({ k: 'eva', g: 'def', n: 'Evasión', ico: 'huella', regla: 'lom-evasion', tl: 'Evasión', partes: [['Rap', car('Rapidez')], ['Pelea', pel], ['Tamaño', -tam], ['Carga', -carga]].concat(eq.escudo ? [['escudo', eq.escudo.def]] : []), jinete: fa ? null : [['Montar en vez de Pelea', H('Montar') - pel]], sit: 'def', fija: fija, contra: 'Ataque', txt: 'Esquivar en lugar de parar: vale contra cualquier ataque, también proyectiles, si puede moverse. El escudo ayuda contra flechas, pero no contra un pisotón de dragón.' });
+  add({ k: 'def', g: 'def', cc: true, n: 'Defenderse', ico: 'escudo', tl: 'Defensa', partes: pDef, esf: 'si', hab: habD, mon: mon, sit: 'def', fija: fija, contra: 'Ataque', txt: 'Es una reacción: no gasta tu acción y no hay límite por asalto.' + (eva ? ' Con la Evasión encendida, solo vale contra ataques cuerpo a cuerpo.' : '') });
+  if (!eva) add({ k: 'defp', g: 'def', aireD: true, n: 'Defenderse de proyectiles', ico: 'diana', tl: 'Defensa', partes: (nat ? [['Pelea', pel]] : [[m.habDef.n, m.habDef.v]]).concat(eq.escudo ? [['escudo', eq.escudo.def]] : []), esf: 'si', hab: habD, mon: mon, sit: 'def', fija: fija, contra: 'Ataque', txt: 'Contra flechas y piedras las armas no ayudan: solo cuentan tu Habilidad de combate y el escudo.' });
+  else add({ k: 'eva', g: 'def', aireD: true, cc: true, n: 'Evasión', ico: 'huella', regla: 'lom-evasion', tl: 'Evasión', partes: [['Rap', car('Rapidez')], ['Pelea', pel], ['Tamaño', -tam], ['Carga', -carga]].concat(eq.escudo ? [['escudo', eq.escudo.def]] : []), jinete: fa ? null : [['Montar en vez de Pelea', H('Montar') - pel]], sit: 'def', fija: fija, contra: 'Ataque', txt: 'Esquivar en lugar de parar: vale contra cualquier ataque, también proyectiles, si puede moverse. El escudo ayuda contra flechas, pero no contra un pisotón de dragón.' });
   add({ k: 'defender', g: 'def', n: 'Defender a otro', ico: 'corazon', sin: 'sin tirada', txt: of('lom-interceptar') ? 'Con «Defensores que interceptan» encendida hay que ganar la Prioridad: usa «Interceptar».' : 'Mientras tú (o cualquier otro defensor) sigas en pie, solo pueden herir a quien defiendes si pifias la Defensa. No puede haber más defendidos que defensores.' });
   if (of('lom-interceptar')) add({ k: 'interceptar', g: 'def', n: 'Interceptar', ico: 'escudo', regla: 'lom-interceptar', tl: 'Prioridad', partes: [['Rap', car('Rapidez')], [nat ? 'Pelea' : w.hab, habM], ['Carga', -carga]], contra: 'Prioridad', txt: 'Defender a alguien ocupa todo el asalto: no atacas. A cada enemigo que se acerque a dos pasos o ataque a quien defiendes le tiras la Prioridad; si ganas, queda trabado contigo y tiene que atacarte a ti o perder su acción.' });
-  add({ k: 'retirarse', g: 'def', n: 'Retirarse', ico: 'flecha', tl: 'Defensa', partes: pDef, esf: 'si', hab: habD, intentos: true, fija: fija, contra: 'Ataque', supera: true, txt: 'En tu turno, en vez de atacar. Tu Defensa tiene que superar el Ataque de todos los que te atacaron en el asalto anterior; si nadie lo hizo, sales sin tirar. Cada intento seguido suma +3.' });
+  add({ k: 'retirarse', g: 'def', n: 'Retirarse', ico: 'flecha', tl: 'Defensa', partes: pDef, esf: 'si', hab: habD, intentos: true, fija: fija, contra: 'Ataque', supera: true, txt: 'En tu turno, en vez de atacar. Tu Defensa tiene que superar el Ataque de todos los que te atacaron en el asalto anterior; si nadie lo hizo, sales sin tirar. Cada intento seguido suma +3.' + (of('lom-sin-traba') ? ' Los proyectiles no traban: solo cuentan los rivales cuerpo a cuerpo, no quien te tiene a tiro.' : '') });
   if (of('lom-temeraria')) add({ k: 'temeraria', g: 'def', n: 'Huir sin mirar atrás', ico: 'cuernos', regla: 'lom-temeraria', sin: 'Defensa 0', txt: 'Te marchas sin tirar, pero tu rival tiene un ataque libre contra Defensa 0. Muy peligroso, salvo si sus armas no te afectan.' });
   if (of('lom-maniobras')) {
     add({ k: 'resf', g: 'def', n: 'Resistir a la fuerza', ico: 'pesa', regla: 'lom-maniobras', tl: 'Resistencia', partes: [['Fue', car('Fuerza')], ['Pelea', pel], ['Tamaño', tam]], contra: 'Ataque', txt: 'En lugar de la Defensa, contra agarrar, inmovilizar o quitar un objeto. Te libras si el Ataque no llega a la Ventaja de su maniobra.' });
@@ -149,26 +149,63 @@ function movimientos(x) {
     pr('intata', 'Interrumpir atacando', nat ? 'Pelea' : w.hab, habM, 'Te adelantas a la acción de otro con un ataque.'); pr('intmov', 'Interrumpir moviéndote', 'Atletismo', H('Atletismo'), 'Te adelantas para moverte o apartarte.');
     if (x.mago) pr('inthz', 'Interrumpir con un hechizo', 'Precisión', H('Precisión'), 'No es un lanzamiento rápido: si pierdes, todavía puedes intentar uno.');
   }
+  if (of('lom-carga-interr')) {
+    const t = ' Antes tienes que haber retrasado tu acción.' + (of('lom-interrumpir') ? ' Quien carga a pie tira su Prioridad con su Habilidad de combate.' : ''), r = 'lom-carga-interr';
+    if (of('lom-interrumpir')) add({ k: 'cargaint', g: 'mov', n: 'Interrumpir una carga', ico: 'flecha', regla: r, tl: 'Prioridad', partes: [['Rap', car('Rapidez')], [nat ? 'Pelea' : w.hab, habM], ['Carga', -carga]], atl: H('Atletismo') - habM, contra: 'Prioridad', txt: 'Alguien carga a pie contra ti: le atacas antes de que llegue, cuerpo a cuerpo o con un proyectil, o te apartas de su camino.' + t });
+    else add({ k: 'cargaint', g: 'mov', n: 'Interrumpir una carga', ico: 'flecha', regla: r, sin: 'atacas antes', txt: 'Alguien carga a pie contra ti: le atacas en respuesta, cuerpo a cuerpo o con un proyectil.' + t });
+  }
+  if (of('lom-saltar-silla') && !fa) add({ k: 'silla', g: 'mov', n: 'Subir de un salto a la silla', ico: 'herradura', regla: 'lom-saltar-silla', tl: 'Salto', partes: [['Fue', car('Fuerza')], ['Atletismo', H('Atletismo')], ['Carga', -carga]], fd: 6, bien: 'queda montado.', mal: 'se queda de pie detrás del caballo.', txt: (of('lom-rapidas') ? 'Es una acción rápida. ' : '') + 'Si no te has movido antes de saltar, puedes cabalgar en el mismo asalto.' });
+  { const tz = of('lom-ballestas') && !nat && /ballesta|crossbow|arbalest/i.test(w.t || '') ? tensar(w.t, car('Fuerza')) : null;
+    if (tz) add({ k: 'tensar', g: 'mov', n: 'Tensar la ballesta', ico: 'arco', regla: 'lom-ballestas', sin: tz[0], txt: tz[1] + ' Es una acción prolongada: mientras dura no atacas.' + (of('lom-rapidas') ? ' Disparar la ballesta ya cargada es una acción rápida.' : '') }); }
   if (of('lom-rapidas')) add({ k: 'rapidas', g: 'mov', n: 'Acciones rápidas', ico: 'llama', regla: 'lom-rapidas', sin: '1 por turno', txt: 'Una además de tu acción normal, antes o después de ella, o hasta cuatro en lugar de ella: desenvainar, soltar algo, coger algo de una mesa, gritar una orden de diez palabras como mucho, levantarte si estás agachado, saltar de la silla o a ella, cambiar a la forma de la bestia interior o disparar un arco ya tensado o una ballesta ya cargada.' });
+
+  // mandar un grupo: tira el líder
+  const lid = H('Liderazgo'), man = (k, n, fds, bien, mal, txt, o) => add(Object.assign({ k: k, g: 'gru', n: n, ico: 'pergamino', regla: 'lom-moral', tl: 'Mando', partes: [['Pre', car('Presencia')], ['Liderazgo', lid]], fds: fds, bien: bien, mal: mal, txt: txt }, o || {}));
+  if (of('lom-lider')) man('entrenar', 'Entrenar deprisa a un grupo', ENTRENA, 'el grupo queda entrenado en ese tiempo.', 'el grupo no estará entrenado hasta el final de la estación; con una pifia, la estación se pierde.', 'Un grupo tarda una estación en aprender a luchar unido. Un buen líder puede acortarla; la experiencia se gana igual al final. En combate, dar órdenes no gasta la acción del líder, y si él hace otra cosa que atacar no cuenta para el bono del grupo.',
+    { regla: 'lom-lider', tl: 'Entrenamiento', partes: [['Com', car('Comunicación')], ['Liderazgo', lid]] });
+  if (of('lom-moral')) {
+    man('disciplina', 'Disciplina', DISCIPLINA, 'el grupo mantiene la formación.', 'el grupo queda desordenado.', 'Cuando el grupo se ve tentado de romper la formación. Es una reacción. Un grupo entrenado y desordenado lucha como uno sin entrenar; en uno sin entrenar y desordenado, solo la mitad de los ataques puede acertar.', { rasgo: 'El Leal más bajo del grupo, si todos lo tienen positivo' });
+    man('moral', 'Moral', MORAL, 'el grupo aguanta.', 'el grupo queda desordenado; si ya lo estaba, se desbanda y huye.', 'Cuando las cosas van mal en el campo de batalla. Es una reacción. Un grupo sin líder falla siempre.', { rasgo: 'El Valiente más bajo del grupo, si todos lo tienen positivo' });
+    man('reagrupar', 'Reagrupar', REAGRUPA, 'un grupo desbandado pasa a desordenado, y uno desordenado se recompone.', 'el grupo sigue igual.', 'Gasta la acción del líder. Una baja es quien tiene una herida media o peor, o no puede luchar.', { fdMas: BAJAS });
+    man('vanguardia', 'Cambiar la vanguardia', null, 'el grupo pasa a tirar con las cifras de la nueva vanguardia.', 'el grupo sigue sin vanguardia: no puede atacar.', 'Cuando cae la vanguardia del grupo. Si el grupo pasa un asalto sin atacar ni defenderse, se cambia sin tirar.', { fd: 9 });
+    man('tomarmando', 'Tomar el mando', null, 'es el nuevo líder; si lo logran varios, el del total más alto.', 'el grupo sigue sin líder y falla sus tiradas de Moral y Disciplina.', 'Cuando el grupo se queda sin líder. Si pasa un asalto sin luchar, el nuevo líder toma el mando sin tirar.', { fd: 9 });
+  }
 
   // magia
   if (x.mago) add({ k: 'hechizo', g: 'mag', n: 'Lanzar un hechizo', ico: 'cristal', tl: 'Iniciativa', partes: [['Rap', car('Rapidez')]], enlace: ['#pj--' + id + '--hechizos', 'Ir a sus hechizos'], txt: 'Lleva un asalto. Los hechizos no tienen modificador de Iniciativa: solo cuenta la Rapidez. El lanzamiento rápido es una reacción y no tiene Iniciativa propia.' });
+  if (x.mago && of('lom-lanzrapido')) add({ k: 'lrapido', g: 'mag', n: 'Lanzamiento rápido', ico: 'cristal', regla: 'lom-lanzrapido', tl: 'Velocidad', partes: [['Rap', car('Rapidez')], ['Precisión', H('Precisión')]], contra: 'Prioridad del interrumpido', txt: 'No hace falta haber retrasado la acción. Aquel a quien interrumpes tira su Prioridad (Rapidez + la Habilidad de su acción − Carga + dado de estrés) y esa es la Dificultad de tu velocidad, en lugar de su Iniciativa. Después, el hechizo se lanza con las reglas de siempre.' });
 
   // heridas y otros
+  if (of('lom-choque') && !proy && !nat && !fa && !des) add({ k: 'choque', g: 'otr', n: 'Rotura del arma o el escudo', ico: 'espada', regla: 'lom-choque', tl: 'Rotura', partes: [[w.hab, habM]], sinMalus: true, fds: [[9, 'Arma o escudo normal'], [15, 'Arma improvisada: una herramienta, un cuchillo de cocina…']], bien: 'el arma aguanta.', mal: 'pierde un nivel de daño, y se rompe al perder el último (dos en casi todas las armas; uno en las lanzas).',
+    txt: 'Cuando un Ataque cuerpo a cuerpo iguala justo la Defensa. Primero, los dos tiran Fuerza + Habilidad con el arma + un dado simple (tú, ' + sgn(car('Fuerza') + habM) + ' + dado); quien saque menos hace esta tirada. Quien se defendía elige si tira por el arma o por el escudo.' });
   if (of('lom-secuelas')) add({ k: 'secuela', g: 'otr', n: 'Evitar una secuela', ico: 'gota', regla: 'lom-secuelas', tl: 'Vitalidad', partes: [['Vit', car('Vitalidad')]], fd: 6, sinMalus: true, bien: 'no queda secuela.', mal: 'queda una secuela: un Defecto Menor que decide el narrador.', txt: 'Justo al recibir una herida que incapacita.' });
   if (of('lom-mitigar')) add({ k: 'mitigar', g: 'otr', n: 'Mitigar una herida mortal', ico: 'cruz', regla: 'lom-mitigar', sin: 'lo decide el narrador', txt: 'Una herida que incapacita puede quedar en grave y un Defecto Menor. Una mortal, en una que incapacita y un Defecto Menor, o en grave y un Defecto Mayor. El Defecto refleja la mutilación o la lesión permanente.' });
   return L;
 }
 
+/* las tablas de los grupos (Lords of Men, pp. 133-135): [Dificultad, qué pasa] */
+const ENTRENA = [[6, 'Dos meses'], [9, 'Seis semanas'], [12, 'Un mes'], [15, 'Quince días'], [18, 'Una semana']];
+const DISCIPLINA = [[3, 'Se mueve por terreno difícil'], [6, 'Corre, sin cargar'], [6, 'El enemigo se retira'], [6, 'Pasa del cuerpo a cuerpo a los proyectiles, o al revés'], [9, 'El enemigo se desbanda'], [9, 'El grupo se retira']];
+const MORAL = [[6, 'Recibe heridas de proyectiles y no tiene con qué responder'], [6, 'Le carga una fuerza parecida'], [9, 'Le carga una fuerza muy superior'], [9, 'Lo emboscan o atacan por la espalda'], [9, 'Todos tienen −3 o peor por heridas'], [9, 'Cae la vanguardia o el líder']];
+const REAGRUPA = [[3, 'No está trabado en combate'], [6, 'Le disparan'], [9, 'Trabado cuerpo a cuerpo'], [12, 'Desbandado y perseguido de cerca']], BAJAS = [[0, 'Sin bajas'], [1, 'Con bajas (+1)'], [3, 'La mitad o más son bajas (+3)']];
+/* lo que se tarda en tensar una ballesta (Lords of Men, pp. 138-139): [asaltos, cómo] */
+function tensar(n, fue) {
+  const as = x => x + (x === 1 ? ' asalto' : ' asaltos');
+  if (/pesada|heavy/i.test(n)) return [as(6), 'Se tensa con su cranequín en seis asaltos. Si te interrumpen, puedes seguir luego donde lo dejaste.'];
+  if (/torno|arbalest/i.test(n)) return [as(4), 'Con un torno de manivela, cuatro asaltos; con poleas, ' + as(Math.max(1, 6 - fue)) + ' (6 menos tu Fuerza). Si te interrumpen, puedes seguir luego donde lo dejaste.'];
+  return fue >= 3 ? [as(1), 'Con Fuerza +3 o más la tensas a mano en un asalto.'] : [as(3), 'Con el gancho del cinturón, tres asaltos. En la Baja Edad Media, con pie de cabra, dos.'];
+}
+const EMBOTADA = [['no', 'Normal'], ['tor', 'Embotada para torneo (−3 al Daño)'], ['pie', 'De piedra (−2 al Daño)']];
+
 /* ------------------------------------------------------------------ la ventana de un movimiento */
 const COBERTURA = [['0', 'Sin cobertura'], ['3', 'Un cuarto: un árbol delgado (+3)'], ['6', 'La mitad: una esquina, una puerta (+6)'], ['9', 'Tres cuartos: un muro al pecho (+9)'], ['12', 'Casi total: una aspillera (+12)']];
 const OCULTO = [['0', 'Se ve bien'], ['1', 'Ligera: niebla, sombras, maleza'], ['2', 'Media: humo, follaje denso'], ['3', 'Pesada: una noche oscura'], ['4', 'Total: una cueva sin luz']], OC_A = [0, 1, 3, 6, 9], OC_D = [0, 3, 6, 9, 9];
-const AIRES = [['0', 'Parado'], ['-1', 'Al paso o al trote (−1)'], ['-3', 'A medio galope (−3)'], ['-6', 'Al galope (−6)']];
+const AIRES = [['0', 'Parado'], ['-1', 'Al paso o al trote (−1)'], ['-3', 'A medio galope (−3)'], ['-6', 'Al galope (−6)']], AIRES_D = [['0', 'Parado o a pie'], ['1', 'Al paso o al trote (+1)'], ['3', 'A medio galope (+3)'], ['6', 'Al galope (+6)']];
 const chip = (m, fis) => (m.sin ? m.sin : sgn(suma(m.partes) + (m.sinMalus ? 0 : fis.total || 0)));
 const totalTxt = v => (v < 0 ? '−' + -v : String(v));
 
 function abre(m, x) {
-  const { id, pj, can } = x, F = { d: '' }, O = { esf: m.esf === 'fijo', cab: false, dif: false, dist: 0, otro: 0, rival: '', pif: 1, cob: '0', ocu: '0', alt: false, aire: '0', silla: 0, intentos: 0 }, r = m.regla ? fichaRegla(m.regla) : null;
+  const { id, pj, can } = x, F = { d: '' }, O = { esf: m.esf === 'fijo', cab: false, dif: false, dist: 0, otro: 0, rival: '', pif: 1, cob: '0', ocu: '0', alt: false, aire: '0', aireD: '0', silla: 0, intentos: 0, fd: '0', fdm: '0', rasgo: 0, otroE: false, emb: 'no', yel: false, atl: false }, r = m.regla ? fichaRegla(m.regla) : null;
   const out = h('p', { class: 'note mc-res', 'aria-live': 'polite' }), cuerpo = [];
   cuerpo.push(h('p', { text: m.txt }));
   if (r) cuerpo.push(h('p', { class: 'fh' }, ['Nueva regla oficial: «' + r.n + '», Lords of Men, p. ' + r.pag + '. ', h('a', { href: '#lords-of-men--' + r.sec, target: '_blank', rel: 'noopener', text: 'Leer la regla' })]));
@@ -186,6 +223,10 @@ function abre(m, x) {
       if (O.cab) { if (m.proy && montR) { if (numv(O.aire)) E.push(['aire del caballo', numv(O.aire)]); } else if (m.jinete) E.push(...m.jinete); else E.push(['a caballo', m.mon]); }
       if (m.silla && O.silla) E.push(['silla', O.silla]);
       if (O.dist) E.push(['alcance', -3 * O.dist]);
+      if (m.aireD && numv(O.aireD)) E.push(['caballo en movimiento', numv(O.aireD)]);
+      if (O.otroE) E.push(['con el otro extremo', -1]);
+      if (O.rasgo) E.push(['rasgo del grupo', O.rasgo]);
+      if (O.atl) E.push(['Atletismo en vez del arma', m.atl]);
       if (O.intentos) E.push(['intentos anteriores', 3 * O.intentos]);
       if (situ) {
         if (m.sit === 'def') { const cb = numv(O.cob), oc = OC_D[numv(O.ocu)]; if (cb || oc) E.push(cb >= oc ? ['cobertura', cb] : ['ocultación', oc]); } else if (m.sit === 'ata' && numv(O.ocu)) E.push(['ocultación', OC_A[numv(O.ocu)]]);
@@ -194,6 +235,9 @@ function abre(m, x) {
       if (O.otro) E.push(['otros', O.otro]);
       return E;
     };
+    // la Dificultad de una tabla (los grupos, la rotura) y el Daño del arma embotada o de piedra
+    const fd = () => (m.fds ? m.fds[numv(O.fd)][0] + (m.fdMas ? m.fdMas[numv(O.fdm)][0] : 0) : m.fd);
+    const dan = () => (m.dan == null || !m.arma || O.emb === 'no' ? m.dan : m.dan + (O.emb === 'tor' ? -3 : Math.max(Math.min(1, numv(m.arma.dan)), numv(m.arma.dan) - 2) - numv(m.arma.dan)));
     // la Fatiga que va a gastar ya cuenta en el malus de la tirada
     const malus = () => { const e = fis(); return m.sinMalus ? 0 : (O.esf && !gastado ? estadoFisico(Object.assign({}, S.pj[id] || pj, { fatiga: Math.min(e.tr.length - 1, e.fl + 1) })) : e).total || 0; };
     const pinta = () => {
@@ -210,9 +254,17 @@ function abre(m, x) {
     if (m.dificil) fila.push(ck('dif', 'Por terreno difícil (sin el bono de la carga)'));
     if (m.jinete) fila.push(ck('cab', 'A caballo: ' + m.jinete[0][0]));
     else if (m.mon || (m.proy && montR)) fila.push(ck('cab', m.proy && montR ? 'A caballo' : 'A caballo (' + sgn(m.mon) + ')'));
+    if (m.arma && !m.proy && reglaOf('lom-otro-extremo')) fila.push(ck('otroE', 'Con el otro extremo: el segundo tipo de daño del arma (−1)'));
+    if (m.cc && !m.fija && reglaOf('lom-sin-yelmo')) fila.push(ck('yel', 'Con la cabeza descubierta: un dado de pifia más'));
+    if (m.atl != null) fila.push(ck('atl', 'Apartándote de su camino: con Atletismo'));
     if (situ) fila.push(ck('alt', 'Desde un sitio más alto (+1)'));
     if (fila.length) cuerpo.push(h('div', { class: 'mc-ops' }, fila));
-    const campos = [];
+    const campos = [], lista = (k, t, L) => sl(k, t, L.map((y, i) => [String(i), y[1] + (k === 'fd' ? ' (' + y[0] + ')' : '')]));
+    if (m.fds) campos.push(lista('fd', 'Dificultad', m.fds));
+    if (m.fdMas) campos.push(lista('fdm', 'Bajas', m.fdMas));
+    if (m.rasgo) campos.push(nm('rasgo', m.rasgo, 0));
+    if (m.arma && reglaOf('lom-embotadas')) campos.push(sl('emb', 'El arma', EMBOTADA));
+    if (m.aireD && reglaOf('lom-caballo-def')) campos.push(sl('aireD', 'Tu caballo va', AIRES_D));
     if (m.proy) campos.push(nm('dist', 'Incrementos de alcance de más', 0));
     if (m.proy && montR) campos.push(sl('aire', 'Aire del caballo', AIRES));
     if (m.silla) campos.push(h('label', { class: 'fh' }, ['Silla ', sel([['0', 'Normal'], ['3', 'De arzón alto, de torneo o guerra (+3)'], ['-3', 'Sin estribos (−3)']], '0', v => { O.silla = numv(v); pinta(); })]));
@@ -237,13 +289,13 @@ function abre(m, x) {
         if (nf >= e.tr.length - 1 && !window.confirm('Con ese nivel de Fatiga queda inconsciente. ¿Seguir?')) return;
       }
       const ml = malus(), L = m.partes.concat(extras());
-      let d = m.fija ? { v: 6, pifia: false, txt: '6 fijo', dados: [] } : f || estres(Math.max(1, O.pif));
-      if (!f && !m.fija && O.pif < 1 && d.pifia) d = Object.assign({}, d, { pifia: false, txt: '0 · sin dados de pifia' });
+      let d = m.fija ? { v: 6, pifia: false, txt: '6 fijo', dados: [] } : f || estres(Math.max(1, O.pif + (O.yel ? 1 : 0)));
+      if (!f && !m.fija && O.pif + (O.yel ? 1 : 0) < 1 && d.pifia) d = Object.assign({}, d, { pifia: false, txt: '0 · sin dados de pifia' });
       const tot = d.pifia ? 0 : d.v + suma(L) + ml, T = [m.tl + ' ' + totalTxt(tot) + (d.pifia ? ' (pifia: ' + d.txt + ')' : ' (dado ' + d.txt + ', ' + L.map(([l, v]) => l + ' ' + sgn(v)).join(', ') + (ml ? ', heridas y fatiga ' + sgn(ml) : '') + ')') + '.'];
       if (O.esf && !gastado) { gastado = true; if (can) { saveHurt(id, { fatiga: Math.min(e.tr.length - 1, e.fl + 1) }); toast((pj.nombre || 'El personaje') + ': gasta un nivel de Fatiga'); } T.push(can ? 'Ha gastado un nivel de Fatiga (si vuelves a tirar en esta ventana, no gasta otro).' : 'Apunta el nivel de Fatiga gastado.'); }
-      if (m.fd != null) T.push('Contra Dificultad ' + m.fd + ': ' + (!d.pifia && tot >= m.fd ? m.bien : m.mal));
-      else if (m.contra && String(O.rival).trim() !== '') T.push(contra(m, tot, numv(O.rival)));
-      else if (m.dan != null) T.push('Si aciertas, el Daño es ' + totalTxt(m.dan) + ' + la Ventaja.');
+      if (fd() != null) T.push('Contra Dificultad ' + fd() + ': ' + (!d.pifia && tot >= fd() ? m.bien : m.mal));
+      else if (m.contra && String(O.rival).trim() !== '') T.push(contra(Object.assign({}, m, { dan: dan() }), tot, numv(O.rival)));
+      else if (m.dan != null) T.push('Si aciertas, el Daño es ' + totalTxt(dan()) + ' + la Ventaja.');
       else if (m.vent != null) T.push('Lo logras con Ventaja ' + m.vent + ' o más.');
       out.textContent = T.join(' ');
       pinta();
@@ -257,6 +309,9 @@ function abre(m, x) {
 }
 function contra(m, tot, rv) {
   const v = tot - rv;
+  if (m.contra === 'Prioridad del interrumpido') return v >= 0 ? 'Llegas a tiempo: el hechizo se lanza antes.' : 'No llegas a tiempo.';
+  // the Clash (Lords of Men, p. 138): hand to hand, an Attack that just equals the Defense
+  if (!v && reglaOf('lom-choque') && ((m.k === 'ata' || m.k === 'carga' || m.k === 'cargam') && !m.proy || m.k === 'def')) return 'Igualados: el golpe no entra, pero puede romperse un arma. Cada uno tira Fuerza + Habilidad con el arma + un dado simple, y quien saque menos hace «Rotura del arma o el escudo».';
   if (m.contra === 'Defensa') {
     if (m.vent != null) return 'Ventaja ' + totalTxt(v) + ', hace falta ' + m.vent + ': ' + (v >= m.vent ? 'lo logras' + (m.k === 'presa' ? ', con Fuerza de la Presa ' + v : '') + '.' : 'no lo logras.');
     if (m.sinDan) return v > 0 ? 'Ventaja ' + v + ': aciertas. No hace daño.' : 'No aciertas.';

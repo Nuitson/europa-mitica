@@ -1187,7 +1187,7 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .hb-list { display: flex; flex-direction: column; gap: 10px; }
 .hb-rule { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--rule-2); border-radius: 6px; }
 .hb-rule .chk b { font-weight: 600; }
-.hb-desc { margin: 0 0 0 26px; }
+.hb-rule .hb-desc { margin: 0 0 0 26px; }
 .hb-rule small { margin-left: 26px; }
 .hb-row { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .hb-item { display: inline-flex; align-items: center; gap: 8px; }
@@ -3694,6 +3694,16 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 .of-libro { margin-top: 18px; }
 .of-libro > .fh { margin: 4px 0 0; }
 .of-bs { align-items: center; margin: 8px 0 12px; }
+.of-grupos { display: flex; flex-direction: column; gap: 8px; }
+.of-grupo { border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+.of-grupo > summary { cursor: pointer; padding: 11px 14px; font: 400 17px/1.35 var(--f-body); color: var(--ink); }
+.of-grupo > summary:hover b { color: var(--blood-ink); }
+.of-grupo > summary b { font-weight: 600; }
+.of-n { margin-left: 10px; font: 500 12px/1.4 var(--f-ui); color: var(--ink-3); }
+.of-n.on { color: var(--blood-ink); }
+.of-dentro { padding: 0 14px 14px; }
+.of-panel .reglas-h { margin-bottom: 10px; }
+.of-dentro > .fh:first-child { margin-top: 0; }
 @media screen {
   .main:has(.sheet-eq.en-combate) {
     --paper: #1f110c; --paper-2: #291711; --card: #2c1913; --ink: #f4e6d2; --ink-2: #dabfa3; --ink-3: #b39a82;

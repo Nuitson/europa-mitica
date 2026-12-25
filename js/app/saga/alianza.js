@@ -25,6 +25,7 @@ import { imgVt } from './imagenvt.js';
 import { AEGIS_NIVEL, creaTextoAegis, nivelAegis, textoDelAegis } from './aegis.js';
 import { auraVis } from './auravis.js';
 import { autoGuardado, restaura } from './autoguardado.js';
+import { hayReglas, panelReglas } from './reglaspanel.js';
 
 /* ---------- the book's data, fetched the first time it is needed */
 let DAT = null, DAT_P = null;
@@ -542,7 +543,7 @@ function viewFicha(tab, id, ext) {
   // (its power level and its points, those of the package it was made from, when its sheet has none)
   const fR = AJ ? Object.assign({}, f, { pc: (recA.pc || []).map(r => r.slice(0, 3)), poder: f.poder || recA.poder || '', presupuesto: f.presupuesto || { debil: 200, media: 800, poderosa: 2000 }[recA.nivel] || '' }) : f, niv = nivelDe(fR);
   if (tab === 'finanzas') tab = 'tesoreria';   // the old sheet of Finanzas is now part of «Tesorería»
-  const HJ = hojasDe().concat((ext && ext.tabs) || []);
+  const HJ = hojasDe().concat((ext && ext.tabs) || [], !AJ && hayReglas('alianza') ? [['senorio', 'Señorío']] : []);   // «Señorío»: the optional rules switched on that a covenant with lands uses
   const cur = HJ.some(x => x[0] === tab) ? tab : 'ficha', curT = HJ.find(x => x[0] === cur)[1];
   const tiempoDe = () => (AJ ? f.tiempo : tiempoAlianza());
   page.appendChild(sagaCrumbs((AJ ? [['Otras alianzas', '#otras-alianzas'], [c.n, cur === 'ficha' ? null : base]] : [['Alianza Principal', null], ['Ficha', cur === 'ficha' ? null : base]]).concat(cur === 'ficha' ? [] : [[curT, null]])));
@@ -686,7 +687,8 @@ function viewFicha(tab, id, ext) {
     content.appendChild(h('h2', { class: 'sheet-h', text: curT }));
     if (cur === 'tesoreria') secIngresos(content);   // as the editor's «Tesorería»: the sources of income and the money
     const vtE = f.vt.map(vtDe);
-    if (ext && ext.tabs && ext.tabs.some(x => x[0] === cur)) ext.render(content, cur, f, GH);
+    if (cur === 'senorio') content.appendChild(panelReglas('alianza'));
+    else if (ext && ext.tabs && ext.tabs.some(x => x[0] === cur)) ext.render(content, cur, f, GH);
     else viewHoja(cur, content, f, can, vtE, GH, c.n);
     if (cur === 'tesoreria') secRecur(content, k => /^(Otros|Construcción)$/.test(k));   // the editor's card «Otros recursos»
 

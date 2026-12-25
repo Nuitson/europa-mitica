@@ -17,6 +17,7 @@ import { contabilidadSec, estudioSec, visSec } from './saga/alianzahojas.js';
 import { seresSec } from './saga/nuevo.js';
 import { principalSec } from './saga/alianzaprincipal.js';
 import { cuantasOf, reglasOfSec } from './saga/reglasoficiales.js';
+import { hayReglas, panelReglas } from './saga/reglaspanel.js';
 import { viewGaleria } from './saga/galeria.js';
 import { viewPartidas } from './saga/partidas.js';
 import { ritualesSec } from './saga/rituales.js';
@@ -39,10 +40,10 @@ import { botonMenos, conConfianza, openSesionConfianza, puntosDe, puntuacion } f
    partidas (saga/galeria.js, saga/partidas.js) y los personajes. */
 const MST = { tipo: null, nivel: null, lugar: null, redraw: null };
 
-const M_TABS = [['escena', 'Sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'], ['tablas', 'Tablas'], ['correspondencia', 'Correspondencia'], ['viaje', 'Viaje'], ['pendiente', 'Pendiente de mover y asignar'], ['libros', 'Libros', 'dev']];
+const M_TABS = [['escena', 'Sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'], ['tablas', 'Tablas'], ['correspondencia', 'Correspondencia'], ['viaje', 'Viaje'], ['reglas', 'Nuevas reglas', 'reglas'], ['pendiente', 'Pendiente de mover y asignar'], ['libros', 'Libros', 'dev']];
 /* «dev»: only for the developers of the web (accounts with the administrator level) */
 const isDev = () => !!(window.EM_WEB && window.EM_WEB.user && window.EM_WEB.user.admin);
-const mTabs = () => M_TABS.filter(t => t[2] !== 'dev' || isDev());
+const mTabs = () => M_TABS.filter(t => (t[2] === 'reglas' ? hayReglas('master') : t[2] !== 'dev' || isDev()));   // «reglas»: only with one of them switched on (saga/reglaspanel.js)
 // until when the «Sesión» page keeps going to its gallery (coming back from a game); scrolling or a key stops it
 let IR_GAL = 0;
 ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, () => { IR_GAL = 0; }, { passive: true }));
@@ -87,6 +88,7 @@ function viewMaster(tab, sub) {
   if (cur === 'tablas') { content.appendChild(masterTablas()); return; }
   if (cur === 'correspondencia') { content.appendChild(masterCorrespondencia()); return; }
   if (cur === 'viaje') { content.appendChild(masterViaje()); return; }
+  if (cur === 'reglas') { content.appendChild(h('p', { class: 'doc-blurb', text: 'Las reglas opcionales de otros libros que tienes encendidas en «Opciones», «Nuevas reglas oficiales», y que usa el máster.' })); content.appendChild(panelReglas('master')); return; }
   if (cur === 'pendiente') { content.appendChild(masterPendiente()); return; }
   content.appendChild(h('p', { class: 'doc-blurb', text: 'La sesión de juego en una página: arriba, las partidas; después, el aura de la escena (al aplicarla cambian los totales de lanzamiento de todas las fichas) y la fecha con su cielo; luego, la galería de la sesión, con lo que ven los jugadores; y debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
   content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => window.print() }, 'Imprimir la pantalla'),

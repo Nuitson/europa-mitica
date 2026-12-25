@@ -68,6 +68,7 @@ import { delAnimal, efectosDe, formaAbs, formaTxt, habMagica, humano, rasgosEf, 
 import { panelEfectos } from './virtudesficha.js';
 import { botonInfo, openGuiaHabilidades } from './habilidades.js';
 import { cfAviso, cfCtl, formaFlota } from './cambiaformas.js';
+import { panelReglas } from './reglaspanel.js';
 // the portrait of a character; without one, the figure of its kind (a grog, a servant, a house…) and not its initials
 const retrato = (p, cls) => { const m = monogram(p, cls); return m.tagName === 'IMG' ? m : retratoDe(p, cls); };
 
@@ -432,6 +433,8 @@ function viewPj(id, tab) {
     }
   } else if (cur === 'varias') {
     content.appendChild(sheetReglas(pj, c, id));
+    const nuevas = panelReglas('pj', { pj: pj, c: c });   // las «Nuevas reglas oficiales» encendidas que se usan con una ficha
+    if (nuevas) content.appendChild(nuevas);
   } else if (cur === 'equipo') {
     // what they carry: weapons, shield, armour, clothing, backpack and purse (saga/equipo.js)
     // a creature: its own Abilities (by level, in its sheet) count for the weapons it carries; what its sheet says it carries, above

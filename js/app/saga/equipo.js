@@ -498,6 +498,13 @@ function openArmadura(id, eq, re) {
     const r = deTabla(ARMADURAS, x.n.replace(/\b(cota|armadura) de malla\b/i, 'Cota de malla'));
     if (r) { tSel.value = r[0]; fill(); }
   });
+  // the armour made piece by piece (Lords of Men, p. 142), with its rule switched on: the book's calculator; its figures are copied by hand
+  const compleja = reglaOf('lom-armadura') ? h('details', { class: 'cr-card', ontoggle: ev => {
+    const d = ev.currentTarget;
+    if (!d.open || d.dataset.ya) return;
+    d.dataset.ya = '1';
+    import('./lomcalc_f.js').then(m => d.append(...m.CALC['f-compleja']())).catch(() => { delete d.dataset.ya; });
+  } }, [h('summary', null, h('b', { text: 'Diseño complejo de «Lords of Men»: qué cubre cada material' })), h('p', { class: 'fh', text: 'P. 142. Elige los materiales de cada parte del cuerpo y copia arriba la Protección y la Carga que salgan.' })]) : null;
   const fijo = fijaArsenal(aSel, 'armadura', [tSel, cSel, lomCuerpo, lomSob, lomYel].concat(Object.values(I)), v => { tSel.value = v.t; cSel.value = v.cob; I.prot.value = v.prot; I.peso.value = v.peso; });
   const go = eq.armadura ? null : h('button', { type: 'button', class: 'btn' }, 'Añadir');
   const del = eq.armadura ? h('button', { type: 'button', class: 'btn ghost' }, 'Sin armadura') : null;
@@ -508,7 +515,7 @@ function openArmadura(id, eq, re) {
     h('p', { class: 'fh', text: 'El acolchado y el cuero endurecido solo existen como armadura parcial.' }),
     h('details', { class: 'cr-card', open: w.t === '' && /Lords of Men/.test(w.d) ? true : null }, [h('summary', null, h('b', { text: 'Armadura de «Lords of Men»: cuerpo, sobrevesta y yelmo' })),
       h('p', { class: 'fh', text: 'Pp. 139-142 del suplemento «Arms & Armor»: elige el cuerpo de armadura (material y prenda) y, si los lleva, la sobrevesta o las grebas y el yelmo. Se suman la Protección y la Carga y se redondean hacia arriba; con la armadura Full las grebas ya van incluidas. Si no pones nombre, se lo da.' }),
-      h('div', { class: 'fld-row' }, [field('Cuerpo', lomCuerpo), field('Sobrevesta o grebas', lomSob)]), field('Yelmo', lomYel), lomRes]),
+      h('div', { class: 'fld-row' }, [field('Cuerpo', lomCuerpo), field('Sobrevesta o grebas', lomSob)]), field('Yelmo', lomYel), lomRes]), compleja,
     h('div', { class: 'fld-row' }, [field('Nombre propio', nIn), field('Propiedad mágica', mIn)]), field('Descripción', dIn)],
   [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, eq.armadura ? 'Cerrar' : 'Cancelar')].filter(Boolean), () => (auto ? auto.alCerrar() : ''));
   const lee = () => {
