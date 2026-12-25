@@ -1,10 +1,10 @@
-/* El índice de búsqueda y las claves de los bloques. */
+/* Los textos de los bloques de las guías, el resaltado de lo buscado y las claves de los bloques. El buscador está en buscador.js. */
 import { DATA, esc, norm } from './base.js';
-import { sagaIndex } from './saga/characters.js';
 
 /* ---------------------------------------------------------------- search index */
-let INDEX = null;
-function resetIndex() { INDEX = null; } // for saga/core.js: the saga changed, rebuild on the next search
+let VERSION = 0;   // (what is in memory changed: buscador.js makes its index again on the next search)
+function resetIndex() { VERSION++; } // for saga/core.js: the saga changed
+const versionIndice = () => VERSION;
 function blockTexts(b, push) {
   const k = b._k;
   switch (b.t) {
@@ -30,26 +30,6 @@ function blockTexts(b, push) {
     case 'abilities': b.groups.forEach(g => g.items.forEach(it => push(k, it.n + (it.e ? ' (' + it.e + ')' : '') + ' ' + it.v))); break;
     default: break;
   }
-}
-function buildIndex() {
-  INDEX = [];
-  DATA.docs.forEach(d => d.sheets.forEach(s => {
-    INDEX.push({ d: d.id, s: s.id, k: null, t: d.title + ' · ' + s.title, n: norm(d.title + ' ' + s.title), title: true });
-    s.blocks.forEach(b => blockTexts(b, (k, t) => { if (t) INDEX.push({ d: d.id, s: s.id, k: k, t: t, n: norm(t) }); }));
-  }));
-  sagaIndex(e => { e.n = norm(e.t + ' ' + e.sub); INDEX.push(e); });
-}
-function search(q) {
-  if (!INDEX) buildIndex();
-  const terms = norm(q).split(/\s+/).filter(t => t.length > 1);
-  if (!terms.length) return [];
-  const out = [];
-  for (const e of INDEX) {
-    if (terms.every(t => e.n.includes(t))) out.push(e);
-    if (out.length > 400) break;
-  }
-  out.sort((a, b) => (b.title ? 1 : 0) - (a.title ? 1 : 0));
-  return out;
 }
 function highlight(text, q) {
   const terms = norm(q).split(/\s+/).filter(t => t.length > 1);
@@ -83,4 +63,4 @@ function keyBlocks(blocks, counter) {
 }
 DATA.docs.forEach(d => d.sheets.forEach(s => keyBlocks(s.blocks, { n: 0 })));
 
-export { blockTexts, highlight, resetIndex, search };
+export { blockTexts, highlight, resetIndex, versionIndice };

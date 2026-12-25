@@ -1,7 +1,7 @@
 /* Las páginas de los documentos y la de inicio. */
 import { ABBR, artOf, artVar, DATA, DOCS, esc, h, ICON, IMG, scrollHint } from './base.js';
 import { PATH } from './tree.js';
-import { highlight, search } from './search.js';
+import { monta } from './buscador.js';
 import { renderBlocks } from './blocks.js';
 import { glanceNode, homeSaga } from './saga/home.js';
 
@@ -179,7 +179,7 @@ function viewHome(q) {
     h('p', { class: 'lead', text: DATA.lead })
   ]));
   const hs = h('div', { class: 'home-search' });
-  hs.appendChild(h('label', { for: 'homeq', text: 'Buscar en todas las hojas' }));
+  hs.appendChild(h('label', { for: 'homeq', text: 'Buscar en toda la web' }));
   const sw = h('div', { class: 'search', html: ICON.search });
   const input = h('input', { type: 'search', id: 'homeq', placeholder: 'Un hechizo, una virtud, un libro, un habitante…', autocomplete: 'off' });
   sw.appendChild(input);
@@ -209,38 +209,8 @@ function viewHome(q) {
     if (top.f === 'Ayudas de juego') { (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(noHermeticaCard()); (grid || sec).appendChild(ordenCard()); (grid || sec).appendChild(reinoMagicoCard()); (grid || sec).appendChild(lordsOfMenCard()); (grid || sec).appendChild(artAcademeCard()); (grid || sec).appendChild(reinoInfernalCard()); (grid || sec).appendChild(reinoDivinoCard()); }
     folders.appendChild(sec);
   });
-  function run() {
-    const v = input.value.trim();
-    results.innerHTML = '';
-    folders.hidden = !!v;
-    if (!v) { if (location.hash.startsWith('#buscar')) history.replaceState(null, '', '#inicio'); return; }
-    const res = search(v);
-    if (!res.length) { results.appendChild(h('div', { class: 'more', text: 'Nada coincide con «' + v + '».' })); return; }
-    const byDoc = {};
-    res.forEach(r => { const g = r.dyn ? 'dyn:' + r.group : r.d; (byDoc[g] = byDoc[g] || []).push(r); });
-    let shown = 0;
-    // the live saga first, then the spreadsheets
-    Object.keys(byDoc).filter(g => g.startsWith('dyn:')).forEach(g => {
-      const list = byDoc[g];
-      results.appendChild(h('div', { class: 'rh', text: g.slice(4) + ' · ' + list.length }));
-      list.slice(0, 8).forEach(r => results.appendChild(h('button', { type: 'button', onclick: () => { pendingFocus = r.focus || null; location.hash = r.href; } }, [
-        h('div', { class: 'rs', text: r.sub }), h('div', { class: 'rt', html: highlight(r.t, v) })])));
-      if (list.length > 8) results.appendChild(h('div', { class: 'more', text: 'y ' + (list.length - 8) + ' resultados más.' }));
-    });
-    Object.keys(byDoc).filter(g => !g.startsWith('dyn:')).forEach(did => {
-      const d = DOCS[did];
-      results.appendChild(h('div', { class: 'rh', text: d.title + ' · ' + byDoc[did].length }));
-      byDoc[did].slice(0, 8).forEach(r => {
-        const sh = d.sheets.find(s => s.id === r.s);
-        results.appendChild(h('button', { type: 'button', onclick: () => { pendingFocus = r.k; location.hash = '#' + d.id + '--' + r.s; } }, [
-          h('div', { class: 'rs', text: sh.title }), h('div', { class: 'rt', html: highlight(r.t, v) })]));
-        shown++;
-      });
-      if (byDoc[did].length > 8) results.appendChild(h('div', { class: 'more', text: 'y ' + (byDoc[did].length - 8) + ' resultados más en este documento.' }));
-    });
-  }
-  input.addEventListener('input', run);
-  if (q) { input.value = q; run(); }
+  if (q) input.value = q;
+  monta(input, results, { alCambiar: t => { folders.hidden = !!t; } });
   document.title = 'Europa Mítica';
   window.scrollTo(0, 0);
   return input;

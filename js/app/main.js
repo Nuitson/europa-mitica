@@ -7,6 +7,7 @@ import { sagaInit } from './saga/core.js';
 import { renderSagaSide } from './saga/home.js';
 import { sagaRoute } from './saga/characters.js';
 import './search.js';
+import { iniciaBuscador } from './buscador.js';
 import { iniciaEfectos } from './efectos.js';
 import './blocks.js';
 import './saga/state.js';
@@ -64,35 +65,15 @@ function route(keep) {
   if (!doc && parts[0] === 'tradiciones') { abreTradiciones(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'magiaprovenza') { abreMagiaProvenza(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc) {
-    const q = sideQuery;
-    const input = viewHome(q);
-    sideQuery = '';
-    if (q) { const sq = document.getElementById('sideq'); if (window.matchMedia('(max-width: 900px)').matches) { input.focus(); } else { sq.focus(); } }
+    viewHome();
     return;
   }
   viewDoc(doc, parts[1], parts[2], keep ? y : null);
 }
 
-let sideQuery = '';
 function init() {
   renderTree();
-  const sideq = document.getElementById('sideq');
-  sideq.addEventListener('keydown', e => {
-    if (e.key === 'Enter') {
-      sideQuery = sideq.value;
-      if (location.hash === '#inicio' || !location.hash) route(); else location.hash = '#inicio';
-    }
-  });
-  sideq.addEventListener('input', () => {
-    const onHome = !DOCS[(location.hash.replace(/^#/, '').split('--')[0])];
-    const hq = document.getElementById('homeq');
-    if (onHome && hq) { hq.value = sideq.value; hq.dispatchEvent(new Event('input')); return; }
-    if (sideq.value.trim().length >= 2) {
-      // searching from a document: switch to the start page, where results are listed
-      sideQuery = sideq.value;
-      location.hash = '#inicio';
-    }
-  });
+  iniciaBuscador();
   sideToggle();
   window.addEventListener('hashchange', () => route());
   route();

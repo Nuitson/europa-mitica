@@ -625,4 +625,13 @@ function pGuia() {
   return root;
 }
 
-export { añade as añadeCriatura, borradorPersona, deSaga, esPersona, plantillaCriatura, viewBestiario };
+/* the creatures and magi with the tab they are on, for the web's search (buscador.js) */
+function indiceBestiario() {
+  const out = [], pon = (l, k, donde) => l.forEach(e => out.push({ n: e.nombre, k: k, sub: 'Bestiario · ' + donde + ' · ' + (e.pag || e.libro ? libroDe(e) : 'Libro básico'), txt: [e.concepto, (e.c || e).apariencia, (e.c || e).notas, (e.c || e).cualidades, ((e.c || e).poderes || []).map(p => p && p.n).filter(Boolean).join(', ')].map(t => (Array.isArray(t) ? t.join(' ') : t)).filter((t, i, v) => typeof t === 'string' && t && v.indexOf(t) === i) }));
+  REINOS_PAG.filter(r => r[2]).forEach(([k, t, reino]) => gruposReino(reino).forEach(g => pon(g.l, k, t)));
+  pon(ANIMALES.concat(CRIATURAS.filter(e => !conPoder(e)), ...LIBROS.map(([, L]) => L.filter(e => !conPoder(e) && !e.mago))), 'mundano', 'El reino mundano');
+  LIBROS_MAGOS.forEach(([, L]) => pon(L, 'magos', 'Magos'));
+  return out;
+}
+
+export { añade as añadeCriatura, borradorPersona, deSaga, esPersona, indiceBestiario, plantillaCriatura, viewBestiario };

@@ -1,5 +1,12 @@
 {
  "exact": {
+  "Buscar": "Search",
+  "Buscar en toda la web": "Search the whole site",
+  "Buscar en toda la web (Ctrl + K)": "Search the whole site (Ctrl + K)",
+  "Un hechizo, una virtud, un personaje, una regla…": "A spell, a virtue, a character, a rule…",
+  "Busca en tu saga, los hechizos, las virtudes, las habilidades, el bestiario, las reglas y los libros. Con las flechas se pasa de un resultado a otro. Se abre también con Ctrl + K o con «/».": "Searches your saga, the spells, virtues, abilities, bestiary, rules and books. The arrow keys move between results. It also opens with Ctrl + K or \"/\".",
+  "Dónde buscar": "Where to search",
+  "Cargando los libros…": "Loading the books…",
   "Invitado": "Guest",
   "Solo ayudas públicas": "Public aids only",
   "Estás como invitado: ves las ayudas públicas. Entra para abrir tu saga, tus personajes y las estaciones.": "You are a guest: you can see the public aids. Sign in to open your saga, your characters and the seasons.",
@@ -62,6 +69,33 @@
   "Ritos feéricos: métodos, simpatía y las guías de cada poder.": "Faerie rites: methods, sympathy and the guides to each power."
  },
  "re": [
-  ["^(\\d+) pestañas?$", "$1 tab(s)"]
+  ["^(\\d+) pestañas?$", "$1 tab(s)"],
+  ["^Todo · (\\d+)$", "All · $1"],
+  ["^Tu saga · (\\d+)$", "Your saga · $1"],
+  ["^Páginas · (\\d+)$", "Pages · $1"],
+  ["^Hechizos · (\\d+)$", "Spells · $1"],
+  ["^Virtudes y Defectos · (\\d+)$", "Virtues and Flaws · $1"],
+  ["^Habilidades · (\\d+)$", "Abilities · $1"],
+  ["^Bestiario · (\\d+)$", "Bestiary · $1"],
+  ["^Reglas y ayudas · (\\d+)$", "Rules and aids · $1"],
+  ["^Fórmulas · (\\d+)$", "Formulas · $1"],
+  ["^Alianzas · (\\d+)$", "Covenants · $1"],
+  ["^Libros · (\\d+)$", "Books · $1"],
+  ["^Historia · (\\d+)$", "History · $1"],
+  ["^Ver los (\\d+) de Tu saga$", "See all $1: Your saga"],
+  ["^Ver los (\\d+) de Páginas$", "See all $1: Pages"],
+  ["^Ver los (\\d+) de Hechizos$", "See all $1: Spells"],
+  ["^Ver los (\\d+) de Virtudes y Defectos$", "See all $1: Virtues and Flaws"],
+  ["^Ver los (\\d+) de Habilidades$", "See all $1: Abilities"],
+  ["^Ver los (\\d+) de Bestiario$", "See all $1: Bestiary"],
+  ["^Ver los (\\d+) de Reglas y ayudas$", "See all $1: Rules and aids"],
+  ["^Ver los (\\d+) de Fórmulas$", "See all $1: Formulas"],
+  ["^Ver los (\\d+) de Alianzas$", "See all $1: Covenants"],
+  ["^Ver los (\\d+) de Libros$", "See all $1: Books"],
+  ["^Ver los (\\d+) de Historia$", "See all $1: History"],
+  ["^(\\d+) resultados?$", "$1 result(s)"],
+  ["^(\\d+) resultados? · Cargando los libros…$", "$1 result(s) · Loading the books…"],
+  ["^Ver más \\((\\d+)\\)$", "See more ($1)"],
+  ["^Nada coincide con «(.+)»\\.$", "Nothing matches \"$1\"."]
  ]
 }
