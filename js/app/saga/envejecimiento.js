@@ -13,7 +13,7 @@ import { destello } from '../efectos.js';
 import { CHARS, S } from './state.js';
 import { datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
 import { autoGuardado, restaura } from './autoguardado.js';
-import { abLvl, abCost, calc, canWrite, entriesOf, esMio, habLevel, numv, pjCar, tiempoTxt } from './rules.js';
+import { abLvl, abCost, calc, canWrite, entriesOf, esMio, habLevel, numv, pjCar, porElegir, tiempoTxt } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { efectosDe, humano } from './virtudesjuego.js';
 import { crcoDeCrisis, decrepitudTxt, informidadCrCo } from './pasoregla.js';
@@ -51,7 +51,7 @@ const decrepitud = pj => abLvl(envDe(pj).tot);
 const edadEn = (pj, anio) => { const n = parseInt(pj.nacimiento, 10); return n ? anio - n : null; };
 /* does it roll this winter? (35 or more, or a longevity ritual), and has not rolled yet */
 /* con menos de 35 años, una penalización a las Condiciones de Vida por las rutinas de laboratorio también obliga a tirar («Alianzas», pág. 146) */
-const debeTirar = (pj, anio) => { const e = edadEn(pj, anio); return pj.activo !== false && e != null && (e >= 35 || !!envDe(pj).rit || (!!pj._id && rutinasAnio(pj._id, anio).cv > 0)) && (pj.muerto !== true); };
+const debeTirar = (pj, anio) => { const e = edadEn(pj, anio); return pj.activo !== false && !porElegir(pj) && e != null && (e >= 35 || !!envDe(pj).rit || (!!pj._id && rutinasAnio(pj._id, anio).cv > 0)) && (pj.muerto !== true); };
 const hecho = (pj, anio) => envDe(pj).hist.find(x => x.a === anio);
 function pendientes(anio) { return pjsSorted(true).filter(p => debeTirar(p, anio) && !hecho(p, anio)); }
 

@@ -10,7 +10,7 @@ import { ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS, conFuera, otraXp, otrasTxt
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esMio, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, guessCat, reservaVis, visDeEstacion } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, guessCat, reservaVis, visDeEstacion } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { aplicaRutinas, rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -58,7 +58,7 @@ function viewSeasons(slug) {
   const k = '--' + a + '-' + e;
   // the master's NPCs (pj.pnj) are kept apart from the characters: they have their own tab, which only the master sees
   const master = canWrite() && S.owner === true;
-  const todos = pjsSorted(true).filter(p => p.activo !== false || S.av[p._id + k]);
+  const todos = pjsSorted(true).filter(p => (p.activo !== false && !porElegir(p)) || S.av[p._id + k]);
   const pjs = todos.filter(p => !p.pnj), pnjs = master ? todos.filter(p => p.pnj) : [];
   if (!pnjs.length) ESTTAB = 'pj';
   const destino = tomaDestino();   // (from the ⚠ of a sheet: the row of that character)

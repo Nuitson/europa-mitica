@@ -16,6 +16,8 @@ import { aBorrador, cargarPlantillas } from './plantillas.js';
 import { campoImg, guardaImagen, tipoPj } from './imagenes.js';
 
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+/* how it is saved: a PNJ, unpublished; a grog of the saga's covenant, hidden until a player chooses it (grogselegir.js); anyone else, in sight */
+const estadoDe = (doc, ctx) => (ctx.pnj ? { publicado: false, pnj: true } : doc.tipo === 'Grog' && S.owner === true ? { publicado: false, porElegir: true } : { publicado: S.owner === true });
 const pick = L => L[Math.floor(Math.random() * L.length)];
 const shuffle = L => L.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 
@@ -202,7 +204,7 @@ async function openGenerarPj(k, ctx) {
   const crear = h('button', { type: 'button', class: 'btn' }, 'Crear y añadir a la alianza');
   // (its portrait, optional: without one, the picture of its kind)
   const ret = {}, fotoFld = campoImg(ret, () => (k === 'animales' ? 'animal' : tipoPj(d || {}, k === 'consejo' ? 'consejo' : rolDe(espSale) || k)), 'Retrato');
-  const body = [h('p', { class: 'fh', text: 'Elige lo que importa; lo demás sale al azar. «Otro al azar» lo vuelve a sacar con lo elegido. Se guarda como ' + (ctx.pnj ? 'PNJ (solo lo ves tú hasta que lo publiques)' : 'personaje de la saga') + ' y se añade a ' + ctx.para + '; luego se cambia como cualquier ficha.' }),
+  const body = [h('p', { class: 'fh', text: 'Elige lo que importa; lo demás sale al azar. «Otro al azar» lo vuelve a sacar con lo elegido. Se guarda como ' + (ctx.pnj ? 'PNJ (solo lo ves tú hasta que lo publiques)' : k === 'turba' ? 'grog de la alianza, con la ficha oculta hasta que un jugador lo elija para jugarlo,' : 'personaje de la saga') + ' y se añade a ' + ctx.para + '; luego se cambia como cualquier ficha.' }),
     ...opciones, h('div', { class: 'gen-res' }, [h('div', { class: 'gen-nombre' }, [field('Nombre', nameIn, null, 'req'), otroNombre]), vista, fotoFld])];
   // (a portrait uploaded and in the end not used is cleaned up by the server's daily pass: core.js. A retry of «Crear» reuses it)
   const close = openModal('Generar ' + titulo + ' al azar', body, [crear, otro, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar')]);
@@ -222,7 +224,7 @@ async function openGenerarPj(k, ctx) {
       doc = pid ? S.pj[pid] : null;
       if (pid && doc && retrato && await dbWrite(() => S.db.doc('personajes/' + pid).update(stamp(Object.assign({}, retrato))), null)) { doc = Object.assign({}, doc, retrato); localPut('pj', pid, doc); }
     } else {
-      doc = Object.assign(d, { nombre: nombre, activo: true, publicado: ctx.pnj ? false : S.owner === true }, ctx.pnj ? { pnj: true } : {}, retrato || {});
+      doc = Object.assign(d, { nombre: nombre, activo: true }, estadoDe(d, ctx), retrato || {});
       pid = newId(nombre);
       if (!await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, true)), (ctx.pnj ? 'PNJ creado: ' : 'Personaje creado: ') + nombre)) pid = null;
       else localPut('pj', pid, doc);
@@ -244,7 +246,7 @@ async function grogsAlAzar(esps, ctx) {
     const k = typeof it === 'string' ? 'turba' : it.k, esp = typeof it === 'string' ? it : it.esp;
     // (at random: half men and half women, with a template that fits each)
     const d = humano(T, { k: k, esp: esp, artes: [], casa: '', edad: '', hab: '', g: pick(['m', 'f']), nombre: '', d: '', libro: '' });
-    const doc = Object.assign(d, { activo: true, publicado: ctx.pnj ? false : S.owner === true }, ctx.pnj ? { pnj: true } : {});
+    const doc = Object.assign(d, { activo: true }, estadoDe(d, ctx));
     return [newId(doc.nombre), doc, k === 'companeros' ? 'companeros' : ROL_DE[esp] || 'turba'];
   });
   for (let i = 0; i < L.length; i += 300) {   // (the server takes at most 300 changes per request)

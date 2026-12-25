@@ -85,6 +85,7 @@ async function crearPj(x) {
   const pid = newId(x.p.nombre);
   const pj = clone(x.p);
   // like a new one: a player's starts unpublished, for them and the master only (api/lib.php, leer)
+  delete pj.porElegir;
   if (S.owner !== true) pj.publicado = false; else delete pj.publicado;
   const ops = [];
   if (x.retrato) {
@@ -187,7 +188,7 @@ async function reemplazarPj(id, x) {
   if (!viejo) { toast('No se encuentra el personaje.'); return false; }
   const pj = clone(x.p);
   // what ties the sheet to this saga stays if the file does not say otherwise
-  ['jugador', 'publicado'].forEach(k => { if (!(k in pj) && k in viejo) pj[k] = viejo[k]; });
+  ['jugador', 'publicado', 'porElegir'].forEach(k => { if (!(k in pj) && k in viejo) pj[k] = viejo[k]; });
   const ops = [];
   let retViejo = null;
   if (x.retrato) {

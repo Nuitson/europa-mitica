@@ -6,7 +6,7 @@
 import { ARTS, h } from '../base.js';
 import { S } from './state.js';
 import { falta, field, inp, openModal, pjsSorted, sel, toast } from './core.js';
-import { numv } from './rules.js';
+import { numv, porElegir } from './rules.js';
 import { esAjena } from './alianzactx.js';
 
 const d10 = () => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % 10; };
@@ -60,7 +60,7 @@ function modificador(d) {
 }
 
 /* the characters who still have not gone through the winter of the year */
-function faltan(anio) { return pjsSorted(true).filter(p => p.activo !== false && !S.av[p._id + '--' + anio + '-4']); }
+function faltan(anio) { return pjsSorted(true).filter(p => p.activo !== false && !porElegir(p) && !S.av[p._id + '--' + anio + '-4']); }
 
 /* suggestions from the year's vis movements: spending of 3 or more pawns, and extractions */
 function visDelAnio(anio) {

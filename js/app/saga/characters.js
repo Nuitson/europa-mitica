@@ -8,7 +8,8 @@ import { botonGaleria } from './galeria.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { retratoDe } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { esMio, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
+import { gridGrogs } from './grogselegir.js';
+import { esMio, porElegir, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
@@ -82,7 +83,7 @@ function viewCharacters() {
   const note = statusNote();
   if (note) content.appendChild(note);
   // the non-player characters have their own section (viewPnjs)
-  const all = pjsSorted(true).filter(p => !p.pnj && !p.enterrado), crias = criaturasSorted().filter(p => !p.pnj && !p.enterrado);
+  const all = pjsSorted(true).filter(p => !p.pnj && !p.enterrado && !porElegir(p)), crias = criaturasSorted().filter(p => !p.pnj && !p.enterrado);
   if (!all.length && !crias.length && !enterrados().length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay personajes en la saga.' }), canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => openNuevo() }, 'Crear el primero') : null]));
   const [ca] = curSeason();
   TIPOS.forEach(t => {
@@ -100,6 +101,7 @@ function viewCharacters() {
     });
     content.appendChild(grid);
   });
+  content.append(...gridGrogs(retrato));
   if (crias.length) content.append(...gridCriaturas(crias));
   content.append(...cementerio());
   page.appendChild(content);
@@ -201,7 +203,7 @@ function viewPj(id, tab) {
   const vida = vidaDePj(Object.assign({ _id: id }, pj));
   if (vida) meta.appendChild(h('span', { title: vida.grupo + ': ' + (vida.base > 0 ? '+' : '') + vida.base + ' de la hoja de Finanzas de la alianza' + (vida.lab ? ', ' + (vida.lab > 0 ? '+' : '') + vida.lab + ' de la Salubridad de su laboratorio' : '') + '. Se resta de las tiradas de Envejecimiento.', text: 'Condiciones de vida ' + (vida.mod > 0 ? '+' : '') + vida.mod }));
   if (pj.excel && DOCS[pj.excel]) meta.appendChild(h('a', { href: '#' + pj.excel, text: 'Hoja de Excel original' }));
-  if (pj.publicado === false) meta.appendChild(h('span', { class: 'badge-cur sin-pub', text: 'Sin publicar' }));
+  if (pj.publicado === false) meta.appendChild(h('span', { class: 'badge-cur sin-pub', text: porElegir(pj) ? 'Por elegir' : 'Sin publicar' }));
   const fa = formaActiva(pj);
   if (fa) meta.appendChild(h('span', { class: 'badge-cur forma-on', text: formaTxt(pj) }));
   idBox.appendChild(meta);
@@ -266,11 +268,11 @@ function viewPj(id, tab) {
   if (pj.publicado === false) {
     const pub = canWrite() ? h('button', { type: 'button', class: 'btn', onclick: async () => {
       pub.disabled = true;
-      const datos = stamp({ publicado: true }, false);
+      const datos = stamp(Object.assign({ publicado: true }, pj.porElegir ? { porElegir: false } : {}), false);
       if (await dbWrite(() => S.db.doc('personajes/' + id).update(datos), pj.nombre + ' ya está publicado: lo ve toda la saga')) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
       else pub.disabled = false;
-    } }, 'Publicar en la saga') : null;
-    pubNote = h('div', { class: 'note pub-note' }, [h('span', { text: pj.pnj ? 'PNJ sin publicar: de momento solo lo ve el máster. Publícalo si quieres que lo vea toda la saga.' : 'Sin publicar: de momento solo lo veis ' + (S.owner === true ? 'quien lo creó y tú, como máster' : 'tú y el máster') + '. Cuando esté listo, publícalo para que lo vea toda la saga.' }), pub]);
+    } }, porElegir(pj) ? 'Enseñarlo ya a todos' : 'Publicar en la saga') : null;
+    pubNote = h('div', { class: 'note pub-note' }, [h('span', { text: porElegir(pj) ? 'Grog por elegir: los jugadores ven su nombre y su papel, no esta ficha. Se descubre cuando uno lo elige para jugarlo (en «Personajes») o cuando se lo asignas tú en «Pantalla del máster».' : pj.pnj ? 'PNJ sin publicar: de momento solo lo ve el máster. Publícalo si quieres que lo vea toda la saga.' : 'Sin publicar: de momento solo lo veis ' + (S.owner === true ? 'quien lo creó y tú, como máster' : 'tú y el máster') + '. Cuando esté listo, publícalo para que lo vea toda la saga.' }), pub]);
     hi.appendChild(pubNote);
   }
   head.appendChild(hi);

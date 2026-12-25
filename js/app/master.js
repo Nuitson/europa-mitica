@@ -798,7 +798,7 @@ function masterWeb() {
       const n = entriesOf(p._id).filter(e => !e.paquete).length;
       const borrar = confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await borrarPj(p._id)) pintaAsignar(); });
       asig.appendChild(h('div', { class: 'member pj-row' }, [h('div', { class: 'member-t' }, [h('b', { text: p.nombre }),
-        h('small', { text: [p.tipo, p.jugador ? 'jugador: ' + p.jugador : '', n ? (n === 1 ? '1 estación' : n + ' estaciones') : ''].filter(Boolean).join(' · ') })]), s, borrar]));
+        h('small', { text: [p.tipo, p.porElegir === true && p.publicado === false ? 'por elegir' : '', p.jugador ? 'jugador: ' + p.jugador : '', n ? (n === 1 ? '1 estación' : n + ' estaciones') : ''].filter(Boolean).join(' · ') })]), s, borrar]));
     });
   }
   sec.appendChild(h('h3', { class: 'm-sub', text: 'Personajes y jugadores' }));

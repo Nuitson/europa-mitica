@@ -98,7 +98,7 @@ async function fichaEspecialista(n, habN, r, alCrear) {
         if (x) x.base = px; else d.hab.push({ n: habSheet, cat: guessCat(habSheet), esp: '', base: px });
       } else if (!d.hab.some(y => norm(y.n).includes(norm(habN.replace(/^Profesión: /, ''))))) d.hab.push({ n: habSheet, cat: guessCat(habSheet), esp: '', base: 0 });
       d.notas = [d.notas || '', n + ' de la alianza, adquirido con Puntos de Construcción (ArM5, pág. 115; «Alianzas», sección 3).'].filter(Boolean).join('\n');
-      d.publicado = S.owner === true;
+      if (S.owner === true) { d.publicado = false; d.porElegir = true; } else d.publicado = false;   // (hidden until a player chooses it: grogselegir.js)
       const pid = newId(d.nombre);
       const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(d, true)), 'Ficha de ' + d.nombre + ' creada y puesta como ' + n);
       if (!ok) return;
@@ -681,7 +681,7 @@ function viewHabitantes(content, f, can, guarda, alianza) {
     // who has a character sheet (a player's or an NPC's): their name takes there
     det.querySelectorAll('tbody tr').forEach((tr, i) => {
       const p = L[i], td = tr.firstElementChild;
-      if (p && p.pj && td) td.replaceChildren(h('a', { href: '#pj--' + p.pj, text: p.n || 'Sin nombre' }));
+      if (p && p.pj && S.pj[p.pj] && td) td.replaceChildren(h('a', { href: '#pj--' + p.pj, text: p.n || 'Sin nombre' }));
       // a magus without a sheet: «Generar ficha», with his preferences from the Tribunal book
       else if (p && td && g === 'consejo' && can && guarda && S.db && canWrite()) td.replaceChildren(h('span', { class: 'hj-nom' }, [p.n || 'Sin nombre', ' ',
         h('button', { type: 'button', class: 'btn ghost', title: 'Generar al azar la ficha de ' + (p.n || 'este magus') + ' (como PNJ), con lo que dice de él su libro de Tribunal', onclick: () => generaFicha(p, f, guarda, alianza) }, 'Generar ficha')]));

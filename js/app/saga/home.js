@@ -5,8 +5,9 @@ import { covenantsOf, fichaArchivo, imgAlianzaDe, otrasList, TRIBUNALES, tribHid
 import { archivoDe, S, SEASONS } from './state.js';
 import { retratoDe, retratoPj } from './imagenes.js';
 import { monogram, pjsSorted, sagaChanged, statusNote } from './core.js';
+import { enfoca, focusPending } from '../views.js';
 import { hbActive, hbSync, hbTitle } from './homebrew.js';
-import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esReserva, numv, reservaVis, skey, sname } from './rules.js';
+import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esReserva, porElegir, numv, reservaVis, skey, sname } from './rules.js';
 import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { galeriaFlotante } from './galeria.js';
@@ -84,6 +85,9 @@ function renderSagaSide() {
     // the characters' own spreadsheets in the saga's archive (Astrid's…) go with the magi
     if (k === 'magi') sd.pj.forEach(d => sub.appendChild(h('li', null, sheetLink(d, raw))));
     if (!sub.children.length) sub.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));
+    // the covenant's grogs nobody has chosen yet: only how many (grogselegir.js)
+    const nPor = k !== 'grogs' ? 0 : S.owner === true ? Object.values(S.pj).filter(porElegir).length : canWrite() ? (S.grogs || []).length : 0;
+    if (nPor) sub.appendChild(h('li', null, h('a', { class: 't-doc t-pj', href: '#personajes', onclick: () => { enfoca('por-elegir'); if (raw === 'personajes') focusPending(); }, text: (S.owner === true ? 'Por elegir · ' : 'Elegir un grog · ') + nPor })));
     groups.appendChild(foldLi('pj-' + k, groupLabel('', name + (L.length ? ' · ' + L.length : '')), sub));
   });
   // the creatures (pj.tipo 'Criatura'), in their own group, as on the Personajes page

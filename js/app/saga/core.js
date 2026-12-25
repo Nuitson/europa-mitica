@@ -3,7 +3,7 @@ import { artOf, artVar, DATA, DOCS, h, IMG, inertOthers, R, signed } from '../ba
 import { resetIndex } from '../search.js';
 import { page } from '../views.js';
 import { CON_DUENO, S, SEASONS, SUBS, TIPOS, tkey } from './state.js';
-import { auraNow, currentRaw, numv } from './rules.js';
+import { auraNow, currentRaw, numv, porElegir } from './rules.js';
 import { glanceNode, homeSaga, renderSagaSide } from './home.js';
 import { route } from '../main.js';
 import { ponAura } from '../efectos.js';
@@ -24,7 +24,8 @@ function sagaInit() {
   S.owner = W.rol === 'master';
   // the characters this account runs (the server knows: docs.autor); a master runs all
   S.mios = null;
-  if (!S.owner && W.api) { const pide = () => W.api('mios').then(r => { S.mios = new Set(r.mios || []); sagaChanged(); }).catch(() => null); pide(); setInterval(pide, 90000); }
+  S.grogs = [];   // the covenant's grogs a player may choose (grogselegir.js)
+  if (!S.owner && W.api) { const pide = () => W.api('mios').then(r => { S.mios = new Set(r.mios || []); S.grogs = r.grogs || []; sagaChanged(); }).catch(() => null); pide(); setInterval(pide, 90000); }
   // the server stops (or starts again) answering: say so, and drop the note once it is back
   W.db.onConnection(ok => {
     if (!ok && S.status !== 'revoked' && S.status !== 'error') { clearTimeout(S.timer); S.status = 'error'; sagaChanged(); }
@@ -421,8 +422,9 @@ function sagaCrumbs(items) {
   items.forEach(([t, href]) => { c.appendChild(h('span', { class: 'sep', text: '/' })); c.appendChild(href ? h('a', { href: href, text: t }) : h('span', { text: t })); });
   return c;
 }
+// (without includeInactive: the ones in play; neither the ones out of it nor the grogs nobody has chosen yet)
 function pjsSorted(includeInactive) {
-  return Object.keys(S.pj).map(id => Object.assign({ _id: id }, S.pj[id])).filter(p => p.tipo !== 'Criatura' && (includeInactive || p.activo !== false))
+  return Object.keys(S.pj).map(id => Object.assign({ _id: id }, S.pj[id])).filter(p => p.tipo !== 'Criatura' && (includeInactive || (p.activo !== false && !porElegir(p))))
     .sort((a, b) => (TIPOS.indexOf(a.tipo) + 9) % 9 - (TIPOS.indexOf(b.tipo) + 9) % 9 || String(a.nombre).localeCompare(String(b.nombre), 'es'));
 }
 

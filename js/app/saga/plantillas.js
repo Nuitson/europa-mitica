@@ -108,7 +108,7 @@ const grupoDe = tipo => (['Magus', 'Aprendiz'].includes(tipo) ? 'magus' : tipo =
 const deSaga = () => Object.keys(S.pla || {}).map(id => Object.assign({ _id: id }, S.pla[id])).filter(t => t.n && (isObj(t.d) || isObj(t.car)))
   .sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
 // a character's sheet as a template: without who it is (name, player, portrait), its wounds or whether it is published
-const QUITA = ['nombre', 'jugador', 'retrato', 'publicado', 'pnj', 'heridas', 'fatiga', 'actualizado', 'por', 'creado', '_id', 'asignado', 'dueno'];
+const QUITA = ['nombre', 'jugador', 'retrato', 'publicado', 'porElegir', 'pnj', 'heridas', 'fatiga', 'actualizado', 'por', 'creado', '_id', 'asignado', 'dueno'];
 function deFicha(p, n) {
   const d = clone(p);
   QUITA.forEach(k => { delete d[k]; });

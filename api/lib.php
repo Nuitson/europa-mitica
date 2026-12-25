@@ -602,7 +602,7 @@ function unirse(array $u, array $p): array {
 function asignar(array $saga, array $p): array {
     $ruta = (string) ($p['ruta'] ?? '');
     if (!str_starts_with($ruta, 'personajes/') || !preg_match(RUTA_OK, $ruta)) throw new Fallo('ruta', 'Solo se asignan personajes.');
-    $uid = null;
+    $uid = $o = null;
     if (!empty($p['usuario'])) {
         $o = usuarioPorNombre((string) $p['usuario']);
         if (!$o || !rolEn($saga['id'], $o['id'])) throw new Fallo('usuario', 'Esa cuenta no está en la saga.');
@@ -610,12 +610,54 @@ function asignar(array $saga, array $p): array {
     }
     if (consulta('SELECT 1 FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn() === false) throw new Fallo('no_encontrado', 'No existe ' . $ruta);
     // (a new version and a new revision: the pages of the saga read it again, and its new player gets it if it was hidden from them)
-    transaccion(function () use ($saga, $uid, $ruta) {
+    transaccion(function () use ($saga, $uid, $ruta, $o) {
         bloquear($saga['id']);
         consulta('UPDATE docs SET autor = ?, actualizado = ? WHERE saga = ? AND ruta = ?', [$uid, ahora(), $saga['id'], $ruta]);
+        if ($uid !== null) destapaGrog($saga['id'], $ruta, (string) ($o['nombre'] ?? ''));   // (a grog waiting to be chosen: given by the master, it is chosen)
         subirRev($saga['id']);
     });
     return ['ok' => true];
+}
+
+/* los grogs que la alianza genera (js/app/saga/grogselegir.js): con «porElegir» y sin publicar, su ficha no la recibe ningún jugador,
+   que solo sabe quiénes son (grogsPorElegir), hasta que uno elige el suyo para jugarlo (elegirGrog) o el máster se lo asigna */
+function porElegir(?string $json): bool {
+    $d = json_decode((string) $json);
+    return $d instanceof stdClass && ($d->porElegir ?? null) === true && ($d->publicado ?? null) === false;
+}
+/* ya tiene quien lo lleve: se publica, con el nombre de su jugador. false si no estaba por elegir */
+function destapaGrog(string $saga, string $ruta, string $jugador): bool {
+    $j = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga, $ruta])->fetchColumn();
+    if ($j === false || !porElegir($j)) return false;
+    $d = json_decode($j);
+    unset($d->porElegir);
+    $d->publicado = true;
+    $d->jugador = $jugador;
+    guardarDoc($saga, $ruta, json_encode($d, JSON_OUT), ahora());
+    return true;
+}
+/* de cada uno, solo con lo que se elige: el nombre, el papel, el género y el año en que nació; por nombre */
+function grogsPorElegir(string $saga): array {
+    $l = [];
+    foreach (consulta("SELECT ruta, datos FROM docs WHERE saga = ? AND ruta LIKE 'personajes/%' AND datos LIKE ?", [$saga, '%"porElegir":true%']) as $f) {
+        if (!porElegir($f['datos'])) continue;
+        $d = json_decode($f['datos']);
+        $l[] = ['id' => substr($f['ruta'], 11), 'n' => (string) ($d->nombre ?? ''), 'papel' => (string) ($d->concepto ?? ''), 'genero' => (string) ($d->genero ?? ''), 'nacimiento' => $d->nacimiento ?? null];
+    }
+    usort($l, fn($a, $b) => strcmp($a['n'], $b['n']));
+    return $l;
+}
+/* un jugador elige uno para jugarlo: desde ahora es suyo y lo ve toda la saga; si dos lo quieren a la vez, es del primero */
+function elegirGrog(array $saga, array $u, array $p): array {
+    $id = (string) ($p['id'] ?? '');
+    $ruta = 'personajes/' . $id;
+    if ($id === '' || !preg_match(RUTA_OK, $ruta)) throw new Fallo('ruta', 'Ese grog no es válido.');
+    return transaccion(function () use ($saga, $u, $ruta) {
+        bloquear($saga['id']);
+        if (!destapaGrog($saga['id'], $ruta, (string) $u['nombre'])) throw new Fallo('elegido', 'Ese grog ya no está por elegir: puede que otro jugador lo acabe de elegir.');
+        consulta('UPDATE docs SET autor = ? WHERE saga = ? AND ruta = ?', [$u['id'], $saga['id'], $ruta]);
+        return ['ok' => true, 'rev' => subirRev($saga['id'])];
+    });
 }
 
 /* quién es el autor de cada personaje de la saga: {ruta: usuario} */
@@ -673,13 +715,14 @@ function bloquear(string $id): void {
 }
 
 /* leer: si el navegador ya tiene esta revisión, no se manda nada; si no, los documentos cambiados desde «desde» y la lista de rutas */
-/* the characters not yet published ("publicado":false) that a player may not see: everyone's but their own.
+/* the characters not yet published ("publicado":false) that a player may not see: everyone's but their own, and the grogs still to be chosen, whoever made them.
    {id: true}; the master (and an administrator) sees them all */
 function ocultosPara(string $saga, string $rol, string $uid): array {
     if ($rol === 'master') return [];
     $o = [];
     // (LIKE only narrows it down: «publicado»:false is looked for at the top of the document, not in a note that happens to say it)
-    foreach (consulta("SELECT ruta, datos FROM docs WHERE saga = ? AND ruta LIKE 'personajes/%' AND datos LIKE ? AND (autor IS NULL OR autor <> ?)", [$saga, '%"publicado":false%', $uid]) as $f) {
+    foreach (consulta("SELECT ruta, autor, datos FROM docs WHERE saga = ? AND ruta LIKE 'personajes/%' AND datos LIKE ?", [$saga, '%"publicado":false%']) as $f) {
+        if ($f['autor'] === $uid && !porElegir($f['datos'])) continue;
         $d = json_decode((string) $f['datos']);
         if ($d instanceof stdClass && ($d->publicado ?? null) === false) $o[substr($f['ruta'], 11)] = true;
     }
@@ -1024,12 +1067,12 @@ function fichaCerradaIntacta(string $saga, string $ruta, stdClass $datos): stdCl
     if ($despublica && (!property_exists($v, 'publicado') || $v->publicado !== false)) { if (property_exists($v, 'publicado')) $datos->publicado = $v->publicado; else unset($datos->publicado); }
     return $datos;
 }
-/* los personajes de esta cuenta (los que creó o le asignó el máster); al máster, todos */
+/* los personajes de esta cuenta (los que creó o le asignó el máster) y los grogs que puede elegir; al máster, todos (los grogs por elegir los ve él mismo) */
 function mios(array $saga, string $rol, string $uid): array {
     $ids = [];
     foreach (consulta("SELECT ruta, autor FROM docs WHERE saga = ? AND ruta LIKE 'personajes/%'", [$saga['id']]) as $f)
         if ($rol === 'master' || $f['autor'] === $uid) $ids[] = substr($f['ruta'], 11);
-    return ['mios' => $ids];
+    return ['mios' => $ids, 'grogs' => $rol === 'master' ? [] : grogsPorElegir($saga['id'])];
 }
 
 /* lo que decide quién vota en el concilio (votoPermitido: de cada miembro, su cuenta, censura, expulsión y estado) solo lo cambia un
@@ -1248,6 +1291,7 @@ function atender(array $p) {
             case 'nuevaInvitacion': [$s] = acceso($p, 'master'); return nuevaInvitacion($s);
             case 'asignar': [$s] = acceso($p, 'master'); return asignar($s, $p);
             case 'autores': [$s] = acceso($p, 'master'); return autores($s);
+            case 'elegirGrog': [$s, , $u] = acceso($p); return elegirGrog($s, $u, $p);
             case 'mios': [$s, $rol, $u] = acceso($p); return mios($s, $rol, $u['id']);
             default: return ['error' => 'accion', 'mensaje' => 'Acción desconocida.'];
         }
