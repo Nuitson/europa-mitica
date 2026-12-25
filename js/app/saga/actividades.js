@@ -257,7 +257,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       if (!hooks.conAventura()) hooks.poner(tema, r.raw); else hooks.quitar();
       res.replaceChildren(...lin.map(fh), warn(av) || h('span'));
     };
-    box.appendChild(field('Maestro', sel(ops, w.maestro, v => { w.maestro = v; w.hechizos = null; upd(); })));
+    box.appendChild(field('Maestro', sel(ops, w.maestro, v => { w.maestro = v; w.hechizos = null; upd(); }), null, 'req'));
     box.appendChild(res);
     upd();
   }
@@ -305,7 +305,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       else { hooks.poner(tema, r.raw); lin.push('Gana ' + r.raw + ' px en ' + tema + '.'); }
       res.replaceChildren(...lin.map(fh), warn(av) || h('span'));
     };
-    box.appendChild(field('Entrenador', sel(ops, w.maestro, v => { w.maestro = v; upd(); })));
+    box.appendChild(field('Entrenador', sel(ops, w.maestro, v => { w.maestro = v; upd(); }), null, 'req'));
     box.appendChild(res);
     box.appendChild(h('details', {}, [h('summary', { text: 'Entrenamiento (cap. X, «El Paso del Tiempo»)' })].concat(ENT_TXT.map(fh))));
     upd();
@@ -376,7 +376,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
   function drawConexion() {
     const w = d.ca = Object.assign({ con: '', obj: '', vis: true }, d.ca || {});
     if (!esMago(pj)) box.appendChild(h('p', { class: 'note', text: 'Fijar una Conexión Arcana es trabajo de laboratorio de un magus.' }));
-    box.appendChild(h('div', { class: 'fld-row' }, [field('Con quién o con qué', inp(w.con, v => { w.con = v; }, { placeholder: 'El barón de Ayerbe, la fuente del Moncayo…' }), null, 'w2'),
+    box.appendChild(h('div', { class: 'fld-row' }, [field('Con quién o con qué', inp(w.con, v => { w.con = v; }, { placeholder: 'El barón de Ayerbe, la fuente del Moncayo…' }), null, 'w2 req'),
       field('La conexión', inp(w.obj, v => { w.obj = v; }, { placeholder: 'Un mechón de pelo, una piedra del lugar…' }), null, 'w2')]));
     box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.vis ? true : null, onchange: ev => { w.vis = ev.target.checked; } }), h('span', { text: 'Gastar un peón de vis de Vim de la reserva de la alianza' })]));
     const pasada = skey(a(), e()) < skey(...curSeason());
@@ -609,7 +609,15 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     }
     return { out: {}, add: [] };
   }
-  return { box: box, draw: draw, collect: collect };
+  /* who and what there is this season, for the cards that choose the activity (elegiractividad.js) */
+  function hay() {
+    const M = maestros(pjId, a(), e(), origId).filter(m => m.cabe), E = entrenadores(pjId, a(), e(), origId).filter(m => m.cabe), T = temasDe(base), N = temasEnt(base), con = t => t + ' ' + docLevel(base, t);
+    const len = Math.max(0, ...(base.hab || []).filter(x => /^(Idiomas|Lenguas)/.test(x.cat || '')).map(x => habLevel(base, x.n)));
+    const puede = ARTS.concat((base.hab || []).filter(x => x.cat !== 'Reputaciones').map(x => x.n)).some(t => P.puedeEscribir(docLevel(base, t), !!artOf(t), len));
+    return { maestros: M.map(m => nombre(m.tId) + ', ' + (m.ense.que === 'hech' ? 'hechizos' : m.ense.tema)), maestrosId: M.map(m => m.tId), entrenadores: E.map(m => nombre(m.tId) + ', ' + m.ent.tema), entrenadoresId: E.map(m => m.tId),
+      ensena: T.length ? T.slice(0, 2).map(con).join(', ') + (T.length > 2 ? '…' : '') : esMago(pj) && (pj.hechizos || []).length ? 'hechizos' : '', entrena: N.length ? con(N[0]) : '', escribe: puede };
+  }
+  return { box: box, draw: draw, collect: collect, hay: hay };
 }
 
 /* ---------- what an entry puts elsewhere: the finished book in the library, the Arcane Connection in the armoury and its pawn of Vim.

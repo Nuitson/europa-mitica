@@ -44,6 +44,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     if (pre.proyecto) w.proyecto = pre.proyecto;
     if (pre.hechizo) w.hechizo = Object.assign(BLANK(), pre.hechizo);
     if (Array.isArray(pre.textos)) w.textos = pre.textos.slice();
+    if (pre.texto) w.texto = pre.texto;
   }
   // the library as it was before this season
   const lib = txList(origId, true, pjId, hasta), byId = new Map(lib.map(t => [t._id, t]));
@@ -218,8 +219,8 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
         if (e.rit) x.ritual = true;
         upd();
       });
-      box.appendChild(field('Hechizo que inventa', nameI));
-      box.appendChild(h('div', { class: 'fld-row tri' }, [field('Técnica', tecS), field('Forma', forS), field('Nivel', nivI)]));
+      box.appendChild(field('Hechizo que inventa', nameI, null, 'req'));
+      box.appendChild(h('div', { class: 'fld-row tri' }, [field('Técnica', tecS, null, 'req'), field('Forma', forS, null, 'req'), field('Nivel', nivI, null, 'req')]));
     }
     box.appendChild(modIn());
     if (focoVd(pj)) {
@@ -355,7 +356,15 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     return { lab: { tipo: kind, textos: chosen.map(t => ({ id: t._id, n: txLabel(t) })) }, add: [] };
   }
 
-  return { box: box, draw: draw, collect: collect, setRut: r => { rx.bono = r.bono || 0; rx.horas = r.horas || 0; upd(); alMod(); } };
+  /* what there is to work on, for the cards that choose the activity (elegiractividad.js) */
+  function hay() {
+    const nuevos = lib.filter(t => !known(t)), P = [...projects().values()].filter(p => !p.fin), cif_ = lib.filter(t => t.cifra && !ownNotes(pj, t) && (cif[first(t.cifra)] || 0) < numv(t.nivel));
+    const LT = labTotal(pj, base, 'Creo', 'Vim', { pjId: pjId, act: ['Extracción de vis'] }).total;
+    return { nuevos: nuevos.length, alcanza: nuevos.filter(t => numv(t.nivel) <= labTotal(pj, base, t.tec, t.forma, { ajeno: ajeno(t), pjId: pjId, act: ['Hechizos', 'Textos'] }).total).length,
+      proyectos: P.length, abiertos: P.map(p => ({ id: p.id, n: p.hechizo.n, acc: p.acc, nivel: numv(p.hechizo.nivel) })), cifrados: cif_.length, cifradosId: cif_.map(t => t._id),
+      traducibles: lib.filter(t => t.cifra || tkey(t.idioma || 'Latín') !== 'latin').length, peones: sagaAura() > 0 ? Math.max(0, Math.ceil(Math.max(0, LT) / 10)) : 0 };
+  }
+  return { box: box, draw: draw, collect: collect, hay: hay, setRut: r => { rx.bono = r.bono || 0; rx.horas = r.horas || 0; upd(); alMod(); } };
 }
 
 /* adds to the batch the spells a season's lab work puts on the sheet, taking out what the entry put there before.

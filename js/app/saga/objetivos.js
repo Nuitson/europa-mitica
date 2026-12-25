@@ -362,6 +362,12 @@ function pjObjetivos(content, pjId) {
   });
 }
 
+/* the best activity for the first objective still to reach, as a shortcut of the season's window: { n, op, usa() } or null */
+function propuestaDe(pjId, a, e) {
+  const o = objetivosDe(S.pj[pjId]).find(x => !x.hecho && !progreso(pjId, x).hecho), op = o && opciones(pjId, o, a, e).find(x => x.ok);
+  return op ? { n: tituloDe(o), op: op, usa: () => usa(pjId, o, op, a, e) } : null;
+}
+
 /* the master's panel on the season's page: each character's objective and the best activity */
 function panelMaestro(a, e) {
   const filas = [];
@@ -383,4 +389,4 @@ function objetivoTxt(p) {
   return o ? tituloDe(o) : '';
 }
 
-export { esSobre, tiraVis, guarda, objetivoTxt, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso };
+export { esSobre, tiraVis, guarda, objetivoTxt, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso, propuestaDe };

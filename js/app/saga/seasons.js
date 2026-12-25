@@ -19,7 +19,8 @@ import { matrizLab } from './matrizlab.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { cierraPend, entregasDe, openPasar } from './estacion.js';
 import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
-import { panelMaestro } from './objetivos.js';
+import { panelMaestro, propuestaDe } from './objetivos.js';
+import { daExposicion, fichaDe, grupo, gruposActividad, nombreTipo, pliega, resumenTxt, seguirCon, tarjeta as tarjetaAct } from './elegiractividad.js';
 import { aventurasDe, diasAventura, mesesPerdidos, premioTxt } from './escenas.js';
 import { actividadPanel, extrasOps, preguntaUso, recalcAlumnos } from './actividades.js';
 import { limiteActividad } from './combate.js';
@@ -391,7 +392,9 @@ function openXpEditor(pjId, anio, est, pre) {
   const origId = pjId + '--' + anio + '-' + est;
   const existing = S.av[origId];
   const d = existing ? clone(existing) : { pj: pjId, anio: anio, est: est, tipo: '', actividad: '', reparto: [], nota: '' };
-  if (!existing && pre) { d.tipo = pre.tipo || ''; d.actividad = pre.actividad || ''; d.nota = pre.nota || ''; d.reparto = (pre.reparto || []).map(r => ({ r: r.r, px: r.px })); if (pre.vis) d.visEst = { arte: pre.vis.arte, dado: '' }; if (pre.libro) d.libro = pre.libro; }
+  if (!existing && pre) { d.tipo = pre.tipo || ''; d.actividad = pre.actividad || ''; d.nota = pre.nota || ''; d.reparto = (pre.reparto || []).map(r => (r.raw != null ? { r: r.r, px: r.px, raw: r.raw } : { r: r.r, px: r.px })); if (pre.vis) d.visEst = { arte: pre.vis.arte, dado: '' }; if (pre.libro) d.libro = pre.libro;
+    // («Seguir con…» lo de la última estación: elegiractividad.js)
+    ['esc', 'obj', 'apr', 'ense', 'ent', 'entr', 'practica', 'hechPrac', 'cond', 'bonoEst'].forEach(k => { if (pre[k]) d[k] = pre[k]; }); }
   if (!Array.isArray(d.otras)) d.otras = [];
   // what the player types: the advancement total; with Affinity the page stores it ×1.5 (and keeps the typed figure as raw).
   // Entries written before this (e.g. from the Excel) already hold the final px and are left as they are.
@@ -469,7 +472,8 @@ function openXpEditor(pjId, anio, est, pre) {
     if (repWrap) { repWrap.classList.toggle('rep-dos', !tpx.el.hidden); const card = repWrap.closest('.modal-card'); if (card) card.classList.toggle('ancho', !tpx.el.hidden); }
     ev.currentTarget.setAttribute('aria-expanded', tpx.el.hidden ? 'false' : 'true'); ev.currentTarget.textContent = tpx.el.hidden ? 'Ver la tabla de experiencia' : 'Ocultar la tabla de experiencia';
   } }, 'Ver la tabla de experiencia');
-  const updTotal = () => { total.textContent = 'Total: ' + fmt(d.reparto.reduce((s, r) => s + (String(r.r || '').trim() ? effPx(r) : 0), 0)) + ' px' + (perdidos() ? ' (tras ' + perdidos() + (perdidos() === 1 ? ' mes perdido' : ' meses perdidos') + ')' : ''); aviso.textContent = avisoFuente(); aviso.hidden = !aviso.textContent; if (tpxVisible()) tpx.draw(); };
+  let alCambiar = () => {};   // (the foot of the window and its folded parts follow every change; set once the window is there)
+  const updTotal = () => { alCambiar(); total.textContent = 'Total: ' + fmt(d.reparto.reduce((s, r) => s + (String(r.r || '').trim() ? effPx(r) : 0), 0)) + ' px' + (perdidos() ? ' (tras ' + perdidos() + (perdidos() === 1 ? ' mes perdido' : ' meses perdidos') + ')' : ''); aviso.textContent = avisoFuente(); aviso.hidden = !aviso.textContent; if (tpxVisible()) tpx.draw(); };
   /* a source that gives its px to one trait (a book studied, a teacher's class): its row is fixed and no other trait can be added
      (only the rows that come by themselves stay: Correspondencia, Estudio Independiente, the rutinas' Informidad) */
   const clave = x => artOf(x || '') || tkey(x || '');
@@ -534,6 +538,7 @@ function openXpEditor(pjId, anio, est, pre) {
   /* un tractatus solo lo lee una vez cada mago (Alianzas, pág. 134): los que ya estudió en otra estación (o por el título en la actividad) */
   const tratadoLeido = x => Object.keys(S.av).some(id => id !== origId && S.av[id].pj === pjId && S.av[id].tipo === 'Estudio: tractatus'
     && (S.av[id].libro === x._id || (!S.av[id].libro && x.n && String(S.av[id].actividad || '').toLowerCase().includes(String(x.n).toLowerCase()))));
+  let pracPon = null;   // (puts the px of the practice chosen in the reparto)
   let estCalc = null;   // the calculation of the book chosen (after drawing «Estudiar de textos» again)
   /* «Estudiar de textos» is one type in the list; its two buttons choose a summa or a tractatus, and the choice is what is saved
      ('Estudio: summa' or 'Estudio: tractatus'). 'Estudio: textos' is only the state before choosing one */
@@ -544,18 +549,23 @@ function openXpEditor(pjId, anio, est, pre) {
     const r = estCalc && estCalc();
     if (r) autoFila(r.b.tema || '', r.px, r.b.n);
   };
+  /* the books of the library that serve this character: the summae that still teach something and the tractatus not read yet */
+  const librosDe = () => {
+    const libros = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).concat(librosAliados(pjId))
+      // the books of the Arts (Techniques and Forms) are for magi and apprentices: the rest only get those of Abilities (a book already chosen stays)
+      .filter(x => /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || x._id === d.libro || !ARTS.some(a => tkey(a) === tkey(x.tema || '')));
+    const porNombre = (a, b) => String(a.n).localeCompare(String(b.n), 'es');
+    const sumasTodas = libros.filter(x => x.tipo === 'Summa').sort(porNombre);
+    const gastadas = sumasTodas.filter(x => agotada(x) && x._id !== d.libro), sumas = sumasTodas.filter(x => !gastadas.includes(x));
+    const tratados = libros.filter(x => x.tipo === 'Tractatus' || x.tipo === 'Realia'), leidos = tratados.filter(tratadoLeido), tratL = tratados.filter(x => !leidos.includes(x)).sort(porNombre);
+    return { sumas, gastadas, leidos, tratL };
+  };
   const drawEstudio = () => {
     const t = d.tipo || '', kids = [];
-    estCalc = null;
+    estCalc = null; pracPon = null;
     if (/^Estudio: (summa|tractatus|textos)$/.test(t)) {
       const summa = t === 'Estudio: summa', pend = t === 'Estudio: textos';
-      const libros = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).concat(librosAliados(pjId))
-        // the books of the Arts (Techniques and Forms) are for magi and apprentices: the rest only get those of Abilities (a book already chosen stays)
-        .filter(x => /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || x._id === d.libro || !ARTS.some(a => tkey(a) === tkey(x.tema || '')));
-      const porNombre = (a, b) => String(a.n).localeCompare(String(b.n), 'es');
-      const sumasTodas = libros.filter(x => x.tipo === 'Summa').sort(porNombre);
-      const gastadas = sumasTodas.filter(x => agotada(x) && x._id !== d.libro), sumas = sumasTodas.filter(x => !gastadas.includes(x));
-      const tratados = libros.filter(x => x.tipo === 'Tractatus' || x.tipo === 'Realia'), leidos = tratados.filter(tratadoLeido), tratL = tratados.filter(x => !leidos.includes(x)).sort(porNombre);
+      const { sumas, gastadas, leidos, tratL } = librosDe();
       const L = summa ? sumas : tratL;
       const res = h('p', { class: 'fh', 'aria-live': 'polite' });
       const e = efectosDe(pj);
@@ -613,8 +623,8 @@ function openXpEditor(pjId, anio, est, pre) {
       };
       if (!/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) kids.push(h('p', { class: 'note', text: 'Estudiar vis es cosa de magi y aprendices: solo sirve para las Artes.' }));
       const opsArte = [['', '— Elige el Arte —']].concat(ARTS.map(a => [a, (ARTS_T.includes(a) ? 'Técnica · ' : 'Forma · ') + a + ' ' + traitLevel(base, a).lv + ' · ' + numv(stock[a]) + ' en reserva']));
-      kids.push(h('div', { class: 'fld-row' }, [field('Arte que estudia', sel(opsArte, w.arte, v => { w.arte = v; calcVis(); calc3(); }, { 'aria-label': 'Arte que estudia' })),
-        field('Tu dado de estrés', inp(w.dado, v => { w.dado = v; calcVis(); }, { type: 'number', min: '0', step: '1', inputmode: 'numeric', placeholder: 'Tira y escríbelo', 'aria-label': 'Dado de estrés' }), 'Con un 1, vuelve a tirar y dobla; un 0 puede ser pifia.')]),
+      kids.push(h('div', { class: 'fld-row' }, [field('Arte que estudia', sel(opsArte, w.arte, v => { w.arte = v; calcVis(); calc3(); }, { 'aria-label': 'Arte que estudia' }), null, 'req'),
+        field('Tu dado de estrés', inp(w.dado, v => { w.dado = v; calcVis(); }, { type: 'number', min: '0', step: '1', inputmode: 'numeric', placeholder: 'Tira y escríbelo', 'aria-label': 'Dado de estrés' }), 'Con un 1, vuelve a tirar y dobla; un 0 puede ser pifia.', 'req')]),
         e.visDado ? h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.bono ? true : null, onchange: ev => { w.bono = ev.target.checked; calcVis(); } }), h('span', { text: 'Sumar ' + signed(e.visDado) + ' (' + virN + ')' })]) : null,
         visTxt, formula);
       const res = h('p', { class: 'fh', 'aria-live': 'polite' });
@@ -656,6 +666,7 @@ function openXpEditor(pjId, anio, est, pre) {
         else { if (r != null) f.r = r; else if (/^\s*maestr[ií]a\b/i.test(f.r || '')) f.r = ''; f.px = px; f._in = px; f._raw = true; drawRows(); }
         if (o[0] === 'hechizo' && d.hechPrac && (!String(d.actividad || '').trim() || /^Dominar «/.test(d.actividad))) { d.actividad = 'Dominar «' + d.hechPrac + '»'; actI.value = d.actividad; }
       };
+      pracPon = aplica;
       const hBox = h('div', { hidden: d.practica !== 'hechizo' }, [field('Hechizo que domina', hechs.length ? sel([['', '— Elige el hechizo —']].concat(hechs.map(n => [n, n])), d.hechPrac || '', v => { d.hechPrac = v; aplica(); })
         : h('p', { class: 'fh', text: 'No tiene hechizos en la ficha.' }), 'Los PX van a la Maestría del hechizo («Maestría: hechizo» en el reparto).')]);
       kids.push(field('Qué practica', sel([['', '— Elige —']].concat(ops.map(o => [o[0], o[1] + ' (' + o[2] + ')'])), d.practica || '', v => { d.practica = v; aplica(); }, { 'aria-label': 'Qué practica' })),
@@ -668,7 +679,7 @@ function openXpEditor(pjId, anio, est, pre) {
   };
   // las rutinas poco frecuentes de una estación de laboratorio (rutinas.js): su bono va al Total del panel de laboratorio
   const rutina = rutinaBox(d, pj, pjId, existing ? origId : null, r => lab.setRut(r), (px, n) => {
-    const i = d.reparto.findIndex(x => !String(x.r || '').trim());
+    const i = d.reparto.findIndex(x => !String(x.r || '').trim() && !x._exp);
     const row = { r: 'Informidad', px: px, _in: px, _raw: false, rut: n };
     if (i >= 0) d.reparto[i] = row; else d.reparto.push(row);
     drawRows();
@@ -678,7 +689,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const actI = inp(d.actividad, v => { d.actividad = v; ponFuente(); }, { placeholder: 'Estudiar la summa de Vim de la biblioteca…' });
   // «Tipo de actividad»: the usual ones (not the adventure, nor Reputation and Informidad); below it, the adventures of the season
   const avisoAv = h('div', { class: 'note av-box', 'aria-live': 'polite' });
-  const tipoBox = h('div');
+  const tipoBox = h('div'), cabBox = h('div', { class: 'act-cab', tabindex: '-1' }), pasoBox = h('div', { class: 'act-paso', tabindex: '-1' });
   // the adventures of the season: those of the games the master shared out, and the one written down here (d.avent; without a game of the web, 'mano')
   const deMano = () => { const a = d.avent; return a && String(a.n || '').trim() ? { partida: a.partida || 'mano', n: String(a.n).trim(), px: a.px, hab: [], mano: true } : null; };
   const aventuras = () => {
@@ -737,13 +748,13 @@ function openXpEditor(pjId, anio, est, pre) {
   /* the other activities of the season: their type and what was done. Only the main one has its panels (book, teacher, laboratory…), and
      only it changes the sheet, the library and the reserve; «Hacer principal» changes one for the other */
   const otrasBox = h('div', { class: 'otras-box' });
-  const nombreAct = (t, a, vacio) => [t === 'Estudio: textos' ? 'Estudiar de textos' : t, String(a || '').trim()].filter(Boolean).join(' · ') || vacio;
+  const nombreAct = (t, a, vacio) => [nombreTipo(t), String(a || '').trim()].filter(Boolean).join(' · ') || vacio;
   const ponOtras = foco => {
     const nada = !/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '');
     const filas = d.otras.map((o, i) => {
       const tipos = ACT_TIPOS.map(x => x[0]).filter(t => t === o.tipo || (!ACT_OCULTOS.includes(t) && !(nada && (t === 'Estudio: vis' || esLab(t)))));
       return h('div', { class: 'otra-row' }, [
-        sel([['', '— Tipo —']].concat(tipos), o.tipo || '', v => { o.tipo = v; if (o.xp && !pr) { d.reparto = d.reparto.filter(r => !r.ind); ponInd(); drawRows(); } ponFuente(); }, { 'aria-label': 'Tipo de la otra actividad ' + (i + 1) }),
+        sel([['', '— Tipo —']].concat(tipos.map(t => [t, /^Estudio: (summa|tractatus)$/.test(t) ? t : nombreTipo(t)])), o.tipo || '', v => { o.tipo = v; if (o.xp && !pr) { d.reparto = d.reparto.filter(r => !r.ind); ponInd(); drawRows(); } ponFuente(); }, { 'aria-label': 'Tipo de la otra actividad ' + (i + 1) }),
         inp(o.actividad || '', v => { o.actividad = v; ponFuente(); }, { placeholder: 'Qué hizo', 'aria-label': 'Descripción de la otra actividad ' + (i + 1) }),
         h('button', { type: 'button', class: 'btn ghost', title: 'La actividad principal abre sus cálculos (libro, maestro, laboratorio…); la de ahora pasa aquí', onclick: () => hazPrincipal(i) }, 'Hacer principal'),
         h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar la otra actividad ' + (i + 1), onclick: () => { if (o.xp) fuente(''); d.otras.splice(d.otras.indexOf(o), 1); ponOtras(); ponFuente(); } }, '×')]);
@@ -795,7 +806,7 @@ function openXpEditor(pjId, anio, est, pre) {
     // the px of a class are this season's experience only if no other source is
     d.reparto = d.reparto.filter(r => !r.ind && !(ajena() && r.apr));
     if (!propias().length) d.reparto.unshift(blank());
-    ponInd(); ponAventura(); ponLista(); setHint(); drawRows(); act.draw(d.tipo);
+    ponExp(); ponInd(); ponAventura(); ponLista(); setHint(); drawRows(); act.draw(d.tipo); ponCab();
     // back to the main activity, without its px yet: those of its book are proposed again
     if (!ajena() && !propias().some(r => String(r.r || '').trim())) { drawEstudio(); const r = estCalc && estCalc(); if (r) autoFila(r.b.tema || '', r.px, r.b.n); }
   }
@@ -818,32 +829,38 @@ function openXpEditor(pjId, anio, est, pre) {
     const k = esLab(d.tipo) ? 'lab' : esLib(d.tipo) ? 'lib' : /^Estudio: (summa|tractatus|textos)$/.test(d.tipo || '') ? 'est' : '';
     ['lab', 'lib', 'est'].forEach(x => tarjeta.classList.toggle('fondo-' + x, x === k));
   };
+  const ponCab = () => {
+    const f = d.tipo ? fichaDe(d.tipo) : null;
+    cabBox.replaceChildren(h('div', { class: 'act-cab-t' }, [h('span', { class: 'fl', text: f ? f[0] : pr ? 'Aventura' : 'Actividad' }), h('h3', { text: f ? f[1] : pr ? pr.n : 'Sin actividad principal' })]),
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => aPaso(1) }, f ? 'Cambiar de actividad' : 'Elegir la actividad'));
+  };
+  /* the exposure of the work that gives it: its 2 px are written, and the player only chooses the trait */
+  const ponExp = () => {
+    if (!ajena() && daExposicion(d.tipo)) { const f = propias()[0]; if (f && String(f._in == null ? '' : f._in) === '' && !f.apr) { f._in = 2; f.px = 2; f._raw = true; f._exp = true; } return; }
+    d.reparto = d.reparto.filter(r => !r._exp); if (!d.reparto.length) d.reparto.push(blank());
+  };
   const ponTipo = () => {
-    // vis and the laboratory are for magi and apprentices: who is not one does not get them (unless it already has one of them written down)
-    const nada = !/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '');
-    const tipos = ACT_TIPOS.map(x => x[0]).filter(t => (!ACT_OCULTOS.includes(t) || t === d.tipo) && !(nada && t !== d.tipo && (t === 'Estudio: vis' || esLab(t))))
-      // summa and tractatus are one entry, «Estudiar de textos»: its two buttons choose which (the saved type is still 'Estudio: summa' or 'Estudio: tractatus')
-      // the laboratory and the books are one entry each: a second list chooses the work (the saved type is still the specific one)
-      .filter(t => t !== 'Estudio: tractatus' && t !== 'Copiar un libro' && (!esLab(t) || t === 'Laboratorio'))
-      .map(t => (t === 'Estudio: summa' ? ['Estudio: textos', 'Estudiar de textos'] : t === 'Laboratorio' ? ['Laboratorio', 'Trabajo de laboratorio'] : t === 'Escribir un libro' ? ['Escribir un libro', 'Trabajo con libros'] : t));
-    const actual = /^Estudio: (summa|tractatus)$/.test(d.tipo || '') ? 'Estudio: textos' : esLab(d.tipo) ? 'Laboratorio' : esLib(d.tipo) ? 'Escribir un libro' : d.tipo;
-    tipoBox.replaceChildren(field('Tipo de actividad', sel([['', '—']].concat(tipos), actual, elige)));
-    if (esLab(d.tipo)) tipoBox.append(field('Trabajo de laboratorio', sel([['Laboratorio', '—']].concat(ACT_TIPOS.map(x => x[0]).filter(t => esLab(t) && t !== 'Laboratorio').map(t => [t, t.replace(/^Laboratorio: /, '').replace(/^./, c => c.toUpperCase())])), d.tipo, elige)));
-    if (esLib(d.tipo)) tipoBox.append(field('Trabajo con libros', sel([['Escribir un libro', 'Escribir un libro'], ['Copiar un libro', 'Copiar un libro']], d.tipo, elige)));
+    // the type is chosen with the cards (elegiractividad.js); here, its name and what it asks for besides its panels
+    ponCab();
+    tipoBox.replaceChildren();
     // the copies that are finished this season: each costs the parchment and ink of a book (a summa copied over several seasons: 0 until the last)
     if (d.tipo === 'Copiar un libro') tipoBox.append(field('Copias que termina esta estación', inp(d.copias == null ? 1 : d.copias, v => { d.copias = v; }, { type: 'number', min: '0', step: '1', inputmode: 'numeric' }), 'Cada copia termina un libro y cuesta ' + String(LIBRAS_LIBRO).replace('.', ',') + ' libras de pergamino y tinta; una summa que lleva varias estaciones, 0 hasta la última.'));
     fondo();
     ponAventura();
   };
+  let descAuto = '', descSola = !existing;   // the description the page writes (it follows what is chosen until the player writes another)
   function elige(v) {
     if (v === 'Estudio: textos' && /^Estudio: (summa|tractatus)$/.test(d.tipo || '')) return;   // (already one of the two)
     d.tipo = v;
     if (!/^(Aprender|Entrenar|Entrenamiento)$/.test(v)) { d.reparto = d.reparto.filter(r => !r.apr); if (!d.reparto.length) d.reparto.push(blank()); }
     // what the book studied or the practice put by itself goes with them
     if (!/^Estudio: (summa|tractatus)$/.test(v)) { d.libro = ''; d.reparto = d.reparto.filter(r => !r._auto); if (actAuto && d.actividad === actAuto) { d.actividad = ''; actI.value = ''; actAuto = ''; } }
+    if (v !== 'Estudio: vis') { d.reparto = d.reparto.filter(r => !r._vis); if (/^Estudiar vis de /.test(d.actividad || '')) { d.actividad = ''; actI.value = ''; } }
     if (v !== 'Práctica') { d.reparto = d.reparto.filter(r => !r._prac); if (/^Dominar «/.test(d.actividad || '')) { d.actividad = ''; actI.value = ''; } }
+    if (descAuto && d.actividad === descAuto) { d.actividad = ''; actI.value = ''; }
+    descAuto = ''; descSola = true;
     if (!d.reparto.length) d.reparto.push(blank());
-    ponInd(); ponTipo(); setHint(); drawRows(); lab.draw(LAB_KIND[d.tipo]); drawEstudio(); rutina.draw(); mejora.draw(); act.draw(d.tipo); ponMatriz();
+    ponExp(); ponInd(); ponTipo(); setHint(); drawRows(); lab.draw(LAB_KIND[d.tipo]); drawEstudio(); rutina.draw(); mejora.draw(); act.draw(d.tipo); ponMatriz();
   }
   // Enseñar, Aprender, Escribir un libro y Fijar una Conexión Arcana (actividades.js); the class's px go in a row of their own
   const act = actividadPanel(d, pj, pjId, base, existing ? origId : null, {
@@ -865,42 +882,55 @@ function openXpEditor(pjId, anio, est, pre) {
   cuando_.addEventListener('change', () => {
     if (pr && !pr.mano && !aventurasDe(pj, d.anio, d.est).some(x => x.partida === pr.partida) && !(existing && existing.premio === pr)) fuente('');
     autoMeses(); ponAventura(); act.draw(d.tipo);
-    syncCorr(); drawRows();
+    syncCorr(); drawRows(); if (paso === 1) ponPaso();
   });
+  cuando_.classList.add('act-cuando'); cuando_.hidden = true;
   /* la matriz de Totales de Laboratorio de base, para cualquier actividad de laboratorio (y traducir textos): se esconde sola si el panel de la
      actividad (aprender, inventar, objetos mágicos…) ya pinta la suya */
   const mxBase = h('div', { class: 'mx-base' });
+  let mxDet = null;
   const ponMatriz = () => {
+    alCambiar();
     const t = d.tipo || '', lab_ = /^Laboratorio|^Traducir textos de laboratorio/.test(t);
     const propia = !!(lab.box.querySelector('.mx-lab-frame') || act.box.querySelector('.mx-lab-frame') || mejora.box.querySelector('.mx-lab-frame'));
     mxBase.replaceChildren();
     mxBase.hidden = !lab_ || propia;
+    if (mxDet) mxDet.hidden = mxBase.hidden;
     if (mxBase.hidden) return;
     mxBase.appendChild(matrizLab(pj, base, pjId, { opts: { act: ['Hechizos'] }, titulo: 'Matriz de laboratorio de ' + pj.nombre }));
     mxBase.appendChild(h('p', { class: 'fh', text: 'El Total de Laboratorio de cada Técnica y Forma (Técnica + Forma + Inteligencia + Teoría Mágica + aura + bonos del laboratorio y de las Virtudes).' }));
   };
   [lab.box, act.box, mejora.box].forEach(b => new MutationObserver(ponMatriz).observe(b, { childList: true, subtree: true }));
+  /* what is seldom needed, folded: each says on its line what it holds, and opens by itself when it holds something */
+  const mesesTxt = () => { const m = Number(d.meses) || 0; return m ? m + (m === 1 ? ' mes' : ' meses') : ''; };
+  const rutDet = pliega('Rutina y horas de trabajo', rutina.box, () => (!esLab(d.tipo) ? (!rutina.box.hidden ? 'Deja la rutina Estimulada' : '') : (d.rut || []).concat(numv(d.horas) ? ['−' + numv(d.horas) + ' h al día'] : [], rutina.box.querySelector('.lab-warn') ? ['revísala'] : []).join(', ')), 'la normal');
+  mxDet = pliega('Matriz de laboratorio', mxBase, () => '', 'los Totales de cada Técnica y Forma');
+  const plegadas = [rutDet,
+    pliega('Aventura de la estación', avisoAv, () => aventuras().map(x => x.n).join(', ') || (d.avent ? 'escribe cuál' : ''), 'ninguna'),
+    pliega('Otras actividades de la estación', otrasBox, () => (d.otras.length ? String(d.otras.length) : ''), 'ninguna'),
+    pliega('Meses perdidos por distracciones', field('Meses perdidos', mesesSel = sel([[0, 'Ninguno'], [1, 'Uno (un tercio menos)'], [2, 'Dos (solo un tercio)'], [3, 'Tres (nada)']], d.meses || 0, v => { d.meses = Number(v) || 0; drawRows(); act.draw(d.tipo); }), 'Una aventura de la estación los pone sola: un mes por cada treinta días.'), mesesTxt, 'ninguno'),
+    pliega('Nota', h('textarea', { rows: 2, 'aria-label': 'Nota', oninput: ev => { d.nota = ev.target.value; } }, d.nota || ''), () => (String(d.nota || '').trim() ? 'escrita' : ''), 'vacía')];
+  const reqPx = h('abbr', { class: 'req-m', title: 'Obligatorio', hidden: /^(Escribir|Copiar) un libro$/.test(tipoXp()) ? true : null }, ' *');
   const body = [
     cuando_,
+    pasoBox,
+    cabBox,
     avisoHeridas,
     tipoBox,
     hint,
-    mxBase,
     act.box,
     estudio,
     lab.box,
     mejora.box,
-    rutina.box,
-    field('Actividad', actI),
-    otrasBox,
-    avisoAv,
+    mxDet,
+    plegadas[0],
     fuenteBox,
-    field('Meses perdidos por distracciones', mesesSel = sel([[0, 'Ninguno'], [1, 'Uno (un tercio menos)'], [2, 'Dos (solo un tercio)'], [3, 'Tres (nada)']], d.meses || 0, v => { d.meses = Number(v) || 0; drawRows(); act.draw(d.tipo); }), 'Una aventura de la estación los pone sola: un mes por cada treinta días.'),
-    repWrap = h('div', { class: 'fld rep-wrap' }, [h('div', { class: 'rep-izq' }, [h('span', { class: 'fl', text: 'Reparto de experiencia' }), rows, aviso, aviso1 = h('p', { class: 'fh', text: 'Solo las aventuras reparten PX entre varias Habilidades: en el resto de actividades los PX van a un único rasgo.', hidden: varias() ? true : null }),
+    repWrap = h('div', { class: 'fld rep-wrap' }, [h('div', { class: 'rep-izq' }, [h('span', { class: 'fl' }, ['Reparto de experiencia', reqPx]), rows, aviso, aviso1 = h('p', { class: 'fh', text: 'Solo las aventuras reparten PX entre varias Habilidades: en el resto de actividades los PX van a un único rasgo.', hidden: varias() ? true : null }),
       h('div', { class: 'rep-foot' }, [addBtn = h('button', { type: 'button', class: 'lnk', hidden: (filaFija() && d.reparto.some(filaFija())) || sinMas() ? true : null, onclick: () => { d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(true); } }, '+ Añadir arte o habilidad'),
         verTabla, total])]),
       tpx.el]),
-    field('Nota', h('textarea', { rows: 2, oninput: ev => { d.nota = ev.target.value; } }, d.nota || ''))];
+    field('Descripción (opcional)', actI, 'Se escribe sola al rellenar lo demás; puedes cambiarla.'),
+    ...plegadas.slice(1)];
   ponOtras();
   setHint();
   ponMatriz();
@@ -911,8 +941,11 @@ function openXpEditor(pjId, anio, est, pre) {
   act.draw(d.tipo);
   // coming from a book of the library («Añadir a mis estaciones»): its PX are proposed as if it had been chosen here
   if (!existing && pre && pre.libro) { const r = estCalc && estCalc(); if (r) autoFila(r.b.tema || '', r.px, r.b.n); }
+  if (!existing && pre && pre.practica && pracPon) pracPon();
+  if (!existing && d.tipo) { ponExp(); drawRows(); }
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
+  const pieTxt = h('p', { class: 'act-res', 'aria-live': 'polite' }), pieFalta = h('button', { type: 'button', class: 'act-falta', onclick: () => lleva(problema()) });
+  const actions = [h('div', { class: 'act-pie' }, [pieTxt, pieFalta]), save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   // deleting the season also undoes its lab work (spells on the sheet, texts in the library)
   if (existing) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
     let local = [], extra = [];
@@ -931,8 +964,118 @@ function openXpEditor(pjId, anio, est, pre) {
   // the whole screen
   { const mb = [...document.querySelectorAll('.modal')].pop(); if (mb) mb.classList.add('pleno'); }
   tarjeta = [...document.querySelectorAll('.modal-card')].pop() || null;
+  const tarjeta_ = tarjeta;
   fondo();
+  /* the two steps: the cards that choose the activity (1) and what that activity needs (2) */
+  let paso = existing || d.tipo || pr ? 2 : 1;
+  const cuerpo = tarjeta_.querySelector('.modal-b'), titulo = tarjeta_.querySelector('.modal-h h2');
+  titulo.after(h('button', { type: 'button', class: 'lnk act-otra', onclick: () => { cuando_.hidden = !cuando_.hidden; if (!cuando_.hidden) cuando_.querySelector('select').focus(); } }, 'Cambiar la estación'));
+  function ponPaso() {
+    const mago = /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || ''), x = { pjId, base, mago, lab, act, libros: librosDe, actual: d.tipo, elige: t => { if (t !== d.tipo) elige(t); aPaso(2); } }, at = [];
+    if (!existing) {
+      const s = seguirCon(x, d.anio, d.est), p = propuestaDe(pjId, d.anio, d.est);
+      if (s) at.push(tarjetaAct(Object.assign({ clase: 'act-atajo', clic: () => { close(); openXpEditor(pjId, d.anio, d.est, s.pre); } }, s)));
+      if (p) at.push(tarjetaAct({ clase: 'act-atajo', n: p.n, da: 'Propuesta para su objetivo: ' + nombreTipo(p.op.tipo), hay: p.op.actividad + (p.op.dado ? ' (la web tira el dado al elegirla)' : p.op.reparto.length && p.op.px ? ' · ' + fmt(p.op.px) + ' px' : ''), clic: () => { close(); p.usa(); } }));
+    }
+    aventuras().forEach(v => at.push(tarjetaAct({ clase: 'act-atajo', n: 'La aventura «' + v.n + '»', da: 'La experiencia de la estación sale de ella', hay: numv(v.px) ? v.px + ' px para repartir' : '', puesta: !!pr && pr.partida === v.partida, clic: () => { if (!pr || pr.partida !== v.partida) fuente('av:' + v.partida); aPaso(2); } })));
+    pasoBox.replaceChildren(...[h('div', { class: 'act-cab' }, [h('div', { class: 'act-cab-t' }, h('h3', { text: '¿Qué hace esta estación?' })), d.tipo || pr ? h('button', { type: 'button', class: 'btn ghost', onclick: () => aPaso(2) }, 'Volver sin cambiarla') : null]),
+      heridas ? h('p', { class: 'fh', style: 'color:var(--gold)', text: heridas.txt }) : null,
+      !existing && sigue(pj) ? h('p', { class: 'note', text: 'Sigue un paquete de experiencia: si no eliges nada, lo recibe al pasar de estación.' }) : null,
+      at.length ? grupo('Atajos', at) : null, ...gruposActividad(x)].filter(Boolean));
+  }
+  function aPaso(n, sinFoco) {
+    paso = n;
+    if (n === 1) ponPaso(); else ponCab();
+    cuerpo.classList.toggle('act-elige', n === 1);
+    cuerpo.classList.toggle('act-form', n === 2);
+    cuerpo.scrollTop = 0;
+    if (!sinFoco) (n === 1 ? pasoBox : cabBox).focus({ preventScroll: true });
+    pinta();
+  }
+  /* what keeps the season from being saved: { m: what is missing, c: the field (or the part) where it is } or null */
+  function problema() {
+    if (paso === 1) return { m: 'Elige qué hace esta estación.', c: null };
+    const filaI = (i, k) => { const f = rows.querySelectorAll('.rep-row')[i]; return f ? f.querySelectorAll('input')[k] : null; }, t = d.tipo || '', ctl = (b, q) => b.querySelector(q) || b;
+    if (pjId + '--' + Number(d.anio) + '-' + Number(d.est) !== origId && S.av[pjId + '--' + Number(d.anio) + '-' + Number(d.est)]) return { m: pj.nombre + ' ya tiene una actividad en ' + sname(d.anio, d.est) + '.', c: cuando_ };
+    if (t === 'Estudio: textos') return { m: 'Elige una summa o un tractatus de la biblioteca.', c: estudio };
+    const b = d.libro && (conFuera('li')[d.libro] || libroAliado(d.libro));
+    if (t === 'Estudio: summa' && b && agotada(b)) return { m: '«' + b.n + '» es de nivel ' + b.nivel + ' y ' + pj.nombre + ' ya tiene ' + b.tema + ' a ' + traitLevel(base, b.tema).lv + ': elige otro libro.', c: estudio };
+    if (t === 'Estudio: tractatus' && b && tratadoLeido(Object.assign({ _id: d.libro }, b))) return { m: '«' + b.n + '» ya lo ha estudiado ' + pj.nombre + ', y un tractatus solo se lee una vez: elige otro.', c: estudio };
+    const o = otraXp(d);
+    if (o && !pr && !o.tipo && !String(o.actividad || '').trim()) return { m: 'Di qué actividad es: de ella sale la experiencia.', c: otrasBox.querySelectorAll('.otra-row')[d.otras.indexOf(o)].querySelector('select') };
+    if (d.avent && !deMano()) return { m: 'Escribe el nombre de la aventura, o elige «No».', c: avisoAv.querySelector('input[aria-label="Nombre de la aventura"]') };
+    if (d.avent && pr && pr.mano && !numv(d.avent.px)) return { m: 'Di cuántos PX dio la aventura.', c: avisoAv.querySelector('input[aria-label="PX que dio la aventura"]') };
+    const e1 = act.collect(); if (e1.error) return { m: e1.error, c: act.box };
+    const e2 = lab.collect('', d.anio, d.est); if (e2.error) return { m: e2.error, c: lab.box };
+    const e3 = mejora.collect(); if (e3.error) return { m: e3.error, c: mejora.box };
+    const con = d.reparto.map((r, i) => [r, i]).filter(([r]) => String(r.r || '').trim());
+    if (t === 'Estudio: vis' && !ajena() && !con.some(([r]) => numv(r._in) > 0)) {
+      if (!(d.visEst && d.visEst.arte)) return { m: 'Elige el Arte que estudia.', c: ctl(estudio, 'select') };
+      if (String(d.visEst.dado).trim() === '') return { m: 'Tira el dado de estrés y escríbelo.', c: ctl(estudio, 'input[aria-label="Dado de estrés"]') };
+    }
+    if (t === 'Práctica' && !ajena() && d.practica === 'hechizo' && !d.hechPrac) return { m: 'Elige el hechizo que domina.', c: estudio.querySelectorAll('select')[1] || estudio };
+    const sin = con.find(([r]) => r._in === '' || r._in == null || !isFinite(Number(r._in)));
+    if (sin) return { m: 'Faltan los PX de «' + String(sin[0].r).trim() + '».', c: filaI(sin[1], 1) };
+    if (pr && S.owner !== true) {
+      const vale = new Set((pr.hab || []).map(tkey)), mal = pr.hab && pr.hab.length ? con.find(([r]) => !vale.has(tkey(r.r))) : null, suma = con.filter(([r]) => !r.ind).reduce((s, [r]) => s + numv(r._in), 0);
+      if (mal) return { m: 'La partida no deja subir ' + mal[0].r + '.', c: filaI(mal[1], 0) };
+      if (suma > numv(pr.px)) return { m: 'La partida da ' + pr.px + ' px y has repartido ' + fmt(suma) + '.', c: rows };
+    }
+    if (!varias() && new Set(con.filter(([r]) => !r.corr && !r.ind && !r.rut && !r.auto && !r.ahora && effPx(r)).map(([r]) => clave(r.r))).size > 1) return { m: 'Esta actividad da sus PX a un único rasgo: deja una sola fila.', c: rows };
+    if (t === 'Copiar un libro' && !con.length && !String(d.actividad || '').trim()) return { m: 'Escribe en la descripción qué libro copia.', c: actI };
+    if (!/^(Escribir|Copiar) un libro$/.test(tipoXp()) && !con.some(([r]) => !r.corr && tkey(r.r) !== 'informidad' && effPx(r) > 0)) {
+      const i = Math.max(0, d.reparto.findIndex(r => !deSuyo(r))), r = d.reparto[i];
+      return r && String(r.r || '').trim() ? { m: 'Escribe los PX de «' + String(r.r).trim() + '».', c: filaI(i, 1) } : { m: 'Elige el arte o habilidad que recibe los ' + (r && numv(r._in) ? fmt(numv(r._in)) + ' ' : '') + 'PX.', c: filaI(i, 0) };
+    }
+    return null;
+  }
+  /* takes the player to what is missing: opens the part that holds it and writes the error by the field */
+  function lleva(p) {
+    if (!p) return;
+    if (paso === 1) { pasoBox.focus(); return; }
+    if (p.c === cuando_) cuando_.hidden = false;
+    for (let x = p.c && p.c.closest && p.c.closest('details'); x; x = x.parentElement && x.parentElement.closest('details')) x.open = true;
+    falta(p.c, p.m);
+  }
+  /* the description, from what has been chosen (while the player does not write another) */
+  function ponDesc(ac, lw) {
+    if (!descSola || document.activeElement === actI || (String(d.actividad || '').trim() && d.actividad !== descAuto)) return;
+    const t = d.tipo || '', f = d.reparto.find(r => String(r.r || '').trim() && !deSuyo(r)), r = f ? String(f.r).trim() : '', o = ac.out || {}, L = lw.lab, quien = id => (S.pj[id] || {}).nombre || '';
+    const txt = t === 'Exposición' ? (r ? 'Exposición a ' + r : '') : t === 'Práctica' ? (d.practica !== 'hechizo' && r ? 'Practicar ' + r : '')
+      : o.apr ? 'Aprender ' + (o.apr.que === 'hech' ? o.apr.hechizos.join(', ') : o.apr.tema) + ' de ' + quien(o.apr.maestro) : o.ense ? 'Enseñar ' + (o.ense.que === 'hech' ? o.ense.hechizos.map(s => s.n).join(', ') : o.ense.tema) + (o.ense.alumno ? ' a ' + quien(o.ense.alumno) : '')
+      : o.entr ? 'Entrenarse en ' + o.entr.tema + ' con ' + quien(o.entr.maestro) : o.ent ? 'Entrenar ' + o.ent.tema + (o.ent.alumno ? ' a ' + quien(o.ent.alumno) : '')
+      : o.esc ? '«' + o.esc.n + '»' : o.obj ? '«' + o.obj.n + '»' : o.ca ? o.ca.con : L && L.hechizo ? '«' + L.hechizo.n + '»' : L && L.hechizos ? L.hechizos.join(', ') : L && L.nombre ? L.nombre : '';
+    if (txt === d.actividad || (!txt && !descAuto)) return;
+    d.actividad = txt; actI.value = txt; descAuto = txt;
+  }
+  let guardando = false, espera = 0;
+  function pinta() {
+    if (!save.isConnected) return;
+    const tit = pj.nombre + ' · ' + sname(d.anio, d.est);
+    if (titulo.textContent !== tit) titulo.textContent = tit;
+    const p = problema(), ac = paso === 2 ? act.collect() : {}, lw = paso === 2 ? lab.collect('', d.anio, d.est) : {};
+    if (paso === 2) ponDesc(ac, lw);
+    rutDet.hidden = rutina.box.hidden;
+    plegadas.forEach(x => x.pon());
+    const lib = contabilidad() === 'ninguna' ? 0 : ((ac.out && ac.out.esc && ac.out.esc.fin ? 1 : 0) + (d.tipo === 'Copiar un libro' ? numv(d.copias == null ? 1 : d.copias) : 0)) * LIBRAS_LIBRO;
+    const res = paso === 1 ? '' : resumenTxt(base, d.reparto.filter(r => String(r.r || '').trim()).map(r => ({ r: r.r, px: effPx(r) })), { lab: lw.lab, act: ac.out, libras: lib,
+      vis: d.tipo === 'Estudio: vis' && !d.signif && d.visEst && d.visEst.arte ? { arte: d.visEst.arte, peones: Math.max(1, Math.ceil(traitLevel(base, d.visEst.arte).lv / 5)) } : null });
+    if (pieTxt.textContent !== res) pieTxt.textContent = res;
+    reqPx.hidden = /^(Escribir|Copiar) un libro$/.test(tipoXp());
+    pieTxt.hidden = !res;
+    pieFalta.hidden = !p;
+    if (p) pieFalta.textContent = (paso === 1 ? '' : 'Falta algo: ') + p.m;
+    save.title = p ? p.m : '';
+    if (!guardando) save.disabled = !!p;
+  }
+  alCambiar = () => { if (!espera) espera = setTimeout(() => { espera = 0; pinta(); }, 60); };
+  ['input', 'change', 'click'].forEach(ev => tarjeta_.addEventListener(ev, alCambiar));
+  // (the panels that finish drawing later: the rules of the laboratory, the cards of a book)
+  [estudio, rutina.box].forEach(b => new MutationObserver(alCambiar).observe(b, { childList: true, subtree: true }));
+  aPaso(paso, true);
+  setTimeout(() => { if (save.isConnected) (paso === 1 ? pasoBox : cabBox).focus({ preventScroll: true }); }, 40);
   save.addEventListener('click', async () => {
+    { const p = problema(); if (p) { lleva(p); pinta(); return; } }
     { const r0 = d.reparto.find(x => !x.corr && String(x.r || '').trim()); d.reparto.forEach(x => { if (x.corr && !String(x.r || '').trim() && r0) x.r = r0.r; }); }
     const out = { pj: pjId, anio: Number(d.anio), est: Number(d.est), tipo: d.tipo || '', actividad: String(d.actividad || '').trim(), nota: String(d.nota || '').trim(), reparto: [] };
     for (const r of d.reparto) {
@@ -1014,7 +1157,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (mj.error) { toast(mj.error); return; }
     if (mj.mej) out.mej = mj.mej;
     if (!out.reparto.length && !out.actividad && !out.lab && !Object.keys(ac.out).length) { toast('Añade al menos un arte o habilidad con sus PX, o describe la actividad.'); return; }
-    if (!varias() && new Set(out.reparto.filter(r => !r.corr && !r.ind && !r.rut).map(r => clave(r.r))).size > 1) { toast('Solo las aventuras reparten PX entre varias Habilidades: esta actividad los da a un único rasgo. Deja una sola fila.'); return; }
+    if (!varias() && new Set(out.reparto.filter(r => !r.corr && !r.ind && !r.rut && !r.auto && !r.ahora).map(r => clave(r.r))).size > 1) { toast('Solo las aventuras reparten PX entre varias Habilidades: esta actividad los da a un único rasgo. Deja una sola fila.'); return; }
     // every activity shares out its px (the +1 of the correspondence does not count; only writing or copying a book gives none to the character)
     if (!/^(Escribir|Copiar) un libro$/.test(otraXp(d) && !pr ? tipoXp() : out.tipo) && !out.reparto.some(r => !r.corr && r.r !== 'Informidad' && numv(r.px) > 0)) { toast('Reparte los PX de la actividad: añade al menos un arte o habilidad con sus PX.'); return; }
     // the spells this season's work gives reach the sheet when the season has passed: until then they wait in the entry («dif»), and «Pasar a…» puts them on
@@ -1027,15 +1170,15 @@ function openXpEditor(pjId, anio, est, pre) {
     if (ac.uso) {
       let uso = ac.uso.v;
       if (!uso) {
-        save.disabled = true;
+        guardando = save.disabled = true;
         uso = await preguntaUso(ac.uso.que, pj.nombre);
-        save.disabled = false;
+        guardando = save.disabled = false;
         if (!uso) return;
         d[ac.uso.k].uso = uso;
       }
       out[ac.uso.k] = Object.assign({}, out[ac.uso.k], { uso: uso });
     }
-    save.disabled = true;
+    guardando = save.disabled = true;
     // moved to another season: the new entry and the removal of the old one go in one request, never half of it
     let local = [], visDoc = null, visRef = null, visBorra = null, visDoc2 = null, visRef2 = null, visBorra2 = null, tesDoc = null, tesRef = null, tesBorra = null, extra = [];
     const ok = await dbWrite(() => {
@@ -1077,7 +1220,7 @@ function openXpEditor(pjId, anio, est, pre) {
       if (existing && id !== origId) local = local.concat(recalcAlumnos(b, tIds, Number(existing.anio), Number(existing.est), cambios));
       return b.commit();
     }, 'Actividad guardada: ' + sname(out.anio, out.est));
-    save.disabled = false;
+    guardando = save.disabled = false;
     if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); if (visDoc) localPut('vis', visRef.id, visDoc); if (visBorra) localDel('vis', visBorra); if (visDoc2) localPut('vis', visRef2.id, visDoc2); if (visBorra2) localDel('vis', visBorra2); if (tesDoc) localPut('tes', tesRef.id, tesDoc); if (tesBorra) localDel('tes', tesBorra); applyLocal(local); aplicaExtra(extra); close(); aplicaRutinas(pjId); }
   });
 }
