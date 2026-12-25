@@ -51,6 +51,7 @@ const ACT_TIPOS = [
   ['Laboratorio: aprender de textos', 'exposición: 2 px en algo relacionado.'],
   ['Laboratorio: inventar un hechizo', 'exposición: 2 px en algo relacionado.'],
   ['Laboratorio: descifrar un texto', 'exposición: 2 px en algo relacionado.'],
+  ['Laboratorio: crear o montar un laboratorio', 'exposición: 2 px en algo relacionado. Dos estaciones: tres libras la primera y dos la segunda.'],
   ['Laboratorio: mejorar el laboratorio', 'exposición: 2 px en algo relacionado.'],
   ['Laboratorio: crear un objeto mágico', 'exposición: 2 px en algo relacionado.'],
   ['Laboratorio: fijar una Conexión Arcana', 'exposición: 2 px en algo relacionado. Una estación y un peón de vis de Vim.'],

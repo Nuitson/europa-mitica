@@ -53,12 +53,14 @@ function mejoraBox(d, pj, pjId, origId, c) {
   const ex = origId ? S.av[origId] : null;
   const prev = ex && ex.mej ? ex.mej : null;
   // el laboratorio tal como estaba antes de esta estación
-  const labId = prev ? prev.lab : labDeDueno(pjId);
+  // (a guest of another covenant can improve one of its laboratories: c.labEn, invitado.js)
+  let labId = '';
+  const ponLab = () => { const k = c.labEn && c.labEn.al ? c.labEn.lab || '' : prev && !ex.labEn ? prev.lab : labDeDueno(pjId); if (labId && k !== labId) { m.pon = []; m.quita = []; m.perf = false; m.adu = null; } labId = k; };
   // (an improvement of a season still to come has not touched the laboratory: the earlier ones that wait are applied on top, in order, as they will be)
   const antes = () => {
     const L0 = S.lab[labId];
     if (!L0) return null;
-    let L = Object.assign({}, clon(L0), prev && !(ex && ex.mejPend) ? clon(prev.antes) : {});
+    let L = Object.assign({}, clon(L0), prev && prev.lab === labId && !(ex && ex.mejPend) ? clon(prev.antes) : {});
     const D = labData(), hasta = skey(numv(d.anio), numv(d.est));
     if (D) entriesOf(pjId).filter(e => e._id !== origId && e.mejPend && e.mej && e.mej.lab === labId && skey(Number(e.anio), Number(e.est)) < hasta)
       .sort((x, y) => skey(Number(x.anio), Number(x.est)) - skey(Number(y.anio), Number(y.est))).forEach(e => { L = aplica(L, e.mej, habLevel(c, 'Teoría Mágica'), D).lab; });
@@ -77,6 +79,7 @@ function mejoraBox(d, pj, pjId, origId, c) {
     return !!(ult && (ult.mej[op] || []).some(x => x.n === n && !x.hecha));
   };
   function draw() {
+    ponLab();
     box.innerHTML = '';
     box.hidden = d.tipo !== TIPO;
     if (box.hidden) return;

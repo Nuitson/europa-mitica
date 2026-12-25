@@ -3,7 +3,8 @@
      Resistencia Mágica (el nivel del Aegis, f.aegis de su hoja). Se enseña en «Efectos en juego» y en «Resistencia Mágica» de la ficha.
    - Biblioteca: con la casilla «Biblioteca», sus libros y textos se ofrecen en las estaciones (bibaliada.js, bibVisitas).
    - Laboratorio: con la casilla «Laboratorio», si no tiene el suyo, usa el mejor de los laboratorios vacíos de esa alianza (los de su hoja,
-     «Construcciones», filas «lab:id» sin dueño) para sus Totales de Laboratorio (labPrestado, rules.js).
+     «Construcciones», filas «lab:id» sin dueño) para sus Totales de Laboratorio (labPrestado, rules.js), con el aura de allí. En cada
+     estación se elige en cuál trabaja (invitado.js): avance.labEn = { al, alN, lab, n }, que llega al cálculo como c.labEn (labElegido).
    Solo depende de state.js: lo importan las reglas sin ciclos. */
 import { S } from './state.js';
 
@@ -20,20 +21,42 @@ function aegisAfecta(pid) {
 function bibVisitas(pid) {
   return ids().filter(id => (pid ? marca(id, pid).bib : Object.values(S.al[id].inter || {}).some(x => x && x.bib))).map(id => ({ _id: id, n: S.al[id].n || '' }));
 }
+/* the covenant where the character is a guest: { id, n, lab: has access to its laboratories }, or null */
+function invitadoEn(pid) {
+  const id = pid ? ids().find(x => marca(x, pid).visita) : null;
+  return id ? { id: id, n: S.al[id].n || 'otra alianza', lab: !!marca(id, pid).lab } : null;
+}
+/* the laboratories of another covenant: the rows «lab:id» of its Build Points (rec.pc; in old sheets, ficha.pc) */
+function labsDe(id) {
+  const d = S.al[id] || {}, vistos = new Set();
+  return ((d.rec || {}).pc || []).concat((d.ficha || {}).pc || []).map(r => String((r && r[3]) || '')).filter(x => x.startsWith('lab:')).map(x => x.slice(4))
+    .filter(k => S.lab && S.lab[k] && !vistos.has(k) && vistos.add(k)).map(k => Object.assign({}, S.lab[k], { _id: k }));
+}
+/* the aura of another covenant: the last year of its history, else its own level, else 3 («Alianzas», p. 115) */
+function auraDe(id) {
+  const d = S.al[id] || {}, H = d.ficha && d.ficha.aura && d.ficha.aura.hist, vale = v => v !== '' && v != null && isFinite(Number(v));
+  if (Array.isArray(H) && H.length) {
+    const r = H.slice().sort((x, y) => (Number(x.a) || 0) - (Number(y.a) || 0))[H.length - 1], v = r.act !== '' && r.act != null ? r.act : r.base;
+    if (vale(v)) return Number(v);
+  }
+  return vale(d.aura) ? Number(d.aura) : 3;
+}
+/* the laboratory chosen for a season (labEn): with the covenant it is in; one with no laboratory still works in that covenant's aura */
+function labElegido(en) {
+  const l = en.lab && S.lab ? S.lab[en.lab] : null;
+  return Object.assign({}, l || {}, { _id: en.lab || '', al: en.al, visita: (S.al[en.al] || {}).n || en.alN || 'otra alianza' });
+}
 /* the best vacant laboratory of the covenants where the character has access to the laboratories (with the name of the covenant in .visita) */
 function labPrestado(pid) {
   if (!pid) return null;
   let mejor = null, q = -1e9;
   ids().filter(id => marca(id, pid).lab).forEach(id => {
-    ((S.al[id].ficha || {}).pc || []).forEach(r => {
-      const ref = String((r && r[3]) || '');
-      if (!ref.startsWith('lab:')) return;
-      const l = S.lab && S.lab[ref.slice(4)];
-      if (!l || l.dueno) return;
+    labsDe(id).forEach(l => {
+      if (l.dueno) return;
       const cal = Number(l.calc && l.calc.car && l.calc.car['Calidad General']) || 0;
-      if (cal > q) { q = cal; mejor = Object.assign({ _id: ref.slice(4), visita: S.al[id].n || 'otra alianza' }, l); }
+      if (cal > q) { q = cal; mejor = Object.assign({}, l, { al: id, visita: S.al[id].n || 'otra alianza' }); }
     });
   });
   return mejor;
 }
-export { aegisAfecta, bibVisitas, labPrestado, nivelDe };
+export { aegisAfecta, auraDe, bibVisitas, invitadoEn, labElegido, labPrestado, labsDe, nivelDe };

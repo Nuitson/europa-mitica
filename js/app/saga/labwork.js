@@ -306,7 +306,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       if (sagaAura() <= 0) av.push('Hace falta un aura mágica: la vis se extrae del ambiente mágico.');
       if (!pe) av.push('Con un Total de Laboratorio de ' + LT.total + ' no extrae ningún peón.');
       sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de Creo Vim: ' + labTxt(LT) + '. Extrae ' + pe + (pe === 1 ? ' peón' : ' peones') + ' de vis Vim (uno por cada diez puntos o fracción).' }));
-      sum.appendChild(aviso(av) || okLine('Al guardar, ' + (pe === 1 ? 'el peón entra' : 'los ' + pe + ' peones entran') + ' en la reserva de vis (Vim).'));
+      sum.appendChild(aviso(av) || okLine('Al guardar, ' + (pe === 1 ? 'el peón entra' : 'los ' + pe + ' peones entran') + ' en la reserva de vis (Vim)' + (base.serv ? ' de ' + base.serv : '') + '.'));
     };
   }
 

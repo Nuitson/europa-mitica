@@ -284,7 +284,7 @@ function viewInteracciones(content, c, f, guarda, propia) {
       h('tbody', null, J.map(([id, p]) => h('tr', null, [h('td', null, h('a', { href: '#pj--' + id, class: 'inter-pj' }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre })])), h('td', { text: p.tipo || '' })].concat(COLS.map(([k, t]) => celda(id, p, k, t))))))])));
     // what each box does (visitas.js)
     const ayuda = [['Aegis', 'Marcado, el Aegis de esta alianza no le afecta. Sin marcar y de visita, le afecta: sus hechizos tienen que penetrarlo (lo ve en su ficha, en «Efectos en juego» y «Resistencia Mágica»).'],
-      ['Biblioteca', 'Puede estudiar en las estaciones los libros y textos de laboratorio de esta alianza.'], ['Laboratorio', 'Si no tiene el suyo, usa el mejor de los laboratorios vacíos de esta alianza en sus Totales de Laboratorio.']];
+      ['Biblioteca', 'Puede estudiar en las estaciones los libros y textos de laboratorio de esta alianza.'], ['Laboratorio', 'Puede trabajar en los laboratorios de esta alianza, con su aura: cuál, se elige en la actividad de cada estación. Si no se elige y no tiene el suyo, usa el mejor de los vacíos.']];
     content.appendChild(h('ul', { class: 'fh inter-ayuda' }, ayuda.map(([t, x]) => h('li', null, [h('b', { text: t + ': ' }), x]))));
     if (master) content.appendChild(h('p', { class: 'fh', text: 'Un personaje solo puede estar de visita en una alianza. Todo esto pide la visita (solo tú, como máster, puedes darlo sin ella); al quitar la visita se quita también lo marcado.' }));
   }

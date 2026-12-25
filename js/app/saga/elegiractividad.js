@@ -3,6 +3,8 @@
    apartados plegados de la ventana y el resumen del pie. No guarda nada ni cambia reglas: el tipo guardado sigue siendo el
    de ACT_TIPOS, y un tipo nuevo de esa lista sale solo, con su nombre. */
 import { artOf, fmt, h } from '../base.js';
+import { invitadoEn, labsDe } from './visitas.js';
+import { sirve } from './servicio.js';
 import { ACT_OCULTOS, ACT_TIPOS } from './state.js';
 import { abLvl, artLvl, clone, entriesOf, labDe, numv, reservaVis, sagaAura, skey, sname, traitLevel } from './rules.js';
 
@@ -49,6 +51,7 @@ function situacion(x) {
   const L = x.libros(), T = x.lab.hay(), A = x.act.hay(), R = reservaVis().arte;
   const vis = Object.keys(R).filter(a => artOf(a) && numv(R[a]) >= Math.max(1, Math.ceil(traitLevel(x.base, a).lv / 5)));
   const nLib = [L.sumas.length ? n_(L.sumas.length, 'summa', 'summae') : '', L.tratL.length ? n_(L.tratL.length, 'tractatus', 'tractatus') : ''].filter(Boolean).join(' y ');
+  const inv = invitadoEn(x.pjId), nInv = inv && inv.lab ? labsDe(inv.id).length : 0;   // (a guest can improve one of that covenant)
   return {
     'Estudio: textos': nLib ? { hay: nLib + ' que le sirven' } : { no: 'La biblioteca no tiene ningún libro que le sirva.' },
     'Estudio: vis': { hay: 'Aura ' + sagaAura() + '. ' + (vis.length ? 'Hay vis bastante de ' + (vis.length > 4 ? vis.length + ' Artes' : vis.join(', ')) : 'No hay vis bastante en la reserva: solo con un significato') },
@@ -63,8 +66,8 @@ function situacion(x) {
     'Laboratorio: inventar un hechizo': { hay: T.proyectos ? n_(T.proyectos, 'proyecto', 'proyectos') + ' a medias' : 'Uno nuevo' },
     'Laboratorio: descifrar un texto': T.cifrados ? { hay: n_(T.cifrados, 'texto cifrado', 'textos cifrados') } : { no: 'No hay notas cifradas de otro mago por descifrar.' },
     'Traducir textos de laboratorio': T.traducibles ? { hay: n_(T.traducibles, 'texto', 'textos') + ' por pasar al latín' } : { no: 'Todos los textos de la biblioteca están ya en latín.' },
-    'Laboratorio: mejorar el laboratorio': labDe(x.pjId) ? { hay: '«' + (labDe(x.pjId).n || 'Laboratorio') + '»' } : { no: 'No tiene laboratorio asignado: créalo o elígelo en su pestaña Laboratorio.' },
-    'Laboratorio: fijar una Conexión Arcana': { hay: 'Gasta un peón de Vim; hay ' + Math.max(0, numv(R.Vim)) },
+    'Laboratorio: mejorar el laboratorio': labDe(x.pjId) ? { hay: '«' + (labDe(x.pjId).n || 'Laboratorio') + '»' } : nInv ? { hay: n_(nInv, 'laboratorio', 'laboratorios') + ' en ' + inv.n } : { no: 'No tiene laboratorio asignado: créalo o elígelo en su pestaña Laboratorio.' },
+    'Laboratorio: fijar una Conexión Arcana': { hay: x.serv && x.serv.pg ? 'Gasta un peón de Vim de ' + x.serv.pgN : 'Gasta un peón de Vim; hay ' + Math.max(0, numv(R.Vim)) },
     'Escribir un libro': A.escribe ? {} : { no: 'Hace falta 5 en un Arte o 2 en una Habilidad, y 5 en un idioma.' }
   };
 }
@@ -80,6 +83,7 @@ function gruposActividad(x) {
   const S_ = situacion(x), G = new Map(GRUPOS.map(g => [g, []])), act = tarjetaDe(x.actual);
   [...new Set(ACT_TIPOS.map(t => tarjetaDe(t[0])))].forEach(t => {
     if (ACT_OCULTOS.includes(t) && t !== act) return;
+    if (x.serv && !sirve(t)) return;   // (at the service of a covenant: not what is only for himself)
     if (!x.mago && t !== act && (t === 'Estudio: vis' || esLab(t))) return;
     const f = fichaDe(t), s = S_[t] || {};
     G.get(f[0]).push(tarjeta({ v: t, n: f[1], da: f[2], hay: s.hay || (t === act && s.no) || '', no: t === act ? '' : s.no, puesta: t === act, clic: () => x.elige(t) }));
@@ -117,7 +121,7 @@ function seguirCon(x, anio, est) {
       ['n', 'mat', 'tam', 'cap', 'tal', 'fym', 'sim', 'otros', 'clase', 'base', 'cob', 'st', 'tec', 'forma', 'nivel', 'efecto'].forEach(k => { if (o[k] != null) w[k] = clone(o[k]); });
       p = { obj: w, reparto: expo }; que = '«' + o.n + '»' + (o.prep ? ': ya preparado, falta su efecto' : ': lleva ' + o.acumulado + ' de ' + o.nivel + ' puntos');
     }
-  } else if (t === 'Laboratorio: mejorar el laboratorio' || t === 'Laboratorio: extraer vis' || t === 'Laboratorio') p = { reparto: expo, actividad: t === 'Laboratorio' ? u.actividad : '' };
+  } else if (u.mon ? u.mon.fase === 1 : t === 'Laboratorio: mejorar el laboratorio' || t === 'Laboratorio: extraer vis' || t === 'Laboratorio') p = { reparto: expo, actividad: t === 'Laboratorio' ? u.actividad : '' };
   else if (t === 'Copiar un libro' || t === 'Otro') p = { actividad: u.actividad || '' };
   if (!p) return null;
   return { n: 'Seguir con lo de ' + sname(Number(u.anio), Number(u.est)), da: nombreTipo(t), hay: que, pre: Object.assign({ tipo: t }, p) };
@@ -133,7 +137,7 @@ function pliega(titulo, nodos, estado, nada) {
   return el;
 }
 
-/* the foot's line: what the season gives and costs. filas: [{ r, px }]; o: what the panels would keep ({ lab, act, vis, libras }) */
+/* the foot's line: what the season gives and costs. filas: [{ r, px }]; o: what the panels would keep ({ lab, act, mon, vis }) */
 function resumenTxt(base, filas, o) {
   const suma = new Map();
   filas.forEach(f => { const k = artOf(f.r) || String(f.r).trim(); suma.set(k, (suma.get(k) || 0) + numv(f.px)); });

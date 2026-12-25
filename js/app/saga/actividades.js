@@ -173,6 +173,7 @@ async function cambiaUso(aid, uso) {
 }
 
 function actividadPanel(d, pj, pjId, base, origId, hooks) {
+  const deServ = () => (d.serv ? ' de ' + d.serv.n : '');   // (whom it is made for: servicio.js)
   const box = h('div', { class: 'lab-box' });
   let tipo = '';
   const a = () => Number(d.anio), e = () => Number(d.est);
@@ -364,7 +365,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     const res = h('div', { 'aria-live': 'polite' });
     const upd = () => {
       const r = calcEsc();
-      res.replaceChildren(...r.lin.map(fh), warn(r.av) || okLine(r.fin ? 'Lo termina esta estación: al guardar, «' + (String(w.n || '').trim() || (w.tipo === 'Summa' ? 'Summa' : 'Tractatus') + ' de ' + r.tema) + '» entra en la biblioteca.' : 'Faltan ' + (r.total - r.acumulado) + ' puntos: sigue en otra estación («Continuar» en este mismo tipo de actividad).'));
+      res.replaceChildren(...r.lin.map(fh), warn(r.av) || okLine(r.fin ? 'Lo termina esta estación: al guardar, «' + (String(w.n || '').trim() || (w.tipo === 'Summa' ? 'Summa' : 'Tractatus') + ' de ' + r.tema) + '» entra en la biblioteca' + deServ() + '.' : 'Faltan ' + (r.total - r.acumulado) + ' puntos: sigue en otra estación («Continuar» en este mismo tipo de actividad).'));
     };
     box.appendChild(field('Qué escribe', sel([['Summa', 'Una summa'], ['Tractatus', 'Un tractatus']], w.tipo, v => { w.tipo = v; w.proyecto = ''; draw(tipo); })));
     if (w.tipo === 'Summa' && (abiertos.length || P2.has(w.proyecto))) box.appendChild(field('Libro', sel([['', 'Un libro nuevo']].concat(abiertos.concat(P2.get(w.proyecto) && P2.get(w.proyecto).fin ? [P2.get(w.proyecto)] : []).map(p => [p.proyecto, 'Continuar «' + p.n + '» · lleva ' + p.acc + ' de ' + p.total])), w.proyecto, v => { w.proyecto = v; draw(tipo); })));
@@ -384,9 +385,9 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     if (!esMago(pj)) box.appendChild(h('p', { class: 'note', text: 'Fijar una Conexión Arcana es trabajo de laboratorio de un magus.' }));
     box.appendChild(h('div', { class: 'fld-row' }, [field('Con quién o con qué', inp(w.con, v => { w.con = v; }, { placeholder: 'El barón de Ayerbe, la fuente del Moncayo…' }), null, 'w2 req'),
       field('La conexión', inp(w.obj, v => { w.obj = v; }, { placeholder: 'Un mechón de pelo, una piedra del lugar…' }), null, 'w2')]));
-    box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.vis ? true : null, onchange: ev => { w.vis = ev.target.checked; } }), h('span', { text: 'Gastar un peón de vis de Vim de la reserva de la alianza' })]));
+    box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.vis ? true : null, onchange: ev => { w.vis = ev.target.checked; } }), h('span', { text: 'Gastar un peón de vis de Vim de la reserva de ' + (d.serv ? d.serv.pgN : 'la alianza') })]));
     const pasada = skey(a(), e()) < skey(...curSeason());
-    box.appendChild(fh(pasada ? 'Esta estación ya ha pasado: al guardar, la conexión entra en la armería.' : 'Cuando la estación termine (al pasar a la siguiente), la conexión entra en la armería como imperecedera.'));
+    box.appendChild(fh(pasada ? 'Esta estación ya ha pasado: al guardar, la conexión ' + (d.serv ? 'es para' + deServ().slice(3) : 'entra en la armería') + '.' : 'Cuando la estación termine (al pasar a la siguiente), la conexión ' + (d.serv ? 'es para' + deServ().slice(3) : 'entra en la armería') + ' como imperecedera.'));
     if (w.uso) box.appendChild(field('En la armería', sel(USOS, w.uso, v => { w.uso = v; }), usoTxt(pj.nombre)));
     else box.appendChild(fh('Al guardar se pregunta si es de uso común o secreto.'));
     box.appendChild(h('details', {}, [h('summary', { text: 'Fijar una Conexión Arcana' }), fh(CA_TXT)]));
@@ -517,7 +518,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       const g = r && r.gasto, a0 = g && Object.keys(g)[0];
       if (!g || !g[a0]) return;
       const n = g[a0], hay = r.prep ? [] : [artOf(r.x.forma), artOf(r.x.tec)];
-      visBox.appendChild(h('div', { class: 'fld-row ob-vis' }, [h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.gastar ? true : null, onchange: ev => { w.gastar = ev.target.checked; } }), h('span', { text: 'Gastar ' + n + (n === 1 ? ' peón' : ' peones') + ' de vis' + (hay.length ? '' : ' de ' + a0) + ' de la reserva de la alianza' })]),
+      visBox.appendChild(h('div', { class: 'fld-row ob-vis' }, [h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.gastar ? true : null, onchange: ev => { w.gastar = ev.target.checked; } }), h('span', { text: 'Gastar ' + n + (n === 1 ? ' peón' : ' peones') + ' de vis' + (hay.length ? '' : ' de ' + a0) + ' de la reserva de ' + (d.serv ? d.serv.pgN : 'la alianza') })]),
         hay.length ? sel(hay.map(x => [x, 'de ' + x]), a0, v => { w.visArte = v; }, { 'aria-label': 'De qué Arte es la vis' }) : null].filter(Boolean)));
     }
     let visAntes = null;
@@ -535,7 +536,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       }
       const lt = 'Total de Laboratorio de ' + tefo(r.x) + ': ' + r.partes.map(([t, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + t + ' ' + Math.abs(v)).join('') + ' = ' + r.LT + '.';
       const visT = sigue ? ' El vis se gastó en la primera estación.' : ' Vis: ' + peones + ' de ' + r.x.tec + ' o ' + r.x.forma + '.';
-      const entra = 'el objeto entra en la armería. Al guardar se pregunta si es de uso común o secreto.';
+      const entra = d.serv ? 'el objeto es para' + deServ().slice(3) + '.' : 'el objeto entra en la armería. Al guardar se pregunta si es de uso común o secreto.';
       if (enc === 'cargas') { res.replaceChildren(fh(lt + ' Supera al nivel (' + r.nivel + ') en ' + Math.max(0, r.LT - r.nivel) + ': una carga por cada 5 puntos o fracción. Sin vis.'), mx, warn(r.av) || h('div', null, [okLine(r.cargas + (r.cargas === 1 ? ' carga' : ' cargas') + ', esta estación: ' + cuando + ', ' + entra), piezas(r)])); return; }
       res.replaceChildren(fh(lt + (enc === 'menor' ? visT : ' Menos el nivel ' + r.nivel + ' = ' + r.pts + ' puntos esta estación' + (r.cur && r.cur.empezado ? ' (llevaba ' + r.cur.acc + ')' : '') + '.' + visT)),
         enc === 'menor' ? '' : barraNiveles(Math.min(r.acc, r.nivel), r.nivel, 'Puntos del encantamiento'), mx,
@@ -681,17 +682,17 @@ function entregasPendientes(a, e) {
   const out = [], vis = Object.values(conFuera('vis'));
   porEntregar(a, e).forEach(([k, x]) => {
     const pj = S.pj[x.pj]; if (!pj) return;
-    const docs = [], txt = [];
+    const docs = [], txt = [], aqui = !(x.serv && x.serv.al), paga = !(x.serv && x.serv.pg);   // (for another covenant, or paid by it: servicio.js)
     let pide = null;   // an object nobody has said of whether it is for common use: asked in the window of the season (estacion.js)
-    if (x.esc && x.esc.fin && !conFuera('li')['esc-' + k]) { docs.push(['libros', 'li', 'esc-' + k, libroDe(pj, k, x)]); txt.push('libro «' + (x.esc.n || '') + '»'); }
-    if (x.obj && x.obj.fin && !conFuera('arm')['obj-' + k]) { docs.push(['armeria', 'arm', 'obj-' + k, y => objetoDe(pj, k, y)]); txt.push('objeto «' + (x.obj.n || '') + '»'); if (!x.obj.uso) pide = pj.nombre; }
-    if (x.obj && x.obj.gasto && !conFuera('vis')['obj-' + k]) { docs.push(['vis', 'vis', 'obj-' + k, visObjDe(pj, k, x)]); txt.push('gasta ' + Object.entries(x.obj.gasto).map(([a1, n]) => n + ' de vis de ' + a1).join(', ') + (x.obj.fin ? '' : ' en un objeto')); }
-    if (x.ca && x.ca.vis && !conFuera('vis')['ca-' + k]) { docs.push(['vis', 'vis', 'ca-' + k, visCaDe(pj, k, x)]); txt.push('1 peón de Vim de la Conexión Arcana'); }
+    if (aqui && x.esc && x.esc.fin && !conFuera('li')['esc-' + k]) { docs.push(['libros', 'li', 'esc-' + k, libroDe(pj, k, x)]); txt.push('libro «' + (x.esc.n || '') + '»'); }
+    if (aqui && x.obj && x.obj.fin && !conFuera('arm')['obj-' + k]) { docs.push(['armeria', 'arm', 'obj-' + k, y => objetoDe(pj, k, y)]); txt.push('objeto «' + (x.obj.n || '') + '»'); if (!x.obj.uso) pide = pj.nombre; }
+    if (paga && x.obj && x.obj.gasto && !conFuera('vis')['obj-' + k]) { docs.push(['vis', 'vis', 'obj-' + k, visObjDe(pj, k, x)]); txt.push('gasta ' + Object.entries(x.obj.gasto).map(([a1, n]) => n + ' de vis de ' + a1).join(', ') + (x.obj.fin ? '' : ' en un objeto')); }
+    if (paga && x.ca && x.ca.vis && !conFuera('vis')['ca-' + k]) { docs.push(['vis', 'vis', 'ca-' + k, visCaDe(pj, k, x)]); txt.push('1 peón de Vim de la Conexión Arcana'); }
     if (x.tipo === 'Estudio: vis' && !x.signif && x.visEst && !vis.some(v => v.auto === 'estudio-' + k)) {
       docs.push(['vis', 'vis', null, { anio: Number(x.anio), est: Number(x.est), tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + x.visEst.arte, v: { [x.visEst.arte]: -x.visEst.peones }, auto: 'estudio-' + k }]);
       txt.push(x.visEst.peones + ' de vis de ' + x.visEst.arte + ' estudiado');
     }
-    if (x.lab && x.lab.tipo === 'extraer' && numv(x.lab.peones) > 0 && !vis.some(v => v.auto === 'extrae-' + k)) {
+    if (aqui && x.lab && x.lab.tipo === 'extraer' && numv(x.lab.peones) > 0 && !vis.some(v => v.auto === 'extrae-' + k)) {
       docs.push(['vis', 'vis', null, { anio: Number(x.anio), est: Number(x.est), tipo: 'Extracción', nota: pj.nombre + ' extrae vis del aura', v: { Vim: numv(x.lab.peones) }, auto: 'extrae-' + k }]);
       txt.push(numv(x.lab.peones) + ' de vis Vim extraído');
     }
@@ -709,23 +710,23 @@ function entregasPendientes(a, e) {
   return out;
 }
 function extrasOps(b, pj, oldId, old, id, doc) {
-  const local = [];
+  const local = [], aqui = !(doc && doc.serv && doc.serv.al), paga = !(doc && doc.serv && doc.serv.pg);   // (what is made for another covenant goes to it, and what another one pays leaves its reserve: servicio.js)
   // (what stayed with a covenant that is no longer the main one goes on being that covenant's: deAl, alianzaprincipal.js)
   const put = (col, key, k, v0) => { const fu = (S.fuera[key] || {})[k], v = fu ? Object.assign({}, v0, { deAl: fu.deAl }) : v0; b.set(col + '/' + k, stamp(v)); local.push([key, k, v]); };
   const del = (col, key, k) => { if (conFuera(key)[k]) { b.delete(col + '/' + k); local.push([key, k, null]); } };
-  if (oldId && (oldId !== id || !(doc && doc.esc && doc.esc.fin))) del('libros', 'li', 'esc-' + oldId);
+  if (oldId && (oldId !== id || !(doc && doc.esc && doc.esc.fin && aqui))) del('libros', 'li', 'esc-' + oldId);
   // (what an entry of a season still to come gives waits until the season passes: pendientesDe… in estacion.js; one already made stays up to date)
   const lista = k => caPasada(doc) || !!(conFuera('li')[k] || conFuera('arm')[k] || conFuera('vis')[k]);
-  if (doc && doc.esc && doc.esc.fin && lista('esc-' + id)) put('libros', 'li', 'esc-' + id, Object.assign({}, conFuera('li')['esc-' + id] || {}, libroDe(pj, id, doc)));
-  if (oldId && (oldId !== id || !(doc && doc.ca))) { del('armeria', 'arm', 'ca-' + oldId); }
-  if (oldId && (oldId !== id || !(doc && doc.ca && doc.ca.vis))) del('vis', 'vis', 'ca-' + oldId);
-  if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.fin))) del('armeria', 'arm', 'obj-' + oldId);
-  if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.gasto))) del('vis', 'vis', 'obj-' + oldId);
-  if (doc && doc.obj && doc.obj.gasto && lista('obj-' + id)) put('vis', 'vis', 'obj-' + id, visObjDe(pj, id, doc));
-  if (doc && doc.obj && doc.obj.fin && lista('obj-' + id)) put('armeria', 'arm', 'obj-' + id, conservado(conFuera('arm')['obj-' + id], objetoDe(pj, id, doc), old && old.obj, doc.obj));
+  if (aqui && doc && doc.esc && doc.esc.fin && lista('esc-' + id)) put('libros', 'li', 'esc-' + id, Object.assign({}, conFuera('li')['esc-' + id] || {}, libroDe(pj, id, doc)));
+  if (oldId && (oldId !== id || !(doc && doc.ca && aqui))) { del('armeria', 'arm', 'ca-' + oldId); }
+  if (oldId && (oldId !== id || !(doc && doc.ca && doc.ca.vis && paga))) del('vis', 'vis', 'ca-' + oldId);
+  if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.fin && aqui))) del('armeria', 'arm', 'obj-' + oldId);
+  if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.gasto && paga))) del('vis', 'vis', 'obj-' + oldId);
+  if (paga && doc && doc.obj && doc.obj.gasto && lista('obj-' + id)) put('vis', 'vis', 'obj-' + id, visObjDe(pj, id, doc));
+  if (aqui && doc && doc.obj && doc.obj.fin && lista('obj-' + id)) put('armeria', 'arm', 'obj-' + id, conservado(conFuera('arm')['obj-' + id], objetoDe(pj, id, doc), old && old.obj, doc.obj));
   if (doc && doc.ca) {
-    if (caPasada(doc) || conFuera('arm')['ca-' + id]) put('armeria', 'arm', 'ca-' + id, conservado(conFuera('arm')['ca-' + id], conexionDe(pj, id, doc)));
-    if (doc.ca.vis && lista('ca-' + id)) put('vis', 'vis', 'ca-' + id, visCaDe(pj, id, doc));
+    if (aqui && (caPasada(doc) || conFuera('arm')['ca-' + id])) put('armeria', 'arm', 'ca-' + id, conservado(conFuera('arm')['ca-' + id], conexionDe(pj, id, doc)));
+    if (paga && doc.ca.vis && lista('ca-' + id)) put('vis', 'vis', 'ca-' + id, visCaDe(pj, id, doc));
   }
   return local;
 }
@@ -741,7 +742,7 @@ async function cierraPend(a, e) {
 }
 /* at the end of a season (estacion.js): the Arcane Connections fixed in it that are not in the armoury yet */
 function conexionesPendientes(a, e) {
-  return porEntregar(a, e).filter(([k, x]) => x.ca && x.ca.con && S.pj[x.pj] && !conFuera('arm')['ca-' + k]).map(([k, x]) => ({ id: 'ca-' + k, k: k, x: x, pide: x.ca.uso ? null : S.pj[x.pj].nombre, txt: S.pj[x.pj].nombre + ': Conexión Arcana con ' + x.ca.con }));
+  return porEntregar(a, e).filter(([k, x]) => x.ca && x.ca.con && !(x.serv && x.serv.al) && S.pj[x.pj] && !conFuera('arm')['ca-' + k]).map(([k, x]) => ({ id: 'ca-' + k, k: k, x: x, pide: x.ca.uso ? null : S.pj[x.pj].nombre, txt: S.pj[x.pj].nombre + ': Conexión Arcana con ' + x.ca.con }));
 }
 
 /* the students of the teachers touched by this request get their px again (one more or one less in the class, or another subject).
@@ -788,4 +789,4 @@ function recalcAlumnos(b, tIds, a, e, cambios) {
   return local;
 }
 
-export { cambiaUso, claseDeNombre, preguntaUso, USOS, actividadPanel, cierraPend, conexionDe, conexionesPendientes, entregasPendientes, extrasOps, recalcAlumnos, TIPO_CA, TIPO_OBJ, visCaDe };
+export { cambiaUso, claseDeNombre, preguntaUso, USOS, actividadPanel, cierraPend, conexionDe, conexionesPendientes, entregasPendientes, extrasOps, libroDe, objetoDe, recalcAlumnos, TIPO_CA, TIPO_OBJ, visCaDe };

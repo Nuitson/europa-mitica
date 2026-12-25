@@ -9,7 +9,7 @@ import { castCar, homebrewOn } from './homebrew.js';
 import { reglaOf } from './reglasoficiales.js';
 import { route } from '../main.js';
 import { ajustaMalus, carEf, formaActiva, formasOf, humano } from './virtudesjuego.js';
-import { labPrestado } from './visitas.js';
+import { auraDe, labElegido, labPrestado } from './visitas.js';
 import { conRequisitos, reqDe } from './hechizoregla.js';
 
 /* ---------- small helpers */
@@ -408,9 +408,11 @@ function labTotal(pj, c, tec, forma, o) {
   [artOf(tec), artOf(forma)].forEach(a => { if (a) add(a, artLvl(c.arts[a]) + manaArt(c, a)); });
   add('Inteligencia', numv(pjCar(pj).Inteligencia));
   add('Teoría Mágica', habLevel(c, 'Teoría Mágica'));
-  add('aura', sagaAura());
-  // its own laboratory or, without one, the best vacant one of a covenant it visits with access to the laboratories (visitas.js)
-  if (o.pjId) { const lab = labDe(o.pjId) || labPrestado(o.pjId); labBonos(lab, tec, forma, o.act).forEach(([l, v]) => add(l + (lab.visita ? ' (de ' + lab.visita + ')' : ''), v)); }
+  // the one chosen for the season (c.labEn, invitado.js); else its own laboratory or, without one, the best vacant one of a covenant it
+  // visits with access to the laboratories (visitas.js). Away from home, the aura is the one of that covenant
+  const lab = !o.pjId ? null : c.labEn ? (c.labEn.al ? labElegido(c.labEn) : labDe(o.pjId)) : labDe(o.pjId) || labPrestado(o.pjId);
+  if (lab && lab.al) add('aura de ' + lab.visita, auraDe(lab.al)); else add('aura', sagaAura());
+  if (lab) { labBonos(lab, tec, forma, o.act).forEach(([l, v]) => add(l + (lab.visita ? ' (de ' + lab.visita + ')' : ''), v)); }
   if (o.ajeno && hasVd(pj, LAB_VD.aplicado)) add('Estudiante Aplicado', 6);
   if (o.ajeno && hasVd(pj, LAB_VD.malEst)) add('Mal estudiante', -6);
   if (o.inventar && hasVd(pj, LAB_VD.bloqueo)) add('Bloqueo Creativo', -3);

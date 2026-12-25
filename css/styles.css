@@ -799,6 +799,12 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .xst.ok { color: var(--pos); background: color-mix(in srgb, var(--pos) 12%, var(--card)); }
 .xst.pend { color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--card)); }
 .xst.corr { color: var(--ink-2); background: color-mix(in srgb, var(--ink) 7%, var(--card)); text-transform: none; letter-spacing: .02em; }
+.serv-box { display: flex; flex-direction: column; gap: 12px; }
+.xst.inv { color: #fff; background: var(--blood); }
+.xi .serv-l { font-weight: 600; color: var(--ink-2); }
+.xi .inv-l { font-weight: 600; color: var(--blood); }
+.modal .inv-aviso { margin: 0; max-width: none; padding: 9px 14px; border-left: 4px solid var(--blood); border-radius: 0 8px 8px 0; background: var(--blood-soft); color: var(--ink); font-weight: 600; }
+.inv-aviso[hidden], .inv-lab[hidden] { display: none; }
 .xst.mal { color: var(--blood); background: color-mix(in srgb, var(--blood) 12%, var(--card)); }
 .t-mal { margin-left: 6px; }
 .xp-row.xp-aqui { outline: 2px solid var(--blood); outline-offset: -3px; }
@@ -3691,7 +3697,7 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
   }
 }
 /* the season's activity (seasons.js, elegiractividad.js): the cards that choose it, its name, the folded parts and the foot */
-.act-elige > :not(.act-paso):not(.act-cuando) { display: none !important; }
+.act-elige > :not(.act-paso):not(.act-cuando):not(.inv-aviso):not(.serv-box) { display: none !important; }
 .act-form > div:empty, .req-m[hidden] { display: none; }
 .act-form > .act-paso { display: none; }
 .modal-b > .act-cuando[hidden], .act-mas[hidden], .act-pie [hidden] { display: none; }

@@ -5,6 +5,7 @@
    - Tesorería: al entrar en Primavera se cierra el año anterior con las cuentas de la hoja de Finanzas (ingresos, gastos y ahorro);
      en la contabilidad sencilla es un solo movimiento, y en la detallada uno por ingreso y por gasto, con su categoría.
    Cada movimiento propuesto lleva una marca (auto) para no repetirlo si se vuelve a pasar por esa estación. */
+import { serviciosPendientes } from './servicio.js';
 import { ARTS, h } from '../base.js';
 import { conFuera, S, SEASONS, tkey } from './state.js';
 import { dbWrite, falta, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
@@ -19,6 +20,7 @@ import { aventurasDe } from './escenas.js';
 import { cierraPend, conexionDe, conexionesPendientes, entregasPendientes, USOS, visCaDe } from './actividades.js';
 import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
 import { mejoresPendientes } from './mejoralab.js';
+import { montajesPendientes } from './montalab.js';
 import { aplicaRutinas } from './rutinas.js';
 
 const r2 = x => Math.round(x * 100) / 100;
@@ -95,7 +97,7 @@ function hechizosPendientes(a, e) {
 
 /* everything that waits for the season (a, e) to end, as items { tag, txt, run }: the spells, the books, objects and vis, the Arcane Connections */
 function entregasDe(a, e) {
-  const L = hechizosPendientes(a, e).concat(entregasPendientes(a, e), mejoresPendientes(a, e));
+  const L = hechizosPendientes(a, e).concat(entregasPendientes(a, e), montajesPendientes(a, e), mejoresPendientes(a, e), serviciosPendientes(a, e));
   conexionesPendientes(a, e).forEach(c => L.push({ tag: 'Armería', txt: c.txt, pide: c.pide, run: async uso => {
     const y = c.pide && uso ? Object.assign({}, c.x, { ca: Object.assign({}, c.x.ca, { uso: uso }) }) : c.x;
     // (the entry as it is now: its vis may have been handed over a moment ago)
@@ -140,7 +142,7 @@ async function openPasar(a, e) {
     });
   }
   if (pnj.length) {
-    body.push(h('p', { class: 'fh', text: 'Avances de ' + sname(a, e) + ' (paquetes de los grogs, PNJ hacia sus objetivos, Informidad por la exposición mística, y lo que esperaba a que acabase la estación: hechizos, libros, objetos, vis, Conexiones Arcanas y mejoras del laboratorio; las tiradas se repiten si cierras y vuelves a abrir):' }));
+    body.push(h('p', { class: 'fh', text: 'Avances de ' + sname(a, e) + ' (paquetes de los grogs, PNJ hacia sus objetivos, Informidad por la exposición mística, y lo que esperaba a que acabase la estación: hechizos, libros, objetos, vis, Conexiones Arcanas, laboratorios nuevos y mejoras del laboratorio; las tiradas se repiten si cierras y vuelves a abrir):' }));
     pnj.forEach(x => {
       const c = h('input', { type: 'checkbox', checked: true, 'aria-label': x.txt });
       ticks.push([c, x]);
