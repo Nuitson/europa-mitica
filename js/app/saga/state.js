@@ -64,6 +64,14 @@ const ACT_TIPOS = [
 /* types no longer offered when choosing a season's activity (an adventure is chosen below the type, teaching is «Aprender» /
    «Enseñar»); an entry that already has one keeps it */
 const ACT_OCULTOS = ['Aventura', 'Enseñanza', 'Reputación', 'Informidad'];
+/* a season with more than one activity (seasons.js): its other activities (ent.otras: [{tipo, actividad, xp}], xp in the one the
+   experience comes from) and the adventure the player wrote down (ent.avent: {partida, n, px}), in lines */
+const otraXp = ent => ((ent && ent.otras) || []).find(o => o.xp) || null;
+const otrasTxt = ent => {
+  const av = ent && ent.avent, pr = ent && ent.premio;
+  return ((ent && ent.otras) || []).map(o => 'También: ' + [o.tipo, o.actividad].filter(Boolean).join(' · ') + (o.xp && !pr ? ' (de aquí sale la experiencia)' : ''))
+    .concat(av && av.n && !(pr && pr.partida === (av.partida || 'mano')) ? ['Participó en la aventura «' + av.n + '».'] : []);
+};
 const ABIL_CATS = ['Generales', 'Marciales', 'Académicas', 'Arcanas', 'Sobrenaturales', 'Idiomas vivos', 'Lenguas muertas', 'Conocimientos de área', 'Conocimientos de Organización', 'Profesiones', 'Reputaciones', 'Otras'];
 const ABIL_STD = {
   'Generales': ['Ajedrez', 'Atención', 'Atletismo', 'Cazar', 'Cirugía', 'Concentración', 'Don de gentes', 'Embaucar', 'Encanto', 'Enseñanza', 'Etiqueta', 'Intriga', 'Liderazgo', 'Manejo de animales', 'Montar', 'Música', 'Nadar', 'Pelea', 'Prestidigitación', 'Regatear', 'Sigilo', 'Socializar', 'Supervivencia'],
@@ -112,4 +120,4 @@ const CON_DUENO = ['vis', 'tes', 'li', 'tx', 'arm', 'con'];
 const conFuera = key => Object.assign({}, S.fuera[key], S[key]);
 const archivoDe = que => ((S.estado && S.estado.archivoDe) || {})[que] || '';
 
-export { archivoDe, CON_DUENO, conFuera, CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, catLengua, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };
+export { otraXp, otrasTxt, archivoDe, CON_DUENO, conFuera, CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, catLengua, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };

@@ -1289,7 +1289,7 @@ function resumenDe(f, a) {
   const cro = Object.values(DS().cro || {}).filter(x => x && numv(x.anio) === a).sort((x, y) => numv(x.est) - numv(y.est));
   const pjs = Object.keys(DS().pj || {}).map(id => Object.assign({ _id: id }, DS().pj[id])).filter(p => p.nombre && [1, 2, 3, 4].some(e => DS().av[p._id + '--' + a + '-' + e]))
     .sort((x, y) => String(x.nombre).localeCompare(String(y.nombre), 'es'));
-  const act = pjs.map(p => [p.nombre].concat([1, 2, 3, 4].map(e => { const x = DS().av[p._id + '--' + a + '-' + e]; return x ? String(x.actividad || x.tipo || '—') : ''; })));
+  const act = pjs.map(p => [p.nombre].concat([1, 2, 3, 4].map(e => { const x = DS().av[p._id + '--' + a + '-' + e]; return x ? [x].concat(x.otras || []).map(o => String(o.actividad || o.tipo || '')).filter(Boolean).join('; ') || '—' : ''; })));
   return { a: a, actual: a === ca, hab: hab, nacen: nacen, cambios: cambios, ganados: ganados, perdidos: perdidos, familiaridad: familiaridad, fiesta: fiesta,
     ini: ini, mov: mov, entra: entra, sale: sale, del: del.slice().sort((x, y) => (numv(x.est) || 0) - (numv(y.est) || 0)), V: V, cro: cro, act: act,
     mods: (f.fin.modHist || []).filter(x => numv(x.a) === a), inflacion: numv(f.fin.inflAnio) === a || a === ca ? numv(f.fin.inflacion) || 0 : null };

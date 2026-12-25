@@ -16,7 +16,7 @@
    Antes de que entren se pregunta si son de uso común o el mago los guarda en secreto (uso: 'comun' | 'secreto', en obj o ca y en
    lo de la armería): lo secreto solo lo reciben su jugador y los másteres (api/lib.php, armeriaOculta y estacionesReservadas). */
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
-import { conFuera, S, tkey } from './state.js';
+import { conFuera, otraXp, S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
 import { esMagico, abCost, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, multPx, numv, pjCar, skey, sname, traitLevel } from './rules.js';
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
@@ -251,7 +251,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       if (pd || ef.length) lin.push('Virtudes: ' + [pd ? 'Pedagogo del maestro +' + pd : ''].concat(ef.map(x => x.n + ' (' + x.t.replace(/\.$/, '') + ')')).filter(Boolean).join('; ') + ' → ' + r.v + ' px.');
       if (r.v > r.lim) lin.push('No pasa de la puntuación del maestro: le quedan ' + r.lim + ' px hasta ' + tema + ' ' + r.cl.lv + '.');
       if (r.cl.mana) lin.push(r.cl.mana);
-      lin.push(hooks.conAventura() ? 'La experiencia de esta estación es la de la aventura: la clase no da PX.' : 'Gana ' + r.raw + ' px en ' + tema + '. Si entra o sale otro alumno, se recalculan solos.');
+      lin.push(hooks.conAventura() ? 'La experiencia de esta estación sale de la aventura o de otra actividad: la clase no da PX.' : 'Gana ' + r.raw + ' px en ' + tema + '. Si entra o sale otro alumno, se recalculan solos.');
       const av = r.cl.av.slice();
       if (r.ts.lv >= r.cl.lv) av.push(pj.nombre + ' ya tiene ' + tema + ' ' + r.ts.lv + ': el maestro tiene que saber más.');
       if (!hooks.conAventura()) hooks.poner(tema, r.raw); else hooks.quitar();
@@ -276,7 +276,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       if (mana) lin.push(fh(mana));
       if (w.alumno) { const ts = traitLevel(baseDe(w.alumno, eid(w.alumno, a(), e())), w.tema); if (ts.lv >= lv) av.push(nombre(w.alumno) + ' ya tiene ' + w.tema + ' ' + ts.lv + ': el entrenador tiene que saber más.'); }
       if (als.length > 1) av.push('Hay ' + als.length + ' entrenados y solo cabe uno.');
-      if (hooks.conAventura()) { hooks.quitar(); lin.push(fh('La experiencia de esta estación es la de la aventura.')); }
+      if (hooks.conAventura()) { hooks.quitar(); lin.push(fh('La experiencia de esta estación sale de la aventura o de otra actividad.')); }
       else { hooks.poner(w.tema, 2); lin.push(fh('Gana exposición: 2 px en ' + w.tema + ' (en el reparto).')); }
       res.replaceChildren(...lin, warn(av) || h('span'));
     };
@@ -301,7 +301,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       if (r.calidad > r.lim) lin.push('No pasa de la puntuación del entrenador: le quedan ' + r.lim + ' px hasta ' + tema + ' ' + r.lv + '.');
       if (r.mana) lin.push(r.mana);
       if (r.ts.lv >= r.lv) av.push(pj.nombre + ' ya tiene ' + tema + ' ' + r.ts.lv + ': el entrenador tiene que saber más.');
-      if (hooks.conAventura()) { hooks.quitar(); lin.push('La experiencia de esta estación es la de la aventura: el entrenamiento no da PX.'); }
+      if (hooks.conAventura()) { hooks.quitar(); lin.push('La experiencia de esta estación sale de la aventura o de otra actividad: el entrenamiento no da PX.'); }
       else { hooks.poner(tema, r.raw); lin.push('Gana ' + r.raw + ' px en ' + tema + '.'); }
       res.replaceChildren(...lin.map(fh), warn(av) || h('span'));
     };
@@ -740,7 +740,7 @@ function recalcAlumnos(b, tIds, a, e, cambios) {
       entrenadosDe(tId, a, e, cambios).forEach(([k, x]) => {
         if (cambios.has(k) || !S.pj[x.pj]) return;
         const i = (x.reparto || []).findIndex(r => r.apr);
-        if (i < 0 && x.premio) return;
+        if (i < 0 && (x.premio || otraXp(x))) return;
         const tema = te.ent.tema, r = delEntreno(x.pj, k, tId, a, e, tema), f = pxFinal(baseDe(x.pj, k), tema, r.raw, x.meses), old = i >= 0 ? x.reparto[i] : null;
         if (old && old.px === f.px && tkey(old.r) === tkey(tema) && x.entr.tema === tema) return;
         const doc = clone(x), row = Object.assign({ r: tema, px: f.px, apr: true }, f.raw != null ? { raw: f.raw } : {});
@@ -757,7 +757,7 @@ function recalcAlumnos(b, tIds, a, e, cambios) {
     als.forEach(([k, x]) => {
       if (cambios.has(k) || !S.pj[x.pj]) return;   // the entry being saved has its own figures
       const i = (x.reparto || []).findIndex(r => r.apr);
-      if (i < 0 && x.premio) return;               // its experience this season is the adventure's
+      if (i < 0 && (x.premio || otraXp(x))) return;   // its experience this season is the adventure's or another activity's
       const r = deLaClase(x.pj, k, tId, a, e, tema, n), f = pxFinal(r.cs, tema, r.raw, x.meses);
       const old = i >= 0 ? x.reparto[i] : null;
       if (old && old.px === f.px && tkey(old.r) === tkey(tema) && x.apr.tema === tema) return;

@@ -3,7 +3,7 @@ import { botonSobre } from './correspondencia.js';
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, load, R, scrollHint, signed, store } from '../base.js';
 import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
-import { ABIL_CATS, CHAR_DESC, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
+import { ABIL_CATS, CHAR_DESC, CHARS, otrasTxt, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
 import { botonGaleria } from './galeria.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { retratoDe } from './imagenes.js';
@@ -1373,6 +1373,7 @@ function pjAvance(content, id, entries, c) {
         h('div', { class: 'a' }, [h('span', { text: [e.tipo, e.actividad].filter(Boolean).join(' · ') || 'Sin descripción' }),
           puedo(id) ? h('button', { type: 'button', class: 'lnk', onclick: () => (e.paquete ? openPaquete(id, e._id) : openXpEditor(id, e.anio, e.est)) }, 'Editar') : null]),
         (e.reparto || []).length ? h('div', { class: 'subj' }, e.reparto.map(r => h('span', { text: r.r + ' ' + signed(numv(r.px)) }))) : null,
+        ...otrasTxt(e).map(t => h('div', { class: 'lab-line', text: t })),
         e.lab ? h('div', { class: 'lab-line', text: labSummary(e) }) : null,
         esperaSt(e) ? h('div', { class: 'note', text: 'Aún no cuenta en la ficha: sus px' + (e.dif && e.dif.length ? ' y sus hechizos' : '') + ' se suman cuando el máster pase de estación.' }) : null,
         e.nota ? h('div', { class: 'note', text: e.nota }) : null])]));
@@ -1390,7 +1391,7 @@ function sagaIndex(push) {
   Object.keys(S.av).forEach(k => {
     const e = S.av[k], p = S.pj[e.pj];
     if (!p) return;
-    push({ dyn: true, href: '#pj--' + e.pj + '--avance', focus: 'av.' + k, group: 'Saga en curso · Estaciones', sub: p.nombre + ' · ' + sname(e.anio, e.est), t: [e.tipo, e.actividad, (e.reparto || []).map(r => r.r + ' ' + signed(numv(r.px))).join(', ')].filter(Boolean).join(' · ') });
+    push({ dyn: true, href: '#pj--' + e.pj + '--avance', focus: 'av.' + k, group: 'Saga en curso · Estaciones', sub: p.nombre + ' · ' + sname(e.anio, e.est), t: [e.tipo, e.actividad, ...otrasTxt(e), (e.reparto || []).map(r => r.r + ' ' + signed(numv(r.px))).join(', ')].filter(Boolean).join(' · ') });
   });
 }
 function sagaRoute(raw) {
