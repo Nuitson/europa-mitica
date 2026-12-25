@@ -4,6 +4,8 @@
    - Ascensión divina (con Poder santo; «Realms of Power: The Divine», pp. 63-66): la tirada, los días y la forma (Tinieblas, Forma o Unidad divinas), que es una para toda la vida.
    - Llamada feérica (con Método y Poder feéricos; «Realms of Power: The Faerie», pp. 119-120): actuar mientras dura y resolverla con los Rasgos de Simpatía.
    - Catarsis extática (sorginak, Magia Extática; «Faith & Flame: The Provençal Tribunal», pp. 89-98): evitarla, asimilarla (Epifanía o Degradación) y el éxtasis.
+   - Las tradiciones de «Magia de setos» y «Magia Rival» (Luna de Bruja, Transmutación, Intervención, Nátt-thel, Enfermedad sagrada, Destino fatal, Heipt y el
+     árbol de Soqotra): en crepusculoslim.js, con las piezas comunes de aquí.
    - Hechiceros astrales (Don del Zodiaco): usan el Crepúsculo hermético tal cual; aquí solo se enlaza.
    Al acabar la tirada, el máster decide lo que deja en la misma ventana que el Crepúsculo de los magi (crepefectos.js); si tira un jugador, le llega el aviso.
    Las tiradas se pueden hacer con dados físicos («Dados de verdad», crepcomun.js) y los Puntos de Informidad y de Confianza se anotan en la ficha. */
@@ -20,6 +22,7 @@ import { openReglaMagia } from './magiaasist.js';
 import { infernalista } from './maleficia.js';
 import { poderSanto } from './milagros.js';
 import { avisaMaster } from './crepusculopend.js';
+import { botonesLim, PANELES_LIM } from './crepusculoslim.js';
 import { botonInformidad, cajaDado, ceros, dadosDe, dadosVerdad, lee, nota, num, salida, simple, simpleDe } from './crepcomun.js';
 
 const LIC = ', licencia CC BY-SA 4.0.';
@@ -33,7 +36,7 @@ const PIE = {
 /* ------------------------------------------------------------------ quién puede sufrir cada una */
 const esMagus = (pj, c) => /^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0);
 const lvlDe = (c, nombres) => Math.max(0, ...nombres.map(n => habLevel(c, n)));
-const tieneVd = (pj, re) => (pj.virtudes || []).concat(pj.defectos || []).some(x => x && typeof x === 'object' && (re.test(tkey(x.n || '')) || re.test(tkey(x.en || ''))));
+export const tieneVd = (pj, re) => (pj.virtudes || []).concat(pj.defectos || []).some(x => x && typeof x === 'object' && (re.test(tkey(x.n || '')) || re.test(tkey(x.en || ''))));
 const METODOS_FEE = [['Evocación', 'Evocation'], ['Empatía', 'Empathy'], ['Encantamiento', 'Enchantment']];
 const PODERES_FEE = [['Conjurar', 'Conjure'], ['Sueños', 'Dreams'], ['Otorgar', 'Grant'], ['Porte', 'Portage'], ['Evitar', 'Ward'], ['Prosperidad', 'Weal'], ['Pesar', 'Woe'], ['Beguile']];
 /* hechicería feérica: un Método feérico con un Poder feérico («Intriga» no cuenta: es una Habilidad mundana), o algún Rasgo de Simpatía: en la ficha o por la Virtud o el Defecto que lo dan */
@@ -48,44 +51,45 @@ export function crepBotones(pj, c, id) {
   if (santo) L.push(['Ascensión divina', () => openCrepNoHerm(id, 'asc')]);
   if (!mago && !santo && !infer && feerico(pj, c)) L.push(['Llamada feérica', () => openCrepNoHerm(id, 'fee')]);
   if (!mago && habLevel(c, 'Magia Extática') >= 1) L.push(['Catarsis extática (sorginak)', () => openCrepNoHerm(id, 'cat')]);
+  if (!mago) botonesLim(pj, c).forEach(([t, k]) => L.push([t, () => openCrepNoHerm(id, k)]));
   if (!mago && tieneVd(pj, RE_ASTRAL)) L.push(['Crepúsculo (Don del Zodiaco, astral)', () => openReglaMagia(id, 'crep')]);
   return L;
 }
 
 const PANELES = { vit: ['Vituperación', pVit], asc: ['Ascensión divina', pAsc], fee: ['Llamada feérica', pFee], cat: ['Catarsis extática', pCat] };
-/* k: 'vit' | 'asc' | 'fee' | 'cat'; op: { pts: los Puntos de Informidad del desencadenante, ya: si ya están anotados en la ficha } */
+/* k: 'vit' | 'asc' | 'fee' | 'cat' o los de PANELES_LIM; op: { pts: los Puntos de Informidad del desencadenante, ya: si ya están anotados en la ficha } */
 export function openCrepNoHerm(id, k, op) {
-  const pj = S.pj[id], P = PANELES[k];
+  const pj = S.pj[id], P = PANELES[k] || PANELES_LIM[k];
   if (!pj || !P) return;
   const ctx = { id: id, pj: pj, c: calc(pj, entriesOf(id)), can: canWrite(), op: op || {} };
-  const close = openModal(P[0] + ' · ' + pj.nombre, [h('div', { class: 'mg-panel' }, P[1](ctx)), h('p', { class: 'fh', text: PIE[k] })], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+  const close = openModal(P[0] + ' · ' + pj.nombre, [h('div', { class: 'mg-panel' }, P[1](ctx)), h('p', { class: 'fh', text: PIE[k] || P[2] })], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 
 /* ------------------------------------------------------------------ piezas de los paneles */
 /* lo que casi todos usan: los puntos del desencadenante, la Informidad (antes de ganarlos y ya con ellos), la Característica y el aura */
-function base(ctx) {
+export function base(ctx) {
   const { pj, c, op } = ctx, pts = Math.max(1, Math.round(numv(op.pts)) || 2), ya = !!op.ya;
   return { car: pjCar(pj), pts: pts, ya: ya, aura: numv(auraNow().nivel),
     infAntes: abLvl(Math.max(0, numv(c.inf) - (ya ? pts : 0))), infMod: abLvl(numv(c.inf) + (ya ? 0 : pts)) };
 }
-const campos = (st, lista) => h('div', { class: 'fld-row' }, lista.map(([l, k]) => num(l, st[k], v => { st[k] = numv(v); }).el));
-const formula = lista => h('ul', { class: 'crep-f' }, lista.map(([a, b]) => h('li', null, [h('b', { text: a + ': ' }), b])));
-const dado = d => d.txt || (d.caras || [d.v]).join(' → ');
-const veces = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
+export const campos = (st, lista) => h('div', { class: 'fld-row' }, lista.map(([l, k]) => num(l, st[k], v => { st[k] = numv(v); }).el));
+export const formula = lista => h('ul', { class: 'crep-f' }, lista.map(([a, b]) => h('li', null, [h('b', { text: a + ': ' }), b])));
+export const dado = d => d.txt || (d.caras || [d.v]).join(' → ');
+export const veces = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
 /* «Los puntos del desencadenante ya están anotados»: cambia cuántos puntos anota el botón de Informidad */
-function casillaYa(st, id) {
+export function casillaYa(st, id) {
   if (!id || !canWrite()) return null;
   return h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: st.ya ? true : null, onchange: ev => { st.ya = ev.target.checked; } }), h('span', { text: 'Los puntos del desencadenante ya están anotados en la ficha' })]);
 }
 /* el botón de Informidad con los puntos que faltan por anotar: extra (los que gana al fallar) y, si no estaban, los del desencadenante */
-const anota = (st, id, extra, nota_) => { const n = (st.ya ? 0 : st.pts) + extra; return n > 0 ? h('div', { class: 'actions' }, botonInformidad(id, n, nota_)) : null; };
+export const anota = (st, id, extra, nota_) => { const n = (st.ya ? 0 : st.pts) + extra; return n > 0 ? h('div', { class: 'actions' }, botonInformidad(id, n, nota_)) : null; };
 /* la mayor Reputación infernal de la ficha (la Jerarquía de un infernalista) */
 const jerarquia = c => Math.max(0, ...(c.hab || []).filter(x => x.cat === 'Reputaciones' && /infern/i.test((x.n || '') + ' ' + (x.esp || ''))).map(x => abLvl(x.xp)));
 /* un botón que se apaga mientras guarda, y se queda apagado si ha ido bien */
 const botonConf = (txt, fn) => { const b = h('button', { type: 'button', class: 'btn ghost' }, txt); b.addEventListener('click', async () => { b.disabled = true; if (!(await fn())) b.disabled = false; }); return b; };
 /* lo que deja: el máster lo decide en su ventana (se abre sola, y el botón la vuelve a abrir); si tira un jugador, al máster le queda el aviso.
    o = { tipo, comprende, pts, dat, txt } */
-function decidir(id, o) {
+export function decidir(id, o) {
   if (!id || !canWrite()) return '';
   if (S.owner !== true) { avisaMaster(id, o); return nota('Se avisa al máster: él decide lo que ganas o pierdes.'); }
   const abre = () => decide(id, o);

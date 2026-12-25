@@ -4,15 +4,18 @@
    le pase, la tirada deja una nota en la ficha (personajes/{id} → crepPend: [{ id, t, anio, est, tipo, comprende, pts, txt }]) y le avisa:
    un aviso al entrar (toast), el número en «Pantalla del máster» del menú, un cuadro arriba de la pantalla del máster y otro en la ficha.
    En todos, el botón abre la ventana de decisiones del máster (crepefectos.js, decide): la del hermético ('crep') o la de los demás ('vit' | 'asc' |
-   'fee' | 'cat'), que llevan también en la nota lo que dejó la tirada (dat); al aplicarla, la nota se va.
+   'fee' | 'cat' y los de crepefectoslim.js), que llevan también en la nota lo que dejó la tirada (dat); al aplicarla, la nota se va.
    Si quien tira es el máster, se le abre a él y solo queda pendiente si pulsa «Dejar pendiente». */
 import { h } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, localPut, stamp, toast } from './core.js';
-import { canWrite, curSeason, sname } from './rules.js';
+import { canWrite, curSeason, numv, sname } from './rules.js';
 import { decide } from './crepefectos.js';
+import { estadosDe } from './crepefectoslim.js';
+import { anotaAvance } from './informidad.js';
 
-const TIPOS = { crep: 'Crepúsculo', vit: 'Vituperación', asc: 'Ascensión divina', fee: 'Llamada feérica', cat: 'Catarsis extática' };
+const TIPOS = { crep: 'Crepúsculo', vit: 'Vituperación', asc: 'Ascensión divina', fee: 'Llamada feérica', cat: 'Catarsis extática',
+  lun: 'Luna de Bruja', gru: 'Transmutación', int: 'Intervención', nat: 'Nátt-thel', ama: 'Enfermedad sagrada', aug: 'Destino fatal', mus: 'Heipt', soc: 'Transformación en árbol' };
 const plural = (n, una, varias) => n + ' ' + (n === 1 ? una : varias);
 const listaDe = pj => (pj && Array.isArray(pj.crepPend) ? pj.crepPend : []).filter(p => p && p.id && TIPOS[p.tipo]);
 const nuevoId = () => 'cp' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -89,6 +92,24 @@ function crepPendNota(id) {
   return h('div', { class: 'note rit-note crep-pend' }, [h('p', { text: (L.length === 1 ? 'El máster tiene pendiente decidir las consecuencias de un Crepúsculo' : 'El máster tiene pendiente decidir las consecuencias de ' + L.length + ' Crepúsculos') + ' (cicatriz, experiencia, Virtudes o Defectos).' }),
     h('ul', null, L.map(p => h('li', { text: resumen(p) })))]);
 }
+/* lo que le dura al personaje (pj.crepEstado: sin el Don, abducido, hecho un árbol…): todos lo ven arriba de su ficha y el máster lo quita cuando acaba;
+   si al acabar gana experiencia (r, px), se anota en la estación en curso */
+async function acaba(id, x) {
+  const pj = S.pj[id];
+  if (S.owner !== true || !S.db || !pj) return false;
+  if (x.r && numv(x.px) > 0 && !(await anotaAvance(id, x.r, numv(x.px), x.por || 'Crepúsculo'))) return false;
+  const d = stamp({ crepEstado: estadosDe(S.pj[id] || pj).filter(y => y.id !== x.id) }, false);
+  if (!(await dbWrite(() => S.db.doc('personajes/' + id).update(d), null))) return false;
+  localPut('pj', id, Object.assign({}, S.pj[id] || pj, d));
+  toast((pj.nombre || 'El personaje') + ': ha terminado' + (x.r && numv(x.px) > 0 ? '; +' + numv(x.px) + ' px en ' + x.r : ''));
+  return true;
+}
+function crepEstadoNota(id) {
+  const L = estadosDe(S.pj[id]);
+  if (!L.length) return null;
+  return h('div', { class: 'note rit-note crep-pend' }, h('ul', { class: 'rit-list' }, L.map(x => h('li', null, [h('span', null, [h('b', { text: x.txt + '.' }), x.r && numv(x.px) > 0 ? ' Al volver gana ' + numv(x.px) + ' px en ' + x.r + '.' : '']),
+    S.owner === true ? h('span', { class: 'rit-act' }, h('button', { type: 'button', class: 'btn ghost', onclick: async ev => { const b = ev.currentTarget; b.disabled = true; if (!(await acaba(id, x))) b.disabled = false; } }, 'Ha terminado')) : null]))));
+}
 let AVISADO = 0;
 // the master's toast: when there are more waiting than the last time it looked (the side menu calls it on every change)
 function avisaCrepPend() {
@@ -99,4 +120,4 @@ function avisaCrepPend() {
   toast(n === 1 ? TIPOS[L[0].p.tipo] + ' de ' + (L[0].pj.nombre || 'un personaje') + ': elige la cicatriz y las consecuencias.' : plural(n, 'Crepúsculo', 'Crepúsculos') + ' por decidir en la pantalla del máster.');
 }
 
-export { avisaCrepPend, avisaMaster, crepPendNota, crepPendSec, cuantos, dejaPendiente, pendientes, quita };
+export { avisaCrepPend, avisaMaster, crepEstadoNota, crepPendNota, crepPendSec, cuantos, dejaPendiente, pendientes, quita };

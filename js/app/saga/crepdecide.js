@@ -23,7 +23,7 @@ export function xpDe(c, rasgo) {
    valida() (false, with its warning, when something is missing) and aplica(x) }, where x = { cur (the sheet), datos (what changes in it),
    avances ([[trait, px, note]]), hechos (the words of the last notice), luego (functions to run when all is saved) } */
 
-/* experience won or lost: o = { k, l, rasgos [[name, label]], cant, bueno, por (the note), pista } */
+/* experience won or lost: o = { k, l, rasgos [[name, label]], cant, max (if there is a limit), bueno, por (the note), pista } */
 export function opPx(c, o, ini) {
   const D = Object.assign({ rasgo: o.rasgos[0][0], cant: String(o.cant) }, ini || {});
   let caja = null;
@@ -39,7 +39,11 @@ export function opPx(c, o, ini) {
       upd();
       return box;
     },
-    valida: () => (Math.round(numv(D.cant)) >= 1 ? true : (falta(caja, 'Escribe los puntos de experiencia o cambia el efecto.'), false)),
+    valida: () => {
+      const n = Math.round(numv(D.cant)), mal = n < 1 ? 'Escribe los puntos de experiencia o cambia el efecto.' : o.max && n > o.max ? 'Son como mucho ' + o.max + ' puntos de experiencia.' : '';
+      if (mal) falta(caja, mal);
+      return !mal;
+    },
     aplica: x => {
       let px = Math.round(numv(D.cant));
       if (!o.bueno) px = -Math.min(px, xpDe(c, D.rasgo));
@@ -48,7 +52,7 @@ export function opPx(c, o, ini) {
 }
 
 /* a Virtue or a Flaw, from the editor's own window: o = { k, l, bueno (a Virtue), titulo, fuente (goes in its note), filtro, fijo (see vdtab.js),
-   reglas (the text of the window), pie (the one under the button), da (what it gives, for the reasons), pre(e) (what is already filled in) } */
+   sinDon (the Hermetic ones too, as the equivalent in another magic), reglas (the text of the window), pie (the one under the button), da (what it gives, for the reasons), pre(e) (what is already filled in) } */
 export function opVd(pjId, c, o, ini) {
   const D = { x: ini || null }, ctl = { slots: [] }, clase = o.bueno ? 'virtud' : 'defecto', kVd = o.bueno ? 'virtudes' : 'defectos', pj = S.pj[pjId];
   return { k: o.k, l: o.l, lleva: () => D.x,
@@ -62,7 +66,7 @@ export function opVd(pjId, c, o, ini) {
           if (e.clase !== clase) return o.da + '.';
           const ya = (S.pj[pjId] || pj)[kVd] || [];
           if (!vdSlots({ n: e.n, en: e.en, valor: e.valor }, clase).length && ya.some(x => (vdEntry(x, clase) || {}).dk === e.dk)) return 'Ya está en su ficha.';
-          return vdBloqueo(e, pj, true);
+          return vdBloqueo(e, o.sinDon ? Object.assign({}, pj, { virtudes: (pj.virtudes || []).concat([{ n: 'El Don', en: 'The Gift', valor: 'Gratuita' }]) }) : pj, true);
         },
         toggle: (e, on) => { D.x = on ? Object.assign({ n: e.n, en: e.en, cat: e.cat, valor: e.valor, nota: [vdNota(e), o.fuente].filter(Boolean).join(' · ') }, o.pre ? o.pre(e) : null) : null; pinta(); },
         summary: () => (D.x ? D.x.n + ' (' + D.x.valor + ')' : 'Todavía sin elegir') });
@@ -105,8 +109,8 @@ export function opVd(pjId, c, o, ini) {
 }
 
 /* pjId: the character; o: { pts, comprende, dat (what else the roll left), pid (the pending note it was opened from), bor (what was already
-   chosen then), txt, alAplicar }; E: { tipo ('crep' | 'vit' | 'asc' | 'fee' | 'cat'), titulo, nombre (for the notices), intro, avisos ([text…]),
-   cic { l, ph, ayuda, sug }, lEf (the drop-down's label), ops [effect…], ini (the ones already chosen), uno (only one), pie, confirma() } */
+   chosen then), txt, alAplicar }; E: { tipo ('crep' | 'vit' | 'asc' | 'fee' | 'cat' and the ones of crepefectoslim.js), titulo, nombre (for the notices), intro, avisos ([text…]),
+   cic { l, ph, ayuda, sug }, lEf (the drop-down's label), ops [effect…], ini (the ones already chosen), uno (only one), pie, confirma(), siempre(x) (what is written down whatever is chosen) } */
 export function abreDecision(pjId, o, E) {
   const pj = S.pj[pjId], bor = o.bor || null;
   if (!pj) return;
@@ -160,6 +164,7 @@ export function abreDecision(pjId, o, E) {
       x = { cur: S.pj[pjId] || pj, datos: {}, avances: [], hechos: [], luego: [] };
       if (String(cic || '').trim()) { x.datos.cicatrices = (String(x.cur.cicatrices || '').trim() ? String(x.cur.cicatrices).trim() + '\n' : '') + cic.trim(); x.hechos.push(E.cic.hecho || 'cicatriz'); }
       L.forEach(p => p.aplica(x));
+      if (E.siempre) E.siempre(x);
     }
     ok.disabled = pend.disabled = true;
     let bien = true;

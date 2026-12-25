@@ -124,19 +124,19 @@
  {"ab": "HMRE", "nota": "El PDF en castellano no tiene marcadores: los capítulos son los de la edición en inglés. Sus tradiciones van en «Magia no hermética».", "caps": [
   ["1. Introducción", "no", "Falta."],
   ["2. Elementalistas", "no", "Falta: su página (con el texto y las reglas)."],
-  ["3. Brujas populares", "no", "Falta: su página (con el texto y las reglas)."],
-  ["4. Gruagachan", "no", "Falta: su página (con el texto y las reglas)."],
-  ["5. Magos eruditos", "no", "Falta: su página (con el texto y las reglas)."],
+  ["3. Brujas populares", "parcial", "Hecho: la Luna de Bruja, con su tirada y sus efectos en «Reglas varias» de la ficha. Falta: su página (con el texto y las demás reglas)."],
+  ["4. Gruagachan", "parcial", "Hecho: la Transmutación, con su tirada y sus efectos en «Reglas varias» de la ficha. Falta: su página (con el texto y las demás reglas)."],
+  ["5. Magos eruditos", "parcial", "Hecho: la Intervención, con su tirada y sus efectos en «Reglas varias» de la ficha. Falta: su página (con el texto y las demás reglas)."],
   ["6. Caminantes nocturnos", "no", "Falta: su página (con el texto y las reglas)."],
-  ["7. Vitkir", "no", "Falta: su página (con el texto y las reglas)."],
+  ["7. Vitkir", "parcial", "Hecho: el Nátt-thel, con su tirada y sus efectos en «Reglas varias» de la ficha. Falta: su página (con el texto y las demás reglas)."],
   ["Virtudes y Defectos", "parcial", "Los 108 del libro están en el compendio; solo 86 tienen su texto (columna «Descripción»).", "#virtudes-defectos"],
   ["Fórmulas", "si", "Las 36 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
  ]},
  {"ab": "RM", "nota": "El PDF en castellano no tiene marcadores: los capítulos son los de la edición en inglés. Sus tradiciones van en «Magia no hermética».", "caps": [
-  ["2. Las amazonas", "no", "Falta: su página (con el texto y las reglas)."],
-  ["3. La Hermandad Augusta", "no", "Falta: su página (con el texto y las reglas)."],
-  ["4. Los muspelli", "no", "Falta: su página (con el texto y las reglas)."],
-  ["5. Los hechiceros de Socotra", "no", "Falta: su página (con el texto y las reglas)."],
+  ["2. Las amazonas", "parcial", "Hecho: la Enfermedad sagrada, con su tirada y sus efectos en «Reglas varias» de la ficha. Falta: su página (con el texto y las demás reglas)."],
+  ["3. La Hermandad Augusta", "parcial", "Hecho: el Destino fatal, con su tirada y sus efectos en «Reglas varias» de la ficha. Falta: su página (con el texto y las demás reglas)."],
+  ["4. Los muspelli", "parcial", "Hecho: el Heipt y el Gleipnir, con su tirada y sus efectos en «Reglas varias» de la ficha. Falta: su página (con el texto y las demás reglas)."],
+  ["5. Los hechiceros de Socotra", "parcial", "Hecho: la Transformación en árbol, con su tirada y sus efectos en «Reglas varias» de la ficha. Falta: su página (con el texto y las demás reglas)."],
   ["Virtudes y Defectos", "parcial", "Los 33 del libro están en el compendio; solo 28 tienen su texto (columna «Descripción»).", "#virtudes-defectos"],
   ["Fórmulas", "si", "Las 49 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
  ]},

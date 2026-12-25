@@ -5,6 +5,7 @@
      personalidad que encarna). La forma se elige la primera vez y es para siempre (pj.ascensoDivino; el Rasgo, en pj.ascensoVirtud).
    - Llamada feérica (RoP: Faerie, p. 120): un Rasgo de Simpatía nuevo o ±1 a uno que tenga. Se guardan en la ficha (pj.simpatia: [{ n, v }]).
    - Catarsis extática (Faith & Flame, pp. 97-98): Epifanía o Degradación, con experiencia, una Virtud o un Defecto de sorginak o de lamia.
+   Los de «Magia de setos» y «Magia Rival» están en crepefectoslim.js.
    decide(id, o) abre la que toque: o = { tipo, comprende, pts, dat (lo que dejó la tirada), txt, pid, bor, alAplicar }. */
 import { CHARS, S, tkey } from './state.js';
 import { h } from '../base.js';
@@ -16,6 +17,7 @@ import { conConfianza, puntosDe, puntuacion } from './confianza.js';
 import { cajaDado, dadosDe, lee, num } from './crepcomun.js';
 import { abreDecision, opPx, opVd, xpDe } from './crepdecide.js';
 import { openDecideCrep } from './crepusculo.js';
+import { VENTANAS_LIM } from './crepefectoslim.js';
 
 const veces = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
 const copia = v => (v ? JSON.parse(JSON.stringify(v)) : null);
@@ -248,7 +250,8 @@ const VENTANAS = { vit: vit, asc: asc, fee: fee, cat: cat };
 export function decide(id, o) {
   const pj = S.pj[id];
   if (!pj) return;
-  if (!VENTANAS[o.tipo]) { openDecideCrep(id, o); return; }
+  const v = VENTANAS[o.tipo] || VENTANAS_LIM[o.tipo];
+  if (!v) { openDecideCrep(id, o); return; }
   const c = calc(pj, entriesOf(id));
-  VENTANAS[o.tipo](id, completa(o, pj, c), pj, c);
+  v(id, completa(o, pj, c), pj, c);
 }

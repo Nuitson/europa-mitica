@@ -21,6 +21,7 @@ import { plegable } from './sobreui.js';
 import { esMovil, vmBotonVista, vmCabecera, vmOn, vmPestana, vmPlegables, vmTablas } from './vistamovil.js';
 import { crepBotones } from './crepusculos.js';
 import { rangoFeerico, simpatiaDe } from './crepefectos.js';
+import { filasLim } from './crepefectoslim.js';
 import { sheetMilagros } from './milagros.js';
 import { openHechizoAsist } from './hechizoasist.js';
 import { openPasoAsist } from './pasoasist.js';
@@ -41,7 +42,7 @@ import { borrarPj, exportPj, importButton, replaceButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
 import { viewEquipo } from './equipo.js';
 import { botones as ritBotones } from './rituales.js';
-import { crepPendNota } from './crepusculopend.js';
+import { crepEstadoNota, crepPendNota } from './crepusculopend.js';
 import { conMarcas } from './revision.js';
 import { pnjPorLugar } from './pnjlugar.js';
 import { GENERO_TXT, habReino, magiaFx, pideNota, REINO_POW_TXT, vdLabel, vdNest } from '../creation/rules.js';
@@ -319,6 +320,7 @@ function viewPj(id, tab) {
   const content = h('div', { class: 'content vmc' });
   const note = statusNote(); if (note) content.appendChild(note);
   const crpN = crepPendNota(id); if (crpN) content.appendChild(crpN);   // a Crepúsculo waiting for the master
+  const crpE = crepEstadoNota(id); if (crpE) content.appendChild(crpE);   // what one left for a while (without the Gift, taken away, a tree)
   if (cur === 'ficha' && pj.tipo === 'Criatura') pjCriatura(content, pj, id, { hurt: sheetHurt });
   else if (cur === 'poderes') pjCriaturaPoderes(content, pj, id);
   else if (cur === 'ficha') pjFicha(content, pj, c, id);
@@ -478,7 +480,7 @@ function sheetState(pj, c, id) {
   sec.appendChild(ledger('sh-est', [
     // pressed, the window to spend them (confianza.js); the score counts Determinación, Personalidad Heroica and Poca Determinación
     { l: 'Confianza', n: conConfianza(pj) ? puntosDe(pj) + (puntosDe(pj) === 1 ? ' Punto' : ' Puntos') : '', v: String(conConfianza(pj) ? puntuacion(pj).v : numv(pj.confianza)), info: conConfianza(pj) && id ? () => openConfianza(id) : null, ctl: conConfianza(pj) && id ? botonMenos(id) : null },
-    { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) }].concat(filasFicha(pj, c, id))));   // the experience written down is in Avance
+    { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) }].concat(filasLim(pj), filasFicha(pj, c, id))));   // the experience written down is in Avance
   return sec;
 }
 /* the «Reglas varias» tab: the rules windows that work out of this character's sheet, in sections; Hermetic magic, rule by rule */
