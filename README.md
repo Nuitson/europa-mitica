@@ -572,7 +572,7 @@ Las normas completas están en `CLAUDE.md`. En resumen:
 1. En Fork, en `desarrollo`: **Pull**.
 2. Cambia y prueba en local.
 3. En «Local Changes», marca solo los archivos que hayas cambiado, escribe qué hace el cambio, **Commit** y **Push**. Un commit por mejora.
-4. Cuando Nuitson lo decida, `desarrollo` se pasa a `main` y la web se publica.
+4. Cuando Nuitson o Trullenque lo decidan, `desarrollo` se pasa a `main` y la web se publica.
 
 **Ver y deshacer versiones:** el historial de Fork guarda todas. Para deshacer una, clic derecho sobre su commit → **Revert commit** (en `desarrollo`) y **Push**: se crea un commit que la deshace y la original sigue guardada. No se usa *force push* ni se borra historial.
 
