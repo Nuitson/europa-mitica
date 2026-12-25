@@ -2546,6 +2546,17 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .au-list { margin: 0; padding-left: 18px; font-size: .92em; }
 .au-roll { margin: 0; padding: 6px 10px; border-left: 3px solid var(--rule-2); }
 /* ficha de la alianza: hoja de pergamino */
+/* why a filter of the virtues' window is set, when someone tries to change it (creation/vdtab.js) */
+.vdt-aviso { flex: 1 0 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--gold); border-radius: 8px; background: color-mix(in srgb, var(--gold) 12%, var(--card)); }
+.vdt-aviso[hidden] { display: none; }
+.vdt-aviso p { margin: 0 0 8px; font-weight: 600; }
+.vdt-aviso .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+/* the effects of a Twilight, one box each (saga/crepusculo.js) */
+.crep-efs { display: grid; gap: 12px; }
+.crep-ef > .fld select { width: 100%; }
+.crep-ef .crep-op, .crep-ef > div:not(.fld-row) { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--rule-2); }
+.crep-ef .crep-el { margin: 0 0 4px; }
+.crep-ef .crep-av { color: var(--neg); }
 /* la cabecera: arriba aura, regio y Aegis en tres columnas iguales; debajo los datos, en dos columnas de pares */
 .hoja-head { display: grid; gap: 14px; padding: 16px 22px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); margin-bottom: 16px; }
 .hoja-mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 14px; border-bottom: 1px solid var(--rule-2); }

@@ -355,7 +355,7 @@ function openGenerador(o) {
   const sinGuardar = () => (g.n.trim() || g.desc.trim() || g.base != null) && !cerrando ? 'Hay un ' + que + ' a medias: si cierras, se pierde.' : '';
   let cerrando = false;
   const close = openModal(o.poder ? 'Diseñar un poder como un hechizo' : 'Diseñar un hechizo', [body], [atras, sigue, copia, proyBox, anadir].filter(Boolean), sinGuardar);
-  const card = document.querySelector('.modal-card');
+  const card = [...document.querySelectorAll('.modal-card')].pop();   // (it can open over another window)
   if (card) card.classList.add('gn-card');
   drawEfecto(); drawRes(); vista();
 }

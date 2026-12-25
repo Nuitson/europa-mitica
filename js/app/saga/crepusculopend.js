@@ -37,6 +37,19 @@ async function avisaMaster(id, o) {
   if (ok) toast('Se ha avisado al máster: decidirá las consecuencias.');
   return ok;
 }
+/* the master leaves one for later from its window (crepusculo.js, «Dejar pendiente»): the same note as a player's, with what was already
+   chosen (bor). o = { pid (the note it was opened from, if any), comprende, pts, bor }. Returns true when it is saved */
+async function dejaPendiente(id, o) {
+  const pj = S.pj[id];
+  if (!pj || !S.db || S.owner !== true) return false;
+  const lista = listaDe(pj), pts = Math.max(0, Math.round(Number(o.pts) || 0)), [anio, est] = curSeason();
+  const ya = o.pid && lista.find(p => p.id === o.pid);
+  const p = Object.assign({}, ya || { id: nuevoId(), t: Date.now(), anio: anio, est: est, tipo: 'crep', comprende: !!o.comprende, pts: pts, txt: '' });
+  if (o.bor) p.bor = o.bor; else delete p.bor;
+  const ok = await guarda(id, ya ? lista.map(x => (x.id === p.id ? p : x)) : lista.concat([p]), null);
+  if (ok) { AVISADO = cuantos(); toast('Crepúsculo de ' + (pj.nombre || 'un personaje') + ' pendiente: tienes el aviso en su ficha y en la pantalla del máster.'); }
+  return ok;
+}
 /* the master clears one (decided, or put aside) */
 async function quita(id, pid) {
   if (S.owner !== true || !S.db || !S.pj[id]) return false;
@@ -54,7 +67,7 @@ const resumen = p => TIPOS[p.tipo] + (p.tipo === 'crep' ? (p.comprende ? ': lo c
   + (p.anio ? ' (' + sname(p.anio, p.est) + ')' : '');
 function filaMaster(id, pj, p, conNombre) {
   const bs = [];
-  if (p.tipo === 'crep') bs.push(h('button', { type: 'button', class: 'btn', onclick: () => openDecideCrep(id, { comprende: p.comprende, pts: p.pts, alAplicar: () => quita(id, p.id) }) }, 'Elegir cicatriz y efectos…'));
+  if (p.tipo === 'crep') bs.push(h('button', { type: 'button', class: 'btn', onclick: () => openDecideCrep(id, { comprende: p.comprende, pts: p.pts, pid: p.id, bor: p.bor, alAplicar: () => quita(id, p.id) }) }, 'Elegir cicatriz y efectos…'));
   bs.push(h('button', { type: 'button', class: p.tipo === 'crep' ? 'btn ghost' : 'btn', title: p.tipo === 'crep' ? 'Quitar el aviso sin aplicar nada' : 'Ya lo he resuelto', onclick: ev => { ev.currentTarget.disabled = true; quita(id, p.id); } }, p.tipo === 'crep' ? 'Descartar' : 'Hecho'));
   return h('li', null, [h('span', null, [conNombre ? h('a', { href: '#pj--' + id + '--varias', text: pj.nombre || 'Sin nombre' }) : null, conNombre ? ': ' : '', h('b', { text: resumen(p) })]), h('span', { class: 'rit-act' }, bs)]);
 }
@@ -86,4 +99,4 @@ function avisaCrepPend() {
   toast(n === 1 ? 'Crepúsculo de ' + (L[0].pj.nombre || 'un personaje') + ': elige la cicatriz y las consecuencias.' : plural(n, 'Crepúsculo', 'Crepúsculos') + ' por decidir en la pantalla del máster.');
 }
 
-export { avisaCrepPend, avisaMaster, crepPendNota, crepPendSec, cuantos, pendientes, quita };
+export { avisaCrepPend, avisaMaster, crepPendNota, crepPendSec, cuantos, dejaPendiente, pendientes, quita };
