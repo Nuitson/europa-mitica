@@ -113,8 +113,7 @@ function renderSagaSide() {
   // such, its library and its vis), and the armoury and chronicle kept in the web
   const narm = Object.keys(S.arm).length, ncro = Object.keys(S.cro).length, fa = fichaArchivo();
   const cov = h('ul', null, sd.cov.map(d => h('li', null, sheetLink(d, raw, d === fa ? 'archivo' : ''))));
-  const nAl = window.EM_WEB.saga && window.EM_WEB.saga.alianza;
-  cov.insertBefore(h('li', null, docLink('#alianza--propia', ICON.sheet, nAl ? 'Ficha de ' + nAl : 'Ficha de la alianza', raw === 'alianza--propia')), cov.firstChild);
+  cov.insertBefore(h('li', null, docLink('#alianza--propia', ICON.sheet, 'Ficha', raw === 'alianza--propia')), cov.firstChild);
   // the covenant's vis: its page (saga/vispagina.js), with the pawns in the stock
   const rv = reservaVis();
   cov.insertBefore(h('li', null, docLink('#vis', SVG.vis, 'Vis de la alianza', raw === 'vis' || raw.startsWith('vis--'), rv.total + (rv.total === 1 ? ' peón' : ' peones'))), cov.firstChild.nextSibling);
