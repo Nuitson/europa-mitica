@@ -44,6 +44,7 @@ function tarjeta(d, o) {
     h('div', { class: 'bk-tags' }, [h('span', { class: 'bk-rank', style: '--a:' + d.color, text: d.insignia }), d.eye ? h('span', { class: 'bk-eye', text: d.eye }) : null,
       d.aliada ? h('span', { class: 'bk-mark bk-aliada', text: 'Biblioteca de ' + d.aliada }) : null,
       ...(d.marcas || []).map(m => h('span', { class: 'bk-mark' + (m.mal ? ' mal' : ''), text: m.t, title: m.title || null })),
+      d.nivel ? h('span', { class: 'bk-q', text: 'Nivel ' + d.nivel }) : null,
       d.cifra != null && d.cifra !== '' ? h('span', { class: 'bk-q' }, [icono(), d.cifraTxt + ' ' + d.cifra]) : null]),
     h('h3', { class: 'bk-title', text: d.titulo }),
     d.desc ? h('p', { class: 'bk-desc', text: d.desc }) : null,
@@ -65,12 +66,24 @@ function datosLibro(l) {
   const resumen = tipo === 'Tableta' ? libroLabel(l) : tipo === 'Realia' ? 'Colección de ' + (numv(l.piezas) || '?') + ' piezas' : tipo === 'Pictóricas' ? 'Obras pictóricas de ' + (tema || '?') : [tema ? (tipo === 'Tractatus' ? 'Tractatus' : 'Summa') + ' de ' + tema : '', nivelTxt].filter(Boolean).join(', ');
   return {
     img: l.img, abbr: artOf(l.tema) ? ABBR[artOf(l.tema)] : (TIPO_ABBR[l.tipo] || 'Lib'), color: colorLibro(l), insignia: (NOMBRE_TIPO[tipo] || tipo).split(' ')[0], eye: tema ? tema : NOMBRE_TIPO[tipo] || tipo,
+    nivel: tipo === 'Summa' || tipo === 'Tableta' ? txt(l.nivel) : '',
     cifra: tipo === 'Realia' || tipo === 'Pictóricas' ? '' : txt(l.calidad), cifraTxt: 'Calidad',
     marcas: [arte ? null : tema ? { t: 'Habilidad' } : null, mundano ? { t: 'MUNDANO' } : null, agot.length ? { t: 'Leído por ' + agot.length, title: agot.join(', ') } : null, prob.length ? { t: 'Revisar', mal: true, title: prob.join(' ') } : null].filter(Boolean),
     titulo: txt(l.n) || 'Sin título', desc: txt(l.nota) || resumen,
     autor: txt(l.autor), sub: [txt(l.idioma), txt(l.prop) ? 'de ' + txt(l.prop) : ''].filter(Boolean).join(' · ') || resumen, aliada: l.aliada || '', blason: l.blason || '' };
 }
 const libroTarjeta = (l, o) => tarjeta(datosLibro(l), o);
+
+/* ---------- a summa being studied: how far it takes the subject, and the px lost for reaching its level.
+   o: { tema, nivel, lv, xp (before), lv2 (after), meta (the px its level costs), da (what the study would give), entra (what counts) } */
+function topeSumma(o) {
+  const n = v => String(Math.round(v * 100) / 100).replace('.', ','), pierde = Math.max(0, o.da - o.entra), pct = v => Math.max(0, Math.min(100, v / o.meta * 100)) + '%', fin = o.xp + o.entra;
+  return h('div', { class: 'ts' + (pierde ? ' mal' : '') }, [
+    h('div', { class: 'ts-t' }, [h('b', { text: o.tema + ' ' + o.lv + (o.lv2 > o.lv ? ' → ' + o.lv2 : '') }), h('span', { text: 'Nivel de la summa: ' + o.nivel })]),
+    h('div', { class: 'ts-b', 'aria-hidden': 'true' }, [h('i', { class: 'ts-b2', style: 'width:' + pct(fin) }), h('i', { class: 'ts-b1', style: 'width:' + pct(o.xp) })]),
+    h('p', { text: n(o.xp) + ' + ' + n(o.entra) + ' = ' + n(fin) + ' px; el nivel ' + o.nivel + ' son ' + n(o.meta) + ' px' + (fin < o.meta ? ': después le quedarán ' + n(o.meta - fin) + ' por aprender de esta summa.' : ': con esto la summa ya no le enseña más.') }),
+    h('p', { class: 'ts-r', text: !o.entra ? '⚠ No aprende nada: ya tiene ' + o.tema + ' al nivel de la summa.' : pierde ? '⚠ Pierde ' + n(pierde) + ' de ' + n(o.da) + ' px: llega al nivel de la summa y solo entran ' + n(o.entra) + '.' : '✓ No pierde PX: ' + (o.entra === 1 ? 'entra 1.' : 'entran los ' + n(o.entra) + '.') })]);
+}
 
 /* ---------- a lab text: a spell or an enchantment */
 function datosTexto(t) {
@@ -216,4 +229,4 @@ function selector(items, valor, onChange, o) {
 const selectorLibros = (items, valor, onChange, o) => selector(items, valor, onChange, o);
 const selectorTextos = (items, valor, onChange, o) => selector(items, valor, onChange, Object.assign({ texto: true }, o));
 
-export { abreLibro, abreTexto, cuadricula, filas, tarjeta, hueco, libroTarjeta, ponLibro, ponTexto, selectorLibros, selectorTextos, textoTarjeta };
+export { abreLibro, abreTexto, cuadricula, filas, tarjeta, hueco, libroTarjeta, ponLibro, ponTexto, selectorLibros, selectorTextos, textoTarjeta, topeSumma };

@@ -2984,6 +2984,19 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .bk-rank { font: 700 10px/1 var(--f-body, inherit); letter-spacing: .07em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; color: #fff; background: color-mix(in srgb, var(--a) 80%, #000); }
 .bk-eye { font: 700 11px/1.2 var(--f-body, inherit); letter-spacing: .08em; text-transform: uppercase; color: var(--blood-ink, var(--blood)); }
 .bk-q { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font: 600 12px/1 var(--f-body, inherit); color: var(--ink-2); padding: 3px 8px; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--rule); }
+.bk-q + .bk-q { margin-left: 0; }
+/* lo que una summa sube hasta su nivel, y los PX que se pierden (topeSumma) */
+.ts { display: grid; gap: 7px; max-width: 720px; padding: 12px 14px; background: var(--card); border: 1px solid var(--rule-2); border-left: 4px solid var(--pos); border-radius: 10px; }
+.ts.mal { border-left-color: var(--gold); }
+.ts-t { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font: 400 16px/1.2 var(--f-body); color: var(--ink-2); }
+.ts-t b { font: 600 19px/1.2 var(--f-body); color: var(--ink); }
+.ts-b { position: relative; height: 10px; border-radius: 99px; overflow: hidden; background: var(--rule); }
+.ts-b i { position: absolute; inset: 0 auto 0 0; }
+.ts-b1 { background: var(--ink-3); }
+.ts-b2 { background: var(--pos); }
+.ts p { margin: 0; font: 400 15.5px/1.35 var(--f-body); color: var(--ink-2); }
+.ts .ts-r { font-weight: 600; font-size: 17px; color: var(--pos); }
+.ts.mal .ts-r { color: var(--gold); }
 .bk-mark { font: 700 10px/1 var(--f-body, inherit); letter-spacing: .06em; padding: 3px 6px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); border: 1px solid var(--rule); }
 .bk-mark.mal { color: var(--gold); border-color: var(--gold); }
 .bk-title { margin: 0; font: 600 17px/1.25 var(--f-head, inherit); color: var(--ink); }

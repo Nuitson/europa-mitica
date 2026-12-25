@@ -1,5 +1,5 @@
 /* Estaciones: reparto de experiencia, vis y tesorería. */
-import { selectorLibros } from './tarjetalibro.js';
+import { selectorLibros, topeSumma } from './tarjetalibro.js';
 import { cartasEn } from './correspondencia.js';
 import { enlaceMarca, marcadasDe, openMarcar, quitaMarca, revisionDe, tomaDestino } from './revision.js';
 import { ABBR, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
@@ -494,7 +494,8 @@ function openXpEditor(pjId, anio, est, pre) {
     ev.currentTarget.setAttribute('aria-expanded', tpx.el.hidden ? 'false' : 'true'); ev.currentTarget.textContent = tpx.el.hidden ? 'Ver la tabla de experiencia' : 'Ocultar la tabla de experiencia';
   } }, 'Ver la tabla de experiencia');
   let alCambiar = () => {};   // (the foot of the window and its folded parts follow every change; set once the window is there)
-  const updTotal = () => { alCambiar(); total.textContent = 'Total: ' + fmt(d.reparto.reduce((s, r) => s + (String(r.r || '').trim() ? effPx(r) : 0), 0)) + ' px' + (perdidos() ? ' (tras ' + perdidos() + (perdidos() === 1 ? ' mes perdido' : ' meses perdidos') + ')' : ''); aviso.textContent = avisoFuente(); aviso.hidden = !aviso.textContent; if (tpxVisible()) tpx.draw(); };
+  let pintaTope = () => {};   // (what a summa gives up to its level, drawn again with the months lost)
+  const updTotal = () => { alCambiar(); pintaTope(); total.textContent = 'Total: ' + fmt(d.reparto.reduce((s, r) => s + (String(r.r || '').trim() ? effPx(r) : 0), 0)) + ' px' + (perdidos() ? ' (tras ' + perdidos() + (perdidos() === 1 ? ' mes perdido' : ' meses perdidos') + ')' : ''); aviso.textContent = avisoFuente(); aviso.hidden = !aviso.textContent; if (tpxVisible()) tpx.draw(); };
   /* a source that gives its px to one trait (a book studied, a teacher's class): its row is fixed and no other trait can be added
      (only the rows that come by themselves stay: Correspondencia, Estudio Independiente, the rutinas' Informidad) */
   const clave = x => artOf(x || '') || tkey(x || '');
@@ -597,23 +598,34 @@ function openXpEditor(pjId, anio, est, pre) {
   };
   const drawEstudio = () => {
     const t = d.tipo || '', kids = [];
-    estCalc = null; pracPon = null;
+    estCalc = null; pracPon = null; pintaTope = () => {};
     if (/^Estudio: (summa|tractatus|textos)$/.test(t)) {
       const summa = t === 'Estudio: summa', pend = t === 'Estudio: textos';
       const { sumas, gastadas, leidos, tratL } = librosDe();
       const L = summa ? sumas : tratL;
       const res = h('p', { class: 'fh', 'aria-live': 'polite' });
+      const topeBox = h('div', { 'aria-live': 'polite' });
       const e = efectosDe(pj);
       const calc2 = () => {
         const b = L.find(x => x._id === d.libro);
+        pintaTope = () => {}; topeBox.replaceChildren();
         if (!b) { res.textContent = L.length ? 'Elige el libro para proponer los PX.' : 'La biblioteca no tiene ' + (summa ? 'summae.' : 'tractatus ni realia.'); return null; }
         const bo = d.bonoEst && e.libroCond ? e.libroCond : 0, virN = e.it.filter(x => /lector|mediocre/i.test(x.n)).map(x => x.n).join(', ') || 'Virtudes y Defectos';
         const cond = Math.min(0, Math.max(-6, Math.round(numv(d.cond)))), vir = numv(e.libro), bruto = Math.max(1, numv(b.calidad) + vir + cond);
         const lvl = traitLevel(base, b.tema || ''), tope = summa && numv(b.nivel) && lvl.lv >= numv(b.nivel);
         // a summa gives no px beyond its level: only what is left to reach it counts (the Lector Perceptivo's +3 is part of that; the Bono de Estudio's extra goes on top if the option says so)
         const falta = tope ? 0 : summa && numv(b.nivel) && String(b.tema || '').trim() ? Math.max(0, (artOf(b.tema) ? artCost : abCost)(numv(b.nivel)) - lvl.xp) : Infinity;
-        const px = extrasEstudio() ? Math.min(bruto, falta) + bo : Math.min(bruto + bo, falta), corta = px < bruto + bo;
-        res.textContent = 'Calidad ' + numv(b.calidad) + (vir ? ' ' + signed(vir) + ' (' + virN + ')' : '') + (bo ? ' +' + bo + ' (Bono de Estudio)' : '') + (cond ? ' ' + cond + ' (malas condiciones)' : '') + ' = ' + (bruto + bo) + ' px en ' + (b.tema || '?') + '.' + (summa ? ' La summa no sube ' + (b.tema || 'el rasgo') + ' por encima de su nivel (' + (b.nivel || '?') + ')' + (tope ? ': ya lo tiene a ' + lvl.lv + ', no aprende nada.' : corta ? ': solo faltan ' + fmt(falta) + ' px, así que entran ' + fmt(px) + (extrasEstudio() && bo ? ' (con el extra del Bono de Estudio)' : '') + '.' : '.') : '');
+        const px = extrasEstudio() ? Math.min(bruto, falta) + bo : Math.min(bruto + bo, falta);
+        res.textContent = 'Calidad ' + numv(b.calidad) + (vir ? ' ' + signed(vir) + ' (' + virN + ')' : '') + (bo ? ' +' + bo + ' (Bono de Estudio)' : '') + (cond ? ' ' + cond + ' (malas condiciones)' : '') + ' = ' + (bruto + bo) + ' px en ' + (b.tema || '?') + '.' + (summa && !numv(b.nivel) ? ' La summa no tiene puesto su nivel: no se sabe hasta dónde enseña.' : '');
+        if (summa && isFinite(falta)) {
+          // (the px that go in are those saved: with the Affinity and the months lost, and never past what is left to reach the level)
+          const ef = v => effPx({ r: b.tema, _in: v, _raw: true }), art = artOf(b.tema);
+          pintaTope = () => {
+            const entra = tope ? 0 : Math.min(ef(px), falta + (extrasEstudio() ? bo : 0));
+            topeBox.replaceChildren(topeSumma({ tema: b.tema, nivel: numv(b.nivel), lv: lvl.lv, xp: lvl.xp, lv2: (art ? artLvl : abLvl)(lvl.xp + entra), meta: (art ? artCost : abCost)(numv(b.nivel)), da: ef(bruto + bo), entra: entra }));
+          };
+          pintaTope();
+        }
         return { b, px };
       };
       estCalc = calc2;
@@ -628,7 +640,7 @@ function openXpEditor(pjId, anio, est, pre) {
         field('Condiciones de estudio', sel([[0, 'Buenas'], [-1, 'Algo malas (−1)'], [-2, 'Malas (−2)'], [-3, 'Malas (−3)'], [-4, 'Muy malas (−4)'], [-5, 'Muy malas (−5)'], [-6, 'Pésimas (−6)']], d.cond || 0, v => { d.cond = Number(v) || 0; const r = calc2(); if (r) autoFila(r.b.tema || '', r.px, r.b.n); }, { 'aria-label': 'Condiciones de estudio' }), 'Hasta −6 a la Calidad, a discreción del narrador')]),
         e.libroCond ? h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': d.bonoEst ? 'true' : 'false', title: 'Bono de Estudio: +' + e.libroCond + ' a la Calidad de los textos que estudia, si el entorno lo permite',
           onclick: ev => { d.bonoEst = !d.bonoEst; ev.currentTarget.setAttribute('aria-pressed', d.bonoEst ? 'true' : 'false'); ev.currentTarget.textContent = (d.bonoEst ? 'Quitar' : 'Aplicar') + ' el Bono de Estudio (+' + e.libroCond + ')'; const r = calc2(); if (r) autoFila(r.b.tema || '', r.px, r.b.n); } }, (d.bonoEst ? 'Quitar' : 'Aplicar') + ' el Bono de Estudio (+' + e.libroCond + ')') : null,
-        res, h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { const r = calc2(); if (!r) return; if (ajena()) toast('La experiencia de esta estación sale de otra actividad o de la aventura.'); ponerFila(r.b.tema || '', r.px); if (!String(d.actividad || '').trim()) { d.actividad = 'Estudiar «' + r.b.n + '»'; actI.value = d.actividad; } } }, 'Poner en el reparto')),
+        res, topeBox, h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { const r = calc2(); if (!r) return; if (ajena()) toast('La experiencia de esta estación sale de otra actividad o de la aventura.'); ponerFila(r.b.tema || '', r.px); if (!String(d.actividad || '').trim()) { d.actividad = 'Estudiar «' + r.b.n + '»'; actI.value = d.actividad; } } }, 'Poner en el reparto')),
         h('details', {}, [h('summary', { text: 'Condiciones de estudio («Alianzas», pág. 134)' })].concat(ESTUDIO_TXT.map(x => h('p', { class: 'fh', text: x })))));
       calc2();
     } else if (t === 'Estudio: vis') {
