@@ -2,6 +2,7 @@
    - the place is the one written in the sheet (pj.lugar) or, without it, the covenant that has them in its «Habitantes» (ficha.hab.personas, with pj);
    - the standing (pj.estatus, a key of ESTATUS) is the one chosen in the sheet, else their group in that covenant's «Habitantes», else what their type says.
    Nothing is written: a PNJ moves by itself when the covenant's sheet changes. */
+import { norm } from '../base.js';
 import { S, tkey } from './state.js';
 import { GRUPOS } from './alianzahojas.js';
 import { otrasIds, otrasOcultas, sagaCov } from './covenant.js';
@@ -30,8 +31,8 @@ function sitioDe(id, p, als) {
   return { k: k, n: al ? al.n : String(p.lugar || '').trim(), al: al, est: est };
 }
 
-/* the list in groups: [{ k, n, al, lista, estatus: [{ k, n, lista }] }], the saga's covenant first, the other places by name and those with none last */
-function pnjPorLugar(lista) {
+/* the list in groups (labor: the saga's grogs, inside each place by the work they do): [{ k, n, al, lista, estatus: [{ k, n, lista }] }], the saga's covenant first, the other places by name and those with none last */
+function pnjPorLugar(lista, labor) {
   const als = alianzas(), G = new Map();
   lista.forEach(p => {
     const s = sitioDe(p._id, p, als);
@@ -41,9 +42,23 @@ function pnjPorLugar(lista) {
   const orden = g => (g.al && g.al.propia ? 0 : g.k ? 1 : 2);
   return [...G.values()].sort((a, b) => orden(a) - orden(b) || a.n.localeCompare(b.n, 'es')).map(g => ({
     k: g.k, n: g.n, al: g.al, lista: g.lista.map(x => x[0]),
-    estatus: ESTATUS.map(([k, n]) => ({ k: k, n: g.al ? n : k === 'consejo' ? 'Magi' : k === 'turba' ? 'Grogs' : n, lista: g.lista.filter(x => x[1] === k).map(x => x[0]) })).filter(e => e.lista.length),
+    estatus: labor ? porLabor(g.lista.map(x => x[0])) : ESTATUS.map(([k, n]) => ({ k: k, n: g.al ? n : k === 'consejo' ? 'Magi' : k === 'turba' ? 'Grogs' : n, lista: g.lista.filter(x => x[1] === k).map(x => x[0]) })).filter(e => e.lista.length),
   }));
+}
+/* the saga's grogs by the work they do, for the side panel and the page «Grogs»: the standing of the sheet or the covenant's «Habitantes»; without them, what
+   the concept starts with («Sirviente: panadero», «Soldado de…»). [{ k, n, lista }], and in each one by trade and name */
+const LABORES = [['turba', 'Guerreros', /^(guerrer|soldad|guardia)/], ['sirvientes', 'Sirvientes', /^(sirvient|criad)/], ['transportistas', 'Transportistas', /^(transportista|carreter)/],
+  ['jornaleros', 'Jornaleros', /^jornaler/], ['especialistas', 'Especialistas', /^(especialista|artesan)/]];
+const oficioDe = p => { const m = /^(?:Guerrero|Sirviente|Transportista|Jornalero|Especialista): (.+)$/.exec(String(p.concepto || '').trim()); return m ? m[1] : ''; };
+function porLabor(lista) {
+  const als = alianzas();
+  const labor = p => {
+    const x = als.map(a => personas(a).find(q => q && q.pj === p._id)).find(Boolean), g = [p.estatus, x && x.g].map(e => (e === 'artesanos' ? 'especialistas' : e)).find(e => LABORES.some(l => l[0] === e));
+    return g || (LABORES.find(l => l[2].test(norm(p.concepto || ''))) || ['otros'])[0];
+  };
+  const L = lista.map(p => [p, labor(p)]).sort((a, b) => oficioDe(a[0]).localeCompare(oficioDe(b[0]), 'es') || String(a[0].nombre).localeCompare(String(b[0].nombre), 'es'));
+  return LABORES.concat([['otros', 'Sin labor']]).map(([k, n]) => ({ k: k, n: n, lista: L.filter(x => x[1] === k).map(x => x[0]) })).filter(g => g.lista.length);
 }
 const nombresLugares = () => alianzas().map(a => a.n).concat(Object.values(S.pj).filter(p => p.pnj && p.lugar).map(p => p.lugar));
 
-export { ESTATUS, nombresLugares, pnjPorLugar, sitioDe };
+export { ESTATUS, nombresLugares, oficioDe, pnjPorLugar, porLabor, sitioDe };

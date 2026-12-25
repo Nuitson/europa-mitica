@@ -9,7 +9,7 @@ import { serviciosPendientes } from './servicio.js';
 import { ARTS, h } from '../base.js';
 import { conFuera, S, SEASONS, tkey } from './state.js';
 import { dbWrite, falta, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
-import { canWrite, skey, snext, sname, visDeEstacion } from './rules.js';
+import { esGrog, canWrite, skey, snext, sname, visDeEstacion } from './rules.js';
 import { finDeAlianza } from './alianza.js';
 import { propuestaPago } from './gobierno.js';
 import { contabilidad, writeEstado } from './seasons.js';
@@ -67,7 +67,9 @@ function propuestas(na, ne) {
 function pendientesDe(a, e, conPaquete) {
   const k = '--' + a + '-' + e, out = [];
   const sinReparto = pjsSorted(false).filter(p => !p.pnj && sinActividad(S.av[p._id + k]) && !(conPaquete ? conPaquete.has(p._id) : sigue(p)));   // (the NPCs are the master's, apart)
-  if (sinReparto.length) out.push({ txt: 'Sin actividad elegida en esta estación', pjs: sinReparto });
+  const fijos = sinReparto.filter(p => !esGrog(p)), grogs = sinReparto.filter(esGrog);   // (the grogs, occasional characters, in a line of their own)
+  if (fijos.length) out.push({ txt: 'Sin actividad elegida en esta estación', pjs: fijos });
+  if (grogs.length) out.push({ txt: 'Grogs sin actividad', pjs: grogs });
   const conAventura = sinReparto.filter(p => aventurasDe(p, a, e).length);
   if (conAventura.length) out.push({ txt: 'De ellos, con una aventura que elegir', pjs: conAventura });
   if (e === 4) {

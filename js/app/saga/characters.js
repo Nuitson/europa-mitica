@@ -9,7 +9,7 @@ import { autoGuardado, restaura } from './autoguardado.js';
 import { retratoDe } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { gridGrogs } from './grogselegir.js';
-import { esMio, porElegir, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
+import { esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
@@ -45,7 +45,7 @@ import { combate, viewEquipo } from './equipo.js';
 import { botones as ritBotones } from './rituales.js';
 import { crepEstadoNota, crepPendNota } from './crepusculopend.js';
 import { conMarcas } from './revision.js';
-import { pnjPorLugar } from './pnjlugar.js';
+import { oficioDe, pnjPorLugar } from './pnjlugar.js';
 import { GENERO_TXT, habReino, magiaFx, pideNota, REINO_POW_TXT, vdEntry, vdLabel, vdNest } from '../creation/rules.js';
 import { viewEditor } from '../creation/editor.js';
 import { iconoCat, iconoHab } from './iconos.js';
@@ -76,36 +76,57 @@ function viewCharacters() {
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Personajes', null]]));
   page.appendChild(h('h1', { class: 'doc-title', text: 'Personajes' }));
-  page.appendChild(h('p', { class: 'doc-blurb' }, ['Las fichas vivas de la saga. Cada estación se reparte la experiencia y los niveles se recalculan solos. Los personajes que lleva el máster están en ', h('a', { href: '#pnj', text: 'PNJ' }), '.']));
+  page.appendChild(h('p', { class: 'doc-blurb' }, ['Las fichas vivas de la saga. Cada estación se reparte la experiencia y los niveles se recalculan solos. Los grogs, que se juegan de vez en cuando, están en ', h('a', { href: '#grogs', text: 'Grogs' }), ', y los personajes que lleva el máster, en ', h('a', { href: '#pnj', text: 'PNJ' }), '.']));
   // «Nuevo personaje» asks what to create: a magus, a companion or a grog, and a human or another being (saga/nuevo.js); the PNJ button is the same
   if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo() }, 'Nuevo personaje'), ...importButton()]));
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);
-  // the non-player characters have their own section (viewPnjs)
-  const all = pjsSorted(true).filter(p => !p.pnj && !p.enterrado && !porElegir(p)), crias = criaturasSorted().filter(p => !p.pnj && !p.enterrado);
+  // the grogs and the non-player characters have their own sections (viewGrogs, viewPnjs)
+  const all = pjsSorted(true).filter(p => !p.pnj && !esGrog(p) && !p.enterrado), crias = criaturasSorted().filter(p => !p.pnj && !p.enterrado);
   if (!all.length && !crias.length && !enterrados().length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay personajes en la saga.' }), canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => openNuevo() }, 'Crear el primero') : null]));
   const [ca] = curSeason();
   TIPOS.forEach(t => {
     const list = all.filter(p => (TIPOS.includes(p.tipo) ? p.tipo : 'Otro') === t);
     if (!list.length) return;
     content.appendChild(h('h3', { text: TIPOS_PL[t] }));
-    const grid = h('div', { class: 'docs saga-cards' });
-    list.forEach(p => {
-      const ent = entriesOf(p._id).filter(e => !e.paquete);
-      grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [retrato(p, 'mono big'), h('div', { class: 'in' }, [
-        h('div', { class: 'dp', text: [p.casa, esReserva(p) ? 'grog de reserva: cualquier jugador' : p.jugador ? 'juega ' + p.jugador : ''].filter(Boolean).join(' · ') }),
-        h('div', { class: 'dt1', text: p.nombre }),
-        p.sub || p.nacimiento ? h('div', { class: 'db', text: [p.sub, edadTxt(ca, p.nacimiento)].filter(Boolean).join(' · ') }) : null,
-        h('div', { class: 'dm', text: (ent.length === 1 ? '1 estación' : ent.length + ' estaciones') + (p.activo === false ? ' · fuera de juego' : '') + (p.publicado === false ? ' · sin publicar' : '') })])]));
-    });
-    content.appendChild(grid);
+    content.appendChild(h('div', { class: 'docs saga-cards' }, list.map(p => tarjetaPj(p, ca))));
   });
-  content.append(...gridGrogs(retrato));
   if (crias.length) content.append(...gridCriaturas(crias));
   content.append(...cementerio());
   page.appendChild(content);
   document.title = 'Personajes — Europa Mítica';
+}
+/* a character's card, in «Personajes» and in «Grogs» (a grog says its trade) */
+function tarjetaPj(p, ca) {
+  const ent = entriesOf(p._id).filter(e => !e.paquete), que = p.sub || (esGrog(p) ? oficioDe(p) : '');
+  return h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [retrato(p, 'mono big'), h('div', { class: 'in' }, [
+    h('div', { class: 'dp', text: [p.casa, esReserva(p) ? 'grog de reserva: cualquier jugador' : p.jugador ? 'juega ' + p.jugador : ''].filter(Boolean).join(' · ') }),
+    h('div', { class: 'dt1', text: p.nombre }),
+    que || p.nacimiento ? h('div', { class: 'db', text: [que, edadTxt(ca, p.nacimiento)].filter(Boolean).join(' · ') }) : null,
+    h('div', { class: 'dm', text: (ent.length === 1 ? '1 estación' : ent.length + ' estaciones') + (p.activo === false ? ' · fuera de juego' : '') + (p.publicado === false ? ' · sin publicar' : '') })])]);
+}
+
+/* ---------- GROGS: occasional characters, apart from «Personajes» like the PNJ: by covenant and, inside, by the work they do (pnjlugar.js);
+   below, the ones a player can still choose (grogselegir.js) */
+function viewGrogs() {
+  page.innerHTML = '';
+  page.appendChild(sagaCrumbs([['Grogs', null]]));
+  page.appendChild(h('h1', { class: 'doc-title', text: 'Grogs' }));
+  page.appendChild(h('p', { class: 'doc-blurb', text: 'Los grogs son personajes ocasionales: se juegan de vez en cuando. Están ordenados por alianza y por la labor que hacen en ella, según su hoja de Habitantes.' }));
+  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ papel: 'grog' }) }, 'Nuevo grog'), ...importButton()]));
+  const content = h('div', { class: 'content', style: 'margin-top:22px' }), note = statusNote(), [ca] = curSeason();
+  if (note) content.appendChild(note);
+  const all = pjsSorted(true).filter(p => esGrog(p) && !p.enterrado && !porElegir(p)), elegir = gridGrogs(retrato);
+  if (!all.length && !elegir.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, h('p', { text: 'Todavía no hay grogs en la saga.' })));
+  const grupos = pnjPorLugar(all, true);
+  grupos.forEach(g => {
+    if (g.k || grupos.length > 1) content.appendChild(h('h2', { class: 'pnj-lugar' }, [g.al ? h('a', { href: g.al.href, text: g.n }) : g.n, ' (' + g.lista.length + ')']));
+    g.estatus.forEach(t => content.append(h('h3', { text: t.n }), h('div', { class: 'docs saga-cards' }, t.lista.map(p => tarjetaPj(p, ca)))));
+  });
+  content.append(...elegir);
+  page.appendChild(content);
+  document.title = 'Grogs — Europa Mítica';
 }
 /* does this account change this character? (a player: their own and the reserve grogs; the master: all) */
 const puedo = id => canWrite() && esMio(id);
@@ -183,7 +204,7 @@ function viewPj(id, tab) {
   const entries = entriesOf(id);
   const c = calc(pj, entries);
   const [ca, ce] = curSeason();
-  page.appendChild(sagaCrumbs(pj.pnj ? [['PNJ', '#pnj'], [pj.nombre, null]] : [['Personajes', '#personajes'], [pj.nombre, null]]));
+  page.appendChild(sagaCrumbs([seccionPj(pj), [pj.nombre, null]]));
   const head = h('header', { class: 'pj-head' });
   const ret = retrato(pj, 'pj-portrait');
   if (ret.tagName === 'IMG' && portraitSrc(pj)) zoomImg(ret, ret.src);   // pressed, the portrait opens big
@@ -1407,6 +1428,7 @@ function sagaRoute(raw) {
   if (raw === 'estaciones--analisis' || raw.startsWith('estaciones--analisis--')) { viewAnalisis(raw.split('--')[2]); return true; }
   if (raw === 'estaciones' || raw.startsWith('estaciones--')) { viewSeasons(raw.split('--')[1]); return true; }
   if (raw === 'personajes') { viewCharacters(); return true; }
+  if (raw === 'grogs') { viewGrogs(); return true; }
   if (raw === 'armeria' || raw.startsWith('armeria--')) { viewArmeria(raw.split('--')[1]); return true; }
   // (its old tabs in the covenant's sheet)
   if (raw === 'alianza--propia--vis' || raw === 'alianza--propia--fvis') { location.replace(raw === 'alianza--propia--vis' ? '#vis' : '#vis--fuentes'); return true; }

@@ -1,6 +1,6 @@
 /* Los grogs de la alianza por elegir: los que se generan para ella (al azar en el editor de alianzas, generapj.js, o con «Hacerle ficha de grog», alianzahojas.js)
    se guardan sin publicar y con porElegir. El servidor no manda su ficha a ningún jugador, solo quién es (api «mios» → S.grogs: nombre, papel, género y año en que
-   nació). En «Personajes», un jugador elige el suyo (api «elegirGrog»): pasa a su nombre y se publica. El máster los ve con su ficha, y puede volver a esconder los que ya
+   nació). En «Grogs», un jugador elige el suyo (api «elegirGrog»): pasa a su nombre y se publica. El máster los ve con su ficha, y puede volver a esconder los que ya
    están a la vista. Mientras nadie los elige no cuentan en las estaciones ni en el envejecimiento (porElegir, rules.js). */
 import { h } from '../base.js';
 import { S } from './state.js';
@@ -49,7 +49,7 @@ function openOcultar() {
   [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
 }
 
-/* the section of the page «Personajes»; retrato: how that page draws a portrait */
+/* the section of the page «Grogs»; retrato: how that page draws a portrait */
 function gridGrogs(retrato) {
   if (!canWrite()) return [];
   const master = S.owner === true;

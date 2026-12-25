@@ -7,7 +7,7 @@ import { retratoDe, retratoPj } from './imagenes.js';
 import { monogram, pjsSorted, sagaChanged, statusNote } from './core.js';
 import { enfoca, focusPending } from '../views.js';
 import { hbActive, hbSync, hbTitle } from './homebrew.js';
-import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esReserva, porElegir, numv, quedaArm, reservaVis, skey, sname } from './rules.js';
+import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esGrog, esReserva, porElegir, numv, quedaArm, reservaVis, skey, sname } from './rules.js';
 import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { galeriaFlotante } from './galeria.js';
@@ -29,12 +29,13 @@ const SVG = {
   hb: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2.5h7.5L13 5v8.5H3z"/><path d="M5.5 7h5M5.5 9.5h5M5.5 12h3"/></svg>',
   arm: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 11.5 4.5M10 3l3 3M4.5 9.5l2 2M2.5 13.5l1-1"/></svg>',
   cro: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h8v11H4z"/><path d="M6 5.5h4M6 8h4M6 10.5h2.5"/></svg>',
+  grog: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8.6a4 4 0 0 1 8 0z"/><path d="M1.8 8.6h10.4" stroke-linecap="round"/><path d="M3 14.5v-1.2c0-1.1 1.7-2 4-2s4 .9 4 2v1.2"/><path d="M13.8 14.5V3.6M13.8 1.2l1 2.4h-2z" stroke-linecap="round"/></svg>',
   pnj: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4.6 8.2V6.9a3.4 3.4 0 0 1 6.8 0v1.3"/><path d="M4.6 8.2c0 1.6 1.5 2.7 3.4 2.7s3.4-1.1 3.4-2.7"/><path d="M6.3 7.6h.01M9.7 7.6h.01" stroke-width="2" stroke-linecap="round"/><path d="M2.8 14.5c.6-2 2.7-3.3 5.2-3.3s4.6 1.3 5.2 3.3"/></svg>',
   vis: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8c2.6 3.3 4.2 5.7 4.2 7.9a4.2 4.2 0 0 1-8.4 0c0-2.2 1.6-4.6 4.2-7.9z"/><path d="M6.2 10.2a1.9 1.9 0 0 0 1.8 1.6"/></svg>',
   trib: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 6 8 2.5 13.5 6M3.5 6v6M6.5 6v6M9.5 6v6M12.5 6v6M2 13.5h12"/></svg>'
 };
 // the characters by kind, as the side panel groups them (an «Otro» goes with the companions)
-const PJ_GRUPOS = [['magi', 'Magi', ['Magus', 'Aprendiz']], ['comp', 'Compañeros', ['Compañero', 'Otro']], ['grogs', 'Grogs', ['Grog']]];
+const PJ_GRUPOS = [['magi', 'Magi', ['Magus', 'Aprendiz']], ['comp', 'Compañeros', ['Compañero', 'Otro']]];
 const docLink = (href, icon, text, on, small) => h('a', { class: 't-doc', href: href, 'aria-current': on ? 'page' : null, html: icon + '<span>' + esc(text) + (small ? ' <small>' + esc(small) + '</small>' : '') + '</span>' });
 const groupLabel = (icon, text) => h('div', { class: 't-folder t-group', html: icon + '<span>' + esc(text) + '</span>' });
 const sheetLink = (d, raw, small) => h('a', { class: 't-doc', href: '#' + d.id, 'data-doc': d.id, 'aria-current': raw.split('--')[0] === d.id ? 'page' : null, html: ICON.sheet + '<span>' + esc(d.title) + (small ? ' <small>' + esc(small) + '</small>' : '') + '</span>' });
@@ -76,18 +77,16 @@ function renderSagaSide() {
   // the chronicle is the saga's, not the covenant's
   const ncro = Object.keys(S.cro).length;
   u.appendChild(h('li', null, docLink('#cronica', SVG.cro, 'Crónica', raw === 'cronica' || raw.startsWith('cronica--'), ncro ? String(ncro) : '')));
-  // the characters, in three groups that fold, like the folder itself; the master's (PNJ) go in their own section below
-  const todos = pjsSorted(false), pjs = todos.filter(p => !p.pnj), pnjs = todos.filter(p => p.pnj);
+  // the characters, in groups that fold, like the folder itself; the grogs (occasional characters) and the master's (PNJ) go in their own sections below
+  const todos = pjsSorted(false), pjs = todos.filter(p => !p.pnj && !esGrog(p)), grogs = todos.filter(esGrog), pnjs = todos.filter(p => p.pnj);
   const groups = h('ul');
+  const fila = p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, title: esReserva(p) ? 'Grog de reserva: lo puede llevar cualquier jugador' : null, }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre + (esReserva(p) ? ' · reserva' : '') }), sinLeerYo(p._id).length ? h('span', { class: 't-carta', title: 'Carta nueva', 'aria-label': 'Carta nueva', text: '✉' }) : null, marcadasDe(p._id).length ? h('span', { class: 't-carta t-mal', title: 'El máster ha marcado una estación para revisar', 'aria-label': 'Estación para revisar', text: '⚠' }) : null]));
   PJ_GRUPOS.forEach(([k, name, tipos]) => {
-    const L = pjs.filter(p => k === 'comp' ? !['Magus', 'Aprendiz', 'Grog'].includes(p.tipo) : tipos.includes(p.tipo));
-    const sub = h('ul', null, L.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, title: esReserva(p) ? 'Grog de reserva: lo puede llevar cualquier jugador' : null, }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre + (esReserva(p) ? ' · reserva' : '') }), sinLeerYo(p._id).length ? h('span', { class: 't-carta', title: 'Carta nueva', 'aria-label': 'Carta nueva', text: '✉' }) : null, marcadasDe(p._id).length ? h('span', { class: 't-carta t-mal', title: 'El máster ha marcado una estación para revisar', 'aria-label': 'Estación para revisar', text: '⚠' }) : null]))));
+    const L = pjs.filter(p => k === 'comp' ? !['Magus', 'Aprendiz'].includes(p.tipo) : tipos.includes(p.tipo));
+    const sub = h('ul', null, L.map(fila));
     // the characters' own spreadsheets in the saga's archive (Astrid's…) go with the magi
     if (k === 'magi') sd.pj.forEach(d => sub.appendChild(h('li', null, sheetLink(d, raw))));
     if (!sub.children.length) sub.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));
-    // the covenant's grogs nobody has chosen yet: only how many (grogselegir.js)
-    const nPor = k !== 'grogs' ? 0 : S.owner === true ? Object.values(S.pj).filter(porElegir).length : canWrite() ? (S.grogs || []).length : 0;
-    if (nPor) sub.appendChild(h('li', null, h('a', { class: 't-doc t-pj', href: '#personajes', onclick: () => { enfoca('por-elegir'); if (raw === 'personajes') focusPending(); }, text: (S.owner === true ? 'Por elegir · ' : 'Elegir un grog · ') + nPor })));
     groups.appendChild(foldLi('pj-' + k, groupLabel('', name + (L.length ? ' · ' + L.length : '')), sub));
   });
   // the creatures (pj.tipo 'Criatura'), in their own group, as on the Personajes page
@@ -96,18 +95,25 @@ function renderSagaSide() {
   if (!subC.children.length) subC.appendChild(h('li', { class: 't-none', text: 'Ninguna' }));
   groups.appendChild(foldLi('pj-cria', groupLabel('', 'Criaturas' + (crias.length ? ' · ' + crias.length : '')), subC));
   u.appendChild(foldLi('pjs', docLink('#personajes', SVG.pj, 'Personajes', raw === 'personajes' || raw === 'pj-nuevo'), groups));
-  if (pnjs.length || S.owner === true) {
-    // by place or covenant and, inside, by standing (pnjlugar.js); a standing opens by itself when the character on the page is in it
-    const aqui = p => raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--');
-    const G = pnjPorLugar(pnjs), subP = h('ul');
-    const estatusDe = (g, ul) => { g.estatus.forEach(t => ul.appendChild(foldLi('pnj-' + g.k + '-' + t.k, groupLabel('', t.n + ' · ' + t.lista.length),
-      h('ul', null, t.lista.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': aqui(p) ? 'page' : null }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre })])))), t.lista.some(aqui)))); return ul; };
+  // the grogs and the PNJ, by place or covenant and, inside, by the work they do or their standing (pnjlugar.js); each of these opens by itself when the character on the page is in it
+  const aqui = p => raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--');
+  const porLugar = (pre, G, li, subP) => {
+    const estatusDe = (g, ul) => { g.estatus.forEach(t => ul.appendChild(foldLi(pre + '-' + g.k + '-' + t.k, groupLabel('', t.n + ' · ' + t.lista.length), h('ul', null, t.lista.map(li)), t.lista.some(aqui)))); return ul; };
     if (G.length === 1 && !G[0].k) estatusDe(G[0], subP);   // (nobody has a place yet)
     else G.forEach(g => {
       const txt = '<span>' + esc(g.n) + ' · ' + g.lista.length + '</span>';
-      subP.appendChild(foldLi('pnj-' + (g.k || 'sin'), g.al ? h('a', { class: 't-folder t-group', href: g.al.href, title: 'Ficha de ' + g.n, 'aria-current': '#' + raw === g.al.href ? 'page' : null, html: txt }) : h('div', { class: 't-folder t-group', html: txt }), estatusDe(g, h('ul'))));
+      subP.appendChild(foldLi(pre + '-' + (g.k || 'sin'), g.al ? h('a', { class: 't-folder t-group', href: g.al.href, title: 'Ficha de ' + g.n, 'aria-current': '#' + raw === g.al.href ? 'page' : null, html: txt }) : h('div', { class: 't-folder t-group', html: txt }), estatusDe(g, h('ul'))));
     });
     if (!subP.children.length) subP.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));
+    return subP;
+  };
+  // (the covenant's grogs nobody has chosen yet: only how many, grogselegir.js)
+  const nPor = S.owner === true ? Object.values(S.pj).filter(porElegir).length : canWrite() ? (S.grogs || []).length : 0;
+  const subG = h('ul');
+  if (nPor) subG.appendChild(h('li', null, h('a', { class: 't-doc t-pj', href: '#grogs', onclick: () => { enfoca('por-elegir'); if (raw === 'grogs') focusPending(); }, text: (S.owner === true ? 'Por elegir · ' : 'Elegir un grog · ') + nPor })));
+  u.appendChild(foldLi('grogs', docLink('#grogs', SVG.grog, 'Grogs', raw === 'grogs', grogs.length ? String(grogs.length) : ''), porLugar('grog', pnjPorLugar(grogs, true), fila, subG)));
+  if (pnjs.length || S.owner === true) {
+    const subP = porLugar('pnj', pnjPorLugar(pnjs), p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': aqui(p) ? 'page' : null }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre })])), h('ul'));
     u.appendChild(foldLi('pnjs', docLink('#pnj', SVG.pnj, 'PNJ', raw === 'pnj' || raw === 'pnj-nuevo', pnjs.length ? String(pnjs.length) : ''), subP));
   }
   // the homebrew material switched on (and, for the master, the way to it); its spells must be here for the catalogue
@@ -168,7 +174,7 @@ function homeSaga() {
   s.appendChild(h('div', { class: 'folder-h' }, [h('h2', { text: 'Saga en curso' }), h('span', { class: 'path', text: 'Personajes y estaciones · crece cada estación' })]));
   const note = statusNote();
   if (S.status === 'off' || S.status === 'revoked') { s.appendChild(note); return s; }
-  const pjs = pjsSorted(false).filter(p => !p.pnj);   // the master's characters (PNJ) have their own section
+  const pjs = pjsSorted(false).filter(p => !p.pnj && !esGrog(p));   // the grogs and the master's characters (PNJ) have their own sections
   const done = pjs.filter(p => S.av[p._id + '--' + a + '-' + e] || sigue(p)).length;
   const grid = h('div', { class: 'docs saga-cards' });
   grid.appendChild(h('a', { class: 'dcard season-card', href: '#estaciones' }, h('div', { class: 'in' }, [

@@ -10,7 +10,7 @@ import { ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS, conFuera, otraXp, otrasTxt
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, guessCat, reservaVis, visDeEstacion } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, guessCat, reservaVis, visDeEstacion } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { aplicaRutinas, rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -48,7 +48,7 @@ export const LIBRAS_LIBRO = 0.25;
 const PRACTICA_TXT = 'Los PX de la práctica se pueden repartir entre varias Habilidades; si la calidad no es la misma para todas, vale la menor. Las Artes Herméticas no suben con la práctica (su equivalente es estudiar vis). En cualquier otro caso, la calidad es 4.';
 
 /* ---------- ESTACIONES */
-let ESTTAB = 'pj';   // the tab of «Actividad de la estación»: characters or the master's NPCs
+let ESTTAB = 'pj';   // the tab of «Actividad de la estación»: characters, grogs or the master's NPCs
 function viewSeasons(slug) {
   let [a, e] = curSeason();
   const m = /^(\d{3,4})-([1-4])$/.exec(slug || '');
@@ -56,13 +56,14 @@ function viewSeasons(slug) {
   const [ca, ce] = curSeason();
   const isCur = a === ca && e === ce;
   const k = '--' + a + '-' + e;
-  // the master's NPCs (pj.pnj) are kept apart from the characters: they have their own tab, which only the master sees
+  // the grogs (occasional characters) and the master's NPCs (pj.pnj) are kept apart from the characters: they have their own tabs; only the master sees the NPCs'
   const master = canWrite() && S.owner === true;
   const todos = pjsSorted(true).filter(p => (p.activo !== false && !porElegir(p)) || S.av[p._id + k]);
-  const pjs = todos.filter(p => !p.pnj), pnjs = master ? todos.filter(p => p.pnj) : [];
-  if (!pnjs.length) ESTTAB = 'pj';
+  const pjs = todos.filter(p => !p.pnj && !esGrog(p)), grogs = todos.filter(esGrog), pnjs = master ? todos.filter(p => p.pnj) : [];
+  const LISTAS = { pj: pjs, grog: grogs, pnj: pnjs }, tabDe = p => (p.pnj ? 'pnj' : esGrog(p) ? 'grog' : 'pj');
+  if (!LISTAS[ESTTAB].length) ESTTAB = 'pj';
   const destino = tomaDestino();   // (from the ⚠ of a sheet: the row of that character)
-  if (destino && S.pj[destino]) ESTTAB = S.pj[destino].pnj && pnjs.length ? 'pnj' : 'pj';
+  if (destino && S.pj[destino]) ESTTAB = LISTAS[tabDe(S.pj[destino])].length ? tabDe(S.pj[destino]) : 'pj';
   const pending = pjs.filter(p => sinActividad(S.av[p._id + k]) && !sigue(p)).length;
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Estación actual', '#estaciones'], [sname(a, e), null]]));
@@ -102,19 +103,19 @@ function viewSeasons(slug) {
   if (note) content.appendChild(note);
   const visRows = Object.keys(S.vis).map(id => Object.assign({ _id: id }, S.vis[id])).filter(v => Number(v.anio) === a && Number(v.est) === e);
   const tesRows = Object.keys(S.tes).map(id => Object.assign({ _id: id }, S.tes[id])).filter(v => Number(v.anio) === a && Number(v.est) === e);
-  const pxTotal = pjs.reduce((s, p) => s + sumRep((S.av[p._id + k] || {}).reparto), 0);
+  const pxTotal = pjs.concat(grogs).reduce((s, p) => s + sumRep((S.av[p._id + k] || {}).reparto), 0);
   content.appendChild(R.stats({ items: [
     { l: 'PX repartidos', v: fmt(pxTotal) },
     { l: 'Vis', v: String(visRows.length), s: visRows.length === 1 ? 'movimiento' : 'movimientos' },
     { l: 'Tesorería', v: String(tesRows.length), s: tesRows.length === 1 ? 'movimiento' : 'movimientos' }] }));
   if (isCur && canWrite() && S.owner === true) { const po = panelMaestro(a, e); if (po) content.appendChild(po); }
   const actH = h('h3', { class: 'est-h' }), actCaja = h('div');
-  const tabsAct = pnjs.length ? h('div', { class: 'tabs-wrap' }, [h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Actividad de la estación' })]) : null;
+  const tabsAct = pnjs.length || grogs.length ? h('div', { class: 'tabs-wrap' }, [h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Actividad de la estación' })]) : null;
   const pintaAct = tab => {
     ESTTAB = tab;
-    const lista = tab === 'pnj' ? pnjs : pjs, hechosL = lista.filter(p => !sinActividad(S.av[p._id + k]) || sigue(p)).length;
-    if (tabsAct) tabsAct.firstChild.replaceChildren(...[['pj', 'Personajes'], ['pnj', 'PNJ']].map(([t, n]) => h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': String(t === tab), 'aria-current': t === tab ? 'page' : null, onclick: () => pintaAct(t) }, n)));
-    actH.replaceChildren(document.createTextNode(tab === 'pnj' ? 'Actividad de los PNJ' : 'Actividad de la estación'), lista.length ? h('small', { text: hechosL + ' / ' + lista.length }) : null);
+    const lista = LISTAS[tab], hechosL = lista.filter(p => !sinActividad(S.av[p._id + k]) || sigue(p)).length;
+    if (tabsAct) tabsAct.firstChild.replaceChildren(...[['pj', 'Personajes'], ['grog', 'Grogs'], ['pnj', 'PNJ']].filter(([t]) => t === 'pj' || LISTAS[t].length).map(([t, n]) => h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': String(t === tab), 'aria-current': t === tab ? 'page' : null, onclick: () => pintaAct(t) }, n)));
+    actH.replaceChildren(document.createTextNode(tab === 'pnj' ? 'Actividad de los PNJ' : tab === 'grog' ? 'Actividad de los grogs' : 'Actividad de la estación'), lista.length ? h('small', { text: hechosL + ' / ' + lista.length }) : null);
     actCaja.replaceChildren(filasAct(lista));
   };
   const filasAct = lista => {

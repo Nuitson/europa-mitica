@@ -104,7 +104,7 @@ function applySagaChange() {
   }
   // never clobber a form being filled in (a character's, or a creature's creation page: saga/criaturaasist.js)
   if (/^pn?j-nuevo(--|$)/.test(raw) || /--(editar|reglas--\w+)$/.test(raw)) { if (!page.querySelector('form.pj-form')) route(true); return; }
-  if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|pnj$|armeria|vis(--|$)|otras-alianzas$|libros(--|$)|cronica|alianza--|pj--|presentacion$)/.test(raw)) { if (!typing()) route(true); return; }
+  if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|grogs$|pnj$|armeria|vis(--|$)|otras-alianzas$|libros(--|$)|cronica|alianza--|pj--|presentacion$)/.test(raw)) { if (!typing()) route(true); return; }
   // the Opciones: the tab of the main covenant, and any other opened before the saga's data came (it has no tabs yet)
   if (/^opciones(--|$)/.test(raw) && (raw === 'opciones--alianza' || !page.querySelector('.tabs'))) { if (!typing()) route(true); return; }
   const box = document.getElementById('home-saga');

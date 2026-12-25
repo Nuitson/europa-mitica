@@ -7,7 +7,7 @@ import { retratoPj } from '../saga/imagenes.js';
 import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, monogram, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { ESPECIALES } from '../saga/magiaregla.js';
-import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, isRitual, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
+import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, seccionPj, isRitual, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
 import { tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
@@ -46,7 +46,7 @@ const cleanVd = l => (l || []).filter(x => x && String(x.n || '').trim()).map(x 
    window of «Nuevo personaje» / «Nuevo PNJ» (saga/nuevo.js) with its type; reached without it (a link), that window opens first */
 function viewEditor(id, override, opts) {
   const orig = id ? S.pj[id] : null;
-  const esPnj = orig ? !!orig.pnj : !!(opts && opts.pnj), seccion = esPnj ? ['PNJ', '#pnj'] : ['Personajes', '#personajes'], nuevoTxt = esPnj ? 'Nuevo PNJ' : 'Nuevo personaje';
+  const esPnj = orig ? !!orig.pnj : !!(opts && opts.pnj), seccion = esPnj ? ['PNJ', '#pnj'] : seccionPj(orig), nuevoTxt = esPnj ? 'Nuevo PNJ' : 'Nuevo personaje';
   page.innerHTML = '';
   page.appendChild(sagaCrumbs(orig ? [seccion, [orig.nombre, '#pj--' + id], ['Editar', null]] : [seccion, [nuevoTxt, null]]));
   if (id && !orig) { page.appendChild(h('h1', { class: 'doc-title', text: S.status === 'ready' || allSeen() ? 'Personaje no encontrado' : 'Cargando…' })); const n = statusNote(); if (n) page.appendChild(n); return; }
@@ -958,7 +958,7 @@ function viewEditor(id, override, opts) {
   if (orig) bar.appendChild(confirmButton('Borrar personaje', entries.length ? 'Pulsa otra vez: se borra con sus ' + entries.length + ' estaciones' : 'Pulsa otra vez para borrar', async () => {
     // (no saving in the middle: a save after the delete would bring the sheet back)
     if (auto) { await auto.ya(); await auto.apaga(); auto.estado.remove(); auto.deshacer.remove(); auto = null; }
-    if (await borrarPj(id)) location.hash = '#personajes';
+    if (await borrarPj(id)) location.hash = seccion[1];
     else arranca();
   }));
   f.appendChild(bar);
