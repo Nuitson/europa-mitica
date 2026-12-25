@@ -3203,7 +3203,23 @@ html.embed .main { padding-top: 16px; }
 /* estudio con vis: la fórmula de los PX */
 .vis-formula { margin: .4em 0; padding: .45em .7em; border-left: 3px solid var(--gold); background: color-mix(in srgb, var(--gold) 8%, transparent); font-variant-numeric: tabular-nums; }
 .vis-formula:empty { display: none; }
-.lab-filtros { margin-bottom: .3em; }
+.lab-filtros { display: grid; gap: 10px; margin-bottom: .3em; }
+.lab-filtros input[type=number] { max-width: 180px; }
+/* los hechizos de las listas de la estación (hechizotip.js): los botones de Técnica y Forma, sus símbolos y la descripción al pasar el ratón */
+.art-fila { display: flex; flex-wrap: wrap; gap: 6px; }
+.art.fil-b { min-height: 34px; padding: 6px 11px; gap: 6px; font-size: 13px; border-radius: 99px; cursor: pointer; }
+.art.fil-b:hover { border-color: var(--a); background: color-mix(in srgb, var(--a) 22%, var(--card)); }
+.art.fil-b[aria-pressed="true"] { background: var(--a); border-color: var(--a); color: var(--card); }
+.art.fil-b[aria-pressed="true"]::before { background: var(--card); }
+.hz-n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.hz-artes { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.hz-pop { position: fixed; z-index: 90; width: max-content; max-width: min(460px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: hidden; padding: 12px 14px; pointer-events: none; background: var(--card); color: var(--ink); border: 1px solid var(--rule-2); border-radius: 10px; box-shadow: 0 6px 24px rgb(0 0 0 / .25); font: 400 15.5px/1.4 var(--f-body); }
+.hz-pop.larga { max-width: min(720px, calc(100vw - 16px)); font-size: 14.5px; line-height: 1.35; }
+.hz-pop[hidden] { display: none; }
+.hz-pop > b { display: block; font: 400 20px/1.2 var(--f-head); }
+.hz-pop-h { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; margin: 6px 0; }
+.hz-pop-r { font-style: italic; color: var(--ink-2); }
+.hz-pop p { margin: 6px 0 0; }
 /* «Efectos en juego»: los hechizos plegados (Mejoras permanentes, Hechizos temporales) */
 .ef-plegado { margin: 6px 0; }
 .ef-plegado > summary { cursor: pointer; font: 600 14px/1.4 var(--f-ui); letter-spacing: .03em; color: var(--ink-2); }
