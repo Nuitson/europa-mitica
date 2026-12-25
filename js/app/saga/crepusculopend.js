@@ -3,14 +3,14 @@
    tiene que decidir las consecuencias: la cicatriz, la experiencia que gana o pierde, la Virtud o el Defecto, los hechizos. Para que no se
    le pase, la tirada deja una nota en la ficha (personajes/{id} → crepPend: [{ id, t, anio, est, tipo, comprende, pts, txt }]) y le avisa:
    un aviso al entrar (toast), el número en «Pantalla del máster» del menú, un cuadro arriba de la pantalla del máster y otro en la ficha.
-   - 'crep' (el hermético): el botón abre la ventana de decisiones del máster (crepusculo.js, openDecideCrep); al aplicarla, la nota se va.
-   - 'vit' | 'asc' | 'fee' | 'cat': la nota lleva el resultado escrito y el máster pulsa «Hecho» cuando lo ha resuelto.
-   Si quien tira es el máster, se abre como siempre y no queda nada pendiente. */
+   En todos, el botón abre la ventana de decisiones del máster (crepefectos.js, decide): la del hermético ('crep') o la de los demás ('vit' | 'asc' |
+   'fee' | 'cat'), que llevan también en la nota lo que dejó la tirada (dat); al aplicarla, la nota se va.
+   Si quien tira es el máster, se le abre a él y solo queda pendiente si pulsa «Dejar pendiente». */
 import { h } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, localPut, stamp, toast } from './core.js';
 import { canWrite, curSeason, sname } from './rules.js';
-import { openDecideCrep } from './crepusculo.js';
+import { decide } from './crepefectos.js';
 
 const TIPOS = { crep: 'Crepúsculo', vit: 'Vituperación', asc: 'Ascensión divina', fee: 'Llamada feérica', cat: 'Catarsis extática' };
 const plural = (n, una, varias) => n + ' ' + (n === 1 ? una : varias);
@@ -33,21 +33,21 @@ async function avisaMaster(id, o) {
   const igual = lista.some(p => p.tipo === o.tipo && !!p.comprende === !!o.comprende && Number(p.pts || 0) === pts && String(p.txt || '') === txt);
   if (igual) return true;
   const [anio, est] = curSeason();
-  const ok = await guarda(id, lista.concat([{ id: nuevoId(), t: Date.now(), anio: anio, est: est, tipo: o.tipo, comprende: !!o.comprende, pts: pts, txt: txt }]), null);
+  const ok = await guarda(id, lista.concat([Object.assign({ id: nuevoId(), t: Date.now(), anio: anio, est: est, tipo: o.tipo, comprende: !!o.comprende, pts: pts, txt: txt }, o.dat ? { dat: o.dat } : null)]), null);
   if (ok) toast('Se ha avisado al máster: decidirá las consecuencias.');
   return ok;
 }
 /* the master leaves one for later from its window (crepusculo.js, «Dejar pendiente»): the same note as a player's, with what was already
-   chosen (bor). o = { pid (the note it was opened from, if any), comprende, pts, bor }. Returns true when it is saved */
+   chosen (bor). o = { pid (the note it was opened from, if any), tipo, comprende, pts, dat, txt, bor }. Returns true when it is saved */
 async function dejaPendiente(id, o) {
   const pj = S.pj[id];
-  if (!pj || !S.db || S.owner !== true) return false;
+  if (!pj || !S.db || S.owner !== true || !TIPOS[o.tipo || 'crep']) return false;
   const lista = listaDe(pj), pts = Math.max(0, Math.round(Number(o.pts) || 0)), [anio, est] = curSeason();
   const ya = o.pid && lista.find(p => p.id === o.pid);
-  const p = Object.assign({}, ya || { id: nuevoId(), t: Date.now(), anio: anio, est: est, tipo: 'crep', comprende: !!o.comprende, pts: pts, txt: '' });
+  const p = Object.assign({}, ya || { id: nuevoId(), t: Date.now(), anio: anio, est: est, tipo: o.tipo || 'crep', comprende: !!o.comprende, pts: pts, txt: String(o.txt || '').slice(0, 600) }, !ya && o.dat ? { dat: o.dat } : null);
   if (o.bor) p.bor = o.bor; else delete p.bor;
   const ok = await guarda(id, ya ? lista.map(x => (x.id === p.id ? p : x)) : lista.concat([p]), null);
-  if (ok) { AVISADO = cuantos(); toast('Crepúsculo de ' + (pj.nombre || 'un personaje') + ' pendiente: tienes el aviso en su ficha y en la pantalla del máster.'); }
+  if (ok) { AVISADO = cuantos(); toast(TIPOS[p.tipo] + ' de ' + (pj.nombre || 'un personaje') + ' pendiente: tienes el aviso en su ficha y en la pantalla del máster.'); }
   return ok;
 }
 /* the master clears one (decided, or put aside) */
@@ -67,8 +67,8 @@ const resumen = p => TIPOS[p.tipo] + (p.tipo === 'crep' ? (p.comprende ? ': lo c
   + (p.anio ? ' (' + sname(p.anio, p.est) + ')' : '');
 function filaMaster(id, pj, p, conNombre) {
   const bs = [];
-  if (p.tipo === 'crep') bs.push(h('button', { type: 'button', class: 'btn', onclick: () => openDecideCrep(id, { comprende: p.comprende, pts: p.pts, pid: p.id, bor: p.bor, alAplicar: () => quita(id, p.id) }) }, 'Elegir cicatriz y efectos…'));
-  bs.push(h('button', { type: 'button', class: p.tipo === 'crep' ? 'btn ghost' : 'btn', title: p.tipo === 'crep' ? 'Quitar el aviso sin aplicar nada' : 'Ya lo he resuelto', onclick: ev => { ev.currentTarget.disabled = true; quita(id, p.id); } }, p.tipo === 'crep' ? 'Descartar' : 'Hecho'));
+  bs.push(h('button', { type: 'button', class: 'btn', onclick: () => decide(id, { tipo: p.tipo, comprende: p.comprende, pts: p.pts, dat: p.dat, txt: p.txt, pid: p.id, bor: p.bor, alAplicar: () => quita(id, p.id) }) }, p.tipo === 'crep' ? 'Elegir cicatriz y efectos…' : 'Elegir los efectos…'));
+  bs.push(h('button', { type: 'button', class: 'btn ghost', title: 'Quitar el aviso sin aplicar nada', onclick: ev => { ev.currentTarget.disabled = true; quita(id, p.id); } }, 'Descartar'));
   return h('li', null, [h('span', null, [conNombre ? h('a', { href: '#pj--' + id + '--varias', text: pj.nombre || 'Sin nombre' }) : null, conNombre ? ': ' : '', h('b', { text: resumen(p) })]), h('span', { class: 'rit-act' }, bs)]);
 }
 // the master's screen: all of them, character by character
@@ -78,7 +78,7 @@ function crepPendSec() {
   if (!L.length) return null;
   return h('section', { class: 'rit-pend crep-pend', 'aria-labelledby': 'crep-pend-h' }, [
     h('h3', { id: 'crep-pend-h', text: L.length === 1 ? 'Un Crepúsculo por decidir' : L.length + ' Crepúsculos por decidir' }),
-    h('p', { class: 'fh', text: 'Los han resuelto los jugadores en su ficha: falta elegir la cicatriz y lo que se gana o se pierde. El aviso se va al aplicarlo (o con «Descartar» y «Hecho»).' }),
+    h('p', { class: 'fh', text: 'Los han resuelto los jugadores en su ficha: falta elegir la cicatriz y lo que se gana o se pierde. El aviso se va al aplicarlo (o con «Descartar»).' }),
     h('ul', { class: 'rit-list' }, L.map(({ id, pj, p }) => filaMaster(id, pj, p, true)))]);
 }
 // the sheet: the master sees the same buttons; its player, that the master has it to decide
@@ -96,7 +96,7 @@ function avisaCrepPend() {
   const L = pendientes(), n = L.length, antes = AVISADO;
   AVISADO = n;
   if (n <= antes) return;
-  toast(n === 1 ? 'Crepúsculo de ' + (L[0].pj.nombre || 'un personaje') + ': elige la cicatriz y las consecuencias.' : plural(n, 'Crepúsculo', 'Crepúsculos') + ' por decidir en la pantalla del máster.');
+  toast(n === 1 ? TIPOS[L[0].p.tipo] + ' de ' + (L[0].pj.nombre || 'un personaje') + ': elige la cicatriz y las consecuencias.' : plural(n, 'Crepúsculo', 'Crepúsculos') + ' por decidir en la pantalla del máster.');
 }
 
 export { avisaCrepPend, avisaMaster, crepPendNota, crepPendSec, cuantos, dejaPendiente, pendientes, quita };

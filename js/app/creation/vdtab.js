@@ -122,11 +122,12 @@ function openVdTab(o) {
   if (!st.libros || st.libDef) st.libros = defLibros();
   /* o.filtro: abre ya filtrada ({ clase, valor }) y al cerrarse vuelven los filtros de antes; o.unica: se elige una sola y la
      ventana se cierra al elegirla (la Virtud o el Defecto de una Cualidad de una criatura); sin o.balance no sale el contador.
-     o.fijo: { l, cats, avisos: { clase, tipo, valor } }: un tipo más en el filtro (l) que junta varios (cats), ya elegido; si se cambia un filtro
+     o.fijo: { l, cats, avisos: { clase, tipo, valor } }: un tipo más en el filtro (l) que junta varios (cats), o solo las que dice vale(e), ya elegido (todos: en todos los libros); si se cambia un filtro
      con aviso, sale el aviso y el filtro no cambia hasta pulsar «Cambiarlo de todos modos» (las Virtudes místicas del Crepúsculo) */
   const fijo = o.fijo || null, FIJO = '*fijo';
+  const delFijo = e => (fijo.vale ? fijo.vale(e) : fijo.cats.includes(e.cat)), libsIni = () => (fijo && fijo.todos ? { libros: new Set(), libDef: false } : { libros: defLibros(), libDef: true });
   const antes = o.filtro ? Object.assign({}, st) : null;
-  if (o.filtro) Object.assign(st, { q: '', clase: '', tipo: '', valor: '', etq: '', solo: false, pag: 0 }, o.filtro, fijo ? { tipo: FIJO } : null);
+  if (o.filtro) Object.assign(st, { q: '', clase: '', tipo: '', valor: '', etq: '', solo: false, pag: 0 }, o.filtro, fijo ? { tipo: FIJO } : null, fijo && fijo.todos ? libsIni() : null);
   const vuelve = () => { if (antes) Object.assign(st, antes); return ''; };
   const ul = h('ul', { class: 'vdt-list', tabindex: '-1' });
   const count = h('p', { class: 'vdt-count', 'aria-live': 'polite' });
@@ -266,7 +267,7 @@ function openVdTab(o) {
     refresh();
     const terms = norm(st.q).split(/\s+/).filter(t => t.length > 1);
     // what matches all the filters but the books: the difference is in the books that are not ticked
-    const all = LIST.filter(e => (!st.clase || e.clase === st.clase) && (!st.tipo || (st.tipo === FIJO && fijo ? fijo.cats.includes(e.cat) : e.cat === st.tipo)) && (!st.valor || e.valor === st.valor)
+    const all = LIST.filter(e => (!st.clase || e.clase === st.clase) && (!st.tipo || (st.tipo === FIJO && fijo ? delFijo(e) : e.cat === st.tipo)) && (!st.valor || e.valor === st.valor)
       && (!st.etq || (e.tags || []).includes(st.etq)) && (!st.solo || o.chosen(e)) && terms.every(t => e.key.includes(t)));
     // what the character cannot even see (the Hermetic ones without the Gift), unless the type filter asks for them or it is chosen
     const verHerm = st.tipo && /^herm/.test(norm(st.tipo));
@@ -308,7 +309,7 @@ function openVdTab(o) {
   const aviso = h('div', { class: 'vdt-aviso', role: 'alert', hidden: true });
   function cambia(k, ctl, v) {
     const txt = fijo && fijo.avisos && fijo.avisos[k];
-    const vale = y => y === base[k] || (k === 'tipo' && fijo.cats.includes(y));   // (one of its own kinds alone is still right)
+    const vale = y => y === base[k] || (k === 'tipo' && (fijo.cats || []).includes(y));   // (one of its own kinds alone is still right)
     if (txt && !vale(v) && vale(st[k])) {
       ctl.value = st[k];
       aviso.replaceChildren(h('p', { text: txt }), h('div', { class: 'actions' }, [
@@ -357,7 +358,7 @@ function openVdTab(o) {
   const fSolo = h('input', { type: 'checkbox', id: 'vdt-solo', checked: st.solo ? true : null });
   fSolo.addEventListener('change', () => { st.solo = fSolo.checked; draw(); });
   const clear = h('button', { type: 'button', class: 'lnk', onclick: () => {
-    Object.assign(st, { q: '', clase: '', tipo: '', valor: '', etq: '', libros: defLibros(), libDef: true, solo: false }, fijo ? base : null);
+    Object.assign(st, { q: '', clase: '', tipo: '', valor: '', etq: '', solo: false }, libsIni(), fijo ? base : null);
     aviso.hidden = true;
     q.value = ''; fClase.value = st.clase; fTipo.value = st.tipo; fValor.value = st.valor; fEtq.value = ''; libBoxes.forEach(([b, cb]) => { cb.checked = st.libros.has(b); }); fSolo.checked = false;
     draw(); q.focus();
@@ -406,7 +407,7 @@ function openVdTab(o) {
     if (fAuto) { fAuto.ya(); paraAuto(); }   // (another form was open: what it had pending is saved)
     const edit = !!e;
     const x = edit ? Object.assign({ clase: e.clase, valor: e.valor, cat: e.cat }, S.vd[e.propia])
-      : { n: nombre || '', clase: st.clase || 'virtud', valor: (fijo && st.valor) || 'Menor', cat: fijo && st.tipo === FIJO ? fijo.cats[0] : st.tipo || 'General', desc: '', tags: st.etq ? [st.etq] : [] };
+      : { n: nombre || '', clase: st.clase || 'virtud', valor: (fijo && st.valor) || 'Menor', cat: fijo && st.tipo === FIJO ? (fijo.cats || ['Sobrenatural'])[0] : st.tipo || 'General', desc: '', tags: st.etq ? [st.etq] : [] };
     const users = edit ? usersOf(e) : [];
     // the sheets find it by its name: once a character has it, the name and whether it is a virtue or a flaw stay
     const fixed = users.length > 0;

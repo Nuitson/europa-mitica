@@ -2586,6 +2586,11 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* the effects of a Twilight, one box each (saga/crepusculo.js) */
 .crep-efs { display: grid; gap: 12px; }
 .crep-ef > .fld select { width: 100%; }
+.crep-ef > .fld .fld-row { display: flex; align-items: center; gap: 12px; }
+.crep-ef > .fld .fld-row > select { flex: 1; min-width: 0; }
+.crep-ef > .fld .fld-row > .lnk { flex: none; }
+.crep-ef .crep-rep { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.crep-ef .crep-rep > select { flex: 1; min-width: 0; }
 .crep-ef .crep-op, .crep-ef > div:not(.fld-row) { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--rule-2); }
 .crep-ef .crep-el { margin: 0 0 4px; }
 .crep-ef .crep-av { color: var(--neg); }

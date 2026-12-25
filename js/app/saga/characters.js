@@ -20,6 +20,7 @@ import { sheetMaleficia } from './maleficia.js';
 import { plegable } from './sobreui.js';
 import { esMovil, vmBotonVista, vmCabecera, vmOn, vmPestana, vmPlegables, vmTablas } from './vistamovil.js';
 import { crepBotones } from './crepusculos.js';
+import { rangoFeerico, simpatiaDe } from './crepefectos.js';
 import { sheetMilagros } from './milagros.js';
 import { openHechizoAsist } from './hechizoasist.js';
 import { openPasoAsist } from './pasoasist.js';
@@ -437,7 +438,7 @@ function pjFicha(content, pj, c, id) {
   const efs = panelEfectos(pj, id, c);
   if (efs) rail2.appendChild(efs);
   // the personality and the Twilight Scars are in the header, beside the description (viewPj)
-  if (esMovil() && String(pj.cicatrices || '').trim()) rail2.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', 'Cicatrices del Crepúsculo'), h('p', { text: String(pj.cicatrices).trim() })]));
+  if (esMovil() && String(pj.cicatrices || '').trim()) rail2.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', /^(Magus|Maga)$/.test(pj.tipo || '') ? 'Cicatrices del Crepúsculo' : 'Cicatrices'), h('p', { text: String(pj.cicatrices).trim() })]));
   rail2.appendChild(sheetVd(pj, id));
   if (fa) main.appendChild(formaBlock(pj, c, fa));
   const hasArts = ARTS.some(a => c.arts[a] > 0);
@@ -586,13 +587,13 @@ function sheetHurt(pj, id, o) {
 function sheetCicatrices(pj) {
   const l = String(pj.cicatrices || '').split(/\n+/).map(x => x.trim()).filter(Boolean);
   if (!l.length) return null;
-  return h('section', { class: 'sh-sec s-cic', 'aria-labelledby': 'sh-cic' }, [shHead('sh-cic', 'Cicatrices del Crepúsculo'), h('ul', { class: 'sh-ledger' }, l.map(t => h('li', null, h('span', { text: t }))))]);
+  return h('section', { class: 'sh-sec s-cic', 'aria-labelledby': 'sh-cic' }, [shHead('sh-cic', /^(Magus|Maga)$/.test(pj.tipo || '') ? 'Cicatrices del Crepúsculo' : 'Cicatrices'), h('ul', { class: 'sh-ledger' }, l.map(t => h('li', null, h('span', { text: t }))))]);
 }
 function sheetPers(pj) {
-  const pers = (pj.personalidad || []).filter(t => t && String(t.n || '').trim());
-  if (!pers.length) return null;
+  const pers = (pj.personalidad || []).filter(t => t && String(t.n || '').trim()), simp = simpatiaDe(pj);
+  if (!pers.length && !simp.length) return null;
   const sec = h('section', { class: 'sh-sec s-pers', 'aria-labelledby': 'sh-pers' }, [shHead('sh-pers', 'Personalidad')]);
-  sec.appendChild(ledger('sh-pers', pers.map(t => ({ l: String(t.n), v: sgn(numv(t.v)), neg: numv(t.v) < 0 ? 1 : 0 }))));
+  sec.appendChild(ledger('sh-pers', pers.map(t => ({ l: String(t.n), v: sgn(numv(t.v)), neg: numv(t.v) < 0 ? 1 : 0 })).concat(simp.map(t => ({ l: 'Simpatía: ' + t.n, v: sgn(numv(t.v)), neg: numv(t.v) < 0 ? 1 : 0, title: 'Rasgo de Simpatía feérica. Rango Feérico ' + rangoFeerico(pj) })))));
   return sec;
 }
 /* «↳ » before what another virtue or flaw grants, once per level */

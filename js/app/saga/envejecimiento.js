@@ -336,4 +336,4 @@ function openRitual(id, re) {
     recargar: como => { if (S.pj[id] && envDe(S.pj[id]).rit) openRitual(id, { como: como, antes: () => close() }); else close(); } });
 }
 
-export { dadoEstres, debeTirar, decrepitud, edadEn, envDe, openEnvejecimiento, openRitual, pendientes, resultado, reparte, tira };
+export { aplica1, dadoEstres, debeTirar, decrepitud, edadEn, envDe, openEnvejecimiento, openRitual, pendientes, resultado, reparte, tira };
