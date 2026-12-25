@@ -38,7 +38,7 @@ const ACT_TIPOS = [
   ['Estudio: summa', 'la calidad de la summa; no sube por encima de su nivel.'],
   ['Estudio: tractatus', 'la calidad del tractatus.'],
   ['Estudio: vis', 'dado de estrés + aura (solo Artes).'],
-  ['Aprender', 'de un maestro que enseña esta estación: Comunicación + Enseñanza + 3 (+6 con un solo alumno, +3 con dos) + Virtudes; límite: la puntuación del maestro. Los hechizos, hasta sus Totales de Laboratorio.'],
+  ['Aprender', 'de un maestro que enseña esta estación: Comunicación + Enseñanza + 3 (+6 con un solo alumno, +3 con dos) + Virtudes; límite: la puntuación del maestro. Los hechizos, hasta sus Totales de Laboratorio, y 2 px de exposición en la Técnica o la Forma de uno de ellos.'],
   ['Enseñar', 'el maestro solo gana exposición: 2 px en Enseñanza o en el idioma de la clase.'],
   ['Enseñanza', 'Comunicación del maestro + Enseñanza + 3 + bonos; límite: la puntuación del maestro.'],
   ['Entrenar', 'el entrenador solo gana exposición: 2 px en la Habilidad que entrena.'],

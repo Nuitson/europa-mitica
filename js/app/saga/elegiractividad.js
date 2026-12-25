@@ -13,7 +13,7 @@ const EXPO = '2 px de exposición';
 const FICHAS = {
   'Estudio: textos': ['Estudiar', 'Estudiar de textos', 'La calidad del libro, en px'],
   'Estudio: vis': ['Estudiar', 'Estudiar vis', 'Dado de estrés + aura, en px'],
-  'Aprender': ['Con otra persona', 'Aprender de un maestro', 'Los px de la clase, o hechizos'],
+  'Aprender': ['Con otra persona', 'Aprender de un maestro', 'Los px de la clase, o hechizos y 2 px'],
   'Enseñar': ['Con otra persona', 'Enseñar', EXPO],
   'Entrenamiento': ['Con otra persona', 'Entrenarse con un entrenador', 'Su puntuación + 3 px'],
   'Entrenar': ['Con otra persona', 'Entrenar a alguien', EXPO],

@@ -4,7 +4,8 @@
    - Aprender (avance/{id}.apr: {maestro, que, tema | hechizos}): el alumno elige a un maestro que enseña esa estación. Con una
      Habilidad o un Arte, sus PX son los de la clase (cap. X, «Enseñanza»), que cambian con el número de alumnos: al guardar o
      borrar un alumno, o al cambiar el maestro su clase, se recalculan los de los demás (recalcAlumnos), en la misma petición.
-     Con hechizos, aprende los que caben en los Totales de Laboratorio (los de su ficha) y pasan a ella al guardar.
+     Con hechizos, aprende los que caben en los Totales de Laboratorio (los de su ficha) y pasan a ella al guardar; además gana
+     exposición, 2 px en la Técnica o la Forma de uno de ellos.
    - Escribir un libro (avance/{id}.esc: {tipo, tema, idioma, nivel, calidad, n, proyecto, puntos, acumulado, total, fin}): una
      summa acumula Comunicación + idioma cada estación hasta su total; un tractatus se escribe en una. El libro terminado entra
      en la biblioteca (libros/esc-{id}).
@@ -235,14 +236,19 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       const m = L.find(x => x.tId === w.maestro);
       if (!m) { hooks.quitar(); res.replaceChildren(fh(L.length ? 'Elige al maestro. Solo salen los que han elegido «Enseñar» en esta estación, con la clase abierta o para ti.' : 'Para aprender de alguien, primero tiene que elegir «Enseñar» en su actividad de esta estación.')); return; }
       if (m.ense.que === 'hech') {
-        hooks.quitar();
         const sp = m.ense.hechizos || [];
         if (!Array.isArray(w.hechizos)) w.hechizos = sp.filter(s => !(pj.hechizos || []).some(y => tkey(y.n) === tkey(s.n))).map(s => s.n);
         const elegidos = sp.filter(s => w.hechizos.some(n => tkey(n) === tkey(s.n)));
         const r = revisaHechizos(m.tId, pjId, a(), e(), elegidos);
-        res.replaceChildren(h('div', { class: 'lab-list' }, sp.map(s => h('label', { class: 'lab-it' }, [h('input', { type: 'checkbox', checked: w.hechizos.some(n => tkey(n) === tkey(s.n)) ? true : null,
+        // besides the spells, exposure: 2 px in the Technique or the Form of one of them (a saved entry keeps its own in the reparto)
+        const artes = [...new Set(elegidos.flatMap(s => [artOf(s.tec), artOf(s.forma)]).filter(Boolean))], ajena = hooks.conAventura();
+        if (!artes.includes(w.expo)) w.expo = (d.reparto || []).map(x => !x.corr && !x.ind && !x.rut && artOf(x.r || '')).find(x => artes.includes(x)) || artes[0] || '';
+        if (w.expo && !ajena) hooks.poner(w.expo, 2); else hooks.quitar();
+        const expo = !artes.length ? null : ajena ? fh('La experiencia de esta estación sale de la aventura o de otra actividad: aprender los hechizos no da PX.')
+          : field('Exposición: 2 px en', sel(artes.map(x => [x, x + ' ' + traitLevel(base, x).lv]), w.expo, v => { w.expo = v; upd(); }), 'La Técnica o la Forma de un hechizo que aprende.', 'req');
+        res.replaceChildren(...[h('div', { class: 'lab-list' }, sp.map(s => h('label', { class: 'lab-it' }, [h('input', { type: 'checkbox', checked: w.hechizos.some(n => tkey(n) === tkey(s.n)) ? true : null,
           onchange: ev => { w.hechizos = w.hechizos.filter(n => tkey(n) !== tkey(s.n)); if (ev.target.checked) w.hechizos.push(s.n); upd(); } }), h('span', null, h('b', { text: hechTxt(s) }))]))),
-        r.vis, elegidos.length ? (warn(r.av) || okLine('Aprende ' + elegidos.map(s => s.n).join(', ') + ': pasa' + (elegidos.length > 1 ? 'n' : '') + ' a su ficha al guardar. No da PX: la experiencia de la estación puede ser la de una aventura.')) : fh('Marca los hechizos que aprende.'));
+        r.vis, expo, elegidos.length ? (warn(r.av) || okLine('Aprende ' + elegidos.map(s => s.n).join(', ') + ': pasa' + (elegidos.length > 1 ? 'n' : '') + ' a su ficha' + (skey(a(), e()) < skey(...curSeason()) ? ' al guardar.' : ' al pasar de estación.'))) : fh('Marca los hechizos que aprende.')].filter(Boolean));
         return;
       }
       const tema = m.ense.tema, n = m.n + 1, r = deLaClase(pjId, origId, m.tId, a(), e(), tema, n);
