@@ -6,7 +6,7 @@ import { ABBR, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, 
 import { efectosDe, estudioTxt } from './virtudesjuego.js';
 import { ESTUDIO_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
 import { page } from '../views.js';
-import { ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
+import { ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS, conFuera, S, SEASONS, tkey } from './state.js';
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
@@ -395,7 +395,7 @@ function openXpEditor(pjId, anio, est, pre) {
   // Entries written before this (e.g. from the Excel) already hold the final px and are left as they are.
   (d.reparto || []).forEach(r => { r._in = r.raw != null ? r.raw : r.px; r._raw = r.raw != null && !r.corr; });
   // an older vis study (its pawns spent before the Art was kept in the entry): the Art and pawns of its movement
-  if (existing && existing.tipo === 'Estudio: vis' && !d.visEst) { const mv = Object.values(S.vis).find(x => x.auto === 'estudio-' + origId), a = mv && Object.keys(mv.v || {})[0]; if (a) d.visEst = { arte: a, dado: '' }; }
+  if (existing && existing.tipo === 'Estudio: vis' && !d.visEst) { const mv = Object.values(conFuera('vis')).find(x => x.auto === 'estudio-' + origId), a = mv && Object.keys(mv.v || {})[0]; if (a) d.visEst = { arte: a, dado: '' }; }
   if (!d.reparto || !d.reparto.length) d.reparto = [{ r: '', px: '', _in: '', _raw: true }];
   /* the correspondence (correspondencia.js): with letters in the season, the row «Correspondencia» (+1 px, one a season) goes in by
      itself, on the first trait of the reparto; an entry that had it from before the envelope keeps it */
@@ -470,7 +470,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const clave = x => artOf(x || '') || tkey(x || '');
   const filaFija = () => {
     if (/^Estudio: (summa|tractatus)$/.test(d.tipo || '') && d.libro) {
-      const b = S.li[d.libro] || libroAliado(d.libro), tema = b && String(b.tema || '').trim();
+      const b = conFuera('li')[d.libro] || libroAliado(d.libro), tema = b && String(b.tema || '').trim();
       return tema ? (x => !x.corr && !x.ind && !x.rut && !x.apr && clave(x.r) === clave(tema)) : null;
     }
     if (/^(Aprender|Entrenamiento)$/.test(d.tipo || '') && d.reparto.some(x => x.apr)) return x => !!x.apr;
@@ -821,7 +821,7 @@ function openXpEditor(pjId, anio, est, pre) {
   if (existing) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
     let local = [], extra = [];
     // and the vis it spent goes back to the reserve
-    const visV = Object.keys(S.vis).find(k => S.vis[k].auto === 'estudio-' + origId), visX = Object.keys(S.vis).find(k => S.vis[k].auto === 'extrae-' + origId), tesL = Object.keys(S.tes).find(k => S.tes[k].auto === 'libro-' + origId);
+    const visV = Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'estudio-' + origId), visX = Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'extrae-' + origId), tesL = Object.keys(conFuera('tes')).find(k => conFuera('tes')[k].auto === 'libro-' + origId);
     if (await dbWrite(() => {
       const b = S.db.batch(); b.delete('avance/' + origId); if (visV) b.delete('vis/' + visV); if (visX) b.delete('vis/' + visX); if (tesL) b.delete('tesoreria/' + tesL);
       local = labOps(b, pjId, origId, null).concat(mejOps(b, pj, base, existing, null));
@@ -860,7 +860,7 @@ function openXpEditor(pjId, anio, est, pre) {
     { const m0 = Math.max(0, Math.min(3, Number(d.meses) || 0)); if (m0) out.meses = m0; }
     // a summa studied: the row of its subject cannot go past what is left to reach its level (plus the Bono de Estudio's extra, if the option says so)
     if (out.tipo === 'Estudio: summa' && d.libro) {
-      const lb = S.li[d.libro] || libroAliado(d.libro), tema = lb && String(lb.tema || '').trim();
+      const lb = conFuera('li')[d.libro] || libroAliado(d.libro), tema = lb && String(lb.tema || '').trim();
       if (tema && numv(lb.nivel) > 0) {
         const fila = out.reparto.find(r => !r.corr && !r.ind && !r.rut && !r.apr && clave(r.r) === clave(tema));
         const tope = Math.max(0, (artOf(tema) ? artCost : abCost)(numv(lb.nivel)) - traitLevel(base, tema).xp) + (extrasEstudio() && d.bonoEst ? numv(efectosDe(pj).libroCond) : 0);
@@ -868,9 +868,9 @@ function openXpEditor(pjId, anio, est, pre) {
       }
     }
     if (out.tipo === 'Estudio: textos') { toast('Elige una summa o un tractatus de la biblioteca.'); return; }
-    if (out.tipo === 'Estudio: summa' && d.libro) { const lb = S.li[d.libro] || libroAliado(d.libro); if (agotada(lb)) { toast('«' + lb.n + '» es de nivel ' + lb.nivel + ' y ' + pj.nombre + ' ya tiene ' + lb.tema + ' a ' + traitLevel(base, lb.tema).lv + ': ya sabe todo lo que enseña.'); return; } }
-    if (out.tipo === 'Estudio: tractatus' && d.libro && (S.li[d.libro] || libroAliado(d.libro)) && tratadoLeido(Object.assign({ _id: d.libro }, S.li[d.libro] || libroAliado(d.libro)))) { toast('«' + (S.li[d.libro] || libroAliado(d.libro)).n + '» ya lo ha estudiado ' + pj.nombre + ': un tractatus solo se lee una vez por mago.'); return; }
-    if (/^Estudio: (summa|tractatus)$/.test(out.tipo)) { if (d.libro && (S.li[d.libro] || libroAliado(d.libro))) out.libro = d.libro; if (numv(d.cond) < 0) out.cond = Math.max(-6, Math.round(numv(d.cond))); if (d.bonoEst) out.bonoEst = true; }
+    if (out.tipo === 'Estudio: summa' && d.libro) { const lb = conFuera('li')[d.libro] || libroAliado(d.libro); if (agotada(lb)) { toast('«' + lb.n + '» es de nivel ' + lb.nivel + ' y ' + pj.nombre + ' ya tiene ' + lb.tema + ' a ' + traitLevel(base, lb.tema).lv + ': ya sabe todo lo que enseña.'); return; } }
+    if (out.tipo === 'Estudio: tractatus' && d.libro && (conFuera('li')[d.libro] || libroAliado(d.libro)) && tratadoLeido(Object.assign({ _id: d.libro }, conFuera('li')[d.libro] || libroAliado(d.libro)))) { toast('«' + (conFuera('li')[d.libro] || libroAliado(d.libro)).n + '» ya lo ha estudiado ' + pj.nombre + ': un tractatus solo se lee una vez por mago.'); return; }
+    if (/^Estudio: (summa|tractatus)$/.test(out.tipo)) { if (d.libro && (conFuera('li')[d.libro] || libroAliado(d.libro))) out.libro = d.libro; if (numv(d.cond) < 0) out.cond = Math.max(-6, Math.round(numv(d.cond))); if (d.bonoEst) out.bonoEst = true; }
     if (out.tipo === 'Práctica' && d.practica) { out.practica = d.practica; if (d.practica === 'hechizo' && d.hechPrac) out.hechPrac = d.hechPrac; }
     if (out.tipo === 'Estudio: vis' && d.visEst && ARTS.includes(d.visEst.arte)) {
       const a = d.visEst.arte, pe = Math.max(1, Math.ceil(traitLevel(base, a).lv / 5));
@@ -936,25 +936,25 @@ function openXpEditor(pjId, anio, est, pre) {
       b.set('avance/' + id, stamp(out, !existing));
       // the vis studied (proposed by objetivos.js): one pawn spent, written with the entry so it is never half done
       // the vis studied: its pawns leave the reserve in the same request (one movement per entry, changed or removed with it)
-      { const viejo = Object.keys(S.vis).find(k => S.vis[k].auto === 'estudio-' + origId) || Object.keys(S.vis).find(k => S.vis[k].auto === 'estudio-' + id);
+      { const viejo = Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'estudio-' + origId) || Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'estudio-' + id);
         const ve = out.tipo === 'Estudio: vis' && !out.signif && out.visEst && (!futura || viejo) ? out.visEst : null;
         if (ve) {
-          visDoc = stamp(Object.assign({}, viejo ? S.vis[viejo] : {}, { anio: out.anio, est: out.est, tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + ve.arte, v: { [ve.arte]: -ve.peones }, auto: 'estudio-' + id }), !viejo);
+          visDoc = stamp(Object.assign({}, viejo ? conFuera('vis')[viejo] : {}, { anio: out.anio, est: out.est, tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + ve.arte, v: { [ve.arte]: -ve.peones }, auto: 'estudio-' + id }), !viejo);
           visRef = viejo ? { id: viejo } : S.db.collection('vis').doc(); b.set('vis/' + visRef.id, visDoc);
         } else if (viejo) { b.delete('vis/' + viejo); visBorra = viejo; }
       }
       // the vis extracted from the aura (Laboratorio: extraer vis): its pawns enter the reserve in the same request
-      { const v2 = Object.keys(S.vis).find(k => S.vis[k].auto === 'extrae-' + origId) || Object.keys(S.vis).find(k => S.vis[k].auto === 'extrae-' + id), pe = out.lab && out.lab.tipo === 'extraer' ? ((!futura || v2) ? numv(out.lab.peones) : 0) : 0;
+      { const v2 = Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'extrae-' + origId) || Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'extrae-' + id), pe = out.lab && out.lab.tipo === 'extraer' ? ((!futura || v2) ? numv(out.lab.peones) : 0) : 0;
         if (pe > 0) {
-          visDoc2 = stamp(Object.assign({}, v2 ? S.vis[v2] : {}, { anio: out.anio, est: out.est, tipo: 'Extracción', nota: pj.nombre + ' extrae vis del aura', v: { Vim: pe }, auto: 'extrae-' + id }), !v2);
+          visDoc2 = stamp(Object.assign({}, v2 ? conFuera('vis')[v2] : {}, { anio: out.anio, est: out.est, tipo: 'Extracción', nota: pj.nombre + ' extrae vis del aura', v: { Vim: pe }, auto: 'extrae-' + id }), !v2);
           visRef2 = v2 ? { id: v2 } : S.db.collection('vis').doc(); b.set('vis/' + visRef2.id, visDoc2);
         } else if (v2) { b.delete('vis/' + v2); visBorra2 = v2; }
       }
       // the parchment and ink of a book that is finished with this entry: one Tesorería movement (changed or removed with the entry; none without accounting)
-      { const viejoT = Object.keys(S.tes).find(k => S.tes[k].auto === 'libro-' + origId) || Object.keys(S.tes).find(k => S.tes[k].auto === 'libro-' + id);
+      { const viejoT = Object.keys(conFuera('tes')).find(k => conFuera('tes')[k].auto === 'libro-' + origId) || Object.keys(conFuera('tes')).find(k => conFuera('tes')[k].auto === 'libro-' + id);
         const nLib = (out.esc && out.esc.fin ? 1 : 0) + (out.tipo === 'Copiar un libro' ? numv(out.copias) : 0);
         if (nLib > 0 && contabilidad() !== 'ninguna') {
-          tesDoc = stamp(Object.assign({}, viejoT ? S.tes[viejoT] : {}, { anio: out.anio, est: out.est, concepto: out.esc ? 'Pergamino y tinta de «' + out.esc.n + '»' : 'Pergamino y tinta de ' + (nLib === 1 ? 'una copia' : nLib + ' copias') + ' de libros', libras: -Math.round(nLib * LIBRAS_LIBRO * 100) / 100, cat: 'Materiales de escritura', auto: 'libro-' + id }), !viejoT);
+          tesDoc = stamp(Object.assign({}, viejoT ? conFuera('tes')[viejoT] : {}, { anio: out.anio, est: out.est, concepto: out.esc ? 'Pergamino y tinta de «' + out.esc.n + '»' : 'Pergamino y tinta de ' + (nLib === 1 ? 'una copia' : nLib + ' copias') + ' de libros', libras: -Math.round(nLib * LIBRAS_LIBRO * 100) / 100, cat: 'Materiales de escritura', auto: 'libro-' + id }), !viejoT);
           tesRef = viejoT ? { id: viejoT } : S.db.collection('tesoreria').doc(); b.set('tesoreria/' + tesRef.id, tesDoc);
         } else if (viejoT) { b.delete('tesoreria/' + viejoT); tesBorra = viejoT; } }
       if (existing && id !== origId) b.delete('avance/' + origId);

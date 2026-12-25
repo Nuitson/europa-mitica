@@ -142,7 +142,7 @@ function viewCronica(param) {
   else if (TIPOS_CRN.some(t => t[0] === q)) ver = new Set([q]);
   else { const v = load(VER_K); ver = new Set(v != null ? String(v).split(',').filter(Boolean) : TIPOS_CRN.map(t => t[0])); }
   page.innerHTML = '';
-  page.appendChild(sagaCrumbs([['Alianza Principal', null], ['Crónica', null]]));
+  page.appendChild(sagaCrumbs([['Crónica', null]]));
   page.appendChild(h('h1', { class: 'doc-title', text: 'Crónica' }));
   document.title = 'Crónica — Europa Mítica';
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Lo que ha pasado en la saga, la historia de la Orden de Hermes y los eventos históricos, de lo más antiguo a lo más reciente. Pasa el ratón por un punto para ver el evento; púlsalo para verlo entero.' }));

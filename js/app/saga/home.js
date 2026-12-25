@@ -2,7 +2,7 @@
 import { ARTS, ARTS_T, DOCS, esc, fmt, h, ICON, R, signed } from '../base.js';
 import { foldLi, folderLabel } from '../tree.js';
 import { covenantsOf, fichaArchivo, imgAlianzaDe, otrasList, TRIBUNALES, tribHidden } from './covenant.js';
-import { S, SEASONS } from './state.js';
+import { archivoDe, S, SEASONS } from './state.js';
 import { retratoDe, retratoPj } from './imagenes.js';
 import { monogram, pjsSorted, sagaChanged, statusNote } from './core.js';
 import { hbActive, hbSync, hbTitle } from './homebrew.js';
@@ -41,7 +41,9 @@ const sheetLink = (d, raw, small) => h('a', { class: 't-doc', href: '#' + d.id, 
 function sagaDocs() {
   const rank = d => /ficha|alianza-web/i.test(d.id) ? 0 : d.kind === 'biblioteca' ? 1 : /vis|reserva/i.test(d.id + ' ' + d.title) ? 2 : 3;
   const all = Object.values(DOCS).filter(d => d.saga);
-  return { pj: all.filter(d => d.kind === 'personaje'), cov: all.filter(d => d.kind !== 'personaje').sort((a, b) => rank(a) - rank(b)) };
+  // (the library's is linked from the page «Biblioteca»; the ones that stayed with a covenant that is not the main one any more go with it: de)
+  const de = d => archivoDe(['ficha', 'bib', 'vis'][rank(d)] || 'ficha'), cov = all.filter(d => d.kind !== 'personaje').sort((a, b) => rank(a) - rank(b));
+  return { pj: all.filter(d => d.kind === 'personaje'), cov: cov.filter(d => !de(d) && d.kind !== 'biblioteca'), de: id => cov.filter(d => de(d) === id) };
 }
 function renderSagaSide() {
   // the session's gallery floats over every page of the saga (saga/galeria.js)
@@ -67,6 +69,9 @@ function renderSagaSide() {
   box.appendChild(h('a', { class: 't-folder', href: '#saga', html: SVG.saga + '<span>Saga en curso</span>' }));
   const u = h('ul');
   u.appendChild(h('li', null, docLink('#estaciones', SVG.est, 'Estación actual', /^estaciones/.test(raw), sname(a, e))));
+  // the chronicle is the saga's, not the covenant's
+  const ncro = Object.keys(S.cro).length;
+  u.appendChild(h('li', null, docLink('#cronica', SVG.cro, 'Crónica', raw === 'cronica' || raw.startsWith('cronica--'), ncro ? String(ncro) : '')));
   // the characters, in three groups that fold, like the folder itself; the master's (PNJ) go in their own section below
   const todos = pjsSorted(false), pjs = todos.filter(p => !p.pnj), pnjs = todos.filter(p => p.pnj);
   const groups = h('ul');
@@ -110,23 +115,22 @@ function renderSagaSide() {
   hbSync(sagaChanged);
   box.appendChild(h('div', { class: 'tree' }, u));
   // the covenant: its sheet in the web first (saga/alianza.js), then its spreadsheets in the archive (the old sheet, marked as
-  // such, its library and its vis), and the armoury and chronicle kept in the web
-  const narm = Object.keys(S.arm).length, ncro = Object.keys(S.cro).length, fa = fichaArchivo();
+  // such, and its vis), and the armoury and the library kept in the web
+  const narm = Object.keys(S.arm).length, fa = fichaArchivo();
   const cov = h('ul', null, sd.cov.map(d => h('li', null, sheetLink(d, raw, d === fa ? 'archivo' : ''))));
-  const nAl = window.EM_WEB.saga && window.EM_WEB.saga.alianza;
-  cov.insertBefore(h('li', null, docLink('#alianza--propia', ICON.sheet, nAl ? 'Ficha de ' + nAl : 'Ficha de la alianza', raw === 'alianza--propia')), cov.firstChild);
+  cov.insertBefore(h('li', null, docLink('#alianza--propia', ICON.sheet, 'Ficha', raw === 'alianza--propia')), cov.firstChild);
   // the covenant's vis: its page (saga/vispagina.js), with the pawns in the stock
   const rv = reservaVis();
   cov.insertBefore(h('li', null, docLink('#vis', SVG.vis, 'Vis de la alianza', raw === 'vis' || raw.startsWith('vis--'), rv.total + (rv.total === 1 ? ' peón' : ' peones'))), cov.firstChild.nextSibling);
   cov.appendChild(h('li', null, docLink('#armeria', SVG.arm, 'Armería', raw === 'armeria' || raw.startsWith('armeria--'), narm ? String(narm) : '')));
   const nli = Object.keys(S.li).length + Object.keys(S.tx).length;
   cov.appendChild(h('li', null, docLink('#libros', ICON.sheet, 'Biblioteca', raw === 'libros' || raw.startsWith('libros--'), nli ? String(nli) : '')));
-  cov.appendChild(h('li', null, docLink('#cronica', SVG.cro, 'Crónica', raw === 'cronica', ncro ? String(ncro) : '')));
   box.appendChild(h('div', { class: 'tree t-sec' }, h('ul', null, foldLi('alianza', folderLabel('Alianza Principal'), cov))));
   // the other covenants that matter to the saga (the master picks them on its page: saga/covenant.js viewOtras)
   const otras = otrasList();
   if (S.owner === true || otras.length) {
-    const ol = h('ul', null, otras.map(c => h('li', null, h('a', { class: 't-doc t-pj', href: c.href, 'aria-current': raw === 'alianza--' + c._id || raw.startsWith('alianza--' + c._id + '--') ? 'page' : null }, [imgAlianzaDe(c, 'img-xs'), h('span', { text: c.n + (c.oculta ? ' · oculta' : '') })]))));
+    const ol = h('ul', null, otras.map(c => h('li', null, h('a', { class: 't-doc t-pj', href: c.href, 'aria-current': raw === 'alianza--' + c._id || raw.startsWith('alianza--' + c._id + '--') ? 'page' : null }, [imgAlianzaDe(c, 'img-xs'), h('span', { text: c.n + (c.oculta ? ' · oculta' : '') })]),
+      sd.de(c._id).length ? h('ul', null, sd.de(c._id).map(d => h('li', null, sheetLink(d, raw, 'archivo')))) : null)));
     if (!otras.length) ol.appendChild(h('li', { class: 't-none', text: 'Ninguna' }));
     const lab = h('a', { class: 't-folder', href: '#otras-alianzas', 'aria-current': raw === 'otras-alianzas' ? 'page' : null, html: ICON.folder + '<span>Otras alianzas' + (otras.length ? ' · ' + otras.length : '') + '</span>' });
     box.appendChild(h('div', { class: 'tree t-sec' }, h('ul', null, foldLi('otras-alianzas', lab, ol))));

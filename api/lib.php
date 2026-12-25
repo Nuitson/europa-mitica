@@ -292,6 +292,12 @@ function sagasDe(string $uid, bool $admin = false): array {
     // un administrador ve todas las sagas, con el rol de máster (o el suyo, si es más alto: no lo hay)
     $l = $admin ? consulta("SELECT id, nombre, alianza, 'master' AS rol FROM sagas")->fetchAll()
         : consulta('SELECT s.id, s.nombre, s.alianza, m.rol FROM miembros m JOIN sagas s ON s.id = m.saga WHERE m.usuario = ?', [$uid])->fetchAll();
+    // (la alianza principal, si el máster la ha cambiado: saga/estado → alianza)
+    foreach ($l as &$s) {
+        $e = json_decode((string) consulta("SELECT datos FROM docs WHERE saga = ? AND ruta = 'saga/estado'", [$s['id']])->fetchColumn());
+        if ($e instanceof stdClass && is_string($e->alianza ?? null) && $e->alianza !== '') $s['alianza'] = $e->alianza;
+    }
+    unset($s);
     usort($l, fn($a, $b) => strcmp(mb_strtolower($a['nombre']), mb_strtolower($b['nombre'])));
     return $l;
 }
@@ -856,7 +862,7 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
    reuniones del concilio (concilio/) las convocan los másteres, y un jugador vota (votos/) solo por los miembros que lleva */
 function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
     if (!is_array($ops) || !$ops) throw new Fallo('peticion', 'No hay nada que guardar.');
-    if (count($ops) > 300) throw new Fallo('peticion', 'Demasiados cambios a la vez.');
+    if (count($ops) > 3000) throw new Fallo('peticion', 'Demasiados cambios a la vez.');
     foreach ($ops as $op) {
         $ruta = (string) ($op->ruta ?? '');
         if (!preg_match(RUTA_OK, $ruta)) throw new Fallo('ruta', 'Ruta no permitida: ' . $ruta);
@@ -996,10 +1002,10 @@ function permisoJugador(string $saga, string $uid, string $ruta, string $que, st
         if (!avanceAjenoIgual($a, $nuevo)) throw new Fallo('permiso', 'Solo puedes pasar las estaciones de tus personajes.');
     }
 }
-/* un jugador no cambia la estación de la saga ni su aura (saga/estado): quedan como estaban */
+/* un jugador no cambia la estación de la saga ni su aura ni cuál es su alianza principal (saga/estado): quedan como estaban */
 function estadoIntacto(string $saga, stdClass $datos): stdClass {
     $e = json_decode((string) consulta("SELECT datos FROM docs WHERE saga = ? AND ruta = 'saga/estado'", [$saga])->fetchColumn());
-    foreach (['anio', 'est', 'aura', 'extrasEstudio'] as $k) {
+    foreach (['anio', 'est', 'aura', 'extrasEstudio', 'alianza', 'tribunal', 'principal', 'archivoDe'] as $k) {
         if ($e instanceof stdClass && property_exists($e, $k)) $datos->$k = $e->$k;
         else unset($datos->$k);
     }

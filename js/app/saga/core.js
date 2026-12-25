@@ -2,7 +2,7 @@
 import { artOf, artVar, DATA, DOCS, h, IMG, inertOthers, R, signed } from '../base.js';
 import { resetIndex } from '../search.js';
 import { page } from '../views.js';
-import { S, SEASONS, SUBS, TIPOS, tkey } from './state.js';
+import { CON_DUENO, S, SEASONS, SUBS, TIPOS, tkey } from './state.js';
 import { auraNow, currentRaw, numv } from './rules.js';
 import { glanceNode, homeSaga, renderSagaSide } from './home.js';
 import { route } from '../main.js';
@@ -48,15 +48,25 @@ function subscribe(sub) {
   if (!S.db) return;
   const [path, key] = sub;
   if (path.split('/').length % 2 === 0) {
-    S.db.doc(path).onSnapshot(s => { S[key] = s.exists ? s.data() : null; gotSnap(key, s.metadata); });
+    S.db.doc(path).onSnapshot(s => { S[key] = s.exists ? s.data() : null; if (key === 'estado') ponNombre(); gotSnap(key, s.metadata); });
   } else {
     S.db.collection(path).onSnapshot(snap => {
       const o = {};
-      snap.docs.forEach(d => { o[d.id] = d.data(); });
+      const fuera = {}, conDueno = CON_DUENO.includes(key);
+      snap.docs.forEach(d => { const x = d.data(); (conDueno && x && x.deAl ? fuera : o)[d.id] = x; });
       S[key] = o;
+      if (conDueno) S.fuera[key] = fuera;
       gotSnap(key, snap.metadata);
     });
   }
+}
+/* the main covenant's name: the one the saga was created with, or the one of the covenant the master chose afterwards (saga/estado → alianza) */
+let nombre0 = null;
+function ponNombre() {
+  const s = window.EM_WEB.saga;
+  if (!s) return;
+  if (nombre0 === null) nombre0 = s.alianza || '';
+  s.alianza = (S.estado && S.estado.alianza) || nombre0;
 }
 function gotSnap(key, meta) {
   S.seen[key] = true;
@@ -94,6 +104,8 @@ function applySagaChange() {
   // never clobber a form being filled in (a character's, or a creature's creation page: saga/criaturaasist.js)
   if (/^pn?j-nuevo(--|$)/.test(raw) || /--(editar|reglas--\w+)$/.test(raw)) { if (!page.querySelector('form.pj-form')) route(true); return; }
   if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|pnj$|armeria|vis(--|$)|otras-alianzas$|libros(--|$)|cronica|alianza--|pj--|presentacion$)/.test(raw)) { if (!typing()) route(true); return; }
+  // the Opciones: the tab of the main covenant, and any other opened before the saga's data came (it has no tabs yet)
+  if (/^opciones(--|$)/.test(raw) && (raw === 'opciones--alianza' || !page.querySelector('.tabs'))) { if (!typing()) route(true); return; }
   const box = document.getElementById('home-saga');
   if (box) box.replaceWith(homeSaga());
   document.querySelectorAll('.glance').forEach(el => { if (el._g) el.replaceWith(glanceNode(el._g)); });
@@ -175,8 +187,13 @@ function deshaz(antes, despues, ahora, choques, ruta) {
 }
 function stamp(o, isNew) { o.actualizado = Date.now(); if (S.uid) o.por = S.uid; if (isNew) o.creado = o.actualizado; return o; }
 /* show a confirmed write at once; the next snapshot replaces the collection anyway */
-function localPut(key, id, doc) { S[key] = Object.assign({}, S[key], { [id]: doc }); sagaChanged(); }
-function localDel(key, ids) { const o = Object.assign({}, S[key]); [].concat(ids).forEach(id => { delete o[id]; }); S[key] = o; sagaChanged(); }
+function localPut(key, id, doc) {
+  // (one of a covenant that is not the main one: apart, as subscribe does)
+  if (CON_DUENO.includes(key) && doc && doc.deAl) S.fuera[key] = Object.assign({}, S.fuera[key], { [id]: doc });
+  else S[key] = Object.assign({}, S[key], { [id]: doc });
+  sagaChanged();
+}
+function localDel(key, ids) { const o = Object.assign({}, S[key]); [].concat(ids).forEach(id => { delete o[id]; if (S.fuera[key]) delete S.fuera[key][id]; }); S[key] = o; sagaChanged(); }
 
 /* the message at the bottom of the screen */
 function flotante(msg) {

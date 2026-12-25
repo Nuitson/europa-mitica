@@ -1,4 +1,4 @@
-/* La biblioteca de la alianza (#libros; antes «Libros»), en pestañas:
+/* «Biblioteca» (#libros): la de la alianza principal de la saga, sea cual sea, en pestañas:
    - Inicio (#libros): su nombre y su foto (los pone el máster; se guardan en saga/estado → biblioteca, y la foto, como las de
      la crónica), cuántas summae, tractatus, textos de laboratorio (hechizos y encantamientos) y libros mundanos tiene, las
      herramientas (añadir, precio, investigar, generar, Iberia, imprimir) y, si el archivo de la saga trae una hoja de biblioteca
@@ -12,7 +12,7 @@ import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
 import { zoomImg } from '../blocks.js';
 import { ARTS_F, ARTS_T, artOf, DOCS, h, IMG, R, scrollHint } from '../base.js';
 import { page } from '../views.js';
-import { S } from './state.js';
+import { archivoDe, S } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, sagaCrumbs, sagaChanged, sel, shrinkImage, stamp, statusNote, toast } from './core.js';
 import { canWrite, numv } from './rules.js';
 import { writeEstado } from './seasons.js';
@@ -38,7 +38,7 @@ const srcDe = img => {
 const fotoDe = () => srcDe(conf().img);
 const lista = v => (Array.isArray(v) ? v.join(', ') : String(v || ''));
 // the saga archive's library sheet (kind «biblioteca»), if it has one
-const hojaBib = () => Object.values(DOCS).find(d => d && d.saga && d.kind === 'biblioteca') || null;
+const hojaBib = () => archivoDe('bib') ? null : Object.values(DOCS).find(d => d && d.saga && d.kind === 'biblioteca') || null;
 
 /* ---------- what there is */
 const summas = () => libros().filter(l => l.tipo === 'Summa' && !l.mundano);
@@ -53,7 +53,7 @@ const hechizos = () => txList();
 function viewBiblioteca(tab) {
   const cur = TABS.some(t => t[0] === tab) ? tab : 'inicio';
   page.innerHTML = '';
-  const nom = nombreDe();
+  const nom = 'Biblioteca';   // (the page is the same for any covenant; the name the master gives the library is in Inicio)
   page.appendChild(sagaCrumbs([['Alianza Principal', null], ['Biblioteca', cur === 'inicio' ? null : '#libros']].concat(cur === 'inicio' ? [] : [[TABS.find(t => t[0] === cur)[1], null]])));
   page.appendChild(h('h1', { class: 'doc-title', text: nom }));
   document.title = (cur === 'inicio' ? nom : TABS.find(t => t[0] === cur)[1] + ' · ' + nom) + ' — Europa Mítica';
@@ -88,6 +88,7 @@ function inicio(content, n) {
   // the archive's sheet, brought into the web once
   const hb = hojaBib();
   if (hb && master && c.importada !== hb.id) content.appendChild(cajaImportar(hb));
+  if (hb) content.appendChild(h('p', { class: 'fh' }, ['La hoja del archivo: ', h('a', { href: '#' + hb.id, text: hb.title }), '.']));
   // tablets, realia and pictorial works, which have no tab of their own
   const ot = otros();
   if (ot.length) content.appendChild(h('section', { class: 'eq-sec' }, [h('h3', { class: 'sh-h', text: 'Otros fondos' }),

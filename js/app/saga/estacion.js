@@ -6,7 +6,7 @@
      en la contabilidad sencilla es un solo movimiento, y en la detallada uno por ingreso y por gasto, con su categoría.
    Cada movimiento propuesto lleva una marca (auto) para no repetirlo si se vuelve a pasar por esa estación. */
 import { ARTS, h } from '../base.js';
-import { S, SEASONS, tkey } from './state.js';
+import { conFuera, S, SEASONS, tkey } from './state.js';
 import { dbWrite, falta, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
 import { canWrite, skey, snext, sname, visDeEstacion } from './rules.js';
 import { finDeAlianza } from './alianza.js';
@@ -29,7 +29,7 @@ const lb = x => (x > 0 ? '+' : x < 0 ? '−' : '') + String(Math.abs(r2(x))).rep
 function propuestas(na, ne) {
   const out = [], fd = finDeAlianza();
   if (!fd) return out;
-  const hay = (col, key) => Object.values(col === 'vis' ? S.vis : S.tes).some(x => x.auto === key || (x.fuentes || []).includes(key));
+  const hay = (col, key) => Object.values(conFuera(col === 'vis' ? 'vis' : 'tes')).some(x => x.auto === key || (x.fuentes || []).includes(key));
   fd.f.fin.visf.forEach((x, i) => {
     const p = visDeEstacion(x, ne, fd.f.fin), a = ARTS.find(y => y === x.arte);
     if (!p || !a) return;
@@ -42,7 +42,7 @@ function propuestas(na, ne) {
   if (ne === 4) { const pp = propuestaPago(fd.f, na); if (pp && !hay('vis', pp.key)) out.push({ col: 'vis', key: pp.key, txt: pp.txt, doc: pp.doc }); }
   if (ne === 1 && contabilidad() !== 'ninguna') {
     const y = na - 1, fin = fd.fin, base = 'bal-' + y;
-    const yaHecho = Object.values(S.tes).some(x => String(x.auto || '').startsWith(base + '-') || x.auto === base);
+    const yaHecho = Object.values(conFuera('tes')).some(x => String(x.auto || '').startsWith(base + '-') || x.auto === base);
     if (!yaHecho && (fin.ingresos || fin.bruto)) {
       if (contabilidad() === 'compleja') {
         let j = 0;

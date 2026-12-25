@@ -7,7 +7,7 @@
    traducir antes (ArM5 p. 161). «Agotado por» lleva los nombres de pila de quien ya lo ha aprendido. */
 import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
 import { ABBR, ARTS_F, ARTS_T, artOf, DOCS, h, R } from '../base.js';
-import { S, tkey } from './state.js';
+import { archivoDe, S, tkey } from './state.js';
 import { canWrite, curSeason, numv, sname, skey } from './rules.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
 import { hechCat } from '../info.js';
@@ -23,6 +23,7 @@ const COL = { n: 'Efecto', autor: 'Autor/Escriba', idioma: 'Idioma', tec: 'Técn
 const isLibTable = b => !!b && b.t === 'table' && Array.isArray(b.cols) && ['Efecto', 'Técnica', 'Forma', 'Nivel', 'Idioma', 'Agotado por'].every(c => b.cols.includes(c));
 /* the saga's library sheet of lab texts: { doc, sheet, block } or null */
 function libSheet() {
+  if (archivoDe('bib')) return null;   // (it stayed with the covenant that was the main one)
   for (const id in DOCS) {
     const d = DOCS[id];
     if (!d.saga || d.kind !== 'biblioteca') continue;

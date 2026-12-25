@@ -13,6 +13,5 @@ $RECYCLE.BIN/
 ### Servidor
 api/config.php
 *.sqlite*
-!datos/europa.sqlite
 copia-*.json
 datos/correo.log

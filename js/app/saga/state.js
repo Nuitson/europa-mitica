@@ -14,7 +14,7 @@ import { norm } from '../base.js';
      armeria/{id}         the covenant's armoury: weapons, armour and gear (saga/covenant.js)
      laboratorios/{id}    the magi's laboratories (Covenants, section 9): dueno = the character's id, or '' when free (saga/laboratory.js)
      cronica/{id}         the saga's chronicle, one entry per season or event (saga/covenant.js)
-     alianzas/{id}        other covenants, by Tribunal, that the master adds (saga/covenant.js)
+     alianzas/{id}        other covenants, by Tribunal, that the master adds (saga/covenant.js); the main one is in saga/estado (saga/alianzaprincipal.js)
      partidas/{id}        the games each master prepares, only for them and the masters they let see it (saga/partidas.js)
      pnotas/{id}          the players' notes on the characters and places shown from a game (saga/partidas.js)
      lugares/{id}         the places the masters keep from their games to use them again {n, sub, d, fotos, tipo, nivel} (saga/partidas.js);
@@ -102,7 +102,14 @@ function catLengua(n) {
 
 /* js/gate.js sets window.EM_WEB (saga, role, database) before starting the page; keys in this browser carry the saga */
 const KEYP = (window.EM_WEB.saga ? window.EM_WEB.saga.id : 'invitado') + ':';
-const S = { db: null, assets: null, uid: null, canWrite: null, owner: null, status: 'loading', pj: {}, av: {}, vis: {}, tes: {}, vd: {}, tx: {}, li: {}, arm: {}, cro: {}, al: {}, lab: {}, par: {}, pno: {}, pla: {}, lug: {}, sec: {}, con: {}, vot: {}, estado: null, seen: {}, fresh: {}, timer: null };
+const S = { db: null, assets: null, uid: null, canWrite: null, owner: null, status: 'loading', pj: {}, av: {}, vis: {}, tes: {}, vd: {}, tx: {}, li: {}, arm: {}, cro: {}, al: {}, lab: {}, par: {}, pno: {}, pla: {}, lug: {}, sec: {}, con: {}, vot: {}, estado: null, fuera: {}, seen: {}, fresh: {}, timer: null };
 const SUBS = [['personajes', 'pj'], ['avance', 'av'], ['vis', 'vis'], ['tesoreria', 'tes'], ['virtudes', 'vd'], ['textos', 'tx'], ['libros', 'li'], ['armeria', 'arm'], ['cronica', 'cro'], ['alianzas', 'al'], ['laboratorios', 'lab'], ['partidas', 'par'], ['pnotas', 'pno'], ['plantillas', 'pla'], ['lugares', 'lug'], ['secretos', 'sec'], ['concilio', 'con'], ['votos', 'vot'], ['saga/estado', 'estado']];
 
-export { CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, catLengua, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };
+/* the goods that stayed with a covenant when it stopped being the main one (alianzaprincipal.js): their documents carry deAl, that covenant's
+   id, and go to S.fuera[key] instead of S[key], so no page counts them. conFuera(key): all of them, for what a past season left written.
+   archivoDe(que): the covenant that kept a part of the saga's archive («ficha», «vis» or «bib»), or '' while it is the main one's */
+const CON_DUENO = ['vis', 'tes', 'li', 'tx', 'arm', 'con'];
+const conFuera = key => Object.assign({}, S.fuera[key], S[key]);
+const archivoDe = que => ((S.estado && S.estado.archivoDe) || {})[que] || '';
+
+export { archivoDe, CON_DUENO, conFuera, CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, catLengua, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };

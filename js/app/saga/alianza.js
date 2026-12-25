@@ -549,7 +549,7 @@ function viewFicha(tab, id, ext) {
   // the editor's button, the main one of the page: at the right of the title, in every sheet
   page.appendChild(h('div', { class: 'doc-titulo' }, [h('h1', { class: 'doc-title', text: c.n }),
     can ? h('button', { type: 'button', class: 'btn doc-editar', title: 'Abre el editor de la alianza', onclick: () => import('./creadoralianza.js').then(m => m.abrirCreador({ id: AJ ? id : 'propia' })) }, 'Editar la alianza') : null].filter(Boolean)));
-  document.title = (cur === 'ficha' ? 'Principal de ' + c.n : curT + ' de ' + c.n) + ' — Europa Mítica';
+  document.title = (cur === 'ficha' ? (AJ ? 'Ficha de ' + c.n : 'Ficha') : curT + ' de ' + c.n) + ' — Europa Mítica';
   page.appendChild(h('div', { class: 'doc-meta' }, [h('span', { text: tribTitle(trib) }), f.fundada ? h('span', { text: 'Fundada en ' + f.fundada }) : null,
     f.estacion ? h('span', { text: 'Estación de ' + f.estacion.toLowerCase() }) : null, fR.pc.length || f.poder ? h('span', { text: 'Poder ' + niv.n[0].toLowerCase() }) : null]));
   const tabs = h('div', { class: 'tabs tabs-filas', role: 'navigation', 'aria-label': 'Hojas de la ficha de ' + c.n },
@@ -1276,4 +1276,4 @@ function fichaImprimirDe() {
   return { f: f, niv: nivelDe(f), vt: vt, vtE: f.vt.map(vtDe), pc: pc };
 }
 
-export { anadeFuentesVis, fichaPropia, completaVT, revisa, aplicaPregen, vtVista, balance, cargar, cargarHb, cargarLibGen, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, libGen, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };
+export { limpia, anadeFuentesVis, fichaPropia, completaVT, revisa, aplicaPregen, vtVista, balance, cargar, cargarHb, cargarLibGen, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, libGen, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };

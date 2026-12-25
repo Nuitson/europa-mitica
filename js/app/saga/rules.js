@@ -1,7 +1,7 @@
 /* Reglas de ArM5 para las fichas: formas, heridas y fatiga, totales de hechizos y experiencia. */
 import { artOf, ARTS, ARTS_T, DATA, DOCS, h, load, R, store, toNum } from '../base.js';
 import { page } from '../views.js';
-import { CASAS, CAT_OF, catLengua, KEYP, S, SEASONS, tkey } from './state.js';
+import { archivoDe, CASAS, CAT_OF, catLengua, KEYP, S, SEASONS, tkey } from './state.js';
 import { dbWrite, localPut, stamp } from './core.js';
 import { AFIN_POR, magiaFx, vdEffects, vdLabel, vdNest } from '../creation/rules.js';
 import { spellCat, vdInfo } from '../info.js';
@@ -477,6 +477,7 @@ function visNivel(fin) { const k = S.estado && S.estado.visNivel; return VIS_PRO
 // every block of a sheet, those in its columns too
 const bloquesDe = B => (B || []).flatMap(b => b && b.t === 'cols' ? (b.items || []).flatMap(bloquesDe) : [b]);
 function visArchivo() {
+  if (archivoDe('vis')) return null;   // (it stayed with the covenant that was the main one)
   // the archive's live ones: its stock and ledger of the vis (not, say, the vis set aside for enchanting)
   for (const d of Object.values(DOCS)) {
     if (!d.saga || !Array.isArray(d.sheets)) continue;
