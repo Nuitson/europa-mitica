@@ -2094,7 +2094,6 @@ body.pres-on { overflow: hidden; }
 @media (hover: hover) { .forma-flota .hab-car:hover::after { content: attr(data-n); position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%); padding: 6px 10px; border-radius: 6px;
   background: var(--card); border: 1px solid var(--rule-2); box-shadow: var(--shadow); color: var(--ink); font: 500 14px/1.2 var(--f-body); letter-spacing: 0; white-space: nowrap; pointer-events: none; } }
 @media print { .forma-flota { display: none !important; } }
-.eq-armas tr.fuera td, .eq-armas tr.fuera th { color: var(--ink-3); }
 .content .sh-rub { font: italic 600 17px/1.3 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--blood-ink); margin: 0 0 4px; }
 .content .forma-line { font: 400 16.5px/1.45 var(--f-body); color: var(--ink); margin: 0; max-width: none; }
 .forma-line i { color: var(--ink-3); }
@@ -3636,7 +3635,7 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 
 /* ---------- the «Combate» switch of «Combate y equipo» (saga/modocombate.js): the battle moves, and the battlefield behind the sheet while it is on.
    The page takes a dusk palette of its own (the same in light and dark), so everything on it is still readable; it goes away on leaving the tab */
-.sheet-eq .sheet-main > .mc-top { order: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.sheet-eq .sheet-main > .mc-top { order: 0; }
 .mc-sw { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); cursor: pointer; }
 .mc-sw:hover { border-color: var(--blood); }
 .mc-sw input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--blood); }

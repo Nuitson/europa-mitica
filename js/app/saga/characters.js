@@ -63,7 +63,7 @@ import { castCar, castCarTxt } from './homebrew.js';
 import { addSpell, spellCat, spellDiseno, spellInfo, vdInfo } from '../info.js';
 import { openGenerador, openGuiaRapida } from '../generador.js';
 import { viewPresentacion } from './presentacion.js';
-import { delAnimal, efectosDe, esHibrida, formaAbs, formaTxt, humano, tamEf } from './virtudesjuego.js';
+import { delAnimal, efectosDe, formaAbs, formaTxt, humano, tamEf } from './virtudesjuego.js';
 import { panelEfectos } from './virtudesficha.js';
 import { botonInfo, openGuiaHabilidades } from './habilidades.js';
 import { cfAviso, cfCtl, formaFlota } from './cambiaformas.js';
@@ -468,7 +468,7 @@ function sheetChars(pj, fa, c) {
     const cb = combate(pj, c), ag = numv(cb.ef.ag);
     sec.appendChild(ledger('forma-st', [{ l: 'Tamaño', n: 'humano ' + sgn(tamEf(humano(pj))), v: sgn(tamEf(pj)) },
       { l: 'Absorción', n: ['Vitalidad ' + sgn(numv(car.Vitalidad))].concat(cb.prot ? ['armadura ' + sgn(cb.prot)] : [], cb.abs.map(([l, v]) => l + ' ' + sgn(v)), ag ? ['virtudes y efectos ' + sgn(ag)] : []).join(', '), v: sgn(cb.soak) }]));
-    sec.appendChild(h('p', { class: 'sh-aside', text: 'El cuerpo es el ' + delAnimal(fa) + '; la mente y las Habilidades siguen siendo las suyas. ' + (esHibrida(pj) ? 'Es una forma híbrida: puede empuñar armas y llevar escudo y armadura.' : 'La ropa y el equipo no se transforman.'), title: fa.fuente || null }));
+    sec.appendChild(h('p', { class: 'sh-aside', text: 'El cuerpo es el ' + delAnimal(fa) + '; la mente y las Habilidades siguen siendo las suyas. ' + 'La ropa y el equipo no se transforman; si aun así lleva un arma, un escudo o una armadura, se elige en «Combate y equipo».', title: fa.fuente || null }));
   }
   else if (formasOf(pj).length) {
     const por = String(formasOf(pj)[0].por || '').replace(/\s*\([^)]*\)\s*$/, '');

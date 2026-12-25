@@ -99,7 +99,7 @@ function movimientos(x) {
   add({ k: 'grupo', g: 'ata', n: 'Romper un grupo', ico: 'hacha', tl: 'Ataque', partes: pAta, esf: 'si', hab: habM, contra: 'Defensa', vent: 0, no: proy ? 'Solo cuerpo a cuerpo.' : '', txt: 'Con dos o más grupos contra uno solo. Con Ventaja 0 o más, en vez de hacer daño divides al grupo defensor en partes iguales.' });
 
   // maniobras
-  const manos = !des && !nat && (!fa || eq.hibrida) ? ' Es un ataque con Pelea: hace falta tener las manos libres.' : '';
+  const manos = !des && !nat && !w.natural ? ' Es un ataque con Pelea: hace falta tener las manos libres.' : '';
   const mb = (k, n, vent, txt, o) => add(Object.assign({ k: k, g: 'man', n: n, ico: 'pelea', tl: 'Ataque', partes: pPel, esf: 'si', hab: pel, contra: 'Defensa', vent: vent, txt: txt }, o || {}));
   if (of('lom-maniobras')) {
     const r = { regla: 'lom-maniobras' }, R = t => ' Se resiste con ' + t + '.';

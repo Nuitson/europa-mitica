@@ -6,7 +6,7 @@ import { ARTS, artVar, h, norm } from '../base.js';
 import { S, tkey } from './state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './core.js';
 import { autoGuardado, restaura } from './autoguardado.js';
-import { delAnimal, efectosDe, esHibrida, formaAbs, formaActiva, tamEf } from './virtudesjuego.js';
+import { delAnimal, efectosDe, formaAbs, formaActiva, tamEf } from './virtudesjuego.js';
 import { calc, canWrite, entriesOf, estadoFisico, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
 import { ARMAS_LOM, ARMADURAS_LOM, SURCOATS_LOM, YELMOS_LOM } from './equipolom.js';
 import { ICONOS } from './iconos.js';
@@ -106,14 +106,14 @@ function limpio(eq) {
 const PUNOS = { t: 'Sin armas', n: '', hab: 'Pelea', ini: 0, ata: 0, def: 0, dan: 0, alc: '', fue: null, peso: 0 };
 /* in an animal's shape (Cambiapieles, Cambiaformas) the clothes and the equipment do not change with it: it fights with the animal's natural weapons,
    which take the place of the weapons it carries, without shield, armour or load. pj.formaArma: the one in use.
-   In a hybrid shape (pj.formaHibrida: with hands) what it carries counts too, on top of the animal's body: the natural weapons go first in the list and then
-   the carried ones; pj.formaArma −1 is «the weapon in hand of its equipment» */
+   Whatever of its equipment it does take is chosen in the slots of «En uso»: the carried weapons go in the list after the natural ones (pj.formaArma −1 is
+   «the weapon in hand of its equipment»), and pj.formaPuesto { escudo, armadura } says whether it wears each. Nothing of it when it has just changed */
 const eqForma = (pj, f, eq) => {
   const n = v => (v == null || v === '' ? null : numv(v));
   const armas = (f.armas || []).filter(a => a && txt(a.n)).map(a => ({ t: txt(a.n), n: '', d: txt(a.nota), hab: f.hab || 'Pelea', ini: numv(a.ini), ata: n(a.atq), def: numv(a.def), dan: n(a.dano), alc: '', fue: null, peso: 0, coste: '', ars: '', natural: true }));
-  const enUso = Math.min(Math.max(0, Math.round(numv(pj.formaArma))), Math.max(0, armas.length - 1));
-  if (esHibrida(pj)) return Object.assign({}, eq, { armas: armas.concat(eq.armas), enUso: eq.armas.length && (numv(pj.formaArma) < 0 || !armas.length) ? armas.length + eq.enUso : enUso, naturales: armas.length, forma: f, hibrida: true });
-  return Object.assign({}, eq, { armas: armas, enUso: enUso, naturales: armas.length, escudo: null, armadura: null, forma: f });
+  const nn = armas.length, na = Math.round(numv(pj.formaArma)), pu = pj.formaPuesto || {};
+  return Object.assign({}, eq, { armas: armas.concat(eq.armas), enUso: na < 0 && eq.armas.length ? nn + eq.enUso : nn ? Math.min(Math.max(0, na), nn - 1) : -1, naturales: nn,
+    escudo: pu.escudo ? eq.escudo : null, armadura: pu.armadura ? eq.armadura : null, forma: f });
 };
 function combate(pj, c, eq) {
   eq = eq || equipoDe(pj);
@@ -121,7 +121,7 @@ function combate(pj, c, eq) {
   if (fa && !eq.forma) eq = eqForma(pj, fa, eq);
   c = c || calc(pj, []);
   const car = pjCar(pj), F = n => numv(car[n]);
-  const peso = fa && !eq.hibrida ? 0 : eq.armas.reduce((s, w) => s + w.peso, 0) + (eq.escudo ? eq.escudo.peso : 0) + (eq.armadura ? eq.armadura.peso : 0)
+  const enMano = fa && eq.armas[eq.enUso], peso = fa ? (enMano ? enMano.peso : 0) + (eq.escudo ? eq.escudo.peso : 0) + (eq.armadura ? eq.armadura.peso : 0) : eq.armas.reduce((s, w) => s + w.peso, 0) + (eq.escudo ? eq.escudo.peso : 0) + (eq.armadura ? eq.armadura.peso : 0)
     + eq.mochila.reduce((s, x) => s + x.peso * x.cant, 0);
   const sob = sobrecarga(peso), carga = Math.max(0, sob - Math.max(0, F('Fuerza')));
   const ef = efectosDe(pj), prot = eq.armadura ? eq.armadura.prot : 0, abs = fa ? formaAbs(pj, fa) : [];
@@ -142,6 +142,11 @@ async function guardar(id, eq, msg) {
   const pj = S.pj[id];
   if (!pj) return false;
   const datos = stamp({ equipo: limpio(eq) }, false);
+  if (formaActiva(pj)) {   // in an animal's shape, a shield or armour just added or changed is one it wears
+    const a = equipoDe(pj), pu = Object.assign({}, pj.formaPuesto);
+    ['escudo', 'armadura'].forEach(k => { if (eq[k] && JSON.stringify(eq[k]) !== JSON.stringify(a[k])) pu[k] = true; });
+    datos.formaPuesto = pu;
+  }
   const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(datos), msg);
   if (ok) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
   return ok;
@@ -274,18 +279,25 @@ async function empuna(id, i, n) {
   const datos = { equipo: limpio(e2), formaArma: -1 };
   if (await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(Object.assign({}, datos), false)), n + ' en la mano')) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
 }
-// the «Forma híbrida» switch: on, it takes at once the weapon it carries
-async function ponHibrida(id, si) {
+// in an animal's shape: whether it wears the shield (k: 'escudo') or armour it has. Without one, the window to add it
+async function ponPuesto(id, k, si) {
   const pj = S.pj[id];
-  if (!pj) return false;
-  const datos = { formaHibrida: si, formaArma: si && equipoDe(pj).armas.length ? -1 : 0 };
-  const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(Object.assign({}, datos), false)), si ? 'Forma híbrida: puede llevar armas y armadura' : 'Deja la forma híbrida: solo sus armas naturales');
-  if (ok) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
-  return ok;
+  if (!pj) return;
+  const datos = { formaPuesto: Object.assign({}, pj.formaPuesto, { [k]: si }) }, n = k === 'escudo' ? 'Escudo' : 'Armadura';
+  if (await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(Object.assign({}, datos), false)), si ? n + (k === 'escudo' ? ' puesto' : ' puesta') : 'Sin ' + n.toLowerCase())) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
+}
+function eligePuesto(id, k, eqR, puesto) {
+  const esc = k === 'escudo', x = eqR[k], abre = () => (esc ? openEscudo : openArmadura)(id, equipoDe(S.pj[id]));
+  if (!x) { abre(); return; }
+  const dibujo = () => { const i = miniIco(k); i.innerHTML = ICO[k] || ''; return i; };
+  const op = (si, t, s) => h('button', { type: 'button', class: 'btn ghost eq-pick' + (si === puesto ? ' on' : ''), 'aria-pressed': String(si === puesto), onclick: async () => { if (si !== puesto) await ponPuesto(id, k, si); close(); } },
+    [dibujo(), h('b', { text: t }), s ? h('small', { text: ' ' + s }) : null]);
+  const close = openModal(esc ? 'Escudo' : 'Armadura', [h('div', { class: 'eq-picks' }, [op(true, x.n || x.t, esc ? 'Def ' + fig(x.def) + ' · Carga ' + x.peso : 'Prot ' + fig(x.prot) + ' · Carga ' + x.peso), op(false, esc ? 'Sin escudo' : 'Sin armadura', '')])],
+    [h('button', { type: 'button', class: 'btn ghost', onclick: () => { close(); abre(); } }, 'Editar o cambiar'), h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 function eligeNatural(id, cb) {
   const nn = cb.eq.naturales, bloq = r => !r.w.natural && !!cb.eq.escudo && dosManos(r.w);
-  const close = openModal(cb.eq.hibrida ? 'En la mano' : 'Arma natural', [h('p', { class: 'fh', text: 'Con cuál ataca ' + delAnimal(cb.forma).replace(/^del /, 'el ').replace(/^de la /, 'la ') + '.' }), h('div', { class: 'eq-picks' }, cb.armas.map((r, i) =>
+  const close = openModal('Arma', [h('p', { class: 'fh', text: 'Con cuál ataca ' + delAnimal(cb.forma).replace(/^del /, 'el ').replace(/^de la /, 'la ') + '.' }), h('div', { class: 'eq-picks' }, cb.armas.map((r, i) =>
     h('button', { type: 'button', class: 'btn ghost eq-pick' + (i === cb.eq.enUso ? ' on' : ''), 'aria-pressed': String(i === cb.eq.enUso), disabled: bloq(r) ? true : null, title: bloq(r) ? 'Es de dos manos: no se lleva con escudo' : null,
       onclick: async () => { if (i !== cb.eq.enUso) await (r.w.natural ? usaNatural(id, i, r.w.t) : empuna(id, i - nn, r.w.n || r.w.t)); close(); } },
       [miniIco(r.w.natural ? 'huella' : icoArmaDe(r.w)), h('b', { text: r.w.n || r.w.t }), h('small', { text: ' Ata ' + fig(r.ata) + ' · Def ' + fig(r.def) + ' · Daño ' + fig(r.dan) })])))],
@@ -614,12 +626,12 @@ function viewEquipo(content, pj, id, opts) {
     ik ? armaIco(ik) : icono(k), h('span', { class: 'eq-slot-k', text: label }), h('b', { text: item || (can && onEdit ? 'Vacío: elegir' : 'Vacío') }), sub ? h('small', { text: sub }) : null,
     stats && stats.length ? h('span', { class: 'eq-slot-s' }, stats.map(([l, v]) => h('span', null, [h('i', { text: l }), ' ' + v]))) : null]);
   const m = cb.mano, w = m.w;
-  const sEsc = () => slot('escudo', 'Escudo', eq.escudo ? (eq.escudo.n || eq.escudo.t) : '', eq.escudo ? [eq.escudo.n ? eq.escudo.t : '', eq.escudo.ars ? 'del arsenal' : ''].filter(Boolean).join(' · ') : '', eq.escudo ? [['Def', fig(eq.escudo.def)]] : null, () => { if (!eq.escudo && eq.armas.length && dosManos(w)) { toast('«' + (w.n || w.t) + '» es de dos manos: no se lleva con escudo. Pon otra arma en la mano primero.'); return; } openEscudo(id, eqR); });
+  const sEsc = () => slot('escudo', 'Escudo', eq.escudo ? (eq.escudo.n || eq.escudo.t) : '', eq.escudo ? [eq.escudo.n ? eq.escudo.t : '', eq.escudo.ars ? 'del arsenal' : ''].filter(Boolean).join(' · ') : '', eq.escudo ? [['Def', fig(eq.escudo.def)]] : null, () => { if (!eq.escudo && eq.armas.length && dosManos(w)) { toast('«' + (w.n || w.t) + '» es de dos manos: no se lleva con escudo. Pon otra arma en la mano primero.'); return; } if (fa) eligePuesto(id, 'escudo', eqR, !!eq.escudo); else openEscudo(id, eqR); });
   const sArm = () => slot('armadura', 'Armadura', eq.armadura ? (eq.armadura.n || eq.armadura.t) : '', eq.armadura ? [eq.armadura.n ? eq.armadura.t : '', eq.armadura.cob.toLowerCase(), eq.armadura.mag, eq.armadura.ars ? 'del arsenal' : ''].filter(Boolean).join(' · ') : '',
-    eq.armadura ? [['Prot', '+' + eq.armadura.prot], ['Carga', String(eq.armadura.peso)]] : null, () => openArmadura(id, eqR));
+    eq.armadura ? [['Prot', '+' + eq.armadura.prot], ['Carga', String(eq.armadura.peso)]] : null, () => (fa ? eligePuesto(id, 'armadura', eqR, !!eq.armadura) : openArmadura(id, eqR)));
   const slots = fa ? h('div', { class: 'eq-slots' }, [
-    slot('mano', !eq.armas.length || w.natural ? 'Arma natural' : 'En la mano', eq.armas.length ? (w.n || w.t) : 'Sin armas naturales', w.hab, [['Ini', fig(w.ini)], ['Ata', fig(w.ata)], ['Def', fig(w.def)], ['Daño', fig(w.dan)]], eq.armas.length > 1 ? () => eligeNatural(id, cb) : null, eq.armas.length && !w.natural ? icoArmaDe(w) : 'huella'),
-    eq.hibrida ? sEsc() : null, eq.hibrida ? sArm() : null,
+    slot('mano', eq.enUso < 0 || w.natural ? 'Arma natural' : 'En la mano', eq.enUso >= 0 ? (w.n || w.t) : 'Sin armas naturales', w.hab, [['Ini', fig(w.ini)], ['Ata', fig(w.ata)], ['Def', fig(w.def)], ['Daño', fig(w.dan)]], eq.armas.length > (eq.enUso >= 0 ? 1 : 0) ? () => eligeNatural(id, cb) : null, eq.enUso >= 0 && !w.natural ? icoArmaDe(w) : 'huella'),
+    sEsc(), sArm(),
     slot('armadura', 'Cuerpo ' + delAnimal(fa), cb.abs.map(x => x[0]).join(', ') || 'Sin protección natural', 'Tamaño ' + fig(numv(tamEf(pj))), cb.abs.map(([l, v]) => [l, fig(v)]), null)]) : h('div', { class: 'eq-slots' }, [
     slot('mano', 'En la mano', eq.armas.length ? (w.n || w.t) : 'Sin armas', eq.armas.length ? [w.n ? w.t : '', w.hab, w.ars ? 'del arsenal' : ''].filter(Boolean).join(' · ') : 'Pelea, a puñetazos',
       [['Ini', fig(w.ini)], ['Ata', fig(w.ata)], ['Def', fig(w.def)], ['Daño', fig(w.dan)]], () => eligeMano(id, eq), eq.armas.length ? icoArmaDe(w) : 'pelea'),
@@ -684,7 +696,7 @@ function viewEquipo(content, pj, id, opts) {
   // the sheet's three columns (as the Ficha and Hechizos tabs): left, the state (confidence, warping, resistance) and the wounds
   // and fatigue (characters.js, sheetHurt, with the box for the damage received); centre, what is in use and below it what they carry; right, the combat virtues and flaws and the load
   const uso = h('section', { class: 'eq-pj', 'aria-labelledby': 'eq-h1' }, [h('h3', { id: 'eq-h1', class: 'sh-h', text: 'En uso' }), h('div', { class: 'eq-pj-in' }, [slots, stats, avisoEsf]),
-    h('p', { class: 'fh', text: e.muerto ? 'Muerto: sus totales ya no cuentan.' : 'Sin el dado. ' + (e.fuera ? e.fuera + '. ' : '') + (mal ? 'Iniciativa, Ataque y Defensa llevan ya el malus de ' + sgn(mal) + ' por heridas y fatiga (la absorción y el daño, no). ' : '') + (m.falta ? 'Le falta ' + m.falta + ' de Fuerza para esta arma. ' : '') + (fa && eq.hibrida ? 'Forma híbrida: el cuerpo ' + delAnimal(fa) + ', su propia ' + w.hab + ' y lo que lleva puesto. La carga resta a la Iniciativa.' : fa ? 'Con el cuerpo ' + delAnimal(fa) + ' y su propia ' + w.hab + ': la ropa, las armas y la armadura no se transforman.' : 'La carga resta a la Iniciativa y a las tiradas de fatiga.') })]);
+    h('p', { class: 'fh', text: e.muerto ? 'Muerto: sus totales ya no cuentan.' : 'Sin el dado. ' + (e.fuera ? e.fuera + '. ' : '') + (mal ? 'Iniciativa, Ataque y Defensa llevan ya el malus de ' + sgn(mal) + ' por heridas y fatiga (la absorción y el daño, no). ' : '') + (m.falta ? 'Le falta ' + m.falta + ' de Fuerza para esta arma. ' : '') + (fa ? 'Con el cuerpo ' + delAnimal(fa) + ' y su propia ' + w.hab + '. La ropa y el equipo no se transforman: el arma, el escudo y la armadura que lleve se eligen aquí.' : 'La carga resta a la Iniciativa y a las tiradas de fatiga.') })]);
   const hurt = opts && opts.hurt ? opts.hurt(pj, id, { soak: cb.soak }) : null;
   const estado = opts && opts.estado ? opts.estado(pj, c, id) : null;
   // the «Combate» switch: the battle background and the combat moves (modocombate.js)
@@ -695,10 +707,6 @@ function viewEquipo(content, pj, id, opts) {
     panel.replaceChildren(...(on ? [panelCombate({ id: id, pj: pj, c: c, eq: eq, cb: cb, mago: /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') })] : []));
   };
   modo.appendChild(casillaCombate(id, ponModo));
-  if (fa && can) modo.appendChild(h('label', { class: 'mc-sw', title: 'Por ejemplo, con Muto Animal y requisito de Corpus' }, [h('input', { type: 'checkbox', role: 'switch', id: 'hib-sw', checked: eq.hibrida ? true : null, onchange: async ev => {
-    const x = ev.target, si = x.checked; x.disabled = true;
-    if (!(await ponHibrida(id, si))) { x.checked = !si; x.disabled = false; }
-  } }), h('span', null, [h('b', { text: 'Forma híbrida' }), h('small', { text: 'Erguido y con manos: puede llevar armas, escudo y armadura' })])]));
   wrap.appendChild(modo);
   wrap.appendChild(uso);
   wrap.appendChild(panel);
@@ -711,16 +719,13 @@ function viewEquipo(content, pj, id, opts) {
 
   // 2. the weapons: all, with their totals; one is in the hand
   const sw = h('section', { class: 'eq-sec', 'aria-labelledby': 'eq-h2' }, [h('h3', { id: 'eq-h2', class: 'sh-h', text: 'Armas' })]);
-  // in an animal's shape: its natural weapons, and below them those the character left behind (still there to be changed)
-  const fuera = !fa || eq.hibrida ? [] : eqR.armas.map((x, i) => h('tr', { class: 'fuera' }, [h('td'), h('th', { scope: 'row' }, [miniIco(icoArmaDe(x)), h('b', { text: x.n || x.t }), h('small', { text: ' no se transforma' })]), h('td', null, [miniIco(icoAbil(x.hab)), x.hab])]
-    .concat(['—', '—', '—', '—', x.alc ? x.alc + ' p' : '—', String(x.peso)].map(t => h('td', { class: 'num', text: t })), can ? [h('td', { class: 'act' }, btn('Editar', () => openArma(id, eqR, i)))] : [])));
-  if (cb.armas.length || fuera.length) {
+  if (cb.armas.length) {
     const nn = fa ? eq.naturales : 0;
     const tb = h('tbody', null, cb.armas.slice(0, nn).map((r, i) => h('tr', { class: i === eq.enUso ? 'on nat' : null }, [
       h('td', null, can ? h('input', { type: 'radio', name: 'eq-mano-' + id, checked: i === eq.enUso ? true : null, 'aria-label': 'En uso: ' + r.w.t, onchange: () => usaNatural(id, i, r.w.t) }) : (i === eq.enUso ? '✋' : '')),
       h('th', { scope: 'row' }, [miniIco('huella'), h('b', { text: r.w.t }), h('small', { text: ' natural' }), r.w.d ? h('div', { class: 'note', text: r.w.d }) : null]),
       h('td', null, [miniIco(icoAbil(r.w.hab)), r.w.hab + ' ' + r.hab]), h('td', { class: 'num', text: fd(r.ini + mal) }), h('td', { class: 'num', text: r.ata == null ? '—' : fd(r.ata + mal) }), h('td', { class: 'num', text: fd(r.def + mal) }), h('td', { class: 'num', text: fd(r.dan) }),
-      h('td', { class: 'num', text: '—' }), h('td', { class: 'num', text: '—' }), can ? h('td') : null])).concat(fuera, cb.armas.slice(nn).map((r, i) => h('tr', { class: i + nn === eq.enUso ? 'on' : null }, [
+      h('td', { class: 'num', text: '—' }), h('td', { class: 'num', text: '—' }), can ? h('td') : null])).concat(cb.armas.slice(nn).map((r, i) => h('tr', { class: i + nn === eq.enUso ? 'on' : null }, [
       h('td', null, can ? h('input', { type: 'radio', name: 'eq-mano-' + id, checked: i + nn === eq.enUso ? true : null, 'aria-label': 'En la mano: ' + (r.w.n || r.w.t),
         disabled: eq.escudo && dosManos(r.w) ? true : null, title: eq.escudo && dosManos(r.w) ? 'Es de dos manos: no se lleva con escudo' : null,
         onchange: () => { if (fa) { empuna(id, i, r.w.n || r.w.t); return; } const e2 = equipoDe(S.pj[id]); e2.enUso = i; guardar(id, e2, (r.w.n || r.w.t) + ' en la mano'); } }) : (i + nn === eq.enUso ? '✋' : '')),
@@ -787,7 +792,7 @@ function viewEquipo(content, pj, id, opts) {
       h('li', null, [h('span', null, ['Peso que lleva ', h('small', { text: 'armas, armadura y mochila' })]), ' ', h('b', { text: String(cb.peso) })]),
       h('li', null, [h('span', null, ['Sobrecarga ', h('small', { text: 'según el peso' })]), ' ', h('b', { text: String(cb.sob) })]),
       h('li', null, [h('span', null, ['Carga ', h('small', { text: 'sobrecarga − Fuerza: resta a la Iniciativa' })]), ' ', h('b', { class: cb.carga ? 'neg' : null }, cb.carga ? '−' + cb.carga : '0')])]),
-    h('p', { class: 'fh', text: fa && !eq.hibrida ? 'En forma ' + delAnimal(fa).replace(/^del? (la )?/, 'de ') + ' no lleva carga: lo que llevaba encima no se transforma y se queda fuera.' : 'Lo que pasa de la Fuerza, el cuerpo lo nota: la carga ya está restada en la Iniciativa de «En uso».' })]);
+    h('p', { class: 'fh', text: fa ? 'Transformado solo cuenta lo que se pone en «En uso»: el arma en la mano, el escudo y la armadura. Lo demás se queda fuera.' : 'Lo que pasa de la Fuerza, el cuerpo lo nota: la carga ya está restada en la Iniciativa de «En uso».' })]);
   const rail = h('div', { class: 'sheet-rail' }), rail2 = h('div', { class: 'sheet-rail sheet-rail-r' });
   const sheet = h('div', { class: 'sheet sheet-eq' }, h('div', { class: 'sheet-in' }, [rail, wrap, rail2]));
   content.appendChild(sheet);

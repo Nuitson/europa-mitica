@@ -130,7 +130,7 @@ async function setForma(id, fid) {
   const pj = S.pj[id];
   if (!pj) return false;
   let f = fid ? formasOf(pj).find(x => x.id === fid) : null;
-  const datos = { formaActiva: f ? f.id : null, formaArma: 0, formaHibrida: false };
+  const datos = { formaActiva: f ? f.id : null, formaArma: 0, formaPuesto: null };
   // a shape made from the Bestiary before its Virtues and Flaws were kept in it: made again, complete
   if (f && /^c[pf]-/.test(f.id) && /^Bestiario de Ars/.test(f.fuente || '') && !Array.isArray(f.virtudes)) {
     try { const r = await (await import('./cambiaformas.js')).formaDe(f.n, f.id.slice(0, 2)); if (r.completa) { f = r.forma; datos.formas = pj.formas.map(x => (x && x.id === f.id ? f : x)); } } catch (e) { /* as it was */ }

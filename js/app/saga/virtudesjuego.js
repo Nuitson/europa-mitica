@@ -232,9 +232,6 @@ function avanceLibro(pj, px) {
   if (e.libro < 0) v = Math.max(1, v + e.libro);
   return v;
 }
-/* a hybrid shape (Muto Animal with a Corpus requisite and the like: upright and with hands): the animal's body, and it can hold weapons and wear a
-   shield and armour. pj.formaHibrida, only while in another shape */
-const esHibrida = pj => !!(pj && pj.formaHibrida && formaActiva(pj));
-const formaTxt = pj => { const f = formaActiva(pj); return f ? 'En forma ' + (esHibrida(pj) ? 'híbrida ' : '') + 'de ' + f.n.toLowerCase() : ''; };
+const formaTxt = pj => { const f = formaActiva(pj); return f ? 'En forma de ' + f.n.toLowerCase() : ''; };
 
-export { esHibrida, formaTxt, EF_COMBATE, avanceEnsenado, avanceLibro, ajustaMalus, carEf, efectosDe, efectosOf, estudioTxt, delAnimal, formaAbs, formaActiva, formasOf, hay, humano, modsEfectos, modsTxt, tamEf };
+export { formaTxt, EF_COMBATE, avanceEnsenado, avanceLibro, ajustaMalus, carEf, efectosDe, efectosOf, estudioTxt, delAnimal, formaAbs, formaActiva, formasOf, hay, humano, modsEfectos, modsTxt, tamEf };
