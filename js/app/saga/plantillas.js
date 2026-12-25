@@ -8,7 +8,7 @@ import { ARTS, h } from '../base.js';
 import { CHARS, S, tkey } from './state.js';
 import { canWrite, clone, curSeason, guessCat, newId } from './rules.js';
 import { dbWrite, falta, localDel, localPut, openModal, pjsSorted, stamp, toast } from './core.js';
-import { casaVariantes, ensureHouse, tipoSangreDe, vdEntry, vdNormalize, vdSlots } from '../creation/rules.js';
+import { casaVariantes, ensureHouse, tipoSangreDe, vdEntry, vdNormalize, vdNota, vdSlots } from '../creation/rules.js';
 import { efectosDe } from './virtudesjuego.js';
 
 let CACHE = null;
@@ -55,6 +55,15 @@ function aBorrador(t) {
   // (the «Alianzas» ones say what each is: estatus or virtud go with the virtues, defecto with the flaws)
   sinResolver.forEach(o => (o.tipo === 'defecto' || (!o.tipo && /^(deficiencia|enemigo|negado|atormentado|voto|comunicaci[oó]n mediocre)/i.test(o.n)) ? defectos : virtudes).push(o));
   virtudes.concat(defectos).forEach(o => { delete o.tipo; });
+  // its kind, its value and its page, as when it is picked in the editor (the book's template only has the name)
+  [[virtudes, 'virtud'], [defectos, 'defecto']].forEach(([L, cl]) => L.forEach(o => {
+    const e = vdEntry(o, cl);
+    if (!e) return;
+    if (!o.en && e.en) o.en = e.en;
+    if (!o.cat) o.cat = e.cat;
+    if (!o.valor) o.valor = e.valor;
+    if (!o.nota && vdNota(e)) o.nota = vdNota(e);
+  }));
   const d = {
     nombre: '', sub: '', tipo: TIPO[t.grupo] || 'Magus', casa: t.casa || '', jugador: '', nacimiento: ca - (t.edad || 25), activo: true,
     concepto: t.nombre || t.n, car: car, tam: t.tam || 0, virtudes: virtudes, defectos: defectos,
@@ -82,10 +91,12 @@ function aBorrador(t) {
   return d;
 }
 /* the book's magi list their House's virtue (and Ex Miscellanea's flaw) with the rest: that copy is the free one, not a paid
-   one (else the editor charges it and adds another). Each variant of the House is tried; the one whose gifts are all there wins. */
+   one (else the editor charges it and adds another). Each variant of the House is tried: the one whose gifts are those the book marks
+   with a star (Jerbiton: Maña con Música, not Creatividad), or else the first whose gifts are all there. */
 function casaGratis(d) {
   if (d.virtudes.concat(d.defectos).some(x => x.valor === 'Gratuita' && /^Gratuita por la casa/.test(x.nota || ''))) { if (casaVariantes(d).some(v => v.k === 'otra')) d.linaje = 'otra'; return; }
   const key = (x, cl) => tkey(((vdEntry(x, cl) || {}).en) || x.n);
+  let mejor = null;
   for (const v of casaVariantes(d)) {
     const probe = { tipo: d.tipo, casa: d.casa, linaje: v.k, virtudes: [], defectos: [], hab: [] };
     ensureHouse(probe);
@@ -94,10 +105,13 @@ function casaGratis(d) {
     const usados = new Set();
     const hits = dones.map(({ g, lk, cl }) => d[lk].find(x => !usados.has(x) && key(x, cl) === key(g, cl) && (!g.obj || tkey(x.obj) === tkey(g.obj)) && usados.add(x)));
     if (hits.some(x => !x)) continue;
-    hits.forEach((x, i) => Object.assign(x, { valor: 'Gratuita', casaGratis: dones[i].g.casaGratis, nota: dones[i].g.nota }));
-    d.linaje = v.k;
-    return;
+    const estrella = hits.every(x => x.estrella);
+    if (!mejor || estrella) mejor = { v, hits, dones };
+    if (estrella) break;
   }
+  if (!mejor) return;
+  mejor.hits.forEach((x, i) => Object.assign(x, { valor: 'Gratuita', casaGratis: mejor.dones[i].g.casaGratis, nota: mejor.dones[i].g.nota }));
+  d.linaje = mejor.v.k;
 }
 
 /* ---------- the saga's own templates */

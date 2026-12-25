@@ -1,19 +1,23 @@
 /* Personajes al azar para una alianza (la pestaña «Personajes» del editor de alianzas, saga/creadoralianza.js), para no tener que pensar
    cada PNJ: una ventana pequeña con lo que importa de cada uno y una vista previa que se repite con «Otro» hasta que guste.
    - Mago: Casa, edad y áreas favoritas (Técnicas, Formas y una Habilidad). Sale de la plantilla de su Casa (data/plantillas.json, a los
-     25 años, recién salido del aprendizaje) y cada año más suma 30 PX (ArM5, pág. 31): unas dos terceras partes a sus Artes favoritas y
-     el resto a su Habilidad favorita, Teoría Mágica y Penetración.
+     25 años, recién salido del aprendizaje) y cada año más suma 30 PX (ArM5, pág. 31): la mitad a sus Artes favoritas, un cuarto a
+     niveles de hechizos y el resto a su Habilidad favorita, Teoría Mágica y Penetración. Sus virtudes y defectos siguen lo elegido (vdSegunElegido),
+     y también las Artes en que es mejor (artesSegunElegido) y sus hechizos (hechizosSegun): como los magos hechos a mano de los blogs
+     (data/homebrew), que aprenden nueve de cada diez hechizos con sus mejores Artes y concentran en ellas Maña, Afinidad y Focus.
    - Compañero y grog: su especialidad (guerrero, erudito, artesano, especialista o social; el grog, guerrero, sirviente, transportista, jornalero o especialista)
      elige una de las plantillas del libro básico o de «Alianzas» que encajan; cada año por encima de la edad de la plantilla suma 15 PX
      a sus mejores Habilidades.
    - Animal mágico: una bestia con Poder Mágico del Bestiario (libro básico y «Reinos de Poder: La Magia»), con el Poder que se elija.
    Se guarda como PNJ (o personaje de la saga, en la alianza de la saga) y la alianza lo añade a sus habitantes. */
-import { ARTS, ARTS_F, ARTS_T, h, norm } from '../base.js';
-import { CASAS, CHARS, S } from './state.js';
+import { ABBR, ARTS, ARTS_F, ARTS_T, h, norm } from '../base.js';
+import { CASAS, CHARS, S, tkey } from './state.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { abLvl, artCost, artLvl, curSeason, guessCat, newId, numv } from './rules.js';
 import { aBorrador, cargarPlantillas } from './plantillas.js';
 import { campoImg, guardaImagen, tipoPj } from './imagenes.js';
+import { hechCat } from '../info.js';
+import { creationCheck, ensureHouse, rasgosDeDefectos, spellCap, valorOf, vdFind, vdLabel, vdNota } from '../creation/rules.js';
 
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 /* how it is saved: a PNJ, unpublished; a grog of the saga's covenant, hidden until a player chooses it (grogselegir.js); anyone else, in sight */
@@ -94,6 +98,113 @@ function subeArtes(d, artes, xp) {
   return xp;
 }
 
+/* a magus's virtues and flaws follow what was chosen: the template of his House has those of its example magus, whatever his Arts are.
+   - The House's free Maña goes to the school of a favourite Art, if the House has one (Flambeau, Mercere).
+   - Afinidad, Maña con Arte and Forma depurada pass to the favourite Arts; a Magical Focus, to the field of a favourite Form.
+   - A Deficiencia never falls on a favourite Art: it goes to the one he knows least.
+   - The points the template leaves free (most allow three more) buy Maña and Afinidad with the favourite Arts and Maña with the
+     chosen Ability, or a virtue that goes with those Arts (TEMA), each one paid with a Minor Flaw that breaks no rule (creationCheck). Returns what it changed, for the notes */
+const ESCUELA = { Flambeau: { Ignem: 'ignem', Perdo: 'perdo' }, Mercere: { Creo: 'creo', Muto: 'muto' } };
+// (the field of a Focus follows the Technique too: healing for Creo Corpus, demons for Perdo or Rego Vim)
+const focusDe = (forma, fav) => (forma === 'Corpus' && fav.includes('Creo') ? 'las heridas' : forma === 'Vim' && (fav.includes('Perdo') || fav.includes('Rego')) ? 'los demonios' : FOCUS[forma]);
+const FOCUS = { Animal: 'los pájaros', Aquam: 'el hielo y la nieve', Auram: 'el clima', Corpus: 'la nigromancia', Herbam: 'la madera', Ignem: 'las llamas', Imaginem: 'las ilusiones', Mentem: 'las emociones', Terram: 'la piedra', Vim: 'los espíritus' };
+const FOCUS_RE = { Auram: /clima/i, Ignem: /llama|fuego/i, Terram: /piedra/i };
+// (Minor Virtues that go with an Art, with nothing else to say)
+const TEMA = { Creo: ['Estímulo Vital'], Intellego: ['Perspicaz', 'Vista aguda', 'Intuición'], Muto: ['Magia discreta'], Perdo: ['Magia discreta', 'Magia Silenciosa'], Rego: ['Magia Persistente'], Animal: ['Inofensivo para los Animales'], Aquam: ['Constitución resistente'],
+  Auram: ['Constitución resistente'], Corpus: ['Constitución resistente', 'Estímulo Vital'], Herbam: ['Constitución resistente'], Ignem: ['Estímulo Vital'], Imaginem: ['Creatividad', 'Magia discreta'], Mentem: ['Bendición de Venus', 'Mirada penetrante', 'Perspicaz'], Terram: ['Constitución resistente'], Vim: ['Efectos Complementarios', 'Magia Persistente'] };
+// (Minor Flaws that need nothing else said; no two of the same line go together)
+const DEF_MENOR = [['Optimista', 'Pesimista', 'Depresivo'], ['Humilde', 'Soberbia', 'Presuntuoso', 'Ambicioso'], ['Generoso', 'Avaricia', 'Envidia'], ['Solitario', 'Fisgón', 'Entrometido'], ['Temerario', 'Inseguro', 'Moderado'],
+  ['Compasivo', 'Ira'], ['Nocturno'], ['Olvidadizo'], ['Obeso'], ['Corto de vista'], ['Desfigurado'], ['Propenso al mareo'], ['Jorobado']];
+function vdSegunElegido(d, fav, hab) {
+  const V = d.virtudes, D = d.defectos, cambios = [], gratis = x => x.valor === 'Gratuita' || x.casaGratis;
+  const tiene = (en, obj) => V.some(x => x.en === en && x.obj === obj);
+  const pasa = (x, obj) => { const a = vdLabel(x); x.obj = obj; cambios.push(vdLabel(x) + ' (en lugar de ' + a + ')'); };
+  const esc = ESCUELA[d.casa], libre = esc && V.find(x => x.casaGratis && x.en === 'Puissant Art'), otra = libre && !fav.includes(libre.obj) && fav.find(a => esc[a]);
+  if (otra) { const a = vdLabel(libre); V.splice(V.indexOf(libre), 1); d.linaje = esc[otra]; ensureHouse(d); cambios.push('Maña con ' + otra + ', gratuita por su Casa (en lugar de ' + a + ')'); }
+  ['Puissant Art', 'Affinity with Art', 'Deft Form', 'Deft Technique'].forEach(en => {
+    const vale = a => (en === 'Deft Form' ? ARTS_F : en === 'Deft Technique' ? ARTS_T : ARTS).includes(a);
+    V.filter(x => x.en === en && !gratis(x) && !fav.includes(x.obj)).forEach(x => { const a = fav.find(f => vale(f) && !tiene(en, f)); if (a) pasa(x, a); });
+  });
+  // (Ex Miscellanea's belongs to its tradition, and Tremere's, to the House)
+  const fo = V.find(x => /Magical Focus/.test(x.en || '') && !gratis(x)), forma = fav.find(a => ARTS_F.includes(a));
+  if (fo && forma && d.casa !== 'Ex Miscellanea' && !fav.some(a => FOCUS_RE[a] && FOCUS_RE[a].test(fo.detalle || ''))) {
+    const campo = focusDe(forma, fav);
+    cambios.push(vdLabel(fo) + ': ' + campo + ' (en lugar de ' + (fo.detalle || 'otro campo') + ')'); fo.detalle = campo;
+  }
+  D.filter(x => /^Deficient (Technique|Form)$/.test(x.en || '') && !gratis(x) && fav.includes(x.obj)).forEach(x => {
+    const L = shuffle(x.en === 'Deficient Form' ? ARTS_F : ARTS_T).filter(a => !fav.includes(a) && !V.concat(D).some(y => y.obj === a)).sort((a, b) => numv(d.artes[a]) - numv(d.artes[b]));
+    if (L.length) pasa(x, L[0]);
+    else D.splice(D.indexOf(x), 1, nuevo(pick(['Magia dolorosa', 'Maestro Humillante']), 'defecto'));   // (every one is a favourite)
+  });
+  function nuevo(n, clase, obj) {
+    const e = vdFind(n, clase, 'Menor');
+    return e ? Object.assign({ n: e.n, en: e.en, cat: e.cat, valor: e.valor }, obj ? { obj: obj } : {}, vdNota(e) ? { nota: vdNota(e) } : {}) : null;
+  }
+  const pts = (L, cl) => L.reduce((s, x) => { const v = valorOf(x, cl); return s + (v === 'Mayor' ? 3 : v === 'Menor' ? 1 : 0); }, 0);
+  const quiere = [['Maña con Arte', fav[0]]].concat(hab ? [['Maña con (Habilidad)', hab]] : [], [['Afinidad con Arte', fav[0]]], Math.random() < 0.5 ? [[pick(TEMA[pick(fav)])]] : [], fav.slice(1).flatMap(a => [['Maña con Arte', a], ['Afinidad con Arte', a]]));
+  const mal = () => { const c = creationCheck(d); return c.avisos.length + c.errors.length; };
+  let n = 0;
+  for (const [nom, obj] of quiere) {
+    if (n >= 3) break;
+    const x = nuevo(nom, 'virtud', obj);
+    if (!x || tiene(x.en, obj) || (!obj && V.some(y => norm(y.n) === norm(x.n)))) continue;
+    const base = mal();
+    let pago = null;
+    if (pts(V, 'virtud') >= pts(D, 'defecto')) {
+      if (pts(D, 'defecto') >= 10) break;
+      const hay = y => D.some(z => norm(z.n) === norm(y));
+      for (const linea of shuffle(DEF_MENOR.filter(l => !l.some(hay)))) {
+        const y = nuevo(pick(linea), 'defecto');
+        if (!y) continue;
+        D.push(y);
+        if (mal() <= base) { pago = y; break; }
+        D.pop();
+      }
+      if (!pago) break;
+    }
+    V.push(x); n++;
+    if (pago) rasgosDeDefectos([pago], d.genero).forEach(r => { if (!d.personalidad.some(p => norm(p.n) === norm(r.n))) d.personalidad.push({ n: r.n, v: r.min }); });
+    cambios.push(vdLabel(x) + (pago ? ', a cambio de ' + vdLabel(pago, d.genero) : ''));
+  }
+  return cambios;
+}
+
+/* his best Arts are the ones he studies: the highest Technique and Form of the template change places with the favourite ones (the same px) */
+function artesSegunElegido(d, fav) {
+  [ARTS_T, ARTS_F].forEach(L => fav.filter(a => L.includes(a)).forEach(f => {
+    const alta = L.filter(a => !fav.includes(a)).sort((a, b) => numv(d.artes[b]) - numv(d.artes[a]))[0];
+    if (alta && numv(d.artes[alta]) > numv(d.artes[f])) { const v = numv(d.artes[f]); d.artes[f] = numv(d.artes[alta]); d.artes[alta] = v; }
+  }));
+}
+// (the spells of the infernal and divine books, the sahirs and the war and academy books are not what a master teaches an apprentice)
+const OTRA_MAGIA = /^(ri|rd|sx|lom|aa)-/;
+/* his spells, of the catalogue (cat: hechCat().list; no rituals), by the levels he may learn: Technique + Form + Intelligence + Magic Theory + 3, with
+   the lowest Art when it has requisites. The template's that use his favourite Arts stay; the rest are chosen by weight, those of two
+   favourites first and those of the core book (the ones with en) before the others, at most three of the same Technique and Form, and none of two Arts he hardly knows */
+function hechizosSegun(d, fav, niveles, cat) {
+  const cap = spellCap(d, []).cap, lv = a => artLvl(numv(d.artes[a])), f = a => (fav.includes(a) ? 1 : 0), nv = x => numv(x.nivel);
+  const req = e => (/opcional/i.test(e.req || '') ? [] : ARTS.filter(a => String(e.req || '').includes(a)));
+  const tope = e => { const bajo = L => L.sort((a, b) => lv(a) - lv(b))[0], r = req(e); return cap(bajo([e.tec].concat(r.filter(a => ARTS_T.includes(a)))), bajo([e.forma].concat(r.filter(a => ARTS_F.includes(a))))); };
+  // (the same spell under two names: the template says «Lanza de llamas» and the catalogue «Pilum de fuego», with the first as an alias)
+  const llaves = x => { const e = (hechCat().byKey.get(tkey(x.n)) || [])[0]; return [x.n].concat(e ? [e.n, e.en] : [], x.en || []).filter(Boolean).map(norm); };
+  const out = [], ya = new Set();
+  let queda = niveles;
+  const cabe = x => nv(x) > 0 && nv(x) <= queda && out.filter(y => y.tec === x.tec && y.forma === x.forma).length < 3 && !llaves(x).some(k => ya.has(k));
+  const mete = x => { out.push(x); llaves(x).forEach(k => ya.add(k)); queda -= nv(x); };
+  d.hechizos.filter(x => f(x.tec) + f(x.forma) > 0 && nv(x) <= cap(x.tec, x.forma)).sort((a, b) => f(b.tec) + f(b.forma) - f(a.tec) - f(a.forma)).forEach(x => { if (cabe(x) && (f(x.tec) + f(x.forma) === 2 || queda > niveles / 2)) mete(x); });
+  let L = cat.filter(e => !e.rit && !OTRA_MAGIA.test(e.id) && nv(e) > 0 && nv(e) <= tope(e) && (f(e.tec) + f(e.forma) > 0 ? lv(e.tec) + lv(e.forma) >= 4 : lv(e.tec) >= 4 && lv(e.forma) >= 4))
+    .map(e => ({ e: e, p: [1, 5, 25][f(e.tec) + f(e.forma)] * (e.en ? 4 : 1) * Math.pow(nv(e), 1.3) }));
+  while (out.length < 30) {
+    L = L.filter(x => cabe(x.e));
+    if (!L.length) break;
+    let r = Math.random() * L.reduce((s, x) => s + x.p, 0);
+    const e = (L.find(x => (r -= x.p) <= 0) || L[L.length - 1]).e;
+    mete({ n: e.n, tec: e.tec, forma: e.forma, nivel: e.nivel, alc: e.alc || '', dur: e.dur || '', obj: e.obj || '', nota: '', cat: e.id });
+  }
+  const orden = x => ARTS.indexOf(x.tec) * 100 + ARTS.indexOf(x.forma) * 1 + nv(x) / 1000;
+  return out.sort((a, b) => orden(a) - orden(b));
+}
+
 /* a human: the draft of the sheet (creation/editor.js) and what the preview says */
 function humano(T, o) {
   const [ca] = curSeason();
@@ -112,13 +223,18 @@ function humano(T, o) {
   d.nacimiento = ca - edad;
   const notas = ['Generado al azar desde la plantilla «' + t.n + '», con ' + edad + ' años.'];
   if (mago) {
-    // the favourite Arts (or a Technique and a Form at random) get two thirds of the 30 px a year; the rest, the Abilities
+    // the favourite Arts (or a Technique and a Form at random) get half of the 30 px a year; the spells, a quarter; the rest, the Abilities
     const fav = o.artes.length ? o.artes.slice() : [pick(ARTS_T), pick(ARTS_F)];
-    const px = 30 * extra;
-    const sobra = subeArtes(d, fav, Math.round(px * 2 / 3));
-    subeHab(d, [o.hab || pick(HAB_MAGO), 'Teoría Mágica', 'Penetración'], px - Math.round(px * 2 / 3) + sobra);
+    const px = 30 * extra, pxH = o.hech ? 5 * Math.floor(px / 20) : 0, pxA = Math.round(px * (o.hech ? 1 / 2 : 2 / 3));
+    artesSegunElegido(d, fav);
+    const cambios = vdSegunElegido(d, fav, o.hab);
+    if (cambios.length) notas.push('Virtudes y defectos ajustados a lo elegido: ' + cambios.join('; ') + '.');
+    const sobra = subeArtes(d, fav, pxA);
+    subeHab(d, [o.hab || pick(HAB_MAGO), 'Teoría Mágica', 'Penetración'], px - pxA - pxH + sobra);
+    if (o.hech) d.hechizos = hechizosSegun(d, fav, Math.min(creationCheck(d).spBudget, d.hechizos.reduce((s, x) => s + numv(x.nivel), 0)) + pxH, o.hech);
     d.concepto = (g === 'f' ? 'Maga' : 'Magus') + ' de la Casa ' + t.casa + ', estudios' + (g === 'f' ? 'a' : 'o') + ' de ' + new Intl.ListFormat('es').format(fav.concat(o.hab ? [o.hab] : []));
-    if (extra) notas.push('Suma ' + px + ' PX por sus ' + extra + ' años después del aprendizaje (30 al año): sobre todo a ' + new Intl.ListFormat('es').format(fav) + '. Los hechizos son los de la plantilla: añade los que aprendió después.');
+    if (extra) notas.push('Suma ' + px + ' PX por sus ' + extra + ' años después del aprendizaje (30 al año): sobre todo a ' + new Intl.ListFormat('es').format(fav) + (pxH ? ', y ' + pxH + ' de ellos en niveles de hechizos.' : '.'));
+    notas.push('Sus mejores Artes son las que más estudia' + (o.hech ? ', y sus hechizos salen del catálogo según ellas.' : '. Los hechizos son los de la plantilla.'));
   } else {
     if (extra) { subeHab(d, d.hab.filter(x => x.cat !== 'Reputaciones').sort((a, b) => numv(b.base) - numv(a.base)).slice(0, 3).map(x => x.n), 15 * extra); notas.push('Suma ' + 15 * extra + ' PX a sus mejores Habilidades por tener ' + extra + ' años más que la plantilla (15 al año).'); }
     const esp = (o.k === 'turba' ? ESP_GROG : ESP_COMP).find(e => e[0] === o.esp)[1].replace(/ \(.*\)$/, '');
@@ -138,7 +254,10 @@ function vistaHumano(d, esp) {
   if (d.tipo === 'Magus') filas.push(['Artes', top(ARTS.map(a => [a, artLvl(numv(d.artes[a]))]), 6)]);
   filas.push(['Habilidades', top(d.hab.filter(x => x.cat !== 'Reputaciones').map(x => [x.n, abLvl(numv(x.base))]), 6)]);
   if (esp) { const c = pcEspecialista(d); filas.push(['Puntos de Construcción', c.pts ? c.pts + ' como especialista (su Habilidad de especialista, ' + c.hab + ')' + (c.profesor ? '; ' + c.profesor + ' como profesor (Comunicación + Enseñanza + ' + c.hab + ')' : '') : 'ninguno: no tiene una Habilidad de especialista']); }
-  filas.push(['Virtudes', d.virtudes.map(x => x.n).slice(0, 6).join(', ') || '—'], ['Defectos', d.defectos.map(x => x.n).slice(0, 4).join(', ') || '—']);
+  // (all of them, as the sheet names them; the Gift and the free status of a magus go without saying)
+  const vds = L => L.filter(x => !/^(El Don|Magus Hermético)$/i.test(x.n)).map(x => vdLabel(x, d.genero) + (x.detalle ? ' (' + x.detalle + ')' : '')).join(', ') || '—';
+  if (d.tipo === 'Magus') filas.push(['Hechizos', d.hechizos.map(x => x.n + ' (' + ABBR[x.tec] + ABBR[x.forma] + ' ' + x.nivel + ')').join(', ') || '—']);
+  filas.push(['Virtudes', vds(d.virtudes)], ['Defectos', vds(d.defectos)]);
   return h('dl', { class: 'kv gen-kv' }, [].concat(...filas.map(([k, v]) => [h('dt', { text: k }), h('dd', { text: v })])));
 }
 
@@ -165,7 +284,7 @@ async function openGenerarPj(k, ctx) {
     if (o.d) opciones.push(h('div', { class: 'note gen-desc' }, [h('b', { text: (o.libro ? 'Según «' + o.libro + '»' : 'Del libro') + ': ' }), o.d, h('br'), h('span', { class: 'fh', text: 'Ya están marcadas sus preferencias; cámbialas si quieres.' })]));
     opciones.push(h('div', { class: 'fld-row' }, [field('Casa', sel([['', 'Al azar']].concat(CASAS), o.casa, v => { o.casa = v; })),
       field('Edad', inp(o.edad, v => { o.edad = v; }, { type: 'number', min: '25', max: '200', inputmode: 'numeric', placeholder: '25 a 40' }), '25: recién salido del aprendizaje; cada año más, 30 PX.')]),
-      h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Artes favoritas' }), arteBox, h('p', { class: 'fh', text: 'Las que más estudia. Sin marcar: una Técnica y una Forma al azar.' })]),
+      h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Artes favoritas' }), arteBox, h('p', { class: 'fh', text: 'Las que más estudia: sus mejores Artes, sus hechizos y sus virtudes y defectos salen de ellas. Sin marcar: una Técnica y una Forma al azar.' })]),
       field('Habilidad favorita', sel([['', 'Al azar']].concat(HAB_MAGO), o.hab, v => { o.hab = v; })));
   } else if (k === 'animales') {
     opciones.push(field('Poder Mágico', sel(PODERES, '', v => { o.poder = v; }), A.length + ' bestias con Poder Mágico en el Bestiario (libro básico y «Reinos de Poder: La Magia»).'));
@@ -193,6 +312,7 @@ async function openGenerarPj(k, ctx) {
       return;
     }
     const oo = Object.assign({}, o, { casa: o.casa || pick(CASAS), esp: o.esp || pick((k === 'turba' ? ESP_GROG : ESP_COMP).map(x => x[0])) });
+    if (k === 'consejo' && hechCat().list.length) oo.hech = hechCat().list;
     d = humano(T, oo);
     espSale = oo.esp;
     nameIn.value = d.nombre;

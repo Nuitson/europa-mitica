@@ -11,7 +11,7 @@
    Todo va en saga/estado → ficha (hab, aura, fin, tes). «Generar» lo rellena a partir de la creación: los personajes
    de la saga, las Ventajas y Trabas elegidas y los Puntos de Construcción. */
 import { ABBR, ARTS, ARTS_F, ARTS_T, artVar, esc, fmt, h, norm, R, tipOn } from '../base.js';
-import { S, SEASONS } from './state.js';
+import { CASAS, S, SEASONS } from './state.js';
 import { auraCtx as sagaAura, ctxId, DS, esAjena, fichaCruda } from './alianzactx.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
@@ -542,7 +542,9 @@ async function prefsDelLibro(alianza, mago) {
 }
 /* a magus of the census without a sheet: the random generator, with what the book says of him already chosen; the sheet made is his */
 async function generaFicha(p, f, guarda, alianza) {
-  const pref = Object.assign({ casa: (String(p.ocu || '').match(/de (\S.*)$/) || [])[1] || '', g: p.gen === 'Mujer' ? 'f' : p.gen === 'Hombre' ? 'm' : '' }, await prefsDelLibro(alianza, p.n) || {}, { nombre: p.n });
+  // (his House: the one his occupation says, or the one in his name, «Damyanus Ex Tytalus»)
+  const dice = nomN((p.ocu || '') + ' ' + p.n), casa = CASAS.find(c => new RegExp('\\b' + nomN(c) + '\\b').test(dice)) || '';
+  const pref = Object.assign({ casa: casa, g: p.gen === 'Mujer' ? 'f' : p.gen === 'Hombre' ? 'm' : '' }, await prefsDelLibro(alianza, p.n) || {}, { nombre: p.n });
   const m = await import('./generapj.js');
   m.openGenerarPj('consejo', { pnj: esAjena(), para: alianza || 'la alianza', pref: pref, alCrear: async (pid, doc) => {
     p.pj = pid;

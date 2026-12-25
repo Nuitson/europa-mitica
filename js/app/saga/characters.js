@@ -46,7 +46,7 @@ import { botones as ritBotones } from './rituales.js';
 import { crepEstadoNota, crepPendNota } from './crepusculopend.js';
 import { conMarcas } from './revision.js';
 import { pnjPorLugar } from './pnjlugar.js';
-import { GENERO_TXT, habReino, magiaFx, pideNota, REINO_POW_TXT, vdLabel, vdNest } from '../creation/rules.js';
+import { GENERO_TXT, habReino, magiaFx, pideNota, REINO_POW_TXT, vdEntry, vdLabel, vdNest } from '../creation/rules.js';
 import { viewEditor } from '../creation/editor.js';
 import { iconoCat, iconoHab } from './iconos.js';
 import { aplicaRutinas, rutinaLineas } from './rutinas.js';
@@ -1300,11 +1300,12 @@ function openNotaVd(id, x, clase, re) {
 function vdTabla(pj, id, l, col) {
   const can = !!id && puedo(id);
   const tb = h('tbody', null, l.map(it => {
-    const x = it.x, det = String(x.detalle || '').trim(), falta = pideNota(x, it.clase);
+    // (a sheet made from a template before they were written on it has only the name: the compendium says its kind and its value)
+    const x = it.x, det = String(x.detalle || '').trim(), falta = pideNota(x, it.clase), e = x.cat && x.valor ? null : vdEntry(x, it.clase);
     return h('tr', { class: falta ? 'vd-falta' : null }, [
       h('th', { scope: 'row', class: 'fcl' }, h('button', { type: 'button', class: 'info-btn', onclick: () => vdInfo(x, it.clase, pj.genero, notaOpts(id, x, it.clase)) }, vdSub(it) + vdLabel(x, pj.genero))),
-      h('td', { text: (x.cat || '') + (REINO_POW_TXT[x.reino] ? ', ' + REINO_POW_TXT[x.reino] : '') + (it.clase !== col ? ' (' + it.clase + ')' : '') }),
-      h('td', { text: String(x.valor || '') }),
+      h('td', { text: (x.cat || (e && e.cat) || '') + (REINO_POW_TXT[x.reino] ? ', ' + REINO_POW_TXT[x.reino] : '') + (it.clase !== col ? ' (' + it.clase + ')' : '') }),
+      h('td', { text: String(x.valor || (e && e.valor) || '') }),
       h('td', { class: 'vd-det' }, [det ? h('span', { text: det }) : falta ? h('span', { class: 'vd-falta-t', text: 'Falta la nota: esta pide que digas cuál.' }) : null,
         x.nota ? h('small', { text: (det || falta ? ' · ' : '') + x.nota }) : null]),
       can ? h('td', { class: 'act' }, h('button', { type: 'button', class: 'lnk' + (falta ? ' warn' : ''), onclick: () => openNotaVd(id, x, it.clase) }, det ? 'Editar nota' : 'Añadir nota')) : null]);
