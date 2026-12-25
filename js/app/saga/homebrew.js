@@ -16,6 +16,9 @@ const HOMEBREW = [
     fuente: 'Homebrew de la saga' },
   { k: 'aprender-artes-menores', n: 'Aprender hechizos de distintas Artes',
     desc: 'En una estación se pueden aprender de textos de laboratorio hechizos de distintas Técnicas y Formas. Todos los niveles se suman contra un solo Total de Laboratorio: el de la Técnica más baja y la Forma más baja de entre los textos elegidos (sin esta regla, solo se aprende una Técnica y Forma por estación). No cambia lo que se aprende de un maestro.',
+    fuente: 'Homebrew de la saga' },
+  { k: 'mana-ensenar', n: 'La Maña cuenta al enseñar, entrenar y escribir',
+    desc: 'La puntuación hasta la que puede enseñar o entrenar un personaje, y la que limita sus libros, lleva su Maña: +2 en una Habilidad y +3 en un Arte. Sin esta regla, como en el libro básico (pág. 82), la Maña no se suma ahí. La Maña con Enseñanza o con el idioma en que escribe cuenta siempre: esas Habilidades sí se usan.',
     fuente: 'Homebrew de la saga' }
 ];
 

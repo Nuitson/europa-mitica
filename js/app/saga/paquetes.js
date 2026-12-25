@@ -9,7 +9,7 @@ import { esc, fmt, h } from '../base.js';
 import { accessOf, vdEffects, vdEntry, vdFx } from '../creation/rules.js';
 import { ABIL_STD, CAT_OF, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
-import { abLvl, afXp, calc, canWrite, curSeason, entriesOf, estadoFisico, habCanon, newId, numv, skey, sname } from './rules.js';
+import { abLvl, afXp, calc, canWrite, curSeason, entriesOf, estadoFisico, habCanon, multNum, multPx, multTxt, newId, numv, skey, sname } from './rules.js';
 import { cartasEn } from './correspondencia.js';
 
 let DATOS = null;
@@ -51,9 +51,9 @@ const unidas = filas => {
 const TIPO_SEG = 'Paquete de experiencia';
 /* what season number k (from 0) of N gives of a total T: the running total rounded, so N seasons add up to T exactly */
 const parte = (T, k, N) => Math.round(T * (k + 1) / N) - Math.round(T * k / N);
-/* the rows of season k; the Affinity goes on the package's total (pág. 68), then it is shared out */
+/* the rows of season k; the Affinity (and Lingüista) goes on the package's total (pág. 68), then it is shared out */
 const repartoSeg = (P, v, base, fx, k) => unidas(filasDe(P, v, base)).map(f => {
-  const row = { r: f.n, px: parte(afXp(f.px, fx.af.hab.has(tkey(f.n))), k, P.a * 4) };
+  const row = { r: f.n, px: parte(afXp(f.px, multPx(fx, f.n, f.cat)), k, P.a * 4) };
   if (f.cat) row.cat = f.cat;
   return row;
 }).filter(r => r.px);
@@ -161,8 +161,8 @@ async function openPaquete(pjId, avId) {
   const filas = () => filasDe(P, v, base);
   // one row per Ability, with the Affinity applied to what the package gives it (pág. 68)
   const reparto = () => unidas(filas()).map(f => {
-    const af = fx.af.hab.has(tkey(f.n)), row = { r: f.n, px: afXp(f.px, af) };
-    if (af) row.raw = f.px;
+    const m = multPx(fx, f.n, f.cat), row = { r: f.n, px: afXp(f.px, m) };
+    if (m > 1) row.raw = f.px;
     if (f.cat) row.cat = f.cat;
     return row;
   });
@@ -170,12 +170,13 @@ async function openPaquete(pjId, avId) {
   const avisos = h('div', { 'aria-live': 'polite' }), lista = h('div', { class: 'subj paq-rep' });
   const nac = parseInt(pj.nacimiento, 10) || 0;
   const antes = ex && ex.paquete.edad ? numv(ex.paquete.anios) : 0;   // years this entry already added to the age
+  const porque = r => { const m = multPx(fx, r.r, r.cat); return r.raw != null ? ' (' + multTxt(m) + ': ' + fmt(r.raw) + ' ' + multNum(m) + ')' : ''; };
   const repasa = () => {
     const L = reparto();
     lista.replaceChildren(...L.map(r => {
-      if (modo === 'seguir') return h('span', { html: esc(r.r) + ' ' + fmt(r.px) + ' px en ' + P.a * 4 + ' estaciones' + (r.raw != null ? ' (Afinidad: ' + fmt(r.raw) + ' × 1,5)' : '') });
+      if (modo === 'seguir') return h('span', { html: esc(r.r) + ' ' + fmt(r.px) + ' px en ' + P.a * 4 + ' estaciones' + porque(r) });
       const x = base.hab.find(y => tkey(y.n) === tkey(r.r)), xp = x ? x.xp : 0;
-      return h('span', { html: esc(r.r) + ' +' + fmt(r.px) + (r.raw != null ? ' (Afinidad: ' + fmt(r.raw) + ' × 1,5)' : '') + ' · nivel ' + abLvl(xp) + ' → ' + abLvl(xp + r.px) });
+      return h('span', { html: esc(r.r) + ' +' + fmt(r.px) + porque(r) + ' · nivel ' + abLvl(xp) + ' → ' + abLvl(xp + r.px) });
     }));
     const av = [];
     if (P.req && !(P.base === 'abogado' && tieneVd(pj, ['Jurista', 'Jurist']))) {

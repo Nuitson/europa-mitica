@@ -1,7 +1,7 @@
 /* Creación de personajes: el compendio de virtudes y defectos y las reglas de creación. */
 import { artOf, ARTS, ARTS_F, ARTS_T, DATA, DOCS, esc, h, norm } from '../base.js';
 import { ABIL_STD, CASAS, CAT_OF, CHARS, KEYP, S, tkey, VD_CATS } from '../saga/state.js';
-import { abCost, abLvl, afXp, artLvl, calc, curSeason, guessCat, numv, sgn } from '../saga/rules.js';
+import { abCost, abLvl, afXp, artLvl, calc, curSeason, guessCat, multPx, numv, sgn } from '../saga/rules.js';
 import { GEN_F } from './generos.js';
 
 /* ---------- the character's grammatical gender (pj.genero: 'm', 'f' or 'n'; none means the compendium's masculine).
@@ -53,6 +53,7 @@ const FX = {
   'falconer': 'cetrero', 'marshal': 'mariscal', 'master-of-kennels': 'perreras', 'baccalaureus': 'bachiller', 'cathedral-school-master': 'escuelaCat',
   'doctor-in-faculty': 'doctorFac', 'herbalism': 'herbolario', 'physician-of-salerno': 'salerno', 'mentored-by-demons': 'demonios',
   'rosh-beth-din': 'rosh', 'shadchan': 'shadjan', 'zahid': 'zahid', 'perfectus-perfecta': 'perfecto',
+  'linguist': 'linguista', 'linguista': 'linguista',
   'affinity-with-ability': 'afHab', 'affinity-with-art': 'afArte', 'puissant-ability': 'manaHab', 'puissant-art': 'manaArte'
 };
 /* the ones that apply to something the player chooses: an Ability, an Art or a Characteristic */
@@ -71,6 +72,7 @@ const FX_TXT = {
   don: 'Obligatoria y gratuita para magos y aprendices.',
   afHab: 'La página multiplica por 1,5 los px de la habilidad elegida (al crearlo y en cada estación) y le deja pasar 2 del límite por edad.',
   afArte: 'La página multiplica por 1,5 los px del Arte elegido, al crearlo y en cada estación.',
+  linguista: 'La página suma un cuarto (×1,25) a los px de todos los idiomas vivos y lenguas muertas, al crearlo y en cada estación.',
   manaHab: 'Suma +2 a la habilidad elegida en la ficha.',
   manaArte: 'Suma +3 al Arte elegido en la ficha y en los totales de lanzamiento y laboratorio.',
   carGrande: 'Sube un punto la característica elegida, que ya debe estar en +3.',
@@ -540,9 +542,12 @@ function vdSlots(x, clase) {
 function vdEffects(pj) {
   const fx = { af: { hab: new Set(), art: new Set() }, mana: { hab: {}, art: {} }, car: {} };
   if (!pj) return fx;
+  fx.cat = {};
+  (Array.isArray(pj.hab) ? pj.hab : []).forEach(x => { if (x && x.n && x.cat) fx.cat[tkey(x.n)] = x.cat; });
   [['virtudes', 'virtud'], ['defectos', 'defecto']].forEach(([k, clase]) => (Array.isArray(pj[k]) ? pj[k] : []).forEach(x => {
     if (!x || typeof x !== 'object') return;
     const f = vdFx(x, clase);
+    if (f === 'linguista') fx.len = true;
     if (!FX_OBJ[f]) return;
     const t = vdTarget(x, f);
     if (!t) return;
@@ -1058,7 +1063,7 @@ function creationCheck(d) {
   const over = [];
   (d.hab || []).forEach(x => {
     if (!String(x.n || '').trim()) return;
-    const on = fx.af.hab.has(tkey(x.n)), L = abLvl(afXp(numv(x.base), on));
+    const on = fx.af.hab.has(tkey(x.n)), L = abLvl(afXp(numv(x.base), multPx(fx, x.n, x.cat)));
     if (L > cap + (on ? 2 : 0)) over.push(x.n + ' ' + L);
   });
   if (over.length && cls !== 'otro') avisos.push('Con ' + (age == null ? '?' : age) + ' años, ninguna habilidad debería pasar de ' + cap + ' al crear el personaje (' + (cap + 2) + ' con Afinidad): ' + over.join(', ') + '.');
@@ -1087,7 +1092,7 @@ function creationCheck(d) {
   if (cls !== 'otro' && !(d.personalidad || []).some(t => String(t.n || '').trim())) avisos.push('Faltan los rasgos de personalidad: tres, con valores de −3 a +3.');
   // 6. what the book recommends for new characters (Creación detallada, pp. 58-65): the Abilities a magus needs, how far an Art may go,
   //    the age to start at
-  const habLv = key => { const x = (d.hab || []).find(a => tkey(a.n) === key); return x ? abLvl(afXp(numv(x.base), fx.af.hab.has(key))) : 0; };
+  const habLv = key => { const x = (d.hab || []).find(a => tkey(a.n) === key); return x ? abLvl(afXp(numv(x.base), multPx(fx, x.n, x.cat))) : 0; };
   const acad = (d.hab || []).filter(x => numv(x.base) > 0 && (x.cat || guessCat(x.n)) === 'Académicas' && !/^(latin|griego|hebreo|arabe)$/.test(tkey(x.n)));
   if (acad.length && Math.max(habLv('latin'), habLv('griego'), habLv('hebreo'), habLv('arabe')) < 3) avisos.push('Según el libro, un Conocimiento Académico (' + acad.map(x => x.n).join(', ') + ') pide 3 puntos como mínimo en Latín, Griego, Hebreo o Árabe.');
   if (cls === 'mago') {

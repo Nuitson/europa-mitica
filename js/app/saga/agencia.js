@@ -5,7 +5,7 @@
 import { ARTS, fmt } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, localPut, pjsSorted, stamp } from './core.js';
-import { artLvl, calc, entriesOf, numv, pjCar, sagaAura } from './rules.js';
+import { artLvl, calc, entriesOf, manaArt, numv, pjCar, sagaAura } from './rules.js';
 import { dadoEstres } from './envejecimiento.js';
 import { guarda, objetivosDe, opciones, progreso, tiraVis } from './objetivos.js';
 
@@ -29,7 +29,7 @@ function propuestasPnj(a, e) {
         return ok;
       } });
     } else {
-      const c = calc(S.pj[id], entriesOf(id)), mejor = Math.max(0, ...ARTS.map(x => artLvl(c.arts[x] || 0)));
+      const c = calc(S.pj[id], entriesOf(id)), mejor = Math.max(0, ...ARTS.map(x => artLvl(c.arts[x] || 0) + manaArt(c, x)));
       const d = dadoEstres(), gan = Math.max(0, Math.floor((d.v + numv(pjCar(p).Inteligencia) + mejor) / 2));
       const dif = numv(o.dif) || 20, nuevo = (numv(o.avance) || 0) + gan, hecho = nuevo >= dif;
       out.push({ tag: 'PNJ', txt: p.nombre + ': avanza «' + (o.nombre || o.tipo) + '» +' + gan + ' (dado ' + d.v + ') → ' + Math.min(nuevo, dif) + ' de ' + dif + (hecho ? ' · lo cumple' : ''), run: () => {

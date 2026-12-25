@@ -80,6 +80,7 @@ function sumadoExtra(pj, c) {
   [['virtudes', 'virtud'], ['defectos', 'defecto']].forEach(([k, clase]) => (Array.isArray(pj[k]) ? pj[k] : []).forEach(x => {
     if (!x || typeof x !== 'object') return;
     const f = vdFx(x, clase);
+    if (f === 'linguista') { propias.add(x); lin.push('Idiomas vivos y lenguas muertas: px ×1,25 (' + vdLabel(x, g) + ')'); }
     if (FX_OBJ[f]) {
       const t = vdTarget(x, f);
       if (t) {

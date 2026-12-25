@@ -89,10 +89,20 @@ const TAM_DESC = 'Tamaño: casi todos los humanos tienen 0 (adulto medio). Cada 
 const tkey = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const CAT_OF = {};
 Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => { CAT_OF[tkey(n)] = c; }));
+/* the languages by their name («Occitano», «Italiano del norte»), for the ones written by hand without their category: '' if it is not one */
+const LENG_VIVAS = new Set(('arabe aragones aleman altoaleman bajoaleman amazige anglosajon armenio asturiano asturleones bereber bizantino breton bretonico bulgaro cumano castellano catalan checo cornico corso croata curdo danes '
+  + 'escoces eslavo eslovaco esloveno espanol estonio euskera finlandes finnico flamenco frances franconio frisio gaelico galaicoportugues gales gallego gascon georgiano hungaro ingles irlandes islandes '
+  + 'italiano kurdo langue leones leton lituano lombardo magiar maltes manes mongol mozarabe napolitano navarro neerlandes noruego normando nordico occitano persa picardo polaco portugues provenzal prusiano romance romaico '
+  + 'romani ruso ruteno sardo serbio siciliano sueco toscano turco valon vasco veneciano yidis').split(' '));
+const LENG_MUERTAS = new Set('latin griego hebreo arameo siriaco copto gotico punico etrusco acadio sumerio'.split(' '));
+function catLengua(n) {
+  const k = tkey(n), w = k.split('-')[0];
+  return LENG_MUERTAS.has(w) || /^(idioma|lengua)-muert[oa]/.test(k) ? 'Lenguas muertas' : LENG_VIVAS.has(w) || /^(idioma|(lengua|lenguaje|lingua)-(matern[oa]|viv[oa]|mater|nativ[oa])|segundo-idioma)(-|$)/.test(k) ? 'Idiomas vivos' : '';
+}
 
 /* js/gate.js sets window.EM_WEB (saga, role, database) before starting the page; keys in this browser carry the saga */
 const KEYP = (window.EM_WEB.saga ? window.EM_WEB.saga.id : 'invitado') + ':';
 const S = { db: null, assets: null, uid: null, canWrite: null, owner: null, status: 'loading', pj: {}, av: {}, vis: {}, tes: {}, vd: {}, tx: {}, li: {}, arm: {}, cro: {}, al: {}, lab: {}, par: {}, pno: {}, pla: {}, lug: {}, sec: {}, con: {}, vot: {}, estado: null, seen: {}, fresh: {}, timer: null };
 const SUBS = [['personajes', 'pj'], ['avance', 'av'], ['vis', 'vis'], ['tesoreria', 'tes'], ['virtudes', 'vd'], ['textos', 'tx'], ['libros', 'li'], ['armeria', 'arm'], ['cronica', 'cro'], ['alianzas', 'al'], ['laboratorios', 'lab'], ['partidas', 'par'], ['pnotas', 'pno'], ['plantillas', 'pla'], ['lugares', 'lug'], ['secretos', 'sec'], ['concilio', 'con'], ['votos', 'vot'], ['saga/estado', 'estado']];
 
-export { CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };
+export { CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, catLengua, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };

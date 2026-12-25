@@ -4,7 +4,7 @@
 import { h, ARTS } from '../base.js';
 import { S } from './state.js';
 import { inp, openModal, sel } from './core.js';
-import { calc, entriesOf, numv, pjCar, traitLevel } from './rules.js';
+import { calc, docLevel, entriesOf, habLevel, manaDocTxt, numv, pjCar, traitLevel } from './rules.js';
 import * as P from './pasoregla.js';
 
 const nota = (...ts) => h('div', null, [].concat(...ts).map(t => h('p', { class: 'fh', text: t })));
@@ -41,7 +41,7 @@ function openPasoAsist(pjId, panel) {
   if (!pj) return;
   const c = calc(pj, entriesOf(pjId)), ctx = { pj: pj, c: c, com: numv(pjCar(pj).Comunicación) };
   ctx.temas = ARTS.filter(a => traitLevel(c, a).lv > 0).concat((c.hab || []).filter(x => x.xp > 0 && x.cat !== 'Reputaciones').map(x => x.n));
-  ctx.temas.sort((x, y) => traitLevel(c, y).lv - traitLevel(c, x).lv);
+  ctx.temas.sort((x, y) => docLevel(c, y) - docLevel(c, x));
   ctx.idiomas = (c.hab || []).filter(x => /^(Idiomas|Lenguas)/.test(x.cat || '') && x.xp > 0).map(x => x.n);
   const PAN = [['lib', 'Escribir un libro', pLibro], ['ens', 'Enseñar', pEnsena]];
   const area = h('div', { class: 'mg-panel' }), tabs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Libros y enseñanza' });
@@ -61,14 +61,14 @@ function pLibro(ctx) {
   const { c, com } = ctx, root = h('div'), out = salida(), tr = salida();
   const st = { tema: ctx.temas[0] || '', nivel: '', bono: 0, idioma: ctx.idiomas.includes('Latín') ? 'Latín' : (ctx.idiomas[0] || 'Latín') };
   function draw() {
-    const t = st.tema, arte = ARTS.includes(t), lv = t ? traitLevel(c, t).lv : 0, len = traitLevel(c, st.idioma).lv;
+    const t = st.tema, arte = ARTS.includes(t), lv = t ? docLevel(c, t) : 0, len = habLevel(c, st.idioma);
     const max = Math.floor(lv / 2), niv = st.nivel === '' ? max : numv(st.nivel), s = P.summa(lv, com, len, arte, niv, st.bono);
     if (!t) { out.textContent = 'Este personaje no tiene Artes ni Habilidades con puntuación.'; tr.textContent = ''; return; }
     const ok = P.puedeEscribir(lv, arte, len);
     out.textContent = (ok ? '' : 'Todavía no puede escribir un libro útil: hace falta ' + (arte ? '5 en el Arte' : '2 en la Habilidad') + ' y 5 en el idioma (tiene ' + lv + ' y ' + len + '). ')
       + 'Summa de ' + t + ': nivel ' + s.nivel + ' (como máximo ' + s.max + ', la mitad de ' + lv + '); calidad ' + s.base + (s.extra ? ' + ' + s.extra + ' por bajar el nivel = ' + s.calidad : '') + ' (tope ' + s.tope + '). '
       + (s.estaciones ? 'Acumula Comunicación ' + com + ' + ' + st.idioma + ' ' + len + ' = ' + s.pts + ' por estación hasta ' + s.total + (arte ? '' : ' (5 veces el nivel)') + ': ' + plural(s.estaciones, 'estación', 'estaciones') + '.' : 'Con ' + s.pts + ' puntos por estación no avanza.');
-    tr.textContent = 'Tractatus de ' + t + ': una estación, calidad ' + P.calidadTractatus(com, st.bono) + '; puede escribir ' + P.maxTractatus(lv, arte) + ' en total.';
+    tr.textContent = 'Tractatus de ' + t + ': una estación, calidad ' + P.calidadTractatus(com, st.bono) + '; puede escribir ' + P.maxTractatus(lv, arte) + ' en total. ' + manaDocTxt(c, t);
   }
   root.append(nota(LIB_REQ, LIB_SUMMA),
     h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Tema ', temaSel(ctx, st, draw)]), h('label', { class: 'fh' }, ['Idioma ', sel(ctx.idiomas.length ? ctx.idiomas : ['Latín'], st.idioma, v => { st.idioma = v; draw(); }, { 'aria-label': 'Idioma' })]),
@@ -82,10 +82,10 @@ function pLibro(ctx) {
 function pEnsena(ctx) {
   const { c, com } = ctx, root = h('div'), out = salida(), st = { tema: ctx.temas[0] || '', alumnos: 1, bono: 0 };
   function draw() {
-    const t = st.tema, arte = ARTS.includes(t), lv = t ? traitLevel(c, t).lv : 0, ens = traitLevel(c, 'Enseñanza').lv, r = P.ensenanza(com, ens, lv, st.alumnos, arte, st.bono);
+    const t = st.tema, arte = ARTS.includes(t), lv = t ? docLevel(c, t) : 0, ens = habLevel(c, 'Enseñanza'), r = P.ensenanza(com, ens, lv, st.alumnos, arte, st.bono);
     if (!t) { out.textContent = 'Este personaje no tiene Artes ni Habilidades con puntuación.'; return; }
     out.textContent = 'Calidad de la Fuente: Comunicación ' + com + ' + Enseñanza ' + ens + ' + 3' + (r.bono ? ' + ' + r.bono + ' (' + (st.alumnos === 1 ? 'un solo alumno' : 'dos alumnos') + ')' : '') + (st.bono ? ' + ' + st.bono : '') + ' = ' + r.calidad
-      + '. Ganancia Límite: ' + r.limite + ' (su puntuación en ' + t + '). Número máximo de alumnos: ' + r.max + '. ' + r.av.join(' ');
+      + '. Ganancia Límite: ' + r.limite + ' (su puntuación en ' + t + '). Número máximo de alumnos: ' + r.max + '. ' + [manaDocTxt(c, t)].concat(r.av).filter(Boolean).join(' ');
   }
   root.append(nota(ENS_NOTA),
     h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Materia ', temaSel(ctx, st, draw)]), num('Alumnos', 1, v => { st.alumnos = Math.max(1, numv(v)); draw(); }, { min: '1', style: 'width:4.5em' }), num('Otros bonos', 0, v => { st.bono = numv(v); draw(); })]), out);

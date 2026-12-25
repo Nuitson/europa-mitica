@@ -13,7 +13,7 @@ import { destello } from '../efectos.js';
 import { CHARS, S } from './state.js';
 import { datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
 import { autoGuardado, restaura } from './autoguardado.js';
-import { abLvl, abCost, calc, canWrite, entriesOf, esMio, numv, pjCar, tiempoTxt, traitLevel } from './rules.js';
+import { abLvl, abCost, calc, canWrite, entriesOf, esMio, habLevel, numv, pjCar, tiempoTxt } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { efectosDe } from './virtudesjuego.js';
 import { crcoDeCrisis, decrepitudTxt, informidadCrCo } from './pasoregla.js';
@@ -182,7 +182,7 @@ async function deshace(id, anio) {
 function supervivencia(p, e) {
   const req = e.crisis.req, box = h('div', { class: 'env-sup' });
   if (!req) { box.appendChild(h('p', { class: 'fh', text: 'Un personaje que sobreviva a una crisis tendrá que descansar el resto de la estación para recuperarse completamente, por lo que no podrá realizar ninguna otra actividad.' })); return box; }
-  const medicos = pjsSorted(true).filter(x => x._id !== p._id).map(x => ({ p: x, med: traitLevel(calc(x, entriesOf(x._id)), 'Medicina').lv })).filter(x => x.med >= 1);
+  const medicos = pjsSorted(true).filter(x => x._id !== p._id).map(x => ({ p: x, med: habLevel(calc(x, entriesOf(x._id)), 'Medicina') })).filter(x => x.med >= 1);
   const doc = h('select', { 'aria-label': 'Médico' }, [h('option', { value: '', text: 'Sin médico' })].concat(medicos.map(x => h('option', { value: x.p._id, text: x.p.nombre + ' (Medicina ' + x.med + ')' }))));
   const pifia = h('input', { type: 'checkbox', 'aria-label': 'El médico pifió' });
   const out = h('p', { class: 'fh', 'aria-live': 'polite' });

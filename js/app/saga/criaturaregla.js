@@ -45,11 +45,11 @@ export const costeHab = l => { const x = Math.max(0, Math.trunc(n(l))); return 5
    llevaban el nivel (v), que vale lo que cuesta */
 export const pxHab = x => (x && x.px != null && x.px !== '' ? Math.max(0, Math.trunc(n(x.px))) : costeHab(x && x.v));
 export const nivelHab = px => { let l = 0; while (costeHab(l + 1) <= px) l++; return l; };
-/* las Habilidades de una creación por sus px, con la Afinidad (×1,5 los px) y la Maña (+2) de sus Virtudes si se saben (fx: { af(nombre),
+/* las Habilidades de una creación por sus px, con la Afinidad (×1,5 los px), Lingüista (×1,25 en los idiomas) y la Maña (+2) de sus Virtudes si se saben (fx: { af(nombre, categoría),
    mana(nombre) }, efectosHab de criaturaelige.js): el nivel de cada fila (nivelDe), los px gastados y las que tienen nivel, como van en la
    ficha. Lo usan los reinos Mágico, Infernal y Divino. */
 export function habilidadesPx(hab, fx) {
-  const nivelDe = x => { const px = pxHab(x); return nivelHab(fx && fx.af(x.n) ? Math.ceil(px * 1.5) : px) + (fx ? fx.mana(x.n) : 0); };
+  const nivelDe = x => { const px = pxHab(x); return nivelHab(fx ? Math.ceil(px * fx.af(x.n, x.cat)) : px) + (fx ? fx.mana(x.n) : 0); };
   const conPx = (hab || []).filter(x => x && String(x.n || '').trim() && pxHab(x) > 0);
   return { nivelDe: nivelDe, xpGasto: conPx.reduce((s, x) => s + pxHab(x), 0),
     habilidades: conPx.map(x => ({ n: String(x.n).trim(), v: nivelDe(x), esp: String(x.esp || '').trim() })).filter(x => x.v > 0) };
@@ -190,7 +190,7 @@ export function modsArma(cual) {
 
 /* ---------------------------------------------------------------- la creación entera
    cr: lo que se ha elegido (ver nuevaM); CH: las ocho Características; fx: lo que sus Virtudes hacen a las Habilidades, si se sabe
-   ({ af(nombre) → si tiene Afinidad (los px cuentan ×1,5), mana(nombre) → lo que suma su Maña }). Devuelve todo lo que sale de ello
+   ({ af(nombre, categoría) → por cuánto se multiplican sus px (Afinidad ×1,5, Lingüista ×1,25 en los idiomas; 1 si nada), mana(nombre) → lo que suma su Maña }). Devuelve todo lo que sale de ello
    y los avisos de lo que no cuadra. */
 export function nuevaM() {
   return { reino: 'magica', v: 1, nombre: '', concepto: '', tipo: 'animal', intel: false, papel: 'companero', nivel: 'medio', estatus: 'habitante', car: {}, extraCar: 0, tam: 0,

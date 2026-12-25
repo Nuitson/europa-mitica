@@ -5,7 +5,7 @@
    Los datos están en data/habilidades.json (nombres del libro; «web» es el nombre con que la web guarda la Habilidad en las fichas). */
 import { h } from '../base.js';
 import { CHARS, tkey } from './state.js';
-import { abLvl, auraNow, habLevel, numv, sgn } from './rules.js';
+import { auraNow, habLevel, numv, sgn } from './rules.js';
 import { estres } from './combate.js';
 import { openModal } from './core.js';
 
@@ -145,7 +145,7 @@ function openGuiaHabilidades(ctx) {
       lista.replaceChildren();
       DATOS.hab.filter(x => (!tipo || x.tipo === tipo) && (!libro || libros(x).includes(libro)) && (!q || tkey(x.n + ' ' + x.web + ' ' + x.desc + ' ' + (x.ampliaciones || []).map(a => a.desc || '').join(' ')).includes(tkey(q)))).forEach(x => {
         const hb = ctx && ctx.c ? ctx.c.hab.find(y => tkey(y.n) === tkey(x.web)) : null;
-        lista.appendChild(h('button', { type: 'button', class: 'lnk', style: 'display:block', onclick: () => abre(x.web, ctx || {}) }, x.n + (x.ast ? '*' : '') + ' · ' + x.tipo + (x.acel ? ' (acelerada)' : '') + (x.lib ? ' · ' + libCorto(x.lib) : '') + (x.ampliaciones ? ' (ampliada)' : '') + (hb ? ' · nivel ' + abLvl(hb.xp) : '')));
+        lista.appendChild(h('button', { type: 'button', class: 'lnk', style: 'display:block', onclick: () => abre(x.web, ctx || {}) }, x.n + (x.ast ? '*' : '') + ' · ' + x.tipo + (x.acel ? ' (acelerada)' : '') + (x.lib ? ' · ' + libCorto(x.lib) : '') + (x.ampliaciones ? ' (ampliada)' : '') + (hb ? ' · nivel ' + habLevel(ctx.c, x.web) : '')));
       });
       if (!lista.childNodes.length) lista.appendChild(h('p', { class: 'fh', text: 'Ninguna coincide.' }));
     };

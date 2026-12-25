@@ -7,7 +7,7 @@ import { retratoPj } from '../saga/imagenes.js';
 import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, monogram, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { ESPECIALES } from '../saga/magiaregla.js';
-import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, isRitual, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
+import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, isRitual, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
 import { tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
@@ -710,7 +710,7 @@ function viewEditor(id, override, opts) {
   }
   function habCell(a, F, cap, cat) {
     const k = tkey(a.n), extra = seasonXp(a.n);
-    const on = F.af.hab.has(k), b = F.mana.hab[k] || 0;
+    const on = F.af.hab.has(k), m = multPx(F, a.n, cat), b = F.mana.hab[k] || 0;
     const r0 = rowOf(a.n);
     const lv = h('output', { class: 'hg-lv', 'aria-label': 'Nivel de ' + a.n });
     const fa = h('output', { class: 'hg-fa', 'aria-label': 'PX que faltan para el siguiente nivel de ' + a.n });
@@ -718,12 +718,12 @@ function viewEditor(id, override, opts) {
     const row = h('div', { class: 'hg-row', 'data-k': k });
     const upd = () => {
       const r = rowOf(a.n), paid = r ? Math.max(0, numv(r.base)) : 0;
-      const eff = afXp(paid, on) + extra, L = abLvl(eff), next = abCost(L + 1);
-      // what is still to be typed in this box for the next level (with Affinity, in px before the ×1.5)
-      const need = on ? Math.max(1, Math.ceil((next - extra - 0.5) / 1.5) - paid) : next - eff;
+      const eff = afXp(paid, m) + extra, L = abLvl(eff), next = abCost(L + 1);
+      // what is still to be typed in this box for the next level (with Affinity or Lingüista, in px before they are multiplied)
+      const need = m > 1 ? Math.max(1, Math.floor((next - extra - 1) / m) + 1 - paid) : next - eff;
       lv.textContent = String(L + b);
       fa.textContent = fmt(need);
-      lv.title = (b ? L + ' + ' + b + ' de Maña · ' : '') + fmt(eff) + ' px' + (on && paid ? ' (' + fmt(paid) + ' × 1,5' + (extra ? ' + ' + fmt(extra) + ' de estaciones' : '') + ')' : extra ? ' (' + fmt(paid) + ' iniciales + ' + fmt(extra) + ' de estaciones)' : '');
+      lv.title = (b ? L + ' + ' + b + ' de Maña · ' : '') + fmt(eff) + ' px' + (m > 1 && paid ? ' (' + fmt(paid) + ' ' + multNum(m) + (extra ? ' + ' + fmt(extra) + ' de estaciones' : '') + ')' : extra ? ' (' + fmt(paid) + ' iniciales + ' + fmt(extra) + ' de estaciones)' : '');
       fa.title = 'Faltan ' + fmt(need) + ' px para el nivel ' + (L + 1);
       const over = showRules && L > cap + (on ? 2 : 0);
       lv.classList.toggle('over', over);
@@ -739,7 +739,7 @@ function viewEditor(id, override, opts) {
     });
     px.addEventListener('change', drawEsp);
     upd();
-    const tags = [on ? h('small', { class: 'vtag', text: '×1,5', title: 'Afinidad: los px de ' + a.n + ' cuentan ×1,5' }) : null, b ? h('small', { class: 'vtag', text: '+' + b, title: 'Maña con ' + a.n + ': +' + b + ' al nivel' }) : null];
+    const tags = [m > 1 ? h('small', { class: 'vtag', text: multNum(m), title: multTxt(m) + ': los px de ' + a.n + ' cuentan ' + multNum(m) }) : null, b ? h('small', { class: 'vtag', text: '+' + b, title: 'Maña con ' + a.n + ': +' + b + ' al nivel' }) : null];
     const rm = !a.std && !extra ? h('button', { type: 'button', class: 'hg-x', title: 'Quitar', 'aria-label': 'Quitar ' + a.n, onclick: () => { d.hab = d.hab.filter(x => tkey(x.n) !== k); drawHab(); } }, '×') : null;
     row.appendChild(h('span', { class: 'hg-n' }, [h('span', { class: 'hg-nt', text: a.n })].concat(tags, [rm])));
     row.appendChild(lv); row.appendChild(fa); row.appendChild(px);

@@ -1,12 +1,12 @@
 /* Reglas de ArM5 para las fichas: formas, heridas y fatiga, totales de hechizos y experiencia. */
 import { artOf, ARTS, ARTS_T, DATA, DOCS, h, load, R, store, toNum } from '../base.js';
 import { page } from '../views.js';
-import { CAT_OF, KEYP, S, SEASONS, tkey } from './state.js';
+import { CAT_OF, catLengua, KEYP, S, SEASONS, tkey } from './state.js';
 import { dbWrite, localPut, stamp } from './core.js';
 import { ledger, shHead } from './characters.js';
 import { AFIN_POR, magiaFx, vdEffects, vdLabel, vdNest } from '../creation/rules.js';
 import { spellCat, vdInfo } from '../info.js';
-import { castCar } from './homebrew.js';
+import { castCar, homebrewOn } from './homebrew.js';
 import { route } from '../main.js';
 import { ajustaMalus, carEf, tamEf } from './virtudesjuego.js';
 import { labPrestado } from './visitas.js';
@@ -311,10 +311,21 @@ function entriesOf(id) {
   }
   return (IDX_PJ.get(id) || []).map(k => Object.assign({ _id: k }, S.av[k])).sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
 }
-function guessCat(name) { return CAT_OF[tkey(name)] || 'Otras'; }
+function guessCat(name) { return CAT_OF[tkey(name)] || catLengua(name) || 'Otras'; }
 /* starting xp + every season's allocation → totals per Art, Ability and Warping */
 /* Affinity (ArM5): creation xp in that Ability or Art rises by half, rounded up; season entries store it already applied */
-const afXp = (b, on) => on ? Math.ceil(b * 1.5) : b;
+const afXp = (b, on) => { const m = on === true ? 1.5 : Number(on) || 1; return m > 1 ? Math.ceil(b * m) : b; };
+/* Lingüista (HoH:TL p. 25): every study total and the creation xp of any language, living or dead, rise by a quarter; on top of an Affinity
+   if it has one. fx.cat: the category each Ability has on the sheet (vdEffects); without it, the one its name says */
+const esLengua = (fx, n, cat) => /^(Idiomas vivos|Lenguas muertas)$/.test(cat || (fx.cat && fx.cat[tkey(n)]) || guessCat(n)) || !!catLengua(n);
+/* what the px of an Art or an Ability are multiplied by, and why: 1 if nothing does */
+function multPx(fx, n, cat) {
+  const a = artOf(n);
+  if (a) return fx.af.art.has(a) ? 1.5 : 1;
+  return (fx.af.hab.has(tkey(n)) ? 1.5 : 1) * (fx.len && !domName(n) && esLengua(fx, n, cat) ? 1.25 : 1);
+}
+const multTxt = m => (m === 1.5 ? 'Afinidad' : m === 1.25 ? 'Lingüista' : m > 1 ? 'Afinidad y Lingüista' : '');
+const multNum = m => '×' + String(m).replace('.', ',');
 /* Spell Mastery (ArM5, «Spell Mastery»): each spell has its own Ability, costed like any Ability. A season's row «Maestría: Palpabunt»
    puts its px there (not in the Abilities); the level the spell had on the sheet counts as the px it is worth. */
 const DOM_ROW = /^\s*maestr[ií]a\s*(?:de\b|:)\s*(.+?)\s*$/i;
@@ -339,8 +350,8 @@ function calc(pj, entries, skip, todo) {
   const hab = new Map();
   (pj.hab || []).forEach(x => {
     if (!x || !x.n) return;
-    const k = tkey(x.n), on = fx.af.hab.has(k), b = afXp(numv(x.base), on);
-    hab.set(k, { n: String(x.n).trim(), esp: x.esp || '', cat: x.cat || guessCat(x.n), base: b, paid: numv(x.base), xp: b, af: on });
+    const k = tkey(x.n), on = fx.af.hab.has(k), m = multPx(fx, x.n, x.cat), b = afXp(numv(x.base), m);
+    hab.set(k, { n: String(x.n).trim(), esp: x.esp || '', cat: x.cat || guessCat(x.n), base: b, paid: numv(x.base), xp: b, af: on, mult: m });
   });
   let inf = numv(pj.informidad), total = 0;
   entries.forEach(e => {
@@ -360,7 +371,7 @@ function calc(pj, entries, skip, todo) {
       if (!art && k === 'informidad') { inf += px; return; }   // Informidad points are not experience
       total += px;
       if (art) { arts[art] += px; return; }
-      if (!hab.has(k)) hab.set(k, { n: String(r.r).trim(), esp: '', cat: r.cat || guessCat(r.r), base: 0, paid: 0, xp: 0, implicit: true, af: fx.af.hab.has(k) });
+      if (!hab.has(k)) hab.set(k, { n: String(r.r).trim(), esp: '', cat: r.cat || guessCat(r.r), base: 0, paid: 0, xp: 0, implicit: true, af: fx.af.hab.has(k), mult: multPx(fx, r.r, r.cat) });
       hab.get(k).xp += px;
     });
   });
@@ -437,6 +448,15 @@ function traitLevel(c, name) {
   const hb = c.hab.find(x => tkey(x.n) === k);
   return hb ? { lv: abLvl(hb.xp), xp: hb.xp } : { lv: 0, xp: 0, nuevo: true };
 }
+
+/* the score that counts to teach, train or write about a subject: a Puissant bonus is not used there (ArM5 p. 82) unless the saga's own rule says
+   so (homebrew «mana-ensenar»). An Ability that is really used (Enseñanza, the language of the book, Medicina…) is habLevel, always with its Maña */
+const manaDe = (c, n) => (artOf(n) ? manaArt(c, artOf(n)) : manaHab(c, n));
+const manaDoc = (c, n) => (homebrewOn('mana-ensenar') && traitLevel(c, n).lv > 0 ? manaDe(c, n) : 0);
+const docLevel = (c, n) => traitLevel(c, n).lv + manaDoc(c, n);
+/* why, for the notes: '' if the character has no Maña with it */
+const manaDocTxt = (c, n) => (!manaDe(c, n) || !traitLevel(c, n).lv ? '' : manaDoc(c, n) ? n + ' ' + docLevel(c, n) + ' = ' + traitLevel(c, n).lv + ' + ' + manaDoc(c, n) + ' de Maña (regla casera).'
+  : 'La Maña con ' + n + ' no cuenta aquí (libro básico, pág. 82), salvo que el máster active la regla casera en Opciones, «Homebrew».');
 
 /* the covenant's own flow of time (Boon Expansión o Contracción Temporal, «Alianzas», p. 11): {tipo: 'expansion' | 'contraccion', cuanto}
    from its sheet, or null; and what the book says of it, to show where time is counted (seasons, ageing) */
@@ -526,4 +546,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
   ['mundano', 'Equipo mundano', null, 'Añadir equipo mundano']];
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, esMagico, esMio, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, esMagico, esMio, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

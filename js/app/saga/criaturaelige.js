@@ -14,7 +14,7 @@
 import { ABBR, ARTS_F, ARTS_T, h } from '../base.js';
 import { ABIL_CATS, ABIL_STD, CAT_OF, tkey } from './state.js';
 import { cell, datalist, inp, sel, toast } from './core.js';
-import { abCost, abLvl, guessCat } from './rules.js';
+import { abCost, abLvl, afXp, guessCat, multNum, multPx, multTxt } from './rules.js';
 import { pxHab } from './criaturaregla.js';
 import { openVdTab } from '../creation/vdtab.js';
 import { openSpellTab } from '../creation/sptab.js';
@@ -99,18 +99,19 @@ export function eligeVdCualidad(x, listo) {
     },
     summary: () => x.k + ': ' + (limpio(x.o) || 'todavía sin elegir') + '.' });
 }
-/* lo que hacen sus Virtudes y Defectos en los cálculos, como en la hoja de un personaje: la Afinidad (×1,5 los PX) y la Maña (+2), por el
-   nombre de la Habilidad (para habilidadesPx de criaturaregla.js); Característica Notable y Mediocre (car: { Característica: ±1 }, que no
+/* lo que hacen sus Virtudes y Defectos en los cálculos, como en la hoja de un personaje: por lo que se multiplican los PX (Afinidad ×1,5,
+   Lingüista ×1,25 en los idiomas) y la Maña (+2), por el nombre de la Habilidad (para habilidadesPx de criaturaregla.js); Característica Notable y Mediocre (car: { Característica: ±1 }, que no
    cuesta puntos) y los puntos de más o de menos de Mejores Características y de su Defecto (carPts: ±3 cada una) */
 export function efectosHab(cr) {
   const pj = comoPj(cr), F = vdEffects(pj);
   const cuantas = (l, clase, f) => l.filter(x => vdFx(x, clase) === f).length;
-  return { af: n => F.af.hab.has(tkey(n)), mana: n => F.mana.hab[tkey(n)] || 0, car: F.car,
+  return { af: (n, cat) => multPx(F, n, cat), mana: n => F.mana.hab[tkey(n)] || 0, car: F.car,
     carPts: 3 * cuantas(pj.virtudes, 'virtud', 'carMas') - 3 * cuantas(pj.defectos, 'defecto', 'carMenos') };
 }
 /* lo que hace en una criatura una Virtud o un Defecto que la página conoce (el resto se apunta en su sitio) */
 const EFECTO = {
   afHab: 'los PX de la Habilidad elegida cuentan ×1,5.',
+  linguista: 'los PX de los idiomas vivos y las lenguas muertas cuentan ×1,25.',
   manaHab: 'suma +2 a la Habilidad elegida.',
   carMas: 'da 3 puntos más para Características: se suman solos.',
   carMenos: 'quita 3 puntos de Características: se restan solos.',
@@ -317,18 +318,18 @@ export function bloqueHab(o) {
   }
   /* motivo: por qué no se puede coger con sus Virtudes ('' si se puede): la casilla queda cerrada, salvo que ya tenga PX (para quitárselos) */
   function celda(a, F, cat, motivo) {
-    const k = tkey(a.n), af = F.af(a.n), b = F.mana(a.n);
+    const k = tkey(a.n), af = F.af(a.n, cat), b = F.mana(a.n);
     const lv = h('output', { class: 'hg-lv', 'aria-label': 'Nivel de ' + a.n });
     const fa = h('output', { class: 'hg-fa', 'aria-label': 'PX que faltan para el siguiente nivel de ' + a.n });
     const px = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', class: 'hg-px', placeholder: '0', 'aria-label': 'PX de ' + a.n, value: pxDe(a.n) ? String(pxDe(a.n)) : '' });
     const fila = h('div', { class: 'hg-row', 'data-k': k });
     const upd = () => {
-      const pagado = pxDe(a.n), eff = af ? Math.ceil(pagado * 1.5) : pagado, L = abLvl(eff), sig = abCost(L + 1);
-      // lo que falta por escribir en esta casilla para el siguiente nivel (con Afinidad, en PX antes del ×1,5)
-      const falta = af ? Math.max(1, Math.ceil((sig - 0.5) / 1.5) - pagado) : sig - eff;
+      const pagado = pxDe(a.n), eff = afXp(pagado, af), L = abLvl(eff), sig = abCost(L + 1);
+      // lo que falta por escribir en esta casilla para el siguiente nivel (con Afinidad o Lingüista, en PX antes de multiplicarlos)
+      const falta = af > 1 ? Math.max(1, Math.floor((sig - 1) / af) + 1 - pagado) : sig - eff;
       lv.textContent = String(L + b);
       fa.textContent = String(falta);
-      lv.title = (b ? L + ' + ' + b + ' de Maña · ' : '') + eff + ' px' + (af && pagado ? ' (' + pagado + ' × 1,5)' : '');
+      lv.title = (b ? L + ' + ' + b + ' de Maña · ' : '') + eff + ' px' + (af > 1 && pagado ? ' (' + pagado + ' ' + multNum(af) + ')' : '');
       fa.title = 'Faltan ' + falta + ' px para el nivel ' + (L + 1);
       fila.classList.toggle('zero', !eff && !b);
     };
@@ -343,7 +344,7 @@ export function bloqueHab(o) {
     px.addEventListener('change', dibujaEsp);
     upd();
     if (motivo) { fila.title = motivo; fila.style.opacity = '.6'; if (!pxDe(a.n)) px.disabled = true; }
-    const marcas = [motivo && cat === 'Sobrenaturales' ? h('small', { class: 'vtag warn', text: 'necesita su virtud', title: motivo }) : null, af ? h('small', { class: 'vtag', text: '×1,5', title: 'Afinidad: los px de ' + a.n + ' cuentan ×1,5' }) : null, b ? h('small', { class: 'vtag', text: '+' + b, title: 'Maña con ' + a.n + ': +' + b + ' al nivel' }) : null];
+    const marcas = [motivo && cat === 'Sobrenaturales' ? h('small', { class: 'vtag warn', text: 'necesita su virtud', title: motivo }) : null, af > 1 ? h('small', { class: 'vtag', text: multNum(af), title: multTxt(af) + ': los px de ' + a.n + ' cuentan ' + multNum(af) }) : null, b ? h('small', { class: 'vtag', text: '+' + b, title: 'Maña con ' + a.n + ': +' + b + ' al nivel' }) : null];
     const quitar = a.std ? null : h('button', { type: 'button', class: 'hg-x', title: 'Quitar', 'aria-label': 'Quitar ' + a.n, onclick: () => {
       for (let i = arr.length - 1; i >= 0; i--) if (tkey(arr[i].n) === k) arr.splice(i, 1);
       dibuja();

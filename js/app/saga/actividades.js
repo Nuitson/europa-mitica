@@ -18,7 +18,7 @@
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
-import { esMagico, abCost, artCost, artLvl, habLevel, manaArt, calc, clone, curSeason, entriesOf, labTotal, numv, pjCar, skey, sname, traitLevel } from './rules.js';
+import { esMagico, abCost, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, multPx, numv, pjCar, skey, sname, traitLevel } from './rules.js';
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
 import * as P from './pasoregla.js';
 import { ENS_NOTA, LIB_REQ, LIB_SUMMA, LIB_TRACT } from './pasoasist.js';
@@ -58,8 +58,8 @@ function delaEstacion(a, e, cambios) {
 }
 /* what a character can teach: Arts from 5 and Abilities from 2 (not Reputations), best first */
 function temasDe(c) {
-  const L = ARTS.filter(a => traitLevel(c, a).lv >= 5).concat((c.hab || []).filter(x => x.cat !== 'Reputaciones' && traitLevel(c, x.n).lv >= 2).map(x => x.n));
-  return L.sort((x, y) => traitLevel(c, y).lv - traitLevel(c, x).lv);
+  const L = ARTS.filter(a => docLevel(c, a) >= 5).concat((c.hab || []).filter(x => x.cat !== 'Reputaciones' && docLevel(c, x.n) >= 2).map(x => x.n));
+  return L.sort((x, y) => docLevel(c, y) - docLevel(c, x));
 }
 /* the character as the editor plans it: the seasons before the entry's (sin: its id, «pj--año-est»), passed or not */
 const baseDe = (id, sin) => { const m = /--(\d+)-(\d)$/.exec(String(sin || '')); return calc(S.pj[id], entriesOf(id), sin, m ? skey(m[1], m[2]) : true); };
@@ -67,8 +67,8 @@ const baseDe = (id, sin) => { const m = /--(\d+)-(\d)$/.exec(String(sin || ''));
 /* a class of an Ability or an Art: the teacher's figures for n students */
 function clase(tId, a, e, tema, n) {
   const t = S.pj[tId], ct = baseDe(tId, eid(tId, a, e));
-  const com = numv(pjCar(t).Comunicación), ens = traitLevel(ct, 'Enseñanza').lv, lv = traitLevel(ct, tema).lv;
-  return Object.assign(P.ensenanza(com, ens, lv, n, !!artOf(tema), 0), { com: com, ens: ens, lv: lv });
+  const com = numv(pjCar(t).Comunicación), ens = habLevel(ct, 'Enseñanza'), lv = docLevel(ct, tema);
+  return Object.assign(P.ensenanza(com, ens, lv, n, !!artOf(tema), 0), { com: com, ens: ens, lv: lv, mana: manaDocTxt(ct, tema) });
 }
 /* what a student gets from that class: the Quality, the virtues of both, and no more than the teacher's score */
 function deLaClase(sId, sEntry, tId, a, e, tema, n) {
@@ -76,10 +76,10 @@ function deLaClase(sId, sEntry, tId, a, e, tema, n) {
   const v = avanceEnsenado(s, S.pj[tId], cl.calidad), lim = Math.max(0, costo(tema, cl.lv) - ts.xp);
   return { cl: cl, v: v, lim: lim, raw: Math.max(0, Math.min(v, lim)), cs: cs, ts: ts };
 }
-/* the px stored in the entry: Affinity (×1.5, keeping what was earned as raw) and the months lost */
+/* the px stored in the entry: Affinity (×1.5) and Lingüista (languages, ×1.25), keeping what was earned as raw, and the months lost */
 function pxFinal(c, tema, raw, meses) {
-  const af = artOf(tema) ? c.fx.af.art.has(artOf(tema)) : c.fx.af.hab.has(tkey(tema));
-  let v = af ? Math.ceil(raw * 1.5) : raw;
+  const k = multPx(c.fx, tema), af = k > 1;
+  let v = af ? Math.ceil(raw * k) : raw;
   const m = Math.max(0, Math.min(3, Number(meses) || 0));
   if (m) v = Math.ceil(v * (3 - m) / 3);
   return { px: v, raw: af ? raw : null };
@@ -106,7 +106,7 @@ const claseTxt = m => nombre(m.tId) + ' · ' + (m.ense.que === 'hech' ? 'hechizo
    Entrenamiento: avance/{id}.entr {maestro, tema} */
 const ENT_TXT = ['El entrenamiento solo sirve para Habilidades, no para las Artes. El entrenador trabaja con un solo entrenado, que gana tantos PX como la puntuación del entrenador en la Habilidad + 3, sin pasar de esa puntuación. El entrenador tiene que saber más que el entrenado.',
   'El entrenador hace su trabajo con el entrenado al lado: solo gana exposición, 2 px en la Habilidad que entrena.'];
-const temasEnt = c => (c.hab || []).filter(x => x.cat !== 'Reputaciones' && traitLevel(c, x.n).lv >= 1).map(x => x.n).sort((x, y) => traitLevel(c, y).lv - traitLevel(c, x).lv);
+const temasEnt = c => (c.hab || []).filter(x => x.cat !== 'Reputaciones' && docLevel(c, x.n) >= 1).map(x => x.n).sort((x, y) => docLevel(c, y) - docLevel(c, x));
 const entrenadosDe = (tId, a, e, cambios) => [...delaEstacion(a, e, cambios)].filter(([, x]) => x.tipo === 'Entrenamiento' && x.entr && x.entr.maestro === tId);
 function entrenadores(pjId, a, e, propio) {
   const out = [];
@@ -120,8 +120,8 @@ function entrenadores(pjId, a, e, propio) {
 }
 /* what a trainee gets: the trainer's score + 3, up to that score */
 function delEntreno(sId, sEntry, tId, a, e, tema) {
-  const lv = traitLevel(baseDe(tId, eid(tId, a, e)), tema).lv, ts = traitLevel(baseDe(sId, sEntry), tema), calidad = lv + 3, lim = Math.max(0, abCost(lv) - ts.xp);
-  return { lv: lv, ts: ts, calidad: calidad, lim: lim, raw: Math.max(0, Math.min(calidad, lim)) };
+  const ct = baseDe(tId, eid(tId, a, e)), lv = docLevel(ct, tema), ts = traitLevel(baseDe(sId, sEntry), tema), calidad = lv + 3, lim = Math.max(0, abCost(lv) - ts.xp);
+  return { lv: lv, mana: manaDocTxt(ct, tema), ts: ts, calidad: calidad, lim: lim, raw: Math.max(0, Math.min(calidad, lim)) };
 }
 
 /* the spells a teacher gives a student (ArM5, «Aprender hechizos de un profesor»): the warnings */
@@ -190,6 +190,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
         const als = alumnosDe(pjId, a(), e()), n = Math.max(1, als.length), cl = clase(pjId, a(), e(), w.tema, n);
         kids.push(fh('Calidad de la clase: Comunicación ' + cl.com + ' + Enseñanza ' + cl.ens + ' + 3' + (cl.bono ? ' + ' + cl.bono + (n === 1 ? ' (un solo alumno)' : ' (dos alumnos)') : '') + ' = ' + cl.calidad +
           (efectosDe(pj).alumnos ? '; con Pedagogo, +' + efectosDe(pj).alumnos + ' al Total de cada alumno' : '') + '. Nadie pasa de su puntuación: ' + w.tema + ' ' + cl.lv + (cl.max === 1 ? '. Cabe un alumno.' : '. Caben ' + cl.max + ' alumnos.')));
+        if (cl.mana) kids.push(fh(cl.mana));
         kids.push(fh(als.length ? 'Alumnos apuntados: ' + als.map(([, x]) => nombre(x.pj)).join(', ') + '.' : 'Todavía no se ha apuntado nadie: cada alumno elige «Aprender» y a este maestro en su actividad.'));
         const av = cl.av.slice();
         if (w.alumno) { const ts = traitLevel(baseDe(w.alumno, eid(w.alumno, a(), e())), w.tema); if (ts.lv >= cl.lv) av.push(nombre(w.alumno) + ' ya tiene ' + w.tema + ' ' + ts.lv + ': el maestro tiene que saber más que el alumno.'); }
@@ -212,7 +213,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     box.appendChild(h('div', { class: 'fld-row' }, [
       field('Qué enseña', sel([['hab', 'Una Habilidad o un Arte'], ['hech', 'Hechizos']], w.que, v => { w.que = v; if (v === 'hech' && w.alumno && !esMago(S.pj[w.alumno])) w.alumno = ''; draw(tipo); })),
       field('A quién', sel([['', 'Clase abierta']].concat(otros.map(id => [id, nombre(id)])), w.alumno, v => { w.alumno = v; upd(); }), w.que === 'hech' ? 'Un hechizo se enseña a un alumno.' : null)]));
-    if (w.que === 'hab') box.appendChild(field('Materia', sel(temas.length ? temas.map(t => [t, t + ' ' + traitLevel(base, t).lv]) : [['', '—']], w.tema, v => { w.tema = v; upd(); })));
+    if (w.que === 'hab') box.appendChild(field('Materia', sel(temas.length ? temas.map(t => [t, t + ' ' + docLevel(base, t)]) : [['', '—']], w.tema, v => { w.tema = v; upd(); })));
     else {
       const sp = (pj.hechizos || []).slice().sort((x, y) => String(x.n).localeCompare(String(y.n), 'es'));
       if (!sp.length) box.appendChild(fh('No tiene hechizos en su ficha.'));
@@ -249,6 +250,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       const lin = ['Clase de ' + tema + ' de ' + nombre(m.tId) + ' (' + tema + ' ' + r.cl.lv + ') con ' + n + (n === 1 ? ' alumno' : ' alumnos') + ': Comunicación ' + r.cl.com + ' + Enseñanza ' + r.cl.ens + ' + 3' + (r.cl.bono ? ' + ' + r.cl.bono : '') + ' = ' + r.cl.calidad + '.'];
       if (pd || ef.length) lin.push('Virtudes: ' + [pd ? 'Pedagogo del maestro +' + pd : ''].concat(ef.map(x => x.n + ' (' + x.t.replace(/\.$/, '') + ')')).filter(Boolean).join('; ') + ' → ' + r.v + ' px.');
       if (r.v > r.lim) lin.push('No pasa de la puntuación del maestro: le quedan ' + r.lim + ' px hasta ' + tema + ' ' + r.cl.lv + '.');
+      if (r.cl.mana) lin.push(r.cl.mana);
       lin.push(hooks.conAventura() ? 'La experiencia de esta estación es la de la aventura: la clase no da PX.' : 'Gana ' + r.raw + ' px en ' + tema + '. Si entra o sale otro alumno, se recalculan solos.');
       const av = r.cl.av.slice();
       if (r.ts.lv >= r.cl.lv) av.push(pj.nombre + ' ya tiene ' + tema + ' ' + r.ts.lv + ': el maestro tiene que saber más.');
@@ -268,9 +270,10 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     const res = h('div', { 'aria-live': 'polite' });
     const upd = () => {
       if (!w.tema) { res.replaceChildren(fh('No tiene ninguna Habilidad que entrenar.')); hooks.quitar(); return; }
-      const lv = traitLevel(base, w.tema).lv, als = entrenadosDe(pjId, a(), e()), av = [];
+      const lv = docLevel(base, w.tema), mana = manaDocTxt(base, w.tema), als = entrenadosDe(pjId, a(), e()), av = [];
       const lin = [fh('Calidad del entrenamiento: ' + w.tema + ' ' + lv + ' + 3 = ' + (lv + 3) + ' px para el entrenado, sin pasar de ' + w.tema + ' ' + lv + '. Un solo entrenado.'),
         fh(als.length ? 'Entrenado: ' + als.map(([, x]) => nombre(x.pj)).join(', ') + '.' : 'Todavía no se ha apuntado nadie: el entrenado elige «Entrenamiento» y a este entrenador en su actividad.')];
+      if (mana) lin.push(fh(mana));
       if (w.alumno) { const ts = traitLevel(baseDe(w.alumno, eid(w.alumno, a(), e())), w.tema); if (ts.lv >= lv) av.push(nombre(w.alumno) + ' ya tiene ' + w.tema + ' ' + ts.lv + ': el entrenador tiene que saber más.'); }
       if (als.length > 1) av.push('Hay ' + als.length + ' entrenados y solo cabe uno.');
       if (hooks.conAventura()) { hooks.quitar(); lin.push(fh('La experiencia de esta estación es la de la aventura.')); }
@@ -278,7 +281,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       res.replaceChildren(...lin, warn(av) || h('span'));
     };
     box.appendChild(h('div', { class: 'fld-row' }, [
-      field('Habilidad que entrena', sel(temas.length ? temas.map(t => [t, t + ' ' + traitLevel(base, t).lv]) : [['', '—']], w.tema, v => { w.tema = v; upd(); })),
+      field('Habilidad que entrena', sel(temas.length ? temas.map(t => [t, t + ' ' + docLevel(base, t)]) : [['', '—']], w.tema, v => { w.tema = v; upd(); })),
       field('A quién', sel([['', 'A quien lo elija (uno)']].concat(otros.map(id => [id, nombre(id)])), w.alumno, v => { w.alumno = v; upd(); }))]));
     box.appendChild(res);
     box.appendChild(h('details', {}, [h('summary', { text: 'Entrenamiento (cap. X, «El Paso del Tiempo»)' })].concat(ENT_TXT.map(fh))));
@@ -296,6 +299,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       const tema = m.ent.tema, r = delEntreno(pjId, origId, m.tId, a(), e(), tema), av = [];
       const lin = ['Entrenamiento de ' + tema + ' con ' + nombre(m.tId) + ': ' + tema + ' ' + r.lv + ' + 3 = ' + r.calidad + ' px.'];
       if (r.calidad > r.lim) lin.push('No pasa de la puntuación del entrenador: le quedan ' + r.lim + ' px hasta ' + tema + ' ' + r.lv + '.');
+      if (r.mana) lin.push(r.mana);
       if (r.ts.lv >= r.lv) av.push(pj.nombre + ' ya tiene ' + tema + ' ' + r.ts.lv + ': el entrenador tiene que saber más.');
       if (hooks.conAventura()) { hooks.quitar(); lin.push('La experiencia de esta estación es la de la aventura: el entrenamiento no da PX.'); }
       else { hooks.poner(tema, r.raw); lin.push('Gana ' + r.raw + ' px en ' + tema + '.'); }
@@ -320,9 +324,9 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     const w = d.esc, com = numv(pjCar(pj).Comunicación), bono = efectosDe(pj).escribe, meses = Math.max(0, Math.min(3, Number(hooks.meses()) || 0));
     const cur = w.tipo === 'Summa' && w.proyecto ? proyectos().get(w.proyecto) : null;
     const tema = cur ? cur.tema : w.tema, idioma = cur ? cur.idioma : w.idioma, arte = !!artOf(tema);
-    const lv = traitLevel(base, tema).lv, len = traitLevel(base, idioma).lv, av = [];
+    const lv = docLevel(base, tema), len = habLevel(base, idioma), av = [];
     if (!P.puedeEscribir(lv, arte, len)) av.push('Para escribir un libro útil hace falta ' + (arte ? '5 en el Arte' : '2 en la Habilidad') + ' y 5 en el idioma (tiene ' + tema + ' ' + lv + ' e ' + idioma + ' ' + len + ').');
-    const lin = [];
+    const lin = [manaDocTxt(base, tema)].filter(Boolean);
     if (w.tipo === 'Tractatus') {
       const cal = P.calidadTractatus(com, bono), max = P.maxTractatus(lv, arte);
       const hechos = entriesOf(pjId).filter(x => x._id !== origId && x.esc && x.esc.tipo === 'Tractatus' && x.esc.fin && tkey(x.esc.tema) === tkey(tema)).length;
@@ -346,7 +350,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
   }
   function drawEscribir() {
     const w = d.esc = Object.assign({ tipo: 'Summa', tema: '', idioma: 'Latín', nivel: '', n: '', proyecto: '' }, d.esc || {});
-    const temas = ARTS.filter(x => traitLevel(base, x).lv > 0).concat((base.hab || []).filter(x => x.xp > 0 && x.cat !== 'Reputaciones').map(x => x.n)).sort((x, y) => traitLevel(base, y).lv - traitLevel(base, x).lv);
+    const temas = ARTS.filter(x => traitLevel(base, x).lv > 0).concat((base.hab || []).filter(x => x.xp > 0 && x.cat !== 'Reputaciones').map(x => x.n)).sort((x, y) => docLevel(base, y) - docLevel(base, x));
     const idiomas = (base.hab || []).filter(x => /^(Idiomas|Lenguas)/.test(x.cat || '') && x.xp > 0).map(x => x.n);
     if (!w.tema && temas.length) w.tema = temas[0];
     if (!idiomas.includes(w.idioma) && idiomas.length) w.idioma = idiomas.includes('Latín') ? 'Latín' : idiomas[0];
@@ -360,7 +364,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     if (w.tipo === 'Summa' && (abiertos.length || P2.has(w.proyecto))) box.appendChild(field('Libro', sel([['', 'Un libro nuevo']].concat(abiertos.concat(P2.get(w.proyecto) && P2.get(w.proyecto).fin ? [P2.get(w.proyecto)] : []).map(p => [p.proyecto, 'Continuar «' + p.n + '» · lleva ' + p.acc + ' de ' + p.total])), w.proyecto, v => { w.proyecto = v; draw(tipo); })));
     if (!(w.tipo === 'Summa' && w.proyecto)) {
       box.appendChild(field('Título del libro', inp(w.n, v => { w.n = v; upd(); }, { placeholder: 'De Vi Arcana…' })));
-      box.appendChild(h('div', { class: 'fld-row tri' }, [field('Tema', sel(temas.length ? temas.map(t => [t, t + ' ' + traitLevel(base, t).lv]) : [['', '—']], w.tema, v => { w.tema = v; upd(); })),
+      box.appendChild(h('div', { class: 'fld-row tri' }, [field('Tema', sel(temas.length ? temas.map(t => [t, t + ' ' + docLevel(base, t)]) : [['', '—']], w.tema, v => { w.tema = v; upd(); })),
         field('Idioma', sel(idiomas.length ? idiomas : ['Latín'], w.idioma, v => { w.idioma = v; upd(); })),
         w.tipo === 'Summa' ? field('Nivel', inp(w.nivel, v => { w.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric', placeholder: 'el máximo' }), 'Bajarlo sube la calidad') : h('span')]));
     }

@@ -14,7 +14,7 @@ import { ARTS, artOf, fmt, h } from '../base.js';
 import { avanceEnsenado, avanceLibro, efectosDe } from './virtudesjuego.js';
 import { ABIL_STD, CAT_OF, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, entriesOf, labTotal, newId, numv, pjCar, sagaAura, sname, traitLevel } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, sname, traitLevel } from './rules.js';
 import { hechizoTxt } from './proyectos.js';
 import { openXpEditor } from './seasons.js';
 import { destello } from '../efectos.js';
@@ -118,7 +118,7 @@ function opciones(pjId, o, a, e) {
     const libros = Object.keys(S.li || {}).map(id => Object.assign({ _id: id }, S.li[id])).filter(l => l.tipo !== 'Pictóricas' && l.tipo !== 'Tableta')
       .map(l => (l.tipo === 'Realia' ? Object.assign({}, l, { tipo: 'Tractatus', n: l.n || 'Colección de realia' }) : l)).filter(l => (artOf(l.tema) || l.tema) === r || String(l.tema || '').toLowerCase() === r.toLowerCase());
     libros.forEach(l => {
-      const idi = l.idioma || 'Latín', lee = traitLevel(c, idi).lv >= 4 && traitLevel(c, 'Artes Liberales').lv >= 1;
+      const idi = l.idioma || 'Latín', lee = habLevel(c, idi) >= 4 && habLevel(c, 'Artes Liberales') >= 1;
       if (l.tipo === 'Tractatus' && l.autor && first(l.autor) === first(pj.nombre)) return;
       const tipo = l.tipo === 'Tractatus' ? 'Estudio: tractatus' : 'Estudio: summa';
       if (l.tipo === 'Tractatus' && leido(pjId, l)) return;
@@ -134,9 +134,9 @@ function opciones(pjId, o, a, e) {
     }
     // teachers: another character with a higher score
     pjsSorted(false).filter(p => p._id !== pjId).forEach(p => {
-      const cp = calc(p, entriesOf(p._id)), tp = traitLevel(cp, r);
+      const cp = calc(p, entriesOf(p._id)), tp = { lv: docLevel(cp, r) };
       if (tp.lv <= pr.lv) return;
-      const com = numv(pjCar(p).Comunicación), ens = traitLevel(cp, 'Enseñanza').lv, lim = costo(r, tp.lv) - pr.xp;
+      const com = numv(pjCar(p).Comunicación), ens = habLevel(cp, 'Enseñanza'), lim = costo(r, tp.lv) - pr.xp;
       const ense = calid(Math.min(avanceEnsenado(pj, p, com + ens + 3 + 6), lim)), entr = calid(Math.min(avanceEnsenado(pj, p, tp.lv + 3), lim));
       if (ense > 0 && tp.lv >= (arte ? 5 : 2)) add({ tipo: 'Enseñanza', actividad: 'Aprender ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: ense }], px: ense, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; enseña con Comunicación ' + com + ' + Enseñanza ' + ens + ' + 3, y +6 si es su único alumno' + (arte ? ' (un Arte hermético solo se enseña a un alumno)' : ' (+3 si son dos)') + '. Sin pasar de su nivel.' + nota });
       if (!arte && tp.lv >= 2 && entr > 0) add({ tipo: 'Entrenamiento', actividad: 'Entrenar ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: entr }], px: entr, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; entrenar da su puntuación + 3, sin pasar de su nivel. Las Artes no se entrenan.' + nota });
@@ -173,8 +173,8 @@ function opciones(pjId, o, a, e) {
     add({ tipo: 'Laboratorio', actividad: (o.tipo === 'familiar' ? 'Trabajar en el familiar ' : 'Trabajar en el objeto ') + (o.nombre ? '«' + o.nombre + '»' : ''), px: 80,
       porque: (o.objeto && o.objeto.resumen ? 'Proyecto: ' + o.objeto.resumen + '. ' : '') + 'Trabajo de laboratorio; el progreso se anota en la nota de la estación.' });
   } else if (o.tipo === 'libro') {
-    const tema = String(o.nombre || '').trim(), t = artOf(tema) || tema, arteL = !!artOf(tema), lv = t ? traitLevel(c, t).lv : 0;
-    const com = numv(pjCar(pj).Comunicación), len = traitLevel(c, 'Latín').lv, escrito = Object.values(S.li || {}).filter(l => l.tipo === 'Tractatus' && first(l.autor) === first(pj.nombre) && (artOf(l.tema) || l.tema) === t).length;
+    const tema = String(o.nombre || '').trim(), t = artOf(tema) || tema, arteL = !!artOf(tema), lv = t ? docLevel(c, t) : 0;
+    const com = numv(pjCar(pj).Comunicación), len = habLevel(c, 'Latín'), escrito = Object.values(S.li || {}).filter(l => l.tipo === 'Tractatus' && first(l.autor) === first(pj.nombre) && (artOf(l.tema) || l.tema) === t).length;
     const okTema = t && lv >= (arteL ? 5 : 2) && len >= 5;
     if (!t) add({ tipo: 'Escribir un libro', actividad: 'Escribir el libro', px: 70, ok: false, porque: 'Indica en el objetivo el Arte o la Habilidad del libro para calcular su nivel y su calidad.' });
     else {
@@ -185,10 +185,10 @@ function opciones(pjId, o, a, e) {
     }
     {
       // copiar: sin la competencia el libro sale corrupto y no sirve (idioma 3, Teoría Mágica 1 en Artes, el Reino o la Habilidad en Sobrenaturales)
-      const escriba = traitLevel(c, 'Profesión: Escriba').lv, idi = Object.values(S.li || {}).filter(l => String(l.tema || '').trim() && (!t || (artOf(l.tema) || l.tema) === t));
+      const escriba = habLevel(c, 'Profesión: Escriba'), idi = Object.values(S.li || {}).filter(l => String(l.tema || '').trim() && (!t || (artOf(l.tema) || l.tema) === t));
       const falta = [];
-      if (traitLevel(c, 'Latín').lv < 3) falta.push('idioma del libro 3 (por ejemplo, Latín)');
-      if ((arteL || !t) && traitLevel(c, 'Teoría Mágica').lv < 1) falta.push('Teoría Mágica 1 para libros de Artes o de Parma Magica');
+      if (habLevel(c, 'Latín') < 3) falta.push('idioma del libro 3 (por ejemplo, Latín)');
+      if ((arteL || !t) && habLevel(c, 'Teoría Mágica') < 1) falta.push('Teoría Mágica 1 para libros de Artes o de Parma Magica');
       if (t && !arteL && esSobre(pj, c, t) && lv < 1) falta.push(t + ' 1 (o el Conocimiento del Reino) para copiar un texto sobrenatural');
       add({ tipo: 'Copiar un libro', actividad: 'Copiar ' + (t ? 'un libro de ' + t : 'un libro'), px: 40, ok: !falta.length, porque: 'Detallada: un tractatus por estación o 6 + Profesión: Escriba (' + escriba + ') = ' + (6 + escriba) + ' puntos para una summa; rápida: el triple, con un punto menos de calidad.' + (falta.length ? ' Saldría corrupta (inútil): falta ' + falta.join('; ') + '.' : ' Con tus competencias la copia sale exacta.') });
     }

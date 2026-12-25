@@ -81,6 +81,7 @@
   ["^(\\d+–\\d+) · no puede actuar$", "$1 · cannot act"],
   ["^Afinidad con (.+)$", "Affinity with $1"],
   ["^(.+): (\\d+) · (\\d+) px; faltan (\\d+) para el nivel (\\d+)$", "$1: $2 · $3 XP; $4 needed for level $5"],
+  ["^Idiomas vivos y lenguas muertas: px ×1,25 \\((.+)\\)$", "Living and dead languages: XP ×1.25 (Linguist)"],
   ["^Arte (.+): px ×1,5 \\(Afinidad con (.+)\\)$", "$1 Art: XP ×1.5 (Affinity with $2)"],
   ["^(Primavera|Verano|Otoño|Invierno) de (\\d+)$", "$1 $2"],
   ["^Correspondencia: ninguna carta en (.+)$", "Correspondence: no letters in $1"],

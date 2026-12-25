@@ -10,7 +10,7 @@ import { ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS, S, SEASONS, tkey } from '.
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esMio, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza, guessCat, reservaVis, visDeEstacion } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esMio, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, guessCat, reservaVis, visDeEstacion } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { aplicaRutinas, rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -401,11 +401,12 @@ function openXpEditor(pjId, anio, est, pre) {
   const agotada = b => !!b && b.tipo === 'Summa' && numv(b.nivel) > 0 && !!String(b.tema || '').trim() && traitLevel(base, b.tema).lv >= numv(b.nivel);
   // the season's lab work: learning from texts, inventing, deciphering, translating (labwork.js)
   const lab = labPanel(pjId, pj, base, existing ? origId : null, existing ? null : pre, skey(anio, est));
-  const affOn = name => { const a = artOf(name); return a ? base.fx.af.art.has(a) : base.fx.af.hab.has(tkey(name)); };
+  // (Affinity ×1.5, Lingüista ×1.25 in the languages: 1 if nothing multiplies them)
+  const multDe = name => multPx(base.fx, name), affOn = name => multDe(name) > 1;
   // Distracciones duraderas: por cada mes completo perdido, un tercio menos del total (fracciones hacia arriba)
   // (the adventure's px, when they are the season's experience, are not reduced: the time lost is the activity's)
   const perdidos = () => (pr ? 0 : Math.max(0, Math.min(3, Number(d.meses) || 0)));
-  const effPx = r => { const v0 = numv(r._in), v = r._raw && affOn(r.r) ? Math.ceil(v0 * 1.5) : v0; return perdidos() ? Math.ceil(v * (3 - perdidos()) / 3) : v; };
+  const effPx = r => { const v0 = numv(r._in), v = r._raw ? Math.ceil(v0 * multDe(r.r)) : v0; return perdidos() ? Math.ceil(v * (3 - perdidos()) / 3) : v; };
   // one source of advancement per season (Reglas básicas, «Experiencia y Avance»)
   const avisoFuente = () => {
     const rs = d.reparto.filter(r => String(r.r || '').trim() && !r.ind), n = rs.filter(r => !r.corr).length, tot = rs.reduce((s, r) => s + effPx(r), 0), t = d.tipo || '';
@@ -485,7 +486,7 @@ function openXpEditor(pjId, anio, est, pre) {
         const px = effPx(r);
         const after = before.art ? artLvl(before.xp + px) : abLvl(before.xp + px);
         prev.textContent = (r.corr ? 'Correspondencia' + ((n0 => n0 ? ' (' + n0 + (n0 === 1 ? ' carta)' : ' cartas)') : '')(cartasEn(pjId, d.anio, d.est).length)) + ', +1 · ' : '') + (r.ind ? 'Estudio Independiente · ' : '') + (before.nuevo ? 'nueva · ' : '') + before.lv + (after !== before.lv ? ' → ' + after : '') + ' · ' + fmt(before.xp + px) + ' px' +
-          (r._raw && affOn(r.r) && numv(r._in) ? ' · Afinidad: ' + fmt(numv(r._in)) + ' × 1,5 = ' + fmt(px) : '');
+          (r._raw && affOn(r.r) && numv(r._in) ? ' · ' + multTxt(multDe(r.r)) + ': ' + fmt(numv(r._in)) + ' ' + multNum(multDe(r.r)) + ' = ' + fmt(px) : '');
         prev.className = 'rep-prev' + (after > before.lv ? ' up' : '') + (before.nuevo ? ' new' : '');
       };
       const bloq = fijada && fija(r);
