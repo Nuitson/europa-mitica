@@ -125,7 +125,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/sanctum.js       el sanctum del magus en la pestaña Laboratorio: dónde está, su marca, sus cámaras, quién pasa, defensas por capas, comprobar un intruso
   saga/sanctumlibro.js  los textos del cap. VIII de «Alianzas» («Sanctum»)
   saga/mejoralab.js     «Laboratorio: mejorar el laboratorio» en el editor de la estación: Perfeccionamiento, Virtudes y Defectos, adueñarse (cap. IX de «Alianzas»)
-  saga/montalab.js      «Laboratorio: crear o montar un laboratorio» en el editor de la estación: dos estaciones (3 y 2 libras), Defecto Básico y Perfeccionamiento inicial (cap. IX de «Alianzas»)
+  saga/montalab.js      «Laboratorio: crear o montar un laboratorio» en el editor de la estación: dos estaciones (3 y 2 libras), Defecto Básico y Perfeccionamiento inicial (cap. IX de «Alianzas»); la segunda la puede hacer otro personaje
   saga/invitado.js      el personaje invitado en otra alianza, en las estaciones: la marca, el aviso y en qué laboratorio trabaja (`labEn`)
   saga/servicio.js      el servicio a una alianza en la actividad de la estación (`serv`): qué actividades valen y la entrega de lo que produce
   saga/rutinas.js       las rutinas poco frecuentes de laboratorio en el editor de la estación (cap. IX de «Alianzas»)
