@@ -22,7 +22,7 @@ import { openLabAsist } from './labasist.js';
 import { sanctumSec } from './sanctum.js';
 import { LAB_COMUNES, LAB_DISPOSICION, LAB_EJ_OBJ, LAB_ESTANDAR, LAB_HECHIZOS, LAB_INTRO, LAB_OBJETOS, LAB_PRINCIPIOS, LAB_VIDA } from './laboratoriolibro.js';
 import { anotaInformidad } from './informidad.js';
-import { campoImg, guardaImagen } from './imagenes.js';
+import { ampliable, campoImg, conFoto, guardaFoto, guardaImagen, miniatura } from './imagenes.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 
 let LD = null, LD_P = null;
@@ -236,6 +236,8 @@ function pjLab(content, id, pj) {
   }
   const c = lab.calc || {}, car = c.car || {}, esp = c.esp || {};
   content.appendChild(h('h2', { class: 'lab-n', text: lab.n || 'Laboratorio' }));
+  { const f = ampliable(miniatura(lab.img || null, 'laboratorio', 'img-l', 'Imagen del laboratorio'), lab.n || 'Laboratorio');
+    content.appendChild(h('div', { class: 'lab-foto' }, mio ? conFoto(f, lab.n || 'el laboratorio', lab.img, 'laboratorio', guardaFoto('laboratorios', 'lab', lab._id)) : f)); }
   if (lab.ejemplo) content.appendChild(h('p', { class: 'fh', text: 'Copiado del laboratorio de ejemplo «' + lab.ejemplo + '» de Alianzas.' }));
   content.appendChild(R.stats({ items: (D ? D.car : Object.keys(car)).map(k => ({ l: k, v: k === 'Tamaño' && c.puntos && c.puntos.ocupado !== numv(lab.tam) ? fmt(numv(car[k])) + ' (' + fmt(c.puntos.ocupado) + ')' : fmt(numv(car[k])) })) }));
   if (c.puntos) content.appendChild(h('p', { class: 'fh', text: 'Virtudes ' + c.puntos.virtudes + ' − Defectos ' + c.puntos.defectos + ' = ' + c.puntos.neto + ' puntos, de ' + c.puntos.limite + ' que caben (Tamaño + Perfeccionamiento). Entre paréntesis, el Tamaño ocupado.' }));

@@ -6,7 +6,7 @@ import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, otrasTxt, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
 import { botonGaleria } from './galeria.js';
 import { autoGuardado, restaura } from './autoguardado.js';
-import { retratoDe } from './imagenes.js';
+import { conFoto, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { gridGrogs } from './grogselegir.js';
 import { esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
@@ -209,7 +209,8 @@ function viewPj(id, tab) {
   const head = h('header', { class: 'pj-head' });
   const ret = retrato(pj, 'pj-portrait');
   if (ret.tagName === 'IMG' && portraitSrc(pj)) zoomImg(ret, ret.src);   // pressed, the portrait opens big
-  head.appendChild(conMarcas(ret, id));   // (with the seasons marked as wrong on it: revision.js)
+  // (the camera on it changes the photo at once, with no need of the editor: any kind of sheet, a creature's too)
+  head.appendChild(conMarcas(puedo(id) ? conFoto(ret, pj.nombre, pj.retrato, tipoPj(pj), guardaRetrato(id)) : ret, id));   // (with the seasons marked as wrong on it: revision.js)
   const persHead = sheetPers(pj);   // the personality goes up to the name's row (the header's right column; under the name on narrow screens)
   const cicHead = esMovil() ? null : sheetCicatrices(pj);   // the Twilight Scars go with it (a phone keeps them in the Ficha tab)
   const latHead = persHead || cicHead ? h('div', { class: 'pj-lat' + (persHead && cicHead ? ' dos' : '') }, [persHead, cicHead].filter(Boolean)) : null;

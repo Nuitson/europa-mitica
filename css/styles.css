@@ -3289,6 +3289,23 @@ html.embed .main { padding-top: 16px; }
 .img-bot:hover .img-mini, .img-bot:focus-visible .img-mini { outline: 2px solid var(--gold); outline-offset: 1px; }
 .img-bot:disabled { cursor: default; }
 .img-bot:disabled .img-mini { outline: none; }
+/* the camera over a photo, to change it without the editor (imagenes.js, conFoto) */
+.foto-caja { position: relative; width: fit-content; max-width: 100%; }
+.hoja-img .foto-caja { width: 100%; }
+.foto-bot { position: absolute; right: 4px; bottom: 4px; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: var(--paper); color: var(--blood-ink); cursor: pointer; opacity: .9; }
+.foto-bot::after { content: ''; position: absolute; inset: -7px; }
+.foto-bot:hover, .foto-bot:focus-visible { opacity: 1; border-color: var(--gold); }
+.foto-caja > .img-mini.img-l { width: 132px; }
+.hoja-img .foto-caja > .img-mini.img-l { width: 100%; }
+.lab-foto { margin: 0 0 12px; max-width: 132px; }
+@media (max-width: 600px) {
+  .pj-head .foto-caja { float: left; margin: 6px 14px 4px 0; }
+  .pj-head .foto-caja .pj-portrait { float: none; margin: 0; }
+  .pj-head .pj-ret .foto-caja, .vm-nueva .pj-head .foto-caja { float: none; margin: 0; }
+  .pj-head .foto-bot { width: 24px; height: 24px; right: -4px; bottom: -4px; }
+  .pj-head .foto-bot svg { width: 13px; height: 13px; }
+}
+@media print { .foto-bot { display: none !important; } }
 .img-fld-b { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .img-prev img { display: block; width: 88px; height: 88px; object-fit: cover; border-radius: 8px; border: 1px solid var(--rule); background: #efe3c4; }
 .img-fld-c { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; }

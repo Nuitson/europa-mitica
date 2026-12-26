@@ -6,7 +6,7 @@
    de imagenlibro.js); imgFila() dice la imagen y el tipo de una fila del reparto. */
 import { h, norm } from '../base.js';
 import { CASAS, S } from './state.js';
-import { monogram, openModal, portraitSrc } from './core.js';
+import { dbWrite, localPut, monogram, openModal, portraitSrc, stamp } from './core.js';
 import { guardaImagen, urlImagen } from './imagenlibro.js';
 import { arteDeTexto, artesDePj, defectoArte } from './imagenarte.js';
 import { zoomImg } from '../blocks.js';
@@ -90,7 +90,7 @@ function tipoPj(pj, g) {
 // a person of the census (or a character): its portrait, or the picture of its kind
 function retratoDe(p, cls) {
   const pj = p && p.pj ? S.pj[p.pj] : p;
-  const src = pj ? portraitSrc(pj) : null, tipo = tipoPj(pj, p && p.g);
+  const src = pj ? portraitSrc(pj) || urlImagen(pj.retrato) : null, tipo = tipoPj(pj, p && p.g);
   const el = miniatura(null, tipo, cls, '', !src && /^mago/.test(tipo) ? artesDePj(pj) : null);
   if (src) { el.src = src; el.dataset.propia = '1'; if (pj.retratoPos) el.style.objectPosition = (+pj.retratoPos.x || 50) + '% ' + (+pj.retratoPos.y || 20) + '%'; }
   return el;
@@ -180,6 +180,26 @@ function botonImg(nodo, titulo, img, tipo, alGuardar) {
   if (!S.assets) { b.disabled = true; b.title = 'Solo quien puede editar la página sube imágenes.'; }
   return b;
 }
+/* the camera over a picture, to change it without going into «Editar»: opens the same window (alGuardar as in cambiaImg) */
+const CAMARA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>';
+function botonFoto(titulo, img, tipo, alGuardar) {
+  return h('button', { type: 'button', class: 'foto-bot', title: 'Cambiar la foto', 'aria-label': 'Cambiar la foto de ' + titulo, html: CAMARA, onclick: ev => { ev.preventDefault(); ev.stopPropagation(); cambiaImg('Foto de ' + titulo, img, tipo, alGuardar); } });
+}
+const conFoto = (nodo, titulo, img, tipo, alGuardar) => (S.assets ? h('div', { class: 'foto-caja' }, [nodo, botonFoto(titulo, img, tipo, alGuardar)]) : nodo);
+/* the picture of a document of the saga (a book, a text, an object, a laboratory…): its field img, kept at once. k: its collection in S */
+const guardaFoto = (ruta, k, id, luego) => async img => {
+  if (!S[k][id] || !await dbWrite(() => S.db.doc(ruta + '/' + id).update(stamp({ img: img })), img ? 'Foto cambiada' : 'Foto quitada')) return false;
+  localPut(k, id, Object.assign({}, S[k][id], { img: img }));
+  if (luego) luego(S[k][id]);
+  return true;
+};
+/* the portrait of a character, a PNJ, a grog or a creature; the framing was for the old one */
+const guardaRetrato = id => async img => {
+  const d = { retrato: img, retratoPos: null, retratoStatic: null };
+  if (!S.pj[id] || !await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(Object.assign({}, d))), img ? 'Foto cambiada' : 'Foto quitada')) return false;
+  localPut('pj', id, Object.assign({}, S.pj[id], d));
+  return true;
+};
 /* a land or a possession of the sheet ([name, area, inhabitants, notes, picture]): an area in km², hectares… or a name of terrain is a land */
 const tipoTierra = r => (/\b(km|hect[aá]reas?|ha|acres?|leguas?|fanegas?|jornales?)\b|km²/i.test(String(r[1] || '')) || /^(el |la |los |las )?(valles?|bosques?|pastos?|vega|tierras?|prados?|campos?|monte|sierra|r[ií]o|lago|dehesa|selva|huertas?|vi[nñ]edos?|marjal|ribera)\b/i.test(String(r[0] || '').trim()) ? 'tierra' : 'posesion');
 /* a card of a gallery: the picture, what it is and a line under it */
@@ -192,4 +212,4 @@ function miniFila(r, ctx, cls) {
   return x.pj ? retratoDe(x.pj, cls) : miniatura(x.img, x.tipo, cls, '', x.arte);
 }
 
-export { ampliable, botonImg, cambiaImg, campoImg, defecto, galeria, tarjetaImg, tipoTierra, guardaImagen, imagenDe, imgFila, miniatura, miniFila, retratoDe, retratoPj, tipoPj, TIPOS };
+export { ampliable, botonFoto, botonImg, conFoto, guardaFoto, guardaRetrato, cambiaImg, campoImg, defecto, galeria, tarjetaImg, tipoTierra, guardaImagen, imagenDe, imgFila, miniatura, miniFila, retratoDe, retratoPj, tipoPj, TIPOS };

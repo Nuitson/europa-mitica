@@ -12,6 +12,7 @@ import { auraNow, auraTxt, canWrite, estadoFisico, newId, numv, realmMod, saveHu
 import { resistencias } from './resistencia.js';
 import { magiaCriatura, rasgosEf } from './virtudesjuego.js';
 import { autoGuardado, restaura } from './autoguardado.js';
+import { campoImg, conFoto, guardaImagen, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
 import { destello } from '../efectos.js';
 import { confianzaDe, FEROCIDAD } from './bestiarioregla.js';
 import { recuperacionM, tiempoTxt } from './criaturaregla.js';
@@ -315,6 +316,11 @@ function openCriatura(id, base, opts, re) {
       : 'En la página de creación, como la de un personaje: su Poder, sus Cualidades o Virtudes y Defectos, sus poderes con su coste, Iniciativa y Penetración, y los toques finales, con los puntos comprobados.' })])));
   const nIn = inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Lobo mágico, Lord Marsyne…' });
   body.push(field('Nombre', nIn, null, 'req'));
+  // its photo: of a new one, with the rest; of one that exists, kept as soon as it is chosen (also with the camera of its sheet)
+  const ret = {}, fotoBox = h('div');
+  const pintaFoto = () => { const p = S.pj[id] || orig; fotoBox.replaceChildren(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Foto' }), conFoto(retratoDe(p, 'img-l'), p.nombre, p.retrato, tipoPj(p), async img => { const ok = await guardaRetrato(id)(img); if (ok) pintaFoto(); return ok; })])); };
+  if (id) pintaFoto(); else fotoBox.appendChild(campoImg(ret, 'animal', 'Foto'));
+  body.push(fotoBox);
   body.push(field('En una frase', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Qué es y qué papel juega' })));
   body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Reino ', sel(REINOS, c.reino || '', v => { c.reino = v; })]), h('label', { class: 'fh' }, ['Poder ', num(() => c.poder, v => { c.poder = v; }, 'Poder')]),
     h('label', { class: 'fh' }, ['Forma ', sel([['', '—']].concat(ARTS_F.map(x => [x, x])), c.forma || '', v => { c.forma = v; })]), h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!c.animal, onchange: ev => { c.animal = ev.target.checked; } }), ' animal (Astucia en vez de Inteligencia)'])]));
@@ -351,6 +357,8 @@ function openCriatura(id, base, opts, re) {
   if (save) save.addEventListener('click', async () => {
     if (!String(d.nombre || '').trim()) { falta(nIn, 'Ponle un nombre.'); return; }
     save.disabled = true;
+    if (!await guardaImagen(ret)) { save.disabled = false; return; }
+    if (ret.img && ret.img.id) opts = Object.assign({}, opts, { retrato: { id: ret.img.id } });
     const pid = await guardaCriatura(id, d, c, opts);
     if (pid) { close(); location.hash = trasCrear(pid); } else save.disabled = false;
   });
@@ -420,6 +428,7 @@ async function guardaCriatura(id, d, c, opts, callado) {
   if (c.crea) crit.crea = c.crea;
   if (c.papel) crit.papel = c.papel;
   const doc = Object.assign({}, orig || (opts.pnj ? { activo: true, publicado: false, pnj: true } : { activo: true, publicado: S.owner === true }), { nombre: nombre, tipo: 'Criatura', concepto: String(d.concepto || '').trim(), car: d.car, tam: numv(d.tam), criatura: crit, poder: crit.reino && poder > 0 ? { reino: crit.reino, puntos: poder } : null, penBono: crit.penBono });
+  if (!orig && opts.retrato) doc.retrato = opts.retrato;
   const pid = id || newId(nombre);
   const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, !orig)), callado ? null : id ? 'Criatura guardada' : opts.pnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : 'Criatura creada');
   if (!ok) return null;

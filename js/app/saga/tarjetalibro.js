@@ -9,6 +9,7 @@ import { canWrite, curSeason, esMio, guessCat, numv, sname, snext } from './rule
 import { openModal, pjsSorted, sel } from './core.js';
 import { S } from './state.js';
 import { dibujoLibro, urlImagen } from './imagenlibro.js';
+import { cambiaImg, guardaFoto } from './imagenes.js';
 import { zoomImg } from '../blocks.js';
 import { libroLabel, libroPts, libroProblemas, openLibroEditor } from './libros.js';
 import { openTextEditor, tefo } from './library.js';
@@ -126,8 +127,9 @@ function abreLibro(l) {
     l.nota ? h('p', { class: 'bk-nota', text: l.nota }) : null,
     prob.length ? h('div', { class: 'note warn' }, prob.map(p => h('p', { text: p }))) : null].filter(Boolean);
   const edit = canWrite() && l._id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openLibroEditor(l._id); } }, 'Editar') : null;
+  const foto = canWrite() && l._id && !l.aliada && S.li[l._id] && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (txt(l.n) || 'el libro') + '»', l.img, l.tipo === 'Summa' ? 'summa' : 'tractatus', guardaFoto('libros', 'li', l._id, x => { close(); abreLibro(Object.assign({}, l, { img: x.img })); })) }, 'Cambiar la foto') : null;
   const plan = canWrite() && l._id && /^(Summa|Tractatus|Realia)$/.test(l.tipo || 'Summa') ? h('button', { type: 'button', class: 'btn ghost', onclick: () => planificaLibro(l, () => close()) }, 'Añadir a mis estaciones') : null;
-  const close = openModal(txt(l.n) || 'Libro', cuerpo, [edit, plan, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
+  const close = openModal(txt(l.n) || 'Libro', cuerpo, [edit, foto, plan, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
 }
 function abreTexto(t) {
   const enc = t.clase === 'enc';
@@ -137,7 +139,8 @@ function abreTexto(t) {
     t.nota ? h('p', { class: 'bk-nota', text: t.nota }) : null].filter(Boolean);
   const id = t.doc || (t.clase === 'enc' ? t._id : null);
   const edit = canWrite() && id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); if (enc) import('./biblioteca.js').then(m => m.openEncEditor && m.openEncEditor(id)); else openTextEditor(id); } }, 'Editar') : null;
-  const close = openModal(txt(t.n) || 'Texto', cuerpo, [edit, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
+  const foto = canWrite() && id && S.tx[id] && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (txt(t.n) || 'el texto') + '»', t.img, 'texto', guardaFoto('textos', 'tx', id, x => { close(); abreTexto(Object.assign({}, t, { img: x.img })); })) }, 'Cambiar la foto') : null;
+  const close = openModal(txt(t.n) || 'Texto', cuerpo, [edit, foto, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
 }
 
 /* the kind of a book's subject: Técnica, Forma or the category of the Ability (Generales, Sobrenaturales…) */

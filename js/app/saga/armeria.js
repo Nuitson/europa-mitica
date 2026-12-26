@@ -14,6 +14,7 @@ import { ARM_CLASES, ARM_TIPOS, canWrite, claseArm, esMagico, esMio, numv, queda
 import { autoGuardado, restaura } from './autoguardado.js';
 import { campoImagen, guardaImagen } from './imagenlibro.js';
 import { cuadricula, filas, tarjeta } from './tarjetalibro.js';
+import { cambiaImg, guardaFoto } from './imagenes.js';
 import { conVista } from './biblioteca.js';
 import { cambiaUso } from './actividades.js';
 import { stDe } from './equipo.js';
@@ -78,6 +79,7 @@ function abreObjeto(x) {
     ['Versión mundana', stDe(x) && x.base ? x.base + (x.cob ? ' (' + x.cob.toLowerCase() + ')' : '') : ''], ['Al equiparlo', stTxt(x)],
     ['Cargas', conCargas(x) ? (numv(x.cargas) ? String(numv(x.cargas)) : 'Ninguna: está gastado') : ''], ['Nivel de los efectos', esMagico(x) ? x.nivel || '' : ''], ['Puntos de Construcción', pts ? pts + ' PC, si se cuentan en la alianza' : '']])];
   const edit = canWrite() && x._id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openArmEditor(x._id); } }, 'Editar') : null;
+  const foto = canWrite() && x._id && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (String(x.n || '').trim() || 'el objeto') + '»', x.img, 'objeto', guardaFoto('armeria', 'arm', x._id, y => { close(); abreObjeto(Object.assign({}, y, { _id: x._id })); })) }, 'Cambiar la foto') : null;
   const gasta = canWrite() && x._id && conCargas(x) && numv(x.cargas) > 0 ? h('button', { type: 'button', class: 'btn ghost', onclick: async ev => {
     const y = S.arm[x._id], q = Math.max(0, numv((y || {}).cargas) - 1);
     ev.target.disabled = true;
@@ -86,7 +88,7 @@ function abreObjeto(x) {
   // (what a magus made in a season may pass from common use to secret and back: only its player and the masters)
   const uso = canWrite() && /^(obj|ca)-/.test(String(x.auto || '')) && esMio(x.pj || String(x.auto).replace(/^(obj|ca)-|--[^-]*-\d$/g, ''))
     ? h('button', { type: 'button', class: 'btn ghost', onclick: async ev => { ev.target.disabled = true; if (await cambiaUso(x._id, x.uso === 'secreto' ? 'comun' : 'secreto')) close(); else ev.target.disabled = false; } }, x.uso === 'secreto' ? 'Hacerlo de uso común' : 'Mantenerlo en secreto') : null;
-  const close = openModal(String(x.n || '').trim() || 'Objeto', cuerpo, [edit, gasta, uso, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
+  const close = openModal(String(x.n || '').trim() || 'Objeto', cuerpo, [edit, foto, gasta, uso, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
 }
 
 /* what has a quantity of 0, for who may write: its editor gives it a quantity again, or deletes it */
