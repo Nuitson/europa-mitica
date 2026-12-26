@@ -5,12 +5,13 @@
      añade a los laboratorios de esa alianza; al servicio de una alianza (servicio.js), siempre queda libre en ella (libre: la de la saga) (una fila «lab:id» de sus Puntos de Construcción, alianzas/{id}.rec.pc).
    - Primera estación (tres libras): el laboratorio funciona, con el Defecto Básico (−3 Calidad General). Perfeccionamiento 0, o
      Teoría Mágica − 3 si la tiene a menos de 3: entonces empieza con los Defectos que hagan falta para que quepa.
-   - Segunda estación (dos libras): pierde el Defecto Básico y queda un laboratorio estándar.
+   - Segunda estación (dos libras): pierde el Defecto Básico y queda un laboratorio estándar. La puede hacer otro personaje, no solo quien
+     lo empezó: el laboratorio sigue siendo de quien era (o libre).
    Como las mejoras (mejoralab.js), una estación que no ha pasado espera (monPend) y se aplica al pasarla. */
 import { h } from '../base.js';
 import { S, SEASONS } from './state.js';
 import { dbWrite, field, inp, localPut, sel, stamp } from './core.js';
-import { calc, curSeason, entriesOf, habLevel, labDe, numv, skey } from './rules.js';
+import { calc, curSeason, habLevel, labDe, numv, skey } from './rules.js';
 import { labCalc, labData, PTS } from './laboratory.js';
 import { LAB_ESTANDAR, LAB_PERFEC } from './laboratoriolibro.js';
 import { invitadoEn } from './visitas.js';
@@ -55,16 +56,30 @@ function montaBox(d, pj, pjId, origId, c) {
   // (what is set up in another covenant is not paid by the saga's unless it is ticked)
   const paga = al => (d.serv ? !d.serv.pg : m.paga == null ? !al : !!m.paga);   // (a service is paid by the covenant chosen in it: servicio.js)
   const tm = habLevel(c, 'Teoría Mágica'), perf = Math.min(0, tm - 3);
-  /* el laboratorio a medias: el suyo con el Defecto Básico, o el que empezó en una estación anterior que aún espera */
+  /* los laboratorios a medias que puede terminar, primero el suyo: los que tienen el Defecto Básico y los que alguien empezó en una estación
+     anterior que aún espera. Fuera, los que ya termina otra estación y los de otra alianza que no lo invita.
+     [{ lab, n, al, alN, e: la estación en que se empezó, mio, dueno }] */
   const aMedias = () => {
-    if (prev && prev.fase === 2) return { lab: prev.lab, n: prev.n, al: prev.al, alN: prev.alN };
-    const hasta = skey(numv(d.anio), numv(d.est)), mias = entriesOf(pjId).filter(e => e._id !== origId && e.mon);
-    const e1 = mias.filter(e => e.mon.fase === 1 && skey(Number(e.anio), Number(e.est)) < hasta && !mias.some(x => x.mon.fase === 2 && x.mon.lab === e.mon.lab) && (e.monPend || tieneBasico(S.lab[e.mon.lab])))
-      .sort((a, b) => skey(Number(b.anio), Number(b.est)) - skey(Number(a.anio), Number(a.est)))[0];
-    if (e1) return { lab: e1.mon.lab, n: (S.lab[e1.mon.lab] || {}).n || e1.mon.n, al: e1.mon.al, alN: e1.mon.alN, e: e1 };
-    const L = labDe(pjId);
-    return L && tieneBasico(L) && !(prev && prev.lab === L._id) && !mias.some(x => x.mon.lab === L._id) ? { lab: L._id, n: L.n } : null;
+    const hasta = skey(numv(d.anio), numv(d.est)), cuando = e => skey(Number(e.anio), Number(e.est)), out = [];
+    const E = Object.keys(S.av || {}).filter(k => k !== origId && S.av[k] && S.av[k].mon && S.pj[S.av[k].pj]).map(k => S.av[k]);
+    const fin = new Set(E.filter(e => e.mon.fase === 2).map(e => e.mon.lab)), ini = new Map(E.filter(e => e.mon.fase === 1).map(e => [e.mon.lab, e]));
+    // a free laboratory that is on another covenant's sheet is over there
+    const enAl = k => Object.keys(S.al || {}).find(a => ((((S.al[a] || {}).rec || {}).pc) || []).some(r => r && r[3] === 'lab:' + k)) || '';
+    if (prev && prev.fase === 2) { const L = (S.lab || {})[prev.lab] || {}; out.push({ lab: prev.lab, n: L.n || prev.n, al: prev.al, alN: prev.alN, e: ini.get(prev.lab), dueno: L.dueno || '', mio: true }); }
+    new Set([...ini.keys()].concat(Object.keys(S.lab || {}))).forEach(k => {
+      const L = (S.lab || {})[k], e = ini.get(k);
+      if (fin.has(k) || out.some(x => x.lab === k) || (prev && prev.lab === k) || (e && cuando(e) >= hasta) || !(tieneBasico(L) || (e && e.monPend))) return;
+      const dueno = L ? L.dueno || '' : e && !deNadie(e.mon) ? e.pj : '', al = (e && e.mon.al) || (dueno ? '' : enAl(k)), mio = dueno === pjId || !!(e && e.pj === pjId);
+      if (al && !mio && !(alli && alli.id === al)) return;
+      out.push({ lab: k, n: (L && L.n) || (e && e.mon.n) || 'Laboratorio', al: al, alN: al ? (S.al[al] || {}).n || (e && e.mon.alN) : '', e: e, dueno: dueno, mio: mio });
+    });
+    return out.sort((a, b) => b.mio - a.mio || (b.e ? cuando(b.e) : 0) - (a.e ? cuando(a.e) : 0));
   };
+  // the one chosen to be finished; until one is, his own (another's has to be picked)
+  const elegido = L => L.find(x => x.lab === m.lab) || L.find(x => x.mio) || null;
+  const nomPj = id => (S.pj[id] || {}).nombre || 'otro personaje';
+  // whose it is and who began it, when it is not all his
+  const deQuien = x => [x.dueno && x.dueno !== pjId ? 'es de ' + nomPj(x.dueno) : !x.dueno ? 'está libre' + (x.al ? ' en ' + x.alN : '') : '', x.e && x.e.pj !== pjId ? 'lo empezó ' + nomPj(x.e.pj) + ' en ' + nombreEst(x.e) : ''].filter(Boolean).join('; ');
   const faltan = D => -perf - m.def.reduce((s, n) => s + (PTS[(D.vd.find(v => v.n === n) || {}).valor] || 0), 0);
   function draw() {
     box.innerHTML = '';
@@ -72,11 +87,11 @@ function montaBox(d, pj, pjId, origId, c) {
     if (box.hidden) return;
     const D = labData();
     if (!D) { box.appendChild(h('p', { class: 'note', text: 'Cargando las reglas del laboratorio…' })); setTimeout(draw, 400); return; }
-    const med = aMedias(), kids = [];
+    const L2 = aMedias(), med = elegido(L2), kids = [];
     if (!m.fase) m.fase = med ? 2 : 1;
     if (m.fase === 2 && !med) m.fase = 1;
-    if (med) kids.push(h('div', { class: 'fuente-box' }, h('div', { class: 'fld', role: 'radiogroup', 'aria-label': 'Qué estación de trabajo es' }, [[2, 'Terminar «' + med.n + '»: segunda estación'], [1, 'Empezar otro laboratorio: primera estación']].map(([v, t]) =>
-      h('label', { class: 'chk' }, [h('input', { type: 'radio', name: 'mon-fase', value: v, checked: m.fase === v ? true : null, onchange: () => { m.fase = v; draw(); } }), h('span', { text: t })])))));
+    if (L2.length) kids.push(h('div', { class: 'fuente-box' }, h('div', { class: 'fld', role: 'radiogroup', 'aria-label': 'Qué estación de trabajo es' }, L2.map(x => [2, 'Terminar «' + x.n + '»: segunda estación' + (deQuien(x) ? ' (' + deQuien(x) + ')' : ''), x.lab]).concat([[1, 'Empezar otro laboratorio: primera estación', '']]).map(([v, t, lab]) =>
+      h('label', { class: 'chk' }, [h('input', { type: 'radio', name: 'mon-fase', value: lab || v, checked: m.fase === v && (v === 1 || med.lab === lab) ? true : null, onchange: () => { m.fase = v; m.lab = lab; draw(); } }), h('span', { text: t })])))));
     if (m.fase === 1) {
       const des = destino();
       if (d.serv) kids.push(h('p', { class: 'note', text: 'Lo monta al servicio de ' + d.serv.n + ': queda libre en esa alianza, sin asignarlo a ' + (pj.nombre || 'este magus') + '.' }));
@@ -98,7 +113,7 @@ function montaBox(d, pj, pjId, origId, c) {
     else kids.push(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: paga(m.fase === 2 ? med.al : destino().al) ? true : null, onchange: ev => { m.paga = ev.target.checked; } }), h('span', { text: (alli || (med && med.al) ? 'Lo paga vuestra alianza: ' : 'Lo paga la alianza: ') + LIBRAS[m.fase] + ' libras de la Tesorería (si la saga lleva contabilidad)' })]));
     if (!(tm > 0)) kids.push(h('ul', { class: 'lab-warn' }, h('li', { text: 'Para montar un laboratorio hace falta tener Teoría Mágica.' })));
     else kids.push(h('p', { class: 'lab-ok', text: m.fase === 1 ? 'Al terminar la estación: un laboratorio que funciona, con el Defecto Básico (−3 Calidad General). Con una segunda estación y 2 libras más, lo pierde.'
-      : 'Al terminar la estación: «' + med.n + '» pierde el Defecto Básico' + (med.e && med.e.monPend ? ' (lo empieza en ' + nombreEst(med.e) + ')' : '') + '.' }));
+      : 'Al terminar la estación: «' + med.n + '» pierde el Defecto Básico' + (med.e && med.e.monPend ? ' (' + (med.e.pj === pjId ? 'lo empieza' : nomPj(med.e.pj) + ' lo empieza') + ' en ' + nombreEst(med.e) + ')' : '') + (med.dueno === pjId ? '.' : med.dueno ? ' y sigue siendo de ' + nomPj(med.dueno) + '.' : ' y sigue libre' + (med.al ? ' en ' + med.alN : ' en la alianza') + '.') }));
     kids.push(h('details', {}, [h('summary', { text: 'El laboratorio Hermético estándar («Alianzas», págs. 143 y 147)' })].concat(LAB_ESTANDAR.slice(1, 3).concat(LAB_PERFEC.slice(0, 1)).map(t => h('p', { class: 'fh', text: t })))));
     box.replaceChildren(...kids);
   }
@@ -108,7 +123,7 @@ function montaBox(d, pj, pjId, origId, c) {
     if (!D) return { error: 'Cargando las reglas del laboratorio… vuelve a pulsar en un momento.' };
     if (!(tm > 0)) return { error: (pj.nombre || 'Este magus') + ' no tiene Teoría Mágica: no puede montar un laboratorio.' };
     if (m.fase === 2) {
-      const med = aMedias();
+      const med = elegido(aMedias());
       if (!med) return { error: 'No hay ningún laboratorio a medias que terminar.' };
       return { mon: Object.assign({ fase: 2, lab: med.lab, n: med.n, libras: LIBRAS[2], paga: paga(med.al) }, med.al ? { al: med.al, alN: med.alN } : {}) };
     }

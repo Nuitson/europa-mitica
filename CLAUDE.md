@@ -7,7 +7,7 @@ Seguir siempre estas normas. Detalles de la web en `README.md`.
 - Se trabaja y se prueba en local (<http://localhost:8080>), en la rama **`desarrollo`**. Antes de empezar, comprueba que estás en ella y ponte al día (`git pull`).
 - **Nadie hace commit (ni push) sin orden expresa del usuario.** Nada de commits automáticos al terminar un cambio: se deja sin commitear y se espera a que el usuario diga «commitea». Una orden vale solo para ese commit, no para los siguientes.
 - Con esa orden, el commit y el push van a `desarrollo`. Eso no toca la web.
-- **La web (<https://conciliodearazas.com>) solo se actualiza cuando Nuitson lo pide** («súbelo a la web»). Entonces `desarrollo` se pasa a `main` (`git merge --ff-only desarrollo`), se sube `main` y Plesk publica solo en unos segundos. Comprueba que la web sirve la versión nueva y vuelve a `desarrollo`.
+- **La web (<https://conciliodearazas.com>) solo se actualiza cuando Nuitson o Trullenque lo piden** («súbelo a la web»). Entonces `desarrollo` se pasa a `main` (`git merge --ff-only desarrollo`), se sube `main` y Plesk publica solo en unos segundos. Comprueba que la web sirve la versión nueva y vuelve a `desarrollo`.
 - Nunca se sube nada a `main` sin esa petición: todo lo que entra en `main` se publica.
 
 ## Fork (el programa) y deshacer versiones

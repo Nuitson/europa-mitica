@@ -2970,11 +2970,6 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .cov-aliadas { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .cov-aliadas select { max-width: 18em; }
 
-/* Tabla de experiencia dentro del reparto de la estación: lo que sube con este reparto, resaltado */
-.tpx { margin-top: 12px; }
-.tpx .tpx-mas .hg-lv, .tpx .tpx-mas .hg-fa { border-color: var(--gold, #b8860b); }
-.tpx .tpx-mas .hg-nt, .tpx .tpx-mas .an { font-weight: 600; }
-
 /* La tarjeta de un libro (saga/tarjetalibro.js): horizontal, con su portada (una imagen, o un libro dibujado con el color del Arte) a la izquierda.
    En las listas de la biblioteca, bajo los selectores de libro y en su ventana */
 .bk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 14px; margin: 12px 0; }
@@ -2998,6 +2993,19 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .bk-rank { font: 700 10px/1 var(--f-body, inherit); letter-spacing: .07em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; color: #fff; background: color-mix(in srgb, var(--a) 80%, #000); }
 .bk-eye { font: 700 11px/1.2 var(--f-body, inherit); letter-spacing: .08em; text-transform: uppercase; color: var(--blood-ink, var(--blood)); }
 .bk-q { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font: 600 12px/1 var(--f-body, inherit); color: var(--ink-2); padding: 3px 8px; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--rule); }
+.bk-q + .bk-q { margin-left: 0; }
+/* lo que una summa sube hasta su nivel, y los PX que se pierden (topeSumma) */
+.ts { display: grid; gap: 7px; max-width: 720px; padding: 12px 14px; background: var(--card); border: 1px solid var(--rule-2); border-left: 4px solid var(--pos); border-radius: 10px; }
+.ts.mal { border-left-color: var(--gold); }
+.ts-t { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font: 400 16px/1.2 var(--f-body); color: var(--ink-2); }
+.ts-t b { font: 600 19px/1.2 var(--f-body); color: var(--ink); }
+.ts-b { position: relative; height: 10px; border-radius: 99px; overflow: hidden; background: var(--rule); }
+.ts-b i { position: absolute; inset: 0 auto 0 0; }
+.ts-b1 { background: var(--ink-3); }
+.ts-b2 { background: var(--pos); }
+.ts p { margin: 0; font: 400 15.5px/1.35 var(--f-body); color: var(--ink-2); }
+.ts .ts-r { font-weight: 600; font-size: 17px; color: var(--pos); }
+.ts.mal .ts-r { color: var(--gold); }
 .bk-mark { font: 700 10px/1 var(--f-body, inherit); letter-spacing: .06em; padding: 3px 6px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); border: 1px solid var(--rule); }
 .bk-mark.mal { color: var(--gold); border-color: var(--gold); }
 .bk-title { margin: 0; font: 600 17px/1.25 var(--f-head, inherit); color: var(--ink); }
@@ -3046,23 +3054,8 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .bk-filtros select { width: auto; flex: 1 1 13em; max-width: 100%; margin: 0; }
 .rep-row.fija input[readonly] { background: var(--paper-2); color: var(--ink-2); }
 
-/* Tabla de experiencia al lado del reparto: el reparto a la izquierda, la tabla a la derecha; cada Arte y Habilidad se pulsa y se sombrea */
+/* una ventana más ancha (la tarjeta de un libro) */
 .modal-card.ancho { width: min(1280px, 100%); }
-.rep-wrap.rep-dos { display: grid; grid-template-columns: minmax(340px, 420px) minmax(0, 1fr); gap: 4px 24px; align-items: start; }
-.rep-wrap.rep-dos .rep-izq { position: sticky; top: 0; }
-.rep-wrap.rep-dos .tpx { margin-top: 0; }
-.tpx .arow[role=button], .tpx .hg-row[role=button] { cursor: pointer; border-radius: 6px; }
-.tpx .arow[role=button]:hover, .tpx .hg-row[role=button]:hover { background: color-mix(in srgb, var(--gold, #b8860b) 10%, transparent); }
-.tpx .tpx-sel { background: color-mix(in srgb, var(--gold, #b8860b) 22%, var(--card, #fff)); box-shadow: inset 3px 0 0 var(--gold, #b8860b); }
-@media (max-width: 900px) { .rep-wrap.rep-dos { grid-template-columns: 1fr; } .rep-wrap.rep-dos .rep-izq { position: static; } .modal-card.ancho { width: 100%; } }
-/* con la tabla abierta, el reparto va a la izquierda de la pantalla y la tabla ocupa el resto, repartida como en «Editar ficha»
-   (Técnicas y Formas lado a lado, las Habilidades en columnas); lo demás de la ventana sigue centrado */
-.modal.pleno .modal-card.ancho .modal-b { padding-left: 24px; padding-right: 24px; }
-.modal.pleno .modal-card.ancho .modal-b > :not(.rep-wrap) { max-width: 980px; margin-left: auto; margin-right: auto; }
-.modal.pleno .modal-card.ancho .modal-b > .rep-wrap:not(.rep-dos) { max-width: 980px; margin-left: auto; margin-right: auto; }
-.tpx .arts-in { grid-template-columns: repeat(auto-fill, minmax(326px, 430px)); }
-.tpx .hab-grid { columns: 5 210px; }
-@media (max-width: 760px) { .tpx .arts-in { grid-template-columns: 1fr; } }
 
 /* contador de Puntos de Construcción y chequeo de viabilidad de una alianza (alianzaviabilidad.js) */
 .cov-viab { display: grid; gap: 14px; margin: 10px 0 16px; padding: 14px 16px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); }
@@ -3217,7 +3210,23 @@ html.embed .main { padding-top: 16px; }
 /* estudio con vis: la fórmula de los PX */
 .vis-formula { margin: .4em 0; padding: .45em .7em; border-left: 3px solid var(--gold); background: color-mix(in srgb, var(--gold) 8%, transparent); font-variant-numeric: tabular-nums; }
 .vis-formula:empty { display: none; }
-.lab-filtros { margin-bottom: .3em; }
+.lab-filtros { display: grid; gap: 10px; margin-bottom: .3em; }
+.lab-filtros input[type=number] { max-width: 180px; }
+/* los hechizos de las listas de la estación (hechizotip.js): los botones de Técnica y Forma, sus símbolos y la descripción al pasar el ratón */
+.art-fila { display: flex; flex-wrap: wrap; gap: 6px; }
+.art.fil-b { min-height: 34px; padding: 6px 11px; gap: 6px; font-size: 13px; border-radius: 99px; cursor: pointer; }
+.art.fil-b:hover { border-color: var(--a); background: color-mix(in srgb, var(--a) 22%, var(--card)); }
+.art.fil-b[aria-pressed="true"] { background: var(--a); border-color: var(--a); color: var(--card); }
+.art.fil-b[aria-pressed="true"]::before { background: var(--card); }
+.hz-n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.hz-artes { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.hz-pop { position: fixed; z-index: 90; width: max-content; max-width: min(460px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: hidden; padding: 12px 14px; pointer-events: none; background: var(--card); color: var(--ink); border: 1px solid var(--rule-2); border-radius: 10px; box-shadow: 0 6px 24px rgb(0 0 0 / .25); font: 400 15.5px/1.4 var(--f-body); }
+.hz-pop.larga { max-width: min(720px, calc(100vw - 16px)); font-size: 14.5px; line-height: 1.35; }
+.hz-pop[hidden] { display: none; }
+.hz-pop > b { display: block; font: 400 20px/1.2 var(--f-head); }
+.hz-pop-h { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; margin: 6px 0; }
+.hz-pop-r { font-style: italic; color: var(--ink-2); }
+.hz-pop p { margin: 6px 0 0; }
 /* «Efectos en juego»: los hechizos plegados (Mejoras permanentes, Hechizos temporales) */
 .ef-plegado { margin: 6px 0; }
 .ef-plegado > summary { cursor: pointer; font: 600 14px/1.4 var(--f-ui); letter-spacing: .03em; color: var(--ink-2); }
@@ -3827,3 +3836,86 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 .act-res::first-letter { text-transform: uppercase; }
 .act-falta { background: none; border: 0; padding: 2px 0; text-align: left; cursor: pointer; font: 400 15px/1.35 var(--f-body); color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 700px) { .act-pie { order: -1; flex-basis: 100%; } .act-gr { grid-template-columns: minmax(0, 1fr); } .act-t { min-height: 0; } .act-cab h3 { font-size: 23px; } .modal-h:has(.act-otra) { flex-wrap: wrap; } .modal-h:has(.act-otra) h2 { order: -2; flex: 1 1 calc(100% - 60px); } .modal-h:has(.act-otra) .x { order: -1; } }
+
+/* elegir a qué van los PX del reparto (eligerasgo.js): la fila lleva un botón que abre la ventana con las tarjetas */
+.rep-ras { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 42px; padding: 7px 11px; text-align: left; cursor: pointer; font: 400 17px/1.2 var(--f-body); color: var(--ink); background: var(--card); border: 1px solid var(--rule-2); border-left: 4px solid var(--a, var(--rule-2)); border-radius: 8px; }
+.rep-ras > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rep-ras > small { flex: none; font: 500 11px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--blood-ink); }
+.rep-ras.vacio > span { color: var(--ink-3); }
+.rep-ras:hover:not(:disabled) { border-color: var(--blood); }
+.rep-ras:disabled { cursor: default; background: var(--paper-2); color: var(--ink-2); }
+.modal.er .modal-card { width: min(1120px, 100%); height: min(900px, 100%); }
+.modal.er .modal-b { flex: 1; min-height: 0; padding-top: 0; }
+.modal.er [hidden] { display: none; }
+.er-top { position: sticky; top: 0; z-index: 2; display: grid; gap: 8px; padding: 14px 0 8px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.er-l1 { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.er-q { flex: 1 1 260px; }
+.fx .er-q input[type="search"]:not([type=checkbox]):not([type=file]) { width: 100%; padding-left: 34px; }
+.er-px { display: flex; align-items: center; gap: 6px; font: 500 12px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.fx .er-px input[type=number] { width: 74px; }
+.fx .er-l1 > select { width: auto; flex: 0 1 230px; }
+.er-fila { display: flex; flex-wrap: wrap; gap: 6px; }
+.er-fila .seg small { margin-left: 6px; font: inherit; opacity: .7; }
+.er-fila .seg:disabled { opacity: .5; cursor: not-allowed; }
+.er-cats .seg { padding: 6px 10px; font-size: 11.5px; }
+.er-top .fh { margin: 0; }
+.er-caja { display: grid; gap: 18px; }
+.er-g h3 { margin: 0 0 8px; font: 500 13px/1.2 var(--f-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+.er-g h3 small { margin-left: 7px; font: inherit; color: var(--ink-3); }
+.er-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.er-t { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 11px; align-items: center; padding: 9px 12px 9px 9px; text-align: left; cursor: pointer; background: var(--card); border: 1px solid var(--rule-2); border-left: 4px solid var(--a, var(--ink-3)); border-radius: 10px; }
+.er-t:hover { border-color: var(--a, var(--blood)); box-shadow: var(--shadow); }
+.er-t.on { background: color-mix(in srgb, var(--gold) 14%, var(--card)); outline: 2px solid var(--gold); outline-offset: -2px; }
+.er-t.cero { background: transparent; }
+.er-lv { display: grid; place-content: center; justify-items: center; gap: 3px; min-height: 48px; border-radius: 8px; background: color-mix(in srgb, var(--a, var(--ink-3)) 13%, var(--card)); }
+.er-lv b { font: 600 23px/1 var(--f-body); font-variant-numeric: tabular-nums lining-nums; color: var(--a, var(--ink)); }
+.er-lv i { font: 600 14px/1 var(--f-body); font-variant-numeric: tabular-nums lining-nums; color: var(--pos); }
+.er-t.cero .er-lv b { color: var(--ink-3); font-weight: 400; }
+.er-c { display: grid; gap: 4px; min-width: 0; }
+.er-n { font: 600 17px/1.15 var(--f-body); color: var(--ink); overflow-wrap: break-word; }
+.er-n em { margin-right: 6px; font: 500 12px/1 var(--f-ui); color: var(--a); }
+.er-t.cero .er-n { font-weight: 400; }
+.er-s { font: 400 14px/1.2 var(--f-body); color: var(--ink-2); }
+.er-b { position: relative; height: 6px; border-radius: 99px; overflow: hidden; background: var(--rule); }
+.er-b i { position: absolute; inset: 0 auto 0 0; }
+.er-b1 { background: var(--a, var(--ink-3)); }
+.er-b2 { background: var(--pos); }
+.er-f { font: 400 13.5px/1.2 var(--f-body); color: var(--ink-2); }
+.er-t.sube .er-f { color: var(--pos); }
+.er-m { display: flex; flex-wrap: wrap; gap: 4px; }
+.er-m .vtag { margin: 0; }
+.er-nueva { display: grid; gap: 3px; padding: 12px 14px; text-align: left; cursor: pointer; background: transparent; border: 1px dashed var(--blood); border-radius: 10px; color: var(--ink-2); font: 400 15px/1.3 var(--f-body); }
+.er-nueva b { font-size: 17px; color: var(--blood-ink); }
+.er-nueva:hover { background: var(--blood-soft); }
+@media (max-width: 700px) {
+  .er-top { position: static; }
+  .er-grid { grid-template-columns: 1fr; }
+}
+
+/* Virtudes, Defectos y condiciones de la actividad de una estación (condiciones.js) */
+.cd-box { display: grid; gap: 8px; }
+.cd-box[hidden] { display: none; }
+.cd-h { margin: 4px 0 2px; font: 500 13px/1.2 var(--f-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+.cd { display: grid; gap: 7px; padding: 12px 14px; background: var(--card); border: 1px solid var(--rule-2); border-left: 4px solid var(--rule-2); border-radius: 10px; }
+.cd-falta, .cd-mano { border-left-color: var(--gold); }
+.cd-si { border-left-color: var(--pos); }
+.cd-no { background: transparent; }
+.cd p { margin: 0; font: 400 16px/1.4 var(--f-body); color: var(--ink); }
+.cd-t { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; }
+.cd-t b { font: 600 18px/1.2 var(--f-body); }
+.cd-t small { font: 400 14px/1.2 var(--f-body); color: var(--ink-3); }
+.cd-t .vtag { margin: 0 0 0 auto; }
+.cd .cd-pide { padding: 9px 12px; border-radius: 8px; background: var(--paper-2); }
+.cd summary { cursor: pointer; font: 400 15px/1.3 var(--f-body); color: var(--blood-ink); }
+.cd .cd-lib { margin-top: 6px; padding-left: 12px; border-left: 2px solid var(--rule-2); color: var(--ink-2); font-size: 15.5px; }
+.cd-tabla table { width: 100%; border-collapse: collapse; font: 400 15px/1.35 var(--f-body); }
+.cd-tabla th, .cd-tabla td { padding: 6px 9px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.cd-tabla th { font: 500 11.5px/1.2 var(--f-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.cd-tabla tr.on td { background: color-mix(in srgb, var(--gold) 18%, var(--card)); }
+.cd-tabla tr.on td:first-child { font-weight: 600; box-shadow: inset 3px 0 0 var(--gold); }
+.cd-tabla td:first-child { width: 5.5em; font-variant-numeric: tabular-nums lining-nums; }
+.cd .cd-tabla .fh { margin-top: 6px; font-size: 14px; color: var(--ink-3); }
+.cd-tabla td small:not(.vtag) { color: var(--ink-3); }
+.cd-req { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font: 400 16px/1.35 var(--f-body); }
+.cd-req .ok::before { content: "✓ "; color: var(--pos); font-weight: 600; }
+.cd-req .mal::before { content: "✗ "; color: var(--neg); font-weight: 600; }

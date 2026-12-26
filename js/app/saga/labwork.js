@@ -14,6 +14,7 @@ import { hechCat } from '../info.js';
 import { simple, tiraExtraordinaria } from './labasist.js';
 import { ininterrumpida } from './actosbase.js';
 import { anotaInformidad } from './informidad.js';
+import { chipsTefo, conDescripcion, filtroArtes, ocultaDescripcion } from './hechizotip.js';
 import { MEZCLA_TXT, artesMenores, barraNiveles, clave, matrizLab, mezclaArtes } from './matrizlab.js';
 
 const LAB_KIND = { 'Laboratorio: extraer vis': 'extraer', 'Laboratorio: aprender de textos': 'aprender', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: descifrar un texto': 'descifrar', 'Traducir textos de laboratorio': 'traducir' };
@@ -74,6 +75,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
   function textList(L, extra, pasa) {
     const list = h('div', { class: 'lab-list' });
     const draw = () => {
+      ocultaDescripcion();
       list.innerHTML = '';
       const q = norm(w.q);
       // the ticked ones first, then the rest that match the search
@@ -81,9 +83,9 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       if (!shown.length) list.appendChild(h('p', { class: 'fh', text: 'Ningún texto coincide con la búsqueda o los filtros.' }));
       shown.forEach(t => {
         const x = extra(t);
-        list.appendChild(h('label', { class: 'lab-it' + (x.length ? ' warn' : '') }, [
+        list.appendChild(conDescripcion(h('label', { class: 'lab-it' + (x.length ? ' warn' : '') }, [
           h('input', { type: 'checkbox', checked: w.textos.includes(t._id) ? true : null, onchange: ev => { w.textos = w.textos.filter(id => id !== t._id); if (ev.target.checked) w.textos.push(t._id); draw(); upd(); } }),
-          h('span', null, [h('b', { text: txLabel(t) }), h('small', { text: [t.cifra ? (ownNotes(pj, t) ? 'sus notas cifradas' : 'notas cifradas de ' + t.cifra) : (t.idioma || 'Latín'), t.autor, t.prop && t.prop !== t.autor ? 'de ' + t.prop : '', t.errores ? 'con errores deliberados' : ''].filter(Boolean).concat(x).join(' · ') })])]));
+          h('span', null, [h('span', { class: 'hz-n' }, [h('b', { text: t.n || 'Sin nombre' }), chipsTefo(t), h('span', { class: 'info-lv', text: 'nivel ' + (t.nivel || '?') })]), h('small', { text: [t.cifra ? (ownNotes(pj, t) ? 'sus notas cifradas' : 'notas cifradas de ' + t.cifra) : (t.idioma || 'Latín'), t.autor, t.prop && t.prop !== t.autor ? 'de ' + t.prop : '', t.errores ? 'con errores deliberados' : ''].filter(Boolean).concat(x).join(' · ') })])]), t));
       });
     };
     const q = h('input', { type: 'search', value: w.q, placeholder: 'Buscar por hechizo, arte (CrIg), autor…', 'aria-label': 'Buscar textos', autocomplete: 'off' });
@@ -110,9 +112,9 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     const cuentaFuera = () => { const n = nuevos.filter(t => !w.textos.includes(t._id) && (!w.fT || t.tec === w.fT) && (!w.fF || t.forma === w.fF) && (!numv(w.fN) || numv(t.nivel) <= numv(w.fN)) && !llega(t)).length; fueraTxt.textContent = n ? (w.todos ? n + (n === 1 ? ' texto está' : ' textos están') + ' por encima de su Total de Laboratorio (marcados).' : 'No salen ' + n + (n === 1 ? ' texto' : ' textos') + ' por encima de su Total de Laboratorio para esa Técnica y Forma.') : ''; fueraTxt.hidden = !n; };
     const reFiltra = () => { cuentaFuera(); redraw(); };
     alMod = reFiltra;
-    box.appendChild(h('div', { class: 'fld-row lab-filtros' }, [
-      field('Técnica', sel([['', 'Todas']].concat(ARTS_T.map(a => [a, a])), w.fT || '', v => { w.fT = v; reFiltra(); }, { 'aria-label': 'Filtrar por Técnica' })),
-      field('Forma', sel([['', 'Todas']].concat(ARTS_F.map(a => [a, a])), w.fF || '', v => { w.fF = v; reFiltra(); }, { 'aria-label': 'Filtrar por Forma' })),
+    box.appendChild(h('div', { class: 'lab-filtros' }, [
+      filtroArtes('Técnica', ARTS_T, w.fT || '', v => { w.fT = v; reFiltra(); }),
+      filtroArtes('Forma', ARTS_F, w.fF || '', v => { w.fF = v; reFiltra(); }),
       field('Nivel hasta', inp(w.fN || '', v => { w.fN = v; reFiltra(); }, { type: 'number', min: '1', step: '5', inputmode: 'numeric', placeholder: 'Cualquiera', 'aria-label': 'Nivel máximo' }))]));
     box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.todos ? true : null, onchange: ev => { w.todos = ev.target.checked; reFiltra(); } }), h('span', { text: 'Ver también los que no alcanza su Total de Laboratorio' })]));
     box.appendChild(fueraTxt);
@@ -121,6 +123,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     box.appendChild(modIn());
     box.appendChild(sum);
     upd = () => {
+      ocultaDescripcion();
       sum.innerHTML = '';
       const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
       if (!chosen.length) { sum.appendChild(h('p', { class: 'fh', text: 'Marca los textos de los que aprende esta estación.' })); return; }
@@ -140,7 +143,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       // what each text takes from the Lab Total, one after the other
       let resto = LT.total;
       sum.appendChild(barraNiveles(niv, LT.total, 'Niveles aprendidos sobre el Total de Laboratorio de ' + tefo(t0)));
-      sum.appendChild(h('ul', { class: 'lv-lista' }, chosen.map(t => { resto -= numv(t.nivel); return h('li', { class: resto < 0 ? 'mal' : null, text: txLabel(t) + ': −' + numv(t.nivel) + ' → quedan ' + resto }); })));
+      sum.appendChild(h('ul', { class: 'lv-lista' }, chosen.map(t => { resto -= numv(t.nivel); return conDescripcion(h('li', { class: resto < 0 ? 'mal' : null }, [h('span', { class: 'hz-n' }, [h('b', { text: t.n || 'Sin nombre' }), chipsTefo(t), h('span', { text: '−' + numv(t.nivel) + ' → quedan ' + resto })])]), t); })));
       const usado = new Map(); chosen.forEach(t => { const k = clave(t.tec, t.forma); usado.set(k, (usado.get(k) || 0) + numv(t.nivel)); });
       sum.appendChild(matrizLab(pj, base, pjId, { opts: { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos', 'Textos'] }, usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + pj.nombre }));
       sum.appendChild(aviso(av) || okLine('Aprende ' + chosen.map(t => t.n).join(', ') + ': pasa' + (chosen.length > 1 ? 'n' : '') + ' a la ficha y a «Agotado por» al guardar.'));
