@@ -9,7 +9,7 @@ import { sirve } from './servicio.js';
 import { ACT_OCULTOS, ACT_TIPOS, KEYP } from './state.js';
 import { actoAlcance, actoDe, actoSigue } from './actosregla.js';
 import { libroDeRegla } from './reglasoficiales.js';
-import { ayudaTxt } from './library.js';
+import { ayudaTxt, textosDesc } from './library.js';
 import { abLvl, artLvl, clone, entriesOf, labDe, numv, reservaVis, sagaAura, skey, sname, traitLevel } from './rules.js';
 
 const esLab = t => /^Laboratorio|^Traducir textos de laboratorio/.test(t || '');
@@ -79,7 +79,7 @@ function situacion(x) {
     'Laboratorio: inventar un hechizo': { hay: T.proyectos ? n_(T.proyectos, 'proyecto', 'proyectos') + ' a medias' : 'Uno nuevo' },
     'Laboratorio: ayudar a otro mago': { hay: T.trabajan.length ? 'En el laboratorio esta estación: ' + T.trabajan.slice(0, 3).join(' · ') + (T.trabajan.length > 3 ? ' y ' + (T.trabajan.length - 3) + ' más' : '') : 'En cualquier trabajo de laboratorio' },
     'Laboratorio: descifrar un texto': T.cifrados ? { hay: n_(T.cifrados, 'texto cifrado', 'textos cifrados') } : { no: 'No hay notas cifradas de otro mago por descifrar.' },
-    'Traducir textos de laboratorio': T.traducibles ? { hay: n_(T.traducibles, 'texto', 'textos') + ' por pasar al latín' } : { no: 'Todos los textos de la biblioteca están ya en latín.' },
+    'Traducir textos de laboratorio': T.traducibles ? { hay: n_(T.traducibles, 'texto', 'textos') + ' por pasar al latín' } : { no: 'Todos los textos de la biblioteca están ya en latín o tienen su versión en latín.' },
     'Laboratorio: mejorar el laboratorio': labDe(x.pjId) ? { hay: '«' + (labDe(x.pjId).n || 'Laboratorio') + '»' } : nInv ? { hay: n_(nInv, 'laboratorio', 'laboratorios') + ' en ' + inv.n } : { no: 'No tiene laboratorio asignado: créalo o elígelo en su pestaña Laboratorio.' },
     'Laboratorio: fijar una Conexión Arcana': { hay: x.serv && x.serv.pg ? 'Gasta un peón de Vim de ' + x.serv.pgN : 'Gasta un peón de Vim; hay ' + Math.max(0, numv(R.Vim)) },
     'Escribir un libro': A.escribe ? {} : { no: 'Hace falta 5 en un Arte o 2 en una Habilidad, y 5 en un idioma.' },
@@ -146,7 +146,7 @@ function seguirCon(x, anio, est) {
       que = ayudaTxt(l).replace(/^a/, 'A');
     }
   }
-  else if (t === 'Laboratorio: descifrar un texto') { if (u.lab && T.cifradosId.includes(u.lab.texto)) { p = { texto: u.lab.texto, reparto: expo }; que = u.lab.nombre; } }
+  else if (t === 'Laboratorio: descifrar un texto') { const y = textosDesc(u.lab).filter(z => T.cifradosId.includes(z.id)); if (y.length) { p = { textos: y.map(z => z.id), reparto: expo }; que = y.map(z => z.n + ': lleva ' + z.acumulado + ' de ' + z.nivel + ' puntos').join(', '); } }
   else if (t === 'Laboratorio: crear un objeto mágico') {
     const o = u.obj;
     if (o && !o.fin && o.proyecto && (!o.enc || o.enc === 'imbuido')) {
@@ -187,7 +187,7 @@ function resumenTxt(base, filas, o) {
     if (L.tipo === 'aprender') out.push('aprende ' + n_(L.textos.length, 'hechizo', 'hechizos'));
     if (L.tipo === 'inventar') out.push(L.fin ? 'termina «' + L.hechizo.n + '»' : '«' + L.hechizo.n + '»: ' + L.acumulado + ' de ' + L.hechizo.nivel + ' puntos');
     if (L.tipo === 'ayudar') out.push('ayuda ' + ayudaTxt(L));
-    if (L.tipo === 'descifrar') out.push(L.acumulado >= L.nivel ? 'lo descifra' : 'lleva ' + L.acumulado + ' de ' + L.nivel + ' puntos');
+    if (L.tipo === 'descifrar') { const D = textosDesc(L), x = D[0]; if (x) out.push(D.length > 1 ? 'descifra ' + D.length + ' textos' : x.acumulado >= x.nivel ? 'lo descifra' : 'lleva ' + x.acumulado + ' de ' + x.nivel + ' puntos'); }
     if (L.tipo === 'traducir') out.push('traduce ' + n_(L.textos.length, 'texto', 'textos'));
   }
   if (a.apr && a.apr.que === 'hech') out.push('aprende ' + n_(a.apr.hechizos.length, 'hechizo', 'hechizos'));

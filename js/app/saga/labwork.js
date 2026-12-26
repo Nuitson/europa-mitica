@@ -4,12 +4,11 @@
    Al guardar, lo aprendido o inventado pasa a la ficha (hechizos con est: la estación); lo que la estación hace en la
    biblioteca (agotar, traducir, el texto de lo inventado) lo calcula library.js a partir de ella. Borrar o cambiar la
    estación lo deshace. */
-import { selectorTextos } from './tarjetalibro.js';
 import { ARTS_F, ARTS_T, artOf, h, norm } from '../base.js';
 import { S, tkey } from './state.js';
 import { canWrite, clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv, pjCar, sagaAura, skey } from './rules.js';
 import { datalist, field, inp, localPut, pjsSorted, sel, stamp } from './core.js';
-import { cifrasDe, first, hasUsed, ownNotes, tefo, txLabel, txList, txProblems } from './library.js';
+import { cifrasDe, first, hasUsed, ownNotes, tefo, textosDesc, txLabel, txList, txProblems } from './library.js';
 import { hechCat } from '../info.js';
 import { simple, tiraExtraordinaria } from './labasist.js';
 import { ininterrumpida } from './actosbase.js';
@@ -47,7 +46,7 @@ const BLANK = () => ({ n: '', tec: '', forma: '', nivel: '', alc: '', dur: '', o
 function labPanel(pjId, pj, base, origId, pre, hasta) {
   const ex = origId ? S.av[origId] : null;
   const prev = ex && ex.lab ? clone(ex.lab) : null;
-  const w = { ayuda: null, textos: [], mod: '', proyecto: '', texto: '', hechizo: BLANK(), q: '' };
+  const w = { ayuda: null, textos: [], mod: '', proyecto: '', hechizo: BLANK(), q: '' };
   if (prev) {
     w.mod = prev.mod || '';
     w.foco = !!prev.foco;
@@ -55,14 +54,13 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     if (prev.tipo === 'aprender') w.textos = (prev.textos || []).slice();
     if (prev.tipo === 'traducir') w.textos = (prev.textos || []).map(x => x.id || x);
     if (prev.tipo === 'inventar') { w.proyecto = prev.proyecto || ''; w.hechizo = Object.assign(BLANK(), prev.hechizo || {}); }
-    if (prev.tipo === 'descifrar') w.texto = prev.texto || '';
+    if (prev.tipo === 'descifrar') w.textos = textosDesc(prev).map(x => x.id);
     if (prev.tipo === 'ayudar') w.ayuda = { maestro: prev.maestro || '', otro: prev.maestro ? '' : prev.autorTxt || '', que: prev.que || INVENTAR, obra: prev.obra || '', proyecto: prev.proyecto || '', n: (prev.hechizo || {}).n || (prev.que === OBJETO && prev.obra) || '', nivel: prev.nivel, alumno: !!prev.alumno, fin: !!prev.fin };
   } else if (pre) {
     // what an objective's proposal brings (objetivos.js, usa): its project, the spell to invent and the library text to learn it from
     if (pre.proyecto) w.proyecto = pre.proyecto;
     if (pre.hechizo) w.hechizo = Object.assign(BLANK(), pre.hechizo);
     if (Array.isArray(pre.textos)) w.textos = pre.textos.slice();
-    if (pre.texto) w.texto = pre.texto;
     if (pre.ayuda) w.ayuda = clone(pre.ayuda);
   }
   // the library as it was before this season
@@ -89,7 +87,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
 
   /* a searchable list of texts with a checkbox each; extra(t): the notes for one text */
   let redraw = () => {}, alMod = () => {};
-  function textList(L, extra, pasa) {
+  function textList(L, extra, pasa, neutro) {   // neutro: extra() only informs
     const list = h('div', { class: 'lab-list' });
     const draw = () => {
       ocultaDescripcion();
@@ -100,7 +98,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       if (!shown.length) list.appendChild(h('p', { class: 'fh', text: 'Ningún texto coincide con la búsqueda o los filtros.' }));
       shown.forEach(t => {
         const x = extra(t);
-        list.appendChild(conDescripcion(h('label', { class: 'lab-it' + (x.length ? ' warn' : '') }, [
+        list.appendChild(conDescripcion(h('label', { class: 'lab-it' + (x.length && !neutro ? ' warn' : '') }, [
           h('input', { type: 'checkbox', checked: w.textos.includes(t._id) ? true : null, onchange: ev => { w.textos = w.textos.filter(id => id !== t._id); if (ev.target.checked) w.textos.push(t._id); draw(); upd(); } }),
           h('span', null, [h('span', { class: 'hz-n' }, [h('b', { text: t.n || 'Sin nombre' }), chipsTefo(t), h('span', { class: 'info-lv', text: 'nivel ' + (t.nivel || '?') })]), h('small', { text: [t.cifra ? (ownNotes(pj, t) ? 'sus notas cifradas' : 'notas cifradas de ' + t.cifra) : (t.idioma || 'Latín'), t.autor, t.prop && t.prop !== t.autor ? 'de ' + t.prop : '', t.errores ? 'con errores deliberados' : ''].filter(Boolean).concat(x).join(' · ') })])]), t));
       });
@@ -350,30 +348,60 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     };
   }
 
-  /* ---- decipher another magus' notes: each season adds the Lab Total in the text's Technique and Form. It starts with as many
-     points as the highest level he already understands of that magus (ArM5 p. 162) */
-  const decAcc = id => others.reduce((s, e) => s + (e.lab && e.lab.tipo === 'descifrar' && e.lab.texto === id ? numv(e.lab.puntos) : 0), 0);
+  /* ---- decipher other magi's notes: the Lab Total in the texts' Technique and Form, as points towards the text's level. It starts with
+     as many points as the highest level he already understands of that magus (ArM5 p. 162). One text takes the whole Lab Total and may need
+     several seasons; several in one season (same Technique and Form) have to fit in it with what each one still lacks (ArM5, «Actividades
+     Múltiples de Laboratorio») */
+  const decAcc = id => others.reduce((s, e) => s + textosDesc(e.lab).reduce((n, x) => n + (x.id === id ? numv(x.puntos) : 0), 0), 0);
   const partida = t => Math.min(cif[first(t.cifra)] || 0, numv(t.nivel));
+  const llevaDesc = t => partida(t) + decAcc(t._id), faltaDesc = t => Math.max(0, numv(t.nivel) - llevaDesc(t));
+  const porDescifrar = t => !!t.cifra && !ownNotes(pj, t) && (cif[first(t.cifra)] || 0) < numv(t.nivel);
+  const mismasArtes = (a, b) => artOf(a.tec) === artOf(b.tec) && artOf(a.forma) === artOf(b.forma);
+  const ltDesc = t => labTotal(pj, base, t.tec, t.forma, { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Textos'] });
+  // the ticked texts, with the points each one gets this season
+  function descifra() {
+    const chosen = w.textos.map(id => byId.get(id)).filter(t => t && (porDescifrar(t) || antes.has(t._id)));
+    if (!chosen.length) return null;
+    const LT = ltDesc(chosen[0]), gasta = chosen.reduce((s, t) => s + faltaDesc(t), 0), av = [];
+    if (chosen.some(t => !mismasArtes(t, chosen[0]))) av.push('En una estación solo se descifran juntos textos de la misma Técnica y Forma.');
+    else if (chosen.length > 1 && gasta > LT.total) av.push('Entre todos les faltan ' + gasta + ' puntos y el Total de Laboratorio es ' + LT.total + ': no le da para todos. Quita alguno, o deja solo uno para descifrarlo en varias estaciones.');
+    return { LT: LT, gasta: gasta, av: av, L: chosen.map(t => { const pts = chosen.length > 1 ? faltaDesc(t) : Math.max(0, LT.total); return { t: t, puntos: pts, acc: llevaDesc(t) + pts }; }) };
+  }
+  const antes = new Set(textosDesc(prev).map(x => x.id));   // (the ones of the season being edited)
   function drawDescifrar() {
-    const L = lib.filter(t => t._id === w.texto || (t.cifra && !ownNotes(pj, t) && (cif[first(t.cifra)] || 0) < numv(t.nivel)));
+    const L = lib.filter(t => antes.has(t._id) || porDescifrar(t));
     if (!L.length) { box.appendChild(h('p', { class: 'note', text: 'No hay en la biblioteca notas cifradas de otro mago que le falte descifrar.' })); return; }
-    box.appendChild(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Notas cifradas que descifra' }), selectorTextos(L, w.texto || '', v => { w.texto = v; upd(); }, { rotulo: 'Elegir el texto', vacio: 'Elige el texto: verás su tarjeta.', titulo: 'Elige las notas que descifra' })]));
+    box.appendChild(h('span', { class: 'fl', text: 'Notas cifradas que descifra' }));
+    box.appendChild(h('p', { class: 'fh', text: 'Puede marcar varios textos si son de la misma Técnica y Forma y el Total de Laboratorio le da para todos.' }));
+    textList(L, t => { const n = llevaDesc(t); return n ? ['lleva ' + n + ' de ' + numv(t.nivel) + ' puntos'] : []; }, null, true).forEach(n => box.appendChild(n));
     box.appendChild(modIn());
     box.appendChild(sum);
     upd = () => {
-      sum.innerHTML = '';
-      const t = byId.get(w.texto);
-      if (!t) { sum.appendChild(h('p', { class: 'fh', text: 'Elige las notas cifradas que estudia.' })); return; }
-      const LT = labTotal(pj, base, t.tec, t.forma, { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Textos'] }), sal = partida(t), pts = decAcc(t._id), acc = sal + pts + LT.total, nivel = numv(t.nivel), de = [sal ? 'parte de ' + sal + ' por lo que ya entiende de sus notas' : '', pts ? 'llevaba ' + pts : ''].filter(Boolean).join('; ');
-      sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(t) + ': ' + labTxt(LT) + '. Acumula ' + acc + ' de ' + nivel + (de ? ' (' + de + ')' : '') + '.' }));
+      sum.innerHTML = ''; bloq = [];
+      const d = descifra();
+      if (!d) { sum.appendChild(h('p', { class: 'fh', text: 'Marca las notas cifradas que estudia.' })); return; }
+      const varios = d.L.length > 1;
+      sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(d.L[0].t) + ': ' + labTxt(d.LT) + '.' + (varios && !d.av.length ? ' Usa ' + d.gasta + '.' : '') }));
+      sum.appendChild(h('ul', { class: 'lv-lista' }, d.L.map(x => {
+        const sal = partida(x.t), pts = decAcc(x.t._id), de = [sal ? 'parte de ' + sal + ' por lo que ya entiende de sus notas' : '', pts ? 'llevaba ' + pts : ''].filter(Boolean).join('; ');
+        return conDescripcion(h('li', null, h('span', { class: 'hz-n' }, [h('b', { text: x.t.n || 'Sin nombre' }), chipsTefo(x.t), h('span', { text: (varios ? 'necesita ' + x.puntos + ' puntos para llegar a ' + numv(x.t.nivel) : 'acumula ' + x.acc + ' de ' + numv(x.t.nivel)) + (de ? ' (' + de + ')' : '') })])), x.t);
+      })));
+      const mal = aviso(d.av);
+      if (mal) { sum.appendChild(mal); return; }
       // (a forecast: he understands nothing new until the season is saved and passes)
-      const ya = cif[first(t.cifra)] || 0;
-      sum.appendChild(okLine(ya >= nivel ? 'Ya entiende las notas de ' + t.cifra + ' hasta nivel ' + ya + '.' : acc >= nivel ? 'Con esta estación lo descifra: cuando pase, entenderá las notas de ' + t.cifra + ' hasta nivel ' + nivel + '. Ahora ' + (ya ? 'solo las entiende hasta nivel ' + ya : 'todavía no las entiende') + '.' : 'Con esta estación no lo descifra: le faltarán ' + (nivel - acc) + ' puntos y necesita más estaciones.'));
-      sum.appendChild(h('p', { class: 'fh', text: 'Descifrar un texto no lo pasa al latín: en la biblioteca sigue cifrado hasta que alguien lo traduzca con «Traducir textos de laboratorio».' }));
+      const M = new Map();
+      d.L.filter(x => x.acc >= numv(x.t.nivel)).forEach(x => { const a = first(x.t.cifra), y = M.get(a) || { n: x.t.cifra, nivel: 0 }; y.nivel = Math.max(y.nivel, numv(x.t.nivel)); M.set(a, y); });
+      if (!M.size) { const x = d.L[0]; sum.appendChild(okLine('Con esta estación no lo descifra: le faltarán ' + (numv(x.t.nivel) - x.acc) + ' puntos y necesita más estaciones.')); }
+      [...M].forEach(([a, y]) => {
+        const ya = cif[a] || 0;
+        sum.appendChild(okLine(ya >= y.nivel ? 'Ya entiende las notas de ' + y.n + ' hasta nivel ' + ya + '.' : 'Con esta estación ' + (varios ? 'los' : 'lo') + ' descifra: cuando pase, entenderá las notas de ' + y.n + ' hasta nivel ' + y.nivel + '. Ahora ' + (ya ? 'solo las entiende hasta nivel ' + ya : 'todavía no las entiende') + '.'));
+      });
+      sum.appendChild(h('p', { class: 'fh', text: 'Descifrar un texto no lo pasa al latín. Para tener una versión que lea cualquier mago, alguien que lo entienda tiene que usar «Traducir textos de laboratorio»: crea un texto nuevo en latín y el original se queda como está.' }));
     };
   }
 
   /* ---- translate into Latin: Latin × 20 levels a season; another magus' notes need his cipher first */
+  const porTraducir = t => !t.traducido && (!!t.cifra || tkey(t.idioma || 'Latín') !== 'latin');   // (once translated, its Latin version is another text)
   function trProblems(t) {
     const out = [];
     if (t.cifra && !ownNotes(pj, t) && (cif[first(t.cifra)] || 0) < numv(t.nivel)) out.push('antes hay que descifrar las notas de ' + t.cifra);
@@ -381,22 +409,24 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     if (!t.cifra && tkey(idi) !== 'latin' && habLevel(base, idi) < 4) out.push('pide 4 en ' + idi + ' (tiene ' + habLevel(base, idi) + ')');
     return out;
   }
+  const suyos = new Set(prev && prev.tipo === 'traducir' ? w.textos : []);   // (the ones of the season being edited)
+  const traduce = () => w.textos.map(id => byId.get(id)).filter(t => t && (suyos.has(t._id) || porTraducir(t)));
   function drawTraducir() {
-    const L = lib.filter(t => w.textos.includes(t._id) || t.cifra || tkey(t.idioma || 'Latín') !== 'latin');
-    if (!L.length) { box.appendChild(h('p', { class: 'note', text: 'Todos los textos de la biblioteca están ya en latín.' })); return; }
-    box.appendChild(h('span', { class: 'fl', text: 'Textos que pasa al latín' }));
+    const L = lib.filter(t => suyos.has(t._id) || porTraducir(t));
+    if (!L.length) { box.appendChild(h('p', { class: 'note', text: 'Todos los textos de la biblioteca están ya en latín o tienen su versión en latín.' })); return; }
+    box.appendChild(h('span', { class: 'fl', text: 'Textos que traduce al latín' }));
     textList(L, trProblems).forEach(n => box.appendChild(n));
     box.appendChild(sum);
     upd = () => {
-      sum.innerHTML = '';
-      const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
+      sum.innerHTML = ''; bloq = [];
+      const chosen = traduce();
       const cap = habLevel(base, 'Latín') * POR_LATIN;
       if (!chosen.length) { sum.appendChild(h('p', { class: 'fh', text: 'Marca los textos que traduce. Le caben ' + cap + ' niveles esta estación (Latín × ' + POR_LATIN + ').' })); return; }
       const niv = chosen.reduce((s, t) => s + numv(t.nivel), 0), av = [];
       if (niv > cap) av.push('Los niveles suman ' + niv + ' y le caben ' + cap + ' (Latín × ' + POR_LATIN + ').');
       chosen.forEach(t => { const p = trProblems(t); if (p.length) av.push(txLabel(t) + ': ' + p.join('; ') + '.'); });
       sum.appendChild(h('p', { class: 'fh', text: 'Niveles: ' + niv + ' de ' + cap + '.' }));
-      sum.appendChild(aviso(av) || okLine('Al guardar, ' + (chosen.length === 1 ? 'el texto queda' : 'los ' + chosen.length + ' textos quedan') + ' en latín en la biblioteca, legibles para cualquier mago.'));
+      sum.appendChild(aviso(av) || okLine('Cuando pase la estación, la biblioteca tendrá ' + (chosen.length === 1 ? 'un texto nuevo en latín, que podrá leer cualquier mago que sepa latín. El original se queda como está.' : chosen.length + ' textos nuevos en latín, que podrá leer cualquier mago que sepa latín. Los originales se quedan como están.')));
     };
   }
 
@@ -451,23 +481,24 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     }
     if (kind === 'ayudar') { const r = ayudaLab(); return r.error ? r : { lab: r.lab, add: [] }; }
     if (kind === 'descifrar') {
-      const t = byId.get(w.texto);
-      if (!t) return { error: 'Elige las notas cifradas que descifra.' };
-      const LT = labTotal(pj, base, t.tec, t.forma, { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Textos'] }), acc = partida(t) + decAcc(t._id) + LT.total;
-      return { lab: { tipo: kind, texto: t._id, nombre: txLabel(t), nivel: numv(t.nivel), autor: first(t.cifra), autorTxt: t.cifra, tec: t.tec, forma: t.forma, total: LT.total, puntos: LT.total, acumulado: acc, mod: numv(w.mod) || 0 }, add: [] };
+      const d = descifra();
+      if (!d) return { error: 'Marca al menos un texto cifrado que descifra.' };
+      const t = d.L[0].t;
+      return { lab: { tipo: kind, textos: d.L.map(x => ({ id: x.t._id, n: txLabel(x.t), nivel: numv(x.t.nivel), autor: first(x.t.cifra), autorTxt: x.t.cifra, puntos: x.puntos, acumulado: x.acc })),
+        nombre: d.L.map(x => txLabel(x.t)).join(', '), tec: t.tec, forma: t.forma, total: d.LT.total, mod: numv(w.mod) || 0 }, add: [] };
     }
-    const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
+    const chosen = traduce();
     if (!chosen.length) return { error: 'Marca al menos un texto que traduce.' };
     return { lab: { tipo: kind, textos: chosen.map(t => ({ id: t._id, n: txLabel(t) })) }, add: [] };
   }
 
   /* what there is to work on, for the cards that choose the activity (elegiractividad.js) */
   function hay() {
-    const nuevos = lib.filter(t => !known(t)), P = [...projects().values()].filter(p => !p.fin), cif_ = lib.filter(t => t.cifra && !ownNotes(pj, t) && (cif[first(t.cifra)] || 0) < numv(t.nivel));
+    const nuevos = lib.filter(t => !known(t)), P = [...projects().values()].filter(p => !p.fin), cif_ = lib.filter(porDescifrar);
     const LT = labTotal(pj, base, 'Creo', 'Vim', { pjId: pjId, act: ['Extracción de vis'] }).total;
     return { nuevos: nuevos.length, alcanza: nuevos.filter(t => numv(t.nivel) <= labTotal(pj, base, t.tec, t.forma, { ajeno: ajeno(t), pjId: pjId, act: ['Hechizos', 'Textos'] }).total).length,
       trabajan: magos().filter(p => trabajo(p._id)).map(p => p.nombre), proyectos: P.length, abiertos: P.map(p => ({ id: p.id, n: p.hechizo.n, acc: p.acc, nivel: numv(p.hechizo.nivel) })), cifrados: cif_.length, cifradosId: cif_.map(t => t._id),
-      traducibles: lib.filter(t => t.cifra || tkey(t.idioma || 'Latín') !== 'latin').length, peones: sagaAura() > 0 ? Math.max(0, Math.ceil(Math.max(0, LT) / 10)) : 0 };
+      traducibles: lib.filter(porTraducir).length, peones: sagaAura() > 0 ? Math.max(0, Math.ceil(Math.max(0, LT) / 10)) : 0 };
   }
   return { box: box, draw: draw, collect: collect, hay: hay, setRut: r => { rx.bono = r.bono || 0; rx.horas = r.horas || 0; upd(); alMod(); } };
 }

@@ -195,13 +195,13 @@ function tablaHech(content) {
   const L = hechizos();
   if (canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openTextEditor(null) }, 'Añadir un texto de hechizo')));
   if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'No hay textos de laboratorio de hechizos todavía.' })); return; }
-  const rows = L.map(t => [t.n || '', t.tec || '', t.forma || '', String(t.nivel || ''), t.alc || '', t.dur || '', t.obj || '', t.idioma || '', t.autor || '', t.prop || '', lista(t.agotado), t.ritual ? 'Sí' : '', t.pag || '', t.nota || t.traducido && 'Traducido en ' + t.traducido || '']);
+  const rows = L.map(t => [t.n || '', t.tec || '', t.forma || '', String(t.nivel || ''), t.alc || '', t.dur || '', t.obj || '', t.idioma || '', t.autor || '', t.prop || '', lista(t.agotado), t.ritual ? 'Sí' : '', t.pag || '', t.nota || t.traducido && 'Traducido al latín en ' + t.traducido + ' (es otro texto)' || '']);
   conVista(content, () => R.table({ id: 'bib-hech', _k: 'bibhech', cols: ['Efecto', 'Técnica', 'Forma', 'Nivel', 'Alcance', 'Duración', 'Objetivo', 'Idioma', 'Autor', 'Propietario', 'Agotado por', 'Ritual', 'Página', 'Notas'],
     rows: rows, filters: [1, 2, 7, 11], num: [3], art: [1, 2], long: [13], search: true,
-    info: i => { const t = L[i]; if (t.doc && canWrite()) openTextEditor(t.doc); else toast(t.src === 'estacion' ? 'Es un hechizo inventado en una estación: se cambia desde esa estación.' : t.src === 'hoja' ? 'Viene de la hoja de la biblioteca del archivo de la saga.' : 'Solo quien puede editar la saga cambia los textos.'); } }),
+    info: i => { const t = L[i]; if (t.doc && canWrite()) openTextEditor(t.doc); else toast(t.original ? 'Es una traducción hecha en una estación: se cambia desde esa estación.' : t.src === 'estacion' ? 'Es un hechizo inventado en una estación: se cambia desde esa estación.' : t.src === 'hoja' ? 'Viene de la hoja de la biblioteca del archivo de la saga.' : 'Solo quien puede editar la saga cambia los textos.'); } }),
     () => cuadricula(L, t => textoTarjeta(t, { onClick: () => abreTexto(t) })));
   const niv = L.reduce((s, t) => s + numv(t.nivel), 0);
-  content.appendChild(h('p', { class: 'fh', text: L.length + (L.length === 1 ? ' texto' : ' textos') + ', ' + niv + ' niveles en total. Las estaciones de la web añaden quién agota cada texto, los que se traducen al latín y los hechizos inventados.' }));
+  content.appendChild(h('p', { class: 'fh', text: L.length + (L.length === 1 ? ' texto' : ' textos') + ', ' + niv + ' niveles en total. Las estaciones de la web añaden quién agota cada texto, las traducciones al latín y los hechizos inventados.' }));
 }
 
 /* ---------- Encantamientos: lab texts of enchanted items (textos/{id}, clase 'enc') */

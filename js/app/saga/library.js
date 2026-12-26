@@ -1,6 +1,6 @@
 /* La biblioteca de la alianza para el trabajo de laboratorio: la hoja «Textos de laboratorio» de la biblioteca de la saga
    (en Arazas, la Biblioteca de Duxmollis, del archivo de la saga) y, encima, lo que han hecho las estaciones: quién ha
-   agotado (aprendido) cada texto, los que se han traducido al latín y los hechizos inventados, más los textos que se
+   agotado (aprendido) cada texto, las traducciones al latín (cada una, un texto nuevo: el original no cambia) y los hechizos inventados, más los textos que se
    añaden a mano en la web (textos/{id}). Todo se calcula a partir de las estaciones, así que borrar una lo deshace.
    La columna Idioma dice en qué está el texto: «Latín» (o griego, árabe…) es legible para quien sepa el idioma a 4
    (ArM5 p. 164); el nombre de un mago («Nuit ex Merenita») son sus notas cifradas, que otro tiene que descifrar o
@@ -85,7 +85,7 @@ function txList(skip, conAliada, pjId, hasta) {
   });
   // los textos de las bibliotecas de las alianzas aliadas con acceso (solo para aprender en una estación)
   if (conAliada) textosAliados(pjId).forEach(put);
-  // the seasons, oldest first: inventions add their text, learning marks it used, translations put it in Latin
+  // the seasons, oldest first: inventions add their text, learning marks it used, translations add a text of their own in Latin and leave the original as it was
   Object.keys(S.av).filter(id => id !== skip && S.av[id].lab && dentro(S.av[id], hasta)).map(id => Object.assign({ _id: id }, S.av[id]))
     .sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est)).forEach(e => {
       const L2 = e.lab, pj = S.pj[e.pj] || {}, who = String(pj.nombre || '').trim();
@@ -93,11 +93,21 @@ function txList(skip, conAliada, pjId, hasta) {
         put(Object.assign({}, L2.hechizo, { _id: 'inv:' + e._id, src: 'estacion', autor: who, idioma: who, prop: who, agotado: [who.split(/\s+/)[0]],
           nivel: numv(L2.hechizo.nivel), nota: 'Inventado en ' + sname(e.anio, e.est) }));
       } else if (L2.tipo === 'aprender') (L2.textos || []).forEach(id => { const t = byId.get(id); if (t && !hasUsed(pj, t)) t.agotado = t.agotado.concat(who.split(/\s+/)[0]); });
-      else if (L2.tipo === 'traducir') (L2.textos || []).forEach(x => { const t = byId.get(x.id || x); if (t) { t.idioma = 'Latín'; t.cifra = ''; t.traducido = sname(e.anio, e.est); } });
+      else if (L2.tipo === 'traducir') (L2.textos || []).forEach(x => {
+        const id = x.id || x, t = byId.get(id) || textosAliados(e.pj).find(y => y._id === id);   // (from an allied library, the copy stays in this one)
+        if (!t) return;
+        const c = Object.assign({}, t, { _id: 'tra:' + e._id + ':' + id, src: 'estacion', original: id, idioma: 'Latín', prop: who, agotado: (t.agotado || []).slice(),
+          nota: 'Traducido al latín por ' + (who || 'un mago') + ' en ' + sname(e.anio, e.est) + (t.cifra || t.idioma ? '; el original, ' + (t.cifra ? 'en las notas cifradas de ' + t.cifra : 'en ' + t.idioma) : '') });
+        ['doc', 'hoja', 'fila', 'aliada', 'blason', 'k', 'traducido', 'pag'].forEach(k => { delete c[k]; });
+        t.traducido = sname(e.anio, e.est);
+        put(c);
+      });
     });
   return out;
 }
 
+/* the texts a season's work deciphers: [{ id, n, nivel, autor, autorTxt, puntos, acumulado }] (the first seasons kept a single one on the work itself) */
+const textosDesc = l => (!l || l.tipo !== 'descifrar' ? [] : Array.isArray(l.textos) ? l.textos : l.texto ? [{ id: l.texto, n: l.nombre, nivel: l.nivel, autor: l.autor, autorTxt: l.autorTxt, puntos: l.puntos, acumulado: l.acumulado }] : []);
 /* whose notes a magus understands, one line for each reason: [{ autor: first name, n, nivel, via, txt }]
    - 'master': the list the master writes on the sheet (personajes/{id}.cifras, cifras.js)
    - 'ayuda': as an apprentice he helped his master to make a spell or an item (lab.tipo «ayudar», alumno): up to its level once it is finished
@@ -112,10 +122,11 @@ function cifrasInfo(pjId, skip, hasta) {
     .sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est)).forEach(e => {
       const l = e.lab;
       if (l.tipo === 'ayudar' && l.alumno && l.hechizo) add(l.autorTxt, nivelAyuda(l, hasta), 'ayuda', 'Ayudó a hacer «' + l.hechizo.n + '»');
-      if (l.tipo !== 'descifrar' || !l.texto) return;
-      const a = acc.get(l.texto) || { pts: 0, nivel: numv(l.nivel), autor: l.autor || '', n: l.autorTxt || l.autor, txt: l.nombre || 'un texto' };
-      a.pts += numv(l.puntos);
-      acc.set(l.texto, a);
+      textosDesc(l).forEach(x => {
+        const a = acc.get(x.id) || { pts: 0, nivel: numv(x.nivel), autor: x.autor || '', n: x.autorTxt || x.autor, txt: x.n || 'un texto' };
+        a.pts += numv(x.puntos);
+        acc.set(x.id, a);
+      });
     });
   // (one text may give the points another one lacked: again until nothing changes)
   const faltan = [...acc.values()].filter(a => a.autor && a.nivel);
@@ -147,7 +158,7 @@ function cifrasDe(pjId, skip, hasta) {
 function txProblems(pj, t, c, cif, lvl) {
   const out = [];
   if (t.cifra && !ownNotes(pj, t)) {
-    if ((cif[first(t.cifra)] || 0) < numv(t.nivel)) out.push('está en las notas cifradas de ' + t.cifra + ': hay que descifrarlo o traducirlo antes');
+    if ((cif[first(t.cifra)] || 0) < numv(t.nivel)) out.push('está en las notas cifradas de ' + t.cifra + (t.traducido ? ': usa su versión en latín o descífralo antes' : ': hay que descifrarlo o traducirlo antes'));
     return out;
   }
   const idi = t.cifra ? 'Latín' : (t.idioma || 'Latín'), lv = lvl(c, idi);
@@ -167,7 +178,7 @@ function labSummary(e) {
   if (L.tipo === 'aprender') return 'Aprende de textos: ' + ((L.hechizos || []).join(', ') || 'ningún hechizo') + (L.total != null ? ' · Total de Laboratorio ' + L.total : '');
   if (L.tipo === 'inventar') return 'Inventa ' + txLabel(L.hechizo || {}) + ' · ' + numv(L.acumulado) + ' de ' + numv((L.hechizo || {}).nivel) + ' puntos' + (L.fin ? ' · terminado' : '') + (L.exp ? ' · experimentando (+' + (L.exp.dado + L.exp.riesgo) + ', riesgo ' + L.exp.riesgo + '): ' + L.exp.fila : '');
   if (L.tipo === 'ayudar') return 'Ayuda ' + ayudaTxt(L);
-  if (L.tipo === 'descifrar') return 'Descifra ' + (L.nombre || 'un texto') + ' de ' + (L.autorTxt || 'otro mago') + ' · ' + numv(L.acumulado) + ' de ' + numv(L.nivel) + ' puntos' + (numv(L.acumulado) >= numv(L.nivel) ? ' · descifrado' : '');
+  if (L.tipo === 'descifrar') return 'Descifra ' + (textosDesc(L).map(x => (x.n || 'un texto') + ' de ' + (x.autorTxt || 'otro mago') + ' · ' + numv(x.acumulado) + ' de ' + numv(x.nivel) + ' puntos' + (numv(x.acumulado) >= numv(x.nivel) ? ' · descifrado' : '')).join('; ') || 'un texto');
   if (L.tipo === 'traducir') return 'Traduce al latín: ' + ((L.textos || []).map(x => x.n || x).join(', ') || 'ningún texto');
   return '';
 }
@@ -187,8 +198,8 @@ R.tableRows = (b, ctx) => {
 };
 R.tableRows.is = isLibTable;
 function libFoot() {
-  const L = txList(), web = L.filter(t => t.src === 'web'), est = L.filter(t => t.src === 'estacion');
-  const box = h('div', { class: 'lib-foot' }, [h('p', { class: 'fh', text: 'La tabla junta la hoja de Drive con lo que se hace en las estaciones de la web: quién agota cada texto, los que se traducen al latín y ' +
+  const L = txList(), web = L.filter(t => t.src === 'web'), est = L.filter(t => t.src === 'estacion' && !t.original);
+  const box = h('div', { class: 'lib-foot' }, [h('p', { class: 'fh', text: 'La tabla junta la hoja de Drive con lo que se hace en las estaciones de la web: quién agota cada texto, las traducciones al latín y ' +
     (est.length ? (est.length === 1 ? 'el hechizo inventado' : 'los ' + est.length + ' hechizos inventados') : 'los hechizos inventados') + (web.length ? ', más ' + (web.length === 1 ? 'un texto añadido' : web.length + ' textos añadidos') + ' aquí' : '') + '. La hoja de Drive no cambia.' })]);
   if (canWrite()) {
     const row = h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openTextEditor(null) }, 'Añadir texto')]);
@@ -286,4 +297,4 @@ function openTextEditor(id, como) {
   });
 }
 
-export { ayudaTxt, cifrasDe, cifrasInfo, esEnc, first, hasUsed, hojaRows, IDIOMAS, labSummary, libSheet, names, openTextEditor, ownNotes, tefo, txLabel, txList, txProblems };
+export { ayudaTxt, cifrasDe, cifrasInfo, esEnc, first, hasUsed, hojaRows, IDIOMAS, labSummary, libSheet, names, openTextEditor, ownNotes, tefo, textosDesc, txLabel, txList, txProblems };
