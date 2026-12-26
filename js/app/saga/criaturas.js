@@ -6,7 +6,7 @@
    Una criatura nueva puede hacerse en su página de creación con las reglas de su reino o del Bestiario (criaturaasist.js),
    que quedan en criatura.crea para rehacerla. */
 import { ARTS_F, avisaEmbed, fmt, h } from '../base.js';
-import { ABIL_CATS, CAT_OF, CHARS, S, tkey } from './state.js';
+import { ABIL_CATS, CAT_OF, catOficio, CHARS, S, tkey } from './state.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { auraNow, auraTxt, canWrite, estadoFisico, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
 import { resistencias } from './resistencia.js';
@@ -192,7 +192,7 @@ function pjCriatura(content, pj, id, ayuda) {
   // abilities, by category like a character's
   if (c.habilidades.length) {
     const grupos = {};
-    c.habilidades.forEach(x => { const g = CAT_OF[tkey(x.n)] || 'Otras'; (grupos[g] = grupos[g] || []).push(x); });
+    c.habilidades.forEach(x => { const g = CAT_OF[tkey(x.n)] || catOficio(x.n) || 'Otras'; (grupos[g] = grupos[g] || []).push(x); });
     const orden = ABIL_CATS.filter(g => grupos[g]).concat(Object.keys(grupos).filter(g => !ABIL_CATS.includes(g)));
     main.appendChild(sec('sh-hab', 's-hab', 'Habilidades', [h('div', { class: 'abil' }, orden.map(g => h('section', null, [h('h4', { text: g })].concat(grupos[g].slice().sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'))
       .map(x => h('div', null, [h('span', null, [x.n, x.esp ? h('em', { text: ' (' + x.esp + ')' }) : null].filter(Boolean)), h('span', { class: 'ab-r' }, h('b', { text: String(numv(x.v)) }))]))))))]));

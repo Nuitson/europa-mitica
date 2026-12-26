@@ -18,7 +18,7 @@ const cargar = () => DATOS || (DATOS = fetch('data/grog-paquetes.json').then(r =
 const GRUPOS = [['infancia', 'Infancia (los 5 primeros años)'], ['5', 'Oficio, 5 años'], ['3', 'Oficio, 3 años'], ['otros', 'Otros (sin oficio), 3 años']];
 const REQ = { academica: ['Académicas', 'Habilidades académicas'], arcana: ['Arcanas', 'Habilidades arcanas'], marcial: ['Marciales', 'Habilidades marciales'] };
 // the Ability category of what the player writes in a field, by its kind (the sheet's own categories)
-const CAT_CAMPO = { area: 'Conocimientos de área', lengua: 'Idiomas vivos', oficio: 'Profesiones', org: 'Conocimientos de Organización' };
+const CAT_CAMPO = { area: 'Conocimientos de área', lengua: 'Idiomas vivos', oficio: 'Profesiones', manuf: 'Manufacturas', org: 'Conocimientos de Organización' };
 const listaDe = pj => (pj.virtudes || []).map(x => [x, 'virtud']).concat((pj.defectos || []).map(x => [x, 'defecto'])).filter(([x]) => x && String(x.n || x.en || '').trim());
 const tieneVd = (pj, nombres) => { const ks = nombres.map(tkey); return listaDe(pj).some(([x, c]) => { const e = vdEntry(x, c); return [x.n, x.en, e && e.n, e && e.en].some(v => v && ks.includes(tkey(v))); }); };
 
@@ -36,7 +36,7 @@ const filasDe = (P, v, base) => P.r.map(([spec, px], i) => {
   let n = String(v[spec.k] || '').trim();
   if (!n) return { falta: spec.k, px: px };
   const tipo = spec.k.replace(/\d$/, '');
-  if (tipo === 'manuf' && !/^manufactura/i.test(n)) n = 'Manufactura (' + n + ')';
+  if (tipo === 'manuf' && !/^manufactura/i.test(n) && !base.hab.some(y => tkey(y.n) === tkey(n))) n = 'Manufactura (' + n + ')';
   n = nombreHab(base, n);
   return { n: n, px: px, cat: CAT_OF[tkey(n)] ? null : CAT_CAMPO[tipo] || null };
 });
@@ -155,7 +155,7 @@ async function openPaquete(pjId, avId) {
   };
   const opcionesDe = k => {
     const tipo = k.replace(/\d$/, '');
-    const L = base.hab.filter(x => tipo === 'manuf' ? /^manufactura/i.test(x.n) : tipo === 'escrita' ? (x.cat === 'Idiomas vivos' || x.cat === 'Lenguas muertas') : x.cat === CAT_CAMPO[tipo]).map(x => x.n);
+    const L = base.hab.filter(x => tipo === 'escrita' ? (x.cat === 'Idiomas vivos' || x.cat === 'Lenguas muertas') : x.cat === CAT_CAMPO[tipo]).map(x => x.n);
     return tipo === 'org' ? L.concat(ABIL_STD['Conocimientos de Organización']) : tipo === 'escrita' ? L.concat(ABIL_STD['Lenguas muertas']) : L;
   };
   const filas = () => filasDe(P, v, base);

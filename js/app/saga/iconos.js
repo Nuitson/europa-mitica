@@ -92,6 +92,7 @@ const ICONOS = {
   rezo: SV('<path d="M12 4c-1 3-4 7-5 11l3 5h4l3-5c-1-4-4-8-5-11zM12 4v12"/><path d="M4 6l1.5 1M20 6l-1.5 1M3 11h2M21 11h-2"/>'),
   danza: SV('<circle cx="13" cy="4.5" r="2"/><path d="M13 7l-1 6 3 3-1 5M12 13l-4 3-3-1M5 7l7.5 2L18 5"/>'),
   pendulo: SV('<path d="M6 3h12M12 3v9"/><circle cx="12" cy="15.5" r="3.5"/><path d="M4 14c.5 3 2 5 4 6M20 14c-.5 3-2 5-4 6"/>'),
+  yunque: SV('<path d="M7 7h13v2c-3 0-5 1.5-5 4v2h2v3H8v-3h2v-2.5C6.5 12 4 10 3 7z"/>'),
   // las lenguas muertas, por una letra de su alfabeto
   latin: SV('<text x="12" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="currentColor" stroke="none">Æ</text>'),
   griego: SV('<text x="12" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="currentColor" stroke="none">Ω</text>'),
@@ -116,7 +117,7 @@ const POR_NOMBRE = [
   [/orden de mercurio/, 'columna'], [/alquimia/, 'alambique'], [/^ceremonia/, 'campana'], [/cristaler|vidrier/, 'vidriera'], [/^efusion/, 'efusion'], [/\barea\b/, 'mapa']
 ];
 const POR_CAT = { Generales: 'estrella4', Marciales: 'espada', 'Académicas': 'libro', Arcanas: 'estrella4', Sobrenaturales: 'espiral', 'Idiomas vivos': 'charla', 'Lenguas muertas': 'pergamino',
-  'Conocimientos de área': 'mapa', 'Conocimientos de Organización': 'bandera', Profesiones: 'maza', Reputaciones: 'medalla', Otras: 'estrella4' };
+  'Conocimientos de área': 'mapa', 'Conocimientos de Organización': 'bandera', Manufacturas: 'yunque', Profesiones: 'maza', Reputaciones: 'medalla', Otras: 'estrella4' };
 
 const dibujo = k => { const s = h('span', { class: 'ab-ico', 'aria-hidden': 'true' }); s.innerHTML = ICONOS[k] || ''; return s; };
 const claveHab = (nombre, cat) => { const n = norm(String(nombre || '')); const r = POR_NOMBRE.find(([re]) => re.test(n)); return r ? r[1] : (!cat || cat === 'Otras') && /^conocimiento de /.test(n) ? 'mapa' : POR_CAT[cat] || 'estrella4'; };   // («Conocimiento de Castilla»: an area)

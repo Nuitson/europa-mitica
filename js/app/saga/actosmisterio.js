@@ -98,7 +98,7 @@ const poderes = x => s(x, 'niv').split(/[^0-9]+/).map(Number).filter(n => n > 0)
 const REF = { rep: 'Reparar un objeto roto', ref: 'Reforjar un objeto con poderes', pre: 'Reforjar un objeto solo preparado', fun: 'Fundir un objeto' };
 const reforja = { t: 'Laboratorio: reparar, reforjar o fundir', r: 'hmc-reforja', g: 'Laboratorio', pide: x => tieneVd(x, REFORJA), da: '2 px de exposición', mago: true, sirve: true, hint: 'exposición: 2 px en Teoría Mágica, Vim o la Manufactura del objeto.', ini: () => ({ que: 'ref' }),
   campos: x => {
-    const q = s(x, 'que'), P = poderes(x), manu = (x.base.hab || []).filter(y => /^(manufactura|artesan)/i.test(y.n));
+    const q = s(x, 'que'), P = poderes(x), manu = (x.base.hab || []).filter(y => y.cat === 'Manufacturas');
     return [[txt('n', 'El objeto', 'La Varita de…', { req: true }), op('que', 'Qué hace', Object.entries(REF), null, { re: true })],
       q === 'pre' ? num('peo', 'Peones que costó prepararlo', null, { req: true }) : txt('niv', 'Niveles de sus poderes', '20, 35…', { re: true, req: true, hint: 'Separados por comas.' }),
       q === 'rep' ? [op('manu', 'Manufactura', [['', 'Ninguna']].concat(manu.map(y => [y.n, y.n + ' ' + x.hab(y.n)]))), num('dif', 'Filosofía de quien lo hizo, si era Verditius', 'Se suma a la dificultad de 9.'), dado('tm', 'Reparar las piezas: dado de estrés')] : null,

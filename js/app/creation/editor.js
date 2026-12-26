@@ -8,7 +8,7 @@ import { retratoPj } from '../saga/imagenes.js';
 import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, monogram, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { ESPECIALES } from '../saga/magiaregla.js';
-import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, seccionPj, isRitual, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
+import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, catHab, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, seccionPj, isRitual, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
 import { tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
@@ -708,7 +708,7 @@ function viewEditor(id, override, opts) {
       const n = String(x.n || '').trim(), k = tkey(n);
       if (!n || seen.has(k)) return;
       seen.add(k);
-      own.push({ n: n, std: false, cat: ABIL_CATS.includes(x.cat) ? x.cat : guessCat(n) });
+      own.push({ n: n, std: false, cat: catHab(n, ABIL_CATS.includes(x.cat) ? x.cat : '') });
     });
     own.sort((a, b) => a.n.localeCompare(b.n, 'es')).forEach(a => groups.get(a.cat).push(a));
     return groups;
@@ -791,7 +791,9 @@ function viewEditor(id, override, opts) {
     const n = addName.value.trim();
     if (!n) { addName.focus(); return; }
     const k = tkey(n);
-    if (!rowOf(n) && !CAT_OF[k]) d.hab.push({ n: n, cat: addCat.value, esp: '', base: 0 });
+    const ya = rowOf(n);
+    if (ya && !CAT_OF[k]) ya.cat = addCat.value;   // (one it already has: it moves to the section chosen)
+    else if (!ya && !CAT_OF[k]) d.hab.push({ n: n, cat: addCat.value, esp: '', base: 0 });
     addName.value = '';
     drawHab(k);
   };
@@ -994,7 +996,7 @@ function viewEditor(id, override, opts) {
     delete out._retUrl;
     out.nombre = name;
     // abilities without px or specialty are not stored when the sheet lists them anyway (standard ones, or learnt in a season)
-    out.hab = out.hab.filter(x => String(x.n || '').trim()).map(x => ({ n: String(x.n).trim(), cat: x.cat || guessCat(x.n), esp: String(x.esp || '').trim(), base: numv(x.base) }))
+    out.hab = out.hab.filter(x => String(x.n || '').trim()).map(x => ({ n: String(x.n).trim(), cat: catHab(x.n, x.cat), esp: String(x.esp || '').trim(), base: numv(x.base) }))
       .filter(x => x.base > 0 || x.esp || x.cat !== guessCat(x.n) || !(CAT_OF[tkey(x.n)] || now.hab.some(y => y.implicit && tkey(y.n) === tkey(x.n))));
     out.hechizos = out.hechizos.filter(x => String(x.n || '').trim()).map(x => { const m = Math.max(0, Math.round(numv(x.maestria))); const o = Object.assign({}, x); if (Array.isArray(o.req) && !o.req.length) delete o.req; if (m) o.maestria = m; else delete o.maestria; if (Array.isArray(o.domEsp) && o.domEsp.length && m) o.domEsp = o.domEsp.slice(); else delete o.domEsp; if (String(o.desc || '').trim()) o.desc = String(o.desc).trim(); else delete o.desc; return o; });
     out.virtudes = cleanVd(out.virtudes);

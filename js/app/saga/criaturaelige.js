@@ -14,7 +14,7 @@
 import { ABBR, ARTS_F, ARTS_T, h } from '../base.js';
 import { ABIL_CATS, ABIL_STD, CAT_OF, tkey } from './state.js';
 import { cell, datalist, inp, sel, toast } from './core.js';
-import { abCost, abLvl, afXp, guessCat, multNum, multPx, multTxt } from './rules.js';
+import { abCost, abLvl, afXp, catHab, guessCat, multNum, multPx, multTxt } from './rules.js';
 import { pxHab } from './criaturaregla.js';
 import { openVdTab } from '../creation/vdtab.js';
 import { openSpellTab } from '../creation/sptab.js';
@@ -312,7 +312,7 @@ export function bloqueHab(o) {
       const n = limpio(x.n), k = tkey(n);
       if (!n || vistas.has(k)) return;
       vistas.add(k);
-      propias.push({ n: n, std: false, cat: ABIL_CATS.includes(x.cat) ? x.cat : guessCat(n) });
+      propias.push({ n: n, std: false, cat: catHab(n, ABIL_CATS.includes(x.cat) ? x.cat : '') });
     });
     propias.sort((a, b) => a.n.localeCompare(b.n, 'es')).forEach(a => grupos.get(a.cat).push(a));
     return grupos;

@@ -1,7 +1,7 @@
 /* Reglas de ArM5 para las fichas: formas, heridas y fatiga, totales de hechizos y experiencia. */
 import { artOf, ARTS, ARTS_T, DATA, DOCS, h, load, R, store, toNum } from '../base.js';
 import { page } from '../views.js';
-import { archivoDe, CASAS, CAT_OF, catLengua, KEYP, S, SEASONS, tkey } from './state.js';
+import { archivoDe, CASAS, CAT_OF, catLengua, catOficio, KEYP, S, SEASONS, tkey } from './state.js';
 import { dbWrite, localPut, stamp } from './core.js';
 import { AFIN_POR, magiaFx, vdEffects, vdLabel, vdNest } from '../creation/rules.js';
 import { spellCat, vdInfo } from '../info.js';
@@ -313,7 +313,9 @@ function lectoresTexto(id, anio, est, pjId) {
 }
 /* (the lore of a House goes by the House's name, «Merinita», «Criamon»: an Organization Lore) */
 const LORE_CASAS = new Set(CASAS.map(tkey));
-function guessCat(name) { return CAT_OF[tkey(name)] || catLengua(name) || (LORE_CASAS.has(tkey(name)) ? 'Conocimientos de Organización' : 'Otras'); }
+function guessCat(name) { return CAT_OF[tkey(name)] || catLengua(name) || (LORE_CASAS.has(tkey(name)) ? 'Conocimientos de Organización' : catOficio(name) || 'Otras'); }
+/* the section of an Ability of a sheet: the one written on it, but a trade that was put in Profesiones or Otras goes to its own */
+const catHab = (name, cat) => ((!cat || cat === 'Otras' || cat === 'Profesiones') && !CAT_OF[tkey(name)] && catOficio(name)) || cat || guessCat(name);
 /* starting xp + every season's allocation → totals per Art, Ability and Warping */
 /* Affinity (ArM5): creation xp in that Ability or Art rises by half, rounded up; season entries store it already applied */
 const afXp = (b, on) => { const m = on === true ? 1.5 : Number(on) || 1; return m > 1 ? Math.ceil(b * m) : b; };
@@ -353,7 +355,7 @@ function calc(pj, entries, skip, todo) {
   (pj.hab || []).forEach(x => {
     if (!x || !x.n) return;
     const k = tkey(x.n), on = fx.af.hab.has(k), m = multPx(fx, x.n, x.cat), b = afXp(numv(x.base), m);
-    hab.set(k, { n: String(x.n).trim(), esp: x.esp || '', cat: x.cat || guessCat(x.n), base: b, paid: numv(x.base), xp: b, af: on, mult: m });
+    hab.set(k, { n: String(x.n).trim(), esp: x.esp || '', cat: catHab(x.n, x.cat), base: b, paid: numv(x.base), xp: b, af: on, mult: m });
   });
   let inf = numv(pj.informidad), total = 0;
   entries.forEach(e => {
@@ -373,7 +375,7 @@ function calc(pj, entries, skip, todo) {
       if (!art && k === 'informidad') { inf += px; return; }   // Informidad points are not experience
       total += px;
       if (art) { arts[art] += px; return; }
-      if (!hab.has(k)) hab.set(k, { n: String(r.r).trim(), esp: '', cat: r.cat || guessCat(r.r), base: 0, paid: 0, xp: 0, implicit: true, af: fx.af.hab.has(k), mult: multPx(fx, r.r, r.cat) });
+      if (!hab.has(k)) hab.set(k, { n: String(r.r).trim(), esp: '', cat: catHab(r.r, r.cat), base: 0, paid: 0, xp: 0, implicit: true, af: fx.af.hab.has(k), mult: multPx(fx, r.r, r.cat) });
       hab.get(k).xp += px;
     });
   });
@@ -559,4 +561,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
 const quedaArm = x => !!x && (x.cant === '' || x.cant == null || numv(x.cant) > 0);
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { auraLab, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { catHab, auraLab, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

@@ -14,7 +14,7 @@
 import { ABBR, ARTS, ARTS_F, ARTS_T, h, norm } from '../base.js';
 import { CASAS, CHARS, S, tkey } from './state.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { abLvl, artCost, artLvl, curSeason, guessCat, newId, numv } from './rules.js';
+import { abLvl, artCost, artLvl, catHab, curSeason, guessCat, newId, numv } from './rules.js';
 import { aBorrador, cargarPlantillas } from './plantillas.js';
 import { campoImg, guardaImagen, tipoPj } from './imagenes.js';
 import { hechCat } from '../info.js';
@@ -55,9 +55,9 @@ const ROL_COMP_DE = { especialista: 'especialistas', artesano: 'especialistas' }
    Teaching + that Ability. { pts, hab: 'Profesión (herrero) 5', profesor: the cost as a teacher, when it has Teaching } */
 const NO_ESP = /^(pelea|un arma|arma grande|arco|arrojadiza|atenci[oó]n|atletismo|ense[nñ]anza)$|lengua|lat[ií]n|griego|[áa]rabe|hebreo/i;
 function pcEspecialista(doc) {
-  const hs = (doc.hab || []).filter(x => x && x.cat !== 'Reputaciones' && x.cat !== 'Marciales').map(x => [String(x.n || ''), abLvl(numv(x.base))]).filter(x => x[1] > 0);
+  const hs = (doc.hab || []).filter(x => x && x.cat !== 'Reputaciones' && x.cat !== 'Marciales').map(x => [String(x.n || ''), abLvl(numv(x.base)), catHab(x.n, x.cat)]).filter(x => x[1] > 0);
   const top = L => L.sort((a, b) => b[1] - a[1])[0];
-  const mejor = top(hs.filter(x => /^(profesi[oó]n|manufactura|artesan[ií]a|oficio)/i.test(x[0]))) || top(hs.filter(x => !NO_ESP.test(x[0].trim())));
+  const mejor = top(hs.filter(x => /^(Manufacturas|Profesiones)$/.test(x[2]) || /^oficio/i.test(x[0]))) || top(hs.filter(x => !NO_ESP.test(x[0].trim())));
   if (!mejor) return { pts: 0, hab: '', profesor: 0 };
   const ens = (hs.find(x => /^ense[nñ]anza$/i.test(x[0].trim())) || [0, 0])[1];
   return { pts: mejor[1], hab: mejor[0] + ' ' + mejor[1], profesor: ens > 0 ? Math.max(0, numv((doc.car || {}).Comunicación) + ens + mejor[1]) : 0 };

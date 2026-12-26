@@ -32,10 +32,10 @@ export const unMenos = (x, n) => -Math.min(x.xp(n), x.nivel(n) * 5);            
 export const filaInf = n => ({ r: 'Informidad', px: n, et: 'Informidad' });
 
 /* ---- los oficios: las Manufacturas, Profesiones y artes del personaje */
-export const oficios = x => (x.base.hab || []).filter(y => y.cat !== 'Reputaciones' && /^(manufactura|artesan|profesi|craft|m[uú]sica|prestidigit)/i.test(y.n)).map(y => y.n);
+export const oficios = x => (x.base.hab || []).filter(y => /^(Manufacturas|Profesiones)$/.test(y.cat) || (y.cat !== 'Reputaciones' && /^(manufactura|artesan|profesi|craft|m[uú]sica|prestidigit)/i.test(y.n))).map(y => y.n);
 export const tieneOficio = x => oficios(x).length > 0;
 export const oficioCampo = (x, l) => { const L = oficios(x); return op('hab', l || 'Habilidad', (L.length ? [] : [['', 'No tiene ninguna Manufactura ni Profesión']]).concat(L.map(n => [n, n + ' ' + x.hab(n)])), null, { re: true, req: true }); };
-export const deVoz = n => /^(profesi|m[uú]sica)/i.test(n);
+export const deVoz = (n, x) => /^(profesi|m[uú]sica)/i.test(n) || (x.base.hab || []).some(y => y.n === n && y.cat === 'Profesiones');
 export const carDe = (x, def) => s(x, 'car') || def;
 export const carCampo = (x, L, def) => op('car', 'Característica', L.map(c => [c, c + ' ' + sg(x.car(c))]).map(([c, t]) => [c === def ? '' : c, t]), null);
 

@@ -27,7 +27,7 @@ const USOS = [
   { k: 'proteccion', n: 'Protección', c: artVar('Terram'), hab: ['Parma Mágica', 'Atención', 'Concentración', 'Supervivencia', 'Cirugía', 'Medicina', 'Abjuración', 'Ataduras de Protección', 'Sentir lo santo y lo profano', 'Ayuda del Santo'] }];
 // (the back-up, by category; Reputaciones are left out)
 const USO_CAT = { 'Marciales': 'combate', 'Generales': 'social', 'Idiomas vivos': 'social', 'Académicas': 'conocimiento', 'Lenguas muertas': 'conocimiento', 'Conocimientos de área': 'conocimiento',
-  'Conocimientos de Organización': 'conocimiento', 'Profesiones': 'conocimiento', 'Otras': 'conocimiento', 'Arcanas': 'arcana', 'Sobrenaturales': 'arcana' };
+  'Conocimientos de Organización': 'conocimiento', 'Manufacturas': 'conocimiento', 'Profesiones': 'conocimiento', 'Otras': 'conocimiento', 'Arcanas': 'arcana', 'Sobrenaturales': 'arcana' };
 const USO_DE = {};
 USOS.forEach(u => u.hab.forEach(n => { USO_DE[tkey(n)] = u.k; }));
 const usoDe = x => USO_DE[tkey(habCanon(x.n))] || USO_CAT[x.cat] || null;
@@ -151,7 +151,7 @@ function personal(content, d, ca) {
     R.pie({ items: USOS.map(u => ({ n: u.n, v: uso[u.k], c: u.c })), unit: 'niveles', cap: 'Niveles de Habilidades por usos' }),
     leyendaTarta(USOS.map(u => ({ n: u.n, v: uso[u.k], c: u.c }))),
     h('details', { class: 'note' }, [h('summary', { text: 'Cómo se agrupan' })].concat(USOS.map(u => h('p', null, [h('b', { text: u.n + ': ' }), u.hab.join(', ') + '.'])),
-      [h('p', null, 'Una Habilidad que no está en estas listas va según su categoría: Marciales, en combate; Generales e Idiomas vivos, en social; Académicas, Lenguas muertas, Conocimientos de área y de Organización, Profesiones y Otras, en conocimiento; Arcanas y Sobrenaturales, en arcana. Las Reputaciones, las Maestrías de hechizos y la Informidad no cuentan.')]))])]));
+      [h('p', null, 'Una Habilidad que no está en estas listas va según su categoría: Marciales, en combate; Generales e Idiomas vivos, en social; Académicas, Lenguas muertas, Conocimientos de área y de Organización, Manufacturas, Profesiones y Otras, en conocimiento; Arcanas y Sobrenaturales, en arcana. Las Reputaciones, las Maestrías de hechizos y la Informidad no cuentan.')]))])]));
 }
 
 /* the legend of a pie (R.pie only shows the name of a slice over it): colour, name and levels of each, the empty ones left out */

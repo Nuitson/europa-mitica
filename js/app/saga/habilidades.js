@@ -30,7 +30,7 @@ function entradaDe(name, cat) {
   const e = INDICE.get(tkey(name));
   if (e) return e;
   const k = tkey(name);
-  if (/^manufactura/.test(k)) return DATOS.hab.find(x => x.cat === 'Manufactura') || null;
+  if (/^manufactura/.test(k) || cat === 'Manufacturas') return DATOS.hab.find(x => x.cat === 'Manufacturas') || null;
   if (/^profesion/.test(k)) return DATOS.hab.find(x => x.cat === 'Profesiones') || null;
   return DATOS.hab.find(x => x.cat && x.cat === cat) || null;
 }

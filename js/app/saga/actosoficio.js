@@ -45,7 +45,7 @@ const obra = { uni: ['mes', 'meses'], t: 'Crear una obra de arte', r: 'aa-obra',
   ini: x => ({ base: 't', insp: x.vd(/inspirad|libre expresi|libertad de expresi/i) }),
   campos: x => {
     const c = x.cur, w = Object.assign({}, c, x.w), exp = w.exp, fin = calcObra(x).acaba;
-    return (c ? [] : [[txt('n', 'La obra', 'Un retablo, una canción…', { req: true }), oficioCampo(x)], [carCampo(x, ['Destreza', 'Comunicación'], deVoz(s(x, 'hab')) ? 'Comunicación' : 'Destreza'),
+    return (c ? [] : [[txt('n', 'La obra', 'Un retablo, una canción…', { req: true }), oficioCampo(x)], [carCampo(x, ['Destreza', 'Comunicación'], deVoz(s(x, 'hab'), x) ? 'Comunicación' : 'Destreza'),
       op('base', 'Cuánto lleva', Object.entries(BASES).map(([k, b]) => [k, b[0]]), null, { re: true }), w.base === 't' ? null : num('tam', 'Tamaño de la obra', null, { min: 1, ph: '1' })],
       chk('insp', 'Tiene una Virtud como Inspirador o Libre Expresión (+3)'), chk('doble', 'Le dedica el doble de tiempo (+1)'), chk('extra', 'Trabaja de más (+1)', 'Al terminar hace una tirada de Envejecimiento.'),
       x.hab('Artes Liberales') ? chk('al', 'La obra usa las Artes Liberales (+' + Math.ceil(x.hab('Artes Liberales') / 3) + ')') : null, chk('mitad', 'La hace en la mitad de tiempo', 'Con la mitad de Calidad.'),
@@ -58,7 +58,7 @@ const obra = { uni: ['mes', 'meses'], t: 'Crear una obra de arte', r: 'aa-obra',
     'Cada estación dedicada a una obra con una Calidad mayor que el triple de su Reputación de artista da 1 px a esa Reputación.',
     'Al experimentar: pifia, desastre y un nivel menos de Reputación; 0-4, la obra se arruina; 5-6, pierde 1 de Calidad y un nivel de Reputación; 7-8, nada; 9-10, la Reputación gana tantos px como la Calidad; 11 o más, sube un nivel entero.'] };
 function calcObra(x) {
-  const c = x.cur, w = Object.assign({}, c, x.w), n = c ? c.n : s(x, 'n'), hab = w.hab || '', car = w.car || (deVoz(hab) ? 'Comunicación' : 'Destreza'), req = [], av = [], lin = [], extra = [];
+  const c = x.cur, w = Object.assign({}, c, x.w), n = c ? c.n : s(x, 'n'), hab = w.hab || '', car = w.car || (deVoz(hab, x) ? 'Comunicación' : 'Destreza'), req = [], av = [], lin = [], extra = [];
   if (!n) req.push('Escribe qué obra es.');
   if (!hab) req.push('Hace falta una Manufactura o una Profesión.');
   const Q = suma([[car, x.car(car)], [hab, hab ? x.hab(hab) : 0], ['Virtud', w.insp ? 3 : 0], ['doble de tiempo', w.doble ? 1 : 0], ['trabajar de más', w.extra ? 1 : 0], ['Artes Liberales', w.al ? Math.ceil(x.hab('Artes Liberales') / 3) : 0], ['musa', Math.floor(numv(w.musa) / 5)], ['otros', numv(w.otros)]]);
@@ -229,8 +229,8 @@ function negocio(entradas, k0) {
   return N;
 }
 const negocioDe = x => negocio(x.antes, skey(x.anio, x.est));
-const trabajoCampos = x => [[oficioCampo(x, 'Oficio'), carCampo(x, ['Destreza', 'Fuerza', 'Vitalidad', 'Comunicación'], deVoz(s(x, 'hab')) ? 'Comunicación' : 'Destreza'), op('riq', 'Riqueza', Object.entries(RIQ))]];
-const trabajoDe = x => { const hab = s(x, 'hab'), car = carDe(x, deVoz(hab) ? 'Comunicación' : 'Destreza'); return { hab, car, n: Math.max(0, x.car(car) + (hab ? x.hab(hab) : 0)) * (v(x, 'riq') || 3) }; };
+const trabajoCampos = x => [[oficioCampo(x, 'Oficio'), carCampo(x, ['Destreza', 'Fuerza', 'Vitalidad', 'Comunicación'], deVoz(s(x, 'hab'), x) ? 'Comunicación' : 'Destreza'), op('riq', 'Riqueza', Object.entries(RIQ))]];
+const trabajoDe = x => { const hab = s(x, 'hab'), car = carDe(x, deVoz(hab, x) ? 'Comunicación' : 'Destreza'); return { hab, car, n: Math.max(0, x.car(car) + (hab ? x.hab(hab) : 0)) * (v(x, 'riq') || 3) }; };
 const oficioResumen = (pjId, k0) => { const N = negocio(entriesOf(pjId).filter(e => e.reg), k0); return h('p', { class: 'fh', text: 'Tiene ' + pt(N.saldo) + ' de sobra' + (N.inv ? ' y ' + N.inv + ' invertidos' : '') + '. Taller: Innovación ' + N.innov + ', Materias primas ' + N.mat + '.' }); };
 const FILAS_ESF = b => (b.pifia ? ['Desastre: el esfuerzo sale muy mal. Que el máster decida qué pierde.', 'x'] : b.v <= 3 ? ['Sin nada especial.', ''] : b.v <= 5 ? ['La estación es buena, pero trae un problema: que lo decida el máster.', ''] : b.v <= 7 ? ['Sin beneficio: el esfuerzo no suma nada.', 'n'] : b.v === 8 ? ['Pasa algo que da pie a un relato.', ''] : b.v === 9 ? ['Un invento: el dado simple va a la Innovación del taller.', 'i'] : b.v <= 11 ? ['Se habla de su trabajo: el dado simple va a su Reputación.', 'r'] : ['Comprende mejor su oficio: gana el dado simple en px de su Habilidad.', 'c']);
 const oficio = { t: 'Trabajar en su oficio', r: 'cg-oficio', g: 'Oficio y sociedad', pide: tieneOficio, da: '2 px, y puntos de trabajo', sirve: true, resumen: oficioResumen, repite: ['hab', 'car', 'riq', 'art', 'cant', 'ayu', 'man', 'dif', 'otraMat', 'rep'],

@@ -76,7 +76,7 @@ const otrasTxt = ent => {
   return ((ent && ent.otras) || []).map(o => 'También: ' + [o.tipo, o.actividad].filter(Boolean).join(' · ') + (o.xp && !pr ? ' (de aquí sale la experiencia)' : ''))
     .concat(av && av.n && !(pr && pr.partida === (av.partida || 'mano')) ? ['Participó en la aventura «' + av.n + '».'] : []);
 };
-const ABIL_CATS = ['Generales', 'Marciales', 'Académicas', 'Arcanas', 'Sobrenaturales', 'Idiomas vivos', 'Lenguas muertas', 'Conocimientos de área', 'Conocimientos de Organización', 'Profesiones', 'Reputaciones', 'Otras'];
+const ABIL_CATS = ['Generales', 'Marciales', 'Académicas', 'Arcanas', 'Sobrenaturales', 'Idiomas vivos', 'Lenguas muertas', 'Conocimientos de área', 'Conocimientos de Organización', 'Manufacturas', 'Profesiones', 'Reputaciones', 'Otras'];
 const ABIL_STD = {
   'Generales': ['Ajedrez', 'Atención', 'Atletismo', 'Cazar', 'Cirugía', 'Concentración', 'Don de gentes', 'Embaucar', 'Encanto', 'Enseñanza', 'Etiqueta', 'Intriga', 'Liderazgo', 'Manejo de animales', 'Montar', 'Música', 'Nadar', 'Pelea', 'Prestidigitación', 'Regatear', 'Sigilo', 'Socializar', 'Supervivencia'],
   'Marciales': ['Un arma', 'Arma grande', 'Arco', 'Arrojadiza'],
@@ -113,6 +113,11 @@ function catLengua(n) {
   return LENG_MUERTAS.has(w) || /^(idioma|lengua)-muert[oa]/.test(k) ? 'Lenguas muertas' : LENG_VIVAS.has(w) || /^((alto|bajo)-aleman|idioma|(lengua|lenguaje|lingua)-(matern[oa]|viv[oa]|mater|nativ[oa])|segundo-idioma)(-|$)/.test(k) ? 'Idiomas vivos' : '';
 }
 
+/* the trades: «Manufactura (…)» and «Profesión: …», and the ones that make things written by their bare name («Cristalero»), which are a
+   Manufactura (ArM5: a Profesión is a job that makes no objects): '' if it is not one */
+const MANUF = /^(manufactura|artesan[oi]a?|(cristaler|vidrier|herrer|carpinter|ebanist|canter|albanil|alfarer|ceramist|zapater|orfebre|joyer|plater|cuchiller|espader|toneler|cester|tintorer|peleter|talabarter|guarnicioner|cordeler|flecher|hilander|costurer|encuadernador|sastre)[a-z]*|(herrador|escultor|pintor|tejedor|curtidor|bordador|fundidor|forjador|iluminador)a?|escultura|pintura|armer[oa])(-|$)/;
+const catOficio = n => { const k = tkey(n); return MANUF.test(k) ? 'Manufacturas' : /^profesion(-|$)/.test(k) ? 'Profesiones' : ''; };
+
 /* js/gate.js sets window.EM_WEB (saga, role, database) before starting the page; keys in this browser carry the saga */
 const KEYP = (window.EM_WEB.saga ? window.EM_WEB.saga.id : 'invitado') + ':';
 const S = { db: null, assets: null, uid: null, canWrite: null, owner: null, status: 'loading', pj: {}, av: {}, vis: {}, tes: {}, vd: {}, tx: {}, li: {}, arm: {}, cro: {}, al: {}, lab: {}, par: {}, pno: {}, pla: {}, lug: {}, sec: {}, con: {}, vot: {}, estado: null, fuera: {}, seen: {}, fresh: {}, timer: null };
@@ -125,4 +130,4 @@ const CON_DUENO = ['vis', 'tes', 'li', 'tx', 'arm', 'con'];
 const conFuera = key => Object.assign({}, S.fuera[key], S[key]);
 const archivoDe = que => ((S.estado && S.estado.archivoDe) || {})[que] || '';
 
-export { otraXp, otrasTxt, archivoDe, CON_DUENO, conFuera, CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, catLengua, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };
+export { otraXp, otrasTxt, archivoDe, CON_DUENO, conFuera, CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, catLengua, catOficio, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };
