@@ -52,6 +52,7 @@ const ACT_TIPOS = [
   ['Laboratorio: extraer vis', 'exposición: 2 px en algo relacionado. Un peón de vis Vim por cada diez puntos del Total de Creo Vim.'],
   ['Laboratorio: aprender de textos', 'exposición: 2 px en algo relacionado.'],
   ['Laboratorio: inventar un hechizo', 'exposición: 2 px en algo relacionado.'],
+  ['Laboratorio: ayudar a otro mago', 'exposición: 2 px en algo relacionado. Un aprendiz que ayuda a su maestro a hacer un hechizo o un objeto mágico entiende sus notas cifradas hasta su nivel.'],
   ['Laboratorio: descifrar un texto', 'exposición: 2 px en algo relacionado.'],
   ['Laboratorio: crear o montar un laboratorio', 'exposición: 2 px en algo relacionado. Dos estaciones: tres libras la primera y dos la segunda.'],
   ['Laboratorio: mejorar el laboratorio', 'exposición: 2 px en algo relacionado.'],

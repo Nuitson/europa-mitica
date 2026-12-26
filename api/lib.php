@@ -997,7 +997,7 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
                 $datos = $nuevo;
             }
             if ($ruta === 'saga/estado' && $rol !== 'master') $datos = estadoIntacto($saga['id'], votoIntacto($saga['id'], $datos));
-            if ($rol !== 'master' && str_starts_with($ruta, 'personajes/')) $datos = fichaCerradaIntacta($saga['id'], $ruta, $datos);
+            if ($rol !== 'master' && str_starts_with($ruta, 'personajes/')) $datos = cifrasIntactas($saga['id'], $ruta, fichaCerradaIntacta($saga['id'], $ruta, $datos));
             guardarDoc($saga['id'], $ruta, json_encode($datos, JSON_OUT), $t, $u['id']);
             $escritas[$ruta] = true;
         }
@@ -1065,6 +1065,14 @@ function fichaCerradaIntacta(string $saga, string $ruta, stdClass $datos): stdCl
     if ($reabre && !(property_exists($v, 'cerrada') && $v->cerrada === false)) { if (property_exists($v, 'cerrada')) $datos->cerrada = $v->cerrada; else unset($datos->cerrada); }
     // (a published character is not hidden again by its player: that would open its sheet)
     if ($despublica && (!property_exists($v, 'publicado') || $v->publicado !== false)) { if (property_exists($v, 'publicado')) $datos->publicado = $v->publicado; else unset($datos->publicado); }
+    return $datos;
+}
+/* de qué magos entiende las notas cifradas (cifras; js/app/saga/cifras.js) lo escribe el máster: lo que guarde un jugador lo deja como estaba */
+function cifrasIntactas(string $saga, string $ruta, stdClass $datos): stdClass {
+    $f = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga, $ruta])->fetchColumn();
+    $v = $f === false ? null : json_decode($f);
+    if ($v instanceof stdClass && property_exists($v, 'cifras')) $datos->cifras = $v->cifras;
+    else unset($datos->cifras);
     return $datos;
 }
 /* los personajes de esta cuenta (los que creó o le asignó el máster) y los grogs que puede elegir; al máster, todos (los grogs por elegir los ve él mismo) */

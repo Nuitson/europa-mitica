@@ -21,7 +21,7 @@ import { MONTA_TIPO, montaBox, montaOps, monTxt } from './montalab.js';
 import { invitadoBox, invTxt, labEnTxt } from './invitado.js';
 import { invitadoEn } from './visitas.js';
 import { faltaVisServ, servicioBox, servOps, servTxt, sirve } from './servicio.js';
-import { labSummary } from './library.js';
+import { ayudaTxt, labSummary } from './library.js';
 import { matrizLab } from './matrizlab.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { cierraPend, entregasDe, openPasar } from './estacion.js';
@@ -1065,7 +1065,7 @@ function openXpEditor(pjId, anio, est, pre) {
     const txt = t === 'Exposición' ? (r ? 'Exposición a ' + r : '') : t === 'Práctica' ? (d.practica !== 'hechizo' && r ? 'Practicar ' + r : '')
       : o.apr ? 'Aprender ' + (o.apr.que === 'hech' ? o.apr.hechizos.join(', ') : o.apr.tema) + ' de ' + quien(o.apr.maestro) : o.ense ? 'Enseñar ' + (o.ense.que === 'hech' ? o.ense.hechizos.map(s => s.n).join(', ') : o.ense.tema) + (o.ense.alumno ? ' a ' + quien(o.ense.alumno) : '')
       : o.entr ? 'Entrenarse en ' + o.entr.tema + ' con ' + quien(o.entr.maestro) : o.ent ? 'Entrenar ' + o.ent.tema + (o.ent.alumno ? ' a ' + quien(o.ent.alumno) : '')
-      : o.grupo ? 'Entrenar con «' + o.grupo.n + '»' : o.dom ? domaTxt(o.dom, true) : o.reg ? o.reg.desc : o.esc ? '«' + o.esc.n + '»' : o.obj ? '«' + o.obj.n + '»' : o.ca ? o.ca.con : L && L.hechizo ? '«' + L.hechizo.n + '»' : L && L.hechizos ? L.hechizos.join(', ') : L && L.nombre ? L.nombre : '';
+      : o.grupo ? 'Entrenar con «' + o.grupo.n + '»' : o.dom ? domaTxt(o.dom, true) : o.reg ? o.reg.desc : o.esc ? '«' + o.esc.n + '»' : o.obj ? '«' + o.obj.n + '»' : o.ca ? o.ca.con : L && L.tipo === 'ayudar' ? 'Ayudar ' + ayudaTxt(L) : L && L.hechizo ? '«' + L.hechizo.n + '»' : L && L.hechizos ? L.hechizos.join(', ') : L && L.nombre ? L.nombre : '';
     if (txt === d.actividad || (!txt && !descAuto)) return;
     d.actividad = txt; actI.value = txt; descAuto = txt;
   }

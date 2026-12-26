@@ -8,16 +8,31 @@ import { selectorTextos } from './tarjetalibro.js';
 import { ARTS_F, ARTS_T, artOf, h, norm } from '../base.js';
 import { S, tkey } from './state.js';
 import { canWrite, clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv, pjCar, sagaAura, skey } from './rules.js';
-import { datalist, field, inp, localPut, sel, stamp } from './core.js';
+import { datalist, field, inp, localPut, pjsSorted, sel, stamp } from './core.js';
 import { cifrasDe, first, hasUsed, ownNotes, tefo, txLabel, txList, txProblems } from './library.js';
 import { hechCat } from '../info.js';
 import { simple, tiraExtraordinaria } from './labasist.js';
 import { ininterrumpida } from './actosbase.js';
+import { ayudaDe } from './labregla.js';
 import { anotaInformidad } from './informidad.js';
 import { chipsTefo, conDescripcion, filtroArtes, ocultaDescripcion } from './hechizotip.js';
 import { MEZCLA_TXT, artesMenores, barraNiveles, clave, matrizLab, mezclaArtes } from './matrizlab.js';
 
-const LAB_KIND = { 'Laboratorio: extraer vis': 'extraer', 'Laboratorio: aprender de textos': 'aprender', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: descifrar un texto': 'descifrar', 'Traducir textos de laboratorio': 'traducir' };
+const LAB_KIND = { 'Laboratorio: extraer vis': 'extraer', 'Laboratorio: aprender de textos': 'aprender', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: ayudar a otro mago': 'ayudar', 'Laboratorio: descifrar un texto': 'descifrar', 'Traducir textos de laboratorio': 'traducir' };
+/* the works of the laboratory in which one magus can help another (seasons' types, state.js ACT_TIPOS). obra: the label of what it is
+   about; req: it has to be written; sinTotal: the page works it out without a Lab Total, so the helper adds nothing */
+const INVENTAR = 'Laboratorio: inventar un hechizo', OBJETO = 'Laboratorio: crear un objeto mágico';
+const ABRE_NOTAS = [INVENTAR, OBJETO];   // helping his master with these, an apprentice comes to understand his notes
+const AYUDAS = [
+  { k: INVENTAR, n: 'Inventar un hechizo' },
+  { k: 'Laboratorio: aprender de textos', n: 'Aprender hechizos de textos', obra: 'Hechizos que aprende' },
+  { k: OBJETO, n: 'Crear un objeto mágico' },
+  { k: 'Laboratorio: extraer vis', n: 'Extraer vis' },
+  { k: 'Laboratorio: descifrar un texto', n: 'Descifrar un texto', obra: 'Texto que descifra' },
+  { k: 'Laboratorio: fijar una Conexión Arcana', n: 'Fijar una Conexión Arcana', obra: 'Conexión con', sinTotal: true },
+  { k: 'Laboratorio: crear o montar un laboratorio', n: 'Crear o montar un laboratorio', obra: 'Laboratorio', sinTotal: true },
+  { k: 'Laboratorio: mejorar el laboratorio', n: 'Mejorar el laboratorio', obra: 'Mejora', sinTotal: true },
+  { k: 'Laboratorio', n: 'Otro trabajo de laboratorio', obra: 'Qué trabajo es', req: true, ej: 'Ritual de Longevidad, vincular un familiar, preparar el talismán…' }];
 const POR_LATIN = 20; // levels of lab text translated per point of Latin in a season (ArM5 p. 161)
 // base, comp, desc, etq: what the spell generator designs (a project of the magus, saga/proyectos.js) goes on to the sheet
 const SPELL_KEYS = ['n', 'tec', 'forma', 'nivel', 'alc', 'dur', 'obj', 'cat', 'ritual', 'base', 'comp', 'desc', 'etq'];
@@ -32,7 +47,7 @@ const BLANK = () => ({ n: '', tec: '', forma: '', nivel: '', alc: '', dur: '', o
 function labPanel(pjId, pj, base, origId, pre, hasta) {
   const ex = origId ? S.av[origId] : null;
   const prev = ex && ex.lab ? clone(ex.lab) : null;
-  const w = { textos: [], mod: '', proyecto: '', texto: '', hechizo: BLANK(), q: '' };
+  const w = { ayuda: null, textos: [], mod: '', proyecto: '', texto: '', hechizo: BLANK(), q: '' };
   if (prev) {
     w.mod = prev.mod || '';
     w.foco = !!prev.foco;
@@ -41,12 +56,14 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     if (prev.tipo === 'traducir') w.textos = (prev.textos || []).map(x => x.id || x);
     if (prev.tipo === 'inventar') { w.proyecto = prev.proyecto || ''; w.hechizo = Object.assign(BLANK(), prev.hechizo || {}); }
     if (prev.tipo === 'descifrar') w.texto = prev.texto || '';
+    if (prev.tipo === 'ayudar') w.ayuda = { maestro: prev.maestro || '', otro: prev.maestro ? '' : prev.autorTxt || '', que: prev.que || INVENTAR, obra: prev.obra || '', proyecto: prev.proyecto || '', n: (prev.hechizo || {}).n || (prev.que === OBJETO && prev.obra) || '', nivel: prev.nivel, alumno: !!prev.alumno, fin: !!prev.fin };
   } else if (pre) {
     // what an objective's proposal brings (objetivos.js, usa): its project, the spell to invent and the library text to learn it from
     if (pre.proyecto) w.proyecto = pre.proyecto;
     if (pre.hechizo) w.hechizo = Object.assign(BLANK(), pre.hechizo);
     if (Array.isArray(pre.textos)) w.textos = pre.textos.slice();
     if (pre.texto) w.texto = pre.texto;
+    if (pre.ayuda) w.ayuda = clone(pre.ayuda);
   }
   // the library as it was before this season
   const lib = txList(origId, true, pjId, hasta), byId = new Map(lib.map(t => [t._id, t]));
@@ -256,8 +273,87 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     };
   }
 
-  /* ---- decipher another magus' notes: each season adds the Lab Total in the text's Technique and Form */
+  /* ---- help another magus in the laboratory, in any of its works (AYUDAS). If the magus is his master and what they make is a spell or
+     a magic item, the apprentice understands his notes up to its level once it is finished (cifrasInfo, library.js) */
+  const magos = () => pjsSorted(false).filter(p => p._id !== pjId && /^(Magus|Maga)$/.test(p.tipo || ''));
+  // what that magus does in the laboratory in this same season: { que, obra, inv: the project of his spell or item, { proyecto, hechizo: { n, nivel } } } or null
+  const trabajo = id => {
+    const e = id && hasta != null ? entriesOf(id).find(x => skey(Number(x.anio), Number(x.est)) === hasta && AYUDAS.some(y => y.k === x.tipo)) : null;
+    if (!e) return null;
+    // (an item kept secret is not named)
+    const l = e.lab || {}, o = e.obj && e.obj.uso !== 'secreto' ? e.obj : null;
+    return { que: e.tipo, inv: l.tipo === 'inventar' && l.proyecto ? l : o && o.proyecto ? { proyecto: o.proyecto, hechizo: { n: o.n, nivel: numv(o.nivel) } } : null,
+      obra: (e.ca || {}).uso === 'secreto' ? '' : String((e.ca && e.ca.con) || (e.mon && e.mon.n) || (l.hechizos || []).join(', ') || l.nombre || (e.tipo === 'Laboratorio' && e.actividad) || '') };
+  };
+  const ayudaIni = () => { if (!w.ayuda) w.ayuda = { maestro: '', otro: '', que: '', obra: '', proyecto: '', n: '', nivel: '', alumno: pj.tipo === 'Aprendiz', fin: true }; return w.ayuda; };
+  /* what the season would keep, or what is missing: { lab } or { error } */
+  function ayudaLab() {
+    const a = ayudaIni(), n = a.maestro ? String((S.pj[a.maestro] || {}).nombre || '') : String(a.otro || '').trim(), q = AYUDAS.find(x => x.k === a.que);
+    if (habLevel(base, 'Teoría Mágica') < 1) return { error: 'Para ayudar en el laboratorio hace falta al menos 1 en Teoría Mágica.' };
+    if (!n) return { error: 'Elige a qué mago ayuda.' };
+    if (first(n) === first(pj.nombre)) return { error: 'No puede ayudarse a sí mismo: elige a otro mago.' };
+    if (!q) return { error: 'Elige en qué le ayuda.' };
+    const l = { tipo: 'ayudar', que: q.k, autor: first(n), autorTxt: n, maestro: a.maestro || '', alumno: !!a.alumno };
+    if (!ABRE_NOTAS.includes(q.k)) {
+      const obra = String(a.obra || '').trim();
+      return q.req && !obra ? { error: 'Escribe en qué trabajo le ayuda.' } : { lab: Object.assign(l, { obra: obra }) };
+    }
+    const t = trabajo(a.maestro), inv = t && t.que === q.k && t.inv, cosa = q.k === INVENTAR ? 'hechizo' : 'objeto';
+    // (a project the magus no longer has in this season, on an entry saved before, stays as it was)
+    const pr = a.proyecto ? (inv && inv.proyecto === a.proyecto ? inv : prev && prev.proyecto === a.proyecto ? prev : null) : null;
+    const h_ = pr ? pr.hechizo || {} : { n: String(a.n || '').trim(), nivel: numv(a.nivel) };
+    // (of an item, its name and its level are only needed for the master's notes; one being prepared has no level yet)
+    if (!pr && (cosa === 'hechizo' || a.alumno)) {
+      if (!h_.n) return { error: 'Escribe qué ' + cosa + ' ayuda a hacer.' };
+      if (!(numv(h_.nivel) >= 1)) return { error: 'Escribe el nivel del ' + (cosa === 'hechizo' ? 'hechizo.' : 'efecto del objeto.') };
+    }
+    return { lab: Object.assign(l, { proyecto: pr ? a.proyecto : '', hechizo: { n: h_.n || '', nivel: numv(h_.nivel) }, nivel: numv(h_.nivel), fin: pr ? false : !!a.fin }) };
+  }
+  function drawAyudar() {
+    const a = ayudaIni(), t = trabajo(a.maestro), M = magos().map(p => [p._id, p.nombre]);
+    // (at the start, what that magus is doing this season)
+    if (a.nuevo && t) { a.que = t.que; a.obra = t.obra; a.proyecto = t.inv ? t.inv.proyecto : ''; }
+    delete a.nuevo;
+    const q = AYUDAS.find(x => x.k === a.que), inv = t && t.inv;
+    const otros = [...new Map(lib.filter(x => x.cifra && !ownNotes(pj, x)).map(x => [first(x.cifra), x.cifra])).values()];
+    const sinFicha = !a.maestro && (a.otro !== '' || a.sinFicha);
+    box.appendChild(field('Mago al que ayuda', sel([['', '— Elige el mago —']].concat(M, [['otro', 'Otro, sin ficha en la saga']]), a.maestro || (sinFicha ? 'otro' : ''), v => { a.sinFicha = v === 'otro'; a.maestro = v === 'otro' ? '' : v; a.otro = ''; a.que = a.obra = a.proyecto = a.n = a.nivel = ''; a.nuevo = true; draw(kind); }), null, 'req'));
+    if (sinFicha) box.appendChild(field('Nombre del mago', inp(a.otro, v => { a.otro = v; upd(); }, { list: datalist('dl-ayuda', otros), autocomplete: 'off', placeholder: 'Escrito igual que en los textos de la biblioteca' }), null, 'req'));
+    box.appendChild(field('En qué le ayuda', sel([['', '— Elige el trabajo —']].concat(AYUDAS.map(x => [x.k, x.n + (t && t.que === x.k ? ' · lo hace esta estación' : '')])), a.que, v => { a.que = v; a.obra = t && t.que === v ? t.obra : ''; a.proyecto = t && t.que === v && inv ? inv.proyecto : ''; draw(kind); }), null, 'req'));
+    if (q && ABRE_NOTAS.includes(q.k)) {
+      const hz = q.k === INVENTAR, req = hz || a.alumno ? 'req' : '', suyo = inv && t.que === q.k;
+      if (suyo) box.appendChild(field(hz ? 'Hechizo' : 'Objeto', sel([[inv.proyecto, (hz ? txLabel(inv.hechizo || {}) : inv.hechizo.n + (inv.hechizo.nivel ? ' (nivel ' + inv.hechizo.nivel + ')' : '')) + ' · lo hace esta estación'], ['', 'Otro: escribirlo a mano']], a.proyecto, v => { a.proyecto = v; draw(kind); }), null, 'req'));
+      else if (a.proyecto) box.appendChild(h('p', { class: 'fh', text: (hz ? 'Hechizo' : 'Objeto') + ': «' + a.n + '»' + (numv(a.nivel) ? ', de nivel ' + a.nivel : '') + '.' }));
+      if (!a.proyecto) {
+        box.appendChild(h('div', { class: 'fld-row' }, [field(hz ? 'Hechizo que ayuda a hacer' : 'Objeto que ayuda a hacer', inp(a.n, v => { a.n = v; upd(); }, { autocomplete: 'off', placeholder: hz ? 'Nombre del hechizo' : 'Nombre del objeto' }), null, req),
+          field(hz ? 'Nivel' : 'Nivel del efecto', inp(a.nivel, v => { a.nivel = v; upd(); }, { type: 'number', min: '1', step: '1', inputmode: 'numeric' }), null, req)]));
+        box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: a.fin ? true : null, onchange: ev => { a.fin = ev.target.checked; upd(); } }), h('span', { text: (hz ? 'El hechizo' : 'El objeto') + ' queda terminado esta estación' })]));
+      }
+    } else if (q && q.obra) box.appendChild(field(q.obra, inp(a.obra, v => { a.obra = v; upd(); }, { autocomplete: 'off', placeholder: q.ej || '' }), null, q.req ? 'req' : ''));
+    // (only a spell or an item opens the master's notes. Who is no longer an apprentice may only have been one in an old season: the master says so)
+    const puede = pj.tipo === 'Aprendiz' || S.owner === true;
+    if (q && ABRE_NOTAS.includes(q.k) && (puede || a.alumno)) box.appendChild(h('label', { class: 'chk cer' }, [h('input', { type: 'checkbox', checked: a.alumno ? true : null, disabled: puede ? null : true, onchange: ev => { a.alumno = ev.target.checked; draw(kind); } }), h('span', { text: 'Es su maestro' }), h('small', { class: 'fh', text: 'Un aprendiz que ayuda a su maestro a hacer un hechizo o un objeto mágico entiende sus notas cifradas hasta el nivel de ese hechizo o del efecto del objeto' })]));
+    box.appendChild(sum);
+    upd = () => {
+      sum.innerHTML = '';
+      const r = ayudaLab(), da = ayudaDe(numv(pjCar(pj).Inteligencia), habLevel(base, 'Teoría Mágica'));
+      if (r.error) { sum.appendChild(aviso([r.error])); return; }
+      bloq = [];
+      const l = r.lab, ya = cif[l.autor] || 0;
+      sum.appendChild(h('p', { class: 'fh', text: q.sinTotal ? 'Este trabajo no se calcula con un Total de Laboratorio: la ayuda queda anotada, sin bono.'
+        : 'Le ' + (da < 0 ? 'resta' : 'suma') + ' Inteligencia + Teoría Mágica = ' + Math.abs(da) + ' ' + (da < 0 ? 'del' : 'al') + ' Total de Laboratorio de ' + l.autorTxt + (l.maestro ? ': no se aplica solo, apúntalo en su estación, en «Otros bonos».' : '.') }));
+      if (!l.alumno || !ABRE_NOTAS.includes(l.que)) return;
+      const que = l.que === INVENTAR ? 'el hechizo' : 'el objeto';
+      sum.appendChild(okLine(l.nivel && ya >= l.nivel ? 'Ya entiende las notas cifradas de ' + l.autorTxt + ' hasta nivel ' + ya + '.'
+        : l.proyecto ? 'Entenderá las notas cifradas de ' + l.autorTxt + ' hasta ' + (l.nivel ? 'nivel ' + l.nivel : 'el nivel de su efecto') + ' cuando ' + l.autorTxt + ' termine ' + que + ' y pase la estación.'
+          : l.fin ? 'Al pasar la estación entenderá las notas cifradas de ' + l.autorTxt + ' hasta nivel ' + l.nivel + '.' : 'Entenderá sus notas cuando ' + que + ' se termine: marca la casilla en la estación en que lo acaben.'));
+    };
+  }
+
+  /* ---- decipher another magus' notes: each season adds the Lab Total in the text's Technique and Form. It starts with as many
+     points as the highest level he already understands of that magus (ArM5 p. 162) */
   const decAcc = id => others.reduce((s, e) => s + (e.lab && e.lab.tipo === 'descifrar' && e.lab.texto === id ? numv(e.lab.puntos) : 0), 0);
+  const partida = t => Math.min(cif[first(t.cifra)] || 0, numv(t.nivel));
   function drawDescifrar() {
     const L = lib.filter(t => t._id === w.texto || (t.cifra && !ownNotes(pj, t) && (cif[first(t.cifra)] || 0) < numv(t.nivel)));
     if (!L.length) { box.appendChild(h('p', { class: 'note', text: 'No hay en la biblioteca notas cifradas de otro mago que le falte descifrar.' })); return; }
@@ -268,8 +364,8 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       sum.innerHTML = '';
       const t = byId.get(w.texto);
       if (!t) { sum.appendChild(h('p', { class: 'fh', text: 'Elige las notas cifradas que estudia.' })); return; }
-      const LT = labTotal(pj, base, t.tec, t.forma, { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Textos'] }), before = decAcc(t._id), acc = before + LT.total, nivel = numv(t.nivel);
-      sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(t) + ': ' + labTxt(LT) + '. Acumula ' + acc + ' de ' + nivel + (before ? ' (llevaba ' + before + ')' : '') + '.' }));
+      const LT = labTotal(pj, base, t.tec, t.forma, { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Textos'] }), sal = partida(t), pts = decAcc(t._id), acc = sal + pts + LT.total, nivel = numv(t.nivel), de = [sal ? 'parte de ' + sal + ' por lo que ya entiende de sus notas' : '', pts ? 'llevaba ' + pts : ''].filter(Boolean).join('; ');
+      sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(t) + ': ' + labTxt(LT) + '. Acumula ' + acc + ' de ' + nivel + (de ? ' (' + de + ')' : '') + '.' }));
       sum.appendChild(okLine(acc >= nivel ? 'Lo descifra: puede usar y traducir las notas de ' + t.cifra + ' hasta nivel ' + nivel + '.' : 'Faltan ' + (nivel - acc) + ' puntos: necesita más estaciones.'));
     };
   }
@@ -322,7 +418,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     box.hidden = !kind;
     if (!kind) return;
     if (!/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) box.appendChild(h('p', { class: 'note', text: 'El trabajo de laboratorio es cosa de magos y aprendices.' }));
-    ({ aprender: drawAprender, inventar: drawInventar, descifrar: drawDescifrar, traducir: drawTraducir, extraer: drawExtraer })[kind]();
+    ({ aprender: drawAprender, inventar: drawInventar, ayudar: drawAyudar, descifrar: drawDescifrar, traducir: drawTraducir, extraer: drawExtraer })[kind]();
     upd();
   }
 
@@ -350,10 +446,11 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       const lab = { tipo: kind, proyecto: w.proyecto || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), hechizo: hech, total: LT.total, puntos: pts, acumulado: acc, fin: fin, mod: numv(w.mod) || 0, foco: !!w.foco, exp: w.exp ? clone(w.exp) : null };
       return { lab: lab, add: fin && !spells.has(tkey(hech.n)) ? [hech] : [] };
     }
+    if (kind === 'ayudar') { const r = ayudaLab(); return r.error ? r : { lab: r.lab, add: [] }; }
     if (kind === 'descifrar') {
       const t = byId.get(w.texto);
       if (!t) return { error: 'Elige las notas cifradas que descifra.' };
-      const LT = labTotal(pj, base, t.tec, t.forma, { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Textos'] }), acc = decAcc(t._id) + LT.total;
+      const LT = labTotal(pj, base, t.tec, t.forma, { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Textos'] }), acc = partida(t) + decAcc(t._id) + LT.total;
       return { lab: { tipo: kind, texto: t._id, nombre: txLabel(t), nivel: numv(t.nivel), autor: first(t.cifra), autorTxt: t.cifra, tec: t.tec, forma: t.forma, total: LT.total, puntos: LT.total, acumulado: acc, mod: numv(w.mod) || 0 }, add: [] };
     }
     const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
@@ -366,7 +463,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     const nuevos = lib.filter(t => !known(t)), P = [...projects().values()].filter(p => !p.fin), cif_ = lib.filter(t => t.cifra && !ownNotes(pj, t) && (cif[first(t.cifra)] || 0) < numv(t.nivel));
     const LT = labTotal(pj, base, 'Creo', 'Vim', { pjId: pjId, act: ['Extracción de vis'] }).total;
     return { nuevos: nuevos.length, alcanza: nuevos.filter(t => numv(t.nivel) <= labTotal(pj, base, t.tec, t.forma, { ajeno: ajeno(t), pjId: pjId, act: ['Hechizos', 'Textos'] }).total).length,
-      proyectos: P.length, abiertos: P.map(p => ({ id: p.id, n: p.hechizo.n, acc: p.acc, nivel: numv(p.hechizo.nivel) })), cifrados: cif_.length, cifradosId: cif_.map(t => t._id),
+      trabajan: magos().filter(p => trabajo(p._id)).map(p => p.nombre), proyectos: P.length, abiertos: P.map(p => ({ id: p.id, n: p.hechizo.n, acc: p.acc, nivel: numv(p.hechizo.nivel) })), cifrados: cif_.length, cifradosId: cif_.map(t => t._id),
       traducibles: lib.filter(t => t.cifra || tkey(t.idioma || 'Latín') !== 'latin').length, peones: sagaAura() > 0 ? Math.max(0, Math.ceil(Math.max(0, LT) / 10)) : 0 };
   }
   return { box: box, draw: draw, collect: collect, hay: hay, setRut: r => { rx.bono = r.bono || 0; rx.horas = r.horas || 0; upd(); alMod(); } };

@@ -9,6 +9,7 @@ import { sirve } from './servicio.js';
 import { ACT_OCULTOS, ACT_TIPOS, KEYP } from './state.js';
 import { actoAlcance, actoDe, actoSigue } from './actosregla.js';
 import { libroDeRegla } from './reglasoficiales.js';
+import { ayudaTxt } from './library.js';
 import { abLvl, artLvl, clone, entriesOf, labDe, numv, reservaVis, sagaAura, skey, sname, traitLevel } from './rules.js';
 
 const esLab = t => /^Laboratorio|^Traducir textos de laboratorio/.test(t || '');
@@ -35,7 +36,7 @@ const FICHAS = {
 /* the picture of each card (img/actividades/*.svg, drawn by herramientas/dibujos_actividades.py) and the colour of its group (styles.css, .act-c-*) */
 const DIBUJO = {
   'Estudio: textos': 'textos', 'Estudio: vis': 'vis', 'Aprender': 'aprender', 'Enseñar': 'ensenar', 'Entrenamiento': 'entrenarse', 'Entrenar': 'entrenar', 'Entrenar en grupo': 'grupo', 'Práctica': 'practicar', 'Exposición': 'exposicion', 'Domar una criatura': 'domar',
-  'Laboratorio: extraer vis': 'extraer', 'Laboratorio: aprender de textos': 'aprender-hechizo', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: descifrar un texto': 'descifrar',
+  'Laboratorio: extraer vis': 'extraer', 'Laboratorio: aprender de textos': 'aprender-hechizo', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: ayudar a otro mago': 'ensenar', 'Laboratorio: descifrar un texto': 'descifrar',
   'Laboratorio: crear o montar un laboratorio': 'crear-lab', 'Laboratorio: mejorar el laboratorio': 'mejorar-lab', 'Laboratorio: crear un objeto mágico': 'objeto', 'Laboratorio: fijar una Conexión Arcana': 'conexion',
   'Traducir textos de laboratorio': 'traducir', 'Escribir un libro': 'escribir', 'Copiar un libro': 'copiar', 'Enseñanza': 'aprender', 'Aventura': 'aventura'
 };
@@ -76,6 +77,7 @@ function situacion(x) {
     'Laboratorio: extraer vis': T.peones ? { hay: 'Sacaría ' + n_(T.peones, 'peón', 'peones') + ' de Vim' } : { hay: 'Con su Total de ahora no sacaría ningún peón' },
     'Laboratorio: aprender de textos': T.nuevos ? { hay: n_(T.nuevos, 'texto', 'textos') + ' de hechizos que no conoce' + (T.alcanza < T.nuevos ? '; a su alcance, ' + T.alcanza : '') } : { no: 'La biblioteca no tiene textos de hechizos que no conozca.' },
     'Laboratorio: inventar un hechizo': { hay: T.proyectos ? n_(T.proyectos, 'proyecto', 'proyectos') + ' a medias' : 'Uno nuevo' },
+    'Laboratorio: ayudar a otro mago': { hay: T.trabajan.length ? 'En el laboratorio esta estación: ' + T.trabajan.slice(0, 3).join(' · ') + (T.trabajan.length > 3 ? ' y ' + (T.trabajan.length - 3) + ' más' : '') : 'En cualquier trabajo de laboratorio' },
     'Laboratorio: descifrar un texto': T.cifrados ? { hay: n_(T.cifrados, 'texto cifrado', 'textos cifrados') } : { no: 'No hay notas cifradas de otro mago por descifrar.' },
     'Traducir textos de laboratorio': T.traducibles ? { hay: n_(T.traducibles, 'texto', 'textos') + ' por pasar al latín' } : { no: 'Todos los textos de la biblioteca están ya en latín.' },
     'Laboratorio: mejorar el laboratorio': labDe(x.pjId) ? { hay: '«' + (labDe(x.pjId).n || 'Laboratorio') + '»' } : nInv ? { hay: n_(nInv, 'laboratorio', 'laboratorios') + ' en ' + inv.n } : { no: 'No tiene laboratorio asignado: créalo o elígelo en su pestaña Laboratorio.' },
@@ -136,6 +138,14 @@ function seguirCon(x, anio, est) {
   else if (t === 'Domar una criatura') { const y = x.act.hay().doma.sigue; if (y) { p = { dom: { que: 'domar', proyecto: y.proyecto, modo: y.modo }, reparto: expo }; que = '«' + y.n + '»: lleva ' + y.acc + ', tiene que superar ' + y.total; } }
   else if (t === 'Escribir un libro') { if (u.esc && u.esc.tipo === 'Summa' && !u.esc.fin && u.esc.proyecto) { p = { esc: { tipo: 'Summa', proyecto: u.esc.proyecto }, reparto: expo }; que = '«' + u.esc.n + '»: lleva ' + u.esc.acumulado + ' de ' + u.esc.total + ' puntos'; } }
   else if (t === 'Laboratorio: inventar un hechizo') { const y = u.lab && T.abiertos.find(z => z.id === u.lab.proyecto); if (y) { p = { proyecto: y.id, reparto: expo }; que = '«' + y.n + '»: lleva ' + y.acc + ' de ' + y.nivel + ' puntos'; } }
+  else if (t === 'Laboratorio: ayudar a otro mago') {
+    const l = u.lab;
+    if (l && l.autorTxt && !l.fin) {
+      const z = l.hechizo || {};
+      p = { ayuda: { maestro: l.maestro || '', otro: l.maestro ? '' : l.autorTxt, que: l.que, obra: l.obra || '', proyecto: '', n: z.n || '', nivel: l.nivel || '', alumno: !!l.alumno, fin: false, nuevo: true }, reparto: expo };
+      que = ayudaTxt(l).replace(/^a/, 'A');
+    }
+  }
   else if (t === 'Laboratorio: descifrar un texto') { if (u.lab && T.cifradosId.includes(u.lab.texto)) { p = { texto: u.lab.texto, reparto: expo }; que = u.lab.nombre; } }
   else if (t === 'Laboratorio: crear un objeto mágico') {
     const o = u.obj;
@@ -176,6 +186,7 @@ function resumenTxt(base, filas, o) {
     if (L.tipo === 'extraer') out.push('+' + n_(L.peones, 'peón', 'peones') + ' de Vim');
     if (L.tipo === 'aprender') out.push('aprende ' + n_(L.textos.length, 'hechizo', 'hechizos'));
     if (L.tipo === 'inventar') out.push(L.fin ? 'termina «' + L.hechizo.n + '»' : '«' + L.hechizo.n + '»: ' + L.acumulado + ' de ' + L.hechizo.nivel + ' puntos');
+    if (L.tipo === 'ayudar') out.push('ayuda ' + ayudaTxt(L));
     if (L.tipo === 'descifrar') out.push(L.acumulado >= L.nivel ? 'lo descifra' : 'lleva ' + L.acumulado + ' de ' + L.nivel + ' puntos');
     if (L.tipo === 'traducir') out.push('traduce ' + n_(L.textos.length, 'texto', 'textos'));
   }

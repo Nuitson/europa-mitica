@@ -98,18 +98,48 @@ function txList(skip, conAliada, pjId, hasta) {
   return out;
 }
 
-/* the ciphers a magus has broken: { first name of the cipher's magus: highest level deciphered }. Deciphering a text takes
-   seasons of Lab Total points (lab.tipo «descifrar»); once they reach its level, the magus reads that author's notes up to it */
+/* whose notes a magus understands, one line for each reason: [{ autor: first name, n, nivel, via, txt }]
+   - 'master': the list the master writes on the sheet (personajes/{id}.cifras, cifras.js)
+   - 'ayuda': as an apprentice he helped his master to make a spell or an item (lab.tipo «ayudar», alumno): up to its level once it is finished
+   - 'descifrar': seasons of Lab Total points on one of that magus's texts, until they reach its level. A text of a higher level
+     starts with as many points as the highest level already understood (ArM5 p. 162) */
+function cifrasInfo(pjId, skip, hasta) {
+  const out = [], sabe = {}, acc = new Map();
+  const add = (n, nivel, via, txt) => { const a = first(n); if (!a || !(nivel > 0)) return; out.push({ autor: a, n: String(n).trim(), nivel: nivel, via: via, txt: txt }); sabe[a] = Math.max(sabe[a] || 0, nivel); };
+  const L = (S.pj[pjId] || {}).cifras;
+  (Array.isArray(L) ? L : []).forEach(x => add(x && x.n, numv(x && x.nivel), 'master', String((x && x.nota) || '').trim() || 'Lo dice el máster'));
+  Object.keys(S.av).filter(id => id !== skip && S.av[id].pj === pjId && S.av[id].lab && dentro(S.av[id], hasta)).map(id => S.av[id])
+    .sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est)).forEach(e => {
+      const l = e.lab;
+      if (l.tipo === 'ayudar' && l.alumno && l.hechizo) add(l.autorTxt, nivelAyuda(l, hasta), 'ayuda', 'Ayudó a hacer «' + l.hechizo.n + '»');
+      if (l.tipo !== 'descifrar' || !l.texto) return;
+      const a = acc.get(l.texto) || { pts: 0, nivel: numv(l.nivel), autor: l.autor || '', n: l.autorTxt || l.autor, txt: l.nombre || 'un texto' };
+      a.pts += numv(l.puntos);
+      acc.set(l.texto, a);
+    });
+  // (one text may give the points another one lacked: again until nothing changes)
+  const faltan = [...acc.values()].filter(a => a.autor && a.nivel);
+  for (let i = 0; i < faltan.length;) {
+    const a = faltan[i];
+    if (a.pts + (sabe[a.autor] || 0) < a.nivel) { i++; continue; }
+    add(a.n, a.nivel, 'descifrar', 'Descifró ' + a.txt);
+    faltan.splice(i, 1); i = 0;
+  }
+  return out;
+}
+/* the level of the spell or the item's effect an apprentice helped with, 0 while it is not finished. With the project of a magus of the saga,
+   when a season of his finishes it (an item being prepared had no level yet: it is the one it ends with) */
+function nivelAyuda(l, hasta) {
+  if (!l.proyecto) return l.fin ? numv(l.nivel) : 0;
+  return Object.values(S.av).filter(e => e.pj === l.maestro && dentro(e, hasta)).reduce((n, e) => {
+    const x = e.lab && e.lab.tipo === 'inventar' && e.lab.proyecto === l.proyecto && e.lab.fin ? e.lab.hechizo : e.obj && e.obj.proyecto === l.proyecto && e.obj.fin ? e.obj : null;
+    return Math.max(n, x ? numv(x.nivel) : 0);
+  }, 0);
+}
+/* the same in short: { first name of the notes' magus: highest level understood } */
 function cifrasDe(pjId, skip, hasta) {
-  const acc = new Map(), out = {};
-  Object.keys(S.av).forEach(id => {
-    const e = S.av[id], L = e.lab;
-    if (e.pj !== pjId || id === skip || !dentro(e, hasta) || !L || L.tipo !== 'descifrar' || !L.texto) return;
-    const a = acc.get(L.texto) || { pts: 0, nivel: numv(L.nivel), autor: L.autor || '' };
-    a.pts += numv(L.puntos);
-    acc.set(L.texto, a);
-  });
-  acc.forEach(a => { if (a.autor && a.nivel && a.pts >= a.nivel) out[a.autor] = Math.max(out[a.autor] || 0, a.nivel); });
+  const out = {};
+  cifrasInfo(pjId, skip, hasta).forEach(x => { out[x.autor] = Math.max(out[x.autor] || 0, x.nivel); });
   return out;
 }
 /* what stops a magus from working from a text: [] when nothing does. c: calc() of the magus; cif: cifrasDe(); lvl(c, n): an
@@ -125,12 +155,18 @@ function txProblems(pj, t, c, cif, lvl) {
   return out;
 }
 
+/* whom he helps and with what (lab.tipo «ayudar»): «a Damyanus Ex Tytalus: inventar un hechizo, «Pilum» (nivel 20)» */
+function ayudaTxt(L) {
+  const q = String(L.que || '').replace(/^Laboratorio(: )?/, ''), o = L.hechizo && L.hechizo.n ? '«' + L.hechizo.n + '»' + (numv(L.nivel) ? ' (nivel ' + numv(L.nivel) + ')' : '') : L.obra ? (q ? '«' + L.obra + '»' : L.obra) : '';
+  return 'a ' + (L.autorTxt || 'otro mago') + (q || o ? ': ' + [q, o].filter(Boolean).join(', ') : '');
+}
 /* one line for a season's lab work: «Aprende Pilum de fuego (CrIg 20)», «Inventa … · 12 de 25 puntos» */
 function labSummary(e) {
   const L = e && e.lab;
   if (!L) return '';
   if (L.tipo === 'aprender') return 'Aprende de textos: ' + ((L.hechizos || []).join(', ') || 'ningún hechizo') + (L.total != null ? ' · Total de Laboratorio ' + L.total : '');
   if (L.tipo === 'inventar') return 'Inventa ' + txLabel(L.hechizo || {}) + ' · ' + numv(L.acumulado) + ' de ' + numv((L.hechizo || {}).nivel) + ' puntos' + (L.fin ? ' · terminado' : '') + (L.exp ? ' · experimentando (+' + (L.exp.dado + L.exp.riesgo) + ', riesgo ' + L.exp.riesgo + '): ' + L.exp.fila : '');
+  if (L.tipo === 'ayudar') return 'Ayuda ' + ayudaTxt(L);
   if (L.tipo === 'descifrar') return 'Descifra ' + (L.nombre || 'un texto') + ' de ' + (L.autorTxt || 'otro mago') + ' · ' + numv(L.acumulado) + ' de ' + numv(L.nivel) + ' puntos' + (numv(L.acumulado) >= numv(L.nivel) ? ' · descifrado' : '');
   if (L.tipo === 'traducir') return 'Traduce al latín: ' + ((L.textos || []).map(x => x.n || x).join(', ') || 'ningún texto');
   return '';
@@ -250,4 +286,4 @@ function openTextEditor(id, como) {
   });
 }
 
-export { cifrasDe, esEnc, first, hasUsed, hojaRows, IDIOMAS, labSummary, libSheet, names, openTextEditor, ownNotes, tefo, txLabel, txList, txProblems };
+export { ayudaTxt, cifrasDe, cifrasInfo, esEnc, first, hasUsed, hojaRows, IDIOMAS, labSummary, libSheet, names, openTextEditor, ownNotes, tefo, txLabel, txList, txProblems };

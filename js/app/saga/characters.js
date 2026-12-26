@@ -50,6 +50,7 @@ import { viewEditor } from '../creation/editor.js';
 import { iconoCat, iconoHab } from './iconos.js';
 import { aplicaRutinas, rutinaLineas } from './rutinas.js';
 import { labSummary } from './library.js';
+import { cifrasPanel } from './cifras.js';
 import { pjLab } from './laboratory.js';
 import { viewAlianza, viewOtras } from './covenant.js';
 import { viewArmeria } from './armeria.js';
@@ -398,6 +399,7 @@ function viewPj(id, tab) {
       main.appendChild(h('p', { class: 'note', text: 'Lanzamiento: Técnica + Forma (con sus Mañas) + ' + castCarTxt() + ' + aura (' + castAuraTxt(pj, c) + ')' + ' + maestría' + (malusOf(pj) ? ' + malus por heridas y fatiga (' + sgn(malusOf(pj)) + ')' : '') + ' + voz y gestos + vis (en el hechizo elegido, de cada Arte no más peones que su puntuación)' + (cer ? ' + Artes Liberales + Filosofía (ceremonial)' : hz.some(isRitual) ? '; los rituales suman además Artes Liberales + Filosofía' : '') + (imp && impioOn() ? ' + el Arte más bajo otra vez (acto impío)' : '') + ', sin dado. Un hechizo formulaico se lanza sin fatiga si el total más el dado iguala su nivel.' + (bd ? ' En esta aura se tiran ' + bd + ' dados de pifia más.' : '') }));
       main.appendChild(h('p', { class: 'note', text: 'Ceremonial y rituales: 15 minutos por magnitud. En ArM5 el lanzamiento ceremonial es para hechizos espontáneos; con un formulaico hace falta la maestría Lanzamiento ceremonial (Houses of Hermes: Societates p. 60). La casilla se recuerda en este navegador.' }));
     } else main.appendChild(h('p', { class: 'note', text: 'Sin hechizos todavía.' }));
+    if (/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) main.appendChild(cifrasPanel(id, pj));
     main.appendChild(h('div', { class: 'actions' }, [
       puedo(id) ? h('button', { type: 'button', class: 'btn', onclick: () => abreGenerador(id, pj, c) }, 'Diseñar un hechizo') : null,
       h('a', { class: 'btn ghost', href: '#guias-hechizos', text: 'Guías de hechizos' }),
