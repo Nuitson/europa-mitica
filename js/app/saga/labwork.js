@@ -18,7 +18,8 @@ import { ininterrumpida } from './actosbase.js';
 import { ayudaDe } from './labregla.js';
 import { anotaInformidad } from './informidad.js';
 import { chipsTefo, conDescripcion, filtroArtes, ocultaDescripcion } from './hechizotip.js';
-import { MEZCLA_TXT, artesMenores, barraNiveles, clave, matrizLab, mezclaArtes } from './matrizlab.js';
+import { MEZCLA_TXT, artesMenores, clave, matrizLab, mezclaArtes } from './matrizlab.js';
+import { conSigno, tarjetaCuenta, tarjetaCupo, tarjetaPuntos } from './tarjetaavance.js';
 
 const LAB_KIND = { 'Laboratorio: extraer vis': 'extraer', 'Laboratorio: aprender de textos': 'aprender', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: ayudar a otro mago': 'ayudar', 'Laboratorio: descifrar un texto': 'descifrar', 'Traducir textos de laboratorio': 'traducir' };
 /* the works of the laboratory in which one magus can help another (seasons' types, state.js ACT_TIPOS). obra: the label of what it is
@@ -40,6 +41,9 @@ const POR_LATIN = 20; // levels of lab text translated per point of Latin in a s
 const SPELL_KEYS = ['n', 'tec', 'forma', 'nivel', 'alc', 'dur', 'obj', 'cat', 'ritual', 'base', 'comp', 'desc', 'etq'];
 const spellOf = t => { const s = {}; SPELL_KEYS.forEach(k => { if (t[k] != null && t[k] !== '' && t[k] !== false) s[k] = t[k]; }); s.nivel = numv(s.nivel); return s; };
 const warnList = l => l.length ? h('ul', { class: 'lab-warn' }, l.map(t => h('li', { text: t }))) : null;
+const NIV = ['nivel', 'niveles'];
+/* a text as a row of a card: its name with its Arts, its level, and its description on hover */
+const filaTexto = (t, mal) => ({ n: h('span', { class: 'hz-n' }, [h('b', { text: t.n || 'Sin nombre' }), chipsTefo(t)]), v: numv(t.nivel), mal: mal, li: li => conDescripcion(li, t) });
 const okLine = t => h('p', { class: 'lab-ok', text: t });
 const BLANK = () => ({ n: '', tec: '', forma: '', nivel: '', alc: '', dur: '', obj: '' });
 
@@ -166,11 +170,8 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
         if (t.errores) av.push(t.n + ': es una copia con errores deliberados sin corregir; si falla una tirada de Inteligencia + Teoría Mágica contra 12, tira como si hubiera pifiado una experimentación («Laboratorio» → «Textos con errores»).');
         if (known(t)) av.push(t.n + ': ya lo conoce.');
       });
-      sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(t0) + (men ? ', ' + MEZCLA_TXT : '') + ': ' + labTxt(LT) + '. Niveles de esta estación: ' + niv + '.' }));
       // what each text takes from the Lab Total, one after the other
-      let resto = LT.total;
-      sum.appendChild(barraNiveles(niv, LT.total, 'Niveles aprendidos sobre el Total de Laboratorio de ' + tefo(t0)));
-      sum.appendChild(h('ul', { class: 'lv-lista' }, chosen.map(t => { resto -= numv(t.nivel); return conDescripcion(h('li', { class: resto < 0 ? 'mal' : null }, [h('span', { class: 'hz-n' }, [h('b', { text: t.n || 'Sin nombre' }), chipsTefo(t), h('span', { text: '−' + numv(t.nivel) + ' → quedan ' + resto })])]), t); })));
+      sum.appendChild(tarjetaCupo({ titulo: 'Niveles que aprende', uni: NIV, usa: niv, cabe: LT.total, tope: ['Total de Laboratorio de ' + tefo(t0) + (men ? ', ' + MEZCLA_TXT : ''), labTxt(LT)], L: chosen.map(t => filaTexto(t, problems(t).length > 0)) }));
       const usado = new Map(); chosen.forEach(t => { const k = clave(t.tec, t.forma); usado.set(k, (usado.get(k) || 0) + numv(t.nivel)); });
       sum.appendChild(matrizLab(pj, base, pjId, { opts: { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos', 'Textos'] }, usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + pj.nombre }));
       sum.appendChild(aviso(av) || okLine('Aprende ' + chosen.map(t => t.n).join(', ') + ': pasa' + (chosen.length > 1 ? 'n' : '') + ' a la ficha y a «Agotado por» al guardar.'));
@@ -274,12 +275,11 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       if (expPierde()) av.push('La tirada de experimentación (' + w.exp.fila + ') hace perder la estación: 0 puntos.');
       else if (LT.total <= nivel) av.push('El Total de Laboratorio (' + LT.total + ') tiene que superar el nivel del hechizo (' + nivel + ').');
       if (spells.has(tkey(x.n))) av.push((x.n || 'Ese hechizo') + ': ya lo conoce.');
-      sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(x) + ': ' + labTxt(LT) + '. Esta estación suma ' + pts + ' puntos' + (cur ? ' (lleva ' + cur.acc + ')' : '') + ': ' + acc + ' de ' + nivel + '.' }));
-      const rest = nivel - acc, more = pts ? Math.ceil(rest / pts) : 0;
-      sum.appendChild(barraNiveles(Math.min(acc, nivel), nivel, 'Puntos del hechizo (' + (cur ? cur.acc + ' antes + ' : '') + pts + ' esta estación)'));
+      const rest = nivel - acc;
+      sum.appendChild(tarjetaPuntos({ titulo: 'Avance del hechizo', antes: cur ? cur.acc : 0, gana: pts, total: nivel, meta: 'Puntos que hacen falta: el nivel del hechizo', mal: !pts,
+        filas: [['Total de Laboratorio de ' + tefo(x), LT.total, labTxt(LT)], ['Nivel del hechizo', conSigno(-nivel)]].concat(expPierde() ? [['Experimentación: ' + w.exp.fila, 'pierde la estación']] : []) }));
       sum.appendChild(mx(new Map([[clave(artOf(x.tec), artOf(x.forma)), nivel]])));
-      sum.appendChild(aviso(av) || okLine(rest <= 0 ? 'Lo termina esta estación: pasa a la ficha, y su texto, en sus notas cifradas, a la biblioteca.'
-        : 'Faltan ' + rest + ' puntos' + (!pts ? '.' : more === 1 ? ': una estación más a este ritmo.' : ': unas ' + more + ' estaciones más a este ritmo.')));
+      { const mal = aviso(av); if (mal || rest <= 0) sum.appendChild(mal || okLine('Pasa a la ficha, y su texto, en sus notas cifradas, a la biblioteca.')); }
     };
   }
 
@@ -350,8 +350,9 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       if (r.error) { sum.appendChild(aviso([r.error])); return; }
       bloq = [];
       const l = r.lab, ya = cif[l.autor] || 0;
+      if (!q.sinTotal) sum.appendChild(tarjetaCuenta({ titulo: 'Lo que ayuda', dato: 'En el Total de Laboratorio de ' + l.autorTxt, filas: [['Inteligencia', numv(pjCar(pj).Inteligencia)], ['Teoría Mágica', habLevel(base, 'Teoría Mágica')]], total: [da < 0 ? 'Resta a su Total' : 'Suma a su Total', conSigno(da)], mal: da < 0 }));
       sum.appendChild(h('p', { class: 'fh', text: q.sinTotal ? 'Este trabajo no se calcula con un Total de Laboratorio: la ayuda queda anotada, sin bono.'
-        : 'Le ' + (da < 0 ? 'resta' : 'suma') + ' Inteligencia + Teoría Mágica = ' + Math.abs(da) + ' ' + (da < 0 ? 'del' : 'al') + ' Total de Laboratorio de ' + l.autorTxt + (l.maestro ? ': no se aplica solo, apúntalo en su estación, en «Otros bonos».' : '.') }));
+        : l.maestro ? 'No se aplica solo: apúntalo en la estación de ' + l.autorTxt + ', en «Otros bonos».' : 'Se apunta en la estación de ' + l.autorTxt + ', en «Otros bonos».' }));
       if (!l.alumno || !ABRE_NOTAS.includes(l.que)) return;
       const que = l.que === INVENTAR ? 'el hechizo' : 'el objeto';
       sum.appendChild(okLine(l.nivel && ya >= l.nivel ? 'Ya entiende las notas cifradas de ' + l.autorTxt + ' hasta nivel ' + ya + '.'
@@ -394,17 +395,20 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       const d = descifra();
       if (!d) { sum.appendChild(h('p', { class: 'fh', text: 'Marca las notas cifradas que estudia.' })); return; }
       const varios = d.L.length > 1;
-      sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(d.L[0].t) + ': ' + labTxt(d.LT) + '.' + (varios && !d.av.length ? ' Usa ' + d.gasta + '.' : '') }));
-      sum.appendChild(h('ul', { class: 'lv-lista' }, d.L.map(x => {
-        const sal = partida(x.t), pts = decAcc(x.t._id), de = [sal ? 'parte de ' + sal + ' por lo que ya entiende de sus notas' : '', pts ? 'llevaba ' + pts : ''].filter(Boolean).join('; ');
-        return conDescripcion(h('li', null, h('span', { class: 'hz-n' }, [h('b', { text: x.t.n || 'Sin nombre' }), chipsTefo(x.t), h('span', { text: (varios ? 'necesita ' + x.puntos + ' puntos para llegar a ' + numv(x.t.nivel) : 'acumula ' + x.acc + ' de ' + numv(x.t.nivel)) + (de ? ' (' + de + ')' : '') })])), x.t);
-      })));
+      // one text: its points, season after season; several: what they lack has to fit in the Lab Total
+      const deLT = ['Total de Laboratorio de ' + tefo(d.L[0].t), labTxt(d.LT)];
+      if (varios) sum.appendChild(tarjetaCupo({ titulo: 'Puntos que gasta', uni: ['punto', 'puntos'], usa: d.gasta, cabe: d.LT.total, tope: deLT, mal: d.av.length > 0,
+        L: d.L.map(x => { const ll = llevaDesc(x.t); return Object.assign(filaTexto(x.t), { v: x.puntos, nota: 'nivel ' + numv(x.t.nivel) + (ll ? ', ya llevaba ' + ll : '') }); }) }));
+      else {
+        const x = d.L[0], sal = partida(x.t), pts = decAcc(x.t._id);
+        sum.appendChild(conDescripcion(tarjetaPuntos({ titulo: 'Descifra «' + (x.t.n || 'Sin nombre') + '»', antes: sal + pts, gana: x.puntos, total: numv(x.t.nivel), meta: 'Puntos que hacen falta: el nivel del texto', mal: d.av.length > 0 || !x.puntos,
+          filas: [[deLT[0], d.LT.total, deLT[1]]].concat(sal ? [['Parte de lo que ya entiende', sal, 'De las notas de ' + x.t.cifra + '; cuenta en lo que llevaba']] : []) }), x.t));
+      }
       const mal = aviso(d.av);
       if (mal) { sum.appendChild(mal); return; }
       // (a forecast: he understands nothing new until the season is saved and passes)
       const M = new Map();
       d.L.filter(x => x.acc >= numv(x.t.nivel)).forEach(x => { const a = first(x.t.cifra), y = M.get(a) || { n: x.t.cifra, nivel: 0 }; y.nivel = Math.max(y.nivel, numv(x.t.nivel)); M.set(a, y); });
-      if (!M.size) { const x = d.L[0]; sum.appendChild(okLine('Con esta estación no lo descifra: le faltarán ' + (numv(x.t.nivel) - x.acc) + ' puntos y necesita más estaciones.')); }
       [...M].forEach(([a, y]) => {
         const ya = cif[a] || 0;
         sum.appendChild(okLine(ya >= y.nivel ? 'Ya entiende las notas de ' + y.n + ' hasta nivel ' + ya + '.' : 'Con esta estación ' + (varios ? 'los' : 'lo') + ' descifra: cuando pase, entenderá las notas de ' + y.n + ' hasta nivel ' + y.nivel + '. Ahora ' + (ya ? 'solo las entiende hasta nivel ' + ya : 'todavía no las entiende') + '.'));
@@ -434,12 +438,13 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     upd = () => {
       sum.innerHTML = ''; bloq = [];
       const chosen = traduce();
-      const cap = habLevel(base, 'Latín') * POR_LATIN;
-      if (!chosen.length) { sum.appendChild(h('p', { class: 'fh', text: 'Marca los textos que traduce. Le caben ' + cap + ' niveles esta estación (Latín × ' + POR_LATIN + ').' })); return; }
+      const lat = habLevel(base, 'Latín'), cap = lat * POR_LATIN;
+      const cupo = (usa, L) => tarjetaCupo({ titulo: 'Niveles que traduce', uni: NIV, usa: usa, cabe: cap, L: L, tope: ['Niveles que puede traducir en una estación', 'Latín ' + lat + ' × ' + POR_LATIN] });
+      if (!chosen.length) { sum.appendChild(cupo(0)); sum.appendChild(h('p', { class: 'fh', text: 'Marca los textos que traduce.' })); return; }
       const niv = chosen.reduce((s, t) => s + numv(t.nivel), 0), av = avisaCogidos(chosen);
       if (niv > cap) av.push('Los niveles suman ' + niv + ' y le caben ' + cap + ' (Latín × ' + POR_LATIN + ').');
       chosen.forEach(t => { const p = trProblems(t); if (p.length) av.push(txLabel(t) + ': ' + p.join('; ') + '.'); });
-      sum.appendChild(h('p', { class: 'fh', text: 'Niveles: ' + niv + ' de ' + cap + '.' }));
+      sum.appendChild(cupo(niv, chosen.map(t => filaTexto(t, trProblems(t).length > 0))));
       sum.appendChild(aviso(av) || okLine('Cuando pase la estación, la biblioteca tendrá ' + (chosen.length === 1 ? 'un texto nuevo en latín, que podrá leer cualquier mago que sepa latín. El original se queda como está.' : chosen.length + ' textos nuevos en latín, que podrá leer cualquier mago que sepa latín. Los originales se quedan como están.')));
     };
   }

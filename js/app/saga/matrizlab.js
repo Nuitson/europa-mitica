@@ -2,8 +2,7 @@
    con el mismo aspecto que la de la ficha, y una barra de niveles usados y restantes.
    - matrizLab(pj, c, pjId, o): o.opts, lo que se pasa a labTotal (mod, ajeno, inventar, rut, horas, act); o.usado: Map
      'Técnica|Forma' → niveles que se gastan en esa casilla (se restan y se pinta lo que queda); o.marca: Set de casillas a
-     resaltar; o.pick(tec, forma): pulsar una casilla; o.titulo. Devuelve el elemento.
-   - barraNiveles(usado, total, txt): la barra de lo gastado sobre el total, en rojo si se pasa. */
+     resaltar; o.pick(tec, forma): pulsar una casilla; o.titulo. Devuelve el elemento. */
 import { ABBR, artVar, h } from '../base.js';
 import { ARTS_F, ARTS_T } from '../base.js';
 import { artLvl, labTotal, manaArt } from './rules.js';
@@ -34,13 +33,6 @@ function matrizLab(pj, c, pjId, o) {
   return h('div', { class: 'mx-frame mx-lab-frame' }, [o.titulo ? h('p', { class: 'fl', text: o.titulo }) : null, table]);
 }
 
-function barraNiveles(usado, total, txt) {
-  const pct = total > 0 ? Math.min(100, Math.round(usado / total * 100)) : (usado ? 100 : 0), mal = usado > total;
-  return h('div', { class: 'lv-bar' + (mal ? ' mal' : ''), role: 'img', 'aria-label': (txt || 'Niveles') + ': ' + usado + ' de ' + total }, [
-    h('div', { class: 'lv-bar-t' }, [h('span', { text: txt || 'Niveles' }), h('b', { text: usado + ' de ' + total + (mal ? ' · se pasa ' + (usado - total) : ' · quedan ' + (total - usado)) })]),
-    h('div', { class: 'lv-bar-f' }, h('span', { style: 'width:' + pct + '%' }))]);
-}
-
 /* the house rule «Aprender hechizos de distintas Artes» (homebrew.js): spells of several Techniques and Forms learnt in one season go
    against one Lab Total, the one of the lowest Technique and the lowest Form among them (by the character's score, with its Mañas).
    L: the spells ({ tec, forma }); null when the rule is off or all share one Technique and Form */
@@ -54,4 +46,4 @@ function artesMenores(c, L) {
 }
 const MEZCLA_TXT = 'la Técnica y la Forma más bajas de los hechizos (regla casera)';
 
-export { MEZCLA_TXT, artesMenores, barraNiveles, clave, matrizLab, mezclaArtes };
+export { MEZCLA_TXT, artesMenores, clave, matrizLab, mezclaArtes };

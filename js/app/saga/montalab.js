@@ -8,6 +8,7 @@
    - Segunda estación (dos libras): pierde el Defecto Básico y queda un laboratorio estándar. La puede hacer otro personaje, no solo quien
      lo empezó: el laboratorio sigue siendo de quien era (o libre).
    Como las mejoras (mejoralab.js), una estación que no ha pasado espera (monPend) y se aplica al pasarla. */
+import { tarjetaPuntos } from './tarjetaavance.js';
 import { h } from '../base.js';
 import { S, SEASONS } from './state.js';
 import { dbWrite, field, inp, localPut, sel, stamp } from './core.js';
@@ -112,7 +113,8 @@ function montaBox(d, pj, pjId, origId, c) {
     if (d.serv) kids.push(h('p', { class: 'fh', text: 'Cuesta ' + LIBRAS[m.fase] + ' libras: las paga ' + d.serv.pgN + ' (si la saga lleva contabilidad).' }));
     else kids.push(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: paga(m.fase === 2 ? med.al : destino().al) ? true : null, onchange: ev => { m.paga = ev.target.checked; } }), h('span', { text: (alli || (med && med.al) ? 'Lo paga vuestra alianza: ' : 'Lo paga la alianza: ') + LIBRAS[m.fase] + ' libras de la Tesorería (si la saga lleva contabilidad)' })]));
     if (!(tm > 0)) kids.push(h('ul', { class: 'lab-warn' }, h('li', { text: 'Para montar un laboratorio hace falta tener Teoría Mágica.' })));
-    else kids.push(h('p', { class: 'lab-ok', text: m.fase === 1 ? 'Al terminar la estación: un laboratorio que funciona, con el Defecto Básico (−3 Calidad General). Con una segunda estación y 2 libras más, lo pierde.'
+    else kids.push(tarjetaPuntos({ titulo: 'Montaje del laboratorio', uni: ['estación', 'estaciones'], antes: m.fase - 1, gana: 1, total: 2, meta: 'Para dejarlo sin el Defecto Básico',
+      res: m.fase === 1 ? '✓ Ya se puede usar; con otra estación queda completo.' : '✓ Lo termina esta estación.' }), h('p', { class: 'lab-ok', text: m.fase === 1 ? 'Al terminar la estación: un laboratorio que funciona, con el Defecto Básico (−3 Calidad General). Con una segunda estación y 2 libras más, lo pierde.'
       : 'Al terminar la estación: «' + med.n + '» pierde el Defecto Básico' + (med.e && med.e.monPend ? ' (' + (med.e.pj === pjId ? 'lo empieza' : nomPj(med.e.pj) + ' lo empieza') + ' en ' + nombreEst(med.e) + ')' : '') + (med.dueno === pjId ? '.' : med.dueno ? ' y sigue siendo de ' + nomPj(med.dueno) + '.' : ' y sigue libre' + (med.al ? ' en ' + med.alN : ' en la alianza') + '.') }));
     kids.push(h('details', {}, [h('summary', { text: 'El laboratorio Hermético estándar («Alianzas», págs. 143 y 147)' })].concat(LAB_ESTANDAR.slice(1, 3).concat(LAB_PERFEC.slice(0, 1)).map(t => h('p', { class: 'fh', text: t })))));
     box.replaceChildren(...kids);

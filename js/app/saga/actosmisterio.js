@@ -46,7 +46,7 @@ const infInf = influye({ t: 'Dar mal ejemplo (influencia infernal)', r: 'ri-infl
 const infMan = influye({ t: 'Manchar un aura infernal', r: 'ri-mancha', g: 'Por su cuenta', pide: esInfernal, T: TI, ph: 'Lujurioso, Iracundo…', aura: true, estres: true, pifia: 'suele dar Informidad o Fatiga. Que lo decida el máster.',
   txt: ['Una estación de pecado dentro de un aura infernal la mancha con un rasgo, que afecta a todos los que entran. Dado de estrés + Presencia + Liderazgo, con la misma tabla que la influencia infernal.', 'Un aura solo tiene una mancha, la más fuerte.'] });
 const CI = 'Con. infernal';
-const nombre = { t: 'Aprender el nombre verdadero de un demonio', r: 'ri-nombre', g: 'Estudiar', pide: x => x.hab(CI), da: 'PX de Con. infernal, y el nombre', px: true, varias: true, hint: 'los px de Con. infernal de la estación; los 5 primeros van al nombre.',
+const nombre = { uni: ['px', 'px'], t: 'Aprender el nombre verdadero de un demonio', r: 'ri-nombre', g: 'Estudiar', pide: x => x.hab(CI), da: 'PX de Con. infernal, y el nombre', px: true, varias: true, hint: 'los px de Con. infernal de la estación; los 5 primeros van al nombre.',
   ini: () => ({ px: 4 }), hay: x => ({ hay: 'Con. infernal ' + x.hab(CI) }),
   campos: x => [[x.cur ? null : txt('n', 'El demonio', 'Gaap, Adramelech…', { req: true }), num('px', 'PX de Con. infernal de esta estación', 'Práctica (4), exposición (2) o la Calidad de un libro dedicado a él.')]],
   calc: x => {
@@ -180,6 +180,7 @@ const automata = { t: 'Laboratorio: autómata', r: 'hmc-automata', g: 'Laborator
     const tec = s(x, 'tec') || ARTS[0], forma = s(x, 'forma') || ARTS[5], niv = v(x, 'niv'), ef = s(x, 'ef'), T = totalLab(x, tec, forma, [['Hibris', v(x, 'hib')]]), pe = Math.ceil(niv / 10), ant = c && c.efPend === ef ? numv0(c.efAcc) : 0, gana = Math.max(0, T.n - niv), acc = ant + gana, hecho = niv > 0 && acc >= niv;
     if (!ef || !niv) req.push('Escribe el poder y su nivel final.'); else if (T.n <= niv) req.push('El Total de Laboratorio (' + T.n + ') tiene que superar el nivel (' + niv + ').'); if (!ant && lleva + pe > P) req.push('No cabe: admite ' + P + ' peones y ya lleva ' + lleva + '.');
     lin.push('Total de ' + tec + ' ' + forma + ': ' + T.t + '. Lleva ' + acc + ' de ' + niv + ' puntos.', 'Cuesta ' + pl(pe, 'peón', 'peones') + ' de ' + tec + ' o de ' + forma + '. Ocupados: ' + (lleva + (ant ? 0 : pe)) + ' de ' + P + '.');
+    if (niv) out.tarjeta = { titulo: 'Avance del poder', antes: ant, gana, total: niv, mal: !gana, filas: [['Total de Laboratorio de ' + tec + ' ' + forma, T.n], ['Nivel final', sg(-niv)]], meta: 'Puntos que hacen falta: el nivel' };
     if (!ant && pe) out.gasto = { [forma]: pe }; guarda.siguiente = 'enc'; guarda.peones = lleva + (ant ? 0 : pe); guarda.efPend = hecho ? null : ef; guarda.efAcc = hecho ? null : acc; if (hecho) guarda.poderes = guarda.poderes.concat(ef);
     return Object.assign(out, { ok: hecho ? 'Le da el poder «' + ef + '».' : 'Faltan ' + (niv - acc) + ' puntos: sigue la estación que viene con el mismo poder.', res: (hecho ? 'da a «' + n + '» el poder «' : 'trabaja en «' + n + '», poder «') + ef + '»' });
   },

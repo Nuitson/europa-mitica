@@ -86,7 +86,7 @@ function cuentaPx(o) {
 
 /* ---------- what a study raises, level by level: a bar for each level it goes through, full, and how far into the last one it stays.
    o: { tema, xp (before), entra (what counts), nivel(px) → level, coste(level) → the px it costs } */
-function avanceNiveles(o) {
+function avanceNiveles(o) {   // (con: how it is gained, for the legend)
   const n = v => String(Math.round(v * 100) / 100).replace('.', ','), fin = o.xp + o.entra, de = o.nivel(o.xp), a = o.nivel(fin), filas = [];
   for (let l = de; l <= a; l++) {
     const ini = o.coste(l), tot = o.coste(l + 1) - ini, antes = Math.max(0, o.xp - ini), hay = Math.min(tot, fin - ini), lleno = hay >= tot;
@@ -95,7 +95,7 @@ function avanceNiveles(o) {
       h('div', { class: 'ts-b', 'aria-hidden': 'true' }, [h('i', { class: 'ts-b2', style: 'width:' + hay / tot * 100 + '%' }), h('i', { class: 'ts-b1', style: 'width:' + Math.min(antes, tot) / tot * 100 + '%' })])]));
   }
   return h('div', { class: 'ts' }, [h('div', { class: 'ts-t' }, [h('b', { text: 'Avance en ' + o.tema }), h('span', { text: a > de ? 'Sube del ' + de + ' al ' + a : 'Sigue a nivel ' + de })]), h('ol', { class: 'ts-n' }, filas),
-    h('p', { class: 'ts-ley' }, [h('i', { class: 'ts-b1' }), 'ya lo tenía', h('i', { class: 'ts-b2' }), 'lo gana con este estudio (' + n(o.entra) + ' px)'])]);
+    h('p', { class: 'ts-ley' }, [h('i', { class: 'ts-b1' }), 'ya lo tenía', h('i', { class: 'ts-b2' }), (o.con || 'lo gana con este estudio') + ' (' + n(o.entra) + ' px)'])]);
 }
 
 /* ---------- a summa being studied: how far it takes the subject, and the px lost for reaching its level.

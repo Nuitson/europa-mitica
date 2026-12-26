@@ -19,7 +19,7 @@ import { field, inp, sel } from './core.js';
 import { clone, curSeason, entriesOf, habLevel, numv, pjCar, reservaVis, skey, sname, traitLevel } from './rules.js';
 import { estres } from './combate.js';
 import { dadosDe, lee, simple, simpleDe } from './crepcomun.js';
-import { barraNiveles } from './matrizlab.js';
+import { tarjetaPuntos } from './tarjetaavance.js';
 import { fichaRegla, libroDeRegla, reglaOf } from './reglasoficiales.js';
 import { ACTOS_OFICIO } from './actosoficio.js';
 import { ACTOS_MISTERIO } from './actosmisterio.js';
@@ -124,7 +124,7 @@ function actosPanel(d, pj, pjId, base, origId, hooks) {
         if (a.px) { const n = r.px && !r.req.length ? (r.px.ya ? r.px.n : y.mengua(r.px.n)) : 0; if (n > 0 && r.px.r && !ajena) hooks.poner(r.px.r, n, { cat: r.px.cat }); else hooks.quitar(); }
         // (with the experience of an adventure, only the Reputation and the Informidad remain)
         hooks.extra(ajena ? r.extra.filter(e => e.cat === 'Reputaciones' || e.r === 'Informidad') : r.extra);
-        res.replaceChildren(...r.lin.map(fh), ...[r.total && a.varias && r.acumulado != null ? barraNiveles(Math.min(r.acumulado, r.total), r.total, 'Lo que lleva hecho') : null,
+        res.replaceChildren(...r.lin.map(fh), ...[r.tarjeta ? tarjetaPuntos(r.tarjeta) : r.total && a.varias && r.acumulado != null ? tarjetaPuntos({ titulo: 'Avance del trabajo', uni: a.uni, antes: Math.max(0, r.acumulado - numv(r.puntos)), gana: numv(r.puntos), total: r.total, mal: !numv(r.puntos), res: r.ok && !r.req.length ? null : undefined }) : null,
           av.length ? h('ul', { class: 'lab-warn' }, av.map(t2 => h('li', { text: t2 }))) : null,
           !r.req.length && saca.length ? fh('Al pasar la estación entran en la reserva ' + saca.map(([k, n]) => -n + (n === -1 ? ' peón' : ' peones') + ' de ' + k).join(' y ') + '.') : null,
           !r.req.length && r.ok ? h('p', { class: 'lab-ok', text: r.ok }) : null,

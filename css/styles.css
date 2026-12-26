@@ -3082,6 +3082,8 @@ span.bk-artes i::before { content: ""; width: 74%; height: 74%; background: var(
 .ts-c small { display: block; font: italic 400 14px/1.3 var(--f-body); color: var(--ink-2); }
 .ts-c b { flex: none; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
 .ts-c .sub { color: var(--ink-2); }
+.ts-c .no { color: var(--blood); }
+.ts-c li > span { min-width: 0; }
 .ts-c .tot { border-bottom: 0; font-weight: 600; font-size: 17px; color: var(--pos); }
 .ts-n { display: grid; gap: 9px; margin: 2px 0; padding: 0; list-style: none; }
 .ts-n .ts-t { margin-bottom: 4px; font-size: 15px; }

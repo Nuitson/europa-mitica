@@ -41,7 +41,7 @@ const ensenar = { t: 'Enseñar a un animal domado', r: 'rm-ensenar', g: 'Por su 
 const corto = h => String(h || 'su oficio').replace(/^[^:]*:\s*/, '').toLowerCase();
 const repArte = x => 'Artista (' + corto(s(x, 'hab') || (x.cur && x.cur.hab)) + ')';
 const BASES = { t: ['Una estación: un retrato, un tapiz, un romance, dos canciones…', 1], a: ['Un año por punto de Tamaño: una fachada, un castillo, una iglesia…', 4], d: ['Diez años por punto de Tamaño: una catedral', 40] };
-const obra = { t: 'Crear una obra de arte', r: 'aa-obra', g: 'Oficio y sociedad', pide: tieneOficio, da: '2 px, y Reputación de artista', varias: true, sirve: true,
+const obra = { uni: ['mes', 'meses'], t: 'Crear una obra de arte', r: 'aa-obra', g: 'Oficio y sociedad', pide: tieneOficio, da: '2 px, y Reputación de artista', varias: true, sirve: true,
   ini: x => ({ base: 't', insp: x.vd(/inspirad|libre expresi|libertad de expresi/i) }),
   campos: x => {
     const c = x.cur, w = Object.assign({}, c, x.w), exp = w.exp, fin = calcObra(x).acaba;

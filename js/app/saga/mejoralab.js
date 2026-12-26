@@ -10,6 +10,7 @@
    - Adueñarse de un laboratorio con Perfeccionamiento de otro: la estación lo reordena (Perf. = el menor entre el antiguo y la
      Teoría Mágica − 3) y el narrador tira Percepción + Teoría Mágica contra 3 × el Perfeccionamiento original: si falla, Predecesor;
      si pifia, además Deficiencia Oculta. */
+import { tarjetaCuenta } from './tarjetaavance.js';
 import { h } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, field, inp, localPut, sel, stamp } from './core.js';
@@ -48,6 +49,7 @@ function aplica(base, mej, tm, D) {
 }
 
 /* el recuadro del editor de la estación. d: la estación; c: el cálculo del personaje sin esta estación. Devuelve { box, draw(), collect() } */
+const sg = n => (n < 0 ? '−' : n > 0 ? '+' : '') + Math.abs(n);
 function mejoraBox(d, pj, pjId, origId, c) {
   const box = h('div', { class: 'mej-box' });
   const ex = origId ? S.av[origId] : null;
@@ -143,7 +145,10 @@ function mejoraBox(d, pj, pjId, origId, c) {
     if (cambios.length) hace.push(cambios.join(', ') + '.');
     const ya = new Set(labCalc(L, D).avisos);   // solo los avisos nuevos, no los que el laboratorio ya tenía
     r.avisos.filter(t => !ya.has(t)).forEach(t => av.push(t));
-    res.replaceChildren(...[hace.length ? h('p', { class: 'lab-ok', text: 'Al guardar la estación: ' + hace.join(' ') }) : h('p', { class: 'fh', text: 'Elige qué mejora esta estación.' })]
+    // (what changes, before and after)
+    const filas = (Math.round(numv(N.perf)) !== p0 ? [['Perfeccionamiento', sg(p0) + ' → ' + sg(numv(N.perf))]] : []).concat(N.vd.filter(x => !n0.has(x.n)).map(x => [x.n, 'gana']), (L.vd || []).filter(x => !n1.has(x.n)).map(x => [x.n, 'pierde']),
+      Object.keys(car1).filter(k => k !== 'Perfeccionamiento' && numv(car0[k]) !== numv(car1[k])).map(k => [k, sg(numv(car0[k])) + ' → ' + sg(numv(car1[k]))]));
+    res.replaceChildren(...[hace.length ? tarjetaCuenta({ titulo: 'Cómo queda el laboratorio', dato: 'Al guardar la estación', filas: filas, mal: av.length > 0 }) : h('p', { class: 'fh', text: 'Elige qué mejora esta estación.' })]
       .concat(av.length ? [h('ul', { class: 'lab-warn' }, av.map(t => h('li', { text: t })))] : []));
   }
   function collect() {

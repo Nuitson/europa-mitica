@@ -12,6 +12,7 @@ import { S, tkey } from './state.js';
 import { field, inp, sel } from './core.js';
 import { curSeason, habLevel, labTotal, numv, pjCar, skey, sname, sprev } from './rules.js';
 import { reglaOf } from './reglasoficiales.js';
+import { conSigno, tarjetaPuntos } from './tarjetaavance.js';
 
 const TIPO_DOMA = 'Domar una criatura';
 const FORMAS = ['Animal', 'Aquam', 'Auram', 'Corpus', 'Herbam', 'Ignem', 'Imaginem', 'Mentem', 'Terram', 'Vim'];
@@ -108,10 +109,12 @@ function domaPanel(d, pj, pjId, base, origId, hooks) {
     if (don) mas.push(['El Don', don]);
     const bruto = mas.reduce((s, x) => s + x[1], 0), meses = Math.max(0, Math.min(3, Number(hooks.meses()) || 0)), pts = meses && bruto > 0 ? Math.floor(bruto * (3 - meses) / 3) : bruto;
     const acc = (c.sigue ? c.sigue.acc : 0) + Math.max(0, pts), fin = replica ? meses < 3 : acc > P;
-    lin.push('Tiene que superar ' + P + (c.mund ? ' (bestia mundana: 1 + 2 × Confianza ' + c.conf + ')' : ' (el Poder de la criatura)') + '.');
+    // (it ends when the points go past its Power: one more than it)
+    const carta = replica ? null : tarjetaPuntos({ titulo: 'Doma de ' + (c.n || 'la criatura'), antes: c.sigue ? c.sigue.acc : 0, gana: Math.max(0, pts), total: P + 1, mal: pts <= 0,
+      filas: mas.map(([l, v], i) => [l, i ? conSigno(v) : v]).concat(pts !== bruto ? [[meses === 1 ? 'Un mes perdido' : meses + ' meses perdidos', conSigno(pts - bruto)]] : []),
+      meta: 'Tiene que superar ' + P + (c.mund ? ': bestia mundana, 1 + 2 × Confianza ' + c.conf : ', el Poder de la criatura') });
     if (replica) lin.push('Replica el Texto de Laboratorio de la misma especie: la doma en esta estación.');
     else {
-      lin.push('Puntos esta estación: ' + mas.map(([l, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + l + ' ' + Math.abs(v)).join('') + ' = ' + bruto + (pts !== bruto ? '; con ' + meses + (meses === 1 ? ' mes perdido' : ' meses perdidos') + ', ' + pts : '') + (c.sigue ? '. Con los de antes, ' + acc : '') + '.');
       if (lom) lin.push('Con la regla de «Lords of Men» (p. 51), no se resta el Poder efectivo.');
       if (bruto <= 0) req.push('Con ' + bruto + ' puntos por estación no la puede domar.');
       else if (pts <= 0) av.push('Con los meses perdidos no acumula ningún punto.');
@@ -122,7 +125,7 @@ function domaPanel(d, pj, pjId, base, origId, hooks) {
     else if (!c.mund && !c.poder) req.unshift('Escribe el Poder de la criatura.');
     if (!c.sigue && c.cria && antes().has('c-' + c.cria)) req.push(c.n + ' ya está domada.');
     const cant = Math.max(1, Math.min(max, numv(w.cant) || 1));
-    return { c, P, pts: Math.max(0, pts), acc, fin, max, cant, lin, av: c.av.concat(av), req, falta: Math.max(0, P + 1 - acc) };
+    return { carta, c, P, pts: Math.max(0, pts), acc, fin, max, cant, lin, av: c.av.concat(av), req, falta: Math.max(0, P + 1 - acc) };
   }
   function drawDomar(box) {
     const w = d.dom, ab = abierta(), res = h('div', { 'aria-live': 'polite' }), cuantas = h('div');
@@ -131,9 +134,9 @@ function domaPanel(d, pj, pjId, base, origId, hooks) {
       const r = calcula(), n = r.c.n || 'la criatura';
       cuantas.replaceChildren(...(r.max > 1 ? [field('Cuántas doma', sel(Array.from({ length: r.max }, (z, i) => [String(i + 1), i ? (i + 1) + ' de la misma especie' : 'Una']), String(r.cant), v => { w.cant = Number(v); upd(); }), 'Le sobran puntos: caben hasta ' + r.max + '.')] : []));
       const av = r.req.concat(r.av);
-      res.replaceChildren(...r.lin.map(fh), ...[av.length ? h('ul', { class: 'lab-warn' }, av.map(t => h('li', { text: t }))) : null,
+      res.replaceChildren(...[r.carta].filter(Boolean), ...r.lin.map(fh), ...[av.length ? h('ul', { class: 'lab-warn' }, av.map(t => h('li', { text: t }))) : null,
         r.req.length ? null : h('p', { class: 'lab-ok', text: r.fin ? 'Termina de domar a ' + n + (r.cant > 1 ? ' (' + r.cant + ')' : '') + ': gana el Rasgo Leal ' + sL(r.c.leal) + ' hacia ' + pj.nombre + '.' + (w.modo === 'mago' && w.texto !== 'replica' ? ' La doma deja un Texto de Laboratorio de nivel ' + r.P + '.' : '')
-          : 'Lleva ' + r.acc + (r.falta === 1 ? ': le falta 1 punto' : ': le faltan ' + r.falta + ' puntos') + '. Tiene que seguir la estación siguiente, o los pierde.' })].filter(Boolean));
+          : 'Tiene que seguir la estación siguiente, o los pierde.' })].filter(Boolean));
     };
     const num = (l, k, hint, attrs) => field(l, inp(w[k] == null ? '' : w[k], v => { w[k] = v; upd(); }, Object.assign({ type: 'number', inputmode: 'numeric' }, attrs || {})), hint);
     const L = criaturas(), sig = ab && ab.proyecto === w.proyecto, redraw = () => pinta(box);
