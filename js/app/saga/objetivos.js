@@ -8,8 +8,9 @@
      - Práctica (4, solo Habilidades), Aventura (5 como mínimo) y Exposición (2)
      - Para un hechizo: aprenderlo de un texto de la biblioteca o inventarlo; para un objeto o un familiar: trabajo de laboratorio
    El dado lo tira la web al pulsar «Usar esta»; se abre el reparto ya rellenado y el máster lo puede cambiar o repetir.
-   Los proyectos de los magos (saga/proyectos.js) son objetivos con el diseño entero (campo hechizo u objeto, proyecto: true). */
-import { selectorTextos } from './tarjetalibro.js';
+   Los proyectos de los magos (saga/proyectos.js) son objetivos con el diseño entero (campo hechizo u objeto, proyecto: true).
+   Los que se añaden con el «+» de la biblioteca (saga/anadir.js) llevan el libro (tipo 'leer', campo libro) o el texto (campo texto). */
+import { selectorLibros, selectorTextos } from './tarjetalibro.js';
 import { ARTS, artOf, fmt, h } from '../base.js';
 import { avanceEnsenado, avanceLibro, efectosDe, peonesVis } from './virtudesjuego.js';
 import { ABIL_STD, CAT_OF, S, tkey } from './state.js';
@@ -27,7 +28,7 @@ import { autoGuardado, restaura } from './autoguardado.js';
 
 const TIPOS = [
   ['arte', 'Subir un Arte'], ['hab', 'Subir una Habilidad'], ['hechizo', 'Aprender o inventar un hechizo'], ['objeto', 'Crear un objeto encantado'],
-  ['familiar', 'Crear un familiar'], ['libro', 'Escribir un libro'], ['vis', 'Reunir vis'], ['aprendiz', 'Formar a un aprendiz'], ['investigar', 'Investigar (Virtud, Arte nuevo…)'], ['otro', 'Otro']
+  ['familiar', 'Crear un familiar'], ['leer', 'Estudiar un libro'], ['libro', 'Escribir un libro'], ['vis', 'Reunir vis'], ['aprendiz', 'Formar a un aprendiz'], ['investigar', 'Investigar (Virtud, Arte nuevo…)'], ['otro', 'Otro']
 ];
 const tipoTxt = t => (TIPOS.find(x => x[0] === t) || TIPOS[TIPOS.length - 1])[1];
 const objetivosDe = pj => ((pj && pj.objetivos) || []).filter(o => o && o.tipo);
@@ -58,6 +59,13 @@ function progreso(pjId, o) {
     if (!r || !meta) return { txt: 'Falta indicar el nivel que quiere alcanzar', hecho: false };
     const c = calc(pj, entriesOf(pjId)), t = traitLevel(c, r), falta = Math.max(0, costo(r, meta) - t.xp);
     return { txt: r + ': nivel ' + t.lv + ' de ' + meta + (falta ? ' · faltan ' + fmt(falta) + ' px' : ''), hecho: falta <= 0, falta: falta, rasgo: r, lv: t.lv, xp: t.xp, meta: meta };
+  }
+  if (o.tipo === 'leer') {
+    const l = S.li[o.libro], t = l && (artOf(l.tema) || String(l.tema || '').trim());
+    if (!l) return { txt: 'El libro ya no está en la biblioteca', hecho: false };
+    if (l.tipo === 'Tractatus' || l.tipo === 'Realia') { const ya = leido(pjId, l); return { txt: (l.tipo === 'Realia' ? 'Realia' : 'Tractatus') + ' de ' + t + ', calidad ' + l.calidad + (ya ? ': ya lo ha estudiado' : ''), hecho: ya }; }
+    const r = traitLevel(calc(pj, entriesOf(pjId)), t);
+    return { txt: 'Summa de ' + t + ', nivel ' + l.nivel + ' y calidad ' + l.calidad + ': tiene ' + t + ' ' + r.lv + (r.lv >= numv(l.nivel) ? ', ya no le enseña nada' : ''), hecho: r.lv >= numv(l.nivel) };
   }
   const dif = numv(o.dif) || 0, av = numv(o.avance) || 0;
   if (dif) return { txt: 'Avance ' + av + ' de ' + dif, hecho: av >= dif, av: av, dif: dif };
@@ -99,6 +107,13 @@ const visDe = arte => Object.values(S.vis).reduce((s, v) => s + (numv((v.v || {}
 
 /* the activities that serve the objective: [{ tipo, actividad, reparto, px, dado, porque, ok }] best first */
 function opciones(pjId, o, a, e) {
+  if (o.tipo === 'leer') {
+    // the study of that book alone, worked out as for an objective on its subject
+    const l = S.li[o.libro], t = l && (artOf(l.tema) || String(l.tema || '').trim()), lv = t ? traitLevel(calc(S.pj[pjId], entriesOf(pjId)), t).lv : 0;
+    const L = t ? opciones(pjId, { tipo: artOf(t) ? 'arte' : 'hab', arte: artOf(t) || '', nombre: t, meta: Math.max(numv(l.nivel), lv + 20) }, a, e).filter(x => x.libro === o.libro) : [];
+    return L.length ? L : [{ tipo: l && l.tipo !== 'Summa' ? 'Estudio: tractatus' : 'Estudio: summa', actividad: 'Estudiar «' + ((l && l.n) || o.nombre) + '»', reparto: [], px: 0, ok: false, libro: l ? o.libro : '',
+      porque: l ? 'No le sirve: ya lo ha estudiado, es obra suya o ya no le enseña nada.' : 'El libro ya no está en la biblioteca.' }];
+  }
   const pj = S.pj[pjId], c = calc(pj, entriesOf(pjId)), out = [];
   const add = x => out.push(Object.assign({ reparto: [], px: 0, ok: true }, x));
   if (o.tipo === 'arte' || o.tipo === 'hab') {
@@ -264,9 +279,13 @@ function openObjetivo(pjId, id) {
         texS && d.via !== 'inventar' ? h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Texto de la biblioteca' }), texS]) : null,
         dz, h('div', { class: 'actions' }, [gen])]));
     }
+    else if (d.tipo === 'leer') {
+      const L = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).filter(l => /^(Summa|Tractatus|Realia)$/.test(l.tipo || 'Summa') && String(l.tema || '').trim());
+      box.appendChild(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Libro de la biblioteca' }), selectorLibros(L, d.libro || '', v => { d.libro = v; const l = L.find(x => x._id === v); d.nombre = l ? String(l.n || '').trim() : ''; }, { rotulo: 'Elegir un libro', titulo: 'Elige el libro de la biblioteca' })]));
+    }
     else if (d.tipo === 'vis') box.appendChild(h('div', { class: 'fld-row' }, [field('Arte', sel([['', '—']].concat(ARTS), d.arte, v => { d.arte = v; })), field('Peones', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
     else box.appendChild(field(d.tipo === 'otro' ? 'Qué quiere conseguir' : 'Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: d.tipo === 'familiar' ? 'El familiar' : d.tipo === 'objeto' ? 'El objeto' : d.tipo === 'libro' ? 'Arte o Habilidad del libro (Vim, Teoría Mágica…)' : '' })));
-    if (d.tipo !== 'arte' && d.tipo !== 'hab') box.appendChild(field('Dificultad (puntos de avance)', inp(d.dif, v => { d.dif = v; }, { type: 'number', min: '0', inputmode: 'numeric', placeholder: '20' }), 'Si la lleva un PNJ, la web le suma avance cada estación hasta llegar aquí.'));
+    if (!/^(arte|hab|leer)$/.test(d.tipo)) box.appendChild(field('Dificultad (puntos de avance)', inp(d.dif, v => { d.dif = v; }, { type: 'number', min: '0', inputmode: 'numeric', placeholder: '20' }), 'Si la lleva un PNJ, la web le suma avance cada estación hasta llegar aquí.'));
     box.appendChild(field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Opcional' })));
   }
   draw();
@@ -283,6 +302,7 @@ function openObjetivo(pjId, id) {
   const close = openModal(ex ? 'Objetivo' : 'Nuevo objetivo', [field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; draw(); })), box], actions, () => (auto ? auto.alCerrar() : ''));
   const valida = () => {
     if ((d.tipo === 'arte' && !d.arte) || (d.tipo === 'hab' && !String(d.nombre).trim())) return [box.querySelector('input, select'), 'Indica qué quiere subir.'];
+    if (d.tipo === 'leer' && !d.libro) return [box.querySelector('button'), 'Elige el libro.'];
     if (d.tipo === 'hechizo' && !String(d.nombre || '').trim() && !d.hechizo) return [box.querySelector('input'), 'Escribe o elige el hechizo.'];
     return null;
   };
@@ -290,6 +310,8 @@ function openObjetivo(pjId, id) {
     const o = { id: d.id, tipo: d.tipo, nombre: String(d.nombre || '').trim(), arte: d.arte || '', meta: numv(d.meta) || 0, nivel: numv(d.nivel) || 0, via: d.via || '', nota: String(d.nota || '').trim(), hecho: !!d.hecho, dif: numv(d.dif) || 0, avance: numv(d.avance) || 0, hist: d.hist || [] };
     // a spell keeps the design chosen or created here (and the library text, if it was chosen from one)
     if (d.tipo === 'hechizo') { if (d.hechizo) o.hechizo = Object.assign({}, d.hechizo, { n: o.nombre || d.hechizo.n }); if (d.texto) o.texto = d.texto; }
+    if (d.tipo === 'leer') o.libro = d.libro || '';
+    if (d.tipo === 'objeto' && d.texto) o.texto = d.texto;
     // a project keeps its design while it stays of the same kind
     if (ex && ex.proyecto && ex.tipo === d.tipo) { o.proyecto = true; if (ex.objeto) o.objeto = ex.objeto; if (d.tipo !== 'hechizo' && ex.hechizo) o.hechizo = ex.hechizo; }
     return o;
@@ -322,6 +344,7 @@ function openObjetivo(pjId, id) {
 
 const tituloDe = o => (o.tipo === 'arte' ? 'Subir ' + (o.arte || 'un Arte') + (numv(o.meta) ? ' a ' + o.meta : '') : o.tipo === 'hab' ? 'Subir ' + (o.nombre || 'una Habilidad') + (numv(o.meta) ? ' a ' + o.meta : '')
   : o.tipo === 'hechizo' ? (o.via === 'aprender' ? 'Aprender ' : o.via === 'inventar' ? 'Inventar ' : 'Conseguir ') + '«' + (o.nombre || 'un hechizo') + '»' + (numv(o.nivel) ? ' (nivel ' + o.nivel + ')' : '')
+  : o.tipo === 'leer' ? 'Estudiar «' + ((S.li[o.libro] && S.li[o.libro].n) || o.nombre || 'un libro') + '»'
   : o.tipo === 'vis' ? 'Reunir ' + (numv(o.meta) ? o.meta + ' peones de ' : 'vis de ') + (o.arte || 'un Arte') : tipoTxt(o.tipo) + (o.nombre ? ': ' + o.nombre : ''));
 
 /* what a project's design adds to its card: the spell's base and complexity and its description; the item's description */
@@ -350,7 +373,7 @@ function pjObjetivos(content, pjId) {
   let activo = true;
   lista.forEach(o => {
     const pr = progreso(pjId, o), hecho = o.hecho || pr.hecho;
-    const card = h('section', { class: 'obj-card' + (hecho ? ' done' : '') }, [h('h4', { class: 'sh-h', text: tituloDe(o) }), h('p', { class: 'fh', text: [...new Set([o.proyecto ? (o.tipo === 'hechizo' ? 'Proyecto: inventar un hechizo' : 'Proyecto: ' + tipoTxt(o.tipo).toLowerCase()) : tipoTxt(o.tipo), pr.txt, o.nota].filter(Boolean))].join(' · ') })]);
+    const card = h('section', { class: 'obj-card' + (hecho ? ' done' : '') }, [h('h4', { class: 'sh-h', text: tituloDe(o) }), h('p', { class: 'fh', text: [...new Set([o.proyecto ? (o.tipo === 'hechizo' ? 'Proyecto: ' + (o.via === 'aprender' ? 'aprender' : 'inventar') + ' un hechizo' : 'Proyecto: ' + tipoTxt(o.tipo).toLowerCase()) : tipoTxt(o.tipo), pr.txt, o.nota].filter(Boolean))].join(' · ') })]);
     const dz = disenoTxt(o);
     if (dz) card.appendChild(h('p', { class: 'fh', text: dz }));
     if (canWrite()) card.appendChild(h('div', { class: 'actions' }, [

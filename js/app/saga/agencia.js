@@ -1,5 +1,5 @@
 /* Agencia de los PNJ: un personaje marcado «lo lleva el máster» (pj.pnj) con un objetivo sin cumplir avanza solo al pasar de estación.
-   - Objetivo de Arte o Habilidad: hace la mejor actividad propuesta (objetivos.js) y se le reparte su experiencia (dado de estrés si estudia vis).
+   - Objetivo de Arte o Habilidad, o de estudiar un libro: hace la mejor actividad propuesta (objetivos.js) y se le reparte su experiencia (dado de estrés si estudia vis).
    - Cualquier otro: suma avance = (dado de estrés + Inteligencia + el mayor de sus Artes) ÷ 2 hacia la dificultad del objetivo.
    Todo se propone en «Pasar a…» con una marca por PNJ; el máster quita lo que no quiera y, al reabrir el diálogo, se vuelve a tirar. */
 import { ARTS, fmt } from '../base.js';
@@ -14,7 +14,7 @@ function propuestasPnj(a, e) {
   pjsSorted(false).filter(p => p.pnj && !p.paqSeg && !S.av[p._id + '--' + a + '-' + e]).forEach(p => {
     const id = p._id, o = objetivosDe(p).find(x => !x.hecho && !progreso(id, x).hecho);
     if (!o) return;
-    if (o.tipo === 'arte' || o.tipo === 'hab') {
+    if (/^(arte|hab|leer)$/.test(o.tipo)) {
       const op = opciones(id, o, a, e).find(x => x.ok);
       if (!op) return;
       let px = op.px, nota = 'Avance automático del PNJ hacia su objetivo.';

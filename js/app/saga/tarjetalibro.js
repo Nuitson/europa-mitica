@@ -2,11 +2,13 @@
    - libroTarjeta(l, o) / textoTarjeta(t, o): la tarjeta de un libro (libros/{id}: summa, tractatus, tableta…) o de un texto de
      laboratorio (un hechizo o un encantamiento de la biblioteca). o: { onClick, compacta, acciones }.
    - ponLibro(hueco, l) / ponTexto(hueco, t): la tarjeta, compacta, bajo un selector; sin libro elegido, el hueco se vacía.
-   - abreLibro(l) / abreTexto(t): la tarjeta grande con todos sus datos y, para quien puede escribir, el botón de editarlo.
+   - abreLibro(l) / abreTexto(t): la tarjeta grande con todos sus datos (un hechizo, con su descripción) y, para quien puede escribir, el
+     botón de editarlo y el de añadirlo a favoritos o a proyectos (anadir.js).
    - cuadricula(items, dibuja, o): la lista de tarjetas con su buscador. */
 import { ABBR, artOf, artVar, ARTS_F, ARTS_T, h } from '../base.js';
 import { iconoHab } from './iconos.js';
-import { botonArte, chipsTefo } from './hechizotip.js';
+import { botonArte, chipsTefo, descripcionDe } from './hechizotip.js';
+import { abreAnadir, puedeAnadir } from './anadir.js';
 import { canWrite, curSeason, esMio, guessCat, numv, sname, snext } from './rules.js';
 import { openModal, pjsSorted, sel } from './core.js';
 import { S } from './state.js';
@@ -165,18 +167,22 @@ function abreLibro(l) {
   const edit = canWrite() && l._id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openLibroEditor(l._id); } }, 'Editar') : null;
   const foto = canWrite() && l._id && !l.aliada && S.li[l._id] && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (txt(l.n) || 'el libro') + '»', l.img, l.tipo === 'Summa' ? 'summa' : 'tractatus', guardaFoto('libros', 'li', l._id, x => { close(); abreLibro(Object.assign({}, l, { img: x.img })); })) }, 'Cambiar la foto') : null;
   const plan = canWrite() && l._id && /^(Summa|Tractatus|Realia)$/.test(l.tipo || 'Summa') ? h('button', { type: 'button', class: 'btn ghost', onclick: () => planificaLibro(l, () => close()) }, 'Añadir a mis estaciones') : null;
-  const close = openModal(txt(l.n) || 'Libro', cuerpo, [edit, foto, plan, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
+  const mas = puedeAnadir(l) && S.li[l._id] ? h('button', { type: 'button', class: 'btn ghost', onclick: () => abreAnadir('li', l) }, '+ Favoritos o proyectos') : null;
+  const close = openModal(txt(l.n) || 'Libro', cuerpo, [edit, foto, plan, mas, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
 }
 function abreTexto(t) {
-  const enc = t.clase === 'enc';
+  const enc = t.clase === 'enc', D = descripcionDe(t), C = D.cat || {};
   const cuerpo = [textoTarjeta(t, { grande: true }),
+    D.txt ? h('section', { class: 'bk-desc-hz' }, [h('h3', { class: 'sh-h', text: 'Descripción' }), ...D.txt.split(/\n+/).filter(s => s.trim()).map(s => h('p', { text: s.trim() })), D.base ? h('p', { class: 'fh', text: D.base }) : null].filter(Boolean))
+      : enc ? null : h('p', { class: 'fh', text: 'Este hechizo no está en el catálogo y su texto no trae descripción.' }),
     filas(enc ? [['Tipo', t.tipo], ['Técnica', t.tec], ['Forma', t.forma], ['Base', t.base], ['Nivel', t.nivel], ['Alcance', t.alc], ['Duración', t.dur], ['Objetivo', t.obj], ['Extra', t.extra], ['Usos al día', t.usos], ['Autor', t.autor], ['Propietario', t.prop]]
-      : [['Técnica', t.tec], ['Forma', t.forma], ['Nivel', t.nivel], ['Alcance', t.alc], ['Duración', t.dur], ['Objetivo', t.obj], ['Idioma', t.idioma], ['Autor', t.autor], ['Notas cifradas de', t.cifra], ['Propietario', t.prop], ['Agotado por', lista(t.agotado)], ['Ritual', t.ritual ? 'Sí' : '']]),
+      : [['Técnica', t.tec], ['Forma', t.forma], ['Nivel', t.nivel], ['Alcance', t.alc || C.alc], ['Duración', t.dur || C.dur], ['Objetivo', t.obj || C.obj], ['Idioma', t.idioma], ['Autor', t.autor], ['Notas cifradas de', t.cifra], ['Propietario', t.prop], ['Agotado por', lista(t.agotado)], ['Ritual', t.ritual || C.rit ? 'Sí' : '']]),
     t.nota ? h('p', { class: 'bk-nota', text: t.nota }) : null].filter(Boolean);
   const id = t.doc || (t.clase === 'enc' ? t._id : null);
   const edit = canWrite() && id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); if (enc) import('./biblioteca.js').then(m => m.openEncEditor && m.openEncEditor(id)); else openTextEditor(id); } }, 'Editar') : null;
   const foto = canWrite() && id && S.tx[id] && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (txt(t.n) || 'el texto') + '»', t.img, 'texto', guardaFoto('textos', 'tx', id, x => { close(); abreTexto(Object.assign({}, t, { img: x.img })); })) }, 'Cambiar la foto') : null;
-  const close = openModal(txt(t.n) || 'Texto', cuerpo, [edit, foto, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
+  const mas = puedeAnadir(t) ? h('button', { type: 'button', class: 'btn ghost', onclick: () => abreAnadir('tx', t) }, '+ Favoritos o proyectos') : null;
+  const close = openModal(txt(t.n) || 'Texto', cuerpo, [edit, foto, mas, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
 }
 
 /* the kind of a book's subject: Técnica, Forma or the category of the Ability (Generales, Sobrenaturales…) */
@@ -230,6 +236,7 @@ function temaSel(onChange) {
 }
 /* ---------- a list of cards, with its search box; o.filtros: also a filter by Art (buttons with
    its symbol and its colour, only those of some book), by Art or Ability (temaSel) and by its kind (books) */
+const FILTROS = {};   // (o.clave: what was searched and filtered in that list, kept while the page is open: it is drawn again after each change)
 function cuadricula(items, dibuja, o) {
   o = o || {};
   const box = h('div', { class: 'bk-lista' });
@@ -258,6 +265,7 @@ function cuadricula(items, dibuja, o) {
   };
   selTipo.append(h('option', { value: '', text: 'Todos los tipos' }), ...tipos.map(t => h('option', { value: t, text: t })));
   const pinta = () => {
+    if (o.clave) FILTROS[o.clave] = { q: buscar.value, ti: selTipo.value, te: tema, bi: selBib.value };
     const q = buscar.value.trim().toLowerCase(), ti = selTipo.value, te = tema, bi = selBib.value;
     const ok = items.filter(x => (!q || JSON.stringify(x).toLowerCase().includes(q)) && (!ti || tipoTema(temaDe(x)) === ti) && (!te || nombreTema(temaDe(x)) === te) && deBib(x));
     grid.replaceChildren(...ok.map(dibuja));
@@ -269,6 +277,8 @@ function cuadricula(items, dibuja, o) {
   buscar.addEventListener('input', pinta);
   selTipo.addEventListener('change', () => { opciones(); pinta(); });
   selBib.addEventListener('change', () => { opciones(); pinta(); });
+  const f0 = o.clave && FILTROS[o.clave];
+  if (f0) { buscar.value = f0.q; selTipo.value = tipos.includes(f0.ti) ? f0.ti : ''; selBib.value = f0.bi === '-' || bibs.includes(f0.bi) ? f0.bi : ''; tema = f0.te; }
   opciones();
   pinta();
   const conFiltros = o.filtros && items.length > 1;
