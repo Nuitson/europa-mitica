@@ -15,6 +15,7 @@ import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
 import { objetivoTxt, pjObjetivos } from './objetivos.js';
+import { pjEstudiar } from './tarjetalibro.js';
 import { openInformidad } from './informidad.js';
 import { filasFicha } from './resistencia.js';
 import { domadasDe } from './doma.js';
@@ -1388,6 +1389,10 @@ function pjAvance(content, id, entries, c) {
     const obj = h('section', { class: 'sh-sec av-obj', id: 'objetivos', 'aria-labelledby': 'av-obj-h' }, [h('h3', { class: 'sh-h', id: 'av-obj-h', text: 'Objetivos' })]);
     pjObjetivos(obj, id);
     content.appendChild(obj);
+    // the spells and books he wants to study, from the «+» of the library (saga/anadir.js)
+    const est2 = h('section', { class: 'sh-sec', id: 'estudiar', 'aria-labelledby': 'av-est-h' }, [h('h3', { class: 'sh-h', id: 'av-est-h', text: 'Textos que quiero estudiar' })]);
+    pjEstudiar(est2, id);
+    content.appendChild(est2);
   }
   if (est.length > 1 && total > 0) content.appendChild(R.chart({ kind: 'bars', x: est.map(e => SEASONS[e.est - 1].slice(0, 3) + ' ' + e.anio), series: [{ n: 'PX', v: est.map(e => sumRep(e.reparto)) }], y: 'PX', cap: 'Experiencia por estación' }));
   // Abilities with experience but still below level 1: not on the sheet yet

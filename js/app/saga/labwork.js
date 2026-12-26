@@ -18,6 +18,7 @@ import { ininterrumpida } from './actosbase.js';
 import { ayudaDe } from './labregla.js';
 import { anotaInformidad } from './informidad.js';
 import { chipsTefo, conDescripcion, filtroArtes, ocultaDescripcion } from './hechizotip.js';
+import { quiere } from './anadir.js';
 import { MEZCLA_TXT, artesMenores, clave, matrizLab, mezclaArtes } from './matrizlab.js';
 import { conSigno, tarjetaCuenta, tarjetaCupo, tarjetaPuntos } from './tarjetaavance.js';
 
@@ -102,20 +103,23 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
 
   /* a searchable list of texts with a checkbox each; extra(t): the notes for one text */
   let redraw = () => {}, alMod = () => {};
+  const desea = t => quiere(pjId, 'tx', t._id);
   function textList(L, extra, pasa, neutro) {   // neutro: extra() only informs
     const list = h('div', { class: 'lab-list' });
     const draw = () => {
       ocultaDescripcion();
       list.innerHTML = '';
       const q = norm(w.q);
-      // the ticked ones first, then the rest that match the search
+      // the ticked ones first, then those he wants to study (anadir.js) and the rest, that match the search
       const shown = L.filter(t => w.textos.includes(t._id)).concat(L.filter(t => !w.textos.includes(t._id) && (!pasa || pasa(t)) && (!q || norm([t.n, tefo(t), t.autor, t.idioma, t.prop].join(' ')).includes(q))));
+      const orden = t => (w.textos.includes(t._id) ? 0 : desea(t) ? 1 : 2);
+      shown.sort((a, b) => orden(a) - orden(b));
       if (!shown.length) list.appendChild(h('p', { class: 'fh', text: 'Ningún texto coincide con la búsqueda o los filtros.' }));
       shown.forEach(t => {
         const x = extra(t);
         list.appendChild(conDescripcion(h('label', { class: 'lab-it' + (x.length && !neutro ? ' warn' : '') }, [
           h('input', { type: 'checkbox', checked: w.textos.includes(t._id) ? true : null, onchange: ev => { w.textos = w.textos.filter(id => id !== t._id); if (ev.target.checked) w.textos.push(t._id); draw(); upd(); } }),
-          h('span', null, [h('span', { class: 'hz-n' }, [h('b', { text: t.n || 'Sin nombre' }), chipsTefo(t), h('span', { class: 'info-lv', text: 'nivel ' + (t.nivel || '?') })]), h('small', { text: [t.cifra ? (ownNotes(pj, t) ? 'sus notas cifradas' : 'notas cifradas de ' + t.cifra) : (t.idioma || 'Latín'), t.autor, t.prop && t.prop !== t.autor ? 'de ' + t.prop : '', t.errores ? 'con errores deliberados' : ''].filter(Boolean).concat(x).join(' · ') })])]), t));
+          h('span', null, [h('span', { class: 'hz-n' }, [h('b', { text: t.n || 'Sin nombre' }), chipsTefo(t), h('span', { class: 'info-lv', text: 'nivel ' + (t.nivel || '?') }), desea(t) ? h('span', { class: 'bk-mark bk-quiero', text: 'Quiero estudiarlo' }) : null]), h('small', { text: [t.cifra ? (ownNotes(pj, t) ? 'sus notas cifradas' : 'notas cifradas de ' + t.cifra) : (t.idioma || 'Latín'), t.autor, t.prop && t.prop !== t.autor ? 'de ' + t.prop : '', t.errores ? 'con errores deliberados' : ''].filter(Boolean).concat(x).join(' · ') })])]), t));
       });
     };
     const q = h('input', { type: 'search', value: w.q, placeholder: 'Buscar por hechizo, arte (CrIg), autor…', 'aria-label': 'Buscar textos', autocomplete: 'off' });
@@ -138,9 +142,9 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
        (with the bonuses below: the list follows them) */
     const ltDe = t => labTotal(pj, base, t.tec, t.forma, { ajeno: ajeno(t), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] }).total;
     const llega = t => numv(t.nivel) <= ltDe(t);
-    const filtra = t => (!w.fT || t.tec === w.fT) && (!w.fF || t.forma === w.fF) && (!numv(w.fN) || numv(t.nivel) <= numv(w.fN)) && (w.todos || llega(t));
+    const filtra = t => (!w.fT || t.tec === w.fT) && (!w.fF || t.forma === w.fF) && (!numv(w.fN) || numv(t.nivel) <= numv(w.fN)) && (w.todos || desea(t) || llega(t));   // (what he wants to study is always there, with its warning)
     const fueraTxt = h('p', { class: 'fh', 'aria-live': 'polite' });
-    const cuentaFuera = () => { const n = nuevos.filter(t => !w.textos.includes(t._id) && (!w.fT || t.tec === w.fT) && (!w.fF || t.forma === w.fF) && (!numv(w.fN) || numv(t.nivel) <= numv(w.fN)) && !llega(t)).length; fueraTxt.textContent = n ? (w.todos ? n + (n === 1 ? ' texto está' : ' textos están') + ' por encima de su Total de Laboratorio (marcados).' : 'No salen ' + n + (n === 1 ? ' texto' : ' textos') + ' por encima de su Total de Laboratorio para esa Técnica y Forma.') : ''; fueraTxt.hidden = !n; };
+    const cuentaFuera = () => { const n = nuevos.filter(t => !w.textos.includes(t._id) && (w.todos || !desea(t)) && (!w.fT || t.tec === w.fT) && (!w.fF || t.forma === w.fF) && (!numv(w.fN) || numv(t.nivel) <= numv(w.fN)) && !llega(t)).length; fueraTxt.textContent = n ? (w.todos ? n + (n === 1 ? ' texto está' : ' textos están') + ' por encima de su Total de Laboratorio (marcados).' : 'No salen ' + n + (n === 1 ? ' texto' : ' textos') + ' por encima de su Total de Laboratorio para esa Técnica y Forma.') : ''; fueraTxt.hidden = !n; };
     const reFiltra = () => { cuentaFuera(); redraw(); };
     alMod = reFiltra;
     box.appendChild(h('div', { class: 'lab-filtros' }, [

@@ -2,19 +2,22 @@
    - libroTarjeta(l, o) / textoTarjeta(t, o): la tarjeta de un libro (libros/{id}: summa, tractatus, tableta…) o de un texto de
      laboratorio (un hechizo o un encantamiento de la biblioteca). o: { onClick, compacta, acciones }.
    - ponLibro(hueco, l) / ponTexto(hueco, t): la tarjeta, compacta, bajo un selector; sin libro elegido, el hueco se vacía.
-   - abreLibro(l) / abreTexto(t): la tarjeta grande con todos sus datos y, para quien puede escribir, el botón de editarlo.
+   - abreLibro(l) / abreTexto(t): la tarjeta grande con todos sus datos (un hechizo, con su descripción) y, para quien puede escribir, el
+     botón de editarlo y el de apuntarlo en los textos que quiere estudiar (anadir.js).
+   - pjEstudiar(content, pjId): esa lista, en la pestaña Avance del personaje.
    - cuadricula(items, dibuja, o): la lista de tarjetas con su buscador. */
 import { ABBR, artOf, artVar, ARTS_F, ARTS_T, h } from '../base.js';
 import { iconoHab } from './iconos.js';
-import { botonArte, chipsTefo } from './hechizotip.js';
-import { canWrite, curSeason, esMio, guessCat, numv, sname, snext } from './rules.js';
+import { botonArte, chipsTefo, descripcionDe } from './hechizotip.js';
+import { botonEstudiar, cambia, estudiarDe, quiere } from './anadir.js';
+import { calc, canWrite, curSeason, entriesOf, esMio, guessCat, numv, sname, snext, traitLevel } from './rules.js';
 import { openModal, pjsSorted, sel } from './core.js';
-import { S } from './state.js';
+import { S, tkey } from './state.js';
 import { dibujoArte, dibujoLibro, dibujoTexto, urlImagen } from './imagenlibro.js';
 import { cambiaImg, guardaFoto } from './imagenes.js';
 import { zoomImg } from '../blocks.js';
 import { libroLabel, libroPts, libroProblemas, openLibroEditor } from './libros.js';
-import { openTextEditor } from './library.js';
+import { openTextEditor, txList } from './library.js';
 
 const lista = v => (Array.isArray(v) ? v.join(', ') : String(v || ''));
 const txt = v => (v == null ? '' : String(v).trim());
@@ -46,6 +49,7 @@ function tarjeta(d, o) {
   const body = h('div', { class: 'bk-body' }, [
     h('div', { class: 'bk-tags' }, [h('span', { class: 'bk-rank', style: '--a:' + d.color, text: d.insignia }), d.eye ? h('span', { class: 'bk-eye', text: d.eye }) : null, d.artes || null,
       d.aliada ? h('span', { class: 'bk-mark bk-aliada', text: 'Biblioteca de ' + d.aliada }) : null,
+      o.marca ? h('span', { class: 'bk-mark bk-quiero', text: o.marca }) : null,
       ...(d.marcas || []).map(m => h('span', { class: 'bk-mark' + (m.mal ? ' mal' : ''), text: m.t, title: m.title || null })),
       h('span', { class: 'bk-qs' }, [d.nivel ? h('span', { class: 'bk-q', text: 'Nivel ' + d.nivel }) : null,
         d.cifra != null && d.cifra !== '' ? h('span', { class: 'bk-q' }, [icono(), d.cifraTxt + ' ' + d.cifra]) : null])]),
@@ -165,18 +169,36 @@ function abreLibro(l) {
   const edit = canWrite() && l._id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openLibroEditor(l._id); } }, 'Editar') : null;
   const foto = canWrite() && l._id && !l.aliada && S.li[l._id] && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (txt(l.n) || 'el libro') + '»', l.img, l.tipo === 'Summa' ? 'summa' : 'tractatus', guardaFoto('libros', 'li', l._id, x => { close(); abreLibro(Object.assign({}, l, { img: x.img })); })) }, 'Cambiar la foto') : null;
   const plan = canWrite() && l._id && /^(Summa|Tractatus|Realia)$/.test(l.tipo || 'Summa') ? h('button', { type: 'button', class: 'btn ghost', onclick: () => planificaLibro(l, () => close()) }, 'Añadir a mis estaciones') : null;
-  const close = openModal(txt(l.n) || 'Libro', cuerpo, [edit, foto, plan, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
+  const mas = botonEstudiar('li', l);
+  const close = openModal(txt(l.n) || 'Libro', cuerpo, [edit, foto, plan, mas, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
 }
 function abreTexto(t) {
-  const enc = t.clase === 'enc';
+  const enc = t.clase === 'enc', D = descripcionDe(t), C = D.cat || {};
   const cuerpo = [textoTarjeta(t, { grande: true }),
+    D.txt ? h('section', { class: 'bk-desc-hz' }, [h('h3', { class: 'sh-h', text: 'Descripción' }), ...D.txt.split(/\n+/).filter(s => s.trim()).map(s => h('p', { text: s.trim() })), D.base ? h('p', { class: 'fh', text: D.base }) : null].filter(Boolean))
+      : enc ? null : h('p', { class: 'fh', text: 'Este hechizo no está en el catálogo y su texto no trae descripción.' }),
     filas(enc ? [['Tipo', t.tipo], ['Técnica', t.tec], ['Forma', t.forma], ['Base', t.base], ['Nivel', t.nivel], ['Alcance', t.alc], ['Duración', t.dur], ['Objetivo', t.obj], ['Extra', t.extra], ['Usos al día', t.usos], ['Autor', t.autor], ['Propietario', t.prop]]
-      : [['Técnica', t.tec], ['Forma', t.forma], ['Nivel', t.nivel], ['Alcance', t.alc], ['Duración', t.dur], ['Objetivo', t.obj], ['Idioma', t.idioma], ['Autor', t.autor], ['Notas cifradas de', t.cifra], ['Propietario', t.prop], ['Agotado por', lista(t.agotado)], ['Ritual', t.ritual ? 'Sí' : '']]),
+      : [['Técnica', t.tec], ['Forma', t.forma], ['Nivel', t.nivel], ['Alcance', t.alc || C.alc], ['Duración', t.dur || C.dur], ['Objetivo', t.obj || C.obj], ['Idioma', t.idioma], ['Autor', t.autor], ['Notas cifradas de', t.cifra], ['Propietario', t.prop], ['Agotado por', lista(t.agotado)], ['Ritual', t.ritual || C.rit ? 'Sí' : '']]),
     t.nota ? h('p', { class: 'bk-nota', text: t.nota }) : null].filter(Boolean);
   const id = t.doc || (t.clase === 'enc' ? t._id : null);
   const edit = canWrite() && id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); if (enc) import('./biblioteca.js').then(m => m.openEncEditor && m.openEncEditor(id)); else openTextEditor(id); } }, 'Editar') : null;
   const foto = canWrite() && id && S.tx[id] && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (txt(t.n) || 'el texto') + '»', t.img, 'texto', guardaFoto('textos', 'tx', id, x => { close(); abreTexto(Object.assign({}, t, { img: x.img })); })) }, 'Cambiar la foto') : null;
-  const close = openModal(txt(t.n) || 'Texto', cuerpo, [edit, foto, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
+  const mas = botonEstudiar('tx', t);
+  const close = openModal(txt(t.n) || 'Texto', cuerpo, [edit, foto, mas, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
+}
+
+/* «Textos que quiero estudiar» of a character: the spells and books put there with the «+» of the library */
+function pjEstudiar(content, pjId) {
+  const pj = S.pj[pjId], L = estudiarDe(pjId), M = new Map(L.some(f => f.t === 'tx') ? txList().map(t => [t._id, t]) : []);
+  const c = L.length ? calc(pj, entriesOf(pjId)) : null, sabe = new Set((pj.hechizos || []).map(s => tkey(s.n)));
+  const hecho = (t, x) => (t === 'tx' ? (sabe.has(tkey(x.n)) ? 'Ya lo conoce' : '') : x.tipo === 'Tractatus' || x.tipo === 'Realia' ? (entriesOf(pjId).some(e => e.libro === x._id) ? 'Ya lo ha estudiado' : '')
+    : numv(x.nivel) && traitLevel(c, x.tema).lv >= numv(x.nivel) ? 'Ya no le enseña nada' : '');
+  const X = L.map(f => [f.t, f.t === 'li' ? (S.li[f.id] ? Object.assign({ _id: f.id }, S.li[f.id]) : null) : M.get(f.id)]).filter(z => z[1]);
+  content.appendChild(h('p', { class: 'sh-aside', text: X.length ? 'Al elegir qué estudia en una estación, estos salen los primeros.' : 'Todavía no hay ninguno. Se añaden con el «+» de los hechizos y los libros de la biblioteca, y salen los primeros al elegir qué estudia en una estación.' }));
+  if (X.length) content.appendChild(h('ul', { class: 'est-l' }, X.map(([t, x]) => { const ya = hecho(t, x); return h('li', null, [
+    h('span', { class: 'hz-n' }, [h('button', { type: 'button', class: 'info-btn', onclick: () => (t === 'li' ? abreLibro(x) : abreTexto(x)) }, txt(x.n) || 'Sin título'), t === 'tx' ? chipsTefo(x) : null,
+      h('span', { class: 'fh', text: [t === 'tx' ? 'nivel ' + (x.nivel || '?') : (x.tipo || 'Summa') + ' de ' + x.tema + (x.nivel && x.tipo === 'Summa' ? ', nivel ' + x.nivel : '') + (x.calidad ? ', calidad ' + x.calidad : ''), ya].filter(Boolean).join(' · ') })]),
+    canWrite() && esMio(pjId) ? h('button', { type: 'button', class: 'lnk', 'aria-label': 'Quitar «' + txt(x.n) + '» de la lista', onclick: () => cambia(pjId, t, x) }, 'Quitar') : null]); })));
 }
 
 /* the kind of a book's subject: Técnica, Forma or the category of the Ability (Generales, Sobrenaturales…) */
@@ -230,6 +252,7 @@ function temaSel(onChange) {
 }
 /* ---------- a list of cards, with its search box; o.filtros: also a filter by Art (buttons with
    its symbol and its colour, only those of some book), by Art or Ability (temaSel) and by its kind (books) */
+const FILTROS = {};   // (o.clave: what was searched and filtered in that list, kept while the page is open: it is drawn again after each change)
 function cuadricula(items, dibuja, o) {
   o = o || {};
   const box = h('div', { class: 'bk-lista' });
@@ -258,6 +281,7 @@ function cuadricula(items, dibuja, o) {
   };
   selTipo.append(h('option', { value: '', text: 'Todos los tipos' }), ...tipos.map(t => h('option', { value: t, text: t })));
   const pinta = () => {
+    if (o.clave) FILTROS[o.clave] = { q: buscar.value, ti: selTipo.value, te: tema, bi: selBib.value };
     const q = buscar.value.trim().toLowerCase(), ti = selTipo.value, te = tema, bi = selBib.value;
     const ok = items.filter(x => (!q || JSON.stringify(x).toLowerCase().includes(q)) && (!ti || tipoTema(temaDe(x)) === ti) && (!te || nombreTema(temaDe(x)) === te) && deBib(x));
     grid.replaceChildren(...ok.map(dibuja));
@@ -269,6 +293,8 @@ function cuadricula(items, dibuja, o) {
   buscar.addEventListener('input', pinta);
   selTipo.addEventListener('change', () => { opciones(); pinta(); });
   selBib.addEventListener('change', () => { opciones(); pinta(); });
+  const f0 = o.clave && FILTROS[o.clave];
+  if (f0) { buscar.value = f0.q; selTipo.value = tipos.includes(f0.ti) ? f0.ti : ''; selBib.value = f0.bi === '-' || bibs.includes(f0.bi) ? f0.bi : ''; tema = f0.te; }
   opciones();
   pinta();
   const conFiltros = o.filtros && items.length > 1;
@@ -281,7 +307,10 @@ function cuadricula(items, dibuja, o) {
 function selector(items, valor, onChange, o) {
   o = o || {};
   const idDe = o.id || (x => x._id);
-  const dibuja = o.texto ? textoTarjeta : libroTarjeta;
+  // o.pj: the character that will study it; what he wants to study goes first, and says so
+  const suyo = x => !!o.pj && quiere(o.pj, o.texto ? 'tx' : 'li', x._id);
+  if (o.pj) items = items.filter(suyo).concat(items.filter(x => !suyo(x)));
+  const dibuja = (x, op) => (o.texto ? textoTarjeta : libroTarjeta)(x, suyo(x) ? Object.assign({ marca: 'Quiero estudiarlo' }, op) : op);
   const root = h('div', { class: 'bk-sel' });
   const slot = h('div', { class: 'bk-sel-slot' });
   const btn = h('button', { type: 'button', class: 'btn ghost', 'aria-haspopup': 'dialog' });
@@ -308,4 +337,4 @@ function selector(items, valor, onChange, o) {
 const selectorLibros = (items, valor, onChange, o) => selector(items, valor, onChange, o);
 const selectorTextos = (items, valor, onChange, o) => selector(items, valor, onChange, Object.assign({ texto: true }, o));
 
-export { abreLibro, abreTexto, avanceNiveles, cuadricula, cuentaPx, filas, tarjeta, hueco, libroTarjeta, ponLibro, ponTexto, selectorLibros, selectorTextos, textoTarjeta, topeSumma };
+export { abreLibro, abreTexto, avanceNiveles, cuadricula, cuentaPx, filas, tarjeta, hueco, libroTarjeta, ponLibro, ponTexto, pjEstudiar, selectorLibros, selectorTextos, textoTarjeta, topeSumma };
