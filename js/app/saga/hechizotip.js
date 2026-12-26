@@ -18,12 +18,6 @@ function filtroArtes(rotulo, artes, valor, onChange) {
   return h('div', { class: 'fld' }, [h('span', { class: 'fl', text: rotulo }), h('div', { class: 'art-fila', role: 'group', 'aria-label': 'Filtrar por ' + rotulo }, botones)]);
 }
 
-/* the text of a spell: its own or the catalogue's (paragraphs), and what the text of the library leaves unsaid ('' if nobody has it) */
-function descripcionDe(t) {
-  const cat = spellCat(t), propia = String(t.desc || '').trim();
-  return { txt: propia || String((cat && cat.desc) || '').trim(), base: !propia && cat && cat.base ? String(cat.base) : '', cat: cat };
-}
-
 /* ---------- the box with the description: one for the page, over the windows, next to what it describes */
 let POP = null, DE = null;
 function ocultaDescripcion() { if (POP) POP.hidden = true; DE = null; }
@@ -66,4 +60,4 @@ function conDescripcion(el, t) {
   return el;
 }
 
-export { botonArte, chipsTefo, conDescripcion, descripcionDe, filtroArtes, ocultaDescripcion };
+export { botonArte, chipsTefo, conDescripcion, filtroArtes, ocultaDescripcion };

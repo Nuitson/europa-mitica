@@ -49,7 +49,6 @@ const FILES = [
   'js/app/saga/nombreslengua.js', 'js/app/saga/generapj.js',
   'js/app/saga/alianzactx.js',
   'js/app/saga/tarjetalibro.js',
-  'js/app/saga/anadir.js',
   'js/app/saga/tarjetaavance.js',
   'js/app/saga/eligerasgo.js',
   'js/app/saga/hechizotip.js',
