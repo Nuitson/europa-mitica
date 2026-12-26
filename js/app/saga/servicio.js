@@ -8,7 +8,9 @@
      y no entran en los de la saga. Un laboratorio nuevo queda libre en ella (montalab.js).
    - Una estación que no ha pasado espera, y se entrega al pasarla (serviciosPendientes, estacion.js).
    - Los gastos (vis de los objetos y de la Conexión Arcana, pergamino y tinta, equipamiento de un laboratorio) salen de la reserva y de la
-     tesorería de pg: si es otra alianza, de ficha.visres y ficha.tes.hist, y no de las de la saga. */
+     tesorería de pg: si es otra alianza, de ficha.visres y ficha.tes.hist, y no de las de la saga.
+   Sin servicio, las copias de un libro que van a la biblioteca de otra alianza (cop.dest.al, copialibro.js) se entregan igual, y lo hecho se
+   anota en cop.hecho; las paga la de la saga. */
 import { h } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, field, localPut, sel, stamp } from './core.js';
@@ -18,7 +20,7 @@ import { invitadoEn } from './visitas.js';
 import { sagaCov } from './covenant.js';
 import { txList } from './library.js';
 import { conexionDe, libroDe, librosFin, librosHechos, objetoDe } from './actividades.js';
-import { copiasDe } from './copialibro.js';
+import { copiaFuera, copiasDe } from './copialibro.js';
 import { actoDe } from './actosregla.js';
 
 const NO_SIRVE = ['Estudio: textos', 'Estudio: summa', 'Estudio: tractatus', 'Estudio: vis', 'Aprender', 'Entrenamiento', 'Práctica', 'Exposición', 'Laboratorio: aprender de textos', 'Laboratorio: descifrar un texto'];
@@ -71,6 +73,18 @@ function faltaVisServ(serv, x, ex) {
   return a ? serv.pgN + ' solo tiene ' + Math.max(0, numv(R[a]) - numv(ya[a])) + ' de vis de ' + a + ' en su reserva, y hacen falta ' + g[a] + '.' : '';
 }
 
+/* dónde anota la estación lo que ha hecho a otras alianzas: en serv o, sin servicio, en cop (las copias para otra biblioteca); '' si no hay nada que hacer */
+const sitio = x => (x && x.serv ? 'serv' : copiaFuera(x) ? 'cop' : '');
+const hechoDe = x => { const s = sitio(x); return (s && x[s].hecho) || null; };
+/* las copias terminadas, como libros de otra alianza */
+function ponCopias(g, pj, id, x) {
+  copiasDe(pj, id, x).forEach(([, l], i) => {
+    const o = { k: 'serv-' + id + '-c' + i, prop: 'Alianza' };
+    ['n', 'tipo', 'tema', 'nivel', 'calidad', 'autor', 'idioma', 'nota', 'copiaDe'].forEach(c => { if (l[c] != null && l[c] !== '') o[c] = l[c]; });
+    g.libros.push(o); g.txt.push('una copia de «' + l.n + '»');
+  });
+  return g;
+}
 /* lo que la estación x (id) da a otra alianza: { vis: { Arte: n }, libros, textos, objetos, txt } o null si no da nada */
 function dones(pj, id, x) {
   if (!x || !x.serv || !x.serv.al || !pj) return null;
@@ -87,18 +101,18 @@ function dones(pj, id, x) {
     ['n', 'tipo', 'tema', 'nivel', 'calidad', 'autor', 'idioma', 'nota'].forEach(c => { if (l[c] != null && l[c] !== '') o[c] = l[c]; });
     g.libros.push(o); g.txt.push('el libro «' + l.n + '»');
   }
-  copiasDe(pj, id, x).forEach(([, l], i) => {
-    const o = { k: k('c' + i) };
-    ['n', 'tipo', 'tema', 'nivel', 'calidad', 'autor', 'idioma', 'nota'].forEach(c => { if (l[c] != null && l[c] !== '') o[c] = l[c]; });
-    g.libros.push(o); g.txt.push('una copia de «' + l.n + '»');
-  });
+  ponCopias(g, pj, id, x);
   if (x.obj && x.obj.fin) objeto(objetoDe(pj, id, x), 'o');
   if (x.ca && x.ca.con) objeto(conexionDe(pj, id, x), 'c');
   return g.txt.length ? g : null;
 }
 /* lo que cambia en cada una de las otras alianzas: { id: { g: lo que recibe, vis y libras: lo que paga } } o null */
 function cuentas(pj, id, x) {
-  if (!x || !x.serv || !pj) return null;
+  if (!pj || !sitio(x)) return null;
+  if (!x.serv) {
+    const al = x.cop.dest.al, y = ponCopias({ vis: {}, libros: [], textos: [], objetos: [], txt: [] }, pj, id, x);
+    return y.txt.length && S.al[al] ? { [al]: { g: y, vis: {}, libras: [] } } : null;
+  }
   const s = x.serv, out = {}, g = dones(pj, id, x), en = al => (out[al] = out[al] || { g: null, vis: {}, libras: [] });
   if (g && S.al[s.al]) en(s.al).g = g;
   if (s.pg && S.al[s.pg]) {
@@ -133,26 +147,26 @@ const pon = (doc, y, anio) => {
 const cambio = doc => stamp({ rec: doc.rec, ficha: doc.ficha });
 
 /* en la escritura de la estación: deshace lo de la de antes y hace lo de la nueva (si ya ha pasado). ya: lo que la misma escritura ha
-   cambiado ([[clave, id, doc]]). Pone nuevo.serv.hecho, que se escribe después con la estación. Devuelve [['al', id, doc]] */
+   cambiado ([[clave, id, doc]]). Pone nuevo.serv.hecho (o nuevo.cop.hecho), que se escribe después con la estación. Devuelve [['al', id, doc]] */
 function servOps(b, pj, oldId, antes, id, nuevo, futura, ya) {
-  const docs = {}, H = (antes && antes.serv && antes.serv.hecho) || {};
+  const docs = {}, H = hechoDe(antes) || {}, s = sitio(nuevo);
   const de = al => { if (!docs[al] && S.al[al]) { const y = (ya || []).filter(([c, i]) => c === 'al' && i === al).pop(); docs[al] = Object.assign({}, y ? y[2] : S.al[al]); } return docs[al]; };
   Object.keys(H).forEach(al => { const d = de(al); if (d) quita(d, oldId, H[al]); });
-  if (nuevo && nuevo.serv) {
-    delete nuevo.serv.hecho;
+  if (s) {
+    delete nuevo[s].hecho;
     const c = futura ? null : cuentas(pj, id, nuevo);
-    if (c) nuevo.serv.hecho = Object.fromEntries(Object.keys(c).map(al => [al, pon(de(al), c[al], nuevo.anio)]));
+    if (c) nuevo[s].hecho = Object.fromEntries(Object.keys(c).map(al => [al, pon(de(al), c[al], nuevo.anio)]));
   }
   return Object.keys(docs).map(al => { const x = cambio(docs[al]); b.update('alianzas/' + al, x); return ['al', al, Object.assign({}, S.al[al], x)]; });
 }
 /* al pasar la estación (a, e): lo que esperaba para las otras alianzas, como { tag, txt, run } (estacion.js) */
 function serviciosPendientes(a, e) {
-  const espera = k => { const x = S.av[k]; return x && x.serv && !x.serv.hecho && S.pj[x.pj] && skey(Number(x.anio), Number(x.est)) <= skey(a, e) ? cuentas(S.pj[x.pj], k, x) : null; };
-  return Object.keys(S.av || {}).filter(espera).map(k => ({ tag: 'Servicio', txt: S.pj[S.av[k].pj].nombre + ': ' + cuentasTxt(espera(k)), run: async () => {
+  const espera = k => { const x = S.av[k]; return sitio(x) && !hechoDe(x) && S.pj[x.pj] && skey(Number(x.anio), Number(x.est)) <= skey(a, e) ? cuentas(S.pj[x.pj], k, x) : null; };
+  return Object.keys(S.av || {}).filter(espera).map(k => ({ tag: S.av[k].serv ? 'Servicio' : 'Libros y vis', txt: S.pj[S.av[k].pj].nombre + ': ' + cuentasTxt(espera(k)), run: async () => {
     const av = S.av[k], c = espera(k);
     if (!c) return true;
     const docs = Object.keys(c).map(al => { const d = Object.assign({}, S.al[al]), hecho = pon(d, c[al], av.anio); return [al, cambio(d), hecho]; });
-    const x2 = stamp({ serv: Object.assign({}, av.serv, { hecho: Object.fromEntries(docs.map(([al, , y]) => [al, y])) }) }, false);
+    const s = sitio(av), x2 = stamp({ [s]: Object.assign({}, av[s], { hecho: Object.fromEntries(docs.map(([al, , y]) => [al, y])) }) }, false);
     if (!(await dbWrite(() => { const b = S.db.batch(); docs.forEach(([al, x]) => b.update('alianzas/' + al, x)); b.update('avance/' + k, x2); return b.commit(); }, null))) return false;
     docs.forEach(([al, x]) => localPut('al', al, Object.assign({}, S.al[al], x))); localPut('av', k, Object.assign({}, S.av[k], x2)); return true;
   } }));

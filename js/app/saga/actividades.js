@@ -35,7 +35,7 @@ import { MATERIALES, TAMANOS } from '../formamaterial.js';
 import { fymDe, fymSuma, selectorFym } from '../fymselector.js';
 import { domaPanel, TIPO_DOMA } from './doma.js';
 import { grupoPanel, TIPO_GRUPO } from './grupo.js';
-import { copiaPanel, copiasDe, copiasOps, TIPO_COPIA } from './copialibro.js';
+import { copiaFuera, copiaPanel, copiasDe, copiasOps, TIPO_COPIA } from './copialibro.js';
 
 const TIPO_CA = 'Laboratorio: fijar una Conexión Arcana';
 const TIPO_OBJ = 'Laboratorio: crear un objeto mágico';
@@ -716,7 +716,7 @@ function entregasPendientes(a, e) {
     const docs = [], txt = [], aqui = !(x.serv && x.serv.al), paga = !(x.serv && x.serv.pg);   // (for another covenant, or paid by it: servicio.js)
     let pide = null;   // an object nobody has said of whether it is for common use: asked in the window of the season (estacion.js)
     if (aqui && librosFin(x) && !conFuera('li')['esc-' + k]) { const l = libroDe(pj, k, x); docs.push(['libros', 'li', 'esc-' + k, l]); txt.push('libro «' + (l.n || '') + '»'); }
-    if (aqui) { const L = copiasDe(pj, k, x).filter(([i]) => !conFuera('li')[i]); L.forEach(([i, l]) => docs.push(['libros', 'li', i, l])); if (L.length) txt.push((L.length === 1 ? 'una copia' : L.length + ' copias') + ' de ' + [...new Set(L.map(([, l]) => '«' + l.n + '»'))].join(', ')); }
+    if (aqui && !copiaFuera(x)) { const L = copiasDe(pj, k, x).filter(([i]) => !conFuera('li')[i]); L.forEach(([i, l]) => docs.push(['libros', 'li', i, l])); if (L.length) txt.push((L.length === 1 ? 'una copia' : L.length + ' copias') + ' de ' + [...new Set(L.map(([, l]) => '«' + l.n + '»'))].join(', ')); }
     if (aqui && x.obj && x.obj.fin && !conFuera('arm')['obj-' + k]) { docs.push(['armeria', 'arm', 'obj-' + k, y => objetoDe(pj, k, y)]); txt.push('objeto «' + (x.obj.n || '') + '»'); if (!x.obj.uso) pide = pj.nombre; }
     if (gastoDe(x) && !conFuera('vis')['obj-' + k]) { docs.push(['vis', 'vis', 'obj-' + k, visObjDe(pj, k, x)]); txt.push(Object.entries(gastoDe(x)).map(([a1, n]) => (n < 0 ? 'saca ' : 'gasta ') + Math.abs(n) + ' de vis de ' + a1).join(', ') + (!x.obj || x.obj.fin ? '' : ' en un objeto')); }
     if (paga && x.ca && x.ca.vis && !conFuera('vis')['ca-' + k]) { docs.push(['vis', 'vis', 'ca-' + k, visCaDe(pj, k, x)]); txt.push('1 peón de Vim de la Conexión Arcana'); }
@@ -754,7 +754,7 @@ function extrasOps(b, pj, oldId, old, id, doc) {
   // (what an entry of a season still to come gives waits until the season passes: pendientesDe… in estacion.js; one already made stays up to date)
   const lista = k => caPasada(doc) || !!(conFuera('li')[k] || conFuera('arm')[k] || conFuera('vis')[k]);
   if (aqui && librosFin(doc) && lista('esc-' + id)) put('libros', 'li', 'esc-' + id, Object.assign({}, conFuera('li')['esc-' + id] || {}, libroDe(pj, id, doc)));
-  copiasOps(pj, oldId, id, doc, aqui, !!doc && caPasada(doc), (k, l) => put('libros', 'li', k, l), k => del('libros', 'li', k));
+  copiasOps(pj, oldId, old, id, doc, aqui, !!doc && caPasada(doc), (k, l) => put('libros', 'li', k, l), k => del('libros', 'li', k));
   if (oldId && (oldId !== id || !(doc && doc.ca && aqui))) { del('armeria', 'arm', 'ca-' + oldId); }
   if (oldId && (oldId !== id || !(doc && doc.ca && doc.ca.vis && paga))) del('vis', 'vis', 'ca-' + oldId);
   if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.fin && aqui))) del('armeria', 'arm', 'obj-' + oldId);

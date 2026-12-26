@@ -524,7 +524,7 @@ function openXpEditor(pjId, anio, est, pre) {
   // (the px of the main activity only go in when the season's experience is its own)
   const ponerFila = (r, px) => { if (ajena()) return {}; const i = d.reparto.findIndex(x => !String(x.r || '').trim()); const row = { r: r, px: px, _in: px, _raw: true }; if (i >= 0) d.reparto[i] = row; else d.reparto.unshift(row); drawRows(); return row; };
   /* un tractatus solo lo lee una vez cada mago (Alianzas, pág. 134): los que ya estudió en otra estación (o por el título en la actividad) */
-  const raizLibro = id => raizDe(id, conFuera('li')[id]);   // (a copy has the same text: copialibro.js)
+  const raizLibro = id => raizDe(id, conFuera('li')[id] || libroAliado(id));   // (a copy has the same text: copialibro.js)
   const tratadoLeido = x => Object.keys(S.av).some(id => id !== origId && S.av[id].pj === pjId && S.av[id].tipo === 'Estudio: tractatus'
     && ((S.av[id].libro && raizLibro(S.av[id].libro) === raizLibro(x._id)) || (!S.av[id].libro && x.n && String(S.av[id].actividad || '').toLowerCase().includes(String(x.n).toLowerCase()))));
   let pracPon = null;   // (puts the px of the practice chosen in the reparto)
@@ -1277,6 +1277,7 @@ function openXpEditor(pjId, anio, est, pre) {
       extra = extra.concat(servOps(b, pj, existing ? origId : null, existing || null, id, out, futura, extra));
       extra = extra.concat(grupoOps(b, out, ac.apunta));   // (the seasons of those who train in the group)
       if (out.serv && out.serv.hecho) b.update('avance/' + id, { serv: out.serv });
+      else if (out.cop && out.cop.hecho) b.update('avance/' + id, { cop: out.cop });   // (copies for the library of another covenant)
       const cambios = new Map([[id, out]]);
       if (existing && id !== origId) cambios.set(origId, null);
       const tIds = [out.apr && out.apr.maestro, existing && existing.apr && existing.apr.maestro, out.entr && out.entr.maestro, existing && existing.entr && existing.entr.maestro, /^(Enseñar|Entrenar)$/.test(out.tipo) || (existing && /^(Enseñar|Entrenar)$/.test(existing.tipo)) ? pjId : null];
