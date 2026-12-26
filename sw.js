@@ -46,7 +46,7 @@ const FILES = [
   'js/app/saga/alianza.js',
   'js/app/saga/alianzahojas.js',
   'js/app/saga/alianzaviabilidad.js',
-  'js/app/saga/generapj.js',
+  'js/app/saga/nombreslengua.js', 'js/app/saga/generapj.js',
   'js/app/saga/alianzactx.js',
   'js/app/saga/tarjetalibro.js',
   'js/app/saga/imagenlibro.js',

@@ -102,11 +102,12 @@ Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => { CAT_OF[tkey(n)] = 
 const LENG_VIVAS = new Set(('arabe aragones aleman altoaleman bajoaleman amazige anglosajon armenio asturiano asturleones bereber bizantino breton bretonico bulgaro cumano castellano catalan checo cornico corso croata curdo danes '
   + 'escoces eslavo eslovaco esloveno espanol estonio euskera finlandes finnico flamenco frances franconio frisio gaelico galaicoportugues gales gallego gascon georgiano hungaro ingles irlandes islandes '
   + 'italiano kurdo langue leones leton lituano lombardo magiar maltes manes mongol mozarabe napolitano navarro neerlandes noruego normando nordico occitano persa picardo polaco portugues provenzal prusiano romance romaico '
-  + 'romani ruso ruteno sardo serbio siciliano sueco toscano turco valon vasco veneciano yidis').split(' '));
+  + 'romani ruso ruteno sardo serbio siciliano sueco toscano turco valon vasco veneciano yidis '
+  + 'albanes carelio dalmata francoprovenzal livonio retorromance valaco').split(' '));
 const LENG_MUERTAS = new Set('latin griego hebreo arameo siriaco copto gotico punico etrusco acadio sumerio'.split(' '));
 function catLengua(n) {
   const k = tkey(n), w = k.split('-')[0];
-  return LENG_MUERTAS.has(w) || /^(idioma|lengua)-muert[oa]/.test(k) ? 'Lenguas muertas' : LENG_VIVAS.has(w) || /^(idioma|(lengua|lenguaje|lingua)-(matern[oa]|viv[oa]|mater|nativ[oa])|segundo-idioma)(-|$)/.test(k) ? 'Idiomas vivos' : '';
+  return LENG_MUERTAS.has(w) || /^(idioma|lengua)-muert[oa]/.test(k) ? 'Lenguas muertas' : LENG_VIVAS.has(w) || /^((alto|bajo)-aleman|idioma|(lengua|lenguaje|lingua)-(matern[oa]|viv[oa]|mater|nativ[oa])|segundo-idioma)(-|$)/.test(k) ? 'Idiomas vivos' : '';
 }
 
 /* js/gate.js sets window.EM_WEB (saga, role, database) before starting the page; keys in this browser carry the saga */

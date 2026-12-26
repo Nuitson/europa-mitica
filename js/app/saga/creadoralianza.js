@@ -19,6 +19,7 @@ import { PC_CATS, pcFila } from './pcedit.js';
 import { nodosDinero, nodosVis } from './graficasalianza.js';
 import { edificiosEsperados, esTierraFila, faltanGrogsDe, fuentesEsperadas, ingresosPendientes, CAT_FUENTE, ROL_ESP, ROLES_VT, rolesFaltan, VIS_VT } from './reglasalianza.js';
 import { auraVis } from './auravis.js';
+import { mezclaTxt, zonaDe } from './nombreslengua.js';
 import { AEGIS_NIVEL, compruebaAegis, creaTextoAegis, esAegis, magnitudDe, nivelAegis, permanentes, visPermanentes } from './aegis.js';
 import { botonImg, campoImg, guardaImagen, imgFila, miniatura, miniFila, retratoDe } from './imagenes.js';
 import { panelViabilidad } from './alianzaviabilidad.js';
@@ -133,7 +134,7 @@ async function abrirCreador(opts) {
   const nameIn = inp(d.n, v => { d.n = v; avisoDup(); }, { placeholder: 'Jaferia, Barcelona…', maxlength: '80', disabled: propia ? true : null });
   const tribImg = h('img', { class: 'trib-img', alt: '', width: '120', height: '120' });   // (the tribunal as a map, with its outline)
   const pintaTribImg = () => { tribImg.src = 'img/tribunales/' + d.tribunal + '.svg'; tribImg.alt = 'Mapa del tribunal'; };
-  const tribSel = sel(TRIBUNALES, d.tribunal, v => { d.tribunal = v; pintaTribImg(); });
+  const tribSel = sel(TRIBUNALES, d.tribunal, v => { d.tribunal = v; pintaTribImg(); pintaGente(); });
   pintaTribImg();
   /* the Build Points the covenant has (f.presupuesto): a new one needs them, from its resources (which put their total) or written by hand */
   const totalPaq = k => PAQUETES[k].pc.reduce((t, r) => t + (numv(r[2]) || 0), 0);
@@ -230,7 +231,7 @@ async function abrirCreador(opts) {
       if (x.aura !== '') { d.aura = x.aura; auraIn.value = x.aura; }
       if (x.ruinas) { d.estadoAl = 'ruinas'; estadoSel.value = 'ruinas'; }
       if (!String(d.porque || '').trim()) { d.porque = 'Del libro «' + b.ab + '».'; porqueIn.value = d.porque; }
-      if (s && s.lib && s.lugar && !String(f.lugar || '').trim()) { f.lugar = s.lugar; lugarIn.value = s.lugar; }
+      if (s && s.lib && s.lugar && !String(f.lugar || '').trim()) { f.lugar = s.lugar; lugarIn.value = s.lugar; pintaGente(); }
       if (x.reps.length && !f.reputaciones.some(r => String(r[0] || '').trim())) { f.reputaciones.splice(0, f.reputaciones.length, ...x.reps.map(r => r.slice())); pintaReps(); }
       // its magi go into «Habitantes» when the covenant is saved, as the old «Magi que importan» (unless one is there already)
       // (and its apprentices, as its text tells them: to the sheet's «Aprendices», with their master; not counted as magi)
@@ -347,6 +348,11 @@ async function abrirCreador(opts) {
     field('Nivel de poder', poderSel), avisoP]));
 
   // ----- Datos
+  // (the languages of the place around 1200, from which its people take their names: nombreslengua.js)
+  const lugarGente = () => ({ coords: f.coords, mapa: f.mapa, lugar: f.lugar, trib: d.tribunal });
+  const genteOut = h('p', { class: 'fh', 'aria-live': 'polite' });
+  const pintaGente = () => { const z = zonaDe(lugarGente()); genteOut.textContent = z ? 'Su gente: ' + z.n + ', hacia 1200 (aproximado): ' + mezclaTxt(z) + '. De ahí salen los nombres de sus grogs.' : 'Con las coordenadas o un lugar conocido, los nombres de sus grogs salen de las lenguas de allí hacia 1200; sin ellos, de todo su Tribunal.'; };
+  pintaGente();
   const lugarIn = inp(f.lugar, v => { f.lugar = v; }, { placeholder: 'Al pie de las Tres Sorores…' });
   const nmagiIn = inp(d.nmagi, v => { d.nmagi = v; }, { type: 'number', min: '0', inputmode: 'numeric' });
   // the reputations (drawn again when a book covenant brings its own)
@@ -356,7 +362,7 @@ async function abrirCreador(opts) {
   const etiquetasIn = inp(d.etiquetas.join(', '), v => { d.etiquetas = v.split(',').map(x => x.trim()).filter(Boolean); }, { placeholder: 'comercio, vis, parentesco…' });
   body.push(sec('Datos de la alianza', false, [
     h('div', { class: 'fld-row tri' }, [field('Fundada en', fundIn), field('Estación', estSel)].filter(Boolean)),
-    h('div', { class: 'fld-row' }, [field('Lugar', lugarIn), coordsFld(f)]),
+    h('div', { class: 'fld-row', oninput: () => pintaGente() }, [field('Lugar', lugarIn), coordsFld(f)]), genteOut,
     // (the number of magi is not asked: they are the ones of «Habitantes»; the level of the Aegis is in «Sobrenatural»)
     h('div', { class: 'fld-row' }, [field('Enlace de Google Maps (opcional)', inp(f.mapa, v => { f.mapa = v; }, { placeholder: 'https://maps.app.goo.gl/…', maxlength: '300', autocomplete: 'off' })),
       propia ? null : field('Etiquetas', etiquetasIn)].filter(Boolean)),
@@ -507,7 +513,7 @@ async function abrirCreador(opts) {
     usaAjena(id);
     const esps = faltanGrogs(fichaDe(id).hab.personas);
     if (!esps.length) return '';
-    const L = await (await import('./generapj.js')).grogsAlAzar(esps, { pnj: !propia });
+    const L = await (await import('./generapj.js')).grogsAlAzar(esps, { pnj: !propia, lugar: lugarGente() });
     if (!L) return null;
     const g = fichaDe(id);
     L.forEach(([pid, doc, grupo]) => g.hab.personas.push(personaDe(grupo, pid, doc)));
@@ -525,7 +531,7 @@ async function abrirCreador(opts) {
   // one at random, choosing only what matters (generapj.js): saved as a PNJ (a character of the saga, in the saga's covenant) and added
   async function alAzar(k) {
     const m = await import('./generapj.js');
-    m.openGenerarPj(k, { pnj: !propia, para: d.n || 'la alianza', alCrear: (pid, doc, rol, pc) => anade(k, [[pid, doc]], (doc.nombre || 'El personaje') + ' creado al azar y añadido a ' + (d.n || 'la alianza'), rol, pc) });
+    m.openGenerarPj(k, { pnj: !propia, lugar: lugarGente(), para: d.n || 'la alianza', alCrear: (pid, doc, rol, pc) => anade(k, [[pid, doc]], (doc.nombre || 'El personaje') + ' creado al azar y añadido a ' + (d.n || 'la alianza'), rol, pc) });
   }
   // the role of a grog (its group) or of a companion, saved at once
   async function cambiaRol(p, v) {
@@ -559,7 +565,7 @@ async function abrirCreador(opts) {
       if (x) { x.vtRol = k; hechos.push(x.n + ': ' + n.toLowerCase()); } else nuevos.push(k);
     });
     if (nuevos.length) {
-      const L = await (await import('./generapj.js')).grogsAlAzar(nuevos.map(k => ({ k: ROLES_VT[k][1], esp: ROLES_VT[k][2] })), { pnj: !propia });
+      const L = await (await import('./generapj.js')).grogsAlAzar(nuevos.map(k => ({ k: ROLES_VT[k][1], esp: ROLES_VT[k][2] })), { pnj: !propia, lugar: lugarGente() });
       if (!L) { b.disabled = false; return; }
       const g2 = fichaDe(id);
       // (the sheet may have changed while the characters were made: the assigned ones are written again on it)

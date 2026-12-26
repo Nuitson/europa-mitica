@@ -9,6 +9,7 @@
      elige una de las plantillas del libro básico o de «Alianzas» que encajan; cada año por encima de la edad de la plantilla suma 15 PX
      a sus mejores Habilidades.
    - Animal mágico: una bestia con Poder Mágico del Bestiario (libro básico y «Reinos de Poder: La Magia»), con el Poder que se elija.
+   Los nombres de grogs y compañeros, y su lengua materna, son los de la gente del lugar de la alianza hacia 1200 (nombreslengua.js); los magos, en latín.
    Se guarda como PNJ (o personaje de la saga, en la alianza de la saga) y la alianza lo añade a sus habitantes. */
 import { ABBR, ARTS, ARTS_F, ARTS_T, h, norm } from '../base.js';
 import { CASAS, CHARS, S, tkey } from './state.js';
@@ -17,6 +18,8 @@ import { abLvl, artCost, artLvl, curSeason, guessCat, newId, numv } from './rule
 import { aBorrador, cargarPlantillas } from './plantillas.js';
 import { campoImg, guardaImagen, tipoPj } from './imagenes.js';
 import { hechCat } from '../info.js';
+import { gentes, mezclaTxt, nombreLocal, soloCristianos, ZONAS, zonaDe } from './nombreslengua.js';
+import { TRIBUNALES } from '../tribunales.js';
 import { creationCheck, ensureHouse, rasgosDeDefectos, spellCap, valorOf, vdFind, vdLabel, vdNota } from '../creation/rules.js';
 
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -25,17 +28,11 @@ const estadoDe = (doc, ctx) => (ctx.pnj ? { publicado: false, pnj: true } : doc.
 const pick = L => L[Math.floor(Math.random() * L.length)];
 const shuffle = L => L.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 
-/* names of the Iberian Middle Ages (the saga's Tribunal), Latin ones for the magi, and for the animals */
-const NOMBRES = {
-  m: ['Álvaro', 'Bermudo', 'Diego', 'Domingo', 'Fernando', 'García', 'Gonzalo', 'Íñigo', 'Lope', 'Martín', 'Munio', 'Nuño', 'Ordoño', 'Pedro', 'Pelayo', 'Ramiro', 'Rodrigo', 'Sancho', 'Tello', 'Vela', 'Bernat', 'Guillem', 'Jaume', 'Arnau', 'Ermengol', 'Mateo', 'Esteban', 'Julián', 'Benito', 'Fortún', 'Aznar', 'Galindo', 'Jimeno', 'Oriol', 'Ponce'],
-  f: ['Aldonza', 'Berenguela', 'Elvira', 'Estefanía', 'Godina', 'Jimena', 'Leonor', 'Mayor', 'Mencía', 'Oria', 'Sancha', 'Teresa', 'Toda', 'Urraca', 'Urraca', 'Constanza', 'Ermesinda', 'Garsenda', 'Dolça', 'Blanca', 'Marquesa', 'Inés', 'María', 'Juana', 'Catalina', 'Lucía', 'Andregoto', 'Munia', 'Brunilda', 'Guiomar']
-};
+/* Latin names for the magi, and those of the animals (the people of the covenant, by the languages of its place: nombreslengua.js) */
 const LATIN = {
   m: ['Aurelius', 'Bartholomaeus', 'Caecilius', 'Cassius', 'Corvinus', 'Decimus', 'Fabricius', 'Gaius', 'Hilarius', 'Iulianus', 'Lucanus', 'Marcellus', 'Octavianus', 'Quintus', 'Severus', 'Tiberius', 'Valerius', 'Vitalis', 'Ambrosius', 'Crescens', 'Felix', 'Laurentius'],
   f: ['Aemilia', 'Antonia', 'Aurelia', 'Caecilia', 'Claudia', 'Cornelia', 'Domitia', 'Fabia', 'Flavia', 'Iulia', 'Livia', 'Lucretia', 'Marcella', 'Octavia', 'Placidia', 'Prisca', 'Sabina', 'Serena', 'Valeria', 'Vibia', 'Galla', 'Honoria']
 };
-// (the nicknames agree with the sex: «Urraca la Tuerta», «Pedro el Zurdo»; those of a place go with both)
-const APODO = { m: ['el Rojo', 'el Viejo', 'de Huesca', 'de Jaca', 'el Manco', 'de Barbastro', 'el Callado', 'el de Ribagorza', 'el Zurdo'], f: ['la Tuerta', 'la Vieja', 'de Huesca', 'de Jaca', 'la Morena', 'de Barbastro', 'la Callada', 'la de Ribagorza', 'la Hilandera'] };
 const ANIMAL_N = ['Ceniza', 'Brasa', 'Sombra', 'Escarcha', 'Aurora', 'Trueno', 'Niebla', 'Ámbar', 'Lucero', 'Centella', 'Pizarra', 'Viento Negro', 'Ojo de Luna', 'Azabache', 'Rocío', 'Hollín'];
 
 /* the specialities: the templates of data/plantillas.json that fit each one (by their names; the companion ones first) */
@@ -75,7 +72,18 @@ const sg = n => (n > 0 ? '+' : '') + n;
 const generoDe = t => { const n = String(t.nombre || ''); return / o la /i.test(n) ? '' : /^La /.test(n) ? 'f' : /^El /.test(n) ? 'm' : ''; };
 const genero = t => generoDe(t) || pick(['m', 'f']);
 const SEXO = { m: 'Hombre', f: 'Mujer' };
-const nombreDe = (g, mago, casa) => (mago ? pick(LATIN[g]) + ' ex ' + casa : pick(NOMBRES[g]) + (Math.random() < 0.3 ? ' ' + pick(APODO[g]) : ''));
+const latinDe = (g, casa) => pick(LATIN[g]) + ' ex ' + casa;
+/* the people of the covenant's place (ctx.lugar: { coords, mapa, lugar, trib }), and the names already taken in the saga, so that none is repeated */
+const gentesDe = l => gentes(l && l.zona ? ZONAS.find(z => z.n === l.zona) || null : zonaDe(l || {}), (l && l.trib) || '');
+// (a priest, a chaplain or a feudal lord is not a Muslim nor a Jew)
+const CRISTIANO = /sacerdote|capell[aá]n|monj|caballero|feudo/i;
+const gentesPara = (t, G, trib) => (CRISTIANO.test(t.n + ' ' + t.nombre) ? soloCristianos(G) || soloCristianos(gentes(null, trib)) || G : G);
+const nombresUsados = () => new Set(Object.values(S.pj).map(p => norm(p && p.nombre)));
+/* its mother tongue goes in the sheet, where the template leaves it open («(Lenguaje materno)») */
+function ponLengua(d, lengua) {
+  const x = (d.hab || []).find(q => q && /^\(lenguaje/i.test(q.n));
+  if (x) { x.n = lengua; x.cat = 'Idiomas vivos'; }
+}
 const habXp = l => 5 * l * (l + 1) / 2;
 
 /* px into Abilities, one level at a time, to the one that has least of them (the cheapest next level) */
@@ -236,13 +244,20 @@ function humano(T, o) {
     if (extra) notas.push('Suma ' + px + ' PX por sus ' + extra + ' años después del aprendizaje (30 al año): sobre todo a ' + new Intl.ListFormat('es').format(fav) + (pxH ? ', y ' + pxH + ' de ellos en niveles de hechizos.' : '.'));
     notas.push('Sus mejores Artes son las que más estudia' + (o.hech ? ', y sus hechizos salen del catálogo según ellas.' : '. Los hechizos son los de la plantilla.'));
   } else {
-    if (extra) { subeHab(d, d.hab.filter(x => x.cat !== 'Reputaciones').sort((a, b) => numv(b.base) - numv(a.base)).slice(0, 3).map(x => x.n), 15 * extra); notas.push('Suma ' + 15 * extra + ' PX a sus mejores Habilidades por tener ' + extra + ' años más que la plantilla (15 al año).'); }
+    if (extra) { subeHab(d, d.hab.filter(x => x.cat !== 'Reputaciones').sort((a, b) => numv(b.base) - numv(a.base)).slice(0, 3).map(x => x.n), 15 * extra); notas.push('Suma ' + 15 * extra + ' PX a sus mejores Habilidades por tener ' + extra + (extra === 1 ? ' año' : ' años') + ' más que la plantilla (15 al año).'); }
     const esp = (o.k === 'turba' ? ESP_GROG : ESP_COMP).find(e => e[0] === o.esp)[1].replace(/ \(.*\)$/, '');
     d.concepto = esp + ': ' + String(t.nombre || t.n).replace(/^(El|La) /, '').toLowerCase();
   }
   if (o.d) notas.unshift((o.libro ? 'Según «' + o.libro + '»: ' : '') + o.d);
   d.notas = notas.concat([d.notas || '']).filter(Boolean).join('\n');
-  d.nombre = o.nombre || nombreDe(g, mago, t.casa);
+  if (mago) d.nombre = o.nombre || latinDe(g, t.casa);
+  else {
+    const G = gentesPara(t, o.gente || gentes(null, ''), o.trib), q = nombreLocal(g, G, o.usados || nombresUsados());
+    d.nombre = o.nombre || q.n;
+    ponLengua(d, q.lengua);
+    d.notas = (d.notas ? d.notas + '\n' : '') + 'Lengua materna: ' + q.lengua + (G.n ? ', de las que se hablaban hacia 1200 en ' + G.n : '') + '.';
+    o.sale = { G, pueblo: q.pueblo };   // («Otro nombre» keeps its people, and so its language)
+  }
   return d;
 }
 
@@ -295,8 +310,18 @@ async function openGenerarPj(k, ctx) {
   }
   // the sex: asked for here (the names, the templates and the nicknames follow it) or at random
   if (k !== 'animales') opciones.unshift(field('Género', sel([['', 'Al azar'], ['m', 'Hombre'], ['f', 'Mujer']], o.g, v => { o.g = v; }), 'El nombre y la plantilla concuerdan con lo que elijas.'));
+  // where its people are from: the zone of the covenant's place (or its whole Tribunal), to change it here for someone from elsewhere
+  const lugar = Object.assign({ coords: '', mapa: '', lugar: '', trib: '' }, ctx.lugar || {});
+  if (k === 'companeros' || k === 'turba') {
+    const suya = zonaDe(lugar), dice = h('p', { class: 'fh', 'aria-live': 'polite' }), pinta = () => { dice.textContent = 'Lenguas hacia 1200 (aproximado): ' + mezclaTxt(gentesDe(lugar)) + '. De ellas salen el nombre y la lengua materna.'; };
+    const op = z => h('option', { value: z.n, text: z.n }), tribs = TRIBUNALES.slice().sort((a, b) => (b[0] === lugar.trib) - (a[0] === lugar.trib));
+    const s = h('select', { class: 'inp', onchange: ev => { lugar.zona = ev.target.value; pinta(); } }, [h('option', { value: '', text: suya ? suya.n + ' (donde está la alianza)' : 'Todo su Tribunal (la alianza no dice dónde está)' }),
+      ...tribs.concat([['', 'Fuera de los Tribunales']]).map(([t, n]) => h('optgroup', { label: n.replace(/^(el|los) /, '') }, ZONAS.filter(z => z.trib === t).map(op)))]);
+    pinta();
+    opciones.push(field('De dónde es', s), dice);
+  }
   // the preview and its name
-  let d = null, e = null, espSale = '';
+  let d = null, e = null, espSale = '', salio = null;
   const rolDe = esp => (k === 'turba' ? ROL_DE[esp] || 'turba' : k === 'companeros' ? ROL_COMP_DE[esp] || '' : '');
   const nameIn = inp('', v => { if (d) d.nombre = v; else if (e) e.nombre = v; }, { maxlength: '80', 'aria-label': 'Nombre' });
   const vista = h('div', { class: 'gen-vista', 'aria-live': 'polite' });
@@ -311,7 +336,7 @@ async function openGenerarPj(k, ctx) {
         ['Poderes', (x.c.poderes || []).map(p => p.n).slice(0, 5).join(', ') || '—']].flatMap(([a, b]) => [h('dt', { text: a }), h('dd', { text: b })])));
       return;
     }
-    const oo = Object.assign({}, o, { casa: o.casa || pick(CASAS), esp: o.esp || pick((k === 'turba' ? ESP_GROG : ESP_COMP).map(x => x[0])) });
+    const oo = salio = Object.assign({}, o, { gente: gentesDe(lugar), trib: lugar.trib, casa: o.casa || pick(CASAS), esp: o.esp || pick((k === 'turba' ? ESP_GROG : ESP_COMP).map(x => x[0])) });
     if (k === 'consejo' && hechCat().list.length) oo.hech = hechCat().list;
     d = humano(T, oo);
     espSale = oo.esp;
@@ -320,7 +345,7 @@ async function openGenerarPj(k, ctx) {
     fotoFld.redibuja();   // (the picture of its House, or of its role)
   }
   const otro = h('button', { type: 'button', class: 'btn ghost', onclick: () => genera() }, 'Otro al azar');
-  const otroNombre = h('button', { type: 'button', class: 'btn ghost', onclick: () => { const n = k === 'animales' ? pick(ANIMAL_N) : nombreDe(d.genero, k === 'consejo', (d.concepto.match(/Casa (.+?),/) || [])[1] || ''); nameIn.value = n; if (d) d.nombre = n; else if (e) e.nombre = n; } }, 'Otro nombre');
+  const otroNombre = h('button', { type: 'button', class: 'btn ghost', onclick: () => { const n = k === 'animales' ? pick(ANIMAL_N) : k === 'consejo' ? latinDe(d.genero, (d.concepto.match(/Casa (.+?),/) || [])[1] || '') : nombreLocal(d.genero, salio.sale.G, nombresUsados(), salio.sale.pueblo).n; nameIn.value = n; if (d) d.nombre = n; else if (e) e.nombre = n; } }, 'Otro nombre');
   const crear = h('button', { type: 'button', class: 'btn' }, 'Crear y añadir a la alianza');
   // (its portrait, optional: without one, the picture of its kind)
   const ret = {}, fotoFld = campoImg(ret, () => (k === 'animales' ? 'animal' : tipoPj(d || {}, k === 'consejo' ? 'consejo' : rolDe(espSale) || k)), 'Retrato');
@@ -360,12 +385,13 @@ async function openGenerarPj(k, ctx) {
 /* several grogs at random at once, with no window (the button «Rellenar al azar» of the covenant's editor): one for each speciality of
    the list (guerrero, sirviente, transportista…), saved as PNJ (ctx.pnj) or characters of the saga, in batches; [[pid, doc, group]] */
 async function grogsAlAzar(esps, ctx) {
+  const lugar = ctx.lugar || {}, gente = gentesDe(lugar), usados = nombresUsados();
   const T = await cargarPlantillas();
   const L = esps.map(it => {
     // (a text is a grog's speciality; {k: 'companeros', esp} asks for a companion)
     const k = typeof it === 'string' ? 'turba' : it.k, esp = typeof it === 'string' ? it : it.esp;
     // (at random: half men and half women, with a template that fits each)
-    const d = humano(T, { k: k, esp: esp, artes: [], casa: '', edad: '', hab: '', g: pick(['m', 'f']), nombre: '', d: '', libro: '' });
+    const d = humano(T, { k: k, esp: esp, artes: [], casa: '', edad: '', hab: '', g: pick(['m', 'f']), nombre: '', d: '', libro: '', gente: gente, trib: lugar.trib, usados: usados });
     const doc = Object.assign(d, { activo: true }, estadoDe(d, ctx));
     return [newId(doc.nombre), doc, k === 'companeros' ? 'companeros' : ROL_DE[esp] || 'turba'];
   });
