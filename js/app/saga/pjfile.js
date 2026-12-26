@@ -1,5 +1,6 @@
 /* Exportar, importar y borrar personajes: un archivo JSON con la ficha, sus estaciones (avance) y su retrato.
-   Importar crea siempre un personaje nuevo, en esta saga o en otra: nunca toca los que ya hay.
+   Importar crea siempre un personaje nuevo, en esta saga o en otra: nunca toca los que ya hay. Que sea PJ o PNJ no lo dice el archivo:
+   lo decide la página desde la que se importa («Personajes» o «Grogs», o «PNJ»). Al reemplazar, sigue siendo lo que era.
    Reemplazar (solo el máster) cambia por completo un personaje que ya está: su ficha y sus estaciones pasan a ser las del archivo. */
 import { h } from '../base.js';
 import { S, SEASONS, tkey } from './state.js';
@@ -81,12 +82,14 @@ function leerArchivo(d) {
 const idAv = (pid, e) => pid + '--' + (e.paquete ? e.paquete.key : e.anio + '-' + e.est);
 function rid(n) { const a = 'abcdefghijklmnopqrstuvwxyz0123456789'; const r = new Uint32Array(n); crypto.getRandomValues(r); return Array.from(r, x => a[x % 36]).join(''); }
 
-async function crearPj(x) {
+async function crearPj(x, pnj) {
   const pid = newId(x.p.nombre);
   const pj = clone(x.p);
   // like a new one: a player's starts unpublished, for them and the master only (api/lib.php, leer)
   delete pj.porElegir;
-  if (S.owner !== true) pj.publicado = false; else delete pj.publicado;
+  if (S.owner !== true || pnj) pj.publicado = false; else delete pj.publicado;
+  // PJ or PNJ: by the page it is imported from, whatever it was where it was exported (a PNJ is the master's: no player)
+  if (pnj) { pj.pnj = true; delete pj.jugador; delete pj.reserva; } else delete pj.pnj;
   const ops = [];
   if (x.retrato) {
     const rp = 'retratos/' + rid(16);
@@ -135,7 +138,7 @@ async function borrarPj(id) {
   return true;
 }
 
-function importDialog(x) {
+function importDialog(x, pnj) {
   const p = x.p, n = x.estaciones.length;
   const repe = Object.keys(S.pj).filter(k => tkey(S.pj[k].nombre) === tkey(p.nombre)).length;
   const desde = x.origen.saga && x.origen.saga !== (window.EM_WEB.saga.nombre || '') ? ' Viene de «' + x.origen.saga + '».' : '';
@@ -146,14 +149,14 @@ function importDialog(x) {
       h('li', { text: n ? (n === 1 ? '1 estación' : n + ' estaciones') + ' (' + span + ')' : 'Sin estaciones registradas' }),
       h('li', { text: (p.hechizos || []).length ? (p.hechizos.length === 1 ? '1 hechizo' : p.hechizos.length + ' hechizos') : 'Sin hechizos' }),
       h('li', { text: x.retrato ? 'Con retrato' : 'Sin retrato' })]),
-    h('p', { class: 'fh', text: 'Se crea como un personaje nuevo, a tu nombre; no cambia ningún personaje que ya esté en la saga.' + desde }),
+    h('p', { class: 'fh', text: (pnj ? 'Se crea como un PNJ nuevo, sin publicar: solo lo ves tú hasta que lo publiques; no cambia' : 'Se crea como un ' + (p.tipo === 'Grog' ? 'grog' : 'personaje') + ' nuevo, a tu nombre; no cambia') + ' ningún personaje que ya esté en la saga.' + desde }),
     repe ? h('p', { class: 'note warn', text: 'Ya hay ' + (repe === 1 ? 'un personaje' : repe + ' personajes') + ' con ese nombre en la saga: tendrás los dos.' }) : null,
     x.malas ? h('p', { class: 'note warn', text: (x.malas === 1 ? 'Una estación' : x.malas + ' estaciones') + ' del archivo no se importan: sin año o estación válidos, o repetidas.' }) : null];
   const go = h('button', { type: 'button', class: 'btn' }, 'Importar');
-  const close = openModal('Importar personaje', body, [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  const close = openModal(pnj ? 'Importar PNJ' : 'Importar personaje', body, [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
     go.disabled = true;
-    const pid = await crearPj(x);
+    const pid = await crearPj(x, pnj);
     go.disabled = false;
     if (!pid) return;
     close();
@@ -161,8 +164,9 @@ function importDialog(x) {
   });
 }
 
-/* the «Importar personaje» button and its hidden file field */
-function importButton() {
+/* the «Importar personaje» button and its hidden file field; o.pnj: that of the page of the PNJ (only the master has it) */
+function importButton(o) {
+  const pnj = !!(o && o.pnj);
   const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, 'aria-label': 'Archivo del personaje' });
   file.addEventListener('change', async () => {
     const f = file.files && file.files[0];
@@ -176,9 +180,9 @@ function importButton() {
       try { d = JSON.parse(await f.text()); } catch (e) { throw new Error('Ese archivo no es un personaje exportado.'); }
       x = leerArchivo(d);
     } catch (e) { toast(e.message); return; }
-    importDialog(x);
+    importDialog(x, pnj);
   });
-  return [h('button', { type: 'button', class: 'btn ghost', onclick: () => file.click() }, 'Importar personaje'), file];
+  return [h('button', { type: 'button', class: 'btn ghost', onclick: () => file.click() }, pnj ? 'Importar PNJ' : 'Importar personaje'), file];
 }
 
 /* ---------- replace: the character that is here becomes the one in the file (same id, so links and the player stay).
@@ -189,6 +193,8 @@ async function reemplazarPj(id, x) {
   const pj = clone(x.p);
   // what ties the sheet to this saga stays if the file does not say otherwise
   ['jugador', 'publicado', 'porElegir'].forEach(k => { if (!(k in pj) && k in viejo) pj[k] = viejo[k]; });
+  // PJ or PNJ, the one it already was here; a PNJ is not shown to the players because the file says so
+  if (viejo.pnj) { pj.pnj = true; if ('publicado' in viejo) pj.publicado = viejo.publicado; else delete pj.publicado; } else delete pj.pnj;
   const ops = [];
   let retViejo = null;
   if (x.retrato) {

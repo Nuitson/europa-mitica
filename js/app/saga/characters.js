@@ -162,7 +162,7 @@ function viewPnjs() {
   page.appendChild(h('h1', { class: 'doc-title', text: 'PNJ' }));
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Los personajes no jugadores, que lleva el máster. Se crean aquí y, si tienen un objetivo (en su pestaña Avance), al pasar de estación la web propone su avance. Nacen sin publicar: solo los ve el máster hasta que los publique en su ficha.' }));
   const master = S.owner === true && canWrite();
-  if (master) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ pnj: true }) }, 'Nuevo PNJ')]));
+  if (master) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ pnj: true }) }, 'Nuevo PNJ'), ...importButton({ pnj: true })]));
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);
