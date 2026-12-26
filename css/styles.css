@@ -3965,14 +3965,19 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 .er-t:hover { border-color: var(--a, var(--blood)); box-shadow: var(--shadow); }
 .er-t.on { background: color-mix(in srgb, var(--gold) 14%, var(--card)); outline: 2px solid var(--gold); outline-offset: -2px; }
 .er-t.cero { background: transparent; }
-.er-lv { display: grid; place-content: center; justify-items: center; gap: 3px; min-height: 48px; border-radius: 8px; background: color-mix(in srgb, var(--a, var(--ink-3)) 13%, var(--card)); }
-.er-lv b { font: 600 23px/1 var(--f-body); font-variant-numeric: tabular-nums lining-nums; color: var(--a, var(--ink)); }
-.er-lv i { font: 600 14px/1 var(--f-body); font-variant-numeric: tabular-nums lining-nums; color: var(--pos); }
+.er-ic { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 50px; border-radius: 8px; color: var(--ink); background: color-mix(in srgb, var(--a, var(--ink-3)) 13%, var(--card)); }
+.er-ic .ab-ico, .er-ic svg { display: block; width: 32px; height: 32px; margin: 0; color: inherit; }
+.er-a { width: 34px; height: 34px; background: var(--a); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.er-a:not(:only-child) { width: 21px; height: 21px; }
+.er-t.cero .er-ic { opacity: .72; }
+.er-lv { flex: none; display: inline-flex; align-items: baseline; gap: 5px; }
+.er-lv b { font: 600 21px/1 var(--f-body); font-variant-numeric: tabular-nums lining-nums; color: var(--a, var(--ink)); }
+.er-lv i { font: 600 16px/1 var(--f-body); font-variant-numeric: tabular-nums lining-nums; color: var(--pos); }
 .er-t.cero .er-lv b { color: var(--ink-3); font-weight: 400; }
 .er-c { display: grid; gap: 4px; min-width: 0; }
-.er-n { font: 600 17px/1.15 var(--f-body); color: var(--ink); overflow-wrap: break-word; }
-.er-n em { margin-right: 6px; font-style: normal; color: var(--a); }
-.er-n em::before { margin-right: 0; }
+.er-n { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font: 600 17px/1.15 var(--f-body); color: var(--ink); }
+.er-n > span:first-child { min-width: 0; overflow-wrap: break-word; }
+.er-n art-i::before { display: none; }
 .er-t.cero .er-n { font-weight: 400; }
 .er-s { font: 400 14px/1.2 var(--f-body); color: var(--ink-2); }
 .er-b { position: relative; height: 6px; border-radius: 99px; overflow: hidden; background: var(--rule); }

@@ -1,5 +1,5 @@
 /* La ventana para elegir a qué van los PX de una fila del reparto de una estación (seasons.js, openXpEditor): las Artes, las Habilidades y las
-   Maestrías de hechizos en tarjetas, con su nivel, lo que falta para el siguiente y a cuánto suben con los PX de la fila. Se busca, se filtra y
+   Maestrías de hechizos en tarjetas, con su dibujo (el símbolo de las Artes; el de cada Habilidad, de iconos.js), su nivel, lo que falta para el siguiente y a cuánto suben con los PX de la fila. Se busca, se filtra y
    se ordena; lo que no está en la lista (un idioma, un conocimiento de área, una profesión…) se escribe en el buscador y se añade.
    openEligeRasgo(o):
      o.pj, o.base   la ficha y su calc() sin esta estación
@@ -10,6 +10,7 @@
      o.solo         los únicos rasgos que deja subir la partida, o null; o.libre: true si aun así se pueden ver los demás (el máster)
      o.elegir(nombre, px)     al pulsar una tarjeta (la ventana ya está cerrada) */
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, fmt, h, ICON, norm } from '../base.js';
+import { iconoHab } from './iconos.js';
 import { ABIL_CATS, ABIL_STD, tkey } from './state.js';
 import { inp, openModal, sel } from './core.js';
 import { abCost, abLvl, artCost, artLvl, domName, guessCat, habCanon, manaArt, manaHab, multNum, multPx, multTxt, numv, traitLevel } from './rules.js';
@@ -57,6 +58,10 @@ function openEligeRasgo(o) {
     return { xp, mas, lv, lv2, falta: a - xp - mas, falta0: coste(lv + 1) - xp, antes: pct(xp), luego: pct(xp + mas) };
   };
 
+  /* what tells it apart at a glance: the symbol of the Art, those of the spell's Technique and Form, or the drawing of the Ability */
+  const simbolo = a => h('i', { class: 'er-a art-' + ABBR[a].toLowerCase(), style: '--a:' + artVar(a) });
+  const imagen = x => h('span', { class: 'er-ic', 'aria-hidden': 'true' }, x.tipo === 'arte' ? simbolo(artOf(x.n)) : x.tipo === 'dom' && (x.tec || x.forma) ? [x.tec, x.forma].filter(Boolean).map(simbolo) : iconoHab(x.n, x.grupo));
+
   const elige = n => { close(); o.elegir(n, st.px); };
   const tarjeta = x => {
     const c = x.c, sube = c.lv2 > c.lv, mult = multPx(base.fx, x.n, x.grupo), mana = x.tipo === 'arte' ? manaArt(base, artOf(x.n)) : x.tipo === 'hab' ? manaHab(base, x.n) : 0;
@@ -69,9 +74,9 @@ function openEligeRasgo(o) {
     const pie = c.mas ? '+' + fmt(c.mas) + ' px · luego faltan ' + fmt(c.falta) + ' para ' + (c.lv2 + 1) : 'Faltan ' + fmt(c.falta0) + ' px para ' + (c.lv + 1);
     return h('button', { type: 'button', class: 'er-t' + (x.k === actual ? ' on' : '') + (c.xp ? '' : ' cero') + (sube ? ' sube' : ''), style: color ? '--a:' + artVar(color) : null, 'aria-pressed': x.k === actual ? 'true' : 'false',
       'aria-label': x.n + ', ' + (sub ? sub + ', ' : '') + 'nivel ' + c.lv + (sube ? ', sube a ' + c.lv2 : '') + '. ' + pie, onclick: () => elige(x.n) }, [
-      h('span', { class: 'er-lv' }, [h('b', { text: String(c.lv) }), sube ? h('i', { text: '→ ' + c.lv2 }) : null]),
+      imagen(x),
       h('span', { class: 'er-c' }, [
-        h('span', { class: 'er-n' }, [x.tipo === 'arte' ? h('em', { class: 'art-ic art-' + ABBR[artOf(x.n)].toLowerCase(), 'aria-hidden': 'true' }) : null, h('span', { text: x.corto || x.n })]),
+        h('span', { class: 'er-n' }, [h('span', { text: x.corto || x.n }), h('span', { class: 'er-lv', title: 'Nivel ' + c.lv + (sube ? '; con estos PX, ' + c.lv2 : '') }, [h('b', { text: String(c.lv) }), sube ? h('i', { text: '→ ' + c.lv2 }) : null])]),
         sub ? h('span', { class: 'er-s', text: sub }) : null,
         h('span', { class: 'er-b', 'aria-hidden': 'true' }, [h('i', { class: 'er-b2', style: 'width:' + c.luego + '%' }), h('i', { class: 'er-b1', style: 'width:' + c.antes + '%' })]),
         h('span', { class: 'er-f', text: pie }),
