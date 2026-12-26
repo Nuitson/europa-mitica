@@ -4,7 +4,8 @@
    - ponLibro(hueco, l) / ponTexto(hueco, t): la tarjeta, compacta, bajo un selector; sin libro elegido, el hueco se vacía.
    - abreLibro(l) / abreTexto(t): la tarjeta grande con todos sus datos y, para quien puede escribir, el botón de editarlo.
    - cuadricula(items, dibuja, o): la lista de tarjetas con su buscador. */
-import { artOf, artVar, ARTS_F, ARTS_T, h } from '../base.js';
+import { ABBR, artOf, artVar, ARTS_F, ARTS_T, h } from '../base.js';
+import { iconoHab } from './iconos.js';
 import { botonArte, chipsTefo } from './hechizotip.js';
 import { canWrite, curSeason, esMio, guessCat, numv, sname, snext } from './rules.js';
 import { openModal, pjsSorted, sel } from './core.js';
@@ -182,8 +183,53 @@ function abreTexto(t) {
 const temaDe = x => String((x && x.tema) || '').trim();
 const tipoTema = t => { const a = artOf(t); return a ? (ARTS_T.includes(a) ? 'Técnica' : 'Forma') : t ? guessCat(t) : 'Sin tema'; };
 const nombreTema = t => artOf(t) || t;
+/* the drop-down of the subjects of the books: the Techniques, the Forms and the Abilities, each with its picture (a native one cannot carry them).
+   onChange(subject, '' for all); { el, pon(L, valor) }, L: [[subject, how many books]] */
+function temaSel(onChange) {
+  let L = [], valor = '', ops = [], letras = '', reloj_ = 0;
+  // (the text is put apart from h(): it would add the symbol of the Art by itself)
+  const tx = (cls, t) => { const s = h('span', { class: cls }); s.textContent = t; return s; };
+  const foto = t => h('span', { class: 'ts-ic', 'aria-hidden': 'true' }, artOf(t) ? h('i', { class: 'er-a art-' + ABBR[artOf(t)].toLowerCase() }) : iconoHab(t, guessCat(t)));
+  const color = t => (artOf(t) ? '--a:' + artVar(artOf(t)) : null);
+  const TODAS = 'Todas las Artes y Habilidades';
+  const btn = h('button', { type: 'button', class: 'tema-b', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', onclick: () => (menu.hidden ? abre() : cierra(true)) });
+  const menu = h('div', { class: 'tema-m', role: 'listbox', 'aria-label': 'Arte o Habilidad', popover: 'manual', hidden: true });
+  const el = h('div', { class: 'tema-sel' }, [btn, menu]);
+  const cara = () => { btn.replaceChildren(...(valor ? [foto(valor)] : []), tx('tema-n', valor || TODAS)); btn.setAttribute('style', color(valor) || ''); btn.classList.toggle('arte', !!artOf(valor)); btn.setAttribute('aria-label', 'Arte o Habilidad: ' + (valor || 'todas')); };
+  const op = (t, n) => { const b = h('button', { type: 'button', role: 'option', tabindex: '-1', class: 'tema-o' + (artOf(t) ? ' arte' : ''), style: color(t), 'aria-selected': String(t === valor), onclick: () => { cierra(true); onChange(t); } }, [t ? foto(t) : null, tx('tema-n', t || TODAS), n ? tx('tema-c', String(n)) : null]); b._t = t || TODAS; ops.push(b); return b; };
+  const sitio = () => { const r = btn.getBoundingClientRect(), ab = innerHeight - r.bottom - 12, ar = r.top - 12, sube = ab < 260 && ar > ab; menu.style.width = Math.max(r.width, 230) + 'px'; menu.style.left = Math.max(8, Math.min(r.left, innerWidth - Math.max(r.width, 230) - 8)) + 'px'; menu.style.maxHeight = Math.min(520, sube ? ar : ab) + 'px'; menu.style.top = sube ? 'auto' : r.bottom + 4 + 'px'; menu.style.bottom = sube ? innerHeight - r.top + 4 + 'px' : 'auto'; };
+  const fuera = e => { if (!el.isConnected || !el.contains(e.target)) cierra(false); };
+  const mueve = e => { if (!el.isConnected || !menu.contains(e.target)) cierra(false); };
+  function abre() {
+    ops = [];
+    const grupo = (n, X) => (X.length ? h('div', { role: 'group', 'aria-label': n }, [h('p', { class: 'tema-g', 'aria-hidden': 'true', text: n }), ...X.map(([t, c]) => op(t, c))]) : null);
+    menu.replaceChildren(...[op('', 0), grupo('Técnicas', ARTS_T.flatMap(a => L.filter(x => x[0] === a))), grupo('Formas', ARTS_F.flatMap(a => L.filter(x => x[0] === a))), grupo('Habilidades', L.filter(x => !artOf(x[0])))].filter(Boolean));
+    menu.hidden = false; if (menu.showPopover) menu.showPopover(); sitio(); btn.setAttribute('aria-expanded', 'true');
+    (ops.find(b => b.getAttribute('aria-selected') === 'true') || ops[0]).focus();
+    document.addEventListener('mousedown', fuera, true); document.addEventListener('scroll', mueve, true); window.addEventListener('resize', mueve);
+  }
+  function cierra(foco) {
+    if (menu.hidden) return;
+    if (menu.hidePopover && menu.isConnected) menu.hidePopover();
+    menu.hidden = true; btn.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('mousedown', fuera, true); document.removeEventListener('scroll', mueve, true); window.removeEventListener('resize', mueve);
+    if (foco) btn.focus();
+  }
+  el.addEventListener('keydown', e => {
+    if (menu.hidden) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); abre(); } return; }
+    const i = ops.indexOf(document.activeElement), va = { ArrowDown: Math.min(ops.length - 1, i + 1), ArrowUp: Math.max(0, i - 1), Home: 0, End: ops.length - 1 }[e.key];
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cierra(true); }   // (only the drop-down, not the window)
+    else if (e.key === 'Tab') cierra(true);
+    else if (va != null) { e.preventDefault(); ops[va].focus(); }
+    else if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey) {
+      clearTimeout(reloj_); letras += e.key; reloj_ = setTimeout(() => { letras = ''; }, 700);
+      const s = letras.toLocaleLowerCase('es'), b = ops.slice(1).find(x => x._t.toLocaleLowerCase('es').startsWith(s)); if (b) b.focus();
+    }
+  });
+  return { el: el, pon: (l, v) => { L = l; valor = v; el.hidden = L.length < 2; cara(); } };
+}
 /* ---------- a list of cards, with its search box; o.filtros: also a filter by Art (buttons with
-   its symbol and its colour, only those of some book), by Ability and by its kind (books) */
+   its symbol and its colour, only those of some book), by Art or Ability (temaSel) and by its kind (books) */
 function cuadricula(items, dibuja, o) {
   o = o || {};
   const box = h('div', { class: 'bk-lista' });
@@ -193,17 +239,16 @@ function cuadricula(items, dibuja, o) {
   const temas = [...new Set(items.map(temaDe).filter(Boolean).map(nombreTema))].sort((a, b) => a.localeCompare(b, 'es'));
   const tipos = [...new Set(items.map(x => tipoTema(temaDe(x))))].sort((a, b) => a.localeCompare(b, 'es'));
   const selTipo = h('select', { 'aria-label': 'Tipo de Arte o Habilidad' });
-  const selTema = h('select', { 'aria-label': 'Habilidad' }), artes = h('div', { class: 'bk-artes' });
+  const selTema = temaSel(t => { tema = t; opciones(); pinta(); }), artes = h('div', { class: 'bk-artes' });
   let tema = '';   // the Art or the Ability chosen
   // books from an allied covenant's library too: which library
   const bibs = [...new Set(items.map(x => x.aliada).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   const selBib = h('select', { 'aria-label': 'Biblioteca' }, [h('option', { value: '', text: 'Todas las bibliotecas' }), h('option', { value: '-', text: 'La de nuestra alianza' }), ...bibs.map(n => h('option', { value: n, text: 'La de ' + n }))]);
   const deBib = x => { const v = selBib.value; return !v || (v === '-' ? !x.aliada : x.aliada === v); };
   const opciones = () => {
-    const ti = selTipo.value, L = temas.filter(t => !ti || tipoTema(t) === ti), H = L.filter(t => !artOf(t));
+    const ti = selTipo.value, L = temas.filter(t => !ti || tipoTema(t) === ti);
     if (!L.includes(tema)) tema = '';
-    selTema.replaceChildren(h('option', { value: '', text: 'Todas las Habilidades' }), ...H.map(t => h('option', { value: t, text: t, selected: t === tema ? true : null })));
-    selTema.hidden = !H.length;
+    selTema.pon(L.map(t => [t, items.filter(x => nombreTema(temaDe(x)) === t && deBib(x)).length]).filter(x => x[1] || x[0] === tema), tema);
     // (one choice for both rows: a book is about one Art; pressing the one that is on goes back to all of them)
     const foco = artes.contains(document.activeElement) ? document.activeElement.textContent : '';
     const fila = (n, A) => { const X = A.filter(a => L.includes(a)); return X.length ? h('div', { class: 'art-fila', role: 'group', 'aria-label': 'Filtrar por ' + n }, [h('span', { class: 'fl', text: n }), ...X.map(a => botonArte(a, a === tema, () => { tema = tema === a ? '' : a; opciones(); pinta(); }))]) : null; };
@@ -223,12 +268,11 @@ function cuadricula(items, dibuja, o) {
   };
   buscar.addEventListener('input', pinta);
   selTipo.addEventListener('change', () => { opciones(); pinta(); });
-  selTema.addEventListener('change', () => { tema = selTema.value; opciones(); pinta(); });
-  selBib.addEventListener('change', pinta);
+  selBib.addEventListener('change', () => { opciones(); pinta(); });
   opciones();
   pinta();
   const conFiltros = o.filtros && items.length > 1;
-  box.append(h('div', { class: 'bk-filtros' }, [...(items.length > 6 || o.buscar ? [buscar] : []), ...(conFiltros && bibs.length ? [selBib] : []), ...(conFiltros ? [selTipo, selTema] : [])]), ...(conFiltros ? [artes] : []), cuenta, grid);
+  box.append(h('div', { class: 'bk-filtros' }, [...(items.length > 6 || o.buscar ? [buscar] : []), ...(conFiltros && bibs.length ? [selBib] : []), ...(conFiltros ? [selTipo, selTema.el] : [])]), ...(conFiltros ? [artes] : []), cuenta, grid);
   return box;
 }
 

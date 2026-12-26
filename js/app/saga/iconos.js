@@ -19,6 +19,10 @@ const ICONOS = {
   arco: SV('<path d="M6 3c8 3 8 15 0 18"/><path d="M6 3v18"/><path d="M6 12h14"/><path d="M17 9l3 3-3 3"/>'),
   ballesta: SV('<path d="M3 13h17"/><path d="M8 5c-2.5 3-2.5 11 0 16"/><path d="M8 5l6 8-6 8"/><path d="M17 10l3 3-3 3"/>'),
   // el resto
+  alambique: SV('<path d="M9 5a4 4 0 00-4 4v2a5.500 5.500 0 108 0V9a4 4 0 00-4-4z"/><path d="M12 6.500c4 0 6 3 7.500 8M17.500 15h4v5h-4zM4 14.500h10"/>'),
+  campana: SV('<path d="M12 3v2M12 5c-4 0-5.500 3-5.500 7 0 3-1 4-2.500 5.500h16c-1.500-1.500-2.500-2.500-2.500-5.500 0-4-1.500-7-5.500-7z"/><path d="M10 20a2 2 0 004 0"/>'),
+  vidriera: SV('<path d="M5 21V10c0-4 3-6 7-7 4 1 7 3 7 7v11zM12 3v18M5 11h14M5 16h14"/>'),
+  efusion: SV('<circle cx="12" cy="17" r="3.500"/><path d="M12 10V3M7.500 12L4 7M16.500 12L20 7M9.500 5.500L12 3l2.500 2.500"/>'),
   libro: SV('<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>'),
   charla: SV('<path d="M4 5h16v10H10l-4 4v-4H4z"/>'),
   corazon: SV('<path d="M12 20S4 14.5 4 9a4 4 0 018-1.5A4 4 0 0120 9c0 5.5-8 11-8 11z"/>'),
@@ -108,13 +112,14 @@ const POR_NOMBRE = [
   [/abjuracion/, 'mano'], [/ataduras/, 'cadena'], [/parma|proteccion/, 'escudo'], [/penetracion/, 'flecha'], [/sab\. enigmatica/, 'espiral'], [/fascinacion/, 'pendulo'], [/augurios/, 'cristal'], [/segunda vista/, 'ojo_vidente'], [/mal de ojo/, 'ojo_malo'],
   [/zahori/, 'horquilla'], [/^sihr/, 'lampara'], [/tempestiario/, 'nube'], [/^tillasm/, 'amuleto'], [/ayuda del santo/, 'rezo'], [/magia extatica/, 'danza'],
   [/^latin/, 'latin'], [/^griego/, 'griego'], [/^hebreo/, 'hebreo'],
-  [/orden de hermes/, 'bandera'], [/iglesia/, 'iglesia']
+  [/orden de hermes/, 'bandera'], [/iglesia/, 'iglesia'],
+  [/orden de mercurio/, 'columna'], [/alquimia/, 'alambique'], [/^ceremonia/, 'campana'], [/cristaler|vidrier/, 'vidriera'], [/^efusion/, 'efusion'], [/\barea\b/, 'mapa']
 ];
 const POR_CAT = { Generales: 'estrella4', Marciales: 'espada', 'Académicas': 'libro', Arcanas: 'estrella4', Sobrenaturales: 'espiral', 'Idiomas vivos': 'charla', 'Lenguas muertas': 'pergamino',
   'Conocimientos de área': 'mapa', 'Conocimientos de Organización': 'bandera', Profesiones: 'maza', Reputaciones: 'medalla', Otras: 'estrella4' };
 
 const dibujo = k => { const s = h('span', { class: 'ab-ico', 'aria-hidden': 'true' }); s.innerHTML = ICONOS[k] || ''; return s; };
-const claveHab = (nombre, cat) => { const n = norm(String(nombre || '')); const r = POR_NOMBRE.find(([re]) => re.test(n)); return r ? r[1] : POR_CAT[cat] || 'estrella4'; };
+const claveHab = (nombre, cat) => { const n = norm(String(nombre || '')); const r = POR_NOMBRE.find(([re]) => re.test(n)); return r ? r[1] : (!cat || cat === 'Otras') && /^conocimiento de /.test(n) ? 'mapa' : POR_CAT[cat] || 'estrella4'; };   // («Conocimiento de Castilla»: an area)
 const iconoHab = (nombre, cat) => dibujo(claveHab(nombre, cat));
 const iconoCat = cat => dibujo(POR_CAT[cat] || 'estrella4');
 

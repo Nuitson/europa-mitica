@@ -3061,9 +3061,9 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .bk-media .bk-dibujo svg { width: 100%; height: 100%; max-height: 150px; }
 .bk-dibujo > * { grid-area: 1 / 1; }
 /* los símbolos de la Técnica y la Forma en la portada de un hechizo o un encantamiento (dibujoTexto) */
-.bk-artes { width: 38%; display: grid; gap: 4px; transform: translateX(20%); }
-.bk-artes i { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 1px solid #f1dc9a; }
-.bk-artes i::before { content: ""; width: 74%; height: 74%; background: var(--a); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+span.bk-artes { width: 38%; display: grid; gap: 4px; transform: translateX(20%); }
+span.bk-artes i { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 1px solid #f1dc9a; }
+span.bk-artes i::before { content: ""; width: 74%; height: 74%; background: var(--a); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
 .bk-media .bk-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .bk-body { flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
 .bk-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -3146,6 +3146,24 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .bk-filtros .bk-buscar { margin: 0; flex: 1 1 16em; }
 .bk-filtros select { width: auto; flex: 1 1 13em; max-width: 100%; margin: 0; }
 .bk-filtros select[hidden] { display: none; }
+/* el desplegable de Artes y Habilidades, con sus dibujos (temaSel, tarjetalibro.js) */
+.tema-sel { flex: 1 1 13em; min-width: 0; }
+.tema-sel[hidden], .tema-m[hidden] { display: none; }
+.tema-b { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 38px; padding: 5px 9px 5px 13px; text-align: left; font: 400 16px/1.25 var(--f-body); color: var(--ink); background: var(--card); border: 1px solid var(--rule-2); border-radius: 6px; cursor: pointer; }
+.tema-b::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 3px 0 auto; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+.tema-b:focus-visible { outline: 2px solid var(--blood); outline-offset: 1px; }
+.tema-m { position: fixed; inset: auto; margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.tema-g { margin: 8px 8px 2px; font: 500 11.5px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.tema-o { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px; padding: 5px 8px; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.tema-o:hover, .tema-o:focus { outline: none; background: color-mix(in srgb, var(--a, var(--blood)) 20%, var(--card)); }
+.tema-o:focus-visible { box-shadow: inset 0 0 0 2px var(--a, var(--blood)); }
+.tema-o[aria-selected="true"] .tema-n { font-weight: 700; }
+.tema-o.arte .tema-n, .tema-b.arte .tema-n { color: var(--a); }
+.tema-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tema-c { margin-left: auto; color: var(--ink-2); font-size: .85em; }
+.ts-ic { flex: none; display: grid; place-items: center; width: 24px; height: 24px; }
+.ts-ic .ab-ico { display: block; width: 22px; height: 22px; margin: 0; }
+.ts-ic i { width: 22px; height: 22px; background: var(--a); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
 .bk-artes { display: grid; gap: 8px; margin: 10px 0 4px; }
 .bk-artes[hidden] { display: none; }
 .bk-artes .art-fila { align-items: center; }
