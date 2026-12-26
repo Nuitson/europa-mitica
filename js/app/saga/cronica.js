@@ -308,6 +308,7 @@ function openCroEditor(id) {
         const out = { anio: Number(d.anio), est: Number(d.est), titulo: String(d.titulo || '').trim(), texto: String(d.texto || '').trim() };
         if (!d.quitar && d.img && d.img.id) out.img = { id: d.img.id };
         if (cur.creado) out.creado = cur.creado;
+        if (cur.avance) out.avance = cur.avance;   // (an Avance of the Original Research: avances.js)
         const datos = stamp(out, false);
         if (!(await dbWrite(() => S.db.doc('cronica/' + id).set(datos), null))) return false;
         localPut('cro', id, datos);
@@ -333,6 +334,7 @@ function openCroEditor(id) {
       if (d.file) { toast('Subiendo la imagen…'); out.img = await subir(d.file); }
       else if (!d.quitar && old) out.img = { id: old };
       if (ex && ex.creado) out.creado = ex.creado;
+      if (ex && ex.avance) out.avance = ex.avance;
       const ruta = ex ? 'cronica/' + id : 'cronica/' + S.db.collection('cronica').doc().id;
       const datos = stamp(out, !ex);
       const ok = await dbWrite(() => { const b = S.db.batch(); b.set(ruta, datos); if (old && (!out.img || out.img.id !== old) && imgLibre(old, id)) b.delete(old); return b.commit(); }, 'Guardado en la crónica');

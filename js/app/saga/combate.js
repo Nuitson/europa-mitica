@@ -13,6 +13,7 @@ import { dadoEstres } from './envejecimiento.js';
 import { tablasDesplegable } from './tablas.js';
 import { destello } from '../efectos.js';
 import { reglaOf } from './reglasoficiales.js';
+import { entrenadosJuntos } from './grupo.js';
 import { tamEf } from './virtudesjuego.js';
 
 const d10 = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10; };
@@ -363,7 +364,7 @@ function openCombate() {
       const mk = h('button', { type: 'button', class: 'btn ghost' }, 'Formar grupo con los marcados');
       mk.addEventListener('click', () => { const ids = marcas.filter(([, k]) => k.checked).map(([c]) => c.id); if (ids.length < 2) { toast('Marca al menos dos.'); return; } if (ids.length > 6) { toast('Los grupos «pueden contener de uno a seis personajes».'); return; } const ms = ids.map(C), dif = Math.max(0, ...['ata', 'def', 'dan', 'agu', 'ini'].map(k => { const v = ms.map(x => numv(x[k])); return Math.max(...v) - Math.min(...v); }));
         if (dif > 5) toast('Ojo: sus totales difieren en ' + dif + ' puntos. «Para cada Total de Combate, el mejor miembro del grupo no podrá superar por más de cinco puntos al peor miembro del grupo.» Se forma igualmente.');
-        E.u.push({ id: nuevoId(), nombre: 'Grupo ' + (E.u.length + 1), m: ids, vang: ids[0], lider: ids[0], ent: false, bono: { a: 'ata' } }); guarda(); draw(); });
+        E.u.push({ id: nuevoId(), nombre: 'Grupo ' + (E.u.length + 1), m: ids, vang: ids[0], lider: ids[0], ent: entrenadosJuntos(ms.map(x => x.pj)), bono: { a: 'ata' } }); guarda(); draw(); });
       gs.appendChild(h('div', { class: 'fld-row' }, marcas.map(([c, k]) => h('label', { class: 'fh' }, [k, ' ' + c.nombre])).concat([mk])));
     }
     box.appendChild(gs);

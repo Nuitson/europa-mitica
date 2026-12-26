@@ -424,6 +424,7 @@ function labTotal(pj, c, tec, forma, o) {
   if (o.foco) add('Foco mágico', focoBonus(pj, c, tec, forma));
   add('Experimentación', numv(o.exp));   // dado simple + riesgo de la experimentación arcana (labwork.js)
   add('otros bonos', numv(o.mod));
+  add('Investigación Ininterrumpida', numv(o.cont));   // (nueva regla oficial: actosbase.js)
   add('rutina', numv(o.rut));   // rutinas poco frecuentes (saga/rutinas.js)
   const suma = parts.reduce((s, x) => s + x[1], 0), horas = Math.max(0, Math.min(9, Math.round(numv(o.horas))));
   // menos horas al día: −10 % del Total por cada una («Alianzas», pág. 146)

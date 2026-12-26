@@ -1,5 +1,6 @@
 /* Las descripciones al pulsar: hechizos, virtudes y defectos. */
 import { afectaDe, afectaTxt } from './saga/afecta.js';
+import { magAvance } from './saga/avances.js';
 import { artChip, artOf, h, LIBROS, norm, toNum } from './base.js';
 import { S, tkey } from './saga/state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './saga/core.js';
@@ -56,6 +57,7 @@ function spellDiseno(s) {
   const esEsp = t => /^especial/.test(k(t.l));
   const esp = terms.filter(esEsp).reduce((x, t) => x + t.v, 0);
   let a = ALC_M[k(s.alc)], d = DUR_M[k(s.dur)], o = OBJ_M[k(s.obj)];
+  if (a == null) a = magAvance('alc', s.alc); if (d == null) d = magAvance('dur', s.dur); if (o == null) o = magAvance('obj', s.obj);   // (those the saga has discovered)
   // «Especial»: the note's «+4 Especial» is that Duration or Target
   if (d == null && /^especial/.test(k(s.dur)) && terms.some(esEsp)) d = esp;
   else if (o == null && /^especial/.test(k(s.obj)) && terms.some(esEsp)) o = esp;

@@ -13,7 +13,7 @@
   ["VIII. Laboratorio", "si", "«Asistentes de laboratorio», generador de objetos mágicos, Guía de creación de objetos y los Bonos por Forma y Material (pág. 110), con su página.", "#guia-creacion-objetos"],
   ["IX. Hechizos", "si", "Guías de hechizos, generador de hechizos, catálogo (los 359 del libro) y «Asistente de hechizos».", "#guias-hechizos"],
   ["X. El Paso del Tiempo", "si", "Estaciones, reparto de experiencia, escribir libros y enseñar, envejecimiento y Decrepitud."],
-  ["XI. Obstáculos", "si", "Asistente de combate, heridas y su recuperación, peligros y viajes."],
+  ["XI. Obstáculos", "si", "Asistente de combate, heridas y su recuperación, peligros y viajes; y los grupos entrenados, en las estaciones («Entrenar en grupo») y en «Combate y equipo»."],
   ["XII. Reinos", "si", "Referencia de auras e interacción de reinos, regiones, Fe Verdadera, generador de fuentes de vis e Informidad."],
   ["XIII. Bestiario", "si", "El Bestiario: criaturas y bestias del libro, Cualidades, armas naturales y crear bestias.", "#bestiario--mundano"],
   ["XIV. Europa Mítica", "no", "Falta: la ambientación de 1220 como página de consulta."],
@@ -61,7 +61,8 @@
   ["La Casa Tremere", "si", "Su página, en «Orden de Hermes», y sus criaturas en el Bestiario.", "#tremere"],
   ["Apéndice: Cronología", "si", "Sus 38 fechas, con filtro por Casa, en «Orden de Hermes».", "#cronologia"],
   ["Virtudes y Defectos", "si", "Los 41 del libro, en el compendio, con su texto.", "#virtudes-defectos"],
-  ["Hechizos y guías", "si", "Los 55 hechizos del libro en el catálogo y sus guías (págs. 78–81) en las guías de hechizos.", "#guias-hechizos"]
+  ["Hechizos y guías", "si", "Los 55 hechizos del libro en el catálogo y sus guías (págs. 78–81) en las guías de hechizos.", "#guias-hechizos"],
+  ["Reglas de una estación", "si", "Optativas, en Opciones, «Nuevas reglas oficiales»; encendidas, son actividades del paso de estaciones: la Investigación Original con su experimentación, la Investigación Ininterrumpida y los folios.", "#opciones--oficiales"]
  ]},
  {"ab": "HoH:S", "caps": [
   ["La Casa Flambeau", "si", "Su página, en «Orden de Hermes»; sus 22 hechizos en el catálogo y sus 4 guías de Artes en las guías de hechizos.", "#flambeau"],
@@ -78,16 +79,18 @@
   ["III. La Casa Criamon", "si", "Su página, en «Orden de Hermes», con 13 pestañas (las cinco Sendas, la Caverna de las Sombras Danzantes…) y calculadoras; 5 hechizos en el catálogo y sus magi en el Bestiario.", "#criamon"],
   ["IV. La Casa Merinita", "si", "Su página, en «Orden de Hermes», con el texto y las calculadoras; 19 hechizos en el catálogo, 22 guías de Artes (animae y glamour), «Alcances y duraciones» (pestaña Merinita) y sus magi en el Bestiario. La historia y las Virtudes y Defectos no se repiten.", "#merinita"],
   ["V. La Casa Verditius", "si", "Su página, en «Orden de Hermes», con 16 pestañas (los ocho Misterios Interiores, objetos y bonos por Forma y Material) y calculadoras; 6 hechizos en el catálogo, 5 guías de Artes y sus magi en el Bestiario.", "#verditius"],
-  ["Virtudes y Defectos", "si", "Los 98 del libro, en el compendio, con su texto.", "#virtudes-defectos"]
+  ["Virtudes y Defectos", "si", "Los 98 del libro, en el compendio, con su texto.", "#virtudes-defectos"],
+  ["Reglas de una estación", "si", "Optativas, en Opciones, «Nuevas reglas oficiales»; encendidas, son actividades del paso de estaciones: las Iniciaciones y, de la Casa Verditius, los objetos de calidad, la reforja, las runas antiguas y los autómatas.", "#opciones--oficiales"]
  ]},
  {"ab": "RoP:M", "caps": [
   ["II. Auras Mágicas", "si", "Su página, «El Reino del Poder Mágico», con los anclajes, la variación del aura, las auras alineadas, las regiones y las Ventajas y Trabas de alianza, con el texto del libro y calculadoras; las auras habituales siguen en la referencia de auras.", "#reino-magico--a-anclajes"],
   ["III. El Reino Mágico", "si", "Su página, «El Reino del Poder Mágico»: las tres teorías, las reglas del Reino, fronteras y vestigios, viajar y el Vacío Crepuscular, avance y Aprehensión, con calculadoras; 13 hechizos y sus guías de Artes.", "#reino-magico--a-reino"],
   ["IV. Personajes Mágicos", "si", "Crear una criatura mágica (asistente) y sus Virtudes y Defectos en el compendio; y en «El Reino del Poder Mágico» el texto y las tablas, con calculadoras (recuperación de Poder, Penetración, Avance, Transformación, Aclimatación).", "#reino-magico--b-creacion"],
-  ["V. Animales Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico); y en «El Reino del Poder Mágico» las bestias, los bestiarios, Nefelococigia, los gatos, los dragones, los animales transformados y Entrenar Criaturas.", "#reino-magico--d-bestias"],
+  ["V. Animales Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico); y en «El Reino del Poder Mágico» las bestias, los bestiarios, Nefelococigia, los gatos, los dragones, los animales transformados y Entrenar Criaturas, que se juega en las estaciones con «Domar una criatura».", "#reino-magico--d-bestias"],
   ["VI. Espíritus Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico); y en «El Reino del Poder Mágico» los tipos de espíritus, sus poderes, el Nombre Verdadero, la magia hermética y los fantasmas.", "#reino-magico--c-esp"],
   ["VII. Humanos Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico); y en «El Reino del Poder Mágico» los gigantes, los Devotos de los Espíritus, las diez Estirpes y los humanos transformados.", "#reino-magico--c-gigantes"],
-  ["VIII. Inánimes Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico); y en «El Reino del Poder Mágico» la vis extraordinaria, dedicada y almacenada, las Hierbas y Objetos de Virtud, los árboles y los elementales.", "#reino-magico--e-vis-ext"]
+  ["VIII. Inánimes Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico); y en «El Reino del Poder Mágico» la vis extraordinaria, dedicada y almacenada, las Hierbas y Objetos de Virtud, los árboles y los elementales.", "#reino-magico--e-vis-ext"],
+  ["Reglas de una estación", "si", "Optativas, en Opciones, «Nuevas reglas oficiales»; encendidas, son actividades del paso de estaciones: enseñar a un animal domado.", "#opciones--oficiales"]
  ]},
  {"ab": "RoP:F", "nota": "El PDF en castellano no tiene marcadores: los capítulos son los de la edición en inglés.", "caps": [
   ["1. La naturaleza de lo feérico", "no", "Falta."],
@@ -110,7 +113,8 @@
   ["11. Ars Goetia", "si", "Ars Goetia con calculadoras, en «Guías de maleficios».", "#guias-maleficios--ars-goetia"],
   ["12. Magia negra", "si", "Magia negra y hechizos apotropaicos, en «El Reino Infernal».", "#reino-infernal--e-magianegra"],
   ["13. Tradiciones infernales", "si", "Las tradiciones infernales, en «El Reino Infernal».", "#reino-infernal--f-intro"],
-  ["Fórmulas", "si", "Las 20 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
+  ["Fórmulas", "si", "Las 20 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
+  ["Reglas de una estación", "si", "Optativas, en Opciones, «Nuevas reglas oficiales»; encendidas, son actividades del paso de estaciones: la influencia infernal de una estación, manchar un aura, los nombres verdaderos de demonios y preparar un espíritu atado.", "#opciones--oficiales"]
  ]},
  {"ab": "RoP:D", "nota": "Solo hay PDF en inglés, sin marcadores.", "caps": [
   ["1. El reino divino", "si", "El texto del libro y su introducción, en «El Reino Divino».", "#reino-divino--a-intro"],
@@ -119,7 +123,8 @@
   ["4. Cristianismo mítico", "si", "Cristianismo mítico, santos y Ars Notoria, en «El Reino Divino».", "#reino-divino--d-intro"],
   ["5. Islam mítico", "si", "Islam mítico, en «El Reino Divino».", "#reino-divino--e-origenes"],
   ["6. Judaísmo mítico", "si", "Judaísmo mítico y misticismo, en «El Reino Divino».", "#reino-divino--f-historia"],
-  ["Fórmulas", "si", "Las 20 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
+  ["Fórmulas", "si", "Las 20 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
+  ["Reglas de una estación", "si", "Optativas, en Opciones, «Nuevas reglas oficiales»; encendidas, son actividades del paso de estaciones: la influencia divina de una estación y templar un aura del Dominio.", "#opciones--oficiales"]
  ]},
  {"ab": "HMRE", "nota": "El PDF en castellano no tiene marcadores: los capítulos son los de la edición en inglés. Sus tradiciones van en «Magia no hermética».", "caps": [
   ["1. Introducción", "no", "Falta."],
@@ -252,7 +257,8 @@
   ["V. Filosofía experimental (pp. 67-78)", "si", "14 pestañas con calculadoras: ligaduras, Total de Laboratorio del filósofo, inceptiones astrológicas, reactivos alquímicos y triacas, con sus 33 ejemplos; 2 hechizos nuevos.", "#art-academe--c-intro"],
   ["VI. Educación institucional (pp. 79-89)", "si", "16 pestañas con calculadoras (límites de la educación, entrada en escuelas, alumnos de un maestro, traducciones, puesto de enseñanza); la ficha del hermano Julián y la Habilidad Sign Language.", "#art-academe--d-limites"],
   ["VII. Universidades (pp. 90-113)", "si", "28 pestañas con calculadoras (exámenes, carreras, disputatio básica y avanzada, comentarios, reputación académica) y la comparativa de las universidades; la ficha de Gilpatrick.", "#art-academe--e-intro"],
-  ["VIII. Artistas y apéndices (pp. 114-141)", "si", "33 pestañas con calculadoras (calidad estética, tiempo de creación, avance, reputación del artista, patronos, imbuir magia en una obra), 3 hechizos, la ficha de Brogo, el Who's Who, el glosario y la bibliografía.", "#art-academe--f-intro"]
+  ["VIII. Artistas y apéndices (pp. 114-141)", "si", "33 pestañas con calculadoras (calidad estética, tiempo de creación, avance, reputación del artista, patronos, imbuir magia en una obra), 3 hechizos, la ficha de Brogo, el Who's Who, el glosario y la bibliografía.", "#art-academe--f-intro"],
+  ["Reglas de una estación", "si", "Optativas, en Opciones, «Nuevas reglas oficiales»; encendidas, son actividades del paso de estaciones: crear y estudiar obras de arte, buscar mecenas, cuidar enfermos, investigar y elaborar fórmulas, traducir libros y buscar un puesto.", "#opciones--oficiales"]
  ]},
  {"ab": "C&G", "nota": "Solo hay PDF en inglés. Sin marcadores.", "caps": [
   ["Virtudes y Defectos", "parcial", "Los 24 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
@@ -271,8 +277,9 @@
   ["V. Ocio noble (pp. 44-70)", "si", "Caza con jauría, caballos, cetrería, perreras y establos, mecenazgo y torneo, con calculadoras; 14 fichas de animales (urraca, mono, ardilla, perros de caza, caballos y gerifalte) en el Bestiario, reino mundano.", "#lords-of-men--b-ocio"],
   ["VI-VII. Señoríos y campesinos (pp. 71-101)", "si", "Unidades de tierra, aldea, cosecha, rentas, tribunal, diezmos, manumisión y el año agrícola mes a mes, con calculadoras.", "#lords-of-men--c-feudo"],
   ["VIII. Combate de masas y asedios (pp. 102-116)", "si", "Simulador de eventos de batalla, planificador de ejército, ficha de castillo y asedio; los 4 hechizos de asedio están en el catálogo y las 3 Habilidades nuevas en la Guía de Habilidades.", "#lords-of-men--d-ejercito"],
-  ["IX. Reglas de combate opcionales (pp. 117-135)", "si", "Acciones e interrupciones, movimiento, combate montado, cobertura y ocultación, Bruises, maniobras especiales y grupos (Disciplina, Moral, Reagrupar), con calculadoras. Sus reglas se encienden en Opciones, «Nuevas reglas oficiales», y salen en la casilla «Combate» de la ficha.", "#lords-of-men--e-ronda"],
-  ["Armas y armaduras (pp. 136-142)", "si", "Tablas de armas y armaduras con calculadoras (calidad, ballestas, rotura, armadura por prendas y por zonas), y en el Equipo de las fichas: las armas y el escudo nuevos (en un grupo «Lords of Men») y la armadura por cuerpo, sobrevesta o grebas y yelmo.", "#lords-of-men--f-reglas"]
+  ["IX. Reglas de combate opcionales (pp. 117-135)", "si", "Acciones e interrupciones, movimiento, combate montado, cobertura y ocultación, Bruises, maniobras especiales y grupos (Disciplina, Moral, Reagrupar), con calculadoras. Sus reglas se encienden en Opciones, «Nuevas reglas oficiales», y salen en la casilla «Combate» de la ficha; el entrenamiento acelerado, en la actividad «Entrenar en grupo».", "#lords-of-men--e-ronda"],
+  ["Armas y armaduras (pp. 136-142)", "si", "Tablas de armas y armaduras con calculadoras (calidad, ballestas, rotura, armadura por prendas y por zonas), y en el Equipo de las fichas: las armas y el escudo nuevos (en un grupo «Lords of Men») y la armadura por cuerpo, sobrevesta o grebas y yelmo.", "#lords-of-men--f-reglas"],
+  ["Reglas de una estación", "si", "Optativas, en Opciones, «Nuevas reglas oficiales»; encendidas, son actividades del paso de estaciones: la Reputación noble, los torneos, y las perreras, halconeras y cuadras.", "#opciones--oficiales"]
  ]},
  {"ab": "CG", "nota": "Solo hay PDF en inglés: el texto de la web va en inglés, literal.", "caps": [
   ["I. Ciudades (pp. 5-36)", "si", "Introducción, origen y cartas de villa, comuna, población y enfermedades, crimen y justicia, y ciudades de ejemplo, con su texto.", "#cities-guilds--a-intro"],
@@ -281,7 +288,8 @@
   ["V. Viajes (pp. 80-90)", "si", "Medios de transporte, navegación y combate naval, con su texto.", "#cities-guilds--d-transporte"],
   ["VI-VII. Ferias y comercio (pp. 91-133)", "si", "Mercados, ferias, mercaderes, factores y capos, con la dote de las hijas de mercaderes como calculadora. El comercio infernal y feérico va en una pestaña aparte (magia no hermética).", "#cities-guilds--e-mercados"],
   ["VIII. Bienes de Europa y precios (pp. 134-145)", "si", "Bienes, precios y la lista de precios, con su texto (las tablas van como texto).", "#cities-guilds--f-bienes"],
-  ["Virtudes y Defectos", "si", "14 Virtudes y 6 Defectos nuevos (de gremio, artesano y mercader) en el compendio, con su texto.", "#virtudes-defectos"]
+  ["Virtudes y Defectos", "si", "14 Virtudes y 6 Defectos nuevos (de gremio, artesano y mercader) en el compendio, con su texto.", "#virtudes-defectos"],
+  ["Reglas de una estación", "si", "Optativas, en Opciones, «Nuevas reglas oficiales»; encendidas, son actividades del paso de estaciones: trabajar en su oficio, mejorar el taller e invertir el trabajo ahorrado.", "#opciones--oficiales"]
  ]},
  {"ab": "LoH", "nota": "Solo hay PDF en inglés.", "caps": [
   ["Virtudes y Defectos", "parcial", "Los 4 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],

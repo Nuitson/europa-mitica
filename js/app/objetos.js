@@ -21,7 +21,8 @@
 import { destello } from './efectos.js';
 import { ABBR, apaga, ARTS_F, ARTS_T, h, load, norm, store } from './base.js';
 import { openModal, toast } from './saga/core.js';
-import { ALCANCES, DURACIONES, guiaDe, nivelDe, OBJETIVOS, SOLO_RITUAL } from './guias.js';
+import { conAvances, ritualAvance } from './saga/avances.js';
+import { ALCANCES as ALC_L, DURACIONES as DUR_L, guiaDe, nivelDe, OBJETIVOS as OBJ_L, SOLO_RITUAL } from './guias.js';
 import { baseTxt, fichasDeEfectos } from './generador.js';
 import { anadirProyecto, contextoMago, magosProyecto } from './saga/proyectos.js';
 import { FRECUENCIAS, FUENTE, MATERIALES, TAMANOS, TEMPORALES } from './formamaterial.js';
@@ -38,7 +39,7 @@ const num = v => { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; };
 const mag = (lista, v) => { const x = lista.find(y => y[0] === v); return x ? x[1] : 0; };
 const sg = n => (n < 0 ? '−' : '+') + Math.abs(n);
 const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
-const sinRitual = lista => lista.filter(x => !SOLO_RITUAL.has(x[0]));
+const sinRitual = lista => lista.filter(x => !SOLO_RITUAL.has(x[0]) && !ritualAvance(x[0]));
 
 /* the examples of «Alianzas»: pick one and the generator opens with it filled in (o: what openObjeto got) */
 function openEjemplos(o) {
@@ -65,6 +66,7 @@ function openObjeto(o) {
   /* ---------------------------------------------------------------- the numbers */
   const cargas = () => g.tipo === 'cargas';
   const imbuido = () => g.tipo === 'imbuido';
+  const ALCANCES = conAvances(ALC_L, 'alc'), DURACIONES = conAvances(DUR_L, 'dur'), OBJETIVOS = conAvances(OBJ_L, 'obj');   // (with those the saga has discovered)
   const magsTot = () => mag(ALCANCES, g.alc) + mag(DURACIONES, g.dur) + mag(OBJETIVOS, g.obj) + g.comp;
   const nivelEf = () => (g.base == null ? null : nivelDe(g.base, magsTot()));
   const mods = () => {

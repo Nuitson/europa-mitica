@@ -20,6 +20,7 @@ import { openVdTab } from '../creation/vdtab.js';
 import { openSpellTab } from '../creation/sptab.js';
 import { openGenerador } from '../generador.js';
 import { ALCANCES, DURACIONES, OBJETIVOS } from '../guias.js';
+import { conAvances } from './avances.js';
 import { hechCat, spellDiseno } from '../info.js';
 import { accessOf, FX_OBJ, G_HOW, G_RESTR, G_TXT, grpOf, objOptionsHtml, SLOT_TXT, sobGranted, vdEffects, vdEntry, vdFind, vdFx, vdIndex, vdLabel, vdNota, vdOptionsHtml, vdSlots } from '../creation/rules.js';
 
@@ -433,7 +434,7 @@ export const numeroP = (get, set, label, cambia) => inp(String(get() == null || 
    o: { cambia() (recalcula), quita(), chico: [etiqueta, control], ancho: [etiqueta, control], extra: [elementos], calc: elemento } */
 export const cabeceraPoder = (chico, ancho) => h('div', { class: 'lrow sp head', 'aria-hidden': 'true' }, ['Poder', 'Técnica', 'Forma', 'Nivel', chico || '', 'Alcance', 'Duración', 'Objetivo', ancho || '', ''].map(x => h('span', { text: x })));
 export function filaPoder(p, o) {
-  if (!document.getElementById('dl-alc')) { datalist('dl-alc', ALCANCES.map(x => x[0])); datalist('dl-dur', DURACIONES.map(x => x[0])); datalist('dl-obj', OBJETIVOS.map(x => x[0])); }
+  if (!document.getElementById('dl-alc')) { datalist('dl-alc', conAvances(ALCANCES, 'alc').map(x => x[0])); datalist('dl-dur', conAvances(DURACIONES, 'dur').map(x => x[0])); datalist('dl-obj', conAvances(OBJETIVOS, 'obj').map(x => x[0])); }
   const nom = () => limpio(p.n) || 'el poder';
   const dzOut = h('span', { class: 'sp-dz-t', 'aria-live': 'polite' });
   const nivelIn = numeroP(() => p.nivel, v => { p.nivel = v; }, 'Nivel de ' + nom(), () => { dz(); o.cambia(); });

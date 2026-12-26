@@ -2,15 +2,18 @@
    actividad y lo que hay para hacerla (o por qué no se puede), el atajo «Seguir con…» lo de la última estación, los
    apartados plegados de la ventana y el resumen del pie. No guarda nada ni cambia reglas: el tipo guardado sigue siendo el
    de ACT_TIPOS, y un tipo nuevo de esa lista sale solo, con su nombre. */
-import { artOf, fmt, h } from '../base.js';
+import { artOf, fmt, h, load, store } from '../base.js';
 import { invitadoEn, labsDe } from './visitas.js';
+import { domaTxt } from './doma.js';
 import { sirve } from './servicio.js';
-import { ACT_OCULTOS, ACT_TIPOS } from './state.js';
+import { ACT_OCULTOS, ACT_TIPOS, KEYP } from './state.js';
+import { actoAlcance, actoDe, actoSigue } from './actosregla.js';
+import { libroDeRegla } from './reglasoficiales.js';
 import { abLvl, artLvl, clone, entriesOf, labDe, numv, reservaVis, sagaAura, skey, sname, traitLevel } from './rules.js';
 
 const esLab = t => /^Laboratorio|^Traducir textos de laboratorio/.test(t || '');
 /* the work whose experience is exposure: 2 px in one trait, that the player chooses */
-const daExposicion = t => t === 'Exposición' || t === 'Enseñar' || esLab(t);
+const daExposicion = t => t === 'Exposición' || t === 'Enseñar' || t === 'Domar una criatura' || /^(Escribir|Copiar) un libro$/.test(t || '') || esLab(t) || !!(actoDe(t) && !actoDe(t).px);
 const EXPO = '2 px de exposición';
 const FICHAS = {
   'Estudio: textos': ['Estudiar', 'Estudiar de textos', 'La calidad del libro, en px'],
@@ -19,29 +22,38 @@ const FICHAS = {
   'Enseñar': ['Con otra persona', 'Enseñar', EXPO],
   'Entrenamiento': ['Con otra persona', 'Entrenarse con un entrenador', 'Su puntuación + 3 px'],
   'Entrenar': ['Con otra persona', 'Entrenar a alguien', EXPO],
+  'Entrenar en grupo': ['Con otra persona', 'Entrenar en grupo', '4 px en una habilidad de combate'],
   'Práctica': ['Por su cuenta', 'Practicar', '4 a 8 px, normalmente 4'],
   'Exposición': ['Por su cuenta', 'Exposición', '2 px'],
+  'Domar una criatura': ['Por su cuenta', 'Domar una criatura', EXPO],
   'Laboratorio': ['Laboratorio', 'Otro trabajo de laboratorio', EXPO],
   'Traducir textos de laboratorio': ['Laboratorio', 'Traducir textos de laboratorio', EXPO],
-  'Escribir un libro': ['Libros', 'Escribir un libro', 'No da px'],
-  'Copiar un libro': ['Libros', 'Copiar un libro', 'No da px'],
+  'Escribir un libro': ['Libros', 'Escribir un libro', EXPO],
+  'Copiar un libro': ['Libros', 'Copiar un libro', EXPO],
   'Otro': ['Otras', 'Otra actividad', 'Los px que acuerdes con el máster']
 };
 /* the picture of each card (img/actividades/*.svg, drawn by herramientas/dibujos_actividades.py) and the colour of its group (styles.css, .act-c-*) */
 const DIBUJO = {
-  'Estudio: textos': 'textos', 'Estudio: vis': 'vis', 'Aprender': 'aprender', 'Enseñar': 'ensenar', 'Entrenamiento': 'entrenarse', 'Entrenar': 'entrenar', 'Práctica': 'practicar', 'Exposición': 'exposicion',
+  'Estudio: textos': 'textos', 'Estudio: vis': 'vis', 'Aprender': 'aprender', 'Enseñar': 'ensenar', 'Entrenamiento': 'entrenarse', 'Entrenar': 'entrenar', 'Entrenar en grupo': 'grupo', 'Práctica': 'practicar', 'Exposición': 'exposicion', 'Domar una criatura': 'domar',
   'Laboratorio: extraer vis': 'extraer', 'Laboratorio: aprender de textos': 'aprender-hechizo', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: descifrar un texto': 'descifrar',
   'Laboratorio: crear o montar un laboratorio': 'crear-lab', 'Laboratorio: mejorar el laboratorio': 'mejorar-lab', 'Laboratorio: crear un objeto mágico': 'objeto', 'Laboratorio: fijar una Conexión Arcana': 'conexion',
   'Traducir textos de laboratorio': 'traducir', 'Escribir un libro': 'escribir', 'Copiar un libro': 'copiar', 'Enseñanza': 'aprender', 'Aventura': 'aventura'
 };
-const COLOR = { 'Estudiar': 'estudiar', 'Con otra persona': 'persona', 'Por su cuenta': 'cuenta', 'Laboratorio': 'lab', 'Libros': 'libros', 'Otras': 'otras', 'Atajos': 'atajos' };
+const COLOR = { 'Estudiar': 'estudiar', 'Con otra persona': 'persona', 'Por su cuenta': 'cuenta', 'Laboratorio': 'lab', 'Libros': 'libros', 'Oficio y sociedad': 'oficio', 'Otras': 'otras', 'Atajos': 'atajos' };
 // (beside its name, so for a screen reader it says nothing)
 const dibujo = n => h('img', { class: 'act-img', src: 'img/actividades/' + n + '.svg', alt: '', width: '56', height: '56' });
-const dibujoDe = t => dibujo(DIBUJO[tarjetaDe(t)] || (esLab(t) ? 'lab-otro' : 'otra'));
-const GRUPOS = ['Estudiar', 'Con otra persona', 'Por su cuenta', 'Laboratorio', 'Libros', 'Otras'];
+/* the activities of the new official rules (actosregla.js) borrow the picture of the most similar one */
+const DE_REGLA = { 'rm-ensenar': 'domar', 'aa-obra': 'practicar', 'aa-estudiar': 'textos', 'aa-mecenas': 'aprender', 'aa-enfermos': 'exposicion', 'aa-formula': 'descifrar', 'aa-concoctar': 'extraer', 'aa-traducir': 'traducir', 'aa-puesto': 'ensenar', 'cg-oficio': 'practicar', 'cg-taller': 'mejorar-lab',
+  'rd-influencia': 'ensenar', 'rd-temperamento': 'exposicion', 'ri-influencia': 'ensenar', 'ri-mancha': 'exposicion', 'ri-nombre': 'conexion', 'ri-atadura': 'conexion', 'hmc-iniciacion': 'aprender', 'hmc-calidad': 'objeto', 'hmc-reforja': 'objeto', 'hmc-runas': 'objeto', 'hmc-automata': 'crear-lab',
+  'hc-investigacion': 'inventar', 'hc-folio': 'copiar', 'lom-reputacion': 'aventura', 'lom-torneos': 'entrenar', 'lom-establos': 'domar' };
+const dibujoDe = t => dibujo(DIBUJO[tarjetaDe(t)] || (actoDe(t) && DE_REGLA[actoDe(t).r]) || (esLab(t) ? 'lab-otro' : 'otra'));
+const GRUPOS = ['Estudiar', 'Con otra persona', 'Por su cuenta', 'Laboratorio', 'Libros', 'Oficio y sociedad', 'Otras'];
 /* the type as a card: summa and tractatus are one, «Estudiar de textos» */
 const tarjetaDe = t => (/^Estudio: (summa|tractatus)$/.test(t || '') ? 'Estudio: textos' : t || '');
-const fichaDe = t => FICHAS[tarjetaDe(t)] || (esLab(t) ? ['Laboratorio', String(t).replace(/^Laboratorio: /, '').replace(/^./, c => c.toUpperCase()), EXPO] : ['Otras', t, '']);
+const fichaDe = t => FICHAS[tarjetaDe(t)] || (actoDe(t) ? [actoDe(t).g, String(t).replace(/^Laboratorio: ./, m => m.slice(-1).toUpperCase()), actoDe(t).da] : esLab(t) ? ['Laboratorio', String(t).replace(/^Laboratorio: /, '').replace(/^./, c => c.toUpperCase()), EXPO] : ['Otras', t, '']);
+/* the book of each activity, at the foot of its card */
+const LIBRO_DE = { 'Domar una criatura': 'Reinos de Poder: La Magia', 'Laboratorio: crear o montar un laboratorio': 'Alianzas', 'Laboratorio: mejorar el laboratorio': 'Alianzas', 'Laboratorio': '', 'Otro': '' };
+const libroDe = t => (actoDe(t) ? (libroDeRegla(actoDe(t).r) || {}).libro || '' : LIBRO_DE[t] == null ? 'Libro básico' : LIBRO_DE[t]);
 const nombreTipo = t => (t ? fichaDe(t)[1] : '');
 const n_ = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
 
@@ -52,7 +64,7 @@ function situacion(x) {
   const vis = Object.keys(R).filter(a => artOf(a) && numv(R[a]) >= Math.max(1, Math.ceil(traitLevel(x.base, a).lv / 5)));
   const nLib = [L.sumas.length ? n_(L.sumas.length, 'summa', 'summae') : '', L.tratL.length ? n_(L.tratL.length, 'tractatus', 'tractatus') : ''].filter(Boolean).join(' y ');
   const inv = invitadoEn(x.pjId), nInv = inv && inv.lab ? labsDe(inv.id).length : 0;   // (a guest can improve one of that covenant)
-  return {
+  return Object.assign({}, A.reglas, {
     'Estudio: textos': nLib ? { hay: nLib + ' que le sirven' } : { no: 'La biblioteca no tiene ningún libro que le sirva.' },
     'Estudio: vis': { hay: 'Aura ' + sagaAura() + '. ' + (vis.length ? 'Hay vis bastante de ' + (vis.length > 4 ? vis.length + ' Artes' : vis.join(', ')) : 'No hay vis bastante en la reserva: solo con un significato') },
     'Aprender': A.maestros.length ? { hay: A.maestros.slice(0, 3).join(' · ') + (A.maestros.length > 3 ? ' y ' + (A.maestros.length - 3) + ' más' : '') } : { no: 'Nadie enseña esta estación. El maestro tiene que elegir antes «Enseñar».' },
@@ -68,30 +80,39 @@ function situacion(x) {
     'Traducir textos de laboratorio': T.traducibles ? { hay: n_(T.traducibles, 'texto', 'textos') + ' por pasar al latín' } : { no: 'Todos los textos de la biblioteca están ya en latín.' },
     'Laboratorio: mejorar el laboratorio': labDe(x.pjId) ? { hay: '«' + (labDe(x.pjId).n || 'Laboratorio') + '»' } : nInv ? { hay: n_(nInv, 'laboratorio', 'laboratorios') + ' en ' + inv.n } : { no: 'No tiene laboratorio asignado: créalo o elígelo en su pestaña Laboratorio.' },
     'Laboratorio: fijar una Conexión Arcana': { hay: x.serv && x.serv.pg ? 'Gasta un peón de Vim de ' + x.serv.pgN : 'Gasta un peón de Vim; hay ' + Math.max(0, numv(R.Vim)) },
-    'Escribir un libro': A.escribe ? {} : { no: 'Hace falta 5 en un Arte o 2 en una Habilidad, y 5 en un idioma.' }
-  };
+    'Escribir un libro': A.escribe ? {} : { no: 'Hace falta 5 en un Arte o 2 en una Habilidad, y 5 en un idioma.' },
+    'Entrenar en grupo': { hay: A.grupo },
+    'Domar una criatura': A.doma.no ? { no: A.doma.no } : { hay: A.doma.txt }
+  });
 }
 
 function tarjeta(o) {
   return h('button', { type: 'button', class: 'act-t' + (o.clase ? ' ' + o.clase : ''), disabled: o.no ? true : null, 'aria-pressed': o.puesta ? 'true' : null, 'data-tipo': o.v || null, onclick: o.clic },
-    [o.img ? dibujo(o.img) : dibujoDe(o.v), h('span', { class: 'act-tx' }, [h('b', { text: o.n }), o.da ? h('span', { class: 'act-da', text: o.da }) : null, o.no || o.hay ? h('span', { class: o.no ? 'act-no' : 'act-hay', text: o.no || o.hay }) : null])]);
+    [o.img ? dibujo(o.img) : dibujoDe(o.v), h('span', { class: 'act-tx' }, [h('b', { text: o.n }), o.da ? h('span', { class: 'act-da', text: o.da }) : null, o.no || o.hay ? h('span', { class: o.no ? 'act-no' : 'act-hay', text: o.no || o.hay }) : null, o.libro ? h('small', { class: 'act-libro', text: o.libro }) : null])]);
 }
-const grupo = (n, L) => h('section', { class: 'act-g act-c-' + (COLOR[n] || 'otras') }, [h('h3', { text: n }), h('div', { class: 'act-gr' }, L)]);
+/* a group of cards, folded and unfolded by its title; this browser remembers it */
+const PLEGADOS = KEYP + 'act-grupos', plegados = () => { try { return JSON.parse(load(PLEGADOS) || '{}') || {}; } catch (e) { return {}; } };
+function grupo(n, L, puesta) {
+  const v = plegados()[n], det = h('details', { class: 'act-g act-c-' + (COLOR[n] || 'otras'), open: puesta || v !== false ? true : null }, [h('summary', null, [h('h3', { text: n }), h('small', { class: 'of-n', text: n_(L.length, 'actividad', 'actividades') })]), h('div', { class: 'act-gr' }, L)]);
+  det.addEventListener('toggle', () => { const o = plegados(); if ((o[n] !== false) === det.open) return; o[n] = det.open; store(PLEGADOS, JSON.stringify(o)); });
+  return det;
+}
 
 /* the cards by group. x: as in situacion, with mago, actual (the type already chosen, never closed) and elige(tipo) */
 function gruposActividad(x) {
   const S_ = situacion(x), G = new Map(GRUPOS.map(g => [g, []])), act = tarjetaDe(x.actual);
   [...new Set(ACT_TIPOS.map(t => tarjetaDe(t[0])))].forEach(t => {
-    if (ACT_OCULTOS.includes(t) && t !== act) return;
+    if (t !== act && (ACT_OCULTOS.includes(t) || !actoAlcance(t, x.pjId, x.base))) return;   // (only what this character can do: a Mystery, Faith, a craft…)
     if (x.serv && !sirve(t)) return;   // (at the service of a covenant: not what is only for himself)
-    if (!x.mago && t !== act && (t === 'Estudio: vis' || esLab(t))) return;
+    if (!x.mago && t !== act && (t === 'Estudio: vis' || esLab(t) || (actoDe(t) && actoDe(t).mago))) return;
     const f = fichaDe(t), s = S_[t] || {};
-    G.get(f[0]).push(tarjeta({ v: t, n: f[1], da: f[2], hay: s.hay || (t === act && s.no) || '', no: t === act ? '' : s.no, puesta: t === act, clic: () => x.elige(t) }));
+    if (!G.has(f[0])) G.set(f[0], []);
+    G.get(f[0]).push(tarjeta({ v: t, n: f[1], da: f[2], hay: s.hay || (t === act && s.no) || '', no: t === act ? '' : s.no, libro: libroDe(t), puesta: t === act, clic: () => x.elige(t) }));
   });
   // (the generic one, after the others of its group)
   const lab = G.get('Laboratorio'), i = lab.findIndex(b => b.dataset.tipo === 'Laboratorio');
   if (i >= 0) lab.push(lab.splice(i, 1)[0]);
-  return [...G].filter(([, L]) => L.length).map(([n, L]) => grupo(n, L));
+  return [...G].filter(([, L]) => L.length).map(([n, L]) => grupo(n, L, L.some(b => b.dataset.tipo === act)));
 }
 
 /* «Seguir con…»: the last season with an activity before this one, when it goes on (an unfinished project, a summa that still
@@ -99,7 +120,7 @@ function gruposActividad(x) {
 function seguirCon(x, anio, est) {
   const u = entriesOf(x.pjId).filter(e => e.tipo && !e.paquete && skey(Number(e.anio), Number(e.est)) < skey(anio, est)).sort((a, b) => skey(Number(b.anio), Number(b.est)) - skey(Number(a.anio), Number(a.est)))[0];
   if (!u) return null;
-  const t = u.tipo, suya = (u.reparto || []).find(r => r.r && !r.corr && !r.ind && !r.rut && !r.apr && r.r !== 'Informidad'), T = x.lab.hay();
+  const t = u.tipo, suya = (u.reparto || []).find(r => r.r && !r.corr && !r.ind && !r.rut && !r.apr && !r.rgl && r.r !== 'Informidad'), T = x.lab.hay();
   const expo = suya ? [{ r: suya.r, px: 2, raw: 2 }] : [];
   let p = null, que = u.actividad || '';
   if (t === 'Estudio: summa') { const b = x.libros().sumas.find(y => y._id === u.libro); if (b) { p = { libro: b._id, cond: u.cond, bonoEst: u.bonoEst }; que = '«' + b.n + '» (' + b.tema + ')'; } }
@@ -111,7 +132,9 @@ function seguirCon(x, anio, est) {
     if (m && (t === 'Aprender' ? x.act.hay().maestrosId : x.act.hay().entrenadoresId).includes(m)) p = { [k]: { maestro: m } };
   } else if (t === 'Enseñar') { if (u.ense) p = { ense: clone(u.ense), reparto: expo }; }
   else if (t === 'Entrenar') { if (u.ent) p = { ent: clone(u.ent) }; }
-  else if (t === 'Escribir un libro') { if (u.esc && u.esc.tipo === 'Summa' && !u.esc.fin && u.esc.proyecto) { p = { esc: { tipo: 'Summa', proyecto: u.esc.proyecto } }; que = '«' + u.esc.n + '»: lleva ' + u.esc.acumulado + ' de ' + u.esc.total + ' puntos'; } }
+  else if (t === 'Entrenar en grupo') { if (u.grupo && !u.grupo.de) { p = { grupo: { id: u.grupo.id, n: u.grupo.n, m: clone(u.grupo.m || []), lider: u.grupo.lider }, reparto: suya ? [{ r: suya.r, px: 4, raw: 4 }] : [] }; que = '«' + u.grupo.n + '»'; } }
+  else if (t === 'Domar una criatura') { const y = x.act.hay().doma.sigue; if (y) { p = { dom: { que: 'domar', proyecto: y.proyecto, modo: y.modo }, reparto: expo }; que = '«' + y.n + '»: lleva ' + y.acc + ', tiene que superar ' + y.total; } }
+  else if (t === 'Escribir un libro') { if (u.esc && u.esc.tipo === 'Summa' && !u.esc.fin && u.esc.proyecto) { p = { esc: { tipo: 'Summa', proyecto: u.esc.proyecto }, reparto: expo }; que = '«' + u.esc.n + '»: lleva ' + u.esc.acumulado + ' de ' + u.esc.total + ' puntos'; } }
   else if (t === 'Laboratorio: inventar un hechizo') { const y = u.lab && T.abiertos.find(z => z.id === u.lab.proyecto); if (y) { p = { proyecto: y.id, reparto: expo }; que = '«' + y.n + '»: lleva ' + y.acc + ' de ' + y.nivel + ' puntos'; } }
   else if (t === 'Laboratorio: descifrar un texto') { if (u.lab && T.cifradosId.includes(u.lab.texto)) { p = { texto: u.lab.texto, reparto: expo }; que = u.lab.nombre; } }
   else if (t === 'Laboratorio: crear un objeto mágico') {
@@ -122,7 +145,9 @@ function seguirCon(x, anio, est) {
       p = { obj: w, reparto: expo }; que = '«' + o.n + '»' + (o.prep ? ': ya preparado, falta su efecto' : ': lleva ' + o.acumulado + ' de ' + o.nivel + ' puntos');
     }
   } else if (u.mon ? u.mon.fase === 1 : t === 'Laboratorio: mejorar el laboratorio' || t === 'Laboratorio: extraer vis' || t === 'Laboratorio') p = { reparto: expo, actividad: t === 'Laboratorio' ? u.actividad : '' };
-  else if (t === 'Copiar un libro' || t === 'Otro') p = { actividad: u.actividad || '' };
+  else if (u.reg) { const y = actoSigue(u); if (y) { p = { reg: y.reg, reparto: actoDe(t).px ? [] : expo }; que = y.que || que; } }
+  else if (t === 'Copiar un libro') p = { actividad: u.actividad || '', reparto: expo };
+  else if (t === 'Otro') p = { actividad: u.actividad || '' };
   if (!p) return null;
   return { n: 'Seguir con lo de ' + sname(Number(u.anio), Number(u.est)), da: nombreTipo(t), hay: que, pre: Object.assign({ tipo: t }, p) };
 }
@@ -142,9 +167,9 @@ function resumenTxt(base, filas, o) {
   const suma = new Map();
   filas.forEach(f => { const k = artOf(f.r) || String(f.r).trim(); suma.set(k, (suma.get(k) || 0) + numv(f.px)); });
   const out = [...suma].filter(([, px]) => px).map(([r, px]) => {
-    if (/^informidad$/i.test(r)) return '+' + fmt(px) + ' de Informidad';
+    if (/^informidad$/i.test(r)) return (px < 0 ? '' : '+') + fmt(px) + ' de Informidad';
     const t = traitLevel(base, r), d = t.art ? artLvl(t.xp + px) : abLvl(t.xp + px);
-    return r + ' ' + t.lv + (d !== t.lv ? ' → ' + d : '') + ' (+' + fmt(px) + ' px)';
+    return r + ' ' + t.lv + (d !== t.lv ? ' → ' + d : '') + ' (' + (px < 0 ? '−' : '+') + fmt(Math.abs(px)) + ' px)';
   });
   const L = o.lab, a = o.act || {};
   if (L) {
@@ -155,12 +180,15 @@ function resumenTxt(base, filas, o) {
     if (L.tipo === 'traducir') out.push('traduce ' + n_(L.textos.length, 'texto', 'textos'));
   }
   if (a.apr && a.apr.que === 'hech') out.push('aprende ' + n_(a.apr.hechizos.length, 'hechizo', 'hechizos'));
+  if (a.dom) out.push(domaTxt(a.dom));
+  if (a.grupo) out.push('entrena con «' + a.grupo.n + '»');
+  if (a.reg) out.push(a.reg.res);
   if (a.esc) out.push(a.esc.fin ? 'termina «' + a.esc.n + '»' : '«' + a.esc.n + '»: ' + a.esc.acumulado + ' de ' + a.esc.total + ' puntos');
   if (a.obj) { out.push(a.obj.fin ? 'termina «' + a.obj.n + '»' : a.obj.prep ? 'prepara «' + a.obj.n + '»' : '«' + a.obj.n + '»: ' + a.obj.acumulado + ' de ' + a.obj.nivel + ' puntos'); }
-  const gasto = Object.assign({}, a.obj && a.obj.gasto);
+  const gasto = Object.assign({}, a.obj && a.obj.gasto, a.reg && a.reg.gasto);
   if (a.ca && a.ca.vis) gasto.Vim = 1;
   if (o.vis) gasto[o.vis.arte] = o.vis.peones;
-  Object.keys(gasto).filter(k => gasto[k]).forEach(k => out.push('gasta ' + n_(gasto[k], 'peón', 'peones') + ' de ' + k));
+  Object.keys(gasto).filter(k => gasto[k] > 0).forEach(k => out.push('gasta ' + n_(gasto[k], 'peón', 'peones') + ' de ' + k));
   if (o.libras) out.push('cuesta ' + String(o.libras).replace('.', ',') + (o.libras === 1 ? ' libra' : ' libras'));
   return out.join(' · ');
 }

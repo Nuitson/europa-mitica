@@ -17,10 +17,11 @@ import { contabilidad, LIBRAS_LIBRO } from './seasons.js';
 import { invitadoEn } from './visitas.js';
 import { sagaCov } from './covenant.js';
 import { txList } from './library.js';
-import { conexionDe, libroDe, objetoDe } from './actividades.js';
+import { conexionDe, libroDe, librosFin, objetoDe } from './actividades.js';
+import { actoDe } from './actosregla.js';
 
 const NO_SIRVE = ['Estudio: textos', 'Estudio: summa', 'Estudio: tractatus', 'Estudio: vis', 'Aprender', 'Entrenamiento', 'Práctica', 'Exposición', 'Laboratorio: aprender de textos', 'Laboratorio: descifrar un texto'];
-const sirve = t => !NO_SIRVE.includes(t || '');
+const sirve = t => !NO_SIRVE.includes(t || '') && !(actoDe(t) && !actoDe(t).sirve);
 const clon = o => JSON.parse(JSON.stringify(o));
 
 /* las alianzas a las que puede servir: la suya (la que lo tiene entre sus habitantes, o la de la saga) y la que lo tiene invitado */
@@ -50,14 +51,14 @@ const servTxt = e => (e && e.serv ? 'Al servicio de la alianza de ' + e.serv.n :
 
 /* lo que gasta la estación x: el vis por Arte y los movimientos de tesorería [{ n, libras }] */
 function visGasto(x) {
-  const v = Object.assign({}, x.obj && x.obj.gasto);
+  const v = Object.assign({}, x.obj && x.obj.gasto, x.reg && x.reg.gasto);
   if (x.ca && x.ca.vis) v.Vim = numv(v.Vim) + 1;
   return Object.fromEntries(Object.entries(v).filter(([, n]) => numv(n) > 0).map(([a, n]) => [a, numv(n)]));
 }
 function librasGasto(pj, x) {
   if (contabilidad() === 'ninguna') return [];
-  const out = [], n = (x.esc && x.esc.fin ? 1 : 0) + (x.tipo === 'Copiar un libro' ? numv(x.copias) : 0);
-  if (n > 0) out.push({ n: x.esc ? 'Pergamino y tinta de «' + x.esc.n + '» (' + pj.nombre + ')' : 'Pergamino y tinta de ' + (n === 1 ? 'una copia' : n + ' copias') + ' de libros (' + pj.nombre + ')', libras: Math.round(n * LIBRAS_LIBRO * 100) / 100 });
+  const out = [], n = librosFin(x) + (x.tipo === 'Copiar un libro' ? numv(x.copias) : 0);
+  if (n > 0) out.push({ n: x.esc || x.reg ? 'Pergamino y tinta de «' + (x.esc || x.reg.libro).n + '» (' + pj.nombre + ')' : 'Pergamino y tinta de ' + (n === 1 ? 'una copia' : n + ' copias') + ' de libros (' + pj.nombre + ')', libras: Math.round(n * LIBRAS_LIBRO * 100) / 100 });
   if (x.mon) out.push({ n: (x.mon.fase === 1 ? 'Equipamiento de «' : 'Resto del equipamiento de «') + x.mon.n + '» (' + pj.nombre + ')', libras: numv(x.mon.libras) });
   return out;
 }
@@ -79,7 +80,8 @@ function dones(pj, id, x) {
   if (L && L.tipo === 'extraer' && numv(L.peones) > 0) { g.vis.Vim = numv(L.peones); g.txt.push(L.peones + (numv(L.peones) === 1 ? ' peón' : ' peones') + ' de vis Vim'); }
   if (L && L.tipo === 'inventar' && L.fin) texto(L.hechizo, 't');
   if (L && L.tipo === 'traducir') { const T = new Map(txList(id, true, x.pj).map(t => [t._id, t])); (L.textos || []).forEach((y, i) => { const t = T.get(y.id || y); if (t) texto(t, 't' + i); }); }
-  if (x.esc && x.esc.fin) {
+  if (x.reg && x.reg.gasto) Object.entries(x.reg.gasto).filter(([, n]) => numv(n) < 0).forEach(([a, n]) => { g.vis[a] = -numv(n); g.txt.push(-n + ' de vis de ' + a); });
+  if (librosFin(x)) {
     const l = libroDe(pj, id, x), o = { k: k('l') };
     ['n', 'tipo', 'tema', 'nivel', 'calidad', 'autor', 'idioma', 'nota'].forEach(c => { if (l[c] != null && l[c] !== '') o[c] = l[c]; });
     g.libros.push(o); g.txt.push('el libro «' + l.n + '»');

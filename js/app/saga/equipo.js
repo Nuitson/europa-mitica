@@ -13,6 +13,7 @@ import { ICONOS } from './iconos.js';
 import { esMovil } from './vistamovil.js';
 import { reglaOf } from './reglasoficiales.js';
 import { casillaCombate, enCombate, panelCombate } from './modocombate.js';
+import { grupoCombate } from './grupo.js';
 
 /* ---------- the tables */
 // [name, Ability, Initiative, Attack, Defence, Damage, range (paces), minimum Strength, load, cost]
@@ -739,6 +740,8 @@ function viewEquipo(content, pj, id, opts) {
   wrap.appendChild(modo);
   wrap.appendChild(uso);
   wrap.appendChild(panel);
+  // the trained group it fights in, and its rules (grupo.js)
+  if (id && S.pj[id]) wrap.appendChild(grupoCombate(id, () => { if (enCombate(id)) ponModo(true); }));
 
   if (eq.escudo && dosManos(w) && eq.armas.length) wrap.appendChild(h('p', { class: 'note warn', text: '«' + (w.n || w.t) + '» es de dos manos: con él en la mano el escudo no se usa (no suma Defensa). Quita el escudo o cambia de arma.' }));
   // a creature's natural weapons (its sheet: pj.criatura.ataques), with its own totals, the wounds and fatigue, and what its

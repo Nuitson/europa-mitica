@@ -15,11 +15,12 @@
 import { destello } from './efectos.js';
 import { ABBR, apaga, ARTS_F, ARTS_T, artChip, h, load, norm, store } from './base.js';
 import { openModal, toast } from './saga/core.js';
+import { conAvances, ritualAvance } from './saga/avances.js';
 import { anadirProyecto, magosProyecto } from './saga/proyectos.js';
 import { limites } from './saga/hechizoregla.js';
 import { afectaTxt, baseAfecta, vale } from './saga/afecta.js';
 import { editorAfecta } from './saga/afectaed.js';
-import { ALCANCES, basesDe, DURACIONES, ETQ, ETQ_TODAS, etiquetas, grupoDe, guiaDe, magsMax, nivelDe, OBJETIVOS, SOLO_RITUAL } from './guias.js';
+import { ALCANCES as ALC_L, basesDe, DURACIONES as DUR_L, ETQ, ETQ_TODAS, etiquetas, grupoDe, guiaDe, magsMax, nivelDe, OBJETIVOS as OBJ_L, SOLO_RITUAL } from './guias.js';
 
 const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
 const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
@@ -128,8 +129,9 @@ function openGenerador(o) {
   o = o || {};
   const g = { tec: o.tec || '', forma: o.forma || '', base: null, guia: '', alc: 'Personal', dur: 'Momentáneo', obj: 'Individuo', comp: 0, compTxt: '', n: '', desc: '', etq: null, ritual: false };
   let modo = load('gen:modo') === 'formulario' ? 'formulario' : 'pasos', paso = o.tec && o.forma ? 1 : 0;
+  const ALCANCES = conAvances(ALC_L, 'alc'), DURACIONES = conAvances(DUR_L, 'dur'), OBJETIVOS = conAvances(OBJ_L, 'obj');   // (with those the saga has discovered)
   const magsTot = () => mag(ALCANCES, g.alc) + mag(DURACIONES, g.dur) + mag(OBJETIVOS, g.obj) + g.comp;
-  const ritualForzado = () => SOLO_RITUAL.has(g.dur) || SOLO_RITUAL.has(g.obj);
+  const soloRit = n => SOLO_RITUAL.has(n) || ritualAvance(n), ritualForzado = () => soloRit(g.dur) || soloRit(g.obj);
   const esRitual = () => g.ritual || ritualForzado();
   const nivelBruto = () => (g.base == null ? null : nivelDe(g.base, magsTot()));
   const nivel = () => { const l = nivelBruto(); return l == null ? null : esRitual() ? Math.max(20, arrib5(l)) : l; };
@@ -178,7 +180,7 @@ function openGenerador(o) {
 
   /* 3 Alcance, duración, objetivo y complejidad */
   const selRDO = (lab, lista, k) => {
-    const s = h('select', { 'aria-label': lab }, lista.map(([n, m]) => h('option', { value: n, text: n + ' (+' + m + ')' + (SOLO_RITUAL.has(n) ? ' · ritual' : ''), selected: n === g[k] ? true : null })));
+    const s = h('select', { 'aria-label': lab }, lista.map(([n, m]) => h('option', { value: n, text: n + ' (+' + m + ')' + (soloRit(n) ? ' · ritual' : ''), selected: n === g[k] ? true : null })));
     s.addEventListener('change', () => { g[k] = s.value; drawRes(); });
     return h('label', null, [h('span', { class: 'fl', text: lab }), s]);
   };
@@ -235,7 +237,7 @@ function openGenerador(o) {
   let detAbierto = false;
   function drawRes() {
     ritIn.checked = esRitual(); ritIn.disabled = ritualForzado();
-    ritNota.textContent = ritualForzado() ? (SOLO_RITUAL.has(g.dur) ? 'Un ' + que + ' con esta duración debe ser un ritual.' : 'Un ' + que + ' con este objetivo debe ser un ritual.') : !esRitual() ? ''
+    ritNota.textContent = ritualForzado() ? (soloRit(g.dur) ? 'Un ' + que + ' con esta duración debe ser un ritual.' : 'Un ' + que + ' con este objetivo debe ser un ritual.') : !esRitual() ? ''
       : o.poder ? 'Un efecto ritual es un Poder Ritual: como poco de nivel 20.' : 'Los hechizos rituales tardan más en lanzarse que los formulaicos y requieren el uso de vis. Un jugador necesita que el máster lo apruebe.';
     const L = nivel(), b = nivelBruto();
     res.replaceChildren(minBtn);

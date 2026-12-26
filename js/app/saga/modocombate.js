@@ -11,6 +11,7 @@ import { estres, nivelHerida } from './combate.js';
 import { cajaDado, dadosDe, dadosVerdad, lee, num } from './crepcomun.js';
 import { ICONOS } from './iconos.js';
 import { fichaRegla, reglaOf } from './reglasoficiales.js';
+import { bonoDeGrupo } from './grupo.js';
 
 /* ------------------------------------------------------------------ la casilla */
 const CLAVE = id => 'em:modo-combate:' + id;
@@ -77,9 +78,10 @@ function movimientos(x) {
   const cr = pj.tipo === 'Criatura' && pj.criatura ? (pj.criatura.ataques || []).filter(a => a && String(a.n || '').trim() && /\d/.test(String(a.ata || ''))) : [];
   const cifra = v => numv(String(v == null ? '' : v).replace('−', '-').replace('–', '-'));
   const nat = cr.length && !eq.armas.length;   // una criatura lucha con sus armas naturales: sus cifras ya son totales
-  const pAta = nat ? [[cr[0].n, cifra(cr[0].ata)]].concat(virt('ata')) : [['Des', car('Destreza')], [w.hab, m.hab]].concat(w.ata ? [['arma', w.ata]] : [], virt('ata'));
-  const pDef = nat ? [[cr[0].n, cifra(cr[0].def)]].concat(virt('def')) : [['Rap', car('Rapidez')], [m.habDef.n, m.habDef.v]].concat(m.habDef.arma ? [['arma', m.habDef.arma]] : [], m.escudo ? [['escudo', m.escudo]] : [], virt('def'));
-  const pPel = nat ? pAta : des ? pAta : [['Des', car('Destreza')], ['Pelea', pel]].concat(virt('ata')), dPel = nat ? cifra(cr[0].dan) + numv(ef.dan) : des ? m.dan : car('Fuerza') + numv(ef.dan);
+  const gr = bonoDeGrupo(id), delGrupo = k => (gr && gr.a === k ? [['grupo', gr.v]] : []);   // (the vanguard of a trained group: grupo.js)
+  const pAta = (nat ? [[cr[0].n, cifra(cr[0].ata)]].concat(virt('ata')) : [['Des', car('Destreza')], [w.hab, m.hab]].concat(w.ata ? [['arma', w.ata]] : [], virt('ata'))).concat(delGrupo('ata'));
+  const pDef = (nat ? [[cr[0].n, cifra(cr[0].def)]].concat(virt('def')) : [['Rap', car('Rapidez')], [m.habDef.n, m.habDef.v]].concat(m.habDef.arma ? [['arma', m.habDef.arma]] : [], m.escudo ? [['escudo', m.escudo]] : [], virt('def'))).concat(delGrupo('def'));
+  const pPel = nat ? pAta : des ? pAta : [['Des', car('Destreza')], ['Pelea', pel]].concat(virt('ata'), delGrupo('ata')), dPel = nat ? cifra(cr[0].dan) + numv(ef.dan) : des ? m.dan : car('Fuerza') + numv(ef.dan);
   const add = o => { if (o.dan === null) o.sinDan = true; L.push(o); };   // (a natural weapon that only grabs does no damage)
   const sinCarga = !nat && (w.hab === 'Arco' || /honda|sling/i.test(w.t));
   const habM = nat ? pel : numv(m.hab), habD = nat ? pel : m.habDef.v;

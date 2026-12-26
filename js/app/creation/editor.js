@@ -1,6 +1,7 @@
 /* El editor de personajes. */
 import { ARTS, ARTS_F, ARTS_T, artVar, avisaEmbed, cancelaEmbed, fmt, h, load, norm, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
+import { conAvances } from '../saga/avances.js';
 import { ABIL_CATS, ABIL_STD, CASAS, CAT_OF, CHARS, S, TIPOS, tkey } from '../saga/state.js';
 import { CHAR_DESC, TAM_DESC } from '../saga/state.js';
 import { retratoPj } from '../saga/imagenes.js';
@@ -826,9 +827,9 @@ function viewEditor(id, override, opts) {
   f.appendChild(artSec);
   // spells
   const spBox = h('div', { class: 'rowlist' });
-  const dlAlc = datalist('dl-alc', ['Personal', 'Toque', 'Ojo', 'Voz', 'Vista', 'Conexión Arcana']);
-  const dlDur = datalist('dl-dur', ['Momentáneo', 'Concentración', 'Diámetro', 'Sol', 'Anillo', 'Luna', 'Año']);
-  const dlObj = datalist('dl-obj', ['Individuo', 'Círculo', 'Parte', 'Grupo', 'Habitación', 'Estructura', 'Límite']);
+  const dlAlc = datalist('dl-alc', ['Personal', 'Toque', 'Ojo', 'Voz', 'Vista', 'Conexión Arcana'].concat(conAvances([], 'alc').map(y => y[0])));
+  const dlDur = datalist('dl-dur', ['Momentáneo', 'Concentración', 'Diámetro', 'Sol', 'Anillo', 'Luna', 'Año'].concat(conAvances([], 'dur').map(y => y[0])));
+  const dlObj = datalist('dl-obj', ['Individuo', 'Círculo', 'Parte', 'Grupo', 'Habitación', 'Estructura', 'Límite'].concat(conAvances([], 'obj').map(y => y[0])));
   // the names to pick from as one writes: not the rituals (they are in the spell window, behind «Mostrar rituales»)
   const dlHech = hechCat().list.length ? datalist('dl-hech', hechCat().list.filter(x => !x.rit).map(x => x.n)) : null;
   /* a name picked from the catalogue fills in what the row is missing */

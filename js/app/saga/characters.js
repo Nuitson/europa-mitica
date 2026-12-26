@@ -1,4 +1,5 @@
 /* Personajes y sus fichas; búsqueda y rutas de la saga. */
+import { hechosDe } from './actosregla.js';
 import { botonSobre } from './correspondencia.js';
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, load, R, scrollHint, signed, store } from '../base.js';
 import { page } from '../views.js';
@@ -16,6 +17,7 @@ import { openPaquete, pintaSeguido } from './paquetes.js';
 import { objetivoTxt, pjObjetivos } from './objetivos.js';
 import { openInformidad } from './informidad.js';
 import { filasFicha } from './resistencia.js';
+import { domadasDe } from './doma.js';
 import { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento, usaMagia } from './magiaasist.js';
 import { sheetMaleficia } from './maleficia.js';
 import { plegable } from './sobreui.js';
@@ -1375,6 +1377,10 @@ function pjAvance(content, id, entries, c) {
       h('span', { class: 'other-season' }, [h('span', { class: 'fh', text: 'u otra estación:' }), oe, oa,
         h('button', { type: 'button', class: 'btn ghost', onclick: () => openXpEditor(id, parseInt(oa.value, 10) || ca, Number(oe.value)) }, 'Abrir')])]));
   }
+  // the animals loyal to it, from the seasons spent taming them (saga/doma.js)
+  { const dm = domadasDe(id); if (dm) content.appendChild(dm); }
+  // what it has done with the seasonal activities of the new official rules (saga/actosregla.js)
+  { const he = hechosDe(id); if (he) content.appendChild(he); }
   // what the character wants to achieve and, for the first one still open, what to do this season (saga/objetivos.js)
   if (pj.tipo !== 'Criatura') {
     const obj = h('section', { class: 'sh-sec av-obj', id: 'objetivos', 'aria-labelledby': 'av-obj-h' }, [h('h3', { class: 'sh-h', id: 'av-obj-h', text: 'Objetivos' })]);

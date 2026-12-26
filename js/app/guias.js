@@ -7,6 +7,7 @@
    - la ayuda rápida (guiarapida.js) y el generador de hechizos (generador.js).
    Los datos de data/ayudas.json no se tocan. */
 import { artOf, DOCS } from './base.js';
+import { conBases } from './saga/avances.js';
 
 const TERMINA = /[.)!?»”"]$/;
 const CIERRA = /(:|\.\.\.|…)$/;
@@ -90,7 +91,7 @@ function paresDoc(docId, sinHojas) {
   });
   return out;
 }
-const guiaDe = (tec, forma) => indice().pares[tec + '|' + forma] || null;
+const guiaDe = (tec, forma) => conBases(indice().pares[tec + '|' + forma] || null, tec, forma);   // (with the new bases of the saga)
 const basesDe = forma => indice().bases[forma] || [];
 
 /* ---------- los niveles de un hechizo (ArM5): base + magnitudes, 1 por magnitud hasta el nivel 5 y 5 a partir de ahí */

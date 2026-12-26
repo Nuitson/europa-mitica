@@ -125,19 +125,22 @@ function pVis(ctx) {
 function tiraExtraordinaria(o) {
   const riesgo = numv(o.riesgo), aura = Math.max(0, numv(o.aura)), per = numv(o.per), lineas = [], linea = (txt, z) => lineas.push({ txt: txt, z: z || 0 });
   let primera = null;
+  const todas = [];   // (cada tirada: la usa la Investigación Original)
   function tira(prof) {
     const dados = 1 + riesgo + aura, d = estres(Math.max(1, dados)), tir = d.pifia ? null : d.v + riesgo, f = L.filaExtra(tir, d.pifia);
     if (!primera) primera = f;
+    todas.push({ v: d.pifia ? null : d.v, pifia: !!d.pifia });
     const cab = 'Dado ' + d.txt + (riesgo ? ' + riesgo ' + riesgo : '') + (tir != null ? ' = ' + tir : '') + ' → ' + f.n + '. ';
     if (f.k === 'pifia') { const v = simple() + riesgo - per, z = ceros(d); linea(cab + 'Desastre (dado simple ' + (v + per - riesgo) + ' + riesgo ' + riesgo + ' − Percepción ' + per + ' = ' + v + '): ' + L.desastre(v) + (v >= 9 && v <= 10 ? ' Ceros de la pifia: ' + z + '.' : ''), v >= 9 && v <= 10 ? z : 0); if (v >= 11 && prof < 3) { tira(prof + 1); tira(prof + 1); } }
     else if (f.k === 'sec') linea(cab + L.secundario(simple()));
     else if (f.k === 'mod') linea(cab + L.modificado(simple() + riesgo));
+    else if (f.k === 'desc' && o.original) linea(cab);   // (la Investigación Original no usa la subtabla)
     else if (f.k === 'desc') { const v = simple() + riesgo; linea(cab + 'Descubrimiento (' + v + '): ' + L.descubrimiento(v)); if (v >= 10 && prof < 3) { const v1 = simple() + riesgo, v2 = simple() + riesgo; linea('  Y dos descubrimientos más: ' + L.descubrimiento(v1) + ' / ' + L.descubrimiento(v2)); } }
     else if (f.k === 'dos') { linea(cab + 'Tira dos veces más.'); if (prof < 3) { tira(prof + 1); tira(prof + 1); } else linea('  (Basta de tiradas: que el narrador decida.)'); }
     else linea(cab + (L.TEXTO_FILA[f.k] || ''));
   }
   tira(0);
-  return { lineas: lineas, k: primera.k, n: primera.n };
+  return { lineas: lineas, k: primera.k, n: primera.n, todas: todas };
 }
 
 function pExp(ctx) {

@@ -10,6 +10,7 @@ import { ABIL_CATS, CAT_OF, CHARS, S, tkey } from './state.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { auraNow, auraTxt, canWrite, estadoFisico, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
 import { resistencias } from './resistencia.js';
+import { domaDeCria } from './doma.js';
 import { magiaCriatura, rasgosEf } from './virtudesjuego.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { campoImg, conFoto, guardaImagen, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
@@ -168,6 +169,8 @@ function pjCriatura(content, pj, id, ayuda) {
   filas.push({ l: 'Tamaño', v: sgn(tam) });
   if (c.edad && !/^n\/?a$/i.test(String(c.edad).trim())) filas.push({ l: 'Edad', v: String(c.edad) });
   if (c.confianza !== '' && c.confianza != null) filas.push({ l: 'Confianza', v: String(c.confianza) });
+  const dom = id ? domaDeCria(id) : null;   // (tamed in a season: doma.js)
+  if (dom) filas.push({ l: 'Domada', n: 'Leal a ' + ((S.pj[dom.por] || {}).nombre || 'alguien'), v: dom.leal ? sgn(dom.leal) : '+0' });
   rail.appendChild(h('section', { class: 'sh-sec s-est', 'aria-label': 'Poder, Resistencia Mágica y Reserva' }, [ledger('sh-est', filas)].concat(res_, confianzaBloque(pj, id, c, can),
     c.poderes.length && id ? [h('a', { class: 'vd-more', href: '#pj--' + id + '--poderes', text: (c.poderes.length === 1 ? 'Su poder' : 'Sus ' + c.poderes.length + ' poderes') + ', en la pestaña Poderes' })] : [])));
   if (ayuda && ayuda.hurt && S.pj[id]) rail.appendChild(ayuda.hurt(S.pj[id], id));

@@ -14,8 +14,13 @@
      (estacion.js).
    - Crear un objeto mágico (avance/{id}.obj: {n, clase, efecto, tec, forma, nivel…, fin}): terminado, entra igual en la armería
      (armeria/obj-{id}), en la pestaña de su clase (arma, escudo, armadura u otro objeto mágicos).
+   - Domar una criatura (avance/{id}.dom): doma.js. Entrenar en grupo (avance/{id}.grupo): grupo.js.
    Antes de que entren se pregunta si son de uso común o el mago los guarda en secreto (uso: 'comun' | 'secreto', en obj o ca y en
    lo de la armería): lo secreto solo lo reciben su jugador y los másteres (api/lib.php, armeriaOculta y estacionesReservadas). */
+import { actoDe, actosPanel } from './actosregla.js';
+import { ininterrumpida } from './actosbase.js';
+import { avanceDe, CATS_AV, vdDeAvance } from './avances.js';
+import { vdEntry } from '../creation/rules.js';
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { conFuera, otraXp, S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
@@ -27,6 +32,8 @@ import { barraNiveles, clave, matrizLab } from './matrizlab.js';
 import { campoValores, guardaValores } from './valoresarma.js';
 import { MATERIALES, TAMANOS } from '../formamaterial.js';
 import { fymDe, fymSuma, selectorFym } from '../fymselector.js';
+import { domaPanel, TIPO_DOMA } from './doma.js';
+import { grupoPanel, TIPO_GRUPO } from './grupo.js';
 
 const TIPO_CA = 'Laboratorio: fijar una Conexión Arcana';
 const TIPO_OBJ = 'Laboratorio: crear un objeto mágico';
@@ -177,6 +184,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
   const box = h('div', { class: 'lab-box' });
   let tipo = '';
   const a = () => Number(d.anio), e = () => Number(d.est);
+  const doma = domaPanel(d, pj, pjId, base, origId, hooks), grupo = grupoPanel(d, pj, pjId, origId), reglas = actosPanel(d, pj, pjId, base, origId, hooks);   // (reglas: the activities of the new official rules)
 
   function drawEnsenar() {
     const w = d.ense = Object.assign({ que: 'hab', tema: '', hechizos: [], alumno: '' }, d.ense || {});
@@ -243,7 +251,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
         const r = revisaHechizos(m.tId, pjId, a(), e(), elegidos);
         // besides the spells, exposure: 2 px in the Technique or the Form of one of them (a saved entry keeps its own in the reparto)
         const artes = [...new Set(elegidos.flatMap(s => [artOf(s.tec), artOf(s.forma)]).filter(Boolean))], ajena = hooks.conAventura();
-        if (!artes.includes(w.expo)) w.expo = (d.reparto || []).map(x => !x.corr && !x.ind && !x.rut && artOf(x.r || '')).find(x => artes.includes(x)) || artes[0] || '';
+        if (!artes.includes(w.expo)) w.expo = (d.reparto || []).map(x => !x.corr && !x.ind && !x.rut && !x.rgl && artOf(x.r || '')).find(x => artes.includes(x)) || artes[0] || '';
         if (w.expo && !ajena) hooks.poner(w.expo, 2); else hooks.quitar();
         const expo = !artes.length ? null : ajena ? fh('La experiencia de esta estación sale de la aventura o de otra actividad: aprender los hechizos no da PX.')
           : field('Exposición: 2 px en', sel(artes.map(x => [x, x + ' ' + traitLevel(base, x).lv]), w.expo, v => { w.expo = v; upd(); }), 'La Técnica o la Forma de un hechizo que aprende.', 'req');
@@ -426,7 +434,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     }
     if (!artOf(x.tec) || !artOf(x.forma) || !nivel) return null;
     const meses = Math.max(0, Math.min(3, Number(hooks.meses()) || 0)), mengua = n => (meses ? Math.floor(n * (3 - meses) / 3) : n);
-    const L = labTotal(pj, base, x.tec, x.forma, { pjId: pjId, inventar: true, act: ['Objetos'] }), partes = L.parts.slice();
+    const L = labTotal(pj, base, x.tec, x.forma, { pjId: pjId, inventar: true, act: ['Objetos'], cont: ininterrumpida(pjId, a(), e(), w.proyecto) }), partes = L.parts.slice();
     const f = fymSuma(w.fym, MT), s = simObj(w, x), mas = (t, v) => { if (v) partes.push([t, v]); return v; };
     const LT = L.total + mas('forma y material', f.vale) + mas('hechizo similar', s ? Math.ceil(numv(s.nivel) / 5) : 0) + mas('su talismán', enc === 'imbuido' && w.tal ? 5 : 0) + mas('otros bonos', Math.round(numv(w.otros)));
     const out = Object.assign(base0, { LT, partes, vis: enc === 'cargas' ? 0 : Math.ceil(nivel / 10) });
@@ -555,7 +563,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
   function draw(t) {
     tipo = t || '';
     box.innerHTML = '';
-    const f = { 'Enseñar': drawEnsenar, 'Aprender': drawAprender, 'Entrenar': drawEntrenar, 'Entrenamiento': drawEntrenamiento, 'Escribir un libro': drawEscribir, [TIPO_CA]: drawConexion, [TIPO_OBJ]: drawObjeto }[tipo];
+    const f = { 'Enseñar': drawEnsenar, 'Aprender': drawAprender, 'Entrenar': drawEntrenar, 'Entrenamiento': drawEntrenamiento, 'Escribir un libro': drawEscribir, [TIPO_CA]: drawConexion, [TIPO_OBJ]: drawObjeto, [TIPO_DOMA]: () => { const n = h('div'); box.appendChild(n); doma.draw(n); }, [TIPO_GRUPO]: () => { const n = h('div'); box.appendChild(n); grupo.draw(n); } }[tipo] || (actoDe(tipo) ? () => { const n = h('div', { class: 'acto' }); box.appendChild(n); reglas.draw(tipo, n); } : null);
     box.hidden = !f;
     if (f) f();
   }
@@ -589,6 +597,9 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       if (!m) return origId && S.av[origId] && S.av[origId].tipo === 'Entrenamiento' && !S.av[origId].entr ? { out: {}, add: [] } : { error: 'Elige al entrenador.' };
       return { out: { entr: { maestro: m.tId, tema: m.ent.tema } }, add: [] };
     }
+    if (tipo === TIPO_DOMA) return doma.collect();
+    if (tipo === TIPO_GRUPO) return grupo.collect();
+    if (actoDe(tipo)) return reglas.collect(tipo);
     if (tipo === 'Escribir un libro') {
       const w = d.esc, r = calcEsc();
       if (!r.tema) return { error: 'Elige el tema del libro.' };
@@ -622,7 +633,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     const len = Math.max(0, ...(base.hab || []).filter(x => /^(Idiomas|Lenguas)/.test(x.cat || '')).map(x => habLevel(base, x.n)));
     const puede = ARTS.concat((base.hab || []).filter(x => x.cat !== 'Reputaciones').map(x => x.n)).some(t => P.puedeEscribir(docLevel(base, t), !!artOf(t), len));
     return { maestros: M.map(m => nombre(m.tId) + ', ' + (m.ense.que === 'hech' ? 'hechizos' : m.ense.tema)), maestrosId: M.map(m => m.tId), entrenadores: E.map(m => nombre(m.tId) + ', ' + m.ent.tema), entrenadoresId: E.map(m => m.tId),
-      ensena: T.length ? T.slice(0, 2).map(con).join(', ') + (T.length > 2 ? '…' : '') : esMago(pj) && (pj.hechizos || []).length ? 'hechizos' : '', entrena: N.length ? con(N[0]) : '', escribe: puede };
+      ensena: T.length ? T.slice(0, 2).map(con).join(', ') + (T.length > 2 ? '…' : '') : esMago(pj) && (pj.hechizos || []).length ? 'hechizos' : '', entrena: N.length ? con(N[0]) : '', escribe: puede, doma: doma.hay(), grupo: grupo.hay(), reglas: reglas.hay() };
   }
   return { box: box, draw: draw, collect: collect, hay: hay };
 }
@@ -630,7 +641,17 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
 /* ---------- what an entry puts elsewhere: the finished book in the library, the Arcane Connection in the armoury and its pawn of Vim.
    Deterministic ids (esc-, ca- + the entry's id), so changing or deleting the entry changes or takes them away.
    oldId/old: the entry as it was (or null); id/doc: as it will be (or null). Returns the local updates [[key, id, doc | null]] */
-const libroDe = (pj, id, doc) => { const x = doc.esc; return Object.assign({ n: x.n, tipo: x.tipo, tema: x.tema, calidad: numv(x.calidad), autor: pj.nombre, idioma: x.idioma || 'Latín', prop: pj.nombre,
+/* a finished book: the one written, or the one a new rule leaves (reg.libro: a translation). And the vis the season takes from the reserve, or puts in it (a negative
+   figure: an object melted down): what is taken counts if its covenant pays, and what is put, if it works for it */
+const librosFin = x => (x && ((x.esc && x.esc.fin) || (x.reg && x.reg.libro)) ? 1 : 0);
+const gastoDe = x => {
+  const g = x && ((x.obj && x.obj.gasto) || (x.reg && x.reg.gasto)); if (!g) return null;
+  const L = Object.entries(g).filter(([, n]) => (numv(n) > 0 ? !(x.serv && x.serv.pg) : numv(n) < 0 && !(x.serv && x.serv.al)));
+  return L.length ? Object.fromEntries(L) : null;
+};
+const libroDe = (pj, id, doc) => { const x = librosFin(doc) && !(doc.esc && doc.esc.fin) ? doc.reg.libro : doc.esc; if (x !== doc.esc) return Object.assign({ n: x.n, tipo: x.tipo, tema: x.tema, calidad: numv(x.calidad), autor: x.autor || '', idioma: x.idioma, prop: pj.nombre,
+  nota: 'Traducido por ' + pj.nombre + ', terminado en ' + sname(Number(doc.anio), Number(doc.est)).toLowerCase() + '.', est: id }, x.tipo === 'Summa' ? { nivel: numv(x.nivel) } : {});
+  return Object.assign({ n: x.n, tipo: x.tipo, tema: x.tema, calidad: numv(x.calidad), autor: pj.nombre, idioma: x.idioma || 'Latín', prop: pj.nombre,
   nota: 'Escrito por ' + pj.nombre + ', terminado en ' + sname(Number(doc.anio), Number(doc.est)).toLowerCase() + '.', est: id }, x.tipo === 'Summa' ? { nivel: numv(x.nivel) } : {}); };
 /* the kinds of object a magus makes, each to its tab of the armoury; the one its name suggests until it is chosen */
 const CLASES_OBJ = [['Arma mágica', 'Un arma'], ['Escudo mágico', 'Un escudo'], ['Armadura mágica', 'Una armadura'], ['Objeto mágico', 'Otro objeto']];
@@ -669,7 +690,7 @@ const caPasada = x => skey(Number(x.anio), Number(x.est)) < skey(...curSeason())
 const objetoDe = (pj, id, doc) => Object.assign(usoDe(pj, id, doc.obj), { n: doc.obj.n, tipo: claseObj(doc.obj), cant: doc.obj.cargas ? numv(doc.obj.piezas) || 1 : 1,
   nota: [doc.obj.efecto, tefo(doc.obj) + ' ' + doc.obj.nivel, 'Encantado por ' + pj.nombre + ' en ' + sname(Number(doc.anio), Number(doc.est)).toLowerCase()].filter(Boolean).join('. ') + '.', nivel: doc.obj.nivel, auto: 'obj-' + id }, doc.obj.cargas ? { cargas: numv(doc.obj.cargas) } : {}, doc.obj.st ? { base: doc.obj.base || '', st: doc.obj.st, cob: doc.obj.cob || '' } : {});
 // (the vis an item takes; its name only when it is of common use: the reserve is seen by everyone)
-const visObjDe = (pj, id, doc) => ({ anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: pj.nombre + (doc.obj.uso === 'comun' ? ' encanta «' + doc.obj.n + '»' : ', trabajo de laboratorio'), v: Object.fromEntries(Object.entries(doc.obj.gasto).map(([k, n]) => [k, -numv(n)])), auto: 'obj-' + id });
+const visObjDe = (pj, id, doc) => ({ anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: pj.nombre + (doc.obj && doc.obj.uso === 'comun' ? ' encanta «' + doc.obj.n + '»' : ', trabajo de laboratorio'), v: Object.fromEntries(Object.entries(gastoDe(doc)).map(([k, n]) => [k, -numv(n)])), auto: 'obj-' + id });
 const visCaDe = (pj, id, doc) => ({ anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: doc.ca.uso === 'secreto' ? pj.nombre + ', trabajo de laboratorio' : pj.nombre + ' fija una Conexión Arcana con ' + doc.ca.con, v: { Vim: -1 }, auto: 'ca-' + id });
 /* at the end of a season (estacion.js): what its entries give that waited for it (finished books, enchanted objects, vis spent or extracted),
    one item per entry: { tag, txt, run } */
@@ -678,15 +699,20 @@ function porEntregar(a, e) {
   const k0 = skey(a, e);
   return Object.keys(S.av || {}).filter(k => { const x = S.av[k], kx = x ? skey(Number(x.anio), Number(x.est)) : 0; return x && (kx === k0 || (kx < k0 && (x.pend || kx >= skey(...curSeason())))); }).map(k => [k, S.av[k]]);
 }
+/* an Avance of the Original Research (avances.js), once achieved: an entry of the chronicle, that carries it, and, if it is a Virtue, one of the saga's
+   compendium (unless there is already one with that name) */
+const avanceDoc = (pj, x) => { const a = avanceDe(x), c = CATS_AV[a.cat][0];
+  return { anio: Number(x.anio), est: Number(x.est), titulo: 'Avance ' + c + ': ' + a.titulo, texto: pj.nombre + ' logra un Avance ' + c + ' de la magia hermética: «' + a.titulo + '».\n\n' + a.desc, avance: Object.assign({}, a, { pj: x.pj, autor: pj.nombre }) }; };
+const vdAvance = (pj, id, x) => { const a = avanceDe(x), v = a && vdDeAvance(a, pj.nombre), y = v ? vdEntry({ n: v.n, valor: v.valor }, 'virtud') : null; return v && (!y || y.propia === 'av-' + id) ? v : null; };
 function entregasPendientes(a, e) {
   const out = [], vis = Object.values(conFuera('vis'));
   porEntregar(a, e).forEach(([k, x]) => {
     const pj = S.pj[x.pj]; if (!pj) return;
     const docs = [], txt = [], aqui = !(x.serv && x.serv.al), paga = !(x.serv && x.serv.pg);   // (for another covenant, or paid by it: servicio.js)
     let pide = null;   // an object nobody has said of whether it is for common use: asked in the window of the season (estacion.js)
-    if (aqui && x.esc && x.esc.fin && !conFuera('li')['esc-' + k]) { docs.push(['libros', 'li', 'esc-' + k, libroDe(pj, k, x)]); txt.push('libro «' + (x.esc.n || '') + '»'); }
+    if (aqui && librosFin(x) && !conFuera('li')['esc-' + k]) { const l = libroDe(pj, k, x); docs.push(['libros', 'li', 'esc-' + k, l]); txt.push('libro «' + (l.n || '') + '»'); }
     if (aqui && x.obj && x.obj.fin && !conFuera('arm')['obj-' + k]) { docs.push(['armeria', 'arm', 'obj-' + k, y => objetoDe(pj, k, y)]); txt.push('objeto «' + (x.obj.n || '') + '»'); if (!x.obj.uso) pide = pj.nombre; }
-    if (paga && x.obj && x.obj.gasto && !conFuera('vis')['obj-' + k]) { docs.push(['vis', 'vis', 'obj-' + k, visObjDe(pj, k, x)]); txt.push('gasta ' + Object.entries(x.obj.gasto).map(([a1, n]) => n + ' de vis de ' + a1).join(', ') + (x.obj.fin ? '' : ' en un objeto')); }
+    if (gastoDe(x) && !conFuera('vis')['obj-' + k]) { docs.push(['vis', 'vis', 'obj-' + k, visObjDe(pj, k, x)]); txt.push(Object.entries(gastoDe(x)).map(([a1, n]) => (n < 0 ? 'saca ' : 'gasta ') + Math.abs(n) + ' de vis de ' + a1).join(', ') + (!x.obj || x.obj.fin ? '' : ' en un objeto')); }
     if (paga && x.ca && x.ca.vis && !conFuera('vis')['ca-' + k]) { docs.push(['vis', 'vis', 'ca-' + k, visCaDe(pj, k, x)]); txt.push('1 peón de Vim de la Conexión Arcana'); }
     if (x.tipo === 'Estudio: vis' && !x.signif && x.visEst && !vis.some(v => v.auto === 'estudio-' + k)) {
       docs.push(['vis', 'vis', null, { anio: Number(x.anio), est: Number(x.est), tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + x.visEst.arte, v: { [x.visEst.arte]: -x.visEst.peones }, auto: 'estudio-' + k }]);
@@ -696,8 +722,12 @@ function entregasPendientes(a, e) {
       docs.push(['vis', 'vis', null, { anio: Number(x.anio), est: Number(x.est), tipo: 'Extracción', nota: pj.nombre + ' extrae vis del aura', v: { Vim: numv(x.lab.peones) }, auto: 'extrae-' + k }]);
       txt.push(numv(x.lab.peones) + ' de vis Vim extraído');
     }
+    if (avanceDe(x) && !conFuera('cro')['av-' + k]) {
+      docs.push(['cronica', 'cro', 'av-' + k, avanceDoc(pj, x)]); txt.push('Avance ' + CATS_AV[avanceDe(x).cat][0] + ' «' + avanceDe(x).titulo + '»');
+      if (vdAvance(pj, k, x)) docs.push(['virtudes', 'vd', 'av-' + k, vdAvance(pj, k, x)]);
+    }
     if (!docs.length) return;
-    out.push({ tag: 'Libros y vis', k: k, txt: pj.nombre + ': ' + txt.join(', '), pide: pide, run: async uso => {
+    out.push({ tag: docs.every(d => d[0] === 'cronica' || d[0] === 'virtudes') ? 'Avances de la magia' : 'Libros y vis', k: k, txt: pj.nombre + ': ' + txt.join(', '), pide: pide, run: async uso => {
       // (the entry as it is now: another delivery may have just changed it)
       const x1 = S.av[k] || x, y = pide && uso ? Object.assign({}, x1, { obj: Object.assign({}, x1.obj, { uso: uso }) }) : x1;
       const hechos = docs.map(([col, key, kid, d]) => [col, key, kid || S.db.collection(col).doc().id, stamp(typeof d === 'function' ? d(y) : d, true)]);
@@ -714,16 +744,25 @@ function extrasOps(b, pj, oldId, old, id, doc) {
   // (what stayed with a covenant that is no longer the main one goes on being that covenant's: deAl, alianzaprincipal.js)
   const put = (col, key, k, v0) => { const fu = (S.fuera[key] || {})[k], v = fu ? Object.assign({}, v0, { deAl: fu.deAl }) : v0; b.set(col + '/' + k, stamp(v)); local.push([key, k, v]); };
   const del = (col, key, k) => { if (conFuera(key)[k]) { b.delete(col + '/' + k); local.push([key, k, null]); } };
-  if (oldId && (oldId !== id || !(doc && doc.esc && doc.esc.fin && aqui))) del('libros', 'li', 'esc-' + oldId);
+  if (oldId && (oldId !== id || !(librosFin(doc) && aqui))) del('libros', 'li', 'esc-' + oldId);
   // (what an entry of a season still to come gives waits until the season passes: pendientesDe… in estacion.js; one already made stays up to date)
   const lista = k => caPasada(doc) || !!(conFuera('li')[k] || conFuera('arm')[k] || conFuera('vis')[k]);
-  if (aqui && doc && doc.esc && doc.esc.fin && lista('esc-' + id)) put('libros', 'li', 'esc-' + id, Object.assign({}, conFuera('li')['esc-' + id] || {}, libroDe(pj, id, doc)));
+  if (aqui && librosFin(doc) && lista('esc-' + id)) put('libros', 'li', 'esc-' + id, Object.assign({}, conFuera('li')['esc-' + id] || {}, libroDe(pj, id, doc)));
   if (oldId && (oldId !== id || !(doc && doc.ca && aqui))) { del('armeria', 'arm', 'ca-' + oldId); }
   if (oldId && (oldId !== id || !(doc && doc.ca && doc.ca.vis && paga))) del('vis', 'vis', 'ca-' + oldId);
   if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.fin && aqui))) del('armeria', 'arm', 'obj-' + oldId);
-  if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.gasto && paga))) del('vis', 'vis', 'obj-' + oldId);
-  if (paga && doc && doc.obj && doc.obj.gasto && lista('obj-' + id)) put('vis', 'vis', 'obj-' + id, visObjDe(pj, id, doc));
+  if (oldId && (oldId !== id || !gastoDe(doc))) del('vis', 'vis', 'obj-' + oldId);
+  if (gastoDe(doc) && lista('obj-' + id)) put('vis', 'vis', 'obj-' + id, visObjDe(pj, id, doc));
   if (aqui && doc && doc.obj && doc.obj.fin && lista('obj-' + id)) put('armeria', 'arm', 'obj-' + id, conservado(conFuera('arm')['obj-' + id], objetoDe(pj, id, doc), old && old.obj, doc.obj));
+  // (the Avance: what was written by hand in its chronicle entry stays)
+  const cro = conFuera('cro')['av-' + (id || '')], vd = doc && avanceDe(doc) ? vdAvance(pj, id, doc) : null;
+  if (oldId && (oldId !== id || !(doc && avanceDe(doc)))) del('cronica', 'cro', 'av-' + oldId);
+  if (oldId && (oldId !== id || !vd)) del('virtudes', 'vd', 'av-' + oldId);
+  if (doc && avanceDe(doc) && (caPasada(doc) || cro)) {
+    const n = avanceDoc(pj, doc);
+    put('cronica', 'cro', 'av-' + id, cro && cro.avance && cro.avance.titulo === n.avance.titulo && cro.avance.desc === n.avance.desc ? Object.assign({}, cro, { anio: n.anio, est: n.est, avance: n.avance }) : Object.assign({}, cro || {}, n));
+    if (vd) put('virtudes', 'vd', 'av-' + id, Object.assign({}, conFuera('vd')['av-' + id] || {}, vd, conFuera('vd')['av-' + id] ? { autor: conFuera('vd')['av-' + id].autor || null } : {}));
+  }
   if (doc && doc.ca) {
     if (aqui && (caPasada(doc) || conFuera('arm')['ca-' + id])) put('armeria', 'arm', 'ca-' + id, conservado(conFuera('arm')['ca-' + id], conexionDe(pj, id, doc)));
     if (paga && doc.ca.vis && lista('ca-' + id)) put('vis', 'vis', 'ca-' + id, visCaDe(pj, id, doc));
@@ -789,4 +828,4 @@ function recalcAlumnos(b, tIds, a, e, cambios) {
   return local;
 }
 
-export { cambiaUso, claseDeNombre, preguntaUso, USOS, actividadPanel, cierraPend, conexionDe, conexionesPendientes, entregasPendientes, extrasOps, libroDe, objetoDe, recalcAlumnos, TIPO_CA, TIPO_OBJ, visCaDe };
+export { cambiaUso, claseDeNombre, preguntaUso, USOS, actividadPanel, cierraPend, conexionDe, conexionesPendientes, entregasPendientes, extrasOps, libroDe, librosFin, objetoDe, recalcAlumnos, TIPO_CA, TIPO_OBJ, visCaDe };

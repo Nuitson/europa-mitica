@@ -7,7 +7,7 @@
    version fetches all its files again (cache: 'reload'). When a new version replaces an older one, the open tabs
    reload once, so they stop running the old files.
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v561';
+const CACHE = 'europa-mitica-v563';
 const FILES = [
   './',
   'index.html',
@@ -176,6 +176,14 @@ const FILES = [
   'js/app/saga/flambeau.js',
   'js/app/saga/reino-magico.js',
   'js/app/saga/librosreglas.js',
+  'js/app/saga/doma.js',
+  'js/app/saga/grupo.js',
+  'js/app/saga/actosregla.js',
+  'js/app/saga/actosbase.js',
+  'js/app/saga/actosoficio.js',
+  'js/app/saga/actosmisterio.js',
+  'js/app/saga/actosinvestiga.js',
+  'js/app/saga/avances.js',
   'js/app/saga/rmcalc_a.js',
   'js/app/saga/rmcalc_b.js',
   'js/app/saga/rmcalc_c.js',
@@ -384,12 +392,14 @@ const FILES = [
   'img/actividades/copiar.svg',
   'img/actividades/crear-lab.svg',
   'img/actividades/descifrar.svg',
+  'img/actividades/domar.svg',
   'img/actividades/ensenar.svg',
   'img/actividades/entrenar.svg',
   'img/actividades/entrenarse.svg',
   'img/actividades/escribir.svg',
   'img/actividades/exposicion.svg',
   'img/actividades/extraer.svg',
+  'img/actividades/grupo.svg',
   'img/actividades/inventar.svg',
   'img/actividades/lab-otro.svg',
   'img/actividades/mejorar-lab.svg',

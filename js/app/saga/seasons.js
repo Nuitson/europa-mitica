@@ -1,4 +1,6 @@
 /* Estaciones: reparto de experiencia, vis y tesorería. */
+import { actoAlcance, actoDe } from './actosregla.js';
+import { avanceDe } from './avances.js';
 import { selectorLibros } from './tarjetalibro.js';
 import { cartasEn } from './correspondencia.js';
 import { enlaceMarca, marcadasDe, openMarcar, quitaMarca, revisionDe, tomaDestino } from './revision.js';
@@ -26,7 +28,9 @@ import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
 import { panelMaestro, propuestaDe } from './objetivos.js';
 import { daExposicion, dibujo, dibujoDe, fichaDe, grupo, gruposActividad, nombreTipo, pliega, resumenTxt, seguirCon, tarjeta as tarjetaAct } from './elegiractividad.js';
 import { aventurasDe, diasAventura, mesesPerdidos, premioTxt } from './escenas.js';
-import { actividadPanel, extrasOps, preguntaUso, recalcAlumnos } from './actividades.js';
+import { actividadPanel, extrasOps, preguntaUso, recalcAlumnos, librosFin } from './actividades.js';
+import { domaTxt } from './doma.js';
+import { grupoOps, mejorHab, PX_GRUPO, TIPO_GRUPO } from './grupo.js';
 import { limiteActividad } from './combate.js';
 import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
 import { PLATA_TXT, VIS_TXT } from './finanzaslibro.js';
@@ -404,7 +408,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const d = existing ? clone(existing) : { pj: pjId, anio: anio, est: est, tipo: '', actividad: '', reparto: [], nota: '' };
   if (!existing && pre) { d.tipo = pre.tipo || ''; d.actividad = pre.actividad || ''; d.nota = pre.nota || ''; d.reparto = (pre.reparto || []).map(r => (r.raw != null ? { r: r.r, px: r.px, raw: r.raw } : { r: r.r, px: r.px })); if (pre.vis) d.visEst = { arte: pre.vis.arte, dado: '' }; if (pre.libro) d.libro = pre.libro;
     // («Seguir con…» lo de la última estación: elegiractividad.js)
-    ['esc', 'obj', 'apr', 'ense', 'ent', 'entr', 'practica', 'hechPrac', 'cond', 'bonoEst', 'serv'].forEach(k => { if (pre[k]) d[k] = pre[k]; }); }
+    ['dom', 'grupo', 'reg', 'esc', 'obj', 'apr', 'ense', 'ent', 'entr', 'practica', 'hechPrac', 'cond', 'bonoEst', 'serv'].forEach(k => { if (pre[k]) d[k] = pre[k]; }); }
   if (!Array.isArray(d.otras)) d.otras = [];
   // what the player types: the advancement total; with Affinity the page stores it ×1.5 (and keeps the typed figure as raw).
   // Entries written before this (e.g. from the Excel) already hold the final px and are left as they are.
@@ -448,13 +452,13 @@ function openXpEditor(pjId, anio, est, pre) {
   // Distracciones duraderas: por cada mes completo perdido, un tercio menos del total (fracciones hacia arriba)
   // (the adventure's px, when they are the season's experience, are not reduced: the time lost is the activity's)
   const perdidos = () => (pr ? 0 : Math.max(0, Math.min(3, Number(d.meses) || 0)));
-  const effPx = r => { const v0 = numv(r._in), v = r._raw ? Math.ceil(v0 * multDe(r.r)) : v0; return perdidos() ? Math.ceil(v * (3 - perdidos()) / 3) : v; };
+  const effPx = r => { const v0 = numv(r._in), v = r._raw ? Math.ceil(v0 * multDe(r.r)) : v0; return perdidos() && !r.rgl ? Math.ceil(v * (3 - perdidos()) / 3) : v; };
   // one source of advancement per season (Reglas básicas, «Experiencia y Avance»)
   // the season's experience comes from only one place: the main activity (the one with its panels), another of the season's or an adventure
   const ajena = () => !!pr || !!otraXp(d);
   const tipoXp = () => { const o = pr ? null : otraXp(d); return (o ? o.tipo : d.tipo) || ''; };
   const avisoFuente = () => {
-    const rs = d.reparto.filter(r => String(r.r || '').trim() && !r.ind), n = rs.filter(r => !r.corr).length, tot = rs.reduce((s, r) => s + effPx(r), 0), t = pr ? 'Aventura' : tipoXp();
+    const rs = d.reparto.filter(r => String(r.r || '').trim() && !r.ind && !r.rgl), n = rs.filter(r => !r.corr).length, tot = rs.reduce((s, r) => s + effPx(r), 0), t = pr ? 'Aventura' : tipoXp();
     if (t === 'Aventura' && rs.some(r => effPx(r) > 5)) return 'Una aventura da un máximo de 5 px en un mismo rasgo; el resto se reparte entre otros.';
     if (t === 'Exposición' && (tot > 2 || n > 2)) return 'La exposición da 2 px, repartibles entre dos rasgos como mucho.';
     if (/^(Estudio|Enseñanza|Entrenamiento|Práctica)/.test(t) && n > 1 && t !== 'Estudio: vis') return 'Esta fuente da experiencia en un solo rasgo; con varios, solo la Práctica y la Aventura se reparten (y solo si no mezcla otra fuente en la misma estación).';
@@ -501,16 +505,17 @@ function openXpEditor(pjId, anio, est, pre) {
   /* a source that gives its px to one trait (a book studied, a teacher's class): its row is fixed and no other trait can be added
      (only the rows that come by themselves stay: Correspondencia, Estudio Independiente, the rutinas' Informidad) */
   const clave = x => artOf(x || '') || tkey(x || '');
+  const pxDeRegla = t => !!(actoDe(t) && actoDe(t).px);
   const filaFija = () => {
     if (ajena()) return null;
     if (/^Estudio: (summa|tractatus)$/.test(d.tipo || '') && d.libro) {
       const b = conFuera('li')[d.libro] || libroAliado(d.libro), tema = b && String(b.tema || '').trim();
-      return tema ? (x => !x.corr && !x.ind && !x.rut && !x.apr && clave(x.r) === clave(tema)) : null;
+      return tema ? (x => !x.corr && !x.ind && !x.rut && !x.rgl && !x.apr && clave(x.r) === clave(tema)) : null;
     }
-    if (/^(Aprender|Entrenamiento)$/.test(d.tipo || '') && d.reparto.some(x => x.apr)) return x => !!x.apr;
+    if ((/^(Aprender|Entrenamiento)$/.test(d.tipo || '') || pxDeRegla(d.tipo)) && d.reparto.some(x => x.apr)) return x => !!x.apr;
     return null;
   };
-  const deSuyo = x => x.corr || x.ind || x.rut;
+  const deSuyo = x => x.corr || x.ind || x.rut || (!!x.rgl && !x.apr);   // (rgl: what a new official rule adds, apart from the px of the season: a Reputation, Informidad)
   // only an adventure shares its px among several traits (a game's prize counts as one): every other activity gives them to a single trait
   const varias = () => !!pr || tipoXp() === 'Aventura';
   const propias = () => d.reparto.filter(r => !deSuyo(r));
@@ -532,13 +537,13 @@ function openXpEditor(pjId, anio, est, pre) {
         const before = traitLevel(base, r.r);
         const px = effPx(r);
         const after = before.art ? artLvl(before.xp + px) : abLvl(before.xp + px);
-        prev.textContent = (r.corr ? 'Correspondencia' + ((n0 => n0 ? ' (' + n0 + (n0 === 1 ? ' carta)' : ' cartas)') : '')(cartasEn(pjId, d.anio, d.est).length)) + ', +1 · ' : '') + (r.ind ? 'Estudio Independiente · ' : '') + (before.nuevo ? 'nueva · ' : '') + before.lv + (after !== before.lv ? ' → ' + after : '') + ' · ' + fmt(before.xp + px) + ' px' +
+        prev.textContent = (r.corr ? 'Correspondencia' + ((n0 => n0 ? ' (' + n0 + (n0 === 1 ? ' carta)' : ' cartas)') : '')(cartasEn(pjId, d.anio, d.est).length)) + ', +1 · ' : '') + (r.ind ? 'Estudio Independiente · ' : '') + (typeof r.rgl === 'string' ? r.rgl + ' · ' : '') + (before.nuevo ? 'nueva · ' : '') + before.lv + (after !== before.lv ? ' → ' + after : '') + ' · ' + fmt(before.xp + px) + ' px' +
           (r._raw && affOn(r.r) && numv(r._in) ? ' · ' + multTxt(multDe(r.r)) + ': ' + fmt(numv(r._in)) + ' ' + multNum(multDe(r.r)) + ' = ' + fmt(px) : '');
         prev.className = 'rep-prev' + (after > before.lv ? ' up' : '') + (before.nuevo ? ' new' : '');
       };
-      const bloq = fijada && fija(r);
-      const ri = inp(r.r, v => { r.r = v; upd(); }, { readonly: bloq ? true : null, title: bloq ? 'La actividad da sus PX a este rasgo' : null, list: dl, placeholder: r.corr ? 'Correspondencia, +1: en lo que investiga o lee' : /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') ? 'Vim, Latin, Teoría Mágica, Maestría: hechizo…' : 'Latín, Armas, Montar…', 'aria-label': /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') ? 'Arte o habilidad' : 'Habilidad', autocomplete: 'off' });
-      const pi = inp(r._in, v => { r._in = v === '' ? '' : Number(v); upd(); }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: 'PX', 'aria-label': 'PX' });
+      const bloq = (fijada && fija(r)) || (!!r.rgl && !r.apr);
+      const ri = inp(r.r, v => { r.r = v; upd(); }, { readonly: bloq ? true : null, title: bloq ? (r.apr || !r.rgl ? 'La actividad da sus PX a este rasgo' : 'Sale de la actividad') : null, list: dl, placeholder: r.corr ? 'Correspondencia, +1: en lo que investiga o lee' : /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') ? 'Vim, Latin, Teoría Mágica, Maestría: hechizo…' : 'Latín, Armas, Montar…', 'aria-label': /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') ? 'Arte o habilidad' : 'Habilidad', autocomplete: 'off' });
+      const pi = inp(r._in, v => { r._in = v === '' ? '' : Number(v); upd(); }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: 'PX', 'aria-label': 'PX', readonly: r.rgl && !r.apr ? true : null });
       rows.appendChild(h('div', { class: 'rep-row' + (bloq ? ' fija' : '') }, [ri, pi, prev, bloq ? h('span') : h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar fila', onclick: () => { d.reparto.splice(i, 1); if (!d.reparto.length) d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(); } }, '×')]));
       upd();
       if (focusLast && i === d.reparto.length - 1) setTimeout(() => ri.focus(), 0);
@@ -778,7 +783,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const ponOtras = foco => {
     const nada = !/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '');
     const filas = d.otras.map((o, i) => {
-      const tipos = ACT_TIPOS.map(x => x[0]).filter(t => t === o.tipo || (!ACT_OCULTOS.includes(t) && !(nada && (t === 'Estudio: vis' || esLab(t)))));
+      const tipos = ACT_TIPOS.map(x => x[0]).filter(t => t === o.tipo || (!ACT_OCULTOS.includes(t) && actoAlcance(t, pjId, base) && !(nada && (t === 'Estudio: vis' || esLab(t)))));
       return h('div', { class: 'otra-row' }, [
         sel([['', '— Tipo —']].concat(tipos.map(t => [t, /^Estudio: (summa|tractatus)$/.test(t) ? t : nombreTipo(t)])), o.tipo || '', v => { o.tipo = v; if (o.xp && !pr) { d.reparto = d.reparto.filter(r => !r.ind); ponInd(); drawRows(); } ponFuente(); }, { 'aria-label': 'Tipo de la otra actividad ' + (i + 1) }),
         inp(o.actividad || '', v => { o.actividad = v; ponFuente(); }, { placeholder: 'Qué hizo', 'aria-label': 'Descripción de la otra actividad ' + (i + 1) }),
@@ -816,7 +821,7 @@ function openXpEditor(pjId, anio, est, pre) {
     fuenteBox.replaceChildren(h('div', { class: 'fld', role: 'radiogroup', 'aria-label': 'De dónde sale la experiencia de la estación' }, [h('span', { class: 'fl', text: 'La experiencia de la estación sale de' })].concat(ops.map(([v, t]) =>
       h('label', { class: 'chk' }, [h('input', { type: 'radio', name: 'fuente-xp', value: v, checked: ya === v ? true : null, onchange: () => fuente(v) }), h('span', { text: t })])))),
       ...(ref && ref[1] ? [h('p', { class: 'fh', text: 'PX de referencia: ' + ref[1] + ' Escríbelos en el reparto.' })] : []),
-      h('p', { class: 'fh', text: 'Solo hay una fuente de experiencia por estación. Lo demás se hace igual (aprender hechizos, escribir un libro, fijar una Conexión Arcana…), pero no da PX.' }));
+      h('p', { class: 'fh', text: 'Solo hay una fuente de experiencia por estación. Lo demás se hace igual (aprender hechizos, escribir un libro, fijar una Conexión Arcana…), pero sus PX no se suman.' }));
   };
   const filasDe = {};   // the rows written for each source, to have them back if it is chosen again
   function fuente(v) {
@@ -838,7 +843,7 @@ function openXpEditor(pjId, anio, est, pre) {
   }
   /* Estudio Independiente (Casas de Hermes: Cultos Mistéricos, pág. 86): +3 px a los de una aventura y +2 a los de la Práctica, en una fila
      de más (marcada «ind») que el jugador puede poner en otro rasgo o quitar */
-  const indBono = () => { const e = efectosDe(pj); return pr ? e.avent : tipoXp() === 'Práctica' ? e.practica : 0; };
+  const indBono = () => { const e = efectosDe(pj); return pr ? e.avent : tipoXp() === 'Práctica' || tipoXp() === TIPO_GRUPO ? e.practica : 0; };
   const ponInd = () => {
     const n = indBono(), i = d.reparto.findIndex(x => x.ind);
     if (!n) { if (i >= 0) { d.reparto.splice(i, 1); if (!d.reparto.length) d.reparto.push(blank()); } return; }
@@ -862,6 +867,10 @@ function openXpEditor(pjId, anio, est, pre) {
   };
   /* the exposure of the work that gives it: its 2 px are written, and the player only chooses the trait */
   const ponExp = () => {
+    // training in a group: the px of the practice, in its best combat Ability (the player may change it)
+    if (!ajena() && d.tipo === TIPO_GRUPO) { const f = propias()[0]; if (f && !String(f.r || '').trim() && !f.apr) Object.assign(f, { r: mejorHab(base), _in: PX_GRUPO, px: PX_GRUPO, _raw: true, _grp: true }); }
+    else d.reparto = d.reparto.filter(r => !r._grp);
+    if (!d.reparto.length) d.reparto.push(blank());
     if (!ajena() && daExposicion(d.tipo)) { const f = propias()[0]; if (f && String(f._in == null ? '' : f._in) === '' && !f.apr) { f._in = 2; f.px = 2; f._raw = true; f._exp = true; } return; }
     d.reparto = d.reparto.filter(r => !r._exp); if (!d.reparto.length) d.reparto.push(blank());
   };
@@ -878,7 +887,7 @@ function openXpEditor(pjId, anio, est, pre) {
   function elige(v) {
     if (v === 'Estudio: textos' && /^Estudio: (summa|tractatus)$/.test(d.tipo || '')) return;   // (already one of the two)
     d.tipo = v;
-    if (!/^(Aprender|Entrenar|Entrenamiento)$/.test(v)) { d.reparto = d.reparto.filter(r => !r.apr); if (!d.reparto.length) d.reparto.push(blank()); }
+    if (!/^(Aprender|Entrenar|Entrenamiento)$/.test(v)) { d.reparto = d.reparto.filter(r => !r.apr && !r.rgl); if (!d.reparto.length) d.reparto.push(blank()); }
     // what the book studied or the practice put by itself goes with them
     if (!/^Estudio: (summa|tractatus)$/.test(v)) { d.libro = ''; d.reparto = d.reparto.filter(r => !r._auto); if (actAuto && d.actividad === actAuto) { d.actividad = ''; actI.value = ''; actAuto = ''; } }
     if (v !== 'Estudio: vis') { d.reparto = d.reparto.filter(r => !r._vis); if (/^Estudiar vis de /.test(d.actividad || '')) { d.actividad = ''; actI.value = ''; } }
@@ -893,10 +902,19 @@ function openXpEditor(pjId, anio, est, pre) {
     meses: () => d.meses,
     conAventura: ajena,
     quitar: () => { if (!d.reparto.some(r => r.apr)) return; d.reparto = d.reparto.filter(r => !r.apr); if (!d.reparto.length) d.reparto.push(blank()); drawRows(); },
-    poner: (r, raw) => {
-      const row = { r: r, px: raw, _in: raw, _raw: true, apr: true }, i = d.reparto.findIndex(x => x.apr);
-      if (i >= 0) { const o = d.reparto[i]; if (tkey(o.r) === tkey(r) && numv(o._in) === raw && o._raw) return; d.reparto[i] = row; }
+    // (reg: from a new official rule: its months lost are already counted; cat: the group of the sheet for a new trait)
+    poner: (r, raw, reg) => {
+      const row = Object.assign({ r: r, px: raw, _in: raw, _raw: true, apr: true }, reg ? { rgl: true, cat: reg.cat || '' } : {}), i = d.reparto.findIndex(x => x.apr);
+      if (i >= 0) { const o = d.reparto[i]; if (tkey(o.r) === tkey(r) && numv(o._in) === raw && o._raw && !!o.rgl === !!row.rgl) return; d.reparto[i] = row; }
       else { const j = d.reparto.findIndex(x => !String(x.r || '').trim()); if (j >= 0) d.reparto[j] = row; else d.reparto.unshift(row); }
+      drawRows();
+    },
+    // the rows a new official rule adds, apart from the px of the season: [{ r, px, cat, et }]
+    extra: L => {
+      const mias = d.reparto.filter(r => r.rgl && !r.apr);
+      if (mias.length === L.length && mias.every((m, i) => m.r === L[i].r && numv(m._in) === L[i].px)) { mias.forEach((m, i) => { m.rgl = L[i].et || true; }); return; }
+      d.reparto = d.reparto.filter(r => !mias.includes(r)).concat(L.map(e => ({ r: e.r, px: e.px, _in: e.px, _raw: false, rgl: e.et || true, cat: e.cat || '' })));
+      if (!propias().length) d.reparto.unshift(blank());
       drawRows();
     }
   });
@@ -936,7 +954,7 @@ function openXpEditor(pjId, anio, est, pre) {
     pliega('Otras actividades de la estación', otrasBox, () => (d.otras.length ? String(d.otras.length) : ''), 'ninguna'),
     pliega('Meses perdidos por distracciones', field('Meses perdidos', mesesSel = sel([[0, 'Ninguno'], [1, 'Uno (un tercio menos)'], [2, 'Dos (solo un tercio)'], [3, 'Tres (nada)']], d.meses || 0, v => { d.meses = Number(v) || 0; drawRows(); act.draw(d.tipo); }), 'Una aventura de la estación los pone sola: un mes por cada treinta días.'), mesesTxt, 'ninguno'),
     pliega('Nota', h('textarea', { rows: 2, 'aria-label': 'Nota', oninput: ev => { d.nota = ev.target.value; } }, d.nota || ''), () => (String(d.nota || '').trim() ? 'escrita' : ''), 'vacía')];
-  const reqPx = h('abbr', { class: 'req-m', title: 'Obligatorio', hidden: /^(Escribir|Copiar) un libro$/.test(tipoXp()) ? true : null }, ' *');
+  const reqPx = h('abbr', { class: 'req-m', title: 'Obligatorio' }, ' *');
   const body = [
     invi.aviso,
     cuando_,
@@ -975,7 +993,8 @@ function openXpEditor(pjId, anio, est, pre) {
   // coming from a book of the library («Añadir a mis estaciones»): its PX are proposed as if it had been chosen here
   if (!existing && pre && pre.libro) { const r = estCalc && estCalc(); if (r) autoFila(r.b.tema || '', r.px, r.b.n); }
   if (!existing && pre && pre.practica && pracPon) pracPon();
-  if (!existing && d.tipo) { ponExp(); drawRows(); }
+  // (a book written or copied before its exposure counted: its 2 px are proposed when it is opened)
+  if (d.tipo && (!existing || (esLib(d.tipo) && !propias().some(r => String(r.r || '').trim())))) { ponExp(); drawRows(); }
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const pieTxt = h('p', { class: 'act-res', 'aria-live': 'polite' }), pieFalta = h('button', { type: 'button', class: 'act-falta', onclick: () => lleva(problema()) });
   const actions = [h('div', { class: 'act-pie' }, [pieTxt, pieFalta]), save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
@@ -1054,13 +1073,12 @@ function openXpEditor(pjId, anio, est, pre) {
     const sin = con.find(([r]) => r._in === '' || r._in == null || !isFinite(Number(r._in)));
     if (sin) return { m: 'Faltan los PX de «' + String(sin[0].r).trim() + '».', c: filaI(sin[1], 1) };
     if (pr && S.owner !== true) {
-      const vale = new Set((pr.hab || []).map(tkey)), mal = pr.hab && pr.hab.length ? con.find(([r]) => !vale.has(tkey(r.r))) : null, suma = con.filter(([r]) => !r.ind).reduce((s, [r]) => s + numv(r._in), 0);
+      const vale = new Set((pr.hab || []).map(tkey)), mal = pr.hab && pr.hab.length ? con.find(([r]) => !r.rgl && !vale.has(tkey(r.r))) : null, suma = con.filter(([r]) => !r.ind && !r.rgl).reduce((s, [r]) => s + numv(r._in), 0);
       if (mal) return { m: 'La partida no deja subir ' + mal[0].r + '.', c: filaI(mal[1], 0) };
       if (suma > numv(pr.px)) return { m: 'La partida da ' + pr.px + ' px y has repartido ' + fmt(suma) + '.', c: rows };
     }
-    if (!varias() && new Set(con.filter(([r]) => !r.corr && !r.ind && !r.rut && !r.auto && !r.ahora && effPx(r)).map(([r]) => clave(r.r))).size > 1) return { m: 'Esta actividad da sus PX a un único rasgo: deja una sola fila.', c: rows };
-    if (t === 'Copiar un libro' && !con.length && !String(d.actividad || '').trim()) return { m: 'Escribe en la descripción qué libro copia.', c: actI };
-    if (!/^(Escribir|Copiar) un libro$/.test(tipoXp()) && !con.some(([r]) => !r.corr && tkey(r.r) !== 'informidad' && effPx(r) > 0)) {
+    if (!varias() && new Set(con.filter(([r]) => !r.corr && !r.ind && !r.rut && (!r.rgl || r.apr) && !r.auto && !r.ahora && effPx(r)).map(([r]) => clave(r.r))).size > 1) return { m: 'Esta actividad da sus PX a un único rasgo: deja una sola fila.', c: rows };
+    if (!con.some(([r]) => !r.corr && (!r.rgl || r.apr) && tkey(r.r) !== 'informidad' && effPx(r) > 0)) {
       const i = Math.max(0, d.reparto.findIndex(r => !deSuyo(r))), r = d.reparto[i];
       return r && String(r.r || '').trim() ? { m: 'Escribe los PX de «' + String(r.r).trim() + '».', c: filaI(i, 1) } : { m: 'Elige el arte o habilidad que recibe los ' + (r && numv(r._in) ? fmt(numv(r._in)) + ' ' : '') + 'PX.', c: filaI(i, 0) };
     }
@@ -1081,7 +1099,7 @@ function openXpEditor(pjId, anio, est, pre) {
     const txt = t === 'Exposición' ? (r ? 'Exposición a ' + r : '') : t === 'Práctica' ? (d.practica !== 'hechizo' && r ? 'Practicar ' + r : '')
       : o.apr ? 'Aprender ' + (o.apr.que === 'hech' ? o.apr.hechizos.join(', ') : o.apr.tema) + ' de ' + quien(o.apr.maestro) : o.ense ? 'Enseñar ' + (o.ense.que === 'hech' ? o.ense.hechizos.map(s => s.n).join(', ') : o.ense.tema) + (o.ense.alumno ? ' a ' + quien(o.ense.alumno) : '')
       : o.entr ? 'Entrenarse en ' + o.entr.tema + ' con ' + quien(o.entr.maestro) : o.ent ? 'Entrenar ' + o.ent.tema + (o.ent.alumno ? ' a ' + quien(o.ent.alumno) : '')
-      : o.esc ? '«' + o.esc.n + '»' : o.obj ? '«' + o.obj.n + '»' : o.ca ? o.ca.con : L && L.hechizo ? '«' + L.hechizo.n + '»' : L && L.hechizos ? L.hechizos.join(', ') : L && L.nombre ? L.nombre : '';
+      : o.grupo ? 'Entrenar con «' + o.grupo.n + '»' : o.dom ? domaTxt(o.dom, true) : o.reg ? o.reg.desc : o.esc ? '«' + o.esc.n + '»' : o.obj ? '«' + o.obj.n + '»' : o.ca ? o.ca.con : L && L.hechizo ? '«' + L.hechizo.n + '»' : L && L.hechizos ? L.hechizos.join(', ') : L && L.nombre ? L.nombre : '';
     if (txt === d.actividad || (!txt && !descAuto)) return;
     d.actividad = txt; actI.value = txt; descAuto = txt;
   }
@@ -1094,11 +1112,10 @@ function openXpEditor(pjId, anio, est, pre) {
     if (paso === 2) ponDesc(ac, lw);
     rutDet.hidden = rutina.box.hidden;
     plegadas.forEach(x => x.pon());
-    const lib = contabilidad() === 'ninguna' ? 0 : ((ac.out && ac.out.esc && ac.out.esc.fin ? 1 : 0) + (d.tipo === 'Copiar un libro' ? numv(d.copias == null ? 1 : d.copias) : 0)) * LIBRAS_LIBRO + (mo.mon && (mo.mon.paga || d.serv) ? numv(mo.mon.libras) : 0);
+    const lib = contabilidad() === 'ninguna' ? 0 : (librosFin(ac.out) + (d.tipo === 'Copiar un libro' ? numv(d.copias == null ? 1 : d.copias) : 0)) * LIBRAS_LIBRO + (mo.mon && (mo.mon.paga || d.serv) ? numv(mo.mon.libras) : 0);
     const res = paso === 1 ? '' : resumenTxt(base, d.reparto.filter(r => String(r.r || '').trim()).map(r => ({ r: r.r, px: effPx(r) })), { lab: lw.lab, act: ac.out, libras: lib,
       vis: d.tipo === 'Estudio: vis' && !d.signif && d.visEst && d.visEst.arte ? { arte: d.visEst.arte, peones: Math.max(1, Math.ceil(traitLevel(base, d.visEst.arte).lv / 5)) } : null });
     if (pieTxt.textContent !== res) pieTxt.textContent = res;
-    reqPx.hidden = /^(Escribir|Copiar) un libro$/.test(tipoXp());
     pieTxt.hidden = !res;
     pieFalta.hidden = !p;
     if (p) pieFalta.textContent = (paso === 1 ? '' : 'Falta algo: ') + p.m;
@@ -1113,7 +1130,7 @@ function openXpEditor(pjId, anio, est, pre) {
   setTimeout(() => { if (save.isConnected) (paso === 1 ? pasoBox : cabBox).focus({ preventScroll: true }); }, 40);
   save.addEventListener('click', async () => {
     { const p = problema(); if (p) { lleva(p); pinta(); return; } }
-    { const r0 = d.reparto.find(x => !x.corr && String(x.r || '').trim()); d.reparto.forEach(x => { if (x.corr && !String(x.r || '').trim() && r0) x.r = r0.r; }); }
+    { const r0 = d.reparto.find(x => !x.corr && !(x.rgl && !x.apr) && String(x.r || '').trim()); d.reparto.forEach(x => { if (x.corr && !String(x.r || '').trim() && r0) x.r = r0.r; }); }
     const out = { pj: pjId, anio: Number(d.anio), est: Number(d.est), tipo: d.tipo || '', actividad: String(d.actividad || '').trim(), nota: String(d.nota || '').trim(), reparto: [] };
     for (const r of d.reparto) {
       const name = String(r.r || '').trim();
@@ -1131,6 +1148,7 @@ function openXpEditor(pjId, anio, est, pre) {
       if (r.ind) row.ind = true;
       if (r.auto) row.auto = r.auto;
       if (r.ahora) row.ahora = true;
+      if (r.rgl) { row.rgl = r.rgl; if (r.cat) row.cat = r.cat; }
       out.reparto.push(row);
     }
     { const m0 = Math.max(0, Math.min(3, Number(d.meses) || 0)); if (m0) out.meses = m0; }
@@ -1138,7 +1156,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (out.tipo === 'Estudio: summa' && d.libro && !ajena()) {
       const lb = conFuera('li')[d.libro] || libroAliado(d.libro), tema = lb && String(lb.tema || '').trim();
       if (tema && numv(lb.nivel) > 0) {
-        const fila = out.reparto.find(r => !r.corr && !r.ind && !r.rut && !r.apr && clave(r.r) === clave(tema));
+        const fila = out.reparto.find(r => !r.corr && !r.ind && !r.rut && !r.rgl && !r.apr && clave(r.r) === clave(tema));
         const tope = Math.max(0, (artOf(tema) ? artCost : abCost)(numv(lb.nivel)) - traitLevel(base, tema).xp) + (extrasEstudio() && d.bonoEst ? numv(efectosDe(pj).libroCond) : 0);
         if (fila && tope > 0 && fila.px > tope) { toast('La summa solo da ' + fmt(tope) + ' px a ' + tema + ' (llega a su nivel ' + lb.nivel + '): se ajusta de ' + fmt(fila.px) + ' a ' + fmt(tope) + '.'); fila.px = tope; delete fila.raw; }
       }
@@ -1172,8 +1190,8 @@ function openXpEditor(pjId, anio, est, pre) {
     }
     if (pr) {
       const libre = !pr.hab || !pr.hab.length, vale = new Set((pr.hab || []).map(tkey));
-      const fuera = out.reparto.filter(r => !libre && !vale.has(tkey(r.r))).map(r => r.r);
-      const suma = out.reparto.filter(r => !r.ind).reduce((s, r) => s + numv(r.raw != null ? r.raw : r.px), 0);
+      const fuera = out.reparto.filter(r => !libre && !r.rgl && !vale.has(tkey(r.r))).map(r => r.r);
+      const suma = out.reparto.filter(r => !r.ind && !r.rgl).reduce((s, r) => s + numv(r.raw != null ? r.raw : r.px), 0);
       const mal = fuera.length ? 'La partida no deja subir ' + fuera.join(', ') + '.' : suma > numv(pr.px) ? 'La partida da ' + pr.px + ' px y has repartido ' + fmt(suma) + '.' : '';
       // the master may go beyond what the game said; a player may not
       if (mal && S.owner !== true) { toast(mal); return; }
@@ -1199,16 +1217,16 @@ function openXpEditor(pjId, anio, est, pre) {
     if (mo.error) { toast(mo.error); return; }
     if (mo.mon) out.mon = mo.mon;
     if (!out.reparto.length && !out.actividad && !out.lab && !Object.keys(ac.out).length) { toast('Añade al menos un arte o habilidad con sus PX, o describe la actividad.'); return; }
-    if (!varias() && new Set(out.reparto.filter(r => !r.corr && !r.ind && !r.rut && !r.auto && !r.ahora).map(r => clave(r.r))).size > 1) { toast('Solo las aventuras reparten PX entre varias Habilidades: esta actividad los da a un único rasgo. Deja una sola fila.'); return; }
-    // every activity shares out its px (the +1 of the correspondence does not count; only writing or copying a book gives none to the character)
-    if (!/^(Escribir|Copiar) un libro$/.test(otraXp(d) && !pr ? tipoXp() : out.tipo) && !out.reparto.some(r => !r.corr && r.r !== 'Informidad' && numv(r.px) > 0)) { toast('Reparte los PX de la actividad: añade al menos un arte o habilidad con sus PX.'); return; }
+    if (!varias() && new Set(out.reparto.filter(r => !r.corr && !r.ind && !r.rut && (!r.rgl || r.apr) && !r.auto && !r.ahora).map(r => clave(r.r))).size > 1) { toast('Solo las aventuras reparten PX entre varias Habilidades: esta actividad los da a un único rasgo. Deja una sola fila.'); return; }
+    // every activity shares out its px (the +1 of the correspondence does not count)
+    if (!out.reparto.some(r => !r.corr && (!r.rgl || r.apr) && r.r !== 'Informidad' && numv(r.px) > 0)) { toast('Reparte los PX de la actividad: añade al menos un arte o habilidad con sus PX.'); return; }
     // the spells this season's work gives reach the sheet when the season has passed: until then they wait in the entry («dif»), and «Pasar a…» puts them on
     const nuevos = (lw.add || []).concat(ac.add || []), futura = skey(out.anio, out.est) >= skey(...curSeason());
     if (futura && nuevos.length) out.dif = nuevos;
     if (futura && out.mon) out.monPend = true;    // (and a laboratory being set up: montalab.js, montajesPendientes)
     if (futura && out.mej) out.mejPend = true;   // (the laboratory improvement waits too: mejoralab.js, mejoresPendientes)
     // a book, an object, vis or an Arcane Connection that waits for the season to pass: «pend» (estacion.js hands them over, even if the season is skipped)
-    if (futura && ((out.esc && out.esc.fin) || (out.obj && (out.obj.fin || out.obj.gasto)) || out.ca || (out.tipo === 'Estudio: vis' && !out.signif && out.visEst) || (out.lab && out.lab.tipo === 'extraer' && numv(out.lab.peones) > 0))) out.pend = true;
+    if (futura && (librosFin(out) || (out.reg && out.reg.gasto) || avanceDe(out) || (out.obj && (out.obj.fin || out.obj.gasto)) || out.ca || (out.tipo === 'Estudio: vis' && !out.signif && out.visEst) || (out.lab && out.lab.tipo === 'extraer' && numv(out.lab.peones) > 0))) out.pend = true;
     // a finished object or an Arcane Connection: for common use or a secret of its magus? Asked before anything is written
     if (ac.uso) {
       let uso = d.serv ? 'comun' : ac.uso.v;   // (made for a covenant: for its common use)
@@ -1245,9 +1263,9 @@ function openXpEditor(pjId, anio, est, pre) {
       }
       // the parchment and ink of a book that is finished with this entry: one Tesorería movement (changed or removed with the entry; none without accounting)
       { const viejoT = Object.keys(conFuera('tes')).find(k => conFuera('tes')[k].auto === 'libro-' + origId) || Object.keys(conFuera('tes')).find(k => conFuera('tes')[k].auto === 'libro-' + id);
-        const nLib = (out.esc && out.esc.fin ? 1 : 0) + (out.tipo === 'Copiar un libro' ? numv(out.copias) : 0);
+        const nLib = librosFin(out) + (out.tipo === 'Copiar un libro' ? numv(out.copias) : 0);
         if (nLib > 0 && contabilidad() !== 'ninguna' && !(out.serv && out.serv.pg)) {
-          tesDoc = stamp(Object.assign({}, viejoT ? conFuera('tes')[viejoT] : {}, { anio: out.anio, est: out.est, concepto: out.esc ? 'Pergamino y tinta de «' + out.esc.n + '»' : 'Pergamino y tinta de ' + (nLib === 1 ? 'una copia' : nLib + ' copias') + ' de libros', libras: -Math.round(nLib * LIBRAS_LIBRO * 100) / 100, cat: 'Materiales de escritura', auto: 'libro-' + id }), !viejoT);
+          tesDoc = stamp(Object.assign({}, viejoT ? conFuera('tes')[viejoT] : {}, { anio: out.anio, est: out.est, concepto: librosFin(out) ? 'Pergamino y tinta de «' + (out.esc || out.reg.libro).n + '»' : 'Pergamino y tinta de ' + (nLib === 1 ? 'una copia' : nLib + ' copias') + ' de libros', libras: -Math.round(nLib * LIBRAS_LIBRO * 100) / 100, cat: 'Materiales de escritura', auto: 'libro-' + id }), !viejoT);
           tesRef = viejoT ? { id: viejoT } : S.db.collection('tesoreria').doc(); b.set('tesoreria/' + tesRef.id, tesDoc);
         } else if (viejoT) { b.delete('tesoreria/' + viejoT); tesBorra = viejoT; } }
       if (existing && id !== origId) b.delete('avance/' + origId);
@@ -1257,6 +1275,7 @@ function openXpEditor(pjId, anio, est, pre) {
       // the finished book, the Arcane Connection and its vis; and the other students of a class, with one more, one less or another subject
       extra = extrasOps(b, pj, existing ? origId : null, existing || null, id, out).concat(montaOps(b, pj, pjId, existing ? origId : null, existing || null, id, out, local, contabilidad() !== 'ninguna'));
       extra = extra.concat(servOps(b, pj, existing ? origId : null, existing || null, id, out, futura, extra));
+      extra = extra.concat(grupoOps(b, out, ac.apunta));   // (the seasons of those who train in the group)
       if (out.serv && out.serv.hecho) b.update('avance/' + id, { serv: out.serv });
       const cambios = new Map([[id, out]]);
       if (existing && id !== origId) cambios.set(origId, null);
