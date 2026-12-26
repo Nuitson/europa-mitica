@@ -1068,14 +1068,22 @@ function fichaCerradaIntacta(string $saga, string $ruta, stdClass $datos): stdCl
     if ($despublica && (!property_exists($v, 'publicado') || $v->publicado !== false)) { if (property_exists($v, 'publicado')) $datos->publicado = $v->publicado; else unset($datos->publicado); }
     return $datos;
 }
-/* un libro (summa, tractatus o realia) solo lo estudia o lo copia un personaje por estación (rules.js, lectoresDe): aquí se mira también con dos
-   personas guardando a la vez. No se mira en las estaciones ya pasadas (un personaje que se importa con las suyas) ni lo que la estación ya tenía */
+/* un libro (summa, tractatus o realia) solo lo estudia un personaje por estación, y un texto de laboratorio solo lo usa uno (para aprender,
+   descifrar o traducir): rules.js, lectoresDe y lectoresTexto. Aquí se mira también con dos personas guardando a la vez. No se mira en las
+   estaciones ya pasadas (un personaje que se importa con las suyas) ni lo que la estación ya tenía */
 function librosEst($d): array {
     if (!($d instanceof stdClass)) return [];
     $o = [];
     if (in_array($d->tipo ?? '', ['Estudio: summa', 'Estudio: tractatus'], true) && is_string($d->libro ?? null) && $d->libro !== '') $o[] = 'libro ' . $d->libro;
     // (los que copia: copialibro.js)
     if (($d->tipo ?? '') === 'Copiar un libro' && is_array($d->cop->libros ?? null)) foreach ($d->cop->libros as $x) if (is_string($x->id ?? null) && $x->id !== '') $o[] = 'libro ' . $x->id;
+    $l = $d->lab ?? null;
+    if ($l instanceof stdClass && in_array($l->tipo ?? '', ['aprender', 'descifrar', 'traducir'], true)) {
+        foreach (is_array($l->textos ?? null) ? $l->textos : [$l->texto ?? ''] as $x) {
+            $id = $x instanceof stdClass ? ($x->id ?? '') : $x;
+            if (is_string($id) && $id !== '') $o[] = 'texto ' . $id;
+        }
+    }
     return $o;
 }
 function libroLibre(string $saga, string $ruta, stdClass $datos): void {
@@ -1089,7 +1097,7 @@ function libroLibre(string $saga, string $ruta, stdClass $datos): void {
         if ($f['ruta'] === $ruta) $usa = array_diff($usa, $suyos);
         else $otros[substr($f['ruta'], 7, -strlen($m[0]))] = $suyos;
     }
-    foreach ($otros as $pj => $suyos) if (array_intersect($usa, $suyos) && personajeDe($saga, (string) $pj)) throw new Fallo('ocupado', 'Otro personaje usa ese libro esa estación.');
+    foreach ($otros as $pj => $suyos) if (array_intersect($usa, $suyos) && personajeDe($saga, (string) $pj)) throw new Fallo('ocupado', 'Otro personaje usa ese libro o ese texto esa estación.');
 }
 /* de qué magos entiende las notas cifradas (cifras; js/app/saga/cifras.js) lo escribe el máster: lo que guarde un jugador lo deja como estaba */
 function cifrasIntactas(string $saga, string $ruta, stdClass $datos): stdClass {

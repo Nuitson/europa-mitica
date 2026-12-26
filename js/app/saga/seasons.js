@@ -13,7 +13,7 @@ import { ACT_OCULTOS, ACT_TIPOS, conFuera, otraXp, otrasTxt, S, SEASONS, tkey } 
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { aplicaRutinas, rutDibujo, rutGuarda, rutinaBox, rutLinea, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -147,7 +147,9 @@ function viewSeasons(slug) {
         info.appendChild(h('div', { class: 'xa', text: [ent.tipo, ent.actividad].filter(Boolean).join(' · ') || 'Sin descripción' }));
         if (ent.premio && ent.tipo !== 'Aventura') info.appendChild(h('div', { class: 'xa lab-line', text: 'Aventura «' + ent.premio.n + '»: la experiencia de la estación es la suya.' }));
         { const L = [...new Set(librosUsados(ent).flatMap(l => lectoresDe(l, a, e, p._id)))];
-          if (L.length) info.appendChild(h('div', { class: 'note warn xa-mal', text: 'El mismo libro lo usa también ' + L.join(', ') + ' esta estación: un libro solo lo usa un personaje por estación. Uno de los dos tiene que cambiar.' })); }
+          if (L.length) info.appendChild(h('div', { class: 'note warn xa-mal', text: 'El mismo libro lo usa también ' + L.join(', ') + ' esta estación: un libro solo lo usa un personaje por estación. Uno de los dos tiene que cambiar.' }));
+          const T = [...new Set(textosEst(ent).flatMap(id => lectoresTexto(id, a, e, p._id)))];
+          if (T.length) info.appendChild(h('div', { class: 'note warn xa-mal', text: 'Usa el mismo texto de laboratorio que ' + T.join(', ') + ' esta estación: un texto solo lo usa un personaje por estación. Uno de los dos tiene que cambiar.' })); }
         otrasTxt(ent).forEach(t => info.appendChild(h('div', { class: 'xa lab-line', text: t })));
         if (ent.lab) info.appendChild(h('div', { class: 'xa lab-line', text: labSummary(ent) }));
         if (copiaTxt(ent)) info.appendChild(h('div', { class: 'xa lab-line', text: copiaTxt(ent) }));
@@ -914,6 +916,7 @@ function openXpEditor(pjId, anio, est, pre) {
   // another season, other adventures and other teachers (on «change»: while the year is being typed it is not a season yet)
   cuando_.addEventListener('change', () => {
     if (pr && !pr.mano && !aventurasDe(pj, d.anio, d.est).some(x => x.partida === pr.partida) && !(existing && existing.premio === pr)) fuente('');
+    if (d.anio && d.est) lab.setEst(skey(Number(d.anio), Number(d.est)));   // (the lab texts taken are those of the new season)
     autoMeses(); ponAventura(); act.draw(d.tipo);
     if (/^Estudio: (summa|tractatus|textos)$/.test(d.tipo || '')) drawEstudio();   // (the books taken are those of the new season)
     syncCorr(); drawRows(); invi.draw(); monta.draw(); if (paso === 1) ponPaso();

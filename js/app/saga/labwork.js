@@ -6,7 +6,7 @@
    estación lo deshace. */
 import { ARTS_F, ARTS_T, artOf, h, norm } from '../base.js';
 import { S, tkey } from './state.js';
-import { canWrite, clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv, pjCar, sagaAura, skey } from './rules.js';
+import { canWrite, clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv, pjCar, sagaAura, lectoresTexto, skey, sname } from './rules.js';
 import { datalist, field, inp, localPut, pjsSorted, sel, stamp } from './core.js';
 import { cifrasDe, first, hasUsed, ownNotes, tefo, textosDesc, txLabel, txList, txProblems } from './library.js';
 import { hechCat } from '../info.js';
@@ -73,6 +73,14 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
   const ajeno = t => !(t.autor && first(t.autor) === first(pj.nombre));
   const problems = t => txProblems(pj, t, base, cif, habLevel);
   const others = entriesOf(pjId).filter(e => e._id !== origId && (hasta == null || skey(Number(e.anio), Number(e.est)) < hasta));
+  // a text another character uses this season (to learn, decipher or translate) is taken: it is not offered; one already ticked stays, with its
+  // warning, and keeps the season from being saved. cuando: the season on the window, that may change
+  let cuando = hasta;
+  const cuandoTxt = () => sname(Math.floor(cuando / 10), cuando % 10);
+  const lectores = t => (cuando == null ? [] : lectoresTexto(t._id, Math.floor(cuando / 10), cuando % 10, pjId));
+  const libre = t => w.textos.includes(t._id) || !lectores(t).length;
+  const cogidosTxt = L => { const C = L.filter(t => !libre(t)); return C.length ? h('p', { class: 'fh', text: 'Un texto solo lo usa un personaje por estación. Ocupados en ' + cuandoTxt() + ': ' + C.map(t => '«' + (t.n || 'Sin nombre') + '» (' + lectores(t).join(', ') + ')').join(', ') + '.' }) : null; };
+  const avisaCogidos = L => L.filter(t => lectores(t).length).map(t => txLabel(t) + ': lo usa ' + lectores(t).join(', ') + ' en ' + cuandoTxt() + ', y un texto solo lo usa un personaje por estación.');
   const box = h('div', { class: 'lab-box' });
   let kind = '';
   const cont = () => (hasta == null ? 0 : ininterrumpida(pjId, Math.floor(hasta / 10), hasta % 10, w.proyecto));   // (nueva regla oficial)
@@ -115,9 +123,10 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     if (!lib.length) { box.appendChild(h('p', { class: 'note', text: 'La saga no tiene biblioteca con textos de laboratorio.' })); return; }
     box.appendChild(h('span', { class: 'fl', text: 'Textos de la biblioteca que estudia' }));
     // un hechizo que el mago ya conoce no se ofrece (los que aprende en esta misma estación, al editarla, sí se ven)
-    const nuevos = lib.filter(t => !known(t) || w.textos.includes(t._id)), conocidos = lib.length - nuevos.length;
+    const todos = lib.filter(t => !known(t) || w.textos.includes(t._id)), conocidos = lib.length - todos.length, nuevos = todos.filter(libre), cogidos = cogidosTxt(todos);
     if (conocidos) box.appendChild(h('p', { class: 'fh', text: 'No salen ' + conocidos + (conocidos === 1 ? ' texto' : ' textos') + ' de hechizos que ' + pj.nombre + ' ya conoce.' }));
-    if (!nuevos.length) { box.appendChild(h('p', { class: 'note', text: 'No hay en la biblioteca textos de hechizos que no conozca.' })); return; }
+    if (cogidos) box.appendChild(cogidos);
+    if (!nuevos.length) { if (!cogidos) box.appendChild(h('p', { class: 'note', text: 'No hay en la biblioteca textos de hechizos que no conozca.' })); return; }
     /* filters by Technique, Form and level; and the spells its Lab Total for that Technique and Form does not reach are not offered
        (with the bonuses below: the list follows them) */
     const ltDe = t => labTotal(pj, base, t.tec, t.forma, { ajeno: ajeno(t), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] }).total;
@@ -145,7 +154,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       // with the house rule, several Techniques and Forms against the Lab Total of the lowest ones
       const men = artesMenores(base, chosen), t0 = men || chosen[0];
       const LT = labTotal(pj, base, t0.tec, t0.forma, { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] });
-      const niv = chosen.reduce((s, t) => s + numv(t.nivel), 0), av = [];
+      const niv = chosen.reduce((s, t) => s + numv(t.nivel), 0), av = avisaCogidos(chosen);
       if (!mezclaArtes() && chosen.some(t => t.tec !== t0.tec || t.forma !== t0.forma)) av.push('En una estación solo se aprenden textos de la misma Técnica y Forma (salvo con la regla casera «Aprender hechizos de distintas Artes»).');
       if (niv > LT.total) av.push('Los niveles suman ' + niv + ' y el Total de Laboratorio es ' + LT.total + ': no le da para todos.');
       chosen.forEach(t => {
@@ -362,15 +371,16 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
   function descifra() {
     const chosen = w.textos.map(id => byId.get(id)).filter(t => t && (porDescifrar(t) || antes.has(t._id)));
     if (!chosen.length) return null;
-    const LT = ltDesc(chosen[0]), gasta = chosen.reduce((s, t) => s + faltaDesc(t), 0), av = [];
+    const LT = ltDesc(chosen[0]), gasta = chosen.reduce((s, t) => s + faltaDesc(t), 0), av = avisaCogidos(chosen);
     if (chosen.some(t => !mismasArtes(t, chosen[0]))) av.push('En una estación solo se descifran juntos textos de la misma Técnica y Forma.');
     else if (chosen.length > 1 && gasta > LT.total) av.push('Entre todos les faltan ' + gasta + ' puntos y el Total de Laboratorio es ' + LT.total + ': no le da para todos. Quita alguno, o deja solo uno para descifrarlo en varias estaciones.');
     return { LT: LT, gasta: gasta, av: av, L: chosen.map(t => { const pts = chosen.length > 1 ? faltaDesc(t) : Math.max(0, LT.total); return { t: t, puntos: pts, acc: llevaDesc(t) + pts }; }) };
   }
   const antes = new Set(textosDesc(prev).map(x => x.id));   // (the ones of the season being edited)
   function drawDescifrar() {
-    const L = lib.filter(t => antes.has(t._id) || porDescifrar(t));
-    if (!L.length) { box.appendChild(h('p', { class: 'note', text: 'No hay en la biblioteca notas cifradas de otro mago que le falte descifrar.' })); return; }
+    const T = lib.filter(t => antes.has(t._id) || porDescifrar(t)), L = T.filter(libre), cogidos = cogidosTxt(T);
+    if (cogidos) box.appendChild(cogidos);
+    if (!L.length) { if (cogidos) return; box.appendChild(h('p', { class: 'note', text: 'No hay en la biblioteca notas cifradas de otro mago que le falte descifrar.' })); return; }
     box.appendChild(h('span', { class: 'fl', text: 'Notas cifradas que descifra' }));
     box.appendChild(h('p', { class: 'fh', text: 'Puede marcar varios textos si son de la misma Técnica y Forma y el Total de Laboratorio le da para todos.' }));
     textList(L, t => { const n = llevaDesc(t); return n ? ['lleva ' + n + ' de ' + numv(t.nivel) + ' puntos'] : []; }, null, true).forEach(n => box.appendChild(n));
@@ -412,8 +422,9 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
   const suyos = new Set(prev && prev.tipo === 'traducir' ? w.textos : []);   // (the ones of the season being edited)
   const traduce = () => w.textos.map(id => byId.get(id)).filter(t => t && (suyos.has(t._id) || porTraducir(t)));
   function drawTraducir() {
-    const L = lib.filter(t => suyos.has(t._id) || porTraducir(t));
-    if (!L.length) { box.appendChild(h('p', { class: 'note', text: 'Todos los textos de la biblioteca están ya en latín o tienen su versión en latín.' })); return; }
+    const T = lib.filter(t => suyos.has(t._id) || porTraducir(t)), L = T.filter(libre), cogidos = cogidosTxt(T);
+    if (cogidos) box.appendChild(cogidos);
+    if (!L.length) { if (cogidos) return; box.appendChild(h('p', { class: 'note', text: 'Todos los textos de la biblioteca están ya en latín o tienen su versión en latín.' })); return; }
     box.appendChild(h('span', { class: 'fl', text: 'Textos que traduce al latín' }));
     textList(L, trProblems).forEach(n => box.appendChild(n));
     box.appendChild(sum);
@@ -422,7 +433,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       const chosen = traduce();
       const cap = habLevel(base, 'Latín') * POR_LATIN;
       if (!chosen.length) { sum.appendChild(h('p', { class: 'fh', text: 'Marca los textos que traduce. Le caben ' + cap + ' niveles esta estación (Latín × ' + POR_LATIN + ').' })); return; }
-      const niv = chosen.reduce((s, t) => s + numv(t.nivel), 0), av = [];
+      const niv = chosen.reduce((s, t) => s + numv(t.nivel), 0), av = avisaCogidos(chosen);
       if (niv > cap) av.push('Los niveles suman ' + niv + ' y le caben ' + cap + ' (Latín × ' + POR_LATIN + ').');
       chosen.forEach(t => { const p = trProblems(t); if (p.length) av.push(txLabel(t) + ': ' + p.join('; ') + '.'); });
       sum.appendChild(h('p', { class: 'fh', text: 'Niveles: ' + niv + ' de ' + cap + '.' }));
@@ -494,13 +505,14 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
 
   /* what there is to work on, for the cards that choose the activity (elegiractividad.js) */
   function hay() {
-    const nuevos = lib.filter(t => !known(t)), P = [...projects().values()].filter(p => !p.fin), cif_ = lib.filter(porDescifrar);
+    const sinUsar = t => !lectores(t).length, N = lib.filter(t => !known(t)), C = lib.filter(porDescifrar), D = lib.filter(porTraducir);
+    const nuevos = N.filter(sinUsar), P = [...projects().values()].filter(p => !p.fin), cif_ = C.filter(sinUsar);
     const LT = labTotal(pj, base, 'Creo', 'Vim', { pjId: pjId, act: ['Extracción de vis'] }).total;
     return { nuevos: nuevos.length, alcanza: nuevos.filter(t => numv(t.nivel) <= labTotal(pj, base, t.tec, t.forma, { ajeno: ajeno(t), pjId: pjId, act: ['Hechizos', 'Textos'] }).total).length,
       trabajan: magos().filter(p => trabajo(p._id)).map(p => p.nombre), proyectos: P.length, abiertos: P.map(p => ({ id: p.id, n: p.hechizo.n, acc: p.acc, nivel: numv(p.hechizo.nivel) })), cifrados: cif_.length, cifradosId: cif_.map(t => t._id),
-      traducibles: lib.filter(porTraducir).length, peones: sagaAura() > 0 ? Math.max(0, Math.ceil(Math.max(0, LT) / 10)) : 0 };
+      traducibles: D.filter(sinUsar).length, cogidos: { nuevos: N.length > nuevos.length, cifrados: C.length > cif_.length, traducibles: D.some(t => !sinUsar(t)) }, peones: sagaAura() > 0 ? Math.max(0, Math.ceil(Math.max(0, LT) / 10)) : 0 };
   }
-  return { box: box, draw: draw, collect: collect, hay: hay, setRut: r => { rx.bono = r.bono || 0; rx.horas = r.horas || 0; upd(); alMod(); } };
+  return { box: box, draw: draw, collect: collect, hay: hay, setEst: k => { cuando = k; if (/^(aprender|descifrar|traducir)$/.test(kind)) draw(kind); }, setRut: r => { rx.bono = r.bono || 0; rx.horas = r.horas || 0; upd(); alMod(); } };
 }
 
 /* adds to the batch the spells a season's lab work puts on the sheet, taking out what the entry put there before.
