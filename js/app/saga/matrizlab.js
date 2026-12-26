@@ -2,7 +2,7 @@
    con el mismo aspecto que la de la ficha, y una barra de niveles usados y restantes.
    - matrizLab(pj, c, pjId, o): o.opts, lo que se pasa a labTotal (mod, ajeno, inventar, rut, horas, act); o.usado: Map
      'Técnica|Forma' → niveles que se gastan en esa casilla (se restan y se pinta lo que queda); o.marca: Set de casillas a
-     resaltar; o.pick(tec, forma): pulsar una casilla; o.titulo. Devuelve el elemento. */
+     resaltar; o.sims: Map casilla → hechizo similar que suma ahí (similar.js); o.pick(tec, forma): pulsar una casilla; o.titulo. Devuelve el elemento. */
 import { ABBR, artVar, h } from '../base.js';
 import { ARTS_F, ARTS_T } from '../base.js';
 import { artLvl, labTotal, manaArt } from './rules.js';
@@ -16,7 +16,7 @@ function matrizLab(pj, c, pjId, o) {
   const lvA = a => artLvl(c.arts[a]) + manaArt(c, a);
   const th = (a, scope, cls) => h('th', { scope: scope, class: cls + ([...marca].some(k => k.split('|').includes(a)) ? ' hl' : ''), style: '--a:' + artVar(a), title: a + ' ' + lvA(a) }, [
     h('span', { class: 'mx-n art-ic art-' + ABBR[a].toLowerCase() }, [h('span', { class: 'mx-full', text: a }), h('span', { class: 'mx-ab', 'aria-hidden': 'true', text: ABBR[a] })]), h('b', { class: 'mx-lv', text: String(lvA(a)) })]);
-  const vals = ARTS_F.map(f => ARTS_T.map(t => labTotal(pj, c, t, f, Object.assign({ pjId: pjId }, o.opts || {})).total));
+  const vals = ARTS_F.map(f => ARTS_T.map(t => labTotal(pj, c, t, f, Object.assign({ pjId: pjId, sim: o.sims ? o.sims.get(clave(t, f)) : null }, o.opts || {})).total));
   const all = [].concat(...vals), max = Math.max(...all), min = Math.min(...all);
   const table = h('table', { class: 'mx mx-lab', 'aria-label': (o.titulo || 'Totales de Laboratorio') + ' por Técnica y Forma' }, [
     h('colgroup', null, [h('col', { class: 'mx-c0' })].concat(ARTS_T.map(() => h('col')))),

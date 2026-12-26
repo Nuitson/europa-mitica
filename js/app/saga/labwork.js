@@ -19,6 +19,7 @@ import { ayudaDe } from './labregla.js';
 import { anotaInformidad } from './informidad.js';
 import { chipsTefo, conDescripcion, filtroArtes, ocultaDescripcion } from './hechizotip.js';
 import { quiere } from './anadir.js';
+import { conocidosAntes, magSim, selectorSimilar, simComun, simDe, similares } from './similar.js';
 import { MEZCLA_TXT, artesMenores, clave, matrizLab, mezclaArtes } from './matrizlab.js';
 import { conSigno, tarjetaCuenta, tarjetaCupo, tarjetaPuntos } from './tarjetaavance.js';
 
@@ -54,14 +55,14 @@ const BLANK = () => ({ n: '', tec: '', forma: '', nivel: '', alc: '', dur: '', o
 function labPanel(pjId, pj, base, origId, pre, hasta) {
   const ex = origId ? S.av[origId] : null;
   const prev = ex && ex.lab ? clone(ex.lab) : null;
-  const w = { ayuda: null, textos: [], mod: '', proyecto: '', hechizo: BLANK(), q: '' };
+  const w = { ayuda: null, textos: [], mod: '', proyecto: '', hechizo: BLANK(), q: '', sims: {} };   // (sim: the similar spell of the one it invents, undefined until chosen; sims: that of each text)
   if (prev) {
     w.mod = prev.mod || '';
     w.foco = !!prev.foco;
     if (prev.exp) w.exp = clone(prev.exp);
-    if (prev.tipo === 'aprender') w.textos = (prev.textos || []).slice();
+    if (prev.tipo === 'aprender') { w.textos = (prev.textos || []).slice(); (prev.sims || []).forEach(x => { w.sims[x.id] = x.sim; }); }
     if (prev.tipo === 'traducir') w.textos = (prev.textos || []).map(x => x.id || x);
-    if (prev.tipo === 'inventar') { w.proyecto = prev.proyecto || ''; w.hechizo = Object.assign(BLANK(), prev.hechizo || {}); }
+    if (prev.tipo === 'inventar') { w.proyecto = prev.proyecto || ''; w.hechizo = Object.assign(BLANK(), prev.hechizo || {}); w.sim = prev.sim || ''; }
     if (prev.tipo === 'descifrar') w.textos = textosDesc(prev).map(x => x.id);
     if (prev.tipo === 'ayudar') w.ayuda = { maestro: prev.maestro || '', otro: prev.maestro ? '' : prev.autorTxt || '', que: prev.que || INVENTAR, obra: prev.obra || '', proyecto: prev.proyecto || '', n: (prev.hechizo || {}).n || (prev.que === OBJETO && prev.obra) || '', nivel: prev.nivel, alumno: !!prev.alumno, fin: !!prev.fin };
   } else if (pre) {
@@ -69,6 +70,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     if (pre.proyecto) w.proyecto = pre.proyecto;
     if (pre.hechizo) w.hechizo = Object.assign(BLANK(), pre.hechizo);
     if (Array.isArray(pre.textos)) w.textos = pre.textos.slice();
+    if (pre.sim) { w.sim = pre.sim; w.textos.forEach(id => { w.sims[id] = pre.sim; }); }
     if (pre.ayuda) w.ayuda = clone(pre.ayuda);
   }
   // the library as it was before this season
@@ -77,6 +79,8 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
   // (the spells of the earlier seasons that still wait on their entries, «dif», count as known: they will be on the sheet)
   const spells = new Set((pj.hechizos || []).filter(s => !(origId && s.est === origId)).map(s => tkey(s.n)));
   entriesOf(pjId).filter(e => e._id !== origId && Array.isArray(e.dif) && (hasta == null || skey(Number(e.anio), Number(e.est)) < hasta)).forEach(e => e.dif.forEach(s => spells.add(tkey(s.n))));
+  const sabe = conocidosAntes(pjId, pj, origId, hasta);   // (for the similar spells)
+  const simTx = t => simDe(sabe, t, w.sims[t._id]);
   const known = t => spells.has(tkey(t.n)) || hasUsed(pj, t);
   const ajeno = t => !(t.autor && first(t.autor) === first(pj.nombre));
   const problems = t => txProblems(pj, t, base, cif, habLevel);
@@ -92,7 +96,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
   const box = h('div', { class: 'lab-box' });
   let kind = '';
   const cont = () => (hasta == null ? 0 : ininterrumpida(pjId, Math.floor(hasta / 10), hasta % 10, w.proyecto));   // (nueva regla oficial)
-  const modIn = () => field('Otros bonos al Total de Laboratorio', inp(w.mod, v => { w.mod = v; upd(); alMod(); }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: '0' }), 'Calidad del laboratorio, familiar, especialidad de Teoría Mágica, hechizos parecidos…');
+  const modIn = () => field('Otros bonos al Total de Laboratorio', inp(w.mod, v => { w.mod = v; upd(); alMod(); }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: '0' }), 'Calidad del laboratorio, familiar, especialidad de Teoría Mágica…');
   const sum = h('div', { class: 'lab-sum', 'aria-live': 'polite' });
   let upd = () => {};
   // what the panel warns of keeps the entry from being saved (the one note that is not a requirement is left out)
@@ -130,6 +134,11 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
   }
 
   /* ---- learn spells from lab texts: one Technique and Form, levels adding up to the Lab Total */
+  // several texts share one Lab Total: the similar spell counts if each of them has its own, and then the lowest
+  function ltTextos(chosen) {
+    const t0 = artesMenores(base, chosen) || chosen[0];
+    return { t0: t0, sim: simComun(chosen.map(simTx)), LT: labTotal(pj, base, t0.tec, t0.forma, { ajeno: chosen.some(ajeno), sim: simComun(chosen.map(simTx)), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] }) };
+  }
   function drawAprender() {
     if (!lib.length) { box.appendChild(h('p', { class: 'note', text: 'La saga no tiene biblioteca con textos de laboratorio.' })); return; }
     box.appendChild(h('span', { class: 'fl', text: 'Textos de la biblioteca que estudia' }));
@@ -140,11 +149,14 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     if (!nuevos.length) { if (!cogidos) box.appendChild(h('p', { class: 'note', text: 'No hay en la biblioteca textos de hechizos que no conozca.' })); return; }
     /* filters by Technique, Form and level; and the spells its Lab Total for that Technique and Form does not reach are not offered
        (with the bonuses below: the list follows them) */
-    const ltDe = t => labTotal(pj, base, t.tec, t.forma, { ajeno: ajeno(t), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] }).total;
+    const ltDe = (t, s) => labTotal(pj, base, t.tec, t.forma, { ajeno: ajeno(t), sim: s || simTx(t), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] }).total;
     const llega = t => numv(t.nivel) <= ltDe(t);
-    const filtra = t => (!w.fT || t.tec === w.fT) && (!w.fF || t.forma === w.fF) && (!numv(w.fN) || numv(t.nivel) <= numv(w.fN)) && (w.todos || desea(t) || llega(t));   // (what he wants to study is always there, with its warning)
+    // (one it reaches only with the bonus of a similar spell is offered too, and says so)
+    const mejor = t => (simTx(t) ? null : similares(sabe, t)[0] || null), podria = t => { const s = mejor(t); return !!s && numv(t.nivel) <= ltDe(t, s); };
+    const alcanza = t => llega(t) || podria(t);
+    const filtra = t => (!w.fT || t.tec === w.fT) && (!w.fF || t.forma === w.fF) && (!numv(w.fN) || numv(t.nivel) <= numv(w.fN)) && (w.todos || desea(t) || alcanza(t));   // (what he wants to study is always there, with its warning)
     const fueraTxt = h('p', { class: 'fh', 'aria-live': 'polite' });
-    const cuentaFuera = () => { const n = nuevos.filter(t => !w.textos.includes(t._id) && (w.todos || !desea(t)) && (!w.fT || t.tec === w.fT) && (!w.fF || t.forma === w.fF) && (!numv(w.fN) || numv(t.nivel) <= numv(w.fN)) && !llega(t)).length; fueraTxt.textContent = n ? (w.todos ? n + (n === 1 ? ' texto está' : ' textos están') + ' por encima de su Total de Laboratorio (marcados).' : 'No salen ' + n + (n === 1 ? ' texto' : ' textos') + ' por encima de su Total de Laboratorio para esa Técnica y Forma.') : ''; fueraTxt.hidden = !n; };
+    const cuentaFuera = () => { const n = nuevos.filter(t => !w.textos.includes(t._id) && (w.todos || !desea(t)) && (!w.fT || t.tec === w.fT) && (!w.fF || t.forma === w.fF) && (!numv(w.fN) || numv(t.nivel) <= numv(w.fN)) && !alcanza(t)).length; fueraTxt.textContent = n ? (w.todos ? n + (n === 1 ? ' texto está' : ' textos están') + ' por encima de su Total de Laboratorio (marcados).' : 'No salen ' + n + (n === 1 ? ' texto' : ' textos') + ' por encima de su Total de Laboratorio para esa Técnica y Forma.') : ''; fueraTxt.hidden = !n; };
     const reFiltra = () => { cuentaFuera(); redraw(); };
     alMod = reFiltra;
     box.appendChild(h('div', { class: 'lab-filtros' }, [
@@ -153,18 +165,25 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       field('Nivel hasta', inp(w.fN || '', v => { w.fN = v; reFiltra(); }, { type: 'number', min: '1', step: '5', inputmode: 'numeric', placeholder: 'Cualquiera', 'aria-label': 'Nivel máximo' }))]));
     box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.todos ? true : null, onchange: ev => { w.todos = ev.target.checked; reFiltra(); } }), h('span', { text: 'Ver también los que no alcanza su Total de Laboratorio' })]));
     box.appendChild(fueraTxt);
-    textList(nuevos, t => problems(t).concat(known(t) ? ['ya lo conoce'] : []).concat(llega(t) ? [] : ['Total de Laboratorio ' + ltDe(t) + ', no llega']), filtra).forEach(n => box.appendChild(n));
+    textList(nuevos, t => problems(t).concat(known(t) ? ['ya lo conoce'] : []).concat(llega(t) ? [] : podria(t) ? ['Total de Laboratorio ' + ltDe(t) + ', solo llega si «' + mejor(t).n + '» (+' + magSim(mejor(t)) + ') es un hechizo similar: márcalo y elígelo abajo'] : ['Total de Laboratorio ' + ltDe(t) + ', no llega']), filtra).forEach(n => box.appendChild(n));
     cuentaFuera();
+    const simBox = h('div', { class: 'fx' }); let simK = null;
+    box.appendChild(simBox);
     box.appendChild(modIn());
     box.appendChild(sum);
     upd = () => {
       ocultaDescripcion();
       sum.innerHTML = '';
       const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
+      // (made again only when the ticked texts change: choosing in one keeps the focus)
+      if (simK !== w.textos.join('|')) {
+        simK = w.textos.join('|');
+        simBox.replaceChildren(...chosen.map((t, i) => selectorSimilar(sabe, t, w.sims[t._id], v => { w.sims[t._id] = v; upd(); reFiltra(); }, 'Hechizo similar a «' + (t.n || 'Sin nombre') + '» que conoce', i < chosen.length - 1)),
+          ...(chosen.length > 1 ? [h('p', { class: 'fh', text: 'Con varios textos hay un solo Total de Laboratorio: el bono cuenta si todos tienen su hechizo similar, y suma el más bajo.' })] : []));
+      }
       if (!chosen.length) { sum.appendChild(h('p', { class: 'fh', text: 'Marca los textos de los que aprende esta estación.' })); return; }
       // with the house rule, several Techniques and Forms against the Lab Total of the lowest ones
-      const men = artesMenores(base, chosen), t0 = men || chosen[0];
-      const LT = labTotal(pj, base, t0.tec, t0.forma, { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] });
+      const men = artesMenores(base, chosen), { t0, LT, sim } = ltTextos(chosen);
       const niv = chosen.reduce((s, t) => s + numv(t.nivel), 0), av = avisaCogidos(chosen);
       if (!mezclaArtes() && chosen.some(t => t.tec !== t0.tec || t.forma !== t0.forma)) av.push('En una estación solo se aprenden textos de la misma Técnica y Forma (salvo con la regla casera «Aprender hechizos de distintas Artes»).');
       if (niv > LT.total) av.push('Los niveles suman ' + niv + ' y el Total de Laboratorio es ' + LT.total + ': no le da para todos.');
@@ -177,7 +196,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       // what each text takes from the Lab Total, one after the other
       sum.appendChild(tarjetaCupo({ titulo: 'Niveles que aprende', uni: NIV, usa: niv, cabe: LT.total, tope: ['Total de Laboratorio de ' + tefo(t0) + (men ? ', ' + MEZCLA_TXT : ''), labTxt(LT)], L: chosen.map(t => filaTexto(t, problems(t).length > 0)) }));
       const usado = new Map(); chosen.forEach(t => { const k = clave(t.tec, t.forma); usado.set(k, (usado.get(k) || 0) + numv(t.nivel)); });
-      sum.appendChild(matrizLab(pj, base, pjId, { opts: { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos', 'Textos'] }, usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + pj.nombre }));
+      sum.appendChild(matrizLab(pj, base, pjId, { opts: { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos', 'Textos'] }, sims: new Map([[clave(artOf(t0.tec), artOf(t0.forma)), sim]]), usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + pj.nombre }));
       sum.appendChild(aviso(av) || okLine('Aprende ' + chosen.map(t => t.n).join(', ') + ': pasa' + (chosen.length > 1 ? 'n' : '') + ' a la ficha y a «Agotado por» al guardar.'));
     };
   }
@@ -190,6 +209,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       if (!L || L.tipo !== 'inventar' || !L.proyecto) return;
       const p = m.get(L.proyecto) || { id: L.proyecto, hechizo: L.hechizo || {}, acc: 0, fin: false };
       p.acc += numv(L.puntos);
+      p.sim = L.sim || '';   // (the last season's: the next one starts with it)
       p.fin = p.fin || !!L.fin;
       m.set(L.proyecto, p);
     });
@@ -230,14 +250,16 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     dibuja();
     return box2;
   }
+  const simInv = x => simDe(sabe, x, w.sim);
   function drawInventar() {
     const P = projects(), open = [...P.values()].filter(p => !p.fin);
     const plan = planes().filter(o => !P.has(o.id));
     const cur = P.get(w.proyecto), pl = cur ? null : plan.find(o => o.id === w.proyecto);
     if (pl && !String(w.hechizo.n || '').trim()) w.hechizo = Object.assign(BLANK(), pl.hechizo);
+    if (w.sim === undefined) w.sim = (cur || pl || {}).sim;
     if (open.length || cur || plan.length) box.appendChild(field('Proyecto', sel([['', 'Un hechizo nuevo']].concat(open.concat(cur && cur.fin ? [cur] : []).map(p => [p.id, txLabel(p.hechizo) + ' · lleva ' + p.acc + ' de ' + numv(p.hechizo.nivel) + ' puntos']),
       plan.map(o => [o.id, txLabel(o.hechizo) + ' · proyecto sin empezar'])),
-      cur || pl ? w.proyecto : '', v => { w.proyecto = v; const p2 = plan.find(o => o.id === v); if (!v || p2) w.hechizo = p2 ? Object.assign(BLANK(), p2.hechizo) : BLANK(); draw(kind); })));
+      cur || pl ? w.proyecto : '', v => { w.proyecto = v; w.sim = undefined; const p2 = plan.find(o => o.id === v); if (!v || p2) w.hechizo = p2 ? Object.assign(BLANK(), p2.hechizo) : BLANK(); draw(kind); })));
     if (!cur) {
       const x = w.hechizo, cat = hechCat();
       const dl = cat.list.length ? datalist('dl-lab-hech', cat.list.map(e => e.n)) : null;
@@ -259,6 +281,8 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       box.appendChild(field('Hechizo que inventa', nameI, null, 'req'));
       box.appendChild(h('div', { class: 'fld-row tri' }, [field('Técnica', tecS, null, 'req'), field('Forma', forS, null, 'req'), field('Nivel', nivI, null, 'req')]));
     }
+    const simBox = h('div'); let simK = null;
+    box.appendChild(simBox);
     box.appendChild(modIn());
     if (focoVd(pj)) {
       const chk = h('input', { type: 'checkbox', class: 'foco-in', checked: w.foco ? true : null });
@@ -270,11 +294,12 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     upd = () => {
       sum.innerHTML = '';
       const x = cur ? cur.hechizo : w.hechizo, nivel = numv(x.nivel);
+      if (simK !== [x.tec, x.forma, x.n].join('|')) { simK = [x.tec, x.forma, x.n].join('|'); simBox.replaceChildren(...(artOf(x.tec) && artOf(x.forma) ? [selectorSimilar(sabe, x, w.sim, v => { w.sim = v; upd(); })] : [])); }
       // the matrix: pick the Technique and Form in it while the spell is not started
-      const mx = (u) => matrizLab(pj, base, pjId, { opts: { inventar: true, cont: cont(), foco: w.foco, exp: expBono(), mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos'] }, usado: u, marca: artOf(x.tec) && artOf(x.forma) ? new Set([clave(artOf(x.tec), artOf(x.forma))]) : new Set(),
+      const mx = (u) => matrizLab(pj, base, pjId, { opts: { inventar: true, cont: cont(), foco: w.foco, exp: expBono(), mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos'] }, sims: new Map([[clave(artOf(x.tec), artOf(x.forma)), simInv(x)]]), usado: u, marca: artOf(x.tec) && artOf(x.forma) ? new Set([clave(artOf(x.tec), artOf(x.forma))]) : new Set(),
         titulo: 'Matriz de laboratorio de ' + pj.nombre + (cur ? '' : ' (pulsa una casilla para elegir Técnica y Forma)'), pick: cur ? null : (t, f) => { x.tec = t; x.forma = f; draw(kind); } });
       if (!artOf(x.tec) || !artOf(x.forma) || !nivel) { sum.appendChild(h('p', { class: 'fh', text: 'Elige el hechizo, su Técnica, su Forma y su nivel.' })); sum.appendChild(mx(new Map())); return; }
-      const LT = labTotal(pj, base, x.tec, x.forma, { inventar: true, cont: cont(), foco: w.foco, exp: expBono(), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
+      const LT = labTotal(pj, base, x.tec, x.forma, { inventar: true, sim: simInv(x), cont: cont(), foco: w.foco, exp: expBono(), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
       const pts = expPierde() ? 0 : Math.max(0, LT.total - nivel), acc = (cur ? cur.acc : 0) + pts, av = [];
       if (expPierde()) av.push('La tirada de experimentación (' + w.exp.fila + ') hace perder la estación: 0 puntos.');
       else if (LT.total <= nivel) av.push('El Total de Laboratorio (' + LT.total + ') tiene que superar el nivel del hechizo (' + nivel + ').');
@@ -501,17 +526,18 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     if (kind === 'aprender') {
       const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
       if (!chosen.length) return { error: 'Marca al menos un texto del que aprende.' };
-      const t0 = artesMenores(base, chosen) || chosen[0], LT = labTotal(pj, base, t0.tec, t0.forma, { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] });
-      return { lab: { tipo: kind, textos: chosen.map(t => t._id), hechizos: chosen.map(txLabel), tec: t0.tec, forma: t0.forma, total: LT.total, mod: numv(w.mod) || 0 },
+      const { t0, LT } = ltTextos(chosen);
+      return { lab: { tipo: kind, textos: chosen.map(t => t._id), hechizos: chosen.map(txLabel), tec: t0.tec, forma: t0.forma, total: LT.total, mod: numv(w.mod) || 0,
+        sims: chosen.filter(simTx).map(t => ({ id: t._id, sim: simTx(t).n })) },
         add: chosen.filter(t => !spells.has(tkey(t.n))).map(spellOf) };
     }
     if (kind === 'inventar') {
       const cur = projects().get(w.proyecto), x = cur ? cur.hechizo : w.hechizo, nivel = numv(x.nivel);
       if (!String(x.n || '').trim() || !artOf(x.tec) || !artOf(x.forma) || !nivel) return { error: 'Escribe el hechizo que inventa, su Técnica, su Forma y su nivel.' };
       const hech = spellOf(Object.assign({}, x, { n: String(x.n).trim(), tec: artOf(x.tec), forma: artOf(x.forma) }));
-      const LT = labTotal(pj, base, hech.tec, hech.forma, { inventar: true, cont: cont(), foco: w.foco, exp: expBono(), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
+      const LT = labTotal(pj, base, hech.tec, hech.forma, { inventar: true, sim: simInv(hech), cont: cont(), foco: w.foco, exp: expBono(), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
       const pts = expPierde() ? 0 : Math.max(0, LT.total - nivel), acc = (cur ? cur.acc : 0) + pts, fin = acc >= nivel && !expPierde();
-      const lab = { tipo: kind, proyecto: w.proyecto || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), hechizo: hech, total: LT.total, puntos: pts, acumulado: acc, fin: fin, mod: numv(w.mod) || 0, foco: !!w.foco, exp: w.exp ? clone(w.exp) : null };
+      const lab = { tipo: kind, proyecto: w.proyecto || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), hechizo: hech, total: LT.total, puntos: pts, acumulado: acc, fin: fin, sim: (simInv(hech) || {}).n || '', mod: numv(w.mod) || 0, foco: !!w.foco, exp: w.exp ? clone(w.exp) : null };
       return { lab: lab, add: fin && !spells.has(tkey(hech.n)) ? [hech] : [] };
     }
     if (kind === 'ayudar') { const r = ayudaLab(); return r.error ? r : { lab: r.lab, add: [] }; }

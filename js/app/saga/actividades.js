@@ -32,6 +32,7 @@ import { ENS_NOTA, LIB_REQ, LIB_SUMMA, LIB_TRACT } from './pasoasist.js';
 import { clave, matrizLab } from './matrizlab.js';
 import { conSigno, par, tarjetaCuenta, tarjetaCupo, tarjetaPuntos } from './tarjetaavance.js';
 import { chipsTefo } from './hechizotip.js';
+import { conocidosAntes, magSim, selectorSimilar, simComun, simDe, similares } from './similar.js';
 import { campoValores, guardaValores } from './valoresarma.js';
 import { MATERIALES, TAMANOS } from '../formamaterial.js';
 import { fymDe, fymSuma, selectorFym } from '../fymselector.js';
@@ -140,16 +141,18 @@ function delEntreno(sId, sEntry, tId, a, e, tema) {
 }
 
 /* the spells a teacher gives a student (ArM5, «Aprender hechizos de un profesor»): the warnings */
-function revisaHechizos(tId, sId, a, e, L) {
+function revisaHechizos(tId, sId, a, e, L, sims) {   // sims: the student's similar spells, [{ n, sim }]; without them, those of the student's own season
   const t = S.pj[tId], s = S.pj[sId], ct = baseDe(tId, eid(tId, a, e)), cs = baseDe(sId, eid(sId, a, e));
-  const ltT = x => labTotal(t, ct, x.tec, x.forma, { pjId: tId, act: ['Hechizos'] }).total, ltS = x => labTotal(s, cs, x.tec, x.forma, { pjId: sId, act: ['Hechizos'] }).total;
+  const ltT = x => labTotal(t, ct, x.tec, x.forma, { pjId: tId, act: ['Hechizos'] }).total, ltS = x => labTotal(s, cs, x.tec, x.forma, { pjId: sId, sim: simS(x), act: ['Hechizos'] }).total;
+  const suya = (S.av[eid(sId, a, e)] || {}).apr, SS = sims || (suya && suya.maestro === tId && suya.sims) || [], sabe = conocidosAntes(sId, s, eid(sId, a, e), skey(a, e));
+  const simS = x => simDe(sabe, x, (SS.find(y => tkey(y.n) === tkey(x.n)) || {}).sim);
   const av = [], lin = [], por = new Map();
   L.forEach(x => { const k = tefo(x); por.set(k, (por.get(k) || 0) + numv(x.nivel)); });
   const topeT = Math.max(0, ...L.map(ltT)), suma = L.reduce((n, x) => n + numv(x.nivel), 0);
   L.forEach(x => {
     const lt = ltS(x);
     lin.push(hechTxt(x) + ': Total de Laboratorio de ' + nombre(sId) + ' ' + lt + ', de ' + nombre(tId) + ' ' + ltT(x) + '.');
-    if (numv(x.nivel) > lt) av.push(hechTxt(x) + ': el nivel pasa del Total de Laboratorio de ' + nombre(sId) + ' en ' + tefo(x) + ' (' + lt + ').');
+    if (numv(x.nivel) > lt) av.push(hechTxt(x) + ': el nivel pasa del Total de Laboratorio de ' + nombre(sId) + ' en ' + tefo(x) + ' (' + lt + ').' + (!simS(x) && similares(sabe, x).length ? ' Si «' + similares(sabe, x)[0].n + '» es un hechizo similar, suma +' + magSim(similares(sabe, x)[0]) + '.' : ''));
     if ((s.hechizos || []).some(y => tkey(y.n) === tkey(x.n))) av.push(x.n + ': ' + nombre(sId) + ' ya lo conoce.');
   });
   por.forEach((n, k) => { const x = L.find(y => tefo(y) === k), lt = ltT(x); if (n > lt) av.push('En ' + k + ' suman ' + n + ' niveles y el Total de Laboratorio de ' + nombre(tId) + ' es ' + lt + '.'); });
@@ -160,7 +163,7 @@ function revisaHechizos(tId, sId, a, e, L) {
     vis.append(tarjetaCupo({ titulo: 'Niveles que le enseña', uni: NIV, usa: suma, cabe: topeT, tope: ['Niveles que caben en la estación', 'El Total de Laboratorio más alto de ' + nombre(tId)],
       L: L.map(x => filaHech(x, 'Total de Laboratorio de ' + nombre(sId) + ': ' + ltS(x) + (numv(x.nivel) > ltS(x) ? ', no llega' : ''), numv(x.nivel) > ltS(x))) }));
     const usado = new Map(); L.forEach(x => { const k = clave(x.tec, x.forma); usado.set(k, (usado.get(k) || 0) + numv(x.nivel)); });
-    vis.append(matrizLab(s, cs, sId, { opts: { act: ['Hechizos'] }, usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + nombre(sId) + ' (quien aprende)' }));
+    vis.append(matrizLab(s, cs, sId, { opts: { act: ['Hechizos'] }, sims: new Map([...usado.keys()].map(k => [k, simComun(L.filter(x => clave(x.tec, x.forma) === k).map(simS))])), usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + nombre(sId) + ' (quien aprende)' }));
   }
   return { av: av, lin: lin, vis: vis };
 }
@@ -244,6 +247,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
 
   function drawAprender() {
     const w = d.apr = Object.assign({ maestro: '', hechizos: null }, d.apr || {});
+    if (!Array.isArray(w.sims)) w.sims = [];
     const L = maestros(pjId, a(), e(), origId);
     // the one already chosen stays, even if the class filled up later
     const ops = [['', L.length ? '— Elige al maestro —' : 'Nadie enseña esta estación']].concat(L.filter(m => m.cabe || m.tId === w.maestro).map(m => [m.tId, claseTxt(m)]));
@@ -255,7 +259,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
         const sp = m.ense.hechizos || [];
         if (!Array.isArray(w.hechizos)) w.hechizos = sp.filter(s => !(pj.hechizos || []).some(y => tkey(y.n) === tkey(s.n))).map(s => s.n);
         const elegidos = sp.filter(s => w.hechizos.some(n => tkey(n) === tkey(s.n)));
-        const r = revisaHechizos(m.tId, pjId, a(), e(), elegidos);
+        const r = revisaHechizos(m.tId, pjId, a(), e(), elegidos, w.sims), sabe = conocidosAntes(pjId, pj, origId, skey(a(), e()));
         // besides the spells, exposure: 2 px in the Technique or the Form of one of them (a saved entry keeps its own in the reparto)
         const artes = [...new Set(elegidos.flatMap(s => [artOf(s.tec), artOf(s.forma)]).filter(Boolean))], ajena = hooks.conAventura();
         if (!artes.includes(w.expo)) w.expo = (d.reparto || []).map(x => !x.corr && !x.ind && !x.rut && !x.rgl && artOf(x.r || '')).find(x => artes.includes(x)) || artes[0] || '';
@@ -264,6 +268,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
           : field('Exposición: 2 px en', sel(artes.map(x => [x, x + ' ' + traitLevel(base, x).lv]), w.expo, v => { w.expo = v; upd(); }), 'La Técnica o la Forma de un hechizo que aprende.', 'req');
         res.replaceChildren(...[h('div', { class: 'lab-list' }, sp.map(s => h('label', { class: 'lab-it' }, [h('input', { type: 'checkbox', checked: w.hechizos.some(n => tkey(n) === tkey(s.n)) ? true : null,
           onchange: ev => { w.hechizos = w.hechizos.filter(n => tkey(n) !== tkey(s.n)); if (ev.target.checked) w.hechizos.push(s.n); upd(); } }), h('span', null, h('b', { text: hechTxt(s) }))]))),
+        ...elegidos.map((s, i) => selectorSimilar(sabe, s, (w.sims.find(y => tkey(y.n) === tkey(s.n)) || {}).sim, v => { w.sims = w.sims.filter(y => tkey(y.n) !== tkey(s.n)); if (v) w.sims.push({ n: s.n, sim: v }); upd(); }, 'Hechizo similar a «' + s.n + '» que conoce', i < elegidos.length - 1)),
         r.vis, expo, elegidos.length ? (warn(r.av) || okLine('Aprende ' + elegidos.map(s => s.n).join(', ') + ': pasa' + (elegidos.length > 1 ? 'n' : '') + ' a su ficha' + (skey(a(), e()) < skey(...curSeason()) ? ' al guardar.' : ' al pasar de estación.'))) : fh('Marca los hechizos que aprende.')].filter(Boolean));
         return;
       }
@@ -280,7 +285,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       if (!hooks.conAventura()) hooks.poner(tema, r.raw, null, filas); else hooks.quitar();
       res.replaceChildren(...lin.map(fh), warn(av) || h('span'));
     };
-    box.appendChild(field('Maestro', sel(ops, w.maestro, v => { w.maestro = v; w.hechizos = null; upd(); }), null, 'req'));
+    box.appendChild(field('Maestro', sel(ops, w.maestro, v => { w.maestro = v; w.hechizos = null; w.sims = []; upd(); }), null, 'req'));
     box.appendChild(res);
     upd();
   }
@@ -598,7 +603,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       if (m.ense.que === 'hech') {
         const L = (m.ense.hechizos || []).filter(s => (w.hechizos || []).some(n => tkey(n) === tkey(s.n)));
         if (!L.length) return { error: 'Marca los hechizos que aprende.' };
-        return { out: { apr: { maestro: m.tId, que: 'hech', hechizos: L.map(s => s.n) } }, add: L.filter(s => !(pj.hechizos || []).some(y => tkey(y.n) === tkey(s.n) && y.est !== origId)).map(spellOf) };
+        return { out: { apr: { maestro: m.tId, que: 'hech', hechizos: L.map(s => s.n), sims: (w.sims || []).filter(y => L.some(s => tkey(s.n) === tkey(y.n))) } }, add: L.filter(s => !(pj.hechizos || []).some(y => tkey(y.n) === tkey(s.n) && y.est !== origId)).map(spellOf) };
       }
       return { out: { apr: { maestro: m.tId, que: 'hab', tema: m.ense.tema } }, add: [] };
     }

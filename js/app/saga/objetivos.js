@@ -14,7 +14,7 @@ import { ARTS, artOf, fmt, h } from '../base.js';
 import { avanceEnsenado, avanceLibro, efectosDe, peonesVis } from './virtudesjuego.js';
 import { ABIL_STD, CAT_OF, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, sname, traitLevel } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, skey, sname, traitLevel } from './rules.js';
 import { hechizoTxt } from './proyectos.js';
 import { openXpEditor } from './seasons.js';
 import { destello } from '../efectos.js';
@@ -24,6 +24,7 @@ import { openGenerador } from '../generador.js';
 import { limiteActividad } from './combate.js';
 import { vdSobHab } from '../creation/rules.js';
 import { autoGuardado, restaura } from './autoguardado.js';
+import { conocidosAntes, selectorSimilar, simDe } from './similar.js';
 
 const TIPOS = [
   ['arte', 'Subir un Arte'], ['hab', 'Subir una Habilidad'], ['hechizo', 'Aprender o inventar un hechizo'], ['objeto', 'Crear un objeto encantado'],
@@ -151,21 +152,22 @@ function opciones(pjId, o, a, e) {
     // «Usar esta» opens the season with the spell already there: the library text ticked, or the spell to invent written in
     const x = disenoDe(o), nom = String(o.nombre || (x && x.n) || '').trim().toLowerCase();
     const txt = txList().filter(t => (o.texto ? t._id === o.texto : !!nom && String(t.n || '').toLowerCase() === nom) && !(t.agotado || []).some(n => first(n) === first(pj.nombre)));
-    if (o.via !== 'inventar' && txt.length) txt.forEach(t => add({ tipo: 'Laboratorio: aprender de textos', actividad: 'Aprender «' + t.n + '» de la biblioteca', px: 100, textos: [t._id], porque: 'Hay un texto en la biblioteca (' + (t.autor || 'sin autor') + ', nivel ' + t.nivel + '); la estación se abre con él marcado.' }));
+    if (o.via !== 'inventar' && txt.length) txt.forEach(t => add({ tipo: 'Laboratorio: aprender de textos', actividad: 'Aprender «' + t.n + '» de la biblioteca', px: 100, textos: [t._id], sim: o.sim || '', porque: 'Hay un texto en la biblioteca (' + (t.autor || 'sin autor') + ', nivel ' + t.nivel + '); la estación se abre con él marcado.' }));
     else if (o.via !== 'inventar') add({ tipo: 'Laboratorio: aprender de textos', actividad: 'Aprender «' + (o.nombre || 'el hechizo') + '»', px: 60, porque: 'No hay texto con ese nombre en la biblioteca: hay que conseguirlo o inventarlo.', ok: false });
     if (o.via !== 'aprender') {
       // its Lab Total, the points a season adds and what it carries from the seasons before (the seasons keep the objective's id)
       const niv = numv(o.nivel) || (x ? numv(x.nivel) : 0);
       let porque = 'Su total de laboratorio con la Técnica y la Forma debe llegar al nivel' + (o.nivel ? ' ' + o.nivel : ' del hechizo') + '; si no, se acumula por estaciones.', ok = true;
       if (x && artOf(x.tec) && artOf(x.forma) && niv) {
-        const LT = labTotal(pj, c, x.tec, x.forma, { inventar: true, pjId: pjId, act: ['Hechizos'] }).total, pts = LT - niv;
+        const sim = simDe(conocidosAntes(pjId, pj, null, skey(a, e)), x, o.sim);
+        const LT = labTotal(pj, c, x.tec, x.forma, { inventar: true, sim: sim, pjId: pjId, act: ['Hechizos'] }).total, pts = LT - niv;
         const lleva = Object.values(S.av || {}).filter(y => y && y.pj === pjId && y.lab && y.lab.tipo === 'inventar' && y.lab.proyecto === o.id).reduce((s, y) => s + (numv(y.lab.puntos) || 0), 0);
         const falta = Math.max(0, niv - lleva), est = pts > 0 ? Math.ceil(falta / pts) : 0;
-        porque = 'Proyecto: ' + hechizoTxt(x) + '. Total de Laboratorio ' + LT + (pts > 0 ? ': suma ' + pts + ' puntos por estación' + (lleva ? ' y lleva ' + lleva + ' de ' + niv : '') + (est <= 1 ? '; lo termina en una estación.' : '; le quedan unas ' + est + ' estaciones.') : ': no supera el nivel ' + niv + ', así que todavía no puede inventarlo.');
+        porque = 'Proyecto: ' + hechizoTxt(x) + '. Total de Laboratorio ' + LT + (sim ? ' (con «' + sim.n + '» como hechizo similar)' : '') + (pts > 0 ? ': suma ' + pts + ' puntos por estación' + (lleva ? ' y lleva ' + lleva + ' de ' + niv : '') + (est <= 1 ? '; lo termina en una estación.' : '; le quedan unas ' + est + ' estaciones.') : ': no supera el nivel ' + niv + ', así que todavía no puede inventarlo.');
         ok = pts > 0;
       }
       if (!x || !artOf(x.tec) || !artOf(x.forma)) porque += ' En la estación saldrá ya escrito; falta elegir su Técnica y su Forma (o elegirlo del catálogo en el objetivo).';
-      add({ tipo: 'Laboratorio: inventar un hechizo', actividad: 'Inventar «' + (o.nombre || (x && x.n) || 'el hechizo') + '»', px: 80, porque: porque, ok: ok, proyecto: o.id,
+      add({ tipo: 'Laboratorio: inventar un hechizo', actividad: 'Inventar «' + (o.nombre || (x && x.n) || 'el hechizo') + '»', px: 80, porque: porque, ok: ok, proyecto: o.id, sim: o.sim || '',
         hechizo: Object.assign({ nivel: niv }, x || {}, { n: (x && x.n) || o.nombre || '', nivel: niv || (x ? numv(x.nivel) : 0) }) });
     }
   } else if (o.tipo === 'objeto' || o.tipo === 'familiar') {
@@ -217,7 +219,7 @@ function usa(pjId, o, op, a, e) {
     toast(t.texto);
   }
   // the season's lab panel (labwork.js) opens with the objective's spell: the text to learn it from, or the spell to invent
-  openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota, vis: op.vis || null, proyecto: op.proyecto || null, hechizo: op.hechizo || null, textos: op.textos || null, libro: op.libro || '' });
+  openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota, vis: op.vis || null, proyecto: op.proyecto || null, hechizo: op.hechizo || null, sim: op.sim || '', textos: op.textos || null, libro: op.libro || '' });
 }
 
 async function guarda(pjId, lista, msg) {
@@ -262,7 +264,8 @@ function openObjetivo(pjId, id) {
         h('div', { class: 'fld-row' }, [field('Hechizo', nameI, null, 'req'), field('Nivel', inp(d.nivel, v => { d.nivel = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]),
         field('Cómo', sel([['aprender', 'Aprenderlo de un texto'], ['inventar', 'Inventarlo'], ['', 'Las dos']], d.via, v => { d.via = v; draw(); })),
         texS && d.via !== 'inventar' ? h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Texto de la biblioteca' }), texS]) : null,
-        dz, h('div', { class: 'actions' }, [gen])]));
+        dz, h('div', { class: 'actions' }, [gen]),
+        disenoDe(d) ? selectorSimilar(conocidosAntes(pjId, pj, null, null), disenoDe(d), d.sim, v => { d.sim = v; }) : null]));
     }
     else if (d.tipo === 'vis') box.appendChild(h('div', { class: 'fld-row' }, [field('Arte', sel([['', '—']].concat(ARTS), d.arte, v => { d.arte = v; })), field('Peones', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
     else box.appendChild(field(d.tipo === 'otro' ? 'Qué quiere conseguir' : 'Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: d.tipo === 'familiar' ? 'El familiar' : d.tipo === 'objeto' ? 'El objeto' : d.tipo === 'libro' ? 'Arte o Habilidad del libro (Vim, Teoría Mágica…)' : '' })));
@@ -289,7 +292,7 @@ function openObjetivo(pjId, id) {
   const objetivo = () => {
     const o = { id: d.id, tipo: d.tipo, nombre: String(d.nombre || '').trim(), arte: d.arte || '', meta: numv(d.meta) || 0, nivel: numv(d.nivel) || 0, via: d.via || '', nota: String(d.nota || '').trim(), hecho: !!d.hecho, dif: numv(d.dif) || 0, avance: numv(d.avance) || 0, hist: d.hist || [] };
     // a spell keeps the design chosen or created here (and the library text, if it was chosen from one)
-    if (d.tipo === 'hechizo') { if (d.hechizo) o.hechizo = Object.assign({}, d.hechizo, { n: o.nombre || d.hechizo.n }); if (d.texto) o.texto = d.texto; }
+    if (d.tipo === 'hechizo') { if (d.hechizo) o.hechizo = Object.assign({}, d.hechizo, { n: o.nombre || d.hechizo.n }); if (d.texto) o.texto = d.texto; if (d.sim) o.sim = d.sim; }
     // a project keeps its design while it stays of the same kind
     if (ex && ex.proyecto && ex.tipo === d.tipo) { o.proyecto = true; if (ex.objeto) o.objeto = ex.objeto; if (d.tipo !== 'hechizo' && ex.hechizo) o.hechizo = ex.hechizo; }
     return o;

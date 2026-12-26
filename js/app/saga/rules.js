@@ -399,7 +399,7 @@ const habCanon = n => { const t = String(n || '').replace(/\s*\((?:corrupta|corr
 function habLevel(c, name) { const k = tkey(name), kc = tkey(habCanon(name)), hb = c.hab.find(x => tkey(x.n) === k) || c.hab.find(x => HAB_ALIAS[k] && tkey(x.n) === HAB_ALIAS[k]) || c.hab.find(x => tkey(habCanon(x.n)) === kc); return (hb ? abLvl(hb.xp) : 0) + manaHab(c, name); }
 /* Lab Total (ArM5 p. 102): Technique + Form (with their Puissant Art) + Intelligence + Magic Theory + the covenant's aura.
    From another magus' lab text, Adept Laboratory Student adds 6 and Weak Scholar takes 6; inventing without a text,
-   Creative Block takes 3 (ArM5 p. 73, 52 and 61). mod: what the player adds (lab, familiar, specialty, similar spells…).
+   Creative Block takes 3 (ArM5 p. 73, 52 and 61). mod: what the player adds (lab, familiar, specialty…); sim: the similar spell the magus knows.
    Returns { total, parts: [[label, value]] } */
 const LAB_VD = { aplicado: ['adept-laboratory-student', 'estudiante-aplicado'], malEst: ['weak-scholar', 'mal-estudiante'], bloqueo: ['creative-block', 'bloqueo-creativo'] };
 const hasVd = (pj, keys) => (pj.virtudes || []).concat(pj.defectos || []).some(x => x && (keys.includes(tkey(x.en)) || keys.includes(tkey(x.n))));
@@ -441,6 +441,7 @@ function labTotal(pj, c, tec, forma, o) {
   if (o.ajeno && hasVd(pj, LAB_VD.malEst)) add('Mal estudiante', -6);
   if (o.inventar && hasVd(pj, LAB_VD.bloqueo)) add('Bloqueo Creativo', -3);
   if (o.foco) add('Foco mágico', focoBonus(pj, c, tec, forma));
+  if (o.sim) add('hechizo similar («' + o.sim.n + '»)', Math.ceil(numv(o.sim.nivel) / 5));   // (ArM5 p. 160: similar.js)
   add('Experimentación', numv(o.exp));   // dado simple + riesgo de la experimentación arcana (labwork.js)
   add('otros bonos', numv(o.mod));
   add('Investigación Ininterrumpida', numv(o.cont));   // (nueva regla oficial: actosbase.js)
