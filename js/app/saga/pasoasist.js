@@ -93,4 +93,4 @@ function pEnsena(ctx) {
   return root;
 }
 
-export { ENS_NOTA, LIB_REQ, LIB_SUMMA, LIB_TRACT, openPasoAsist };
+export { ENS_NOTA, LIB_COPIAR, LIB_REQ, LIB_SUMMA, LIB_TRACT, openPasoAsist };

@@ -13,7 +13,7 @@ import { ACT_OCULTOS, ACT_TIPOS, conFuera, otraXp, otrasTxt, S, SEASONS, tkey } 
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { aplicaRutinas, rutDibujo, rutGuarda, rutinaBox, rutLinea, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -29,7 +29,8 @@ import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
 import { panelMaestro, propuestaDe } from './objetivos.js';
 import { daExposicion, dibujo, dibujoDe, fichaDe, grupo, gruposActividad, nombreTipo, pliega, resumenTxt, seguirCon, tarjeta as tarjetaAct } from './elegiractividad.js';
 import { aventurasDe, diasAventura, mesesPerdidos, premioTxt } from './escenas.js';
-import { actividadPanel, extrasOps, preguntaUso, recalcAlumnos, librosFin } from './actividades.js';
+import { actividadPanel, extrasOps, preguntaUso, recalcAlumnos, librosFin, librosHechos } from './actividades.js';
+import { copiaTxt, raizDe } from './copialibro.js';
 import { domaTxt } from './doma.js';
 import { grupoOps, mejorHab, PX_GRUPO, TIPO_GRUPO } from './grupo.js';
 import { limiteActividad } from './combate.js';
@@ -145,10 +146,11 @@ function viewSeasons(slug) {
       if (ent) {
         info.appendChild(h('div', { class: 'xa', text: [ent.tipo, ent.actividad].filter(Boolean).join(' · ') || 'Sin descripción' }));
         if (ent.premio && ent.tipo !== 'Aventura') info.appendChild(h('div', { class: 'xa lab-line', text: 'Aventura «' + ent.premio.n + '»: la experiencia de la estación es la suya.' }));
-        { const L = /^Estudio: (summa|tractatus)$/.test(ent.tipo || '') ? lectoresDe(ent.libro, a, e, p._id) : [];
-          if (L.length) info.appendChild(h('div', { class: 'note warn xa-mal', text: 'El mismo libro lo estudia también ' + L.join(', ') + ' esta estación: un libro solo lo usa un personaje por estación. Uno de los dos tiene que cambiar.' })); }
+        { const L = [...new Set(librosUsados(ent).flatMap(l => lectoresDe(l, a, e, p._id)))];
+          if (L.length) info.appendChild(h('div', { class: 'note warn xa-mal', text: 'El mismo libro lo usa también ' + L.join(', ') + ' esta estación: un libro solo lo usa un personaje por estación. Uno de los dos tiene que cambiar.' })); }
         otrasTxt(ent).forEach(t => info.appendChild(h('div', { class: 'xa lab-line', text: t })));
         if (ent.lab) info.appendChild(h('div', { class: 'xa lab-line', text: labSummary(ent) }));
+        if (copiaTxt(ent)) info.appendChild(h('div', { class: 'xa lab-line', text: copiaTxt(ent) }));
         if (servTxt(ent)) info.appendChild(h('div', { class: 'xa serv-l', text: servTxt(ent) }));
         if (labEnTxt(ent)) info.appendChild(h('div', { class: 'xa lab-line', text: labEnTxt(ent) }));
         if (monTxt(ent)) info.appendChild(h('div', { class: 'xa lab-line', text: monTxt(ent) }));
@@ -352,7 +354,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const d = existing ? clone(existing) : { pj: pjId, anio: anio, est: est, tipo: '', actividad: '', reparto: [], nota: '' };
   if (!existing && pre) { d.tipo = pre.tipo || ''; d.actividad = pre.actividad || ''; d.nota = pre.nota || ''; d.reparto = (pre.reparto || []).map(r => (r.raw != null ? { r: r.r, px: r.px, raw: r.raw } : { r: r.r, px: r.px })); if (pre.vis) d.visEst = { arte: pre.vis.arte, dado: '' }; if (pre.libro) d.libro = pre.libro;
     // («Seguir con…» lo de la última estación: elegiractividad.js)
-    ['dom', 'grupo', 'reg', 'esc', 'obj', 'apr', 'ense', 'ent', 'entr', 'practica', 'hechPrac', 'cond', 'bonoEst', 'serv'].forEach(k => { if (pre[k]) d[k] = pre[k]; }); }
+    ['dom', 'grupo', 'reg', 'esc', 'cop', 'obj', 'apr', 'ense', 'ent', 'entr', 'practica', 'hechPrac', 'cond', 'bonoEst', 'serv'].forEach(k => { if (pre[k]) d[k] = pre[k]; }); }
   if (!Array.isArray(d.otras)) d.otras = [];
   // what the player types: the advancement total; with Affinity the page stores it ×1.5 (and keeps the typed figure as raw).
   // Entries written before this (e.g. from the Excel) already hold the final px and are left as they are.
@@ -519,8 +521,9 @@ function openXpEditor(pjId, anio, est, pre) {
   // (the px of the main activity only go in when the season's experience is its own)
   const ponerFila = (r, px) => { if (ajena()) return {}; const i = d.reparto.findIndex(x => !String(x.r || '').trim()); const row = { r: r, px: px, _in: px, _raw: true }; if (i >= 0) d.reparto[i] = row; else d.reparto.unshift(row); drawRows(); return row; };
   /* un tractatus solo lo lee una vez cada mago (Alianzas, pág. 134): los que ya estudió en otra estación (o por el título en la actividad) */
+  const raizLibro = id => raizDe(id, conFuera('li')[id]);   // (a copy has the same text: copialibro.js)
   const tratadoLeido = x => Object.keys(S.av).some(id => id !== origId && S.av[id].pj === pjId && S.av[id].tipo === 'Estudio: tractatus'
-    && (S.av[id].libro === x._id || (!S.av[id].libro && x.n && String(S.av[id].actividad || '').toLowerCase().includes(String(x.n).toLowerCase()))));
+    && ((S.av[id].libro && raizLibro(S.av[id].libro) === raizLibro(x._id)) || (!S.av[id].libro && x.n && String(S.av[id].actividad || '').toLowerCase().includes(String(x.n).toLowerCase()))));
   let pracPon = null;   // (puts the px of the practice chosen in the reparto)
   let estCalc = null;   // the calculation of the book chosen (after drawing «Estudiar de textos» again)
   /* «Estudiar de textos» is one type in the list; its two buttons choose a summa or a tractatus, and the choice is what is saved
@@ -532,7 +535,7 @@ function openXpEditor(pjId, anio, est, pre) {
     const r = estCalc && estCalc();
     if (r) autoFila(r.b.tema || '', r.px, r.b.n);
   };
-  const ocupadoTxt = L => { const b = conFuera('li')[d.libro] || libroAliado(d.libro); return '«' + ((b && b.n) || 'Ese libro') + '» lo estudia ' + L.join(', ') + ' en ' + sname(d.anio, d.est) + ', y un libro solo lo usa un personaje por estación: elige otro libro u otra estación.'; };
+  const ocupadoTxt = L => { const b = conFuera('li')[d.libro] || libroAliado(d.libro); return '«' + ((b && b.n) || 'Ese libro') + '» lo usa ' + L.join(', ') + ' en ' + sname(d.anio, d.est) + ', y un libro solo lo usa un personaje por estación: elige otro libro u otra estación.'; };
   /* the books of the library that serve this character: the summae that still teach something and the tractatus not read yet */
   const librosDe = () => {
     const todos = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).concat(librosAliados(pjId))
@@ -866,8 +869,6 @@ function openXpEditor(pjId, anio, est, pre) {
     // the type is chosen with the cards (elegiractividad.js); here, its name and what it asks for besides its panels
     ponCab();
     tipoBox.replaceChildren();
-    // the copies that are finished this season: each costs the parchment and ink of a book (a summa copied over several seasons: 0 until the last)
-    if (d.tipo === 'Copiar un libro') tipoBox.append(field('Copias que termina esta estación', inp(d.copias == null ? 1 : d.copias, v => { d.copias = v; }, { type: 'number', min: '0', step: '1', inputmode: 'numeric' }), 'Cada copia termina un libro y cuesta ' + String(LIBRAS_LIBRO).replace('.', ',') + ' libras de pergamino y tinta; una summa que lleva varias estaciones, 0 hasta la última.'));
     fondo();
     ponAventura();
   };
@@ -1094,7 +1095,7 @@ function openXpEditor(pjId, anio, est, pre) {
     const txt = t === 'Exposición' ? (r ? 'Exposición a ' + r : '') : t === 'Práctica' ? (d.practica !== 'hechizo' && r ? 'Practicar ' + r : '')
       : o.apr ? 'Aprender ' + (o.apr.que === 'hech' ? o.apr.hechizos.join(', ') : o.apr.tema) + ' de ' + quien(o.apr.maestro) : o.ense ? 'Enseñar ' + (o.ense.que === 'hech' ? o.ense.hechizos.map(s => s.n).join(', ') : o.ense.tema) + (o.ense.alumno ? ' a ' + quien(o.ense.alumno) : '')
       : o.entr ? 'Entrenarse en ' + o.entr.tema + ' con ' + quien(o.entr.maestro) : o.ent ? 'Entrenar ' + o.ent.tema + (o.ent.alumno ? ' a ' + quien(o.ent.alumno) : '')
-      : o.grupo ? 'Entrenar con «' + o.grupo.n + '»' : o.dom ? domaTxt(o.dom, true) : o.reg ? o.reg.desc : o.esc ? '«' + o.esc.n + '»' : o.obj ? '«' + o.obj.n + '»' : o.ca ? o.ca.con : L && L.tipo === 'ayudar' ? 'Ayudar ' + ayudaTxt(L) : L && L.hechizo ? '«' + L.hechizo.n + '»' : L && L.hechizos ? L.hechizos.join(', ') : L && L.nombre ? L.nombre : '';
+      : o.grupo ? 'Entrenar con «' + o.grupo.n + '»' : o.dom ? domaTxt(o.dom, true) : o.reg ? o.reg.desc : o.esc ? '«' + o.esc.n + '»' : o.cop ? o.cop.libros.map(l => '«' + l.n + '»').join(', ') : o.obj ? '«' + o.obj.n + '»' : o.ca ? o.ca.con : L && L.tipo === 'ayudar' ? 'Ayudar ' + ayudaTxt(L) : L && L.hechizo ? '«' + L.hechizo.n + '»' : L && L.hechizos ? L.hechizos.join(', ') : L && L.nombre ? L.nombre : '';
     if (txt === d.actividad || (!txt && !descAuto)) return;
     d.actividad = txt; actI.value = txt; descAuto = txt;
   }
@@ -1107,7 +1108,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (paso === 2) ponDesc(ac, lw);
     rutDet.hidden = rutina.box.hidden;
     plegadas.forEach(x => x.pon());
-    const lib = contabilidad() === 'ninguna' ? 0 : (librosFin(ac.out) + (d.tipo === 'Copiar un libro' ? numv(d.copias == null ? 1 : d.copias) : 0)) * LIBRAS_LIBRO + (mo.mon && (mo.mon.paga || d.serv) ? numv(mo.mon.libras) : 0);
+    const lib = contabilidad() === 'ninguna' ? 0 : librosHechos(ac.out) * LIBRAS_LIBRO + (mo.mon && (mo.mon.paga || d.serv) ? numv(mo.mon.libras) : 0);
     const res = paso === 1 ? '' : resumenTxt(base, d.reparto.filter(r => String(r.r || '').trim()).map(r => ({ r: r.r, px: effPx(r) })), { lab: lw.lab, act: ac.out, libras: lib,
       vis: d.tipo === 'Estudio: vis' && !d.signif && d.visEst && d.visEst.arte ? { arte: d.visEst.arte, peones: peonesVis(pj, traitLevel(base, d.visEst.arte).lv) } : null });
     if (pieTxt.textContent !== res) pieTxt.textContent = res;
@@ -1168,7 +1169,6 @@ function openXpEditor(pjId, anio, est, pre) {
     }
     if (out.tipo === 'Estudio: vis' && d.signif) out.signif = { n: String(d.signif.n || '').trim(), poder: Math.max(0, Math.round(numv(d.signif.poder))) };
     if (d.corr) out.corr = true;
-    if (out.tipo === 'Copiar un libro') out.copias = Math.max(0, Math.min(99, Math.round(numv(d.copias == null ? 1 : d.copias))));
     rutGuarda(d, out);
     if (existing && existing.origen) out.origen = existing.origen;
     // (a season of a followed experience package keeps its place in the count while it is still that: paquetes.js)
@@ -1222,7 +1222,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (futura && out.mon) out.monPend = true;    // (and a laboratory being set up: montalab.js, montajesPendientes)
     if (futura && out.mej) out.mejPend = true;   // (the laboratory improvement waits too: mejoralab.js, mejoresPendientes)
     // a book, an object, vis or an Arcane Connection that waits for the season to pass: «pend» (estacion.js hands them over, even if the season is skipped)
-    if (futura && (librosFin(out) || (out.reg && out.reg.gasto) || avanceDe(out) || (out.obj && (out.obj.fin || out.obj.gasto)) || out.ca || (out.tipo === 'Estudio: vis' && !out.signif && out.visEst) || (out.lab && out.lab.tipo === 'extraer' && numv(out.lab.peones) > 0))) out.pend = true;
+    if (futura && (librosFin(out) || (out.cop && out.cop.fin) || (out.reg && out.reg.gasto) || avanceDe(out) || (out.obj && (out.obj.fin || out.obj.gasto)) || out.ca || (out.tipo === 'Estudio: vis' && !out.signif && out.visEst) || (out.lab && out.lab.tipo === 'extraer' && numv(out.lab.peones) > 0))) out.pend = true;
     // a finished object or an Arcane Connection: for common use or a secret of its magus? Asked before anything is written
     if (ac.uso) {
       let uso = d.serv ? 'comun' : ac.uso.v;   // (made for a covenant: for its common use)
@@ -1259,9 +1259,9 @@ function openXpEditor(pjId, anio, est, pre) {
       }
       // the parchment and ink of a book that is finished with this entry: one Tesorería movement (changed or removed with the entry; none without accounting)
       { const viejoT = Object.keys(conFuera('tes')).find(k => conFuera('tes')[k].auto === 'libro-' + origId) || Object.keys(conFuera('tes')).find(k => conFuera('tes')[k].auto === 'libro-' + id);
-        const nLib = librosFin(out) + (out.tipo === 'Copiar un libro' ? numv(out.copias) : 0);
+        const nLib = librosHechos(out);
         if (nLib > 0 && contabilidad() !== 'ninguna' && !(out.serv && out.serv.pg)) {
-          tesDoc = stamp(Object.assign({}, viejoT ? conFuera('tes')[viejoT] : {}, { anio: out.anio, est: out.est, concepto: librosFin(out) ? 'Pergamino y tinta de «' + (out.esc || out.reg.libro).n + '»' : 'Pergamino y tinta de ' + (nLib === 1 ? 'una copia' : nLib + ' copias') + ' de libros', libras: -Math.round(nLib * LIBRAS_LIBRO * 100) / 100, cat: 'Materiales de escritura', auto: 'libro-' + id }), !viejoT);
+          tesDoc = stamp(Object.assign({}, viejoT ? conFuera('tes')[viejoT] : {}, { anio: out.anio, est: out.est, concepto: librosFin(out) ? 'Pergamino y tinta de «' + (out.esc || out.reg.libro).n + '»' : 'Pergamino y tinta de ' + (nLib === 1 ? 'una copia' : nLib + ' copias') + ' de ' + (out.cop ? out.cop.libros.map(l => '«' + l.n + '»').join(', ') : 'libros'), libras: -Math.round(nLib * LIBRAS_LIBRO * 100) / 100, cat: 'Materiales de escritura', auto: 'libro-' + id }), !viejoT);
           tesRef = viejoT ? { id: viejoT } : S.db.collection('tesoreria').doc(); b.set('tesoreria/' + tesRef.id, tesDoc);
         } else if (viejoT) { b.delete('tesoreria/' + viejoT); tesBorra = viejoT; } }
       if (existing && id !== origId) b.delete('avance/' + origId);

@@ -10,6 +10,7 @@ import { ACT_OCULTOS, ACT_TIPOS, KEYP } from './state.js';
 import { actoAlcance, actoDe, actoSigue } from './actosregla.js';
 import { libroDeRegla } from './reglasoficiales.js';
 import { ayudaTxt, textosDesc } from './library.js';
+import { copiaTxt } from './copialibro.js';
 import { abLvl, artLvl, clone, entriesOf, labDe, numv, reservaVis, sagaAura, skey, sname, traitLevel } from './rules.js';
 
 const esLab = t => /^Laboratorio|^Traducir textos de laboratorio/.test(t || '');
@@ -83,6 +84,7 @@ function situacion(x) {
     'Laboratorio: mejorar el laboratorio': labDe(x.pjId) ? { hay: '«' + (labDe(x.pjId).n || 'Laboratorio') + '»' } : nInv ? { hay: n_(nInv, 'laboratorio', 'laboratorios') + ' en ' + inv.n } : { no: 'No tiene laboratorio asignado: créalo o elígelo en su pestaña Laboratorio.' },
     'Laboratorio: fijar una Conexión Arcana': { hay: x.serv && x.serv.pg ? 'Gasta un peón de Vim de ' + x.serv.pgN : 'Gasta un peón de Vim; hay ' + Math.max(0, numv(R.Vim)) },
     'Escribir un libro': A.escribe ? {} : { no: 'Hace falta 5 en un Arte o 2 en una Habilidad, y 5 en un idioma.' },
+    'Copiar un libro': A.copia.no ? { no: A.copia.no } : { hay: [A.copia.medias ? n_(A.copia.medias, 'copia', 'copias') + ' a medias' : '', A.copia.n ? n_(A.copia.n, 'libro', 'libros') + ' que puede copiar' : ''].filter(Boolean).join(' · ') },
     'Entrenar en grupo': { hay: A.grupo },
     'Domar una criatura': A.doma.no ? { no: A.doma.no } : { hay: A.doma.txt }
   });
@@ -156,7 +158,7 @@ function seguirCon(x, anio, est) {
     }
   } else if (u.mon ? u.mon.fase === 1 : t === 'Laboratorio: mejorar el laboratorio' || t === 'Laboratorio: extraer vis' || t === 'Laboratorio') p = { reparto: expo, actividad: t === 'Laboratorio' ? u.actividad : '' };
   else if (u.reg) { const y = actoSigue(u); if (y) { p = { reg: y.reg, reparto: actoDe(t).px ? [] : expo }; que = y.que || que; } }
-  else if (t === 'Copiar un libro') p = { actividad: u.actividad || '', reparto: expo };
+  else if (t === 'Copiar un libro') { const c = u.cop; p = { reparto: expo }; if (c && c.proyecto && !c.fin) { p.cop = { modo: c.modo, proyecto: c.proyecto, libros: [{ id: c.libros[0].id, copias: 1 }] }; que = copiaTxt(u); } }
   else if (t === 'Otro') p = { actividad: u.actividad || '' };
   if (!p) return null;
   return { n: 'Seguir con lo de ' + sname(Number(u.anio), Number(u.est)), da: nombreTipo(t), hay: que, pre: Object.assign({ tipo: t }, p) };
@@ -195,6 +197,7 @@ function resumenTxt(base, filas, o) {
   if (a.grupo) out.push('entrena con «' + a.grupo.n + '»');
   if (a.reg) out.push(a.reg.res);
   if (a.esc) out.push(a.esc.fin ? 'termina «' + a.esc.n + '»' : '«' + a.esc.n + '»: ' + a.esc.acumulado + ' de ' + a.esc.total + ' puntos');
+  if (a.cop) { const x = copiaTxt(a); out.push(x.charAt(0).toLowerCase() + x.slice(1)); }
   if (a.obj) { out.push(a.obj.fin ? 'termina «' + a.obj.n + '»' : a.obj.prep ? 'prepara «' + a.obj.n + '»' : '«' + a.obj.n + '»: ' + a.obj.acumulado + ' de ' + a.obj.nivel + ' puntos'); }
   const gasto = Object.assign({}, a.obj && a.obj.gasto, a.reg && a.reg.gasto);
   if (a.ca && a.ca.vis) gasto.Vim = 1;

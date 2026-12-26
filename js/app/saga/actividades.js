@@ -9,6 +9,7 @@
    - Escribir un libro (avance/{id}.esc: {tipo, tema, idioma, nivel, calidad, n, proyecto, puntos, acumulado, total, fin}): una
      summa acumula Comunicación + idioma cada estación hasta su total; un tractatus se escribe en una. El libro terminado entra
      en la biblioteca (libros/esc-{id}).
+   - Copiar un libro (avance/{id}.cop y copias): copialibro.js.
    - Fijar una Conexión Arcana (avance/{id}.ca: {con, obj, vis}): un peón de Vim (vis/ca-{id}) y, terminada la estación, la
      conexión entra en la armería (armeria/ca-{id}): al guardar si la estación ya ha pasado, si no al pasar de estación
      (estacion.js).
@@ -34,6 +35,7 @@ import { MATERIALES, TAMANOS } from '../formamaterial.js';
 import { fymDe, fymSuma, selectorFym } from '../fymselector.js';
 import { domaPanel, TIPO_DOMA } from './doma.js';
 import { grupoPanel, TIPO_GRUPO } from './grupo.js';
+import { copiaPanel, copiasDe, copiasOps, TIPO_COPIA } from './copialibro.js';
 
 const TIPO_CA = 'Laboratorio: fijar una Conexión Arcana';
 const TIPO_OBJ = 'Laboratorio: crear un objeto mágico';
@@ -184,7 +186,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
   const box = h('div', { class: 'lab-box' });
   let tipo = '';
   const a = () => Number(d.anio), e = () => Number(d.est);
-  const doma = domaPanel(d, pj, pjId, base, origId, hooks), grupo = grupoPanel(d, pj, pjId, origId), reglas = actosPanel(d, pj, pjId, base, origId, hooks);   // (reglas: the activities of the new official rules)
+  const doma = domaPanel(d, pj, pjId, base, origId, hooks), grupo = grupoPanel(d, pj, pjId, origId), copia = copiaPanel(d, pj, pjId, base, origId, hooks), reglas = actosPanel(d, pj, pjId, base, origId, hooks);   // (reglas: the activities of the new official rules)
 
   function drawEnsenar() {
     const w = d.ense = Object.assign({ que: 'hab', tema: '', hechizos: [], alumno: '' }, d.ense || {});
@@ -563,7 +565,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
   function draw(t) {
     tipo = t || '';
     box.innerHTML = '';
-    const f = { 'Enseñar': drawEnsenar, 'Aprender': drawAprender, 'Entrenar': drawEntrenar, 'Entrenamiento': drawEntrenamiento, 'Escribir un libro': drawEscribir, [TIPO_CA]: drawConexion, [TIPO_OBJ]: drawObjeto, [TIPO_DOMA]: () => { const n = h('div'); box.appendChild(n); doma.draw(n); }, [TIPO_GRUPO]: () => { const n = h('div'); box.appendChild(n); grupo.draw(n); } }[tipo] || (actoDe(tipo) ? () => { const n = h('div', { class: 'acto' }); box.appendChild(n); reglas.draw(tipo, n); } : null);
+    const f = { 'Enseñar': drawEnsenar, 'Aprender': drawAprender, 'Entrenar': drawEntrenar, 'Entrenamiento': drawEntrenamiento, 'Escribir un libro': drawEscribir, [TIPO_CA]: drawConexion, [TIPO_OBJ]: drawObjeto, [TIPO_DOMA]: () => { const n = h('div'); box.appendChild(n); doma.draw(n); }, [TIPO_COPIA]: () => copia.draw(box), [TIPO_GRUPO]: () => { const n = h('div'); box.appendChild(n); grupo.draw(n); } }[tipo] || (actoDe(tipo) ? () => { const n = h('div', { class: 'acto' }); box.appendChild(n); reglas.draw(tipo, n); } : null);
     box.hidden = !f;
     if (f) f();
   }
@@ -599,6 +601,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     }
     if (tipo === TIPO_DOMA) return doma.collect();
     if (tipo === TIPO_GRUPO) return grupo.collect();
+    if (tipo === TIPO_COPIA) return copia.collect();
     if (actoDe(tipo)) return reglas.collect(tipo);
     if (tipo === 'Escribir un libro') {
       const w = d.esc, r = calcEsc();
@@ -633,7 +636,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     const len = Math.max(0, ...(base.hab || []).filter(x => /^(Idiomas|Lenguas)/.test(x.cat || '')).map(x => habLevel(base, x.n)));
     const puede = ARTS.concat((base.hab || []).filter(x => x.cat !== 'Reputaciones').map(x => x.n)).some(t => P.puedeEscribir(docLevel(base, t), !!artOf(t), len));
     return { maestros: M.map(m => nombre(m.tId) + ', ' + (m.ense.que === 'hech' ? 'hechizos' : m.ense.tema)), maestrosId: M.map(m => m.tId), entrenadores: E.map(m => nombre(m.tId) + ', ' + m.ent.tema), entrenadoresId: E.map(m => m.tId),
-      ensena: T.length ? T.slice(0, 2).map(con).join(', ') + (T.length > 2 ? '…' : '') : esMago(pj) && (pj.hechizos || []).length ? 'hechizos' : '', entrena: N.length ? con(N[0]) : '', escribe: puede, doma: doma.hay(), grupo: grupo.hay(), reglas: reglas.hay() };
+      ensena: T.length ? T.slice(0, 2).map(con).join(', ') + (T.length > 2 ? '…' : '') : esMago(pj) && (pj.hechizos || []).length ? 'hechizos' : '', entrena: N.length ? con(N[0]) : '', escribe: puede, doma: doma.hay(), grupo: grupo.hay(), copia: copia.hay(), reglas: reglas.hay() };
   }
   return { box: box, draw: draw, collect: collect, hay: hay };
 }
@@ -644,6 +647,8 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
 /* a finished book: the one written, or the one a new rule leaves (reg.libro: a translation). And the vis the season takes from the reserve, or puts in it (a negative
    figure: an object melted down): what is taken counts if its covenant pays, and what is put, if it works for it */
 const librosFin = x => (x && ((x.esc && x.esc.fin) || (x.reg && x.reg.libro)) ? 1 : 0);
+/* all the books a season finishes, its copies too: what the treasury pays */
+const librosHechos = x => librosFin(x) + (x ? numv(x.copias) : 0);
 const gastoDe = x => {
   const g = x && ((x.obj && x.obj.gasto) || (x.reg && x.reg.gasto)); if (!g) return null;
   const L = Object.entries(g).filter(([, n]) => (numv(n) > 0 ? !(x.serv && x.serv.pg) : numv(n) < 0 && !(x.serv && x.serv.al)));
@@ -711,6 +716,7 @@ function entregasPendientes(a, e) {
     const docs = [], txt = [], aqui = !(x.serv && x.serv.al), paga = !(x.serv && x.serv.pg);   // (for another covenant, or paid by it: servicio.js)
     let pide = null;   // an object nobody has said of whether it is for common use: asked in the window of the season (estacion.js)
     if (aqui && librosFin(x) && !conFuera('li')['esc-' + k]) { const l = libroDe(pj, k, x); docs.push(['libros', 'li', 'esc-' + k, l]); txt.push('libro «' + (l.n || '') + '»'); }
+    if (aqui) { const L = copiasDe(pj, k, x).filter(([i]) => !conFuera('li')[i]); L.forEach(([i, l]) => docs.push(['libros', 'li', i, l])); if (L.length) txt.push((L.length === 1 ? 'una copia' : L.length + ' copias') + ' de ' + [...new Set(L.map(([, l]) => '«' + l.n + '»'))].join(', ')); }
     if (aqui && x.obj && x.obj.fin && !conFuera('arm')['obj-' + k]) { docs.push(['armeria', 'arm', 'obj-' + k, y => objetoDe(pj, k, y)]); txt.push('objeto «' + (x.obj.n || '') + '»'); if (!x.obj.uso) pide = pj.nombre; }
     if (gastoDe(x) && !conFuera('vis')['obj-' + k]) { docs.push(['vis', 'vis', 'obj-' + k, visObjDe(pj, k, x)]); txt.push(Object.entries(gastoDe(x)).map(([a1, n]) => (n < 0 ? 'saca ' : 'gasta ') + Math.abs(n) + ' de vis de ' + a1).join(', ') + (!x.obj || x.obj.fin ? '' : ' en un objeto')); }
     if (paga && x.ca && x.ca.vis && !conFuera('vis')['ca-' + k]) { docs.push(['vis', 'vis', 'ca-' + k, visCaDe(pj, k, x)]); txt.push('1 peón de Vim de la Conexión Arcana'); }
@@ -748,6 +754,7 @@ function extrasOps(b, pj, oldId, old, id, doc) {
   // (what an entry of a season still to come gives waits until the season passes: pendientesDe… in estacion.js; one already made stays up to date)
   const lista = k => caPasada(doc) || !!(conFuera('li')[k] || conFuera('arm')[k] || conFuera('vis')[k]);
   if (aqui && librosFin(doc) && lista('esc-' + id)) put('libros', 'li', 'esc-' + id, Object.assign({}, conFuera('li')['esc-' + id] || {}, libroDe(pj, id, doc)));
+  copiasOps(pj, oldId, id, doc, aqui, !!doc && caPasada(doc), (k, l) => put('libros', 'li', k, l), k => del('libros', 'li', k));
   if (oldId && (oldId !== id || !(doc && doc.ca && aqui))) { del('armeria', 'arm', 'ca-' + oldId); }
   if (oldId && (oldId !== id || !(doc && doc.ca && doc.ca.vis && paga))) del('vis', 'vis', 'ca-' + oldId);
   if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.fin && aqui))) del('armeria', 'arm', 'obj-' + oldId);
@@ -828,4 +835,4 @@ function recalcAlumnos(b, tIds, a, e, cambios) {
   return local;
 }
 
-export { cambiaUso, claseDeNombre, preguntaUso, USOS, actividadPanel, cierraPend, conexionDe, conexionesPendientes, entregasPendientes, extrasOps, libroDe, librosFin, objetoDe, recalcAlumnos, TIPO_CA, TIPO_OBJ, visCaDe };
+export { cambiaUso, claseDeNombre, preguntaUso, USOS, actividadPanel, cierraPend, conexionDe, conexionesPendientes, entregasPendientes, extrasOps, libroDe, librosFin, librosHechos, objetoDe, recalcAlumnos, TIPO_CA, TIPO_OBJ, visCaDe };

@@ -4053,3 +4053,10 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 .rut-efe { margin: 0; padding-left: 18px; display: grid; gap: 3px; font: 400 15.5px/1.4 var(--f-body); }
 .rut-libro > summary { cursor: pointer; font: 500 13px/1.3 var(--f-ui); color: var(--ink-2); }
 @media (max-width: 700px) { .rut-h { grid-template-columns: repeat(5, minmax(0, 1fr)); } .act-mas.con-foto > summary { flex-wrap: wrap; } }
+/* «Copiar un libro» (saga/copialibro.js) */
+.cop { display: flex; flex-direction: column; gap: 14px; }
+.cop > p { margin: 0; }
+.cop-req { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; font: 400 16px/1.35 var(--f-body); }
+.cop-req .si { color: var(--pos); }
+.cop-req .no { color: var(--gold); font-weight: 600; }
+.cop-n { --g: var(--blood); grid-template-columns: repeat(auto-fill, 64px); }

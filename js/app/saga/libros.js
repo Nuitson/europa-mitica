@@ -276,6 +276,7 @@ function libroDoc(d) {
   if (d.mundano && (r0.tipo === 'Summa' || r0.tipo === 'Tractatus')) r0.mundano = true;
   ['prop', 'agotado'].forEach(k => { const v = String(d[k] == null ? '' : Array.isArray(d[k]) ? d[k].join(', ') : d[k]).trim(); if (v) r0[k] = v; });
   if (d.hoja) r0.hoja = String(d.hoja);
+  if (d.copiaDe) r0.copiaDe = String(d.copiaDe);   // (the book it is a copy of: copialibro.js)
   if (d.img && d.img.id) r0.img = { id: d.img.id };   // the picture of its card (imagenlibro.js)
   return r0;
 }

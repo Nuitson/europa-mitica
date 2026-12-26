@@ -17,7 +17,8 @@ import { contabilidad, LIBRAS_LIBRO } from './seasons.js';
 import { invitadoEn } from './visitas.js';
 import { sagaCov } from './covenant.js';
 import { txList } from './library.js';
-import { conexionDe, libroDe, librosFin, objetoDe } from './actividades.js';
+import { conexionDe, libroDe, librosFin, librosHechos, objetoDe } from './actividades.js';
+import { copiasDe } from './copialibro.js';
 import { actoDe } from './actosregla.js';
 
 const NO_SIRVE = ['Estudio: textos', 'Estudio: summa', 'Estudio: tractatus', 'Estudio: vis', 'Aprender', 'Entrenamiento', 'Práctica', 'Exposición', 'Laboratorio: aprender de textos', 'Laboratorio: descifrar un texto'];
@@ -57,8 +58,8 @@ function visGasto(x) {
 }
 function librasGasto(pj, x) {
   if (contabilidad() === 'ninguna') return [];
-  const out = [], n = librosFin(x) + (x.tipo === 'Copiar un libro' ? numv(x.copias) : 0);
-  if (n > 0) out.push({ n: x.esc || x.reg ? 'Pergamino y tinta de «' + (x.esc || x.reg.libro).n + '» (' + pj.nombre + ')' : 'Pergamino y tinta de ' + (n === 1 ? 'una copia' : n + ' copias') + ' de libros (' + pj.nombre + ')', libras: Math.round(n * LIBRAS_LIBRO * 100) / 100 });
+  const out = [], n = librosHechos(x);
+  if (n > 0) out.push({ n: x.esc || x.reg ? 'Pergamino y tinta de «' + (x.esc || x.reg.libro).n + '» (' + pj.nombre + ')' : 'Pergamino y tinta de ' + (n === 1 ? 'una copia' : n + ' copias') + ' de ' + (x.cop ? x.cop.libros.map(l => '«' + l.n + '»').join(', ') : 'libros') + ' (' + pj.nombre + ')', libras: Math.round(n * LIBRAS_LIBRO * 100) / 100 });
   if (x.mon) out.push({ n: (x.mon.fase === 1 ? 'Equipamiento de «' : 'Resto del equipamiento de «') + x.mon.n + '» (' + pj.nombre + ')', libras: numv(x.mon.libras) });
   return out;
 }
@@ -86,6 +87,11 @@ function dones(pj, id, x) {
     ['n', 'tipo', 'tema', 'nivel', 'calidad', 'autor', 'idioma', 'nota'].forEach(c => { if (l[c] != null && l[c] !== '') o[c] = l[c]; });
     g.libros.push(o); g.txt.push('el libro «' + l.n + '»');
   }
+  copiasDe(pj, id, x).forEach(([, l], i) => {
+    const o = { k: k('c' + i) };
+    ['n', 'tipo', 'tema', 'nivel', 'calidad', 'autor', 'idioma', 'nota'].forEach(c => { if (l[c] != null && l[c] !== '') o[c] = l[c]; });
+    g.libros.push(o); g.txt.push('una copia de «' + l.n + '»');
+  });
   if (x.obj && x.obj.fin) objeto(objetoDe(pj, id, x), 'o');
   if (x.ca && x.ca.con) objeto(conexionDe(pj, id, x), 'c');
   return g.txt.length ? g : null;
