@@ -32,10 +32,10 @@ export const fila = hijos => h('div', { class: 'sob-fila' }, hijos);
 
 /* una sección de la ficha que se pliega: junto a su título, un botón con una flecha «^» (que gira al plegar) deja solo el nombre o enseña todo. Se queda como
    se dejó, en este aparato, por personaje y sección (clave = 'maleficia', 'artes'…); por defecto desplegada.
-   sel: el título, si no es el de una sección (.sh-h) */
-export function plegable(sec, id, clave, sel) {
+   sel: el título, si no es el de una sección (.sh-h); siempre: también en la vista móvil, y se pliega igual al pulsar el título */
+export function plegable(sec, id, clave, sel, siempre) {
   const tit = sec.querySelector(sel || '.sh-h');
-  if (!tit || vmOn()) return sec;   // (la vista móvil pliega por el título: vistamovil.js)
+  if (!tit || (vmOn() && !siempre)) return sec;   // (la vista móvil pliega por el título: vistamovil.js)
   const k = 'ficha:plegada:' + (id || '-') + ':' + clave, nombre = tit.textContent;
   const b = h('button', { type: 'button', class: 'sh-plg', html: '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 8.2 6 4l4 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' });
   const pon = plegada => {
@@ -44,7 +44,9 @@ export function plegable(sec, id, clave, sel) {
     b.setAttribute('aria-label', (plegada ? 'Mostrar ' : 'Ocultar ') + nombre);
     b.title = plegada ? 'Mostrar' : 'Ocultar';
   };
-  b.addEventListener('click', () => { const p = !sec.classList.contains('sh-plegada'); store(k, p ? '1' : null); pon(p); });
+  const cambia = () => { const p = !sec.classList.contains('sh-plegada'); store(k, p ? '1' : null); pon(p); };
+  b.addEventListener('click', cambia);
+  if (siempre) { tit.classList.add('sh-pulsa'); tit.addEventListener('click', cambia); }
   const caja = h('div', { class: 'sh-tit' });
   tit.replaceWith(caja);
   caja.append(tit, b);

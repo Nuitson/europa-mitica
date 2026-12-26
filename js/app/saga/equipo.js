@@ -866,4 +866,4 @@ function equipoDeLibro(texto, armas) {
   return limpio(eq);
 }
 
-export { ARMAS, ESCUDOS, ARMADURAS, basesArs, CAMPOS_ST, claseArs, HABS, stBase, stDe, combate, equipoDe, equipoDeLibro, ropaTxt, viewEquipo };
+export { ARMAS, ESCUDOS, ARMADURAS, basesArs, CAMPOS_ST, claseArs, HABS, stBase, stDe, combate, equipoDe, equipoDeLibro, icoArmaDe, ropaTxt, viewEquipo };

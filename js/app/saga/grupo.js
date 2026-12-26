@@ -11,7 +11,10 @@ import { S, tkey } from './state.js';
 import { field, inp, sel, stamp } from './core.js';
 import { calc, curSeason, entriesOf, esMio, estadoFisico, habCanon, habLevel, multPx, numv, pjCar, sgn, skey, sname, traitLevel } from './rules.js';
 import { efectosDe } from './virtudesjuego.js';
-import { combate, equipoDe, HABS } from './equipo.js';
+import { combate, equipoDe, HABS, icoArmaDe } from './equipo.js';
+import { ICONOS } from './iconos.js';
+import { plegable } from './sobreui.js';
+import { retratoPj } from './imagenes.js';
 import { estres } from './combate.js';
 import { cajaDado, dadosDe, lee } from './crepcomun.js';
 import { domasHasta } from './doma.js';
@@ -103,7 +106,7 @@ function grupoPanel(d, pj, pjId, origId) {
           w.rapido ? h('p', { class: w.rapido.ok ? 'lab-ok' : 'note', text: (w.rapido.txt ? w.rapido.txt + ': ' : '') + (w.rapido.ok ? 'el grupo queda entrenado en ' + String(w.rapido.t).toLowerCase() + '.' : w.rapido.pifia ? 'pifia, esta estación no forma el grupo.' : 'falla, el grupo queda entrenado al terminar la estación.') }) : null].filter(Boolean)));
       }
     }
-    nodos.push(h('details', {}, [h('summary', { text: 'Grupos entrenados (libro básico, pág. 256)' }), fh(R.entrenados[0]), fh('Los PX son los de la práctica (normalmente ' + PX + ') y van a una habilidad de combate: Pelea, Un arma, Arma grande, Arco o Arrojadiza. Con un entrenador, cada uno elige «Entrenarse con un entrenador», y también cuenta para el grupo.')]));
+    nodos.push(h('details', {}, [h('summary', { text: 'Grupos entrenados (libro básico, pág. 256)' }), fh('Son un conjunto de personajes que se han entrenado para luchar juntos. Se considera que un grupo ha sido entrenado para luchar unido si sus componentes han pasado juntos al menos una estación mejorando habilidades de combate, es decir, entrenando a la vez en un mismo sitio (por ejemplo, el pasado verano en el patio de la alianza de los personajes).'), fh('Los PX son los de la práctica (normalmente ' + PX + ') y van a una habilidad de combate: Pelea, Un arma, Arma grande, Arco o Arrojadiza. Con un entrenador, cada uno elige «Entrenarse con un entrenador», y también cuenta para el grupo.')]));
     box.replaceChildren(...nodos);
   }
   function draw(box) {
@@ -137,41 +140,19 @@ function grupoOps(b, doc, apunta) {
 }
 
 /* ------------------------------------------------------------------ «Combate y equipo» */
-/* the text of the book (Ars Magica 5, Holocubierta, págs. 255-256) */
-const R = {
-  grupos: ['Los combates en Ars Magica se producen normalmente entre grupos, no entre individuos, ya que no se puede garantizar que un jugador maneje solo a un personaje. Por tanto, los combatientes pueden dividirse en grupos. Los grupos se crean a propósito de un combate, y pueden contener de uno a seis personajes.',
-    'Todos los miembros de un grupo deben tener puntuaciones similares en las habilidades. Esto significa que ningún Total de Combate puede variar por más de cinco puntos. Es decir, para cada Total de Combate, el mejor miembro del grupo no podrá superar por más de cinco puntos al peor miembro del grupo. Este requisito solo se aplica cuando se crea el grupo; las heridas y otras penalizaciones recibidas durante el combate no fuerzan al grupo a desintegrarse, a menos que el líder o la vanguardia queden incapacitados.',
-    'Todo grupo cuenta con una vanguardia, representada por el personaje que se llevará la peor parte en el combate. Los grupos entrenados también tienen un líder, que puede, o no, ser la misma persona que quien representa la vanguardia. El líder y la vanguardia solo podrán ser sustituidos cuando el grupo no se encuentre combatiendo, aunque para este propósito, cualquier asalto en el que los miembros del grupo no ataquen, ni sean atacados, será suficiente para hacer el intercambio. Este tiempo será también suficiente como para aumentar el número de individuos de un grupo, o para dividirlo.',
-    'Si la vanguardia o el líder son asesinados, o resultan incapacitados, el grupo se fraccionará en individuos. Podrán constituir un nuevo grupo en un asalto, siempre y cuando no estén combatiendo.'],
-  dano: ['Cuando un grupo inflige daño, este se calcula en la secuencia de combate y se inflige tantas veces como combatientes haya en el grupo; cada miembro del grupo golpea una vez. Los golpes se deberán dividir lo más equitativamente posible entre los miembros del grupo enemigo. La vanguardia siempre tendrá que recibir, al menos, tantos golpes como cada uno de los demás miembros del grupo.',
-    'Las penalizaciones por heridas que tenga la vanguardia se aplicarán a las estadísticas del grupo, aunque los demás miembros seguirán aportando su bono (independientemente de las heridas que tengan) hasta que queden incapacitados.'],
-  no: ['Los grupos no entrenados están constituidos por un número de personajes de un mismo bando y con aproximadamente las mismas capacidades marciales. Designa un personaje como la vanguardia. Las estadísticas de combate son las del personaje que asumió ser la vanguardia.'],
-  entrenados: ['Son un conjunto de personajes que se han entrenado para luchar juntos. Se considera que un grupo ha sido entrenado para luchar unido si sus componentes han pasado juntos al menos una estación mejorando habilidades de combate, es decir, entrenando a la vez en un mismo sitio (por ejemplo, el pasado verano en el patio de la alianza de los personajes).',
-    'Un grupo entrenado tiene tanto un líder como una vanguardia. Puede ser, o no, la misma persona. El líder organiza el grupo, mientras que la vanguardia lleva el peso del combate.',
-    'El número máximo de luchadores que puede formar el grupo es igual a la puntuación de Liderazgo del líder. Si el grupo supera ese número, se debe tratar como un grupo no entrenado, como se indica más arriba, ya que el líder se ve incapaz de coordinarlos a todos.',
-    'Las estadísticas de combate del grupo son las mismas que las de la vanguardia.',
-    'Los otros miembros del grupo generan un bono igual a la suma de sus habilidades de combate, limitado a la puntuación de Liderazgo del líder multiplicada por tres. Por lo tanto, si el líder del grupo tiene una puntuación de 3 en Liderazgo, el bono no podrá ser mayor de 9. Este bono puede ser aplicado al Ataque o la Defensa, pero solo a uno de los dos. El grupo puede elegir aplicarlo a uno u otro cada asalto de combate.'],
-  def: ['Uno o más personajes están siendo defendidos por uno o más personajes. Trata a los defensores como un grupo del tipo apropiado. El personaje defendido solo podrá ser herido si los defensores pifian o quedan incapacitados. El caso más frecuente es un magus defendido por uno o dos grogs, conocidos como sus «grogs escudo». El personaje que está siendo defendido no es parte del grupo defensor, y por tanto sus habilidades no tienen por qué equipararse a las de los demás. El grupo defensor podrá seguir llevando a cabo cualquier acción de combate.',
-    'El número de personajes defendidos no puede superar al número de defensores.']
-};
-const reglas = () => h('details', { class: 'gr-reglas' }, [h('summary', { text: 'Reglas de los grupos (libro básico, págs. 255-256)' })].concat(
-  [['Grupos entrenados', R.entrenados], ['Grupos', R.grupos], ['Daño del grupo', R.dano], ['Grupos no entrenados', R.no], ['Defensores', R.def]].flatMap(([t, L]) => [h('h4', { class: 'sh-rub', text: t })].concat(L.map(x => h('p', { text: x })))),
-  [h('p', { class: 'fh', text: 'Texto de «Ars Magica, quinta edición» (Atlas Games; edición española de Holocubierta), licencia CC BY-SA 4.0.' })],
-  reglaOf('lom-lider') || reglaOf('lom-moral') ? [h('p', null, ['Con las nuevas reglas oficiales de «Lords of Men»: ', h('a', { href: '#lords-of-men--e-grupos', text: 'entrenamiento acelerado y mando' }), ' y ', h('a', { href: '#lords-of-men--e-moral', text: 'moral y disciplina' }), '. Sus tiradas están en «Mandar un grupo», al encender «Combate».'])] : []));
-
 const CL = id => 'em:grupo-combate:' + id;
 const leeEst = id => { try { return JSON.parse(sessionStorage.getItem(CL(id))) || {}; } catch (e) { return {}; } };
 const guardaEst = (id, x) => { try { sessionStorage.setItem(CL(id), JSON.stringify(x)); } catch (e) { /* sin memoria: dura lo que la página */ } };
 /* the figures of someone in the group, with the wounds and fatigue apart (mal): of a creature, those of its first attack */
 function cifras(id) {
   const p = Object.assign({ _id: id }, S.pj[id]), f = estadoFisico(p), c = base(id);
-  const o = { id, n: p.nombre, fuera: f.fuera || (f.muerto ? 'Muerto' : ''), mal: numv(f.total) };
+  const o = { id, n: p.nombre, fuera: f.fuera || (f.muerto ? 'Muerto' : ''), mal: numv(f.total), her: numv(f.her) + numv(f.con), fl: f.fl, niv: f.tr.length - 1 };
   if (p.tipo === 'Criatura') {
     const k = p.criatura || {}, a = (k.ataques || [])[0] || {}, hab = (k.habilidades || []).find(x => tkey(habCanon(x.n)) === 'pelea');
-    return Object.assign(o, { ini: numv(a.ini), ata: numv(a.ata), def: numv(a.def), dan: numv(a.dan), agu: numv(k.aguante), hab: hab ? numv(hab.v) : 0, arma: a.n || 'sin ataques' });
+    return Object.assign(o, { ini: numv(a.ini), ata: numv(a.ata), def: numv(a.def), dan: numv(a.dan), agu: numv(k.aguante), hab: hab ? numv(hab.v) : 0, arma: a.n || 'sin ataques', ico: 'lobo' });
   }
   const cb = combate(p, c, equipoDe(p)), m = cb.mano;
-  return Object.assign(o, { ini: m.ini, ata: numv(m.ata), def: m.def, dan: numv(m.dan), agu: cb.soak, hab: numv(m.hab), arma: m.w.n || m.w.t });
+  return Object.assign(o, { ini: m.ini, ata: numv(m.ata), def: m.def, dan: numv(m.dan), agu: cb.soak, hab: numv(m.hab), arma: m.w.n || m.w.t, ico: m.w.natural ? 'pelea' : icoArmaDe(m.w) });
 }
 /* the groups it can fight in: the trained ones and its tamed animals that have a sheet */
 function opciones(id) {
@@ -197,35 +178,71 @@ function cuenta(id) {
 /* for the combat moves (modocombate.js): what the group adds when this character is its vanguard: { a: 'ata' | 'def', v } or null */
 const bonoDeGrupo = id => { const x = id && S.pj[id] ? cuenta(id) : null; return x && x.a && x.vang === id && x.bono ? { a: x.a, v: x.bono } : null; };
 
+const icono = (k, cls) => { const s = h('span', { class: cls, 'aria-hidden': 'true' }); s.innerHTML = ICONOS[k] || ''; return s; };
+/* the figure of someone with its malus, as it counts */
+const vale = (c, k) => c[k] + (/ini|ata|def/.test(k) ? c.mal : 0);
+
+/* the group as a party of a game: the formation (front, line and reserve; each one is dragged, or pressed and moved with its buttons), the totals as in
+   the single combat, and the formulas with their figures */
 function grupoCombate(id, alCambiar) {
   const box = h('section', { class: 'eq-sec gr-caja', 'aria-labelledby': 'gr-h' });
-  function pinta() {
-    const x = cuenta(id), cab = h('h3', { id: 'gr-h', class: 'sh-h', text: 'Grupo entrenado' });
-    if (!x) { box.replaceChildren(cab, h('p', { class: 'note', text: S.pj[id].tipo === 'Criatura' ? 'No forma parte de ningún grupo entrenado.' : 'Todavía no ha entrenado con ningún grupo. Se forma pasando una estación juntos: en sus estaciones, «Entrenar en grupo».' }), reglas()); return; }
-    const pon = o => { guardaEst(id, Object.assign({ g: x.g.k, no: x.no, lider: x.lider, vang: x.vang, a: x.a }, o)); pinta(); if (alCambiar) alCambiar(); };
-    const N = [cab];
-    N.push(x.ops.length > 1 ? field('Grupo', sel(x.ops.map(o => [o.k, o.n]), x.g.k, v => { guardaEst(id, { g: v }); pinta(); if (alCambiar) alCambiar(); })) : h('p', null, h('b', { text: '«' + x.g.n + '»' })), fh(x.g.txt));
-    N.push(h('div', { class: 'tw' }, h('table', { class: 'gr-tabla' }, [h('thead', null, h('tr', null, ['Lucha', 'Quién', 'Arma y habilidad', 'Ini', 'Ata', 'Def', 'Daño', 'Absorción'].map(t => h('th', { scope: 'col', text: t })))),
-      h('tbody', null, x.C.map(c => h('tr', { class: c.id === x.vang ? 'on' : null }, [h('td', null, h('input', { type: 'checkbox', 'aria-label': 'Lucha ' + c.n, disabled: c.fuera ? true : null, checked: x.van.includes(c) ? true : null, onchange: ev => pon({ no: ev.target.checked ? x.no.filter(z => z !== c.id) : x.no.concat(c.id) }) })),
-        h('th', { scope: 'row' }, [h('a', { href: '#pj--' + c.id + '--equipo', text: c.n }), h('small', { text: ' ' + [c.id === x.lider ? 'líder' : '', c.id === x.vang ? 'vanguardia' : '', c.fuera].filter(Boolean).join(', ') })]),
-        h('td', { text: c.arma + ' ' + c.hab })].concat(['ini', 'ata', 'def', 'dan', 'agu'].map(k => h('td', { class: 'num', text: sgn(c[k] + (/ini|ata|def/.test(k) ? c.mal : 0)) }))))))])));
-    if (x.van.length < 2) N.push(h('p', { class: 'note', text: 'Marca al menos a dos para luchar en grupo.' }));
-    else {
-      const op = L => L.map(c => [c.id, c.n]);
-      N.push(h('div', { class: 'fld-row' }, [field('Vanguardia', sel(op(x.van), x.vang, v => pon({ vang: v }))), x.g.animales ? null : field('Líder', sel(x.van.map(c => [c.id, c.n + ' · Liderazgo ' + lid(c.id)]), x.lider, v => pon({ lider: v }))),
-        field('Bono del grupo este asalto', sel([['', 'Sin aplicar'], ['ata', 'Al Ataque'], ['def', 'A la Defensa']], x.a, v => pon({ a: v })))].filter(Boolean)));
-      const v = x.v, T = k => v[k] + (/ini|ata|def/.test(k) ? v.mal : 0) + (x.a === k ? x.bono : 0), habMando = x.g.animales ? 'Manejo de animales' : 'Liderazgo';
-      N.push(h('p', { class: 'lab-ok gr-total', 'aria-live': 'polite' }, [h('b', { text: 'El grupo lucha con las cifras de ' + v.n + ': ' }), 'Iniciativa ' + sgn(T('ini')) + ', Ataque ' + sgn(T('ata')) + ', Defensa ' + sgn(T('def')) + ', Daño ' + sgn(T('dan')) + ', Absorción ' + sgn(T('agu')) + (x.bono ? '. Bono del grupo: +' + x.bono + (x.a ? ', ya sumado ' + (x.a === 'ata' ? 'al Ataque' : 'a la Defensa') : ', al Ataque o a la Defensa') : '') + '. Si acierta, su daño se aplica ' + x.dentro.length + ' veces.']));
-      if (x.cabe) N.push(fh('Bono: las habilidades de combate de los demás suman ' + x.suma + '; como máximo, 3 × ' + habMando + ' ' + x.L + ' = ' + 3 * x.L + '.'));
-      const av = [];
-      if (!x.cabe) av.push(habMando + ' ' + x.L + ' coordina hasta ' + x.L + ' y luchan ' + x.n + ': cuentan como un grupo no entrenado, sin bono.');
-      if (x.dentro.length > 6) av.push('Un grupo tiene seis personajes como mucho.');
-      if (x.dif > 5) av.push('Sus Totales de Combate se llevan hasta ' + x.dif + ' puntos, y para formar un grupo no pueden pasar de cinco. Desmarca a quien se aleje o cambia de arma.');
-      if (x.fuera) av.push(nombre(id) + ' los manda, pero sus totales se alejan más de cinco puntos: no cuenta como uno más del grupo.');
-      if (av.length) N.push(h('ul', { class: 'lab-warn' }, av.map(t => h('li', { text: t }))));
-    }
-    N.push(reglas());
+  let sel1 = '';   // the one pressed
+  function pinta(foco) {
+    const x = cuenta(id), cab = h('h3', { id: 'gr-h', class: 'sh-h', text: x ? x.g.n : 'Grupo entrenado' });
+    if (!x) { box.replaceChildren(cab, h('p', { class: 'note', text: S.pj[id].tipo === 'Criatura' ? 'Sin grupo.' : 'Sin grupo. Se forma en una estación, con «Entrenar en grupo».' })); return; }
+    const pon = o => { guardaEst(id, Object.assign({ g: x.g.k, no: x.no, lider: x.st.g === x.g.k ? x.st.lider : '', vang: x.vang, a: x.a }, o)); pinta(true); if (alCambiar) alCambiar(); };
+    const mando = x.g.animales ? 'Manejo de animales' : 'Liderazgo', dentro = c => x.van.includes(c), otro = z => (x.van.find(c => c.id !== z) || {}).id;
+    // where someone goes: van (the front), fila (the line) or res (the reserve)
+    const mueve = (z, a) => {
+      const c = x.C.find(y => y.id === z);
+      if (!c || c.fuera) return;
+      sel1 = z;
+      const no = x.no.filter(y => y !== z);
+      if (a === 'van') pon({ no, vang: z });
+      else if (a === 'fila') pon({ no, vang: x.vang === z ? otro(z) || z : x.vang });
+      else pon({ no: no.concat(z), vang: x.vang === z ? otro(z) || '' : x.vang });
+    };
+    if (!x.C.some(c => c.id === sel1)) sel1 = x.vang || x.C[0].id;
+    const carta = c => h('button', { type: 'button', class: 'fm-u' + (c.id === x.vang ? ' van' : '') + (c.fuera ? ' ko' : ''), 'data-id': c.id, 'aria-pressed': c.id === sel1 ? 'true' : 'false', draggable: c.fuera ? null : 'true',
+      'aria-label': [c.n, c.id === x.vang ? 'vanguardia' : '', c.id === x.lider ? 'líder' : '', dentro(c) ? '' : 'en la reserva', c.fuera, 'Ataque ' + sgn(vale(c, 'ata')), 'Defensa ' + sgn(vale(c, 'def'))].filter(Boolean).join(', '),
+      onclick: () => { sel1 = c.id; pinta(true); }, ondragstart: ev => { ev.dataTransfer.setData('text/plain', c.id); ev.dataTransfer.effectAllowed = 'move'; } }, [
+      h('span', { class: 'fm-cara' }, [retratoPj(S.pj[c.id], 'fm-img'), c.id === x.lider ? icono('corona', 'fm-ins lider') : null, icono(c.ico, 'fm-ins arma'), c.her ? h('span', { class: 'fm-her', text: '−' + Math.abs(c.her) }) : null]),
+      h('b', { text: c.n }),
+      h('span', { class: 'fm-en', title: 'Fatiga: ' + c.fl + ' de ' + c.niv }, Array.from({ length: c.niv }, (_, i) => h('i', { class: i < c.niv - c.fl ? 'on' : null }))),
+      h('span', { class: 'fm-cif' }, c.fuera ? [h('em', { text: c.fuera.split(':')[0] })] : [icono('espada', 'fm-m'), sgn(vale(c, 'ata')), icono('escudo', 'fm-m'), sgn(vale(c, 'def'))])]);
+    const zona = (k, titulo, L, huecos) => {
+      const z = h('div', { class: 'fm-zona fm-' + k }, [h('span', { class: 'fm-rot', text: titulo }), h('div', { class: 'fm-sitio' }, L.map(carta).concat(Array.from({ length: huecos }, () => h('span', { class: 'fm-hueco', 'aria-hidden': 'true' }))))]);
+      z.addEventListener('dragover', ev => { ev.preventDefault(); z.classList.add('encima'); });
+      z.addEventListener('dragleave', ev => { if (!z.contains(ev.relatedTarget)) z.classList.remove('encima'); });
+      z.addEventListener('drop', ev => { ev.preventDefault(); z.classList.remove('encima'); mueve(ev.dataTransfer.getData('text/plain'), k); });
+      return z;
+    };
+    const fila = x.van.filter(c => c.id !== x.vang), res = x.C.filter(c => !dentro(c)), tope = Math.min(6, x.L), N = [cab];
+    if (x.ops.length > 1) N.push(field('Grupo', sel(x.ops.map(o => [o.k, o.n]), x.g.k, v => { guardaEst(id, { g: v }); sel1 = ''; pinta(); if (alCambiar) alCambiar(); })));
+    // who fits: one mark for each fighter the leader can command
+    N.push(h('div', { class: 'fm-mando' + (x.cabe ? '' : ' mal') }, [icono('corona', 'fm-m'), h('span', { text: mando }), h('span', { class: 'fm-pips', 'aria-hidden': 'true' }, Array.from({ length: Math.max(x.L, x.n) }, (_, i) => h('i', { class: i < x.n ? (i < x.L ? 'on' : 'de-mas') : null }))), h('b', { text: x.n + ' / ' + x.L })]));
+    N.push(h('div', { class: 'fm-campo' }, [zona('van', 'Vanguardia', x.v ? [x.v] : [], x.v ? 0 : 1), zona('fila', 'Formación', fila, Math.max(fila.length ? 0 : 1, Math.min(5, tope - 1 - fila.length))), zona('res', 'Reserva', res, res.length ? 0 : 1)]));
+    // the one pressed: its figures and where it can go
+    const c = x.C.find(y => y.id === sel1), b = (t, k, fn) => h('button', { type: 'button', class: 'btn ghost', onclick: fn }, [icono(k, 'fm-m'), t]);
+    N.push(h('div', { class: 'fm-ficha' }, [h('div', { class: 'fm-quien' }, [h('b', { text: c.n }), h('span', { text: c.arma + ' ' + c.hab })]),
+      h('div', { class: 'fm-nums' }, [['Ini', 'ini'], ['Ata', 'ata'], ['Def', 'def'], ['Daño', 'dan'], ['Abs', 'agu']].map(([l, k]) => h('span', { class: c.mal && /ini|ata|def/.test(k) ? 'neg' : null }, [h('i', { text: l }), h('b', { text: sgn(vale(c, k)) })]))),
+      h('div', { class: 'fm-ord' }, [c.fuera || c.id === x.vang ? null : b('Vanguardia', 'escudo', () => mueve(c.id, 'van')), c.fuera || (dentro(c) && c.id !== x.vang) || (c.id === x.vang && !fila.length) ? null : b('Formación', 'personas', () => mueve(c.id, 'fila')),
+        x.g.animales || !dentro(c) || c.id === x.lider ? null : b('Líder (' + lid(c.id) + ')', 'corona', () => pon({ lider: c.id })), dentro(c) ? b('Reserva', 'tienda', () => mueve(c.id, 'res')) : null,
+        c.id === id ? null : h('a', { class: 'btn ghost', href: '#pj--' + c.id + '--equipo' }, 'Ficha')].filter(Boolean))]));
+    if (x.van.length < 2) { N.push(h('p', { class: 'note', text: 'Faltan luchadores: mínimo 2.' })); box.replaceChildren(...N); return; }
+    // the totals of the group, as those of the single combat
+    const v = x.v, T = k => vale(v, k) + (x.a === k ? x.bono : 0), golpes = x.dentro.length;
+    const st = (l, val, s, cls, extra) => h('div', { class: 'eq-stat' + (cls ? ' ' + cls : '') }, [h('span', { text: l }), h('b', { text: val }), h('small', { text: s }), extra || null]);
+    const con = (k, l) => st(l, sgn(T(k)), 'Vanguardia ' + sgn(vale(v, k)) + (x.a === k && x.bono ? ' · grupo +' + x.bono : ''), x.a === k && x.bono ? 'fm-on' : v.mal ? 'neg' : '',
+      x.bono ? h('button', { type: 'button', class: 'btn ghost eq-esf-b', 'data-b': k, 'aria-pressed': x.a === k ? 'true' : 'false', onclick: () => { pon({ a: x.a === k ? '' : k }); const y = box.querySelector('[data-b="' + k + '"]'); if (y) y.focus(); } }, 'Bono +' + x.bono) : null);
+    N.push(h('div', { class: 'eq-statblock fm-tot', role: 'group', 'aria-label': 'Totales del grupo' }, [st('Iniciativa', sgn(T('ini')), 'Vanguardia', v.mal ? 'neg' : ''), con('ata', 'Ataque'), con('def', 'Defensa'),
+      st('Daño', sgn(T('dan')) + ' ×' + golpes, golpes + ' golpes'), st('Absorción', sgn(T('agu')), 'Vanguardia'), st('Bono', x.cabe ? '+' + x.bono : '—', x.cabe ? 'mín(' + x.suma + ', 3 × ' + x.L + ')' : mando + ' ' + x.L + ' < ' + x.n, x.cabe ? '' : 'neg')]));
+    const F = [['Luchadores', '≤ ' + mando + ' y ≤ 6', x.n + ' ≤ ' + tope, x.cabe && x.dentro.length <= 6], ['Bono', 'mín(suma de habilidades de los demás, 3 × ' + mando + ')', 'mín(' + x.suma + ', ' + 3 * x.L + ') = ' + (x.cabe ? '+' + x.bono : 0), x.cabe],
+      ['Ataque o Defensa', 'vanguardia + bono, a uno de los dos cada asalto', ['ata', 'def'].map(k => sgn(vale(v, k)) + ' + ' + x.bono + ' = ' + sgn(vale(v, k) + x.bono)).join(' o ')], ['Daño', '(Ventaja + Daño − Absorción rival) × luchadores', '(Ventaja ' + sgn(v.dan).replace(/^([+−-])/, '$1 ') + ' − Abs) × ' + golpes],
+      ['Diferencia de totales', '≤ 5', x.dif + ' ≤ 5', x.dif <= 5], ['Defendidos', '≤ defensores', '≤ ' + golpes]];
+    N.push(plegable(h('div', { class: 'mc-g fm-plg' }, [h('h4', { class: 'sh-rub', text: 'Fórmulas' }), h('dl', { class: 'fm-form' }, F.map(([n, f, r, ok]) => h('div', { class: ok === false ? 'mal' : null }, [h('dt', { text: n }), h('dd', { text: f }), h('dd', { class: 'fm-r' }, [r, ok == null ? null : h('span', { 'aria-label': ok ? 'se cumple' : 'no se cumple', text: ok ? ' ✓' : ' ✗' })])])))]), id, 'grupo-formulas', '.sh-rub', true));
     box.replaceChildren(...N);
+    if (foco) { const y = box.querySelector('.fm-u[aria-pressed="true"]'); if (y) y.focus({ preventScroll: true }); }
   }
   pinta();
   return box;

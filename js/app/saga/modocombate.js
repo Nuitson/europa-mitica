@@ -12,6 +12,7 @@ import { cajaDado, dadosDe, dadosVerdad, lee, num } from './crepcomun.js';
 import { ICONOS } from './iconos.js';
 import { fichaRegla, reglaOf } from './reglasoficiales.js';
 import { bonoDeGrupo } from './grupo.js';
+import { plegable } from './sobreui.js';
 
 /* ------------------------------------------------------------------ la casilla */
 const CLAVE = id => 'em:modo-combate:' + id;
@@ -30,7 +31,7 @@ const CON = { ligera: ['Ligera', -1, 'un cuarto de hora', 10], media: ['Media', 
 const HERIDA = { ligera: 'una herida ligera', media: 'una herida media', incapacitado: 'una herida que incapacita' };
 const listaCon = pj => (pj && Array.isArray(pj.contusiones) ? pj.contusiones : []).filter(x => x && CON[x.n]);
 function contusionesSec(id, can, soak, tam) {
-  const box = h('div', { class: 'mc-con' }), F = { med: 0, d: '' }, out = h('p', { class: 'note', 'aria-live': 'polite' });
+  const box = h('div', { class: 'mc-g mc-con' }), F = { med: 0, d: '' }, out = h('p', { class: 'note', 'aria-live': 'polite' });
   const guarda = (L, mas) => { saveHurt(id, Object.assign({ contusiones: L }, mas || {})); pinta(); };
   const anade = n => { guarda(listaCon(S.pj[id]).concat([{ n: n }])); toast('Contusión ' + CON[n][0].toLowerCase() + ' anotada.'); };
   const recupera = i => {
@@ -62,7 +63,7 @@ function contusionesSec(id, can, soak, tam) {
     } }, 'Anotar contusión')]),
     h('div', { class: 'fld-row' }, [num('Medicina o Cirugía de quien lo atiende y ayuda mágica', 0, v => { F.med = numv(v); }).el, cajaDado(F, 'd', 'Tu dado de recuperación (opcional)', 'p. ej. 7')]), out);
   }
-  return box;
+  return plegable(box, id, 'contusiones', '.sh-rub', true);
 }
 
 /* ------------------------------------------------------------------ los movimientos */
@@ -98,7 +99,7 @@ function movimientos(x) {
   { const libre = des || nat || /porra|garrote|clava|bast[oó]n|club|staff|cudgel/i.test(w.t || ''), con = of('lom-contusiones');
     if (!proy) add({ k: 'ref', g: 'ata', n: 'Refriega (sin matar)', ico: 'pelea', regla: con ? 'lom-contusiones' : '', tl: 'Ataque', partes: pAta.concat(libre ? [] : [['golpear con cuidado', -3]]), esf: 'si', hab: habM, sit: 'ata', contra: 'Defensa', noletal: true, dan: libre || con ? (nat ? dPel : m.dan) : m.dan - numv(w.dan),
       txt: (libre ? '' : 'Con un arma de verdad resta 3 al Ataque' + (con ? '. ' : ' y su Daño no cuenta. ')) + (con ? 'El daño que pase de su Aguante deja una contusión de esa gravedad en lugar de una herida.' : 'En lugar de la herida: ligera, 1 nivel de Fatiga; media, 2; grave, 2 y una herida ligera; si incapacita, 3 y una ligera; mortal, 5 y una media.') }); }
-  add({ k: 'grupo', g: 'ata', n: 'Romper un grupo', ico: 'hacha', tl: 'Ataque', partes: pAta, esf: 'si', hab: habM, contra: 'Defensa', vent: 0, no: proy ? 'Solo cuerpo a cuerpo.' : '', txt: 'Con dos o más grupos contra uno solo. Con Ventaja 0 o más, en vez de hacer daño divides al grupo defensor en partes iguales.' });
+  add({ k: 'grupo', g: 'ata', n: 'Romper un grupo', ico: 'hacha', tl: 'Ataque', partes: pAta, esf: 'si', hab: habM, contra: 'Defensa', vent: 0, no: proy ? 'Solo cuerpo a cuerpo.' : '', txt: 'Ataque − Defensa ≥ 0: sin daño, el grupo rival se parte en partes iguales. Dos grupos o más contra uno.' });
 
   // maniobras
   const manos = !des && !nat && !w.natural ? ' Es un ataque con Pelea: hace falta tener las manos libres.' : '';
@@ -163,14 +164,14 @@ function movimientos(x) {
 
   // mandar un grupo: tira el líder
   const lid = H('Liderazgo'), man = (k, n, fds, bien, mal, txt, o) => add(Object.assign({ k: k, g: 'gru', n: n, ico: 'pergamino', regla: 'lom-moral', tl: 'Mando', partes: [['Pre', car('Presencia')], ['Liderazgo', lid]], fds: fds, bien: bien, mal: mal, txt: txt }, o || {}));
-  if (of('lom-lider')) man('entrenar', 'Entrenar deprisa a un grupo', ENTRENA, 'el grupo queda entrenado en ese tiempo.', 'el grupo no estará entrenado hasta el final de la estación; con una pifia, la estación se pierde.', 'Un grupo tarda una estación en aprender a luchar unido. Un buen líder puede acortarla; la experiencia se gana igual al final. En combate, dar órdenes no gasta la acción del líder, y si él hace otra cosa que atacar no cuenta para el bono del grupo.',
+  if (of('lom-lider')) man('entrenar', 'Entrenar deprisa a un grupo', ENTRENA, 'el grupo queda entrenado en ese tiempo.', 'el grupo no estará entrenado hasta el final de la estación; con una pifia, la estación se pierde.', 'Comunicación + Liderazgo + dado ≥ Dificultad.',
     { regla: 'lom-lider', tl: 'Entrenamiento', partes: [['Com', car('Comunicación')], ['Liderazgo', lid]] });
   if (of('lom-moral')) {
-    man('disciplina', 'Disciplina', DISCIPLINA, 'el grupo mantiene la formación.', 'el grupo queda desordenado.', 'Cuando el grupo se ve tentado de romper la formación. Es una reacción. Un grupo entrenado y desordenado lucha como uno sin entrenar; en uno sin entrenar y desordenado, solo la mitad de los ataques puede acertar.', { rasgo: 'El Leal más bajo del grupo, si todos lo tienen positivo' });
-    man('moral', 'Moral', MORAL, 'el grupo aguanta.', 'el grupo queda desordenado; si ya lo estaba, se desbanda y huye.', 'Cuando las cosas van mal en el campo de batalla. Es una reacción. Un grupo sin líder falla siempre.', { rasgo: 'El Valiente más bajo del grupo, si todos lo tienen positivo' });
-    man('reagrupar', 'Reagrupar', REAGRUPA, 'un grupo desbandado pasa a desordenado, y uno desordenado se recompone.', 'el grupo sigue igual.', 'Gasta la acción del líder. Una baja es quien tiene una herida media o peor, o no puede luchar.', { fdMas: BAJAS });
-    man('vanguardia', 'Cambiar la vanguardia', null, 'el grupo pasa a tirar con las cifras de la nueva vanguardia.', 'el grupo sigue sin vanguardia: no puede atacar.', 'Cuando cae la vanguardia del grupo. Si el grupo pasa un asalto sin atacar ni defenderse, se cambia sin tirar.', { fd: 9 });
-    man('tomarmando', 'Tomar el mando', null, 'es el nuevo líder; si lo logran varios, el del total más alto.', 'el grupo sigue sin líder y falla sus tiradas de Moral y Disciplina.', 'Cuando el grupo se queda sin líder. Si pasa un asalto sin luchar, el nuevo líder toma el mando sin tirar.', { fd: 9 });
+    man('disciplina', 'Disciplina', DISCIPLINA, 'el grupo mantiene la formación.', 'el grupo queda desordenado.', 'Presencia + Liderazgo + Leal + dado ≥ Dificultad. Reacción.', { rasgo: 'Leal más bajo del grupo' });
+    man('moral', 'Moral', MORAL, 'el grupo aguanta.', 'el grupo queda desordenado; si ya lo estaba, se desbanda y huye.', 'Presencia + Liderazgo + Valiente + dado ≥ Dificultad. Reacción.', { rasgo: 'Valiente más bajo del grupo' });
+    man('reagrupar', 'Reagrupar', REAGRUPA, 'un grupo desbandado pasa a desordenado, y uno desordenado se recompone.', 'el grupo sigue igual.', 'Presencia + Liderazgo + dado ≥ Dificultad + bajas. Gasta la acción. Baja: herida media o peor.', { fdMas: BAJAS });
+    man('vanguardia', 'Cambiar la vanguardia', null, 'el grupo pasa a tirar con las cifras de la nueva vanguardia.', 'el grupo sigue sin vanguardia: no puede atacar.', 'Presencia + Liderazgo + dado ≥ 9. Sin tirada tras un asalto sin luchar.', { fd: 9 });
+    man('tomarmando', 'Tomar el mando', null, 'es el nuevo líder; si lo logran varios, el del total más alto.', 'el grupo sigue sin líder y falla sus tiradas de Moral y Disciplina.', 'Presencia + Liderazgo + dado ≥ 9. Sin tirada tras un asalto sin luchar.', { fd: 9 });
   }
 
   // magia
@@ -334,8 +335,10 @@ export function panelCombate(x) {
   GRUPOS.forEach(([g, t]) => {
     const M = L.filter(m => m.g === g);
     if (!M.length) return;
-    sec.appendChild(h('h4', { class: 'sh-rub', text: t }));
-    sec.appendChild(h('ul', { class: 'mc-grid' }, M.map(m => {
+    // (each group folds away on its own, on a phone too, and stays as it was left)
+    const caja = h('div', { class: 'mc-g' }, h('h4', { class: 'sh-rub', text: t }));
+    sec.appendChild(plegable(caja, x.id, 'mov-' + g, '.sh-rub', true));
+    caja.appendChild(h('ul', { class: 'mc-grid' }, M.map(m => {
       const ico = h('span', { class: 'eq-ico', 'aria-hidden': 'true' }); ico.innerHTML = ICONOS[m.ico] || '';
       const sub = [m.vent != null ? 'Ventaja ' + m.vent : '', m.esf === 'fijo' ? 'gasta Fatiga' : '', m.no || ''].filter(Boolean).join(' · ');
       return h('li', null, h('button', { type: 'button', class: 'mc-m' + (m.sin ? ' sin' : ''), disabled: m.no ? true : null, title: m.no || null, onclick: () => abre(m, x) }, [ico, h('span', { class: 'mc-n' }, [h('b', { text: m.n }), sub ? h('small', { text: sub }) : null, m.regla ? h('small', { class: 'mc-lom', text: 'Lords of Men' }) : null]),
@@ -344,5 +347,5 @@ export function panelCombate(x) {
   });
   if (reglaOf('lom-contusiones') && x.id) sec.appendChild(contusionesSec(x.id, x.can, x.pj.tipo === 'Criatura' && x.pj.criatura && String(x.pj.criatura.aguante == null ? '' : x.pj.criatura.aguante).trim() ? numv(x.pj.criatura.aguante) + numv(x.cb.ef.ag) : numv(x.cb.soak), numv(tamEf(x.pj))));
   sec.appendChild(h('p', { class: 'fh', text: 'Sin el dado; el malus por heridas y fatiga ya está restado. Pulsa un movimiento para leerlo y tirar.' + (S.owner === true ? ' Las reglas de combate de otros libros se encienden en «Opciones», «Nuevas reglas oficiales».' : '') }));
-  return sec;
+  return plegable(sec, x.id, 'movimientos', '#mc-h', true);   // (all of them at once, besides each group)
 }
