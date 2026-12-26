@@ -76,6 +76,27 @@ function datosLibro(l) {
 }
 const libroTarjeta = (l, o) => tarjeta(datosLibro(l), o);
 
+/* ---------- where the px of a study come from, step by step. o: { tema, filas: [[what, figure, note, 'r' for a subtotal]], total } */
+function cuentaPx(o) {
+  return h('div', { class: 'ts' }, [h('div', { class: 'ts-t' }, [h('b', { text: 'De dónde salen los PX' }), h('span', { text: o.tema })]),
+    h('ul', { class: 'ts-c' }, o.filas.map(([t, v, nota, r]) => h('li', { class: r ? 'sub' : null }, [h('span', null, [t, nota ? h('small', { text: nota }) : null]), h('b', { text: v })])).concat([
+      h('li', { class: 'tot' }, [h('span', { text: 'PX que entran en ' + o.tema }), h('b', { text: String(o.total).replace('.', ',') })])]))]);
+}
+
+/* ---------- what a study raises, level by level: a bar for each level it goes through, full, and how far into the last one it stays.
+   o: { tema, xp (before), entra (what counts), nivel(px) → level, coste(level) → the px it costs } */
+function avanceNiveles(o) {
+  const n = v => String(Math.round(v * 100) / 100).replace('.', ','), fin = o.xp + o.entra, de = o.nivel(o.xp), a = o.nivel(fin), filas = [];
+  for (let l = de; l <= a; l++) {
+    const ini = o.coste(l), tot = o.coste(l + 1) - ini, antes = Math.max(0, o.xp - ini), hay = Math.min(tot, fin - ini), lleno = hay >= tot;
+    filas.push(h('li', { class: lleno ? 'lleno' : null }, [
+      h('div', { class: 'ts-t' }, [h('b', { text: 'Nivel ' + l }), h('span', { text: lleno ? '✓ completo: sube a ' + (l + 1) : n(hay) + ' de ' + n(tot) + ' px; falta' + (tot - hay === 1 ? ' ' : 'n ') + n(tot - hay) + ' para el ' + (l + 1) })]),
+      h('div', { class: 'ts-b', 'aria-hidden': 'true' }, [h('i', { class: 'ts-b2', style: 'width:' + hay / tot * 100 + '%' }), h('i', { class: 'ts-b1', style: 'width:' + Math.min(antes, tot) / tot * 100 + '%' })])]));
+  }
+  return h('div', { class: 'ts' }, [h('div', { class: 'ts-t' }, [h('b', { text: 'Avance en ' + o.tema }), h('span', { text: a > de ? 'Sube del ' + de + ' al ' + a : 'Sigue a nivel ' + de })]), h('ol', { class: 'ts-n' }, filas),
+    h('p', { class: 'ts-ley' }, [h('i', { class: 'ts-b1' }), 'ya lo tenía', h('i', { class: 'ts-b2' }), 'lo gana con este estudio (' + n(o.entra) + ' px)'])]);
+}
+
 /* ---------- a summa being studied: how far it takes the subject, and the px lost for reaching its level.
    o: { tema, nivel, lv, xp (before), lv2 (after), meta (the px its level costs), da (what the study would give), entra (what counts) } */
 function topeSumma(o) {
@@ -243,4 +264,4 @@ function selector(items, valor, onChange, o) {
 const selectorLibros = (items, valor, onChange, o) => selector(items, valor, onChange, o);
 const selectorTextos = (items, valor, onChange, o) => selector(items, valor, onChange, Object.assign({ texto: true }, o));
 
-export { abreLibro, abreTexto, cuadricula, filas, tarjeta, hueco, libroTarjeta, ponLibro, ponTexto, selectorLibros, selectorTextos, textoTarjeta, topeSumma };
+export { abreLibro, abreTexto, avanceNiveles, cuadricula, cuentaPx, filas, tarjeta, hueco, libroTarjeta, ponLibro, ponTexto, selectorLibros, selectorTextos, textoTarjeta, topeSumma };

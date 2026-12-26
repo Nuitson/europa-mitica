@@ -1,7 +1,7 @@
 /* Estaciones: reparto de experiencia, vis y tesorería. */
 import { actoAlcance, actoDe } from './actosregla.js';
 import { avanceDe } from './avances.js';
-import { selectorLibros, topeSumma } from './tarjetalibro.js';
+import { avanceNiveles, cuentaPx, selectorLibros, topeSumma } from './tarjetalibro.js';
 import { cartasEn } from './correspondencia.js';
 import { enlaceMarca, marcadasDe, openMarcar, quitaMarca, revisionDe, tomaDestino } from './revision.js';
 import { ABBR, artHref, artOf, ARTS, ARTS_T, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
@@ -394,7 +394,12 @@ function openXpEditor(pjId, anio, est, pre) {
   // Distracciones duraderas: por cada mes completo perdido, un tercio menos del total (fracciones hacia arriba)
   // (the adventure's px, when they are the season's experience, are not reduced: the time lost is the activity's)
   const perdidos = () => (pr ? 0 : Math.max(0, Math.min(3, Number(d.meses) || 0)));
-  const effPx = r => { const v0 = numv(r._in), v = r._raw ? Math.ceil(v0 * multDe(r.r)) : v0; return perdidos() && !r.rgl ? Math.ceil(v * (3 - perdidos()) / 3) : v; };
+  const pxSinTope = r => { const v0 = numv(r._in), v = r._raw ? Math.ceil(v0 * multDe(r.r)) : v0; return perdidos() && !r.rgl ? Math.ceil(v * (3 - perdidos()) / 3) : v; };
+  // the row of a summa's subject gives what is left to reach its level, no more (topeFila: { k: the subject's key, px }, set by the card of the book)
+  let topeFila = null;
+  const conTope = r => !!topeFila && !ajena() && !r.corr && !r.ind && !r.rut && !r.rgl && !r.apr && clave(r.r) === topeFila.k;
+  const effPx = r => { const v = pxSinTope(r); return conTope(r) ? Math.min(v, topeFila.px) : v; };
+  const ponTopeFila = t => { if (JSON.stringify(t) === JSON.stringify(topeFila)) return; topeFila = t; drawRows(); };
   // one source of advancement per season (Reglas básicas, «Experiencia y Avance»)
   // the season's experience comes from only one place: the main activity (the one with its panels), another of the season's or an adventure
   const ajena = () => !!pr || !!otraXp(d);
@@ -484,7 +489,7 @@ function openXpEditor(pjId, anio, est, pre) {
         const px = effPx(r);
         const after = before.art ? artLvl(before.xp + px) : abLvl(before.xp + px);
         prev.textContent = (r.corr ? 'Correspondencia' + ((n0 => n0 ? ' (' + n0 + (n0 === 1 ? ' carta)' : ' cartas)') : '')(cartasEn(pjId, d.anio, d.est).length)) + ', +1 · ' : '') + (r.ind ? 'Estudio Independiente · ' : '') + (typeof r.rgl === 'string' ? r.rgl + ' · ' : '') + (before.nuevo ? 'nueva · ' : '') + before.lv + (after !== before.lv ? ' → ' + after : '') + ' · ' + fmt(before.xp + px) + ' px' +
-          (r._raw && affOn(r.r) && numv(r._in) ? ' · ' + multTxt(multDe(r.r)) + ': ' + fmt(numv(r._in)) + ' ' + multNum(multDe(r.r)) + ' = ' + fmt(px) : '');
+          (r._raw && affOn(r.r) && numv(r._in) ? ' · ' + multTxt(multDe(r.r)) + ': ' + fmt(numv(r._in)) + ' ' + multNum(multDe(r.r)) + ' = ' + fmt(pxSinTope(r)) : '') + (pxSinTope(r) > px ? ' · la summa llega a su nivel: entran ' + fmt(px) : '');
         prev.className = 'rep-prev' + (after > before.lv ? ' up' : '') + (before.nuevo ? ' new' : '');
       };
       const bloq = (fijada && fija(r)) || (!!r.rgl && !r.apr);
@@ -543,33 +548,46 @@ function openXpEditor(pjId, anio, est, pre) {
     const t = d.tipo || '', kids = [];
     { const k = temaEst(); if (presTema !== null && k !== presTema) ponPresente(false); presTema = k; }
     estCalc = null; pracPon = null; condRecalcula = () => {}; pintaTope = () => {};
+    if (!/^Estudio: summa$/.test(t)) ponTopeFila(null);
     if (/^Estudio: (summa|tractatus|textos)$/.test(t)) {
       const summa = t === 'Estudio: summa', pend = t === 'Estudio: textos';
       const { sumas, gastadas, leidos, tratL } = librosDe();
       const L = summa ? sumas : tratL;
       const res = h('p', { class: 'fh', 'aria-live': 'polite' });
-      const topeBox = h('div', { 'aria-live': 'polite' });
+      const topeBox = h('div', { class: 'ts-par', 'aria-live': 'polite' });
       const e = efectosDe(pj);
       const calc2 = () => {
         const b = L.find(x => x._id === d.libro);
         pintaTope = () => {}; topeBox.replaceChildren();
-        if (!b) { res.textContent = L.length ? 'Elige el libro para proponer los PX.' : 'La biblioteca no tiene ' + (summa ? 'summae.' : 'tractatus ni realia.'); return null; }
+        if (!b) { res.textContent = L.length ? 'Elige el libro para proponer los PX.' : 'La biblioteca no tiene ' + (summa ? 'summae.' : 'tractatus ni realia.'); ponTopeFila(null); return null; }
         const bo = presente() && e.libroCond && artOf(b.tema) ? e.libroCond : 0, virN = e.it.filter(x => /lector|mediocre/i.test(x.n)).map(x => x.n).join(', ') || 'Virtudes y Defectos';
         const cond = Math.min(0, Math.max(-6, Math.round(numv(d.cond)))), vir = numv(e.libro), bruto = Math.max(1, numv(b.calidad) + vir + cond);
         const lvl = traitLevel(base, b.tema || ''), tope = summa && numv(b.nivel) && lvl.lv >= numv(b.nivel);
         // a summa gives no px beyond its level: only what is left to reach it counts (the Lector Perceptivo's +3 is part of that; the Bono de Estudio's extra goes on top if the option says so)
         const falta = tope ? 0 : summa && numv(b.nivel) && String(b.tema || '').trim() ? Math.max(0, (artOf(b.tema) ? artCost : abCost)(numv(b.nivel)) - lvl.xp) : Infinity;
         const px = extrasEstudio() ? Math.min(bruto, falta) + bo : Math.min(bruto + bo, falta);
-        res.textContent = 'Calidad ' + numv(b.calidad) + (vir ? ' ' + signed(vir) + ' (' + virN + ')' : '') + (bo ? ' +' + bo + ' (Bono de Estudio)' : '') + (cond ? ' ' + cond + ' (malas condiciones)' : '') + ' = ' + (bruto + bo) + ' px en ' + (b.tema || '?') + '.' + (summa && !numv(b.nivel) ? ' La summa no tiene puesto su nivel: no se sabe hasta dónde enseña.' : '');
-        if (summa && isFinite(falta)) {
+        res.textContent = summa && !numv(b.nivel) ? 'La summa no tiene puesto su nivel: no se sabe hasta dónde enseña.' : !String(b.tema || '').trim() ? 'El libro no dice de qué Arte o Habilidad es.' : '';
+        if (String(b.tema || '').trim()) {
           // (the px that go in are those saved: with the Affinity and the months lost, and never past what is left to reach the level)
-          const ef = v => effPx({ r: b.tema, _in: v, _raw: true }), art = artOf(b.tema);
+          const ef = v => pxSinTope({ r: b.tema, _in: v, _raw: true }), art = artOf(b.tema);
           pintaTope = () => {
             const entra = tope ? 0 : Math.min(ef(px), falta + (extrasEstudio() ? bo : 0));
-            topeBox.replaceChildren(topeSumma({ tema: b.tema, nivel: numv(b.nivel), lv: lvl.lv, xp: lvl.xp, lv2: (art ? artLvl : abLvl)(lvl.xp + entra), meta: (art ? artCost : abCost)(numv(b.nivel)), da: ef(bruto + bo), entra: entra }));
+            // the sum, step by step: the Quality with its bonuses, the Affinity over it, the months lost and the level of the summa
+            const mult = multDe(b.tema), suma = bruto + bo, con = Math.ceil(suma * mult), da = ef(suma), mes = perdidos(), filas = [['Calidad del libro', String(numv(b.calidad))]];
+            if (vir) filas.push([virN, signed(vir)]);
+            if (cond) filas.push(['Malas condiciones de estudio', signed(cond)]);
+            if (numv(b.calidad) + vir + cond < 1) filas.push(['Mínimo', '1', 'La Calidad no baja de 1']);
+            if (bo) filas.push(['Bono de Estudio', signed(bo)]);
+            if (filas.length > 1 && (mult > 1 || mes || entra < da)) filas.push(['Suma', '= ' + suma, '', 'r']);
+            if (mult > 1) filas.push([multTxt(mult) + ' con ' + b.tema, multNum(mult), suma + ' ' + multNum(mult) + ' = ' + fmt(suma * mult) + (con !== suma * mult ? ', que se redondea hacia arriba a ' + con : '')]);
+            if (mes) filas.push([mes === 1 ? 'Un mes perdido' : mes + ' meses perdidos', '−' + fmt(con - da), 'De ' + con + ' quedan ' + fmt(da)]);
+            if (entra < da) filas.push(['Llega al nivel de la summa', '−' + fmt(da - entra), 'De ' + fmt(da) + ' entran ' + fmt(entra) + (bo && entra > falta ? ': los ' + fmt(falta) + ' que faltaban y ' + fmt(entra - falta) + ' del Bono de Estudio, que va aparte' : '')]);
+            topeBox.replaceChildren(...[cuentaPx({ tema: b.tema, filas: filas, total: entra }), summa && isFinite(falta) ? topeSumma({ tema: b.tema, nivel: numv(b.nivel), lv: lvl.lv, xp: lvl.xp, lv2: (art ? artLvl : abLvl)(lvl.xp + entra), meta: (art ? artCost : abCost)(numv(b.nivel)), da: ef(bruto + bo), entra: entra }) : null,
+              entra ? avanceNiveles({ tema: b.tema, xp: lvl.xp, entra: entra, nivel: art ? artLvl : abLvl, coste: art ? artCost : abCost }) : null].filter(Boolean));
           };
           pintaTope();
         }
+        ponTopeFila(isFinite(falta) ? { k: clave(b.tema), px: tope ? 0 : falta + (extrasEstudio() ? bo : 0) } : null);
         return { b, px };
       };
       estCalc = calc2;
@@ -1107,7 +1125,7 @@ function openXpEditor(pjId, anio, est, pre) {
       const art = artOf(name);
       const known = art ? null : base.hab.find(x => tkey(x.n) === tkey(name));
       const row = { r: art || (known ? known.n : tkey(name) === 'informidad' ? 'Informidad' : name), px: px };
-      if (r._raw && affOn(name)) row.raw = Number(r._in);
+      if (r._raw && affOn(name) && pxSinTope(Object.assign({}, r, { r: name })) === px) row.raw = Number(r._in);
       if (r.corr) row.corr = true;
       if (r.rut) row.rut = r.rut;
       if (r.apr) row.apr = true;
