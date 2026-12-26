@@ -4018,3 +4018,33 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 .cd-req { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font: 400 16px/1.35 var(--f-body); }
 .cd-req .ok::before { content: "✓ "; color: var(--pos); font-weight: 600; }
 .cd-req .mal::before { content: "✗ "; color: var(--neg); font-weight: 600; }
+
+/* the laboratory routines of a season (saga/rutinas.js): a card with its picture for each one, and the hours in a row */
+.act-mas.con-foto > summary { display: flex; align-items: center; gap: 12px; }
+.act-mas.con-foto > summary::after { content: "Cambiar"; margin-left: auto; color: var(--blood-ink); text-decoration: underline; text-underline-offset: 3px; }
+.act-mas.con-foto[open] > summary::after { content: "Cerrar"; }
+.act-mas.con-foto > summary .act-img { width: 40px; height: 40px; }
+.act-mas.con-foto > summary .act-est { margin-left: 0; }
+.rut-box { --g: var(--mu); display: flex; flex-direction: column; gap: 16px; }
+.rut-box[hidden] { display: none; }
+.rut-box > p { margin: 0; }
+.rut-g { display: flex; flex-direction: column; gap: 7px; }
+.rut-gr { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.rut-c { width: 100%; }
+.rut-co { display: inline-block; }
+.rut-abs { display: flex; flex-direction: column; gap: 8px; }
+.rut-abs .fld-row { align-items: flex-end; }
+.rut-n { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.rut-b { flex: none; font: 600 17px/1.25 var(--f-body); color: var(--pos); font-variant-numeric: lining-nums; }
+.rut-c[data-k="normal"] .rut-b { font-weight: 400; font-size: 15px; color: var(--ink-3); }
+.rut-h { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.rut-h button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: 4px 2px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; font: 400 15px/1.2 var(--f-body); font-variant-numeric: lining-nums; }
+.rut-h button small { color: var(--ink-3); font-size: 13px; }
+.rut-h button:hover { border-color: var(--g); }
+.rut-h button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rut-h button[aria-pressed="true"] { border-color: var(--g); box-shadow: 0 0 0 2px var(--g); background: color-mix(in srgb, var(--g) 20%, var(--card)); }
+.rut-res { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-left: 4px solid var(--g); border-radius: 6px; background: color-mix(in srgb, var(--g) 7%, var(--card)); }
+.rut-tot { font: 600 18px/1.3 var(--f-body); color: var(--ink); }
+.rut-efe { margin: 0; padding-left: 18px; display: grid; gap: 3px; font: 400 15.5px/1.4 var(--f-body); }
+.rut-libro > summary { cursor: pointer; font: 500 13px/1.3 var(--f-ui); color: var(--ink-2); }
+@media (max-width: 700px) { .rut-h { grid-template-columns: repeat(5, minmax(0, 1fr)); } .act-mas.con-foto > summary { flex-wrap: wrap; } }

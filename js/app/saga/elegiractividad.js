@@ -164,10 +164,10 @@ function seguirCon(x, anio, est) {
 
 /* a part of the window that is seldom needed: folded, with what it holds on its line; it opens by itself when it gets something.
    estado(): the text of what it holds, '' if nothing (nada: what is said then) */
-function pliega(titulo, nodos, estado, nada) {
-  const s = h('span', { class: 'act-est' }), el = h('details', { class: 'act-mas' }, [h('summary', null, [h('span', { text: titulo }), s]), h('div', { class: 'act-mas-b' }, nodos)]);
+function pliega(titulo, nodos, estado, nada, foto) {   // foto(): the name of its picture (img/actividades), if it has one
+  const s = h('span', { class: 'act-est' }), im = foto ? dibujo(foto()) : null, el = h('details', { class: 'act-mas' + (im ? ' con-foto' : '') }, [h('summary', null, [im, h('span', { text: titulo }), s]), h('div', { class: 'act-mas-b' }, nodos)]);
   let antes = '';
-  el.pon = () => { const t = estado(); s.textContent = t || nada || ''; s.classList.toggle('si', !!t); if (t && !antes) el.open = true; antes = t; };
+  el.pon = () => { const t = estado(); s.textContent = t || nada || ''; s.classList.toggle('si', !!t); if (im) im.src = 'img/actividades/' + foto() + '.svg'; if (t && !antes) el.open = true; antes = t; };
   el.pon();
   return el;
 }

@@ -9,24 +9,31 @@
    - Al dejar la Estimulada: Vitalidad − Adicto + dado de estrés contra 3 × las estaciones Estimuladas seguidas; por cada punto
      que falla, −1 al Total de Laboratorio; por cada 5 o fracción, −1 al Total de Avance y un nivel de Fatiga; más de 20, nada. */
 import { h } from '../base.js';
-import { dbWrite, field, inp, localPut, sel, stamp } from './core.js';
+import { dbWrite, field, inp, localPut, stamp } from './core.js';
 import { S } from './state.js';
 import { curSeason, entriesOf, humano, numv, pjCar, sprev } from './rules.js';
 import { estres } from './combate.js';
 import { LAB_RUTINAS } from './laboratoriolibro.js';
+import { dibujo } from './elegiractividad.js';
 
+// q: what it is, in short (its card); img: its picture (img/actividades/rutina-*.svg); gr: only one of each group at a time
 const RUTINAS = [
-  { n: 'Tempranera', bono: 1, i: 3, pif: 1, parte: 'de noche', efe: ['Pierde un nivel de Fatiga por Agotamiento al caer la noche y tira un dado de pifia más en todo lo que haga de noche.'] },
-  { n: 'Nocturna', bono: 2, i: 4, cv: 1, pif: 1, parte: 'de día', efe: ['Pierde un nivel de Fatiga por Agotamiento al amanecer y tira un dado de pifia más en todo lo que haga de día.'] },
-  { n: 'Estimulada', bono: 3, i: 5, inf: 2, pif: 3, efe: ['Tres dados de pifia más en todo lo que haga esta estación, también en el laboratorio.', 'Al dejarla, tirada de Vitalidad − Adicto contra 3 × las estaciones Estimuladas seguidas.'] },
-  { n: 'Prolongada', bono: 3, i: 7, cv: 1, inf: 4, prol: true, pif: 1, fat: 1, rec: -3, efe: ['Pasa la estación como mínimo Sofocado.', 'Un dado de pifia más en todo lo que haga esta estación.', '−3 a las tiradas de Recuperación de Heridas.'] },
-  { n: 'Doble prolongada', bono: 6, i: 8, cv: 2, envAnio: true, inf: 2, prol: true, pif: 2, fat: 2, rec: -6, efe: ['Pasa la estación como mínimo Fatigado.', 'Dos dados de pifia más en todo lo que haga esta estación.', '−6 a las tiradas de Recuperación de Heridas.', 'Una tirada de Envejecimiento más este año.'] },
-  { n: 'Triple prolongada', bono: 9, i: 9, cv: 3, envEst: true, inf: 1, prol: true, pif: 3, fat: 3, rec: -9, efe: ['Pasa la estación como mínimo Cansado.', 'Tres dados de pifia más en todo lo que haga esta estación.', '−9 a las tiradas de Recuperación de Heridas.', 'Una tirada de Envejecimiento más por esta estación.'] }
+  { n: 'Tempranera', img: 'tempranera', gr: 'hora', q: 'Se levanta antes del amanecer y aprovecha la calma de las primeras horas.', bono: 1, i: 3, pif: 1, parte: 'de noche', efe: ['Pierde un nivel de Fatiga por Agotamiento al caer la noche y tira un dado de pifia más en todo lo que haga de noche.'] },
+  { n: 'Nocturna', img: 'nocturna', gr: 'hora', q: 'Trabaja de noche, sin distracciones, y duerme de día.', bono: 2, i: 4, cv: 1, pif: 1, parte: 'de día', efe: ['Pierde un nivel de Fatiga por Agotamiento al amanecer y tira un dado de pifia más en todo lo que haga de día.'] },
+  { n: 'Estimulada', img: 'estimulada', gr: 'est', q: 'Dos horas más al día a base de hierbas, vino feérico o hechizos.', bono: 3, i: 5, inf: 2, pif: 3, efe: ['Tres dados de pifia más en todo lo que haga esta estación, también en el laboratorio.', 'Al dejarla, tirada de Vitalidad − Adicto contra 3 × las estaciones Estimuladas seguidas.'] },
+  { n: 'Prolongada', img: 'prolongada', gr: 'prol', q: 'Dos horas más al día y cinco días de descanso como mucho.', bono: 3, i: 7, cv: 1, inf: 4, prol: true, pif: 1, fat: 1, rec: -3, efe: ['Pasa la estación como mínimo Sofocado.', 'Un dado de pifia más en todo lo que haga esta estación.', '−3 a las tiradas de Recuperación de Heridas.'] },
+  { n: 'Doble prolongada', img: 'doble', gr: 'prol', q: 'Cuatro horas más al día y dos días de descanso como mucho.', bono: 6, i: 8, cv: 2, envAnio: true, inf: 2, prol: true, pif: 2, fat: 2, rec: -6, efe: ['Pasa la estación como mínimo Fatigado.', 'Dos dados de pifia más en todo lo que haga esta estación.', '−6 a las tiradas de Recuperación de Heridas.', 'Una tirada de Envejecimiento más este año.'] },
+  { n: 'Triple prolongada', img: 'triple', gr: 'prol', q: 'Seis horas más al día y ningún día de descanso.', bono: 9, i: 9, cv: 3, envEst: true, inf: 1, prol: true, pif: 3, fat: 3, rec: -9, efe: ['Pasa la estación como mínimo Cansado.', 'Tres dados de pifia más en todo lo que haga esta estación.', '−9 a las tiradas de Recuperación de Heridas.', 'Una tirada de Envejecimiento más por esta estación.'] }
 ];
 const R_ = n => RUTINAS.find(r => r.n === n);
 const esLab = t => /^Laboratorio/.test(t || '') || t === 'Traducir textos de laboratorio';
 const sk = (a, e) => a * 4 + e;
 
+const GRUPOS = [['hora', 'A qué hora trabaja'], ['prol', 'Horas de más'], ['est', 'Con estimulantes']];
+/* lo que cuesta una rutina, en corto (su tarjeta) */
+const cuesta = r => [r.cv ? '−' + r.cv + ' a Condiciones de Vida' : '', r.envAnio || r.envEst ? 'una tirada de Envejecimiento más' : '', r.inf ? '1 de Informidad ' + (r.inf === 1 ? 'por estación' : 'cada ' + r.inf + ' estaciones') : '',
+  r.pif ? r.pif + (r.pif === 1 ? ' dado' : ' dados') + ' de pifia más' + (r.parte ? ' ' + r.parte : '') : '', r.fat || r.parte ? 'fatiga' : '', r.rec ? r.rec.toString().replace('-', '−') + ' a curar Heridas' : '', r.n === 'Estimulada' ? 'tirada al dejarla' : ''].filter(Boolean);
+const lista = L => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' y ' + L[L.length - 1];
 /* qué falla en una combinación de rutinas */
 function rutErrores(L) {
   const av = [];
@@ -116,7 +123,8 @@ function rutinaBox(d, pj, pjId, origId, onChange, ponInf, onReparto) {
   };
   const avisa = () => onChange && onChange(lab());
   function draw() {
-    box.innerHTML = '';
+    // (it is drawn again at each click: the focus and the book's text stay as they were)
+    const foco = box.contains(document.activeElement) ? document.activeElement.getAttribute('data-k') : null, libro = !!box.querySelector('details[open]');
     const st = estado(), kids = [];
     // an Informidad row of a routine that is no longer ticked (or no longer reaches its turn) goes away
     { const cuenta = n => st.L.filter(x => sk(x.anio, x.est) <= sk(numv(d.anio), numv(d.est)) && x.rut.includes(n)).length;
@@ -124,17 +132,27 @@ function rutinaBox(d, pj, pjId, origId, onChange, ponInf, onReparto) {
       if ((d.reparto || []).some(sobra)) { d.reparto = d.reparto.filter(x => !sobra(x)); if (!d.reparto.length) d.reparto.push({ r: '', px: '', _in: '', _raw: true }); if (onReparto) onReparto(); } }
     if (esLab(d.tipo)) {
       d.rut = (d.rut || []).filter(R_);
-      const toggles = h('div', { class: 'rut-tg' }, RUTINAS.map(r => h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.rut.includes(r.n) ? true : null, onchange: ev => {
-        d.rut = d.rut.filter(n => n !== r.n);
-        if (ev.target.checked) d.rut.push(r.n);
-        draw(); avisa();
-      } }), h('span', { text: r.n + ' (+' + r.bono + ')' })])));
-      kids.push(h('span', { class: 'fl', text: 'Rutina de trabajo («Alianzas», págs. 146–147)' }), toggles,
-        field('Horas de menos al día', sel([[0, 'Ninguna: las diez horas normales']].concat([1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => [n, n + (n === 1 ? ' hora' : ' horas') + ' (−' + n * 10 + ' % del Total)'])), d.horas || 0, v => { d.horas = Number(v) || 0; draw(); avisa(); })));
+      // a card for each routine; ticking one takes out the one of its group (they cannot go together)
+      const pon = L => { d.rut = RUTINAS.map(r => r.n).filter(n => L.includes(n)); draw(); avisa(); };
+      const carta = (k, img, n, bono, q, costes, on, click) => h('button', { type: 'button', class: 'act-t rut-c', 'data-k': k, 'aria-pressed': String(on), onclick: click }, [dibujo('rutina-' + img),
+        h('span', { class: 'act-tx' }, [h('span', { class: 'rut-n' }, [h('b', { text: n }), h('span', { class: 'rut-b', text: bono })]), h('span', { class: 'act-da', text: q }), costes.length ? h('span', { class: 'act-hay' }, ['A cambio: '].concat(costes.flatMap((t, i) => [h('span', { class: 'rut-co', text: t + (i < costes.length - 1 ? ' ·' : '') }), ' ']))) : null])]);
+      const cartaDe = r => { const on = d.rut.includes(r.n); return carta(r.n, r.img, r.n, '+' + r.bono, r.q, cuesta(r), on, () => pon(on ? d.rut.filter(n => n !== r.n) : d.rut.filter(n => R_(n).gr !== r.gr).concat(r.n))); };
+      const hm = numv(d.horas);
+      kids.push(h('p', { class: 'fh', text: 'Trabajar más horas de lo normal suma al Total de Laboratorio, pero tiene un precio. Puedes combinar una de cada grupo.' }),
+        carta('normal', 'normal', 'Rutina normal', 'sin bono', 'Diez horas al día, seis días a la semana.', [], !d.rut.length, () => pon([])));
+      GRUPOS.forEach(([g, t]) => kids.push(h('div', { class: 'rut-g', role: 'group', 'aria-label': t }, [h('span', { class: 'fl', text: t }), h('div', { class: 'rut-gr' }, RUTINAS.filter(r => r.gr === g).map(cartaDe))])));
+      kids.push(h('div', { class: 'rut-g', role: 'group', 'aria-label': 'Horas de menos al día' }, [h('span', { class: 'fl', text: '¿Trabaja menos de diez horas al día?' }),
+        h('div', { class: 'rut-h' }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => h('button', { type: 'button', 'data-k': 'h' + n, 'aria-pressed': String(hm === n), 'aria-label': n ? n + (n === 1 ? ' hora' : ' horas') + ' menos al día, −' + n * 10 + ' % del Total' : 'No, las diez horas', onclick: () => { d.horas = n; draw(); avisa(); } },
+          [h('b', { text: n ? '−' + n + ' h' : 'No' }), h('small', { text: n ? '−' + n * 10 + ' %' : '10 h' })])))]));
       const err = rutErrores(d.rut), efe = [];
       if (d.rut.length) {
-        if (!err.length) efe.push('+' + rutBono(d.rut) + ' al Total de Laboratorio de esta estación.');
-        d.rut.forEach(n => R_(n).efe.forEach(t => efe.push(n + ': ' + t)));
+        // one line for each kind of effect, with all the routines together
+        const RR = d.rut.map(R_), pif = RR.filter(r => !r.parte).reduce((s, r) => s + (r.pif || 0), 0), rec = RR.reduce((s, r) => s + (r.rec || 0), 0);
+        if (pif) efe.push((pif === 1 ? 'Un dado' : pif + ' dados') + ' de pifia más en todo lo que haga, también en el laboratorio.');
+        RR.filter(r => r.parte || r.fat).forEach(r => efe.push(r.efe[0]));
+        if (rec) efe.push('−' + -rec + ' a las tiradas de Recuperación de Heridas.');
+        if (RR.some(r => r.n === 'Estimulada')) efe.push(R_('Estimulada').efe[1].replace('dejarla', 'dejar la Estimulada'));
+        RR.filter(r => r.envAnio || r.envEst).forEach(r => efe.push(r.efe[r.efe.length - 1]));
         const cvAnio = [...new Set(st.L.filter(x => x.anio === numv(d.anio)).flatMap(x => x.rut))].map(R_).filter(Boolean).reduce((s, r) => s + (r.cv || 0), 0);
         if (cvAnio) efe.push('−' + cvAnio + ' a las Condiciones de Vida este año (cada rutina, una vez por año); se aplica solo en la tirada de Envejecimiento del invierno.' + (pjEdad(pj, numv(d.anio)) != null && pjEdad(pj, numv(d.anio)) < 35 ? ' Con menos de 35 años, le obliga a tirar el Envejecimiento al final del año.' : ''));
         // la Informidad: cada cuántas estaciones de esa rutina
@@ -149,9 +167,9 @@ function rutinaBox(d, pj, pjId, origId, onChange, ponInf, onReparto) {
           } else efe.push(n + ': ' + c + (c === 1 ? ' estación' : ' estaciones') + ' así; 1 Punto de Informidad cada ' + r.inf + '.');
         });
       }
-      if (numv(d.horas)) efe.push('Trabaja ' + numv(d.horas) + (numv(d.horas) === 1 ? ' hora' : ' horas') + ' menos al día: −' + numv(d.horas) * 10 + ' % del Total de Laboratorio esta estación.');
       if (err.length) kids.push(h('ul', { class: 'lab-warn' }, err.map(t => h('li', { text: t }))));
-      if (efe.length) kids.push(h('ul', { class: 'rut-efe' }, efe.map(t => h('li', null, t))));
+      if (d.rut.length || hm) kids.push(h('div', { class: 'rut-res' }, [h('b', { class: 'rut-tot', text: [d.rut.length && !err.length ? '+' + rutBono(d.rut) + ' al Total de Laboratorio' : '', hm ? '−' + hm * 10 + ' % del Total' : ''].filter(Boolean).join(' y ') || 'Sin bono: la combinación no vale' }),
+        d.rut.length ? h('span', { class: 'fl', text: 'A cambio' }) : null, efe.length ? h('ul', { class: 'rut-efe' }, efe.map(t => h('li', null, t))) : null]));
     }
     // al dejar la Estimulada: la tirada de Vitalidad − Adicto
     if (st.deja) {
@@ -180,8 +198,9 @@ function rutinaBox(d, pj, pjId, origId, onChange, ponInf, onReparto) {
         h('div', { class: 'fld-row' }, [field('Adicto (Rasgo de Personalidad)', adi), field('Total (Vitalidad − Adicto + dado de estrés)', tot), tirar]), res]));
       pinta();
     } else if (d.abst) delete d.abst;
-    kids.push(h('details', {}, [h('summary', { text: 'Rutinas poco frecuentes («Alianzas», págs. 146–147)' })].concat(LAB_RUTINAS.map(t => h('p', { class: 'fh', text: t })))));
+    kids.push(h('details', { class: 'rut-libro', open: libro ? true : null }, [h('summary', { text: 'Lo que dice el libro: rutinas poco frecuentes («Alianzas», págs. 146–147)' })].concat(LAB_RUTINAS.map(t => h('p', { class: 'fh', text: t })))));
     box.replaceChildren(...kids);
+    if (foco) { const b = [...box.querySelectorAll('[data-k]')].find(x => x.getAttribute('data-k') === foco); if (b) b.focus({ preventScroll: true }); }
     box.hidden = !esLab(d.tipo) && !st.deja;
   }
   return { box, draw: () => { draw(); avisa(); }, lab };
@@ -194,6 +213,9 @@ function rutGuarda(d, out) {
   if (esLab(out.tipo) && numv(d.horas)) out.horas = Math.max(1, Math.min(9, Math.round(numv(d.horas))));
   if (d.abst && d.abst.tot != null && d.abst.tot !== '') out.abst = { fd: numv(d.abst.fd), tot: numv(d.abst.tot), falla: numv(d.abst.falla), adicto: numv(d.abst.adicto) };
 }
-const rutTxt = e => [(e.rut || []).length ? 'Rutina ' + e.rut.join(' y ') : '', numv(e.horas) ? numv(e.horas) + ' h menos al día' : '', e.abst && numv(e.abst.falla) > 0 ? 'deja la Estimulada: falla por ' + numv(e.abst.falla) : ''].filter(Boolean).join(' · ');
+/* la línea del desplegable y su dibujo: «Nocturna y Prolongada: +5 al Total», «−2 h al día» */
+const rutLinea = d => [(d.rut || []).length ? lista(d.rut) + (rutErrores(d.rut).length ? ': revísala' : ': +' + rutBono(d.rut) + ' al Total') : '', numv(d.horas) ? '−' + numv(d.horas) + ' h al día (−' + numv(d.horas) * 10 + ' %)' : ''].filter(Boolean).join(' · ');
+const rutDibujo = d => 'rutina-' + ((R_((d.rut || [])[0]) || {}).img || 'normal');
+const rutTxt = e => [(e.rut || []).length ? 'Rutina ' + lista(e.rut) : '', numv(e.horas) ? numv(e.horas) + ' h menos al día' : '', e.abst && numv(e.abst.falla) > 0 ? 'deja la Estimulada: falla por ' + numv(e.abst.falla) : ''].filter(Boolean).join(' · ');
 
-export { RUTINAS, aplicaRutinas, efectosEst, rutBono, rutErrores, rutGuarda, rutinaBox, rutinaLineas, rutinasAnio, rutTxt };
+export { RUTINAS, aplicaRutinas, efectosEst, rutBono, rutErrores, rutDibujo, rutGuarda, rutLinea, rutinaBox, rutinaLineas, rutinasAnio, rutTxt };

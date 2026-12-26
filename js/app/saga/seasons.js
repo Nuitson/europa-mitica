@@ -15,7 +15,7 @@ import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp
 import { libroAliado, librosAliados } from './bibaliada.js';
 import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
-import { aplicaRutinas, rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
+import { aplicaRutinas, rutDibujo, rutGuarda, rutinaBox, rutLinea, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
 import { MONTA_TIPO, montaBox, montaOps, monTxt } from './montalab.js';
 import { invitadoBox, invTxt, labEnTxt } from './invitado.js';
@@ -927,7 +927,7 @@ function openXpEditor(pjId, anio, est, pre) {
   [lab.box, act.box, mejora.box].forEach(b => new MutationObserver(ponMatriz).observe(b, { childList: true, subtree: true }));
   /* what is seldom needed, folded: each says on its line what it holds, and opens by itself when it holds something */
   const mesesTxt = () => { const m = Number(d.meses) || 0; return m ? m + (m === 1 ? ' mes' : ' meses') : ''; };
-  const rutDet = pliega('Rutina y horas de trabajo', rutina.box, () => (!esLab(d.tipo) ? (!rutina.box.hidden ? 'Deja la rutina Estimulada' : '') : (d.rut || []).concat(numv(d.horas) ? ['−' + numv(d.horas) + ' h al día'] : [], rutina.box.querySelector('.lab-warn') ? ['revísala'] : []).join(', ')), 'la normal');
+  const rutDet = pliega('Rutina y horas de trabajo', rutina.box, () => (!esLab(d.tipo) ? (!rutina.box.hidden ? 'Deja la rutina Estimulada' : '') : rutLinea(d) || (rutina.box.querySelector('.rut-abs') ? 'Deja la rutina Estimulada' : '')), 'la normal, diez horas al día', () => rutDibujo(esLab(d.tipo) ? d : {}));
   mxDet = pliega('Matriz de laboratorio', mxBase, () => '', 'los Totales de cada Técnica y Forma');
   const plegadas = [rutDet,
     pliega('Aventura de la estación', avisoAv, () => aventuras().map(x => x.n).join(', ') || (d.avent ? 'escribe cuál' : ''), 'ninguna'),

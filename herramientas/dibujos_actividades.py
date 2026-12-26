@@ -32,7 +32,19 @@ def hoja(x,y,w,h,ex='',f='#fbf6ea'): return G(f'translate({x} {y})',P(f'M0 0h{w}
 espada=lambda x,y,a,k=1,f='#cfd8de':G(f'translate({x} {y}) rotate({a}) scale({k})',P('M-5 0V-54L0-64L5-54V0Z',f)+P('M-15 0h30v6h-30z','#d9a531',2.5)+P('M-4 6h8v16h-8z','#7a4a28',2.5))
 flecha=lambda d,c='#2f8f5b':f'<path d="{d}" fill="none" stroke="{K}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="{d}" fill="none" stroke="{c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
 AZ,VE,OR,MO,NA,RO,TI=('#dcebf7','#a9c8e4','#4d7fae'),('#e4f0d6','#b7d49b','#64934a'),('#fbeec2','#ecd07c','#b98c25'),('#eee0f8','#cbaee6','#8159ad'),('#fbe3cd','#eebb8c','#bd6d33'),('#f9dcd3','#e8a893','#a83e28'),('#e0efec','#a6cfc8','#468a80')
+NO=('#6f82c2','#2c3866','#1d2547')   # la noche
+def vela(x,y,k):  # vela encendida, base en x,y
+    return G(f'translate({x} {y}) scale({k})','<circle cx="0" cy="-62" r="19" fill="#ffe9a0" opacity=".75"/>'+P('M-9-44h18V0h-18z','#fdf3d8')+L('M-9-34c5 5 6 12 5 18','#d9c79a',2.5)+P('M0-44C-11-55-3-62 0-76C3-62 11-55 0-44Z','#f39a2b',2.5)+P('M-18 0h36l-5 9h-26z','#d9a531',2.5))
+def reloj(x,y,k,h,m):  # esfera de reloj: agujas en grados
+    return G(f'translate({x} {y}) scale({k})',C(0,0,30,'#fbf6ea')+C(0,0,24,'#fff',0)+L('M0-24v5M0 24v-5M24 0h-5M-24 0h5',K,3)+G(f'rotate({h})',L('M0 0V-12','#a83e28',5))+G(f'rotate({m})',L('M0 0V-19',K,3.5))+C(0,0,3,K,0))
 D={
+'rutina-normal':(AZ,C(60,42,17,'#f7c93e')+L('M60 16V9M60 75v-7M34 42h-7M93 42h-7M42 24l-5-5M78 24l5-5M42 60l-5 5M78 60l5 5','#e39a1c',5)+P('M12 88h96v8H12z','#a8713d')+L('M24 96v12M96 96v12',K,6)+G('translate(38 78) scale(.36)',matraz(0,0,1,'#58b98a'))+libro(80,80,.44,tapa='#7a4bb0',rayas=False)),
+'rutina-tempranera':(OR,P('M28 82A32 32 0 0 1 92 82Z','#f39a2b')+L('M60 40V26M30 52L20 42M90 52l10-10M20 72H9M100 72h11','#e07b1c',5)+P('M4 82H116V104C116 112 110 116 104 116H16C10 116 4 112 4 104Z','#7fb069')+L('M18 96h24M56 104h30M84 92h18','#4f8042',3)+G('translate(36 26) scale(.8)',P('M-16 2C-10-10 4-12 12-4L22-2L13 3C10 14-4 16-12 10L-24 14Z','#8a5a34',3)+C(8,-2,1.8,K,0))),
+'rutina-nocturna':(NO,P('M44 14A26 26 0 1 0 60 54A22 22 0 0 1 44 14Z','#fbe7a1')+star(96,24,7,'#fff3c4',1.5)+star(78,40,4.5,'#fff3c4',1)+star(20,78,5,'#fff3c4',1)+L('M34 106H112',K,9)+L('M34 106H112','#a8713d',4)+P('M58 60L66 66H90L98 60V86C98 98 90 104 78 104S58 98 58 86Z','#b98254')+P('M68 84C72 78 84 78 88 84C88 96 84 100 78 100S68 96 68 84Z','#f1dcc0',2)+C(69,73,8.5,'#fff')+C(87,73,8.5,'#fff')+C(69,73,3.5,'#2b2016',0)+C(87,73,3.5,'#2b2016',0)+P('M78 76l-4 5l4 5l4-5z','#f0b93a',2)),
+'rutina-estimulada':(VE,L('M44 40C36 32 52 26 44 14M62 36C54 27 72 22 62 9M80 40C72 32 88 26 80 14','#9a63d3',5)+P('M28 46H92C92 74 78 84 66 86V98H82V108H38V98H54V86C42 84 28 74 28 46Z','#d9a531')+P('M34 46H86C86 54 84 58 82 62C70 56 52 68 38 61C35 57 34 52 34 46Z','#b585e6',2.5)+C(50,52,3.5,'#e4d2f3',2)+C(68,51,3,'#e4d2f3',2)+star(98,30,9,'#f7c93e')+star(20,34,7,'#f7c93e')),
+'rutina-prolongada':(NA,vela(34,98,1.05)+reloj(78,66,.95,60,0)),
+'rutina-doble':(NA,vela(26,100,1.0)+vela(94,100,1.0)+reloj(60,62,.78,120,0)),
+'rutina-triple':(RO,vela(24,102,.86)+vela(60,102,.86)+vela(96,102,.86)),
 'textos':(AZ,libro(56,74,1.12,tapa='#2f5f94')+P('M94 60h12v34h-12z','#fdf3d8')+P('M100 58C90 48 98 42 100 32C103 42 110 48 100 58Z','#f39a2b',2.5)),
 'vis':(AZ,libro(60,86,1.05,tapa='#2f5f94',rayas=False)+crist(60,76,56,'#c79bf0','#9a63d3')+L('M28 34l8 8M92 34l-8 8M22 56h9M98 56h-9','#d9931e',4)),
 'aprender':(VE,per(60,106,1.02,'#4f9150','#7a4526')+libro(60,90,.72,tapa='#c0452c')+star(94,34,13)+star(27,38,9)),
