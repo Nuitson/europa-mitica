@@ -100,7 +100,7 @@ const ledger = (cls, rows) => h('ul', { class: 'sh-ledger ' + (cls || '') }, row
 /* a power as the creation pages save it: the design (MuIm 10 (Base 3, +1 Toque…)), Range, Duration and Target, what it does and
    its type (pj.criatura.poderes: dis, alc, dur, obj, que, tipo); the older sheets only have the whole text (desc), so they are
    read from it. resto: the whole text without the design nor Range/Duration/Target, which go apart */
-function partesPoder(p) {
+function partesPoder(p, crea) {
   let t = String(p.desc || '').trim();
   const o = { dis: '', alc: '', dur: '', obj: '', tipo: String(p.tipo || '').trim() };
   const mA = /A: ([^,.]+), D: ([^,.]+), O: ([^.]+)\.\s*/.exec(t);
@@ -108,6 +108,9 @@ function partesPoder(p) {
   const mD = /\b([A-Z][a-z][A-Z][a-z] (?:\d+|general)(?: \([^)]*\))?)[.:]\s*/.exec(t);
   if (mD) { o.dis = mD[1]; t = t.replace(mD[0], ''); }
   ['dis', 'alc', 'dur', 'obj'].forEach(k => { if (String(p[k] || '').trim()) o[k] = String(p[k]).trim(); });
+  // (sheets saved before v567 have in «Base» the Might cost of the power: the base of its guideline is the one kept in its creation)
+  const cp = ((crea && crea.poderes) || []).find(x => x && String(x.n || '').trim() === String(p.n || '').trim() && x.base != null && x.base !== '');
+  if (cp) o.dis = o.dis.replace(/\bBase \d+/, 'Base ' + cp.base);
   // «Coste: 1 punto por cada 10 de Poder (o fracción).» and «Constante.» at the start go with the figures, not in what it does
   t = t.trim();
   const mC = /^Coste: (.+?)\.(?:\s+|$)/.exec(t);
@@ -239,7 +242,7 @@ function pjCriaturaPoderes(content, pj0, id) {
     if (c.poderes.length) {
     const lista = h('ul', { class: 'cr-pods' });
     c.poderes.forEach(p => {
-      const coste = numv(p.coste), pen = poder - 5 * coste + numv(c.penBono), P = partesPoder(p);
+      const coste = numv(p.coste), pen = poder - 5 * coste + numv(c.penBono), P = partesPoder(p, c.crea);
       const usa = h('button', { type: 'button', class: 'btn ghost', disabled: !can || null }, coste ? 'Usar (−' + coste + ')' : 'Usar');
       usa.addEventListener('click', () => {
         const r = reservaDe(S.pj[id] || pj);

@@ -164,7 +164,7 @@ export function poderM(p, poder, rap, penetracion) {
   const base = t.coste(m), minimo = tipo === 'ritual' ? Math.ceil(m / 2) : 0;
   const coste = tipo === 'focalizado' ? base : Math.max(minimo, base - Math.trunc(n(p.mCoste)));
   const maestria = Math.trunc(n(p.mIni)) + (tipo === 'focalizado' ? Math.trunc(n(p.mFoc)) : Math.trunc(n(p.mCoste)));
-  return { tipo: tipo, niveles: niveles, mag: m, base: base, coste: coste, minimo: minimo, ini: n(rap) + t.ini(m) + Math.trunc(n(p.mIni)), pen: n(poder) - 5 * coste + n(penetracion),
+  return { tipo: tipo, niveles: niveles, mag: m, costeBase: base, coste: coste, minimo: minimo, ini: n(rap) + t.ini(m) + Math.trunc(n(p.mIni)), pen: n(poder) - 5 * coste + n(penetracion),
     maximo: tipo === 'focalizado' ? Math.min(niveles, n(poder) + 5 * Math.trunc(n(p.mFoc))) : null, maestria: maestria, cons: cons };
 }
 /* un poder habitual del libro (criaturadatos.js) como poder de la creación: tipo, nivel y maestría salen de su diseño Hermético */

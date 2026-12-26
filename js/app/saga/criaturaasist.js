@@ -286,7 +286,7 @@ function viewCreacion(reino, o) {
             const r = K.poderes[i];
             if (!r) return '';
             return 'Nivel ' + r.niveles + ' (magnitud ' + r.mag + ') · ' + (r.tipo === 'focalizado' ? 'coste: la magnitud del efecto (hasta ' + r.coste + '), nivel máximo ' + r.maximo
-              : 'coste ' + r.coste + (r.coste !== r.base ? ' (' + r.base + ' sin maestría' + (r.tipo === 'ritual' && r.coste === r.minimo ? '; un Ritual no baja de ' + r.minimo : '') + ')' : '')) + ' · Iniciativa ' + sgn(r.ini) + ' · Penetración ' + (r.pen < 0 ? '−' + Math.abs(r.pen) : r.pen) + (r.tipo === 'ritual' ? ' · al usarlo resta ' + r.coste + ' de la Puntuación de Poder (o de los Puntos de Confianza)' : '') + '.';
+              : 'coste ' + r.coste + (r.coste !== r.costeBase ? ' (' + r.costeBase + ' sin maestría' + (r.tipo === 'ritual' && r.coste === r.minimo ? '; un Ritual no baja de ' + r.minimo : '') + ')' : '')) + ' · Iniciativa ' + sgn(r.ini) + ' · Penetración ' + (r.pen < 0 ? '−' + Math.abs(r.pen) : r.pen) + (r.tipo === 'ritual' ? ' · al usarlo resta ' + r.coste + ' de la Puntuación de Poder (o de los Puntos de Confianza)' : '') + '.';
           }) });
       }));
     };

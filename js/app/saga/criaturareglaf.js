@@ -68,7 +68,7 @@ export function poderF(p, poder, rap, penetracion) {
   const niveles = Math.max(0, Math.trunc(n(p.nivel))) + (cons ? 5 : 0), m = magnitud(niveles);
   const mIni = Math.trunc(n(p.mIni)), mCoste = tipo === 'focus' ? 0 : Math.trunc(n(p.mCoste)), mFoc = tipo === 'focus' ? Math.trunc(n(p.mFoc)) : 0;
   const base = t.coste(m), coste = Math.max(0, base - mCoste);
-  return { tipo: tipo, niveles: niveles, mag: m, base: base, coste: coste, ini: n(rap) + t.ini(m) + mIni, pen: n(poder) - 5 * coste + n(penetracion),
+  return { tipo: tipo, niveles: niveles, mag: m, costeBase: base, coste: coste, ini: n(rap) + t.ini(m) + mIni, pen: n(poder) - 5 * coste + n(penetracion),
     maximo: tipo === 'focus' ? Math.min(niveles, n(poder) + 5 * mFoc) : null, intrincados: mIni + mCoste + mFoc, cons: cons };
 }
 /* un poder del catálogo del libro (criaturadatosf.js) como poder de la creación: están diseñados como Poderes Mayores */

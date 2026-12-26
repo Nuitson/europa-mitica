@@ -179,7 +179,7 @@ export function reinoF(ctx) {
             const r = K.poderes[i];
             if (!r) return '';
             return 'Nivel ' + r.niveles + ' (magnitud ' + r.mag + ') · ' + (r.tipo === 'focus' ? 'coste: la magnitud del efecto (hasta ' + r.coste + '), nivel máximo ' + r.maximo
-              : 'coste ' + r.coste + (r.coste !== r.base ? ' (' + r.base + ' sin Puntos Intrincados)' : '')) + ' · Iniciativa ' + sgn(r.ini) + ' · Penetración ' + (r.pen < 0 ? '−' + Math.abs(r.pen) : r.pen) +
+              : 'coste ' + r.coste + (r.coste !== r.costeBase ? ' (' + r.costeBase + ' sin Puntos Intrincados)' : '')) + ' · Iniciativa ' + sgn(r.ini) + ' · Penetración ' + (r.pen < 0 ? '−' + Math.abs(r.pen) : r.pen) +
               (r.tipo === 'ritual' ? ' · al usarlo resta ' + r.coste + ' de la Puntuación de Poder (vuelve muy despacio)' : '') + '.';
           }) });
       }));
