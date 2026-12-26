@@ -419,6 +419,11 @@ function labBonos(lab, tec, forma, act) {
   (act || []).forEach(x => { if (numv(esp[x])) out.push(['laboratorio en ' + x, numv(esp[x])]); });
   return out;
 }
+/* the laboratory a character works in: the one chosen for the season (c.labEn, invitado.js); else its own or, without one, the best vacant one of a
+   covenant it visits with access to the laboratories (visitas.js) */
+const labUsado = (c, pjId) => (!pjId ? null : c.labEn ? (c.labEn.al ? labElegido(c.labEn) : labDe(pjId)) : labDe(pjId) || labPrestado(pjId));
+/* and the aura there: { al: the covenant's document, '' for the saga's own, n: its name, v: the level } */
+function auraLab(c, pjId) { const l = labUsado(c, pjId); return l && l.al ? { al: l.al, n: l.visita, v: auraDe(l.al) } : { al: '', n: '', v: sagaAura() }; }
 function labTotal(pj, c, tec, forma, o) {
   o = o || {};
   const parts = [];
@@ -426,9 +431,8 @@ function labTotal(pj, c, tec, forma, o) {
   [artOf(tec), artOf(forma)].forEach(a => { if (a) add(a, artLvl(c.arts[a]) + manaArt(c, a)); });
   add('Inteligencia', numv(pjCar(pj).Inteligencia));
   add('Teoría Mágica', habLevel(c, 'Teoría Mágica'));
-  // the one chosen for the season (c.labEn, invitado.js); else its own laboratory or, without one, the best vacant one of a covenant it
-  // visits with access to the laboratories (visitas.js). Away from home, the aura is the one of that covenant
-  const lab = !o.pjId ? null : c.labEn ? (c.labEn.al ? labElegido(c.labEn) : labDe(o.pjId)) : labDe(o.pjId) || labPrestado(o.pjId);
+  // (away from home, the aura is the one of that covenant)
+  const lab = labUsado(c, o.pjId);
   if (lab && lab.al) add('aura de ' + lab.visita, auraDe(lab.al)); else add('aura', sagaAura());
   if (lab) { labBonos(lab, tec, forma, o.act).forEach(([l, v]) => add(l + (lab.visita ? ' (de ' + lab.visita + ')' : ''), v)); }
   if (o.ajeno && hasVd(pj, LAB_VD.aplicado)) add('Estudiante Aplicado', 6);
@@ -555,4 +559,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
 const quedaArm = x => !!x && (x.cant === '' || x.cant == null || numv(x.cant) > 0);
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { auraLab, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

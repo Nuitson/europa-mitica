@@ -4,10 +4,10 @@
    modificador sin signo). Cada tirada de 9 o más suma un dado de pifia a las siguientes; un año sin tirada resta uno.
    Solo se puede hacer cuando todos los personajes activos han pasado el invierno de ese año. */
 import { ARTS, h } from '../base.js';
-import { S } from './state.js';
+import { S, SEASONS } from './state.js';
 import { falta, field, inp, openModal, pjsSorted, sel, toast } from './core.js';
 import { numv, porElegir } from './rules.js';
-import { esAjena } from './alianzactx.js';
+import { ctxId, esAjena } from './alianzactx.js';
 
 const d10 = () => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % 10; };
 /* a stress die: a 1 rolls again and doubles; a 0 is a botch when there are botch dice, and counts as 10 when there are none */
@@ -62,14 +62,35 @@ function modificador(d) {
 /* the characters who still have not gone through the winter of the year */
 function faltan(anio) { return pjsSorted(true).filter(p => p.activo !== false && !porElegir(p) && !S.av[p._id + '--' + anio + '-4']); }
 
-/* suggestions from the year's vis movements: spending of 3 or more pawns, and extractions */
+/* the seasons in which a magus extracts vis from the aura of a covenant (al: its document, '' the saga's own): [{ id, pj, anio, est, peones }].
+   Each one takes 1 from the year's modifier. The aura is that of the laboratory where it works, whoever keeps the vis */
+function extraccionesDe(al, anio) {
+  return Object.keys(S.av || {}).map(k => [k, S.av[k]]).filter(([, e]) => e && e.lab && e.lab.tipo === 'extraer' && numv(e.lab.peones) > 0 && S.pj[e.pj]
+    && (e.lab.aura != null ? e.lab.aura : (e.labEn && e.labEn.al) || '') === (al || '') && (anio == null || Number(e.anio) === Number(anio)))
+    .map(([k, e]) => ({ id: k, pj: S.pj[e.pj].nombre || 'otro personaje', anio: Number(e.anio), est: Number(e.est), peones: numv(e.lab.peones) })).sort((x, y) => x.anio - y.anio || x.est - y.est);
+}
+/* is the aura of that year already worked out, in the covenant's history? */
+function auraCalculada(al, anio) {
+  const f = (al ? (S.al[al] || {}).ficha : (S.estado || {}).ficha) || {}, H = (f.aura && f.aura.hist) || [];
+  return H.some(x => numv(x.a) === Number(anio) && x.mod !== '' && x.mod != null);
+}
+/* on the sheet: the extractions of the years not worked out yet (extraccionesDe), or null */
+function auraPendiente(f) {
+  const hechos = new Set((f.aura.hist || []).filter(x => x.mod !== '' && x.mod != null).map(x => numv(x.a))), ult = Math.max(-1e9, ...hechos), L = extraccionesDe(ctxId(), null).filter(x => !hechos.has(x.anio) && x.anio > ult);
+  if (!L.length) return null;
+  const anios = [...new Set(L.map(x => x.anio))];
+  return h('div', { class: 'ts' }, [h('div', { class: 'ts-t' }, [h('b', { text: 'Vis extraída del aura' }), h('span', { text: 'Años sin calcular todavía' })]),
+    h('ul', { class: 'ts-c' }, anios.map(a => { const X = L.filter(x => x.anio === a); return h('li', null, [h('span', null, [String(a) + ': ' + X.length + (X.length === 1 ? ' extracción' : ' extracciones'), h('small', { text: X.map(x => x.pj + ', ' + SEASONS[x.est - 1].toLowerCase() + ' (' + x.peones + (x.peones === 1 ? ' peón' : ' peones') + ')').join(' · ') })]), h('b', { text: '−' + X.length })]); })),
+    h('p', { text: 'Se restan del modificador anual al «Calcular el año», y entonces pasan a la historia del aura.' })]);
+}
+/* suggestions from the year: the vis movements that spend 3 or more pawns, and the extractions (the seasons, and those written by hand in the vis) */
 function visDelAnio(anio) {
-  let gasto = 0, extrae = 0;
+  let gasto = 0, extrae = extraccionesDe('', anio).length;
   Object.values(S.vis || {}).filter(v => Number(v.anio) === Number(anio)).forEach(v => {
     const net = ARTS.reduce((s, a) => s + numv(v.v && v.v[a]), 0), tipo = String(v.tipo || '');
     if (/encant|familiar|longevidad/i.test(tipo)) return;
     if (net <= -3) gasto++;
-    else if (net > 0 && /extra|recolect|fuente/i.test(tipo)) extrae++;
+    else if (net > 0 && /extra/i.test(tipo) && !/^extrae-/.test(v.auto || '')) extrae++;   // (gathering a source of vis takes nothing from the aura)
   });
   return { gasto: gasto, extrae: extrae };
 }
@@ -77,9 +98,9 @@ function visDelAnio(anio) {
 function openCalculoAura(f, guarda, sagaAura) {
   /* another covenant is apart from the saga's play: its characters' winters do not hold it back and there are no vis movements to
      suggest from (taken as it opens, for the covenant it is opened for) */
-  const ajena = esAjena();
+  const ajena = esAjena(), al = ctxId();
   const faltanAqui = anio => (ajena ? [] : faltan(anio));
-  const visAqui = anio => (ajena ? { gasto: 0, extrae: 0 } : visDelAnio(anio));
+  const visAqui = anio => (ajena ? { gasto: 0, extrae: extraccionesDe(al, anio).length } : visDelAnio(anio));
   const H = f.aura.hist.slice().sort((x, y) => numv(x.a) - numv(y.a));
   const ult = H[H.length - 1] || null;
   const anio0 = ult ? numv(ult.a) + 1 : (parseInt(f.fundada, 10) || new Date().getFullYear());
@@ -165,4 +186,4 @@ function openCalculoAura(f, guarda, sagaAura) {
   });
 }
 
-export { faltan, modificador, openCalculoAura, resultado, stress };
+export { auraCalculada, auraPendiente, extraccionesDe, faltan, modificador, openCalculoAura, resultado, stress };

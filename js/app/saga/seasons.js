@@ -384,7 +384,8 @@ function openXpEditor(pjId, anio, est, pre) {
   const invi = invitadoBox(d, pjId, existing, base, () => { lab.setRut(rutAhora); mejora.draw(); act.draw(d.tipo); ponMatriz(); });
   // at the service of his covenant or of the one that has him as a guest (servicio.js): fewer activities, and what he makes is for it
   if (d.serv) d.serv = { al: d.serv.al || '', n: d.serv.n, pg: (d.serv.pg == null ? d.serv.al : d.serv.pg) || '', pgN: d.serv.pgN || d.serv.n };
-  const paraQuien = () => { base.serv = d.serv ? d.serv.n : ''; };
+  const paraQuien = () => { base.serv = d.serv ? d.serv.n : ''; base.servAl = d.serv ? d.serv.al || '' : ''; };
+  base.estSel = () => skey(Number(d.anio), Number(d.est));   // (the season on the window, that may change)
   paraQuien();
   const serv = servicioBox(d, pjId, () => {
     paraQuien();
@@ -919,7 +920,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (d.anio && d.est) lab.setEst(skey(Number(d.anio), Number(d.est)));   // (the lab texts taken are those of the new season)
     autoMeses(); ponAventura(); act.draw(d.tipo);
     if (/^Estudio: (summa|tractatus|textos)$/.test(d.tipo || '')) drawEstudio();   // (the books taken are those of the new season)
-    syncCorr(); drawRows(); invi.draw(); monta.draw(); if (paso === 1) ponPaso();
+    syncCorr(); drawRows(); invi.draw(); monta.draw(); lab.refresca(); if (paso === 1) ponPaso();
   });
   cuando_.classList.add('act-cuando'); cuando_.hidden = true;
   /* la matriz de Totales de Laboratorio de base, para cualquier actividad de laboratorio (y traducir textos): se esconde sola si el panel de la

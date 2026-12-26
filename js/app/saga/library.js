@@ -179,6 +179,7 @@ function labSummary(e) {
   if (L.tipo === 'inventar') return 'Inventa ' + txLabel(L.hechizo || {}) + ' · ' + numv(L.acumulado) + ' de ' + numv((L.hechizo || {}).nivel) + ' puntos' + (L.fin ? ' · terminado' : '') + (L.exp ? ' · experimentando (+' + (L.exp.dado + L.exp.riesgo) + ', riesgo ' + L.exp.riesgo + '): ' + L.exp.fila : '');
   if (L.tipo === 'ayudar') return 'Ayuda ' + ayudaTxt(L);
   if (L.tipo === 'descifrar') return 'Descifra ' + (textosDesc(L).map(x => (x.n || 'un texto') + ' de ' + (x.autorTxt || 'otro mago') + ' · ' + numv(x.acumulado) + ' de ' + numv(x.nivel) + ' puntos' + (numv(x.acumulado) >= numv(x.nivel) ? ' · descifrado' : '')).join('; ') || 'un texto');
+  if (L.tipo === 'extraer') return 'Extrae ' + numv(L.peones) + (numv(L.peones) === 1 ? ' peón' : ' peones') + ' de vis Vim, para ' + (e.serv ? 'la reserva de ' + e.serv.n : 'la reserva de la alianza') + ' (−1 al modificador anual del aura' + (L.aura && S.al[L.aura] ? ' de ' + S.al[L.aura].n : '') + ')';
   if (L.tipo === 'traducir') return 'Traduce al latín: ' + ((L.textos || []).map(x => x.n || x).join(', ') || 'ningún texto');
   return '';
 }

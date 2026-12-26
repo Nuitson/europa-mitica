@@ -5,9 +5,12 @@
    biblioteca (agotar, traducir, el texto de lo inventado) lo calcula library.js a partir de ella. Borrar o cambiar la
    estación lo deshace. */
 import { ARTS_F, ARTS_T, artOf, h, norm } from '../base.js';
-import { S, tkey } from './state.js';
-import { canWrite, clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv, pjCar, sagaAura, lectoresTexto, skey, sname } from './rules.js';
+import { S, SEASONS, tkey } from './state.js';
+import { canWrite, clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv, pjCar, lectoresTexto, skey, sname } from './rules.js';
 import { datalist, field, inp, localPut, pjsSorted, sel, stamp } from './core.js';
+import { auraLab, curSeason, reservaVis } from './rules.js';
+import { auraCalculada, extraccionesDe } from './aura.js';
+import { sagaCov } from './covenant.js';
 import { cifrasDe, first, hasUsed, ownNotes, tefo, textosDesc, txLabel, txList, txProblems } from './library.js';
 import { hechCat } from '../info.js';
 import { simple, tiraExtraordinaria } from './labasist.js';
@@ -194,7 +197,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
   const expBono = () => w.exp && !['sinben', 'fracaso', 'pifia'].includes(w.exp.k) ? numv(w.exp.dado) + numv(w.exp.riesgo) : 0;
   const expPierde = () => !!w.exp && ['fracaso', 'pifia'].includes(w.exp.k);
   const expTira = riesgo => {
-    const r = tiraExtraordinaria({ riesgo: riesgo, aura: Math.max(0, numv(sagaAura())), per: numv(pjCar(pj)['Percepción']) });
+    const r = tiraExtraordinaria({ riesgo: riesgo, aura: Math.max(0, numv(auraLab(base, pjId).v)), per: numv(pjCar(pj)['Percepción']) });
     w.exp = { riesgo: numv(riesgo), dado: simple(), k: r.k, fila: r.n, lineas: r.lineas };
   };
   function expBox() {
@@ -441,17 +444,29 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     };
   }
 
-  /* Extracción de vis (ArM5 p. 100): Total de Laboratorio de Creo Vim; un peón de vis Vim por cada diez puntos o fracción */
+  /* Extracción de vis (ArM5 p. 100): Total de Laboratorio de Creo Vim; un peón de vis Vim por cada diez puntos o fracción, del aura del
+     laboratorio donde trabaja (auraLab). El vis va a la reserva de su alianza o a la de la que sirve (servicio.js), y el aura lo nota al calcular el año (aura.js) */
+  const extrae = () => { const LT = labTotal(pj, base, 'Creo', 'Vim', { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Extracción de vis'] }); return { LT: LT, pe: Math.max(0, Math.ceil(Math.max(0, LT.total) / 10)), au: auraLab(base, pjId) }; };
   function drawExtraer() {
     box.appendChild(modIn());
     box.appendChild(sum);
+    const pn = n => n + (n === 1 ? ' peón' : ' peones');
     upd = () => {
       sum.innerHTML = '';
-      const LT = labTotal(pj, base, 'Creo', 'Vim', { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Extracción de vis'] }), pe = Math.max(0, Math.ceil(Math.max(0, LT.total) / 10)), av = [];
-      if (sagaAura() <= 0) av.push('Hace falta un aura mágica: la vis se extrae del ambiente mágico.');
+      const { LT, pe, au } = extrae(), av = [], k = base.estSel ? base.estSel() : hasta, anio = Math.floor(k / 10), suya = sagaCov().n;
+      if (au.v <= 0) av.push('Hace falta un aura mágica: la vis se extrae del ambiente mágico, y el aura de ' + (au.n || suya) + ' es ' + au.v + '.');
       if (!pe) av.push('Con un Total de Laboratorio de ' + LT.total + ' no extrae ningún peón.');
-      sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de Creo Vim: ' + labTxt(LT) + '. Extrae ' + pe + (pe === 1 ? ' peón' : ' peones') + ' de vis Vim (uno por cada diez puntos o fracción).' }));
-      sum.appendChild(aviso(av) || okLine('Al guardar, ' + (pe === 1 ? 'el peón entra' : 'los ' + pe + ' peones entran') + ' en la reserva de vis (Vim)' + (base.serv ? ' de ' + base.serv : '') + '.'));
+      const avisos = aviso(av), al = base.servAl || '', futura = k >= skey(...curSeason());
+      // (what the entry had already put in the reserve is not counted twice)
+      const ya = al ? numv(((((S.av[origId] || {}).serv || {}).hecho || {})[al] || { vis: {} }).vis.Vim) : Object.values(S.vis || {}).filter(v => v.auto === 'extrae-' + origId).reduce((n, v) => n + numv(v.v && v.v.Vim), 0);
+      const hay = Math.max(0, (al ? numv((((S.al[al] || {}).ficha || {}).visres || {}).Vim) : numv(reservaVis().arte.Vim)) - ya);
+      const otras = extraccionesDe(au.al, anio).filter(x => x.id !== origId), n = otras.length + 1;
+      sum.appendChild(h('div', { class: 'ts' + (avisos ? ' mal' : '') }, [h('div', { class: 'ts-t' }, [h('b', { text: avisos ? 'No puede extraer vis' : 'Extrae ' + pn(pe) + ' de vis Vim' }), h('span', { text: 'Un peón por cada diez puntos o fracción' })]),
+        h('p', { text: 'Total de Laboratorio de Creo Vim: ' + labTxt(LT) + '.' }), avisos,
+        avisos ? null : h('ul', { class: 'ts-c' }, [
+          h('li', null, [h('span', null, ['Va a la reserva de vis de ' + (base.serv || suya), h('small', { text: (futura ? 'Entra al pasar de estación.' : 'Entra al guardar: la estación ya ha pasado.') + (base.serv ? ' Es para la alianza a la que sirve.' : ' Para que sea de otra, elígela en «Servicio a una alianza».') })]), h('b', { text: 'Vim ' + hay + ' → ' + (hay + pe) })]),
+          h('li', null, [h('span', null, ['Sale del aura de ' + (au.n || suya) + ' (' + au.v + ')', h('small', { text: 'Cada extracción resta 1 al modificador anual del aura. ' + (n === 1 ? 'Es la única de ' + anio : 'Con las otras de ' + anio + ' (' + otras.map(x => x.pj + ', ' + SEASONS[x.est - 1].toLowerCase()).join('; ') + '), −' + n) + '. '
+            + (auraCalculada(au.al, anio) ? 'El aura de ' + anio + ' ya está calculada: habría que calcularla otra vez.' : 'El nivel no baja ahora: se decide al calcular el aura del año.') })]), h('b', { text: '−1' })])])].filter(Boolean)));
     };
   }
 
@@ -471,8 +486,8 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     if (!kind) return { lab: null, add: [] };
     if (bloq.length) return { error: 'No se cumplen los requisitos: ' + bloq[0] };
     if (kind === 'extraer') {
-      const LT = labTotal(pj, base, 'Creo', 'Vim', { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Extracción de vis'] });
-      return { lab: { tipo: kind, total: LT.total, peones: Math.max(0, Math.ceil(Math.max(0, LT.total) / 10)), arte: 'Vim', mod: numv(w.mod) || 0 }, add: [] };
+      const { LT, pe, au } = extrae();
+      return { lab: { tipo: kind, total: LT.total, peones: pe, arte: 'Vim', mod: numv(w.mod) || 0, aura: au.al }, add: [] };   // (aura: whose it is)
     }
     if (kind === 'aprender') {
       const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
@@ -510,9 +525,9 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     const LT = labTotal(pj, base, 'Creo', 'Vim', { pjId: pjId, act: ['Extracción de vis'] }).total;
     return { nuevos: nuevos.length, alcanza: nuevos.filter(t => numv(t.nivel) <= labTotal(pj, base, t.tec, t.forma, { ajeno: ajeno(t), pjId: pjId, act: ['Hechizos', 'Textos'] }).total).length,
       trabajan: magos().filter(p => trabajo(p._id)).map(p => p.nombre), proyectos: P.length, abiertos: P.map(p => ({ id: p.id, n: p.hechizo.n, acc: p.acc, nivel: numv(p.hechizo.nivel) })), cifrados: cif_.length, cifradosId: cif_.map(t => t._id),
-      traducibles: D.filter(sinUsar).length, cogidos: { nuevos: N.length > nuevos.length, cifrados: C.length > cif_.length, traducibles: D.some(t => !sinUsar(t)) }, peones: sagaAura() > 0 ? Math.max(0, Math.ceil(Math.max(0, LT) / 10)) : 0 };
+      traducibles: D.filter(sinUsar).length, cogidos: { nuevos: N.length > nuevos.length, cifrados: C.length > cif_.length, traducibles: D.some(t => !sinUsar(t)) }, peones: auraLab(base, pjId).v > 0 ? Math.max(0, Math.ceil(Math.max(0, LT) / 10)) : 0 };
   }
-  return { box: box, draw: draw, collect: collect, hay: hay, setEst: k => { cuando = k; if (/^(aprender|descifrar|traducir)$/.test(kind)) draw(kind); }, setRut: r => { rx.bono = r.bono || 0; rx.horas = r.horas || 0; upd(); alMod(); } };
+  return { box: box, draw: draw, collect: collect, hay: hay, setEst: k => { cuando = k; if (/^(aprender|descifrar|traducir)$/.test(kind)) draw(kind); }, refresca: () => upd(), setRut: r => { rx.bono = r.bono || 0; rx.horas = r.horas || 0; upd(); alMod(); } };
 }
 
 /* adds to the batch the spells a season's lab work puts on the sheet, taking out what the entry put there before.

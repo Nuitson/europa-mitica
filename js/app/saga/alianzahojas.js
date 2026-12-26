@@ -18,7 +18,7 @@ import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } fr
 import { calc, canWrite, curSeason, entriesOf, esMagico, guessCat, habLevel, newId, numv, pjCar, skey, sname, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt } from './rules.js';
 import { contabilidad, extrasEstudio, lsd, openTesEditor, plataCreada, tesMiniTable, writeEstado } from './seasons.js';
 import { labCalc, labData } from './laboratory.js';
-import { openCalculoAura } from './aura.js';
+import { auraPendiente, openCalculoAura } from './aura.js';
 import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
 import { viewConcilio } from './concilio.js';
 import { retratoDe } from './imagenes.js';
@@ -697,10 +697,11 @@ function viewAura(content, f) {
   const a = f.aura;
   content.appendChild(R.stats({ items: [{ l: 'Nivel', v: String(sagaAura()), s: esAjena() ? 'el aura de la alianza' : 'el aura de la saga' }, { l: 'Área', v: a.area || '—' }, { l: 'Regio', v: a.regio || '—' }] }));
   { const g = auraVis(); g.update({ nivel: sagaAura(), tipo: a.tipo || 'magica', enRegio: !!a.enRegio, regiones: a.regiones || [] }); content.appendChild(h('div', { class: 'hoja-aura hoja-aura-sola' }, g.el)); }
+  { const p = auraPendiente(f); if (p) content.appendChild(p); }
   if (!a.hist.length) { content.appendChild(h('p', { class: 'note', text: 'Sin historia del aura todavía.' })); return; }
   const H = a.hist.slice().sort((x, y) => numv(x.a) - numv(y.a));
   content.appendChild(R.chart({ kind: 'step', x: H.map(x => String(x.a)), series: [{ n: 'Nivel actual', v: H.map(x => numv(x.act !== '' && x.act != null ? x.act : x.base)) }], y: 'Nivel del aura', cap: 'Evolución del aura', ymin: 0 }));
-  content.appendChild(grid(['Año', 'Nivel base', 'Nivel actual', 'Peones gastados', 'Modificador', 'Resultado', 'Dados de pifia'], H.map(x => [x.a, x.base, x.act, x.peones, x.mod, x.res, x.pifia].map(v => String(v == null ? '' : v)))));
+  content.appendChild(grid(['Año', 'Nivel base', 'Nivel actual', 'Gastos / extracciones de vis', 'Modificador', 'Resultado', 'Dados de pifia'], H.map(x => [x.a, x.base, x.act, x.peones, x.mod, x.res, x.pifia].map(v => String(v == null ? '' : v)))));
 }
 /* the three ways to keep the accounts (Covenants, section 5): the master's choice, in saga/estado → contabilidad */
 const MODOS = [
