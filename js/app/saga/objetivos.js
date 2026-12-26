@@ -124,7 +124,7 @@ function opciones(pjId, o, a, e) {
       let px = calid(avanceLibro(pj, numv(l.calidad)));
       if (l.tipo !== 'Tractatus') { const lim = costo(r, numv(l.nivel)) - pr.xp; if (lim <= 0) return; px = Math.min(px, lim); }
       if (px <= 0) return;
-      add({ tipo: tipo, actividad: 'Estudiar «' + (l.n || l.tipo) + '»', reparto: [{ r: r, px: px }], px: px, ok: lee,
+      add({ tipo: tipo, libro: l._id, actividad: 'Estudiar «' + (l.n || l.tipo) + '»', reparto: [{ r: r, px: px }], px: px, ok: lee,
         porque: (l.tipo === 'Tractatus' ? 'Tractatus de calidad ' + l.calidad + '. Solo se lee una vez.' : 'Summa de nivel ' + l.nivel + ' y calidad ' + l.calidad + '.') + (lee ? '' : ' Necesita ' + idi + ' 4 o más y Artes Liberales para leerlo.') + nota });
     });
     if (arte) {
@@ -217,7 +217,7 @@ function usa(pjId, o, op, a, e) {
     toast(t.texto);
   }
   // the season's lab panel (labwork.js) opens with the objective's spell: the text to learn it from, or the spell to invent
-  openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota, vis: op.vis || null, proyecto: op.proyecto || null, hechizo: op.hechizo || null, textos: op.textos || null });
+  openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota, vis: op.vis || null, proyecto: op.proyecto || null, hechizo: op.hechizo || null, textos: op.textos || null, libro: op.libro || '' });
 }
 
 async function guarda(pjId, lista, msg) {

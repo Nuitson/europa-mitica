@@ -66,7 +66,7 @@ function situacion(x) {
   const nLib = [L.sumas.length ? n_(L.sumas.length, 'summa', 'summae') : '', L.tratL.length ? n_(L.tratL.length, 'tractatus', 'tractatus') : ''].filter(Boolean).join(' y ');
   const inv = invitadoEn(x.pjId), nInv = inv && inv.lab ? labsDe(inv.id).length : 0;   // (a guest can improve one of that covenant)
   return Object.assign({}, A.reglas, {
-    'Estudio: textos': nLib ? { hay: nLib + ' que le sirven' } : { no: 'La biblioteca no tiene ningún libro que le sirva.' },
+    'Estudio: textos': nLib ? { hay: nLib + ' que le sirven' } : { no: L.ocupados && L.ocupados.length ? 'Los libros que le sirven los usan otros personajes esta estación.' : 'La biblioteca no tiene ningún libro que le sirva.' },
     'Estudio: vis': { hay: 'Aura ' + sagaAura() + '. ' + (vis.length ? 'Hay vis bastante de ' + (vis.length > 4 ? vis.length + ' Artes' : vis.join(', ')) : 'No hay vis bastante en la reserva: solo con un significato') },
     'Aprender': A.maestros.length ? { hay: A.maestros.slice(0, 3).join(' · ') + (A.maestros.length > 3 ? ' y ' + (A.maestros.length - 3) + ' más' : '') } : { no: 'Nadie enseña esta estación. El maestro tiene que elegir antes «Enseñar».' },
     'Enseñar': A.ensena ? { hay: 'Puede enseñar ' + A.ensena } : { no: 'No sabe nada lo bastante bien: hace falta 5 en un Arte o 2 en una Habilidad.' },

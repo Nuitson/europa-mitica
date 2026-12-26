@@ -998,6 +998,7 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
             }
             if ($ruta === 'saga/estado' && $rol !== 'master') $datos = estadoIntacto($saga['id'], votoIntacto($saga['id'], $datos));
             if ($rol !== 'master' && str_starts_with($ruta, 'personajes/')) $datos = cifrasIntactas($saga['id'], $ruta, fichaCerradaIntacta($saga['id'], $ruta, $datos));
+            if (str_starts_with($ruta, 'avance/')) libroLibre($saga['id'], $ruta, $datos);
             guardarDoc($saga['id'], $ruta, json_encode($datos, JSON_OUT), $t, $u['id']);
             $escritas[$ruta] = true;
         }
@@ -1066,6 +1067,24 @@ function fichaCerradaIntacta(string $saga, string $ruta, stdClass $datos): stdCl
     // (a published character is not hidden again by its player: that would open its sheet)
     if ($despublica && (!property_exists($v, 'publicado') || $v->publicado !== false)) { if (property_exists($v, 'publicado')) $datos->publicado = $v->publicado; else unset($datos->publicado); }
     return $datos;
+}
+/* un libro (summa, tractatus o realia) solo lo estudia un personaje por estación (rules.js, lectoresDe): aquí se mira también con dos personas
+   guardando a la vez. No se mira en las estaciones ya pasadas (un personaje que se importa con las suyas) ni si la estación ya tenía ese libro */
+function estudiaLibro($d): string {
+    return $d instanceof stdClass && in_array($d->tipo ?? '', ['Estudio: summa', 'Estudio: tractatus'], true) && is_string($d->libro ?? null) ? $d->libro : '';
+}
+function libroLibre(string $saga, string $ruta, stdClass $datos): void {
+    $libro = estudiaLibro($datos);
+    if ($libro === '' || !preg_match('/--(-?\d+)-([1-4])$/', $ruta, $m)) return;
+    $hoy = json_decode((string) consulta("SELECT datos FROM docs WHERE saga = ? AND ruta = 'saga/estado'", [$saga])->fetchColumn());
+    if ($hoy instanceof stdClass && isset($hoy->anio, $hoy->est) && (int) $m[1] * 4 + (int) $m[2] < (int) $hoy->anio * 4 + (int) $hoy->est) return;
+    $otros = [];
+    foreach (consulta("SELECT ruta, datos FROM docs WHERE saga = ? AND ruta LIKE ?", [$saga, 'avance/%' . $m[0]])->fetchAll() as $f) {
+        if (estudiaLibro(json_decode((string) $f['datos'])) !== $libro) continue;
+        if ($f['ruta'] === $ruta) return;
+        $otros[] = substr($f['ruta'], 7, -strlen($m[0]));
+    }
+    foreach ($otros as $pj) if (personajeDe($saga, $pj)) throw new Fallo('ocupado', 'Otro personaje usa ese libro esa estación.');
 }
 /* de qué magos entiende las notas cifradas (cifras; js/app/saga/cifras.js) lo escribe el máster: lo que guarde un jugador lo deja como estaba */
 function cifrasIntactas(string $saga, string $ruta, stdClass $datos): stdClass {

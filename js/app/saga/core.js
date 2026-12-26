@@ -123,6 +123,7 @@ async function dbWrite(fn, okMsg, opts) {
     const code = e && e.code;
     if (code === 'aborted' && opts && opts.conflicto) return 'conflicto';
     if (code === 'aborted') toast('Otra persona está cambiando lo mismo ahora mismo: espera un momento y vuelve a intentarlo.');
+    else if (code === 'ocupado') toast('Otro personaje usa ese libro esa estación, y un libro solo lo usa uno a la vez: elige otro.');
     else if (code === 'permission_denied') toast('No tienes permiso para guardar este cambio: pídeselo al máster.');
     else if (code === 'invalid_argument' || code === 'transform_error') toast('No se ha podido guardar: los datos no son válidos.');
     else if (code === 'quota_exceeded') toast('La base de datos de la página está llena. Borra entradas antiguas para seguir guardando.');

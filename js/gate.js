@@ -481,7 +481,7 @@ function makeDb(ses) {
   window.addEventListener('online', () => poll());
   window.addEventListener('offline', () => setOnline(false));
   const mapErr = e => {
-    const code = { conflicto: 'aborted', unavailable: 'unavailable', sesion: 'revoked', permiso: 'permission_denied', ruta: 'invalid_argument', peticion: 'invalid_argument', grande: 'invalid_argument', no_encontrado: 'not_found' }[e.code] || 'internal';
+    const code = { conflicto: 'aborted', ocupado: 'ocupado', unavailable: 'unavailable', sesion: 'revoked', permiso: 'permission_denied', ruta: 'invalid_argument', peticion: 'invalid_argument', grande: 'invalid_argument', no_encontrado: 'not_found' }[e.code] || 'internal';
     return Object.assign(new Error(e.message), { code: code });
   };
   /* three versions of a document (what this page had, what this page makes of it, what someone else saved meanwhile): the merge, part

@@ -13,7 +13,7 @@ import { ACT_OCULTOS, ACT_TIPOS, conFuera, otraXp, otrasTxt, S, SEASONS, tkey } 
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { aplicaRutinas, rutDibujo, rutGuarda, rutinaBox, rutLinea, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -145,6 +145,8 @@ function viewSeasons(slug) {
       if (ent) {
         info.appendChild(h('div', { class: 'xa', text: [ent.tipo, ent.actividad].filter(Boolean).join(' · ') || 'Sin descripción' }));
         if (ent.premio && ent.tipo !== 'Aventura') info.appendChild(h('div', { class: 'xa lab-line', text: 'Aventura «' + ent.premio.n + '»: la experiencia de la estación es la suya.' }));
+        { const L = /^Estudio: (summa|tractatus)$/.test(ent.tipo || '') ? lectoresDe(ent.libro, a, e, p._id) : [];
+          if (L.length) info.appendChild(h('div', { class: 'note warn xa-mal', text: 'El mismo libro lo estudia también ' + L.join(', ') + ' esta estación: un libro solo lo usa un personaje por estación. Uno de los dos tiene que cambiar.' })); }
         otrasTxt(ent).forEach(t => info.appendChild(h('div', { class: 'xa lab-line', text: t })));
         if (ent.lab) info.appendChild(h('div', { class: 'xa lab-line', text: labSummary(ent) }));
         if (servTxt(ent)) info.appendChild(h('div', { class: 'xa serv-l', text: servTxt(ent) }));
@@ -530,16 +532,20 @@ function openXpEditor(pjId, anio, est, pre) {
     const r = estCalc && estCalc();
     if (r) autoFila(r.b.tema || '', r.px, r.b.n);
   };
+  const ocupadoTxt = L => { const b = conFuera('li')[d.libro] || libroAliado(d.libro); return '«' + ((b && b.n) || 'Ese libro') + '» lo estudia ' + L.join(', ') + ' en ' + sname(d.anio, d.est) + ', y un libro solo lo usa un personaje por estación: elige otro libro u otra estación.'; };
   /* the books of the library that serve this character: the summae that still teach something and the tractatus not read yet */
   const librosDe = () => {
-    const libros = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).concat(librosAliados(pjId))
+    const todos = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).concat(librosAliados(pjId))
       // the books of the Arts (Techniques and Forms) are for magi and apprentices: the rest only get those of Abilities (a book already chosen stays)
       .filter(x => /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || x._id === d.libro || !ARTS.some(a => tkey(a) === tkey(x.tema || '')));
+    // (a book another character studies this season is taken: it is not offered; the one already chosen stays, with its warning)
+    const cogido = x => x._id !== d.libro && lectoresDe(x._id, d.anio, d.est, pjId).length > 0, libros = todos.filter(x => !cogido(x));
     const porNombre = (a, b) => String(a.n).localeCompare(String(b.n), 'es');
     const sumasTodas = libros.filter(x => x.tipo === 'Summa').sort(porNombre);
     const gastadas = sumasTodas.filter(x => agotada(x) && x._id !== d.libro), sumas = sumasTodas.filter(x => !gastadas.includes(x));
     const tratados = libros.filter(x => x.tipo === 'Tractatus' || x.tipo === 'Realia'), leidos = tratados.filter(tratadoLeido), tratL = tratados.filter(x => !leidos.includes(x)).sort(porNombre);
-    return { sumas, gastadas, leidos, tratL };
+    const ocupados = todos.filter(x => cogido(x) && /^(Summa|Tractatus|Realia)$/.test(x.tipo || '') && !agotada(x) && !(x.tipo !== 'Summa' && tratadoLeido(x))).sort(porNombre);
+    return { sumas, gastadas, leidos, tratL, ocupados };
   };
   // (another Art, or another way to study it, asks for another environment: it has to be confirmed again)
   const temaEst = () => { const b = d.libro && (conFuera('li')[d.libro] || libroAliado(d.libro)); return /^Estudio: (summa|tractatus|textos)$/.test(d.tipo || '') ? 'txt:' + clave((b && b.tema) || '') : d.tipo === 'Estudio: vis' ? 'vis:' + ((d.visEst && d.visEst.arte) || '') : ''; };
@@ -551,7 +557,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (!/^Estudio: summa$/.test(t)) ponTopeFila(null);
     if (/^Estudio: (summa|tractatus|textos)$/.test(t)) {
       const summa = t === 'Estudio: summa', pend = t === 'Estudio: textos';
-      const { sumas, gastadas, leidos, tratL } = librosDe();
+      const { sumas, gastadas, leidos, tratL, ocupados } = librosDe(), otros = lectoresDe(d.libro, d.anio, d.est, pjId);
       const L = summa ? sumas : tratL;
       const res = h('p', { class: 'fh', 'aria-live': 'polite' });
       const topeBox = h('div', { class: 'ts-par', 'aria-live': 'polite' });
@@ -594,6 +600,8 @@ function openXpEditor(pjId, anio, est, pre) {
       condRecalcula = () => { const r = calc2(); if (r) autoFila(r.b.tema || '', r.px, r.b.n); };
       if (leidos.length && !summa) kids.push(h('p', { class: 'fh', text: 'Cada mago lee un tractatus una sola vez: no salen los que ya ha estudiado (' + leidos.map(x => x.n).join(', ') + ').' }));
       if (gastadas.length) kids.push(h('p', { class: 'fh', text: 'No salen las summae que ya no le enseñan nada (tiene el rasgo a su nivel o más): ' + gastadas.map(x => x.n + ' (' + x.tema + ' ' + x.nivel + ')').join(', ') + '.' }));
+      if (ocupados.length) kids.push(h('p', { class: 'fh', text: 'Un libro solo lo usa un personaje por estación. Ocupados en ' + sname(d.anio, d.est) + ': ' + ocupados.map(x => '«' + x.n + '» (' + lectoresDe(x._id, d.anio, d.est, pjId).join(', ') + ')').join(', ') + '.' }));
+      if (otros.length) kids.push(h('p', { class: 'note warn', text: ocupadoTxt(otros) }));
       // the two buttons: a summa or a tractatus (the one chosen shows its card)
       kids.push(h('div', { class: 'fld-row' }, [
         h('div', { class: 'fld w2' }, [h('span', { class: 'fl', text: 'Summa de la biblioteca' }), selectorLibros(sumas, summa ? d.libro || '' : '', v => eligeLibro('Estudio: summa', v), { rotulo: 'Elegir una summa', vacio: 'Elige el libro: verás su tarjeta.', titulo: 'Elige una summa', sin: 'La biblioteca no tiene summae.' })]),
@@ -906,6 +914,7 @@ function openXpEditor(pjId, anio, est, pre) {
   cuando_.addEventListener('change', () => {
     if (pr && !pr.mano && !aventurasDe(pj, d.anio, d.est).some(x => x.partida === pr.partida) && !(existing && existing.premio === pr)) fuente('');
     autoMeses(); ponAventura(); act.draw(d.tipo);
+    if (/^Estudio: (summa|tractatus|textos)$/.test(d.tipo || '')) drawEstudio();   // (the books taken are those of the new season)
     syncCorr(); drawRows(); invi.draw(); monta.draw(); if (paso === 1) ponPaso();
   });
   cuando_.classList.add('act-cuando'); cuando_.hidden = true;
@@ -971,7 +980,8 @@ function openXpEditor(pjId, anio, est, pre) {
   monta.draw();
   act.draw(d.tipo);
   // coming from a book of the library («Añadir a mis estaciones»): its PX are proposed as if it had been chosen here
-  if (!existing && pre && pre.libro) { const r = estCalc && estCalc(); if (r) autoFila(r.b.tema || '', r.px, r.b.n); }
+  if (!existing && pre && pre.libro && (pre.reparto || []).length) d.reparto[0]._auto = true;   // (an objective's proposal brings its row already worked out)
+  else if (!existing && pre && pre.libro) { const r = estCalc && estCalc(); if (r) autoFila(r.b.tema || '', r.px, r.b.n); }
   if (!existing && pre && pre.practica && pracPon) pracPon();
   // (a book written or copied before its exposure counted: its 2 px are proposed when it is opened)
   if (d.tipo && (!existing || (esLib(d.tipo) && !propias().some(r => String(r.r || '').trim())))) { ponExp(); drawRows(); }
@@ -1032,6 +1042,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (pjId + '--' + Number(d.anio) + '-' + Number(d.est) !== origId && S.av[pjId + '--' + Number(d.anio) + '-' + Number(d.est)]) return { m: pj.nombre + ' ya tiene una actividad en ' + sname(d.anio, d.est) + '.', c: cuando_ };
     if (d.serv && !sirve(t)) return { m: '«' + nombreTipo(t) + '» es en beneficio propio: no vale como servicio a ' + d.serv.n + '.', c: serv.box };
     if (t === 'Estudio: textos') return { m: 'Elige una summa o un tractatus de la biblioteca.', c: estudio };
+    if (/^Estudio: (summa|tractatus)$/.test(t)) { const L = lectoresDe(d.libro, d.anio, d.est, pjId); if (L.length) return { m: ocupadoTxt(L), c: estudio }; }
     const b = d.libro && (conFuera('li')[d.libro] || libroAliado(d.libro));
     if (t === 'Estudio: summa' && b && agotada(b)) return { m: '«' + b.n + '» es de nivel ' + b.nivel + ' y ' + pj.nombre + ' ya tiene ' + b.tema + ' a ' + traitLevel(base, b.tema).lv + ': elige otro libro.', c: estudio };
     if (t === 'Estudio: tractatus' && b && tratadoLeido(Object.assign({ _id: d.libro }, b))) return { m: '«' + b.n + '» ya lo ha estudiado ' + pj.nombre + ', y un tractatus solo se lee una vez: elige otro.', c: estudio };
