@@ -566,7 +566,7 @@ function openXpEditor(pjId, anio, est, pre) {
         // a summa gives no px beyond its level: only what is left to reach it counts (the Lector Perceptivo's +3 is part of that; the Bono de Estudio's extra goes on top if the option says so)
         const falta = tope ? 0 : summa && numv(b.nivel) && String(b.tema || '').trim() ? Math.max(0, (artOf(b.tema) ? artCost : abCost)(numv(b.nivel)) - lvl.xp) : Infinity;
         const px = extrasEstudio() ? Math.min(bruto, falta) + bo : Math.min(bruto + bo, falta);
-        res.textContent = summa && !numv(b.nivel) ? 'La summa no tiene puesto su nivel: no se sabe hasta dónde enseña.' : !String(b.tema || '').trim() ? 'El libro no dice de qué Arte o Habilidad es.' : '';
+        res.textoArtes = summa && !numv(b.nivel) ? 'La summa no tiene puesto su nivel: no se sabe hasta dónde enseña.' : !String(b.tema || '').trim() ? 'El libro no dice de qué Arte o Habilidad es.' : '';
         if (String(b.tema || '').trim()) {
           // (the px that go in are those saved: with the Affinity and the months lost, and never past what is left to reach the level)
           const ef = v => pxSinTope({ r: b.tema, _in: v, _raw: true }), art = artOf(b.tema);
@@ -617,7 +617,7 @@ function openXpEditor(pjId, anio, est, pre) {
         const a = w.arte;
         if (!a) { visTxt.textContent = 'Elige el Arte que estudia: la vis tiene que ser de ese Arte.'; formula.textContent = ''; return; }
         const pe = peonesDe(a), hay = numv(stock[a]) + (existing && existing.visEst && existing.visEst.arte === a && !existing.signif ? numv(existing.visEst.peones) : 0);
-        visTxt.textContent = a + ' ' + traitLevel(base, a).lv + ': gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' de vis de ' + a + ' (1 por cada 5 puntos del Arte, o fracción' + mas + ').' +
+        visTxt.textoArtes = a + ' ' + traitLevel(base, a).lv + ': gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' de vis de ' + a + ' (1 por cada 5 puntos del Arte, o fracción' + mas + ').' +
           (d.signif ? ' Con el significato no se gasta vis de la reserva.' : ' La reserva tiene ' + hay + (hay >= pe ? '.' : ': no basta.'));
         const vir = e.visDado, bo = presente() ? e.visCond : 0, dado = String(w.dado).trim() === '' ? null : Math.max(0, Math.round(numv(w.dado)));
         const partes = ['dado de estrés' + (dado != null ? ' (' + dado + ')' : ''), 'aura ' + aura].concat(vir ? [signed(vir).replace(/^\+/, '') + ' (' + virN + ')'] : [], bo ? [bo + ' (Bono de Estudio)'] : []);
@@ -1374,7 +1374,7 @@ function openVisEditor(id, anio, est) {
 function openVisPlata(anio, est, pre) {
   const d = { anio: anio, est: est, que: 'venta', arte: ARTS[0], peones: '', precio: 10, con: (pre && pre.con) || '' };
   const tot = h('p', { class: 'note' });
-  const upd = () => { const n = Math.max(0, numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100; tot.textContent = (d.que === 'venta' ? 'Salen ' : 'Entran ') + n + (n === 1 ? ' peón' : ' peones') + ' de ' + d.arte + ' y ' + (d.que === 'venta' ? 'entran ' : 'salen ') + lb + (lb === 1 ? ' libra' : ' libras') + ' de plata.'; };
+  const upd = () => { const n = Math.max(0, numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100; tot.textoArtes = (d.que === 'venta' ? 'Salen ' : 'Entran ') + n + (n === 1 ? ' peón' : ' peones') + ' de ' + d.arte + ' y ' + (d.que === 'venta' ? 'entran ' : 'salen ') + lb + (lb === 1 ? ' libra' : ' libras') + ' de plata.'; };
   const peIn = inp(d.peones, v => { d.peones = v; upd(); }, { type: 'number', min: '1', step: '1', inputmode: 'numeric' });
   const body = [seasonPicker(d),
     h('div', { class: 'fld-row tri' }, [field('Es una', sel([['venta', 'Venta de vis'], ['compra', 'Compra de vis']], d.que, v => { d.que = v; upd(); })),

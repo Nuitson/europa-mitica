@@ -75,7 +75,7 @@ function filasFicha(pj, c, pjId) {
     const pon = f => {
       const r = pl && pl.k === 'condensa' && f && f !== pl.forma && otras ? otras : herm;
       val.textContent = String(r.total + (f ? forma(f) : 0));
-      nota.textContent = (f ? 'Parma Mágica + ' + f + ' ' + forma(f) : 'Parma Mágica, sin Forma') + (r === otras ? ' (Condensa: la mitad)' : '') + auraN(r);
+      nota.textoArtes = (f ? 'Parma Mágica + ' + f + ' ' + forma(f) : 'Parma Mágica, sin Forma') + (r === otras ? ' (Condensa: la mitad)' : '') + auraN(r);
     };
     const s = sel([['', 'Forma…']].concat(FORMAS.map(f => [f, f + ' ' + forma(f)])), '', pon, { class: 'res-forma', 'aria-label': 'Forma del hechizo que resiste' });
     pon('');

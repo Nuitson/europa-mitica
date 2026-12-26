@@ -71,7 +71,7 @@ function openEligeRasgo(o) {
       'aria-label': x.n + ', ' + (sub ? sub + ', ' : '') + 'nivel ' + c.lv + (sube ? ', sube a ' + c.lv2 : '') + '. ' + pie, onclick: () => elige(x.n) }, [
       h('span', { class: 'er-lv' }, [h('b', { text: String(c.lv) }), sube ? h('i', { text: '→ ' + c.lv2 }) : null]),
       h('span', { class: 'er-c' }, [
-        h('span', { class: 'er-n' }, [x.tipo === 'arte' ? h('em', { text: ABBR[artOf(x.n)] }) : null, h('span', { text: x.corto || x.n })]),
+        h('span', { class: 'er-n' }, [x.tipo === 'arte' ? h('em', { class: 'art-ic art-' + ABBR[artOf(x.n)].toLowerCase(), 'aria-hidden': 'true' }) : null, h('span', { text: x.corto || x.n })]),
         sub ? h('span', { class: 'er-s', text: sub }) : null,
         h('span', { class: 'er-b', 'aria-hidden': 'true' }, [h('i', { class: 'er-b2', style: 'width:' + c.luego + '%' }), h('i', { class: 'er-b1', style: 'width:' + c.antes + '%' })]),
         h('span', { class: 'er-f', text: pie }),

@@ -18,6 +18,7 @@ import { cambiaImg, guardaFoto } from './imagenes.js';
 import { conVista } from './biblioteca.js';
 import { cambiaUso } from './actividades.js';
 import { stDe } from './equipo.js';
+import { chipsTefo } from './hechizotip.js';
 import { campoValores, guardaValores, stTxt } from './valoresarma.js';
 
 // (read when it is drawn, not on loading: rules.js and this one import each other in a circle)
@@ -68,7 +69,7 @@ const cargasTxt = n => (n ? n + (n === 1 ? ' carga' : ' cargas') : 'Sin cargas')
 const ptsDe = x => (esMagico(x) && numv(x.nivel) > 0 ? 2 * Math.ceil(numv(x.nivel) / 5) : 0);
 function datosObjeto(x) {
   const magico = esMagico(x), a = artesDe(x), n = cantOf(x), tipo = x.tipo || 'Otro';
-  return { img: x.img, color: colorDe(x), dibujo: () => dibujoObjeto(colorDe(x), tipo), insignia: tipo, eye: a ? ABBR[a.t] + ABBR[a.f] : '',
+  return { img: x.img, color: colorDe(x), dibujo: () => dibujoObjeto(colorDe(x), tipo), insignia: tipo, artes: a ? chipsTefo({ tec: a.t, forma: a.f }) : null,
     cifra: magico && numv(x.nivel) ? numv(x.nivel) : '', cifraTxt: 'Nivel', marcas: (n === 1 ? [] : [{ t: n ? '× ' + n : 'No queda', mal: !n }]).concat(conCargas(x) ? [{ t: cargasTxt(numv(x.cargas)), mal: !numv(x.cargas) }] : []).concat(x.uso === 'secreto' ? [{ t: 'Secreto', mal: true, title: 'Solo lo ven su jugador y el máster' }] : []),
     titulo: String(x.n || '').trim() || 'Sin nombre', desc: String(x.nota || '').trim(), autor: String(x.donde || '').trim() || 'Sin asignar', sub: n === 1 ? '1 pieza' : n + ' piezas' };
 }

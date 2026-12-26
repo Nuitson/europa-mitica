@@ -8,7 +8,7 @@
    - Encantamientos (#libros--encantamientos): textos de laboratorio de objetos encantados (textos/{id} con clase 'enc').
    - Hechizos (#libros--hechizos): los textos de laboratorio de hechizos, con lo que hacen las estaciones (saga/library.js).
    Lo que se trae de la hoja guarda en hoja el id que tenía cada fila, para que lo que dicen las estaciones de ella siga valiendo. */
-import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
+import { campoImagen, dibujoTexto, guardaImagen } from './imagenlibro.js';
 import { zoomImg } from '../blocks.js';
 import { ARTS_F, ARTS_T, artOf, DOCS, h, IMG, R, scrollHint } from '../base.js';
 import { page } from '../views.js';
@@ -226,7 +226,7 @@ function openEncEditor(id, como) {
     h('div', { class: 'fld-row tri' }, [f('base', 'Base', { type: 'number', inputmode: 'numeric' }), f('nivel', 'Nivel', { type: 'number', inputmode: 'numeric' }), f('usos', 'Usos al día', { placeholder: '1, 24, Ilimitado…' })]),
     h('div', { class: 'fld-row tri' }, [f('alc', 'Alcance'), f('dur', 'Duración'), f('obj', 'Objetivo')]),
     f('extra', 'Extra', { placeholder: 'Penetración, control de objeto, efecto ambiental…' }),
-    campoImagen(d, () => dibujoArte(d.forma, d.tec)),
+    campoImagen(d, () => dibujoTexto(d.tec, d.forma, 'Enc')),
     h('div', { class: 'fld-row' }, [f('autor', 'Autor o escriba'), f('prop', 'Propietario')]), f('nota', 'Notas')];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const valida = () => (String(d.n || '').trim() ? null : [body[0], 'Escribe el efecto.']);

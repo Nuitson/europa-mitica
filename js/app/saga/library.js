@@ -5,7 +5,7 @@
    La columna Idioma dice en qué está el texto: «Latín» (o griego, árabe…) es legible para quien sepa el idioma a 4
    (ArM5 p. 164); el nombre de un mago («Nuit ex Merenita») son sus notas cifradas, que otro tiene que descifrar o
    traducir antes (ArM5 p. 161). «Agotado por» lleva los nombres de pila de quien ya lo ha aprendido. */
-import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
+import { campoImagen, dibujoTexto, guardaImagen } from './imagenlibro.js';
 import { ABBR, ARTS_F, ARTS_T, artOf, DOCS, h, R } from '../base.js';
 import { archivoDe, S, tkey } from './state.js';
 import { canWrite, curSeason, numv, sname, skey } from './rules.js';
@@ -241,7 +241,7 @@ function openTextEditor(id, como) {
     h('div', { class: 'fld-row' }, [field('Idioma', inp(d.idioma, v => { d.idioma = v; }, { list: dlI, autocomplete: 'off' }), 'Latín u otro idioma; el nombre de un mago si son sus notas cifradas.'),
       field('Autor o escriba', inp(d.autor, v => { d.autor = v; }, { list: dlA, autocomplete: 'off' }))]),
     h('div', { class: 'fld-row' }, [field('Propietario', inp(d.prop, v => { d.prop = v; })), field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'De dónde viene…' }))]),
-    campoImagen(d, () => dibujoArte(d.forma, d.tec)),
+    campoImagen(d, () => dibujoTexto(d.tec, d.forma, 'Hz')),
     h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.errores ? true : null, onchange: ev => { d.errores = ev.target.checked; } }), h('span', { text: 'Es una copia con errores deliberados, sin corregir' })]),
     h('details', {}, [h('summary', { text: 'Errores deliberados («Alianzas», pág. 135)' })].concat(ERRORES_TXT.map(t => h('p', { class: 'fh', text: t })), [h('p', { class: 'fh', text: 'Quien la use tira Inteligencia + Teoría Mágica desde «Laboratorio» → «Textos con errores» en la ficha del magus.' })]))];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');

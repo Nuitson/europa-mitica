@@ -222,6 +222,68 @@ a.art:hover { border-color: var(--a); background: color-mix(in srgb, var(--a) 22
 .art-te { --ico: url(../img/artes/te.png); }
 .art-vi { --ico: url(../img/artes/vi.png); }
 
+/* un Arte nombrado en un texto cualquiera («PeVi 20», «Creo Ignem», «vis de Vim»): su símbolo y su color (artesHtml, js/app/base.js) */
+art-i { white-space: nowrap; color: var(--ai); }
+art-i::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .18em; vertical-align: -.13em; background: currentColor; -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+art-i + art-i { margin-left: .12em; }
+art-i.art-cr { --ai: var(--cr); }
+art-i.art-in { --ai: var(--in); }
+art-i.art-mu { --ai: var(--mu); }
+art-i.art-pe { --ai: var(--pe); }
+art-i.art-re { --ai: var(--re); }
+art-i.art-an { --ai: var(--an); }
+art-i.art-aq { --ai: var(--aq); }
+art-i.art-au { --ai: var(--au); }
+art-i.art-co { --ai: var(--co); }
+art-i.art-he { --ai: var(--he); }
+art-i.art-ig { --ai: var(--ig); }
+art-i.art-im { --ai: var(--im); }
+art-i.art-me { --ai: var(--me); }
+art-i.art-te { --ai: var(--te); }
+art-i.art-vi { --ai: var(--vi); }
+/* sobre un fondo de color, el del texto */
+:is(.btn:not(.ghost), [aria-pressed="true"], [aria-selected="true"], .bk-rank, .art, .art-ic) art-i { color: inherit; }
+/* donde el símbolo ya va delante, no se repite */
+:is(.art, .art-ic) art-i::before, .art-ic[aria-hidden] ~ art-t > art-i::before, .art-ic[aria-hidden] ~ * > art-t > art-i::before { display: none; }
+/* el título de un libro o de un hechizo, en su tarjeta: tal cual (sus Artes van al lado) */
+.bk-title art-i { color: inherit; }
+.bk-title art-i::before { display: none; }
+/* el punto de color sobra donde ya está el símbolo */
+:is(.arow .an, .artrow .nm):has(art-i)::before { display: none; }
+/* un desplegable con un Arte elegido: su símbolo (img/artes/color, de un tono que se lee en claro y en oscuro) y su color; las opciones, su color */
+select:has(option[value="Creo"]:checked) { --as: var(--cr); --is: url(../img/artes/color/cr.png); }
+select:has(option[value="Intellego"]:checked) { --as: var(--in); --is: url(../img/artes/color/in.png); }
+select:has(option[value="Muto"]:checked) { --as: var(--mu); --is: url(../img/artes/color/mu.png); }
+select:has(option[value="Perdo"]:checked) { --as: var(--pe); --is: url(../img/artes/color/pe.png); }
+select:has(option[value="Rego"]:checked) { --as: var(--re); --is: url(../img/artes/color/re.png); }
+select:has(option[value="Animal"]:checked) { --as: var(--an); --is: url(../img/artes/color/an.png); }
+select:has(option[value="Aquam"]:checked) { --as: var(--aq); --is: url(../img/artes/color/aq.png); }
+select:has(option[value="Auram"]:checked) { --as: var(--au); --is: url(../img/artes/color/au.png); }
+select:has(option[value="Corpus"]:checked) { --as: var(--co); --is: url(../img/artes/color/co.png); }
+select:has(option[value="Herbam"]:checked) { --as: var(--he); --is: url(../img/artes/color/he.png); }
+select:has(option[value="Ignem"]:checked) { --as: var(--ig); --is: url(../img/artes/color/ig.png); }
+select:has(option[value="Imaginem"]:checked) { --as: var(--im); --is: url(../img/artes/color/im.png); }
+select:has(option[value="Mentem"]:checked) { --as: var(--me); --is: url(../img/artes/color/me.png); }
+select:has(option[value="Terram"]:checked) { --as: var(--te); --is: url(../img/artes/color/te.png); }
+select:has(option[value="Vim"]:checked) { --as: var(--vi); --is: url(../img/artes/color/vi.png); }
+select:has(option:is([value="Creo"], [value="Intellego"], [value="Muto"], [value="Perdo"], [value="Rego"], [value="Animal"], [value="Aquam"], [value="Auram"], [value="Corpus"], [value="Herbam"], [value="Ignem"], [value="Imaginem"], [value="Mentem"], [value="Terram"], [value="Vim"]):checked) { color: var(--as) !important; background-image: var(--is) !important; background-repeat: no-repeat !important; background-position: 8px center !important; background-size: 1.15em !important; padding-left: calc(1.15em + 14px) !important; }
+select:has(option:is([value="Creo"], [value="Intellego"], [value="Muto"], [value="Perdo"], [value="Rego"], [value="Animal"], [value="Aquam"], [value="Auram"], [value="Corpus"], [value="Herbam"], [value="Ignem"], [value="Imaginem"], [value="Mentem"], [value="Terram"], [value="Vim"])) option { color: var(--ink); }
+option[value="Creo"] { color: var(--cr) !important; }
+option[value="Intellego"] { color: var(--in) !important; }
+option[value="Muto"] { color: var(--mu) !important; }
+option[value="Perdo"] { color: var(--pe) !important; }
+option[value="Rego"] { color: var(--re) !important; }
+option[value="Animal"] { color: var(--an) !important; }
+option[value="Aquam"] { color: var(--aq) !important; }
+option[value="Auram"] { color: var(--au) !important; }
+option[value="Corpus"] { color: var(--co) !important; }
+option[value="Herbam"] { color: var(--he) !important; }
+option[value="Ignem"] { color: var(--ig) !important; }
+option[value="Imaginem"] { color: var(--im) !important; }
+option[value="Mentem"] { color: var(--me) !important; }
+option[value="Terram"] { color: var(--te) !important; }
+option[value="Vim"] { color: var(--vi) !important; }
+
 /* el símbolo delante del nombre de un Arte (cabeceras de la tabla de Artes) y en vez del punto de las pestañas de las guías */
 .art-ic::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .3em; vertical-align: -.12em; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
 .mx thead .mx-n.art-ic::before { display: block; margin: 0 auto 3px; width: 1.3em; height: 1.3em; }
@@ -1132,7 +1194,7 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .arow { grid-template-columns: minmax(110px, 1fr) 64px 80px 48px; }
 .arow .an { flex-wrap: wrap; row-gap: 3px; }
 .arow .an .vtag { margin-left: 0; }
-.lrow.sp { grid-template-columns: minmax(0, 1.8fr) 104px 104px 64px 64px repeat(3, minmax(0, 1fr)) minmax(0, 1fr) 32px; }
+.lrow.sp { grid-template-columns: minmax(0, 1.8fr) 126px 126px 64px 64px repeat(3, minmax(0, 1fr)) minmax(0, 1fr) 32px; }
 .lrow.pers { grid-template-columns: minmax(0, 1fr) 90px 32px; max-width: 520px; }
 .pers-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .pers-chips .fl { margin-right: 4px; }
@@ -2997,6 +3059,11 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
   background: linear-gradient(160deg, color-mix(in srgb, var(--a) 30%, var(--card)), color-mix(in srgb, var(--a) 10%, var(--card))); border-right: 1px solid var(--rule); }
 .bk-media .bk-dibujo { width: 100%; height: 100%; display: grid; place-items: center; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .35)); }
 .bk-media .bk-dibujo svg { width: 100%; height: 100%; max-height: 150px; }
+.bk-dibujo > * { grid-area: 1 / 1; }
+/* los símbolos de la Técnica y la Forma en la portada de un hechizo o un encantamiento (dibujoTexto) */
+.bk-artes { width: 38%; display: grid; gap: 4px; transform: translateX(20%); }
+.bk-artes i { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 1px solid #f1dc9a; }
+.bk-artes i::before { content: ""; width: 74%; height: 74%; background: var(--a); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
 .bk-media .bk-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .bk-body { flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
 .bk-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -3058,7 +3125,7 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 /* el campo de la imagen en los editores */
 .bk-imgprev { width: 110px; height: 140px; border: 1px solid var(--rule-2); border-radius: 8px; overflow: hidden; display: grid; place-items: center; background: var(--paper-2); padding: 4px; }
 .bk-imgprev img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
-.bk-imgprev .bk-dibujo { width: 100%; height: 100%; }
+.bk-imgprev .bk-dibujo { width: 100%; height: 100%; display: grid; place-items: center; }
 .bk-imgprev .bk-dibujo svg { width: 100%; height: 100%; }
 .bk-imgc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .bk-card { transition: none; } button.bk-card:hover { transform: none; } }
@@ -3904,7 +3971,8 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 .er-t.cero .er-lv b { color: var(--ink-3); font-weight: 400; }
 .er-c { display: grid; gap: 4px; min-width: 0; }
 .er-n { font: 600 17px/1.15 var(--f-body); color: var(--ink); overflow-wrap: break-word; }
-.er-n em { margin-right: 6px; font: 500 12px/1 var(--f-ui); color: var(--a); }
+.er-n em { margin-right: 6px; font-style: normal; color: var(--a); }
+.er-n em::before { margin-right: 0; }
 .er-t.cero .er-n { font-weight: 400; }
 .er-s { font: 400 14px/1.2 var(--f-body); color: var(--ink-2); }
 .er-b { position: relative; height: 6px; border-radius: 99px; overflow: hidden; background: var(--rule); }

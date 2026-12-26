@@ -4,16 +4,16 @@
    - ponLibro(hueco, l) / ponTexto(hueco, t): la tarjeta, compacta, bajo un selector; sin libro elegido, el hueco se vacía.
    - abreLibro(l) / abreTexto(t): la tarjeta grande con todos sus datos y, para quien puede escribir, el botón de editarlo.
    - cuadricula(items, dibuja, o): la lista de tarjetas con su buscador. */
-import { ABBR, artOf, artVar, ARTS_F, ARTS_T, h } from '../base.js';
-import { botonArte } from './hechizotip.js';
+import { artOf, artVar, ARTS_F, ARTS_T, h } from '../base.js';
+import { botonArte, chipsTefo } from './hechizotip.js';
 import { canWrite, curSeason, esMio, guessCat, numv, sname, snext } from './rules.js';
 import { openModal, pjsSorted, sel } from './core.js';
 import { S } from './state.js';
-import { dibujoLibro, urlImagen } from './imagenlibro.js';
+import { dibujoArte, dibujoLibro, dibujoTexto, urlImagen } from './imagenlibro.js';
 import { cambiaImg, guardaFoto } from './imagenes.js';
 import { zoomImg } from '../blocks.js';
 import { libroLabel, libroPts, libroProblemas, openLibroEditor } from './libros.js';
-import { openTextEditor, tefo } from './library.js';
+import { openTextEditor } from './library.js';
 
 const lista = v => (Array.isArray(v) ? v.join(', ') : String(v || ''));
 const txt = v => (v == null ? '' : String(v).trim());
@@ -43,7 +43,7 @@ function tarjeta(d, o) {
   const media = h('div', { class: 'bk-media', style: '--a:' + d.color, 'aria-hidden': zoom ? null : 'true' }, [src ? (zoom ? zoomImg(h('img', { class: 'bk-img', src: src, alt: 'Imagen de «' + d.titulo + '»', loading: 'lazy', decoding: 'async' }), src) : h('img', { class: 'bk-img', src: src, alt: '', loading: 'lazy', decoding: 'async' })) : d.dibujo ? d.dibujo() : dibujoLibro(d.color, d.abbr),
     d.aliada ? marcaAlianza(d.aliada, d.blason) : null]);
   const body = h('div', { class: 'bk-body' }, [
-    h('div', { class: 'bk-tags' }, [h('span', { class: 'bk-rank', style: '--a:' + d.color, text: d.insignia }), d.eye ? h('span', { class: 'bk-eye', text: d.eye }) : null,
+    h('div', { class: 'bk-tags' }, [h('span', { class: 'bk-rank', style: '--a:' + d.color, text: d.insignia }), d.eye ? h('span', { class: 'bk-eye', text: d.eye }) : null, d.artes || null,
       d.aliada ? h('span', { class: 'bk-mark bk-aliada', text: 'Biblioteca de ' + d.aliada }) : null,
       ...(d.marcas || []).map(m => h('span', { class: 'bk-mark' + (m.mal ? ' mal' : ''), text: m.t, title: m.title || null })),
       h('span', { class: 'bk-qs' }, [d.nivel ? h('span', { class: 'bk-q', text: 'Nivel ' + d.nivel }) : null,
@@ -67,7 +67,7 @@ function datosLibro(l) {
   const agot = Array.isArray(l.agotado) ? l.agotado : [];
   const resumen = tipo === 'Tableta' ? libroLabel(l) : tipo === 'Realia' ? 'Colección de ' + (numv(l.piezas) || '?') + ' piezas' : tipo === 'Pictóricas' ? 'Obras pictóricas de ' + (tema || '?') : [tema ? (tipo === 'Tractatus' ? 'Tractatus' : 'Summa') + ' de ' + tema : '', nivelTxt].filter(Boolean).join(', ');
   return {
-    img: l.img, abbr: artOf(l.tema) ? ABBR[artOf(l.tema)] : (TIPO_ABBR[l.tipo] || 'Lib'), color: colorLibro(l), insignia: (NOMBRE_TIPO[tipo] || tipo).split(' ')[0], eye: tema ? tema : NOMBRE_TIPO[tipo] || tipo,
+    img: l.img, abbr: TIPO_ABBR[l.tipo] || 'Lib', dibujo: arte || artOf(l.tec) || artOf(l.forma) ? () => dibujoArte(l.tema, l.tec, l.forma) : null, artes: arte ? chipsTefo({ forma: arte }) : null, color: colorLibro(l), insignia: (NOMBRE_TIPO[tipo] || tipo).split(' ')[0], eye: arte ? '' : tema ? tema : NOMBRE_TIPO[tipo] || tipo,
     nivel: tipo === 'Summa' || tipo === 'Tableta' ? txt(l.nivel) : '',
     cifra: tipo === 'Realia' || tipo === 'Pictóricas' ? '' : txt(l.calidad), cifraTxt: 'Calidad',
     marcas: [arte ? null : tema ? { t: 'Habilidad' } : null, mundano ? { t: 'MUNDANO' } : null, agot.length ? { t: 'Leído por ' + agot.length, title: agot.join(', ') } : null, prob.length ? { t: 'Revisar', mal: true, title: prob.join(' ') } : null].filter(Boolean),
@@ -111,12 +111,12 @@ function topeSumma(o) {
 /* ---------- a lab text: a spell or an enchantment */
 function datosTexto(t) {
   const enc = t.clase === 'enc';
-  const tf = enc ? [t.tec, t.forma].filter(Boolean).map(x => String(x).slice(0, 2)).join('') : tefo(t);
+  const conArte = !!(artOf(t.tec) || artOf(t.forma)), tipo = enc ? txt(t.tipo) : '';
   const prob = [];
   const agot = Array.isArray(t.agotado) ? t.agotado : [];
   const detalle = [t.alc, t.dur, t.obj].filter(x => txt(x)).join(' · ');
   return {
-    img: t.img, abbr: enc ? 'Enc' : (artOf(t.tec) ? ABBR[artOf(t.tec)] : '') + (artOf(t.forma) ? ABBR[artOf(t.forma)] : '') || 'Hz', color: colorTexto(t), insignia: enc ? 'Encantamiento' : t.ritual ? 'Ritual' : 'Hechizo', eye: enc ? txt(t.tipo) || 'Encantamiento' : tf || 'Hechizo',
+    img: t.img, dibujo: () => dibujoTexto(t.tec, t.forma, enc ? 'Enc' : 'Hz'), artes: conArte ? chipsTefo(t) : null, color: colorTexto(t), insignia: enc ? 'Encantamiento' : t.ritual ? 'Ritual' : 'Hechizo', eye: tipo,
     cifra: txt(t.nivel), cifraTxt: 'Nivel',
     marcas: [t.ritual && !enc ? { t: 'RITUAL' } : null, t.cifra ? { t: 'Notas cifradas', title: 'Notas de ' + t.cifra } : null, t.errores ? { t: 'Con errores', mal: true } : null, agot.length ? { t: 'Agotado por ' + agot.length, title: agot.join(', ') } : null].filter(Boolean).concat(prob),
     titulo: txt(t.n) || 'Sin nombre', desc: txt(t.nota) || detalle,

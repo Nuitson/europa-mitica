@@ -382,7 +382,7 @@ function pTableta(ctx) {
   const st = { tec: (tabletas[0] || {}).tec || 'Creo', forma: (tabletas[0] || {}).forma || 'Animal', nivel: numv((tabletas[0] || {}).nivel) || 5, n: (tabletas[0] || {}).n || '', mod: 0, aura: numv(auraNow().nivel) };
   const totalTxt = h('p', { class: 'note', 'aria-live': 'polite' });
   const base = () => numv(car.Vitalidad) + arteDe(c, st.tec) + arteDe(c, st.forma) + st.aura + st.mod;
-  const pinta = () => { totalTxt.textContent = 'Total de Lanzamiento: Vitalidad ' + sgn(numv(car.Vitalidad)) + ' + ' + st.tec + ' ' + arteDe(c, st.tec) + ' + ' + st.forma + ' ' + arteDe(c, st.forma) + ' + Aura ' + sgn(st.aura) + (st.mod ? ' + otros ' + sgn(st.mod) : '') + ' = ' + base() + ' + dado de estrés, contra nivel ' + st.nivel + '.'; };
+  const pinta = () => { totalTxt.textoArtes = 'Total de Lanzamiento: Vitalidad ' + sgn(numv(car.Vitalidad)) + ' + ' + st.tec + ' ' + arteDe(c, st.tec) + ' + ' + st.forma + ' ' + arteDe(c, st.forma) + ' + Aura ' + sgn(st.aura) + (st.mod ? ' + otros ' + sgn(st.mod) : '') + ' = ' + base() + ' + dado de estrés, contra nivel ' + st.nivel + '.'; };
   const tecS = sel(ARTS_T, st.tec, v => { st.tec = v; pinta(); }, { 'aria-label': 'Técnica' }), forS = sel(ARTS_F, st.forma, v => { st.forma = v; pinta(); }, { 'aria-label': 'Forma' });
   const nivI = num('Nivel del hechizo', st.nivel, v => { st.nivel = numv(v); pinta(); }, { min: '1' });
   const elige = tabletas.length ? h('label', { class: 'fh' }, ['Tableta de la biblioteca ', sel([['', '— otra —']].concat(tabletas.map(t => [t._id, t.n + ' (' + String(t.tec || '').slice(0, 2) + String(t.forma || '').slice(0, 2) + ' ' + (t.nivel || '?') + ')'])), tabletas[0]._id, v => {

@@ -156,7 +156,7 @@ function openGenerador(o) {
   function drawEfecto() {
     const gd = guiaDe(g.tec, g.forma);
     const bs = baseTxt(g.forma);
-    efInfo.textContent = !g.tec || !g.forma ? 'Elige antes la Técnica y la Forma.' : gd
+    efInfo.textoArtes = !g.tec || !g.forma ? 'Elige antes la Técnica y la Forma.' : gd
       ? 'El efecto que elijas da la base del hechizo: su nivel en la guía.' + (bs ? ' ' + bs : '')
       : 'No hay guía de ' + g.tec + ' ' + g.forma + ' en las hojas; escribe la base a mano.';
     const w = norm(efQ.value).split(/\s+/).filter(Boolean);

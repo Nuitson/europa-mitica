@@ -225,7 +225,7 @@ function openObjeto(o) {
   const sele = (e, c) => g.guia && g.base === e.num && g.guia === (c.nombre ? c.nombre + ': ' : '') + (c.lead ? c.lead + ' ' : '') + e.txt;
   function drawEfecto() {
     const gd = guiaDe(g.tec, g.forma), bs = baseTxt(g.forma);
-    efInfo.textContent = !g.tec || !g.forma ? 'Elige la Técnica y la Forma.' : gd ? 'El efecto que elijas da la base.' + (bs ? ' ' + bs : '') : 'No hay guía de ' + g.tec + ' ' + g.forma + ' en las hojas; escribe la base a mano.';
+    efInfo.textoArtes = !g.tec || !g.forma ? 'Elige la Técnica y la Forma.' : gd ? 'El efecto que elijas da la base.' + (bs ? ' ' + bs : '') : 'No hay guía de ' + g.tec + ' ' + g.forma + ' en las hojas; escribe la base a mano.';
     const w = norm(efQ.value).split(/\s+/).filter(Boolean);
     efBox.replaceChildren(fichasDeEfectos(gd, null, (e, c) => { g.base = e.num; g.guia = (c.nombre ? c.nombre + ': ' : '') + (c.lead ? c.lead + ' ' : '') + e.txt; baseIn.value = ''; drawEfecto(); drawRes(); }, sele));
     efBox.querySelectorAll('.gl-c').forEach(c => {

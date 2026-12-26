@@ -817,7 +817,7 @@ function viewEditor(id, override, opts) {
         px.addEventListener('input', () => { d.artes[a] = Math.max(0, numv(px.value)); lv.value = String(artLvl(afXp(d.artes[a], on))); updAct(); });
         updAct();
         const tg = [on ? h('small', { class: 'vtag', text: '×1,5', title: 'Afinidad: los px cuentan ×1,5' }) : null, b ? h('small', { class: 'vtag', text: '+' + b, title: 'Maña con ' + a }) : null];
-        g.appendChild(h('div', { class: 'arow', style: '--a:' + artVar(a) }, [h('span', { class: 'an' }, [document.createTextNode(a)].concat(tg)), lv, px, act]));
+        g.appendChild(h('div', { class: 'arow', style: '--a:' + artVar(a) }, [h('span', { class: 'an' }, [a].concat(tg)), lv, px, act]));
       });
       artBox.appendChild(g);
     });

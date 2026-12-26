@@ -176,7 +176,7 @@ function pFam(ctx) {
   function draw() {
     f.tec = par.st.tec; f.forma = par.st.forma;
     const T = totalDe(ctx, f.tec, f.forma, ['Familiar']), tot = T.total + f.extra, niv = L.nivelFamiliar(f.poder, f.tam), vis = L.costeFamiliar(tot), cl = L.costeLazos(f.lazos);
-    out.textContent = 'Total de Laboratorio de ' + f.tec + ' ' + f.forma + ': ' + labTxt(T) + (f.extra ? ' ' + sgn(f.extra) + ' = ' + tot : '') + '. Nivel del encantamiento: 25 + Poder ' + f.poder + ' + 5 × Tamaño ' + f.tam + ' = ' + niv + '. '
+    out.textoArtes = 'Total de Laboratorio de ' + f.tec + ' ' + f.forma + ': ' + labTxt(T) + (f.extra ? ' ' + sgn(f.extra) + ' = ' + tot : '') + '. Nivel del encantamiento: 25 + Poder ' + f.poder + ' + 5 × Tamaño ' + f.tam + ' = ' + niv + '. '
       + (tot >= niv ? 'Lo vincula en una estación, con ' + vis + (vis === 1 ? ' peón' : ' peones') + ' de ' + f.tec + ' o ' + f.forma + ' (un peón por cada 5 puntos del Total).' : 'No llega: su Total no alcanza el nivel.');
     lz.textContent = 'Lazos: oro ' + f.lazos.oro + ', plata ' + f.lazos.plata + ', bronce ' + f.lazos.bronce + ' cuestan ' + cl + ' de los ' + tot + ' puntos del Total' + (cl > tot ? ': se pasa.' : ', le quedan ' + (tot - cl) + '.')
       + ' Fortalecerlos después (una estación) cuesta ' + L.fortalecerVis(tot, f.vis || vis) + ' peones más de los ' + (f.vis || vis) + ' gastados al vincularlo.';
@@ -319,7 +319,7 @@ function pApr(ctx) {
   }
   function eval1() {
     const r = L.introduceAprendiz(T.total, pw);
-    intro.textContent = 'Total de Laboratorio de Intellego Vim: ' + labTxt(T) + '. ' + r.txt + (bajas.length ? ' Tiene menos de 5 en ' + bajas.join(', ') + '. Si tienes una puntuación de menos de cinco en cualquier Arte cuando introduces en las Artes a tu aprendiz, este gana automáticamente una Deficiencia (ver página 91) en dicho Arte. Permitir que tu aprendiz gane Deficiencias de esta forma se considera un delito menor por los Tribunales de la Orden, y acarrea un gran rechazo social.' : ' Tiene 5 o más en todas las Artes.');
+    intro.textoArtes = 'Total de Laboratorio de Intellego Vim: ' + labTxt(T) + '. ' + r.txt + (bajas.length ? ' Tiene menos de 5 en ' + bajas.join(', ') + '. Si tienes una puntuación de menos de cinco en cualquier Arte cuando introduces en las Artes a tu aprendiz, este gana automáticamente una Deficiencia (ver página 91) en dicho Arte. Permitir que tu aprendiz gane Deficiencias de esta forma se considera un delito menor por los Tribunales de la Orden, y acarrea un gran rechazo social.' : ' Tiene 5 o más en todas las Artes.');
   }
   const addP = h('button', { type: 'button', class: 'btn ghost' }, 'El aprendiz tiene un poder sobrenatural no hermético');
   addP.addEventListener('click', () => { pw.push({ hab: 0, mayor: false }); dibuja(); });

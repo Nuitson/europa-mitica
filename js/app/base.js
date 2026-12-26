@@ -22,6 +22,32 @@ const ICON = {
 };
 
 /* ---------------------------------------------------------------- helpers */
+/* The Arts named in a text take their symbol and their colour, on the whole site: h() and br() pass every text through here.
+   «PeVi», always; the full names («Creo Ignem», «vis de Vim»), only in short texts (not in the prose of the books). «Creo», «Animal»
+   and «Corpus» are also ordinary words: not when an ordinary word follows. The text itself does not change (textContent is the same). */
+const RE_TEFO = /\b(Cr|In|Mu|Pe|Re)(An|Aq|Au|Co|He|Ig|Im|Me|Te|Vi)\b/;
+const RE_ARTES = new RegExp(RE_TEFO.source + '|\\b(?:(Creo|Animal|Corpus)(?! (?!(?:y|e|o|u|con|' + ARTS.join('|') + ')\\b)[A-Za-zÁÉÍÓÚÑáéíóúñ])|(' + ARTS.filter(a => !/^(Creo|Animal|Corpus)$/.test(a)).join('|') + '))\\b', 'g');
+const RE_TEFOS = new RegExp(RE_TEFO.source, 'g'), LARGO = 160;
+// (translated pages look for each text whole: there, only a text that is just an Art)
+const TRADUCE = () => !!(window.EM_I18N && window.EM_I18N.modo !== 'hibrido');
+const unArte = (k, t) => '<art-i class="art-' + k.toLowerCase() + '">' + t + '</art-i>';
+function artesHtml(html) {
+  if (TRADUCE()) return ABBR[html] ? unArte(ABBR[html], html) : html;
+  return html.replace(html.length > LARGO ? RE_TEFOS : RE_ARTES, (m, t, f, a, b) => (t ? unArte(t, t) + unArte(f, f) : unArte(ABBR[a || b], m)));
+}
+const SIN_ARTES = /^(option|optgroup|select|textarea|title|style|script|art-i)$/i;
+// the text as an element, or null when it names no Art (or its place has the symbol already: the class of an Art)
+function conArtes(txt, tag, cls) {
+  if (txt.length < 3 || SIN_ARTES.test(tag) || /(^|\s)art-(ic|[a-z]{2})(\s|$)/.test(cls || '')) return null;
+  const e = esc(txt), r = artesHtml(e);
+  if (r === e) return null;
+  const n = document.createElement('art-t'); n.innerHTML = r; return n;
+}
+/* el.textoArtes = '…': as el.textContent = '…', with the symbols (for a text that is written again and again) */
+Object.defineProperty(HTMLElement.prototype, 'textoArtes', { configurable: true, set(v) {
+  const t = String(v == null ? '' : v), n = conArtes(t, this.tagName, this.className);
+  if (n) this.replaceChildren(n); else this.textContent = t;
+} });
 function h(tag, attrs, kids) {
   const n = document.createElement(tag);
   // (an image is fetched when it is about to be seen, not when it is made: before its src)
@@ -31,19 +57,19 @@ function h(tag, attrs, kids) {
     if (v == null || v === false) continue;
     if (k === 'class') n.className = v;
     else if (k === 'html') n.innerHTML = v;
-    else if (k === 'text') n.textContent = v;
+    else if (k === 'text') { const x = conArtes(String(v), tag, attrs.class); if (x) n.replaceChildren(x); else n.textContent = v; }
     else if (k === 'style') n.setAttribute('style', v);
     else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
     else n.setAttribute(k, v === true ? '' : v);
   }
   if (kids != null) (Array.isArray(kids) ? kids : [kids]).forEach(c => {
     if (c == null || c === false) return;
-    n.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+    n.appendChild(typeof c === 'string' ? conArtes(c, tag, attrs && attrs.class) || document.createTextNode(c) : typeof c === 'number' ? document.createTextNode(String(c)) : c);
   });
   return n;
 }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-function br(s) { return esc(s).replace(/\n/g, '<br>'); }
+function br(s) { return artesHtml(esc(s)).replace(/\n/g, '<br>'); }
 function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
 function artOf(s) {
   if (!s) return null;
