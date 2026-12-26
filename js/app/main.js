@@ -1,7 +1,7 @@
 /* Punto de entrada: rutas y arranque. js/gate.js lo importa cuando los datos están listos. */
 import { DOCS, h, load, store } from './base.js';
 import { currentRaw } from './saga/rules.js';
-import { abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreCitiesGuilds, abreReinoMagico, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, renderTree } from './tree.js';
+import { abreReglas, abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreCitiesGuilds, abreReinoMagico, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, renderTree } from './tree.js';
 import { focusPending, pendingFocus, viewDoc, viewHome, viewSaga } from './views.js';
 import { sagaInit } from './saga/core.js';
 import { renderSagaSide } from './saga/home.js';
@@ -38,6 +38,7 @@ function route(keep) {
     focusPending();
     return;
   }
+  if (!doc && parts[0] === 'reglas') { abreReglas(parts[1], parts[2], parts[3]).then(sec => { if (sec && !keep) sec.scrollIntoView({ block: 'start' }); else window.scrollTo(0, keep ? y : 0); }); return; }
   if (!doc && parts[0] === 'bestiario') { abreBestiario(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'bonisagus') { abreBonisagus(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'guernicus') { abreGuernicus(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }

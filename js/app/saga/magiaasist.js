@@ -74,19 +74,19 @@ function tiraLanzamiento(o) {
 /* =================================================================== el hub */
 const ctxDe = (pjId, op) => ({ id: pjId, pj: S.pj[pjId], c: calc(S.pj[pjId], entriesOf(pjId)), can: canWrite(), op: op || {} });
 const PIE_TXT = 'Resumen propio de «Ars Magica» 5.ª edición, cap. VII «Magia Hermética» (Atlas Games; edición española de Holocubierta), licencia CC BY-SA 4.0.';
-/* the rules of Hermetic magic one by one, in sections, for the buttons of «Reglas varias» (characters.js): [section, [[key, title]]] */
+/* the rules of Hermetic magic one by one, in sections, for the buttons of «Reglas varias» (characters.js): [section, [[key, title]]].
+   (botches, mastered spells, the Gift, the sigil, raw vis, the Limits and the Mysteries open from the page «Reglas», librosreglas.js) */
+const usaMagia = (pj, c) => /^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0);
 const MAGIA_SECC = [
-  ['Lanzar hechizos', [['conc', 'Concentración'], ['rap', 'Lanzamiento rápido y apuntar'], ['tab', 'Tableta de lanzamiento'], ['pifias', 'Pifias de hechizo'], ['dominado', 'Habilidad del hechizo dominado'], ['forma', 'Bono por Forma']]],
-  ['El magus y los demás', [['crep', 'Crepúsculo'], ['cert', 'Certamen'], ['don', 'El Don'], ['impronta', 'Impronta y voto sigil']]],
-  ['Vis y laboratorio', [['vis', 'Vis en bruto'], ['manu', 'Manufactura con Rego']]],
-  ['Teoría y misterios', [['limites', 'Los Límites de la Magia Hermética'], ['misterios', 'Misterios de las Casas']]]];
+  ['Lanzar hechizos', [['conc', 'Concentración'], ['rap', 'Lanzamiento rápido y apuntar'], ['tab', 'Tableta de lanzamiento'], ['forma', 'Bono por Forma'], ['manu', 'Manufactura con Rego']]],
+  ['El magus y los demás', [['crep', 'Crepúsculo'], ['cert', 'Certamen']]]];
 /* one rule of Hermetic magic in its own window: a panel of the hub (crep, cert…) or a part of «Consulta» (forma, limites…) */
-function openReglaMagia(pjId, k) {
+function openReglaMagia(pjId, k, nombre) {
   const pj = S.pj[pjId];
   if (!pj) return;
   const ctx = ctxDe(pjId), P = PANEL_FN[k], R = REF.find(x => x[0] === k);
   if (!P && !R) return;
-  const titulo = (MAGIA_SECC.flatMap(x => x[1]).find(x => x[0] === k) || [k, R ? R[1] : k])[1];
+  const titulo = nombre || (MAGIA_SECC.flatMap(x => x[1]).find(x => x[0] === k) || [k, R ? R[1] : k])[1];
   const cuerpo = P ? P(ctx) : h('div', { class: 'mg-ref' }, R[2](ctx));
   const close = openModal(titulo + ' · ' + pj.nombre, [h('div', { class: 'mg-panel' }, cuerpo), h('p', { class: 'fh', text: PIE_TXT })], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
@@ -486,4 +486,4 @@ function pRef(ctx) {
 
 const PANEL_FN = { crep: pCrep, cert: pCert, conc: pConc, rap: pRapido, don: pDon, manu: pManu, tab: pTableta };
 
-export { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento };
+export { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento, usaMagia };

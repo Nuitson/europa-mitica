@@ -127,4 +127,4 @@ function viewGuernicus(k) {
   }).catch(() => { area.replaceChildren(h('p', { class: 'warn', text: 'No se pudo cargar el texto de la Casa Guernicus (data/guernicus.json).' })); });
 }
 
-export { viewGuernicus };
+export { ritual, viewGuernicus };

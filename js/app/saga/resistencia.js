@@ -62,7 +62,7 @@ const penBase = (pj, c) => habLevel(c, 'Penetración') + numv(pj.penBono);
 
 /* a short summary for the sheet: [{ l, n, v, ctl }]. The Hermetic resistance has a small dropdown of Forms: 5 × Parma Magica plus the
    score in the Form of the spell resisted (with Parma Condensa, the doubled one against its Form). The Penetration bonus is not shown
-   (it is in «Reglas varias» → Resistencia Mágica y Penetración) */
+   (it is in the page «Reglas» → Resistencia Mágica y Penetración) */
 const FORMAS = ['Animal', 'Aquam', 'Auram', 'Corpus', 'Herbam', 'Ignem', 'Imaginem', 'Mentem', 'Terram', 'Vim'];
 function filasFicha(pj, c, pjId) {
   const aura = auraNow(), rs = resistencias(pj, c, aura), rows = [];

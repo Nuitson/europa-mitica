@@ -15,8 +15,8 @@ import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
 import { objetivoTxt, pjObjetivos } from './objetivos.js';
 import { openInformidad } from './informidad.js';
-import { filasFicha, openResistencia } from './resistencia.js';
-import { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento } from './magiaasist.js';
+import { filasFicha } from './resistencia.js';
+import { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento, usaMagia } from './magiaasist.js';
 import { sheetMaleficia } from './maleficia.js';
 import { plegable } from './sobreui.js';
 import { esMovil, vmBotonVista, vmCabecera, vmOn, vmPestana, vmPlegables, vmTablas } from './vistamovil.js';
@@ -25,8 +25,6 @@ import { rangoFeerico, simpatiaDe } from './crepefectos.js';
 import { filasLim } from './crepefectoslim.js';
 import { sheetMilagros } from './milagros.js';
 import { openHechizoAsist } from './hechizoasist.js';
-import { openPasoAsist } from './pasoasist.js';
-import { openReinos } from './reinosasist.js';
 import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
 import { nivelHerida, openDano, openFatiga, openRecuperacion } from './combate.js';
@@ -36,7 +34,6 @@ import { dejaEfecto, efNota, openLanzar, pjEfectos } from './efectosmagicos.js';
 import { openNuevo } from './nuevo.js';
 import { viewCreacion } from './criaturaasist.js';
 import { botonMenos, conConfianza, openConfianza, puntosDe, puntuacion } from './confianza.js';
-import { openTiradasPers } from './tiradas.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
 import { viewAnalisis } from './analisis.js';
 import { borrarPj, exportPj, importButton, replaceButton } from './pjfile.js';
@@ -518,16 +515,15 @@ function sheetState(pj, c, id) {
     { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) }].concat(filasLim(pj), filasFicha(pj, c, id))));   // the experience written down is in Avance
   return sec;
 }
-/* the «Reglas varias» tab: the rules windows that work out of this character's sheet, in sections; Hermetic magic, rule by rule */
+/* the «Reglas varias» tab: the rules windows that work out of this character's sheet, in sections; Hermetic magic, rule by rule.
+   (the windows that are not here are in the page «Reglas»: librosreglas.js) */
 function sheetReglas(pj, c, id) {
-  const magia = /^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0);
+  const magia = usaMagia(pj, c);
   const crep = crepBotones(pj, c, id);   // los Crepúsculos de las magias no herméticas: solo los de las que puede lanzar
   const SECC = [
-    ['El personaje', [['Tiradas de personalidad y reputación', () => openTiradasPers(id)], conConfianza(pj) ? ['Puntos de Confianza', () => openConfianza(id)] : null]],
-    ['Lo sobrenatural', [['Exposición mística e Informidad', () => openInformidad(id)], ['Resistencia Mágica y Penetración', () => openResistencia(id)],
-      magia ? ['Reinos: regiones, Fe Verdadera y fuentes de vis', () => openReinos(id)] : null]]
+    ['Lo sobrenatural', [['Exposición mística e Informidad', () => openInformidad(id)]]]
   ].concat(crep.length ? [['Magia no hermética · Crepúsculos', crep]] : []).concat(magia ? MAGIA_SECC.map(([t, L]) => ['Magia Hermética · ' + t, L.map(([k, n]) => [n, () => openReglaMagia(id, k)])]) : [])
-    .concat(magia ? [['Hechizos y libros', [['Asistente de hechizos: variantes, tamaño, sentidos y duraciones', () => openHechizoAsist(id)], ['Libros y enseñanza: escribir una summa, enseñar a varios', () => openPasoAsist(id)],
+    .concat(magia ? [['Hechizos', [['Asistente de hechizos: variantes, tamaño, sentidos y duraciones', () => openHechizoAsist(id)],
       ['Magia Hermética: todas las reglas en una ventana', () => openMagia(id)]]]] : []);
   return h('section', { class: 'sh-reglas', 'aria-label': 'Reglas varias' }, [h('p', { class: 'fh', text: 'Las ventanas de reglas que se calculan con la ficha de ' + pj.nombre + '.' })]
     .concat(SECC.map(([t, L]) => h('div', { class: 'reglas-sec' }, [h('h3', { class: 'reglas-h', text: t }),

@@ -1,4 +1,4 @@
-/* Reinos en la mesa (libro básico, cap. XII): «Reinos» en la ficha de un personaje: regiones, Fe Verdadera y fuentes de vis.
+/* Reinos en la mesa (libro básico, cap. XII): «Reinos» en la página «Reglas» (librosreglas.js), con un personaje: regiones, Fe Verdadera y fuentes de vis.
    Las reglas están en reinosregla.js. */
 import { h } from '../base.js';
 import { S } from './state.js';

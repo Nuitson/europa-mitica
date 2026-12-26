@@ -175,6 +175,7 @@ const FILES = [
   'js/app/saga/casas.js',
   'js/app/saga/flambeau.js',
   'js/app/saga/reino-magico.js',
+  'js/app/saga/librosreglas.js',
   'js/app/saga/rmcalc_a.js',
   'js/app/saga/rmcalc_b.js',
   'js/app/saga/rmcalc_c.js',
