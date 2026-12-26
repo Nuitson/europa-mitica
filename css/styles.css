@@ -3002,8 +3002,9 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .bk-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .bk-rank { font: 700 10px/1 var(--f-body, inherit); letter-spacing: .07em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; color: #fff; background: color-mix(in srgb, var(--a) 80%, #000); }
 .bk-eye { font: 700 11px/1.2 var(--f-body, inherit); letter-spacing: .08em; text-transform: uppercase; color: var(--blood-ink, var(--blood)); }
-.bk-q { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font: 600 12px/1 var(--f-body, inherit); color: var(--ink-2); padding: 3px 8px; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--rule); }
-.bk-q + .bk-q { margin-left: 0; }
+.bk-q { display: inline-flex; align-items: center; gap: 5px; font: 600 12px/1 var(--f-body, inherit); color: var(--ink-2); padding: 3px 8px; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--rule); }
+.bk-qs { margin-left: auto; display: inline-flex; gap: 6px; white-space: nowrap; }
+.bk-qs:empty { display: none; }
 /* lo que una summa sube hasta su nivel, y los PX que se pierden (topeSumma) */
 .ts { display: grid; gap: 7px; max-width: 720px; padding: 12px 14px; background: var(--card); border: 1px solid var(--rule-2); border-left: 4px solid var(--pos); border-radius: 10px; }
 .ts.mal { border-left-color: var(--gold); }
@@ -3062,6 +3063,11 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .bk-filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .bk-filtros .bk-buscar { margin: 0; flex: 1 1 16em; }
 .bk-filtros select { width: auto; flex: 1 1 13em; max-width: 100%; margin: 0; }
+.bk-filtros select[hidden] { display: none; }
+.bk-artes { display: grid; gap: 8px; margin: 10px 0 4px; }
+.bk-artes[hidden] { display: none; }
+.bk-artes .art-fila { align-items: center; }
+.bk-artes .fl { flex: none; width: 5.5em; }
 .rep-row.fija input[readonly] { background: var(--paper-2); color: var(--ink-2); }
 
 /* una ventana más ancha (la tarjeta de un libro) */

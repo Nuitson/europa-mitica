@@ -9,10 +9,11 @@ const clase = a => 'art art-' + ABBR[a].toLowerCase();
 const chip = (a, txt) => h('span', { class: clase(a), style: '--a:' + artVar(a), title: a }, txt || a);
 const chipsTefo = t => h('span', { class: 'hz-artes' }, [artOf(t.tec), artOf(t.forma)].filter(Boolean).map(a => chip(a)));
 
+/* one of those buttons ('' is «Todas») */
+const botonArte = (a, puesto, fn) => h('button', { type: 'button', class: a ? clase(a) + ' fil-b' : 'art fil-b', style: a ? '--a:' + artVar(a) : '--a:var(--ink-2)', 'aria-pressed': puesto ? 'true' : 'false', onclick: fn }, a || 'Todas');
 function filtroArtes(rotulo, artes, valor, onChange) {
-  const botones = [''].concat(artes).map(a => h('button', { type: 'button', class: a ? clase(a) + ' fil-b' : 'art fil-b', style: a ? '--a:' + artVar(a) : '--a:var(--ink-2)', 'aria-pressed': a === valor ? 'true' : 'false',
-    // (pressing the one that is on goes back to all of them)
-    onclick: () => { valor = a === valor ? '' : a; botones.forEach(b => b.setAttribute('aria-pressed', b._a === valor ? 'true' : 'false')); onChange(valor); } }, a || 'Todas'));
+  // (pressing the one that is on goes back to all of them)
+  const botones = [''].concat(artes).map(a => botonArte(a, a === valor, () => { valor = a === valor ? '' : a; botones.forEach(b => b.setAttribute('aria-pressed', b._a === valor ? 'true' : 'false')); onChange(valor); }));
   botones.forEach((b, i) => { b._a = i ? artes[i - 1] : ''; });
   return h('div', { class: 'fld' }, [h('span', { class: 'fl', text: rotulo }), h('div', { class: 'art-fila', role: 'group', 'aria-label': 'Filtrar por ' + rotulo }, botones)]);
 }
@@ -59,4 +60,4 @@ function conDescripcion(el, t) {
   return el;
 }
 
-export { chipsTefo, conDescripcion, filtroArtes, ocultaDescripcion };
+export { botonArte, chipsTefo, conDescripcion, filtroArtes, ocultaDescripcion };

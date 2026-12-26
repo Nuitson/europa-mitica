@@ -4,7 +4,8 @@
    - ponLibro(hueco, l) / ponTexto(hueco, t): la tarjeta, compacta, bajo un selector; sin libro elegido, el hueco se vacía.
    - abreLibro(l) / abreTexto(t): la tarjeta grande con todos sus datos y, para quien puede escribir, el botón de editarlo.
    - cuadricula(items, dibuja, o): la lista de tarjetas con su buscador. */
-import { ABBR, artOf, artVar, ARTS_T, h } from '../base.js';
+import { ABBR, artOf, artVar, ARTS_F, ARTS_T, h } from '../base.js';
+import { botonArte } from './hechizotip.js';
 import { canWrite, curSeason, esMio, guessCat, numv, sname, snext } from './rules.js';
 import { openModal, pjsSorted, sel } from './core.js';
 import { S } from './state.js';
@@ -45,8 +46,8 @@ function tarjeta(d, o) {
     h('div', { class: 'bk-tags' }, [h('span', { class: 'bk-rank', style: '--a:' + d.color, text: d.insignia }), d.eye ? h('span', { class: 'bk-eye', text: d.eye }) : null,
       d.aliada ? h('span', { class: 'bk-mark bk-aliada', text: 'Biblioteca de ' + d.aliada }) : null,
       ...(d.marcas || []).map(m => h('span', { class: 'bk-mark' + (m.mal ? ' mal' : ''), text: m.t, title: m.title || null })),
-      d.nivel ? h('span', { class: 'bk-q', text: 'Nivel ' + d.nivel }) : null,
-      d.cifra != null && d.cifra !== '' ? h('span', { class: 'bk-q' }, [icono(), d.cifraTxt + ' ' + d.cifra]) : null]),
+      h('span', { class: 'bk-qs' }, [d.nivel ? h('span', { class: 'bk-q', text: 'Nivel ' + d.nivel }) : null,
+        d.cifra != null && d.cifra !== '' ? h('span', { class: 'bk-q' }, [icono(), d.cifraTxt + ' ' + d.cifra]) : null])]),
     h('h3', { class: 'bk-title', text: d.titulo }),
     d.desc ? h('p', { class: 'bk-desc', text: d.desc }) : null,
     h('div', { class: 'bk-foot' }, [
@@ -160,7 +161,8 @@ function abreTexto(t) {
 const temaDe = x => String((x && x.tema) || '').trim();
 const tipoTema = t => { const a = artOf(t); return a ? (ARTS_T.includes(a) ? 'Técnica' : 'Forma') : t ? guessCat(t) : 'Sin tema'; };
 const nombreTema = t => artOf(t) || t;
-/* ---------- a list of cards, with its search box; o.filtros: also a filter by Art or Ability and by its kind (books) */
+/* ---------- a list of cards, with its search box; o.filtros: also a filter by Art (buttons with
+   its symbol and its colour, only those of some book), by Ability and by its kind (books) */
 function cuadricula(items, dibuja, o) {
   o = o || {};
   const box = h('div', { class: 'bk-lista' });
@@ -170,18 +172,27 @@ function cuadricula(items, dibuja, o) {
   const temas = [...new Set(items.map(temaDe).filter(Boolean).map(nombreTema))].sort((a, b) => a.localeCompare(b, 'es'));
   const tipos = [...new Set(items.map(x => tipoTema(temaDe(x))))].sort((a, b) => a.localeCompare(b, 'es'));
   const selTipo = h('select', { 'aria-label': 'Tipo de Arte o Habilidad' });
-  const selTema = h('select', { 'aria-label': 'Arte o Habilidad' });
+  const selTema = h('select', { 'aria-label': 'Habilidad' }), artes = h('div', { class: 'bk-artes' });
+  let tema = '';   // the Art or the Ability chosen
   // books from an allied covenant's library too: which library
   const bibs = [...new Set(items.map(x => x.aliada).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   const selBib = h('select', { 'aria-label': 'Biblioteca' }, [h('option', { value: '', text: 'Todas las bibliotecas' }), h('option', { value: '-', text: 'La de nuestra alianza' }), ...bibs.map(n => h('option', { value: n, text: 'La de ' + n }))]);
   const deBib = x => { const v = selBib.value; return !v || (v === '-' ? !x.aliada : x.aliada === v); };
   const opciones = () => {
-    const ti = selTipo.value, te = selTema.value, L = temas.filter(t => !ti || tipoTema(t) === ti);
-    selTema.replaceChildren(h('option', { value: '', text: 'Todas las Artes y Habilidades' }), ...L.map(t => h('option', { value: t, text: t, selected: t === te ? true : null })));
+    const ti = selTipo.value, L = temas.filter(t => !ti || tipoTema(t) === ti), H = L.filter(t => !artOf(t));
+    if (!L.includes(tema)) tema = '';
+    selTema.replaceChildren(h('option', { value: '', text: 'Todas las Habilidades' }), ...H.map(t => h('option', { value: t, text: t, selected: t === tema ? true : null })));
+    selTema.hidden = !H.length;
+    // (one choice for both rows: a book is about one Art; pressing the one that is on goes back to all of them)
+    const foco = artes.contains(document.activeElement) ? document.activeElement.textContent : '';
+    const fila = (n, A) => { const X = A.filter(a => L.includes(a)); return X.length ? h('div', { class: 'art-fila', role: 'group', 'aria-label': 'Filtrar por ' + n }, [h('span', { class: 'fl', text: n }), ...X.map(a => botonArte(a, a === tema, () => { tema = tema === a ? '' : a; opciones(); pinta(); }))]) : null; };
+    artes.replaceChildren(...[fila('Técnica', ARTS_T), fila('Forma', ARTS_F)].filter(Boolean));
+    artes.hidden = !artes.children.length;
+    if (foco) { const b = [...artes.querySelectorAll('button')].find(x => x.textContent === foco); if (b) b.focus(); }
   };
   selTipo.append(h('option', { value: '', text: 'Todos los tipos' }), ...tipos.map(t => h('option', { value: t, text: t })));
   const pinta = () => {
-    const q = buscar.value.trim().toLowerCase(), ti = selTipo.value, te = selTema.value, bi = selBib.value;
+    const q = buscar.value.trim().toLowerCase(), ti = selTipo.value, te = tema, bi = selBib.value;
     const ok = items.filter(x => (!q || JSON.stringify(x).toLowerCase().includes(q)) && (!ti || tipoTema(temaDe(x)) === ti) && (!te || nombreTema(temaDe(x)) === te) && deBib(x));
     grid.replaceChildren(...ok.map(dibuja));
     const filtra = q || ti || te || bi;
@@ -191,12 +202,12 @@ function cuadricula(items, dibuja, o) {
   };
   buscar.addEventListener('input', pinta);
   selTipo.addEventListener('change', () => { opciones(); pinta(); });
-  selTema.addEventListener('change', pinta);
+  selTema.addEventListener('change', () => { tema = selTema.value; opciones(); pinta(); });
   selBib.addEventListener('change', pinta);
   opciones();
   pinta();
   const conFiltros = o.filtros && items.length > 1;
-  box.append(h('div', { class: 'bk-filtros' }, [...(items.length > 6 || o.buscar ? [buscar] : []), ...(conFiltros && bibs.length ? [selBib] : []), ...(conFiltros ? [selTipo, selTema] : [])]), cuenta, grid);
+  box.append(h('div', { class: 'bk-filtros' }, [...(items.length > 6 || o.buscar ? [buscar] : []), ...(conFiltros && bibs.length ? [selBib] : []), ...(conFiltros ? [selTipo, selTema] : [])]), ...(conFiltros ? [artes] : []), cuenta, grid);
   return box;
 }
 
