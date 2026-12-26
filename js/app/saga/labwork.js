@@ -366,7 +366,10 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
       if (!t) { sum.appendChild(h('p', { class: 'fh', text: 'Elige las notas cifradas que estudia.' })); return; }
       const LT = labTotal(pj, base, t.tec, t.forma, { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Textos'] }), sal = partida(t), pts = decAcc(t._id), acc = sal + pts + LT.total, nivel = numv(t.nivel), de = [sal ? 'parte de ' + sal + ' por lo que ya entiende de sus notas' : '', pts ? 'llevaba ' + pts : ''].filter(Boolean).join('; ');
       sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(t) + ': ' + labTxt(LT) + '. Acumula ' + acc + ' de ' + nivel + (de ? ' (' + de + ')' : '') + '.' }));
-      sum.appendChild(okLine(acc >= nivel ? 'Lo descifra: puede usar y traducir las notas de ' + t.cifra + ' hasta nivel ' + nivel + '.' : 'Faltan ' + (nivel - acc) + ' puntos: necesita más estaciones.'));
+      // (a forecast: he understands nothing new until the season is saved and passes)
+      const ya = cif[first(t.cifra)] || 0;
+      sum.appendChild(okLine(ya >= nivel ? 'Ya entiende las notas de ' + t.cifra + ' hasta nivel ' + ya + '.' : acc >= nivel ? 'Con esta estación lo descifra: cuando pase, entenderá las notas de ' + t.cifra + ' hasta nivel ' + nivel + '. Ahora ' + (ya ? 'solo las entiende hasta nivel ' + ya : 'todavía no las entiende') + '.' : 'Con esta estación no lo descifra: le faltarán ' + (nivel - acc) + ' puntos y necesita más estaciones.'));
+      sum.appendChild(h('p', { class: 'fh', text: 'Descifrar un texto no lo pasa al latín: en la biblioteca sigue cifrado hasta que alguien lo traduzca con «Traducir textos de laboratorio».' }));
     };
   }
 
