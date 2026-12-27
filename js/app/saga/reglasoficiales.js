@@ -4,13 +4,13 @@
    cambia en la web) }, y el código que aplica una pregunta reglaOf('clave'). Las que no son de combate traen además calc (las pestañas del libro cuyas
    calculadoras usa) y en (dónde salen: 'pj', 'alianza', 'master'): las pinta reglaspanel.js. Las que llevan 'estacion' en «en» son una actividad más del
    paso de estaciones (actosregla.js). url: la página de la regla, si no es la del libro. Se guardan en saga/estado, en reglasOf: { clave: true }.
-   Las de combate salen en «Combate y equipo» con la casilla «Combate» (modocombate.js) y, las que tocan, en el asistente del máster (combate.js). */
+   Las de combate salen en «Combate y equipo» con el botón «Entrar en combate» (modocombate.js) y, las que tocan, en el asistente del máster (combate.js). */
 import { h, load, store } from '../base.js';
 import { KEYP, S } from './state.js';
 
 export const REGLAS_OF = [
   { libro: 'Lords of Men', es: 'Señores de Hombres', url: 'lords-of-men', grupos: [
-    { k: 'asalto', n: 'Combate: el asalto y el movimiento', donde: 'En la ficha: «Combate y equipo», casilla «Combate».', reglas: [
+    { k: 'asalto', n: 'Combate: el asalto y el movimiento', donde: 'En la ficha: «Combate y equipo», botón «Entrar en combate».', reglas: [
       { k: 'lom-rapidas', n: 'Acciones rápidas', pag: '118 y 124', sec: 'e-ronda', desc: 'Una acción rápida además de la normal en cada turno, o hasta cuatro en lugar de ella: desenvainar, dar una orden, levantarse… También disparar un arco ya tensado o una ballesta ya cargada.' },
       { k: 'lom-interrumpir', n: 'Interrumpir acciones', pag: '118-120', sec: 'e-interrupciones', desc: 'Quien ha retrasado su acción puede adelantarse a la de otro con un Total de Prioridad: Rapidez + Habilidad − Carga + dado de estrés.' },
       { k: 'lom-carga-interr', n: 'Interrumpir una carga', pag: '123', sec: 'e-ataque', desc: 'Quien ha retrasado su acción puede apartarse de una carga a pie, o atacar a quien carga antes de que llegue. No hace falta encender «Interrumpir acciones».' },
@@ -20,25 +20,25 @@ export const REGLAS_OF = [
       { k: 'lom-temeraria', n: 'Desenganche temerario', pag: '123', sec: 'e-desenganche', desc: 'Se puede dar la espalda y marcharse sin tirar, a cambio de un ataque libre del rival contra Defensa 0.' },
       { k: 'lom-sin-traba', n: 'Los proyectiles no traban', pag: '122', sec: 'e-trabarse', desc: 'Solo te traba en combate un rival cuerpo a cuerpo: para retirarte no cuenta quien te tiene a tiro.' },
       { k: 'lom-trabado-sin-tiro', n: 'Sin disparar trabado cuerpo a cuerpo', pag: '122', sec: 'e-trabarse', desc: 'Quien está trabado cuerpo a cuerpo no puede hacer ataques con proyectiles hasta que se retire.' }] },
-    { k: 'ataque', n: 'Combate: ataque, defensa y maniobras', donde: 'En la ficha: «Combate y equipo», casilla «Combate».', reglas: [
+    { k: 'ataque', n: 'Combate: ataque, defensa y maniobras', donde: 'En la ficha: «Combate y equipo», botón «Entrar en combate».', reglas: [
       { k: 'lom-maniobras', n: 'Maniobras especiales', pag: '132-133', sec: 'e-maniobras', desc: 'Cambia las maniobras del libro básico por las ocho de su tabla: derribar o lanzar, agarrar, inmovilizar, placar, desarmar, quitar un objeto, desmontar a un jinete y arrebatar el arma, con la Ventaja que pide cada una y cómo se resisten.' },
       { k: 'lom-evasion', n: 'Evasión', pag: '125', sec: 'e-evasion', desc: 'Una cifra nueva para esquivar: Rapidez + Pelea − Tamaño − Carga + escudo. Vale contra cualquier ataque; la Defensa con armas queda solo para el cuerpo a cuerpo.' },
       { k: 'lom-defensa-fija', n: 'Defensa sin dados', pag: '124', sec: 'e-ataque', desc: 'La Defensa (y la Evasión) lleva un 6 fijo en lugar del dado de estrés: el combate va más rápido y no hay pifias al defender. También en el asistente de combate del máster.' },
       { k: 'lom-def-proyectil', n: 'Sin Defensa con armas de proyectiles', pag: '124-125', sec: 'e-ataque', desc: 'Con un arco, una honda, un cuchillo o una piedra en la mano se defiende con Pelea; con jabalina o hacha arrojadiza, con Un arma. Cambia la Defensa de esas armas en la ficha.' },
       { k: 'lom-situaciones', n: 'Cobertura, ocultación y altura', pag: '129-131', sec: 'e-situaciones', desc: 'Los bonos por ponerse a cubierto, no verse bien o luchar desde más arriba, para elegirlos al tirar.' },
       { k: 'lom-constriccion', n: 'Ataques de constricción', pag: '124', sec: 'e-ataque', desc: 'Las criaturas pueden estrangular a quien sea de menor Tamaño, con las reglas de la presa. Sale en la ficha de las criaturas.' }] },
-    { k: 'caballo', n: 'Combate: a caballo', donde: 'En la ficha: «Combate y equipo», casilla «Combate».', reglas: [
+    { k: 'caballo', n: 'Combate: a caballo', donde: 'En la ficha: «Combate y equipo», botón «Entrar en combate».', reglas: [
       { k: 'lom-montado', n: 'Combate montado', pag: '126-128', sec: 'e-montado', desc: 'La carga a caballo, resistir su impacto (Shock of the Charge) y disparar desde la silla con el malus del aire del caballo.' },
       { k: 'lom-caballo-def', n: 'Defensa del caballo en movimiento', pag: '126 y 128', sec: 'e-caballos', desc: 'Cuanto más rápido va el caballo, más cuesta darles a él y a su jinete con proyectiles: +1 al paso o al trote, +3 a medio galope y +6 al galope. Con la Evasión encendida, se suma a la Evasión.' },
       { k: 'lom-saltar-silla', n: 'Subir de un salto a la silla', pag: '129', sec: 'e-caballos', desc: 'Fuerza + Atletismo − Carga + dado de estrés contra 6 para montar de un salto. Con «Acciones rápidas» encendida es una acción rápida.' }] },
-    { k: 'heridas', n: 'Combate: heridas', donde: 'En la ficha: «Combate y equipo», casilla «Combate».', reglas: [
+    { k: 'heridas', n: 'Combate: heridas', donde: 'En la ficha: «Combate y equipo», botón «Entrar en combate».', reglas: [
       { k: 'lom-contusiones', n: 'Combate no letal con contusiones', pag: '131-132', sec: 'e-nolethal', desc: 'Los golpes no letales dejan contusiones (Bruises) en lugar de quitar Fatiga: restan como las heridas y se curan en horas. Se apuntan en la ficha y las aplica la refriega del asistente del máster.' },
       { k: 'lom-secuelas', n: 'Secuelas de las heridas graves', pag: '125', sec: 'e-heridas', desc: 'Al recibir una herida que incapacita, Vitalidad + dado de estrés ≥ 6 o queda una secuela: un Defecto Menor.' },
       { k: 'lom-mitigar', n: 'Mitigar heridas mortales', pag: '126', sec: 'e-heridas', desc: 'El narrador puede cambiar una herida mortal o que incapacita por otra menos grave y un Defecto permanente. La ficha lo recuerda con sus equivalencias.' }] },
-    { k: 'grupos', n: 'Combate: mandar un grupo', donde: 'En la ficha: «Combate y equipo», casilla «Combate».', reglas: [
+    { k: 'grupos', n: 'Combate: mandar un grupo', donde: 'En la ficha: «Combate y equipo», botón «Entrar en combate».', reglas: [
       { k: 'lom-lider', n: 'Entrenamiento acelerado y mando del líder', pag: '133-134', sec: 'e-grupos', desc: 'Un buen líder puede hacer que un grupo luche unido antes de que acabe la estación: Comunicación + Liderazgo, más difícil cuanto menos tiempo haya.' },
       { k: 'lom-moral', n: 'Moral y disciplina de los grupos', pag: '134-135', sec: 'e-moral', desc: 'El líder tira por el grupo cuando se ve tentado de romper la formación o cuando las cosas van mal. Si falla, el grupo queda desordenado y luego desbandado. También reagruparlo, cambiar la vanguardia y tomar el mando.' }] },
-    { k: 'armas', n: 'Armas y armaduras', donde: 'En la ficha: «Combate y equipo», casilla «Combate».', reglas: [
+    { k: 'armas', n: 'Armas y armaduras', donde: 'En la ficha: «Combate y equipo», botón «Entrar en combate».', reglas: [
       { k: 'lom-choque', n: 'El choque de armas', pag: '138', sec: 'f-clash', desc: 'Si el Ataque cuerpo a cuerpo iguala justo la Defensa, puede romperse un arma o un escudo. La ventana de tirar lo avisa y sale un movimiento para la tirada de rotura.' },
       { k: 'lom-otro-extremo', n: 'Probar con el otro extremo', pag: '138', sec: 'f-reglas', desc: 'Usar el arma para hacer su segundo tipo de daño, como dar un tajo con un arma hecha para pinchar, resta 1 al Ataque. Se marca al tirar.' },
       { k: 'lom-embotadas', n: 'Armas embotadas y de piedra', pag: '138', sec: 'f-reglas', desc: 'Un arma embotada para torneo hace 3 menos de Daño, y una de piedra, 2 menos (sin bajar de +1 el modificador del arma). Se elige al tirar.' },
