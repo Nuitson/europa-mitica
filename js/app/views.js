@@ -90,6 +90,14 @@ function bestiarioCard() {
     h('div', { class: 'dm', text: 'Una pestaña por reino' })]));
 }
 
+/* every spell of the web (saga/hechizossaga.js) */
+function hechizosCard() {
+  return h('a', { class: 'dcard', href: '#hechizos' }, h('div', { class: 'in' }, [
+    h('div', { class: 'dt1', text: 'Hechizos' }),
+    h('div', { class: 'db', text: 'Todos los hechizos del libro básico, de los demás libros y del homebrew activado, con buscador y filtros. Dice qué magos de la saga tienen cada uno y permite marcarlos como objetivo de un mago.' }),
+    h('div', { class: 'dm', text: 'Más de mil hechizos' })]));
+}
+
 /* «Reglas» (saga/librosreglas.js): the text of the books */
 function reglasCard() {
   return h('a', { class: 'dcard', href: '#reglas' }, h('div', { class: 'in' }, [
@@ -214,7 +222,7 @@ function viewHome(q) {
     h('p', { text: 'Material de consulta compartido por todas las sagas: guías para diseñar hechizos, maleficios y ritos feéricos, el compendio de virtudes y defectos, la pantalla del jugador, las tablas de artesanía y el Bestiario del libro.' })]));
   DATA.tree.filter(n => !n.saga).forEach(top => {
     const sec = folderSection(top), grid = sec.querySelector('.docs');
-    if (top.f === 'Ayudas de juego') { (grid || sec).insertBefore(reglasCard(), grid ? grid.firstChild : null); (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(noHermeticaCard()); (grid || sec).appendChild(ordenCard()); (grid || sec).appendChild(reinoMagicoCard()); (grid || sec).appendChild(lordsOfMenCard()); (grid || sec).appendChild(artAcademeCard()); (grid || sec).appendChild(reinoInfernalCard()); (grid || sec).appendChild(reinoDivinoCard()); }
+    if (top.f === 'Ayudas de juego') { (grid || sec).insertBefore(reglasCard(), grid ? grid.firstChild : null); (grid || sec).appendChild(hechizosCard()); (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(noHermeticaCard()); (grid || sec).appendChild(ordenCard()); (grid || sec).appendChild(reinoMagicoCard()); (grid || sec).appendChild(lordsOfMenCard()); (grid || sec).appendChild(artAcademeCard()); (grid || sec).appendChild(reinoInfernalCard()); (grid || sec).appendChild(reinoDivinoCard()); }
     folders.appendChild(sec);
   });
   if (q) input.value = q;

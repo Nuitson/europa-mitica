@@ -391,4 +391,4 @@ function objetivoTxt(p) {
   return o ? tituloDe(o) : '';
 }
 
-export { esSobre, tiraVis, guarda, objetivoTxt, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso, propuestaDe };
+export { deCatalogo, esSobre, tiraVis, guarda, objetivoTxt, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso, propuestaDe };

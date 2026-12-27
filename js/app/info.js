@@ -126,11 +126,13 @@ function catSource(x) {
     const g2 = hbGroup(x.hb);
     return h('div', null, [p, hbThanks([{ autor: x.autor || (g2 && g2.autor), blog: x.blog || (g2 && (g2.blogs || [])[0]), url: x.url, colab: x.colab }], 'este hechizo')]);
   }
-  // from another book (x.ab, as in data/libros.json): its title and its English PDF at the page; the OpenARS note is only for the core book
+  // from another book (x.ab, as in data/libros.json): its title and its PDF at the page; the OpenARS note is only for the core book
   const bk = x.ab ? LIBROS.libros[x.ab] : null;
   p.appendChild(document.createTextNode((x.libro || (bk && bk.nombre) || x.ab || 'Ars Magica, edición definitiva') + ': «' + (x.en || x.n) + '»' + (x.pag ? ', pág. ' + x.pag : '') + '. '));
   if (bk) {
-    if (bk.en) p.appendChild(h('a', { href: bk.en + (x.pag ? '#page=' + x.pag : ''), target: '_blank', rel: 'noopener', text: 'Abrir el PDF en inglés' }));
+    // the page is the one of the edition its text comes from: the Spanish one, if the text is in Spanish and has no English name (some of those PDFs begin a page before the book)
+    const es = bk.es && (!bk.en || !x.en && /[áéíóúñ¿¡]|\b(el|los|las|del|una|que|este)\b/i.test(x.desc || '')), pdf = es ? bk.es : bk.en, mas = es && /^(HoH:|RoP:M$)/.test(x.ab) ? 1 : 0;
+    if (pdf) p.appendChild(h('a', { href: pdf + (x.pag ? '#page=' + (parseInt(x.pag, 10) + mas) : ''), target: '_blank', rel: 'noopener', text: 'Abrir el PDF en ' + (es ? 'castellano' : 'inglés') }));
     return p;
   }
   if (C.src) {

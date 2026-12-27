@@ -145,6 +145,17 @@ const PAL = {
   ilusión: /\b(ilusi|espejismo|apariencia|invisib|oculta|camufl|glamour|engaña|simula)/i,
   mente: /\b(mente|mental|pensamiento|memoria|recuerd|sueño|duerm|olvid|emoci)/i
 };
+/* the same, for the spells whose book is only in English */
+const PAL_EN = {
+  daño: /\b(damage|wounds? (the|a|in)|heavy wound|light wound|kills?|dies|deadly|burns|crush(es)?|poison|disease|paraly[sz]e[sd]?|blind(s|ed)|withers?|rots?|corrodes|disintegrates?|destroys?|shatters?|lightning)\b/i,
+  defensa: /\b(wards?|protect(s|ed|ion|ing)?|shield(s|ed)?|barrier|resist(s|ance)?|immune|repels?|armou?r|dispels?|heals?|cures?|recovery|restores?)\b/i,
+  detección: /\b(detects?|senses?|perceives?|discovers?|reveals?|locates?|finds?|sees?|hears?|learns?|identif(y|ies)|determines?)\b/i,
+  movimiento: /\b(flies|fly|levitates?|teleports?|transports?|leaps?|travels?|moves?|carr(y|ies)|floats?|pushes|hurls?|flings?)\b/i,
+  transformación: /\b(transforms?|turns? (the|a|into)|turns .{1,40} into|changes? (the|a|into)|shape of|hardens?|softens?|melts?|grows?|shrinks?)\b/i,
+  influencia: /\b(persuades?|convinces?|seduces?|friend(s|ship|ly)|trust|love|fear|terror|obeys?|commands?|compels?|calms?|loyal(ty)?)\b/i,
+  ilusión: /\b(illusions?|appearance|invisible|hides?|disguises?|glamou?r|image of|sound of)\b/i,
+  mente: /\b(minds?|mental|thoughts?|memor(y|ies)|dreams?|sleep|forgets?|emotions?)\b/i
+};
 /* e: a spell of the catalogue or of a sheet (n, tec, forma, desc) → its tags, at most three */
 function etiquetas(e) {
   if (!e) return [];
@@ -153,6 +164,7 @@ function etiquetas(e) {
   const txt = String(e.n || '') + ' ' + String(e.desc || '').split(/(?<=[.!?])\s/)[0].slice(0, 200);
   const out = POR_ARTES(t, f);
   Object.keys(PAL).forEach(k => { if (PAL[k].test(txt) && !out.includes(k)) out.push(k); });
+  if (/\b(the|this|of|you|with)\b/i.test(txt)) Object.keys(PAL_EN).forEach(k => { if (PAL_EN[k].test(txt) && !out.includes(k)) out.push(k); });
   // a Creo or Rego that cures is not harm; an Intellego only detects
   if (/\b(cura|curar|sana|sanaci|regenera|restaura|purific|cicatriz|alivia)/i.test(txt) && t !== 'Perdo') { const i = out.indexOf('daño'); if (i >= 0) out.splice(i, 1); if (!out.includes('defensa')) out.push('defensa'); }
   if (t === 'Intellego') return out.filter(x => ['detección', 'mente', 'ilusión'].includes(x)).slice(0, 2);
