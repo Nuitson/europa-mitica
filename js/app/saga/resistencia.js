@@ -5,9 +5,10 @@
      Un magus: Total de Lanzamiento − nivel del hechizo + bono (el aura ya está en el Lanzamiento: no se aplica dos veces).
    Se guarda en la ficha: pj.fe (Puntos de Fe), pj.reliquia, pj.poder = { reino, puntos }, pj.penBono. */
 import { AURA_TIPOS, artLvl, auraNow, auraTxt, calc, canWrite, entriesOf, habLevel, manaArt, numv, realmMod, sgn } from './rules.js';
-import { h, fmt } from '../base.js';
+import { ABBR, artVar, h, fmt } from '../base.js';
 import { S } from './state.js';
 import { efectosDe } from './virtudesjuego.js';
+import { vdFx, vdNormalize, vdTarget } from '../creation/rules.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { AFINES, CONEXION, bonoForma, bonoPenetracion, multiplicador } from './magiaregla.js';
@@ -56,31 +57,42 @@ function resistencias(pj, c, aura, protege) {
   }
   return out;
 }
-const sinAc = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const parmaNota = pj => { const n = efectosDe(pj).it.map(x => sinAc(x.n)); return (n.some(x => x.startsWith('parma magica defectuosa')) ? ' Parma Magica Defectuosa: contra su Forma concreta, solo la mitad.' : '') + (n.some(x => x.startsWith('resistencia magica limitada')) ? ' Resistencia Mágica Limitada: sin el bono de su Forma concreta.' : ''); };
+/* the two Flaws against one Form (ArM5 pp. 54-55), each of which may be taken for several: Parma Magica Defectuosa, half the Resistance of the Parma
+   against it (rounded up); Resistencia Mágica Limitada, without the Form's score. { mitad, sin: the Forms, falta: the ones whose Form is not chosen } */
+function defectosForma(pj) {
+  const r = { mitad: new Set(), sin: new Set(), falta: [] };
+  (Array.isArray(pj.defectos) ? pj.defectos : []).forEach(x0 => {
+    const x = vdNormalize(x0), k = { parmaMitad: 'mitad', resSinForma: 'sin' }[vdFx(x, 'defecto')];
+    if (!k) return;
+    const f = vdTarget(x, vdFx(x, 'defecto'));
+    if (f) r[k].add(f); else r.falta.push(String(x.n).trim());
+  });
+  return r;
+}
+const parmaNota = pj => { const d = defectosForma(pj); return (d.mitad.size ? ' Parma Magica Defectuosa: contra ' + [...d.mitad].join(', ') + ', solo la mitad.' : '') + (d.sin.size ? ' Resistencia Mágica Limitada: contra ' + [...d.sin].join(', ') + ', sin sumar la Forma.' : '') + faltaNota(d); };
+const faltaNota = d => (d.falta.length ? ' Falta elegir la Forma de «' + [...new Set(d.falta)].join('» y «') + '»: hasta entonces no se descuenta. Se elige al editar la ficha, en «Se aplica a».' : '');
 const penBase = (pj, c) => habLevel(c, 'Penetración') + numv(pj.penBono);
 
-/* a short summary for the sheet: [{ l, n, v, ctl }]. The Hermetic resistance has a small dropdown of Forms: 5 × Parma Magica plus the
-   score in the Form of the spell resisted (with Parma Condensa, the doubled one against its Form). The Penetration bonus is not shown
-   (it is in the page «Reglas» → Resistencia Mágica y Penetración) */
+/* the sheet's rows (characters.js, sheetState): [{ l, n, v }]. The Hermetic resistance is always against the Form of the spell, so there is no single
+   figure: the ten Forms are all in sight with their total (5 × Parma Magica + Form + aura; with Parma Condensa, the doubled one against its Form), less
+   what the two Flaws take off theirs, in another colour. Fe Verdadera and Poder go in rows of their own. The Penetration bonus is not shown (it is in «Reglas») */
 const FORMAS = ['Animal', 'Aquam', 'Auram', 'Corpus', 'Herbam', 'Ignem', 'Imaginem', 'Mentem', 'Terram', 'Vim'];
+function cuadroFormas(pj, c, herm, otras) {
+  const pl = pliegueDe(pj), d = defectosForma(pj), falta = faltaNota(d).trim();
+  const total = f => { const r = otras && f !== pl.forma ? otras : herm; return (d.mitad.has(f) ? Math.ceil(r.base / 2) : r.base) + r.mod + (d.sin.has(f) ? 0 : artLvl(c.arts[f]) + manaArt(c, f)); };
+  return h('div', { class: 'res-box' }, [h('span', { class: 'res-h', text: 'Resistencia Mágica' }),
+    h('div', { class: 'res-g', role: 'list', 'aria-label': 'Resistencia Mágica contra cada Forma' }, FORMAS.map(f => {
+      const por = [d.mitad.has(f) ? 'Parma Magica Defectuosa' : '', d.sin.has(f) ? 'Resistencia Mágica Limitada' : ''].filter(Boolean).join(' y ');
+      return h('div', { class: 'res-f' + (por ? ' menos' : ''), role: 'listitem', 'data-f': f, style: '--a:' + artVar(f), title: f + (por ? ': ' + por : '') }, [
+        h('span', { class: 'res-ic art-ic art-' + ABBR[f].toLowerCase(), 'aria-hidden': 'true' }), h('b', { text: String(total(f)) }), h('small', { text: ABBR[f] })]);
+    })), falta ? h('p', { class: 'res-av', text: falta }) : null]);
+}
 function filasFicha(pj, c, pjId) {
   const aura = auraNow(), rs = resistencias(pj, c, aura), rows = [];
-  const herm = rs.find(r => r.k === 'hermetica'), mejor = rs.slice().sort((a, b) => b.total - a.total)[0];
+  const herm = rs.find(r => r.k === 'hermetica');
   const auraN = r => (r.mod ? ' · aura ' + auraTxt(aura.tipo, aura.nivel).toLowerCase() + ' ' + sgn(r.mod) : '');
-  if (herm) {
-    const pl = pliegueDe(pj), otras = rs.find(r => r.k === 'hermetica2');
-    const forma = f => artLvl(c.arts[f]) + manaArt(c, f);
-    const val = h('span', { text: String(herm.total) }), nota = h('small', { text: 'Parma Mágica' + auraN(herm) });
-    const pon = f => {
-      const r = pl && pl.k === 'condensa' && f && f !== pl.forma && otras ? otras : herm;
-      val.textContent = String(r.total + (f ? forma(f) : 0));
-      nota.textoArtes = (f ? 'Parma Mágica + ' + f + ' ' + forma(f) : 'Parma Mágica, sin Forma') + (r === otras ? ' (Condensa: la mitad)' : '') + auraN(r);
-    };
-    const s = sel([['', 'Forma…']].concat(FORMAS.map(f => [f, f + ' ' + forma(f)])), '', pon, { class: 'res-forma', 'aria-label': 'Forma del hechizo que resiste' });
-    pon('');
-    rows.push({ l: 'Resistencia Mágica', ctl: h('span', { class: 'res-forma-w' }, [nota, ' ', s]), v: val });
-  } else if (mejor) rows.push({ l: 'Resistencia Mágica', n: mejor.n + auraN(mejor), v: String(mejor.total) });
+  if (herm) rows.push({ l: cuadroFormas(pj, c, herm, rs.find(r => r.k === 'hermetica2')) });
+  rs.filter(r => !/^hermetica/.test(r.k)).forEach(r => rows.push({ l: 'Resistencia Mágica', n: r.n + auraN(r), v: String(r.total) }));
   // de visita en otra alianza sin acceso a su Aegis: sus hechizos tienen que penetrarlo (visitas.js)
   aegisAfecta(pjId).forEach(a => rows.push({ l: 'Aegis de ' + a.n, n: 'de visita: sus hechizos deben penetrarlo (Total de Penetración mayor que ' + a.nivel + ')', v: String(a.nivel) }));
   return rows;

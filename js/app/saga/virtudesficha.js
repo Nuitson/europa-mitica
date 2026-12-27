@@ -91,6 +91,8 @@ function sumadoExtra(pj, c) {
         else if (f === 'manaHab') lin.push('Habilidad ' + t + ' +2 (' + nom + ')');
         else if (f === 'afArte') lin.push('Arte ' + t + ': px ×1,5 (' + nom + ')');
         else if (f === 'afHab') lin.push('Habilidad ' + t + ': px ×1,5 (' + nom + ')');
+        else if (f === 'parmaMitad') lin.push('Resistencia Mágica contra ' + t + ': la mitad de la Parma Mágica (' + nom.replace(/\s*\(.*\)$/, '') + ')');
+        else if (f === 'resSinForma') lin.push('Resistencia Mágica contra ' + t + ': sin la puntuación de la Forma (' + nom.replace(/\s*\(.*\)$/, '') + ')');
         else lin.push(t + ' ' + sgn(f === 'carGrande' ? 1 : -1) + ' (' + nom.replace(/\s*\(.*\)$/, '') + ')');
       }
     }

@@ -3057,9 +3057,17 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
   .pj-hi.con-pers > .actions { order: 4; }
   .pj-hi.con-pers > .pub-note { order: 5; }
 }
-/* the Form of the spell resisted, in the sheet's Magic Resistance (resistencia.js, filasFicha) */
-.res-forma-w { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
-.res-forma { font: 400 14px/1.2 var(--f-body); padding: 1px 4px; max-width: 9.5em; }
+/* the Magic Resistance against each Form, in the sheet (resistencia.js, cuadroFormas): the ten in sight, five to a row */
+.sh-ledger li:has(> span > .res-box) { display: block; }
+.sh-ledger li:has(> span > .res-box) > .sh-val { display: none; }
+.res-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 7px 0 6px; max-width: 460px; }
+.res-f { display: grid; justify-items: center; gap: 3px; min-width: 0; padding: 7px 2px 5px; border: 1px solid var(--rule); border-radius: 8px; background: color-mix(in srgb, var(--a) 9%, transparent); color: var(--ink); }
+.res-f .res-ic { color: var(--a); font-size: 18px; line-height: 1; }
+.res-f .res-ic::before { margin: 0; vertical-align: top; }
+.res-f b { font: 500 20px/1 var(--f-body); font-variant-numeric: tabular-nums lining-nums; }
+.res-f.menos b { color: var(--gold); }
+.sh-ledger li > span .res-f small { font: 500 11.5px/1 var(--f-ui); letter-spacing: .04em; color: var(--ink-2); }
+.res-av { margin: 0 0 2px; font: 400 14.5px/1.35 var(--f-body); color: var(--gold); }
 
 /* Alianzas aliadas: el botón y su desplegable, juntos, en la ficha de una alianza */
 .cov-aliadas { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }

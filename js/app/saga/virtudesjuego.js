@@ -57,8 +57,8 @@ const E = [
   [/^magia-espontanea-debil$/, { g: 'magia', cond: 'Su Lanzamiento espontáneo siempre se divide entre cinco y el dado no se suma.' }],
   [/^magia-espontanea-dificil$/, { g: 'magia', cond: 'No lanza hechizos espontáneos sin cansarse.' }],
   [/^magia-debil$/, { g: 'magia', penDiv: 2, t: 'La Penetración de sus hechizos se divide entre dos (tras restar el nivel).' }],
-  [/^parma-magica-defectuosa$/, { g: 'magia', cond: 'Su Parma Magica da la mitad de Resistencia Mágica contra una Forma concreta.' }],
-  [/^resistencia-magica-limitada$/, { g: 'magia', cond: 'Sin bono de Forma a la Resistencia Mágica de una Forma concreta (y 0 si lo pillan sin la Parma Magica).' }],
+  [/^parma-magica-defectuosa$/, { g: 'magia', auto: true, t: 'Su Parma Magica da la mitad de Resistencia Mágica contra la Forma elegida: ya está descontado.' }],
+  [/^resistencia-magica-limitada$/, { g: 'magia', cond: 'Si lo sorprenden sin su Parma Magica, su Resistencia Mágica es 0 contra la Forma elegida (el bono de esa Forma ya está descontado).' }],
   // edad
   [/^resistente-a-la-edad$/, { g: 'edad', sinVejez: true, t: 'Los puntos de envejecimiento no bajan sus Características: solo suman Decrepitud.' }],
   [/^envejecimiento-rapido$/, { g: 'edad', rapido: true, t: 'Envejece al doble: su edad efectiva sube dos años por año y tira dos veces al año.' }],

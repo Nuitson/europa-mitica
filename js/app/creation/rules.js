@@ -54,10 +54,12 @@ const FX = {
   'doctor-in-faculty': 'doctorFac', 'herbalism': 'herbolario', 'physician-of-salerno': 'salerno', 'mentored-by-demons': 'demonios',
   'rosh-beth-din': 'rosh', 'shadchan': 'shadjan', 'zahid': 'zahid', 'perfectus-perfecta': 'perfecto',
   'linguist': 'linguista', 'linguista': 'linguista',
-  'affinity-with-ability': 'afHab', 'affinity-with-art': 'afArte', 'puissant-ability': 'manaHab', 'puissant-art': 'manaArte'
+  'affinity-with-ability': 'afHab', 'affinity-with-art': 'afArte', 'puissant-ability': 'manaHab', 'puissant-art': 'manaArte',
+  // the Magic Resistance against one Form (resistencia.js takes them off its total)
+  'flawed-parma-magica': 'parmaMitad', 'parma-magica-defectuosa': 'parmaMitad', 'limited-magic-resistance': 'resSinForma', 'resistencia-magica-limitada': 'resSinForma'
 };
-/* the ones that apply to something the player chooses: an Ability, an Art or a Characteristic */
-const FX_OBJ = { afHab: 'hab', manaHab: 'hab', afArte: 'art', manaArte: 'art', carGrande: 'car', carPobre: 'car' };
+/* the ones that apply to something the player chooses: an Ability, an Art, a Form or a Characteristic */
+const FX_OBJ = { afHab: 'hab', manaHab: 'hab', afArte: 'art', manaArte: 'art', carGrande: 'car', carPobre: 'car', parmaMitad: 'forma', resSinForma: 'forma' };
 const FX_GENERIC = { afHab: 'Affinity with Ability', afArte: 'Affinity with Art', manaHab: 'Puissant (Ability)', manaArte: 'Puissant Art' };
 /* the brackets of a name that the player fills in: «(Reino) estigmático», «Vulnerable a (Forma)», «Inofensivo para
    (Seres)»… A list for the ones the page knows (realm, Form, Technique, Ability, Characteristic, House), a typed word
@@ -77,6 +79,8 @@ const FX_TXT = {
   manaArte: 'Suma +3 al Arte elegido en la ficha y en los totales de lanzamiento y laboratorio.',
   carGrande: 'Sube un punto la característica elegida, que ya debe estar en +3.',
   carPobre: 'Baja un punto la característica elegida, que ya debe estar en −3.',
+  parmaMitad: 'La Parma Mágica cuenta la mitad en la Resistencia Mágica contra la Forma elegida.',
+  resSinForma: 'La Forma elegida no suma su puntuación a la Resistencia Mágica.',
   carMas: 'Da 3 puntos más para características.', carMenos: 'Quita 3 puntos de características.',
   rico: 'Vida posterior a 20 px por año en vez de 15.', pobre: 'Vida posterior a 10 px por año en vez de 15.',
   crianza: 'Suma 50 px (habilidades generales, académicas o marciales) y permite las académicas y marciales.',
@@ -204,6 +208,8 @@ function vdTarget(x, f) {
   let o = String(x.obj || '').trim();
   if (!o) { const L = legacyObj(x.n); if (L && FX_OBJ[L.fx] === kind) o = L.obj; }
   if (!o && kind !== 'hab') { const words = tkey(x.nota || '').split('-'); o = (kind === 'art' ? ARTS : CHARS).find(a => words.includes(tkey(a))) || ''; }
+  // the Form, also when it was only written in the note or in the name («Resistencia Mágica Limitada con Vim»)
+  if (kind === 'forma') { const words = tkey([o, x.detalle, x.nota, x.n].filter(Boolean).join(' ')).split('-'); return ARTS_F.find(a => tkey(a) === tkey(o)) || ARTS_F.find(a => words.includes(tkey(a))) || ''; }
   if (!o) return '';
   if (kind === 'art') return artOf(o) || '';
   if (kind === 'car') return CHARS.find(c => tkey(c) === tkey(o)) || '';
@@ -555,7 +561,7 @@ function vdEffects(pj) {
     else if (f === 'afArte') fx.af.art.add(t);
     else if (f === 'manaHab') fx.mana.hab[tkey(t)] = 2;
     else if (f === 'manaArte') fx.mana.art[t] = 3;
-    else fx.car[t] = (fx.car[t] || 0) + (f === 'carGrande' ? 1 : -1);
+    else if (f === 'carGrande' || f === 'carPobre') fx.car[t] = (fx.car[t] || 0) + (f === 'carGrande' ? 1 : -1);
   }));
   return fx;
 }
@@ -588,6 +594,8 @@ const LIBRO_VD = [
   [/^voto de (.+)$/i, 'Vow', m => m[1]],
   [/^sabidur[ií]a de (?!\()(.+)$/i, 'Ways of the (Land)', m => m[1]],
   [/^deficiencia en (\w+)$/i, m => (ARTS_T.includes(artOf(m[1])) ? 'Deficient Technique' : 'Deficient Form'), m => artOf(m[1]) || ''],
+  [/^parma m[aá]gica defectuosa (?:con|contra|en)?\s*\(?(\w+)\)?$/i, 'Flawed Parma Magica', m => artOf(m[1]) || ''],
+  [/^resistencia m[aá]gica limitada (?:con|contra|en)?\s*\(?(\w+)\)?$/i, 'Limited Magic Resistance', m => artOf(m[1]) || ''],
   [/^(\w+) depurad[oa]$/i, m => (ARTS_T.includes(artOf(m[1])) ? 'Deft Technique' : 'Deft Form'), m => artOf(m[1]) || ''],
   [/^magia c[ií]clica \((positiva|negativa)\)\s*[–-]?\s*(.*)$/i, m => (/^p/i.test(m[1]) ? 'Cyclic Magic (positive)' : 'Cyclic Magic (negative)'), m => m[2].trim()]
 ];
