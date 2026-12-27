@@ -34,6 +34,20 @@ function puntuacion(pj) {
 const punt = pj => puntuacion(pj).v;
 const puntosDe = pj => (pj && pj.confPts != null && pj.confPts !== '' ? Math.max(0, numv(pj.confPts)) : tiene(pj, RE_CERO) ? 0 : tiene(pj, RE_DOS) ? 5 : INICIAL);
 
+// Poca Determinación: «nunca tendrás Puntos de Confianza»
+const puedeGanar = pj => conConfianza(pj) && !tiene(pj, RE_CERO);
+/* the Points a season's adventure gave (avance/{id}.confAv), on the sheet: what changes from what its entry gave before (antes) to what it gives now. They count at once,
+   as those of the end of a session; the entry changed or deleted takes back its own (never below 0). Goes in the batch b, after anything that writes the whole sheet;
+   returns the new Points, or null */
+function confAventura(b, id, antes, ahora) {
+  const pj = S.pj[id], dif = Math.max(0, numv(ahora)) - Math.max(0, numv(antes));
+  if (!pj || !dif) return null;
+  const v = Math.max(0, puntosDe(pj) + dif);
+  b.update('personajes/' + id, stamp({ confPts: v }, false));
+  return v;
+}
+const ponConf = (id, v) => { if (v != null) localPut('pj', id, Object.assign({}, S.pj[id], { confPts: v })); };
+
 async function guarda(id, patch, ok) {
   const datos = stamp(patch, false);
   const bien = await dbWrite(() => S.db.doc('personajes/' + id).update(datos), ok);
@@ -123,4 +137,4 @@ function openSesionConfianza() {
   });
   const close = openModal('Puntos de Confianza de la sesión', body, [lista.length ? ok : null, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
 }
-export { botonMenos, conConfianza, gastaUno, guarda, INICIAL, openConfianza, openSesionConfianza, puntosDe, puntuacion, SESION };
+export { botonMenos, conConfianza, confAventura, ponConf, puedeGanar, gastaUno, guarda, INICIAL, openConfianza, openSesionConfianza, puntosDe, puntuacion, SESION };

@@ -29,6 +29,7 @@ import { cierraPend, entregasDe, openPasar } from './estacion.js';
 import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
 import { panelMaestro, propuestaDe } from './objetivos.js';
 import { daExposicion, dibujo, dibujoDe, fichaDe, grupo, gruposActividad, nombreTipo, pliega, resumenTxt, seguirCon, tarjeta as tarjetaAct } from './elegiractividad.js';
+import { confAventura, ponConf, puedeGanar, puntosDe } from './confianza.js';
 import { aventurasDe, diasAventura, mesesPerdidos, premioTxt } from './escenas.js';
 import { actividadPanel, extrasOps, preguntaUso, recalcAlumnos, librosFin, librosHechos } from './actividades.js';
 import { copiaTxt, raizDe } from './copialibro.js';
@@ -784,6 +785,12 @@ function openXpEditor(pjId, anio, est, pre) {
       }, { 'aria-label': '¿Ha participado en una aventura?' })),
       a ? field('PX que dio la aventura', inp(a.px == null ? '' : a.px, v => { a.px = v === '' ? '' : Math.max(0, Math.round(numv(v))); alDia(); }, { type: 'number', min: '0', step: '1', inputmode: 'numeric', placeholder: '5 a 10', 'aria-label': 'PX que dio la aventura' }), 'Solo hace falta si la experiencia sale de ella.') : null]));
     if (a && !a.partida) kids.push(field('Nombre de la aventura', inp(a.n || '', v => { a.n = v; alDia(); }, { placeholder: 'El lobo de La Bastide…', 'aria-label': 'Nombre de la aventura' })));
+    // the Confidence the adventure gave: on the sheet when the season is saved (confianza.js)
+    if ((av.length || a) && puedeGanar(pj)) {
+      const era = numv(existing && existing.confAv), tiene = puntosDe(S.pj[pjId] || pj);
+      kids.push(field('Puntos de Confianza que ganó', inp(d.confAv || '', v => { d.confAv = Math.max(0, Math.round(numv(v))); }, { type: 'number', min: '0', step: '1', inputmode: 'numeric', placeholder: '0', 'aria-label': 'Puntos de Confianza que ganó' }),
+        'Pasan a su ficha al guardar (ahora tiene ' + tiene + (era ? ', con ' + (era === 1 ? 'el' : 'los ' + era) + ' de esta aventura' : '') + '). Lo normal son dos o tres por sesión (libro básico, pág. 28). Si el máster ya los repartió en «Puntos de Confianza de la sesión», déjalo en blanco.'));
+    }
     if (av.length) {
       const dias = av.reduce((s, x) => s + diasAventura(x), 0), m = mesesPerdidos(dias);
       if (efectosDe(pj).avent) kids.push(h('p', { class: 'fh', text: 'Estudio Independiente: +' + efectosDe(pj).avent + ' px a los de la aventura, en una fila aparte (puedes cambiarle el rasgo).' }));
@@ -1021,7 +1028,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const actions = [h('div', { class: 'act-pie' }, [pieTxt, pieFalta]), save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   // deleting the season also undoes its lab work (spells on the sheet, texts in the library)
   if (existing) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
-    let local = [], extra = [];
+    let local = [], extra = [], conf = null;
     // and the vis it spent goes back to the reserve
     const visV = Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'estudio-' + origId), visX = Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'extrae-' + origId), tesL = Object.keys(conFuera('tes')).find(k => conFuera('tes')[k].auto === 'libro-' + origId);
     if (await dbWrite(() => {
@@ -1031,8 +1038,9 @@ function openXpEditor(pjId, anio, est, pre) {
       extra = extra.concat(servOps(b, pj, origId, existing, null, null, false, extra));
       // one student less: the others of the class get their px again
       local = local.concat(recalcAlumnos(b, [existing.apr && existing.apr.maestro, /^(Enseñar|Entrenar)$/.test(existing.tipo) ? pjId : null, existing.entr && existing.entr.maestro], Number(existing.anio), Number(existing.est), new Map([[origId, null]])));
+      conf = confAventura(b, pjId, (S.av[origId] || existing).confAv, 0);   // (the Confidence of its adventure is taken back)
       return b.commit();
-    }, 'Actividad borrada')) { localDel('av', origId); if (visV) localDel('vis', visV); if (visX) localDel('vis', visX); if (tesL) localDel('tes', tesL); applyLocal(local); aplicaExtra(extra); close(); aplicaRutinas(pjId); }
+    }, 'Actividad borrada')) { localDel('av', origId); if (visV) localDel('vis', visV); if (visX) localDel('vis', visX); if (tesL) localDel('tes', tesL); applyLocal(local); aplicaExtra(extra); ponConf(pjId, conf); close(); aplicaRutinas(pjId); }
   }));
   const close = openModal('Actividad de la estación · ' + pj.nombre, body, actions);
   // the whole screen
@@ -1214,6 +1222,7 @@ function openXpEditor(pjId, anio, est, pre) {
       if (pr && pr.mano && !numv(m.px)) { falta(avisoAv.querySelector('input[aria-label="PX que dio la aventura"]'), 'Di cuántos PX dio la aventura.'); return; }
       out.avent = Object.assign({ partida: d.avent.partida || '', n: m.n }, numv(m.px) ? { px: numv(m.px) } : {});
     }
+    if (aventuras().length && puedeGanar(pj) && numv(d.confAv) > 0) out.confAv = numv(d.confAv);
     if (pr) {
       const libre = !pr.hab || !pr.hab.length, vale = new Set((pr.hab || []).map(tkey));
       const fuera = out.reparto.filter(r => !libre && !r.rgl && !vale.has(tkey(r.r))).map(r => r.r);
@@ -1267,7 +1276,7 @@ function openXpEditor(pjId, anio, est, pre) {
     }
     guardando = save.disabled = true;
     // moved to another season: the new entry and the removal of the old one go in one request, never half of it
-    let local = [], visDoc = null, visRef = null, visBorra = null, visDoc2 = null, visRef2 = null, visBorra2 = null, tesDoc = null, tesRef = null, tesBorra = null, extra = [];
+    let local = [], visDoc = null, visRef = null, visBorra = null, visDoc2 = null, visRef2 = null, visBorra2 = null, tesDoc = null, tesRef = null, tesBorra = null, extra = [], conf = null;
     const ok = await dbWrite(() => {
       const b = S.db.batch();
       b.set('avance/' + id, stamp(out, !existing));
@@ -1309,10 +1318,11 @@ function openXpEditor(pjId, anio, est, pre) {
       const tIds = [out.apr && out.apr.maestro, existing && existing.apr && existing.apr.maestro, out.entr && out.entr.maestro, existing && existing.entr && existing.entr.maestro, /^(Enseñar|Entrenar)$/.test(out.tipo) || (existing && /^(Enseñar|Entrenar)$/.test(existing.tipo)) ? pjId : null];
       local = local.concat(recalcAlumnos(b, tIds, out.anio, out.est, cambios));
       if (existing && id !== origId) local = local.concat(recalcAlumnos(b, tIds, Number(existing.anio), Number(existing.est), cambios));
+      conf = confAventura(b, pjId, (S.av[origId] || existing || {}).confAv, out.confAv);
       return b.commit();
     }, 'Actividad guardada: ' + sname(out.anio, out.est));
     guardando = save.disabled = false;
-    if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); if (visDoc) localPut('vis', visRef.id, visDoc); if (visBorra) localDel('vis', visBorra); if (visDoc2) localPut('vis', visRef2.id, visDoc2); if (visBorra2) localDel('vis', visBorra2); if (tesDoc) localPut('tes', tesRef.id, tesDoc); if (tesBorra) localDel('tes', tesBorra); applyLocal(local); aplicaExtra(extra); close(); aplicaRutinas(pjId); }
+    if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); if (visDoc) localPut('vis', visRef.id, visDoc); if (visBorra) localDel('vis', visBorra); if (visDoc2) localPut('vis', visRef2.id, visDoc2); if (visBorra2) localDel('vis', visBorra2); if (tesDoc) localPut('tes', tesRef.id, tesDoc); if (tesBorra) localDel('tes', tesBorra); applyLocal(local); aplicaExtra(extra); ponConf(pjId, conf); close(); aplicaRutinas(pjId); }
   });
 }
 const aplicaExtra = L => L.forEach(([k, id, doc]) => { if (doc) localPut(k, id, doc); else localDel(k, id); });

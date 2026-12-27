@@ -74,7 +74,8 @@ const otraXp = ent => ((ent && ent.otras) || []).find(o => o.xp) || null;
 const otrasTxt = ent => {
   const av = ent && ent.avent, pr = ent && ent.premio;
   return ((ent && ent.otras) || []).map(o => 'También: ' + [o.tipo, o.actividad].filter(Boolean).join(' · ') + (o.xp && !pr ? ' (de aquí sale la experiencia)' : ''))
-    .concat(av && av.n && !(pr && pr.partida === (av.partida || 'mano')) ? ['Participó en la aventura «' + av.n + '».'] : []);
+    .concat(av && av.n && !(pr && pr.partida === (av.partida || 'mano')) ? ['Participó en la aventura «' + av.n + '».'] : [])
+    .concat(ent && ent.confAv > 0 ? ['Ganó ' + ent.confAv + (ent.confAv === 1 ? ' Punto' : ' Puntos') + ' de Confianza en la aventura.'] : []);
 };
 const ABIL_CATS = ['Generales', 'Marciales', 'Académicas', 'Arcanas', 'Sobrenaturales', 'Idiomas vivos', 'Lenguas muertas', 'Conocimientos de área', 'Conocimientos de Organización', 'Manufacturas', 'Profesiones', 'Reputaciones', 'Otras'];
 const ABIL_STD = {
