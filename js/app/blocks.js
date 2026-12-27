@@ -11,6 +11,7 @@ import { imgSer, imgVd } from './imagenvd.js';
 import { liveStats, liveStock, visDbRows } from './saga/home.js';
 import { pendingFocus } from './views.js';
 import { openVisEditor } from './saga/seasons.js';
+import { S } from './saga/state.js';
 
 /* ---------------------------------------------------------------- block renderers */
 function renderBlocks(blocks, ctx) {
