@@ -26,7 +26,7 @@ function viewDoc(doc, sheetId, anchor, keepY) {
   page.appendChild(crumbs(doc.id));
   page.appendChild(h('h1', { class: 'doc-title', text: doc.title }));
   const meta = h('div', { class: 'doc-meta' }, [
-    h('span', { text: doc.web ? 'Se lleva desde la web' : 'Hoja de cálculo «' + doc.file + '»' }),
+    doc.web || doc.file ? h('span', { text: doc.web ? 'Se lleva desde la web' : 'Hoja de cálculo «' + doc.file + '»' }) : null,
     h('span', { text: doc.sheets.length === 1 ? '1 pestaña' : doc.sheets.length + ' pestañas' })
   ]);
   page.appendChild(meta);

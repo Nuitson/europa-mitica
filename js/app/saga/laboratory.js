@@ -21,7 +21,7 @@ import { openGenerarLab } from './generadores.js';
 import { openObjeto } from '../objetos.js';
 import { openLabAsist } from './labasist.js';
 import { sanctumSec } from './sanctum.js';
-import { LAB_COMUNES, LAB_DISPOSICION, LAB_EJ_OBJ, LAB_ESTANDAR, LAB_HECHIZOS, LAB_INTRO, LAB_OBJETOS, LAB_PRINCIPIOS, LAB_VIDA } from './laboratoriolibro.js';
+import { LAB_EJ_OBJ } from './laboratoriolibro.js';
 import { anotaInformidad } from './informidad.js';
 import { ampliable, campoImg, conFoto, guardaFoto, guardaImagen, miniatura } from './imagenes.js';
 import { autoGuardado, restaura } from './autoguardado.js';
@@ -257,19 +257,19 @@ function pjLab(content, id, pj) {
   // the enchanted-item generator, with this magus's Lab Totals (objetos.js)
   const disenar = conIcono(h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjeto({ pjId: id }) }, 'Diseñar un objeto mágico'), 'anillo'), asist = h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabAsist(id) }, 'Asistentes de laboratorio');
   const imprimir = h('button', { type: 'button', class: 'btn ghost', title: 'Las dos hojas de Laboratorio de «Alianzas», rellenas con su laboratorio y su sanctum, en una pestaña nueva', onclick: () => import('./hojasimp.js').then(m => m.imprimirLab(id)) }, 'Imprimir la hoja de laboratorio');
+  const guia = h('a', { class: 'btn ghost', href: '#guia-laboratorio', title: 'El texto de «Alianzas» sobre el laboratorio y el sanctum, en Ayudas de juego' }, 'Guía del laboratorio');
   if (mio) content.appendChild(h('div', { class: 'actions lab-acts' }, [
     lab ? h('button', { type: 'button', class: 'btn', onclick: () => openLabEditor(lab._id, id) }, 'Editar el laboratorio') : null,
     h('button', { type: 'button', class: 'btn', onclick: () => openLabEditor(null, id) }, 'Crear un laboratorio'),
     h('button', { type: 'button', class: 'btn', onclick: () => openLabChooser(id) }, 'Elegir un laboratorio'),
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLab(id) }, 'Generar un laboratorio'), disenar, asist, imprimir]));
-  else content.appendChild(h('div', { class: 'actions lab-acts' }, [disenar, asist, imprimir]));
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLab(id) }, 'Generar un laboratorio'), disenar, asist, imprimir, guia]));
+  else content.appendChild(h('div', { class: 'actions lab-acts' }, [disenar, asist, imprimir, guia]));
   if (!lab) {
     content.appendChild(h('p', { class: 'note', text: (pj.nombre || 'Este magus') + ' no tiene laboratorio asignado: sus Totales de Laboratorio son los de uno estándar (todo a 0). ' +
       (mio ? 'Crea uno a su medida o elige uno de la alianza o de los ejemplos del libro.' : '') }));
     content.appendChild(h('p', { class: 'fh', text: 'Las reglas son las de Alianzas, sección 9 (Laboratorio).' }));
     esquemaSec(content, null, D, pj);
     sanctumSec(content, id, pj);
-    content.appendChild(labTextos(id));
     return;
   }
   const c = lab.calc || {}, car = c.car || {}, esp = c.esp || {};
@@ -311,24 +311,15 @@ function pjLab(content, id, pj) {
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabEditor(lab._id, id) }, 'Editar el laboratorio'),
     confirmButton('Dejar el laboratorio', 'Pulsa otra vez: quedará libre en la alianza', () => asignar(lab._id, '', 'Laboratorio libre'))]));
   sanctumSec(content, id, pj);
-  content.appendChild(labTextos(id));
 }
-/* the book's chapter on the standard laboratory, its layout, its principles and the life in it, and the magic items and
-   spells for it («Alianzas», págs. 143–146 y 164–165). id: the magus, who may take La Corona de Hermes from here */
-function labTextos(id) {
-  const p = t => t.length < 40 && !/[.:]$/.test(t) ? h('p', {}, h('b', { text: t })) : h('p', { class: 'fh', text: t });
-  const sec = (t, ps) => h('details', {}, [h('summary', { text: t })].concat(ps.map(p)));
-  const corona = e => {
-    const b = h('button', { type: 'button', class: 'btn ghost' }, 'Anotar 1 punto de Informidad');
-    b.addEventListener('click', async () => { b.disabled = true; if (!(await anotaInformidad(id, 1, 'La Corona de Hermes'))) b.disabled = false; });
-    return h('div', { class: 'lab-add' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabEditor(null, id, { n: 'Laboratorio imaginario (La Corona de Hermes)', vd: [{ n: 'Construcción Mental', nota: 'La Corona de Hermes' }], desc: e.txt }) }, 'Crear el laboratorio imaginario (pasa a ser el suyo; el de ahora queda libre)'), b]);
-  };
-  const ejemplos = h('details', {}, [h('summary', { text: 'Objetos mágicos de ejemplo (págs. 164–165)' })].concat(LAB_EJ_OBJ.map(e => h('div', { class: 'lab-ej-obj' }, [h('p', { class: 'fh' }, [h('b', { text: e.n + '. ' }), document.createTextNode(e.txt)]), h('p', { class: 'fh', text: e.dis }),
-    /Corona de Hermes/.test(e.n) && canWrite() ? corona(e) : null]))));
-  return h('div', { class: 'lab-libro' }, [h('h3', { text: 'El laboratorio en «Alianzas»' }),
-    sec('Introducción y el laboratorio Hermético estándar (págs. 143–144)', LAB_INTRO.concat(LAB_ESTANDAR)), sec('Disposición espacial (pág. 144)', LAB_DISPOSICION),
-    sec('Los principios del trabajo de laboratorio (págs. 144–145)', LAB_PRINCIPIOS), sec('La vida en el laboratorio (pág. 146)', LAB_VIDA),
-    sec('Objetos mágicos y hechizos para el laboratorio (págs. 164–165)', ['Objetos mágicos'].concat(LAB_OBJETOS, ['Objetos comunes'], LAB_COMUNES, ['Hechizos'], LAB_HECHIZOS)), ejemplos]);
+/* La Corona de Hermes («Alianzas», pág. 164): su laboratorio imaginario y la Informidad de usarla, para el magus id («Elegir un laboratorio»).
+   Los textos del libro están en Ayudas de juego, «Guía del laboratorio» (data/ayudas.json) */
+function coronaFila(id, hecho) {
+  const e = LAB_EJ_OBJ.find(x => /Corona de Hermes/.test(x.n));
+  const b = h('button', { type: 'button', class: 'btn ghost' }, 'Anotar 1 punto de Informidad');
+  b.addEventListener('click', async () => { b.disabled = true; if (!(await anotaInformidad(id, 1, 'La Corona de Hermes'))) b.disabled = false; });
+  return h('li', null, h('div', null, [h('b', { text: 'Laboratorio imaginario (La Corona de Hermes)' }), h('div', { class: 'lab-ej-t', text: 'Pasa a ser el suyo; el de ahora queda libre.' }),
+    h('div', { class: 'lab-add' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { hecho(); openLabEditor(null, id, { n: 'Laboratorio imaginario (La Corona de Hermes)', vd: [{ n: 'Construcción Mental', nota: 'La Corona de Hermes' }], desc: e.txt }); } }, 'Crear el laboratorio imaginario'), b])]));
 }
 
 /* ---------- guardar: un laboratorio para un magus (el que tenía queda libre) */
@@ -677,6 +668,7 @@ function openLabChooser(pjId) {
     return h('li', null, [h('div', null, [h('b', { text: e.n }), h('div', { class: 'fh', text: resumen(base.calc) }), e.txt ? h('div', { class: 'lab-ej-t', text: e.txt.length > 260 ? e.txt.slice(0, 257).replace(/\s\S*$/, '') + '…' : e.txt }) : null]),
       h('button', { type: 'button', class: 'btn ghost', onclick: async () => { if (await guardar(null, Object.assign({}, base, { dueno: pjId }), pjId, 'Laboratorio de ' + (pj.nombre || 'el magus'))) close(); } }, 'Elegir')]);
   })));
+  if (canWrite()) body.push(h('ul', { class: 'lab-ch' }, coronaFila(pjId, () => close())));
   const close = openModal('Elegir un laboratorio', body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 

@@ -29,6 +29,7 @@ function contraIntruso(x, it) {
   return pen > it.res ? { para: true, txt: 'le afecta: Penetración ' + pen + ' contra Resistencia Mágica ' + it.res + '.' } : { para: false, txt: 'no le afecta: Penetración ' + pen + ' contra Resistencia Mágica ' + it.res + '.' };
 }
 
+/* the book's texts, in the editor only: in the tab they are in Ayudas de juego, «Guía del laboratorio» (data/ayudas.json) */
 function textos() {
   const sec = (t, ps) => h('details', {}, [h('summary', { text: t })].concat(ps.map(p => h('p', { class: 'fh', text: p }))));
   return h('div', { class: 'sanc-txt' }, [sec('El sanctum y el Código («Alianzas», pág. 140)', SANCTUM_INTRO), sec('Tipos comunes de sancta («Alianzas», pág. 140)', SANCTUM_TIPOS),
@@ -139,7 +140,6 @@ function sanctumSec(content, id, pj, redraw) {
   if (mio) acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => openSanctum(id, redraw) }, sc ? 'Editar el sanctum' : 'Apuntar el sanctum'));
   if (sc && (sc.def || []).length) acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => openIntruso(id) }, 'Comprobar un intruso'));
   if (acts.length) content.appendChild(h('div', { class: 'actions' }, acts));
-  content.appendChild(textos());
 }
 
 export { contraIntruso, DONDE, openIntruso, openSanctum, sanctumSec };

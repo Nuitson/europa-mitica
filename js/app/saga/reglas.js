@@ -16,7 +16,7 @@ const ORDEN = ['Pantalla del jugador', 'Fórmulas: Habilidades y otras tiradas',
   'Fórmulas: Misterios e iniciación', 'Fórmulas: Otras', 'Magia de Iberia', 'Magia de Provenza'];
 const puesto = e => { if (e.cat === 'casas') return ORDEN.length + 1; const i = ORDEN.indexOf(e.g); return i < 0 ? ORDEN.length : i; };
 /* never used while playing: these guides (by document) and these topics of the formulas */
-const FUERA_GUIAS = ['guia-creacion-objetos', 'tiempos-creacion-objetos'];
+const FUERA_GUIAS = ['guia-laboratorio', 'guia-creacion-objetos', 'tiempos-creacion-objetos'];
 const FUERA_FORMULAS = ['laboratorio', 'estudio', 'envejecimiento'];
 /* [data/{file}.json and its page #{file}, its name in the list] */
 const CASAS = [['bonisagus', 'Casa Bonisagus'], ['guernicus', 'Casa Guernicus'], ['mercere', 'Casa Mercere'], ['tremere', 'Casa Tremere'],
