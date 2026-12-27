@@ -1364,6 +1364,8 @@ const aplicaExtra = L => L.forEach(([k, id, doc]) => { if (doc) localPut(k, id, 
 /* ---------- vis / treasury editors */
 function openVisEditor(id, anio, est) {
   const ex = id ? S.vis[id] : null;
+  // a sharing-out among the magi has its own window: changed here, their vis would no longer match
+  if (ex && ex.reparto) { import('./repartovis.js').then(m => m.openReparto(id)); return; }
   if (S.owner !== true && canWrite() && !puede('vis', ex)) { toast(SIN_PERMISO); return; }
   const d = ex ? clone(ex) : { anio: anio, est: est, tipo: '', nota: '', v: {} };
   d.v = d.v || {};

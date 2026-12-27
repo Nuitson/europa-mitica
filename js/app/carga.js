@@ -126,6 +126,7 @@ saga/plantillas.js
 astro.js
 saga/alianzaprincipal.js
 saga/asentar.js
+saga/repartovis.js
 saga/partidas.js
 saga/tablas.js
 saga/viaje.js

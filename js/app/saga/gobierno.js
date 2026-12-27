@@ -305,6 +305,13 @@ function pagoAnual(f, a) {
   Object.entries(unidad).forEach(([art, u]) => { v[art] = -u * total; });
   return { L: L, N: N, unidad: unidad, total: total, v: v };
 }
+// the payments the magus with the sheet pjId has earned for that year (repartovis.js); null when the covenant keeps no list of services or he is not in it
+function pagosDe(f, pjId, a) {
+  const g = f.gob;
+  if (!g || !(g.servicios || []).length) return null;
+  const x = cobran(g, a).find(y => y.m.pj === pjId);
+  return x ? x.pagos : null;
+}
 const unidadTxt = u => (Object.keys(u).length ? Object.entries(u).map(([a, n]) => n + ' ' + a).join(', ') : 'nada (no hay reservas bastantes)');
 // the proposal of the season pages when entering Winter: { key, txt, doc } or null
 function propuestaPago(f, a) {
@@ -411,4 +418,4 @@ function editGobierno(f, guarda) {
 }
 
 
-export { activo, FORMA, propuestaPago, limpiaGob, nombreM, normalizaGob, puedeVotar, RES, RESOL, resolTxt, viewGobierno };
+export { activo, FORMA, pagosDe, propuestaPago, limpiaGob, nombreM, normalizaGob, puedeVotar, RES, RESOL, resolTxt, viewGobierno };

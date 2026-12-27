@@ -159,6 +159,22 @@ g('Aprender una Habilidad Sobrenatural (ArM5, su ejemplo)', () => {
   es([4, 5].map(px => SOB.llegaSobre({ don: true, pen: 7 }, px)), [false, true], 'la primera estación pide 5 PX');
 });
 
+const RV = await import('../../js/app/saga/repartovis.js');
+g('Reparto de la vis entre los magos', () => {
+  const s = v => Object.values(v).reduce((t, n) => t + n, 0), q = (m, x) => RV.cuotas(m, x, ['a', 'b', 'c']);
+  es(q('mitad', { total: 21 }), { alianza: 11, magos: { a: 3, b: 3, c: 3 } }, 'a medias: 21 peones, 11 para la alianza y 3 por mago');
+  es(q('derecho', { total: 20, guarda: 8 }), { alianza: 8, magos: { a: 4, b: 4, c: 4 } }, 'derecho a vis: aparta 8 y reparte 12');
+  es(q('servicios', { total: 20, pagos: { a: 1, b: 2 } }), { alianza: 0, magos: { a: 3, b: 6, c: 0 } }, 'por servicios: la mitad entre tres, uno o dos pagos');
+  es(q('estipendio', { total: 20, est: { b: 2 } }).magos, { a: 0, b: 4, c: 0 }, 'estipendio: dos peones por estación');
+  const T = { Creo: 6, Ignem: 4, Vim: 10 }, r = RV.reparte(T, { n: 10, w: { Rego: 6, Vim: 6 } }, [{ id: 'a', n: 5, w: { Ignem: 1 } }, { id: 'b', n: 5, w: {} }]);
+  es(r.alianza, { Vim: 10 }, 'la alianza elige primero, del Arte de su Aegis');
+  es(r.magos.a, { Ignem: 4, Creo: 1 }, 'el mago de Ignem se lleva la Ignem que hay');
+  es(r.magos.b, { Creo: 5 }, 'el que no tiene proyectos deja la Ignem a quien la pide');
+  es(s(r.alianza) + s(r.magos.a) + s(r.magos.b), 20, 'no se pierde ni se crea ningún peón');
+  es(RV.reparte({ Vim: 4 }, { n: 0, w: {} }, [{ id: 'a', n: 2, w: { Vim: 1 } }, { id: 'b', n: 2, w: { Vim: 5 } }]).magos, { a: { Vim: 2 }, b: { Vim: 2 } }, 'dos que piden lo mismo reciben lo mismo');
+  es(s(RV.reparte({ Creo: 3 }, { n: 0, w: {} }, [{ id: 'a', n: 5, w: {} }]).magos.a), 3, 'no da más de lo que hay');
+});
+
 let bien = 0, mal = 0;
 const res = document.getElementById('res');
 for (const [n, fn] of casos) {
