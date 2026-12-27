@@ -4,7 +4,9 @@
    - Dentro va el equipo del laboratorio estándar, menos lo que falte, y lo que ponen los Distintivos, las demás Virtudes y Defectos y los
      objetos mágicos. El Perfeccionamiento y el orden se ven en lo rectos que están los muebles. Lo que no tiene sitio en una planta
      (una leyenda, una maldición…) va en un sello, debajo.
-   - Las cámaras de alrededor son las que el sanctum tenga apuntadas o, si no, las del plano del libro.
+   - Las cámaras de alrededor son las del laboratorio (lab.camaras: [{ n, t, sup, d }], de su editor), las que el sanctum tenga apuntadas
+     o, si no, las del plano del libro. La forma de la sala, la que se elija (lab.forma, FORMAS_SALA) o la de sus Virtudes y Defectos.
+   - lab.extras ([{ t, n, q, nota }]) son otros muebles y figuras de adorno, sin puntos: t, un dibujo de DIB.
    Cada cosa lleva su número, su línea en la leyenda y su tooltip, con el texto del libro. Todo es determinista: el mismo laboratorio sale
    siempre igual. modeloLab() da { svg, leyenda }; esquemaLab(), el elemento con la leyenda y los tooltips; los dibujos, en labplanodibujos.js. */
 import { esc, h, tipOn } from '../base.js';
@@ -56,6 +58,7 @@ const DIST = { 'Agua Corriente': 'aguacorriente', 'Alambique': 'alambique', 'Alj
   'Jaula': 'jaula', 'Mapa': 'mapa', 'Mecanismo': 'mecanismo', 'Mesa Quirúrgica': 'quirurgica', 'Monolito': 'monolito', 'Muro': 'muro', 'Orbe': 'orbe', 'Portal': 'portal', 'Potro de Tortura': 'potro', 'Pozo': 'pozo', 'Redil Animal': 'redil',
   'Rueda': 'rueda', 'Techo Elevado': 'techo', 'Telar': 'telar', 'Trono': 'trono', 'Tumba': 'tumba', 'Vacío': 'vacio', 'Ventana': 'ventana' };
 const AL_MURO = /^(alambique|altar|balcon|chimenea|encerado|escritorio|espejo|forja|mapa|muro|orbe|portal|astrolabio|telar|trono|ventana|aguacorriente|rueda|redil|jaula|tumba)$/;
+const MUEBLE_MURO = /^(estanteria|ingredientes|armario|cama|cofre|banco|herramientas|especimenes|hongos|retrato|sofa|pila|adornos|cartas|maceta)$/;
 
 /* ---------- qué pinta cada Virtud o Defecto: m, muebles o figuras ([dibujo, dónde, cuántos]); s, en el suelo ([dibujo, cuántos]);
    f, alrededor ([dibujo, cuántos]); g, un arreglo propio (muros, cámaras, luces…: en modeloLab); sin nada, un sello */
@@ -101,6 +104,11 @@ const CAMARAS = [
 ];
 const DIB_CAMARA = [[/dormi|alcoba|habitaci/i, 'dormitorio'], [/bibliot|script|lectura/i, 'biblioteca'], [/almac|despensa|bodega/i, 'estantes'], [/reuni|sala|recib|ante/i, 'mesareunion'], [/cocina/i, 'cocina'], [/letrina|ba[ñn]o/i, 'letrina'], [/estudio|galer|exposi/i, 'vitrinas']];
 
+// lo que puede ser una habitación añadida en el editor: [clave, nombre, dibujo, m² de partida]
+const TIPOS_CAMARA = [['almacen', 'Almacén', 'estantes', 6], ['dormitorio', 'Dormitorio', 'dormitorio', 7], ['sala', 'Sala de Reuniones', 'mesareunion', 7], ['biblioteca', 'Biblioteca', 'biblioteca', 8],
+  ['cocina', 'Cocina', 'cocina', 6], ['letrina', 'Letrina', 'letrina', 2], ['galeria', 'Galería', 'vitrinas', 7], ['otra', 'Otra', 'camara', 6]];
+const tipoCamara = n => (TIPOS_CAMARA.find(t => t[2] === (DIB_CAMARA.find(q => q[0].test(n)) || [0, 'camara'])[1]) || TIPOS_CAMARA[7])[0];
+
 /* ---------- el texto de cada tooltip (HTML ya escapado) */
 const tip = (n, tag, ef, txt, mas) => '<b>' + esc(n) + '</b>' + (tag ? '<i>' + esc(tag) + '</i>' : '') + (ef ? '<span class="lpt-e">' + esc(ef) + '</span>' : '') + (mas || []).filter(Boolean).map(t => '<span>' + esc(t) + '</span>').join('') + (txt ? '<span class="lpt-t">' + esc(txt) + '</span>' : '');
 
@@ -108,11 +116,18 @@ const tip = (n, tag, ef, txt, mas) => '<b>' + esc(n) + '</b>' + (tag ? '<i>' + e
 const FORMAS = {
   circulo: () => 1,
   poligono: k => g => { const s = 360 / k, a = mod(g + 90 + s / 2, s) - s / 2; return Math.cos(Math.PI / k) / Math.cos(a * RAD); },
-  larga: g => Math.min(1.55 / Math.max(1e-6, Math.abs(Math.cos(g * RAD))), .74 / Math.max(1e-6, Math.abs(Math.sin(g * RAD)))),
+  larga: g => Math.min(1.6 / Math.max(1e-6, Math.abs(Math.cos(g * RAD))), 1.6 * Math.tan(24 * RAD) / Math.max(1e-6, Math.abs(Math.sin(g * RAD)))),
   viva: g => 1 + .07 * Math.sin(3 * g * RAD + .5) + .05 * Math.sin(5 * g * RAD + 1.2),
   cueva: g => 1 + .05 * Math.sin(4 * g * RAD) + .035 * Math.sin(9 * g * RAD + 2) + .02 * Math.sin(17 * g * RAD),
-  casco: g => 1 / Math.sqrt((Math.cos(g * RAD) / 1.5) ** 2 + (Math.sin(g * RAD) / .78) ** 2)
+  casco: g => 1 / Math.sqrt((Math.cos(g * RAD) / 1.5) ** 2 + (Math.sin(g * RAD) / .78) ** 2),
+  // (the corners fall on multiples of 3 degrees, the step the walls are drawn with)
+  rectangulo: g => Math.min(1 / Math.max(1e-6, Math.abs(Math.cos(g * RAD))), Math.tan(36 * RAD) / Math.max(1e-6, Math.abs(Math.sin(g * RAD)))),
+  ovalo: g => 1 / Math.sqrt(Math.cos(g * RAD) ** 2 + (Math.sin(g * RAD) / .72) ** 2),
+  cruz: g => { const c = Math.abs(Math.cos(g * RAD)), s = Math.abs(Math.sin(g * RAD)), a = Math.tan(33 * RAD); return Math.max(Math.min(1 / Math.max(1e-6, c), a / Math.max(1e-6, s)), Math.min(a / Math.max(1e-6, c), 1 / Math.max(1e-6, s))); }
 };
+/* las que se eligen en el editor (lab.forma): [clave, nombre, ρ]; sin ninguna, la que digan sus Virtudes y Defectos o la circular */
+const FORMAS_SALA = [['circular', 'Circular', FORMAS.circulo], ['ovalada', 'Ovalada', FORMAS.ovalo], ['cuadrada', 'Cuadrada', FORMAS.poligono(4)], ['rectangular', 'Rectangular', FORMAS.rectangulo], ['alargada', 'Alargada', FORMAS.larga],
+  ['pentagonal', 'Pentagonal', FORMAS.poligono(5)], ['hexagonal', 'Hexagonal', FORMAS.poligono(6)], ['octogonal', 'Octogonal', FORMAS.poligono(8)], ['cruz', 'En cruz', FORMAS.cruz], ['irregular', 'Irregular (cueva)', FORMAS.cueva]];
 const choca = (a, b, m) => {   // two turned rectangles { x, y, w, d, g } closer than m
   const ejes = [a.g, a.g + 90, b.g, b.g + 90], dx = b.x - a.x, dy = b.y - a.y;
   return ejes.every(g => {
@@ -121,6 +136,18 @@ const choca = (a, b, m) => {   // two turned rectangles { x, y, w, d, g } closer
   });
 };
 const metros = t => { const m = /(\d+(?:[.,]\d+)?)/.exec(t || ''); return m ? Number(m[1].replace(',', '.')) : 0; };
+
+const areaDe = tam => Math.max(12, M2 + M2_PUNTO * tam);
+const escCam = area => Math.min(1.35, Math.max(.6, Math.sqrt(area / M2)));
+const conVd = (lab, n) => (lab.vd || []).some(x => x.n === n);
+const estandarDe = lab => CAMARAS.filter(q => !(q[0] === 'almacen' && conVd(lab, 'Sin Almacenes')) && !(q[0] === 'dormitorio' && conVd(lab, 'Vivienda')));
+const delSanctum = sc => ((sc || {}).camaras || []).filter(x => x && x.n && !/laborator/i.test(x.n));
+/* las habitaciones que el esquema dibuja si el laboratorio no tiene las suyas, como lab.camaras: con ellas empieza el editor */
+function camarasDe(lab, D, sc) {
+  const L = delSanctum(sc), k = escCam(areaDe(labCalc(lab, D).car['Tamaño']));
+  if (L.length) return L.map(x => ({ n: x.n, t: tipoCamara(x.n), sup: Math.round(metros(x.sup) || 6), d: x.d || '' }));
+  return estandarDe(lab).filter(q => q[0] !== 'entrada' && !(q[0] === 'almacen' && conVd(lab, 'Grandes Almacenes'))).map(q => ({ n: q[1], t: q[0], sup: Math.max(1, Math.round(q[2] * k)), d: '' }));
+}
 
 let uid = 0;
 /* lab: el laboratorio (o null: uno estándar); D: las reglas (data/laboratorio.json); sc: el sanctum del magus, si lo hay */
@@ -134,36 +161,41 @@ function modeloLab(lab, D, sc) {
   const barco = tiene('Móvil') && /barco|nave|nav[ií]o|galera|buque/i.test(texto);
 
   // ---- la sala y sus cámaras
-  const area = Math.max(12, M2 + M2_PUNTO * car['Tamaño']), escC = Math.min(1.35, Math.max(.6, Math.sqrt(area / M2)));
-  const forma = tiene('Forma Inadecuada') ? FORMAS.larga : tiene('Construcción Propicia') ? FORMAS.poligono(/pent[aá]/i.test(texto) ? 5 : /oct[aóo]g/i.test(texto) ? 8 : 6) : tiene('Viviente') || tiene('Construcción Mental') ? FORMAS.viva
+  const area = areaDe(car['Tamaño']), escC = escCam(area), elegida = FORMAS_SALA.find(q => q[0] === lab.forma);
+  const forma = elegida ? elegida[2] : tiene('Forma Inadecuada') ? FORMAS.larga : tiene('Construcción Propicia') ? FORMAS.poligono(/pent[aá]/i.test(texto) ? 5 : /oct[aóo]g/i.test(texto) ? 8 : 6) : tiene('Viviente') || tiene('Construcción Mental') ? FORMAS.viva
     : hielo || (sotano && /cueva|caverna|gruta/i.test(texto)) ? FORMAS.cueva : barco ? FORMAS.casco : FORMAS.circulo;
   const aPie = !tiene('Elevado') && !sotano && !tiene('Volador') && sc.donde !== 'torre' && (tiene('Edificio Dedicado') || tiene('Vulnerable') || tiene('Móvil') || sc.donde === 'cabana');
-  const propias = (sc.camaras || []).filter(x => x && x.n && !/laborator/i.test(x.n));
+  const suyas = Array.isArray(lab.camaras) ? lab.camaras.filter(Boolean) : null, propias = delSanctum(sc);
   let cams = [];
   if (!raso) {
     const base = k => CAMARAS.find(q => q[0] === k).slice();
-    if (propias.length) {
+    if (suyas) {
+      cams = suyas.map((x, i) => { const t = TIPOS_CAMARA.find(q => q[0] === x.t) || TIPOS_CAMARA[7], m2 = Math.min(60, Math.max(1.5, num(x.sup) || t[3])); return ['c' + i, x.n || t[1], m2, t[2], x.d || '', n1(m2) + ' m²', true]; });
+      cams.push(base('entrada'));
+    } else if (propias.length) {
       cams = propias.map((x, i) => ['c' + i, x.n, Math.min(20, Math.max(1.5, metros(x.sup) || 6)), (DIB_CAMARA.find(q => q[0].test(x.n)) || [0, 'camara'])[1], x.d || '', x.sup]);
       cams.push(base('entrada'));
-    } else cams = CAMARAS.map(q => q.slice()).filter(q => !(q[0] === 'almacen' && tiene('Sin Almacenes')) && !(q[0] === 'dormitorio' && tiene('Vivienda')));
-    if (tiene('Grandes Almacenes')) { cams = cams.filter(q => q[3] !== 'estantes'); cams.unshift(['almacen', 'Grandes Almacenes', 12, 'alacena', '']); }
+    } else cams = estandarDe(lab).map(q => q.slice());
+    if (tiene('Grandes Almacenes')) { cams = cams.filter(q => q[6] || q[3] !== 'estantes'); cams.unshift(['almacen', 'Grandes Almacenes', 12, 'alacena', '']); }
     if (tiene('Estudio')) cams.splice(Math.max(0, cams.length - 2), 0, ['estudio', 'Estudio', 7, 'vitrinas', '']);
     const en = cams.find(q => q[0] === 'entrada');
     if (tiene('Entrada Majestuosa')) { en[1] = 'Entrada Majestuosa'; en[2] = 8; en[3] = 'columnas'; }
-    else if (aPie) { en[1] = 'Entrada'; en[3] = 'vestibulo'; en[4] = '#puerta'; }
+    else if (aPie) { en[1] = 'Vestíbulo'; en[3] = 'vestibulo'; en[4] = '#puerta'; }
     else { en[1] = 'Escalera'; en[3] = 'escalera'; en[4] = '#escalera'; }
   }
-  cams.forEach(q => { q[2] *= escC; });
+  cams.forEach(q => { if (!q[6]) q[2] *= escC; });
   const aCam = cams.reduce((s, q) => s + q[2], 0), Q = .46;
   let a2 = 0;
   for (let g = 0; g < 360; g++) a2 += forma(g) ** 2 * RAD / 2;
   // the chambers take at most a little under half of the ring: with more, they are drawn smaller
   const k = U * Math.sqrt((area + aCam) / a2), rho = g => k * forma(g), R = Math.max(...Array.from({ length: 72 }, (_, i) => rho(i * 5)));
   const sector = m2 => m2 * U * U;
-  const topeCam = 185, anillo = (g, dg) => rho(g) ** 2 * (1 - Q * Q) * dg * RAD / 2;
-  const reparte = f => { let g = 0; return cams.map(q => { const a = g; let s = 0; while (s < sector(q[2]) * f && g < 360) { s += anillo(g - 118, 1); g++; } return [a - 118, g - 118]; }); };
+  const topeCam = cams.length > 7 ? 230 : 185;
+  let encoge = 1;   // how much smaller than their size the chambers are drawn, so that they fit
+  const anillo = (g, dg) => rho(g) ** 2 * (1 - Q * Q) * dg * RAD / 2;
+  const reparte = f => { let g = 0; return cams.map(q => { const a = g; let s = 0; while ((s < sector(q[2]) * f || (q[0] === 'entrada' && g - a < 13)) && g < 360) { s += anillo(g - 118, 1); g++; } return [a - 118, g - 118]; }); };
   let arcos = reparte(1);
-  for (let f = 1; cams.length && arcos[arcos.length - 1][1] + 118 > topeCam && f > .2; f -= .05) arcos = reparte(f);
+  for (let f = 1; cams.length && arcos[arcos.length - 1][1] + 118 > topeCam && f > .1; f -= .05) { arcos = reparte(f); encoge = f; }
   const c0 = cams.length ? arcos[0][0] : 0, c1 = cams.length ? arcos[arcos.length - 1][1] : 0;
   const enCam = g => cams.length > 0 && mod(g - c0, 360) < c1 - c0;
   const rl = g => (enCam(g) ? Q * rho(g) - 5 : rho(g));   // the wall of the laboratory itself: the inner one before the chambers
@@ -255,8 +287,8 @@ function modeloLab(lab, D, sc) {
     const v = vds.find(x => x.n === q[1] && PINTA[x.n] && PINTA[x.n].g === 'camara');
     if (v) { const i = infoVd(v); v._hecho = true; return apunta(i.d.clase === 'Virtud' ? 'vir' : 'def', i.nom, i.t); }
     const m2 = q[5] || '';
-    const T = { '#puerta': 'La puerta del edificio.', '#escalera': sotano ? 'La escalera por la que se baja al laboratorio.' : 'La escalera de la torre.' }[q[4]];
-    return apunta('cam', q[1], tip(q[1], q[5] !== undefined ? 'Cámara del sanctum' + (m2 ? ' · ' + m2 : '') : 'Como en el sanctum estándar («Alianzas», pág. 142)', '', T || q[4]));
+    const T = { '#puerta': 'Donde da la puerta de la calle.', '#escalera': sotano ? 'La escalera por la que se baja al laboratorio.' : 'La escalera de la torre.' }[q[4]];
+    return apunta('cam', q[1], tip(q[1], q[5] !== undefined ? (q[6] ? 'Habitación del laboratorio' : 'Cámara del sanctum') + (m2 ? ' · ' + m2 : '') : 'Como en el sanctum estándar («Alianzas», pág. 142)', '', T || q[4]));
   });
   const distL = vds.filter(x => x.dist && DIST[x.dist]), cubre = new Set(distL.map(x => DIST[x.dist]));
   const actDe = x => D.actividades.filter(a => (x.sel || []).includes(a) || (x.nota || '').toLowerCase().includes(a.toLowerCase()));
@@ -271,6 +303,7 @@ function modeloLab(lab, D, sc) {
   equipo.forEach(q => { const ya = equipo.find(z => z[1] === q[1] && eq[z[0]]); eq[q[0]] = ya ? eq[ya[0]] : apunta('equ', q[1], tip(q[1], 'Equipo del laboratorio estándar', '', txtEq(q))); });
   const eVd = vds.map(x => { if (x._hecho) { delete x._hecho; return null; } const i = infoVd(x); return { x: x, i: i, e: apunta(i.d.clase === 'Virtud' ? 'vir' : 'def', i.nom, i.t) }; }).filter(Boolean);
   const eObj = (lab.obj || []).filter(o => o && o.n).map(o => ({ o: o, e: apunta('mag', o.n, tip(o.n, { ritual: 'Hechizo Ritual', hechizo: 'Hechizo no Ritual' }[o.tipo] || 'Objeto mágico', [o.vd ? 'Da ' + o.vd : '', modsTxt(o.car), modsTxt(o.esp)].filter(Boolean).join('; '), '', [o.artes, o.nota])) }));
+  const eExt = (Array.isArray(lab.extras) ? lab.extras : []).filter(x => x && DIB[x.t]).map(x => ({ x: x, e: apunta('ele', x.n || 'Elemento', tip(x.n || 'Elemento', 'Otro elemento del laboratorio', '', '', [x.nota])) }));
 
   // the centre: the focus of the laboratory or the circle for casting
   const foco = tiene('Gran Foco') ? distL.find(x => x.n === 'Distintivo Mayor') || distL[0] : tiene('Pequeño Foco') ? distL.find(x => x.n === 'Distintivo Menor') || distL[0] : null;
@@ -285,6 +318,9 @@ function modeloLab(lab, D, sc) {
   const conM = eVd.filter(q => (PINTA[q.x.n] || {}).m).sort((a, b) => grandes(b) - grandes(a));
   conM.forEach(q => { const P = PINTA[q.x.n]; if (P.m[1] !== 'puerta') pon(q.e, P.m[0], P.m[1], null, null, 1, q.x.n + 0); if (P.y) pon(q.e, P.y[0], P.y[1], null, null, 1, q.x.n + 'y'); });
   conM.filter(q => PINTA[q.x.n].m[1] === 'puerta').forEach(q => pon(q.e, PINTA[q.x.n].m[0], 'puerta', null, null, 1, q.x.n));
+  eExt.slice().sort((a, b) => DIB[b.x.t][0] * DIB[b.x.t][1] - DIB[a.x.t][0] * DIB[a.x.t][1]).forEach(({ x, e }) => {
+    for (let i = 0; i < Math.min(12, Math.max(1, Math.round(num(x.q)) || 1)); i++) if (!pon(e, x.t, AL_MURO.test(x.t) || MUEBLE_MURO.test(x.t) ? 'muro' : 'libre', null, null, 1, x.t + i)) { if (i) sinSitio.pop(); break; }
+  });
   ['escritorio', 'chimenea', 'estanteria', 'alambique', 'caldero', 'ingredientes', 'orbe', 'astrolabio', 'cartas', 'atril', 'tablillas', 'balanza', 'espejo', 'pila', 'adornos', 'ingredientes2', 'observatorio', 'basura'].forEach(std);
   eObj.forEach(q => {
     const n = q.o.n + ' ' + (q.o.nota || ''), t = q.o.tipo;
@@ -397,7 +433,22 @@ function modeloLab(lab, D, sc) {
     if (c1 > g0) tab += linea(vuelta(z => rho(z) * Q, g0, c1, 2).concat([pol(rho(c1) * Q, c1)]));
     capas.camaras += trazo(tab, '#2f2725', 10, ' stroke-linecap="round"');
     puertas.forEach(g => { const [a, b] = hueco(g), p = pol(rho(a) * Q, a), q = pol(rho(b) * Q, b), L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = pol(-L, g + 18); capas.camaras += trazo('M' + n1(p[0]) + ' ' + n1(p[1]) + 'l' + n1(n[0]) + ' ' + n1(n[1]), '#8a3f22', 4) + trazo('M' + n1(p[0] + n[0]) + ' ' + n1(p[1] + n[1]) + 'A' + n1(L) + ' ' + n1(L) + ' 0 0 0 ' + n1(q[0]) + ' ' + n1(q[1]), '#3a1a10', 1, ' stroke-dasharray="3 3"'); });
-    if ((aPie || tiene('Entrada Majestuosa')) && iEnt >= 0) { const m = (arcos[iEnt][0] + arcos[iEnt][1]) / 2, d = (tiene('Entrada Majestuosa') ? 26 : 13) / rho(m) / RAD; capas.camaras += trazo(linea(vuelta(g => rho(g) + T / 2, m - d, m + d, d / 3)), '#8a3f22', T + 2) + trazo(linea([pol(rho(m), m), pol(rho(m) + T, m)]), '#d2a63c', 2.5); }
+  }
+  // the door of the laboratory, in the outer wall: in its entrance or staircase or, in the open air, by itself beside the mark
+  {
+    const m = iEnt >= 0 ? (arcos[iEnt][0] + arcos[iEnt][1]) / 2 : raso ? -72 : 0, gran = tiene('Entrada Majestuosa');
+    const medio = Math.min((gran ? 30 : 19) / rho(m) / RAD, iEnt >= 0 ? Math.max(3, (arcos[iEnt][1] - arcos[iEnt][0]) / 2 - 1.5) : 20), a = m - medio, b = m + medio;
+    const e = apunta('cam', 'Puerta de Entrada', tip('Puerta de Entrada', '', '', 'Por aquí se entra al laboratorio.'));
+    const P0 = [pol(rho(a) - 1, a), pol(rho(b) - 1, b)], P1 = [pol(rho(a) + T + 1, a), pol(rho(b) + T + 1, b)], L = Math.hypot(P1[1][0] - P1[0][0], P1[1][1] - P1[0][1]), dx = (P1[1][0] - P1[0][0]) / L, dy = (P1[1][1] - P1[0][1]) / L;
+    // (outwards: across the opening, on the side away from the centre)
+    const sg0 = (dy * P1[0][0] - dx * P1[0][1]) >= 0 ? 1 : -1, nx = dy * sg0, ny = -dx * sg0;
+    // a leaf from its hinge, open outwards, and the arc of its swing
+    const hoja = (h0, ux, uy, l) => { const f = [h0[0] + l * (nx * .94 + ux * .34), h0[1] + l * (ny * .94 + uy * .34)], c = [h0[0] + l * ux, h0[1] + l * uy];
+      return '<path d="M' + n1(f[0]) + ' ' + n1(f[1]) + 'A' + n1(l) + ' ' + n1(l) + ' 0 0 ' + ((f[0] - h0[0]) * (c[1] - h0[1]) - (f[1] - h0[1]) * (c[0] - h0[0]) > 0 ? 1 : 0) + ' ' + n1(c[0]) + ' ' + n1(c[1]) + '" fill="none" stroke="#3a1a10" stroke-width="1.2" stroke-dasharray="3 3"/>' + trazo(linea([h0, f]), '#3a1a10', 7, ' stroke-linecap="round"') + trazo(linea([h0, f]), '#b0562f', 4.4, ' stroke-linecap="round"'); };
+    capas.camaras += g_(e, '<path d="' + linea([P0[0], P0[1], P1[1], P1[0]]) + 'Z" fill="#e3cba4"/>' + trazo(linea([P0[0], P1[0]]) + linea([P0[1], P1[1]]), '#8a3f22', 4.5, ' stroke-linecap="round"') + trazo(linea(P1), '#8a3f22', 1.6)
+      + (gran ? hoja(P1[0], dx, dy, L / 2) + hoja(P1[1], -dx, -dy, L / 2) : hoja(P1[0], dx, dy, L)));
+    const [cx, cy] = [(P1[0][0] + P1[1][0]) / 2 + nx * L * .4, (P1[0][1] + P1[1][1]) / 2 + ny * L * .4];
+    marca(e, cx, cy, { x: cx, y: cy, w: L, d: L * .8, g: Math.atan2(dy, dx) / RAD });
   }
   // the mark of the sanctum, by the door, and what the Flaws do to that door
   if (entrada != null) {
@@ -430,15 +481,15 @@ function modeloLab(lab, D, sc) {
   // ---- lo que no se puede situar, en sellos
   const sellos = entradas.filter(x => !marcas.some(m => m.x === x));
   // the numbers, in the order of the legend
-  const ORDEN = ['cam', 'equ', 'vir', 'def', 'mag', 'car'];
+  const ORDEN = ['cam', 'equ', 'ele', 'vir', 'def', 'mag', 'car'];
   const enOrden = ORDEN.map(q => entradas.filter(x => x.k === q)).flat();
   enOrden.forEach((x, i) => { x.n = i + 1; x.sello = sellos.includes(x); });
 
   // ---- el lienzo
-  const borde = T + extra + (alrededor.length ? 52 : 0) + (sotano && !alrededor.length ? 34 : 0) + 14;
+  const borde = T + extra + (alrededor.length ? 52 : 0) + (sotano && !alrededor.length ? 34 : 0) + (alrededor.length || sotano ? 14 : 50);
   const P = vuelta(g => rho(g) + borde, 0, 359), xs = P.map(q => q[0]), ys = P.map(q => q[1]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), W = x1 - x0, z = Math.max(W, (y1 - y0) * .9) / 760;
-  const COLN = { cam: '#2a1d17', equ: '#2a1d17', vir: '#6b4600', def: '#9c1f12', mag: '#5a2ea6', car: '#2f5d6e' };
+  const COLN = { cam: '#2a1d17', equ: '#2a1d17', ele: '#2a1d17', vir: '#6b4600', def: '#9c1f12', mag: '#5a2ea6', car: '#2f5d6e' };
   const txt = (x, y, t, col, tam, mas) => '<text x="' + n1(x) + '" y="' + n1(y) + '" font-family="\'EB Garamond\',Georgia,serif" font-size="' + n1(tam) + '" font-weight="600" fill="' + col + '" text-anchor="middle"' + (mas || '') + '>' + t + '</text>';
   // each number beside its thing, where it does not step on another
   const F = 21 * z, rot = [];
@@ -459,7 +510,7 @@ function modeloLab(lab, D, sc) {
     numeros += g_(m.x, txt(mejor[1].x, mejor[1].y + F * .33, m.x.n, COLN[m.x.k], F, ' stroke="#f7ead0" stroke-width="' + n1(F * .22) + '" paint-order="stroke" stroke-linejoin="round"'), '', 'lp-n');
   });
   // below: the scale and the seals
-  const yE = y1 + 16 * z, mTot = Math.max(3, Math.floor((2 * R / U) / 3) * 3), eX = -mTot * U / 2;
+  const yE = y1 + 16 * z, mTot = Math.max(3, Math.floor((Math.min(2 * R, W - 2 * borde) / U) / 3) * 3), eX = -mTot * U / 2;
   let pie = '';
   for (let i = 0; i < 6; i++) pie += '<rect x="' + n1(eX + i * U * .5) + '" y="' + n1(yE) + '" width="' + U * .5 + '" height="' + n1(9 * z) + '" fill="' + (i % 2 ? '#2f2725' : '#e3cba4') + '" stroke="#2f2725" stroke-width="' + n1(1.4 * z) + '"/>';
   for (let i = 3; i < mTot; i += 3) pie += '<rect x="' + n1(eX + i * U) + '" y="' + n1(yE) + '" width="' + 3 * U + '" height="' + n1(9 * z) + '" fill="' + ((i / 3) % 2 ? '#e3cba4' : '#2f2725') + '" stroke="#2f2725" stroke-width="' + n1(1.4 * z) + '"/>';
@@ -489,10 +540,10 @@ function modeloLab(lab, D, sc) {
     + capas.piso + capas.suelo + '<g filter="url(#' + id + 's)">' + capas.camaras + '</g><g filter="url(#' + id + 's)">' + capas.cosas + '</g>' + capas.encima
     + (oscuro ? '<path d="' + aro(0) + '" fill="#0d1026" fill-opacity="' + oscuro + '" pointer-events="none"/>' : '') + (capas.luces || '') + numeros + pie + '</svg>';
   svg = svg.replace(/data-e="(\d+)"/g, (_, i) => 'data-n="' + entradas[i].n + '" data-tip="' + esc(entradas[i].tip) + '"');
-  return { svg: svg, area: Math.round(area), leyenda: enOrden, sinSitio: sinSitio.map(x => x.n) };
+  return { svg: svg, area: Math.round(area), leyenda: enOrden, encoge: encoge < 1, sinSitio: sinSitio.map(x => x.n) };
 }
 
-const GRUPOS = [['cam', 'Cámaras'], ['equ', 'Equipo'], ['vir', 'Virtudes'], ['def', 'Defectos'], ['mag', 'Objetos mágicos y hechizos'], ['car', 'Características que se ven']];
+const GRUPOS = [['cam', 'Cámaras'], ['equ', 'Equipo'], ['ele', 'Otros elementos'], ['vir', 'Virtudes'], ['def', 'Defectos'], ['mag', 'Objetos mágicos y hechizos'], ['car', 'Características que se ven']];
 /* el esquema con su leyenda y sus tooltips: al señalar algo se marca también en el otro sitio. d: { lab, D, sc } */
 function esquemaLab() {
   const plano = h('div', { class: 'lp-plano' }), ley = h('div', { class: 'lp-ley' }), pie = h('p', { class: 'fh' });
@@ -511,9 +562,9 @@ function esquemaLab() {
       return L.length ? h('div', { class: 'lp-g lp-g-' + k }, [h('h4', { text: t }), h('ul', {}, L.map(x => h('li', { tabindex: '0', 'data-n': String(x.n), 'data-tip': x.tip }, [h('b', { text: String(x.n) }), ' ' + x.nom])))]) : null;
     }).filter(Boolean));
     const sellos = m.leyenda.filter(x => x.sello).length;
-    pie.textContent = 'Unos ' + m.area + ' m², a escala. Al pasar el ratón por el esquema o por la leyenda sale lo que es cada cosa.' + (sellos ? ' Los sellos de abajo son lo que no tiene un sitio en la planta.' : '');
+    pie.textContent = 'Unos ' + m.area + ' m², a escala. Al pasar el ratón por el esquema o por la leyenda sale lo que es cada cosa.' + (m.encoge ? ' Las habitaciones no caben a escala: salen más pequeñas.' : '') + (sellos ? ' Los sellos de abajo son lo que no tiene un sitio en la planta.' : '');
   };
   return { el: el, update: update };
 }
 
-export { esquemaLab, modeloLab };
+export { areaDe, camarasDe, esquemaLab, FORMAS_SALA, modeloLab, PINTA, TIPOS_CAMARA };

@@ -145,8 +145,9 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/servicio.js      el servicio a una alianza en la actividad de la estación (`serv`): qué actividades valen y la entrega de lo que produce
   saga/rutinas.js       las rutinas poco frecuentes de laboratorio en el editor de la estación (cap. IX de «Alianzas»)
   saga/laboratoriolibro.js los textos del cap. IX de «Alianzas» («Laboratorio»): estándar, rutinas, Perfeccionamiento, objetos y hechizos
-  saga/labplano.js      el esquema de la planta del laboratorio, como el de «Alianzas» (pág. 142): lo dibuja con su Tamaño, sus Virtudes y Defectos, sus Distintivos, sus objetos y las cámaras del sanctum, con leyenda y tooltips (`PINTA` dice qué dibuja cada Virtud o Defecto)
-  saga/labplanodibujos.js los dibujos de ese esquema, vistos desde arriba
+  saga/labmenus.js      el editor del laboratorio: los iconos de sus ocho Características, el Tamaño base con algo que ocupa lo mismo (`TAMANOS`) y las ventanas para elegir Virtudes y Defectos, objetos mágicos de la armería, hechizos del magus y otros elementos (muebles y adornos: solo cambian el esquema)
+  saga/labplano.js      el esquema de la planta del laboratorio, como el de «Alianzas» (pág. 142): lo dibuja con su forma (`FORMAS_SALA`), su Tamaño, sus Virtudes y Defectos, sus Distintivos, sus objetos, sus otros elementos y sus habitaciones (las suyas o, si no tiene, las cámaras del sanctum), con leyenda y tooltips (`PINTA` dice qué dibuja cada Virtud o Defecto)
+  saga/labplanodibujos.js los dibujos de ese esquema, vistos desde arriba, y la imagen de las Virtudes y Defectos del laboratorio que no son una cosa del plano (`VD_DIB`)
   saga/hechizoregla.js  reglas puras del cap. IX «Hechizos» (magnitudes de alcance, duración y objetivo, variantes, límites, tamaños, requisitos, daño)
   saga/hechizoasist.js  «Asistente de hechizos» en la ficha de un magus, junto a «Magia Hermética» (variantes y límites, tamaño del objetivo, sentidos y protecciones, duraciones)
   saga/pasoregla.js     reglas puras del cap. X «El Paso del Tiempo» (escribir summae y tractatus, enseñar a varios alumnos, Decrepitud, Reputaciones)

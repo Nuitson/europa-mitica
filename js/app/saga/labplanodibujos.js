@@ -177,4 +177,56 @@ const FUERA = {
   viento: [22, () => p('M-20 -4H8Q15 -4 14 -10Q12 -14 8 -11M-14 4H16Q22 5 20 10Q17 13 14 10', null, '#6f93a8', 2)]
 };
 
-export { DIB, FUERA, SUELO };
+/* ---- la imagen de las Virtudes y Defectos que en el plano no son una cosa (muros, luces, cámaras…), para las ventanas de elegir: [radio, dibujo] */
+const HIELO = '#cdeaf3', TIERRA = '#8a6c4b';
+const tacha = p('M-17 17L17 -17', null, ROJO, 3.4);
+const vela = (f, h) => r(-4, -2, 8, 19, PER) + p('M-9 17H9', null, INK, 3) + p('M0 -2V-6', null, INK, 1.4) + (h || '<g transform="translate(0 -11) scale(.8)">' + llama(0, 0, 1) + '</g>').replace(/FUEGO/g, f || '');
+const rayos = (q, l, f, w) => { let s = ''; for (let g = 0; g < 360; g += 45) s += gira(g, p('M' + q + ' 0H' + l, null, f, w)); return s; };
+const marcaS = f => p('M-16 0L0 -16L16 0L0 16Z', PER, f, 2) + '<circle r="11.300" fill="none" stroke="' + f + '" stroke-width="1.800"/>' + p('M-16 0H16M0 -16V16', null, f, 1.6);
+const puerta = f => p('M-11 17V-6Q-11 -17 0 -17T11 -6V17Z', f || MAD) + p('M-4 -15V17M4 -15V17', null, MAD2, 1) + punto(7, 3, 1.700, ORO);
+const tapiz = (a, b) => p('M-15 -16H15', null, MAD2, 3.4) + p('M-12 -15H12V12L8 16L4 12L0 16L-4 12L-8 16L-12 12Z', a) + p('M0 -9L6 -1L0 7L-6 -1Z', b);
+const sillar = (x, y) => r(x, y, 16, 8, PIE);
+const VD_DIB = {
+  'Edificio Dedicado': [21, () => r(-13, -3, 26, 19, PER) + p('M-18 -2L0 -17L18 -2Z', MAD) + r(-4, 5, 8, 11, MAD2)],
+  'Sumamente Organizado': [20, () => [-1, 0, 1].map(i => r(-16, i * 11 - 4.5, 9, 9, PER) + p('M' + -14 + ' ' + i * 11 + 'l2.500 2.500l4 -5', null, VER2, 2) + p('M-3 ' + i * 11 + 'H16', null, INK, 2)).join('')],
+  'Decoración de Calidad': [19, () => tapiz('#8f2a20', ORO)], 'Vulgar': [19, () => tapiz('#e0559a', '#7be04a')],
+  'Buen Aislamiento': [20, () => r(-17, -15, 9, 30, PIE) + p('M-6 -15Q-1 -10 -6 -5T-6 5T-6 15H3Q8 10 3 5T3 -5T3 -15Z', '#5b4a86') + p('M10 -6Q14 0 10 6M15 -10Q21 0 15 10', null, INK, 1.6) + p('M9 11L20 -11', null, ROJO, 2.4)],
+  'Galería': [20, () => r(-18, -16, 36, 5, MAD) + r(-18, 12, 36, 5, MAD) + [-13, -4.5, 4, 12.5].map(x => r(x - 1.5, -11, 4, 23, PER)).join('')],
+  'Construcción de Calidad': [21, () => sillar(-17, -13) + sillar(1, -13) + sillar(-9, -4) + r(-17, -4, 7, 8, PIE) + r(8, -4, 9, 8, PIE) + sillar(-17, 5) + sillar(1, 5)],
+  'Defensas': [20, () => p('M-17 16V-14H-10V-7H-4V-14H4V-7H10V-14H17V16Z', PIE) + p('M0 -2V9M-4 2H4', null, NEG, 2.6)],
+  'Construcción Propicia': [21, () => p('M0 -18L15.600 -9V9L0 18L-15.600 9V-9Z', PER, ORO, 3) + pentagrama(11)],
+  'Forma Inadecuada': [21, () => p('M-18 -5L4 -14L19 -3L9 3L14 13L-9 6L-17 14Z', PER, ROJO, 2.6)],
+  'Al Raso': [20, () => c(9, -10, 5, ORO) + '<g transform="translate(9 -10)">' + rayos(7, 10, ORO, 1.6) + '</g>' + p('M-19 14Q-9 4 0 12T19 10V17H-19Z', VER) + p('M-14 6V-6M-14 -6L-19 -1M-14 -6L-9 -1', null, MAD2, 2)],
+  'Viviente': [20, () => p('M0 16S-17 5 -17 -5A8.500 8.500 0 010 -9A8.500 8.500 0 0117 -5C17 5 0 16 0 16Z', VER) + p('M-13 1H-5L-2 -6L3 8L6 1H13', null, PER, 2)],
+  'Construcción Mental': [21, () => p('M-8 17V9Q-15 5 -14 -4Q-12 -17 1 -17Q14 -16 13 -3L17 4L13 6V12H6V17Z', '#ece2fb', VIO, 2) + c(0, -4, 7, 'none').replace(INK, VIO) + p('M0 -8V-4L3 -2', null, VIO, 1.8)],
+  'Caverna de Hielo': [20, () => p('M-18 16V-4Q-15 -17 0 -17T18 -4V16Z', HIELO, '#4b86ad', 2) + p('M-11 -10L-8 2L-5 -13M-2 -14L1 0L4 -14M8 -12L10 -2L13 -9', '#fff', '#4b86ad', 1.3) + p('M-7 16Q-7 7 0 7T7 16Z', '#3d5a70')],
+  'Ilimitado': [21, () => p('M0 0C-5 -9 -18 -9 -18 0S-5 9 0 0S18 -9 18 0S5 9 0 0Z', null, VIO, 4)],
+  'Regio': [21, () => c(0, 0, 19, '#e6d8ff', ' stroke-dasharray="5 3"') + c(0, 0, 13, '#c9b0f0') + p('M-8 6L-9 -5L-4 0L0 -8L4 0L9 -5L8 6Z', ORO)],
+  'Laberíntico': [20, () => r(-17, -17, 34, 34, PER) + p('M-17 -9H9V9H-9V-1H1M-17 17H17V-17M17 17M-17 0H-13M1 -17V-13', null, INK, 2.8)],
+  'Subterráneo': [21, () => r(-18, -6, 36, 23, TIERRA) + p('M-18 -6H-12V0H-6V6H0V12H18V-6Z', '#3b2d22') + p('M-18 -6Q-9 -11 0 -7T18 -6', null, VER2, 3) + p('M9 -14V6M5 2L9 6L13 2', null, ROJO, 2)],
+  'Deformado': [20, () => p('M-17 16V-15H-3L-7 -5L2 1L-4 8L3 16Z', PIE) + p('M7 16L9 9L15 11L17 16ZM4 5L9 1L12 6L7 8Z', PIE) + p('M-17 -5H-8M-17 5H-4', null, PIE2, 1.3)],
+  'Arquitectura Nefasta': [20, () => p('M-18 -16H18L14 -2L10 -16L5 4L0 -16L-5 4L-10 -16L-14 -2Z', '#2f2725') + p('M-18 17L-12 5L-7 17L0 8L7 17L12 5L18 17Z', '#2f2725')],
+  'Techos Bajos': [20, () => r(-18, -15, 36, 7, MAD) + p('M-12 -8V16M12 -8V16', null, MAD2, 3) + c(0, 1, 4, '#e8c39a') + p('M0 5L-3 16M0 5L4 16M-1 6L-7 11', null, INK, 2.4)],
+  'Pequeño Foco': [20, () => c(0, 0, 6, ORO) + rayos(9, 13, ORO, 2.2)], 'Gran Foco': [20, () => c(0, 0, 10, ORO) + rayos(12.500, 19, ORO, 3.2) + punto(-3, -3, 3, '#fff', .6)],
+  'Subacuático': [20, () => c(0, 0, 18, AGUA) + p('M-12 1Q-4 -7 5 1L11 -4V6L5 1Q-4 9 -12 1Z', ORO) + punto(-7, 0, 1.400, NEG) + c(4, -10, 2.4, '#fff') + c(9, -13, 1.500, '#fff')],
+  'Iluminación de Calidad': [20, () => vela() + rayos(0, 0, ORO, 0) + p('M-13 -11H-9M9 -11H13M-10 -18L-7 -16M10 -18L7 -16', null, ORO, 2)],
+  'Iluminación Excesiva': [20, () => c(0, 0, 9, '#ffd84a') + rayos(11.500, 19, '#d98c10', 3) + gira(22.5, rayos(11.500, 16, '#d98c10', 2))],
+  'Iluminación Mágica': [20, () => c(0, 0, 17, '#cfe6ff', ' stroke-dasharray="3 3"') + c(0, 0, 8, '#7ec0ff') + punto(-2.500, -2.500, 2.500, '#fff') + rayos(10, 14, VIO, 1.8)],
+  'Iluminación Defectuosa': [20, () => c(0, 0, 18, '#6d6a78') + vela('', p('M0 -7Q-5 -10 0 -13T0 -18', null, PER, 1.8))],
+  'Sin Iluminación': [20, () => c(0, 0, 18, '#1a1c30') + p('M5 -11A11 11 0 105 11A9 9 0 115 -11Z', '#5a5f86') + tacha],
+  'Oculto': [20, () => p('M-14 17V-6Q-14 -17 0 -17T14 -6V17Z', PIE, INK, 1.4, ' stroke-dasharray="4 3"') + c(0, -3, 4, NEG) + p('M-1.500 0L-4 9H4L1.500 0Z', NEG)],
+  'Vulnerable': [20, () => p('M-11 17V-6Q-11 -17 0 -17T11 -6V17Z', NEG) + p('M-11 17V-6Q-11 -13 -6 -15L-3 -6L-7 0L-3 8L-6 17Z', MAD) + p('M18 1H3M8 -4L3 1L8 6', null, ROJO, 2.8)],
+  'Impenetrable': [20, () => puerta('#8d8279') + p('M-11 -4H11M-11 7H11', null, NEG, 3) + r(-5, -2, 10, 9, ORO) + p('M-3 -2V-5Q0 -9 3 -5V-2', null, INK, 1.8)],
+  'Sin Marca de Sanctum': [19, () => marcaS('#8d8279') + tacha],
+  'Distintivo Mayor': [20, () => p('M-13 17H13L10 9H-10Z', PIE) + p('M0 -19L4.500 -8L16 -7L7.500 0L10 11L0 5L-10 11L-7.500 0L-16 -7L-4.500 -8Z', ORO)],
+  'Distintivo Menor': [20, () => p('M-13 17H13L10 9H-10Z', PIE) + p('M0 -10L2.800 -3L10 -2.500L4.700 2L6.500 9L0 5.500L-6.500 9L-4.700 2L-10 -2.500L-2.800 -3Z', '#c9ced3')],
+  'Sin Almacenes': [20, () => r(-15, -15, 30, 30, MAD) + p('M-15 -5H15M-15 5H15', null, MAD2, 2) + tacha],
+  'Sin Decorar': [20, () => r(-15, -12, 30, 24, ORO) + r(-11, -8, 22, 16, PER) + tacha],
+  'Invisible': [20, () => p('M-18 0Q0 -17 18 0Q0 17 -18 0Z', '#eef3f8', '#6b7f99', 2, ' stroke-dasharray="4 3"') + c(0, 0, 5.500, '#c5d4e6', ' stroke-dasharray="2 2"') + tacha],
+  'Lugar de Leyenda': [20, () => p('M0 -7Q-8 -13 -17 -10V13Q-8 10 0 15Q8 10 17 13V-10Q8 -13 0 -7Z', PER) + p('M0 -7V15', null, INK, 1.3) + p('M8.500 -6L10 -2L14 -1.500L11 1L12 5L8.500 3L5 5L6 1L3 -1.500L7 -2Z', ORO, INK, .8) + p('M-13 -4H-4M-13 1H-4M-13 6H-6', null, INK, 1)]
+};
+VD_DIB['Entorno Natural'] = FUERA.arbol; VD_DIB['Entorno Idílico'] = FUERA.flor; VD_DIB['Móvil'] = FUERA.rueda;
+const enCuadro = t => [Math.max(DIB[t][0], DIB[t][1]) / 2 + 3, DIB[t][2]];
+[['Grandes Almacenes', 'alacena'], ['Estudio', 'vitrinas'], ['Entrada Majestuosa', 'columnas'], ['Infestado', 'criatura']].forEach(([n, t]) => { VD_DIB[n] = enCuadro(t); });
+
+export { DIB, enCuadro, FUERA, SUELO, VD_DIB };

@@ -235,7 +235,7 @@ async function hojasLab(pjId) {
     + '<div class="kvs">' + kv('Foco', (lab && lab.foco) || '', 'ancho') + '</div>';
   // the plan uploaded or, without one, the scheme drawn from what the laboratory has
   const src = lab && L.planoSrc(lab), esq = src ? null : (await import('./labplano.js')).modeloLab(lab, D, sc);
-  const p2 = tabla([['Cámaras del Sanctum'], ['Superficie', 'm'], ['Descripción']], (sc.camaras || []).map(x => [x.n, x.sup, x.d]), 6)
+  const p2 = tabla([['Cámaras del Sanctum'], ['Superficie', 'm'], ['Descripción']], lab && Array.isArray(lab.camaras) ? lab.camaras.map(x => [x.n, x.sup ? x.sup + ' m²' : '', x.d]) : (sc.camaras || []).map(x => [x.n, x.sup, x.d]), 6)
     + h2('Plano del Laboratorio') + '<div class="plano">' + (src ? '<img src="' + esc(src) + '" alt="Plano del laboratorio">' : esq.svg + '<ol>' + esq.leyenda.map(x => '<li>' + esc(x.nom) + '</li>').join('') + '</ol>') + '</div>'
     + tabla([['Objetos Mágicos'], ['Efecto', 't'], ['Artes', 'n'], ['Nv.', 'n'], ['A/D/O', 'n'], ['Usos', 'n'], ['Beneficios/Descripción']],
       ((lab && lab.obj) || []).filter(x => x && x.n).map(x => [x.n, [x.vd ? 'Da ' + x.vd : '', L.modsTxt(x.car), L.modsTxt(x.esp), x.tipo === 'hechizo' ? (x.pena === 'Seguridad' ? '−1 Seguridad' : '+1 Informidad') : ''].filter(Boolean).join('; '),
