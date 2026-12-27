@@ -1,0 +1,146 @@
+/* Pruebas de los cálculos (reglas.html). Cada grupo: es(lo que sale, lo que debe salir, qué se prueba). */
+const casos = [];
+let grupo = null;
+const g = (n, fn) => casos.push([n, fn]);
+const es = (sale, debe, que) => { const a = JSON.stringify(sale), b = JSON.stringify(debe); grupo.push([a === b, que + (a === b ? '' : ': sale ' + a + ', debía ser ' + b)]); };
+
+// (the modules look for the page's own elements as they load)
+document.getElementById('web').innerHTML = /<body[^>]*>([\s\S]*)<\/body>/.exec(await (await fetch('index.html')).text())[1];
+window.EM_DATA = { data: await (await fetch('data/ayudas.json')).json(), hech: await (await fetch('data/hechizos.json')).json(), img: {} };
+window.EM_WEB = { guest: true, saga: null, rol: null, uid: null, user: null, db: null, assets: null, api: () => Promise.reject(new Error('sin servidor')), blobUrl: () => null, entrar: () => {}, refresh: () => {} };
+const [R, C, B, V, E, ST, TR, PF] = await Promise.all(['saga/rules.js', 'creation/rules.js', 'saga/combate.js', 'saga/envejecimiento.js', 'saga/equipo.js', 'saga/state.js', 'saga/traspaso.js', 'saga/pjfile.js'].map(m => import('../../js/app/' + m)));
+const S = ST.S;
+S.estado = { anio: 1220, est: 1, aura: 3 };
+
+const mago = extra => Object.assign({ nombre: 'Prueba', tipo: 'Magus', casa: 'Bonisagus', car: { Inteligencia: 3, Vitalidad: 1, Rapidez: 1, Destreza: 2, Fuerza: 0, Percepción: 0, Presencia: 0, Comunicación: 0 },
+  artes: { Creo: 55, Ignem: 36, Rego: 15 }, hab: [{ n: 'Teoría Mágica', cat: 'Arcanas', base: 75 }, { n: 'Penetración', cat: 'Arcanas', base: 15 }], virtudes: [], defectos: [], hechizos: [] }, extra || {});
+const est = (reparto, anio, e, mas) => Object.assign({ _id: 'x' + anio + e + JSON.stringify(reparto).length, anio: anio, est: e, tipo: 'Estudio', reparto: reparto }, mas || {});
+const nivel = (c, n) => R.habLevel(c, n);
+
+g('Experiencia: cuánto cuesta cada nivel', () => {
+  es([1, 5, 10, 20].map(R.artCost), [1, 15, 55, 210], 'Artes');
+  es([1, 2, 5, 6, 9].map(R.abCost), [5, 15, 75, 105, 225], 'Habilidades');
+  es([0, 14, 15, 54, 55].map(R.artLvl), [0, 4, 5, 9, 10], 'nivel de un Arte');
+  es([4, 5, 74, 75].map(R.abLvl), [0, 1, 4, 5], 'nivel de una Habilidad');
+});
+g('Experiencia: la ficha con sus estaciones', () => {
+  const pj = mago(), L = [est([{ r: 'Creo', px: 11 }], 1219, 1), est([{ r: 'Latín', px: 20 }], 1219, 2), est([{ r: 'Creo', px: 40 }], 1220, 1), est([{ r: 'Creo', px: 40 }], 1221, 1)];
+  const c = R.calc(pj, L);
+  es([c.arts.Creo, R.artLvl(c.arts.Creo)], [66, 11], 'suma las pasadas; la de ahora y las futuras, no');
+  es(nivel(c, 'Latín'), 2, 'una Habilidad nueva sale de la estación');
+  es(R.calc(pj, L, null, true).arts.Creo, 146, 'con todo, también las planeadas');
+  es(R.calc(pj, [est([{ r: 'Informidad', px: 2, auto: 1 }], 1219, 1)]).inf, 2, 'la Informidad no es experiencia');
+  const m = R.calc(mago({ hechizos: [{ n: 'Palpabunt', maestria: 1 }] }), [est([{ r: 'Maestría: Palpabunt', px: 10 }], 1219, 1)]);
+  es(R.traitLevel(m, 'Maestría: Palpabunt').lv, 2, 'la Maestría de un hechizo suma a la que tenía');
+});
+g('Oficios: da igual cómo se escriban', () => {
+  const formas = ['Escriba', 'Profesión: Escriba', 'Profesión (Escriba)', 'Profesion escriba'];
+  formas.forEach(f => { const c = R.calc(mago({ hab: [{ n: f, base: 30 }] }), []); es(formas.map(x => nivel(c, x)), [3, 3, 3, 3], 'escrito «' + f + '»'); });
+  const c = R.calc(mago({ hab: [{ n: 'Escriba', base: 30 }] }), [est([{ r: 'Profesión: Escriba', px: 20 }], 1219, 1)]);
+  es([c.hab.length, nivel(c, 'Escriba'), R.traitLevel(c, 'Profesión (Escriba)').lv], [1, 4, 4], 'los px de una estación van a la misma');
+  es(ST.catOficio('Cristalero'), 'Manufacturas', 'Cristalero es una Manufactura');
+  es([ST.claveOficio('Medicina'), ST.claveOficio('Hijo de herrero')], ['', ''], 'lo que no es un oficio');
+});
+g('Virtudes: Maña, Afinidad y Lingüista', () => {
+  const v = (n, en, obj) => ({ n: n, en: en, valor: 'Menor', obj: obj });
+  const fx = L => C.vdEffects(mago({ virtudes: L }));
+  es(fx([v('Talento con Habilidad', 'Puissant (Ability)', 'Concentración')]).mana.hab, { concentracion: 2 }, 'Maña con una Habilidad: +2');
+  es(fx([v('Talento con Arte', 'Puissant Art', 'Creo')]).mana.art, { Creo: 3 }, 'Maña con un Arte: +3');
+  const pj = mago({ hab: [{ n: 'Escriba', base: 10 }], virtudes: [v('Afinidad con Habilidad', 'Affinity with Ability', 'Profesión: Escriba'), v('Talento con Habilidad', 'Puissant (Ability)', 'Profesión: Escriba')] }), c = R.calc(pj, []);
+  es([c.hab[0].xp, nivel(c, 'Escriba')], [15, 4], 'también a un oficio escrito de otra forma');
+  const l = R.calc(mago({ hab: [{ n: 'Francés', cat: 'Idiomas vivos', base: 20 }, { n: 'Sigilo', base: 20 }], virtudes: [v('Lingüista', 'Linguist')] }), []);
+  es(l.hab.map(x => x.xp), [25, 20], 'Lingüista: ×1,25 a las lenguas y a nada más');
+});
+g('Compendio de virtudes y defectos', () => {
+  const T = window.EM_DATA.data.docs.find(d => d.id === 'virtudes-defectos'), L = T.sheets.slice(0, 2).map(s => s.blocks.find(b => b.t === 'table').rows);
+  const rep = L.map(r => { const m = new Map(); r.forEach(x => { const k = [ST.tkey(x[1] || x[0]), x[3], x[4]].join('|'); m.set(k, (m.get(k) || 0) + 1); }); return [...m].filter(x => x[1] > 1).map(x => x[0]); });
+  es(rep, [[], []], 'ninguno sale dos veces en el mismo libro con el mismo valor');
+  const otras = new Set(T.sheets.slice(2).flatMap(s => s.blocks.filter(b => b.t === 'table').flatMap(b => b.rows.map(r => ST.tkey(r[0])))));   // (los seres sobrenaturales)
+  es(Object.keys(T.alias).filter(a => !otras.has(ST.tkey(T.alias[a])) && !['virtud', 'defecto'].some(k => C.vdFind(a, k))), [], 'los nombres antiguos encuentran el suyo');
+});
+g('Lanzar hechizos', () => {
+  const pj = mago(), c = R.calc(pj, []), s = { n: 'Inventado', tec: 'Creo', forma: 'Ignem', nivel: 20 };
+  es(R.spellTotal(pj, c, s, 3, false, false), 10 + 8 + 1 + 3, 'Técnica + Forma + Vitalidad + aura');
+  es(R.spellTotal(pj, c, s, 3, false, true), 10 + 8 + 1 + 3 + 8, 'con Foco: otra vez la menor');
+  es([1, 5, 6, 20, 25].map(n => R.magnitude({ nivel: n })), [1, 1, 2, 4, 5], 'magnitudes');
+  es([R.realmMod('magica', 4), R.realmMod('divina', 4), R.realmMod('infernal', 4), R.realmMod('feerica', 4)], [4, -12, -4, 2], 'lo que da o quita cada aura a la magia hermética');
+  es([R.botchDice('magica', 4), R.botchDice('divina', 4)], [0, 4], 'dados de pifia de más');
+});
+g('Laboratorio', () => {
+  const pj = mago(), c = R.calc(pj, []);
+  es(R.labTotal(pj, c, 'Creo', 'Ignem').total, 10 + 8 + 3 + 5 + 3, 'Técnica + Forma + Inteligencia + Teoría Mágica + aura');
+  es(R.labTotal(pj, c, 'Creo', 'Ignem', { horas: 3 }).total, Math.floor(29 * 0.7), 'con 3 horas menos: −30 %');
+  es(R.labTotal(pj, c, 'Creo', 'Ignem', { foco: true }).total, 37, 'con Foco mágico');
+});
+g('Combate', () => {
+  es([0, 1, 5, 6, 11, 16, 21, 99].map(x => B.nivelHerida(x, 0)), [null].concat([0, 0, 1, 2, 3, 4, 4].map(i => B.KEYS[i])), 'Heridas de un personaje de Tamaño 0 (de 5 en 5)');
+  es([3, 4].map(x => B.nivelHerida(x, -2)), [B.KEYS[0], B.KEYS[1]], 'y de Tamaño −2 (de 3 en 3)');
+});
+g('Edad', () => {
+  es([25, 30, 36, 41, 50].map(C.abilityCap), [5, 6, 7, 8, 9], 'tope de las Habilidades al crear el personaje');
+  es([V.resultado(2).aparente, V.resultado(5).aparente], [false, true], 'envejecer: hasta 2 no se nota');
+  es([10, 13, 14, 22].map(n => { const r = V.resultado(n); return [r.cualquiera, r.puntos, r.crisis]; }), [[1, [], false], [0, [], true], [0, ['Rapidez'], false], [0, [], true]], 'Puntos de Envejecimiento y Crisis');
+});
+g('Permisos de los jugadores (la página)', () => {
+  Object.assign(S, { db: {}, canWrite: true, owner: false, uid: 'yo', mios: new Set(['mio']), suyo: new Set(['cronica/c1']), pj: { mio: { nombre: 'Mío' }, otro: { nombre: 'Otro' } }, cro: { c1: { titulo: 'a' }, c2: { titulo: 'b' } } });
+  const con = p => { S.estado = { anio: 1220, est: 1, aura: 3, permisos: p }; };
+  con({}); es([R.puede('biblioteca'), R.puede('ficha'), R.puede('alianzas')], [true, false, false], 'de serie');
+  con({ cronica: 'suyo' }); es([R.puede('cronica'), R.puede('cronica', S.cro.c1), R.puede('cronica', S.cro.c2)], [true, true, false], '«Solo lo suyo»');
+  con({ laboratorios: 'no', vis: 'no' }); es([R.puede('laboratorios', { dueno: 'mio' }), R.puede('laboratorios', { dueno: 'otro' }), R.puede('vis')], [true, false, false], '«Solo el máster»');
+  S.owner = true; es([R.puede('vis'), R.puede('ficha')], [true, true], 'el máster, siempre');
+  Object.assign(S, { db: null, owner: null, uid: null, mios: null, suyo: null, pj: {}, cro: {}, estado: { anio: 1220, est: 1, aura: 3 } });
+});
+
+g('Traer fichas con una IA', async () => {
+  const lee = async o => (await TR.leeFichas([{ n: '', t: typeof o === 'string' ? o : JSON.stringify({ formato: TR.FORMATO_IA, personajes: [].concat(o) }) }], PF.leerArchivo));
+  const una = async o => (await lee(Object.assign({ nombre: 'Prueba', clase: 'Magus' }, o))).fichas[0];
+  const niv = F => { const c = R.calc(F.x.p, F.x.estaciones.map((e, i) => Object.assign({ _id: 'e' + i }, e)), null, true); return n => (c.arts[n] != null ? R.artLvl(c.arts[n]) : R.abLvl((c.hab.find(x => x.n === n) || { xp: 0 }).xp)); };
+  let F = await una({ virtudes: [{ n: 'Affinity with Ignem', valor: 'Minor' }, { n: 'Puissant Parma Magica' }], artes: { Ig: { v: 14, px: 2 }, Creo: { v: 5 } }, habilidades: [{ n: 'Parma Magica', v: 5, mas: 2, px: 4 }] }), n = niv(F);
+  es([n('Ignem'), n('Creo'), n('Parma Mágica'), F.x.p.artes.Ignem, F.cuadra], [14, 5, 5, 72, true], 'la Afinidad se descuenta y la Maña no se suma');
+  es(F.x.p.virtudes.map(x => [x.n, x.obj || '']), [['El Don', ''], ['Afinidad con Arte', 'Ignem'], ['Maña con (Habilidad)', 'Parma Mágica']], 'las Virtudes en inglés, con aquello a lo que se aplican');
+  F = await una({ clase: 'Grog', habilidades: [{ n: 'Brawl', v: 3, px: 34 }, { n: 'Stealth', v: 2, px: 15 }, { n: 'Swim', v: 1, px: 5 }] });
+  es(F.x.p.hab.map(x => [x.n, x.base]), [['Pelea', 34], ['Sigilo', 15], ['Nadar', 5]], 'los px de la hoja son el total');
+  F = await una({ clase: 'Grog', habilidades: [{ n: 'Pelea', v: 3, px: 4 }, { n: 'Sigilo', v: 2, px: 12 }, { n: 'Nadar', v: 1, px: 5 }] });
+  es(F.x.p.hab.map(x => x.base), [34, 27, 10], 'los px de la hoja son los sueltos');
+  F = await una({ clase: 'Grog', habilidades: [{ n: 'Arma a dos manos', v: 4, pxTotal: 54 }], estaciones: [{ anio: 1219, est: 'Otoño', reparto: [{ r: 'Arma a dos manos', px: 10 }] }] });
+  es([F.x.p.hab[0].n, F.x.p.hab[0].base, niv(F)('Arma grande')], ['Arma grande', 44, 4], 'lo ganado en las estaciones no cuenta dos veces');
+  F = await una({ hechizos: [{ n: 'Pilum of Fire', nivel: 20 }, { n: 'Bola de llama abismal (CrIg 35)' }, { n: 'Cosa rara', tec: 'Mu', forma: 'Vi', nivel: 5, alc: 'Touch', dur: 'Sun', obj: 'Ind' }] });
+  es(F.x.p.hechizos.map(x => [x.n, x.tec, x.forma, x.nivel, x.alc, x.dur, x.obj].join()), ['Pilum de fuego,Creo,Ignem,20,Voz,Momentáneo,Individuo', 'Bola de llama abismal,Creo,Ignem,35,Voz,Momentáneo,Individuo', 'Cosa rara,Muto,Vim,5,Toque,Solar,Individuo'], 'hechizos por su nombre en inglés, por sus Artes o propios');
+  F = await una({ virtudes: [{ n: 'Bendición de los Dragones Azules', valor: 'Menor' }] });
+  es([F.x.p.virtudes[1].n, F.sinCasar.length], ['Bendición de los Dragones Azules', 1], 'una Virtud propia no se cambia por otra parecida');
+  F = await una({ clase: 'Grog', habilidades: [{ n: 'Profession', esp: 'Apothecary (herbs)', v: 3 }, { n: 'Burgundy', esp: 'monasteries', v: 2 }] });
+  es([F.x.p.hab.map(x => [x.n, x.cat, x.esp]), F.sinCasar.map(x => x.cand[0].v)], [[['Profesión (Apotecario)', 'Profesiones', 'herbs'], ['Burgundy', 'Otras', 'monasteries']], [{ n: 'Burgundy', cat: 'Conocimientos de área', esp: 'monasteries', base: 15 }]], 'un oficio escrito en la especialidad, y un lugar sin su clase');
+  F = await una({ hechizos: [{ n: "Wizard's Boost (Ignem)", tec: 'Muto', forma: 'Vim', nivel: 20 }] });
+  es(F.x.p.hechizos.map(x => [x.n, x.nivel, !!x.cat]), [['El impulso del mago (Ignem)', 20, true]], 'los hechizos con un hueco para la Forma');
+  let r = await lee('Aquí lo tienes:\n```json\n{"formato":"' + TR.FORMATO_IA + '","personajes":[{"nombre":"Uno","clase":"Grog",},{"nombre":"Dos","cla');
+  es([r.fichas.map(x => x.nombre), r.errores.length], [['Uno'], 1], 'una respuesta cortada: lo que llegó entero, y avisa');
+  r = await lee('No puedo abrir ese enlace.');
+  es([r.fichas.length, r.errores.length], [0, 1], 'una respuesta sin JSON');
+});
+
+const SOB = await import('../../js/app/saga/sobrenatural.js');
+g('Aprender una Habilidad Sobrenatural (ArM5, su ejemplo)', () => {
+  const don = [{ n: 'El Don' }], hab = [{ n: 'Música Encantada', cat: 'Sobrenaturales', base: 30 }, { n: 'Zahorí', cat: 'Sobrenaturales', base: 50 }];
+  const m = (pj, n) => { const x = SOB.malusSobre(pj, R.calc(pj, []), n); return x && [!!x.sabe, !!x.don, x.pen]; };
+  const bruja = mago({ tipo: 'Compañero', artes: {}, hab: hab, virtudes: don });
+  es(m(bruja, 'Empatía Animal'), [false, true, 7], 'Música Encantada 3 y Zahorí 4: −7');
+  es(m(mago({ artes: {}, hab: hab, virtudes: don }), 'Empatía Animal'), [false, true, 22], 'introducido en las Artes, a 0: −7 y −15');
+  es(m(mago({ hab: [], virtudes: don }), 'Empatía Animal'), [false, true, 23], 'Creo 10, Ignem 8 y Rego 5: la suma de las Artes, 23');
+  es(m(bruja, 'Zahorí'), [true, false, 0], 'la que ya sabe sube como las demás');
+  es(m(mago({ tipo: 'Grog', artes: {}, hab: [] }), 'Empatía Animal'), [false, false, 0], 'sin El Don no la aprende');
+  es(m(bruja, 'Atención'), null, 'una que no es sobrenatural');
+  es([4, 5].map(px => SOB.llegaSobre({ don: true, pen: 7 }, px)), [false, true], 'la primera estación pide 5 PX');
+});
+
+let bien = 0, mal = 0;
+const res = document.getElementById('res');
+for (const [n, fn] of casos) {
+  grupo = [];
+  try { await fn(); } catch (e) { grupo.push([false, 'error: ' + e.message + ' ' + String(e.stack || '').split('\n')[1]]); }
+  const ul = document.createElement('ul'), t = document.createElement('h2');
+  t.textContent = n;
+  grupo.forEach(([ok, x]) => { const li = document.createElement('li'); li.className = ok ? 'bien' : 'mal'; li.textContent = (ok ? '✓ ' : '✗ ') + x; ul.appendChild(li); if (ok) bien++; else mal++; });
+  res.append(t, ul);
+}
+document.getElementById('total').textContent = bien + ' bien, ' + mal + ' fallan';
+document.title = (mal ? '✗ ' : '✓ ') + document.title;

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<!-- Pruebas de los cálculos de la web (experiencia, virtudes, lanzamiento, laboratorio, combate, envejecimiento, permisos), con sus módulos de
+     verdad y un personaje inventado; no entra en ninguna saga ni escribe nada. Abrir en local:
+     http://localhost:8080/herramientas/pruebas/reglas.html
+     Las del servidor: php herramientas/pruebas/servidor.php -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebas de reglas</title>
+<base href="../../">
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 24px; max-width: 900px; }
+h2 { font-size: 17px; margin: 20px 0 4px; }
+li.mal { color: #a11; font-weight: 600; }
+li.bien { color: #456; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Pruebas de reglas</h1>
+<p id="total">Cargando…</p>
+<div id="res"></div>
+<div id="web" hidden></div>
+<script type="module" src="herramientas/pruebas/reglas.js"></script>
+</body>
+</html>
