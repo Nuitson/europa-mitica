@@ -12,6 +12,7 @@
    - Animal: el Bestiario del libro básico (cap. XIII), en criaturaasista.js (reglas en bestiarioregla.js).
    Rutas: #pj-nuevo--{reino} y #pnj-nuevo--{reino} (nueva, desde «Nuevo personaje» / «Nuevo PNJ», saga/nuevo.js) y #pj--{id}--reglas--{reino}
    (rehacer la de esa ficha). Se guarda como ficha de criatura (criaturas.js), con la creación (criatura.crea) para poder rehacerla. */
+import { imgSer } from '../imagenvd.js';
 import { apaga, ARTS_F, cancelaEmbed, h, load, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
 import { CHARS, S } from './state.js';
@@ -238,7 +239,7 @@ function viewCreacion(reino, o) {
         else if (d.op === 'arma') op = cr.armas.length ? sel([['', 'Arma natural…']].concat(cr.armas.map(a => [a, a])), x.o || '', v => { x.o = v; marca(); }, { 'aria-label': 'Arma natural de ' + x.k }) : texto(() => x.o, v => { x.o = v; }, 'arma (elígelas en Toques finales)', 14);
         else if (d.op === 'txt') op = h('span', { class: 'rep-row' }, [texto(() => x.o, v => { x.o = v; }, /Virtud/.test(x.k) ? 'Vigoroso, Vista Aguda…' : 'Cojo, Compulsión…', 14),
           VD_DE_CUAL.test(x.k) ? h('button', { type: 'button', class: 'btn ghost', onclick: () => eligeVdCualidad(x, () => { cambiado = true; dibElegidas(); refresca(); }) }, String(x.o || '').trim() ? 'Cambiar' : 'Elegir') : null].filter(Boolean));
-        return h('div', { class: 'rep-row' }, [h('span', { text: x.k + ' (' + VALOR_TXT[d.g] + ')' }), op,
+        return h('div', { class: 'rep-row' }, [h('span', { class: 'con-dib' }, [imgSer({ n: x.k }, /^I/.test(d.g) ? 'inferioridad' : 'cualidad'), h('span', { text: x.k + ' (' + VALOR_TXT[d.g] + ')' })]), op,
           h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + x.k, onclick: () => { cr.cual.splice(i, 1); cambiado = true; dibElegidas(); refresca(); } }, '×')].filter(Boolean));
       });
       elegidas.replaceChildren(...(l.length ? l : [nota('Todavía ninguna: elígelas abajo.')]));
@@ -254,7 +255,7 @@ function viewCreacion(reino, o) {
           if (VD_DE_CUAL.test(q.n)) eligeVdCualidad(x, () => { cambiado = true; dibElegidas(); refresca(); });
         });
         vivos.push(() => { const d = R.CUAL_M[q.n]; apaga(add, (R.INHERENTES[cr.tipo] || []).includes(q.n) ? 'Ya la tiene: es inherente a este tipo de criatura.' : !d.rep && cr.cual.some(x => x.k === q.n) ? 'Ya la tiene y no se puede repetir.' : cr.papel === 'grog' && (g === 'CM' || g === 'IM') ? 'Un grog no puede tener Cualidades ni Inferioridades Mayores.' : ''); });
-        return h('details', null, [h('summary', null, q.n), ...parrafos(q.t), q.n === 'Gigantesco' ? tablaTam(R.TABLA_GIGANTESCO, true) : q.n === 'Minúsculo' ? tablaTam(R.TABLA_MINUSCULO, false) : null, h('div', { class: 'actions' }, [add])].filter(Boolean));
+        return h('details', null, [h('summary', { class: 'con-dib' }, [imgSer(q, /^I/.test(q.g) ? 'inferioridad' : 'cualidad'), q.n]), ...parrafos(q.t), q.n === 'Gigantesco' ? tablaTam(R.TABLA_GIGANTESCO, true) : q.n === 'Minúsculo' ? tablaTam(R.TABLA_MINUSCULO, false) : null, h('div', { class: 'actions' }, [add])].filter(Boolean));
       })]);
     const papelN = () => (R.PAPELES.find(x => x[0] === cr.papel) || R.PAPELES[1])[1].toLowerCase(), nivelN = () => (R.NIVELES.find(x => x[0] === cr.nivel) || R.NIVELES[1])[1].toLowerCase();
     return h('div', null, [

@@ -3,6 +3,7 @@
    (las que no tienen Poder, en el reino mundano, con las bestias), y las herramientas: Cualidades de los animales, armas naturales,
    creador de bestias, cambio de Tamaño y guía para crear criaturas. Cada ficha se añade a la saga o como PNJ. Las reglas están en
    bestiarioregla.js y los datos en bestiariodatos.js, bestiariomagia.js, bestiariofeerico.js y bestiariodivino.js. */
+import { imgSer } from '../imagenvd.js';
 import { apaga, h } from '../base.js';
 import { page } from '../views.js';
 import { CHARS, S, tkey } from './state.js';
@@ -497,7 +498,7 @@ function pCualidades() {
   const filtro = inp('', v => dibuja(v), { placeholder: 'Buscar una Cualidad…', 'aria-label': 'Buscar una Cualidad' });
   const dibuja = f => {
     const t = String(f || '').toLowerCase();
-    lista.replaceChildren(...G.CUALIDADES.filter(q => !t || (q.n + ' ' + q.t).toLowerCase().includes(t)).map(q => h('li', null, [h('b', { text: q.n + (q.rep ? ' (repetible)' : '') + ': ' }), q.t])));
+    lista.replaceChildren(...G.CUALIDADES.filter(q => !t || (q.n + ' ' + q.t).toLowerCase().includes(t)).map(q => h('li', { class: 'con-dibli' }, [imgSer(q, 'cualidad'), h('b', { text: q.n + (q.rep ? ' (repetible)' : '') + ': ' }), q.t])));
   };
   dibuja('');
   root.append(h('p', { class: 'fl', text: 'Virtudes, Defectos y Cualidades de los Animales' }), ...notas(G.LIBRO.virtudesAnimales), h('p', { class: 'fl', text: 'Cualidades' }), ...notas(G.LIBRO.cualidades), nota('Para aplicar las Cualidades a una bestia, usa «Crear bestia».'), h('div', { class: 'fld' }, [filtro]), lista);
@@ -555,8 +556,8 @@ function pCrear(ctx) {
   const cualBox = h('div', { class: 'fld-row', style: 'flex-wrap:wrap' });
   G.CUALIDADES.forEach(q => {
     if (q.arma) { return; }
-    if (q.rep) cualBox.append(h('label', { class: 'fh', title: q.t }, [q.n + ' ', inp('0', v => { st.cual[q.n] = Math.max(0, Math.min(5, Math.floor(numv(v)))); dibuja(); }, { type: 'number', min: '0', max: '5', style: 'width:3.5em', 'aria-label': q.n })]));
-    else cualBox.append(h('label', { class: 'fh', title: q.t }, [h('input', { type: 'checkbox', 'aria-label': q.n, onchange: ev => { st.cual[q.n] = ev.target.checked ? 1 : 0; dibuja(); } }), ' ' + q.n]));
+    if (q.rep) cualBox.append(h('label', { class: 'fh con-dib', title: q.t }, [imgSer(q, 'cualidad'), q.n + ' ', inp('0', v => { st.cual[q.n] = Math.max(0, Math.min(5, Math.floor(numv(v)))); dibuja(); }, { type: 'number', min: '0', max: '5', style: 'width:3.5em', 'aria-label': q.n })]));
+    else cualBox.append(h('label', { class: 'fh con-dib', title: q.t }, [h('input', { type: 'checkbox', 'aria-label': q.n, onchange: ev => { st.cual[q.n] = ev.target.checked ? 1 : 0; dibuja(); } }), imgSer(q, 'cualidad'), ' ' + q.n]));
   });
   const armaBox = h('div', { class: 'fld-row', style: 'flex-wrap:wrap' });
   G.ARMAS_NOMBRES.forEach(n => armaBox.append(h('label', { class: 'fh' }, [h('input', { type: 'checkbox', 'aria-label': n, onchange: ev => { st.armas = st.armas.filter(x => x !== n); if (ev.target.checked) st.armas.push(n); dibuja(); } }), ' ' + n])));

@@ -10,6 +10,7 @@ import './search.js';
 import { iniciaBuscador } from './buscador.js';
 import { iniciaEfectos } from './efectos.js';
 import './blocks.js';
+import './saga/iconosvd.js';
 import './saga/state.js';
 import './saga/rules.js';
 import './saga/seasons.js';

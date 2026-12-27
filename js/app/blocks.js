@@ -7,6 +7,7 @@ import { conIcono } from './estandarte.js';
 import { cell, field, openModal, sel, toast } from './saga/core.js';
 import { resetIndex } from './search.js';
 import { canWrite } from './saga/rules.js';
+import { imgSer, imgVd } from './imagenvd.js';
 import { liveStats, liveStock, visDbRows } from './saga/home.js';
 import { openVisEditor } from './saga/seasons.js';
 
@@ -561,6 +562,9 @@ R.table = (b, ctx) => {
         else if (ci === 0 && auto.has(o.i)) td.appendChild(h('i', { title: 'Traducción automática', text: v }));
         else if (num.has(ci) && isFinite(toNum(v))) td.textContent = String(v).replace(/^-/, '−');
         else td.innerHTML = br(v);
+        // the compendium of Virtues and Flaws: the picture of each one
+        if (ci === 0 && ctx && ctx.doc && ctx.doc.id === 'virtudes-defectos' && (b.id === 'virtudes' || b.id === 'defectos')) td.prepend(imgVd({ n: v, en: o.r[1], cat: o.r[2], valor: o.r[3] }, b.id === 'defectos' ? 'defecto' : 'virtud'));
+        if (ci === 0 && ctx && ctx.doc && ctx.doc.id === 'virtudes-defectos' && (b.id === 'vd-animales' || b.id === 'vd-sobrenaturales')) td.prepend(imgSer({ n: v, en: o.r[1] }, o.r[b.cols.indexOf('Clase')]));
         const tip = b.tip ? b.tip(o.i, ci) : '';   // b.tip(row, column): what the cell says under the pointer
         if (tip) { td.title = tip; td.classList.add('dt-tip'); }
         if (editing) {

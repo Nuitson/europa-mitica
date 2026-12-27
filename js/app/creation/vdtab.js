@@ -8,6 +8,7 @@ import { h, norm } from '../base.js';
 import { S, tkey, VD_CATS } from '../saga/state.js';
 import { confirmButton, dbWrite, field, openModal, sel, stamp, toast } from '../saga/core.js';
 import { newId } from '../saga/rules.js';
+import { imgVd } from '../imagenvd.js';
 import { autoGuardado } from '../saga/autoguardado.js';
 import { etqChips, FX_OBJ, PROPIAS, SLOT_TXT, VD_ETQ, vdEffTxt, vdEntry, vdFx, vdGen, vdIndex, vdSlots } from './rules.js';
 
@@ -192,7 +193,7 @@ function openVdTab(o) {
     li.appendChild(cb);
     li.appendChild(h('div', { class: 'vdt-b' }, [
       // the name in the character's gender («Compasiva»)
-      h('div', { class: 'vdt-h' }, [h('b', { text: vdGen(e.n, o.genero && o.genero()) }), e.en && norm(e.en) !== norm(e.n) ? h('i', { text: e.en }) : null,
+      h('div', { class: 'vdt-h' }, [imgVd(e, e.clase), h('b', { text: vdGen(e.n, o.genero && o.genero()) }), e.en && norm(e.en) !== norm(e.n) ? h('i', { text: e.en }) : null,
         canEdit(e) ? h('button', { type: 'button', class: 'lnk vdt-edit', 'aria-label': 'Editar ' + e.n, onclick: () => openForm(e) }, 'Editar') : null]),
       h('div', { class: 'vdt-m' }, [h('span', { class: 'k', text: (e.clase === 'virtud' ? 'Virtud' : 'Defecto') + (e.valor ? ' · ' + e.valor : '') }),
         e.cat ? h('span', { text: e.cat }) : null, e.propia ? h('span', { class: 'own', text: 'Propia de la saga' }) : h('span', { text: [bookOf(e), e.pag].filter(Boolean).join(' · ') })]),

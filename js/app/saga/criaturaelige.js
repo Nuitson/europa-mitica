@@ -11,6 +11,7 @@
    - Poderes: se crean como hechizos (el nivel del efecto sale de las guías de hechizos, con su Alcance, Duración y Objetivo).
      «Diseñar un poder como un hechizo» abre el generador de hechizos (generador.js) y «Elegir hechizos del catálogo», la ventana
      de hechizos del editor de personajes (creation/sptab.js); cada reino pasa el hechizo a un poder con sus reglas. */
+import { imgVd } from '../imagenvd.js';
 import { ABBR, ARTS_F, ARTS_T, h } from '../base.js';
 import { ABIL_CATS, ABIL_STD, CAT_OF, tkey } from './state.js';
 import { cell, datalist, inp, sel, toast } from './core.js';
@@ -257,7 +258,7 @@ export function bloqueVD(o) {
     const eff = named ? efectoVD(x, clase) : '';
     const row = h('div', { class: 'lrow vd' + (kind || huecos.length ? '' : ' noobj') }, [
       h('label', { class: 'cell vd-t', 'data-l': 'Tipo' }, tipoSel),
-      h('div', { class: 'cell vd-n', 'data-l': clase === 'virtud' ? 'Virtud' : 'Defecto' }, [nameSel, otra]),
+      h('div', { class: 'cell vd-n', 'data-l': clase === 'virtud' ? 'Virtud' : 'Defecto' }, [named ? h('div', { class: 'vd-sel' }, [imgVd(x, clase), nameSel]) : nameSel, otra]),
       objCell,
       h('label', { class: 'cell vd-v', 'data-l': 'Valor' }, valSel),
       h('label', { class: 'cell vd-nota', 'data-l': 'Nota' }, notaIn),

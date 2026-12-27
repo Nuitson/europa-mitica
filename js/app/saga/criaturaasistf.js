@@ -2,6 +2,7 @@
    Poder y Virtudes, Simulaciones, Poderes y Toques finales. La ventana, la comprobación y los controles los pone criaturaasist.js (ctx);
    las reglas están en criaturareglaf.js, los textos del libro en criaturadatosf.js y el selector de Virtudes y Defectos del compendio
    (los «del libro básico» y los demás), en criaturaelige.js. */
+import { imgSer } from '../imagenvd.js';
 import { apaga, ARTS_F, h } from '../base.js';
 import { CHARS } from './state.js';
 import { field, sel, toast } from './core.js';
@@ -84,7 +85,7 @@ export function reinoF(ctx) {
         const op = F.OPCION_F[x.k] ? (F.OPCION_F[x.k] === 'arma' && cr.armas.length ? sel([['', 'Arma natural…']].concat(cr.armas.map(a => [a, a])), x.o || '', v => { x.o = v; marca(); }, { 'aria-label': 'Arma de ' + x.k })
           : texto(() => x.o, v => { x.o = v; }, F.OPCION_F[x.k] === 'arma' ? 'arma (elígelas en Toques finales)' : F.OPCION_F[x.k], 14)) : null;
         const may = d.v === 'Mm' ? h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!x.M, onchange: ev => { x.M = ev.target.checked; marca(); } }), ' Mayor']) : null;
-        return h('div', { class: 'rep-row' }, [h('span', { text: x.k + ' (' + VALOR_TXT(d) + ')' }), op, may,
+        return h('div', { class: 'rep-row' }, [h('span', { class: 'con-dib' }, [imgSer({ n: x.k }, d.d === 'D' ? 'defecto' : 'virtud', 'hada'), h('span', { text: x.k + ' (' + VALOR_TXT(d) + ')' })]), op, may,
           h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + x.k, onclick: () => { cr.vf.splice(i, 1); sucio(); dibElegidas(); refresca(); } }, '×')].filter(Boolean));
       }).filter(Boolean);
       elegidas.replaceChildren(...(l.length ? l : [nota('Todavía ninguna de la lista: elígelas abajo.')]));
@@ -95,7 +96,7 @@ export function reinoF(ctx) {
         const add = h('button', { type: 'button', class: 'btn ghost' }, 'Añadir');
         add.addEventListener('click', () => { cr.vf.push({ k: d.n, o: '', M: false }); sucio(); dibElegidas(); refresca(); });
         registra(() => { apaga(add, !F.REPETIBLES_F.includes(d.n) && cr.vf.some(x => x.k === d.n) ? 'Ya la tiene y no se puede repetir.' : ''); });
-        return h('details', null, [h('summary', null, d.n + ' (' + VALOR_TXT(d) + ')'), ...parrafos(d.t), h('div', { class: 'actions' }, [add])]);
+        return h('details', null, [h('summary', { class: 'con-dib' }, [imgSer(d, d.d === 'D' ? 'defecto' : 'virtud', 'hada'), d.n + ' (' + VALOR_TXT(d) + ')']), ...parrafos(d.t), h('div', { class: 'actions' }, [add])]);
       })]);
     const gratisSel = () => sel([['', 'Elige la Virtud gratuita…']].concat(ctx.K().lista.filter(x => x.d === 'V').map(x => [x.n, x.n])), cr.gratisMagus || '', v => { cr.gratisMagus = v; marca(); }, { 'aria-label': 'Virtud gratuita del magus' });
     const gratisCaja = h('div');

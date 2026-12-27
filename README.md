@@ -104,6 +104,8 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   creation/generos.js   las virtudes y defectos en femenino (el neutro, en -e, sale de ahí), según el género de la ficha
   master.js             la pantalla del máster (miembros de la saga, de quién es cada personaje, copias de seguridad)
   info.js               descripciones al pulsar un hechizo, una virtud o un defecto
+  imagenvd.js           la imagen de cada Virtud y Defecto de personaje: un dibujo de lo que trata (img/vd/*.svg y algunos de img/vt), elegido a mano para cada uno del compendio, con el marco de su clase (dorado, Virtud; rojo, Defecto); los propios de la saga, el de su tipo. Una Virtud nueva del compendio se escribe en el tema que le toque. Los animales y los seres mágicos, feéricos e infernales (Virtudes, Defectos, Cualidades e Inferioridades) tienen su propia lista (SERES)
+  saga/iconosvd.js      pone ese dibujo, en pequeño, delante del nombre de cada Virtud y Defecto en cualquier pantalla y texto, mirando lo que se dibuja; un nombre que también es otra cosa («Aprendiz», «El Don») solo donde seguro que es la Virtud
   guias.js              las guías de hechizos como datos (efecto, nivel, texto por Técnica y Forma), magnitudes, etiquetas
   generador.js          el generador de hechizos y la ayuda rápida de las guías (también diseña los poderes de las criaturas)
   generadormagia.js     los generadores de cada magia no hermética: maleficio (Método × Poder infernal, alcances infernales y Ars Goetia), milagro (Método santo × Poder, alcances santos, +4 magnitudes por Año, Límite o permanente) y rito feérico; se abren desde sus guías y desde la ficha con «Diseñar maleficio» y «Diseñar milagro» (con «Usar este nivel»)

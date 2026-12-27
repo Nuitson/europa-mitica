@@ -5,6 +5,7 @@ import { archivoDe, CASAS, CAT_OF, catLengua, catOficio, KEYP, S, SEASONS, tkey 
 import { dbWrite, localPut, stamp } from './core.js';
 import { AFIN_POR, magiaFx, vdEffects, vdLabel, vdNest } from '../creation/rules.js';
 import { spellCat, vdInfo } from '../info.js';
+import { imgVd } from '../imagenvd.js';
 import { castCar, homebrewOn } from './homebrew.js';
 import { reglaOf } from './reglasoficiales.js';
 import { route } from '../main.js';
@@ -217,7 +218,7 @@ function formaButtons(id, pj) {
 function vdCards(list, clase, g, depth) {
   const L = (Array.isArray(list) ? list : []).filter(x => x && String(x.n || '').trim());
   return h('ul', { class: 'm-vd' }, L.map(x => h('li', depth && depth(x) ? { class: 'sub', style: '--depth:' + Math.min(depth(x), 3) } : null, [
-    h('div', { class: 'm-vd-h' }, [clase ? h('button', { type: 'button', class: 'info-btn', onclick: () => vdInfo(x, typeof clase === 'function' ? clase(x) : clase, g) }, h('b', { text: vdLabel(x, g) })) : h('b', { text: vdLabel(x, g) }), h('span', { class: 'xt', text: [x.cat, x.valor].filter(Boolean).join(' · ') })]),
+    h('div', { class: 'm-vd-h' }, [clase ? imgVd(x, typeof clase === 'function' ? clase(x) : clase) : null, clase ? h('button', { type: 'button', class: 'info-btn', onclick: () => vdInfo(x, typeof clase === 'function' ? clase(x) : clase, g) }, h('b', { text: vdLabel(x, g) })) : h('b', { text: vdLabel(x, g) }), h('span', { class: 'xt', text: [x.cat, x.valor].filter(Boolean).join(' · ') })]),
     x.nota ? h('div', { class: 'm-vd-n', text: x.nota }) : null])));
 }
 /* one column of a character's virtues or flaws (col: 'virtud' or 'defecto') as cards, each with what it grants under it */

@@ -1,4 +1,5 @@
 /* Personajes y sus fichas; búsqueda y rutas de la saga. */
+import { imgVd } from '../imagenvd.js';
 import { hechosDe } from './actosregla.js';
 import { botonSobre } from './correspondencia.js';
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, load, R, scrollHint, signed, store } from '../base.js';
@@ -510,7 +511,7 @@ function sheetChars(pj, fa, c) {
 }
 /* a ledger: label (with an optional note) on the left, the figure —or a word, for Virtues and Flaws— on the right */
 function ledger(cls, rows) {
-  return h('ul', { class: 'sh-ledger ' + (cls || '') }, rows.map(r => h('li', { title: r.title || null }, [
+  return h('ul', { class: 'sh-ledger ' + (cls || '') }, rows.map(r => h('li', { title: r.title || null }, [r.img || null,
     h('span', null, [r.info ? h('button', { type: 'button', class: 'info-btn', onclick: r.info }, r.l) : r.l].concat(r.n ? [' ', h('small', { text: r.n })] : [], r.ctl ? [' ', r.ctl] : [])), ' ',
     r.v != null ? h('b', { class: numv(r.neg) ? 'neg' : null }, [r.v].concat(r.u ? [h('small', { text: ' ' + r.u })] : [])) : h('i', { class: 'sh-val', text: r.s || '' })])));
 }
@@ -646,9 +647,9 @@ function sheetVd(pj, id) {
   [['Virtudes', 'virtud', 'Ninguna.', 'sh-v'], ['Defectos', 'defecto', 'Ninguno.', 'sh-d']].forEach(([t, col, none, k]) => {
     // in an animal's shape, its own after the character's
     const L = tree[col], A = (fa ? (col === 'virtud' ? fa.virtudes : fa.defectos) || [] : []).filter(x => x && String(x.n || '').trim())
-      .map(x => ({ l: vdLabel(x, pj.genero), n: x.nota || '', s: delAnimal(fa), title: x.cat || null, info: () => vdInfo(x, col, pj.genero) }));
+      .map(x => ({ img: imgVd(x, col), l: vdLabel(x, pj.genero), n: x.nota || '', s: delAnimal(fa), title: x.cat || null, info: () => vdInfo(x, col, pj.genero) }));
     cols.appendChild(h('div', { class: 'sh-vdcol' }, [shHead(k, t),
-      L.length || A.length ? ledger('sh-vd', L.map(it => { const x = it.x; const det = String(x.detalle || '').trim(); return { l: vdSub(it) + vdLabel(x, pj.genero), n: det ? (det.length > 70 ? det.slice(0, 68) + '…' : det) : pideNota(x, it.clase) ? 'falta la nota' : '', s: String(x.valor || '').toLowerCase() + (it.clase !== col ? ' · ' + it.clase : '') + (REINO_POW_TXT[x.reino] ? ' · ' + REINO_POW_TXT[x.reino] : ''), title: [x.cat, x.nota].filter(Boolean).join(' — ') || null, info: () => vdInfo(x, it.clase, pj.genero, notaOpts(id, x, it.clase)) }; }).concat(A))
+      L.length || A.length ? ledger('sh-vd', L.map(it => { const x = it.x; const det = String(x.detalle || '').trim(); return { img: imgVd(x, it.clase), l: vdSub(it) + vdLabel(x, pj.genero), n: det ? (det.length > 70 ? det.slice(0, 68) + '…' : det) : pideNota(x, it.clase) ? 'falta la nota' : '', s: String(x.valor || '').toLowerCase() + (it.clase !== col ? ' · ' + it.clase : '') + (REINO_POW_TXT[x.reino] ? ' · ' + REINO_POW_TXT[x.reino] : ''), title: [x.cat, x.nota].filter(Boolean).join(' — ') || null, info: () => vdInfo(x, it.clase, pj.genero, notaOpts(id, x, it.clase)) }; }).concat(A))
         : h('p', { class: 'sh-aside', text: none })]));
   });
   sec.appendChild(cols);
@@ -1344,7 +1345,7 @@ function vdTabla(pj, id, l, col) {
     // (a sheet made from a template before they were written on it has only the name: the compendium says its kind and its value)
     const x = it.x, det = String(x.detalle || '').trim(), falta = pideNota(x, it.clase), e = x.cat && x.valor ? null : vdEntry(x, it.clase);
     return h('tr', { class: falta ? 'vd-falta' : null }, [
-      h('th', { scope: 'row', class: 'fcl' }, h('button', { type: 'button', class: 'info-btn', onclick: () => vdInfo(x, it.clase, pj.genero, notaOpts(id, x, it.clase)) }, vdSub(it) + vdLabel(x, pj.genero))),
+      h('th', { scope: 'row', class: 'fcl' }, [imgVd(x, it.clase), h('button', { type: 'button', class: 'info-btn', onclick: () => vdInfo(x, it.clase, pj.genero, notaOpts(id, x, it.clase)) }, vdSub(it) + vdLabel(x, pj.genero))]),
       h('td', { text: (x.cat || (e && e.cat) || '') + (REINO_POW_TXT[x.reino] ? ', ' + REINO_POW_TXT[x.reino] : '') + (it.clase !== col ? ' (' + it.clase + ')' : '') }),
       h('td', { text: String(x.valor || (e && e.valor) || '') }),
       h('td', { class: 'vd-det' }, [det ? h('span', { text: det }) : falta ? h('span', { class: 'vd-falta-t', text: 'Falta la nota: esta pide que digas cuál.' }) : null,

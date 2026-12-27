@@ -6,6 +6,7 @@ import { S, tkey } from './saga/state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './saga/core.js';
 import { auraNow, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, entriesOf, estadoFisico, isRitual, magiaAura, spellTotal, domLvl, domXp } from './saga/rules.js';
 import { etqChips, vdEntry, vdLabel } from './creation/rules.js';
+import { imgSer, imgVd } from './imagenvd.js';
 import { hbGroup, hbSpells, hbSpellSig } from './saga/homebrew.js';
 import { openGuiaRapida, openGenerador } from './generador.js';
 import { ETQ, ETQ_TODAS, etiquetas } from './guias.js';
@@ -362,7 +363,7 @@ function vdInfo(x, clase, g, opts) {
   const e = vdEntry(x, clase);
   const body = [];
   const det = String(x.detalle || '').trim();
-  const head = h('div', { class: 'info-head' }, [h('span', { class: 'info-lv', text: [clase === 'defecto' ? 'Defecto' : 'Virtud', String(x.valor || (e && e.valor) || '').toLowerCase()].filter(Boolean).join(' ') }),
+  const head = h('div', { class: 'info-head' }, [(x.ser ? imgSer : imgVd)(x, clase), h('span', { class: 'info-lv', text: [clase === 'defecto' ? 'Defecto' : 'Virtud', String(x.valor || (e && e.valor) || '').toLowerCase()].filter(Boolean).join(' ') }),
     (x.cat || (e && e.cat)) ? h('span', { class: 'info-rdt', text: x.cat || e.cat }) : null]);
   body.push(head);
   // what it does (Mejora combate, Mejora magia…)

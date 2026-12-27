@@ -11,6 +11,7 @@
      Teoría Mágica − 3) y el narrador tira Percepción + Teoría Mágica contra 3 × el Perfeccionamiento original: si falla, Predecesor;
      si pifia, además Deficiencia Oculta. */
 import { tarjetaCuenta } from './tarjetaavance.js';
+import { dibujoVd } from './labmenus.js';
 import { h } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, field, inp, localPut, sel, stamp } from './core.js';
@@ -104,8 +105,8 @@ function mejoraBox(d, pj, pjId, origId, c) {
     const quitaSel = sel([['', '— Quitar un Defecto o una Virtud —']].concat(quitables.map(x => { const v = D.vd.find(z => z.n === x.n) || {}; return [x.n, x.n + ' (' + (v.clase || '') + ' ' + (v.valor || '').toLowerCase() + ', ' + ESTACIONES(v) + (ESTACIONES(v) === 1 ? ' estación)' : ' estaciones)')]; })), '', v => { if (v) { m.quita.push({ n: v, hecha: hecha('quita', v, D) }); draw(); } }, { 'aria-label': 'Quitar un Defecto o una Virtud' });
     kids.push(h('div', { class: 'fld-row' }, [field('Virtud', ponSel), field('Defecto', quitaSel)]));
     const lista = [].concat(m.pon.map((x, i) => ['pon', x, i]), m.quita.map((x, i) => ['quita', x, i]));
-    if (lista.length) kids.push(h('ul', { class: 'mej-l' }, lista.map(([op, x, i]) => h('li', null, [(op === 'pon' ? 'Instala ' : 'Quita ') + x.n + (x.hecha ? '' : ': primera de dos estaciones (se termina en la siguiente de mejora)') + '. ',
-      h('button', { type: 'button', class: 'lnk', onclick: () => { m[op].splice(i, 1); draw(); } }, 'Quitar de la lista')]))));
+    if (lista.length) kids.push(h('ul', { class: 'mej-l' }, lista.map(([op, x, i]) => h('li', { class: 'con-dibli' + ((D.vd.find(v => v.n === x.n) || {}).clase === 'Defecto' ? ' def' : '') }, [dibujoVd(x.n), (op === 'pon' ? 'Instala ' : 'Quita ') + x.n + (x.hecha ? '' : ': primera de dos estaciones (se termina en la siguiente de mejora)') + '. ',
+      h('button', { type: 'button', class: 'lnk', onclick: () => { m[op].splice(i, 1); draw(); } }, 'Quitar de la lista')].filter(Boolean)))));
     // las tiradas
     const tirada = (k, etiqueta, mod, fd) => {
       const t = m[k] = m[k] || {};

@@ -3,6 +3,7 @@
    Combate, y Habilidades y toques finales. Los animales no se compran con puntos: sus Características son las de su nicho y sus
    Cualidades las de su especie; la página calcula lo que sale de ellas (Características finales, Habilidades, Protección, Aguante,
    Fatiga, heridas y ataques con sus armas naturales) y avisa de lo que no cuadra. Las reglas están en bestiarioregla.js. */
+import { imgSer } from '../imagenvd.js';
 import { h } from '../base.js';
 import { CHARS } from './state.js';
 import { field } from './core.js';
@@ -116,8 +117,8 @@ export function reinoA(ctx) {
   function pCualidades() {
     const caja = h('div', { class: 'fld-row', style: 'flex-wrap:wrap' });
     G.CUALIDADES.forEach(q => {
-      if (q.rep) caja.appendChild(h('label', { class: 'fh', title: q.t }, [q.n + ' ', numero(() => vecesDe(q.n), v => { ponVeces(q.n, Math.max(0, Math.min(5, Math.trunc(nv(v))))); }, q.n, 3.5, { min: '0', max: '5' })]));
-      else caja.appendChild(h('label', { class: 'fh', title: q.t }, [h('input', { type: 'checkbox', checked: vecesDe(q.n) ? true : null, onchange: ev => ponVeces(q.n, ev.target.checked ? 1 : 0) }), ' ' + q.n]));
+      if (q.rep) caja.appendChild(h('label', { class: 'fh con-dib', title: q.t }, [imgSer(q, 'cualidad'), q.n + ' ', numero(() => vecesDe(q.n), v => { ponVeces(q.n, Math.max(0, Math.min(5, Math.trunc(nv(v))))); }, q.n, 3.5, { min: '0', max: '5' })]));
+      else caja.appendChild(h('label', { class: 'fh con-dib', title: q.t }, [h('input', { type: 'checkbox', checked: vecesDe(q.n) ? true : null, onchange: ev => ponVeces(q.n, ev.target.checked ? 1 : 0) }), imgSer(q, 'cualidad'), ' ' + q.n]));
     });
     return h('div', null, [
       ...parrafos(G.LIBRO.cualidades),
@@ -125,7 +126,7 @@ export function reinoA(ctx) {
         vivo(K => {
           const l = Object.keys(K.veces);
           if (!l.length) return nota('Sin Cualidades: elige las de su especie.');
-          return h('ul', { class: 'ef-list' }, l.map(n => h('li', null, [h('b', { text: n + (K.veces[n] > 1 ? ' ×' + K.veces[n] : '') + ': ' }), G.CUALIDAD(n).t])));
+          return h('ul', { class: 'ef-list' }, l.map(n => h('li', { class: 'con-dibli' }, [imgSer({ n: n }, 'cualidad'), h('b', { text: n + (K.veces[n] > 1 ? ' ×' + K.veces[n] : '') + ': ' }), G.CUALIDAD(n).t])));
         }, 'div')]),
       bloque('Virtudes y Defectos de su especie', [...parrafos(G.LIBRO.virtudesAnimales), nota(AYUDA_VD),
         ...bloqueVD({ lista: cr.vd, cambio: marca, pj: () => comoPj(cr), balance: balanceVD }),

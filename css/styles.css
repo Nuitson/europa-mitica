@@ -3600,6 +3600,31 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 .cov-i summary:has(.img-vt) { align-items: center; }
 .vdt-h:has(.img-vt) { align-items: center; }
 .vdt-h .img-vt { width: 40px; height: 40px; }
+/* la de cada Virtud y Defecto de personaje (imagenvd.js) */
+.vdt-h .img-vd { width: 44px; height: 44px; }
+.sh-ledger .img-vd, .m-vd-h .img-vd { width: 30px; height: 30px; border-width: 1.5px; }
+.sh-ledger li:has(> .img-vd) { gap: 10px; padding: 5px 0; align-items: center; }
+.m-vd-h:has(.img-vd) { align-items: center; }
+.info-head .img-vd { width: 60px; height: 60px; }
+.info-head:has(.img-vd) { align-items: center; }
+.vd-tabla .img-vd, td .img-vd { display: inline-block; vertical-align: middle; width: 32px; height: 32px; margin-right: 9px; border-width: 1.5px; }
+td > .img-vd { float: left; margin-bottom: 4px; }
+.vd-sel { display: flex; align-items: center; gap: 8px; }
+.vd-sel > select { flex: 1 1 auto; min-width: 0; }
+/* el pequeño, delante del nombre de una Virtud o un Defecto en cualquier texto (saga/iconosvd.js) */
+.img-mini.img-vd.vd-ico { display: inline-block; float: none; width: 1.5em; height: 1.5em; margin: 0 .35em 0 0; border-width: 1.5px; border-radius: 5px; vertical-align: -.38em; }
+/* con-dib: el dibujo delante de un rótulo (las Cualidades de las criaturas); con-dibli: a la izquierda de un párrafo de lista */
+.con-dib { display: inline-flex; align-items: center; gap: 7px; }
+.rep-row:has(.con-dib) { margin: 4px 0; }
+summary.con-dib { display: list-item; padding: 3px 0; }
+summary.con-dib .img-vd { display: inline-block; vertical-align: middle; margin-right: 9px; }
+.con-dib .img-vd, .con-dibli > .img-vd { width: 34px; height: 34px; border-width: 1.5px; }
+.con-dibli { display: flow-root; list-style: none; margin-bottom: 6px; }
+.con-dibli > .img-vd { float: left; margin: 2px 9px 2px 0; }
+.con-dibli > .labt-ico { float: left; margin: 0 9px 2px 0; }
+.lab-vd-l .labt-ico, .con-dibli > .labt-ico { width: 38px; height: 38px; border: 2px solid var(--gold); }
+.lab-vd-l .def .labt-ico, .con-dibli.def > .labt-ico { border-color: #b24a35; }
+.lab-vd-l li:has(> .labt-ico) { align-items: center; }
 /* the line of the Aegis in «Hechizos permanentes»: its level is written in it */
 .perm-aegis input.rp-pts { width: 100%; }
 .perm-aegis .rp-lig { font-weight: 600; }

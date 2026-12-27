@@ -7,6 +7,7 @@ import { h } from '../base.js';
 import { tkey } from './state.js';
 import { vdEntry, vdNormalize } from '../creation/rules.js';
 import { vdInfo } from '../info.js';
+import { imgSer } from '../imagenvd.js';
 import { CUALIDADES } from './bestiarioregla.js';
 import { CUALIDADES_M, ESTATUS_M, TIPOS_M } from './criaturadatos.js';
 import { VD_F } from './criaturadatosf.js';
@@ -123,20 +124,20 @@ const etiqueta = o => o.n + (o.veces > 1 ? ' ×' + o.veces : '') + (o.detalle ? 
 function filaVD(o, clase) {
   const x = vdNormalize({ n: o.n }), e = vdEntry(Object.assign(x, o.valor ? { valor: o.valor } : {}), clase);
   const otro = !e && (VD_F_DE.get(tkey(o.n)) || ESTATUS_DE.get(tkey(o.n)));
-  const nombre = e ? h('button', { type: 'button', class: 'info-btn', onclick: () => vdInfo(Object.assign({}, x, { detalle: o.detalle || '' }), clase) }, h('b', { text: etiqueta(o) })) : h('b', { text: etiqueta(o) });
-  return h('li', null, [h('div', { class: 'm-vd-h' }, [nombre, e && e.valor ? h('span', { class: 'm-vd-t', text: e.valor }) : null].filter(Boolean)), o.nota ? h('div', { class: 'm-vd-n', text: o.nota }) : null,
+  const nombre = e ? h('button', { type: 'button', class: 'info-btn', onclick: () => vdInfo(Object.assign({}, x, { detalle: o.detalle || '', ser: true }), clase) }, h('b', { text: etiqueta(o) })) : h('b', { text: etiqueta(o) });
+  return h('li', null, [h('div', { class: 'm-vd-h' }, [imgSer({ n: o.n }, clase, VD_F_DE.get(tkey(o.n)) ? 'hada' : otro ? 'gente' : '', e), nombre, e && e.valor ? h('span', { class: 'm-vd-t', text: e.valor }) : null].filter(Boolean)), o.nota ? h('div', { class: 'm-vd-n', text: o.nota }) : null,
     otro && otro.t ? h('details', { class: 'm-vd-n' }, [h('summary', null, 'Qué hace'), h('p', { text: otro.t })]) : null].filter(Boolean));
 }
-function filaCual(o) {
+function filaCual(o, clase) {
   const k = cualDe(o.n);
-  return h('li', null, [h('div', { class: 'm-vd-h' }, h('b', { text: etiqueta(o) })), o.nota ? h('div', { class: 'm-vd-n', text: o.nota }) : null,
+  return h('li', null, [h('div', { class: 'm-vd-h' }, [imgSer({ n: o.n }, clase, 'huella'), h('b', { text: etiqueta(o) })]), o.nota ? h('div', { class: 'm-vd-n', text: o.nota }) : null,
     k && k.t ? h('details', { class: 'm-vd-n' }, [h('summary', null, 'Qué hace'), h('p', { text: k.t })]) : null].filter(Boolean));
 }
 function pjCriaturaVirtudes(content, pj) {
   const x = vdCriatura(pj.criatura || {});
   const grupo = (t, l, fila) => [h('h3', { text: t }), l.length ? h('ul', { class: 'm-vd' }, l.map(fila)) : h('p', { class: 'note', text: 'Ninguna.' })];
   content.append(...grupo('Virtudes', x.virtudes, o => filaVD(o, 'virtud')), ...grupo('Defectos', x.defectos, o => filaVD(o, 'defecto')));
-  if (x.cualidades.length || x.inferioridades.length) content.append(...grupo('Cualidades', x.cualidades, filaCual), ...grupo('Inferioridades', x.inferioridades, filaCual));
+  if (x.cualidades.length || x.inferioridades.length) content.append(...grupo('Cualidades', x.cualidades, o => filaCual(o, 'cualidad')), ...grupo('Inferioridades', x.inferioridades, o => filaCual(o, 'inferioridad')));
   if (x.otros.length) content.append(h('h3', { text: 'Más del libro' }), ...x.otros.map(([l, t]) => h('p', null, [h('b', { text: l + ': ' }), t])));
   content.appendChild(h('p', { class: 'fh', text: 'Sacadas de «Cualidades, Virtudes y Defectos» de su ficha: para cambiarlas, edita la criatura. Las cifras del libro ya las llevan puestas.' }));
 }

@@ -1,4 +1,5 @@
 /* El editor de personajes. */
+import { imgVd } from '../imagenvd.js';
 import { ARTS, ARTS_F, ARTS_T, artVar, avisaEmbed, cancelaEmbed, fmt, h, load, norm, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
 import { conAvances } from '../saga/avances.js';
@@ -583,7 +584,7 @@ function viewEditor(id, override, opts) {
     if (detBtn) detBtn.addEventListener('click', () => { detBox.hidden = !detBox.hidden; detBtn.setAttribute('aria-expanded', String(!detBox.hidden)); if (!detBox.hidden) detTa.focus(); });
     const row = h('div', { class: 'lrow vd' + (locked ? ' locked' : '') + (kind || slots.length || sobHab ? '' : ' noobj') }, [
       h('label', { class: 'cell vd-t', 'data-l': 'Tipo' }, tipoSel),
-      h('div', { class: 'cell vd-n', 'data-l': clase === 'virtud' ? 'Virtud' : 'Defecto' }, [nameSel, other, evoBtn, lost, porCtl, detBtn]),
+      h('div', { class: 'cell vd-n', 'data-l': clase === 'virtud' ? 'Virtud' : 'Defecto' }, [named ? h('div', { class: 'vd-sel' }, [imgVd(x, clase), nameSel]) : nameSel, other, evoBtn, lost, porCtl, detBtn]),
       objCell,
       h('label', { class: 'cell vd-v', 'data-l': 'Valor' }, valSel),
       h('label', { class: 'cell vd-nota', 'data-l': 'Nota' }, notaIn),
