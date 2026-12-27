@@ -49,6 +49,8 @@ td.t, th.t { width: 34mm; }
 .cal ul { margin: .5mm 0 0; padding-left: 4mm; font-size: 9.5pt; }
 .plano { display: flex; align-items: center; justify-content: center; height: 105mm; margin-bottom: 2.5mm; border: .5pt solid #9b8a6f; }
 .plano img { width: 100%; height: 100%; object-fit: contain; }
+.plano svg { flex: 1 1 0; min-width: 0; height: 100%; }
+.plano ol { flex: 0 0 78mm; box-sizing: border-box; max-height: 100%; margin: 0; padding: 0 1mm 0 6mm; columns: 2; column-gap: 6mm; font-size: 7.5pt; line-height: 1.25; }
 .nota { margin: 0 0 2mm; font-size: 8.5pt; font-style: italic; color: #5e4f42; }`;
 const FUENTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
   + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Quintessential&display=swap">';
@@ -231,9 +233,10 @@ async function hojasLab(pjId) {
     + '<div class="cols"><div>' + tabla([['Especializaciones'], ['Puntos', 'n'], ['Notas']], esp, 6) + '</div><div>' + tabla([['Rasgos de Personalidad'], ['Puntos', 'n'], ['Notas']], rasgos, 6) + '</div></div>'
     + tabla([['Distintivos'], ['Especialización', 't'], ['Bono', 'n'], ['Notas (Localización, descripción...)']], dist, 3)
     + '<div class="kvs">' + kv('Foco', (lab && lab.foco) || '', 'ancho') + '</div>';
-  const src = lab && L.planoSrc(lab);
+  // the plan uploaded or, without one, the scheme drawn from what the laboratory has
+  const src = lab && L.planoSrc(lab), esq = src ? null : (await import('./labplano.js')).modeloLab(lab, D, sc);
   const p2 = tabla([['Cámaras del Sanctum'], ['Superficie', 'm'], ['Descripción']], (sc.camaras || []).map(x => [x.n, x.sup, x.d]), 6)
-    + h2('Plano del Laboratorio') + '<div class="plano">' + (src ? '<img src="' + esc(src) + '" alt="Plano del laboratorio">' : '') + '</div>'
+    + h2('Plano del Laboratorio') + '<div class="plano">' + (src ? '<img src="' + esc(src) + '" alt="Plano del laboratorio">' : esq.svg + '<ol>' + esq.leyenda.map(x => '<li>' + esc(x.nom) + '</li>').join('') + '</ol>') + '</div>'
     + tabla([['Objetos Mágicos'], ['Efecto', 't'], ['Artes', 'n'], ['Nv.', 'n'], ['A/D/O', 'n'], ['Usos', 'n'], ['Beneficios/Descripción']],
       ((lab && lab.obj) || []).filter(x => x && x.n).map(x => [x.n, [x.vd ? 'Da ' + x.vd : '', L.modsTxt(x.car), L.modsTxt(x.esp), x.tipo === 'hechizo' ? (x.pena === 'Seguridad' ? '−1 Seguridad' : '+1 Informidad') : ''].filter(Boolean).join('; '),
         x.artes || '', x.nivel ? String(x.nivel) : '', '', '', [x.tipo === 'ritual' ? 'Hechizo Ritual' : x.tipo === 'hechizo' ? 'Hechizo no Ritual' : '', x.nota].filter(Boolean).join('; ')]), 8);

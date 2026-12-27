@@ -161,17 +161,19 @@ function cancelaEmbed() {
   return true;
 }
 /* tooltip of the charts: every element with data-tip (an HTML text, already escaped) inside box shows it, next to the pointer, when it is
-   over it (or it has the focus, or it is touched); the box is made the reference of its position */
-function tipOn(box) {
+   over it (or it has the focus, or it is touched); the box is made the reference of its position. op: { clase: a class of its own;
+   bajo: under the pointer when it does not fit over it (a long text) } */
+function tipOn(box, op) {
   if (!box.style.position) box.style.position = 'relative';
   const tip = document.createElement('div');
-  tip.className = 'g-tip'; tip.setAttribute('role', 'status'); tip.hidden = true;
+  tip.className = 'g-tip' + (op && op.clase ? ' ' + op.clase : ''); tip.setAttribute('role', 'status'); tip.hidden = true;
   box.appendChild(tip);
   const pon = (el, x, y) => {
     const r = box.getBoundingClientRect();
     tip.innerHTML = el.getAttribute('data-tip'); tip.hidden = false;
     tip.style.left = Math.min(Math.max(0, x - r.left + 12), Math.max(0, r.width - tip.offsetWidth)) + 'px';
-    tip.style.top = Math.max(0, y - r.top - tip.offsetHeight - 8) + 'px';
+    const alto = y - r.top - tip.offsetHeight - 8, cabe = alto >= 0 && y - tip.offsetHeight - 8 >= 0;
+    tip.style.top = (cabe || !(op && op.bajo) ? Math.max(0, alto) : y - r.top + 20) + 'px';
   };
   const mueve = ev => { const el = ev.target.closest && ev.target.closest('[data-tip]'); if (el && box.contains(el)) pon(el, ev.clientX, ev.clientY); else tip.hidden = true; };
   box.addEventListener('pointerover', mueve); box.addEventListener('pointermove', mueve); box.addEventListener('pointerleave', () => { tip.hidden = true; });

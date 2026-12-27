@@ -24,6 +24,7 @@ import { LAB_COMUNES, LAB_DISPOSICION, LAB_EJ_OBJ, LAB_ESTANDAR, LAB_HECHIZOS, L
 import { anotaInformidad } from './informidad.js';
 import { ampliable, campoImg, conFoto, guardaFoto, guardaImagen, miniatura } from './imagenes.js';
 import { autoGuardado, restaura } from './autoguardado.js';
+import { esquemaLab } from './labplano.js';
 
 let LD = null, LD_P = null;
 /* las reglas del libro: se piden la primera vez que hacen falta; al llegar, se vuelve a pintar */
@@ -215,6 +216,14 @@ function planoField(d, p) {
     h('span', { class: 'fh', text: 'Una imagen (JPG o PNG) del plano o un boceto. Se reduce a ' + PLANO_MAX + ' píxeles, se guarda con la saga y sale en la hoja de laboratorio para imprimir.' })]);
 }
 
+/* el esquema de la planta, con lo que el laboratorio tiene (labplano.js); sin laboratorio, el estándar */
+function esquemaSec(content, lab, D, pj) {
+  if (!D) return;
+  const e = esquemaLab();
+  e.update({ lab: lab, D: D, sc: pj && pj.sanctum });
+  content.append(h('h3', { text: lab ? 'Esquema del laboratorio' : 'Esquema de un laboratorio estándar' }), e.el);
+}
+
 /* ---------- la pestaña «Laboratorio» de la ficha */
 function pjLab(content, id, pj) {
   const D = labData(), lab = labDe(id), mio = canWrite();
@@ -230,6 +239,7 @@ function pjLab(content, id, pj) {
     content.appendChild(h('p', { class: 'note', text: (pj.nombre || 'Este magus') + ' no tiene laboratorio asignado: sus Totales de Laboratorio son los de uno estándar (todo a 0). ' +
       (mio ? 'Crea uno a su medida o elige uno de la alianza o de los ejemplos del libro.' : '') }));
     content.appendChild(h('p', { class: 'fh', text: 'Las reglas son las de Alianzas, sección 9 (Laboratorio).' }));
+    esquemaSec(content, null, D, pj);
     sanctumSec(content, id, pj);
     content.appendChild(labTextos());
     return;
@@ -241,6 +251,7 @@ function pjLab(content, id, pj) {
   if (lab.ejemplo) content.appendChild(h('p', { class: 'fh', text: 'Copiado del laboratorio de ejemplo «' + lab.ejemplo + '» de Alianzas.' }));
   content.appendChild(R.stats({ items: (D ? D.car : Object.keys(car)).map(k => ({ l: k, v: k === 'Tamaño' && c.puntos && c.puntos.ocupado !== numv(lab.tam) ? fmt(numv(car[k])) + ' (' + fmt(c.puntos.ocupado) + ')' : fmt(numv(car[k])) })) }));
   if (c.puntos) content.appendChild(h('p', { class: 'fh', text: 'Virtudes ' + c.puntos.virtudes + ' − Defectos ' + c.puntos.defectos + ' = ' + c.puntos.neto + ' puntos, de ' + c.puntos.limite + ' que caben (Tamaño + Perfeccionamiento). Entre paréntesis, el Tamaño ocupado.' }));
+  esquemaSec(content, lab, D, pj);
   // lo que hace en sus totales
   const efectos = [];
   if (numv(car['Calidad General'])) efectos.push('Calidad General ' + fmt(numv(car['Calidad General'])) + ' a todos sus Totales de Laboratorio (no al enseñar ni al escribir).');
@@ -408,7 +419,12 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
     return h('div', { class: 'lab-ej-obj' }, [h('p', null, [h('b', { text: e.n + '. ' }), document.createTextNode(e.txt)]), h('p', { class: 'fh', text: e.dis }), h('div', { class: 'lab-add' }, bt)]);
   })).concat([h('h4', { text: 'Objetos mágicos' })], LAB_OBJETOS.map(t => h('p', { class: 'fh', text: t })), [h('h4', { text: 'Objetos comunes' })], LAB_COMUNES.map(t => h('p', { class: 'fh', text: t })),
     [h('h4', { text: 'Hechizos' })], LAB_HECHIZOS.map(t => h('p', { class: 'fh', text: t }))));
+  // the plan, drawn again a moment after the last change (d: what is in the editor)
+  const esq = esquemaLab();
+  let tEsq = 0;
+  const pintaEsq = () => esq.update({ lab: d, D: D, sc: pj.sanctum });
   function drawRes() {
+    clearTimeout(tEsq); tEsq = setTimeout(pintaEsq, tEsq ? 250 : 0);
     res.innerHTML = '';
     const c = labCalc(d, D);
     res.appendChild(R.stats({ items: D.car.map(k => ({ l: k, v: fmt(c.car[k]) })) }));
@@ -467,7 +483,7 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
     field('Rasgos de personalidad', inp(d.rasgos, v => { d.rasgos = v; }, { placeholder: 'Con Informidad, uno o más: Extravagante +1…' })),
     field('Distintivos y foco', inp(d.foco, v => { d.foco = v; }, { placeholder: 'Un gran caldero de cobre en el centro…' })),
     field('Descripción', h('textarea', { rows: 4, oninput: ev => { d.desc = ev.target.value; } }, d.desc || '')), campoImg(d, 'laboratorio', 'Imagen del laboratorio'), planoField(d, plano),
-    h('h3', { class: 'lab-sub', text: 'Cómo queda' }), res];
+    h('h3', { class: 'lab-sub', text: 'Cómo queda' }), res, esq.el];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   // one that exists (not a copy of another) saves each change as it is made (autoguardado.js); a new one is made with «Guardar»
   const editar = !!ex && !base;

@@ -1278,6 +1278,29 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .lab-aj-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px 12px; margin: 6px 0; }
 .lab-sub { margin: 16px 0 6px; }
 .lab-res { display: flex; flex-direction: column; gap: 8px; }
+/* el esquema del laboratorio (labplano.js): un pergamino con sus colores, también con el tema oscuro, y la leyenda debajo */
+.lp { display: flex; flex-direction: column; gap: 10px; }
+.lp-plano { border: 1px solid #b48f5f; border-radius: 10px; padding: 10px; background: radial-gradient(circle at 50% 45%, #ecd9b6, #d9bd90 75%, #c9a874); }
+.lp-svg { display: block; width: 100%; height: auto; max-height: min(86vh, 860px); margin: 0 auto; }
+.lp-svg .lp-e { cursor: help; transition: filter .12s; }
+.lp-svg .lp-e.on { filter: brightness(1.12) drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #d2a63c); }
+.lp-ley { columns: 210px; column-gap: 24px; }
+.lp-g { margin: 0 0 10px; }
+.lp-g h4 { margin: 0 0 3px; break-after: avoid; }
+.lp-g ul { list-style: none; margin: 0; padding: 0; }
+.lp-g li { break-inside: avoid; padding: 1px 6px; border-radius: 4px; font: 400 15.5px/1.35 var(--f-body); cursor: help; }
+.lp-g li b { display: inline-block; min-width: 1.5em; font-variant-numeric: lining-nums tabular-nums; }
+.lp-g li.on { background: var(--blood-soft); }
+.lp-g-vir li b { color: var(--gold); }
+.lp-g-def li b { color: var(--blood-ink); }
+.lp-g-mag li b { color: var(--lav-ink); }
+.g-tip.lp-tip { width: max-content; max-width: min(360px, 100%); box-sizing: border-box; padding: 9px 12px; white-space: normal; font: 400 14.5px/1.35 var(--f-body); }
+.lp-tip b, .lp-tip i, .lp-tip span { display: block; }
+.lp-tip b { font-size: 16.5px; }
+.lp-tip i { opacity: .8; }
+.lp-tip span { margin-top: 4px; }
+.lp-tip .lpt-e { font: 500 13px/1.35 var(--f-ui); }
+.lp-tip .lpt-t { opacity: .92; }
 .lab-res .warn { color: var(--blood-ink); margin: 0; }
 .lab-desc { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .lab-ch { list-style: none; margin: 0; padding: 0; }
