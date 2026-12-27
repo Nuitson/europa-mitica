@@ -3,7 +3,7 @@
    «Tiradas» en vivo (saga/registrotiradas.js) y, del máster, «Máster» (tirar oculto, empezar combate, qué sale en pantalla).
    El combate compartido (saga/mesacombate.js) ocupa el sitio de la escena. El botón del ojo deja la pantalla limpia para la
    tele. En el móvil, la escena arriba y las pestañas debajo. Lo usa saga/presentacion.js; avisoPartida() pinta en el resto de
-   la saga el «Partida en curso · Entrar». */
+   la saga el «Partida en curso · Entrar», que abre la partida en una ventana aparte. */
 import { h } from '../base.js';
 import { CHARS, S } from './state.js';
 import { calc, canCeremony, canWrite, castAura, ceremonialOn, entriesOf, esMio, estadoFisico, focoOn, habLevel, HER, isRitual, numv, pjCar, saveHurt, sgn, spellTotal } from './rules.js';
@@ -25,7 +25,14 @@ export function avisoPartida() {
   const e = (S.estado && S.estado.enCurso) || null;
   if (!e || !e.par || (window.EM_WEB && window.EM_WEB.guest)) { if (a) a.remove(); return; }
   const n = (S.par && S.par[e.par] && S.par[e.par].n) || e.n || '';
-  if (!a) { a = h('a', { id: 'em-aviso-partida', class: 'ms-aviso', href: '#presentacion' }); document.body.appendChild(a); }
+  if (!a) {
+    // in a window of its own: the page stays where it was (with the windows blocked, the link opens a tab)
+    a = h('a', { id: 'em-aviso-partida', class: 'ms-aviso', href: '#presentacion', target: 'em-presentacion', rel: 'opener', onclick: ev => {
+      const w = window.open(location.href.split('#')[0] + '#presentacion', 'em-presentacion', 'width=1280,height=760');
+      if (w) { ev.preventDefault(); w.focus(); }
+    } });
+    document.body.appendChild(a);
+  }
   if (a.dataset.n !== n) { a.dataset.n = n; a.replaceChildren(h('span', { class: 'ms-punto', 'aria-hidden': 'true' }), h('span', { class: 'ms-aviso-t', text: 'Partida en curso' + (n ? ': ' + n : '') }), h('b', { text: 'Entrar' })); }
 }
 

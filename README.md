@@ -435,7 +435,7 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
 
   Se guarda en `saga/estado`, campo `galeria`; las fotos, como los retratos. Los cambios llegan con la sincronización de la saga (cada 15 segundos); las demás ventanas del mismo navegador (otra del máster, la presentación) los leen al momento.
 
-  **La mesa común.** «▶ Iniciar partida», dentro de la partida, abre la presentación para todos: a los jugadores les sale en toda la saga «Partida en curso · Entrar». Al terminar la partida, vuelve a ser solo la pantalla del máster.
+  **La mesa común.** «▶ Iniciar partida», dentro de la partida, abre la presentación para todos: a los jugadores les sale en toda la saga «Partida en curso · Entrar», que la abre en una ventana aparte, así que la ficha se queda donde estaba y lo que se tira en ella sale en «Tiradas» de la otra ventana (solo se anota mientras hay una partida en curso). Al terminar la partida, vuelve a ser solo la pantalla del máster.
   - **Personaje:** heridas y fatiga (van a la ficha), tirar Característica + Habilidad, lanzar un hechizo y los movimientos de combate.
   - **Tiradas:** todo lo que se tira en la web mientras dura la partida, en vivo (se guardan las 200 últimas). El máster puede tirar oculto; lo que tira por un PNJ o una criatura va siempre oculto.
   - **Combate:** lo empieza el máster. Cada jugador tira su iniciativa, ataca, se defiende y se apunta la herida desde su pantalla. De los enemigos solo se ven el nombre, el retrato y cómo están; sus cifras se quedan en el navegador del máster, que tiene que seguir abierto porque es el que ordena los turnos.
