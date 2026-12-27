@@ -4403,6 +4403,49 @@ summary.con-dib .img-vd { display: inline-block; vertical-align: middle; margin-
 .hz-it .vdt-m { gap: 3px 12px; margin: 5px 0 8px; font-size: 13px; letter-spacing: .05em; }
 .hz-it .vdt-d { font-size: 18px; }
 .hz-filtros .vdt-count { font-size: 16px; }
+/* the window to choose the ritual of a perpetual effect and the spell to cast (saga/eligehechizo.js): cards in groups, with the colour of their Form (--f) */
+.er-campo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.er-campo > .fld { flex: 1 1 260px; margin: 0; }
+.er-campo > .btn { min-height: 44px; }
+.er-de:empty { display: none; }
+.er-res { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 12px; padding: 8px 12px; border: 1px solid var(--rule); border-left: 4px solid var(--f); border-radius: 8px; background: color-mix(in srgb, var(--f) 7%, var(--card)); }
+.er-res b { display: block; font: 600 16px/1.3 var(--f-body); color: var(--ink); }
+.er-res span:not(.er-sim) { font: 400 15px/1.35 var(--f-body); color: var(--ink-2); }
+.er-sim { color: var(--f); font-size: 28px; line-height: 1; }
+.er-sim::before { display: block; margin: 0; }
+.er-ico { display: inline-flex; flex: none; width: 20px; height: 20px; }
+.er-ico svg { width: 100%; height: 100%; }
+.er-f { position: sticky; top: 0; z-index: 2; display: grid; gap: 10px; margin: 0 -20px; padding: 14px 20px 8px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.er-f1 { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.er-f1 .er-q { flex: 1 1 280px; width: auto; }
+.er-f1 select { flex: 0 1 auto; width: auto; max-width: 100%; }
+.er-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.er-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 4px 12px 4px 9px; border: 1px solid var(--rule-2); border-radius: 99px; background: var(--card); color: var(--ink); font: 500 15px/1.2 var(--f-body); cursor: pointer; }
+.er-chip .er-ico { color: var(--blood-ink); }
+.er-chip .er-sim { font-size: 18px; }
+.er-chip small { font: 500 12px/1 var(--f-ui); color: var(--ink-3); }
+.er-chip:hover:not(:disabled) { border-color: var(--f, var(--blood)); }
+.er-chip[aria-pressed="true"] { border-color: var(--f, var(--blood)); background: color-mix(in srgb, var(--f, var(--blood)) 18%, var(--card)); box-shadow: inset 0 0 0 1px var(--f, var(--blood)); }
+.er-chip:disabled { opacity: .4; cursor: default; }
+.er-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.er-zona { display: grid; gap: 22px; padding: 6px 0 20px; }
+.er-sec > h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; font: 400 25px/1.2 var(--f-head); color: var(--blood-ink); }
+.er-sec > h3 .er-sim { font-size: 25px; }
+.er-res .er-res-n { font-size: 18px; }
+.er-sec > h3 .er-ico { width: 25px; height: 25px; }
+.er-sec > h3 small { font: 500 14px/1 var(--f-ui); color: var(--ink-3); }
+.er-l { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 10px; }
+.er-it { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 0 14px; align-items: start; padding: 12px 14px 12px 0; overflow: hidden; border: 1px solid var(--rule); border-radius: 10px; background: linear-gradient(90deg, color-mix(in srgb, var(--f) 16%, var(--card)) 50px, var(--card) 50px); }
+.er-it:hover { border-color: var(--f); }
+.er-it.on { border-color: var(--f); box-shadow: inset 0 0 0 1px var(--f); }
+.er-lado { display: grid; justify-items: center; gap: 6px; }
+.er-lado b { font: 600 19px/1 var(--f-body); color: var(--f); }
+.er-cu .hz-n { display: block; font-size: 18px; }
+.er-m { margin: 3px 0 6px; font: 400 14.5px/1.35 var(--f-body); color: var(--ink-3); }
+.er-cu > .er-q-t { margin: 6px 0 0; color: var(--pos); }
+.er-fx { margin: 0 0 6px; font: 400 15px/1.35 var(--f-body); color: var(--ink); }
+.er-fx b { font-weight: 600; color: var(--pos); }
+@media (max-width: 560px) { .er-f { position: static; margin: 0; padding: 14px 0 8px; } .er-f1 select { flex: 1 1 140px; } .er-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 0 6px; } .er-chip { flex: none; } .er-it { grid-template-columns: 50px minmax(0, 1fr); } .er-ok { grid-column: 2; justify-self: start; margin-top: 10px; } }
 /* el tamaño de la letra (js/letra.js): el botón «Aa» y su panel */
 .letra-btn { font: 500 15px/1 var(--f-body); }
 .letra-fijo { display: none; position: fixed; top: 14px; right: 106px; z-index: 30; align-items: center; justify-content: center; width: 38px; height: 36px; padding: 0; border: 1px solid var(--rule-2); background: var(--card); color: var(--ink); border-radius: 6px; box-shadow: var(--shadow); font-size: 18px; cursor: pointer; }

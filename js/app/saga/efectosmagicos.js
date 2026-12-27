@@ -1,6 +1,6 @@
 /* La pestaña «Efectos mágicos» de un personaje, en tres partes:
-   - Efectos perpetuos: rituales de Creo lanzados sobre él con vis, que hacen su efecto permanente: hechizo (propone los rituales de Creo
-     del catálogo y trae su nivel), nivel, lanzador, beneficio (lo que escriba el usuario) y vis gastado.
+   - Efectos perpetuos: rituales de Creo lanzados sobre él con vis, que hacen su efecto permanente: hechizo (a mano o en la ventana de
+     eligehechizo.js, que trae su nivel y lo que cambia), nivel, lanzador, beneficio (lo que escriba el usuario) y vis gastado.
    - Ritual de Longevidad (envejecimiento.js, pj.env.rit): lo que resta a las tiradas de envejecimiento y el lanzador; su Informidad es
      1 punto al año como efecto constante, que informidad.js propone cada invierno.
    - Hechizos lanzados: desde aquí o desde la pestaña Hechizos (openLanzar). El lanzador elige sobre quién (un personaje, una criatura, un familiar; varios si el
@@ -19,7 +19,8 @@ import { datalist, dbWrite, falta, field, inp, localPut, openModal, pjsSorted, s
 import { canWrite, curSeason, esMio, isRitual, numv, sname } from './rules.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { anotaInformidad } from './informidad.js';
-import { hechCat, spellCat } from '../info.js';
+import { spellCat, spellInfo } from '../info.js';
+import { openEligeLanzar, openEligeRitual, resumenHechizo, resumenRitual, ritualDe } from './eligehechizo.js';
 import { efectosDe, efectosOf, modsEfectos, modsTxt, repetidos } from './virtudesjuego.js';
 import { afectaDe, afectaTxt, modsDe, piezasDe } from './afecta.js';
 import { editorAfecta } from './afectaed.js';
@@ -88,7 +89,6 @@ function openPerpetuo(id, i) {
   const [ca, ce] = curSeason(), L = efectosOf(pj);
   const x = i == null ? { id: nuevoId(), clase: 'perpetuo', n: '', lanzador: '', desc: '', inf: 0, infAnotada: 0, vis: 0, anio: ca, est: ce, mods: { car: {} } } : JSON.parse(JSON.stringify(L[i]));
   const mg = modsGrid(x, { armas: equipoDe(pj).armas.map(w => w.n || w.t) });
-  const rituales = hechCat().list.filter(s => s.tec === 'Creo' && s.rit);
   const desc = h('textarea', { rows: 2, maxlength: '600', 'aria-label': 'Beneficio', placeholder: 'Lo que le da: le devuelve el brazo, Fuerza +1…' }, x.desc || '');
   const infOut = h('p', { class: 'fh', 'aria-live': 'polite' });
   const nvIn = inp(x.nivel ? String(x.nivel) : '', v => { x.nivel = Math.max(0, numv(v)); calcInf(); }, { type: 'number', inputmode: 'numeric', min: '0', style: 'width:5em', 'aria-label': 'Nivel', placeholder: '0' });
@@ -98,14 +98,28 @@ function openPerpetuo(id, i) {
     x.inf = infDe(x.nivel, x.propio, x.disenado);
     infOut.textContent = 'Informidad ganada: ' + infTxt(x) + (x.inf > numv(x.infAnotada) ? '. Se anota en ' + sname(ca, ce) + (i == null ? ' al guardar.' : ' al cerrar la ventana.') : x.infAnotada ? '. Ya anotada.' : '.');
   };
-  const nIn = inp(x.n, v => {
-    x.n = v;
-    const s = rituales.find(r => r.n === v.trim());
-    if (s && numv(s.nivel)) { nvIn.value = String(numv(s.nivel)); x.nivel = numv(s.nivel); calcInf(); }
-    // what the ritual changes, if nothing was written yet
-    const F = s ? formasDe(s)[0] : null;
-    if (F && i == null && !mg.ed.piezas().length) mg.ed.pon(F);
-  }, { placeholder: 'El hechizo: un ritual de Creo', maxlength: '120', list: datalist('ef-rituales', rituales.map(s => s.n)) });
+  // the ritual: written by hand, or chosen in its window (eligehechizo.js); under it, what is known of it
+  const hzBox = h('div', { class: 'er-de', 'aria-live': 'polite' });
+  let puesto = '';   // what the last chosen ritual changes, to take it off if another one is chosen
+  const deRitual = s => {
+    hzBox.replaceChildren(...(s ? [resumenRitual(s)] : []));
+    if (s && numv(s.nivel)) { nvIn.value = String(numv(s.nivel)); x.nivel = numv(s.nivel); }
+    calcInf();
+    // what the ritual changes, if nothing was written by hand
+    const hay = mg.ed.piezas(), F = s ? formasDe(s)[0] : null;
+    if (i != null || (hay.length && JSON.stringify(hay) !== puesto)) return;
+    if (F || hay.length) mg.ed.pon(F || []);
+    puesto = F ? JSON.stringify(mg.ed.piezas()) : '';
+  };
+  const nIn = inp(x.n, v => { x.n = v; deRitual(ritualDe(v)); }, { placeholder: 'Elígelo o escribe su nombre', maxlength: '120', 'aria-label': 'Hechizo' });
+  const elegir = h('button', { type: 'button', class: 'btn', onclick: () => openEligeRitual({ para: pj.nombre, elegido: nIn.value, alElegir: s => {
+    nIn.value = s.n; x.n = s.n;
+    if (!numv(s.nivel)) { nvIn.value = ''; x.nivel = 0; }   // a general one: its level is for whoever casts it
+    deRitual(s);
+    nIn.dispatchEvent(new Event('change', { bubbles: true }));
+    setTimeout(() => (numv(s.nivel) ? elegir : nvIn).focus(), 0);
+  } }) }, 'Elegir un ritual');
+  { const s = ritualDe(x.n); if (s) hzBox.append(resumenRitual(s)); }
   const lIn = inp(x.lanzador, v => { x.lanzador = v; calcInf(); }, { placeholder: 'Quién lo lanzó', maxlength: '120', list: listaMagos() });
   const vIn = inp(x.vis ? String(x.vis) : '', v => { x.vis = Math.max(0, numv(v)); }, { type: 'number', inputmode: 'numeric', min: '0', style: 'width:5em', placeholder: '0' });
   calcInf();
@@ -128,7 +142,8 @@ function openPerpetuo(id, i) {
   let auto = null;
   const close = openModal((i == null ? 'Nuevo efecto perpetuo' : 'Efecto perpetuo') + ' · ' + pj.nombre, [
     h('p', { class: 'fh', text: 'Un ritual de Creo lanzado sobre ' + pj.nombre + ': el vis que se gasta hace su efecto permanente.' }),
-    h('div', { class: 'fld-row' }, [field('Hechizo', nIn, null, 'req'), field('Nivel', nvIn), field('Lanzador', lIn)]),
+    h('div', { class: 'er-campo' }, [field('Hechizo', nIn, null, 'req'), elegir]), hzBox,
+    h('div', { class: 'fld-row' }, [field('Nivel', nvIn), field('Lanzador', lIn)]),
     field('Beneficio', desc),
     h('div', { class: 'fld-row' }, [field('Vis gastado', vIn, 'Peones (opcional).'), h('label', { class: 'chk' }, [disCk, h('span', { text: 'Diseñado específicamente para ' + pj.nombre })])]),
     infOut,
@@ -177,6 +192,7 @@ const eterno = s => tipoDur(durDe(s)) === 'mom' && isRitual(s) && formasDe(s).le
 const dejaEfecto = s => !!s && !!String(s.n || '').trim() && (tipoDur(durDe(s)) !== 'mom' || eterno(s));
 const lanzables = p => (Array.isArray(p.hechizos) ? p.hechizos : []).filter(dejaEfecto);
 const VARIOS = /grupo|group|circulo|circle|habitacion|room|estructura|structure|limite|boundary|vista|vision|oido|hearing|olor|olfato|smell|sonido|tacto|touch|gusto|taste|espectro|sentido/;
+const resumenConNombre = s => { const r = resumenHechizo(s); r.lastElementChild.prepend(h('b', { class: 'er-res-n', text: s.n })); return r; };
 /* o.s: the spell, already chosen on the sheet (of id's own); without it, one of the spells of any magus on the character id */
 function openLanzar(id, o) {
   const pj = S.pj[id], fijo = o && o.s;
@@ -197,7 +213,7 @@ function openLanzar(id, o) {
   const ed = editorAfecta({ piezas: [], lanza: true, armas: armasDe(obj), rasgos: rasgosK(obj), pie: 'Se suma a su ficha mientras dure el hechizo. Si no tiene números, basta con un estado, o con dejarlo sin nada.' });
   const pinta = () => {
     const s = hechizo();
-    if (!s) return;
+    if (!s) { estado.textContent = 'Elige el hechizo para poder lanzarlo.'; return; }
     const d = durDe(s), st = eterno(s) ? null : estadoHechizo({ dur: d, fecha: conDia ? dia : null, par: conDia ? par._id : null }), nv = nivelDe(s);
     const ajenos = [obj].concat(mas).filter(k => !esMio(docDe(k)));
     const ya = eterno(s) ? [] : [obj].concat(mas).filter(k => efectosOf(S.pj[docDe(k)]).some(x => !!x.fam === k.startsWith('fam:') && x.clase === 'formulaico' && tkey(x.n) === tkey(s.n) && !estadoHechizo(x).agotado));
@@ -206,7 +222,7 @@ function openLanzar(id, o) {
       + (ajenos.length ? ' ' + ajenos.map(nomDe).join(', ') + (ajenos.length === 1 ? ' lo lleva' : ' los lleva') + ' otra persona: quedará pendiente hasta que lo acepte, o el máster.' : '')
       + (ya.length ? ' ' + ya.map(nomDe).join(', ') + (ya.length === 1 ? ' ya está' : ' ya están') + ' bajo este hechizo: lanzarlo otra vez no suma más, solo cuenta el más fuerte.' : '');
   };
-  const ponForma = () => { const F = formasDe(hechizo()); piezas0 = F[forma] || []; ed.pon(piezas0, { armas: armasDe(obj), rasgos: rasgosK(obj) }); };
+  const ponForma = () => { const s = hechizo(), F = s ? formasDe(s) : []; piezas0 = F[forma] || []; ed.pon(piezas0, { armas: armasDe(obj), rasgos: rasgosK(obj) }); };
   const ponMas = () => {
     const s = hechizo(), v = !!s && VARIOS.test(tkey(objDe(s)));
     if (!v) mas = [];
@@ -215,16 +231,26 @@ function openLanzar(id, o) {
   };
   const cambiaHechizo = () => {
     forma = 0;
-    const F = formasDe(hechizo());
+    const F = hechizo() ? formasDe(hechizo()) : [];
     formaBox.replaceChildren(...(F.length > 1 ? [field('De qué forma lo lanza', sel(F.map((l, k) => [String(k), afectaTxt(l)]), '0', v => { forma = Number(v); ponForma(); }))] : []));
     ponForma(); ponMas(); pinta();
   };
-  const ponHechizos = () => {
-    si = 0;
-    spBox.replaceChildren(fijo ? h('p', { class: 'ef-mod', text: fijo.n + ' (' + [arteDe(fijo), durDe(fijo), objDe(fijo)].filter(Boolean).join(', ') + ')' })
-      : field('Hechizo', sel(lanzables(lan).map((s, k) => [String(k), s.n + ' (' + arteDe(s) + (durDe(s) ? ', ' + durDe(s) : '') + ')']), '0', v => { si = Number(v); cambiaHechizo(); }, { 'aria-label': 'Hechizo' }), 'Sus hechizos con Duración (los Momentáneos no dejan efecto), y los rituales que suben una Característica.'));
+  // the spell: chosen in its window (eligehechizo.js); already chosen if the caster has only one
+  const guardar = h('button', { type: 'button', class: 'btn' }, 'Lanzar');
+  const elegir = fijo ? null : h('button', { type: 'button', class: 'btn', onclick: () => openEligeLanzar({ de: lan.nombre, hechizos: lanzables(lan), elegido: hechizo(), ver: s => spellInfo(lan._id, lan.hechizos.indexOf(s)),
+    alElegir: s => { si = lanzables(lan).indexOf(s); ponHechizo(); setTimeout(() => elegir.focus(), 0); } }) });
+  const ponHechizo = () => {
+    const s = hechizo();
+    if (fijo) spBox.replaceChildren(resumenConNombre(fijo));
+    else {
+      elegir.textContent = s ? 'Cambiar de hechizo' : 'Elegir un hechizo'; elegir.classList.toggle('ghost', !!s);
+      spBox.replaceChildren(h('div', { class: 'fld' }, [h('span', { class: 'fl' }, [document.createTextNode('Hechizo'), h('abbr', { class: 'req-m', title: 'Obligatorio' }, ' *')]), s ? resumenConNombre(s) : null, h('div', null, elegir),
+        s ? null : h('span', { class: 'fh', text: 'Sus hechizos con Duración (los Momentáneos no dejan efecto), y los rituales que suben una Característica.' })].filter(Boolean)));
+    }
+    guardar.disabled = !s;
     cambiaHechizo();
   };
+  const ponHechizos = () => { si = lanzables(lan).length === 1 ? 0 : -1; ponHechizo(); };
   const lanSel = fijo ? null : sel(magos.map(p => [p._id, p.nombre]), lan._id, v => { lan = magos.find(p => p._id === v); ponHechizos(); }, { 'aria-label': 'Lanzador' });
   const op = (k, t) => h('option', { value: k, selected: k === obj ? true : null }, t);
   const objSel = h('select', { 'aria-label': 'Sobre quién' }, [h('optgroup', { label: 'Personajes' }, gente.map(p => op(p._id, p.nombre)))].concat(bestias.length ? [h('optgroup', { label: 'Criaturas y animales' }, bestias.map(p => op(p._id, p.nombre)))] : [],
@@ -232,7 +258,6 @@ function openLanzar(id, o) {
   objSel.addEventListener('change', () => { obj = objSel.value; mas = mas.filter(k => k !== obj); ed.pon(ed.piezas(), { armas: armasDe(obj), rasgos: rasgosK(obj) }); ponMas(); pinta(); });
   ponHechizos();
   const pjTope = k => (k.startsWith('fam:') ? null : S.pj[k]);
-  const guardar = h('button', { type: 'button', class: 'btn' }, 'Lanzar');
   guardar.addEventListener('click', async () => {
     const s = hechizo(), L = ed.piezas(), f = ed.falta();
     if (!s) return;
@@ -257,7 +282,7 @@ function openLanzar(id, o) {
   });
   const close = openModal(fijo ? 'Aplicar el efecto del hechizo' : 'Lanzar un hechizo', [
     h('p', { class: 'fh', text: conDia ? 'Partida en curso: «' + (par.n || 'sin nombre') + '», ' + fechaTxt(dia) + '. Ese es su día de lanzamiento; al pasar días en la partida, se va agotando.' : 'No hay ninguna partida en curso: el efecto se queda hasta que lo quites a mano, en su pestaña «Efectos mágicos».' }),
-    spBox, h('div', { class: 'fld-row' }, [lanSel ? field('Lanzador', lanSel) : null, field('Sobre quién', objSel)].filter(Boolean)), masBox,
+    h('div', { class: 'fld-row' }, [lanSel ? field('Lanzador', lanSel) : null, field('Sobre quién', objSel)].filter(Boolean)), spBox, masBox,
     formaBox, h('fieldset', { class: 'afe-caja' }, [h('legend', { text: '¿A qué afecta?' }), ed.el]),
     h('label', { class: 'chk' }, [disCk, h('span', { text: 'Diseñado específicamente para su objetivo' })]), estado],
   [guardar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);

@@ -37,6 +37,7 @@ const DE = {
   'endurance-of-the-berserkers': CANSA, 'tl-vuelo-infatigable': 'malus;est|No siente cansancio, hambre, sed ni sueño', 'rise-of-the-feathery-body': 'est|Flota en vertical', 'lungs-of-the-fish': 'est|Respira bajo el agua',
   'despair-of-the-quivering-manacles': 'tir|moverse|-3;tir|casi todo lo demás|-1', 'curse-of-the-unruly-tongue': 'car:Comunicación||-3;tir|lanzar hechizos hablados|-6',
   'purification-of-the-festering-wounds': 'tir|recuperarse de las heridas|9', 'true-rest-of-the-injured-brute': 'tir|recuperarse de las heridas|9', 'st-proteccion-contra-la-peste-cruenta': 'tir|resistir enfermedades|9',
+  'gift-of-reason': 'car:Inteligencia||1|max=0',
   'tl-caracteristica-fisica-de-los-adeptos': 'car:?||1|fis,max=0', 'tl-caracteristica-fisica-de-los-heroes': 'car:?||1|fis,max=5', 'tl-caracteristica-mental-de-los-adeptos': 'car:?||1|men,max=0', 'tl-caracteristica-mental-de-los-heroes': 'car:?||1|men,max=5',
   'sc-corazon-de-leon': 'rasgo|Valiente|3', 'mb-el-relincho-del-caballo-de-guerra': 'rasgo|Valiente|3', 'weight-of-a-thousand-hells': 'tir|Rasgos de Personalidad contra la desesperación|-5;tir|pensar o concentrarse|-2',
   'tl-wisdom-of-athena': 'hab|Don de Gentes|5;hab|Intriga|5;hab|Atención|5', 'mc-las-ensenanzas-de-las-setas': 'tir|su siguiente tirada de Concentración|3',

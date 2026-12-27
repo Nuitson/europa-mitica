@@ -54,6 +54,7 @@ function todos() {
     if (!s || !String(s.n || '').trim() || !tec || !forma || busca(s)) return;
     const e = { saga: true, href: href, n: String(s.n).trim(), tec: tec, forma: forma, nivel: numv(s.nivel) || '', alc: s.alc || '', dur: s.dur || '', obj: s.obj || '', desc: s.desc || '' };
     if (s.ritual) e.rit = true;
+    if (Array.isArray(s.afecta)) e.afecta = s.afecta;
     propios.push(e); pon(e);
   };
   if (S.db) {
@@ -276,4 +277,4 @@ function viewHechizos() {
   if (S.db) hbSync(() => { if (zona.isConnected) rehace(); });
 }
 
-export { viewHechizos };
+export { libroDe, libroTxt, NADIE, quienes, todos, viewHechizos };
