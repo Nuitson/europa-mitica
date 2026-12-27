@@ -117,6 +117,7 @@ saga/actividades.js
 saga/copialibro.js
 saga/grupo.js
 saga/eligerasgo.js
+saga/sobrenatural.js
 saga/finanzaslibro.js
 saga/alianza.js
 creation/vdtab.js

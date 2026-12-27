@@ -38,6 +38,7 @@ import { domaTxt } from './doma.js';
 import { grupoOps, mejorHab, PX_GRUPO, TIPO_GRUPO } from './grupo.js';
 import { limiteActividad } from './combate.js';
 import { openEligeRasgo } from './eligerasgo.js';
+import { llegaSobre, malusSobre } from './sobrenatural.js';
 import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
 import { PLATA_TXT, VIS_TXT } from './finanzaslibro.js';
 import { autoGuardado, restaura } from './autoguardado.js';
@@ -422,7 +423,23 @@ function openXpEditor(pjId, anio, est, pre) {
   // the season's experience comes from only one place: the main activity (the one with its panels), another of the season's or an adventure
   const ajena = () => !!pr || !!otraXp(d);
   const tipoXp = () => { const o = pr ? null : otraXp(d); return (o ? o.tipo : d.tipo) || ''; };
+  /* a Supernatural Ability the character does not know yet (sobrenatural.js): only from a book or a teacher, with the Gift, and the first
+     season has to give 5 px. { m, r, dura }: what is wrong, or null; the master may go past all but the 5 px (dura) */
+  const sobreMal = () => {
+    const t = pr ? 'Aventura' : tipoXp(), L = d.reparto.filter(r => String(r.r || '').trim() && !(r.rgl && !r.apr));
+    if (!pr && actoDe(t)) return null;   // (the activities of the books have their own rules)
+    for (const r of L) {
+      const m = malusSobre(pj, base, r.r);
+      if (!m || m.sabe || (existing && existing.tipo === d.tipo && (existing.reparto || []).some(x => clave(x.r) === clave(r.r)))) continue;
+      if (!m.don) return { m: r.r + ' es sobrenatural: hace falta su Virtud o El Don.', r: r };
+      if (!/^(Estudio: (summa|tractatus)|Aprender|Enseñanza|Entrenamiento)$/.test(t)) return { m: r.r + ' es sobrenatural: se empieza a aprender con un libro o con un maestro.', r: r };
+      const px = L.filter(x => clave(x.r) === clave(r.r)).reduce((s, x) => s + effPx(x), 0);
+      if (!llegaSobre(m, px)) return { m: 'No llega a aprender ' + r.r + ': la primera estación tiene que dar 5 PX y da ' + fmt(px) + (m.pen ? ' (malus de −' + m.pen + ')' : '') + '.', r: r, dura: true };
+    }
+    return null;
+  };
   const avisoFuente = () => {
+    { const s = sobreMal(); if (s) return s.m; }
     const rs = d.reparto.filter(r => String(r.r || '').trim() && !r.ind && !r.rgl), n = rs.filter(r => !r.corr).length, tot = rs.reduce((s, r) => s + effPx(r), 0), t = pr ? 'Aventura' : tipoXp();
     if (t === 'Aventura' && rs.some(r => effPx(r) > 5)) return 'Una aventura da un máximo de 5 px en un mismo rasgo; el resto se reparte entre otros.';
     if (t === 'Exposición' && (tot > 2 || n > 2)) return 'La exposición da 2 px, repartibles entre dos rasgos como mucho.';
@@ -496,6 +513,7 @@ function openXpEditor(pjId, anio, est, pre) {
   /* the window to choose the trait of a row (eligerasgo.js); nueva: the row is not in the reparto yet, and goes in when it is chosen */
   const abreRasgo = (r, nueva) => openEligeRasgo({
     pj: pj, base: base, actual: r.r, px: r._in, solo: pr && pr.hab && pr.hab.length ? pr.hab : null, libre: S.owner === true,
+    veto: n => { const m = malusSobre(pj, base, n); return !m || m.sabe ? '' : m.don ? n + ' es sobrenatural: se empieza con «Estudiar» un libro o «Aprender» de un maestro.' : n + ' es sobrenatural: hace falta su Virtud o El Don.'; },
     efectivos: (px, n) => effPx(Object.assign({}, r, { r: n, _in: px })),
     otros: d.reparto.filter(x => x !== r && String(x.r || '').trim()).map(x => [x.r, effPx(x)]),
     elegir: (n, px) => {
@@ -568,9 +586,12 @@ function openXpEditor(pjId, anio, est, pre) {
   const ocupadoTxt = L => { const b = conFuera('li')[d.libro] || libroAliado(d.libro); return '«' + ((b && b.n) || 'Ese libro') + '» lo usa ' + L.join(', ') + ' en ' + sname(d.anio, d.est) + ', y un libro solo lo usa un personaje por estación: elige otro libro u otra estación.'; };
   /* the books of the library that serve this character: the summae that still teach something and the tractatus not read yet */
   const librosDe = () => {
+    const vetados = [];
     const todos = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).concat(librosAliados(pjId))
       // the books of the Arts (Techniques and Forms) are for magi and apprentices: the rest only get those of Abilities (a book already chosen stays)
-      .filter(x => /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || x._id === d.libro || !ARTS.some(a => tkey(a) === tkey(x.tema || '')));
+      .filter(x => /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || x._id === d.libro || !ARTS.some(a => tkey(a) === tkey(x.tema || '')))
+      // and those of a Supernatural Ability, for who knows it or has the Gift (vetados: the rest)
+      .filter(x => { const m = x._id === d.libro ? null : malusSobre(pj, base, x.tema), si = !m || m.sabe || m.don; if (!si && /^(Summa|Tractatus|Realia)$/.test(x.tipo || '')) vetados.push(x); return si; });
     // (a book another character studies this season is taken: it is not offered; the one already chosen stays, with its warning)
     const cogido = x => x._id !== d.libro && lectoresDe(x._id, d.anio, d.est, pjId).length > 0, libros = todos.filter(x => !cogido(x));
     const porNombre = (a, b) => String(a.n).localeCompare(String(b.n), 'es');
@@ -578,7 +599,7 @@ function openXpEditor(pjId, anio, est, pre) {
     const gastadas = sumasTodas.filter(x => agotada(x) && x._id !== d.libro), sumas = sumasTodas.filter(x => !gastadas.includes(x));
     const tratados = libros.filter(x => x.tipo === 'Tractatus' || x.tipo === 'Realia'), leidos = tratados.filter(tratadoLeido), tratL = tratados.filter(x => !leidos.includes(x)).sort(porNombre);
     const ocupados = todos.filter(x => cogido(x) && /^(Summa|Tractatus|Realia)$/.test(x.tipo || '') && !agotada(x) && !(x.tipo !== 'Summa' && tratadoLeido(x))).sort(porNombre);
-    return { sumas, gastadas, leidos, tratL, ocupados };
+    return { sumas, gastadas, leidos, tratL, ocupados, vetados };
   };
   // (another Art, or another way to study it, asks for another environment: it has to be confirmed again)
   const temaEst = () => { const b = d.libro && (conFuera('li')[d.libro] || libroAliado(d.libro)); return /^Estudio: (summa|tractatus|textos)$/.test(d.tipo || '') ? 'txt:' + clave((b && b.tema) || '') : d.tipo === 'Estudio: vis' ? 'vis:' + ((d.visEst && d.visEst.arte) || '') : ''; };
@@ -590,7 +611,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (!/^Estudio: summa$/.test(t)) ponTopeFila(null);
     if (/^Estudio: (summa|tractatus|textos)$/.test(t)) {
       const summa = t === 'Estudio: summa', pend = t === 'Estudio: textos';
-      const { sumas, gastadas, leidos, tratL, ocupados } = librosDe(), otros = lectoresDe(d.libro, d.anio, d.est, pjId);
+      const { sumas, gastadas, leidos, tratL, ocupados, vetados } = librosDe(), otros = lectoresDe(d.libro, d.anio, d.est, pjId);
       const L = summa ? sumas : tratL;
       const res = h('p', { class: 'fh', 'aria-live': 'polite' });
       const topeBox = h('div', { class: 'ts-par', 'aria-live': 'polite' });
@@ -600,7 +621,7 @@ function openXpEditor(pjId, anio, est, pre) {
         pintaTope = () => {}; topeBox.replaceChildren();
         if (!b) { res.textContent = L.length ? 'Elige el libro para proponer los PX.' : 'La biblioteca no tiene ' + (summa ? 'summae.' : 'tractatus ni realia.'); ponTopeFila(null); return null; }
         const bo = presente() && e.libroCond && artOf(b.tema) ? e.libroCond : 0, virN = e.it.filter(x => /lector|mediocre/i.test(x.n)).map(x => x.n).join(', ') || 'Virtudes y Defectos';
-        const cond = Math.min(0, Math.max(-6, Math.round(numv(d.cond)))), vir = numv(e.libro), bruto = Math.max(1, numv(b.calidad) + vir + cond);
+        const cond = Math.min(0, Math.max(-6, Math.round(numv(d.cond)))), vir = numv(e.libro), sobre = malusSobre(pj, base, b.tema || ''), pen = sobre ? sobre.pen : 0, bruto = Math.max(pen ? 0 : 1, Math.max(1, numv(b.calidad) + vir + cond) - pen);
         const lvl = traitLevel(base, b.tema || ''), tope = summa && numv(b.nivel) && lvl.lv >= numv(b.nivel);
         // a summa gives no px beyond its level: only what is left to reach it counts (the Lector Perceptivo's +3 is part of that; the Bono de Estudio's extra goes on top if the option says so)
         const falta = tope ? 0 : summa && numv(b.nivel) && String(b.tema || '').trim() ? Math.max(0, (artOf(b.tema) ? artCost : abCost)(numv(b.nivel)) - lvl.xp) : Infinity;
@@ -616,6 +637,8 @@ function openXpEditor(pjId, anio, est, pre) {
             if (vir) filas.push([virN, signed(vir)]);
             if (cond) filas.push(['Malas condiciones de estudio', signed(cond)]);
             if (numv(b.calidad) + vir + cond < 1) filas.push(['Mínimo', '1', 'La Calidad no baja de 1']);
+            if (pen) filas.push(...sobre.filas);
+            if (pen && bruto === 0) filas.push(['Mínimo', '0']);
             if (bo) filas.push(['Bono de Estudio', signed(bo)]);
             if (filas.length > 1 && (mult > 1 || mes || entra < da)) filas.push(['Suma', '= ' + suma, '', 'r']);
             if (mult > 1) filas.push([multTxt(mult) + ' con ' + b.tema, multNum(mult), suma + ' ' + multNum(mult) + ' = ' + fmt(suma * mult) + (con !== suma * mult ? ', que se redondea hacia arriba a ' + con : '')]);
@@ -634,6 +657,7 @@ function openXpEditor(pjId, anio, est, pre) {
       if (leidos.length && !summa) kids.push(h('p', { class: 'fh', text: 'Cada mago lee un tractatus una sola vez: no salen los que ya ha estudiado (' + leidos.map(x => x.n).join(', ') + ').' }));
       if (gastadas.length) kids.push(h('p', { class: 'fh', text: 'No salen las summae que ya no le enseñan nada (tiene el rasgo a su nivel o más): ' + gastadas.map(x => x.n + ' (' + x.tema + ' ' + x.nivel + ')').join(', ') + '.' }));
       if (ocupados.length) kids.push(h('p', { class: 'fh', text: 'Un libro solo lo usa un personaje por estación. Ocupados en ' + sname(d.anio, d.est) + ': ' + ocupados.map(x => '«' + x.n + '» (' + lectoresDe(x._id, d.anio, d.est, pjId).join(', ') + ')').join(', ') + '.' }));
+      if (vetados.length) kids.push(h('p', { class: 'fh', text: 'No salen los de Habilidades Sobrenaturales (piden su Virtud o El Don): ' + vetados.map(x => x.n + ' (' + x.tema + ')').join(', ') + '.' }));
       if (otros.length) kids.push(h('p', { class: 'note warn', text: ocupadoTxt(otros) }));
       // the two buttons: a summa or a tractatus (the one chosen shows its card)
       kids.push(h('div', { class: 'fld-row' }, [
@@ -1115,6 +1139,7 @@ function openXpEditor(pjId, anio, est, pre) {
     }
     const sin = con.find(([r]) => r._in === '' || r._in == null || !isFinite(Number(r._in)));
     if (sin) return { m: 'Faltan los PX de «' + String(sin[0].r).trim() + '».', c: filaI(sin[1]) };
+    { const s = sobreMal(); if (s && (s.dura || S.owner !== true)) return { m: s.m, c: filaI(d.reparto.indexOf(s.r)) }; }
     if (pr && S.owner !== true) {
       const vale = new Set((pr.hab || []).map(tkey)), mal = pr.hab && pr.hab.length ? con.find(([r]) => !r.rgl && !vale.has(tkey(r.r))) : null, suma = con.filter(([r]) => !r.ind && !r.rgl).reduce((s, [r]) => s + numv(r._in), 0);
       if (mal) return { m: 'La partida no deja subir ' + mal[0].r + '.', c: filaI(mal[1]) };

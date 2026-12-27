@@ -27,6 +27,7 @@ import { conFuera, otraXp, S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
 import { esMagico, abCost, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, multPx, numv, pjCar, skey, sname, traitLevel } from './rules.js';
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
+import { llegaSobre, malusSobre } from './sobrenatural.js';
 import * as P from './pasoregla.js';
 import { ENS_NOTA, LIB_REQ, LIB_SUMMA, LIB_TRACT } from './pasoasist.js';
 import { clave, matrizLab } from './matrizlab.js';
@@ -89,8 +90,9 @@ function clase(tId, a, e, tema, n) {
 /* what a student gets from that class: the Quality, the virtues of both, and no more than the teacher's score */
 function deLaClase(sId, sEntry, tId, a, e, tema, n) {
   const s = S.pj[sId], cs = baseDe(sId, sEntry), cl = clase(tId, a, e, tema, n), ts = traitLevel(cs, tema);
-  const v = avanceEnsenado(s, S.pj[tId], cl.calidad), lim = Math.max(0, costo(tema, cl.lv) - ts.xp);
-  return { cl: cl, v: v, lim: lim, raw: Math.max(0, Math.min(v, lim)), cs: cs, ts: ts };
+  // (a Supernatural Ability the student does not know yet: its malus, sobrenatural.js)
+  const ma = malusSobre(s, cs, tema, baseDe(tId, eid(tId, a, e)).hab), v0 = avanceEnsenado(s, S.pj[tId], cl.calidad), v = Math.max(0, v0 - (ma ? ma.pen : 0)), lim = Math.max(0, costo(tema, cl.lv) - ts.xp);
+  return { cl: cl, v0: v0, v: v, lim: lim, raw: Math.max(0, Math.min(v, lim)), cs: cs, ts: ts, ma: ma };
 }
 /* the px stored in the entry: Affinity (×1.5) and Lingüista (languages, ×1.25), keeping what was earned as raw, and the months lost */
 function pxFinal(c, tema, raw, meses) {
@@ -136,8 +138,8 @@ function entrenadores(pjId, a, e, propio) {
 }
 /* what a trainee gets: the trainer's score + 3, up to that score */
 function delEntreno(sId, sEntry, tId, a, e, tema) {
-  const ct = baseDe(tId, eid(tId, a, e)), lv = docLevel(ct, tema), ts = traitLevel(baseDe(sId, sEntry), tema), calidad = lv + 3, lim = Math.max(0, abCost(lv) - ts.xp);
-  return { lv: lv, mana: manaDocTxt(ct, tema), ts: ts, calidad: calidad, lim: lim, raw: Math.max(0, Math.min(calidad, lim)) };
+  const ct = baseDe(tId, eid(tId, a, e)), cs = baseDe(sId, sEntry), lv = docLevel(ct, tema), ts = traitLevel(cs, tema), ma = malusSobre(S.pj[sId], cs, tema, ct.hab), calidad = Math.max(0, lv + 3 - (ma ? ma.pen : 0)), lim = Math.max(0, abCost(lv) - ts.xp);
+  return { lv: lv, mana: manaDocTxt(ct, tema), ts: ts, ma: ma, calidad: calidad, lim: lim, raw: Math.max(0, Math.min(calidad, lim)) };
 }
 
 /* the spells a teacher gives a student (ArM5, «Aprender hechizos de un profesor»): the warnings */
@@ -245,6 +247,9 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     upd();
   }
 
+  /* a Supernatural Ability he cannot begin this season */
+  const avisoSobre = (r, tema) => (!r.ma || r.ma.sabe || hooks.conAventura() ? [] : !r.ma.don ? [tema + ' es sobrenatural: ' + pj.nombre + ' necesita su Virtud o El Don.']
+    : llegaSobre(r.ma, pxFinal(baseDe(pjId, origId), tema, r.raw, hooks.meses()).px) ? [] : ['No llega a 5 PX: así no aprende ' + tema + '.']);
   function drawAprender() {
     const w = d.apr = Object.assign({ maestro: '', hechizos: null }, d.apr || {});
     if (!Array.isArray(w.sims)) w.sims = [];
@@ -276,12 +281,14 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       const ef = efectosDe(pj).it.filter(x => /estudiante/i.test(x.n)), pd = efectosDe(S.pj[m.tId]).alumnos;
       const lin = ['Clase de ' + tema + ' de ' + nombre(m.tId) + ' (' + tema + ' ' + r.cl.lv + ') con ' + n + (n === 1 ? ' alumno' : ' alumnos') + '.'];
       const filas = [['Comunicación del maestro', r.cl.com], ['Enseñanza del maestro', r.cl.ens], ['Siempre', '+3']].concat(r.cl.bono ? [[n === 1 ? 'Un solo alumno' : 'Dos alumnos', '+' + r.cl.bono]] : [],
-        r.v !== r.cl.calidad ? [['Virtudes y Defectos', conSigno(r.v - r.cl.calidad), [pd ? 'Pedagogo del maestro +' + pd : ''].concat(ef.map(x => x.n + ' (' + x.t.replace(/\.$/, '') + ')')).filter(Boolean).join('; ')]] : [],
+        r.v0 !== r.cl.calidad ? [['Virtudes y Defectos', conSigno(r.v0 - r.cl.calidad), [pd ? 'Pedagogo del maestro +' + pd : ''].concat(ef.map(x => x.n + ' (' + x.t.replace(/\.$/, '') + ')')).filter(Boolean).join('; ')]] : [],
+        r.ma ? r.ma.filas : [], r.ma && r.v0 < r.ma.pen ? [['Mínimo', '0']] : [],
         r.v > r.lim ? [['No pasa de la puntuación del maestro', conSigno(r.lim - r.v), 'Le faltan ' + r.lim + ' px hasta ' + tema + ' ' + r.cl.lv]] : []);
       if (r.cl.mana) lin.push(r.cl.mana);
       lin.push(hooks.conAventura() ? 'La experiencia de esta estación sale de la aventura o de otra actividad: la clase no da PX.' : 'Si entra o sale otro alumno, los PX se recalculan solos.');
       const av = r.cl.av.slice();
       if (r.ts.lv >= r.cl.lv) av.push(pj.nombre + ' ya tiene ' + tema + ' ' + r.ts.lv + ': el maestro tiene que saber más.');
+      av.push(...avisoSobre(r, tema));
       if (!hooks.conAventura()) hooks.poner(tema, r.raw, null, filas); else hooks.quitar();
       res.replaceChildren(...lin.map(fh), warn(av) || h('span'));
     };
@@ -326,9 +333,10 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       if (!m) { hooks.quitar(); res.replaceChildren(fh(L.length ? 'Elige al entrenador. Solo salen los que han elegido «Entrenar» en esta estación, para cualquiera o para ti, y no tienen ya a otro.' : 'Para entrenarse con alguien, primero tiene que elegir «Entrenar» en su actividad de esta estación.')); return; }
       const tema = m.ent.tema, r = delEntreno(pjId, origId, m.tId, a(), e(), tema), av = [];
       const lin = [];
-      const filas = [[tema + ' del entrenador', r.lv], ['Siempre', '+3']].concat(r.calidad > r.lim ? [['No pasa de la puntuación del entrenador', conSigno(r.lim - r.calidad), 'Le faltan ' + r.lim + ' px hasta ' + tema + ' ' + r.lv]] : []);
+      const filas = [[tema + ' del entrenador', r.lv], ['Siempre', '+3']].concat(r.ma ? r.ma.filas : [], r.ma && r.lv + 3 < r.ma.pen ? [['Mínimo', '0']] : [], r.calidad > r.lim ? [['No pasa de la puntuación del entrenador', conSigno(r.lim - r.calidad), 'Le faltan ' + r.lim + ' px hasta ' + tema + ' ' + r.lv]] : []);
       if (r.mana) lin.push(r.mana);
       if (r.ts.lv >= r.lv) av.push(pj.nombre + ' ya tiene ' + tema + ' ' + r.ts.lv + ': el entrenador tiene que saber más.');
+      av.push(...avisoSobre(r, tema));
       if (hooks.conAventura()) { hooks.quitar(); lin.push('La experiencia de esta estación sale de la aventura o de otra actividad: el entrenamiento no da PX.'); }
       else hooks.poner(tema, r.raw, null, filas);
       res.replaceChildren(...lin.map(fh), warn(av) || h('span'));
@@ -821,6 +829,7 @@ function recalcAlumnos(b, tIds, a, e, cambios) {
         const i = (x.reparto || []).findIndex(r => r.apr);
         if (i < 0 && (x.premio || otraXp(x))) return;
         const tema = te.ent.tema, r = delEntreno(x.pj, k, tId, a, e, tema), f = pxFinal(baseDe(x.pj, k), tema, r.raw, x.meses), old = i >= 0 ? x.reparto[i] : null;
+        if (r.ma && r.ma.don && !llegaSobre(r.ma, f.px)) { f.px = 0; f.raw = null; }
         if (old && old.px === f.px && tkey(old.r) === tkey(tema) && x.entr.tema === tema) return;
         const doc = clone(x), row = Object.assign({ r: tema, px: f.px, apr: true }, f.raw != null ? { raw: f.raw } : {});
         doc.entr = Object.assign({}, doc.entr, { tema: tema });
@@ -838,6 +847,7 @@ function recalcAlumnos(b, tIds, a, e, cambios) {
       const i = (x.reparto || []).findIndex(r => r.apr);
       if (i < 0 && (x.premio || otraXp(x))) return;   // its experience this season is the adventure's or another activity's
       const r = deLaClase(x.pj, k, tId, a, e, tema, n), f = pxFinal(r.cs, tema, r.raw, x.meses);
+      if (r.ma && r.ma.don && !llegaSobre(r.ma, f.px)) { f.px = 0; f.raw = null; }
       const old = i >= 0 ? x.reparto[i] : null;
       if (old && old.px === f.px && tkey(old.r) === tkey(tema) && x.apr.tema === tema) return;
       const doc = clone(x);

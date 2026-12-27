@@ -26,6 +26,7 @@ import { vdSobHab } from '../creation/rules.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { anotaTirada } from './registrotiradas.js';
 import { conocidosAntes, selectorSimilar, simDe } from './similar.js';
+import { malusSobre, MIN_SOBRE } from './sobrenatural.js';
 
 const TIPOS = [
   ['arte', 'Subir un Arte'], ['hab', 'Subir una Habilidad'], ['hechizo', 'Aprender o inventar un hechizo'], ['objeto', 'Crear un objeto encantado'],
@@ -107,13 +108,12 @@ function opciones(pjId, o, a, e) {
     const r = rasgoDe(o), pr = progreso(pjId, o);
     if (!r || pr.rasgo == null || pr.hecho) return out;
     const arte = !!artOf(r), tope = x => Math.max(0, Math.min(x, pr.falta));
-    // Habilidades Sobrenaturales: a la calidad de la fuente se le resta el total de las que ya tiene y, si es mago, 15 o la suma de sus Artes
-    const sob = !arte && esSobre(pj, c, r);
-    const sumSob = sob ? c.hab.filter(x => esSobre(pj, c, x.n) && tkey(x.n) !== tkey(r)).reduce((s, x) => s + abLvl(x.xp || 0), 0) : 0;
-    const sumArt = sob ? ARTS.reduce((s, x) => s + artLvl(c.arts[x] || 0), 0) : 0;
-    const pen = sob ? sumSob + (sumArt > 0 ? Math.max(15, sumArt) : 0) : 0;
+    // una Habilidad Sobrenatural que aún no sabe: su malus a la calidad de la fuente (sobrenatural.js); solo de un libro o de un maestro, con El Don
+    const ms = arte ? null : malusSobre(pj, c, r), nuevaS = !!ms && !ms.sabe, pen = nuevaS ? ms.pen : 0;
+    if (nuevaS && !ms.don) { add({ tipo: 'Otro', actividad: 'Conseguir la Virtud de ' + r, px: 1, ok: false, porque: r + ' es sobrenatural: hace falta su Virtud o El Don.' }); return out; }
+    const llega = px => !nuevaS || px >= MIN_SOBRE;
     const calid = x => Math.max(0, x - pen);
-    const nota = pen ? ' Habilidad Sobrenatural: se resta ' + pen + ' a la calidad de la fuente.' : '';
+    const nota = nuevaS ? ' Es sobrenatural y aún no la sabe:' + (pen ? ' se resta ' + pen + ' a la calidad de la fuente y' : '') + ' la primera estación tiene que dar 5 PX.' : '';
     // library: summae and tractatus on that subject
     // a collection of realia is studied as a tractatus («Alianzas», pág. 138); pictorial works and casting tablets are not studied
     const libros = Object.keys(S.li || {}).map(id => Object.assign({ _id: id }, S.li[id])).filter(l => l.tipo !== 'Pictóricas' && l.tipo !== 'Tableta')
@@ -126,7 +126,7 @@ function opciones(pjId, o, a, e) {
       let px = calid(avanceLibro(pj, numv(l.calidad)));
       if (l.tipo !== 'Tractatus') { const lim = costo(r, numv(l.nivel)) - pr.xp; if (lim <= 0) return; px = Math.min(px, lim); }
       if (px <= 0) return;
-      add({ tipo: tipo, libro: l._id, actividad: 'Estudiar «' + (l.n || l.tipo) + '»', reparto: [{ r: r, px: px }], px: px, ok: lee,
+      add({ tipo: tipo, libro: l._id, actividad: 'Estudiar «' + (l.n || l.tipo) + '»', reparto: [{ r: r, px: px }], px: px, ok: lee && llega(px),
         porque: (l.tipo === 'Tractatus' ? 'Tractatus de calidad ' + l.calidad + '. Solo se lee una vez.' : 'Summa de nivel ' + l.nivel + ' y calidad ' + l.calidad + '.') + (lee ? '' : ' Necesita ' + idi + ' 4 o más y Artes Liberales para leerlo.') + nota });
     });
     if (arte) {
@@ -138,13 +138,14 @@ function opciones(pjId, o, a, e) {
       const cp = calc(p, entriesOf(p._id)), tp = { lv: docLevel(cp, r) };
       if (tp.lv <= pr.lv) return;
       const com = numv(pjCar(p).Comunicación), ens = habLevel(cp, 'Enseñanza'), lim = costo(r, tp.lv) - pr.xp;
-      const ense = calid(Math.min(avanceEnsenado(pj, p, com + ens + 3 + 6), lim)), entr = calid(Math.min(avanceEnsenado(pj, p, tp.lv + 3), lim));
-      if (ense > 0 && tp.lv >= (arte ? 5 : 2)) add({ tipo: 'Enseñanza', actividad: 'Aprender ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: ense }], px: ense, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; enseña con Comunicación ' + com + ' + Enseñanza ' + ens + ' + 3, y +6 si es su único alumno' + (arte ? ' (un Arte hermético solo se enseña a un alumno)' : ' (+3 si son dos)') + '. Sin pasar de su nivel.' + nota });
-      if (!arte && tp.lv >= 2 && entr > 0) add({ tipo: 'Entrenamiento', actividad: 'Entrenar ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: entr }], px: entr, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; entrenar da su puntuación + 3, sin pasar de su nivel. Las Artes no se entrenan.' + nota });
+      const ense = Math.min(calid(avanceEnsenado(pj, p, com + ens + 3 + 6)), lim), entr = Math.min(calid(avanceEnsenado(pj, p, tp.lv + 3)), lim);
+      if (ense > 0 && tp.lv >= (arte ? 5 : 2)) add({ tipo: 'Enseñanza', actividad: 'Aprender ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: ense }], px: ense, ok: llega(ense), porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; enseña con Comunicación ' + com + ' + Enseñanza ' + ens + ' + 3, y +6 si es su único alumno' + (arte ? ' (un Arte hermético solo se enseña a un alumno)' : ' (+3 si son dos)') + '. Sin pasar de su nivel.' + nota });
+      if (!arte && tp.lv >= 2 && entr > 0) add({ tipo: 'Entrenamiento', actividad: 'Entrenar ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: entr }], px: entr, ok: llega(entr), porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; entrenar da su puntuación + 3, sin pasar de su nivel. Las Artes no se entrenan.' + nota });
     });
+    if (nuevaS) return out.sort((x, y) => (y.ok - x.ok) || y.px - x.px);   // (neither practice nor an adventure begins it)
     if (!arte) {
       const cat = CAT_OF[tkey(r)] || '', idioma = /^Idiomas|^Lenguas/.test(cat), area = /^Conocimientos de área/.test(cat);
-      const q = calid(idioma && pr.lv < 5 ? 8 : area ? 5 : 4);
+      const q = idioma && pr.lv < 5 ? 8 : area ? 5 : 4;
       add({ tipo: 'Práctica', actividad: 'Practicar ' + r, reparto: [{ r: r, px: tope(q) }], px: tope(q), porque: idioma ? 'Practicar un idioma en una comunidad nativa da 8 hasta llegar a 5; después, 4.' : area ? 'Viajar o vivir en la zona da de 5 a 7, según lo a fondo que la explore (aquí, 5).' : '4 px (de 4 a 8 según el entorno; 5 si trabaja en contacto directo con ello). Una estación entera dedicada a ello.' + nota });
     }
     add({ tipo: 'Aventura', actividad: 'Una aventura donde use ' + r, reparto: [{ r: r, px: tope(5) }], px: tope(5), porque: '5 a 10 px según la aventura, repartibles entre varias Habilidades, con un máximo de 5 en una sola. Una estación entera.' });

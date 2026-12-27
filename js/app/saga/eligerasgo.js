@@ -8,10 +8,13 @@
      o.efectivos(px, nombre)  los PX que entran de verdad (Afinidad, meses perdidos…)
      o.otros        [[rasgo, px]]: lo que ya llevan las demás filas del reparto
      o.solo         los únicos rasgos que deja subir la partida, o null; o.libre: true si aun así se pueden ver los demás (el máster)
+     o.veto(nombre)           por qué no se puede añadir uno escrito a mano ('' si se puede): una sobrenatural que no sabe
      o.elegir(nombre, px)     al pulsar una tarjeta (la ventana ya está cerrada) */
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, fmt, h, ICON, norm } from '../base.js';
 import { iconoHab } from './iconos.js';
-import { ABIL_CATS, ABIL_STD, claveOficio, tkey, usoOficio } from './state.js';
+import { ABIL_CATS, ABIL_STD, claveOficio, S, tkey, usoOficio } from './state.js';
+import { esSobre } from './sobrenatural.js';
+import { sobGranted } from '../creation/rules.js';
 import { inp, openModal, sel } from './core.js';
 import { abCost, abLvl, artCost, artLvl, domName, guessCat, habCanon, manaArt, manaHab, multNum, multPx, multTxt, numv, traitLevel } from './rules.js';
 
@@ -30,13 +33,19 @@ function rasgosDe(o) {
     const d = domName(n), a = artOf(n);
     if (d) pon(n, 'dom', 'Maestrías de hechizos', { corto: d });
     else if (a) pon(a, 'arte', ARTS_T.includes(a) ? 'Técnicas' : 'Formas');
-    else pon(String(n).trim(), 'hab', guessCat(n));
+    else pon(String(n).trim(), 'hab', esSobre(n) ? 'Sobrenaturales' : guessCat(n));
   };
   // the Arts are for magi and apprentices
   if (/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) ARTS.forEach(suelto);
   // the character's own Abilities go first, so they keep the name and the category of the sheet
-  [...base.hab].sort((a, b) => b.xp - a.xp).forEach(x => pon(x.n, 'hab', ABIL_CATS.includes(x.cat) ? x.cat : guessCat(x.n), { esp: x.esp || '' }));
-  Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => pon(n, 'hab', c)));
+  const lleva = new Set([o.actual].concat(o.otros.map(x => x[0]), o.solo || []).filter(Boolean).map(claveRasgo));
+  [...base.hab].filter(x => numv(x.xp) > 0 || lleva.has(claveRasgo(x.n)) || !(claveOficio(x.n) || esSobre(x.n, base.hab))).sort((a, b) => b.xp - a.xp).forEach(x => pon(x.n, 'hab', ABIL_CATS.includes(x.cat) ? x.cat : guessCat(x.n), { esp: x.esp || '' }));
+  // (a trade the reparto or the game already names is one of his)
+  lleva.forEach(k => { const n = [o.actual].concat(o.otros.map(x => x[0]), o.solo || []).find(y => y && claveRasgo(y) === k); if (claveOficio(n)) pon(n, 'hab', guessCat(n)); });
+  // of the rest, the Supernatural ones only if a Virtue of the sheet grants them; the trades he does not have go behind «Mostrar más»
+  const sob = sobGranted(pj);
+  Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => { if (c !== 'Sobrenaturales' || sob.has(n)) pon(n, 'hab', c, claveOficio(n) ? { mas: true } : null); }));
+  sob.names.forEach(n => { if (!L.some(x => x.grupo === 'Sobrenaturales' && sob.has(x.n) && tkey(x.n).replace(/s$/, '') === tkey(n).replace(/s$/, ''))) pon(n, 'hab', 'Sobrenaturales'); });
   (pj.hechizos || []).forEach(s => { if (s && String(s.n || '').trim()) pon('Maestría: ' + String(s.n).trim(), 'dom', 'Maestrías de hechizos', hechizo(s)); });
   // what the reparto already has, and what the game lets raise, even if it is in no list
   [o.actual].concat(o.otros.map(x => x[0]), o.solo || []).forEach(n => { if (String(n || '').trim()) suelto(n); });
@@ -49,6 +58,7 @@ function openEligeRasgo(o) {
   const enOtras = new Map(); o.otros.forEach(([n, px]) => { const k = claveRasgo(n); enOtras.set(k, numv(enOtras.get(k)) + numv(px)); });
   const st = { q: '', tipo: 'todo', cat: '', mias: false, suben: false, solo: !!solo, orden: ordenUlt, px: o.px == null ? '' : o.px };
   let close = () => {};
+  const abiertos = new Set();   // (the sections of trades shown whole)
 
   /* the figures of a trait: before (with what the other rows give it) and after the px of this row */
   const cifras = x => {
@@ -101,7 +111,9 @@ function openEligeRasgo(o) {
     if (!hayPx) st.suben = false;
     const pasan = lista.filter(x => { x.c = cifras(x); return (!st.solo || solo.has(x.k)) && (!st.mias || x.c.xp > 0) && (!st.suben || x.c.lv2 > x.c.lv) && W.every(w => x.txt.includes(w)); });
     const hay = t => lista.some(x => x.tipo === t);
-    const deTipo = t => pasan.filter(x => t === 'todo' || x.tipo === t);
+    // the trades he does not have stay folded until asked for (or searched by name)
+    const oculta = x => x.mas && !W.length && !abiertos.has(x.grupo);
+    const deTipo = t => pasan.filter(x => (t === 'todo' || x.tipo === t) && !oculta(x));
     repinta(tipos, TIPOS.filter(([t]) => t === 'todo' || hay(t)).map(([t, n]) => boton(n, deTipo(t).length, st.tipo === t, () => { st.tipo = t; st.cat = ''; dibuja(); })));
     // the groups of what is being seen (the Abilities have many: a button for each)
     const conCats = st.tipo === 'hab' || st.tipo === 'arte', grupos = conCats ? [...new Set(lista.filter(x => x.tipo === st.tipo).map(x => x.grupo))] : [];
@@ -113,25 +125,31 @@ function openEligeRasgo(o) {
       boton('Sube de nivel con estos PX', null, st.suben, () => { st.suben = !st.suben; dibuja(); }, hayPx ? {} : { disabled: true, title: 'Escribe antes los PX que vas a repartir' }),
       solo && o.libre ? boton('Solo lo que deja la partida', null, st.solo, () => { st.solo = !st.solo; dibuja(); }) : null].filter(Boolean));
     const L = deTipo(st.tipo).filter(x => !st.cat || x.grupo === st.cat);
+    const ocultas = g => pasan.filter(x => x.grupo === g && x.mas && (st.tipo === 'todo' || st.tipo === 'hab') && (!st.cat || st.cat === g)).length;
+    const botMas = g => { const n = W.length || !ocultas(g) ? 0 : ocultas(g), ab = abiertos.has(g); return n ? h('button', { type: 'button', class: 'btn ghost er-mas', 'aria-expanded': ab ? 'true' : 'false', 'data-g': g, onclick: () => { if (ab) abiertos.delete(g); else abiertos.add(g); dibuja(); const b = caja.querySelector('.er-mas[data-g="' + g + '"]'); if (b) b.focus({ preventScroll: true }); } }, ab ? 'Mostrar menos' : 'Mostrar más ' + g.toLowerCase() + ' (' + n + ')') : null; };
     const nom = (a, b) => (a.corto || a.n).localeCompare(b.corto || b.n, 'es');
     const kids = [];
     if (st.orden === 'grupo') {
       const orG = ['Técnicas', 'Formas'].concat(ABIL_CATS, 'Maestrías de hechizos'), por = new Map(orG.map(g => [g, []]));
       L.forEach(x => por.get(x.grupo).push(x));
       por.forEach((xs, g) => {
-        if (!xs.length) return;
+        const bm = botMas(g);
+        if (!xs.length && !bm) return;
         // the Arts in their usual order; in the rest, first what the character already has
-        if (xs[0].tipo === 'arte') xs.sort((a, b) => ARTS.indexOf(a.n) - ARTS.indexOf(b.n)); else xs.sort((a, b) => (b.c.xp > 0) - (a.c.xp > 0) || nom(a, b));
-        kids.push(h('section', { class: 'er-g' }, [h('h3', {}, [g, h('small', { text: String(xs.length) })]), h('div', { class: 'er-grid' }, xs.map(tarjeta))]));
+        if (xs[0] && xs[0].tipo === 'arte') xs.sort((a, b) => ARTS.indexOf(a.n) - ARTS.indexOf(b.n)); else xs.sort((a, b) => (b.c.xp > 0) - (a.c.xp > 0) || nom(a, b));
+        kids.push(h('section', { class: 'er-g' }, [h('h3', {}, [g, h('small', { text: String(xs.length) })]), xs.length ? h('div', { class: 'er-grid' }, xs.map(tarjeta)) : null, bm]));
       });
     } else {
       L.sort(st.orden === 'cerca' ? (a, b) => a.c.falta0 - b.c.falta0 || b.c.lv - a.c.lv || nom(a, b) : st.orden === 'nivel' ? (a, b) => b.c.lv - a.c.lv || b.c.xp - a.c.xp || nom(a, b) : nom);
       if (L.length) kids.push(h('div', { class: 'er-grid' }, L.map(tarjeta)));
+      kids.push(...['Manufacturas', 'Profesiones'].map(botMas).filter(Boolean));
     }
     // what is written and is in no list: a language, an area lore, a profession…
     const q = st.q.trim(), nueva = q && !st.solo && !lista.some(x => x.k === claveRasgo(q) || x.k === 'dom:' + tkey(q)) ? q[0].toUpperCase() + q.slice(1) : '';
-    if (nueva) kids.push(h('button', { type: 'button', class: 'er-nueva', onclick: () => elige(nueva) }, [h('b', { text: '+ Añadir «' + nueva + '»' }), h('span', { text: 'No está en la lista: entra como Habilidad nueva. Sirve para idiomas, conocimientos de área, profesiones…' })]));
-    if (!L.length) kids.unshift(h('p', { class: 'note', text: 'Nada coincide con la búsqueda y los filtros.' }));
+    const veto = nueva && o.veto ? o.veto(nueva) : '';
+    if (veto) kids.push(h('p', { class: 'note', text: veto }));
+    if (nueva && (!veto || S.owner === true)) kids.push(h('button', { type: 'button', class: 'er-nueva', onclick: () => elige(nueva) }, [h('b', { text: '+ Añadir «' + nueva + '»' }), h('span', { text: 'No está en la lista: entra como Habilidad nueva. Sirve para idiomas, conocimientos de área, profesiones…' })]));
+    if (!L.length && !kids.length) kids.unshift(h('p', { class: 'note', text: 'Nada coincide con la búsqueda y los filtros.' }));
     cuenta.textContent = L.length + (L.length === 1 ? ' opción' : ' opciones') + (st.solo ? ' · la partida solo deja subir estas' : '') + (hayPx ? '' : ' · escribe los PX para ver a cuánto sube cada una');
     caja.replaceChildren(...kids);
     caja._L = L;

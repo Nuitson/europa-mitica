@@ -148,6 +148,7 @@ const FILES = [
   'js/app/saga/eligehechizo.js',
   'js/app/saga/tarjetaavance.js',
   'js/app/saga/eligerasgo.js',
+  'js/app/saga/sobrenatural.js',
   'js/app/saga/hechizotip.js',
   'js/app/saga/cifras.js',
   'js/app/saga/condiciones.js',
