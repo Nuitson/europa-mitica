@@ -1,0 +1,1585 @@
+{
+ "fuente": "«Magia Limítrofe, edición revisada» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "d-brujos",
+   "n": "Brujos ilustrados",
+   "pags": "89-94",
+   "pdf": 89,
+   "bloques": [
+    {
+     "h": "Brujos Ilustrados"
+    },
+    {
+     "p": "En Bolonia - una de las ciudades más grandes de la Europa mítica occidental - hay una gran universidad. Atrae a miles de estudiantes y cientos de profesores de toda la Europa mítica. Una sociedad secreta ha crecido entre estos estudiantes y eruditos donde se lanzan encantamientos mágicos y se crean amuletos, y donde el estudio de la astronomía, la alquimia y el herbalismo producen resultados asombrosos. Estos Brujos Ilustrados se refieren a sí mismos como los Mathematici de Bolonia, y están compuestos por hombres del clero, hombres de letras y miembros de otras clases alfabetizadas. A veces usan su magia como recompensa para los fieles, a veces como una forma de ganar dinero rápidamente, o a veces para protegerse en un mundo peligroso."
+    },
+    {
+     "p": "Los Brujos Ilustrados son capaces de lanzar encantamientos simples hablados que producen efectos mágicos relativamente menores a corto plazo, de transmutar átomos en diferentes formas, y de crear cataplasmas sanadores, realizar pociones y venenos. Pero su fuerza reside en los amuletos escritos. Los amuletos y los chartae proporcionan protecciones mágicas duraderas o poderes a sus portadores. Y los mathematici (singular: mathematicus) son capaces de fortalecer sus encantamientos y amuletos mágicos invocando a seres de poder de cada uno de los cuatro Reinos. A la vez que esto mitiga los duros efectos del Dominio sobre su magia, también los expone a peligros potenciales."
+    },
+    {
+     "h": "Generación de personajes"
+    },
+    {
+     "p": "Hay tanto Brujos Ilustrados con el Don como sin el Don. Un Brujo Ilustrado sin el Don debe ser tratado como un personaje compañero al asignar Virtudes y Defectos, y un Brujo Ilustrado con el Don puede ser tratado como un mago o como un personaje compañero, a discreción de la compañía."
+    },
+    {
+     "p": "Los Brujos Ilustrados reciben puntos de experiencia utilizando las reglas normales de la generación de personajes antes del aprendizaje. Un Brujo Ilustrado suele comenzar su formación como adolescente - ya sea como un joven que ingresa en la Universidad como un simple estudiante, o como un bachillerato que estudia para convertirse en un Magister en Artibus - entre las edades de 14 y 19 años."
+    },
+    {
+     "p": "Aunque algunos de ellos tienen el Don, la mayoría no lo tienen. El Brujo Ilustrado promedio tiene conocimiento de sólo una o dos Técnicas y un par de Formas. Para los hechiceros con el Don, el maestro realiza un largo ritual durante una estación que abre el Don del aprendiz a los poderes de la tradición de Brujo Ilustrado -Tueor, Succurro, Vulnero, Fortunam, Magicam, y Salutem- y la Virtud Rogar a los poderes. Cuando su Don es abierto, el hechicero comienza con una puntuación de 0 en todas sus Artes."
+    },
+    {
+     "p": "El Total de Apertura del maestro es su Total de Laboratorio de Succurro Magicam, descrito más adelante. Este total sólo importa si el estudiante tiene Habilidades Sobrenaturales preexistentes. Debido a que los Brujos Ilustrados comienzan su entrenamiento tan tarde en la vida, esta es una situación común. Los Brujos Ilustrados son conscientes de ello y cuando se identifica a un estudiante con el Don, el Brujo Ilustrado más poderoso disponible a menudo abre el Don del estudiante, incluso si el estudiante no permanece como su pupilo. El proceso para Abrir el Don se describe con más detalle en la Introducción de este libro. Del mismo modo, los Brujos Ilustrados sin el Don debe someterse a una Iniciación para obtener las Virtudes necesarias para practicar su magia. Aunque sólo un maestro con el Don puede Abrir el Don de otro, un maestro no necesita tener el Don para Iniciar a un estudiante sin el Don en la tradición. Varios Guiones de Iniciación para los hechiceros sin el Don se detallan más adelante."
+    },
+    {
+     "p": "Cada año que el Brujo Ilustrado entrena con un maestro, gana 30 puntos de experiencia. El jugador puede gastar estos puntos de experiencia en cualquier Habilidad Arcana o Académica y en las Artes limítrofes de este capítulo. El jugador también puede gastar puntos de experiencia en encantamientos, a razón de 5 niveles de encantamientos por punto de experiencia. Aunque los hechiceros con el Don pueden gastar puntos de experiencia en cualquiera de las Artes limítrofes de este capítulo sin necesidad de tener ninguna de las Virtudes correspondientes, los hechiceros sin el Don no pueden gastar puntos de experiencia en Artes, o encantamientos utilizando Artes para las cuales no tienen la Virtud correspondiente. Los Brujos Ilustrados no tienen reglas formales con respecto al \"aprendizaje\", y los estudiantes estudian siempre y cuando puedan antes de pasar a su vocación, regresar a casa de la universidad o quedarse sin dinero."
+    },
+    {
+     "p": "Debido a que el entrenamiento del mago a menudo se lleva a cabo de esta manera ad hoc, no hay un nivel típico de habilidad que un Brujo Ilustrado pueda poseer. Un monje junior que se entrena con un maestro consumado puede estudiar con el mismo maestro durante décadas, desarrollando su magia todo el tiempo; mientras que un estudiante universitario puede aprender unos cuantos encantamientos simples de un maestro antes de regresar a casa. No hay un fin formal a la capacitación ni un estigma vinculado a que un Brujo Ilustrado adulto continúe aprendiendo de su maestro mientras éste pueda continuar enseñándole."
+    },
+    {
+     "caja": "Conocimiento de los Mathematici",
+     "p": [
+      "Este es el Conocimiento de (Organización) de la tradición de los Brujos Ilustrados con sede en Bolonia. Un personaje con esta Habilidad tiene conocimiento de lo siguiente: los efectos generales que producen los encantamientos y amuletos mágicos, las identidades de los miembros poderosos de los Mathematici de Bolonia, su historia, y los secretos de la tradición. Los secretos de los Mathematici incluyen el conocimiento de los ritos y rituales para Iniciar a otro en los poderes de la tradición. Otros grupos de Brujos Ilustrados pueden existir en la Europa Mítica y poseer su propia Habilidad Conocimiento de (Organización)"
+     ]
+    },
+    {
+     "h": "Entrenamiento"
+    },
+    {
+     "p": "El entrenamiento que los Brujos Ilustrados adquieren de su magia es muy similar al de los Magos Herméticos. La formación por parte de un maestro suele ser la fuente del conocimiento inicial, pero una vez que se conocen los fundamentos de la tradición, el estudiante estudia a partir de textos. Los textos de Brujos Ilustrados están escritos siguiendo las reglas normales de ArM5, página 247."
+    },
+    {
+     "c": "Habilidades típicas de Brujo Ilustrado"
+    },
+    {
+     "p": "Los Brujos Ilustrados no son ermitaños, que se han aislado de la sociedad, como a menudo son los que tienen el Don. Tienden a ser miembros integrados en sus comunidades. Los practicantes de esta magia también están bien formados según los estándares de la Europa Mítica. Dependiendo del estatus social seleccionado por el jugador, un Brujo Ilustrado probablemente tendrá alguna competencia en las siguientes habilidades: Artes Liberales, Derecho Civil y Canónico, Medicina, Philosophiae, Profesión (Escriba) y Teología. Después de comenzar el entrenamiento, los Brujos Ilustrados también suelen estudiar Concentración, Penetración y Conocimiento (Reino), además de las Habilidades y Artes que se presentan en este capítulo."
+    },
+    {
+     "p": "Todos los hechiceros deben poseer Puntuaciones mínimas de 1 en latín para aprender encantamientos y 1 en Artes Liberales para crear amuletos y chartae o lanzar encantamientos a partir de un texto. Pero debido a que la mayoría de los magos son estudiantes universitarios o miembros del clero, sus Puntuaciones son significativamente más altas. Las Virtudes específicas de los Brujos Ilustrados se enumeran a continuación, pero los magos también pueden poseer una serie de otras Virtudes y Defectos. Las Virtudes de Herbalismo mítico y Alquimia Mítica son comunes. Debido a que los Brujos Ilustrados provienen de la comunidad académica, las Virtudes como Estudiante competente, Perspicaz, Instruido, Pedagogo, e Infancia privilegiada son particularmente apropiadas. Los estudiantes y compañeros de clase de los Brujos Ilustrados a menudo se extienden por toda la Europa Mítica; Contactos sociales, Trotamundos, e Influencia política son comunes."
+    },
+    {
+     "p": "Asimismo, los hechiceros a menudo tienen Defectos asociados a su posición en la sociedad; Protegido, Favores, Votos monásticos, Juramento de fidelidad, Fuertes lazos familiares, y Heredero pueden ser apropiados para ellos. Y cuando los hechiceros invocan los poderes de los reinos, a veces alteran esos poderes, así que los siguientes Defectos son apropiados: Maleficio mayor, Atormentado por entidad sobrenatural, y Molestias sobrenaturales. Cualquiera de los Defectos listados en Peligros Mágicos, Informidad (más adelante) también son apropiados para ellos."
+    },
+    {
+     "h": "Virtudes y Defectos"
+    },
+    {
+     "p": "Además de las Virtudes No Herméticas listadas en el capítulo introductorio, los Brujos Ilustrados pueden tener las siguientes Virtudes. Un personaje debe poseer al menos una Técnica y Forma Limítrofes de este capítulo para ser considerado un Brujo Ilustrado, y tener acceso a las actividades de creación de encantamientos y laboratorio de esta tradición limítrofe."
+    },
+    {
+     "c": "Virtudes de los Brujos Ilustrados"
+    },
+    {
+     "p": "Con la excepción de Alquimia Mítica, Herbalismo mítico y Mago Natural, la siguiente lista de Virtudes sólo es apta para personajes de Brujo Ilustrado o personajes de una tradición mágica relacionada."
+    },
+    {
+     "c": "Mathematicus de Bolonia"
+    },
+    {
+     "p": "Gratuita, estatus social El personaje es miembro de la tradición mágica de los Mathematici de Bolonia. El personaje podrá realizar encantamientos y actividades de laboratorio de acuerdo a las reglas de este capítulo. Para poseer este estatus social, el personaje debe tener al menos una Técnica y Forma Limítrofes de este capítulo."
+    },
+    {
+     "p": "Un mathematicus también debe poseer un estatus social que defina su papel en la sociedad mundana: Letrado, Noble menor, Noble hacendado, Magister en Artibus, Monje mendicante, o Sacerdote. Los Estatus Sociales listados en los capítulos de Universidades y Medicina de Art & Academe son muy apropiados, así como los listados en Realms of Power: The Divine, páginas 92-93. Estas listas no son exhaustivas, y la compañía puede incluir otros Estatus Sociales que son apropiados para el personaje del Brujo Ilustrado. La cantidad de libertad que un mathematicus tiene para estudiar se basa en su otro estatus social, o si posee la Virtud Rico o el Defecto Pobre."
+    },
+    {
+     "c": "Rogar a los poderes"
+    },
+    {
+     "p": "Mayor, Sobrenatural Esta Virtud le otorga al personaje la habilidad de minimizar o superar los efectos negativos asociados con el uso de poderes alineados con la magia en auras divinas o infernales. La mecánica para el uso de esta Virtud se describe detalladamente más adelante. Ver Magia de los Brujos Ilustrados: Mitigación de los efectos de interacción de Reinos."
+    },
+    {
+     "c": "Alquimia Mítica"
+    },
+    {
+     "p": "Mayor, Sobrenatural Esta Virtud otorga al personaje una puntuación de 1 en la Habilidad Sobrenatural de Alquimia Mítica. Los alquimistas míticos pueden realmente transmutar clases de átomos en otras clases de átomos mediante la aplicación de técnicas mágicas en lugar de filosóficas. Esta Habilidad siempre requiere al menos una estación de actividad en un laboratorio alquímico debidamente equipado. Las reglas aquí descritas dependen de las reglas para alquimistas dadas en Art & Academe, Capítulo 5: Filosofía Experimental."
+    },
+    {
+     "p": "En resumen, una fórmula se inventa en una estación adquiriendo 5 puntos de experiencia. Las fórmulas se describen como hechizos, con un único parámetro llamado Alteración que describe la magnitud del cambio. La fórmula se utiliza para producir un reactivo en una estación usando un Total de Laboratorio igual a Inteligencia + Philosophiae, y el alquimista debe acumular puntos en exceso del nivel de la fórmula como si estuviera inventando un hechizo. Los alquimistas míticos son superiores a sus hermanos no mágicos en esto, y pueden agregar su Alquimia Mítica a sus Totales de Laboratorio para crear cualquier reactivo alquímico."
+    },
+    {
+     "p": "Aquellos con esta Virtud pueden idear fórmulas que emplean Guías para reactivos alquímicos que no están disponibles para aquellos sin la Virtud. Los cambios efectuados por la Alquimia Mítica son transmutaciones permanentes de los elementos y resultan en sustancias no mágicas que no pueden ser disipadas. Los alquimistas sin Alquimia Mítica siempre fracasan si intentan recrear estas fórmulas a partir de un Texto de Laboratorio."
+    },
+    {
+     "p": "Los Brujos Ilustrados con la Virtud de Alquimia Mítica pueden extraer y transferir vis como se describe en ArM5, página 150. El Alquimista Mítico utiliza su Total de Laboratorio Succurro Magicam para determinar el número de peones de Vim que puede extraer de un aura mágica. Se sustituye la puntuación de Teoría Mágica por la de Alquimia mítica del personaje para determinar el número de peones que un personaje puede usar en una sola estación."
+    },
+    {
+     "p": "Los Alquimistas Míticos también pueden preparar las materias primas para un artesano de tal manera que el Factor de Dificultad para crear artículos Superiores, Excelentes o Maravillosos se reduzca; ver City & Guild, páginas 63-73. El alquimista produce un reactivo en la forma del componente primario del objeto a ser creado. Por ejemplo, para crear espadas o armaduras superiores, el alquimista necesitaría tratar el metal usado, pero no el cuero para la empuñadura o las correas. El alquimista puede preparar suficientes materias primas para que un artesano las use en una estación (City & Guild, página 68). Este proceso no requiere vis. Una Alteración Leve resta 1 del Factor de Dificultad de la Manofactura, una Alteración Menor resta 2, una Alteración Sustancial resta 3, y una Alteración Mayor resta 4."
+    },
+    {
+     "p": "La transmutación de un elemento complejo en un tipo similar de elemento complejo es una Alteración Leve si no hay cambio en el tipo de sustancia; por ejemplo, al convertir el cobre galés en cobre córnico (que tiene un brillo ligeramente diferente). Una Alteración Menor puede efectuar una transmutación de especies; por ejemplo, de metal base a metal base, o de líquido procesado a líquido procesado. Y una Alteración Sustancial puede cambiar de categoría; por ejemplo, el metal base a metal noble, o el aceite a ácido. Las Alteraciones Mayores pueden afectar a las categorías superiores de géneros, por lo que la madera puede convertirse en estaño, por ejemplo. Los sólidos deben permanecer sólidos, y los líquidos deben permanecer líquidos en cualquier transmutación, y esto es cierto cuando se transmuta materia simple en materia compleja y viceversa. Cada dosis de un reactivo transmutativo requiere un peón de vis Vim o de la Forma apropiada por cada 5 puntos (redondeados al alza) del nivel final del reactivo. Un Alquimista Mítico puede manejar un número de peones de vis en una estación igual al doble de su puntuación de Alquimia Mítica; y esto puede limitar el número de dosis que puede producir sin importar su Total de Laboratorio o cualquier Texto de Laboratorio."
+    },
+    {
+     "caja": "Nuevas Guías de reactivos",
+     "p": [
+      "Nivel 2: Prepara materias primas para que un artesano produzca productos de calidad superior.",
+      "Nivel 5: Transmuta la materia compleja a otro tipo de materia compleja.",
+      "Nivel 10: Transmuta materia compleja en materia simple.",
+      "Nivel 15: Transmuta materia simple en materia compleja.",
+      "Ejemplos de reactivos",
+      "Lapis Maior",
+      "Nivel de reactivos 15 Alteración: Sustancial Esta es la meta final de muchos alquimistas materialistas; la transmutación de un metal base en oro. Esta piedra roja cerosa, si se funde en un crisol con hasta 50 pulgadas cúbicas de plomo, la convierte en oro virgen. Este reactivo requiere tres peones de vis Vim o vis Terram por dosis.",
+      "(Base 5, +2 Sustancial)",
+      "Cuero hervido cordobés",
+      "Nivel de reactivos 5 Alteración: Menor Convierte pieles de animales sin curtir en cuero hervido superior, de manera que cualquier artesano que trabaje con él reduce el Factor de Dificultad para su Manofactura, o Habilidad similar, en 2. El cuero puede ser hecho de cualquier color concebible como parte del proceso de transmutación. Cada dosis de este reactivo produce suficiente cuero para un conjunto de armadura completa de cuero.",
+      "(Base 2, +1 Menor, +2 Tamaño)"
+     ]
+    },
+    {
+     "c": "Herbalismo mítico"
+    },
+    {
+     "p": "Mayor, Sobrenatural Herbalismo mítico es un Virtud Sobrenatural Mayor que otorga una puntuación de 1 en la Habilidad de Herbalismo mítico. El Herbalismo mítico permite a un personaje crear ungüentos y cataplasmas que pueden curar a los heridos, sanar a los enfermos o ayudar a los envenenados. La Habilidad también permite a un personaje crear venenos especialmente virulentos. Finalmente, el Herbalista mítico puede crear pociones que otorgan bonos temporales a varias características físicas. Los efectos de los brebajes se detallan en la tabla cercana."
+    },
+    {
+     "p": "Para cualquier creación, el personaje debe pasar un número de días igual a un tercio del Factor de Dificultad del efecto deseado para preparar y destilar los ingredientes necesarios. Cualquier persona con la Habilidad Profesión (Apotecario) y acceso a plantas que crezcan en un aura mágica puede suministrar los ingredientes."
+    },
+    {
+     "p": "El personaje puede crear múltiples dosis de cualquier brebaje; el Factor de Dificultad se incrementa en 1 por cada dosis adicional. El personaje debe seleccionar el número total de dosis que desea crear antes de comenzar el proceso de destilado. Los lotes grandes son más difíciles de crear debido a la inestabilidad durante el proceso de destilado, pero no tardan más tiempo en crearse que una única dosis. El personaje no necesita tener acceso a un laboratorio hermético completo, sino que puede crear pociones con sólo unas pocas herramientas básicas y una fuente de calor constante."
+    },
+    {
+     "p": "Al final del proceso, el jugador deberá tirar Inteligencia + Herbalismo mítico del personaje contra el Factor de Dificultad objetivo. Si la tirada falla, el brebaje es inútil. Si la tirada es una pifia, el brebaje resultante puede envenenar al creador o a su destinatario."
+    },
+    {
+     "p": "Factor de Dificultad: 3 Efectos sanadores: Añade la puntuación de Herbalismo mítico a la tirada de Vitalidad del paciente para resistir todas las enfermedades."
+    },
+    {
+     "p": "Venenos: Factor de Dificultad 6, sueño Bonos Físicos: Añade +2 a las tiradas de fatiga."
+    },
+    {
+     "p": "Factor de Dificultad: 6 Efectos sanadores: Evitar que todas las heridas de un paciente empeoren durante un día."
+    },
+    {
+     "p": "Venenos: Factor de Dificultad 6, herida leve Bonos Físicos: Ignora Penalizaciones por heridas de hasta herida media."
+    },
+    {
+     "p": "Factor de Dificultad: 9 Efectos sanadores: Agrega la puntuación de Herbalismo mítico x 2 a las tiradas de Recuperación."
+    },
+    {
+     "p": "Venenos: Factor de Dificultad 9, herida media"
+    },
+    {
+     "f": "Bonos Físicos: Suma +3 al Aguante."
+    },
+    {
+     "p": "Factor de Dificultad: 12 Efectos sanadores: Agrega la puntuación de Herbalismo mítico x 3 a las tiradas de Recuperación."
+    },
+    {
+     "p": "Venenos: Factor de Dificultad 9, Herida grave Bonos Físicos: Ignora un nivel de fatiga."
+    },
+    {
+     "p": "Factor de Dificultad: 15 Efectos sanadores: Agrega la puntuación de Herbalismo mítico x 4 a las tiradas de Recuperación."
+    },
+    {
+     "p": "Venenos: Factor de Dificultad 9, Herida incapacitante Bonos Físicos: Añade +5 al Aguante."
+    },
+    {
+     "p": "Factor de Dificultad: 18 Efectos sanadores: Cura los efectos secundarios debilitantes de una enfermedad, veneno o lesión."
+    },
+    {
+     "p": "Venenos: Factor de Dificultad 9, Muerte Bonos Físicos: Aumenta una característica física de negativo a 0."
+    },
+    {
+     "p": "Factor de Dificultad: 21 Efectos sanadores: Resuelve una crisis importante de envejecimiento."
+    },
+    {
+     "p": "Venenos: Cura una herida media que fue causada por el veneno."
+    },
+    {
+     "p": "Bonos Físicos: Aumenta una característica física a +1."
+    },
+    {
+     "p": "Factor de Dificultad: 24 Efectos sanadores: Resuelve una crisis de envejecimiento terminal."
+    },
+    {
+     "p": "Venenos: Cura una herida incapacitante causada por el veneno."
+    },
+    {
+     "p": "Bonos Físicos: Aumenta una característica física a +2."
+    },
+    {
+     "p": "Después de una estación, una cataplasma, veneno o poción sin usar caduca y tras lo cual carece de todos los poderes. Un ungüento o cataplasma otorga un bono a las tiradas de recuperación basado en el Factor de Dificultad seleccionado por el jugador y la puntuación de Herbalismo mítico del personaje. A menos que se indique lo contrario, la curación es efectiva durante un mes y debe volver a aplicarse si la herida del paciente tarda más tiempo en curarse. Si un personaje recibe el beneficio de una cataplasma y un hechizo, sólo se aplica el bono de recuperación mayor. Se debe utilizar el Factor de Dificultades anterior para crear un veneno ingerible. Si el veneno es un veneno de contacto, se debe incrementar el Factor de Dificultad en +3."
+    },
+    {
+     "p": "Las pociones creadas por el Herbalismo mítico que otorgan bonificaciones físicas tienen Duración Solar. Los efectos de las pociones no son acumulativos. El bono a las tiradas de Fatiga no puede exceder +2, sólo un nivel de Fatiga puede ser ignorado por día, y los bonos al Aguante no se acumulan."
+    },
+    {
+     "p": "Especialidades: Sanar heridas, Crear pociones, Crear venenos. (Sobrenatural)"
+    },
+    {
+     "c": "Magia de amuleto fuerte"
+    },
+    {
+     "p": "Mayor, Sobrenatural El personaje es especialmente hábil en la creación de chartae y amuletos. Al crear cualquiera de los dos, el personaje recibe una bonificación de +10 a todos los Totales de Laboratorio."
+    },
+    {
+     "c": "Encantamientos verbales fuertes"
+    },
+    {
+     "p": "Mayor, Sobrenatural El personaje es especialmente hábil con los encantamientos verbales. Al lanzar un encantamiento verbal, el Total de Lanzamiento más la tirada del personaje se utiliza para determinar el nivel de hechizo; la suma no se divide por dos. Al lanzar un encantamiento a partir de un texto, la suma del Total de Lanzamiento del personaje y su tirada se divide por dos en lugar de por cinco, como es habitual."
+    },
+    {
+     "c": "Succurro"
+    },
+    {
+     "p": "Mayor, Sobrenatural Esta Virtud le da al personaje la Técnica Succurro. Es un Arte Difícil que avanza como Habilidad. Se describe con mayor detalle más adelante y es inútil a menos que el personaje también posea una de las Formas de este capítulo."
+    },
+    {
+     "c": "Tueor"
+    },
+    {
+     "p": "Mayor, Sobrenatural Esta Virtud le da al personaje la Técnica Tueor. Es un Arte Difícil que avanza como Habilidad. Se describe con mayor detalle más adelante y es inútil a menos que el personaje también posea una de las Formas de este capítulo."
+    },
+    {
+     "c": "Vulnero"
+    },
+    {
+     "p": "Mayor, Sobrenatural Esta Virtud le da al personaje la Técnica Vulnero. Es un Arte Difícil que avanza como Habilidad. Se describe con mayor detalle más adelante y es inútil a menos que el personaje también posea una de las Formas de este capítulo."
+    },
+    {
+     "c": "Rogar a los poderes (Reino)"
+    },
+    {
+     "p": "Menor, Sobrenatural El jugador debe elegir un reino cuando se selecciona esta Virtud para el personaje. El personaje adquiere la habilidad de recurrir a los poderes de ese reino para minimizar o superar los efectos negativos asociados con el uso de sus habilidades alineadas con la Magia en auras hostiles (Divinas o Infernales). La mecánica para el uso de esta Virtud se describe detalladamente más adelante, en Magia de los Brujos Ilustrados: Mitigación de los efectos de interacción de Reino."
+    },
+    {
+     "c": "Fortunam"
+    },
+    {
+     "p": "Menor, Sobrenatural Esta Virtud le da al personaje la Forma Fortunam. La Forma avanza como un Arte. Se describe con mayor detalle más adelante y es inútil a menos que el personaje también posea una Técnica de este capítulo."
+    },
+    {
+     "c": "Magicam"
+    },
+    {
+     "p": "Menor, Sobrenatural Esta Virtud le da al personaje la Forma Magicam. La Forma avanza como un Arte. Se describe con mayor detalle más adelante y es inútil a menos que el personaje también posea una Técnica de este capítulo."
+    },
+    {
+     "c": "Hechicero natural"
+    },
+    {
+     "p": "Menor, Sobrenatural Esta Virtud permite al personaje utilizar principios mágicos naturales - tales como fuerzas elementales, afinidades naturales, contagios mágicos y conexiones simpáticas - al realizar cualquier Habilidad Sobrenatural alineada con la Magia para limitar o eliminar los efectos negativos de la interacción en el reino de los reinos Divinos o Infernales. Debido al tiempo y los materiales requeridos para utilizar todos los principios mágicos naturales, esta habilidad sólo puede ayudar a las actividades que toman una estación o más tiempo en realizarse."
+    },
+    {
+     "p": "El jugador añade la puntuación de Philosophiae de su personaje a la tirada Total de Lanzamiento, Total de Laboratorio, o Habilidad Sobrenatural. La puntuación de Philosophiae nunca puede ser mayor que la cantidad absoluta del modificador de interacción negativo del reino. Sólo es útil para superar los efectos de interacción negativos de un aura. El uso de esta Virtud nunca ayuda al personaje a conseguir el efecto total inicial, y no puede ayudar en la Penetración. Esta Virtud no proporciona ningún beneficio para las actividades realizadas en los reinos Feérico o Mágico. Esta Virtud puede ser usada en conjunto con Rogar a los poderes."
+    },
+    {
+     "c": "Salutem"
+    },
+    {
+     "p": "Menor, Sobrenatural Este Virtud le da al personaje la Forma Salutem. La Forma avanza como un Arte. Se describe con mayor detalle más adelante y es inútil a menos que el personaje también posea una Técnica de este capítulo."
+    },
+    {
+     "c": "Maestro hábil"
+    },
+    {
+     "p": "Menor, General Debido a la habilidad del maestro del Brujo Ilustrado o a su extenso tiempo estudiando con su maestro, el personaje puede gastar 50 puntos extra de experiencia en Artes, Habilidades y encantamientos. Este Virtud se puede tomar varias veces."
+    },
+    {
+     "c": "Defectos de Brujo Ilustrado"
+    },
+    {
+     "p": "Esta lista de Defectos sólo es adecuada para los personajes de Brujo Ilustrado o personajes de una tradición mágica relacionada."
+    },
+    {
+     "c": "Hechicero de Encantamientos"
+    },
+    {
+     "p": "Mayor, Sobrenatural El personaje no puede crear amuletos, pero puede crear chartae. El personaje puede poseer este Defecto en conjunción con el Defecto de Sin creación de Chartae, lo que le impide crear cualquier dispositivo en el laboratorio."
+    },
+    {
+     "c": "Propenso a la Intervención"
+    },
+    {
+     "p": "Mayor, Sobrenatural El personaje es especialmente propenso a la Intervención, el equivalente al Crepúsculo para los Brujos Ilustrados. El jugador debe tirada para resistir la Intervención en una pifia mágica simple, en lugar de en una pifia doble como la mayoría de los Brujos Ilustrados."
+    },
+    {
+     "c": "Hechicero de laboratorio"
+    },
+    {
+     "p": "Mayor, Sobrenatural El personaje no puede memorizar encantamientos y sólo puede lanzar encantamientos con la ayuda de un texto. El personaje puede poseer este Defecto en conjunción con el Defecto Sin lanzamiento desde texto, lo que le impide lanzar cualquier encantamiento."
+    },
+    {
+     "c": "Encantamientos verbales débiles"
+    },
+    {
+     "p": "Mayor, Sobrenatural El personaje es menos apto para los encantamientos verbales que el típico Brujo Ilustrado. La suma del Total de Lanzamiento del personaje y su tirada siempre se divide por cinco, tanto si conoce el encantamiento como si lo esté leyendo de un texto."
+    },
+    {
+     "c": "Artes limítrofes incompatibles"
+    },
+    {
+     "p": "Menor, Sobrenatural El personaje no puede usar una combinación de una Técnica y una Forma. El personaje debe poseer la habilidad de usar la Técnica y la Forma. Por ejemplo, un personaje podría ser incapaz de usar encantamientos Vulnero Salutem, pero aún así podría usar encantamientos Tueor Salutem y Succurro Salutem."
+    },
+    {
+     "c": "Sin creación de Chartae"
+    },
+    {
+     "p": "Menor, Sobrenatural El personaje no puede crear chartae, pero puede crear amuletos. El personaje puede poseer este Defecto junto con el Defecto Hechicero de Encantamiento, lo que le impide crear amuletos o chartae."
+    },
+    {
+     "c": "Sin lanzamiento desde texto"
+    },
+    {
+     "p": "Menor, Sobrenatural El personaje no puede lanzar encantamientos a partir de textos. El personaje puede poseer este Defecto en conjunto con el Defecto Hechicero de Laboratorio, lo que le impide lanzar cualquier encantamiento."
+    },
+    {
+     "c": "Hechicero pobremente entrenado"
+    },
+    {
+     "p": "Menor, Sobrenatural Debido a la incompetencia o negligencia del maestro del Brujo Ilustrado, el personaje puede gastar 50 puntos menos de experiencia en sus Artes y encantamientos de lo normal. Este Defecto puede ser tomado varias veces, pero puede no reducir los puntos de experiencia disponibles a cero."
+    },
+    {
+     "c": "Amuletos débiles"
+    },
+    {
+     "p": "Menor, Sobrenatural El personaje es menos hábil en la creación de amuletos que el típico Brujo Ilustrado. Resta cinco de su Total de Laboratorio al crear amuletos. Este Defecto no afecta a la capacidad del personaje para crear chartae."
+    },
+    {
+     "c": "Chartae débiles"
+    },
+    {
+     "p": "Menor, Sobrenatural El personaje es menos hábil en la creación de chartae que el típico Brujo Ilustrado. Resta cinco de su Total de Laboratorio al crear chartae. Este Defecto no afecta la capacidad del personaje para crear amuletos."
+    },
+    {
+     "c": "Virtudes y Defectos Herméticos para Brujos Ilustrados"
+    },
+    {
+     "p": "Los Brujos Ilustrados pueden poseer varias Virtudes y Defectos Herméticos. La mayoría de estas son adecuadas para todos los hechiceros, pero otras sólo son apropiadas para aquellos que tienen el Don."
+    },
+    {
+     "p": "Virtudes mayores herméticas: Don silencioso, Focus mágico mayor, Estudio polivalente."
+    },
+    {
+     "p": "Virtudes menores Herméticas: Estudiante aplicado, Afinidad con (Arte), Magus cuidadoso, (Forma) Depurada, Magia persistente, Hechizos rápidos, Control de la magia, Genio inventivo, Focus mágico menor, Memoria mágica, Fuente de vis personal, Maña con Arte, Magia silenciosa, Efectos complementarios, Circunstancias especiales, Magia discreta."
+    },
+    {
+     "p": "Defectos mayores herméticos: Don estridente, Deficiencia en (Técnica), Condición necesaria, Magia dolorosa, Restricción, Magia rígida, Magia de contacto."
+    },
+    {
+     "p": "Defectos menores herméticos: Magus descuidado, Bloqueo creativo, Deficiencia en (Forma), Circunstancias adversas, Falta de control, Magia efímera, Vulnerable al poder divino, Vulnerable al poder feérico, Vulnerable al poder infernal, Efectos secundarios, Magia débil, Mal estudiante, Magia extraña."
+    }
+   ]
+  },
+  {
+   "id": "d-magia",
+   "n": "La magia de los ilustrados",
+   "pags": "94-100",
+   "pdf": 94,
+   "bloques": [
+    {
+     "h": "Magia de los Brujos Ilustrados"
+    },
+    {
+     "p": "Los Brujos Ilustrados son capaces de combinar sus Artes para crear dos clases de magia: encantamientos verbales y amuletos escritos. Los encantamientos verbales son rápidos de lanzar, tienen una duración muy limitada y son las menos poderosas de las habilidades de un Brujo Ilustrado. La magia de amuleto es más poderosa y viene en dos variedades: chartae y amuletos. Los Chartae son dispositivos mágicos simples, de un solo uso, que se pueden producir con relativa rapidez y tienen aproximadamente la misma potencia que los hechizos formulaicos. Los amuletos son dispositivos más potentes que necesitan una estación para producirse y son capaces de tener efectos más duraderos."
+    },
+    {
+     "p": "La magia del encantamiento viola el límite hermético de la Conexión Arcana. Los encantamientos de Fortunam son especialmente capaces de influir en la suerte y las acciones de los demás. Aunque estos encantamientos pueden afectar a objetivos sin detectar, deben superar cualquier Resistencia mágica que pueda tener un objetivo."
+    },
+    {
+     "h": "Las Artes"
+    },
+    {
+     "p": "Los Brujos Ilustrados poseen tres Técnicas y tres Formas, como se describe a continuación. Todo encantamiento o amuleto requiere que el Brujo Ilustrado tenga conocimiento de al menos una de cada tipo. El personaje debe tener conocimiento de la Técnica y Forma aplicable, el cual está representado por una puntuación de al menos 0 en el Arte aplicable. Un personaje sin el Don que no posea un Virtud para un Arte en particular no puede utilizar las Guías listadas aquí sin importar su conocimiento de otras Técnicas o Formas."
+    },
+    {
+     "c": "Técnicas Tueor (Tu) \"Yo guardo/protejo\""
+    },
+    {
+     "p": "Se pronuncia: \"too-AY-or\""
+    },
+    {
+     "p": "Tueor es el Arte que protege o defiende al objetivo del encantamiento de ciertos daños específicos. Tueor trabaja en conjunto con la Forma de la cosa protegida. Los encantamientos de Tueor Salutem protegen la salud de un objetivo; no protegen \"contra\" la salud. Un encantamiento Tueor Salutem podría proteger la salud de una persona, la salud de un campo o la salud de un animal. Aunque se requieren diferentes encantamientos para lograr cada hazaña, las mismas dos Artes pueden proteger una amplia gama de objetivos de una infinita gama de malestares."
+    },
+    {
+     "p": "Cuanto más común es el daño potencial contra el cual el encantamiento protege, más difícil es crearlo. Los encantamientos de Tueor contra daños raros o muy específicos son relativamente simples de crear y son los más comunes. Un encantamiento contra las \"armas\" requiere gran habilidad y esfuerzo para ser creado, mientras que un encantamiento contra una daga de hierro empuñada por un zurdo sería casi trivialmente fácil de crear."
+    },
+    {
+     "p": "Algunos podrían pensar en los encantamientos de Tueor como el equivalente hermético de los hechizos de Rego. Esta es una analogía incompleta en el mejor de los casos. Donde la magia hermética controla una Forma específica y evita que cualquier cosa que caiga bajo esa Forma dañe a alguien dentro de un área en particular, la magia de Tueor protege a un sujeto del daño potencial, sin importar la forma, en un área muy estrecha. Por ejemplo, un hechizo como el hechizo Rego Vim Círculo de protección contra demonios protege de todos los ataques potenciales de un demonio, incluyendo garras, posesión, aliento en llamas, o cualquier otra cosa. Los encantamientos de Tueor Salutem pueden proteger contra un tipo de ataque no mágico, como por ejemplo las garras. Esto protegería al objetivo de las garras de animales salvajes, demonios, lobos feéricos, un mago en forma de oso o cualquier otra cosa, pero no sería una protección contra la mordedura de un animal. Cualquier Ataque basado en garras que necesite penetrar la Resistencia Mágica no se ve afectado; sin embargo, esos ataques podrían ser defendidos por los encantamientos de Tueor Magicam."
+    },
+    {
+     "c": "Succurro (Su) \"Yo ayudo\""
+    },
+    {
+     "p": "Se pronuncia: \"suk-KUH-roh\""
+    },
+    {
+     "p": "Este Arte permite encantamientos que realzan algún aspecto preexistente de un objetivo. Los encantamientos de Succurro no pueden otorgar habilidades que no tengan base en el objetivo original, y Succurro se corresponde más estrechamente con la magia hermética de Creo. Los encantamientos de Succurro no pueden, sin embargo, crear algo de la nada o curar instantáneamente a un objetivo."
+    },
+    {
+     "p": "La magia Succurro no puede replicar las modificaciones antinaturales de un objetivo que están disponibles con la magia Muto. Un encantamiento puede ayudar a una persona a sanar más rápidamente o a mejorar su vista, pero no puede permitir que le crezcan alas o que vea a través de las paredes porque ningún mero mortal puede hacer esas cosas. La magia del Succurro elimina las imperfecciones de un objetivo, pero no puede crear la perfección."
+    },
+    {
+     "c": "Vulnero (Vu) \"Yo daño\""
+    },
+    {
+     "p": "Se pronuncia: \"VUL-neh-roh\""
+    },
+    {
+     "p": "Los encantamientos de Vulnero causan daño, ya sea directo o indirecto, a un objetivo. La magia de Vulnero siempre es dañina para el objetivo. Los encantamientos de Vulnero se parecen mucho a la magia de Perdo. Ambas formas de magia pueden hacer que un objetivo sufra Daño o se convierta en un peor ejemplo de persona, lugar o cosa. A diferencia de la magia de Perdo, la magia de Vulnero puede no eliminar completamente un aspecto de una cosa. Cuanto más completamente se destruye un aspecto de una cosa, más difícil es crear un encantamiento Vulnero. Al igual que los encantamientos Succurro, los encantamientos Vulnero funcionan más fácilmente cuando debilitan un aspecto ya débil de un objetivo."
+    },
+    {
+     "p": "Toda la magia verbal que Brujos Ilustrados realizan se denomina encantamientos, pero cuando los encantamientos son de naturaleza maliciosa y dañan al objetivo, como lo hace la Técnica Vulnero, a menudo se denominan maldiciones."
+    },
+    {
+     "c": "Formas Fortunam (Fo) \"Suerte\""
+    },
+    {
+     "p": "Se pronuncia: \"for-TOON-nam\""
+    },
+    {
+     "p": "Los encantamientos de Fortunam afectan la suerte de un objetivo reduciendo la probabilidad de accidentes o mejorando su buena fortuna. Aunque la magia de Fortunam se proyecta sobre un solo objetivo, sus efectos pueden influir en los actos de cualquiera que se encuentre con él. Por ejemplo, un encantamiento de Fortunam que ayuda en el combate puede causar que un defensor se distraiga momentáneamente, que una correa en el escudo del defensor se rompa, o que el pie del defensor ceda. Ninguno de estos pequeños eventos ocurre bajo la dirección del Brujo Ilustrado o del objetivo, pero en combinación pueden mejorar temporalmente la capacidad del objetivo para atacar con éxito a su oponente. El Arte de Fortunam no tiene un equivalente hermético."
+    },
+    {
+     "c": "Magicam (Mg) \"Magia\""
+    },
+    {
+     "p": "Se pronuncia: \"mah-GEE-kam\""
+    },
+    {
+     "p": "Los encantamientos de Magicam permiten a un personaje adquirir o mejorar sus poderes mágicos. También se pueden utilizar para mejorar o fortalecer la magia de los amuletos u otros encantamientos, o más comúnmente, para proteger contra o eliminar los efectos de la magia hostil sobre un objetivo. De todas las formas de un Brujo Ilustrado, Magicam es la que más se acerca al Arte Hermético de Vim."
+    },
+    {
+     "c": "Salutem (Sa) \"Salud\""
+    },
+    {
+     "p": "Se pronuncia: \"sal-LOO-tem\""
+    },
+    {
+     "p": "Salutem gobierna la salud y el bienestar general de un objetivo. Los encantamientos de Salutem involucran enfermedades, edad y otras dolencias relacionadas con la salud de un objetivo. Para los humanos, la mayoría de los aspectos de los encantamientos de Salutem están incluidos en la magia del Corpus. Sin embargo, esta Forma es mucho más amplia que ser simplemente un equivalente no hermético de Corpus, ya que los encantamientos de Salutem también pueden afectar la salud de un animal o una planta. La salud de cualquier ser vivo puede verse afectada por los encantamientos de Salutem. Las entidades abstractas no pueden ser afectadas por los encantamientos de Salutem. La \"salud\" económica de una ciudad no podría mejorarse con un encanto Salutem; esto sería más bien propio de Fortunam."
+    },
+    {
+     "p": "Los encantamientos de Salutem no pueden replicar todos los aspectos de la magia de Corpus, Animal o Herbam. Un encantamiento Salutem sólo afecta a la salud de un objetivo. Por ejemplo, un encantamiento de Salutem no puede mejorar la fuerza de una persona para que sea más fuerte de lo normal o incluso por encima de la media; sin embargo, si una enfermedad ha causado que el objetivo se debilite, ya sea por la edad, una lesión o una enfermedad, esas imperfecciones podrían ser eliminadas por un encantamiento de Salutem para permitir que una persona tenga una fuerza promedio o cualquier fuerza que poseyera antes de que fuera atacada por la mal de la enfermedad."
+    },
+    {
+     "h": "Encantamientos"
+    },
+    {
+     "p": "Los Brujos Ilustrados lanzan y aprenden encantamientos de la misma manera básica que los magos herméticos lo hacen con los hechizos formulaicos. Aunque los Brujos Ilustrados no son capaces de lanzar encantamientos \"espontáneos\", sí son capaces de hacerlo directamente a partir de un texto de encantamiento que no han aprendido. A lo largo de este capítulo, los hechizos de los Brujos Ilustrados se denominan encantamientos, pero los Brujos Ilustrados se refieren a ellos como \"carmen\" (plural: carmina) en latín."
+    },
+    {
+     "c": "Diseño de encantamiento"
+    },
+    {
+     "p": "La habilidad de lanzar tanto encantamientos verbales conocidos como encantamientos a partir de texto se basa en la Puntuación de Lanzamiento del Brujo Ilustrado, que se calcula a continuación."
+    },
+    {
+     "c": "Puntuación de Lanzamiento:"
+    },
+    {
+     "p": "Técnica limítrofe + Forma limítrofe + Comunicación + Modificador de Aura"
+    },
+    {
+     "c": "Total de encantamiento:"
+    },
+    {
+     "p": "(Puntuación de Lanzamiento + Dado) /2"
+    },
+    {
+     "c": "Total de encantamiento cuando"
+    },
+    {
+     "p": "se lee el texto: (Puntuación de"
+    },
+    {
+     "f": "Lanzamiento + dado de estrés) / 5"
+    },
+    {
+     "p": "Si el total de encantamiento es mayor o igual al nivel del encantantamiento, el encantamiento tiene éxito y el mago no pierde la fatiga. Cuando el total de encantamiento es menor que el nivel de encantamiento, pero dentro de 10 o menos del nivel de encantamiento, el mago pierde un nivel de Fatiga y el encantamiento es lanzado con éxito. Si el total de encantamiento está más de 10 por debajo del nivel del encantamiento, el encantamiento falla y el lanzador pierde un nivel de Fatiga. El tipo de dado tirado depende de si el lanzador está en una situación estresante. Las situaciones normales, no de combate, requieren sólo un dado simple. Los encantamientos lanzados a partir de un texto siempre requieren una tirada de dado de estrés."
+    },
+    {
+     "c": "Lectura de los"
+    },
+    {
+     "p": "ENCANTAMIENTOS DESDE UN TEXTO"
+    },
+    {
+     "p": "Un Brujo Ilustrado puede lanzar hechizos directamente leyendo textos, los cuales están reunidos en grandes colecciones llamadas formularios. Los formularios no son textos en el sentido estándar y no tienen clasificaciones normales de Fuente o Calidad. Son simplemente colecciones de cientos o miles de encantamientos. Aunque un hechizo conocido requiere sólo unos segundos para ser lanzado, un hechizo de encantamiento de un formulario toma considerablemente más tiempo."
+    },
+    {
+     "p": "Los formularios tienden a estar mal organizados, con encantamientos de Fortunam, Salutem y Magicam mezclados. Primero, el lanzador debe localizar el encantamiento deseado en el formulario. El jugador debe realizar una tirada de Inteligencia + Idioma contra un Factor de Dificultad de 9, y si tiene éxito el lanzador localiza el encantamiento deseado en diez minutos. Si la tirada falla, el lanzador debe pasar diez minutos buscando el hechizo por cada punto por el cual la tirada falló. El lanzador debe sumar +1 al Factor de Dificultad objetivo por cada formulario superior a 1 que posea."
+    },
+    {
+     "p": "Una vez localizado el encantamiento, el lanzador debe pasar dos minutos por cada magnitud del encantamiento leyendo el texto. El tiempo necesario para lanzar un encantamiento a partir de un texto se duplica si la puntuación del lanzador es inferior a 4 y se cuadruplica si la puntuación es 2 o menos. Si la puntuación del idioma del personaje es inferior a 5, añade un dado de pifia por cada punto que esté por debajo de 5."
+    },
+    {
+     "p": "Los efectos de un encantamiento son muy específicos. Por ejemplo, existen diferentes encantamientos para curar un corte en un brazo versus sanar una herida por punción de flecha en un brazo. En la magia hermética, ambos podrían ser abordados por La mano curativa del cirujano. Para cada formulario, el Director de Juego debe establecer un nivel objetivo para una o más combinaciones de Técnica y Forma, y establecer un Factor de Dificultad objetivo de 3 a 9. Si el jugador tiene éxito en una tirada de dado simple contra el Factor de Dificultad, el hechizo deseado está contenido en el formulario, a menos que el Director de Juego determine lo contrario."
+    },
+    {
+     "c": "Alcances, duraciones y"
+    },
+    {
+     "p": "OBJETIVOS"
+    },
+    {
+     "p": "Al igual que los hechizos herméticos, todos los encantamientos deben tener un Alcance, Duración y Objetivo. Para los encantamientos, estos parámetros son los mismos que los utilizados por los magos herméticos (ArM5, páginas 174-178). Los parámetros básicos para un encantamiento son Personal, Momentáneo e Individuo. Los encantamientos que varían estos parámetros son más difíciles de lanzar, y el nivel del encantamiento aumenta al igual que los hechizos herméticos. Sólo los parámetros que se indican a continuación están disponibles para su uso en encantamientos. Además, el Alcance, la Duración y el Objetivo de un encantamiento conocido o textual son fijos y no pueden ser alterados durante el lanzamiento. En cambio, el personaje debe inventar un nuevo encantamiento para alterar los parámetros de un encantamiento conocido. El personaje recibe el beneficio a su Total de Laboratorio por conocer un encantamiento relacionado, de la misma manera que lo haría un mago Hermético (ArM5, página 160)."
+    },
+    {
+     "c": "Uso de Vis"
+    },
+    {
+     "p": "Los Brujos Ilustrados pueden utilizar vis en bruto en el lanzamiento de encantamientos. Los modificadores de Puntuación de Lanzamiento, modificadores de pifia y límite de vis son los mismos que los de los magos herméticos (ArM5, páginas 133). El conocimiento de las Artes de los Brujos Ilustrados no encaja perfectamente con las Artes Herméticas, y el Director de Juego debe usar el sentido común para permitir que se aplique en el lanzamiento de encantamientos. Si los efectos de un hechizo pueden ser duplicados por un hechizo hermético, cualquier vis que se pueda usar para ayudar a ese hechizo ayuda al encantamiento. Los Brujos Ilustrados no pueden estudiar a partir de la vis."
+    },
+    {
+     "p": "En general, al lanzar encantamientos Tueor, un lanzador puede utilizar vis Rego. Los encantamientos Succurro puede usar vis Creo, y los encantamientos Vulnero se beneficia de la vis Perdo. Los Brujos Ilustrados pueden utilizar vis Vim en el lanzamiento de encantamientos de Magicam o Fortunam. Un encantamiento de Salutem puede utilizar vis Corpus, Herbam, Animal, o Mentem dependiendo de la naturaleza del objetivo. Los encantamientos de Salutem que protegen contra una forma específica de Daño pueden utilizar vis Aquam, Auram, Terram, o Ignem dependiendo de las características específicas del encantamiento."
+    },
+    {
+     "caja": "Alcances, duraciones y objetivos de los Encantamientos",
+     "p": [
+      "Alcance: Personal, Toque/Ocular (+1) y Voz (+2)",
+      "Duración: Momentáneo, Diámetro (+1) y Solar (+2)",
+      "Objetivo: Individuo y Grupo (+1)"
+     ]
+    },
+    {
+     "h": "Actividades de laboratorio"
+    },
+    {
+     "p": "Los Brujos Ilustrados son capaces de crear dos clases de dispositivos mágicos: amuletos y chartae. Los amuletos requieren una estación para su creación, pero pueden contener múltiples cargas. Los Chartae (singular: charta) son dispositivos mágicos de un solo uso que los Brujos Ilustrados pueden producir con relativa rapidez. Ambas clases de dispositivos se transcriben en medios físicos, generalmente papel, pergamino o vitela. En general, los amuletos y chartae tienen el potencial de producir efectos más duraderos y poderosos que los encantamientos de un Brujo Ilustrado. Los Brujos Ilustrados también pueden crear amuletos de materiales más sustanciales, como metales o piedras preciosas grabadas."
+    },
+    {
+     "c": "Diseño de amuletos y chartas"
+    },
+    {
+     "p": "Todos los amuletos funcionan como dispositivos con cargas. No son dispositivos mágicos permanentes y contienen un número finito de usos. El mago siempre diseña específicamente un amuleto o charta para un solo sujeto. Si alguien que no sea el sujeto original intenta utilizar el dispositivo, no proporciona ningún beneficio a esa persona."
+    },
+    {
+     "p": "La capacidad de crear amuletos y chartae se basa en el Total de Laboratorio del personaje, que se calcula a continuación."
+    },
+    {
+     "p": "Total de Laboratorio: Técnica"
+    },
+    {
+     "f": "limítrofe + Forma limítrofe + Inteligencia + Artes Liberales + Modificador de Aura"
+    },
+    {
+     "p": "Cargas del amuletos: (Total de Laboratorio - Nivel de efecto amuleto) /5 (redondeado al alza)"
+    },
+    {
+     "p": "Total de Charta: Total de Laboratorio/2"
+    },
+    {
+     "p": "El jugador primero diseña el nivel de efecto del amuleto usando las Guías para encantamientos. El efecto debe estar completamente definido con un Objetivo, Duración y Alcance. El personaje no necesita tener conocimiento del efecto del encantamiento seleccionado, pero si conoce un encanto similar, puede añadir un bono por magnitud a su Total de Laboratorio como lo haría un mago hermético (ArM5, página 160)."
+    },
+    {
+     "p": "Una vez determinado el nivel del efecto, el personaje pasa una estación creando el amuleto. Por cada 5 puntos, o fracción, que el Total de Laboratorio del Brujo Ilustrado supere el efecto deseado, el amuleto contiene una carga. Si el Total de Laboratorio del personaje es menor que el efecto deseado, el personaje no puede crear el amuleto."
+    },
+    {
+     "p": "Los Chartae se crean de forma similar a un amuleto, excepto que sólo pueden tener una carga y esa carga se gasta tan pronto como se crea el charta; una vez que se usan sus efectos, pierden todo su poder. El jugador primero diseña el nivel de efecto del charta usando las reglas anteriores. Si el total del charta del personaje es mayor o igual que el efecto deseado, crea con éxito el charta. Un Brujo Ilustrado no puede reponer la carga de un charta como puede hacerlo con un amuleto."
+    },
+    {
+     "p": "El principal beneficio de los chartae es que Brujos Ilustrados puede crearlos relativamente rápido. Para crear un charta, un Brujo Ilustrado sólo necesita dedicar el tiempo necesario para elaborar un horóscopo para el receptor del encantamiento (ver Requisitos Astronómicos, más abajo) más una hora por cada magnitud del efecto deseado."
+    },
+    {
+     "p": "Un Brujo Ilustrado también puede crear un charta para un destinatario desconocido con antelación y dejar en blanco la identidad del destinatario del charta. Cuando el Brujo Ilustrado determina la persona para la que creará el charta, se pasa una hora elaborando un horóscopo y completando el charta con la información astronómica relevante y el nombre del destinatario. Un charta incompleto puede no recibir el bono al Total de Laboratorio por un horóscopo de nacimiento; la información astronómica del horóscopo de nacimiento debe estar integrada a lo largo del charta. Los hechiceros nunca pueden crear amuletos incompletos similares; el destinatario de un amuleto debe ser conocido desde el principio y no puede cambiar durante el proceso. Si el destinatario no se añade al charta antes de que expire, el charta es inútil. Del mismo modo, cuando se añade un destinatario, sólo obtiene el beneficio del charta durante el resto de su duración."
+    },
+    {
+     "c": "Requerimientos Astronómicos"
+    },
+    {
+     "p": "Todos los amuletos y chartae incorporan elementos astronómicos. Un Brujo Ilustrado debe determinar el horóscopo del receptor del dispositivo e incluir la información astronómica relevante en él. Un simple horóscopo diario es suficiente para escribir un charta, y añade +5 al Total de Laboratorio del personaje, pero si en cambio se crea un horóscopo de nacimiento, el astrónomo añade +10 a su Total de Laboratorio. El bono por un horóscopo de nacimiento sólo se aplica cuando el blanco del encantamiento es Individuo, Grupo, o Línea de sangre. El requisito de un horóscopo de nacimiento para los Objetivos de Grupo o Línea de sangre se cumple con la elección del horóscopo del miembro más prominente del grupo en cuestión."
+    },
+    {
+     "p": "Para crear un horóscopo para el objetivo, el creador debe conocer la ubicación actual del receptor y tener éxito en una tirada de Inteligencia + Artes Liberales (astronomía) contra un Factor de Dificultad de 6; el proceso le lleva a los hechiceros limítrofes una hora. Si el Brujo Ilustrado crea un horóscopo de nacimiento, debe conocer el lugar y la hora de nacimiento del objetivo y tener éxito en una tirada de Inteligencia + Artes Liberales (astronomía) contra un Factor de Dificultad de 9; el proceso le lleva al Brujo Ilustrado un día completo de trabajo. El tiempo necesario para lanzar un horóscopo sólo es relevante cuando se crea un charta. Si el Brujo Ilustrado está creando un amuleto, la información astronómica es revisada e incorporada a lo largo de la estación. Si el Brujo Ilustrado no logra crear el horóscopo para el receptor, el dispositivo no tiene efecto."
+    },
+    {
+     "c": "Alcances, duraciones y"
+    },
+    {
+     "p": "OBJETIVOS"
+    },
+    {
+     "p": "Al igual que los dispositivos herméticos, todos los amuletos y chartae deben tener un Alcance, Duración y Objetivo. Sólo los parámetros que se enumeran a continuación están disponibles para su uso en amuletos y chartae. Los parámetros base para amuletos y chartae son Toque, Momentáneo e Individuo. Los amuletos y chartae que varían de estos parámetros son más difíciles de lanzar, y el nivel del dispositivo se incrementa al igual que los hechizos herméticos. Las magnitudes utilizadas para determinar el nivel de hechizo son ligeramente diferentes para los amuletos y los chartae, y se enumeran en el inserto."
+    },
+    {
+     "p": "Todos los amuletos y chartae tienen Alcance: Toque - un dispositivo debe estar en contacto físico con el objetivo para que tenga algún efecto. Cuando el Objetivo es Grupo, el dispositivo debe estar en posesión del líder del grupo. Para los requisitos del Objetivo Línea de sangre, ver ArM5 página 149. Para los Objetivos Estructura y Límite, el encantamiento debe colocarse en algún lugar cerca de la entrada principal del lugar correspondiente."
+    },
+    {
+     "p": "Los hechiceros pueden crear un amuleto o charta con una Duración de estación. El efecto del dispositivo dura hasta el próximo solsticio o equinoccio. Para determinar el nivel de efecto del amuleto o charta, la duración de estación añade +3 magnitudes al nivel del efecto."
+    },
+    {
+     "caja": "Alcances, duraciones y objetivos para amuletos y chartae",
+     "p": [
+      "Alcance: Toque Duration: Momentáneo, Solar (+1), Lunar (+2), y estación (+3)",
+      "Objetivo: Individuo, Grupo (+1), Línea de sangre (+2), Estructura (+3), y Límite (+4)"
+     ]
+    },
+    {
+     "c": "Efectos de amuletos y"
+    },
+    {
+     "p": "CHARTAE"
+    },
+    {
+     "p": "El portador de un amuleto o charta no tiene control sobre cuándo se gasta una carga. Tan pronto como un amuleto es colocado o situado en un lugar apropiado, se gasta una carga y el efecto dura de acuerdo a la Duración establecida por el creador. Cuando esa Duración se completa, se gasta la siguiente carga. Si un amuleto no está en contacto físico con un objetivo apropiado, no se gasta ninguna carga. En contraste, la carga de una charta se gasta tan pronto como se crea, incluso si la charta no está en posesión de su destinatario final. Los Chartae sólo son útiles si el destinatario los recibe en el momento de su finalización."
+    },
+    {
+     "p": "Un amuleto o charta no puede producir efectos que requieran Concentración, tengan Penetración, o sean activados por activadores ambientales. Los efectos mágicos de los dispositivos, como los que se enumeran en ArM5, página 157, que no sean Penetración, son inapropiados para amuletos y chartae; sin embargo, los chartae y amuletos pueden utilizar bonos de forma y material."
+    },
+    {
+     "c": "Requisitos de laboratorio"
+    },
+    {
+     "p": "Para que un Brujo Ilustrado pueda realizar actividades de laboratorio, sus requerimientos son mucho más simples que los del equivalente hermético. El hechicero sólo necesita poseer los accesorios básicos para crear un horóscopo, instrumentos de escritura, y un lugar para poner la pluma en el pergamino. Los laboratorios de algunos Brujos Ilustrados son mucho más complejos, sin embargo, porque también practican las artes alquímicas."
+    },
+    {
+     "c": "Textos de laboratorio"
+    },
+    {
+     "p": "Los Brujos Ilustrados crean y utilizan textos de Laboratorio de la misma manera básica que los Textos de Laboratorio Hermético (ArM5, página 161). La única diferencia es que los hechizos de los Brujos Ilustrados son mucho más simples y cortos que los herméticos; por lo tanto, un Brujo Ilustrado es capaz de escribir o copiar muchos más niveles de encantamientos por estación que un mago hermético. Este beneficio no se extiende a los textos de laboratorio para amuletos o chartae, que son casi tan complicados como sus equivalentes herméticos."
+    },
+    {
+     "c": "Redacción de textos de"
+    },
+    {
+     "p": "laboratorio: Idioma x 100 niveles de encantamiento por estación Idioma x 20 niveles de dispositivo por estación"
+    },
+    {
+     "c": "Copia de textos de laboratorio:"
+    },
+    {
+     "p": "Profesión (escriba) x 300 niveles de encantamiento por estación Profesión (escriba) x 60 niveles de dispositivo por estación"
+    },
+    {
+     "c": "Inventar y aprender nuevos"
+    },
+    {
+     "p": "ENCANTAMIENTOS"
+    },
+    {
+     "p": "Los Brujos Ilustrados aprenden encantamientos de un maestro y los inventan como lo hacen sus contrapartes Herméticos (ArM5, página 151). Sin embargo, debido a que sus encantamientos son mucho más simples, los niveles máximos totales de encantamientos aprendidos en una estación es el Total de Laboratorio del profesor en la combinación de Arte aplicable multiplicado por cinco. Del mismo modo, al crear nuevos encantamientos, ya sea desde un texto de laboratorio o desde cero, un Brujo Ilustrado puede multiplicar por cinco su Total de Laboratorio."
+    },
+    {
+     "p": "Hay que recordar que los encantamientos son mucho más específicos que los hechizos herméticos, y que cinco encantamientos, en la mayoría de los casos, son menos flexibles que un hechizo formulaico."
+    },
+    {
+     "h": "Mitigación de los efectos de interacción de Reinos"
+    },
+    {
+     "p": "El Virtud Rogar a los poderes permite a un personaje mitigar o eliminar los efectos negativos de la interacción de Reinos (ArM5, página 269). Los magos con las Virtudes Rogar a los poderes o Rogar a los poderes (Reino) , pueden reducir los efectos de interacción de Reinos sobre su magia. La Virtud Rogar a los poderes no tiene efecto en áreas donde no hay interacción negativa de Reinos. No puede, por ejemplo, ser usado para ayudar a una Habilidad Mágica Sobrenatural en un aura feérica. Aunque los magos pueden llamar a entidades fuera del Reino Mágico, esto no significa que estén practicando una habilidad sobrenatural alineada con ese reino. Los poderes presentados en este capítulo están alineados con el Reino Mágico."
+    },
+    {
+     "p": "Al lanzar un encantamiento o crear un amuleto o un charta, el personaje llama a los poderes del Reino del que busca ayuda. El Brujo Ilustrado generalmente selecciona los poderes a llamar basándose en el aura en la que está lanzando el encantamiento, está creando el amuleto, o espera que el amuleto sea usado. Al lanzar un encantamiento, el lanzador nombra en voz alta y con firmeza los poderes que invoca para ayudarlo. El hechicero no puede usar Magia silenciosa o hacer un encantamiento en silencio mientras usa la Virtud Rogar a los poderes. Si está creando un amuleto o un charta, el creador invoca los poderes transcribiendo los nombres de varias criaturas de poder en el dispositivo."
+    },
+    {
+     "c": "Total de Rogar a los poderes:"
+    },
+    {
+     "f": "dado de estrés + Presencia + Conocimiento (Reino)"
+    },
+    {
+     "p": "Un Brujo Ilustrado añade su Total de Rogar a los poderes a su Puntuación de Lanzamiento o Total de Laboratorio. El Total de Rogar a los poderes nunca puede ser mayor que la cantidad absoluta del componente Modificador de Aura al lanzamiento o Total de Laboratorio. Por lo tanto, Rogar a los poderes sólo ayuda a un Brujo Ilustrado a superar los efectos de interacción negativos de un aura. Nunca ayuda a un Brujo Ilustrado a lograr el efecto total inicial requerido para crear el encantamiento o dispositivo, y no puede ayudar en la Penetración. Si el Brujo Ilustrado recurre a un poder distinto de aquel en el que se produce la magia, el Total de Rogar a los poderes se divide por el aura hostil."
+    },
+    {
+     "p": "Por ejemplo, Giacomo, un Brujo Ilustrado, quiere hacer un encantamiento simple en las calles de Bolonia. El aura local es de Dominio 3, que resulta en un modificador de aura de -9. Llama en voz alta a unos cuantos ángeles para que le ayuden en su hechizo. Giacomo tiene una Presencia de 1 y un Conocimiento del Reino Divino de 3; él tiró un 6 en su dado de estrés. Su total de Rogar a los poderes es 10, pero como el modificador del aura local es sólo -9, se ignora el punto extra y lanza el encantamiento como si el aura divina no estuviera presente, porque los ángeles lo están asistiendo. Pero Giacomo podría haber recurrido a los poderes de la magia. Tiene un Conocimiento del Reino Mágico de 2, lo que habría resultado en un Total de Rogar a los poderes de 9, pero debido a que está en un aura Divina de 3, el beneficio se reduce a sólo 3. Si Giacomo hubiera llamado a los poderes Mágicos, tendría que vencer al modificador de aura restante de -6 para el Dominio."
+    },
+    {
+     "p": "El Brujo Ilustrado puede recurrir a los poderes de múltiples reinos en su súplica, aunque al hacerlo aumenta el riesgo de enfurecer a los poderes a los que llama. Por lo general, los poderes múltiples sólo se tratan en amuletos o chartae porque el creador no sabe adónde puede llevar los objetos el portador. Cada vez que se activa la magia de un amuleto o charta, el jugador tira para determinar el Total de Rogar a los poderes para el aura local. Si el Brujo Ilustrado ha invocado múltiples poderes, el jugador añade sus totales de Rogar a los poderes de los diferentes reinos que ha incluido en su encantamiento. En caso de que el jugador pifie, añadirá una dado de pifia adicional por cada reino rogado. Los efectos de una pifia se describen más adelante, en la sección \"Peligros Mágicos\"."
+    },
+    {
+     "p": "Por ejemplo, Giacomo quiere lanzar un hechizo en un aura infernal de 4. No está dispuesto a invocar esos poderes, por lo que recurre a los poderes de la Magia, Feérico y Divino. Suma sus totales de Conocimiento (Reino) y su tirada de un dado de estrés. La tirada es un 6 y su combinación de sus Puntuaciones de Conocimiento (Reino) suman otro 6, más su Presencia de 1, por lo que obtiene un total de 13. Esto se divide por el aura infernal de 4. Giacomo es capaz de ignorar 3 niveles de modificadores negativos de reino y lanzar su encantamiento con un -1 solamente debido al aura. Si Giacomo hubiera tenido una pifia, habría tirado ocho dados de la pifia - cuatro extra por el aura infernal y tres más porque rogaba a tres poderes separados."
+    },
+    {
+     "h": "Iniciaciones de Mathematicus sin el Don"
+    },
+    {
+     "p": "Debido al alto coste en términos de tiempo de un maestro y los Defectos impuestos a los mathematici sin el Don por los Ordalías, pocos están dispuestos a aprender más que unas pocas de las Artes de la tradición. Un jugador que desea jugar un compañero mathematicus debe tomar tanto el Defecto como la Virtud para cada Iniciación listada. Las Iniciaciones descritas a continuación son sólo ejemplos, sin embargo, y la compañía es libre de permitir que un personaje sin el Don comience a jugar con otros Defectos. Como muestran los ejemplos siguientes, los Defectos típicos impuestos por la Ordalía están relacionados con la habilidad del mathematicus para practicar su magia. Un personaje sin el Don es incapaz de aprovechar las habilidades mágicas como lo hacen los personajes con el Don, y los Defectos impuestos por las Ordalías son evidencia de este hecho."
+    },
+    {
+     "c": "Iniciación a la Técnica Tueor"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 21 Bonificación de Guión: +20 (+3 Prueba, +9 Ordalía mayor, +3 Ordalía menor, +3 Tiempo del Mistagogo, +1 Tiempo del Iniciado, +1 Bono simpático)"
+    },
+    {
+     "p": "El Iniciado debe pasar una estación al servicio de su maestro demostrando que tiene el conocimiento para usar correctamente el Don que el maestro está a punto de impartir. Durante este período, el maestro pone a prueba los conocimientos de Philosophiae del alumno. Si la puntuación del personaje está por debajo de 2, no será Iniciado. El maestro pasa la segunda estación enseñando al Iniciado en la Técnica Tueor. El personaje adquiere el Defecto mayor Magia de contacto, el Defecto menor Magia efímera, y una puntuación de 1 en Tueor."
+    },
+    {
+     "c": "Iniciación a la Forma Fortunam"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bonificación de Guión: +14 (+3 Prueba, +6 Ordalías menores (2), +3 Tiempo del Mistagogo, +1 Tiempo del Iniciado, +1 Bono simpático)"
+    },
+    {
+     "p": "El Iniciado debe pasar una estación al servicio de su maestro demostrando que tiene el conocimiento para usar correctamente el Don que el maestro está a punto de impartir. Durante este periodo el maestro pone a prueba los conocimientos de Teología del alumno. Si la puntuación del personaje está por debajo de 2, no será Iniciado. El maestro pasa la segunda estación enseñando al Iniciado la Forma Fortunam. El personaje adquiere los Defectos menores Magus descuidado y Magia extraña y una puntuación de 1 en Fortunam."
+    },
+    {
+     "c": "Iniciación a la Forma Magicam"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bonificación de Guión: +14 (+3 Prueba, +6 Ordalías menores (2), +3 Tiempo del Mistagogo, +1 Tiempo del Iniciado, +1 Bono simpático)"
+    },
+    {
+     "p": "El Iniciado debe pasar una estación al servicio de su maestro demostrando que tiene el conocimiento para usar correctamente el Don que el maestro está a punto de impartir. Durante este período, el maestro evalúa los conocimientos del alumno sobre Conocimiento Mágico. Si la puntuación del personaje está por debajo de 2, no será Iniciado. El maestro pasa la segunda estación enseñando al Iniciado la Forma Magicam. El personaje adquiere los Defectos menores Magia débil y Efectos secundarios y una puntuación de 1 en Magicam."
+    },
+    {
+     "c": "Iniciación en la Forma Salutem"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bonificación de Guión: +14 (+3 Prueba, +6 Ordalías menores (2), +3 Tiempo del Mistagogo, +1 Tiempo del Iniciado, +1 Bono simpático)"
+    },
+    {
+     "p": "El Iniciado debe pasar una estación al servicio de su maestro demostrando que tiene el conocimiento para usar correctamente el Don que el maestro está a punto de impartir. Durante este periodo, el maestro pone a prueba los conocimientos de Medicina. Si la puntuación del personaje está por debajo de 2, no será Iniciado. El maestro pasa la segunda estación enseñando al Iniciado la Forma Salutem. El personaje adquiere los Defectos menores Sin Defensas Mágicas y Artes limítrofes Incompatibles (Vulnero y Salutem) y una puntuación de 1 en Salutem."
+    },
+    {
+     "c": "Iniciación a la Habilidad de Rogar a los poderes divinos"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bonificación de Guión: +14 (+3 Prueba, +9 Ordalía mayor, +1 Tiempo del Iniciado, +1 Bono simpático)"
+    },
+    {
+     "p": "El Iniciado debe pasar una estación al servicio de su maestro demostrando que tiene el conocimiento para usar correctamente el Don que el maestro está a punto de impartir. Durante este período, el maestro pone a prueba el Conocimiento del Dominio del estudiante. Si la puntuación del personaje está por debajo de 2, no será Iniciado. El personaje adquiere el Defecto mayor Propenso a la Intervención y la Virtud menor Rogar a los poderes divinos."
+    },
+    {
+     "caja": "Guías de Tueor Fortunam",
+     "p": [
+      "Siempre que un personaje bajo la influencia de un encantamiento Tueor Fortunam haga una tirada enfrentada contra un personaje con Resistencia Mágica, el encantamiento deberá penetrar la Resistencia Mágica del personaje contrario para ser efectivo. Se debe utilizar un encantamiento diferente para cada Habilidad afectada. Los hechizos de Fortunam afectan las tiradas en Habilidades, no todos los dado de estrés o las tiradas de pifia. No tienen ningún efecto en las tiradas para aprender a partir de vis, experimentación, o dados de pifia relacionados con el Crepúsculo, por ejemplo.",
+      "General: Reduce el número de dados de pifia que un personaje debe tirar para una sola habilidad. Cada magnitud del efecto elimina un dado de pifia.",
+      "Nivel 1: Permite que un jugador vuelva a tirar una tirada fallida para una sola habilidad donde el Factor de Dificultad no es mayor de 3 y usar la mejor de las dos tiradas.",
+      "Nivel 2: Permite que un jugador vuelva a tirar una tirada fallida para una sola habilidad donde el Factor de Dificultad no sea mayor de 6 y usar la mejor de las dos tiradas.",
+      "Nivel 2: Evita que le ocurran contratiempos aleatorios al personaje.",
+      "Nivel 3: Permite que un jugador vuelva a tirar una tirada fallida para una sola habilidad donde el Factor de Dificultad no sea mayor de 9 y usar la mejor de las dos tiradas.",
+      "Nivel 4: Permite que un jugador vuelva a tirar una tirada fallida para una sola habilidad donde el Factor de Dificultad no sea mayor de 12 y usar la mejor de las dos tiradas.",
+      "Nivel 5: Permite a un personaje volver a tirar una tirada enfrentada fallida para una sola habilidad.",
+      "Nivel 5: Permite que un jugador vuelva a tirar una tirada fallida para una sola habilidad donde el Factor de Dificultad no sea mayor de 15 y usar la mejor de las dos tiradas.",
+      "Nivel 10: Permite a un jugador tratar una tirada de dado de estrés de 0 como un 10 para una única habilidad, eliminando la posibilidad de pifia."
+     ]
+    },
+    {
+     "h": "Defensas mágicas"
+    },
+    {
+     "p": "Los Brujos Ilustrados reciben una Defensa mágica contra ciertos efectos mágicos específicos de Formas Herméticas. Las defensas específicas que poseen se enumeran a continuación, en relación con cada una de las Artes del Brujo Ilustrado, y su mecánica se describe en la Introducción a este libro. Si un personaje no posee un Arte o Habilidad Sobrenatural en particular, no le otorga ninguna defensa."
+    },
+    {
+     "p": "Arte: Tueor Defensa: Fortuna alácrita Efecto: Defensa contra los efectos de Terram."
+    },
+    {
+     "p": "Arte: Succurro Defensa: Expiración acelerada Efecto: Defensa contra efectos de Corpus o Mentem."
+    },
+    {
+     "p": "Arte: Vulnero Defensa: Magias de confusión Efecto: Defensa contra efectos de Corpus."
+    },
+    {
+     "p": "Arte: Fortunam Defensa: Magias de confusión Efecto: Defensa contra efectos de Mentem."
+    },
+    {
+     "p": "Arte: Magicam Defensa: Magias de confusión Efecto: Defensa contra efectos de Vim lanzados sobre los encantamientos del Brujo Ilustrado."
+    },
+    {
+     "p": "Arte: Salutem Defensa: Fortaleza Mágica Efecto: Defensa contra efectos de Corpus."
+    }
+   ]
+  },
+  {
+   "id": "d-guias",
+   "n": "Guías de encantamientos",
+   "pags": "100-107",
+   "pdf": 100,
+   "bloques": [
+    {
+     "h": "Guías de encantamientos"
+    },
+    {
+     "p": "Las siguientes son las Guías y ejemplos de encantamientos para Brujos Ilustrados."
+    },
+    {
+     "h": "Fortunam"
+    },
+    {
+     "p": "Los encantamientos Fortunam afectan a la suerte de un personaje. Los encantamientos de Tueor Fortunam protegen al personaje de la mala suerte, y los de Succurro Fortunam le da buena suerte. Los encantamientos de Vulnero Fortunam - o maldiciones - eliminan cualquier buena suerte que el personaje pueda tener y hacen que se vuelva desafortunado. Dado que la suerte puede abarcar no sólo lo que hace un personaje, sino también lo que se le hace a un personaje o cerca de él, los encantamientos de Fortunam tienen consideraciones especiales con respecto a la Resistencia mágica."
+    },
+    {
+     "p": "Los encantamientos Vulnero Fortunam deben, por supuesto, superar la Resistencia mágica y penetrar para afectar a su objetivo. Si un personaje está protegido por un encantamiento Tueor Fortunam y participa en una tirada enfrentada, el encantamiento Tueor debe penetrar en la Resistencia mágica del personaje contrario para tener algún efecto. Sin embargo, cuando un encantamiento Succurro Fortunam sólo afecta al objetivo (mejora su suerte y no está interactuando con otro), no necesita penetrar en la Resistencia mágica de nadie más que en la suya propia."
+    },
+    {
+     "c": "Tueor Fortunam Mantener la inconstante mano del destino"
+    },
+    {
+     "p": "TuFo Nivel 5 A: Toque, D: Solar, O: Ind Durante todo el tiempo que dura el encantamiento, el personaje no está sujeto a ningún percance aleatorio. Siempre que el Director de Juego determina que algo ocurre al azar, el personaje protegido por el encantamiento no es seleccionado. Por ejemplo, si un orinal se vacía en la calle, el personaje no será alcanzado, pero sus compañeros sí. Si el Director de Juego determina a quién robará aleatoriamente un carterista, el personaje protegido por el encantamiento no puede ser seleccionado."
+    },
+    {
+     "p": "(Base 2, +1 Toque, +2 Solar)"
+    },
+    {
+     "c": "Otorgar Fortuna Belli (Un Arma)"
+    },
+    {
+     "p": "TuFo Nivel 15 A: Toque, D: Diam, O: Ind Existen diferentes versiones de este encantamiento para cada habilidad marcial. Durante la duración del hechizo, si la Ventaja de Ataque del personaje usando su Un Arma Habilidad es 0 o menos, ambos combatientes vuelven a tirar. Si la segunda tirada produce una Ventaja de Ataque positiva, se usa. Si el jugador pifia en cualquiera de sus tiradas, ese resultado se descarta a menos que pifie en ambas tiradas, en cuyo caso sufre la pifia menos grave."
+    },
+    {
+     "p": "(Base 5, +1 Toque, +1 Diámetro)"
+    },
+    {
+     "c": "Encantamiento contra el capricho (Arma Grande)"
+    },
+    {
+     "p": "TuFo Nivel 20 A: Toque, D: Diam, O: Ind Durante el tiempo que dura el encantamiento, el jugador trata cada tirada de dado de estrés para su Habilidad Arma Grande como tiradas de dado simples; excepto cuando el jugador saca un 1, en este caso la tirada es tratada como si fuese una tirada de estrés. El personaje no puede pifia con su Habilidad Arma Grande mientras este encantamiento esté en efecto. Un encantamiento diferente debe ser usado para cualquier otra Habilidad."
+    },
+    {
+     "f": "(Base 10, +1 Toque, +1 Diámetro)"
+    },
+    {
+     "c": "Succurro Fortunam La fortuna favorece a los audaces"
+    },
+    {
+     "p": "SuFa Nivel 5 A: Toque, D: Solar, O: Ind El jugador recibe un bono de +2 a todas las tiradas que involucren a su personaje donde la suerte es un factor mayor que la habilidad o el talento. El personaje sobresale en los juegos de azar y en otras situaciones en las que los beneficios se distribuyen por azar. Si el jugador hace una tirada enfrentada, el encantamiento debe penetrar la Resistencia Mágica del personaje contra quien se hace la tirada."
+    },
+    {
+     "p": "(Base 2, +1 Toque, +2 Solar)"
+    },
+    {
+     "c": "Regalo de Venus (Bendición de Venus)"
+    },
+    {
+     "p": "SuFa Nivel 25 A: Toque, D: Solar, O: Ind El personaje se beneficia de la Virtud Bendición de Venus durante todo el tiempo que dure el encantamiento. El personaje dice las cosas correctas, coge al objetivo en el estado de ánimo correcto, y generalmente se beneficia de circunstancias fortuitas, añadiendo +3 a todas las tiradas de Comunicación y Presencia que involucren a personajes sexualmente compatibles en situaciones apropiadas. Si el objeto de los avances del personaje posee Resistencia mágica, el encantamiento debe penetrar para que tenga efecto."
+    },
+    {
+     "p": "Este encantamiento existe para cada Virtud elegible. La siguiente es una lista no exhaustiva de ejemplos de otros encantamientos, en la categoría el Regalo de [Dios]: Prometeo (Pedagogo), Marte (Berserker), Mercurio (Reflejos rápidos), Hércules (Reservas de fuerza), Hera (Determinación), Fortuna (Suerte), Apolo (Creatividad), y Minerva (Sentido común)."
+    },
+    {
+     "caja": "Guías de Succurro Fortunam",
+     "p": [
+      "Los encantamientos de Succurro Fortunam afectan tanto al personaje sobre el que se lanzan, como a cualquier persona con la que ese personaje interactúe; por lo tanto, deben penetrar la Resistencia Mágica del blanco y la de cualquier personaje contra el que el personaje intente utilizar la Habilidad o Característica mejorada. Se deben utilizar diferentes encantamientos para cada Habilidad o Característica afectada. El jugador no tiene la opción de seleccionar qué Habilidad o Característica afecta el encantamiento sin inventar un nuevo encantamiento. La compañía debe usar el sentido común en la selección de las Virtudes apropiadas para los encantamientos. Por ejemplo, un efecto Fortunam no puede otorgar Virtudes que afecten la acumulación de puntos de experiencia, permitir que se aprendan clases específicas de Habilidades, proporcionar al personaje beneficios de un tercero u otorgar un objeto físico. Esta Forma no puede otorgar también otras Virtudes - Estatus Sociales y Virtudes Divinas o Infernales, por ejemplo.",
+      "Nivel 1: Proporciona un bono de +1 a todas las tiradas relacionadas con la suerte. (Como la Virtud Suerte, ver ArM5, página 87.)",
+      "Nivel 2: Proporciona un bono de +1 a las tiradas de una sola habilidad no sobrenatural.",
+      "Nivel 2: Proporciona un bono de +2 a todas las tiradas relacionadas con la Suerte.",
+      "Nivel 5: Proporciona un bono de +3 a todas las tiradas relacionadas con la Suerte.",
+      "Nivel 5: Proporciona un bono de +2 a las tiradas de una sola habilidad no sobrenatural.",
+      "Nivel 10: Conceder una Virtud general menor.",
+      "Nivel 10: Proporciona un bono de +3 a tiradas de una sola habilidad no sobrenatural.",
+      "Nivel 10: Proporcionar un bono de +1 a todas las tiradas de Habilidad usando una sola característica.",
+      "Nivel 15: Proporcionar un bono de +2 a todas las tiradas de Habilidad usando una sola característica.",
+      "Nivel 20: Concede una Virtud general mayor.",
+      "Nivel 20: Proporciona un bono de +3 a todas las tiradas de Habilidad usando una sola característica."
+     ]
+    },
+    {
+     "p": "(Base 10, +1 Toque, +2 Solar)"
+    },
+    {
+     "c": "Encantamiento de Rapidez"
+    },
+    {
+     "p": "SuFa Nivel 20 A: Per, D: Solar, O: Ind Durante todo el tiempo que dure el encantamiento, el personaje se beneficia de las circunstancias fortuitas que rodean todos los intentos de usar cualquier Habilidad o tirada que involucren su Rapidez. Por ejemplo, en combate, el Total de Iniciativa del personaje aumenta en +1 porque su mano está en la empuñadura de su arma cuando ocurre el combate, su adversario se resbala sobre una superficie suelta, o una correa en su equipo se mueve inesperadamente o se rompe, desequilibrando así a su adversario. Este encantamiento existe para cada característica."
+    },
+    {
+     "p": "(Base 10, +2 Solar)"
+    },
+    {
+     "c": "Vulnero Fortunam Maldición de Fortuna"
+    },
+    {
+     "p": "VuFo Nivel 20 A: Ocular, D: Solar, O: Ind."
+    },
+    {
+     "p": "Cada vez que el objetivo de este encantamiento tira para una pifia, un dado adicional se añade al número de dados de pifia que el personaje debe lanzar. El personaje también sufre acontecimientos desafortunados menores a lo largo de la duración del hechizo. Ninguno de estos eventos es significativo, pero son suficientes para alertar a una persona perceptiva de la presencia de la maldición. El jugador puede tirar Percepción + Conocimiento Mágico contra un Factor de Dificultad de 8 (12 menos la magnitud del encantamiento) para que su personaje se dé cuenta de que ha sido maldecido."
+    },
+    {
+     "p": "(Base 5, +1 Ocular, +2 Solar)"
+    },
+    {
+     "c": "Dispersar Fortuna Belli (Un Arma)"
+    },
+    {
+     "p": "VuFo Nivel 5 A: Voz, D: Diam, O: Ind Esta maldición existe para cada Habilidad Marcial. Durante la duración de la maldición, si la Ventaja de Ataque del personaje usando su Habilidad Un Arma es mayor que 0, ambos combatientes vuelven a tirar. Si la segunda tirada produce un 0 o una Ventaja de Ataque negativa, se usa. Si no lo hace, la maldición expira y se utiliza la peor de las dos tiradas. Si el jugador logra una tirada de Percepción + Conocimiento Mágico contra un Factor de Dificultad de 11 (12 menos la magnitud del encantamiento), el personaje se da cuenta de que ha sido maldecido."
+    },
+    {
+     "p": "(Base 2, +2 Voz, +1 Diámetro)"
+    },
+    {
+     "c": "Maldición de la Debilidad"
+    },
+    {
+     "p": "VuFo Nivel 25 A: Voz, D: Diam, O: Ind La víctima de esta maldición se vuelve especialmente desafortunada cuando usa todas las Habilidades relacionadas con Fuerza, y sufre una penalización de -1 a cualquier tirada que involucre esa característica. Existen diferentes versiones de la maldición para cada una de las Características. El personaje sufre problemas menores mientras hace cualquier cosa que tenga que ver con la Fuerza: el sudor de su frente le pica los ojos mientras levanta algo, se le afloja el pie o se le resbala el agarre en el momento equivocado. Si el jugador logra una tirada de Percepción + Conocimiento Mágico contra un Factor de Dificultad de 7 (12 menos la magnitud del encantamiento), el personaje se da cuenta de que ha sido maldecido."
+    },
+    {
+     "p": "(Base 10, +2 Voz, +1 Diámetro)"
+    },
+    {
+     "caja": "Guías de Vulnero Fortunam",
+     "p": [
+      "Se debe utilizar un encantamiento Vulnero Fortunam diferente para cada Habilidad o característica afectada. El jugador no tiene la opción de seleccionar a qué Habilidad o característica afecta el encantamiento. Todos los encantamientos de Vulnero Fortunam causan pequeñas desgracias o inconvenientes a sus víctimas, además de los efectos mecánicos del juego. Cuanto más poderosa sea la maldición, más frecuentes y molestas deben ser las molestias. Los personajes astutos pueden darse cuenta de que han sido maldecidos. Para descubrir la maldición, el jugador debe hacer una tirada de Percepción + Conocimiento Mágico contra un Factor de Dificultad de 12, menos la magnitud del encantamiento de Vulnero Fortunam; cuanto más poderosa sea la maldición, más obvia será.",
+      "General: Aumenta el número de dados de pifia que un jugador debe tirar. Cada magnitud del encantamiento añade un dado de pifia.",
+      "Nivel 2: Modifica una sola tirada de Habilidad en -1.",
+      "Nivel 2: Fuerza a un personaje a volver a tirar una tirada enfrentada para una sola habilidad una vez y usar la peor de las dos tiradas.",
+      "Nivel 5: Modifica una sola tirada de Habilidad en -2.",
+      "Nivel 10: Modifica una sola tirada de Habilidad en -3.",
+      "Nivel 10: Modifica todas las tiradas de Habilidad usando una sola característica en -1.",
+      "Nivel 10: Fuerza a un jugador a tratar todas las tiradas simples como una tirada de dado de estrés para una sola habilidad; pero si el jugador tira a 1, ya no tirará de nuevo.",
+      "Nivel 15: Modifica todas las tiradas de Habilidad usando una sola característica en -2.",
+      "Nivel 20: Modifica todas las tiradas de Habilidad usando una sola característica en -3."
+     ]
+    },
+    {
+     "h": "Magicam"
+    },
+    {
+     "p": "Los encantamientos de Magicam protegen a los usuarios de la magia maliciosa o mejoran los amuletos y chartae de un personaje. Los encantamientos de Tueor Magicam protegen al personaje de la magia maliciosa. Los encantamientos de Succurro Magicam pueden aumentar la fuerza, la duración o el alcance de otros encantamientos. Los encantamientos de Vulnero Magicam se utilizan para contrarrestar o eliminar los efectos mágicos negativos."
+    },
+    {
+     "p": "Aunque los encantamientos de Magicam pueden replicar algunos de los efectos de los hechizos de Vim, no pueden influir directamente en los demonios. El Ataque mágico de un demonio puede ser reducido o anulado, pero los encantamientos Magicam no pueden controlar o dañar al demonio mismo. Al igual que los hechizos Vim, un objetivo individual puede aplicarse a una sola persona o a un hechizo/encantamiento/efecto mágico."
+    },
+    {
+     "p": "Muchos encantamientos de las Guías de Magicam son descritos como Generales. Es importante recordar que no existen encantamientos \"generales\"; cada encantamiento debe ser aprendido en un nivel específico de efecto. Aunque las Puntuaciones de Artes de un personaje sean más altas que el encantamiento que él conoce, el personaje sólo puede lanzar el encantamiento conocido."
+    },
+    {
+     "c": "Tueor Magicam Encantamiento de fortaleza mágica contra el rayo"
+    },
+    {
+     "p": "TuMg Nivel 5 A: Per, D: Diam, O: Ind Este encantamiento añade +8 al Total de Aguante del lanzador contra cualquier Daño causado por un rayo mágico. Existe una versión diferente de este encantamiento para otras clases de daños."
+    },
+    {
+     "p": "(Base 4, +1 Diámetro)"
+    },
+    {
+     "c": "Encantamiento de Fortuna alácrita contra la Tierra"
+    },
+    {
+     "p": "TuMg Nivel 10 A: Per, D: Diam, O: Ind Este encantamiento añade +4 al Total de Defensa del lanzador contra cualquier ataque mágico a base de tierra o piedra dirigido a él. Existe una versión diferente de este encantamiento para otras clases de daño mágico."
+    },
+    {
+     "p": "(Base 5, +1 Diámetro)"
+    },
+    {
+     "c": "Encantamiento contra Maldición"
+    },
+    {
+     "p": "TuMg Nivel 10 A: Toque, D: Solar, O: Ind Este encantamiento protege al objetivo contra una única Habilidad Sobrenatural, Maldición en este caso (Realms of Power: The Infernal, página 92). El Factor de Dificultad requerido para usar Maldición contra el portador se incrementa en +9 mientras dure el hechizo. Una versión diferente de este encantamiento existe para otras Habilidades Sobrenaturales."
+    },
+    {
+     "p": "(Base 3, +1 Toque, +2 Solar)"
+    },
+    {
+     "c": "Succurro Magicam Impulso del hechicero (Forma)"
+    },
+    {
+     "p": "SuMa Nivel Gen A: Toque, D: Mom, O: Ind Este encantamiento se lanza inmediatamente después del lanzamiento de otro encantamiento. El efecto del primer encantamiento aumenta en 5 niveles de poder, pero no puede superar el nivel del Impulso del Mago. Los efectos de los niveles extra de poder son determinados por el Director de Juego, pero debe consultar las Guías del encantamiento y generalmente aumentar el poder del encantamiento en una magnitud. Hay tres versiones de este encantamiento, una para cada Forma del Brujo Ilustrado. El encantamiento nunca puede aumentar más de un encantamiento."
+    },
+    {
+     "caja": "Guías de Tueor Magicam",
+     "p": [
+      "Los encantamientos de Tueor Magicam proporcionan cierto nivel de protección contra la magia hostil. Los encantamientos de Defensa mágicos están ligados a un tipo específico de daño mágico, y la protección para cualquier otro tipo de daño requiere un encantamiento diferente. Por ejemplo, un encantamiento de Fortaleza mágica (fuego) proporcionaría protección contra todo fuego sobrenatural, pero no proporcionaría protección contra el frío, aunque el frío también es un efecto Ignem.",
+      "General: Suma +2 al Total de Aguante del objetivo contra el Daño mágico causado por un tipo específico de Daño por cada nivel del encantamiento base del efecto.",
+      "General: Añade +4 al Total de Defensa del objetivo contra ataques mágicos dirigidos a él de un tipo de Daño por cada nivel del encantamiento base del efecto.",
+      "General: Aumenta el Factor de Dificultad de Habilidad Sobrenatural utilizada contra el Objetivo en +3 por cada nivel de encantamiento base del efecto."
+     ]
+    },
+    {
+     "caja": "Guías de Succurro Magicam",
+     "p": [
+      "Los encantamientos de Succurro Magicam otorgan bonos a las Habilidades Sobrenaturales de un personaje, o permiten a un personaje disfrutar temporalmente de los beneficios de dichas Habilidades. La compañía debe usar el sentido común en la selección de las Virtudes apropiadas para encantamientos. Por ejemplo, un encantamiento de Magicam no puede conceder Virtudes que afecten la acumulación de puntos de experiencia, permitir que se aprendan clases específicas de Habilidades, proporcionar al personaje beneficios de un tercero o conceder un objeto físico. Esta Forma no puede otorgar algunas Virtudes - Estatus Social y Virtudes Feéricas, Herméticas, Divinas, o Infernales, por ejemplo. Un encantamiento sólo puede mejorar o conceder Virtudes Sobrenaturales que derivan su poder del Reino Mágico. Cuando se concede una Virtud Sobrenatural que tiene una Habilidad correspondiente, el personaje puede usar la Habilidad como si tuviera una puntuación de 4. Ningún efecto mágico resultante de una Virtud concedida dura más tiempo que la duración del encantamiento, el amuleto o el charta. Los resultados mundanos de usar la Virtud concedida permanecen, sin embargo. Por ejemplo, si la Virtud concedida permite la creación de objetos encantados, esos objetos pierden su encantamiento cuando expira la concesión de la Virtud.",
+      "Los encantamientos de Succurro Magicam también ayudan a los encantamientos que ya han sido lanzados o amuletos que ya han sido creados. El objetivo es siempre el encantamiento o amuleto, y el Alcance Toque es suficiente para cualquier encantamiento que aún esté en efecto. Los encantamientos finalizados y Momentáneos no pueden ser afectados con los encantamientos de Succurro Magicam. Un encantamiento general debe ser aprendido a un nivel específico de efecto por un Brujo Ilustrado. Para permitir que los encantamientos sean lanzados dentro del Dominio o con Penetración, los hechiceros a menudo aprenden sus encantamientos en un nivel por debajo de lo más alto que pueden lanzar.",
+      "General: Cambia significativamente un encantamiento de menos del nivel +1 de la magnitud del encantamiento Magicam. Esto no puede cambiar ni la Técnica ni la Forma del encantamiento objetivo. Un cambio en la Duración, Alcance, Objetivo, o nivel del encantamiento es apropiado, siempre y cuando el encantamiento sea cambiado por no más de una magnitud. El nuevo parámetro del encantamiento debe ser uno disponible para el encantamiento en cuestión, y el nivel final del encantamiento modificado no puede ser superior al del encantamiento de Magicam.",
+      "General: Aumenta en uno el número de cargas en un amuleto de un nivel menor o igual a la magnitud del encantamiento +1. El amuleto debe ser uno creado por el Brujo Ilustrado que lanza el encantamiento.",
+      "Nivel 1: Detecta la presencia de vis.",
+      "Nivel 2: Proporciona un bono de +1 a las tiradas de una sola Habilidad Sobrenatural.",
+      "Nivel 5: Proporciona un bono de +2 a las tiradas de una sola Habilidad Sobrenatural.",
+      "Nivel 10: Concede una Virtud Menor Sobrenatural o Mágica.",
+      "Nivel 10: Proporciona un bono de +3 a tiradas de una sola Habilidad Sobrenatural.",
+      "Nivel 20: Concede una Virtud Mayor Sobrenatural o Mágica."
+     ]
+    },
+    {
+     "p": "(Efecto base, +1 Toque)"
+    },
+    {
+     "c": "Revive el amuleto que se desvanece"
+    },
+    {
+     "p": "SuMa Nivel Gen A: Toque, D: Mom, O: Ind Este encantamiento permite al lanzador aumentar el número de cargas en un amuleto creado por él mismo. El nivel del efecto del amuleto debe ser menor o igual al nivel del encantamiento. Este encantamiento nunca puede aumentar el número de cargas que un amuleto tiene por encima del número que tenía cuando fue creado, y el encantamiento sólo puede ser usado en un solo amuleto un número de veces igual a las cargas iniciales del amuleto."
+    },
+    {
+     "p": "(Efecto base, +1 Toque)"
+    },
+    {
+     "c": "Segundo viento del hechicero (Duración)"
+    },
+    {
+     "p": "SuMa Nivel Gen A: Toque, D: Mom, O: Ind Este encantamiento se lanza inmediatamente después del lanzamiento de otro encantamiento. Si el nivel del primer encantamiento es menor o igual que el del Segundo viento del hechicero, la duración del encantamiento inicial se incrementa en uno: un encantamiento momentáneo se convierte en un encantamiento de Diámetro, y un encantamiento de Diámetro se convierte en un encantamiento Solar. Sin embargo, en ningún caso un encantamiento puede ser incrementado más allá de la Duración Solar, y el nivel final de encantamiento no puede ser más alto que el nivel del hechizo del Segundo viento del mago. Hay tres versiones de este encantamiento, una para cada parámetro: Alcance, Duración y Objetivo. Este encantamiento nunca podrá mejorar la Duración del mismo encantamiento más de una vez."
+    },
+    {
+     "caja": "Guías de Vulnero Magicam",
+     "p": [
+      "Los encantamientos de Vulnero Magicam suprimen o eliminan los efectos de la magia en el objetivo. Para los encantamientos de Vulnero Magicam, un objetivo individual se refiere a un solo hechizo o efecto mágico. Si la víctima del hechizo tiene Resistencia Mágica, el encantamiento debe penetrar para que sea efectivo.",
+      "General: Reduce la Duración de un tipo específico de magia continua con un Total de Lanzamiento inferior a la mitad del nivel + 4 magnitudes del encantamiento + un dado de estrés (no pifia). El tipo específico de magia debe ser más limitado que una única Forma Hermética. Por ejemplo, un hechizo protegería contra la llama, pero no contra el calor, el frío y el humo, todas las clases de Daño producidas por Ignem.",
+      "General: Protege al objetivo contra criaturas de un solo reino con Poder inferior al nivel del hechizo.",
+      "(Toque, Solar, Individuo)"
+     ]
+    },
+    {
+     "caja": "Guías de Tueor Salutem",
+     "p": [
+      "Para los encantamientos de Tueor Salutem que protegen contra una amplia categoría de daños, la compañía debe utilizar las Guías proporcionadas por la Virtud Inmunidad Mayor para determinar las categorías apropiadas. Para categorías amplias, el daño potencial debe ser común y potencialmente mortal. Ejemplos adecuados son el fuego, las armas de hierro, las espadas o similares. Para los encantamientos de Tueor Salutem que protegen contra una categoría limitada de daño, la compañía debe utilizar las Guías de la Virtud Inmunidad menor para determinar las categorías apropiadas. Para categorías limitadas, el daño potencial debe ser raro, no mortal, o ambos. A diferencia de las Virtudes Inmunidad mayor e Inmunidad menor, un encantamiento de Tueor Salutem nunca protege contra las versiones mágicas de la categoría de Daño contra la que se defiende. Si el Brujo Ilustrado busca protección contra formas mágicas de daño, se requiere un encantamiento de Tueor Magicam.",
+      "Las protecciones de Tueor Salutem sólo pueden colocarse en ubicaciones con un objetivo de Estructura o Límite. Nunca pueden afectar a nadie ni a nada en la categoría protegida si poseen una Puntuación de Poder. Si una protección impide que un mago entre en un área, debe penetrar su Resistencia mágica para tener algún efecto. Las protecciones que mantienen fuera a un tipo específico de persona o animal deben describirse fácilmente con una sola palabra, pero no de forma tan amplia como para incluir a más de la mitad de la población humana. Los ejemplos adecuados para las protecciones de animales son las alimañas, los depredadores o las aves, por ejemplo, y los ejemplos de un solo tipo de ser humano pueden ser los ladrones, los mongoles o los hombres.",
+      "General: Proporciona una bonificación de +4 al Total de Aguante de una persona contra una categoría limitada de Daño por nivel del efecto base.",
+      "General: Proporciona un bono de +2 al Total de Aguante de una persona contra una categoría amplia de Daño por nivel del efecto base.",
+      "General: Proporciona un bono de +1 a las tiradas de Vitalidad para la Prevención de Enfermedades para una sola enfermedad por nivel de efecto base. Ver el capítulo de Medicina de Art & Academe.",
+      "General: Proporciona un bono de +1 a la Vitalidad de una persona para tiradas para evitar los efectos del veneno por nivel del efecto base.",
+      "General: Proporciona un bono de +2 al al Total de Aguante contra todo el Daño por magnitud del efecto base.",
+      "General: Añade +4 al total de Defensa del objetivo contra los ataques de una categoría limitada de Daño para cada magnitud del efecto encantamiento de base.",
+      "General: Añade +2 al total de Defensa del objetivo contra ataques de una categoría amplia de Daño para cada magnitud del efecto encantamiento base.",
+      "Nivel 2: Protege a un objetivo contra un solo tipo de animal.",
+      "Nivel 5: Protege a un objetivo contra un solo tipo de ser humano.",
+      "Nivel 10: Impide que una persona resulte dañada por una categoría limitada de daño.",
+      "Nivel 10: Protege un solo objetivo contra todos los seres humanos.",
+      "Nivel 15: Impide que una persona resulte dañada por una categoría amplia de daños."
+     ]
+    },
+    {
+     "p": "(Efecto base, +1 Toque)"
+    },
+    {
+     "c": "Vulnero Magicam Sofocar la enfermedad prolongada"
+    },
+    {
+     "p": "VuMg Nivel Gen A: Voz, D: Mom, O: Individuo Este encantamiento reduce la Duración de un efecto mágico que causa enfermedad o dolencia. Si el nivel del encantamiento + un dado de estrés (no pifia) + 10 es al menos el doble del Total de Lanzamiento del efecto hechizo objetivo, la Duración del hechizo se recalcula usando una magnitud menor que el hechizo original. Por ejemplo, un hechizo hermético de Duración Lunar (+3 magnitudes) se reduciría a Duración Solar (+2 magnitudes). Si la duración del efecto mágico no está determinada por la magnitud, como en algunas Habilidades Sobrenaturales, la duración se reduce a la mitad."
+    },
+    {
+     "p": "Para determinar el nivel de hechizo equivalente a una habilidad sobrenatural, usa la puntuación de Habilidad x 5. Existe un encantamiento diferente para cada tipo de hechizo o maldición mágica. Este encantamiento no afecta en nada a los hechizos de Duración Momentáneo."
+    },
+    {
+     "p": "(Efecto base, +2 Voz)"
+    },
+    {
+     "c": "Encantamiento de protección contra los seres feéricos"
+    },
+    {
+     "p": "VuMg Nivel Gen A: Toque, D: Solar, O: Ind Las criaturas con poder feérico igual o menor que el nivel del encantamiento no pueden afectar al Individuo. El hechizo debe penetrar en la Resistencia mágica de la criatura feérica para que tenga efecto. El encantamiento no afecta a los hechizos o Habilidades Sobrenaturales a menos que la criatura responsable del efecto tenga una Puntuación de Poder. Existen diferentes versiones del encantamiento para los otros reinos."
+    },
+    {
+     "caja": "Guías de Succurro Salutem",
+     "p": [
+      "Los encantamientos de Succurro Salutem siguen muy de cerca las Guías para los hechizos de Creo Corpus, excepto que son incapaces de sanar permanentemente. A parte de eso, cualquier pregunta sobre la aplicación de un encantamiento de Succurro Salutem debe ser resuelta de la misma manera que lo sería un hechizo de Creo Corpus del mismo nivel. Debido a que los efectos de Succurro Salutem deben persistir durante largos períodos de tiempo, son más adecuados como dispositivos mágicos, y a continuación se enumeran algunos ejemplos de chartae y amuletos. Los niveles que se enumeran a continuación son los Totales de Laboratorio mínimos necesarios para crear los dispositivos.",
+      "General: Añade +1 al modificador de las Condiciones de Vida de una persona por nivel de la Base. El objetivo debe estar bajo los efectos del encantamiento durante todo el año para que proporcione algún beneficio.",
+      "Nivel 1: Da a un personaje un bono de +2 a las tiradas de recuperación para una sola enfermedad no mágica, veneno o lesión.",
+      "Nivel 1: Asegura que una planta crezca bien mientras dure el encantamiento. Esta Guía puede afectar a plantas de hasta diez pasos en cada dirección, por ejemplo, árboles grandes.",
+      "Nivel 2: Da a un personaje un bono de +6 a las tiradas de recuperación para una sola enfermedad no mágica, veneno o lesión.",
+      "Nivel 3: Da a un personaje un bono de +12 a las tiradas de recuperación para una sola enfermedad no mágica, envenenamiento o lesión.",
+      "Nivel 4: Da a un personaje un bono de +18 a las tiradas de recuperación para una sola enfermedad no mágica, envenenamiento o lesión.",
+      "Nivel 5: Da a un personaje un bono de +24 a las tiradas de recuperación para una sola enfermedad no mágica, envenenamiento o lesión.",
+      "Nivel 10: Resuelve una crisis menor de envejecimiento.",
+      "Nivel 15: Cura las secuelas debilitantes de una enfermedad, veneno o lesión.",
+      "Nivel 15: Resuelve una crisis grave de envejecimiento.",
+      "Nivel 20: Resuelve una crisis importante de envejecimiento.",
+      "Nivel 25: Resuelve una crisis crítica de envejecimiento.",
+      "Nivel 30: Resuelve una crisis de envejecimiento terminal."
+     ]
+    },
+    {
+     "caja": "Guías de Vulnero Salutem",
+     "p": [
+      "Los encantamientos de Vulnero Salutem siguen muy de cerca las Guías de Perdo Corpus. Cualquier pregunta sobre la aplicación de un encantamiento de Vulnero Salutem debe ser resuelta de la misma manera que lo sería un hechizo de Perdo Corpus del mismo nivel. Para una discusión más amplia sobre las enfermedades, vea el capítulo de Medicina de Art & Academe.",
+      "Nivel 3: Hace Daño superficial al cuerpo.",
+      "Nivel 4: Causa dolor a una persona, pero no causa daño real.",
+      "Nivel 5: Inflige una herida leve.",
+      "Nivel 5: Impide a una persona sin herirla realmente. Por ejemplo, hacerlo cojo, nublar su vista, o acalambrar su mano severamente. Se cura como una herida leve.",
+      "Nivel 10: Inflige una herida media.",
+      "Nivel 10: Causa la pérdida de un Nivel de Fatiga.",
+      "Nivel 10: Inflige una enfermedad menor.",
+      "Nivel 15: Paraliza un miembro, haciéndolo inutilizable pero aún así capaz de sanar como una herida media.",
+      "Nivel 15: Destruye uno de los sentidos menores de una persona. Se cura como una herida media.",
+      "Nivel 15: Inflige una enfermedad grave.",
+      "Nivel 20: Destruye uno de los sentidos principales de una persona. Se cura como una Herida Grave.",
+      "Nivel 20: Inflige una enfermedad grave."
+     ]
+    },
+    {
+     "p": "(Efecto base)"
+    },
+    {
+     "caja": "Semillas de historia para las Guías de hechizo de Brujo Ilustrado",
+     "p": [
+      "Noticias enfermas",
+      "Un amigo de la alianza con lazos con el mundo mundano llega tarde a la alianza. El amigo dice que él y toda su familia están muy enfermos y no pueden salir de casa. Solicita la ayuda del mejor curandero de la alianza. Cuando ese mago investiga, descubre que la familia del amigo está enferma debido a una maldición de Vulnero Salutem enterrada bajo el umbral de su casa. Los personajes se quedan para descubrir por qué alguien querría impedir que su amigo llegara a la alianza; o ¿el objetivo era alejar a ciertos personajes de la alianza por un tiempo?",
+      "Todo es justo en la guerra",
+      "Un caballero de habilidades mediocres es de repente la comidilla del torneo. Sus habilidades de lucha le valen grandes elogios de la nobleza local. Cerca del final del torneo, el caballero es descubierto empalado con su propia espada. Se pide a los personajes que investiguen, y descubren que el caballero ha empleado varios chartae Succurro Fortunam en su persona. A través de una investigación más profunda, los personajes descubren que el caballero necesitaba desesperadamente dinero y que tenía la esperanza de utilizar sus éxitos en el torneo para mejorar su posición con su señor. Si los personajes regresan a la mansión del caballero, descubren que un sacerdote local ha desaparecido. Cuando encuentran al sacerdote, descubren que le dio encantamientos al caballero y luego intentaron chantajearlo. Cuando el caballero se negó a pagar al sacerdote y amenazó con matarlo, el sacerdote lo maldijo con un encantamiento Vulnero Fortunam y el caballero pifió horriblemente.",
+      "Amuletos de extraños",
+      "En el viaje de regreso de una visita a la ciudad, los grogs de la alianza están acosados por una mala suerte terrible. Un grog se rompe la pierna resbalando en el camino. Mientras lucha contra los bandidos, otro grog casi se empala a sí mismo. Los percances se vuelven tan evidentes que alguien finalmente sospecha que la magia está en acción. Cuando los magos investigan, descubren que los grogs llevan chartae de Vulnero Fortunam. Un viejo amigo le dio a los grogs los encantamientos para la buena suerte mientras estaban fuera de la ciudad. Cuando el grupo regresa a la ciudad, el hacedor del encantamiento se ha ido. Los personajes se ven obligados a investigar la identidad del Brujo Ilustrado y descubrir por qué le dio los falsos chartae a los grogs. ¿Alberga rencor contra los personajes, o está simplemente al servicio de otra persona?",
+      "Ayuda involuntaria",
+      "El bandidaje en los bosques cerca de la alianza de los personajes va en aumento. Los bandidos mal organizados y mal equipados han comenzado a derrotar a las autoridades locales con facilidad. Los precios comienzan a subir y todo el comercio comienza a disminuir. Los personajes se ven obligados a investigar. Descubren que los bandidos son excepcionalmente fuertes, duros, y hábiles con las armas. Si los personajes derrotan a uno de los bandidos, descubren que tiene un charta de Tueor Salutem y Fortunam. Cuando los bandidos son rastreados hasta su escondite, los personajes descubren que los bandoleros han capturado a un erudito y lo están obligando a proporcionarles encantamientos. Si el Brujo Ilustrado es rescatado, estará muy agradecido y ofrecerá sus servicios a la alianza por un tiempo."
+     ]
+    },
+    {
+     "h": "Salutem"
+    },
+    {
+     "p": "Los encantamientos de Salutem se ocupan de la salud del objetivo. Esto es más amplio en su aplicación que Corpus porque los animales, cultivos y estructuras pueden ser protegidos por los encantamientos de Salutem además de los humanos. Sin embargo, también es mucho más limitada que la Forma de Corpus en el sentido de que Salutem no puede mejorar las Características de una persona, cambiar su forma, o controlar sus movimientos porque ninguna de esas cosas está relacionada con la salud de la persona."
+    },
+    {
+     "c": "Tueor Salutem Amuleto de protección contra los ataques de Semita Errabunda"
+    },
+    {
+     "p": "TuSa Nivel 15 A: Toque, D: Diam, O: Ind Este encantamiento protege a una persona de ataques no mágicos por parte de los residentes de Semita Errabunda, una categoría limitada de daños. El receptor del encantamiento recibe un +4 a su Total de Defensa durante la Duración del encantamiento. El encantamiento protege contra los ataques de cualquier miembro de la alianza de Semita Errabunda independientemente del arma utilizada, siempre y cuando no sea mágica."
+    },
+    {
+     "p": "(Base 5, +1 Toque, +1 Diámetro)"
+    },
+    {
+     "c": "Encantamiento de protección contra la perdición de Aquiles (Flechas)"
+    },
+    {
+     "p": "TuSa Nivel 5 A: Per, D: Diam, O: Ind Cuando una flecha golpea con éxito al lanzador, será protegido por este hechizo. El encantamiento añade +8 al Total de Aguante del personaje contra cualquier flecha no mágica, una amplia categoría de daño. Sólo se aplicará el bono de Aguante más alto de esta protección contra la misma forma de daño. Versiones de este encantamiento existen para todas las armas comunes y deben ser aprendidas individualmente."
+    },
+    {
+     "p": "(Efecto: Base 4, +1 Diámetro)"
+    },
+    {
+     "c": "Encantamiento de protección contra las plagas no deseadas"
+    },
+    {
+     "p": "TuSa Nivel 5 A: Toque, D: Solar, O: Ind El encantamiento protege al receptor contra todas las formas de plagas, incluyendo insectos, arañas, piojos, etc., ninguno de los cuales puede entrar en contacto con la persona. Las criaturas con Puntuación de Poder de cualquier tipo no son afectadas por la protección."
+    },
+    {
+     "p": "(Efecto: Base 2, +1 Toque, +2 Solar)"
+    },
+    {
+     "c": "Succurro Salutem Amuleto para una cosecha abundante"
+    },
+    {
+     "p": "SuSa Nivel 20 Pen 0, 2 cargas A: Toque, D: estación, O: Límite Este amuleto protege un solo campo de cultivos, y asegura que serán saludables y fructíferos. El amuleto protege contra el deterioro no mágico y otras enfermedades, pero no controla el clima ni evita que alguien dañe los cultivos. Los cultivos bajo la protección del amuleto son más sanos, más grandes y más sabrosos de lo normal. El amuleto puede afectar a cualquier cultivo, desde trigo hasta un huerto o viñedo. El amuleto debe ser creado con dos cargas, y enterrado en algún lugar dentro de los confines de un campo bien delimitado en el Equinoccio de primavera y permanecer enterrado hasta el Equinoccio de otoño. La carga adicional permite que el amuleto se reactive en el Solsticio de Verano."
+    },
+    {
+     "p": "(Total de Laboratorio Mínimo 26. Efecto: Base 1, +3 estación, +4 Límite)"
+    },
+    {
+     "c": "Charta para sanar una extremidad rota"
+    },
+    {
+     "p": "SuSa Nivel 4 Pen 0, 1 carga A: Toque, D: Lunar, O: Ind."
+    },
+    {
+     "p": "Este charta proporciona un bono de +6 a todas las tiradas de recuperación para sanar una extremidad rota. Para ser eficaz, el charta debe permanecer en contacto con la persona, directamente sobre la herida. Una vez que el personaje es sanado, el charta puede ser retirado sin consecuencias adversas. Existen diferentes chartae para todas las lesiones, enfermedades y venenos comunes, que deben ser creados individualmente. También existen diferentes formulae para áreas específicas del cuerpo. Un charta para un corte en la cabeza es ineficaz para un corte en el abdomen, por ejemplo."
+    },
+    {
+     "p": "(Efecto: Base 2, +2 Lunar)"
+    },
+    {
+     "c": "Amuleto de longevidad"
+    },
+    {
+     "p": "SuSa Nivel 5 Pen 0, 4 cargas A: Toque, D: estación, O: Ind Este amuleto proporciona una bonificación de +2 al modificador de las Condiciones de Vida del portador. Para que el encantamiento afecte el Total de Envejecimiento del personaje, debe ser usado durante todo el año y debe ser creado con cuatro cargas. Los efectos del amuleto son acumulativos con otros modificadores de las Condiciones de Vida, pero en ningún caso el modificador total de las Condiciones de Vida puede exceder +10."
+    },
+    {
+     "p": "(Total de Laboratorio Mínimo 21. Efecto: Base 2, +3 estación)"
+    },
+    {
+     "c": "Vulnero Salutem Maldición del ataque de tos"
+    },
+    {
+     "p": "VuSa Nivel 10 A: Voz, D: Diam, O: Ind Esta maldición hace que el personaje tosa incontrolablemente durante su duración. Una víctima debe hacer una tirada de Inteligencia + Concentración contra un Factor de Dificultad de 12 para lanzar o mantener con éxito un hechizo mientras está afectada. Todos los demás tienen -2 a la mayoría de las actividades mientras tosen."
+    },
+    {
+     "p": "(Base 3, +2 Voz, +1 Diámetro)"
+    },
+    {
+     "c": "Maldición de la fiebre cotidiana"
+    },
+    {
+     "p": "VuSa Nivel 25 A: Voz, D: Mom, O: Ind Esta maldición aflige potencialmente al objetivo con una enfermedad grave. Si el jugador no pasa una tirada de Vitalidad contra un Factor de Dificultad de 6, su personaje contrae una forma grave de fiebre cotidiana. En un dado simple de horas, el personaje comienza a sufrir de una alta temperatura, color rojo y fiebre constante. La enfermedad inflige una herida media al personaje, y sufre los síntomas de la enfermedad hasta que la herida media se cure."
+    },
+    {
+     "p": "(Base 15, +2 Voz)"
+    },
+    {
+     "c": "Maldición del viejo espadachín"
+    },
+    {
+     "p": "VuSa Nivel 15 A: Voz, D: Mom, O: Ind La maldición hace que la víctima sufra calambres dolorosos y rigidez en una mano. El personaje sufre en todas las actividades que involucran la mano afligida. Los calambres y la rigidez se curan como una herida leve."
+    },
+    {
+     "p": "(Base 5, +2 Voz)"
+    }
+   ]
+  },
+  {
+   "id": "d-saga",
+   "n": "Brujos ilustrados en la saga",
+   "pags": "107-113",
+   "pdf": 107,
+   "bloques": [
+    {
+     "h": "Peligros mágicos"
+    },
+    {
+     "p": "Los Brujos Ilustrados están expuestos a varios peligros a través del uso de su magia. Los magos invocan los poderes de los reinos en los que lanzan sus encantamientos, y a veces esos poderes se oponen a las súplicas. Cuando esto ocurre, un Brujo Ilustrado puede perder temporalmente su habilidad para lanzar encantamientos, y a veces esos poderes secuestran al Brujo Ilustrado, obligándolo a pasar un período de tiempo en su reino."
+    },
+    {
+     "c": "Pifias"
+    },
+    {
+     "p": "Las pifias de los hechiceros causan problemas similares a los de los magos herméticos, y las Guías generales que uno usaría para los hechizos herméticos son aplicables aquí. Las pifias que involucran a los encantamientos de Fortunam a menudo causan que el objetivo seleccionado tenga la suerte opuesta a la que se pretende conseguir o infligen mala suerte al lanzador. Los encantamientos de Salutem pueden hacer que el lanzador sufra enfermedades, lesiones u otras formas de mala salud, y pueden causar el efecto opuesto al deseado. Los encantamientos de Magicam que resultan en una pifia usualmente debilitan o acortan la duración de los encantamientos de un lanzador por un período acorde con la severidad de la pifia, pero también pueden eliminar una Virtud Sobrenatural o infligir un Defecto Sobrenatural en el objetivo seleccionado por un período limitado de tiempo."
+    },
+    {
+     "c": "Informidad"
+    },
+    {
+     "p": "Los hechiceros pueden obtener Puntos de Informidad de todas las fuentes normales de Informidad; ver ArM5, página 248. Al igual que los magos herméticos, los hechiceros también ganan 1 Punto de Informidad por cada 0 que aparece en los dados de la pifia al lanzar un encantamiento. Si un Brujo Ilustrado recibe 2 o más Puntos de Informidad de una sola pifia, puede sufrir una intervención como se describe a continuación."
+    },
+    {
+     "c": "Intervención"
+    },
+    {
+     "p": "Cuando un Brujo Ilustrado sufre una intervención, se enfrenta a una poderosa entidad del mismo reino en el que se lanzó el encantamiento que causó la informidad. Si el Brujo Ilustrado pifió en una zona sin aura, interviene una entidad mágica. El Brujo Ilustrado tiene una oportunidad para evitar una intervención. Si el personaje es capaz de controlar las fuerzas de su magia, no se produce ninguna intervención. Si este intento falla, el mago debe intentar apaciguar a la entidad. Si el personaje logra evitar la intervención, no ocurre nada negativo excepto la acumulación de Puntos de Informidad."
+    },
+    {
+     "p": "Evitar la intervención: Inteligencia"
+    },
+    {
+     "f": "+ Concentración + (Puntuación de Magicam / 5) + dado de estrés vs."
+    },
+    {
+     "p": "Puntuación de Informidad + Número de Puntos de Informidad Obtenidos + aura"
+    },
+    {
+     "f": "(Reino) + dado de estrés"
+    },
+    {
+     "p": "Si el jugador falla la tirada, el personaje debe apaciguar a la entidad ofendida para evitar un castigo. Si el personaje tiene éxito, la entidad puede concederle una pequeña ayuda, pero si el personaje fracasa, la entidad lo castiga. El Director de Juego debe seleccionar un efecto apropiado entre los que se enumeran a continuación:"
+    },
+    {
+     "c": "Apaciguar a la Entidad:"
+    },
+    {
+     "f": "Comunicación + dado de estrés vs."
+    },
+    {
+     "p": "Puntuación de Informidad + dado de estrés"
+    },
+    {
+     "p": "La Ayuda podría ser añadir 2 puntos de experiencia a la Habilidad de Conocimiento (Reino) apropiada por cada Punto de Informidad obtenido, añadir 2 puntos de experiencia a la Forma apropiada por cada Punto de Informidad obtenido, o ganar la Virtud de Erudito del (Reino)."
+    },
+    {
+     "p": "Los Castigos incluyen la adquisición de Vulnerable al poder (Reino), Efectos secundarios, Magia extraña, Circunstancias adversas, o Atormentado por entidad sobrenatural."
+    },
+    {
+     "p": "Vulnerable al Poder (Reino) está siempre ligada al reino en el que el Brujo Ilustrado sufrió su pifia. Sin embargo, si la pifia ocurrió en un reino mágico, el Brujo Ilustrado sufre de Efectos secundarios o Magia extraña. El efecto de Circunstancias adversas siempre limita la capacidad del personaje para lanzar encantamientos en el reino en el que ocurrió la pifia, y la entidad de Atormentado por entidad sobrenatural también está ligada al reino en el que ocurrió la pifia. Si el Brujo Ilustrado sufre múltiples intervenciones en diferentes reinos, también puede adquirir Defectos adicionales específicos para esos otros reinos. En teoría, el Brujo Ilustrado podría desarrollar Defectos o Virtudes para los cuatro reinos."
+    },
+    {
+     "c": "Abducción"
+    },
+    {
+     "p": "Una vez que la Puntuación de Informidad del Brujo Ilustrado llega a 7, la entidad toma una acción más directa. Esta acción continúa durante un número de estaciones igual al resultado de un dado de estrés. Entidades feéricas e infernales llevan al personaje a una regio asociada a su reino, y le impiden salir por el tiempo que dure. Esto no es normalmente una experiencia agradable, aunque un secuestro feérico puede serlo. Una entidad Divina no abducirá a un personaje a una regio Divina a menos que sea piadoso y libre de pecado. En cambio, la entidad Divina expone al personaje a los horrores del reino Infernal o previene al mago de usar cualquier magia y lo acosa para que sufra del Defecto Atormentado por entidad sobrenatural por el tiempo que dure. Las entidades mágicas rara vez abducen a los personajes, y si se molestan con las súplicas de un mago, simplemente eliminan su habilidad para realizar magia durante el período indicado. Cuando la Puntuación de Informidad del personaje alcanza 10, el efecto se vuelve permanente. El personaje es trasladado a una regio alineada con el reino de la entidad, para nunca volver, o pierde toda capacidad de practicar cualquier magia."
+    },
+    {
+     "caja": "Semilla de historia: Investigación histórica",
+     "p": [
+      "A pesar de sus sentimientos ambivalentes sobre la historia de su tradición mágica, muchos Brujos Ilustrados reconocen que las fuentes griegas y egipcias proporcionan un terreno fértil para descubrir nuevos encantamientos y textos de laboratorio. Los personajes pueden encontrarse con un mathematicus explorando estas tierras en busca de nuevas fuentes de magia, o un mathematicus trotamundos puede haber descubierto una valiosa fuente de Aprehensión para la integración hermética."
+     ]
+    },
+    {
+     "h": "Brujos Ilustrados en tu saga"
+    },
+    {
+     "p": "Aunque los hechiceros que componen el grupo de Mathematici están ligados a la Universidad de Bolonia, la mayoría de los magos se gradúan y dejan la ciudad para enseñar en toda la Europa Mítica. Mathematici o miembros de otras tradiciones de Brujo Ilustrado pueden encontrarse en cualquiera de las ciudades catedralicias o universitarias. Asimismo, muchos de los Mathematici trabajan como tutores o en puestos menos prestigiosos de enseñanza, por lo que pueden ser encontrados en la corte de casi todos los nobles de la Europa mítica."
+    },
+    {
+     "p": "No es probable que los Brujos Ilustrados supongan un reto significativo por sí solos para los magos herméticos. Sin embargo, los Mathematici no tienden a actuar solos. A menudo utilizan sus servicios para obtener favores de poderosos nobles y, debido a su posición como maestros o compañeros de clase de muchos miembros de las clases educadas, a menudo tienen amplios contactos dentro de los círculos mundanos de poder."
+    },
+    {
+     "h": "Historia de los Mathematici"
+    },
+    {
+     "p": "La mayoría dentro de la Orden de Hermes cree que la magia practicada por los Brujos Ilustrados desciende de la magia de los cartuchos del antiguo Egipto, que fue la precursora de la magia defixio que practicaban los cultos ctónicos del Imperio Romano. (Ver el capítulo de Magia Defixio en Ancient Magic, página 41, para más información.) Pocos magos herméticos han estudiado la magia de los Brujos Ilustrados en alguna medida, pero la mayoría cree que es un remanente relativamente débil e intrascendente de una magia más poderosa que ha sido plenamente incorporada a la Orden como la Virtud Plomero (Las casas de Hermes: Castas, página 150). Pocos de los magos Mathematici conocen o se preocupan por la historia de su magia. En cambio, tienden a enfocarse en los aspectos más prácticos - la acumulación de encantamientos y el mejoramiento de sus habilidades para usarlos."
+    },
+    {
+     "c": "Universidad de Bolonia"
+    },
+    {
+     "p": "Bolonia, situada en el norte de Italia, es la sede de una de las grandes universidades de la Europa mítica. Casi 6.000 estudiantes asisten a la universidad y abarrotan la catedral de San Pietro alrededor de la cual se imparte la mayor parte de la enseñanza. La Universidad cuenta con una Facultad de Derecho, en la que se imparten las asignaturas de Derecho Civil y Canónico, y una Facultad de Artes y Medicina. El número total de maestros asciende a cientos, pero en general son menos de 70 los que imparten clases en un momento dado. Aunque la Universidad está dirigida por estudiantes y es en gran medida democrática, el gremio de los maestros no lo es, y los líderes del gremio determinan quién se convierte en maestro y a quién se le paga la matrícula y a quién no. El gremio de maestros respeta la opinión de los estudiantes por miedo a las reacciones violentas, pero sólo a regañadientes."
+    },
+    {
+     "p": "Aunque puede haber miembros del gremio de maestros con el Don, rara vez enseñan a estudiantes de la Universidad. Los efectos sociales del Don causan muchos problemas a los estudiantes del mago que enseña, y un mathematicus con un Don estridente sería completamente incapaz de reclutar estudiantes en el ámbito universitario. En cambio, los hechiceros con el Don permanecen en las sombras donde instruyen a los interesados en aprender su magia. Estos hechiceros con el Don se ven obligados a ganarse la vida de otra manera, y suelen ejercer alguna profesión que no requiere una interacción frecuente con el público. También pueden depender de la matrícula pagada por sus estudiantes o recaudar dinero a través de la venta de sus amuletos."
+    },
+    {
+     "p": "Los estudiantes de Bolonia tienen fama de ser relajados, laxos e incluso revolucionarios. Esta actitud antisistema puede contribuir al deseo de los estudiantes de aprender materias más allá del plan de estudios normal. Para más información sobre la Universidad de Bolonia o la realización de una saga en Bolonia, véase el capítulo de Universidades de Art & Academe."
+    },
+    {
+     "c": "Fundación de los Mathematici"
+    },
+    {
+     "p": "Aunque la magia de la tradición se remonta al Antiguo Egipto, los Mathematici de Bolonia tienen apenas un siglo de antigüedad. Giacomo, un erudito consumado en Bolonia, tomó la cruz y se unió a la Primera Cruzada en 1096. Mientras estaba en Tierra Santa, Giacomo descubrió varios textos y formularios en griego que contenían los poderes mágicos de los Brujos Ilustrados. También descubrió que podía realizar los encantamientos descritos en estos textos. Giacomo aprendió árabe y viajó por las tierras musulmanas donde se encontró con otros que podían lanzar encantamientos y crear amuletos. Aprendió todo lo que pudo de ellos antes de regresar a Italia con todos los textos que pudo llevar consigo."
+    },
+    {
+     "caja": "Stefano el Maestro",
+     "p": [
+      "Características: Int +4, Per +1, Pre +1, Com +2, Fue -1, Vit -1, Des 0, Rap +1 Tamaño: 0 Edad: 30 Decrepitud: 0 Puntuación de Informidad: 1 Puntuación de confianza: 1 (3)",
+      "Virtudes y Defectos: el Don; Magister en Artibus, Mathematicus de Bologna; Afinidad con Conocimiento del Dominio, Conocimiento arcano, Lector perceptivo, Instruido, Inteligencia notable, Características mejoradas, Maestro hábil; Determinado, Protegido; Circunstancias adversas (naturaleza salvaje), Vulnerable al poder infernal, Magia débil, Corto de vista Rasgos de personalidad: Determinado +3, Erudito +3, Testarudo +2, Justo +1 Reputación: Académico avanzado 2 (local)",
+      "Combate:",
+      "Esquivar: Inic +1, Ataque n/a, Defensa +1, Daño n/a Aguante: -1 Niveles de Fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-5), -3 (6-10), -5 (11-15), Incapacitado (16-20), Muerto (21+)",
+      "Habilidades: Árabe 1 (encantamientos), Artes Liberales 5 (astronomía), Conocimiento de Bolonia 2 (geografía), Encanto 2 (tranquilizar a otros), Conocimiento de la Iglesia 2 (historia), Derecho Civil y Canónico 2 (tratamiento de la magia), Conocimiento del Dominio 5 (nombres del poder), Etiqueta 2 (nobleza), Cultura Feérica 2 (nombres del poder), Don de Gentes 2 (clero), Conocimiento del Poder Infernal 2 (nombres del poder), Italiano 5 (poesía), Latín 5 (escritura de cartas), Conocimiento de los Mathematici 2 (Iniciaciones), Conocimiento Mágico 2 (nombres del poder), Medicina 3 (médico), Philosophiae 4 (filosofía moral), Profesión (Escriba) 1 (escritura floral), Enseñar 3 (Artes Liberales), Teología 2 (tratamiento de la magia)",
+      "Artes: Tu 2, Su 2, Vu 2, Fo 14, Mg 6, Sa 5 Equipo: Ropa, bastón y material de escritura.",
+      "Carga: 0 (0)",
+      "Hechizos conocidos:",
+      "Otorgar Fortuna Belli (Un Arma) (TuFo 15/+9)",
+      "Otorgar Fortuna Belli (Pelea) (TuFo 15/+9)",
+      "Encantamiento contra el capricho (Medicina) (TuFo 15/+9) (Alcance Personal)",
+      "Encantamiento de fortaleza mágica contra el fuego mágico (+8 Aguante) (TuMg 5/+5)",
+      "Encantamiento de fortaleza mágica contra Garras Mágicas (+8 Aguante) (TuMg 5/+5)",
+      "Encantamiento de fortaleza mágica contra Dientes Mágicos (+8 Aguante) (TuMg 5/+5)",
+      "Encantamiento contra la Fascinación (+9 Factor de Dificultad) (TuMg 10/+5)",
+      "Encantamiento contra Maldición (+9 Factor de Dificultad) (TuMg 10/+5)",
+      "Regalo de Prometeo (Pedagogo) (SuFo 20/+9) (Alcance Personal)",
+      "Encantamiento de la comunicación (+1) (SuFo 20/+9)",
+      "Encantamiento de Vitalidad (+1) (SuFo 20/+9)",
+      "Encantamiento de protección contra la perdición de Aquiles (puñetazos) (+8 Aguante) (TuSa 5/+5)",
+      "Encantamiento de Protección contra la perdición de Aquiles (patadas) (+8 Aguante) (TuSa 5/+5)",
+      "Dispersar Fortuna Belli (Pelea) (VuFo 5/+9)",
+      "Dispersar Fortuna Belli (Un Arma) (VuFo 5/+9)",
+      "Encantamiento de protección contra los seres feéricos (Poder 5) (VuMg 5/+5)",
+      "Encantamiento de protección contra los seres infernales (Might 5) (VuMg 5/+5)",
+      "Maldición del ataque de tos (VuSa 10/+5)",
+      "Apariencia: Stefano es un hombre delgado con brazos y piernas delgadas. Tiene una ligera panza por pasar demasiado tiempo en sus estudios. Tiene una amplia sonrisa y unos ojos marrones alegres. Su barba negra y tupida está empezando a ponerse canosa.",
+      "Stefano nació en Roma, donde su padre era un conocido jurista. Los efectos sociales del Don hicieron que la infancia de Stefano fuera incómoda, y su padre lo envió a los mejores maestros que el dinero podía comprar, en gran medida para evitar que el extraño niño avergonzara a la familia. Stefano asistió a la Universidad de Bolonia donde se encontró con los Mathematici. Fue un estudiante rápido y se convirtió en un erudito consumado. Stefano impresionó a los miembros más antiguos del gremio de maestros y se le ofreció un puesto de profesor.",
+      "El padre de Stephano ha fallecido recientemente, y su madrastra ha enviado a su hermana adolescente a Bolonia para que viva con él. Con frecuencia discuten porque Stephano presta poca atención a su hermana y ella se resiente de vivir en la relativa pobreza que requiere la profesión de Stephano. Aunque su relación es tensa, Stephano haría cualquier cosa por su hermana.",
+      "Stefano está muy preocupado por hacer un buen trabajo como profesor, y lanza el Regalo de Prometeo y Encantamiento de la Comunicación antes de cada conferencia. Estos encantamientos no le permiten superar los efectos del Don, pero a medida que avanza el año sus alumnos empiezan a apreciar sus elocuentes charlas, ya que los efectos negativos disminuyen un poco. Stefano se obsesiona con la Iglesia y su postura sobre el uso de la magia. Le preocupa que la Iglesia descubra a los Mathematici y les cause problemas a ellos y a la Universidad. En su tiempo libre, Stefano ha mantenido correspondencia con el clero en toda la Europa Mítica para discutir sus investigaciones sobre el derecho canónico en relación con el uso de la magia.",
+      "Debido a que Stefano aprendió su magia mientras estudiaba para convertirse en Magister, no se le asignaron puntos de experiencia adicionales durante los años de su \"aprendizaje\"."
+     ]
+    },
+    {
+     "p": "A su regreso, Giacomo obtuvo un puesto de maestro en la nueva Universidad de Bolonia. Pronto encontró a otros, tanto profesores como estudiantes, que querían aprender su magia. A medida que la Universidad crecía, también lo hacían los Mathematici. Ahora la mayor parte de la población de la universidad ha oído al menos rumores de su existencia, y muchos estudiantes trabajan activamente para impresionar a los maestros y así poder ser instruidos en los secretos de los Brujos Ilustrados."
+    },
+    {
+     "p": "La universidad no es la única fuente de magos en Bolonia. La catedral de San Pietro y otras iglesias de Bolonia son el hogar de una gran variedad de clérigos. Algunos de los clérigos más abiertos, que participan en la comunidad intelectual de la universidad, se han unido a los Mathematici y practican su magia."
+    },
+    {
+     "caja": "Marco el Estudiante",
+     "p": [
+      "Características: Int +1, Per +2, Pre +1, Com +2, Fue 0, Vit 0, Des -1, Rap 0 Tamaño: 0 Edad: 27 Decrepitud: 0 Puntuación de Informidad: 0 Puntuación de confianza: 1 (3)",
+      "Virtudes y Defectos: Sacerdote, Mathematicus de Bolonia; Magia de Amuleto Fuerte, Tueor; Magicam, Reliquia, Salutem, Sentir el bien y el mal, Contactos sociales, Erudito del Reino Divino, Trotamundos; Compasivo, Propenso a la Intervención, Atormentado por un Angel; Artes limítrofes incompatibles (Vulnero y Salutem), Constitución frágil, Sin defensas mágicas, Magia efímera, Magia de contacto, Hándicap social (enfermizo), Voto (celibato), Efectos secundarios, Magia débil Rasgos de personalidad: Amable +3, Curioso +2, Tímido +1, Valiente -1 Reputación: Escalofriante 2 (local)",
+      "Combate:",
+      "Esquivar: Inic +1, Ataque n/a, Defensa +1, Daño n/a Aguante: -1 Niveles de Fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-5), -3 (6-10), -5 (11-15), Incapacitado (16-20), Muerto (21+)",
+      "Habilidades: Artes Liberales 2 (retórica), Pelea 1 (esquivar), Conocimiento de Bolonia 3 (cementerios), Encanto 2 (superiores), Conocimiento de la Iglesia 2 (leyendas), Derecho Civil y Canónico 2 (reglamento), Conocimiento del Dominio 3+2 (nombres de poder), Etiqueta 3 (Iglesia), Don de Gentes 3 (clérigos), Intriga 1 (citas), Italiano 5 (predicación), Latín 4 (ritos eclesiásticos), Conocimiento de los Mathematici 1 (historia), Conocimiento Mágico 2 (fantasmas), Philosophiae 2 (filosofía natural), Sentir el bien y el mal 4 (fantasmas), Teología 2 (purgatorio)",
+      "Artes: Tu 1, Su (n/a), Vu (n/a), Fo (n/a), Mg 7, Sa 7 Equipo: Túnicas simples.",
+      "Carga:0 (0)",
+      "Hechizos conocidos:",
+      "Encantamiento de fortaleza mágica contra garras mágicas (+10 Aguante) (TuMg 10/+5)",
+      "Encantamiento de Fortuna alácrita contra garras (+4 Defensa) (TuMg 10/+5)",
+      "Encantamiento contra maldiciones (+9 Factor de Dificultad) (TuMg 10/+5)",
+      "Encantamiento de protección contra la perdición de Aquiles (cuchillos) (+10 Aguante) (TuSa 10/+5)",
+      "Encantamiento de protección contra la perdición de Aquiles (porras) (+10 Aguante) (TuSa 10/+5)",
+      "Apariencia: Marco es un hombre corpulento con una sonrisa delgada y ojos negros y brillantes. Marco está constantemente tosiendo, jadeando y limpiándose la nariz en la manga de su hábito negro.",
+      "Marco llegó a Bolonia después de mantener correspondencia con Stefano durante varios años. A través de su correspondencia, Marco se dio cuenta de que Stefano poseía conocimiento de lo sobrenatural. Marco lo buscó porque desde que tiene memoria ha sido acosado por una criatura que dice ser un ángel. La criatura exhorta a Marco a ayudar a los espíritus de los recién fallecidos en su camino hacia el más allá. Marco no está seguro de que esta criatura sea un ángel, pero parece que le está incitando a hacer buenas obras. El ángel también ha animado a Marco a aprender más sobre el purgatorio. En sus viajes, Marco ha adquirido un hueso del dedo de San Odilo, el santo patrón de las almas del purgatorio. Aunque Marco sólo ha estudiado durante dos años como miembro de los Brujos Ilustrados, es capaz de crear amuletos y chartae para que le ayuden en su vocación."
+     ]
+    },
+    {
+     "h": "Cultura de los Mathematici"
+    },
+    {
+     "p": "Los hechiceros ven su magia de una manera muy utilitaria. Tienen poca jerarquía interna más allá de la división de estudiante mundano y maestro. El estatus social entre los Mathematici está determinado únicamente por la posición del hechicero en la sociedad mundana. Asimismo, no existen distinciones artificiales entre maestro y aprendiz; un mathematicus particularmente conocedor de un Arte puede entrenar a otro a cambio de una formación en un Arte diferente o de una estación de instrucción en encantamientos. Los Mathematici no tienen un aprendizaje formal ni un Desafío del Aprendiz, y cualquiera que posea conocimiento de su magia puede enseñar a cualquiera que esté dispuesto a recibir instrucción."
+    },
+    {
+     "c": "Comunidad epistolar"
+    },
+    {
+     "p": "Los miembros del grupo de Mathematici rara vez enseñan como maestros. Después de todo, los efectos sociales de El Don les impiden ser maestros eficaces en las clases grandes. Los miembros sin el Don de los Mathematici llevan esa carga en su lugar, pero a cambio de enseñar requieren instrucción en la magia de los Brujos Ilustrados. Sin embargo, a pesar de su deseo de mejorar sus habilidades mágicas, pocos hechiceros sin el Don desean permanecer en estrecho contacto con sus maestros con el Don. Para limitar el contacto personal, los maestros con el Don prestan a menudo a sus estudiantes sin el Don tractatus de sus Artes a cambio de la libertad de Enseñar. Debido a que tanto el estudiante como el maestro viven en la misma comunidad, pueden preparar la correspondencia y recibir una respuesta en una hora. Esta proximidad permite que el maestro y el estudiante se involucren en una disputatio a través de la correspondencia."
+    },
+    {
+     "p": "De hecho, siempre que es posible, los miembros con el Don de los Mathematici dependen de la correspondencia para comunicarse con los demás, lo que les permite superar hasta cierto punto los aspectos sociales negativos del Don. Un mathematicus con el Don podría intercambiar una extensa correspondencia con un posible empleador, proporcionar una copia de un texto, o enviar comentarios escritos de sus conferencias para establecer su buena fe y asegurar una posición de enseñanza. Si el mathematicus mantiene la correspondencia durante meses o años y tiene éxito en una tirada de Comunicación + Encantamiento contra un Factor de Dificultad establecido por el Director de Juego, el personaje podría ser tratado como se describe en \"Lugares conocidos\", en lugar de \"Primeras Impresiones\" (ver ArM5, pág. 123) cuando se trata de tratar finalmente con el remitente en una reunión cara a cara."
+    },
+    {
+     "p": "Debido a los efectos sociales negativos de El Don, los Brujos Ilustrados también llevan a cabo gran parte de sus negocios internos a través de la correspondencia. Cuando los Mathematici deben reunirse, las reuniones a menudo se llevan a cabo en salas oscuras con cada miembro encapuchado para asegurar el anonimato. A menudo ocurre que los miembros del grupo de Mathematici que han mantenido una extensa correspondencia entre sí no tienen idea del aspecto de los demás."
+    },
+    {
+     "c": "Tradiciones de los Mathematici"
+    },
+    {
+     "p": "Los Mathematici provienen de todo tipo de profesiones instruidas. Los monjes y sacerdotes u otros miembros del clero pueden recibir instrucción de clérigos que pasaron tiempo en Bolonia, o de estudiantes de la Universidad que han trabajado en una escuela catedralicia. Los estudiantes y profesores de Bolonia suelen asistir o enseñar en otras universidades. Abogados y médicos formados en Bolonia trabajan en toda la Europa Mítica. Por supuesto, estas personas a menudo entran en contacto con personas no formadas en la universidad, como cirujanos-barberos, oficinistas, o incluso hombres y mujeres comunes y corrientes a quienes pueden iniciar en los secretos de los Brujos Ilustrados."
+    },
+    {
+     "p": "Debido a sus profesiones, los mathematici sin el Don tienden a vivir entre las comunidades a las que sirven. Los sacerdotes a menudo crean encantamientos para sus compañeros clérigos, y cuando un miembro de la congregación enferma o se lesiona, además de orar por esa persona, el mathematicus a menudo prepara un charta. Del mismo modo, los hechiceros seculares crean amuletos para otros, pero a menudo tienen objetivos menos ambiciosos y cobran por sus servicios. En muchas ciudades, los amuletos románticos, los chartae para ayudar con el negocio propio, o los amuletos para mejorar la suerte personal están disponibles por un precio. Una gran ciudad en la Europa Mítica puede albergar a varios Brujos Ilustrados sin el Don, a menudo de diferentes capacidades y niveles de poder, o incluso uno con el Don. Y muchos pueblos cuentan con al menos una persona que conoce algunos encantamientos simples."
+    },
+    {
+     "c": "Brujos Ilustrados y la Iglesia"
+    },
+    {
+     "p": "Aunque la población general de la Europa Mítica acepta fácilmente encantamientos y amuletos, y muchos Brujos Ilustrados son miembros del clero, los teólogos y altos funcionarios de la Iglesia tienen opiniones encontradas sobre esta práctica. Algunos teólogos creen que los amuletos mismos son inútiles y son los poderes a los que los encantamientos llaman los que son responsables de cualquier efecto sobrenatural. Estos individuos están equivocados. Los encantamientos, amuletos y chartae de los hechiceros usan la magia para crear sus efectos, y los hechiceros sólo necesitan llamar a los otros reinos para superar los efectos negativos de las auras no mágicas."
+    },
+    {
+     "p": "Otros funcionarios de la Iglesia se preocupan de que con demasiada frecuencia los Brujos Ilustrados recurran a otros poderes además del Divino para que les ayuden a crear sus amuletos. Estos clérigos consideran que los reinos Feérico y Mágico son tan perjudiciales para el bienestar espiritual de un cristiano como el Infernal. Además, algunos creen que los poderes infernales pueden disfrazarse de agentes de los otros reinos, y advierten contra la creación o el uso de cualquier amuleto que invoque cualquier nombre que no sea el de los ángeles que se encuentran en la Biblia."
+    },
+    {
+     "p": "Las opiniones varían, pero la mayoría de los miembros de la Iglesia creen que los amuletos o chartae creados para propósitos de protección que invocan lo Divino son perfectamente aceptables, o símbolos inofensivos de la devoción de un cristiano en el peor de los casos. La gente común ignora los puntos más sutiles del debate sobre encantamientos y amuletos y los acepta como lo que son, una pequeña medida de protección en un mundo peligroso."
+    },
+    {
+     "caja": "Semilla de historia: Libros de segunda mano",
+     "p": [
+      "La alianza, sin saberlo, contrata a un mathematicus sin el Don como bibliotecario o para instruir a aprendices en Latín y Artes liberales. El mathematicus copia y comercializa textos sobre Derecho Hermético, Teoría Mágica y Conocimiento Orden de Hermes a sus hermanos con el Don, para mejorar la biblioteca mundana de los personajes jugadores. ¿Cómo reaccionan los personajes si descubren este oficio? Si los personajes no tienen cuidado, el mathematicus podría descubrir y propagar los secretos de la Parma Mágica, después de todo. Y si la Orden descubre que los personajes son indirectamente responsables de permitir que la información sobre la Parma Mágica sea conocida por otros, sería una grave violación del Código."
+     ]
+    },
+    {
+     "h": "Brujos Ilustrados en Juego"
+    },
+    {
+     "p": "Además de interpretar un Mathematicus de Bolonia, este tipo de personaje puede participar en una saga como aliado o adversario de una alianza. Si el mathematicus no es miembro de la Orden, entonces se genera el personaje como se describió anteriormente. Si el mathematicus es miembro de la Orden, se deben seguir las Guías que figuran a continuación en \"Hechiceros herméticos\". Los Mathematici fuera de la Orden pueden ser representados por las siguientes Ventajas y Trabas."
+    },
+    {
+     "c": "Ventaja menor de Alianza: Mathematicus Aliado"
+    },
+    {
+     "p": "Incorpora esta ventaja si la compañía quiere limitar las historias sobre la existencia de su aliado Brujo Ilustrado."
+    },
+    {
+     "p": "Un único mathematicus vive cerca de la alianza. Es probable que se haya graduado de la Universidad de Bolonia y que sea profesor o tutor de estudiantes locales. Asiste a los magos si es posible y comparte información con ellos. El hechicero puede ayudar a la alianza por curiosidad intelectual o porque esté buscando trabajo."
+    },
+    {
+     "c": "Traba menor de Alianza: Mathematicus residente"
+    },
+    {
+     "p": "Incorpora esta traba si la compañía quiere contar historias de un Brujo Ilustrado que vive con los magos."
+    },
+    {
+     "p": "Uno o más mathematici viven en la alianza. Si alguno de estos mathematici tiene el Don, su presencia atrae rápidamente visitas sospechosas de los Quaesitors. La alianza también puede ser visitada por magos que persiguen a los hechiceros buscando Aprehensión para proyectos de investigación."
+    },
+    {
+     "c": "Brujos Ilustrados herméticos"
+    },
+    {
+     "p": "Un miembro particularmente poderoso de los Mathematici de Bolonia podría ser invitado, u ordenado, a unirse a la Orden de Hermes. Tal hechicero probablemente continuaría practicando la magia de su tradición, pero podría unirse a la Orden para evitar la persecución o disfrutar de los beneficios de la Parma Mágica. Un personaje Brujo Ilustrado nominalmente Hermético debe tomar el Defecto Brujo y la Virtud Conocimiento arcano. Los 50 puntos de experiencia de Conocimiento arcano pueden ser utilizados para aprender cualquier Habilidad Arcana, pero el personaje ya tiene acceso a ellas, y por lo tanto probablemente gastaría los puntos de experiencia únicamente en Derecho Hermético y Parma Mágica. De lo contrario, el jugador genera el personaje exactamente como se describió anteriormente."
+    }
+   ]
+  },
+  {
+   "id": "d-alternativas",
+   "n": "Alquimistas y sabios",
+   "pags": "113-115",
+   "pdf": 113,
+   "bloques": [
+    {
+     "h": "Tradiciones alternativas"
+    },
+    {
+     "p": "No hay ningún requisito de que los Mathematici tengan su sede en Bolonia, y cualquiera de las ciudades universitarias -como Oxford, Cambridge, París, Montpellier o Salamanca- es igualmente adecuada. Véase el capítulo de Universidades de Art & Academe para una descripción de las universidades en la Europa Mítica. Con poco esfuerzo, los magos podían ser colocados en cualquiera de estos lugares. Además, la magia de este capítulo puede ser utilizada para otras tradiciones mágicas."
+    },
+    {
+     "h": "Alquimistas Míticos"
+    },
+    {
+     "p": "Virtudes y Defectos requeridos: Alquimia mítica, Hechicero de laboratorio y Sin lanzamiento desde texto Artes y Habilidades: Todas las Artes de Brujo Ilustrado, Hechicero natural y Herbalismo mítico Los alquimistas míticos usan su magia para crear poderosas pociones mágicas y transformar materiales base."
+    },
+    {
+     "c": "Historia y Cultura"
+    },
+    {
+     "p": "Desarrollada en el antiguo Egipto, la ciencia oculta de la alquimia se ha practicado durante miles de años. Los antiguos griegos y romanos eran muy versados en sus misterios, pero con la caída del Imperio Romano el conocimiento de la alquimia casi se perdió en Occidente y sólo sobrevivió fragmentadamente. Los alquimistas de la Europa Mítica han ganado recientemente una nueva comprensión de este arte. En 1144, Robert de Chester tradujo al latín el Liber de Compositione Alchemiae de Morienus Romanus, convirtiéndola en la primera obra alquímica árabe accesible a Occidente. En 1220, muchos otros tratados sobre alquimia están disponibles en la Europa Mítica - tanto clásicos griegos como romanos traducidos del árabe, y textos alquímicos escritos por practicantes árabes. Para una discusión extensa, véase el capítulo de Filosofía Experimental de Art & Academe."
+    },
+    {
+     "p": "Aunque los textos alquímicos están disponibles para la población alfabetizada de la Europa Mítica, los alquimistas y los escritores alquímicos expresan una preocupación constante sobre la necesidad de mantener sus secretos a la población en general, a los ignorantes y a los tontos por miedo al daño que podrían hacer. Por supuesto, algunos alquimistas también reconocen que el conocimiento generalizado de los secretos de la alquimia disminuiría el poder de cada practicante. Sin importar la razón, la mayoría de los alquimistas míticos son reacios a divulgar sus poderes a otros. Escriben en código y hablan en parábolas para asegurar que sólo aquellos que son dignos del conocimiento puedan obtenerlo."
+    },
+    {
+     "p": "Muchos alquimistas míticos obtienen su conocimiento de un solo maestro, pero algunos nacen con la habilidad de practicar la alquimia o ganarla a través de la exposición a textos alquímicos. Las Iniciaciones para Alquimistas Míticos siguen las reglas presentadas en la Introducción. Las Ordalías infligidas reflejan a menudo la obsesión de los alquimistas por mantener su conocimiento en secreto y asegurar que su magia no caiga en las manos equivocadas."
+    },
+    {
+     "c": "Magia"
+    },
+    {
+     "p": "Los alquimistas míticos no pueden lanzar encantamientos, sino crear polvos, pociones o pastillas. Un alquimista mítico sustituye su puntuación de Philosophiae por la de Artes Liberales en el cálculo de su Total de Laboratorio. Todas las creaciones alquímicas deben usar las reglas de la Experimentación Arcana, como se discute en Crear objetos mágicos mediante experimentación, ArM5 páginas 170-172. El alquimista mítico siempre añade un dado simple a su Total de Laboratorio Alquímico y tira un dado de estrés en la tabla de Resultados Extraordinarios ( ArM5, página 172). El alquimista mítico puede elegir tomar un riesgo excepcional y lidiar con las consecuencias."
+    },
+    {
+     "p": "Los alquimistas pueden crear polvos, que utilizan la misma mecánica que los chartae, excepto que no hay ningún componente astrológico. Al igual que los chartae, los polvos alquímicos sólo duran un tiempo limitado y son inútiles después de que su carga inicial expire."
+    },
+    {
+     "p": "Los alquimistas también pueden crear pociones. Las pociones utilizan la misma mecánica de juego básica que los amuletos, con algunas excepciones. Las pociones de un alquimista no requieren ningún conocimiento astronómico y pueden ser usadas por cualquiera; sin embargo, el alquimista debe usar 1 peón de vis por cada 5 niveles del efecto base de la poción. Por cada carga que un amuleto fuese a tener, el alquimista crea otra dosis de la poción, que también requiere un peón adicional de vis. Un alquimista puede elegir conservar vis al no hacer las dosis adicionales. Los encantamientos de Succurro Magicam no pueden ser utilizados para aumentar el número de dosis de una poción."
+    },
+    {
+     "p": "Los alquimistas míticos usan Objetivos ligeramente diferentes que los de los Brujos Ilustrados. No pueden utilizar el Objetivo Línea de sangre. Si el alquimista utiliza el Objetivo Grupo, crea una pastilla. Las pastillas son pequeños grumos de pasta endurecida que deben encenderse para que surtan efecto. El humo que producen lleva la magia. Pierden efectividad rápidamente en áreas abiertas o con brisa. El objetivo no necesita poder respirarla; basta con que esté rodeado por el humo de la pastilla."
+    },
+    {
+     "p": "El laboratorio de un alquimista mítico es muy similar al de un mago hermético, y cualquier mago que lo utilice sólo sufriría una penalización de -3 a su Total de Laboratorio, que podría ser eliminada con el trabajo de una estación para equiparlo adecuadamente para la magia hermética. Los alquimistas míticos también usan las mismas reglas que los magos para la asistencia en el laboratorio, excepto que sus asistentes no necesitan poseer el Don, sólo la Virtud de la Alquimia Mítica. La puntuación del aprendiz en Alquimia Mítica sustituye a la Teoría Mágica en la determinación de la cantidad añadida al Total de Laboratorio del alquimista (ArM5, pág. 163)."
+    },
+    {
+     "p": "Debido a que los Alquimistas Míticos no poseen la Virtud Rogar a los poderes, la reacción a la informidad de los Brujos Ilustrados no es apropiada para ellos. Los alquimistas míticos acumulan informidad de la misma manera que los Brujos Ilustrados, pero a medida que aumenta su Puntuación de Informidad comienzan a perder la cabeza. Cuando la Puntuación de Informidad del personaje llega a 3, adquiere un Defecto menor de personalidad que lo hace más reservado y sospechoso. Cuando la Puntuación de Informidad del personaje llega a 6 o más, obtiene un Defecto mayor de Personalidad que lo vuelve paranoico. Si la Puntuación de Informidad del personaje llega a 10, el jugador ya no tiene control sobre las acciones del personaje, ya que el personaje se vuelve completamente loco."
+    },
+    {
+     "c": "Personajes"
+    },
+    {
+     "p": "Los Alquimistas Míticos deben seguir las mismas Guías que otros Brujos Ilustrados, ya que están cortados con el mismo patrón que los Mathematici. Debido a que la Iglesia provee la mayor parte de la educación en la Europa Mítica, muchos alquimistas míticos son miembros de la Iglesia o recibieron su educación de la Iglesia. La mayoría de los alquimistas míticos saben latín y han estudiado Artes Liberales y Philosophiae, pero más allá de eso, tienen pocas similitudes. Su entrenamiento es altamente idiosincrásico y depende en gran medida del conocimiento del primer mentor o de cualquier otro tomo alquímico que encuentren. Algunos alquimistas míticos, especialmente los de la Península Ibérica, también estudian el árabe, lo que les permite acceder a los poderosos textos alquímicos que poseen los moros."
+    },
+    {
+     "h": "Sabios"
+    },
+    {
+     "p": "Virtudes requeridas: Herbalismo mítico y Rogar a los Poderes Feéricos Artes y Habilidades: Todas las Artes de Brujo Ilustrado, Toque curativo y Premoniciones Los Sabios usan sus poderes mágicos para mediar entre los poderes sobrenaturales y la gente común de la Europa Mítica. Los Sabios ayudan a los campesinos humildes con su magia, y apenas se distinguen de la gente entre la que viven. Debido a su bajo estatus social, a menudo son ignorados por los magos herméticos e incluso por otros hechiceros limítrofes."
+    },
+    {
+     "c": "Historia y cultura"
+    },
+    {
+     "p": "La gente Sabia no tiene tradiciones reales. Son una mezcla dispar de hombres y mujeres que viven en los pueblos y aldeas de la Europa mítica. La gente Sabia tiene un profundo respeto por los seres feéricos, y su estrecha relación con ellos es a menudo fuente de sus poderes. Aunque algunos Sabios nacen con la habilidad de practicar su magia, la mayoría la reciben a través de un encuentro con los seres feéricos. Los Guiones de Iniciación de los Sabios se enfocan en la interacción y comprensión del reino feérico, más que en las habilidades académicas enfatizadas por los Mathematici."
+    },
+    {
+     "p": "Los Sabios sin el Don y viven en comunidades rurales, donde sirven de interlocutores entre el mundo de lo sobrenatural y el de los campesinos. Utilizan sus encantamientos para ayudar a los aldeanos a superar obstáculos mundanos, como lesiones menores, ganado enfermo o partos difíciles. Los Sabios también usan sus encantamientos para proporcionar una pequeña medida de protección contra las fuerzas sobrenaturales hostiles."
+    },
+    {
+     "c": "Magia"
+    },
+    {
+     "p": "Los Sabios son capaces de practicar magia de la misma manera que los Brujos Ilustrados. Pueden lanzar encantamientos verbales y crear dispositivos mágicos. El elenco de los encantamientos de los Sabios está frecuentemente en el idioma local, y el conocimiento del latín no es necesario. No todos los Sabios saben leer y escribir, pero los que saben pueden lanzar encantamientos a partir de los textos como se ha descrito anteriormente. Los textos de los Sabios pueden estar en latín, pero la mayoría no lo están."
+    },
+    {
+     "p": "Los Sabios tienen equivalentes de chartae y amuletos; sin embargo, los dispositivos mágicos que crean son pequeños encantamientos que pueden consistir en paquetes de hierbas, partes de animales, nudos de cuerda, pequeñas tallas de madera, u otros objetos. Estos dispositivos a menudo incorporan el nombre del objetivo en algún lugar del encantamiento."
+    },
+    {
+     "p": "Los Sabios sustituyen con la Habilidad Artesanía: Encantamiento la de Artes Liberales en su Total de Laboratorio a la hora de crear sus dispositivos. El resto de la mecánica sigue siendo la misma, excepto que los Sabios no necesitan realizar horóscopos para los receptores de su magia. Los Sabios pueden usar las mismas reglas que los magos para la asistencia en el laboratorio, excepto que sus asistentes deben poseer al menos una Técnica y Forma Mágica aprendida, y la puntuación en la Habilidad Artesanía: Encantamiento sustituye a la de Teoría Mágica para determinar la cantidad añadida al Total de Laboratorio por el asistente (ArM5, página 163)."
+    },
+    {
+     "c": "Personajes"
+    },
+    {
+     "p": "La gente Sabia a menudo no comienza a aprender magia hasta que son adolescentes. El aprendizaje de la gente Sabia dura generalmente de tres a cinco años, pero puede durar más si el niño muestra una aptitud temprana en la vida y es descubierto por un maestro. Por cada año de entrenamiento, el jugador puede gastar 16 puntos de experiencia en Habilidades o Artes y 8 niveles de hechizos."
+    },
+    {
+     "p": "Aunque la gente Sabia se genera usando las mismas reglas básicas descritas anteriormente, rara vez poseen las mismas Habilidades que los Mathematici. Además de sus Artes, la gente Sabia a menudo dedica su tiempo al aprendizaje de la Artesanía: Encantamiento, Cirugía, Cultura Feérica, Don de Gentes, Herbalismo y Conocimiento Mágico. La gente Sabia suele poseer el estatus social de Sabio. Además de las Virtudes requeridas y favorecidas, las Virtudes y Defectos apropiadas incluyen las siguientes: Don silencioso, Sangre feérica, Clarividencia, Erudito del Reino Feérico, Amigo feérico y Visiones. Para otras Virtudes y Defectos apropiadas, véase Realms of Power: Faerie."
+    },
+    {
+     "caja": "Virtud Hermética Menor: Objetos con cargas rápidos",
+     "p": [
+      "El mago es capaz de crear objetos con cargas de un solo uso. El nivel del efecto del objeto con cargadas debe ser menor o igual al Total de Laboratorio del mago. El mago debe pasar una hora por cada magnitud del efecto del objeto. Al final de ese período, el mago crea un objeto con cargas con una sola carga. Se deben seguir todas las demás restricciones sobre la creación de los artículos con cargas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-integrar",
+   "n": "Integración hermética",
+   "pags": "115",
+   "pdf": 115,
+   "bloques": [
+    {
+     "h": "Integrando la magia de los Brujos Ilustrados"
+    },
+    {
+     "p": "La magia de los Brujos Ilustrados es la fuente de un potencial Avance para el mago que logre integrarlo con la magia Hermética."
+    },
+    {
+     "h": "Objetos con cargas de un solo uso"
+    },
+    {
+     "p": "Puntos de avance sugeridos: 40 La magia hermética carece actualmente de la capacidad de crear objetos mágicos rápidamente y relativamente poderosos. Al incorporar la capacidad de creación de chartae de los Brujos Ilustrados, un mago hermético puede ganar la capacidad de crear rápidamente artículos con cargas de un solo uso."
+    },
+    {
+     "p": "Además de los textos de los Mathematici, el investigador hermético puede adquirir textos de fuentes griegas o egipcias antiguas. Estos textos están empezando a penetrar poco a poco en la Europa mítica. Una vez que un investigador descubre estas fuentes, puede viajar a las tierras islámicas y descubrir textos y formularios adicionales para ganar Aprehensión. Asimismo, el investigador podrá descubrir a los practicantes nativos de la magia de los Brujos Ilustrados."
+    },
+    {
+     "c": "Efectos de la integración"
+    },
+    {
+     "p": "Durante el proceso de integración, el mago crea dispositivos con cargas. Independientemente del Total de Laboratorio del mago, cada dispositivo cargado contiene una sola carga. El mago sólo puede crear un dispositivo por estación hasta que logre un Avance."
+    },
+    {
+     "c": "Consecuencias de la"
+    },
+    {
+     "p": "INTEGRACIÓN"
+    },
+    {
+     "p": "La principal consecuencia de la integración de este efecto es aumentar considerablemente el número de dispositivos mágicos disponibles para los no magos. Con este Avance, los magos son capaces de crear dispositivos adaptados a las situaciones en las que se espera que se encuentren sus grogs. Es probable que los grogs se beneficien de dispositivos que les ayuden en el combate, como armas de proyectiles con Perdo Corpus, Creo Ignem u otros efectos del combate. Otros usos incluyen dispositivos defensivos, como los efectos Rego Terram, Rego Herbam o Muto Corpus."
+    },
+    {
+     "p": "Debido a que el dispositivo con cargas es esencialmente el equivalente de un hechizo formulaico para los magos, es poco probable que ellos mismos creen muchos dispositivos. Los magos con diferentes áreas de experiencia pueden intercambiar dispositivos con cargas útiles entre sí. El principal beneficio de la integración sería permitir a un mago utilizar su Total de Laboratorio para lanzar el equivalente de un hechizo formulaico que no conoce. Por supuesto, un mago que usa un efecto de hechizo en particular de forma regular siempre estaría mejor servido aprendiéndolo y dominándolo, en lugar de confiar en un dispositivo con cargas."
+    }
+   ]
+  }
+ ]
+}

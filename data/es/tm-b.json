@@ -1,0 +1,1150 @@
+{
+ "es": true,
+ "fuente": "«The Mysteries, Revised Edition» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "b-memoria",
+   "n": "El arte de la memoria",
+   "pags": "25-27",
+   "pdf": 25,
+   "bloques": [
+    {
+     "h": "Curiosas magias comunes"
+    },
+    {
+     "p": "Hay ciertos arcanos que se conocen en la Orden en general pero que interesan especialmente a algunos Cultos Mistéricos: los misterios del palacio de la memoria, cómo hacer permanentes los hechizos evocando poderosos espíritus mágicos y los secretos de la Alquimia Hermética, la Magia Planetaria y otros saberes curiosos y potentes que conocen los magi que estudian estas sendas mágicas. Estas Virtudes están al alcance de todos en la Orden de Hermes sin Iniciación, pero solo los mystae comprenden del todo su importancia y su potencial, y entienden los secretos más hondos a los que sirven de críptica introducción."
+    },
+    {
+     "h": "El arte de la memoria"
+    },
+    {
+     "p": "El arte de la memoria se ocupa de la creación de palacios de la memoria, una forma de mnemotecnia en la que se visualiza una serie de loci en los que el erudito confía a la memoria una representación simbólica de un dato que ha de recordar."
+    },
+    {
+     "p": "En otro tiempo fue una Habilidad Mistérica, pero ya en la antigüedad se había extendido más allá de los Misterios y se enseñaba entre los eruditos. Ha pasado al conocimiento común y cualquier erudito puede aprenderla, aunque sigue siendo poco común y muchos carecen de ella, pese a que no hay ninguna barrera formal para aprenderla."
+    },
+    {
+     "p": "La Habilidad puede enseñarse o estudiarse durante el juego como una Habilidad normal, o adquirirse durante la creación de cualquier personaje que tenga acceso a las Habilidades Académicas, aunque la compañía puede decidir revisar esta opción si la Habilidad está dejando de ser «poco común»."
+    },
+    {
+     "c": "Nueva Habilidad: Mnemotecnia"
+    },
+    {
+     "p": "Este es el arte de la memoria tradicional tal como lo practican los eruditos de toda la Europa Mítica. Para memorizar una escena compleja, una imagen o un escrito (como una carta larga, pero no tan largo como un texto entero), el personaje debe superar una tirada de:"
+    },
+    {
+     "f": "Dado de estrés + Inteligencia + Mnemotecnia contra un Factor de Dificultad de 9 (o superior)"
+    },
+    {
+     "p": "El Factor de Dificultad puede ser mayor según la longitud o complejidad de lo que se quiera memorizar. Si el personaje tiene éxito, recuerda el objeto con exactitud de detalle y puede evocarlo a voluntad, aunque quizá le lleve un tiempo explorar un locus."
+    },
+    {
+     "p": "Los personajes sin Mnemotecnia pueden memorizar cosas parecidas con una tirada de dado de estrés + Inteligencia (con tres dados de pifia adicionales) contra los mismos Factores de Dificultad, pero además deben repetir la tirada para evocar el recuerdo a la perfección. Cada tirada fallida introduce errores en el recuerdo, que se repiten cada vez que se evoca. Quienes no tienen Mnemotecnia carecen además del sistema de loci, de ubicaciones bien definidas."
+    },
+    {
+     "c": "Construir un palacio de la memoria"
+    },
+    {
+     "p": "Quizá ayude representar en un diagrama el palacio de la memoria de tu personaje dibujando un plano. El planteamiento tradicional es una villa cuadrada, con un patio central y un arco de entrada, aunque los magi pueden elegir diseños más insólitos si lo desean, que reflejen sus intereses personales y su trasfondo. Del patio central salen habitaciones, cada una con cinco loci, en los que se pueden guardar informaciones complejas diferenciadas para consultarlas más tarde. En cada locus puede depositarse una escena presenciada, los detalles de una conversación, una fórmula alquímica, los nombres de todos los magi presentes en un tribunal o residentes en una alianza, o cualquier otra información extensa menor que un texto entero. El número de habitaciones del palacio de la memoria es igual a la puntuación en la Habilidad Mnemotecnia; por ejemplo, una maga con Mnemotecnia 6 puede disponer de seis habitaciones y 30 recuerdos distintos. Los recuerdos así almacenados pueden olvidarse deliberadamente a voluntad en cualquier momento, para dejar sitio a otros nuevos."
+    },
+    {
+     "p": "Cada recuerdo así almacenado debe marcarse en el plano, anotando una representación simbólica. Hay ciertos medios mágicos por los que unos intrusos pueden entrar en un palacio de la memoria, así que este plano y el simbolismo pueden llegar a tener importancia."
+    },
+    {
+     "c": "Hechizos herméticos de memoria"
+    },
+    {
+     "p": "Se han ideado hechizos de Mentem específicamente para interactuar con un palacio de la memoria. Como normalmente solo los eruditos (y no todos) saben construirlo, la mayoría de estos hechizos se han formulado pensando en el palacio de la memoria del propio lanzador."
+    },
+    {
+     "p": "Para que los siguientes hechizos surtan efecto, el objetivo debe haber construido ya un palacio de la memoria."
+    },
+    {
+     "c": "Potenciar el palacio de la memoria"
+    },
+    {
+     "p": "CrMe 20 Alc: Per, Dur: Luna, Obj: Ind Este hechizo construye mágicamente un locus de extremo detalle en el palacio de la memoria del lanzador. El asunto del locus debe observarse mientras se lanza el hechizo. Puede ser un solo objeto, todos los objetos de un lugar concreto, una escena o suceso aislado, o cualquier material escrito menor que un texto completo. Mientras dura el hechizo, el lanzador puede evocar incluso detalles oscuros dedicando varios minutos a la reflexión, «explorando» el locus. No se pueden lanzar varias veces sobre el mismo asunto. Por ejemplo, un magus no puede usar Potenciar el palacio de la memoria para memorizar un texto entero lanzando el hechizo página por página. El locus puede destruirse con magia de Perdo Mentem. Cuando el hechizo termina, el recuerdo también."
+    },
+    {
+     "p": "El magus puede memorizar la información de forma permanente dedicando siete días a la meditación y superando una tirada de Inteligencia + Mnemotecnia contra un Factor de Dificultad de 9 (Normal). Existe también una versión Ritual de este hechizo, que crea un locus de memoria permanente."
+    },
+    {
+     "p": "Los loci creados mágicamente pueden exceder el límite de loci en la memoria: cuéntalos aparte de los loci normales. Sin embargo, si el lanzador quiere memorizar el locus permanentemente para que perdure más allá del hechizo, debe ajustarse a todos los límites normales."
+    },
+    {
+     "p": "(base 5, +3 Luna)"
+    },
+    {
+     "c": "Construir el palacio de la memoria"
+    },
+    {
+     "caja": "Factores de Dificultad de memorización",
+     "p": [
+      "9 (Normal): memorizar al pie de la letra una carta de una página; una conversación de hasta cinco minutos; una habitación vista desde un solo punto; o la disposición (pero no el contenido) de un castillo.",
+      "12 (Difícil): memorizar una carta de hasta 12 páginas; una hora de conversación, lección o debate; una habitación explorada y vista desde muchos puntos; una casa señorial entera vista desde un solo punto en cada habitación; o el contenido (pero no los detalles) de un castillo.",
+      "18 (Impresionante): memorizar una misiva extensa de hasta 100 páginas; un día de lección o debate (como un día en un Tribunal); una casa señorial entera con detalle; o el contenido de un castillo con detalle.",
+      "Todo lo que sea más largo debe dividirse en secciones y memorizarse como loci separados. Si la materia es muy técnica, suma 3 o incluso 6 al Factor de Dificultad. Si la materia es técnica y entra dentro de una Habilidad que el erudito posee, puede usar esa Habilidad en lugar de Mnemotecnia (pero aun así debe tirar para evocar además de para memorizar); por ejemplo, un abogado que use Derecho Civil y Canónico para memorizar las actas de un juicio, o un magus que use Teoría Mágica para recordar la lección de un experto de Bonisagus."
+     ]
+    },
+    {
+     "p": "CrMe 20 Alc: Toque, Dur: Mom, Obj: Ind, Ritual El Objetivo del hechizo puede construir un locus de extremo detalle en su palacio de la memoria, como en Potenciar el palacio de la memoria. Al ser magia ritual de Creo, el locus pasa a ser una parte natural y permanente de la memoria del objetivo, que permanece después de que el hechizo termine."
+    },
+    {
+     "p": "Este ritual puede crear loci fuera y por encima del límite normal de cinco por habitación, con el número de habitaciones limitado a la puntuación en Mnemotecnia; por ejemplo, el locus puede estar en una habitación normal, pero claramente distinto de los demás, o puede crearse para él una habitación nueva, apartada del «patio». Cuenta por separado las habitaciones y loci creados mágicamente y los memorizados de forma normal."
+    },
+    {
+     "p": "(Base 5, +1 Toque, mínimo 20 por ser Magia Ritual)"
+    },
+    {
+     "c": "El palacio de la memoria del sabio"
+    },
+    {
+     "p": "CrMe 25 Alc: Per, Dur: Mom, Obj: Ind, Ritual Crea en el palacio de la memoria del objetivo un locus para el contenido de un texto entero. Una vez establecido el locus, el magus puede recitar el texto completo y reproducir las ilustraciones. La magia de Perdo Mentem puede destruir este locus. Como ocurre con Construir el palacio de la memoria, un locus mágico puede superar el límite normal de loci."
+    },
+    {
+     "p": "Mientras lanza el hechizo, el magus lee mágicamente el libro, todo el texto (sea cual sea su longitud), exactamente en el tiempo que se tarda en lanzar el hechizo. Las páginas parecen susurrar como agitadas por el viento. Una vez memorizado, el magus no necesita un ejemplar del texto para estudiarlo o transcribirlo."
+    },
+    {
+     "p": "La Biblioteca de Durenmar está encantada permanentemente para impedir que este Ritual se realice entre sus muros, aunque solo el Primus de la Casa sabe cómo se consiguió. Además, corren rumores de textos que contienen trampas contra esta memorización, incluso mortales, y de los peligros de memorizar un texto escrito por un Criamon incomprensible o por un autor cercano al Crepúsculo Final."
+    },
+    {
+     "p": "(Base 5, +4 magnitudes por la complejidad)"
+    },
+    {
+     "c": "Fortificar el palacio de la memoria"
+    },
+    {
+     "p": "ReMe Gen Alc: Per, Dur: Luna, Obj: Ind Refuerza el palacio de la memoria del objetivo contra ataques mágicos o intentos de modificar sus recuerdos. Para afectar a los recuerdos del objetivo protegido, el nivel de un hechizo debe superar el doble de (el nivel de este hechizo – 15), además de penetrar cualquier Resistencia Mágica."
+    },
+    {
+     "p": "Este hechizo protege los recuerdos del lanzador durante una sola Luna; son posibles duraciones mayores, pero la protección continua acarrea Informidad mágica."
+    },
+    {
+     "p": "(General, +3 Luna)"
+    },
+    {
+     "caja": "Sustentar un hechizo de (Forma)",
+     "p": [
+      "ReVi Gen Alc: Toque, Dur: Especial, Obj: Ind, Ritual Req: la Forma (o Formas) del hechizo que se va a sustentar Permite atar otro hechizo a este y a un recipiente físico. El nivel base de este ritual de recipiente debe igualar o superar el del hechizo que se va a sustentar. La duración del hechizo de recipiente debe mantener el recipiente hasta que comience el lanzamiento del hechizo que se va a sustentar, momento a partir del cual los hechizos quedan entrelazados.",
+      "(General, especial)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-ataduras",
+   "n": "Atar hechizos",
+   "pags": "27-29",
+   "pdf": 27,
+   "bloques": [
+    {
+     "h": "Nuevas Virtudes"
+    },
+    {
+     "p": "El conocimiento de las siguientes Virtudes nuevas está muy extendido en la Orden de Hermes, y cualquiera de ellas puede ser adquirida por Iniciados de algunos Cultos Mistéricos o durante la creación de personaje por magi sin vínculos con los Misterios. Algunas, como la Alquimia Vulgar y la Magia Planetaria, fueron en otro tiempo secretos Mistéricos que solo enseñaban ciertos Cultos Mistéricos. Los secretos fueron traicionados y, pese a los esfuerzos por suprimir ese saber, los mystae acabaron por verse obligados a aceptar la realidad."
+    },
+    {
+     "p": "No es necesario ser miembro de un Culto Mistérico para conocer estas Virtudes, y se pueden elegir durante la creación de personaje como parte de la cuota habitual de diez Virtudes. Los personajes que se Inicien en un Culto Mistérico esotérico en el transcurso del juego bien pueden llegar a obtener estas Virtudes mediante la Iniciación, como se explica en el capítulo 2, en cuyo caso se suman a la cuota habitual de Virtudes."
+    },
+    {
+     "h": "Atadura de Hechizos: Virtud Hermética Menor"
+    },
+    {
+     "p": "Atadura de Hechizos enseña el secreto de atar hechizos a recipientes en los que se puede confinar un espíritu y obligarlo a sustentar el hechizo indefinidamente. Los espíritus a los que así se manda son los espíritus menores: elementales y espíritus del aire. También es posible mandar a fantasmas, pero como estos suelen tener nombre, algunos magi lo ven con malos ojos y lo clasifican como nigromancia."
+    },
+    {
+     "p": "Para sustentar un hechizo de este modo, el magus necesita tres cosas: el hechizo que se va a atar y sustentar, un recipiente y un espíritu que aporte Poder para sustentar el hechizo. El hechizo que se vaya a sustentar no puede ser un hechizo Ritual ni tener duración Momentánea."
+    },
+    {
+     "p": "El recipiente es un objeto físico inanimado: si alguna vez se rompe, la magia se quiebra, los hechizos terminan y el espíritu queda libre. El magus debe transformar el recipiente con un hechizo Ritual general, Sustentar un hechizo de (Forma): el nivel base del ritual de recipiente debe igualar o superar el del hechizo que se va a atar."
+    },
+    {
+     "p": "Normalmente el hechizo atado se lanza justo después de completar el hechizo de recipiente, pero existen hechizos de recipiente prolongados que permanecen pasivos hasta que se enlazan con un hechizo: la duración pasiva se determina como en un hechizo normal, sumando magnitudes para pasar de una pasividad Momentánea. Una vez que empieza el lanzamiento del hechizo que se va a contener, los dos hechizos quedan entrelazados, y ambos duran juntos lo que dure el hechizo atado; ambos terminan si cualquiera de los dos termina o falla. Ya enlazados, el efecto mágico del hechizo atado y el recipiente físico se convierten en Conexiones Arcanas el uno del otro."
+    },
+    {
+     "p": "Ejemplo: Sustentar un hechizo de Fuego, ReVi(Ig) Gen, Alc: Toque, Dur: Especial (Momentáneo), Obj: Ind, Ritual: contendrá un hechizo de hasta su nivel, lanzado inmediatamente después de lanzar el ritual de Sustentar."
+    },
+    {
+     "p": "Ejemplo: Sustento diferido del Fuego, ReVi(Ig) Gen, Alc: Toque, Dur: Especial (Sol), Obj: Ind, Ritual: contendrá un hechizo de hasta (nivel – 10), si el hechizo de fuego se comienza antes del amanecer o el ocaso posterior al lanzamiento del hechizo de Sustento."
+    },
+    {
+     "p": "Una vez atado un hechizo, pero antes de que este llegue al final de su duración normal, un magus puede ordenar a un espíritu que entre en el recipiente, donde queda atrapado y obligado a sustentar el hechizo contenido mientras siga preso. Varios hechizos mandan sobre espíritus (véase más abajo), y también es posible engañar a un espíritu para que entre en el recipiente sin un hechizo que se lo ordene."
+    },
+    {
+     "c": "Espíritus adecuados"
+    },
+    {
+     "p": "El espíritu debe ser un espíritu incorpóreo (no, por ejemplo, una Bestia de Virtud) y debe tener un Poder al menos igual al nivel del hechizo que se va a sustentar. El espíritu debe tener algo en común con el hechizo; por ejemplo, un elemental puede sustentar cualquier hechizo de su elemento, y un fantasma cualquier hechizo de Mentem. Si un espíritu tiene un poder sobrenatural o deja vis en bruto al ser vencido, la Forma de este puede aportar el vínculo deseado."
+    },
+    {
+     "p": "Además, el reino del espíritu debe coincidir con la magia del magus: para la mayoría esto exige un espíritu del reino Mágico, aunque los magi con Magia Feérica pueden usar espíritus Feéricos. Quienes sucumben a la vil causa del diabolismo pueden atar espíritus Infernales; no se sabe si los magi que tienen vínculos Divinos tendrían la temeridad de atar un espíritu Divino."
+    },
+    {
+     "c": "Espíritu, hechizo y recipiente combinados"
+    },
+    {
+     "p": "Mientras está atrapado, un espíritu ve limitado lo que puede hacer. No puede usar su Poder para nada que no sea sustentar el hechizo o resistir otros hechizos que se lancen sobre él. No puede abandonar el recipiente. Muchos espíritus pueden percibir el mundo que los rodea, y quizá puedan conversar con los transeúntes e intentar negociar su libertad. El espíritu está atrapado dentro del objeto recipiente, pero puede ser capaz de percibir el mundo que rodea el efecto del hechizo a través de la Conexión Arcana que une recipiente y hechizo. Algunos espíritus pueden manifestar efectos menores (parecidos al sigil de un magus) en el hechizo atado; por ejemplo, un elemental de fuego que sustente un hechizo de llamas puede aparecer entre las llamas mágicas."
+    },
+    {
+     "p": "Si el recipiente físico se rompe, los hechizos terminan; si los hechizos terminan, el espíritu queda libre. Si el Poder del espíritu cae por debajo del nivel del hechizo, el hechizo sustentado falla (salvo que aún no haya acabado su duración inicial), y el recipiente falla con él (liberando al espíritu)."
+    },
+    {
+     "p": "Se puede ordenar mágicamente a un espíritu que abandone la prisión. Tal hechizo debe tener un nivel superior al del hechizo de recipiente que ata tanto el hechizo como el espíritu, y debe poder mandar al espíritu como si estuviera libre, pero no necesita superar la Resistencia Mágica del espíritu (porque este elige no resistirse a tal orden), aunque sí debe vencer las demás magias que se hayan usado para proteger el recipiente."
+    },
+    {
+     "p": "Ejemplo: Constantine ha preparado una piedra como recipiente con un Sustento diferido del Fuego de nivel 25, lanzando el ritual antes de salir de su torre. Más tarde, ese mismo día, lanza Luz del sol sin llama (una variante potenciada, de nivel 15, de Lámpara sin llama) en una cueva feérica. Mientras se concentra en el hechizo de luz, ordena a un pequeño elemental de fuego (Poder 15), al que ya había ordenado que lo siguiera, que entre en el recipiente y sustente los hechizos."
+    },
+    {
+     "p": "Su rival Mari Amwithig se topa con la escena unos días después y desea devolver la oscuridad a las hadas. Al observar una presencia elemental que titila dentro de la luz, se plantea ordenar al espíritu que se marche: un Rego Ignem 20 doblegaría a un espíritu ígneo, pero aquí hace falta un hechizo de nivel 25 para vencer la magia que lo ata. Es demasiado difícil para ella: como especialista en Perdo, le conviene más drenar el Poder del espíritu o usar la Conexión Arcana para localizar y destruir el recipiente."
+    },
+    {
+     "p": "Por último, si el hechizo sustentado tiene duración de Concentración, el espíritu debe concentrarse en él: si algo lo distrae de este cometido y pierde la concentración, el hechizo contenido se desvanece también. Huelga decir que la mayoría de los espíritus no tiende a esforzarse en exceso por mantener la concentración, y conviene evitar tales hechizos en lo posible."
+    },
+    {
+     "c": "Nuevos hechizos de invocación y mando"
+    },
+    {
+     "p": "Los hechizos de Mentem (con las pautas de Rego Mentem, ArM5, página 151) pueden mandar a cualquier espíritu que tenga puntuación de Inteligencia; los hechizos de Animal mandan igualmente a los espíritus bestiales con Astucia. Algunos espíritus, como ciertos elementales, carecen tanto de Inteligencia como de Astucia, y no se les puede mandar con Mentem o Animal, sino solo con su propia Forma."
+    },
+    {
+     "p": "Las siguientes pautas y hechizos nuevos son magia hermética corriente y no requieren ninguna Virtud especial, pero son útiles para los magi que trabajan la atadura de hechizos."
+    },
+    {
+     "c": "Rego (Forma)"
+    },
+    {
+     "p": "Los hechizos de una Forma concreta pueden mandar a cualquier espíritu ligado a esa Forma: por ejemplo, Ignem puede mandar a cualquier espíritu ígneo. Los hechizos de Vim que usan estas pautas pueden mandar a espíritus alineados con uno de los cuatro reinos: Divino, Feérico, Infernal o Mágico. La Forma del espíritu no importa."
+    },
+    {
+     "p": "Nivel 5: controlar a un espíritu incorpóreo de (Forma)"
+    },
+    {
+     "p": "Nivel 15: invocar a un espíritu incorpóreo de (Forma)"
+    },
+    {
+     "p": "Por ejemplo, los dos hechizos siguientes afectan a los espíritus del fuego usando la Forma de Ignem. Existen hechizos similares para las demás Formas."
+    },
+    {
+     "c": "Coaccionar al espíritu del fuego"
+    },
+    {
+     "p": "ReIg 20 Alc: Voz, Dur: Conc, Obj: Ind Hace que un espíritu ígneo obedezca al lanzador mientras este pueda coaccionarlo con amenazas. Cuanto más truculentas y dramáticas sean las amenazas, más cooperativo se mostrará el espíritu. Si el hechizo penetra la Resistencia Mágica del espíritu, haz una tirada de estrés de Com + Liderazgo para ver lo eficaces que son las amenazas de la maga. El narrador debe conceder siempre una bonificación o penalización según la potencia de las amenazas, pero ten en cuenta que cualquier tirada que no sea una pifia obliga al menos a una obediencia mínima, y que resultados crecientes indican un espíritu más cooperativo."
+    },
+    {
+     "p": "(Base 5, +2 Voz, +1 Conc)"
+    },
+    {
+     "c": "Invocar al espíritu del fuego"
+    },
+    {
+     "p": "ReIg 40 Alc: Arcano, Dur: Conc, Obj: Ind Llama a un espíritu ígneo si el magus tiene una Conexión Arcana o conoce su nombre completo, y vence la Resistencia Mágica del espíritu. (El nombre puede ser un nombre no mágico; no tiene que ser un nombre verdadero mágico ni un nombre de poder). Un fuego sirve como Conexión Arcana con cualquier espíritu elemental de fuego que resida en la zona."
+    },
+    {
+     "p": "(Base 15, +4 Arcano, +1 Conc)"
+    },
+    {
+     "caja": "Habilidades de interpretación",
+     "p": [
+      "De las Habilidades que figuran en ArM5, página 63, sirven para la Magia Dramática las siguientes (aunque no todas son especialmente eficaces y algunas pueden ser difíciles de usar con provecho):",
+      "Físicas: Atletismo, Pelea, Cirugía, Cazar, Juegos de manos, Cabalgar, Sigilo, Nadar, Arcos, Arma a dos manos, Arma a una mano, Armas arrojadizas",
+      "Verbales: Regatear, Encanto, Subterfugio, Intriga, Liderazgo, Enseñanza",
+      "Verbales y físicas: Trato con animales,",
+      "Juerga, Música",
+      "Variables: Artesanía (tipo), Oficio (tipo)",
+      "Aunque Pelea y las Habilidades Marciales pueden usarse en la Magia Dramática, el magus necesita realizar movimientos semirrituales para lanzar hechizos, respondiendo a las necesidades del hechizo y no a las acciones de un adversario. Si el magus está en combate, solo puede usar Magia Dramática (Pelea o Habilidades Marciales) si el jugador tira un dado de estrés con tres dados de pifia adicionales y trata todo resultado que no sea pifia como una tirada de cero. (Esto representa que ignora al adversario y lanza el hechizo)."
+     ]
+    },
+    {
+     "caja": "Música hechicera (Magia Dramática)",
+     "p": [
+      "La Magia Dramática (Música) se conoce a menudo como Música hechicera.",
+      "La música es insólita entre las Habilidades de Magia Dramática —quizá porque la música instrumental se parece a la voz humana—, pues tocar una melodía con un instrumento puede sustituir libremente los gestos, las palabras o ambos. El magus necesita tocar un instrumento para sustituir los gestos, pero puede elegir libremente si canta o toca una melodía para sustituir las palabras místicas. De hecho, con los instrumentos de viento tiene que tocar una melodía para sustituir las palabras, ¡ya que no puede cantar mientras toca una flauta!",
+      "La Música hechicera puede interpretarse solo cantando y sin sustituir los gestos (con las penalizaciones normales de lanzamiento y los beneficios de Magia discreta), o sin cantar (si el magus toca una melodía instrumental), pero no puede interpretarse en silencio.",
+      "Al usar el Alcance de Voz con la Música hechicera, el hechizo llega hasta donde pueda oírse la música (canto o instrumento). Con algunos instrumentos potentes, esto puede ser muy lejos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-musica",
+   "n": "Magia de interpretación",
+   "pags": "29-30",
+   "pdf": 29,
+   "bloques": [
+    {
+     "h": "Magia Dramática: Virtud Hermética Menor"
+    },
+    {
+     "p": "En la Europa Mítica, muchos magi herméticos han aprendido a disimular sus prácticas mágicas integrándolas por completo en una tarea o acción mundana en la que destacan. Esta Virtud permite al magus ocultar el lanzamiento de hechizos usando las acciones o palabras de alguna Habilidad para sustituir los gestos y palabras herméticos normales, y le permite mantener un hechizo sin necesidad de tiradas de Concentración."
+    },
+    {
+     "c": "Descripción"
+    },
+    {
+     "p": "Al adquirir la Virtud, especifica la Habilidad a la que se aplica. Puedes elegir cualquier Artesanía, Oficio u otra Habilidad con una práctica verbal o física clara. No puedes elegir ninguna Habilidad de Idioma, Sobrenatural, Académica o Arcana."
+    },
+    {
+     "p": "Hay una Virtud distinta para cada Habilidad posible, pues cada una permite métodos distintos para convertir sus acciones en magia: conocer un método de Magia Dramática no permite al magus usar en su magia ninguna otra Habilidad."
+    },
+    {
+     "p": "El foco de esta Virtud son las acciones o palabras de la práctica, no los productos del trabajo artesanal. Una Habilidad verbal (como contar historias) sustituye las palabras del lanzamiento; del mismo modo, una Habilidad física (como cazar) sustituye los gestos. Una Habilidad que abarca aspectos verbales y físicos (como la música o la mascarada (actuación)) da al intérprete más flexibilidad."
+    },
+    {
+     "p": "El magus debe ejercer de hecho la Habilidad para que cuente como uso de esta Virtud, y otras Virtudes o Habilidades de Dominio no eliminan ese requisito. Por ejemplo, no puede cantar en silencio, aunque sí cazar en silencio."
+    },
+    {
+     "p": "Las palabras o gestos que no se sustituyen con Magia Dramática siguen siendo componentes místicos normales del lanzamiento: usa las reglas y ajustes normales de ArM5 (incluidas Virtudes como Magia Silenciosa y Habilidades de Dominio como Lanzamiento Inmóvil)."
+    },
+    {
+     "p": "Ejemplo: Orlando es músico y magus, y conoce Música hechicera y Magia discreta. Puede lanzar hechizos mientras canta (sin penalización por no hacer gestos), toca el laúd, o canta y toca. Si canta o toca en voz baja, sufre la penalización normal de –5. Puede lanzar hechizos en silencio, pero solo si no usa la Música hechicera."
+    },
+    {
+     "p": "Su amigo Furioso, otro Músico hechicero, carece de Magia discreta. Si no lleva ningún instrumento, entonces, a diferencia de Orlando, debe usar los gestos herméticos normales o sufrir la penalización por no hacer gestos."
+    },
+    {
+     "p": "El magus puede optar por vocalizar con fuerza o moverse de forma exagerada, y obtener las bonificaciones equivalentes a las de las palabras fuertes o los gestos exagerados. Los presentes pueden notar que es una actividad inusual e interesarse cuando de otro modo quizá no lo habrían hecho."
+    },
+    {
+     "c": "Nueva Duración para la Magia Dramática"
+    },
+    {
+     "f": "Nueva Duración: Interpretación. El"
+    },
+    {
+     "p": "hechizo dura mientras el lanzador ejerza la Habilidad de interpretación. Interpretación equivale a la Duración de Concentración."
+    },
+    {
+     "p": "Para lanzar un hechizo con Duración de Interpretación, el magus debe superar una tirada (dado simple o de estrés, según las circunstancias) de Característica (varía según la Habilidad) + Habilidad contra un Factor de Dificultad de 3."
+    },
+    {
+     "p": "El hechizo falla si falla esta tirada, y es pifia si la tirada es pifia. El hechizo termina cuando el magus deja de ejercer la Habilidad, pero no se necesitan tiradas de Concentración ni de Habilidad para mantenerlo mientras la interpretación continúa."
+    },
+    {
+     "p": "Los hechizos formulaicos deben idearse con la nueva Duración para usar esta Habilidad; si se diseñan así, el hechizo no puede lanzarse sin interpretar."
+    },
+    {
+     "p": "Ejemplo: Harold conoce Magia Dramática (Cazar), lanza Huellas de luz feérica del cazador (una variante de Huellas de luz feérica) y supera su tirada simple de Cazar. Su visión potenciada mágicamente persiste mientras siga cazando, aunque lo distraigan la cháchara u otros lanzamientos."
+    },
+    {
+     "p": "Ejemplo: Orlando canta mientras lanza una Lámpara sin llama cantada. La luz se mantiene mientras sigue cantando, por mal que lo haga, pero se apaga cuando deja de cantar. Como necesita transmitir instrucciones urgentes a un grog recalcitrante, usa un objeto encantado con Mantener el hechizo exigente para conservar el hechizo mientras se detiene a gritarle al grog; antes de que acabe el efecto de Mantener, reanuda su interpretación cantada."
+    },
+    {
+     "caja": "Reconocer la Magia Dramática",
+     "p": [
+      "La mayoría de la gente no reconoce el ejercicio de una Habilidad como lanzamiento de hechizos, así que el intérprete puede actuar más abiertamente que la mayoría de los magi; ni siquiera los demás magi herméticos reconocen automáticamente sus acciones:",
+      "Si un magus hermético se plantea un Lanzamiento Rápido para oponerse a un hechizo y el lanzador usa palabras y gestos herméticos, puede determinar la Forma automáticamente (ArM5, página 83). En otras circunstancias, el magus debe averiguarla.",
+      "Determinar la Forma de un efecto mágico: dado de estrés + Percepción + Atención contra 15 – magnitud del efecto",
+      "Si el hechizo se está lanzando con palabras o gestos mundanos, el Factor de Dificultad se ajusta así:",
+      "–3 si se pronuncian palabras herméticas (y se pueden oír)",
+      "+0 si se hacen gestos herméticos (y se ven)",
+      "+3 si tanto las palabras como los gestos son mundanos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-planetas",
+   "n": "Magia planetaria",
+   "pags": "30-31",
+   "pdf": 30,
+   "bloques": [
+    {
+     "h": "Magia Planetaria: Virtud Hermética Menor"
+    },
+    {
+     "p": "Los magi herméticos han desarrollado su propia comprensión de las sutiles influencias astrales de las estrellas. Con la Magia Planetaria es posible elegir un planeta regente adecuado para la mayoría de los efectos imbuidos en objetos encantados. El magus debe elegir el planeta más apropiado a la naturaleza del encantamiento e invocar su influencia al lanzar."
+    },
+    {
+     "p": "Esta Virtud suele enseñarse a los aprendices que desean incorporar a sus magias la sutil influencia de las estrellas. También puede obtenerse por Iniciación en ciertos Cultos Mistéricos, pero hace mucho que pasó al conocimiento general de la Orden, y puede elegirse sin necesidad de Iniciación durante la creación de personaje."
+    },
+    {
+     "p": "Descripción: permite una bonificación a los Totales de Laboratorio para crear un objeto encantado (y solo para crear un objeto encantado), calculando las mejores horas y periodos para trabajar, modificando los conjuros e imbuyendo influencias astrales de los planetas para lograr el mayor efecto posible."
+    },
+    {
+     "p": "El efecto imbuido debe caer dentro del ámbito de influencia de uno de los planetas, que se describen en el capítulo 6: Astrología Hermética, Apéndice: Correspondencias astrológicas. En una estación dada de trabajo en un encantamiento solo se puede invocar un planeta, y por tanto una bonificación."
+    },
+    {
+     "p": "El magus debe entonces crear un"
+    },
+    {
+     "c": "Horóscopo de Laboratorio para el trabajo de"
+    },
+    {
+     "p": "esta estación, a fin de maximizar las influencias benéficas del planeta elegido, trabajando en los momentos correctos, y minimizar los aspectos desfavorables evitando ciertas asociaciones u horas."
+    },
+    {
+     "p": "Decide de antemano un Modificador Astrológico al Total de Laboratorio, de +1 a +5. Para obtener esta bonificación, debes superar una tirada de:"
+    },
+    {
+     "f": "Dado de estrés + Inteligencia +Artes Liberales (Astronomía) contra el triple de la bonificación deseada"
+    },
+    {
+     "p": "Si tienes éxito, suma el Modificador Astrológico al Total de Laboratorio. Si la tirada falla, no hay otro efecto que perder la bonificación; no es posible repetir la tirada en esta estación. Con un resultado de cero, tira un número de dados de pifia igual a la bonificación deseada. Si sale alguna pifia, se desperdicia la estación entera y se pierde todo el vis gastado en el proyecto."
+    },
+    {
+     "p": "Ejemplo: Astra tiene Inteligencia 3 y una puntuación de Artes Liberales (Astronomía) de 6. Quiere crear un objeto con un efecto de Aura de autoridad legítima. Es una clase de gobierno y lo rige el sol, uno de los planetas astrológicos (véanse las Correspondencias astrológicas en el capítulo 6). Le gustaría un impulso para su trabajo de laboratorio, y trata de crear un Horóscopo de Laboratorio para la tarea. Decide que quiere un Modificador Astrológico de +4, así que el Factor de Dificultad del Horóscopo que propone es 12. Su jugador tira, saca un 2 y falla. Astra maldice, pues necesitaba esos 4 puntos."
+    },
+    {
+     "c": "Distracciones de la Magia Planetaria"
+    },
+    {
+     "p": "Si una maga ajusta su trabajo de laboratorio a las horas astrológicamente favorables y luego pierde tiempo de laboratorio e intenta recuperarlo trabajando más duro el resto de la estación (ArM5, página 103), se ve obligada a incluir trabajo en horas desfavorables además de en las favorables. Por eso pierde el beneficio del Modificador Astrológico si alguna vez se ve forzada a faltar un día entero del laboratorio. Aparte de esto, las distracciones son como se indica en ArM5, página 103."
+    },
+    {
+     "c": "Textos de Laboratorio y Magia Planetaria"
+    },
+    {
+     "p": "Si el magus pone sus notas de laboratorio por escrito como Texto de Laboratorio, produce un Texto de Laboratorio normal que cualquier magus puede usar sin beneficios ni restricciones especiales. Para obtener un Modificador Astrológico en una estación posterior usando el Texto de Laboratorio, un magus (incluso el original) debe crear un nuevo Horóscopo de Laboratorio con Magia Planetaria."
+    },
+    {
+     "caja": "Iniciación en Magia Potenciada Mayor",
+     "p": [
+      "La Magia Potenciada Mayor puede obtenerse por Iniciación (y normalmente así es) como progresión de una Magia Potenciada Menor de ámbito más estrecho, en cuyo caso la Iniciación requiere y sustituye a la Magia Potenciada Menor. Esto convierte la pérdida de la Magia Potenciada Menor en una Ordalía, de modo que la Iniciación es más fácil que de otro modo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-potente",
+   "n": "Magia potente",
+   "pags": "31-32",
+   "pdf": 31,
+   "bloques": [
+    {
+     "h": "Magia Potenciada: Virtud Hermética Menor o Mayor"
+    },
+    {
+     "p": "La magia de la maga puede estar especialmente afinada a un campo estrecho, de modo muy parecido a un Foco Mágico. Los beneficios de la Magia Potenciada son compatibles con un Foco Mágico; a diferencia de este, un magus puede tener más de un área de Magia Potenciada, aunque a una misma actividad solo se le aplica una Virtud de Magia Potenciada."
+    },
+    {
+     "p": "La Magia Potenciada da a la maga una bonificación en su campo de magia y le permite idear hechizos Potentes que obtienen una bonificación de lanzamiento de la magia simpática presente en formas y materiales."
+    },
+    {
+     "p": "La Magia Potenciada puede enseñarse como alternativa a un Foco Mágico. Aunque es una Virtud Mistérica, es habitual que los parentes la enseñen a sus filii sin mayor implicación en los Misterios, y por eso se clasifica entre las magias comunes."
+    },
+    {
+     "c": "Descripción"
+    },
+    {
+     "p": "La Magia Potenciada Menor abarca los mismos campos estrechos que un Foco Mágico Menor y concede una bonificación de +3 a los Totales de Laboratorio y a la Puntuación de Lanzamiento."
+    },
+    {
+     "p": "La Magia Potenciada Mayor abarca los mismos campos amplios que un Foco Mágico Mayor y concede una bonificación de +6 a los Totales de Laboratorio y a la Puntuación de Lanzamiento."
+    },
+    {
+     "p": "Una maga con Magia Potenciada puede además inventar nuevos hechizos Potentes (véase más abajo) dentro del campo de su Magia Potenciada, y puede variar los hechizos que conoce. Véase «Magia Potenciada y hechizos Potentes»."
+    },
+    {
+     "c": "Hechizos Potentes"
+    },
+    {
+     "p": "Un hechizo Potente tiene una bonificación, llamada Potencia, que se consigue incorporando al diseño del hechizo uno o más Objetos de Lanzamiento. Los Objetos de Lanzamiento usan los factores de la tabla de Bonos de Forma y Material (ArM, página 110): cada Objeto de Lanzamiento aporta una bonificación. (Si es posible más de una bonificación, el diseño del hechizo indica cuál se usa)."
+    },
+    {
+     "f": "Puntuación de Potencia = suma de las bonificaciones de cada Objeto de Lanzamiento"
+    },
+    {
+     "f": "Bonificación de Potencia: suma la Potencia a la Puntuación de Lanzamiento"
+    },
+    {
+     "p": "La Potencia forma parte del diseño del hechizo; el Texto de Laboratorio de un hechizo Potente incluye los Objetos de Lanzamiento especificados y la Puntuación de Potencia. Un magus que enseña un hechizo Potente enseña la fórmula que conoce, incluidos los Objetos de Lanzamiento y la Puntuación de Potencia. El nivel de un hechizo Potente, tanto para inventarlo como para lanzarlo, no se altera con la Puntuación de Potencia. No obstante, un magus no puede inventar un hechizo Potente con una Potencia superior a su puntuación de Teoría Mágica, ni siquiera con la ayuda de un Texto de Laboratorio o de un maestro."
+    },
+    {
+     "p": "Cualquier magus puede aprender un hechizo Potente de un Texto de Laboratorio o de un maestro y aplicar la Potencia a su Puntuación de Lanzamiento; la Virtud Magia Potenciada se requiere para diseñar un hechizo Potente desde cero, pero no para reproducirlo a partir de un Texto de Laboratorio."
+    },
+    {
+     "p": "Para lanzar un hechizo Potente, el lanzador debe tocar los Objetos de Lanzamiento especificados. No hace falta que sean grandes; pueden ser pequeños y simbólicos (por ejemplo, un broche en forma de escudo sigue siendo simbólicamente un escudo). Si el lanzador no dispone de los Objetos de Lanzamiento, no puede lanzar el hechizo de ningún modo."
+    },
+    {
+     "p": "Ejemplo: una varita proporciona varias bonificaciones, entre ellas +2 «repeler cosas» y +4 «controlar cosas a distancia». Una versión Potente de Disfraz del olor pútrido podría usar cualquiera de las dos en su Potencia. Combinándola con magnetita (+3 Animal) se puede hacer un diseño con Potencia 5 (requiere Teoría Mágica 5) o con Potencia 7 (requiere Teoría Mágica 7). El lanzador debe sostener una varita y un trozo de magnetita (o una varita con magnetita engastada) para sumar la Potencia a su Puntuación de Lanzamiento."
+    },
+    {
+     "p": "La Potencia solo se aplica a los hechizos Formulaicos: la Magia Espontánea permite el Lanzamiento Ceremonial para obtener resultados similares, y los objetos encantados usan los Bonos de Forma y Material durante el encantamiento."
+    },
+    {
+     "c": "Magia Potenciada y hechizos Potentes"
+    },
+    {
+     "p": "Un magus con Magia Potenciada puede crear nuevos hechizos Potentes o modificar hechizos Potentes para variar los Objetos de Lanzamiento."
+    },
+    {
+     "p": "Al inventar un hechizo dentro del campo de su Magia Potenciada (incluso a partir de un Texto de Laboratorio), el magus simplemente elige Objetos de Lanzamiento para el diseño y luego inventa el hechizo de la forma habitual. Cada Objeto de Lanzamiento elegido (hasta el límite de la Teoría Mágica) añade a la Potencia un solo Bono de Forma o Material; si pudiera aplicarse más de una bonificación al hechizo, elige una y anótala en el diseño. La Potencia total no puede superar la Teoría Mágica del magus."
+    },
+    {
+     "p": "El Texto de Laboratorio escrito para este hechizo incluye los Objetos de Lanzamiento y la Potencia, y puede usarlo cualquier otro magus."
+    },
+    {
+     "p": "Además, un magus que conozca un hechizo dentro del campo de su Magia Potenciada puede inventar una variante con Objetos de Lanzamiento distintos (incluida una variante sin Objetos de Lanzamiento). Si la única diferencia es el cambio de Objetos de Lanzamiento, puede inventar la variante en una sola estación."
+    },
+    {
+     "c": "Diseñar bibliotecas de alianza"
+    },
+    {
+     "p": "Al crear una alianza y elegir los Textos de Laboratorio de la biblioteca, suma la Potencia (si la hay) al nivel del hechizo al contar los Puntos de Construcción, y anota los Objetos de Lanzamiento requeridos."
+    },
+    {
+     "c": "Grimorio de hechizos Potentes"
+    },
+    {
+     "p": "En este volumen se incluye una serie de hechizos conocidos, modificados por magi con Magia Potenciada que han aportado sus propios Textos de Laboratorio. Las variantes de estos hechizos obtenidas de otros magi pueden tener una Potencia distinta o distintos Objetos de Lanzamiento."
+    },
+    {
+     "p": "Un magus no puede aprender un hechizo Potente si su Potencia supera su Teoría Mágica, así que algunos de estos hechizos son poderosos pero muy difíciles de aprender."
+    },
+    {
+     "tabla": {
+      "t": "Grimorio de hechizos Potentes",
+      "cab": [
+       "Hechizo",
+       "Artes y nivel",
+       "Potencia",
+       "Objetos de Lanzamiento"
+      ],
+      "filas": [
+       [
+        "El escalofrío del licántropo",
+        "InAn 10",
+        "8",
+        "varita de avellano (+3) con adornos de plata (+5)."
+       ],
+       [
+        "Bestia de tamaño descomunal",
+        "MuAn 15",
+        "6",
+        "magnetita (+3) tallada con la forma de Behemot (+3)."
+       ],
+       [
+        "Lisiar al lobo aullador",
+        "PeAn 25",
+        "7",
+        "hueso de lobo (+4) con un trozo de magnetita (+3) engastado."
+       ],
+       [
+        "Dominar a la bestia rebelde",
+        "ReAn 25",
+        "7",
+        "varita tallada (+4) con magnetita (+3) engastada."
+       ],
+       [
+        "Poderoso torrente de agua",
+        "CrAq 20",
+        "7",
+        "un trozo de jade tallado (+4) con una aguamarina (+3) incrustada."
+       ],
+       [
+        "Encantamiento del estanque adivinatorio",
+        "InAq 30",
+        "7",
+        "un trozo de jade (+4) con un berilo (+3) incrustado."
+       ],
+       [
+        "Maldición del desierto",
+        "PeAq 25",
+        "8",
+        "una varita (+4) con incrustaciones de jade (+4)."
+       ],
+       [
+        "El hedor de los veinte cadáveres",
+        "CrAu 10",
+        "6",
+        "un trozo de turquesa verde (+4) y una pluma de cañón (+2)."
+       ],
+       [
+        "Garras del viento",
+        "MuAu 20",
+        "8",
+        "un abanico (+4) hecho con la tela de la vela de un barco (+4)."
+       ],
+       [
+        "Engañar a la Parca",
+        "CrCo 30",
+        "8",
+        "un disco con incrustaciones de jaspe (+2), ámbar (+3) y un zafiro (+3)."
+       ],
+       [
+        "Susurros a través de la puerta negra",
+        "InCo 15",
+        "9",
+        "turquesa verde (+4) y un rubí estrella (+5)."
+       ],
+       [
+        "Maldición de Circe",
+        "MuCo(An) 30",
+        "7",
+        "un trozo de piel de cerdo (+7)."
+       ],
+       [
+        "El apretón de la mano estranguladora",
+        "PeCo 25",
+        "10",
+        "una varita (+4) de hueso humano (+4), atada con cordel (+2)."
+       ],
+       [
+        "El ascenso del cuerpo de pluma",
+        "ReCo 10",
+        "8",
+        "un guante (+4) con un imán (+4) cosido en la tela."
+       ],
+       [
+        "Protección contra hadas del bosque",
+        "ReHe 25 (gen.)",
+        "9",
+        "una herradura (+2) de hierro (+7)"
+       ],
+       [
+        "Pilum de fuego",
+        "CrIg 20",
+        "11",
+        "una lámpara en miniatura (+4), un hogar en miniatura (+7) y una varita (+3). El magus debe sostener o tocar los tres objetos para lanzar el hechizo."
+       ],
+       [
+        "Atrapar el fuego",
+        "MuIg 25",
+        "9",
+        "un trozo de arcilla cocida (+4) atado en una red (+5)."
+       ],
+       [
+        "La garra helada del mago",
+        "PeIg 30",
+        "7",
+        "una varita (+4) con una esfera de cristal de roca (+3)."
+       ],
+       [
+        "Aparición del fantasma vivo",
+        "CrIm(In) 35",
+        "8",
+        "una esfera de cristal de roca (+5) montada en una varita de avellano (+3)."
+       ],
+       [
+        "Invocar la imagen lejana",
+        "InIm 25",
+        "8",
+        "una esfera de cristal de roca (+5) montada en una varita de avellano (+3)."
+       ],
+       [
+        "La voz cautiva",
+        "ReIm 25",
+        "7",
+        "una máscara (+3) y un collar (+4). El hechizo sugiere que el magus lleve puesta la máscara, pero basta con que porte consigo una pequeña máscara simbólica siempre que la toque al lanzar el hechizo."
+       ],
+       [
+        "El peso de mil infiernos",
+        "CrMe 25",
+        "9",
+        "una daga (+3) con amatista (+3) e incienso (+3) incrustados en la empuñadura."
+       ],
+       [
+        "La pregunta silenciosa",
+        "InMe 20",
+        "5",
+        "una varita de avellano (+3) con adornos de plata (+2)."
+       ],
+       [
+        "La visión de los espíritus errantes",
+        "MuMe(Im) 40",
+        "8",
+        "turquesa verde (+4) y canela (+4)."
+       ],
+       [
+        "Confusión de la voluntad entumecida",
+        "ReMe 15",
+        "7",
+        "un imán (+2) tallado con la forma de una calavera humana en miniatura (+5)."
+       ],
+       [
+        "El dardo de cristal",
+        "MuTe(Re) 10",
+        "6",
+        "una daga (+2) y una pala (+4)."
+       ],
+       [
+        "Protección contra hadas de la montaña",
+        "ReTe 15",
+        "9",
+        "una herradura (+2) de hierro (+7)"
+       ],
+       [
+        "El don del enigma",
+        "CrVi 30",
+        "4",
+        "pergamino escrito con Tinta de Hermes (+4)."
+       ],
+       [
+        "Ver las magias activas",
+        "InVi 40",
+        "6",
+        "una varita de avellano (+3) teñida con Tinta de Hermes (+3)."
+       ],
+       [
+        "El olvido eterno del demonio",
+        "PeVi 30 (gen.)",
+        "12",
+        "coral rojo (+10) e incienso (+3)."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Los autores de estos hechizos suelen prescribir como componentes «una varita con incrustaciones de jade» o algo por el estilo. Es cómodo, pero podría obligar a tener muchísimas varitas. Por fortuna, aunque su prescripción es inclusiva (la varita debe tener jade para funcionar con el hechizo), no es excluyente; una varita de avellano, con empuñadura de hueso de lobo e incrustaciones de plata, magnetita y aguamarina, contaría como Objetos de Lanzamiento para todos estos: El escalofrío del licántropo, Lisiar al lobo aullador, Dominar a la bestia rebelde, Encantamiento del estanque adivinatorio y Maldición del desierto. Naturalmente, los magi aficionados a los hechizos Potentes tienden a construir varitas elaboradas con varias tiras de incrustaciones y con piedras preciosas y semipreciosas engastadas."
+    },
+    {
+     "p": "Para los objetos grandes, como «una pala», puede usarse una pala de verdad, una pala en miniatura o incluso un juguete, siempre que tenga como es debido forma de pala."
+    }
+   ]
+  },
+  {
+   "id": "b-alquimia",
+   "n": "Alquimia vulgar",
+   "pags": "32-35",
+   "pdf": 32,
+   "bloques": [
+    {
+     "h": "Alquimia Vulgar: Virtud Mistérica Hermética Menor"
+    },
+    {
+     "p": "Se dice que la Alquimia Vulgar deriva de la alquimia rural, la preparación de pociones y amuletos. Con la Alquimia Vulgar, una maga puede descubrir nuevas asociaciones entre ingredientes comunes y encantamientos mágicos. La incorporación de las asociaciones de la magia popular a la magia hermética ha reportado beneficios en el trabajo de laboratorio a todos los magi. Como tradición prehermética, implica Saber Mágico además de Teoría Mágica."
+    },
+    {
+     "p": "Experimentando con nuevas formas y materiales, una maga puede crear objetos encantados de formas distintas de las habituales. Los magi Verditius tienen una capacidad parecida (y más poderosa) cuando usan las Runas Verditius para sumar su Philosophiae a los Bonos de Forma y Material corrientes. (La experimentación de la Alquimia Vulgar no es compatible con las Runas Verditius)."
+    },
+    {
+     "p": "Cuando una maga experimenta (con las reglas de Experimentos Arcanos de ArM5, página 107), puede usar la Bonificación de Experimentación (dado simple + Modificador de Riesgo) para descubrir nuevos Bonos de Material. Como está experimentando, y dispuesta a cambiar (¡y arriesgar!) el objeto, puede hacer cambios que de otro modo no serían posibles. Mientras experimenta, añade o quita componentes menores, como hierbas, cristales, astillas de madera, plumas o pelo, que espera que puedan aportar una bonificación simpática al encantamiento; si está fabricando un conjunto de objetos cargados, puede experimentar también con su forma y descubrir nuevos Bonos de Forma."
+    },
+    {
+     "p": "La Alquimia Vulgar no puede usarse en objetos imbuidos, pues estos deben estar completamente fabricados y abiertos mágicamente antes de que empiece la estación de encantamiento, mientras que la Alquimia Vulgar se basa en retocar el diseño mientras la maga imbuye un efecto. En cambio, el proceso funciona bien con objetos cargados y objetos encantados menores."
+    },
+    {
+     "p": "Los Bonos personales de Forma y Material determinados en experimentos anteriores pueden usarse en cualquiera de los encantamientos de la maga, incluidos los objetos imbuidos."
+    },
+    {
+     "c": "El experimento"
+    },
+    {
+     "p": "Empieza una estación de encantamiento con una selección de materiales (y quizá formas) reunidos en el laboratorio. El magus puede elegir tantos componentes como quiera hasta el límite de su puntuación de Teoría Mágica (como algunos pueden quedar descartados, conviene incluir tantos como sea posible). No uses la tabla normal de Bonos de Forma y Material en este proceso, salvo para comprobar que las bonificaciones que busca son compatibles con las correspondencias que ya tiene el objeto. (Consúltalo con el narrador o la compañía)."
+    },
+    {
+     "caja": "Nuevos Bonos de Forma y Material",
+     "p": [
+      "Estas formas y materiales se basan en los descubrimientos de los alquimistas, pero cualquier magus puede usarlos. Son especialmente útiles en los hechizos Potentes y en la Alquimia Hermética."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "",
+      "cab": [
+       "Forma o material",
+       "Bonificación"
+      ],
+      "filas": [
+       [
+        "Áloe",
+        "+3 amistad"
+       ],
+       [
+        "Amatista",
+        "+3 sueños, +4 templanza"
+       ],
+       [
+        "Astrolabio",
+        "+5 Astrología"
+       ],
+       [
+        "Talla de Behemot",
+        "+3 gran tamaño"
+       ],
+       [
+        "Canela",
+        "+4 Imaginem, +2 destruir fantasmas"
+       ],
+       [
+        "Cincoenrama",
+        "+4 resistir el veneno, +3 ahuyentar demonios, +2 enmendar agravios"
+       ],
+       [
+        "Cobre",
+        "+3 derramamiento de sangre, +2 pasión"
+       ],
+       [
+        "Esmeralda",
+        "+2 calma"
+       ],
+       [
+        "Incienso",
+        "+3 Perdo Vim, +3 sueños"
+       ],
+       [
+        "Granate",
+        "+4 repeler insectos, +2 fortalecer cuerpo y mente"
+       ],
+       [
+        "Oro",
+        "+4 nobleza, +4 paz, +2 salud"
+       ],
+       [
+        "Tinta de Hermes",
+        "+3 Vim, +5 libros"
+       ],
+       [
+        "Hierro",
+        "+3 ataduras"
+       ],
+       [
+        "Plomo",
+        "+3 odio"
+       ],
+       [
+        "Sangre de león",
+        "+4 protección contra bestias salvajes, +3 valor, +2 liderazgo"
+       ],
+       [
+        "Imán",
+        "+4 Rego Corpus, +4 Rego Terram, +2 Rego"
+       ],
+       [
+        "Mercurio",
+        "+3 artes y ciencias"
+       ],
+       [
+        "Mirra",
+        "+3 espíritus"
+       ],
+       [
+        "Ópalo",
+        "+4 memoria, +2 imaginación"
+       ],
+       [
+        "Pimienta",
+        "+2 Perdo"
+       ],
+       [
+        "Peridoto",
+        "+3 protección contra las pesadillas"
+       ],
+       [
+        "Oro rojo",
+        "+4 guerra, +1 Perdo"
+       ],
+       [
+        "Cristal de roca",
+        "+3 hielo, +4 claridad"
+       ],
+       [
+        "Rubí",
+        "+3 heridas de batalla, +2 valor"
+       ],
+       [
+        "Azafrán",
+        "+4 fuerza física"
+       ],
+       [
+        "Zafiro",
+        "+3 mitigar la ira, +2 Perdo Vim contra espíritus"
+       ],
+       [
+        "Plata",
+        "+5 licántropos en general, +2 Intellego, +1 Terram"
+       ],
+       [
+        "Azufre",
+        "+3 atar lenguas, +2 sembrar discordia"
+       ],
+       [
+        "Estaño",
+        "+3 debilidad, +1 ley"
+       ],
+       [
+        "Sándalo amarillo",
+        "+3 atar a personas"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Completa el encantamiento y determina las tiradas de experimentación. Si evita el desastre, anota la Bonificación de Experimentación (como en ArM5, página 107):"
+    },
+    {
+     "f": "Bonificación de Experimentación = tirada de dado simple + Modificador de Riesgo"
+    },
+    {
+     "c": "Probar los componentes"
+    },
+    {
+     "p": "Ahora el magus debe determinar qué elementos experimentales sirvieron para ayudar al encantamiento y cuáles fallaron. (Registra todos los resultados para futuras consultas). Esto se hace repartiendo la Bonificación de Experimentación entre los componentes. Si incluyó materiales o formas con una bonificación conocida que se aplique al encantamiento, se da por hecho que funcionan automáticamente y consumen sus puntos de la reserva de experimentación antes de que se pruebe ningún otro; puede que no quede ningún punto por asignar."
+    },
+    {
+     "p": "Para los objetos sin bonificaciones conocidas, por cada Objeto de Lanzamiento, por turno, decide una puntuación de bonificación que creas que puede haber aportado y haz una tirada con Percepción y Saber Mágico. Si el narrador está de acuerdo en que la bonificación parece especialmente apropiada, puede reducir el Factor de Dificultad con un factor de historia de hasta +5 (normalmente de +1 a +3), pero si es inapropiada puede aumentar el Factor de Dificultad en una cantidad equivalente."
+    },
+    {
+     "f": "Dado simple + Percepción + Saber Mágico contra un Factor de Dificultad de 3 + (3 x Bono de Material o de Forma propuesto) +/– factor de historia"
+    },
+    {
+     "p": "Si esta tirada tiene éxito, el magus ha determinado correctamente un Bono de Material o de Forma para este componente, y puede registrarlo para usarlo en el futuro. Por ejemplo, si crees que «pelo de la punta de la cola de un zorro» puede haber aportado un Bono de Material de +4 en este experimento, el Factor de Dificultad es (3+[3x4]), es decir, 15, menos el factor de historia del narrador. El componente descubierto habrá sumado además su bonificación a este encantamiento."
+    },
+    {
+     "p": "Repasa todos los componentes hasta haber usado todos los puntos de la Bonificación de Experimentación o haber probado cada material o forma una vez. Si te quedas sin puntos antes de probar todos los componentes, los restantes se ignoran. Si te sobran puntos después de probar todos una vez, esos puntos sobrantes se pierden."
+    },
+    {
+     "c": "Resultado final"
+    },
+    {
+     "p": "Terminadas las pruebas de los componentes de forma y material, puedes volver al cálculo del Total de Laboratorio. El Total de Laboratorio de Alquimia Vulgar del magus para este experimento es:"
+    },
+    {
+     "f": "Inteligencia + Teoría Mágica + Técnica + Forma + Aura + Saber Mágico + Bonificación de Experimentación + Bonificaciones de Componentes con éxito"
+    },
+    {
+     "caja": "Experimentos repetidos para determinar una categoría",
+     "p": [
+      "Cuanto más amplia sea la categoría y mayor la bonificación propuesta, más debe experimentar el magus para confirmar que el material basta. El número de pruebas con éxito sobre un componente varía, pero se sugiere la siguiente fórmula:",
+      "3 x puntuación de bonificación propuesta, más un factor de ámbito:",
+      "+3 si el ámbito es similar al campo de un Foco Mágico Menor (o más estrecho)",
+      "+9 si el ámbito es similar al campo de un Foco Mágico Mayor",
+      "+9 si el ámbito es una sola combinación de Técnica + Forma",
+      "+12 si el ámbito es una sola Forma Hermética",
+      "+15 si el ámbito es una sola Técnica Hermética No son posibles ámbitos más amplios."
+     ]
+    },
+    {
+     "caja": "Tinta de Hermes",
+     "p": [
+      "Esta tinta (también llamada «Tinta hermaica») se menciona en muchos textos alquímicos. Los ingredientes son cuatro dracmas de mirra, tres higos carios, siete huesos de dátiles Nicolaos, siete piñas secas, siete médulas de ajenjo de un solo tallo, siete alas del ibis hermaico y agua de manantial. Los ingredientes se queman, se reducen y se mezclan. Debidamente preparada, la tinta proporciona potentes Bonos de Material, que figuran en la tabla de Nuevos Bonos de Forma y Material."
+     ]
+    },
+    {
+     "p": "Como siempre, el total de los Bonos de Forma y Material está limitado por la Teoría Mágica del magus. El Total de Laboratorio final determina el éxito o fracaso del proyecto y cuántas cargas se imbuyen en un objeto cargado."
+    },
+    {
+     "p": "Una vez que el magus ha determinado y registrado el Total de Laboratorio de Alquimia Vulgar, otros pueden reproducir el objeto a partir del Texto de Laboratorio, pero no se beneficiarán de los Bonos de Forma y Material especiales. El Texto de Laboratorio sí indica qué objetos funcionaron, y permite al magus omitir en futuras repeticiones los que fallaron. Además, no necesita experimentar de nuevo para repetir el encantamiento, y puede incluir otros componentes conocidos. Si repite sin experimentar, el Total de Laboratorio es:"
+    },
+    {
+     "f": "Inteligencia + Teoría Mágica + Técnica + Forma + Aura + Saber Mágico + Bonificaciones de Componentes"
+    },
+    {
+     "p": "Si el magus escribe un Texto de Laboratorio para otros, estos deben seguir su diseño en cuanto a ingredientes, pero no pueden usar sus bonificaciones personales."
+    },
+    {
+     "c": "Las bonificaciones"
+    },
+    {
+     "p": "Al principio, las bonificaciones son personales, propias de la magia de la maga y de un efecto de encantamiento concreto. Puede aplicar las bonificaciones descubiertas a encantamientos (incluidos objetos imbuidos) que cumplan la relación de hechizos similares con el efecto original, y puede aplicarlas sin más experimentación. A veces los magi experimentan fabricando objetos cargados para determinar Bonos de Forma y Material que puedan usar en objetos imbuidos que tienen planeados."
+    },
+    {
+     "p": "Un nuevo Objeto de Lanzamiento puede refinarse hacia categorías más amplias (como las de la tabla de Bonos de Forma y Material) realizando más experimentos con los mismos materiales. Cuando la maga tenga un objeto con una bonificación constante y varias aplicaciones, y todas las aplicaciones sean compatibles (con la aprobación del narrador o la compañía), puede fusionarlas para crear una categoría similar a las de la tabla de Bonos de Forma y Material."
+    },
+    {
+     "p": "Ejemplo: aunque Julius falló cuando probó «pelo de cola de zorro» en sus primeros polvos de glamour, más adelante logra crear polvos para una serie de ilusiones visuales CrIm, todos con un +3 del pelo de cola de zorro. El narrador está de acuerdo en que ha establecido una categoría de efectos, y en que Julius puede usar «pelo de cola de zorro» para un bono «+3 para crear una ilusión visual» en cualquier encantamiento, sin más pruebas."
+    },
+    {
+     "p": "Una vez que el magus ha determinado una categoría a la que se aplica una bonificación, puede enseñársela a otros. Cuando un magus escribe un tractatus sobre Teoría Mágica, puede elegir una Forma o Material, con su bonificación y categoría concretas, como tesis del libro. Puede hacerlo siempre que su Calidad (Com + 6 + bonificaciones) al escribir el libro sea al menos el doble del Nivel de Bonificación."
+    },
+    {
+     "p": "Quienes estudian el libro aprenden entonces Teoría Mágica (px según la Calidad) y aprenden además a usar este componente en sus propios encantamientos. Cuando ellos a su vez enseñan a alumnos, mediante enseñanza directa o escribiendo una summa, incorporan a sus lecciones toda su experiencia en el encantamiento. A la larga, las nuevas correspondencias mágicas pueden convertirse en parte habitual de la teoría hermética que se enseña a todos los estudiantes."
+    },
+    {
+     "caja": "Ejemplo de Alquimia Vulgar",
+     "p": [
+      "Julius tiene Teoría Mágica 6, Percepción +1 y Saber Mágico 5. Piensa fabricar unos polvos (un objeto cargado) para lanzar una ilusión de ocultación sobre objetos.",
+      "Ha incluido en el experimento el máximo de seis objetos (pelo de la punta de la cola de un zorro, pétalos de dedalera, hojas de menta, hojas de acedera, pétalos de rosa y escaramujos). Julius sostiene que los zorros son maestros del engaño y que su pelo es especialmente apropiado; el narrador está de acuerdo.",
+      "Elige un Modificador de Riesgo de 2, y su jugador saca un 6, así que la Bonificación de Experimentación es 8.",
+      "Ahora debe repartir la Bonificación de Experimentación entre los componentes. El primer objeto que examina es el «pelo de la punta de la cola de un zorro», y prueba con un bono de +3. La tirada tiene un Factor de Dificultad de 12 (3+[3x3]), con una reducción de –3 del narrador por una conexión apropiada. Su jugador saca 2 + Per 1 + Saber Mágico 5 = 8. No, el pelo de zorro no ayudó en este experimento.",
+      "Pasa a los pétalos de dedalera, probando otra vez con el primer factor de bonificación +3. De nuevo Julius alega que lo zorruno de la dedalera es apropiado. Esto convence menos, y el factor de historia solo da una reducción de –2. Su jugador saca 8 +1 +5 = 14: ¡éxito! La dedalera sí aportó +3 al experimento.",
+      "Ninguno de los componentes restantes tiene bastante conexión para recibir un ajuste por factor de historia, pero Julius decide seguir, y examina ahora las hojas de menta buscando otro bono de +3; su jugador saca 2+1+5 = 7: un fracaso. Prueba las hojas de acedera con un bono de +3, y su jugador saca 6+1+5=12: un éxito; también tienen un bono de +3.",
+      "Se han asignado seis puntos y quedan 2 más. Prueba los pétalos de rosa con un bono de +2: su jugador saca 1+1+5=7 contra un Factor de Dificultad de 9: un fracaso. Solo queda un componente (los escaramujos) y aún restan 2 puntos. Julius puede intentar una tirada fácil para un bono de +1 o una tirada normal para un bono de +2. Confiado, va por el +2, pero su jugador saca un 2 +1+5 = 8 contra un Factor de Dificultad de 9: un fracaso. Los puntos sobrantes se pierden.",
+      "En este experimento se han descubierto dos bonificaciones de +3 y se han perdido los 2 últimos puntos. Ten presente que Julius podía probar las bonificaciones en cualquier orden.",
+      "Ahora Julius puede incluir en sus polvos de ilusión los Bonos de Forma y Material descubiertos, pero solo los +6 que se probaron con éxito, no los +8 de la tirada de la Bonificación de Experimentación, y solo hasta su puntuación de Teoría Mágica, como de costumbre."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-aguante",
+   "n": "Resistir el lanzamiento",
+   "pags": "36",
+   "pdf": 36,
+   "bloques": [
+    {
+     "h": "Resistencia al Lanzamiento: Virtud Hermética Menor"
+    },
+    {
+     "p": "El culto mercuriano enseña a sus miembros una serie de Virtudes y Habilidades, algunas de las cuales pueden enseñarse fuera del culto. Una de ellas es la Virtud Resistencia al Lanzamiento, que fortalece al magus contra la Fatiga agotadora de lanzar hechizos y cuyo conocimiento está hoy bastante extendido en la Orden."
+    },
+    {
+     "p": "Si un magus tiene esta Virtud, cada vez que vaya a perder Fatiga por lanzar un hechizo pierde 1 nivel de Fatiga menos de lo normal, con un mínimo de 1 nivel de Fatiga; pero si el hechizo se hubiera lanzado sin perder Fatiga, sigue sin perderla."
+    },
+    {
+     "p": "Un magus puede adquirir la Virtud más de una vez y resistir 1 nivel de Fatiga por cada nivel de la Virtud, aunque se mantiene la pérdida mínima de Fatiga. Si tiene Resistencia al Lanzamiento (3), puede resistir la pérdida de hasta 3 niveles de Fatiga, con un mínimo de 1."
+    },
+    {
+     "p": "La Virtud reduce la gravedad de la Fatiga perdida exactamente en los mismos términos que la pérdida de Fatiga existente. Así, si el magus lanza un hechizo Formulaico, la Fatiga es de corto plazo y se recupera con facilidad, y si se queda sin niveles de Fatiga cae inconsciente; la pérdida de niveles de Fatiga adicionales lo deja inconsciente una hora por cada nivel excedente, y el alivio de Resistencia al Lanzamiento lo atenúa. En cambio, si lanza un hechizo Ritual, la Fatiga es de largo plazo, y perder más Fatiga de la que le queda causa heridas; el alivio de Resistencia al Lanzamiento reduce la gravedad de las heridas, y esto puede hacer que no sufra ninguna (quedando inconsciente por la Fatiga mínima perdida)."
+    },
+    {
+     "c": "Resistencia al Lanzamiento y Lanzamiento Vulnerable"
+    },
+    {
+     "p": "No puedes empezar tu personaje con Lanzamiento Vulnerable y Resistencia al Lanzamiento a la vez. Sin embargo, puede adquirir ambos en el transcurso del juego (Resistencia al Lanzamiento por rituales de Iniciación o efectos beneficiosos del Crepúsculo; Lanzamiento Vulnerable por Ordalías o efectos perjudiciales del Crepúsculo)."
+    },
+    {
+     "p": "Si esto ocurre, aplica primero la pérdida adicional de la Vulnerabilidad y después resiste la pérdida aumentada."
+    },
+    {
+     "c": "Estímulo Vital y Magia Espontánea Amplificada"
+    },
+    {
+     "p": "Algunas Virtudes, como Estímulo Vital y Magia Espontánea Amplificada, usan de hecho la fuerza vital del magus para alimentar el hechizo: la Fatiga perdida alimenta el hechizo, y sin esa pérdida no es posible ningún aumento de poder. Un magus puede decidir aplicar Resistencia al Lanzamiento a un hechizo así, pero si lo hace pierde los beneficios de los niveles resistidos."
+    },
+    {
+     "p": "Ejemplo: Vita, una maga con Magia Espontánea Amplificada, pretende lanzar un hechizo de nivel 20, pero se queda corta y solo genera un resultado de nivel 16. Perderá 2 niveles de Fatiga (1 por el lanzamiento espontáneo y 1 por lo que le faltaba en la magia Amplificada)."
+    },
+    {
+     "p": "Aunque tiene Lanzamiento Vulnerable (1) (por experiencias pasadas del Crepúsculo) y por tanto sufre la pérdida de un nivel de Fatiga adicional, también tiene Resistencia al Lanzamiento (3) (por Iniciaciones), y puede usarla para resistir la Fatiga perdida por el Lanzamiento Vulnerable."
+    },
+    {
+     "p": "Le quedan otros 2 niveles de Resistencia al Lanzamiento, pero si elimina la pérdida de la magia Amplificada, el hechizo fallará (y aún sufrirá la pérdida de Fatiga restante). No puede resistir la Fatiga básica del lanzamiento espontáneo."
+    },
+    {
+     "p": "Aun así, resulta útil tener la Virtud Resistencia al Lanzamiento incluso con Magia Espontánea Amplificada, por si lo que falta es extremo; por ejemplo, si el magus pifia y el Total de Lanzamiento se reduce a cero."
+    },
+    {
+     "p": "Ejemplo: Vita lo intenta de nuevo, esperando lanzar otro hechizo de nivel 20. Sin embargo, pifia, y su Total de Lanzamiento es cero. Normalmente perdería 6 niveles de Fatiga (1 por el lanzamiento espontáneo, más 1 por Lanzamiento Vulnerable, más 4 por lo que falta del Total de Lanzamiento), pero puede resistir la pérdida de 3 niveles de Fatiga, y solo sufre una pérdida neta de 3 niveles de Fatiga."
+    }
+   ]
+  },
+  {
+   "id": "b-modificadas",
+   "n": "Virtudes modificadas",
+   "pags": "36-38",
+   "pdf": 36,
+   "bloques": [
+    {
+     "h": "Virtudes y Defectos modificados"
+    },
+    {
+     "p": "Normalmente las Virtudes y los Defectos se aplican de forma continua o según el ciclo de los días, las lunas o las estaciones. También es posible que las Virtudes y Defectos estén ligados a ciclos o asuntos astrológicos. Un magus no necesita estudiar Astrología Hermética para tener (o Iniciarse en) Virtudes o Defectos ligados a la astrología."
+    },
+    {
+     "h": "Foco Mágico y Magia Potenciada astrológicos"
+    },
+    {
+     "p": "Un Foco Mágico o una Magia Potenciada abarcan un área menor o limitada."
+    },
+    {
+     "p": "En ArM5 se dan ejemplos de Foco Mágico tanto Mayor como Menor. La Magia Potenciada se define como capaz de abarcar las mismas áreas posibles que un Foco Mágico. Para los detalles de las Virtudes de Magia Potenciada, véase «Magia Potenciada» en este capítulo."
+    },
+    {
+     "p": "El área temática mágica puede determinarse por correspondencias astrológicas:"
+    },
+    {
+     "f": "Foco Mágico Mayor (Signo o Planeta) o Magia Potenciada Mayor (Signo o Planeta):"
+    },
+    {
+     "l": [
+      "Cualquier magus puede tener un Foco Mágico Mayor o una Magia Potenciada Mayor que abarque los efectos regidos por un solo signo astrológico.",
+      "Cualquier magus puede tener un Foco Mágico Mayor o una Magia Potenciada Mayor que abarque los efectos regidos por un solo planeta astrológico."
+     ]
+    },
+    {
+     "f": "Foco Mágico Menor (Casa) o Magia Potenciada Menor (Casa):"
+    },
+    {
+     "l": [
+      "Cualquier magus puede tener un Foco Mágico Menor o una Magia Potenciada Menor que abarque los efectos regidos por una sola casa astrológica. Los hechizos lanzados con el beneficio de una Magia Potenciada o un Foco en un signo, planeta o casa son hechizos Astrológicos. Los demás hechizos que lance la maga no tienen por qué ser Astrológicos. Los hechizos astrológicos se tratan más a fondo en el capítulo 6: Astrología Hermética."
+     ]
+    },
+    {
+     "c": "Iniciar en la magia del signo, planeta o casa natal"
+    },
+    {
+     "p": "La Iniciación en Magias Potenciadas y Focos astrológicos difiere un poco del requisito normal de que el Mistagogo posea la Virtud que se enseña: si el Iniciado tiene una correspondencia natal con el signo, planeta o casa, tiene una conexión especial con él. (Sin esta modificación, el Mistagogo no podría enseñar con facilidad la magia del signo natal del Iniciado salvo que compartiera signo con él)."
+    },
+    {
+     "p": "A un Iniciado puede enseñarle la Magia Potenciada de su propio signo natal cualquier magus que tenga Magia Potenciada (Signo), sea cual sea la Magia Potenciada (Signo) del Mistagogo. Lo mismo vale para Magia Potenciada (Planeta) y (Casa), y para los Focos Mágicos."
+    },
+    {
+     "p": "De hecho, la conexión es tan fuerte que los magi que se Inician en la magia de su nacimiento tienen un bono de simpatía de +1 en la Iniciación, mientras que quienes se Inician en otras conjunciones tienen una penalización de simpatía de –1, y el signo o casa opuestos a su signo o casa natal causan una penalización de –3. (Los planetas no se oponen entre sí)."
+    },
+    {
+     "p": "Ejemplo: Stellus está siendo Iniciado en las magias astrales por Astera, su Mistagoga. Stellus nació bajo el signo de Capricornio, con Venus en la cuarta casa. Puede aprender Magia Potenciada Mayor de Signo (Capricornio), Magia Potenciada Mayor (Venus) y Magia Potenciada Menor (Genitor, la cuarta casa), aunque Astera nació bajo (y ha aprendido la Potencia de) Sagitario, Marte y Valetudo (la sexta casa)."
+    },
+    {
+     "p": "Para los detalles del abanico de efectos regidos por los signos, planetas y casas, véase el capítulo 6: Astrología Hermética, Apéndice: Correspondencias astrológicas."
+    },
+    {
+     "h": "Magia cíclica (astrológica): Virtud o Defecto Hermético Menor"
+    },
+    {
+     "p": "Cualquier magus puede tener Magia Cíclica astrológica, en la que los ciclos de la Virtud o Defecto pueden ser ciclos astrológicos. Tener un ciclo así no convierte la magia del magus en Astrológica; solo determina cuándo se aplica la Virtud o Defecto."
+    },
+    {
+     "p": "Las propiedades (género, temperamento, elemento) de los signos del Zodiaco se explican y enumeran en el capítulo 6: Astrología Hermética, Apéndice: Correspondencias astrológicas."
+    },
+    {
+     "p": "En la Virtud y el Defecto de Magia Cíclica se indica que la bonificación o penalización debe aplicarse normalmente durante un tiempo igual al tiempo en que no se aplica. En los ciclos astrológicos, el ciclo puede aplicarse durante menos tiempo del que no se aplica, así que la bonificación o penalización aumenta para compensarlo:"
+    },
+    {
+     "l": [
+      "Los signos masculinos y femeninos dividen los signos (y el año) en dos mitades iguales. La Magia cíclica (signos masculinos) y la Magia cíclica (signos femeninos) conllevan la bonificación o penalización corriente de 3.",
+      "Los signos cardinales, los signos fijos y los signos mutables ocupan cada uno un tercio del año y dejan fuera dos tercios: la bonificación o penalización aumenta a 5.",
+      "Los signos de un mismo elemento (tierra, aire, fuego, agua) ocupan un cuarto del año: la bonificación o penalización aumenta a 6. Como se indica en ArM5, página 41, la bonificación de la Magia Cíclica solo se aplica a los Totales de Laboratorio si cubre toda la estación. Una penalización de Magia Cíclica se aplica a un Total de Laboratorio si rige en cualquier momento de la estación."
+     ]
+    },
+    {
+     "p": "Ejemplo: Stella tiene la Virtud Magia cíclica (signos cardinales) y el Defecto Magia cíclica (signos fijos). Durante los signos de Aries, Cáncer, Libra y Capricornio (un tercio del año) tiene una bonificación mágica de +5, que no se aplica a sus Totales de Laboratorio; durante los signos de Leo, Escorpio, Acuario y Tauro (un tercio del año) tiene una penalización de –5."
+    },
+    {
+     "h": "Virtud o Defecto Mutable (astrológico)"
+    },
+    {
+     "p": "Una Virtud o Defecto se aplica normalmente todo el tiempo, pero en algunos personajes puede aplicarse al magus solo durante los cuatro signos mutables del año, y se llama Virtud Mutable o Defecto Mutable. (Los signos cardinales, fijos y mutables se definen en el capítulo 6: Astrología Hermética, Apéndice: Correspondencias astrológicas). Las Virtudes y Defectos Mutables no señalan la magia como Astrológica; lo único que se ve afectado es el periodo durante el cual el personaje está afectado."
+    },
+    {
+     "p": "La mutabilidad afecta de distinta manera a las Virtudes y Defectos Mayores y Menores:"
+    },
+    {
+     "l": [
+      "En una Virtud o Defecto Mayor, los efectos solo se aplican en los signos mutables, y la Virtud o Defecto pasa a ser Menor. (Si esto no es posible o no tiene sentido, no se puede aplicar la variante Mutable).",
+      "En una Virtud o Defecto Menor, los efectos solo se aplican durante los signos mutables, pero su intensidad se duplica. (Si esto no es posible o no tiene sentido, no se puede aplicar la variante Mutable). Ejemplo: Raucus tiene Don estridente Mutable.: las penalizaciones adicionales del Don estridente se aplican solo durante los signos de Sagitario, Piscis, Géminis y Virgo, y durante los otros ocho signos tiene un Don «normal». El Don estridente Mutable es un Defecto Menor."
+     ]
+    },
+    {
+     "p": "Effica tiene Maña con Terram Mutable. Durante los tres signos mutables tiene una bonificación doble, de +6, a su Arte Terram, pero ninguna durante los otros ocho signos."
+    },
+    {
+     "p": "Como ocurre con la Magia Cíclica, la bonificación de una Virtud Mutable solo se aplicaría a los Totales de Laboratorio si cubriera toda la estación, pero esto nunca sucede."
+    },
+    {
+     "p": "Las Virtudes y Defectos que normalmente permiten aplicarse varias veces pero con límites de acumulación (como Característica Notable o Mediocre) cuentan dos veces las Virtudes y Defectos Mutables. Así, un magus puede tener una Virtud Menor de Fuerza notable +1, o tenerla dos veces para Fuerza notable +2, o una sola Fuerza notable Mutable Menor (+2 cuando se aplica). Cada Característica se valora por separado."
+    },
+    {
+     "h": "Lanzamiento Vulnerable: Defecto Hermético Menor común"
+    },
+    {
+     "p": "Algunos magi resisten mejor que otros la pérdida de Fatiga por lanzar hechizos. Si una maga tiene este Defecto, cada vez que vaya a perder Fatiga por lanzar un hechizo pierde 1 nivel de Fatiga más de lo normal. Si el hechizo se hubiera lanzado sin perder Fatiga, sigue sin perderla."
+    },
+    {
+     "p": "Una maga puede tener, o adquirir, este Defecto más de una vez, y pierde 1 nivel de Fatiga adicional por cada nivel del Defecto. Si tiene Lanzamiento Vulnerable (2), pierde 2 niveles de Fatiga adicionales cada vez que lanza un hechizo que cause fatiga."
+    },
+    {
+     "p": "Los magi de los cultos mercurianos sucumben a menudo a este Defecto, pero otros magi pueden padecerlo, sea cual sea su afiliación."
+    },
+    {
+     "p": "El Defecto aumenta la gravedad de la Fatiga perdida, exactamente en los mismos términos que la pérdida de Fatiga existente. Así, si una maga lanza un hechizo Formulaico, la Fatiga es de corto plazo y se recupera con facilidad, y si se queda sin niveles de Fatiga cae inconsciente; la pérdida de niveles de Fatiga adicionales la deja inconsciente una hora por cada nivel excedente, y lo mismo ocurre con la Fatiga del Lanzamiento Vulnerable. En cambio, si lanza un hechizo Ritual, se trata de Fatiga de largo plazo, y perder más Fatiga de la que le queda causa heridas, así que la Fatiga aumentada del Lanzamiento Vulnerable hace lo mismo."
+    },
+    {
+     "p": "No puedes empezar tu personaje con Lanzamiento Vulnerable y Resistencia al Lanzamiento a la vez, pero la maga puede adquirir cualquiera de los dos en el transcurso del juego (por Iniciación, Ordalías o efectos del Crepúsculo). En ese caso, aplica primero la vulnerabilidad y después resiste la pérdida aumentada."
+    },
+    {
+     "h": "Nueva Habilidad de Dominio: Lanzamiento Ceremonial"
+    },
+    {
+     "p": "La maga puede aplicar las reglas de Lanzamiento Ceremonial (ArM5, página 83) al lanzamiento de este hechizo. La opción no se aplica a los hechizos Rituales que ya usan Lanzamiento Ceremonial."
+    },
+    {
+     "p": "Esta Habilidad de Dominio no suele estar al alcance de la mayoría de los magi, pues la descubrió el Culto de Mercurio, pero otros Cultos Mistéricos pueden enseñarla a sus miembros si conocen la Habilidad de Dominio."
+    },
+    {
+     "p": "Se enumeran más Habilidades de Dominio para los cultos mercurianos (véase el capítulo 13: Magia Mercuriana), algunas de las cuales pueden enseñarse fuera de la tradición."
+    }
+   ]
+  }
+ ]
+}

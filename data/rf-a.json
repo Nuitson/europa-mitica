@@ -1,0 +1,605 @@
+{
+ "fuente": "«Reinos de Poder: Feérico» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "a-naturaleza",
+   "n": "Naturaleza y cognición",
+   "pags": "9-10",
+   "pdf": 9,
+   "bloques": [
+    {
+     "h": "Naturaleza de lo Feérico"
+    },
+    {
+     "p": "Los seres feéricos son espíritus con cuerpos hechos de materia incidental, unidos con un tipo de energía espiritual llamada glamour, y movidos por vitalidad robada. Los cuerpos de los seres feéricos se construyen como recipientes temporales para interactuar con los seres humanos, a partir de materia simbólicamente significativa. Cada uno interactúa con los humanos a través de un papel, que es una serie de símbolos que el ser feérico no puede cambiar, y reglas que el ser feérico no puede romper. Las intrincadas reglas místicas que un ser feérico debe seguir se llaman su glamour, y definen su naturaleza y sus poderes sobrenaturales. El glamour del ser feérico también define cómo debe aparecer ante los seres humanos y cómo busca la vitalidad."
+    },
+    {
+     "p": "Los seres feéricos se sienten atraídos, instintivamente, por la vida mutable y las emociones apasionadas de los seres humanos. Los seres feéricos pueden tomar prestadas estas capacidades de las personas. Esta energía humana, llamada vitalidad por los magos que estudian estas cosas, permite que los seres feéricos sientan, crezcan, aprendan y envejezcan. Muchos seres feéricos no saben por qué se sienten atraídos por los humanos: carecen de una cualidad que los magos herméticos llaman cognición."
+    },
+    {
+     "caja": "¿De dónde vinieron los seres feéricos?",
+     "p": [
+      "Los miembros de la Orden no tienen una respuesta definitiva sobre el origen de los seres feéricos, pero hay muchas especulaciones. Las conjeturas más populares incluyen:",
+      "• Los seres feéricos son ángeles que no ayudaron a Dios durante la Rebelión Satánica, pero que no se rebelaron activamente. Cayeron del cielo, pero no cayeron hasta el infierno.",
+      "• Los seres feéricos son los descendientes de Caín. Cuando Caín fue desterrado a la Tierra de Nod, se fue a Arcadia.",
+      "• Los seres feéricos son los muertos de los paganos.",
+      "• Los seres feéricos son los espíritus de los niños no bautizados.",
+      "• Los seres feéricos son los espíritus de los que murieron, incompletos, al cruzar una frontera.",
+      "• Los seres feéricos son el poder de los sueños humanos, el arte y la visión que se manifiestan.",
+      "• Los seres feéricos son espíritus que tratan a los humanos como presas, alimentándose de esencias espirituales.",
+      "Es posible que diferentes variedades de seres feéricos deriven de fuentes diferentes, o incluso que diferentes ejemplos de la misma variedad de ser feérico lo hagan. Este libro trata de lo que hacen los feéricos, no de lo que son."
+     ]
+    },
+    {
+     "h": "Cognición: Comprender la necesidad de los seres humanos"
+    },
+    {
+     "p": "Todos los seres feéricos requieren vitalidad humana, y la buscan instintivamente. Este instinto de buscar a los humanos y captar su atención, de disfrutar de su vida, es lo que separa a los seres feéricos de las criaturas alineadas con los otros reinos. Diferentes tipos de seres feéricos son conscientes de esta necesidad en diferentes grados. Y los seres feéricos se pueden dividir en clases amplias basadas en su comprensión de la relación entre su glamour, papel y necesidad de vitalidad humana. Ejemplos de los siguientes estratos se encuentran en el Capítulo 4: Bestiario Feérico, y cada uno tiene su propia Virtud, descrita en el Capítulo 3: Personajes Feéricos."
+    },
+    {
+     "c": "Seres feéricos incognoscentes"
+    },
+    {
+     "p": "Aquellos seres feéricos con la menor cognición suelen ser el foco de historias muy sencillas, generalmente advertencias y consejos para métodos de evitación o incitación. Algunos animales y hombres lobo, por ejemplo, demuestran este nivel de cognición. Son completamente inconscientes de que se alimentan del miedo y de las precauciones tomadas por los seres humanos, más que de las ovejas a las que se ocupan de dar muerte. Por lo general no saben que sus cuerpos están unidos por el glamour, y pueden imaginarse a sí mismos tan orgánicos como los humanos. Si sus cuerpos son destruidos, los seres feéricos incognoscentes pueden crear otros nuevos, pero no tienen memoria de su encarnación previa. Este es el tipo de feérico más común encontrado por los humanos."
+    },
+    {
+     "p": "No todos los seres feéricos incognoscentes son criaturas simples. Muchos seres feéricos poderosos actúan sobre planes complejos, sin darse cuenta de que al cumplir cualquiera de las metas abiertas de su plan, también ganan vitalidad humana. Cuando la Reina del Invierno secuestra a un bebé y luego obliga a sus padres a jugar un siniestro juego con la vida del niño como premio, está actuando con este nivel de cognición. Ella desea al niño. Le gusta jugar juegos despiadados con adultos aterrorizados. Ella no es consciente de que este comportamiento es típico de su tipo de criatura feérica, y que está cosechando vitalidad, ya sea ganando un hijo o aterrorizando a sus padres."
+    },
+    {
+     "c": "Seres feéricos ligeramente cognoscentes"
+    },
+    {
+     "p": "Algunos seres feéricos son conscientes de que se alimentan de la vitalidad humana, pero sólo entienden un mecanismo único y limitado para cosecharla. Tomemos, por ejemplo, a una esposa feérica que deliberadamente le quita la vida a su marido para que pueda tener un hijo. Ella es mucho más consciente de su naturaleza que la reina feérica de arriba. Otros seres feéricos recrean instintivamente variaciones de una sola historia. Sin embargo, son incapaces de considerar por qué esta serie particular de eventos les proporciona la mayor sensación de bienestar."
+    },
+    {
+     "p": "Los seres feéricos ligeramente cognoscentes son conscientes de que necesitan algo de los seres humanos, y por lo general son conscientes de que sus cuerpos están hechos de materia encantada. Son capaces de usar sus poderes estratégicamente, y sus recuerdos persisten si crean un cuerpo de reemplazo. Los seres feéricos ligeramente cognoscentes son menos comunes que los incognoscentes."
+    },
+    {
+     "c": "Seres feéricos altamente cognoscentes"
+    },
+    {
+     "p": "Los seres féricos altamente cognoscentes son aquellos que pueden buscar seres humanos creativos, porque son conscientes de que estos seres humanos proporcionan oportunidades para la auto redefinición. Si lo desean, estos seres feéricos pueden desarrollar nuevos poderes engañando o negociando con humanos. Con suficiente vitalidad humana pueden cambiar de roles, permitiéndoles convertirse en un ser feérico completamente diferente. Los seres feéricos altamente cognoscentes están poco preocupados por la pérdida de sus cuerpos, creándolos y disipándolos según se requiera. Los seres feéricos altamente cognoscentes son raros."
+    }
+   ]
+  },
+  {
+   "id": "a-glamour",
+   "n": "Glamour",
+   "pags": "10-12",
+   "pdf": 10,
+   "bloques": [
+    {
+     "h": "Glamour: Reglas en lugar de alma"
+    },
+    {
+     "p": "El glamour, el término que los jugadores probablemente hayan escuchado en relación con la magia feérica, no se utiliza fuera de un pequeño territorio de Escocia en la Europa mítica. Es una mala pronunciación de la palabra \"gramática\": los seres feéricos surgen y cambian el mundo a través de un conjunto de reglas relativas a la disposición apropiada de las cosas simbólicas en relación con las demás. Cada papel tiene un conjunto particular de reglas: su propia gramática."
+    },
+    {
+     "p": "Los seres feéricos no pueden romper su glamour. Un ser feérico que deja de cumplir su papel simplemente se desvanece, o tal vez se retira a Arcadia hasta que resurge, de alguna otra forma, para participar de nuevo en el juego de la gramática. La etiqueta y el simbolismo son vitales para los seres feéricos porque hacer las cosas de la manera correcta, cumplir un papel en una historia mantiene el cuerpo y la psique del ser feérico unidos."
+    },
+    {
+     "p": "Los seres feéricos se vuelven más poderosos cuando participan en historias. Una historia, para un humano, es una serie de eventos que entretendrán a otros cuando sean contados después de que estén completos. Para un ser feérico, una historia ocurre cuando objetos simbólicos y eventos son colocados en secuencias que sacuden la vitalidad libre de los humanos. Un ser feérico sólo necesita ser un personaje incidental en una historia para cosechar algo de vitalidad del participante humano. Los seres feéricos están fascinados por las historias porque ellos son elementos vivos de la historia."
+    },
+    {
+     "c": "Cuerpos: Materia incidental"
+    },
+    {
+     "p": "Cuando un ser feérico se manifiesta en un área, crea su cuerpo por medio de objetos cercanos que están simbólicamente relacionados con su papel, y escribe su glamour en ellos. Este ancla espiritual entonces atrae a sí mismo el polvo, el agua y otras materias incidentales para crear una forma sustancial a la que el glamour del feérico le otorga cohesión y apariencia superficial. Los seres feéricos incognoscentes sienten dolor cuando sus cuerpos están dañados, los seres feéricos ligeramente cognoscentes deben aparentarlo, y los seres feéricos altamente cognoscentes sufren dolor sólo si así lo desean."
+    },
+    {
+     "p": "El papel que desempeña un ser feérico determina cómo se ordena la materia de su cuerpo. Cuando un ser feérico tiene el papel de un zorro, debe verse y actuar como un zorro. La fealdad del espíritu en un ser feérico malicioso se expresa a través de su apariencia. Por lo general, se puede confiar en que los feéricos hermosos son amables y buenos."
+    },
+    {
+     "p": "Algunas historias, sin embargo, permiten que los seres feéricos tengan roles depredadores. Barba Azul, por ejemplo, que es guapo, apasionado y solícito con su esposa, cambia físicamente cuando la heroína rompe un tabú y ve algo que le dice que no debe ver: los cadáveres de sus víctimas anteriores. Se le exige que sea tan odioso físicamente como las acciones que su glamour requiere. En cada mitad del papel, un personaje que leyera la mente del feérico encontraría pensamientos apropiadamente benignos o asesinos."
+    },
+    {
+     "p": "Es una fuente de frustración y fascinación sin fin para los seres feéricos que los humanos tengan una vida interior. Los seres humanos pueden hablar consigo mismos dentro de sus cabezas, interpretar los acontecimientos y consolarse con explicaciones. Los seres humanos se interpretan a sí mismos a través de un proceso continuo de autobiografía interna. Los seres feéricos son incapaces de ese nivel de autorreflexión, o son incapaces de actuar sobre él mientras están en formas materiales."
+    },
+    {
+     "p": "Si su cuerpo es catastróficamente perturbado, el ser feérico puede no tener suficiente tiempo para sacar su glamour de su ancla espiritual. El ancla espiritual, llena de glamour, es la vis que los magos cazan con tanto fervor. La mayoría de los seres feéricos descritos en el Capítulo 4: Bestiario Feérico tienen objetos mundanos en los que han guardado su vis; estos son ejemplos de anclas espirituales. Algunos seres feéricos tienen anclas inusuales, que se compran con las Virtudes descritas en el Capítulo 3: Personajes Feéricos."
+    },
+    {
+     "p": "Algunos seres feéricos colocan su ancla espiritual a una distancia del resto de su forma material, rompiendo la Conexión Arcana a medida que el cuerpo se vuelve inútil. Otros mantienen su ancla espiritual a mano, pero ponen suficiente de su poder en ella para que ofrezca una habilidad Sobrenatural menor a un humano que la posea. Estos anclajes bien mantenidos permiten al ser feérico construir un nuevo cuerpo mucho más rápidamente."
+    },
+    {
+     "c": "Propiedad"
+    },
+    {
+     "p": "La ropa y las herramientas de los seres feéricos suelen ser partes de su cuerpo, creadas por su glamour. Las cosas que un ser feérico posee generalmente no pueden abandonar su posesión excepto con su permiso, o completando una historia de tal manera que cambie la propiedad del artículo. Los objetos tomados de seres feéricos a los que no desean renunciar se convierten en materia incidental, como hojas o carbón, cuando el ser feérico le retira su glamour. Esto suele ocurrir cuando el ladrón abandona el aura feérica. Cualquier rastro de estos objetos también desaparece. Todas las posesiones de un ser feérico, si se generan a partir del glamour, son Conexiones Arcanas con el ser feérico hasta que cambia su papel."
+    },
+    {
+     "p": "Los seres feéricos reconocen que aquellas cosas que forman Conexiones Arcanas con un ser humano son una extensión de la vida de ese ser humano, y que robarlas es robar parte de la vida del ser humano. Los bienes mortales que carecen de Conexiones Arcanas se consideran no poseídos, y los seres feéricos no sienten ningún reparo en tomarlos. Aquellas cosas que no son parte de la vida de un mortal en particular, porque contienen una vitalidad propia -como la leche, la cerveza, el pan fermentado y las piedras preciosas- son particularmente valoradas, y por lo tanto son blancos frecuentes de lo que los mortales llaman robo."
+    },
+    {
+     "p": "Algunos seres feéricos poderosos extienden su glamour sobre una gran área que rodea su ancla espiritual. Encarnan muchos, o incluso todos, los objetos de su entorno. Estos feéricos también suelen generar un cuerpo humano con el fin de dirigir la atención de los huéspedes a un determinado enfoque. Entonces parecen ser como humanos y tienen un control místico sobre su entorno, pero en realidad sólo controlan partes distantes de sus cuerpos."
+    },
+    {
+     "c": "Personajes tipo"
+    },
+    {
+     "p": "Los seres feéricos toman un papel en las historias para poder interactuar con los seres humanos, pero a menudo no interpretan personajes, que es una de las formas en que pueden ser detectados. En Ars Magica, a diferencia de muchos otros juegos de rol, se anima a las compañías a que diseñen monstruos y personas específicas para que los jugadores se encuentren con ellos. Muchos seres feéricos, sin embargo, carecen de la sutileza necesaria para hacerse pasar por humanos con éxito. Los personajes que estos feéricos asumen son, en mayor o menor medida, caricaturas. Los seres feéricos que pretenden ser humanos a menudo parecen representaciones de los personajes tipo que aparecen en los cuentos populares."
+    },
+    {
+     "p": "Los seres feéricos tienden a pasar por alto los detalles. Un ser feérico que finge ser un curandero puede llevar una bolsa de medicinas, pero un curandero real que mirara en ella sabría que la colección de líquidos de colores, hierbas y conchas marinas son sólo accesorios. Algunos seres feéricos que se hacen pasar por curanderos sólo llevan un único remedio supremo y una cuchara de plata grande. El remedio funciona por la magia del ser feérico, no porque el horrible brebaje tenga valor medicinal. Del mismo modo, cuando se les piden nombres y detalles biográficos, los seres feéricos que pasan por humanos a menudo carecen de creatividad para mentir de forma convincente, por lo que dan respuestas vagas y generales."
+    },
+    {
+     "c": "Tabúes"
+    },
+    {
+     "p": "El glamour de cada ser feérico contiene reglas que ha de obedecer. Algunas acciones son obligatorias, pero otras están prohibidas. Los tabúes mantenidos por seres feéricos individuales varían, y se detallan como Defectos en el Capítulo 3: Personajes Feéricos. Un humano que rompe los tabúes de un ser feérico lo ofende y le debe una reparación."
+    },
+    {
+     "p": "Los seres humanos que tratan con seres feéricos deben evitar romper cualquiera de sus tabúes. Éstos suelen girar en torno a la hospitalidad, portar hierro, el uso de nombres, la propiedad de objetos, el pago de favores, la religión y la apertura del cuerpo a la influencia. Los personajes humanos, en la creación, pueden tomar un tabú feérico roto como causa de un defecto de historia como Atormentado por entidad sobrenatural o Enemigo."
+    },
+    {
+     "c": "Simulaciones"
+    },
+    {
+     "p": "Los seres feéricos pretenden tener Habilidades humanas, pero en su lugar las simulan con pequeños poderes mágicos llamados Simulaciones. Las Simulaciones no cuestan Poder, y los seres feéricos las usan sin necesidad de Concentración - son una expresión de glamour. Los jugadores utilizan la mecánica de Habilidades al usar Simulaciones, pero los seres feéricos no pueden aprender Habilidades a través de la experiencia como lo hacen los humanos. En su lugar, desarrollan el poder de imitar modelos humanos superiores, haciendo que sus puntuaciones de Simulación aumenten a través de los métodos descritos en el Capítulo 3: Personajes Feéricos."
+    },
+    {
+     "p": "Si el ser feérico está usando deliberadamente una Simulación para lograr cosas que ningún ser humano podría, entonces cualquier personaje que sea un maestro de la Habilidad simulada lo nota inmediatamente. Otros personajes pueden darse cuenta, o no, dependiendo de su nivel de credulidad. Un personaje que ha dominado una habilidad, lo cual está representado por una puntuación de 6 o más, puede notar que el ser feérico está usando magia sutil en lugar de esa habilidad, incluso si se mantiene dentro de las posibilidades humanas. Esto requiere una tirada de Percepción + Atención de 12 - la puntuación de Habilidad que el feérico pretende tener."
+    },
+    {
+     "p": "Los fata, por ejemplo, son seres feéricos que se unen discretamente a las sesiones de tejido y chismes entre ancianas de algunos pueblos. Estas mujeres, que son amantes del oficio de tejer, podrían notar que los dedos de la fata no están haciendo todos los movimientos requeridos para tejer la tela, y no se están moviendo lo suficientemente rápido para crearla en tal cantidad. Es grosero señalar esto, porque le dice a la fata que está interpretando mal su papel y la ahuyenta, por ello vigilan lo que dicen en su presencia."
+    },
+    {
+     "c": "El cuerpo abierto es vulnerable al glamour"
+    },
+    {
+     "p": "Cualquier apertura en el cuerpo permite a los seres feéricos intentar influir en el carácter de un ser humano. Las partes de la persona pueden derramarse y ser tomadas por los seres feéricos, pero también éstos pueden deslizar su glamour dentro de la persona y cautivarla. Estos vínculos pueden ser purgados por el contacto con Protecciones tradicionales o supremas, que se describen en mayor profundidad en el Capítulo 3: Personajes Feéricos."
+    },
+    {
+     "p": "Al hablar, el personaje se expone al dominio de los seres feéricos, porque el ser feérico tiene derecho a contestar. Y cuando las palabras del ser feérico entran en la cabeza del personaje, pueden llevar un poco de glamour. Los humanos también pueden cambiar al ser feérico con su elocuencia y la Virtud de Creatividad. Es por eso que a menudo los seres feéricos paralizan la lengua de sus víctimas, o les prohíben hablar. Hablar con un ser feérico crea una Conexión Arcana con ese feérico con un multiplicador de Penetración de 2 que perdura hasta que termina la conversación."
+    },
+    {
+     "caja": "Semilla de historia: Base de calumnias",
+     "p": [
+      "Un bardo al servicio de un enemigo de la alianza está difundiendo mentiras sobre sus prominentes sirvientes, difamando su carácter moral. Sin que el bardo lo sepa, uno de estos sirvientes es un ser feérico. Cuando el ser feérico vuelve a visitar la zona donde ha desarrollado una reputación negativa, la forma en que responde se ve afectada por su nivel de cognición.",
+      "Un ser feérico incognoscente puede seguir comportándose con normalidad, porque subconscientemente calcula que la vitalidad que gana al conservar su papel actual es superior a la que ganaría con la nueva interpretación. O puede desarrollar nuevos rasgos de personalidad basados en las historias del bardo. Como tercera opción, podría, en cambio, cambiar de un extremo a otro, sin ser consciente de los cambios que se producen en función de su público, cosechando la máxima vitalidad de cada persona. Los otros jugadores se dan cuenta de esto y deben rehabilitar la reputación de su colega para que, subconscientemente, decida volver a su papel anterior.",
+      "Un ser feérico altamente cognoscente es capaz de sentir la potencial vitalidad en la nueva historia, y conscientemente actuar para cosecharla. Sus estrategias podrían reflejar las de los seres feéricos menos cognoscentes, o podría tomar medidas más sutiles. Por ejemplo, el ser feérico puede reclutar a un segundo ser feérico cognoscente revelarlo a la población en el papel de su hermano gemelo malvado, permitiendo que ambos desarrollen una lucrativa disputa pública. O el ser feérico puede atacar la veracidad del bardo, organizando experiencias humillantes que erosionen su credibilidad. El ser feérico también podría matar al bardo. Los seres feéricos cognoscentes saben que necesitan humanos, pero también saben que rara vez necesitan humanos específicos."
+     ]
+    },
+    {
+     "p": "Si un personaje come la comida de un ser feérico, el personaje se convierte en el invitado de éste y, como los invitados medievales, no puede salir de la corte sin permiso. Al comer la comida glamurosa del anfitrión, el huésped toma un fragmento del poder del anfitrión en su cuerpo. Esto lo hace parte de la sociedad feérica - un servidor de aquel cuya comida comía. Esto también crea una Conexión Arcana con el glamour que lleva el personaje, con un multiplicador de Penetración de 2 que continúa hasta que al personaje se le permita salir."
+    },
+    {
+     "p": "Las heridas acercan al personaje a los seres feéricos que custodian la frontera de la mortalidad, o que son ellos mismos los muertos. Cuando un personaje es herido, está efectivamente filtrando la vitalidad que los seres feéricos anhelan, y esto puede hacer que actúen de maneras poco características de sus roles. Un personaje cuya sangre es tomada o probada por un ser feérico tiene una Conexión Arcana con ese ser feérico con un multiplicador de Penetración de 3 hasta que la herida sana."
+    },
+    {
+     "p": "El sexo con un ser feérico puede crear Conexiones Arcanas, y permitir que el cuerpo de la víctima sea controlado por el ser feérico. Mientras lleva un hijo de un ser feérico, una madre humana a veces desarrolla poderes sobrenaturales; pero el padre feérico por lo general puede encontrarla, y a menudo desea robarle el bebé. El coito con un ser feérico crea una Conexión Arcana con ese ser feérico con un multiplicador de Penetración de 4 durante el coito. El embarazo crea una Conexión Arcana entre los padres con un multiplicador de Penetración de 5 hasta que termina."
+    },
+    {
+     "caja": "¿Dónde están las reglas para que los seres feéricos se alimenten de vitalidad?",
+     "p": [
+      "No hay un sistema numérico para la vitalidad. los seres feéricos no ganan un número de puntos de vitalidad cuando ven concluir una historia, y luego gastan un número de puntos de vitalidad por año para sobrevivir, o para ganar nuevos poderes. Los seres feéricos pueden sobrevivir indefinidamente sin vitalidad; simplemente nunca quieren hacerlo. Los seres feéricos siempre quieren más vitalidad, sin importar cuánta tengan ya. Son crónicamente adictos a las personas, como parte de su naturaleza esencial. Esto es lo que diferencia a los seres feéricos de los espíritus mágicos, que se preocupan por los humanos si se ajusta a su naturaleza o propósitos, pero no desean incesantemente la atención humana."
+     ]
+    },
+    {
+     "h": "Vitalidad: Energía para actuar y cambiar"
+    },
+    {
+     "p": "Algunos humanos tienen más vitalidad que otros. Subconscientemente, los seres feéricos perciben este mayor suministro de alimento y lo buscan. Los humanos son más vitales cuando sus emociones se despiertan. Algunos humanos tienen la habilidad de encontrar nuevas formas de alimentar con vitalidad directamente a los seres feéricos, y otros humanos pueden seguir los métodos de alimentación que los individuos creativos establecen. Los seres humanos son más vitales cuando están a punto de entrar o salir de una etapa de la vida. Los seres humanos también llevan la vitalidad en las estructuras físicas de sus cuerpos, por lo que algunos feéricos se comen a las personas, o chupan su vitalidad de la sangre."
+    }
+   ]
+  },
+  {
+   "id": "a-vitalidad",
+   "n": "Vitalidad",
+   "pags": "12-14",
+   "pdf": 12,
+   "bloques": [
+    {
+     "h": "Guía de cuentos humanos y feéricos"
+    },
+    {
+     "p": "Los seres feéricos moldean y son moldeados por las historias que se cuentan en las comunidades que colindan con sus casas. Una historia es un protocolo, una forma de que los seres humanos y los seres feéricos se prometen recompensas mutuamente. El ser feérico sabe que obtendrá vitalidad a partir de las emociones despertadas por el ser humano y, tal vez, del cambio de etapa de la vida. El humano recibe recompensas similares a las que reclamaron los héroes del pasado. Las acciones de los seres feéricos cambian las historias que los humanos cuentan, pero también cambian sus acciones y apariencia para adaptarse a las historias que los humanos recuerdan."
+    },
+    {
+     "c": "Las emociones expresadas alimentan a los seres feéricos"
+    },
+    {
+     "p": "Algunos seres feéricos, a través de interacciones repetidas y similares con humanos, desarrollan una preferencia por una expresión particular de vitalidad. La presencia y el comportamiento de este ser feérico entran en el folclore local. Las historias sobre el ser feérico se cuentan a los miembros más jóvenes de la comunidad, para que sepan cómo interactuar con su extraño vecino. Si la historia se extiende a otros lugares, nuevos seres feéricos se sienten atraídos por la historia y la vitalidad humana que promete. De esta manera, nuevas especies de seres feéricos, mostrando pequeñas variaciones regionales, pueden surgir a la estela de una historia en rápido movimiento que captura la imaginación de aquellos que la escuchan."
+    },
+    {
+     "p": "Otros seres feéricos perciben las expectativas de los humanos que encuentran, y se adaptan a ellos. El señor feérico de un pequeño bosque puede tomar muchas formas, desde el aterrador ogro hasta la tentadora esposa de madera, dependiendo de cuál de ellas extraiga la mayor vitalidad del ser humano que se encuentra actualmente en el bosque. Algunos seres feéricos son conscientes de que cambian de forma para provocar a los humanos. Otros olvidan que tenían formas previas, y recuerdan sólo las interacciones que tienen en su forma actual."
+    },
+    {
+     "p": "Muchos seres feéricos parecen superficialmente similares a criaturas de otros reinos. Es fácil confundir el espíritu mágico de un claro de bosque, o de un poltergeist infernal, con uno feérico. Esto se debe a que los seres feéricos a menudo toman prestadas las formas de estas criaturas, para completar historias."
+    },
+    {
+     "p": "Los seres feéricos a menudo se alían con Alianzas porque los magos parecen estar regularmente acosados por problemas, lo que conduce a historias y emociones aumentadas. Los grupos de aventureros son, al mismo tiempo, una fuente de alimento sabroso para los seres feéricos."
+    },
+    {
+     "c": "La expresión artística alimenta a los seres feéricos"
+    },
+    {
+     "p": "Las obras artísticas que elevan el espíritu del ser humano pueden alimentar a los seres feéricos. Los creadores de estas obras suelen tener la Virtud de Creatividad. Los seres feéricos nobles a menudo buscan bardos, narradores y otros artistas por esta razón. Los seres feéricos menores a menudo carecen de la cognición suficiente para buscar artistas, pero aún así son capaces de alimentarse de la vitalidad del arte. Algunos magos piensan que la imaginación desenfrenada de los niños les permite alimentar seres feéricos de una manera similar a la de los artistas, explicando en parte el deseo común entre los seres feéricos de robar niños, pero esto es discutible."
+    },
+    {
+     "c": "Las ofrendas tradicionales alimentan a los seres feéricos"
+    },
+    {
+     "p": "Las ofrendas tradicionales son los elementos centrales de los cuentos sencillos. Un tazón de avena que queda en el umbral de la puerta, un pequeño trozo de ropa en el repisa o un bote de crema en la lechera también expresan un poco de esperanza o miedo del que los seres feéricos pueden alimentarse. Los dioses paganos eran, según conjeturas de los magos, alimentados con un mecanismo similar, aunque a una escala mucho mayor."
+    },
+    {
+     "p": "Los seres feéricos violentos son alimentados por las protecciones tradicionales que protegen contra ellos. Hay poca diferencia, metafísicamente, entre un duendecillo que recibe leche en la puerta y un vampiro que recibe un tributo de ajo en cada alféizar de la ventana, aunque el vampiro y el duendecillo carecen de la cognición para darse cuenta de esto."
+    },
+    {
+     "c": "Ciertos tipos de robo alimentan a los seres feéricos"
+    },
+    {
+     "p": "Algunos seres feéricos pueden consumir la vitalidad de determinados objetos, aunque no se ofrezcan como parte de una transacción tradicional. Es probable que estos seres feéricos sean ladrones, porque no ven la propiedad en términos humanos. Los seres feéricos individuales pueden sacar energía de varios objetos, pero las cosas que roban parecen poseer una vitalidad natural. Se han encontrado seres feéricos capaces de alimentarse de leche, cerveza, vino, pan con levadura, quesos mohosos y piedras preciosas. (La mayoría de las piedras preciosas, en la Europa Mítica, se reproducen sexualmente bajo la superficie de la Tierra, después de todo). Puede ser que algunos seres feéricos puedan alimentarse naturalmente de la vitalidad de estos artículos, o que estos sean las ofrendas de tradiciones olvidadas. Los seres feéricos carecen del concepto humano de propiedad, y pueden ver a un ser humano hacer el esfuerzo de hornear pan, ordeñar una vaca, o extraer una piedra y luego dejarla sin dueño, como una forma de ofrenda."
+    },
+    {
+     "h": "Espíritus de los Límites"
+    },
+    {
+     "p": "Los seres feéricos residen en estados liminales, es decir, son los espíritus de las fronteras. La vitalidad humana aumenta cuando una persona pasa de una etapa de la vida a otra, por lo que las personas que están a punto de hacer estas transiciones son las más propensas a encontrarse con seres feéricos. Las emociones humanas se despiertan cuando se aventuran más allá de sus hogares y hacia lugares peligrosos, por lo que muchos seres feéricos viven en los alrededores de las comunidades. Algunos seres feéricos son también guías entre estados de conciencia, mientras que otros patrullan las fronteras entre clases sociales, grupos étnicos y períodos de tiempo. Muchos seres feéricos encarnan dos estados liminales simultáneamente. Capítulo 4: Bestiario Feérico da ejemplos de seres feéricos que habitan en cada espacio liminal."
+    },
+    {
+     "h": "Asesinato y comer gente"
+    },
+    {
+     "p": "Algunos seres feéricos se alimentan de humanos consumiendo su vitalidad directamente. Las personas atacadas por estos seres feéricos se sienten letárgicas, y si continúan siendo cosechados, se debilitan y luego mueren. Algunos seres feéricos consumen vitalidad bebiendo sangre, comiendo carne o chupando el aliento de los humanos. Hay magos que creen que estos seres feéricos pueden ingerir vitalidad directamente. Otros sugieren que estos seres feéricos se alimentan del terror, o se alimentan de las ofrendas de las protecciones tradicionales. Se hacen necesarios asesinatos ocasionales para que el terror y la vigilancia continúen. El ser feérico, hipotéticamente, se come a las víctimas por el simple hecho de ser sobrecogedor."
+    },
+    {
+     "h": "Violencia"
+    },
+    {
+     "p": "Una forma de despertar emociones es amenazando a la gente. Las amenazas de los seres feéricos adoptan varias formas. Algunos amenazan con matar, a menos que los rituales populares los mantengan alejados. Algunos se limitan a amenazar con dañar a las personas o a la propiedad, volviendo a cosechar la vitalidad que obtienen de las protecciones tradicionales. Otros atacan a los humanos, para que los humanos los maten. Unos pocos matan, pero sólo para que se extienda su reputación. Algunos seres feéricos fomentan la violencia a mayor escala: las disputas familiares y la guerra en las aldeas a veces son alimentadas por seres feéricos que se hacen pasar por antepasados o que son tomados como cónyuges."
+    },
+    {
+     "p": "Muchos seres feéricos se involucran en la violencia con la expectativa de que sufrirán, y quizás incluso parezcan morir, a manos del enemigo humano al que se enfrentan. Muchas de las formas más violentas de seres feéricos tienen maneras de mitigar los efectos de la violencia. Otros simplemente carecen de suficiente cognición para entender que la derrota por parte de este héroe en particular llevará a la interacción con generaciones de futuros héroes. Cada uno derrotará al ser feérico, y al hacerlo, alimentará su atención y su pasión violenta."
+    },
+    {
+     "caja": "Los seres feéricos y la verdad",
+     "p": [
+      "Una de las fronteras más importantes que transitan los seres feéricos es la de la creencia. La gente en la Europa Mítica no cree todas las historias feéricas que se cuentan. Tampoco las descartan todas como falsas. Cada historia feérica puede ser verdadera o no, y las diferentes versiones de una historia pueden ser verdaderas, falsas o una mezcla. Las historias se cuentan porque son divertidas y pueden ser valiosas. Del mismo modo, a los seres feéricos no les importa si las historias se cuentan con exactitud o no, siempre y cuando las historias aún engendren emociones aumentadas y ofrendas tradicionales. Los únicos seres feéricos que requieren que los humanos crean fervientemente en ellos son aquellos que se alimentan principalmente de los dones de los adoradores. Este método de alimentación ha sido raro desde que la iglesia se hizo dominante. El deseo de que la historia sea verdadera importa más que que realmente sea verdad. Que una historia sea contada es más importante que que sea contada con precisión."
+     ]
+    },
+    {
+     "caja": "¿Mi personaje sabe esto?",
+     "p": [
+      "La habilidad de Cultura feérica cuantifica la capacidad del personaje para comprender los motivos, negociar y predecir las acciones de los seres feéricos. Algunos personajes con alta Cultura feérica lo hacen a través de un conocimiento enciclopédico de los roles que los seres feéricos han desempeñado en eventos registrados. Algunos lo hacen a través de un sentido intuitivo de lo que es correcto en situaciones relacionadas con lo feérico. Algunos calculan la reacción de lo feérico a través del marco dado en este capítulo. Tu personaje puede usar este marco de trabajo si eso se ajusta a tus preferencias personales, pero no hay desventaja en el juego para los personajes que tienen otras perspectivas. Por ejemplo, un personaje que adora a los seres feéricos como dioses, y aprende Cultura feérica de los textos sagrados de su religión, es tan capaz de predecir lo que harán los seres feéricos, y de negociar con ellos, como un personaje que los ve de una manera más secular. En parte, esto se debe a que los seres feéricos modifican deliberadamente la forma en que responden a los humanos para adaptarse a la actitud humana hacia los seres feéricos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-auras",
+   "n": "Auras feéricas",
+   "pags": "14-16",
+   "pdf": 14,
+   "bloques": [
+    {
+     "h": "¿Cómo son los seres feéricos cuando no buscan vitalidad?"
+    },
+    {
+     "p": "Los magos no están de acuerdo en cómo son los seres feéricos cuando no están interactuando con los humanos. El problema clave para los investigadores es que los seres feéricos proporcionarán evidencia confirmatoria para cualquier teoría, si es que conduce a más investigación. Los seres feéricos tratan los intentos de entender su naturaleza como una forma de ofrenda tradicional, y tratan de completar historias en torno al sueño de iluminación o gloria del investigador. Sin embargo, muchas teorías sobre los seres feéricos son populares, y diferentes teorías pueden ser ciertas para diferentes seres feéricos, o incluso para el mismo ser feérico, dependiendo de si está en Arcadia o en el mundo mundano. Estas posibilidades incluyen:"
+    },
+    {
+     "l": [
+      "Los seres feéricos tienen identidades permanentes y una sociedad compleja en Arcadia, escondida detrás de una fachada defensiva de historias.",
+      "Los seres feéricos actúan libremente cuando los humanos no están mirando, pero seleccionan un papel adecuado para su público cuando se encuentran con un humano.",
+      "Los seres feéricos actúan libremente cuando no son observados, pero se ven obligados a desempeñar un papel que le convenga a un observador.",
+      "Los seres feéricos continúan desempeñando su papel en cualquier historia en la que estuvieran involucrados por última vez, hasta que encuentran una nueva audiencia. Si la historia concluye, comienza de nuevo, repitiéndose interminablemente hasta que un humano interviene.",
+      "Los seres feéricos no hacen nada cuando la gente no está mirando. Sólo esperan a los observadores humanos. Los seres humanos que visitan repetidamente a un grupo de seres feéricos pueden no darse cuenta de que éstos pierden la motivación en su ausencia. Cuando los seres feéricos reinician la historia, pueden saltarse acontecimientos para que, para el humano, la narración parezca haber progresado.",
+      "Los seres feéricos ni siquiera se encarnan físicamente cuando la gente no los observa. Es imposible encontrar los mismos seres feéricos repetidamente. Cuando los seres humanos aparecen, un ser feérico presente adoptará cualquier papel disponible que sea más prominente y que permita una cosecha de vitalidad, y a menudo cambia de personaje.",
+      "Los seres feéricos dejan de tener su papel cuando la gente deja de observarlos, aunque sea por un instante, y nuevos seres feéricos se apoderan de cada papel a medida que la atención humana regresa."
+     ]
+    },
+    {
+     "h": "Auras feéricas"
+    },
+    {
+     "p": "Las auras surgen en aquellos lugares donde los seres feéricos son fuertes. Los eventos que promueven el bienestar de los seres feéricos hacen que las auras sean más poderosas, y las auras declinan si los seres feéricos las abandonan. Los seres feéricos a menudo cambian sus roles para continuar residiendo en un área una vez que los humanos la han alterado, pero los seres feéricos que desean continuar en sus antiguos roles se ven forzados a retroceder continuamente, como lo hace el mundo salvaje. Si los humanos se alejan de una zona, los feéricos también pueden abandonarla, para acercarse más a la vitalidad que anhelan. En algunas partes distantes del desierto, sin embargo, algunos seres feéricos incognoscentes continúan interpretando roles definidos en tiempos paganos, en lugares donde eran adorados."
+    },
+    {
+     "p": "Potentes auras feéricas se encuentran en el borde de la influencia de la civilización. Las cortes de seres feéricos suelen estar en el anillo de tierra semisentada que separa el verdadero mundo salvaje del dominio. Otras auras emergen en lugares dentro de ciudades humanas que han sido abandonadas. Algunos también persiguen los lugares peligrosos a los que los humanos van regularmente, como las minas, el mar y los puertos de montaña."
+    },
+    {
+     "h": "Presencia feérica"
+    },
+    {
+     "p": "La presencia de cualquier feérico con el Poder Glamour extendido crea un aura. Cualquier lugar que tal ser feérico reclama con su glamour tiene un aura de (Poder feérico / 5). Si tal ser se aleja o es destruido, el aura se desvanece inmediatamente a menos que otro ser feérico entre en el papel. Si muchos seres feéricos viven en una zona, es habitual que sólo uno reivindique el territorio con su glamour, y sólo el poder de este ser feérico genera el aura."
+    },
+    {
+     "p": "A veces, dos seres feéricos poderosos pueden chocar en un área. Mientras que ambos vierten su glamour sobre el área, tiene un aura de 2+ (poder más alto/5) hasta un máximo de 9. Cada uno de estos seres feéricos puede ser apoyado por otros en los papeles de sus sostenedores, pero no agregan a este total. Esto se observa con mayor frecuencia cuando las cortes de las estaciones luchan por el control de un área, en los equinoccios o solsticios. Los Magos también han informado sobre ocasiones en las que los cogobernantes de una corte, o desafiantes por el rol de gobernante, han caído en disputa, causando que el aura surja y que cada bando busque seguidores mortales. Las áreas llenas de seres feéricos menores y territoriales pueden tener auras altas debido a esta fricción entre sus glamoures."
+    },
+    {
+     "c": "Eventos épicos"
+    },
+    {
+     "p": "Los sitios donde se cree que han ocurrido eventos épicos, que se recogen en cuentos populares, a menudo tienen auras feéricas. Esto no es así, han descubierto los magos, porque los eventos se impregnen en el paisaje ellos mismos - aunque eso a veces crea auras mágicas. Es porque los seres feéricos acuden en masa a sitios legendarios para alimentarse de la vitalidad de los humanos que les rodean, asumiendo los roles resonantes que los humanos esperan. Un mago merinita del Tribunal de Stonehenge explicó esto por primera vez a sus sodales, después de que las muchas duplicaciones de sitios artúricos en el área le permitieran visitar varios lugares que parecían ser Camelot - cerca de Edimburgo en Escocia, dentro de Winchester en Inglaterra, y cerca de Caerleon en Gales - y conocer al menos tres Arturos."
+    },
+    {
+     "c": "Folclore local"
+    },
+    {
+     "p": "Todo aldeano sabe que hay algunos lugares donde es peligroso ir, porque los seres feéricos bailan, o festejan, o viven allí. No está claro si la historia de que un ser feérico en particular vive en un área siempre precede la formación de un aura en un lugar, o si un ser feérico nuevo en un área desafía deliberadamente a los humanos para difundir su fama. Es obvio para los magos que se trata del huevo y la gallina, cada causa posible contribuye a la otra: la historia hace que más gente tome conciencia del ser feérico, mientras que los encuentros con el ser feérico animan a la gente a contar su historia. Si un ser feérico local es destruido, otro reclama rápidamente su papel."
+    },
+    {
+     "p": "Algunas auras feéricas carecen de seres feéricos principales obvios porque el sitio mismo saca su poder sentimental del folclore. Los seres humanos vienen a estos sitios y repetidamente cumplen con historias simples sin necesidad de ser instigados, así que el ser feérico residente nunca tiene que molestarse con una forma material. Estos sitios incluyen senderos y claros frecuentados por los amantes cortejando, y estanques y cuevas donde los jóvenes se desafían los unos a los otros."
+    },
+    {
+     "c": "Legados y monumentos"
+    },
+    {
+     "p": "Los sitios antiguos de culto pagano a menudo tienen auras feéricas, porque los seres feéricos que habitan en ellos se niegan a salir, incluso cuando los humanos los ignoran. Estos seres feéricos pueden ser incognoscentes, y por lo tanto incapaces de entender que pueden salir. Algunos seres feéricos atrapados son ligeramente cognoscentes, y sólo esperan que un humano venga y concluya su historia. Algunos son altamente cognoscentes, pero disfrutan tanto de su papel actual que en lugar de renunciar a él, están dispuestos a esperar a que llegue un humano para intentar modificarlo."
+    },
+    {
+     "h": "Auras crecientes y decrecientes"
+    },
+    {
+     "p": "Cuando un aura extraña incide en un área feérica, aumenta o reduce la fuerza del ser feérico que genera el aura. Esto hace que el aura aumente o disminuya. Otras actividades pueden hacer que el aura cambie en las áreas locales, haciendo que el área sea más o menos adecuada, simbólicamente, al glamour del ser feérico gobernante. Por ejemplo, si parte del territorio de un señor del bosque es talado y cultivado, pierde su conexión con su glamour y su aura. Si otro feérico toma el control del área, o el señor del bosque redefine su papel como ser feérico de la fertilidad, entonces regresa el aura."
+    },
+    {
+     "p": "Cuando un mago comienza a tomar vis de un aura feérica, el ser feérico que la gobierna debe decidir una respuesta. Si el ser feérico impide su extracción, la vis continúa siendo feérica y el aura no decrecerá. Si el ser feérico es incapaz de impedir la extracción, el mago habrá desafiado efectivamente la propiedad del ser feérico sobre el área y el aura caerá en 1. Cada extracción aleja aún más del área el glamour del ser feérico, causando que el aura caiga hasta que el ser feérico abandone el área por completo. Este agujero en el aura suele tener sólo 300 pasos de diámetro, pero puede ser más grande o más pequeño si el mago que realiza la extracción opera en un espacio que podría ser fácilmente etiquetado, como un claro, una isla o un granero."
+    },
+    {
+     "p": "El ser feérico puede recuperar el control del área y renovar su aura buscando reparación. El ser feérico debe tomar algo del mago que equilibre simbólicamente la vis que ha robado. Seres feéricos y magos pueden hacer tratos que permitan la extracción de vis, a cambio de algo de igual valor de los magos. Hay que tener en cuenta que esto significa igual valor para el ser feérico, no para el magus; rituales sencillos realizados al recoger la vis pueden ser suficientes en algunos casos, mientras que otros seres feéricos pueden exigir una estación de servicio. Esto no pone en tela de juicio el glamour del ser feérico, siempre que los magos no incumplan las condiciones que les impone el ser feérico. Para evitar que se dañe el aura, el ser feérico generalmente toma vis de otra parte de su dominio y la libera en el área cosechada."
+    },
+    {
+     "h": "Auras viajeras"
+    },
+    {
+     "p": "El papel de algunos seres feéricos poderosos les permite viajar. Cuando lo hacen, su glamour los rodea, extendiéndose por el campo, y luego retrocediendo al pasar. Cuando un ser feérico viaja con el glamour extendido, la tierra a su alrededor parece torcerse en nuevas formas que se adaptan al estilo del ser feérico."
+    },
+    {
+     "p": "La geografía básica de la región no cambia cuando el ser feérico extiende su glamour. La gente local no cree que hayan sido arrastrados a otro país: incluso si el cambio ocurre mientras duermen, sabrán que su propia tierra ha cambiado a su alrededor."
+    },
+    {
+     "p": "Los cambios que se realizan cuando el glamour del ser feérico se extiende sobre una zona no son permanentes, a menos que el feérico quiera que lo sea y utilice un poder adecuado, pero sí lo son los efectos de la acción humana. Si, por ejemplo, una Reina del Invierno congela una aldea, entonces las cosechas que se han marchitado bajo su glamurosa nieve volverán a la salud cuando ella se vaya, a menos que haga un esfuerzo por destruir las cosechas dándose un festín con su vitalidad. El ganado, o las personas que mueren congeladas, revivirán como si hubieran dormido, a menos que la Reina haga un esfuerzo especial para asesinarlos bajo la cubierta del glamour. Si un humano corta una mesa para leña y la quema para mantenerse caliente, entonces la mesa seguirá estando destruida."
+    },
+    {
+     "c": "Auras en conflicto"
+    },
+    {
+     "p": "Un ser feérico que entra en una zona dominada por otro Reino, si no ha seguido un método tradicional de Invitación, debe retirar su glamour a su propio cuerpo. Este bloqueo ocurre independientemente de la fuerza del otro aura. Esta incapacidad para verter glamour sobre los objetos significa que los personajes feéricos no pueden usar poderes con Alcances superiores al Toque hasta que se les haya dado permiso para hacerlo, a menos que tengan Conexiones Arcanas con los objetivos."
+    },
+    {
+     "p": "Si el ser feérico ha ganado la entrada a un área, entonces es capaz de derramar su glamour sobre su entorno. Esto crea una pequeña bolsa de feérica dentro del aura más grande. El área puede transformarse para adaptarse al rol del ser feérico, pero generalmente no lo hace. La hospitalidad que invocan los seres feéricos varía según el lugar y el método, y tiene limitaciones que pueden prevenir tales cambios manifiestos."
+    },
+    {
+     "c": "Obteniendo la invitación"
+    },
+    {
+     "p": "Cada área tiene diferentes métodos para obtener la Invitación, y los seres feéricos pueden leerlos con su Vista. Los métodos típicos incluyen: Muchas áreas Mágicas y algunas Infernales no son el hogar de ninguna cosa consciente. Los feéricos pueden sentir que esto no es un \"hogar\" automáticamente - que es terra nullius. Hay que tener en cuenta que todas las áreas Divinas son atendidas, al igual que todos los lugares feéricos."
+    },
+    {
+     "p": "Tener el derecho, reconocido en el folclore local, de entrar en ciertos momentos o cuando ocurran ciertos eventos. Algunos seres feéricos urbanos, por ejemplo, simplemente tienen derecho a existir en su ciudad. Cuando un héroe mata a un gigante, y el mismo ser feérico regresa disfrazado de su hermano buscando venganza, ha engañado al héroe para que le dé el derecho de buscarlo, incluso si está dentro del Dominio."
+    },
+    {
+     "p": "Ser invitado por un ser humano alineado con la fuerza espiritual que mantiene al ser feérico a raya. En el Dominio esto es relativamente simple. Un humano que invita a un ser feérico a un hogar como huésped le da permiso a éste para usar sus poderes en esa casa. Un humano que responde al ser feérico con miedo le da permiso para hacer las cosas que se temen. Muchos pueblos medievales se enfrentan reflexivamente a su miedo invocando el poder de la Divinidad para salvarlos, lo que retira este permiso."
+    },
+    {
+     "p": "Asimismo, en una Alianza una invitación para entrar a una casa puede otorgarle al ser feérico permiso para usar sus poderes en esa casa. Pero sólo la participación en el ritual del Aegis de la Alianza, y la posesión de uno de los objetos que se crean para representar dicha invitación, permite a un ser feérico usar sus poderes sin tener que enfrentarse a la formidable resistencia mágica común de las Alianzas."
+    },
+    {
+     "p": "Aceptar un código de conducta que limite severamente al ser feérico, como abandonar acciones que serían pecaminosas para un ser humano mientras está dentro de un pueblo, o realizar acciones profanas para entretener a los demonios."
+    },
+    {
+     "p": "Pagar un precio, como ofrecer un servicio o un pequeño ser feérico como criado, a cambio de la entrada. Algunas cortes feéricas pagan al Infierno un alma humana cada siete años, a cambio del acceso a las partes sórdidas de las ciudades."
+    },
+    {
+     "p": "Disputar por la propiedad de un lugar con un ser feérico local. Esto aumenta el aura del lugar mientras ocurre la disputa, pero cada Poder feérico se convierte en un personaje de apoyo para el papel del otro."
+    },
+    {
+     "c": "Manteniendo el hogar maravilloso"
+    },
+    {
+     "p": "Cuando un ser feérico sale de su Lugar Tradicional, puede marcarlo para que conserve su maravilla si un ser humano lo visita mientras el ser feérico está ausente. Pocos seres feéricos desean que los humanos crean que un lugar santificado por el folclore ha sido abandonado. El ser feérico puede marcar su Lugar Tradicional de tres maneras. Puede dejar a un administrador, puede dejar su esencia, o puede bloquear el acceso a su sitio."
+    },
+    {
+     "p": "Los principales seres feéricos examinan diferentes estrategias cuando viajan desde sus lugares habituales. Algunos seres feéricos poderosos dejan un mayordomo menor en su lugar, para cuidar el sitio hasta que regresen. Su regreso suele ser rápido, porque el mayordomo de un ser feérico es un sirviente, y contiene un poco del glamour del ser feérico. Este glamour proporciona una Conexión Arcana utilizada para viajes rápidos."
+    },
+    {
+     "p": "Un ser feérico con la Virtud de la Vis externa puede dejar su ancla espiritual en su sitio, permitiendo que su cuerpo deambule. Si se visita la corte, el ser feérico simplemente pierde su cuerpo distante y aparece alrededor de su ancla."
+    },
+    {
+     "p": "Algunos seres feéricos se aseguran de que el folclore local sugiera que sus sitios sean accesibles sólo en ciertos momentos. El señor de un túmulo que se dice que se abre toda víspera de San Juan puede simplemente irse, sabiendo que los humanos que lo busquen esperarán el momento que le parezca conveniente."
+    },
+    {
+     "p": "Independientemente del método utilizado para ralentizar o disuadir a los visitantes humanos, los seres feéricos menores de la corte pueden quedarse atrás con instrucciones sobre cómo tratar con audiencias inesperadas."
+    },
+    {
+     "p": "Los humanos que sorprenden a los seres feéricos pueden discernir que el aura del sitio es más baja de lo esperado. Si entran en un área mantenida por un mayordomo, entonces su aura será (poder del mayordomo/5). Si entran en un sitio que carece de un administrador, al que se debe acceder sólo a horas fijas, pueden encontrarlo abandonado. Un personaje que irrumpe en un túmulo feérico en un día no estacional puede simplemente encontrar los polvorientos restos de un rey sajón."
+    }
+   ]
+  },
+  {
+   "id": "a-regiones",
+   "n": "Regiones",
+   "pags": "16-18",
+   "pdf": 16,
+   "bloques": [
+    {
+     "h": "Regiones"
+    },
+    {
+     "p": "Las Regiones (ver ArM5, página 275) son muy comunes en áreas feéricas. Son causadas por una afrenta o lesión al glamour del ser feérico que preside en una regio."
+    },
+    {
+     "c": "Encontrar la entrada a una regio"
+    },
+    {
+     "p": "A menudo es mucho más fácil entrar en las regiones feéricas que en las regiones de los otros reinos. Los magos que estudian lo feérico sugieren que esto se debe a que los seres feéricos desean que los humanos los busquen. Un personaje casi siempre entra en la regio realizando una acción, y un personaje que ha percibido con éxito la acción correcta puede explicarlo a otros, pero no puede realizar la acción en su nombre. Para muchas regiones, la acción es simplemente atravesar una puerta simbólica, pero puede incluir la derrota de una amenaza en particular o la resolución de un acertijo."
+    },
+    {
+     "p": "Los personajes pueden encontrar la entrada a una regio feérica de varias maneras."
+    },
+    {
+     "p": "Un personaje con Visión feérica, Clarividencia o Sensibilidad a la magia puede, en un lugar apropiado, leer cómo entrar en el siguiente nivel de una regio Feérica con una tirada de Percepción + Atención contra un Factor de Dificultad de (5 + el doble de la diferencia entre el aura actual y el siguiente nivel). Los personajes que buscan regiones a veces ganan una de estas Virtudes temporalmente usando Amuletos folclóricos."
+    },
+    {
+     "p": "Si el ser feérico que reivindica la regio quiere que entren los personajes, puede hacerlo. El ser feérico puede enviar a un súbdito para hacer que la entrada sea obvia, por ejemplo custodiándola, o puede hacer que parezca que el personaje puede encontrar su propio camino. Por ejemplo, una madre que puede escuchar el grito de su hijo robado, guiándola hacia la regio, bien podría estar escuchando a un ser feérico imitando a su bebé."
+    },
+    {
+     "p": "Una persona que ha aprendido la acción simbólica necesaria para entrar, ya sea de un humano que la ha percibido o de un guía feérico, puede realizarla."
+    },
+    {
+     "p": "Una persona con una Conexión Arcana con algo en la regio, y la habilidad de sentir Conexiones Arcanas, puede automáticamente encontrar la entrada siguiendo la conexión, pero no necesariamente sabrá la acción requerida."
+    },
+    {
+     "p": "Las entradas a una Regio se pueden ver con los hechizos de Intellego Vim, como Atravesar el velo feérico (ArM 5, página 236)."
+    },
+    {
+     "p": "Un personaje cuyo Amor verdadero está dentro de la regio siempre puede encontrar la entrada, y aunque no conozca necesariamente el método de entrada, los seres feéricos, ya sea sirviendo al dueño de la regio o robando parte de la vitalidad de la historia, se la darán al personaje, aunque esto pueda implicar alguna otra prueba."
+    },
+    {
+     "p": "Un personaje que haya encontrado una entrada, pero no conozca la acción necesaria para abrirla, puede utilizar Cultura feérica para adivinarla, basándose en el motivo de los seres feéricos locales. Esto requiere una tirada de Inteligencia + Cultura feérica contra un Factor de Dificultad de 15."
+    },
+    {
+     "p": "Este objetivo se reduce si la historia que cuentan los seres feéricos reduce el rango de acciones probables, de modo que el mago simplemente está sopesando su idoneidad. Por ejemplo, si al mago se le dice que antes de que se abra una puerta en particular debe tocar un cuerno o desenvainar una espada, y si elige incorrectamente será expulsado, entonces la tirada de Cultura feérica tiene un objetivo de sólo 3. Esta elección es común en el folclore, y el mago entiende claramente lo que simboliza cada herramienta, por lo que sabe que necesita tocar el cuerno para abrir la puerta."
+    },
+    {
+     "p": "También hay que tener en cuenta que si una regio conduce al Reino Feérico, entonces el ser feérico principal de la regio es a menudo el umbral feérico. Las entradas al Reino Feérico desde una regio feérica se tratan como niveles de regio con un aura de 10, a menos que un Paso atraviese la regio. Luego se aplican las reglas para los Pasos, dadas en el Capítulo 2: El Reino Feérico."
+    },
+    {
+     "c": "Exilio efímero"
+    },
+    {
+     "p": "Los seres feéricos no pueden apropiarse de aquellas áreas marcadas por Dios, el Reino Infernal, o los espíritus mágicos como suyos, pero no ocurre igual a la inversa. Cuando otro reino intenta hacerse con la casa de un ser feérico, el ser feérico puede huir a un nuevo lugar, o puede elegir duplicar su parte del mundo mortal. Este duplicado, que está hecho del glamour del ser feérico, toca el mundo real sólo donde el poder invasor es comparativamente débil. El ser feérico puede a menudo tocar el mundo en puntos fuertes tradicionales, donde los seres humanos, buscando al ser feérico, lo invitan tácitamente a acercarse a ellos y atraerlos."
+    },
+    {
+     "p": "Los seres feéricos pueden, sin embargo, negociar con el poder que domina el mundo material, buscando términos poco severos que permitan el acceso a los seres humanos. Al igual que los seres feéricos ofrecen regalos y servicios para la hospitalidad de las potencias foráneas, también ofrecen cosas similares para el derecho a influir en el mundo real en ciertos momentos y lugares específicos. Pero algunos seres feéricos no regatean: optan por esperar su exilio, o por tener acceso sólo a seres humanos lo suficientemente afortunados o desafortunados como para perderse en el poder del ser feérico."
+    },
+    {
+     "c": "Caminos feéricos"
+    },
+    {
+     "p": "Los seres feéricos no necesitan permiso para entrar en un área cuando tienen el \"derecho de paso\" - el antiguo derecho de viajar a través de un lugar. En muchas partes de Europa hay ciertos caminos conocidos por las hadas en sus viajes. Estos caminos son también, comúnmente, los caminos utilizados para llevar cadáveres desde aldeas aisladas hasta una iglesia central para su entierro. En muchas áreas se considera desafortunado usar un camino diferente al tradicional cuando se transporta un cadáver."
+    },
+    {
+     "p": "La forma en que los seres feéricos y los caminos de los cadáveres están conectados varía de un lugar a otro. En algunas zonas los seres feéricos hicieron los caminos en tiempos antiguos, y por lo tanto son sus dueños. En otros, el porte de un cadáver crea un espacio liminal - un espacio donde los vivos y los muertos viajan juntos. El camino ya no es enteramente del mundo de los mortales, y los seres feéricos pueden reclamarlo. Los personajes que viajan por un Camino feérico por lo general no son molestados, aunque pueden ser conscientes de que los espíritus invisibles están viajando alrededor y a través de ellos."
+    },
+    {
+     "p": "Los seres feéricos son particularmente cuidadosos de no abusar de los caminos de los funerales porque estas procesiones tienen un mayor derecho de paso, y pueden ayudar activamente a los portadores del féretro. Por ejemplo, a lo largo de la mayoría de los caminos de los cadáveres hay lugares donde descansar los ataúdes. Los seres feéricos que habitan cerca de la carretera mantienen estos lugares despejados y protegen los manantiales que a veces se encuentran en las paradas. Otros viajeros, sin saber que están en un Camino Feérico, son castigados si profanan tales lugares."
+    },
+    {
+     "p": "Por ejemplo, los portadores del féretro pueden acampar en algunos lugares de la carretera feérica, pero otros no pueden hacerlo. Si se permite acampar, los humanos serán castigados si acampan en el lugar equivocado, o rompen un tabú. En muchos lugares un campista sería castigado por cortar árboles, ir al baño dentro del área talada o no dejar cerveza o pan como muestra de agradecimiento. Los personajes con Habilidades Sobrenaturales que acampan en los caminos de los cadáveres a menudo ven viajeros muertos, pero estos encuentros no deberían llevar al combate. Luchar en la carretera es generalmente tabú."
+    },
+    {
+     "p": "Además, los personajes con habilidades místicas que viajan por un Camino Feérico pueden deslizarse sobre un aspecto del Camino madre, descrito en el Capítulo 2: El Reino Feérico. Los personajes que viajan por un Camino feérico no sienten que están viajando más rápido de lo normal, porque están obligados a dar cada paso a lo largo del camino. El flujo impredecible del tiempo en el Reino Feérico es lo que difiere del mundo normal, de modo que llegan a un lugar lejano más rápida o lentamente de lo habitual. Los personajes que llevan un cadáver nunca se pierden el funeral, debido al extraño flujo del tiempo en un Camino feérico."
+    },
+    {
+     "p": "Cada Camino feérico tiene un dueño o cuidador. Si un humano entra en la regio a lo largo de la carretera, debe alcanzar este umbral feérico. Es habitual pagar un peaje tradicional por el uso de la carretera. Algunas personas luchan contra el ser feérico y usan el camino por la fuerza. Pero si el ser feérico es simplemente el cuidador de un poder mayor, esto puede despertar a todos los seres feéricos de una región contra los transgresores."
+    },
+    {
+     "p": "Los caminos de cadáveres son la forma más común de Camino feérico, y los Caminos feéricos son el tipo más común de Paso (ver Capítulo 2: El Reino Feérico). No todos los caminos a lo largo de los cuales se lleva un cadáver son Caminos feéricos, aunque muchos se convierten en uno, brevemente, mientras el cadáver pasa."
+    },
+    {
+     "c": "Niveles de regio como actos"
+    },
+    {
+     "p": "Cuando dos seres feéricos poderosos chocan en un sitio, juegan un juego de símbolos que puede resultar en el glamour de uno infectando al del otro. Esto hace que el ser feérico victorioso sea el ser feérico principal de un sitio, dominante sobre el otro, pero no a tal grado que el ser feérico menor sea arrastrado a la órbita inmediata de su superior. Esto también crea regiones: los humanos ven su mundo real interpretado por los seres feéricos cada vez más poderosos que encuentran, que son progresivamente lugartenientes más poderosos del ser feérico principal. Cada nivel de la regio corresponde a una serie discreta de pruebas que el ser humano debe enfrentar. Si la experiencia se escribiera como un libro de memorias, cada capítulo del libro representaría un nivel de regio en la búsqueda del mago."
+    },
+    {
+     "p": "Los magos Jerbiton informan a menudo que un ser feérico principal prefiere tener dos lugartenientes, cada uno de los cuales supervisa un nivel de una regio. Los magos Merinitas discuten esto. Sugieren que las regiones complejas son raras, y que los seres feéricos sólo responden a los magos observadores, dándoles encuentros que tienen la estructura de cinco actos de una obra de Séneca porque los Jerbiton disfrutan de esa estructura. Esta estructura es común independientemente de si es propia de los seres feéricos por razones místicas, utilizada por éstos porque los humanos responden emocionalmente a las trinidades, o provocada por los humanos."
+    },
+    {
+     "p": "En la estructura de cinco actos, los humanos son motivados a visitar los seres feéricos por algo fuera de la regio. Aunque los que critican esta estructura observan que el provocador de la acción humana es a menudo un servidor del feérico principal. En los dos encuentros siguientes, el buscador humano se acerca a la confrontación final, recogiendo información y equipo mientras se expone al motivo de la regio, y dos variaciones sobre una moral o un tema. En el nivel más alto de la regio, el humano tiene una confrontación final después de la cual su éxito o fracaso es evidente, y abandona la regio. El humano entonces regresa a la vida real, más fuerte o más débil por el desenlace de la historia."
+    },
+    {
+     "c": "Algunas regiones son el pasado hecho presente"
+    },
+    {
+     "p": "Muchos humanos consideran que los seres feéricos están ligados al pasado. Esto es particularmente evidente en áreas donde el grupo dominante desplazó a otra tribu para ganar sus tierras. En parte, esto se debe a que cuando una nación invade a otra, a menudo traen fuerzas extranjeras sobrenaturales que subyugan a los seres feéricos indígenas. En las zonas donde se produjo la invasión, algunos seres feéricos, en lugar de huir o aceptar el estatus secundario, entran en el exilio y recrean las tierras y costumbres de la tribu desplazada, para que sus historias puedan continuar sin ser perturbadas."
+    },
+    {
+     "h": "El tiempo en las regiones feéricas"
+    },
+    {
+     "p": "Los personajes que entran voluntariamente en una regio feérica, y completan con éxito la historia que encuentran allí, utilizan las mismas reglas para determinar la duración de su estancia que los personajes que entran en el Reino Feérico (ver Capítulo 2: El Reino Feérico). Los personajes que entran en lugares mortales con auras feéricas no experimentan el flujo del tiempo a ritmos inusuales."
+    },
+    {
+     "p": "Los personajes que son conducidos a una regio feérica, o que encuentran su propio camino en una regio y afrontan el glamour del ser feérico principal, se van cuando su marcha es apropiada al glamour del ser feérico principal. Afrontar el glamour del ser feérico principal no es lo mismo que dañar, o incluso matar, al ser feérico principal. Está perjudicando el papel del principal ser feérico, negándose a lidiar con el principal ser feérico y alimentar a los espíritus locales con historias y vitalidad."
+    },
+    {
+     "p": "Los personajes que destruyen al ser feérico principal, al cosechar la vis en su Ancla, no recuperan el control del tiempo que pasa para ellos en el aura feérica. Un nuevo ser feérico toma el papel principal, y gana el control de la velocidad del tiempo para los personajes. Los personajes que repetidamente matan al ser feérico principal eventualmente encuentran un pretendiente altamente cognoscente para el papel de Principal. Este ser feérico puede negociar o pelear con los personajes de los jugadores a través de sirvientes, y puede negarse a tomar forma anclada."
+    },
+    {
+     "p": "El momento adecuado para devolver a un ser humano no es una elección libre del ser feérico principal, sino que siempre es un momento que conecta simbólicamente con el glamour del ser feérico. Un personaje que ha subido una colina feérica en la víspera de San Juan suele ser devuelto al amanecer. Un personaje que pierde la noción del tiempo bailando con las doncellas de la cosecha suele ser devuelto en el momento de la siembra. Los seres humanos que viajan a las auras feéricas generalmente envejecen según su experiencia subjetiva del tiempo."
+    },
+    {
+     "c": "Marchitándose en polvo"
+    },
+    {
+     "p": "Los europeos míticos a menudo temen que si entran en lugares feéricos, cuando salgan de ellos pueden haber pasado cientos de años y se desmoronarán en polvo. Esto es poco común - les sucede a los seres humanos que viven en regiones feéricas durante tanto tiempo que mueren de viejos, sin darse cuenta de su frágil estado bajo el glamour de la salud que se ha puesto sobre ellos. Después de esto, el espíritu humano sigue residiendo en la regio con una forma material unida por el glamour del anfitrión. Cuando este ser feérico, pensándose humano, sale de la zona feérica, su cuerpo glamoroso se desmorona."
+    },
+    {
+     "p": "No es el paso de los años terrenales lo que destruye a aquellos que habitan en auras feéricas y luego regresan. En cambio, es el hecho de que han vivido tantos años subjetivos que sus cuerpos se han desgastado en polvo. Los personajes decididos a huir de una corte feérica no se dan cuenta de que se convierten en polvo cuando se van, a menos que sus intentos de escapar sientan que tardan muchas décadas en lograrlo."
+    }
+   ]
+  },
+  {
+   "id": "a-vis",
+   "n": "Vis feérica",
+   "pags": "18-19",
+   "pdf": 18,
+   "bloques": [
+    {
+     "h": "Vis"
+    },
+    {
+     "p": "La vis que se recoge de los seres feéricos se puede encontrar en muchas formas, pero éstas no suelen ser distinguidas por los magos. Un personaje se da cuenta inmediatamente de que su vis es de tipo feérico con cualquier simple hechizo de Intellego Vim, como El Color de la Magia"
+    },
+    {
+     "c": "Vis encerrada"
+    },
+    {
+     "p": "La Vis Encerrada es la forma más común descubierta por los magos en las áreas feéricas. La Vis Encerrada es simplemente la vis mágica sobre la que un ser feérico ha puesto glamour, para reclamar su posesión. La desean principalmente por la misma razón por la que buscan leche, pan y cerveza, porque pueden consumir su vitalidad. La vis también les permite hacer realidad objetos glamurosos, dándoles vitalidad independiente, lo que permite a los seres feéricos premiar a los mortales por participar en historias. Y los seres feéricos pueden usar vis para facilitarles el cambio de roles, como se describe en el Capítulo 3: Personajes Feéricos. Muchas de las cortes feéricas que rodean a las áreas humanas están colocadas como lo están porque hay una fuente de vis cerca."
+    },
+    {
+     "p": "Los seres feéricos no inciden en las auras mágicas que sostienen a estas fuentes, ya que les dañarían. En lugar de eso, usan el glamour para hacer bromas, engañando a los humanos para que nunca vean la fuente de la vis, o no entiendan su naturaleza. Estos trucos pueden incluir juegos con la distancia para que una corte parezca ocupar el espacio en el que se encuentra la fuente, o los seres feéricos pueden crear hermosas fachadas detrás de las cuales se esconden las fuentes de la vis. En algunas cortes, hay cosas fascinantes escondidas alrededor de una fuente grisácea, de modo que los humanos se distraen de ella. Por último, dejar las áreas feéricas puede jugar con la memoria, de modo que se olvida la fuente de la vis, o se hace que parezca intrascendente."
+    },
+    {
+     "c": "Anclas"
+    },
+    {
+     "p": "Las Anclas son objetos mundanos en los que los seres feéricos han asentado su glamour - los núcleos alrededor de los cuales se aglomeran los cuerpos de los seres feéricos. Cuando el cuerpo de un ser feérico es destruido inesperadamente, es este ancla lo que los magos valoran por su vis. Algunos anclajes están distantes del cuerpo que impulsan, mientras que otros permiten al portador acceder a uno de los poderes de un ser feérico. Cada uno de estos inusuales tipos de Ancla se encuentra como una Virtud en el Capítulo 3: Personajes Feéricos. Los seres feéricos altamente cognoscentes entienden lo que son los anclajes, y pueden negociar por ellos con los magos."
+    },
+    {
+     "p": "Un ser feérico permanece consciente, y en su papel actual, mientras está atrapado en su ancla. Pero es incapaz de usar sus poderes, aparte de la habilidad de extraer materia para producir un nuevo cuerpo. Los personajes pueden comunicarse con un ser feérico atrapado en su ancla utilizando los hechizos de Intellego Vim."
+    },
+    {
+     "p": "La conexión entre el ser feérico y su ancla es reforzada por el glamour, y puede romperse si se daña el glamour del ser feérico. Por ejemplo, si el ancla del ser feérico rompe un tabú -representado por un Defecto de Guardián- el papel del ser feérico se rompe y se desvanece del mundo mortal. Esto es particularmente afortunado para algunos seres feéricos, a los que se les prohíbe abandonar sus tierras o no pueden entrar en el Dominio, porque les permite escapar a tierra del Reino Feérico antes de que los magos los destruyan permanentemente. Las anclas de los seres feéricos que rompen un tabú acumulan vis."
+    },
+    {
+     "c": "Vis acumulada"
+    },
+    {
+     "p": "La Vis Acumulada se forma cuando los seres feéricos terminan sus papeles. Como ejemplo obvio, se acumula en lugares donde van a morir aquellos seres feéricos que envejecen. Fragmentos de su glamour quedan atrás en la materia que formó sus cuerpos, y con el tiempo esto se acumula en cantidades útiles de vis. Estas marañas de glamour podrían, sugieren algunos pensadores, convertirse en los seres feéricos más simples, por lo que esta forma de Vis Acumulada podría ser en realidad una forma oscura de vis anclada."
+    },
+    {
+     "p": "La Vis Acumulada también se encuentra en los cuerpos y enseres arrojados por seres feéricos ligeramente cognoscentes cuando completan sus funciones. Estos artículos contienen una gran cantidad de glamour coherente, y pueden ser utilizados de varias maneras por los seres humanos. Muchos de estos elementos conservan Simulaciones, que un portador humano puede utilizar. Un ser feérico que ofrece una herramienta que contiene Vis Acumulada puede, si la criatura lo acepta, asumir inmediatamente el papel que el ser feérico anterior ha dejado de lado. Todos los seres feéricos pueden leer el glamour dentro de Vis Acumulada, y decidir si quieren incorporarlo a sí mismos. Los seres feéricos altamente cognoscentes están dispuestos a negociar roles deseables."
+    },
+    {
+     "c": "Vis durmiente"
+    },
+    {
+     "p": "La Vis Durmiente es como una Vis Acumulada o Anclada, en el sentido de que es un objeto material simplemente con glamour en él. Pero carece de vitalidad, por lo que no intenta formar un cuerpo y participar en su papel. Si se les da vitalidad, alguna Vis Durmiente deja de estar inactiva y se convierte en un ser feérico. Los magos conjeturan que esto puede ser cierto para toda la Vis Durmiente, y que sólo han despertado seres feéricos que están ligeramente dormidos al cantarles, remojarlos en leche, o filtrarlos en sangre, en lugar de aquellos que requieren formas más costosas de vitalidad - como vis o bebés asesinados - para despertar. Alguna Vis Durmiente se despierta espontáneamente. Esta extraña forma de vis se ha descubierto ocasionalmente, pero es difícil de diferenciar de Vis Acumulada, por lo que puede ser más común de lo que indican los pocos ejemplos confirmados."
+    },
+    {
+     "p": "Los magos están divididos en cuanto a la causa de esto, ya que incluso los seres feéricos altamente cognoscentes que se despiertan son incapaces de dar cuenta de su estado. Las teorías populares incluyen que estos seres feéricos son nuevos y no han sido encarnados antes; que son seres feéricos que han sido abatidos por la Divinidad a través de los milagros de los santos, la expansión del Dominio, o el silenciamiento de los oráculos; y que los seres feéricos son capaces de conducirse unos a otros a dormir como parte de sus juegos de estatus."
+    },
+    {
+     "p": "Algunos seres feéricos poderosos eligen, para su diversión, deshacerse de sus papeles más complejos por un tiempo, y vivir como seres feéricos ligeramente cognoscentes. Dejan las partes sobrantes de su glamour en un objeto protegido y asumen su papel más poderoso cuando lo necesitan. Se conjetura que algunos seres feéricos poderosos tienen muchos de estos roles, guardados en tierra del Reino Feérico que usan como los humanos usan la ropa. Estos roles desprendidos podrían crear Vis Durmiente que, al recibir una chispa de vitalidad, se convierte en un ser feérico independiente de su espíritu anterior."
+    },
+    {
+     "p": "Los magos de la casa Merinita están dispuestos a pagar generosamente por Vis Durmiente. Muchos creen que la vitalidad ofrecida a la vis influirá en el papel y la actitud del feérico encarnado. Esperan crear una clase de asistentes feéricos tratables, para ayudarles en su investigación."
+    },
+    {
+     "c": "Vis abstracta"
+    },
+    {
+     "p": "La Vis Abstracta es una mentira, o quizás una promesa hecha sólida. Es una pequeña porción de glamour presionada sobre la materia que puede ser detectada como encantada, pero que realmente no tiene vis dentro de ella. El ser feérico que crea la vis abstracta trata los objetos como si fueran tan valiosos como los reales, y utiliza su glamour para crear efectos que imitan los esperados cuando la vis abstracta se utiliza en sus Lugares Tradicionales. Esto incluye los efectos que las personas mundanas disfrutan cuando usan vis, como los guerreros que saben que si comen manzanas de cierto árbol sus heridas serán sanadas, o las brujas que saben que pueden predecir la hambruna chupando los carámbanos de un saliente en particular."
+    },
+    {
+     "p": "Los siervos de un poderoso ser feérico reconocen inmediatamente y siempre deben honrar la visión abstracta de su amo. Si otros seres feéricos honran lo abstracto, entonces el ser feérico que lo creó originalmente les debe un favor, el cual generalmente recogen a través de intermediarios humanos. Los magos no pueden emplear vis abstracta para usos concretos como la elaboración de objetos mágicos."
+    }
+   ]
+  }
+ ]
+}

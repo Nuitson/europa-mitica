@@ -1,0 +1,1706 @@
+{
+ "fuente": "«Magia Limítrofe, edición revisada» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "a-introduccion",
+   "n": "Las tradiciones y la Orden",
+   "pags": "6-9",
+   "pdf": 6,
+   "bloques": [
+    {
+     "h": "Introducción"
+    },
+    {
+     "p": "La Orden de Hermes puede reivindicar que representa a los más poderosos practicantes humanos de la magia en la Europa Mítica... pero no están solos. Las frágiles brujas observan cuidadosamente las carreteras aisladas y maldicen a los viajeros que pasan, los magos rúnicos chocan con los trolls en los congelados páramos de Escandinavia y, en algunas aldeas, la milicia mágica libra una guerra contra los fantasmas y los seres feéricos merodeadores."
+    },
+    {
+     "p": "Estas son las tradiciones de hechiceros limítrofes de la Europa Mítica."
+    },
+    {
+     "p": "La mayoría en la Orden de Hermes cree (en gran medida con exactitud) que los hechiceros limítrofes son inferiores a los magos, con poco que enseñar a un mago. Por otra parte, la duda sobre las capacidades precisas de las tradiciones limítrofes ha llevado a cierta paranoia en las relaciones de la Orden con los hechiceros limítrofes a lo largo de los siglos, y la investigación de la magia limítrofe y su incorporación a la teoría hermética es a veces una fuente de innovación en la Orden de Hermes."
+    },
+    {
+     "h": "¿Para qué sirve este libro?"
+    },
+    {
+     "p": "Este libro contiene ejemplos de tradiciones limítrofes que sacan su poder del reino mágico, y todas estas tradiciones (pueden existir) existen en la Europa mítica de 1220. Las tradiciones de este libro no están extintas - las tradiciones extintas se discuten en Ancient Magic. Algunas de las tradiciones limítrofes descritas aquí podrían ser los remanentes de tradiciones que una vez fueron poderosas (eso depende de la dirección de las sagas individuales), pero no están destinadas a ser los vestigios directos de ninguna de las tradiciones de los Fundadores. Otras tradiciones limítrofes sacan su poder de los Reinos Divino, Infernal o Feérico, y esas posibilidades se discuten en los libros relevantes de cada Reino. Las tradiciones aquí descritas tampoco han sido (todavía) asimiladas por la Orden de Hermes, a través de la Casa Ex Miscellanea, pero un acontecimiento de este tipo podría constituir la base de una interesante saga. Por supuesto, estas tradiciones también se pueden utilizar como ejemplos para elaborar sus propias tradiciones limítrofes."
+    },
+    {
+     "h": "Tradiciones limítrofes y la Orden"
+    },
+    {
+     "p": "A lo largo de los siglos, las tradiciones limítrofes han tenido una relación incómoda con la Orden de Hermes. Históricamente, los magos herméticos ofrecían a los hechiceros limítrofes que encontraban la opción de \"Unirse o morir\". Sin embargo, hoy en día, a menos que unos hechiceros limítrofes sean muy poderosos, es poco probable que un mago sea castigado por un tribunal por interactuar con él de manera más diplomática. Esto se debe, al menos en parte, a que las tradiciones limítrofes más poderosas de la Europa Mítica fueron asimiladas o eliminadas en los primeros años de la Orden."
+    },
+    {
+     "p": "También es importante señalar que aunque en este libro el término \"hechiceros limítrofes\" se refiere a cualquier practicante de una tradición limítrofe, la propia Orden de Hermes suele considerar que los que tienen al Don son \"buenos\" hechiceros. Así, los débiles hechiceros limítrofes sin el Don no son considerados a menudo ni dignos del privilegio de unirse a la Orden ni tampoco necesariamente merecedores la molestia de matarlos."
+    },
+    {
+     "p": "Tres grupos de magos están realmente interesados en las tradiciones limítrofes: los celosos Hoplitas, que a veces recorren la tierra en busca de hechiceros limítrofes para mejorar en combate; el Linaje de Pralix (ver Houses of Hermes: Societates, pág. 126), que buscan invitar a hechiceros limítrofes a la Casa Ex Miscellanea; y teóricos Herméticos, que desean saquear el conocimiento de las tradiciones limítrofes y extender el poder de la magia Hermética."
+    },
+    {
+     "caja": "Nuevo hechizo: El entumecimiento del Don",
+     "p": [
+      "InVi Nivel 20 A: Personal, D: Conc, O: Tacto Cuando el lanzador coloca su mano sobre otro personaje que tiene el Don, su mano se siente entumecida. Este efecto debe penetrar en la Resistencia mágica (si la hay) del personaje cuyo Don está siendo detectado, y si ese personaje es miembro de la Orden de Hermes, lanzar este hechizo normalmente cuenta como un espionaje (lo cual está prohibido por el Código). Este hechizo se basa en la pauta de \"detectar los rastros de la magia poderosa\". Si el objetivo tiene el Don Estridente o Silencioso, el hechizo sigue funcionando.",
+      "(Base 10, +1 Conc, +1 Tacto)"
+     ]
+    },
+    {
+     "h": "Incorporarse a la orden"
+    },
+    {
+     "p": "A veces un hechicero limítrofe se une a la Orden de Hermes entrando en la Casa Ex Miscellanea. Houses of Hermes: Societates describe la Casa Ex Miscellanea en detalle, incluyendo la posición de los hechiceros limítrofes recién convertidos en la Casa y en el resto de la Orden."
+    },
+    {
+     "p": "Si desea hacer un personaje individual hechicero limítrofe con el Don que se haya incorporado a la Orden de Hermes, utilice las reglas de generación de personajes presentadas para la tradición limítrofe hasta el momento en que el personaje preste el Juramento Hermético. Una vez que el personaje ha prestado el Juramento Hermético, obtiene la Virtud de estatus social Magus Hermético (ver ArM5, página 82), que reemplaza a cualquier otro estatus social, y luego continúa con la generación del personaje como si se tratara de un mago hermético. Se le puede enseñar la Habilidad Arcana de Parma Mágica y cualquier otra Habilidad accesible a un personaje mago hermético normal; también puede participar en algunos Cultos mistéricos. Sin embargo, no es capaz de aprender ninguna de las Artes Herméticas a menos que tenga su Don Abierto para las Artes Herméticas. Esto es frecuentemente imposible y puede destruir sus poderes de Magia limítrofe (ver abajo y ArM5, páginas 168-169)."
+    },
+    {
+     "p": "El juramento Hermético es el momento oficial en el que se reconoce a los hechiceros limítrofes como miembros de la Orden. Se trata de un asunto puramente social, que ofrece a los hechiceros limítrofes derechos legales, incluido el derecho a votar en el Tribunal, y no tiene ningún efecto sobre sus poderes místicos. Técnicamente, un hechicero limítrofe que se adhiere a la Orden de Hermes tiene los mismos derechos y privilegios que un mago hermético convencional, y puede dejar la Casa Ex Miscellanea para unirse a otra Casa. Sin embargo, puede que encuentre que los magos fuera de la Casa Ex Miscellanea lo discriminan; y, por supuesto, nunca podrá unirse a una Casa de Casta. La discriminación contra los hechiceros limítrofes conversos está representada por el defecto hermético menor Brujo (ver ArM5, página 89). No es probable que la Orden de Hermes tolere a un hechicero limítrofe convertido que mantiene abiertamente los lazos con su tradición limítrofe original, debido al peligro de que los hechiceros limítrofes independientes aprendan la Parma Mágica. Si un hechicero limítrofe converso mantiene contacto secreto con sus colegas limítrofes, entonces la compañía puede querer asignarle el defecto mayor de historia Secreto oscuro (ver ArM5, página 99)."
+    },
+    {
+     "c": "Brujos sin el Don"
+    },
+    {
+     "p": "La pertenencia a la Orden de Hermes está restringida a personajes con el Don. Los Boinas rojas son notables excepciones, y pueden permanecer como magos honorarios a través del peso de la tradición, pero la mayoría de los magos no tolerarían la admisión de ningún otro personaje sin El Don. Sin embargo, otras excepciones también son posibles, en circunstancias muy raras, ya que la posición de los Boinas rojas ha significado que no hay reglas del Código que exijan explícitamente que los magos tengan el Don. Por ejemplo, los magos de la corriente dominante podrían ser persuadidos de que su dignidad no sufre demasiado si un poderoso Compañero Mítico hechicero limítrofe es admitido en la Casa Ex Miscellanea."
+    },
+    {
+     "p": "Como caso extremo, una tradición pequeña, internamente coherente, compuesta abrumadoramente por miembros con el Don, podría ser capaz de negociar la admisión de toda la tradición, incluso si un miembro es un personaje Compañero con sólo unas pocas Virtudes Sobrenaturales. En este caso, se puede esperar que un magus sin el Don, como condición informal de membresía, se niegue a ejercer sus derechos de voto en el Tribunal, como lo hace una Boina roja. Por supuesto, aunque se una a la Orden, un hechicero limítrofe sin el Don no puede aprender Artes Herméticas, aprender Parma Mágica, participar en certamen, o realizar cualquier otra actividad que requiera el Don."
+    },
+    {
+     "c": "Identificando el Don"
+    },
+    {
+     "p": "Desde una perspectiva pragmática, lo que es importante para determinar la reacción de la Orden de Hermes a un hechicero limítrofe es el poder aparente de este. Si el hechicero limítrofe parece ser un maestro de magia poderosa, se le concederá más respeto que a un mero Cambiaformas o a un zahorí de fuentes de agua, por ejemplo. Por supuesto, como los magos tienen el Don, naturalmente tienden a asumir que la presencia del Don es una señal segura de poder mágico. En efecto, los magos tienen básicamente razón: los hechiceros limítrofes con el Don son típicamente mucho más poderosos que aquellos sin el Don."
+    },
+    {
+     "p": "Los magos pueden determinar si un personaje tiene el Don usando un hechizo de Intellego Vim (ver inserto, para el ejemplo). Además, un hechicero limítrofe con puntuaciones de artes limítrofes puede ser detectado con los efectos Herméticos de Intellego Vim como un objetivo con una magnitud residual efectiva de su mayor Arte / 5 (ver ArM5, página 237). Un hechicero limítrofe con el Don con habilidades sobrenaturales también puede ser detectado con efectos similares herméticos de Intellego Vim como un objetivo con una magnitud residual efectiva igual a su mayor puntuación de habilidad sobrenatural. Por supuesto, otros efectos Vim (o artes limítrofes similares) podrían disfrazar el Don o crear falsamente la impresión de que un personaje tiene el Don."
+    },
+    {
+     "c": "Certamen"
+    },
+    {
+     "p": "Ningún hechicero limítrofe sabe cómo participar en el certamen; el certamen es único en la Orden de Hermes. Un hechicero limítrofe sólo puede aprender certamen si se abren sus artes herméticas. Si un hechicero limítrofes sin Artes Herméticas acepta un desafío de certamen, no puede hacer que su fantasma se manifieste; por lo tanto, no puede participar. Desde un punto de vista legal, esto equivale a una victoria del mago Hermético debido a la falta de Concentración del oponente."
+    },
+    {
+     "p": "La vulnerabilidad al certamen de un hechicero limítrofe que se convierte a la Orden de Hermes significa que es un blanco obvio para el acoso del certamen, aunque a veces un hechicero limítrofe puede ser defendido por un aliado del mago. Típicamente, el hecho de que la víctima sea un hechicero limítrofe significa que es poco probable que los tribunales censuren este tipo de intimidación a menos que sea muy excesiva o tenga un impacto en otros magos."
+    },
+    {
+     "p": "El Certamen es similar a las habilidades de los Caminantes nocturnos (ver Capítulo 6) y esta correspondencia puede ser una base rentable de la investigación Hermética (ver más adelante en este capítulo)."
+    },
+    {
+     "h": "Aliados de la Orden"
+    },
+    {
+     "p": "Una tradición limítrofe puede ser aliada a una alianza, o incluso a toda la Orden, sin adherirse a ella. Incluso pueden actuar como sirvientes de los magos. El uso de hechiceros limítrofes como sirvientes es generalmente poco controvertido en la Orden, a menos que los sirvientes incluyan hechiceros limítrofes con el Don. Esta excepción se debe principalmente al riesgo de que los sirvientes hechiceros limítrofes con el Don puedan aprender la Parma Mágica."
+    },
+    {
+     "p": "La compañía podría optar por representar una alianza aliada con una tradición limítrofe utilizando la Ventaja Mayor de Alianza Tradición chamánica (Alianzas, página 29). Alternativamente, los hechiceros limítrofes aliados de un único mago pueden ser representados con la Virtud menor Contactos sociales (ArM5, página 76), y si el mago comercia con sus aliados limítrofes, podría ser representado con la Virtud Menor Fuente de vis personal (ArM5, página 79)."
+    },
+    {
+     "p": "Un personaje hechicero limítrofe solitario que vive cerca (o incluso dentro) de la alianza también abre interesantes posibilidades para historias (Ventaja menor de Alianza Aliado local; Alianzas, página 29). Sin embargo, una vez más la compañía debe tener en cuenta el efecto que las actitudes de los visitantes Herméticos a la alianza tendrán en la saga."
+    },
+    {
+     "h": "La sombra de Hermes"
+    },
+    {
+     "p": "La mayoría de los personajes hechiceros limítrofes no son aliados ni se han convertido a la Orden de Hermes. Estos hechiceros limítrofes viven a la sombra de Hermes. Algunas opciones para introducir a estos personajes en tus historias son:"
+    },
+    {
+     "l": [
+      "Las tradiciones de hechiceros limítrofes pueden añadir profundidad e interés a los lugares que visitan los personajes. Tal vez la mujer sabia de la aldea es miembro del aquelarre de las Brujas Rurales, o los eruditos de la escuela de la catedral local son Brujos Ilustrados .",
+      "Una tradición limítrofe puede ser el enemigo de una alianza ( Tradición chamánica, Traba mayor de Alianza; Alianzas, página 30). Los hechiceros limítrofes (que es poco probable que conozcan las normas Herméticas) pueden competir con la alianza por fuentes locales. Los hechiceros limítrofes pueden tener una influencia mundana significativa -quizás son miembros de una corte de nobles- lo que hace que atacarlos abiertamente sea incómodo para la alianza.",
+      "Otra opción interesante es una saga donde los personajes son todos hechiceros limítrofes (y sus aliados mundanos). Por ejemplo, el Capítulo 3 contiene reglas para crear un aquelarre de Brujas Rurales basado en las reglas para la creación de alianzas. La compañía podría idear reglas similares para otros grupos de hechiceros limítrofes."
+     ]
+    },
+    {
+     "h": "Hechiceros limítrofes y el Aegis de la alianza"
+    },
+    {
+     "p": "Muchos lugares herméticos, especialmente las alianzas, están protegidos por un lanzamiento del Aegis de la alianza (ArM5, página 161). Esto afecta a los hechiceros limítrofes normalmente, lo que significa que a menos que los hechiceros limítrofes tengan una puntuación de Poder (lo que es improbable), pueden entrar en el Aegis a través de medios mundanos sin problemas. Si tiene el Don siente una sensación de hormigueo al hacerlo, pero por supuesto puede que no se dé cuenta de lo que esto significa."
+    },
+    {
+     "l": [
+      "Si un hechicero limítrofe lanza un efecto hacia un Aegis, el efecto debe Penetrar en el Aegis para tener éxito. Esto incluye efectos de transporte; por ejemplo, una Bruja Rural no puede volar a través de un Aegis a menos que su Total de Penetración exceda el nivel del Aegis.",
+      "Si un hechicero limítrofe lanza un efecto dentro de un Aegis, la mitad del nivel del Aegis se resta de su Total de lanzamiento.",
+      "Si un hechicero limítrofe tiene un objeto que represente su invitación, o participó en el lanzamiento del Aegis, no se verá afectado por el Aegis."
+     ]
+    },
+    {
+     "caja": "Apertura defectuosa del Don",
+     "p": [
+      "Para ser un maestro totalmente competente, el personaje debe tener una puntuación de al menos 2 en cada Habilidad Sobrenatural y Arte de la tradición. Por cada Habilidad Sobrenatural o Arte que el maestro no cumpla este criterio, el aprendiz obtiene un Defecto que afecta a su uso mágico. Normalmente, esto es algo así como el Arte Deficiente, pero la compañía puede sustituirlo por otros Defectos según sea apropiado."
+     ]
+    },
+    {
+     "caja": "Apertura de las Artes",
+     "p": [
+      "La Apertura Hermética de las Artes es el equivalente de la Orden de Hermes a la Apertura del Don. Las reglas para esto se dan en ArM5 (página 168) y de nuevo en las Houses of Hermes: Societates (página 128), pero no abordan la posibilidad de que el Don del aprendiz ya esté Abierto por otra tradición. Si un mago intenta Abrir las Artes de un aprendiz cuyo Don ya ha sido Abierto por una tradición limítrofe, se añadirá +30 al Total de Laboratorio de Intellego Vim requerido por el mago."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-reglas",
+   "n": "Reglas comunes",
+   "pags": "9-13",
+   "pdf": 9,
+   "bloques": [
+    {
+     "h": "Magia limítrofe"
+    },
+    {
+     "p": "Estas son reglas comunes para la Magia limítrofe, aunque algunas de las tradiciones limítrofes detalladas en el resto de este libro rompen aspectos particulares de estas reglas. Estos casos especiales se discuten en el capítulo correspondiente. Esta sección también pretende servir de guía para que las compañías elaboren sus propias tradiciones limítrofes. Pudiendo, por supuesto, reemplazarse algunas de estas reglas, pero se recomienda que cada tradición limítrofe sólo rompa algunas de las reglas comunes de la Magia limítrofe. En particular, estas reglas se han formulado partiendo del supuesto de que los hechiceros limítrofes son considerablemente menos poderosos que los magos, lo que justifica en parte la posición de la Orden de Hermes como tradición dominante en la Europa mítica."
+    },
+    {
+     "h": "El Don"
+    },
+    {
+     "p": "Algunas tradiciones limítrofes son practicadas exclusivamente por personajes con el Don, mientras que otras incluyen miembros sin el Don. Las tradiciones dominadas por los personajes con el Don están probablemente aisladas geográficamente (o son son periféricas a la Europa Mítica), son pequeñas, nuevas, o permanecen de alguna manera ocultas a la Orden de Hermes; de otro modo, seguramente habrían sido asimiladas o eliminadas hace siglos. Por otra parte, las tradiciones dominadas por personajes sin el Don pueden estar muy extendidas, porque, como se ha mencionado anteriormente, sólo los hechiceros limítrofes con el Don son considerados por la Orden como verdaderos hechiceros."
+    },
+    {
+     "c": "Apertura del Don"
+    },
+    {
+     "p": "Un hechicero limítrofe con el Don tiene que someterse a un ritual, similar a la Apertura Hermética de las Artes, antes de poder utilizar plenamente los poderes de su tradición limítrofe. Los detalles del ritual son exclusivos de la tradición limítrofe, pero se aplican las siguientes reglas generales. En estas reglas, el hechicero limítrofe cuyo Don se está Abriendo es referido como el aprendiz, y el hechicero limítrofe que está Abriendo el Don del aprendiz es referido como el maestro. Obviamente, tradiciones limítrofes particulares pueden usar títulos diferentes para estos papeles."
+    },
+    {
+     "p": "Se necesita una estación para Abrir el Don, que ocupa tanto al aprendiz como al maestro durante toda la estación. Normalmente esto ocurre cerca del comienzo de algún tipo de aprendizaje, pero depende de la tradición limítrofe particular."
+    },
+    {
+     "p": "Tanto el maestro como el aprendiz deben tener el Don. El maestro también debe tener previamente su Don Abierto a la tradición. Esto significa que los hechiceros limítrofes sin el Don no pueden abrir el Don de sus colegas con el Don, y un hechicero limítrofe con el Don no puede abrir su propio Don."
+    },
+    {
+     "p": "Si el aprendiz no tiene ninguna habilidad sobrenatural o puntuación de arte, su Don se abre automáticamente al final de la estación. Normalmente esto le da una puntuación de 0 en las artes limítrofes asociadas a la tradición, o hace que un cierto conjunto de Habilidades Sobrenaturales sean Habilidades Favoritas (ver más adelante en este capítulo). También puede conceder una o más Virtudes. Para más detalles sobre lo que Abrir el Don logra, vea cada tradición limítrofe individual. Si el maestro no es totalmente competente en las Habilidades Sobrenaturales y Artes de la tradición, entonces la Apertura del Don será defectuosa (ver inserto)."
+    },
+    {
+     "p": "Si el aprendiz ya tiene Habilidades Sobrenaturales o Puntuaciones de Arte, éstas pueden perderse en el proceso de Apertura o puede no ser posible que su Don sea Abierto en absoluto. En este caso se calcula un Total de Apertura para el maestro y se compara con un Factor de Dificultad de Apertura. Consulte las tradiciones limítrofes individuales para obtener detalles sobre cómo se calcula con precisión el Total de apertura."
+    },
+    {
+     "p": "El Factor de Dificultad de Apertura es igual al doble de la suma de las puntuaciones de Habilidad Sobrenatural y Artes previas del aprendiz, con un +12 adicional si el Don del personaje ya ha sido Abierto por otra tradición (incluyendo la Orden de Hermes). Se tratará cada Habilidad Sobrenatural o Arte derivado de una Virtud Menor como si tuviera una puntuación de al menos 2, y se tratará cada derivado de una Virtud Mayor como si tuviera una puntuación de al menos 6."
+    },
+    {
+     "c": "Factor de dificultad de apertura:"
+    },
+    {
+     "p": "dos veces la habilidad sobrenatural del aprendiz + puntuaciones de arte (+ 12 si el Don ya está abierto)"
+    },
+    {
+     "p": "Si el Total de Apertura del maestro es menor que el Factor de Dificultad de Apertura, no le es posible Abrir el Don del aprendiz. Si el Total de Apertura del maestro es mayor o igual al Factor de Dificultad de Apertura entonces el Don del aprendiz es Abierto, sin embargo, a menos que el Total de Apertura exceda el doble del Factor de Dificultad de Apertura, el aprendiz pierde su Habilidad Sobrenatural y sus Puntuaciones de Artes existentes. Si se pierden sus puntuaciones de Habilidad Sobrenatural y Artes, también pierde todas las Virtudes (o Defectos) asociadas con ellas. Incluso si el maestro es capaz de Abrir el Don del aprendiz, la Apertura puede seguir siendo defectuosa como se describe en el inserto."
+    },
+    {
+     "p": "Un personaje cuyo Don ha sido Abierto debe restar al menos 15 de la calidad de la fuente cuando intente aprender una nueva Habilidad Sobrenatural, igual que para los Magos Herméticos. Si la suma de sus Habilidades y Artes es mayor, debe restar el total mayor."
+    },
+    {
+     "p": "Por ejemplo: Stefano, un Brujo Ilustrado , desea abrir el Don de una joven con el Don llamada Sarah. Sarah ya ha desarrollado la Habilidades Sobrenaturales Fascinación (2), y Sensibilidad a la magia (3) por si misma. Tanto Sarah como Stefano tienen el Don, así que Abrir el Don de Sarah es técnicamente posible. Sin embargo, como Sarah ya tiene Habilidades Sobrenaturales, el Total de Apertura debe ser calculado para ver si Stefano tiene éxito."
+    },
+    {
+     "p": "Para los Brujos Ilustrados el Total de Apertura se calcula a partir del Total de Laboratorio Succuro Magicam de Stefano, que es Succuro + Magicam + Inteligencia + Artes Liberales + aura. Para Stefano, esto es 2 + 6 + 4 + 5 = 17. Tomaremos el modificador de aura como cero."
+    },
+    {
+     "p": "El Factor de Dificultad con el que se compara depende de la suma de las puntuaciones de Habilidad Sobrenatural (y Arte) de Sarah. Fascinación es otorgada por una Virtud Mayor por lo que cuenta como si tuviera un nivel de al menos 6, Sensibilidad a la magia deriva de una Virtud Menor por lo que cuenta como si tuviera un nivel de al menos 2, pero como en realidad tiene un nivel de 3, cuenta como nivel 3. Esto significa que el Factor de Dificultad es (6 + 3) x 2 = 18."
+    },
+    {
+     "p": "Como el total de apertura de Stefano (17) no excede el Factor de Dificultad (18), no puede abrir el Don de Sarah."
+    },
+    {
+     "p": "¿Qué pasaría si Sarah no tuviera la habilidad de Sensibilidad a la magia? En este caso, el Factor de Dificultad sería 12 (basado sólo en Fascinación). El Total de Apertura de Stefano (17) bastaría para Abrir el Don de Sarah, pero como no es el doble del Factor de Dificultad, Sarah perdería su Habilidad de Fascinación."
+    },
+    {
+     "p": "¿Y si Sarah no tuviese la habilidad de Fascinación? El Factor de Dificultad sería 6 (basado en Sensibilidad a la magia solamente). El Total de Apertura de Stefano (17) bastaría para Abrir el Don de Sarah, y como es más del doble del Factor de Dificultad, Sarah mantendría su Habilidad de Sensibilidad a la Mágica, también."
+    },
+    {
+     "c": "Penalización social del Don"
+    },
+    {
+     "p": "El Don impone una pesada penalización social a un personaje cuando intenta interactuar socialmente con otros personajes (ver ArM5, página 75), incluyendo cuando interactúa con otros personajes con el Don. Los magos herméticos han superado esta dificultad gracias a la innovación de Parma Mágica; una de sus funciones es proteger a los magos del efecto social del Don de cada uno. Algunas tradiciones limítrofes que tienen miembros con el Don han encontrado otras formas de superar esta penalización social, mientras que otras tradiciones como las Brujas Rurales no han resuelto los problemas sociales del Don, y por consiguiente sus miembros con el Don sólo interactúan en grupos pequeños, facciosos y paranoicos."
+    },
+    {
+     "caja": "El límite de la resistencia mágica",
+     "p": [
+      "Ninguna tradición limítrofe tiene una resistencia general a la magia.",
+      "Esto obviamente no es un verdadero Límite de Magia, ya que claramente un mago Hermético tiene una resistencia mágica general de sus Puntuaciones de Artes (aumentada aún más por su Parma Mágica). Sin embargo, los teóricos Herméticos han notado que las tradiciones limítrofes están limitadas por este límite aparente. No está claro por qué es así, pero es innegablemente conveniente para la Orden de Hermes. De hecho, si una tradición limítrofe desarrollara un método para romper el Límite de la Resistencia Mágica, sus miembros serían eliminados despiadadamente por la Orden de Hermes. Esto se debe a que el conjunto de la Orden comprende plenamente que su hegemonía sobre las tradiciones limítrofes se basa en la capacidad de los magos para resistir los efectos mágicos de los hechiceros limítrofes, y la correspondiente incapacidad de los hechiceros limítrofes para resistir la magia de los magos. Quizás la eficacia histórica de la Orden de Hermes en la identificación y destrucción de tales desafíos a su poder es suficiente para explicar el aparente Límite de la Resistencia Mágica."
+     ]
+    },
+    {
+     "h": "Los límites de la magia"
+    },
+    {
+     "p": "Los límites de la magia son teorías herméticas que describen los límites de la magia hermética, aunque algunos teóricos herméticos creen que algunos de los límites son meros errores en la teoría de Bonisagus. Los límites de la magia se describen en detalle en ArM5 (página 128)."
+    },
+    {
+     "p": "La Magia limítrofe también está normalmente ligada a los Límites de la Magia, lo que añade credibilidad a las teorías del Bonisagus, aunque un hechicero limítrofe podría no concebir sus limitaciones precisamente de la misma manera sistemática que lo hacen los magos. A pesar de esto, los teóricos herméticos han notado que hay partes y trozos extraños de algunas tradiciones limítrofes que parecen romper los Límites de la Magia. El descubrimiento de estas rarezas es muy emocionante para la Orden de Hermes, ya que indica posibles errores (y correcciones) en la teoría de Bonisagus."
+    },
+    {
+     "p": "Se recomienda que las tradiciones ideadas por la compañía no rompan más que uno de los Límites Menores de la Magia y no rompan los Límites Mayores de la Magia en absoluto. Las Tradiciones limítrofes tampoco deben romper el nuevo Límite de la Resistencia mágica (ver recuadro), a menos que la compañía quiera que la persecución extremadamente perjudicial de la tradición limítrofe forme una parte significativa de la saga."
+    },
+    {
+     "caja": "Mecánica de Artes Difíciles",
+     "p": [
+      "Las Artes Difíciles son necesarias para evitar que las tradiciones de hechiceros limítrofes puedan fácilmente generar altas puntuaciones de Penetración para eludir la Resistencia Mágica de los Magos Herméticos. La compañía debe tener esto en cuenta al desarrollar sus propias tradiciones. Una buena pauta para el equilibrio del juego es que si una combinación de artes limítrofes puede afectar a los magos, entonces al menos una debe ser un Arte Difícil."
+     ]
+    },
+    {
+     "h": "Artes limítrofes y Habilidades Sobrenaturales"
+    },
+    {
+     "p": "Algunas tradiciones limítrofes producen efectos a través de combinaciones de Artes de una manera similar a como se producen efectos Herméticos a través de combinaciones de Artes de Técnicas y Formas. Otras tradiciones limítrofes producen efectos a través de Habilidades Sobrenaturales. Finalmente, algunas tradiciones utilizan tanto las Artes como las Habilidades Sobrenaturales (aunque para efectos separados)."
+    },
+    {
+     "p": "Las Artes limítrofes no son normalmente compatibles con las Artes Herméticas (o con las artes limítrofes de otras tradiciones), por lo que si un personaje aprende de alguna manera las Artes de varias tradiciones, puede que no se combinen para producir efectos exóticos. Sin embargo, esta podría ser una vía fructífera para los proyectos de investigación sobre integración (véase más adelante)."
+    },
+    {
+     "c": "Artes Difíciles"
+    },
+    {
+     "p": "Algunas tradiciones limítrofes están subdesarrolladas, o tienen deficiencias teóricas, por lo que a los hechiceros limítrofes les resulta difícil mejorar algunas (o incluso todas) sus artes limítrofes. Otras artes limítrofes son difíciles de mejorar porque abarcan efectos muy amplios y dispares. En cualquier caso, tales Artes son señaladas como Artes Difíciles en su descripción. Esto significa que al generar un personaje, las puntuaciones en estas Artes Difíciles se compran como si fueran Habilidades (cuesta 5 puntos de experiencia para una puntuación de 1, 15 puntos de experiencia para una puntuación de 2, etc.). Un Arte Difícil también utiliza la Tabla de Avance de Habilidades (ArM5, página 62) cuando el personaje estudia o de otra manera gana puntos de experiencia durante el juego. Esta es la única diferencia entre un Arte Difícil y un Arte normal: el Arte Difícil se puede mejorar a través del estudio de vis (si esta es una posibilidad para la tradición limítrofe), se ve afectado normalmente por las Virtudes que afectan a las Artes (como los Foci Mágicos), y no se ve afectado por las Virtudes que afectan a las Habilidades."
+    },
+    {
+     "p": "La investigación original (ya sea por hechiceros limítrofes o por aliados herméticos colaboradores) podría mejorar una tradición limítrofe y convertir algunas de sus Artes Difíciles en Artes normales. Esto debería ser al menos tan difícil como un avance hermético, y puede no ser posible en absoluto para algunas tradiciones teóricamente inexpertas. Muchos magos desaprueban esta investigación, ya que podría reducir la posición dominante de la Orden de Hermes sobre los hechiceros limítrofes."
+    },
+    {
+     "c": "Habilidades Aceleradas"
+    },
+    {
+     "p": "Las Habilidades Aceleradas son la contraparte de las Artes Difíciles, introducidas en Houses of Hermes: Societates. Avanzan como lo hacen las Artes, costando un punto de experiencia por una puntuación de 1, y su nivel no está limitado en la creación de personajes, pero son tratadas como Habilidades en todos los demás aspectos."
+    },
+    {
+     "c": "Habilidades Favoritas"
+    },
+    {
+     "p": "Algunas tradiciones tienen un conjunto de Habilidades Sobrenaturales Favoritas. Los personajes con el Don que pertenecen a estas tradiciones no tienen que restar el total de sus puntuaciones de Habilidades Sobrenaturales de la calidad de la fuente para aprender otras Habilidades Favoritas de esa tradición. Normalmente, el personaje tiene que someterse a algún tipo de ritual -Abrir el Don- antes de obtener este beneficio de la tradición. Las Habilidades Favoritas no tienen ningún significado para los personajes sin el Don, ya que no pueden aprender Habilidades Sobrenaturales en absoluto. Los personajes con Habilidades Favoritas deben restar el total de todas sus Habilidades Sobrenaturales, incluyendo las Habilidades Favoritas, de la calidad de la fuente cuando aprenden Habilidades Sobrenaturales que no son Favoritas."
+    },
+    {
+     "h": "Defensas mágicas"
+    },
+    {
+     "p": "Como se mencionó anteriormente, ningún hechicero limítrofes puede resistirse a la magia, pero algunos tienen defensas mágicas limitadas que reducen el efecto de la magia."
+    },
+    {
+     "p": "Las defensas mágicas aplican un bono numérico a los hechiceros limítrofes, o una penalización a un lanzador atacante, en un área de la especialidad de los hechiceros limítrofes. Si la especialidad es un Arte limítrofe, el bono es igual a la puntuación del hechicero limítrofe en el arte dividida por 5 (redondeada hacia arriba). Si la especialidad es una Habilidad Sobrenatural, entonces el bono es igual a la Puntuación en la Habilidad del hechicero limítrofe. Las Artes Difíciles son tratadas como Artes, por lo que para ellas la bonificación es igual a la Puntuación dividida entre 5 (redondeada al alza), y las Habilidades Aceleradas son tratadas como Habilidades."
+    },
+    {
+     "p": "Bono de Defensa Mágica: Arte dividido por 5 (redondeado al alza) o Puntuación de Habilidad."
+    },
+    {
+     "p": "Las defensas mágicas normalmente sólo ayudan a los hechiceros limítrofes, y cualquier compañero no se ve afectado. Así que si el hechicero limítrofe es parte de un Grupo o un Objetivo grande, entonces el efecto mágico puede ser reducido para él, pero cualquier otro dentro del alcance se ve afectado normalmente."
+    },
+    {
+     "p": "Las defensas mágicas no son acumulativas. Por lo tanto, si un hechicero limítrofe tiene varias defensas posibles contra un efecto, se utilizará sólo la mejor defensa disponible. Si la compañía tiene dudas sobre qué defensa es la \"mejor\", entonces el Director de Juego decidirá."
+    },
+    {
+     "p": "Las defensas mágicas no son opcionales ni están bajo el control del hechicero limítrofe, y funcionan incluso si está inconsciente. Hay que tener en cuenta que esto significa que las defensas mágicas también se aplican a los efectos amistosos."
+    },
+    {
+     "p": "Las defensas mágicas no se aplican a los efectos que tienen un alcance personal."
+    },
+    {
+     "p": "Cada Arte limítrofe o Habilidad Sobrenatural otorga a los hechiceros limítrofes un máximo de una defensa, aunque algunas tradiciones limítrofes no ganan ninguna defensa. Por ejemplo, la Habilidad de Maldición de una Bruja Rural le da a la bruja una defensa de Expiración acelerada contra los efectos que la atacan con un Alcance de Conexión Arcana, y su Habilidad de Curación le da una defensa de Fortaleza Mágica contra los efectos con la Forma Corpus. Por otro lado, las runas del vitkir no les otorgan ninguna defensa, a menos que realmente usen hechizos."
+    },
+    {
+     "p": "Hay que señalar que es el entrenamiento de la tradición lo que otorga estas defensas, por lo que un personaje no entrenado con las Virtudes sobrenaturales apropiadas para uno o más de los poderes de una tradición limítrofe normalmente no adquiriría las defensas asociadas."
+    },
+    {
+     "p": "A continuación se enumeran algunas defensas mágicas, aunque una tradición en particular puede no tener acceso a ninguna, a algunas o todas estas opciones:"
+    },
+    {
+     "c": "Expiración acelerada"
+    },
+    {
+     "p": "Los hechizos lanzados sobre el hechicero limítrofe, en su área de especialidad, expiran inesperadamente rápido. Los hechizos de Duración Diámetro expiran un número de asaltos antes igual al Bono de Defensa Mágica del hechicero limítrofe, pero duran al menos un asalto. Los períodos de Duración Solar expiran varias horas antes de tiempo, pero duran por lo menos un Diámetro. Los períodos de Duración Lunar expiran varios días antes de tiempo, pero duran por lo menos Solar. Los períodos de duración Anual expiran varias semanas antes de lo previsto, pero duran al menos hasta Lunar. Los hechizos con Duración Momentáneo, Concentración o Anillo no se ven afectados. Si otros personajes se ven afectados por el mismo hechizo, el hechizo mantiene su duración habitual en ellos"
+    },
+    {
+     "c": "Fortuna alácrita"
+    },
+    {
+     "p": "El hechicero limítrofe añade su Bono de Defensa Mágica a su Total de Defensa cuando los hechizos le apuntan a él."
+    },
+    {
+     "c": "Magias de confusión"
+    },
+    {
+     "p": "Añade el Bono de Defensa Mágica del hechicero limítrofe al Factor de Dificultad de las tiradas de Concentración realizadas por los lanzadores de efectos con Duración Concentración que tienen como objetivo al hechicero limítrofe, y que se encuentran en un área de la especialidad del hechicero limítrofe. Se debe tener en cuenta que si el hechicero limítrofe es parte de un efecto de Grupo o de Objetivo grande, el lanzador sólo hace una tirada de Concentración. Si hay varios hechiceros limítrofes con defensas de Magias de Confusión en el Grupo, entonces sólo el mejor Bono de Defensa Mágica se usa para modificar el Factor de Dificultad de la tirada de Concentración. Este es un caso en el que el efecto de las Defensas Mágicas del hechicero limítrofe puede beneficiar indirectamente a otros personajes."
+    },
+    {
+     "c": "Objeto inamovible"
+    },
+    {
+     "p": "Si el hechicero limítrofe es afectado por un efecto en su área de especialidad que lo controla física o mentalmente (usualmente un efecto Rego), entonces se hace una tirada para que el hechicero limítrofe resista el efecto, en cada asalto, de Fuerza + Bono de Defensa Mágica - Magnitud del Efecto + dado simple contra un Factor de Dificultad de 9. Si el efecto todavía está activo en el siguiente asalto, es aún afectado por el mismo, pero se hace otra tirada para que el hechicero limítrofe resista a ese efecto. Esta defensa podría ser desastrosa si el hechicero limítrofe se resiste a un efecto amistoso que le permita volar, por ejemplo."
+    },
+    {
+     "c": "Fortaleza mágica"
+    },
+    {
+     "p": "Si el hechicero limítrofe es afectado por un efecto en su área de especialidad que causa daño, entonces recibe un Bono de Defensa Mágica a su Total de Aguante."
+    },
+    {
+     "c": "Fuerza de la forma"
+    },
+    {
+     "p": "Si el hechicero limítrofe es afectado por un efecto en su área de especialidad que cambia su forma (usualmente un efecto Muto), entonces puede hacer una tirada de Vitalidad + Bono de Defensa Mágica + dado simple contra un Factor de Dificultad de 9 para volver a su forma natural. La habilidad Bestia Interior Bjornaer otorga una defensa similar que ha sido retenida de la tradición prehermética de la Casa."
+    },
+    {
+     "h": "Informidad"
+    },
+    {
+     "p": "Un hechicero limítrofe, como la mayoría de los personajes, acumula Puntos de Informidad que contribuyen a su Puntuación de Informidad. Los hechiceros limítrofes ganan Puntos de Informidad a través de los métodos habituales (ver ArM5, página 248), pero como los hechiceros limítrofes obtienen su poder del Reino Mágico, no acumulan Puntos de Informidad por vivir en un aura mágica fuerte."
+    },
+    {
+     "p": "La respuesta de cada tradición mágica a la Informidad es única. El Crepúsculo de los Magi es la respuesta de la Orden de Hermes, y ninguna tradición limítrofe tiene esta respuesta particular. Normalmente, los hechiceros limítrofes sin el Don reaccionan de manera similar a los personajes mundanos, ganando defectos y virtudes (ver ArM5, página 250), pero los hechiceros limítrofes reaccionan de manera única e impredecible (ver capítulos individuales)."
+    },
+    {
+     "h": "Vis"
+    },
+    {
+     "p": "Algunas tradiciones limítrofes usan la vis como se describe en los capítulos de esa tradición. Por supuesto, estos hechiceros limítrofes podrían usar una palabra diferente para describir la vis o sólo reconocer vis de Formas específicas. Sin embargo, esto nos lleva a una pregunta importante: ¿cómo detectan los hechiceros limítrofes la vis?"
+    },
+    {
+     "c": "Sensibilidad a la magia"
+    },
+    {
+     "p": "Cualquier personaje con la habilidad sobrenatural Sensibilidad a la magia (ArM5, página 108) puede detectar si un objeto contiene vis; hacer una tirada de Percepción + Sensibilidad a la magia contra un Factor de Dificultad de (12 - el número de peones de vis contenidos en el objeto). Algunas tradiciones limítrofes tienen métodos sobrenaturales alternativos de detección de vis; por ejemplo, las Brujas Rurales pueden recurrir a Zahorí (ver Capítulo 3: Brujas Rurales)."
+    },
+    {
+     "c": "Percepción no sobrenatural"
+    },
+    {
+     "p": "Si el personaje no tiene medios sobrenaturales para detectar vis, entonces puede que todavía tenga una comprensión de los tipos de objetos que pueden contener vis. Si al personaje se le presenta una serie de objetos que pueden contener vis (por ejemplo, está buscando el laboratorio de un magos), hará una tirada de Percepción + Conocimiento Mágico o Teoría de (Magia limítrofe) o contra un Factor de Dificultad de 12. Si la tirada tiene éxito, el personaje habrá identificado con éxito qué objetos tienen más probabilidades de tener vis, pero no se sabe si los objetos realmente contienen vis o no hasta que intente usar la vis."
+    },
+    {
+     "c": "Inteligencia no sobrenatural"
+    },
+    {
+     "p": "Alternativamente, un personaje puede usar su comprensión de la magia para predecir dónde se puede encontrar vis. En este caso, hará una tirada para el personaje de Inteligencia + Teoría de (Magia limítrofe) o Conocimiento Mágico contra un Factor de Dificultad de 15. Si esta tirada tiene éxito, el personaje se habrá dado cuenta de que, por ejemplo, es probable que el primer fruto de la estación contenga vis. Sin embargo, en realidad, encontrar la primera fruta es un proceso de prueba y error para el personaje y puede ser una aventura significativa en sí misma. Ver Alianzas (página 97) para ejemplos de los tipos de objetos y lugares que el personaje podría suponer que contienen vis."
+    }
+   ]
+  },
+  {
+   "id": "a-personajes",
+   "n": "Personajes limítrofes",
+   "pags": "13-19",
+   "pdf": 13,
+   "bloques": [
+    {
+     "h": "Creación de Personajes limítrofes"
+    },
+    {
+     "p": "Los capítulos de este libro describen cómo generar personajes pertenecientes a tradiciones limítrofes específicas. Las siguientes reglas proporcionan un marco general para la mecánica del juego."
+    },
+    {
+     "h": "¿Magi, Compañeros o Grogs?"
+    },
+    {
+     "p": "Las opciones para crear personajes hechiceros limítrofes son:"
+    },
+    {
+     "c": "Como con un compañero con el Don"
+    },
+    {
+     "p": "El personaje es creado como un compañero con el Don, con la virtud gratuita del Don. Tal personaje puede tener hasta 10 puntos de virtudes y defectos que las equilibren - algunas de los cuales pueden afectar su habilidad para usar sus poderes sobrenaturales, o conceder acceso a poderes adicionales dentro de la tradición. Usualmente un personaje con el Don tiene acceso a una sola Habilidad Sobrenatural gratuita, pero puede aprender otras (ver ArM5, página 248). Las Habilidades Sobrenaturales Extra que han sido aprendidas de esta manera son representadas en la generación del personaje por las Virtudes Sobrenaturales. Sin embargo, la mayoría de las tradiciones, a través de Abrir el Don, permiten, en cambio, que hechiceros limítrofes con el Don tengan acceso \" gratuito \" a toda una serie de poderes, Habilidades, y/o artes limítrofes. Este beneficio de la pertenencia a la tradición está representado por un estatus social gratuito (similar al de Magus hermético). Vea cada capítulo de la tradición para detalles sobre qué poderes permite la membresía de la tradición para los personajes con el Don."
+    },
+    {
+     "c": "Como un compañero sin el Don"
+    },
+    {
+     "p": "El personaje es creado como un personaje compañero sin el Don con una serie de Virtudes y Defectos que le otorgan acceso a poderes particulares, Habilidades, y/o Artes limítrofes de su tradición. Un personaje compañero sin el Don puede tener hasta 10 puntos de virtudes y defectos que las equilibren. Aunque tenga un estatus social que represente su pertenencia a la tradición limítrofe, un hechicero limítrofe sin el Don no tiene ningún Don para ser abierto y por lo tanto no tiene libre acceso a los poderes de su tradición. Esto típicamente significa que los hechiceros limítrofes sin el Don son menos poderosos, especialmente si la tradición abarca más de 10 puntos de Virtudes."
+    },
+    {
+     "c": "Como un Compañero Mítico"
+    },
+    {
+     "p": "Un personaje mucho más poderoso sin el Don puede ser creado como un personaje Compañero Mítico. Si el personaje es un Compañero Mítico, se le debe asignar la Virtud de Estatus de Compañero Mítico (algunas tradiciones tienen versiones especiales de esta Virtud). Puedes elegir hasta diez puntos de Defectos para el personaje, y cada punto de Defecto se equilibra con dos puntos de Virtudes. El personaje también recibe una Virtud Menor extra sin coste alguno. Esto significa que el personaje del Compañero Mítico tiene un máximo de 21 puntos de Virtudes. La Virtud Menor extra que recibe el personaje puede ser especificada por la tradición, y la descripción de la tradición también puede especificar un conjunto de Puntuaciones de Habilidades mínimas para un personaje de Compañero Mítico."
+    },
+    {
+     "c": "Como un Grog"
+    },
+    {
+     "p": "Finalmente, un hechicero limítrofe menor sin el Don, podría ser creado como un personaje grog que tiene hasta tres Virtudes Menores para representar sus poderes."
+    },
+    {
+     "c": "Problemas"
+    },
+    {
+     "p": "Por supuesto, debes obedecer las reglas normales para la combinación y tipos de Virtudes y Defectos que se pueden asignar a los diferentes tipos de personajes a la hora de diseñar un personaje hechicero limítrofe (ver ArM5, página 58). En particular, ten en cuenta que sólo a los personajes compañeros con el Don se les pueden asignar virtudes y defectos herméticos."
+    },
+    {
+     "p": "En los capítulos de este libro se han utilizado todas estas estrategias, aunque las tradiciones individuales normalmente sólo pueden abarcar una o dos opciones. En general, los hechiceros limítrofes que son compañeros con el Don son los más poderosos y representan lo que la Orden de Hermes consideraría como verdaderos hechiceros limítrofes. Los hechiceros limítrofes sin el Don son menos poderosos, y si no tienen las virtudes requeridas pueden no tener acceso a todos los poderes de la tradición."
+    },
+    {
+     "p": "En cuanto a la asignación de personajes a los jugadores, tu compañía puede considerar que los personajes con el Don y los personajes Compañeros Míticos son equivalentes a los magos, y que los personajes Compañero sin el Don son equivalentes a otros personajes Compañeros. Sin embargo, incluso los personajes hechiceros limítrofes con el Don no son tan poderosos como los magos, por lo que si un jugador desea interpretar un personaje de este tipo debe entenderlo. Por otro lado, si la compañía está jugando en el estilo de múltiples personajes, y todo el mundo está contento con la situación, no hay nada malo en que un jugador tenga un compañero hechicero limítrofe con el Don en lugar de un compañero normal."
+    },
+    {
+     "h": "Virtudes y defectos limítrofes comunes"
+    },
+    {
+     "p": "Las siguientes son virtudes y defectos comunes de los hechiceros limítrofes:"
+    },
+    {
+     "c": "Virtudes y defectos"
+    },
+    {
+     "p": "HERMÉTICOS"
+    },
+    {
+     "p": "A un hechicero limítrofe que tenga el Don se le pueden asignar (como a cualquier personaje con el Don; ArM5 página 59) Virtudes y defectos herméticos durante la generación del personaje. Algunos tienen poco sentido ser asignados a algunos hechiceros limítrofes, por lo que se debe consultar al Director de Juego. Por ejemplo, una Afinidad con un Arte no suele ser adecuada si la tradición limítrofe no tiene artes limítrofes. Las tradiciones en este libro indican qué Virtudes y Defectos Herméticos son adecuados para estas tradiciones limítrofes. En algunos casos, las versiones de las Virtudes herméticas están disponibles como Virtudes sobrenaturales para los miembros sin el Don de una tradición. Un personaje sin el Don sólo puede tomar un defecto sobrenatural de este tipo si tiene una virtud que estará limitada por él. Además, la compañía puede considerar si un defecto que es mayor para un practicante con el Don sigue siendo mayor cuando se aplica a alguien con un pequeño subconjunto de esos poderes."
+    },
+    {
+     "c": "Estatus social gratuito: (Hechicero limítrofe)"
+    },
+    {
+     "p": "El personaje es miembro de una tradición limítrofe. Cada tradición limítrofe tiene una versión diferente de este estatus social (Alquimista, Bruja Rural, Vitkir, etc.). Si el personaje tiene el Don, éste ha sido Abierto por su tradición, lo que le da acceso a las Habilidades Sobrenaturales o Artes de la tradición. Si el personaje no tiene el Don debe tener las Virtudes requeridas para acceder a las Habilidades Sobrenaturales y Artes de la tradición, pero aún así obtiene los beneficios sociales de la tradición. Este Estatus social puede ser compatible con otros Estatus sociales, y con Rico y Pobre; ver cada tradición limítrofe para más detalles."
+    },
+    {
+     "c": "Virtud sobrenatural menor: Defensas mágicas mayores"
+    },
+    {
+     "p": "El hechicero limítrofe es inusualmente difícil de afectar con magia; duplica sus Bonos de Defensa Mágica. Esto sólo es útil para un hechicero limítrofe cuya tradición incluye Defensas Mágicas. Si el hechicero limítrofe adquiere una Resistencia mágica (aprende Parma Mágica, por ejemplo), no se ve afectado por esta Virtud."
+    },
+    {
+     "c": "Defecto de la historia principal: Hechicero"
+    },
+    {
+     "p": "CONOCIDO"
+    },
+    {
+     "p": "El personaje es conocido por muchos en la Orden de Hermes por ser un hechicero limítrofe. La ubicación aproximada de su casa es bien conocida, como también lo es algo de sus capacidades. El hechicero limítrofe es vigilado cuidadosamente por la Orden, y si comienza a demostrar gran poder puede ser requerido a \"Unirse o Morir\". Este defecto de historia sólo es realmente adecuado para un personaje con el Don o un personaje Compañero Mítico."
+    },
+    {
+     "c": "Defecto de la historia mayor: Pagano"
+    },
+    {
+     "p": "Algunos hechiceros limítrofes son paganos; no siguen las enseñanzas de la iglesia y nunca han sido bautizados. Esto molesta a los que tienen autoridad en la Europa Mítica y asusta a la gente común que se entera de ello. El personaje no observa las fiestas cristianas y evita a los eclesiásticos y el Dominio. El personaje no puede fingir que está de acuerdo con la sociedad, ya que cree que esto desagradaría a sus dioses y provocaría su ira - podría sufrir consecuencias sobrenaturales si toma la Comunión o si parece adorar a otros dioses que no son los suyos. El personaje puede estar en lo cierto en esta creencia. El personaje puede comenzar con Conocimiento Mágico o Cultura Feérica dependiendo de las especificidades de su fe. Hay que tener en cuenta que este defecto sólo se debe tomar para el personaje si la compañía desea contar historias significativas sobre la religión pagana del personaje. Este defecto no es apropiado para un personaje que es un pagano \"no practicante\"."
+    },
+    {
+     "c": "Defecto sobrenatural menor: Sin defensas mágicas"
+    },
+    {
+     "p": "Hay algo defectuoso en la forma en que se desarrollaron las Habilidades sobrenaturales y las Artes del hechicero limítrofe. No tiene Bonos de Defensa Mágica. Esto sólo es apropiado si la tradición limítrofe tiene defensas mágicas. Este podría ser un defecto adecuado para un hechicero limítrofe con el Don cuyo ritual de Apertura del Don fue defectuoso."
+    },
+    {
+     "caja": "Iniciaciones sin el Don",
+     "p": [
+      "Por lo general, sólo se puede iniciar a los personajes con el Don. Sin embargo, algunas tradiciones limítrofes pueden Iniciar a los personajes sin el Don. Estas Iniciaciones siguen todas las reglas usuales excepto:",
+      "• Las iniciaciones que afectan a personajes sin el Don deben incluir una Ordalía (es decir, el personaje debe ganar un Defecto o perder una Virtud).",
+      "• Los personajes sin el Don no pueden beneficiarse de las ordalías que sufrieron en las iniciaciones anteriores.",
+      "• Un personaje sin el Don no puede actuar como Mistagogo a menos que conozca el poder que la Iniciación desarrolla - esto significa que no puede Iniciarse a sí mismo."
+     ]
+    },
+    {
+     "h": "Habilidades limítrofes comunes"
+    },
+    {
+     "p": "Las habilidades comunes de los hechiceros limítrofes son:"
+    },
+    {
+     "c": "Habilidades Arcanas"
+    },
+    {
+     "p": "La Virtud de Estatus social (Hechicero limítrofe) que representa la tradición del hechicero limítrofe le da acceso a al menos las Habilidades Arcanas Precisión, Conocimiento Mágico y Penetración. Muchas tradiciones limítrofes también tienen una Habilidad Arcana análoga a la Habilidad Teoría Mágica de la Orden de Hermes."
+    },
+    {
+     "c": "Teoría (Magia limítrofe)"
+    },
+    {
+     "p": "Esta Habilidad Arcana se ocupa de los detalles técnicos de cómo una tradición limítrofe en particular practica su magia. Es posible que algunas tradiciones técnicamente inexpertas no tengan practicantes con esta Habilidad, lo que significa que es probable que la tradición sea pobre innovando, creando nuevos efectos, y enseñando. Especialidades: actividades particulares."
+    },
+    {
+     "c": "Conocimiento de (Organización)"
+    },
+    {
+     "p": "Existe una Habilidad general de Conocimiento de (Organización) para cada tradición limítrofe. Esto incluye el conocimiento de las leyendas, la historia, la estructura y los objetivos de la tradición. Algunas tradiciones usan esta Habilidad en las iniciaciones. Un personaje no necesita ser miembro de la tradición para tener esta habilidad. Hay que tener en cuenta que no se trata de una nueva habilidad (véase ArM5, página 104). Especialidades: personalidades, historia, política."
+    },
+    {
+     "h": "Adquisición de poderes de Hechicero"
+    },
+    {
+     "p": "Hay varias maneras de obtener poderes:"
+    },
+    {
+     "c": "Poderes heredados y"
+    },
+    {
+     "p": "APRENDIDOS"
+    },
+    {
+     "p": "Algunos poderes son hereditarios. Esto no significa que los padres de un personaje hayan tenido estos poderes, sino que el personaje nació con una o más Virtudes Sobrenaturales que le permiten acceder a los poderes de una tradición limítrofe. Usualmente este derecho de nacimiento no es en sí mismo suficiente para ser miembro de la tradición; el personaje también debe ser descubierto y entrenado para utilizar sus talentos por un miembro existente de la tradición. En este sentido, un personaje con el Don puede ser considerado como un personaje con una herencia especialmente importante. Tiene la capacidad de desarrollar los poderes de cualquier tradición, si recibe la formación adecuada."
+    },
+    {
+     "p": "Se aprenden otros poderes, y el personaje debe adquirir las Virtudes Sobrenaturales necesarias para la tradición a través de algún tipo de enseñanza, generalmente a través de iniciaciones o una especie de Apertura del Don si el personaje tiene el Don."
+    },
+    {
+     "p": "Cuando estás desarrollando tu personaje debes decidir cómo ha desarrollado los poderes necesarios para su tradición. ¿Nació con poder o aprendió? Si aprendió los poderes a través de las iniciaciones, puede tener defectos que fueron infligidos como ordalías. Si nació con poder, ¿cómo lo encontró su tradición? Si aprendió, ¿por qué le enseñó su maestro? Por supuesto, un personaje individual puede tener algunos poderes heredados y otros aprendidos, y los capítulos de este libro ofrecen algunas sugerencias (y restricciones) sobre cómo y por qué los personajes pueden llegar a ser miembros de cada tradición limítrofe."
+    },
+    {
+     "c": "Durante la generación del"
+    },
+    {
+     "p": "PERSONAJE"
+    },
+    {
+     "p": "Si tu personaje es un compañero con el Don, una vez abierto su Don tendrá acceso a algunos (o todos) los poderes de la tradición, y podrás gastar puntos de experiencia en las Artes o Puntuaciones de Habilidades asociadas a éstas durante la generación del personaje. Las descripciones individuales de cada capítulo especifican para cada tradición a qué Artes o Habilidades pueden acceder los personajes con el Don, y a partir de qué edad y bajo qué condiciones comienza este acceso."
+    },
+    {
+     "p": "Si tu personaje es un hechicero limítrofe sin el Don , sólo puedes gastar puntos de experiencia en aquellas Habilidades Sobrenaturales y/o artes limítrofes para las que tenga las Virtudes correspondientes; algunas pueden ser heredadas, y otras pueden haberle sido enseñadas durante los años cubiertos por la generación del personaje. Por ejemplo, si tu personaje es una Bruja Rural sin el Don , sólo puedes comprar una puntuación en la Habilidad Sobrenatural de Vuelo si tiene la Virtud sobrenatural menor de Vuelo."
+    },
+    {
+     "c": "Durante el juego"
+    },
+    {
+     "p": "Durante el juego, un personaje hechicero limítrofe puede aprender Habilidades y Artes en las formas normales (a menos que su tradición imponga restricciones sociales adicionales sobre cómo sus poderes sobrenaturales pueden ser aprendidos y mejorados). Normalmente esto significa que tu personaje puede mejorar sus Habilidades Sobrenaturales y Artes existentes, pero no puede aprender otras nuevas a menos que de alguna manera adquiera Virtudes que le permitan hacerlo (típicamente a través de algún tipo de iniciación; ver más abajo). Los personajes compañeros con el Don usualmente tienen el mismo acceso amplio que tuvieron durante la generación de personajes, aunque las Puntuaciones en Artes y Habilidades existentes pueden dificultar las cosas para ellos."
+    },
+    {
+     "c": "Iniciaciones"
+    },
+    {
+     "p": "Algunas tradiciones limítrofes enseñan algunos de sus poderes a través de ritos de iniciación. Estos son similares a los ritos de iniciación de los cultos herméticos mistéricos; las reglas completas de estos se encuentran en Houses of Hermes: Mystery Cults y The Mysteries Revised Edition."
+    },
+    {
+     "p": "El procedimiento general para la iniciación en una tradición limítrofe es que un miembro de la tradición limítrofe (el Mistagogo) dirige al personaje (el Iniciado) en una tarea o serie de tareas que tienen un significado místico para la tradición, y que usualmente ocupan por lo menos una estación de tiempo. Al completar la(s) tarea(s) se calcula un Total de Iniciación y se compara con un Factor de Dificultad. Si se excede el Factor de Dificultad, entonces la Iniciación es un éxito y el Iniciado gana un nuevo poder (usualmente representado por una Virtud). Si el Mistagogo no conoce personalmente el poder, entonces el Factor de Dificultad se incrementa en 3 (si el poder es una Virtud Menor), o en 9 (si el poder es una Virtud Mayor). Este es el caso más frecuente si el personaje está actuando como su propio Mistagogo y tratando de Iniciarse a sí mismo. Algunas tradiciones limítrofes carecen de la capacidad para que los personajes puedan Iniciarse a sí mismos -aunque los fundadores de la tradición pueden haber sabido cómo hacerlo."
+    },
+    {
+     "p": "La secuencia de tareas requeridas para la Iniciación - que puede incluir misiones, la obtención de Defectos (Ordalías), y el gasto de tiempo en actividades místicamente significativas - se conoce como el Guión de Iniciación. Cada rito de iniciación tiene un Guión específico, y el Guión tiene un Bono de Guión asociado que depende de las tareas exactas involucradas. El Bono de Guión se añade al Total de Iniciación. Aunque se le llama Guión de Iniciación, el Guión para una Iniciación Limítrofe no es necesariamente un documento escrito; puede ser una lista memorizada de instrucciones conocidas por el Mistagogo. Si el Guión está escrito, se trata como un Texto de Laboratorio de nivel igual al Bono de Guión, y puede ser usado por un mago como fuente de Aprehensión en la tradición (ver más adelante)."
+    },
+    {
+     "p": "Vea cada tradición limítrofe para ver a qué ritos y Guiones de Iniciación pueden acceder esas tradiciones, cómo cada tradición genera un Total de Iniciación, y con qué Factor de Dificultad se debe comparar el total. Las tradiciones limítrofes son a menudo mucho menos flexibles que la magia hermética y por lo tanto los Mistagogos limítrofes pueden no ser capaces de variar los Guiones de Iniciación o iniciar Virtudes diferentes. Sin embargo, si la compañía desea variar una Iniciación limítrofe, se pueden utilizar como guía las reglas estándar de los cultos mistéricos herméticos."
+    },
+    {
+     "caja": "El proceso de integración",
+     "p": [
+      "1. Encuentra una fuente de información sobre la tradición de Magia limítrofe, como textos de hechizos, objetos, laboratorios capturados, libros o similares. Esto típicamente involucra una búsqueda o aventura de algún tipo.",
+      "2. Investiga la fuente para obtener Aprehensión; esto lleva típicamente dos o tres estaciones.",
+      "3. Inventa un hechizo o dispositivo mágico que incorpore la Aprehensión. Debes experimentar mientras haces esto. Si consigues inventar el hechizo, ganarás un número de puntos de avance igual a la magnitud del hechizo o dispositivo. La invención puede romper los límites herméticos, pero si es así, no puede ser inventada por otro personaje sin un Texto de Laboratorio, y no puede ser variada de ninguna manera.",
+      "4. Continúa investigando, ganando más puntos de avance, hasta que iguales o superes el umbral.",
+      "5. Disfruta de la gloria de haber mejorado la Teoría Hermética; o bien, prepárate para las consecuencias políticas de tu imprudencia."
+     ]
+    },
+    {
+     "h": "Integración de la magia limítrofe"
+    },
+    {
+     "p": "Algunos magos herméticos, en particular los Buscadores Bonisagus, rastrean ansiosamente rumores de tradiciones limítrofes para poder ganar Aprehensiones en Teoría Mágica. Esto se debe a que algunas tradiciones limítrofes logran efectos inusuales que podrían, con considerable dificultad, ser integrados en la teoría hermética de la magia, y por lo tanto duplicados por los magos herméticos. Un nuevo efecto podría incluso romper un límite de magia, y sería mucho el prestigio que acumularía el Buscador responsable de extender el poder de la magia hermética de esta manera."
+    },
+    {
+     "c": "El Avance"
+    },
+    {
+     "p": "Un mago ambicioso puede intentar incorporar los efectos de una tradición de Magia limítrofe en la teoría hermética y lograr un gran avance en la teoría hermética a través de la investigación y la experimentación. Cualquier mago puede, en cualquier momento, intentar un avance; no se requiere un mínimo de Artes o Puntuaciones de Habilidades. Para integrar con éxito la magia de una tradición limítrofe en la teoría hermética, el personaje debe acumular un número de puntos de avance determinados por el tipo de avance que el mago está intentando."
+    },
+    {
+     "p": "Cada capítulo de Magia limítrofe detalla el número de puntos de avance necesarios para integrar partes específicas de cada tradición limítrofe en la Teoría Hermética, y no hay un solo avance que abarque todos los poderes de una sola tradición. Estos ejemplos son un buen modelo a seguir por la compañía a la hora de idear los avances que puedan resultar de un mago que integre sus propias tradiciones limítrofes."
+    },
+    {
+     "p": "Hay tres tipos de avances: Menor, Mayor y Hermético, y se recomienda que el Director de Juego varíe el número exacto de puntos de avance requeridos, para cada uno de ellos. Esto es para que los jugadores no siempre sepan el número exacto que necesitan para el Avance, preservando una sensación de impredecibilidad a la extensión de la magia Hermética."
+    },
+    {
+     "p": "Un Avance Menor es un desarrollo que es inmediatamente útil y aplicable en el marco existente de la magia hermética, como un nuevo Alcance, Objetivo o Duración. Mejora o amplía la teoría existente sin llegar realmente a los límites de la magia. (Típicamente requiere alrededor de 30 puntos de avance)."
+    },
+    {
+     "p": "Un Avance Mayor empuja esos límites, pero no los rompe; esto incluye Virtudes Herméticas para personajes con el Don. La incorporación de la mayoría de la Magia limítrofe en la teoría Hermética es un Avance Mayor, y la incorporación puede ser enseñada a otros como Virtudes Sobrenaturales (ver abajo). (Típicamente requiere alrededor de 45 puntos de avance)."
+    },
+    {
+     "p": "Un Avance Hermético es una investigación que rompe uno de los Límites Herméticos de la Magia, como una nueva Habilidad Arcana o la habilidad de lanzar hechizos de duración permanente sin vis. Los Avances Herméticos reescriben los libros de teoría; el único Avance Hermético en 450 años fue el desarrollo de la Parma Mágica de Bonisagus. (Típicamente requiere alrededor de 60 puntos de avance)."
+    },
+    {
+     "c": "Aprehensión"
+    },
+    {
+     "p": "La Aprehensión se obtiene del estudio de algún rasgo de la tradición limítrofe. Cada Aprehensión que gana el mago le permite producir un efecto parcialmente Hermético incorporando algún aspecto de la tradición en cuestión. A medida que produce más de estos efectos, obtiene el entendimiento más amplio necesario para incorporar ese aspecto en la teoría hermética como un todo."
+    },
+    {
+     "p": "Las estaciones dedicadas a la obtención de Aprehensión producen Textos de Laboratorio. Cualquier mago puede estudiar estos Textos de Laboratorio a lo largo de una estación para obtener la misma Aprehensión para sí mismo, incluso sin acceso directo a la tradición limítrofe. Sin embargo, los resúmenes de los textos de laboratorio no son útiles de esta manera; sólo se puede utilizar la totalidad del texto. A efectos de copia, los Textos de Laboratorio de Aprehensión tienen un nivel igual al número típico de puntos de avance necesarios para el tipo de Avance en cuestión."
+    },
+    {
+     "p": "Por cada estación que un mago pasa investigando una fuente de Aprehensión, hace una tirada de estrés de Inteligencia + Teoría Mágica contra un Factor de Dificultad de 18. Genio inventivo añade 3 a esta tirada, y algunas fuentes de Aprehensión pueden añadir sus propios modificadores. Si la tirada tiene éxito, el mago gana una Aprehensión. Si falla, no aprende nada ahora, pero puede intentarlo de nuevo en otra estación. Puede hacer otras cosas antes de regresar a su estudio. Con una pifia, el mago cree que tiene una Aprehensión, pero no la tiene. Se da cuenta de esto si crea un efecto, como se describe a continuación, en un intento de utilizar la Aprehensión; el producto final es totalmente hermético, o simplemente no funcional."
+    },
+    {
+     "p": "Hay tres fuentes de Aprehensión: textos, reliquias y maestros."
+    },
+    {
+     "p": "Los textos son libros, textos de laboratorio u otras fuentes explicativas que describen cómo aprender, interpretar o crear un efecto de Magia limítrofe. Un texto generalmente sólo proporciona una sola Aprehensión y el mismo texto proporciona la misma Aprehensión para cualquier mago que la estudie. Es poco probable que los textos sean entregados por hechiceros limítrofes y normalmente tendrían que ser robados o encontrados abandonados. Por supuesto, el mago debe ser capaz de leer el idioma en el que está escrito el texto, y muchas tradiciones limítrofes son orales y no generan textos."
+    },
+    {
+     "p": "Si el texto contiene la información necesaria para obtener una Habilidad Sobrenatural, un personaje podría usarla para aprender la Habilidad según las reglas normales (ArM5, página 248). La mayoría de los magos herméticos, sin embargo, no pueden aprender Habilidades Sobrenaturales debido a las prohibitivas penalizaciones de sus Puntuaciones en Artes."
+    },
+    {
+     "p": "Las Reliquias son dispositivos místicos o elementos encantados por los practicantes de la tradición limítrofe, que incorporan aspectos únicos de esa tradición, y que pueden ser investigados por un mago hermético. Una reliquia puede ser un efecto místico permanente producido por la tradición limítrofe, y un laboratorio utilizado por un hechicero limítrofe es también una reliquia, en este sentido. Las reliquias normalmente proporcionan una sola Aprehensión y la misma reliquia proporciona la misma Aprehensión para cualquier mago que la estudie. Incluso un laboratorio normalmente sólo proporciona una sola Aprehensión, aunque por supuesto un laboratorio contendrá a menudo textos y otras reliquias que proporcionan Aprehensiones independientes."
+    },
+    {
+     "p": "Los Profesores son individuos que son miembros de la tradición limítrofe que pueden y están dispuestos o son persuadidos a instruir a un mago hermético. Un hechicero limítrofe que no tiene Teoría (Magia limítrofe) no puede actuar como profesor, ya que no tiene el tipo de comprensión teórica de sus actos mágicos que es útil para un investigador -aunque, por supuesto, puede ser capaz de producir reliquias o textos que puedan ser estudiados como fuentes de Aprehensión-. Si un mago ha aprendido la Habilidad de Teoría (Magia limítrofe) pertinente, puede actuar como su propia fuente de Aprehensión, pero no puede recibir una bonificación en la tirada de Aprehensión por asistirse a sí mismo."
+    },
+    {
+     "p": "Además, un profesor con el Don puede actuar como asistente del mago Hermético, en cuyo caso se agrega la Inteligencia + Teoría (Magia limítrofe) del profesor al mago al hacer la tirada para producir un Texto de Laboratorio de Aprehensión. Un profesor sólo puede asistir a un mago en una estación, y un mago sólo puede ser asistido por un profesor en cada estación cuando intenta encontrar una Aprehensión - esto se debe a que los profesores adicionales tienden a confundir el tema con su propia interpretación."
+    },
+    {
+     "c": "Creación del efecto"
+    },
+    {
+     "p": "Una Aprehensión particular permite al investigador crear un efecto específico. Este efecto puede ser un hechizo o un efecto encantado en un objeto. Podría, posiblemente, ser otro proyecto de laboratorio; cualquier cosa que utilice un Total de Laboratorio y cree algo. Sin embargo, los hechizos son, con mucho, los más comunes, seguidos de los encantamientos de objetos."
+    },
+    {
+     "p": "El investigador no llega a elegir el efecto para el que recibe la Aprehensión, y como el nivel del efecto es fijo, la Aprehensión podría ser para un efecto que aún no puede inventar. Por ejemplo, el efecto podría ser de nivel 40, mientras que el investigador tiene un Total de Laboratorio de 32. En ese caso, el investigador puede aumentar su Total de Laboratorio y luego trabajar en el efecto."
+    },
+    {
+     "p": "La compañía debe decidir sobre los efectos que resulten de las piezas particulares de Aprehensión, eligiendo aquellas que hagan avanzar la saga sin alterar el equilibrio de juego. Los capítulos siguientes dan algunos ejemplos de posibles efectos para las tradiciones detalladas en este libro. Los personajes de los jugadores pueden variar las cosas tanto como quieran una vez que se integran completamente al sistema, por lo que las restricciones en esta etapa deben ser aceptadas con buena voluntad."
+    },
+    {
+     "p": "El investigador debe inventar exactamente el efecto inspirado en la Aprehensión. No puede variar el Alcance, Duración u Objetivo, ni ningún otro parámetro. Como el mago debe experimentar mientras inventa el efecto, el resultado puede ser ligeramente diferente como resultado de tiradas en la tabla de Resultados Extraordinarios. Si el investigador tiene un profesor, ese profesor (y otros individuos con habilidades similares) pueden ayudar en el proceso de invención, actuando como ayudantes de laboratorio (ver ArM5, página 163): usar su Inteligencia + habilidad de Teoría (Magia limítrofe) como un bono a la actividad de laboratorio de la invención."
+    },
+    {
+     "p": "Un hechizo se lanza como un hechizo formulaico normal, y los personajes con Magia formulaica flexible pueden modificarlo en el momento del lanzamiento de la manera normal. El hechizo también puede ser dominado, de nuevo de la manera normal."
+    },
+    {
+     "p": "El efecto creado puede doblar o romper los límites de la magia, ya que incorpora elementos no herméticos. Fijar el nivel del efecto bien puede requerir una decisión de la compañía, ya que puede hacer algo para lo que no existe una pauta hermética."
+    },
+    {
+     "p": "Si el efecto se crea con éxito, el mago gana un número de puntos de avance igual a la magnitud del efecto. Esto se aplica incluso si el efecto final está deformado o tiene un efecto secundario. Estos puntos se suman al total en ejecución del mago, que debe encontrar otra fuente de Aprehensión antes de repetir el procedimiento."
+    },
+    {
+     "p": "El efecto producido de esta manera puede ser reproducido por otros magos herméticos. Sin embargo, sólo pueden hacerlo si tienen acceso a un texto de laboratorio que lo describa, y no es posible variar el efecto de ninguna manera; debe ser reproducido exactamente como fue creado inicialmente. Reproducir el efecto de esta manera no otorga puntos de avance a menos que el mago que lo reproduce también gane la Aprehensión pertinente, ya sea por la investigación del mismo objeto o de la lectura de los textos originales del laboratorio del investigador. Es posible reproducir primero el efecto y luego estudiar los Textos del Laboratorio de Aprehensión."
+    },
+    {
+     "c": "Después del Avance"
+    },
+    {
+     "p": "Las Avances Menores se pueden usar inmediatamente en el juego, y son comprensibles para todos los magos herméticos. Nuevos Alcances o Duraciones pueden ser incorporados en nuevos hechizos u objetos, y los Textos de Laboratorio distribuidos de un hechizo pueden ser usado por otro mago Hermético sin necesidad de que él tenga que investigar el Avance. Cualquier mago que haya creado un efecto usando el Avance puede usar libremente ese Alcance o Duración en sus otros hechizos, y cualquier mago entrenado por ese mago, ya sea en Artes o hechizos, también puede hacerlo."
+    },
+    {
+     "caja": "Semillas de historia: Historias sobre profesores",
+     "p": [
+      "Algunas historias que podrían surgir si un hechicero limítrofe trabaja con un mago para crear Aprehensión se encuentran a continuación. Por supuesto, si el hechicero limítrofe es un personaje de un PNJ, el mago también puede tener que tomarse muchas molestias para encontrar un profesor en primer lugar.",
+      "El saboteador",
+      "El hechicero limítrofe no quiere ayudar al mago y puede estar proporcionando Aprehensiones bajo coacción. El hechicero limítrofe puede elegir sabotear cualquier experimento con el que asista; se tratará como si se tratara de una Pifia en la tirada de la Tabla de Resultados Extraordinarios (ver ArM5 página 170). Más sutilmente, el hechicero limítrofe puede elegir desperdiciar la estación invertida buscando una Aprehensión en una cacería de gansos salvajes; haciendo una tirada de Embaucar (ver ArM5, página 105) para determinar si esta falsedad tiene éxito. Por supuesto, los hechiceros limítrofes pueden ser incapaces de arruinar el experimento de cualquier manera debido a la magia de control de Mentem o simplemente porque teme demasiado al mago.",
+      "El protegido",
+      "Otros magos se dan cuenta de que el mago está consiguiendo Aprehensiones de un profesor hechicero limítrofe, y tratan de atraer al hechicero limítrofe para que trabaje en sus propios proyectos. Si esta tentación fracasa, los magos particularmente celosos podrían recurrir al certamen por el derecho al conocimiento del hechicero limítrofe, o podrían intentar secuestrar o incluso asesinar al hechicero limítrofe. Esta historia es particularmente adecuada si el hechicero limítrofe es un personaje jugador.",
+      "El espía",
+      "El hechicero limítrofe utiliza su acceso al Laboratorio del mago para conocer en secreto los secretos de la Orden de Hermes, que pretende llevar a su propia tradición. Si el hechicero limítrofe lo desea, puede ganar 2 puntos de experiencia de exposición en cada estación en Teoría Mágica, Parma Mágica, Conocimiento Orden de Hermes, o en cualquier Conocimiento Mistérico que el mago conozca. Alternativamente, el hechicero limítrofe podría simplemente intentar robar un libro sobre uno de estos temas. El peligro de que un hechicero limítrofe aprenda la Parma Mágica de esta manera es suficiente para que otros magos sospechen de la sabiduría de los maestros hechiceros limítrofes. Hay que tener en cuenta que un hechicero limítrofe no puede aprender Artes Herméticas de esta manera (ya que su Don no ha sido abierto por la Orden de Hermes).",
+      "El plagiario",
+      "Otros magos se dan cuenta de que el mago está consiguiendo Aprehensiones de un hechicero limítrofe y se burlan de sus métodos. Incluso si el Avance es importante y exitoso, el mago no es venerado como su creador. El mago se gana una reputación como investigador de mala calidad y un mago Bonisagus no obtiene ningún Prestigio por completar este Avance (ver Castas, página 24) a menos que pueda convencer a sus pares de que el hechicero limítrofe fue sólo un contribuyente menor al proyecto. Esta historia es particularmente adecuada si el hechicero limítrofe es un personaje jugador."
+     ]
+    },
+    {
+     "p": "Los Avances Mayores y Herméticos deben ser enseñados a los Magos Herméticos directamente. Una Habilidad puede ser enseñada de la manera usual, ya sea en persona o a través de libros. El descubridor convierte sus puntos de avance en puntos de experiencia en la nueva Habilidad, de modo que un mago que acumula 50 puntos de avance para integrar una Habilidad comenzaría con una puntuación de 4."
+    },
+    {
+     "p": "Se puede Iniciar una nueva Virtud según las reglas normales de los Misterios. El descubridor obtiene la Virtud cuando completa la integración, y no necesita ser Iniciado. Necesita diseñar un guión de iniciación, siguiendo las reglas de The Mysteries Revised Edition."
+    },
+    {
+     "p": "Inventar un Avance Mayor o Hermético que no requiera ser enseñado requiere otro Avance Mayor, lo cual puede ser logrado por estas reglas o por las reglas de investigación original. Si esto tiene éxito, cualquier mago puede crear un efecto usando el Avance siempre y cuando tenga un Texto de Laboratorio, y luego puede usar el Avance libremente. En cuanto a los Avances Menores, lo mismo se aplica a cualquier mago que enseñe Artes o hechizos a un mago que entienda el Avance."
+    },
+    {
+     "c": "Integración por parte de investigadores Brujos"
+    },
+    {
+     "p": "Algunos hechiceros limítrofes han recuperado artefactos de otras tradiciones limítrofes, e incluso de origen hermético, y han intentado replicar los efectos que han descubierto. Excepto por la invención de una Teoría (Magia limítrofe) misma, un hechicero limítrofe sólo puede intentar la investigación si tiene una puntuación en la Habilidad de Teoría (Magia limítrofe)."
+    },
+    {
+     "p": "Los posibles efectos de tal actividad por parte de los investigadores limítrofes son demasiado numerosos como para enumerarlos aquí, pero normalmente (debido a la inferioridad teórica de las tradiciones limítrofes) un investigador limítrofe requiere el doble del número de puntos de avance que un investigador hermético equivalente requeriría. Además, pocas tradiciones limítrofes tienen una cultura que fomente la innovación, y los pares de un investigador limítrofe son tan propensos a condenarlo como a elogiarlo por sus logros."
+    },
+    {
+     "caja": "Uso hermético de Teoría limítrofe",
+     "p": [
+      "Si una tradición limítrofe carece de fundamento teórico (y por lo tanto de la Habilidad Teoría (Magia limítrofe)), un investigador hermético puede inventar tal Habilidad como un Avance Hermético. Un investigador hermético también puede inventar una Habilidad de Teoría (Magia limítrofe) si no tiene acceso a profesores con la Habilidad, y un hechicero limítrofe puede intentar inventar esta Habilidad para su propia tradición. Este Avance normalmente requiere 60 puntos de avance, pero el investigador reduce esta cantidad en la puntuación más alta entre sus Habilidades de Teoría (Magia limítrofe) o Teoría Mágica existente.",
+      "Una vez que ha completado este Avance, el investigador convierte sus puntos de avance en puntos de experiencia en la Habilidad relevante. Luego puede actuar como su propia fuente de Aprehensión para Avances posteriores (basado en la misma tradición limítrofe), como se describió anteriormente. Si el investigador quiere integrar varios efectos de una misma tradición, esto es eficiente, ya que reduce la cantidad total de material original de la tradición limítrofe (textos y reliquias) que el investigador requiere.",
+      "Si un hechicero limítrofe inventa Teoría (Magia limítrofe) para su propia tradición, obtiene los beneficios de tener una comprensión teórica de la magia. Por ejemplo, puede mejorar su laboratorio, añadir su puntuación en la habilidad Teoría (Magia limítrofe) a sus Totales de Laboratorio, etc."
+     ]
+    },
+    {
+     "caja": "Investigación original y magia antigua",
+     "p": [
+      "Castas incluye reglas para la investigación original - añadiendo características a la magia hermética basada puramente en la propia inspiración de un mago. La integración de tradiciones limítrofes tiende a ser más rápida y segura, pero tiene dos desventajas. En primer lugar, el mago sólo puede recurrir a los Avances disponibles en la tradición limítrofe. Segundo, tiene que salir de su laboratorio y encontrar fuentes (posiblemente no cooperativas) de Aprehensión. Desde la perspectiva del Director de Juego, estas pueden ser ventajas, por supuesto.",
+      "Los dos conjuntos de reglas son similares, y ambos enfoques pueden ser llevados a un solo Avance. Es decir, los puntos de avance de la integración se pueden agregar a los puntos de avance de la investigación original para determinar si se ha logrado un Avance.",
+      "La magia antigua también incluye reglas similares para integrar las tradiciones antiguas extintas en la magia hermética. Técnicamente, los puntos de avance que se obtienen de la integración de tradiciones antiguas son compatibles con los que se obtienen de la integración de tradiciones limítrofes, y viceversa. Sin embargo, en la práctica sería muy raro que una tradición antigua y una limítrofe compartieran una Avance común: las tradiciones antiguas están pensadas para estar extintas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-elementalistas",
+   "n": "Elementalistas",
+   "pags": "20-25",
+   "pdf": 20,
+   "bloques": [
+    {
+     "h": "Elementalistas"
+    },
+    {
+     "p": "Los académicos que estudian el mundo de la Europa Mítica descubrieron hace mucho tiempo que todo en el universo físico está compuesto de cuatro bloques de construcción distintos de creación, llamados elementos. Estos elementos se combinan en diferentes grados para formar la materia y la energía que conforman la realidad física, y se describen típicamente como el aire, el fuego, la tierra y el agua. Una piedra está compuesta principalmente de tierra, una llama es principalmente fuego, y un ser humano está formado por partes más o menos iguales de los cuatro elementos combinados. Muchos seres sobrenaturales también están fuertemente asociados con uno de los cuatro elementos."
+    },
+    {
+     "p": "Algunos hombres y mujeres de la antigüedad tenían un don o talento sobrenatural que les daba poder sobre los fantasmas y otros espíritus invisibles, incluidos los asociados a los cuatro elementos, y a lo largo de los años fueron refinando este arte hasta convertirlo en un sistema de magia conocido como el Ars Goetica, o las Artes Góticas. Estas rutinas y encantamientos podrían atraer a un espíritu hacia el invocador y hacer que se manifestara ante él. Los caminos interrelacionados del conocimiento gótico le permitían manipular la esencia del espíritu, atarlo al mundo físico, o incluso obligarlo a servirlo. Pero como el Ars Goetia le dio al mago influencia sobre el mundo espiritual invisible en vez de sobre el mundo visible de la naturaleza, el resto de la sociedad a menudo consideraba que estas artes eran malas, y otros magos las tildaban de brujería o magia negra."
+    },
+    {
+     "p": "Otros en la Europa Mítica han utilizado las ciencias de la Medicina, philosophiae y la teurgia para desarrollar aún más estos poderes, de modo que puedan afectar al mundo físico en lugar de al espiritual, ejercer autoridad sobrenatural sobre las materias primas de la naturaleza, e incluso hacer que se reúnan en criaturas animadas conocidas como elementales. Se cree que estas artes elementalistas se originaron en el Mediterráneo, en Oriente Medio y en el norte de África, pero se extendieron a Europa durante las conquistas árabes de Iberia en la primera parte del siglo VIII. Los llamados \"Elementalistas\" habrían sido tratados tan mal como otros hechiceros y invocadores de la época, y así mantuvieron sus habilidades en secreto, adoptando la apariencia de eruditos u hombres santos. Con el tiempo, su erudición y sus lazos con la comunidad los elevaron por encima de sus contrapartes más siniestras, y en 1220 los Elementalistas tienden a parecerse más a académicos que a otros hechiceros limítrofes."
+    },
+    {
+     "h": "Personajes Elementalista"
+    },
+    {
+     "p": "La magia Elementalista consiste en cuatro \"Técnicas Elementalistas\" (Invocación, Control, Adivinación y Refinación) y cuatro \"Formas Elementalistas\" (Aire, Tierra, Fuego y Agua). Estas son conocidas como las Artes Elementalistas, que se utilizan en conjunto para producir los efectos que se asocian con esta forma de Magia limítrofe, y que son esencialmente inútiles por sí solas. Así, todo personaje Elementalista debe comenzar con Virtudes que le den al menos una Técnica y una Forma."
+    },
+    {
+     "p": "Las Técnicas Elementalistas también se asocian con tres tipos diferentes de manifestaciones elementales: Medicinal, Filosófica y Teúrgica. Esto define aún más lo que los Elementalistas pueden hacer con sus Técnicas y lo que pueden afectar con sus Formas. Un Elementalista con una Técnica Medicinal es a veces conocido como un médico elemental, mientras que uno con una Técnica Filosófica puede ser referido como un filósofo elemental, y uno con una Técnica Teúrgica puede ser llamado un teúrgo elemental. Los médicos elementales estudian las enfermedades humanas y los cuatro humores del cuerpo, los filósofos elementales investigan cómo los elementos influyen en la naturaleza y el mundo físico, y los teúrgos elementales tratan de entender a los seres sobrenaturales asociados con los cuatro elementos. Un personaje puede ser un conocedor de dos o incluso tres tipos de Técnicas Elementalistas, pero esto es raro."
+    },
+    {
+     "p": "Los elementalistas pueden ser interpretados como compañeros, compañeros míticos o personajes con el Don. Para los compañeros o compañeros míticos, el personaje no podrá aprender nuevas Técnicas o Formas a menos que sea iniciado en ellas por un Culto Mistérico, como se describe en la Introducción, en Adquisición de Poderes de Brujo. Un personaje con el Don debe haber tenido su Don abierto por una sociedad Elementalista (ver Sociedades Elementalistas, más adelante en este capítulo)."
+    },
+    {
+     "p": "Los Elementalistas pueden usar vis con su magia elemental, pero sólo vis asociada con las cuatro Formas Elementalistas (Aquam, Auram, Ignem, y Terram). Pueden usar esta vis para aumentar sus totales con magia elemental (Invocando, Controlando o Adivinando, pero no Refinando ya que no incluye una tirada), recibiendo un bono de +2 por cada peón de vis que corresponda a la Forma Elementalista usada en la fórmula. El número de peones que pueden usar en un solo efecto está limitado a la suma de sus Puntuaciones en las cuatro Formas Elementalistas, es decir, un Elementalista con Tierra Elementalista 6 y Agua Elementalista 2 puede usar un máximo de 8 peones de cualquier combinación de vis Terram o Aquam."
+    },
+    {
+     "p": "Los Elementalistas también pueden estudiar sus Artes a partir de vis. Esta actividad estacional les da una fuente de estudio en una Forma Elementalista con Calidad igual a (un dado de estrés + el bono de aura), y cuesta un número de peones de vis igual a su puntuación en la Forma. Para estudiar una Técnica Elementalista a partir de vis, deben elegir una Forma particular con la que practicar, y gastar un número de peones de vis asociados a esa Forma igual a (su puntuación en la Técnica / 2), redondeado hacia arriba."
+    },
+    {
+     "p": "Los Personajes pueden estudiar las Artes Elementales como cualquier otra Arte, aunque los libros sobre estos temas son muy raros. Estudiar a partir de vis es un método mucho más común para los Elementalistas. A discreción del Director de Juego, los libros sobre las Formas Herméticas de Aquam, Auram, Ignem y Terram pueden dar a los Elementalistas alguna experiencia en las Formas Elementalistas correspondientes, aunque mucho menos de lo que dan a los magos. Asimismo, un libro sobre una de las Formas Elementalistas podría ser estudiado por un mago como un texto de menor calidad sobre el correspondiente Arte Hermético."
+    },
+    {
+     "p": "Aquí siguen varias Virtudes y Defectos nuevos que están asociadas con la tradición Elementalista y la magia Elementalista. Además, hay algunas Virtudes y Defectos disponibles para los Elementalistas que son similares a las Virtudes y Defectos Herméticas del mismo nombre, excepto que se aplican a la magia Elementalista en su lugar. Estos se enumeran a continuación, pero los jugadores deben simplemente referirse a las descripciones herméticas de Ars Magica 5ª Edición. Hay que tener en cuenta que, aunque estos Defectos pueden ser tomados por Elementalistas sin el Don , sólo pueden ser tomados por personajes para los que representen una penalización. Los Personajes sin poderes Elementalistas no pueden tomar Defectos que limiten esos poderes, por ejemplo. Del mismo modo, un personaje puede no tener un Defecto que limite un poder que no tiene, incluso si tiene otros poderes Elementalistas."
+    },
+    {
+     "caja": "Virtudes de Elementalista",
+     "p": [
+      "Mayor, Sobrenatural",
+      "Elementalista* Medicina Elemental* Philosophiae Elemental* Teúrgia Elemental* Don Silencioso Controlar (Clase)* Adivinación (Clase)* Refinación (Clase)* Invocación (Clase)*",
+      "Menor, Sobrenatural",
+      "Afinidad con (Arte)",
+      "Magia cíclica (positiva)",
+      "Afinidad elemental* Elementalista de Aire* Elementalista de Tierra* Elementalista de Fuego* Elementalista de Agua* Hechizos rápidos Experimentador Inofensivo para los animales Fuente de vis personal Maña con Arte Circunstancias especiales Controlar (Clase)* Adivinación (Clase)* Refinación (Clase)* Invocación (Clase)* * Virtudes nuevas o revisadas"
+     ]
+    },
+    {
+     "h": "Virtudes nuevas o revisadas"
+    },
+    {
+     "p": "Las siguientes virtudes son utilizadas por la tradición Elementalista:"
+    },
+    {
+     "c": "Afinidad elemental"
+    },
+    {
+     "p": "Menor, Sobrenatural El personaje tiene una afinidad sobrenatural con los cuatro elementos, de tal manera que cuando estudia una Habilidad particular que es escogida cuando esta Virtud es tomada -Medicina, Filosofía, o un tipo de Conocimiento (Reino) - puede añadir la mitad de los puntos de experiencia entre sus Formas Elementalistas."
+    },
+    {
+     "p": "Por ejemplo, un Elementalista con Afinidad Elemental (Medicina) que ganó 8 puntos de experiencia en Medicina en una estación también ganaría 4 puntos de experiencia adicionales para gastar entre Elementalista de Aire, Elementalista de Tierra, Elementalista de Fuego, o Elementalista de Agua."
+    },
+    {
+     "p": "Esta Virtud puede ser tomada más de una vez, siempre y cuando se elija una Habilidad diferente cada vez."
+    },
+    {
+     "c": "Elementalista de Aire"
+    },
+    {
+     "p": "Menor, Sobrenatural Este poder se combina con las Técnicas Elementalistas para afectar el elemento aire. Tomar esta Virtud le da al personaje una puntuación inicial de 0 en Elementalista de Aire (ver Formas Elementalistas, abajo), y un Rasgo de Personalidad Sanguíneo (ver Informidad elemental, abajo) igual a su Puntuación de Informidad + (Elementalista de Aire /5)."
+    },
+    {
+     "c": "Elementalista de Tierra"
+    },
+    {
+     "p": "Menor, Sobrenatural Este poder se combina con las Técnicas Elementalistas para afectar el elemento tierra. Tomar esta Virtud le da al personaje una puntuación inicial de 0 en Elementalista de Tierra (ver Formas Elementalistas, abajo), y un Rasgo de Personalidad Melancólico (ver Informidad elemental, abajo) igual a su Puntuación de Informidad + (Elementalista de Tierra / 5)."
+    },
+    {
+     "c": "Elementalista de Fuego"
+    },
+    {
+     "p": "Menor, Sobrenatural Este poder se combina con las Técnicas Elementalistas para afectar el elemento fuego. Tomar esta Virtud le da al personaje una puntuación inicial de 0 en Elementalista de Fuego (ver Formas Elementalistas, abajo), y un Rasgo de Personalidad Colérico (ver Informidad elemental, abajo) igual a su Puntuación de Informidad + (Elementalista de Fuego / 5)."
+    },
+    {
+     "c": "Elementalista de Agua"
+    },
+    {
+     "p": "Menor, Sobrenatural Este poder se combina con las Técnicas Elementalistas para afectar el elemento agua. Tomar esta Virtud le da al personaje una puntuación inicial de 0 en Elementalista de Agua (ver Formas Elementalistas, abajo), y un Rasgo de Personalidad Flemático (ver Informidad elemental, abajo) igual a su Puntuación de Informidad + (Elementalista de Agua / 5)."
+    },
+    {
+     "c": "Elementalista"
+    },
+    {
+     "p": "Mayor, Sobrenatural El personaje tiene una afinidad sobrenatural con los cuatro elementos, específicamente cómo interactúan entre sí. Si el personaje estudia una de las cuatro Formas Elementalistas (Elementalista de Aire, Elementalista de Tierra, Elementalista de Fuego, o Elementalista de Agua) durante una estación, puede asignar un punto de experiencia adicional a cada una de las otras tres. Si gana experiencia en más de una Forma en una sola estación (quizás de la experiencia de la Aventura), no puede asignar más de un punto de experiencia libre a cada Habilidad."
+    },
+    {
+     "p": "Además, cuando afecta a múltiples elementos con su magia elemental, puede utilizar la puntuación de Forma más alta entre ellos en lugar de la más baja."
+    },
+    {
+     "p": "Una versión hermética de esta virtud es relativamente común entre los magos de la Orden de Hermes (ArM5, página 77), y afecta a las formas de Aquam, Auram, Ignem y Terram en lugar de a los poderes elementales."
+    },
+    {
+     "c": "Medicina Elemental"
+    },
+    {
+     "p": "Mayor, Sobrenatural El personaje tiene una aptitud natural para la magia elemental, basada en una comprensión especial de los cuatro humores y del cuerpo humano. En cualquier estación en la que el personaje estudie Medicina, el jugador también podrá asignar un punto de experiencia libre en cada una de las cuatro Formas Elementalistas (Elementalista de Aire, Elementalista de Tierra, Elementalista de Fuego y Elementalista de Agua)."
+    },
+    {
+     "p": "Además, cuando afecta a múltiples elementos con su magia elemental, puede usar su puntuación de Forma más alta en lugar de su puntuación más baja. Si la puntuación más alta excede su puntuación en Medicina, se utilizará su puntuación en Medicina en su lugar."
+    },
+    {
+     "c": "Philosophiae Elemental"
+    },
+    {
+     "p": "Mayor, Sobrenatural El personaje tiene una aptitud natural para la magia elemental, basada en una profunda comprensión del mundo físico. En cualquier estación en la que el personaje estudie Philosophiae, el jugador también podrá asignar un punto de experiencia libre en cada una de las cuatro Formas Elementalistas (Elementalista de Aire, Elementalista de Tierra, Elementalista de Fuego y Elementalista de Agua)."
+    },
+    {
+     "p": "Además, cuando afecta a múltiples elementos con su magia elemental, puede usar su puntuación de Forma más alta en lugar de su puntuación más baja. Si la puntuación más alta excede su puntuación en Philosophiae, se utilizará su puntuación en Philosophiae en su lugar."
+    },
+    {
+     "c": "Teúrgia Elemental"
+    },
+    {
+     "p": "Mayor, Sobrenatural El personaje tiene una aptitud sobrenatural para la magia elemental, basada en la experiencia con espíritus y seres de un reino en particular (normalmente Mágico). En cualquier estación en la que el personaje estudie el Conocimiento (Reino) apropiado al reino asociado con esta Virtud, el jugador también puede asignar un punto de experiencia libre en cada una de las cuatro Formas Elementalistas (Elementalista de Aire, Elementalista de Tierra, Elementalista de Fuego, y Elementalista de Agua)."
+    },
+    {
+     "p": "Además, cuando afecta a múltiples elementos con su magia elemental, puede usar su puntuación de Forma más alta en lugar de su puntuación más baja. Si la puntuación más alta excede su puntuación en el Conocimiento (Reino) apropiado, se utilizará su puntuación en Conocimiento (Reino) en su lugar."
+    },
+    {
+     "c": "Controlar (Clase)"
+    },
+    {
+     "p": "Mayor o Menor, Sobrenatural Controlar es un Arte Elementalista que puede combinarse con el dominio de los cuatro elementos para controlar el comportamiento de diferentes clases de seres, como se describe en Técnicas Elementalistas, más adelante en este capítulo. Tomar esta Virtud le da al personaje una puntuación de 0 en Controlar."
+    },
+    {
+     "caja": "Afinidades elementales y creación de personajes",
+     "p": [
+      "Varias de las Virtudes encontradas en este capítulo (Elementalista, Medicina Elemental, Philosophiae Elemental y Teúrgia Elemental) le dan al jugador puntos de experiencia en las cuatro Formas Elementalistas cuando el personaje estudia una Habilidad relacionada. Para aproximar este efecto durante la creación del personaje, un método opcional es tratar la Virtud como una Afinidad con las Formas relacionadas. Es decir, se calcularía el número de puntos de experiencia gastados en la Habilidad, y se dividiría la mitad de esa cantidad entre las Formas (o, para el Elementalista, se tomaría el número total de puntos gastados en las cuatro Formas e igualmente se dividiría la mitad de esa cantidad entre ellas)."
+     ]
+    },
+    {
+     "p": "Esta Virtud puede ser seleccionada hasta tres veces, para indicar que el personaje puede controlar múltiples clases de objetivos elementales (Médicos, Filosóficos o Teúrgicos). El primer tipo elegido requiere una Virtud Mayor, los otros son Menores. Cada tipo de Control debe aprenderse por separado, pero los tres usan la misma puntuación de Arte, de modo que un personaje que toma esta Virtud tres veces sólo tendría un Arte Controlador, no Controlar (Medicina), Controlar (Philosophae), y Controlar (Teúrgia)."
+    },
+    {
+     "c": "Adivinación (Clase)"
+    },
+    {
+     "p": "Mayor o Menor, Sobrenatural Este Arte Elementalista permite a un Elementalista localizar, entender y predecir el comportamiento de los cuatro elementos, como se describe en Técnicas Elementalistas, más adelante en este capítulo. Esta virtud le da al personaje una puntuación inicial de Adivinación de 0."
+    },
+    {
+     "p": "Esta Virtud puede ser seleccionada hasta tres veces, para indicar que el personaje puede encontrar y comprender múltiples clases de objetivos elementales (Médicos, Filosóficos o Teúrgicos). El primer tipo elegido requiere una Virtud Mayor, los otros son Menores. Cada tipo de Adivinación debe aprenderse por separado, pero los tres utilizan la misma puntuación de Arte, de modo que un personaje que toma esta Virtud tres veces sólo tendría un Arte de Adivinación, no Adivinación (Medicina), Adivinación (Philosophae), y Adivinación (Teúrgia)."
+    },
+    {
+     "c": "Refinación (Clase)"
+    },
+    {
+     "p": "Mayor o Menor, Sobrenatural Con este Arte Elementalista, el personaje puede purificar un objetivo sometiéndolo a los cuatro elementos, como se describe en Técnicas Elementalistas, más adelante en este capítulo. Tomada como una virtud, otorga Refinación con una puntuación inicial de 0."
+    },
+    {
+     "p": "Esta Virtud puede ser selecionada hasta tres veces, para indicar que el personaje puede refinar múltiples clases de objetivos elementales (Médicos, Filosóficos o Teúrgicos). El primer tipo elegido requiere una Virtud Mayor, los otros son Menores. Cada tipo de Refinación debe aprenderse por separado, pero los tres utilizan la misma puntuación de Arte, de modo que un personaje que toma esta Virtud tres veces tendría un solo Arte de Refinación, no Refinación (Medicina), Refinación (Philosophae), y Refinación (Teúrgia)."
+    },
+    {
+     "c": "Invocación (Clase)"
+    },
+    {
+     "p": "Mayor o Menor, Sobrenatural Invocación es un Arte Elementalista que permite al personaje utilizar su conocimiento de las Formas Elementalistas para invocar un objetivo asociado a ese elemento. Este objetivo es de alguna manera apropiado a sus características - una enfermedad, un aspecto de la naturaleza, o un ser elemental, según lo determinado por el tipo de Invocación que aprende (Medicinal, Filosófica, o Teúrgica). Esto se describe con más detalle en Técnicas Elementalistas, más adelante en este capítulo. Seleccionar esta Virtud le da al personaje una puntuación de 0 en Invocación."
+    },
+    {
+     "p": "Esta virtud puede ser seleccionada hasta tres veces, para indicar que el personaje puede invocar más de un tipo de blanco elemental. El primer tipo escogido requiere una Virtud Mayor, las otras son Virtudes Menores. Cada tipo de Invocación debe aprenderse por separado, pero las tres clases utilizan la misma puntuación de Arte, de modo que un personaje que toma esta Virtud tres veces sólo tendría un Arte de Invocación, no una Invocación (Medicina), una Invocación (Philosophae), y una Invocación (Teúrgia)."
+    },
+    {
+     "caja": "Otras Artes de Invocación",
+     "p": [
+      "Los poderes de invocación también se mencionan en Realms of Power: The Infernal (páginas 87, 114-115). Para distinguir el Arte de la Invocación infernal de la Invocación Elementalista, debes referirte a la versión infernal como Invocación (Espíritu), y a la versión Elementalista como Invocación (Elemental). Por ejemplo, un teúrgo elemental con poderes infernales podría tener Invocación (elemental), Controlar, Invocación (espíritu) y Comandar. Hay que tener en cuenta que un personaje así podría invocar tanto a espíritus como a elementales con sus Artes de Invocación, pero sólo podría comandar espíritus con su Arte de Comandar y controlar a los elementales con su Arte de Controlar. Si invoca un espíritu alineado con uno de los cuatro elementos usando ya sea Invocación (Espíritu) o Invocación (Elemental) , podría afectarlo con Comandar o Controlar, ya que el objetivo sería tanto un elemental como un espíritu."
+     ]
+    },
+    {
+     "h": "Nuevos defectos"
+    },
+    {
+     "c": "Vulnerable a (Forma)"
+    },
+    {
+     "p": "Menor, Hermético o Sobrenatural La asociación mística del elementalista con un elemento en particular lo hace más vulnerable a su opuesto. Debes restar el rasgo de personalidad elemental del elemento que se opone a la Forma elegida del aguante del personaje. Por ejemplo, un personaje Vulnerable al Elemento de Agua restaría su rasgo colérico de su aguante cuando es dañado por el agua. Además, esta Forma no le ayuda en absoluto cuando está enfermo; no añade el Rasgo asociado con la Forma elegida a sus totales de recuperación."
+    },
+    {
+     "p": "Este defecto puede ser tomado como un defecto hermético, en cuyo caso el mago debe restar su bonificación de Forma por el elemento contrario de su Resistencia mágica y aguante siempre que sea mágicamente afectado o dañado por ese elemento. Por ejemplo, un mago con Vulnerable a Terram debe tratar su puntuación en Auram como una penalización a su bonificación de Forma para Terram."
+    },
+    {
+     "p": "Un personaje puede tomar este Defecto hasta cuatro veces, siempre y cuando se elija una Forma diferente cada vez. Este Defecto sólo puede ser tomado si el personaje tiene una puntuación en la Forma contraria; es decir, para tomar Vulnerable a Elemento de Fuego, también debe tener la Virtud Elementalista de Agua."
+    },
+    {
+     "c": "Resistencia elemental débil"
+    },
+    {
+     "p": "Mayor, Hermético o Sobrenatural Tal vez el personaje vea su asociación sobrenatural con los cuatro elementos como meramente académica, o bien el personaje es simplemente más débil al defenderse de ellos, pero por alguna razón no agrega los rasgos elementales de personalidad del personaje (Sanguineo, Melancolico, Colérico y Flemático) a su Aguante al resistir el daño de fuentes elementales, como se describe en la sección sobre la Informidad elemental."
+    },
+    {
+     "p": "Este defecto puede ser tomado por un mago como un defecto hermético, en cuyo caso su Resistencia mágica es vulnerable al daño físico apropiado para los elementos y a todo el daño de los hechizos asociados con Aquam, Auram, Ignem y Terram. En estas circunstancias, su Resistencia mágica no aumenta por su puntuación en la Forma correspondiente, y su Aguante no aumenta por su puntuación (puntuación de Forma/ 5)."
+    },
+    {
+     "caja": "Defectos de Elementalista",
+     "p": [
+      "Mayor, Sobrenatural",
+      "Don estridente Restricción Requerimientos de estudio Resistencia elemental débil*",
+      "Menor, Sobrenatural",
+      "Magia cíclica (negativa)",
+      "Circunstancias adversas Ofensivo para los animales Hechizos lentos Vulnerable al poder divino Vulnerable al poder feérico Vulnerable al poder infernal Vulnerable a (Forma)* * Nuevos defectos"
+     ]
+    },
+    {
+     "caja": "Rasgos Elementales",
+     "p": [
+      "Se usan cuatro rasgos de personalidad para describir a los Elementalistas que han sido expuestos a la Informidad: Colérico, melancólico, flemático y sanguíneo.",
+      "Colérico (Elementalista de Fuego): Este rasgo promueve el enojo y la ira en el personaje, similar a los defectos de personalidad de Ira u Odio. Se opone a flemático.",
+      "Melancólico (Elementalista de Tierra): Este rasgo representa el dolor y la tristeza del personaje, como si el personaje tuviera los defectos de personalidad de Depresivo o Solitario. Se opone a la Sanguíneo.",
+      "Flemático (Elementalista de Agua): Los celos y la preocupación son signos de este rasgo en un personaje, como los defectos de personalidad Envidia o Miedo. Se opone a Colérico.",
+      "Sanguíneo (Elementalista de Aire): El deleite y el sentimiento de estar enamorado son signos de este rasgo, tal vez mejor representado por los defectos de la personalidad como Alegre u Optimista. Se opone a Melancólico.",
+      "Los efectos de estos rasgos en la personalidad del personaje nunca se anulan entre sí, incluso si están asociados a elementos opuestos entre sí. Los Personajes con rasgos equilibrados se comportarán erráticamente - quizás favoreciendo un rasgo algunas veces y otras actuando bajo la influencia de otro, o quizás dañándose a sí mismos o atacando a otros que perciben como desequilibrados."
+     ]
+    },
+    {
+     "h": "Informidad elemental"
+    },
+    {
+     "p": "A medida que un Elementalista acumula Informidad, en lugar de ganar nuevas Virtudes y Defectos como se describe en la 5ª Edición de Ars Magica, se sintoniza aún más fuertemente con los cuatro elementos, tanto mental como físicamente. Esto se manifiesta más fuertemente en la personalidad del personaje, cambiando su comportamiento y sus emociones para que correspondan a los temperamentos indicados por los cuatro elementos. Esto suele ir en detrimento suyo, ya que le lleva a la locura y le da al jugador menos control sobre cómo se comporta su personaje, pero también le atrae a las historias y le da una dirección interesante para desarrollar su personaje. Además, lo transforma físicamente para que pueda resistir mejor a esos elementos."
+    },
+    {
+     "p": "El jugador debe tomar hasta cuatro rasgos de personalidad adicionales para el personaje, uno para cada temperamento elemental (colérico, melancólico, flemático y sanguíneo) que corresponda a una de sus formas elementalistas (Elementalista de Fuego, Elementalista de Tierra, Elementalista de Agua y Elementalista de Aire), con un valor inicial igual a la Puntuación de Informidad del personaje. Estos valores también son modificados por su puntuación en la Forma Elemental - divide la Forma por 5 (redondeado al alza), y suma este resultado al valor del Rasgo correspondiente."
+    },
+    {
+     "p": "Por ejemplo, un Elementalista con Elementalista de Aire 4, Elementalista de Fuego 6, Elementalista de Agua 2 y Puntuación de Informidad 1 sería Colérico +3 (+1 por Puntuación de Informidad, +2 por Elementalista de Fuego), Flemático +2 (+1 por Puntuación de Informidad, +1 por Elementalista de Agua), y Sanguíneo +2 (+1 por Puntuación de Informidad, +1 por Elementalista de Aire)."
+    },
+    {
+     "p": "Cada vez que la Puntuación de Informidad del personaje se incrementa o una de sus Formas Elementales excede un múltiplo de 5, debe actualizar estos Rasgos de Personalidad."
+    },
+    {
+     "p": "Estos rasgos también se añaden al Aguante del personaje cuando éste es dañado por los elementos correspondientes, como se describe en cada una de las Artes, más adelante en este capítulo. Por ejemplo, cuando es dañado por la piedra, el metal, el barro, los elementales de tierra u otras criaturas sobrenaturales hechas de tierra, agrega el rasgo melancólico del elementalista a su Aguante. Esto no le da Resistencia Mágica a los Elementalistas, pero los hace más capaces de resistir el daño físico de los elementos de la misma manera que Aquam, Auram, Ignem y Terram le dan bonos a los Magos en su Aguante. (Esta es una variación del poder de Fortaleza mágica descrito en la Introducción.) Un efecto secundario de esto es que los personajes tienden a ganar cualidades físicas del elemento en cuestión, al igual que los magos ganan Cicatrices del Crepúsculo. Por ejemplo, la piel de un personaje flemático puede ondularse o reflejar imágenes, mientras que un personaje melancólico puede parecer más pesado y retumbar cuando camina."
+    },
+    {
+     "p": "Mientras que el personaje es más resistente al daño físico, también se vuelve más vulnerable a las enfermedades y aflicciones asociadas con los humores corporales apropiados. Debes restar el valor del rasgo de las tiradas de recuperación del personaje siempre que esté sufriendo de una enfermedad del humor correspondiente. Un rasgo asociado con el elemento opuesto ayuda al personaje en este caso; también puedes agregar el valor de un rasgo opuesto a la tirada de recuperación."
+    },
+    {
+     "p": "Por ejemplo, si el Elementalista en el ejemplo anterior contrajera una enfermedad flemática como el flujo, restaría 2 de sus tiradas de recuperación por su Rasgo Flemático, pero sumaría 6 por su Rasgo Colérico, dándole un bono total de +4."
+    },
+    {
+     "p": "El Director de Juego debe usar estos rasgos elementales para atraer al Elementalista y a sus seres queridos a historias. Si alguno de estos rasgos tiene una puntuación de +3 o más, debes tratarlos como defectos de personalidad menores que dictan el comportamiento del personaje de forma limitada, como una extraña obsesión con el elemento asociado o un cambio de humor ocasional. Trata los rasgos de +6 o más como defectos mayores de la personalidad, comportamiento que el personaje a menudo se siente obligado a hacer y que típicamente anulan cualquier otro deseo que el personaje pueda tener. Si alguno de estos rasgos gana una puntuación de +10 o más, el jugador ya no tiene control sobre las acciones del personaje en ninguna circunstancia en la que el Director de Juego decida que el rasgo se aplica - el personaje se ha vuelto loco. Como un ser elemental que se suelta sin restricciones, el personaje probablemente traerá su propio final, y posiblemente causará una gran destrucción en el proceso."
+    }
+   ]
+  },
+  {
+   "id": "a-formas",
+   "n": "Formas elementalistas",
+   "pags": "25-26",
+   "pdf": 25,
+   "bloques": [
+    {
+     "h": "Formas Elementalistas"
+    },
+    {
+     "p": "Cada una de las Formas puede afectar potencialmente a los elementales y a otros seres sobrenaturales asociados con los cuatro elementos, los cuatro humores del cuerpo y los animales u otros fenómenos naturales, dependiendo del tipo de Técnicas Elementalistas con las que se combinen. Se puede encontrar más información sobre los elementales en Reinos del poder mágico, páginas 163-172, y el estudio de la Medicina y la filosofía se trata con más detalle en Art & Academe."
+    },
+    {
+     "h": "Elementalista de Aire"
+    },
+    {
+     "p": "Elementalista de Aire es el estudio de las cualidades sobrenaturales del aire, y cómo estas cualidades pueden ser manipuladas con magia elemental. Es un Arte Difícil, como se describe en la introducción de este libro - aumenta como una Habilidad, pero es considerado como un Arte por Virtudes y Defectos que afectan a las Artes, y no tiene aplicaciones que sean independientes de las otras Artes Elementalistas."
+    },
+    {
+     "p": "Las aplicaciones específicas de Elementalista de Aire dependen del tipo de Técnica Elementalista con la que está emparejada:"
+    },
+    {
+     "p": "Medicinal: Los médicos elementales pueden afectar los humores sanguíneos del cuerpo humano con Elementalista de Aire, los cuales están típicamente asociados con el mareo y las enfermedades de la sangre. Un ejemplo sería la fiebre cotidiana."
+    },
+    {
+     "p": "Filosófica: Los filósofos elementales pueden usar Elementalista de Aire para afectar los fenómenos climáticos naturales con sus poderes. También pueden afectar a animales con un temperamento predominantemente sanguíneo, como las aves."
+    },
+    {
+     "p": "Teúrgica: Usando Elementalista de Aire, los teúrgos elementales pueden afectar a los elementales aéreos y a otras criaturas con Poder Mágico asociadas con Auram. Los elementales del aire tienden a tener Características mentales altas, pero Características físicas bajas."
+    },
+    {
+     "p": "El personaje añade su rasgo sanguíneo a su Aguante cada vez que es dañado por el elemento del aire, incluyendo asfixia, inhalación de gases venenosos o ser afectado por poderosos fenómenos climáticos como vientos, granizo o relámpagos."
+    },
+    {
+     "h": "Elementalista de Tierra"
+    },
+    {
+     "p": "Elementalista de Tierra es el estudio de las cualidades sobrenaturales de la tierra, aprendiendo a manipularlas con las Técnicas Elementalistas. Es un Arte Difícil. Exactamente lo que el personaje puede hacer con Elementalista de Tierra varía, dependiendo del tipo de Técnica Elementalista con la que esté emparejada:"
+    },
+    {
+     "p": "Medicinal: Elementalista de Tierra permite que un médico elemental recurra a sus conocimientos médicos para afectar los humores melancólicos del cuerpo humano. Esto incluye sentimientos de tristeza o enfermedades como la constricción."
+    },
+    {
+     "p": "Filosófica: Los filósofos elementales pueden afectar la tierra y sus minerales con su magia, incluyendo animales con un temperamento melancólico, tales como animales de movimiento lento como el ganado o animales generalmente dóciles como ratones y tejones."
+    },
+    {
+     "p": "Teúrgica: Los teúrgos elementales pueden usar Elementalista de Tierra para afectar a los elementales de la tierra y a otros seres sobrenaturales asociados con Terram. Los elementales de la Tierra generalmente tienen altas Características físicas, pero bajas Características mentales."
+    },
+    {
+     "p": "El personaje añade su rasgo melancólico a su Aguante cada vez que es dañado por el elemento de la tierra, incluyendo sofocación, heridas por armas de metal o piedra, golpes aplastantes o caídas a tierra firme."
+    },
+    {
+     "tabla": {
+      "t": "Poder y Tamaño en la Invocación",
+      "cab": [
+       "Nivel de Poder",
+       "Total",
+       "Tamaño",
+       "Objetivo de ejemplo"
+      ],
+      "filas": [
+       [
+        "0",
+        "0",
+        "-21",
+        "inexistente"
+       ],
+       [
+        "1",
+        "1",
+        "-18",
+        "demasiado pequeño para percibirlo"
+       ],
+       [
+        "2",
+        "2",
+        "-15",
+        "insecto, pepita de grano"
+       ],
+       [
+        "3",
+        "3",
+        "-12",
+        "ratoncitos, 10 insectos"
+       ],
+       [
+        "4",
+        "4",
+        "-9",
+        "murciélago, rana"
+       ],
+       [
+        "5",
+        "5",
+        "-6",
+        "lagarto, armiño"
+       ],
+       [
+        "10",
+        "10",
+        "-3",
+        "tejón, gato"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Elementalista de Fuego"
+    },
+    {
+     "p": "Elementalista de Fuego es un Arte Difícil, que consiste en estudiar las cualidades sobrenaturales del fuego y cómo manipularlas con la magia elemental del personaje. El tipo de Técnica Elementalista con la que el personaje empareja esta Forma determina qué tipos de fuego puede afectar:"
+    },
+    {
+     "p": "Medicinal: Con Elementalista de Fuego, un médico elemental puede afectar los humores coléricos del cuerpo humano. Estos humores tienden a inspirar ira e impaciencia, o enfermedades secas y tosedoras como la fiebre terciana."
+    },
+    {
+     "p": "Filosófica: El calor y la llama son la competencia del filósofo elemental con Elementalista de Fuego, que incluye a los animales mundanos de temperamento colérico, generalmente aquellos que son rápidos (como los caballos) o feroces (como los depredadores)."
+    },
+    {
+     "p": "Teúrgica: Los teúrgos elementales afectan a los elementales del fuego y a otras criaturas sobrenaturales asociadas con el calor, la luz y las llamas. Los elementales del fuego suelen tener Puntuaciones altas en Presencia, Comunicación, Destreza y Rapidez."
+    },
+    {
+     "p": "El personaje añade su rasgo colérico a su Aguante cada vez que es dañado por el elemento del fuego, incluyendo la exposición a temperaturas extremas, luz cegadora o llamas ardientes."
+    },
+    {
+     "h": "Elementalista de Agua"
+    },
+    {
+     "p": "Elementalista de Agua es el estudio de las cualidades sobrenaturales del agua, y cómo pueden ser manipuladas con magia elemental. Es un Arte Difícil. La forma de los objetivos que el Elementalista pueden ser afectados con esta Forma Elementalista depende del tipo de Técnica con la que está emparejada:"
+    },
+    {
+     "p": "Medicinal: Los médicos elementales pueden afectar los humores flemáticos del cuerpo humano con sus artes elementales. Estos humores se asocian con sentimientos lentos e indiferentes y con enfermedades húmedas y flemáticas como el flujo."
+    },
+    {
+     "p": "Filosófica: El filósofo elemental afecta a todo tipo de líquidos naturales con Elementalista de Agua, y también puede afectar a animales de temperamento flemático, entre los que se incluyen aquellos a los que nadan como los peces o que se arrastran como los reptiles."
+    },
+    {
+     "p": "Teúrgica: Elementalista de Agua permite que un teúrgo elemental afecte a los elementales del agua y a otras criaturas sobrenaturales asociadas con el frío y los líquidos. Los elementales del agua suelen tener Puntuaciones altas en astucia, percepción, fuerza y resistencia."
+    },
+    {
+     "p": "El personaje añade su rasgo flemático a su Aguante cuando es dañado por el elemento del agua, incluyendo el sufrir de sed, ahogamiento, beber líquidos venenosos, caer contra el agua, o ser aplastado por olas poderosas."
+    }
+   ]
+  },
+  {
+   "id": "a-tecnicas",
+   "n": "Técnicas elementalistas",
+   "pags": "26-31",
+   "pdf": 26,
+   "bloques": [
+    {
+     "h": "Técnicas Elementalistas"
+    },
+    {
+     "p": "Las cuatro Técnicas Elementalistas son Invocación, Control, Adivinación y Refinación. Cada Técnica se utiliza con una característica particular, y combinada con una Forma Elementalista para afectar a un tipo de objetivo (Médico, Filosófico, o Teúrgico), lo cual se constata como parte de la Virtud que le otorga al personaje la Técnica. Por ejemplo, un personaje que puede invocar elementales tendría la Virtud de Invocación (Teúrgica)."
+    },
+    {
+     "h": "Invocación"
+    },
+    {
+     "p": "Invocación es el arte de extraer elementos del área circundante, a menudo llevándolos a una forma o medio preparado. Algunos Elementalistas podrían llamar a esto una descripción incorrecta de sus poderes, ya que les puede parecer que crean estos elementos de la nada en lugar de traerlos el lanzador desde otro lugar. Sin embargo, el principio básico es que los cuatro elementos son todos parte de la naturaleza, y por lo tanto siempre pueden ser encontrados cerca y usados para producir un efecto sobrenatural."
+    },
+    {
+     "p": "Invocación se basa en la Vitalidad del personaje, su puntuación en Invocación añadida a la Forma Elementalista apropiada, más el aura local y una tirada de un dado de estré. Este procedimiento siempre le cuesta al Elementalista un nivel de Fatiga a largo plazo, y dura entre unos pocos minutos a varias horas, dependiendo de la proximidad del objetivo invocado. Si tiene éxito, el objetivo aparecerá directamente al lado del elementalista, a su alcance inmediato."
+    },
+    {
+     "p": "Total de Invocación: dado de"
+    },
+    {
+     "f": "estrés + Vitalidad + Invocación + (Forma) + aura"
+    },
+    {
+     "p": "Esto se compara con la siguiente tabla para determinar el tamaño y la fuerza máxima del objetivo. El Total debe ser siempre lo suficientemente grande como para afectar tanto al Tamaño como al Poder del objetivo."
+    },
+    {
+     "p": "Por ejemplo, un objetivo de Tamaño -6 y Poder 20 necesitaría una Total de Invocación de 20 debido a su Poder, mientras que otro del tamaño de un caballo de guerra (+3) con sólo Poder 5 requeriría un Total de Invocación de 20 debido a su Tamaño. Un Total de Invocación de 10 sólo puede afectar a un objetivo tan grande como un gato (-3) con una puntuación de Poder de 10 o menos, por ejemplo."
+    },
+    {
+     "p": "La invocación puede ser usada de tres maneras diferentes, dependiendo del tipo de magia elemental que el personaje aprendió: Medicinal, filosófica o teúrgica (ver más adelante)."
+    },
+    {
+     "p": "El Elementalista puede intentar incluir múltiples elementos cuando Invoca, siempre y cuando posea todas las Formas utilizadas en la fórmula."
+    },
+    {
+     "p": "Por ejemplo, un filósofo elemental con Elementalista de Aire y Elementalista de Fuego podría querer invocar a un animal con uno o ambos temperamentos sanguíneo o colérico. Utilizará la más baja de sus dos Puntuaciones (Elementalista de Aire o Elementalista de Fuego en este caso) para determinar si tiene éxito. Esto podría invocar varios objetivos diferentes que se ajusten a ambos criterios (por ejemplo, hay animales sanguíneos y animales coléricos cerca, pero no hay animales sanguíneos y coléricos), los resultados deberían favorecer el elemento en el que tiene una puntuación más alta."
+    },
+    {
+     "p": "El Elementalista puede preparar un contenedor mágico para su objetivo, si lo desea, trazando el perímetro del área en la que el objetivo será contenido. Los círculos de invocación dibujados en el suelo son contenedores muy comunes, aunque también se utilizan a menudo frascos y botellas, ya que son más fáciles de transportar. Al igual que un mago dibujando un anillo (ver ArM5 página 176), un contenedor mágico puede requerir que el Elementalista mantenga la Concentración mientras realiza la invocación, pero al hacerlo se asegura de que el objetivo invocado no pueda abandonar el área mientras el límite no sea perturbado. Si el contenedor se rompe, ya sea abriendo el contenedor o rompiendo el círculo, el objetivo de la convocatoria es libre de ir a donde quiera. Sin embargo, mientras el Elementalista tenga un cautivo atado, no recupera los niveles de Fatiga a largo plazo gastados para invocarlo. Por lo tanto, los Elementalistas raramente atan más de dos o tres objetivos a la vez."
+    },
+    {
+     "p": "Un contenedor de invocación también facilita que el Elementalista afecte a un ser sobrenatural invocado con sus otras Técnicas Elementalistas, ya que disminuye la dificultad de penetrar su resistencia con esos poderes siempre y cuando el objetivo se mantenga dentro del contenedor en el que fue invocado. Si el objetivo ha sido invocado y atado con éxito a un anillo o contenedor mediante el Arte de la Invocación, se tratará el nivel de los efectos sucesivos con las Artes Elementalistas como si fueran 0, y se aplicará todo el Total de Lanzamiento en el Total de Penetración. Es como si el efecto posterior se incorporara al efecto original de Invocación, de modo que el Elementalista sólo necesita penetrar la resistencia del objetivo una vez."
+    },
+    {
+     "p": "Pifiar la tirada de invocación significa que el Elementalista pierde el control de su poder. El ser invocado puede aparecer pero sin ninguna protección, o un tipo diferente de ser (como un ángel o un demonio) es atraído en su lugar. O tal vez el Elementalista simplemente canaliza demasiado poder elemental a través de sí mismo, y sus humores corporales se desequilibran, enfermándole o hiriéndole."
+    },
+    {
+     "c": "Medico"
+    },
+    {
+     "p": "Con magia medicinal, el personaje puede usar Invocación para alterar los humores del cuerpo humano, curar enfermedades y resolver crisis. Esto podría ser visto como una invocación de los humores necesarios para restaurar el cuerpo a su equilibrio natural, aunque esto no tiene efecto sobre las heridas que no fueron causadas por carencia, enfermedad o envejecimiento. La invocación también puede desequilibrar los humores lo suficiente como para causar una enfermedad, sacando los humores del cuerpo en su lugar. El médico elemental debe tocar el objetivo, y si está usando las reglas de enfermedades que se encuentran en Art & Academe, el Total de Invocación determina la fuerza de la enfermedad que es causada o curada. En caso contrario, un Total de Invocación que corresponda al Tamaño del objetivo (como se indica en la tabla anterior) afecta a una enfermedad equivalente a una herida leve o una enfermedad menor; una magnitud más afecta a una enfermedad equivalente a una herida media o una enfermedad menor, dos magnitudes más para una herida grave o una enfermedad seria, y tres magnitudes más para una herida incapacitante o una enfermedad mayor. La Forma Elementalista utilizada en el Total de Invocación debe ser la Forma que mejor se corresponda con el tipo de enfermedad, y este efecto debe penetrar en la Resistencia Mágica del objetivo, si la hay."
+    },
+    {
+     "caja": "Semilla de historia: Llamas vengativas",
+     "p": [
+      "Durante una batalla campal, un teúrgo elemental convoca a una horda de elementales de fuego para atacar al ejército contrario. Estas criaturas pronto se descontrolan, hiriendo gravemente al Elementalista y causando estragos en el área circundante. Estos elementales podrían amenazar la alianza de los personajes jugadores, físicamente o incluso políticamente, cuando los señores del ejército contrario piden a sus propios magos que tomen represalias en el mismo sentido."
+     ]
+    },
+    {
+     "caja": "Invocación de elementales",
+     "p": [
+      "Cuando se usa Invocación Elementalista, se crea un elemental esencialmente a partir de una cantidad apropiada de material de base. Como se ha señalado anteriormente, esta invocación dura indefinidamente, aunque los elementales son en realidad temporales y no recuperan Puntos de Poder con el tiempo como otros seres sobrenaturales. Cuando la Reserva de Poder de uno de estos elementales queda vacía, deja de ser elemental y vuelve a su forma natural, sin dejar rastro. Es decir, un elemental que fue convocado desde un montón de tierra se convierte de nuevo en un montón normal de tierra.",
+      "El Poder gastado de un elemental invocado puede ser restaurado alimentándolo con vis: cada peón que un elemental consume le devuelve 5 puntos de Poder. La mayoría de los elementales prefieren consumir vis de la Forma Elemental opuesta a la suya propia, más que a la de su propia Forma - es decir, los elementales del fuego generalmente buscan la vis de Aquam y desprecian la vis de Ignem. Esto podría ser visto como una especie de instinto depredador para cazar el elemento que es más diferente de ellos, y un tabú sobrenatural en contra de comer a los de su propia especie. Sin embargo, los elementales consumirán fácilmente vis de cualquier tipo si tienen hambre (es decir, si han gastado algo de su poder) y es fácilmente accesible.",
+      "Los elementales son generalmente salvajes e inapelables, como una fuerza de la naturaleza desatada. Si no se mantiene dentro de un contenedor, es casi seguro que un elemental intentará destruir lo que se encuentre en su camino, incluso al Elementalista que lo invocó. No se puede razonar con ellos, y aunque la Resistencia Mágica puede proteger al personaje contra los poderes de un elemental, no lo hace contra sus ataques físicos. Los Magos y Elementalistas típicamente tienen un bono Aguante que les da alguna protección, pero generalmente es demasiado peligroso invocar a un elemental sin ninguna protección contra él."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Poder y Tamaño en la Invocación (continuación)",
+      "cab": [
+       "Nivel de Poder",
+       "Total",
+       "Tamaño",
+       "Objetivo de ejemplo"
+      ],
+      "filas": [
+       [
+        "15",
+        "15",
+        "0",
+        "adulto, diez gatos"
+       ],
+       [
+        "20",
+        "20",
+        "+3",
+        "caballo de guerra, diez adultos"
+       ],
+       [
+        "25",
+        "25",
+        "+6",
+        "orcas, 100 adultos"
+       ],
+       [
+        "30",
+        "30",
+        "+9",
+        "ballenas jorobadas, 100 caballos"
+       ],
+       [
+        "35",
+        "35",
+        "+12",
+        "torre, castillo"
+       ],
+       [
+        "40",
+        "40",
+        "+15",
+        "villa, tormenta"
+       ],
+       [
+        "45",
+        "45",
+        "+18",
+        "ciudad, río"
+       ],
+       [
+        "50",
+        "50",
+        "+21",
+        "montaña, mar"
+       ]
+      ]
+     }
+    },
+    {
+     "c": "Filósofo"
+    },
+    {
+     "p": "El filósofo elemental conjura los fenómenos naturales (viento, llama) o materia prima (tierra, agua) de los elementos apropiados del área circundante, en una cantidad no mayor que la indicada por el Total de Invocación de la tabla anterior, a un lugar que esté a su alcance inmediato. Las magnitudes adicionales invocarían fenómenos más peligrosos (incrementando el daño por aire y fuego en +5) o más sustanciales (piedra y hielo, y luego materiales más duros o más fríos). Estos materiales invocados son siempre en bruto y no tratados, y el Elementalista no tiene control sobre su forma. Por ejemplo, un Total de Invocación de 5 usando Elementalista de Tierra podría invocar suficiente plata para hacer una moneda, pero probablemente aparecería como un montón de virutas en lugar de un solo bulto."
+    },
+    {
+     "p": "El filósofo elemental también puede invocar animales vivos nativos de la zona y que tengan un temperamento dominante (colérico, melancólico, flemático o sanguíneo) apropiado al elemento utilizado en la convocatoria. El personaje puede incluso invocar a un grupo de animales, siempre y cuando su tamaño colectivo no exceda el tamaño indicado para el Total de Invocación en la tabla anterior, y siempre y cuando la suma de sus Puntuaciones de Poder no exceda el Poder indicado para el nivel del efecto en la tabla. Si alguno de los animales invocados tiene Resistencia mágica, el efecto debe penetrar."
+    },
+    {
+     "c": "Teúrgo"
+    },
+    {
+     "p": "El teúrgo elemental puede traer un elemental a la existencia a partir de una cantidad de material base puro, como piedra no trabajada, agua dulce o una brisa natural. El Total de Invocación determina el máximo Poder del ser, basado en el Tamaño de los materiales a mano, como se muestra en la tabla. Por ejemplo, un Total de Invocación de 15 podría invocar potencialmente a un elemental de tierra con Poder Mágico 15 de un montón de tierra del tamaño de un hombre. Puedes usar las reglas de los Reinos del poder mágico para diseñar este elemental, o simplemente asignarle estadísticas y poderes que parezcan apropiados a su tamaño y Forma- un elemental de tierra con Poder 20 podría tener dos poderes Terram y 20 puntos de Características físicas, y un elemental de aire con Poder 15 podría tener un poder Auram y 15 puntos de Características mentales. Los Elementales son convocados permanentemente, pero no recuperan sus Puntos de Poder con el tiempo a menos que consuman vis, y regresan a su forma natural cuando todos sus Puntos de Poder han sido gastados, sin dejar rastro de ellos. (Vea la barra lateral de Invocación de Elementales para más detalles.)"
+    },
+    {
+     "h": "Controlar"
+    },
+    {
+     "p": "El Arte de Controlar permite a un Elementalista dictar el comportamiento de los objetivos que convoca con su poder de Invocación, o afectar a los objetivos apropiados que encuentra. Depende de la Presencia del personaje, y siempre le cuesta un nivel de Fatiga, aunque no a largo plazo. El Elementalista debe hacer un gesto y decir un conjuro arcano a un objetivo dentro del alcance de su voz, lo que le lleva un solo asalto. Luego el jugador hace una tirada usando la siguiente fórmula para determinar si tiene éxito:"
+    },
+    {
+     "p": "Total de Controlar: dado de"
+    },
+    {
+     "f": "estrés + Presencia + Controlar + (Forma) + aura"
+    },
+    {
+     "p": "Este efecto debe penetrar cualquier Resistencia mágica que posea el objetivo, aunque si el objetivo ha sido invocado y ha sido fijado con éxito en un anillo o contenedor utilizando el Arte de la Invocación, se debe tratar el nivel de un efecto de Controlar exitoso como si fuera de 0 y se debe aplicar todo el Total de Controlar en la Penetración."
+    },
+    {
+     "p": "Por ejemplo, si un teúrgo elemental con un Total de Invocación de 20 convoca a un elemental de aire con Poder 20 en un círculo preparado, su Total de Controlar debe ser por lo menos de 20 para controlarlo con éxito, y esto también es suficiente para penetrar la resistencia del elemental."
+    },
+    {
+     "p": "Es posible controlar un objetivo sin ataduras, pero mucho más difícil."
+    },
+    {
+     "p": "Controlar puede ser usado de tres maneras diferentes, dependiendo del tipo de magia asociada con la Virtud."
+    },
+    {
+     "c": "Médico"
+    },
+    {
+     "p": "El médico elemental puede controlar las emociones de los seres humanos manipulando los humores corporales, inspirando o suprimiendo emociones específicas asociadas con el elemento apropiado. La fuerza de esta emoción depende de la fuerza del Total de Controlar, pero es aproximadamente equivalente a un Rasgo de Personalidad con un valor positivo o negativo de (Total de Controlar / 10), redondeado al alza. Por ejemplo, un Total de Controlar usando Elementalista de Agua de 25 inspiraría un rasgo flemático +3 en la persona (ver Rasgos Elementales, arriba, para una descripción de cómo esto causaría que la persona se comportara). Este efecto dura hasta que el objetivo come y duerme, como si esa persona se estuviera recuperando de la fatiga a largo plazo. Si el efecto debe penetrar en la Resistencia mágica, el Elementalista debe decidir la fuerza del rasgo que desea inspirar antes de calcular su Penetración Total."
+    },
+    {
+     "p": "Los médicos elementales también pueden dar órdenes (como \"¡márchate!\") a las criaturas sobrenaturales que se han convertido en parte de un cuerpo humano, como los espíritus de enfermedades o los demonios que lo posean, de la misma manera que un teúrgo elemental puede dar órdenes a los seres elementales. El Total de Controlar del médico debe exceder el Poder del objetivo en la tabla de Invocación, y debe usar la menor de sus Puntuaciones en las cuatro Formas Elementalistas para la fórmula."
+    },
+    {
+     "c": "Filósofo"
+    },
+    {
+     "p": "Un filósofo elemental puede afectar el movimiento de materiales naturales del elemento apropiado, o materiales orgánicos usando su Forma más baja como requisito. Esto le permite aumentar su Aguante contra un tipo particular de daño, potencialmente más allá de la bonificación que recibe naturalmente. Puede añadir su (Total de Controlar / 5) a su Aguante contra el material objetivo mientras mantenga la Concentración, con un mínimo de un asalto de combate."
+    },
+    {
+     "p": "El filósofo elemental también puede dar órdenes a animales de un temperamento apropiado para el elemento utilizado, tal como lo hace un teúrgo elemental con los seres elementales, siempre y cuando su Total de Controlar exceda tanto el Tamaño como el Poder del animal en la tabla de Invocación. (Ver Formas Elementalistas, más arriba en este capítulo, para algunos ejemplos de temperamentos animales para cada elemento.)"
+    },
+    {
+     "c": "Teúrgo"
+    },
+    {
+     "p": "El teúrgo elemental puede afectar a las criaturas sobrenaturales con Poder de la Forma apropiado para el elemento usado, asumiendo que puede igualar o exceder el Poder del ser en su tirada de Controlar. Si tiene éxito, el objetivo debe llevar a cabo una sola orden lo mejor que pueda. Esto también puede ser usado para desterrar a un elemental permanentemente. Si se mantiene dentro de un contenedor, el elemental puede salir mientras se ocupa de esta tarea, pero debe regresar inmediatamente una vez que se haya cumplido la orden. Según la leyenda, los primeros teurgistas elementales invocaban a los elementales en frascos mágicos y les ordenaban que obedecieran los deseos de la persona que los liberaba, convirtiéndolos en regalos principescos. Sin embargo, para aprovechar esta leyenda, otros Elementalistas a veces ordenaban a los elementales dentro de tales contenedores que mataran a la persona que los liberaba en su lugar, para castigar a los ladrones y a los entrometidos."
+    },
+    {
+     "h": "Adivinación"
+    },
+    {
+     "p": "A través de Adivinación, un Elementalista puede localizar y comunicarse con los elementos y objetivos elementales, basados en un Arte basado en su Percepción natural. A diferencia de Invocación y Control, Adivinación no le cuesta al personaje un nivel de Fatiga."
+    },
+    {
+     "p": "Este poder tiene dos efectos. En primer lugar, permite al Elementalista percibir si un objetivo apropiado está a unos cien pasos de él, y la dirección y distancia aproximadas al objetivo, mientras se concentre. Esto sólo requiere que su Total de Adivinación exceda el valor correspondiente al tamaño del objetivo en la tabla de Invocación, y no necesita penetrar la Resistencia mágica del objetivo. En segundo lugar, siempre que esté tocando un objetivo apropiado, puede comprender intuitivamente sus circunstancias y situación, y comunicarse mentalmente con él a un nivel básico. Para tener éxito en esto, su Total de Adivinación debe superar los valores correspondientes tanto al Tamaño como al Poder del objetivo en la tabla de Invocación, y debe penetrar en la Resistencia Mágica del objetivo. Sin embargo, si el objetivo fue invocado en un contenedor con el Arte de la Invocación, como se describió anteriormente, se tratará el nivel del efecto como 0 cuando se calcule la Penetración Total del elementalista, en lugar de usar el valor derivado de Tamaño y Poder."
+    },
+    {
+     "p": "Total de Adivinación: dado de"
+    },
+    {
+     "f": "estrés + Percepción + Adivinación + (Forma) + aura"
+    },
+    {
+     "p": "Un Elementalista puede usar Adivinación de cualquier tipo para localizar vis asociada con un elemento en particular, y puede determinar qué cantidad de ella está presente en un objeto por contacto. Otros objetivos que este poder le permite percibir dependen de sus antecedentes."
+    },
+    {
+     "p": "El Elementalista puede incluir más de un elemento en su Total de Adivinación, si tiene una puntuación en dos o más Formas Elementalistas. Por ejemplo, un teúrgo elemental podría intentar localizar a todos los elementales del aire o del agua, usando tanto Elementalista de Aire como Elementalista de Agua. Debe aplicar su puntuación en la Forma inferior a su Total de Adivinación, pero por lo demás puede percibir objetivos apropiados de cualquier tipo."
+    },
+    {
+     "c": "Médico"
+    },
+    {
+     "p": "El Elementalista puede reconocer cuando las criaturas vivientes tienen humores desequilibrados. Puede sentir enfermedades, diagnosticando automáticamente enfermedades y dolencias asociadas con un humor particular (sangre, bilis negra, bilis amarilla o flema). Al atender regularmente a un objetivo herido o afligido durante todo el período de recuperación, el Elementalista puede comunicarse mentalmente con el cuerpo de la persona, lo que le permite tratar su (Total de Adivinación / 5) como una ayuda mágica para los propósitos de la tirada de recuperación del objetivo (ver ArM5, página 263)"
+    },
+    {
+     "c": "Filósofo"
+    },
+    {
+     "p": "El Elementalista puede sentir los materiales naturales asociados a una Forma, incluso reconocer sus cualidades particulares como el peso y la forma, así como localizar y comunicarse con animales del temperamento apropiado. Por ejemplo, usando Elementalista de Tierra, un filósofo elemental podría buscar una gran cantidad de oro o plata en el área circundante, o entender los pensamientos y recuerdos de un animal con un temperamento melancólico tocándolo."
+    },
+    {
+     "c": "Teúrgo"
+    },
+    {
+     "p": "El Elementalista puede sentir seres con Poder asociados con el elemento apropiado en la región general. Puede decir la distancia y la dirección aproximada al objetivo, y puede comunicarse mentalmente con él tocándolo o al contenedor en el que se encuentra. Si el ser es inteligente, los dos pueden conversar mientras el Elementalista mantenga la Concentración. Si no es inteligente, el Elementalista puede percibir los acontecimientos pasados como el ser los vio, o como lo experimentan las materias primas que la criatura anima."
+    },
+    {
+     "caja": "Semilla de historia: El derecho a la vis",
+     "p": [
+      "Una de las fuentes de vis de una alianza aparece seca después de que un Elementalista errante la localiza y la recolecta, para ayudarle con sus actividades mágicas. Para recuperar lo que es de ellos, los magos deben rastrearlo y convencerlo de que reconozca su derecho a lo que se llevó. Para complicar las cosas, para cuando lo alcancen, el Elementalista ya ha gastado la vis."
+     ]
+    },
+    {
+     "caja": "Semilla de historia: El médico del obispo",
+     "p": [
+      "El obispo de una ciudad cercana ha enfermado recientemente, pero ha contratado a un médico maravilloso que le quita el dolor simplemente poniendo las manos sobre su pecho. La noticia de esta cura milagrosa ha comenzado a difundirse por toda la región, y aunque el obispo aún no se ha recuperado del todo, muchos están sugiriendo que su médico es un hombre santo. De hecho, la verdadera historia es que el médico es un médico elemental que puede manipular mágicamente los humores de una persona enferma para hacerla sentir feliz y en forma, pero debe confiar en su (inexistente) conocimiento de la medicina mundana para tratar realmente la enfermedad. Hasta ahora el obispo ha tenido suerte, ya que su enfermedad no ha empeorado, pero pronto morirá a menos que alguien con conocimientos médicos más sustanciales (o magia) le ayude."
+     ]
+    },
+    {
+     "h": "Refinación"
+    },
+    {
+     "p": "El Arte de la Refinación permite al Elementalista mejorar el objetivo purificando el material natural que lo compone, o descomponerlo combinando elementos que son naturalmente opuestos. Esto requiere una estación de esfuerzo, muy parecida a la actividad de un laboratorio hermético, y requiere algún tipo de taller o laboratorio en el que el Elementalista pueda hacer su magia. En lugar de Teoría Mágica, los Elementalistas usan una Habilidad que está asociada con el tipo de Refinación que practican. Durante la estación, el Elementalista y su objetivo deben cooperar, o de lo contrario el objetivo debe estar dentro de un contenedor mágico en el que fue invocado con el Arte de la Invocación, como se describió anteriormente."
+    },
+    {
+     "p": "Total de Refinación: Inteligencia +"
+    },
+    {
+     "f": "(Habilidad asociada) + Refinación + (Forma) + aura"
+    },
+    {
+     "p": "Usar el Arte de Refinación a menudo produce vis en bruto, y esto se asocia típicamente con la Forma correspondiente a la Forma Elementalista usada para afectar al objetivo. Por ejemplo, Elementalista de Agua produce lo que los magos llamarían vis Aquam, y Elementalista de Fuego produce vis Ignem."
+    },
+    {
+     "p": "Un Elementalista con el Arte de la Refinación puede usar vis para hacerse una especie de poción que se asemeja a un ritual de longevidad hermética. La poción le da un bono a sus tiradas de Envejecimiento igual a su (\"Total de Refinación\" / 5), incluyendo como requisito su Forma Elementalista más baja, la cual dura hasta que sufre una crisis de Envejecimiento. Esta poción tarda una estación en prepararse, y cuesta un número de peones de vis igual a su (edad / 5), redondeado al alza. Por ejemplo, un Elementalista de 50 años necesitaría gastar diez peones de vis de cualquier Forma que posea. Hay que tener en cuenta que un Elementalista sólo puede gastar tanta vis como la suma de sus Puntuaciones en las Formas Elementalistas."
+    },
+    {
+     "p": "Otros objetivos para el Arte de Refinación del personaje dependen de sus antecedentes, tal y como se describe por el tipo de Virtud de Refinación que posee."
+    },
+    {
+     "c": "Médico"
+    },
+    {
+     "p": "El médico elemental puede hacer la poción de longevidad para otros seres humanos así como para sí mismo, y añade su Medicina a su Total de Refinación."
+    },
+    {
+     "p": "Además, el médico elemental puede hacer una poción que aumenta el vigor y la aptitud natural de una persona durante un año, utilizando vis. Esto potencia las Características de uno de los objetivos (como se muestra a continuación) en el (Total de Refinación / 5) del elementalista, aunque no puede aumentar esa característica a un valor superior a la mitad de la puntuación del elementalista en la Forma asociada. Esta poción cuesta el mismo número de peones de vis que la poción de longevidad; un Elementalista con su Forma Elementalista más baja de 4 y un Total de Refinación de 25 podría hacer una poción que aumentara la Fuerza de un personaje en cinco niveles, pero no más allá de +2."
+    },
+    {
+     "c": "Elemento Característica incrementada"
+    },
+    {
+     "p": "Aire Inteligencia, Percepción, Presencia, o Comunicación Tierra Fuerza , Vitalidad, Destreza, o Rapidez Fuego Presencia, Comunicación, Destreza, o Rapidez Agua Inteligencia, Percepción, Fuerza , o Vitalidad"
+    },
+    {
+     "c": "Filósofo"
+    },
+    {
+     "p": "Como los magos, un filósofo elemental puede extraer vis de un aura mágica, produciendo su (Total de Refinación / 10) de vis asociada con el elemento apropiado de los cuatro elementos. También puede afectar a los animales sobrenaturales de temperamento apropiado con su Arte de Refinación, aumentando o disminuyendo su Poder de la misma manera que un teúrgo elemental afecta a los seres sobrenaturales. Este proceso produce un peón de vis de la Forma apropiada por cada cinco puntos en el Total de Refinación del personaje, pero no más de (la puntuación de Poder/ 5 del objetivo)."
+    },
+    {
+     "p": "Un filósofo elemental también puede mover vis de un objeto a otro. Para ello, su Total de Refinación para la estación debe ser igual o superior (el número total de peones de vis movidos x 5). Si la vis desplazada no está asociada a la Forma utilizada en el Total de Refinación, se transforma en la Forma apropiada para este proceso, pero la mitad de ella (redondeada hacia abajo) se pierde. Por ejemplo, con un Total de Refinación de 25 utilizando Elementalista de Aire, se pueden mover 5 peones de vis Vim de un contenedor a otro, dejando 2 peones de Auram vis al final de la estación."
+    },
+    {
+     "p": "La Refinación Filosófica también permite a un filósofo elemental utilizar vis asociada a cualquier Arte en su magia elemental, y añade su Philosophiae a su Total de Refinaciones."
+    },
+    {
+     "c": "Teúrgo"
+    },
+    {
+     "p": "Refinación permite al teúrgo elemental restaurar el Poder a un ser sobrenatural, o bien vaciarlo de su Poder en forma de vis en bruto. Si el Total de Refinación es mayor que la Puntuación de Poder del elemental afectado, se anotará la cantidad en la que se supera. Si la Forma Elementalista utilizada en el Total de Refinación corresponde a la Forma del Poder del elemental, éste es el número de Puntos de Poder que se le restituyen. Si la Forma utilizada se opone directamente a la Forma del elemental afectado (aire vs. tierra, fuego vs. agua), esta cantidad se resta de su Reserva de Poder. De lo contrario, la mitad de estos Puntos de Poder (redondeados a la baja) se suman o se restan de su Reserva de Poder a lo largo de la estación."
+    },
+    {
+     "p": "Si el ser gana más Puntos de Poder de los que puede tener en su Reserva de Poder, o si pierde algunos de sus Puntos de Poder, se forma vis en bruto en el material animado por el ser, 1 peón por cada 5 Puntos de Poder dados, pero no más que su (Puntuación de Poder dividida por 5). Suele aparecer como condensación o polvo en el interior del recipiente en el que se encuentra el ser, o bien se manifiesta como trozos del ser que se separan de él durante la Refinación (es decir, niebla, ceniza, humedad o polvo)."
+    },
+    {
+     "p": "El teúrgo elemental añade Conocimiento (Reino), del mismo reino que el objetivo a su Total de Refinación."
+    },
+    {
+     "caja": "Semilla de historia: El elementalista cortado por la mitad",
+     "p": [
+      "Se lleva un asunto al Tribunal, donde dos alianzas rivales argumentan que la otra ha violado el Código. La primera alianza tenía un hechicero limítrofe sin el Don viviendo con ellos (un filósofo elemental), a quien mantenían ocupado creándoles vis para ellos en cada estación. Un miembro de la segunda alianza, mientras visitaba la primera alianza, conoció a este hechicero limítrofe y le ofreció ser miembro de la Orden de Hermes; aceptó, jurando en el acto. Los miembros de la primera alianza se negaron a permitir que el Elementalista se fuera con el mago, y mataron al hechicero limítrofe durante la confrontación. Posteriormente, el mago visitante presentó cargos contra la alianza por haber asesinado a un miembro de la Orden. Los miembros de la primera alianza presentaron cargos contra ese mago por privarlos de su propiedad mágica.",
+      "Las preguntas esenciales para el Tribunal en el primer caso son si el simple juramento es suficiente para hacer de un mago miembro de la Orden de Hermes, como sostiene la segunda alianza; o si requiere algo más, como la ratificación por parte de un quaesitor, como es la posición de la primera alianza. Para el segundo caso, el Tribunal tendrá que decidir si un miembro de una alianza puede ser considerado como propiedad de esa alianza, y si poner en peligro a esa persona constituye privar a la alianza de su poder mágico."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-sociedades",
+   "n": "Sociedades elementalistas",
+   "pags": "31-37",
+   "pdf": 31,
+   "bloques": [
+    {
+     "h": "Sociedades Elementalistas"
+    },
+    {
+     "p": "Muchos Elementalistas pertenecen a sociedades Elementalistas, que son grupos de Elementalistas de mentes afines que tienen las mismas ideas y prácticas generales, y por lo tanto pueden compartir más fácilmente su conocimiento con otros. Cada sociedad enseña Técnicas y Formas Elementalistas particulares, las cuales pueden ser aprendidas como cualquier otro Arte. Para aprender otras Técnicas (o Formas, aunque la mayoría de las sociedades enseñan las cuatro Formas) el Elementalista debe ser iniciado a través de un Culto Misterioso."
+    },
+    {
+     "p": "Es posible para un miembro con el Don de una sociedad Elementalista abrir a un estudiante con el Don as Artes asociadas con una sociedad. Esto le da una puntuación de 0 en todas esas Artes, y le permite usarlas, aunque no muy bien. La apertura de las Artes Favoritas de la sociedad sigue el mecanismo descrito en la Introducción, en Abrir el Don. Para el Total de Apertura, el Elementalista iniciador debe usar su (Inteligencia + Técnica Elementalista más alta + Forma Elementalista más baja + el nivel del aura). Si el Elementalista que realiza la ceremonia tiene una puntuación de menos de 2 en una o más de las Artes favorecidas por la sociedad, el estudiante recibe un Defecto Elementalista tal como Circunstancias adversas o Vulnerable a (Forma)."
+    },
+    {
+     "p": "Total de Apertura: Inteligencia + Técnica más alta + Forma más baja + aura Las Artes asociadas con una sociedad también indican las Virtudes en las cuales esa sociedad es probable que inicie un miembro sin el Don, usando las reglas de la Introducción, bajo Adquisición de Poderes de Brujo, en Iniciaciones."
+    },
+    {
+     "p": "Una sociedad generalmente favorece sólo dos Técnicas y las cuatro Formas; a continuación hay tres ejemplos de sociedades Elementalistas que podrían encontrarse en la Europa Mítica en 1220."
+    },
+    {
+     "caja": "Elisavet (\"Psychorrhax\")",
+     "p": [
+      "Características: Int 0, Per -1, Pre +2, Com -1, Fue -1, Vit +2, Des -2, Rap -2 Tamaño: 0 Edad: 51 Decrepitud: 1 (6)",
+      "Puntuación de confianza: 1 (3)",
+      "Puntuación de Informidad: 3 (0) Virtudes y defectos: Renegado; Controlar (Teúrgia), Invocación (Teúrgia); Afinidad con Controlar, Instruido, Elementalista de Aire; Entrometido (mayor), Atormentado por entidad sobrenatural; Infame, Vulnerable a Elementalista de Tierra Rasgos de personalidad: Sanguínea +5, Cruel +3, Solitaria +3 Reputación: Bruja 4 (marineros) Combate:",
+      "Esquivar: Init -2, Ataq n/a, Def -2, Daño n/a Aguante: +2 (+7 vs. aire, -5 vs. tierra,)",
+      "Niveles de Fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-5), -3 (6-10), -5 (11-15), Incapacitada (16-20), Muerta (21+)",
+      "Habilidades: Conocimiento Apóstoles de Apolonio 1 (rituales de iniciación), Artes Liberales 3 (lectura), Atención 3 (sonidos), Concentración 3 (mantener el control), Griego 5 (hacer preguntas), Embaucar 3 (actuar ingenuamente), Latín 4 (por escrito), Conocimiento Mágico 4 (elementales), Conocimiento Mar Mediterráneo 4 (barcos), Penetración 5 (controlar), Supervivencia 5 (islas), Nadar 3 ( agua corriente)",
+      "Artes: Controlar 18, Invocación 16 Arte Difícil: Elementalista de Aire 6 Equipo: Túnicas Carga:0 (0)",
+      "Apariencia: Una mujer delgada, de mediana edad, con cabello plateado y rasgos afilados, incluyendo ojos profundos pero brillantes. Lleva los restos de una rica túnica con capucha, curtida por el viento y la lluvia y remendada con pedacitos de saco y lona.",
+      "Elisavet era hija de un próspero y entendido consejero del duque de una gran ciudad (un mago hermético al servicio de un señor mundano), pero contra sus órdenes se involucró con un grupo de extraños místicos que la iniciaron en los caminos de los Apóstoles de Apolonio. Pronto se hizo obvio para la corte que había quedado embarazada, aunque ella protestó que seguía siendo virgen. Avergonzado por su comportamiento, su padre la repudió a ella y a su nombre, y después la llamó sólo Psychorrhax (\"rompecorazones\"). Por orden del duque fue desterrada de sus tierras, para ser transportada a Italia y vivir con parientes lejanos. Su barco se perdió en una terrible tormenta en el tránsito, pero sobrevivió y fue arrastrada a una isla en algún lugar del Mediterráneo. Poco después, dio a luz a un hijo, una criatura extraña y deforme con poderes sobrenaturales sobre la tierra y el mar.",
+      "Más de treinta años después, Elisavet se ha labrado una existencia confortable, aunque un tanto solitaria, en su isla de residencia; tiene un poderoso elemental aéreo que invocó y ató a un árbol en medio de la isla, que a menudo envía a espiar los barcos que pasan por allí y ocasionalmente a hundirlos, rescatando materiales de particular interés para ella como joyas, vino y libros. También ha hecho que su hijo le construya un palacio en forma de gruta de piedra y madera flotante, pero ella es cruel con él y cree que debe golpearlo para mantenerlo domado. Para introducir a Elisavet en una saga, un Director de Juego puede hacer que ataque a un barco con suministros para la alianza, o incluso que transporte a un mago. La edad es su mayor enemigo, y sabe que pronto sucumbirá a los años, pero una vez escuchó a su padre decir que estaba protegido por un ritual especial de longevidad que es común entre los de su orden. Podría pensar en secuestrar a un mago y pedir de rescate equipo mágico o tal ritual."
+     ]
+    },
+    {
+     "h": "Apóstoles de Apolonio"
+    },
+    {
+     "p": "Artes: Invocación (Teúrgia) , Controlar (Teúrgia) , y las cuatro Formas Elementalistas (Elementalista de Aire, Elementalista de Tierra, Elementalista de Fuego, Elementalista de Agua)."
+    },
+    {
+     "p": "Los primeros Elementalistas fueron antiguos hechiceros que fueron influenciados por la filosofía de maestros griegos como Empédocles, Galeno y Pitágoras. En lugar de usar sus poderes para invocar a los espíritus del inframundo, recurrieron a la magia de la naturaleza y a las leyes fundamentales que definían su mundo. Al sacar a relucir las cualidades mágicas de los objetos naturales, trajeron a la existencia a esos seres que los magos llamarían más tarde elementales. Al domar y aplicar astutamente los poderes de estas extrañas criaturas, estos invocadores elementales fueron capaces de realizar asombrosas hazañas."
+    },
+    {
+     "p": "Muchos Elementalistas creen que el primero de estos invocadores fue Apolonio de Tyana, un hacedor de milagros que supuestamente vivió en el siglo I d.C. Ellos sostienen que fue él y sus seguidores quienes originalmente desarrollaron las Artes Elementalistas, uniendo las ideas comunes de cuatro tipos diferentes de magia de los cuatro rincones del mundo antiguo, como lo describe su biógrafo Flavius Philostratus a finales del siglo III en este resumen (condensado):"
+    },
+    {
+     "p": "Apolonio de Tyana era bien nacido y bien educado, y de joven aprendió los misterios de los cultos pitagóricos, las habilidades mágicas de los magos babilónicos, y la sabiduría de los hombres santos de más al este, antes de formar un círculo de sus propios seguidores en Asia Menor. Vivió como filósofo itinerante y hacedor de milagros, yendo de templo en templo a lo largo de las costas del norte de Siria, Anatolia y Grecia. Viajó a través de Roma y a Iberia durante los últimos años de Nerón, y en el 69 d.C. navegó a Alejandría y el Alto Egipto, donde se reunió con una comunidad de ascetas sobrenaturales. En el 93 regresó a Roma para enfrentarse a cargos de magia y sedición. Según se informa, desapareció de la sala del tribunal y reapareció en Grecia, donde continuó su vida de vagabundeo hasta su muerte en el 96."
+    },
+    {
+     "p": "A partir de este relato, los seguidores de Apolonio creen que pueden rastrear las raíces de las filosofías elementales hasta los cultos de misterio griegos y romanos, la magia elemental hasta los antiguos magos babilónicos y los sabios del Lejano Oriente, y los avances de la medicina mágica hasta los pueblos de Egipto y el norte de África. Según ellos, es gracias a Apolonio que las Artes Elementalistas existen y son más o menos compatibles entre sí."
+    },
+    {
+     "p": "Debido a que estos hechiceros limítrofes son predominantemente ascéticos y generalmente libres de matices paganos comunes en otras tradiciones mágicas, los autodenominados \"Apóstoles\" a menudo creen fervientemente que están haciendo el trabajo de Dios, practicando una forma de invocación piadosa que no es impía o malvada como otras formas de hechicería, ya que no está manchada por el reino Infernal. Incluso se dice que algunos de estos Elementalistas tienen versiones de las Artes Elementalistas que están asociadas con el reino Divino más que con la Magia, permitiéndoles practicar sus poderes teúrgicos en el Dominio sin penalización."
+    },
+    {
+     "p": "En 1220, los Apóstoles de Apolonio son raros, pero se pueden encontrar en cualquier lugar de la Europa Mítica. Su influencia mágica es probablemente mayor en la región del Mediterráneo oriental, en las zonas salvajes entre los Tribunales de Levante y de Tebas, donde la magia teúrgica es más común. También se dice que hay un grupo de ellos que viven en un pequeño pueblo de los Grandes Alpes, en la región cercana a la Cueva de las Sombras Retorcidas, donde son apoyados por algunos de los magos Criamon que residen allí. Generalmente se consideran curiosidades mágicas, dignos compañeros de los magos, pero ciertamente no constituyen una amenaza para el dominio de la Orden de Hermes."
+    },
+    {
+     "h": "Ikhwan as-Safa’"
+    },
+    {
+     "p": "Artes: Invocación filosófica, refinación filosófica y las cuatro formas elementalistas (Elementalista de Aire, Elementalista de Tierra, Elementalista de Fuego, Elementalista de Agua)."
+    },
+    {
+     "p": "Los Hermanos de la Pureza, o Ikhwan asSafa', son un grupo secreto que sigue una variante del Islam que enseña que el único camino hacia la verdadera felicidad es que el alma de una persona regrese a Dios a través de la purificación lograda mediante el conocimiento."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "En la segunda mitad del siglo X eruditos islámicos fundaron Ikhwan as-Safa' en la ciudad persa de Basora. Esta fraternidad secreta de eruditos de la secta Isma'ili del Islam chiíta produjo una enciclopedia de su conocimiento que combinaba las enseñanzas de los más grandes filósofos griegos - Pitágoras, Sócrates, Platón, Aristóteles, Plotino, Euclides, Tolomeo, Pórfido e Iamblichus - con los antiguos clásicos de la India y Persia, y la Teología Musulmana. La secta Isma'ili del Islam chiíta se discute en Realms of Power: The Divine, página 113."
+    },
+    {
+     "p": "La naturaleza potencialmente herética de las Epístolas, descrita a continuación, obligó a los Hermanos a reunirse en secreto durante su redacción. Después de producir su trabajo, los hermanos se extendieron por todo el mundo islámico para distribuir sus epístolas. Proporcionaron gratuitamente copias a mezquitas y bibliotecas. Los Hermanos usan las Epístolas para probar subrepticiamente si un estudiante entiende el significado más profundo contenido en la obra, e invitan a aquellos que están dispuestos a dedicarse a una vida de mejoramiento intelectual a unirse a ellos. Los miembros de Ikhwan as-Safa están actualmente presentes en Andalucía, el Levante y en todo el norte de África."
+    },
+    {
+     "c": "Enseñanzas de los Hermanos de la Pureza"
+    },
+    {
+     "p": "Aunque la mayoría de los fundadores de los Hermanos de la Pureza eran musulmanes ismaelíes, están aceptando otras religiones y creen que la verdad se puede encontrar en todas las religiones. Los Hermanos creen que la búsqueda del conocimiento es alimento para el alma de una persona y que la única manera de obtener la felicidad en esta vida, y la salvación en la siguiente, es a través de los esfuerzos intelectuales. Según la filosofía de los Hermanos, las almas humanas individuales emanan de un alma universal, que regresará a Dios en el Día del Juicio. Seguir las enseñanzas de los Hermanos purifica el alma, extendiendo grandemente la vida del discípulo, y dándole un período más largo en el cual purificar su alma a través del estudio para asegurar la felicidad eterna en la vida después de la muerte."
+    },
+    {
+     "p": "Aunque los hermanos distribuyen libremente las epístolas, los libros no son más que una introducción a sus enseñanzas. Los Hermanos hacen cumplir una jerarquía interna que impide que los estudiantes avancen en sus poderes mágicos a expensas de otros aprendizajes. Los Hermanos se dividen en cuatro grados. El primer grado consiste en hombres jóvenes, a quienes se les enseña sólo los conocimientos básicos necesarios para obtener una educación. Sólo si un estudiante muestra la voluntad de dedicarse a una vida de aprendizaje avanza al segundo grado. El segundo grado a menudo no se alcanza hasta que el estudiante tiene 30 años o más de edad. Una vez que el estudiante domina las bases de la Filosofía, está listo para avanzar al estudio de la metafísica y la Teología. Las Puntuaciones de Habilidades mínimas para cada grado se enumeran a continuación."
+    },
+    {
+     "c": "Grado Puntuaciones de Habilidades"
+    },
+    {
+     "p": "2do Grado Árabe 5, Artes Liberales 4 3er Grado Philosophiae 4 4to Grado Teología (Islam) 4"
+    },
+    {
+     "p": "Para cuando un estudiante llega al cuarto grado, a menudo tiene más de 40 años de edad y ha dedicado la mayor parte de su vida a los Hermanos. Los estudiantes dedicados pueden, y a menudo lo hacen, avanzar más rápidamente, pero es la excepción más que la regla. La membresía a los Hermanos no es una ocupación, y adquirir los cimientos necesarios a menudo toma toda la vida para los estudiantes."
+    },
+    {
+     "p": "A los miembros de los Hermanos con el Don se les enseña Invocación Filosófica, Refinación Filosófica y todas las Formas Elementalistas, como se describió anteriormente. sin embargo, los miembros sin el Don sólo pueden tener acceso a sus Artes a través de la Iniciación. Los siguientes son tres Guiones que los Hermanos pueden usar. Debido a que el Ritual de Hacer el alma realmente conocida no es requerido para que un Hermano sin el Don utilice la magia de la tradición, sólo los muy dedicados la experimentan."
+    },
+    {
+     "c": "Juramento de sangre de"
+    },
+    {
+     "p": "CONVERTIRSE EN MIEMBRO DE"
+    },
+    {
+     "c": "Ikhwan as-Safa'"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 21 Bono de Guión: +18 (Prueba +3 , Ordalía mayor +9, Tiempo de Mistagogo +3, Tiempo de Iniciado +1 , Sacrificio +1, Bono Simpático +1)"
+    },
+    {
+     "p": "El solicitante debe viajar a una ciudad lejana, un viaje que requiera por lo menos una estación, obtener un libro allí que su grupo local de Hermanos no posea, y dar una copia de ese libro al grupo. El solicitante también debe escribir un tractatus sobre Artes Liberales, Philosophiae, o Teología (Islam) y proporcionar la única copia a su patrocinador. Una vez que el solicitante ha cumplido con estas tareas, obtiene la Virtud Mayor Refinación Filosófica. Tras pasar una estación aprendiendo con su patrocinador, el personaje adquiere una puntuación de 1 en Refinación Filosófica y el Defecto mayor Resistencia Elementalista Débil; si no completa este estudio, pierde la Virtud. Este Guión siempre falla si el solicitante no tiene las Puntuaciones requeridas de 4 o más en Artes Liberales, Philosophiae, y Teología (Islam) y una puntuación de 5 en árabe."
+    },
+    {
+     "c": "Ritual de descubrimiento de la"
+    },
+    {
+     "p": "NATURALEZA ELEMENTAL DEL HOMBRE"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bono de Guión: +12 ( Prueba +3, Ordalía menor +3, Tiempo de Mistagogo +3, Tiempo de Iniciado +1, Bono Simpático +1, Sacrificio +1)"
+    },
+    {
+     "p": "El solicitante debe viajar a una ciudad diferente de aquella a la que viajó anteriormente, obtener otro libro que su grupo local de Hermanos no posea, y dar ese libro al patrocinador. El personaje también debe traducir al árabe un tractatus o summa de Artes Liberales, Philosophiae o Teología (Islam) desconocido hasta ahora y proporcionar la única copia a su patrocinador. Una vez que el personaje ha realizado estas tareas, pasa una estación estudiando con el patrocinador. Al final de la estación, el personaje adquiere una puntuación de 1 en una Forma Elementalista y el Defecto menor Mentor. El mentor es el patrocinador del personaje en la Iniciación."
+    },
+    {
+     "caja": "Epístolas de los Hermanos de la Pureza y Amigos Leales",
+     "p": [
+      "Las Epístolas de los Hermanos de la Pureza y de los Amigos Leales, Rasa'il Ikhwan as-Safa' wa Khillan al-Wafa, son 52 rasa'il o cartas que se agrupan en cuatro secciones, generalmente denominadas libros. Cada libro es una colección de tractatus sobre una Habilidad específica, pero cuando se lee junto con la ayuda de \"La Epístola Integral\", los libros sirven como summae para Refinación y las cuatro Artes Elementalistas. La Epístola Integral, o Al-Risala al-Jami'a, es la clave para desvelar los secretos de las Epístolas, y sin ella, ningún personaje puede conocer los secretos de los Hermanos contenidos en los cuatro libros.",
+      "El Libro Uno, Ciencias Matemáticas, contiene 14 tractatus sobre Artes Liberales de Calidad 6-10 con una Calidad media de 8. El libro también sirve como summa para Elementalista de Aire, Nivel 3, Calidad 8.",
+      "El Libro Segundo, Ciencias Naturales, contiene 17 tractatus sobre Filosofía de la Calidad 5-9 con un promedio de Calidad de 7. El libro también sirve como summa para Elementalista de Agua, Nivel 4, Calidad 8.",
+      "El Libro Tres, Ciencias Psicológicas y Racionales, contiene 10 tractatus sobre Filosofía (filosofía moral) de Calidad 5-9 con una media de Calidad de 7. El libro también sirve como summa para Elementalista de Fuego de nivel 3, Calidad 8.",
+      "El Libro Cuatro, Ciencias Teológicas, contiene 11 tractatus sobre Teología (Islam) con Calidad 7-11 con una Calidad media de 9. El libro también sirve como summa para Elementalista de Tierra Nivel 3, Calidad 8.",
+      "\"La Epístola Integral\" es una summa sobre Filosofía (metafísica) Nivel 4, Calidad 9, y si se lee en conjunto con uno de los otros cuatro libros, sirve como un summa para la Refinación Filosófica de Nivel 2, Calidad 8. El personaje debe tener acceso a ambos textos durante la estación de estudio, y \"La Epístola Integral\" no proporciona ningún beneficio adicional si se lee junto con libros adicionales más allá de los primeros."
+     ]
+    },
+    {
+     "p": "La Forma elementalista que adquiere el personaje está siempre ligada a sus humores corporales: sanguíneos, coléricos, melancólicos o flemáticos. Los personajes gregarios o charlatanes reciben la Virtud Elementalista de Aire. Los personajes agresivos, valientes y leales reciben la Virtud Elementalista de Fuego. Personajes dóciles, estoicos o serenos reciben la Virtud Elementalista de Tierra. Personajes contemplativos, tímidos o taciturnos reciben la Virtud Elementalista de Agua. Este Guión siempre falla si el postulante no tiene las Puntuaciones requeridas de 4 o más en Artes Liberales, Philosophiae, y Teología (Islam) y una puntuación de 5 en árabe."
+    },
+    {
+     "c": "Ritual de hacer el alma"
+    },
+    {
+     "p": "REALMENTE CONOCIDA"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 21 Bono de Guión: +18 (Prueba +3, Ordalía mayor +9, Tiempo de Mistagogo +3 , Tiempo de Iniciado +1 , Sacrificio +1, Bono Simpático +1)"
+    },
+    {
+     "p": "El postulante debe escribir una summa de al menos Nivel 3 y proporcionar la única copia a su patrocinador. Una vez que el solicitante ha cumplido con estas tareas, pasa una estación bajo la tutela de su patrocinador. Al final de esa estación, el personaje adquiere la Virtud mayor Philosophiae Elemental y el Defecto mayor Requerimientos de estudio. Este Guión siempre falla si el postulante no tiene las Puntuaciones requeridas de 4 o más en Artes Liberales, Philosophiae, y Teología (Islam) y una puntuación de 5 en árabe."
+    },
+    {
+     "c": "Personajes"
+    },
+    {
+     "p": "Algunos hermanos sin el Don nacen con la Virtud Philosophiae Elemental, pero estos personajes son raros. El miembro promedio con el Don no tiene conocimiento de los Hermanos o de su magia antes de leer las Epístolas. Por cada año que los Hermanos se dedican a los estudios, reciben 30 puntos de experiencia para gastar en Habilidades Arcanas y Académicas. Todos los Hermanos tienen algún grado de Conocimiento de la Organización: Hermanos de la Pureza. Los Hermanos Menores concentran sus estudios en Habilidades Académicas, especialmente en Artes Liberales, Filosofía y Teología. La naturaleza ecléctica de las enseñanzas de los Hermanos significa que los miembros pueden estudiar Teología de todas las religiones. Los miembros de los Hermanos también estudian Habilidades Arcanas, especialmente Conocimiento (Reino), pero estos temas nunca se discuten públicamente, y esconden cuidadosamente cualquier libro sobre estos temas. Los hermanos también animan a sus miembros a estudiar otros idiomas, especialmente hebreo, persa, griego y latín."
+    },
+    {
+     "p": "A diferencia de Tulab Ibn Sina (ver abajo), los Hermanos de la Pureza son bastante igualitarios en su membresía. Todos los miembros deben estar alfabetizados antes de ser considerados para la iniciación, pero los Hermanos a veces alientan a personajes piadosos o a aquellos con deseos de aprender dándoles regalos anónimos de libros o fondos para permitir que los miembros potenciales se concentren en sus estudios. Además de sus Artes, muchos Ikhwan as-Safa' conocen la Alquimia Mítica o Herbolaria Mítica. (Ver Capítulo 5: Brujos Ilustrados). Ikhwan as-Safa' a menudo tiene defectos relacionados con su secta Isma'ili del Islam, que está oprimida en muchas áreas, y su devoción por la búsqueda del conocimiento a menudo da como resultado los defectos de Determinado, Propósito elevado, Obsesión, Susceptible, o Pío."
+    },
+    {
+     "h": "Tulab Ibn Sina"
+    },
+    {
+     "p": "Artes: Invocación Medicinal, Adivinación Medicinal y las cuatro Formas Elementalistas (Elementalista de Aire, Elementalista de Tierra, Elementalista de Fuego, Elementalista de Agua)."
+    },
+    {
+     "p": "Esta tradición está compuesta por los médicos más destacados del mundo islámico. Los Tulab Ibn Sina, o los estudiantes de Avicena, como se les conoce en Occidente, utilizan sus excepcionales conocimientos de Medicina y de las Artes Elementalistas para servir a sus gobernantes locales. Los Tulab Ibn Sina son famosos en todo el mundo islámico por mantener hospitales y proporcionar socorro a la gente común."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Abu Ali al-Hussain Ibn Abdallah Ibn Sina, fundador de la tradición, nació en 980 cerca de la ciudad persa de Bujara. Ibn Sina había memorizado el Corán y había comenzado a estudiar Medicina a la edad de 13 años. Cuando tenía 17 años, ya era famoso por sus conocimientos médicos, y curó al sultán de Bujara de una terrible enfermedad cuando ningún otro médico podía hacerlo. El sultán recompensó a Ibn Sina con el acceso a su vasta biblioteca donde Ibn Sina descubrió los escritos místicos de antiguos eruditos y magos. Ibn Sina combinó las enseñanzas de Aristóteles, Galeno e Hipócrates con el conocimiento mágico de los magos persas, árabes e indios para mejorar enormemente su conocimiento de Medicina y de las Artes Elementalistas."
+    },
+    {
+     "p": "Cuando el sultán murió, Ibn Sina se vio envuelto en las luchas por el trono y el vencedor lo encarceló. Ibn Sina utilizó su magia para escapar y huyó a la corte de un sultanato cercano. A lo largo de su vida, los efectos sociales de El Don a menudo obligaron a Ibn Sina a viajar de corte en corte. Su reputación como médico era tal que tenía pocos problemas para recibir invitaciones de varios gobernantes, pero el Don inevitablemente le impedía quedarse demasiado tiempo en la corte."
+    },
+    {
+     "c": "Enseñanzas de Ibn Sina"
+    },
+    {
+     "p": "Muchos estudiantes de Medicina se acercaron a Ibn Sina durante sus viajes para solicitar entrenamiento, pero sólo seleccionó musulmanes con el Don o aquellos que mostraban aptitud para las Artes Elementalistas. Ibn Sina enseñó a varios estudiantes a lo largo de su vida, y les instruyó sobre la importancia de adquirir conocimientos y transmitirlos. Ibn Sina a menudo aceptaba estudiantes que no eran musulmanes devotos, y siempre les instruía en la importancia de seguir los principios del Corán. No dudó en despedir a los estudiantes que no llegaron a ser más justos o que mostraron pocas posibilidades. Tulab Ibn Sina sigue los mismos principios hoy en día. El grupo está en constante búsqueda de médicos excepcionales y curanderos sin entrenamiento que sean aptos para ser enseñados en las Artes Elementalistas. Si el estudiante también es musulmán, entonces el Tulab Ibn Sina acepta al nuevo estudiante en el redil."
+    },
+    {
+     "p": "Los miembros con el Don de esta tradición aprenden Invocación Medicinal, Adivinación Medicinal, y todas las Formas Elementalistas. sin embargo, los miembros sin el Don, sólo pueden acceder a sus Artes a través de la Iniciación. Ya que el Ritual de Refinación del Personaje del Médico no es necesario para que un miembro utilice la magia de la tradición, sólo los muy dedicados se someten a él."
+    },
+    {
+     "c": "Rito de probar la dedicación"
+    },
+    {
+     "p": "DEL MÉDICO"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 21 Bono de Guión: +18 (Prueba +3, Ordalía mayor +9, Tiempo de Mistagogo +1, Tiempo de inciado +1, Bonus simpático +2)"
+    },
+    {
+     "p": "El postulante debe viajar a una ciudad donde haya ocurrido una epidemia o un desastre. El postulante debe hacer todo lo que esté en su mano para ayudar a los afectados y debe atender cualquier solicitud de ayuda que reciba durante un año. Una vez que el solicitante ha cumplido esta tarea, pasa una estación aprendiendo Adivinación Medicinal con su patrocinador. Al final de esa estación, el personaje adquiere una puntuación de 1 en Adivinación Medicinal y el Defecto mayor Restricción (no se puede afectar a sí mismo). Este guión siempre falla si el solicitante no tiene el requisito de Puntuaciones de 3 o más en Medicina y Cirugía."
+    },
+    {
+     "c": "Ritual para descubrir el"
+    },
+    {
+     "p": "HUMOR DEL MÉDICO"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bono de Guión: +11 (Prueba +3, Ordalía menor +3, Tiempo de Mistagogo +3, Tiempo de Iniciado +1, Bono Simpático +1)"
+    },
+    {
+     "p": "El postulante ha de estar gravemente herido (herida media) y verse obligado a recuperarse en un hospital para indigentes. El postulante no puede decir a nadie cuál es su verdadero estado y puede recibir solamente el tratamiento que se proporciona a los pobres. Si el personaje sobrevive, pasa una estación estudiando con el patrocinador. Al final de la estación, el personaje adquiere una puntuación de 1 en una Forma Elementalista y el Defecto menor Voto. El personaje jura encontrar y entrenar a un estudiante adecuado en la tradición. Este guión siempre falla si el solicitante no tiene el requisito de Puntuaciones de 4 o más en Medicina y Cirugía."
+    },
+    {
+     "p": "La Forma elementalista que adquiere el personaje está ligada a su propio humor corporal: sanguíneo, colérico, melancólico o flemático. Personajes gregarios o charlatanes reciben la Virtud Elementalista de Aire. Personajes agresivos, valientes y leales reciben la Virtud Elementalista de Fuego. Personajes dóciles, estoicos o serenos reciben esa Virtud Elementalista de Tierra. Personajes contemplativos, tímidos o taciturnos reciben la Virtud Elementalista de Agua."
+    },
+    {
+     "c": "Ritual de mejora del personaje"
+    },
+    {
+     "p": "DEL MÉDICO"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 21 Bono de Guión: +18 (Prueba +3, Ordalía mayor +9, Tiempo de Mistagogo +3, Tiempo de Iniciado +1, Bono Simpático +1, Sacrificio +1)"
+    },
+    {
+     "p": "El postulante debe pasar un año sanando a los pobres y no puede aceptar ninguna recompensa o pago. Una vez que el postulante ha terminado, pasa una estación bajo la tutela de su patrocinador. Al final de esa estación, el personaje adquiere la Virtud mayor Medicina Elemental y el Defecto mayor Requerimientos de estudio. Este guión siempre falla si el postulante no tiene Puntuaciones de 5 o más en Medicina y Cirugía."
+    },
+    {
+     "c": "Rito de Apertura de la Mente"
+    },
+    {
+     "p": "Ibn Sina enseñó a sus estudiantes que un erudito disciplinado, justo e iluminado podía obtener el Don de la profecía. Este objetivo motiva a muchos miembros de Tulab Ibn Sina en sus estudios. Sólo después de que un estudiante obtiene experiencia en Medicina, Artes Liberales, Árabe, Filosofía y Teología (Islam) y muestra un compromiso de actuar con rectitud, los ancianos de Tulab Ibn Sina lo consideran adecuadamente preparado para someterse al Rito de Apertura de la Mente. Aquellos que completan exitosamente la Iniciación son respetados por sus pares dentro de la tradición, lo cual se refleja como Reputación (Estudiante Iluminado) 3."
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bono de Guión: +12 (Prueba +3, Ordalía menor +3, Tiempo de Mistagogo +3, Tiempo de Iniciado +1, Bono Simpático +2)"
+    },
+    {
+     "p": "El Suplicante debe viajar a la tumba de Ibn Sina en la ciudad persa de Hamadán, donde pasa una estación ayunando durante el día, meditando y orando. El personaje debe abstenerse de pecar durante toda una estación. Al final de la estación, el jugador hace una tirada de Vitalidad contra un Factor de Dificultad de 9. El Factor de Dificultad es modificado por cualquier Rasgo de Personalidad que anime o desanime el comportamiento correcto. Si la tirada no tiene éxito, el personaje puede quedarse para una estación adicional. Una vez que el personaje pasa una estación comportándose correctamente, regresa al patrocinador para recibir una estación de instrucción. Al final de esa estación, el personaje adquiere una puntuación de 1 en Premoniciones y el defecto Visiones. Este Guión siempre falla si el Suplicante no tiene las Puntuaciones requeridas de 5 o más en Medicina, Artes Liberales, Árabe, Filosofía y Teología (Islam)."
+    },
+    {
+     "c": "Personajes"
+    },
+    {
+     "p": "La gran mayoría de los miembros de Tulab Ibn Sina no nacen con las Virtudes apropiadas, sino que adquieren Medicina Elemental, Invocación, Adivinación y una de las cuatro Artes Elementales cuando los Tulab Ibn Sina determinan que son dignos de Iniciación. El periodo de formación de Tulab Ibn Sina es relativamente corto pero intenso. En un período de cinco años, el estudiante gana 150 puntos de experiencia para gastar en Habilidades Académicas y Arcanas. Tulab Ibn Sina se centra en las siguientes habilidades: Artes Liberales, Conocimiento de Organización: Estudiantes de Avicena, Medicina, Filosofía, Teología (Islam), y Cirugía. Todos los miembros de la tradición son expertos en árabe y medicina, y un estudiante con una puntuación inferior a 4 en cualquiera de ellos es raro."
+    },
+    {
+     "p": "Los miembros de Tulab Ibn Sina generalmente provienen de entornos ricos, e incluso aquellos que nacieron en circunstancias más humildes pueden adquirir riqueza y estatus social con su conocimiento de Medicina. Los estatus sociales apropiados para personajes en tierras islámicas se discuten en Realms of Power: The Divine, página 114. Con frecuencia poseen las Virtudes Conocimiento arcano, Instruido, Famoso, Infancia privilegiada, Contactos sociales, Influencia política, Rico y Trotamundos. Los personajes criados en tierras islámicas con la Virtud de Instruido pueden asignar 50 puntos de experiencia al árabe, persa, griego, latín, teología (Islam), ley islámica y artes liberales. La ley islámica es el equivalente de Derecho Civil y Canónico en Occidente."
+    },
+    {
+     "p": "Además de sus Artes Favoritas, algunos miembros del Tulab Ibn Sina también conocen Herbolario Mítico. (Ver Capítulo 5: Brujos Ilustrados) Tulab Ibn Sina a menudo tiene defectos relacionados con su religión - Pío, Moderado y Propósito elevado son particularmente apropiados. Para una descripción más completa del Islam, ver Realms of Power: The Divine pág. 101."
+    },
+    {
+     "h": "Integración Hermética"
+    },
+    {
+     "p": "La magia de los Elementalistas puede ser convertida en magia hermética con relativa facilidad - de hecho, ya ha tenido lugar, ya que algunos magos ya poseen Elementalista como una Virtud Hermética. Cualquiera de las Virtudes especiales de fondo que les son propias (Medicina Elemental, Philosophiae Elemental, o Teúrgia Elemental) puede convertirse en una Virtud Hermética con un Avance Menor, afectando en su lugar a las Formas de Aquam, Auram, Ignem, o Terram."
+    },
+    {
+     "p": "Los Magos que logran un Avance Mayor pueden adaptar un Arte Elementalista a la magia Hermética, lo que tiene el siguiente efecto: un mago puede sustituir su puntuación en una Técnica o Forma Hermética apropiada por su puntuación en el Arte Elementalista. En esencia, puede utilizar un Arte Hermético apropiado como si fuera el Arte Elementalista. Esto significa que al adaptar Invocación y Elementalista de Aire, puede invocar objetivos aéreos que no puede percibir con magia Hermética, sin necesidad de una Conexión Arcana; o al integrar Controlar, Invocación y Elementalista de Tierra en su magia, puede afectar a objetivos de tierra cuya resistencia ya ha penetrado con un hechizo de invocación sin necesidad de penetrar de nuevo; o al adaptar Refinación y Elementalista de Fuego, puede crear vis Ignem en lugar de Vim vis en su laboratorio."
+    },
+    {
+     "p": "Este es un ejemplo de un Avance que tendría muy pocas implicaciones negativas para la Orden si se incorporara a Teoría Mágica. Una vez que la magia elementalista se volviese común, es probable que los elementalistas que tuviesen el Don fuesen invitados a unirse a la Casa Ex Miscellanea, aunque es posible que su tradición limítrofe quedase completamente subsumida si no hubiese características que distinguiesen su magia de la de otros magos. Por lo tanto, puede haber quienes prefieran ver que los poderes de los Elementalistas permanecen siendo únicos para ellos, y quienes los protegen contra la integración. O, puesto que la invocación tiene tan mala reputación en la Europa Mítica, también es posible que haya quienes en la Orden se opongan a integrar la magia de tan dudosa procedencia en su propia magia, e incluso puedan creer que todos los invocadores son una amenaza que debería ser destruida."
+    },
+    {
+     "p": "Puede ser que algunos descubrimientos Elementalistas ya se hayan logrado, y se hayan extendido por toda la Orden, pero aún así se mantengan cuidadosamente custodiados por un Culto de Misterio. Elementalista puede ser considerado un Misterio Exterior para un grupo Hermético Elementalista, ya que se sabe que esa Virtud existe entre los magos, o quizás es un ejemplo de un misterio que se ha vuelto común a varios cultos diferentes, y por lo tanto ya no es secreto."
+    },
+    {
+     "caja": "Escritos de Ibn Sina",
+     "p": [
+      "Ibn Sina fue un autor prolífico y animó a sus alumnos a seguir su ejemplo de sintetizar obras anteriores y añadir sus propios conocimientos a las asignaturas de Medicina, Artes Liberales, Filosofía y Teología (Islam). La obra más famosa de Ibn Sina, Al-Qanun fil-Tibb, es un estudio de todo el cuerpo de aprendizaje médico, desde la escritura de los Antiguos hasta las fuentes musulmanas contemporáneas. La mayoría de los eruditos occidentales consideran los cinco libros del Canon de Medicina, como se le conoce en Occidente, como la autoridad en la materia.",
+      "Al-Qanun fil-Tibb (Canon de Medicina), Summa Nivel 6, Calidad 9, para Medicina y Summa Nivel 6, Calidad 9, para Adivinación Medicinal. Las secciones sobre Adivinación son inútiles para quien no posea la Virtud Medicina Elemental.",
+      "Kitab ash-Shifa, Summa Nivel 4, Calidad 9, Artes Liberales y Summa Nivel 5, Calidad 9, para cada una de las cuatro Artes Elementalistas (Elementalista de Aire, Elementalista de Tierra, Elementalista de Fuego y Elementalista de Agua). Las secciones sobre Habilidades Elementales son incomprensibles para cualquiera que no posea las Virtudes Adivinación medicinal, Invocación medicinal o Medicina Elemental."
+     ]
+    }
+   ]
+  }
+ ]
+}

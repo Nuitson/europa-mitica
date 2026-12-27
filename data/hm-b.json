@@ -1,0 +1,1477 @@
+{
+ "fuente": "«Magia Limítrofe, edición revisada» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "b-brujas",
+   "n": "Brujas rurales",
+   "pags": "38-40",
+   "pdf": 38,
+   "bloques": [
+    {
+     "h": "Brujas Rurales"
+    },
+    {
+     "p": "Las Brujas Rurales son una tradición limítrofe muy difundida en la Europa Mítica, y muchos pueblos pequeños cuentan con una o dos Brujas Rurales entre sus ciudadanos. Otras Brujas Rurales viven en cabañas aisladas en el campo, pero la gente local sabe cómo encontrar a estas ancianas y ancianos cuando se les necesita. Y saben que las brujas usan sus fetiches, pociones y encantamientos para lograr cosas más allá del conocimiento de los mortales. Una bruja puede hablar con los animales salvajes, maldecir a sus enemigos, o hacer de zahorí buscando algo más que agua. Puede volar entre las nubes, ver con la Clarividencia, o curar a personas y animales por igual. O incluso puede tener el poder de tomar la forma de un animal por sí misma."
+    },
+    {
+     "p": "Casi todas las Brujas Rurales carecen del Don, por lo que la gente común no tiene miedo de acercarse a ellas en busca de ayuda cuando está atormentada por molestias sobrenaturales, incluidas las enfermedades, y por lo tanto estas mujeres forman una parte importante de la comunidad. Por otro lado, algunas Brujas Rurales tienen el Don y por lo tanto sufren de las penalizaciones sociales habituales. Estas Brujas Rurales con el Don son tratadas con miedo y sospecha, y a menudo son consideradas por la gente común como una fuente de peligro sobrenatural."
+    },
+    {
+     "p": "La Iglesia se opone a las Brujas Rurales, a las que (en gran parte inexactamente) considera como remanentes de la primitiva superstición pagana, pero las Brujas Rurales en general son ignoradas por la jerarquía de la Iglesia en todos los niveles. Algunos funcionarios de la Iglesia creen que las Brujas Rurales sacan su poder del Infierno, y organizan con éxito juicios por crímenes de herejía sobre esta base. Las Brujas Rurales no están, de hecho, conectadas con el Infierno en absoluto - aunque sí lo están algunas otras tradiciones limítrofes de las \"brujas\". Si su saga sigue la historia, la persecución de brujas, de todas las clases, inspirada en la Iglesia, y las quemas masivas de brujas no ocurren realmente hasta varios siglos después del período de la Quinta Edición del Ars Mágica (1220 d.C.)."
+    },
+    {
+     "caja": "Semilla de historia: Esclavos",
+     "p": [
+      "Los magos de una alianza dominada por una cábala de Tytalus ha descubierto que (al menos algunas) Brujas Rurales pueden preparar pociones para restaurar la Fatiga - una ruptura con el supuesto Límite de Energía para la magia Hermética. Si esto hubiera sido descubierto por los magos Bonisagus, se podría haber anunciado una nueva y rentable dirección de la investigación, pero los magos Tytalus adoptaron un enfoque más directo. Rastrearon, atacaron y capturaron un aquelarre de Brujas Rurales, encarcelándolas en una mazmorra bajo su fortaleza-alianza. Los magos utilizan la magia de Rego Mentem para obligarles a preparar pociones.",
+      "La cábala de Tytalus ha ganado desde entonces varios duelos usando en secreto estas pociones, y también disfrutan de la libertad de fatigarse a sí mismos mientras hacen hechizos sin consecuencias. Los jugadores pueden involucrarse si empiezan a vender pociones para la Fatiga, o si crean exuberantes inconvenientes sobre ellos. Los quaesitores pueden ser enviados a investigar, o los maestros Tremere de certamen pueden sospechar que los Tytalus tienen una nueva estrategia. Por supuesto, los personajes jugadores podrían ser miembros de la cábala de Tytalus."
+     ]
+    },
+    {
+     "p": "A diferencia de los Magos Herméticos, las Brujas Rurales no tienen un equivalente a la Orden de Hermes, con sus Casas, la política de los Tribunales y las pretensiones de los latinos. En cambio, las Brujas Rurales practican silenciosamente su magia en pequeños grupos localizados llamados aquelarres, que suelen estar formados por una \"madre\" mayor y una serie de \"hijas\". Como la gente común, la mayoría de las Brujas Rurales nunca viajan lejos de su lugar de nacimiento, y por lo tanto nunca se encuentran con un miembro de otro aquelarre, excepto en el raro y funesto sabbat. La vida insular de Brujas Rurales significa tanto que las innovaciones se estancan en esta tradición limítrofe, como que las prácticas de los aquelarres pueden divergir salvajemente, dependiendo de la naturaleza y las capacidades de cada uno de los miembros de los aquelarres."
+    },
+    {
+     "p": "La Orden de Hermes en general sabe que existen Brujas Rurales, pero las brujas son, en general, consideradas arrogantemente como pobres practicantes de la magia campesina que no tiene ninguna importancia ni amenaza particular. Es menos conocido que algunas Brujas Rurales tienen el Don, y poco se sabe realmente sobre los detalles de la magia de la Brujas Rurales."
+    },
+    {
+     "caja": "Hombres Brujos",
+     "p": [
+      "Los Brujos Folclóricos masculinos son poco comunes, y algunas versiones de las iniciaciones de la Bruja Rural sólo funcionan con personajes femeninos. Algunos aquelarres están compuestos en su totalidad por hombres Brujos Folclóricos, aunque esto es raro."
+     ]
+    },
+    {
+     "h": "Creación de un personaje de Bruja Rural"
+    },
+    {
+     "p": "Una Bruja Rural puede ser generada como un personaje con el Don o sin el Don. Una Bruja Rural sin el Don puede ser creada como un compañero o como un personaje grog. En todos los casos debes obedecer las reglas normales para asignar Virtudes y Defectos a un personaje. Independientemente de si la Bruja Rural tiene o no el Don, también debes asignar al menos un Defecto que impacte en las habilidades mágicas de la Bruja Rural. Finalmente, todas las Brujas Rurales deben tomar la Virtud de Estatus social gratuito: Bruja Rural."
+    },
+    {
+     "p": "Asigna los puntos de experiencia de Bruja Rural como a un personaje normal - excepto que en algún momento, generalmente alrededor de los diez años, el personaje es adoptado por una Bruja Rural, quien inicia su introducción en un aquelarre de Brujas Rurales. Esto es el equivalente del Aprendizaje Hermético para la Bruja Rural, y suele durar diez años. Para representar el aprendizaje de la Bruja Rural, puedes gastar 200 puntos de experiencia en cualquier habilidad del personaje. Esto es menos de lo que recibe un mago porque un aprendizaje de Bruja Rural es más corto y las Brujas Rurales no tienen un método de entrenamiento tan sistemático y organizado. Después de su aprendizaje, a una Bruja Rural se le asigna el número normal de puntos de experiencia para un personaje cada año; es decir, 15 puntos de experiencia cada año, aunque esto puede verse afectado por la Virtud de Rico o el Defecto de Pobre."
+    },
+    {
+     "p": "Si la Bruja Rural tiene el Don, entonces parte de su aprendizaje es la Apertura del Don, que le da siete Habilidades Sobrenaturales favorecidas (normalmente Empatía animal, Maldición, Zahorí, Vuelo, Sanar, Clarividencia, y Cambiaformas). Durante y después de su aprendizaje puedes gastar libremente puntos de experiencia en estas Habilidades Sobrenaturales, incluso si ella no tiene las Virtudes requeridas."
+    },
+    {
+     "p": "Por otro lado, si la Bruja Rural no tiene el Don sólo puede asignar sus puntos de experiencia a Habilidades Sobrenaturales de las que tenga las Virtudes correspondientes. A veces un personaje que nace con las Virtudes requeridas es encontrado y luego entrenado por una Bruja Rural; alternativamente, los aquelarres de Brujas Rurales tiene acceso a ritos de iniciación (ver abajo) que pueden ser usados para desarrollar estas Virtudes Sobrenaturales para los personajes sin el Don. Sin embargo, no todos los aquelarres tienen acceso a un conjunto completo de siete ritos de iniciación para enseñar a sus miembros sin el Don. Si tu personaje desarrolló Virtudes Sobrenaturales a través de la iniciación, también debes asignarle los Defectos infligidos como ordalías por el aquelarre. Obviamente, una Bruja Rural sin el Don creado como un personaje grog es probable que tenga menos Virtudes Sobrenaturales (y que sea menos poderoso) que uno creado como un personaje compañero."
+    },
+    {
+     "p": "Después del aprendizaje, si deseas que un personaje Bruja Rural trabaje en actividades de laboratorio (ver más adelante) durante la generación del personaje, asume que tiene acceso a un laboratorio estándar en un aura de magia de 3 (a menos que la compañía regule de otra manera), y que puede gastar hasta cuatro veces su puntuación de Teoría Mágica Bruja Rural en vis. Cada estación gastada en actividades de laboratorio reduce el número de puntos de experiencia recibidos para ese año en 10, y una Bruja Rural sólo puede gastar dos estaciones al año en actividades de laboratorio - a menos que sea Rico o Pobre. Un personaje Rico puede gastar tres estaciones al año en actividades de laboratorio y un personaje Pobre sólo puede gastar una estación al año en trabajo de laboratorio."
+    },
+    {
+     "h": "Puntuaciones de Habilidades mínimas"
+    },
+    {
+     "p": "Después del aprendizaje, una Bruja Rural con el Don debe tener una puntuación mínima de 1 en las siguientes Habilidades: Empatía animal, Maldición, Zahorí, Vuelo, Sanar, Clarividencia, Cambiaformas, y Teoría Mágica Bruja Rural. Una Bruja Rural sin el Don puede carecer de algunas de las Habilidades Sobrenaturales, y necesita la correspondiente Virtud Sobrenatural para cada Habilidad Sobrenatural que tiene. Obviamente, si una Bruja Rural con el Don tiene alguna Habilidad Defectuosa no tendrá puntuación en esas Habilidades."
+    },
+    {
+     "p": "También es una buena idea que una Bruja Rural tenga una puntuación en las Habilidades Manejo de Animales, Concentración, Conocimiento de Organización: Bruja Rural, y Penetración."
+    },
+    {
+     "p": "Si quieres que la Bruja Rural esté alfabetizada debe tener una puntuación de al menos 4 en un idioma (que no tiene que ser latín), y una puntuación de al menos 1 en Artes Liberales. Si ella también es escritora, debe tener una puntuación de 5 en ese idioma. Una Bruja Rural alfabetizada también puede encontrar útil la Profesión (Escriba), si quiere copiar textos."
+    },
+    {
+     "h": "Nuevas virtudes y defectos"
+    },
+    {
+     "p": "Al crear un personaje Bruja Rural con el Don puedes asignarle Virtudes y Defectos Herméticos, si son apropiados a sus habilidades. Las Virtudes y defectos sobrenaturales son accesibles a todos los personajes Bruja Rural."
+    },
+    {
+     "c": "Bruja Rural"
+    },
+    {
+     "p": "Virtud gratuita de estatus social El personaje ha sido entrenado como Bruja Rural. Puede realizar actividades de laboratorio de Bruja Rural como preparar pociones, utiliza métodos de lanzamiento de Bruja Rural con sus Virtudes Sobrenaturales y gana las defensas mágicas asociadas, y es miembro de un aquelarre que asiste a las reuniones de sabbat. Como no está apoyada por una alianza, como lo está un mago, debe pasar dos estaciones cada año para mantenerse - normalmente realizando servicios mágicos para la comunidad local. Esta Virtud es compatible con muchas otras Virtudes y Defectos de Estatus social, y con Rico y Pobre."
+    },
+    {
+     "c": "Apertura defectuosa del Don de Bruja Rural"
+    },
+    {
+     "p": "Defecto Hermético Menor La Apertura del Don de la Bruja Rural fue defectuosa - ella no trata una de las siete Habilidades Sobrenaturales de la Bruja Rural como favorecida, y puede que no aprenda la Habilidad durante la generación del personaje. Este defecto puede ser tomado varias veces, una vez por cada habilidad sobrenatural diferente. Ella todavía puede aprender la Habilidad en un momento posterior, pero sufre las penalizaciones usuales por aprender una Habilidad Sobrenatural. Además, incluso si finalmente aprende la Habilidad, sufre una penalización de -1 en todos los totales generados con ella. Este defecto es Hermético ya que sólo puede ser tomado por Brujas Rurales con el Don; normalmente no está disponible para los personajes con el Don que no son Brujas Rurales."
+    },
+    {
+     "c": "Maldición"
+    },
+    {
+     "p": "Virtud Sobrenatural Mayor La Bruja Rural puede maldecir a otros personajes. Tiene una puntuación de 1 en la Habilidad Sobrenatural Maldición (ver más adelante)."
+    },
+    {
+     "c": "Sanar"
+    },
+    {
+     "p": "Virtud Sobrenatural Mayor La Bruja Rural puede sanar personajes y tiene una puntuación de 1 en la Habilidad Sobrenatural Sanar (ver más adelante)."
+    }
+   ]
+  },
+  {
+   "id": "b-magia",
+   "n": "Magia de bruja",
+   "pags": "40-44",
+   "pdf": 40,
+   "bloques": [
+    {
+     "c": "Magia de Bruja Rural"
+    },
+    {
+     "p": "AMPLIFICADA"
+    },
+    {
+     "p": "Virtud Sobrenatural Mayor La Bruja Rural puede gastar niveles de fatiga para aumentar su Total de Lanzamiento. Aumenta su Total de Lanzamiento en 5 por cada nivel de Fatiga gastado."
+    },
+    {
+     "c": "Sanar Animal"
+    },
+    {
+     "p": "Virtud Sobrenatural Menor La Bruja Rural puede curar animales, y tiene una Habilidad Sobrenatural Sanar Animal con una Puntuación de 1. Esto funciona exactamente igual que la Habilidad Sanar excepto que funciona en animales en vez de personas (gastando vis Animal en vez de Corpus). Un personaje de Bruja Rural también puede hacer pociones usando esta habilidad. Esto no es normalmente una Habilidad Favorita de Brujas Rurales, aunque sí lo es para algunas variantes de aquelarres. El personaje también puede tener la habilidad de Sanar."
+    },
+    {
+     "c": "Pociones concentradas"
+    },
+    {
+     "p": "Virtud Sobrenatural Menor La Bruja Rural puede usar hasta cuatro veces su puntuación en la Habilidad Teoría Mágica Bruja Rural en vis en una estación cuando prepara pociones (ver más adelante). Esto es el doble de la cantidad habitual de vis que se puede usar."
+    },
+    {
+     "c": "Experto en destilado de Pociones"
+    },
+    {
+     "p": "Virtud Sobrenatural Menor La Bruja Rural duplica la Habilidad Sobrenatural utilizada para calcular su Total de Laboratorio en el destilado de pociones (ver más adelante), lo que aumenta la Potencia del destilado."
+    },
+    {
+     "c": "Vuelo"
+    },
+    {
+     "p": "Virtud Sobrenatural Menor El personaje de la Bruja Rural puede volar. Tiene una puntuación de 1 en la Habilidad Sobrenatural Vuelo (ver más adelante)."
+    },
+    {
+     "c": "Luna indolora"
+    },
+    {
+     "p": "Virtud Sobrenatural Menor La Bruja Rural no sufre una herida media durante cada mes de su Luna de Bruja (ver más adelante)."
+    },
+    {
+     "c": "Bruja Rural bien entrenada"
+    },
+    {
+     "p": "Virtud general menor Debido a la calidad de su iniciación en la tradición de Bruja Rural, el personaje recibe 50 puntos de experiencia extra para gastar durante su aprendizaje. Esta Virtud puede ser tomada varias veces."
+    },
+    {
+     "p": "Tradición Primitiva"
+    },
+    {
+     "p": "Defecto mayor Sobrenatural La Bruja Rural es incapaz de destilar pociones (ver más adelante)."
+    },
+    {
+     "c": "Tradición enrarecida"
+    },
+    {
+     "p": "Defecto mayor Sobrenatural La Bruja Rural sólo puede usar sus Habilidades Sobrenaturales a través de pociones. Es decir, debe preparar y beber una poción adecuada cuando usa sus Habilidades Sobrenaturales; no puede usar los otros métodos de lanzamiento de Bruja Rural."
+    },
+    {
+     "c": "Luna áspera"
+    },
+    {
+     "p": "Defecto Menor Sobrenatural La Bruja Rural sufre una Herida Grave (en lugar de una Herida Media) durante cada mes de su Luna de Bruja (ver más adelante)."
+    },
+    {
+     "c": "Maldiciones de Corto Alcance"
+    },
+    {
+     "p": "Defecto Menor Sobrenatural Las maldiciones lanzadas por la Bruja Rural sólo son efectivas si el fetiche de maldición está a menos de 100 yardas del objetivo. La maldición tiene efecto en el momento en que el objetivo se mueve dentro del alcance del fetiche completado. Una vez que un fetiche de enfermedad, envejecimiento o maldición de aborto espontáneo se ha activado, separar al objetivo de la cercanía del fetiche no tiene ningún efecto sobre la maldición. Por otro lado, si un objetivo es alejado del alcance de un fetiche de emoción, lengua, parálisis, reducción o maldición de bestias, el efecto cesa, pero se reanuda de nuevo si el objetivo se mueve de nuevo dentro del alcance (y el efecto consigue Penetrar de nuevo) - esto continúa hasta que o bien la Conexión Arcana que alimenta al fetiche expira o el fetiche es destruido. Este defecto no tiene ningún efecto sobre las pociones de maldición destiladas por la bruja. Este Defecto sólo está disponible si el personaje es una Bruja Rural con el Don o tiene la Virtud Sobrenatural Menor Maldición. Este defecto es adecuado para un personaje con el Don cuya Apertura del Don fue defectuosa."
+    },
+    {
+     "c": "Tradición muda"
+    },
+    {
+     "p": "Defecto Menor Sobrenatural Menor La Bruja Rural no puede utilizar el método de lanzamiento de conjuros. Este defecto no se puede tomar si la Bruja Rural tiene el Defecto mayor Tradición enrarecida ."
+    },
+    {
+     "c": "Magia Inestable"
+    },
+    {
+     "p": "Defecto Menor Sobrenatural Las cosas que la Bruja Rural crea en el laboratorio (pociones, fetiches, etc.) decaen y dejan de funcionar después de un año y un día. Este defecto es adecuado para un personaje con el Don cuya Apertura del Don fue defectuosa, aunque también puede ser tomada por personajes sin el Don."
+    },
+    {
+     "c": "Bruja Rural mal entrenada"
+    },
+    {
+     "p": "Defecto menor general La Bruja Rural no fue bien entrenada; recibe 50 puntos de experiencia menos para gastar durante su aprendizaje."
+    },
+    {
+     "h": "Virtudes y defectos existentes"
+    },
+    {
+     "p": "Las siguientes Virtudes y Defectos Herméticos existentes de ArM5 son adecuadas para las Brujas Rurales con el Don."
+    },
+    {
+     "p": "Virtudes mayores herméticas: Don Silencioso Virtudes menores herméticas: Estudiante aplicado, Magus cuidadoso, Magia cíclica (positiva), Hechizos rápidos, Experimentador, Control de la magia, Genio inventivo, Memoria mágica, Fuente de vis personal, Magia silenciosa, Efectos complementarios, Circunstancias especiales, Magia discreta."
+    },
+    {
+     "p": "Defectos mayores herméticos: Don estridente, Ritual de longevidad complicado, Condición necesaria, Magia dolorosa, Restricción, Magia rígida, Despilfarrador de vis."
+    },
+    {
+     "p": "Defectos menores herméticos: Magus descuidado, Bloqueo creativo, Magia cíclica (negativa), Circunstancias adversas, Falta de control, Vulnerable al poder divino, Vulnerable al poder feérico, Vulnerable al poder infernal, Obtuso, Efectos secundarios, Magia débil, Magia extraña."
+    },
+    {
+     "h": "Magia de Bruja Rural"
+    },
+    {
+     "p": "Como se mencionó anteriormente, las Brujas Rurales con el Don tienen acceso a siete Habilidades Sobrenaturales: Empatía animal, Maldición, Zahorí, Vuelo, Sanar, Clarividencia y Cambiaformas. Cada uno de ellas está representada en el juego Ars Magica Quinta Edición por una Virtud Sobrenatural, pero para las Brujas Rurales con el Don estas son Habilidades Favoritas (ver la Introducción). Las Brujas Rurales sin el Don necesitan tener la correspondientes Virtudes sobrenaturales, por lo que es posible que no tengan las siete habilidades sobrenaturales. En ambos casos, las Brujas Rurales utilizan la tabla estándar de avance de experiencia de Habilidad al mejorar estas Habilidades (ver ArM5, página 62)."
+    },
+    {
+     "p": "Las Brujas Rurales no usan sus Habilidades Sobrenaturales de la misma manera que muchos otros personajes - incluso si esos personajes tienen las mismas Habilidades Sobrenaturales. Las Brujas Rurales en cambio usan uno de los tres métodos para acceder a sus poderes. Estos son por destilado de pociones (que en algunos casos permite a otros personajes el acceso temporal a las Habilidades Sobrenaturales de la Bruja Rural), por recitar conjuros, o por crear objetos fetiche que encarnan los poderes de la Bruja Rural (la escoba de bruja es un objeto fetiche para la habilidad del Vuelo, por ejemplo)."
+    },
+    {
+     "p": "Aunque las Brujas Rurales no tienen una Resistencia mágica general, como muchas tradiciones limítrofes, sí tienen Defensas Mágicas limitadas."
+    },
+    {
+     "h": "Poderes de Bruja Rural"
+    },
+    {
+     "p": "Cuando una Bruja Rural utiliza sus Habilidades Sobrenaturales, genera un Total de Lanzamiento y se compara con el Factor de Dificultad para el efecto, para determinar si el efecto es exitoso o no. Una Bruja Rural con el Don también puede potenciar su Puntuación de Lanzamiento gastando vis de la Forma apropiada. Hay que tener en cuenta que las Brujas Rurales sin el Don no pueden utilizar vis para potenciar su Puntuación de Lanzamiento. Cada descripción de habilidad especifica qué Forma es apropiada, y ésta es también la Bonificación por Forma usada por los magos herméticos cuando se resisten a ese efecto de Bruja Rural. Cada descripción también especifica qué característica se utiliza para generar la Puntuación de Lanzamiento."
+    },
+    {
+     "c": "Puntuación de Lanzamiento de"
+    },
+    {
+     "p": "Bruja Rural: Característica + Habilidad"
+    },
+    {
+     "f": "+ Modificador de aura"
+    },
+    {
+     "p": "Magnitud del efecto: Habilidad"
+    },
+    {
+     "c": "Nivel de Hechizo Equivalente: (5"
+    },
+    {
+     "p": "x Habilidad)"
+    },
+    {
+     "c": "Total de Lanzamiento de Bruja"
+    },
+    {
+     "p": "Rural: Puntuación de Lanzamiento + dado de estrés"
+    },
+    {
+     "p": "Factor de Dificultad: Determinado por el efecto"
+    },
+    {
+     "p": "Penetración Total: Total de Lanzamiento + Bono de Penetración – Factor de Dificultad"
+    },
+    {
+     "c": "Bono por vis a la Puntuación de"
+    },
+    {
+     "f": "Lanzamiento: +1 por peón (sólo si tiene el Don)"
+    },
+    {
+     "p": "Gasto máximo de vis: Habilidad + Coste en vis del efecto"
+    },
+    {
+     "c": "Métodos de lanzamiento"
+    },
+    {
+     "p": "Una Bruja Rural utiliza métodos de lanzamiento que son ajenos a la magia hermética, y los métodos de lanzamiento para cada habilidad sobrenatural se dan a continuación. Hay que tener en cuenta que estos métodos especiales de lanzamiento sólo se aplican a la forma en que Brujas Rurales utiliza estas Habilidades Sobrenaturales; un personaje que ha aprendido una de estas Habilidades Sobrenaturales de alguna otra fuente no está restringido de esta manera. Las Brujas Rurales deben usar el método de lanzamiento apropiado - no pueden variar su método como los magos. Los métodos de lanzamiento de la Bruja Rural son:"
+    },
+    {
+     "p": "Poción: La habilidad es utilizada mediante destilado una poción (ver más adelante), que el objetivo bebe."
+    },
+    {
+     "p": "Conjuro: La Bruja Rural recita un pequeño poema rimado para usar su Habilidad. El objetivo debe ser capaz de escuchar este conjuro para ser afectado (ver la Tabla de Palabras y Gestos para el alcance de cada nivel de volumen de la voz; ArM5, página 135). La Bruja Rural no puede usar la Habilidad si no puede hablar. Si pierde la memoria del conjuro (por ejemplo, por magia hostil), deberá hacer una tirada de Inteligencia + Concentración contra un Factor de Dificultad de 6 cada día después de que cese el efecto de alteración de la memoria. Si esta tirada tiene éxito, su recuerdo del conjuro regresa."
+    },
+    {
+     "p": "Fetiche: La Bruja Rural necesita tener un objeto en particular (el fetiche) para usar la Habilidad. No puede usar la habilidad si falta este elemento, ni puede usar un elemento preparado por otro personaje. Se necesita una estación de trabajo de laboratorio para preparar un producto adecuado. Una Bruja Rural puede tener varios objetos fetiche para una única Habilidad, y sólo necesita uno de ellos para usar la Habilidad. Esto significa que puede crear y almacenar objetos fetiche de repuesto."
+    },
+    {
+     "c": "Pifias"
+    },
+    {
+     "p": "Una pifia en su Total de Lanzamiento puede ser desastrosa para una Bruja Rural. Por lo general, sigue ocurriendo un efecto, pero será incontrolado y no lo que la bruja esperaba. También gana 1 Punto de Informidad por cada 0 en los dados de la pifia (ver Informidad, más adelante en este capítulo)."
+    },
+    {
+     "c": "Marca"
+    },
+    {
+     "p": "Cada Bruja Rural tiene una marca que revela que un efecto ha sido lanzado por ella. Esto es similar al sigil de un mago. Para comprobar si un personaje puede reconocer una marca de Bruja Rural, realizará una tirada de Percepción + Conocimiento de Organización: Bruja Rural contra un Factor de Dificultad de 9. Una Bruja Rural no puede normalmente suprimir su marca, ni tiene la capacidad de \"falsificar\" otra marca de Bruja Rural. Además, una tirada exitosa de Percepción + Conocimiento de Organización: Bruja Rural contra un Factor de Dificultad de 6 identifica un efecto como uno lanzado por una Bruja Rural, pero no identifica a la bruja en particular."
+    },
+    {
+     "c": "Empatía animal"
+    },
+    {
+     "p": "Característica: Comunicación Forma: Animal Método: conjuro (el animal debe ser capaz de escuchar el conjuro), o Poción. Consulte ArM5, página 102. Hay que tener en cuenta que un animal suele reaccionar mal a una Bruja Rural con el Don, igual que a un mago."
+    },
+    {
+     "c": "Maldición"
+    },
+    {
+     "p": "Característica: Destreza Forma: Depende de la maldición (Corpus para enfermedad, envejecimiento, parálisis o reducción; Mentem para emoción o lengua; y Animal para bestia)."
+    },
+    {
+     "p": "Método: Fetiche (cada vez que la Bruja Rural maldice a otro personaje debe hacer un nuevo fetiche) o Poción."
+    },
+    {
+     "p": "La Bruja Rural puede maldecir a otro personaje (humano) con el que tiene una Conexión Arcana, trabajando la Conexión Arcana en un objeto (el fetiche) - usualmente este es un pedazo de tela que se prepara en un telar. La preparación de la maldición es una actividad de laboratorio que lleva a la Bruja Rural una estación entera (ver más adelante), y la maldición necesita penetrar la Resistencia Mágica del objetivo a lo largo de la preparación durante la estación para ser efectiva. Esta es la única manera en que una Bruja Rurale puede maldecir a un personaje en particular, aunque puede preparar pociones malditas que afecten a cualquier personaje que pueda ser persuadido de beberlas. Si la Resistencia mágica del objetivo varía a lo largo de la estación (por ejemplo, si el objetivo entra y sale de un efecto Aegis de la alianza), se utilizará la Resistencia mágica más alta que tenga el objetivo durante la estación. El Factor de Dificultad depende de la naturaleza de la maldición."
+    },
+    {
+     "p": "Factor de Dificultad: 9 Maldición de la enfermedad: La maldición inflige inmediatamente una enfermedad que causa fiebre e causa una herida media. La enfermedad progresa normalmente (ver ArM5, página 265) y el personaje no cuenta como bajo un efecto mágico."
+    },
+    {
+     "p": "Factor de Dificultad: 9 La maldición del aborto espontáneo: La maldición inmediatamente causa problemas a una mujer embarazada que pueden causarle un aborto. La maldición inflige una herida media y al final del mes, la mujer hace una tirada de recuperación como de costumbre (ver ArM5, página 263). Si su herida no mejora, sufre un aborto espontáneo, que mata al feto. Si la mujer da a luz, ya sea de forma natural o a través de una intervención mágica o médica, antes de que finalice el mes, la maldición no tiene ningún efecto sobre el feto, aunque la mujer todavía sufre los efectos de la herida media."
+    },
+    {
+     "p": "Factor de Dificultad: 12 La Maldición del Envejecimiento: La maldición hace que el personaje sufra inmediatamente una crisis de envejecimiento (ver ArM5, página 251). Esto interrumpe el efecto de una poción de longevidad."
+    },
+    {
+     "p": "Factor de Dificultad: 12 La Maldición de la Emoción: La maldición hace que el personaje objetivo sienta una fuerte emoción hacia otro personaje específico. Los ejemplos incluyen el amor, el odio o la compasión. Esta maldición requiere una Conexión Arcana con cada personaje (que son ambas trabajadas en la tela), pero la maldición sólo necesita penetrar la Resistencia Mágica del personaje objetivo. Sólo el personaje objetivo se ve directamente afectado por esta maldición; los sentimientos del personaje que es el objeto de su emoción no cambian. El efecto dura hasta que el objeto de la maldición es destruido o hasta que la Conexión Arcana expira."
+    },
+    {
+     "p": "Factor de Dificultad: 15 La Maldición de la Lengua: La maldición hace que el personaje se olvide de cómo hablar cualquier idioma hasta que el objeto de la maldición sea destruido, la Conexión Arcana expire, u otro efecto mágico restaure su habla. Esto no impide que un mago lance hechizos, pero le penaliza por lanzarlos sin palabras."
+    },
+    {
+     "p": "Factor de Dificultad: 15 La Maldición de la Parálisis: La maldición hace que el personaje sea incapaz de mover sus miembros hasta que el objeto de la maldición sea destruido, la Conexión Arcana expire, u otro efecto mágico restaure su movilidad. El personaje todavía puede hablar y esta maldición no impide que un mago lance hechizos, pero le penaliza por lanzarlos sin gestos."
+    },
+    {
+     "p": "Factor de Dificultad: 18 La Maldición de la Bestia: La maldición transforma al personaje en un pequeño animal (una rana, un tritón o una rata, por ejemplo). El personaje sigue siendo realmente humano, por lo que se ve afectado por los efectos de Corpus y Mentem, así como por los efectos de Animal. Sin embargo, un personaje así maldito ya no puede pensar o actuar como una persona. El personaje conserva su Resistencia mágica (si la tiene), pero un mago maldito no puede realizar su ritual de Parma Mágica. El personaje permanece como un animal hasta que el objeto de la maldición es destruido, la Conexión Arcana expira, o hasta que otro efecto mágico lo devuelve a su forma original."
+    },
+    {
+     "p": "Factor de Dificultad: 18 La Maldición de la Reducción: La maldición reduce al personaje en tamaño. Cada mes el personaje pierde un nivel de tamaño. Esto continúa hasta que el objeto de la maldición es destruido, la Conexión Arcana expira, u otro efecto mágico devuelve al personaje a su Tamaño original. Cuando el efecto termina, el personaje vuelve a su tamaño original a razón de 1 nivel de tamaño cada hora. Si el personaje alcanza un tamaño de -18 no reduce más su tamaño, pero no vuelve a su tamaño original hasta que termina el efecto."
+    },
+    {
+     "c": "Zahorí"
+    },
+    {
+     "p": "Característica: Percepción Forma: Depende del objetivo (Animal para animales, Corpus para personas, Vim para vis, etc.)."
+    },
+    {
+     "p": "Método: Fetiche o Poción. Consultar ArM5, página 110. Esta capacidad es importante para las Brujas Rurales ya que les permite encontrar vis."
+    },
+    {
+     "c": "Vuelo"
+    },
+    {
+     "p": "Característica: Vitalidad Forma: Auram Método: Fetiche o Poción La Bruja Rural tiene la capacidad de volar. El Factor de Dificultad para despegar es 9. Le cuesta 1 Nivel de Fatiga a Largo Plazo usar este poder (incluso si la tirada es fallida), si usa el método Fetiche; pero no le cuesta Fatiga si usa el método de la Poción. En cualquier caso, si ella pifia pierde un número de niveles adicionales de Fatiga a Largo Plazo igual al número de pifias. Una vez en el aire puede volar a la misma velocidad que un caballo puede galopar por el suelo, y puede permanecer en el aire por un número de horas igual a su puntuación de Habilidad Vuelo, pero el vuelo termina si toca el suelo antes de finalice ese tiempo."
+    },
+    {
+     "p": "Al hacer tiradas para determinar si la Bruja Rural puede realizar con éxito una maniobra compleja, se debe usar la Habilidad de Atletismo. Si una Bruja Rural se ve involucrada en combate mientras vuela, su puntuación de Habilidad de Vuelo se añade a sus Totales de Ataque y Defensa - pero sólo si su oponente no puede volar."
+    },
+    {
+     "c": "Sanar"
+    },
+    {
+     "p": "Característica: Vitalidad Forma: Corpus Método: Conjuro o Poción La Bruja Rural puede curarse a sí misma o a otro personaje. Esta es una verdadera sanación, y la Bruja Rural también puede usar este poder para recuperar, o ayudar a otros a recuperar, los Niveles de Fatiga (Largo o Corto Plazo). Así, este poder rompe el Límite de Energía, pero la Bruja Rural debe gastar un número de peones de vis Corpus que dependen del tipo de herida (indicado abajo). Si la vis no está disponible, entonces el poder no tiene efecto. El poder sanador debe penetrar la Resistencia mágica del objetivo. Un objetivo que está Muerto no puede ser sanado, y a un objetivo que está Inconsciente no se le pueden restaurar los Niveles de Fatiga. El Factor de Dificultad depende del nivel de la Herida/Fatiga, pero la forma en que se infligió la herida (trauma, enfermedad, magia, etc.) es irrelevante."
+    },
+    {
+     "c": "Difi Herida (vis) Fatiga (vis) cultad"
+    },
+    {
+     "p": "6 Leve (3 p) Fatigado (1 p) 9 Media (4 p) Cansado (2 p) 12 Grave (5 p) Extenuado (3 p) 15 Incapacitado Inconsciente (4 p)"
+    },
+    {
+     "p": "(6 p)"
+    },
+    {
+     "c": "Clarividencia"
+    },
+    {
+     "p": "Característica: Percepción Forma: Vim Método: Conjuro (la cosa que se está sintiendo debe ser capaz de escuchar el conjuro) o Poción. Consultar ArM5, página 104."
+    },
+    {
+     "c": "Cambiaformas"
+    },
+    {
+     "p": "Característica: Vitalidad Forma: Animal Método: Fetiche o Poción. Consultar ArM5, página 104. El fetiche está hecho de la piel de la forma animal."
+    },
+    {
+     "h": "Defensas mágicas"
+    },
+    {
+     "p": "Cada poder de Bruja Rural le otorga una Defensa Mágica contra los efectos que se producen sobre ella. Las Defensas Mágicas se detallan en la Introducción. Una Bruja Rural sin el Don sólo tiene las Defensas Mágicas que corresponden a las Virtudes Sobrenaturales que tiene, por supuesto. Hay que tener en cuenta que estas Habilidades Sobrenaturales normalmente no otorgan una Defensa Mágica - esta es una consecuencia especial del entrenamiento de la Bruja Rural."
+    },
+    {
+     "p": "Poder: Empatía animal Defensa: Fortaleza Mágica. Defensa contra los efectos lanzados por los lanzadores con la Forma Animal (incluye magos cambiaformas, animales mágicos, animales feéricos, etc.)"
+    },
+    {
+     "p": "Poder: Maldición Defensa: Expiración acelerada. Defensa contra los efectos que la atacan con una Conexión Arcana."
+    },
+    {
+     "p": "Poder: Zahorí Defensa: Magias de confusión. Defensa contra los efectos de Mentem."
+    },
+    {
+     "p": "Poder: Vuelo Defensa: Objetivo inamovible. Defensa contra los efectos de Corpus."
+    },
+    {
+     "p": "Poder: Sanar Defensa: Fortaleza Mágica. Defensa contra los efectos de Corpus."
+    },
+    {
+     "p": "Poder: Clarividencia Defensa: Expiración acelerada. Defensa contra los efectos que afectan sus sentidos."
+    },
+    {
+     "p": "Poder: Cambiaformas Defensa: Fuerza de la forma. Defensa contra los efectos de Animal o Corpus."
+    }
+   ]
+  },
+  {
+   "id": "b-cocina",
+   "n": "La cocina de la bruja",
+   "pags": "44-49",
+   "pdf": 44,
+   "bloques": [
+    {
+     "h": "Cocina de la Bruja"
+    },
+    {
+     "p": "Una Bruja Rural utiliza una cocina para estudiar y realizar otras actividades a largo plazo, como un mago utiliza un laboratorio. En estas reglas se utiliza la expresión \"actividad de laboratorio\" para referirse al trabajo que la Bruja Rural realiza en su cocina, aunque en realidad no se refiera a ella como un laboratorio."
+    },
+    {
+     "p": "Cuando se requiere un Total de Laboratorio se calcula como:"
+    },
+    {
+     "p": "Total de Laboratorio: (Habilidad Sobrenatural) + Inteligencia + Teoría Mágica Bruja Rural + Modificador de Aura"
+    },
+    {
+     "p": "Para algunas actividades no hay Habilidad Sobrenatural añadida al Total de Laboratorio de una Bruja Rural. En estos casos, su Total de Laboratorio será muy bajo en comparación con un mago Hermético. En cualquier caso, su Total de Laboratorio será probablemente más bajo que el Total de Laboratorio de un mago, ya que sólo se genera a partir de una única puntuación de Habilidad en lugar de un par de Artes."
+    },
+    {
+     "p": "Una Bruja Rural sin el Don es capaz de realizar la mayoría de las tareas de laboratorio (puede destilar pociones, hacer fetiches, etc.), pero sólo si tiene las Virtudes correspondientes."
+    },
+    {
+     "c": "Construyendo la cocina"
+    },
+    {
+     "p": "Una cocina de Bruja Rural es similar en concepto a un laboratorio Hermético, pero normalmente ocupa un espacio mucho menor (100 pies cuadrados)."
+    },
+    {
+     "p": "A pesar de esta similitud, una Bruja Rural no puede utilizar un laboratorio de mago, y viceversa, pero pueden reconocer el espacio de trabajo del otro como una especie de laboratorio mágico."
+    },
+    {
+     "p": "Parte de la razón por la que las Brujas Rurales y los magos no pueden usar los laboratorios de los otros es que una cocina de Bruja Rural no contiene el mismo instrumental físico que el de la mayoría de los laboratorios de los magos. Una cocina de Bruja Rural se fundamenta generalmente en un caldero (utilizado para el destilado de pociones), tiene poco de la cristalería costosa, y utiliza ingredientes herbales locales en lugar de materiales exóticos."
+    },
+    {
+     "p": "Montaje de cocina: 2 estaciones y una puntuación mínima de Teoría Mágica Bruja Rural de 3"
+    },
+    {
+     "c": "Convertir un laboratorio Hermético en una cocina de Bruja"
+    },
+    {
+     "p": "Rural (Y viceversa): 1 estación, y Teoría Mágica Bruja Rural y Teoría Mágica de 3."
+    },
+    {
+     "p": "Si su compañía tiene acceso a Alianzas, muchas de las reglas de ese libro (página 142) para refinar y modificar los Laboratorios Herméticos también son aplicables a una cocina de Bruja Rural. Si utilizas estas reglas, agrega 3 a la Escala de Tamaño de Laboratorio (Alianzas, página 147), al calcular el tamaño efectivo de la cocina; por lo tanto, un espacio de 100 pies cuadrados es una cocina de tamaño 0, un espacio de 500 pies cuadrados es una cocina de tamaño +3, etc. Esto significa que si, por ejemplo, un Laboratorio Hermético estándar se convierte en una cocina de Bruja Rural, será una cocina muy grande."
+    },
+    {
+     "c": "Ayuda en la cocina"
+    },
+    {
+     "p": "Una Bruja Rural normalmente no puede ser asistida en su trabajo por otros personajes. Hay dos excepciones: el familiar de una Bruja Rural puede ayudarla, y una Bruja Rural puede ayudar a otra durante el sabbat de una bruja (ver más adelante en este capítulo)."
+    },
+    {
+     "c": "Experimentar"
+    },
+    {
+     "p": "Una Bruja Rural puede experimentar en cualquier actividad de laboratorio que utilice un Total de Laboratorio. Esto funciona exactamente igual que la experimentación hermética - recibe un bono a su Total de Laboratorio y se debe hacer una tirada en la tabla de Resultados Extraordinarios (ver ArM5, páginas 107-172). Muchas Brujas Rurales viven en pueblos o aldeas con Auras Divinas, y tan a menudo experimentan para tratar de superar el penalizador negativo del aura a sus Totales de Laboratorio."
+    },
+    {
+     "c": "Bonificación al Total de"
+    },
+    {
+     "p": "Laboratorio por experimentar: Dado simple + Modificador de riesgo"
+    },
+    {
+     "c": "Textos de laboratorio"
+    },
+    {
+     "p": "Muchas Brujas Rurales son analfabetas y, por lo tanto, incapaces de producir o utilizar textos de laboratorio en sus actividades de laboratorio. Esto no les impide realizar actividades de laboratorio, pero sí dificulta compartir las innovaciones con otros. Algunas Brujas Rurales están alfabetizadas, y esas brujas pueden utilizar textos de laboratorio para algunas actividades; las cuales se detallan a continuación."
+    },
+    {
+     "p": "Los textos de Laboratorio de Bruja Rural tienen un nivel, y una Bruja Rural usa las mismas reglas que un mago cuando copia o escribe textos de laboratorio (aunque no necesita escribir en latín). Como un mago, cada Bruja Rural escribe su Texto de Laboratorio usando una notación idiosincrásica, por lo que debe traducir los Textos de Laboratorio de otras Brujas Rurales (ver ArM5, páginas 161-162). Los Textos de Laboratorio de Bruja Rural normalmente no son útiles para un mago, aunque puede reconocerlos como Textos de Laboratorio, y podría estudiarlos como fuente de Aprehensión al tratar de integrar las prácticas de Bruja Rural con la teoría Hermética. Los textos herméticos de laboratorio tampoco son útiles para una Bruja Rural."
+    },
+    {
+     "c": "Vis"
+    },
+    {
+     "p": "Las Brujas Rurales pueden encontrar vis usando su Habilidad Zahorí."
+    },
+    {
+     "p": "Extracción de Vis: Una Bruja Rural puede, en una estación, extraer un número de peones de vis Vim de un aura local igual a una décima parte de su Total de Laboratorio (redondeado hacia arriba). A este Total de Laboratorio no se le añade ninguna habilidad sobrenatural, por lo que es probable que sólo pueda extraer 1 ó 2 peones por estación. Magia Rival Transferencia de vis: Una Bruja Rural puede fácilmente mover vis en bruto de una forma física a otra en su cocina. Esto lleva un día y usa las mismas reglas que para los magos herméticos."
+    },
+    {
+     "p": "Uso de Vis: En una estación, una Bruja Rural sólo puede usar hasta dos veces su puntuación en la Habilidad de Teoría Mágica Bruja Rural en peones de vis en proyectos de laboratorio."
+    },
+    {
+     "c": "Fijar conexiones arcanas"
+    },
+    {
+     "p": "En una estación, una Bruja Rural puede mejorar la duración de una Conexión Arcana en un solo paso. Es decir, una Conexión Arcana que normalmente dura algunas semanas puede ser mejorada para que dure tantos meses como su Total de Laboratorio, una Conexión Arcana que dura meses puede ser mejorada para que dure un número de años igual a su Total de Laboratorio, etc. Hay que tener en cuenta que no hay Habilidad Sobrenatural en este total. Ver ArM5, página 136, para las duraciones típicas de varios tipos de Conexiones Arcanas."
+    },
+    {
+     "p": "Mejorar la vida útil de Conexiones Arcanas requiere una cocina y cuesta 1 peón de vis Vim. La vida útil mejorada se mide desde el final de la estación en la que se realiza la mejora de la Conexión Arcana, y aunque la conexión debe estar activa al inicio de la estación de laboratorio, no tiene por qué durar hasta el final de la estación, por lo que el proceso alarga al menos la vida útil de una Conexión Arcana por en estación."
+    },
+    {
+     "c": "Estudio"
+    },
+    {
+     "p": "Aunque una Bruja Rural estudia a menudo en su cocina, técnicamente no necesita hacerlo, y no gana ningún bono por tener acceso a su cocina. Hay que tener en cuenta que aprender Habilidades Sobrenaturales es difícil (ArM5, página 248) a menos que el personaje ya tenga una puntuación en la Habilidad, y normalmente es imposible para los personajes sin el Don que no tengan ya una puntuación en la Habilidad."
+    },
+    {
+     "c": "Tejer un fetiche de maldición"
+    },
+    {
+     "p": "Si tiene la habilidad de Maldición, la Bruja Rural puede tejer una maldición. La maldición se teje en un telar y la tela detalla la maldición. Ella debe hacer esto (o preparar una poción) para maldecir a un personaje. El efecto de varias maldiciones se describe más arriba en este capítulo, y la creación de un solo tejido (que apunta a un Individuo) ocupa al personaje durante toda una estación y requiere una cocina. La bruja debe tener una Conexión Arcana activa con el objetivo al principio de la estación para crear tal tejido, pero no necesita ser una Conexión Arcana que dure toda la estación."
+    },
+    {
+     "p": "Las enfermedades, los abortos espontáneos y las maldiciones del envejecimiento tienen efecto inmediatamente, una vez que la tela está completa, y esto destruye la Conexión Arcana. El amor, la lengua, la parálisis, la bestia y las maldiciones de reducción normalmente duran hasta que la tela es destruida, la magia cancela el efecto, o la Conexión Arcana expira. La vida útil de la Conexión Arcana se cuenta a partir de la finalización de la tela."
+    },
+    {
+     "p": "Algunas tradiciones de Bruja Rural no fabrican telas para maldiciones, sino que hacen diferentes objetos (cuencos, figuras, etc.). Estos tienen el mismo efecto que las telas de maldición."
+    },
+    {
+     "c": "Confección de varilla Zahorí"
+    },
+    {
+     "p": "Si tiene la habilidad de Zahorí, una Bruja Rural puede encantar una varilla en su cocina, que es el fetiche que se requiere para usar su habilidad de Zahorí (ver arriba). Una varilla Zahorí suele ser un palo bifurcado, pero algunas Brujas Rurales utilizan agujas o un par de tijeras. Independientemente de su forma, el encantamiento de una varilla Zahorí requiere 1 estación y consume 1 peón de vis Intellego. Una vez encantada, una varilla Zahorí dura indefinidamente pero puede ser destruida; sigue siendo sólo un palo."
+    },
+    {
+     "c": "Preparación de la escoba de Vuelo"
+    },
+    {
+     "p": "Si tiene la habilidad de Vuelo, una Bruja Rural puede encantar una ayuda para el vuelo en su cocina, que es el fetiche requerido para usar su habilidad de Vuelo (ver más arriba). Una ayuda de vuelo suele ser una escoba, pero algunas Brujas Rurales utilizan cubos, bañeras, o incluso bolas de hilo (que arrojan y después vuelan). Independientemente de su forma, el encantamiento de una ayuda para el vuelo requiere 1 estación y consume 1 peón de vis Auram. Una vez encantado, un auxiliar de vuelo dura indefinidamente pero puede ser destruido; sigue siendo sólo una escoba, un cubo, etc."
+    },
+    {
+     "caja": "Teoría mágica Bruja Rural",
+     "p": [
+      "Esta Habilidad Arcana es análoga a la Habilidad Teoría Mágica de los Magos Herméticos. Cubre los detalles técnicos de la magia de Bruja Rural y se utiliza en actividades de laboratorio. A cualquier personaje se le puede enseñar esta habilidad. Especialidades: actividades de laboratorio particulares."
+     ]
+    },
+    {
+     "c": "Tejido de la piel"
+    },
+    {
+     "p": "Si tiene la habilidad de Cambiaformas, la Bruja Rural puede encantar una piel de animal en su cocina. Este es el fetiche que necesita para usar la habilidad. En lugar de una piel, algunas Brujas Rurales utilizan otra parte del animal, por ejemplo una pata, como fetiche. Independientemente de la forma precisa, el encantamiento del fetiche requiere una estación y consume 1 peón de vis Anima. Una vez encantado, un fetiche de Cambiaformas dura indefinidamente pero puede ser destruido; sigue siendo sólo una piel de animal. Una Bruja Rural puede tener fetiches para tantas clases diferentes de animales como su puntuación en la Habilidad de Cambiaformas, y puede tener cualquier número de fetiches para cada tipo. Los fetiches duplicados para el mismo tipo de animal no le dan ninguna ventaja, excepto como repuesto en caso de que pierda uno."
+    },
+    {
+     "c": "Destilado de pociones"
+    },
+    {
+     "p": "Una Bruja Rural puede destilar lotes de pociones en su cocina. Una poción le permite conceder temporalmente algunas de sus Habilidades Sobrenaturales a otros personajes. Normalmente no hay mucho beneficio para la propia Bruja Rural por beber una poción que ha preparado, a menos que su puntuación de habilidad sea muy baja. Sin embargo, una Bruja Rural puede querer usar una poción si ha perdido el fetiche requerido para una Habilidad Sobrenatural, quiere activar una Habilidad sin pronunciar un conjuro, o es incapaz de usar Habilidades Sobrenaturales debido a la Luna de Bruja (ver más adelante en este capítulo)."
+    },
+    {
+     "p": "Cuando la bruja destila un lote de pociones, se calcula su Total de Laboratorio para la Habilidad correspondiente. Este resultado es la Potencia del destilado. Si un personaje bebe la poción, es como si ese personaje hubiera lanzado el efecto en ese momento con un Total de Lanzamiento igual a la Potencia del destilado + un dado de estrés. La Penetración y el éxito de la poción se determina comparando este Total de Lanzamiento con el Factor de Dificultad para el efecto, como de costumbre, y todas las pociones también necesitan Penetrar la Resistencia Mágica de quien la bebe para tener algún efecto. No hay bonificaciones a la Penetración, debido a la capacidad de penetración de quien la bebe o del destilador, y el aura local no afecta al Total de Lanzamiento - aunque el aura presente cuando la Bruja Rural elaboró la poción afecta a su Total de Laboratorio como de costumbre. Un mago hermético puede bajar voluntariamente su Resistencia mágica cuando bebe una poción."
+    },
+    {
+     "p": "Se necesita una estación para que la Bruja Rural haga un destilado, que produce un número de dosis igual a su puntuación en la habilidad de Teoría Mágica Bruja Rural, y todas las dosis tienen la misma Potencia de destilado. El coste en vis es de un peón por dosis (de la Forma apropiada para la Habilidad) más cualquier vis requerida para el efecto mismo. El efecto sólo necesita pagarse una vez (independientemente del número de dosis), por lo que el destilado de pociones es una forma eficaz de utilizar Habilidades que tienen un coste en vis (como Sanar). La Bruja Rural siempre puede elegir hacer menos dosis de las que es técnicamente capaz de hacer (por ejemplo, si no tiene suficiente vis), pero esto no reduce el tiempo necesario para realizar el destilado. Las pociones duran indefinidamente, hasta que se toman, y normalmente cada dosis se embotella por separado."
+    },
+    {
+     "p": "Si la Bruja Rural está alfabetizada puede escribir un Texto de Laboratorio de la poción, que tiene un nivel igual a su puntuación en la habilidad de Teoría Mágica Bruja Rural. Una Bruja Rural alfabetizada puede usar un Texto de Laboratorio de poción cuando prepara una poción. Si lo hace, puede preparar un número adicional de dosis hasta el nivel del Texto de Laboratorio. Ella necesita pagar el coste de las dosis extras, por supuesto."
+    },
+    {
+     "p": "Unos pocos aquelarres de Brujas Rurales no destilan pociones, sino que hornean panes especiales. Se utiliza la misma mecánica de juego para estos objetos."
+    },
+    {
+     "p": "Potencia del destilado: Total de Laboratorio de la Habilidad sobrenatural"
+    },
+    {
+     "c": "Total de Lanzamiento de la"
+    },
+    {
+     "p": "Poción: Potencia del destilado + dado de estrés"
+    },
+    {
+     "p": "Dosis por destilado: Teoría Mágica"
+    },
+    {
+     "f": "Bruja Rural (+ Nivel de texto de laboratorio)"
+    },
+    {
+     "p": "Coste en Vis: 1 por dosis + coste de efecto"
+    },
+    {
+     "c": "Nivel de Texto de Laboratorio de"
+    },
+    {
+     "p": "la Poción: Teoría Mágica Bruja Rural"
+    },
+    {
+     "p": "Por ejemplo: Una Bruja Rural con una Inteligencia de +1, una puntuación de Habilidad de Teoría Mágica Bruja Rural de 4, y una puntuación de Habilidad de Sanar de 5 está intentando destilar un lote de pociones para curar heridas leves. Su cocina está en un aura mágica de 3."
+    },
+    {
+     "p": "Su Total de Laboratorio es de 13 (1 + 4 + 5 + 3). Esta es la potencia del destilado, lo que significa que cuando se consumen las pociones se curará fácilmente una herida leve (ya que el Total de Lanzamiento efectivo será de 13 + dado de estrés y el Factor de Dificultad para curar una herida leve es de 6). Su destilado producirá 4 dosis, y cuesta un total de 7 peones de vis Corpus (1 por dosis + coste de efecto). Como tiene una puntuación de habilidad de Teoría Mágica Bruja Rural de 4, la Bruja Rural puede usar 8 peones de vis en una estación de trabajo de laboratorio, por lo que puede hacer esto. Sin embargo, si sólo tuviera 4 peones de vis disponibles, sólo podría fabricar una dosis."
+    },
+    {
+     "p": "Si estaba alfabetizada, podría producir un Texto de Laboratorio para este destilado (que tendría un nivel de 4). Esto significaría que la próxima vez que hiciera este destilado podría trabajar a partir del Texto del Laboratorio y ser capaz de fabricar 8 dosis (4 + 4). Desafortunadamente esto requeriría 11 peones de vis, que son demasiados para que ella pueda lidiar con ellos en una estación (a menos que tenga la Virtud Sobrenatural Menor Pociones concentradas). Por lo tanto, sólo será capaz de hacer 5 dosis (por un coste de 8 vis)."
+    },
+    {
+     "c": "Efectos de poción"
+    },
+    {
+     "p": "Algunas pociones permiten a quien la bebe actuar temporalmente como si tuviera una habilidad sobrenatural. En este caso el personaje (que podría ser una Bruja Rural) no necesita recitar un conjuro o tener un objeto fetiche para usar la Habilidad. También es posible que la puntuación de habilidad otorgada por tal poción sea mayor que la puntuación de la Bruja Rural en la Habilidad Sobrenatural (si tiene una puntuación de Habilidad Sobrenatural baja, pero una puntuación de Habilidad Teoría Mágica Bruja Rural alta, por ejemplo)."
+    },
+    {
+     "p": "Habilidad: Empatía animal Efecto: El personaje que bebe esta poción actúa como si tuviera la habilidad Empatía animal, con una puntuación de habilidad igual a la Potencia del destilado / 5 (redondeada hacia arriba). Este efecto dura un número de días igual a la Potencia del destilado."
+    },
+    {
+     "p": "Habilidad: Maldición Efecto: El personaje que bebe esta poción se ve afectado por la maldición especificada en el momento en que se elaboró la poción. Las maldiciones por enfermedad, aborto espontáneo y envejecimiento se activan inmediatamente cuando se bebe la poción, pero no son efectos mágicos continuos. Las otras clases de maldición se activan cuando la poción se bebe y persisten como efectos mágicos continuos hasta que su efecto es revertido por la magia, o ha pasado un año y un día desde que se bebió la poción."
+    },
+    {
+     "p": "Por supuesto, ningún personaje sensato beberá tal poción a sabiendas, pero a veces la gente común busca Brujas Rurales para que fabriquen pociones de maldición para ellos - las maldiciones de emoción de amor son particularmente populares. La Bruja Rural no requiere una Conexión Arcana con el objetivo en el momento del destilado, ya que afecta al bebedor de la poción. Una excepción es una poción de emoción, que requiere una Conexión Arcana con el personaje hacia quien el bebedor sentirá la emoción. Sólo se requiere una Conexión Arcana para el destilado, y cada dosis induce la emoción en la persona que bebe hacia el mismo personaje."
+    },
+    {
+     "p": "Todas las dosis de un destilado infligen el mismo tipo de maldición. El tipo de maldición no está limitado por la Potencia del destilado; por ejemplo, una Bruja Rural con una Potencia del destilado de 10 puede fabricar pociones que infligen la maldición de la bestia. Sin embargo, tal poción sólo funcionará si (en el momento de ser consumida) la Potencia del destilado más una tirada de dado de estrés iguala o supera un Factor de Dificultad de 18 (y penetra la Resistencia Mágica de quien la bebe)."
+    },
+    {
+     "p": "Habilidad: Zahorí Efecto: El personaje que bebe esta poción actúa como si tuviera la habilidad de Zahorí, con una puntuación de habilidad igual a la Potencia del destilado / 5 (redondeada hacia arriba). Este efecto dura para una sola búsqueda de un elemento."
+    },
+    {
+     "p": "Habilidad: Vuelo Efecto: El personaje que bebe esta poción actúa como si tuviera la habilidad de Vuelo, con una puntuación igual a la Potencia del destilado / 5 (redondeada hacia arriba). Este efecto dura para un solo vuelo."
+    },
+    {
+     "p": "Habilidad: Sanar Efecto: El personaje se cura de una herida o de un nivel de fatiga cuando bebe la poción. El Factor de Dificultad (es decir, el tipo de Herida/Nivel de fatiga) debe especificarse en el momento del destilado, y la cantidad adecuada de vis se consume (para cada dosis) durante el proceso de destilado. Las pociones que curan heridas y los niveles de fatiga son diferentes; esto también debe ser especificado en el momento del destilado. Todas las dosis de un brebaje tienen el mismo efecto."
+    },
+    {
+     "p": "La poción puede curar una herida del tipo especificado o una herida inferior. Por ejemplo, si una poción para sanar está diseñada para curar una Herida Grave y es tomada por un personaje que sólo tiene una Herida Leve, entonces la Herida Leve será sanada. Si un personaje tiene varias heridas, entonces la poción sanará la herida más grave que sea capaz de sanar."
+    },
+    {
+     "p": "Habilidad: Clarividencia Efecto: El personaje que bebe esta poción actúa como si tuviera la habilidad de Clarividencia, con una puntuación igual a Potencia del destilado / 5 (redondeado hacia arriba). Este efecto dura un número de días igual a la Potencia del destilado."
+    },
+    {
+     "p": "Habilidad: Cambiaformas Efecto: El personaje que bebe esta poción se transforma en un animal especificado en el momento del destilado (que es el mismo animal para todas las dosis en la bebida), y debe incluirse una parte del animal en la bebida. La Bruja Rural también debe tener un fetiche para este tipo de animal disponible cuando está destilando la poción. Este efecto dura un número de días igual a la Potencia del destilado. Al final del efecto, el personaje se transforma de nuevo a su forma natural. El personaje puede terminar el efecto antes, a voluntad, pero no puede volver a transformarse en la forma animal."
+    },
+    {
+     "c": "Enriquecer objetos de virtud"
+    },
+    {
+     "p": "Una Bruja Rural puede enriquecer Objetos de Virtud, usando las reglas impresas en Reinos del poder mágico"
+    },
+    {
+     "c": "Ritual de longevidad"
+    },
+    {
+     "p": "Una Bruja Rural puede crear un Ritual de Longevidad para sí misma utilizando las mismas reglas utilizadas por un mago Hermético (ver ArM5, página 160). Utiliza su Total de Laboratorio de la Habilidad Sanar para esta actividad, lo que significa que el Ritual de Longevidad de una Bruja Rural probablemente sea mucho menos potente que el de un mago. Hay que recordar también que una Bruja Rural sólo puede generar un Texto de Laboratorio si está alfabetizada, por lo que no podrá repetir fácilmente el ritual cuando éste falle. Una Bruja Rural no puede crear un Ritual de Longevidad para otro personaje."
+    },
+    {
+     "caja": "Investigando una poción",
+     "p": [
+      "Una Bruja Rural puede examinar una poción para determinar su efecto, que está representado por una tirada de la Habilidad Teoría Mágica Bruja Rural. Esto le lleva unos minutos, y revela la Potencia del destilado y el efecto preciso de la poción.",
+      "Investigación de la poción:",
+      "Inteligencia + Teoría Mágica Bruja",
+      "Rural + dado de estrés vs Factor de Dificultad de 9",
+      "Para un mago hermético, una poción parece ser un efecto mágico de Magnitud igual a la Potencia del destilado / 5, y por lo tanto puede ser detectada a través de un hechizo apropiado de Intellego Vim. Hay que tener en cuenta que un hechizo de detección estándar simplemente notará que la poción es \"un efecto mágico\", pero una magnitud adicional de efecto identificará a la poción como \"no hermética\", y una segunda magnitud adicional de efecto revelará la Forma del efecto (ver ArM5, página 237). Para identificar correctamente la Forma del efecto, el mago debe estar familiarizado con la magia de la Bruja Rural; un mago con una puntuación en Teoría Mágica Bruja Rural o Conocimiento de Organización: Brujas Rurales, o la Habilidad Sobrenatural otorgada por la poción, está suficientemente familiarizado. Para identificar con precisión el efecto de una poción, un mago puede investigarla en su laboratorio, y de nuevo sólo puede hacerlo si está familiarizado con la magia de Bruja Rural. Trata la poción como un solo efecto con un nivel igual a la Potencia del destilado (ver ArM5, página 159)."
+     ]
+    },
+    {
+     "h": "Familiares"
+    },
+    {
+     "p": "Una Bruja Rural puede vincular a un animal consigo misma como un familiar. Se trata de una actividad de laboratorio y requiere una estación. Para vincular a un animal, su Total de Laboratorio de Empatía animal debe superar el Total de Vinculación:"
+    },
+    {
+     "c": "Total de Vinculación Familiar"
+    },
+    {
+     "p": "Bruja Rural: 10 + Tamaño del Familiar"
+    },
+    {
+     "f": "+ Poder Mágico de Familiar"
+    },
+    {
+     "p": "Es bastante fácil para una Bruja Rural vincular a un pequeño animal no mágico (como un gato, que tiene un tamaño negativo) como su familiar, y muchas Brujas Rurales lo hacen. Es más difícil para las Brujas Rurales con Totales de Laboratorio de Empatía animal bajos vincular a un animal con Poder Mágico, por lo que los familiares mágicos son raros. La sección de Bestias Mundanas (ver ArM5 página 288) y el capítulo Bjornaer de Houses of Hermes: Mystery cults (página 38) contienen estadísticas de bestias mundanas que pueden convertirse en familiares. Reinos del poder mágico también contiene reglas para crear animales mágicos."
+    },
+    {
+     "p": "Una Bruja Rural sólo puede tener vinculado un familiar, pero puede vincular otro si el actual muere."
+    },
+    {
+     "c": "Beneficios de un Familiar"
+    },
+    {
+     "p": "Si antes no tenía Inteligencia humana, el familiar la gana, con una puntuación de -3. También gana una puntuación igual a la de la Bruja Rural en cualquier idioma; cualquier familiar puede entender los idiomas que entiende su dueña, y puede hablarlos si tiene el equipo vocal correspondiente. Los familiares pueden aprender Habilidades de la misma manera que los humanos. Sin embargo, no pueden aprender magia o Habilidades Sobrenaturales, aunque sí pueden aprender Teoría Mágica Bruja Rural."
+    },
+    {
+     "p": "Esto lleva a la principal ventaja de un familiar: puede servir como asistente en la cocina. La Bruja Rural recibe un bono a su Total de Laboratorio igual a la Inteligencia + Teoría Mágica Bruja Rural del familiar. Por supuesto, esto sólo valdrá la pena si el familiar no es demasiado estúpido."
+    },
+    {
+     "c": "Bono al Total de Laboratorio por"
+    },
+    {
+     "f": "Familiar: Inteligencia del Familiar +"
+    },
+    {
+     "p": "Teoría Mágica Bruja Rural del Familiar"
+    },
+    {
+     "p": "La vinculación del familiar da tanto a la Bruja Rural como al familiar la Virtud Menor Amiga Verdadera, relativa a la otra mitad de la sociedad. De esta manera, cada uno de ellos también gana Rasgos de Personalidad de Leal (pareja) +3."
+    },
+    {
+     "p": "El familiar no morirá de viejo mientras la Bruja Rural esté viva, y sólo sufre los efectos nocivos del envejecimiento cuando la Bruja Rural lo hace."
+    },
+    {
+     "p": "La Bruja Rural y el familiar están mágicamente unidos. Cada uno sirve como una Conexión Arcana con el otro. Ninguno de los dos necesita superar la Resistencia mágica del otro para poder afectarlo con un efecto mágico."
+    },
+    {
+     "p": "La Bruja Rural puede usar su Habilidad Sanar en el familiar, pero gasta vis Animal en lugar de vis Corpus para potenciar el efecto."
+    },
+    {
+     "p": "La Bruja Rural no aumenta el Factor de Dificultad debido a la distancia o rareza al intentar usar Zahorí para la ubicación de su familiar. Es decir, el Factor de Dificultad es siempre 9."
+    },
+    {
+     "p": "La Bruja Rural puede usar su habilidad de Empatía animal para entrar en un estado de trance que le permite ver (y oír, etc.) a través de los sentidos de su familia. El Factor de Dificultad para este efecto es 6. Mientras está en estado de trance, la Bruja Rural no es realmente consciente de su propio entorno. Pero si le sucede algo que la distraiga (es atacada, hay un ruido fuerte, etc.) entonces debe hacer una tirada inmediata de Vitalidad + Concentración contra un Factor de Dificultad de 9, o saldrá del trance. Las Brujas Rurales no saben cómo formar los lazos que un mago hermético establece con su familiar, ni pueden imbuir poderes adicionales en el vínculo con el familiar."
+    },
+    {
+     "h": "Informidad"
+    },
+    {
+     "p": "Una Bruja Rural obtiene Puntos de Informidad a través de los métodos usuales, incluyendo la exposición a auras fuertes (no mágicas) y efectos místicos poderosos o constantes. También gana Puntos de Informidad cuando pifia usando sus Habilidades Sobrenaturales. Cada vez que gana suficientes Puntos de Informidad para aumentar su Puntuación de Informidad en 1, experimenta un evento doloroso y perturbador conocido como la Luna de Bruja. Esto ocurre inmediatamente después de que su Puntuación de Informidad aumenta, por lo que en su primera Luna de Bruja la Bruja Rural habrá adquirido una Puntuación de Informidad de 1 (a menos que de alguna manera adquiera un gran número de Puntos de Informidad que aumenten su Puntuación de Informidad a un nivel superior)."
+    },
+    {
+     "p": "Este es el equivalente de Bruja Rural del crepúsculo del mago y reemplaza el efecto normal de Informidad de un personaje de Bruja Rural. Todas las Brujas Rurales pasan por la Luna de Bruja, tanto las que tienen y las que no tienen el Don. Hay que tener en cuenta que ni las Brujas Rurales con el Don ni las que no tienen el Don ganan Puntos de Informidad debido a la exposición a fuertes auras Mágicas (las Brujas Rurales sin el Don también tienen Habilidades Sobrenaturales alineadas con el reino de la Magia; ArM5 página 166)."
+    },
+    {
+     "c": "La Luna de Bruja"
+    },
+    {
+     "p": "La Luna de Bruja dura al menos un mes, durante el cual el personaje pierde temporalmente todas sus Habilidades Sobrenaturales. También sufre de fiebre caliente, lo que causa una herida media - esta herida es tratada como una enfermedad, y muchas Brujas Rurales tienen una poción sanadora a mano para tratarla. La Bruja Rural todavía puede beber pociones aunque no sepa prepararlas."
+    },
+    {
+     "p": "Al finalizar el mes, realiza una tirada para la Bruja Rural para ver si la Luna de Bruja ha pasado. Si esta tirada falla, entonces la Bruja Rural gana otro Punto de Informidad y la Luna de Bruja dura un mes más, infligiendo otra herida media a la bruja debido a la fiebre. Tira de nuevo al final del segundo mes y así sucesivamente, hasta que se recupere. Si la tirada para terminar la Luna de Bruja es una pifia, la Bruja Rural gana un número adicional de Puntos de Informidad igual al número de ceros en los dados de la pifia. Hay que tener en cuenta que las penalizaciones por heridas no afectan a esta tirada."
+    },
+    {
+     "c": "Para terminar la Luna de Bruja:"
+    },
+    {
+     "p": "Vitalidad - Puntuación de Informidad + dado de estrés vs Factor de Dificultad 6"
+    },
+    {
+     "c": "Efectos de la Luna de Bruja"
+    },
+    {
+     "p": "Asumiendo que la Bruja Rural se recupere de la Luna de Bruja, ganará algún tipo de marca de la experiencia. Si la Bruja Rural tardó más meses en recuperarse de la Luna de Bruja que su Puntuación de Informidad, entonces la experiencia es mala. En caso contrario, su experiencia será buena. Así, por ejemplo, si una Bruja Rural con una Puntuación de Informidad de 1 se recupera al final del primer mes de la Luna de Bruja, entonces su experiencia es buena. En cualquier caso, el Director de Juego debe seleccionar el efecto de entre las siguientes opciones:"
+    },
+    {
+     "c": "Buenas experiencias"
+    },
+    {
+     "p": "Mayor conocimiento: La Bruja Rural gana un número de puntos de experiencia en una Habilidad Sobrenatural preexistente o en Teoría Mágica Bruja Rural, equivalente a 5 × número de meses pasados en la Luna de Bruja."
+    },
+    {
+     "p": "Nueva Virtud Mística: La Bruja Rural gana una Virtud Menor."
+    },
+    {
+     "p": "Nueva Habilidad: La Bruja Rural obtiene una nueva Habilidad Sobrenatural, con una puntuación de Habilidad de 1."
+    },
+    {
+     "c": "Malas experiencias"
+    },
+    {
+     "p": "Conocimiento perdido: Pierde 2 puntos de experiencia en una Habilidad Sobrenatural o en Teoría Mágica Bruja Rural por cada Punto de Informidad obtenido durante la Luna de Bruja. Esto no puede reducir la puntuación por debajo de 0."
+    },
+    {
+     "p": "Nuevo Defecto Místico: La Bruja Rural gana un Defecto Menor."
+    },
+    {
+     "caja": "Conocimiento de Organización: Brujas Rurales",
+     "p": [
+      "Un personaje con esta Habilidad (ver la Introducción) conoce el tipo de efectos de los que Brujas Rurales son capaces, dónde se reúnen y viven los miembros de los aquelarres, y los nombres y reputaciones de algunos de los miembros de Brujas Rurales. La especialidad de la Habilidad Conocimiento de Organización: Brujas Rurales debe ser un aquelarre particular de \"hogar\". Siempre que se hace una tirada para determinar lo que el personaje sabe de otro aquelarre, será un dado de estrés; además, se tira un dado adicional de pifia por cada semana de viaje que este aquelarre tenga respecto del aquelarre de su \"hogar\". Especialidades: un aquelarre particular."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-aquelarres",
+   "n": "Aquelarres",
+   "pags": "49-57",
+   "pdf": 49,
+   "bloques": [
+    {
+     "h": "Aquelarres"
+    },
+    {
+     "p": "Un aquelarre es un grupo de Brujas Rurales (normalmente tres o cuatro, quizás hasta una docena) que forman una comunidad de hechiceros limítrofes. Cada aquelarre puede considerarse como una mini-tradición propia, y la mayoría de las Brujas Rurales rara vez se encuentran con brujas de otros aquelarres."
+    },
+    {
+     "p": "Un aquelarre es también el equivalente a una alianza hermética, aunque las Brujas Rurales no suelen vivir juntas. En cambio, el aquelarre se extiende como una telaraña sobre un lugar geográfico, con cada bruja viviendo a menos de un día de viaje de sus hermanas; cada Bruja Rural podría vivir en una aldea separada, por ejemplo. La naturaleza dispersa del aquelarre significa tanto que las brujas notan rápidamente la mayor parte de la actividad (sobrenatural o de otro tipo) en su lugar, como que atraen poca atención; incluso a los agentes sobrenaturales a veces les resulta difícil determinar la extensión total de un aquelarre. Por otro lado, las Brujas Rurales individuales son muy vulnerables, incluso a la persecución mundana, ya que no pueden contar con la ayuda de sus semejantes ni con la fuerza de rituales compartidos como el Aegis de la alianza o la Comunión de magos."
+    },
+    {
+     "p": "Muchas Brujas Rurales no tienen el Don, y aunque tales brujas suelen ser menos poderosas que sus hermanas con el Don, son capaces de interactuar más fácilmente entre sí y con los mundano. Un aquelarre podría tener varios miembros sin el Don viviendo en aldeas, intercambiando su destreza sobrenatural por comida y madera, que mantienen a una hermana con el Don viviendo en una cueva remota."
+    },
+    {
+     "h": "Iniciaciones de Aquelarre"
+    },
+    {
+     "p": "Las Brujas Rurales utilizan estas iniciaciones:"
+    },
+    {
+     "c": "Apertura el Don"
+    },
+    {
+     "p": "El Don de las Brujas Rurales con el Don es abierto en una ceremonia especial. La versión de Bruja Rural sigue todas las normas estándar para ello, tal y como se indica en la Introducción. El efecto de la Apertura es dar a la Bruja Rural siete Habilidades Sobrenaturales favorecidas. Normalmente son Empatía animal, Maldición, Zahorí, Vuelo, Sanar, Clarividencia y Cambiaformas."
+    },
+    {
+     "p": "Total de Apertura Bruja Rural: Int + Teoría Mágica Bruja Rural + Bono de Sabbat"
+    },
+    {
+     "p": "Si la compañía lo desea, puede cambiar algunas de los poderes estándar por otras Habilidades Sobrenaturales. Poderes probables que un aquelarre podría usar incluyen Sanar Animal , Fascinación, Música encantada, Caminante nocturno, Premoniciones, y Conexión con la naturaleza. Tendrás que decidir qué métodos de lanzamiento utilizan estas Habilidades e idear pociones para ellas y (si quieres) guiones de iniciación para enseñar Virtudes Sobrenaturales relevantes a los personajes sin el Don."
+    },
+    {
+     "c": "Iniciaciones para Brujas Rurales sin el Don"
+    },
+    {
+     "p": "Las Brujas Rurales sin el Don también se inician en los poderes de Bruja Rural utilizando las reglas generales dadas en la Introducción. Por lo general, una Bruja Rural se somete a su primera iniciación durante el primer año de su aprendizaje. La primera iniciación suele culminar en una ceremonia formal realizada en un sabbat, cuando la nueva bruja es introducida en el aquelarre, pero también es posible que una bruja inicie a una joven en secreto."
+    },
+    {
+     "c": "Total de Iniciación Rural Bruja:"
+    },
+    {
+     "f": "Presencia del Mistagogo + Teoría Mágica Bruja Rural del Mistagogo + Bono de Guión + Bono de Sabbat"
+    },
+    {
+     "p": "A diferencia de algunos tipos de iniciaciones, cada Bruja Rural sólo puede iniciar a otros en una Habilidad Sobrenatural que ella misma conozca, y algunas iniciaciones sólo pueden ser realizadas en ciertos momentos o lugares. Las Brujas Rurales con el Don usualmente pueden iniciar otras a Brujas Rurales en cualquiera de estas Habilidades Sobrenaturales. Algunas de estas iniciaciones son bastante difíciles y por lo tanto casi siempre se realizan en un sabbat (ver abajo)."
+    },
+    {
+     "p": "Una vez que una joven ha pasado por su primera iniciación, es considerada una bruja por sus compañeras. Por supuesto, una joven típica no tiene habilidades significativas inmediatamente después de su iniciación y normalmente permanece con su patrocinadora, aprendiendo el oficio, por un total de 10 años. Algunos aquelarres intercambian brujas recién iniciadas entre los miembros de aquelarre, de modo que una niña podría ser entrenada por una sucesión de brujas a lo largo de su aprendizaje. Y a medida que se acerca el final de su aprendizaje, es posible que incluso se le asigne entrenar a brujas más jóvenes."
+    },
+    {
+     "p": "Si se trata de una variante de la tradición de la Bruja Rural, el grupo puede crear diferentes iniciaciones para las diferentes Habilidades Sobrenaturales de las brujas."
+    },
+    {
+     "c": "Rima de la Bestia"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bonificación de Guión: +6 (Ordalía menor +3, Tiempo +1 , Simpatía +2 )"
+    },
+    {
+     "caja": "Niñas precoces",
+     "p": [
+      "No es inusual que un aquelarre inicie accidentalmente a una chica con el Don en los poderes de la Bruja Rural como si fuera una sin el Don, particularmente si ninguna de las brujas actuales en el aquelarre tiene el Don. Eventualmente este error puede ser notado si la niña con el Don comienza a aprender las Habilidades Sobrenaturales de su maestra (a través de la exposición) sin completar los rituales de iniciación apropiados. En este punto el aquelarre tiene dos opciones: o bien se puede encontrar una Bruja Rural con el Don para Abrir el Don de la niña correctamente (aunque esto será más difícil ya que la niña ya ha aprendido algunas Habilidades Sobrenaturales); o bien, la niña puede aprender Habilidades Sobrenaturales de brujas sin el Don (que también será difícil - como su Don no estará Abierto no tendrá Habilidades Favoritas)."
+     ]
+    },
+    {
+     "p": "El iniciado debe vivir como un animal durante una estación. No puede hablar o comer con la gente durante esa estación. El iniciado gana el Defecto general menor Ininteligible, y la Virtud sobrenatural menor Empatía animal."
+    },
+    {
+     "c": "Dardos Venenosos"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 21 Bonificación de Guión: +10 ( Ordalía mayor +9, Tiempo +1)"
+    },
+    {
+     "p": "Esta iniciación sólo se puede realizar en invierno - el iniciado realiza rituales de purificación todas las noches de la estación. El iniciado gana el Defecto general Mayor Aire Mágico, y la Virtud Sobrenatural Mayor Maldición."
+    },
+    {
+     "c": "Sentido del lugar"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bono de Guión: +6 (Ordalía menor +3 , Tiempo +1 , Bonificación Simpática +2)"
+    },
+    {
+     "p": "El iniciado debe pasar la estación de iniciación subiendo y bajando por el mismo camino, que no es más que un día de caminata. Ella puede descansar justo fuera del camino, pero no puede desviarse más de 100 pies del camino en ningún momento. El iniciado gana el Defecto general menor Propenso al mareo, y la Virtud Sobrenatural Menor Zahorí."
+    },
+    {
+     "c": "Sin atar por la tierra"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bono de Guión: +6 (Ordalía menor +3, Tiempo +1 , Bonificación Simpática +2)"
+    },
+    {
+     "p": "El iniciado debe pasar la estación de iniciación por encima del suelo. Podría vivir en un árbol, por ejemplo. El iniciado gana el Defecto general menor Artritis, y la Virtud Sobrenatural Menor Vuelo."
+    },
+    {
+     "c": "Manos de la vida"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 21 Bono de Guión: +10 (Ordalía mayor +9 , Tiempo +1)"
+    },
+    {
+     "p": "Esta iniciación sólo se puede realizar en primavera - el iniciado realiza rituales de purificación todas las noches de la estación. El iniciado gana el Defecto general mayor Endeble, y la Virtud Sobrenatural Mayor Sanar."
+    },
+    {
+     "c": "El Ojo del Diablo"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bono de Guión: +7 (Ordalía menor +3 , Búsqueda +3, Bono Simpático +1)"
+    },
+    {
+     "p": "El iniciado debe encontrar una Conexión Arcana con una criatura invisible. Obtiene el Defecto general menor Tuerto, y la Virtud Sobrenatural Menor Clarividencia."
+    },
+    {
+     "c": "Segunda Vida"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 21 Bono de Guión: +13 (Ordalía mayor +9 , Búsqueda+3 , Bono Simpático +1)"
+    },
+    {
+     "p": "El iniciado debe hacer una capa del cuero de una Bestia de Virtud. Obtiene el Defecto mayor Sobrenatural Envejecimiento rápido, y la Virtud Sobrenatural Mayor Cambiaformas."
+    },
+    {
+     "caja": "Fechas de Sabbat",
+     "p": [
+      "Solsticio de invierno",
+      "Imbolg/Brigid/Candlemas: 1 Febrero Eostre: Equinoccio de primavera Beltane/Día de Mayo/Noche de Walpurgist: 30 Abril/1 Mayo",
+      "Solsticio de verano",
+      "Lammas/Lugnasad: 2 Agosto Mabon: Equinoccio de otoño Samhain/Víspera de todos los santos: 31 Octubre/1 Noviembre"
+     ]
+    },
+    {
+     "caja": "Semilla de historia: El Gran Sabbat",
+     "p": [
+      "Algunos magos dicen saber de un gran sabbat que se celebra cada 101 años, al que asisten Brujas Rurales de toda la Europa mítica. Pero dada la naturaleza desorganizada de las Brujas Rurales, es probable que tal evento sólo ocurra en su imaginación. Sin embargo, en el Tribunal de Stonehenge, un pequeño número de aquelarres de Brujas Rurales se reúnen en la víspera de Todos los Santos para un festival que sí llaman un gran sabbat. En el Rin, otro grupo de aquelarres se reúne para un gran sabbat que se celebra la Noche de Walpurgis en el Altar de las Brujas en la Montaña Brocken (ver Guardians of the Forest, página 80). Los magos que se tropiezan con estos eventos podrían estar preocupados por esta actividad organizada, e incluso especular que estos \"tribunales en la sombra\" son evidencia de refugiados de la Guerra del Cisma, o sus descendientes, haciéndose pasar por Brujas Rurales."
+     ]
+    },
+    {
+     "h": "Sabbat"
+    },
+    {
+     "p": "Un sabbat es una reunión del aquelarre, y la mayoría de los aquelarres se reúnen en ciertos momentos a lo largo del año (ver el inserto). El sabbat es una oportunidad para que las brujas intercambien vis, discutan amenazas comunes y chismorreen. Como las Brujas Rurales no suelen vivir juntas, ésta es a menudo la única oportunidad para que los miembros de aquelarre se reúnan. Esto es una suerte, ya que como una Bruja Rural no tiene Parma Mágica no está aislada de los efectos sociales del Don de sus hermanas. De hecho, esto ha llevado a que muchos sabbats terminen en disputas enconadas y, en consecuencia, algunos aquelarres sólo tienen sabbats anuales o semestrales."
+    },
+    {
+     "p": "Usualmente un sabbat se lleva a cabo en territorio neutral, lejos de las casas de los miembros individuales; pero para la mayoría de las Brujas Rurales, asistir a un sabbat no toma más de un día o dos, incluyendo los viajes. Por lo tanto, un sabbat no cuenta como una interrupción de las tareas a largo plazo como el estudio o el trabajo de laboratorio. Por supuesto, esto no es cierto si una bruja vive muy lejos de sus colegas, pero tal situación es rara."
+    },
+    {
+     "c": "Fechas de Sabbat"
+    },
+    {
+     "p": "Las fechas usuales para el sabbat están listadas en el inserto. Estas fechas son típicamente las de las fiestas paganas, y aunque pocas Brujas Rurales son practicantes paganas, muchas de ellas son poco conscientes de este hecho. Sin embargo, aunque algunos aquelarres son vestigios de sacerdocios paganos, las brujas han perdido desde hace mucho tiempo todo conocimiento real de sus antepasados paganos. Las fechas de los sabbats no tienen más significado religioso para la mayoría de las Brujas Rurales que el tradicional Aegis de la Alianza durante el solsticio de invierno para la mayoría de los magos."
+    },
+    {
+     "p": "En toda la Europa Mítica también se celebran fiestas cristianas en estas fechas, o en torno a ellas, por lo que muchos aquelarres celebran su sabbat en medio de las fiestas cristianas, ya que las fiestas son una buena excusa para viajar a los pueblos vecinos. De hecho, en algunas partes de la Europa Mítica, las Brujas Rurales están tan bien integradas con su comunidad que es bien sabido que, por ejemplo, en la Noche de San Walpurgis, las brujas locales se reúnen."
+    },
+    {
+     "c": "Política del Sabbat"
+    },
+    {
+     "p": "Como los aquelarres son muy diferentes, no hay procedimientos estándar para un sabbat, pero tu compañía podría considerar una de las siguientes opciones, o una combinación de ellas. Por supuesto, el aquelarre también puede cambiar en el transcurso de una saga."
+    },
+    {
+     "p": "Fácil: Las brujas se reúnen, discuten, intercambian opiniones y toman algunas decisiones cooperativas sin problemas serios. Esto es bastante plausible para un aquelarre donde las brujas no tienen el Don, tiene el Don silencioso, o cuando el aquelarre se enfrenta a una amenaza común y unificadora como una alianza hermética cercana y agresiva. Esta es una buena opción cuando la compañía no quiere pasar un tiempo significativo contando historias sobre la política interna de aquelarre."
+    },
+    {
+     "p": "Disputas: La mayoría de las brujas se reúnen para el sabbat pero, a pesar de sus mejores intenciones, pueden ponerse de acuerdo en poco. Sin embargo, en cuestiones específicas, una bruja determinada puede probablemente engatusar a sus hermanas para que actúen. Esta es la opción más probable si hay varias brujas con el Don en el aquelarre."
+    },
+    {
+     "p": "Dictatorial: Una bruja dominante (generalmente la mayor) toma las decisiones importantes necesarias para todo el aquelarre, y las otras están lo suficientemente asustadas o impresionadas como para seguir su ejemplo. Esta opción podría convenir a una compañía donde las Brujas Rurales son antagonistas en las historias."
+    },
+    {
+     "p": "Conflicto: La mayoría de los miembros del aquelarre no asisten al sabbat, y los que sí intercambian insultos o incluso se atacan entre sí. Esta opción puede ser difícil de llevar a cabo si varios personajes son brujos en el aquelarre; por otro lado, un aquelarre así también podría generar historias fructíferas."
+    },
+    {
+     "c": "Magia de Sabbat"
+    },
+    {
+     "p": "Aunque el sabbat es un evento social, también es un momento propicio para la magia de las Brujas Rurales, y éstas pueden cooperar para destilar pociones, para Abrir el Don, o para realizar iniciaciones."
+    },
+    {
+     "p": "Para la cooperación en el Destilado de pociones, una Bruja Rural puede llevar un destilado parcialmente preparado a un sabbat (es decir, el destilado en el que ha estado trabajando en su cocina durante esa estación en particular). En el sabbat, otras Brujas Rurales pueden aumentar la potencia del destilado lanzando conjuros sobre el caldero burbujeante. Añade 1 a la Potencia del destilado por cada Bruja Rural que asista. Cada una de las Brujas Rurales asistentes debe tener una puntuación en la Habilidad Sobrenatural en la que se basa la poción (hay que tener en cuenta que los otros componentes del Total de Laboratorio para la bebida se calculan en base a la cocina en la que trabaja el lanzador principal en el resto de la estación)."
+    },
+    {
+     "c": "Bono de Potencia de destilado"
+    },
+    {
+     "p": "para el Sabbat: +1 por cada Bruja Rural asistiendo al lanzador principal"
+    },
+    {
+     "c": "Número máximo de asistentes:"
+    },
+    {
+     "p": "Aura mágica en el lugar del sabbat"
+    },
+    {
+     "p": "Para Aperturas del Don durante el sabbat, el aprendiz es llevado al sabbat y otras Brujas Rurales con el Don pueden recitar conjuros que aumentan el Total de Apertura. Sólo Brujas Rurales con el Don puede ayudar de esta manera."
+    },
+    {
+     "c": "Bono Total de Apertura para la"
+    },
+    {
+     "f": "Apertura en el Sabbat: +1 cada asistente con el Don que ayuda al"
+    },
+    {
+     "caja": "Matilda",
+     "p": [
+      "Características: Int +3, Per +1, Pre +2, Com 0, Fue –1, Vit 0, Des +1, Rap 0 Tamaño: 0 Edad: 22 (22)",
+      "Decrepitud: 0 Puntuación de Informidad: 0 (3) Puntuación de confianza: 1 (3)",
+      "Virtudes y Defectos: el Don; Bruja Rural; Magia cíclica (positiva) (primavera y verano), Características mejoradas, Magia silenciosa; Protegido, Maldiciones de Corto Alcance.",
+      "Rasgos de personalidad: Leal +2, Amistosa +1 Reputación: Mujer curandera en el viñedo 2 (local)",
+      "Combate:",
+      "Esquivar: Inic 0, Ataque n/a, Defensa +2, Daño n/a Cuchillo: Inic 0, Ataque +3, Defensa +1, Daño +1 Aguante: 0 Niveles de Fatiga: OK, 0, –1, –3, –5, Inconsciente Penalizaciones por heridas: –1 (1–5), –3 (6–10), –5 (11–15), Incapacitada (16– 20), Muerta (21+)",
+      "Habilidades: Conocimiento de Área: Reims 2 (river), Artes Liberales 1 (gramática), Manejo de Animales 2 (perros), Empatía animal 2 (perros), Atletismo 1 (correr), Atención 2 (niños), Pelea 1 (esquivar), Concentración 1 (vuelo), Maldición 2 (lengua), Manofactura: viticultor 2 (clasificación), Manofactura: tejer 1 (lana), Lengua Muerta: Latin 4 (términos mágicos), Zahorí 3 (fluvial), Vuelo 1 (en interiores), Teoría Mágica Bruja Rural 2 (Destilado de pociones), Sanar 5 (niños), Lenguaje: Francés 5 (dialecto de Reims), Conocimiento de Organización: Brujas Rurales 1 (personalidades), Penetración 2 (Zahorí), Clarividencia 2 (seres feéricos), Cambiaformas 1 (perro), Supervivencia 2 (bosque).",
+      "Cicatrices de Luna de Bruja: Ninguna. Equipo: vendas, cuchillo, perro, niño, juguetes de madera.",
+      "Apariencia: Matilda es una mujer atractiva que vive en el viñedo donde trabaja su extensa familia. Debido a su Don, ella es un tanto rechazada por los otros campesinos (aunque no son desagradables con ella), y duerme en un desván encima de las perreras con su marido y su hijo pequeño. Su marido es un trabajador de la viña y pasa el menor tiempo posible con Matilda, a quien teme. El desván es bastante espacioso, y Matilda ha construido su cocina en él. Matilda se gana el sustento ayudando a cuidar a los perros, y también ayuda a clasificar las uvas durante la cosecha. La mayoría de los campesinos que trabajan en las tierras circundantes saben que ella es una curandera, e incluso el corregidor a veces recurre a ella en busca de ayuda. Los monjes dueños de la viña rara vez los visitan, aunque viven cerca, y no conocen los poderes de Matilda. Con su Habilidad Cambiaformas puede convertirse en un perro."
+     ]
+    },
+    {
+     "p": "Mistagogo"
+    },
+    {
+     "c": "Número máximo de asistentes:"
+    },
+    {
+     "p": "Aura mágica en el lugar del sabbat."
+    },
+    {
+     "p": "Las iniciaciones del Sabbat funcionan de manera similar. Se trae un iniciado y las otras Brujas Rurales recitan conjuros que aumentan el Total de Iniciación. Las Brujas Rurales que asisten deben tener una puntuación en la Habilidad Sobrenatural que otorga la iniciación."
+    },
+    {
+     "c": "Bono Total por la Iniciación del"
+    },
+    {
+     "p": "Sabbat: +1 por cada Bruja Rural asistiendo al Mistagogo"
+    },
+    {
+     "c": "Número máximo de asistentes:"
+    },
+    {
+     "p": "Aura mágica en el sitio sabbat"
+    },
+    {
+     "p": "En cada fecha de sabbat sólo hay una ventana de oportunidad limitada durante la cual estos conjuros útiles pueden ser lanzados. Por lo tanto, en cada sabbat, cada bruja sólo puede estar involucrada en una actividad, ya sea como lanzador principal o asistente, o como Mistagogo o iniciado. Además, cada actividad sólo puede beneficiarse de un único sabbat; por ejemplo, no tiene sentido llevar la misma poción a varias reuniones de sabbat."
+    },
+    {
+     "caja": "Eliza",
+     "p": [
+      "Características: Int +1, Per +2 (1), Pre +2 (1), Com –1, Fue +1, Vit –1, Des 0, Rap –2 (1)",
+      "Tamaño: 0 Edad: 45 (45)",
+      "Decrepitud: 1 (3)",
+      "Puntuación de Informidad: 1 (8)",
+      "Puntuación de confianza: 1 (3)",
+      "Virtudes y Defectos: Bruja Rural; Sanar; Empatía animal, Vuelo, Luna indolora, Clarividencia, Oído fino, Contactos sociales (gente pobre); Endeble; Compañero animal, Artritis, Ininteligible, Tuerta, No combatiente. Rasgos de personalidad: Cordial +3, Maternal +2, Chismosa +1 Reputaciones: Curandera que vive cerca de la curtiduría 4 (local)",
+      "Combate: Esquivar: Inic –2, Ataque n/a, Defensa–2, Daño n/a Aguante: –1 Niveles de Fatiga: OK, 0, –1, –3, –5, Inconsciente Penalizaciones por heridas: –1 (1–5), –3 (6–10), –5 (11–15), Incapacitada (16–20), Muerta (21+)",
+      "Habilidades: Conocimiento de Área: Reims 5 (ciudad), Manejo de Animales 3 (gallinas), Empatía animal 4 (gallos), Atletismo 1 (volar), Atención 3 (visitantes), Regatear 1 (cebada), Socializar 2 (cantidades de cerveza), Encanto 1 (hombres mayores), Concentración 3 (vuelo), Manofactura: destilado 3 (grandes volúmenes), Lengua Muerta: Latín 2 (términos mágicos), Vuelo 3 (bajo), Don de Gentes 3 (ciudadanos), Embaucar 2 (clérigos), Teoría Mágica Bruja Rural 5 (Destilado de pociones), Sanar 6 (enfermedad), Intriga 2 (ciudad), Liderazgo 2 (ciudadanos), Lenguaje: Francés 5 (dialecto de Reims), Conocimiento de Organización: Brujas Rurales 4 (personalidades), Penetración 1 (Sanar), Clarividencia 4 (fantasmas), Sigilo 2 (ciudad), Enseñar 1 (Brujas Rurales).",
+      "Cicatrices de Luna de Bruja: 1. Gana Luna indolora (virtud menor).",
+      "Equipo: Ollas y sartenes, equipo de destilado.",
+      "Apariencia: Eliza vive en una gran y destartalada casa de pueblo en el centro del barrio pobre de la ciudad de Reims. Es una mujer vieja y corpulenta, que tiene dificultades para moverse por su casa. Siempre está dispuesta a dar consejos a los que la visitan, y de hecho tiene muchos visitantes, ya que suele tener un gran caldero de destilado en la cocina. Eliza también tiene a menudo varias familias pobres, que no tienen otro lugar adonde ir, refugiándose en una de las habitaciones de la casa. Por lo tanto, Eliza es muy apreciada por los habitantes del pueblo, que también acuden a ella en busca de destilados especiales cuando un miembro de la familia padece alguna enfermedad, y tiene muchos contactos y amigos entre los habitantes del pueblo. En realidad, la casa está embrujada por los fantasmas de varias Brujas Rurales que fueron quemadas en la hoguera, en la corte del arzobispo, hace unos veinte años. Los fantasmas a menudo discuten entre sí (se culpan unos a otros por el resultado de su desastroso juicio), pero por lo general se mantienen fuera del camino de los visitantes de Eliza. Un gran gallo de plumas negras (que gobierna un harén de gallinas que Eliza mantiene en una habitación de la casa) a menudo acompaña a Eliza, y algunos especulan (inexactamente) que el gallo es la fuente de sus poderes. El gallo es su familiar; por lo demás es un animal mundano."
+     ]
+    },
+    {
+     "h": "Creando un Aquelarre"
+    },
+    {
+     "p": "Ubicar una saga en un aquelarre de Brujas Rurales, en lugar de una alianza hermética, es una opción para una saga. El aquelarre puede ser ideado utilizando las reglas de Creación de Alianza Personalizada (ArM5, página 114; Alianzas, página 6, 8-39), teniendo en cuenta algunas pautas. Aunque un aquelarre no sea el centro de la saga, puede ser un ejercicio valioso para la compañía pensar en los recursos disponibles para un aquelarre antagonista de Brujas Rurales. Los siguientes ejemplos pueden dar ideas y, por supuesto, pueden ser modificados para adaptarse a tu saga."
+    },
+    {
+     "c": "Guías para un Aquelarre"
+    },
+    {
+     "p": "Como las Brujas Rurales no suelen vivir juntas, algunos recursos deben ser duplicados; por ejemplo, es necesario comprar el aura por separado en la casa de cada Bruja Rural. Algunas otras \"Ventajas y Trabas\" también pueden tener más sentido cuando se asignan a Brujas Rurales individuales, particularmente aquellas que describen la ubicación del aquelarre."
+    },
+    {
+     "p": "Por defecto, el aquelarre tiene un solo sitio con un aura de nivel 3 - esto se puede mejorar - y el aura en otros sitios se debe comprar por separado. Para elevar el aura de 0 a 1, compra la Ventaja Aura Menor por cada sitio adicional."
+    },
+    {
+     "p": "La Traba de Pobreza y la Ventaja de Riquezas no tienen sentido para un aquelarre - las Brujas Rurales se mantienen a sí mismas individualmente y pueden tomar la Desventaja Pobre o la Virtud Rico para el personaje en su lugar. Como deben mantenerse a sí mismas, las Brujas Rurales suelen vivir en un lujo considerablemente menor que los magos."
+    },
+    {
+     "p": "Ventajas y Trabas necesitan estar equilibradas para el conjunto del aquelarre. Esto puede significar que la casa de individual de una Bruja Rural puede tener más Trabas que Ventajas, o viceversa."
+    },
+    {
+     "p": "Debes asignar la mayoría de las fuentes de vis a Brujas Rurales individuales - las brujas pueden comerciar, pero no suelen compartir."
+    },
+    {
+     "p": "Un aquelarre raramente tiene una biblioteca, aunque las brujas que saben leer y escribir pueden tener algunos libros. Además de recursos como Vis y libros, se pueden adquirir los guiones de iniciación a los que aquelarre tiene acceso. Cada guión de iniciación cuesta un número de puntos de construcción igual a la bonificación del guión. El aquelarre no necesita estar alfabetizado para tener guiones de iniciación; los guiones de iniciación pueden ser un conjunto de procedimientos conocidos por el aquelarre más que un texto escrito. Ver más arriba para ejemplos de guiones de iniciación."
+    },
+    {
+     "p": "Es poco probable que un aquelarre tenga turba, aunque algunas Brujas Rurales individuales pueden tener sirvientes o incluso hombres de armas, especialmente si son ricas o nobles."
+    },
+    {
+     "p": "El número total de Puntos de Construcción disponibles para un aquelarre depende del nivel de poder del aquelarre. Hay que tener en cuenta que un aquelarre de poder medio o superior es probable que sea notado por las alianzas vecinas cuando compiten por los recursos. Por lo tanto, sólo los aquelarres de bajo poder pueden pasar totalmente desapercibidos."
+    },
+    {
+     "c": "Nivel de Poder Puntos de construcción"
+    },
+    {
+     "p": "Bajo 0 - 149 Medio 150 - 299 Alto 300 - 599 Legendario 600+"
+    },
+    {
+     "c": "Las Brujas de Reims"
+    },
+    {
+     "p": "(143 puntos de construcción)"
+    },
+    {
+     "p": "El aquelarre de Reims está situado en la ciudad francesa de Reims y sus alrededores (véase The Lion and the Lilly, página 99). A finales del siglo XII varias de las brujas fueron quemadas en la hoguera por orden del arzobispo William, quien las confundió con herejes. Sin embargo, el aquelarre no fue completamente destruido, y la maestra Greta escapó de la hoguera volando por la ventana de la corte arzobispal."
+    },
+    {
+     "p": "Guiones de iniciación: Rima de la bestia (+6), Sin atar por la tierra (+6), Manos de la vida (+10), El Ojo del Diablo (+7)."
+    },
+    {
+     "p": "Cueva del Bosque: La maestra Greta (una Bruja Rural con el Don) huyó de la hoguera a esta remota cueva del bosque (aura mágica 6), donde ha vivido desde entonces, generalmente sola. La cueva se encuentra dentro de una regio, a la que sólo puede entrar alguien que conozca el camino correcto (los otros miembros de aquelarre conocen el camino correcto). La maestra Greta sólo asiste ocasionalmente al sabbat del aquelarre. Trabas: ninguna. Beneficios: regio (mayor), aura (x 3) (menor). Fuentes de Vis: 5 peones Herbam por año (hongos de una arboleda forestal), 1 peón Auram por año (del primer viento del otoño), 1 peón Animal por año (del primer conejo de primavera). Biblioteca: Ars Grammatica, de Donatus (un ejemplar muy pobre; Summa de Habilidad Artes Liberales; Calidad 5, Nivel 4), El olor del agua, anónimo (Summa de Habilidad Zahorí ; Calidad 10, Nivel 5), La Lengua Perforante, de Luzabel (Summa de Habilidad Penetración; Calidad 10, Nivel 3)."
+    },
+    {
+     "p": "Casa de pueblo: Esta destartalada casa de pueblo está construida dentro del barrio pobre de la ciudad de Reims (aura divina de 3), y está embrujada por los fantasmas de las brujas que fueron quemadas hace más de veinte años. Eliza, una vieja Bruja Rural sin el Don, vive ahora en la casa y a menudo es llamada para ayudar a curar a los pobres de Reims. A cambio, Eliza es bien cuidada por los vecinos, que han mantenido su existencia oculta a las autoridades episcopales. Trabas: Sin aura (mayor), Urbana (mayor), Embrujada (menor). Ventajas: Habitantes leales (menor). Fuentes de Vis: 3 peones Corpus por año (del cementerio de los pobres), 2 peones Animal por año (de las curtidurías de la ciudad)."
+    },
+    {
+     "p": "Viñedo: Cerca de Reims, a orillas del río Marne, hay un viñedo (Aura mágica 1) donde vive la joven Bruja Rural con el Don Matilda. Es hija de una familia de vinicultores y terminó su formación hace dos años con la maestra Greta en la cueva del bosque. Los trabajadores de la viña conocen el Don de Matilde, pero gran parte de su desconfianza se disipó cuando ella curó a un niño que había sido aplastado por un carro. Los propietarios ausentes del viñedo (un pequeño monasterio) no conocen a Matilde. Trabas: Monasterio (menor) Ventajas: aura (menor). Fuentes de Vis: 2 peones Mentem por año (del vino)."
+    },
+    {
+     "caja": "Maestra Greta",
+     "p": [
+      "Características: Int +2, Per 0, Pre 0, Com 0, Fue –1, Vit –2 (2), Des +1, Rap –3 (3)",
+      "Tamaño: 0 Edad: 76 (50) (Ritual de Longevidad proporciona un bono de +4; ella tiene un texto de laboratorio para ello) Decrepitud: 2 (5)",
+      "Puntuación de Informidad: 3 (7)",
+      "Puntuación de confianza: 1 (3)",
+      "Virtudes y Defectos: el Don; Bruja Rural; Magia de Bruja Rural amplificada, Afinidad con (Zahorí), Sanar Animal, Perspicaz, Experta en destilado de Pociones, Genio inventivo; Don estridente, Pobre, Artritis, Solitaria.",
+      "Rasgos de personalidad: Arrogante +3, Solitaria +2 Reputaciones: Bruja Rural que escapó de la hoguera 4 (local)",
+      "Combate:",
+      "Patada: Inic –4, Ataque +3, Defensa– 2, Daño +2 Esquivar: Inic –3, Ataque n/a, Defensa– 2, Daño n/a Aguante: –2 Niveles de Fatiga: OK, 0, –1, –3, –5, Inconsciente Penalizaciones por heridas: –1 (1–5), –3 (6–10), –5 (11–15), Incapacitada (16–20), Muerta (21+)",
+      "Habilidades: Conocimiento de Área: Reims 3 (bosque), Artes Liberales 4 (gramática), Manejo de Animales 3 (bueyes), Empatía animal 4 (pájaros), Atletismo 2 (volar), Atención 3 (bosque), Pelea 1 (patada), Derecho Civil y Canónico 1 (herejía), Concentración 2 (vuelo), Maldición 4 (enfermedad), Manofactura: tejer 3 (lana), Lengua Muerta: Latín 5 (términos mágicos), Zahorí 8 (en el bosque), Vuelo 2 (de noche), Teoría Mágica Bruja Rural 5 (extracción de vis), Sanar 4 (heridas en el parto), Liderazgo 1 (aprendices), Lenguaje: Francés 5 (dialecto de Reims), Conocimiento de Organización: Brujas Rurales 4 (iniciaciones), Penetración 3 (maldición), Premoniciones 1 (visitantes), Clarividencia 5 (fantasmas), Cambiaformas 2 (gato), Supervivencia 4 (bosque), Enseñar 1 (aprendices) Cicatrices de Luna de Bruja: 1. Gana Premoniciones (Virtud menor) 2. Gana Sanar animal (virtud menor) 3. Sufre Artritis (defecto menor).",
+      "Equipamiento: Vara, hierbas, tetera. Apariencia: La señora Greta es una mujer arrugada y encorvada, con un pelo gris y grueso que fluye indomable hasta la cintura. Se viste con ropa sencilla de campesina, y a menudo se la encuentra en cuclillas en la boca de la cueva de su casa, donde destila un té picante hecho de hierbas silvestres. También pasa mucho tiempo buscando en el bosque las nueces y raíces con las que subsiste. Con su habilidad de Cambiaformas, puede convertirse en un gato o en un pájaro negro."
+     ]
+    },
+    {
+     "c": "El Aquelarre de Kilkenny"
+    },
+    {
+     "p": "(106 puntos de construcción)"
+    },
+    {
+     "p": "Este aquelarre de brujas está fracturado. Hay dos brujas con el Don en el aquelarre, una de las cuales vive en la ciudad irlandesa de Kilkenny, mientras que la otra vive cerca de la ciudad. Ambas brujas (que son primas, enseñadas por su abuela con el Don ahora muerta) son las esposas de ricos comerciantes rivales, y las brujas son igualmente rivales amargadas. De hecho, la rivalidad de las brujas data de su infancia y ha llevado directamente a la disputa de los comerciantes. La disputa se originó en una contienda sobre una fuente de vis, que las dos brujas descubrieron juntas en un pantano, pero ahora se ha intensificado mucho más allá de eso. Cada una de las brujas ha iniciado a un número de sirvientes sin el Don como Brujas Rurales, y tienen sabbats que compiten entre sí. Aunque los sirvientes sin el Don temen a sus señoras con el Don, y están agradecidos por el poder que han compartido, ellos se comunican secretamente entre sí a través de las fronteras de el enfrentamiento. Si su saga sigue la historia, este aquelarre y su feudo sobrevive hasta principios del siglo XIV, cuando un obispo que decide sobre una reclamación de propiedad entre las familias rivales tropieza con el aquelarre, los confunde con infernalistas y ejecuta a varios miembros de aquelarre."
+    },
+    {
+     "caja": "Janine Kyteler",
+     "p": [
+      "Características: Int +2, Per 0, Pre +1, Com 0, Fue +1, Vit +1, Des +1, Rap 0 Tamaño: 0 Edad: 32 (32)",
+      "Decrepitud: 0 (0)",
+      "Puntuación de Informidad: 1 (9)",
+      "Puntuación de confianza: 1 (3)",
+      "Virtudes y Defectos: el Don; Bruja Rural; Rica, Mirada penetrante, Reservas de fuerza, Influencia política; Contienda, Obesa, Magia inestable. Rasgos de personalidad: Enojada +3, Obsesionada +1 Reputación: Extraña e intimidante esposa del comerciante 4 (local)",
+      "Combate:",
+      "Daga: Inic: 0, Ataque +5, Defensa +2, Daño +4 Esquivar: Inic 0, Ataque n/a, Defensa +1, Daño n/a Aguante: +1 Niveles de Fatiga: OK, 0, –1, –3, –5, Inconsciente Penalizaciones por heridas: –1 (1–5), –3 (6–10), –5 (11–15), Incapacitada (16–20), Muerta (21+)",
+      "Habilidades: Conocimiento de Área: Kilkenny 3 (comerciantes), Artes Liberales 1 (astronomia), Manejo de Animales 1 (cerdos), Empatía animal 2 (cerdos), Atletismo 1 (volar), Atención 1 (productos defectuosos), Regatear 2 (comerciantes), Pelea 1 (daga), Concentración 2 (vuelo), Maldición 4 (bestias), Manofactura: tejer 2 (lana), Lengua Muerta: Latin 4 (términos mágicos), Zahorí 5 (pantano), Vuelo 2 (rural), Teoría Mágica Bruja Rural 3 (tejer maldición), Sanar 3 (enfermedad), Intriga 2 (comerciantes), Liderazgo 3 (intimidación), Lenguaje: Irlandés 5 (dialecto de Kilkenny), Conocimiento de Organización: Brujas Rurales 3 (iniciaciones), Penetración 2 (maldición), Profesión: comerciante 1 (evaluación de tasas), Clarividencia 1 (seres feéricos), Cambiaformas 2 (cerdo), Enseñar 1 (aprendices).",
+      "Cicatrices de Luna de Bruja: 1. Gana Reservas de fuerza (Virtud menor). Equipo: Ropa de ciudad, daga.",
+      "Apariencia: Janine es una mujer pesada, de cara roja, con los ojos entrecerrados. Ella ayuda a su marido a dirigir su negocio mercantil, principalmente persiguiendo a los deudores - todos los comerciantes de Kilkenny temen una visita de Janine y su criada. Puede transformarse en un cerdo y una gaviota. Su familiar es un cerdo que vive en una pocilga pegada a la casa."
+     ]
+    },
+    {
+     "caja": "Anne Kors",
+     "p": [
+      "Características: Int +1, Per +1, Pre +2, Com 0, Fue –1, Vit +1, Des +1, Rap +1 Tamaño: 0 Edad: 30 (30)",
+      "Decrepitud: 0 (0)",
+      "Puntuación de Informidad: 1 (8)",
+      "Puntuación de confianza: 1 (3)",
+      "Virtudes y Defectos: el Don; Bruja Rural; Rica, Afinidad con Maldición, Experta en destilado de Pociones, Suerte, Bendición de Venus; Magia rígida, Contienda, Incomprendida. Rasgos de personalidad: Temperamental +3, Obsesionada +1 Reputación: Esposa depravada del comerciante 2 (local)",
+      "Combate:",
+      "Puño: Inic +1, Ataque +4, Defensa +4, Daño –1 Daga: Inic +1, Ataque +5, Defensa +3, Daño +2 Esquivar: Inic +1, Ataque n/a, Defensa +3, Daño n/a Aguante: 0 Niveles de Fatiga: OK, 0, –1, –3, –5, Inconsciente Penalizaciones por heridas: –1 (1–5), –3 (6–10), –5 (11–15), Incapacitada (16– 20), Muerta (21+)",
+      "Habilidades: Conocimiento de Área: Kilkenny 3 (zona rural), Artes Liberales 1 (lógica), Manejo de Animales 1 (caballo), Empatía animal 2 (caballo), Atletismo 1 (volar), Atención 2 (rural), Pelea 2 (puño), Concentración 1 (vuelo), Maldición 6 (lengua), Manofactura: tejer 2 (lana), Lengua Muerta: Latin 4 (términos mágicos), Zahorí 3 (pantano), Etiqueta 1 (anfitriona), Vuelo 2 (rural), Teoría Mágica Bruja Rural 3 (Destilado de pociones), Embaucar 2 (maridos), Sanar 3 (puñaladas) (5), Liderazgo 2 (personal), Lenguaje: Irlandés 5 (dialecto de Kilkenny), Conocimiento de Organización: Brujas Rurales 3 (fuentes de vis), Penetración 2 (maldición), Clarividencia 2 (seres feéricos), Cambiaformas 1 (caballo), Enseñar 1 (aprendices).",
+      "Cicatrices de Luna de Bruja: 1. Obtiene 5 XP adicionales en Sanar. Equipamiento: daga, ropa para caminar, vara.",
+      "Apariencia: Ana es una mujer atractiva, aunque tiene mucho temperamento. Normalmente se queda en la casa señorial trabajando en su cocina, o vagando por los campos pantanosos cercanos, y sólo viaja ocasionalmente a la ciudad. Ella ha adquirido reputación de celebrar fiestas de libertinaje mientras su marido está ausente en su negocio. Esto no es realmente cierto, aunque ella es la anfitriona de los sabbats en la casa señorial. Anne puede transformarse en una hermosa yegua."
+     ]
+    },
+    {
+     "p": "Guiones: Sin atar por la tierra (+6), El ojo del diablo (+7), Segunda vida (+13)."
+    },
+    {
+     "p": "La casa de Janine: Janine es la mayor de las dos primas rivales. Su casa tiene un gran sótano secreto, del cual la mitad es utilizada como almacén auxiliar por su marido para mercancías especialmente valiosas. La otra mitad es utilizada por Janine como cocina. El sótano tiene un aura mágica de 4, y un pequeño manantial se encuentra en el centro de la cocina. El agua del manantial es vis, pero la cantidad de vis ha disminuido en los últimos años. Trabas: Urbana (mayor), Recurso decadente (menor). Ventajas: aura (x4) (menor). Fuentes de Vis: 5 peones Aquam por año (en primavera), 1 peón Corpus por año (del cementerio de la ciudad), 1 peón Mentem por año (de los libros de contabilidad del comerciante)."
+    },
+    {
+     "p": "La Casa de Anne: Anne tiene una casa señorial a pocos kilómetros de la ciudad - su marido es el más rico de los dos comerciantes. Su laboratorio está construido en una dependencia de la casa solariega, que tiene un aura mágica de 2. Sin que Anne lo sepa, Janine ha colocado varios espías entre su personal. Al borde de las tierras señoriales hay un terreno pantanoso sobre el que se levantan varias rocas de gran tamaño. Las grandes rocas clavan a un gigante moribundo en la tierra, que está húmeda porque está saturada de su sangre. Trabas: Monstruo (gigante moribundo) (menor), Espías (menor) Ventajas: Aura (x2) (menor), Casa señorial (gratuita). Fuentes de Vis: 5 peones Corpus por año (de la sangre del gigante), 1 peón Auram por año (una brisa cálida que se levanta de una cueva cerca de la casa señorial)."
+    },
+    {
+     "p": "Casa de campo: A varios días de distancia de Kilkenny, esta es la granja en la que la abuela de Janine y Anne les enseñó el oficio de Bruja Rural. Los edificios de la granja están construidos en un valle con un aura feérica de 4. La familia de una tía ahora trabaja en la granja, y la hermana de Janine, Agnes, que es una Bruja Rural sin el Don, también vive allí. Agnes ha tratado de permanecer neutral en la disputa, y hace visitas desde la granja a las dos facciones de la ciudad del aquelarre. Trabas: Aura feérica (menor). Ventajas: Aura (menor), Campesinos (gratuita). Fuentes de Vis: 2 peones Animal por año (del último cordero del año), 2 peones Herbam por año (de cultivos cosechados a medianoche, equinoccio de otoño)."
+    },
+    {
+     "c": "Las Brujas de Orleans"
+    },
+    {
+     "p": "(110 Puntos de construcción)"
+    },
+    {
+     "p": "Este aquelarre de Brujas Rurales practica una tradición variante que sustituye la Habilidad Sobrenatural de Cambiaformas por la Habilidad Sobrenatural de Premoniciones; y, excepcionalmente, la mayoría de sus miembros son hombres. El aquelarre actualmente sólo tiene un miembro con el Don, Claude de Orleans) que es un hombre. Otros dos miembros del aquelarre con el Don murieron en circunstancias misteriosas hace varios años, y se rumorea que Claude los mató con maldiciones. Hay varios miembros del aquelarre sin el Don repartidos por toda la zona de Orleans, y el aquelarre tiene buenas relaciones con los magistrados judiciales locales después de que mediante Zahorí resolvieran varios casos de robo de bienes, aunque los magistrados sólo tratan con los miembros del aquelarre sin el Don ."
+    },
+    {
+     "p": "Guiones: Sentido del lugar (+6), Sentido del tiempo (Guión para Premoniciones; +6)"
+    },
+    {
+     "p": "La choza de Claude: Claude vive solo en una choza, a orillas de un pequeño arroyo, a un día de viaje al norte de Orleans. Hay un aura mágica de nivel 3 en la zona, y cerca hay una villa romana en ruinas con un gran manzano mágico que crece en lo que una vez fue el patio. Trabas: Ruinas romana (menor). Ventajas: Aislamiento (menor). Fuentes de Vis: 5 peones Herbam por año (árbol mágico), 1 peón Aquam por año (desove de peces)."
+    },
+    {
+     "p": "Tribunal de Primera Instancia: Un empleado llamado Jean el Sabio, que trabaja en el tribunal de primera instancia de Orleans, es un miembro sin el Don del aquelarre. Utiliza sus poderes de Zahorí para ayudar al magistrado a determinar la ubicación de los bienes robados, lo que a menudo da lugar rápidamente a una confesión. El magistrado ha llegado a respetar la opinión de Jean a la hora de tomar decisiones legales. Trabas: Sin aura (mayor), Urbana (mayor). Ventajas: Aliado poderoso (mayor; magistrado). Fuentes de Vis: 2 peones de Corpus por año (sangre de la primera y última víctima de la horca cada año). Biblioteca: Lectura de las Perturbaciones del Lugar, de Goodwin (Summa de Habilidad de Zahorí; Calidad 10, Nivel 3), Civitas Orleans, del Magistrado Bayne ( Tractatus de Derecho Civil y Canónico; Calidad 9)."
+    },
+    {
+     "caja": "Jean el Sabio",
+     "p": [
+      "Características: Int +3, Per +1, Pre 0, Com 0, Fue +1, Vit +1, Des 0, Rap +1 Tamaño: 0 Edad: 28 (28)",
+      "Decrepitud: 0 (0)",
+      "Puntuación de Informidad: 2 (3)",
+      "Puntuación de confianza: 1 (3)",
+      "Virtudes y Defectos: Bruja Rural; Pociones concentradas, Zahorí, Instruido, Características mejoradas, Premoniciones, Influencia política; Entrometido, Propenso al mareo, Ofensivo para los animales, Efectos secundarios.",
+      "Rasgos de personalidad: Entrometido +3, Estudioso +2 Reputación: Hechicero en el juzgado de paz 3 (local)",
+      "Combate:",
+      "Esquivar: Inic +1, Ataque n/a, Defensa +3, Daño n/a Aguante: +1 Niveles de Fatiga: OK, 0, –1, –3, –5, Inconsciente Penalizaciones por heridas: –1 (1–5), –3 (6–10), –5 (11–15), Incapacitado (16– 20), Muerto (21+)",
+      "Habilidades: Conocimiento de Área: Orleans 4 (criminales), Artes Liberales 3 (lógica), Atletismo 1 (correr), Atención 1 (emboscadas), Pelea 1 (esquivar), Socializar 1 (estudiantes), Derecho Civil y Canónico 2 (derechos de la tierra), Encanto 1 (mujeres), Concentración 2 (escribir), Lengua Muerta: Latín 5 (términos legales), Zahorí 6 (productos fabricados), Etiqueta 2 (tribunal judicial), Don de Gentes 2 (mentirosos), Teoría Mágica Bruja Rural 3 (Destilado de pociones), Intriga 1 (tribunal judicial), Liderazgo 2 (letrados), Lenguaje: Francés 5 (dialecto de Orleans), Conocimiento de Organización: Brujas Rurales 1 (historia), Penetración 3 (Zahorí), Philosophiae 3 (moral), Premoniciones 3 (fenómenos naturales), Profession: escriba 3 (registros legales), Enseñar 1 (Artes Liberales).",
+      "Cicatrices de Luna de Bruja: 1. Gana Pociones concentradas (virtud menor). 2. Adquiere Efectos secundarios (ruido de timbre).",
+      "Equipo: Equipo de escritura, documentos legales.",
+      "Apariencia: Jean se viste con la ropa sencilla de un letrado; es calvo, con una nariz larga y puntiaguda. Siempre que Jean usa sus Habilidades Sobrenaturales, todos los demás personajes dentro de Alcance Voz oyen un irritante zumbido en sus oídos (Efectos secundarios)."
+     ]
+    },
+    {
+     "p": "La Casa de Joseph: Joseph vive a las afueras de Orleans en una casa grande construida en una regio, con un aura mágica de 3. Es un miembro del aquelarre sin el Don, y usa su Habilidad de Zahorí para encontrar objetos para la gente de la ciudad. Mantiene una casa en la ciudad, donde los clientes vienen a buscar sus servicios. Al cobrar una cuota por encontrar objetos, Joseph se ha convertido en un hombre rico. Trabas: Ciudad (mayor) Ventajas: Regio (mayor), Aura (x3) (menor), Casa señorial (gratuita) Fuentes de Vis: 2 peones de Animal por año (curtiduría), 2 peones de Terram (herrería), 2 peones de Vim (manantial en la regio)."
+    },
+    {
+     "caja": "Nueva virtud: Apertura sutil",
+     "p": [
+      "Virtud Hermética Menor Las Artes del mago han sido abiertas usando una técnica más sutil y flexible de lo normal. En consecuencia, no sufre una penalización a la Calidad de la Fuente de estudio por sus Puntuaciones en Artes al aprender Habilidades Sobrenaturales (ver ArM5, página 248). El mago sigue siendo penalizado por las Puntuaciones en otras Habilidades Sobrenaturales."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-integracion",
+   "n": "Integración hermética",
+   "pags": "57-61",
+   "pdf": 57,
+   "bloques": [
+    {
+     "h": "Integración hermética"
+    },
+    {
+     "p": "Los siguientes son algunos de los Avances disponibles a través de proyectos de investigación para integrar las prácticas de las Brujas Rurales en la magia Hermética. Puede parecer un montón de Avances, pero son sólo ejemplos. Depende de la compañía decidir si alguno de ellos es realmente posible en tu saga. O bien, pueden ser usados como inspiración para sus propios proyectos de integración."
+    },
+    {
+     "h": "Apertura sutil"
+    },
+    {
+     "p": "Puntos de avance sugeridos: 30 Al incorporar el ritual de La apertura del Don de la Bruja Rural con el Don en la Apertura Hermética de las Artes, un mago puede inventar una forma alternativa de la Apertura de las Artes que elimine las penalizaciones debidas a las Artes cuando se aprenden nuevas Habilidades Sobrenaturales. Otras tradiciones limítrofes que tienen rituales de Abrir el Don que otorgan al aprendiz Habilidades Favoritas también pueden proporcionar Aprehensiones para este Avance."
+    },
+    {
+     "p": "A diferencia de un resultado de integración normal, el personaje inventor no gana nada personalmente de este Avance, dado que ya tiene sus Artes abiertas. En cambio, una vez finalizada la investigación, el personaje puede abrir las Artes de un aprendiz utilizando una técnica especial (que todavía requiere una estación) y el aprendiz obtiene la Virtud Hermética Menor: Apertura Sutil. El personaje también puede escribir un texto de laboratorio de nivel 30, detallando la técnica especial de Apertura de las Artes, que puede ser seguida por cualquier otro mago que abra las Artes de un aprendiz."
+    },
+    {
+     "c": "Integración"
+    },
+    {
+     "p": "Los efectos de Vim son los proyectos de laboratorio más adecuados que se producen a partir de Aprehensiones para contribuir a este Avance. Además, el mago puede utilizar una Aprehensión para variar su técnica al Abrir las Artes de un aprendiz. Se debe hacer una tirada en la tabla de Resultados Extraordinarios para Experimentar, como es normal, y si resulta un Descubrimiento, el Don del Aprendiz se Abre como es normal y el mago gana 5 puntos de avance. Otros resultados pueden dañar el Don del aprendiz, que adquiera Defectos Herméticos o incluso que pierda su Don."
+    },
+    {
+     "c": "Consecuencias de la"
+    },
+    {
+     "p": "INTEGRACIÓN"
+    },
+    {
+     "p": "Esta extensión de la teoría hermética permite a los aprendices aprender fácilmente magia exótica. En términos de equilibrio de juego, los aprendices que tienen sus Dones abiertos a través de las nuevas técnicas son más propensos a volverse más poderosos que los magos herméticos convencionales. Esto se debe a que los nuevos aprendices podrán complementar fácilmente sus Artes Herméticas con un conjunto de Habilidades Sobrenaturales exóticas. Sin embargo, como este proyecto de integración no afecta directamente a los magos que ya tienen sus Artes abiertas, muchos magos pueden ser reacios a invertir el tiempo y el esfuerzo para desarrollar un proyecto que sólo beneficia a sus aprendices, siendo demasiado egoístas o demasiado temerosos de los aprendices poderosos. Por otro lado, los magos que están involucrados en la política de alto nivel de la Casa, u otras alianzas estratégicas a largo plazo, pueden estar muy interesados en cultivar una nueva generación de magos poderosos."
+    },
+    {
+     "h": "Magia energética"
+    },
+    {
+     "p": "Puntos de avance sugeridos: 55 Las Brujas Rurales no están restringidas por el Límite de Energía de la misma manera que un mago, por lo que estudiar sus prácticas e integrarlas en la magia hermética puede permitir que un mago rompa también este límite. El resultado de esta integración son Guías adicionales de Creo Corpus y Perdo Corpus."
+    },
+    {
+     "c": "Efectos de la integración"
+    },
+    {
+     "p": "Los efectos de corpus son los proyectos de laboratorio más adecuados que se pueden producir a partir de Aprehensiones para contribuir a este Avance. Algunos ejemplos de efectos incluyen:"
+    },
+    {
+     "c": "Poción penetrante de alivio"
+    },
+    {
+     "p": "CrCo Nivel 20 Pen +0, objeto con cargas A: Toque, D: Solar, O: Individuo Cuando se bebe esta poción, se restablece un nivel de fatiga a corto plazo, pero el personaje gana un nivel de fatiga a largo plazo cuando el efecto expira. El personaje debe estar consciente para beber esta poción, y como es muy picante debe hacer una tirada de Vitalidad contra un Factor de Dificultad de 3 para evitar el atragantamiento, que malgastaría la poción."
+    },
+    {
+     "p": "(Efecto: Base 5, +1 Toque, +2 Solar; Modificaciones: Ninguna)"
+    },
+    {
+     "c": "Respiro del viajero"
+    },
+    {
+     "p": "CrCo Nivel 30 A: Toque, D: Momentáneo, O: Grupo, Ritual Este hechizo ritual restaura un nivel de fatiga a largo plazo de hasta 10 personas. Hay que tener en cuenta que como se trata de un hechizo Ritual, el lanzador perderá al menos un nivel de Fatiga a Largo Plazo, y posiblemente más si su Total de Lanzamiento es bajo (ver ArM5 página 131)."
+    },
+    {
+     "p": "(Base: 15, +1 Toque, +2 Grupo)"
+    },
+    {
+     "c": "Percibir la energía"
+    },
+    {
+     "p": "InCo(Me) Nivel 20 A: Voz, D: Momentáneo, O: Individuo El lanzador detecta el estado de fatiga del objetivo (Fatigado, cansado, Extenuado, etc.)."
+    },
+    {
+     "p": "(Base: 5, + 2 Voz, +1 Requisito)"
+    },
+    {
+     "c": "Círculo de Letargo"
+    },
+    {
+     "p": "PeCo Nivel 30 A: Toque, D: Anillo, O: Círculo Los objetivos dentro del círculo no recuperan los niveles de fatiga por el reposo. Esto puede mantener a un personaje Inconsciente indefinidamente, a menos que salga del círculo o que el círculo se rompa."
+    },
+    {
+     "p": "(Base: 15, +1 Toque, +2 Anillo)"
+    },
+    {
+     "c": "Consecuencias de la"
+    },
+    {
+     "p": "INTEGRACIÓN"
+    },
+    {
+     "p": "El efecto de la integración cambia el equilibrio de poder entre la magia formulaica y la Espontánea, ya que ser capaz de restaurar la Fatiga permite que el lanzador se arriesgue más fácilmente a gastarla en hechizos de Magia Espontánea con Fatiga. Otro efecto es que el lanzamiento de hechizos formulaicos en situaciones marginales - las que pueden resultar en pérdida de fatiga - se convierte en una propuesta más sostenible para los magos. Esto significa que los magos están más dispuestos y capacitados para atacar objetivos dentro de auras hostiles, fortaleciendo a la Orden contra lo Divino y lo Infernal."
+    },
+    {
+     "caja": "Semillas de historia para la Apertura Sutil",
+     "p": [
+      "Aprendices arruinados",
+      "Un desafortunado mago Bonisagus, al intentar investigar este Avance, se apropia de un número de \"aprendices\" prometedores y daña o destruye sus Dones a través de métodos experimentales de Apertura de las Artes. Se trata de auténticos errores -el magus Bonisagus no es malicioso- y como sus \"víctimas\" aún no habían tenido sus Artes Abiertas, técnicamente no eran aprendices de nadie. Sin embargo, los otros magos del Tribunal están horrorizados por el desperdicio del talento del Don, y tratan de detener la investigación del mago.",
+      "Poder perdido hace mucho",
+      "TIEMPO",
+      "Los magos del Linaje de Pralix (ver Houses of Hermes: Societates, página 126) hacen esta Avance y Abren las Artes de un número de aprendices, usando la Apertura Sutil. Los nuevos aprendices tienen acceso a una biblioteca secreta, que contiene muchos libros escritos a lo largo de los siglos por hechiceros limítrofes convertidos a la Orden de Hermes. Estudiando el almacén de libros, los aprendices pueden aprender habilidades sobrenaturales exóticas que se creían perdidas para la Orden de Hermes.",
+      "Los Infiltrados de la Orden Odín",
+      "Hechiceros limítrofes de la Orden de Odín se enteran de esta mejora de la teoría hermética y, junto con un aliado Bonisagus, la utilizan como base de un nuevo proyecto de investigación para permitir que un aprendiz aprenda tanto magia rúnica como magia hermética sin penalización. Una vez finalizado, este proyecto permite que la Orden de Odín comience a infiltrarse en la Orden de Hermes, prácticamente sin ser detectada.",
+      "Un precio sutil",
+      "Un magus Tytalus inventa la Apertura Sutil, pero se niega a compartir su método y en su lugar pide un pago a otros magos para que lo hagan con sus aprendices. Su precio es razonable, pero la Apertura Sutil se vuelve tan popular que el mago no puede satisfacer la demanda, y este cuello de botella causa un retraso en la formación de un gran número de aprendices en el Tribunal. Algunos magos preocupados intentan aprobar un dictamen del Tribunal que obliga al mago a compartir el método de la Apertura Sutil. Es posible que otros magos intenten robar el método, o alternativamente competir para realizar la investigación ellos mismos (dañando el Don de varios aprendices desafortunados durante la experimentación)."
+     ]
+    },
+    {
+     "h": "Sentir lo místico"
+    },
+    {
+     "p": "Puntos de avance sugeridos: 45 Las Brujas Rurales tienen acceso a la Virtud Sobrenatural Clarividencia, que es superior a la magia hermética en la detección de algunas clases de criaturas invisibles, ya que no necesita penetrar en la Resistencia Mágica de la criatura sentida (ver ArM5, página 104). Estudiar Clarividencia permite a un investigador hermético inventar una nueva Virtud Hermética que mejora la forma en que puede usar la magia de Intellego. Hay que tener en cuenta que un mago no necesita estudiar los poderes de Brujas Rurales para este proyecto de integración; cualquier personaje con la Virtud Sobrenatural Clarividencia puede proporcionar Aprehensión. Sin embargo, las Brujas Rurales entrenadas tienen algún conocimiento teórico de cómo funciona su magia, y también pueden producir artefactos como pociones de Clarividencia que pueden ser estudiadas para ganar Aprehensión."
+    },
+    {
+     "c": "Efectos de la integración"
+    },
+    {
+     "p": "Los efectos de Intellego son los proyectos de laboratorio más adecuados que se pueden producir desde Aprehensiones para contribuir a este Avance. Algunos ejemplos de efectos incluyen:"
+    },
+    {
+     "c": "Lente de espíritus brillantes"
+    },
+    {
+     "p": "InIm(Me) Nivel 34 Pen +0, objeto de efecto constante."
+    },
+    {
+     "p": "A: Toque, D: Constante, O: Vista Este artefacto es una lente de cristal del tamaño de un puño, que se inserta en un anillo de latón grabado con escritura hermética. Cuando un personaje mira a través de esta lente, hechizos, pero debe añadir 3 a cualquier con invisibles. El personaje puede apuntar a puede ver espíritus poder de Factor de Dificultad de Concentración son normalmente Mentem incluso si espíritus visibles de esta manera con debido a la incomodidad de usar la lente. El personaje también puede utilizar la lente para combatir cuerpo a cuerpo con un espíritu invisible, con una penalización de 3 a su puntuación de Ataque, aunque obviamente si el espíritu es incorpóreo el personaje requiere un arma mágica adecuada. La lente no necesita penetrar la Resistencia Mágica del espíritu."
+    },
+    {
+     "p": "(Efecto: Base 3, +1 Toque, +2 Solar, +4 Vista; Modificaciones: +4 niveles de activación ambiental)"
+    },
+    {
+     "c": "Ojos para el Príncipe"
+    },
+    {
+     "p": "Nivel 15 de InVi A: Personal, D: Concentración, O: Vista El lanzador puede detectar criaturas feéricas con un poder de 40 o superior. El efecto permite al lanzador reconocer a la criatura incluso si está disfrazada o es invisible, y no necesita penetrar la Resistencia mágica de la criatura. Sin embargo, el efecto no permite que el lanzador vea a través de los objetos interpuestos."
+    },
+    {
+     "p": "(Base: 2, +1 Conc, +4 Vista)"
+    },
+    {
+     "caja": "Nueva virtud de Magia energética y Guías",
+     "p": [
+      "Magia energética",
+      "Virtud Hermética Menor El mago puede acceder a guías adicionales de Creo Corpus y Perdo Corpus.",
+      "Nuevas Guías de Perdo Corpus",
+      "Nivel 5: Dobla el tiempo de recuperación de fatiga a corto plazo de un personaje (ver Tabla de recuperación de fatiga, ArM5, página 264).",
+      "Nivel 5: Provoca que un objetivo pierda un nivel de fatiga a corto plazo.",
+      "Nivel 10: Provoca que un objetivo pierda un nivel de fatiga a largo plazo. Hay que tener en cuenta que esta no es una guía nueva. Cualquier mago puede causar la pérdida de un nivel de Fatiga con este nivel de efecto (ver ArM5, página 204).",
+      "Nivel 15: Mientras esté bajo este efecto, el personaje no podrá recuperar los niveles de fatiga descansando.",
+      "Nuevas Guías de Creo Corpus",
+      "Los hechizos rituales formulaicos de acuerdo a estas guías con Duración Momentáneo restauran realmente los niveles de Fatiga. Los Hechizos con otras Duraciones sólo restauran temporalmente los niveles de Fatiga, y al final de la duración del hechizo los niveles de Fatiga se pierden de nuevo como niveles de Fatiga a Largo Plazo, incluso si originalmente eran sólo niveles de Fatiga a Corto Plazo.",
+      "Nivel 5: Reduce a la mitad el tiempo que tarda un personaje en recuperar un nivel de fatiga a corto plazo perdido (ver Tabla de recuperación de fatiga, ArM5, página 264).",
+      "Nivel 10: Restaura un nivel de fatiga a corto plazo perdido.",
+      "Nivel 15: Restaura un nivel de fatiga a largo plazo perdido."
+     ]
+    },
+    {
+     "caja": "Semillas de historia para Magia energética",
+     "p": [
+      "Un proyecto prestigioso",
+      "Un aquelarre ha estado vendiendo pociones que restauran la fatiga a una alianza hermética, que los magos residentes estudian en secreto. Los magos han aprendido el secreto de su fabricación (es decir, inventan la Magia Energética), y están ansiosos por disfrazar los orígenes de su Avance Hermético -quieren presentar el Avance a la Orden como el fruto de un proyecto de investigación más prestigioso y original. Así que los magos intentan cazar y eliminar el aquelarre de Brujas Rurales.",
+      "Equilibrio de poder",
+      "Un mago Tytalus inventa secretamente la Magia Energética, y se la enseña a una cábala Tremere de bajo rango. Estos Tremere utilizan su nueva habilidad para restaurar y destruir la Fatiga para atacar a sus superiores, tanto en Certamen como en Guerras de Magos, y rápidamente reclaman sus propios sigils. Esto perturba el equilibrio de poder entre los Tremere y fragmenta temporalmente el bloque de votación Tremere en muchos Tribunales. Mientras los nuevos maestros Tremere consolidan su poder, otras facciones del Tribunal aprovechan la oportunidad para aprobar una serie de resoluciones del Tribunal que han sido vetadas durante décadas por los Tremere.",
+      "¿Un resurgimiento Diedne?",
+      "Los magos de la Casa Diedne eran maestros de la magia espontánea. Cuando varias bandas de Hoplitas en el Tribunal Romano demuestran una sorprendente habilidad con la magia espontánea, los altos Quaesitors del Tribunal sospechan que los Hoplitas han tropezado con los secretos de Diedne. Los investigadores son enviados a descubrir la fuente de esta supuesta magia Diedne \"recuperada\".",
+      "La Cruzada Bjornaer",
+      "Envalentonado por la habilidad de restaurar la Fatiga - y así operar más fácilmente en un aura Divina - un septo Bjornaer surge del bosque. Las bestias rugientes destruyen varias ciudades que bordean el bosque, y los ataques provocan a varios obispos. El indignado papado llama a una cruzada y miles de caballeros, incluidos grupos armados con reliquias de santos, llegan al borde del bosque listos para la guerra. Los Bjornaer están relativamente seguros -están escondidos en una serie de regiones forestales, de las que ocasionalmente salen a acosar a los cruzados- pero los cruzados frustrados pueden atacar a las alianzas vecinas."
+     ]
+    },
+    {
+     "c": "Consecuencias de la"
+    },
+    {
+     "p": "INTEGRACIÓN"
+    },
+    {
+     "p": "El efecto de la integración refuerza considerablemente los poderes de la Orden de Hermes contra los enemigos mágicos y feéricos."
+    },
+    {
+     "caja": "Nueva Virtud: Sentir lo Místico",
+     "p": [
+      "Virtud Hermética Mayor Los efectos Intellego lanzados o inventados por este mago que otorgan sentidos mágicos (ver ArM5, página 178) no necesitan penetrar la Resistencia mágica de las criaturas detectadas. El efecto debe seguir penetrando en la Resistencia mágica (si la hay) de la persona a la que se le ha concedido el sentido. Hay que tener en cuenta que esto sólo se aplica a los efectos que tienen como objetivo un sentido."
+     ]
+    },
+    {
+     "caja": "Semilla de historia: Despertando al dragón",
+     "p": [
+      "Los magos aprenden este Avance, y cuando regresan a casa descubren con sorpresa que su alianza es el hogar de un dragón dormido (podría ser una Traba de Monstruo Desconocida). El dragón es invisible mientras duerme, y aún no ha sido perturbado por las actividades de los magos. Sin embargo, no está claro cuánto tiempo lleva durmiendo el dragón. Tal vez llegó recientemente, o tal vez es anterior a la fundación de la alianza. Ahora que saben que existe, ¿pueden los magos resistir la tentación de despertar al dragón? El dragón está dentro del Aegis de la alianza."
+     ]
+    },
+    {
+     "h": "Objetos rituales"
+    },
+    {
+     "p": "Puntos de avance sugeridos: 45 Los magos herméticos considerarían algunas pociones de Bruja Rural como efectos rituales incorporados a los objetos con cargas, sin embargo, la creación de tales objetos está más allá de la capacidad de la magia hermética convencional. La integración de las técnicas de destilado de pociones de las Brujas Rurales podría permitir a los magos crear objetos rituales. Esta integración podría ser particularmente poderosa si también se inventa la Magia Energética."
+    },
+    {
+     "c": "Efectos de la integración"
+    },
+    {
+     "p": "Entre los proyectos de laboratorio adecuados que se pueden realizar a partir de Aprehensiones para este Avance se incluyen:"
+    },
+    {
+     "c": "Poción Robusta"
+    },
+    {
+     "p": "CrCo Nivel 60 Individuo, Ritual aumentada en 1 hasta un máximo de El personaje que bebe esta poción Pen +0, objeto con cargas."
+    },
+    {
+     "p": "A: Toque, D: Momentáneo, O: oscura y amarga ve su Vitalidad +5."
+    },
+    {
+     "p": "(Efecto: Base 55, +1 Toque)"
+    },
+    {
+     "c": "Aceite de Prometeo"
+    },
+    {
+     "p": "Nivel de CrIg 60 Pen +0, objeto con cargas."
+    },
+    {
+     "p": "A: Toque, D: Diámetro, O: Límite, Ritual Este aceite se vierte cuidadosamente en el suelo en un Límite -una muralla de la ciudad, o en el borde de un bosque, por ejemplo- que estalla en llamas. Desde el sitio de ignición, que es aproximadamente un paso de diámetro, la conflagración se extiende rápidamente a través de la Límite duplicándose en diámetro cada asalto hasta que cubre un área de hasta 60 millas en diámetro. El fuego arde de forma increíblemente feroz (+20 de daño) durante la duración del efecto - incluso las piedras arden y el hierro se derrite. Cuando el efecto expira, el fuego ya no se propaga con velocidad o calor sobrenatural, sino que los fuegos que se inicien continúan ardiendo naturalmente. La poción debe ser vertida en el borde de un Límite definido para que tenga efecto (ver ArM5, página 178)."
+    },
+    {
+     "p": "(Efecto: Base 15, +1 Toque, +1 Diámetro, +4 Límite, +3 Tamaño)"
+    },
+    {
+     "c": "Drama del león"
+    },
+    {
+     "p": "MuCo(An) 35 Pen +0, objeto con cargas."
+    },
+    {
+     "p": "A: Toque, D: Anual, O: Individuo, Ritual Beber esta poción hace que el personaje se convierta en león durante un año. Cuando el personaje vuelve a la normalidad, puede retener temporalmente algún aspecto leonino."
+    },
+    {
+     "p": "(Efecto: Base 10, +1 Toque, +4 Anual)"
+    },
+    {
+     "c": "Consecuencias de la"
+    },
+    {
+     "p": "INTEGRACIÓN"
+    },
+    {
+     "p": "En algunos aspectos, este proyecto de integración tiene consecuencias limitadas; no abre realmente nuevos poderes a los magos. Su principal efecto es que permite a los magos poderosos utilizar más eficazmente a sus subordinados, ya que en lugar de tener que acompañar a sus subordinados para lanzar un efecto ritual, el mago puede enviar un objeto ritual."
+    },
+    {
+     "caja": "Semillas de historia para Objetos rituales",
+     "p": [
+      "La rebelión de los habitantes",
+      "DE LA ALIANZA",
+      "Una alianza remota es encontrada, por un Boina roja, devastada por una lluvia de metal fundido y ardiente; él supone que todos los magos están muertos. El Tribunal envía a un grupo a investigar la ruina, y resulta evidente que la devastación fue causada por un poderoso ritual lanzado desde dentro de la propia alianza. Algunas de los habitantes de la alianza se encuentran escondidos en las colinas cercanas. Los investigadores pueden eventualmente determinar que la alianza fue destruida por una revuelta de los habitantes de la alianza, a los que los magos habían armado tontamente con poderosos objetos rituales. Es posible que los habitantes de la alianza fueran animados por enemigos de la alianza.",
+      "Torres de Guerra",
+      "En la orilla del Tribunal del Rin, en la frontera entre el Rin y Novgorod, se erigen rápidamente una serie de torres sin rasgos distintivos, cada una de ellas custodiada por poderosos Aegis de la alianza. Las torres se levantan casi sobre fuentes conocidas de vis, y los magos del Rin pronto encuentran que sus fuentes de vis están protegidas contra ellos. Los primeros intentos de comunicarse con los habitantes de las torres no tienen respuesta, pero un Quaesitor finalmente reconoce en todos los efectos el sigil de un único y poderoso archimago de Novgorod. Sin embargo, cuando se le interroga, el archimago en cuestión afirma que no tiene nada que ver - y que estaba muy lejos de la zona cuando aparecieron las torres. De hecho, detrás del ataque al tribunal del Rin hay un pequeño número de magos recién nombrados, con un conjunto de varitas rituales cargadas creadas por el archimago. Los jóvenes magos pueden haber robado las varitas, o pueden estar actuando con la bendición de los ancianos de Novgorod. En cualquier caso, los dos Tribunales están ahora al borde de la guerra debido al uso imprudente de la magia ritual."
+     ]
+    },
+    {
+     "caja": "Nueva Virtud: Objetos Rituales",
+     "p": [
+      "Virtud Hermética Menor El mago puede hacer objetos con cargas que incorporan efectos rituales. Cada carga requiere el mismo número de peones de vis que costaría para lanzar el efecto normalmente. Por ejemplo, una varita que produjera un efecto similar al de La Muerte Negra (PeCo 55; ArM5, página 204) requeriría 11 peones de vis Perdo o Corpus por carga. El número de peones de vis que el mago puede utilizar en una estación está limitado de la forma habitual, y el número de peones también se calcula de la forma habitual."
+     ]
+    }
+   ]
+  }
+ ]
+}

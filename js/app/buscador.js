@@ -6,15 +6,13 @@
 import { DATA, h, ICON, norm } from './base.js';
 import { blockTexts, highlight, versionIndice } from './search.js';
 import { enfoca, focusPending, page } from './views.js';
-import { fetchLibro, MOVIDAS } from './libroguia.js';
 import { S, tkey } from './saga/state.js';
-import { openModal } from './saga/core.js';
-import { abLvl, claseArm, quedaArm, sname } from './saga/rules.js';
-import { sagaIndex } from './saga/characters.js';
-import { otrasIds, otrasOcultas, tribHidden, tribName } from './saga/covenant.js';
-import { catInfo, hechCat, vdInfo } from './info.js';
-import { vdIndex, vdNota } from './creation/rules.js';
-import { openHabilidad } from './saga/habilidades.js';
+import { cargada, cargaSaga } from './carga.js';
+import { LIBROS_TEXTO } from './librostexto.js';
+
+// lo de la saga (saga/todo.js) llega al usar el buscador; aquí, lo ya cargado
+const M = () => cargada();
+const conSaga = f => cargaSaga().then(f, () => null);
 
 /* ---------- the groups, in the order they come out when they are equally good */
 const GRUPOS = [['saga', 'Tu saga'], ['paginas', 'Páginas'], ['hechizos', 'Hechizos'], ['vd', 'Virtudes y Defectos'], ['hab', 'Habilidades'], ['bestiario', 'Bestiario'],
@@ -30,7 +28,8 @@ const pags = p => (p ? 'p. ' + String(p).replace('-', '–') : '');
 /* what is in memory: made again when the saga changes */
 function deSaga() {
   const out = [], L = x => out.push(Object.assign({ g: 'saga', txt: [] }, x));
-  if (invitado()) return out;
+  if (invitado() || !M()) return out;
+  const { abLvl, claseArm, quedaArm, sname } = M().reglas, { sagaIndex } = M().characters;
   Object.keys(S.pj).forEach(id => {
     const p = S.pj[id];
     L({ n: p.nombre || 'Sin nombre', sub: (p.pnj ? 'PNJ' : 'Personaje') + (p.tipo ? ' · ' + p.tipo : '') + (p.casa ? ' · ' + p.casa : ''), href: '#pj--' + id, sinFoco: true,
@@ -62,11 +61,13 @@ function dePaginas() {
   });
   return out;
 }
-const deHechizos = () => hechCat().list.map(x => ({ g: 'hechizos', n: x.n, alt: x.en, sub: [[x.tec, x.forma].filter(Boolean).join(' '), x.nivel != null && x.nivel !== '' ? 'nivel ' + x.nivel : ''].filter(Boolean).join(' · '), txt: x.desc ? [x.desc] : [], fn: () => catInfo(x) }));
+const deHechizos = () => (M() ? M().info.hechCat().list : []).map(x => ({ g: 'hechizos', n: x.n, alt: x.en, sub: [[x.tec, x.forma].filter(Boolean).join(' '), x.nivel != null && x.nivel !== '' ? 'nivel ' + x.nivel : ''].filter(Boolean).join(' · '), txt: x.desc ? [x.desc] : [], fn: () => M().info.catInfo(x) }));
 function deVirtudes() {
   const vistas = new Set();
+  if (!M()) return [];
+  const { vdIndex, vdNota } = M().creacion;
   return vdIndex().list.filter(e => { if (vistas.has(e.dk)) return false; vistas.add(e.dk); return true; }).map(e => ({ g: 'vd', n: e.n, alt: e.en,
-    sub: [e.clase === 'defecto' ? 'Defecto' : 'Virtud', e.valor, e.cat, vdNota(e)].filter(Boolean).join(' · '), txt: [e.desc || e.resumen].filter(Boolean), fn: () => vdInfo({ n: e.n, en: e.en, valor: e.valor, cat: e.cat }, e.clase) }));
+    sub: [e.clase === 'defecto' ? 'Defecto' : 'Virtud', e.valor, e.cat, vdNota(e)].filter(Boolean).join(' · '), txt: [e.desc || e.resumen].filter(Boolean), fn: () => M().info.vdInfo({ n: e.n, en: e.en, valor: e.valor, cat: e.cat }, e.clase) }));
 }
 /* the guides and the saga's spreadsheets; the compendium of virtues comes out on its own (deVirtudes) */
 function deReglas() {
@@ -93,13 +94,14 @@ const LIBROS = [['bonisagus', 'Casa Bonisagus'], ['guernicus', 'Casa Guernicus']
   ['flambeau', 'Casa Flambeau'], ['jerbiton', 'Casa Jerbiton'], ['tytalus', 'Casa Tytalus'], ['bjornaer', 'Casa Bjornaer'], ['criamon', 'Casa Criamon'], ['merinita', 'Casa Merinita'],
   ['verditius', 'Casa Verditius'], ['misterios', 'Los Misterios'], ['agencias', 'Agencias'], ['tradiciones', 'Magia de Iberia'], ['magiaprovenza', 'Magia de Provenza', ['provenza']],
   ['reino-magico', 'El Reino del Poder Mágico', ['rm-a', 'rm-b', 'rm-c', 'rm-d', 'rm-e']], ['lords-of-men', 'Señores de Hombres', 'lom'], ['cities-guilds', 'Ciudades y Gremios', 'cg'],
-  ['art-academe', 'Arte y Academia', 'aa'], ['reino-infernal', 'El Reino Infernal', 'ri'], ['reino-divino', 'El Reino Divino', 'rd']];
+  ['art-academe', 'Arte y Academia', 'aa'], ['reino-infernal', 'El Reino Infernal', 'ri'], ['reino-divino', 'El Reino Divino', 'rd']]
+  .concat(Object.keys(LIBROS_TEXTO).map(r => [r, LIBROS_TEXTO[r].t, LIBROS_TEXTO[r].pre, LIBROS_TEXTO[r].grupos.map(g => g[0])]));
 const PARTES = ['a', 'b', 'c', 'd', 'e', 'f'];
-const deLibro = ([pagina, nombre, f]) => {
-  const pre = typeof f === 'string' ? f : '', fs = pre ? PARTES.map(l => pre + '-' + l) : f || [pagina];
-  return Promise.all(fs.map(x => (pre ? fetchLibro('data/' + x + '.json') : pide(x)))).then(Ds => [{ g: 'libros', n: nombre, sub: 'Libro', mas: 14, txt: [], href: '#' + pagina, sinFoco: true }].concat(...Ds.map(D => (D.sec || D.trad || []).map(s => {
+const deLibro = ([pagina, nombre, f, partes]) => {
+  const pre = typeof f === 'string' ? f : '', fs = pre ? (partes || PARTES).map(l => pre + '-' + l) : f || [pagina];
+  return cargaSaga().then(m => Promise.all(fs.map(x => (pre ? m.libroguia.fetchLibro('data/' + x + '.json') : pide(x))))).then(Ds => [{ g: 'libros', n: nombre, sub: 'Libro', mas: 14, txt: [], href: '#' + pagina, sinFoco: true }].concat(...Ds.map(D => (D.sec || D.trad || []).map(s => {
     // (a tab that moved to a guide opens there: libroguia.js)
-    const m = (MOVIDAS[pre] || {})[s.id];
+    const m = (M().libroguia.MOVIDAS[pre] || {})[s.id];
     return { g: 'libros', n: s.n, sub: [nombre, pags(s.pags)].filter(Boolean).join(' · '), href: '#' + (typeof m === 'string' ? m : pagina + '--' + s.id), txt: parrafos(s.bloques, []) };
   }))));
 };
@@ -107,12 +109,14 @@ function deFormulas(D) {
   const temas = Object.fromEntries(D.temas);
   return D.f.map(x => {
     const refs = x.refs.map(r => r[0] + ' p. ' + (r[2] != null ? r[2] : r[1])).join(' · ');
-    return { g: 'formulas', n: x.n, sub: [temas[x.tema] || x.tema, refs].filter(Boolean).join(' · '), txt: [x.f], fn: () => openModal(x.n, [h('p', { class: 'bus-formula', text: x.f }), h('p', { class: 'fh', text: refs })], []) };
+    return { g: 'formulas', n: x.n, sub: [temas[x.tema] || x.tema, refs].filter(Boolean).join(' · '), txt: [x.f], fn: () => conSaga(m => m.core.openModal(x.n, [h('p', { class: 'bus-formula', text: x.f }), h('p', { class: 'fh', text: refs })], [])) };
   });
 }
 function deAlianzas(D) {
-  const out = [], master = S.owner === true, ocultas = tribHidden(), mias = new Set(otrasIds().filter(id => !otrasOcultas().has(id))), nombres = new Set();
-  if (invitado()) return out;
+  const out = [], master = S.owner === true, nombres = new Set();
+  if (invitado() || !M()) return out;
+  const { otrasIds, otrasOcultas, tribHidden, tribName } = M().covenant;
+  const ocultas = tribHidden(), mias = new Set(otrasIds().filter(id => !otrasOcultas().has(id)));
   Object.keys(S.al).forEach(id => {
     const a = S.al[id];
     if (!a.n || !(master || mias.has(id))) return;
@@ -126,9 +130,9 @@ function deAlianzas(D) {
   return out;
 }
 const PEDIDAS = [
-  () => pide('habilidades').then(D => D.hab.map(x => ({ g: 'hab', n: x.n, alt: x.web !== x.n ? x.web : '', sub: 'Habilidad · ' + (x.tipo || '') + (x.lib ? ' · ' + x.lib : ''), txt: String(x.desc || '').split(/\n+/).concat((x.esp || []).join(', ')).filter(Boolean), fn: () => openHabilidad(x.web || x.n, {}) }))),
+  () => pide('habilidades').then(D => D.hab.map(x => ({ g: 'hab', n: x.n, alt: x.web !== x.n ? x.web : '', sub: 'Habilidad · ' + (x.tipo || '') + (x.lib ? ' · ' + x.lib : ''), txt: String(x.desc || '').split(/\n+/).concat((x.esp || []).join(', ')).filter(Boolean), fn: () => conSaga(m => m.habilidades.openHabilidad(x.web || x.n, {})) }))),
   () => pide('formulas').then(deFormulas),
-  () => import('./saga/bestiarioasist.js').then(m => m.indiceBestiario().map(x => ({ g: 'bestiario', n: x.n, sub: x.sub, href: '#bestiario--' + x.k, txt: x.txt, busca: x.n }))),
+  () => cargaSaga().then(() => import('./saga/bestiarioasist.js')).then(m => m.indiceBestiario().map(x => ({ g: 'bestiario', n: x.n, sub: x.sub, href: '#bestiario--' + x.k, txt: x.txt, busca: x.n }))),
   () => pide('historia').then(D => (invitado() ? [] : D.ev.map(x => ({ g: 'historia', n: x.t, sub: [x.a, (x.c || []).join(', ')].filter(Boolean).join(' · '), href: '#cronica--' + (x.k === 'historia' ? 'historia' : 'orden'), txt: x.d ? [String(x.d)] : [], busca: x.t })))),
 ].concat(LIBROS.map(l => () => deLibro(l)));
 
@@ -147,6 +151,7 @@ function pideTodo() {
   if (pedido) return;
   pedido = true; fallos = 0;
   const una = p => { pendientes++; p.catch(() => { fallos++; }).then(() => { pendientes--; if (!pendientes && fallos) pedido = false; oyentes.forEach(f => f()); }); };
+  if (!M()) una(cargaSaga().then(() => { MEMORIA = null; }));
   if (!ALIANZAS) una(pide('alianzas').then(D => { ALIANZAS = D; MEMORIA = null; }));
   PEDIDAS.forEach((f, i) => { if (!f.hecha) una(f().then(l => { f.hecha = true; FIJO.push(...prepara(l)); })); });
 }
@@ -276,12 +281,21 @@ function monta(input, caja, opts) {
 }
 
 /* ---------- the window */
+let porAbrir = null;   // (lo tecleado mientras llega lo de la saga)
 function abreBuscador(q) {
+  if (!M()) {
+    if (porAbrir !== null) { porAbrir += q || ''; return; }
+    porAbrir = q || '';
+    const nota = h('div', { class: 'aviso-version', role: 'status', text: 'Cargando el buscador…' });
+    document.body.appendChild(nota);
+    cargaSaga().then(() => { const t = porAbrir; porAbrir = null; nota.remove(); abreBuscador(t); }, () => { porAbrir = null; nota.remove(); });
+    return;
+  }
   const ya = document.querySelector('.modal.bus input[type="search"]');
   if (ya) { ya.focus(); ya.select(); return; }
   const input = h('input', { type: 'search', placeholder: 'Un hechizo, una virtud, un personaje, una regla…', 'aria-label': 'Buscar en toda la web', autocomplete: 'off', value: q || '' });
   const caja = h('div'), pista = h('p', { class: 'fh', text: 'Busca en tu saga, los hechizos, las virtudes, las habilidades, el bestiario, las reglas y los libros. Con las flechas se pasa de un resultado a otro. Se abre también con Ctrl + K o con «/».' });
-  const close = openModal('Buscar', [h('div', { class: 'search bus-q', html: ICON.search }, null), pista, caja], []);
+  const close = M().core.openModal('Buscar', [h('div', { class: 'search bus-q', html: ICON.search }, null), pista, caja], []);
   const box = [...document.querySelectorAll('.modal')].pop();
   box.classList.add('bus');
   box.querySelector('.bus-q').appendChild(input);

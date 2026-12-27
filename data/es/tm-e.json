@@ -1,0 +1,1748 @@
+{
+ "es": true,
+ "fuente": "«The Mysteries, Revised Edition» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "e-teurgia",
+   "n": "Teúrgia y nombres de poder",
+   "pags": "75-76",
+   "pdf": 75,
+   "bloques": [
+    {
+     "h": "Teúrgia Hermética"
+    },
+    {
+     "p": "La magia de los nombres, o teúrgia, es la escuela mágica que trata de los nombres de los espíritus y de cómo invocar nombres en la magia. Estas prácticas son activamente paganas y serían objeto de una clara persecución si la Iglesia las descubriese, de modo que se llevan a cabo en secreto, y los cultos que enseñan la magia de los nombres se cuentan forzosamente entre los Cultos Mistéricos más reservados."
+    },
+    {
+     "p": "La creencia en el poder mágico de los nombres es muy antigua, como lo es la creencia de que conocer el nombre verdadero de una persona o entidad da a un magus poder sobre ella. La idea de que los nombres mágicos de poder y los signos y símbolos secretos (o synthemata) podían usarse para conjurar seres, o para pasar a salvo ante los guardianes mágicos del más allá, fue muy importante en el pensamiento gnóstico, y su influencia todavía se deja sentir en el pensamiento mágico del siglo XIII."
+    },
+    {
+     "p": "En cuanto a la invocación de espíritus o ángeles, aparece en el caso de Aldeberto, un predicador herético del norte de Francia en la década de 740, que compuso una plegaria a los ángeles Uriel, Raguel, Tubuel, Miguel, Adinus, Tubuas, Sabaoc y Simiel. Estos últimos parecen gnósticos: Sabaoc deriva evidentemente de Sabaot. Además, a Simiel se lo identificaba con Samael, Satán."
+    },
+    {
+     "p": "La alta magia estuvo muy en boga durante el reinado de Luis el Piadoso, en el siglo IX, cuando todo señor tenía un astrólogo, y en el X, cuando Gerberto de Aurillac, que había estudiado en España, fue sospechoso de ser un mago tras su elevación a la sede papal como Silvestre II. En los cánones de la Iglesia recopilados por Dionisio el Exiguo, revisados por el papa Adriano I (772-795) e incorporados al derecho carolingio, se prohíbe expresamente usar nombres de ángeles distintos de los mencionados en las Escrituras."
+    },
+    {
+     "p": "El material de la mayoría de los grimorios procede en gran medida de textos mágicos griegos y egipcios fechados hacia los años 100-400 d. C. El más grande de los grimorios, la Clave de Salomón, puede remontarse al siglo I d. C., cuando existía un libro de conjuros para invocar demonios atribuido a Salomón, aunque puede que el texto no fuese idéntico; es el grimorio clave de la Edad Media."
+    },
+    {
+     "p": "Estas prácticas continúan durante todo el periodo, y el conocimiento de las filosofías mágicas gnósticas persiste todavía en una época en la que los Cultos Mistéricos grecorromanos llevan mucho tiempo olvidados."
+    },
+    {
+     "p": "La concepción Hermética de la ley mágica de los nombres deriva en buena parte de los cultos gnósticos que florecieron en los cuatro primeros siglos de la era cristiana. Muchos de estos cultos trataban del ascenso del alma a través de los inframundos mágicos tras la muerte, y de los nombres y títulos correctos de los espíritus que podían encontrarse allí. Los iniciados aprendían largas listas de estos nombres para agilizar su avance."
+    },
+    {
+     "p": "Pero estos nombres no solo proporcionaban protección después de la muerte; como un nombre era poder, permitían conjurar a los Daimons y daban influencia y el poder de darles órdenes en esta vida."
+    },
+    {
+     "caja": "Daimons",
+     "p": [
+      "Los Daimons son espíritus antiguos, individuales y con nombre: los espíritus de los héroes y de las antiguas deidades paganas, o los poderosos espíritus de las arboledas sagradas. A diferencia de los espíritus más simples, un Daimon puede manifestarse en varios lugares a la vez, proyectando solo un Aspecto de sí mismo.",
+      "Los magi no convocan ni atan al Daimon en sí: el hechizo de pacto que aparece más abajo convoca un Aspecto del Daimon. Es difícil amenazar con eficacia a un espíritu que no envía más que un Aspecto, pues el espíritu puede desechar el Aspecto en cualquier momento sin ninguna pérdida real para sí. Aunque el invocador ate mágicamente el Aspecto, este simplemente se desvanecerá en la nada si el Daimon así lo desea. (Véase también Familiar espiritual teúrgico, El Aspecto daimónico.)",
+      "Convocar Daimons suele ser difícil y se basa en restos de magia no Hermética. Requiere largas invocaciones, normalmente en alabanza del espíritu que se quiere convocar, así como invocar e implorar a otros espíritus, por lo que la Iglesia lo vería con muy malos ojos. San Agustín, en La ciudad de Dios, distingue entre dulía, o la alabanza y el honor que se conceden a un hombre o a un poder conforme a su dignidad propia, como la veneración debida a un santo, y latría, la alabanza y el honor que solo deben rendirse a Dios. A los magi que tratan con espíritus y los conjuran por su nombre se los acusa a menudo de ir más allá de la dulía y extraviarse en la adoración de esos Daimons, un pecado terrible.",
+      "Un magus debe saber algo de un Daimon para crear un hechizo que lo convoque (véase el Apéndice E: Seres misteriosos para ejemplos de Daimons), o tener un Texto de Laboratorio de la Invocación. A diferencia de los espíritus de hechizo, solo existen Daimons concretos, y el trabajo de laboratorio no basta por sí solo para inventar un hechizo."
+     ]
+    },
+    {
+     "p": "Esta Escuela Mistérica difiere de la magia de espíritus Hermética, pues la magia de espíritus trata con espíritus relativamente menores y sin nombre (que los hombres conozcan), a los que usa sencillamente como un poder que permite sostener y potenciar la magia de los magi. La magia de los nombres, en cambio, se ocupa de cerrar tratos y pactos con poderosas entidades mágicas."
+    },
+    {
+     "caja": "Hechizo de Nombre de Poder",
+     "p": [
+      "Nombre de Poder (X)",
+      "MuVi Gen A: Especial (Personal), D: Especial, O: Especial (Individuo)",
+      "Aprender este hechizo encarna la comprensión especial que tiene la maga de un único aspecto de la magia de uno de los grandes poderes.",
+      "Este conocimiento proporciona una bonificación a otras actividades mágicas, con un ámbito y una bonificación similares a los que aparecen en la tabla de Bonificaciones por Forma y Material. Un hechizo de nombre concreto proporciona una sola bonificación (aunque el ejemplo de la tabla de Bonificaciones por Forma y Material tenga varios factores). Una maga puede inventar varios hechizos para un mismo nombre, a fin de permitir distintos ámbitos o varias bonificaciones.",
+      "El ámbito y los valores de bonificación posibles para un poder deben acordarse con la compañía, y deben ser coherentes con la naturaleza mitológica del poder cuyo nombre se invoca.",
+      "El nivel del hechizo es cinco veces la bonificación deseada. El Alcance, la Duración y el Objetivo son fijos.",
+      "(Nivel general)"
+     ]
+    },
+    {
+     "caja": "Synthemata",
+     "p": [
+      "Los antiguos describían las synthemata como «nombres divinos», lo cual en realidad no puede ser cierto, pues los espíritus paganos no forman parte del reino Divino; al ser espíritus paganos, son seres Feéricos o Mágicos. Sin embargo, las synthemata existen, y los magi Herméticos las entienden como signos, símbolos o contraseñas que vinculan al mago con el espíritu. Muchos hechizos teúrgicos incluyen estas palabras mágicas en la fórmula de conjuro; se requieren como parte de la fórmula, pero no aportan ningún beneficio especial a la mayoría de los magi.",
+      "Algunos magi tienen la capacidad de introducir las synthemata correctas en su magia como un canal intenso y poderoso hacia un espíritu, de modo que pueden darle órdenes a través de ese canal. Las Virtudes para obrar tal magia se describen en Synthemata Hermética y Magia Synthemata."
+     ]
+    },
+    {
+     "caja": "Espíritus y reinos",
+     "p": [
+      "Como se menciona en el Capítulo 8: Magia de espíritus, algunas relaciones con los espíritus exigen que el magus comparta tipos de magia con el espíritu. Todos los magi pueden trabajar con espíritus que tengan Poder Mágico. La Magia Feérica permite al magus establecer vínculos estrechos con espíritus Feéricos, invocados para lanzar hechizos o como familiar espiritual feérico. Las prácticas diabólicas permiten al magus trabajar con espíritus Infernales, y la magia Divina (véase Reinos de Poder: El Divino) puede permitirle formar vínculos con espíritus Divinos."
+     ]
+    },
+    {
+     "h": "Nombres de Poder — Virtud Mistérica Hermética Menor"
+    },
+    {
+     "p": "La maga puede invocar en su magia los nombres de los grandes poderes (ángeles, planetas, dioses paganos, señores de las hadas y otros), aunque no pueda convocarlos y atarlos directamente. Los magi Herméticos pueden aprender a usar los nombres de los grandes poderes como metamagia: Muto Vim que actúa sobre otros hechizos. La mayoría de los grandes poderes tienen muchos nombres, cada uno de los cuales se aplica a distintos Aspectos de la magia, y una maga puede aprender cada uno de ellos por separado."
+    },
+    {
+     "p": "Todo uso de los Nombres de Poder requiere que la maga pronuncie los nombres en voz alta y firme (o muy alta), para atraer hacia sí la atención de los poderes. No puede usar el lanzamiento discreto ni silencioso combinado con los Nombres de Poder."
+    },
+    {
+     "p": "En términos de juego, un Nombre de Poder se aprende como un hechizo de Muto Vim que proporciona una bonificación mágica igual a la magnitud del hechizo del Nombre. Una vez aprendido, el Nombre de Poder puede usarse en otros métodos mágicos concretos, que requieren otras Virtudes Mistéricas; por sí solo no sirve de nada; sin embargo, con esas Virtudes, los Nombres de Poder son de gran valor."
+    },
+    {
+     "c": "La Teúrgia Hermética y los Nombres de Poder"
+    },
+    {
+     "p": "Si una maga está inventando en el laboratorio un hechizo de Invocación de teúrgia Hermética (véase más abajo la Virtud Teúrgia Hermética) y conoce un Nombre de Poder cuyo ámbito coincide con el propio proceso de Invocación o con el efecto que produce el espíritu convocado, puede introducir el Nombre de Poder en el hechizo de Invocación."
+    },
+    {
+     "p": "Suma la bonificación del Nombre de Poder al Total de Laboratorio para inventar este hechizo, y también a la Puntuación de Lanzamiento al lanzarlo. El valor total de todos los Nombres de Poder combinados en un hechizo no puede superar su Teoría Mágica en el momento de inventar el hechizo."
+    },
+    {
+     "p": "Si diseña un hechizo de Invocación con Nombres de Poder, para lanzar el hechizo debe pronunciar los nombres en voz alta y firme (y no puede usar el lanzamiento discreto ni silencioso), aunque esto no lleva más tiempo que el lanzamiento normal del hechizo de Invocación."
+    },
+    {
+     "f": "Bonificación de Nombres teúrgicos = Total de bonificaciones de Nombres de Poder, limitado por la Teoría Mágica"
+    },
+    {
+     "f": "Suma la Bonificación de Nombres teúrgicos al Total de Laboratorio teúrgico"
+    },
+    {
+     "f": "Suma la Bonificación de Nombres teúrgicos a la Puntuación de Lanzamiento teúrgico"
+    },
+    {
+     "p": "Al usar Nombres de Poder en la teúrgia Hermética, una maga no los lanza como hechizos propiamente dichos."
+    },
+    {
+     "p": "Si una maga escribe un Texto de Laboratorio de un hechizo de Invocación que incluye Nombres de Poder, estos forman parte de la fórmula del hechizo, pero no confieren ningún beneficio especial a otros magi al aprender o lanzar el hechizo. Muchos de los hechizos de Invocación que se han transmitido contienen Nombres como parte de la Invocación."
+    }
+   ]
+  },
+  {
+   "id": "e-invocacion",
+   "n": "Magia de invocación",
+   "pags": "77-81",
+   "pdf": 77,
+   "bloques": [
+    {
+     "c": "La Magia de Invocación y los Nombres de Poder"
+    },
+    {
+     "p": "La Magia de Invocación (véase más abajo la Virtud Magia de Invocación) permite a un magus usar Nombres de Poder como hechizos metamágicos para sumarlos a su Puntuación de Lanzamiento de otro hechizo. Para ello, elige y lanza en secuencia uno o más hechizos de Nombre de Poder (empleando el tiempo de lanzamiento normal para cada uno) inmediatamente antes de empezar a lanzar el hechizo potenciado. La bonificación de la Magia de Invocación está limitada por la puntuación en Teoría Mágica del magus."
+    },
+    {
+     "f": "Bonificación de Magia de Invocación = Total de bonificaciones de hechizos de Nombre de Poder, limitado por la Teoría Mágica"
+    },
+    {
+     "p": "El lanzador puede aplicar la bonificación a la Puntuación de Lanzamiento de cualquier hechizo (espontáneo, formulaico o ritual) que encaje con el ámbito de los Nombres usados. (Como la metamagia afecta a la Puntuación de Lanzamiento del magus, no al hechizo lanzado, se puede combinar con la magia espontánea.)"
+    },
+    {
+     "p": "La Magia de Invocación requiere que el magus lance los Nombres de Poder como hechizos, con voz firme o muy alta para que los poderes oigan su llamada. (El lanzador no puede usar el lanzamiento discreto ni silencioso con los Nombres de Poder.)"
+    },
+    {
+     "p": "Un magus puede combinar las bonificaciones de la Magia de Invocación con el lanzamiento de hechizos teúrgicos y los efectos del talismán consumado."
+    },
+    {
+     "c": "Consumar Talismán y los Nombres de Poder"
+    },
+    {
+     "p": "La Virtud Consumar Talismán (véase el Capítulo 10: El Gran Talismán, Consumar Talismán) permite a un magus imbuir efectos metamágicos en su talismán y hacer que el talismán afecte a su propio lanzamiento de hechizos. Puede imbuir Nombres de Poder que conozca y hacer que los efectos aumenten su Puntuación de Lanzamiento. El nombre en sí, pronunciado en voz alta, es un activador obligatorio de tales efectos."
+    },
+    {
+     "caja": "Gnosticismo y teúrgia",
+     "p": [
+      "Quienes practican las creencias mágicas del gnosticismo se interesan por la magia de las synthemata, y la escuela dedicada a aprender estos nombres verdaderos, usarlos y seguir una religión mágica se conoce también como teúrgia Hermética. La interferencia del aura Divina con la magia ha dado lugar a muchas ideas radicales entre los teúrgos de la Orden, y algunos creen que el aura Divina es producto del Demiurgo, el intermediario de Dios, aunque distintas escuelas de teúrgia ven al Demiurgo en distintos papeles.",
+      "La mayoría de los teúrgos monoteístas creen en un único Demiurgo bueno. Para ellos, el aura Divina es producto de mortales que viven sin los ritos espirituales de la teúrgia. Al llevar vidas más entregadas a las necesidades del cuerpo que a las del espíritu, los mortales envuelven su entorno en la influencia terrenal del Demiurgo. Los teúrgos monoteístas rezan al Demiurgo, e incluso a los dioses paganos, de forma muy parecida a como los cristianos medievales rezan a los santos, y ven a estos seres como heraldos o intermediarios entre la humanidad y Dios.",
+      "Algunos teúrgos monoteístas creen en diversos principios gnósticos. Para ellos, el Demiurgo es un espíritu maligno que obstruye el camino hacia el dios verdadero. El Demiurgo crea auras Divinas e Infernales para frustrar los intentos de la humanidad de alcanzar la verdadera salvación, que no se logra por los medios religiosos convencionales, sino mediante el dominio mágico del conocimiento secreto y de los ritos ocultos.",
+      "Muchos politeístas paganos, en cambio, ven lo Divino sencillamente como un poder entre tantos que se ha alzado hasta dominar. Para ellos, las auras Divinas no son más que la exhibición de fuerza de un dios poderoso llamado Jehová, que se ha vuelto tan poderoso que ha afirmado ser el único dios verdadero. A estos politeístas les gusta citar los primeros versículos del Salmo 82 y otras tradiciones antiguas que parecen dar a entender que el dios judío y cristiano es simplemente la más poderosa de las deidades, pero no la única.",
+      "La idea de alcanzar la salvación practicando ritos y secretos mágicos adopta muchas formas, pero una de las más comunes es la tradición psicopompa, en la que se pone el acento en el proceso que sigue a la muerte del cuerpo. Se cree que hay una serie de reinos que el alma debe atravesar, y en ellos se enfrenta a una sucesión de guardianes espirituales que cierran el paso. Conociendo los secretos, contraseñas y signos adecuados, se puede atraer la atención de esos guardianes y obtener el paso, de modo que el alma prosiga su ascenso hacia su recompensa final. El mago emplea su vida en adquirir el conocimiento de los seres espirituales, los signos secretos o contraseñas para influir en ellos (synthemata) y otros poderosos saberes espirituales con los que prepararse para este ascenso tras la muerte; la iniciación en una serie de secretos es central en estas prácticas.",
+      "Los teóricos Herméticos que suscriben estas creencias difieren enormemente en sus teologías, pero muchos creen que, al adquirir el conocimiento mágico correcto, se puede escapar al juicio de Dios y al Cielo, el Infierno o el Purgatorio, y que al morir el alma del Iniciado viaja en cambio al reino de la Magia, que es donde aguardan los guardianes. Otros aceptan que la senda final pasará por el reino Divino, o incluso el Infernal, pero creen que los secretos mágicos aprendidos, más que la moralidad o los sacramentos de la Iglesia, serán la influencia decisiva en el destino del alma del Iniciado.",
+      "Por último, y lo más intrigante, hay quienes buscan el mayor secreto de todos, el de la apoteosis. Desean trascender la mortalidad y volverse como dioses, del mismo modo que muchos héroes del mito clásico lograron finalmente despojarse de su carne y convertirse en deidades. Que esto sea realmente posible, o solo una terrible trampa del Diablo para arrastrar almas a la condenación, es cuestión de considerable disputa, pero persisten los rumores de que algunos magos lo han logrado de hecho y de que, siendo adorados y venerados, y siguiendo con rigor su propio camino, por fin, tras ritos exigentes, han podido ascender a la divinidad. Si puede hacerse, pocos lo han conseguido, y no comparten el secreto."
+     ]
+    },
+    {
+     "p": "Para beneficiarse de los efectos de Nombre de Poder, el magus elige uno o más efectos de Nombre imbuidos en su talismán, lanza el hechizo con voz firme o muy alta e incluye en el lanzamiento los nombres que los activan. Puede aplicar un efecto de Nombre de Poder a la Puntuación de Lanzamiento de cualquier hechizo (espontáneo, formulaico o ritual) que encaje con el ámbito del Nombre de Poder. Suma la bonificación total de los efectos activados a la Puntuación de Lanzamiento del lanzador, con el límite de su puntuación en Teoría Mágica."
+    },
+    {
+     "f": "Bonificación de Nombres de Poder del talismán = Total de bonificaciones de efectos de Nombre de Poder, limitado por la Teoría Mágica"
+    },
+    {
+     "p": "Un magus puede combinar las bonificaciones de magia de nombres del talismán con el lanzamiento de hechizos teúrgicos y la Magia de Invocación."
+    },
+    {
+     "caja": "Espíritus de hechizo",
+     "p": [
+      "La mayoría de los espíritus de hechizo tienen una inteligencia limitada, apenas una chispa de magia: no suelen ser grandes conversadores. Mientras asisten a quien los ha Invocado, pueden verlos quienes son capaces de ver espíritus invisibles (p. ej., con Clarividencia). Otros pueden atacar al espíritu o intentar someterlo a su voluntad. El espíritu resiste a los demás con su Poder, y los hechizos o poderes que intenten darle órdenes o subvertirlo deben superar también el nivel del hechizo de Invocación que lo gobierna.",
+      "En términos de juego, el trabajo de diseño de hechizos en el laboratorio permite al magus elegir un hechizo cualquiera e inventar un hechizo para convocar a un espíritu que corresponda a él, en lugar de encontrar un espíritu y determinar qué hechizo sabe lanzar. No está claro si el espíritu conocía el hechizo de antemano o si la investigación del magus se lo enseñó de algún modo. (Como el poder del espíritu refleja directamente la magia Hermética tanto en sus virtudes como en sus debilidades, algunos sostienen que el teúrgo debe de enseñar al espíritu; sin embargo, los teúrgos lo niegan y afirman que se limitan a convocar espíritus.)",
+      "Si el magus tiene vínculos con otros reinos, como la Virtud Magia Feérica, puede inventar hechizos para convocar espíritus de esos reinos; de lo contrario, el espíritu tendrá Poder Mágico."
+     ]
+    },
+    {
+     "h": "Magia de Invocación — Virtud Mistérica Mayor"
+    },
+    {
+     "p": "El magus sabe introducir Nombres de Poder en el lanzamiento de otros hechizos. Esta Virtud requiere como requisito previo la Virtud Nombres de Poder."
+    },
+    {
+     "p": "Si el magus conoce un Nombre de Poder que rige el ámbito del hechizo que desea lanzar, puede lanzar el Nombre de Poder como un hechizo de Muto Vim sobre sí mismo. El hechizo suma su bonificación a la Puntuación de Lanzamiento del magus para otro lanzamiento, que debe comenzar inmediatamente después de que termine de pronunciar los Nombres de Poder."
+    },
+    {
+     "p": "Un magus puede pronunciar (lanzar) varios Nombres de Poder en secuencia, y estos se suman hasta una bonificación máxima, entre todos los nombres, igual a su puntuación en Teoría Mágica."
+    },
+    {
+     "f": "Bonificación de Magia de Invocación = Total de bonificaciones de hechizos de Nombre de Poder, limitado por la Teoría Mágica"
+    },
+    {
+     "p": "Invocar cada Nombre de Poder que precede al hechizo principal lleva el tiempo normal de lanzamiento de un hechizo, por lo que el lanzamiento completo puede durar varios asaltos. Para invocar un Nombre de Poder de este modo, el lanzador debe usar una voz firme (o muy alta): de lo contrario, no atraerá la atención de los nombres. Si usa Voz muy alta o Gestos exagerados, la bonificación normal de +1 se dobla (solo para lanzar el propio Nombre de Poder)."
+    },
+    {
+     "p": "El magus puede aumentar su puntuación de lanzamiento para cualquier hechizo (espontáneo, formulaico o ritual) que encaje con el ámbito del Nombre de Poder, pues el hechizo retuerce su propia magia."
+    },
+    {
+     "p": "Si el magus pifia mientras obra la Magia de Invocación, las consecuencias pueden ser funestas: la pifia de Muto Vim apunta a su magia y puede tener cualquier efecto concebible (ArM5, página 159), como atraer la atención hostil del poder invocado, afectar a la Resistencia Mágica del magus o a su Puntuación de Lanzamiento, o (en las pifias realmente graves) a su propio Don. La gravedad (el número de ceros de pifia) determina qué se ve afectado y con cuánta intensidad. Los efectos de la pifia son independientes de cualquier Punto de Informidad o efecto de Crepúsculo."
+    },
+    {
+     "h": "Teúrgia Hermética — Virtud Mistérica Hermética Menor"
+    },
+    {
+     "p": "Esta Virtud enseña a un magus a inventar hechizos que sellan un pacto con un espíritu. Cada hechizo de Invocación está ligado a un espíritu concreto con nombre: de hecho, un magus puede inventar dos hechizos idénticos en todo salvo en el nombre del espíritu concreto convocado. Si un magus inventa su propio hechizo a partir de un Texto de Laboratorio teúrgico, su hechizo invoca al mismo espíritu que el original; un Texto de Laboratorio que él escriba convocará también a ese mismo espíritu. (Esto puede causar conflictos si dos magi convocan al mismo espíritu.)"
+    },
+    {
+     "p": "El nivel base de todos los hechizos de Invocación es el Poder del espíritu llamado; el nivel base suele ser todo lo que se necesita para convocar al espíritu. El Alcance, la Duración y el Objetivo de un hechizo de Invocación rigen solo la Invocación, no los hechizos ni efectos que realice el espíritu. El Objetivo es el espíritu individual, que no tiene Tamaño."
+    },
+    {
+     "p": "Un hechizo de Invocación no puede imbuirse como efecto de un dispositivo, aunque el dispositivo pueda hablar, ya que el magus debe sellar primero un pacto con el espíritu, y los dispositivos no pueden tener tal pacto."
+    },
+    {
+     "p": "Invocar al Espíritu de (Hechizo) e Invocar al Espíritu de (Forma) llaman a espíritus concretos para que lancen hechizos para el magus. Este convoca al espíritu y le instruye sobre el lanzamiento requerido, lo que lleva más tiempo, pero le permite variar el hechizo (al modo de la Magia Formulaica Flexible). El espíritu lanza el hechizo como un poder, así que no hay tirada de dado y el espíritu no puede pifiar el hechizo. Hay muchos espíritus menores en la Europa Mítica, y el trabajo de laboratorio para inventar el hechizo basta para descubrir el nombre de un espíritu que se ajuste a la necesidad del magus."
+    },
+    {
+     "p": "Como la mayoría de los seres, un espíritu solo puede estar en un lugar a la vez, lo que puede causar problemas a teúrgos rivales que hayan compartido un grimorio. Sin embargo, un magus puede convocar a varios espíritus destinados a invocar el mismo poder de hechizo."
+    },
+    {
+     "p": "Invocar el Pacto de (Daimon) llama a un Daimon concreto, un espíritu inteligente y poderoso, que enviará uno de sus Aspectos para asistir al invocador. Los Daimons pueden saber muchas cosas y suelen prestar a su invocador algún servicio predilecto, o bien el invocador puede negociar otros servicios."
+    },
+    {
+     "c": "Inventar hechizos teúrgicos en el laboratorio"
+    },
+    {
+     "p": "Todos los hechizos teúrgicos se investigan con un Total de Laboratorio modificado:"
+    },
+    {
+     "f": "Técnica + Forma + Inteligencia + Teoría Mágica + Aura + Conocimiento del (Reino) + Bonificaciones"
+    },
+    {
+     "p": "Si el magus conoce Nombres de Poder que rijan la Invocación o la magia del espíritu invocado, puede sumar sus bonificaciones a su Total de Laboratorio y a su Puntuación de Lanzamiento, hasta el límite de su puntuación en Teoría Mágica. Si un magus introduce Nombres de Poder en su Total de Laboratorio, pasan a ser parte fija del diseño del hechizo, y debe pronunciarlos en voz alta y firme —para ganar la atención de los nombres— al lanzar el hechizo de Invocación. Quienes lo rodean pueden reaccionar a los nombres aunque no reaccionen al hechizo de Invocación en sí."
+    },
+    {
+     "c": "Invocar al Espíritu de (Hechizo)"
+    },
+    {
+     "c": "Invocar al Espíritu de (Hechizo)"
+    },
+    {
+     "p": "(Te)(Fo) Gen A: Conexión Arcana, D: Momentáneo, O: Individuo, hechizo Mistérico. El nivel base es el Poder del espíritu convocado. El magus puede añadir niveles para aumentar la Penetración, y puede ampliar la Duración para que el espíritu espere a ser instruido."
+    },
+    {
+     "p": "Este hechizo genérico representa un pacto con un único espíritu con nombre capaz de realizar el equivalente a un solo hechizo formulaico Hermético (no Ritual) como un poder de espíritu parecido a un hechizo. El espíritu puede variar el hechizo al lanzarlo, como si tuviera Magia Formulaica Flexible, pero hay que instruirle para que lance el hechizo (lo que lleva tiempo). El espíritu crea el efecto del hechizo como un poder (sin tirada de dado), así que no puede pifiar."
+    },
+    {
+     "p": "Un magus no necesita saber el nombre del espíritu antes de empezar: su investigación de laboratorio lo guía entre los espíritus hasta encontrar uno que responda a su llamada. Una vez completada la investigación, el nombre queda fijado, y solo ese espíritu responderá a este hechizo de Invocación. Si se usa un Texto de Laboratorio, este determina el espíritu con nombre. El nombre del espíritu de hechizo sirve como Conexión Arcana de duración indefinida que permite al magus convocar al espíritu y usar magia simpática sobre él (ArM5, página 84)."
+    },
+    {
+     "p": "Los hechizos de Invocación son magia Mistérica y usan las Artes del hechizo que el magus desea que lance el espíritu, a diferencia de otras magias de convocación normales. Si el poder parecido a un hechizo que desea el magus tiene requisitos, el hechizo de Invocación tiene los mismos requisitos. El magus no necesita conocer el hechizo Hermético normal para inventar un hechizo que convoque a un espíritu que invoque el hechizo por él (ni le sirve de nada un Texto de Laboratorio del otro hechizo, aunque sí se puede usar un Texto de Laboratorio de un hechizo de Invocación)."
+    },
+    {
+     "p": "El Poder del espíritu debe igualar o superar el nivel del poder parecido a un hechizo, y el Poder del espíritu determina el nivel base del hechizo de Invocación. El magus puede ampliar la Duración del hechizo de Invocación, lo que determina cuánto tiempo esperará el espíritu a ser instruido; la Duración Momentánea exige que el lanzador instruya al espíritu de inmediato."
+    },
+    {
+     "p": "La Penetración del espíritu se determina como la del efecto de un dispositivo encantado: tiene una base de cero (es decir, Poder – nivel del hechizo), pero al idear el hechizo de Invocación el magus puede aumentar la Penetración como con un efecto de dispositivo: cada nivel añadido al hechizo de Invocación da una bonificación de +2 a la Penetración."
+    },
+    {
+     "f": "Las Artes de Invocación son las Artes del poder parecido a un hechizo del Espíritu"
+    },
+    {
+     "f": "El Poder del espíritu debe igualar o superar el nivel del poder parecido a un hechizo"
+    },
+    {
+     "f": "El nivel base del hechizo de Invocación es igual al Poder del espíritu"
+    },
+    {
+     "f": "Bonificación de Penetración = 2 x niveles añadidos del hechizo de Invocación"
+    },
+    {
+     "p": "La primera vez que se llama al espíritu, este se resiste y el magus debe superar su Resistencia Mágica. Una vez convocado con éxito, el magus sella el pacto y en el futuro el espíritu responderá a su llamada sin resistirse y cooperará de buen grado con sus instrucciones."
+    },
+    {
+     "p": "Cuando un magus lanza un hechizo de Invocación, el espíritu invisible aparece a su lado. Puede entonces instruirle para que ejecute su poder parecido a un hechizo: esto lleva un asalto adicional (o dos, si tiene el Defecto Hechizos Lentos), pero también puede instruirle para que varíe el poder, como si el espíritu tuviera la Virtud Magia Formulaica Flexible (puede aumentar o disminuir en un paso solo uno entre Alcance, Duración y Objetivo, dentro de los límites de la magia formulaica, no ritual). El éxito del lanzamiento y la Penetración se determinan según el nivel del hechizo aumentado o disminuido."
+    },
+    {
+     "p": "El espíritu lanzará el hechizo una vez y se marchará hasta que vuelva a ser convocado. El espíritu usa su propio (Poder + modificadores de aura) como Puntuación de Lanzamiento; tiene éxito siempre que el Total de Lanzamiento sea al menos (nivel ajustado del hechizo –10). Si el magus convocó al espíritu por adelantado, sigue llevando tiempo instruirle para que actúe, y la Puntuación de Lanzamiento del espíritu se ajusta según el aura cuando produce el efecto final."
+    },
+    {
+     "f": "Puntuación de Lanzamiento del espíritu = Poder del espíritu + Modificador de aura"
+    },
+    {
+     "f": "Total de Lanzamiento formulaico = Puntuación de Lanzamiento (sin tirada de dado)"
+    },
+    {
+     "f": "Nivel ajustado del hechizo = Nivel del poder parecido a un hechizo, posiblemente ajustado en un paso de magnitud"
+    },
+    {
+     "f": "El lanzamiento tiene éxito si el Total de Lanzamiento es al menos (nivel ajustado del hechizo –10)"
+    },
+    {
+     "f": "Total de Penetración = Total de Lanzamiento del espíritu – Nivel del hechizo + Bonificación de Penetración del hechizo de Invocación"
+    },
+    {
+     "p": "Ten en cuenta que no hace falta ninguna tirada de dado para el espíritu: simplemente realiza el hechizo según las instrucciones."
+    },
+    {
+     "p": "Los jugadores deben sustituir (Hechizo) por su propio nombre para el espíritu."
+    },
+    {
+     "p": "Ejemplo: Gunnar de Ex Miscellanea desea poder convocar a un espíritu que sepa lanzarle el hechizo de nivel 20 Pilum de fuego. Investiga un poco y descubre que el espíritu Akkala (el nombre de un lugar de Finlandia; al narrador le faltó inspiración) es un espíritu que tiene el poder de conferir ese efecto de hechizo. Akkala tiene Poder 20, igual que el hechizo (el mínimo necesario)."
+    },
+    {
+     "p": "Gunnar reconoce que convocar a Akkala y luego instruirle puede llevar más tiempo del que puede permitirse, así que decide hacer una convocación de duración Sol: una vez convocado, Akkala permanecerá hasta el ocaso (o el amanecer), o hasta que se le ordene lanzar Pilum de fuego."
+    },
+    {
+     "p": "El hechizo de Gunnar es Invocar al Espíritu Akkala durante un Día, CrIg 30, A: Conexión Arcana, D: Sol, O: Individuo. Una vez inventado el hechizo, lo realiza en su laboratorio. Akkala accede a servirle en el futuro. Gunnar puede ahora Invocar a Akkala al comienzo del día y más tarde pedirle que use su Poder 20 para infligir un Pilum de fuego sobre el blanco que le indique."
+    },
+    {
+     "p": "Al ordenarle que lance Pilum de fuego, se puede instruir a Akkala para que aumente el Alcance a Vista, o lo reduzca a Toque, o cree una explosión que siga ardiendo durante dos minutos (Diámetro). Si Gunnar y Akkala están en un aura Feérica de nivel 4, que suma 2 a la Puntuación de Lanzamiento de un espíritu Mágico, el Total de Lanzamiento de Akkala es 22. Subir el hechizo a alcance Vista añade 5 niveles, así que el Total de Lanzamiento de Akkala supera el nivel – 10. Si, por ejemplo, el Total de Penetración del hechizo es 22 (Total de Lanzamiento) –25 (nivel modificado del hechizo), es decir, un total de –3, tiene éxito si el edificio atacado no tiene Resistencia Mágica."
+    },
+    {
+     "p": "Si Gunnar sobrevive a un encuentro que requiera semejante potencia de fuego, puede convocar de nuevo a Akkala, también para que permanezca hasta el ocaso."
+    },
+    {
+     "p": "Ejemplo: Gunnar decide además que le gustaría tener más Penetración en los hechizos de sus espíritus, y vuelve a trabajar en el laboratorio para encontrar otro espíritu de Pilum de fuego. (Ahora conoce un hechizo similar —el de convocar a Akkala—, lo que le da una bonificación de +7.) Busca un espíritu nuevo que responda a esta llamada (pues tiene por costumbre mantener a Akkala a su servicio cada día). Crea un hechizo Invocar al Espíritu Nissila, con Poder básico 20, Duración Momentánea y 15 niveles añadidos para Penetración: una impresionante bonificación de +30."
+    },
+    {
+     "p": "Gunnar se encuentra frente a un mago de setos furioso en la ciudad (aura Divina 3). Usa su nuevo hechizo (perdiendo fatiga, pues a duras penas consigue lanzar el hechizo de Invocación). Nissila tiene un Total de Lanzamiento de 20 –(3x3), es decir, 11, lo justo. El Total de Penetración del Pilum de fuego es 11 – 20 + 30 = +23. ¡Gunnar da gracias por este nuevo hechizo de Invocación!"
+    },
+    {
+     "c": "Invocar al Espíritu de (Forma)"
+    },
+    {
+     "c": "Invocar al Espíritu de (Forma)"
+    },
+    {
+     "p": "(Te)(Fo) Gen A: Conexión Arcana, D: Momentáneo, O: Individuo, hechizo Mistérico. El nivel base es el Poder del espíritu convocado, y el inventor puede ampliar la Duración para que el espíritu espere a ser instruido."
+    },
+    {
+     "p": "Este hechizo genérico representa un pacto con un único espíritu con nombre, capaz de realizar efectos como si lanzara magia espontánea. El propio hechizo de Invocación es un hechizo formulaico, que el magus puede llegar a lanzar sin fatigarse; el espíritu crea entonces el efecto del hechizo como un poder (sin tirada de dado), así que no puede pifiar."
+    },
+    {
+     "p": "El hechizo de Invocación es un secreto Mistérico y usa las Artes de la magia que el magus desea que lance el espíritu, a diferencia de otros hechizos de convocación. Un magus puede crear un hechizo de Invocación con requisitos concretos para convocar a un espíritu para una combinación de Artes con requisitos; sin embargo, necesita un espíritu y un hechizo de Invocación específicos para cada combinación que desee; p. ej., un espíritu de Muto Corpus (Animal) solo puede producir efectos MuCo(An), y no efectos MuCo ni MuAn: necesita espíritus distintos para cada uno."
+    },
+    {
+     "p": "El magus no necesita saber el nombre del espíritu antes de empezar: su investigación de laboratorio lo guía entre los espíritus hasta encontrar uno que responda a su llamada. Una vez completada la investigación, el nombre queda fijado, y solo ese espíritu responderá a este hechizo de Invocación. Si se usa un Texto de Laboratorio, este determina el espíritu con nombre. El nombre del espíritu de hechizo sirve como Conexión Arcana de duración indefinida que permite a un magus convocar al espíritu y usar magia simpática sobre él (ArM5, página 84)."
+    },
+    {
+     "p": "La primera vez que se llama al espíritu, este se resistirá y el lanzador debe superar su Resistencia Mágica. Una vez convocado con éxito, el magus sella el pacto y en el futuro el espíritu responderá a su llamada sin resistirse y cooperará de buen grado con sus instrucciones."
+    },
+    {
+     "p": "Cuando un magus lanza un hechizo de Invocación, el espíritu invisible aparece a su lado. Puede entonces instruirle para que ejecute su poder parecido a un hechizo: esto lleva un asalto adicional (o dos, si tiene el Defecto Hechizos Lentos). El espíritu lanzará un hechizo y se marchará hasta que vuelva a ser convocado. El espíritu usa su propio (Poder + modificadores de aura) como Puntuación de Lanzamiento y la divide entre 2 para determinar el Total de Lanzamiento. Si el magus convocó al espíritu por adelantado, sigue llevando tiempo instruirle para que actúe, y la Puntuación de Lanzamiento del espíritu se ajusta según el aura cuando produce el efecto final."
+    },
+    {
+     "f": "Puntuación de Lanzamiento del espíritu = Poder del espíritu + Modificador de aura"
+    },
+    {
+     "f": "Total de Lanzamiento = Puntuación de Lanzamiento/2 (redondeando hacia arriba) (sin tirada de dado)"
+    },
+    {
+     "f": "Total de Penetración = Total de Lanzamiento del espíritu – Nivel del hechizo"
+    },
+    {
+     "p": "Ten en cuenta que no hace falta ninguna tirada de dado para el espíritu: simplemente realiza el hechizo según las instrucciones."
+    },
+    {
+     "c": "Invocar el Pacto de (Daimon)"
+    },
+    {
+     "c": "Invocar el Pacto de (Daimon)"
+    },
+    {
+     "p": "ReVi Gen A: Conexión Arcana, D: Momentáneo, O: Individuo, Ritual Mistérico. El nivel base es el Poder del Daimon, pero conviene aumentarlo para poder convocar al Daimon."
+    },
+    {
+     "p": "Este hechizo representa la formación de un pacto con un poderoso Daimon con nombre. La naturaleza Ritual del hechizo transmite parte del vis gastado como regalo al Daimon. Los Daimons son difíciles de convocar, pero con este hechizo una maga puede llamar al Daimon repetidamente hasta que oiga su llamada y envíe un Aspecto de sí mismo para responderle. Esto no da órdenes al Daimon, pero la mayoría prestará un servicio concreto al ser convocado. (Véase el Apéndice E: Seres misteriosos para ejemplos de espíritus Daimon y sus servicios típicos.) Muchos Daimons prestan servicios insólitos, más allá del simple lanzamiento de hechizos y a menudo más allá de los límites de la magia Hermética. La mayoría al menos escuchará a la maga y considerará negociar otros servicios."
+    },
+    {
+     "p": "La parte del Daimon que una maga ve ante sí cuando sella tal pacto no es la totalidad de un espíritu tan poderoso, sino solo una parte, o Aspecto, enviada para responder a su llamada. Una maga no puede atar un Aspecto: este simplemente se desvanecerá, desechado por el espíritu progenitor; solo puede atar al propio Daimon si logra encontrar el espíritu central en el reino donde reside."
+    },
+    {
+     "p": "Una maga puede (¡y debería!) inventar el Ritual con un nivel mayor que el Poder del Daimon. Cuando lanza el ritual, debe superar la Resistencia Mágica del Daimon para que este oiga su llamada. Si lo consigue, acumula puntos iguales a (nivel del hechizo – Poder del Daimon)."
+    },
+    {
+     "f": "Puntos de convocación del Daimon = Nivel del hechizo – Poder del Daimon"
+    },
+    {
+     "p": "Cuando la maga ha acumulado puntos iguales a su Poder, el espíritu envía un Aspecto para responder a su llamada. Una maga puede reinventar un hechizo para convocar al mismo Daimon con un nivel de hechizo más alto (y con una bonificación de hechizo similar para inventar el nuevo hechizo). Un hechizo de nivel doble del Poder del Daimon puede convocar al Daimon en un solo lanzamiento, si la maga logra superar la Resistencia Mágica."
+    },
+    {
+     "f": "Éxito de la convocación: Puntos de convocación acumulados = Poder del Daimon"
+    },
+    {
+     "p": "Es posible lanzar Invocar el Pacto de (Daimon) sin la Virtud Teúrgia Hermética, pero el magus tiene las siguientes limitaciones:"
+    },
+    {
+     "l": [
+      "No puede crear su propio hechizo de Invocación desde cero, sino que debe tener un Texto de Laboratorio del hechizo (o un maestro)",
+      "Para acumular Puntos de convocación entre lanzamientos necesita la Teúrgia Hermética. Sin la Teúrgia Hermética, un magus puede lanzar el hechizo, pero el espíritu solo acudirá si ese único lanzamiento es lo bastante poderoso para convocarlo. (Es común, aunque no obligatorio, que los magi que no son teúrgos lancen este ritual en grupo, con ayuda de la Comunión entre magi.)"
+     ]
+    },
+    {
+     "caja": "El Aspecto daimónico",
+     "p": [
+      "Los Daimons y otros espíritus poderosos y únicos semejantes tienen el poder especial de crear un Aspecto. El Aspecto es una fracción del espíritu completo enviada al mundo mortal para interactuar temporalmente con otros, mientras el núcleo del espíritu permanece en su lugar de poder, como el Salón de los Héroes.",
+      "Cada Aspecto es como un espíritu independiente que puede crearse o dejarse extinguir en un instante. Cada uno comienza sin heridas y con su propia reserva de puntos de Poder (los Daimons son espíritus infatigables y no tienen niveles de fatiga). El Daimon puede tener poderes de usos limitados al día (por ejemplo, los encantamientos del talismán de un magus ascendido), y cada Aspecto los cuenta por separado. Un Aspecto no recupera las heridas ni los puntos de Poder gastados mientras está en la Tierra; en lugar de ello, acaba disipándose y más tarde es sustituido por otro Aspecto.",
+      "No hay un límite fijo a la resistencia de un Aspecto, pero solo permanecen mientras estén conscientes y les quede Poder.",
+      "Un Aspecto es normalmente un espíritu incorpóreo, pero puede crear a voluntad una forma corporal terrenal. Mientras están incorpóreos son como fantasmas (véase el Capítulo 8: Magia de espíritus Hermética: Los fantasmas en Ars Magica). Mientras están encarnados pueden sufrir heridas, pero son infatigables; si se da muerte a ese cuerpo, el Aspecto regresa a su Daimon progenitor.",
+      "Esto tiene límites: un Aspecto no puede ser convocado en un lugar donde ya haya un aspecto del mismo Daimon, ni donde haya habido un Aspecto en el último día. El Aspecto de un Daimon, conjurado en otra parte y que se desplace por el mundo, no entrará de buen grado en un lugar donde haya o haya habido otro Aspecto en el plazo de un día. El tamaño del «lugar» que impide un Aspecto no está bien definido, pero tiene al menos varias millas de ancho: en parte es para mantener las historias sencillas evitando «colisiones». Esto también impide que un Aspecto se marche y regrese en el plazo de un día.",
+      "Además, no se puede hacer ningún cambio permanente a un Aspecto, pues nunca duran. Lo máximo que puede hacerse es sellar un pacto con el Daimon para que proporcione un Aspecto que asista al magus; esto es lo que aporta un Daimon atado como familiar espiritual teúrgico.",
+      "Si al Daimon se le encuentra en su lugar de poder, fuera del mundo, esa es su única forma verdadera, y ningún Aspecto suyo puede aparecer en ese lugar, salvo al regresar a él para fundirse con el espíritu verdadero. Los Daimons se encuentran con frecuencia con otros Daimons y espíritus en sus lugares verdaderos, pero casi nunca con mortales. Puede incluso que el Salón de los Héroes esté más allá de la Esfera Lunar, lo que explicaría por qué los magi no logran hallarlo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-demonicos",
+   "n": "Familiar teúrgico",
+   "pags": "81-82",
+   "pdf": 81,
+   "bloques": [
+    {
+     "h": "Familiar espiritual teúrgico — Virtud Mistérica Hermética Menor"
+    },
+    {
+     "p": "Es esencialmente idéntica a la Virtud Familiar Espiritual descrita en el Capítulo 8: Magia de espíritus, salvo en que el Familiar espiritual teúrgico forma parte de la escuela de la magia de los nombres y no de la magia de espíritus. Además, si es lo bastante poderosa, una maga puede tratar de aliarse con un espíritu Daimon como su familiar."
+    },
+    {
+     "p": "Si una maga ata a un Daimon, solo ata un único Aspecto del Daimon, no el espíritu entero: otros pueden seguir convocando Aspectos del Daimon, y la parte mayor del espíritu no suele informarla de ello (pues no concierne a su relación con ella). El Aspecto Daimon de la maga conserva la capacidad de manifestarse en más de un lugar, y puede usarla en cooperación con ella. Ten en cuenta que, aunque solo un Aspecto asiste a la maga, su vínculo es con el propio Daimon, y el Aspecto que la asiste puede reunirse con el Daimon, que envía otro Aspecto para cumplir el vínculo."
+    },
+    {
+     "c": "Encontrar y atar a un Daimon"
+    },
+    {
+     "p": "Un magus que busque un familiar Daimon debe investigar un Daimon adecuado, determinar sus capacidades según las entienden los magi (incluido determinar si están en sintonía con la magia del magus), averiguar todo lo posible sobre su nombre, historia, vida pasada (si la hubo), creencias y costumbres, y si es probable que responda bien a la propuesta de vincularse a un magus. (Como regla general, si la (Técnica + Forma) propuesta para el vínculo es menor que 2 x Poder, es probable que rechace al magus por no considerarlo digno.) (Consulta el Apéndice C: Seres misteriosos para ejemplos de poderes y características de los Daimons.)"
+    },
+    {
+     "p": "Si el magus juzga que es una buena pareja, puede inventar una versión del ritual Invocar el Pacto de (Daimon) para convocar a ese Daimon y ofrecérsele como aliado. (Ten en cuenta que usar synthemata Hermética para obligarlo a acudir no le granjeará una opinión favorable.) A diferencia de con los espíritus menores, convocar a un Daimon es un medio aceptable de iniciar el contacto; de hecho, es esencialmente el único medio."
+    },
+    {
+     "p": "Si el magus ha juzgado bien al Daimon y lo impresiona, este puede aceptar unirse a él; si lo juzga mal, lo molesta o lo irrita, puede ofenderse ante la propuesta e incluso atacar; o, si es generoso, puede declinar la oferta pero considerar el servicio normal de pacto para el magus."
+    },
+    {
+     "p": "Si accede, el magus debe comenzar sacrificando al Daimon una cantidad de peones de vis igual a su Poder/5 (redondeando hacia arriba), y entonces lo acompañará a su laboratorio, si no está ya allí."
+    },
+    {
+     "caja": "Magi inmortales como familiares",
+     "p": [
+      "El Misterio del Ascenso al Salón de los Héroes transforma a un magus en un espíritu Daimon inmortal. Sería entonces posible que un magus vivo, quizá un seguidor del culto que ayudó en el ascenso del magus Daimónico, tomara un Aspecto de este como su propio familiar espiritual.",
+      "Sería una forma interesante de introducir a un inmortal ascendido en las historias de una saga en curso."
+     ]
+    },
+    {
+     "caja": "El Salón de los Héroes",
+     "p": [
+      "Poco saben los mortales del Salón de los Héroes. En tiempos cristianos, la mayoría de la gente, magi incluidos, negaría que tal cosa siga existiendo. (Muchos magi Herméticos prefieren subrayar el carácter secular de su saber y describen a los espíritus Daimónicos como «solo una parte del bestiario de espíritus».) No obstante, los espíritus Daimónicos parecen existir, y hay un número considerable de ellos, aun contando solo los que conocen los magi Herméticos. Los magi paganos afirman que el panteón de los dioses todavía existe, aunque en su mayor parte aislado, y que hoy los fieles solo pueden acceder a él, y él a ellos, en las arboledas sagradas, que a menudo existen en regiones mágicas.",
+      "El nuevo magus espiritual puede encontrarse con otros espíritus Daimónicos; algunos pueden resultar aliados si se los aborda favorablemente, otros pueden ser hostiles (o parte de facciones enemigas en el Salón de los Héroes). Los aliados espirituales pueden guiar al nuevo magus, e incluso ayudarlo. Quizá se pueda negociar su ayuda, pues todos los restos de los antiguos panteones desean la «adoración», la observancia, las plegarias y las ofrendas de los mortales."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-ascension",
+   "n": "Ascensión de los héroes",
+   "pags": "82-86",
+   "pdf": 82,
+   "bloques": [
+    {
+     "h": "Ascenso al Salón de los Héroes — Virtud Mistérica Hermética Mayor"
+    },
+    {
+     "p": "Esta Virtud enseña una senda Mistérica que permite al magus ascender al Salón de los Héroes y unirse a los dioses paganos; un proceso conocido como apoteosis. La Virtud requiere como requisito previo la Virtud Teúrgia Hermética."
+    },
+    {
+     "p": "Es la senda hacia la inmortalidad preferida por los Cultos Mistéricos de magia de nombres de orientación pagana y por los Filósofos Gnósticos de Roma. La apoteosis era un motivo común en la leyenda grecorromana, y Simón el Mago, padre del gnosticismo, decía creer que había alcanzado la divinidad."
+    },
+    {
+     "p": "En cierto modo es quizá el método más difícil de alcanzar la inmortalidad, pues no puede seguirlo un magus en solitario, sino que requiere un esfuerzo cooperativo. Por medio de esta Virtud, un jerarca puede idear dos hechizos rituales que permiten su ascensión a los cielos, o al menos al panteón pagano remanente (o, como dirían los Herméticos más toscos y secularizados, a las páginas del bestiario Daimónico). Estos dos hechizos rituales son Rituales Mistéricos no Herméticos: a efectos de reglas de juego se diseñan y lanzan como hechizos, pero son magia no Hermética."
+    },
+    {
+     "p": "Los hechizos se diseñan específicamente para un magus, así que no se inflige Informidad por un efecto de alto nivel."
+    },
+    {
+     "p": "El jerarca Iniciado adquiere el conocimiento para idear el ritual de su propio ascenso, pero no puede lanzarlo él mismo: requiere un grupo de celebrantes (miembros del culto) que, con su fiel devoción y adoración, proporcionen al jerarca la energía mágica que permita su apoteosis."
+    },
+    {
+     "c": "La Forma en Ascenso del Jerarca"
+    },
+    {
+     "p": "(Te)(Fo) Gen A: Personal, D: Sol (Especial), O: Individuo, Ritual Mistérico. Se especifica e investiga como un hechizo Ritual, pero en realidad es un rito del Misterio."
+    },
+    {
+     "p": "El jerarca construye para sí un prototipo de forma ascendente que encarna todo lo mejor de su magia. El jerarca adopta temporalmente un aura de poder y perfección. Mientras dura el efecto del ritual, los seguidores del jerarca lanzan La Transformación del Jerarca en Ascenso, con la esperanza de que su jerarca avance hacia la perfección. Durante el efecto del ritual, todas las capacidades del jerarca (salvo su futuro Poder Mágico) se manifiestan en su forma más fuerte, aunque el jerarca se ve arrebatado por su propia gloria inmanente y no puede actuar de forma útil salvo para aceptar las ofrendas rituales."
+    },
+    {
+     "p": "El rito Mistérico exige que el jerarca aspirante demuestre su valía y la de sus celebrantes: estos deben demostrarla superando la Resistencia Mágica del jerarca aspirante con su propio hechizo Ritual. No se permiten atajos, así que el magus debe haber realizado su Parma Magica completa y manifestar (no suprimir) toda su Resistencia Mágica."
+    },
+    {
+     "p": "La Técnica y la Forma de este Ritual son las mejores Artes del jerarca, y el nivel del Ritual debe igualar o superar la suma de ambas, con un nivel mínimo de 40. Cuando todo el proceso se completa, el jerarca ascendido tendrá un Poder de (nivel de este Ritual/2)."
+    },
+    {
+     "p": "Una vez comenzada, la forma ascendente continúa hasta que se haya realizado la Transformación del Jerarca en Ascenso, tras lo cual o el magus asciende como Daimon o ambos hechizos terminan. El Ritual de Transformación debe completarse antes del amanecer o del ocaso."
+    },
+    {
+     "p": "(Misterio especial)"
+    },
+    {
+     "c": "La Transformación del Jerarca en Ascenso"
+    },
+    {
+     "p": "CrVi Gen A: Voz, D: Diámetro, O: Individuo, Ritual Mistérico de Ordalía. La Transformación del Jerarca en Ascenso se lanza sobre un magus que ya haya lanzado sobre sí La Forma en Ascenso del Jerarca. El nivel de este ritual debe superar el del ritual de la Forma en Ascenso, y el lanzador debe superar la Resistencia Mágica del objetivo (que no puede suprimirse; véase la descripción de aquel hechizo). (Es normal que un grupo de celebrantes use la Comunión entre magi para ayudar a su Penetración.)"
+    },
+    {
+     "p": "El objetivo (el jerarca) es puesto a prueba por el ritual, y aparece envuelto en llamas suaves y un nimbo dorado mientras dura el hechizo. Sufre además una intensa agonía a medida que el hechizo recorre su cuerpo, pero debe soportarla para ascender. El jerarca hace una tirada de Vitalidad contra un Factor de Dificultad de 9, o pierde el conocimiento (aunque sigue beneficiándose del ritual a menos que pifie la tirada de Vitalidad). Cuando termina el hechizo de Transformación, termina también la Forma en Ascenso."
+    },
+    {
+     "p": "(Misterio especial)"
+    },
+    {
+     "p": "Dadas las limitaciones de los rituales, es probable que el jerarca trabaje con un grupo de magi en el laboratorio para que un celebrante invente (y aprenda) el Ritual de Transformación y pueda lanzarlo sobre el jerarca. El jerarca inventa su propio Ritual de la Forma en Ascenso (pero puede aceptar la ayuda de los celebrantes en el laboratorio)."
+    },
+    {
+     "p": "Los miembros del culto pueden entonces lanzar la Transformación en grupo, recurriendo a hechizos como la Comunión entre magi para aumentar su Penetración y superar la Resistencia Mágica de su jerarca en ascenso."
+    },
+    {
+     "c": "El proceso acumulativo de Transformación"
+    },
+    {
+     "p": "Si el Ritual de Transformación supera la Resistencia Mágica del jerarca, se acumulan puntos de transformación iguales a nivel del hechizo de Transformación – nivel de la Forma en Ascenso. El total base de puntos necesarios es el nivel del hechizo de la Forma en Ascenso. Además, se necesitan puntos para perfeccionar cualquier defecto que padezca el jerarca:"
+    },
+    {
+     "l": [
+      "Cuenta el coste en puntos piramidales de las características negativas que tenga el jerarca y multiplícalo por tres (ignora las características positivas).",
+      "Suma cinco veces la puntuación de Decrepitud.",
+      "Suma el número de Virtudes (Virtud Mayor = 3 puntos, Virtud Menor = 1 punto); suma el número de Defectos (Defecto Mayor = 3 puntos, Defecto Menor = 1 punto). Si las Virtudes igualan o superan a los Defectos, el magus es satisfactorio pero no obtiene bonificación; si los Defectos superan a las Virtudes, se necesitan puntos de Transformación adicionales, iguales a cinco veces el total de puntos de Defecto."
+     ]
+    },
+    {
+     "f": "Cuenta los Defectos y Virtudes Mayores como 3 puntos cada uno y los Menores como 1 punto cada uno."
+    },
+    {
+     "f": "Los Defectos son excesivos si los Defectos superan a las Virtudes."
+    },
+    {
+     "f": "Transformación necesaria = Nivel de la Forma en Ascenso + 3 x coste de las Características negativas + 5 x Decrepitud + 5 x Puntos de Defecto si son excesivos"
+    },
+    {
+     "f": "Puntos de Transformación = Nivel de la Transformación – Nivel del hechizo de la Forma en Ascenso"
+    },
+    {
+     "p": "Cuando los puntos acumulados igualan el total necesario, el ciclo ritual está completo y el jerarca asciende, convirtiéndose en un ser de puro Poder: un Daimon."
+    },
+    {
+     "p": "Ejemplo: Gloria ha sido elegida por su culto como maga perfecta, y el culto desea verla ascender a la divinidad para unirse al Salón de los Héroes. Sus mejores puntuaciones son Rego 34 y Animal 32, e idea para sí un ritual de Forma en Ascenso de nivel 66. Ella y sus seguidores trabajan juntos para idear un ritual de Transformación Creo Vim 75, trabajando en grupo para que Servus (su seguidor de mayor rango) invente el hechizo por sí mismo con la ayuda de los demás."
+    },
+    {
+     "p": "Gloria ha sufrido varios fallos de envejecimiento y tiene 16 puntos de envejecimiento (Decrepitud 2), y tiene Rap –1, Fue –2 y Per –1. (Sus demás Características son positivas o cero.) Empezó su carrera con un número equilibrado de Virtudes y Defectos, pero ha ganado cuatro Virtudes Menores y Ascenso al Salón de los Héroes (una Virtud Mayor); y ha sufrido dos Defectos Menores de Ordalía y dos Defectos Menores debidos al Crepúsculo."
+    },
+    {
+     "p": "Necesita un total de transformación de 66 (su nivel de Forma en Ascenso) + 3 x (1+1+3) (coste piramidal de las características negativas –1, –1, –2) + 5 x 2 (decrepitud 2) = 91."
+    },
+    {
+     "p": "Tiene 17 puntos de Virtud (10+4+3) y solo 14 de Defecto (10+2+2): sus Virtudes superan a sus Defectos, así que no hay efecto."
+    },
+    {
+     "p": "La transformación total requiere 91 puntos. Sus seguidores le conceden 75 – 66 = 9 puntos cada vez que tienen éxito en su ritual, así que harán falta 11 ceremonias rituales para perfeccionar su forma."
+    },
+    {
+     "c": "Ascensión"
+    },
+    {
+     "p": "El magus se convierte en un inmortal puro, perfeccionado e inmutable, divorciado y separado del mundo mundano. El nuevo espíritu puede verse en los cielos como una nova stella, o estrella nueva. Cuando asciende por primera vez, brilla intensamente para anunciar su presencia al mundo, pero con el tiempo su resplandor puede apagarse hasta reflejar su posición relativa entre los demás héroes. Se dice que los mayores héroes y dioses de la época de los mitos ascendieron formando constelaciones enteras, pero no han surgido constelaciones nuevas en los tiempos conocidos."
+    },
+    {
+     "caja": "Los familiares y el magus ascendido",
+     "p": [
+      "Si un magus tiene un familiar espiritual, este permanece automáticamente con él, sin que haga falta vis adicional para ello, pues ya es un espíritu libre.",
+      "En caso contrario, el familiar se enfrenta a una elección cuando su amo asciende: puede seguir en vida y perderlo, o unirse a él en la ascensión compartiendo la Ordalía del ritual, siempre que se gasten en el Ritual peones adicionales de vis bruto iguales a la Puntuación de Vínculo del Familiar/5 (redondeando hacia arriba). (El misterio lo permite; véase también el Apéndice A: Magi inmortales, Alcanzar la inmortalidad con un familiar.)",
+      "Los héroes ascendidos con espíritus familiares compañeros forman algunas de las célebres parejas heroicas del Salón de los Héroes."
+     ]
+    },
+    {
+     "p": "Estos espíritus ascendidos forman parte de los héroes del bestiario Daimónico: ahora es posible convocar al magus."
+    },
+    {
+     "p": "El talismán del magus, si tiene uno, pasa a formar parte de su ser inmortal, una fuente de poder de la que puede invocar efectos, igual que en vida. (Esto es así tanto si el talismán es un objeto normal como si es su espíritu o su cuerpo; véase el Capítulo 8: Magia de espíritus Hermética, Inscribir el Alma y encantamientos de Espíritu frente a Cuerpo.)"
+    },
+    {
+     "p": "El cuerpo mortal del magus queda atrás como una cáscara vacía e inútil. Los encantamientos que aún haya en el cuerpo se disipan y el espíritu ascendente consume el vis restante. El cuerpo sigue siendo una Conexión Arcana con el espíritu Daimon. La mayoría de los miembros del culto toman una pequeña porción, como un hueso, como reliquia para usarla al convocar a su líder Daimónico; pero a menudo destruyen la mayor parte del cuerpo para que no caiga en manos enemigas."
+    },
+    {
+     "c": "El magus Daimónico"
+    },
+    {
+     "p": "Como Daimon, un magus tiene el poder Daimónico de manifestar Aspectos en varios lugares a la vez (véase El Aspecto daimónico)."
+    },
+    {
+     "p": "El magus Daimónico es inmune al envejecimiento y a la Informidad. Tiene el beneficio inmortal de resistir y deshacer el cambio (véase el Apéndice A: Magi inmortales). Sin embargo, el magus Daimónico ha renunciado a todos los lazos terrenales, incluido el uso del laboratorio, y no puede usar los encantamientos de talismán del Apéndice A para estudiar y mejorar. Podría parecer que esto significa que el magus Daimon no puede aprender porque no puede cambiar, pero los jugadores no deben desesperar por sus personajes favoritos, pues los magi del culto que quedan atrás pueden realizar rituales para ayudar al espíritu, concediéndole más poderes y capacidades."
+    },
+    {
+     "caja": "Invocar el Pacto de (Daimon)",
+     "p": [
+      "El hechizo normal de convocación Daimónica es más un trato contractual de lo que parece a primera vista, pues el Daimon obtiene fuerza espiritual que puede usar para aprender, y a cambio un Daimon convocado presta un servicio acordado. Esto puede explicar por qué los Daimons suelen mostrarse bien dispuestos al ser convocados, a diferencia de otros seres convocados, que por lo general se toman a mal la convocación.",
+      "Un magus Daimónico que sea personaje jugador puede ser convocado mediante un hechizo de Invocar el Pacto ideado para su espíritu. Esto le proporciona los beneficios del pacto a cambio de prestar un servicio mágico, igual que un espíritu Daimon normal. Los jugadores pueden descubrir que representar en juego estos servicios proporciona a la compañía un tema de historia nuevo y distinto.",
+      "El Daimon obtiene un beneficio igual al nivel del hechizo de Invocación/5 (redondeando hacia arriba), que es lo mismo que el coste en vis del hechizo Ritual de Invocación. El espíritu obtiene el beneficio cuando el total de puntos de Invocación iguala su Poder y es llamado a aparecer."
+     ]
+    },
+    {
+     "p": "Un Daimon es un espíritu infatigable, sin niveles de Fatiga. (En esto se parece a un hada.) Las actividades mundanas que podrían cansar a un ser mortal no cansan a un Daimon. En las actividades mágicas que requieren gastar Fatiga, el Daimon gasta 5 de Poder por cada nivel de Fatiga que se gastaría normalmente. Esto incluye el lanzamiento de magia espontánea, los hechizos formulaicos en los que el Total de Lanzamiento está por debajo del nivel del hechizo, los hechizos Rituales y Virtudes como Estímulo Vital y Magia Espontánea Amplificada."
+    },
+    {
+     "p": "Si la pérdida de Poder en sustitución de la Fatiga deja a un Aspecto con Poder 0 o menos, este se desvanece y regresa al Daimon progenitor. (El hechizo tiene éxito o no según las reglas normales de pérdida de Fatiga; en la mayoría de los casos, se produce el efecto y luego el magus pierde Fatiga o Poder.)"
+    },
+    {
+     "c": "Aprender y mejorar como espíritu Daimónico"
+    },
+    {
+     "p": "Los Puntos de Daimon proporcionan a los cultos una forma de ayudar a crecer a sus espíritus predilectos. El jugador del espíritu Daimónico puede acumular Puntos de Daimon para su personaje y usarlos como se indica a continuación. Puede guardar y acumular puntos hasta que los necesite."
+    },
+    {
+     "p": "El hechizo de pacto Daimónico Invocar el Pacto de (Daimon) concede fuerza espiritual, expresada en términos de juego como:"
+    },
+    {
+     "f": "Puntos de Daimon = (nivel del hechizo) / 5"
+    },
+    {
+     "p": "Los Puntos de Daimon pueden gastarse así:"
+    },
+    {
+     "l": [
+      "Estudio: 1 Punto de Daimon puede usarse para «fijar» un punto de experiencia de estudio, de modo que no se pierda. Esto ocurre en una segunda estación, la siguiente a la estación de estudio. Si no se fijan, los puntos de estudio excedentes se pierden al final de la segunda estación.",
+      "1 Punto de Daimon puede usarse para «fijar»"
+     ]
+    },
+    {
+     "p": "una magnitud de un hechizo aprendido, de modo que no se pierda. Esto ocurre en una segunda estación, la siguiente a la estación en que se aprendió el hechizo. Si no se fija por completo, el hechizo se pierde al final de la segunda estación."
+    },
+    {
+     "l": [
+      "Aumentar el Poder: 5 Puntos de Daimon pueden usarse para aumentar en 1 punto la Puntuación de Poder.",
+      "Aumentar una Característica: 10 veces el coste de compra de personaje de una Característica aumenta una Característica en 1 punto. (Mejorar características negativas cuesta tantos puntos como dieron originalmente, así que aumentar una Rapidez de –3 a –2 cuesta (3 x 10), o 30 puntos.) No hay límite práctico a las características de los Daimons, salvo el entusiasmo de sus seguidores.",
+      "Aprender de otros espíritus: los Puntos de Daimon pueden negociarse e intercambiarse con espíritus Daimónicos aliados: normalmente un espíritu enseña a otro un hechizo o poder parecido a un hechizo a cambio de Puntos de Daimon. La mitad de los puntos se pierde en la transferencia, así que el maestro cobra (magnitud del hechizo) Puntos de Daimon, pero esto le cuesta al alumno el doble de (magnitud del hechizo). La enseñanza lleva una estación, se enseña como un hechizo, y el espíritu magus debe luego dedicar una segunda estación a «fijarlo» (como arriba). Está claro que los Daimons necesitan acumular los beneficios de varias convocaciones rituales antes de embarcarse en algunos de estos procesos."
+     ]
+    },
+    {
+     "p": "(Ten en cuenta que a los «dioses paganos» incorpóreos no se los suele encontrar estudiando pasando páginas de libros en las bibliotecas, ni afanándose sobre grimorios y cristalería en un laboratorio: otros asuntos ocupan su tiempo. Aprender mediante la práctica o la enseñanza de otros espíritus es el método normal, si es que algo así puede considerarse normal.)"
+    }
+   ]
+  },
+  {
+   "id": "e-synthemata",
+   "n": "Synthemata",
+   "pags": "86-88",
+   "pdf": 86,
+   "bloques": [
+    {
+     "h": "Synthemata Hermética — Virtud Mistérica Hermética Menor"
+    },
+    {
+     "p": "Son muchos los significados y poderes atribuidos al nombre de un ser. Los antiguos atribuían a cada ser o poder místico nombres, símbolos, signos y contraseñas especiales que llamaban synthemata. Los magi Herméticos con esta Virtud han aprendido a usar las synthemata como llave para arrollar la Resistencia Mágica. Todo ser con puntuación de Poder tiene synthemata."
+    },
+    {
+     "p": "Las synthemata son especialmente útiles para convocar Daimons, pues los hechizos de convocación de Daimons deben superar el Poder del espíritu para acumular puntos de atadura, pero además deben superar la Resistencia Mágica. Las synthemata permiten al magus hacerlo (aunque el Daimon le tendrá mala voluntad si lo hace)."
+    },
+    {
+     "p": "Una fórmula de synthemata es única para un ser y aumenta la Penetración de modo que el magus que tenga este hechizo puede infligir a su víctima el hechizo que desee. La víctima, por su parte, se da cuenta si el hechizo se lanza en su presencia, así que el mero hecho de lanzarlo sirve de palanca para exigir su cooperación."
+    },
+    {
+     "c": "Synthemata de (X)"
+    },
+    {
+     "p": "MuVi Gen A: Personal, D: Momentánea, O: Individuo, Mistérico. El hechizo es único para un ser con nombre, y el nivel del hechizo debe igualar o superar su Poder. El hechizo de synthemata afecta al lanzador de modo que suma el nivel de las synthemata al Total de Penetración de cualquier hechizo lanzado (o comenzado) inmediatamente después del hechizo de synthemata."
+    },
+    {
+     "p": "(Base: Poder del ser nombrado)"
+    },
+    {
+     "p": "La Duración Momentánea sirve para un hechizo lanzado inmediatamente después del de synthemata, pero los magi a menudo investigan un hechizo con Duración ampliada, que permite un lanzamiento posterior o varios lanzamientos."
+    },
+    {
+     "c": "Las Synthemata Perdurables de (X)"
+    },
+    {
+     "p": "MuVi Gen A: Personal, D: Diámetro, O: Individuo, Mistérico. El hechizo es único para un ser con nombre, y (nivel del hechizo – 5) debe igualar o superar su Poder. El hechizo de synthemata afecta al lanzador de modo que suma el (nivel – 5) de las synthemata al Total de Penetración de cualquier hechizo lanzado (o comenzado) después de las synthemata, hasta que termine el hechizo de synthemata."
+    },
+    {
+     "p": "Las synthemata de duración Diámetro son especialmente populares, pues pueden usarse varias veces sin concentración. Además, mientras el hechizo de synthemata está en efecto, el ser es consciente del hechizo y de su amenaza, y suele estar muy inclinado a negociar si el lanzador se lo permite."
+    },
+    {
+     "p": "(Base: Resistencia Mágica del ser nombrado, +1 Diámetro)"
+    },
+    {
+     "c": "Investigar synthemata"
+    },
+    {
+     "p": "Las synthemata son muy difíciles de investigar, y lo más fácil es aprenderlas de Textos de Laboratorio."
+    },
+    {
+     "p": "El nivel base del hechizo debe igualar o superar el Poder del ser objetivo; si un magus no conoce su Poder, debe adivinarlo. Además, el magus usa Conocimiento del (Reino) en lugar de Teoría Mágica en su Total de Laboratorio para esta investigación."
+    },
+    {
+     "f": "Total de Laboratorio = Muto + Vim + Inteligencia + Conocimiento del (Reino) + Aura + Bonificaciones"
+    },
+    {
+     "p": "Un magus puede usar factores de magia simpática para sumar al Total de Laboratorio. Calcula el «multiplicador» (como en ArM5, página 84) que darían la Conexión Arcana, el nombre secreto, el Horóscopo, etc., y suma ese valor como bonificación al Total de Laboratorio."
+    },
+    {
+     "p": "Por desgracia, muchos seres poderosos tienen medios para ocultar sus synthemata a los magi (lo que se conoce como ocultación del nombre), que se reflejan en un ajuste a la dificultad de diseño del hechizo (aunque no al nivel del hechizo que se produce). El magus idea el hechizo con normalidad, restando el nivel del hechizo y acumulando puntos hasta alcanzar el nivel del hechizo, momento en que este está completo. Sin embargo, la ocultación del nombre se resta de los puntos normales de cada estación:"
+    },
+    {
+     "f": "Puntos de hechizo acumulados = (Total de Laboratorio – Nivel del hechizo – Ocultación del nombre)"
+    },
+    {
+     "p": "El valor de la ocultación del nombre varía, pero si un espíritu oculta su nombre, la ocultación suele rondar (Poder/2) puntos."
+    },
+    {
+     "f": "Ocultación del nombre típica = (Poder / 2)"
+    },
+    {
+     "p": "Curiosamente, algunos seres tienen una ocultación del nombre negativa. Se rumorea que los demonios de rango medio y bajo hacen que sus nombres sean especialmente fáciles de descubrir, pues ordenarles actos abominables es exactamente lo que desean."
+    },
+    {
+     "p": "Cada estación, el magus acumula el total ajustado de puntos. Cuando crea tener puntos suficientes para haber completado el hechizo, puede probarlo. O puede seguir acumulando puntos hasta tener más confianza en que el hechizo funcionará: pocas cosas molestan más a un ser convocado que un intento fallido de infligirle synthemata (solo lo supera infligirle las synthemata verdaderas, pero entonces no tiene ningún poder sobre el lanzador). Ten en cuenta que un magus sabrá cuándo debería haber completado el hechizo si no hubiera ocultación."
+    },
+    {
+     "p": "El hechizo completado, cuando funciona, aumenta la Penetración del magus contra el ser objetivo nombrado en el nivel base del hechizo. Esto garantiza que incluso los hechizos de magia espontánea penetren la Resistencia Mágica del ser. Si el magus lanza las synthemata en presencia del ser, en la práctica le inflige un efecto de nivel 0 con plena Penetración que, al penetrar, le informa de que el magus posee sus synthemata."
+    },
+    {
+     "c": "Grimorios"
+    },
+    {
+     "p": "Está claro que el proceso de diseño del hechizo es largo e incierto. Por eso los magi conceden un gran valor a los grimorios (Textos de Laboratorio de hechizos de synthemata)."
+    },
+    {
+     "f": "Revelar synthemata"
+    },
+    {
+     "p": "La mayoría de los espíritus no conocen sus propias synthemata, por ignorancia o por elección. En consecuencia, un magus no puede esperar normalmente ordenar a un espíritu que revele sus propias synthemata. Sin embargo, los espíritus poderosos pueden tener espíritus a los que ellos mismos dan órdenes, y a menudo lo hacen porque conocen las synthemata de esos espíritus. Si un magus logra dar órdenes a un espíritu poderoso, este podría revelar una o varias de esas synthemata."
+    },
+    {
+     "p": "Si un espíritu revela synthemata a un magus, este puede ignorar la ocultación del nombre al investigar esas synthemata en el laboratorio, lo que hace el proceso mucho más rápido y elimina la incertidumbre."
+    },
+    {
+     "p": "Como guía, supón que un espíritu poderoso puede conocer las synthemata de otros espíritus cuyas Puntuaciones de Poder sumadas no superen su propio Poder, y ninguno individualmente por encima de su propio Poder/2. Los espíritus especialmente poderosos conocen las synthemata de espíritus que a su vez conocen las de espíritus menores."
+    },
+    {
+     "h": "Magia Synthemata — Capacidad Mistérica Sobrenatural Mayor"
+    },
+    {
+     "p": "Este es un método no Hermético, predecesor de la investigación de la Synthemata Hermética, pero todavía de considerable valor para los magi Herméticos. El método Hermético es lento, pero muy poderoso, mientras que el no Hermético es mucho más débil, pero puede permitir a un magus intuir las synthemata de un vistazo."
+    },
+    {
+     "p": "La Virtud usa las Habilidades de Conocimiento del (Reino)."
+    },
+    {
+     "c": "Intuir synthemata"
+    },
+    {
+     "p": "Si el magus está en presencia de un ser o espíritu con Puntuación de Poder, incluso una breve interacción con el ser puede permitirle intuir las synthemata. Si el ser carece de Puntuación de Poder, el magus no puede usar este talento contra él. Intuye las synthemata si tiene éxito en una tirada de Percepción + Conocimiento del (Reino) contra un Factor de Dificultad del Poder del ser + la ocultación del nombre. Para intuir synthemata, tanto la tirada del magus como el Factor de Dificultad se ajustan según el aura local:"
+    },
+    {
+     "f": "Dado de estrés + Percepción + Conocimiento del (Reino) + Modificador de aura del magus contra Poder + Modificador de aura del espíritu + Ocultación del nombre"
+    },
+    {
+     "p": "Si el magus falla esta tirada, no puede intuir las synthemata del espíritu. No puede volver a intentarlo hasta que mejoren sus capacidades, es decir, hasta que su (Per + Conocimiento del (Reino) + cualquier bonificación por Virtudes) suba a una puntuación mayor."
+    },
+    {
+     "p": "Si pifias la tirada, el espíritu se da cuenta de inmediato de su intento, y es probable que se muestre hostil. Si sacas más de un cero en la tirada de pifia, el magus crea sin querer un canal temporal hacia el espíritu, que este puede usar para eludir la Resistencia Mágica del magus."
+    },
+    {
+     "p": "Si el magus tiene éxito, ha deducido unas synthemata mágicas. No puede enseñar estas synthemata intuidas: son un vínculo único entre él, su magia y el ser al que pertenecen las synthemata."
+    },
+    {
+     "p": "Aprender las synthemata concede al magus (y solo al magus) acceso a una directriz de Muto Vim para aumentar la Puntuación de Lanzamiento contra el ser nombrado:"
+    },
+    {
+     "p": "Muto Vim General: suma el nivel del hechizo a la Puntuación de Lanzamiento del lanzador en los hechizos lanzados mientras dure este. La duración Momentánea basta para afectar a los hechizos lanzados en el asalto siguiente."
+    },
+    {
+     "p": "El magus puede lanzar las synthemata como hechizo espontáneo o inventar un hechizo formulaico. A diferencia de la Synthemata Hermética, no hay requisitos especiales de laboratorio: no hay nivel mínimo, se usa Teoría Mágica (no Conocimiento del Reino) y se ignora la ocultación del nombre (pues ya conoce el nombre). Los Textos de Laboratorio de un hechizo así no sirven a otros: encarnan el vínculo personal y único que el magus adquirió antes."
+    },
+    {
+     "c": "La Synthemata del Señor de los Efugios (Nombre del Espíritu)"
+    },
+    {
+     "p": "MuVi Gen A: Personal, D: Diámetro, O: Individuo. El hechizo suma su (nivel–5) a la Puntuación de Lanzamiento del lanzador contra el ser nombrado durante dos minutos."
+    },
+    {
+     "p": "(Directriz única, +1 Diámetro)"
+    },
+    {
+     "c": "Investigar synthemata"
+    },
+    {
+     "p": "Un magus también puede intentar investigar las synthemata de un ser con el que se haya encontrado antes en persona. Puede hacerlo aunque no lograse intuir sus synthemata."
+    },
+    {
+     "p": "Mediante el ayuno y la invocación, a lo largo de una estación entera, el magus intenta investigar las synthemata. Aprende las synthemata si tiene éxito en una tirada de Percepción + Conocimiento del (Reino) + modificador de aura contra un Factor de Dificultad del Poder del ser + la ocultación del nombre (sin modificador de aura):"
+    },
+    {
+     "f": "Dado de estrés + Percepción + Conocimiento del (Reino) + Modificador de aura + Bonificaciones contra Poder + Ocultación del nombre"
+    },
+    {
+     "p": "Si el magus tiene una conexión simpática o Arcana con el ser, puede usarla de forma similar a quienes tienen synthemata Hermética: calcula el «multiplicador» como en ArM5, página 84, y suma la puntuación como bonificación a la tirada de investigación de synthemata."
+    },
+    {
+     "p": "Fallar esta tirada no impide intentos futuros. Pifiarla puede atraer igualmente la atención del ser, pero con suerte la Égida del hogar de la alianza podrá mantener a raya al espíritu ofendido."
+    }
+   ]
+  },
+  {
+   "id": "e-talisman",
+   "n": "El Gran Talismán",
+   "pags": "89-90",
+   "pdf": 89,
+   "bloques": [
+    {
+     "h": "El Gran Talismán"
+    },
+    {
+     "p": "Muchos cultos enseñan a los magi a mejorar sus talismanes. Este saber no está ligado a ninguna Escuela Mistérica concreta. Un talismán es un objeto intensamente personal, y los Caballeros de la Piedra Sagrada (véase el Capítulo 14) a menudo eligen como talismán personal un escudo con carga heráldica. Otras tradiciones también pueden tener un estilo uniforme de talismán."
+    },
+    {
+     "p": "La magia del siglo XIII está llena de dispositivos encantados, amuletos y, en quizá el caso más famoso de todos, la Cabeza de Bronce, construida por el erudito teólogo Alberto Magno y que, según rumores posteriores, destrozó su discípulo Tomás de Aquino, quien llegó a ser el mayor teólogo de la Iglesia medieval."
+    },
+    {
+     "p": "El término «talismán» se usa a menudo para referirse a una pequeña imagen o amuleto que se lleva encima y que se cree que invoca poderes mágicos, pero la Orden usa el término en el sentido de los magos árabes que fabrican objetos que son expresiones de un poder o fuerza mágicos. Un talismán personal así es una expresión directa del Don individual del magus; un reflejo íntimo del núcleo mágico de su ser."
+    },
+    {
+     "p": "Las bonificaciones de sintonización ilustran otro tema importante de la magia medieval. Tales bonificaciones se basan en propiedades intrínsecas de los materiales usados para fabricar el talismán, que están ocultas. Una propiedad oculta de un objeto es aquella que no puede explicarse por la complexio, o composición elemental, del objeto, pero que no por ello es menos real, como la capacidad del plomo para crear barreras eficaces, o la de los cristales para influir en el agua."
+    },
+    {
+     "caja": "El talismán corriente",
+     "p": [
+      "Cuando una maga crea su primer talismán, debe tomar un objeto que ella misma haya preparado para el encantamiento (ArM5, página 97) y luego sintonizarlo como talismán. Una vez sintonizado, puede aumentar los espacios de encantamiento, y cada vez que lo reabre para encantarlo o le imbuye un efecto puede además abrir el talismán a una sintonización mágica basada en las Bonificaciones por Forma y Material disponibles en el objeto (ArM5, página 98).",
+      "Aunque una maga puede sintonizar un objeto con efectos imbuidos (imbuidos por ella misma), no puede añadir componentes a un dispositivo ya existente, ni siquiera a un talismán. Para permitir el máximo de sintonizaciones del talismán, debería crear y abrir un objeto compuesto con tantos componentes como permita su puntuación en Teoría Mágica. Un objeto compuesto puede prepararse con la suma de los peones de vis de cada componente, o con el vis que requiera el componente individual más caro. Los magi tienen un límite estacional de laboratorio para manejar peones de vis igual al doble de su puntuación en Teoría Mágica, así que la mayoría abrirá su talismán con la opción del «componente individual más caro».",
+      "Ejemplo: Dolorosa desea hacer un talismán en forma de bastón. Tiene Teoría Mágica 6, así que puede usar 12 peones de vis y abrir un bastón con cinco componentes adicionales. Elige un bastón de madera con contera de hierro, con un cristal de cuarzo sujeto en lo alto, engastado con una amatista y un ágata, y con una moneda de oro que representa una corona. Las piedras requieren 12 peones de vis cada una, la moneda 10, el bastón 8 y la contera de hierro 5; el coste de componente individual más alto es el de una de las piedras semipreciosas, o 12 peones, que Dolorosa puede costear justo. Su talismán tiene 11 Bonificaciones por Material y 10 Bonificaciones por Forma que puede sintonizar en estaciones posteriores."
+     ]
+    },
+    {
+     "h": "Gran Talismán — Virtud Mistérica Hermética Menor"
+    },
+    {
+     "p": "Un magus con un gran talismán sintoniza las Bonificaciones por Forma y Material de su talismán con más facilidad que otros, y puede añadir componentes adicionales a un talismán ya existente."
+    },
+    {
+     "p": "Un magus con un gran talismán está mucho más unido a su talismán que otros magi; tanto que, con solo usar su talismán en la vida mágica cotidiana, puede abrir una bonificación de sintonización a lo largo de una estación, como si estuviera trabajando en su talismán, incluso cuando no hace ningún trabajo en el talismán en el laboratorio o trabaja en otras tareas. Aun así, solo puede abrir una sintonización por estación, incluso si reabre su talismán o invierte en él un efecto."
+    },
+    {
+     "p": "Cuando un magus reabre su gran talismán para aumentar los espacios de encantamiento, también puede incorporarle uno o más componentes nuevos, aunque el número total de componentes sigue limitado por su puntuación en Teoría Mágica. El método para incorporar componentes nuevos a un gran talismán forma parte del proceso de encantamiento (similar al de los magi Verditius que forjan objetos a partir de materias primas), y no requiere tirada de Manufactura. La sintonización abierta en la estación puede elegirse entre las Bonificaciones por Forma y Material del talismán existente o de los componentes nuevos."
+    },
+    {
+     "caja": "Inscribir el Alma y las Virtudes de talismán",
+     "p": [
+      "Un magus con Inscribir el Alma (véase el Capítulo 8: Magia de espíritus, Inscribir el Alma) y Gran Talismán puede abrir sintonizaciones mágicas en su cuerpo o espíritu mientras realiza otras actividades. Sin embargo, para incorporar componentes a su cuerpo debe usar los métodos de la Fusión con la sustancia, incluso con Gran Talismán.",
+      "Un magus puede usar Inscribir el Alma (en lugar de Gran Talismán) como requisito previo para Iniciarse en la Virtud Consumar Talismán."
+     ]
+    },
+    {
+     "h": "Consumar Talismán — Virtud Mistérica Hermética Mayor"
+    },
+    {
+     "p": "El magus puede encantar en su talismán efectos de Muto Vim, con Alcance Personal, y puede usarlos sobre sí mismo cuando lanza hechizos formulaicos."
+    },
+    {
+     "p": "Además, puede encantar Nombres de Poder (véase el Capítulo 9) en su talismán y hacer que el dispositivo los invoque por él mientras lanza hechizos, incluso espontáneos. Cuando invoca Nombres de Poder, sigue limitado a una bonificación máxima igual a su Teoría Mágica, pero no necesita gastar tiempo adicional en invocar los nombres. Sí necesita pronunciar los Nombres en voz alta y firme, como activador obligatorio del efecto de Nombre de Poder, pero esto puede incorporarse al lanzamiento del hechizo, aunque no permite el lanzamiento silencioso ni discreto. La magia del dispositivo lleva la palabra hablada a la atención de los poderes."
+    },
+    {
+     "p": "Esta es una de las poquísimas formas de eludir la limitación de que los efectos de Muto Vim de un dispositivo solo pueden afectar a otros efectos del mismo dispositivo: el talismán consumado puede afectar al lanzamiento de hechizos del magus."
+    },
+    {
+     "p": "El efecto secundario es que el magus debe poner tanto de sí mismo en su talismán que adquiere el Defecto Circunstancia Perjudicial (cuando no toca el talismán) (los totales mágicos se reducen a la mitad)."
+    },
+    {
+     "p": "Esto cuenta como una Ordalía Menor para Iniciarse en Consumar Talismán. Si ya tiene una Circunstancia Perjudicial similar, puede someterse aún más y sufrir en su lugar el Defecto de Ordalía Mayor Condición Necesaria: debe empuñar el talismán (o su magia falla)."
+    },
+    {
+     "p": "Adquirir este Defecto nuevo cuenta como Ordalía previa para las Iniciaciones posteriores."
+    },
+    {
+     "p": "Si ya tiene su talismán como Condición Necesaria o Restricción, puede contarlo igualmente como Ordalía para esta Iniciación y no necesita otro Defecto. Si ya tiene estos Defectos, obtiene la bonificación del Guion de Iniciación por una Ordalía, pero esta no pasará a ser una Ordalía previa para las Iniciaciones posteriores."
+    }
+   ]
+  },
+  {
+   "id": "e-numerologia",
+   "n": "Numerología",
+   "pags": "91-93",
+   "pdf": 91,
+   "bloques": [
+    {
+     "h": "Magia aritmética"
+    },
+    {
+     "p": "Desde la época de Pitágoras en adelante, la magia de los números ha fascinado a los hombres. En este capítulo se desvelan los secretos de la Aritmética Hermética, la aplicación mágica por parte de los eruditos Herméticos de los principios de Euclides que conforman la Geometría Hermética, y las poderosas maravillas de la Arquitectura Hermética, que permiten erigir grandes estructuras mágicas. En el siglo XIII hay una fascinación por los cuadrados mágicos de números, y la influencia de sistemas numerológicos judíos como la guematría dio lugar a varias variantes gentiles. Sin embargo, los avances más destacados de este siglo en estos campos no fueron Herméticos, sino la obra de arquitectos que, con herramientas sencillas y no mágicas, crearon las grandes catedrales góticas, obras maestras del Dominio."
+    },
+    {
+     "p": "Los números fascinan a muchos magi, y las intuiciones sobre el misterio de los números llevan a la Adivinación (Numerología). Los números forman también la base de muchos acertijos, códigos y cifras: no son Misterios, ¡solo resultan misteriosos para quienes no tienen la clave!"
+    },
+    {
+     "p": "Artes Liberales (aritmética), a menudo abreviada como Aritmética, es una Habilidad clave para la Numerología mágica; Artes Liberales (geometría), para la Geometría y la Arquitectura."
+    },
+    {
+     "h": "Numerología Hermética — Virtud Mistérica Menor"
+    },
+    {
+     "p": "En la Numerología, el magus ve correspondencias entre el número y la forma de los elementos de todas las cosas, incluso de las que parecen no tener relación. Estas correspondencias se rigen por la comprensión que el magus tiene de la Aritmética, es decir, Artes Liberales (aritmética)."
+    },
+    {
+     "p": "La Numerología Hermética permite al magus idear pequeñas fórmulas parecidas a hechizos llamadas Memorismos, y encantar un Libro de Numerología para ganar una bonificación por libro. Los Memorismos son ejercicios mentales, se lanzan sin tirada de dado y se benefician como si el magus tuviera las capacidades especiales de Dominio de Lanzamiento Discreto y Lanzamiento Silencioso. La bonificación del Libro de Numerología se suma a la Numerología y a la Geometría Hermética y la Arquitectura Hermética."
+    },
+    {
+     "p": "La Numerología Hermética es además una Virtud que es requisito previo para la Adivinación (Numerología) (véase el Capítulo 7: Adivinación y augurio)."
+    },
+    {
+     "c": "El Libro de Numerología"
+    },
+    {
+     "p": "El Numerólogo extrae gran significado de los patrones de palabras y letras de los textos. Lograrlo requiere mucho estudio, y las tradiciones de magia de los setos promueven muchas interpretaciones (por ejemplo, la guematría en Reinos de Poder: El Divino). Los magi Herméticos buscan incorporar textos a su magia de muchas maneras."
+    },
+    {
+     "p": "El Numerólogo debe elegir una gran obra como base de su estudio: muchos magi eligen la Biblia o De Theoria Magica de Bonisagus (la Autoridad de Teoría Mágica). Para ayudar a su magia, el Numerólogo puede encantar su libro y sintonizarlo con la magia numerológica, y obtener una bonificación por libro."
+    },
+    {
+     "p": "Como se detalla más abajo, el magus puede crear un Libro de Numerología menor, con una bonificación por libro de +4, o un Libro de Numerología mayor, con una bonificación por libro doble de +8. La bonificación por libro está limitada por la puntuación del magus en Artes Liberales (aritmética)."
+    },
+    {
+     "f": "Libro de Numerología menor abierto con 8 peones de vis"
+    },
+    {
+     "f": "La bonificación del libro menor es +4"
+    },
+    {
+     "f": "Libro de Numerología mayor abierto con 16 peones de vis"
+    },
+    {
+     "f": "La bonificación del libro mayor es +8"
+    },
+    {
+     "p": "Consultar el Libro de Numerología proporciona una bonificación a las actividades numerológicas:"
+    },
+    {
+     "l": [
+      "Si el magus realiza Adivinación (Numerología) (véase el Capítulo 7: Adivinación y augurio) y consulta el libro como parte de la Adivinación Ceremonial, suma la bonificación por libro como bonificación ceremonial.",
+      "Si se consulta el libro mientras se trabaja en el laboratorio, la bonificación por libro puede sumarse a los Totales de Laboratorio de Numerología, incluidos los Memorismos, y a los Totales de Laboratorio de Geometría Hermética y Arquitectura Hermética.",
+      "Si se consulta el libro antes de invocar un Memorismo (empleando un asalto adicional en mirar el libro), la bonificación por libro se suma a la Puntuación de Lanzamiento del Memorismo. La bonificación se basa en el principio numerológico de la intuición en los números: abrir el libro, en apariencia al azar, e inspeccionar las relaciones entre las palabras de las páginas abiertas proporciona una conexión con los números (y los objetos) del entorno. La sintonización mágica del Libro de Numerología ayuda al magus a abrirlo rápidamente por páginas significativas, casi como si el libro se abriera solo para él."
+     ]
+    },
+    {
+     "p": "Muchos Numerólogos sintonizan además el libro como su talismán. (Como talismán, el libro puede reabrirse para encantarlo, lo que permite al magus mejorar un Libro Menor a Libro Mayor.)"
+    },
+    {
+     "p": "Consultar el libro aconseja y ayuda al magus, siempre que el Numerólogo consulte sus páginas en busca de intuiciones durante toda la actividad (lanzamiento de Memorismos o trabajo de laboratorio). Consultar el libro al lanzar Memorismos requiere un asalto adicional de tiempo de lanzamiento para elegir y examinar páginas del libro, y el magus debe llevar el libro consigo. El magus puede crear más de un libro encantado, pero solo se beneficia de la consulta de un libro a la vez."
+    },
+    {
+     "p": "El Libro de Numerología puede investirse también con efectos encantados normales. En este caso, las Bonificaciones por Forma y Material para el encantamiento se aplican por separado de las bonificaciones numerológicas, y pueden combinarse si procede."
+    },
+    {
+     "p": "Si el magus conoce la Adivinación Hermética (Numerología), es posible investir además el Libro de Numerología con el Encantamiento del Instrumento de escrutinio. El Numerólogo que realice Adivinación Ceremonial obtiene entonces tanto una bonificación Ceremonial como una bonificación Mágica; véase el Capítulo 7: Adivinación y augurio — Adivinación Ceremonial)."
+    },
+    {
+     "c": "Memorismos"
+    },
+    {
+     "p": "Estudiando aritmética y preparando fórmulas que se memorizan «de memoria», la maga puede inventar pequeños hechizos llamados Memorismos."
+    },
+    {
+     "p": "Los Memorismos actúan de forma similar al lanzamiento espontáneo de hechizos sin Fatiga (en el que el Total de Lanzamiento = Puntuación de Lanzamiento/5), y no se tira ningún dado para invocar Memorismos. Los Memorismos son más poderosos que la magia espontánea sin Fatiga (Total de Lanzamiento = Puntuación de Lanzamiento/2), pero están limitados a niveles similares (Total de Laboratorio/5)."
+    },
+    {
+     "p": "Como fórmula aritmética, un Memorismo es en gran medida un ejercicio mental y se beneficia como si la maga tuviera para él las capacidades especiales de Dominio de Lanzamiento Discreto y Lanzamiento Silencioso. Como es una actividad numerológica, la maga obtiene una bonificación por libro si tiene un Libro de Numerología que consultar antes de invocar un Memorismo."
+    },
+    {
+     "p": "Además de cualquier bonificación por libro, la maga obtiene una bonificación a su Total de Laboratorio de Memorismos igual a Artes Liberales (aritmética), limitada por la Teoría Mágica."
+    },
+    {
+     "f": "Total de Laboratorio de Memorismo = Técnica + Forma + Inteligencia + Teoría Mágica + Aritmética + Bonificación por libro + Modificador de aura"
+    },
+    {
+     "p": "El diseño de un Memorismo tiene un nivel limitado al Total de Laboratorio de Memorismo de la maga/5 (redondeando hacia arriba),"
+    },
+    {
+     "f": "Nivel máximo de Memorismo = (Total de Laboratorio de Memorismo) / 5"
+    },
+    {
+     "p": "y puede invocarse sin tirada de dado ni fatiga para producir el efecto sobrenatural especificado:"
+    },
+    {
+     "f": "Puntuación de Lanzamiento del Memorismo = Vitalidad + Técnica + Forma + Aritmética + Bonificación por libro + Modificador de aura"
+    },
+    {
+     "f": "Total de Lanzamiento del Memorismo = Puntuación de Lanzamiento / 2, redondeando hacia arriba."
+    },
+    {
+     "caja": "Libros mágicos",
+     "p": [
+      "Un libro medieval normal tiene tapas de madera (que a su vez suelen ir forradas de cuero) y páginas de pergamino o vitela (cuero). Un libro medieval medio es de tamaño «grande» a efectos de encantamiento (más o menos el tamaño de un escudo). Abrir solo el pergamino o solo las tapas de madera cuesta 8 peones de vis (y requiere Teoría Mágica 4). También es posible abrir el libro entero como dispositivo compuesto, incluyendo tanto las tablas de madera de la cubierta como las páginas de pergamino, lo que requiere 16 peones de vis (y Teoría Mágica 8).",
+      "Ambos métodos de apertura proporcionan la Bonificación por Forma de «libro»; abrir el pergamino proporciona una Bonificación por Material de pergamino (también cuero o piel animal), mientras que abrir las tapas proporciona una Bonificación por Material de madera. (También es posible incluir gemas y encuadernación de metal, para hacer un dispositivo compuesto especialmente grande, si el magus puede manejar los requisitos de vis.) (Véase también el Capítulo 10: El Gran Talismán, para más formas de mejorar un dispositivo sintonizado como talismán.)",
+      "Nuevas Bonificaciones por Forma y Material: Libro: +2 Intellego, +3 Adivinación, +4 Numerología",
+      "Si invierte efectos numerológicos en un Libro de Numerología menor o mayor, el magus puede beneficiarse tanto de la Bonificación por Forma y Material como de la bonificación especial del Libro de Numerología."
+     ]
+    },
+    {
+     "caja": "Crear el Libro de Numerología",
+     "p": [
+      "Si un magus conoce la Numerología Hermética y abre el texto que ha elegido como libro encantado, puede sintonizarlo como Libro de Numerología al mismo tiempo que lo abre. El proceso de sintonización es relativamente breve y sencillo, y añade al trabajo de laboratorio solo una distracción de siete días. Solo el magus que abrió y sintonizó el libro puede obtener la bonificación por libro. La bonificación por libro está limitada por la puntuación del magus en Artes Liberales (aritmética).",
+      "El Libro de Numerología menor se crea abriendo las páginas de pergamino: cuesta 8 peones abrir el pergamino para encantarlo (y requiere Teoría Mágica 4). El Libro de Numerología menor proporciona una bonificación por libro de +4.",
+      "El Libro de Numerología mayor se crea abriendo el libro entero como dispositivo compuesto, incluidas las tablas de madera de la cubierta, lo que requiere 16 peones de vis (y Teoría Mágica 8); véase ArM5, página 97. El Libro de Numerología mayor proporciona una bonificación por libro doble de +8."
+     ]
+    },
+    {
+     "p": "La Penetración se calcula como para cualquier otro hechizo:"
+    },
+    {
+     "f": "Total de Penetración = Total de Lanzamiento – Nivel del hechizo + Bonificación de Penetración"
+    },
+    {
+     "p": "Si el Total de Lanzamiento iguala o supera el nivel del Memorismo, el Memorismo se invoca. De lo contrario no hay efecto."
+    },
+    {
+     "p": "Los Memorismos se inventan mediante el proceso habitual de diseño de hechizos, acumulando puntos (Total de Laboratorio – nivel del hechizo) hasta superar el nivel del hechizo. Dado el bajo nivel de los Memorismos, esto se expresa más fácilmente como que un Memorismo queda inventado si se le asignan puntos de Total de Laboratorio iguales al doble de su nivel. Si la maga tiene un Texto de Laboratorio de un Memorismo, lo inventa si asigna puntos de Total de Laboratorio iguales al nivel del Memorismo. Dado el bajo nivel de los Memorismos, la maga puede esperar inventar varios Memorismos (de la misma Técnica y Forma) en una sola estación."
+    },
+    {
+     "p": "Cuando una maga inventa un Memorismo, puede escribir un Texto de Laboratorio de él, pero solo alguien con Numerología Hermética puede aprovecharlo, y solo como Memorismo."
+    },
+    {
+     "p": "Ejemplo: Numera tiene un Total de Laboratorio de Memorismo Creo Ignem de Inteligencia +3 + Creo 14 + Ignem 12 + Teoría Mágica 6 + Aritmética 6 + bonificación de libro menor 4 + aura del laboratorio 5 = 50. Puede idear Memorismos de un nivel máximo de (50/5) = 10. Puede inventar dos Memorismos de nivel 10 (20 puntos cada uno) y uno de nivel 5 (10 puntos). Si tuviera Textos de Laboratorio de algunos Memorismos, podría usar hasta cinco Textos de Laboratorio de Memorismos de nivel 10 en una estación (10 puntos de Laboratorio cada uno a partir de un Texto de Laboratorio). Podría mezclar la invención de Memorismos nuevos con la de Memorismos a partir de Textos de Laboratorio."
+    },
+    {
+     "p": "Ejemplo: Numera tiene un Texto de Laboratorio de un Memorismo para prender materia inflamable (CrIg 10, Voz, Momentáneo, Individuo: NG 4 +2 Voz), otro Texto de Laboratorio de un Memorismo para crear luz diurna (CrIg 10, Toque, Concentración, Individuo: NG 4 +1 Toque, +1 Concentración) y uno para mantener caliente a una persona (CrIg 5, Toque, Sol, Individuo: NG 2 +1 Toque, +2 Sol)."
+    },
+    {
+     "p": "Quiere inventar un Memorismo nuevo para poner un objeto al rojo vivo (CrIg 10, Toque, Momentáneo, Individuo: CrIg 5 +1 Toque). Son 10 + 10 + 5 + (2x10) = 45 niveles, que puede alcanzar en una sola estación."
+    },
+    {
+     "p": "Más tarde, merodeando a oscuras alrededor de una iglesia, desea una luz y piensa en lanzar su Memorismo de luz diurna: su Puntuación de Lanzamiento es Vitalidad +1 + Creo 14 + Ignem 12 + Aritmética 6 + aura (–3 x 4) =21. Puntuación de Lanzamiento/2 =11, que basta para que el Memorismo funcione. Se detiene a considerar el tamaño y la forma de la iglesia, el número de sus compañeros y el equipo de ella y de ellos, e invoca su fórmula: una luz brilla en su mano. (Si hubiera traído consigo su libro (grande y pesado), podría emplear un asalto adicional en mirar el libro y sumar la bonificación por libro a su Puntuación de Lanzamiento.)"
+    },
+    {
+     "p": "Si probara con magia espontánea en lugar de Memorismos, su Total de Lanzamiento sin Fatiga en la iglesia sería (Vitalidad +1 + Creo 14 + Ignem 12 + aura [–3 x 4]) / 5 = 3; su total de hechizo espontáneo con Fatiga sería (15 + dado de estrés) / 2, que da de media 11, pero le exige hablar con voz firme, la fatiga y le hace arriesgar cuatro dados de pifia adicionales. Numera se alegra de haber preparado sus Memorismos."
+    },
+    {
+     "p": "Es posible Dominar los Memorismos y beneficiarse de otras capacidades especiales, y sumar el nivel de Dominio a la Puntuación de Lanzamiento, pero pocos magi se toman la molestia. (Las ventajas del ejercicio mental no proporcionan niveles reales de Dominio de Hechizos.)"
+    },
+    {
+     "c": "Hechizos de los Numerólogos"
+    },
+    {
+     "p": "A los Numerólogos les interesan mucho los números y les gusta contar cosas. Los siguientes hechizos no requieren Numerología: de hecho, se ha visto a Numerólogos tratando de interesar en ellos a otros magi."
+    },
+    {
+     "p": "Los hechizos de Intellego sí necesitan penetrar la Resistencia Mágica, y los hechizos de recuento pasan por alto a quienes resisten el hechizo. Contar magi es técnicamente el crimen mayor de «espiar a tus sodales mediante magia», pero nadie ha insistido todavía en la cuestión."
+    },
+    {
+     "c": "Numerar el rebaño"
+    },
+    {
+     "p": "InAn 20 A: Personal, D: Momentáneo, O: Vista. El Numerólogo sabe al instante el número de animales que puede ver, y cuántos hay de cada clase."
+    },
+    {
+     "p": "Se considera que el patrón de tales números es mucho más significativo que los detalles de las cifras. Los Numerólogos suelen usar este hechizo junto con el Augurio Casual (Numerología) para interpretar los números."
+    },
+    {
+     "p": "(Base 4, +4 sentido de la Vista)"
+    },
+    {
+     "c": "El significado del grupo"
+    },
+    {
+     "p": "InCo 10 A: Voz, D: Momentáneo, O: Grupo. El Numerólogo adivina al instante el número de personas de un grupo. El hechizo admite cualquier restricción dentro de los parámetros que definen un Objetivo Grupo estándar; por ejemplo: «¿Cuántos hombres cojos de una pierna hay en la multitud?»"
+    },
+    {
+     "p": "Los Numerólogos afirman poder obtener revelaciones de tales números."
+    },
+    {
+     "p": "(Base 2, +2 Voz, +2 Grupo)"
+    },
+    {
+     "c": "Numerar la hueste"
+    },
+    {
+     "p": "InCo 15 A: Personal, D: Momentáneo, O: Vista. El Numerólogo conoce el número de personas que puede ver, y puede distinguirlas por su aspecto: hombres y mujeres, viejos o jóvenes (en apariencia), etcétera."
+    },
+    {
+     "p": "(Base 3, +4 sentido de la Vista)"
+    },
+    {
+     "caja": "Nuevas guías de hechizos",
+     "p": [
+      "Intellego (Forma) Nivel 2: contar el número de individuos del Objetivo del hechizo (una propiedad visible que se determina con solo mirar el objetivo).",
+      "Nivel 3: contar el número de individuos del Objetivo del hechizo, divididos en categorías aparentes.",
+      "Nivel 4: clasificar en categorías a los individuos del Objetivo del hechizo y contarlos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-geometria",
+   "n": "Geometría",
+   "pags": "93-97",
+   "pdf": 93,
+   "bloques": [
+    {
+     "h": "Geometría Hermética — Virtud Mistérica Menor"
+    },
+    {
+     "p": "Los antiguos, en la persona del filósofo y hechicero Euclides, dejaron por escrito principios de la geometría que forman el fundamento o base a partir del cual los magi estudian la materia. Los cinco postulados de especial importancia son:"
+    },
+    {
+     "l": [
+      "que se puede trazar una línea recta desde cualquier punto hasta cualquier otro punto (por tanto, todos los puntos están unidos),",
+      "que una línea recta se puede prolongar hasta cualquier longitud (y, por tanto, las líneas son vínculos sin límite entre puntos),",
+      "que, dado cualquier punto como centro, se puede inscribir un círculo de cualquier radio (y, por tanto, hay simpatía entre puntos y círculos),",
+      "que dos ángulos rectos cualesquiera son iguales (y, siendo iguales, están conectados simpáticamente),",
+      "que, dada una línea y un punto que no está en la línea, hay exactamente una línea que pasa por el punto dado y no corta a la primera (y, por tanto, esta segunda línea es especial y está conectada con la primera). Estos postulados proporcionan magia simpática por medio de la Geometría."
+     ]
+    },
+    {
+     "p": "Los cálculos dentro de este Misterio usan Artes Liberales (geometría)."
+    },
+    {
+     "p": "La Geometría Hermética concede los siguientes beneficios."
+    },
+    {
+     "c": "Bonificación para círculos, anillos y líneas"
+    },
+    {
+     "p": "Al lanzar cualquier hechizo que implique trazar un círculo o una línea, incluidos los hechizos estándar de Círculo y Anillo, y las nuevas formas de Línea y Círculo de la Geometría Hermética, el magus obtiene una bonificación de +3 a su Puntuación de Lanzamiento."
+    },
+    {
+     "c": "Figuras ceremoniales"
+    },
+    {
+     "p": "Al lanzar cualquier hechizo que implique una figura geométrica regular —círculo o línea, pero también objetivos de Habitación y Estructura de forma regular—, el magus puede usar el Lanzamiento Ceremonial (incluso con hechizos formulaicos) e incluir complejas correspondencias geométricas y numerológicas para obtener una bonificación de +3 a la Puntuación de Lanzamiento (acumulable con la bonificación por figuras circulares o lineales, si procede). Una habitación tiene forma geométrica regular si, por ejemplo, tiene forma circular o rectangular (en ángulo recto); una estructura es regular si sus habitaciones son regulares y se agrupan en una forma regular: una catedral es regular, pero la mayoría de las granjas no lo son."
+    },
+    {
+     "p": "No se requiere tiempo adicional además de los 15 minutos por magnitud de hechizo del Lanzamiento Ceremonial. Sin embargo, el magus debe poder dibujar y trazar símbolos en una superficie despejada y lisa de al menos dos pasos de ancho, e inscribir formas geométricas de acuerdo con los números. Para hechizos de hasta sexta magnitud, se inscriben las formas de círculo (1, 2), triángulo (3), cuadrado (4), pentágono (5) y hexágono (6), junto con números y fórmulas en los vértices y el centro de las formas inscritas."
+    },
+    {
+     "p": "Para hechizos de mayor magnitud, el magus necesita componentes adicionales, uno por cada magnitud adicional. Los componentes típicos son:"
+    },
+    {
+     "l": [
+      "velas",
+      "incienso",
+      "polvos (minerales, metales) espolvoreados a lo largo de las líneas de la figura",
+      "agua purificada rociada a lo largo de las líneas de la figura",
+      "aceites rociados a lo largo de las líneas de la figura. Se anima al jugador del magus a ser ingenioso al preparar su lista."
+     ]
+    },
+    {
+     "c": "Nuevos Alcances y Objetivos"
+    },
+    {
+     "c": "Nuevo Alcance: Línea"
+    },
+    {
+     "p": "Equivalente a Vista."
+    },
+    {
+     "p": "Se puede trazar una línea recta desde cualquier punto (el magus) hasta cualquier otro punto (calculado por el magus), y prolongarse hasta cualquier longitud."
+    },
+    {
+     "p": "La ventaja del Alcance Línea es que llega tan lejos como Vista, pero no requiere que el magus pueda ver el objetivo. Sin embargo, debe poder percibirlo de alguna otra manera: la magia Hermética no puede, en general, afectar a un objetivo no percibido. Por ejemplo, el magus puede oír a alguien hablar al otro lado de una pared."
+    },
+    {
+     "p": "Para apuntar con éxito un hechizo a alcance Línea, el magus debe calcular con precisión la ubicación del punto distante donde hará efecto el hechizo, superando una tirada de Inteligencia + Artes Liberales (geometría) contra un Factor de Dificultad igual al Nivel de Distancia (véase el recuadro). Es un ejercicio de Geometría no mágico y requiere trazar líneas y círculos en el suelo o en una superficie similar. Lleva un asalto completo por cada 3 puntos de Factor de Dificultad o fracción."
+    },
+    {
+     "c": "Factor de Dificultad = Nivel de Distancia (mínimo 9)"
+    },
+    {
+     "f": "Tirada de dado + Inteligencia + Artes Liberales (Aritmética) contra Factor de Dificultad"
+    },
+    {
+     "f": "Tiempo empleado = (Factor de Dificultad / 3) asaltos (redondeando hacia arriba)"
+    },
+    {
+     "caja": "Dibujar una forma perfecta",
+     "p": [
+      "Los Objetivos estándar de Anillo y Círculo no son especialmente estrictos en cuanto a la forma dibujada: mientras sea cerrada y continua, y el magus trace con éxito la línea mientras lanza el hechizo, incluso aproximaciones toscas a un círculo cuentan como objetivos de Círculo.",
+      "La Geometría Hermética concede bonificaciones (véase Figuras ceremoniales) para formas regulares, y el nuevo Objetivo Círculo Arcano y la nueva Duración Anillo Arcano requieren un círculo o anillo perfecto.",
+      "Una forma perfecta se dibuja sin desviación ni irregularidad. Esto es muy difícil si se intenta a mano alzada, y fácil si se usan herramientas. Se logra dibujar una forma perfecta con una tirada de",
+      "Tirada de dado + Destreza + Profesión: Escriba contra un Factor de Dificultad de 15 si se dibuja a mano alzada,",
+      "Tirada de dado + Destreza + Profesión: Escriba contra un Factor de Dificultad de 6 si se dibuja con ayuda de estacas y cordel.",
+      "Dibujar a mano alzada, o dibujar un círculo con una estaca central y un cordel preparados, no lleva más tiempo que el necesario para trazar la línea durante el lanzamiento. Colocar y situar estacas adicionales para triángulos, cuadrados, etc., suele llevar al menos dos minutos. En cualquier caso, solo hace falta una tirada de Escriba para comprobar la calidad de la línea. Si la tirada de Escriba falla, el magus lo sabe y puede elegir empezar de nuevo; si está en tensión y pifia, no advierte el error hasta que es demasiado tarde (y el hechizo puede pifiar). Si el magus tiene tiempo de sobra y no hay distracciones, puede ser una tirada de dado simple.",
+      "A menudo los magi se sienten tentados de hacer trampa, trazando la forma por medios mágicos (Trazar el círculo perfecto) y limitándose luego a repasar la línea trazada.",
+      "Los hechizos con Objetivo Círculo o Anillo requieren que el magus trace la forma moviéndose a no más de diez pasos por asalto, y que haga tiradas de Inteligencia + Concentración de 6+ cada asalto. Se exige trazar la forma al lanzar el hechizo incluso si la forma ya está dibujada."
+     ]
+    },
+    {
+     "p": "Si el magus puede ver directamente el punto objetivo, puede lanzar un hechizo de Línea como si fuera un hechizo de Vista, sin necesidad de cálculos."
+    },
+    {
+     "p": "Si el magus falla la tirada pero no pifia, el punto objetivo queda a una distancia del punto deseado igual al Factor de Dificultad multiplicado por lo que le faltó, en una dirección elegida por el narrador o determinada tirando un dado. Si la tirada es una pifia, el hechizo lanzado también pifia."
+    },
+    {
+     "p": "Ejemplo: Lineus sabe que Centrus está a diez pasos, justo al otro lado de una pared. Diez pasos tienen un Nivel de Distancia de 1; por tanto, el Factor de Dificultad del cálculo es 9 (dificultad mínima), y tarda 3 asaltos en calcular y trazar un diseño en el suelo. Lineus tiene Inteligencia 3, Artes Liberales 5, y saca un 4: supera la tirada con facilidad. Se lanza el hechizo y apunta con precisión al punto indicado. Por desgracia, Lineus no es tan perspicaz como listo, y no se da cuenta de que mientras calculaba Centrus ha rodeado sigilosamente la pared y está a punto de darle un toque en el hombro mientras Lineus se pregunta por qué ha fallado su hechizo."
+    },
+    {
+     "c": "Nuevo Objetivo: Círculo Arcano"
+    },
+    {
+     "caja": "Nivel de Distancia",
+     "p": [
+      "Trata la longitud de la línea en pasos como si fueran puntos para comprar una puntuación en una Habilidad. Así, una distancia de 200 pasos tiene un Nivel de Distancia de 8 (entre 180 y 225)."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Nivel de Distancia",
+      "cab": [
+       "Nivel de Distancia",
+       "Distancia en pasos"
+      ],
+      "filas": [
+       [
+        "1",
+        "5"
+       ],
+       [
+        "2",
+        "15"
+       ],
+       [
+        "3",
+        "30"
+       ],
+       [
+        "4",
+        "50"
+       ],
+       [
+        "5",
+        "75"
+       ],
+       [
+        "6",
+        "105"
+       ],
+       [
+        "7",
+        "140"
+       ],
+       [
+        "8",
+        "180"
+       ],
+       [
+        "9",
+        "225"
+       ],
+       [
+        "10",
+        "275"
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Nivel de Distancia (11–20)",
+      "cab": [
+       "Nivel de Distancia",
+       "Distancia en pasos"
+      ],
+      "filas": [
+       [
+        "11",
+        "330"
+       ],
+       [
+        "12",
+        "390"
+       ],
+       [
+        "13",
+        "455"
+       ],
+       [
+        "14",
+        "525"
+       ],
+       [
+        "15",
+        "600"
+       ],
+       [
+        "16",
+        "680"
+       ],
+       [
+        "17",
+        "765"
+       ],
+       [
+        "18",
+        "855"
+       ],
+       [
+        "19",
+        "950"
+       ],
+       [
+        "20",
+        "1.050"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Equivalente a Parte."
+    },
+    {
+     "p": "Como todos los círculos están conectados por magia simpática, trazando un círculo el magus puede conectarse con otro círculo en otro lugar."
+    },
+    {
+     "p": "La ventaja de este nuevo Objetivo es que una maga puede lanzar un hechizo de Objetivo Círculo sin necesidad de alcanzar el objetivo para trazar el círculo en el sitio. En su lugar, trazando un círculo que sí pueda alcanzar, puede afectar también al círculo remoto."
+    },
+    {
+     "p": "El hechizo crea un círculo de magia en torno al punto objetivo. El círculo mágico puede verse con sentidos mágicos como la Clarividencia (como algo invisible, Factor de Dificultad 9) o detectarse con Intellego Vim."
+    },
+    {
+     "p": "La desventaja es que el hechizo se rompe si se rompe cualquiera de los dos círculos. (Cualquiera que pueda percibir el círculo mágico puede romperlo como si fuera una línea real.)"
+    },
+    {
+     "p": "La línea trazada debe ser un círculo perfecto (a diferencia del Objetivo Círculo estándar). El círculo mágico es exactamente del mismo tamaño que el círculo trazado, pero situado en torno al punto objetivo. Los círculos grandes requieren tiradas tanto de Destreza como de Concentración en cada asalto de trazado o dibujo (ArM5, página 112)."
+    },
+    {
+     "p": "La ubicación del punto central del Círculo Arcano se calcula igual que un Alcance Línea; de hecho, si el Alcance es Línea o la Duración es Anillo Arcano, solo hace falta un cálculo."
+    },
+    {
+     "c": "Nueva Duración: Anillo Arcano"
+    },
+    {
+     "p": "Equivalente a Luna."
+    },
+    {
+     "p": "Como todos los círculos están conectados por magia simpática, trazando un círculo el magus puede conectarse con otro círculo en otro lugar."
+    },
+    {
+     "p": "La ventaja de esta nueva Duración es que una maga puede lanzar un hechizo de Duración Anillo sin necesidad de alcanzar el objetivo para trazar el anillo en el sitio. En su lugar, trazando un círculo que sí pueda alcanzar, puede afectar también al círculo remoto."
+    },
+    {
+     "p": "El hechizo crea un círculo de magia en torno al punto objetivo. El círculo mágico puede verse con sentidos mágicos como la Clarividencia (como algo invisible, Factor de Dificultad 9) o detectarse con Intellego Vim."
+    },
+    {
+     "p": "La desventaja es que el hechizo se rompe si se rompe cualquiera de los dos círculos. (Cualquiera que pueda percibir el círculo mágico puede romperlo como si fuera una línea real.)"
+    },
+    {
+     "p": "La línea trazada debe ser un círculo perfecto. El círculo mágico es exactamente del mismo tamaño que el círculo trazado, pero situado en torno al punto objetivo. Los círculos grandes requieren tiradas tanto de Destreza como de Concentración en cada asalto de trazado o dibujo (ArM5, página 112)."
+    },
+    {
+     "p": "La ubicación del punto central del Anillo Arcano se calcula igual que un Alcance Línea; de hecho, si el Alcance es Línea o el Objetivo es Círculo Arcano, solo hace falta un cálculo."
+    },
+    {
+     "p": "(Anillo Arcano equivale a Anillo+1 magnitud)"
+    },
+    {
+     "c": "Hechizos de los Geómetras"
+    },
+    {
+     "p": "Los Geómetras tienen algunos hechizos predilectos, y algunas nuevas guías de hechizos en las que apoyarse."
+    },
+    {
+     "c": "Trazar el círculo perfecto"
+    },
+    {
+     "p": "Re(Cr)Te 4 A: Toque, D: Momentáneo, O: Individuo. El hechizo traza en el suelo una forma matemáticamente perfecta. Lo más común es un círculo, pero puede trazarse cualquier forma perfecta y regular: triángulo, cuadrado, pentágono, hexágono, etc."
+    },
+    {
+     "p": "Un magus que quiera trazar un círculo perfecto para un hechizo de círculo puede repasar el círculo dibujado por este hechizo."
+    },
+    {
+     "p": "(Base: 2, +1 piedra, +1 Toque)"
+    },
+    {
+     "c": "Perfección de la cámara bien diseñada"
+    },
+    {
+     "p": "Re(Cr)Te(He) 20 A: Toque, D: Momentáneo, O: Estructura. Un edificio irregular se remodela de modo que una sola habitación del edificio queda perfectamente regular. El hechizo falla a menos que esto pueda acomodarse con pequeños ajustes en el resto del edificio."
+    },
+    {
+     "p": "Una habitación así perfeccionada cuenta para las opciones de bonificación Ceremonial de la Geometría Hermética. La perfección mágica es momentánea, y luego se va desvaneciendo a medida que la estructura del edificio se deteriora de forma natural con el tiempo; a efectos Ceremoniales, la mayoría de los edificios siguen perfeccionados alrededor de un día antes de asentarse ligeramente y perderlo."
+    },
+    {
+     "p": "La habitación especificada se vuelve regular: en ángulo recto con lados rectos, o perfectamente circular (la mayoría de los edificios reales no son especialmente rectos). Si esto no es posible porque la habitación es muy irregular, el hechizo falla. En caso de duda, una tirada de Percepción + Artes Liberales (geometría) contra un Factor de Dificultad de 12 o más resuelve la cuestión. (La dificultad depende de las irregularidades que haya que perfeccionar; no obstante, si el Factor de Dificultad fuera menor de 12 (Difícil), el hechizo perfeccionará el objetivo sin necesidad de guía.)"
+    },
+    {
+     "p": "El Objetivo Estructura es necesario para efectuar pequeños ajustes en las partes vecinas del edificio de modo que encajen en torno a la nueva habitación. (Si no se incluyeran en el hechizo, la estructura se vendría abajo al separarse la habitación del resto.) El resto del edificio no tiene por qué ser regular; de hecho, puede ser decididamente imperfecto, dadas las prácticas de construcción medievales."
+    },
+    {
+     "p": "(Base 2, +1 piedra, +1 Toque, +3 Estructura, +1 requisito Herbam)"
+    },
+    {
+     "c": "La estructura perfeccionada"
+    },
+    {
+     "p": "Re(Cr)Te(He) 20 A: Toque, D: Momentáneo, O: Estructura. Un edificio entero se remodela para ser perfecto, si esto puede acomodarse con pequeños ajustes en el conjunto y en las habitaciones interiores. Tanto el exterior como las habitaciones interiores se vuelven regulares: en ángulo recto y con lados rectos, o perfectamente circulares. Las irregularidades de la mano de obra se perfeccionan con facilidad, pero el edificio no se rediseña."
+    },
+    {
+     "caja": "Nuevas guías de hechizos",
+     "p": [
+      "Rego Terram (Geometría Hermética)",
+      "Nivel 2: remodelar la tierra para que adopte una forma más perfecta (requisito Creo). Esta remodelación no va más allá de lo que una cuadrilla de obreros podría lograr con la guía de un experto. La perfección se refiere a la perfección geométrica: ajustar las líneas para que sean rectas, los lazos para que sean círculos perfectos y los casi rectángulos para que sus ángulos sean rectos perfectos.",
+      "Nivel 2: remodelar la tierra para que adopte una forma imperfecta (requisito Perdo). Los ángulos rectos se tuercen, las líneas rectas se vuelven temblorosas y los círculos se abollan. Las formas irregulares no se ven afectadas.",
+      "Nivel 3: remodelar sustancialmente la tierra para que adopte una forma perfecta (requisito Creo). La remodelación es la que podrían lograr unos obreros con ayuda mágica, pero el resultado debe poder sostenerse por sí mismo, o el hechizo debe mantener la perfección mágicamente. La perfección se refiere a la perfección geométrica: ajustar las líneas para que sean rectas, los lazos para que sean círculos perfectos y los casi rectángulos para que sus ángulos sean rectos perfectos."
+     ]
+    },
+    {
+     "p": "El diseño habitual de los edificios medievales a menudo impide que este hechizo funcione: la mayoría tienen ampliaciones irregulares y dependencias anexas que habría que rediseñar para que contaran como regulares, aunque demoler las ampliaciones es una opción correctora fácil. Si la estructura entera no puede perfeccionarse, el magus suele poder perfeccionar habitaciones individuales con Perfección de la cámara bien diseñada."
+    },
+    {
+     "p": "Un edificio así perfeccionado cuenta para las opciones de bonificación Ceremonial de la Geometría Hermética. Además es más fuerte y estable frente a temblores y tormentas, y tiene un aire agradable para quienes lo contemplan o viven y trabajan en él. La perfección mágica es momentánea, y luego se va desvaneciendo a medida que la estructura del edificio se deteriora de forma natural con el tiempo; a efectos Ceremoniales, la mayoría de los edificios siguen perfeccionados alrededor de un día antes de asentarse ligeramente y perderlo."
+    },
+    {
+     "p": "En caso de duda sobre los límites de la perfección, una tirada de Percepción + Artes Liberales (geometría) contra un Factor de Dificultad de 12 o más resuelve la cuestión. (La dificultad depende de las irregularidades que haya que perfeccionar; no obstante, si el Factor de Dificultad fuera menor de 12 (Difícil), el hechizo perfeccionará el objetivo sin necesidad de guía.)"
+    },
+    {
+     "p": "El Misterio de la Arquitectura Hermética enseña a encantar este efecto en un edificio para que el encantamiento sostenga la perfección indefinidamente."
+    },
+    {
+     "p": "(Base 2, +1 piedra, +1 Toque, +3 Estructura, +1 requisito Herbam)"
+    },
+    {
+     "tabla": {
+      "t": "Tabla ampliada de Materiales y Tamaños",
+      "cab": [
+       "Tamaño diminuto",
+       "Descripción",
+       "Multiplicador de Tamaño 1",
+       "Madera (x2) —",
+       "Piedra blanda (x3) —",
+       "Piedra dura (x4) —"
+      ],
+      "filas": [
+       [
+        "pequeño",
+        "",
+        "2",
+        "—",
+        "—",
+        "—"
+       ],
+       [
+        "mediano",
+        "",
+        "3",
+        "—",
+        "—",
+        "—"
+       ],
+       [
+        "grande",
+        "",
+        "4",
+        "—",
+        "—",
+        "—"
+       ],
+       [
+        "enorme",
+        "habitación pequeña (3 pasos por 3 pasos) = Individuo x 10",
+        "5",
+        "10",
+        "15",
+        "20"
+       ],
+       [
+        "enorme x 10",
+        "Habitación = Individuo x 100",
+        "6",
+        "12",
+        "18",
+        "24"
+       ],
+       [
+        "enorme x 100",
+        "Estructura = habitación enorme (30 pasos por 30 pasos) = Individuo x 1.000",
+        "7",
+        "14",
+        "21",
+        "28"
+       ],
+       [
+        "enorme x 1.000",
+        "Límite = Estructura x 10 = habitación inmensa (100 pasos por 100 pasos)",
+        "8",
+        "16",
+        "24",
+        "32"
+       ],
+       [
+        "enorme x 10.000",
+        "Límite x 10 =Estructura x 100",
+        "9",
+        "18",
+        "27",
+        "36"
+       ],
+       [
+        "enorme x 100.000",
+        "Límite x 100 =Estructura x 1.000",
+        "10",
+        "20",
+        "30",
+        "40"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "e-arquitectura",
+   "n": "Arquitectura",
+   "pags": "97-101",
+   "pdf": 97,
+   "bloques": [
+    {
+     "h": "Arquitectura Hermética — Virtud Mistérica Menor"
+    },
+    {
+     "p": "La Arquitectura Hermética se ocupa de la construcción de encantamientos a gran escala: de habitaciones, edificios o incluso círculos de piedras. También trata de la creación de caminos y portales permanentes."
+    },
+    {
+     "p": "Un problema al que se enfrentan muchos encantadores Herméticos es el de meter el dispositivo encantado en sus laboratorios. Si el dispositivo es excepcionalmente grande (un barco de vela) o inamovible (una arboleda sagrada), el magus puede verse obligado a intentar crear un laboratorio alrededor del dispositivo. A veces, ni siquiera esto es posible."
+    },
+    {
+     "p": "El Misterio de la Arquitectura Sagrada enseña varias disciplinas, una de las cuales es la colocación de varios dispositivos encantados dentro de un contexto más amplio, siguiendo un patrón concreto y necesario, de modo que los dispositivos separados puedan unirse para funcionar como uno solo, como si lo encantado fuera el conjunto mayor."
+    },
+    {
+     "p": "Las tablas de Materiales y Tamaños (ArM5, página 97) se amplían para determinar la cantidad de encantamiento que se requiere. La Tabla ampliada de Materiales y Tamaños, arriba, abarca objetos gigantes, habitaciones grandes individuales, arboledas o claros, o una única «estructura» compleja y compacta."
+    },
+    {
+     "p": "Determina el material de la gran estructura que se va a encantar: por lo general es madera, tierra (piedra blanda) o piedra dura. Es muy raro que las construcciones arquitectónicas de la Europa Mítica estén hechas de otra cosa que no sean estas sustancias."
+    },
+    {
+     "p": "Multiplica el coste del material por el multiplicador de Tamaño de la estructura que se va a encantar; por ejemplo, encantar una torre de mago de diez pisos, de 10 pasos por 10 pasos (Tamaño 7), en piedra dura es (material 4) = 28 puntos."
+    },
+    {
+     "c": "Dispositivos de componentes compuestos"
+    },
+    {
+     "p": "A continuación, el magus identifica alguna otra sustancia, en un tamaño conveniente, cuyo producto de Material por multiplicador de Tamaño sea igual al calculado para la estructura deseada. (Si un único componente no proporciona una coincidencia perfecta, se puede investir en su lugar un dispositivo compuesto: véase ArM5, página 97.)"
+    },
+    {
+     "p": "Por último, el magus necesita un número de objetos idénticos igual al multiplicador de Tamaño de la estructura, que se colocarán en ella siguiendo un patrón concreto calculado para invocar resonancias en la estructura y así enlazar los dispositivos. Por lo general se colocan en los puntos imaginarios de una figura geométrica inscrita, aunque hay que hacer algunas concesiones a la forma real de la estructura. Esto requiere una tirada de Geometría:"
+    },
+    {
+     "f": "Inteligencia + Artes Liberales (Geometría) contra un Factor de Dificultad de 6 + multiplicador de Tamaño"
+    },
+    {
+     "p": "Fallar la tirada significa que el magus tiene que volver a calcular las ubicaciones de los dispositivos y asegurarse de que la estructura se modifica para acomodarlos. Esto lleva entre un día (recolocar postes en un campo) y un mes (tallar nichos en un edificio y rellenar los anteriores). Normalmente el magus puede emplear canteros u obreros para hacer el trabajo artesanal. Si la tirada de Geometría es una pifia, el error no se advierte hasta que es demasiado tarde, y ocurre algún desastre."
+    },
+    {
+     "p": "En algunos casos —por ejemplo, un portal que transporta personas—, varios de los componentes pueden combinarse en un solo objeto físico (como un par de pilares, uno a cada lado), a menudo usando sencillamente Muto o Rego Terram para dar forma a los componentes ya investidos. Esta opción depende de la armonía y la simetría para funcionar."
+    },
+    {
+     "p": "Ejemplo: siguiendo con el ejemplo de la torre de piedra, la torre puede encantarse creando siete dispositivos compuestos idénticos hechos de plata (del tamaño de un bastón), con una piedra diminuta en cada uno. El cálculo requiere una tirada de Inteligencia + Artes Liberales (geometría) contra un Factor de Dificultad de 13."
+    },
+    {
+     "c": "Investir los efectos"
+    },
+    {
+     "p": "Cada uno de los dispositivos componentes se abre y se inviste con los efectos deseados para la estructura global que van a encantar, usando las reglas normales de encantamiento en el laboratorio, con las siguientes excepciones:"
+    },
+    {
+     "l": [
+      "El magus puede usar las Bonificaciones por Material de los materiales de los componentes, y las Bonificaciones por Forma tanto de la forma de los dispositivos componentes como de la estructura arquitectónica prevista (aunque esta no esté presente durante el encantamiento).",
+      "Los efectos pueden investirse suponiendo que su objetivo es la estructura arquitectónica como un todo, o los dispositivos componentes (pero esto requiere un objetivo Grupo), o ambos. Esto incluye los efectos de Alcance Personal cuyo objetivo es el propio dispositivo (pueden tomar como «uno mismo» el grupo combinado de dispositivos, o la estructura). Cada efecto debe especificar qué objetivo se pretende.",
+      "El magus puede ignorar el límite según el cual los Objetivos Límite requieren hechizos rituales y no pueden investirse en dispositivos, siempre que el Límite afectado sea la propia estructura que encantan los componentes. El alcance de tales efectos puede ser Personal (afecta a la estructura misma) o Toque (afecta a quienes estén dentro del Límite)."
+     ]
+    },
+    {
+     "c": "Completar y vincular el encantamiento"
+    },
+    {
+     "p": "Para enlazar entre sí los dispositivos componentes terminados, el magus los coloca en las ubicaciones que ha ideado y lanza un ritual Mistérico. (Se formula como un hechizo a efectos de cálculos y consumo de vis, pero en realidad es un rito del Misterio, para dar por concluidos los objetos encantados preparados según el Misterio):"
+    },
+    {
+     "c": "Vincular la estructura mística"
+    },
+    {
+     "p": "ReVi Gen A: Conexión Arcana, D: Especial, O: Grupo, Ritual Mistérico. El nivel base del ritual debe igualar o superar 5 + el nivel de los efectos de dispositivo componente de mayor nivel. Se requiere el Alcance Conexión Arcana para el efecto del hechizo, aunque el magus pueda tocar todos los dispositivos que se van a combinar: al lanzar el ritual, toca uno de los dispositivos emplazados y establece una conexión entre ellos."
+    },
+    {
+     "p": "El efecto base prevé un Objetivo Grupo, el mínimo que puede incluir varios componentes. Sin embargo, se necesitan niveles adicionales del hechizo ritual de Vinculación para igualar el tamaño de la estructura arquitectónica que se va a encantar si esta supera el tamaño Grupo."
+    },
+    {
+     "p": "(Crea un conducto para hechizos de hasta (nivel + 5 magnitudes), +4 Conexión Arcana, +2 Grupo)"
+    },
+    {
+     "p": "Ejemplo: para vincular un encantamiento de nivel 50 a una torre (de tamaño Estructura), los siete dispositivos componentes investidos deben vincularse entre sí con un ritual Vincular la estructura mística de al menos nivel 60 (ReVi 60, A: Conexión Arcana, D: Especial, O: Grupo: NG (50+5), +1 magnitud por el aumento de Tamaño de Grupo a Estructura)."
+    },
+    {
+     "c": "Romper el dispositivo"
+    },
+    {
+     "p": "Cada dispositivo componente debe tener un lugar especial hecho para él, como un nicho."
+    },
+    {
+     "caja": "Límites estacionales de vis y estructuras muy grandes",
+     "p": [
+      "Como en el laboratorio un magus está limitado en una sola estación a una cantidad de peones de vis igual al doble de su Teoría Mágica, las estructuras más grandes pueden parecer demasiado grandes para abrirlas.",
+      "Sin embargo, el magus que pretende aplicar él mismo la Arquitectura Hermética no necesita abrir los dispositivos componentes para el encantamiento: puede intentar persuadir a otro magus de que lo haga. Los Misterios de Verditius reducen el requisito de vis en la puntuación de Manufactura del magus; la Magia Celestial también reduce el requisito de vis (en la puntuación de Horóscopo de Laboratorio); y la Alquimia Filosófica puede usarse para rellenar previamente un objeto con espacios abiertos, reduciendo también los espacios que un magus necesita abrir.",
+      "Un equipo formado por un alquimista con Alquimia Filosófica que prepara objetos con espacios de encantamiento abiertos, que los entrega a una maga Verditius con Magia Celestial para abrir el dispositivo, y después a un magus con Arquitectura Hermética, podría encantar entre todos algunas de las estructuras más grandes que se conocen."
+     ]
+    },
+    {
+     "p": "El ritual de vinculación permite retirar sin peligro los dispositivos de los lugares dispuestos para ellos, aunque el efecto arquitectónico cesa mientras falte alguno. Mientras los dispositivos y sus alojamientos estén intactos, pueden devolverse a sus lugares, reactivando el efecto arquitectónico."
+    },
+    {
+     "p": "Si el ritual Vincular la estructura mística se diseña con un requisito Muto, los lugares de vinculación se ablandan brevemente y se funden con los dispositivos encantadores, de modo que forman un todo unido y después no pueden separarse sin romperse. Para que esto funcione, los efectos investidos no deben depender de ninguna Bonificación por Forma de los dispositivos componentes."
+    },
+    {
+     "c": "Investigar la estructura"
+    },
+    {
+     "p": "Es posible investigar los dispositivos componentes en un laboratorio Hermético normal. Sin embargo, como la investigación completa necesitaría la estructura entera y solo están presentes los componentes, el Total de Laboratorio de investigación del magus se reduce a la mitad."
+    },
+    {
+     "p": "Además, muchos de estos encantamientos se basan en los Misterios de la Arquitectura Hermética o de la Geometría Hermética, y estos son opacos para quienes no comprenden el Misterio: pueden entender que es en parte Hermético, y la Técnica, la Forma y el Nivel, pero poco más se puede deducir."
+    },
+    {
+     "c": "Potenciar auras mágicas"
+    },
+    {
+     "p": "Una de las mayores propiedades de la Arquitectura Hermética es la capacidad de manipular auras mágicas y regiones, algo normalmente fuera del alcance de la magia Hermética."
+    },
+    {
+     "p": "Las siguientes directrices solo pueden usarlas quienes hayan sido iniciados en el uso de la Arquitectura Hermética."
+    },
+    {
+     "f": "Encantamientos para manipular auras y regiones"
+    },
+    {
+     "f": "Incremento del aura modesta de la habitación"
+    },
+    {
+     "p": "CrVi 84 Pen +0, efecto constante A: Toque, D:"
+    },
+    {
+     "p": "siempre activo, O: Habitación, encantamiento Mistérico. Aumenta en +1 el aura Mágica de una habitación, hasta un nivel máximo de aura de 5."
+    },
+    {
+     "p": "(Base 55, +1 Toque, +2 Habitación, +14 niveles siempre activo)"
+    },
+    {
+     "p": "Una Habitación estándar es de Tamaño 6, y una torre está hecha de piedra dura (x4), lo que requiere 24 peones de vis. Encantar el propio laboratorio del magus es sencillo: puede encantarlo en el sitio y solo necesita encantar la habitación en sí, una vez. (Aunque esto no requiere los aspectos estructurales de la Arquitectura Hermética, los encantamientos de manipulación de auras siguen requiriendo la Virtud.)"
+    },
+    {
+     "caja": "Ejemplos de estructuras encantadas",
+     "p": [
+      "La torre perfeccionada",
+      "Re(Cr)Te(He) 34 Pen +0, efecto constante A: Toque, D: siempre activo, O: Estructura, encantamiento Mistérico. Este efecto de encantamiento combina el Misterio de la Geometría Hermética, aplicado a perfeccionar la regularidad de una torre de piedra (u otro edificio), con la Arquitectura Hermética, de modo que la estructura pueda encantarse sin que quepa en el laboratorio del magus.",
+      "Una estructura básica tiene Tamaño 7, así que se necesitan siete dispositivos componentes, con 28 espacios en cada uno (Tamaño 7 x 4 por piedra dura). El magus fabrica siete pequeños yugos de madera (Tamaño 2 x 2 por madera) y siete bastones de plata (Tamaño 4 x 6 por plata), sujeta los yugos a los bastones y los abre para encantarlos.",
+      "El proceso de investidura se beneficia de las bonificaciones por forma de: yugo +5 aumentar la fuerza de quien lo lleva (en este caso, la torre), bastón +4 controlar cosas a distancia, y habitación +6 afectar a todo lo que está dentro a la vez. Aunque los bastones no son habitaciones, forman parte de un proyecto de Arquitectura Hermética para encantar una estructura, así que se admite también la forma del proyecto final. Las Bonificaciones por Forma suman +15, limitadas por la Teoría Mágica del magus (que debe ser al menos 14 para abrir los dispositivos para su investidura con 28 peones de vis).",
+      "Cuando los dispositivos están terminados, su colocación correcta se determina con una tirada de Inteligencia + Geometría contra un Factor de Dificultad de 13 (6 + Tamaño 7), y el encantamiento se sella lanzando un ritual Vincular la estructura mística de al menos nivel 44 (nivel base 34 + 5, +1 magnitud por el tamaño aumentado de Grupo a Estructura).",
+      "La perfección de la torre se mantiene de forma continua, y se impiden el deterioro natural y las imperfecciones de la madera y la piedra. La torre cuenta como una entidad perfeccionada para la Geometría Hermética, gana fuerza adicional y resulta más agradable para vivir y trabajar en ella.",
+      "La arena de Trajano",
+      "CrMe 25 Pen +0, usos ilimitados, el dispositivo mantiene la concentración A: Toque, D: Concentración, O: Individuo, encantamiento Mistérico. Trajano de Tytalus desea, para su diversión, construir una arena que haga que los combatientes que estén en ella luchen con furia frenética:",
+      "(Base 4, +1 Toque, +1 Concentración, +5 niveles mantener la concentración, +10 niveles usos ilimitados)",
+      "El efecto de la arena se activa (una vez por asalto) sobre cualquiera que empiece a pelear, y continúa sobre cada uno mientras siga peleando. Si alguien consigue dejar de pelear, el efecto termina para él.",
+      "Una arena es aproximadamente un Límite estándar, de 100 pasos de ancho. Es de Tamaño de encantamiento 8, y de tierra blanda (x2), así que tiene 16 espacios. El conjunto puede encantarse preparando ocho pilares de piedra.",
+      "Cuando los ocho pilares están listos, colocar correctamente los componentes con los símbolos tallados adecuados y demás requiere una tirada de Inteligencia + Geometría contra un Factor de Dificultad de 14 (6 + Tamaño 8). Los pilares de piedra pueden entonces vincularse entre sí con un Ritual Vincular la estructura mística de al menos nivel 40 (nivel base del hechizo 25 + 5, +2 magnitudes por el aumento de tamaño de Grupo a Límite)."
+     ]
+    },
+    {
+     "p": "Encantar una habitación distinta del laboratorio del magus requiere los aspectos estructurales de la Arquitectura Hermética, preparando seis dispositivos con 24 espacios de encantamiento cada uno, como varas de plata del tamaño de un bastón (6x4). Cuando los seis bastones están listos, colocar correctamente los seis componentes con los símbolos tallados adecuados y demás requiere una tirada de Inteligencia +Artes Liberales (geometría) con un Factor de Dificultad de (6 + Tamaño 6) = 12. Concluir el encantamiento de los bastones colocados requiere un ritual Vincular la estructura mística de nivel 89, Conexión Arcana, Momentáneo, Habitación. (nivel base 84+5)."
+    },
+    {
+     "c": "Espléndida aura del límite generoso"
+    },
+    {
+     "p": "CrVi 99 Pen +0, efecto constante A: Toque, D: siempre activo, O: Límite, encantamiento Mistérico. Aumenta en +1 el aura Mágica de un Límite estándar, hasta un nivel máximo de aura de 6."
+    },
+    {
+     "p": "(Base 60, +1 Toque, +4 Límite, +14 niveles siempre activo)"
+    },
+    {
+     "p": "Un Límite estándar es de Tamaño 8, multiplicado por tierra (x2), requiere 16 espacios y, como encantamiento arquitectónico, necesita ocho componentes, como pilares de piedra del tamaño de un bastón (Tamaño 4 x piedra dura 4)."
+    },
+    {
+     "p": "Ejemplo: Julia de Jerbiton desea aumentar el aura de su alianza, así que prepara y encanta sus columnas de piedra. Colocar correctamente los ocho pilares requiere una tirada de Inteligencia + Geometría contra un Factor de Dificultad de 14 (6 + Tamaño 8). Para concluir el encantamiento, debe lanzar un ritual Vincular la estructura mística de al menos nivel 114 (nivel base 99 + 5, +2 por el aumento de tamaño de Grupo a Límite)."
+    },
+    {
+     "c": "Encantamiento del regio magnificado"
+    },
+    {
+     "p": "MuVi(Te) 39 Pen +0, efecto constante A: Toque, D: siempre activo, O: Límite, encantamiento Mistérico. Aumenta el tamaño de un regio Mágico, doblándolo hasta un máximo de 200 pasos de ancho."
+    },
+    {
+     "p": "(Base 4, +1 Toque, +4 Límite, +14 niveles siempre activo)"
+    },
+    {
+     "p": "Ejemplo: Alyssa ha descubierto un pequeño regio mágico en el que piensa realizar en privado algunos ritos mistéricos. El problema es que solo tiene 30 pasos de ancho: demasiado pequeño para trabajar cómodamente en sus ritos, que requieren más espacio. Por ello decide ampliar mágicamente el tamaño del regio."
+    },
+    {
+     "p": "Un Límite estándar es de Tamaño de encantamiento 8, multiplicado por tierra (x2) = 16 espacios, y requiere ocho dispositivos componentes, como pilares de piedra del tamaño de un bastón (4x4). Colocar correctamente los pilares requiere una tirada de Inteligencia + Geometría contra un Factor de Dificultad de 14 (6 + Tamaño 8). Para concluir el encantamiento, debe lanzar un ritual Vincular el Límite místico de al menos nivel 54 (nivel base 39 + 5, +2 por el aumento de tamaño de Grupo a Límite)."
+    },
+    {
+     "p": "Alyssa, por tanto, talla y levanta cuatro de los pilares de piedra colocados en torno al perímetro del límite original del regio, y cuatro más colocados justo al lado. Lanza su rito Vincular la estructura mística, luego lleva el segundo juego de pilares al nuevo perímetro mayor, donde quedan colocados, doblando el tamaño de su regio hasta unos cómodos 60 pasos de ancho."
+    },
+    {
+     "c": "Privacidad cerrada del regio encantado"
+    },
+    {
+     "p": "Mu(Pe)Vi(Te) 79 Pen +0, efecto constante A: Toque, D: siempre activo, O: Límite, encantamiento Mistérico. Si un regio tiene un límite abierto, de modo que cualquiera que vea a través puede entrar en el regio, pero sus habitantes desean cerrarlo, pueden hacerlo."
+    },
+    {
+     "p": "Este encantamiento encoge la interfaz de un regio (no el regio entero) hasta que cae por debajo de un paso de ancho, momento en que se estrangula y se desprende del nivel de regio adyacente. (Encoger solo la interfaz entre niveles añade 1 magnitud (equivalente a un Objetivo Parte) además del Tamaño normal del Objetivo.) Las puertas preexistentes siguen activas. Ya no hay un sendero que pueda recorrerse entre los dos niveles, ni nadie puede ver entre regiones por ninguno de los medios normales: cruzar desde un nivel de regio adyacente requiere ahora una Conexión Arcana y un hechizo de transporte."
+    },
+    {
+     "caja": "Nuevas directrices de magia de auras",
+     "p": [
+      "Las siguientes directrices solo pueden usarse en encantamientos estructurales (no en hechizos) del Misterio de la Arquitectura Hermética.",
+      "Creo Vim Nivel 35: aumentar en +1 el nivel de un aura Mágica, hasta un máximo de 1. Nivel 40: aumentar en +1 el nivel de un aura Mágica, hasta un máximo de 2. Nivel 45: aumentar en +1 el nivel de un aura Mágica, hasta un máximo de 3. Nivel 50: aumentar en +1 el nivel de un aura Mágica, hasta un máximo de 4. Nivel 55: aumentar en +1 el nivel de un aura Mágica, hasta un máximo de 5. Nivel 60: aumentar en +1 el nivel de un aura Mágica, hasta un máximo de 6. Nivel 65: aumentar en +1 el nivel de un aura Mágica, hasta un máximo de 7. Nivel 70: aumentar en +1 el nivel de un aura Mágica, hasta un máximo de 8. Nivel 75: aumentar en +1 el nivel de un aura Mágica, hasta un máximo de 9: el mayor aumento posible",
+      "Muto Vim Nivel 4: doblar o reducir a la mitad el tamaño lineal de un aura Mágica. (Es decir, doblar o reducir a la mitad el diámetro de un aura circular. Las superficies pueden cambiar en un factor de cuatro, los volúmenes en un factor de ocho.) Aumentar más allá del doble añade 1 magnitud por cada duplicación adicional y exige un requisito Creo. Disminuir más allá de la mitad añade 1 magnitud por cada reducción a la mitad adicional y exige un requisito Perdo. Si el regio encoge por debajo de un paso de ancho, puede «estrangularse»;",
+      "esto puede usarse para cerrar un regio encogiendo solo la «interfaz» entre niveles (+1 magnitud por restringir el encogimiento).",
+      "Nivel 4: doblar o reducir a la mitad el tamaño de un regio Mágico (requisito Terram).",
+      "Aumentar más allá del doble añade 1 magnitud por cada duplicación adicional y exige un requisito Creo. Disminuir más allá de la mitad añade 1 magnitud por cada reducción a la mitad adicional y exige un requisito Perdo.",
+      "Rego Vim Nivel 15: crear una conexión entre dos niveles de un mismo regio Mágico.",
+      "(Requisito Muto). Conectar niveles de regio suele requerir Alcance Conexión Arcana y una Conexión Arcana con cada nivel del regio."
+     ]
+    },
+    {
+     "p": "El encantamiento de nivel base para reducir a la mitad el tamaño de un regio es 4, pero para encogerlo más, el magus necesita además un requisito Perdo y mayor magnitud. Encoger un diámetro de 100 pasos hasta menos de un paso requiere siete pasos de reducción (reducir a la mitad siete veces divide entre 128), así que el efecto base es de nivel 35."
+    },
+    {
+     "p": "(Base 35, +1 Toque, +4 Límite, +1 para afectar solo a la interfaz, +14 niveles siempre activo)"
+    },
+    {
+     "p": "Ejemplo: Julia de Jerbiton y sus sodales desean convertir el regio de su alianza en un lugar secreto, así que ella prepara y encanta las ocho columnas de piedra necesarias (el regio es de Tamaño 8, tierra blanda). Colocar correctamente los pilares requiere una tirada de Inteligencia + Geometría contra un Factor de Dificultad de 14 (6 + Tamaño 8). Para concluir el encantamiento, debe lanzar un ritual Vincular la estructura mística de al menos nivel 94 (nivel base 79 + 5, +2 por el aumento de tamaño de Grupo a Límite)."
+    },
+    {
+     "c": "Conjunción de los velos místicos"
+    },
+    {
+     "p": "Re(Mu)Vi 45 Pen +0, usos ilimitados A: Conexión Arcana, D: Momentáneo, O: Individuo, encantamiento Mistérico. Este encantamiento crea una conexión mágica entre dos niveles de un mismo regio mágico, que se abre cuando se pronuncia una contraseña y permite cruzar un umbral y salir en el otro nivel."
+    },
+    {
+     "p": "Este efecto se basa en el Misterio de la Arquitectura Hermética y no puede encantarse como un solo dispositivo: requiere cuatro dispositivos, por lo general combinados por parejas para hacer dos pilares altos (de modo que se pueda pasar entre los dos)."
+    },
+    {
+     "p": "Una sola puerta permite viajar en una sola dirección; para hacer una puerta bidireccional, el lanzador necesita dos puertas (ocho dispositivos componentes)."
+    },
+    {
+     "p": "Si se crean como un solo conjunto, un único ritual Vincular la estructura mística servirá para todos los dispositivos componentes de una pareja bidireccional de puertas."
+    },
+    {
+     "p": "(Base 15, +4 Conexión Arcana, +10 niveles usos ilimitados)"
+    },
+    {
+     "p": "Colocar correctamente los pilares, con los símbolos tallados adecuados y demás, requiere una tirada de Inteligencia + Artes Liberales (geometría) contra un Factor de Dificultad de 11 (6 + Tamaño 5). Un ritual Vincular la estructura mística concluye el encantamiento para que la puerta o puertas funcionen."
+    }
+   ]
+  }
+ ]
+}

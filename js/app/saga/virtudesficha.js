@@ -23,6 +23,7 @@ import { FX_OBJ, magiaFx, vdEntry, vdFx, vdLabel, vdTarget } from '../creation/r
 import { puntuacion } from './confianza.js';
 import { resistencias } from './resistencia.js';
 import { aegisAfecta } from './visitas.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const NO_EN_JUEGO = ['Mejoras sociales', 'Mejora al subterfugio', 'Mejora de la artesanía'];
 // (an effect already added with nothing else to say shows only in «Ya sumado en las cifras»)
@@ -187,6 +188,7 @@ function construye(pj, id, c, o) {
     const b = h('button', { type: 'button', class: 'btn ghost' }, 'Reflejos Rápidos: tirar');
     b.addEventListener('click', () => {
       const d = dadoEstres(), rap = numv(pjCar(pj).Rapidez), t = d.v + rap;
+      anotaTirada({ n: 'Reflejos Rápidos', pj: id, d: d, total: t, fd: 3, exito: t >= 3 });
       out.textContent = 'Reflejos Rápidos: dado ' + d.caras.join(' → ') + (d.caras.length > 1 ? ' = ' + d.v : '') + ' + Rapidez ' + sgn(rap) + ' = ' + t + (t >= 3 ? ': reacciona por instinto (di qué acción eliges).' : ': no reacciona a tiempo.');
     });
     acts.appendChild(b);
@@ -200,6 +202,7 @@ function construye(pj, id, c, o) {
     const go = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar con los marcados');
     go.addEventListener('click', () => {
       const on = marcas.filter(m => m.chk.checked), suma = on.reduce((t, m) => t + m.x.bono, 0), d = dadoEstres(), b0 = numv(base.value), tot = d.v + b0 + suma;
+      anotaTirada({ n: 'Tirada con bonos', pj: id, d: d, total: tot, mod: b0 + suma });
       res.textContent = 'Dado ' + d.caras.join(' → ') + (d.caras.length > 1 ? ' = ' + d.v : '') + ' + ' + b0 + (on.length ? ' ' + on.map(m => m.x.n + ' ' + sgn(m.x.bono)).join(' ') : '') + ' = ' + tot + '.';
     });
     sec.appendChild(sub(id, 'bonos', 'Bonos según la situación', [h('div', { class: 'ef-bonos' }, [h('p', { class: 'fh', text: 'Marca los que valgan en esta tirada:' })]

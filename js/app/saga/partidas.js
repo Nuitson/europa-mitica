@@ -26,6 +26,7 @@ import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, presAcciones, subir
 import { openPremios, porRellenar, seccionEscenas, temporada } from './escenas.js';
 import { viewReglas } from './reglas.js';
 import { viewCalendario } from './calendario.js';
+import { ponOculto } from './registrotiradas.js';
 
 const ESTADOS = [['preparacion', 'En preparación'], ['curso', 'En curso'], ['terminada', 'Terminada']];
 const ESTADO_TXT = Object.fromEntries(ESTADOS);
@@ -324,8 +325,18 @@ function viewPartida(content, sub) {
     if (p.estado === 'terminada' && antes !== 'terminada') repartir(id);
   });
   const acts = [];
+  // «Iniciar partida»: in course, and the presentation opens as the common table of master and players (saga/mesa.js)
+  const jugando = enCursoId() === id;
+  if (can) acts.push(jugando ? h('a', { class: 'btn', href: '#presentacion', target: 'em-presentacion', rel: 'opener', text: '▶ Entrar en la partida' })
+    : h('button', { type: 'button', class: 'btn', onclick: async () => {
+      const w = window.open(location.href.split('#')[0] + '#presentacion', 'em-presentacion');   // (before waiting, or the browser blocks it)
+      ponOculto(false);
+      const ok = p.estado === 'curso' || await cambiaPar(id, p, x => { x.estado = 'curso'; }, null);
+      if (ok) await marcaEnCurso(id, Object.assign({}, p, { estado: 'curso' }));
+      if (!w && ok) location.hash = '#presentacion';
+    } }, '▶ Iniciar partida'));
   if (can) acts.push(p.cro && S.cro && S.cro[p.cro] ? h('a', { class: 'btn ghost', href: '#cronica', text: 'Ver en la crónica' }) : null,
-    h('button', { type: 'button', class: 'btn', onclick: () => openTerminar(id) }, p.cro ? 'Rehacer su entrada en la crónica' : 'Terminar la partida'));
+    h('button', { type: 'button', class: 'btn', onclick: () => openTerminar(id) }, p.cro && !jugando ? 'Rehacer su entrada en la crónica' : 'Terminar la partida'));
   if (can && p.estado === 'terminada') acts.push(h('button', { type: 'button', class: 'btn', onclick: () => repartir(id) }, 'Repartir Confianza y PX'));
   if (can && autor) acts.push(confirmButton('Borrar la partida', 'Pulsa otra vez para borrarla', async () => {
     const fotos = SECC.flatMap(([k]) => p[k].flatMap(e => e.fotos));

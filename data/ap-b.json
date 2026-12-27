@@ -1,0 +1,364 @@
+{
+ "fuente": "«Aprendices» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "b-nacimiento",
+   "n": "Primeros años",
+   "pags": "14-15",
+   "pdf": 14,
+   "bloques": [
+    {
+     "h": "Infantia: Del nacimiento a los 7 años"
+    },
+    {
+     "p": "Ella argumentó todo lo que era posible para desviarme del matrimonio - que era un vínculo siempre fatal para un filósofo; que los gritos de los niños y los cuidados de una familia eran totalmente incompatibles con la tranquilidad y la aplicación que el estudio requiere."
+    },
+    {
+     "p": "- Peter Abelard, Carta a Philintus ¿Por qué la gente tenía hijos en el siglo XIII? ¿Ampliar un apellido o una herencia, aumentar la cantidad de trabajo personal, garantizar un cuidador durante los años de decadencia, o como consecuencia natural de la dicha de la cópula? Tal vez esto y más, pero planificado o no, preparados o no, regularmente tenían hijos. Históricamente, el siglo XIII experimentó un ligero crecimiento poblacional."
+    },
+    {
+     "h": "Los primeros años"
+    },
+    {
+     "p": "Incluso la historia de cómo un niño entra en el mundo de la Europa mítica tiene potencial para contar historias."
+    },
+    {
+     "h": "Nacimiento y bendición"
+    },
+    {
+     "p": "El nacimiento de un nuevo infante está rodeado de una serie de rituales y prácticas, todos ellos diseñados para mitigar los riesgos inherentes al parto y a los primeros años de vida."
+    },
+    {
+     "c": "Crianza infantil"
+    },
+    {
+     "p": "La maternidad es difícil y potencialmente peligrosa tanto para la madre como para el niño. Para determinar si el parto es exitoso, trate a la madre como si tuviera una herida media. Haga una tirada de Recuperación de Heridas cada dos horas, y el infante nacerá una vez que esta herida imaginaria alcance un estado de \"no herida\". Cada vez que la herida empeore, el infante pierde un nivel de fatiga. Si el infante pierde cinco niveles de fatiga, muere."
+    },
+    {
+     "p": "Si la madre muere durante el parto, el infante seguramente también lo hará, a menos que un cirujano esté disponible para realizar un parto por cesárea. Una partera o un médico añade su Profesión: Partera o Medicina a la tirada de recuperación. (Estas reglas se repiten en Art & Academe, página 63.) Varias medidas de precaución están disponibles para las mujeres embarazadas: reliquias sagradas, encantos folclóricos supersticiosos e incluso magia hermética. Si un artefacto religioso o reliquia tiene Puntos de Fe, cada punto de Fe puede ser usado como un punto de Confianza para sumar +3 a una tirada. Los hechizos Creo Corpus añaden la misma bonificación a esta tirada que a las tiradas de recuperación normales."
+    },
+    {
+     "c": "Apariciones de nacimiento"
+    },
+    {
+     "p": "Los nacimientos de personas importantes a veces van acompañados de visiones y apariciones, que anuncian el significado del futuro de la persona. En la Europa Mítica, las apariciones de nacimiento no son infrecuentes. Cualquier personaje con virtudes o defectos vinculados a un reino específico puede nacer con una aparición acompañante, apropiada a la fuerza de sus virtudes o defectos. Las apariciones toman muchas formas: ángeles anunciando el nacimiento con trompetas, demonios saltando en círculo en el aire, señores feéricos observando el nacimiento, o animales mágicos oliendo al recién nacido. Las apariciones se manifiestan en el momento del nacimiento, aparentemente llamadas desde su reino natal, y permaneciendo durante unos pocos minutos como máximo. La mayoría tiene una puntuación de 5, si el niño tiene una virtud o defecto sobrenatural menor, o 10 si tiene una virtud o defecto mayor, y raramente tiene poderes mágicos. Sin embargo, si el personaje tiene un defecto que incluye un vínculo sobrenatural (Atormentado por entidad sobrenatural, Molestias sobrenaturales, etc.), esa criatura aparecerá como la aparición del nacimiento."
+    },
+    {
+     "p": "La mayoría de los magos conocen las apariciones de nacimiento y tienen varias opiniones al respecto. Algunos las ignoran, mientras que otros se preparan para atraparlas y usarlas para sus propios objetivos. Un hechizo del Aegis de la Alianza puede impedir que aparezca una aparición de nacimiento, si puede proteger a la alianza del poder de la criatura."
+    },
+    {
+     "c": "Ritos religiosos para los recién nacidos"
+    },
+    {
+     "p": "En tierras cristianas, el niño debe ser bautizado poco después de nacer. La Iglesia requiere que cada niño tenga tres padrinos, dos hombres y una mujer para un niño, y lo contrario para una niña. A cada padrino se le llama \"padrino\" o \"madrina\", y juntos se les llama \"padrinos\". Los padres no pueden ser padrinos, pero el sacerdote o la partera sí en caso de emergencia. La mayoría de los magos herméticos fueron bautizados, y este sacramento no dificulta ni influye en la posibilidad de que el Don de un niño emerja. Sin embargo, el bautismo cancela cualquier efecto sobrenatural no asociado con el reino Divino que pueda estar afectando al niño en el momento del bautismo. El bautismo también expulsa a todos los espíritus poseedores, aunque no impide que esos espíritus regresen."
+    },
+    {
+     "p": "Los niños judíos y musulmanes tienen prácticas similares. Después del nacimiento, una madre judía permanece sexualmente separada del padre durante 7 días, si la criatura es varón, y 14 días si la criatura es fémina. Ocho días después del nacimiento, un niño recibe su nombre durante su circuncisión ritual, el brit milah, y una niña recibe el nombre después de la separación de dos semanas entre madre y padre. Los infantes musulmanes se someten a un ritual de purificación inmediatamente después de nacer. Se sacrifican unos pocos pelos y alguien susurra el adhan, la llamada a la oración, en el oído del infante. Tanto la ceremonia del nombre judío como el ritual de purificación islámico tienen el mismo efecto divino que el bautismo cristiano: todos los efectos sobrenaturales no divinos son cancelados y los espíritus poseedores son expulsados del niño. Al igual que el bautismo, estas ceremonias no obstaculizan ni influyen en el Don de un niño."
+    },
+    {
+     "c": "Hijos ilegítimos y huérfanos"
+    },
+    {
+     "p": "Algunos niños nacen fuera del matrimonio, ya sea de una madre soltera o de una unión que la Iglesia considera inapropiada (como primos). Tal niño es llamado un \"bastardo\", \"hideputa\", \"horcop\" (que significa \"cabeza de puta\"), o \"falso\" (que significa hijo de la mentira o mentiroso\"). En la mayoría de las sociedades, la madre y el niño tienen una reputación negativa en su comunidad. El niño no puede heredar o poseer bienes, a menos que el padre lo reconozca legalmente. A veces los bastardos son convenientes. Debido a que los bastardos no pueden heredar propiedades, los padres nobles ven a sus hijos ilegítimos como guerreros leales que no pueden interferir con sus herederos reconocidos. Esto es exitoso hasta cierto punto, pero fácilmente conduce a enredos y luchas de sucesión. Los niños urbanos ilegítimos son criados en hospitales, el equivalente medieval de los orfanatos, donde se ofrece hospitalidad gratuita a los pobres e indigentes. Algunos son abandonados, dejados en el cruce de caminos o en los pórticos de la iglesia. Si la madre espera que alguien encuentre y críe al niño, deja un pequeño paquete de sal con el niño."
+    },
+    {
+     "h": "Infancia temprana"
+    },
+    {
+     "p": "La crianza de los hijos es vista como un trabajo de mujeres en el siglo XIII. Las mujeres nobles y adineradas tienen un personal femenino para ayudar a criar a los niños, y las enfermeras, las nodrizas y las acunadoras -mujeres contratadas para mecer la cuna- son trabajos comunes. Una mujer campesina cumple todas estas funciones, además de hacer sus otras tareas domésticas. Las infancias son sorprendentemente similares para personas dentro del mismo grupo étnico y socioeconómico."
+    },
+    {
+     "p": "Por lo general, un infante empieza a caminar en cuatro o cinco estaciones. Una vez que se desplazan, los niños invariablemente comienzan a jugar, una actividad necesaria para que se conviertan en adultos capaces y bien adaptados. El tipo más común de juego es imitar a los adultos, copiando el comportamiento y las actividades de los adultos de la mejor manera que un niño pueda. Los juguetes son siempre populares, al igual que las muñecas, llamadas “tesoro” Es muy común que un infante forme un apego duradero a su juguete favorito y continúe jugando con él durante sus años de infancia."
+    },
+    {
+     "p": "Una vez que son más hábiles físicamente, los juegos como los juegos de pelota, los eventos atléticos y los juegos de lanzamiento son extremadamente populares entre los niños y las niñas. Los niños acomodados también practican juegos que fortalecen sus capacidades mentales: ajedrez, backgammon y dados."
+    }
+   ]
+  },
+  {
+   "id": "b-don",
+   "n": "Nacer con el Don",
+   "pags": "15-17",
+   "pdf": 15,
+   "bloques": [
+    {
+     "h": "Nacido con el Don"
+    },
+    {
+     "p": "El Don puede o no ser hereditario, y cada grupo debe determinar por sí mismo la probabilidad de que un progenitor con el Don engendre un infante con el Don. La Quinta Edición de Ars Magica no hace ninguna declaración definitiva de ninguna manera, pero la configuración predeterminada implícita es que el Don es completamente aleatorio. Si la herencia influye en el asunto, entonces un progenitor con el Don aumenta la probabilidad de tener un hijo con el Don, haciendo más fácil para un mago encontrar un aprendiz. Puedes bajar el Factor de Dificultad necesario en la búsqueda de un aprendiz por estación a 9. Si las personas con el Don producen automáticamente descendencia con el Don, reduce el Factor de Dificultad a 6. Aunque será más fácil encontrar a un niño con el Don en este caso, podría ser más difícil para un mago reclamarlos como su aprendiz, ya que es muy probable que el padre del niño también sea un mago (ver \"Derechos de Sangre\" en Casas de Hermes: Linajes Verdaderos, página 53)."
+    },
+    {
+     "p": "Se ha sabido que los magos herméticos procrean, con la esperanza de que su descendencia tenga el Don. A partir de 1220, no existe una teoría hermética sólida que explique por qué algunos niños tienen el Don y otros no, y la evidencia de madres y padres con el Don que dan a luz a niños con el Don es irregular. Hay excepciones. Varios de los antepasados de Aurulentus de la Casa Jerbiton han tenido el Don (Magos de Hermes, página 15), y Petrus Virilis, un magus Bonisagus que vive en Durenmar, es la excepción, todos sus hijos han tenido el Don (Guardianes del Bosque: El Tribunal del Rin, página 59). Otros magos podrían estar interesados en producir niños con el Don, muy posiblemente uno de los personajes magos de tu saga."
+    },
+    {
+     "p": "Es poco probable que un jugador interprete un personaje recién nacido y es más probable que los personajes de los jugadores interactúen con un infante con el Don. La mayoría de las veces esto no es diferente a interactuar con un infante mundano, aunque las turbulencias de bajo nivel (ver más adelante) pueden ocurrir con frecuencia. Como se mencionó anteriormente, agentes sobrenaturales curiosos pueden estar involucrados."
+    },
+    {
+     "caja": "Compañero: Niño noble",
+     "p": [
+      "Características: Int +1, Per -1, Pre 0, Com -3, Fue +1, Vit +2, Des +3, Rap +2 (-4 Modificador de características por la edad)",
+      "Tamaño: -2 Edad: 6 (6)",
+      "Puntuación de confianza: 1 (5)",
+      "Virtudes y defectos: Hijo de noble hacendado; Predestinado; Destreza notable heredada, Cambiapieles heredado, Características mejoradas (x2); Contienda, Sabelotodo (mayor); Negado con (habilidades académicas), Duro de oído, Estudiante mediocre, Temerario. Rasgos de personalidad: Sabelotodo +3, Temerario +3, Valiente +2 Combate:",
+      "Esquivar: Inic -2, Ataque n/d, Defensa +0, Daño n/d Patada: Inic -3, Ataque +2, Defensa +0, Daño +0 Patada, Montado: Inic -3, Ataque +4, Defensa +2, Daño +0 Aguante: -2 Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-3), -3 (4-6), -5 (7-9), Incapacitado (10-12), Muerto (13+)",
+      "Habilidades: Atletismo 2 (correr), Pelea 2 (patada), Idioma materno 5 (términos cortesanos), Montar 2 (galopar), Nadar 2 (buceo)",
+      "Equipo: Ropa buena.",
+      "Carga: 0 (0)",
+      "Apariencia: El hijo del noble es un chico ricamente vestido y limpio, de estatura y peso promedio. Tiene una mirada maliciosa en sus ojos, un indicio del problema que se avecina.",
+      "El hijo del noble es inquieto. Fue profetizado al nacer que moriría por el fuego, y ha llevado una vida temeraria. Ha aprendido a montar con los caballos de su padre y es un jinete competente. El personaje tiene dos virtudes heredadas, Cambiapieles y Destreza notable, que se manifestarán en el futuro.",
+      "Este personaje también utiliza la Infancia Atlética dada anteriormente como base de partida."
+     ]
+    },
+    {
+     "caja": "Aprendiz: Niño huérfano",
+     "p": [
+      "Características: Int +3, Per 0, Pre +1, Com +2, Fue 0, Vit +1, Des -2, Rap -1 (-4 Modificador de características por la edad)",
+      "Tamaño: -2 Edad: 7 (7)",
+      "Puntuación de confianza: 1 (3)",
+      "virtudes y defectos: El Don; Huérfano; Magia formulaica flexible heredada; Lector perceptivo, Maña con Latín, Sentir el bien y el mal; Don estridente, Atormentado por entidad sobrenatural. Rasgos de personalidad: Extrovertido +3, Valiente +1, Dedicado +1 Combate:",
+      "Esquivar: Inic -5, Ataque n/d, Defensa -4, Daño n/d Aguante: -3 Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-3), -3 (4-6), -5 (7-9), Incapacitado (10-12), Muerto (13+)",
+      "Habilidades: Artes Liberales 1 (salmos), Pelea 1 (esquivar), Encanto 2 (clero), Conocimiento de la Iglesia 2 (fiestas religiosas), Don de Gentes 2 (clero), Embaucar 2 (mentir a los superiores), Latín 1 (uso de la iglesia), Lengua materna 5 (citas bíblicas), Sentir el bien y el mal 1 (bien).",
+      "Equipo: Túnica casera y polainas de lana. Carga: 0 (0)",
+      "Apariencia: El huérfano se parece a un niño común que usa ropa simple y limpia. Aunque no es particularmente feo, mucha gente piensa devido al don estridente del niño.",
+      "El huérfano fue depositado en la puerta del sacerdote apenas unos días después de su nacimiento. El amable sacerdote crió al niño, a pesar de su evidente don, considerándolo como un acto de caridad cristiana. Debido a la profesión del padre adoptivo del huérfano, el personaje puede poner puntos de partida en Artes Liberales y en latín.",
+      "El huérfano tiene talento para los libros y la lectura, lo que lo convierte en un futuro aprendiz ideal. Hasta ahora, no ha sido detectado por la Orden de Hermes. El huérfano utilizó la infancia social como base de partida. Tiene una virtud hermética heredada, lo que significa que la Magia formulaica flexible se materializará en algún momento durante el aprendizaje. Además, supone que el personaje será eventualmente encontrado y entrenado por un mago. El personaje todavía puede aprender otras virtudes herméticas (ver el siguiente capítulo), pero no tiene que usar ese sistema para adquirir la virtud hereditaria preseleccionada."
+     ]
+    },
+    {
+     "h": "Infantes con el Don"
+    },
+    {
+     "p": "El Don no siempre está presente al nacer (ver más adelante), pero si está presente, el infante con el Don tiene un ambiente mucho más duro que sus compañeros mundanos. La influencia social negativa del Don impregna toda relación en su vida, tanto íntima como incidental. La asociación a largo plazo puede anular estas reacciones sociales negativas, pero eso no garantiza que los padres sean cariñosos. Una madre podría amar a su infante con el Don, o podría rechazar inmediatamente al recién nacido. Los infantes con el Don estridente a menudo son destruidos o abandonados. Incluso los infantes con el Don regular pueden ser vistos como una maldición, y criados a regañadientes por la caridad cristiana en lugar de por el afecto de los padres. Todo depende de tus jugadores y de cómo ven los antecedentes de su personaje. Un niño con el Don abandonado dos horas después de nacer y criado por un grupo de lobos mágicos es tan viable como un niño con el Don que es amado y protegido por su madre y su padre."
+    },
+    {
+     "caja": "Semilla de historia: Trae al infante",
+     "p": [
+      "Uno de los magos de la alianza oye hablar de un niño que sospecha que tiene el Don, basándose en los informes de incendios espontáneos que se inician en presencia del niño. El pueblo está a un día de camino, por lo que envía a un grupo de grogs, los personajes de los jugadores, en una misión simple: recuperar al recién nacido. A su llegada, el infante ha incinerado la cabaña de sus padres y ha enfurecido a los aldeanos, que están a punto de quemar al infante y a sus padres como brujos. Incluso si los grogs pueden salvar a la familia y convencerlos de que traigan al infante a la alianza, el viaje de regreso es cualquier cosa menos fácil. Pequeños incendios continúan encendiéndose y llamando la atención de los seres feéricos del valle, que contraatacan a los viajeros. Mientras tanto, un halcón infernal sigue al grupo, con la esperanza de llevarse al infante mientras los grogs no prestan atención. ¿Pueden los jugadores volver de una misión tan \"simple\"?"
+     ]
+    },
+    {
+     "caja": "Semilla de historia: Una aventura introductoria",
+     "p": [
+      "La ciudad más grande de la zona está de fiesta, y gente de la zona y de los alrededores asiste. Cientos de niños han venido, incluyendo a los personajes de los jugadores. Cada jugador debe tener un personaje infantil de seis o siete años de edad. Uno o dos jugadores deben tener niños con el Don, aunque su Don aún no se ha revelado. Durante las festividades, se inicia un partido de fútbol en un campo cercano, y los niños comienzan a patear la vejiga de un cerdo inflado. A medida que el juego crece en emoción, uno de los niños con el Don experimenta su primera Turbulencia, que es una exhibición especialmente visual que interrumpe el juego. El miedo generado que surge a través de la multitud fuerza al segundo (y otros) personaje con el Don a tener una turbulencia, momentoen el cual el miedo se extiende desenfrenadamente.",
+      "Los niños con el Don se encuentran en el centro de una multitud que se reúne rápidamente. Algunos de los habitantes del pueblo gritan que los niños son brujos o demonios y que deberían ser asesinados. Unidos en su huida, los niños corren por sus vidas, reuniendo a sus leales amigos (los otros personajes de los jugadores). Separados de sus padres y apenas escapando del frenesí de la multitud, los personajes recobran el aliento mientras se esconden en un bosque cercano o de vuelta a la ciudad.",
+      "Uno de los personajes ha oído hablar de una mujer sabia que vive cerca y convence a sus compañeros de que podría ayudarles. Esta mujer es en realidad una bruja con el Don, envidiosa del poder que ejercen los magos de una alianza cercana. Sin ningún otro lugar al que acudir, los niños se dirigen a la bruja a pesar de su desconfianza hacia ella. Se ofrece a ayudar a los niños, pero esto es (naturalmente) una treta. Mientras que ella eventualmente guía a los personajes hacia la alianza, ella primero se hace amiga de ellos, así que ellos pueden actuar como espías para ella sin saberlo. Si es lo suficientemente avanzada en sus Artes Limítrofes, puede que desee tomar a uno de los niños como su propio aprendiz."
+     ]
+    },
+    {
+     "h": "El Don revelado"
+    },
+    {
+     "p": "A veces el Don es sutil y difícil de detectar. Un infante con el Don silencioso podría no ser notado nunca, mientras que un recién nacido con el Don estridente podría ser catalogado instantánea y correctamente. El Don se revela de varias maneras impredecibles. Algunas veces es evidente al nacer, otras veces se desencadena por la pubertad o por un evento traumático temprano. También puede persistir en un niño hasta bien entrada la edad adulta. Cuanto antes aparezca el Don, antes se podrá descubrir al niño y comenzar el entrenamiento hermético. Los días más difíciles de la vida de un niño con el Don son aquellos entre el momento en que se manifiesta su Don y el momento en que es aceptado como aprendiz por un mago Hermético."
+    },
+    {
+     "p": "Las consecuencias sociales negativas del Don acompañan su aparición. Tan pronto como se presenta el Don de un niño, de repente se encuentra rechazado por sus compañeros y miembros de la aldea. Incluso los padres amorosos y obedientes pueden ser afectados, ya que el Don los aleja del niño mágico. Los amigos se van y la vida se vuelve solitaria y llena de miradas sospechosas, acusaciones secretas y a veces hostilidad abierta. Mientras que la Iglesia prohíbe abandonar a los niños, algunos niños con el Don todavía son dejados en las áreas silvestres para que se las arreglen solos, y el abandono es un riesgo especialmente grande para un infante con el Don."
+    }
+   ]
+  },
+  {
+   "id": "b-turbulencia",
+   "n": "La Turbulencia",
+   "pags": "17-19",
+   "pdf": 17,
+   "bloques": [
+    {
+     "h": "Turbulencia"
+    },
+    {
+     "p": "Muchos infantes son emocionalmente volátiles, tienen arrebatos y rabietas por las cosas más pequeñas. Este comportamiento de otra manera normal puede llevar a complicaciones para un niño con el Don, dada su habilidad mágica inherente. Los despliegues emocionales intensos, o las situaciones de estrés intensificado, pueden llevar a despliegues mágicos no deseados e incontrolables. Una rabieta puede hacer que se encienda un libro cercano; un susto repentino puede hacer que se forme una nube de lluvia y estalle en una habitación; o el ataque de un matón puede hacer que el agresor sea propulsado por el aire en la dirección opuesta. Los magos herméticos se refieren a estos despliegues como Turbulencias (Latin turbula, plural turbulae): el Don incontrolado de un niño azotando y afectando al niño o a otros objetivos cercanos."
+    },
+    {
+     "h": "Incurrir en una Turbulencia"
+    },
+    {
+     "p": "Siempre que un personaje con el Don pifia en una actividad estresante que incluye magia, corre el riesgo de incurrir en una Turbulencia. \"Que incluye magia\" puede tomarse literal o vagamente. La compañía debe decidir qué tan firmemente quiere adherirse a esta regla, y de cualquier manera el Director de Juego tiene libre albedrío para decidir cuándo un niño debe comprobar para incurrir en una Turbulencia. Algunos Directores de Juego pueden decidir que estar en un aura o regio sobrenatural es suficiente para justificar una tirada de Turbulencia, mientras que otros pueden insistir en es el resultado de una pifia del uso de una Habilidad sobrenatural. Discuta esto con su grupo para que todos sepan cuándo se hará variedad. Sin embargo, los tipos de historias una que se viven allí se dividen en tres tipos, de la tirada de Turbulencia. La compañía también misma manera que el propósito de todas las debe decidir si incurrir en una Turbulencia historias se divide en tres categorías. Estos reemplaza la pifia, o es en adición tres paradigmas a cualquier del Reino otra cosa Feérico que son pueda lo suceder debido a la tirada pifiada. Para los suficientemente diferentes entre sí como para personajes más jóvenes, se sugiere que una que se les llame \"mundos\" o reinos por Turbulencia reemplace la pifia, a fin de no derecho propio, aunque todos participan de ralentizar el juego.la naturaleza del Reino Feérico. Algunos cuentos están diseñados para entretener, y Para ver si un personaje sufre una Turbulencia, Arcadia es el nombre que se le da a esa parte el jugador tira Inteligencia + dado de estrés + Aura contra el Dado de del Reino Feérico en la que se hacen estos estrés del Director de Juego (sin pifia). Las nuevos cuentos. Es con el que los jugadores turbulencias de Ars Magica son un poder pueden mágico; estar usa más la Tabla familiarizados. de Interacción Otras de historias Reinos (ArM5, relatan página 183) para determinar el valor de la historias de grandes hazañas, y aunque éstas interacción del aura. Si el jugador saca más pueden ser entretenidas, su función principal alto que el Director de Juego, el personaje incurre en una Turbulencia. Si el jugador saca menos o igual que la tirada del Director de Juego, el personaje no incurre en una Turbulencia."
+    },
+    {
+     "p": "La edad también es un factor importante. Si la tirada del jugador es menor o igual que la edad del personaje, no hay Turbulencia. Para provocar una Turbulencia, el jugador debe tirar más alto que el Director de Juego y más alto que la edad del personaje."
+    },
+    {
+     "c": "Incurrir en una Turbulencia: Inteligencia + Dado de Estrés + Aura vs. Mayor que Dado de Estrés (sin pifia) y la edad del personaje"
+    },
+    {
+     "p": "Exempli Gratia: El personaje de Erik de siete años, Eleanor, usa su habilidad sobrenatural: Sensibilidad a la magia para ver si una roca que encontró es mágica. Erik pifia la tirada y debe tirar para incurrir una Turbulencia. La Inteligencia de Eleanor es +3, modificada a -1 debido a la edad. Ella está en un Aura Mágica de 2. Erik tira un Dado de Estrés (9) + Inteligencia (- 1) + Aura (2) para un total de 10. La tirada del Director de Juego es 6. La tirada de Erik es más alta que la tirada del Director de Juego y más alta que la edad de Eleanor, así que Eleanor incurre en una Turbulencia."
+    },
+    {
+     "h": "Controlando las Turbulencias"
+    },
+    {
+     "p": "Si ocurre una Turbulencia, el personaje intenta controlarla. Esto es similar a los magos adultos controlando el Crepúsculo. El jugador tira Vitalidad + Dado de Estrés contra Puntuación de Informidad + Dado de Estrés del personaje. Si la primera tirada es mayor que la segunda, el personaje controla la Turbulencia. Si la primera tirada es menor o igual que la segunda, el personaje no puede controlar la Turbulencia."
+    },
+    {
+     "p": "Controlando una Turbulencia:"
+    },
+    {
+     "p": "Vitalidad + Dado de Estrés vs. Puntuación de Informidad + Dado de Estrés"
+    },
+    {
+     "p": "Si el personaje controla la Turbulencia, el jugador puede determinar los efectos mágicos, con la aprobación final del Director de Juego. Si el personaje no puede controlar la Turbulencia, el Director de Juego selecciona el efecto mágico. Controlar la Turbulencia puede ayudar, o al menos no dañar, al personaje y su entorno. Las Turbulencias Incontroladas son efusiones salvajes de magia incontenible, y pueden ser peligrosas."
+    },
+    {
+     "p": "Exempli Gratia, continuación: Después de incurrir en una Turbulencia Eleanor, intenta controlarla. Erik tira Vitalidad de Eleanor (modificado por la edad a -1) + un Dado de Estrés (4) para un total de 3. El Director de Juego tira Puntuación de Informidad de Eleanor (0) + Dado de Estrés (9) para un total de 9. Eleanor no controla la Turbulencia."
+    },
+    {
+     "p": "Una turbulencia suele manifestarse como un efecto mágico de baja magnitud, aunque son posibles efectos más potentes. La magnitud del efecto es la diferencia entre las dos tiradas para controlar la Turbulencia, dividida por dos. Utiliza los totales ya tirados."
+    },
+    {
+     "c": "Magnitud de la Turbulencia Controlada:"
+    },
+    {
+     "p": "((Vitalidad + Dado de Estrés) – (Puntuación de Informidad + Dado de Estrés))/2"
+    },
+    {
+     "c": "Magnitud de la Turbulencia Incontrolada:"
+    },
+    {
+     "p": "((Puntuación de Informidad + Dado de Estrés) – (Vitalidad + Dado de Estrés))/2"
+    },
+    {
+     "h": "Efectos de la Turbulencia"
+    },
+    {
+     "p": "Las turbulencias pueden manifestarse como cualquier combinación de Técnica y Forma, a veces influenciadas por las virtudes y defectos del personaje, pero no siempre. Si el personaje tiene una Afinidad o Maña con Arte, ese Arte es una buena elección. Sin embargo, el Director de Juego puede elegir cualquier combinación de arte que le guste. A pesar de los logros de Bonisagus, la magia no es una ciencia y no puede ser absolutamente controlada. El único hecho predecible de la magia es que es impredecible."
+    },
+    {
+     "p": "Para facilitar el juego, el Director de Juego, el jugador o ambos podrían predeterminar los efectos típicos que resultan de las turbulencias de un personaje. Es útil tener una serie de efectos para varias magnitudes."
+    },
+    {
+     "p": "Exempli Gratia, continuación: Eleanor no pudo controlar su Turbulencia. La puntuación total de la tirada de Informidad fue 9, menos el total de Vitalidad de 3 es 6, dividido por la mitad es 3, quedando en un efecto de tercera magnitud (nivel 15). Eleanor tiene un historial de llanto, así que Erik y su Director de Juego deciden que las lágrimas brotan poderosamente de los ojos de Eleanor hasta el atardecer, un efecto Creo Aquam de nivel 15 (base 5, +2 Sol)."
+    },
+    {
+     "p": "Por sí misma, una Turbulencia no es capaz de afectar algo con Resistencia mágica. Esencialmente, toda la energía mágica necesaria para el efecto se utiliza para crear el efecto, sin nada extra para atravesar la Resistencia mágica de un objetivo. En términos de juego, sería similar al total del lanzamiento de un mago igualando el nivel del hechizo. Sin embargo, si el personaje tiene la habilidad arcana de Penetración, entonces la Turbulencia tiene Penetración, igual a la puntuación del personaje en la habilidad. La magia simpática puede aumentar esta penetración añadiendo un multiplicador simpático a la puntuación de Penetración del personaje (ArM5, página 136)."
+    },
+    {
+     "c": "Penetración de la Turbulencia:"
+    },
+    {
+     "p": "Habilidad de Penetración x (1 + multiplicador afín)"
+    },
+    {
+     "p": "Un niño inteligente podría querer usar la energía mágica de la Turbulencias a su favor. Un personaje con el Don puede intentar forzar una Turbulencia cuando quiera. El jugador debe gastar un punto de Confianza, con lo que tira para incurrir en una Turbulencia, según las reglas anteriores. Si el jugador vence a la tirada del Director de Juego, el personaje incurre en una Turbulencia. Para recapitular: para tener éxito, la tirada del jugador debe ser mayor que la tirada del Director de Juego y mayor que la edad del personaje. Si el jugador consigue forzar una Turbulencia, todavía debe controlarla teniendo éxito con una tirada de Controlar Turbulencia. Un jugador siempre puede gastar puntos de Confianza adicionales para modificar estas tiradas."
+    },
+    {
+     "p": "Los episodios de turbulencia son cada vez más frecuentes a medida que el personaje crece. Los episodios aleatorios son infrecuentes y se hace más difícil para un personaje forzar una Turbulencia. Mecánicamente, la tirada de Incurrir una Turbulencia se vuelve más difícil a medida que el personaje crece. En algún momento, debes decidir dejar de tirar. Si la compañía lo desea, los jugadores todavía pueden hacer tiradas de Incurrir en Turbulencia para un personaje con el Don con una pifia mágica, aunque en este punto de \"pifia mágica\" debe ser interpretado literalmente, es decir, al hacer una tirada de Habilidad sobrenatural u otra tirada mágica."
+    },
+    {
+     "p": "Tendrás que decidir cómo afecta esto a tu juego. No estarás tirando por Turbulencias cuando el tiempo pase en segundo plano, así que en última instancia no importará cuando pase de estación en estación. Si una aventura ocurre en la alianza, un personaje con el Don no será capaz de hacer mucho mágicamente sin un objeto de invitación, que lógicamente sería la primera tarea del personaje antes de continuar la aventura. Los jugadores no necesitan evitar activamente las turbulencias, y deberían verlas como una consecuencia divertida de jugar con un niño sin entrenamiento emocional."
+    },
+    {
+     "caja": "Turbulencias y el Aegis de la Alianza",
+     "p": [
+      "Debido a que tu saga probablemente tiene lugar en una Alianza hermética, necesitas saber cómo interactúa una Turbulencia con el Aegis de la Alianza. Esencialmente, trate la Turbulencia como cualquier otro efecto mágico. Si el niño que incurre en la Turbulencia participó en el hechizo de Aegis de la Alianza, entonces la Turbulencia no es obstaculizada por el Aegis. Si el niño no participó en el Aegis, entonces la Turbulencia se ve afectada, y es probable que no suceda. Se resta la mitad del nivel del hechizo de Aegis de la Alianza de la tirada que el jugador hace para incurrir en una Turbulencia. Todavía existe la posibilidad de que ocurra la Turbulencia, pero es muy pequeña.",
+      "Los Magos debaten si los aprendices que todavía sufren turbulencias deben participar en el ritual del Aegis. Un aprendiz debe ser capaz de hacer magia, y su práctica regular de hechizos de bajo nivel y efectos espontáneos se vería paralizada incluso por los Aegis más débiles. Aprender un Arte significa que el estudiante lo practica durante la instrucción, lo que requiere el lanzamiento de hechizos espontáneos de bajo nivel. Algunos magos argumentan que a un aprendiz se le debe dar un objeto de invitación, como a un mago visitante, el cual se le puede quitar a voluntad, permitiendo solamente momentos específicos durante los cuales el aprendiz puede lanzar hechizos y practicar magia. El resto del tiempo, cuando no tiene un objeto de invitación, el aprendiz no puede practicar magia y no puede incurrir en turbulencias."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-historias",
+   "n": "Personajes e historias",
+   "pags": "19-22",
+   "pdf": 19,
+   "bloques": [
+    {
+     "h": "Personajes e historias de infantes"
+    },
+    {
+     "p": "Hacer el papel de un infante es todo un reto. Casi no hay oportunidades para que los infantes jueguen a los juegos de rol, y sólo unas pocas para los niños pequeños y los muy pequeños. ¡Nadie le va a pedir al niño de cuatro años que salve la alianza de los invasores mongoles!"
+    },
+    {
+     "h": "Notas sobre el diseño de personajes"
+    },
+    {
+     "p": "Los modificadores negativos de Características y Tamaño por la edad hacen que el personaje de un infante sea extremadamente frágil. Debido a que su Vitalidad es modificada por la edad, su Aguante es bajo, y su pequeño tamaño significa un menor rango de heridas. Cualquier combate probablemente resultará fatal, e incluso un pequeño percance podría resultar en una herida Media o Grave. Es obvio que un niño debe evitar el combate, pero debido a la reducción del Aguante y al estrecho alcance de las heridas, algunos jugadores pueden sugerir (con razón) que el personaje de un niño jugador debe evitar cualquier actividad que pueda resultar en daño físico."
+    },
+    {
+     "p": "Hay dos opciones para tratar con personajes infantiles que sufren daños. La primera es intercambiar heridas por defectos, como se sugiere en Lords of Men, página 125. La Opción: Mitigar las heridas mortales permite a un jugador reducir la gravedad de una herida si el personaje recibe un nuevo defecto. Una compañía podría decidir que aceptar un defecto menor reducirá una herida un paso, de media a leve por ejemplo, y un defecto mayor reducirá una herida tres pasos, de una herida mortal a una herida media. Si el defecto es aceptado antes de una de las transiciones de madurez, puede ser cambiado por otro defecto a medida que el niño crece."
+    },
+    {
+     "p": "La segunda opción es añadir la penalización del modificador de edad del personaje infantil a cualquier tirada de recuperación de heridas que el personaje necesite hacer. Los niños se dañan fácilmente, pero también sanan rápidamente. Esta opción permite una herida grave pero generalmente permite que el personaje se recupere rápidamente. Una caída de un árbol puede dejar una herida grave, pero apenas pone en peligro la vida del niño."
+    },
+    {
+     "p": "A pesar de los desafíos, jugar a un niño permite a un jugador tropezar en sus primeras aventuras mientras explora la sociedad y la cultura de la Europa mítica. Los roles de género y sus reglas asociadas pueden ser abusados y pisoteados, y los personajes adultos por lo general se ríen del fallo social hecho por el niño. Los jugadores pueden disfrutar de las ofertas de la infancia. Sus personajes se centran en el juego y no en el trabajo, y a menudo hacen caso omiso de sus responsabilidades."
+    },
+    {
+     "caja": "Grog: El hijo del herrero",
+     "p": [
+      "Características: Int +1, Per -1, Pre -1, Com -1, Fue +3, Vit +2, Des +2, Rap -2 (-4 Modificador de características por la edad)",
+      "Tamaño: -2 Edad: 7 (7)",
+      "Virtudes y defectos: Hijo de artesano; Intuición, Maña con: Herrería, Sensibilidad a la mágica; Matón, Sin sentido de la dirección, Reflejos lentos Rasgos de personalidad: Matón +3, Valiente +2, Leal +1 Combate:",
+      "Esquivar: Inic -6, Ataque n/d, Defensa -4, Daño n/d Puñetazo: Inic -6, Ataque +1, Defensa -3, Daño -1 Aguante: -2 Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-3), -3 (4-6), -5 (7-9), Incapacitado (10-12), Muerto (13+)",
+      "Habilidades: Conocimiento de área 1 (lugares escondidos), Atletismo 2 (correr), Pelea 2 (puño), Encanto 1 (madres), Artesanía: Herrería 2 + 2 (artículos pequeños), Don de gentes 1 (padres), Sensibilidad a la magia 1 (auras), Idioma materno 5 (jerga picante), Nadar 2 (estanques)",
+      "Equipo: Ropa similar a la de su padre: camisa y pantalones caseros, delantal de cuero.",
+      "Carga: 0 (0)",
+      "Apariencia: Un chico de hombros anchos con ojos azules y una sonrisa burlona.",
+      "El hijo del herrero es un matón. Es más fuerte que sus compañeros y lo sabe. No está deseando pasar una vida como herrero en la aldea, lo que podría explicar por qué acosa a los otros niños. Su Sensibilidad a la magia lo atrae inexplicablemente hacia regiones mágicas y auras, y su Sin sentido de la dirección significa que invariablemente no puede encontrar el camino a casa.",
+      "Este personaje utiliza la Infancia Atlética como base de partida."
+     ]
+    },
+    {
+     "h": "Historias de infantes"
+    },
+    {
+     "p": "La Europa mítica es un lugar de maravilla. La civilización, ya sea una aldea, un castillo o una Alianza, ofrece una cornucopia de experiencias nuevas e intrigantes para un infante. Las tierras salvajes, los campos y el bosque más allá, son aún más tentadores, y las aventuras desconocidas que yacen más allá de esas áreas son aún más atractivas para un niño excitable. Todo es nuevo, y poco es familiar."
+    },
+    {
+     "p": "Los días perezosos de jugueteo pasan rápidamente como el agua de un arroyo. No pasará mucho tiempo antes de que los niños se vean inmersos en el trabajo de sus padres, ¡así que disfruten del sol! Utiliza las sesiones de juego para resaltar las partes de la sociedad medieval que encuentras fascinantes o especialmente entretenidas. Deja que los niños corran salvajes por el mercado y roben una manzana o dos, y miralos huir cuando aparezca el alguacil local y su perro guardián."
+    },
+    {
+     "p": "La mayoría de las historias que involucran a infantes probablemente los presentarán como personajes del Director de Juego e incluirán a sus padres u otros adultos. Ellos son los objetos de la aventura en lugar de los sujetos, y están ahí para ser observados, rescatados, custodiados, encontrados o raptados. Los infantes son irascibles y difíciles de manejar. Pueden agravar un simple día de viaje con dificultades y problemas. Si tu grupo incluye el personaje infantil de un jugador, no tiene que tener el foco de atención durante toda la sesión de juego, y es importante cambiar el énfasis para incluir a otros personajes adultos. Es fácil dejar que las historias infantiles se deslicen hacia escapadas tontas de humor de baño y divagaciones tangenciales, y mientras que una historia así puede ser agradable una o dos veces, rápidamente puede llegar a ser molesta."
+    },
+    {
+     "p": "Por otro lado, las historias infantiles pueden incluir muchos elementos de una historia dirigida a personajes mayores: fugas in extremis, resolución de rompecabezas, identificación del culpable y salvar el día. La escala y el nivel de amenaza son importantes, y deben ser ajustados para los personajes más jóvenes. En lugar de escabullirse a través de un campamento enemigo por la noche, tal vez un grupo de infantes tenga que escabullirse a través del personal de cocina."
+    },
+    {
+     "h": "Infantes y animales"
+    },
+    {
+     "p": "Los niños tienen una inclinación natural por los animales, e incluso la mula más fea y obstinada puede ser un atractivo foco de atención para un niño curioso. Los animales también se sienten curiosamente atraídos por los niños y proporcionan amplias ideas para historias y aventuras. Un animal curioso, como un gato, quiere saber lo que el niño está haciendo; un animal asustadizo, como un caballo, puede querer seguridad física; un animal imprudente, como un sabueso, quiere que el niño venga a jugar con él; y un animal agresivo, como un toro, quiere afirmar su dominio sobre el niño. Los animales sobrenaturales también están interesados en los infantes, y tales bestias son mucho más interesantes que sus contrapartes mundanas. Los infantes son blancos tentadores, especialmente cuando el padre o la madre o la persona que los cuida están distraídos. Los animales divinos podrían querer ofrecer una bendición rápida, o simplemente disfrutar del dulce olor de un infante amamantado. Los animales infernales probablemente quieran un bocado rápido. Los animales feéricos rara vez pierden la oportunidad de interactuar con un niño, y la curiosidad de los animales mágicos a menudo se despierta lo suficiente como para investigar. Cualquier animal con una puntuación de poder que viva cerca de los niños puede sentirse atraido."
+    },
+    {
+     "c": "Ideas de historia"
+    },
+    {
+     "p": "La visita de un animal con Poder conduce normalmente a una historia. Lo más probable es que los personajes de sus jugadores sean cuidadores adultos y no infantes. En lugar de ser tentado, seducido o secuestrado por una bestia mágica, la historia podría involucrar la prevención de tal evento. Mientras que las pistas visuales pueden indicar la afiliación del reino de una bestia - un perro de tres cabezas que respira fuego es probablemente infernal -, la mayoría de las veces, sin ayuda mágica será difícil decir la afiliación del reino de una criatura. ¿Ese zorro está interesado en ayudar al hijo del personaje o en comérselo? Una superstición local sugiere dejar a un infante recién nacido solo en un claro durante la noche, con la esperanza de que llegue un lobo feérico para lamerlo y legarle poderes sobrenaturales. ¿Permitirá un grog de la Alianza que su esposa tome a su recién nacido y lo deje toda la noche en el claro? Tal vez los personajes de los jugadores son otros grogs que deben impedir que otro grog siga el consejo de su esposa."
+    },
+    {
+     "p": "Muchos animales sobrenaturales, especialmente mágicos y las bestias feéricas, pueden hablar. Los niños no serán dejados solos durante los primeros años de la infancia, pero los niños de cuatro o cinco años pueden ser dejados en un lugar seguro para jugar juntos. Desde el punto de vista agrícola, muchas Alianzas son similares a las pequeñas aldeas, y durante las estaciones de siembra y cosecha, los niños mayores pueden ser abandonados a su suerte en un rincón del campo donde trabajan sus padres. Un comienzo inocuo, arrojando piedras a través de un arroyo que fluye mientras la madre y el padre están trillando trigo, de repente podría volverse siniestro cuando una serpiente se acerca a los niños y les pregunta si quieren jugar. Los niños mayores, los de seis y siete años, estarían ayudando a sus padres en esta situación. Decir a los personajes de los infantes mayores que encuentren a los infantes más pequeños perdidos podría conducir a una aventura espectacular."
+    },
+    {
+     "p": "Muchos animales sobrenaturales simpatizan con los roles de sus contrapartes mundanas, todo por algún esquema de otro mundo incomprensible para los humanos. Los personajes pueden ayudar a un animal Divino a trabajar o a un animal feérico a encontrar alimento. Un personaje curioso podría deambular por el pueblo vecino sin razón conocida, sólo para descubrir que un toro infernal está aterrorizando a las vacas locales. Los dilemas morales, un elemento básico de los cuentos infantiles medievales y modernos, pueden introducirse haciendo que el deseo de un animal entre en conflicto con el deseo de un habitante de la alianza. Un ratón mágico quiere construir un nido al lado de la chimenea, pero el cocinero continuamente ahuyenta al ratón. El cocinero quiere una cocina limpia y el ratón quiere una madriguera caliente; ¿a quién apoyan los niños?"
+    },
+    {
+     "p": "Los niños con el Don son a menudo más curiosos y tradicionalmente más inteligentes que sus compañeros de juego, y pueden buscar animales sobrenaturales a propósito, dejando a menudo la seguridad del hogar para vagar sin rumbo en busca de lo fantástico e increíble. Un personaje infantil con el Don no sería el primero en intentar salvar a un burro de un amo opresor, pedirle a un lobo hambriento que deje de acechar a un rebaño de ovejas, o ayudar a un mirlo varado a encontrar su camino de vuelta al nido. Los animales sobrenaturales pueden reaccionar al Don de manera diferente, aunque muchos lo hacen de la misma manera que los humanos mundanos. Los animales mundanos sufren la misma reacción social negativa a los jóvenes con el Don que los humanos mundanos."
+    },
+    {
+     "caja": "Semilla de historia: El cuento de un niño pequeño",
+     "p": [
+      "Un personaje infantil pasa el día jugando con un artículo del hogar que su familia valora: quizás el único cucharón de la familia, la pala favorita de su padre o el collar de plata de su madre. Convocado para la cena, el niño lo deja afuera y no recuerda haberlo dejado hasta más tarde, mientras está acostado en la cama durante la noche. Temeroso de las repercusiones, el niño se levanta de la cama y se va corriendo al lugar donde vio el objeto por última vez. Se ha ido. ¿Los seres feéricos lo tomaron? ¿Otro niño? ¿O fue su padre o su madre a recogerlo, lo que significa que una paliza al despertar le está esperando? El niño despierta a sus hermanos, y quizás a adultos comprensivos (una niñera u otro grupo de personas), y comienza la búsqueda del objeto a medianoche."
+     ]
+    },
+    {
+     "caja": "Semilla de historia: ¿Quién robó al infante?",
+     "p": [
+      "Un infante con el Don es robado de su cuna en la noche. El grito de la familia atrae a los personajes de los jugadores (todos ellos aldeanos de rango de grog) por la mañana, y el anciano del pueblo encarga a los personajes de los jugadores que encuentren y devuelvan al infante. El sendero lleva a través de los bosques cercanos y a las colinas desconocidas. ¿El culpable es un troll que intenta comerse al niño, un elfo que se olvidó de dejar un reemplazo de un cambiante, un brujo limítrofe que planea sacrificar al niño, o un mago hermético que planea criar y entrenar al infante? ¿Y qué destino es peor?"
+     ]
+    },
+    {
+     "caja": "Semilla de historia: El Clérigo curioso",
+     "p": [
+      "En el siglo XIII, un clérigo llamado Odo de Cheriton deambula por la Europa Mítica, recopilando historias sobre animales para usarlas como ejemplos de comportamiento moral adecuado en sus sermones. Viajando principalmente por los tribunales de Normandía y el Rin, ha acumulado una gran colección de cuentos, que ha añadido a las versiones medievales de algunas de las fábulas de Esopo, quizás el mejor narrador de historias de animales de todos los tiempos. Las fábulas son breves, los animales siempre pueden hablar y exhibir regularmente tipos de comportamiento humano, y el cuento siempre termina representando un valor moral.",
+      "Odo se puede usar de varias maneras. Él puede venir a la alianza porque ha escuchado que un niño que vive allí ha tenido aventuras con animales. Puede entrevistar al niño sobre estas aventuras, o utilizarlo para llevarlo a conocer animales locales interesantes. Los magos probablemente sospecharán de este curioso clérigo, dudando de que sea un simple coleccionista de cuentos y creyendo que tiene propósitos más secretos. Por el contrario, podría venir a predicar en contra de las interacciones del niño con los animales, diciendo que sólo los antiguos sabían cómo interpretar correctamente el comportamiento animal y que tales prácticas de hoy en día ponen en peligro el alma del niño, ya que Satanás pone una trampa fácil para los jóvenes e inocentes.",
+      "Esto también significa que las Fábulas de Esopo son populares en 1220, y que cualquier número de esos maravillosos cuentos pueden ser adaptados a una aventura. Estos son algunos ejemplos, llamados así por las fábulas de las que han sido extraídos. Al igual que los bestiarios medievales, que en la Europa Mítica describen animales mágicos (a menudo Animales de virtud), los animales de las Fábulas de Esopo son también criaturas sobrenaturales.",
+      "LAS RANAS Y LA BATALLA DE LOS TOROS",
+      "Una rana mágica le pide ayuda a un niño aprendiz para evitar que los toros cercanos luchen por el control de un rebaño. A la rana le preocupa que los toros perdedores invadan su estanque y destruyan su hábitat. Los toros están luchando por una vaca en particular, una reciente incorporación a la manada. Quitar la vaca detendrá la batalla pero enfurecerá al dueño de la manada. Los niños pueden intentar detener la batalla o erigir medios para proteger el estanque de la rana de los bovinos vencidos.",
+      "EL LOBO, EL ZORRO Y EL LEÓN REPARTIENDO EL BOTÍN",
+      "Un lobo herido se acerca a los personajes de los niños en busca de justicia. Él y sus compañeros, un zorro y un león, habían acordado ir a cazar juntos. Atrapó una rata grande, el zorro atrapó un ganso, y el león un cuervo flaco. Cuando llegó el momento de dividir las capturas para la cena, el lobo sugirió que cada depredador comiera lo que capturó. El león respondió golpeando al lobo. El zorro sugirió entonces que el león se lo llevara todo y dejara lo que quedaba para los otros dos. El león estuvo de acuerdo. El lobo se escabulló, y ahora pide a los personajes que castiguen al adulador zorro y rescaten la rata grande del león.",
+      "EL PAVO REAL ELEGIDO REY DE LOS PÁJAROS",
+      "Un gorrión aterriza en el alféizar de la ventana del laboratorio y le cuenta a un aprendiz un cuento. Los pájaros celebraron un gran congreso, en el que eligieron al pavo real como rey por su belleza. Un cuervo no estuvo de acuerdo, preguntando si el pavo real podía proteger al rebaño del ataque usando su belleza. Los otros pájaros desautorizaron al cuervo, que salió volando enfurecido. El gorrión vio entonces al cuervo hablando con un águila, y escuchó el plan del cuervo: que el águila atacaba a las aves para probar que el cuervo tenía razón y el pavo real era débil. Aterrorizado por el ataque, el gorrión pide ayuda al niño."
+     ]
+    }
+   ]
+  }
+ ]
+}

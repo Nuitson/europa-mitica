@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 236">
+<title>Escudo del Tribunal de Roma</title>
+<clipPath id="e"><path d="M6 6H194V64C194 150 152 200 100 230C48 200 6 150 6 64Z"/></clipPath>
+<filter id="t" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .07 1.6 0 0 0 -.62"/></filter>
+<filter id="m" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .1 1.3 0 0 0 -.55"/></filter>
+<filter id="h" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="a"/><feFlood flood-color="#3a2a12"/><feComposite in2="a" operator="in" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<g clip-path="url(#e)"><path d="M6 6H194V64C194 150 152 200 100 230C48 200 6 150 6 64Z" fill="#962a1e"/></g>
+<g transform="translate(100 112) rotate(38)" filter="url(#h)"><circle cx="0" cy="66" r="14" fill="none" stroke="#efe5cc" stroke-width="7"/><path d="M-3.600 54V-66H3.600V54Z" fill="#efe5cc"/><path d="M3 -66H26V-52H18V-46H26V-32H3Z" fill="#efe5cc"/><rect x="-6.500" y="44" width="13" height="6" rx="2" fill="#efe5cc"/></g><g transform="translate(100 112) rotate(-38) scale(-1 1)" filter="url(#h)"><circle cx="0" cy="66" r="14" fill="none" stroke="#d39e2a" stroke-width="7"/><path d="M-3.600 54V-66H3.600V54Z" fill="#d39e2a"/><path d="M3 -66H26V-52H18V-46H26V-32H3Z" fill="#d39e2a"/><rect x="-6.500" y="44" width="13" height="6" rx="2" fill="#d39e2a"/></g>
+<g clip-path="url(#e)"><rect width="200" height="236" filter="url(#m)" opacity=".55"/><rect width="200" height="236" filter="url(#t)" opacity=".5"/></g>
+<path d="M6 6H194V64C194 150 152 200 100 230C48 200 6 150 6 64Z" fill="none" stroke="#3a2a12" stroke-width="7" stroke-linejoin="round"/>
+<path d="M14 14H186V64C186 145 147 192 100 221C53 192 14 145 14 64Z" fill="none" stroke="#d39e2a" stroke-width="2.4" opacity=".8"/>
+</svg>

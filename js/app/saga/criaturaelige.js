@@ -13,9 +13,9 @@
      de hechizos del editor de personajes (creation/sptab.js); cada reino pasa el hechizo a un poder con sus reglas. */
 import { imgVd } from '../imagenvd.js';
 import { ABBR, ARTS_F, ARTS_T, h } from '../base.js';
-import { ABIL_CATS, ABIL_STD, CAT_OF, tkey } from './state.js';
+import { ABIL_CATS, ABIL_STD, CAT_OF, claveOficio, filaHab, tkey, usoOficio } from './state.js';
 import { cell, datalist, inp, sel, toast } from './core.js';
-import { abCost, abLvl, afXp, catHab, guessCat, multNum, multPx, multTxt } from './rules.js';
+import { abCost, abLvl, afXp, catHab, guessCat, manaHab, multNum, multPx, multTxt } from './rules.js';
 import { pxHab } from './criaturaregla.js';
 import { openVdTab } from '../creation/vdtab.js';
 import { openSpellTab } from '../creation/sptab.js';
@@ -107,7 +107,7 @@ export function eligeVdCualidad(x, listo) {
 export function efectosHab(cr) {
   const pj = comoPj(cr), F = vdEffects(pj);
   const cuantas = (l, clase, f) => l.filter(x => vdFx(x, clase) === f).length;
-  return { af: (n, cat) => multPx(F, n, cat), mana: n => F.mana.hab[tkey(n)] || 0, car: F.car,
+  return { af: (n, cat) => multPx(F, n, cat), mana: n => manaHab({ fx: F }, n), car: F.car,
     carPts: 3 * cuantas(pj.virtudes, 'virtud', 'carMas') - 3 * cuantas(pj.defectos, 'defecto', 'carMenos') };
 }
 /* lo que hace en una criatura una Virtud o un Defecto que la página conoce (el resto se apunta en su sitio) */
@@ -298,14 +298,19 @@ export function bloqueHab(o) {
   const arr = o.lista;
   const rejilla = h('div', { class: 'hab-grid', lang: 'es' });
   const espCaja = h('div', { class: 'hab-esp' });
-  const filaDe = n => arr.find(x => tkey(x.n) === tkey(n));
+  const filaDe = n => filaHab(arr, n);
+  const verOficios = new Set();   // las secciones de oficios que se ven enteras
   const pxDe = n => { const r = filaDe(n); return r ? pxHab(r) : 0; };
   /* las de la pantalla, por categorías: todas las del libro básico (también las Sobrenaturales, que piden su Virtud) y después las
      propias de la criatura */
   function listaHab() {
     const grupos = new Map(ABIL_CATS.map(c => [c, []])), vistas = new Set(), sob = sobGranted(o.pj());
+    // (un oficio que ya tiene, escrito como sea, va con su nombre)
+    const mios = new Set(arr.filter(x => x.cat !== 'Reputaciones').map(x => claveOficio(x.n)).filter(Boolean));
     Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => {
-      vistas.add(tkey(n)); grupos.get(c).push({ n: n, std: true });
+      const of = claveOficio(n);
+      if (of && mios.has(of)) return;
+      vistas.add(tkey(n)); grupos.get(c).push({ n: n, std: true, oficio: !!of });
     }));
     sob.names.forEach(n => { if (!vistas.has(tkey(n)) && !ABIL_STD.Sobrenaturales.some(s => sob.has(s) && tkey(s) === tkey(n))) { vistas.add(tkey(n)); grupos.get('Sobrenaturales').push({ n: n, std: false, cat: 'Sobrenaturales' }); } });
     const propias = [];
@@ -352,7 +357,7 @@ export function bloqueHab(o) {
       dibuja();
       o.cambio();
     } }, '×');
-    fila.appendChild(h('span', { class: 'hg-n' }, [h('span', { class: 'hg-nt', text: a.n })].concat(marcas, [quitar])));
+    fila.appendChild(h('span', { class: 'hg-n' }, [h('span', { class: 'hg-nt', text: a.n, title: usoOficio(a.n) || null })].concat(marcas, [quitar])));
     fila.appendChild(lv); fila.appendChild(fa); fila.appendChild(px);
     return fila;
   }
@@ -367,7 +372,10 @@ export function bloqueHab(o) {
       rejilla.appendChild(h('div', { class: 'hg-h' }, [h('span', { class: 'hg-t', text: cat }), h('i', { text: 'Nivel' }), h('i', { text: 'Faltan' }), h('i', { text: 'PX' }),
         aviso ? h('small', { class: 'vtag warn hg-warn', text: aviso, title: 'Para comprar Habilidades ' + G_TXT[g] + ' necesita una Virtud o un Defecto que las permita: ' + G_HOW[g] + '.' }) : null]));
       const motivo = a => (cat === 'Sobrenaturales' && !sob.has(a.n) ? 'Habilidad Sobrenatural: necesita la Virtud que la da (elígela en Virtudes y Defectos).' : aviso ? 'Para comprar Habilidades ' + G_TXT[g] + ' necesita una Virtud o un Defecto que las permita: ' + G_HOW[g] + '.' : '');
-      l.forEach(a => rejilla.appendChild(celda(a, F, cat, motivo(a))));
+      // los oficios que no tiene van plegados
+      const ver = verOficios.has(cat), n = l.filter(a => a.oficio).length;
+      l.filter(a => ver || !a.oficio).forEach(a => rejilla.appendChild(celda(a, F, cat, motivo(a))));
+      if (n) rejilla.appendChild(h('button', { type: 'button', class: 'btn ghost', 'aria-expanded': ver ? 'true' : 'false', onclick: () => { if (ver) verOficios.delete(cat); else verOficios.add(cat); dibuja(); } }, ver ? 'Ocultar los oficios' : 'Ver los oficios (' + n + ')'));
     });
     dibujaEsp();
     if (focoK) { const t = rejilla.querySelector('.hg-row[data-k="' + focoK + '"] .hg-px'); if (t) setTimeout(() => t.focus(), 0); }
@@ -390,7 +398,9 @@ export function bloqueHab(o) {
     const k = tkey(n);
     if (!filaDe(n) && !CAT_OF[k]) arr.push({ n: n, cat: catSel.value, esp: '', px: 0 });
     nombre.value = '';
-    dibuja(k);
+    const r = filaDe(n);
+    verOficios.add(r ? r.cat : guessCat(n));
+    dibuja(r ? tkey(r.n) : k);
     o.cambio();
   };
   nombre.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); anade(); } });

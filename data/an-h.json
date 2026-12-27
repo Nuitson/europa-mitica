@@ -1,0 +1,1428 @@
+{
+ "fuente": "«Magia Antigua» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "h-himnos",
+   "n": "Los himnos de Apolo",
+   "pags": "103-109",
+   "pdf": 103,
+   "bloques": [
+    {
+     "h": "Capítulo Occho"
+    },
+    {
+     "h": "Magia Hiperbórea"
+    },
+    {
+     "p": "Yo mismo solía ser aún más cínico que tú sobre estas cosas, porque pensaba que no había manera de que pudieran suceder, pero cuando vi por primera vez al visitante extranjero volar -provenía del pueblo hiperbóreo, como él dijo- llegué a creer, y me sentí superado, a pesar de haber resistido durante tanto tiempo. Porque, ¿qué se suponía que debía hacer cuando lo vi viajando por el aire en mitad del día, caminando sobre el agua, y paseando por el fuego a un ritmo pausado?"
+    },
+    {
+     "p": "—Cleodemus, en Philopseudes de Lucian, 13-5"
+    },
+    {
+     "p": "Hiperbórea, la tierra más allá del viento del norte, es un lugar de magia y misterio sin igual. solo los más grandes héroes han vislumbrado la serena isla, y solo unos pocos Hiperbóreos han dejado su paraíso terrenal. Abundan las leyendas sobre las grandes y misteriosas habilidades arcanas que poseían los Hiperbóreos."
+    },
+    {
+     "p": "Los Hiperbóreos eran conocidos por sus misteriosos métodos y su extraña magia. Los registros de la antigüedad hablan de su legendaria capacidad para volar y viajar instantáneamente, de su poder para proyectar su espíritu, visitar el mundo de estos espíritus, transformarse en aves y realizar una poderosa magia del inframundo. Una historia cuenta que un Hiperbóreo convocó a poderosos espíritus y fantasmas, reanimó cadáveres y llamó a la luna, mientras que otras cuentan que el Hiperbóreo Aristeas volvió a la vida después de siete años muerto y vivió durante cientos de años. El historiador romano Aelian escribió que los sacerdotes Hiperbóreos visitaban regularmente al norte de Grecia para adorar a Apolo, mientras que Heródoto, en sus Historias, afirma que los Hiperbóreos fueron “poseídos por Apolo”."
+    },
+    {
+     "p": "Muchos magos de la Orden de Hermes identifican Hiperbórea con el mítico Reino de la Magia, parecido a Arcadia; otros afirman que es una regio muy al norte del Tribunal de Novgorod donde Apolo Febo yace dormido. Algunos Buscadores Herméticos creen que los Hiperbóreos son los Antiguos, una raza de Nephilim, o un pueblo engendrado de la sangre de los titanes."
+    },
+    {
+     "p": "Este capítulo detalla la magia de los Hiperbóreos, los secretos de su templo olvidado, y los de la tierra de Hiperbórea misma."
+    },
+    {
+     "h": "Los Himnos Hiperbóreos de Apolo"
+    },
+    {
+     "p": "La tradición dice que Latona [Leto] nació allí [Hiperbórea], y por eso los habitantes veneran a Apolo más que a cualquier otro dios. Son, en cierto modo, sus sacerdotes, ya que diariamente lo celebran con continuos cantos de alabanza y le rinden abundantes honores."
+    },
+    {
+     "p": "—Hécateo de Abdera, Peri Hiperbóreo"
+    },
+    {
+     "p": "En épocas pasadas Apolo Febo, “El Resplandeciente”, enseñó sus himnos (también llamados consagraciones), los nombres sagrados de los Señores del Mundo Invisible, a la gente del sol de Hiperbórea. Para los Hiperbóreos los himnos de Apolo son sagrados, aunque su poder deriva del reino mágico, no del divino."
+    },
+    {
+     "p": "Los sacerdotes Hiperbóreos originales conocían cientos de consagraciones, que estaban inscritas en tablillas de oración y en edificios sagrados. Los himnos Hiperbóreos incorporaban nombres místicos, lo que permitía a quienes los conocían entrar en trance e impregnarse de la esencia de Apolo."
+    },
+    {
+     "h": "Cantar los himnos"
+    },
+    {
+     "p": "Cada himno se aprende como una Habilidad Sobrenatural, por lo que se aplican las reglas normales para el aprendizaje de múltiples Habilidades Sobrenaturales (ver ArM5, página 248). solo los personajes con el Don o con la Virtud Himnista Hiperbóreo pueden recitar un himno con éxito y obtener los poderes sobrenaturales que éste proporciona. Hay que tener en cuenta que es muy difícil para un Magus hermético aprender un himno Hiperbóreo, aunque podría estudiar cualquier himno descubierto para ganar Aprehensión con el objetivo de la integración y los Avances."
+    },
+    {
+     "h": "Nuevas Virtudes"
+    },
+    {
+     "c": "Himnista Hiperbóreo"
+    },
+    {
+     "p": "Menor, Sobrenatural Tu personaje conoce las canciones místicas que componen un himno Hiperbóreo a Apolo. Tu personaje comienza con un himno recitado, que confiere la habilidad sobrenatural de [Himno] 1, y 15 niveles de Poderes (que ya se han infundido al comienzo del juego). Estos pueden ser incrementados durante la creación del personaje como es normal (aunque debes gastar estaciones en el juego para infundir Poderes adicionales). Puedes elegir esta Virtud varias veces para que tu personaje conozca otros himnos."
+    },
+    {
+     "c": "Descendiente Hiperbóreo"
+    },
+    {
+     "p": "Menor, Sobrenatural Tu personaje es descendiente de sangre del pueblo elegido de Apolo, el pueblo del sol de Hiperbórea. Tu personaje tiene una comprensión intuitiva de las motivaciones y deseos de las criaturas mágicas, en particular de los espíritus; además, es más probable que los seres mágicos reaccionen favorablemente hacia tu personaje, e incluso pueden tratarlo como una criatura de igual (o mayor) categoría."
+    },
+    {
+     "p": "Tu personaje es más longevo que la mayoría de la gente, ganando un -2 a todas las tiradas de Envejecimiento y un bono +1 al resistirse a la enfermedad. Tu personaje también puede aprender Conocimiento Mágico durante la creación del personaje."
+    },
+    {
+     "c": "Descendiente Hiperbóreo"
+    },
+    {
+     "p": "Mayor, Hermética Las raíces Hiperbóreas de tu personaje son particularmente fuertes; el personaje puede incluso ser descendiente de un Hiperbóreo famoso como Abaris o las doncellas Hiperbóreas de Delos. El aspecto de su personaje se asemeja al de los Hiperbóreos, y puede verse luminiscente y con la piel dorada. A medida que el personaje sufre informidad, comienza a brillar suavemente por la noche (esto ocurre en una Puntuación de Informidad de 3 o más)."
+    },
+    {
+     "p": "Esta es una variación de Sangre mítica (ArM5, página 87); el personaje obtiene todos los beneficios de la Virtud Menor Descendiente Hiperbóreo, así como los demás beneficios de la hechicería otorgados por Sangre mítica."
+    },
+    {
+     "p": "Además, tu personaje puede realizar una de las dos hazañas mágicas comunes a los Hiperbóreos: la capacidad de transformarse en un pájaro (ya sea un cuervo o un cisne), o de volar, según los hechizos Herméticos equivalentes, Manto de plumas negras (nota: no requiere capa) y Cabalgar los vientos. Ambos poderes tienen una Penetración +0 y requieren palabras (canción) y gestos (libaciones) para invocarse. Esto reemplaza la libre elección que la Sangre mítica le otorga."
+    },
+    {
+     "caja": "Nueva Habilidad sobrenatural: Himno Hiperbóreo",
+     "p": [
+      "Tu personaje conoce el nombre sagrado de Apolo Febo, y ha memorizado las complejas e intrincadas oraciones, fórmulas y entonaciones vocálicas necesarias para realizar una recitación. Hay una habilidad diferente y única para cada himno Hiperbóreo. Los himnos se recitan en el idioma Hiperbóreo; sin embargo, tu personaje no necesita saber el idioma para recitar un himno, ya que las palabras necesarias se aprenden de memoria.",
+      "Por cada nivel de Habilidad Himno, tu personaje gana 15 niveles de poderes (ver abajo para más detalles).",
+      "Los himnos no solo representan el conocimiento de los nombres sagrados; si se ejecutan correctamente también caracterizan fundamentalmente la forma en que tu personaje expresa la magia. Debido a esto, la puntuación de tu personaje en un himno se suma a su puntuación de aguante contra el daño causado por los principios de ese himno. Este bono no se acumula con otros bonos de las Artes u otros himnos -solo se aplica el bono más alto.",
+      "Los himnos también se pueden usar en el laboratorio, añadiendo la habilidad al Total de Laboratorio de tu personaje si el himno implica el efecto u objeto que se está encantando.",
+      "Especialidades: efectos específicos, en circunstancias específicas, que involucren a personas específicas. ( Sobrenatural)"
+     ]
+    },
+    {
+     "caja": "Lengua Muerta: Hiperbóreo",
+     "p": [
+      "Esta habilidad permite a tu personaje hablar la lengua nativa de Hiperbórea, una lengua profundamente mística entendida por los espíritus. Para el oído inexperto, el Hiperbóreo suena similar al Griego Antiguo (Ático), y un personaje versado en Griego Antiguo puede incluso ser capaz de entender lo esencial de lo que se está diciendo, como si su puntuación en Hiperbóreo fuera cuatro puntos menor que su puntuación en Griego Antiguo (si esto redujera la puntuación a cero o menos, entonces el personaje no puede entender lo que se está diciendo). Tu personaje también puede hablar con muchos espíritus y otras criaturas mágicas etéreas, y también es capaz de entenderlos. Conocer el Hiperbóreo ayuda en la recitación de las consagraciones sagradas en Hiperbóreo, pero no es imprescindible. Hay que tener en cuenta también que el alfabeto usado para el Hiperbóreo se asemeja al alfabeto de la Antigua Grecia, pero requiere un nivel separado en Artes Liberales para conocerlo.",
+      "Especialidades: uso cotidiano, poesía, uso religioso, hablar con los espíritus. (Académica)"
+     ]
+    },
+    {
+     "p": "Finalmente, tu personaje gana (sin coste extra) un Defecto de Personalidad Menor, Condicionado, y sigue el alto código moral de Apolo Febo (ver inserto, Rasgos de personalidad apolíneos)."
+    },
+    {
+     "caja": "Iluminación: Informidad Hiperbórea",
+     "p": [
+      "Un personaje con el Don que aprenda los himnos Hiperbóreos como su primera y principal tradición mágica obtiene una forma única de Informidad llamada Iluminación en lugar de la Informidad genérica (ArM5, páginas 248-251) o Crepúsculo Hermético (ArM5, página 141). A medida que la Magia Hiperbórea infunde al practicante la esencia de Apolo, y según el personaje gana más y más Informidad, toma aspectos de Apolo y se vuelve cada vez más parecido a un espíritu. Los Hiperbóreos llamaron a esto “Iluminación” o “La Luz de Apolo”, y la acogieron y la temieron a la vez. La Iluminación no afecta a los magos herméticos, que siempre experimentan el Crepúsculo.",
+      "La Luz de Apolo",
+      "Los hechiceros hiperbóreos que sufren Informidad obtienen un rasgo de personalidad apolíneo con un nivel igual a su Puntuación de Informidad. Además, si el hechicero Hiperbóreo gana más de dos Puntos de Informidad a la vez, puede ser abrumado por la esencia de Apolo (los puntos ganados por encantamientos que duren más de una estación no cuentan). El personaje debe hacer una tirada de Control de Iluminación de Vitalidad + Concentración + Puntuación más alta de habilidad de Himno + dado de estrés vs. Factor de Dificultad de la Puntuación de Informidad actualizada del personaje + número de Puntos de Informidad ganados + aura + modificadores + dado de estrés para retener el control.",
+      "Tirada de Control DE Ilumina-",
+      "ción: Vitalidad + Concentración + Puntuación más alta de habilidad Himno + dado de estrés",
+      "Factor de Dificultad de Ilumi-",
+      "nación: Puntuación de Informidad actualizada del personaje + número de Puntos de Informidad ganados + aura + modificadores + dado de estrés",
+      "Los modificadores del Factor de Dificultad son Descendiente Hiperbóreo ( -2 para la Virtud menor o -4 para la Virtud mayor) y el número de Poderes infundidos (+1 por cada 30 niveles de Poderes infundidos).",
+      "Si el personaje tiene éxito, entonces conserva el control. De lo contrario, es sobrepasado por la Luz de Apolo. Esto se manifiesta típicamente en una de las siguientes dos maneras. En primer lugar, el personaje puede transformarse en uno de los animales sagrados de Apolo (un cuervo, un cisne o un toro); en segundo lugar, su espíritu puede separarse de su cuerpo (que cae inconsciente y puede parecer muerto). El jugador del personaje transformado debe decidir qué tipo de transformación afecta a su personaje, y esto permanece igual durante el resto de la vida del personaje.",
+      "Esta transformación dura un número de horas igual al número total de Puntos de Informidad que tiene el personaje. Mientras esté transformado, el personaje pierde sus facultades humanas y no puede invocar ningún himno u otros Poderes que requieran una decisión consciente para utilizarlos. El personaje transformado tampoco puede cambiar de nuevo a la forma humana (por cualquier medio que no sea milagroso) o no puede volver a entrar en su cuerpo. Mientras que esté en forma de espíritu, el personaje está totalmente controlado por sus emociones y no puede tomar ninguna decisión racional. Los poderes automáticos o continuos pueden seguir estando activos. Para la magia hermética el personaje aparece totalmente como un animal o un espíritu durante este tiempo (y por lo tanto se ve afectado por la magia Animal, o Mentem y Vim, solamente). El personaje puede recordar el tiempo pasado transformado como si fuera un sueño reciente.",
+      "Al final de la duración de la transformación, el personaje debe intentar afirmar su naturaleza humana. Esto requiere una segunda tirada de Control, aunque el total que el personaje necesita superar es simplemente su Puntuación de Informidad + aura + modificadores (no es tirada de estrés). Si esto tiene éxito, el personaje vuelve a su forma humana, o puede volver a habitar su cuerpo; si falla, el personaje permanece transformado durante todo un día, y puede volver a tirar con una penalización de -1 (acumulativa). Eventualmente, la Puntuación de Informidad de un hechicero Hiperbóreo llega a ser tan grande que la transformación se hace completa e irreversible.",
+      "El Rayo Brillante: Algunos hechiceros Hiperbóreos disfrutaron de la Iluminación. Al fallar voluntariamente la tirada de Control, ganaban un número de Puntos de Informidad adicionales igual a su Puntuación de Informidad + aura + modificadores, y a cambio ganaban un número de puntos de experiencia para ser aplicados a una Habilidad de Himno, o divididos entre Habilidades de Himno, de su elección. Esto, por supuesto, aumentaba el tiempo que pasaban transformados.",
+      "Ejemplo de Iluminación",
+      "Abaris Hyperberetaeos, un venerable y poderoso sacerdote Hiperbóreo, es el blanco de un poderoso efecto místico, que le inflige 3 Puntos de Informidad. Por lo tanto, necesita hacer una tirada de Control de Iluminación. La Puntuación de Informidad de Abaris es de 8 (223 Puntos de Informidad). Su Vitalidad es +2, su Concentración es 5, su Puntuación de habilidad más alta es 11, tiene la Virtud Descendiente Hiperbóreo Mayor (-4), y tiene 450 niveles de poderes infundidos en sí mismo (+15). Su Control de Iluminación total (antes de que un dado de estrés sea tirado) es de 18. Está dentro de un aura mágica de +3. El Factor de Dificultad de la Iluminación (antes de que se lance un dado de estrés) es 26 (Puntuación de la Informidad actualizada 9 + Puntos de Informidad ganados 3 + aura 3 - Virtud de Descendiente Hiperbóreo Mayor 4 + niveles de poder infundido 15). Si Abaris falla su tirada de Control de Iluminación (lo cual es probable), pasa 226 horas (aproximadamente nueve días y medio) transformado en un animal o espíritu. Alternativamente, podría elegir fallar voluntariamente la tirada, sufrir otros 23 Puntos de Informidad (Informidad 9 + aura 3 - Descendiente Hiperbóreo 4 + niveles de poder infundido 15) y ganar 23 puntos de experiencia extra para ponerlos en sus Habilidades de Himno (en cuyo caso, pasaría 23 horas extra transformado, para un total de 249 horas)."
+     ]
+    },
+    {
+     "h": "Encontrar los himnos"
+    },
+    {
+     "p": "Para aprender un himno, el personaje debe primero, por supuesto, encontrar una fuente, ya sea un maestro o un libro. Esto en sí mismo resulta difícil, ya que los sacerdotes Hiperbóreos que una vez guardaron los himnos fueron asesinados hace siglos, y los almacenes de los libros de himnos y tallas sagradas fueron destruidos o se han perdidos."
+    },
+    {
+     "p": "Hay numerosos lugares en la Europa Mítica donde se pueden encontrar reliquias o textos Hiperbóreos perdidos además de la Basílica de las Diez Mil Columnas (ver abajo). Se sabe que la isla de Delos en el Tribunal de Tebas tiene las tumbas las de doncellas Hiperbóreas, mientras que los templos a Apolo se pueden encontrar en toda Grecia e Italia, o incluso más al norte en el Tribunal de Transilvania. Abundaban los rumores en el mundo antiguo de que los Hiperbóreos viajaban por todo el mundo, a Alemania e incluso a Gran Bretaña, donde dejaban ofrendas en los santuarios de las deidades del sol o de la luz. Reliquias o fragmentos de himnos podrían estar ubicados en las ruinas de estos santuarios, aunque es probable que hayan sido saqueados hace mucho tiempo."
+    },
+    {
+     "h": "Recitar los himnos"
+    },
+    {
+     "p": "Una vez que un personaje ha descubierto una fuente, sus problemas no han terminado. Las consagraciones son complicadas, contienen extrañas entonaciones vocálicas, fórmulas de oración, e innumerables invocaciones inteligibles solo para espíritus, ángeles y demonios. Para entender realmente los himnos e infundir su esencia en sí mismo, primero debe recitar con éxito la consagración."
+    },
+    {
+     "p": "Infundirse completamente con las energías y la esencia del himno requiere una estación de contemplación focalizada, oración y trances místicos, después de los cuales el personaje es capaz de realizar hazañas mágicas. Una vez aprendido e infundido, no tiene que preocuparse de pifiar una recitación; el Poder se ha convertido en parte de su naturaleza esencial."
+    },
+    {
+     "p": "No puede infundir un Poder que cueste más niveles de los que tiene disponibles (ya sea a través de sus 15 niveles por cada punto de su Puntuación de habilidad, o de niveles adicionales ganados al gastar vis -ver más abajo)."
+    },
+    {
+     "p": "Para poder recitar con éxito el himno Hiperbóreo e infundirse un Poder mágico, el total de la recitación del himno de un personaje en Comunicación + Habilidad Himno + modificadores + aura debe ser igual o superior al Factor de Dificultad de la recitación del himno."
+    },
+    {
+     "c": "Total Recitación de Himno:"
+    },
+    {
+     "f": "Comunicación + Habilidad Himno + modificadores + aura"
+    },
+    {
+     "c": "Factor de Dificultad en la Reci-"
+    },
+    {
+     "f": "tación del Himno: (nivel total de Poder(es) + Modificadores de nivel de Poder) / 3"
+    },
+    {
+     "p": "Si el total de la recitación no alcanza el Factor de Dificultad, entonces el personaje no puede infundirse con las energías de los nombres sagrados. Si el total de su recitación es igual o superior al Factor de Dificultad del Poder entonces, al final de la estación, se infunde el Poder elegido en sí mismo."
+    },
+    {
+     "p": "Tras haber infundido el Poder puede realizarlo a voluntad sin necesidad de tirar, tantas veces al día como haya predeterminado (ver más abajo). No hay límite al número de consagraciones que un personaje puede infundir (siempre y cuando siga elevando su Puntuación de habilidad, o usando vis) o cuántos Poderes puede tener activos a la vez (aunque se pueden aplicar las reglas de Informidad). Invocar el Poder lleva aproximadamente tanto tiempo como realizar un hechizo hermético formulaico, y requiere que el personaje recite una breve oración. No puede invocar los Poderes del himno Hiperbóreo silenciosamente (aunque tenga la Virtud de Magia silenciosa, que solo afecta a la magia Hermética), y no obtiene ningún beneficio extra al aumentar o disminuir el volumen de la invocación. Los himnos hiperbóreos no requieren gestos. Algunos himnos, como los Siete Bellos Nombres de la Luz, pueden tardar más tiempo en ser invocados durante la noche."
+    },
+    {
+     "c": "Ejemplo de Recitación de un Himno"
+    },
+    {
+     "p": "La Quaesitor Moratamis se tropieza con un antiguo manuscrito que registra el himno sagrado de Psyrinpheu, el aliento de fuego. Después de un estudio muy difícil, logra aprender la Habilidad, obtiene una puntuación de 1, pasa una estación preparándose para recitar el himno (además de la estación base, para un total de dos estaciones), y luego pasa una estación recitándolo. Su total de recitación de himnos es 7 (Comunicación 1 + Puntuación del himno 1 + Comportamiento devoto 3 + Aura mágica 2), así que se infunde con éxito el Poder de La Victoria de los Lápitas (Factor de Dificultad de 5) en ella misma."
+    },
+    {
+     "caja": "Maña y Afinidades con Himnos",
+     "p": [
+      "Es posible tomar las Virtudes Afinidad con (Habilidad) y Maña con (Habilidad) para un himno Hiperbóreo. Maña con Himno aumenta los totales de recitación de ese himno, y otros totales que puedan usar la Puntuación de habilidad de su personaje (como Aguante). Sin embargo, no aumenta el número de puntos que tu personaje obtiene por Poderes, que usa solo la Puntuación de habilidad no modificada. Afinidad con Himno actúa de manera normal, facilitando que aumente la Puntuación de habilidad de tu personaje para ese himno."
+     ]
+    },
+    {
+     "caja": "Encontrar Himnos de la manera más fácil",
+     "p": [
+      "Los grupos pueden querer tener una aventura centrada en descubrir los himnos Hiperbóreos. Alternativamente, un grupo puede desear simplemente pasar una estación en busca de un profesor o un texto. Puede hacer esto último haciendo una tirada de estrés de Inteligencia + Conocimiento Mágico contra un Factor de Dificultad de 21. Si tienen éxito, sus personajes se las arreglan para encontrar a un profesor (probablemente un fantasma), un fragmento de himno o una reliquia. Un fallo puede descubrir un manuscrito mágico menor, o puede revelar que el maestro buscado está muerto hace tiempo. Una pifia desperdicia la estación, o más interesante, deja al personaje expuesto a algún tipo de engaño infernal o feérico.",
+      "Encontrar una Fuente de Himno",
+      "Hiperbóreo: Inteligencia + Conocimiento Mágico + dado de estrés vs. Factor de Dificultad 21"
+     ]
+    },
+    {
+     "caja": "Encontrar Himnos de la manera más fácil",
+     "p": [
+      "Comportamiento devoto* +3 por estación Distracción** -1 por día sin recitar el himno Descendiente Hiperbóreo*** +2/+4 Lenguaje: Hiperbóreo + puntuación en Habilidad Defecto de personalidad menor Honorable† +1 Defecto de personalidad mayor Honorable +3 Defecto de personalidad menor Deshonorable‡ -1 Defecto de personalidad mayor Deshonorable -3 * Comportamiento devoto signifi- guna otra bonificación ca pasar una estación antes de recitar ** Hasta un máximo de 20 días, desel himno en una actividad dedicada a pués de los cuales recitar el himno no la veneración de Apolo. Esto podría tiene ningún beneficio. incluir la oración, la meditación extá- *** Se refiere a tener el la Virtud tica, la peregrinación a un sitio sagrado menor o el mayor, Descendiente Hiapolíneo (como Delfos o Delos), o la perbóreo, respectivamente contemplación intelectual y abstenerse † Un defecto de personalidad hotanto de los placeres de la carne (como norable es aquel que el Director de Jueel sexo o comer extravagantemente) go decide que es considerado favorable como de los actos deshonrosos (men- por Apolo tir, engañar, etc.). La bonificación por ‡ Un Defecto de personalidad descomportamiento devoto se acumula honorable es aquél que el Director de por un máximo de tres estaciones (es Juego decide que es considerado desdecir, hasta una bonificación de +9), favorable por Apolo. después de lo cual no se obtiene nin-"
+     ]
+    },
+    {
+     "caja": "Rasgos de personalidad apolíneos",
+     "p": [
+      "Los grupos pueden querer tener Apolo simbolizaba un número de rasgos de personalidad virtuosos, el más prominente es la austeridad. Apolo favorecía la Perseverancia y la Compasión, pero también encarnaba la temible Venganza. Los rasgos de personalidad que no le gustaban a Apolo incluían el orgullo, la temeridad y la presunción. Apolo era una deidad que creía y personificaba la tradición y la dignidad; la innovación y las nuevas ideas estaban muy mal vistas, mientras que las viejas formas de pensar y comportarse se veían favorecidas."
+     ]
+    },
+    {
+     "h": "Poderes de los himnos"
+    },
+    {
+     "p": "Los himnos Hiperbóreos, como los Siete hermosos nombres de la luz, otorgan poderes parecidos a hechizos que, por conveniencia, tienen su nivel determinado usando las pautas de las Artes Herméticas en el Capítulo 4.IX: He-"
+    },
+    {
+     "c": "chizos de Ars Magica Quinta Edición."
+    },
+    {
+     "p": "Los himnos hiperbóreos son más flexibles y más restrictivos que los de las Artes Herméticas. Por ejemplo, Pentiterouni podía alterar, percibir, controlar, destruir o crear ceniza, carbón, plomo, ónix y zafiros, pero no podía afectar a ningún otro tipo de gema o metal incluido en Terram. Un personaje también puede utilizar la nueva Duración 19 Años (véase inserto) para los Poderes del himno Hiperbóreo."
+    },
+    {
+     "p": "El Factor de Dificultad para recitar un himno se determina dividiendo el nivel del Poder entre tres (redondear hacia arriba). Se puede alterar aún más el Factor de Dificultad usando las modificaciones de efecto de ArM5, página 157. Los modificadores del nivel del Poder se aplican antes de cualquier división."
+    },
+    {
+     "p": "Los himnos hiperbóreos no requieren vis ni “Rituales” para los efectos de alto nivel. Un himno puede tener efectos permanentes, como la curación o la creación, sin ninguno de los requisitos de la magia Hermética. Debido al alto Factor de Dificultad de algunos Poderes, los hechiceros Hiperbóreos a menudo se ayudaban mutuamente utilizando la Habilidad Ceremonia (véase más adelante)."
+    },
+    {
+     "c": "Ganar Nuevos Poderes y Mejorar los Existentes"
+    },
+    {
+     "p": "Cada vez que aumente una de las Puntuaciones de habilidad de Himno de tu personaje, ganas 15 niveles adicionales en poderes. Los niveles adicionales pueden ser gastados en nuevos poderes, o en mejorar los existentes. Puedes elegir no gastar algunos o todos los niveles, y estos pueden ser gastados más tarde en cualquier momento en Poderes a través del proceso de recitación. Puedes dividir los niveles entre nuevos Poderes y mejorar los existentes como desees, siempre y cuando el total de recitación del himno de tu personaje sea igual o superior al Factor de Dificultad total para todos los Poderes combinados."
+    },
+    {
+     "p": "Para obtener un nuevo Poder, el personaje debe recitar el himno de nuevo y pasar una estación adicional consagrándose, como arriba."
+    },
+    {
+     "p": "Para mejorar un Poder existente, el personaje recita el himno, con el Factor de Dificultad determinado por la diferencia entre el nuevo nivel del Poder y el antiguo. Esto también requiere una estación para ser infundido. Cuando mejoras un Poder existente, puedes aumentar el Alcance, la Duración o el Objetivo del Poder; su Penetración; o el número de veces por día que eres capaz de invocarlo. Si mejora el Alcance, Duración u Objetivo, no podrá usar el Poder en su nivel inferior, solo en su nivel mejorado."
+    },
+    {
+     "caja": "Modificadores del nivel de Poder",
+     "p": [
+      "Los poderes de himno Hiperbóreo usan las mismas modificaciones de efecto que las encontradas en ArM5, página 157. El efecto constante y los disparadores ambientales causan ambos Informidad, según las reglas del efecto místico constante (ArM5, página 250)."
+     ]
+    },
+    {
+     "caja": "Aprender a hablar Hiperbóreo",
+     "p": [
+      "El Hiperbóreo y el Griego Antiguo (Ático) son lo suficientemente similares como para que suenen y parezcan similares. De hecho, conocer el Griego Antiguo permite una comprensión limitada del Hiperbóreo.",
+      "No existían diccionarios de Hiperbóreo, pero muchas de las oraciones (no mágicas) a Apolo son lo suficientemente similares tanto en Griego Antiguo como en Hiperbóreo como para que un investigador dedicado que logre descubrir fragmentos escritos de himnos y oraciones en ambos idiomas pueda pasar tiempo descifrando el Hiperbóreo.",
+      "La mayoría de las versiones escritas de los himnos Hiperbóreos usan el lenguaje y el alfabeto Hiperbóreo, al igual que cualquier escritura en las reliquias Hiperbóreas.",
+      "Los fantasmas Hiperbóreos pueden ser capaces de enseñar la lengua perdida, al igual que algunos espíritus (en particular los que custodian los santuarios de Apolo). Esto requeriría que el personaje fuera capaz de comunicarse con el fantasma o el espíritu, por ejemplo, teniendo un lenguaje en común, o utilizando medios mágicos."
+     ]
+    },
+    {
+     "caja": "Nueva Duración: 19 años",
+     "p": [
+      "También se dice que... Apolo visita la isla de Hiperbórea una vez cada diecinueve años, período en el que las estrellas completan sus revoluciones, y que por eso los griegos distinguen el ciclo de diecinueve años con el nombre de “el gran año”.",
+      "—Hécateo de Abdera, Peri Hiperbóreo",
+      "El poder o el hechizo dura 19 años, o hasta que las estrellas completen su revolución de 19 años, lo que sea menor. Se requiere cierta comprensión de la astrología (Artes Liberales) para conocer las posiciones y revoluciones de las estrellas. Esta duración es una magnitud superior a la duración Anual."
+     ]
+    },
+    {
+     "c": "Ejemplo de Ganancia y Mejora de Poderes"
+    },
+    {
+     "p": "Moratamis de la Casa Guernicus tiene una puntuación de 1 en el himno Hiperbóreo Psyrinpheu, con un Poder. Al aumentar la Habilidad a 2, gana 15 puntos adicionales para gastar en Poderes, decide infundir un nuevo Poder con un coste de nivel de 10, y utilizar los 5 puntos restantes para mejorar su Poder actual. Le lleva a Moratamis una estación por cada Poder que infunde, sin importar el nivel."
+    },
+    {
+     "c": "Ganar más Niveles"
+    },
+    {
+     "p": "Sin ninguna ayuda externa, los personajes están, en la práctica, limitados a 150 niveles de poderes para cada himno. Afortunadamente los himnistas son capaces de infundir niveles extra de Poderes en sí mismos, aunque esto tiene un coste desorbitado en vis."
+    },
+    {
+     "p": "Por cada peón de vis gastado durante la recitación de un himno, el personaje gana un nivel extra para gastar en Poderes. Por lo tanto, cuesta cinco peones de vis ganar cinco niveles extra para gastar en Poderes. El personaje puede gastar vis durante el curso normal de la recitación (cuando gana más Poderes debido al aumento de la Habilidad) o, alternativamente, puede emplear una estación recitando el himno y simplemente gastar la vis para ganar Poderes adicionales."
+    },
+    {
+     "p": "Los grupos con sagas de nivel de vis alto pueden desear alterar este coste, de modo que cueste dos o más peones de vis ganar un nivel de Poderes. La vis utilizada debe ser de una Técnica o Forma apropiada."
+    }
+   ]
+  },
+  {
+   "id": "h-nombres",
+   "n": "Los nombres de la luz",
+   "pags": "109-114",
+   "pdf": 109,
+   "bloques": [
+    {
+     "h": "Los siete hermosos nombres de la luz"
+    },
+    {
+     "p": "akrakanarba kanarba anarba narba arba rba ba a Oh Febo, auxiliador de tus oráculos, Ven alegre, hijo de Leto, que trabaja a distancia, Averter, aquí viene, aquí, aquí viene."
+    },
+    {
+     "p": "Predice, da profecías en medio de la hora de la noche, allalala allalala santalala talala Si e’er con vict’ry-amorosa rama de laurel Aquí, desde su pico sagrado, a menudo expresaba..."
+    },
+    {
+     "p": "Palabras de buen augurio, así que ahora pueden acelerar Tu camino hacia mí con oráculos verdaderos, Laetonion y Tarbaraoth Aeo Eo, Señor Apolo semesilam, que controlan esta noche, que es maestro de ello, que sostiene la hora de la oración también. Vengan, poderosos daimons, ayúdenme hoy hablando verdaderamente con el hijo de Leto y Zeus."
+    },
+    {
+     "p": "—Extracto del Himno Hiperbóreo a Apolo Semesilam, Iluminador."
+    },
+    {
+     "p": "Aunque los sacerdotes Hiperbóreos que rendían culto en la basílica conocieron muchos cientos de nombres sagrados en el pasado, en el siglo XIII solo quedan los Siete hermosos nombres de la luz. Estos nombres son los epítetos sagrados de Apolo Febo."
+    },
+    {
+     "p": "Cada himno incluye un número de principios, que forman el núcleo de lo que los poderes de los himnos afectan, similar a las Formas Herméticas. Las Formas Herméticas listadas son relevantes solo para el propósito de la Resistencia mágica."
+    },
+    {
+     "p": "Para invocar el efecto del himno, el practicante debe hablar, cantar o entonar la oración pertinente, lo que durante el día toma aproximadamente tanto tiempo como un hechizo Hermético formulaico."
+    },
+    {
+     "p": "Durante la noche el himno tarda más tiempo en ser invocado: 15 minutos por punto del Factor de Dificultad. Así, un poder con un Factor de Dificultad de 9 tardaría dos horas y 15 minutos en ser invocado por la noche."
+    },
+    {
+     "p": "Cada himno incluye poderes de muestra, el Factor de Dificultad necesario para recitarlo, el número de niveles que cuesta el Poder y el principio del Poder."
+    },
+    {
+     "caja": "Himnos Hiperbóreos y Resistencia mágica",
+     "p": [
+      "Todos los himnos Hiperbóreos pueden conceder una forma de Resistencia mágica, como un poder infundido. Tal Resistencia mágica es muy especializada y limitada. Además, la Resistencia mágica constante provoca Puntos de Informidad.",
+      "Numina de Apolo [Himno]",
+      "A: Per, D: Solar, O: Ind Vim, Pen +0, 1 uso/día Este himno otorga una Resistencia mágica contra los efectos mágicos relacionados con los principios del himno, igual al (nivel del Poder - 5).",
+      "(Base Gen, +1 Solar)",
+      "Factor de Dificultad: variable Coste de nivel: variable Principio: Todos"
+     ]
+    },
+    {
+     "h": "Azai (Luz hermosa)"
+    },
+    {
+     "p": "A través de Azai, Apolo da y gobierna la vida y a sí mismo. La luz hermosa es la base de la autoridad, por la cual Apolo dirige y gobierna. Azai es la fuente de energía y vitalidad de la que todas las cosas se sustentan."
+    },
+    {
+     "c": "Principios"
+    },
+    {
+     "p": "Animal: nacimiento Corpus: nacimiento, el corazón, la vitalidad Herbam: crecimiento Ignem: día, luz, sol Mentem: autoridad, fantasmas, amor, respeto, espíritus Terram: oro Otros: defensa, liderazgo, comprensión"
+    },
+    {
+     "c": "Ejemplos de efectos Azai"
+    },
+    {
+     "c": "La Bendición LUMINISCENTE DE Apolo"
+    },
+    {
+     "p": "A: Toque, D: Conc, O: Ind Ignem, Pen +4, 6 usos/día Hace que el objetivo tocado brille con una luz tan brillante como la luz del día en un día nublado. Mirar directamente a la luz es posible, pero incómodo (a menos que el personaje tenga Resistencia mágica)."
+    },
+    {
+     "p": "(Base 4, +1 Toque, +1 Conc, +2 niveles de Penetración, 3 niveles de usos/día)"
+    },
+    {
+     "p": "Factor de Dificultad: 5 Coste de nivel: 15 Principio: Luz"
+    },
+    {
+     "c": "La Soberanía de Apolo Febo"
+    },
+    {
+     "p": "A: Visual D: Solar, O: Ind Mentem, Pen + (total del usuario), 1 uso/día Este Poder invoca un profundo respeto por tu personaje en todos los seres espirituales, siempre y cuando penetre en su Resistencia mágica. Los espíritus, elementales y fantasmas de todos los reinos tratan a tu personaje con gran respeto y están inclinados a obedecerlo."
+    },
+    {
+     "p": "(Base 5, +3 Visual, +2 Solar, +4 niveles de Penetración)"
+    },
+    {
+     "p": "Factor de Dificultad: 12 Coste de nivel: 34 Principio: Autoridad, fantasmas, liderazgo"
+    },
+    {
+     "c": "Desafiar al Can Cerbero"
+    },
+    {
+     "p": "A: Con. Arcana, D: Conc, O: Ind Mentem, Pen +10, 1 uso/día Este Poder invoca a un fantasma con el que tu personaje tiene una Conexión Arcana, o que está acechando un área (si tu personaje conoce su nombre completo), y le permite poseer un cuerpo. El cuerpo es animado por el fantasma, pero puede ser dirigido por las órdenes de tu personaje. Si el fantasma tiene una Puntuación de Poder, debes penetrar con éxito su Resistencia mágica para que el Poder funcione. Los cuerpos y fantasmas de las personas enterradas por un rito Divino no son afectados por este Poder."
+    },
+    {
+     "p": "(Base 15, +4 Conexión Arcana, +1 Conc, +5 niveles de Penetración)"
+    },
+    {
+     "p": "Factor de Dificultad: 15 Coste de nivel: 45 Principio: Fantasmas"
+    },
+    {
+     "c": "El Carro de los Cisnes"
+    },
+    {
+     "p": "A: Per, D: Solar, O: Ind Mentem, Pen + (total del usuario), 2 usos/día Este Poder infunde en tu personaje energías etéreas, que solo pueden ser detectadas por criaturas espirituales, como los daimones y los seres feéricos, o los ángeles y los demonios (que rara vez son engañados). Ilumina mágicamente la “chispa del alma” de tu personaje, el resplandor liminal que es visible para muchos seres espirituales. También hace que tu personaje aparezca ante los espíritus como si poseyera un Poder Mágico igual a (el nivel de este poder - 15) / 2."
+    },
+    {
+     "p": "(Base: General, +2 Solar, +4 niveles de Penetración, +1 usos/día)"
+    },
+    {
+     "p": "Factor de Dificultad: variable Coste de nivel: variable Principio: Autoridad, liderazgo"
+    },
+    {
+     "h": "Eloure (Deleite del fuego)"
+    },
+    {
+     "p": "Las emociones de Apolo Eloure son profundas y trascendentales, y son una guía hacia la verdadera reconciliación con el mundo. Como deleite del fuego, el control de Apolo sobre los campos y el agua es suave, honesto y amoroso."
+    },
+    {
+     "c": "Principios"
+    },
+    {
+     "p": "Aquam: lagos, océanos, lluvia, ríos Corpus: sangre, senos, fertilidad, el estómago Herbam: fertilidad Mentem: emociones, sueños, honestidad, impulsos maternales Terram: ámbar, plata"
+    },
+    {
+     "c": "Ejemplos de Efectos Eloure"
+    },
+    {
+     "c": "Sueño Falso"
+    },
+    {
+     "p": "A: Con. Arcana, D: Solar, O: Ind Mentem, Pen +4, 1 uso/día Cambia los sueños del objetivo para que sean cualquier cosa que el himnista pueda desear. El objetivo debe estar dormido y el himnista debe poseer una conexión arcana con el soñador."
+    },
+    {
+     "p": "(Base 2, +4 Conexión Arcana, +2 Solar, +2 niveles de Penetración)"
+    },
+    {
+     "p": "Factor de Dificultad: 8 Coste de nivel: 22 Principio: Sueños"
+    },
+    {
+     "c": "La Bendición de Deméter"
+    },
+    {
+     "p": "A: Visual D: Solar, O: Límite Aquam, Pen +0, 1 uso/día Hace que la lluvia fecundante caiga sobre un área designada de hasta 9 kilómetros de ancho."
+    },
+    {
+     "p": "(Base 1, +3 Visual, +2 Solar, +4 Límite, +1 Tamaño [para un total de +4 Tamaño])"
+    },
+    {
+     "p": "Factor de Dificultad: 12 Coste de nivel: 35 Principio: Lluvia"
+    },
+    {
+     "c": "Otorgar Fertilidad"
+    },
+    {
+     "p": "A: Toque, D: Mom, O: Ind Animal, Corpus, Pen +0, 1 uso/día Este poder permite a una persona o animal tocado concebir un hijo, incluso si uno de los miembros de la pareja es estéril (aunque no mágicamente estéril, como en la causada por el Ritual de Longevidad). La descendencia concebida mediante este Poder puede tener Informidad mágica o poseer defectos como Envejecimiento rápido, Aire mágico, u Ofensivo para los animales. (Para más información sobre las consecuencias de interferir mágicamente en la fertilidad, ver el capítulo 4: Magia de Fertilidad)."
+    },
+    {
+     "p": "(Base 30, +1 Toque)"
+    },
+    {
+     "p": "Factor de Dificultad: 12 Coste de nivel: 35 Principio: Fertilidad"
+    },
+    {
+     "h": "Iaó (Sensación de fuego)"
+    },
+    {
+     "p": "Iaó es la sensibilidad de Apolo, el disfrute del placer y la belleza. A través de Iaó, Apolo atrae tanto a hombres como a mujeres, se deleita con los lujos del mundo, y crea belleza, ya sea mediante música, poesía o canciones."
+    },
+    {
+     "c": "Principios"
+    },
+    {
+     "p": "Aquam: frío, humedad, el cielo Auram: viento, olores dulces Corpus: enfermedad, oído, hambre, vista, gusto, venas Imaginen: el oído, la vista."
+    },
+    {
+     "p": "Mentem: afecto, atracción, creatividad, placer Terram: cobre, esmeraldas Vim: auras, detección de efectos mágicos Otros: limpieza, armonía"
+    },
+    {
+     "c": "Ejemplos de Efectos Iaó"
+    },
+    {
+     "c": "EL Regalo de Apolo de la Vista Lejana"
+    },
+    {
+     "p": "A: Per, D: Solar, O: Vista Imaginem, Pen +0, 1 uso/día Este poder permite a tu personaje ver claramente a grandes distancias, como si el área estuviera a solo unos metros de distancia. Tu personaje también puede juzgar bien las distancias."
+    },
+    {
+     "p": "(Base 3, +2 Solar, +4 Vista)"
+    },
+    {
+     "p": "Factor de Dificultad: 9 Coste de nivel: 25 Principio: La vista"
+    },
+    {
+     "c": "Abrir loS Ojos Ocultos"
+    },
+    {
+     "p": "A: Toque, D: Conc, O: Vista Vim, Pen +0, 1 uso/día Mediante este poder, el personaje tocado es capaz de ver la vis fluida de un área, la naturaleza y la fuerza de un aura, la presencia de regiones cercanas, e incluso elementales, espíritus y efectos mágicos. Este poder reemplaza completamente la vista normal del personaje, por lo que no puede ver el mundo normal y mundano. Este Poder no puede detectar auras o criaturas no mágicas. El objetivo también puede ver y entrar en regiones mágicas, y llevar a otras personas a ellas. Habilidades específicas, como la Teoría Mágica o Conocimiento Mágico, pueden ser necesarias para interpretar la información."
+    },
+    {
+     "p": "(Base 5, +1 Conc, +4 Vista, +2 datos extra)"
+    },
+    {
+     "p": "Factor de Dificultad: 14 Coste de nivel: 40 Principio: Auras"
+    },
+    {
+     "c": "Libación Purificadora de la Sibila de Cumas"
+    },
+    {
+     "p": "A: Toque, D: 19 años, O: Límite Corpus, Pen +0, 1 uso/día Este Poder otorga a todos los que se encuentran dentro de los límites un bono +12 para resistir o recuperarse de los efectos de las enfermedades y dolencias. Hay que tener en cuenta que esto puede causar Informidad si una persona está expuesta durante un largo período de tiempo."
+    },
+    {
+     "f": "(Base 5, +5 19 Años, + 4 Límite)"
+    },
+    {
+     "p": "Factor de Dificultad: 17 Coste de nivel: 50 Principio: Enfermedad"
+    },
+    {
+     "h": "Óai (Aliento de luz)"
+    },
+    {
+     "p": "Apolo Óai es inteligente, de pensamiento rápido y expresivo. El aliento de la luz es adaptable y elocuente, gobernando sobre los animales, la sutileza y la imaginación."
+    },
+    {
+     "c": "Principios"
+    },
+    {
+     "p": "Animal: pájaros, cuervos, delfines, saltamontes, halcones, ratones, serpientes, cisnes, lobos Mentem: la imaginación, el intelecto, el habla, los espíritus Terram: ópalos Otros: el mundo de los espíritus, la oscuridad, los viajes, el secreto"
+    },
+    {
+     "c": "Ejemplos de Efectos Óai"
+    },
+    {
+     "c": "El Viajero Invisible"
+    },
+    {
+     "p": "A: Per, D: Solar, O: Ind Imaginem, Pen +0, 1 uso/día Como un espíritu, tu personaje se vuelve completamente invisible e indetectable (excepto por la magia de Intellego, Clarividencia o un equivalente), sin importar lo que haga el personaje."
+    },
+    {
+     "p": "(Base 4, +2 Solar, +1 imagen cambiante)"
+    },
+    {
+     "p": "Factor de Dificultad: 5 Coste de nivel: 15 Principio: Secreto"
+    },
+    {
+     "c": "Dirigirse a Grandes Alturas"
+    },
+    {
+     "p": "A: Per, D: Especial, O: Ind"
+    },
+    {
+     "f": "Mentem, Vim, Pen +0, 1 uso/día"
+    },
+    {
+     "p": "Este poder permite al espíritu del himnista dejar su cuerpo y viajar libre de su carne mortal. Al usar este Poder, el himnista se vuelve completamente insustancial, puede moverse a través de barreras materiales y objetos, y viajar tan rápido como el vuelo de un pájaro. Otras criaturas espirituales pueden ver al personaje e interactuar con él, y pueden ser engañados para que crean que es un habitante nativo de los mundos de los espíritus mediante una tirada de de estrés de Comunicación + Embaucar versus un Factor de Dificultad igual a la Percepción del espíritu + (Poder / 2). El cuerpo físico del himnista está completamente inmóvil e indefenso mientras este poder está en efecto, no responde a los estímulos externos, y puede morir si no se le cuida. El cuerpo espiritual del himnista es vulnerable al control de los hechizos de Mentem y Vim, aunque es invisible e intangible. Si el cuerpo físico muere mientras el himnista está usando este Poder, quedará permanentemente atrapado en forma de espíritu, y puede eventualmente morir, o transformarse en un espíritu o fantasma (a discreción del Director de Juego o del grupo). Si el personaje no regresa del mundo de los espíritus en poco tiempo, puede empezar a acumular Puntos de Informidad."
+    },
+    {
+     "p": "(No Hermético)"
+    },
+    {
+     "p": "Factor de Dificultad: 12 Coste de nivel: 35 Principio: El intelecto, los espíritus"
+    },
+    {
+     "c": "Montar la Flecha de Abaris"
+    },
+    {
+     "p": "A: Visual D: Mom, O: Ind Corpus, Pen +0, 1 uso/día Este poder transporta instantáneamente a tu personaje a cualquier lugar que pueda ver. La mayoría de los himnistas, antes de usar este Poder, vuelan a una gran altura (normalmente después de volverse invisibles) y usan otra magia para ver a gran distancia. La visión remota, a opción del grupo o del Director de Juego, también podría funcionar."
+    },
+    {
+     "p": "(Base 35, +3 Visual)"
+    },
+    {
+     "p": "Factor de Dificultad: 17 Coste de nivel: 50 Principio: Viajes"
+    },
+    {
+     "h": "Pentiterouni (Caminante del fuego)"
+    },
+    {
+     "p": "Cuando se envuelve en su aspecto de caminante del fuego, Apolo asume sus deberes con austera disciplina y responsabilidad. Pentiterouni es el duro trabajo del dios, ya que camina firmemente y sin prisa. Gobierna la perseverancia, la templanza, el control, la experiencia y las cosas terrenales."
+    },
+    {
+     "c": "Principios"
+    },
+    {
+     "p": "Animal: piel de animal Corpus: envejecimiento y crecimiento, huesos, órganos y carne, piel, temblor."
+    },
+    {
+     "p": "Herbam: ceniza, fermentación, belladona, tejo Mentem: Concentración, depresión, codicia, culpa, seriedad Terram: ceniza, carbón, plomo, ónix, zafiros Otros: autoridad, cuevas, contratos, organización"
+    },
+    {
+     "c": "Ejemplos de Efectos Pentiterouni"
+    },
+    {
+     "c": "Castigo de Marsyas"
+    },
+    {
+     "p": "A: Toque, D: Mom, O: Ind Animal, Corpus, Pen +(total del usuario), 2 usos/día Cuando Apolo fue desafiado por el sátiro Marsyas a una competición de flauta de caña, castigó gravemente la impertinencia del sátiro arrancándole la piel. Este poder arranca la piel de toda la superficie del cuerpo del objetivo tocado, causando una herida incapacitante (independientemente del aguante) Es muy improbable que alguien pueda sobrevivir a este Poder sin ayuda sobrenatural inmediata."
+    },
+    {
+     "p": "(Base 20, +1 Toque, + 4 niveles de Penetración, +1 nivel usos/día)"
+    },
+    {
+     "p": "Factor de Dificultad: 10 Coste de nivel: 30 Principio: Piel"
+    },
+    {
+     "c": "Manto Radiante del Caminante Nocturno"
+    },
+    {
+     "p": "A: Per, D: Especial, O: Ind Vim, Pen +0, 1 uso/día Este poder, cuando se utiliza con el Poder Óai Dirigirse a grandes alturas, permite que el espíritu del himnista adquiera una pseudo-carne y aparezca en el mundo mundano. Este cuerpo fantasmal aparece exactamente como el verdadero cuerpo del personaje, puede llevar ropa, y es lo suficientemente real como para que pueda manejar objetos ligeros, tocar a la gente, y de otra manera parecer real. Si la envoltura sufre algún daño, se disuelve, terminando el efecto del Poder y empujando el espíritu del personaje de vuelta al mundo de los espíritus, aunque no hay otros efectos negativos. Mientras esté vestido con pseudo-carne el personaje puede ver el mundo mundano con claridad. Un examen minucioso del personaje, con una tirada de estrés de Percepción + Atención contra un Factor de Dificultad de 9, revela que hay algo que no está del todo bien en la pseudo-carne -que es simplemente una fabricación. Este Poder no tiene efecto si el personaje lo lanza cuando su espíritu está conectado a su cuerpo. Hay que tener en cuenta que si el personaje posee el Don, entonces la gente sigue reaccionando a él de la forma habitual."
+    },
+    {
+     "p": "(Diseño no hermético)"
+    },
+    {
+     "p": "Factor de Dificultad: 15 Coste de nivel: 45 Principio: Piel, carne"
+    },
+    {
+     "h": "Psirinpheu (Aliento de fuego)"
+    },
+    {
+     "p": "Apolo aliento de fuego es el ambicioso conquistador, tirano y general. Psirinpheu es ardiente y caliente, agudo y amargo, y gobierna la pasión, las hazañas de la guerra, los peligros y la victoria."
+    },
+    {
+     "c": "Principios"
+    },
+    {
+     "p": "Animal: lobos Corpus: fiebres, cabeza, músculos, sexualidad, vitalidad, juventud."
+    },
+    {
+     "p": "Herbam: castaños, ortigas, rosas, espinas Ignem: calor Mentem: agresión, conflicto, fuerza de voluntad Terram: arsénico, diamante, hierro, rubí"
+    },
+    {
+     "c": "Ejemplos de Efectos Psirinpheu"
+    },
+    {
+     "c": "Fortaleza de Cadmus"
+    },
+    {
+     "p": "A: Per, D: Solar, O: Ind Corpus, Pen +0, 1 uso/día Tu personaje se llena de energía y vitalidad, ganando un bono de +1 que puede ser usado para el Aguante o para resistir la Fatiga (ver ArM5, página 262)."
+    },
+    {
+     "p": "(Base 5, +2 Solar)"
+    },
+    {
+     "p": "Factor de Dificultad: 5 Coste de nivel: 15 Principio: Vitalidad, fuerza de voluntad"
+    },
+    {
+     "c": "La Victoria de los Lápitas"
+    },
+    {
+     "p": "A: Per, D: Diámetro, O: Ind Corpus, Pen +0, 1 uso/día Los Lápitas eran una tribu custodiada por Apolo en su victoriosa batalla contra los centauros. Este poder permite a su personaje soportar cualquier herida (menos la muerte) o fatiga sin penalización. Lleva un registro de todas las heridas y niveles de fatiga perdidos, ya que afectan inmediatamente a tu personaje una vez que el Poder desaparece."
+    },
+    {
+     "p": "(Base 10, +1 Diámetro)"
+    },
+    {
+     "p": "Factor de Dificultad: 5 Coste de nivel: 15 Principio: Vitalidad, conflicto"
+    },
+    {
+     "c": "El Valor del Cazador de Pitones"
+    },
+    {
+     "p": "A: Voz, D: Solar, O: Ind Mentem, Pen +2, 12 usos/día Este poder otorga un coraje y una determinación decididos a una persona que escucha la consagración. Los efectos sobrenaturales que inspiran temor deben tener un nivel mayor que este Poder para poder funcionar."
+    },
+    {
+     "p": "(Base 4, +2 Voz, +2 Solar, +1 de Penetración, +4 usos/día)"
+    },
+    {
+     "p": "Factor de Dificultad: 9 Coste de nivel: 25 Principio: Agresión, fuerza de voluntad"
+    },
+    {
+     "c": "El Asesinato de los Hijos de Niobe"
+    },
+    {
+     "p": "A: Voz, D: Mom, O: Ind Corpus, Pen +4, 6 usos/día Tu personaje puede disparar proyectiles invisibles, que infectan al objetivo con una enfermedad mortal. La enfermedad causa el equivalente a una herida grave, tiene un Factor de Dificultad de 9 para ser resistido (ver ArM5, página 265), y no es contagiosa."
+    },
+    {
+     "p": "(Base 20, +2 Voz, +2 niveles de Penetración, +3 niveles usos/día)"
+    },
+    {
+     "p": "Factor de Dificultad: 12 Coste de nivel: 35 Principio: Conflicto, fiebre"
+    },
+    {
+     "c": "La Eterna Juventud del Sol"
+    },
+    {
+     "p": "A: Per, D: 19 años, O: Ind Corpus, Pen +0, 1 uso/día Uno de los himnos más poderosos de Apolo Febo, este poder permite al himnista ignorar los efectos debilitantes del envejecimiento durante la duración del poder, hasta e incluyendo las crisis de envejecimiento terminal. Esto, por supuesto, inflige 1 Punto de Informidad por año de efecto, y el envejecimiento continúa normalmente una vez que el Poder desaparece (es decir, como si el personaje no envejeciera durante el tiempo que dura)."
+    },
+    {
+     "p": "(Base 40 [no Hermético], + 5 19 Años)"
+    },
+    {
+     "p": "Factor de Dificultad: 22 Coste de nivel: 65 Principio: Juventud"
+    },
+    {
+     "h": "Semesilam (El que crea o encierra la luz)"
+    },
+    {
+     "p": "Apolo el que crea la luz es el señor de las nueve Musas y el patrón de las artes; es optimista y atrae la buena fortuna. Semesilam trae crecimiento y prosperidad, cumple con la justicia y mantiene el honor. Dirige la sabiduría, el buen humor y los esfuerzos intelectuales de Apolo."
+    },
+    {
+     "c": "Principios"
+    },
+    {
+     "p": "Animal: cisnes Corpus: buena salud, vigor Imaginem: canciones, música Herbam: higueras, frutas, roble, palmeras, vides Mentem: benevolencia, justicia, moralidad, optimismo Terram: amatista, mármol, estaño"
+    },
+    {
+     "c": "Ejemplos de Efectos Semesilam"
+    },
+    {
+     "c": "El Alivio de Talía"
+    },
+    {
+     "p": "A: Toque, D: Solar, O: Ind Mentem, Pen +0, 1 uso/día Talía es la musa de la comedia, y este poder alivia la preocupación, la ansiedad o la pena del personaje tocado, llenándolo de buen humor y deleite."
+    },
+    {
+     "p": "(Base 4, +1 Toque, +2 Solar)"
+    },
+    {
+     "p": "Factor de Dificultad: 5 Coste de nivel: 15 Principio: Optimismo"
+    },
+    {
+     "c": "Adivinación de la Verdadera Intención"
+    },
+    {
+     "p": "A: Ocular, D: Mom, O: Ind Mentem, Pen +4, 6 usos/día Tu personaje puede adivinar la verdadera intención de una sola acción o pensamiento del objetivo. Esto se hace preguntando al Director de Juego sobre la veracidad o sinceridad del objetivo, quien permanece ajeno al uso de este Poder a menos que no logre penetrar su Resistencia mágica (aunque casi seguro que se da cuenta de que el personaje está rezando o cantando, y del contacto visual). Hay que tener en cuenta que esto solo detecta lo que el objetivo cree, y por lo tanto puede ser inexacto."
+    },
+    {
+     "p": "(Base 15, +1 Ocular, +2 niveles de Penetración, +3 usos/día)"
+    },
+    {
+     "p": "Factor de Dificultad: 9 Coste de nivel: 25 Principio: Justicia"
+    }
+   ]
+  },
+  {
+   "id": "h-coros",
+   "n": "Coros hiperbóreos",
+   "pags": "114-116",
+   "pdf": 114,
+   "bloques": [
+    {
+     "h": "Coros Hiperbóreos"
+    },
+    {
+     "p": "Los Hiperbóreos eran poderosos hechiceros individualmente, pero su verdadera fuerza residía en trabajar -cantando- juntos como un coro. De esta manera crearon un paraíso para ellos mismos, manipulando las fuerzas visibles e invisibles de la creación como notas y armonías musicales. Además, cantar himnos en un coro es la única manera de usar más de un himno Hiperbóreo a la vez. Hacerlo requiere el uso de una Habilidad sobrenatural especial, Ceremonia (ver inserto)."
+    },
+    {
+     "h": "Mecánica del coro"
+    },
+    {
+     "p": "El grupo de himnistas debe determinar primero el efecto que desean lograr y elegir un personaje central para guiar el himno. El Director de Juego debe establecer un Factor de Dificultad y determinar qué himnos son apropiados. Si el efecto requiere más de un himno, el nivel del Poder aumentará en 5 por cada himno extra que se requiera. solo el personaje principal debe poseer todos los himnos usados en el coro. A diferencia de los himnos normales, el efecto para un coro no se infunde y solo puede ser realizado una vez. Además, los himnos cantados en coro tienen un coste mayor, requiriendo tantos peones de vis como el Factor de Dificultad final del poder que se invoca. (La Técnica o Forma de la vis debe concordar aproximadamente con el efecto del poder)."
+    },
+    {
+     "p": "Cada miembro del coro añade su Comunicación + habilidad Himno al total de la recitación del personaje principal."
+    },
+    {
+     "p": "A diferencia de la infusión de los himnos, este proceso requiere un mínimo de un solo día de meditación y trance de todos los participantes. El coro puede pasar más de un día interpretando el himno, y ganar un bono al hacerlo. De la misma manera, todos los modificadores normales afectan el total de la recitación del personaje principal."
+    },
+    {
+     "caja": "Virtud: Ceremonia",
+     "p": [
+      "Menor, sobrenatural Esta Virtud otorga a tu personaje la Habilidad Sobrenatural Ceremonia, con una puntuación de 1. Ceremonia permite a tu personaje liderar o participar con un grupo de personas en una actividad sobrenatural, permitiendo así grandes efectos.",
+      "Esta virtud apareció por primera vez en Realms of Power: The Divine, página 34"
+     ]
+    },
+    {
+     "caja": "Habilidad: Ceremonia",
+     "p": [
+      "Ceremonia es una habilidad que se utiliza conjuntamente con otra habilidad, generalmente una habilidad sobrenatural, y con otros participantes, para producir un efecto mayor. Para usar Ceremonia, tu personaje debe reunir a un grupo y acordar un efecto común para producir; al menos uno de los participantes (generalmente el personaje principal) debe poseer la Habilidad o Poder que se está usando.",
+      "Todos los participantes suman sus totales de la Característica + Habilidad apropiada al total del personaje principal. Si un participante no tiene la Habilidad relevante, entonces solo se añade su Característica.",
+      "Bono de Ceremonia: Características + Habilidades totales de cada participante",
+      "Después de determinar este bono, el personaje principal tira normalmente, añadiendo el bono de Ceremonia a su total.",
+      "El grupo puede nombrar a un líder (que debe ser el personaje principal), que luego utiliza su Puntuación de Ceremonia para determinar cuántos otros personajes pueden contribuir al esfuerzo; otros pueden seguir participando, pero su ayuda no da ningún beneficio adicional. Alternativamente, el grupo puede optar por participar sin un líder, pero al hacerlo se produce una penalización a la Bonificación de Ceremonia igual al número de participantes.",
+      "Ceremonia también puede utilizarse para actividades estacionales, añadiendo el Bono de Ceremonia al total estacional. El trabajo ceremonial estacional, sin embargo, debe hacerse con un líder. Los asistentes ganan experiencia por exposición durante esa estación, normalmente en la Habilidad de Ceremonia o la Habilidad estacional relevante (si la poseen).",
+      "Especialidades: con una cierta Habilidad, en circunstancias particulares, con un grupo o líder específico. (Sobrenatural)",
+      "Esta habilidad apareció por primera vez en Realms of Power: The Divine, página 36, aunque esta versión es ligeramente diferente, ya que deriva del reino de la Magia, en lugar del Divino.",
+      "Al recitar los himnos en grupo, los Hiperbóreos eran capaces de invocar efectos mágicos de forma libre, algo así como la magia Hermética espontánea (aunque tales invocaciones requieren días en lugar de segundos)."
+     ]
+    },
+    {
+     "caja": "Modificador de la",
+     "p": [
+      "recitación del coro .",
+      "Tiempo Empleado Modificador",
+      "1 día +0 3 días +1 7 días +2 14 días +3 21 días +4 28 días +5* * Esta es la máxima bonificación posible."
+     ]
+    },
+    {
+     "h": "Ejemplo de coro"
+    },
+    {
+     "p": "Un grupo de seis himnistas se reúnen para realizar una consagración para castigar a una ciudad cercana por su arrogancia infligiéndole una plaga mortal. El Director de Juego decide que se trata de un efecto de nivel 60 (inspirado en La muerte negra, con Alcance Conexión Arcana), lo que hace que el Factor de Dificultad sea 20 (y por lo tanto requiere 20 peones de vis Perdo o Corpus). Eligen el himno Iaó (y el principio de la enfermedad), que todos poseen, y seleccionan un personaje principal con una Comunicación de +2, una puntuación de 6 en el Himno Iaó, y una Ceremonia de 5. Todos los demás participantes tienen una Comunicación de +1 y un Himno Iaó de 4. El total de recitaciones del personaje principal es de 8 (Comunicación 2 + Himno Iaó 6) con un Bono de Ceremonia de 25 (cinco participantes, cada uno con Comunicación 1 + Himno Iaó 4), para un total de 33. Tras un día de meditación y oración, los himnistas lograron invocar la ira de Apolo sobre la desprevenida ciudad."
+    },
+    {
+     "caja": "Nueva virtud: Reliquia Hiperbórea",
+     "p": [
+      "Menor, general Tu personaje posee una reliquia Hiperbórea, ya sea un tapiz o un ramo de plumas y cera de abejas. Esta reliquia tiene 30 niveles de Poderes de la lista de muestras. Puedes tomar esta Virtud varias veces para aumentar el número de niveles de Poderes que tiene la reliquia, en 30 cada vez que se toma la Virtud. Ten en cuenta que si los rasgos de personalidad de tu personaje son incompatibles con la reliquia, sus Poderes pueden empezar a desvanecerse.",
+      "Hay dos tipos comunes de reliquias: los tapices elaborados y los hechos de cera de abeja y plumas. La mayoría de los poderes de las reliquias se activan invocando uno de los nombres o epítetos sagrados de Apolo. La mayoría de estos nombres se han perdido, aunque un Magus hermético podría investigar una reliquia en el laboratorio."
+     ]
+    },
+    {
+     "caja": "Nuevos bonos de forma y material",
+     "p": [
+      "Estos nuevos bonos de forma y material están disponibles para todos los personajes.",
+      "Sal cappadociana: +6 efectos purificadores Hoja de palma de Doum: +3 controlar los instintos y las emociones básicas Miel pura: +5 viaje espiritual, +2 preservación Escarabajo solar: +4 detectar la magia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h-reliquias",
+   "n": "Reliquias y encantamientos",
+   "pags": "116-118",
+   "pdf": 116,
+   "bloques": [
+    {
+     "h": "Reliquias sagradas de Hiperbórea"
+    },
+    {
+     "p": "Pero no hay lugar a dudas de que esta raza existe, ya que muchas autoridades afirman que su costumbre es enviar el primer fruto de su cosecha a Delos, como ofrendas a Apolo, a quien adoran especialmente. Las vírgenes solían llevarlas y durante muchos años fueron respetadas y acogidas por la población local hasta que, por una infracción de buena fe, comenzaron la costumbre de depositar sus ofrendas en las fronteras más cercanas de los pueblos vecinos; éstos a su vez llevaban las ofrendas a sus vecinos y así sucesivamente hasta llegar a Delos."
+    },
+    {
+     "p": "—Plinio, Historia Natural, Libro IV, 91"
+    },
+    {
+     "p": "Las reliquias de Hiperbórea son en honor a Apolo Febo, su dios patrón, y son objetos sagrados de gran poder. La mayoría de las reliquias eran maravillosos tapices y tejidos, reunidos por todos los pueblos de Hiperbórea, mostrando cosas que son sagradas para Apolo. La elaboración de los tapices era tan magnífica que las imágenes eran totalmente realistas y fidedignas, mostrando la lira y el arco de plata de Apolo, y todas las aventuras y acciones míticas de la deidad, como su participación en la guerra de Troya y sus diversas competiciones y conquistas. Lamentablemente, los Hiperbóreos ya no envían sus reliquias a Delfos, y pocos de los objetos sagrados se encuentran ahora en tierras fuera de Hiperbórea."
+    },
+    {
+     "h": "Encantamientos Hiperbóreos"
+    },
+    {
+     "p": "Cualquier personaje que posea un himno Hiperbóreo podría intentar fabricar una reliquia. La Magia Hiperbórea no tiene muchas de las restricciones de la magia Hermética; las principales restricciones Herméticas que se eliminan son la necesidad de vis e imbuir el objeto con vis. Los himnos Hiperbóreos pueden imbuir incluso los objetos más mundanos con la esencia de Apolo Febo, aunque al hacerlo el hechicero se autoinflinge Puntos de Informidad."
+    },
+    {
+     "p": "El Total de Encantamiento usado para crear las reliquias Hiperbóreas es Inteligencia + Habilidad del Himno + modificadores + aura, y el Factor de Dificultad es el nivel total de Poderes que están siendo encantados + modificadores, dividido por tres."
+    },
+    {
+     "c": "Total de Encantamiento: Inteligencia + Habilidad del Himno + modificadores + aura"
+    },
+    {
+     "c": "Factor de Dificultad del Encan-"
+    },
+    {
+     "c": "tamiento: (nivel total de poder(es) + modificadores) / 3"
+    },
+    {
+     "p": "Se necesita una estación para encantar un solo Poder en una reliquia, y si el total no es igual o superior al Factor de Dificultad, entonces el personaje no puede encantar el objeto con ese Poder. Los niveles de Poder para el encantamiento y el Total de Encantamiento pueden ser modificados por los mismos modificadores que los himnos que se recitan (ver los insertos de Modificador de Nivel de Poder y Modificadores de Recitación arriba mencionados), excluyendo el modificador de comportamiento devoto."
+    },
+    {
+     "p": "El proceso de creación de las reliquias sigue el de la sección de Encantamientos Mágicos de la quinta edición de Ars Magica (ver páginas 152-159), siendo el cambio clave la eliminación de los límites de forma, material y tamaño. Cualquier objeto puede ser imbuido con cualquier nivel de poder y cualquier número de efectos, incluso objetos como cera de abeja y plumas, o un simple tapiz de tela (aunque se siguen infligiendo Puntos de Informidad por el número de peones de vis que la apertura hubiera necesitado)."
+    },
+    {
+     "p": "El hechicero Hiperbóreo causa informidad a propio cuerpo, a razón de 2 Puntos de Informidad por cada peón de vis que el encantamiento hubiera necesitado (tanto en la apertura del objeto como en imbuir el efecto). La informidad de “abrir” un objeto ocurre solo una vez para ese objeto. La Magia Hiperbórea también puede encantar Poderes en una reliquia que de otra manera sería considerados Rituales Herméticos (en particular, efectos curativos permanentes)."
+    },
+    {
+     "p": "A diferencia de los encantadores herméticos, que pueden encantar lentamente los objetos (acumulando puntos) durante las estaciones, un encantador Hiperbóreo debe ser capaz de encantar un objeto en una sola estación, o de lo contrario es incapaz de encantar el objeto en absoluto. Los encantamientos Hiperbóreos no pueden imbuir un Poder que utilice dos himnos a la vez -solo los coros pueden usar dos himnos simultáneamente (aunque un solo objeto puede ser imbuido con poderes separados de múltiples himnos). La Magia Hiperbórea no puede crear talismanes o artículos con cargas; tampoco puede atar a familiares o crear Rituales de Longevidad (excepto el Poder de la Eterna Juventud del Sol, arriba). Tampoco puede hacer uso de hechizos similares, no crea Textos de Laboratorio, y los encantadores Hiperbóreos no pueden experimentar."
+    },
+    {
+     "caja": "Ejemplo de poderes de reliquia Hiperbórea",
+     "p": [
+      "Las reliquias hiperbóreas comúnmente aparecen como un ramillete de plumas negras unidas por cera de abeja, o un gran tapiz con bellas imágenes, palabras y oraciones sagradas tejidas en la tela. Las reliquias típicamente tienen entre dos y cinco de los siguientes poderes. Estos también podrían ser usados como ejemplos de los Poderes de los himnos.",
+      "Protección de la Luz Brillante",
+      "Re(In)Co(An, Me) 64 Pen +20, 2 usos/día, efecto constante A: Toque, D: Solar, O: Ind Este Poder impide que las criaturas con malas intenciones toquen o dañen la reliquia, en particular las criaturas asociadas con el reino infernal que tengan un Poder Infernal de 20 o menos. Esto también afecta a los humanos y animales sin una Puntuación de Poder.",
+      "Himno: Azai Principio: Defensa (Base Gen 20, +1 Toque, +2 Solar, +3 requisitos, +1 nivel usos/día, +10 niveles de Penetración, +3 niveles activador ambiental)",
+      "El Alivio Calmante de Apolo",
+      "CrCo 23 Pen +0, 6 usos/día A: Toque, D: Mom, O: Ind Como el hechizo Hermético, La expulsión de los males.",
+      "Himno: Semesilam Principio: La buena salud (Base 15, +1 Toque, +3 niveles usos/día)",
+      "Levantar la Maldición de Apolo",
+      "CrCo 23 Pen +0, 6 usos/día A: Toque, D: Lunar, O: Ind Como el hechizo hermético, Purificar las heridas infectadas.",
+      "Himno: Semesilam Principio: La buena salud (Base 4, +1 Toque, +3 Lunar, +3 niveles usos/día)",
+      "Bendición del Cuerpo de Luz",
+      "CrCo 28 Pen +0, 6 usos/día A: Toque, D: Mom, O: Ind Como el hechizo Hermético, Restaurar el cuerpo deteriorado.",
+      "Himno: Semesilam Principio: La buena salud (Base 20, +1 Toque, +3 niveles usos/día)",
+      "Interrogatorio de Asclepio",
+      "InCo 13 Pen +0, 6 usos/día A: Toque, D: Mom, O: Ind Como el hechizo Hermético, La búsqueda de la afección.",
+      "Himno: Iaó Principio: Armonía (Base 5, +1 Toque, +3 niveles usos/día)",
+      "El Destino Negado",
+      "CrCo 30 Pen +0, 1 uso/día A: Toque, D: Mom, O: Ind Como el hechizo Hermético, Burlando a la Parca.",
+      "Himno: Pentiterouni Principio: Envejecimiento (Base 25, +1 Toque)",
+      "Bendición del Cuerpo Solar",
+      "CrCo 40 Pen +0, 1 uso/día"
+     ]
+    },
+    {
+     "caja": "Ejemplo de poderes de reliquia Hiperbórea",
+     "p": [
+      "A: Toque, D: Mom, O: Ind Como el hechizo hermético, Restablecimiento del cuerpo dañado.",
+      "Himno: Semesilam Principio: La buena salud (Base 35, +1 Toque)",
+      "El Regalo de Apolo de la Vista Lejana",
+      "InIm 26 Pen +0, 2 usos/día A: Per, D: Solar, O: Vista Como Interrogatorio de Asclepio, arriba.",
+      "Himno: Iaó Principio: La vista (Base 3, +2 Solar, +4 Vista, +1 nivel usos/día)",
+      "Visión del Oráculo de Pitia",
+      "InIm 34 Pen +0, 2 usos/día, efecto constante A: Con. Arcana, D: Solar, O: Sala Una variación del hechizo Hermético, Imágenes en la distancia. El usuario de este Poder debe poseer una Conexión Arcana con el lugar que desea ver.",
+      "Himno Iaó Principio: La vista (Base 2, +4 Conexión Arcana, +2 Solar, +2 Sala, +1 nivel usos/día, +3 niveles efecto constante)",
+      "Oración Apolínea de Crises",
+      "PeCo 80 Pen +20, 1 uso/día A: Con. Arcana, D: Mom, O: Límite Crises era un sacerdote de Apolo cuya hija fue esclavizada por el rey griego Agamenón durante la guerra de Troya. Cuando Agamenón se negó a devolver a la hija del sacerdote, Apolo castigó al ejército griego haciendo llover flechas de la peste. El efecto de este poder es como el hechizo hermético, La muerte negra. El usuario de este poder debe poseer una conexión arcana con el lugar donde desea infligir la plaga. El usuario también puede invocar este Poder si puede ver el objetivo, por ejemplo, usando el Poder de la Visión del oráculo de Pitia.",
+      "Himno: Iaó Principio: Enfermedad (Base 20, +4 Conexión Arcana, +3 Límite, +1 efecto adicional, +10 niveles de Penetración)",
+      "Una reliquia dañada o profanada puede perder algunos o todos sus poderes. Una reliquia se considera profanada si es manipulada por alguien alineado con el reino infernal, o cualquier criatura con poder infernal, en cuyo caso pierde permanentemente todos sus poderes. La exposición prolongada a un personaje que posea un Defecto de Personalidad que sea considerado por Apolo Febo como deshonroso hace que la reliquia pierda permanentemente un Poder cada estación que esté en presencia del personaje. Una reliquia dañada (como un tapiz desgarrado o un ramo al que le faltan plumas) puede perder uno o más Poderes, a discreción del Director de Juego (determinado por la extensión del daño)."
+     ]
+    },
+    {
+     "caja": "Ejemplo de encantamiento Hiperbóreo",
+     "p": [
+      "El poderoso hechicero Hiperbóreo, Abaris Hyperberetaeos, decide encantar el Poder Semesilam El Alivio de Talía en un obelisco de piedra cerca de su templo, y decide darle al Poder un Objetivo Límite. Su Factor de Dificultad de encantamiento total es 14 (Base 4, +1 Toque, +2 Solar, +5 Límite = 40, dividido por 3). Para crear esto normalmente se necesitarían 20 peones de vis para preparar (el material es piedra dura 4, el tamaño es enorme x5), y otros cuatro peones para encantar (el efecto total del nivel es 40 dividido por 10)",
+      "Abaris tiene la habilidad del Himno Semesilam a nivel 6, y su inteligencia es +2. El aura mágica es 4, Abaris tiene la Virtud mayor Descendiente Hiperbóreo (+4) y habla el idioma Hiperbóreo con fluidez (Puntuación de habilidad 6). También tiene el rasgo de personalidad Casto, que es uno de los aprobados por Apolo (otorgando un +1). No hay bonificaciones de forma o material. Su Total de encantamiento es de 21, superando fácilmente el Factor de Dificultad.",
+      "A Abaris le basta una mera estación para encantar el obelisco; sin embargo, al hacerlo se inflige a sí mismo 24 Puntos de Informidad (aunque esto no desencadena la Iluminación). Abaris podrá seguir encantando el obelisco como desee (y sufrirá más informidad), pero no necesitará “abrir” el obelisco de nuevo.",
+      "Obelisco del Alivio de Talía",
+      "ReMe 45 Pen +0, 1 uso/día A: Toque, D: Solar, O: Límite Todos los que cruzan el límite marcado por el obelisco tienen su preocupación, ansiedad o pena aliviada, y se llenan de buen ánimo y deleite.",
+      "Himno: Semesilam Principio: Optimismo (Base 4, +3 Visual, +2 Solar, +3 Límite)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h-integrar",
+   "n": "Integrar la magia hiperbórea",
+   "pags": "119-120",
+   "pdf": 119,
+   "bloques": [
+    {
+     "h": "Integrar la Magia Hiperbórea"
+    },
+    {
+     "p": "Al aprender o encontrar un himno o reliquia Hiperbórea, un mago puede decidir tratar de incorporar esa magia en la teoría Hermética."
+    },
+    {
+     "caja": "Proceso de integración Hiperbóreo",
+     "p": [
+      "1. Encontrar la Fuente: Las fuentes de los himnos o reliquias Hiperbóreas están dispersas por toda la Europa Mítica, concentrándose en áreas sagradas para Apolo u otras deidades del sol significativas, y requieren de búsquedas e historias para ser encontradas. Hay leyendas de Hiperbóreos que llegaron hasta Iberia, Gran Bretaña y el Lejano Oriente. Las fuentes de los himnos Hiperbóreos incluirían fragmentos de los himnos, como los encontrados en la Basílica de las Diez Mil Columnas (ver abajo), escritos sobre antiguas reliquias, o incluso descritos por los fantasmas de Hiperbóreos famosos .",
+      "2. Ganar Aprehensión: Cada fuente permite a tu personaje ganar una Aprehensión, lo que le permite crear un efecto específico.",
+      "3. Incorporar la Aprehensión:",
+      "El investigador debe incorporar la Aprehensión en un efecto mágico, ya sea un hechizo u objeto mágico. El efecto debe parecerse al Poder más significativo de la fuente de la Aprehensión. Si tu personaje encuentra un fragmento de himno con el que alguien pueda comandar espíritus, el efecto que cree debe hacer lo mismo; una fuente solo puede ser usada para intentar un Avance relacionado con sus Poderes.",
+      "4. Investigación, Investigación,",
+      "Investigación: Según el proceso descrito en la Introducción.",
+      "5. Consecuencias: Algunos consejos sobre las consecuencias de integrar aspectos de Magia Hiperbórea en la teoría Hermética se incluyen en el texto cercano."
+     ]
+    },
+    {
+     "h": "El Avance"
+    },
+    {
+     "p": "Los siguientes son los Puntos de Avance mínimos necesarios para integrar varios aspectos de la Magia Hiperbórea en la teoría Hermética. Se recomienda que el número requerido de Puntos de Avance sea ligeramente variado (quizás de 3 a 5 arriba o abajo) para que los jugadores nunca estén seguros de cuántos necesitan exactamente."
+    },
+    {
+     "c": "Integrar una Nueva Duración"
+    },
+    {
+     "f": "(Avance Menor): 30 Puntos de Avance"
+    },
+    {
+     "c": "Integrar el Viaje del Espíritu"
+    },
+    {
+     "f": "(Avance Menor): 35 Puntos de Avance"
+    },
+    {
+     "c": "Integrar la Magia Permanente Sin"
+    },
+    {
+     "f": "Vis: 70 Puntos de Avance"
+    },
+    {
+     "c": "Integrar el Encantamiento Sin"
+    },
+    {
+     "f": "Vis: 65 Puntos de Avance"
+    },
+    {
+     "c": "Integrar la Eliminación de los Límites de Forma, Material y Tama-"
+    },
+    {
+     "f": "ño: 60 Puntos de Avance"
+    },
+    {
+     "c": "Integrar eL Encantamiento de"
+    },
+    {
+     "f": "Efectos Rituales: 65 Puntos de Avance"
+    },
+    {
+     "h": "Aprehensión Hiperbórea"
+    },
+    {
+     "p": "La mayoría de los restos de himnos y reliquias que quedan no son muy buenas fuentes para ganar Aprehensión. Esos restos insinúan una magia poderosa, pero en la mayoría de los casos, sin el himno completo una reliquia que funcione, la Aprehensión en la magia Hiperbórea es esquiva."
+    },
+    {
+     "p": "Himnos: La mayoría de los himnos Hiperbóreos fueron tallados en los templos de Apolo, o guardados en frágil pergamino. Tener solo un fragmento de un himno (como un nombre sagrado o fragmentos de la secuencia de una oración) impone una penalización de -2 en la tirada de Aprehensión, mientras que un fragmento casi completo otorga una bonificación de +2 a la tirada. La integridad (o falta de ella) de un fragmento, y su modificador a las tiradas de Aprehensión, depende del Director de Juego, pero no debe ser más de +/- 2. Conocer (o usar la Aprehensión obtenida de) otros himnos Hiperbóreos no otorga ningún bono adicional; cada Habilidad de los Himnos es lo suficientemente diferente de las otras como para que uno deba, a efectos prácticos, aprender el sistema de nuevo. (Es decir, tu personaje tiene que integrar o ganar Aprehensión de cada uno de los himnos)."
+    },
+    {
+     "p": "Reliquias: Existen muy pocas reliquias Hiperbóreas en funcionamiento. Usar una reliquia en funcionamiento como fuente otorga un +2 a la tirada de Aprehensión. Una reliquia dañada puede seguir siendo una fuente de Aprehensión, pero disminuye la tirada de Aprehensión en -2. Una reliquia profanada (o una reliquia sin poderes en funcionamiento) disminuye la tirada de Aprehensión en -3."
+    },
+    {
+     "p": "Maestros: Los últimos hechiceros Hiperbóreos conocidos fueron asesinados hace más de 300 años. Sin embargo, varios sacerdotes fantasmales aún persisten y, con dificultad, podrían ser convencidos de compartir sus conocimientos. También es posible que los Hiperbóreos aún vivan a salvo en sus tierras del norte, aventurándose solo en forma de espíritu; el relato de Cleodemus, en la cita al comienzo de este capítulo, cuenta el caso de un Hiperbóreo visitando misteriosamente la finca de un noble romano. Así, los himnos podrían formar la base para un misterioso antagonista hechicero limítrofe que visita la Alianza de los personajes de los jugadores."
+    },
+    {
+     "f": "Lenguaje Hiperbóreo: Conocer"
+    },
+    {
+     "p": "el lenguaje Hiperbóreo hace que ganar Aprehensión sea más fácil. Tener un dominio básico del Hiperbóreo otorga +1 a la tirada de Aprehensión por cada punto que el investigador tenga en la Habilidad por encima de 4, hasta un máximo de +3."
+    },
+    {
+     "f": "Múltiples Fuentes: La Aprehen-"
+    },
+    {
+     "p": "sión puede obtenerse de múltiples fuentes, siempre y cuando ambas fuentes sean lo suficientemente similares. Si se utilizan dos fuentes diferentes, y ambas utilizan el aspecto de Magia Hiperbórea que el investigador está tratando de integrar, entonces los Puntos de Avance de ambas pueden ser añadidos al proyecto de investigación. Hay que recordar, sin embargo, que no se puede utilizar una sola fuente de Aprehensión repetida. Una fuente solo proporciona Aprehensión una vez para una cosa. Para obtener una Aprehensión en otro avance de Magia Hiperbórea se requiere una aventura para encontrar otra fuente."
+    },
+    {
+     "c": "Ejemplo de Aprehensión"
+    },
+    {
+     "p": "Moratamis encuentra un fragmento de un himno que utiliza la duración de 19 años y comienza a investigarlo, obteniendo Puntos de Avance para un efecto que utiliza esa duración. Algunos años más tarde, encuentra un fragmento más completo de otro himno que también utiliza la Duración de 19 años. Ella decide usar esto también, y el fragmento más completo le permite ganar Aprehensión más fácilmente; los Puntos de Avance acumulados de su investigación anterior se añaden a sus nuevos Puntos de Avance, ya que ambos aspectos de la investigación se centran en la Duración de 19 años."
+    },
+    {
+     "h": "Consecuencias"
+    },
+    {
+     "f": "Duración 19 Años: En la actua-"
+    },
+    {
+     "p": "lidad, a menos que se le encante en un objeto mágico, la magia hermética no puede producir hechizos con una duración continuada superior a un año; con esta duración, por un aumento de solo una magnitud, los Rituales durarían casi 20 veces más. Este avance aumentaría dramáticamente la longevidad de la magia Hermética. Los portales de Hermes solo necesitarían una pequeña cantidad de vis extra para durar 19 veces más, y los Rituales de un año de duración tendrían igualmente un impacto sustancialmente mayor. Lo más importante para la Orden, el intento de integrar una nueva Duración de 19 años con el hechizo de la Aegis de la alianza revolucionaría las defensas Herméticas, aunque para ello se necesitaría otro Gran Avance (ya que el Aegis de la alianza era en sí mismo un Avance Mayor, ver ArM5, página 239)."
+    },
+    {
+     "f": "Viaje del Espíritu: La magia her-"
+    },
+    {
+     "p": "mética ya permite un viaje espiritual limitado, a través del Arte de Mentem. El viaje espiritual hiperbóreo es menos arriesgado que el de la magia hermética. Los magos, en particular los Buscadores, pueden encontrar en poderes como el Manto radiante del caminante nocturno una forma más segura de viajar a lugares peligrosos y lejanos. Esto también podría alterar la forma en que opera la sociedad Hermética, ya que los magos que no quieran hacer el viaje a una reunión del Tribunal podrían asistir en espíritu. Esto también puede tener consecuencias para las Boinas Rojas, ya que los magos empezarán a viajar en espíritu para visitar sus sodales, en lugar de escribirles cartas."
+    },
+    {
+     "p": "Hechizos Sin Vis: La Magia Hiperbórea no requiere vis para los efectos permanentes. Este es el más inquietante de los Avances, ya que permitiría a los magos herméticos crear objetos permanentes de la nada, curar heridas, resolver crisis de envejecimiento, e idear Rituales de Longevidad, todo sin vis. La vis solo sería útil para facilitar la magia y para objetos encantados en el laboratorio, en lugar de ser una necesidad absoluta para los Rituales o la magia de curación. La sociedad hermética y su economía cambiaría dramáticamente. El sistema de comercio de Vis de la Casa Mercere (ver Las Casas de Hermes: Castas, pág. 92) disminuiría dramáticamente en valor, y las existencias de Vis de las poderosas Alianzas serían de menor utilidad. Podría ser de interés para estos grupos evitar que tal descubrimiento se propagara. De todas las formas posibles de integrar los himnos Hiperbóreos en la magia Hermética, esta es la que más potencialmente puede provocar problemas, y desequilibrar el juego."
+    },
+    {
+     "f": "Encantamiento Sin Vis: Este Avan-"
+    },
+    {
+     "p": "ce permitiría el encantamiento de objetos mágicos complementando vis con Puntos de Informidad, a razón de 2 Puntos de Informidad por cada peón de vis que se hubiera necesitado. Esto le daría a los magos herméticos la poco envidiable elección entre el sacrificio personal o el sacrificio de recursos al crear objetos mágicos. Este Avance permitiría a los magos pobres competir con sus sodales más ricos, pero efectivamente disminuiría su esperanza de vida hermética."
+    },
+    {
+     "c": "Eliminación de los Límites de"
+    },
+    {
+     "c": "Forma, Material y Tamaño: Para los"
+    },
+    {
+     "p": "magos herméticos que encantan objetos regularmente, esto permitiría que cualquier objeto fuera encantado con cualquier número de efectos. Un solo anillo de cobre podría ser encantado con decenas de niveles de efectos. Los metales preciosos y las gemas dejarían de ser los principales materiales utilizados para los efectos poderosos, y esto, al igual que el encantamiento sin vis, permitiría a los magos pobres competir con sus colegas ricos. Los objetos todavía tendrían que ser “abiertos”, y requerirían el mismo número de peones de vis (o el doble de puntos de informidad, si ese Avance también se hubiera integrado) que lo normal para preparar cualquier encantamiento (ArM5, Preparar el encantamiento, página 154). Una vez preparado, sin embargo, el objeto podría ser imbuido con un número efectivamente ilimitado de efectos mágicos."
+    },
+    {
+     "c": "Encantamiento de Efectos Ri-"
+    },
+    {
+     "p": "tuales: La magia hermética no puede actualmente encantar los objetos mágicos con efectos Rituales, lo que hace imposible que los objetos o pociones curen permanentemente. El Avance de Efecto Ritual ilimitado permitiría a los magos herméticos encantar efectos Rituales en objetos mágicos, incluyendo efectos Creo permanentes (ver ArM5, páginas 153 y 155). (Los portales de Mercere en Las Casas de Hermes: Castas, página 87, utilizaron un Avance como este). El resultado -una Orden de Hermes que podría crear objetos con cargas con efectos permanentes, así como objetos encantados que pueden curar permanentemente- sería dramático. Los Rituales de Longevidad podrían ser encantados en objetos, así como poderosos hechizos Creo Corpus como Burlar a la Parca o Restablecimiento del cuerpo dañado. Las muertes de los magos debidas a lesiones o al envejecimiento disminuirían. Los viajes herméticos seguros, con Alianzas empezando a encantar portales permanentes de Hermes, aumentarían. Los objetos que crean de forma permanente comida o metales preciosos podrían alterar la economía de la Orden o incluso de la Europa Mítica, ya que las Alianzas ya no requeriría el apoyo de las aldeas para alimentarse."
+    }
+   ]
+  },
+  {
+   "id": "h-basilica",
+   "n": "La basílica de las columnas",
+   "pags": "121-130",
+   "pdf": 121,
+   "bloques": [
+    {
+     "h": "La Basílica de las Diez Mil Columnas"
+    },
+    {
+     "p": "En esa isla, hay una magnífica arboleda (o recinto) de Apolo, y un notable templo, de forma redonda, adornado con muchas ofrendas consagradas. También hay una ciudad, sagrada para el mismo dios, la mayoría de cuyos habitantes son arpistas, que continuamente tocan sus arpas en el templo, y cantan himnos al dios, ensalzando sus acciones."
+    },
+    {
+     "p": "—Hécateo de Abdera, Peri Hiperbóreo"
+    },
+    {
+     "h": "La leyenda"
+    },
+    {
+     "p": "Desde el siglo IV a.C., la Basílica de las Diez Mil Columnas fue un templo de Apolo Febo, “el Resplandeciente”. Entre sus columnas de mármol caminaban los descendientes de los Hiperbóreos. Enclavada al pie del monte Pelister en los Balcanes y a orillas del río Dragor, la basílica se erigía como un testimonio de la majestad de Apolo. Perpetuamente rodeada por una dulce y refrescante brisa, la basílica era un lugar de paz y tranquilidad."
+    },
+    {
+     "p": "Un día, hacia finales del siglo VIII, la basílica fue visitada por cinco extranjeros, eruditos de habla latina de Occidente con poderes arcanos. Les hablaron a los sacerdotes de una fraternidad de hechiceros, la Orden de Hermes, que ofrecía protección a los que se unían, y muerte a los que no lo hacían. Los sacerdotes respondieron que solo servían a Apolo y que por lo tanto no podían unirse a la Orden de Hermes; despidieron a los cinco magos occidentales."
+    },
+    {
+     "p": "Pasaron varios años. La visita de los occidentales fue olvidada por la mayoría de los sacerdotes, y no pensaron más en ella."
+    },
+    {
+     "p": "Trianoma y Tremere atacaron sin previo aviso. Tremere y sus tres filii chuparon el aliento y retorcieron las lenguas de los Hiperbóreos, dificultando que cantaran sus himnos. Trianoma invocó poderosas maldiciones tesalias de mala fortuna y calentó el aire, dañando las frágiles reliquias."
+    },
+    {
+     "p": "La batalla mágica que siguió es recordada en las primeras historias herméticas como una gran victoria para la naciente Orden de Hermes. Trianoma, ayudada por Tremere, derrotó a un grupo de formidables hechiceros helénicos cuya obstinada negativa a unirse a la Orden ponía en peligro la paz Hermética en el Este. Los hechiceros, sacerdotes de Apolo, ayudados por muchos espíritus poderosos y potentes objetos mágicos, resistieron valientemente contra Trianoma y Tremere antes de sucumbir finalmente. El mismo Tremere fue gravemente herido y uno de sus aliados, un poderoso necromante dacio, fue asesinado por Abaris Hyperberetaeos, el sumo sacerdote de la basílica. Con los sacerdotes apolíneos derrotados, Trianoma y Tremere saquearon el templo, descubriendo muchas de las reliquias e himnos de Apolo y los llevaron al oeste."
+    },
+    {
+     "h": "Encontrar la Basílica"
+    },
+    {
+     "p": "Tanto Trianoma como Tremere registraron la ubicación aproximada de la basílica en cartas, y las historias de los primeros años de la Orden de Hermes también mencionan las ruinas. Los diarios y cartas de exploradores herméticos posteriores, que visitaron las ruinas con la esperanza de encontrar la regio escondida, también insinúan dónde puede estar escondido el templo."
+    },
+    {
+     "p": "Sin embargo, debido a las leyendas de los grandes tesoros que se encuentran en el templo, pocos magos dieron la ubicación exacta. El templo también ha desaparecido de la mayoría de los mapas antiguos, aunque se menciona como el receptáculo de muchos regalos devocionales para Apolo, y como un templo hermano de Delfos y Delos. Las tumbas de las doncellas Hiperbóreas, Arge y Opis, podrían estar marcados en un mapa de la basílica."
+    },
+    {
+     "p": "Los investigadores herméticos que intenten localizar la basílica podrían encontrar la zona aproximada en la que se encuentra, tal vez incluso su proximidad al monte Pelister, pero nunca se registró la ubicación exacta. Es probable que se encuentren textos más antiguos en las bibliotecas monásticas de Grecia, o en las venerables Alianzas del Tribunal de Transilvania. Debido a la gran riqueza mágica que se dice que hay en la basílica, pocos magos herméticos estarían dispuestos a dar esta información a sus rivales, incluso si es poco probable que hagan el viaje ellos mismos."
+    },
+    {
+     "p": "Una compañía interesada en visitar la basílica podría comenzar su búsqueda con una historia sobre encontrar un registro de su ubicación.Un viaje a los espaciosos salones de Coeris, o a los sombríos estantes de una biblioteca monástica bizantina, serían buenos lugares para empezar."
+    },
+    {
+     "p": "Si tu grupo está más interesado en ir directamente a la basílica, un personaje podría simplemente pasar una estación investigando las historias y archivos de la Orden. Para encontrar la ubicación de la basílica de esta manera, puede hacer una tirada de estrés de Inteligencia + Conocimiento Orden de Hermes contra un Factor de Dificultad de 21."
+    },
+    {
+     "f": "Localizar la Basílica: Inteligencia + Conocimiento Orden de Hermes + dado de estrés contra el Factor de Dificultad 21"
+    },
+    {
+     "p": "Si tiene éxito, el personaje localiza con éxito una carta o registro que indica la ubicación de las ruinas de la basílica; el fallo significa que su estación de búsqueda fue infructuosa. Una pifia podría significar que descubre un lugar equivocado muy, muy lejos de donde la basílica se encuentra realmente."
+    },
+    {
+     "caja": "Motivos de los fundadores",
+     "p": [
+      "¿Por qué Tremere y Trianoma atacaron la basílica? Abundan las teorías sobre los motivos de Trianoma, especialmente dado su temperamento normalmente diplomático.",
+      "Una leyenda hermética habla de los celos entre los Hiperbóreos y las brujas de Tesalia, particularmente la enemistad de Erictho y su ancestro Medea, quienes fueron maltratados por Apolo. Los sacerdotes Hiperbóreos, alineados con el sol, eran los enemigos naturales de las brujas lunares de Tesalia. Trianoma, nacida de la misma sangre que Erictho y Medea, se inclinaba naturalmente contra los Hiperbóreos.",
+      "Otra historia recuerda un antiguo mito griego de Apolo, donde al dios del sol se le ordenó matar a Otos y Efialtes, los dos hijos gigantes de Poseidón, antes de que tuvieran tiempo de crecer demasiado en poder y amenazar el hogar de los dioses. Trianoma, dotada de visiones, predijo que los sacerdotes Hiperbóreos serían los encargados de asegurar que la Orden de Hermes no creciera tanto como para amenazar a los dioses. Creía que un día los Hiperbóreos buscarían destruir a la Orden -el poderoso hijo de Hermes- para que no creciera demasiado en tamaño. Ella y Tremere decidieron un ataque preventivo para preservar la Orden Hermética.",
+      "Algunos magos Trianomae creen que Trianoma buscó el secreto de los Rituales de Longevidad de los Hiperbóreos, que eran famosos por su larga vida, y que cuando los sacerdotes se negaron a compartir sus secretos, Tremere la convenció de que los tomara por la fuerza. Estos magos Trianomae señalan que el máximo práctico del Ritual de Longevidad es de poco más de 250 años, la misma duración de vida que Aristeas el Hiperbóreo.",
+      "Hay poca discusión sobre por qué Tremere estuvo involucrado en el ataque a la basílica, preocupado como estaba por la subyugación de los magos griegos y el crecimiento de la influencia de su Casa. De hecho, la destrucción de la basílica fue el catalizador para que muchos hechiceros griegos aceptaran el protectorado de Jerbiton a cambio de protección contra Tremere (ver Las Casas de Hermes: Castas, página 119). Otros, sin embargo, notan una tendencia lunar similar con Tremere, dado que su familiar elegido era un lobo.",
+      "Finalmente, algunos en la Casa Bonisagus y la Casa Tremere desestiman esta leyenda hermética como una calumnia y un intento de propaganda durante la era de la Guerra del Cisma para ennegrecer los buenos nombres de Trianoma y Tremere.",
+      "En el siglo IX, Constantino VII estableció un monasterio sobre las ruinas del templo, y parte de éste se incorporó a un nuevo edificio. Incluso con el altar consagrado en el monasterio, el área permaneció profundamente mágica. Un siglo y medio después, a pesar de los repetidos exorcismos de los abades y sacerdotes que creían que la zona estaba embrujada, el monasterio fue abandonado.",
+      "Los intentos de los Buscadores Herméticos de descubrir el tesoro Hiperbóreo resultaron en gran medida infructuosos, y con el paso del tiempo la basílica fue mayormente olvidada por la Orden de Hermes. La última expedición, a finales del siglo XI, de un grupo de magos griegos Jerbiton del Tribunal de Tebas, que se enfrentó a la resistencia de varios espíritus poderosos, quizás los mismos que ayudaron a los sacerdotes Hiperbóreos originales."
+     ]
+    },
+    {
+     "h": "En las orillas del Dragor"
+    },
+    {
+     "p": "Las ruinas de la Basílica de las Diez Mil Columnas se encuentran en las orillas del río Dragor, escondidas entre las montañas de Baba en el despotado de Epiro. La basílica es un complejo de templos de gran belleza y riqueza. Partes de ella fueron reconstruidas como un monasterio bizantino en el siglo IX, aunque este también ha caído en ruinas. Toda la zona está rodeada por un aura mágica inusualmente alta, y partes de las ruinas han sido absorbidas por una regio mágica."
+    },
+    {
+     "p": "La basílica es un complejo de cuatro edificios: un santuario de Apolo en el que se supone que residía el dios, un tesoro en el que se almacenaban las ofrendas votivas a Apolo, un pequeño anfiteatro utilizado para las fiestas religiosas y el gimnasio utilizado por los sacerdotes para la educación. Todos los edificios de la basílica están modelados como los que se encuentran en Hiperbórea."
+    },
+    {
+     "p": "Al acercarse a la basílica, al viajero le llamará la atención la increíble belleza del valle, el pintoresco arroyo que corre por las ruinas, los magníficos rosales, el increíble brillo del sol incluso en días nublados, y la dulzura del aire. Una majestuosa montaña nevada se eleva sobre el valle. A pesar de haber estado deshabitado durante siglos, la hierba aparece pulcramente cortada; los rosales, setos y árboles podados; y la mayoría de los edificios libres de maleza, liquen o musgo. Un camino intrincadamente pavimentado serpentea a través del complejo, alrededor de un gran olivo, y termina en el santuario de Apolo."
+    },
+    {
+     "p": "Las ruinas están hechas de un mármol blanco puro, excepto el tesoro, hecho de mármol amarillo. Rocas de varios tamaños, arrancadas de la montaña, yacen esparcidas por todo el complejo. El gimnasio y el anfiteatro están casi completamente destruidos, aunque los cimientos y algunas habitaciones sin techo permanecen. El santuario de Apolo se ha convertido en un pequeño monasterio, aunque ha estado abandonado durante 300 años, con su techo abovedado medio colapsado y sus finos mosaicos descascarados."
+    },
+    {
+     "c": "El Santuario de Apolo"
+    },
+    {
+     "p": "El santuario de Apolo es el centro del complejo de la basílica. Un buen número de columnas dóricas completas permanecen en pie, mientras que los muñones de otras 30 o más permanecen, esparcidos alrededor de los cimientos. La entrada del santuario mira al este, unida a la carretera por las gradas donde una vez estuvieron dos grandes toros de piedra, cuyos pies permanecen. Un gran pilar de piedra, con inscripciones muy dañadas en Hiperbóreo, se encuentra justo delante del santuario, aunque la estatua de Apolo que estaba sobre él ahora está hecha pedazos. La cabeza de la estatua fue tomada como trofeo por Tremere."
+    },
+    {
+     "p": "El santuario en sí es un edificio circular, de 70 pasos de diámetro, con una fila de 48 columnas en el santuario exterior. El santuario interior albergó una vez una estatua ornamentada de Apolo Febo, y contenía tallas que representaban los viajes del dios a Hiperbórea en los meses de invierno así como su paso por el cielo en su carro de fuego."
+    },
+    {
+     "p": "El santuario interior y la mitad del santuario exterior han sido convertidos en un monasterio, un edificio encalado de dos pisos con un techo abovedado que se está derrumbando. Hay espacio para una comunidad de 20 monjes y laicos, con una gran área común central, y una pequeña sacristía y santuario."
+    },
+    {
+     "caja": "El despotado de Epiro",
+     "p": [
+      "La ciudad más cercana a la basílica es Manastir, la capital del Imperio Búlgaro del siglo XI, no lejos de donde el Emperador Basilio cegó a 14.000 cautivos búlgaros en 1014 (ver Las Casas de Hermes: Castas, página 121). La región está poblada por eslavos y búlgaros, y está gobernada en 1220 por Teodoro Ducas, magnate de una de las poderosas familias imperiales de Bizancio. Manastir tiene su propio obispo, y está en una ruta comercial entre el mar Adriático y Tesalónica.",
+      "Bajo el mandato de Teodoro, el despotado está enzarzado en un conflicto endémico con el Reino de Serbia y Bulgaria, y el Imperio Latino. Teodoro controla varias ciudades de importancia estratégica, entre ellas Larissa, Dyrrhachium, varios puertos del Golfo de Corinto y el acceso a la Vía Egnatia, la carretera principal a Constantinopla.",
+      "Teodoro es conocido por ser despiadado e inescrupuloso, gravando duramente a sus súbditos y librando lo que parece una guerra interminable contra sus vecinos. Actualmente está sitiando Tesalónica, que es gobernada por los gobernantes latinos de Constantinopla. Teodoro recientemente capturó a Pedro de Courtenay, el emperador latino de Constantinopla y un influyente aristócrata francés, torturándolo y ejecutándolo cruelmente. Debido a esto, el Imperio Latino no tiene gobernante, aunque la sucesión ha pasado al hijo de Pedro, Roberto de Courtenay, que viaja desde las tierras francesas de su padre.",
+      "Gancho de Historia",
+      "El obispo de Manastir decide revivir el fallido monasterio de los santos Cirilo y Metodio, situado en el emplazamiento de la Basílica de las Diez Mil Columnas. Se trata de un esfuerzo importante, que requiere el reclutamiento de monjes y un equipo de albañiles y otros comerciantes para hacer el peligroso viaje al Monte Pelister y reconstruir el monasterio. El obispo está muy preocupado por las historias de poderosos fantasmas que acechan en el lugar, y por eso busca ayudantes para sus exorcistas, posiblemente incluso magos herméticos."
+     ]
+    },
+    {
+     "p": "El monasterio está decorado con mosaicos y paneles de madera pintados y cubiertos de pan de oro. Los iconos de los santos Cirilo y Metodio, el Arcángel Rafael y el emperador Basilio II con armadura dorada abundan, mientras que el altar está todavía cubierto por una frágil y descolorida cortina."
+    },
+    {
+     "c": "El Tesoro de los Hiperbóreos"
+    },
+    {
+     "p": "Rodeado por un muro bajo, el Tesoro de los Hiperbóreos era el almacén de las muchas ofrendas devocionales hechas a Apolo. Los restos de 30 estatuas de reyes de Hiperbórea se encuentran ante el tesoro, que está construido con piedra caliza de color amarillo intenso. Sus paredes están cubiertas de tallas de escenas de la vida de Apolo, en particular de él curando enfermedades y profetizando el futuro. Muchos de los detalles han sido desfigurados o cubiertos con símbolos cristianos. El tesoro es un edificio relativamente pequeño con una modesta antecámara que conduce a la sala de almacenamiento, ahora vacía y despejada. La puerta arqueada tiene marcas de quemaduras y signos de entrada forzada que tienen muchos siglos de antigüedad."
+    },
+    {
+     "p": "Es este edificio el que Trianoma y Tremere saquearon en el siglo VIII. Tras la derrota y muerte de los sacerdotes Hiperbóreos, los dos Fundadores dedicaron mucho tiempo y esfuerzo a irrumpir en el tesoro, que era el más fuertemente defendido de los edificios. Finalmente entraron, pero solo encontraron unos pocos tesoros -ciertamente no el gran tesoro del que hablaban las leyendas. Tremere escribió en años posteriores que creía que la puerta destruida era el pasaje a una regio, ahora por siempre aislada del mundo."
+    },
+    {
+     "c": "El Anfiteatro"
+    },
+    {
+     "p": "En la ladera de la montaña hay un anfiteatro, aunque no queda mucho excepto el semicírculo de piedra que se utilizaba como escenario y la elegante curva que corta un auditorio natural. En la noche, siete días después de la luna nueva, aparece una réplica fantasmagórica del anfiteatro, y se pueden vislumbrar espíritus menores recreando escenas de la vida de Apolo."
+    },
+    {
+     "caja": "El aura de la basílica",
+     "p": [
+      "Las ruinas de la basílica tienen un aura mágica excepcionalmente alta. Al entrar en el valle donde se encuentran las ruinas, el aura mágica se eleva rápidamente a un nivel de 5. A lo largo de la elaborada carretera pavimentada que serpentea a través de los edificios de la basílica, el aura mágica es de 6. Entre los edificios, el aura mágica es de 7, mientras que la mayoría de los edificios en sí tienen un aura de 8. Un pequeño bosquecillo, hogar de una bandada de cuervos, tiene un aura mágica de 7, al igual que el arroyo y los pequeños estanques, donde nada una gran cuña de cisnes. Siete días después de cada luna nueva, las auras mágicas del valle aumentan en uno, y disminuyen en uno el séptimo día después de la mengua de la luna.",
+      "En las ruinas del monasterio, adjunto al santuario, el aura mágica baja a 4, y en el desmoronado tabernáculo, no hay ningún aura mágica. En el día sagrado de los santos Cirilo y Metodio (14 de febrero) un débil aura de Dominio de 1 emerge alrededor del altar. El olivo irradia un aura Divina (Empírea) de 1, que se extiende hasta su rama más lejana.",
+      "Debido a algunas correspondencias místicas persistentes, cualquier hechizo lanzado o habilidades sobrenaturales utilizadas que se relacionen con la invocación o el control de los muertos, la adivinación del futuro, curar o causar enfermedades, o la invocación de espíritus reciben el doble de beneficio del aura mágica."
+     ]
+    },
+    {
+     "caja": "Pilares de Agyieus",
+     "p": [
+      "Si un viajero comenzara en Delfos y volviera por la Vía Sacra, encontraría que el camino está marcado por pilares cónicos de Agyieus, que son sagrados para Apolo. Estos pilares están conectados con los Hiperbóreos porque dos de ellos, Pagasus y Agyieus, visitaron Delfos y marcaron su viaje con estas “estaciones de Apolo”. Los pilares de Agyieus son pocos y distantes entre sí, cruzando a través de Grecia intermitentemente hacia los Cárpatos, y finalmente conduciendo al Mar Negro.",
+      "El pilar frente al santuario en ruinas de Apolo es también un pilar de Agyieus. Como las hermas -ídolos sagrados de piedra de Hermes- los pilares de Agyieus marcan caminos y lugares sagrados para Apolo. Los pilares pueden estar encantados, y proporcionan las siguientes bonificaciones de forma y material: +2 invocar o controlar espíritus, +3 adivinar el futuro, +3 invocar la luz del sol, +5 causar o curar enfermedades, y +5 protección contra espíritus hostiles."
+     ]
+    },
+    {
+     "caja": "Apolo Febo",
+     "p": [
+      "Apolo Febo significa “El Resplandeciente”, y desde el siglo V a.C. llegó a ser visto como la deidad del sol, siendo a menudo identificado con Helios. Según una leyenda hermética, Apolo obtuvo este título después de derrotar a Hiperión durante la Titanomaquia (la guerra entre los dioses y titanes del Olimpo).",
+      "Uno de los 12 grandes dioses olímpicos, Apolo es el dios de la profecía y la adivinación, y también se dice que tiene dominio sobre las plagas, la curación, la luz, el tiro con arco, las artes y el sol. Sus símbolos incluyen cisnes, cuervos, delfines, arcos y flechas, la corona de laurel, la lira y el trípode."
+     ]
+    },
+    {
+     "c": "El Gimnasio"
+    },
+    {
+     "p": "El gimnasio es donde los sacerdotes enseñaban y contemplaban sus deberes religiosos. Quedan pocos restos excepto los cimientos, con algunas piedras que se elevan hasta la altura de los hombros. Por la noche y en los días sagrados de Apolo, se pueden vislumbrar los fantasmas de los sacerdotes asesinados mientras realizan sus ritos sagrados."
+    },
+    {
+     "caja": "Los altares de Alejandro Magno",
+     "p": [
+      "Durante sus muchas conquistas, Alejandro Magno, un iniciado de muchos y poderosos misterios arcanos, fundó ciudades y construyó santuarios y templos en sitios antiguos. Estos sitios estaban ubicados sobre poderosas corrientes mágicas conocidas como “líneas de dragón”. Alejandro creía que al “fijar” las líneas de dragón, sería capaz de canalizar las fuerzas de la tierra en su cuerpo y convertirse en un dios viviente. Las líneas de dragón se centran en Alejandría en Egipto y llegan hasta Delfos, India, y la isla de Meroe en el nacimiento del Nilo.",
+      "Hay un altar alejandrino en ruinas en la basílica, convertido por los monjes en un altar cristiano. Sin embargo, los registros antiguos indican que los altares alejandrinos se pueden encontrar en toda Grecia y Oriente, y en todas las tierras bárbaras hasta las mismas orillas de la costa escita. Se cree que uno de los altares tiene la espada de bronce de Alejandro enterrada en su interior -la misma espada usada para asesinar a su padre, Filipo.",
+      "Los altares de Alejandro tienen poderosas conexiones místicas entre sí, y se conectan a más de 70 sitios diferentes. Se considera que un mago, que lanza un hechizo usando el Alcance de Conexión Arcana mientras toca tal altar, tiene una Conexión Arcana con un multiplicador +4 a los otros santuarios, ciudades o templos conectados por las líneas de dragón.",
+      "Es posible que la Casa Mercere conozca la ubicación de muchos de los 70 sitios conectados por los altares; de hecho, muchos de los Portales de Mercere (ver Las Casas de Hermes: Castas, página 87) pueden haber sido construidos sobre las ruinas de los altares. Determinar la ubicación de otros altares requeriría una investigación de Conocimiento Mágico (ver Alianzas, página 133)."
+     ]
+    },
+    {
+     "caja": "Reliquias Hiperbóreas en la Orden de Hermes",
+     "p": [
+      "La Basílica de las Diez Mil Columnas fue saqueada por Trianoma y Tremere, sus conocimientos y objetos mágicos fueron llevados triunfalmente a Occidente. Es posible, por lo tanto, que las reliquias Hiperbóreas o los himnos apolíneos se pudieran encontrar en otras partes de la Europa Mítica, particularmente en las Alianzas asociadas con los Fundadores. Ocultos sobre o dentro de las reliquias podrían haber pistas sobre el paradero de la basílica, los verdaderos nombres de los espíritus, o información sobre el camino a Hiperbórea. Alternativamente, también es posible que estas poderosas reliquias hayan sido usadas, y destruidas, durante la Guerra del Cisma."
+     ]
+    },
+    {
+     "h": "Habitantes"
+    },
+    {
+     "p": "Aunque abandonada hace siglos por los vivos, la basílica sigue siendo la morada de los espíritus, fantasmas y daimones."
+    },
+    {
+     "c": "Los Muertos Inquietos"
+    },
+    {
+     "p": "Asesinados por los Fundadores, muchos de los sacerdotes Hiperbóreos permanecen como remanentes espectrales de su antiguo ser, sin querer viajar al más allá y abandonar su deber sagrado. Los más poderosos de los fantasmas, los sacerdotes mayores de Apolo, todavía llevan a cabo sus tareas sacerdotales, rezando, cuidando los edificios y terrenos lo mejor que pueden, y guardando los secretos de la basílica de aquellos que los robarían. (Hay que tener en cuenta que estos fantasmas difieren de los presentados en La Alianza Rota de Calebais, Edición Revisada, página 41, en que tratar con los muertos mientras los sacerdotes estaban vivos, los ha preparado para una existencia como fantasmas embrujados tras su propia muerte)."
+    },
+    {
+     "c": "Espíritus Guardianes"
+    },
+    {
+     "p": "Los sacerdotes Hiperbóreos de la basílica estaban protegidos por varios espíritus del inframundo, en particular los relacionados con Artemisa, la hermana de Apolo, y con la diosa del inframundo Hécate. Del mismo modo, muchos de los espíritus aliados a los hiperbóreos están conectados con Apolo mediante matrimonio."
+    },
+    {
+     "p": "Tres poderosos espíritus aún rondan la basílica, vinculados como estaban al valle a través de poderosos pactos forjados en siglos pasados: El Desagrado de Aktióphis, Mené Marzouné de las tres formas, y la Reina Brimo. A discreción del Director de Juego, estos espíritus pueden ser considerados ctónicos, y confundidos con criaturas del reino Infernal por Virtudes como Sentir el bien y el mal (ver Realms of Power: The Infernal, página 123)."
+    },
+    {
+     "p": "Todos los espíritus siguientes pueden gastar 1 Punto de Poder Mágico para manifestarse en forma física (y volver a la forma espiritual a voluntad). En esta forma material, el espíritu puede ser herido e incluso incapacitado, aunque si es “asesinado”, simplemente vuelve a su forma espiritual. A menos que se manifieste, el espíritu no puede atacar físicamente o ser atacado."
+    },
+    {
+     "caja": "Los Nekuomanteioi, Sacerdotes Hiperbóreos de Apolo",
+     "p": [
+      "Los nekuomanteioi (“oráculos de los muertos”) son fantasmas que pueden revelar profecías y oráculos. Los hechiceros que invocan o controlan estos fantasmas son conocidos como psuchagôgoi (“profetas del alma”). Muchos de los sacerdotes apolíneos asesinados aún persisten, y algunos pueden ser mucho más poderosos que el fantasma de abajo (con Puntuación de Poder de hasta 40); es probable que sean hostiles, o al menos desconfíen, de los magos herméticos.",
+      "Poder Mágico: 15 (Mentem)",
+      "Características: Int +2, Per +1, Pre 0, Com +2, Fue 0, Vit 0, Des 0, Rap 0 Tamaño: 0 (no físico)",
+      "Edad: n/a (35-40)",
+      "Decrepitud: n/a Puntuación de confianza: 1 (3) Virtudes y defectos: Ceremonia, Descendiente Hiperbóreo (Menor), Himno Hiperbóreo x3, Premoniciones, Clarividencia",
+      "Rasgos de personalidad: Honesto +3,",
+      "Egoísta -1",
+      "Combate:",
+      "Puño: Ini +1, Ataq +2, Def +2, Daño +0* * solo cuando se manifiesta.",
+      "Aguante: +0 (más las Puntuaciones de habilidad Himno cuando sea relevante)",
+      "Niveles de fatiga: n/a Penalizaciones por heridas: n/a Habilidades: Griego antiguo 5 (canciones), Conocimiento de Área Balcanes 3 (reliquias Hiperbóreas), Artes Liberales 4 (astronomía), Atletismo 2 (correr), Atención 3 (espíritus), Regatear 3 (espíritus), Pelea 1 (puño), Ceremonia 4 (Himno Psyrinpheu), Don de Gentes 3, Himno Pentiterouni 3, Himno Psyrinpheu 2, Himno Eloure 2, Hiperbóreo 5 (himnos), Conocimiento Mágico 6 (espíritus), Premoniciones 7 (buena fortuna), Clarividencia 4 (fantasmas), Cantar 4 (oración), Enseñar 4 (himnos Hiperbóreos)",
+      "Poderes:*",
+      "Valor del cazador de pitones, 4 puntos, Ini +0, Mentem: Como el Poder Psyrinpheu .",
+      "Sueño falso de Aktióphis, 4 puntos, Ini +0, Mentem: Como el poder de Eloure. Manifestarse, 1 punto, Ini +0, Mentem:",
+      "El nekuomanteioi puede manifestarse como un ser físico, ya sea en forma humana o de cuervo, como si estuviera usando el Manto radiante del caminante nocturno Oráculo de los muertos, 10 puntos, Ini +0, Imaginem: El nekuomanteioi puede ver el pasado o el futuro si posee una conexión arcana con la persona o el lugar que está examinando. La información que recibe es borrosa y se transmite de manera confusa, llena de símbolos extraños. Sus visiones del futuro no son lo que sucederá, sino lo que puede suceder, y son típicamente aún más vagas.",
+      "Posesión, 3 puntos, Ini +0, Mentem: El nekuomanteioi puede intentar controlar a los vivos poseyendo el espíritu de una persona. Gastar 3 puntos de poder permite al fantasma poseer a una persona (o animal) durante al menos unos minutos (duración Diámetro), y ganar control sobre su cuerpo, asumiendo que el fantasma penetra cualquier Resistencia mágica que la persona pueda tener. La persona poseída puede intentar resistir la posesión haciendo una tirada de Vitalidad + Concentración contra un Factor de Dificultad de 9. Si esta tirada falla, entonces el nekuomanteioi es capaz de poseer a la persona durante un día completo, después del cual la persona puede resistir de nuevo. Esta tirada puede repetirse todos los días.",
+      "El fantasma puede ser exorcizado de manera normal, a través de hechizos de Perdo o Rego Mentem, o a través de otros poderes sobrenaturales como el Poder Divino de Adjuración (Realms of Power: The Divine, página 49).",
+      "Mientras posee a una persona, el fantasma puede usar cualquier poder o magia que tenga el anfitrión (excepto los poderes divinos)",
+      "Asesinato de los hijos de Niobe, 6 puntos, Ini +0, Corpus/Ignem: Como el poder de Psyrinpheu.",
+      "* Muchos de los poderes que alguna vez poseían los nekuomanteioi a través de sus himnos Hiperbóreos ya no están disponibles en la muerte.",
+      "Vis: 3 peones Mentem.",
+      "Apariencia:El nekuomanteioi aparece como un hombre de mediana edad, vestido con elaboradas ropas que se asemejan a una mezcla de vestimenta griega y celta antigua, o como un gran cuervo negro. A menos que se use su Poder Manifestarse, el nekuomanteioi aparece translúcido e indefinido, y durante el día es completamente invisible. El nekuomanteioi puede usar su habilidad de premonición y otras habilidades sobrenaturales como desee.",
+      "En presencia de un nekuomanteioi (que puede ser invocado a través del hechizo Convocar a los Muertos), un necromante puede usar el fantasma como una Conexión Arcana para los hechizos Intellego (en particular, Intellego Imaginem) con el fin de mirar al pasado o al futuro. Esto aumenta la magnitud del hechizo en 4 si se mira en el pasado, o 5 si se mira en el borroso e impreciso futuro. Cualquiera de las dos opciones también hace que el hechizo sea un Ritual. Hacer hechizos de esta manera es muy peligroso, e inflige al mago un número de Puntos de Informidad igual a la magnitud total del hechizo (lo que puede causar el Crepúsculo). Si un nekuomanteioi fuera capturado o persuadido de otra manera para ayudar, un investigador Hermético (con la bendición del Director de Juego) podría usarlo como una fuente de Aprehensión para un Avance Hermético."
+     ]
+    },
+    {
+     "p": "Otros elementales menores y espíritus etéreos también revolotean por las ruinas y entre los rosales y arbustos."
+    },
+    {
+     "caja": "El Desagrado de Aktióphis",
+     "p": [
+      "El Desagrado de Aktióphis es una de las cuatro manifestaciones terrenales de la Diosa de la Bóveda Celestial. La misma Aktióphis es la novia de Tem, y es hermana de Helios y Selene. Su Desagrado es un gemido desde lo más profundo del vacío nocturno, manifestándose como una amenaza sepulcral que puede ser sentida físicamente, y vista como un retorcido pantano de sólido y oscuro dolor. Aktióphis es una diosa muy sensible y se ofende fácilmente incluso con los más pequeños desaires. Su disgusto es su más poderosa manifestación semi-autónoma, y la más activa. (Nota: Las referencias a Aktióphis a continuación se refieren solo a su Desagrado -la misma Aktióphis es mucho más poderosa).",
+      "Poder Mágico: 10 (Corpus)",
+      "Características: Int +3, Per +3, Pre +2, Com +0, Fue +2, Vit +2, Des +0, Rap +1",
+      "Tamaño: +0 Puntuación de confianza: 3 (9) Virtudes y defectos: Inmunidad mayor",
+      "(ataques de animales, y armas hechas de materia vegetal o plomo); Mirada penetrante,",
+      "Rasgos de personalidad: Despiadada",
+      "+3, Adamantina +2",
+      "Combate: Enroscarse: Ini +1, Ataq +10, Def +0, Daño +9* * solo cuando se manifiesta",
+      "Aguante: +8 Niveles de fatiga: n/a Penalizaciones por heridas: -1 (1-5),",
+      "-3 (6- 10), -5 (11-15), Incapacitada (16-20)* * solo cuando se manifiesta Habilidades: Conocimiento de Área Mundo Espiritual 8 (espíritus Hiperbóreos), Regatear 6 (acuerdos), Etiqueta 6 (cortes celestiales), Embaucar 5 (promesas engañosas), Conocimiento Mágico 10 (espíritus), Penetración 4 (mala suerte), Enseñar 5 (secretos)",
+      "Poderes:",
+      "Augur de la revelación iluminada, 5 puntos, Ini +1, Vim: Aktióphis está al tanto de ciertas verdades, y desde su trono estrellado que resplandece en el firmamento celestial, su mirada es amplia y completa. Aktióphis puede dar la verdadera respuesta a cualquier pregunta a un personaje que esté a su lado, pero exige que se pague un precio: el suplicante debe tragar un carbón caliente de un fuego al salir la luna (ver ArM5, página 266). Aktióphis debe ser convocada para usar este poder.",
+      "Dibujar el aliento inmerecido, 4 puntos, Ini +1, Corpus: Este es el más potente de los reproches de Aktióphis, ya que hace que el objetivo no pueda respirar durante dos horas. Si sobrevive siendo incapaz de respirar durante ese tiempo (por ejemplo, haciendo que el aire se mueva mágicamente a sus pulmones), permanecerá para siempre sin ser molestado por Aktióphis. Hasta la fecha, ningún mortal ha sobrevivido.",
+      "Desterrar el descanso nocturno, 2 puntos, Ini +1, Mentem: Este poder niega a su objetivo el don del sueño. El objetivo es incapaz de dormir durante una semana, y sufre los efectos extremos de la fatiga, y los otros efectos concomitantes de la carencia de sueño. Reunir las nubes oscuras, 3 puntos, Ini +1, Corpus: Eliminando su buena voluntad, Aktióphis hace saber a los demás habitantes del mundo de los espíritus que el objetivo está espiritualmente desprotegido. Los espíritus de la enfermedad, la dolencia, la mala suerte y otras desgracias son atraídos al objetivo como polillas a una llama. A las siete horas de hacer uso de este poder, una terrible enfermedad o dolencia golpea el objetivo. Los espíritus de la enfermedad pueden añadir +3 a su Penetración si intentan enervar o enfermar al objetivo. Si el objetivo tiene protección explícita de otra entidad poderosa (por ejemplo, personajes con Fe verdadera), este Poder falla automáticamente.",
+      "Liberar el falso sueño, 2 puntos, Ini +1, Mentem: Aktióphis coacciona y da poder a un espíritu del sueño para viajar hasta el objetivo dormido e implantar un sueño falso (elegido por el personaje que negoció con ella, o por la propia Aktióphis) en su mente. Si el objetivo está despierto cuando el espíritu llega, se queda cerca, sin ser visto, hasta que el objetivo se duerma. El espíritu utiliza la Penetración de Aktióphis.",
+      "Vis: 1 peón de vis Perdo, 1 peón de vis Corpus Apariencia: La propia Aktióphis aparece normalmente como una mujer brillante y hermosa, iluminada por un chispeante resplandor interno, vestida con el traje formal de una princesa ptolemaica. En sus pies porta sandalias de fuego, y alrededor de su cabeza hay una guirnalda de brillantes serpientes silbantes que escupen fuego blanco. Su voz es el rugido de un toro, sus ojos disparan dardos como rayos y sus manos sostienen tres canastas tejidas con pelo de adúlteros."
+     ]
+    },
+    {
+     "h": "Otras ubicaciones para la Basílica"
+    },
+    {
+     "p": "La Basílica de las Diez Mil Columnas no tiene por qué estar situada en los Balcanes. Hay varios otros sitios donde la basílica podría estar ubicada."
+    },
+    {
+     "c": "Delos"
+    },
+    {
+     "p": "El centro del culto a Apolo, Delos es una isla en el Mar Egeo con un gran número de ruinas apolíneas. Muchas de las historias de Hiperbórea se originan en Delos, y hay un gran número de lugares de culto dedicados a las doncellas Hiperbóreas Arge y Opis, y a Hiperoche y Laodice. En el siglo XIII, Delos está bajo el dominio de los venecianos (tras el colapso del Imperio Bizantino) y sus habitantes son cristianos ortodoxos devotos. Delos podría ser el lugar donde se esconden himnos o reliquias hiperbóreas, especialmente en las tumbas de las doncellas hiperbóreas."
+    },
+    {
+     "c": "Tribunal de Novgorod"
+    },
+    {
+     "p": "Con Hiperbórea en el extremo norte del Tribunal de Novgorod, todavía es posible que la basílica pueda estar más al norte que los Balcanes. Esta opción puede ser adecuada para los grupos que establecen su saga en Novgorod; el viaje a la basílica puede incluso llevar a los personajes a las tierras de los bárbaros escitas."
+    },
+    {
+     "caja": "Mené Marzouné de las tres formas",
+     "p": [
+      "Méné Marzouné es la diosa de la eternidad con tres nombres y cara de cuerno, fuente de la Afrodita primigenia y temible portadora de la lámpara de las profundidades. De su garganta opaca salen gritos extraños que provienen del brillante abismo del Tártaro, su boca escupe el agua ardiente del Leteo.",
+      "Poder Mágico: 40 (Vim) Características: Int +2, Per +3, Pre +1, Com +0, Fue +3, Vit +3, Des +0, Rap +2",
+      "Tamaño: +1 Puntuación de confianza: 3 (12) Virtudes y defectos: Inmunidad mayor (daño de los animales, fuego, luz y calor)",
+      "Rasgos de personalidad: Hostil +2,",
+      "Volátil +3, Alegre -3",
+      "Combate:",
+      "Puño: Ini +7, Ataq +9, Def +6, Daño +5* Dardo: Ini +5 Ataq +10, Def +1, Daño +10* Grito sin tono: Ini +9, Ataq +10, Def +0, Daño +10** Carga de cuerno: Ini +10, Ataq +11, Def +6, Daño +15* Fuego de cuatro nombres: Ini +5,",
+      "Ataq +6, Def +0, Daño +15**",
+      "* solo cuando se manifiesta ** Ver descripción del poder",
+      "Aguante: +12 Niveles de fatiga: n/a Penalizaciones por heridas: -1 (1-6),",
+      "-3 (7- 12), -5 (13-18), Incapacitada (19-24)* * solo cuando se manifiesta Habilidades: Conocimiento de Área Mundo Espiritual 8 (Espíritus Hiperbóreos), Regatear 6 (acuerdos), Pelea 7 (carga de cuerno), Conocimiento Mágico 10 (Espíritus), Penetración 5 (vacío)",
+      "Poderes:",
+      "Calor ardiente del alma, 4 puntos, Ini +2, Vim: Méné Marzouné puede encender el anhelo de un alma por una extática reunificación con su yo espiritual perdido. Mientras esté bajo el efecto de este Poder, el objetivo busca extinguir su deseo mundano teniendo sexo con su doble espiritual; la mayoría de la gente no sabe quién es, y por lo tanto puede pasar años buscando. No se trata de un deseo carnal abrumador, sino de un profundo anhelo espiritual; pedir consejo a los oráculos o a los santos puede ayudar al objetivo a encontrar su alma gemela. Este poder no puede afectar a nadie con la Virtud Fe verdadera, o el Defecto Amor verdadero .",
+      "El fuego del río ardiente de cuatro nombres, 1 punto, Ini +5, Ignem: Las aguas ardientes del Leteo emanan de la boca de Méné Marzouné en grandes gotas ardientes, encienden todo lo que tocan. Cuando es herido por este Poder, el blanco sufre a partir de entonces los efectos de los Dolores de la preocupación perpetua (aunque la duración es de un año en vez de un mes).",
+      "Grito sin tono del abismo vestido de negro, 3 puntos, Ini +9, Mentem: Si el objetivo es dañado por el Grito sin tono de Mené Marzouné, sufre los efectos del Peso de los Mil Infiernos (aunque la duración es de un año en vez de un mes).",
+      "Vis: 2 peones de vis Mentem en los ojos, 2 peones de vis Perdo en cada cuerno, 2 peones de vis Corpus en la lengua.",
+      "Apariencia: Méné Marzouné aparece con aspectos constantemente cambiantes de proporciones horribles, siempre una combinación de sus tres formas. Su forma más majestuosa es la de un gran toro negro de tres cabezas, con ojos de rayos.",
+      "Su forma humana parece ser una doncella vestida de negro que lleva una cesta tejida con serpientes.",
+      "Su cara no puede ser vista, porque bajo su capucha hay un vacío interminable tan oscuro y profundo como la noche. Su forma final es un híbrido, con una forma humana distorsionada transfigurada con la cabeza de una yegua, la piel de un buitre, los ojos de una cabra, las pantorrillas de un león y los tobillos de un lobo."
+     ]
+    },
+    {
+     "c": "El Jardín de Febo"
+    },
+    {
+     "p": "En el borde oriental del mundo, en el gran Arroyo del Océano, se encuentra el jardín de Apolo Febo, y dentro de él, el palacio de Apolo, del cual emergía cada mañana por la Puerta del Sol en su carro para proporcionar luz al mundo. En esta puerta oriental, en la unión de la Tierra y el Cielo, está la Puerta de Marfil de Homero, la puerta de los falsos sueños."
+    },
+    {
+     "p": "¿Dónde está este jardín? Las antiguas autoridades Virgilio, Sófocles y Stesícoro son claros en trazar una distinción entre el Jardín de Febo y Las Hespérides. Así como Las Hespérides son consideradas el místico Polo Occidental, también el Jardín de Febo podría ser el místico Polo Oriental. Se conoce como la “región del día brillante”, y es también donde Helios, o Sol (el sol), comienza su viaje a través del cielo cada día. El extremo Este es un lugar de misterio y mito, con muchas leyendas fantásticas contadas en los romances europeos, incluyendo muchos monstruos, pueblos raros y costumbres extrañas."
+    },
+    {
+     "caja": "La reina Brimo Trimorfos",
+     "p": [
+      "La reina Brimo (también conocida como Daeria, Brimo significa “poderosa” o “furiosa”), hija adoptiva de Hécate, es una monarca menor del Hades y asistente de Deméter. Ella era honrada en Eleusis cada septiembre donde el hierofante y la sacerdotisa de Deméter representaban el nacimiento del niño sagrado de Brimo, Brimos el Poderoso (una personificación de la riqueza agrícola). El niño sería concebido a través de una unión mística, donde el hierofante simbolizaba al sagrado Dionisio Iacchos y la sacerdotisa simbolizaba a Brimo.",
+      "La reina Brimo era hija de Perseo y Medea, y perdió su virginidad cuando fue violada por Hermes a orillas del lago Boibeis en Tesalia. El resultado de la violación fue Eleusos, la diosa patrona de la ciudad de Eleusis y hogar de los Misterios Eleusinos. Brimo fue invocada por sus padres antes de su nacimiento para honrar a Hécate, su sagrada madre. Es probable que la reina Brimo sea hostil a los seguidores de Hermes, como los hechiceros herméticos.",
+      "Poder Mágico: 25 (Corpus)",
+      "Características: Int +2, Per +3, Pre +4, Com +1, Fue +2, Vit +2, Des +1, Rap +0",
+      "Tamaño: +0 Puntuación de confianza: 4 (14) Virtudes y defectos: Ninguno Rasgos de personalidad: Furiosa +4,",
+      "Atormentada +2",
+      "Combate:",
+      "Puño: Ini +0, Ataq +3, Def +3, Daño +2* Arco: Ini +1, Ataq +10, Def +0, Daño +8* * solo cuando se manifiesta",
+      "Aguante: +4 Niveles de fatiga: n/a Penalizaciones por heridas: -1 (1-5),",
+      "-3 (2- 10), -5 (11-15), Incapacitada (16-20)* * solo cuando se manifiesta Habilidades: Conocimiento de Área Mundo Espiritual 8 (espíritus Hiperbóreos), Pelea 3 (puños), Arcos 7 (cazar), Etiqueta 6 (el Inframundo), Conocimiento Mágico 10 (espíritus)",
+      "Poderes:",
+      "Cosecha del corazón dorado, 10 puntos, Ini +5, Herbam: La Reina Brimo puede intervenir ante Perséfone o Deméter para conceder a una pequeña comunidad una cosecha abundante en esa estación, o evitar una hambruna.",
+      "Rejuvenecimiento de Nyx, 3 puntos, Ini +1, Corpus: Este poder otorga al objetivo un +18 a sus tiradas de Recuperación, que dura hasta que sus heridas estén todas curadas. La compañía del hombre miserable, 1 punto,Ini +0, Mentem: La Reina Brimo utiliza este Poder para alguien (típicamente una mujer) que sacrifica un perro negro en su honor, lo que crea un anhelo agridulce en los corazones tanto del suplicante como del objetivo del Poder. Por cada momento en que no estén juntos, ambos sufren un dolor en sus pechos y un profundo desaliento, hasta que se reúnen. Este Poder termina después de que la pareja haya comido y tenido relaciones sexuales con el otro tres veces, o hasta que alguno de ellos escuche el sonido de una bramadera (una especie de juguete). El afecto se vuelve permanente después de nueve meses si el efecto del Poder no ha terminado, y a discreción del grupo, puede conceder la Virtud o el Defecto Amor verdadero. El agitador Estigio, 1 punto, Ini +4, Ignem: Cuando se ve amenazada o llena de ira, el grito de la Reina Brimo puede encender el aire con un fuego líquido maligno, infligiendo un daño de +25 a todos los que se encuentren en su camino (equivalente al Alcance Voz y al Objetivo Grupo).",
+      "Vis: 5 peones de vis Perdo en el pelo. Apariencia:Brimo aparece como una adolescente desnuda y atormentada, con los pies embarrados, engarzada por 50 temibles serpientes y acompañada por una manada de terribles sabuesos del inframundo. Sus otras dos formas son la de una hermosa reina con velos de azafrán y vientre sangrante, y la de una doncella cazadora cuyas manos han sido desgarradas por los osos. El suelo tiembla bajo sus pies, mientras miles de luces de antorchas centelleantes brillan a su alrededor. A menudo la acompaña Hekuba, la reina de Troya, que se transformó en una terrorífica perra cazadora."
+     ]
+    },
+    {
+     "c": "Las Islas Británicas"
+    },
+    {
+     "p": "Es posible que los Hiperbóreos fueran realmente los antiguos celtas británicos, lo que podría permitir la existencia de templos Hiperbóreos en lugares como Irlanda o Gales. Alternativamente, ya que los druidas estaban profundamente conectados con los cultos al sol, un antiguo templo druídico puede haber sido habitado por descendientes de Hiperbóreos antes de la creación de la Orden de Hermes."
+    }
+   ]
+  },
+  {
+   "id": "h-hiperborea",
+   "n": "Hiperbórea Mítica",
+   "pags": "130-132",
+   "pdf": 130,
+   "bloques": [
+    {
+     "h": "Hiperbórea Mítica"
+    },
+    {
+     "p": "Oh, rey Apolo, hijo del gran Zeus, a quien tu padre proporcionó en tu nacimiento una diadema de oro y una lira de concha, y te dio además un carro tirado por un cisne para que lo condujeras, quiso que fueras a Delfos. Pero sin embargo, una vez montado, ordenaste a tus cisnes que volaran a la tierra de los Hiperbóreos."
+    },
+    {
+     "p": "—Alcaeus"
+    },
+    {
+     "p": "Muy al norte, cerca de las regiones heladas del Polo Norte, las leyendas hablan de un paraíso terrenal, el hogar de una antigua civilización custodiada por el gran dios Apolo. También conocida como Helixoia, Hiperbórea es ahora una poderosa regio."
+    },
+    {
+     "p": "Según algunas tradiciones, Hiperbórea es anterior a Grecia y Roma, e incluso al antiguo Egipto y Babilonia. Una poderosa raza que trataba la magia como un mero juguete gobernó esta civilización, un pueblo cuyas vidas estaban íntimamente entrelazadas con la magia. Mientras que la mayoría apunta a la leyenda de Platón y a la mítica ciudad perdida de la Atlántida como la fuente de la civilización, ciertas tradiciones esotéricas afirman que Hiperbórea fue el origen de la humanidad."
+    },
+    {
+     "p": "A partir de esta edad de oro y civilización, los humanos primitivos se aventuraron a otras regiones de la Tierra, estableciendo nuevas civilizaciones, como la legendaria Atlántida, el viejo Egipto y la poderosa Babilonia. La leyenda dice que Apolo, la deidad de los Antiguos, visitó su heredad Hiperbórea cada 19 años, el mismo período en el que las estrellas de los cielos vuelven al mismo lugar. Los druidas celtas adoptaron este ciclo de calendario, y fue usado por muchos dentro de la Orden de Hermes hasta la destrucción de la Casa Diedne."
+    },
+    {
+     "p": "Algunos eruditos herméticos vinculan Hiperbórea con el Reino de la Magia, de la misma manera que Arcadia es el más alto Reino feérico. En la Europa Mítica, Hiperbórea es un lugar real, un paraíso en la Tierra, profundamente conectado al Reino de la Magia. En el siglo XIII, nadie ha hecho el viaje al norte más lejano durante un milenio."
+    },
+    {
+     "h": "La leyenda"
+    },
+    {
+     "p": "Detrás [de los montes Ripeos] y más allá del viento del norte (si hemos de creerlo) vive una raza feliz conocida como los Hiperbóreos que sobreviven hasta una edad muy avanzada y son famosos por las maravillosas cosas que se transmiten en las historias. Se cree que aquí están las bisagras sobre las que gira el mundo y los límites extremos de los recorridos de las estrellas. Los Hiperbóreos disfrutan de seis meses de luz diurna. El sol sale una vez al año, en pleno verano, y se pone una vez, en pleno invierno. Es una región soleada con un clima estable, libre de todo tipo de vendavales dañinos. Los Hiperbóreos viven en los bosques y arboledas y adoran a los dioses tanto individualmente como en grupo; se desconoce toda desarmonía y pena. La muerte no llega hasta que no se han saciado de vida. En un banquete, saludan su vejez con lujo, y luego saltan al mar desde cierta roca. Este método de entierro es el más sereno."
+    },
+    {
+     "p": "—Plinio, Historia Natural, Libro IV, 89"
+    },
+    {
+     "p": "Hiperbórea es una isla escondida en una regio de nivel 7 (aunque en su nivel más alto se extiende a una regio de nivel 10). Protegida por un muro inexpugnable, unas grandes puertas de fuego son la única entrada, cerradas con una barra cuádruple y brillante, manteniéndose cerradas contra todos los extraños. No es posible entrar accidentalmente en Hiperbórea. solo pueden entrar los que conocen las contraseñas o están invitados."
+    },
+    {
+     "p": "Dentro, la isla es un verdadero paraíso, lleno de todas las cosas bellas y elegantes. Una dulce y refrescante brisa flota en la isla, que está perpetuamente bañada por la luz brillante del sol eterno. Pocos sonidos rompen la paz y la serenidad de Hiperbórea."
+    },
+    {
+     "caja": "Hiperbóreos famosos",
+     "p": [
+      "Abaris",
+      "El filósofo Porfirio escribe que Pitágoras mostró su muslo de oro a Abaris, el sacerdote Hiperbóreo de Apolo. Abaris fue llamado “viajero aéreo”, porque una vez montó en una flecha que le dio Apolo, con la que cruzó ríos y mares, y llegó a lugares inaccesibles.",
+      "Aristeas",
+      "El historiador Heródoto menciona a otro Hiperbóreo, Aristeas de Proconeso, que era miembro de una prestigiosa y respetada familia. Máximo de Tiro registra que Aristeas a menudo hacía que su espíritu abandonara su cuerpo, el cual volaba como un pájaro mientras suspendía la respiración claramente y de manera cercana a la muerte. Su espíritu observaba todo -tierra, mares, ríos, ciudades y pueblos- y luego volvía a entrar en su cuerpo y relataba las diversas cosas que había visto. Aristeas también fue famoso por vivir durante más de 250 años, una hazaña por la que la ciudad de Metapontinos erigió una estatua con la leyenda “Aristeas de Proconeso” en su honor.",
+      "Arge y Opis",
+      "Una leyenda entre los delianos cuenta que dos mujeres Hiperbóreas, Arge y Opis, fueron a Delos acompañadas por la hermana de Apolo, Artemisa. El propósito de la visita era rendir homenaje a Eileithyia (la diosa que preside el parto) por el nacimiento de Apolo, para asegurar un parto rápido e indoloro para ellas mismas. Arge y Opis fueron llevadas más tarde al Olimpo por Artemisa y se convirtieron en sus sirvientes.",
+      "El Necromante Hiperbóreo",
+      "Cuenta Lucian Philopseudes de un misterioso necromante Hiperbóreo sin nombre que voló desde el cielo cerca de una pequeña finca romana y usó la necromancia y otra magia para hacer que una mujer se enamorara del señor local. Al hacerlo, llamó a la luna y a Hécate, e invocó al fantasma del padre del señor.",
+      "Olen El Bardo",
+      "Un Hiperbóreo que se estableció en Licia, Olen compuso muchos de los himnos Hiperbóreos que una vez se cantaron en Delos y en las otras islas del Egeo.",
+      "Hiperoche y Laodice",
+      "Las vírgenes sagradas enviadas por los Hiperbóreos para entregar las reliquias sagradas de Apolo en Delos, Hiperoche y Laodice no regresaron a casa de su misión, a pesar de estar protegidas por cinco guardias Hiperbóreos. Fue la desaparición de Hiperoche y Laodice lo que causó que los Hiperbóreos decidieran dejar raramente Hiperbórea. En honor a Hiperoche y Laodice, los chicos y chicas de Delos en la antigüedad ofrecían mechones de su cabello."
+     ]
+    },
+    {
+     "caja": "Otros lugares para Hiperbórea",
+     "p": [
+      "Los estudiosos del mundo antiguo discutieron la ubicación exacta de Hiperbórea. Aquí hay otras tres posibles ubicaciones para la tierra más allá del viento del norte lo largo de lo que se convertiría en la Vía Egnatia. Esta leyenda creció a partir de los protegidos jardines de rosas y las ricas tierras de cultivo en el lado de Piería de las Montañas de piedra en pie que contienen 19 piedras, y la similitud de los calendarios astrológicos hiperbóreo y celta (ambos utilizaban ciclos de 19 años).",
+      "3. Hiperbórea era el Turkistán chino, y 1. Según Livio, cuya interpretación de Bora en Paeonia, y de los bien desarrollados cultos al sol. los grifos que se decía que vivían con 2. Basándose en los escritos del histo-“bora” se refiere a las colinas de Pelagonia, los Hiperbóreos vivían en algún lugar cerca de Monastir, una cadena montañosa en los Balcanes de Macedonia. Las leyendas cuentan que los regalos sagrados de los Hiperbóreos eran llevados a Delos desde regiones distantes de Dodona y el Golfo de Maliaco (en Grecia), a riador griego Hécateo, los Hiperbóreos eran celtas británicos, y su culto a Apolo se basaba en la importancia de Bel, el dios del sol, en la religión celta. El significado de las canciones para los bardos y druidas celtas es una prueba de esta leyenda, al igual que los numerosos círculos antiguos los Hiperbóreos eran los dragones de las banderas chinas. Los grandes Montes Hypergoraei eran los Urales en Asia Central, que situaban a los turcos cerca de las tierras de Terraconta. Incluso se ha sugerido que los Issedonianos eran antiguos tibetanos (que pueden o no existir en la Europa Mítica)"
+     ]
+    },
+    {
+     "p": "Sus habitantes comunes son los Hiperbóreos, un pueblo que vive en paz y armonía entre las arboledas y bosques sagrados de la isla. Todos los Hiperbóreos poseen poderes sobrenaturales, ya sea el control de los elementos, la capacidad de enviar su espíritu a las regiones astrales del cielo, o de transformarse en elegantes cisnes o cuervos negros. En su forma humana, aparecen como hombres y mujeres de piel dorada y radiante. Un gran número de animales sagrados para Apolo viven en la isla y en las aguas que la rodean: serpientes, delfines, halcones, cisnes, cuervos y bueyes."
+    },
+    {
+     "p": "En el centro de la isla se encuentra una gran montaña, conocida como la Montaña de la Salvación. En la cima de la montaña está el gran templo de Apolo Febo, en el que reside el dios del sol. Es tan alto que solo se puede alcanzar en vuelo o a través de un viaje espiritual."
+    },
+    {
+     "p": "Cada 19 años, en el momento en que las estrellas completan sus revoluciones—el equinoccio de primavera del surgimiento de las Pléyades— Apolo Febo deja su templo y va al encuentro de los hiperbóreos. Durante este tiempo canta, baila y toca el arpa, distribuyendo sus bendiciones a los fieles."
+    },
+    {
+     "caja": "Entrar en Hiperbórea",
+     "p": [
+      "No hace falta decir que entrar en Hiperbórea es difícil, y es probable que solo ocurra si los personajes son invitados por uno de sus residentes. Aprender las contraseñas de las puertas de Hiperbórea sería una búsqueda importante, y podría implicar el rastreo de los espíritus o fantasmas de famosos Hiperbóreos como Abaris o las doncellas de Delos. Se puede conceder una invitación si los personajes devuelven los restos terrenales de un sacerdote Hiperbóreo, o una reliquia, con la intención de dejarlos en Hiperbórea."
+     ]
+    }
+   ]
+  }
+ ]
+}

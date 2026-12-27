@@ -5,6 +5,7 @@
    una regio divina, los poderes con cifras de los coros y de los ángeles de ejemplo, y una ayuda para dar voz a un ángel. */
 import { h } from '../base.js';
 import { calc, dec, linea, sg } from './tradiciones.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const ent = n => Math.max(0, Math.floor(Number(n) || 0));
 const pts = n => n + (n === 1 ? ' punto' : ' puntos');
@@ -169,7 +170,7 @@ const CALC = {
     const out = h('p', { class: 'note', 'aria-live': 'polite' });
     return [h('h3', { class: 'm-sub', text: 'Qué suele decir un ángel (p. 27)' }),
       h('p', { class: 'fh', text: 'El libro da diez cosas que suele haber en una charla con un ángel (en una Visión o invocado por Merkavah). No hay tabla de dados: tirar un d10 sobre la lista es solo una ayuda para el narrador.' }),
-      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { const i = Math.floor(Math.random() * 10); out.textContent = 'd10 = ' + (i + 1) + ': ' + DICHOS[i] + '.'; } }, 'Tirar un d10')),
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { const i = Math.floor(Math.random() * 10); anotaTirada({ n: 'd10: qué dice el ángel', tipo: 'simple', dados: [i + 1], total: i + 1 }); out.textContent = 'd10 = ' + (i + 1) + ': ' + DICHOS[i] + '.'; } }, 'Tirar un d10')),
       out, h('p', { class: 'fh', text: 'Orden del libro: ' + DICHOS.map((d, i) => (i + 1) + ' ' + d.split(' (')[0].toLowerCase()).join('; ') + '.' })];
   })())],
   'a-ej1': () => [

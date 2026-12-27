@@ -1,0 +1,470 @@
+{
+ "fuente": "«El Tribunal de Iberia» (CC BY-SA 4.0)",
+ "sec": [
+  {
+   "id": "f-estella",
+   "n": "El reino de Navarra y Tierra Estella",
+   "pags": "176-179",
+   "pdf": 177,
+   "bloques": [
+    {
+     "p": "En 1220, el monarca de Navarra es el nacido de gigantes y noble de corazón, Sancho VII, apodado el Fuerte, de sesenta y seis años de edad. Sancho ha conseguido enriquecer las arcas de su reino gracias a la captación de tributos y a su participación, desde las Navas de Tolosa, en numerosas algaras en tierras musulmanas. Sus triunfos contra los musulmanes le valieron el reconocimiento del papa Honorio III en 1216, que le confirmó la posesión de numerosas fortalezas y le concedió el permiso para construir tantas como quisiera en la frontera del Imperio almohade. Sumadas a estas propiedades, Sancho ha adquirido numerosas villas y castillos en la frontera de La Rioja y Aragón, y una gran cantidad de fincas urbanas y rústicas en suelo aragonés y navarro (especialmente en el distrito de Tudela)."
+    },
+    {
+     "p": "A pesar de su edad, Sancho no tiene descendencia legítima (su hijo bastardo, Remiro, es obispo de Pamplona), por lo que el único heredero a la corona es Teobaldo, hijo de su hermana Blanca y el difunto conde de Champaña, Teobaldo III. El muchacho alcanzará la mayoría de edad en 1222, por lo que su madre sigue las noticias de Navarra con interés y, en 1225, aprovechará la mala salud de Sancho (quien ya no saldrá de su fortaleza de Tudela) para ganarse los favores de los señores de Moncada y Bearn y lograr así que su hijo ocupe el trono de Navarra tras la muerte de su hermano."
+    },
+    {
+     "p": "El reino de Navarra es el más pequeño en extensión de los reinos de Iberia. Al norte limita con el condado de Gascuña (las villas transpirenaicas de Mixa, Ostabaret, San Juan Pie de Puerto y Mauleón rinden vasallaje al rey de Navarra), al oeste con el reino de Castilla (estando la ciudad de Laguardia en su parte más occidental) y al sur y al este con la corona de Aragón (con ciudades limítrofes, de norte a sur, como Burgui, Javier, Peña, Buñuel y Monteagudo)."
+    },
+    {
+     "p": "Al final de la sección se incluye una somera descripción del señorío independiente de Albarracín: aunque no forma parte del reino, su gobernador, Pedro Fernández de Azagra, es señor de Estella y, por tanto, vasallo de Sancho VII el Fuerte."
+    },
+    {
+     "caja": "VII. El reino de Navarra",
+     "p": [
+      "[…] la tierra de los navarros, rica en pan, vino, leche y ganados. […] Los navarros se visten con ropas negras y cortas hasta las rodillas como los escoceses […]. Gastan, en cambio, unos mantos negros de lana que les llegan hasta los codos […] a los que llaman sayas. Como se ve, visten mal, lo mismo que comen y beben también mal, pues en casa de un navarro se tiene la costumbre de comer toda la familia […], mezclando todos los platos en una sola cazuela, y nada de cucharas, sino con las propias manos; y beben todos del mismo jarro […]. Son un pueblo bárbaro […], colmados de maldades […], de aspecto innoble […], parejos en maldad a los Getas y a los sarracenos, y enemigos frontales de nuestra nación gala. […] Sin embargo, se les considera valientes en el campo de batalla, esforzados en el asalto […].21"
+     ]
+    },
+    {
+     "n": "21 Fragmento del Codex Calixtinus , anónimo (traducción de Millán Bravo Lozano)."
+    },
+    {
+     "h": "Las alianzas del reino de Navarra"
+    },
+    {
+     "p": "Después de la Guerra del Cisma, la frontera del Tribunal de Provenza se extendió hacia el sur: en la actualidad, ocupa toda la franja nororiental del reino de Navarra y engloba ciudades y lugares como Pamplona, el valle de Araquil y el pico Ibañeta, desde donde los peregrinos que vienen de Francia pueden ver por primera vez las tierras de Iberia y tienen por costumbre rezar a Santiago. También es tradición clavar una cruz en el lugar, ya que cuando Carlomagno cruzó los Pirineos hacia Iberia se detuvo en el pico y dejó allí una cruz (en 1220 se pueden contar por miles). Como consecuencia, ha surgido en el lugar una potente aura divina."
+    },
+    {
+     "p": "Sin tener en cuenta los territorios del Tribunal de Provenza, el reino de Navarra se puede dividir en dos grandes unidades regionales (de norte a sur), Tierra Estella y Tudela, explicadas con detalle a continuación. En cada una de estas regiones se encuentra la descripción de todas las alianzas existentes en este reino, a saber:"
+    },
+    {
+     "tabla": {
+      "t": "Alianzas habitadas",
+      "cab": [
+       "Alianza",
+       "Vida",
+       "Votos"
+      ],
+      "filas": [
+       [
+        "Barda",
+        "1102 – Act.",
+        "2"
+       ],
+       [
+        "Al-Quṣṣāṣ",
+        "1158 – Act.",
+        "2 (3)"
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Alianzas en ruinas",
+      "cab": [
+       "Alianza",
+       "Vida"
+      ],
+      "filas": [
+       [
+        "Secunda",
+        "810 – 848"
+       ],
+       [
+        "Andelos",
+        "1095 – 1165"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Tierra Estella"
+    },
+    {
+     "p": "Tierra Estella está dividida de oeste a este por el curso del río Arga y es la región más occidental de Navarra, con ciudades como la propia Estella (un importante alto en el Camino de Santiago, ver página 127), Inzura, Marañón, Los Arcos, Viana, Laguardia, Mendavia, Cárcar y Olite, entre otras. El norte de la región está dominado por las sierras de Urbasa y Andía, donde se encuentra la cota más elevada del reino (Beriáin, de más de 1400 metros de altura sobre el nivel del mar) y donde hay abundantes bosques de hayas, robles y quejigos. El sur de la región tiene un relieve más suave, pues está dominado por la depresión del valle del Ebro (cuyo curso delimita la frontera con la corona de Aragón), el cual está salpicado por numerosos carrascales, encinares y coscojares."
+    },
+    {
+     "p": "Aunque Tierra Estella posee abundantes fuentes de vis (antaño en manos de Salionca), las mayores riquezas se encuentran en las tierras del norte, en el Tribunal de Provenza, lo que ha ocasionado más de una disputa por los recursos entre ambos Tribunales."
+    },
+    {
+     "p": "Actualmente, la región de Tierra Estella alberga la alianza de al-Quṣṣāṣ, que aprovecha una gran cantidad de recursos mágicos de los bellos parajes de las tierras del norte del reino de Navarra."
+    },
+    {
+     "h": "Al-Quṣṣāṣ"
+    },
+    {
+     "p": "Vida: 1158 - Actualidad Oriolfi al-Merinitī"
+    },
+    {
+     "p": "Fundadores:"
+    },
+    {
+     "p": "Ibn ʿAbdūs al-Merinitī"
+    },
+    {
+     "p": "Estación: Primavera"
+    },
+    {
+     "p": "Aura (tipo y poder): Feérica, poder 6"
+    },
+    {
+     "p": "Reputaciones: Extranjeros (Tribunal de Iberia) 1"
+    },
+    {
+     "p": "Votos: 2 (3)"
+    },
+    {
+     "p": "La alianza de al-Quṣṣāṣ (del árabe, «los cuentacuentos») es una joven alianza Merinitae cuyos miembros pertenecen al grupo de los Custodios de las mil historias (ver Las Casas de Hermes: Cultos Mistéricos, página 145)."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Tanto el valenciano Oriolfi como el sirio Ibn ʿAbdūs al-Merinitī fueron educados en Fafḥṣ al-Luŷŷ y mantenidos al margen de la política del Tribunal por la anciana maga damascena Šāhrazād al-Merinitiyya. Sin embargo, cuando Šāhrazād alcanzó su Crepúsculo Final, tanto Oriolfi como Ibn ʿAbdūs se empezaron a interesar por lo que ocurría en Iberia y, cuando descubrieron que Maksan (el líder de Fafḥṣ al-Luŷŷ) se había aliado con Zafadola, lo denunciaron a los Quaesitores y abandonaron la alianza por recomendación de los jueces, pues tenían previsto expulsar a los magi de Fafḥṣ al-Luŷŷ durante el Tribunal de 1151."
+    },
+    {
+     "p": "Aunque Oriolfi e Ibn ʿAbdūs habían encontrado un lugar en al-Ándalus donde levantar su nueva alianza, al escuchar el relato de la alianza de ʿÔlām wā-ʿed, cambiaron de idea y pidieron ayuda a Duresca para encontrar un lugar donde asentarse en el norte de Iberia. La alianza asturiana les proporcionó una nueva ubicación en la sierra de Andía del reino de Navarra, donde vivían numerosas hadas, a cambio de una parte de las reservas de vis que explotaran en sus dominios. Oriolfi e Ibn ʿAbdūs aceptaron y, en 1154, levantaron su alianza en una poderosa regio feérica; sus estatutos fueron aprobados durante el Tribunal ordinario de 1158."
+    },
+    {
+     "p": "Los miembros de al-Quṣṣāṣ comenzaron a recorrer las villas y ciudades del norte de Navarra para escuchar sus leyendas y poder así compendiarlas. Al haber sido educados en los cuentos orientales y andalusíes, los dos magi tuvieron dificultades para adaptarse al nuevo entorno y hacerse con las hadas del lugar donde vivían. En los primeros años, Ibn ʿAbdūs malinterpretó una fábula y acabó ofendiendo a una importante hada del lugar. El hada le tendió una trampa y acabó siendo acusado por un delito mundano que hizo que fuera capturado cuando estaba descansando en una posada de Estella. Para que Oriolfi no le buscara, las hadas le amenazaron y le propusieron un trato: si completaba el adiestramiento de Roderick, un niño con el Don que las hadas tenían cautivo, le dirían dónde estaba Ibn ʿAbdūs. Así, Oriolfi aceptó y adiestró al muchacho con sangre de gigantes hasta que, en 1214, fue nombrado magus y bautizado con el nombre hermético de Ojarra."
+    },
+    {
+     "p": "Aunque han pasado seis años desde que Ojarra jurase el Código, las hadas todavía no se han puesto en contacto con Oriolfi. De hecho, no sabrá nada de ellas hasta 1221, momento en el que recibirá la visita de un hada lobuna que le dirá dónde está preso Ibn ʿAbdūs. Después de más de treinta años, Oriolfi acudirá en su busca y, si es posible y las hadas navarras y los jueces de Duresca se lo permiten, huirá con él de vuelta a al-Ándalus, donde quizás sus antiguas aliadas, las hadas de las marismas de Valencia, puedan ayudarlos."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "La alianza de al-Quṣṣāṣ es una preciosa construcción de madera viva que crece de un suelo fértil, siempre alfombrado con las hojas doradas que caen de las impresionantes hayas que la circundan. El aire produce una dulce melodía cuando se enreda entre las ramas de los árboles y, por la noche, arrulla a los habitantes de la alianza, facilitándoles el sueño. Con las últimas luces del día, la alianza se cubre de luciérnagas que acuden de todas partes a libar el jugo de las flores nocturnas que se abren en las paredes nudosas de al-Quṣṣāṣ."
+    },
+    {
+     "p": "La alianza se encuentra en el segundo nivel de una regio feérica, donde hay numerosos dólmenes y no hay rastro de la humedad o la niebla del nivel mundano. A pocos metros hacia el norte se llega a la cumbre de una hombrera caliza que ofrece unas espectaculares vistas de todo el valle. Si no fuera por sus oscuros y retorcidos habitantes feéricos, se podría decir que al-Quṣṣāṣ está enclavada en un lugar idílico."
+    },
+    {
+     "p": "Oriolfi no tiene permitido el acceso al tercer nivel de la regio, donde, sin embargo, su filius Ojarra pasa la mayor parte del tiempo (aunque Oriolfi cree saber cómo alcanzarlo, teme demasiado a las hadas como para intentarlo)."
+    },
+    {
+     "c": "Sociedad y costumbres"
+    },
+    {
+     "p": "La alianza de al-Quṣṣāṣ se fundó como una democracia, aunque, desde la desaparición de Ibn ʿAbdūs en 1186, no ha vuelto a celebrar ningún concilio. El nombramiento de Ojarra tampoco ha cambiado las cosas; el muchacho pasa la mayor parte del tiempo en el nivel superior de la regio y Oriolfi suele tomar las decisiones de la alianza de forma unilateral."
+    },
+    {
+     "p": "Como miembros de los Custodios de las mil historias, Oriolfi y el lobuno y gigantesco Ojarra recorren las villas de los alrededores con sus nūras, manteniendo vivas las leyendas de las hadas. Aunque el primero sufre con las desgarradoras historias que narra, el segundo disfruta con ellas a pesar de las pesadillas que evocan."
+    },
+    {
+     "caja": "Los cuentos de la Edad Media",
+     "p": [
+      "Aunque Oriolfi e Ibn ʿAbdūs hayan sido educados con las narraciones de las Mil y una noches y, como el resto de sodales andalusíes, conozcan numerosos cuentos orientales importados desde Bagdad por los omeyas, en la Iberia de habla latina, los cuentos orientales más conocidos son aquellos recogidos en la Disciplina clericalis, de Pedro Alfonso de Huesca (ver el apéndice de la biblioteca mundana).",
+      "Como todos los cuentos, el objetivo que persiguen es siempre didáctico: gracias a la mezcla de proverbios, fábulas, versos y comparaciones (más o menos abstractas), se facilita la compresión para la enseñanza, lo que los convierte en poderosas herramientas para influenciar a las culturas y las sociedades. Esto podría no pasar desapercibido para Durato, que podría intentar ganarse a los cuentacuentos para influenciar en los mundanos, aunque, por supuesto, los objetivos de al-Quṣṣāṣ sean otros.",
+      "Ideas para relatos: el agua ponzoñosa"
+     ]
+    },
+    {
+     "caja": "",
+     "p": [
+      "Por Estella pasa el Ega, de agua dulce, sana y extraordinaria. Por la villa denominada Los Arcos discurre una corriente de agua mortífera; y después de Los Arcos, junto al primer hospital, […] pasa una corriente mortífera para las caballerías y los hombres que la beben.xii",
+      "Oriolfi tiene que recolectar anualmente la abundante fuente de vis Perdo que se concentra en el curso de agua del río Odrón, que atraviesa la villa de Los Arcos (cerca de Estella), para entregar sus dos terceras partes a Duresca. Aunque el río ha sido evitado por los mundanos desde que fuera tipificado como mortal o nocivo en el Codex Calixtinus, en los últimos años, el merino de Estella ha decidido poner fin al asunto situando cruces en sus vados y pagando a un sacerdote para que bendiga sus aguas cada año. Como consecuencia, Oriolfi está notando que el río cada vez produce menos peones, por lo que, para evitar la multa de Duresca, tiene que poner de su propia vis. Pero, en 1220, ni siquiera ha conseguido suficientes peones para pagar a Duresca, así que tendrá que poner de las reservas de la alianza.",
+      "Oriolfi cree que ha llegado la hora de investigar qué es lo hace mermar las fuentes de vis Perdo del arroyo, para lo que tendrá que enfrentarse a las autoridades civiles y eclesiásticas del lugar. ¿Buscará la ayuda de los personajes jugadores?"
+     ]
+    },
+    {
+     "n": "XII Fragmento del Codex Calixtinus , anónimo (traducción de Millán Bravo Lozano)."
+    },
+    {
+     "c": "Los magi de al-Quṣṣāṣ"
+    },
+    {
+     "c": "Ibn ʿAbdūs al-Merinitī"
+    },
+    {
+     "p": "Ibn ʿAbdūs fue apresado con hierro por soldados mundanos en 1186, quienes lo arrojaron a un oscuro agujero en uno de los castillos almohades, donde fue olvidado. Cuando, en 1216, Sancho VII conquistó Arcediello (en la frontera con Valencia), la guarnición del castillo descubrió a Ibn ʿAbdūs durante su ocupación. Nadie sabía quién era ni qué había hecho, aunque tenía la marca de los brujos en la mejilla, por lo que lo dejaron donde estaba. Los rigores de su cautiverio han hecho que Ibn ʿAbdūs haya perdido la vista, los dientes, el pelo y sea incapaz de caminar. Además, para no morir de sed, se ha visto obligado a chupar las excrecencias minerales de las paredes de su celda. Como consecuencia, su cordura flaquea con cada año que pasa y ya ni siquiera recuerda su nombre."
+    },
+    {
+     "c": "Oriolfi al-Merinitī"
+    },
+    {
+     "p": "Oriolfi es un magus maduro que ha pasado los últimos años de su vida sometido a los caprichos de las hadas navarras: le han coaccionado para que adiestre a un aprendiz, le han obligado a cantar su historia por los pueblos y villas navarras y, lo peor de todo, le han hecho temerlas, por lo que ha perdido su dignidad. En 1220, espera poder reparar sus errores acudiendo al rescate de su antiguo hermano, Ibn ʿAbdūs, con el que huirá hasta al-Ándalus, donde lo único de lo que tendrán que preocuparse es de no nombrar al Profeta en sus cuentos."
+    },
+    {
+     "c": "Ojarra «Handia» de Merinita"
+    },
+    {
+     "p": "El joven magus Ojarra, al que las hadas llaman «Handia», es uno de los hijos bastardos de Sancho VII el Fuerte. Como su padre, la sangre de los gigantes corre por sus venas (mide cerca de dos metros y medio) y, por su contacto con las hadas navarras, tiene la cabeza de un cinocéfalo, con claros rasgos lobunos. Sin embargo, gracias a la capa que le entregaron sus protectoras, el muchacho puede cambiar sus dos metros y medio de estatura y su rostro bestial por una complexión mucho más corriente. Así, puede pasar inadvertido entre los mundanos, a quienes suele aterrar con su poderosa y melodiosa voz de bajo cuando canta las leyendas de las hadas con las que habita."
+    },
+    {
+     "n": "Ojarra «Handia» de Merinita: su ficha está en el Bestiario."
+    },
+    {
+     "caja": "",
+     "p": [
+      "Al ver la vida que de mí se aleja y cerciorarme de que el fin se acerca morar quisiera, solo, en un monte junto a la cumbre donde sopla el viento, coger rocío en lo que de mi vida queda o tomar bajo la arena el agua. Amigos míos, ¿quién gustó la muerte por una vez? Yo la gusté cincuenta. Hoy me parece que al llegar al término como un relámpago fue mi existencia.22"
+     ]
+    },
+    {
+     "n": "22 Poema de La epístola de los genios o árbol del donaire de Ibn Xuhaid (traducción de Salvador Barberá)."
+    }
+   ]
+  },
+  {
+   "id": "f-tudela",
+   "n": "Tudela y Albarracín",
+   "pags": "181-186",
+   "pdf": 182,
+   "bloques": [
+    {
+     "h": "Andelos"
+    },
+    {
+     "p": "Fundadoras:"
+    },
+    {
+     "p": "Aura (tipo y poder): Mágica, poder 6"
+    },
+    {
+     "p": "Reputaciones: Ninguna"
+    },
+    {
+     "p": "Las ruinas de la extinta Andelos son la prueba fehaciente de la depredación existente en la región norte de Iberia, donde las alianzas más jóvenes tienen que luchar contra la hegemonía de las alianzas más antiguas del Tribunal."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Las magae del Tribunal de Normandía, Morberga Ex Miscellanea y Agneta de Flambeau, llegaron junto con los repobladores del margen del río Arga a finales del siglo xi. El responsable de su llegada fue Sancho Ramírez, rey de Aragón y Pamplona, quien les otorgó una carta puebla de la que las magae sacaron provecho para asentarse sobre las ruinas del antiguo templo de Apolo de la urbe romana de Andelos."
+    },
+    {
+     "p": "La alianza se desenvolvió con soltura durante los primeros veinte años, pues utilizó su potencia ofensiva para lanzar incursiones contra las poblaciones de más allá de la frontera del reino y así enriquecerse. Sin embargo, sus algaras terminaron cuando, en el Tribunal de 1123, las magae tuvieron un desencuentro con Munio Alfonso Garcés al-Flambī, de la alianza de Harra. Aunque ninguna de las partes difundió los motivos de la discusión, lo cierto es que las magae francas de Andelos no volvieron a atacar los territorios de más allá de las fronteras y buscaron otras fuentes de subvención para su cada vez más próspera alianza. De esta forma, Morberga y Agneta se hicieron con los derechos de pontazgo del puente de Gares, una importante encrucijada del Camino de Santiago francés y el de Jaca, y después se hicieron con el control del hospital de peregrinos de Gares, desde donde comenzaron a controlar el comercio de la ciudad. Despreocupadas de las necesidades mundanas, se centraron por fin en sus investigaciones herméticas, al menos hasta 1146, cuando un Boina Roja les entregó una misiva de Duresca que las acusaba de relacionarse con mundanos."
+    },
+    {
+     "p": "Duresca las invitó a resolver el problema en un juicio cerrado un año antes del siguiente Tribunal, y las dos magae se presentaron en la alianza de los jueces en el año 1150. La multa de vis que les impusieron fue de tal magnitud que se vieron obligadas a pedir un préstamo a la Casa Mercer de Aedes Saturni, pero ni siquiera eso las salvó: los intereses fueron tan altos que, en el Tribunal ordinario de 1165, se declararon insolventes. Como muestra de buena voluntad, Aedes Saturni les condonó la deuda a cambio de que entregaran a Duresca todos los recursos de la alianza, incluidos los derechos de pontazgo y el control del hospital de Gares. el tiempo, sus sillares y mármoles fueron robados y las antiguas estancias pasaron a estar habitadas por gentes con las que sería mejor no cruzarse de noche."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "Las ruinas de Andelos se alzan sobre un antiguo templo romano dedicado a Apolo, de donde surge el poder mágico de su aura. A pocos metros se encuentra el curso del río Arga, cuya agua era aprovechada para irrigar los cultivos de la alianza y sustentar las necesidades de sus habitantes. Entre las estancias vacías de la alianza todavía se puede reconocer el adarve y las magníficas termas de las que disfrutaron las dos magae francas."
+    },
+    {
+     "p": "Por la cercanía de Gares (dominio de Duresca), ningún magus se ha atrevido a volver a asentarse en el lugar, aunque presenta unas características inmejorables para alojar una alianza."
+    },
+    {
+     "p": "Las tierras de Tudela24 son las más meridionales del reino de Navarra, con ciudades como Caparroso, Milagro, Valtierra, Corella, la propia Tudela (desde donde partió el judío Benjamín de Tudela en 1160; ver apéndice I), Fontellas, Ablitas y Buñuel, entre otras. El este de la región está ocupado por las Bárdenas, un paraje semidesértico lleno de cárcavas, mesetas y cerros solitarios, mientras que el sur está dominado por la depresión del valle del Ebro, donde hay ricas tierras de cultivo. La unidad regional está salpicada de carrascos, coscojares y pinares."
+    },
+    {
+     "caja": "Ideas para relatos: un pedazo de Jerusalén",
+     "p": [
+      "Según cuentan, cerca de Andelos, en las proximidades de la villa de Olite, existe una basílica dedicada a nuestra señora del Olivo, donde en algún lugar se guarda una pequeña caja de madera con un puñado de tierra de Jerusalén. Esta caja fue traída por Saturnino Lasterra de Artajona, que sirvió como capitán de las tropas de Don Ramiro, infante de Navarra, durante la toma de Jerusalén en el año 1099. Según la leyenda, el mismísimo Godofredo de Bouillón le entregó la caja a Saturnino para que la llevara de vuelta a su hogar, donde el soldado la escondió en algún lugar de la basílica. Quizás, conocedores de esta historia, los magi acudan al lugar en busca de esta poderosa reliquia cuando se vean necesitados de su poder divino.",
+      "Así, las dos magae abandonaron Iberia y su alianza. Con"
+     ]
+    },
+    {
+     "caja": "",
+     "p": [
+      "Vida: 1095 - 1165 Morberga Ex Miscellanea Agneta de Flambeau"
+     ]
+    },
+    {
+     "caja": "Tudela",
+     "p": [
+      "Primeramente salí de mi ciudad, (Tudela), hacia la ciudad de Zaragoza, descendí por el curso del río Ebro hasta Tortosa y desde allí caminé dos jornadas hasta la antigua Tarragona, (que) era de construcción de cíclopes griegos como no se encuentra nada semejante en todas las tierras de España.23"
+     ]
+    },
+    {
+     "n": "23 Fragmento del Libro de viajes de Benjamín de Tudela (traducción de José Ramón Magdalena Nom de Déu)."
+    },
+    {
+     "n": "24 A mediados del siglo xiii se crearán las merindades de Tudela, Estella, Sangüesa y Pamplona."
+    },
+    {
+     "p": "Actualmente, la región de Tudela alberga la alianza de Barda, en disputa por las fuentes de vis con la alianza aragonesa de Caium."
+    },
+    {
+     "h": "Barda"
+    },
+    {
+     "p": "Vida: 1102 - Actualidad"
+    },
+    {
+     "p": "Fundador: Yéñego de Flambeau"
+    },
+    {
+     "p": "Estación: Primavera"
+    },
+    {
+     "p": "Aura (tipo y poder): Mágica, poder 3"
+    },
+    {
+     "p": "Reputaciones: Ladrones (Caium) 3"
+    },
+    {
+     "p": "Votos: 2"
+    },
+    {
+     "p": "La alianza de Barda subsiste gracias al robo sistemático de las abundantes fuentes de vis de la invernal Caium. Debido a sus actos delictivos, su ductor se mantiene políticamente activo para estar al corriente de todo lo que sucede en los Tribunales y poder actuar en caso de peligro."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Barda fue fundada por Yéñego, hijo de un noble de la población de Arguedas, durante el Tribunal de 1102. El anciano magus, que hasta ese momento había residido en Provenza, heredó los derechos de explotación de las Bárdenas para las más de quinientas cabezas de ganado que tenía su familia, y lo hizo aprovechando el privilegio que el monarca de Aragón y de Pamplona, Sancho Ramírez, había concedido a la villa de Arguedas tras haber conquistado el territorio de manos musulmanas."
+    },
+    {
+     "p": "Dispuesto a establecerse por su cuenta, Yéñego regresó a la tierra de su familia, donde se asentó en un entorno propicio para su Defecto Requerimientos de Estudio. Desconocedor de la idiosincrasia del Tribunal de Iberia, Yéñego apoyó a los magi andalusíes en el Tribunal de 1109, lo que le hizo ganarse la enemistad de las alianzas del norte. A raíz de aquello, la principal fuente de vis de Barda fue destruida y la alianza fue sometida a un profundo aislamiento. De hecho, el único magus que se unió a la alianza fue Ansour, un joven Flambeau educado en Nóvgorod que había nacido en Estella y que regresaba a su tierra tras haber superado su Desafío."
+    },
+    {
+     "p": "Yéñego compartió sus riquezas con el joven Ansour hasta 1123. En aquel Tribunal, las noticias que trajo Pasífae al-Merkeriyya sobre la destrucción de la Casa Mercer de Tāfīlālt removieron a Yéñego. A pesar de las advertencias de Ansour, Yéñego partió hacia África en busca de alguna pista para desentrañar el misterio y desvelar lo que él creía que eran patrañas de las corruptas alianzas del norte del Tribunal. Sin embargo, el anciano magus no regresó, y, cuando cinco años después alguien difundió en Arguedas que Yéñego había muerto, el merino de la corona se apoderó del privilegio de explotación de las tierras de la familia de Yéñego."
+    },
+    {
+     "p": "De la noche a la mañana, Ansour se quedó sin ingresos mágicos ni mundanos en una alianza cuyos habitantes, leales a Yéñego, habían comenzado a marcharse. Aunque Ansour era un magus joven que no sabía nada del Tribunal, y apenas tenía experiencia política, decidió acudir al Tribunal ordinario de 1130 en representación de Barda. Allí descubrió la animadversión que su alianza despertaba entre los Flambeau de Salionca y sufrió en sus propias carnes el rechazo de Duresca y Aedes Saturni. Con no pocas dificultades, consiguió que los Boinas Rojas le mostraran las fuentes de vis censadas en los alrededores de su alianza y, al comprobar que había tierras desocupadas más allá de la frontera sur del reino, comenzó a explorar aquella zona en busca de nuevas fuentes de vis. Así fue como Ansour llegó a las fuentes de la centenaria Caium, y así fue como decidió robarlas para salir adelante."
+    },
+    {
+     "p": "Aunque al principio robó con mesura, a medida que año tras año iba comprobando que los magi de Caium ni siquiera aparecían por los Tribunales, comenzó a quitarles más y más peones, hasta que, a finales del siglo xii, decidió explotar al completo todas las fuentes que conocía de la vieja alianza. De esa forma, cuando Caium mandó a sus grogs para investigar, Ansour ordenó asesinarlos."
+    },
+    {
+     "p": "A veces Ansour piensa que no va a acabar bien, pero tampoco puede parar, pues es la única forma que tiene de seguir adelante. Cada siete años se promete que ya no lo hará más, pero nunca cumple con su palabra y suele inventar excusas para justificar sus robos y asesinatos. De hecho, en 1220, la alianza está empezando a florecer. Ansour ha conseguido una cierta estabilidad que los habitantes de la alianza agradecen y hasta cuenta con dos magi más, la joven de Harra, Šams al-Praliḥiyya, y Tages de Tremere, uno de los aprendices de Sitt Nasim, de la alianza toledana de Iššáh."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "Barda está enclavada en lo alto de una extensa y árida mesa rodeada de profundas cárcavas. Desde su posición, los habitantes de la alianza pueden ver el terreno circundante a kilómetros a la redonda y disfrutar de unas espectaculares puestas de sol. La violencia del cierzo en la zona ha condicionado la morfología de la alianza, que se distribuye en tres edificios achaparrados de una única planta y unidos por muretes que protegen del viento a los habitantes de la alianza. Los tres edificios tienen ventanas pequeñas con contraventanas y techos planos; todos ellos con la misma coloración terrosa de los alrededores."
+    },
+    {
+     "p": "El edificio más grande de Barda solo tiene capacidad para albergar tres sancta, pues Yéñego no pensó que pudiera ser ocupada por más magi. Barda también cuenta con un castellum aquae, un impresionante aljibe que conserva el agua que sacan de un pozo que solo está activo en primavera, custodiado con protecciones mágicas para que nadie desperdicie ni una sola gota. El último edificio de la alianza es el de los grogs: una construcción humilde, pero funcional. Debido a las diferencias de temperatura entre la noche y el día, Ansour está acostumbrado a calentar las estancias de la alianza mediante magia, por lo que Barda está empezando a verse afectada por la Informidad."
+    },
+    {
+     "p": "En 1220, los pocos libros que tiene Barda los guarda Ansour en su sanctum, pues la alianza carece de biblioteca y de cámara de concilios (lo que Ansour tiene planeado solucionar levantando un edificio mágico con el hechizo Erigir la Torre Mágica, que ha conseguido copiar gracias a los excedentes de vis de la alianza)."
+    },
+    {
+     "c": "Sociedad y costumbres"
+    },
+    {
+     "p": "Barda es una autocracia gobernada por el ductor. Aunque en sus inicios fue una democracia, cuando Ansour comenzó a robar las fuentes de vis de Caium, el Flambeau actualizó los estatutos para que nadie que viniera después pudiera ponerle en un compromiso. Sin embargo, como hasta hace poco la alianza no ha tenido más miembros que él, su forma de gobierno no ha sido puesta en práctica todavía. Por el momento, Ansour cuenta con la opinión de los magi recién llegados como si de una democracia se tratara, pero solo porque todavía no se ha tratado ningún asunto importante. Sin embargo, con un Tremere en la alianza, Ansour sabe que la situación actual no durará."
+    },
+    {
+     "p": "Desde la partida de Yéñego, los mundanos que se quedaron en la alianza comenzaron a desarrollar una curiosa superstición relacionada con el cierzo: ningún habitante de la alianza sale de los edificios cuando sopla el viento, pues temen volverse locos. Ansour está cansado de escuchar estas historias y, aunque no les da mucha importancia, cada vez se siente más intranquilo, pues en los días de viento la alianza se queda desprotegida. Ahora que Šams está en Barda, confía en que pueda hacerse con los yinn de las Bárdenas para defender la alianza de cualquier amenaza."
+    },
+    {
+     "p": "A pesar de su miedo, los grogs de Barda son unos ladrones y asesinos que hacen sus algaras más allá de las Bárdenas. Ellos son los que, por orden de Ansour, roban la vis de Caium y asesinan a los grogs de la alianza Bjornaer según van llegando."
+    },
+    {
+     "c": "Los magi de Barda"
+    },
+    {
+     "p": "Ductor Ansour de Flambeau Ansour es un magus hipócrita y cínico que utiliza la mentira como medio de vida. La naturaleza le ha dotado de unas facciones amables y una mirada inocente que, junto con su templada voz, hacen que los corazones tiendan a confiar en él. Ansour es un monstruo autocomplaciente que se alimenta de los sentimientos de los que le rodean para construir una mejor imagen de sí mismo. Su persuasión es tal que a menudo consigue autoengañarse, por lo que, a pesar de sus numerosos crímenes, ni siquiera tiene sentimiento de culpa: Ansour no tiene remordimientos."
+    },
+    {
+     "p": "Con la bonanza que vive Barda, confía en que Šams y Tages sean los primeros de muchos magi que acaben en la alianza, para la que tiene grandes planes. Para ello, lo único que tiene que hacer es lo que ha hecho siempre: sonreír y mentir."
+    },
+    {
+     "c": "Šams al-PraliḤiyya"
+    },
+    {
+     "p": "La joven Šams estuvo en Harra hasta 1195, cuando el resto de sus miembros decidió acudir a la batalla de Alarcos. Como otros magi que no estaban de acuerdo, fue expulsada de la alianza y tuvo que buscar un hogar en el norte. Así es como conoció a Ansour y pasó a formar parte de Barda a principios del siglo xiii. Desde su llegada, Šams ha estado siguiendo al yinnī que habita en el desierto; sabe que es muy poderoso, por lo que sigue mejorando en sus habilidades para poder convocarlo sin riesgos."
+    },
+    {
+     "p": "Šams es una mujer inteligente y perspicaz, por lo que si llega a conocer los secretos de Ansour, acabará denunciándolo al Tribunal."
+    },
+    {
+     "c": "Tages de Tremere"
+    },
+    {
+     "p": "La infancia de Tages solo tiene momentos felices en su memoria, que es una de las partes más importantes de su persona y su magia. Nacido en el seno de una humilde familia judía de Toledo, fue esa misma memoria, tan prodigiosa como selectiva con los recuerdos que lograba conservar de forma prístina, lo que hizo que sus padres acudieran a la escuela de traductores para buscarle al muchacho un destino mejor. Quiso la suerte que Sitt Nasim estuviera presente en la visita de la familia, y la maga Tremere no dudó un instante en reclutar al pequeño chico que parecía bendecido con tan singulares dones."
+    },
+    {
+     "p": "Tages ha sido el último aprendiz de Sitt Nasim (al menos hasta la fecha), pero sin duda ha sido también uno de los más inusuales. La maga tardó pocas semanas en descubrir su Don y las particularidades únicas que lo rodeaban: el chico tenía una capacidad especial con los recuerdos, tanto ajenos como propios, lo que a su vez redundaba en una facilidad pasmosa para aprender idiomas y, con la debida formación, verterlos en libros. Como escriba no tenía precio, pero como aprendiz Tremere… era una joya en bruto."
+    },
+    {
+     "p": "Sitt Nasim sometió al joven chico a un ritmo de aprendizaje brutal: por la mañana leía a los clásicos en todos los idiomas posibles, por las tardes se dedicaba a aprender la magia y por las noches, sin que su parens lo supiera, el chico, que aún quería más, practicaba una y otra cosa en su habitación, usando su prodigiosa memoria como única herramienta. Se pasaba días sin salir de las estancias de la escuela, o de las salas de Iššáh; solo lo hacía para comer y siempre copiosamente, como si la comida no solo alimentara su cuerpo, sino también su alma."
+    },
+    {
+     "p": "Cuando Tages completó su aprendizaje, sabía que solo había recorrido la mitad del camino. Su parens conservaría su sigil hasta que él hubiese demostrado su valía. Pero no podía imaginarse que Sitt Nasim lo mandaría a una alianza remota en el corazón de Navarra. ¿Qué se le había perdido allí? Por lo poco que conocía de Barda, no era más que una alianza menor habitada por magi irrelevantes. Sus talentos parecían totalmente inútiles en un escenario como ese, pero lo más increíble de todo era que su parens pretendía que Tages tomara el control de la alianza, algo que, a priori, le parecía del todo complicado."
+    },
+    {
+     "p": "A su llegada a Barda en 1216, los peores temores de Tages parecieron confirmarse. Ansour, pese a su trato amable y sus aún más amables palabras, le puso el pelo de punta desde el primer momento, aunque ni siquiera hoy, varios años después, sabe si está juzgando de manera injusta al ductor. En cuanto a Šams, sus tratos con los yinn inquietan bastante a alguien más amante de la paz y la tranquilidad como es Tages. Sin embargo, el magus también es bastante perspicaz, y en el tiempo que lleva en la alianza ya ha visto suficientes cosas sospechosas como para entender el propósito de Sitt Nasim muy por encima de lo que sería esperable en una alianza así, y aunque Tages no ha logrado descubrir aún su procedencia, sabe que esa es la clave para tomar el control de la alianza y, con un poco de suerte, librarse de Ansour… si reúne el valor necesario para hacerlo."
+    },
+    {
+     "n": "Tages de Tremere: su ficha está en el Bestiario."
+    },
+    {
+     "p": "Recientemente, Tages ha conocido a Stellatus, uno de los seguidores Bjornaer de Caium, quien parece decidido a sacar de su sopor a su alianza y descubrir a los responsables de los robos en sus fuentes de vis. Stellatus ha hablado en un par de ocasiones con Tages para intentar sonsacarle el posible papel de Barda en esos robos, pero el Tremere, ajeno a todos los tejemanejes de Ansour, no ha empezado a atar cabos todavía…"
+    },
+    {
+     "caja": "Ideas para relatos: el cierzo",
+     "p": [
+      "Una de las fuentes de vis de los personajes se encuentra en las laderas septentrionales del Moncayo, cerca de la ciudad de Tarazona. Cada año, los personajes dejan numerosas caracolas del Cantábrico en una oquedad de la montaña y, en los días en los que el viento sopla con más fuerza, las caracolas se revuelven y, mientras el viento silba, la vis se deposita en su interior.",
+      "Cuando una primavera van a recolectar la vis, descubren que las caracolas han desaparecido. «Quizás haya sido el viento», podrían pensar, y dejen nuevas caracolas en su lugar. Pero al año siguiente pasa lo mismo y al otro también. Si los magi envían grogs, quizás estos no vuelvan. Al investigar los sucesos, las pistas los llevarán hasta Barda, donde Ansour, pensando que se trata de otra fuente de Caium, recopila las caracolas anualmente. Si le dan una oportunidad, Ansour intentará persuadirlos y comprarlos, quizás compartiendo a medias las fuentes de vis de Caium.",
+      "¿Lo denunciarán al Tribunal o preferirán sacar partido de esta nueva situación? al mandarle allí. Barda parece tener unos recursos materiales"
+     ]
+    },
+    {
+     "caja": "",
+     "p": [
+      "Vida: 810 - 848 Somnus de Tremere",
+      "Fundadores: Átropo de Tremere Scorilo de Tremere",
+      "Reputaciones: Cismática (Tribunal de Iberia) 1"
+     ]
+    },
+    {
+     "h": "Secunda"
+    },
+    {
+     "p": "Aura (tipo y poder): Mágica, poder 3 La alianza de Secunda se constituyó en el Tribunal del Rin del 810, a la par que la andalusí Alma Mater y la normanda Confluensis, y eligió como ubicación uno de los meandros del Ebro. Hoy día, casi todos los habitantes de Iberia recuerdan con amargura dos de los nombres de sus fundadores: el infame Somnus y la retorcida Átropo."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Scorilo de Tremere (único superviviente de Prima) constituyó en nombre de Somnus y Átropo la alianza de Secunda. Después de regresar a Iberia tras pasar más de una década en Lycaneon, buscó un lugar apto para erigir la segunda alianza Tremere de la Península. Scorilo se decantó por levantarla en una débil aura mágica junto al río Ebro, no muy lejos de Tudela, en los dominios del gobernador Musā ibn Fortún, de los Banū Qasī. Tras un estudio de campo de años, Scorilo escribió un informe para Lycaneon donde señalaba a los Qasī como uno de los clanes que más poder podrían ostentar en Iberia, por lo que la domus magna le encargó a Átropo que entablara relaciones con ellos y al anciano Somnus que se hiciera con las riendas de la Península para afianzar el poder de la Casa en el extremo occidental de la Orden."
+    },
+    {
+     "p": "Durante sus primeros años, Somnus trabajó con el por aquel entonces eminente Tello de Guernicus filius Ranemiro para ganarse la confianza de una de las figuras más representativas de la Península y aprender de ella todo lo necesario para la Casa, comenzando de forma tímida su ascenso dentro del panorama hermético de la región. Secunda participó en las guerras contra Damhan-Allaidh y celebró en sus salones la resolución del segundo Gran Tribunal del 817, donde se aceptó que el certamen fuera decisivo para resolver cualquier disputa."
+    },
+    {
+     "p": "En el 822, Somnus ya se había granjeado la confianza de muchos de sus sodales peninsulares y terminó de escribir su nombre en la historia de Iberia cuando actuó como anfitrión de la visita de Priamitus y amplió, junto con Tello, el ilegítimo Código Periférico de la Península, que otorgó una serie de privilegios a los Mercere (los cuales siguen estando vigentes a día de hoy). Ese mismo año, Átropo ya había afianzado sus relaciones con los Qasī de Arnedo y, gracias a ello, pudo levantar unos años después la alianza de Tertia, apenas a dos días de camino al oeste, para reforzar el plan de dominio de Tremere sobre la Orden."
+    },
+    {
+     "p": "En su afán por reforzar la confianza que los magi habían depositado en él, Somnus volvió a ampliar el pseudocódigo peninsular en el 836 y consiguió que uno de los Quaesitores de Magvillus se uniera a la alianza para encubrir cada una de las violaciones del Código que cometió a lo largo de todos esos años. Secunda estuvo involucrada junto con Tertia en el llamamiento del 845 del rey de Asturias, Ramiro I (ver página 69), y fue finalmente abandonada en el 848, después de que Somnus y el resto de miembros de la alianza fueran anulados tras la Ruptura."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "A medio día de camino de Tudela, las ruinas de Secunda descansan junto a un meandro en la orilla norte del Ebro, en las inmediaciones de una pequeña playa fluvial protegida por abundante vegetación. En vida fue una alianza majestuosa junto al río. Tras la Ruptura, sus mejores manufacturas fueron saqueadas por otras alianzas y el edificio quedó abandonado y en ruinas."
+    },
+    {
+     "p": "En 1220, los antiguos muros no levantan más de un metro del suelo y han sido invadidos por la abundante y exuberante vegetación de la vega del Ebro; nadie podría decir que esas piedras pertenecieron en su día a una poderosa alianza Tremere."
+    },
+    {
+     "caja": "Ideas para relatos: el eneldo",
+     "p": [
+      "[El eneldo] cuando se cuece con aceite de oliva hace que éste sea disolvente, calme los dolores, haga madurar los tumores tiernos inmaduros y provoque sueño.xiii",
+      "En vida, Somnus plantó en su jardín privado numerosos eneldos a partir de unas semillas mágicas que los Tremere habían adquirido en Barcelona.",
+      "Como aficionado a las plantas, Somnus consiguió que estas plantas herbáceas llegaran hasta los dos metros de altura y produjeran peones de vis Mentem (en sus flores) y Corpus (en sus pequeños frutos).",
+      "Sin embargo, como tantos otros secretos, el conocimiento de esta fuente de vis murió con Somnus.",
+      "Esta fuente podría estar en poder de los personajes jugadores o podrían descubrirla en un relato.",
+      "Como se ha dicho antes, la vis Mentem se obtiene a partir de las flores del eneldo, las cuales se han de recolectar en verano, mientras todavía están abiertas. Por su parte, la vis Corpus se consigue de los frutos maduros, durante el otoño, cuando las flores han adquirido una tonalidad oscura. Obviamente, si se recolectan las flores, no pueden ser polinizadas, por lo que no dan frutos: es decir, si se recolecta la vis Corpus, no se puede recolectar la vis Mentem y viceversa.",
+      "En 1220, los jóvenes de la cercana Tudela tienen la costumbre de utilizar las ruinas de Secunda como lugar de celebraciones, donde suelen beber hasta el amanecer. Sin embargo, ninguno de ellos se emborracha. Si los personajes los observan, descubrirán que todos ellos llevan coronas hechas con ramas de eneldo verde mientras beben, pues sus propiedades disolventes y secas impiden que sus portadores se embriaguen. No obstante, con sus actividades están esquilmando la plantación y la vis está desapareciendo. La cosa podría complicarse si entre los asistentes está el hijo de algún noble. ¿Cómo resolverán este asunto «menor» los magi? con exuberantes jardines por donde los magi podían pasear"
+     ]
+    },
+    {
+     "n": "XIII Fragmento de El libro de las generalidades de la medicina de Averroes (traducción de V. de Benito y A. Morales)."
+    },
+    {
+     "h": "El señorío de Albarracín"
+    },
+    {
+     "p": "El señorío independiente de Albarracín está gobernado por don Pedro Fernández de Azagra (vasallo del rey de Aragón por ser señor de Estella), y, a diferencia de la corona de Aragón, en él todavía viven algunos musulmanes. Albarracín tiene una activa ganadería trashumante (ver página 164) que se extiende desde la sierra de Albarracín hasta las cuencas del Júcar y el Segura, en un recorrido de veinte días de duración."
+    },
+    {
+     "p": "Este señorío está ubicado entre las fronteras de la corona de Aragón y Castilla, y está atravesado de este a oeste por el río Guadalaviar, el mismo que rodea el monte donde está construida la ciudad y fortaleza de Albarracín. Al norte y al sur, la región está custodiada por cordilleras que no alcanzan los 2000 metros de altura, donde nacen ríos como el Tajo y el Júcar, y se pueden encontrar villas como las de Codoniat y Foya de la Grulla, entre otras."
+    },
+    {
+     "p": "A pesar de su riqueza natural y sus fuentes de vis, el señorío de Albarracín no ha albergado nunca ninguna alianza (la más cercana es la extinta Aẓm Alfíl, en Castilla), por lo que podría ser un buen lugar de inicio para los personajes jugadores."
+    }
+   ]
+  }
+ ]
+}

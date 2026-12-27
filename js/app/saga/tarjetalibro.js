@@ -10,7 +10,7 @@ import { ABBR, artOf, artVar, ARTS_F, ARTS_T, h } from '../base.js';
 import { iconoHab } from './iconos.js';
 import { botonArte, chipsTefo, descripcionDe } from './hechizotip.js';
 import { botonEstudiar, cambia, estudiarDe, quiere } from './anadir.js';
-import { calc, canWrite, curSeason, entriesOf, esMio, guessCat, numv, sname, snext, traitLevel } from './rules.js';
+import { puede, calc, canWrite, curSeason, entriesOf, esMio, guessCat, numv, sname, snext, traitLevel } from './rules.js';
 import { openModal, pjsSorted, sel } from './core.js';
 import { S, tkey } from './state.js';
 import { dibujoArte, dibujoLibro, dibujoTexto, urlImagen } from './imagenlibro.js';
@@ -166,8 +166,8 @@ function abreLibro(l) {
       ['Propietario', l.prop], ['Leído por', lista(l.agotado)], ['Puntos de Construcción', pts ? pts + ' PC' : ''], ['Libro mundano', l.mundano ? 'Sí' : '']]),
     l.nota ? h('p', { class: 'bk-nota', text: l.nota }) : null,
     prob.length ? h('div', { class: 'note warn' }, prob.map(p => h('p', { text: p }))) : null].filter(Boolean);
-  const edit = canWrite() && l._id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openLibroEditor(l._id); } }, 'Editar') : null;
-  const foto = canWrite() && l._id && !l.aliada && S.li[l._id] && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (txt(l.n) || 'el libro') + '»', l.img, l.tipo === 'Summa' ? 'summa' : 'tractatus', guardaFoto('libros', 'li', l._id, x => { close(); abreLibro(Object.assign({}, l, { img: x.img })); })) }, 'Cambiar la foto') : null;
+  const edit = l._id && puede('biblioteca', S.li[l._id] || l) ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openLibroEditor(l._id); } }, 'Editar') : null;
+  const foto = l._id && puede('biblioteca', S.li[l._id] || l) && !l.aliada && S.li[l._id] && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (txt(l.n) || 'el libro') + '»', l.img, l.tipo === 'Summa' ? 'summa' : 'tractatus', guardaFoto('libros', 'li', l._id, x => { close(); abreLibro(Object.assign({}, l, { img: x.img })); })) }, 'Cambiar la foto') : null;
   const plan = canWrite() && l._id && /^(Summa|Tractatus|Realia)$/.test(l.tipo || 'Summa') ? h('button', { type: 'button', class: 'btn ghost', onclick: () => planificaLibro(l, () => close()) }, 'Añadir a mis estaciones') : null;
   const mas = botonEstudiar('li', l);
   const close = openModal(txt(l.n) || 'Libro', cuerpo, [edit, foto, plan, mas, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
@@ -181,8 +181,8 @@ function abreTexto(t) {
       : [['Técnica', t.tec], ['Forma', t.forma], ['Nivel', t.nivel], ['Alcance', t.alc || C.alc], ['Duración', t.dur || C.dur], ['Objetivo', t.obj || C.obj], ['Idioma', t.idioma], ['Autor', t.autor], ['Notas cifradas de', t.cifra], ['Propietario', t.prop], ['Agotado por', lista(t.agotado)], ['Ritual', t.ritual || C.rit ? 'Sí' : '']]),
     t.nota ? h('p', { class: 'bk-nota', text: t.nota }) : null].filter(Boolean);
   const id = t.doc || (t.clase === 'enc' ? t._id : null);
-  const edit = canWrite() && id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); if (enc) import('./biblioteca.js').then(m => m.openEncEditor && m.openEncEditor(id)); else openTextEditor(id); } }, 'Editar') : null;
-  const foto = canWrite() && id && S.tx[id] && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (txt(t.n) || 'el texto') + '»', t.img, 'texto', guardaFoto('textos', 'tx', id, x => { close(); abreTexto(Object.assign({}, t, { img: x.img })); })) }, 'Cambiar la foto') : null;
+  const edit = id && puede('biblioteca', S.tx[id] || t) ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); if (enc) import('./biblioteca.js').then(m => m.openEncEditor && m.openEncEditor(id)); else openTextEditor(id); } }, 'Editar') : null;
+  const foto = id && S.tx[id] && puede('biblioteca', S.tx[id]) && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (txt(t.n) || 'el texto') + '»', t.img, 'texto', guardaFoto('textos', 'tx', id, x => { close(); abreTexto(Object.assign({}, t, { img: x.img })); })) }, 'Cambiar la foto') : null;
   const mas = botonEstudiar('tx', t);
   const close = openModal(txt(t.n) || 'Texto', cuerpo, [edit, foto, mas, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
 }

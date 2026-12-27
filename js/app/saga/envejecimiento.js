@@ -20,6 +20,7 @@ import { efectosDe, humano } from './virtudesjuego.js';
 import { crcoDeCrisis, decrepitudTxt, informidadCrCo } from './pasoregla.js';
 import { bonoLongevidad } from './labregla.js';
 import { rutinasAnio } from './rutinas.js';
+import { anotaTirada } from './registrotiradas.js';
 
 /* Texto literal de «Ars Magica» 5.ª edición, cap. X «El Paso del Tiempo» (Envejecimiento y Crisis) */
 const TXT_ENV = ['Los personajes comienzan a envejecer en el primer Invierno después de haber cumplido 35 años. Cada año, el personaje debe tirar en la tabla de Envejecimiento.',
@@ -193,12 +194,14 @@ function supervivencia(p, e) {
     const m = medicos.find(x => x.p._id === doc.value);
     if (m) {
       const d = dadoEstres(), t = d.v + numv(pjCar(m.p).Inteligencia) + m.med;
+      anotaTirada({ n: 'Médico (crisis)', pj: m.p._id, d: d, total: t, fd: 6, exito: t >= 6 });
       if (pifia.checked) { bono = -3; txt = 'El médico pifió: −3. '; }
       else if (t >= 6) { bono = m.med; txt = 'Médico: ' + d.v + ' + Inteligencia + Medicina = ' + t + ' (6+): suma ' + m.med + '. '; }
       else txt = 'Médico: ' + d.v + ' + Inteligencia + Medicina = ' + t + ' (menos de 6): no ayuda. ';
     }
     if (req.vit == null) { out.textContent = txt + 'Solo se sobrevive con Creo Corpus ' + req.crco + ' (ritual momentáneo).'; return; }
     const d = dadoEstres(), v = numv(pjCar(humano(p)).Vitalidad), t = d.v + v + bono, ok = t >= req.vit;
+    anotaTirada({ n: 'Supervivencia a la crisis', pj: p._id, d: d, total: t, fd: req.vit, exito: ok });
     out.textContent = txt + 'Vitalidad: ' + d.v + ' + ' + v + (bono ? ' ' + (bono > 0 ? '+ ' : '− ') + Math.abs(bono) : '') + ' = ' + t + ' contra ' + req.vit + ': ' + (ok ? 'sobrevive' : 'no basta; solo un hechizo de Creo Corpus ' + req.crco + ' lo salva') + '.';
     destello(go, 'dado');
   });
@@ -248,6 +251,7 @@ function openEnvejecimiento(anio) {
       if (r0 !== '' && numv(r0) !== prev) { if (!(await guardaPj(id, { env: Object.assign({}, envDe(p), { rit: Object.assign({}, envDe(p).rit, { mod: numv(r0) }) }) }, 'Ritual de Longevidad apuntado'))) return; pj2 = S.pj[id]; }
       if (r0 === '' && prev != null) { if (!(await guardaPj(id, { env: Object.assign({}, envDe(p), { rit: null }) }))) return; pj2 = S.pj[id]; }
       const t = tira(Object.assign({ _id: id }, pj2), anio, dadoIn.value === '' ? null : dadoIn.value);
+      anotaTirada({ n: 'Envejecimiento', pj: id, dados: t.caras, total: t.total });
       muestra(t, pj2);
       destello(go, 'dado');
     });

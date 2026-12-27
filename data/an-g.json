@@ -1,0 +1,683 @@
+{
+ "fuente": "«Magia Antigua» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "g-hesperides",
+   "n": "Las Hespérides",
+   "pags": "89",
+   "pdf": 89,
+   "bloques": [
+    {
+     "h": "Las Hespérides"
+    },
+    {
+     "p": "La mayoría de los magos han oído hablar de Claudio Ptolomeo. Codificó el movimiento de los planetas, los nombres de las estrellas y las formas de las constelaciones. Inventó el gnomon y el globo terráqueo. Pero los magos interesados en la astronomía o la geografía saben que Ptolomeo logró mucho más que eso."
+    },
+    {
+     "p": "Ptolomeo ideó un sistema que mide con precisión la ubicación de cualquier lugar en la superficie de la Tierra. Cada ubicación es expresada por dos valores que miden cuán al norte y al este está el lugar comparado con un punto de origen muy al suroeste de Europa. Un mago experto en las técnicas de Ptolomeo puede usar estas coordenadas como conexiones arcanas con los lugares que designan. Esto permite al mago viajar a estos lugares."
+    },
+    {
+     "p": "Ptolomeo publicó su sistema y alrededor de 8.000 coordenadas en una obra de siete volúmenes, llamada La Geografía. La última versión completa de este libro se perdió con la Gran Biblioteca de Alejandría. Pequeñas partes circulan en la Europa Mítica, tentando a los magos con coordenadas que no pueden usar. La Casa Mercere ha ofrecido 100 peones de vis por una copia completa de La Geografía, y muchos magos, sabiendo que contiene las ubicaciones exactas de cientos de sitios mágicos antiguos, se negarían a venderlo a ese precio."
+    },
+    {
+     "p": "La historia de la Casa Bonisagus registra que Trianoma encontró a Bonisagus siguiendo el consejo del dragón del Jardín de las Hespérides. Ese dragón, Ladón, fue visitado en 1160 por un cartógrafo árabe, y encargó que muchas copias defectuosas de la obra de Ptolomeo se hicieran en Europa, para animar a los magos a reconstruirla y visitarlo. La Orden que ayudó a cultivar está ahora lista para la siguiente etapa de su plan."
+    },
+    {
+     "c": "Un Cambio de Ritmo"
+    },
+    {
+     "p": "Este capítulo ofrece una historia más convencional para los jugadores que las otras de este libro. La magia antigua que los jugadores pueden buscar con este material es útil, pero no revolucionará la Orden, y no requiere integración. El sistema de coordenadas se utiliza como señuelo, para atraer a los personajes a las Islas Canarias, y al servicio del dragón. Las Islas Canarias son llamadas en este capítulo las “Islas Púrpuras”, un nombre romano con el que los magos podrían estar familiarizados. Han sido descritas con detalle porque son un excelente escenario de una Alianza de primavera: están lejos de otras Alianzas, son ricas en vis y en mercancías comerciales, y están habitadas por personas que asumen que quienes son mágicos son buenos gobernantes."
+    },
+    {
+     "c": "Consecuencias"
+    },
+    {
+     "p": "Las coordenadas tienen algunas ventajas sobre las conexiones arcanas estándar. No se desvanecen con el tiempo. Pueden ser llevadas en la mente de un mago, almacenadas como escritura, o diseñadas en objetos mágicos. Son información en lugar de objetos, por lo que pueden ser regaladas, y sin embargo retenidas por el que las da. No necesitan ser recolectados de un lugar, porque se basan en la Ley de los Nombres, no en la Ley de Contagio."
+    },
+    {
+     "p": "Una vez que se conocen las coordenadas de un lugar, el viaje mágico a él es comparativamente rápido y seguro. Esto podría permitir a la Orden alejarse aún más del contacto mundano, y ciertamente permitiría a las Alianzas trabajar juntas en proyectos más eficientemente de lo que son capaces actualmente. También ofrece la oportunidad de enviar valientes voluntarios a coordenadas especulativas: lugares que ninguna persona en Europa ha visto nunca, porque están muy al oeste, o al sur."
+    },
+    {
+     "p": "En la guerra, las Conexiones Arcanas pueden ser usadas para apuntar Rituales, creando una forma de artillería mágica. Esto es mucho más fácil con las coordenadas ptolemaicas, porque no se pueden cambiar. Las coordenadas también ofrecen ventajas en tiempos de paz, como el rápido movimiento de personas y material, hasta del tamaño de ejércitos."
+    }
+   ]
+  },
+  {
+   "id": "g-coordenadas",
+   "n": "Coordenadas mágicas",
+   "pags": "90-92",
+   "pdf": 90,
+   "bloques": [
+    {
+     "h": "Usar coordenadas mágicas"
+    },
+    {
+     "p": "Las coordenadas ptolemaicas se integran más fácilmente con la teoría Hermética que cualquiera de las otras formas de magia dadas en este libro. No se requiere que el integrador desarrolle una nueva Virtud o Habilidad. Tan pronto como un personaje haya completado las tareas requeridas para reconstruir el trabajo de Ptolomeo, puede ser aplicado inmediatamente a la magia Hermética, y puede ser enseñado a otros."
+    },
+    {
+     "p": "Hay dos etapas en la integración de las coordenadas de Ptolomeo en la magia Hermética."
+    },
+    {
+     "p": "Primero, el personaje debe aprender"
+    },
+    {
+     "c": "a medir el conjunto de estrellas fijas"
+    },
+    {
+     "p": "(definidas a continuación) mediante la observación astrológica. El método para esto está incluido en las copias corruptas de La Geografía que se encuentran en Europa. Se necesita una estación para que los magos aprendan, y es aprendida automáticamente por aprendices entrenados por un maestro familiarizado con la técnica."
+    },
+    {
+     "p": "En segundo lugar, el mago debe convertir estas medidas en coordenadas. El personaje debe calibrar el sistema observando el conjunto de estrellas fijas en el punto de origen del sistema: el punto de distancia cero al oeste, distancia cero al norte. Esto requiere un viaje al Jardín de las Hespérides, ubicado en Junonia, en las Islas Púrpuras."
+    },
+    {
+     "h": "Coordenadas de derivación"
+    },
+    {
+     "p": "Los personajes pueden aprender las coordenadas de un lugar de tres maneras: observación astrológica de las estrellas fijas, accediendo a las observaciones estelares de otros magos, o haciendo hechizos. El personaje no necesita la luz de las estrellas para usar las coordenadas; el personaje puede usar las coordenadas conocidas durante el día, desde el interior de los edificios o bajo tierra."
+    },
+    {
+     "c": "Observación de las Estrellas Fijas"
+    },
+    {
+     "p": "La mayoría de las estrellas no se mueven unas con respecto a otras en el cielo, y por lo tanto se llaman estrellas fijas. También forman un patrón que forma un conjunto de ángulos con el horizonte y con las líneas verticales. Este patrón, llamado conjunto de estrellas fijas, se ve ligeramente diferente en cada lugar de la Tierra. Las copias defectuosas de La Geografía disponibles en Europa describen cómo cuantificar estas diferencias."
+    },
+    {
+     "p": "Si un observador conoce el conjunto de estrellas fijas en el punto de origen del sistema, puede compararlo con el conjunto de estrellas fijas en su punto actual. Las diferencias entre los dos patrones pueden reducirse a dos números: la distancia del observador al este del origen, y la distancia del observador al norte del origen. El par de números de cada lugar, expresado como fracciones de la superficie de la Tierra, son una coordenada Ptolemaica."
+    },
+    {
+     "p": "Un personaje que conoce el conjunto de estrellas fijas en el origen conoce automáticamente las coordenadas Ptolemaicas de un lugar después de una observación estelar con éxito. La astronomía es una habilidad incluida en la habilidad de Artes Liberales. Un personaje que supere una tirada de Inteligencia + Artes Liberales contra un Factor de Dificultad de 15 hará una observación precisa. Esto también requiere:"
+    },
+    {
+     "l": [
+      "Una vista clara de las estrellas durante cuatro horas. Aunque Ptolomeo no apunta esto, un mago con un reloj sobrenaturalmente exacto puede acortar el lapso requerido de observaciones a dos horas.",
+      "Herramientas astronómicas simples.",
+      "Cuatro horas de cálculos cuidadosos, o dos horas usando las tablas proporcionadas por Ptolomeo en su Gran Recopilación. Las copias originales de la primera parte de La Geografía contienen las Tablas Prácticas, la revisión de Ptolomeo de sus anteriores cálculos, que son más rápidos y precisos (+1 a cualquier tirada relacionada con la astrología, los cálculos toman una hora). Sin una adecuada observación del conjunto de estrellas fijas en el punto de origen, el personaje no puede derivar nuevos puntos. Ladon ha diseñado esta omisión para manipular a los que encuentren sus libros, quieran recalibrar el sistema, y así visiten su guarida."
+     ]
+    },
+    {
+     "c": "Aprender las Coordenadas de Otros Astrónomos"
+    },
+    {
+     "p": "También es posible aprender las coordenadas de otros astrónomos, incluyendo las del propio Ptolomeo. Ptolomeo enumera casi 8.000 coordenadas en La Geografía, pero señala que son imprecisas. Las coordenadas de Ptolomeo son extrapoladas de las descripciones de viajes dadas por autores anteriores, o capitanes de barco, en lugar de la observación estelar."
+    },
+    {
+     "p": "Ptolomeo instruye a sus lectores para que usen sus métodos para determinar las coordenadas y construir mapas con mucha más precisión que el que él tiene. Sus coordenadas para los lugares alrededor de Alejandría son perfectas, y las que están dentro de las fronteras del caído Imperio Romano de Occidente son a menudo correctas con pocos kilómetros de error. Las coordenadas para los lugares fuera de las fronteras del Imperio son normalmente mucho menos precisas que esto. Como ejemplo, todas las coordenadas para Escocia son incorrectas."
+    },
+    {
+     "p": "Las copias defectuosas que Ladon envió a Europa contienen unas cuantas coordenadas excelentes. Las seleccionó cuidadosamente para demostrar la utilidad del sistema. Espera que esto anime a los magos a reevaluar el punto de origen, como se describe a continuación, para que puedan derivar sus propias coordenadas."
+    },
+    {
+     "c": "Medición Estelar Mediante Hechizos"
+    },
+    {
+     "p": "La capacidad de lanzar hechizos que afecten a la luz de las estrellas es parte del Misterio de la Magia Celeste, que se incluye en el Capítulo 6: Hermetic Astrology de The Mysteries Revised Edition."
+    },
+    {
+     "c": "Una Comparación de las Posiciones de las Estrellas Fijas"
+    },
+    {
+     "p": "InVi 15 A: Toque, D: Mom, O: Ind."
+    },
+    {
+     "p": "Este hechizo traza el curso de la luz que emana de las estrellas fijas. Luego compara los ángulos entre estas líneas, para proporcionar un par de números únicos, que representan el conjunto. Esta es la coordenada Ptolemaica para la posición del lanzador, siempre que el lanzador conozca la matriz en su origen. Un mago es incapaz de mantener las coordenadas en su mente con la suficiente precisión para representar un círculo de menos de 1000 pasos de diámetro. Los cuadernos u objetos con coordenadas permiten una mayor precisión."
+    },
+    {
+     "p": "(Base 10 dada en The Mysteries Revised Edition, +1 Toque)"
+    },
+    {
+     "h": "El problema del punto de origen"
+    },
+    {
+     "p": "Los personajes no pueden usar el sistema de Ptolomeo hasta que conozcan el conjunto de las estrellas fijas en el punto de origen. Un factor agravante es que los personajes no pueden ir al punto de origen. Está tan lejos que, aparte de un cartaginés semimítico llamado Hanno, nadie ha ido nunca allí. Los personajes en cambio necesitan tomar medidas que, como un conjunto, les permitan derivar las posiciones estelares fijas en el punto de origen."
+    },
+    {
+     "p": "Los personajes requieren tres lecturas estelares. Para medir la latitud del Ecuador, los personajes solo necesitan comparar las observaciones estelares de dos puntos cualesquiera que estén en la misma longitud, pero que se encuentren separados por una gran distancia conocida como latitud. Se conoce el tamaño de la Tierra, así que la diferencia entre estos dos puntos puede ser usada para inferir cómo las posiciones de las estrellas continuarían cambiando a medida que el astrónomo viajase hacia el sur. Para determinar el ajuste de la longitud del origen, los personajes deben ir a cualquier punto de la Longitud Cero. La única tierra en esa longitud está en las Islas Púrpuras."
+    },
+    {
+     "p": "Los intentos de construir un nuevo sistema, con una longitud cero más conveniente, fallan misteriosamente. Místicamente, las Islas Púrpuras incluyen el punto más occidental de la Tierra. Los magos no pueden nominar un nuevo oeste como tampoco pueden asignar un nuevo norte."
+    },
+    {
+     "h": "La búsqueda"
+    },
+    {
+     "p": "Esta sección describe algunos de los obstáculos a los que se enfrentan los personajes que buscan la Longitud Cero."
+    },
+    {
+     "h": "Investigación"
+    },
+    {
+     "p": "Los personajes que contemplen la posibilidad de viajar a las Islas Púrpuras pueden buscar información sobre ellas en las obras clásicas de geografía."
+    },
+    {
+     "p": "Una tirada de Inteligencia + Artes Liberales, contra un Factor de Dificultad de 6, da la siguiente información:"
+    },
+    {
+     "p": "Plinio las llamó las Islas Púrpuras porque allí crece un liquen que puede convertirse en tinte púrpura. El tinte es uno de los productos comerciales más caros de Europa."
+    },
+    {
+     "p": "También afirmó que las playas de las islas están plagadas de cadáveres podridos de monstruos, que el Atlántico arroja constantemente a la orilla. Una isla tiene un templo en ruinas lleno de palomas, dedicado a Juno, pero la isla está deshabitada. Esto significa que las criaturas que contienen vis han estado llegando a las playas de las islas durante miles de años, sin ser molestadas. Otra isla tiene edificios gigantescos, pero no tiene habitantes. (Esto se refiere a las Pirámides de Güímar en Ninguaria, pero Plinio se equivoca. Estos son el hogar de uno de los diez reyes hechiceros de la isla)."
+    },
+    {
+     "p": "Una tirada de Inteligencia + Conocimiento Mágico, contra un Factor de Dificultad de 9, da la siguiente información."
+    },
+    {
+     "p": "Hesíodo dice que las manzanas doradas de la juventud crecen en una de las Islas Púrpuras. La diosa Gea le dio las manzanas a su hija Hera como regalo de bodas. Las ninfas del crepúsculo, llamadas Las Hespérides, cuidaban el jardín de Hera, pero ocasionalmente robaban algunas manzanas. Hera envió un dragón de 100 cabezas llamado Ladón para proteger las manzanas y asegurar la honestidad de sus otros sirvientes."
+    },
+    {
+     "p": "Si la tirada de Conocimiento Mágico es de 12 o más, entonces también da esta información:"
+    },
+    {
+     "p": "Heracles quiso robar las manzanas, y encontró el camino a las Islas Púrpuras con la ayuda del Viejo Hombre del Mar (Nereus), o del padre de Las Hespérides (Atlas). Algunos narradores dicen que Heracles mató a Ladón. Los árboles crecieron de la sangre de Ladón, y estos rezuman ícor de dragón si se cortan. Otros narradores dicen que Ladón se retiró del mundo con los Antiguos Dioses, que se convirtió en la constelación de Draco, o que permanece en el Jardín."
+    }
+   ]
+  },
+  {
+   "id": "g-islas",
+   "n": "Las Islas Púrpuras",
+   "pags": "92-96",
+   "pdf": 92,
+   "bloques": [
+    {
+     "h": "Navegar a las Islas Púrpuras"
+    },
+    {
+     "p": "Ningún europeo ha navegado a las Islas Púrpuras desde el cartógrafo Idrisi, sirviente del Rey Roger de Sicilia, en 1160. Esto dificulta que los personajes naveguen allí, a menos que puedan convencer a un capitán de barco de aventurarse en aguas completamente desconocidas. En la costa occidental de África, el capitán no tendrá la ayuda de un piloto con conocimiento local de las corrientes y los obstáculos, por lo que deben navegar lentamente, y solo durante el día. Esto aumenta enormemente la duración y el riesgo del viaje."
+    },
+    {
+     "p": "Un viaje a las Islas Púrpuras está lleno de peligros. Los gobernantes islámicos del sur de Iberia controlan celosamente el tramo de mar en la desembocadura del Mediterráneo. La costa de África es un refugio para los piratas. Si la Alianza lleva suficientes suministros para todo el viaje, pueden traer menos carga a Europa, pero si intentan negociar con los pueblos de África Occidental, pueden sufrir ataques. Los espíritus y monstruos del Atlántico profundo son mucho más terribles que los del plácido Mediterráneo. Las corrientes entre las Islas Púrpuras son tan espantosas que, en la antigüedad, fueron representadas por un dragón."
+    },
+    {
+     "h": "Negociar con los nativos"
+    },
+    {
+     "p": "Los personajes que busquen la Longitud Cero pueden visitar varias de las islas antes de encontrar Junonia. Los habitantes indígenas de las Islas Púrpuras, los Guan, son hospitalarios y curiosos con los viajeros, pero capaces de defenderse si son atacados. Carecen de barcos, por lo que los habitantes de cada isla han desarrollado un dialecto y una variante de su religión diferentes."
+    },
+    {
+     "c": "El Código Puede no Proteger a los Guan"
+    },
+    {
+     "p": "El Derecho Hermético prohíbe a los magos interferir con los mundanos, pero los Guan son los sirvientes de una casta de hechiceros limítrofes. La Orden ha pedido históricamente a poderosos hechiceros que se unan, bajo amenaza de muerte. A los magos más débiles, como los reyes Guan, se les suele decir que sirvan a la Orden o mueran. Los sirvientes de los magos son propiedad de esos magos, y pueden ser legítimamente atacados."
+    },
+    {
+     "p": "Algunos en la Orden sugerirían que el gobierno directo de los Guan está totalmente dentro del Código. Los Guan no son cristianos, y sus reyes son siempre magos. Esto tiene ramificaciones políticas interesantes, pero están más allá del alcance de este capítulo."
+    },
+    {
+     "c": "Religión"
+    },
+    {
+     "p": "La mayoría de los Guan adoran a un dios solar. Tiene varios nombres que significan sol (“magec”) o cielo (“acoran” en Canaria o “achihuran” en Ninguaria). Muchos Guan creen en un ser menor y malvado que se opone a su dios. En Ninguaria se llama Guayota y habita en Echeyde, el infierno ardiente dentro del volcán. Estos Guan tienen un aura de Dominio alrededor de sus asentamientos."
+    },
+    {
+     "p": "En algunas islas, los Guan creen en una tercera deidad: la esposa del dios del sol. Uno de sus nombres es Achmayex. En algunas comunidades, solo las mujeres la adoran. Sus sacerdotisas aconsejan a los reyes en algunas islas, como Herbania. Las islas que adoran a una familia divina suelen tener auras feéricas."
+    },
+    {
+     "p": "Muchos Guan practican la eutanasia voluntaria. A los ancianos Guan se les deja, a petición propia, en las cuevas mortuorias con un tazón de leche. En algunas islas un joven se arroja al mar cuando un meceny (hechicero-rey) muere. Lleva los órganos internos del meceny en una cesta, y mensajes de personas vivas para sus parientes muertos. Los Guan consideran honorable arrojarse al mar, en lugar de ser tomados prisioneros. Los personajes que se planteen crear una Alianza en las Islas Púrpuras pueden aprender rápidamente que los Guan luchan a muerte por su libertad, y se suicidan antes que rendirse."
+    },
+    {
+     "caja": "Terminología",
+     "p": [
+      "Los nombres latinos de Plinio u otras fuentes se han utilizado para las islas en este capítulo, pero los Directores de Juego que investiguen las Canarias pueden encontrar más fácil utilizar términos modernos, que fueron adoptados después de la invasión española, más adelante en el período de juego. También se da el nombre nativo",
+      "Nombre Moderno Nombre Local usado por los Guan Tenerife Chenech Fuerteventura Maxorata Gran Canaria Tamarán Lanzarote Titeroygatra La Palma Benahoare La Gomera Gomera El Hierro Ecrós San Borondón Sin nombre común de cada isla.",
+      "Guan, que literalmente significa “Hombres”, se ha utilizado para el pueblo que ahora se llama Guanches, que literalmente significa “Hombres de Chenech”. No hay un término, en 1220, para todos los nativos de las islas; Guanches es un término español.",
+      "Nombre Latino usado por los magos y sus sirvientes Ninguaria (“Nieve”, llamado así por su montaña)",
+      "Herbania (“Herbácea”, que es totalmente inapropiado; esto puede latinizar un nombre local, “ Amurallada”, que se refiere a la muralla entre los reinos del norte y del sur)",
+      "Canaria (“de los perros”, llamado así por los perros de pelea que se encuentran salvajes aquí)",
+      "No hay un nombre seguro. A los personajes podrían preferir usar Planasia (isla plana) o Invallis (isla ondulada) Junonia (“de Juno”, llamada así por sus palomas, sagradas para Juno)",
+      "Capraria (“de cabras”)",
+      "Pluvialia (sin ríos, literalmente “isla de la lluvia”)",
+      "Aprositus"
+     ]
+    },
+    {
+     "h": "Magia"
+    },
+    {
+     "p": "Los meceny de los pueblos Guan pueden realizar milagros sencillos o hechizos. Durante el más importante, los corderos recién nacidos son separados de sus madres, para que su balido quejumbroso suavice el corazón de la Divinidad. Esto trae la lluvia. Los Guan también tienen festivales estacionales, siendo el más importante el de la cosecha. Muchas comunidades dejan ofrendas para los espíritus mágicos de las manifestaciones naturales."
+    },
+    {
+     "p": "Un personaje que se convierta místicamente en rey Guan, automáticamente obtiene la habilidad de realizar la magia tradicional Guan. El ritual en el que un meceny acepta su papel a veces implica besar el hueso de su antepasado más antiguo, así que un personaje extranjero que se convierta en rey tendría que unirse a una familia Guan. La magia de los reyes Guan se realiza con ceremonias comunitarias, y no puede fallar ni pifiar, siempre que se utilicen las antiguas y probadas fórmulas."
+    },
+    {
+     "p": "Todos los meceny puede realizar los siguientes efectos, si son ayudados por sus pueblos:"
+    },
+    {
+     "l": [
+      "Bendecir los Cultivos y las"
+     ]
+    },
+    {
+     "p": "Cosechas: Como El Regalo de Ceres (ArM5, página 207), pero solo funciona en las cosechas de la comunidad de la que el meceny es gobernante."
+    },
+    {
+     "l": [
+      "Llamar a la Lluvia: Es el equivalente a un hechizo Creo Auram de nivel 20. Crea una lluvia natural y suave que dura mientras el ritual continúe.",
+      "Tiempo Calmo: Este ritual actúa como Detener los vientos o Claros cielos de azul (ArM5, página 197).",
+      "Hablar con los Ancestros:"
+     ]
+    },
+    {
+     "p": "Como Coaccionar a los Espíritus de la Noche (ArM5, página 227). Este ritual solo afecta a los espíritus de la familia del personaje, por nacimiento, matrimonio o adopción. solo se puede acceder a los espíritus de los cuerpos que han sido preservados con pintura de sangre de dragón."
+    },
+    {
+     "p": "Cada meceny también tiene dos efectos menores que son únicos para su tribu."
+    },
+    {
+     "c": "Estilo de Vida"
+    },
+    {
+     "p": "Los Guan suelen ser habitantes de cuevas. Si carecen de cuevas, construyen cabañas de tierra en forma de montículo. Cada cueva ha sido ampliada por generaciones de trabajo ocasional, y puede albergar una familia extensa. Algunas comunidades tienen empalizadas básicas que las rodean. Las comunidades de más de 100 personas son raras."
+    },
+    {
+     "p": "Los Guan suelen tener tres clases sociales. Un rey, cuyos poderes son regulados por un consejo de ancianos, gobierna la mayoría de las comunidades. La clase alta comprende a los terratenientes, la clase baja a los que alquilan sus tierras. En algunas islas, los miembros de la clase alta tienden a ser de familias aborígenes rubias y de ojos azules, y la clase baja desciende de los colonos árabes que llegaron a la isla hace unos 200 años. Los colonos árabes no eran musulmanes, por lo que la religión es desconocida en las islas."
+    },
+    {
+     "p": "La mayoría de las islas tienen sociedades patriarcales, y su tratamiento de las mujeres varía. Las mujeres tienen mayores derechos de propiedad que en la mayor parte de Europa, y a menudo es un delito capital que un hombre insulte a una mujer mientras lleva un arma. En Planasia y Herbania las mujeres son prestadas a los huéspedes como una forma de hospitalidad. El infanticidio, de las hijas después del primer hijo, se practica en Canaria y Junonia, cuando la población es insoportable. En Canaria, la propiedad y la monarquía pasan a los hombres por la línea femenina. En Junonia, las mujeres son hábiles guerreras. En la mayoría de las comunidades los residentes forman relaciones monógamas, pero en Junonia y Herbania los guan practican la poliandria, en la que una mujer tiene varios maridos."
+    },
+    {
+     "c": "Dialectos"
+    },
+    {
+     "p": "Hay fuertes similitudes entre los dialectos de las islas. Una persona hábil en cualquier dialecto canario puede comunicarse con hablantes de otros dialectos canarios como si su habilidad fuera dos puntos menor. Un factor que complica la situación es que cuatro de los dialectos, que se encuentran en Capraria, Pluvialia, Canaria y Ninguaria, tienen formas habladas y silbadas."
+    },
+    {
+     "p": "El silbo -habla silbada- fue inventado para permitir a los pastores conversar a través de grietas montañosas, y para pasar mensajes entre pueblos. Los hablantes de silbo sustituyen las versiones habladas de cada sílaba por versiones más estridentes y agudas, de modo que pueden comunicarse hasta a unos 6 kilómetros. Para aprender el silbo, un personaje solo debe aprender a hablar un dialecto con una forma silbada: se captan las formas silbadas y habladas simultáneamente. Los personajes que ya hablan un dialecto canario no silbado pueden hacerlo aumentando sus Puntuaciones de habilidad, o pasando una estación trabajando con silbadores."
+    },
+    {
+     "p": "Los magos que lanzan hechizos en Alcance Voz pueden usar el silbo para extender su alcance. Se considera que los hechizos en silbo se lanzan en voz alta. Los personajes que quieran usar el silbo deben consultar las reglas del capítulo 1: La lengua de Adán, para obtener orientación sobre el lanzamiento de hechizos en lenguas distintas al latín."
+    },
+    {
+     "c": "Tecnología"
+    },
+    {
+     "p": "Los Guan carecen de muchas tecnologías que normalmente se espera encontrar en comunidades urbanas. No tienen un lenguaje escrito. No tienen ni herramientas ni armas de metal. Extrañamente, siendo habitantes de islas, no construyen barcos o botes."
+    },
+    {
+     "p": "Los Guan son excelentes trabajadores de la piedra, excepcionales para personas que carecen de herramientas de metal o de una industria minera. El aterrazamiento ha creado la mayor parte de las tierras de cultivo en las islas. Muchos pueblos tienen un simple acueducto, tallado en la roca, que lleva el agua de lluvia de las montañas hacia abajo a través del pueblo. A medida que las familias Guan aumentan de tamaño, excavan habitaciones adicionales en sus casas cavernosas."
+    },
+    {
+     "p": "Los Guan no tienen armas o armaduras de metal. Los guerreros luchan desnudos o con capas de piel de cabra. Todos los isleños usan piedras afiladas y jabalinas como arma arrojadiza, y palos tachonados de obsidiana, conchas o guijarros. Los hombres de Canaria usan hachas de batalla con cuchillas de piedra. Los hombres de Ninguaria usan lanzas de madera con puntas de vidrio volcánico. La mayoría de los Guan también usan palos como armas de duelo."
+    },
+    {
+     "p": "Los palos de duelo, que son llevados como báculos por los pastores Guan, se fabrican en tres longitudes. Los palos más cortos van desde la cintura del dueño hasta el suelo. Los palos de longitud media son similares a los bastones europeos. Los palos más largos son más altos que sus dueños. Son armas de empuje, usadas como los bastones, y permiten un método de viaje inusual. Los pastores hábiles y en forma pueden viajar por terreno montañoso a una velocidad aparentemente temeraria, usando sus báculos para saltar entre los puntos de aterrizaje. Esta es una manifestación de la habilidad de Atletismo."
+    },
+    {
+     "p": "Los hombres Guan se baten en duelo para resolver sus diferencias a través de una variedad de deportes marciales, que también se practican por placer. Un deporte popular es que cada hombre tenga un conjunto de tres rocas, y que se turnen para lanzarlas a su rival. Se supone que el rival debe esquivar la roca. En algunas comunidades un jugador es descalificado si mueve sus pies. En muchas comunidades, después de que los combatientes han usado todas sus rocas, continúan usando palos de duelo, o por medio de la lucha. La lucha es también un deporte de equipo."
+    },
+    {
+     "caja": "Estadísticas de las armas Guan",
+     "p": [
+      "Estas armas Guan, construidas con piedra o cristal volcánico en lugar de metal, tienen un modificador de Daño 2 puntos más bajo que lo usual, hasta un modificador de Daño mínimo de +1."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Armas Guan de melee",
+      "cab": [
+       "Nombre",
+       "Habilidad",
+       "Iniciativa",
+       "Ataque",
+       "Defensa",
+       "Daño",
+       "Fuerza",
+       "Peso",
+       "Coste"
+      ],
+      "filas": [
+       [
+        "Hacha de batalla (hoja de piedra)",
+        "Arma Grande",
+        "+1",
+        "+5",
+        "0",
+        "+9",
+        "+1",
+        "2",
+        "Barato"
+       ],
+       [
+        "Maza (palo tachonado de piedra)",
+        "Un Arma",
+        "+1",
+        "+3",
+        "0",
+        "+6",
+        "0",
+        "2",
+        "Barato"
+       ],
+       [
+        "Palo de duelo, corto",
+        "Un Arma",
+        "+2",
+        "+4",
+        "+1",
+        "+2",
+        "-2",
+        "1",
+        "Barato"
+       ],
+       [
+        "Palo de duelo, medio",
+        "Arma Grande",
+        "+2",
+        "+3",
+        "+3",
+        "+2",
+        "-1",
+        "2",
+        "Barato"
+       ],
+       [
+        "Palo de duelo largo",
+        "Arma Grande",
+        "+3",
+        "+3",
+        "+1",
+        "+5",
+        "0",
+        "3",
+        "Barato"
+       ],
+       [
+        "Mayal (cabeza de piedra con correas de cuero)",
+        "Un Arma",
+        "+2",
+        "+3",
+        "0",
+        "+5",
+        "0",
+        "2",
+        "Barato"
+       ],
+       [
+        "Tabona (cuchillo de obsidiana)",
+        "Pelea",
+        "0",
+        "+1",
+        "0",
+        "+1",
+        "-6",
+        "0",
+        "Barato"
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Armas de proyectiles Guan",
+      "cab": [
+       "Nombre",
+       "Habilidad",
+       "Iniciativa",
+       "Ataque",
+       "Defensa",
+       "Daño",
+       "Fuerza",
+       "Peso",
+       "Coste"
+      ],
+      "filas": [
+       [
+        "Roca (afilada)",
+        "Arrojadiza",
+        "0",
+        "+1",
+        "0",
+        "+3",
+        "+5",
+        "1",
+        "Barato"
+       ],
+       [
+        "Jabalina (afilada)",
+        "Arrojadiza",
+        "0",
+        "+2",
+        "0",
+        "+3",
+        "+10",
+        "1",
+        "Barato"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Otros grupos mágicos"
+    },
+    {
+     "p": "Se sugiere el uso de uno de los siguientes grupos para reforzar la resistencia de las comunidades Guan que los personajes de los jugadores hayan seleccionado para la invasión o el acoso. También proporcionan obstáculos adecuados para aquellas sagas en las que el combate juega un papel importante. Los grupos que no quieran perturbar la sociedad Guan deben hacer uso del grupo en Aprositus, descrito a continuación."
+    },
+    {
+     "c": "La Cazadora en el Bosque"
+    },
+    {
+     "p": "Los miembros de este grupo -detallados en Houses of Hermes: Mystery Cults, página 33- desean entrenar a una figura mesiánica para su culto a Diana. Los seguidores de la Cazadora exigen que este líder se pruebe a sí mismo matando al líder anterior, el mago Quendalon, en Arcadia. No saben a quién mató Quendalon para reclamarlo, para luego desertar de su papel."
+    },
+    {
+     "p": "Quinto Sertorio fue un general romano en el primer siglo después de Cristo. Cayó en desgracia con Sila, el gobernante de facto de Roma, y estableció un estado rival en Iberia. Estuvo acompañado en todo momento por un cervatillo blanco que le aconsejaba en nombre de Diana. Sertorio, según Plinio, planeaba huir a las islas si no podía resistir a Roma. Sertorio fue asesinado, en extrañas circunstancias. Él y sus oficiales desaparecieron de la historia romana."
+    },
+    {
+     "p": "Los adoradores de Diana, en estas islas, descienden de este cuadro de oficiales. Si Sertorio fue el líder anterior, los magos Merinita podrían enfrentarse a la hostilidad de sus descendientes. El espíritu de Sertorius puede permanecer en la isla como un fantasma, o un ser feérico consejero del actual sumo sacerdote."
+    },
+    {
+     "c": "Adepti Esmeralda"
+    },
+    {
+     "p": "Platón escribió que las Islas Púrpuras eran los restos de la Atlántida. Esto puede explicar que los Guan, una raza de gente blanca sin barcos, vivan en un grupo de islas frente a la costa de África. También podría explicar las pequeñas pirámides escalonadas que se encuentran en muchas partes de las islas. Una asociación informal de hechiceros herméticos interesados en la magia atlante, llamada Adepti Esmeralda, puede haber establecido una Alianza en las islas para estudiar la magia Guan. Cualquier magia atlante o artefactos que tengan los Guan son usados contra los exploradores agresivos."
+    },
+    {
+     "p": "Las familias más antiguas proporcionan los magos Guan más hábiles. Estas familias han vivido en las mismas cuevas durante milenios y han momificado muchas generaciones de sus antepasados usando la savia rica en vis de los árboles dragón. Estos espíritus enseñan los principios de la magia a los niños. La comunicación con los ancestros es un privilegio reservado a los que están unidos por sangre o matrimonio."
+    },
+    {
+     "p": "Si los Guan no tienen secretos atlantes, entonces son similares a los hechiceros limítrofes de Ars Magica quinta edición y otros suplementos, pero son más hábiles en sus habilidades sobrenaturales. La mayoría de los hechiceros limítrofes europeos pasan información de maestro a estudiante, mientras que los Guan muertos forman un depósito de conocimientos que permite a los hechiceros Guan ser cada vez más hábiles a medida que pasa cada generación. Los niños Guan con el Don suelen tener Guardianes espectrales."
+    },
+    {
+     "c": "Grupos Preherméticos"
+    },
+    {
+     "p": "La clase campesina de las Islas Púrpuras desciende de los bereberes. Huyeron de Mauritania cuando su rey fue asesinado, y su tierra invadida, por orden del emperador Calígula. Su rey, otro erudito llamado Ptolomeo, era hijo de Cleopatra Selene, la hija de Cleopatra y Marco Antonio. Cleopatra Selene era una sacerdotisa de Isis. El hermano gemelo de Cleopatra Selene, Alejandro, el heredero al trono de Egipto, desapareció misteriosamente de la historia. Muchos asumen que fue asesinado por orden del emperador Augusto, pero si huyó a las Islas Púrpuras, se pueden encontrar fragmentos de la adoración del sol egipcio en los rituales que los reyes Guan usan para venerar a su dios solar."
+    },
+    {
+     "p": "Algunos relatos árabes afirman que en la orilla occidental de Pluvialia hay una gran estatua de un jinete de bronce que apunta su lanza hacia el oeste. Una antigua escritura en su pecho dice, “Nada está más allá”."
+    }
+   ]
+  },
+  {
+   "id": "g-jardin",
+   "n": "El jardín de las Hespérides",
+   "pags": "96-102",
+   "pdf": 96,
+   "bloques": [
+    {
+     "h": "El Jardín de las Hespérides"
+    },
+    {
+     "p": "Los personajes que busquen el Jardín de las Hespérides podrían encontrar inspiración en la breve descripción de Plinio de la isla de Junonia. Plinio dice que contiene un templo tallado en un solo bloque de piedra, y que está lleno de palomas, sagradas para Juno (Hera), por las que la isla recibe su nombre. Los personajes que busquen la isla descubren que sus habitantes se llaman a sí mismos los Ahoare, “Hijos de Atlas”. Atlas fue el padre de Las Hespérides."
+    },
+    {
+     "p": "Los Ahoare son similares a los otros Guan en muchos aspectos, pero tienen relaciones de género inusuales. La propiedad desciende por la línea femenina, y practican la poliandria. Cada mujer toma tres maridos, y es entrenada en la guerra. Los Ahoare todavía tienen reyes, que son los principales intermediarios con el dios sol, pero las mujeres de la isla también adoran a la esposa del dios sol. Estas comunidades tienen un aura feérica. Es más fuerte en las pirámides escalonadas que los Hijos de Atlas usan para sus celebraciones. El sitio más significativo de su religión es un monolito en el reino de Acero, dentro de la caldera de un volcán extinto."
+    },
+    {
+     "p": "El monolito es el siguiente punto de partida en la búsqueda de los personajes. Es la entrada al Jardín de las Hespérides, y la Latitud Cero lo atraviesa. Los reyes de Acero pueden pedir a los personajes que les ayuden en alguna tarea, antes de mostrarles el lugar sagrado de la religión de la isla. Este obstáculo debería implicar una historia menor que resalte los rasgos del escenario de las Islas Púrpuras que los personajes aún no han encontrado."
+    },
+    {
+     "c": "Entrar al Jardín"
+    },
+    {
+     "p": "El monolito sirve como entrada a la regio que esconde el Jardín de las Hespérides. Los personajes pueden entrar en la regio automáticamente, si cuentan con la asistencia de los reyes de Acero. Los magos que intenten medir la ubicación de las estrellas fijas a medianoche, cerca del monolito, son atraídos por el límite de la regio, junto con sus compañeros de viaje. Alternativamente, los personajes pueden entrar en la regio sin ayuda, como se describe en las reglas de ArM5, página 276. La regio tiene un aura mágica de 9. Los personajes no pueden entrar en el Jardín de ninguna manera mientras estén mirando hacia el este."
+    },
+    {
+     "p": "En la lógica interna de la regio, no hay un oeste real más allá del borde del Jardín. El borde occidental del Jardín, dentro de la regio, está limitado por un océano sin fin tan oscuro como la tinta, que agita las estrellas reflejadas. Esta masa de agua, el Mar del Crepúsculo, es una entrada al reino mágico, que se describe con más detalle en Reinos de Poder Mágico. Ptolomeo lo sabía: por eso usó las islas para su Longitud Cero. En un sentido místico, la caldera volcánica es el Polo Oeste."
+    },
+    {
+     "p": "El Jardín de las Hespérides se encuentra en una meseta plana a través del abismo de la caldera. El Jardín está iluminado con un cálido resplandor de puesta de sol que proviene de la casa en la que viven Las Hespérides. Esta es una villa de tres lados, amurallada con oro, que se encuentra en el borde occidental del Jardín. Su patio da al centro del Jardín, en el que crece un bosquecillo de manzanos. Una vasta serpiente yace enroscada en este huerto."
+    },
+    {
+     "p": "Cada manzana contiene un peón de vis Creo. Si un personaje come una de las manzanas, su edad aparente disminuye en diez años. El consumo posterior de las manzanas sigue teniendo efectos cosméticos útiles. Los manzanos dorados de Hera producen más de 60 manzanas por año. Una manzana recogida en el instante perfecto, de la manera perfecta, hace a un mago inmortal, muy parecido a los magos descritos en The Mysteries Revised Edition, página 133. Ladon nunca revela esto a los personajes jugadores: los magos no serán dignos de sus manzanas durante siglos."
+    },
+    {
+     "p": "El Jardín de las Hespérides contiene muchos otros árboles con propiedades extraordinarias. Ladon cree que estos árboles son un legado de la última era de la magia, y que son el germen de la nueva era. Está dispuesto a utilizar juiciosamente sus frutos, o los secretos de su propagación, para empujar la historia por el camino de su elección. En el Jardín hay frutos que pueden otorgar muchas Virtudes, y otros que actúan como objetos mágicos de un solo uso, cubriendo una amplia gama de efectos."
+    },
+    {
+     "c": "Las Tres Hespérides"
+    },
+    {
+     "p": "Las Hespérides son tres ninfas que cuidan el jardín de Hera. Sus nombres son Erytheia (“Rojo”), Héspera (“Noche”), y Asteropê (“Cara de Estrella”). Son muy amigas de Ladón, a pesar de su tarea de evitar que roben las manzanas de Hera, porque encuentran sus historias divertidas."
+    },
+    {
+     "p": "Las Hespérides no desean la adoración y, en la antigüedad, no se preocupaban por los humanos. Los personajes de los jugadores les interesan ahora, porque pueden ser útiles ayudantes. Las Hespérides saben que Hera ha dejado de recoger sus manzanas: los frutos no comidos se han convertido en el huerto que Ladon todavía defiende. Cada Hesperida tiene sus propias ideas sobre lo que le ha ocurrido a su señora, y cuál debería ser la reacción correcta."
+    },
+    {
+     "p": "Cada una de las Hespérides desea abandonar el huerto durante unos años para perseguir estos objetivos. Las Hespérides temen enfrentarse a un castigo sobrenatural si no se cuida el Jardín, y el trabajo requiere de las tres. Los personajes que quieran ayudar a una ninfa a salir necesitan encontrar algún otro personaje sobrenatural dispuesto a asumir el papel de cuidador del Jardín."
+    },
+    {
+     "caja": "Aprositus",
+     "p": [
+      "Ptolomeo llama a la más occidental de las Islas Púrpuras “Aprositus”, que significa “Inaccesible”. La isla es visible, intermitentemente, desde las laderas más altas de Junonia y Ninguaria, y se cree que tiene hasta 100 leguas de largo. Diferentes personas que la han visto afirman que puede estar entre 15 y 90 leguas de distancia. Si un barco se acerca a la isla, desaparece en la niebla."
+     ]
+    },
+    {
+     "p": "La mejor opción sería una de sus hermanas desaparecidas. Aegle (“ Atardecer”) desapareció hace miles de años después de irse para tener un romance con el dios Helios. Los personajes que la busquen podrían empezar en Sicilia, donde Helios tenía una granja en la antigüedad, atendida por sus hijas. Hesperidia (“Crepúsculo”) navegó a través del mar de tinta con el mago tatuado que le dio a Ladon su copia de La Geografía."
+    },
+    {
+     "p": "Las otras Hespérides pueden decir a los personajes que el mago quería medir la anchura del Mar del Crepúsculo. Podría entonces haber usado otra coordenada, midiendo la distancia del mundo mundano, para permitir a los magos entrar en las regiones. Dejó todas sus posesiones mortales en la casa de Las Hespérides antes de navegar. Sus túnicas tienen la marca de la Casa Criamon, y tenía una copia de Los viajes de Fedoso."
+    },
+    {
+     "c": "Ladon"
+    },
+    {
+     "p": "Ladon (“corriente rápida”) es una hidra de 100 cabezas. Tiene una copia de La Geografía de Ptolomeo, traída a la isla por un mago Criamon que buscaba el Verdadero Oeste. Ladon ha pedido a las ninfas que tallen una interesante coordenada ptolemaica en cada uno de los manzanos. Apoyando una cabeza en uno de estos árboles, Ladon puede ver lo que ocurre en el punto nominado. Les informa a las ninfas de eventos divertidos."
+    },
+    {
+     "p": "A Ladon le gustaría recoger coordenadas adicionales, pero no puede salir del Jardín. Está dispuesto a recitar los capítulos teóricos de La Geografía a los personajes, y proporcionarles los datos que faltan sobre la Longitud Cero. Entonces podrá intercambiar vis, información o las coordenadas de la lista de Ptolomeo por coordenadas nuevas que los magos descubran. Ladón no permite a los personajes tomar las manzanas de Hera, pero sí permite que se coseche vis de otros árboles del Jardín."
+    },
+    {
+     "caja": "Las Hespérides",
+     "p": [
+      "Características: Int +1, Per +2, Pre +3, Com +1, Fue 0, Vit +2, Des +2, Rap +2",
+      "Rasgos de personalidad: Varían, según la descripción que se da a continuación.",
+      "Combate: Las Hespérides se abstienen del combate, ya que Ladon es mucho más poderoso que ellas. Pueden apoyarle con lanzamiento de proyectiles. Las Hespérides usan versiones de las armas Guan, y las envenenan con venenos de hierbas únicas en el jardín.",
+      "Sierra del árbol de Asteropê: Ini +1, Ataq +6, Def +4, Daño +5* Las Rocas de Asteropé: Ini 0, Ataq +6, Def +5, Daño +3* Las jabalinas de Erytheia: Ini 0, Ataq +8, Def +6, Daño +3** Palo de duelo largo de Erytheia: Ini +3, Ataq +9, Def +7, Daño +5** El arco corto de Hespra: Ini +2, Ataq +10, Def +6, Daño +8*** Tabona de Hespra: Ini 0, Ataq +5, Def +4, Daño +1*** * Una sierra para árboles se utiliza para cortar las ramas mientras se poda.",
+      "Tiene una hoja de listón, con un borde de vidrio de obsidiana, montado en ángulo recto en un poste de cuatro pies de largo. Blandirla en combate requiere la habilidad de Arma Grande. Los dientes de la sierra de Asterope cortan las ramas con una capa de brea caliente. Este poder tiene una penetración de +1 (Ignem), y causa un nivel de herida extra por cada herida. Sin embargo, esto sella y cauteriza las heridas, lo que evita que se infecten si su portador sobrevive a la batalla. Las afiladas rocas de Asteropê se usaban para ahuyentar a los pájaros del Jardín antes de que llegara Ladon.",
+      "En cualquier golpe con éxito, dejan inconsciente a cualquier pájaro (Penetración 25, Animal), un poder que afecta a los magos de Bjornaer con Bestia Interior de pájaro , incluso en forma humana.",
+      "** Estos están cubiertos con un pegajoso veneno de hierbas que hace que los personajes heridos se duerman, pasado un asalto, si fallan una tirada de Vitalidad contra un Factor de Dificultad de 12.",
+      "*** Estos están cubiertos con un veneno de hierbas pegajoso que causa una herida grave con cada golpe con éxito, a menos que el personaje supere una tirada de Vitalidad contra un Factor de Dificultad de 9.",
+      "Aguante: +2 Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente",
+      "Penalizaciones por heridas: -1 (1-5),",
+      "-3 (6- 10), -5 (11-15), Incapacitada (16-20)",
+      "Poderes:",
+      "Brillante, 1 punto, Ini +5, Imaginem:",
+      "Cada Hespéride tiene un poder que causa ceguera. Erytheia hace que todo -incluyendo los globos oculares de la víctima- brillen con una luz de rubí para que las formas ya no sean discernibles. Héspera drena toda la luz, excepto un único e inútil punto, del campo de visión de su objetivo. Asteropê llena la vista de su víctima con destellos y chispas. Encarna la noche que viene, 0 puntos, Ini +0, Imaginem: Las Hespérides son aspectos de las criaturas daimónicas, que se describen con más detalle en The Mysteries Revised Edition.",
+      "Pueden ver perfectamente bien en la oscuridad, y pueden navegar perfectamente por las estrellas. Pueden deshacerse de sus cuerpos mortales, que se desmoronan en polvo, y crear otros nuevos cuando sus estrellas se elevan.",
+      "Heraldos de la noche, 0 puntos, +5, Animal:",
+      "Las Hespérides son los heraldos de la noche, y pueden comandar criaturas que forman parte del dominio de la noche.",
+      "Herramientas de invocación, 0 puntos, +0, Terram: Como guardianas del jardín, estas ninfas tienen el poder de invocar las herramientas necesarias, incluyendo sus armas.",
+      "Vis: 6 peones de vis Imaginem cada una, en sus caras.",
+      "Apariencia: Las tres hermanas tienen un fuerte parecido familiar. Cada una de ellas es alta y bella. Tienen ojos marrones y conmovedores.",
+      "Asteropê, pecosa y con pelo rubio miel, personifica el cielo iluminado por las estrellas. Permanece leal a su señora. Nunca ha dejado el Jardín, así que sus habilidades marciales son las más pobres de las tres hermanas. Asteropê desea rescatar a Hera de cualquier trampa en la que haya caído. No tiene idea de cómo hacerlo, pero le gustaría empezar buscando pistas en las ciudades del este griego. El Dominio aparece como un duro y espantoso golpe para ella. Incapaz de buscar pistas por sí misma, y débil en el combate, necesita aliados.",
+      "Erytheia, bronceada y con el pelo rojo-dorado, encarna la puesta de sol. Parece mayor que sus hermanas, y es la más cercana a la humanidad. Tenía un amante mortal y un hijo. El tiempo que pasó con su marido le permitió a Erytheia aprender el uso del bastón de pastor, como arma y medio de salto. Erytheia cree que los olímpicos la abandonaron. Está resentida por su servidumbre desde que Hera la obligó a cuidar el Jardín en lugar de criar a su hijo. Le gustaría convertirse en un poder feérico y usurpar el culto que Juno disfruta en la isla. No entiende el proceso de transformación, así que le gustaría consultar a los magos Merinita, y a los poderes de Arcadia.",
+      "Héspera, pálida y de pelo blanco, encarna la estrella de la noche. Ella sirvió de buena gana a los olímpicos, y su pertenencia ocasional al séquito de Diana la ha vuelto hábil con un arco. A pesar de su anterior lealtad, Héspera cree que el tiempo de los olímpicos ha terminado, y que los titanes que encarcelaron deberían ser liberados. El titán por el que está más preocupada es su padre, Atlas. Los personajes con conocimientos básicos de mitología clásica saben que él sostiene el cielo, así que liberarlo puede tener consecuencias apocalípticas. Sin embargo, como Atlas fue general durante la guerra de los dioses, sabe cómo entrar en la base de los titanes en el Monte Ortys. Esta es una regio que la Orden aún no ha localizado, y Héspera puede sugerir esto como una tentación para que los magos lo encuentren."
+     ]
+    },
+    {
+     "h": "Serpientes-dríadas"
+    },
+    {
+     "p": "Heracles disparó a Ladon con flechas envenenadas hace mucho tiempo, y la sangre de Ladon creó los árboles dragón de las islas. Los árboles dragón sangran savia roja si se cortan, que los Guan usan como medicina y tinte. Los árboles más viejos son hijos de Ladón, y tienen espíritus que toman la forma de vastas serpientes. Ladon puede crear más árboles dragón permitiendo que su sangre caiga sobre la tierra. Si desarrolla una estrecha alianza con un grupo de magos, puede darles algo de su sangre, para que puedan hacer crecer un árbol dragón en su Alianza de origen."
+    },
+    {
+     "p": "Un árbol dragón crece en un solo tallo vertical durante la primera década, luego se ramifica cada vez que florece. En los árboles que crecen directamente de la sangre de Ladón, una serpiente-dríada emerge en la primera floración. Esta es una serpiente inteligente, con un Poder Mágico de 5, que sufre en simpatía con su árbol. El árbol del dragón florece una vez al año durante 100 años."
+    },
+    {
+     "p": "La serpiente crece con la siguiente progresión:"
+    },
+    {
+     "l": [
+      "En cada floración, la serpiente gana una cabeza extra.",
+      "Por cada cinco cabezas, la criatura gana un punto de Poder y Aguante.",
+      "Por cada diez cabezas, gana un punto de Tamaño, su modificador de Daño aumenta en 2, y gana un punto de Fuerza en su cuerpo, hasta",
+      "",
+      "",
+      "",
+      "un máximo de +6. También gana un punto de Confianza, hasta un máximo de 3. Por cada 20 cabezas, gana un punto de Fuerza en sus cabezas. Por cada 30 cabezas, gana un punto de Inteligencia, Percepción, Destreza y Vitalidad. Un poco antes de que esto ocurra, la serpiente se atiborra de animales mágicos y luego hiberna bajo su árbol durante un mes, antes de mudar su piel. En la 60ª cabeza, la serpiente-dríada obtiene el poder de Ver de Ladón. Todas las serpientes-driadas también desarrollan habilidades únicas además de las que se enumeran aquí, que se basan en el microclima mágico de su árbol."
+     ]
+    },
+    {
+     "c": "¿Cuán Profunda es la Estrategia de Ladon?"
+    },
+    {
+     "p": "La historia de Ladon -que quiere que los magos encuentren nuevas coordenadas para comerciar con él- puede ser cierta, pero no explica una extraña historia del comienzo de la Orden. Trianoma, buscando inspiración después de no interesar a varios magos en su nueva orden, viajó al fin del mundo. Sus diarios y la historia de su linaje en la Casa Bonisagus dicen que “conoció a un dragón en el Jardín de las Hespérides, más allá de Etiopía”, quien le aconsejó que buscara un mago en particular, en los Alpes. Este era Bonisagus."
+    },
+    {
+     "p": "La historia plantea muchas preguntas:"
+    },
+    {
+     "l": [
+      "",
+      "",
+      "¿El dragón era Ladon? ¿Sabe Ladon dónde está la Cueva de Bonisagus? ¿Por qué ayudó a Trianoma a fundar su Orden? ¿Por qué el Jardín está al oeste, cuando Etiopía está al sur? ¿Trianoma estaba tratando de esconder a Ladon? ¿Hay dos jardines y dos Ladones? Los Daimons pueden generar múltiples copias de sí mismos, llamadas Aspectos, que tienen recuerdos separados. Si los hay, los Ladones querrían intercambiar recuerdos."
+     ]
+    },
+    {
+     "caja": "Ladon",
+     "p": [
+      "Poder Mágico: 45 (Animal)",
+      "Características: Int +6, Per +6, Pre +3, Com +3, Fue +3 (cabezas) +6 (cuerpo principal), Vit +4, Des +6, Rap +4",
+      "Tamaño: 8 Puntuación de confianza: 3 (12) Rasgos de personalidad: Inquisitivo",
+      "+5, Leal a Hera +5, Escurridizo +3, Aburrido +1, Vanidoso +1 Reputación: Muerto (Estudiantes de los Clásicos) +5, Vigilante (Estudiantes de los Clásicos) +3",
+      "Combate:",
+      "Hasta 100 mordiscos: Ini +6, Ataq +20, Def +15*, Daño +10** Constricción: Ini n/a, Ataq n/a, Def +15*, Daño +15*** Escupir sangre: Ini +6, Ataq +12, Def 0, Daño n/a† Pisotear y Constricción: Ini +3, Ataq +10, Def +15, Daño +20‡ tima, inmovilizándola. Cuando esto ocurre, la víctima no puede atacar con armas de cuerpo a cuerpo, y Ladon automáticamente hace daño en cada asalto sucesivo, sin requerir una tirada de Ataque o Defensa. La víctima aún puede absorber el daño. Al final de cada asalto, incluyendo el asalto en el que Ladon elige no hacer daño, el personaje puede intentar liberarse con una tirada de Fuerza enfrentada. Para ello, tira Fuerza + un dado de estrés, y lo compara con la Fuerza de Ladon + un dado de estrés. El éxito indica que el personaje se libera, y puede atacar normalmente en el siguiente asalto. Por cada personaje que le ayude a liberarse, el personaje puede sumar +1 a su tirada de Fuerza, pero los asistentes no pueden atacar a Ladon en el asalto en el que lo hacen. Un res). Rara vez elige usar esto para su ventaja, pero si se le presiona puede morder una de sus lenguas y escupir chorros de su sangre envenenada a sus atacantes. Esto tiene un alcance de solo cinco pasos, y solo puede dañar a un individuo por cabeza a la vez. Si Ladon se muerde la lengua para obtener la sangre, recibe una herida antes de que una cabeza utilice este poder por primera vez. Por cada herida grave que reciba, Ladon puede lamer la sangre del corte en un asalto, y escupirla en el siguiente, sin que se produzca ninguna otra herida. Las Hespérides saben que la sangre de Ladon causa llagas, y sumergen las armas en ella si lo consideran necesario. Las llagas no afectan a los resultados del combate; para más información, ver la entrada de la vis más abajo.",
+      "‡ Ladon prefiere no utilizar su ataque * +6 a Defensa contra los ataques de presa ** Ladon puede infligir daño como grupo entrenado sin la ayuda de otras criaturas. Es capaz de atacar a una persona con hasta 12 cabezas a la vez. Cuando actúa como si fuera un grupo, Ladon tiene una habilidad de Pelea de 9 y actúa como si el líder de su grupo tuviera una habilidad de Liderazgo de 12. Esto refleja la manera perfecta en que sus cabezas cooperan *** Si Ladon hace un ataque de mordispersonaje incapaz de liberarse durante 30 segundos (seis asaltos de combate) debe hacer tiradas de carencia, como se describe en ArM5, página 265. Alternativamente, Ladon puede dejar libre la cabeza de su víctima mientras la constriñe, y puede elegir no dañar a sus cautivos. Esto le permite conversar con su presa, o forzarlos a que lo escuchen. También puede intentar morder la cabeza de un oponente constreñido, pero solo puede usar una cabeza para intentarlo en cada asalto. de pisoteo y constricción, pero los personajes que decidan atacar sus signos vitales pueden provocarle. Si su ataque de pisoteo tiene éxito en el primer asalto, no hace daño, pero enrolla su gruesa cola alrededor de su enemigo. Automáticamente hace daño de constricción en los asaltos subsiguientes. Los personajes pueden intentar liberarse, como en el caso anterior, pero lo tienen mucho más difícil, debido a la fuerza aplastante del cuerpo de Ladon.",
+      "† Ladón no es venenoso, pero su sangre co con éxito, puede elegir no hacer daño, sino enrollarse sobre una vícpuede causar llagas en la piel (cánce-Aguante: +25 Niveles de fatiga: OK, 0/0/0/0/0, –1, –3, –5, inconsciente",
+      "Penalizaciones por heridas: –1 (1–13),",
+      "–3 (14– 26), –5 (27–39), Incapacitado (40–52) Habilidades: una amplia variedad, obtenida a través de la Exposición, mediante el uso de coordenadas ptolemaicas para espiar a las personas. Tiene muchos Lores de 9.",
+      "Poderes:",
+      "Incansable, 0 puntos, Iniciativa 0, Animal: Las cabezas de Ladon duermen en por turnos, así que siempre está consciente. Si le lanzan un hechizo, o pierde un nivel de fatiga que pudiese causarle inconsciencia, Ladon envía a dormir a una de sus 100 cabezas. Esto también altera sus niveles de fatiga y se anota en las estadístitiva muchos idiomas. Esto incluye lenguajes místicos, lo que le permite hablar con árboles, piedras y otras cosas que por lo general son mudas.",
+      "No incluye Adámico, descrito en el Capítulo 1: El lenguaje de Adán. Ver, 0 puntos, Init 0, Mentem; Ladon tiene la capacidad de ser plenamente consciente de los detalles que rodean su entorno y de hacer inferencias a partir de esas observaciones. Esto le permite realizar un perfil bastante aproximado sobre las personas. Puede ver en la oscuridad y es capaz de ver criaturas invisibles.",
+      "Puede ver lugares vinculados a Conexiones Arcanas. Combinar este poder con Las Coordenadas de Ptolomeo le permite observar multitud de lugares interesantes.",
+      "Vis: 9 peones de Creo vis en su sangre.",
+      "Los personajes que tocan la sangre Inteligencia + Medicina contra un Factor de dificultad de 12, y puede ser eliminado con una tirada de Destreza + Quirurgía contra un Factor de dificultad de 6, lo que provoca una Herida leve. Si no se trata, el personaje desarrolla síntomas de desgaste después de un año y muere después de otros seis meses a no ser que se realice una cura mágica. Los magos que realizan rituales de longevidad usando la vis de Ladon desarrollan síntomas de desgaste de inmediato y mueren en seis meses, a menos que se le realice una curación mágica. En este caso, la sangre está tan fuertemente vinculada a la vida del personaje que sus propiedades generadoras de cáncer ignoran la Resistencia mágica. Si la sangre de Ladon se derrama por el suelo, crece un Drago (árbol).",
+      "Aspecto: cas de fatiga descritas más arriba. Regenerar, 10 puntos, Iniciativa 0, Animal: Ladon puede mudar su piel al atardecer para renovar su fuerza.",
+      "Este proceso lleva una hora, pero lo cura de todas las heridas y disipa todos los efectos perniciosos por encantamientos lanzados sobre él. Si su cuerpo muere, puede crear uno nuevo cuando su constelación, Draco, se eleva en la esfera celestial. Para obtener más información, consulte el Apéndice C: Daimons, en The Mysteries Revised Edition. Hablar muchos idiomas, 0 puntos, Init 0, Mentem: Ladon habla de forma nade Ladon con las manos desnudas, desarrollan cánceres de piel virulentos. Este efecto tiene una Penetración de 20, y se basa en la generación aleatoria de vida, por lo que la resistencia la proporciona cualquier Forma que encaje con el tipo de cuerpo del objetivo. Un personaje al que le extirpan el cáncer mientras éste sigue siendo pequeño puede sobrevivir. Esto requiere que un personaje note un bulto de forma extraña, un lunar indoloro, el cual se puede desarrollar años después de la batalla. Si lo examina otro personaje, tiene que hacer una tirada de Ladon es una hidra de 100 cabezas, con escamas de una amplia variedad de matices otoñales. Sus cabezas, individualmente, son lo suficientemente grandes como para tragarse a un humano inconsciente. A veces finge que una de sus cabezas es la cabeza dominante, que sus cabezas tienen personalidades que discuten entre ellas o que una cabeza en particular puede realizar terribles ataques mágicos. Todo esto son tretas."
+     ]
+    },
+    {
+     "c": "Una Sugerencia"
+    },
+    {
+     "p": "Cuando Atlántida se hundió, 100 miembros de su casta selecta reunieron todo el poder que pudieron y crearon un jardín. Dentro de sus tejidos vivos almacenaron los secretos de muchas de sus ciencias místicas. Esperaban que un atlante sobreviviera y usara el jardín para fundar una nueva civilización, pero sabían que ellos mismos no lo harían."
+    },
+    {
+     "p": "Cuando el cataclismo hizo añicos la Atlántida, las terribles corrientes entre las nuevas islas engendraron un enorme ser elemental. Los 100, en los últimos momentos de sus vidas, lo ataron como protector de sus tesoros místicos. El elemental tomó su forma de su ritual -100 cabezas atadas a un solo corazóny se convirtió en la hidra Ladon, guardián de las islas. Entró al servicio de los olímpicos después de la Titanomaquia: una guerra cataclísmica de usurpación escenificada contra las encarnaciones primordiales de la magia por los seres feéricos."
+    },
+    {
+     "p": "A Ladon no se le ha permitido descansar o simplemente quedarse dormido, durante al menos 5.000 años. Para ser libre necesita encontrar otro guardián. No existe tal criatura ahora; él fue el último de su era. Ladon necesita a la Orden porque los humanos pueden eventualmente vivir para siempre y saborear el legado final de la Era Atlante."
+    },
+    {
+     "p": "No confía en el éxito continuo de la Orden. El Dominio es demasiado fuerte para que los magos dispersos, trabajando en sus propios asuntos, lo domestiquen. Las Islas Púrpuras, y sus hechicerías, modelan el mundo que Ladon desea crear. Al mejorar la capacidad de la Orden para explorar, comunicarse y viajar, Ladon espera crear un colegio global de magos, capaz de capear la tormenta que predice."
+    },
+    {
+     "caja": "Puntuaciones de base de una Serpiente-dríada",
+     "p": [
+      "Características: Int +2, Per +2, Pre +1, Com +1, Fue -2, Vit 0, Des +2, Rap +3",
+      "Tamaño: -4 Puntuación de confianza: 1 Virtudes y defectos: Reflejos rápidos, pero esto se pierde una vez que la serpiente desarrolla el Poder Ver.",
+      "Rasgos de personalidad: Varía, pero generalmente Inquisitivo +1 Reputación: Venenosa 4 (aunque sea falsa)",
+      "Combate:",
+      "Mordisco: Ini +3, Ataq +8, Def +7*, Daño -7 Constricción: Ini n/a, Ataq n/a, Def +7*, Daño -7 * +6 a Defensa contra los ataques de",
+      "Penalizaciones por heridas: -1 (1), -3",
+      "(2), -5 (3), Incapacitado (4)",
+      "Habilidades: Atención 2 (presa), Pelea 2 ( mordisco), Cazar 4 (roedores), Sigilo 4 (acecho de presa), Supervivencia 3 (áreas de pasto)",
+      "Poderes:",
+      "Efectivamente Incansable, 0 puntos, Ini 0, Animal: Después de que la serpiente tenga cinco o más cabezas, aprende a descansarlas en secuencia. Si es golpeada por un hechizo, o al perder el nivel de fatiga que le causaría la inconsciencia, la serpiente envía una de sus cabezas a dormir.",
+      "Regenerar, 0 puntos, Ini 0, Animal: Si la serpiente es destruida, es regenerada por su árbol en lugar de florecer una de estas criaturas ataca, compara su ventaja de ataque con la protección de la armadura de la víctima (no su aguante). Si la ventaja de la serpiente es mayor, la víctima sufre los efectos del veneno de la víbora como se indica en la Tabla de Venenos de ArM5, página 265, independientemente de si el mordisco inflige una herida real. El Director de Juego puede ajustar la protección efectiva de la víctima para Circunstancias especiales; por ejemplo, las botas altas pueden ofrecer una protección efectiva +3 contra el ataque especial de la serpiente aunque no protegen contra los ataques normales.",
+      "Vis: presa ** Ver las estadísticas de Ladon para una descripción de los ataques de constricción.",
+      "Aguante: 0 Niveles de fatiga: OK, -1, -3, -5, Inconsciente en la primavera siguiente. Si el árbol muere, sin embargo, esto mata a la serpiente instantáneamente. Mordisco venenoso, 0 puntos, Ini 0, Animal: Algunos de los descendientes de Ladon son venenosos. Cuando 1 peón de Herbam, por cada 5 Puntos de Poder, en el árbol. Los árboles dragón pueden ser técnicamente cosechados para obtener vis, pero sus serpientes odian ese tipo de cosas."
+     ]
+    }
+   ]
+  }
+ ]
+}

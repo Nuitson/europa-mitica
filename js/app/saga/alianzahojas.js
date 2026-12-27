@@ -15,7 +15,7 @@ import { CASAS, S, SEASONS } from './state.js';
 import { auraCtx as sagaAura, ctxId, DS, esAjena, fichaCruda } from './alianzactx.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { calc, canWrite, curSeason, entriesOf, esMagico, guessCat, habLevel, newId, numv, pjCar, skey, sname, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt } from './rules.js';
+import { calc, canWrite, curSeason, entriesOf, esMagico, guessCat, habLevel, newId, numv, pjCar, puede, skey, sname, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt } from './rules.js';
 import { contabilidad, extrasEstudio, lsd, openTesEditor, plataCreada, tesMiniTable, writeEstado } from './seasons.js';
 import { labCalc, labData } from './laboratory.js';
 import { auraPendiente, openCalculoAura } from './aura.js';
@@ -25,6 +25,7 @@ import { retratoDe } from './imagenes.js';
 import { auraVis } from './auravis.js';
 import { EMERGENCIA_TXT, ENUMERUS_TXT, FUENTES_INTRO, MAGIA_AHORRO_TXT, NIVEL_BAJO_TXT, FUENTES_LIBRO, IDEAS_RIQUEZA, INFLACION_TXT, PLATA_TXT, MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
 import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, ptsSuceso, vistaPuntuacion, vistaSucesos } from './lealtad.js';
+import { anotaTirada } from './registrotiradas.js';
 
 /* ---------- the inhabitants */
 // [key, name, kind for the points table]
@@ -758,7 +759,7 @@ function viewFinanzas(content, f, vt, guarda) {
   if (modo === 'ninguna') {
     content.appendChild(R.stats({ items: [{ l: 'Tesorería', v: libras(saldo0), s: unidad('libras') }] }));
     content.appendChild(h('p', { class: 'note', text: 'Sin contabilidad: no se calculan ingresos ni gastos. Cuando el narrador decida que hay un excedente o un déficit, se apunta como un movimiento de tesorería.' }));
-    if (canWrite()) { const [ca, ce] = curSeason(); content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Apuntar un excedente o un déficit'))); }
+    if (puede('tesoreria')) { const [ca, ce] = curSeason(); content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Apuntar un excedente o un déficit'))); }
     return;
   }
   const c = calcFin(f, calcHab(f), vt), saldo = saldo0;
@@ -834,7 +835,7 @@ function cuentasDelAnio(content, c) {
   const [ca] = curSeason();
   const L = Object.keys(DS().tes).map(id => Object.assign({ _id: id }, DS().tes[id])).filter(m => Number(m.anio) === ca).sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
   content.appendChild(h('h3', { text: 'Cuentas de ' + ca }));
-  if (canWrite()) { const [, ce] = curSeason(); content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Apuntar un gasto o un ingreso'))); }
+  if (puede('tesoreria')) { const [, ce] = curSeason(); content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Apuntar un gasto o un ingreso'))); }
   if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'Nada apuntado este año. Cada gasto e ingreso va con su categoría, en libras, chelines y peniques.' })); return; }
   const previsto = new Map(c.gastos.map(g => [g[0], g[3]]));
   const porCat = new Map();
@@ -894,8 +895,8 @@ function viewTesoreria(content, f, can, guarda, unida) {
     content.appendChild(grid(['Movimiento', 'Libras', 'Año', 'Saldo'], L.map(m => [m.concepto || '', libras(m.libras), String(m.anio || ''), libras(m.saldo)])));
     return;
   }
-  content.appendChild(h('div', { class: 'actions' }, [canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Añadir movimiento de tesorería') : null,
-    canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./seasons.js').then(m => m.openVisPlata(ca, ce)) }, 'Vender o comprar vis por plata') : null,
+  content.appendChild(h('div', { class: 'actions' }, [puede('tesoreria') ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Añadir movimiento de tesorería') : null,
+    puede('vis') && puede('tesoreria') ? h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./seasons.js').then(m => m.openVisPlata(ca, ce)) }, 'Vender o comprar vis por plata') : null,
     h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./precios.js').then(m => m.openPrecios()) }, 'Lista de precios')]));
   const pc = plataCreada(ca);
   if (pc.plata) content.appendChild(h('p', { class: 'note' + (pc.plata > pc.tope ? ' warn' : ''), title: PLATA_TXT, text: 'Plata creada con magia en ' + ca + ': ' + num(pc.plata) + ' libras, de ' + pc.tope + ' que permiten los Tribunales (2 por magus, ' + pc.magi + (pc.magi === 1 ? ' magus' : ' magi') + ').' + (pc.plata > pc.tope ? ' Se pasa: puede llamar la atención de los Boinas Rojas y los Quaesitores («Alianzas», pág. 78).' : '') }));
@@ -1219,6 +1220,7 @@ function openModIngresos(f, guarda) {
       h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
         const { estres } = await import('./combate.js');
         const d = estres(1), z = modPorDado(d.v, d.pifia);
+        anotaTirada({ n: 'Ingresos: ' + r.x.n, d: d, total: d.pifia ? 0 : d.v });
         r.k = z[0]; r.tirada = 'Tirada: ' + d.txt + ' → ' + z[1]; draw();
       } }, 'Tirar el dado de estrés')]),
       h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: r.solo ? true : null, onchange: ev => { r.solo = ev.target.checked; draw(); } }), h('span', { text: 'Solo este año (una cosecha abundante, una plaga de langostas…)' })])]);

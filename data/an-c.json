@@ -1,0 +1,511 @@
+{
+ "fuente": "«Magia Antigua» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "c-defixio",
+   "n": "Magia Defixio",
+   "pags": "41-42",
+   "pdf": 41,
+   "bloques": [
+    {
+     "h": "Magia Defixio"
+    },
+    {
+     "p": "En el mundo antiguo existían cultos de hechiceros que practicaban una forma de magia que les permitía usar hechizos sobre objetivos sin necesidad de una Conexión Arcana. El investigador debe ahondar en los secretos de las antiguas tradiciones y descubrir las reliquias de los cultos que practicaban la Magia Defixio para entenderla. Aunque la mayoría de usuarios de la Magia Defixio eran cultistas dedicados a los dioses del inframundo -Hécate, Plutón y Proserpina- , los seguidores de Ceres y Minerva también practicaban el arte. Estos cultos perdieron gran parte de su prominencia en el siglo II, pero aún se pueden descubrir los restos de su magia."
+    },
+    {
+     "p": "Los cultistas que practicaban Magia Defixio podían usarla para coaccionar a los espíritus, invocar maldiciones o usar esos espíritus como conductos a través de los cuales podían canalizar su propia magia para afectar a una víctima. Para realizar esta magia los cultistas crearon las defixiones (singular: defixio), que son pequeños objetos mágicos que nombran o describen al objetivo, los efectos y los acontecimientos que provocan la maldición. La Magia Defixio podía usarse para afectar a cualquiera a quien el cultista pudiera nombrar y permitía dejar en suspenso un efecto hasta que se diera un evento específico."
+    },
+    {
+     "p": "Los aspectos únicos de la Magia Defixio pueden incorporarse a la teoría Hermética como una nueva Duración o Alcance. Un mago que conozca esta tradición gana la habilidad de hacer lo que es imposible para todos los demás magos Herméticos: lanzar hechizos sobre objetivos que el mago no ha percibido y para los cuales no tiene una Conexión Arcana. Aprender esta habilidad también podría permitir al mago corregir algo que generalmente se cree que es un defecto en la teoría de Bonisagus."
+    },
+    {
+     "h": "Cómo aprender la Magia Defixio"
+    },
+    {
+     "p": "Aunque la práctica de utilizar defixiones es en gran medida desconocida en la Europa medieval, hay varias fuentes disponibles para los magos, que describen la práctica con diversos niveles de detalle. Varios autores griegos y romanos antiguos describen la práctica del uso de defixiones en sus escritos. Plinio el Viejo describe el temor común a las defixiones en su capítulo sobre la magia en su Historia Natural. Platón también hace referencia al uso de defixiones por parte de los hechiceros tanto en Las Leyes como en La República. De la misma manera, Tácito describe una maldición impuesta sobre Germánico y el proceso para descubrir y destruir la defixio y liberarlo en los Anales. Un mago astuto, que supere una tirada de Inteligencia + Teoría Mágica contra un Factor de Dificultad de 9, reconocerá que los efectos de las defixiones mencionadas por los antiguos autores violan un límite Hermético al no requerir una Conexión Arcana."
+    },
+    {
+     "p": "Las referencias en los trabajos de los autores antiguos podrían llevar a un mago a buscar menciones similares en los escritos de los Fundadores. Las defixiones todavía se usaban en algunas áreas hasta el siglo VII, y los Fundadores romanos tenían al menos una cierta familiaridad con su práctica. Por supuesto, debido a que muchos de sus seguidores eran miembros del culto de Hades, Tremere fue el Fundador que más probablemente estaba familiarizado con la práctica."
+    },
+    {
+     "p": "Otra forma de presentar a los investigadores la Magia Defixio sería que un personaje descubriera una defixio. Si la saga se encuentra en un área anteriormente bajo control romano, una excavación en la Alianza podría descubrir una antigua tumba romana. Del mismo modo, el descubrimiento de una cueva o pozo que sirvió como antiguo santuario u oráculo de un dios romano podría permitir encontrar defixiones que incitaran al mago a investigar la tradición."
+    },
+    {
+     "h": "Cómo investigar la Magia Defixio"
+    },
+    {
+     "p": "Para comprender plenamente la Magia Defixio, el investigador debe descubrir y entender los secretos de cada una de las cinco especialidades que componen el conjunto de esta magia. Obtener la Aprehensión para cada culto otorga la capacidad de inventar hechizos que utilicen la combinación específica de Arte y Forma de ese culto (ver el inserto Conocimiento Defixio). Antes de inventar un hechizo, el mago debe investigar en el laboratorio una defixio y una fórmula para ese culto. Si investiga una defixio y una fórmula del mismo culto simultáneamente, añadirá +3 a su tirada de Aprehensión."
+    },
+    {
+     "p": "Una defixio que ha liberado su magia es inútil para fines de investigación. Cada defixio o fórmula solo puede estudiarse una vez. Un mago no tiene por qué conocer el culto específico que ha creado una defixio. Un hechizo de Intellego Vim (nivel base 4) revela los siguientes detalles sobre una defixio “activa”: el hechizo o Habilidad Sobrenatural canalizada, el nivel del efecto, la especialidad del culto del creador, el objetivo y la condición desencadenante de la defixio."
+    },
+    {
+     "caja": "La virtud Plomero",
+     "p": [
+      "Algunos miembros de la Casa Tremere poseen la Virtud Plomero, que proviene de la tradición de la Magia Defixio (ver Las Casas de Hermes: Castas, página 150). La Casa Tremere obtuvo acceso a esta virtud de una de las siguientes fuentes: Tremere pudo haberla aprendido de su maestra, Guorna la Fétida, líder de los restos del culto de Plutón, por ser ella una practicante, o tener como fuente alternativa a los necromantes de Dacia que acompañaron a Tremere al Primer Tribunal. Dado que la Virtud Plomero no está extendida entre los seguidores de Tremere y que sus practicantes usan la terminología griega para las defixiones, es más probable que la Virtud se derive de los adoradores orientales de Hades. Sin embargo, independientemente de la fuente de la Virtud, los magos Tremere familiarizados con la historia de su Casa son una fuente potencial de información para la investigación de esta antigua tradición. Poseer la Virtud Plomero no impide ni ayuda en la integración de la Magia Defixio, pero puede proporcionar al investigador acceso a fuentes adicionales de estudio."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-integrar",
+   "n": "Integrar la Defixio",
+   "pags": "42-47",
+   "pdf": 42,
+   "bloques": [
+    {
+     "h": "Cómo integrar la Magia Defixio"
+    },
+    {
+     "p": "Una vez que el mago ha obtenido Aprehensión, debe inventar un hechizo mediante experimentación que utilice la Técnica y la Forma apropiada para ese culto. Tanto la Duración Evento como el Alcance Ilimitado (ver más abajo) requieren Rituales, por ello cualquier hechizo que se invente para lograr un Avance debe ser también un Ritual. Los hechizos que el mago inventa no pueden utilizar la Duración Evento o el Alcance Ilimitado hasta que logre el Avance. El último hechizo inventado que alcance el total de Avance incorpora el Alcance o la Duración apropiada, pero antes de alcanzarlo los hechizos son ligeramente defectuosos, ya que no incorporan el Avance que el mago busca."
+    },
+    {
+     "p": "Los hechizos que el mago inventa para el Alcance Ilimitado antes de lograr el Avance requieren una Conexión Arcana, pero agregan +6 a la magnitud del hechizo en lugar de +4. Un hechizo inventado para el Avance de Duración Evento requiere que el mago invente dos hechizos: un hechizo de Vestir el hechizo y el hechizo activado por este . Los dos hechizos están permanentemente unidos y no pueden lanzarse individualmente, a menos que se reinventen de forma independiente."
+    },
+    {
+     "p": "Después de que el mago logre inventar un hechizo, ganará Puntos de Avance iguales a la magnitud del hechizo. Si el mago inventa un hechizo que intenta integrar tanto la Duración Evento como el Alcance Ilimitado, debe asignar los Puntos de Avance de ese hechizo entre las dos investigaciones."
+    },
+    {
+     "p": "El investigador debe entender la magia de los cinco cultos para integrar completamente los componentes de la Magia Defixio. Debe lograr un Avance Menor (30 Puntos de Avance) para la Duración Evento y un Avance Hermético (60 Puntos de Avance) para el Alcance Ilimitado. El Director de Juego no debe permitir que los Puntos de Avance de un solo culto supongan más de una quinta parte del total de puntos necesarios para completar cualquiera de los dos Avances."
+    },
+    {
+     "h": "Nueva Duración: Evento"
+    },
+    {
+     "p": "Esta Duración solo está disponible para hechizos Rituales. Cuando se lanza el hechizo Ritual, este se mantiene en suspenso hasta que se produce una condición específica. Las circunstancias necesarias para activar el hechizo deben ser descritas con detalle cuando se lanza el Ritual. Un hechizo con Duración Evento puede mantenerse suspendido a perpetuidad, si el criterio específico nunca se cumple. Ningún hechizo que requiera apuntar para afectar a su objetivo puede usar la Duración Evento. A diferencia del Conocimiento Defixio, que se limita a combinaciones específicas de Artes, un hechizo con Duración Evento puede tener cualquier combinación."
+    },
+    {
+     "p": "Cualquier hechizo que use la Duración Evento debe tener un requisito de Intellego. Si la condición desencadenante depende de la identificación de alguna persona, lugar o cosa, también será necesaria la Forma apropiada como requisito. Si la persona que activaría la condición de Evento está protegida por una Resistencia mágica, el hechizo debe penetrar para que el evento sea activado, o de lo contrario no sucede nada. Si un incidente que activaría la condición ocurriese dentro de un Aegis de la Alianza, el hechizo debe penetrar el Aegis o ser lanzado por un miembro de la Alianza para que tenga efecto. Si se realiza una nueva ceremonia de Aegis antes de que se cumpla la condición, el hechizo debe penetrar en el nuevo Aegis."
+    },
+    {
+     "p": "El evento desencadenante debe ocurrir dentro del Alcance del hechizo para ser detectado. El Alcance se mide desde el punto donde se lanzó el hechizo, así que Alcance Toque significa que el evento desencadenante debe ocurrir en ese punto. Un hechizo con Duración Evento y Alcance Voz se activa si el evento Conocimiento Defixio es una Virtud sobrenatural mayor que otorga la Habilidad Conocimiento Defixio, la cual permite a un personaje realizar los rituales necesarios para crear una defixio. Se presenta solo con fines ilustrativos. Por lo general los Magos son incapaces de adquirir la Virtud o aprender la Habilidad; la única forma práctica para que un mago utilice los secretos de la Magia Defixio es integrar sus efectos en la teoría Hermética."
+    },
+    {
+     "p": "Las defixiones permiten a su creador utilizar una Habilidad Sobrenatural o un hechizo contra un objetivo que no percibe y para el cual no tiene ninguna Conexión Arcana. Una defixio en sí misma no posee otro poder que proporcionar un canal hasta el objetivo. Las defixiones no son Conexiones Arcanas. Aunque permiten a su creador lanzar hechizos o usar Habilidades Sobrenaturales sin tener en cuenta la distancia al objetivo, nunca pueden ser usadas para mejorar el multiplicador de Penetración de un mago."
+    },
+    {
+     "p": "Para cada nivel de la Habilidad Conocimiento Defixio, el personaje puede seleccionar un culto de la siguiente lista. El culto limita el tipo de magia que se puede usar en conjunto con la defixio. El personaje no puede utilizar ningún hechizo o Habilidad Sobrenatural que tenga una combinación de Técnica y Forma o un requisito que no esté incluido en la lista de las especialidades de culto conocidas por el personaje."
+    },
+    {
+     "p": "Para cada nivel de Conocimiento Defixio, el personaje puede elegir uno de los siguientes cultos:"
+    },
+    {
+     "p": "Culto de Ceres: Creo Mentem Culto de Hécate: Perdo Corpus/Animal Culto de Minerva: Rego Corpus/Animal"
+    },
+    {
+     "c": "Culto de Plutón: Rego Mentem Culto de Proserpina: Muto Mentem"
+    },
+    {
+     "caja": "Factor Ejemplo",
+     "p": [
+      "De Difi-",
+      "CULTAD 0 El nombre completo del objetivo y una conexión arcana con el objetivo se incorporan en la defixio: “María la perfumera, hija de Claude”, y un mechón de pelo de María.",
+      "3 Solo el nombre completo del objetivo se utiliza en la creación de la defixio: “María la perfumera, hija de Claude”.",
+      "6 Solo se conoce el seudónimo o el apodo del objetivo: “Jarvis”, “Afortunado” o “La Comadreja”.",
+      "9 El objetivo es descrito con precisión sin usar su nombre completo o un seudónimo: “El grog escudo de Carolus”, “los habitantes de la alianza de Semita Errabunda”, o “la persona que robó mi capa”.",
+      "12 El objetivo no se conoce en el momento de la creación: “Cualquier persona que profane mi tumba”, “mi asesino” o “la próxima persona que me ataque”."
+     ]
+    },
+    {
+     "h": "Magia Defixio"
+    },
+    {
+     "p": "El proceso de preparación de una defixio es muy complicado. Durante la creación de la defixio el preparador debe designar el hechizo que va a usar contra el objetivo. El hechizo o Habilidad Sobrenatural seleccionada debe cumplir con los requisitos de Técnica y Forma de los cultos conocidos por el personaje. El creador debe invertir un día y gastar un peón de vis por magnitud del hechizo o Habilidad en la preparación de la defixio. La vis gastada debe coincidir con la Técnica o Forma de la especialidad del culto utilizado."
+    },
+    {
+     "p": "La defixio debe contener descripciones del hechizo que se va a lanzar y del objetivo del hechizo. Una descripción precisa y completa del objetivo hace que la defixio sea más efectiva. Una defixio puede afectar a alguien que aún no se conoce. Por ejemplo, se puede crear una defixio que contenga un desencadenante que se produzca en el futuro. Si el objetivo de la defixio aún no es conocido porque el evento desencadenante no ha ocurrido, entonces el hechizo se lanza y no afecta a nadie hasta que el objetivo sea identificado."
+    },
+    {
+     "p": "El Factor de Dificultad se incrementa en uno por cada magnitud del hechizo o Habilidad Sobrenatural usada en conjunto con la defixio. Una Habilidad Sobrenatural Menor equivale a un hechizo de cuarta magnitud y una Habilidad Sobrenatural Mayor equivale a un hechizo de séptima magnitud para estos propósitos."
+    },
+    {
+     "p": "Después de crear la defixio, el preparador debe tirar Inteligencia + Conocimiento Defixio + un dado de estrés. Si el total es igual o superior al Factor de Dificultad, el personaje puede lanzar el hechizo o usar la Habilidad previamente seleccionada. Si el hechizo o la Habilidad pifia, la defixio es destruida, pero un fallo permite volverlo a intentar. Una vez que un hechizo o Habilidad sobrenatural tenga efecto, este continúa activo hasta que expire de forma natural o la defixio sea destruida. Para que el hechizo o Habilidad Sobrenatural penetre en la Resistencia mágica de un objetivo, tanto el Conocimiento Defixio como el efecto mágico subyacente deben penetrar. La Penetración total del Conocimiento Defixio es igual a la cantidad por la que la tirada de estrés excede el Factor de Dificultad."
+    },
+    {
+     "p": "Especialidades: un culto particular. (Sobrenatural)"
+    },
+    {
+     "p": "descrito ocurre a menos de 50 pasos del punto de lanzamiento. Un hechizo con Alcance Visual no es efectivo a menos que se utilice un requisito de Imaginem y el evento desencadenante ocurra en algún lugar que sea “visible” desde el punto de lanzamiento. Por ello los Alcances Conexión Arcana o Ilimitado son los más útiles para los hechizos con Duración Evento destinados a cubrir un área grande."
+    },
+    {
+     "p": "La Duración Evento añade +1 magnitud al hechizo lanzado. La duración del efecto subyacente también se tiene en cuenta a la hora de calcular el nivel final del hechizo. Si el hechizo lanzado tiene una Duración mayor que Momentáneo, el nivel se incrementará en consecuencia. Por ejemplo, un hechizo con Duración Evento que dura una Luna después de ser activado tiene una magnitud efectiva de +4 (+3 por Lunar y +1 por Evento). Concentración no es una Duración disponible para los hechizos de Evento."
+    },
+    {
+     "p": "A discreción del Director de Juego el investigador puede integrar la Duración Evento de forma imperfecta, antes de lograr el Avance. El hechizo que aumente los Puntos de Avance del mago hasta totalizar más de la mitad del total requerido para el Avance, y todos los que se inventen a partir de entonces, proporcionará todos los beneficios de la Duración Evento, pero añadirá +3 magnitudes a la base de la Duración. Los hechizos creados deben seguir todos los demás requisitos de un hechizo de Duración Evento. Si un hechizo está más allá de la capacidad del mago, entonces deberá inventar un hechizo como el descrito anteriormente sin la Duración Evento y acompañado de un hechizo de Vestir el hechizo."
+    },
+    {
+     "h": "Ejemplos de Duración Evento"
+    },
+    {
+     "p": "Moratamis crea un hechizo para advertir a la turba si alguien entra en la Alianza sin el conocimiento de los guardias de turno. El Objetivo del hechizo es el cuartel de los grogs. Moratamis quiere que toda la Alianza sea vigilada; por lo tanto, los Alcances Voz y Visual son inadecuados. Moratamis usa una Conexión Arcana para permitir que toda la Alianza esté incluida. Debido a que una persona que entra subrepticiamente en la Alianza desencadena la condición, el hechizo debe tener un requisito de Corpus."
+    },
+    {
+     "c": "Llamada a Las Armas"
+    },
+    {
+     "p": "Re(In)Me(Co) 35 A: Con. Arcana, D: Evento (Mom), O: Sala, Ritual Este Ritual despierta a todos los grogs (o cualquier otro grupo predefinido) en una habitación de la Alianza si la condición descrita en el momento del lanzamiento ocurre dentro de los muros de la Alianza."
+    },
+    {
+     "p": "(Base 4, +4 Conexión Arcana, +1 Evento [Mom], +2 Sala)"
+    },
+    {
+     "p": "Darius quiere tenderle una trampa a cualquiera que intente asesinarlo mientras duerme. Decide lanzar un Ritual de Perdo Corpus que hiera a cualquiera que entre en su Sanctum y no haya estado presente en el lanzamiento del hechizo. Debido a que la condición desencadenante y la Forma del hechizo son ambas Corpus, no se requiere ningún requisito. Si Darius hubiera creado un hechizo que se disparara por las intenciones del objetivo, habría necesitado un requisito Mentem."
+    },
+    {
+     "c": "Trampa Para El Ladrón en la Noche"
+    },
+    {
+     "p": "Pe(In)Co 25 A: Voz, D: Evento (Mom), O: Ind, Ritual Inflige una herida media a cualquier persona que se ajuste a la definición del objetivo determinado en el momento del lanzamiento y que se encuentre dentro del Alcance del punto de lanzamiento."
+    },
+    {
+     "p": "(Base 10, +2 Voz, +1 Evento [Mom])"
+    },
+    {
+     "p": "Aunque un hechizo con Duración Evento es un efecto mágico continuo, generalmente no se lanza sobre nada hasta que tiene efecto, y por lo tanto no causa Informidad. No obstante, no puede ser movido."
+    },
+    {
+     "h": "Nuevo Alcance: Ilimitado"
+    },
+    {
+     "p": "Este alcance solo está disponible para los hechizos Rituales. Como parte del Ritual, el lanzador debe tener una o varias conexiones afines que proporcionen en total al menos un bono +2 en la tabla de Conexiones Afines (ver ArM5, página 136). No se requiere una Conexión Arcana. La distancia es irrelevante para un Ritual con Alcance Ilimitado, a menos que el Director de Juego imponga algún límite. Este Alcance añade +6 a la magnitud del hechizo o, para las guías de hechizos que requieren una Conexión Arcana, añade +2 magnitudes a la base."
+    },
+    {
+     "p": "Hay múltiples maneras en las que el lanzador puede adquirir el bono de +2 necesario de la tabla de Conexiones Afines. Por ejemplo, saber el apodo del objetivo (+1) y hacer su horóscopo para el día (+1) basta para usar el Alcance Ilimitado y poder lanzar un hechizo sobre él. Del mismo modo, un simple dibujo o muñeco de arcilla del objetivo creado por el mago (+2) basta para lanzar un hechizo de Alcance Ilimitado."
+    },
+    {
+     "p": "El investigador puede integrar parcialmente el Alcance Ilimitado antes de lograr un Avance, si el Director de Juego lo permite. El hechizo que aumente los Puntos de Avance del mago hasta totalizar más de la mitad del total requerido para el Avance y todos los que se inventen a partir de entonces, proporcionarán todos los beneficios del Alcance Ilimitado, pero requerirán conexiones afines que sumen +5 de bonificación. Un hechizo parcialmente integrado debe cumplir todos los demás requisitos de un hechizo de Alcance Ilimitado."
+    },
+    {
+     "c": "Ejemplos de Alcance Ilimitado"
+    },
+    {
+     "p": "Moratamis quiere crear un hechizo que imite La Búsqueda Implacable, pero que no requiera una Conexión Arcana. La creación de una representación del objetivo en forma de una pequeña estatuilla basta para cumplir con el requisito de la conexión afín +2."
+    },
+    {
+     "c": "Dibujar Para Los Sabuesos de Diana"
+    },
+    {
+     "p": "InCo 30 A: Ilimitado, D: Conc, O: Ind, Ritual Localiza a cualquier persona nombrada en el Ritual en un mapa. Antes de que el Ritual comience el lanzador debe crear una estatuilla del objetivo del hechizo. El lanzador entonces coloca la estatuilla en un mapa. Al finalizar el Ritual, la estatuilla se mueve hacia la ubicación de la persona a razón de una pulgada por minuto. Cuando la estatuilla llega al lugar, gira rápidamente. El objetivo se encuentra en algún lugar dentro del área cubierta por la estatuilla al girar. Si la presa no se encuentra en el área cubierta por el mapa utilizado, la estatuilla no se mueve."
+    },
+    {
+     "p": "Aunque solo se necesita un mapa para lanzar el hechizo, los mapas de diversas escalas ofrecen los mejores resultados. Un personaje puede dibujar un mapa para usar en el hechizo con una tirada exitosa de Destreza + Conocimiento de Área contra un Factor de Dificultad de 6. Si la tirada no tiene éxito, la estatuilla no se mueve. La estatuilla es el foco del hechizo y, mientras el mago mantenga la Concentración, puede ser colocada en cualquier número de mapas."
+    },
+    {
+     "p": "Hace falta una tirada de Destreza + Manufactura de 9+ para crear la estatuilla que represente al objetivo. La estatuilla creada mide unos 8 centímetros de altura. Para determinar la ubicación del objetivo con mayor precisión, el lanzador puede crear una estatuilla más pequeña. Por cada 50% de tamaño que se reduzca la estatuilla, aumenta el Factor de Dificultad en 3."
+    },
+    {
+     "f": "(Base 3, +6 Ilimitado, +1 Conc)"
+    },
+    {
+     "p": "Darius quiere crear un hechizo que replique Regreso al Hogar, pero que permita al lanzador viajar a cualquier lugar. Debido a que el Alcance del hechizo base es Personal, pero requiere una Conexión Arcana, el Avance de Alcance Ilimitado permite que la Conexión Arcana sea reemplazada por una conexión afín de +2 y añade +2 magnitudes al nivel final del hechizo."
+    },
+    {
+     "c": "Pasaje al Lugar Representado"
+    },
+    {
+     "p": "ReCo 45 A: Per, D: Mom, O: Ind, Ritual Este hechizo transporta al lanzador a cualquier lugar. Como parte del Ritual, el lanzador debe pintar o dibujar una imagen del lugar al que desea viajar. Si el jugador supera una tirada de Destreza + Manufactura de 9+ y el hechizo se lanza con éxito, el mago es transportado al lugar representado. Si la tirada pifia, el personaje puede ser transportado al lugar pero aparecer emparedado, ser enviado a un lugar que simplemente se asemeje a la ubicación prevista, o ser enviado a una regio feérica."
+    },
+    {
+     "p": "(Base 35, Conexión Arcana, +2 Ilimitado)"
+    },
+    {
+     "h": "Magia Defixio en juego"
+    },
+    {
+     "p": "El mago que aprende el Conocimiento Defixio y lo incorpora a la teoría Hermética es capaz de utilizar sus conceptos implícitos con gran ventaja táctica y estratégica."
+    },
+    {
+     "c": "Usar la Duración Evento"
+    },
+    {
+     "p": "Los hechizos con Duración Evento se prestan a medidas defensivas. Permiten a los magos crear trampas y alarmas basadas en una amplia variedad de criterios. Lugares remotos de recolección de vis, Alianzas, y sanctum son los lugares prioritarios para las trampas para repeler o castigar a los intrusos. Un mago también podría lanzar un hechizo para proteger automáticamente la biblioteca de la Alianza con Suavizar las Llamas Voraces. Añadiendo un requisito Mentem,"
+    },
+    {
+     "h": "Convenciones de nombres"
+    },
+    {
+     "c": "Cristianismo"
+    },
+    {
+     "p": "La popularidad del uso de los nombres de pila varía según la región. En algunas áreas, los padres no dan nombre a un niño hasta el bautismo, la gente evita referirse al niño específicamente hasta ese momento, y el niño entonces usa su nombre de pila durante el resto de su vida. En otras áreas, los padres le dan al niño un nombre secreto, que solo es usado por la familia o que puede no usarse nunca, y el niño usa su nombre de pila en público. En muchas áreas, sin embargo, los padres ponen a sus hijos el nombre de un pariente recientemente fallecido o incluso de un hermano que falleció antes que el recién nacido. En estas áreas, no se suelen dar o usar los nombres de pila distintivos. Independientemente de la convención de nombres en cualquier área en particular, el uso de apodos es común. Los apodos pueden añadirse a un nombre propio en función de alguna característica física prominente, rasgo de personalidad, lugar de nacimiento u ocupación."
+    },
+    {
+     "c": "Islam"
+    },
+    {
+     "p": "Aunque las convenciones de nombres también varían según la región para los musulmanes, hay mucha más uniformidad en todo el mundo islámico. El nombre de nacimiento de una persona es solo uno de los muchos nombres que tiene. Una persona puede usar un nombre patronímico que puede abarcar dos o tres generaciones. A menudo una persona también puede tener un nombre que designe su ocupación, linaje tribal u origen geográfico. A medida que los musulmanes se convierten en adultos, ya no utilizan sus nombres de nacimiento y son nombrados como el padre o la madre de su hijo primogénito. Es ofensivo referirse a un adulto solo por su nombre de nacimiento."
+    },
+    {
+     "p": "Además de los nombres anteriores, una persona también puede tomar un “laqab”. Este nombre podría ser descriptivo de un rasgo de la personalidad que la persona posee (o desea). “Harun Al-Rashid”, por ejemplo, significa “Harun el Bien Guiado”. Pero un laqab también puede ser de naturaleza religiosa. Algunos toman el nombre de sirviente (“abd” para los hombres y “amat” para las mujeres) de uno de los noventa y nueve nombres de Dios. Algunos ejemplos de tales nombres son: Abd Al-Aziz (siervo del Todopoderoso), Amat Allah (sierva de Dios), abd Al-Malik (siervo del Soberano), amat Al-Khallaq (sierva del Creador), o Abd As-Samad (siervo del Eterno). Algunas personas no usan un nombre de nacimiento o se les da un laqab como nombre de nacimiento."
+    },
+    {
+     "p": "Algunos ejemplos de nombres árabes son: Umm Ja’far Zaina bint Yusuf ibn Farouk (madre de Jafar, Zaina, hija de José, hijo de Farouk); Abu Isma’il Ibrahim ibn Ishaq ibn Ibrahim ibn Bashir al-Bukhari (padre de Ismael, Abraham, hijo de Isaac, hijo de Abraham, hijo de Bashir, de Bujará); y Abu al-Ayyub Abd alRahim ibn Ahmad al-Harrani (padre de Job, sirviente del Misericordioso, hijo de Ahmad, de Harran)."
+    },
+    {
+     "c": "JUDAÍSMO"
+    },
+    {
+     "p": "Los judíos a menudo adoptan las convenciones de nombres de las comunidades locales. Esto significa que los judíos en Europa se identifican normalmente solo con su nombre de pila, y quizá con un apellido. Los judíos en la sociedad islámica a menudo usan múltiples nombres patronímicos y otros binarios. Los hombres son más propensos a ser nombrados usando los nombres bíblicos tradicionales, mientras que las mujeres a menudo toman nombres de la comunidad local. Cuando un hombre judío en la Europa cristiana toma un apodo, normalmente se basa en el nombre de su padre, la geografía local, una característica personal, su ocupación o su estatus rabínico."
+    },
+    {
+     "p": "Aunque a las mujeres se les puede llamar hija o esposa de alguien, rara vez forman parte de sus nombres propios y generalmente son solo una designación de una relación familiar. Los judíos en las sociedades islámicas no suelen tomar nombres religiosos laqab, pero pueden tener nombres que indiquen su piedad, su devoción a Dios o su erudición religiosa."
+    },
+    {
+     "c": "LOS NOMBRES RELIGIOSOS EN LA MAGIA DEFIXIO"
+    },
+    {
+     "p": "El apodo, el nombre de nacimiento o el apellido de un objetivo pueden usarse como una Conexión Afín para la Magia Defixio, pero el bautismal, el laqab religioso o el nombre rabínico del objetivo no . Si el nombre de nacimiento y el nombre religioso de una persona son iguales, entonces ese nombre no puede usarse en ningún ritual mágico. Para tal individuo, solo su apodo o nombre puede usarse para identificarlo. Si se incorpora un nombre religioso en la descripción de un objetivo para la Magia Defixio o en un hechizo de Alcance Ilimitado, el hechizo se trata como si el nombre religioso no se hubiera incluido. Si solo se utiliza un nombre religioso, el hechizo siempre falla. Si uno de los nombres religiosos anteriores forma parte del nombre completo del objetivo, el hechizo o Habilidad se trata como si solo se conociera el apodo o seudónimo del objetivo."
+    },
+    {
+     "p": "los magos pueden crear alarmas que adviertan de ataques potenciales antes de que ocurran. Una Alianza preocupada por espías o traidores podría crear alarmas que identifiquen a los enemigos sin forzar a un mago a lanzar hechizos Intellego Mentem a cada miembro de la turba o la Alianza El Director de Juego siempre debe exigir al jugador que escriba una descripción completa del evento desencadenante y que registre los totales de los hechizos correspondientes. El mago puede lanzar un hechizo que no se active hasta años después. Las estadísticas de un personaje pueden haber cambiado significativamente durante ese tiempo. Del mismo modo, un evento desencadenante escrito reduce la probabilidad de discusiones sobre las circunstancias exactas que activan el hechizo."
+    },
+    {
+     "p": "Un hechizo con Duración Evento podría crear una situación en la que el mago viole involuntariamente el Derecho Hermético. Dado que no es una violación del Código, per se, que un mago entre en una Alianza sin invitación, un hechizo que active una alarma o una trampa contra un mago intruso probablemente violaría el Código. Si el mago lanza un hechizo con un disparador basado en las intenciones del objetivo y un mago entra en el alcance del hechizo, ya sea que el mago lo active o no, esto podría violar la Prohibición del Código sobre el espionaje."
+    },
+    {
+     "p": "Una forma de reducir la probabilidad de una violación no intencional del Código es reducir la Penetración Total del Ritual a cero, pero un mago seguiría siendo vulnerable al orto y ocaso al expirar su Parma Mágica (véase Las Casas de Hermes: Castas, página 77). El desafortunado efecto complementario del Lanzamiento exánime es que cualquier criatura con una Puntuación de Poder nunca activaría el hechizo. La forma más segura de definir un evento desencadenante es excluir específicamente a los miembros de la Orden de cualquier descripción."
+    },
+    {
+     "c": "Usar el Alcance Ilimitado"
+    },
+    {
+     "p": "Los hechizos con Alcance Ilimitado deberían tener un mayor impacto en el juego que los de Duración Evento. Aunque todos los efectos que permiten los hechizos de Alcance Ilimitado pueden ser duplicados por los hechizos con una Conexión Arcana, los personajes se liberan de la necesidad de recoger, fijar y mantener múltiples Conexiones Arcanas. Los personajes pueden afectar a las personas en cualquier lugar con poco más que el nombre de la persona y su ubicación actual. Del mismo modo, un hechizo como Regreso al Hogar con Alcance Ilimitado permite a un personaje viajar a cualquier lugar de la Europa Mítica y posiblemente del mundo. Debido al drástico impacto que esto puede tener en el juego, un Director de Juego puede querer imponer algún límite arbitrario en la distancia, como los límites de la Europa continental, o 235 km."
+    },
+    {
+     "p": "Un mago debe crear alguna representación simbólica para usarla como Conexión Afín en un hechizo de Alcance Ilimitado (ver ArM5, página 136). Obviamente, un mapa mal dibujado o una imagen inexacta falla como Conexión Afín. El personaje, sin embargo, puede no saber que su representación es insuficiente e intentar utilizar la representación con resultados desastrosos."
+    },
+    {
+     "p": "El grupo debe discutir la posibilidad de que el mago cree una representación de un lugar que nunca ha visitado. ¿Qué pasa si un mago lee sobre el Reino del Preste Juan e intenta viajar allí? ¿Qué pasa si la descripción del autor es exacta, pero la representación del mago no lo es? ¿Qué pasa si el lugar es realmente ficticio? Una solución fácil podría ser requerir un conocimiento personal del lugar representado, pero otras propuestas podrían ser más interesantes. Si el Director de Juego no desea tener una saga tan amplia, los personajes pueden simplemente viajar a las regiones feéricas creadas por los cuentos fantásticos que se cuentan sobre el lugar ficticio. Un pifia usando un hechizo de viaje con Alcance Ilimitado podría producir un resultado similar."
+    },
+    {
+     "p": "Dado que la incorporación del Alcance Ilimitado en la teoría Hermética permite al mago romper uno de los límites herméticos menores y hacer algo que el propio Bonisagus no pudo hacer, el grupo debería considerar las ramificaciones de este descubrimiento. Cualquier mago que incorpore completamente la Magia Defixio en la teoría Hermética logra un Avance Hermético y es probable que sea elevado al estatus del mayor teórico hermético viviente."
+    }
+   ]
+  },
+  {
+   "id": "c-encontrar",
+   "n": "Encontrar defixiones",
+   "pags": "47-53",
+   "pdf": 47,
+   "bloques": [
+    {
+     "h": "Encontrar Defixiones"
+    },
+    {
+     "p": "Las defixiones son algunos de los artefactos más comunes recuperados del mundo antiguo. Algunas tumbas o pozos contienen literalmente cientos de defixiones en varios estados de degradación. No todas las defixiones, sin embargo, son adecuadas para el estudio. Un mago solo puede estudiar aquellas defixiones cuya magia aún no ha sido liberada."
+    },
+    {
+     "p": "Hay varias razones por las que una defixio podría haber sido creada y nunca utilizada. Por ejemplo, si un marido celoso maldijera al amante de su esposa y ella siempre le hubiera sido fiel, la maldición seguiría pendiente y podría ser estudiada. Si una persona distraída maldecía al ladrón de su capa y más tarde descubría que simplemente la había extraviado, la maldición seguiría pendiente. En general, el Director de Juego debería limitar el número de defixiones adecuadas descubiertas a una o dos por estación que los investigadores se dediquen a buscar."
+    },
+    {
+     "h": "Tipos de defixiones"
+    },
+    {
+     "c": "Tablillas de Maldición"
+    },
+    {
+     "p": "La tablilla de maldición es la forma más común de defixio y fue utilizada por todos los practicantes de la Magia Defixio. Una tablilla de maldición podía estar hecha de cualquier material sobre el que un hechicero pudiese escribir. El medio habitual era una tablilla de plomo aplanado, aunque se podía utilizar pergamino, cera u otros metales blandos. La plata y el oro eran materiales populares para las defixiones defensivas y a menudo se usaban en collares. El hechicero realizaba una intrincada ceremonia para preparar la superficie del material antes de escribir en él. Usando un lápiz de latón, el cultista describía el objetivo, detallaba la maldición e inscribía palabras de poder y símbolos místicos Una vez que la tablilla era inscrita, el hechicero doblaba la tablilla sobre sí misma para ocultar la escritura y luego la fijaba con un clavo, a menudo uno que hubiese sido usado en una crucifixión. El ritual se completaba cuando la defixio se depositaba en un lugar adecuado. Las defixiones que buscaban venganza o destrucción a menudo se colocaban en un lugar donde se adoraba a Plutón o Hécate. Las que buscaban justicia o victoria eran frecuentemente colocados en un oráculo o manantial dedicado a Minerva o a una deidad local. Las defixiones usadas para controlar fantasmas eran usualmente colocadas en la tumba de ese fantasma."
+    },
+    {
+     "c": "Siluetas"
+    },
+    {
+     "p": "Los cultistas de Hécate se especializaron en la creación de defixiones de siluetas. Estos objetos eran creados durante un ritual que implicaba moldear una estatuilla del objetivo en plomo. El cultista luego grababa en la estatuilla una descripción del individuo y palabras o símbolos de poder. Mientras recitaba una fórmula oral para potenciar la defixio, el cultista usaba un peso pesado para aplastar la estatuilla, lo que dejaba una figura delgada en forma de silueta. El cultista depositaba entonces la defixio en un lugar inaccesible, como una masa de agua subterránea o un oráculo o santuario dedicado a una deidad apropiada."
+    },
+    {
+     "c": "Estatuillas"
+    },
+    {
+     "p": "Los cultistas de Ceres y Proserpina se especializaron en la creación de defixiones de estatuillas. Las figuras se usaban más a menudo en ceremonias para inspirar amor o lujuria en un objetivo. Como parte de un largo ritual, los cultistas creaban una estatuilla moldeando una representación del blanco con cera, arcilla o madera. El hechicero grababa el nombre de la persona en la estatuilla y, mientras recitaba la fórmula oral para potenciar la defixio, empalaba la estatuilla con numerosos clavos de hierro. El cultista depositaba entonces la estatuilla en un lugar inaccesible, como un pozo, un arroyo subterráneo o un manantial dedicado a la deidad apropiada"
+    },
+    {
+     "c": "Fórmulas"
+    },
+    {
+     "p": "Además de requerir la creación de uno de los tres ejemplos físicos anteriores, los rituales de defixio también incluían un componente oral. Estas fórmulas eran esenciales para que la defixio pudiera canalizar la magia subyacente que afectaba al objetivo de la maldición. Estos rituales se registraban a menudo en grandes colecciones, algunas de las cuales aún existen. Aunque los investigadores pueden aprender mucho sobre la práctica de la Magia Defixio mediante el examen de los restos físicos, su investigación se ve facilitada por la adquisición y el estudio de las fórmulas que los acompañan."
+    },
+    {
+     "h": "Textos Antiguos"
+    },
+    {
+     "p": "Las antiguas fuentes de las fórmulas de defixio no son textos en el sentido tradicional y no tienen clasificaciones de Fuente o Calidad. Son meramente colecciones de fórmulas para varios hechizos de defixio. El estudio de una colección no permite que un personaje adquiera ninguna habilidad en el Conocimiento Defixio, pero algunas fórmulas pueden proporcionar una fuente adecuada para la investigación."
+    },
+    {
+     "p": "Si el investigador es capaz de descubrir una fórmula para el mismo culto que una defixio en su posesión, recibirá una bonificación en su tirada de Aprehensión. A lo largo de los siglos, muchas fórmulas han sido copiadas incorrectamente y los textos originales han sido devastados por el tiempo; por lo tanto, pocas fórmulas son adecuadas para el estudio. Además de facilitar el acceso a las fórmulas, algunos textos antiguos ofrecen descripciones de los lugares más eficaces para depositar defixiones. Estas descripciones pueden proporcionar al investigador pistas valiosas para recuperar ejemplares para su estudio."
+    },
+    {
+     "c": "Estudiantes de Toledo"
+    },
+    {
+     "p": "Muchos textos de la antigua Grecia y Roma sobrevivieron gracias a traducciones al árabe en todo el norte de África y otras tierras moras. Algunos de estos textos han comenzado a llegar a Europa a través de Andalucía durante el último siglo. El centro de traducción de Toledo sirve como una prolífica fuente de traducciones latinas de textos griegos y egipcios antiguos."
+    },
+    {
+     "p": "Debido a que la Iglesia patrocina la traducción de estos textos, la búsqueda de fórmulas de defixio es difícil. Cuando los oficiales de la Iglesia descubren un texto mágico, la mayoría simplemente lo destruyen. Sin embargo, no todos los traductores están de acuerdo con esta política. El investigador puede necesitar identificar a un traductor comprensivo o chantajear a uno para localizar las fórmulas adecuadas."
+    },
+    {
+     "c": "Fórmulas Egipcias"
+    },
+    {
+     "p": "El Imperio Romano tuvo extensos contactos con Egipto, y los textos de defixio pueden aún sobrevivir allí. Muchos creen que la Magia Defixio se originó en Egipto. Las fórmulas griegas y egipcias, que fueron adaptadas por los cultistas romanos, todavía existen en las bibliotecas de los eruditos y magos moros en Levante y en Egipto. Estos textos pueden ser las fuentes más completas de las fórmulas de defixio, pero también es probable que sean las más difíciles de obtener, y además requieren un viaje a territorio islámico. Una vez obtenidos, el mago debe traducirlos y descifrarlos del copto o del griego antiguo antes de realizar cualquier investigación de laboratorio o intentar comprenderlos."
+    },
+    {
+     "c": "Archivos Tremere"
+    },
+    {
+     "p": "Algunas antiguas colecciones de fórmulas de defixio pueden haber sobrevivido hasta el presente en manos de miembros de la Orden. Una colección suficientemente grande de textos mágicos de la época de los Fundadores, como los archivos Tremere, podría tener algunos ejemplos de fórmulas de defixio. Es dudoso que alguien en esa Casa les dé mucha importancia, dada la creencia popular de que la magia de los primeros miembros de la Orden ha sido plenamente incorporada a la magia Hermética. Sin embargo, el investigador no podrá acceder a los archivos de Coeris sin ofrecer algo valioso al líder de la Casa Tremere."
+    },
+    {
+     "p": "El investigador podría buscar la ayuda de un conspirador para acceder a los archivos Tremere. Un grog o sirviente descontento puede estar dispuesto a arriesgar su vida para saltarse a los Tremere, pero la justificación tendría que ser grande. Es probable que los Tremere descubran cualquier robo de un no-mago bastante rápido. Una alternativa menos arriesgada podría ser identificar a un mago Tremere con la Virtud Plomero que desee devolver su linaje mágico a la prominencia. Por supuesto, es probable que ese mago también manipule al investigador para sus propios fines."
+    },
+    {
+     "p": "El Director de Juego tiene la opción de usar a los Tremere como una fuente de ayuda o un obstáculo en la investigación de la Magia Defixio. La casa Tremere puede estar preocupada por la búsqueda del investigador por varias razones. Primero, puede que no quieran que el mago revele los secretos de la Virtud Plomero a la Orden en su conjunto, porque debilitaría el actual dominio nigromántico de la Casa. Segundo, la Magia Defixio proporciona a su usuario poderosas herramientas para la guerra y el espionaje. Los Tremere pueden querer monopolizar estas técnicas para mejorar su ventaja política en la Orden. Por último, aunque los secretos de la Magia Defixio estén eventualmente disponibles para toda la Orden, la Casa Tremere puede querer frenar su propagación hasta que la Casa pueda perfeccionarla, o desarrollar defensas contra ella."
+    },
+    {
+     "h": "Tumbas"
+    },
+    {
+     "p": "Los cultistas de Plutón podían obligar a los fantasmas inquietos a realizar sus trabajos. Otros cultistas también colocaban sus defixiones en tumbas para disuadir a las víctimas de sus maldiciones de encontrar y destruir los objetos. Por lo tanto, las tumbas antiguas son un terreno muy fértil para descubrir defixiones. Aunque los practicantes de la Magia Defixio estaban esparcidos por todo el Imperio Romano, Roma contenía la mayor concentración de cultistas. La gran cantidad de tumbas hace que Roma sea un destino probable para descubrir defixiones, y es probable que cualquier gran ciudad romana tenga defixiones enterradas en sus tumbas antiguas."
+    },
+    {
+     "p": "Localizar un cementerio en Roma no es difícil. Sin embargo, encontrar uno que contenga defixiones útiles presenta un posible problema para los investigadores. Los cultistas preferían las tumbas de los niños y las víctimas de la violencia porque poseían fantasmas vengativos dispuestos a dañar a los vivos. Los romanos creían que las personas que morían de forma prematura, especialmente las que morían demasiado jóvenes para tener descendencia propia para cuidar sus tumbas, eran probablemente espíritus inquietos llenos de odio y celos por los vivos. Los fantasmas de los individuos que fueron traicionados en la muerte o que murieron con una importante tarea sin terminar podrían permanecer activos hasta el presente. Los rumores de zonas encantadas o fantasmas pueden proporcionar a los investigadores algunas de sus mejores pistas."
+    },
+    {
+     "c": "La Ciudad de Roma"
+    },
+    {
+     "p": "Roma tiene una población actual de quizás 10.000 residentes permanentes."
+    },
+    {
+     "p": "Este número varía mucho dependiendo de la estación, incrementándose por los peregrinos y otros visitantes de la Santa Sede. Debido a que vastas áreas de Roma han sido destruidas y reconstruidas a lo largo de los siglos, existen tumbas potenciales en lugares inesperados. La fuente de una casa, posada o plaza embrujada podría ser el fantasma de un antiguo romano que está inquieto porque su tumba ya no está marcada."
+    },
+    {
+     "p": "El investigador podría encontrar muchos problemas en la búsqueda en Roma. El menor de estos problemas es que dentro de las murallas de la ciudad sus acciones están bajo el escrutinio de la Iglesia y los funcionarios de la ciudad, así como de transeúntes inocentes. Además, el poderoso Dominio impide el uso de la mayor parte de la magia, incluyendo la búsqueda, descubrimiento y excavación de tumbas."
+    },
+    {
+     "c": "La Antigua Roma"
+    },
+    {
+     "p": "Muchas de las tumbas de la antigua Roma ya no están dentro de la ciudad propiamente dicha. El área que rodea a Roma, que antes era parte de la ciudad antigua, se ha vuelto rural y está dominada por granjas y pastos, con únicamente aldeas dispersas. La Roma rural posee un aura de dominio débil que interfiere con la magia, pero no en la medida de la propia Roma."
+    },
+    {
+     "p": "Fuera de Roma los investigadores pueden utilizar más fácilmente los hechizos de Intellego para localizar defixiones, tumbas o fantasmas. Un poderoso hechizo de Intellego o de Muto Terram podría permitir al investigador mirar a través de la tierra para localizar tumbas. Sin embargo, la búsqueda de tumbas se hace difícil por las antiguas prácticas funerarias romanas de cremación. Por lo tanto, el mago debe buscar marcadores de tumbas y cámaras de enterramiento; cualquier hueso o cadáver que los investigadores encuentren probablemente recibió un entierro cristiano."
+    },
+    {
+     "p": "Tanto Reconocer los Vestigios de la Magia como Visión de la Magia Persistente, con los requisitos de Terram, podían detectar defixiones activas bajo tierra. Desafortunadamente estos hechizos pueden estar más allá de la capacidad de un no-especialista o un mago novel. Una táctica diferente podría ser seguir el enfoque de que donde hay humo, hay fuego. Un mago que utilice Ver los Espíritus de la Noche, o cualquiera con Clarividencia, podría tropezar con un fantasma de la antigua Roma."
+    },
+    {
+     "c": "Ver Los Espíritus de la Noche"
+    },
+    {
+     "p": "InMe 30 A: Per, D: Conc, O: Vista El lanzador es capaz de ver espíritus basados en Mentem (fantasmas) que normalmente son invisibles para los vivos. En el caso de los espíritus que no están cerca del lanzador, puede ser necesaria una tirada con éxito de Percepción para localizarlos. Por ejemplo, los fantasmas escondidos detrás de los muros intermedios no son visibles, y un fantasma en medio de una gran multitud puede no ser inmediatamente obvio. Este hechizo no permite que el lanzador se comunique con los muertos, solo permite ver un fantasma. Este hechizo debe penetrar la Resistencia mágica del fantasma invisible para tener éxito."
+    },
+    {
+     "p": "(Nueva Base 5 [Sentir cualquier espíritu Mentem], +1 Conc, +4 Vista)"
+    },
+    {
+     "c": "Fantasmas de La Antigua Roma"
+    },
+    {
+     "p": "Los residentes de la Roma rural podrían dirigir al investigador a la ubicación general de un fantasma porque éste sea relativamente bien conocido. Un ejemplo de ello es el fantasma de Libitina. Libitina era una sacerdotisa del culto de Hécate en Roma. Ella era una poderosa hechicera que buscaba el poder a cualquier precio. En esta búsqueda, asesinó a sus propios hijos y usó sus espíritus inquietos para castigar a sus enemigos y proteger sus defixiones."
+    },
+    {
+     "p": "Este acto repugnante todavía une a Libitina al mundo de los vivos. Ella frecuenta el campo de Roma aterrorizando a los padres. Cree que permanece en este mundo para proteger a los niños y castigar a cualquiera que abuse de ellos. Los personajes pueden oír a los niños jugando mientras repiten una rima que pide a Libitina que castigue a madres y padres crueles."
+    },
+    {
+     "p": "Si los magos se comunican con Libitina, pueden ser capaces de poner su fantasma a descansar. Cuando ella admita que sus actos en vida fueron despreciables y no pueden deshacerse castigando a otros, pasará al otro lado. Como recompensa, le proporcionará al mago una poderosa defixio que creó para proteger su tumba. Las estadísticas de Libitina se dejan a la discreción del Director de Juego, pero debería tener un poder que represente un desafío para el grupo. Debido a que se siente abrumadoramente culpable por el maltrato a sus hijos, un mago que utilice Coaccionar a los Espíritus de la Noche en Libitina recibe un +4 a su Presencia por las amenazas que involucren a sus hijos."
+    },
+    {
+     "c": "Catacumbas"
+    },
+    {
+     "p": "Mientras buscan defixiones, los investigadores pueden tropezar con las catacumbas de Roma. Las catacumbas eran lugares de entierro subterráneos para los primeros cristianos que se encuentran fuera de los muros de la antigua Roma. Debido a que la ley romana pre-cristiana prohibía el entierro de cadáveres dentro de la ciudad, los ciudadanos judíos enterraban a sus muertos fuera de los muros. Cuando los cristianos llegaron a la ciudad, continuaron con la práctica. Las catacumbas varían enormemente y van desde túneles ásperos y estrechos con pequeños estantes para los muertos hasta tumbas de piedra acabadas profesionalmente con escaleras y pozos en la superficie para proporcionar luz y ventilación. Las catacumbas dejaron de utilizarse cuando el Imperio se convirtió en cristiano, y su existencia fue generalmente desconocida durante la Edad Media. Es posible que en las catacumbas descansen defixiones aún activas, especialmente si se trataba de invocar el espíritu de un fantasma cristiano o judío protegido por un entierro divino."
+    },
+    {
+     "c": "La Tumba de Vardián"
+    },
+    {
+     "p": "Aunque la mayoría de las catacumbas poseen un aura de Dominio débil, esto no es cierto para todas. La leyenda cuenta que Flambeau venció a un grupo de cultistas romanos que se negaron a unirse a la Orden. Flambeau siguió a los hechiceros que huían a las catacumbas y, en una batalla épica, los mató a todos, destruyendo su artefacto más poderoso: el cráneo de Vardian. Este poderoso acto mágico creó un aura que una pequeña Alianza utiliza hoy en día."
+    },
+    {
+     "p": "La Alianza, que se llama a sí misma la Tumba de Vardián, está compuesta por varios necromantes Ex Miscellanea y magos Jerbiton. La Alianza ha de ser pequeña debido al tamaño limitado del aura. A pesar de su tamaño, la Alianza puede proporcionar a los investigadores una valiosa ayuda. Los magos conocen bien las catacumbas y el área que las rodea, incluyendo a los muertos inquietos locales."
+    },
+    {
+     "p": "Los magos de la Tumba de Vardián también saben que hay defixiones ubicadas en todas las catacumbas. Debido a que las defixiones no usadas contienen vis, los magos han pasado mucho tiempo buscándolas. Los magos pueden estar dispuestos a cambiar las defixiones en su posesión por vis, pero no las cambian uno por uno. Si el investigador intenta aprovecharse de los magos de la Tumba de Vardián, los ridiculiza por sus pobres comodidades, o es descubierto tomando las fuentes de vis de la Alianza, los magos animan secretamente a los Espectros (ver abajo) a tratar con él."
+    },
+    {
+     "c": "Los Espectros"
+    },
+    {
+     "p": "Los miembros de la Tumba de Vardián no son los únicos que habitan en las catacumbas. Un grupo de bandidos, que se hacen llamar los Espectros, también se ha refugiado allí. Los bandidos han utilizado la reputación embrujada de la zona para desalentar la resistencia de sus víctimas y cultivar activamente la impresión de que son espíritus. Con este fin, los Espectros se cubren de polvo de carbón vegetal y anuncian sus ataques con sonidos espeluznantes producidos por trompetas y otros instrumentos musicales."
+    },
+    {
+     "p": "Los Espectros son un grupo particularmente despreciable de rufianes que no tienen escrúpulos en molestar a los muertos. Durante el día, permanecen en las catacumbas, ocultos de las autoridades, y por la noche se escabullen hacia los viajeros o asaltan pueblos. Los bandidos conocen bien el campo y pueden evitar a las autoridades sin problemas. Los investigadores pueden tropezar con la guarida de los Espectros o encontrarlos durante una de sus incursiones."
+    },
+    {
+     "p": "A pesar de la creencia popular de que los muertos inquietos aterrorizan el campo romano, los funcionarios locales y la Iglesia sospechan correctamente que algo más mundano es la fuente de los problemas. Por lo tanto los funcionarios están peinando la Roma rural, yendo de pueblo en pueblo en un intento de encontrar a los responsables de las incursiones. Por supuesto, tanto si los personajes se encuentran con los Espectros como con los oficiales locales, cualquiera de los dos grupos podría complicar su investigación. Algunas de las tropas que viajan con los oficiales romanos son veteranos de combate de las Cruzadas. También suelen ir acompañados por clérigos de la Santa Sede con la protección de reliquias y posiblemente de la Fe verdadera."
+    },
+    {
+     "h": "Santuarios Ctónicos"
+    },
+    {
+     "p": "Los cultos de Plutón, Ceres y Hécate eran adorados en templos subterráneos dedicados a sus dioses. Los cultistas a menudo depositaban sus defixiones en estos lugares aislados. Cuando un mago sepa de los cultos que practicaban la Magia Defixio, una tirada de Inteligencia + Conocimiento Mágico contra un Factor de Dificultad de 12 revelará que estos templos podían contener defixiones o información sobre la Magia Defixio."
+    },
+    {
+     "p": "Hay varias fuentes que podrían llevar a un investigador a un santuario apropiado. Un magus Tremere o maga Ex Miscellanea de las Brujas de Tesalia podría proporcionar al investigador la localización de un santuario por un precio. Una tirada de Inteligencia + Conocimiento Mágico contra un Factor de Dificultad de 15 ubicará la región general de un santuario apropiado. El mago también puede descubrir la localización de un santuario a partir de un texto o formulario antiguo."
+    },
+    {
+     "p": "Encontrar un santuario sin instrucciones específicas es difícil. Dado que los santuarios suelen estar situados en auras mágicas o contienen fuentes de vis, puede ser útil un hechizo Intellego Vim diseñado para detectar cualquiera de ellos. Por supuesto, investigar un santuario puede causar problemas si el investigador interfiere con los recursos mágicos de otra Alianza."
+    },
+    {
+     "p": "Los cultos que practicaban la Magia Defixio estaban presentes en todo el Imperio Romano, pero se concentraban sobre todo en las penínsulas italiana y griega. El ejemplo de santuario que se muestra a continuación está dedicado a Hécate y se encuentra en la cordillera del monte Olimpo del Tribunal de Tebas, pero podría estar casi en cualquier lugar y, con poco esfuerzo, podría dedicarse a cualquiera de los dioses ctónicos."
+    },
+    {
+     "c": "Complejo de Cuevas"
+    },
+    {
+     "p": "La entrada de la cueva es tosca y apenas lo suficientemente grande como para que un varón adulto entre de rodillas. El túnel se extiende varios metros antes de abrirse en un gran complejo de varias habitaciones de piedra tallada. Un altar de alabastro con un foso de fuego frente a él domina la habitación más grande. Aquí es donde se llevaban a cabo las ceremonias más poderosas del culto. Las paredes de la cámara principal están cubiertas de pequeños nichos que contienen defixiones, algunas de las cuales son adecuadas para su estudio."
+    },
+    {
+     "p": "Las cámaras traseras eran áreas de vivienda y trabajo. Si otros grupos no han tomado las fórmulas de defixio del culto, se encuentran aquí. El complejo también tiene cuevas que se adentran más aún en la montaña. Dentro de estas cuevas, están enterrados los restos de algunas víctimas del culto y los de sus miembros muertos."
+    },
+    {
+     "c": "Defixiones Protectoras"
+    },
+    {
+     "p": "Los cultistas de Hécate crearon defixiones para convocar a los espíritus o lanzar hechizos dañinos a cualquier hombre que entrase en el santuario. Los espíritus deben ser numerosos y lo suficientemente poderosos como para representar una amenaza para una Alianza de Primavera de tamaño moderado. Las maldiciones equivalen a poderosos hechizos de Perdo Corpus de quinta, sexta o séptima magnitud. Las defixiones se escalonan para afectar al intruso consecutivamente mientras se adentra en el santuario. Si las defixiones que protegen el santuario pueden ser eliminadas sin activar sus maldiciones, proporcionan una potente fuente de estudio."
+    },
+    {
+     "p": "Su retirada es relativamente simple si los personajes saben que solo un varón los activa. Cualquier mujer puede entrar y salir del santuario con impunidad. Descubrir este disparador solo es posible si se puede estudiar una de las defixiones. La forma más fácil de desactivar la cueva es que un mago localice las defixiones activas a través de un hechizo de Muto Terram para que las paredes de la cueva se vuelvan transparentes. Una vez localizadas las defixiones, el mago puede usar el hechizo Mano Invisible para sacarlas de la cueva. Por supuesto, mientras permanezcan físicamente intactas las defixiones continúan protegiendo el santuario independientemente de su ubicación real. Destruirlas termina con la protección, pero también las hace inadecuadas para la investigación."
+    },
+    {
+     "c": "Erebos"
+    },
+    {
+     "p": "El complejo de cuevas es el hogar de una colonia de murciélagos. Los murciélagos han vivido en el fuerte aura mágica del santuario el tiempo suficiente para sufrir informidad por ella. Algunos de estos murciélagos con informidad tienen un poder mágico de 15 y la capacidad de hacerse invisibles cuando están parados, como en Invisibilidad de la Figura Estática. Los murciélagos con informidad no atacan a los personajes, y los personajes pueden incluso no ser conscientes de ellos. El cuerpo de cada murciélago mágico tiene tres peones de vis Perdo. El total de vis disponible equivale a dos fuentes de vis de alto nivel para la saga (ver Alianzas, página 97)."
+    },
+    {
+     "p": "Una de las Alianzas del Tribunal de Tebas, Erebos, ha descubierto el santuario. Los magos de Erebos no han entrado en él debido a las diversas trampas puestas por los cultistas de Hécate. La Alianza contiene varios especialistas en Perdo, y consideran la cueva su fuente vis más importante. Los magos de Erebos cosechan algunos de los murciélagos mágicos en cada estación cuando salen de la cueva."
+    },
+    {
+     "p": "La Alianza ha marcado claramente la entrada a la cueva como de su propiedad. Sus magos han puesto sus propias trampas para inmovilizar a los intrusos y alertar a la Alianza si alguien entra. Se toman el allanamiento muy en serio y tratan duramente a los ladrones, preocupados de que cualquier intrusión en la cueva o la perturbación de las defixiones pueda reducir su aura o causar que la colonia de murciélagos se reubique, lo que destruiría su fuente de vis."
+    },
+    {
+     "p": "Se puede razonar con los magos, y un plan bien pensado alivia la mayoría de sus miedos. Sin embargo, no están dispuestos a poner en peligro su fuente de vis o a renunciar a las defixiones cargadas de vis sin una compensación adecuada. Los magos de Erebos pueden considerar permitir el acceso de los investigadores a la cueva a cambio de ayuda para resolver su conflicto con las Hijas de Erictho."
+    },
+    {
+     "c": "Hijas de Erictho"
+    },
+    {
+     "p": "Las brujas de Tesalia también eran adoradoras de Hécate y expertas en brujería, necromancia y artes oscuras (ver Realms of Power: The Infernal, página 140). Muchas de las brujas se unieron a la Casa Ex Miscellanea, pero un pequeño número de ellas sobrevive hoy en día en la cordillera del monte Olimpo. Estas brujas son conocidas como las Hijas de Erictho. Las Hijas son poderosas adversarias con un fuerte desagrado por la Orden."
+    },
+    {
+     "p": "Las Hijas de Erictho una vez usaron el santuario y consideran la intrusión de Erebos como la más reciente de una larga lista de invasiones. También han entrado en conflicto con Erebos y otras Alianzas del Tribunal de Tebas por ciertos recursos mágicos. Como la civilización y el Dominio invaden las fuentes de vis y debilitan las auras mágicas, el conflicto entre la Orden y las Hijas no ha hecho más que aumentar. Las Hijas y la Orden también han entrado en conflicto en cuanto a sus relaciones con los seres feéricos de la zona."
+    },
+    {
+     "p": "Para acceder a las defixiones, los personajes pueden tener que actuar como mediadores entre las Hijas de Erictho y Erebos. Algunas de sus diferencias pueden ser irreconciliables sin introducir nuevos recursos mágicos. Los personajes pueden verse obligados a proporcionar fuentes de vis adicionales o a localizar auras mágicas para aplacar a las Hijas. Suavizar las relaciones entre las Hijas y Erebos no solo permite la admisión de los investigadores en la cueva, sino que también podría proporcionar una valiosa ayuda a través del acceso a las antiguas fórmulas de defixio. Las generaciones anteriores de las Brujas de Tesalia practicaron la Magia Defixio y algunas de sus colecciones de fórmulas todavía existen."
+    }
+   ]
+  }
+ ]
+}

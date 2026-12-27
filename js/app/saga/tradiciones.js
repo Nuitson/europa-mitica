@@ -7,6 +7,7 @@
 import { h } from '../base.js';
 import { page } from '../views.js';
 import { stress } from './aura.js';
+import { anotaTirada } from './registrotiradas.js';
 
 let DATOS = null;
 const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -50,6 +51,7 @@ function calc(titulo, campos, fn, nota) {
   const tirar = h('button', { type: 'button', class: 'btn ghost', onclick: () => {
     if (!ult || ult.base == null) return;
     const r = stress(ult.pifia || 0);
+    anotaTirada({ n: titulo, d: r, total: r.v === 0 && r.pifia ? 0 : ult.base + r.v, mod: ult.base, pifia: r.v === 0 ? r.pifia : 0 });
     const caras = r.caras.length > 1 ? ' (' + r.caras.join(', ') + ')' : '';
     if (r.v === 0) {
       dado.textContent = 'Dado de estrés: 0' + (r.pifia ? ' con ' + r.pifia + (r.pifia === 1 ? ' cero' : ' ceros') + ' en ' + ult.pifia + ' dados de pifia: ¡pifia!' : ' (' + (ult.pifia || 0) + ' dados de pifia, ningún cero): total ' + dec(ult.base) + '.') + (r.bd ? ' Dados de pifia: ' + r.bd.join(', ') + '.' : '');

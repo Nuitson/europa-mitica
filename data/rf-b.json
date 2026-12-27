@@ -1,0 +1,1777 @@
+{
+ "fuente": "«Reinos de Poder: Feérico» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "b-umbrales",
+   "n": "Llegar al Reino Feérico",
+   "pags": "20-24",
+   "pdf": 20,
+   "bloques": [
+    {
+     "h": "El Reino Feérico"
+    },
+    {
+     "p": "El Reino Feérico es el lugar donde las historias nacen, viven y mueren. Es un reino de la posibilidad más que de la realidad, donde las percepciones son tan importantes como el paisaje. No hay una dimensión moral en el Reino Feérico, nada es correcto o incorrecto, bueno o malo. Lo más importante es la historia: las cosas que capturan la imaginación son poderosas en el Reino Feérico, mientras que lo banal y lo mundano son impotentes."
+    },
+    {
+     "p": "Este capítulo describe el Reino Feérico - cómo llegar allí, qué hacer mientras se está allí, y cómo regresar. Las historias que tienen lugar en Arcadia son inusuales en el sentido de que los personajes a menudo pueden determinar la forma de la historia que les afecta y, por lo tanto, mientras un Director de Juego puede planear la historia, el jugador puede adaptar el esquema para proporcionar una experiencia más agradable para todos. Por lo tanto, las aventuras que tienen lugar en el Reino Feérico pueden ser desafiantes, pero también gratificantes."
+    },
+    {
+     "h": "Los tres mundos"
+    },
+    {
+     "p": "El Reino Feérico es un lugar equivalente al Cielo, al Infierno, o al misterioso Reino Mágico, si estos reinos realmente pueden ser referidos como \"lugares\". A diferencia de una regio feérica, es perenne, y tal vez infinito en variedad. Sin embargo, los tipos de historias que se viven allí se dividen en tres tipos, de la misma manera que el propósito de todas las historias se divide en tres categorías. Estos tres paradigmas del Reino Feérico son lo suficientemente diferentes entre sí como para que se les llame \"mundos\" o reinos por derecho propio, aunque todos participan de la naturaleza del Reino Feérico. Algunos cuentos están diseñados para entretener, y Arcadia es el nombre que se le da a esa parte del Reino Feérico en la que se hacen estos nuevos cuentos. Es con el que los jugadores de Ars Magica pueden estar más familiarizados. Otras historias relatan historias de grandes hazañas, y aunque éstas pueden ser entretenidas, su función principal es recordar y registrar la historia de una cultura. El Elíseo es la tierra de estos mitos, donde los personajes pueden interactuar con los héroes y villanos de historias familiares, e incluso quizás encontrarse con los dioses feéricos. Finalmente, las historias pueden ser cuentos de enseñanza, explorando la sabiduría y la estupidez en igual medida para proporcionar orientación, tanto en las decisiones éticas como en las etapas de la vida. Eudokia es un reino en el que se cuenta la historia personal, en el que se puede llegar a comprender un dilema o resolver una difícil transición de vida. Las circunstancias del propio viaje al Reino Feérico dictan cuál de los tres mundos se experimenta."
+    },
+    {
+     "p": "Algunos magos de la casa Merinita se refieren a los tres mundos como senderos o caminos, como si la visita al Reino Feérico fuera un viaje más que un destino. Reconocen que así como los caminos en el mundo mundano se cruzan, también lo hacen los caminos a través del feérico. Uno podría encontrarse a sí mismo cambiando de camino sin darse cuenta, y entrando en un mundo diferente. Algunos que han estudiado los caminos del Reino Feérico afirman haber encontrado caminos más lejanos y desconocidos, y dicen que hay más de tres mundos. Otros argumentan que todos los caminos son realmente uno, y que los llamados \"caminos\" del Reino Feérico son sólo asuntos de percepción, y que todos los viajeros en el Reino Feérico siguen el mismo camino, pero lo experimentan de manera diferente. Otro punto de debate es la existencia de estos caminos -o incluso de los propios mundos- cuando no hay nadie que los observe. Todas estas ideas son temas candentes en la casa Merinita. Pero independientemente de las hipótesis, las tres rutas más comúnmente reconocidas a través del Reino Feérico son la Senda de la Posibilidad, la Senda del Destino y la Senda de la Elección."
+    },
+    {
+     "p": "La Senda de la Posibilidad se abre paso a través de Arcadia, un reino poblado por fragmentos de historias aún por contar. Esta es la tierra de la aventura pura, donde los personajes pueden estar simplemente en busca de emoción y maravilla, o pueden estar buscando por un motivo específico - embajada, recuperación, venganza, investigación, y así sucesivamente."
+    },
+    {
+     "p": "La Senda del Destino pasa por el Elíseo. Es un camino más recto que la senda que atraviesa Arcadia, y aquí los personajes buscan respuestas a sus problemas en el mundo mundano reviviendo historias alegóricas que ya han sido contadas. Tales historias son impulsadas por la necesidad, ya que sus resultados ya han sido establecidos por consenso humano. Sin embargo, al recrear estas historias, los mortales pueden ganar comprensión, descubrir conocimiento o conseguir regalos feéricos."
+    },
+    {
+     "p": "La Senda de la Elección, o la Senda Bifurcada, se abre paso a través de Eudokia. Este es un lugar donde la moral y las emociones del personaje juegan un papel importante, y los habitantes simpatizan con las actitudes y modas del mundo mundano. Aquí, la trama de la historia no es tan importante como el desarrollo de los personajes atrapados en ella. Muchos aventureros en Eudokia llegan aquí por accidente, y sólo buscan escapar. Al hacerlo, pueden afectar la dirección de su propio cambio personal."
+    },
+    {
+     "h": "Llegando al reino feérico"
+    },
+    {
+     "p": "El Reino Feérico está siempre presente en el mundo sublunar, pero fuera de su alcance. Se describe en los cuentos populares como \"justo al otro lado de la colina\", o \"más allá de la novena ola\", o \"entre los latidos del corazón y el aliento\", etc.; todas son metáforas por su cercanía y distancia simultáneas. La mundanidad del mundo repele al feérico tal como la humanidad lo atrae. Como resultado, el ser humano sólo puede llegar al Reino Feérico si puede rechazar (aunque sea temporalmente) la rutina de su vida banal y aceptar lo fantástico y fabuloso como las reglas a través de las cuales funciona el mundo. Cada vez que un mortal se pierde en una historia, fascinado por una puesta de sol, o es vencido por la celebración, puede ser tocado por el Reino Feérico; y a veces sólo se necesita un pequeño impulso para empujarlo el resto del camino hacia el Reino del Encanto."
+    },
+    {
+     "p": "Los estudiosos de lo feérico se refieren a la atracción y repulsión simultánea de lo feérico con el mundo mundano como el Umbral. En ciertos lugares, en ciertos momentos, la atracción es mayor que la repulsión, y el Umbral se acerca. Por ejemplo, el desenfreno de la mente humana a través de obras de arte diseñadas para invocar lo maravilloso puede atraer el Umbral más cerca, al igual que un individuo que está al borde de un cambio de vida personal. Finalmente, el Umbral puede ser cruzado con ayuda sobrenatural; algunos seres feéricos pueden ayudar al paso al Reino Feérico, así como los practicantes de la magia feérica. Aquellos que han aprendido a la manera de los seres feéricos (es decir, que tienen Cultura feérica) pueden atraer deliberadamente un Umbral fabricando el conjunto de condiciones adecuadas, pero algunos visitantes del Reino Feérico llegan allí completamente por casualidad."
+    },
+    {
+     "p": "Al Reino Feérico se puede entrar desde cualquier lugar, incluso en las regiones del Dominio, si las condiciones son las adecuadas. En la práctica, sin embargo, a menos que uno esté en una poderosa aura feérica, es excepcionalmente difícil acceder al Reino Feérico a menos que muchos factores se alineen perfectamente para atraer un Umbral. Para entrar en el Reino Feérico, los personajes - a través de las circunstancias o la acción - deben acumular un número de Puntos de Umbral igual a la Fuerza de Umbral:"
+    },
+    {
+     "p": "Fuerza de Umbral: (13 - modificador de aura) x 3"
+    },
+    {
+     "p": "El modificador de aura es la fuerza del aura local, multiplicada según la Tabla de Interacción del Reino (ArM5, página 269) como si fuera un Poder Feérico en acción. Por ejemplo, en un aura feérica de 3 la fuerza del Umbral es 30 (13 - feérico 3) x 3, mientras que en un aura de Dominio de 3 la fuerza del Umbral es 75 (13 - (-4 x Dominio 3)) x 3. Los umbrales son más cercanos al mundo en las regiones feéricas: añade el modificador de aura para cualquier aura feérica base al modificador de aura de la regio antes de determinar la intensidad del umbral, pero ignorando la existencia de cualquier aura que no sea feérica. Así, una regio feérica de aura 5 que recubre un aura feérica de 2 tiene un modificador de aura de 7 (para una fuerza de umbral de 15), pero si la regio en cambio existe sobre un Dominio de 3, el modificador de aura sigue siendo 5 (para una fuerza de umbral de 24). Hay que tener en cuenta que la mecánica para entrar en el Reino Feérico es totalmente diferente a la de entrar en una regio - Habilidades como Clarividencia o los hechizos de Intellego Vim no ayudan en absoluto"
+    },
+    {
+     "caja": "Ejemplo de umbral",
+     "p": [
+      "Branoic es un joven al que la noche anterior a su matrimonio con su amor. Sus amigos lo llenan de alcohol y luego lo desafían a subir al Cerro de las cabras; un desafío tradicional para los hombres locales en su despedida de soltero. La colina tiene un Aura feérica de 5, por lo que la fuerza del Umbral es 24. Está al borde de un gran cambio de vida que se verá reforzado por una ceremonia eclesiástica, por lo que es muy susceptible de tropezar con el Reino Feérico (18 puntos de umbral). En su viaje hacia la cima de la colina vadea un arroyo en el que se unen otros dos (6 puntos de Umbral), y emerge del otro lado del arroyo hacia el Reino Feérico."
+     ]
+    },
+    {
+     "caja": "Pasos",
+     "p": [
+      "Un Paso es un límite geográfico - un río, un litoral, el borde de un bosque, etc. - que tiene un aura feérica. En un Paso, sólo el espacio liminal de la frontera tiene un aura, no el paisaje circundante, por lo que el borde de un bosque feérico no es un Paso. Un Camino Feérico (ver Capítulo 1: Naturaleza de lo Feérico) es un Paso particularmente efectivo, ya que las regiones en general son altamente susceptibles de pasar al Reino Feérico.",
+      "Los Pasos son caminos potentes hacia el Reino Feérico; además de su inherente aura feérica, también son siempre considerados como al menos un Umbral Significativo. Aquellos que entran al Reino Feérico por un Paso a menudo se encuentran en el Camino Madre (ver más adelante), y las localizaciones de Pasos son muy buscadas por aquellos que usan el Camino Madre.",
+      "Los Pasos también conectan los diferentes niveles de una regio feérica entre sí, y los personajes con Clarividencia, Sensibilidad a la magia, o hechizos adecuados de Intellego Vim pueden verlos como caminos sinuosos, y seguirlos entre los niveles de la realidad (ver ArM5, página 275). Ningún Paso ha conectado de manera verificable una capa de una regio a otra capa de una regio diferente; se cree que aquellos que afirman haber hecho tal viaje han usado brevemente el Camino Madre"
+     ]
+    },
+    {
+     "h": "Fuentes de puntos de umbral"
+    },
+    {
+     "p": "Los Puntos de Umbral pueden ser acumulados de diferentes fuentes: geografía, tiempo, cambios en circunstancias personales, esfuerzo artístico, asistencia de Umbrales feéricos, magia feérica, etc.; cada uno de los cuales se detalla en la siguiente sección. Sólo se puede hacer un intento de entrar en el Reino Feérico para cualquier conjunto de circunstancias, y si el Umbral no llega, entonces este conjunto de circunstancias no puede crear un portal al Reino Feérico. Si los personajes intentan a sabiendas entrar en el Reino Feérico, deben cambiar la composición de uno de los elementos antes de intentarlo de nuevo, y su intento no puede hacerse antes de la próxima salida de la luna. Si el personaje ignora que las circunstancias casi lo alejaron, simplemente sentirá que el roce del Umbral pasa a ser un sentimiento de fuerte emoción apropiado para la circunstancia: temor, alegría o incluso terror."
+    },
+    {
+     "p": "Un personaje o grupo de personajes que penetra con éxito en el Reino Feérico se encuentra inmediatamente en uno de los Tres Caminos, y pronto será confrontado por un Guardián del Umbral. El camino en el que se encuentren dependerá en gran medida de la manera en que hayan atraído el Umbral; ver más adelante para más detalles sobre los Tres Caminos."
+    },
+    {
+     "c": "Umbrales geográficos"
+    },
+    {
+     "p": "Como se describe en el Capítulo 1: Naturaleza de lo Feérico, los seres feéricos son los espíritus de las fronteras, y en los lugares que son guaridas tradicionales de los seres feéricos, los seres humanos a veces pueden deslizarse a través de las grietas y terminar en el Reino Feérico. Esto es especialmente cierto si los personajes se pierden - se añaden 3 Puntos de Umbral para una frontera cruzada cuando los viajeros realmente no tienen idea de dónde están. Incluso sin un aura feérica, un límite geográfico es un potente atractor del Umbral, y cuanto más nítida y distinta es la frontera cruzada, mayor es el efecto que tiene en los Puntos de Umbral de los viajeros."
+    },
+    {
+     "p": "Cruce fronterizo: Insignificante Puntos de umbral: 3 Ejemplos: Un camino, un arroyo o una cerca."
+    },
+    {
+     "p": "Cruce fronterizo: Menor Puntos de umbral: 6 Ejemplos: Una encrucijada, confluencia de ríos, borde de un bosque, o muro de la ciudad."
+    },
+    {
+     "p": "Cruce fronterizo: Significativo Puntos de umbral: 9 Ejemplos: Un oasis en un desierto, más allá de la línea de árboles de una montaña, o un Paso."
+    },
+    {
+     "p": "Cruce fronterizo: Mayor Puntos de umbral: 12 Ejemplos: Una frontera significativa que es también un límite en una regio feérica."
+    },
+    {
+     "p": "La frontera se cruza cuando se está perdido: +3"
+    },
+    {
+     "c": "Umbrales temporales"
+    },
+    {
+     "p": "Ciertas épocas del año marcan Umbrales en el tiempo, como el cambio de estaciones. En estos momentos, la frontera entre el mundo mundano y el feérico se hace más delgada y más fácil de atravesar. Tales momentos valen un número de Puntos de Umbral determinados por la tabla. Hay que tener en cuenta que si los personajes están cruzando potencialmente al Reino Feérico desde un aura feérica, pueden beneficiarse dos veces de la época del año, ya que el aura feérica puede aumentar, disminuyendo así la fuerza del umbral y añadiendo Puntos de Umbral."
+    },
+    {
+     "p": "* Si se sigue de forma local"
+    },
+    {
+     "c": "Umbrales personales"
+    },
+    {
+     "p": "Los personajes que están en un estado de cambio personal son más propensos a entrar en el Reino Feérico que otros. Tales personas pueden actuar como cauces, permitiendo que otros pasen al Reino Feérico con ellos. Estos portales conducen invariablemente a Eudokia, y los Puntos de Umbral de circunstancias personales suelen aplicarse cuando una sola persona entra en el Reino Feérico. Sin embargo, un grupo de personajes que están experimentando las mismas circunstancias personales pueden atraer un Umbral como grupo. Alternativamente, un personaje podría atraer tal Umbral, pero sus amigos también viajan con él al Reino Feérico. En este último caso, se utilizarán sólo los puntos de Umbral Personales del personaje focal, pero hay que recordar que este personaje también será el centro de atención de cualquier historia que se desarrolle en el Reino Feérico. Si una ceremonia religiosa - como uno de los sacramentos - acompaña o marca un cambio de vida en particular, entonces ésta será una fuente con más Puntos de Umbral que una sin tal significado."
+    },
+    {
+     "p": "Los personajes que ya están a caballo entre el Reino Mundano y el Feérico son más propensos a cruzar el Umbral. Los personajes que tienen sólo Virtudes y Defectos menores derivadas de lo feérico tienen únicamente una pequeña conexión con el Reino Feérico, mientras que aquellos con Virtudes mayores derivadas de lo feérico deben ser más cuidadosos en Auras feéricas fuertes si quieren evitar viajes accidentales al Reino Feérico. Los puntos de Umbral de Virtudes y/o Defectos no son acumulativos: se elegirá sólo el más alto."
+    },
+    {
+     "p": "Los personajes que experimentan emociones extremas como rabia abrumadora, miedo o dolor también son más propensos a caer en el Reino Feérico. No necesitan tener un rasgo de personalidad para tales emociones - sólo la expresión actual de esa emoción de una manera intensa - pero un rasgo de personalidad apropiado acerca aún más el Umbral. Si el personaje tiene un defecto de personalidad apropiado, se considerará que tiene un rasgo de personalidad de +3 (si es un defecto menor) o +6 (si es un defecto mayor)."
+    },
+    {
+     "p": "La magnitud del cambio que está ocurriendo dentro del individuo determina los Puntos de Umbral con los que él contribuye:"
+    },
+    {
+     "p": "Circunstancia: Una o más virtudes feéricas menores Puntos de umbral: 3 Ejemplos: Sangre feérica Circunstancia: Una o más virtudes feéricas mayores Puntos de umbral: 9 Ejemplos: Linaje feérico Circunstancia: Uno o más defectos feéricos Puntos de umbral: 3 Ejemplos: Herencia Feérica Circunstancia: Emoción extrema Puntos de umbral: 3 + Rasgo de personalidad Ejemplos: Lujuria, ira, ansiedad o miedo Circunstancia: Cambios menores en la vida Puntos de umbral: 9 Circunstancia: Menopausia o pubertad Circunstancia: Un pequeño cambio en la vida marcado por una celebración Puntos de umbral: 12 Ejemplos: Compromiso Circunstancia: Cambios importantes en la vida Puntos de Umbral: 15 Ejemplos: Matrimonio o nacimiento de derecho consuetudinario Circunstancia: Gran cambio en la vida conmemorado con ceremonia religiosa Puntos de umbral: 18 Ejemplos: Boda o bautismo"
+    },
+    {
+     "c": "Labor artística"
+    },
+    {
+     "tabla": {
+      "t": "",
+      "cab": [
+       "Momento",
+       "Puntos de Umbral"
+      ],
+      "filas": [
+       [
+        "Luna Nueva",
+        "1"
+       ],
+       [
+        "Luna Llena",
+        "3"
+       ],
+       [
+        "Fiesta Pagana*",
+        "3"
+       ],
+       [
+        "Solsticio",
+        "6"
+       ],
+       [
+        "Equinoccio",
+        "9"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Los productos de la actividad industrial humana -específicamente el pensamiento creativo humano- pueden ayudar en la transición al Reino Feérico. La obra de arte debe conmemorar específicamente lo Feérico, y realzar el sentido de maravilla de aquellos en el Umbral. Sin embargo, no es necesario que la obra de arte haya sido creada con el propósito de llegar al Reino Feérico; sólo permite que la audiencia del arte sea temporalmente elevada de sus existencias mundanas y transportada a la fantasía creada por el artista. Ejemplos de obras de arte que promueven el tránsito al Reino Feérico incluyen: canciones, poemas y dramas sobre una aventura fantástica; música que evoca emociones desconocidas; y esculturas, pinturas y grabados que detallan escenas de fantasía."
+    },
+    {
+     "p": "Se añadirá la calidad estética (ya sea Destreza + Habilidad de artesanía o Comunicación + Habilidad de profesión del artista; para más detalles, véase Arte y Academia, Capítulo 8: Artistas) a los Puntos de Umbral para un tránsito al Reino Feérico. La obra de arte debe ser vista o realizada por los posibles viajeros para que pueda ayudar en el viaje. El tema de la obra de arte puede afectar el camino emprendido por los viajeros; un himno alabando el matrimonio es probable que conduzca a Eudokia, mientras que una talla en madera de una deidad pagana sin duda conduce a Elíseo."
+    },
+    {
+     "c": "Asistencia de umbral feéricos"
+    },
+    {
+     "p": "Algunos tipos de seres feéricos logran la vitalidad ayudando a los humanos a cruzar un Umbral de algún tipo. Pueden tratar de engañar a los personajes para que atraigan el Umbral, o ayudar a aquellos que tienen la intención de hacerlo. Todos estos seres feéricos poseen un Poder llamado Espíritu ausente (ver inserto) que le permite ayudar a un individuo o grupo a cruzar el Umbral. Hay que tener en cuenta que no todos los seres feéricos pueden facilitar el tránsito al Reino Feérico; véase el capítulo 4: Bestiario Feérico para ver ejemplos de seres Feéricos Umbral. Un Feérico de Umbral no puede atraer el Umbral al reino mundano por sí solo, incluso si su Poder excede la fuerza del Umbral."
+    },
+    {
+     "p": "Muchos seres Feéricos de Umbral también sirven como Guardián del Umbral (ver más adelante)"
+    },
+    {
+     "c": "Asistencia de la magia feérica"
+    },
+    {
+     "p": "El poder feérico de Transporte permite la entrada de un mago feérico en el Reino Feérico. Ver el Capítulo 6: Hechicería Feérica para más detalles."
+    },
+    {
+     "c": "Misterios de arcadia"
+    },
+    {
+     "p": "Hay miembros de la Casa Merinita que poseen la Virtud mistérica de los Viajes arcadianos (ver Casas de Hermes: Cultos Mistéricos, página 92). Deben construir un amuleto apropiado (un objeto físico o una actuación) para realizar esta habilidad, requiriendo una tirada de Destreza + Habilidad (artesanía para un objeto) o una tirada de Comunicación + Habilidad (profesión para una actuación) contra un Factor de Dificultad de 18. Hacer el amuleto toma al menos 10 minutos. Si tiene éxito, el mago gana su Total de Viaje arcadiano en Puntos de Umbral:"
+    },
+    {
+     "p": "Total Viajes Arcadiano: dado de estrés + Percepción + ( Habilidad para hacer el amuleto) + aura"
+    },
+    {
+     "p": "El mago puede llevar a un total de personas con él utilizando este amuleto como su puntuación de Magia feérica, siempre y cuando todos participen en la activación del amuleto. Esta variedad de amuleto sólo está disponible para aquellos con la Virtud mistérica de los Viajes arcadianos."
+    },
+    {
+     "caja": "Aventureros feéricos",
+     "p": [
+      "Un ser feérico debe pasar exactamente por el mismo procedimiento que un personaje mortal para entrar en el Reino Feérico. Los personajes feéricos cognoscentes pueden a menudo identificar condiciones específicas que otorgan la mejor oportunidad de atraer un Umbral, y por lo tanto son más hábiles para entrar en el Reino Feérico. Los seres feéricos altamente cognoscentes tienen automáticamente un número de Puntos de Umbral igual a la magnitud de su Poder. Los seres feéricos ligeramente cognoscentes pueden añadir la magnitud de su Poder a los totales del Umbral que evocan condiciones liminares relacionadas con su comprensión de su papel. Así un terror nocturno ligeramente cognoscente puede ayudar en los Totales de Umbral que ocurren en la noche o se basan en emociones fuertes de miedo. Los seres feéricos incognoscentes no reciben bonificaciones a los Totales de Umbral. Hay que tener en cuenta que estos Puntos de Umbral extra son diferentes a los del poder de Espíritu ausente; en este caso, el propio ser feérico debe estar cruzando el Umbral, en lugar de ayudar a otros a hacerlo.",
+      "Todos los seres feéricos saben intuitivamente cuál de las opciones proporcionadas por el Guardián del Umbral conduce al Reino Feérico, y cuál va al mundo mundano.",
+      "Cuando están en el Reino Feérico, los personajes feéricos conservan el mismo papel que tenían en el mundo mundano, pero a menudo les resulta más fácil ganar Puntos de Fábula (ver más adelante) ya que entienden las reglas del juego mejor que los humanos. Se asume que todos los personajes feéricos tienen la Virtud del Sentido común mientras están en el Reino Feérico. Dado que tienen una Puntuación de Poder, también son inmunes a cualquier Crepúsculo adquirido al salir del Reino Feérico (ver Salir del Reino Feérico, más adelante)."
+     ]
+    },
+    {
+     "h": "El guardián del umbral"
+    },
+    {
+     "p": "El Guardián del Umbral es siempre la primera entidad que se encuentra cuando un personaje (o grupo de personajes) accede al Reino Feérico. Hasta que el Guardián no haya sido pasado, el cruce al Reino Feérico no ha ocurrido realmente. El objetivo del Guardián es poner a prueba la determinación de los personajes. El Reino Feérico protege sus propias fronteras, y El Guardián está ahí para asegurar que la gente no se deslice a través de sus límites cada vez que cruzan en un aura feérica. El Guardián presenta una elección (real o metafórica) - continuar o regresar. Por lo general, debe ser obvio para los personajes que la elección indica el paso al Reino Feérico. Si tienen dudas, una tirada exitosa de Inteligencia + Cultura feérica contra un Factor de Dificultad de 6 proporcionará pistas adicionales. En general, las opciones que conducen a la aventura, el peligro o la maravilla llevan a los personajes al Reino Feérico; mientras que las que sugieren seguridad, rutina o mundanidad los llevan a casa."
+    },
+    {
+     "p": "La forma del Guardián del Umbral varía mucho de un viaje a otro, y también depende de las circunstancias del viaje. No siempre es un ser feérico. Por ejemplo, el Guardián podría adoptar la forma de una barrera física (como un matorral de zarzales) o un monumento. Como barrera, el viajero debe tomar la decisión de cruzar; el monumento puede tener un aspecto premonitorio o tener palabras terribles para repeler a los que no están preparados. Los Guardianes pasivos de este tipo pueden ser incorporados al Umbral mismo, particularmente si es un límite geográfico. Por lo tanto, los personajes pueden deslizarse inadvertidamente hacia el Reino Feérico tratando de superar el obstáculo presentado por un Guardián pasivo."
+    },
+    {
+     "p": "Más comúnmente, el Guardián toma la forma de un ser humano o animal que intenta detener el viaje, a través de amenazas o consejos amistosos. Tales personajes nunca son puramente mundanos, y siempre hay algo inusual en ellos. Lo más obvio, para los Guardianes Animales, es la habilidad de hablar; más raramente el animal toma manierismos humanos o incluso ropa. Los guardianes que adoptan la forma de animales suelen ser criaturas que se encuentran a ambos lados de una frontera -a menudo aves acuáticas como gansos, cigüeñas, garzas o ibis- que participan tanto en el agua como en el aire. Criaturas anfibias como ranas y nutrias también son Guardianes comunes. Otro tipo de Guardianes Animales son aquellos que han sufrido una inversión de roles, como un animal doméstico que se ha vuelto claramente salvaje, o un animal salvaje que ha adoptado las trampas de la domesticidad. Los animales feroces como los lobos y los osos suelen pertenecer a la categoría de kerberoi (ver más adelante)."
+    },
+    {
+     "p": "Los Guardianes humanos a menudo tienen una deformidad, como tamaño gigante, cantidades excesivas de cabello o las patas de un pato. El color de la piel puede ser particularmente vivo, siendo el verde el más común. Los Guardianes humanos son más a menudo mujeres que hombres, y más a menudo mujeres ancianas que doncellas. La forma que toman es de nuevo la de una persona que atraviesa múltiples reinos humanos, como un vagabundo o un paria, una profetisa o un loco."
+    },
+    {
+     "p": "El último tipo de Guardián es un temible monstruo que bloquea el camino. Este tipo de Guardián es llamado kerberoi por los seguidores de Merinita, y muchos viajeros cometen el error de tratar de luchar contra el monstruo, asumiendo que el único avance puede ser sobre su cadáver. Esta es ciertamente una manera; sin embargo, un kerberos siempre está restringido de alguna manera, y siempre puede ser pasado por alto a través del engaño o el coraje. Lo temible del monstruo suele ser suficiente para repeler al viajero ocasional."
+    },
+    {
+     "p": "Todos los Guardianes del Umbral tienen un Poder Feérico al menos igual al total del Umbral del grupo, aunque los Guardianes en las famosas entradas al Reino Feérico (como un aura poderosa o regio) pueden tener un Poder mucho mayor. Los otros detalles deben ser determinados de acuerdo a la situación, pero algunas de las estadísticas de seres feéricos en el Capítulo 4: Bestiario Feérico pueden ser usadas como inspiración. Sin embargo, el Guardián se supone que es un desafío de rol en lugar de una batalla, y una lucha nunca debe ser inevitable. Los siguientes apartados sobre los diferentes aspectos del Reino Feérico ofrecen los típicos Guardianes."
+    },
+    {
+     "caja": "Nuevo poder: Espíritu ausente",
+     "p": [
+      "Poder mayor feérico, puntos variables, Inic 0, Vim El ser feérico puede sumar Puntos de Umbral al total acumulado por un individuo o grupo mortal, al coste de 1 Punto de Poder por Punto de Umbral. Los personajes afectados por este poder ya deben tener un Total de Umbral; el ser feérico no puede ser la única fuente de Puntos de Umbral. Los personajes aún deben enfrentarse al Guardián del Umbral (ver más adelante) -quien puede tratarse efectivamente del ser feérico con este poder- pero si el ser feérico quiere que entren en el Reino Feérico, entonces puede indicar el camino correcto. Este poder también puede ser usado para enviar personajes fuera del Reino Feérico; esto cuesta 3 Puntos de Poder por personaje."
+     ]
+    },
+    {
+     "caja": "El poder de dios en el reino feérico",
+     "p": [
+      "Como el hogar (y tal vez la fuente) de todas las cosas feéricas, los seres que se encuentran en el Reino Feérico están sujetos a las mismas restricciones que los que se encuentran en el reino mundano. Los seres feéricos con protecciones tradicionales o supremas (ver Capítulo 3: Personajes Feéricos) que involucran símbolos religiosos se ven afectados por ellos con la misma fuerza en su territorio. El poder de Dios impregna el Reino Feérico de la misma manera que lo hace con toda la creación, así que los personajes con Fe Verdadera, poderes milagrosos o reliquias encuentran estas cosas tan potentes como lo son en otras partes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-aventuras",
+   "n": "Aventuras en el reino",
+   "pags": "24-27",
+   "pdf": 24,
+   "bloques": [
+    {
+     "h": "Aventuras en el reino feérico"
+    },
+    {
+     "p": "Tras negociar con el Guardián del Umbral, los personajes entran en el Reino Feérico propiamente dicho. Las secciones más adelante en este capítulo detallan en cuál de los Tres Mundos se encuentran los personajes, y qué es lo que encuentran allí. En este apartado se abordan aspectos más generales de una visita al Reino Feérico"
+    },
+    {
+     "h": "Entorno y el aura feérica"
+    },
+    {
+     "p": "El entorno del Reino Feérico es superficialmente el mismo que en el mundo mundano, pero hay algunas diferencias importantes. Las reglas de la naturaleza, que los personajes normalmente dan por sentadas, no son necesariamente fiables en el Reino Feérico, ya que siguen los dictados de la Historia. Por ejemplo, si el lago es el hogar de un castillo submarino, entonces su agua puede ser respirada tan fácilmente como el aire, y no impide el movimiento. El agua es todavía agua, sin embargo - los personajes pueden nadar a través de ella, y flotar sobre ella. Del mismo modo, un fuego puede ser sólido, y aún así quemar a los que lo tocan. Podría ser posible caminar sobre las nubes, o subir por una escalera de humo, si la Historia lo exige. Sin embargo, esto no quiere decir que estas cosas sean siempre ciertas en el Reino Feérico. Si el propósito de un lago es actuar como una barrera, ahogará a aquellos que intenten respirarlo tal como lo haría un lago en el mundo mundano."
+    },
+    {
+     "p": "El Reino Feérico tiene un aura feérica omnipresente de 10, lo que significa que la mayoría de los magos reciben un bono de +5 pero tiran diez dados de pifia adicionales en cualquier acción mágica. Los dados de pifia extra para el aura feérica deben ser tirados separadamente de cualquier otro dados de pifia, porque cualquier pifia que resulte de estos dados tiende a ser extraña o más extraña que peligrosa. Un efecto típico es que el hechizo se convierta en un ser feérico sensible. Las reglas de Magia Animae (Casas de Hermes: Cultos Mistéricos, páginas 92-96) dan pautas para crear seres feéricos con magia, y una Duración Momentánea es suficiente para crear permanentemente un feérico en el Reino Feérico. Por ejemplo, un mago pifia una Bola de Fuego Infernal en el Reino Feérico. Este es un hechizo de nivel 35, que es suficiente para crear un Anima de Poder 15 de Ignem (base 15, +1 Toque, +15 niveles para un Poder 15). Toma la forma de una Bola de Fuego Infernal estándar, pero una que sigue al mago alrededor ofreciendo críticas no deseadas. Si se produce una pifia estándar, así como una pifia de los dados del Reino, entonces los efectos pueden ser realmente espectaculares."
+    },
+    {
+     "c": "El camino madre"
+    },
+    {
+     "p": "La representación del Reino Feérico como camino, y de sus aventuras como viaje, es una metáfora omnipresente. Después de todo, las historias en sí mismas son viajes que sacan al héroe de la aburrida mundanidad, a través de un lugar de fantasía y aventura, para alcanzar algún premio maravilloso en su destino. Además, un camino -como una historia- es un método de comunicación. Algunos narradores hablan de un Camino Madre, la fuente de todos los caminos, cuyas carreteras y caminos pueden ser recorridos por aquellos que conocen sus secretos. Este Camino Madre es el Reino Feérico, y puede ser utilizado para atravesar rápidamente grandes distancias en un corto espacio de tiempo."
+    },
+    {
+     "p": "Los practicantes del Poder Feérico del Transporte han aprendido a aprovechar el Camino Madre como si fueran nativos. La magia hermética es más limitada a este respecto, y la experiencia con el Camino Madre es en gran parte la experiencia de aquellos miembros de la Casa Merinita que pertenecen al grupo conocido como los Caminantes (Casas de Hermes: Cultos Mistéricos, página 80). Al entrar en un Paso, un mago invoca deliberadamente el Umbral y entra en el Reino Feérico. Luego debe llegar a un acuerdo con el Guardián del Umbral para permitirle salir inmediatamente del Reino Feérico, pero en el punto de su elección (aunque la salida también debe ser a través un Paso). La estancia en el Reino Feérico es a menudo tan breve que ve poco más que un camino, lo que apoya la hipótesis de que todos los caminos en el Reino Feérico son realmente uno. Como el viajero no pasa tiempo interactuando con los elementos de la historia, no acumula Puntos de Fábula (ver más adelante) y todo el viaje puede tomar una fracción del tiempo que aparenta (típicamente un minuto por cada 24 minutos que pasa en el Reino Feérico; ver Saliendo del Reino Feérico, más adelante). Este método de viaje no está exento de peligros, ya que el Guardián del Umbral puede ser su única salida del Reino Feérico. Como su propósito es el viaje en sí mismo, no puede completar su historia, que es el método habitual para dejar el Reino Feérico. Sin poseer otra salida (como la Virtud Mistérica de los Viajes Arcadianos), dependerá de suplicar, negociar u obligar al Guardián a dejarle regresar al mundo mundano. Sin embargo, las ventajas de poder viajar a un lugar donde uno nunca ha estado, ni posee una Conexión Arcana, valen el riesgo en la opinión de algunos magos."
+    },
+    {
+     "h": "Glamour"
+    },
+    {
+     "p": "Algunos creen que el Reino Feérico es un mero sueño, ilusiones inteligentes que engañan los sentidos de los incautos. Sin embargo, la mayoría de los que tienen experiencia directa del Reino Feérico lo niegan vehementemente. Saben que lo que han visto, oído y tocado tiene tanta realidad y solidez como todo lo que han experimentado entre los mortales. Sin embargo, no se puede negar que la materia de lo feérico -sea lo que sea- es más transitoria y maleable que la materia normal. El mismo hecho de que no se pueda confiar en el entorno como en el mundo mundano (ver más arriba) le da credibilidad a esto. Se suele suponer que el Reino Feérico está hecho de glamour (ver Capítulo 1: Naturaleza de lo Feérico, Glamour). Y de hecho, que es quizás la fuente de todo el glamour."
+    },
+    {
+     "c": "Tierra de historias y fábulas"
+    },
+    {
+     "p": "El paisaje de una región del Reino Feérico está escrito por su glamour. Cada historia debe ser considerada como un reino dentro del Gran Reino, y estos reinos están rodeados de altas montañas, mares feroces y ríos caudalosos. Basta decir que no se puede viajar entre reinos; no hay nada más allá del paisaje dictado por una historia. Estos reinos no deben ser tomados literalmente - no hay tierras como Avalon, Olympos o Vanaheim que tengan una existencia independiente de las historias en las que habitan. Es imposible viajar entre historias, porque el reino es tan grande como la historia necesita que sea. No se puede empezar con una historia sobre las doncellas de los cisnes y luego hacer un viaje paralelo a los viñedos de Dionisos, ya que este último lugar no existe en las historias de las doncellas de los cisnes. Un lugar legendario es simplemente una colección de elementos de la historia que hace que encaje con las percepciones del personaje de cómo es ese lugar, y el lugar no se sale de los parámetros de la historia. Por ejemplo, si un grupo de personajes visita la Danza del Gigante (Stonehenge) en el Reino Feérico, no pueden cruzar la llanura de Salisbury y visitar Glastonbury Tor mientras están allí, si este último no tiene lugar en la historia que están visitando."
+    },
+    {
+     "p": "Los viajes dentro de una historia pueden variar según sus propios dictados. Muchas historias involucran héroes que salen de casa en busca de aventuras, y como ellos, los visitantes con Poder Feérico simplemente caminan de escena en escena. Los personajes pueden decidir la dirección del viaje y los medios como mejor les parezca, pero rara vez es la geografía la que determina dónde terminan. Sus esperanzas, temores, las decisiones que toman, y su tratamiento de los otros participantes en la historia - todas estas cosas dictan el flujo de la historia, junto con, más prosaicamente, los requisitos dramáticos del Director de Juego. No importa si se embarcan en el camino sembrado de rosas en vez de en el camino empedrado - el Reino del Verano que buscan vendrá a ellos tan pronto como sea posible."
+    },
+    {
+     "p": "Esto no quiere decir que una historia en el Reino Feérico sea un camino lineal. La decisión de emprender el camino de las rosas tiene un significado simbólico para la historia que influye en los acontecimientos futuros. Puede afectar al orden en que se encuentran con los obstáculos que se interponen en su camino y, por lo tanto, a la manera en que se les trata. Sin embargo, el Reino del Verano no llega más rápido simplemente porque han elegido un camino que corresponde al verano. Una buena historia en el Reino Feérico tiene muchas opciones para que los personajes influyan en el resultado, basándose en las decisiones que tomen antes."
+    },
+    {
+     "p": "Cualquier historia, o elemento de una historia, contada en el mundo mundano tiene una reflejo en el feérico, aunque las contribuciones relativas a causa y efecto son cuestión de desacuerdo entre eruditos versados en asuntos feéricos. Los magos merinitas que han contado historias totalmente nuevas han encontrado su versión en el Reino Feérico casi inmediatamente. Los propios seres feéricos son incapaces de crear nuevas historias, sugiriendo que ellos son el producto y no los autores. Aunque las historias en el Reino Feérico no son inmutables, cambiar una historia allí no produce cambios en el mundo mundano; la historia no cambia porque los personajes la hayan cambiado en el Reino Feérico. Esto se debe quizás a que la historia modificada existe en la mente de los autores de esos cambios, por lo que en efecto la historia \"real\" ha sido cambiada. Por supuesto, todas las historias son reinventadas por el narrador, y existen variaciones regionales de todos los cuentos, así que quién puede decir que la historia \"real\" es cualquiera. Por último, el Reino Feérico tiene una larga memoria: incluso historias que han sido olvidadas en el mundo mundano son recordadas aquí."
+    },
+    {
+     "h": "Vitalidad y fábula en el reino feérico"
+    },
+    {
+     "p": "Los personajes no están obligados a obedecer las leyes del Reino Feérico de la misma manera que sus habitantes, pero si niegan la fantasía de lo que están experimentando a favor de una solución mundana, ejercen menos control sobre el resultado que aquellos que se deleitan en la experiencia. La vitalidad es el poder de las historias que alimentan a los seres feéricos (Ver Capítulo 1: Naturaleza de lo Feérico). Mientras están en el Reino Feérico, los seres humanos pueden gastar parte de su vitalidad participando en historias, y recibir a cambio una medida de control sobre esas historias. Los personajes que se aventuran en el Reino Feérico acumulan Puntos de Fábula cuando aceptan el glamour del reino como realidad y siguen el juego en la historia que viven (¡y escriben!), es decir, siempre que gastan vitalidad. Estos Puntos de Fábula contribuyen a una Puntuación de Fábula que representa el control que el personaje tiene sobre el propio Reino Feérico a través de la vitalidad que ha gastado. El primer Punto de Fábula ganado por un personaje se convierte inmediatamente en una Puntuación de Fábula de 1. Otros puntos se pueden utilizar para aumentar la Puntuación de Fábula en uno más, o para ejercer influencia sobre el Reino Feérico. Para aumentar la Puntuación de Fábula se requiere el gasto de un número de Puntos de Fábula igual a la puntuación actual más uno. Así, si la Puntuación de la Fábula de un personaje es 5, se necesitan 6 Puntos de Fábula para aumentar la Puntuación en 1 punto."
+    },
+    {
+     "p": "Para influir en el glamour del Reino Feérico, se puede gastar un Punto de Fábula para obtener una bonificación de una tirada igual a la Puntuación de Fábula actual del personaje:"
+    },
+    {
+     "c": "Gasto en Puntos de Fábula:"
+    },
+    {
+     "p": "+(Puntuación de Fábula) a una tirada"
+    },
+    {
+     "c": "Aumentar la Puntuación de Fábula:"
+    },
+    {
+     "p": "Puntuación de Fábula actual +1"
+    },
+    {
+     "p": "Los Puntos de Fábula también se pueden gastar para realizar cambios más sustanciales en la historia; ver Creatividad en el Reino Feérico, más adelante. Además de influir en el Reino Feérico, la Puntuación de Fábula refleja cuánto lo feérico ha influido en el personaje. Ver Convertirse en feérico a través de la fábula, más adelante."
+    },
+    {
+     "p": "Un personaje humano no puede tener una Puntuación de Fábula a menos que esté en el Reino Feérico - todos los Puntos de Fábula y la Puntuación de Fábula desaparecen al salir del Reino Feérico. Y si un personaje vuelve al Reino Feérico comienza sin Puntos de Fábula ni Puntuación de Fábula, independientemente del total que hubiese conseguido en una visita anterior."
+    },
+    {
+     "c": "Ganar puntos de fábula"
+    },
+    {
+     "p": "En términos generales, cada vez que se le presenta al personaje la opción de actuar a favor o en contra de una historia feérica y elige la primera, gasta vitalidad y gana un Punto de Fábula a cambio. Adquirir Puntos de Fábula a menudo requiere actuar de acuerdo con una necesidad dramática más que con sentido común; a continuación se dan algunos ejemplos. Hay que destacar que se trata de una única entrega de premios; un personaje que ha decidido comer comida feérica mientras está en el Reino Feérico no gana un Punto de Fábula cada vez que come una comida, sólo cuando toma la decisión de hacerlo por primera vez."
+    },
+    {
+     "l": [
+      "Comer alimentos originarios del Reino Feérico;",
+      "Aceptar medios de transporte fantásticos o inusuales;",
+      "Enfrentarse a un obstáculo en sus propios términos (por ejemplo, una confrontación de acertijos con un dragón en lugar de una batalla);",
+      "Identificarse con el Héroe (ver El camino del destino, más adelante);",
+      "Mostrar a un villano derrotado misericordia a pesar de que sabe que volverá para causar problemas más tarde en la historia;",
+      "Romper deliberadamente una prohibición (ver Actos, más adelante);",
+      "Usar un artefacto de la trama (ver Historias Influenciadas por el Jugador, más adelante)."
+     ]
+    },
+    {
+     "p": "Esta lista no es exhaustiva; cualquier evento dramático y entretenido debería ser recompensado con Puntos de Fábula, y a los jugadores les debería resultar fácil obtener 10 o más para sus personajes en cada sesión en el Reino Feérico, si así lo desean."
+    },
+    {
+     "p": "Gestionar Puntos de Fábula es una consideración importante para un jugador en una aventura ambientada en el Reino Feérico. El personaje es recompensado por participar en la historia con bonos cada vez mayores a sus acciones; pero al completar la búsqueda, la Puntuación de Fábula final del personaje determina la cantidad de tiempo que ha pasado en el mundo real y la cantidad de informidad que el personaje ha ganado de su estancia en el Reino Feérico (ver Dejando el Reino Feérico, más adelante). Los viajeros experimentados en el Reino Feérico muestran mucho menos entusiasmo por una Puntuación de Fábula alta que los novatos."
+    },
+    {
+     "c": "Convertirse en feérico a través de la fábula"
+    },
+    {
+     "p": "La Fábula también puede dejar una huella en el personaje; aquellos que han gastado mucha vitalidad en el Reino Feérico a menudo adoptan una naturaleza parecida a la feérica. La Puntuación de la Fábula de un personaje representa la magnitud de los cambios que le afectan. Un jugador puede elegir intercambiar un número de Virtudes de su personaje igual a la Puntuación de Fábula por Virtudes listadas en el Capítulo 3: Personajes Feéricos; Las Virtudes mayores cuentan como tres Virtudes para estos propósitos. Si un jugador toma la decisión de hacer esto, el Director de Juego y/o la compañía deben intercambiar un número igual de sus Defectos por los listados en el Capítulo 3. Siempre que la Puntuación de Fábula del personaje aumente, el jugador puede decidir cambiar una nueva Virtud, o bien mantenerla en reserva - tal vez para el intercambio de una Virtud mayor, o para permitir que el personaje desarrolle una Virtud particularmente útil según sea necesario (ver más adelante)."
+    },
+    {
+     "p": "Cuando el personaje regresa al mundo mundano, su selección normal de Virtudes es restaurada. Pero si alguna vez regresa al Reino Feérico, todas las virtudes y defectos que se intercambiaron vuelven a aparecer. Además, a medida que desarrolle una nueva Puntuación de Fábula en su viaje subsiguiente, podrá continuar intercambiando Virtudes y Defectos. Por lo tanto, el jugador debe registrar todos los cambios en la versión feérica del personaje en una copia de su hoja de personaje que sólo se utiliza en el Reino Feérico. Los personajes que hacen muchos viajes repetidos al Reino Feérico se transforman gradualmente en seres feéricos, y eventualmente pueden encontrar preferible permanecer en el Reino Feérico y saborear sus nuevos poderes."
+    },
+    {
+     "p": "Con el acuerdo de su compañía, el jugador también puede elegir Virtudes que no son específicas de los seres feéricos pero que son temáticamente apropiadas. Cualquier Virtud obtenida que otorgue puntos de experiencia (como Guerrero) otorga Habilidades como Pretensiones, no Habilidades reales. Si el personaje toma una Virtud que afecta a su forma física (como el Feérico humanoide), obtiene los beneficios de tener un cuerpo glamoroso -como la inmunidad a la Fatiga y a la Decrepitud- y la capacidad de eliminar las heridas al final de la escena (que, para los personajes que aún son humanos, es cuando abandonan el Reino Feérico). Él debe tomar una de estas Virtudes antes de que pueda tomar la Virtud de Poderes incrementados. Para un personaje humano en el Reino Feérico, esta Virtud otorga una Reserva de Poder en lugar de una Puntuación de Poder; los Puntos de Poder pueden ser gastados en poderes adquiridos a través de más Virtudes feéricas, y la reserva máxima es usada para calcular la Penetración. Sin embargo, el personaje no gana ninguna Resistencia mágica o inmunidad a la informidad. El personaje no puede coger Virtudes que requieran una Reserva de Poder (tales como Poderes feéricos) hasta que haya cogido la Virtud de Poderes incrementados. Se asume que todos los personajes son ligeramente cognoscentes, en el sentido de que saben que son seres humanos que han adquirido las características de un ser feérico."
+    },
+    {
+     "p": "Al decidir sobre los Defectos, aquellos que son intercambiados primero deben ser aquellos que pertenecen al mundo mundano, tales como el Contienda o Forajido; otros Defectos pueden ser alterados para que pertenezcan feéricos. Un Mentor mundano podría ser reemplazado por un Mentor feérico, y unas Molestias sobrenaturales mágicas podría convertirse en unas feéricas, por ejemplo. Otros Defectos que son apropiados (como Desfigurado y Maleficio mayor/menor) también pueden ser usados para reemplazar los Defectos del personaje. Un personaje que obtiene un cuerpo feérico (como la Virtud Feérico humanoide) debe adquirir un Defecto de Protección tradicional."
+    },
+    {
+     "p": "Ejemplo: Coll el grog gana una Puntuación de Fábula de 1 mientras visita Arcadia. Durante la aventura es casi asesinado por algunos lobos feéricos cuando falla una tirada de Sigilo. Su jugador decide cambiar su virtud Maña en Sigilo (¡que claramente no está funcionando!) por la virtud Feérico humanoide. El Director de Juego decide que debe adquirir una Protección tradicional (lobos) en lugar de Criminal marcado (la cual es inapropiada entre los seres feéricos). Más adelante en la historia, su Puntuación de Fábula aumenta a 2 durante un encuentro con una dama feérica, donde se jacta de su destreza sexual. Decide cambiar su Virtud de Contactos sociales por una nueva Virtud, la Reputación como Confianza. Uno de los otros jugadores sugiere que él también debe adquirir el Defecto Desfigurado (excesivamente priápico, falo enorme) a cambio de su Defecto de Debilidad por las Mujeres, y el resto de la compañía está de acuerdo."
+    },
+    {
+     "p": "A menudo la resolución de una historia feérica depende de la habilidad de realizar algún acto mágico. Para que un hombre pueda escalar un acantilado de cristal, necesita tomar lecciones de los pájaros sobre cómo volar. Para escapar de un gigante, los personajes deben hacer que un peine se transforme en un matorral intransitable. Para rescatar a la princesa, el héroe debe caminar entre las llamas. En el Reino Feérico no es necesario ser un mago para hacer maravillas: se pueden obtener tales poderes del glamour. Cualquier personaje con una Puntuación de Fábula que no haya sido totalmente utilizada para intercambiar Virtudes puede aprender de un ser feérico cómo duplicar los efectos de cualquier poder o Virtud que posea. Estos poderes se ganan como bendiciones menores o mayores (ver Capítulo 5: Toques del Reino Feérico) según corresponda. Los Defectos adquiridos a cambio son a menudo Amuletos Menores o Mayores (de nuevo, ver Capítulo 5: Toques del Reino Feérico). La instrucción necesaria toma entre unos minutos y varios días, dependiendo de las necesidades de la historia, y a menudo el donante tiene que renunciar a la habilidad que está enseñando: un pájaro que enseña a alguien a volar pierde la habilidad por sí mismo. Es comprensible que los seres feéricos a menudo odien enseñar tales habilidades, y pueden requerir persuasión."
+    }
+   ]
+  },
+  {
+   "id": "b-creatividad",
+   "n": "Creatividad",
+   "pags": "27-29",
+   "pdf": 27,
+   "bloques": [
+    {
+     "h": "Creatividad en el reino feérico"
+    },
+    {
+     "p": "El Reino Feérico está sujeto a la creatividad humana, como todo lo feérico. Los personajes con la chispa creativa necesaria pueden negociar con el propio Reino Feérico; a cambio de una actuación creativa, el personaje puede alterar el entorno del Reino Feérico, el simbolismo de la escena actual o la actitud de los seres feéricos que participan en la escena. Hacer cambios en el Reino Feérico requiere un intercambio; el personaje gasta vitalidad a cambio de la capacidad de cambiar la naturaleza del Reino Feérico. Dado que el gasto de vitalidad del personaje se grafica con la adquisición de una Puntuación de Fábula, cualquier personaje con Puntos de Fábula no gastados puede intentar representar un cambio en la historia que él y sus compañeros están experimentando actualmente. Para iniciar un cambio, el personaje debe hacer una oferta - una descripción del cambio que desea causar, ya sea en palabras o a través de otro medio creativo como la actuación o la artesanía. Incluido en la oferta está la promesa de un servicio que proporciona la vitalidad necesaria para hacer el cambio. Si la oferta es aceptada entonces el cambio ocurre como se describe."
+    },
+    {
+     "c": "Elaborar una oferta"
+    },
+    {
+     "p": "Las ofertas se suelen hacer verbalmente, ya sea usando Encanto o Habilidad Profesional: Narrador de cuentos. Los artistas de actuación pueden utilizar otras habilidades profesionales, y un artesano puede trabajar sus esperanzas en un objeto, y ofrecerlo en su lugar. Las ofertas elaboradas a mano toman la misma cantidad de tiempo para ser hechas como un objeto mundano, y por lo tanto esta no es la opción favorita mientras se está en el Reino Feérico, excepto para artesanías simples como el tallado. Aunque algunos artículos pueden ser preparados antes de entrar en el Reino Feérico y terminados en una fracción del tiempo habitual. Una oferta construida con insuficiente habilidad siempre falla, porque el ser feérico no puede comprender su valor."
+    },
+    {
+     "p": "Total Oferta: Comunicación + Encanto o Habilidad (Profesión) o Habilidad (Artesanía) + Modificador de Oferta + Modificador de Promesa + Modificador de Cambio + dado de estrés."
+    },
+    {
+     "p": "Hacer una oferta requiere el gasto de un Punto de Fábula y un Nivel de Fatiga a Largo Plazo; junto con la Promesa (ver más adelante), estos sacrificios proporcionan la vitalidad necesaria para realizar un cambio en todo el Reino Feérico. El coste de Puntos de Fábula y el cansancio se producen independientemente de que la oferta sea aceptada o no, pero el personaje no está obligado a su Promesa si la oferta no se acepta."
+    },
+    {
+     "p": "El Factor de Dificultad requerido para hacer un cambio utilizando la creatividad no depende de la magnitud del cambio. En su lugar, depende de la magnitud del obstáculo que el cambio permita superar al protagonista humano. Cuanto más simplifica un cambio la realización de la historia, mayor es la compensación que el glamour del ser feérico principal exige por la vitalidad que el ser humano se niega a expresar al superar el obstáculo."
+    },
+    {
+     "p": "La tabla que aquí se presenta clasifica las amenazas por el grado de daño que pueden causar al ser humano individual, si no son superadas por el cambio deseado. Los seres feéricos cuentan historias que se adaptan a los seres humanos disponibles, y escalan el nivel de desafío para que fuerce al ser humano a un estado emocional óptimo. La dureza de los seres humanos individuales varía, lo que significa que un campesino con una voz de canto excelente puede encontrar a un duende como una amenaza mortal, mientras que un juglar apoyado por un grupo de magos merinitas y sus grogs puede encontrarlo como una trivialidad enorme."
+    },
+    {
+     "p": "Factor de Dificultad: 6 Nivel de amenaza: Trivial Efecto: Una amenaza de este nivel causa incomodidad e inconveniencia, pero rara vez causa heridas."
+    },
+    {
+     "p": "Factor de Dificultad: 9 Nivel de amenaza: Menor Efecto: Una amenaza de este nivel daña el equipo de los personajes, o causa heridas menores, pero rara vez mata a los personajes."
+    },
+    {
+     "p": "Factor de Dificultad: 12 Nivel de amenaza: Seria Efecto: Una amenaza de este nivel a menudo causa daño a los personajes y los hiere gravemente o los mata en algunos encuentros."
+    },
+    {
+     "p": "Factor de Dificultad: 15 Nivel de amenaza: Mayor Efecto: Una amenaza de este nivel a menudo hiere gravemente a los personajes y los mata en la mitad de los encuentros."
+    },
+    {
+     "p": "Factor de Dificultad: 18 Nivel de amenaza: Abrumadora Efecto: Una amenaza de este nivel suele matar a los personajes."
+    },
+    {
+     "c": "Modificadores de la oferta"
+    },
+    {
+     "p": "Ciertas situaciones ofrecen bonos a las tiradas por hacer ofertas a los seres feéricos en el Reino Feérico. Un personaje sólo puede ganar una sola bonificación de una virtud, o por una oferta de bienes, se utilizará la bonificación más alta que se pueda aplicar. Esto incluye Virtudes no enumeradas aquí; un personaje con Maña en Encanto y Creatividad sólo recibe un bono de +3. Se pueden aplicar otros modificadores de acuerdo al entorno, a la actitud o al cambio simbólico deseado; véase el texto principal para más detalles."
+    },
+    {
+     "p": "Las historias que tienen lugar en el Elíseo son muy resistentes a este proceso debido a la fiel repetición de leyendas por parte de los mortales en una forma inmutable. En consecuencia, las tiradas de oferta para provocar cambios en el Elíseo tienen una penalización de 6. La excepción a esto es si los esfuerzos creativos se dirigen hacia la restauración de una historia Elísea de nuevo en el buen camino después de que ha ido por mal camino a través de las acciones de los personajes; en esta situación todos los Factores de Dificultad se reducen en 3."
+    },
+    {
+     "p": "Modificador de la oferta: +1 Situación: Ofrecer bienes mortales menores que contienen vitalidad, como pan, cerveza, leche, queso y vino."
+    },
+    {
+     "p": "Modificador de la oferta: +2 Situación: Ofrecer artesanías mortales que expresen creatividad, como ropa, herramientas u ornamentos."
+    },
+    {
+     "p": "Modificador de la oferta: +3 Situación: Virtud de Creatividad, u ofrecer artículos altamente deseables como los niños humanos."
+    },
+    {
+     "p": "Si la compañía está utilizando las reglas para la creación artística de Arte y Academia, los siguientes bonos también pueden ser ganados:"
+    },
+    {
+     "p": "Modificador de la oferta: + 1 por cada 3 puntos (o fracción) de Reputación Situación: Reputación artística Modificador de la oferta: + 1 por cada 5 puntos (o fracción) de la Puntuación de Poder."
+    },
+    {
+     "p": "Situación: Poder cedido por un Patrón Feérico"
+    },
+    {
+     "c": "La promesa de servicio"
+    },
+    {
+     "p": "Además de ofrecer bienes mundanos y el regalo personal de la vitalidad, el personaje humano debe hacer la promesa de realizar alguna acción que simbólicamente transfiera la vitalidad al Reino Feérico. Esta promesa puede ser totalmente simbólica y cumplida de inmediato, o puede implicar un complejo plan para conceder una gran ayuda, representando así una historia. Es esta acción -o la promesa de la acción- la que niega la amenaza que representa la historia. Naturalmente, cuanto mayor es la promesa, mayor es la bonificación a la Total de la Oferta, pero ¡ay de aquellos que incumplan una promesa hecha al Reino Feérico!"
+    },
+    {
+     "p": "Modificador de promesa: –6 Situación: Las acciones mundanas superan por completo la amenaza."
+    },
+    {
+     "p": "Ejemplo: El gigante que bloquea el paso acepta deponer sus armas después de estrechar la mano."
+    },
+    {
+     "p": "Modificador de promesa: –3 Situación: La amenaza puede ser evadida con una serie de acciones simbólicas simples. Ejemplo: El gigante que bloquea el paso acepta arrodillarse, y si un personaje puede cortarle la cabeza con un solo golpe, él y sus compañeros pueden continuar."
+    },
+    {
+     "p": "Modificador de promesa: 0 Situación: El personaje puede seguir una historia convencional para superar la amenaza."
+    },
+    {
+     "p": "Ejemplo: El gigante que bloquea el paso permite el paso si un personaje puede infligirle una herida en combate individual."
+    },
+    {
+     "p": "Modificador de promesa: +3 Situación: Un plan astuto con una alta probabilidad de fracaso sigue siendo necesario para superar la amenaza."
+    },
+    {
+     "p": "Ejemplo: El gigante que bloquea el paso permite el paso si el personaje promete recuperar su corazón de las garras de la bruja que lo ha robado."
+    },
+    {
+     "c": "Cambios en el entorno"
+    },
+    {
+     "p": "Un personaje puede utilizar Habilidades Artísticas para alterar el entorno en áreas feéricas. Magos y seres feéricos altamente cognoscentes entienden que lo que realmente está sucediendo es que el artista está alterando el glamour que el ser feérico principal ha extendido por la zona. El glamour del ser feérico permite mejorar la historia de una manera solicitada por el ser humano. A cambio, el ser feérico es capaz de cosechar un poco de la vitalidad del ser humano, cuando la historia concluya, y además puede obtener otros beneficios a través de la negociación."
+    },
+    {
+     "p": "Modificador de cambio: +3 Cambio deseado: Cambia un solo objeto en el entorno para que los personajes lo usen como herramienta para superar la amenaza. Modificador de cambio: 0 Cambio deseado: Cambia el entorno inmediato para que los personajes obtengan una ventaja sustancial contra la amenaza."
+    },
+    {
+     "c": "Cambios de actitud"
+    },
+    {
+     "p": "El cambio más simple que el ser feérico puede aceptar es una alteración en su papel en la historia. Un ser feérico que bloquea el progreso de los personajes, que les permite pasar a cambio de un barril de cerveza, está aceptando un cambio de actitud. Tomando un objeto simbólico ofrecido por los humanos, y cosechando un poco de vitalidad a medida que avanza su historia, el ser feérico acepta un pequeño cambio en la parte de su glamour que afecta a su actitud. Los seres feéricos poderosos, que presentan mayores desafíos, requieren mayor impulso para alterar su papel. Los cambios de actitud por lo general sólo duran una sola transacción, y pueden ser hacia una sola persona."
+    },
+    {
+     "p": "Modificador de cambio: –3 Cambio deseado: Cambia las intenciones de un ser feérico para que los personajes obtengan una ventaja sustancial. Esto puede expresarse cambiando los Rasgos de Personalidad aparentes del ser feérico hasta en 3 puntos."
+    },
+    {
+     "p": "Modificador de cambio: –6 Cambio deseado: Cambia la forma de pensar de un ser feérico. Esto puede expresarse cambiando los rasgos de personalidad aparentes del ser feérico hasta en 5 puntos."
+    },
+    {
+     "c": "Cambios en el simbolismo"
+    },
+    {
+     "p": "Un personaje con una comprensión del simbolismo puede ser capaz de alterar el glamour del ser feérico para que sus motivos cambien. Esto tiene efectos profundos sobre el ser feérico, ya que la apariencia, las acciones y los pensamientos de un ser feérico están íntimamente conectados. No hay una manera simple para que un humano sepa qué cambios son posibles dentro del glamour del ser feérico antes del intento, y muchos seres feéricos se enojan por los esfuerzos para reescribir su naturaleza."
+    },
+    {
+     "p": "Modificador de cambio: –3 Cambio deseado: Cambiar el motivo de un ser feérico para que los personajes obtengan una ventaja sustancial. Esto puede expresarse cambiando el papel del ser feérico por otro papel fuertemente relacionado."
+    },
+    {
+     "p": "Modificador de cambio: –6 Cambio deseado: Cambia el papel de un ser feérico completamente. Esto puede expresarse cambiando el papel del ser feérico por otro papel levemente relacionado."
+    },
+    {
+     "c": "Un ejemplo del uso de la creatividad"
+    },
+    {
+     "p": "Los personajes se encuentran en los bosques de la Reina del Invierno, y están caminando hacia su palacio. Una ventisca de mortal es una Amenaza Seria (Factor de Dificultad 12). Uno de los personajes jugadores es un juglar con una puntuación de Comunicación + Habilidad Profesión de 8 y la Virtud de Creatividad, que le proporciona un Total de Oferta base de 11, antes del dado de estrés y bonificaciones. Sabe que puede usar su arte para cambiar la forma en que progresa la historia, pero se detiene a considerar sus opciones y pide consejo a sus magos. Él puede:"
+    },
+    {
+     "l": [
+      "Hacer que uno de los árboles cercanos se convierta en una cabaña, para esconderse de la tormenta (+3 cambia un solo objeto, -6 sólo requiere acciones mundanas), para un -3 en su tirada y pocas repercusiones;",
+      "Cantar al suelo a su alrededor sobrea la primavera (0 cambios de entorno, -6 sólo requiere acciones mundanas), para un -6 en su tirada, pero puede causar alarma a los seres feéricos cercanos;",
+      "Atraer a una doncella de hielo local y ofrecerle cortejarla y acostarse con ella, si ella descongela la tierra alrededor de su campamento (-3 cambia la mente de un ser feérico local, -3 requiere acciones simples pero ritualizadas), para un -6 en su tirada, y requiere un tirada de Don de gentes. Permite un fácil paso a través del área por donde la doncella de hielo se encuentra, protegiéndoles de las inclemencias del tiempo mientras acampa y de los seres feéricos más débiles que ella;",
+      "Canta el hermoso regalo que le traería a la Reina del Invierno si no fuera tan dura y cruel, asumiendo que la ventisca representa su actitud (-6 cambia un papel mayor del ser feérico, +3 por hacer la compañía un plan astuto y peligroso), para un -3 en su tirada. Descongela la disposición de la Reina hacia el grupo, facilitando todo el viaje, pero el juglar necesita el regalo perfecto o un plan astuto para evitar la muerte cuando los personajes lleguen al Palacio."
+     ]
+    },
+    {
+     "caja": "Consecuencias de la creatividad",
+     "p": [
+      "El uso de la creatividad en el Reino Feérico permite a un personaje cambiar una historia, y potencialmente eludir un elemento dramático de esta. Sin embargo, la intención es que este proceso nunca se resuelva con una simple tirada; para hacer cambios relativamente menores en un ser feérico, el personaje debe idear una forma inteligente de emplear sus habilidades creativas, y a menudo también debe prometer una historia a cambio de la resolución. Además, el coste en términos de Puntos de Fábula y Fatiga limita el uso de esta mecánica en cualquier historia. La creatividad no puede permitir prescindir por completo de toda una historia, sólo de un elemento de la trama. Y al fomentar formas creativas de negociar para salir de una situación que no pueden resolver a su manera habitual, los personajes de los jugadores están generando historias y alimentando al ser feérico. Un Director de Juego debe asegurarse de que se pueda disfrutar tanto de los cambios creativos como de la historia original."
+     ]
+    },
+    {
+     "caja": "Salir usando misterios merinitas",
+     "p": [
+      "Los miembros de la Casa Merinita que se inician en la Virtud Mistérica de Viaje Arcadiano (Casas de Hermes: Cultos Mistéricos, página 92) pueden salir del Reino Feérico con mayor facilidad y precisión que otros personajes. No sólo pueden irse antes de que termine la historia, sino que también pueden elegir su destino. El mago debe tener un amuleto para este proceso (ver Misterios Arcadianos en Entrando en el Reino Feérico, más arriba), y debe generar un Total de Viaje Arcadiano igual a (13 - modificador de aura de destino) x 3. Si tiene una Conexión Arcana con su destino, resta 6 del Factor de Dificultad. Puede salir del Reino Feérico con tantos viajeros adicionales como su puntuación en Magia Feérica; estos no tienen por qué ser aquellos con los que entró en el Reino Feérico. Cualquiera que deje atrás debe encontrar su propio camino a casa. Las reglas para determinar el paso del tiempo y la informidad se aplican a los personajes que salen del Reino Feérico a través del Viaje Arcadiano como cualquier otro personaje."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-salir",
+   "n": "Salir del reino",
+   "pags": "29-31",
+   "pdf": 29,
+   "bloques": [
+    {
+     "h": "Saliendo del reino feérico"
+    },
+    {
+     "p": "Las aventuras en el Reino Feérico terminan cuando la historia llega a su fin. Debido a la naturaleza de las historias en el Reino Feérico siempre hay un final concluyente: el héroe triunfa sobre el villano, recupera a la princesa, o no logra salvar su reino de su medio hermano. Una vez que la historia ha seguido su curso natural, los personajes se encuentran de nuevo con el Guardián del Umbral, que los envía a casa. En la mayoría de los casos, el Guardián aparece ligeramente diferente a cuando los personajes lo conocieron por primera vez, dependiendo del resultado de la historia. Por ejemplo, si una historia giraba en torno a la lucha contra la fuerza del invierno y la restauración de la primavera, entonces el antiguo ciervo blanco que inicialmente prohibió su paso puede regresar como un ciervo moteado. Si la historia termina cuando el héroe se casa con la princesa, la novia puede transformarse en la bruja que actuó como el Guardián. La inscripción en un monolito puede cambiar, o una barrera de espinas se transforma en un jardín de rosas. Cualquiera que sea el cambio, pasar al Guardián la segunda vez devuelve a los personajes al mundo mundano. Suelen ser depositados en el mismo lugar del que salieron, pero los personajes que aprovechan el Camino Madre (ver más adelante) intencionadamente o por accidente se encuentran en otro lugar."
+    },
+    {
+     "p": "Los personajes no pueden prolongar su estancia en el Reino Feérico negándose a participar en historias. Por ejemplo, consciente del efecto de dilatación del tiempo del Reino Feérico (ver más adelante), un mago podría decidir pasar una temporada estudiando en Arcadia asumiendo que una minúscula cantidad de tiempo podría pasar en el mundo real. Sin embargo, esto nunca funciona. La esencia misma del Reino Feérico es la historia, y la aventura vendrá literalmente llamando a la puerta del personaje. Además, la resolución de la más mínima de las molestias pone fin a la historia y el personaje se encuentra de nuevo en el mundo mundano."
+    },
+    {
+     "caja": "La naturaleza subjetiva del tiempo",
+     "p": [
+      "¿Qué pasa si un grupo de personajes viaja al Reino Feérico y se encuentra con otro ser humano que ha estado allí durante una cantidad diferente de tiempo real - y luego regresan todos juntos? Por ejemplo, los personajes pretenden liberar al cautivo de un ser feérico de varios meses de cautiverio. En caso de que esto ocurra, el Director de Juego debe determinar lo que sucederá cuando todos regresen juntos; aquí se dan algunas posibilidades. Se debe tener en cuenta que los efectos de tal situación no deben conocerse antes del evento de rescate, y pueden ser diferentes la próxima vez que ocurra tal situación.",
+      "• El tiempo pasa al ritmo determinado por los rescatadores.",
+      "• Como arriba, pero la persona rescatada envejece el número de años de diferencia.",
+      "• El tiempo pasa al ritmo determinado por el personaje rescatado.",
+      "• El personaje rescatado desaparece al llegar al mundo mundano, para reaparecer años más tarde, una vez transcurrido el tiempo adecuado.",
+      "• La persona rescatada es reemplazada por una réplica exacta feérica.",
+      "• No parece que ocurra nada inapropiado."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "",
+      "cab": [
+       "Puntuación de Fábula",
+       "1 día feérico dura…"
+      ],
+      "filas": [
+       [
+        "0",
+        "1 hora"
+       ],
+       [
+        "1",
+        "12 horas"
+       ],
+       [
+        "2",
+        "1 día"
+       ],
+       [
+        "3",
+        "3 días"
+       ],
+       [
+        "4",
+        "1 semana"
+       ],
+       [
+        "5",
+        "1 mes"
+       ],
+       [
+        "6",
+        "1 estación"
+       ],
+       [
+        "7+",
+        "1 año"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "La informidad y el paso del tiempo"
+    },
+    {
+     "p": "Nadie deja intacto el Reino Feérico. Aquellos personajes que se deleitaron con las historias que protagonizaron pueden haber sido ayudados por la vitalidad que acumularon (en términos de Puntos de Fábula), pero esta vitalidad hace que sean más propensos a sufrir efectos permanentes de la aventura en términos de Puntos de Informidad. Además, estos personajes pueden descubrir que han estado fuera mucho más tiempo de lo que creían; y que han pasado semanas, meses o incluso años cuando pensaban que eran sólo días."
+    },
+    {
+     "p": "Por el contrario, los personajes que se resisten obstinadamente a la tentación de la historia tienen más dificultades para resolver los problemas para volver a casa (ya que no acumulan Puntos de Fábula para gastar), pero al evitar la historia han resistido el efecto transformador del glamour del Reino Feérico, y escapan con poca o ninguna Informidad. Además, al rechazar el Reino Feérico, éste los rechaza a ellos a su vez, y toda la experiencia en el Reino Feérico puede tomar menos tiempo de lo que ellos creían."
+    },
+    {
+     "p": "Una vez que la historia haya terminado y los personajes estén listos para volver a casa, si es posible, se convierten los Puntos de Fábula restantes en Puntuación de Fábula. La Puntuación de Fábula Final determina la velocidad a la que pasa el tiempo en el mundo de los mortales:"
+    },
+    {
+     "p": "A medida que el personaje sale del Reino Feérico puede sentir los poderes beligerantes de la mundanidad y el glamour golpeándole, y puede elegir protegerse contra el paso excesivo del tiempo llevándose consigo parte del glamour del reino cuando se vaya. En términos de juego, el jugador puede elegir tomar Puntos de Informidad para su personaje para evitar una dilatación sustancial del tiempo debido a una estancia en el Reino Feérico. Cada punto de informidad tomado reduce la puntuación efectiva de la Puntuación de Fábula en 1. Así, un personaje que haya pasado cuatro días en Arcadia y haya ganado una puntuación de 5 en ese tiempo puede elegir tomar 3 Puntos de Informidad y reducir la duración real de la aventura de cuatro meses a cuatro días."
+    },
+    {
+     "p": "No es necesario ganar puntos de Informidad para mejorar el rápido paso del tiempo, y muchos personajes rechazan instintivamente el canto de sirena del glamour al pasar al mundo mundano. Cualquier personaje con la habilidad Cultura Feérica de al menos 1 es consciente de la posibilidad y puede advertir a otros de la posibilidad de perder tiempo y de cómo evitarlo. Si un grupo de personajes abandona el Reino Feérico al mismo tiempo, todos sufren el mismo efecto de dilatación temporal, igual al de la persona que eligió la fábula con la menor puntuación efectiva. Todos los demás personajes toman suficientes Puntos de Informidad para llevarlos al mismo nivel. Los Magos no necesitan comprobar si entran en Crepúsculo para recibir estos Puntos de Informidad. A diferencia de la dilatación del tiempo en algunas regiones feéricas (Ver Capítulo 1: Naturaleza de lo Feérico), los personajes del Reino Feérico hacen tiradas de envejecimiento de acuerdo con el tiempo pasado en el Reino Feérico, no con el tiempo que ha pasado en el mundo real."
+    },
+    {
+     "p": "Ejemplo: Branoic está perdido en el Reino Feérico, pero está atento a los cuentos de su abuela sobre cómo evitar la generosidad de los seres feéricos (tiene una Cultura feérica de 1). Acepta sólo 3 Puntos de Fábula en los tres días que le lleva completar la historia (puntuación 2 en la fábula), y su jugador opta por tomar 2 Puntos de Informidad al salir del Reino Feérico. Su Puntuación de Fábula efectiva es por lo tanto 0, y cada uno de los tres días que pasó en su aventura duró sólo una hora. Llega a casa antes del amanecer."
+    },
+    {
+     "p": "Ejemplo: Huyendo de la invasión normanda de Inglaterra, un noble sajón llamado Aethelbald entra en el Reino Feérico con la ayuda de una seductora reina feérica que lo desea como sólo los feéricos pueden. Inicialmente él rechaza sus avances, y acumula sólo una pequeña cantidad de vitalidad. Sin embargo, finalmente es conquistado por las artimañas de la reina, y se deleita en la generosidad de su reino. Después de cinco meses de banquetes, caza y aventuras, siente que se ha recuperado lo suficiente y busca el camino a casa. Al cruzar el Umbral se resiste a la llamada del Reino Feérico por su deseo de reincorporarse a la lucha contra sus enemigos normandos, y opta por no tomar Puntos de Informidad. Para su consternación, Aethelbald descubre que ha pasado un año entero por cada uno de los 140 días que pasó con su amante sobrenatural (ya que su puntuación final en la fábula fue de 8), y ahora es el Año 1220 de Nuestro Señor."
+    },
+    {
+     "h": "Viviendo la historia"
+    },
+    {
+     "p": "Un personaje puede literalmente convertirse en una historia viviente en el Reino Feérico. En lugar de participar en historias, el personaje comienza a escenificarlas, y se embarga cada vez más en el glamour del reino. Con el tiempo, el deseo de volver a casa se desvanece por completo, junto con la humanidad del personaje. El glamour del Reino Feérico va sustituyendo a su carne, y el personaje se convierte en un ser feérico. Dado que el personaje se ha retirado del juego al optar por permanecer en el Reino Feérico, no es necesario que haya un mecanismo específico para este proceso; las compañías que necesitan simularlo pueden usar la Virtud mistérica Convertirse en las páginas 93-96 de Casas de Hermes: Cultos Mistéricos, Casa Merinita. Típicamente, este proceso comienza a tener lugar después de varios años de haber obtenido una puntuación de 10 en la fábula."
+    },
+    {
+     "caja": "Ejemplos de mecanismos de trama",
+     "p": [
+      "Los proverbios son excelentes mecanismos de trama, y se anima a los Directores de Juego a utilizar libros o páginas web de proverbios y aforismos para inventar nuevos mecanismos de trama. Aquí hay veinte tramas (algunas proverbiales, otras no) para empezar:",
+      "La caridad comienza en casa Hasta un hombre fuerte se ahoga con armadura La familiaridad genera desprecio Doble peligro El orgullo precede a la caída Errar es humano Un traspié previene una caída La confianza perdida es el corte más cruel Perro ladrador poco mordedor Dale a un hombre una segunda oportunidad Cada \"malo\" tiene su \"peor\"",
+      "Los diamantes pueden pasar desapercibidos si están cubiertos de lodo Palabras amables abren puertas de hierro La cola de un dragón puede parecer una serpiente Cada jardín tiene malezas Cada nube tiene su lado bueno Muchas manos hacen el trabajo liviano No hay nada que temer, sólo al miedo mismo Un problema compartido es un problema reducido a la mitad Lo que no me mata me hace más fuerte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-cuentos",
+   "n": "Hilar cuentos",
+   "pags": "31-32",
+   "pdf": 31,
+   "bloques": [
+    {
+     "h": "Hilando cuentos en el reino feérico"
+    },
+    {
+     "p": "Las historias que tienen lugar en el Reino Feérico son cuentos de hadas de una manera que los cuentos que involucran feéricos en el mundo mundano no lo son. En las historias mundanas, no es posible que un campesino se convierta en príncipe, pero en las feéricas esto no sólo es posible, sino esperado. En el Capítulo 7: Contar Historias Feéricas, se pueden encontrar consejos sobre cómo relatar historias feéricas en general, pero cuando se utilizan estas ideas para aventuras en el Reino Feérico se puede estar menos inhibido. Aquí lo fabuloso es común y las maravillas se pueden comprar por un céntimo el par. Debido a este debilitamiento de los límites de lo creíble y lo banal, las historias que se cuentan en el Reino Feérico deberían ser más vívidas de lo normal y quizás más extrañas. Una forma de hacer una clara separación entre las historias feéricas del mundo mundano y las del Reino Feérico es a través de la participación del público."
+    },
+    {
+     "h": "Participación de la audiencia"
+    },
+    {
+     "p": "Los cuentos de hadas no son cosas estáticas. Cada narrador adornará un cuento mientras lo hace girar, haciéndolo verdaderamente suyo. De este modo, la historia se nutre de la propia creatividad del narrador y atrae incluso a quienes la han escuchado antes. En este sentido, las historias que tienen lugar en el Reino Feérico no necesitan ser fijas e inmutables. Si bien la historia ha definido los dramatis personae y los actos, la interpretación de esos actos por parte de los personajes de los jugadores a menudo puede dar un giro inesperado, y en el propio Reino de las Historias, esto debería ser aún más cierto. Permitir que los personajes cambien las historias que están viviendo a través del gasto de Puntos de Fábula (ver Creatividad en el Reino Feérico, más arriba) pone parte del poder en manos de los jugadores. Otra manera efectiva de hacer que los jugadores inviertan en los cuentos del Reino Feérico es ofrecerles directamente parte del control de la trama. Esto se puede hacer de dos maneras principalmente. Las Historias Impulsadas por los Jugadores son aquellas en las que los jugadores deciden incluso los elementos básicos del escenario y los personajes con los que se encuentran, aunque el Director de Juego sigue controlando la trama subyacente. Alternativamente, las Historias Influenciadas por los Jugadores permiten a un jugador cambiar los eventos que afectan a su personaje sin cambiar el flujo de la historia demasiado dramáticamente."
+    },
+    {
+     "c": "Historias impulsadas por los jugadores"
+    },
+    {
+     "p": "Una manera eficaz de introducir la maravilla y maleabilidad de una historia ambientada en el Reino Feérico es poner las riendas de la aventura inicialmente en manos de los jugadores. Imagínese esto: un grupo de personajes tiene una razón para entrar en el Reino Feérico. Realizan un rito para atraer el Umbral y entrar en La Senda de la Posibilidad. Se encuentran con el Guardián, y negocian el viaje hacia adelante. El Director de Juego entonces anuncia a sus jugadores: \"Dejando atrás al Guardián, os adentráis más en el Reino Feérico. Ante vosotros se encuentra el paisaje de Arcadia. ¿Qué es lo que parece?\""
+    },
+    {
+     "p": "De repente, el control de la historia está en manos de los jugadores. Después de la confusión inicial (reflejada en la confusión de sus personajes, sin duda), comienzan a describir el escenario ante ellos. El Director de Juego debe hacer más preguntas para aclarar la escena ante ellos, buscando maneras de integrar uno de sus elementos de la historia, y asegurándose de que la escena esté debidamente poblada con posibles personajes del Director de Juego, si es apropiado. El contenido de la escena es descrito por los jugadores, pero su papel es determinado por el Director de Juego. Los jugadores pueden describir una escena de nieve con la Reina del Invierno, pero el Director de Juego determina si la reina será la protagonista, antagonista o simplemente el color de fondo de la historia."
+    },
+    {
+     "p": "Esta técnica sólo será efectiva la primera vez que un grupo de jugadores experimenten Arcadia. Después de la primera visita -de hecho, después de las primeras escenas de la primera visita- esta técnica pierde rápidamente su enfoque, y el Director de Juego tendrá que ejercer cierto control sobre la historia para asegurarse de que incluye los elementos que ha planeado. Sin embargo, algunas compañías pueden tomar la naturaleza de forma libre de esta técnica, y decidir continuar con historias impulsadas por los jugadores en lugar de adoptar un estilo más tradicional de juego."
+    },
+    {
+     "c": "Historias Influenciadas por los Jugadores"
+    },
+    {
+     "p": "Una alternativa a las historias impulsadas por los jugadores, pero que todavía no regresan totalmente a las historias del mundo mundano impulsadas por el Director de Juego, son aquellas en las que los jugadores influyen en el resultado de ciertos eventos de una manera que mejora el disfrute para todos sin abandonar el punto de la historia en sí. Esto se puede hacer entregando a cada jugador un artefacto argumental que podrá utilizar una vez durante la aventura en el Reino Feérico. Un artefacto argumental debe encapsularse en una frase o proverbio sucinto, como \"la miseria ama la compañía\" o \"nunca juzgues un libro por su portada\", y entregarse en secreto al jugador. En cualquier momento del juego, el jugador puede elegir influir en la trama empleando su artefacto, lo cual debe hacer revelando el artefacto al Director de Juego y describiendo brevemente cómo se puede usar el artefacto para cambiar la situación actual. Un artefacto argumental se aplica al propio personaje del jugador, y puede cambiar la situación sólo para ese personaje; aunque los personajes del Director de Juego y quizás cualquier personaje del grupo pueden verse afectados indirectamente. Un artefacto argumental no puede influir directamente en el personaje de otro jugador. El Director de Juego debe tratar de encontrar una manera de integrar las sugerencias del jugador en la escena, pero no está obligado a hacerlo y siempre puede vetar el uso de un artefacto argumental si no parece apropiado. Si el artefacto argumental es rechazado por el Director de Juego, entonces el jugador puede intentar usarlo más adelante en la historia."
+    },
+    {
+     "p": "Ejemplo: En la corte del Rey del Verano, el personaje de Mark insulta accidentalmente al rey, y es condenado a prisión en espera de juicio. Richard (otro jugador) emplea su artefacto argumental \" la miseria ama la compañía \" y sugiere al Director de Juego que su mago sea condenado junto con el personaje ofensor, ya que Richard cree que los dos personajes juntos pueden escapar. Su director de Juego está de acuerdo, y el rey considera que como el mago se rió del insulto, sufrirá la misma suerte que el calumniador. Hay que tener en cuenta que Mark no pudo haber usado el mismo artefacto argumental para arrastrar al mago de Richard al mismo destino que su propio personaje, porque los artefactos argumentales no funcionan en el personaje de otro jugador."
+    },
+    {
+     "p": "Los artefactos argumentales no deben adaptarse a las particularidades de la historia. Es decir, la resolución exitosa de una historia no debería depender de que un jugador emplee el artefacto argumental que se le ha asignado. Los artefactos argumentales se asignan a jugadores, no a personajes. Si estás usando el estilo de juego de grupo de Ars Magica Quinta Edición, entonces el jugador debe usar su artefacto argumental en su personaje mago o compañero en lugar de cualquier personaje grog que esté representando actualmente. Sin embargo, esto no es una regla dura y expedita, y el artefacto argumental se podría utilizar para mejorar el juego al máximo. Emplear con éxito un artefacto argumental vale la recompensa de un punto de la confianza al final de la historia, y también gana un Punto de Fábula el personaje al que se le aplicó."
+    },
+    {
+     "c": "Peligros en las historias impulsadas por los jugadores"
+    },
+    {
+     "p": "Las Historias Influenciadas por el Jugador son una técnica efectiva para contar historias, pero el Director de Juego debe tener cuidado de no permitir que sus jugadores dominen la historia. Debe estar preparado para vetar cualquier aportación de los jugadores que amenace con desequilibrar el juego o arruinar sus líneas argumentales. Sin embargo, este poder de veto debería utilizarse con moderación, si no, ¿por qué preocuparse en primer lugar por las aportaciones de los jugadores? Hay que recordar que los elementos controlados por el jugador impulsor no pueden determinar el papel de un elemento dado, sólo su descripción, por lo que un jugador impulsor no puede crear un artefacto que rompa la trama. Un artefacto del jugador impulsor está igualmente limitado en el sentido de que sólo puede afectar a una sola escena (y al propio personaje del impulsor), por lo que no hay artefactos para \"salir de la cárcel\" que pasen por alto el reto presentado por la historia."
+    },
+    {
+     "p": "Otro escollo a evitar es la familiaridad. Si los personajes tienen la (mala) suerte de hacer otro viaje al Reino Feérico, cambia las reglas. Si ha utilizado antes argumentos controlados por el jugador, se pueden utilizar esta vez argumentos influenciados por el jugador. El Reino Feérico en general - y Arcadia en particular - nunca debe ser predecible."
+    },
+    {
+     "caja": "Ejemplo de creación de historia arcadiana",
+     "p": [
+      "Andrea está planeando una aventura en Arcadia. Ella sabe que el propósito del viaje es liberar al sacerdote local de las garras de un ser feérico descontento, por lo que hace del Sacerdote Encantado uno de sus elementos de la historia. También quiere presentarles a sus jugadores una fiesta en particular, Lofanneth Hermano-Lobo, que será importante en una historia posterior. Finalmente, necesita incluir a Arduinna la captora del sacerdote, la villana de la historia, y una variante del elemento del Hombre Pálido descrito más adelante. Ella decide escoger dos elementos más al azar de las tablas más adelante en este capítulo, y llega con el Tambor de Piedra y el Río Herido. Ahora tiene que asociar estos elementos entre sí. Arduinna es claramente la captora del Sacerdote Encantado, y Andrea también decide convertir a Lofanneth Hermano-Lobo en su cautivo, pero lo cubre con un vínculo de rivalidad entre los dos seres feéricos. Andrea hace del Tambor de Piedra la debilidad de Arduinna; el sonido que hace causa que todos sus poderes cesen. Lofanneth es el benefactor que es el medio por el cual los héroes (es decir, los personajes) adquieren el Tambor, ya que sabe dónde está escondido. Pero dado que está bajo el poder de Arduinna, no puede decírselo a nadie. Por último, el río herido (una extraña combinación, pero surgió al azar y a Andrea le gustó la idea de un río de sangre) es donde se esconde el tambor, pero Andrea también decide vincularlo a Arduinna, ya que se baña allí todos los días para renovar su poder.",
+      "A partir de un puñado de elementos, Andrea ha inventado una historia en cuestión de minutos que tiene la sensación de un cuento feérico. Aún no conoce los detalles, pero el marco ya está ahí. Como ya sabe que los personajes entrarán en Arcadia utilizando un río como límite geográfico, decide que éste se convertirá en el río Herido una vez que crucen el Umbral, convirtiéndose en el primer elemento de la historia que se encuentre. Entonces se encontrarán con un acto de Transferencia que les llevará a Arduinna (iniciando un Reconocimiento) o a Lofanneth (iniciando una Recepción)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-arcadia",
+   "n": "Arcadia",
+   "pags": "32-34",
+   "pdf": 32,
+   "bloques": [
+    {
+     "h": "Arcadia"
+    },
+    {
+     "p": "Arcadia es la cara del Reino Feérico donde nacen nuevas historias. Puede ser un lugar de fantasioso capricho, terror abyecto, alta fantasía, o derramamiento de sangre ardiente, o quizás todo esto y más. De las tres caras del Reino Feérico que se presentan en este capítulo, Arcadia es con la que los jugadores de Ars Mágica de siempre estarán más familiarizados, y para los personajes \"conocedores\" es el lugar al que suelen referirse cuando hablan del Reino Feérico."
+    },
+    {
+     "p": "La Senda de la Posibilidad debe su nombre a que los viajes a Arcadia no tienen plan (como en el Elíseo) ni propósito (como en Eudokia). Principalmente, por lo tanto, es un lugar de aventura y experiencia. Arcadia responde a las percepciones de aquellos que lo experimentan, y a diferencia de muchas historias en una sesión de juego típica, los jugadores tienen tanta influencia sobre el flujo de la historia como el Director de Juego."
+    },
+    {
+     "h": "Los habitantes de arcadia"
+    },
+    {
+     "p": "Todo en Arcadia es potencialmente feérico - las criaturas, los objetos, incluso el paisaje por el que caminan los personajes. Más precisamente, cada entidad que llama la atención de los personajes mortales tiene el potencial de convertirse en un elemento de la historia que experimentan mientras están en Arcadia."
+    },
+    {
+     "p": "Los estudiantes de lo feérico han debatido si Arcadia es el hogar de los seres feéricos, o su punto de origen, o si es independiente de los seres feéricos encontrados en el reino mortal. Como la naturaleza de los seres feéricos mismos, tales preguntas no pueden ser contestadas. Los mismos tipos de seres feéricos que se encuentran en el mundo mundano se encuentran en Arcadia, pero aquí todos ellos asumen un papel adicional - El papel es el que les impone la presencia de los personajes. En el mundo mundano, una historia es definida por los seres feéricos que la representan; pero en Arcadia, la historia define al ser feérico."
+    },
+    {
+     "h": "La senda de la posibilidad"
+    },
+    {
+     "p": "Arcadia es el destino más común de los mundanos que entran en el Reino Feérico porque cualquiera de las condiciones que atraen un Umbral puede llevar a La Senda de la Posibilidad. Los Pasos -que son, con mucho, las rutas más comunes hacia el Reino Feérico- conducen casi todos a Arcadia, al igual que las obras de arte improvisadas."
+    },
+    {
+     "c": "Típicos guardianes arcadianos del umbral"
+    },
+    {
+     "p": "Los Guardianes Arcadianos del Umbral son más comúnmente animales o humanos, aunque los otros tipos de guardianes también se dan. Es común que los Guardianes que bloquean La Senda de la Posibilidad coloquen alguna forma de bendición o prohibición sobre los personajes que deciden continuar en el camino. A continuación se presentan algunos ejemplos."
+    },
+    {
+     "l": [
+      "Una mujer, increíblemente vieja, está envuelta en un cálido chal de lana. Aquellos que aceptan su invitación para una comida en la seguridad de su cabaña pierden el Umbral. A los que se niegan educadamente se les advierte amistosamente que no coman nada de lo que se les ofrece.",
+      "Un tortuga que se ha caído de espaldas ruega a los personajes que le devuelvan la seguridad de su estanque, que, según afirma, se encuentra justo al otro lado de un matorral cercano. En realidad, ese camino les lleva de vuelta al mundo mundano. Puede maldecir a los personajes que pasan cerca suyo, prometiéndoles desgracias cerca del agua.",
+      "Una sibila con un libro bajo el brazo que contiene sus profecías. Ella les advierte que regresen al lugar de donde vinieron, ya que ha previsto un destino nefasto para ellos. Si preguntan sobre este destino pero están decididos a continuar, la perdición que ella pronuncie seguro que se producirá.",
+      "Un ganso se para en la bifurcación de un camino. Afirma que un camino conduce a la seguridad (sin revelar que esto equivale al mundo mundano), pero el otro conduce a la excitación y al peligro. Si eligen esta última, les concederá un regalo para ayudarles contra los peligros a los que se enfrentarán.",
+      "Un matorral de rosas silvestres, del color del atardecer. La maraña es casi intransitable, y los que lo intentan están seguros de ser pinchados por las espinas venenosas, pero sin embargo llegarán al Reino Feérico.",
+      "Una esfinge que declara que nadie pasará a menos que puedan decirle un acertijo que no pueda resolver. Los que tienen éxito son castigados por su ingenio."
+     ]
+    },
+    {
+     "h": "Historias arcadianas"
+    },
+    {
+     "p": "En Arcadia, la trepidante Senda de la Posibilidad puede llevar a los personajes en cualquier dirección, pero una aventura arcadiana quizás no sea tan aleatoria como algunos podrían pensar. La diferencia entre esto y una aventura en el mundo mundano es que los jugadores juegan un papel igual en determinar la historia que el Director de Juego. Hay que tener en cuenta que se trata de un porcentaje igual: las historias que se desarrollan en Arcadia no están necesariamente dirigidas por los jugadores. El Director de Juego debe planear los elementos principales de la historia que desea que sus jugadores experimenten, pero no debe encerrar estos elementos de la trama en un orden rígido o un camino lineal."
+    },
+    {
+     "c": "Planificando historias arcadianas"
+    },
+    {
+     "p": "Las historias en Arcadia deben ser libres y flexibles. No debería haber necesidad de seguir un orden lógico en los actos de Arcadia; tal caos es una característica de muchos cuentos feéricos. Por ejemplo, se pueden tomar los siguientes elementos de la historia: el Rey Centeno que ha robado a un niño; un Ratón que conoce la única debilidad del Rey; un Árbol de Plata del que hay que hacer una flecha para matarlo; y un Palacio de Hierba Tejida que es la prisión del niño robado. Si bien esto puede parecer el orden obvio en el que encontrar estos elementos, en realidad pueden ocurrir en cualquier orden. Los personajes podrían visitar primero el Palacio de la Hierba Tejida y rescatar al niño, y pasar el resto de la historia siendo perseguidos por el Rey del Centeno. De lo contrario, podrían conocer primero al Ratón sin darse cuenta de su verdadero valor, y cuando lo buscan de nuevo, la manera en que fue tratado la primera vez determina cuán dispuesto está a ayudar."
+    },
+    {
+     "p": "Hay un método sencillo para elaborar una historia en Arcadia que tendrá el aspecto de un cuento feérico. Más adelante en este capítulo se describen una serie de elementos de la historia - actores, accesorios y escenarios. Las relaciones entre cada uno de estos elementos construyen la historia. Se escogerán un número de elementos de la historia - una buena guía es otorgar un punto de experiencia por cada elemento de historia usado. Estos pueden ser elegidos de las listas que los acompañan, determinados al azar en las mesas, o inventados de su propia imaginación. Se determinará si cada uno de los elementos de la historia será una dramatis persona, o si participará en un acto, o ambos. Ahora se asociará cada uno de estos elementos con uno a tres elementos más a través de un enlace de alguna descripción. Este vínculo puede ser otro acto de la historia (como villanía, engaño, etc.), o puede ser una emoción o debilidad. Finalmente, determinará qué elemento servirá como punto de partida para las aventuras del personaje. Para dirigir la historia en Arcadia, los personajes pasarán de elemento de la historia a elemento de la historia a lo largo de los enlaces que se han proporcionado."
+    }
+   ]
+  },
+  {
+   "id": "b-eliseo",
+   "n": "Elíseo",
+   "pags": "34-38",
+   "pdf": 34,
+   "bloques": [
+    {
+     "h": "Elíseo"
+    },
+    {
+     "p": "En la Tierra de las Leyendas ya se han contado todas las historias. Aquí, los personajes pueden encontrarse con Roland luchando contra los moros en España, participar en el secuestro de Idun de Asgard, o acechar a Teseo en el laberinto en el lugar del Minotauro. No importa que una historia sea poco recordada en el día de hoy; si fue contada, y amada, entonces vive en el Elíseo."
+    },
+    {
+     "p": "Las razones para venir al Elíseo son variadas. Lo más básico es ser testigo de una gran leyenda en acción, aunque la mayoría de los personajes-jugador no son buenos espectadores de estas historias. Hay una fuerte tentación de involucrarse - ¿a quién no le gustaría lanzar hechizos con Merlín o luchar junto a Rómulo? Tal interferencia es usualmente inofensiva, y puede formar una parte importante en una Búsqueda de Iniciación a un Culto de Mistérico. Sin embargo, dado que todas las leyendas del Elíseo derivan de historias contadas por humanos, no es posible descubrir secretos desconocidos para los narradores de la leyenda. La copia feérica de una leyenda local de un dragón no puede ser usada para descubrir la debilidad fatal del dragón, a menos que esa debilidad sea parte de la leyenda. Las palabras susurradas por Odín a su hijo muerto Balder seguirán siendo un misterio para siempre, incluso si los personajes presencian el funeral de primera mano en el Elíseo. Estas historias son sólo copias feéricas de los cuentos verdaderos, y abarcan todas las variantes, giros y permutaciones que se han añadido a lo largo de los años."
+    },
+    {
+     "p": "Sin embargo, las historias de Elíseo pueden servir para algo más que un simple eco de un hecho heroico. Al entrar en La Senda del Destino, un personaje puede asumir intencionadamente el papel de uno de los dramatis personae en una historia adecuada que simboliza una tarea para la que necesita ayuda. Al completar la historia de la manera prescrita por el relato, el \"héroe\" adquiere un impulso vital para alguna tarea adecuada. Este favor es a menudo una profundización en el problema deseado, pero también puede ser algún detalle olvidado de la historia, o bien un objeto sobrenatural o un poder sacado del Reino Feérico para completar su propósito predestinado."
+    },
+    {
+     "p": "Por ejemplo, un mago está buscando la clave de una tradición de nigromancia largamente olvidada (tal vez Nigromancia Cananea, de Ancient Magic, páginas 30-34). Sin embargo, su investigación ha llegado a un callejón sin salida, por lo que decide embarcarse en una búsqueda en Elíseo para adquirir Nuevas Perspectivas. Se centra en la historia de Orfeo y Eurídice, en parte porque trata de los muertos, y en parte porque el tema es la recuperación de algo que se ha perdido. El mago asume el papel de Orfeo, y viaja al Reino Feérico. Se abre paso entre Kerberos y los Jueces de los Muertos, calla el tormento de los condenados con su magia y derrite el corazón de Perséfone. Cuando, como acto final en la recreación de la historia, se da la vuelta para enfrentarse a Eurídice en la boca del túnel desde el Hades, en lugar del fugaz fantasma de su amante, recibe una visión de una ciudad antigua, y ahora sabe dónde debe ir para volver a encarrilar su investigación."
+    },
+    {
+     "p": "La ayuda proporcionada por la conclusión con éxito de una búsqueda en el Elíseo rara vez es directa, y no puede ser de naturaleza no feérica. Por ejemplo, no podía otorgar una Nueva Perspectiva (Magia Antigua, páginas 8-9) de la magia perdida ya que éste es un proceso Mágico; tampoco podía resultar simplemente en que se le diera la respuesta a un problema. Sin embargo, la pista o conocimiento obtenido es suficiente para orientar a los personajes en la dirección correcta."
+    },
+    {
+     "p": "Mientras que una búsqueda Elísea es una forma inusual de avanzar en una trama, es una trama apropiadamente mítica, y puede proporcionar Nuevas Perspectivas o ayuda donde mundanamente no es posible. Requiere una planificación cuidadosa por parte del Director de Juego y de los personajes que tienen la intención de embarcarse en la búsqueda, ya que deben asegurarse de que cada acto de la historia original tenga la misma resolución general en su recreación, incluso si los detalles exactos no son correctos. En el ejemplo dado arriba, no importa cómo se evade a Kerberos, o cómo se impresiona a Perséfone, siempre y cuando estas cosas ocurran."
+    },
+    {
+     "p": "Hay un gran número de historias conocidas por los habitantes de la Europa mítica que son adecuadas para las aventuras en Elíseo. A continuación se enumeran una serie de historias que son apropiadas para las aventuras elíseas; la búsqueda de estos nombres en las bibliotecas y en Internet revelará el texto completo, y se pueden encontrar más ejemplos en las fuentes enumeradas en el Capítulo 8: Bibliografía."
+    },
+    {
+     "c": "La biblia"
+    },
+    {
+     "p": "Puede parecer sorprendente que los relatos bíblicos formen parte de aventuras ambientadas en el Reino Feérico. Sin embargo, se ajustan a todos los requisitos de los cuentos elíseos, ya que se cuentan con frecuencia y provocan una respuesta emocional en el oyente. El Antiguo Testamento, en particular, está lleno de historias muy apropiadas. Aunque se sospecha que muchos de los personajes de estas historias poseían Poderes Divinos, en el Elíseo tienen Poderes feéricos. Recuerde que estos personajes no son realmente los profetas y reyes de la historia, sólo seres feéricos que están interpretando sus papeles. Nadie ha relatado nunca un intento de embarcarse en una historia Elísea tomando el papel de Cristo, ya que esto es demasiado blasfemo para que la mayoría de los personajes lo consideren."
+    },
+    {
+     "l": [
+      "La huida de Lot de Sodoma y Gomorra (Génesis 18-19).",
+      "Jael y Sisera (Jueces 5-6)",
+      "Sansón y Dalila (Jueces 13-16)",
+      "David y Goliat (I Samuel 17)",
+      "El Rey Jereboam y el Profeta (1 Reyes 13)",
+      "La Prueba de Job (Job, passim)",
+      "La conversión de Saulo (Hechos 9)"
+     ]
+    },
+    {
+     "c": "Leyendas de la antigua Grecia y de la antigua Roma"
+    },
+    {
+     "p": "La transmisión de las antiguas leyendas griegas al período medieval dista mucho de ser completa, y sólo los hombres instruidos están familiarizados con ellas. E incluso entonces, tales historias sólo son comúnmente encontradas como contraejemplos para una buena vida cristiana. La historia posterior de Roma -es decir, fuera del período legendario y dentro de los libros de historia- también proporciona una gran cantidad de historias."
+    },
+    {
+     "l": [
+      "Los Aflicciones y Trabajos de Hércules",
+      "El Saqueo de Troya",
+      "Teseo en el Inframundo",
+      "Prometeo, Epimeteo y Pandora",
+      "El vuelo de Ícaro",
+      "Rómulo y Remo"
+     ]
+    },
+    {
+     "c": "Leyendas paganas"
+    },
+    {
+     "p": "Las leyendas de los pueblos paganos fueron registradas generalmente por miembros del clero después de la conversión de su país. En Irlanda, por ejemplo, se recogieron historias en los siglos V y VI, en Gales en los siglos VIII y IX, y en Escandinavia en los siglos XI y XII (Snorri Sturluson, el gran recopilador de los mitos nórdicos, sigue vivo en Islandia en 1220). Como cuentos populares, estas historias de dioses y héroes paganos viven mucho más tiempo en la memoria popular, aunque algunos pueden haber sido limpiados de paganismo para apaciguar a la Iglesia."
+    },
+    {
+     "l": [
+      "Cu Chulainn",
+      "Oisin y Niamh",
+      "Culhwch y Olwen",
+      "Pwyll, Príncipe de Dyfed",
+      "Thor y Thrym",
+      "Bard, el Dios de Snaefell"
+     ]
+    },
+    {
+     "c": "Romances y cuentos de hadas"
+    },
+    {
+     "p": "La fascinación medieval por los romances del rey Arturo y su corte aún no ha llegado a su apogeo, y sin embargo muchas historias ya son bien conocidas en partes de la Europa mítica, especialmente en Francia e Inglaterra. Sir Lancelot aún no ha aparecido en su forma familiar, y la leyenda de la Búsqueda del Grial no se ha realizado del todo, pero muchos elementos familiares ya están en su lugar. Las chasons de geste de las tierras francófonas y las Märchen de las tierras alemanas constituyen los ciclos principales de las epopeyas no arturianas, que junto con los cuentos populares locales constituyen un rico patrimonio de narrativa en la Europa mítica."
+    },
+    {
+     "l": [
+      "Perceval",
+      "Gawain",
+      "La Canción de Roland",
+      "Reynard el Zorro",
+      "Huon de Bordeaux",
+      "Maugis d’Aigremont",
+      "Herzog Ernst"
+     ]
+    },
+    {
+     "c": "Las mil y una noches"
+    },
+    {
+     "p": "Los narradores profesionales, o rawis, son una parte popular de la cultura de las tierras islámicas, y a los talentosos aficionados les encanta meterse en todo lo que pueden. La oposición del Islam con respecto a la falsedad y el engaño ha llevado a circunloquios elaborados: \"Se dice -pero sólo Alá sabe la verdad- que...\" se ha convertido en una forma cliché, pero necesaria, de abrir una historia."
+    },
+    {
+     "l": [
+      "La historia de Es-Sindibad del mar y Es-Sindibad de la tierra",
+      "La Historia de la Ciudad de Bronce",
+      "El Príncipe Camaralzaman y la Princesa Badoura",
+      "Antar, esclavo, guerrero y poeta",
+      "Rustem, exterminador de dragones y demonios"
+     ]
+    },
+    {
+     "c": "El camino del destino"
+    },
+    {
+     "p": "Es inusual -aunque no imposible- que un grupo de personajes tropiece con La Senda del Destino por error; es mucho más probable que cruzar accidentalmente el Umbral conduzca a Arcadia o Eudokia. Llegar a Elíseo requiere una cierta previsión, ya que todas las condiciones que afectan a los Puntos de Umbral deben estar específicamente alineadas con la historia que los personajes desean. El momento del viaje debe coincidir con un momento propicio (como la fiesta de un dios, el aniversario de un héroe, etc.). Cualquier aura feérica debe surgir de un lugar apropiado, los esfuerzos artísticos empleados deben ser en alabanza o conmemoración de la historia objetivo, y así sucesivamente. No todos estos elementos deben estar presentes, pero todas las fuentes de Puntos de Umbral que son inapropiadas en realidad restan del total, en lugar de sumarse a él."
+    },
+    {
+     "c": "Guardianes del umbral típicos del elíseo"
+    },
+    {
+     "p": "Los Guardianes Elíseos del Umbral son más comúnmente del tipo kerberos, tomando la forma de monstruos horribles o desafíos aparentemente peligrosos. Una función importante del Guardián Elíseo es la de conferir un símbolo del papel de héroe; esto suele ir acompañado de una bendición (que a menudo es una Virtud con un Amuleto, ver Capítulo 5: Toques del Reino Feérico) y una prohibición."
+    },
+    {
+     "l": [
+      "Un perro de tres cabezas, el Kerberos original. Está encadenado a un poste, y los personajes no pueden pasar. Se le puede poner a dormir con pasteles de miel. Después de rebasar a la criatura, los personajes ven un área de flores azules, la única cosa a su alcance que el monstruo ha dejado intacta. Esta hierba puede repeler monstruos.",
+      "Un caballero bloquea el camino; su armadura está esmaltada de rojo, y su yelmo oscurece su rostro. Exige un combate individual con un campeón, o nadie pasará. Las puntuaciones de combate del Caballero Rojo son idénticas a las del personaje, pero las heridas que inflige se curan como los niveles de fatiga después de la pelea. Si el personaje gana, el caballero cede su espada, pero advierte a su oponente que nunca rechace una batalla honorable.",
+      "El aullido de los sabuesos y el tamborileo de las pezuñas anuncian una gran hueste delante; una persona está obligada a recordar la Caza Salvaje. Si continúa, se enfrenta a un simple viento fuerte.",
+      "Un ibis, que mira a los personajes con la cabeza ladeada, les pregunta si sus corazones son lo suficientemente puros para proceder. Pesa cada corazón con una pluma arrancada de su plumaje. Pregunta a cada jugador si el corazón de su personaje es puro. Aquellos que fallan no reciben su corazón de vuelta, y no pueden experimentar emociones mientras están en el Reino Feérico (aunque esto puede ser una bendición dependiendo de a qué estén destinados a hacer frente)."
+     ]
+    },
+    {
+     "caja": "Leyendas herméticas",
+     "p": [
+      "Incluso las historias de la Orden de Hermes han sido presenciadas en Elíseo. Los magos han relatado su participación en el primer encuentro de Merinita con Bonisagus, el Primer Tribunal y la Tempestad que puso fin a la Guerra del Cisma. Sin embargo, presenciar y participar en tales historias no puede revelar secretos, porque los componentes de tales leyendas están constituidos a partir del relato de aquellos que participaron y contaron la historia a otros mortales. Por lo tanto, el destino de Tytalus cuando desapareció en los bosques de Maddenhofen no puede ser iluminado en el Reino Feérico, ya que no hubo espectadores a este evento. Del mismo modo, las historias contradictorias sobre el mismo suceso (como los muchos relatos confusos de la Guerra del Cisma) son igualmente ciertas en Elíseo. Y la aparición de los actores (que por supuesto son seres feéricos) se ajusta a las ideas preconcebidas de los narradores - el personaje de Bonisagus en una historia de su propia casa tiene una apariencia muy diferente que el mismo personaje nacido de un relato de Flambeau.",
+      "A pesar de estas limitaciones, las leyendas herméticas siguen siendo un tema popular entre los pocos miembros de la Orden que viajan a Elíseo. Como la mayoría de ellos son miembros de la Casa Merinita, esa Fundadora es la más comúnmente presenciada. Aquellos magos feéricos que han conversado con una versión Elísea de Merinita han salido con la clara impresión de que su Fundadora está viva y bien, y viviendo en el Reino Feérico..."
+     ]
+    },
+    {
+     "c": "Identificación como el héroe"
+    },
+    {
+     "p": "Un aspecto importante de emprender este camino es el de la identificación. El personaje o personajes, tan pronto como pasen al Guardián del Umbral, deben declararse a sí mismos como el héroe que desean emular. Al permanecer en Reino Feérico y afirmar de forma clara e inequívoca \"Yo soy el príncipe Iván\", el personaje se infunde del glamour de Elíseo y se convierte en el príncipe Iván. Cada ser feérico que encuentre a partir de ese momento lo tratará como al Príncipe Iván. Sus ropas y posesiones cambiarán para indicar la identificación, aunque él no adquiere ningún accesorio mágico que sea significativo en la historia en la que se embarca, y todas sus Características, Habilidades, y demás permanecen iguales. La identificación con el héroe de esta manera le cuesta al personaje un punto de Confianza, y por lo tanto sólo es posible para compañeros y magos. La simple identificación con el héroe otorga al personaje su primer Punto de Fábula y, por lo tanto, una Puntuación de 1 en la fábula (ver Vitalidad en el Reino Feérico, más arriba). Esto será útil para ejecutar las funciones del héroe."
+    },
+    {
+     "p": "Si el personaje no está solo en su viaje, entonces hay dos opciones. En primer lugar, un personaje puede tomar el papel de héroe y ser apoyado por los otros personajes. En este caso, los demás personajes son ignorados en gran medida por los habitantes de Elíseo. Cualquier acción que realizan para ayudar al héroe en la realización de sus tareas se asume que se origina en el héroe. Sin embargo, permitir a otros personajes superar los desafíos en nombre del héroe significa que nunca puede reclamar la victoria total para esa escena. Ver más adelante para más detalles sobre cómo medir el éxito."
+    },
+    {
+     "p": "La otra forma de que varios personajes participen en una historia del Elíseo es que compartan el papel de héroes. Cada uno debe identificarse como el héroe al entrar en Elíseo a través de una declaración firme y el gasto de un Punto de Confianza. Después de esto, cualquiera de los personajes identificados puede actuar en el papel del héroe, pero sólo uno a la vez. Debe haber alguna forma de símbolo -una espada, un sombrero, una capa, etcétera- que el personaje que actualmente asume el papel de héroe debe poseer. El personaje que lleva este símbolo es tratado como el héroe. Incluso si el símbolo se entrega a la vista de un ser feérico, éste simplemente redirecciona su atención al nuevo personaje y parece no notar el cambio de persona. Hay que señalar, sin embargo, que los seres feéricos altamente cognoscentes (de los cuales hay ciertamente pocos en Elíseo) reconocen este cambio de papel y pueden tratar de evitarlo, aunque seguirán aceptándolo si se produce. Desde el punto de vista de la gestión del juego, es prudente entregar a los jugadores también un símbolo (como un palo o un sombrero) para indicar el actual \"dueño\" del papel del héroe."
+    },
+    {
+     "caja": "Ejemplo de creación de una historia elísea",
+     "p": [
+      "Los personajes de la saga de Andrea necesitan desesperadamente una fuente de visiones particulares para mantener un ritual que salvaguarde a la alianza. Eligen ir en una búsqueda Elísea para descubrir pistas sobre su ubicación. La historia decidida es la de Reynard el Zorro, que está desesperadamente buscando comida. La historia se divide en las siguientes escenas:",
+      "Escena 1: Reynard asalta el gallinero y atrapa a Chantecler el gallo, pero es perseguido por perros. El gallo escapa apelando al orgullo de Reynard, haciéndole abrir la boca para hablar. Los personajes deben entrar a hurtadillas en el gallinero y capturar al pollo vigilante, luego - asegurándose de que han sido vistos - dejar ir su premio.",
+      "Escena 2: Aún hambriento, Reynard se encuentra con un pájaro carbonero, a quien convence para que le dé un beso, con la esperanza de conseguir un jugoso bocadito de pájaro. Es engañado por el pájaro carbonero para que revele su verdadera naturaleza. Los personajes deben seguir evadiendo a los perros, que es el verdadero propósito de este acto, ya que no comerse un pájaro pequeño deliberadamente no es un desafío.",
+      "Escena 3: Reynard se encuentra con el gato Tibalt. Sabiendo dónde hay una trampa, Reynard desafía a Tibalt a una carrera, pero falla tres veces en atrapar algo de cena. Cuando los perros del incidente en el gallinero alcanzan a Reynard, Tibalt lo hace caer en la trampa. Al igual que en el desafío anterior, perder una carrera deliberadamente no es divertido. Sin embargo, el Director de Juego decide que Tibalt no ve la trampa, por lo que los personajes deben evitar que sea atrapado a pesar de sus propios esfuerzos para hacer precisamente eso.",
+      "Escena 4: Atrapado en la trampa, el granjero tiene sus manos sobre el zorro ladrón, y se prepara para darle una paliza. Una vez más, Reynard escapa usando su afilada lengua. En este caso, el desafío es doble: soportar las palizas que recibe del agricultor y ser más listo que él para conseguir escapar.",
+      "Escena 5: Finalmente, Reynard se encuentra con Tiercelin el Cuervo, que ha encontrado algo de queso. Reynard convence a Tiercelin para que muestre su hermosa voz cantando, y así deja caer el queso. Reynard finalmente puede comer. Desafortunadamente para los personajes, Tiercelin no está dispuesto a cantar; es consciente del plan del zorro y no se dejará engañar de esta manera. Los personajes deben hacer que suelte el queso de una manera diferente."
+     ]
+    },
+    {
+     "h": "Historias elíseas"
+    },
+    {
+     "p": "Una historia en La Senda del Destino es muy diferente a la mayoría de las historias de Ars Magica Quinta Edición, incluso a otras historias ambientadas en el Reino Feérico. En una historia del Elíseo, los personajes ya saben cómo se va a desarrollar la historia. Son conscientes de la identidad del villano y saben lo que debe hacer el héroe para lograr la victoria. El objetivo de un viaje por el Elíseo es recrear una historia; asegurarse de que los personajes que emulan al héroe se enfrentan a los mismos retos. El éxito de esta aventura se mide por la manera en que los personajes han logrado dar los mismos pasos que el héroe legendario que es su modelo a seguir."
+    },
+    {
+     "p": "También suele ocurrir que los jugadores eligen la historia, en lugar de que les suceda a ellos. Por lo tanto, no hay posibilidad de que los personajes se equivoquen en la historia, terminen en una historia inapropiada o no sigan el curso correcto de acción por ignorancia. Un viaje por La Senda del Destino debe ser cuidadosamente planeado: primero se debe identificar la historia que relacione el tema más apropiado con la idea requerida; luego los personajes deben atraer deliberadamente el Umbral para entrar en el Reino Feérico; deben asegurarse de que el Umbral sea llamado usando el método más apropiado para que concuerde con la historia que desean; y luego deben manipular los eventos para asegurarse de que la historia se complete según lo planeado. Esto no quiere decir que la historia se convierta en una historia impulsada exclusivamente por los jugadores. El Director de Juego todavía debe planear los detalles de cada etapa de la historia, y luego encontrar maneras de confundir a los personajes en su tarea."
+    },
+    {
+     "c": "Planeando historias elíseas"
+    },
+    {
+     "p": "Para crear una historia mitológica para que los personajes la emulen, primero hay que decidir cuál es el relato base que satisface las necesidades de la historia. Este proceso es normalmente completado por los jugadores en nombre de sus personajes. El Director de Juego debe entonces tomar la historia elegida y dividirla en diferentes etapas o escenas. La mayoría de las historias de longitud aceptable tienen cinco o más actos separados; un elemento por cada punto de experiencia de historia que se pretenda entregar en la culminación de la búsqueda es una buena guía. Si la historia es corta, es posible que haya que añadir más actos; ver más adelante para más detalles sobre este proceso. Para cada acto, hay que decidir qué es lo que constituye una culminación exitosa, y qué factores pueden impedir que los personajes logren esta culminación. No es necesario atestiguar estos factores en la historia original, pero si las complicaciones se inventan por necesidad dramática, no pueden interferir con la historia original."
+    },
+    {
+     "p": "Ejemplo: Al representar el relato artúrico de la Bestia ladradora (ver Capítulo 4: Bestiario Feérico), los personajes (interpretando el papel de Sir Pellinore) deben ofrecerse como voluntarios para la búsqueda. Sin embargo, otro caballero de la corte de Arturo podría ofrecerse antes de que tengan la oportunidad, por lo que los personajes deben persuadirlo para que se retire, tal vez batiéndose en duelo por el honor de la búsqueda."
+    },
+    {
+     "c": "Añadiendo nuevas escenas"
+    },
+    {
+     "p": "No todas las historias tienen suficientes escenas para las necesidades de una historia. En tal situación, el Director de Juego puede añadir nuevas escenas que se conectan con actos existentes. Estas escenas adicionales pueden no tener una medida independiente de éxito, o pueden ser un precursor importante para una escena posterior. En efecto, el Director de Juego está creando un \"corte de director\" de la historia original, ampliando el material preexistente y explicando algunos de los antecedentes de los personajes, que pueden haber sido asumidos en relatos anteriores."
+    },
+    {
+     "p": "Ejemplo: Los personajes están representando el robo del martillo de Thor por parte de Thrym, interpretando el papel de Thor. Sin embargo, en su primera escena, resulta que Thor aún no ha recibido su maravilloso martillo de los enanos. Deben buscar y negociar su compra, porque sin el martillo no pueden completar la historia."
+    },
+    {
+     "p": "Ejemplo: En la historia de Culwch y Olwen, Culwch está condenado a ser miserable hasta que se case con Olwen, y el padre de Olwen está condenado a morir después de que su hija se case. Sin embargo, los personajes descubren que al principio de su historia el padre de Olwen aún no ha recibido su maldición. La historia original no tiene información sobre el origen de esta maldición, por lo que los personajes deben inventar una persuadiendo a un ser feérico para que ponga esa maldición por ellos."
+    },
+    {
+     "c": "Contando historias elíseas"
+    },
+    {
+     "p": "La parte importante de una historia Elísea es preservar la narración de la historia original. Ya sea porque los jugadores estén participando en una historia conocida e interactuando con los personajes, o porque estén siguiendo un reflejo alegórico de una historia en particular, cada elemento de la historia debe ser resuelto a la manera de la historia subyacente para que los personajes tengan éxito en su búsqueda. A veces puede parecer que la historia se desvía de su plan original debido a la intromisión de los personajes, y que existe el peligro de que las cosas no se resuelvan como deberían. Por ejemplo, en la historia de Gawain y el Caballero Verde, los personajes toman el papel de Gawain. En la historia original, Gawain le arrancó la cabeza de los hombros al Caballero Verde. ¿Pero qué pasa si el personaje que interpreta a Gawain falla o se niega a intentarlo? Para completar la historia (y así escapar del Reino Feérico) deben encontrar una manera de completar su objetivo, y volver a encaminar la historia aunque las circunstancias exactas ya no sean aplicables. En el ejemplo anterior, quizás deban desafiar al Caballero Verde de nuevo, y repetir las misiones intermedias - esto ciertamente tiene más estilo (y es míticamente más apropiado) que simplemente dar otro golpe en el cuello del caballero. También es más probable que los personajes logren volver a encarrilar su historia si sus acciones para rectificarla generan Puntos de Fábula, ya que están obedeciendo los dictados de la historia al realizar tales acciones.."
+    },
+    {
+     "caja": "Un giro en la historia",
+     "p": [
+      "Un giro interesante en la historia del Elíseo es que los personajes adopten un papel distinto al del héroe. Para la mayoría de las historias, los únicos dramatis personae apropiados aparte del héroe son los papeles de villano y princesa - los papeles menores restantes no ofrecen suficiente espacio para las historias Por ejemplo, en la historia de Orfeo y Eurídice, los personajes podrían tomar el papel de Hades. Deben asegurarse de que Orfeo sea sometido a una dura prueba, pero que tenga éxito, y también deben asegurarse de que mire hacia atrás en el momento justo para que pierda a Eurídice."
+     ]
+    },
+    {
+     "c": "La medida del éxito"
+    },
+    {
+     "p": "En Elíseo, es importante que los elementos de la búsqueda se asemejen lo más posible al tema mitológico. El Director de Juego deberá puntuar el desempeño de los personajes en la resolución de cada elemento del tema, refleando en la puntuación cuán similar fue la conclusión de la tarea a la historia original. Esto puede significar que los personajes tienen que fallar deliberadamente en algunas tareas. Esta puntuación simplemente se traduce en el número total de Puntos de Fábula ganados por el Héroe durante la búsqueda. Si varios personajes jugaron el papel de Héroe, cuenta sólo los puntos ganados en ese papel. Se contarán todos los puntos ganados, no sólo los convertidos en una Puntuación de Fábula:"
+    },
+    {
+     "p": "El nivel de recompensa determina la proporción del objeto de su búsqueda que obtienen los personajes. Por ejemplo, las misiones típicas pueden tener como objeto una espada legendaria, o los medios para derrotar al dragón Pan Caudarax, o un bono de búsqueda a un Guión de Iniciación de +3. Un Éxito Mediocre es un hecho único que hasta ahora no era conocido por los personajes pero que no contribuye directamente al objeto de su búsqueda. Alternativamente, es una pequeña bonificación, o un objeto que otorga una ligera ventaja. Por ejemplo, los personajes descubren la guarida del dragón, o ganan un bono +1 al Guión de Iniciación. Un Éxito Logrado responde parcialmente al objeto de la búsqueda, pero está incompleto. Los personajes podrían descubrir dónde se vio por última vez la legendaria espada, o que el Caballero De Panne luchó contra el Pan Caudarax y vivió. Un Guión de Iniciación otorga una bonificación de +2, y así sucesivamente. Un Éxito Absoluto revela a los personajes quién fue el último dueño de la espada, o que el Pan Caudarax tiene un punto débil en su piel (pero no dónde está ese punto débil), o un Guión de Iniciación que otorga una bonificación de +3."
+    },
+    {
+     "p": "Al salir de Elíseo, los personajes deben recibir el conocimiento que buscaban, o el objeto que buscaban, o algún amuleto que represente un bono numérico (por ejemplo, un Guión de Iniciación). La fuente de la recompensa podría ser encontrada durante la escena final de su búsqueda, en cuyo caso uno de los actores en la búsqueda actúa como un Guardián Feérico de Umbral y envía a los personajes a casa. Alternativamente, el Guardián del Umbral podría reaparecer después de la escena final, y concederles la recompensa que han ganado."
+    },
+    {
+     "p": "Es importante tener en cuenta que, independientemente de cómo les haya ido, los personajes no han cambiado la leyenda básica que recrearon. Más bien, han creado una variante de ese relato que, al ser las únicas personas que lo conocen, palidece en comparación con la historia original apoyada por las innumerables personas que la han escuchado. Incluso si cuentan su aventura a lo largo y ancho para que se convierta en la versión contemporánea más popular del cuento, el original conserva su potencia, ya que la variante no puede reemplazarlo en la mente de todos aquellos que lo han escuchado en el pasado, ni en los registros escritos, ni en la memoria de aquellos que lo escucharon en su forma original. En el mejor de los casos, ambas formas existirán en y la recreación de los puntos que difieren determina lo que se experimenta en una búsqueda."
+    },
+    {
+     "tabla": {
+      "t": "",
+      "cab": [
+       "Puntos de Fábula ganados",
+       "Nivel de recompensa"
+      ],
+      "filas": [
+       [
+        "0 - 3",
+        "Fracaso"
+       ],
+       [
+        "4 - 6",
+        "Éxito Mediocre"
+       ],
+       [
+        "7 - 9",
+        "Éxito Logrado"
+       ],
+       [
+        "10+",
+        "Éxito Absoluto"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-eudokia",
+   "n": "Eudokia",
+   "pags": "38-39",
+   "pdf": 38,
+   "bloques": [
+    {
+     "h": "Eudokia"
+    },
+    {
+     "p": "Eudokia es una tierra donde se enfrentan los dilemas personales. El viajero de la Senda de la Elección se enfrenta a una serie de encuentros o pruebas que simbolizan alguna difícil decisión o cambio de vida que está experimentando en la actualidad. Estos encuentros a menudo toman la forma de fábulas morales o cuentos de enseñanza, que disciernen el compromiso del personaje con una causa o idea, o una decisión. Todo el que se embarca en un camino eudokiano abandona el Reino Feérico cambiado, a veces para bien, a veces para mal."
+    },
+    {
+     "h": "La senda de la elección"
+    },
+    {
+     "p": "Un personaje se embarca típicamente en La Senda Bifurcada si se pierde en un aura feérica mientras está a las puertas de algún cambio de vida mayor. El personaje puede estar a punto de experimentar circunstancias dramáticamente alteradas - como cuando está a punto de casarse - o puede estar experimentando un umbral personal - como la adolescencia, la menopausia o la senescencia. Consecuentemente, las experiencias en Eudokia tienden a ser asuntos en solitario, aunque los personajes que experimentan un cambio similar ocasionalmente tienen tales aventuras juntos. Un ejemplo podría ser un novio y el resto de su despedida de soltero, o una cohorte de aprendices herméticos a punto de iniciar su Reto."
+    },
+    {
+     "c": "Guardianes del umbral típicos eudokianos"
+    },
+    {
+     "p": "Los Guardianes de la Senda Bifurcada son más a menudo barreras físicas que seres feéricos animados. Es particularmente raro encontrarse con kerberoi en Eudokia, ya que este mundo es menos aventura y más descubrimiento personal. La mayoría de los Guardianes Eudokianos buscan ahuyentar a los viajeros."
+    },
+    {
+     "l": [
+      "Un pilar de planta cuadrada bloquea el camino en una bifurcación. Una cara señala el camino de la izquierda y dice \"Pasado yo yace la aventura y la muerte\", mientras que la otra mira el camino de la derecha y dice \"Pasado yo yace la paz y la felicidad\". El camino de la derecha sale del Reino Feérico..",
+      "Una pila de piedras rodea una estaca que tiene el cráneo de un caballo. Las runas están grabadas en sangre tanto en la estaca como en el cráneo. Hay que pasar junto a esta señal ominosa para entrar en el Reino Feérico.",
+      "El Guardián es el camino mismo. Mirando a la izquierda, los personajes pueden ver una feria llena de clientes bulliciosos, vendedores ambulantes y artistas. A la derecha hay un claro plácido con una laguna en calma, la esencia misma de la tranquilidad. El claro, por supuesto, está en el mundo mundano."
+     ]
+    },
+    {
+     "h": "Historias eudokianas"
+    },
+    {
+     "p": "Las historias de Eudokia son típicamente moderadas por un ser feérico del Umbral, típicamente uno que gobierna la transición particular que el personaje o personajes están experimentando. Así que una madre embarazada atraerá a un ser feérico del parto, que la llevará a una historia que aumentará o atenuará su miedo al parto. Un anciano puede encontrarse con un féretro, y el resultado de la historia es una muerte pacífica o una lucha por sobrevivir unos años más."
+    },
+    {
+     "p": "Las historias eudokianas tienden a centrarse en un solo personaje, lo que las hace difíciles para la mayoría de las compañías de Ars Magica. Sin embargo, no necesitan ser aventuras en solitario, ya que cualquiera que esté presente cuando llegue el Umbral es llevado al Reino Feérico al mismo tiempo. Otros personajes pueden proporcionar ayuda y apoyo, aunque por lo general sólo el personaje principal se beneficia directamente de la historia de cualquier otra manera que no sean los puntos de experiencia de la historia. Es posible tener más de un personaje central en una historia eudokiana si más de un personaje está pasando por una transición simultánea del mismo tipo. Por ejemplo, los niños al borde de la edad adulta pueden experimentar juntos una historia eudokiana si juegan cerca de un Paso feérico; una pareja que se reúne (en contra de la tradición) la noche antes de su boda puede ser arrebatada por el Umbral; y un grupo de aprendices a punto de superar el Reto del Aprendiz puede encontrarse con un ser feérico que dice ser el fantasma de un miembro famoso de la Orden, tal vez incluso de un Fundador."
+    },
+    {
+     "c": "Planeando historias eudokianas"
+    },
+    {
+     "p": "Para crear una historia eudokiana, primero decide el tema del viaje en la Senda Bifurcada. La elección del tema es importante, ya que determinará la recompensa del personaje en la culminación de la búsqueda. Si el personaje va a ser recompensado por su valor o castigado por su cobardía, entonces el tema debe ser la valentía. Sin embargo, si el personaje es recompensado por su prudencia y castigado por su imprudencia, entonces el tema es la precaución. Ambos temas podrían tener exactamente los mismos encuentros dentro de ellos, pero las consecuencias de cada búsqueda son diferentes. Las condiciones del Umbral y su Guardián determinan el tema de la historia que tendrá lugar en Eudokia, y esto siempre debe quedar claro para el personaje en el momento en que conoce al Guardián. Un personaje que entra en Eudokia a través de un santuario a un dios de la guerra debe esperar un tema de valentía, y se le debe dar la oportunidad de rechazarlo. Sin esta oportunidad, un personaje con el Defecto No combatiente sospecharía (legítimamente) que el Director de Juego le presenta una situación sin salida y una penalización inevitable. La naturaleza de una historia eudokiana es jugar con las fortalezas de un personaje, o desarrollar tales fortalezas donde actualmente no existe ninguna. Son pruebas de carácter, y siempre debe haber una oportunidad justa de tener éxito."
+    },
+    {
+     "p": "Al igual que el método de creación de historias descrito anteriormente para Arcadia, las historias en Eudokia están compuestas de una serie de elementos. En las historias de Eudokia, cada elemento de la historia presenta una opción entre acercarse al tema o alejarse de él. El orden en que ocurren los elementos de la historia no es tan importante como las decisiones tomadas en cada paso. Para ensamblar una historia eudokiana, primero se deben escoger una serie de elementos de la historia - típicamente uno por cada punto de experiencia de historia que se quiera entregar. Estos elementos de la historia pueden elegirse intencionalmente o determinarse al azar de las secciones que aparecen más adelante en este capítulo, o derivarse de su propia inspiración. Sin embargo, puedes encontrar que los elementos aleatorios son más difíciles de integrar en una historia eudokiana, que está tan ligada a un tema específico. Cada elemento de la historia presenta un dilema, y el elemento de la historia no puede ser abandonado hasta que se tome una decisión. Puede haber más de dos opciones derivadas de cada elemento, pero sólo una de ellas está en concordancia con el tema del viaje. El objetivo del \"éxito\" en un viaje eudokiano es tomar más de la mitad de las decisiones correctas. Si los personajes alcanzan este objetivo antes de encontrar todos los elementos de la historia, entonces los personajes se encuentran con un ser feérico de Umbral que los envía a casa. De lo contrario, los personajes se encuentran con el Umbral feérico después de haber encontrado todos los elementos de la historia."
+    },
+    {
+     "caja": "Ejemplos de temas de historias, virtudes y defectos",
+     "p": [
+      "Tema: Coraje Situación: La víspera de la batalla Virtud: Duro Defecto: Miedo Tema: Fertilidad Situación: Matrimonio Virtud: Bendición (inusualmente fecundo)",
+      "Defecto: Maldición (esterilidad)",
+      "Tema: Magia Situación: Fin del aprendizaje hermético Virtud: Magus cuidadoso Defecto: Magus descuidado Tema: Habilidad Situación: Fin del aprendizaje de la artesanía Virtud: Maña con artesanía Defecto: Torpe"
+     ]
+    },
+    {
+     "h": "Dejando eudokia"
+    },
+    {
+     "p": "Al completar los diversos desafíos que se interponen en el camino de los personajes, es costumbre que el Umbral feérico que está mediando en la historia aparezca una vez más y los envíe de vuelta al reino de los mortales con su poder del Espíritu ausente. Esto puede no ser tan obvio como la repentina aparición de un ser feérico - los personajes pueden encontrar la salida del laberinto que formó el Guardián en primer lugar, o pueden seguir un fuego fatuo sobre la colina y volver a casa."
+    },
+    {
+     "c": "Bendiciones feéricas"
+    },
+    {
+     "p": "Los personajes que se embarcan en un viaje eudokiano a menudo regresan con una bendición o una maldición. Dado que un viaje por la Senda Bifurcada es precipitado por un evento que cambia la vida, la bendición o la maldición otorgada por los seres feéricos pertenece a ese evento, ya sea a nivel personal o comunitario. Cada elección hecha por el personaje debe ser registrada, y se debe hacer un recuento del número de elecciones que acercan al personaje al tema de la historia (\"elecciones correctas\") y lo alejan (\"elecciones incorrectas\"). Hay que señalar que una elección correcta no tiene designación moral. Una historia sobre la infidelidad jugada por un novio tiene elecciones correctas que conducen a la infidelidad y a la aventura amorosa. Podría indicar que no está listo para el matrimonio, si toma decisiones más \"correctas\" en esta búsqueda. Si el número de buenas elecciones supera a las malas, entonces la experiencia general ha sido positiva. El personaje debe ajustar un Rasgo de Personalidad apropiado en un punto en consecuencia. De lo contrario, la experiencia ha sido negativa; de nuevo, ajusta un rasgo de personalidad para reflejar la nueva actitud del personaje."
+    },
+    {
+     "p": "Si el personaje hizo elecciones más correctas que incorrectas, entonces adquiere una Virtud. Si todas las elecciones que hizo fueron correctas, entonces la Virtud es mayor, de lo contrario es menor. Todas las Virtudes adquiridas de esta manera son equilibradas por el Defecto Amuleto menor o el Defecto Amuleto mayor. La virtud (y su defecto) puede ser permanente o puede desvanecerse con el tiempo, dependiendo de los deseos de la compañía. En este último caso, la Virtud desaparece cuando su Amuleto gobernante es descubierto, copiado o robado. Vea el Capítulo 5: Toques del Reino Feérico para más detalles sobre cómo los Amuletos afectan a las Virtudes."
+    },
+    {
+     "p": "Sin embargo, si el personaje hizo elecciones más incorrectas que correctas, entonces adquiere un defecto. Si todas las opciones lo llevaron más lejos de la meta, entonces este Defecto es mayor, de lo contrario es un Defecto menor. Estos defectos no se equilibran con una virtud, sino que se desvanecen con el tiempo; el personaje lleva el defecto por una cantidad de tiempo igual al tiempo que pasó mientras el personaje estaba en Reino Feérico."
+    }
+   ]
+  },
+  {
+   "id": "b-elementos",
+   "n": "Elementos de historia",
+   "pags": "40-44",
+   "pdf": 40,
+   "bloques": [
+    {
+     "h": "Elementos de la historia"
+    },
+    {
+     "p": "Las aventuras que tienen lugar en el Reino Feérico están compuestas por elementos de historia y actos, tal y como se ha comentado en los apartados anteriores. Esta sección proporciona algunos ejemplos de elementos de historias que pueden ser integrados en cualquier viaje al Reino Feérico. Cada uno sigue la misma plantilla:"
+    },
+    {
+     "c": "Título"
+    },
+    {
+     "p": "Un párrafo descriptivo"
+    },
+    {
+     "p": "Senda de la Posibilidad: La interpretación literal del elemento de la historia, como más comúnmente se descubre en Arcadia. Cada elemento de la historia tiene un enlace al anterior o al siguiente."
+    },
+    {
+     "p": "Senda del Destino: La interpretación mitológica o metafísica del elemento narrativo, tal y como se encuentra a lo largo de los numerosos caminos de Elíseo."
+    },
+    {
+     "p": "Senda de la Elección: La interpretación figurativa del elemento de la historia, que conduce a una de dos (o más) opciones."
+    },
+    {
+     "p": "Los elementos de la historia se han dividido en tres categorías separadas - Actores, accesorios y escenario. Cualquier elemento en una de estas tres categorías puede asumir uno de los roles descritos más adelante (ver Capítulo 7: Contar Historias Feéricas, Dramatis Personae), y/o involucrarse en una o más de las escenas (ver Capítulo 7: Contar Historias Feéricas, Actos)."
+    },
+    {
+     "caja": "Ejemplo de creación de una historia eudokiana",
+     "p": [
+      "Andrea (la Directora de Juego) está planeando una historia para Eudokia. Los magos de su saga están a punto de embarcarse en una campaña para exterminar una amenaza mágica para la Orden, y ella quiere poner a prueba su compromiso con la causa. El tema de esta historia es Resolver. Ella elige al azar cinco elementos de la historia y construye a partir de ellos las siguientes pruebas.",
+      "Una Antigua Muralla: El primer elemento de la historia es una barrera física para los personajes, y Andrea decide que será el Guardián del Umbral. Si no pueden superar la muralla, entonces ni siquiera pueden entrar en Eudokia. El Factor de Dificultad para las tiradas de Atletismo se hace más difícil a medida que van subiendo. La magia puede evitar fácilmente la barrera de la pared, pero la pared permanece sin escalar - cada otro acto en esta historia es precedido por tener que escalar la pared hasta que sea escalada apropiadamente.",
+      "El Bosque Vacío: Más allá de la pared hay un bosque, el villano. Los árboles se oponen a la presencia de animales y los ha asustado - después de todo, las plantas fueron creadas antes que los meros animales (esto refleja la amenaza mágica como una tradición más antigua que la Orden \"advenediza\"). El Bosque Vacío es aparentemente interminable, pero con suficiente perseverancia contra los enemigos vegetales que se levantan contra ellos, los personajes eventualmente se encontrarán...",
+      "El Consejero Frondoso: Un árbol que está en desacuerdo con sus semejantes (¿insinúa esto un aliado potencial en la tradición rival?). El Consejero quiere ayudar, pero debe estar convencido de traicionar a sus compañeros de hoja (el Consejero actúa como el Donante aquí) a través de una serie de tareas. Una de estas tareas les presenta a ....",
+      "El Hijo de la Moneda: Un mercenario que, como el Falso Héroe, pretende encarcelar a los personajes y robarles cualquier honor que tengan a los ojos del gobernante de este reino. Los personajes son trasladados a un lugar lejano, y deben ganar su camino de vuelta a la corte de...",
+      "La Dama Moribunda: Un antiguo fresno, que ha sufrido ataques de animales (serpientes que le roen las raíces, ciervos que le arrancan la corteza y ardillas que le roban las semillas), y es la fuente del antagonismo del bosque. Ella les ofrece una elección simple - o un personaje puede regresar al reino mundano, y ganar contra el enemigo; o bien todos pueden regresar y están seguros de perder. ¿Están dispuestos a sacrificarlo todo por la victoria?"
+     ]
+    },
+    {
+     "h": "Actores"
+    },
+    {
+     "p": "La gente del Reino Feérico son los actores de sus historias: protagonistas, antagonistas o personajes incidentales. Aquellos seres feéricos que constituyen un elemento de la historia nunca son papeles secundarios o de figurante, ya que tales individuos no llaman más la atención que la escenografía (ver más adelante). En Elíseo, los actores son los dioses y héroes de la antigüedad, mientras que en Eudokia son caricaturas de la moral."
+    },
+    {
+     "c": "El flautista extranjero"
+    },
+    {
+     "p": "Un hombre cuya ropa (o piel) es parcialmente de color; su lado derecho es blanco y su lado izquierdo es negro. A veces sus mangas, guantes o calzado están contracambiados. Lleva un instrumento musical - flautas, o a veces un arpa."
+    },
+    {
+     "p": "Senda de la posibilidad: Como su ropa sugiere, el hombre es una urraca - tanto un ladrón como un artista."
+    },
+    {
+     "p": "Senda del destino: Las dos mitades son una fachada; el Flautista utiliza su música para robar, y busca algo en particular."
+    },
+    {
+     "p": "Senda de la elección: Su ropa de flautista se hace eco de la elección: o entretener a las multitudes, o explotarlas. El juglar gana su dinero, mientras que el ladrón se lo lleva."
+    },
+    {
+     "c": "Leones agradecidos"
+    },
+    {
+     "p": "Dos leones, indistinguibles entre sí. Son criaturas impresionantes y temibles, pero son tan juguetones y amigables como los gatitos. Tienen la capacidad de hablar y piden ayuda en una tarea menor (como quitar una espina o rescatar a su hijo de un hoyo). Alternativamente, podría ser cualquier animal depredador."
+    },
+    {
+     "p": "Senda de la posibilidad: Los leones ofrecen amistad y ayuda."
+    },
+    {
+     "p": "Senda del destino: Los buscadores deben rescatar a los leones del peligro para asegurarse de que su ayuda es obtenida para una parte posterior de la búsqueda."
+    },
+    {
+     "p": "Senda de la elección: No todo lo que es aterrador es en realidad una causa de miedo. Rechazar la ayuda de los leones herirá sus sentimientos, pero los personajes podrían sospechar demasiado de motivos ocultos como para aceptar lo que se les ofrece libremente."
+    },
+    {
+     "c": "La princesa cautiva"
+    },
+    {
+     "p": "Una hermosa doncella encarcelada en una torre, foso o mazmorra. Un acompañante esencial es su guardia - típicamente un ogro, un dragón, o un seto de espinas. Sus padres la han puesto en esta situación, por complejas razones propias."
+    },
+    {
+     "p": "Senda de la posibilidad: Esta es una misión de rescate directa Senda del destino: Los obstáculos deben ser superados y la princesa rescatada de la manera correcta. Alternativamente, el buscador podría ser la princesa, o el guardia que debe fallar en detener al héroe."
+    },
+    {
+     "p": "Senda de la elección: ¿Se han detenido los personajes a pensar por qué la princesa está encarcelada? Tal vez haya una muy buena razón. Alternativamente, esto podría ser una prueba de obediencia - ¿no es el derecho de un padre disponer de sus hijos como crea conveniente?"
+    },
+    {
+     "c": "El ogro que establece las tareas"
+    },
+    {
+     "p": "Un gigante espantoso, mucho más grande y/o poderoso que los personajes, les obliga a realizar tareas aparentemente imposibles bajo la amenaza de la violencia. Tales tareas podrían incluir: separar la cebada del trigo en una cuba mixta; talar un bosque en un solo día; llenar un cubo con un tamiz; comer más de lo que un incendio forestal puede consumir; o atrapar un caballo mágico. Alternativamente, el ogro podría ser cualquier monstruo feroz, como un dragón o una manticora."
+    },
+    {
+     "p": "Senda de la posibilidad: El deber del cautivo es escapar de la esclavitud, junto con la posibilidad de matar a su carcelero."
+    },
+    {
+     "p": "Senda del destino: Cada tarea debe ser completada, quizás con la ayuda de la hija del ogro. El buscador puede así escapar de la esclavitud."
+    },
+    {
+     "p": "Senda de la elección: ¿Son los personajes tan arrogantes que no pueden admitir que algunas tareas están destinadas a ser imposibles?"
+    },
+    {
+     "c": "El ratón-novio"
+    },
+    {
+     "p": "Un ratoncito, fácil de pasar por alto. Puede hablar, y le gusta un personaje femenino, cortejándola con regalos y poesía. Alternativamente, el ratón puede ser un animal diferente (como un gato o una rana) o un monstruo. O el ratón podría ser una novia en lugar de un novio."
+    },
+    {
+     "p": "Senda de la posibilidad: El Ratón-Novio es una distracción, nada más. Su devoción puede ser explotada por un grupo astuto, ya que es hábil para adentrarse en pequeños lugares o robar pequeños objetos."
+    },
+    {
+     "p": "Senda del destino: El Ratón-Novio se ofrece a ayudar en alguna tarea difícil, pero a cambio pide casarse con un personaje femenino. Al completar la tarea, el novio debe ser transformado exitosamente en una forma humana a través de las acciones de los personajes."
+    },
+    {
+     "p": "Senda de la dlección: El personaje podría esperar una transformación en su novio, y decepcionarse - a veces un ratón es sólo un ratón. ¿Sigue cumpliendo su promesa?"
+    },
+    {
+     "c": "El barquero"
+    },
+    {
+     "p": "Un hombre con una capa gris, su cara oculta por una capucha o un sombrero. Se para en un bote bajo en la orilla, con un palo en la mano. El bote es lo suficientemente grande para llevar a los personajes a través del lago o río. Alternativamente, el barquero los transporta de una manera diferente, por ejemplo, cargándolos. El barquero también puede ser el guardián de otro umbral, como un puente o una puerta."
+    },
+    {
+     "p": "Senda de la posibilidad: Hay que persuadir al barquero para que lleve a los personajes de un lado a otro; no son del tipo que normalmente transporta (es decir, están vivos, o son humanos, etc.). No hay otra manera segura de cruzar."
+    },
+    {
+     "p": "Senda del destino: El barquero es un rey disfrazado, y debe trabajar como barquero hasta que llegue el que está esperando. Transporta a muchos pasajeros interesantes y peligrosos hasta que llega ese día. Cuando el pasajero especial llega, el barquero debe asegurarse de que no llega al otro lado, o bien obedecer todas sus órdenes."
+    },
+    {
+     "p": "Senda de la elección: ¿Qué hay en el otro lado? ¿Vale la pena pagar el precio pedido por el barquero? ¿Es mejor contentarse con lo que se tiene que desear un futuro que puede no llegar?"
+    },
+    {
+     "c": "El hombre pálido"
+    },
+    {
+     "p": "Un hombre demacrado con la piel gris y tensa, ojos rojos y dientes prominentes. Está vestido con una mortaja. El hombre es un vampiro, que se alimenta de los vivos. Alternativamente, el Hombre Pálido es una mujer."
+    },
+    {
+     "p": "Senda de la posibilidad: El vampiro es un monstruo devastador que come cadáveres y anhela sangre. Como ya está muerto, es difícil derrotarlo. Aquellos a quienes ha consumido vivos pueden ser rescatados de su vientre."
+    },
+    {
+     "p": "Senda del destino: El hombre es la Muerte, o, al menos, una muerte. Es un guía para el recién fallecido, que debe ser engañado para que pase de largo de su víctima, o se lleve a otra persona en su lugar."
+    },
+    {
+     "caja": "Otras ideas para los elementos de actor de la historia",
+     "p": [
+      "Otras ideas incluyen:",
+      "• La Madrastra Cruel",
+      "• La Reina de las Nutrias",
+      "• El Caballero Verde",
+      "• El Niño Hecho de Hierro",
+      "• El Gemelo Malvado (o el Gemelo Loco)"
+     ]
+    },
+    {
+     "p": "Senda de la elección: ¿Representa el hombre la muerte, o la negativa a aceptar que uno ha muerto? El Hombre Pálido puede ayudar en la aflicción, ya que demuestra que hay peores alternativas a la muerte."
+    },
+    {
+     "caja": "Otras ideas para los elementos de atrezzo de la historia",
+     "p": [
+      "Algunas otras ideas incluyen:",
+      "• El Alma en el Huevo",
+      "• El Anillo Mágico",
+      "• El Monedero que se Llena Solo",
+      "• El Cuerno que Equipa a los Soldados",
+      "• El Yelmo de la Invisibilidad",
+      "• La Palabra que Abre Todos los Cerrojos"
+     ]
+    },
+    {
+     "h": "Atrezzo"
+    },
+    {
+     "p": "En esta categoría se encuentran todos los objetos inanimados, aunque esto no los hace menos significativos que los actores o la escenografía. En Arcadia, un Atrezzo es a menudo portador de un poder feérico. En Elíseo, los Atrezzos nunca son incidentales a la historia, sino que juegan un papel fundamental. Pueden ser el ingrediente vital de una poción para dormir, una muestra de amor para derretir el corazón de la princesa, o la meta de la búsqueda en un principio."
+    },
+    {
+     "c": "La manzana envenenada"
+    },
+    {
+     "p": "Una fruta deliciosa, la mitad bañada en un veneno horrible, la otra mitad dulce y deliciosa. No hay una manera mágica de determinar la diferencia; uno sabe o no sabe. Este Atrezzo se produce típicamente en una situación en la que debe ser compartida con otra persona."
+    },
+    {
+     "p": "Senda de la posibilidad: Una oportunidad al azar; ¿el personaje come del lado envenenado o del lado seguro?"
+    },
+    {
+     "p": "Senda del destino: El buscador debe persuadir a otro a comer del lado envenenado, o hacerlo él mismo."
+    },
+    {
+     "p": "Senda de la elección: ¿Sacrificio propio o envenenamiento deliberado? ¿Es mejor permitir que el mal viva, o cometer el mal al matarlo?"
+    },
+    {
+     "c": "Mjollnir"
+    },
+    {
+     "p": "El martillo del poderoso Thor, un rayo aprisionado en hierro. Fue diseñado como un martillo de guerra, pero su mango es un poco corto, restando 2 de las puntuaciones de ataque y defensa. Un golpe exitoso inflige +30 de daño por el rayo encarcelado dentro de él, así como daño normal por arma. La penetración del rayo es igual al poder del portador; para un mago, usa su puntuación Auram."
+    },
+    {
+     "p": "Senda de la posibilidad: ¿Quién no querría golpear a los gigantes con el martillo de Thor?"
+    },
+    {
+     "p": "Senda del destino: Los personajes pueden estar representando la forja de Mjollnir, su robo por parte de los gigantes, o su recuperación de dichos gigantes."
+    },
+    {
+     "p": "Senda de la elección: Encontrar a Mjollnir crea un dilema - es un arma poderosa, pero si no es devuelta a Thor, entonces la defensa de la humanidad contra los poderes del invierno y las heladas se ve privada de su poder."
+    },
+    {
+     "c": "La lengua del dragón"
+    },
+    {
+     "p": "Cuando se encuentre por primera vez, este Atrezzo estará en posesión del dragón, aunque es posible que la bestia ya esté muerta."
+    },
+    {
+     "p": "Senda de la posibilidad: Se dice que comerse la lengua de un dragón otorga poderes mágicos, como la capacidad de hablar con los animales. Sin embargo, no siempre es bueno saber lo que las criaturas dicen de ti."
+    },
+    {
+     "p": "Senda del destino: Los héroes matan al dragón y le cortan la lengua como prueba de su acción. Un impostor le corta la cabeza al cadáver, que más tarde intenta usar como prueba."
+    },
+    {
+     "p": "Senda de la elección: La lengua simboliza la humildad de las propias habilidades, mientras que la cabeza del dragón es un símbolo de vanagloria."
+    },
+    {
+     "c": "La capa del cisne"
+    },
+    {
+     "p": "Una doncella posee un manto de plumas blancas que la hace tomar su verdadera forma, la de un cisne. Alternativamente, el Atrezzo es una prenda de vestir diferente, como un sombrero o faja. Alternativamente, el manto transforma al portador en otro animal, como una foca o un lobo."
+    },
+    {
+     "p": "Senda de la posibilidad: Robar el manto de la doncella permite a quien lo lleva transformarse como ella."
+    },
+    {
+     "p": "Senda del destino: Un héroe esconde el manto para que la doncella permanezca en forma humana y se case con él. Cuando ella encuentra la capa de nuevo, ella huye de él, y él debe buscarla para ganar de verdad su amor."
+    },
+    {
+     "p": "Senda de la elección: Escondiendo el manto de la doncella rescata su corazón. Dejar que elija entre su amor y su capa de cisne es una expresión verdadera de amor."
+    },
+    {
+     "c": "El cuchillo desafilado"
+    },
+    {
+     "p": "Una hoja sin importancia, de fabricación rudimentaria. Su hoja es tan roma que apenas puede cortar mantequilla. Alternativamente, podría ser cualquier herramienta que no pueda realizar su función debido a un defecto."
+    },
+    {
+     "p": "Senda de la posibilidad: En el contradictorio camino del Reino Feérico, a veces el cuchillo más desafilado del mundo es lo único que puede cortar lo que no se puede cortar."
+    },
+    {
+     "p": "Senda del destino: El cuchillo se oxida para indicar cuando otro está en peligro. En tal señal, el buscador debe cabalgar para rescatar a su compañero."
+    },
+    {
+     "p": "Senda de la elección: Como regalo, el Cuchillo Desafilado es inútil. ¿Debe esto ser interpretado como un insulto por parte del dador, o lo aceptará el personaje con gracia?"
+    },
+    {
+     "c": "Sopa de serpiente"
+    },
+    {
+     "p": "Un caldero burbujeante de líquido marrón-grisáceo, con carne sospechosa y vegetales desconocidos. Alternativamente, un líquido verde en una botella, o una fruta nudosa con manchas rojas."
+    },
+    {
+     "p": "Senda de la posibilidad: La sospecha sobre la seguridad de la sopa puede hacer que los personajes se pierdan los poderes mágicos que otorga, o que se salven de una horrible maldición."
+    },
+    {
+     "p": "Senda del destino: La sopa es servida a sus invitados por una bruja, que le da a su hijo la porción más selecta con la carne de tres serpientes blancas. Cuando se comen, otorgan fuerza y resistencia sobrenaturales. Los buscadores deben asegurarse de que reciben la parte mágica, no el hijo de la bruja."
+    },
+    {
+     "p": "Senda de la elección: Todo es cuestión de confianza. Lo que parece asqueroso y poco apetitoso podría ser beneficioso, pero de nuevo podría ser exactamente lo que parece: agua de pantano plagada de enfermedades."
+    },
+    {
+     "h": "Escenario"
+    },
+    {
+     "p": "El escenario no debe descuidarse como elemento de la historia. En el Reino Feérico, el paisaje puede ser un villano tan fácilmente como cualquier canalla con bigote."
+    },
+    {
+     "c": "El mercado en la encrucijada"
+    },
+    {
+     "p": "Los puestos, de construcción tosca, se alinean a ambos lados de las dos intersecciones. Cada puesto muestra la mercancía de los vendedores, desde lo mundano hasta lo fantástico. El mercado puede estar abarrotado de clientes que buscan, o de lo contrario puede estar espeluznantemente vacío. Los puestos, los vendedores y otros clientes forman parte por igual del escenario, aunque los personajes pueden encontrar aquí uno o más elementos actor de la historia, o pueden estar aquí para obtener un elemento de Atrezzo."
+    },
+    {
+     "p": "Senda de la posibilidad: Una oportunidad para gastar el dinero ganado con esfuerzo, ¡pero que el comprador tenga cuidado! los vendedores feéricos rara vez requieren plata a cambio de sus bienes; y lo que se compra no siempre es lo que parece."
+    },
+    {
+     "p": "Senda del destino: Los personajes deben obtener un artículo específico. ¿Son capaces de localizar al vendedor y están dispuestos a pagar el precio que se les exige?"
+    },
+    {
+     "p": "Senda de la elección: El dilema del mercado es que el vendedor quiere el precio más alto que puede obtener por sus mercancías, mientras que el comprador lo quiere lo más barato posible. Un trato justo deja a ambos satisfechos. Pero un trato injusto dejará al comprador estafado o al vendedor engañado."
+    },
+    {
+     "c": "Invierno"
+    },
+    {
+     "p": "La nieve cubre el suelo, el hielo cubre todas las superficies, y los carámbanos penden de las superficies horizontales. El aliento se evapora en el aire frío y el calor se escapa del cuerpo."
+    },
+    {
+     "p": "Senda de la posibilidad: El invierno es un guardián pasivo para el castillo de nieve, o una prisión para los que están dentro. Es un reto que hay que afrontar y superar."
+    },
+    {
+     "p": "Senda del destino: El invierno representa esterilidad y paciencia. Nada crece y la naturaleza aguanta la respiración ante la promesa de la primavera. Sirve como una pausa antes de la acción, la calma antes de la tormenta. En el invierno, la reina malvada gobernaba de forma suprema, Deméter cesó la búsqueda de su hija, y los hombres fueron ablandados por el Ragnarok."
+    },
+    {
+     "p": "Senda de la elección: Muchos se enfrentan al frío del invierno con fuego y pieles, pero ¿es una lucha que se puede ganar? Tal vez sea mejor, en cambio, someterse a la inevitabilidad de la naturaleza."
+    },
+    {
+     "c": "La cámara prohibida"
+    },
+    {
+     "p": "Hay una habitación en un castillo a la que todos tienen prohibido entrar. Tiene una puerta inmensamente fuerte pero sin cerradura. A veces se oyen ruidos extraños detrás de la puerta. Alternativamente, podría cerrarse con llave, y la llave podría estar en poder del propietario del castillo. O bien, la cámara podría ser un cofre, o una pregunta que no debe hacerse."
+    },
+    {
+     "p": "Senda de la posibilidad: La habitación contiene un fabuloso tesoro o un horrible secreto. La desobediencia puede significar una transformación de los intrusos o el sonido de una alarma."
+    },
+    {
+     "p": "Senda del destino: La inevitabilidad de entrar en la cámara prohibida es fundamental para la búsqueda. Esto puede requerir que el buscador obtenga la clave de su propietario. Puede que a los personajes no les guste lo que encuentran dentro."
+    },
+    {
+     "p": "Senda de la elección: Esta es una simple elección entre la curiosidad y la obediencia. Puede ser más difícil si se escuchan gritos de ayuda desde más allá de la puerta. Si la curiosidad no es más fuerte, entonces quizás la caballerosidad lo sea."
+    },
+    {
+     "c": "Verano"
+    },
+    {
+     "p": "El sol brilla sobre una tierra verde y agradable. Las plantas están en la cúspide del crecimiento, y los animales están bien alimentados y contentos. Las abejas zumban entre las flores, y el aire es tranquilo y fragante."
+    },
+    {
+     "p": "Senda de la posibilidad: En las tierras de verano, los pasteles y los dulces crecen en los árboles, los ríos corren con aguamiel y leche, y cada necesidad es atendida. Es un respiro de las dificultades, y también una trampa para los autoindulgentes."
+    },
+    {
+     "p": "Senda del destino: El verano simboliza tiempos de abundancia, de acción incipiente y de vigor. Es en las Tierras del Verano donde uno es siempre joven."
+    },
+    {
+     "p": "Senda de la elección: El lujo del verano arrulla a la pereza, pero es una temporada de acción y aventura. ¿Se toma uno un descanso muy necesario, o se rechaza la seducción?"
+    },
+    {
+     "c": "La montaña de cristal"
+    },
+    {
+     "p": "Un imponente edificio de vidrio verde del tamaño de una colina. El vidrio es perfectamente liso, como si se derritiera en el lugar. En su cima hay un castillo - el destino de los personajes. Aves de inmenso tamaño rodean el castillo, buscando escaladores sobre los que dejar caer las rocas. Alternativamente, la montaña puede estar hecha de hielo o protegida por serpientes. O bien, la cima podría dar un árbol con frutos mágicos, o el pozo de la sabiduría."
+    },
+    {
+     "p": "Senda de la posibilidad: Un obstáculo para probar el ingenio de los personajes. Pueden tratar de quitar los asideros, o sumergir sus zapatos en alquitrán, o tal vez eludir el vidrio por completo volando hacia la parte superior."
+    },
+    {
+     "p": "Senda del destino: La montaña debe ser ascendida tres veces, cada vez asistida por un animal mágico diferente. Sólo el tercer intento tiene éxito."
+    },
+    {
+     "p": "Senda de la elección: ¿Cuán rápido renuncian los personajes a intentar escalar la montaña? La perseverancia es la lección aquí. Si uno se esfuerza incansablemente por alcanzar sus metas, no hay nada que no se pueda lograr."
+    },
+    {
+     "c": "El bosque peligroso"
+    },
+    {
+     "p": "Un bosque oscuro y frondoso, donde poca luz llega a través del follaje. Ruidos extraños rondan el bosque, junto con formas a medio ver que se mueven rápidamente. Alternativamente, los árboles podrían estar muertos, y todos los sonidos son absorbidos."
+    },
+    {
+     "p": "Senda de la Posibilidad: Un bosque puede esconder todo tipo de pozos, misteriosos ermitaños, árboles mágicos y fieras bestias."
+    },
+    {
+     "p": "Senda del Destino: La tradicional morada de la bruja, el Járnvid lleno de sus hijos lobos."
+    },
+    {
+     "p": "Senda de la Elección: Dicen que no hay nada que temer excepto el miedo mismo. ¿Cuán cierto es eso cuando uno se pierde entre sombras de aspecto demoníaco y criaturas de colmillos afilados?"
+    },
+    {
+     "c": "El santuario abandonado"
+    },
+    {
+     "p": "En medio de una maraña de maleza, se encuentra una sola piedra en pie, tallada con extraños glifos y caras de miradas furtivas. Los círculos tallados en la tierra contienen rastros de sangre seca. Alternativamente, el santuario podría encontrarse en un pozo profundo o en una ciudad desierta."
+    },
+    {
+     "p": "Senda de la posibilidad: Este es el lugar para que el villano mantenga su enfrentamiento, o para que el sacerdote se vea forzado a ceder sus poderes feéricos."
+    },
+    {
+     "p": "Senda del destino: La sangre de un inocente despertará al dios que duerme en el santuario."
+    },
+    {
+     "p": "Senda de la elección: ¿Es justo dejar morir a los dioses? Un poderoso ser feérico que ha protegido a sus adoradores humanos durante milenios corre el riesgo de morir porque su adoración es considerada idólatra."
+    },
+    {
+     "caja": "Otras ideas para los elementos de escenario de la historia",
+     "p": [
+      "A considerar también estas ideas:",
+      "• Primavera",
+      "• Otoño",
+      "• Bajo el mar",
+      "• En el Reino de la Muerte"
+     ]
+    },
+    {
+     "caja": "Diez mil elementos más de historia",
+     "p": [
+      "Elige un descriptor y un objeto de las dos listas siguientes; o tira dos dados simples, una vez por cada lista.",
+      "DESCRIPTORES OBJETOS",
+      "Primer Dado"
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Descriptores (primer dado en columnas)",
+      "cab": [
+       "Segundo dado",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10"
+      ],
+      "filas": [
+       [
+        "1",
+        "Verde",
+        "Hierro",
+        "Gemelo",
+        "Aullidos",
+        "Fabricante de",
+        "Con alas",
+        "Afilado",
+        "El más lejano",
+        "Fatal",
+        "Dormilón"
+       ],
+       [
+        "2",
+        "Brillante",
+        "Vidrio",
+        "Enorme",
+        "Fiero",
+        "Rey de",
+        "Espinoso",
+        "Aburrido",
+        "Mejor",
+        "Recto",
+        "Odioso"
+       ],
+       [
+        "3",
+        "Sucio",
+        "Dorado",
+        "Minuto",
+        "Canto",
+        "Sirviente de",
+        "Hojas",
+        "Helado",
+        "Más oscuro",
+        "Equivocado",
+        "Travieso"
+       ],
+       [
+        "4",
+        "Blanco",
+        "Rubí",
+        "Recién Nacido",
+        "Furioso",
+        "Matador de",
+        "Oreja de burro",
+        "Cálido",
+        "Más brillante",
+        "Ciego",
+        "El luto"
+       ],
+       [
+        "5",
+        "A rayas",
+        "Piel",
+        "Antiguo",
+        "Durmiente",
+        "Comedor de",
+        "Herido",
+        "Inflexible",
+        "Más alto",
+        "Final",
+        "Obediente"
+       ],
+       [
+        "6",
+        "Variado",
+        "Tejido",
+        "Defectuoso",
+        "Borracho",
+        "Hijo de",
+        "Peludo",
+        "Suave",
+        "El más profundo",
+        "El más anciano",
+        "Curioso"
+       ],
+       [
+        "7",
+        "Negro",
+        "Esmeralda",
+        "Perfecto",
+        "Apestoso",
+        "Hermano de",
+        "Fangoso",
+        "Duro",
+        "El más alto",
+        "El más joven",
+        "Astuto"
+       ],
+       [
+        "8",
+        "Turbio",
+        "De madera",
+        "Roto",
+        "Temido",
+        "Pariente de",
+        "Extraño",
+        "Gentil",
+        "El más pequeño",
+        "Hermoso",
+        "Imposible"
+       ],
+       [
+        "9",
+        "Azul",
+        "Piedra",
+        "Vacío",
+        "Apasionado",
+        "Primo de",
+        "Flaco",
+        "Agrio",
+        "El más feroz",
+        "Repulsivo",
+        "Inmóvil"
+       ],
+       [
+        "10",
+        "Invisible",
+        "Metamorfosea",
+        "Piso",
+        "Moribundo",
+        "Protector de",
+        "Corpulento",
+        "Floral",
+        "El más valiente",
+        "Terrible",
+        "Tormentoso"
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Objetos (primer dado en columnas)",
+      "cab": [
+       "Segundo dado",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10"
+      ],
+      "filas": [
+       [
+        "1",
+        "Reina",
+        "Zorro",
+        "Águila",
+        "Tambor",
+        "Cuchillo",
+        "Bellota",
+        "Niño",
+        "Albañil",
+        "Verano",
+        "Fortaleza"
+       ],
+       [
+        "2",
+        "Siervo",
+        "Ratón",
+        "Salmón",
+        "Cama",
+        "Pastel",
+        "Manzana",
+        "Página",
+        "Tejedora",
+        "Otoño",
+        "Pared"
+       ],
+       [
+        "3",
+        "Dama",
+        "Comadreja",
+        "Petirrojo",
+        "Laúd",
+        "Llave",
+        "Sauce",
+        "Doncella",
+        "Magistrado",
+        "Lago",
+        "Choza"
+       ],
+       [
+        "4",
+        "Rey",
+        "León",
+        "Rana",
+        "Espejo",
+        "Libro",
+        "Rosa",
+        "Soldado",
+        "Consejero",
+        "Mar",
+        "Mansión"
+       ],
+       [
+        "5",
+        "Príncipe",
+        "Oso",
+        "Hormiga",
+        "Caldero",
+        "Espada",
+        "Flor de Mayo",
+        "Ermitaño",
+        "Cuidador de huertos",
+        "Río",
+        "Puente"
+       ],
+       [
+        "6",
+        "Mendigo",
+        "Lobo",
+        "Cisne",
+        "Chaleco",
+        "Escudo",
+        "Avellana",
+        "Bruja",
+        "Herrero",
+        "Amanecer",
+        "Zanja"
+       ],
+       [
+        "7",
+        "Académico",
+        "Ciervo",
+        "Toro",
+        "Botella",
+        "Martillo",
+        "Lirio de agua",
+        "Mujer santa",
+        "Bailarín",
+        "Orilla",
+        "Colina"
+       ],
+       [
+        "8",
+        "Sacerdote",
+        "Cabra",
+        "Murciélago",
+        "Moneda",
+        "Cáliz",
+        "Algas marinas",
+        "Bebé",
+        "Flautista",
+        "Campo de batalla",
+        "Bosque"
+       ],
+       [
+        "9",
+        "Comerciante",
+        "Buey",
+        "Búho",
+        "Pieza de juego",
+        "Aguja",
+        "Cardo",
+        "Padre",
+        "Pastorcita",
+        "Puerto",
+        "Desierto"
+       ],
+       [
+        "10",
+        "Muerte",
+        "Tejón",
+        "Perdiz",
+        "Vela",
+        "Capa",
+        "Bardana",
+        "Nodriza",
+        "Caballero",
+        "Encrucijada",
+        "Pantano"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

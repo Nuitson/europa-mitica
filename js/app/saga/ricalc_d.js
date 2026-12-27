@@ -287,8 +287,8 @@ function profanar() {
 
 /* ------------------------------------------------------------------ pestaña «Personajes manchados» (pp. 96-97) */
 function manchado() {
-  return [sinDado(calc('Comprobar un personaje manchado (Tainted) (p. 97)', [{ k: 'tl', l: 'Tiene el Defecto Tragic Life', chk: true, v: true }, { k: 'ps', l: 'Tiene el Defecto Plagued by Supernatural Entity', chk: false },
-    { k: 'vm', l: 'Puntos de Virtudes manchadas', v: 0, min: 0 }, { k: 'dm', l: 'Puntos de Defectos manchados', v: 3, min: 0 }, { k: 'mc', l: 'Es un Compañero mítico', chk: false }], v => {
+  return [sinDado(calc('Comprobar un personaje manchado (Tainted) (p. 97)', [{ k: 'tl', l: 'Tiene el Defecto Tragic Life', chk: true, v: true }, { k: 'ps', l: 'Tiene el Defecto Plagued by Supernatural Entity', chk: true },
+    { k: 'vm', l: 'Puntos de Virtudes manchadas', v: 0, min: 0 }, { k: 'dm', l: 'Puntos de Defectos manchados', v: 3, min: 0 }, { k: 'mc', l: 'Es un Compañero mítico', chk: true }], v => {
     const L = [], tv = v.mc ? 10 : 5;
     L.push(v.tl && v.ps ? aviso('Tiene a la vez Tragic Life y Plagued: el libro da uno o el otro (el primero, si aún vive bajo el control de su creador; el segundo, si se rebeló y soporta su enemistad).', false)
       : v.tl || v.ps ? aviso('Tiene ' + (v.tl ? 'Tragic Life (aún bajo el control de su creador demoníaco)' : 'Plagued by Supernatural Entity (se rebeló contra el diseño y sufre la enemistad del demonio)') + ': cumple.', true)
@@ -301,9 +301,9 @@ function manchado() {
 
 /* ------------------------------------------------------------------ pestaña «Los hijos de los demonios y la sangre demoníaca» (pp. 99-100) */
 function hijos() {
-  return [sinDado(calc('¿Puede tener Sangre demoníaca (Demonic Blood)? (pp. 84-85 y 99-100)', [{ k: 'tl', l: 'Tiene Tragic Life Mayor que compense la Virtud', chk: true, v: true }, { k: 'ib', l: 'Quiere o tiene Infernal Blessing', chk: false },
-    { k: 'or', l: 'Quiere o tiene una Virtud que lo afilie a otro reino (El Don, True Faith, Faerie Blood, Blood of the Nephilim, The False Gift…)', chk: false }, { k: 'ua', l: 'Quiere o tiene Unaging o Age Quickly', chk: false },
-    { k: 'hi', l: 'Quiere tener hijos o Dependientes de ese tipo', chk: false }, { k: 'gr', l: 'Es un grog', chk: false }], v => {
+  return [sinDado(calc('¿Puede tener Sangre demoníaca (Demonic Blood)? (pp. 84-85 y 99-100)', [{ k: 'tl', l: 'Tiene Tragic Life Mayor que compense la Virtud', chk: true, v: true }, { k: 'ib', l: 'Quiere o tiene Infernal Blessing', chk: true },
+    { k: 'or', l: 'Quiere o tiene una Virtud que lo afilie a otro reino (El Don, True Faith, Faerie Blood, Blood of the Nephilim, The False Gift…)', chk: true }, { k: 'ua', l: 'Quiere o tiene Unaging o Age Quickly', chk: true },
+    { k: 'hi', l: 'Quiere tener hijos o Dependientes de ese tipo', chk: true }, { k: 'gr', l: 'Es un grog', chk: true }], v => {
     const m = [];
     if (!v.tl) m.push('debe compensar la Virtud con el Defecto Mayor Tragic Life (p. 84)');
     if (v.ib) m.push('no puede tomar Infernal Blessing: Demonic Powers la sustituye (p. 84)');

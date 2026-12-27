@@ -5,6 +5,7 @@
    herramientas/lom_f.py). «Lords of Men» (Atlas Games, 2011; © Trident, Inc. d/b/a Atlas Games). */
 import { h } from '../base.js';
 import { calc, dec, linea, sg } from './tradiciones.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
 const arriba = x => Math.ceil(x - 1e-9);
@@ -130,6 +131,8 @@ function quienRompe() {
   const tirar = h('button', { type: 'button', class: 'btn ghost', onclick: () => {
     const v = k => Number(ent[k].value) || 0;
     const a = d10(), d = d10(), ta = v('fa') + v('ha') + a, td = v('fd') + v('hd') + d;
+    anotaTirada({ n: 'Rotura: atacante', tipo: 'simple', dados: [a], total: ta });
+    anotaTirada({ n: 'Rotura: defensor', tipo: 'simple', dados: [d], total: td });
     const L = [];
     if (v('at') !== v('df')) L.push(nota('Los totales de Ataque (' + v('at') + ') y Defensa (' + v('df') + ') no son iguales: no hay que comprobar la rotura (solo cuando son exactamente iguales, p. 138).'));
     L.push(linea('Atacante:', 'Fuerza ' + v('fa') + ' + Habilidad ' + v('ha') + ' + dado simple ' + a + ' = ' + ta + '.'), linea('Defensor:', 'Fuerza ' + v('fd') + ' + Habilidad ' + v('hd') + ' + dado simple ' + d + ' = ' + td + '.'));

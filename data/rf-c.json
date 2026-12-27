@@ -1,0 +1,1057 @@
+{
+ "fuente": "«Reinos de Poder: Feérico» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "c-simpatia",
+   "n": "Simpatía y rango",
+   "pags": "103-105",
+   "pdf": 103,
+   "bloques": [
+    {
+     "h": "Toques del Reino Feérico"
+    },
+    {
+     "p": "Este capítulo detalla una serie de formas en las que los personajes pueden verse afectados por el poder del Reino Feérico. Aquellos humanos que tienen una intensa experiencia con el Reino Feérico a menudo quedan cambiados, y manifiestan Virtudes y Defectos en formas diferentes a las de otros mortales. Y algunos personajes adquieren una simpatía especial con el Reino Feérico que les permite realizar diferentes tipos de hechicería feérica."
+    },
+    {
+     "p": "La expresión más obvia de un toque de glamour en la vida de un mortal, sin embargo, es el la Virtud Sangre feérica, y más información sobre esta versátil Virtud se da aquí. Los niños que han sido reemplazados por un cambiante pueden igualmente heredar cualidades feéricas de su tiempo con los Buenos Vecinos; estas cualidades pueden desarrollarse de una manera similar a la Sangre feérica, pero también pueden manifestarse de diferentes maneras."
+    },
+    {
+     "p": "Muchos personajes de la Europa Mítica tienen interés en lo feérico sin estar realmente asociados con el Reino Feérico. Pueden estar alineados con otro reino, como los magos, o quizás no estén afiliados a ningún reino. Este capítulo también incluye algunas maneras en las que los personajes que no están especialmente orientados a lo feérico pueden aprovechar el poder de los seres feéricos. Finalmente, se discuten las formas en que los personajes expuestos a poderes feéricos tienden a sufrir la informidad."
+    },
+    {
+     "h": "Simpatía"
+    },
+    {
+     "p": "Cuando los seres feéricos buscan y obtienen vitalidad de los humanos, a menudo dejan atrás una conexión sobrenatural con las cosas que el ser feérico representa. Esto se llama simpatía. La simpatía concentrada es poderosa y permite a los personajes realizar diferentes tipos de hechicería feérica. Cualquier personaje que desee aprovechar este poder del Reino Feérico puede explorarlo a través del uso de los rasgos de simpatía y la influencia simpática."
+    },
+    {
+     "p": "La simpatía representa una relación mística con un tipo de sujeto a través del Reino Feérico. No es una Conexión Arcana, y no asocia al personaje con ningún ser feérico en particular. Los seres feéricos no producen simpatía en la gente a propósito; es dudoso que la mayoría de ellos sean conscientes de que existe. Al igual que los Rasgos de Personalidad, la simpatía es simplemente algo acerca del personaje que resuena particularmente con los sujetos apropiados, y es especialmente adecuado para la manipulación feérica y los poderes."
+    },
+    {
+     "h": "Rasgos de simpatía"
+    },
+    {
+     "p": "Cuando un personaje llega a estar suficientemente cargado de simpatía feérica, generalmente de una Virtud o Informidad feérica, recibe una clase especial de Rasgo llamado Rasgo de Simpatía. Esto describe la relación del personaje con una clase particular de sujetos - generalmente un subconjunto de una de las diez Formas Herméticas que también describen el Poder feérico (Animal, Aquam, Auram, etc.). No puede aplicarse a una Forma completa, ni siquiera a la mayoría de los objetivos asociados con una Forma. Puede ser circunstancial, similar a la Virtud Circunstancias especiales, o cubrir una variedad de conceptos como un Focus mágico menor (ver ArM5, página 78, para ver ejemplos). La mayoría de los rasgos tienen un valor de +1 a +3, y es muy raro que el valor de un rasgo exceda +6. Una puntuación de +10 es excepcional, lo que indica un personaje que resuena tan fuertemente con el poder del Reino Feérico que él mismo casi se ha convertido en un ser feérico."
+    },
+    {
+     "p": "Los Rasgos de Simpatía pueden afectar las Habilidades no sobrenaturales. Al realizar una acción utilizando una habilidad a la que se aplica el Rasgo de Simpatía del personaje, puede añadir el valor del Rasgo de Simpatía a la habilidad en lugar de la bonificación +1 para una especialización aplicable. Por ejemplo, un cazador feérico con Manejo de animales 3 y Sabuesos +3 podría tratar su Rasgo de Simpatía como una especialización de Manejo de animales, haciendo que su puntuación en Manejo de Animales sea de 6 cada vez que envía a sus perros. Esto se puede hacer en cualquier momento, pero siempre se requiere que el jugador tire un dado de estrés, en lugar de un dado simple, y cualquier pifia en la tirada dará al personaje Puntos de Informidad."
+    },
+    {
+     "p": "Los Rasgos de Simpatía no son acumulativos cuando se usan como especializaciones para aumentar las Habilidades no sobrenaturales, y sólo la puntuación del Rasgo más alto aplicable debe ser usada para determinar el bono efectivo. Por ejemplo, si un personaje tiene un Rasgo de Simpatía de Hielo +2 y un Rasgo de Simpatía de Tormentas +1, lo máximo que podría ganar sería una bonificación de +2 en las tiradas de Habilidad que tratan con granizadas."
+    },
+    {
+     "p": "Algunos Rasgos de Simpatía representan una relación negativa, de oposición más que de atracción, y a estos Rasgos se les da un valor negativo. En cierto sentido, representan formas en las que lo feérico \"pejudica\" al personaje. Cuando sea aplicable, el rasgo negativo más fuerte debe ser restado de todas las puntuaciones de habilidad del personaje. Por ejemplo, un personaje con un Rasgo de Simpatía Hierro -3 recibe una penalización de -3 a su puntuación de Un Arma cuando lucha con un arma de hierro. Los Rasgos de Simpatía Negativos también le dan al jugador un número adicional de dados de pifia igual al peor rasgo del personaje en todas las tiradas de pifia, como fuentes adicionales de peligro potencial para el personaje. Así, el personaje con un Hierro -3 Rasgo de Simpatía siempre tiraría al menos tres dados de pifia adicionales cada vez que tira un 0 en un dado de estrés. Los efectos de estas pifias a menudo están irónicamente relacionados con el rasgo; por ejemplo, el personaje puede perder el equilibrio y caer, y luego darse cuenta de que ha tropezado con una herradura de hierro."
+    },
+    {
+     "h": "Incrementando la simpatía"
+    },
+    {
+     "p": "Los Rasgos de Simpatía son normalmente obtenidos de Virtudes o Defectos, o como resultado de la Informidad (ver Llamada Feérica , ver más abajo). Pueden aumentar con puntos de experiencia como Habilidades, siempre y cuando el valor del Rasgo no supere la Puntuación de Informidad del personaje. Por ejemplo, un personaje con una Puntuación de Informidad de 2 podría aumentar todos sus Rasgos de Simpatía a +2 a través de la práctica o la exposición, pero no más. Practicar un Rasgo de Simpatía durante una estación da 5 puntos de experiencia en ese Rasgo."
+    },
+    {
+     "p": "Los Rasgos de Simpatía negativos también pueden mejorarse con puntos de experiencia, siempre y cuando la Puntuación de Informidad del personaje supere el valor absoluto del Rasgo. Por ejemplo, un personaje con una Puntuación de Informidad de 2 podría mejorar un rasgo de -1 a través de la experiencia, pero no un rasgo de -2 o -3. Cuesta 10 puntos de experiencia aumentar un rasgo negativo de -1 a 0, 15 puntos de experiencia pasar de -2 a -1, 20 puntos de experiencia aumentar de -3 a -2, y así sucesivamente. Como la simpatía feérica puede ser caprichosa y generalmente impredecible, los Rasgos de Simpatía también pueden cambiar con la suerte del personaje. Cada vez que un jugador que usa un Rasgo de Simpatía tira un 1 en una tirada de estrés, el personaje gana inmediatamente un punto de experiencia en cada Rasgo asociado con la tirada. Por cada 0 tirado como una pifia cuando se usa un rasgo de simpatía, el personaje pierde un punto de experiencia en cada rasgo aplicable. Estos efectos se invierten para los rasgos negativos, de modo que una pifia aumenta la penalización y un 1 la disminuye. Estas fluctuaciones no están limitadas por la Puntuación de Informidad del personaje."
+    },
+    {
+     "p": "Hay otra forma de aumentar Rasgos de Simpatía. Si, en el transcurso de una aventura, un personaje que ha sido tocado por lo feérico hace un sacrificio que un ser feérico le pide sin cuestionarlo, o de otra manera reenvía la historia de una manera apropiada a la participación del ser feérico, el Director de Juego puede elegir permitir que el personaje aumente o disminuya un Rasgo de Simpatía apropiado en un punto de experiencia. Esta recompensa podría considerarse en lugar de ganar un Punto de Confianza para esa sesión."
+    },
+    {
+     "p": "Cuando un personaje ya tiene un Rasgo de Simpatía y gana uno nuevo, el jugador puede elegir tomar un Rasgo que se superponga a su Rasgo existente, pero con un alcance más amplio, como el de un Focus mágico mayor en lugar de uno Menor. El valor de este nuevo rasgo no puede aumentar más allá de la del rasgo con la gama más limitada, pero por lo demás se desarrolla exactamente igual que los otros rasgos de simpatía del personaje. Por ejemplo, un personaje con un Rasgo de Simpatía Amanecer +3 podría ganar un nuevo Rasgo de Día +1, que estaría limitado a una puntuación de +3 mientras el Rasgo Amanecer +3 del personaje permanezca sin cambios."
+    },
+    {
+     "tabla": {
+      "t": "Influencia simpática",
+      "cab": [
+       "Factor de Dificultad",
+       "Valor del Rasgo"
+      ],
+      "filas": [
+       [
+        "9",
+        "+1 o -1"
+       ],
+       [
+        "15",
+        "+2 o -2"
+       ],
+       [
+        "24",
+        "+3 o -3 (max.)"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Rango feérico"
+    },
+    {
+     "p": "Los jugadores con personajes que posean Rasgos de Simpatía también deben llevar un registro de su rango feérico. Esta estadística mide la fuerza de la conexión del personaje con lo feérico, y a menudo es importante para determinar cómo de bien un hechicero feérico tiene éxito cuando sus poderes requieren lo feérico para ayudarle directamente. Es el valor del más alto rasgo positivo de simpatía del personaje, modificado por el más bajo rasgo negativo de simpatía del personaje. Por ejemplo, si un personaje tiene Invierno a +4 y Verano a -2, el Rango Feérico del personaje sería 2. Un personaje con Rasgos de Simpatía de Bailar +1 y Piedra -5 tendría un Rango Feérico de -4."
+    },
+    {
+     "p": "A los seres feéricos generalmente les gustan los mortales con un alto rango feérico, ya que su simpatía acumulada indica que están más dispuestos a hacer lo que los seres feéricos les piden, y no les gustan los personajes con un rango feérico negativo, lo que sugiere que son de voluntad fuerte y obstinados. Si bien es cierto que un personaje con un Rasgo de Simpatía Invierno +4 se llevaría mejor con los seres feéricos asociados con el invierno que con el verano, esto no se refleja en el Rango feérico del personaje, que sólo se utiliza para representar la relación del personaje con lo feérico en su conjunto."
+    },
+    {
+     "h": "Influencia simpática"
+    },
+    {
+     "p": "Otra manera para que los personajes desarrollen rasgos de simpatía, al menos temporalmente, es a través del proceso conocido como influencia simpática. Esto ocurre cuando un personaje se esfuerza por asociarse con el sujeto durante un período de tiempo, o lleva a cabo una ceremonia feérica especial diseñada para inspirar una conexión simpática. Si tiene éxito, esta influencia temporalmente otorga al personaje un rasgo de simpatía apropiado."
+    },
+    {
+     "p": "Para empezar, el personaje debe identificar un Rasgo de Simpatía en particular que desee alentar. Esto podría estar relacionado con otro rasgo que el personaje ya posee, o un rasgo que el personaje todavía no tiene pero que le gustaría desarrollar. Algunos Rasgos de Personalidad son particularmente propicios para los rasgos de simpatía, como los que describen cómo se siente el personaje acerca de otra cosa, como \"Como Fresas\" (Fruta o Sabor) o \"Miedo a las Serpientes\" (Miedo o Serpientes). También hay Defectos de Personalidad menores que se prestan bien a Rasgos de Simpatía. Si el personaje no tiene ningún Rasgo de Personalidad apropiado, no puede beneficiarse de la influencia simpática."
+    },
+    {
+     "p": "Después de que un rasgo se ha identificado, el personaje entonces inicia la influencia ceremonial o a la influencia práctica. Para la influencia ceremonial, el personaje realiza un ritual feérico que le lleva unos diez minutos, y requiere que la lidere alguien con una puntuación de Cultura feérica de al menos 1. Esto le cuesta a cada personaje que participa en la ceremonia un Punto de Confianza, y los efectos duran sólo un corto tiempo si no se refuerza, quizás una semana como máximo. Para la influencia práctica, durante su tiempo libre entre otros trabajos o estudios estacionales, el personaje debe incentivar el Rasgo, asociándose con el sujeto en la medida de lo posible. Después de una estación el rasgo se desarrollará, y permanecerá durante un año."
+    },
+    {
+     "p": "Una vez que la influencia ha sido ejecutada, el jugador del personaje influyente debe hacer una tirada: un dado simple + Presencia + Liderazgo. Los resultados se aplican a la tabla anterior tabla, que muestra el valor del Rasgo de Simpatía que reciben temporalmente los personajes participantes."
+    },
+    {
+     "c": "Influencia Simpática:"
+    },
+    {
+     "p": "dado simple + Presencia + Liderazgo"
+    },
+    {
+     "p": "Hay que tener en cuenta que si el personaje ya tiene un rasgo de simpatía apropiado, puede ser aplicado como una especialidad a Liderazgo para esta tirada. Esto hace que sea un poco más fácil incrementar un rasgo existente con un valor bajo durante un corto periodo de tiempo que desarrollar uno nuevo, ya que un rasgo +1 puede ser temporalmente incrementado a +2 o +3 a través de la influencia simpática. Sin embargo, añadir el Rasgo de Simpatía también requiere que el jugador tire un dado de estrés y se arriesgue a cometer errores. También hay que tener en cuenta que, a diferencia de la influencia asociada con otros reinos de poder, es posible afectar a un sujeto involuntario con influencia práctica, siempre y cuando esa persona tenga un rasgo de personalidad o un defecto que sea apropiado para la simpatía deseada."
+    },
+    {
+     "p": "Los Rasgos de Simpatía obtenidos a través de la influencia simpática no pueden ser incrementados con puntos de experiencia y no cambian cuando el jugador tira un 1 en un dado de estrés o un 0 en un dado de pifia, por lo que el límite de la Puntuación de Informidad del personaje no se aplica a ellos. Además, no modifican el rango feérico del personaje."
+    },
+    {
+     "caja": "Tiñendo un aura",
+     "p": [
+      "Factor de Valor del Dificultad Rasgo * 3 +1 o -1 6 +2 o –2 9 +3 o –3 12 +4 o –4 15 +5 o –5 18 +6 o –6 21 +7 o –7 24 +8 o –8 27 +9 o –9",
+      "30 +10 o –10 (max)",
+      "* Limitado por el aura y el rasgo de simpatía."
+     ]
+    },
+    {
+     "h": "Auras teñidas"
+    },
+    {
+     "p": "También es posible cambiar un aura feérica para que resuene especialmente bien con ciertos Rasgos de Personalidad, para que todo en el aura esté influenciado por esos Rasgos. Esto se llama teñir el aura, y las auras que tienen uno o más rasgos se llaman auras teñidas. En un aura teñida, cada personaje es extrañamente atraído por cosas que están asociadas con el tinte, y repelido por cosas que no lo están. Estos se manifiestan como Rasgos de Personalidad temporales para todos los personajes de la zona, siempre y cuando permanezcan en el aura, con una puntuación igual al rasgo simpático del personaje influyente. Por ejemplo, en un aura teñida con un rasgo de simpatía de Niños +3, todos los personajes recibirían algo así como un rasgo de personalidad de \"Relativo a los Niños\" +3."
+    },
+    {
+     "p": "Teñir un aura se hace de una manera similar a la influencia simpática. Usando influencia práctica o ceremonial, el personaje influyente realiza una ceremonia o pasa una estación dentro del aura, después de lo cual el aura recibe el tinte. Sin embargo, el valor del nuevo rasgo de personalidad no puede exceder el valor del rasgo simpático del personaje influyente, o el nivel del aura feérica. Una vez realizado, el tinte se convierte en una propiedad especial del aura, y no necesita penetrar en la Resistencia mágica."
+    },
+    {
+     "p": "Teñir utiliza un dado de estrés en lugar de un dado de estrés simple. La pifia en esta tirada puede conducir a la informidad o a otros resultados negativos para los personajes que están involucrados, tal vez tiñendo el aura de una manera diferente a la que ellos realmente pretendían."
+    },
+    {
+     "c": "Teñir un Aura:"
+    },
+    {
+     "p": "dado de estrés + Presencia + Concentración"
+    },
+    {
+     "p": "Un aura puede ser teñida varias veces, de modo que algunas auras feéricas se convierten en un revoltijo de diferentes gustos y disgustos. Esto causa un sentimiento de conflicto en todos los habitantes de la zona, ya que el tinte de Luz +3 y Oscuridad +3 del aura feérica puede arrastrar a una persona hacia la Luz y la Oscuridad al mismo tiempo. A muchos seres feéricos les gustan estas circunstancias, ya que a menudo se ven atraídos por los límites que se forman entre las diferentes tonalidades."
+    },
+    {
+     "p": "El tinte generalmente se desvanece con el tiempo, y todas las puntuaciones del rasgo de personalidad se reducen en uno al día (para el tinte ceremonial) o en uno por estación (para el tinte práctico). Después de tres días, un tinte de +6 producido por medios ceremoniales será sólo de +3, y después de un año un tinte de +4 de la influencia práctica se desvanecerá por completo. Sin embargo, algunos poderes feéricos y Ritos Feéricos permiten tintes semipermanentes, y algunas auras feéricas pueden tener tintes inherentes."
+    },
+    {
+     "p": "Una aplicación común del tinte es que un personaje lo use para otorgar un rasgo de personalidad común a todos en un aura, y luego usar la influencia simpática para cambiarlo en un rasgo de simpatía temporal. De esta manera, un personaje puede dar un Rasgo de Simpatía a un sujeto que no tiene un rasgo de personalidad apropiado para influir."
+    }
+   ]
+  },
+  {
+   "id": "c-amuletos",
+   "n": "Amuletos",
+   "pags": "105-106",
+   "pdf": 105,
+   "bloques": [
+    {
+     "h": "Amuletos"
+    },
+    {
+     "p": "A cualquier Virtud se le puede dar un giro feérico adjuntando el Defecto Amuleto mayor o menor (ver Defectos Nuevos y Modificados, abajo). Un amuleto es cualquier producto del esfuerzo creativo humano, ya sea un producto de la artesanía, una obra de arte, una obra de música, un poema o canción, o incluso una pomada o una poción; y estos defectos vinculan el uso de una Virtud al amuleto. Los amuletos se enseñan a los mortales por seres feéricos con el poder de Otorgar (Virtud) (ver Capítulo 3: Personajes Feéricos), o a través de Ritos Feéricos especiales realizados por hechiceros feéricos (ver Capítulo 6: Hechicería Feérica)."
+    },
+    {
+     "p": "La mayoría de las veces, tener el Defecto de Amuleto no tiene ningún efecto en el funcionamiento de la Virtud, son simples acciones o ritos que toman una cantidad insignificante de tiempo para ser usados. Sin embargo, el secreto es una de las fuentes del poder de un amuleto, y si otros personajes se convierten en partícipes del amuleto, el poder desaparece como la niebla a la luz del sol. Si esto sucede, el amuleto necesita ser rehecho (para un amuleto menor) o recuperado (para un amuleto mayor). No es necesario mantener en secreto la existencia de la Virtud afectada - muchas de ellas tienen efectos evidentes, después de todo - pero es vital que el método de activación se mantenga en secreto. Un personaje ni siquiera puede escribir las palabras de un poema-amuleto o la receta de una poción, incluso si este registro escrito se mantiene oculto. Si el Amuleto que activa la Virtud es obvio, entonces el personaje debe esforzarse por ocultarlo, quizás escondiéndolo entre otros rituales o activaciones sin sentido. Un personaje que bebe de una taza especial, murmura unas pocas palabras, y luego hace una genuflexión al cielo ha ofuscado con éxito el verdadero Amuleto."
+    },
+    {
+     "p": "Las Virtudes con Amuletos suelen ser Virtudes sobrenaturales, pero pueden ser cualquier Virtud que obedezca las siguientes reglas:"
+    },
+    {
+     "l": [
+      "La Virtud no puede ser una Virtud de estatus social, o implicar el trasfondo del personaje.",
+      "La Virtud no puede afectar puntos de experiencia de ninguna manera (como Instruido o Afinidad en (Habilidad)).",
+      "La Virtud debe afectar lo que el personaje puede hacer, no quién es. En otras palabras, debe ser posible quitarle la Virtud sin hacer un cambio fundamental en sus estadísticas. Esta puede ser una categoría difícil de juzgar, y depende de la discreción del Director de Juego. Ejemplos: Vista aguda no afecta a todas las tiradas de Percepción, por lo que está permitido, al igual que Maña en (Habilidad). Sin embargo, Características mejoradas y Grande no están permitidas.",
+      "La Virtud no puede ser una Virtud Hermética, ya que éstas dependen de la experiencia más allá del Reino Feérico. Del mismo modo, otras categorías de Virtudes Mágicas, Divinas o Infernales están fuera de los límites, incluyendo Virtudes mistéricas."
+     ]
+    },
+    {
+     "h": "Magia simpática"
+    },
+    {
+     "p": "Algunos personajes se inspiran en el Reino Feérico a través de Rasgos de Simpatía y Amuletos. La Simpatía puede ser utilizada en el laboratorio hermético, con hechizos herméticos, o para crear pequeños modelos que pueden ser utilizados para minar a los seres feéricos y sus poderes."
+    },
+    {
+     "caja": "Ejemplos de virtudes ligadas a amuleto",
+     "p": [
+      "Virtud: Fascinación Ejemplo: El personaje requiere una varita de madera de serbal.",
+      "Virtud: Inmunidad mayor al fuego Ejemplo: El personaje debe realizar un saludo al sol.",
+      "Virtud: Dedos ligeros Ejemplo: El personaje debe llevar un par de guantes específicos Virtud: Maña en Un arma Ejemplo: El personaje debe susurrar una canción a la espada antes del combate.",
+      "Virtud: Reservas de fuerza Ejemplo: El personaje debe ingerir una poción mágica para ganar el bono a su fuerza.",
+      "Virtud: Clarividencia Ejemplo: El personaje debe untarle un ungüento especial en los ojos."
+     ]
+    },
+    {
+     "h": "Amuletos folclóricos"
+    },
+    {
+     "p": "Cualquier personaje con conocimiento de Cultura feérica y que posea un Rasgo de Simpatía puede crear un Amuleto folclórico, aunque el Rasgo de Simpatía sea temporal. Esta es una forma de trabajo de Manufactura, y le lleva al personaje una cantidad normal de tiempo crear el objeto que actúa como el foco del Amuleto. No se necesita ninguna habilidad especial, pero el poder del Amuleto depende de este objeto, y si alguna vez le es arrebatado al personaje o es dañado, el Amuleto ya no será efectivo. (Ver Amuletos, antes.)"
+    },
+    {
+     "p": "Un amuleto folclórico puede poner fin a la duración de cualquier efecto feérico, siempre y cuando el amuleto sea de alguna manera apropiado a las circunstancias. El personaje debe aplicar el amuleto ya sea al objetivo afectado, o al ser que lanzó el hechizo originalmente, y vencer el nivel del efecto (con dado de estrés + Inteligencia + Cultura feérica + modificador de aura). Hay que tener en cuenta que un Rasgo de Simpatía aplicable puede actuar como una especialización para aumentar la Cultura feérica del personaje si posee esa Habilidad."
+    },
+    {
+     "p": "Si el amuleto folclórico se aplica a un objetivo con Resistencia mágica, el efecto debe penetrar, aunque puede añadir el valor de su Rasgo de Simpatía más alto aplicable a su puntuación de Penetración."
+    },
+    {
+     "c": "Amuleto folclórico:"
+    },
+    {
+     "p": "dado de estrés + Inteligencia + Cultura feérica + aura"
+    },
+    {
+     "p": "Activar un amuleto folclórico cuesta un nivel de Fatiga y le da al personaje un punto de Informidad. Si el personaje es inmune a la Informidad o no puede gastar Fatiga, no puede activar el Amuleto."
+    },
+    {
+     "h": "Amuletos herméticos"
+    },
+    {
+     "p": "Si un mago ha estado expuesto al Reino Feérico hasta tal punto que ha ganado simpatía por él, puede aplicar sus Rasgos de Simpatía a su obra. Si tiene rasgos de simpatía negativos, debe aplicar las penalizaciones cuando sean aplicables."
+    },
+    {
+     "p": "Los Rasgos de Simpatía pueden ser utilizados como especialidades para potenciar las Habilidades utilizadas para realizar magia hermética, incluyendo Penetración y Teoría mágica. Al afectar las Habilidades que gobiernan las actividades de laboratorio, como al potenciar la Teoría Mágica, el mago debe experimentar para recibir este beneficio, y automáticamente experimenta si posee un Rasgo de Simpatía negativo que sea aplicable a su proyecto de laboratorio."
+    },
+    {
+     "p": "Cuando un mago con Rasgos de Simpatía encanta un objeto, puede añadir el valor de cualquiera de sus Rasgos de Simpatía que sean apropiados a la forma o material de su Total de Laboratorio (limitado por su puntuación en Teoría mágica, como siempre). También puede sintonizar su talismán con cualquiera de sus Rasgos de Simpatía que se apliquen a su forma o material. Por ejemplo, un mago con un Rasgo de Simpatía de Roble +3 podría afinar su talismán hecho de roble para usar este rasgo de simpatía. Hay que tener en cuenta que esta bonificación no se fija en el talismán como otras bonificaciones de sintonía, sino que puede variar dependiendo de la puntuación que tenga el mago en el rasgo de simpatía relacionado."
+    },
+    {
+     "p": "Un objeto encantado puede ser diseñado como un Amuleto. Esto permite al mago añadir a su Total de Laboratorio cualquier Rasgos de Simpatía que sea apropiado para el efecto, pero con la limitación de que el objeto debe ser siempre activado en secreto o dejará de funcionar. (Ver Amuletos, antes.)"
+    },
+    {
+     "p": "Al crear Amuletos herméticos e incorporar la Simpatía feérica en el trabajo de laboratorio, el jugador puede tratar la actividad como un efecto Mágico o feérico en la tabla de Interacción del Reino."
+    }
+   ]
+  },
+  {
+   "id": "c-sangre",
+   "n": "Sangre feérica",
+   "pags": "106-110",
+   "pdf": 106,
+   "bloques": [
+    {
+     "h": "Sangre feérica"
+    },
+    {
+     "p": "Algunos humanos no son enteramente mortales, sino que en algún lugar de su árbol genealógico hay un toque de glamour, que se expresa como las Virtudes Sangre feérica o Linaje feérico. Siempre que un ser feérico obtiene vitalidad de un humano, el glamour resultante tiene el poder de crear un niño con Sangre feérica, siendo el método más común la procreación. Las actividades humanas que rodean la producción de niños -amor, lujuria, relaciones sexuales, incluso la propia fertilidad- son una poderosa fuente de vitalidad para muchos seres feéricos. Algunos seres feéricos parecen ser tan fértiles como los humanos, y son capaces de producir niños con un hombre o una mujer mortal. Los seres feéricos de este tipo son generalmente altamente cognoscentes y producen deliberadamente niños para promover su propia historia de alguna manera. Tales son las muchas historias de dioses produciendo hijos e hijas heroicos con una mujer mortal. Otros seres feéricos necesitan robarle la fertilidad a un mortal antes de que puedan generar hijos. Por ejemplo, se cuenta una historia sobre el rey de los tritones que toma a una doncella humana como esposa. La novia se ahoga en el palacio del rey, pero una de las hermanas del rey adquiere la vitalidad procreadora de la virgen y da a luz un hijo humano. Sin embargo, otros seres feéricos no hacen más que fingir la fertilidad, sino que en su lugar, tocan con su glamour a hombres y mujeres fértiles para producir hijos de su espíritu más que de su carne. Un ser feérico que repite el truco de Merlín -vestir de glamour a Uther Pendragon para que pareciera ser el marido de la madre del rey Arturo Igraina- cambia al hijo de tal unión para que tenga Sangre feérica. Los seres feéricos que tienen que robar la fertilidad o influir en una concepción mortal suelen ser al menos ligeramente cognoscentes si no plenamente conscientes de sus actividades."
+    },
+    {
+     "p": "Otra forma en que se producen los niños feéricos no tiene nada que ver con la fertilidad, sino que provoca la manifestación de Sangre feérica aparentemente por accidente. Un ser feérico que obtiene vitalidad de una mujer embarazada (por ejemplo, un feérico bebedor de sangre que se alimenta de ella) podría infectar a ese niño con su glamour y producir los síntomas de Sangre Feérica. Tal influencia también puede ocurrir después del nacimiento, en el sentido de que los cambiantes casi siempre son tocados de alguna manera. Tales seres feéricos son a menudo incognoscentes de sus acciones, pero no siempre es así. Por ejemplo, una reina feérica que nombra a un niño mortal como su heredero sabe exactamente lo que está haciendo, y el niño hereda tanto Sangre feérica como una vida emocionante por delante."
+    },
+    {
+     "p": "Una vez que la Sangre feérica ha sido introucida en una familia humana, puede ser heredada por los descendientes del personaje. La Sangre feérica se manifiesta independientemente del número de generaciones entre el primer personaje que la lleve y la generación actual. Puede ignorar varias generaciones y luego resurgir sin razón aparente. Un personaje cuya madre fue influenciada directamente por un Poder feérico aún posee la misma fuerza de Sangre feérica que un personaje cuya sangre ha sido diluida por siete generaciones de mortales. La fuerza de la mancha feérica (es decir, la posesión de las Virtudes Sangre feérica o Linaje feérico) también tiene poca relación con la reciente línea de sangre. Sin embargo, la cognición del ser feérico involucrado en la línea sanguínea parece marcar la diferencia. Un ser feérico con alta cognición produce más a menudo \"descendientes\" con Linaje feérico que los seres feéricos con baja cognición."
+    },
+    {
+     "p": "Dado que la Sangre feérica puede ser inducida sin ascendencia, los magos deben aceptar que no es parte de la Naturaleza Esencial de un personaje, o bien que la Naturaleza Esencial no limita al Reino Feérico de la misma manera que limita a la Magia. La mayoría aepta a regañadientes que este último es el escenario más probable."
+    },
+    {
+     "h": "Variantes de Sangre feérica"
+    },
+    {
+     "p": "Esta sección describe algunas variedades comunes de la Virtud Sangre feérica. Repite y amplía la información de la página 86 de ArM5, además de añadir nuevas variedades. El beneficio específico de poseer Sangre feérica de cada tipo está listado, junto con la versión mejorada para aquellos personajes que tienen la Virtud Legado feérico (ver Virtudes nuevas y modificadas, más adelante). Hay que tener en cuenta que este efecto realzado reemplaza el beneficio normal de Sangre feérica, no es adicional a él. Cada listado también tiene algunas Simpatías típicas (ver Simpatía, más arriba), y algunas sugerencias para otras Virtudes y Defectos poseídos por diferentes Líneas de Sangre feérica; aquellas marcadas con un asterisco se describen en este capítulo. Finalmente, dado que los personajes con Linaje feérico adquieren una apariencia distintiva de esa Virtud, se dan algunos rasgos comunes. Estos también podrían ser usados para personajes con Sangre feérica normal que también tienen el Defecto Desfigurado."
+    },
+    {
+     "c": "Sangre de Boina sangrienta"
+    },
+    {
+     "p": "Los Boinas sangrientas son aterradores seres feéricos del cruel invierno que rondan el mundo salvaje donde la sangre ha sido derramada, atraída por la violencia y la muerte. Los niños con sangre de Boina sangrienta suelen aparecer cuando una mujer es mantenida cautiva por uno de estos seres feéricos y sometida a un terrible encarcelamiento mientras el ser feérico se alimenta de su miedo. Se dice que una de las nietas de Mercere se casó con una Boina sangrienta en una ceremonia profana, y crió a sus hijos como Boinas rojas (ver Casas de Hermes: Castas, páginas 97-98, 114 para más detalles)."
+    },
+    {
+     "p": "Beneficios: +1 bonificación a Fuerza, pero no a más de +3."
+    },
+    {
+     "p": "Legado: +1 bonificación a Fuerza, pero no a más de +4 Simpatías: Miedo, Invierno, Símbolos religiosos (negativo)."
+    },
+    {
+     "p": "Otras virtudes y defectos: Presencia asombrosa*, Reservas de fuerza; Maleficio mayor (las cruces y las escrituras hacen que los dientes y las uñas se caigan, causando una Herida leve en cada asalto.); Maleficio menor (las cruces y las escrituras causan dolor, requiriendo tiradas de Concentración de 9+ para acciones estresantes)."
+    },
+    {
+     "p": "Apariencia: Dientes y uñas largas, el personaje parece más viejo de lo que es, brazos largos."
+    },
+    {
+     "c": "Sangre de Duendecillo"
+    },
+    {
+     "p": "Las parejas que son afortunadas de tener un ser feérico servicial como un Duendecillo o un portuno deben tener cuidado antes de presentar a un niño a la familia. Los seres feéricos del hogar pueden estar muy celosos de los bebés y pueden tomarlos como pago por su servicio."
+    },
+    {
+     "p": "Estos niños, si son recuperados, pueden tener sangre de Duendecillo. Y aunque esté bien inclinada hacia el niño, la atención de un Duendecillo puede contaminar al niño, dejándolo con Sangre feérica."
+    },
+    {
+     "p": "Los personajes con sangre de Duendecillo suelen ser diligentes por naturaleza y muy trabajadores. A menudo tienen un deseo antinatural de ayudar a la gente."
+    },
+    {
+     "p": "Beneficios: +1 bono a todos los totales que incluyan una Habilidad de profesión."
+    },
+    {
+     "p": "Legado: +1 bono a todos los totales que incluyan una Habilidad de profesión, excepto a una Habilidad de profesión que recibirá un bono de +2. Esta Habilidad favorecida debe ser escogida en la creación del personaje."
+    },
+    {
+     "p": "Simpatías: Herramientas, limpieza, regalos (negativo)."
+    },
+    {
+     "p": "Otras virtudes y defectos: Cuidadoso con (Habilidad), Chismoso, Dedos ligeros; Entrometido; Humilde, Pequeño."
+    },
+    {
+     "p": "Apariencia: De baja estatura, el personaje parece mayor de lo que es en realidad."
+    },
+    {
+     "c": "Sangre de Enano"
+    },
+    {
+     "p": "Esta variedad de Sangre feérica puede originarse en cualquier diminuto feérico subterráneo. Los enanos a menudo hacen sus casas cerca de asentamientos mundanos. Y los mortales pueden beneficiarse de su trabajo, aunque no siempre con el consentimiento del Enano. Los seres feéricos subterráneos ocasionalmente hacen amuletos que les son comprados o robados. Estos amuletos inducen la fertilidad, la salud, o bien están diseñados para proteger a un niño del mal; pero todos también pueden causarle Sangre feérica. Al igual que sus primos los duendes, los enanos también son propensos a llevarse niños a cambio de cambiantes (ver cambiantes, más adelante)."
+    },
+    {
+     "p": "Beneficios: +1 bono a todos los totales que incluyan una habilidad de Manufactura. Legado: +1 bono a todos los totales que incluyan una habilidad de Manufactura, excepto por una habilidad de Manufactura que recibe un bono de +2. Esta habilidad favorecida debe ser escogida en la creación del personaje."
+    },
+    {
+     "p": "Simpatías: Joyas, armas, robo (negativo). Otras virtudes y defectos: Reservas de fuerza; Enano; Pequeño."
+    },
+    {
+     "p": "Apariencia: De baja estatura, piel lisa como piedra pulida, pies de pato."
+    },
+    {
+     "c": "Sangre de Ettin"
+    },
+    {
+     "p": "Los ettins (también llamados ogros o trolls) son comunes en las historias de los germanos. Son gigantes brutales que suelen oscilar entre Tamaño +3 y +5. Las hembras ettins - llamadas \" esposas troll \" - pueden ser a menudo extremadamente hermosas. Las esposas trolls son particularmente propensas a tomar maridos entre hombres heroicos que las impresionan, y sus hijos son a menudo magos poderosos. Algunas esposas trolls roban niños con el Don en lugar de darlos a luz, y luego los crían como si fueran suyos. Las esposas troll no suelen superar de más de 3 puntos de Tamaño de su marido, o bien son capaces de adoptar una forma de tamaño humano."
+    },
+    {
+     "p": "Los personajes con sangre ettin deben tener cuidado a la luz del sol, ya que a menudo es dolorosa o incluso puede convertir al personaje en piedra hasta la puesta del sol, aunque sólo la luz directa del sol puede tener este efecto."
+    },
+    {
+     "p": "Beneficios: +1 a Vitalidad, pero no por encima de +3."
+    },
+    {
+     "p": "Legado: +1 a Vitalidad, pero no por encima de +4."
+    },
+    {
+     "p": "Simpatías: Montañas, Piedra, Luz solar (negativo)."
+    },
+    {
+     "p": "Otras virtudes y defectos: Sangre de gigante; Grande, Duro; Maleficio mayor (la luz del sol lo convierte en piedra hasta el anochecer); Torpe, Maleficio menor (la luz del sol es dolorosa e inflige 2 niveles de fatiga que no se recuperan hasta el anochecer)."
+    },
+    {
+     "p": "Apariencia: Rasgos escarpados, piel gris nudosa, nariz bulbosa, ojos diminutos."
+    },
+    {
+     "c": "Sangre de Dios feérico"
+    },
+    {
+     "p": "A veces los dioses de antaño - poderosos seres feéricos por derecho propio - tenían hijos con mortales, y las leyendas abundan con las historias de sus hazañas. Los personajes con esta variedad de Sangre feérica pueden ser descendientes de Zeus, Venus, Morrigan, Odín, Pelos, o cualquiera de los otros dioses de su pueblo. Con tan noble sangre en sus venas, estos personajes rara vez permanecen en el anonimato por mucho tiempo, y muchos creen que tienen un gran destino por delante. Elegir Rasgos de Simpatía apropiados para el dios específico es muy importante, y deben relacionarse con sus atributos principales."
+    },
+    {
+     "caja": "Poderes feéricos para aquellos con sangre feérica",
+     "p": [
+      "A elección del Director de Juego, un personaje humano con Sangre Feérica puede tener Virtudes y Defectos normalmente sólo permitidos a personajes feéricos. Si se toma esta opción, sólo se pueden tener Virtudes de la siguiente lista, y los puntos de Virtud tomados deben pagarse también con Defectos tomados de esta lista. Los detalles de estas Virtudes y Defectos se pueden encontrar en el Capítulo 3: Personajes Feéricos.",
+      "Virtudes mayores: Focus en poder, Poder mayor Virtudes menores: Lenguaje feérico, Poderes incrementados, Poder menor feérico Defectos mayores: Apariencia monstruosa, Protección suprema Defectos menores: Poder reducido, Poder lento, Protección tradicional Para todos los poderes otorgados por estas Virtudes, calcula el coste de Poder de forma normal, pero en lugar de gastar Puntos de Poder, el personaje pierde 1 nivel de Fatiga por cada 5 puntos (o fracción) del coste. A efectos del cálculo del Total de Penetración de poderes, se supone que el personaje tiene una Puntuación de Poder de cero, aunque en realidad no tiene ninguna Puntuación de Poder.",
+      "Sólo los personajes con Linaje feérico podrán utilizar Virtudes mayores de esta lista. Aquellos con Sangre feérica están restringidos sólo a las Virtudes menores; pero ambos tipos de personajes pueden comprar sus Virtudes con Defectos mayores o menores de las listas anteriores."
+     ]
+    },
+    {
+     "caja": "La sangre feérica y el alma",
+     "p": [
+      "Si los seres feéricos son la encarnación de historias, como algunos creen, ¿cómo pueden producir hijos con seres mortales? Más importante aún, ¿estos niños poseen almas, ya que uno de sus padres no las poseía? Todas estas preguntas han irritado a los conocedores de las cosas seéricas, en particular a los que tienen Sangre feérica.",
+      "El hecho de que al menos algunos seres feéricos sean seres racionales -aunque su lógica sea ajena a la humanidad- ha llevado a algunos a creer que los seres feéricos tienen alma. El concepto de seres feéricos como relatos vivientes es la más popular de las teorías entre los cognoscentes, pero no la única (Ver Capítulo 1: Naturaleza de lo Feérico, para teorías alternas). Por supuesto, sólo un tonto pensaría que las almas son heredables, y algunos personajes de sangre fébrica se consuelan a sí mismos con el pensamiento de que un alma es un regalo de Dios sin importar el parentesco. Si Él puede elegir imbuir a algunos animales con un alma - como el asno de Balaam - entonces ¿por qué no a los humanos de herencia feérica? Muchos personajes de sangre feérica no se preocupan por cuestiones metafísicas como estas. O bien nunca han considerado que podrían no tener almas, o bien están seguros de que la tienen sin preocuparse por la pregunta inefable de por qué"
+     ]
+    },
+    {
+     "p": "Beneficios: 1 punto para gastar en rasgos de simpatía apropiados."
+    },
+    {
+     "p": "Legado: 2 puntos para gastar en rasgos de simpatía apropiados."
+    },
+    {
+     "p": "Simpatías: Cualquiera apropiado para el Ancestro."
+    },
+    {
+     "p": "Otras virtudes y defectos: Bendición mayor; Famoso, Presencia asombrosa; Herencia feérica, Molestias sobrenaturales (criaturas hostiles a su ancestro); Propósito elevado, Infame."
+    },
+    {
+     "p": "Apariencia: Alguna característica clave del dios en cuestión."
+    },
+    {
+     "c": "Sangre de Ghul"
+    },
+    {
+     "p": "Los ghula son rapaces feéricos del mundo árabe. Los encuentros sexuales entre hombres y mujeres ghula (véase el Capítulo 4: Bestiario Feérico, Ghula) dan lugar a otro ghula (si el bebé es una niña) o a seres humanos de sangre de ghul (si nace un niño). Los hijos de ghula pueden entonces seguir produciendo niñas o niños con sangre de ghul. Esta variedad de Sangre feérica también podría representar a otros ancestros feéricos violentos. Aquellos con sangre de ghul son casi siempre de aspecto siniestro, nacidos con dientes, e inusualmente conscientes de su entorno."
+    },
+    {
+     "p": "Beneficios: Garras que pueden ser retraídas y extendidas a voluntad, con las siguientes estadísticas de armas: Inic -1, Atq +2, Def +3, Daño +2."
+    },
+    {
+     "p": "Legado: Como arriba, excepto que los Garras son extra grandes, y el bono de Daño es +4 en lugar de +2."
+    },
+    {
+     "p": "Simpatías: Páramos, acechar, compasión (negativo)."
+    },
+    {
+     "p": "Otras virtudes y defectos: Sabiduría del desierto; Cambiapieles (hiena o buitre); Nocturno, Presencia mediocre."
+    },
+    {
+     "p": "Apariencia: Piel oscura, arrugas, dientes afilados, interior de la boca verde, siempre tienen ojos verdes."
+    },
+    {
+     "c": "Sangre de Goblin"
+    },
+    {
+     "p": "\"Goblin\" es el término general para un ser feérico subterráneo de tendencia destructiva como los que se encuentran en cuevas o minas. De manera más general, se utiliza para denotar un ser feérico malicioso de baja estatura. La sangre de duendes casi siempre entra en un linaje humano a través de cambiantes (ver cambiantes, más adelante) que han sido recuperados por sus padres o bien abandonados por la tropa de duendes una vez que los seres feéricos pierden interés."
+    },
+    {
+     "p": "Beneficios: bono +1 a todos los totales que incluyan Sigilo."
+    },
+    {
+     "p": "Legado: bono +1 a todos los totales que incluyan Sigilo."
+    },
+    {
+     "p": "Simpatías: Cuevas, Travesuras, Hierro (negativo)."
+    },
+    {
+     "p": "Otras virtudes y defectos: Dedos ligeros, Oído fino; Defecto en el habla, Jorobado, Nocturno."
+    },
+    {
+     "p": "Apariencia: Pequeño y retorcido, sin pelo, nariz larga y puntiaguda, dientes afilados, ojos rojos."
+    },
+    {
+     "c": "Sangre de Huldra"
+    },
+    {
+     "p": "La huldra (huldrene plural) es una variedad de ninfa nativa de tierras escandinavas, también conocida como skogsrå o tallemaja. La forma masculina más rara se llama huldu o huldrekall. Son a menudo excesivamente hermosos de frente, aunque sus espaldas son huecas como una canoa. Las Huldrene nunca usan ropa, y tienen la cola de una vaca. Su característica más distintiva es su poder para desaparecer de la vista y permanecer ocultos cuando nadie los observa. Un hombre puede, sin saberlo, casarse con un huldra y criar hijos con ella, pero ella siempre lo abandona cuando descubre su secreto. Algunas huldrene son depredadorea sexuales, recompensando a los que les gustan y matando a los que decepcionan. Otras son guardianas de la moralidad; si un hombre es infiel a su esposa con una huldra, entonces el ser feérico lo castiga haciéndolo engendrar hijos de sangre huldrada."
+    },
+    {
+     "p": "Beneficios: Cuando se queda quieto, el personaje no puede ser visto. Debe concentrarse para mantener la absoluta quietud que esto requiere; hacer una tirada de Vitalidad + Concentración contra un Factor de Dificultad de 9 cada quince minutos. No puede usar este poder si alguien es consciente de su ubicación, o si está en un aura Divina."
+    },
+    {
+     "p": "Legado: Como arriba, excepto que el personaje puede desaparecer incluso cuando está siendo observado."
+    },
+    {
+     "p": "Simpatías: Ocultación, Fidelidad, Secretos (negativo)."
+    },
+    {
+     "p": "Otras virtudes y defectos: Sabiduría del bosque; Presencia notable, Maña en sigilo; Solitario."
+    },
+    {
+     "p": "Apariencia: Cola de vaca, pelo largo y rubio, belleza sobrenatural, hueco por detrás."
+    },
+    {
+     "c": "Sangre de Ninfa"
+    },
+    {
+     "p": "Las ninfas acechan las fronteras de los asentamientos humanos y son las depredadoras sexuales arquetípicas. Se sienten particularmente atraídas por hombres jóvenes al borde de la edad adulta, y ocasionalmente buscan héroes jóvenes con quienes aparearse. Una ninfa que tiene un hijo se transforma en un ser feérico totalmente diferente, y abandona al niño con su padre. En consecuencia, algunas ninfas optan directamente por no tener hijos; en cambio, un encuentro con la ninfa deja a un hombre excepcionalmente lujurioso y especialmente viril, y a menudo concibe un hijo con una mujer mortal mientras aún está bajo la influencia del ser feérico. Estos niños siempre tienen sangre de ninfa. Las ninfas también participan en fiestas salvajes con sátiros (ver Sangre de sátiro, más adelante), y cualquier niña nacida de los seres humanos después de una fiesta de este tipo lleva sangre de ninfas."
+    },
+    {
+     "p": "Beneficios: bono +1 a Comunicación, pero no por encima de +3."
+    },
+    {
+     "p": "Legado: bono +1 a Comunicación, pero no por encima de +4."
+    },
+    {
+     "p": "Simpatías: Árboles, Amor, Lealtad (negativo). Otras virtudes y defectos: Fascinación, Sabiduría del bosque; Maña en etiqueta, Voluntad de hierro; Maldición de Venus, Envidia."
+    },
+    {
+     "p": "Apariencia: Pelo verde oscuro, piel verde pálido, patrones de hojas sobre el cuerpo. Existen otras variantes para ninfas vinculadas a diferentes elementos."
+    },
+    {
+     "c": "Sangre de Padfoot"
+    },
+    {
+     "p": "Un padfoot es un feérico que toma la forma de un inmenso perro negro con brillantes ojos verdes. Por lo general se cree que los padfoot son hostiles al hombre, tal vez porque otros seres feéricos y demonios adoptan una forma similar, pero en realidad se encargan de proteger a los viajeros de peligros como puentes traicioneros y bandidos. Aquellos a quienes protegen de estos peligros a menudo están aterrorizados por el Sabueso y olvidan el peligro en el que se encuentran hasta más tarde. Las mujeres embarazadas que están protegidas por un padfoot pueden tener un niño con rasgos de animal."
+    },
+    {
+     "p": "Beneficios: bono +1 a Percepción, pero no por encima de +3."
+    },
+    {
+     "p": "Legado: bono +1 a Percepción, pero no por encima de +4."
+    },
+    {
+     "p": "Simpatías: Protección, Sabuesos, Amistad (negativo)."
+    },
+    {
+     "p": "Otras virtudes y defectos: Empatía animal, Oído fino; Apariencia monstruosa* (cabeza de perro); Licántropo; Condicionado (proteger a los débiles),Amigo feérico (perro negro), Nocturno."
+    },
+    {
+     "p": "Apariencia: Ojos grandes y redondos, pelo negro sobre el cuerpo, cola."
+    },
+    {
+     "c": "Sangre de Sátiro"
+    },
+    {
+     "p": "Casi tan comunes como los descendientes mortales de los feéricos cortesanos son los engendrados por los faunos y sátiros. Estos seres feéricos lujuriosos con frecuencia fuerzan a las mujeres mortales que encuentran en las fronteras del mundo salvaje; pero tales encuentros tienen que ver con el acto sexual, no con la procreación. Sin embargo, en ocasiones sátiros y faunos celebran fiestas bacanales con ninfas, y no todos los que asisten son seres feéricos. Hombres y mujeres mortales son deliberadamente incluidos en estas orgías, aunque están envueltos en el glamour de aparecer como faunos o ninfas, respectivamente. Los niños que son concebidos en una de estas fiestas tienen Sangre feérica - los niños tienen sangre de sátiro y las niñas tienen sangre de ninfa."
+    },
+    {
+     "p": "Beneficios: bono +1 a los totales de Comunicación y Presencia cuando se trata de personajes sexualmente compatibles."
+    },
+    {
+     "p": "Legado: bono +2 a los totales de Comunicación y Presencia cuando se trata de personajes sexualmente compatibles."
+    },
+    {
+     "p": "Simpatías: Música, Lujuria, Gentileza (negativo)."
+    },
+    {
+     "p": "Otras virtudes y defectos: Música encantada, Vigoroso, Maña en encanto; Maldición de Venus, Lujuria."
+    },
+    {
+     "p": "Apariencia: Excesivamente peludo, barba rizada, cuernos de cabra, pezuñas hendidas, ojos amarillos."
+    },
+    {
+     "c": "Sangre de Selkie"
+    },
+    {
+     "p": "Los Selkies y sus primos cercanos, las doncellas cisne, pueden ser atrapados por hombres mortales y convertirdas en sus esposas (ver Capítulo 4: Bestiario Feérico, Esposas capturadas por baratijas). Ellas obtienen vitalidad de sus familias actuando como esposa y madre, y crían a sus hijos con sangre selkie. En caso de que el selkie se libere del matrimonio (y casi siempre lo hacen), a menudo se deja que el niño se las arregle solo mientras el padre busca infructuosamente a su esposa."
+    },
+    {
+     "p": "Beneficios: Recibe un +3 a todas las tiradas para evitar la Carencia."
+    },
+    {
+     "p": "Legado: Recibe un +3 a todas las tiradas para evitar la Carencia; cuando está privado de aire, hace tiradas cada minuto en vez de cada 30 segundos."
+    },
+    {
+     "p": "Simpatías: Líneas costeras, Aves, Libertad (negativo)."
+    },
+    {
+     "p": "Otras virtudes y defectos: Sabiduría del mar; Cambiapieles (foca, pez, cisne), Trotamundos, Conexión con la naturaleza; Compulsión (viajar), Criado entre fieras."
+    },
+    {
+     "p": "Apariencia: Dedos palmeados (selkies), plumas en el pelo (mujeres pájaro)."
+    },
+    {
+     "c": "Sangre de Sidhe"
+    },
+    {
+     "p": "Las variedades más comunes de toda la Sangre feérica se derivan de los seres feéricos cortesanos (ver capítulo 4: Bestiario Feérico), que en Irlanda se denominan \"sidhe\", los seres feéricos altamente cognoscentes de este tipo a menudo buscan seres humanos con el propósito específico de producir un niño que participa de la propia naturaleza del ser feérico. Por lo tanto, el Defecto de Herencia feérica es particularmente común entre las personas con sangre sidhe. Se cuentan historias de Caballeros feéricos que tienen un encuentro apasionado con una mujer mortal pero que luego se van, sin saber del niño concebido por su lujuria. Cuando, muchos años después, el hijo encuentra a su padre, el ser feérico lo reconoce y se casa con la mujer a la que ha avergonzado. Más siniestros son los glanconers que secuestran a las doncellas de sus casas. La mujer nunca regresa, pero ocasionalmente puede aparecer un niño en la puerta de la casa de sus abuelos."
+    },
+    {
+     "p": "Beneficios: +1 a Presencia, pero no por encima de +3."
+    },
+    {
+     "p": "Legado: +1 a Presencia, pero no por encima de +4."
+    },
+    {
+     "p": "Simpatías: Luz, nobleza, hierro (negativo). Otras virtudes y defectos: Presencia asombrosa*, Presencia notable, Mirada penetrante, Bendición de Venus; Envidia, Herencia feérica*; Constitución frágil. Apariencia: Alto y frágil, piel pálida, pelo rubio largo, orejas puntiagudas, ojos de colores vivos."
+    },
+    {
+     "c": "Sangre de Ondina"
+    },
+    {
+     "p": "Las Ondinas son los seres feéricos de la Corte que habitan los ríos, particularmente aquellos que forman fronteras entre países o accidentes geográficos. Pueden ser los progenitores de linajes de mortales de manera similar a otros seres feéricos de la Corte (ver Sangre Sidhe, más arriba). Tal vez el linaje más famoso de sangre Ondina es el de los gobernantes del castillo de Lusignan, que tenían a Mélusine como su ancestro (ver León y el Lirio, Capítulo 6: Anjou y Aquitania). Un personaje con sangre de Ondina a menudo necesita ser sumergido en agua regularmente, o de lo contrario sufre efectos adversos. Esta variedad de Sangre feérica puede sustituir la de un ser feérico que habita en el agua, como una sirena, aunque aquellos seres feéricos que pueden cambiar de forma se tratan mejor como una variedad de sangre selkie."
+    },
+    {
+     "p": "Beneficios: bono +2 a cualquier acción realizada bajo el agua, que compensará parcialmente cualquier penalización aplicada."
+    },
+    {
+     "p": "Legado: bono +2 por cualquier acción realizada bajo el agua, que sustituye a cualquier penalización aplicada."
+    },
+    {
+     "p": "Simpatías: Ríos, Peces, Ropa (negativo). Otras virtudes y defectos: Inmunidad mayor al ahogamiento; Maña en nadar; Mudo; Maleficio menor (dependencia del agua, requiriendo una tirada de carencias (ArM5, página 265) por cada día que no estén sumergidos en agua), No combatiente; Apariencia monstruosa* (parte inferior del cuerpo de una serpiente o de un pez)."
+    },
+    {
+     "p": "Apariencia: Piel casi azul pálida, manos palmeadas, grandes ojos líquidos, pelo verde."
+    },
+    {
+     "caja": "Semillas de historia: Sangre feérica",
+     "p": [
+      "La Madre Sustituta de la Ninfa",
+      "Una de las mujeres de la Alianza (quizás una Dependiente de uno de los personajes) es capturada por una ninfa para que sirva como madre sustituta del hijo de su amante mortal. La mujer está encarcelada en una regio feérica, incapaz de escapar por sí misma.",
+      "Aprendices Ettin",
+      "Un Boina Roja está vendiendo niños con el Don a miembros de la Orden como aprendices. Parece tener un suministro regular de ellos, aunque todos tienen Sangre feérica (de la variedad Ettin). Está siguiendo de cerca a un ettin que roba niños con el Don, y luego roba a los niños a su vez al ser feérico y los vende, sin tener en cuenta el Código que especifica que no debe abusar de los seres feéricos. Un mago que recibe a uno de estos niños puede tener que lidiar con el enfurecido ettin cuando encuentra a \"su\" hijo.",
+      "Hijos de los Faunos",
+      "Un grupo de faunos se traslada a un bosque local, y nace un número inusualmente grande de niños con sangre de sátiro y ninfa. A medida que crecen, los niños son capaces de sentir la presencia del otro y se unen para formar una banda propia. Luego se involucran en su propia seducción y posterior cautiverio de hombres y mujeres fértiles."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-cambiantes",
+   "n": "Cambiantes",
+   "pags": "110-112",
+   "pdf": 110,
+   "bloques": [
+    {
+     "h": "Cambiantes"
+    },
+    {
+     "p": "En algunos casos la Sangre feérica depende menos de la influencia feérica sobre los padres del niño y más de lo que le sucede al niño después de nacer. Este deseo de un bebé humano es una forma específica de robo feérico (Ver Capítulo 1: Naturaleza de lo Feérico), y de ninguna manera es practicado por toda la Buena Gente. La víctima más común del robo de niños es un niño no bautizado; un niño sin nombre se encuentra en el umbral entre ser parte de su madre y una cosa propia, y es muy atractivo para los seres feéricos."
+    },
+    {
+     "p": "Los bebés rara vez son simplemente robados - por lo general son intercambiados. Los seres feéricos dejan un niño feérico, un feérico anciano, o una imagen de madera crudamente tallada (llamada tronco) en lugar del bebé. El glamour se utiliza para disfrazar el intercambio, al menos a corto plazo. Un bebé que no llora o que parece sabio más allá de sus años es comúnmente sospechoso de ser un cambiante; al igual que aquellos que son afectados por enfermedades como ataques, o aquellos que son mudos. El resultado del robo de feéricos es un niño que ha pasado poco tiempo en compañía de seres feéricos antes de ser recuperado, o un niño humano que ha sido criado por seres feéricos y que encuentra el camino de vuelta a la sociedad humana a una edad más avanzada."
+    },
+    {
+     "c": "Cambiantes recuperados"
+    },
+    {
+     "p": "Si un ser feérico se deja en lugar del niño, entonces si el ser feérico puede ser engañado para que revele su verdadera naturaleza, los padres pueden recuperar a su hijo. Una manera de lograrlo es realizar deliberadamente una tarea erróneamente hasta que el exasperado ser feérico es empujado a mostrar cómo se hace. Otros cambiantes son atormentados por sus \"padres\" humanos en la creencia de que el ser feérico eventualmente usará sus poderes para escapar; y una terrible cantidad de sufrimiento real ha sido inducido por la creencia en los cambiantes. Incluso la estancia más breve con feéricos en la niñez a menudo deja un personaje con la Virtud Clarividencia, pero los niños que son alimentados por ser feéricos antes de ser recuperados suelen exhibir Sangre feérica de la variedad de sus secuestradores."
+    },
+    {
+     "c": "Criado por las hadas"
+    },
+    {
+     "p": "No todos los niños son lo suficientemente afortunados como para ser recuperados por sus verdaderos padres, y en su lugar crecen entre los seres feéricos. Estos infantes siempre tienen el Defecto de Criado por las hadas y usualmente también tienen Sangre feérica; aunque algunos seres feéricos roban comida mortal para que su hijo la coma y esta última no se manifiesta. Los niños criados por seres feéricos son normalmente tratados excepcionalmente bien, ya que los seres feéricos que los adoptan obtienen vitalidad de ser anfitriones. A medida que el niño llega a la pubertad, desarrolla una curiosidad natural por el mundo al mismo tiempo que los seres feéricos descubren que les proporciona cada vez menos vitalidad. La separación de los caminos suele ser amistosa, pero no es desconocido que se produzca una osada huida o rescate."
+    },
+    {
+     "p": "Debido al hecho de que han sido criados en ausencia de cultura humana - o en una burla superficial de ella en el mejor de los casos - aquellos con Criado por las hadas a menudo tienen el Defecto Negado con (Tipo Habilidad) que cubre facetas de la interacción humana y la educación. Elige cualquiera de las cinco Habilidades de la siguiente lista como no disponible para un personaje con este Defecto: Manejo de animales, Encanto, Conocimiento de la iglesia, Conocimiento del dominio, Etiqueta, Don de gentes, Embaucar, Liderazgo, Montar, Teología"
+    },
+    {
+     "c": "Vidas vinculadas"
+    },
+    {
+     "p": "Los bebés intercambiados por ciertos trolls y drows están extrañamente ligados a la vida del ser feérico que quedó en su lugar. El \"niño\" que crece con padres humanos es la viva imagen del niño mortal, aunque a menudo sabio más allá de sus años y resistente a la disciplina. Si los padres notan el cambio temprano, tienen la oportunidad de recuperar a su propio hijo, de lo contrario pueden educar al niño feérico ignorante de su verdadera naturaleza."
+    },
+    {
+     "p": "El niño mortal y el ser feérico cambiante están destinados a encontrarse en el futuro. El resultado de este encuentro determinará si su relación mutua es amistosa (el Defecto Amigo feérico) u hostil (el Defecto de Identidad Confundidca). Cualquiera que sea la relación que ocurra, los dos seres están intrínsecamente unidos el uno con el otro. Un personaje cuya vida está ligada a la de su cambiante tiene la Virtud Sangre feérica (generalmente de la variedad Enano o Ettin), y posiblemente el Defecto Criado por las hadas (si nunca fue devuelto a sus padres). Su vínculo con su homólogo feérico está representado por la Virtud Predestinado - que el personaje sólo puede morir si su copia feérica muere primero."
+    },
+    {
+     "p": "Una opción interesante sería que los gemelos feéricos y humanos fueran personajes de diferentes jugadores. En este caso, la relación entre los dos debe ser amistosa y no hostil."
+    },
+    {
+     "c": "Hermanos de leche"
+    },
+    {
+     "p": "Un gwiber (ver Capítulo 4: Bestiario Feérico) se transforma en su forma alada obteniendo un poco de leche materna humana. La mayoría de las veces absorbe lo que ha sido ordeñado, pero ocasionalmente obtiene la leche de la boca de un bebé humano, o -más raramente- directamente de la fuente. Estos dos últimos casos forman un vínculo inusual entre el bebé y el gwiber."
+    },
+    {
+     "p": "Un humano que ha compartido leche con un gwiber normalmente no adquiere Sangre feérica de este contacto, pero sí adquiere la habilidad de entender el lenguaje de los animales (Virtud Empatía animal). Además, el vínculo entre el gwiber y el humano se manifiesta como el Defecto Amigo feérico, y el hermano de leche es a menudo el único humano que puede acercarse al gwiber con seguridad. El personaje humano podría verse forzado a estar constantemente en movimiento, ya que cualquier comunidad en la que se establezca pronto tendrá que lidiar con su monstruoso hermano adoptivo."
+    },
+    {
+     "c": "Nymfoleptos"
+    },
+    {
+     "p": "Los niños no son los únicos mortales robados por los seres feéricos. Los hombres jóvenes, en particular, son propensos a ser tomados por las ninfas, y viven con ellas durante varios años antes de ganar o de que se les conceda su libertad. Estos individuos son conocidos como \"ninfóleptos\", y además de los efectos de la Sangre feérica, a menudo también tienen algún poder profético (como la Virtud Premoniciones, el Defecto Visiones, o el Poder feérico del Sueño)."
+    },
+    {
+     "caja": "Virtudes nuevas y modificadas",
+     "p": [
+      "Especial",
+      "Doctor feérico",
+      "Sobrenatural, Mayor",
+      "Lanzar maldiciones Empatía Encantamiento Evocación Simpatía feérica Bendición mayor Linaje Feérico Invocar",
+      "Sobrenatural, Menor",
+      "Seducir Vincular Cautivar Ceremonia Conjurar Expulsar Sueño Sangre feérica Legado feérico Simpatía feérica Familiaridad con los seres feéricos Presencia asombrosa Otorgar Bendición menor Transporte Vigilar Mejorar Desgracia",
+      "Sobrenatural, Gratuita",
+      "Trasfondo feérico"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-virtudes",
+   "n": "Virtudes y Defectos",
+   "pags": "112-115",
+   "pdf": 112,
+   "bloques": [
+    {
+     "h": "Virtudes y defectos"
+    },
+    {
+     "p": "Hay muchas maneras diferentes en las que Virtudes y Defectos puede hacer que un personaje lleve una pizca de magia feérica. Por ejemplo, cualquier Virtud sobrenatural puede tener un origen feérico. Una Virtud que ha sido designada por el trasfondo del personaje como feérica alinea el personaje al Reino Feérico. Esto permite que una Virtud que concede una Habilidad sobrenatural reciba bonos a cualquier tirada basada en ser un poder feérico en la Tabla de Interacción del Reino (ArM5, página 269). Del mismo modo, los personajes con una Virtud o Defecto feérico no ganan Informidad por vivir en un aura feérica."
+    },
+    {
+     "p": "Los Virtudes de Bendición mayor y Menor (ver más adelante) y los Defectos Maleficio mayor y menor (ArM5, página 96) son productos típicos de la interacción con los seres feéricos. Estas Virtudes y Defectos son grandes categorías generales que cubren la amplia gama de regalos y maleficios transmitidos por los feéricos."
+    },
+    {
+     "h": "Virtudes nuevas y modificadas"
+    },
+    {
+     "p": "Las siguientes Virtudes pueden ser elegidas por personajes feéricos."
+    },
+    {
+     "n": "Las Virtudes y los Defectos de esta lista están en el compendio."
+    },
+    {
+     "caja": "Ejemplos de bendiciones mayores",
+     "p": [
+      "Vuelo",
+      "Eres capaz de volar sin necesidad de alas. Cada vez que te elevas al aire, pierdes un Nivel de Fatiga a Largo Plazo, y puedes permanecer en el aire por un máximo de una hora, viajando hasta cincuenta millas en esta hora. Una vez que hayas tocado el suelo, tu vuelo actual termina sin importar cuánto de tu hora haya transcurrido. Necesitas un Atrezzo para volar, como una alfombra o un bastón, pero cualquier Atrezzo del tipo apropiado es suficiente.",
+      "Visión Verdadera",
+      "Rara vez te engaña el glamour o las ilusiones que cambian la apariencia de algo (aunque una imagen falsa como la de un Creo Imaginem todavía te engaña). Además, siempre se puede detectar la verdadera forma de una criatura cambiada de forma (aunque no miembros de la Casa Bjornaer, ya que tanto su forma humana como la animal son formas \"verdaderas\"). Este poder tiene una Penetración de 20.",
+      "Universalmente Apreciado",
+      "Todos los que te conocen son tus amigos. Recibirás una bonificación de +3 en todos las tiradas sociales con personas que te conozcan desde hace más de un mes. Cualquiera que intente actuar en tu contra influenciando las emociones u opiniones de otros tiene +3 añadido a todos los Factores de Dificultad. Este efecto tiene una Penetración de 0."
+     ]
+    },
+    {
+     "caja": "Ejemplos de bendiciones menores",
+     "p": [
+      "Facilidad de Palabra",
+      "Eres un orador muy convincente; cualquiera que intente detectar la falsedad en tus palabras recibe una penalización de -3 a sus tiradas.",
+      "Dedos Verdes",
+      "Las plantas siempre prosperan bajo su cuidado. Sus cultivos nunca sufren de enfermedades o plagas naturales mientras los atienda personalmente y, por lo tanto, puede obtener la mitad más de rendimiento que otros.",
+      "Pinchazos en los Pulgares",
+      "Si estás en presencia de alguien que te guarda rencor, sientes una sensación de pinchazo en los pulgares. No puedes distinguir un enemigo entre una multitud con esta habilidad.",
+      "Inusualmente Fecundo",
+      "Cada encuentro sexual con una pareja del sexo opuesto tiene como resultado la concepción"
+     ]
+    },
+    {
+     "h": "Defectos nuevos y modificados"
+    },
+    {
+     "p": "Los personajes feéricos pueden seleccionar estos Defectos."
+    },
+    {
+     "n": "Las Virtudes y los Defectos de esta lista están en el compendio."
+    },
+    {
+     "caja": "Defectos nuevos y modificados",
+     "p": [
+      "Mayor, Hermético",
+      "Hechicero homúnculo",
+      "Mayor, Historia",
+      "Herencia feérica Amuleto mayor Hechicero homúnculo",
+      "Mayor, Sobrenatural",
+      "Antipatía feérica",
+      "Menor, Hermético",
+      "Metamorfosis feérica",
+      "Menor, Sobrenatural",
+      "Antipatía feérica Metamorfosis feérica Amuleto menor",
+      "Menor, General",
+      "Criado por las hadas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-habilidades",
+   "n": "Habilidades feéricas",
+   "pags": "115-117",
+   "pdf": 115,
+   "bloques": [
+    {
+     "h": "Habilidades feéricas"
+    },
+    {
+     "p": "Las siguientes Habilidades pueden ser desarrolladas por personajes feéricos."
+    },
+    {
+     "c": "Ceremonia"
+    },
+    {
+     "p": "Esta Habilidad se utiliza en conjunción con otra Habilidad sobrenatural feérica para producir un efecto mayor. Para utilizarlo, el personaje debe reunir a un grupo y determinar lo que va a hacer. Ya que aumenta la potencia de los efectos feéricos, al menos uno de los participantes debe poseer la Habilidad (este personaje se llama el personaje de foco); si es un Poder, cualquier Método que el personaje usaría para realizar un rito debe ser realizado por cada miembro del grupo. Debido a esto, todos los participantes son considerados como el lanzador a la hora de evaluar el efecto."
+    },
+    {
+     "p": "Cualquier número de personas puede participar en una Ceremonia. El grupo genera un modificador de grupo sumando todas sus puntuaciones de Ceremonia y restando el número total de participantes. Este modificador de grupo se aplica al total del personaje de foco, y puede ser positivo o negativo dependiendo de cuánta gente se ha unido a la Ceremonia y cuán hábiles son para realizarla juntos."
+    },
+    {
+     "c": "Modificador de Grupo:"
+    },
+    {
+     "p": "Puntuaciones totales de Ceremonia - número de participantes"
+    },
+    {
+     "p": "Todos los participantes también añaden sus puntuaciones en la apropiada (característica + Habilidad) o (característica + Método) al total del personaje de foco. Si un personaje no tiene la Habilidad o Método relevante, sólo se añade la característica. Después de aplicar esta bonificación, el personaje de foco tira el dado y resuelve el efecto como de costumbre."
+    },
+    {
+     "p": "(Como hay varias versiones de esta Habilidad asociadas con diferentes reinos, deberías listar esto como Ceremonia feérica en la hoja de personaje si es necesario distinguirlos)."
+    },
+    {
+     "p": "Especialidades: Con una cierta habilidad, en circunstancias particulares, con una persona específica. (Sobrenatural)"
+    },
+    {
+     "c": "Lanzar maldiciones"
+    },
+    {
+     "p": "Esta Habilidad sobrenatural normalmente está alineada con el Reino Feérico, pero puede estar potencialmente alineada con cualquier reino Sobrenatural."
+    },
+    {
+     "p": "Permite al personaje curar enfermedades, eliminar maldiciones y disipar efectos mágicos perjudiciales, pero sólo transfiriendo (o \"lanzando\") sus efectos a otra persona. El Lanzamiento de Maldiciones no puede afectar a los Defectos; específicamente, alguien con el Defecto Maleficio Mayor o Menor está más allá del poder del Lanzamiento de Maldiciones, a menos que sea un Defecto impuesto por un ser feérico o mago con una duración limitada. Sin embargo, cualquier otra maldición puesta por un poder sobrenatural está potencialmente dentro del ámbito de esta Habilidad; hay que tener en cuenta que las maldiciones puestas directamente por Dios (como la lepra) están normalmente representadas por Defectos permanentes, y por lo tanto exentas. Sólo los efectos dañinos pueden ser transferidos con esta Habilidad, y el Director de Juego es el árbitro en los casos donde los hechizos no son directamente perjudiciales. La estérilidad es una aflicción común tratada por este poder; si se transfiere a un hombre o a un animal macho, entonces se inflige impotencia. Otras maldiciones transferidas a objetivos inapropiados se cambian de manera similar."
+    },
+    {
+     "p": "Para lanzar una maldición, la persona afligida debe estar físicamente presente, y el recipiente de la maldición debe ser representado en persona o por una Conexión Arcana. Las aflicciones pueden ser transmitidas de los humanos a los animales o viceversa, pero esto es más difícil que la transferencia dentro de la misma especie. Los Lanzadores de Maldiciones a veces se transfieren la maldición a sí mismos, pero tal altruismo es raro. Para lanzar una maldición, el personaje debe realizar un elaborado ritual que implica la creación de un amuleto que transfiere la maldición. Este amuleto es una combinación de un objeto físico y un canto. El objeto es tocado repetidamente por el objetivo y el recipiente (o la Conexión Arcana), mientras que el cántico se repite una y otra vez. El ritual típicamente toma una hora por cada 5 puntos (o fracción) del Factor de Dificultad (ver abajo). Al final de este tiempo, el personaje genera un Total de Lanzamiento, que debe ser igual o superior al Factor de Dificultad que se indica a continuación. Si el enfermo o el destinatario de la maldición tiene Resistencia mágica, la Penetración Total debe superarla, de lo contrario la maldición se queda donde está. Una tirada pifiada de Lanzar maldiciones cambia el recipiente de la maldición por el lanzador."
+    },
+    {
+     "c": "Lanzar maldiciones Total de Lanzamiento:"
+    },
+    {
+     "p": "Presencia + Lanzar maldiciones + Aura + dado de estrés"
+    },
+    {
+     "c": "Total Penetración:"
+    },
+    {
+     "p": "Total de Lanzamiento- Factor de Dificultad + Bono de Penetración (ver ArM5, pág. 135)"
+    },
+    {
+     "c": "Factor de Dificultad: 9"
+    },
+    {
+     "p": "Maldición: Enfermedad o Aflicción menor*"
+    },
+    {
+     "c": "Factor de Dificultad: 12"
+    },
+    {
+     "p": "Maldición: Enfermedad o Aflicción seria*"
+    },
+    {
+     "c": "Factor de Dificultad: 15"
+    },
+    {
+     "p": "Maldición: Enfermedad o Aflicción grave*"
+    },
+    {
+     "c": "Factor de Dificultad: 18"
+    },
+    {
+     "p": "Maldición: Enfermedad o Aflicción crítica*"
+    },
+    {
+     "p": "Factor de Dificultad: 12 + magnitud del hechizo"
+    },
+    {
+     "p": "Maldición: Hechizo"
+    },
+    {
+     "p": "Factor de Dificultad: 12 + Puntuación de habilidad"
+    },
+    {
+     "p": "Maldición: Habilidad sobrenatural"
+    },
+    {
+     "p": "Factor de Dificultad: 12 + Puntos de Poder gastados"
+    },
+    {
+     "p": "Maldición: Poder * Una Enfermedad menor inflige una Herida leve, una Enfermedad seria inflige una Herida media, una Enfermedad grave inflige una Herida grave, y una Enfermedad crítica inflige una Herida incapacitante. Ver Art & Academe, Capítulo 4: Medicina para más detalles. Afecciones menores incluyen forúnculos y verrugas. Las Afecciones serias son equivalentes a un Defecto menor en magnitud, mientras que las Afecciones graves son tan severas como un Defecto mayor."
+    },
+    {
+     "caja": "Ejemplo de lanzar maldiciones",
+     "p": [
+      "Una joven no ha logrado concebir a pesar de cuatro años de matrimonio, y ella y su madre visitan a Aelfred, el médico feérico local. Explica que su esterilidad necesita ser transferida a otra, y la madre se ofrece como voluntaria, ya que ella ya ha tenido tres hijos. El Factor de Dificultad para esta operación es de 12, ya que la esterilidad equivale a un Defecto menor. El ritual dura tres horas, al final de las cuales, Aelfred genera un Total de Lanzamiento: 2 (Presencia) + 5 (Lanzar Maldiciones) + 5 (dado de estrés) + 2 (Aura feérica de la casa de Aelfred), para un total de 14. Sin embargo, sin que los personajes lo sepan, la esterilidad fue causada por la maldición de una bruja local. Su puntuación de Habilidad Maldición fue 5, por lo tanto el Factor de Dificultad fue realmente 17 (12 + Maldición 5). Como el jugador de Aelfred tiene éxito en una tirada de Inteligencia + Cultura feérica, el Director de Juego le informa que Aelfred sospecha que sus Lanzar maldiciones deberían haber funcionado si la esterilidad fuera natural. Aelfred aconseja a la madre y a la hija que investiguen si tienen enemigos con poderes sobrenaturales."
+     ]
+    },
+    {
+     "p": "Especialidades: Enfermedades, maldiciones feéricas, ganado. (Sobrenatural)"
+    },
+    {
+     "caja": "Semilla de historia: El chivo expiatorio mágico",
+     "p": [
+      "Un mago Bjornaer viene a pedir ayuda a los personajes. Sin darse cuenta, fue parte del rito del chivo expiatorio al observar las prácticas judías en su forma de bestia interior de cabra, y ahora busca una manera de liberarse de los pecados de la comunidad."
+     ]
+    },
+    {
+     "caja": "Come-pecado",
+     "p": [
+      "En algunas culturas, el poder Sobrenatural de Lanzar Maldiciones se llama Come-Pecado. Un devorador de pecados usa este poder para tomar los pecados de los moribundos o de los muertos recientes, a menudo adquiridos al comer una comida ritual de pan, sal y cerveza sobre el cuerpo del pecador. Se cree que el devorador de pecados no sólo salva al difunto del infierno, sino que también evita que su espíritu deambule por el mundo como un fantasma. La magnitud del pecado no perdonado debe ser considerada como una Aflicción Menor, Grave o Mayor, según sea apropiado. El efecto de comer pecado en el alma del practicante o el destino del alma mortal permanece incognoscible, pero comer pecado impide que el espíritu del difunto se convierta en un fantasma debido a pecados no arrepentidos. Un devorador de pecados todavía puede usar su Habilidad sobrenatural en la forma estándar, y más comúnmente toma la maldición sobre sí mismo. Los que comen pecado son a menudo marginados de la sociedad, rechazados debido a los pecados que acumulan a través de su carrera. La Iglesia excomulga regularmente a los pecadores, no sólo por la carga de pecado que llevan, sino también porque invaden el territorio del clero para administrar a los muertos. Un pecador particularmente malvado podría transferir los pecados de los moribundos a un niño que de otra manera sería inocente a cambio de una ganancia pecuniaria.",
+      "Come-pecado proviene de una tradición similar a Lanzar Maldiciones, y por lo tanto es más común en las culturas descendientes de los sajones - los de Inglaterra, Flandes, Frisia y Sajonia. Tradiciones análogas existen en otras culturas, como los bávaros y la gente de la Península Balcánica. Una variante intrigante de comer pecado es parte de los rituales judíos de expiación. Los practicantes judíos de una versión de Lanzar Maldiciones alineada con el Reino Divino todavía conducen el rito del chivo expiatorio. Una cabra es cargada con los pecados de una comunidad en Iom Kipur, y llevada a un lugar de desolación. Identificado incorrectamente como un sacrificio propiciatorio a Satanás, el chivo expiatorio (y este es el origen de esa frase) es un acto de obediencia a Dios como se detalla en el capítulo 16 de Levítico."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "",
+      "cab": [
+       "Modificación al total de lanzamiento",
+       "Situación de ejemplo"
+      ],
+      "filas": [
+       [
+        "0",
+        "Destinatario presente en persona"
+       ],
+       [
+        "-1",
+        "Receptor representado por una Conexión arcana que dura décadas o más"
+       ],
+       [
+        "-3",
+        "Receptor representado por una Conexión arcana que dura meses o años"
+       ],
+       [
+        "-6",
+        "Receptor representado por una Conexión arcana que dura semanas o menos"
+       ],
+       [
+        "-3",
+        "El receptor es de una especie diferente a la del objetivo"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "c-doctores",
+   "n": "Doctores y homúnculos",
+   "pags": "117-119",
+   "pdf": 117,
+   "bloques": [
+    {
+     "h": "Aprendiendo habilidades feéricas"
+    },
+    {
+     "p": "Cualquier personaje que esté fuertemente alineado con el Reino Feérico puede aprender Habilidades sobrenaturales feéricas. Esto funciona exactamente como personajes con el Don aprendiendo Habilidades mágicas (ArM5, página 248), en el sentido de que la suma de las puntuaciones de todas las otras Habilidades sobrenaturales o Artes que el personaje posee debe ser restada del Total de Avance del personaje para la estación. Sin embargo, debido a que la obtención de nuevos poderes depende en gran medida de que el personaje tenga una relación positiva con el Reino Feérico, el número máximo de puntos de experiencia que el jugador puede ganar en el aprendizaje de una nueva Habilidad feérica o Arte también está limitado por el Rango feérico del personaje, de modo que la suma de los Rasgos de Simpatía positivos y negativos más fuertes del personaje debe ser de al menos 5 al inicio de la estación para que pueda aprender una nueva Habilidad de esta manera."
+    },
+    {
+     "p": "Cada tradición de la hechicería feérica tiene típicamente cuatro Habilidades Favoritas, las cuales son más fáciles de aprender y enseñar entre sí. Los personajes que han sido iniciados en la tradición pueden aprender cualquiera de estas Habilidades o Artes sin restar el valor de las otras de sus Totales de Avance, y sin limitar su Total de Avance por su Rango feérico."
+    },
+    {
+     "h": "Doctores feéricos"
+    },
+    {
+     "p": "Si los humanos van a vivir en regiones frecuentadas por los seres feéricos - tales como las áreas rurales que proveen el alimento de las naciones - entonces deben aprender a llegar a una relación amistosa con sus Buenos Vecinos. En tierras históricamente conectadas con las culturas sajonas (principalmente Inglaterra, Frisia y Sajonia), un médico feérico puede actuar como intermediario entre los humanos y los seres feéricos, dejando la región bendecida de hecho. También llamado lybman (que practicaba lyb-craeft - curación mágica y cirugía), el médico feérico es un humano que habla a los seres feéricos en nombre de los campesinos, explicando sus preocupaciones y deseos. Asimismo, los seres feéricos locales saben que el médico feérico apoya su flujo de vitalidad reforzando los cuentos y tradiciones de su tipo dentro de su región de influencia. El médico feérico se encarga de mantener viva la memoria de los seres feéricos locales a través de historias, y de asegurar que no se violen sus hogares. Si surge una disputa entre humanos y seres feéricos, el médico feérico intenta mediar, asegurándose de que no haya malentendidos entre ambas partes; pero debe tratar de mantenerse neutral. Además de su trabajo como mediador y narrador, el médico feérico también se encarga directamente de sus pacientes humanos mediante el uso de poderes sobrenaturales otorgados por el Reino Feérico, tales como la eliminación de plagas, vísceras y enfermedades a través de su poder de Lanzar maldiciones (ver arriba). Los médicos feéricos también son expertos en localizar agua y cosas perdidas a través de Zahorí."
+    },
+    {
+     "p": "El médico feérico es formado desde el nacimiento por un pariente, a menudo un tío, ya que la vocación tiende a ser familiar. Los médicos feéricos son casi exclusivamente hombres, aunque se puede enseñar el arte a las mujeres si no se puede encontrar otro pariente. Al aprendiz se le enseña la tradición de los seres feéricos, y tiene contacto directo y personal con toda la Buena Gente de la región. A medida que el niño entra en la pubertad, adquiere un compañero de entre los seres feéricos, un amigo que le proporciona una visión única del mundo feérico y le advierte si está a punto de cometer un error social. Estos seres feéricos suelen tener una alta cognición, lo que resulta útil para explicar las acciones de otros seres feéricos. Aparte de esto, el amigo feérico puede tomar cualquier forma - puede ser una ninfa sauceada, un animal parlante, un Enano debilitado, o cualquier otro tipo de ser feérico. Al adquirir a su compañero, se completa el aprendizaje del médico feérico. O bien se hace cargo de la práctica de su mentor, se asocia con él o se traslada a una nueva área para trabajar por su cuenta."
+    },
+    {
+     "p": "Los médicos feéricos a menudo acompañan su juramento de no tomar partido en conflictos entre humanos y seres feéricos con otros juramentos que reflejan su condición de tener un pie en ambos reinos. Los juramentos más comunes son nunca cortarse el pelo, nunca dejarse crecer la barba, vestir ropa de mujer y permanecer célibe. Tales juramentos representan la distancia que el médico feérico debe mantener del resto de la humanidad para mantener su estrecha conexión con los seres feéricos. No es de sorprender que un médico feérico pueda chocar con el sacerdocio que ve a sus \"clientes\" como demonios o espíritus malignos; sin embargo, el médico feérico rara vez es pagano. Simplemente se da cuenta del verdadero lugar de los seres feéricos en la vida diaria de aquellos que están bajo su cuidado."
+    },
+    {
+     "h": "Doctores feéricos como compañeros míticos"
+    },
+    {
+     "p": "Los jugadores que deseen jugar a un feérico de nivel mago deben usar la Virtud Especial Doctor feérico, que lo convierte en un compañero mítico, como se detalla en los libros anteriores de Ars Magica Quinta Edición. Como Compañero Mítico, el Doctor feérico recibe un Virtud menor gratis - Zahorí - y recibe 2 puntos para gastar en Virtudes por cada punto que adquiera en Defectos, permitiéndole un máximo de 21 puntos de Virtudes (incluyendo su Virtud Zahorí gratis) por 10 puntos de Defectos. Sin embargo, hay algunas Virtudes y Defectos obligatorias que debe adquirir para cumplir con su función como Doctor feérico, como se indica en la siguiente lista:"
+    },
+    {
+     "l": [
+      "Sabio (Virtud menor Social);",
+      "Lanzar maldiciones ( Virtud mayor Sobrenatural);",
+      "Amigo feérico (Defecto menor Historia);",
+      "Condicionado –– obedecer los juramentos de un doctor feérico (Defecto menor Personalidad)."
+     ]
+    },
+    {
+     "p": "El Doctor feérico puede elegir hasta 8 puntos más de Defectos, concediéndole hasta 16 Puntos Virtud más. La Virtud Erudito del Reino Feérico y el Defecto Criado por las hadas son muy comunes entre los Doctores feéricos; y un alto número son Travestis. Muchos de ellos poseen habilidades mejoradas para resistir muchas maldiciones y enfermedades (tales como las Virtudes de Inmunidad mayor o menor , o Curación Rápida). Otras Virtudes útiles incluyen Invocación (ver Nuevas Virtudes y Defectos), Control de la fertilidad (ver Casas de Hermes: Sociedades, páginas 107-108), Creatividad, Herbalismo (Arte y Academia, Capítulo 4: Medicina), Toque curativo y Clarividencia. La Profesión: Cuentacuentos es casi esencial."
+    },
+    {
+     "p": "Un personaje puede ser un doctor feérico sin ser un Compañero Mítico, pero son comprensiblemente menos poderosos. Los doctores feéricos que tienen El Don en lugar de ser un Compañero Mítico pueden elegir una Habilidad sobrenatural sin necesidad de la correspondiente Virtud; para los doctores feéricos esto es usualmente Lanzar maldiciones. Los personajes con el Don pueden aprender Habilidades sobrenaturales como se describe en la página 248 de la Quinta Edición de Ars Magica. Sus Habilidades Favoritas son Lanzar maldiciones, Zahorí, Invocar y Clarividencia; las puntuaciones en estas Habilidades Favoritas no penalizan la Calidad de Fuente por aprender otras Habilidades Favoritas. Las puntuaciones en Habilidades Sobrenaturales no Favoritas todavía penalizan la Calidad de Fuente cuando se aprende Habilidades Favoritas, y viceversa."
+    },
+    {
+     "h": "Hechiceros homúnculos"
+    },
+    {
+     "p": "Así como hay magos en la Europa Mítica que se interesan por los seres feéricos y que han adaptado su magia al Reino Feérico, también hay hechiceros alineados con el Reino Feérico que se interesan por el Reino Mágico y han aprendido a adaptar sus poderes feéricos para que parezcan mágicos. Una clase de estos no tiene El Don, sino que obtiene su poder de su vínculo con un extraño tipo deser feérico conocido como homúnculo."
+    },
+    {
+     "p": "Los homúnculos pueden ser descritos como seres feéricos que viven en el límite entre la magia y lo feérico. Se dice que nacen de los sueños de los magos, y típicamente parecen pequeños humanos con rasgos exagerados. Vienen al mundo como bebés, y en este estado son altamente impresionables, formando un vínculo poderoso y duradero con la primera persona que ven. Si se les nutre y cuida, no crecen más, pero sus otros poderes extraordinarios comienzan a emerger: al obtener vitalidad de su guardián, pueden transformar su glamour en la semblanza de la magia."
+    },
+    {
+     "p": "La persona a quien un homúnculo está ligado efectivamente tiene una versión feérica de El Don. Puede aprender Habilidades sobrenaturales, e incluso abrirse a las Artes Herméticas, aunque no puede tener un talismán o atar a un familiar. Todos sus poderes están asociados al Reino Feérico, y no sufre de informidad por vivir en auras feéricas, aunque es vulnerable a las auras mágicas y a la informidad mágica. No entra en Crepúsculo, sino que experimenta Llamada Feérica (ver más adelante). Las personas y los animales no son perturbados por su presencia, ya que tiene un equivalente feérico del Don Silencioso."
+    },
+    {
+     "p": "El poder del mago homúnculo es externo más que interno, y totalmente dependiente de su carga feérica. Una vez al día debe alimentar secretamente al homúnculo con su propia sangre, y el resto del tiempo debe mantenerlo a salvo del daño y protegido de miradas indiscretas. Si el homúnculo es dañado, o si cualquier otro ser humano lo ve, se marchitará y morirá instantáneamente. Hasta que pueda encontrar y atar otro homúnculo a él, no podrá usar o mejorar ninguno de sus poderes que no estén asociados con el Reino Feérico o que requieran El Don."
+    },
+    {
+     "p": "Se dice que hay algunos homúnculos magos en la Orden, aunque nadie lo sabe con seguridad, ya que la mayoría de ellos son cuidadosos para mantener ocultas sus verdaderas naturalezas. Lo poco que otros magos saben de ellos viene de los pocos hechiceros que viven en la Europa Mítica que han revelado sus secretos a los magos cuando se les pregunta. Al igual que otros hechiceros que viven entre magos, su poder es generalmente considerado demasiado débil para amenazar el dominio de la Orden, y demasiado menor para obligarles a \"unirse o morir\"."
+    },
+    {
+     "p": "Para interpretar un Hechicero homúnculo como personaje, toma El Don y el Defecto Hechicero homúnculo durante la creación del personaje. Si el personaje es un mago de la Casa Ex Miscellanea, esto puede ser tomado como el Defecto inherente del personaje. Los magos homúnculos también se benefician del misterio exterior de la magia feérica de la Casa Merinita, ya que los sintoniza con el reino de la magia, así como con el feérico."
+    }
+   ]
+  },
+  {
+   "id": "c-informidad",
+   "n": "Informidad y llamada",
+   "pags": "119-120",
+   "pdf": 119,
+   "bloques": [
+    {
+     "h": "Informidad Feérica"
+    },
+    {
+     "p": "Ars Magica Quinta Edición no distingue entre Informidad causada por fuentes feéricas, e Informidad derivada de fuentes mágicas, divinas o infernales. Para algunos personajes, sin embargo, la fuente principal de Informidad puede ser identificada como proveniente de fuentes feéricas. Tal personaje podría vivir en un aura poderosa, asociarse regularmente con seres feéricos, o bien ser un practicante de magia feérica. Estos personajes demuestran un patrón distintivo de Informidad asociado con su conexión con los seres feéricos."
+    },
+    {
+     "p": "Los personajes con poderes sobrenaturales alineados con el Reino Feérico sufren Virtudes o Defectos a través de la Informidad a menos que pertenezcan a una tradición mágica que proporcione otra forma de responder a la Informidad, como es el caso de la Orden de Hermes. Si un personaje experimenta Informidad a través de uno de estos otros medios, no puede adquirir el glamour aquí descrito a menos que posea el Defecto Metamorfosis feérica (ver Defectos Nuevos y Modificados, más arriba)."
+    },
+    {
+     "p": "Puntuación de Informidad de 1: En lugar del habitual Defecto ganado cuando la Puntuación de Informidad del personaje llega a 1, un personaje puede empezar a desarrollar su propio glamour. La compañía debe decidir una nueva Reputación para el personaje basada en sus acciones en una historia prominente. La Reputación, que comienza con una puntuación de 1, representa las historias que se cuentan sobre su persona, y aumenta cada vez que aumenta la Puntuación de Informidad del personaje. Esta Reputación es un Defecto, y por lo tanto debe ser un obstáculo para el personaje. Por ejemplo, podría hacerle Famoso cuando prefiera permanecer anónimo, o representar un lado desagradable de su personaje. Hay que tener en cuenta que la Reputación no tiene por qué ser exacta, pero debe ser apropiada; un grog visto en compañía de un muerto que camina podría ganar una Reputación como un malvado Nigromante, y un erudito que lleva una espada podría llegar a ser conocido como un Soldado. Este glamour tiene otros efectos que se manifiestan a medida que aumenta la Puntuación de Informidad del personaje; ver más adelante para más detalles."
+    },
+    {
+     "p": "Puntuación de Informidad de 3: En este nivel de Informidad, el personaje sufre alguna penalización Sobrenatural, que se manifiesta ya sea como Antipatía feérica (Menor) o Maldición menor. Si el personaje tomó un glamour en una Puntuación de Informidad de 1, también desarrolla el deseo de obtener vitalidad de su glamour. Como el personaje sigue siendo humano, este deseo se manifiesta como una necesidad, y sufre si se priva de ella. El personaje debe actuar de manera concordante con su Reputación al menos una vez en una estación, o bien sufre los efectos de la Carencia (ver ArM5, página 265). Por lo tanto, un personaje con Reputación de Soldado puede evitar la Carencia por estar involucrado en combate, y un personaje con Reputación de Nigromante Malvado puede prevenir la Privación asustando a algunos aldeanos con fantasmas. Cuando la Puntuación de Informidad del personaje sube a 4, el intervalo entre las tiradas de Carencia se convierte en un mes; cuando se convierte en 5 el intervalo es una semana; y en una Puntuación de Informidad de 6 o más el intervalo es un día."
+    },
+    {
+     "p": "Puntuación de Informidad de 5: El personaje casi siempre desarrolla una Virtud que representa algún poder feérico menor en este nivel de Informidad, como Simpatía feérica (Menor), Bendición menor, Inmunidad menor, o Clarividencia. Un personaje que adoptó un glamour está ahora tan en contacto con su historia personal que gana un Rasgo de Simpatía de +1 en un área asociada con su Reputación derivada de la Informidad (ver Simpatía, arriba, para más detalles). Así, un personaje con Reputación de Soldado podría desarrollar Luchando por una Causa +1, mientras que el Malvado Nigromante podría adquirir Cuerpos Muertos +1."
+    },
+    {
+     "p": "Puntuación de Informidad de 6+: Los Defectos Sobrenaturales usualmente se manifiestan en cada nivel de Informidad de 6 o más, como Maldición mayor o Aire Mágico. Con una Puntuación de Informidad de 6, un personaje con glamour también gana un nuevo Rasgo de Simpatía negativo de -1. Una vez más, el rasgo afectado debe ser apropiado al manto de glamour que le ha dado la Informidad. Así, el Soldado podría recibir Cobardía -1, y el malvado Nigromante podría sufrir Compasión -1. Cuando su Puntuación de Informidad aumenta a 7 gana otro punto de Simpatía positiva, a 8 gana otro punto negativo, y así sucesivamente."
+    },
+    {
+     "h": "Fuentes de informidad feérica"
+    },
+    {
+     "p": "Hay varias maneras en que un personaje puede recibir Informidad de una fuente feérica."
+    },
+    {
+     "c": "El reino feérico"
+    },
+    {
+     "p": "Los personajes que se aventuran en el Reino Feérico pueden sufrir de informidad por el tiempo que pasan allí. Esta Informidad compensa parcial o totalmente los efectos de la dilatación temporal del Reino Feérico. Ver Capítulo 2: El Reino Feérico para más detalles."
+    },
+    {
+     "c": "Auras feéricas"
+    },
+    {
+     "p": "Las auras feéricas poderosas y las regiones otorgan Puntos de Informidad (ArM5, página 249) a menos que el personaje posea un Poder feérico o Habilidades sobrenaturales alineadas con el Reino Feérico."
+    },
+    {
+     "c": "Poderes feéricos"
+    },
+    {
+     "p": "Los poderes de los seres feéricos causan Informidad a su objetivo como poderosos efectos místicos (ArM5, página 249) si el feérico gasta seis o más Puntos de Poder en activar el poder. Los poderes de un mago feérico provocan Informidad si crean un efecto de Nivel 30 o superior."
+    },
+    {
+     "c": "Pifias"
+    },
+    {
+     "p": "Se obtiene un Punto de Informidad por cada dado de pifia que obtenga un cero al utilizar los poderes feéricos o efectos sobrenaturales alineados con el Reino Feérico. La Informidad causada por pifias Divinas, Infernales o Mágicas que ocurren en un aura feérica también puede ser asumida para provocar Puntos de Informidad desde una fuente feérica.."
+    },
+    {
+     "h": "Llamada feérica"
+    },
+    {
+     "p": "Cuando un personaje que está fuertemente alineado con el Reino Feérico gana 2 o más Puntos de Informidad a la vez, experimenta el fenómeno conocido como Llamada Feérica. Es entonces cuando se llama la atención del Reino Feérico sobre el personaje, y los espíritus feéricos de fuera del mundo mortal entran en su ser e intentan coaccionar o forzar algo de su vitalidad - los seres feéricos vienen llamando, por así decirlo, y no se van hasta que estén debidamente apaciguados. Esta experiencia es confusa y potencialmente aterradora para el sujeto, como un sueño despierto o una pesadilla."
+    },
+    {
+     "p": "Antes de proceder, es importante primero resolver la escena en la que el personaje sufrió la Informidad. Hasta que se aborda la Llamada Feérica, el personaje queda aturdido y delirante, y tiene grandes dificultades para responder a su entorno o comunicarse con los demás. Podría ser mejor tratar al personaje como si estuviera incapacitado, aunque si el personaje está en peligro mortal, el Director de Juego puede permitirle tropezar o golpear desesperadamente a su oponente. Acciones más complicadas deberían requerir una tirada de Percepción + Atención contra un Factor de Dificultad de (3 x (Puntuación de Informidad + número de Punto de Informidad ganado)) para comprender lo que está sucediendo a su alrededor. En su mayor parte, el personaje debería estar fuera de la acción."
+    },
+    {
+     "c": "Actuar Durante una Llamada Feérica:"
+    },
+    {
+     "p": "dado de estrés + Percepción + Atención vs. ((Puntuación de Informidad + Puntos de Informidad ganados) x 3)"
+    },
+    {
+     "p": "Una vez que la escena inmediata ha terminado, el Director de Juego debe pedirle al jugador que se vaya mientras determina las circunstancias de la Llamada, y asigna partes a los otros jugadores, asumiendo que desean jugar el evento. Ellos actuarán como los seres feéricos en la mente del personaje que impulsan el escenario de Sueño, recogiendo sus esperanzas y temores desde adentro. El jugador objetivo debe salir de la sala brevemente mientras lo discute. Con la ayuda de los otros jugadores, el Director de Juego debe decidir sobre el escenario y su conflicto. El escenario describe dónde cree que se encuentra el personaje, y el conflicto describe lo que el personaje debe hacer para abandonar el Sueño."
+    },
+    {
+     "p": "El escenario suele ser un lugar de transición, literal o figurativamente, y puede extraerse de los recuerdos del sujeto o ubicarse en un lugar en el que el personaje nunca ha estado. Puede ser un acontecimiento importante de su pasado, o lo que parece ser una visión ominosa del futuro. Incluso podría ser el mismo momento en el presente. Los Rasgos de Simpatía del personaje típicamente figuran prominentemente en el Sueño, y el ambiente del escenario depende del Rango Feérico del personaje - si es negativo, el escenario es antagónico y sus rasgos están en su contra; si es positivo, el Sueño es agradable y sus rasgos lo ayudarán. Los jugadores asumirán papeles que sean apropiados para este entorno y estado de ánimo."
+    },
+    {
+     "p": "El conflicto debe describir lo que el personaje puede hacer para dejar la Llamada y regresar a la conciencia. Esto podría centrarse en un acto específico, como un niño que necesita ser rescatado, un monstruo que debe ser derrotado, o un carruaje listo para ser robado. A menudo el conflicto se centra en la resolución de la transición representada por el escenario, tal vez moviéndose de un lugar a otro, o cambiándose a sí mismo o a otra persona. Algunos ejemplos de conflictos podrían incluir: dejar un bosque, envejecer o casarse con un príncipe. Diferentes jugadores podrían tratar de convencer al personaje de que haga una cosa u otra en el Sueño."
+    },
+    {
+     "p": "Cuando los jugadores hayan descubierto cómo quieren que se desarrolle la escena, invita al jugador a que vuelva y describe el escenario. A lo largo de la historia, el personaje seguirá teniendo todos sus poderes y posesiones, y podrá hacer todo lo que pueda hacer fuera del Sueño, aunque parezca que no debería poder hacerlo. Su apariencia puede cambiar para adaptarse al entorno, de modo que pueda parecer un niño o un animal o quizás una nube de polvo, pero esto no altera sus habilidades o sus facultades."
+    },
+    {
+     "p": "Permita que todos experimenten la escena y aporten algo al ambiente, pero si los jugadores no han resuelto el conflicto después de cierto tiempo, digamos unos quince minutos de juego, haga que el jugador del personaje afectado haga una tirada de un dado de estrés + Percepción + Concentración. Si este total excede el (Puntuación de Informidad - Rango feérico) x 3) del personaje , el personaje tiene una experiencia positiva. De lo contrario, tiene una experiencia negativa."
+    },
+    {
+     "c": "Resolver la Llamada Feérica:"
+    },
+    {
+     "p": "dado de estrés + Perception + Concentración vs. (Puntuación de Informidad – Rango Feérico) x 3"
+    },
+    {
+     "p": "Después de una Llamada Feérica positiva, el personaje gana un nuevo Rasgo de Simpatía con un valor de +1, o aumenta uno de sus Rasgos de Simpatía que sea particularmente apropiado para la escena en 1. Una experiencia negativa le da al personaje un Rasgo de Simpatía negativo en -1, o reduce uno de sus Rasgos de Simpatía apropiados en 1."
+    },
+    {
+     "p": "Cuando un personaje con Rango Feérico de 10 o más tiene una experiencia positiva, o cuando un personaje con Rango Feérico de -10 o más tiene una experiencia negativa, no regresa de la Llamada Feérica una vez que la escena está resuelta. Los expertos en Cultura feérica imaginan que esto se debe a que la persona está tan llena del poder del Reino Feérico que se transforma en un ser feérico, y así se abre camino en el Reino Feérico para permanecer para siempre. Su cuerpo y sus posesiones más preciadas se desvanecen lentamente del reino de los mortales, quizás dejando algunos restos materiales apropiados para sus rasgos de simpatía, como un montón de hojas, un montón de cenizas, o un charco de agua."
+    },
+    {
+     "p": "Sólo los personajes con Rango Feérico se ven afectados por la Llamada, y sólo si no pertenecen a una tradición mágica asociada a otro reino. Todos los reinos Divino, Infernal y Mágico tienen precedencia sobre el Reino Feérico a este respecto; al ganar Puntos de Informidad, un mago experimenta el Crepúsculo del Mago, un personaje sagrado experimenta el Ascenso Divino (ver Reinos de Poder: Divino, página 63), y un infernalista debe someterse a la Vituperación (ver Reinos de Poder: Infernal, página 95)."
+    }
+   ]
+  }
+ ]
+}

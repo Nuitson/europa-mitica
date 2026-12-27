@@ -1,0 +1,1052 @@
+{
+ "es": true,
+ "fuente": "«The Mysteries, Revised Edition» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "d-adivinacion",
+   "n": "Adivinación y augurio",
+   "pags": "58-62",
+   "pdf": 58,
+   "bloques": [
+    {
+     "h": "Adivinación y augurio"
+    },
+    {
+     "p": "El augurio y la adivinación se conocían en todo el mundo antiguo y constituyen posiblemente la tradición mágica más practicada de Europa Mítica. En el siglo XIII, el arte adivinatorio más prestigioso era la astrología, que había pasado a predominar en el Bajo Imperio romano y que sin duda conocían los Fundadores. Las cortes nobiliarias y reales se están convirtiendo cada vez más en caldo de cultivo de la astrología y otras formas de adivinación, y hay quien dice que es porque los cortesanos que tienen poco poder real pueden ejercer una enorme influencia sobre el magnate. Juan de Salisbury (1115-1180), en el Policraticus, se queja de los diversos tipos de adivinos habituales en la corte: augures, astrólogos, quirománticos, intérpretes de sueños y videntes de cristal. El Código prohíbe estrictamente a los magi Herméticos desempeñar este papel, y preparar el horóscopo de un rey o un reino suele considerarlo el rey en cuestión un delito de traición."
+    },
+    {
+     "p": "La adivinación y el augurio son, como cabe esperar, un elemento básico de los magos menores del siglo XIII, y muchas de sus formas son menos elevadas que en épocas anteriores, pues la astrología ha llegado a considerarse preeminente. También hay un vínculo con los nombres místicos. Los papiros de Leiden contienen una lista de 37 sustancias y plantas con sus nombres místicos. En Inglaterra, John of Mirfeld ofrece una serie de técnicas de pronóstico por medios mágicos, entre ellas un ejemplo de onomancia o adivinación mediante cálculos basados en nombres: «Toma el nombre del paciente, el nombre del mensajero enviado a llamar al médico y el nombre del día en que el mensajero acudió a ti por primera vez, suma los valores numéricos de todas sus letras y, si resulta un número par, el paciente no escapará; si el número es impar, se recuperará». Otras prácticas adivinatorias eran tirar los dados y escribir varios talismanes que permitían al usuario ver en sueños al ladrón que le había robado sus bienes."
+    },
+    {
+     "p": "La interpretación de los sueños sigue siendo una forma de augurio muy popular, pero las opiniones sobre su eficacia están divididas. Los autores medievales recibieron la influencia indirecta de los primeros críticos de la astrología y la adivinación, como Carnéades (219-126 a. C.) y Cicerón (106-43 a. C.). En su tratado Sobre la adivinación, Cicerón ridiculizó la idea de que los dioses comunicaran mensajes en sueños, que en realidad no eran más que recuerdos confusos y ambiguos de la vigilia. Además, si los dioses quisieran comunicar sus verdades a los mortales, podrían encontrar un modo mejor y más digno que «revolotear» en torno a las camas de la gente y, «cuando encuentran a alguien roncando, arrojarle visiones oscuras y retorcidas» que al día siguiente tiene que llevar a algún intérprete. Además, según un penitencial que tomaba parte de su contenido del Sínodo de Ancira, quien celebrara augurios, presagios tomados de las aves o de los sueños, o usara otras formas paganas de adivinación, incluido invitar a los magos que usaban tales técnicas, debía, al hacerse penitente, ser expulsado si era miembro del clero o, si era laico, hacer penitencia durante cinco años."
+    },
+    {
+     "h": "Adivinación y augurio — Virtud Sobrenatural Mayor"
+    },
+    {
+     "p": "La Adivinación Hermética permite interpretar señales y conexiones para responder preguntas de un modo inspirado por el conocimiento que el magus tiene de la magia Hermética. La adivinación es por naturaleza interpretativa y no predictiva, y está sujeta al Límite del Tiempo, como el resto de la magia Hermética. Por tanto, es perfectamente posible emitir juicios adivinatorios sobre acciones futuras como «¿Tiene el Quaesitor Remus intención de visitar la alianza?»: la pregunta se refiere al futuro, pero un éxito solo dará información vigente sobre las intenciones del Quaesitor en este momento. Si la respuesta es no, pero más tarde ese mismo día Remus descubre pruebas que apuntan a una infracción del Código y decide visitarla al fin y al cabo, la adivinación acertada se habrá vuelto inexacta."
+    },
+    {
+     "p": "Como no desean reconocer públicamente las limitaciones de sus poderes oraculares, algunos adivinos prefieren dar a sus respuestas un tono deliberadamente vago o críptico cuando explican su saber a sus sodales, mientras que otros son descaradamente directos: «Remus no tiene por ahora pensado visitar la alianza». Esta tendencia de las cosas a cambiar con el tiempo ha causado problemas incluso a grandes adivinos, pues sus compañeros menos entendidos a menudo los acusan de ser engañosos o de equivocarse."
+    },
+    {
+     "p": "El Límite del Tiempo, sin embargo, desempeña un papel vital en la defensa del augurio frente a sus críticos, sobre todo en la Iglesia. Una de las objeciones contra oráculos, adivinos, agoreros y augures es que con sus actos provocan en realidad los acontecimientos futuros que se producen. La gente supersticiosa cree que el conocimiento previo de los hechos los causa, y se teme mucho que los demonios puedan engañar al adivino para provocar resultados catastróficos. La Adivinación Hermética, sin embargo, está cuidadosamente diseñada para evitar tanto los señuelos de lo infernal como la anulación del libre albedrío que pueden acarrear las adivinaciones menores."
+    },
+    {
+     "c": "Adivinación Hermética"
+    },
+    {
+     "p": "La Adivinación Hermética proporciona resultados equivalentes a lanzar hechizos Herméticos de Intellego de cualquier Forma. Solo está disponible para los magi Herméticos, pues requiere que el magus tenga abiertas las Artes Herméticas para modelar su adivinación. (Las tradiciones de magia menor disponen de otras capacidades adivinatorias)."
+    },
+    {
+     "p": "Es más flexible que los hechizos de Magia Formulaica, pero más débil; en general es más potente que la Magia Espontánea, pero solo dentro de la Técnica de Intellego. La adivinación abarca las diez Formas con una sola Habilidad, pero es difícil de mejorar, mientras que un magus que elija unas pocas Formas puede especializarse y superar al adivino. Un magus que escoge este método da la espalda a la magia Intellego general y elige especializarse en la adivinación. Lo más probable es que estudie adivinación con bastante intensidad, encante herramientas ceremoniales e idee métodos para reunir conexiones arcanas; los Factores de Dificultad se calculan sobre esta base."
+    },
+    {
+     "c": "Método y métodos adicionales"
+    },
+    {
+     "p": "Eliges el método de adivinación de tu personaje cuando adquiere la Virtud: es la manera en que hace sus interpretaciones adivinatorias. Cada método concreto da una bonificación a ciertos tipos de preguntas planteadas en la Adivinación Ceremonial. (Algunos métodos tienen otras Virtudes como requisito previo)."
+    },
+    {
+     "p": "Cuando un magus aprende su primer método de adivinación, los ritos de Iniciación le permiten aprender la Habilidad Sobrenatural Adivinación a nivel 1. Especialidades: métodos concretos de adivinación, momentos del día concretos para preguntar, tipos concretos de objetivo."
+    },
+    {
+     "p": "Si más tarde se Inicia en métodos adicionales como Virtudes Menores, esas Iniciaciones no conceden niveles adicionales en la Habilidad de Adivinación, pero sí le permiten cambiar de especialidad si lo desea."
+    },
+    {
+     "p": "Si tiene acceso a más Iniciaciones, puede adquirir métodos de adivinación adicionales como Virtudes Menores una vez que posea la Virtud Mayor de Adivinación. Los métodos adicionales le permiten formular las preguntas de distintas maneras y usar distintas herramientas, y le permiten obtener más bonificaciones en la Adivinación Ceremonial."
+    },
+    {
+     "p": "Nota: la Astrología y la Numerología como métodos de adivinación son ramas de esta Habilidad Sobrenatural; la Astrología Hermética y las Matemáticas Herméticas se ocupan de incorporar influencias a la magia Hermética general. (Ver Capítulo 5: Astrología Hermética y Capítulo 11: Magia aritmética)."
+    },
+    {
+     "p": "La Adivinación Hermética (Astrología) requiere como requisito previo la Magia Planetaria; la Adivinación Hermética (Numerología) requiere como requisito previo la Numerología Hermética; la Adivinación Hermética (Interpretación de sueños) requiere la Virtud Intérprete de sueños (que es en sí misma una variante de Adivinación y augurio, y compatible con ella)."
+    },
+    {
+     "c": "Limitación"
+    },
+    {
+     "p": "La adivinación solo responde preguntas; no puede proporcionar sentidos ni permitir a la maga «hablar con X». Esto se representa limitando los efectos a los de duración Momentánea (ver ArM5, página 149: un hechizo momentáneo puede responder una sola pregunta, aunque la respuesta no tiene por qué ser breve)."
+    },
+    {
+     "p": "La Adivinación Hermética no puede simular los efectos de la Magia Ritual."
+    },
+    {
+     "c": "Factor de Dificultad"
+    },
+    {
+     "p": "Puede intentarse mediante Adivinación cualquier pregunta que pueda plantearse como un hechizo Hermético de Intellego no Ritual (de cualquier Forma), de cualquier alcance y objetivo (salvo los objetivos de Sentido) y de Duración Momentánea."
+    },
+    {
+     "p": "En la Adivinación, una Conexión Arcana que se tenga en la mano puede interpretarse como si el adivino estuviera Tocando el objetivo (en lugar de a Alcance Arcano)."
+    },
+    {
+     "p": "La Adivinación puede responder preguntas sobre Objetivos de Límite sin el requisito ritual habitual."
+    },
+    {
+     "p": "El Factor de Dificultad de la Adivinación Hermética es el nivel del hechizo Hermético equivalente. La adivinación responde con verdad si el magus supera una tirada de:"
+    },
+    {
+     "f": "Dado de Estrés + Característica + Adivinación + Aura + Bonificaciones contra Factor de Dificultad"
+    },
+    {
+     "p": "Las bonificaciones se explican en Adivinación Informal y Adivinación Ceremonial."
+    },
+    {
+     "c": "Penetración"
+    },
+    {
+     "p": "La Penetración (si se necesita) de una adivinación es:"
+    },
+    {
+     "f": "Total de Adivinación + Bonificación de Penetración – Factor de Dificultad"
+    },
+    {
+     "p": "Las reglas para aumentar la Bonificación de Penetración de ArM5, página 84, se aplican con normalidad."
+    },
+    {
+     "c": "La adivinación en la práctica"
+    },
+    {
+     "caja": "Ejemplos de adivinaciones",
+     "p": [
+      "¿Me robó William el libro?",
+      "Es un Intellego Mentem de base 10, «descubrir la veracidad de una afirmación», pero como la información procede de la mente de William, el total tendría que superar además su Resistencia Mágica, si la tiene.",
+      "La pregunta «¿Quién me robó el libro?» usaría la misma base, pero el Objetivo variaría según el número de individuos que haya que investigar. Una alianza con grogs y gente de la alianza tendría un Factor de Dificultad de 30 (+1 Toque, +2 Grupo, +1 Tamaño). Una ciudad medieval modesta es un Objetivo de Límite y tiene un Factor de Dificultad de 35 (+1 Toque, +4 Límite).",
+      "¿El Redcap Thurydices solo se ha retrasado, o lo han matado?",
+      "Pasando por alto que usar magia para responder preguntas sobre un colega de la Orden es una infracción del Código, la pregunta es en realidad: «¿Sigue vivo Thurydices?». Como no está presente y la maga no tiene ni idea de dónde está, necesita una Conexión Arcana con él. Un Intellego Corpus de nivel 4 le permite «percibir información general sobre un cuerpo». El Factor de Dificultad es por tanto 5 (sumando una magnitud por Tocar la Conexión Arcana).",
+      "¿Apagué todas las velas de mi laboratorio antes de salir a recoger vis?",
+      "Puede formularse como un objetivo de Grupo (las velas) o un objetivo de Sala (el laboratorio). La guía es de nivel 1, «localizar un fuego».",
+      "Como Adivinación Informal, de pie en el umbral de la sala antes de salir, el Factor de Dificultad es 4. Si se plantea la cuestión de camino a la cena, sosteniendo una Conexión Arcana con el laboratorio, el Factor de Dificultad es también 4 (Base 1, +1 por tocar la CA, +2 Sala).",
+      "¿Lloverá durante el ritual de la Égida?",
+      "Equivale al hechizo Formulaico El presagio del marinero, Intellego Auram 20. El Factor de Dificultad es 20.",
+      "¿Me está mintiendo Etienne?",
+      "El Factor de Dificultad es 15 (Base 10, +1 Ojo, o +1 por tocar una CA). A diferencia del conocido hechizo El aliento helado de la mentira pronunciada, la pregunta es momentánea y la respuesta personal: no surge ningún aliento helado.",
+      "¿Hay una regio oculta en la alianza?",
+      "Detectar una Regio es sencillo, pero dada la incertidumbre sobre su ubicación, parece lo mejor un objetivo de Límite. El Factor de Dificultad es 20 (Base 3, +1 Toque, +4 Límite). Esto revela la presencia y la forma aproximada del límite.",
+      "¿Hay una fuente de vis en esa montaña?",
+      "El Factor de Dificultad es 20: Intellego Vim base 1, «detectar la presencia de vis», +3 magnitudes por el alcance Vista, +4 magnitudes por el objetivo de Límite.",
+      "Si el adivino tiene una Conexión Arcana con la montaña, el alcance baja a Toque y el Factor de Dificultad baja a 10.",
+      "Si hay que localizar con precisión la fuente de vis, esta complejidad suma 2 magnitudes, y el Factor de Dificultad vuelve a subir a 20.",
+      "Si el vis está oculto dentro de la montaña, en cuevas o túneles o enterrado, un hechizo Hermético para encontrarlo necesitaría un requisito de Terram y sumaría +1 magnitud, magnitud que también hace falta en la adivinación, de modo que nuestro Factor de Dificultad final es 25.",
+      "¿Me condenará mañana el Tribunal por interferir con los mundanos?",
+      "A primera vista parece infringir el Límite Hermético del Tiempo, pero lo que en realidad se pregunta es, en este momento, antes de que hayan oído las pruebas: «¿Cuál es la impresión instintiva de los magi que se han enterado de que se va a presentar la acusación?». Puede hacerse esa pregunta, pero es poco probable que la respuesta ayude mucho a tomar una decisión informada, pues muchos magi cambiarán de opinión al oír las pruebas, o se enterarán del caso por primera vez, después de que se haya hecho la adivinación.",
+      "Es un Intellego Mentem, base 15, «extraer una única respuesta de la mente de un objetivo», que afecta a un grupo de hasta 100 magi, con +3 magnitudes adicionales, +1 por Toque (incluyendo a quien lanza en el Grupo). El Factor de Dificultad es por tanto 30, pero quien lanza tiene además que vencer todas sus Resistencias Mágicas, y está infringiendo el Código al haber escrutado a sus sodales. Como algunos sin duda resistirán la adivinación, la respuesta se basará en quienes tengan una Resistencia Mágica pobre, y como otros pueden cambiar de opinión mañana, quien lanza haría mucho mejor en intrigar, negociar y preparar su defensa."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Fenómenos del augurio ceremonial",
+      "cab": [
+       "Técnica",
+       "Descripción",
+       "Usos importantes"
+      ],
+      "filas": [
+       [
+        "Aeromancia",
+        "Patrones en el aire",
+        "Salud de los nobles +3, tiempo atmosférico +5"
+       ],
+       [
+        "Alectriomancia",
+        "Modo de comer de los pollos",
+        "Corpus +2, Mentem +3"
+       ],
+       [
+        "Aleuromancia",
+        "Quemar o cocinar harina",
+        "Herbam +2, cosechas +5"
+       ],
+       [
+        "Alomancia",
+        "Patrones en sal arrojada",
+        "Aquam +1, Terram +2, tiempo atmosférico +3"
+       ],
+       [
+        "Alfitomancia",
+        "Comer pan de cebada",
+        "Culpa o inocencia +5"
+       ],
+       [
+        "Apantomancia",
+        "Encuentros fortuitos con animales",
+        "Lugares y edificios +3"
+       ],
+       [
+        "Astragalomancia",
+        "Echar huesos",
+        "Fantasmas +3, Corpus +4"
+       ],
+       [
+        "Astrología",
+        "(requiere Magia Planetaria)",
+        "+5 + bonificación de Horóscopo"
+       ],
+       [
+        "Axinomancia",
+        "Mantener en equilibrio un hacha",
+        "Búsqueda de tesoros +3, detectar ladrones +5"
+       ],
+       [
+        "Belomancia",
+        "Lanzar flechas al aire",
+        "Auram +1, batalla +3"
+       ],
+       [
+        "Botanomancia",
+        "Quemar palos con preguntas grabadas",
+        "Herbam +5"
+       ],
+       [
+        "Capnomancia",
+        "Humos de adormideras quemadas",
+        "Imaginem +2, sueños + 2, enfermedad mental +3"
+       ],
+       [
+        "Causimomancia",
+        "Comportamiento de objetos puestos al fuego",
+        "Maldiciones y ataduras +3, Ignem +2"
+       ],
+       [
+        "Cefalomancia",
+        "Cortar la cabeza a una cabra o un asno",
+        "Animal +5, viajes +5"
+       ],
+       [
+        "Ceroscopia",
+        "Formas de la cera goteada en agua",
+        "Matrimonio +1, felicidad +3"
+       ],
+       [
+        "Cleidomancia",
+        "Colgar una llave de la Biblia",
+        "Pecado +3, mentira +5"
+       ],
+       [
+        "Cleromancia",
+        "Echar dados o suertes",
+        "Tribunales de justicia +2, negocios +3, dinero +5"
+       ],
+       [
+        "Cristalomancia",
+        "Contemplar un cristal",
+        "Amigos +1, enemigos +2, Vim +3"
+       ],
+       [
+        "Interpretación de sueños",
+        "(ver Oniromancia Hermética)",
+        "+5"
+       ],
+       [
+        "Geomancia",
+        "Patrones en la tierra",
+        "Reinos +2, Terram +5"
+       ],
+       [
+        "Aruspicina",
+        "Entrañas de animales sacrificados",
+        "Animal +4, enfermedad +5"
+       ],
+       [
+        "Hipomancia",
+        "Comportamiento de los caballos",
+        "Nobles +3, guerra +4"
+       ],
+       [
+        "Hidromancia",
+        "Observar el agua",
+        "Sentencias +3, Aquam +5"
+       ],
+       [
+        "Lecanomancia",
+        "Mediante cuencos de líquido",
+        "Fantasmas +5, espíritus +3"
+       ],
+       [
+        "Miomancia",
+        "Comportamiento de ratones y ratas",
+        "Batalla +2, desastres +5"
+       ],
+       [
+        "Numerología",
+        "(requiere Numerología Hermética)",
+        "bonificación del libro — ver Capítulo 11"
+       ],
+       [
+        "Onomancia",
+        "Comparar nombres",
+        "Mentem +2, Corpus +3, resolución de conflictos +5"
+       ],
+       [
+        "Ooscopia",
+        "Quemar o cocinar huevos",
+        "Juventud +4, niños +5"
+       ],
+       [
+        "Ofiomancia",
+        "Comportamiento de las serpientes",
+        "Espíritus +3, ciencias +4"
+       ],
+       [
+        "Filorrodomancia",
+        "Hojas de rosal",
+        "Amor +3, deseo +5"
+       ],
+       [
+        "Piromancia",
+        "Observar las llamas",
+        "Ignem +5"
+       ],
+       [
+        "Rabdomancia",
+        "Varillas de adivinación",
+        "Objetos ocultos +4, cosas bajo tierra +5"
+       ],
+       [
+        "Escapulomancia",
+        "Asar omóplatos",
+        "Labranza +2, rebaños +5"
+       ],
+       [
+        "Catoptromancia",
+        "Mirar en superficies reflectantes",
+        "Clarividencia +5"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "El magus tiene dos opciones, la adivinación informal y la adivinación ceremonial."
+    },
+    {
+     "c": "Adivinación Informal"
+    },
+    {
+     "p": "La Adivinación Informal requiere un asalto y permite al magus observar señales en su entorno inmediato; por ejemplo, el vuelo de las aves o los ejercicios de entrenamiento de la turb."
+    },
+    {
+     "f": "Dado de Estrés + Percepción + Adivinación + Aura + Bonificación contra Factor de Dificultad (Nivel de Hechizo equivalente)"
+    },
+    {
+     "p": "El narrador puede añadir una bonificación de +0 a +3 (muy rara vez +4 o +5) si los presagios escogidos son especialmente relevantes para el tema; por ejemplo, las formas de las nubes como indicio del tiempo atmosférico."
+    },
+    {
+     "p": "(Ten en cuenta que esto no es abierto como la Magia Espontánea: el magus alcanza el Factor de Dificultad o falla, aunque, por supuesto, puedes sumar Confianza)."
+    },
+    {
+     "c": "Adivinación Ceremonial"
+    },
+    {
+     "p": "La Adivinación Ceremonial requiere 15 minutos por cada 5 puntos de Factor de Dificultad (lo mismo que 15 minutos por magnitud) y permite al magus incluir magia simpática y aparatos."
+    },
+    {
+     "f": "Dado de Estrés + Inteligencia + Adivinación + Aura + Bonificaciones contra Factor de Dificultad (Nivel de Hechizo equivalente)"
+    },
+    {
+     "c": "Bonificaciones de adivinación"
+    },
+    {
+     "p": "A la tirada de Adivinación Ceremonial o Informal pueden aplicarse varias bonificaciones distintas."
+    },
+    {
+     "l": [
+      "Bonificación Ceremonial: la bonificación ceremonial la determina la relación entre el fenómeno observado para inferir la respuesta y la naturaleza de la pregunta, si el método de adivinación es simpático respecto de la pregunta planteada. Va de +1 a +5.",
+      "La Numerología Hermética (ver Capítulo 11: Magia aritmética) añade bonificaciones específicas por el libro del numerólogo.",
+      "Bonificación de Magia Simpática: para hallar la bonificación de magia simpática, consulta las tablas de ArM5, página 84. Calcula el «multiplicador» por cualquier Conexión Arcana con el sujeto de la adivinación y por los demás factores de la tabla de conexiones simpáticas. El «multiplicador» calculado se suma entonces como bonificación a la tirada de Adivinación. La mayoría de los «multiplicadores» se aplican también de nuevo al cálculo de la Penetración. Tener un buen conjunto de conexiones simpáticas con un sujeto puede dar resultados de penetración muy altos. Ejemplo: Determinata quiere localizar a su grog escudo, desaparecido tras una noche de juerga. Conoce su apodo (+1), tiene su firma (+1) y tiene un mechón de pelo (una Conexión Arcana que dura años, +3), para una bonificación total de magia simpática de +5.",
+      "Ten en cuenta que quien lanza solo puede sumar las bonificaciones de Horóscopo Diario y de Natividad si adivina mediante astrología. Quizá por este motivo, la astrología es un método popular entre los magi Herméticos.",
+      "Bonificación Mágica: el magus puede hacer un aparato especialmente encantado (p. ej., un espejo, un astrolabio o una fuente de plata para agua) apropiado para su método de adivinación. La naturaleza de este aparato suele reflejar el método del adivino (ver la tabla de Fenómenos del augurio ceremonial). El magus encanta en el aparato el Encantamiento de Efecto general Mistérico adivinatorio del Instrumento de escrutinio, que puede ser un dispositivo investido o un dispositivo encantado menor. Los adivinos suelen encantar su talismán con este fin, y eligen la forma y el material del talismán de modo que permitan sintonizaciones relacionadas con la adivinación. El magus suma la Bonificación Ceremonial, la bonificación simpática y la Bonificación Mágica a la tirada contra el Factor de Dificultad de la adivinación."
+     ]
+    },
+    {
+     "p": "Ejemplo: Numera es una Numeróloga Hermética y ha elegido como texto un ejemplar de De Theoria Magica de Bonisagus. Ha gastado 8 peones de vis en abrir las páginas del libro para la numerología, con lo que este es un Libro de Numerólogo menor (ver Capítulo 11). Quiere saber más sobre una montaña que sospecha que alberga una regio mágica."
+    },
+    {
+     "p": "Practica la Numerología Ceremonial, así que obtiene una Bonificación Ceremonial de +4 por el libro."
+    },
+    {
+     "p": "También ha investido en el libro un efecto Intellego de nivel 35, así que obtiene +4 de Bonificación Mágica."
+    },
+    {
+     "p": "Tiene un trozo de roca del objetivo (dura años: bonificación +3) y ha hecho un dibujo de la montaña (símbolo, +2). Su bonificación simpática es +3+2 = 5."
+    },
+    {
+     "p": "Tiene Inteligencia 3, Adivinación 7, y el aura del laboratorio es 5."
+    },
+    {
+     "p": "La tirada de Adivinación Ceremonial de Numera es un dado de estrés + 3 + 7 +5 + bonificaciones de 5 + 4 + (3+2), o dado + 29. Está lista para empezar a hacer preguntas sobre la montaña."
+    }
+   ]
+  },
+  {
+   "id": "d-suenos",
+   "n": "Intérprete de sueños",
+   "pags": "62-63",
+   "pdf": 62,
+   "bloques": [
+    {
+     "h": "Oniromancia Hermética — Virtud Mistérica Sobrenatural Mayor"
+    },
+    {
+     "p": "Oniromancia Hermética es un método especializado de Adivinación Hermética. Es similar a la Virtud Divina Intérprete de sueños (ver Reinos de poder: lo Divino)."
+    },
+    {
+     "p": "La Interpretación de Sueños Hermética permite la Adivinación Informal y Ceremonial de un modo especializado mediante la interpretación de los sueños. Si una maga carece de otros métodos de adivinación, solo puede practicar la adivinación como se indica más abajo. Si posee la Virtud Adivinación, puede Iniciarse en la Interpretación de Sueños como método adicional en forma de Virtud Menor, y viceversa."
+    },
+    {
+     "p": "Cuando aprende su primer método de adivinación, los ritos de Iniciación le permiten aprender la Habilidad Sobrenatural Adivinación a nivel 1. Especialidades: métodos concretos de adivinación, momentos del día concretos para preguntar, tipos concretos de objetivo."
+    },
+    {
+     "p": "(Si más tarde se Inicia en métodos adicionales como Virtudes Menores, esas Iniciaciones no conceden niveles adicionales en la Habilidad de Adivinación, pero sí le permiten cambiar de especialidad si lo desea)."
+    },
+    {
+     "c": "Interpretación de Sueños Hermética"
+    },
+    {
+     "p": "La interpretación de sueños ayuda a traducir los símbolos confusos de los sueños para aclarar su significado profundo. La Interpretación de Sueños Hermética usa las reglas de la Adivinación y augurio Herméticos de este capítulo."
+    },
+    {
+     "p": "Esta Habilidad tiene usos especiales, que se describen más abajo."
+    },
+    {
+     "c": "Interpretación adivinatoria"
+    },
+    {
+     "p": "El magus puede usar la Interpretación de Sueños como Adivinación Ceremonial concentrando la mente mediante una preparación ritual antes de irse a dormir. Esto lleva aproximadamente media hora de preparación, y debe dormir hasta que despierte de forma natural; debe dormir al menos tanto como dura una Adivinación Ceremonial en vigilia. Si lo despiertan antes de ese tiempo, sus sueños se interrumpen y no averigua nada."
+    },
+    {
+     "p": "También puede interpretar los sueños de otras personas con esta habilidad, dedicando al menos una hora a comentar con el sujeto los símbolos del sueño. Puede usar esta conversación como Adivinación tanto Informal como Ceremonial. El magus puede introducir más de una pregunta en la conversación: a efectos de juego, basta con sumar el tiempo que requiere cada pregunta Ceremonial (15 minutos por magnitud) para hallar el tiempo total de conversación; las preguntas de Augurio Informal sobre el sueño solo llevan unos instantes y no hace falta contarlas. Si el magus acorta la conversación, puede que no logre plantear todas las preguntas adivinatorias que desea."
+    },
+    {
+     "p": "Consulta el apartado de Adivinación Ceremonial para más detalles, incluidos los Totales de Adivinación, las bonificaciones y los encantamientos mágicos que pueden ayudar al intérprete de sueños."
+    },
+    {
+     "c": "Interpretación simbólica"
+    },
+    {
+     "p": "El magus puede, en cambio, buscar una interpretación simbólica de los sueños. Tira un total de interpretación:"
+    },
+    {
+     "f": "Dado de Estrés + Inteligencia + Adivinación (Interpretación de sueños)"
+    },
+    {
+     "p": "Esto es puramente interpretativo, no adivinación, y no le afectan el aura ni otros factores semejantes. El significado simbólico de los sueños es además notoriamente vago y ambiguo. Compara el resultado con la tabla de Factores de Dificultad (ArM5, página 7) para valorar con cuánta claridad podrías interpretar el sueño."
+    },
+    {
+     "p": "Un resultado Normal (9+) sugiere un esbozo del estado del soñador. Un resultado Difícil (12+) o Muy difícil (15+) sugiere algunas o varias de las razones del sueño. Resultados Impresionantes o superiores pueden insinuar causas y consecuencias subyacentes. Debes comentar la interpretación con tu narrador, creando entre los dos un relato simbólico, e intentar incorporarlo a la historia."
+    },
+    {
+     "c": "Evocar los sueños"
+    },
+    {
+     "p": "Tocando a otra persona mientras concilia el sueño y hablándole del tema, el intérprete de sueños puede asegurar que, al dormir, tenga un sueño que trate en general de un asunto elegido por el intérprete. Es una acción sobrenatural, con un Factor de Dificultad de 6. La Penetración (si se necesita) se determina de la forma normal."
+    },
+    {
+     "f": "Dado de Estrés + Presencia + Interpretación de Sueños + Aura contra un Factor de Dificultad de 6"
+    },
+    {
+     "p": "Más tarde puedes interpretar este sueño, como se ha descrito antes."
+    },
+    {
+     "caja": "Encantamiento del Instrumento de escrutinio",
+     "p": [
+      "In(Formas) Gen",
+      "Pen +0, usos al día: según se encante",
+      "Alc: Toque, Dur: Mom, Obj: Ind. El efecto puede encantarse con las Formas Herméticas que se desee, aplicándolas unas a otras como requisitos (sin coste por los requisitos adicionales). Las Formas encantadas (principal y requisitos) limitan la gama de adivinaciones posibles con el aparato. Un aparato así añade una bonificación mágica de +1 por cada 2 magnitudes de efecto (redondeando hacia arriba).",
+      "Bonificación Mágica = nivel del Efecto / 10 (redondeando hacia arriba)",
+      "Los usos al día del efecto limitan su uso de la forma normal, pero no cuentan para la bonificación mágica.",
+      "Ejemplo: Notarius crea un astrolabio encantado que usa para medir las posiciones de las estrellas mientras practica la Astrología Ceremonial. Lo encanta con Intellego Corpus (Mentem, Vim), sus tres mejores Formas. Tiene Inteligencia 3, Intellego 19, Corpus 17, Mentem 16, Vim 15 (la Forma más baja es, pues, 15), Teoría Mágica 7, aura 5. El narrador está de acuerdo en que el astrolabio merece una Bonificación por Forma de +5 para Astrología. Tiene un Total de Laboratorio de 54. Ya había abierto el astrolabio como dispositivo investido.",
+      "Elige un efecto de nivel 31, suficiente para una bonificación de +4 a la Astrología Ceremonial.",
+      "También quiere consultar el astrolabio varias veces al día, así que añade 5 niveles para 24 usos al día. El nivel final del efecto es 36 y (Total de Laboratorio 54 – nivel del Efecto 36) = 18, así que puede investir el efecto en las dos estaciones que tiene libres."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-espiritus",
+   "n": "Potenciación por espíritus",
+   "pags": "64-66",
+   "pdf": 64,
+   "bloques": [
+    {
+     "h": "Magia de espíritus Hermética"
+    },
+    {
+     "p": "La invocación y atadura de espíritus es una de las prácticas mágicas más antiguas y está muy extendida en Europa Mítica. El principio básico de esta escuela es la atadura de hechizos, que permite al magus prolongar hechizos atando espíritus en el propio tejido de una obra mágica. El término «nigromancia», usado en origen para referirse a la práctica de conversar con los muertos, se empleaba ya en el siglo XIII para describir tanto la evocación de espíritus como los rituales para llamar a los demonios, así que los magi Herméticos interesados en este campo tienden a preferir el término «magia de espíritus»."
+    },
+    {
+     "p": "La creencia en los espíritus mágicos y en los espíritus de los muertos que atormentan a los vivos, y el conocimiento de ritos para conjurarlos o desterrarlos, forman una parte importante de todas las tradiciones mágicas medievales. Juan de Salisbury cuenta cómo, de alumno, se miraba fijamente las uñas como parte de un experimento de cristalomancia para ver espíritus atados por su maestro, y Guillermo de Auvernia afirma que, cuando era estudiante en París, vio manuales de nigromancia que detallaban los ritos para conjurar espíritus. En el siglo XIII, el arzobispo de París condenó «los libros, rollos o folletos que contengan nigromancia o experimentos de hechicería, invocaciones de demonios o conjuros peligrosos para las almas»."
+    },
+    {
+     "p": "El uso de la nigromancia para causar un daño corporal real es raro, aunque puede emplearse para provocar un malestar grave y dañino. Por ejemplo, un manuscrito del siglo XII procedente de Reims contiene un hechizo para hacer que los espíritus impidan a alguien dormir, comer, beber o hacer cualquier otra cosa."
+    },
+    {
+     "p": "También se creía que la nigromancia estaba vinculada a la magia astral. Según Miguel Escoto, las imágenes astrológicas conjuran no solo los poderes que rigen las órbitas astrales y los espíritus asociados a la luna, sino también las almas condenadas presentes en el viento."
+    },
+    {
+     "p": "Los nigromantes invocaban a Dios, a Cristo, a los santos y a veces a los ángeles para conjurar espíritus, aunque Arnaldo de Vilanova y Juan de Fráncfort afirmaron que los espíritus no podían ser coaccionados y acudían voluntariamente, aunque estos afirmaran que se habían visto obligados a obedecer."
+    },
+    {
+     "p": "La Iglesia denuncia claramente la nigromancia y la invocación de espíritus, pero sigue siendo una práctica mágica omnipresente en el siglo XIII, y las historias de fantasmas gustan en todas partes. La Iglesia no es especialmente dura al castigar a quienes juguetean con la magia; durante el pontificado de Alejandro III (1159-81), un sacerdote de la diócesis de Aquilea fue suspendido dos años por llamar a un demonio."
+    },
+    {
+     "p": "La Iglesia y la Orden miran con cierto recelo a quienes recurren a los espíritus. Un manual de instrucciones para inquisidores del siglo XIII cataloga los tipos de prácticas mágicas por las que una persona podía ser juzgada. Entre las prácticas prohibidas están el escrutinio en superficies reflectantes, la invocación de demonios, el uso de círculos mágicos, los sacrificios a los demonios, el uso de cabezas humanas u otras partes del cuerpo para obtener amor u odio, la observancia de los infaustos días egipcíacos, el uso de ensalmos sobre hierbas, el bautismo de imágenes y el uso de la hostia o el óleo eucarísticos en operaciones mágicas."
+    },
+    {
+     "p": "El Código de Hermes prohíbe expresamente tratar con demonios, y quienes practican la magia de espíritus deben cuidar en todo momento de que no parezca que transgreden los límites entre tratar con espíritus Mágicos y el infernalismo. Por eso, la magia de espíritus Hermética suele parecer extrañamente impersonal en comparación con otras tradiciones mágicas relacionadas con los espíritus, y con razón: quienes quieren hacer tratos con espíritus de nombre conocido y Daimons poderosos suelen practicar en su lugar la teúrgia Hermética (ver Capítulo 10)."
+    },
+    {
+     "h": "Empoderamiento Hermético — Virtud Mistérica Menor"
+    },
+    {
+     "p": "Hay quienes ven lo invisible, quienes dicen oír a los espíritus gritar en su tormento."
+    },
+    {
+     "p": "El Empoderamiento Hermético permite alimentar un dispositivo drenando un espíritu atado en él, lo que hace posible que un dispositivo cree efectos que requieren vis, como ciertos hechizos Rituales. Hay muchos relatos de dispositivos encantados con espíritus atados en ellos que reflejan esta magia (y quizá magias similares de otras tradiciones)."
+    },
+    {
+     "p": "Esta Virtud requiere como requisito previo la Virtud Atadura de hechizos (ver Capítulo 4) y se basa en los fundamentos teóricos de esa Virtud. (La Atadura de hechizos es un requisito, pero el Empoderamiento Hermético no la sustituye, y no proporciona ningún beneficio para la Iniciación)."
+    },
+    {
+     "p": "La maga puede investir efectos que requieran lanzamiento Ritual y uso de vis, con sujeción a las siguientes limitaciones:"
+    },
+    {
+     "l": [
+      "Si el efecto es un Ritual por su complejidad o por el uso de ritos no herméticos o prehérméticos, quien lanza no puede usar la Potenciación para saltarse esas restricciones.",
+      "Si lanzar un hechizo que cree el efecto mágico requiere acciones especiales más allá de las de un dispositivo de activación instantánea —p. ej., «recorrer los lindes», como en El festín abundante—, quien lanza no puede usar la Potenciación para saltarse esa restricción y no puede potenciar el efecto.",
+      "Si un efecto es un Ritual porque tiene Duración Año u objetivo de Límite (o parámetros especiales de Alcance, Duración y Objetivo similares otorgados por otras Virtudes), la maga puede usar la Potenciación para permitir ese Alcance o Duración.",
+      "Si un efecto sería un Ritual para aportar vis a un hechizo de Creo Momentáneo, quien lanza puede usar la Potenciación para suministrar ese vis y crear resultados del hechizo que se vuelven reales.",
+      "Si como hechizo Formulaico el nivel supera 50 y el hechizo solo sería un Ritual por este motivo, en realidad no se necesita Magia Ritual para colocar el efecto en un dispositivo (y quien lanza no necesita la Potenciación). Invocar un efecto alimentado por un espíritu que use vis no requiere de quien activa el dispositivo más tiempo ni esfuerzo que cualquier otro efecto investido en un dispositivo. Esto se debe a que es el espíritu quien realiza la magia como poder de espíritu, no como un verdadero Ritual."
+     ]
+    },
+    {
+     "c": "Encantar el dispositivo"
+    },
+    {
+     "p": "Infundir efectos Rituales en un dispositivo es idéntico a infundir efectos normales, no Rituales, salvo que el diseño debe indicar que se usó el Misterio del Empoderamiento Hermético para infundirlos. Igual que en un hechizo Ritual, el nivel mínimo de un efecto Ritual es 20, aunque el cálculo del nivel final del efecto diera un valor inferior (ver Hechizos Rituales, ArM5, página 114). Usar un Texto de Laboratorio de un efecto Ritual requiere que quien lo trabaja posea la Virtud Empoderamiento Hermético."
+    },
+    {
+     "p": "Una vez infundido, el efecto permanece sin poder e ineficaz hasta que se completen los pasos siguientes. No obstante, una vez alimentado el dispositivo, puede usarse cualquier suceso de activación normal para crear el efecto Ritual, igual que si se invocara un efecto normal, salvo por su mayor poder."
+    },
+    {
+     "p": "Ejemplo: Ignavus desea destruir un poderoso escudo mágico que protege un tesoro de unos miembros de un culto rival. Podría lanzar un Ritual de Desencantamiento para destruir el escudo protector si pudiera tocarlo y permanecer allí el tiempo suficiente para lanzar el hechizo Ritual, pero el escudo tiene muchos guardianes feroces, e Ignavus no es valiente. Decide preparar una varita encantada para invocar un efecto de Ritual de Desencantamiento, y enviarla a la fortaleza del culto rival en manos de un grog valeroso que se abra paso entre los guardias y toque el escudo con la varita."
+    },
+    {
+     "c": "Alimentar efectos Rituales"
+    },
+    {
+     "p": "La Virtud permite al magus encantar efectos Rituales en un dispositivo, pero los efectos permanecen inactivos e inutilizables a menos que haya además algún espíritu atado en el mismo dispositivo con suficiente puntuación de Poder restante para alimentar el efecto."
+    },
+    {
+     "p": "El coste de vis del Ritual se cubre drenando puntos de puntuación de Poder iguales al coste en vis del efecto alimentado cada vez que se usa el efecto Ritual. La pérdida de puntuación de Poder es permanente, a diferencia del uso normal de los Puntos de Poder (temporales) que un espíritu emplea para alimentar sus propios poderes. (Si de algún modo se libera, el espíritu puede encontrar maneras de recuperarse lentamente)."
+    },
+    {
+     "f": "Puntuación de Poder drenada = (nivel del Ritual/5) (redondeando hacia arriba)"
+    },
+    {
+     "p": "Ten en cuenta que esto significa que el espíritu queda drenado y permanentemente mermado al aprovecharse su Poder, por lo que los espíritus suelen ser extremadamente hostiles a quienes practican esta operación con ellos. Todo espíritu consciente de sí mismo sufre un tormento al perder puntuación de Poder y aborrece profundamente el proceso; sin embargo, en el curso normal de los acontecimientos, un espíritu atado no puede hacer nada al respecto, salvo que se rompa el dispositivo."
+    },
+    {
+     "p": "El nivel del efecto Ritual que se va a alimentar no puede superar el doble de la puntuación de Poder del espíritu. Si le queda demasiado poco Poder, no puede alimentar ese efecto. Cualquier espíritu adecuado del dispositivo puede alimentar el efecto Ritual; los dispositivos potentes pueden tener varios espíritus atados en ellos."
+    },
+    {
+     "f": "Puntuación de Poder x 2 debe igualar o superar el nivel del Ritual"
+    },
+    {
+     "p": "Como el Poder del espíritu debe superar el efecto alimentado, el Poder menguante del espíritu acabará por fallar, y quedará un dispositivo con un espíritu atado permanentemente incapaz de actuar sobre él. Si en el dispositivo se habían investido otros efectos Rituales menores, el espíritu debilitado puede ser capaz de alimentar unos efectos y no otros."
+    },
+    {
+     "p": "Ejemplo: el Báculo de curación de Medica tiene Rituales de curación Momentáneos para Sanar una herida media (CrCo 25) y Sanar una herida incapacitante (CrCo 35). El báculo tiene atado un espíritu de Poder 27: sanar una herida media drena 5 Puntos de Poder, mientras que sanar una herida incapacitante drena 7 Puntos de Poder. Tras una batalla, Medica se ve obligada a sanar a dos compañeros en estado crítico, gastando 14 de Poder: el espíritu tiene ahora una puntuación de Poder de 13. El espíritu ya no puede alimentar el Ritual de nivel 35, pero todavía puede alimentar un uso de Sanar una herida media, que drenará 5 de Poder y lo dejará en puntuación de Poder 8, momento en que no podrá alimentar ninguno de los dos Rituales."
+    },
+    {
+     "p": "Si se rompe el dispositivo (o se desencanta el encantamiento de atadura), los espíritus atados en él quedan libres. Los espíritus liberados suelen estar furiosos, tanto por su confinamiento como por el tormento de que les drenaran el Poder. Si un magus aprovecha los espacios de encantamiento ilimitados de un talismán y luego llegara a romper su talismán, todos los espíritus atados en el dispositivo se liberan a la vez, y más vale que quien lo haya roto tenga cuidado."
+    },
+    {
+     "p": "Para contener a los espíritus, el magus infunde además uno o varios encantamientos de Prisión potenciadora del espíritu menguante y después obliga a un espíritu a entrar en cada Prisión Potenciadora. Puede usarse cualquier hechizo de mando sobre espíritus, o engañar al espíritu para que entre (ver Atadura de hechizos en el Capítulo 4). El espíritu debe ser un espíritu incorpóreo (por ejemplo, un magus no puede atar a una bestia mágica viva, aunque sí a un fantasma). La mayoría de los magi deben localizar un espíritu con Poder Mágico, a menos que tengan una Virtud como Magia Feérica que les permita atar efectos a espíritus de otro reino."
+    },
+    {
+     "caja": "Espíritus adecuados para la magia de un magus",
+     "p": [
+      "En general, si un magus pretende forjar un vínculo estrecho con un espíritu, o extraer de él alguna ventaja especial, el reino del espíritu debe coincidir de algún modo con la magia del magus. Son vínculos estrechos tomar un espíritu como familiar; son ventajas especiales drenar Poder para alimentar Magia Ritual.",
+      "Para la mayoría de los magi esto requiere un espíritu del reino mágico, aunque los magi con Magia Feérica también pueden usar espíritus feéricos. Quienes sucumben a la vil causa del diabolismo pueden atar espíritus Infernales. Quizá los magi que tengan vínculos con lo Divino puedan forjar vínculos con un espíritu Divino (ver Reinos de poder: lo Divino), aunque puede que se acobarden ante la idea de drenar Poder de un ser Divino."
+     ]
+    },
+    {
+     "p": "Prisión potenciadora del espíritu menguante es un encantamiento general Mistérico especial que a la vez atrapa a un espíritu y drena su puntuación de Poder para alimentar efectos Rituales en el mismo dispositivo. El nivel del encantamiento debe igualar o superar el doble de la puntuación de Poder de cualquier espíritu que se vaya a atar en él, y el encantamiento requiere como requisitos de Forma las Formas de todos los efectos Rituales que deba alimentar. Es posible encantar una Prisión que solo pueda alimentar algunos de los efectos Rituales de un dispositivo y tener otras Prisiones que alimenten los demás Rituales."
+    },
+    {
+     "p": "Una vez atado a una Prisión Potenciadora, el espíritu queda atrapado mientras perdure el encantamiento, aunque su Poder caiga por debajo de un nivel útil. El espíritu puede destruirse con hechizos de Perdo Vim, pero ni siquiera esto «vacía» la Prisión Potenciadora para reutilizarla."
+    },
+    {
+     "p": "El espíritu está limitado en lo que puede hacer: no puede resistirse a la Prisión Potenciadora, no puede usar su Poder para ningún fin salvo resistir los hechizos que se le lancen, y no puede abandonar la Prisión. Muchos espíritus pueden percibir el mundo que los rodea y quizá conversar con quienes pasan cerca e intentar negociar su libertad. El espíritu queda libre si se desencanta su Prisión Potenciadora o si el dispositivo se hace añicos."
+    },
+    {
+     "caja": "Prisión potenciadora del espíritu menguante",
+     "p": [
+      "Prisión potenciadora del espíritu menguante",
+      "Re(Mu)Vi(Formas), Gen, encantamiento Mistérico",
+      "Pen +0, usos al día según se encante",
+      "Alc: Pers, Dur: Mom, Obj: Ind. Este encantamiento Mistérico solo pueden infundirlo quienes posean la Virtud Empoderamiento Hermético. El encantamiento tiene como requisitos todas las Formas de los efectos que deba alimentar. El nivel base del encantamiento debe igualar o superar el doble del Poder del espíritu que se atará a él. Los usos al día limitan el número de veces al día que la Prisión Potenciadora puede alimentar otros efectos.",
+      "Una Prisión Potenciadora drena puntuación de Poder del espíritu atado y puede alimentar efectos Rituales del dispositivo siempre que la Prisión tenga como requisitos la Forma y todos los requisitos de Forma del efecto Ritual. Si un efecto Ritual usa una Forma que no se infundió como requisito en la Prisión Potenciadora, esa Prisión no puede alimentar dicho efecto Ritual.",
+      "Cuando se usa el efecto de la Prisión Potenciadora, la puntuación de Poder actual del espíritu atado debe igualar o superar el doble del nivel del efecto Ritual que se va a alimentar; de lo contrario, ambos efectos fallan y no se drena Poder.",
+      "(Efecto Mistérico de nivel General, basado en el doble del Poder del espíritu)",
+      "Ejemplo: Prisión potenciadora del espíritu menguante de Corpus y Mentem, Rego (Muto) Vim (Corpus, Mentem) 50, tres usos al día. El efecto base es de nivel 48, con +2 niveles por frecuencia del Efecto. Puede ordenarse a un espíritu con una puntuación de Poder no superior a 24 que entre en el dispositivo y quede atrapado en este encantamiento. A partir de entonces, el encantamiento puede drenar Poder del espíritu para alimentar efectos Rituales de Corpus, Mentem o Vim."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-familiar",
+   "n": "Familiar Espiritual",
+   "pags": "66-69",
+   "pdf": 66,
+   "bloques": [
+    {
+     "h": "Familiar Espiritual — Virtud Mistérica Menor"
+    },
+    {
+     "p": "Esta Virtud permite al magus aliarse con un fantasma u otro espíritu incorpóreo como familiar espiritual, con reglas similares a las que se usan para vincular un familiar animal. Un magus solo puede tener un familiar, sea animal o espíritu: no puede aliarse con un espíritu si ya tiene un familiar. Si tuvo un familiar y lo perdió, puede aliarse después con un espíritu como familiar espiritual."
+    },
+    {
+     "p": "El familiar espiritual se conoce también como genius umbrae (espíritu guardián en sombras) o (entre quienes conocen las tradiciones antiguas) con el nombre griego parhedros."
+    },
+    {
+     "p": "El Total de Laboratorio para vincular un familiar espiritual es el mismo que para un familiar animal: cualquier Técnica apropiada y cualquier Forma apropiada. Como con los familiares animales, una Técnica o Forma es apropiada si se corresponde con el espíritu que se desea como familiar espiritual. La Técnica de un espíritu coincide con la Técnica Hermética de sus mejores poderes. La Forma de los espíritus suele ser evidente, pues la mayoría tiene poderes con efectos similares a las Formas Herméticas: casi cualquier espíritu se corresponde con Vim; los fantasmas pueden corresponderse con Mentem o Imaginem, o incluso con Corpus; los elementales se corresponden con su Forma elemental; los espíritus de plantas y animales suelen estar ligados a cuerpos vivos, pero hay algunos incorpóreos que habitan quizá una arboleda sagrada."
+    },
+    {
+     "c": "Encontrar un espíritu adecuado"
+    },
+    {
+     "p": "La maga tiene que visitar lugares habitados por espíritus, pues, a diferencia de los animales, no suelen hallarse en los lugares de los hombres (la invocación, con la coacción que lleva aparejada, no es una buena forma de empezar una relación: la maga debe acudir al posible aliado y ofrecerse). A una maga que emprenda una Búsqueda para encontrar un familiar espiritual le convendría investigar sobre los espíritus y esos lugares antes de partir."
+    },
+    {
+     "p": "Una vez localizado un lugar adecuado y encontrado un espíritu, el siguiente paso de la maga es convencer al espíritu de que es una aliada bienvenida, no una rival ni una enemiga, y de que tiene algo que ofrecer. Los espíritus no inteligentes reaccionan como los animales candidatos a familiar, y suelen mostrarse favorables si están en sintonía con su magia. Es más difícil aliarse con espíritus inteligentes y dotados de libre albedrío, que pueden desear conservar su libertad (como puede ocurrir con una bestia inteligente y de voluntad libre): hay que negociar con ellos. Los espíritus elementales pueden acoger con agrado la libertad de moverse más allá del lugar que tienen asignado y resultar aliados bien dispuestos; los fantasmas de parientes difuntos suelen estar dispuestos a ayudar a sus descendientes."
+    },
+    {
+     "p": "Si la maga posee la Virtud Magia Feérica, puede aliarse con un espíritu feérico. En ese caso, el tipo de hada proporciona además una correspondencia: hadas de los bosques, del cielo, etc."
+    },
+    {
+     "p": "Una minoría ínfima de magi podría plantearse un demonio como familiar espiritual, pero como esto los aflige de inmediato con una mancha Infernal, es probable que otros lo noten. Para quienes se inclinan por lo Infernal, un pacto demoníaco suele ser un camino más seguro hacia el poder (y ambos caminos llevan a la condenación). Los demonios pueden corresponderse con cualquier Técnica o Forma. El infernalismo y su reino se tratarán en un futuro suplemento de Ars Magica."
+    },
+    {
+     "p": "Algunos magi afirman haberse aliado con espíritus angélicos. Si de verdad son a la vez piadosos e impíos por haber atado así a uno de los siervos de Dios, o si son necios engañados por ángeles caídos, no es seguro, ni se trata en este libro."
+    },
+    {
+     "p": "Con el tiempo, la maga debería poder encontrar un espíritu cuya naturaleza (Técnica y Forma) se corresponda con sus mejores Artes, y un espíritu así estará automáticamente en sintonía con su magia."
+    },
+    {
+     "c": "Vincular al aliado como familiar espiritual"
+    },
+    {
+     "p": "El espíritu debe acompañar al magus de vuelta al laboratorio y necesitará una ficha de la Égida, que puede llevar el magus, y una invitación a entrar. Este debe confiar en su aliado; no obstante, quizá tenga que persuadir a sus sodales de la alianza."
+    },
+    {
+     "p": "Las reglas siguientes son similares a las del vínculo con un familiar (animal), que pueden encontrarse en ArM5, página 104."
+    },
+    {
+     "p": "El magus determina ahora el total de laboratorio para vincular al familiar espiritual:"
+    },
+    {
+     "f": "Cualquier Técnica + cualquier Forma + Inteligencia + Teoría Mágica + Modificador de Aura"
+    },
+    {
+     "p": "El modificador de aura es el peor entre el del magus y el del espíritu. El nivel de vínculo del familiar espiritual es:"
+    },
+    {
+     "f": "Poder del espíritu + 25"
+    },
+    {
+     "p": "Los espíritus no tienen Tamaño. El coste del vínculo del familiar espiritual es:"
+    },
+    {
+     "f": "1 peón de vis por cada 5 niveles o fracción, que debe coincidir con la Técnica o la Forma"
+    },
+    {
+     "c": "Los tres cordones"
+    },
+    {
+     "p": "Los tres cordones se forman con las mismas reglas que para los familiares animales (ArM5, página 104), aunque los magi Herméticos que usan magia de espíritus dan nombres distintos a los tres cordones del familiar espiritual, pues tienen poderes adicionales:"
+    },
+    {
+     "l": [
+      "El Cordón de Hermes corresponde al cordón de oro, pero además se suma a las tiradas en las que intervenga Sabiduría Enigmática (aunque el magus carezca de Sabiduría Enigmática).",
+      "El Cordón de Isis corresponde al cordón de plata, pero además se suma a los Totales de Laboratorio y a la Puntuación de Lanzamiento en los que intervengan espíritus.",
+      "El Cordón de Hécate corresponde al cordón de bronce, pero además el magus puede aplicar su puntuación del Cordón de Hécate a cualquier tirada de Vitalidad (incluidas las de Fatiga) si su familiar espiritual gasta 1 punto de Poder. Las bonificaciones son acumulativas, así que gastando 3 puntos de Poder obtiene una bonificación de (puntuación de Hécate) x 3. Pueden gastarse hasta 5 puntos de Poder en una tirada. Del mismo modo, puede dar a su familiar espiritual un número de Puntos de Poder Temporales igual a su puntuación de vínculo gastando 1 nivel de Fatiga (una vez gastados, los Puntos de Poder Temporales no se regeneran de forma natural). Los puntos de Poder obtenidos así que queden sin usar desaparecen cuando él recupera el nivel de Fatiga gastado."
+     ]
+    },
+    {
+     "c": "El familiar espiritual vinculado"
+    },
+    {
+     "caja": "Alcanzar la inmortalidad con un familiar espiritual",
+     "p": [
+      "Los Misterios de otras partes de este libro muestran cómo, con gran esfuerzo, un magus puede convertirse en un ser inmortal de magia. Normalmente el magus se arriesga a perder a su familiar en esta transformación a menos que incluya vis en bruto adicional en sus ritos finales. Sin embargo, un familiar espiritual ya es un ser inmortal y acompañará a su magus a través de la transformación sin más esfuerzo."
+     ]
+    },
+    {
+     "p": "Como con un familiar, el magus y el familiar espiritual obtienen ambos la Virtud Menor Amigo verdadero, referida a la otra mitad de la pareja, y el Rasgo de Personalidad Leal (compañero) +3. El magus y el familiar espiritual están vinculados mágicamente: cada uno sirve de Conexión Arcana con el otro, y ninguno necesita vencer la Resistencia Mágica del otro. El espíritu usa lo mejor entre su Resistencia Mágica o la resistencia de Forma del magus, pero ninguna se acumula con la Parma Magica; como alternativa, el magus puede optar por usar la Resistencia Mágica del familiar espiritual, pero esta no se acumula con la Parma Magica. El familiar espiritual obtiene una puntuación igual a la del magus en cualquier idioma que este conozca (salvo que el espíritu ya conociera mejor el idioma), y puede entender cualquier idioma que entienda su aliado. No puede aprender magia Hermética, aunque puede aprender Teoría Mágica y ayudar en el laboratorio si tiene ayuda mágica o poderes que le permitan manipular objetos en el laboratorio."
+    },
+    {
+     "caja": "Ejemplos de poderes",
+     "p": [
+      "Comunicación mental",
+      "Como en el ejemplo de ArM5.",
+      "Sentidos compartidos",
+      "Como en el ejemplo de ArM5.",
+      "Localización",
+      "Como en el ejemplo de ArM5, salvo que es Intellego Mentem para encontrar al familiar espiritual (el magus puede sustituirla por otra Forma si es apropiada para el espíritu).",
+      "Habla",
+      "Permitir al espíritu emitir sonidos audibles requiere Creo Imaginem, nivel base 1 + 2 magnitudes para hacer sonidos claros según se le indique, +1 por Toque. La duración tiene que ser Concentración, con el vínculo manteniendo la concentración, para un nivel final de 10. La maga tiene que mantener la capacidad al amanecer y al anochecer, pero puede reactivarla una vez al día si se le olvida.",
+      "Fantasma",
+      "Hacer visible a un espíritu es Muto Mentem (requisito de Imaginem), nivel base 15, +1 por Toque. La duración tiene que ser Concentración, con el vínculo manteniendo la concentración. Como es útil terminar el efecto y volver a ser invisible, merece la pena aumentar los usos al día: 24 usos al día suman 5 niveles, para un nivel final de 35.",
+      "Aparición",
+      "Permitir que el familiar espiritual se manifieste de diversas formas requiere Creo Imaginem. El propio familiar espiritual se ve afectado, así que no puede usar una Aparición visual al mismo tiempo que un poder de Fantasma. Elige un nivel base según el número de sentidos y la complejidad de la apariencia, y según la imagen se mueva o no. Un poder de Aparición sencillo con las guías básicas proporciona una única categoría estrecha («un caballo», «un hombre», «un peñasco», como en los ejemplos de hechizos de Imaginem de ArM5). Sumando 1 o 2 magnitudes al nivel base, la maga gana cierto grado de flexibilidad en cuanto a la imagen de la aparición. Resulta útil la duración Concentración con el vínculo manteniendo la concentración, así como cierto número de usos al día. (+1 magnitud, +5 niveles por mantener la concentración, +5 niveles por 24 usos al día)",
+      "Algunos ejemplos:",
+      "Objeto ilusorio: base 1 (simple, estático), +1 por flexibilidad para abarcar cualquier enser doméstico: nivel 13 para 24 usos al día.",
+      "Escalofrío ilusorio: base 2 (simple, se mueve con el espíritu), hace que cualquiera que esté dentro del volumen del tamaño de un hombre que ocupa el espíritu sienta un «escalofrío»: nivel 13 para 24 usos al día. (El poder no baja realmente la temperatura).",
+      "Corporeidad",
+      "Hacer sólido a un espíritu es Muto Mentem con un requisito de Forma. Suele ser Corpus, pero puede ser Animal o Herbam para los espíritus de la naturaleza. Los espíritus elementales pueden aparecer como una porción de su Elemento propio, o con una forma humana o animal apropiada. El efecto del vínculo es entonces: MuMe(Forma) nivel 25, +1 por Toque. La duración tiene que ser Concentración, con el vínculo manteniendo la concentración. Como es útil terminar el efecto y volver a ser incorpóreo, merece la pena aumentar los usos al día: 24 usos al día suman 5 niveles, para un nivel final de 45. Muchos espíritus valoran este poder y pueden tener de entrada una predisposición favorable hacia una maga que prometa encantarles este poder.",
+      "Incorporeidad",
+      "Permitir al magus adoptar una forma fantasmal requiere Muto Corpus con un requisito de Auram: nivel 30, +1 por Toque. La duración tiene que ser Concentración, con el vínculo manteniendo la concentración. Como es útil terminar el efecto y volver a ser corpóreo, merece la pena aumentar los usos al día: 24 usos al día suman 5 niveles, para un nivel final de 50."
+     ]
+    },
+    {
+     "p": "El espíritu conserva los poderes que tuviera antes del vínculo."
+    },
+    {
+     "p": "Debes determinar las características del espíritu: tiene las tres Características de Inteligencia, Percepción y Comunicación. Si el espíritu no era inteligente antes del ritual de vínculo, el vínculo lo vuelve inteligente."
+    },
+    {
+     "p": "En términos de juego, puedes determinar sus tres Características como si fuera un personaje, usando la escala piramidal para comprar puntuaciones positivas y negativas. Tienes (Poder/5) puntos de pirámide para empezar, en lugar de los 7 puntos de un personaje normal."
+    },
+    {
+     "p": "El vínculo inicial concede al magus el poder de entender el habla silenciosa de su familiar, pero el familiar depende de las palabras que el magus pronuncia. La comunicación silenciosa por parte del magus y dar al espíritu la capacidad de hablar con otros requieren potenciar el vínculo con efectos mágicos. Quienes pueden entender el habla silenciosa de los espíritus (como quienes tienen Segunda visión) pueden «oír de pasada» el habla silenciosa básica de este espíritu; los efectos de vínculo encantados permiten al espíritu poner palabras directamente en la mente del magus sin que nadie más las oiga."
+    },
+    {
+     "c": "Potenciar el vínculo"
+    },
+    {
+     "p": "Las reglas normales de los familiares se aplican directamente a la potenciación del vínculo con un familiar espiritual, incluido el límite de que los poderes del vínculo deben tener como objetivo al magus, al familiar espiritual o a ambos."
+    },
+    {
+     "caja": "Empoderamiento Hermético e Inscribir el Alma",
+     "p": [
+      "El Misterio del Empoderamiento Hermético permite encantar espíritus dentro de un dispositivo mágico (incluido un talismán), y que el dispositivo tenga y active efectos de Magia Ritual. Es posible combinar el Empoderamiento Hermético con esta Virtud: infundir el encantamiento Mistérico de Prisión Potenciadora y atar un espíritu en el cuerpo o el espíritu de una maga es algo tan íntimo y antinatural que inflige un Punto de Informidad; activar un efecto Ritual es lo bastante poderoso como para infligir también un Punto de Informidad."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-alma",
+   "n": "Inscribir el Alma",
+   "pags": "69-70",
+   "pdf": 69,
+   "bloques": [
+    {
+     "h": "Inscribir el Alma — Virtud Mistérica Menor"
+    },
+    {
+     "p": "Inscribir el Alma es un título vanaglorioso para una capacidad que abarca solo el espíritu, pues el alma inmortal es de lo Divino y está más allá de toda influencia de la Magia: esto no es más que un talismán de espíritu."
+    },
+    {
+     "p": "Esta Virtud permite al magus encantar su espíritu o su cuerpo como talismán. Un magus solo puede tener un talismán en cada momento, así que cualquier talismán anterior debe ser destruido."
+    },
+    {
+     "p": "Los Cultos Mistéricos que enseñan Inscribir el Alma suelen hacer del Sacrificio del talismán anterior un Sacrificio Mayor para el Ritual de Iniciación. Si el magus no tenía antes un talismán, tiene que hacer uno para tener un Sacrificio que ofrecer."
+    },
+    {
+     "p": "El espíritu y el cuerpo del magus se abren inicialmente con 15 peones de vis (como si fueran «hueso y carne» y de Tamaño «enorme» en la tabla de Material y Tamaño), lo que requiere una puntuación de Teoría Mágica de 8. Las capacidades especiales del Misterio Verditius no se aplican a Inscribir el Alma, que tiene sus raíces en otros misterios antiguos."
+    },
+    {
+     "p": "El vis se consume durante el ritual de Iniciación, y la maga debe dedicar inmediatamente después una estación sin perturbaciones a completar la sintonización como talismán, o se pierden el vis y la apertura y hay que intentarlo de nuevo. Una vez sintonizado como talismán, la maga puede reabrir el encantamiento en otra estación e investir más vis para crear nuevos espacios de encantamiento, sin más límite que el tiempo disponible y el vis que pueda manipular cada estación."
+    },
+    {
+     "c": "Encantamiento y sintonizaciones mágicas"
+    },
+    {
+     "p": "El magus obtiene la habitual bonificación de talismán de +5 al Total de Laboratorio para los encantamientos de su talismán, por su estrecha conexión con este."
+    },
+    {
+     "p": "Además, su cuerpo y su espíritu cuentan para la expiración de efectos como si fueran a expirar en 70 años, los setenta años bíblicos (aunque, en realidad, no expirarán hasta que el magus muera, y a veces ni siquiera entonces). Por tanto, el excedente de encantamiento (Total de Laboratorio – nivel del efecto modificado) se duplica, según la tabla de ArM5, página 99."
+    },
+    {
+     "p": "Una de las funciones de un talismán es la sintonización de los efectos de Bonificación por Forma y Material para el lanzamiento de hechizos. Como con cualquier otro talismán, el magus puede usar Bonificaciones por Forma y Material, y puede usar cualquier objeto incorporado a su cuerpo. El cuerpo y el espíritu humanos solo admiten un número limitado de efectos, derivados directamente de su propia forma y sustancia; por ejemplo: hueso humano, cráneo humano (como figuran en ArM5, página 110)."
+    },
+    {
+     "p": "Los magi rara vez se conforman con una gama tan restringida, así que han ideado medios para incorporar otros elementos a sus cuerpos."
+    },
+    {
+     "c": "Encantamientos del espíritu y del cuerpo"
+    },
+    {
+     "p": "Normalmente no hay diferencia entre encantar el espíritu o el cuerpo: un encantamiento de cualquiera de los dos afecta al otro, igual que los encantamientos compartidos con un familiar."
+    },
+    {
+     "p": "Si la diferencia importa, da por hecho que el encantamiento es del espíritu, a menos que el magus use Bonificaciones por Forma y Material derivadas de su cuerpo físico. Si el magus usa Fusión con la sustancia, este es también un encantamiento del cuerpo."
+    },
+    {
+     "p": "La diferencia entre encantar el cuerpo y el espíritu sí importa para los rituales especiales del Misterio del Fantasma Viviente, detallados más abajo. Los magi que planeen convertirse en un Fantasma Viviente deben evitar encantar su cuerpo y permanecer puros y solo de espíritu."
+    },
+    {
+     "c": "Fusión con la sustancia"
+    },
+    {
+     "p": "Es un efecto de encantamiento que permite al magus tomar un objeto pequeño e incrustarlo en su carne para incorporarlo a su sustancia. Ese objeto puede sintonizarse después para obtener bonificaciones de talismán. No todos los objetos pueden incorporarse de forma verosímil, pero sí los cristales, los objetos pequeños y algunas partes de animales. Algunas sustancias son además tóxicas, y el magus no puede usar magia para domar la sustancia sin que pierda su eficacia; puede alterarse a sí mismo, aunque eso lleva a una informidad a largo plazo. (La Fusión con la sustancia es similar a la Virtud Gran Talismán; ver Capítulo 10: El Gran Talismán)."
+    },
+    {
+     "p": "Deformar el cuerpo incorporando sustancias ajenas inflige siempre un Punto de Informidad al magus. El método empleado es:"
+    },
+    {
+     "l": [
+      "Determina la bonificación más alta que ofrece el objeto; por ejemplo, un zafiro tiene tres bonificaciones: +2, +2 y +3; una lengua de serpiente tiene una bonificación de +6 y otra de +3.",
+      "Suma la bonificación más alta y la mitad de la suma de las demás bonificaciones, y multiplica por 5 para obtener un nivel de efecto. (El zafiro es 5 x (3+(2+2)/2) = 25; la lengua de serpiente es 5 x (6+3/2) = 40; redondea hacia arriba al dividir entre 2 y después multiplica por 5.",
+      "El magus debe encantar un efecto de Rego Vim con requisitos de Muto, Corpus y (Forma del objeto), del nivel calculado arriba.",
+      "Si el nivel del efecto es de 30 o superior (un efecto de «gran poder»), quien lanza sufre un segundo Punto de Informidad aparte. No puede anular esta penalización «diseñando el efecto para sí mismo», pues el efecto es para el objeto incorporado. Una vez incorporado el objeto a su cuerpo, puede sintonizar cualquiera de sus bonificaciones. Puede sintonizar una bonificación en la primera estación de la incorporación. La Fusión con la sustancia liga el encantamiento a su Cuerpo además de a su espíritu."
+     ]
+    },
+    {
+     "c": "Conexión del talismán"
+    },
+    {
+     "p": "Aunque los beneficios normales de estar conectado a Alcance: Personal y mediante una Conexión Arcana, y de compartir la Resistencia Mágica, puedan parecer irrelevantes tratándose del cuerpo y el espíritu, existe un beneficio similar: si el espíritu del magus abandona su cuerpo por algún medio, cuerpo y espíritu siguen conectados como a Alcance Personal, y ambos comparten toda la resistencia mágica del magus."
+    },
+    {
+     "p": "La Resistencia Mágica del cuerpo y el espíritu separados varía, pero por lo común la magia activa y la resistencia activa (Parma Magica) se marchan con el espíritu, y el cuerpo queda protegido solo por las puntuaciones de Forma."
+    },
+    {
+     "p": "El cuerpo y el espíritu siguen siendo además Conexiones Arcanas el uno del otro mientras están separados. El enlace con el espíritu del magus, una vez establecido, no puede cortarse por ningún medio conocido, salvo por la muerte o el Crepúsculo Final. Los encantamientos de su espíritu solo pueden eliminarse con Magia Ritual de Desencantamiento; los encantamientos de su Cuerpo se destruyen también si el cuerpo es destruido físicamente. La eliminación o destrucción de los efectos atados a su talismán puede acabar en Crepúsculo, locura o muerte."
+    },
+    {
+     "caja": "El Gran Talismán o Consumar Talismán",
+     "p": [
+      "El magus no se beneficia de la Virtud Menor Gran Talismán (Capítulo 10), pues la Fusión con la sustancia ya le permite maltratar su cuerpo de este modo. Sí se beneficia de la Virtud Mayor Consumar Talismán, y puede entonces infundir en sí mismo efectos de Muto Vim y Nombres de Poder.",
+      "Si un magus desea Iniciarse en Consumar Talismán, no necesita Gran Talismán como requisito previo si posee Inscribir el Alma. Consumar Talismán no sustituye a Inscribir el Alma como sustituye a Gran Talismán; el Iniciado no obtiene ninguna bonificación de Ordalía por tener Inscribir el Alma.",
+      "El magus puede aceptar la Ordalía obligatoria de Circunstancia Perjudicial, pero en la práctica no tiene que preocuparse por la pérdida de su talismán."
+     ]
+    },
+    {
+     "caja": "La Alquimia Vulgar y la Fusión con la sustancia",
+     "p": [
+      "La Alquimia Vulgar (ver Capítulo 5: Alquimia Hermética, Alquimia Vulgar) permite al magus descubrir nuevos objetos de Forma y Material. Sin embargo, cuando se descubren, solo se aplican a los encantamientos de Alquimia Vulgar de dispositivos con cargas y dispositivos encantados menores. Usar un objeto así en la Fusión con la sustancia requiere que el magus siga experimentando hasta haber incorporado por completo el nuevo objeto a la teoría Hermética. (Es decir, cuando pueda escribir un tractatus sobre el objeto de bonificación, según las reglas de la Alquimia Vulgar)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-fantasma",
+   "n": "El fantasma viviente",
+   "pags": "70-74",
+   "pdf": 70,
+   "bloques": [
+    {
+     "h": "Fantasma Viviente — Virtud Mistérica Hermética Mayor"
+    },
+    {
+     "p": "Este rito terrible y misterioso enseña el secreto de atar el espíritu de un magus que lo consiente a una zona (la Guarida) antes de su muerte, y después asesinarlo ritualmente para que pueda convertirse en un fantasma con voluntad propia. El suicidio es, por supuesto, pecado mortal, y este rito ha sido suprimido y muchos magi cuerdos lo contemplan con horror."
+    },
+    {
+     "p": "A diferencia de muchos fantasmas auténticos, el Fantasma Viviente conserva la consciencia, las habilidades y la capacidad de aprender; sin embargo, algunos rasgos de personalidad se modifican o se eliminan por la falta de un cuerpo (ver Los fantasmas en Ars Magica, en este capítulo)."
+    },
+    {
+     "p": "Ten en cuenta además que la protección que el Código de Hermes brinda a cada uno termina nominalmente con la muerte; aunque puede conservar la simpatía y la amistad de sus sodales, todo rango Hermético y toda protección legal se pierden de inmediato. No obstante, los Fantasmas Vivientes son muy raros, y la cuestión nunca se ha planteado ante el Tribunal."
+    },
+    {
+     "p": "La atadura y el asesinato ritual son una forma de Ordalía Mistérica, descubierta como parte de la Virtud Iniciada Fantasma Viviente. La transformación requiere una larga preparación, expresada en términos de juego por la invención y el lanzamiento de hechizos Mistéricos de Magia Ritual."
+    },
+    {
+     "c": "Prepararse para la transformación"
+    },
+    {
+     "p": "El magus debe inventar versiones de los hechizos Mistéricos Atar al Fantasma Viviente y Transformación del Fantasma Viviente. Los rituales se describen en términos de hechizos Herméticos, pero es solo para describir el proceso de trabajar en el laboratorio para prepararlos; en realidad son preparativos que llevan mucho tiempo para la inminente Ordalía de la muerte. Cada magus necesita sus propias versiones únicas de estos hechizos, y solo los magi Iniciados en el Misterio del Fantasma Viviente pueden inventarlos o lanzarlos."
+    },
+    {
+     "c": "Atar al Fantasma Viviente"
+    },
+    {
+     "p": "Cr(Pe/Re)Me(Co) (30 + Tamaño de la zona)"
+    },
+    {
+     "p": "Alc: Pers, Dur: Especial, Obj: varía, Ritual Mistérico. El Ritual de Atar al Fantasma Viviente del magus define su Guarida, la zona a la que queda atado su fantasma, que proporciona un lugar seguro dentro del cual el fantasma es inmune a la llamada de la muerte. Es la culminación del Misterio, en la que el magus muere y su cuerpo se deshace sin dejar ni siquiera polvo: no debe quedar nada que ligue al magus a la vida, solo su Guarida."
+    },
+    {
+     "p": "El magus debe aumentar el objetivo de diseño del hechizo a uno de los Objetivos de zona: Círculo, Sala, Estructura o Límite, y puede aumentar el Tamaño por encima del Tamaño básico. (El Objetivo de Círculo parece ofrecer un nivel de diseño fácil, pero es muy arriesgado por el número de tiradas necesarias para trazar correctamente un círculo (ver ArM5, página 112: Anillo) y por la facilidad con que puede romperse el círculo trazado. El Límite es el Objetivo preferido)."
+    },
+    {
+     "p": "Anota el número de niveles usados para aumentar el tamaño del objetivo, pues se usa en el diseño de Transformación del Fantasma Viviente."
+    },
+    {
+     "p": "(Base 30, + magnitudes para aumentar la zona respecto a Individuo)"
+    },
+    {
+     "p": "Ejemplo: Graculus se está preparando para convertirse en un Fantasma Viviente y elige una Guarida generosa, una zona de unos 1000 pasos de anchura (Límite +2 magnitudes). Su Ritual de Atar al Fantasma Viviente será de nivel 60 (base 30 +30 para aumentar el Tamaño). La Guarida incluye su laboratorio y la torre en la que ha vivido y trabajado, y el terreno que la rodea, delimitado por un muro bajo que los grogs construyen siguiendo sus instrucciones."
+    },
+    {
+     "c": "Transformación del Fantasma Viviente"
+    },
+    {
+     "p": "(Te)(Fo) Gen Alc: Pers, Dur: Especial, Obj: Ind, Ritual Mistérico. Es una transformación única, específica de cada magus. El hechizo usa sus mejores Artes y define su poder como fantasma. Hay un límite de transformación a la puntuación de Poder que puede alcanzar, igual a su mejor combinación de Técnica y Forma, incluidas las Artes Pujantes y cualquier Afinidad Mágica aplicable; p. ej., autotransformación, muerte, o fantasmas y cadáveres."
+    },
+    {
+     "f": "Límite de transformación = mejor combinación de Técnica y Forma"
+    },
+    {
+     "p": "El magus también debe incluir en el diseño del hechizo los niveles correspondientes al tamaño de la Guarida de su Ritual de Atar al Fantasma Viviente"
+    },
+    {
+     "c": "Niveles de Tamaño = niveles añadidos para aumentar"
+    },
+    {
+     "p": "el Objetivo de Atar al Fantasma Viviente"
+    },
+    {
+     "p": "Ejemplo: la mejor combinación de Graculus es Rego (28) Mentem (26). Tiene una Afinidad Mágica Mayor en Nigromancia (fantasmas y cadáveres), así que su límite máximo de transformación es 28+(2 x 26), es decir, 80."
+    },
+    {
+     "p": "Eligió como Guarida una zona de 1000 pasos (Límite +2 magnitudes), lo que aumenta Atar al Fantasma Viviente en 30 niveles. Debe dedicar 30 niveles de su límite de transformación a igualar el tamaño de la Guarida."
+    },
+    {
+     "p": "El nivel base del Ritual (antes de los añadidos por Tamaño) determina la puntuación de Poder del Fantasma Viviente tras la transformación, pero la puntuación de Poder no puede superar su límite de transformación. Además, el nivel final del Ritual debe ser al menos igual al límite de transformación."
+    },
+    {
+     "f": "Puntuación de Poder = nivel del hechizo Ritual – niveles de Tamaño"
+    },
+    {
+     "p": "La puntuación de Poder está limitada por el límite de transformación. El nivel del hechizo Ritual debe igualar o superar el límite de transformación."
+    },
+    {
+     "p": "Ejemplo: el límite de transformación de Graculus es 80, así que el nivel final del hechizo debe ser al menos 80: planea un hechizo exactamente de ese nivel. (Su límite último es el que pueda idear con su Total de Laboratorio). Su Guarida requiere 30 niveles, así que su puntuación de Poder será (80 – 30) = 50."
+    },
+    {
+     "p": "Su ritual es, por tanto, El Fantasma Viviente, Rego Mentem 80, Pers, Mom, Límite +2, y le proporciona un Poder de 50. Puede esperar una existencia inmortal como espíritu extraordinariamente poderoso. Sin la Afinidad Mágica, habría estado mucho más limitado y obligado a sacrificar Poder a cambio del tamaño de la Guarida."
+    },
+    {
+     "c": "Un Fantasma Viviente"
+    },
+    {
+     "p": "Para invocar la transformación, el magus lanza Transformación del Fantasma Viviente para preparar al espíritu para aceptar una puntuación de Poder, y después Atar al Fantasma Viviente, que destruye el cuerpo y ata el espíritu a la Guarida."
+    },
+    {
+     "p": "El magus solo tiene una oportunidad de realizar esta Ordalía, pues muere sea cual sea el resultado. Si tiene éxito, obtiene Poder Mágico y se convierte en un fantasma: un espíritu inmortal que no envejece. (Ver Apéndice A: Magi inmortales para las descripciones y las reglas de los inmortales y de los magi inmortales)."
+    },
+    {
+     "p": "Convertirse en un Fantasma Viviente transforma el espíritu del magus en algo más poderoso y flexible que el fantasma de una persona muerta. Los Fantasmas Vivientes, como indica su nombre, son parecidos a los espíritus libres que vagan por Europa Mítica: son plenamente conscientes de sí mismos y de su situación, conservan toda la memoria y forman recuerdos nuevos con normalidad, y pueden aprender y cambiar (aunque su naturaleza inmortal lo dificulta). Un Fantasma Viviente no tiene ni más ni menos razones para seguir existiendo que un ser vivo, y no puede dársele descanso simplemente completando una tarea, como a muchos fantasmas simples y muertos, pues ha elegido la inmortalidad por estos medios y conserva su voluntad y su propósito. Depende, sin embargo, de que se mantenga el enlace con su Guarida."
+    },
+    {
+     "p": "Como se detalla más abajo (Los fantasmas en Ars Magica), los fantasmas conservan todas sus características salvo la solidez. Son insustanciales para el mundo real, pero parecen sólidos a otros fantasmas y espíritus insustanciales."
+    },
+    {
+     "p": "El magus conserva un enlace con su talismán y puede seguir encantándolo y mejorándolo. Si usó Inscribir el Alma para encantar su espíritu, esos encantamientos continúan, y puede seguir encantando el espíritu directamente. De lo contrario, debe proteger y cuidar el talismán físico, y ocultarlo cuidadosamente dentro de la Guarida."
+    },
+    {
+     "c": "El aprendizaje y el espíritu inmortal"
+    },
+    {
+     "caja": "Los fantasmas en Ars Magica",
+     "p": [
+      "Lo que sigue apareció por primera vez en Calebais: The Broken Covenant, pero se repite aquí porque es importante definir bien a los fantasmas.",
+      "Muchos fantasmas son almas oscuras y siniestras que llevan existencias atormentadas en el mundo físico sin poder afectarlo de ninguna manera real. A menudo están confusos, a veces violentamente locos, y pueden odiar y temer a los vivos o complacerse en compartir su sufrimiento. Otros pueden ser de buen corazón y solo tratan de arreglar lo que su fallecimiento dejó mal, o se han convertido en fantasmas por haber vivido demasiado tiempo en un aura mágica. Los fantasmas son tan individuales como los seres vivos, y cada uno tiene su propia personalidad.",
+      "El aspecto de los fantasmas puede variar, desde parecer completamente sustanciales, tan reales que incluso son sólidos al tacto, hasta ser simplemente una bruma luminosa en el aire con un vago parecido a la forma humana. La mayoría de los fantasmas pueden volverse invisibles a voluntad, ocultos salvo para quienes poseen Segunda visión o capacidades similares, pero solo unos pocos pueden acercarse a un estado parecido a la solidez; la mayoría permanece translúcida y ondulante, como un reflejo en aguas profundas. A medida que gastan su Reserva de Poder, pierden además nitidez, y se desvanecen por completo cuando se agotan.",
+      "Aparte de asumir su naturaleza incorpórea, los fantasmas no pueden aprender ni cambiar; quedan atrapados en la mentalidad y las destrezas que tenían al morir. Quizá puedan enseñar a otros algo de lo que sabían, pero la distancia de la tumba, unida a la dificultad de mantener su existencia, hace que tiendan a olvidar con mucha facilidad lo que están haciendo. Los personajes que estudien con un fantasma deben empezar de nuevo cada día de estudio, presentándose otra vez en cada ocasión. Esto es frustrante para el personaje y para el fantasma, y debería dar más problemas de lo que merece la pena.",
+      "Muchos fantasmas no se dan cuenta de que están muertos y se niegan a creer a quienes les dicen que lo están. Solo los fantasmas que aceptan su naturaleza y se han acostumbrado a su forma incorpórea pueden atravesar muros sólidos, ignorar las penalizaciones por Fatiga o las heridas, o de cualquier modo comportarse como si no fueran seres humanos vivos que respiran. Para la mayoría de los fantasmas, el mundo físico es tan real como siempre, salvo que la gente parece gastarles bromas o no siempre los ve. Los fantasmas son sólidos unos para otros, por supuesto, e interactúan en todo como si fueran de carne y hueso. Para la mayoría de los fantasmas, el mundo físico es tan real como siempre, salvo que la gente parece gastarles bromas o no siempre los ve.",
+      "Los magi fantasmales también pueden lanzar hechizos, igual que en vida. Estos hechizos no son físicos y no pueden afectar al mundo físico, pero son ilusiones realistas. Un hechizo de Perdo Corpus puede causar un fogonazo de dolor, mientras que un hechizo de Creo Aquam puede provocar un intenso escalofrío cuando pasan aguas fantasmales a toda velocidad. No obstante, las magias de Imaginem, Mentem y Vim siguen afectando a los vivos con normalidad, como también algunos efectos de Animal (mentes animales) e Ignem (luz).",
+      "La mayoría de los fantasmas tiene algún tipo de poder mágico para afectar al mundo físico, aunque solo sea una actividad mundana acorde con sus deberes y deseos en vida. Los magi fantasmales suelen tener el poder de hacer «reales» sus hechizos, y afectan a los vivos como si sus hechizos se lanzaran en carne. Activar estos poderes suele costarles algo de su Poder, pero lo recuperan con el tiempo, y normalmente un día basta para devolverles todas sus fuerzas. Si pierden todos sus Puntos de Poder Temporales, o son heridos o muertos por magia u otros fantasmas, regresan al cabo de un día más o menos, tan enteros como antes, sin recuerdo alguno de lo ocurrido.",
+      "Destruir de forma permanente a un fantasma es extremadamente difícil. Sin embargo, todo fantasma tiene grilletes que lo atan a la vida. Cuando el fantasma se ocupa de las tareas que dejó sin terminar, o aborda las circunstancias, sean cuales sean, que le impiden pasar al más allá, se desvanece para siempre. Esto debería ser un acontecimiento muy raro, digno de algo más que una simple declaración; el narrador debe describir el proceso con detalle y retratar un suceso vívido. Un fantasma que abandona los confines del mundo mortal es un acontecimiento sobrecogedor. Trata esta escena con la reverencia que merece y hazla memorable.",
+      "Cuando pasan al más allá, los fantasmas pueden dejar tras de sí vis en bruto. Este vis es a menudo tan fantasmal como ellos y está ligado a un recuerdo de la aparición, aunque hay formas mágicas de recolectarlo. Un hechizo de Muto Mentem con un requisito físico puede volver sólidos temporalmente el objeto y el vis, y el vis cambiará con él. Rego Mentem puede transportar los objetos fantasmales, y Rego Vim puede trasvasar el vis a algún otro recipiente. Por último, aunque no puedan moverlo, los magi siempre pueden usar el vis fantasmal con solo tocarlo."
+     ]
+    },
+    {
+     "caja": "Peligros de convertirse en un Fantasma Viviente",
+     "p": [
+      "Si el magus encantó su cuerpo, los encantamientos se rompen cuando el cuerpo es destruido. Si tenía la Virtud Inscribir el Alma y se convirtió en su propio talismán, tuvo la opción de limitarse a encantar solo su espíritu. Si respetó esta restricción, no hay problema para convertirse en un Fantasma Viviente. Sin embargo, si sucumbió a la tentación de encantar su cuerpo como parte de su talismán, cuando destruya el cuerpo la parte física de su talismán se hace añicos y esos encantamientos y sintonizaciones íntimos se rompen; gana 1 Punto de Informidad por cada sintonización ligada al cuerpo o a un objeto que se rompa. Se trata de un único suceso de Informidad, así que debe comprobar si entra en Crepúsculo si gana 2 o más puntos.",
+      "Entrar en Crepúsculo durante el proceso de morir significa que el Momento de los rituales ya habrá expirado cuando salga, así que cuando (si es que) abandone el Crepúsculo, estará muerto pero sin atar, habiendo fallado el Ritual. Si evita entrar en Crepúsculo, las ataduras Rituales del Misterio transforman su espíritu al abandonar el cuerpo y se convierte en un Fantasma Viviente.",
+      "(Ver también Inscribir el Alma, antes en este capítulo)."
+     ]
+    },
+    {
+     "p": "Como espíritu inmortal que no envejece, el espíritu es ahora resistente al cambio, y por eso se resiste también a los intentos de estudiar y aprender. Como Fantasma Viviente de un magus, puede sortear este límite encantando su talismán como en el Apéndice A: Magi inmortales."
+    },
+    {
+     "c": "Los familiares y el Fantasma Viviente"
+    },
+    {
+     "p": "Si un magus tiene un familiar espiritual, este se queda con él automáticamente y no requiere vis adicional para ello, pues ya es un espíritu libre."
+    },
+    {
+     "p": "De lo contrario, su familiar afronta una elección cuando él escoge el camino de la muerte: puede permanecer en vida y perder al magus, o unirse a él en la muerte viviente compartiendo la ordalía Ritual, siempre que el magus gaste peones adicionales de vis en bruto iguales a la Puntuación de Vínculo con el Familiar/5 (redondeando hacia arriba). (El Misterio lo permite; ver también Apéndice A: Magi inmortales, Alcanzar la inmortalidad con un familiar)."
+    },
+    {
+     "c": "La Guarida"
+    },
+    {
+     "p": "Un Fantasma Viviente depende de que su Guarida siga existiendo; si la Guarida deja de existir, el espíritu queda desatado y pierde su integridad, se convierte en un fantasma normal y acaba por desvanecerse. Por eso es imprudente usar un objetivo de Círculo, a menos que quien lanza esté muy seguro de su permanencia: cualquier ruptura destruye su eficacia."
+    },
+    {
+     "p": "Una Sala o Estructura puede sufrir daños e incluso caer en ruinas, y aun así seguir siendo una Guarida; pero si se derriba y se despeja el solar, deja de existir. Por esta razón se ven tan a menudo fantasmas durante obras de reforma y sobre todo de demolición en edificios antiguos: cualquier cambio amenaza la continuidad de su existencia. Por eso tampoco se oye hablar de fantasmas que aparentemente «caminan por el aire» en los pisos superiores de edificios que ya no existen; cuando desaparece el edificio, desaparece el espíritu. Los fantasmas, sin embargo, a menudo ven el entorno como era en su época y muestran afición a cruzar puertas o asomarse a ventanas que después han sido tapiadas. A pesar de ello, son plenamente conscientes de los cambios; es solo que las viejas costumbres tardan en morir."
+    },
+    {
+     "p": "Un Límite es la elección de Objetivo más estable y duradera. Si el límite del lugar cambia, el lugar puede cambiar pero no deja de existir; puede desplazarse, contraerse, expandirse o incluso fundirse con otros lugares, pero en la mayoría de los casos hace falta una destrucción extrema para que una zona delimitada deje de existir. El fantasma suele seguir el nivel del suelo y el entorno del nuevo límite, aunque puede, por supuesto, atravesar insustancialmente los muros."
+    },
+    {
+     "c": "La magia y el Fantasma Viviente"
+    },
+    {
+     "p": "Una vez que el magus se convierte en un Fantasma Viviente, tiene una puntuación de Poder Mágico determinada por el hechizo Ritual. Puede gastar y recuperar puntos de Poder como un fantasma normal, entre otras cosas en:"
+    },
+    {
+     "l": [
+      "Cuerpo fantasmal, 0 puntos, constante, Mentem: un Fantasma Viviente es consciente de que es un fantasma, y puede volverse invisible a voluntad, atravesar muros, ignorar los ataques físicos y las penalizaciones por fatiga o heridas, y aprovechar de otros modos la forma de espíritu.",
+      "Magia fantasmal, 1 o más puntos, por Iniciativa, por hechizo: un Fantasma Viviente puede hacer que un hechizo que lance afecte al mundo físico gastando 1 punto de Poder Temporal por cada magnitud del efecto.",
+      "Vis fantasmal, 1 o más puntos (especial), por Iniciativa, por hechizo: el Fantasma Viviente puede gastar de forma permanente puntos de puntuación de Poder, y cada punto equivale a un peón de vis en bruto. Como fantasmas, siguen teniendo niveles de Fatiga aunque puedan ignorar las penalizaciones por Fatiga. El lanzamiento de hechizos y las Virtudes de lanzamiento pueden seguir requiriendo gasto de Fatiga e infligir Heridas, y los Fantasmas Vivientes pueden quedar inconscientes (lo que hace que el fantasma se desvanezca hasta recuperar la consciencia). Perder todos los puntos de Poder también hace que el fantasma se desvanezca temporalmente."
+     ]
+    },
+    {
+     "c": "Manipular el mundo como fantasma"
+    },
+    {
+     "p": "Los seres insustanciales no pueden manejar directamente objetos sustanciales, lo que dificulta el trabajo en el laboratorio y en otros lugares. Los magi que se preparan para convertirse en Fantasmas Vivientes suelen prepararse con hechizos y encantamientos que ayudan a un fantasma a afectar al mundo. Los fantasmas pueden usar magia como Rego Terram para mover objetos, o Rego Corpus para animar un cuerpo como vehículo del espíritu. Si el Fantasma Viviente usa un hechizo de Rego que permite controlar a voluntad un cuerpo, puede poseer el cuerpo y usar además sus sentidos mientras dure el hechizo."
+    },
+    {
+     "p": "También pueden preparar dispositivos encantados que funcionen con una orden mental (y que, por tanto, puedan activarse sin gastar Poder)."
+    },
+    {
+     "p": "El fantasma puede abandonar su Guarida si posee un cuerpo. Sin embargo, si el hechizo de posesión termina, o el fantasma es expulsado de otro modo del cuerpo estando fuera de la Guarida, «muere» y se convierte en un fantasma no viviente. A los extraños puede costarles distinguir un fantasma no viviente de un Fantasma Viviente, pero ahora él está fijado y ya no puede aprender, y tiene una personalidad rígida y cerrada. (Ver más arriba las descripciones de los fantasmas)."
+    },
+    {
+     "p": "El Fantasma Viviente puede trabajar en un laboratorio, siempre que pueda manipular objetos en él (mediante hechizos o dispositivos), y puede usar vis con normalidad si está en contacto con él. En particular, puede investir nuevos encantamientos en su talismán."
+    },
+    {
+     "p": "Algunos magi se contentan con ver pasar los años en su laboratorio, desalentando cualquier intervención del mundo exterior. A otros, el ansia de salir de su confinamiento se les hace irresistible y sucumben a la tentación de atar su espíritu a diversos cadáveres, y quizá hayan sido el origen de diversos relatos de monstruos «muertos vivientes»."
+    },
+    {
+     "p": "Se aconseja también a los magi que un exorcismo de la Iglesia sobre un cuerpo poseído puede ser terriblemente eficaz."
+    },
+    {
+     "c": "Reencantar el espíritu"
+    },
+    {
+     "p": "Gastar puntuación de Poder en lugar de vis es poderoso y útil, pero deja al fantasma con menos fuerza. Sin embargo, es posible restaurar (o incluso aumentar) la puntuación de Poder. Para ello, el Fantasma Viviente abre espacios adicionales en su talismán, pero los deja sin usar. Después vuelve a lanzar su hechizo Ritual de Transformación del Fantasma Viviente, y los espacios sin usar se consumen y se convierten en puntuación de Poder (con el tope del diseño del ritual de Transformación)."
+    },
+    {
+     "p": "Ejemplo: Graculus Defunctus se vio en un apuro y usó 15 puntos de puntuación de Poder como vis, con lo que su puntuación de Poder bajó de 50 a 35. Su Guarida es un Límite+2 magnitudes (1000 pasos de anchura), así que su Ritual de Transformación del Fantasma Viviente le proporciona una puntuación de Poder máxima de (nivel – 30) puntos. Por fortuna, preparó antes de morir un potente ritual de nivel 80, así que puede restaurar su Poder hasta un máximo de 50."
+    },
+    {
+     "p": "Tiene una reserva de vis en el laboratorio: dedica una estación y abre otros 12 espacios (12 peones de vis) en su talismán (su espíritu, pues tiene Inscribir el Alma), y después repite su ritual de Transformación del Fantasma Viviente, gastando otros 16 peones de vis. Su Poder se restaura a 35+12 = 47, todavía por debajo de su Poder máximo de 50. Los 12 espacios de su talismán deben anotarse como usados: ya no pueden infundirse con efectos (aunque Graculus todavía puede abrir más espacios)."
+    },
+    {
+     "p": "El magus también puede crear un ritual de Transformación del Fantasma Viviente mejorado, si logra idearlo y recordarlo, aunque costará un esfuerzo considerable conservar un Ritual tan potente con los métodos de atarlo a su talismán."
+    },
+    {
+     "p": "El magus puede entonces abrir más espacios y lanzar el Ritual mejorado para aumentar su puntuación de Poder por encima del nivel original. Su puntuación de Poder sigue estando limitada por su mejor combinación de Técnica y Forma."
+    },
+    {
+     "caja": "Poseer al anfitrión vivo",
+     "p": [
+      "ReCo 30 Alc: Toque, Dur: Luna, Obj: Ind. Permite a un fantasma entrar en un cuerpo y tomar el control completo de él. Mientras controla el cuerpo, el espíritu que posee puede usar los sentidos del cuerpo. El hechizo no controla la mente del cuerpo poseído ni da acceso a las destrezas o recuerdos del anfitrión, y si el espíritu que posee se distrae y deja de dirigir el cuerpo, la mente viva puede intentar controlarlo. El espíritu que posee puede usar magias de Mentem para leer los recuerdos del anfitrión.",
+      "Cuando el hechizo termina, el anfitrión recordará todo lo ocurrido, salvo que se usen magias de Perdo Mentem para borrar recuerdos.",
+      "Un hechizo muy similar, Poseer al anfitrión difunto, permite al magus fantasmal poseer un cadáver y animarlo. Se recomienda también Ensalmo contra la putrefacción, CrCo 10."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -3,6 +3,7 @@
    donde el libro no aclara algo (redondeos, qué tiradas son de estrés), se dice en la nota de la calculadora. */
 import { h } from '../base.js';
 import { calc, dec, linea } from './tradiciones.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
 const d10 = () => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % 10; };
@@ -72,6 +73,7 @@ function alumnosCatedral() {
       const ds = [];
       for (let i = 0; i < dados + v.sub; i++) ds.push(simple());
       const s = ds.reduce((a, b) => a + b, 0);
+      if (ds.length) anotaTirada({ n: 'Alumnos que acuden', tipo: 'simple', dados: ds, total: s });
       res.textContent = (ds.length ? 'Dados simples (' + ds.length + '): ' + ds.join(', ') + '. ' : 'No hay dados que tirar. ') + 'Acuden ' + s + ' alumnos.' + (s > tope ? ' Son más de los ' + tope + ' que puede enseñar: necesita un ayudante.' : ' Cabe en el tope de ' + tope + '.');
     } }, 'Tirar los dados simples');
     return { base: null, lineas: [linea('Dados simples al conseguir el puesto:', 'Presencia ' + v.pre + ' + Reputación ' + v.rep + ' = ' + dados + (dados < 1 ? ' (ninguno)' : '')),

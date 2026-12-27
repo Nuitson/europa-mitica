@@ -1,0 +1,1051 @@
+{
+ "fuente": "«The Mysteries, Revised Edition» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "d-adivinacion",
+   "n": "Adivinación y augurio",
+   "pags": "58-62",
+   "pdf": 58,
+   "bloques": [
+    {
+     "h": "Divination & Augury"
+    },
+    {
+     "p": "Augury and divination were known throughout the ancient world, and comprise possibly the most practiced magical tradition in Mythic Europe. In the 13th century, the most prestigious divinatory art was astrology, which had become ascendant in the Late Roman Empire and was certainly known to the Founders. The noble and royal courts are increasingly becoming breeding grounds for astrology and other divination, and some say this is because courtiers who have little real power can wield enormous influence over the magnate. John of Salisbury (1115-1180), in the Policraticus, complains about the various types of diviners common at court: augurs, astrologers, chiromancers, dream interpreters, and crystal-gazers. This role is strictly forbidden to Hermetic magi by the Code, and preparing a horoscope of a king or kingdom is usually viewed as a treasonable offense by the king in question."
+    },
+    {
+     "p": "Divination and augury are, as one would expect, a staple of 13th-century hedge magicians, and many forms are less exalted than in previous ages as astrology has come to be seen as preeminent. There is also a link with mystical names. The Leiden papyri contain a list of 37 substances and plants with their mystical names. In England, John of Mirfeld gives a series of techniques for prognosis using magical means, including one specimen of onomancy or divination through calculations based on names: “Take the name of the patient, the name of the messenger sent to summon the physician, and the name of the day upon which the messenger first came to you, join the numerical values of all their letters together, and if an even number result, the patient will not escape, if the number be odd, then he will recover.” Other divinatory practices including casting dice, and writing various talismans that would allow the user to see the thief who stole his property in his dreams."
+    },
+    {
+     "p": "Dream interpretation remains a very popular form of augury, but opinion as to its efficacy is mixed. Medieval writers were indirectly influenced by early critics of astrology and divination, such as Carneades (219-126 BC) and Cicero (106-43 BC). In his treatise On Divination, Cicero ridiculed the notion that the gods communicate messages in dreams, which were in fact merely confused and ambiguous recollections from waking life. Besides, if the gods wanted to communicate their truths to mortals they could find some better and more dignified way than to “flit about” people’s beds and “when they find someone snoring, throw at him dark and twisted visions” that he has to take next day to some interpreter. Furthermore, according to one penitential, that drew part of its material from the Synod of Ancyra, anyone celebrating auguries, omens from birds or dreams, or using other pagan forms of divination, including inviting the magicians who used such techniques, was, when he became a penitent, to be cast out if he was a member of the clergy, or, if he was a lay person, to do penance for five years."
+    },
+    {
+     "h": "Divination & Augury — Major Supernatural Virtue"
+    },
+    {
+     "p": "Hermetic Divination allows interpretation of signs and connections to answer questions in a manner inspired by the magus’s knowledge of Hermetic magic. The divination is inherently interpretive in nature and not predictive, and is subject to the Limit of Time, like the rest of Hermetic magic. Therefore, it is entirely possible to make judgments by divination about future actions like “Is the Quaesitor Remus intending to visit the covenant?” — the question addresses the future, but a success will only give information current to the Quaesitor’s motives at this time. If the answer is no, but later that day Remus discovers evidence pointing to a breach of the Code and decides to visit after all, the successful divination has become inaccurate."
+    },
+    {
+     "p": "Not wishing to publicly acknowledge the limitations of their oracular powers, some diviners prefer to couch their answers in deliberately vague or cryptic ways when explaining their knowledge to their sodales, while others are unabashedly direct “Remus is not currently planning to visit the covenant.” This liability of things to change given time has caused even great diviners problems, as their less knowledgeable fellows often accuse them of being misleading or wrong."
+    },
+    {
+     "p": "The Limit of Time, however, plays a vital role in the defense of augury against its critics, especially in the Church. One of the objections brought against oracles, diviners, soothsayers, and augurs is that by their actions they actually cause the future events that unfold. The foreknowledge of the events is believed by superstitious folks to cause those events, and it is widely feared that demons can mislead the diviner to bring about catastrophic results. Hermetic Divination, however, is carefully designed to avoid both the lures of the infernal and the abrogation of free will that lesser divinations may entail."
+    },
+    {
+     "c": "Hermetic Divination"
+    },
+    {
+     "p": "Hermetic Divination provides results equivalent to casting Hermetic Intellego spells of any Form. It is only available to Hermetic magi, as it requires the magus to have Hermetic Arts opened so as to model their divination. (There are other divinatory abilities available to hedge magic traditions.)"
+    },
+    {
+     "p": "It is more flexible than Formulaic Magic spells, but weaker; it is generally more powerful than Spontaneous Magic, but only within the Technique of Intellego. Divination covers all ten Forms by a single Ability but is hard to improve, whereas a magus choosing a few Forms can specialize and exceed the diviner. A magus choosing this method is turning his back on general Intellego magics and choosing to specialize in divination. He is likely to study divination fairly intensively, enchant ceremonial tools, and devise methods to gather arcane connections; the Ease Factors are calculated on this basis."
+    },
+    {
+     "c": "Method and Additional Methods"
+    },
+    {
+     "p": "You chooses your character’s method of divination when the Virtue is acquired: This is the manner in which she makes her divinatory interpretations. Particular methods give a bonus for certain types of question posed in Ceremonial Divination. (Some methods have other Virtues as prerequisites.)"
+    },
+    {
+     "p": "When a magus learns his first method of divination, the Initiation rites enable him to learn the Supernatural Ability Divination at level 1. Specialties: particular methods of divination, particular times of day for questions, particular types of target."
+    },
+    {
+     "p": "If he later Initiates additional methods as Minor Virtues, those Initiations grant no additional levels of Divination Ability, but do allow him to change his specialty if he wishes."
+    },
+    {
+     "p": "If he has access to further Initiations, he can acquire additional divination methods as Minor Virtues once he has the Major Virtue of Divination. Additional methods let him phrase questions in different ways and use different tools, and let him gain further bonuses in Ceremonial Divination."
+    },
+    {
+     "p": "Note: Astrology and Numerology as methods of divination are branches of this Supernatural Ability; Hermetic Astrology and Hermetic Mathematics are concerned with working influences into general Hermetic magic. (See Chapter 5: Hermetic Astrology and Chapter 11: Arithmetic Magic.)"
+    },
+    {
+     "p": "Hermetic Divination (Astrology) requires Planetary Magic as a prerequisite; Hermetic Divination (Numerology) requires Hermetic Numerology as a prerequisite; Hermetic Divination (Dream Interpretation) requires the Virtue Dream Interpreter (which is itself a variant of, and compatible with, Divination and Augury)."
+    },
+    {
+     "c": "Limitation"
+    },
+    {
+     "p": "Divination only answers questions; it cannot provide senses, or allow the maga to “speak with X.” This is represented by limiting the effects to those with Momentary duration (see ArM5, page 149: “a momentary spell can answer a single question, although the answer need not be brief.”)."
+    },
+    {
+     "p": "Hermetic Divination cannot simulate the effects of Ritual Magic."
+    },
+    {
+     "c": "Ease Factor"
+    },
+    {
+     "p": "Any question that can be posed as a non-Ritual Hermetic Intellego spell (of any Form), of any range and target (other than Sense targets), and of Momentary Duration can be attempted using Divination."
+    },
+    {
+     "p": "In Divination, an Arcane Connection held in the hand may be interpreted as if the diviner were Touching the target (rather than at Arcane Range)."
+    },
+    {
+     "p": "Divination may answer questions about Boundary Targets without the normal ritual requirement."
+    },
+    {
+     "p": "The Ease Factor for Hermetic Divination is the level of the equivalent Hermetic spell. The divination answers truly if the magus succeeds in a roll of:"
+    },
+    {
+     "f": "Stress Die + Characteristic + Divination + Aura + Bonuses vs. Ease Factor"
+    },
+    {
+     "p": "Bonuses are explained under Casual Divination and Ceremonial Divination."
+    },
+    {
+     "c": "Penetration"
+    },
+    {
+     "p": "The Penetration (if needed) of a divination is:"
+    },
+    {
+     "f": "Divination Total + Penetration Bonus – Ease Factor"
+    },
+    {
+     "p": "The rules on increasing Penetration Bonus on ArM5, page 84 apply as normal."
+    },
+    {
+     "c": "Divination in Practice"
+    },
+    {
+     "caja": "Example Divinations",
+     "p": [
+      "Did William steal my book?",
+      "This is an Intellego Mentem base 10 “discover the truth of a statement,” but as the information comes from William’s mind, the total would also have to beat his Magic Resistance, if any.",
+      "The question “Who stole my book?” would use the same base, but the Target would vary depending on the number of individuals to be investigated. A covenant with grogs and covenfolk would have an Ease Factor of 30 (+1 Touch, +2 Group, +1 Size). A modest medieval city is a Boundary Target, and has an Ease Factor of 35 (+1 Touch, +4 Boundary).",
+      "Is Thurydices the Redcap merely delayed, or has he been slain?",
+      "Overlooking the fact that using magic to answer questions about a fellow member of the Order is a breach of the Code, the question is really, “Is Thurydices still alive?” Since he is not present, the maga has no idea where he is, she requires an Arcane Connection to him. An Intellego Corpus level 4 allows her to “sense general information about a body.” The Ease Factor is therefore 5 (adding one magnitude for Touching the Arcane Connection).",
+      "Did I put out all the candles in my lab before setting out vis gathering?",
+      "This can be formulated either as a Group target (the candles) or a Room target (the laboratory). The guideline is level 1 “locate a fire.”",
+      "As a Casual Divination, standing on the threshold of the room before leaving, the Ease Factor is 4. If considering the matter en route to dinner, holding an Arcane Connection to the laboratory, the Ease Factor is also 4 (Base 1, +1 touching AC, +2 Room).",
+      "Will it rain during the Aegis ritual?",
+      "This is equivalent to the Formulaic spell Sailor’s Foretaste of the Morrow, Intellego Auram 20. The Ease Factor is 20.",
+      "Is Etienne lying to me?",
+      "The Ease Factor is 15 (Base 10, +1 Eye, or +1 touching an AC). Unlike the common spell Frosty Breath of the Spoken Lie, the question is momentary and the answer personal — no frosty breath emerges.",
+      "Is there a hidden regio in the covenant?",
+      "Detecting a Regio is straightforward, but given the uncertainty as to location, a Boundary target seems best. The Ease Factor is 20 (Base 3, +1 Touch, +4 Boundary). This reveals the presence and rough shape of the boundary.",
+      "Is there a vis source on that mountain?",
+      "Ease Factor is 20: Intellego Vim base 1 “detect the presence of vis,” +3 magnitudes for Sight range, +4 magnitudes for Boundary target.",
+      "If the diviner holds an Arcane Connection to the mountain, the range drops to Touch, and the Ease Factor drops to 10.",
+      "If the vis source is to be precisely located, this complexity adds 2 magnitudes, increasing the Ease Factor back to 20.",
+      "If vis is hidden inside the mountain, in caves or tunnels or buried, a Hermetic spell to find the vis would need a Terram requisite and add +1 magnitude, and that magnitude is needed in divination too, making our final Ease Factor 25.",
+      "Will the Tribunal tomorrow convict me of interfering with mundanes?",
+      "At first glance this appears to breach the Hermetic Limit of Time, but what is really being asked is, at this time, before they have heard the evidence, “What is the gut feeling of those magi who have heard the charge is to be brought?” Such a question can be asked, but the answer is unlikely to prove very helpful in making an informed decision, as many of the magi will change their minds on hearing the evidence, or hear of the case for the first time, after the divination is cast.",
+      "This is Intellego Mentem, base 15, “pick a single answer from the mind of a target,” affecting a group of up to 100 magi, for an additional +3 magnitudes, +1 for Touch (including the caster in the Group). The Ease Factor is therefore 30, but the caster also has to defeat all their Magic Resistances, and is in breach of the Code, having scryed upon his sodales. As some will undoubtedly resist the divination, the answer will be based on those with poor Magic Resistance, and since others may change their minds tomorrow, the caster could be much better employed intriguing, bargaining, and preparing his defense."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Ceremonial Augury Phenomena",
+      "cab": [
+       "Technique",
+       "Description",
+       "Important Uses"
+      ],
+      "filas": [
+       [
+        "Aeromancy",
+        "Patterns in the air",
+        "Health of nobles +3, weather +5"
+       ],
+       [
+        "Alectryomancy",
+        "Eating behavior of chickens",
+        "Corpus +2, Mentem +3"
+       ],
+       [
+        "Aleuromancy",
+        "Burning or cooking flour",
+        "Herbam +2, crops +5"
+       ],
+       [
+        "Alomancy",
+        "Patterns in thrown salt",
+        "Aquam +1, Terram +2, weather +3"
+       ],
+       [
+        "Alphitomancy",
+        "Eating barley bread",
+        "Guilt or innocence +5"
+       ],
+       [
+        "Apantomancy",
+        "Chance meetings with animals",
+        "Locations and buildings +3"
+       ],
+       [
+        "Ashagalomancy",
+        "Casting bones",
+        "Ghosts +3, Corpus +4"
+       ],
+       [
+        "Astrology",
+        "(requires Planetary Magic)",
+        "+5 +Horoscope bonus"
+       ],
+       [
+        "Axinomancy",
+        "Balancing a hatchet",
+        "Search for treasure +3, detect thieves +5"
+       ],
+       [
+        "Belomancy",
+        "Shooting arrows in the air",
+        "Auram +1, battle +3"
+       ],
+       [
+        "Botanomancy",
+        "Burning sticks carved with questions",
+        "Herbam +5"
+       ],
+       [
+        "Capnomancy",
+        "Fumes from burning poppies",
+        "Imaginem +2, dreams + 2, mental illness +3"
+       ],
+       [
+        "Causimomancy",
+        "Behavior of objects placed in a fire",
+        "Curses and bindings +3, Ignem +2"
+       ],
+       [
+        "Cephalomancy",
+        "Severing the head of a goat or donkey",
+        "Animal +5, travel +5"
+       ],
+       [
+        "Ceroscopy",
+        "Patterns of wax dripped in water",
+        "Marriage +1, happiness +3"
+       ],
+       [
+        "Cleidomancy",
+        "Dangling a key from the Bible",
+        "Sin +3, lying +5"
+       ],
+       [
+        "Cleromancy",
+        "Casting dice or lots",
+        "Courts of justice +2, business +3, money +5"
+       ],
+       [
+        "Crystalomancy",
+        "Crystal-gazing",
+        "Friends +1, enemies +2, Vim +3"
+       ],
+       [
+        "Dream Interpretation",
+        "(see Hermetic Dream Interpreter)",
+        "+5"
+       ],
+       [
+        "Geomancy",
+        "Patterns in earth",
+        "Kingdoms +2, Terram +5"
+       ],
+       [
+        "Haruspicy",
+        "Entrails of sacrificed animals",
+        "Animal +4, disease +5"
+       ],
+       [
+        "Hippomancy",
+        "Behavior of horses",
+        "Nobles +3, war +4"
+       ],
+       [
+        "Hydromancy",
+        "Observing water",
+        "Judgments +3, Aquam +5"
+       ],
+       [
+        "Lecanomancy",
+        "By bowls of fluid",
+        "Ghosts +5, spirits +3"
+       ],
+       [
+        "Myomancy",
+        "Behavior of mice and rats",
+        "Battle +2, disaster +5"
+       ],
+       [
+        "Numerology",
+        "(requires Hermetic Numerology)",
+        "book bonus — see Chapter 11"
+       ],
+       [
+        "Onomancy",
+        "Comparing names",
+        "Mentem +2, Corpus +3, conflict resolution +5"
+       ],
+       [
+        "Ooscopy",
+        "Burning or cooking eggs",
+        "Youth +4, children +5"
+       ],
+       [
+        "Ophiomancy",
+        "Behavior of serpents",
+        "Spirits +3, sciences +4"
+       ],
+       [
+        "Phyllorhodomancy",
+        "Rose bush leaves",
+        "Love +3, desire +5"
+       ],
+       [
+        "Pyromancy",
+        "Observing flames",
+        "Ignem +5"
+       ],
+       [
+        "Rhabdomancy",
+        "Divining rods",
+        "Hidden objects +4, things underground +5"
+       ],
+       [
+        "Scapulomancy",
+        "Roasting shoulder blades",
+        "Farming +2, herds +5"
+       ],
+       [
+        "Scrying",
+        "Gazing into reflective surfaces",
+        "Clairvoyance +5"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The magus has two options, casual divination and ceremonial divination."
+    },
+    {
+     "c": "Casual Divination"
+    },
+    {
+     "p": "Casual Divination takes one round, and allows the magus to observe signs in his immediate environment; for example, the flight of birds, or the exercises of the turb at practice."
+    },
+    {
+     "f": "Stress Die + Perception + Divination + Aura + Bonus vs. Ease Factor (Equivalent Spell Level)"
+    },
+    {
+     "p": "The storyguide may add a bonus of +0 to +3 (very rarely +4 or +5) if the omens picked are especially relevant to the subject matter; for example, the cloud patterns as an indication of weather."
+    },
+    {
+     "p": "(Note that this is not open-ended like Spontaneous Magic: the magus makes the Ease Factor, or fails, although you can, of course, add Confidence.)"
+    },
+    {
+     "c": "Ceremonial Divination"
+    },
+    {
+     "p": "Ceremonial Divination takes 15 minutes per 5 Ease Factors (the same as 15 minutes per magnitude), and allows the magus to include sympathetic magic and devices."
+    },
+    {
+     "f": "Stress Die + Intelligence + Divination + Aura + Bonuses vs. Ease Factor (Equivalent Spell Level)"
+    },
+    {
+     "c": "Divination Bonuses"
+    },
+    {
+     "p": "A number of different bonuses can be applied to the Ceremonial or Casual Divination roll."
+    },
+    {
+     "l": [
+      "Ceremonial Bonus: The ceremonial bonus is determined by the relationship between the phenomenon observed to infer the answer, and the nature of the question if the method of divination is sympathetic to the question asked. This ranges from +1 to +5.",
+      "Hermetic Numerology (see Chapter 11: Arithmetic Magic) adds specific bonuses for the numerologist’s book.",
+      "Sympathetic Magic Bonus: To find the sympathetic magic bonus, refer to the tables on ArM5, page 84. Calculate the “multiplier” for any Arcane Connection to the subject of the divination, and for the other factors in the sympathetic connection table. The “multiplier” calculated is then added as a bonus to the Divination roll. Most of the “multipliers” also apply again to the Penetration calculation. Having a good set of sympathetic connections to a subject may yield very high penetration results. Example: Determinata wishes to locate her shield grog, missing after a night on the town. She knows his nickname (+1), has his signature (+1), and has a lock of hair (an Arcane Connection lasting years, +3), for a total sympathetic magic bonus of +5.",
+      "Note that the caster can only add Daily and Nativity Horoscope bonuses if he is divining using astrology. For this reason, perhaps, astrology is a popular method among Hermetic magi.",
+      "Magical Bonus: The magus can make a specially enchanted device (e.g., mirror, astrolabe, silver dish for water) appropriate to his method of divination. The nature of this device commonly reflects the diviner’s method (see the table of Ceremonial Augury Phenomena). The magus enchants the Mystery divinatory general Effect Enchantment of the Scrying Device into the device, which may be an invested device or a lesser enchanted device. Diviners often enchant their talisman for this purpose, and choose the shape and material of their talisman to allow attunements relating to divination. The magus adds Ceremonial Bonus, sympathetic bonus, and Magic Bonus to the roll against the Ease Factor for the divination."
+     ]
+    },
+    {
+     "p": "Example: Numera is a Hermetic Numerologist, and has chosen a copy of Bonisagus’ De Theoria Magica as her text. She has spent 8 pawns of vis to open the pages of the book for numerology, making this a lesser Numerologist’s Book (see Chapter 11). She wants to learn more about a mountain that she suspects harbors a Magical regio."
+    },
+    {
+     "p": "She is engaged in Ceremonial Numerology, so gets a Ceremonial Bonus of +4 from the book."
+    },
+    {
+     "p": "She has also invested a level 35 Intellego effect in the book, so gets +4 from a Magical Bonus."
+    },
+    {
+     "p": "She has a piece of rock from the target (lasts years — bonus +3) and has drawn a picture of the mountain (symbol, +2). Her sympathetic bonus is +3+2 = 5."
+    },
+    {
+     "p": "She has Intelligence 3 Divination 7, and the laboratory aura is 5."
+    },
+    {
+     "p": "Numera’s Ceremonial Divination roll is a stress die + 3 + 7 +5 + bonuses of 5 + 4 + (3+2), or die + 29. She is ready to start asking questions about the mountain."
+    }
+   ]
+  },
+  {
+   "id": "d-suenos",
+   "n": "Intérprete de sueños",
+   "pags": "62-63",
+   "pdf": 62,
+   "bloques": [
+    {
+     "h": "Hermetic Dream Interpreter — Major Supernatural Mystery Virtue"
+    },
+    {
+     "p": "Hermetic Dream Interpreter is a specialized method of Hermetic Divination. It is similar to the Divine Virtue Dream Interpreter (see the Realms of Power: The Divine)."
+    },
+    {
+     "p": "Hermetic Dream Interpretation permits Casual and Ceremonial Divination in a specialized manner through the interpretation of dreams. If a maga lacks other methods of divination, she may only perform divination as below. If she has the Virtue Divination, she may Initiate into Dream Interpretation as an additional method as a Minor Virtue, and vice versa."
+    },
+    {
+     "p": "When she learns her first method of divination, the Initiation rites enable her to learn the Supernatural Ability Divination at level 1. Specialties: particular methods of divination, particular times of day for questions, particular types of target."
+    },
+    {
+     "p": "(If she later Initiates additional methods as Minor Virtues, those Initiations grant no additional levels of Divination Ability, but do allow her to change her specialty if she wishes.)"
+    },
+    {
+     "c": "Hermetic Dream Interpretation"
+    },
+    {
+     "p": "Dream interpretation helps translate the confusing symbols within dreams to make clear their deeper meaning. Hermetic Dream Interpretation uses the rules for Hermetic Divination and Augury in this chapter."
+    },
+    {
+     "p": "This Ability has special uses, described below."
+    },
+    {
+     "c": "Divinatory Interpretation"
+    },
+    {
+     "p": "The magus may use Dream Interpretation as Ceremonial Divination by focusing his mind through ritual preparation before going to sleep. This takes approximately half an hour of preparation, and he must sleep until he naturally wakes; he must sleep for at least as long as a waking Ceremonial Divination. If he is woken before this time, his dreams are interrupted and he learns nothing."
+    },
+    {
+     "p": "He may also interpret other people’s dreams using this ability, by spending at least an hour discussing the symbols in the dream with the subject. He may use this discussion as both Casual and Ceremonial Divination. The magus may work more than one question into the discussion: for game purposes, simply add the time taken for each Ceremonial question (15 minutes per magnitude) to find the total time spent discussing — Casual Augury questions about the dream take only moments and need not be counted. If the magus cuts short the discussion, he might not be able to pose all the divinatory questions he wishes."
+    },
+    {
+     "p": "Refer to the section on Ceremonial Divination for more details, including Divination Totals, bonuses and magical enchantments that may help the dream interpreter."
+    },
+    {
+     "c": "Symbolic Interpretation"
+    },
+    {
+     "p": "The magus may instead look for a symbolic interpretation of dreams. Roll an interpretation total:"
+    },
+    {
+     "f": "Stress Die + Intelligence + Divination (Dream Interpretation)"
+    },
+    {
+     "p": "This is purely interpretative, not divination, and is unaffected by aura and other such factors. The symbolic meaning of dreams is also notoriously vague and ambiguous. Compare the result to the Ease Factor table (ArM5, page 7) to consider how clearly you might interpret the dream."
+    },
+    {
+     "p": "An Average result (9+) suggests an outline of the dreamer’s state. A Hard (12+) or Very Hard (15+) result suggests some or more of the reasons for the dream. Impressive or greater results may hint at underlying causes and consequences. You should discuss the interpretation with your storyguide, creating a symbolic tale between you, and try work it into the story."
+    },
+    {
+     "c": "Dream Calling"
+    },
+    {
+     "p": "By touching another as he approaches sleep and talking to him about the subject matter, the dream interpreter can ensure that when he sleeps, he will have a dream that generally concerns a subject of the interpreter’s choosing. This is a supernatural action, with an Ease Factor of 6. Penetration (if needed) is determined as normal."
+    },
+    {
+     "f": "Stress Die + Presence + Dream Interpretation + Aura vs. an Ease Factor of 6"
+    },
+    {
+     "p": "You may interpret this dream later, as described above."
+    },
+    {
+     "caja": "Enchantment of the Scrying Device",
+     "p": [
+      "In(Forms) Gen",
+      "Pen +0, uses per day: as enchanted",
+      "R: Touch, D: Mom, T: Ind The effect may be enchanted with any Hermetic Forms desired, applying them as requisites to each other (no cost for extra requisites). The Forms enchanted (main and requisites) limit the range of divinations possible with the device. Such a device adds a magical bonus of +1 per 2 magnitudes of effect (round up).",
+      "Magical Bonus = Effect level / 10 (round up)",
+      "The effect’s uses per day limit its use as normal, but do not count toward the magical bonus.",
+      "Example: Notarius creates an enchanted astrolabe that he uses to measure the positions of stars as he performs Ceremonial Astrology. He enchants this with Intellego Corpus (Mentem, Vim) — his three best Forms. He has Intelligence 3, Intellego 19, Corpus 17, Mentem 16, Vim 15 (the lowest Form is thus 15), Magic Theory 7, aura 5. The storyguide agrees that the astrolabe merits a Shape Bonus of +5 for Astrology. He has a Lab Total of 54. He has previously opened the astrolabe as an invested device.",
+      "He chooses a level 31 effect, which is enough for a +4 bonus on Ceremonial Astrology.",
+      "He also wishes to consult the astrolabe several times per day, so adds 5 levels for 24 uses/day. The final effect level is 36, and (Lab Total 54 – Effect level 36) = 18, so he can just invest the effect in the two seasons he has free."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-espiritus",
+   "n": "Potenciación por espíritus",
+   "pags": "64-66",
+   "pdf": 64,
+   "bloques": [
+    {
+     "h": "Hermetic Spirit Magic"
+    },
+    {
+     "p": "The summoning and binding of spirits is one of the most ancient of all magical practices, and is widely practiced within Mythic Europe. The basic principle of this school is spell binding, which allows the magus to extend spells by binding spirits into the very fabric of a magical working. The term “necromancy,” used originally to mean the practice of conversing with the dead, was by the 13th century being used to describe both the evocation of spirits and rituals to call up demons, so Hermetic magi interested in this field tend to prefer to use the term “spirit magic.”"
+    },
+    {
+     "p": "Belief in magical spirits and in the spirits of the dead haunting the living, and knowledge of rites to conjure them up or banish them, form an important part of all medieval magical traditions. John of Salisbury describes staring into his fingernails as a pupil as part of a crystal-gazing experiment to see spirits bound by his teacher and William of Auvergne claims that he saw manuals of necromancy, detailing the rites for the conjuration of spirits, when he was a student at Paris. In the 13th century, the archbishop of Paris condemned “books, rolls, or booklets containing necromancy or experiments of sorcery, invocations of demons, or conjurations hazardous for souls.”"
+    },
+    {
+     "p": "The use of necromancy to cause actual corporeal harm is rare, although it can be used to cause severe, damaging discomfort. For example, a 12th-century manuscript from Reims has a spell for causing spirits to prevent someone from sleeping, eating, drinking, or doing anything else."
+    },
+    {
+     "p": "Necromancy was also believed to be linked to astral magic. According to Michael Scot, astrological images conjure not only the powers ruling the astral orbits and the spirits associated with the moon, but also the damned souls present in the wind."
+    },
+    {
+     "p": "The necromancers invoked God, Christ, the saints, and sometimes the angels to conjure up spirits, although Arnold of Villanova and John of Frankfurt stated that spirits could not be coerced, and came voluntarily, although they claimed they had been forced to comply."
+    },
+    {
+     "p": "Necromancy and the summoning of spirits is clearly denounced by the Church, yet remains a ubiquitous magical practice in the 13th century, and ghost stories are universally popular. The Church is not particularly harsh in punishing those who dabble in magic; during the pontificate of Alexander III (1159-81), a priest in the diocese of Aquileia was suspended for two years for calling up a demon."
+    },
+    {
+     "p": "The Church and the Order look with some distrust upon those who would call on spirits. A 13th-century instruction manual for inquisitors catalogs the types of magical practices for which a person could be tried. Forbidden practices include scrying with reflecting surfaces, invocation of demons, use of magic circles, sacrifices to demons, use of human heads or other body parts to obtain love or hatred, observation of the inauspicious Egyptian days, use of charms over herbs, baptism of images, and the use of the Eucharistic host or oil in magical operations."
+    },
+    {
+     "p": "Dealing with demons is explicitly banned by the Code of Hermes, and those who practice spirit magic must at all times be careful to be seen not to transgress the boundaries between dealing with Magic spirits and infernalism. Hermetic spirit magic therefore often seems oddly impersonal when compared with other spiritrelated magical traditions, and for good reason: Those who would make deals with named spirits and powerful Daimons usually practice Hermetic theurgy (see Chapter 10) instead."
+    },
+    {
+     "h": "Hermetic Empowerment — Minor Mystery Virtue"
+    },
+    {
+     "p": "There are those who see the invisible, who say they hear spirits cry in torment."
+    },
+    {
+     "p": "Hermetic Empowerment allows a device to be powered by draining a spirit bound into it, thus enabling a device to create effects requiring vis, such as certain Ritual spells. There are many tales of enchanted devices with spirits bound into them, which reflect this magic (and perhaps similar magics in other traditions)."
+    },
+    {
+     "p": "This Virtue requires the Virtue Spell Binding (see Chapter 4) as a prerequisite and builds upon the theoretical underpinnings of that Virtue. (Spell Binding is a requirement, but is not replaced by Hermetic Empowerment, and provides no Initiation benefits.)"
+    },
+    {
+     "p": "The maga can invest effects requiring Ritual casting and vis use, subject to the following limitations:"
+    },
+    {
+     "l": [
+      "If the effect is a Ritual because of complexity or the use of non- or pre-Hermetic rites then the caster cannot use Empowerment to bypass those restrictions.",
+      "If the casting of a spell to create the magical effect requires special actions beyond those of an instant-triggered device — e.g., “marching the bounds,” as in The Bountiful Feast — then the caster cannot use Empowerment to bypass that restriction, and cannot empower the effect.",
+      "If an effect is a Ritual because it has Year duration or Boundary target (or similar special RDT granted by other Virtues), then the maga can use Empowerment to permit that Range or Duration.",
+      "If an effect would be a Ritual to provide vis for a Momentary Creo spell, then the caster can use Empowerment to supply that vis and create spell results made real.",
+      "If as a Formulaic spell the level exceeds 50, and the spell would be a Ritual only because of this, then in fact no Ritual Magic is needed to place the effect in a device (and the caster do not need Empowerment). Invoking a spirit-powered vis-using effect takes no more time or effort on the part of the person triggering the device than any other device invested effect. This is because the spirit is performing the magic as a spirit power, not as an actual Ritual."
+     ]
+    },
+    {
+     "c": "Enchanting the Device"
+    },
+    {
+     "p": "Instilling Ritual effects into a device is identical to instilling normal, non-Ritual effects, except that the design should note that the Mystery of Hermetic Empowerment was used to instill them. Just like a Ritual spell, the minimum level of a Ritual effect is 20, even if the final effect level calculation would make it lower (see Ritual Spells, ArM5, page 114). Using a Lab Text for a Ritual effect requires the worker to have the Virtue Hermetic Empowerment."
+    },
+    {
+     "p": "Once instilled, the effect remains powerless and ineffective until further steps are complete. However, once the device is powered, any normal triggering event may be used to create the Ritual effect; just as if a normal effect were invoked, apart from the greater power."
+    },
+    {
+     "p": "Example: Ignavus wishes to destroy a powerful magical shield protecting a treasure belonging to rival cultists. He could cast a Disenchant Ritual to destroy the protecting shield if he could touch it and remain long enough to cast the Ritual spell, but the shield has many fierce guards, and Ignavus is not brave. He decides to prepare a wand enchanted to invoke a Disenchant Ritual effect, and to send it into the rival cult’s fortress carried by a brave grog who will fight through the guards and touch the wand to the shield."
+    },
+    {
+     "c": "Powering Ritual Effects"
+    },
+    {
+     "p": "The Virtue enables a magus to enchant Ritual effects into a device, but effects remain inactive and unusable unless there is also some spirit bound in the same device with enough Might Score remaining to power the effect."
+    },
+    {
+     "p": "The vis cost of the Ritual is provided by draining Might Score points equal to the vis cost of the powered effect each time the Ritual effect used. Loss of Might Score is permanent, unlike the normal use of (temporary) Might Points that a spirit uses to fuel its own powers. (If the spirit is somehow freed, it may find ways to slowly recover.)"
+    },
+    {
+     "f": "Might Score drained = (Ritual level/5) (round up)"
+    },
+    {
+     "p": "Note that this means the spirit is drained and permanently reduced by having its Might tapped, and hence spirits generally are extremely hostile to those who would perform this operation upon them. Any spirit aware of itself is tormented by loss of Might Score, and deeply resents the process; however, in the normal course of events, there is nothing a bound spirit can do about this, unless the device is broken."
+    },
+    {
+     "p": "The level of the Ritual effect to be powered cannot exceed twice the spirit’s Might Score. If it has too little Might remaining, it cannot power this effect. Any suitable spirit in the device can power the Ritual effect — powerful devices may have several spirits bound within them."
+    },
+    {
+     "f": "Might Score x 2 must equal or exceed Ritual level"
+    },
+    {
+     "p": "Since the spirit’s Might must exceed the effect powered, the spirit’s diminishing Might will fail eventually, leaving a device with a permanently bound spirit unable to act upon it. If other, lesser Ritual effects were invested in the device, the weakened spirit may be able to power some effects but not others."
+    },
+    {
+     "p": "Example: Medica’s Staff of Healing has Momentary healing Rituals to Heal a Medium Wound (CrCo 25) and to Heal an Incapacitating Wound (CrCo 35). The staff has a Might 27 spirit bound into it: healing a Medium Wound drains 5 Might Points, while healing an Incapacitating Wound drains 7 Might Points. After a battle, Medica is forced to heal two critically wounded companions, using up 14 Might: the spirit now has a Might Score of 13. The spirit can no longer power the level 35 Ritual, but can still power one use of Heal a Medium Wound, which will drain 5 Might, reducing it to Might Score 8, when it will be unable to power either Ritual."
+    },
+    {
+     "p": "If the device is broken (or the binding enchantment disenchanted), any spirits bound into it are released. The released spirits are typically enraged, both by their confinement and the torment of having Might drained from them. If a magus takes advantage of the unlimited enchantment spaces in a talisman, and then should ever break his talisman, all the spirits bound into the device are released together, and the breaker of the talisman had better beware."
+    },
+    {
+     "p": "To contain the spirits the magus also instills one or more enchantments of Empowering Prison of the Declining Spirit, and then coerces a spirit into each Empowering Prison. Any spirit command spell can be used, or the spirit may be tricked into entering (see Spell Binding in Chapter 4). The spirit must be a disembodied spirit (for example, a magus cannot bind a living magical beast, although he can bind a ghost). Most magi must locate a spirit with Magic Might, unless they have a Virtue such as Faerie Magic that lets them tie effects to spirits of another realm."
+    },
+    {
+     "caja": "Suitable Spirits for a Magus’ Magic",
+     "p": [
+      "In general, if a magus seeks to forge a close link to, or to draw special advantage from, a spirit, then the realm of the spirit must in some way match the magus’s magic. Close links include taking a spirit as a familiar; special advantages include draining Might to power Ritual Magic.",
+      "For most magi this requires a spirit of the Magic realm, although magi with Faerie Magic can also use Faerie spirits. Those who succumb to the foul cause of diabolism may bind Infernal spirits. Perhaps magi who have links to the Divine could forge links to a Divine spirit (see Realms of Power: The Divine), although they may quail at the thought of draining Might from a Divine being!"
+     ]
+    },
+    {
+     "p": "Empowering Prison of the Declining Spirit is a special Mystery general enchantment that both traps a spirit and drains its Might Score to power Ritual effects in the same device. The level of the enchantment must equal or exceed twice the Might Score of any spirit to be bound into it, and the enchantment requires Form requisites for the Forms of any Ritual effects it is to power. It is possible to enchant a Prison that can only power some of the Ritual effects in a device, and to have other Prisons that can power the other Rituals."
+    },
+    {
+     "p": "Once a spirit is bound to an Empowering Prison it is trapped as long as the enchantment remains, even if its Might falls below a useful level. The spirit may be destroyed with Perdo Vim spells, however even this does not “empty” the Empowering Prison for re-use."
+    },
+    {
+     "p": "The spirit is limited in what it can do: It cannot resist the Empowering Prison, it cannot use its Might for any purpose other than to resist spells cast on it, and it cannot leave the Prison. Many spirits can perceive the world around them, and may be able to converse with passers-by, and attempt to bargain for their freedom. The spirit is freed if its Empowering Prison is disenchanted, or if the device is shattered."
+    },
+    {
+     "caja": "Empowering Prison of the Declining Spirit",
+     "p": [
+      "Empowering Prison of the Declining Spirit",
+      "Re(Mu)Vi(Forms), Gen, Mystery enchantment",
+      "Pen +0, uses per day as enchanted",
+      "R: Per, D: Mom, T: Ind This Mystery enchantment can only be instilled by those with the Virtue Hermetic Empowerment. The enchantment has requisites of all the Forms of effects that are to be powered by this enchantment. The base level of the enchantment must equal or exceed twice the Might of the spirit that will be bound to it. Uses per day limits the number of times per day that the Empowering Prison can power other effects.",
+      "An Empowering Prison drains Might Score from the bound spirit, and can power Ritual effects in the device provided that the Prison has requisites of the Form and any Form requisites of the Ritual effect. If a Ritual effect uses a Form that was not instilled as a requisite in the Empowering Prison, that Ritual effect cannot be powered by this Prison.",
+      "When the Empowering Prison effect is used, the current Might Score of the bound spirit must equal or exceed twice the level of the Ritual effect to be powered, or both effects fail and no Might is drained.",
+      "(General level Mystery effect, based on twice spirit’s Might)",
+      "Example: Empowering Prison of the Declining Spirit of Corpus and Mentem, Rego (Muto) Vim (Corpus, Mentem) 50, three uses per day. The base effect is level 48, with +2 levels of Effect frequency. A spirit with a Might score no more than 24 may be commanded into the device and trapped in this enchantment. Thereafter, the enchantment can drain Might from the spirit to power Ritual effects of Corpus, Mentem, or Vim."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-familiar",
+   "n": "Familiar espíritu",
+   "pags": "66-69",
+   "pdf": 66,
+   "bloques": [
+    {
+     "h": "Spirit Familiar — Minor Mystery Virtue"
+    },
+    {
+     "p": "This Virtue lets the magus ally himself with a ghost or other incorporeal spirit as a spirit familiar, using rules similar to those for binding an animal familiar. A magus may only have one familiar, be it animal or spirit — he cannot ally with a spirit if he has a familiar already. If he had, but lost, a familiar, he can later ally with a spirit as his spirit familiar."
+    },
+    {
+     "p": "Spirit familiar is also known as genius umbrae (shadowy guardian spirit) or (by those with knowledge of ancient traditions) the Greek name parhedros."
+    },
+    {
+     "p": "The Lab Total for binding a spirit familiar is the same as an animal familiar: any appropriate Technique and any appropriate Form. As with animal familiars, a Technique or Form is appropriate if it corresponds with the spirit desired as spirit familiar. The Technique of a spirit matches the Hermetic Technique of their best powers. The Form of spirits is usually obvious, as most spirits have powers with effects similar to Hermetic Forms: almost any spirit corresponds to Vim; ghosts may correspond to Mentem or Imaginem, or even Corpus; elementals correspond to their elemental Form; plant and animal spirits are often tied to living bodies, but there are some that are incorporeal, perhaps inhabiting a sacred grove."
+    },
+    {
+     "c": "Finding a Suitable Spirit"
+    },
+    {
+     "p": "The maga needs to visit places inhabited by spirits, as, unlike animals, they are not normally found in the places of man (summoning, with its innate compulsion, is not a good way to start a relationship — the maga should go to the prospective ally and offer herself). A maga setting out on a quest to find a spirit familiar would do well to research spirits and such places before setting out."
+    },
+    {
+     "p": "On locating a suitable place and finding a spirit, the maga’s next step is to persuade the spirit that she is a welcome ally, and not a rival or enemy, and that she has something to offer. Unintelligent spirits respond like animal candidates for familiars, and are generally positive if they are in sympathy with her magic. Intelligent, free-willed spirits are harder to ally with and may desire to retain their freedom (just as an intelligent, free-willed beast may) — they must be bargained with. Elemental spirits may welcome the freedom to move beyond their appointed place and prove willing allies; the ghosts of departed relatives are often willing to assist their descendants."
+    },
+    {
+     "p": "If the maga has the Faerie Magic Virtue, she might ally with a Faerie spirit. If she does, then the type of faerie also provides a correspondence — faeries of the woods, of the sky, etc."
+    },
+    {
+     "p": "A tiny minority of magi might consider a demon as spirit familiar, but since this immediately afflicts them with an Infernal taint, others are likely to notice this. For those Infernally inclined, a demonic pact is usually a more certain route to power (and both routes lead to damnation). Demons can correspond to any Technique or Form. Infernalism and its realm will be deal with in a future Ars Magica supplement."
+    },
+    {
+     "p": "Some magi claim to have allied themselves with angelic spirits. Whether they are indeed both pious and impious to have so bound one of God’s servants, or whether they are deluded fools taken in by fallen angels, is not certain, nor dealt with in this book."
+    },
+    {
+     "p": "Eventually the maga should be able to find a spirit whose nature (Technique and Form) corresponds to her best Arts, and such a spirit will automatically be in sympathy with her magic."
+    },
+    {
+     "c": "Bonding the Ally as Spirit Familiar"
+    },
+    {
+     "p": "The spirit should accompany the magus back to the laboratory, and will need an Aegis Token, which can be held by the magus, and an invitation to enter. He should trust his ally; however he may need to persuade his sodales in the covenant."
+    },
+    {
+     "p": "The following rules are similar to those for bonding with an (animal) familiar, which can be found in ArM5, page 104."
+    },
+    {
+     "p": "The magus now determines the spirit familiar bonding lab total:"
+    },
+    {
+     "f": "Any Technique + Any Form + Intelligence + Magic Theory + Aura Modifier"
+    },
+    {
+     "p": "The aura modifier is the worse of the magus’s modifier and the spirit’s. The spirit familiar bonding level is:"
+    },
+    {
+     "f": "Spirit’s Might + 25"
+    },
+    {
+     "p": "Spirits do not have Size. The spirit familiar bonding cost is:"
+    },
+    {
+     "f": "1 pawn of vis per 5 levels or fraction; which must match the Technique or Form"
+    },
+    {
+     "c": "The Three Cords"
+    },
+    {
+     "p": "The three cords are formed, using the same rules as for animal familiars, (ArM5, page104) although Hermetic magi using spirit magic give the three cords of the spirit familiar different names, as they have additional powers:"
+    },
+    {
+     "l": [
+      "The Hermes Cord corresponds to the golden cord, but also adds to any rolls involving Enigmatic Wisdom (even if the magus lacks Enigmatic Wisdom).",
+      "The Isis Cord corresponds to the silver cord, but also adds to Lab Totals and Casting Score involving spirits.",
+      "The Hekate Cord corresponds to the bronze cord, but in addition, the magus can apply his Hekate Cord score to any Stamina roll (including Fatigue rolls) if his spirit familiar spends 1 point of Might. The bonuses are cumulative, so by spending 3 Might points he gains a bonus of (Hekate score) x 3. Up to 5 Might points may be spent on one roll. Likewise, he can give his spirit familiar a number of Temporary Might points equal to his bond score by spending 1 level of Fatigue (once spent, Temporary Might points do not naturally regenerate). Might points gained this way but left unused disappear once he recovers the Fatigue level spent."
+     ]
+    },
+    {
+     "c": "The Bonded Spirit Familiar"
+    },
+    {
+     "caja": "Becoming Immortal with a Spirit Familiar",
+     "p": [
+      "Mysteries elsewhere in this book show how, with great effort, a magus may become an immortal being of magic. Normally the magus risks losing his familiar in this transformation unless he includes additional raw vis in his final rites. However, a spirit familiar is already an immortal being, and will accompany its magus through the transformation with no further effort."
+     ]
+    },
+    {
+     "p": "As with a familiar, the magus and spirit familiar both gain the Minor Virtue True Friend, relating to the other half of the partnership, and the Personality Trait Loyal (partner) +3. The magus and spirit familiar are magically linked — each serves as an Arcane Connection to the other, and neither needs to overcome the other’s Magic Resistance. The spirit uses the better of its Magic Resistance or the magus’s Form resistance, but neither stacks with Parma Magica; alternatively the magus may choose to use the spirit familiar’s Magic Resistance but this does not stack with Parma Magica. The spirit familiar gains a score equal to the magus in any language he knows (unless the spirit knew the language better before), and can understand any language understood by its ally. It cannot learn Hermetic magic, although it can learn Magic Theory and assist in the laboratory if it has magical assistance or powers to enable it to manipulate objects in the laboratory."
+    },
+    {
+     "caja": "Sample Powers",
+     "p": [
+      "Mental Communication",
+      "As in the example in ArM5.",
+      "Shared Senses",
+      "As in the example in ArM5.",
+      "Location",
+      "As in the example in ArM5, except it is Intellego Mentem to find the spirit familiar (the magus may be able to substitute a different Form if it is appropriate to the spirit.)",
+      "Speech",
+      "Allow the spirit to make audible sounds requires Creo Imaginem, base level 1 + 2 magnitudes to make clear sounds as directed, +1 for Touch. The duration needs to be Concentration, with the bond maintaining concentration, for a final level of 10. The maga needs to maintain the ability at sunrise and sunset, but can reactivate it once per day if she forgets.",
+      "Phantom",
+      "Making a spirit visible is Muto Mentem (Imaginem requisite), base level 15, +1 for Touch. The duration needs to be Concentration, with the bond maintaining concentration. Since it is useful to end the effect and become invisible again, it is worth increasing the uses per day: 24 uses per day adds 5 levels, for a final level of 35.",
+      "Apparition",
+      "Allowing the spirit familiar to manifest itself in a variety of ways requires Creo Imaginem. The spirit familiar itself is affected, so cannot use a visual Apparition at the same time as a Phantom power. Choose a base level for the number of senses, and the complexity of appearance, and whether the image moves or not. A simple Apparition power at the base guidelines provides a single narrow category (“a horse,” “a man,” “a boulder” — as in the examples in ArM5 Imaginem spells). By adding 1 or 2 magnitudes to the base level, the maga gains a degree of flexibility as to the apparition image. Concentration duration with the bond maintaining concentration is useful, as are a number of uses per day. (+1 magnitude, +5 levels to maintain concentration, +5 levels for 24 uses per day)",
+      "Examples include:",
+      "Illusory object — base 1 (simple, static), +1 for flexibility to cover any household item: level 13 for 24 uses per day.",
+      "Illusory chill — base 2 (simple, moves with spirit), makes anyone within the man-sized volume occupied by the spirit feel a “chill” — level 13 for 24 uses per day. (The power does not actually lower temperature.)",
+      "Corporeality",
+      "Making a spirit solid is Muto Mentem with a Form requisite. This is usually Corpus, but may be Animal or Herbam for nature spirits. Elemental spirits can appear as a portion of their native Element, or in an appropriate human or animal shape. The bond effect is then: MuMe(Form) level 25, +1 for Touch. The duration needs to be Concentration, with the bond maintaining concentration. Since it is useful to end the effect and become incorporeal again, it is worth increasing the uses per day: 24 uses per day adds 5 levels, for a final level of 45. Many spirits value this power, and may gain an initial bias toward a maga who promises to enchant this power for them.",
+      "Incorporeality",
+      "Allowing the magus to take ghostly form requires Muto Corpus with an Auram requisite: level 30, +1 for Touch. The duration needs to be Concentration, with the bond maintaining concentration. Since it is useful to end the effect and become corporeal again, it is worth increasing the uses per day: 24 uses per day adds 5 levels, for a final level of 50."
+     ]
+    },
+    {
+     "p": "The spirit retains any powers it had before the bonding."
+    },
+    {
+     "p": "You must determine the characteristics of the spirit: it has the three Characteristics Intelligence, Perception, and Communication. If the spirit was not intelligent before the ritual of bonding, then it is made intelligent by the bond."
+    },
+    {
+     "p": "In game terms, you may determine its three Characteristics as if it were a character, using the pyramid scale to purchase positive and negative scores. You have (Might/5) pyramid points to start with, rather than the 7 points of a normal character."
+    },
+    {
+     "p": "The initial bond grants the magus the power to understand the silent speech of his familiar, but the familiar relies on the magus’s spoken words. Silent communication by the magus and giving the spirit the ability to speak to others require empowering the bond with magical effects. Those who can understand the silent speech of spirits (such as those with Second Sight) may “overhear” the basic silent speech of this spirit — enchanted bond effects permit the spirit to place words directly in the mind of the magus without being overheard."
+    },
+    {
+     "c": "Empowering the Bond"
+    },
+    {
+     "p": "The normal familiar rules apply directly to empowering the bond with a spirit familiar, including the limit that the bond powers must target the magus, spirit familiar or both."
+    },
+    {
+     "caja": "Hermetic Empowerment and Inscription on the Soul",
+     "p": [
+      "The Mystery of Hermetic Empowerment permits spirits to be enchanted into a magical device (including a talisman), and for the device to have and trigger Ritual Magic effects. It is possible to combine Hermetic Empowerment with this Virtue: instilling the Empowering Prison Mystery enchantment and binding a spirit into a maga’s body or spirit is so intimate and unnatural that it inflicts a Warping Point; triggering a Ritual effect is sufficiently powerful that it too inflicts a Warping Point."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-alma",
+   "n": "Inscripción en el alma",
+   "pags": "69-70",
+   "pdf": 69,
+   "bloques": [
+    {
+     "h": "Inscription on the Soul — Minor Mystery Virtue"
+    },
+    {
+     "p": "Inscription on the Soul is a vainglorious title for an ability that encompasses the spirit only, for the immortal soul is of the Divine and beyond any influence of Magic: this is naught but a spirit talisman."
+    },
+    {
+     "p": "This Virtue lets the magus enchant his spirit or body as his talisman. A magus may only have one talisman at any given time, so any previous talisman must be destroyed."
+    },
+    {
+     "p": "Mystery Cults teaching Inscription on the Soul often make the Sacrifice of the previous talisman a Major Sacrifice for the Initiation Ritual. If the magus did not have a talisman beforehand, he has to make one so as to have a Sacrifice to offer."
+    },
+    {
+     "p": "The magus’s spirit and body are opened initially with 15 pawns of vis (as if “bone and flesh” and “huge” Size in the Material and Size table), requiring a Magic Theory score of 8. The special abilities of the Verditius Mystery do not apply to Inscription on the Soul, which has its roots in other ancient mysteries."
+    },
+    {
+     "p": "The vis is consumed during the Initiation ritual, and the maga must then immediately spend an undisturbed season completing the attunement as a talisman, or the vis and opening is lost and must be tried again. Once attuned as a talisman, the maga may reopen the enchantment in another season, and invest more vis to create further enchantment spaces, with no limit other than available time and the vis he may manipulate each season."
+    },
+    {
+     "c": "Enchantment and Magical Attunements"
+    },
+    {
+     "p": "A magus gains the usual talisman bonus of +5 to Lab Total for enchantments to his talisman, for his close connection to the talisman."
+    },
+    {
+     "p": "In addition, his body and spirit qualify for effect expiry as if they would expire in 70 years — the Biblical threescore-and-ten (although, in fact, they will not expire until the magus dies, and sometimes not even then). As such, the enchantment excess (Lab Total – modified effect level) is doubled, as per the table on ArM5, page 99."
+    },
+    {
+     "p": "One of the functions of a talisman is the attunement of Shape and Material Bonus effects for spellcasting. As with any other talisman, the magus may use Shape and Material Bonuses, and may use any item incorporated into his body. The human body and spirit only support a limited number of effects, derived directly from his own shape and substance; for example: human bone, human skull (as listed in ArM5, page 110)."
+    },
+    {
+     "p": "Magi are rarely satisfied with such a restricted range, and so have devised means to incorporate other elements into their bodies."
+    },
+    {
+     "c": "Spirit vs. Body Enchantments"
+    },
+    {
+     "p": "Normally it makes no difference whether spirit or body is enchanted: an enchantment of either affects the other, just like the enchantments shared with a familiar."
+    },
+    {
+     "p": "If the difference matters, then assume the enchantment is of the spirit, unless the magus uses any Shape and Material Bonuses deriving from his physical body. If the magus uses Blending With Substance, this is also an enchantment of the body."
+    },
+    {
+     "p": "The difference between enchanting body and spirit does matter to the special rituals of the Mystery of the Living Ghost, detailed below. Magi who plan to become a Living Ghost should avoid enchanting their bodies, and remain pure and spirit-only."
+    },
+    {
+     "c": "Blending with Substance"
+    },
+    {
+     "p": "This is an enchantment effect that permits the magus to take a small item and embed it within his flesh so as to incorporate it within his substance. Such an item can later be attuned for talisman bonuses. Not all items can be plausibly incorporated, but crystals, small objects, and some animal body parts can be. Some substances are also toxic, and the magus cannot use magic to tame the substance without losing its effectiveness — he can alter himself, although that leads to long-term warping. (Blending with Substance is similar to the Virtue Great Talisman; see Chapter 10: The Great Talisman.)"
+    },
+    {
+     "p": "Distorting the body by incorporating foreign substances always inflicts a Warping Point on the magus. The method used is:"
+    },
+    {
+     "l": [
+      "Determine the highest bonus the item offers, for example a sapphire has three bonuses: +2, +2, and +3; a snake tongue has a +6 and +3 bonus.",
+      "Total the highest bonus, and half the sum of any other bonuses, and multiply by 5 to get an effect level. (Sapphire is 5 x (3+(2+2)/2) = 25; snake tongue is 5 x (6+3/2) = 40; round up when dividing by 2, and then multiply by 5.",
+      "The magus must enchant a Rego Vim effect with Muto, Corpus, and (Form of item) requisites, of the level calculated above.",
+      "If the level of the effect has level 30 or above (a “high-power” effect), then the caster suffers a second separate Warping Point. He cannot negate this penalty by “designing the effect for himself,” as the effect is for the item incorporated. Once he has incorporated the item into his body, he may attune any of its bonuses. He may attune one bonus in the first season of incorporation. Blending with Substance ties the enchantment to his Body as well as his spirit."
+     ]
+    },
+    {
+     "c": "Talisman Connection"
+    },
+    {
+     "p": "Although the normal benefits of being connected at Range: Personal and via an Arcane Connection and sharing Magic Resistance might seem moot for body and spirit, there is a similar benefit: If the magus’s spirit leaves his body by some means, then body and spirit remain connected as if at Personal Range, and both share the magus’s full magic resistance."
+    },
+    {
+     "p": "Magic Resistance of separated body and spirit varies, but typically the active magic and active resistance (Parma Magica) leaves with the spirit, and the body is protected by Form scores only."
+    },
+    {
+     "p": "The body and spirit also remain Arcane Connections to one another while separated. The link to the magus’ spirit, once established, cannot be severed by any known means, other than by death or Final Twilight. The enchantments in his spirit can only be removed by Disenchantment Ritual Magic; enchantments in his Body are also destroyed if the body is physically destroyed. Removal or destruction of the effects bound into his talisman can result in Twilight, insanity, or death."
+    },
+    {
+     "caja": "The Great or Consummate Talisman",
+     "p": [
+      "The magus does not benefit from the Minor Virtue Great Talisman (Chapter 10), as Blending With Substance already permits him to abuse his body in this way. He does benefit from the Major Virtue Consummate Talisman and may then instill Muto Vim effects and Names of Power into himself.",
+      "If a magus wishes to Initiate Consummate Talisman, he does not need Great Talisman as a prerequisite if he has Inscription on the Soul. Consummate Talisman does not replace Inscription On The Soul in the way that it replaces Great Talisman; the Initiate gains no Ordeal bonus from having Inscription on the Soul.",
+      "The magus can accept the required Ordeal of Deleterious Circumstance, but in practice need not worry about loss of his talisman."
+     ]
+    },
+    {
+     "caja": "Vulgar Alchemy and Blending With Substance",
+     "p": [
+      "Vulgar Alchemy (see Chapter 5: Hermetic Alchemy, Vulgar Alchemy) allows the magus to discover new Shape and Material items. However when first discovered, they only apply to Vulgar Alchemy enchantments of charged and lesser enchanted devices. To use such an item in Blending With Substance requires the magus to experiment further until he has incorporated the new item fully into Hermetic theory. (That is, when he is able to write a tractatus about the bonus item, according to the Vulgar Alchemy rules.)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-fantasma",
+   "n": "El fantasma viviente",
+   "pags": "70-74",
+   "pdf": 70,
+   "bloques": [
+    {
+     "h": "Living Ghost — Major Hermetic Mystery Virtue"
+    },
+    {
+     "p": "This terrible and mysterious rite teaches the secret of binding a willing magus’s spirit to an area (the Haunt) before death, and then ritually murdering him so as to allow him to become a free-willed ghost. Suicide is, of course, a mortal sin, and this rite has been suppressed and is regarded with horror by many sane magi."
+    },
+    {
+     "p": "Unlike many true ghosts, the Living Ghost retains his consciousness, abilities, and the ability to learn; however, some personality traits are modified or eliminated by the lack of a body (see Ghosts in Ars Magica, in this chapter)."
+    },
+    {
+     "p": "Note also that one’s protection under the Code of Hermes nominally ends at death; while he may retain sympathy and friendship with his sodales, all Hermetic status and legal protections are immediately lost. However Living Ghosts are very rare, and the issue has never been tested at Tribunal."
+    },
+    {
+     "p": "The binding and ritual murder is a form of Mystery Ordeal, discovered as part of the Initiated Virtue Living Ghost. The transformation requires a long preparation, expressed in game terms by the invention and casting of Mystery Ritual Magic spells."
+    },
+    {
+     "c": "Preparing for the Transformation"
+    },
+    {
+     "p": "The magus must invent versions of the Mystery spells Bind the Living Ghost and Transformation of the Living Ghost. The rituals are described in terms of Hermetic spells, but this is just to describe the process of working in the laboratory to prepare them — they are really time-consuming preparations for the coming Ordeal of death. Each magus requires his own unique versions of these spells, and only magi Initiated into the Mystery of the Living Ghost can invent or cast the spells."
+    },
+    {
+     "c": "Bind The Living Ghost"
+    },
+    {
+     "p": "Cr(Pe/Re)Me(Co) (30 + area Size)"
+    },
+    {
+     "p": "R: Per, D: Special, T: varies, Mystery Ritual The magus’s Bind the Living Ghost Ritual defines his Haunt, the area his ghost is bound to, which provides a place of safety within which the ghost is immune to the call of death. This is the culmination of the Mystery, in which the magus dies, and his body crumbles away not even leaving dust — there must be nothing left to tie the magus to life, only his Haunt."
+    },
+    {
+     "p": "The magus must increase the design target of the spell to one of the area Targets: Circle, Room, Structure, or Boundary, and may increase the Size beyond the basic Size. (Circle Target appears to offer an easy design level, but is very risky due to the number of rolls needed to scribe a circle correctly (see ArM5, page 112: Ring) and the ease with which the scribed circle may be broken. Boundary is the favored Target.)"
+    },
+    {
+     "p": "Note the number of levels used to increase the target size, as it is used in the design of Transformation of the Living Ghost."
+    },
+    {
+     "p": "(Base 30, + magnitudes to increase area from Individual)"
+    },
+    {
+     "p": "Example: Graculus is preparing to become a Living Ghost, and chooses a generous Haunt, an area about 1,000 paces across (Boundary +2 magnitudes). His Bind The Living Ghost Ritual will be level 60 (base 30 +30 to increase Size). The Haunt includes his laboratory and the tower in which he has lived and worked, and the area around it, limited by a low wall that the grogs build to his instruction."
+    },
+    {
+     "c": "Transformation of the Living Ghost"
+    },
+    {
+     "p": "(Te)(Fo) Gen R: Per, D: Special, T: Ind, Mystery Ritual This is a unique transformation, specific to the individual magus. The spell uses his best Arts, and defines his power as a ghost. There is a transformation limit to the Might Score he may achieve, equal to his best Technique and Form combination, including Puissant Arts, and any applicable Magical Focus; e.g., self-transformation, death, or ghosts and corpses."
+    },
+    {
+     "f": "Transformation Limit = Best Technique and Form Combination"
+    },
+    {
+     "p": "The magus must also include levels in the spell design for the size of Haunt in his Bind the Living Ghost Ritual"
+    },
+    {
+     "c": "Size Levels = Levels Added to Increase"
+    },
+    {
+     "p": "Target of Bind the Living Ghost"
+    },
+    {
+     "p": "Example: Graculus’ best combination is Rego (28) Mentem (26). He has a Major Magical Focus in Necromancy (ghosts and corpses), so his maximum transformation limit is 28+(2 x 26) or 80."
+    },
+    {
+     "p": "He chose a 1,000-pace area (Boundary +2 magnitudes) as his Haunt, which increases Bind the Living Ghost by 30 levels. He must dedicate 30 levels of his transformation limit to match the size of Haunt."
+    },
+    {
+     "p": "The base level of the Ritual (before additions for Size) determines the Living Ghost’s Might Score after transformation, but Might Score cannot exceed his transformation limit. In addition, the final level of the Ritual must be at least equal to the transformation limit."
+    },
+    {
+     "f": "Might Score = Ritual Spell Level – Size Levels"
+    },
+    {
+     "p": "The Might Score is limited by the transformation limit. The Ritual spell level must equal or exceed the transformation limit."
+    },
+    {
+     "p": "Example: Graculus’ transformation limit is 80 so the final spell level must be at least 80: he plans a spell of exactly that level. (His ultimate limit is whatever he can devise with his Lab Total.) His Haunt requires 30 levels, so his Might Score will be (80 – 30) = 50."
+    },
+    {
+     "p": "His ritual is thus The Living Ghost, Rego Mentem 80, Pers, Mom, Boundary +2, and provides him with a Might of 50. He can expect an immortal existence as an extremely powerful spirit. Without the Magical Focus, he would have been much more limited and forced to trade Might for the size of Haunt."
+    },
+    {
+     "c": "A Living Ghost"
+    },
+    {
+     "p": "To invoke the transformation, the magus casts Transformation of the Living Ghost to prepare the spirit to accept a Might Score, and then Bind The Living Ghost, which destroys the body and binds the spirit to the Haunt."
+    },
+    {
+     "p": "The magus only gets one chance to perform this Ordeal, as he dies whatever the result. If he succeeds, he gains Magic Might and becomes a ghost: an immortal, unaging spirit. (See Appendix A: Immortal Magi for descriptions and rules for immortals and immortal magi.)"
+    },
+    {
+     "p": "Becoming a Living Ghost transforms the magus’s spirit into something more powerful and more flexible than the ghost of a dead person. Living Ghosts, as the name implies, are akin to the free spirits that roam Mythic Europe: They are fully aware of themselves and their situation, retain full memory and form new memories normally, and may learn and change (although their immortal nature makes this difficult). A Living Ghost has no more or less reason to continue its existence than a living being and cannot be laid to rest simply by completing a task, like a many simple, dead, ghost, as it has chosen immortality by these means and retains its will and purpose. It is, however, dependent on the continued link to its Haunt."
+    },
+    {
+     "p": "As detailed below (Ghosts in Ars Magica), ghosts retain all their characteristics except solidity. They are insubstantial to the real world but appear solid to other ghosts and insubstantial spirits."
+    },
+    {
+     "p": "The magus retains a link to his talisman, and may continue to enchant and improve it. If he used Inscription on the Soul to enchantment his spirit, then those enchantments continue, and he may continue to enchant the spirit directly. Otherwise he must protect and care for the physical talisman, and hide it carefully within the Haunt."
+    },
+    {
+     "c": "Learning and the Immortal Spirit"
+    },
+    {
+     "caja": "Ghosts in Ars Magica",
+     "p": [
+      "The following first appeared in Calebais: The Broken Covenant, but is repeated here as it is important to define ghosts properly.",
+      "Many ghosts are dark, sinister souls, living tormented existences in the physical world without being able to affect it in any real way. They are often confused, sometimes violently insane, and may hate and fear the living or take pleasure in sharing their suffering. Others may be of good heart and only seek to put right what their passing made wrong, or have become ghosts because they lived too long in a magical aura. Ghosts are as individual as living beings, and each has its own distinct personality.",
+      "The appearance of ghosts can vary, from seeming completely substantial, so real that they even feel solid, to simply a luminous haze in the air with only vague similarities to the human form. Most ghosts can become invisible at will, hidden except to those possessed of Second Sight or similar abilities, but only a few can come close to a state resembling solidity; most remain translucent and rippled, like a reflection in deep water. As they spend their Might Pool, they also lose their clarity, fading away completely when exhausted.",
+      "Apart from coming to terms with their noncorporeal nature, ghosts cannot learn or change; they are trapped with the mindset and skills they when they died. They may be able to teach others some of what they knew, but the distance of the grave combined with the difficulty of maintaining their existence means that they tend to forget what they are doing very easily. Characters studying from a ghost must start over each day of study, reintroducing themselves every time. This is frustrating for the character and for the ghost, and should be more trouble than it is worth.",
+      "Many ghosts do not realize they are dead, and refuse to believe those who say that they are. Only ghosts who accept their nature and have become used to their incorporeal forms can move through solid walls, ignore Fatigue penalties or wounds, or in any way act as if they were not living, breathing humans. For most ghosts, the physical world is as real as ever, except that people seem to play tricks on them or do not always see them. Ghosts are solid to one another, of course, and interact in all ways as if they were flesh and blood. For most ghosts, the physical world is as real as ever, except that people seem to play tricks on them or do not always see them.",
+      "Ghostly magi can also cast spells, just as they did in life. These spells are not physical and cannot affect the physical world, but they are realistic illusions. A Perdo Corpus spell might cause a flash of pain, while a Creo Aquam spell might cause a powerful chill as ghostly waters rush past. However, Imaginem, Mentem, and Vim magics still affect the living normally, as can some Animal (animal minds) and Ignem (light) effects.",
+      "Most ghosts have some sort of magical power to affect the physical world, even if it is only a mundane activity appropriate to their duties and desires in life. Ghostly magi typically have the power to make their spells “real,” affecting the living as if their spells were cast in flesh. These powers usually cost them some of their Might to activate, but they gain this back over time, and a day is typically sufficient to bring them back to full strength. If they lose all their Temporary Might Points, or are injured or killed by magic or other ghosts, they return after a day or so, as whole as before, with no memory of what happened.",
+      "Permanently destroying a ghost is extremely difficult. However, every ghost has fetters that binds it to life. When the ghost deals with the tasks it left unfinished, or address whatever circumstances prevent it from passing on, it fades away forever. This should be a very rare occurrence, worthy of more than a simple declaration; the storyguide should describe the process in detail, portraying a vivid event. A ghost leaving the confines of the mortal world is an awe-inspiring event. Treat this scene with the reverence it deserves, and make it memorable.",
+      "When they pass on, ghosts can leave raw vis behind. This vis is often as ghostly as they were, tied to a memento of the haunting, although there are magical ways to harvest this. A Muto Mentem spell with a physical requisite can make the item and the vis temporarily solid, and the vis will change with it. Rego Mentem can transport the ghostly objects, and Rego Vim can siphon the vis into some other container. Finally, even if they cannot move it, magi can always use ghostly vis simply by touching it."
+     ]
+    },
+    {
+     "caja": "Hazards of Becoming a Living Ghost",
+     "p": [
+      "If the magus enchanted his body, the enchantments are broken when his body is destroyed. If he had the Virtue Inscription on the Soul, and became his own talisman, he had the option to restrict himself to enchanting his spirit only. If he kept to this restriction, there is no problem in becoming a Living Ghost. If, however, he succumbed to the temptation to enchant his body as part of his talisman, then when he destroys his body the physical part of his talisman is shattered and those intimate enchantments and attunements broken; he gains 1 Warping Point for every body- or item-linked attunement that is broken. This is one single Warping event so he must check for Twilight if he gains 2 or more points.",
+      "Entering Twilight during the process of dying means that the Moment of the rituals will have already expired when he emerges, so when (if) he leaves Twilight, he will be dead but unbound, having failed the Ritual. If he avoids entering Twilight, then the Ritual bindings of the Mystery transform his spirit as it leaves the body and he becomes a Living Ghost.",
+      "(See also Inscription on the Soul earlier in this chapter.)"
+     ]
+    },
+    {
+     "p": "As an immortal and unaging spirit, the spirit is now resistant to change, and so also resists attempts to study and learn. As the Living Ghost of a magus, he may circumvent this limit by enchanting his talisman as in Appendix A: Immortal Magi."
+    },
+    {
+     "c": "Familiars and the Living Ghost"
+    },
+    {
+     "p": "If a magus have a spirit familiar, then it automatically stays with him, and requires no extra vis to do so, as it is already a free spirit."
+    },
+    {
+     "p": "Otherwise, his familiar faces a choice when he chooses the path of death: it may remain in life and lose the magus, or join him in living death by sharing the Ritual ordeal, provided the magus expends additional pawns of raw vis equal to the Familiar Bond Score/5 (round up). (The Mystery allows for this — see also Appendix A: Immortal Magi, Becoming Immortal with a Familiar.)"
+    },
+    {
+     "c": "The Haunt"
+    },
+    {
+     "p": "A Living Ghost depends on the continued existence of its Haunt; if the Haunt ceases to exist, the spirit is unbound and loses its integrity, becoming a normal ghost and eventually fading away. It is unwise therefore to use a Circle target unless the caster is very certain of its permanence — any break destroys its effectiveness."
+    },
+    {
+     "p": "A Room or Structure can be damaged and even fall into ruin, and yet remain as a Haunt; but if it is demolished and the site cleared, it ceases to exist. This is the reason why ghosts are so often seen during renovation and especially demolition work on old buildings; any changes made threaten their continued existence. It is also why one does not hear of ghosts apparently “walking in the air” on the upper stories of no–longer-existing buildings; when the building goes, so does the spirit. Ghosts do however often regard the environment as it was in their time, and show a fondness for walking through doors or gazing out of windows that have been subsequently bricked up! Despite this they are fully aware of the changes; it’s just that old habits die hard."
+    },
+    {
+     "p": "A Boundary is the most stable and long-lasting choice of Target. If the boundary of the place changes, the place may change but does not cease to exist; it may shift, contract, expand, or even merge with other places, but in most cases it takes extreme destruction to make a bounded area cease to exist. The ghost conventionally follows the floor level and environment of the new boundary, although it can, of course, pass insubstantially through walls."
+    },
+    {
+     "c": "Magic and the Living Ghost"
+    },
+    {
+     "p": "Once the magus becomes a Living Ghost he has a Magic Might score as determined by the Ritual spell. He can spend and regain Might points like a normal ghost, including:"
+    },
+    {
+     "l": [
+      "Ghostly Body, 0 points, constant, Mentem: a Living Ghost is aware that he is a ghost, and can turn invisible at will, pass through walls, ignore physical attacks and fatigue or wound penalties, and otherwise take advantage of the spirit form.",
+      "Ghostly Magic, 1 or more points, by Initiative, by spell: a Living Ghost can make a spell he casts affect the physical world, by spending 1 point of Temporary Might per magnitude of the effect.",
+      "Ghostly Vis, 1 or more points (special), by Initiative, by spell: the Living Ghost can permanently expend points of Might Score, with each point equivalent to one pawn of raw vis. As ghosts, they still have Fatigue levels even though they may ignore Fatigue penalties. Spellcasting, and spellcasting Virtues may still require expenditure of Fatigue and inflict Wounds, and Living Ghosts may be rendered unconscious (which causes the ghost to fade away until consciousness returns). Loss of all Might points also makes the ghost fade away temporarily."
+     ]
+    },
+    {
+     "c": "Manipulating the World as a Ghost"
+    },
+    {
+     "p": "Insubstantial beings cannot directly handle substantial objects, which hinders work in the laboratory and elsewhere. Magi preparing to become Living Ghosts typically prepare with spells and enchantments that help a ghost affect the world. Ghosts can use magic such as Rego Terram to move objects, or Rego Corpus to animate a body as a vehicle for the spirit. If the Living Ghost uses a Rego spell that allows willed control over a body, he may possess the body and use its senses too while the spell lasts."
+    },
+    {
+     "p": "They may also prepare enchanted devices that function at mental command (and so can be triggered without expenditure of Might)."
+    },
+    {
+     "p": "The ghost can leave his Haunt if possessing a body. However, if the possession spell ends, or the ghost is otherwise forced from the body while outside the Haunt, he “dies” and becomes a non-living ghost. It may be difficult for outsiders to tell a non-living ghost from a Living Ghost, but he is now fixed and can no longer learn, and has a rigid, locked personality. (See above for descriptions of ghosts.)"
+    },
+    {
+     "p": "The Living Ghost can work in a laboratory, provided he can manipulate objects in the lab (via spells or devices), and can use vis normally if in contact with it. In particular, he can invest further enchantments into his talisman."
+    },
+    {
+     "p": "Some magi are content to live out the years in their laboratory, discouraging any intervention from the outside world. Others find the urge to move around from their confines to be too much, and succumb to the temptation to bind their spirit into various corpses, and have been perhaps the source of various tales of “living dead” monsters."
+    },
+    {
+     "p": "Magi are also advised that Church exorcism of a possessed body can be frighteningly effective."
+    },
+    {
+     "c": "Re-Enchanting the Spirit"
+    },
+    {
+     "p": "The expenditure of Might Score to take the place of vis is powerful and useful, but leaves the ghost reduced in strength. However, it is possible to restore (or even increase) Might Score. To do so, the Living Ghost opens additional spaces in her talisman, but leaves them unused. Then she recasts her Transformation of the Living Ghost Ritual spell, and the unused spaces are used up, and converted to Might Score (capped by the Transformation ritual design)."
+    },
+    {
+     "p": "Example: Graculus Defunctus found himself in a sticky situation, and used 15 points of Might Score as vis, reducing his Might Score from 50 to 35. His Haunt is a Boundary+2 magnitudes (1,000 paces across), so his Transformation of the Living Ghost Ritual provides him with a maximum Might Score of (level – 30) points. Fortunately, he prepared a powerful level 80 ritual before he died, so he can restore his Might to a maximum of 50."
+    },
+    {
+     "p": "He has a store of vis in the laboratory: he spends a season and opens another 12 spaces (12 pawns of vis) in his talisman (his spirit, as he has Inscription on the Soul), and then repeats his Transformation of the Living Ghost ritual, spending another 16 pawns of vis. His Might is restored to 35+12 = 47, still less than his maximum Might of 50. The 12 spaces in his talisman should be noted as used — they cannot now be instilled with effects (although Graculus can still open more spaces)."
+    },
+    {
+     "p": "The magus can also create an improved Transformation of the Living Ghost ritual, if he can devise one and remember it — although it will take a considerable effort to keep such a powerful Ritual using the methods of binding it into his talisman."
+    },
+    {
+     "p": "The magus may then open more spaces and cast the improved Ritual to increase his Might Score above the original level. His Might Score is still limited by his best Technique and Form combination."
+    },
+    {
+     "caja": "Possess the Living Host",
+     "p": [
+      "ReCo 30 R: Touch, D: Moon, T: Ind Allows a ghost to enter and take complete control of a body. While in control of the body, the possessing spirit may use the body’s senses. The spell does not control the mind of the possessed body, nor provide access to the skills or memories of the host, and if the possessing spirit is distracted and fails to direct the body, the living mind may attempt to control the body. The possessing spirit may use Mentem magics to read the host’s memories.",
+      "When the spell ends, the host will remember all that has happened, unless Perdo Mentem magics are used to erase memories.",
+      "A very similar spell, Possess the Deceased Host, allows the ghostly magus to possess a corpse and animate that. Charm Against Putrefaction, CrCo 10, is also recommended."
+     ]
+    }
+   ]
+  }
+ ]
+}

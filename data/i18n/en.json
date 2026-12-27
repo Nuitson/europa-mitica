@@ -143,7 +143,13 @@
   "Formas": "Forms",
   "Nivel": "Level",
   "Faltan": "Needed",
-  "PX": "XP"
+  "PX": "XP",
+  "‹ Anterior": "‹ Previous",
+  "Siguiente ›": "Next ›",
+  "Por página": "Per page",
+  "Todas": "All",
+  "Páginas de la tabla": "Table pages",
+  "Calendario": "Calendar"
  },
  "re": [
   ["^Alianza (.+)$", "Covenant $1"],
@@ -152,6 +158,8 @@
   ["^Saga de (.+)$", "Saga of $1"],
   ["^Vis · (.+)$", "Vis · $1"],
   ["^(\\d+) hojas?$", "$1 sheet(s)"],
-  ["^(\\d+) miembros?$", "$1 member(s)"]
+  ["^(\\d+) miembros?$", "$1 member(s)"],
+  ["^(\\d+)–(\\d+) de (\\d+)$", "$1–$2 of $3"],
+  ["^Página (\\d+)$", "Page $1"]
  ]
 }

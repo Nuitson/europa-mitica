@@ -1,0 +1,777 @@
+{
+ "fuente": "«Aprendices» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "c-encontrar",
+   "n": "Encontrar un aprendiz",
+   "pags": "23-26",
+   "pdf": 23,
+   "bloques": [
+    {
+     "h": "Pueritia: De los 8 a los 14 años"
+    },
+    {
+     "p": "La niñez dura de los 8 a los 14 años, considerada universalmente como la edad en la que un niño entra en la pubertad. La niñez, en transición desde la infancia, se caracteriza por un aprendizaje social concentrado y prolongadas incursiones desde el hogar familiar en el complicado mundo de los adultos. En esta etapa de la vida, un niño puede ayudar al padre del mismo sexo en las tareas diarias, ya sea en el hogar, en el campo o en el taller. Esta es la edad en que los niños y niñas nobles son acogidos, dejando su hogar familiar para vivir con otra familia noble. Los niños destinados al clero a menudo pasan el día aprendiendo a leer con el sacerdote local o con el secretario de la parroquia."
+    },
+    {
+     "p": "Es probable que los personajes niño sin el Don sean hijos e hijas de habitantes de la alianza o de personajes compañeros cercanos. Así como un hijo se incorpora a la vocación de su padre, también un niño puede imitar las diversas aventuras de su padre. En esta etapa de la vida, los personajes niños pueden viajar distancias cortas por sí mismos, y pueden servir como mensajeros, sirvientes y repartidores útiles. Una hija podría ser dejada desatendida para deshierbar un jardín, ordenarle ir a buscar agua, y quedarse en casa para cuidar a los niños más pequeños."
+    },
+    {
+     "p": "Las alianzas proveen una atmósfera más amable para los niños con el Don. Mientras que cada individuo sufre las mismas dificultades por la repulsión social generada por el Don de un niño, en general los habitantes de las alianzas conocen sobre estos sentimientos, y muchos se acostumbran al niño con el tiempo. Una vez más, la cuestión es la proximidad. Un habitante de la alianza que pasa la mayor parte de su vida fuera de los terrenos inmediatos - un leñador, un quemador de carbón o un pastor - nunca superará sus sentimientos hacia el niño. Este mismo hombre sabe de qué lado está su beneficio con la alianza, sin embargo, y no actuará en contra del niño, aunque no pueda soportar estar en su presencia."
+    },
+    {
+     "h": "Creciendo"
+    },
+    {
+     "p": "La mayoría de los personajes mundanos aprenden a ser adultos copiando a sus padres del mismo sexo, tanto vocacional como socialmente. Al igual que sus padres, los personajes grogs y compañeros trabajan la mayor parte del año, siguiendo a sus mayores a través de la vida, tanto en el trabajo como en el juego. Los hijos varones siguen a su parens al trabajo, donde se les asignan tareas simples que deben realizar antes de pasar a tareas más complejas a medida que maduran. Las niñas trabajan en el hogar y en el campo con la madre, copiando tareas simples y aceptando gradualmente más y más responsabilidades."
+    },
+    {
+     "p": "Un padre entrena a su hijo para que lo reemplace. Esto probablemente no es un acto consciente; la mayoría de los padres crían a sus hijos de la misma manera en que fueron criados, nunca cuestionando si es correcto o si podría hacerse mejor. Vocacionalmente, un padre le enseña a su hijo lo que sabe, y una madre hace lo mismo con su hija. Las escuelas están fuera del alcance de la mayoría de los padres, y muchos de los que podrían permitírselo preferirían ver a un hijo sentado a horcajadas de un destrero que sobre un escritorio."
+    },
+    {
+     "p": "En algunas zonas existe la escolarización, a menudo lecciones rudimentarias impartidas por un párroco que tiene alguna pequeña obligación de enseñar a los niños locales a leer y escribir. Esto generalmente les cuesta algo a los padres - una comida semanal, leña, una gallina - y también priva a los padres de la mano de obra del posible estudiante. La vida es dura, y muchas manos hacen una tarea fácil. Algunos padres se están dando cuenta de las oportunidades para un niño educado, especialmente los hijos de familias mercantes adineradas y las órdenes más bajas de la nobleza. El segundo y tercer hijo son famosos por entrar a la Iglesia para hacer carrera, y el aprendizaje en la parroquia o en la escuela de la catedral a menudo allana el camino. Las escuelas parroquiales, las escuelas catedralicias y las universidades se detallan en Arte & Academia, capítulos 6 y 7."
+    },
+    {
+     "p": "Para aquellos que están fuera del aprendizaje institucional, la mayor parte de su aprendizaje se obtiene copiando a un instructor, a menudo un padre. Al igual que sus padres, los personajes grogs y compañeros deben trabajar durante dos estaciones y obtener dos estaciones \"libres\" al año. Un padre pasa una de las estaciones libres entrenando al niño, quien recibe puntos de experiencia basados en la Calidad de la Fuente de Entrenamiento del padre. Cada Habilidad puede ser incrementada a través de la formación, siempre y cuando se cumplan los requisitos tanto para el formador como para el alumno (ArM5, página 246)."
+    },
+    {
+     "p": "Crecer en una alianza es similar a crecer en una aldea, pueblo u otro asentamiento, pero difiere en aspectos importantes. Típicamente, las alianzas tienen una mejor comprensión de los diversos habitantes de la Europa Mítica, aunque no siempre es así. Una madre de la alianza probablemente tranquilizará a un niño que dice que un hada le robó sus zapatos, mientras que una madre de la aldea podría golpear al niño por mentir u ofender al ser feérico. Las Habilidades sobrenaturales son mejor aceptadas, y los magos pueden pedir a aquellos con aptitud que acepten responsabilidades adicionales. A un niño con Clarividencia se le puede pedir que busque nuevas regiones en el bosque cercano, y a un niño con Premoniciones se le puede pedir que acompañe los productos de la alianza al mercado. Naturalmente, los amigos del niño quieren acompañarlo."
+    },
+    {
+     "p": "La vida fuera de la alianza es más difícil, especialmente para un niño con el Don. Dependiendo de las circunstancias, sus padres pueden seguir amándolo y protegiéndolo. Por otro lado, pueden haber sido expulsados de la ciudad debido a su peculiar hijo. Los amigos deben ser pocos para un niño con el Don que vive fuera de una alianza, donde los compañeros de juego son por lo menos más probables, si no garantizados. Todo depende del jugador y de la compañía, y del tipo de historias que el grupo desee contar. Una niña con el Don podría ser condenada al ostracismo de la sociedad y enviada a vivir con la bruja local, que la obliga a llevar a cabo peligrosas misiones en el bosque feérico para recoger ingredientes para sus asquerosas pociones. Un niño con el Don también podría vivir en la ciudad, evitando a los matones de la calle y encontrando paz sólo en la casa de su padre, su único amigo, un niño de la misma edad al que conoce desde su nacimiento."
+    },
+    {
+     "caja": "Grog: Pilluela",
+     "p": [
+      "Características: Int -1, Per -2, Pre +3, Com +3, Fue -2, Vit 0, Des +1, Rap +1 (Modificador de características -2)",
+      "Tamaño: -3 Edad: 11 (11)",
+      "Virtudes y defectos: Hija de un criminal marcado; Discreta, Alentadora; Pequeña Rasgos de personalidad: Traviesa +3, Determinada +2, Leal -1 Combate:",
+      "Esquivar: Inic -1, Ataque n/d, Defensa +1, Daño n/d Aguante: -2 Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-2), -3 (3-4), -5 (5-6), Incapacitada (7-8), Muerta (9+)",
+      "Habilidades: Conocimiento de área 2 (calles secundarias), Atletismo 1 (evitar la persecución), Atención 1 (guardias de la ciudad), Pelea 1 (esquivar), Encanto 1 (guardias de la ciudad), Don de gentes 1 (adultos), Embaucar 2 (guardias de la ciudad), Liderazgo 3 (compañeros), Prestidigitación 2 (robar en los bolsillos), Música 2 (cantar), Idioma materno 5 (jerga de ladrones), Sigilo 1 (seguir a la gente), Supervivencia 2 (encontrar agua dulce)",
+      "Equipo: Ropa raída, capa desgastada y una daga escondida.",
+      "Carga: 0 (0)",
+      "Apariencia: La pilluela es una niña pequeña, pecosa, sucia, con dedos rápidos y ojos de hurón.",
+      "La pilluela es la hija de un forajido que huyó de su abusivo hogar y vive en las calles de una gran ciudad. Ha hecho amigos a través de sus imaginativas canciones, que por lo general se burlan de algún dignatario local o de alguna celebridad del mercado. Su objetivo inmediato es liderar una banda de niños ladrones. La pilluela comenzó con la infancia exploradora. El personaje tiene espacio para otra virtud y un defecto menor."
+     ]
+    },
+    {
+     "caja": "Semilla de historia: Un fantasma improbable",
+     "p": [
+      "Mientras viajan por un pueblo, un mago y sus compañeros oyen rumores de un castillo abandonado cercano atormentado por un fantasma. Los aldeanos evitan el lugar, pero los rumores pueden inducir al mago a investigar. Los fantasmas pueden ser entretenidos y, si es un espíritu mágico, puede indicar un aura mágica. El castillo es una estructura maltrecha, salpicada de montones de escombros y cubierta de hiedra y arbustos espinosos. Tan pronto como el grupo comienza a explorar el área, los miembros mundanos se ven plagados de efectos mágicos menores. El suelo se mueve y causa resbalones, las capas se tensan alrededor de las gargantas y los gritos espeluznantes se oyen. Pero no es un fantasma el que causa los contratiempos; un niño con el Don de nueve años se esconde en las ruinas, usando su habilidad para forzar las turbulencias y lograr un buen efecto. ¿Puede el mago descubrir la verdad y posiblemente tomar al niño como su futuro aprendiz?"
+     ]
+    },
+    {
+     "h": "Aprendizaje hermético"
+    },
+    {
+     "p": "La mayoría de los aprendices comienzan su aprendizaje durante la infancia. Varias otras tradiciones mágicas, incluyendo muchos hechiceros limítrofes y seguidores de tradiciones rivales, también seleccionan a un aprendiz mientras éste es un niño. Una vez encontrado, el aprendiz acompaña a su nuevo maestro a su nuevo hogar, donde comienza su formación. Aunque esto a menudo es emocionante, también puede ser aterrador; el niño está abandonando el mundo conocido - por muy doloroso que sea - por un mundo nuevo. El viaje hacia una nueva vida puede ser muy desalentador. Un mago amable le habla al niño del compañerismo, la comunidad y el poder que le espera. Un mago malvado usa al aprendiz como le plazca y no le importan ni un ápice los sentimientos del niño."
+    },
+    {
+     "h": "Encontrando un aprendiz"
+    },
+    {
+     "p": "La mayoría de los Tribunales, la Orden de Hermes no tienen una rama dedicada de sirvientes que busquen individuos con el Don para convertirse en aprendices. El Tribunal de Tebas es una excepción, como se detalla en Sundered Eagle: The Theban Tribunal. En otros Tribunales, cada mago encuentra su propio aprendiz. El modelo tradicional tiene al mago recorriendo los pueblos rústicos y la miseria urbana de la Europa Mítica, en busca de un joven con el Don. La casa Bonisagus tiene una segunda opción, más fácil, porque un mago Bonisagus puede tomar el aprendiz de otro mago. Aún y así, esa casa tiene reglas para aquellos miembros que ejercen esta opción, de modo que la práctica no sea utilizada en exceso o gravosa (ver Casas de Hermes: Castas, página 19)."
+    },
+    {
+     "p": "La forma más segura de encontrar un aprendiz es una aventura, diseñada por el Director de Juego para el mago del jugador. Sin embargo, esto puede no convenir a los otros jugadores o a la compañía en su conjunto, que pueden estar interesados en otro tipo de aventuras. Un jugador puede declarar que su mago está pasando una estación buscando un aprendiz. El jugador hace una tirada de Percepción + dado de estrés contra un Factor de Dificultad de 12 para encontrar con éxito a un aprendiz (ArM5, página 168). Debido a que el éxito es difícil, un jugador tiene la opción de buscar la ayuda de otro personaje jugador o personaje del Director de Juego que pueda disponer de tiempo para ayudar al mago que busca. El personaje asistente hace una tirada de Característica + Habilidad contra un Factor de Dificultad de 12. El éxito reduce el Factor de Dificultad del mago en 3 si el asistente es un personaje de jugador o en 1 si el asistente es un personaje del Director de Juego. Se permiten varios asistentes. Tanto el mago como sus ayudantes deben pasar toda la estación buscando un aprendiz. Los asistentes pueden incluir personajes como una compañera erudita que hace una tirada de Comunicación + Conocimiento del Área mientras investiga a las monjas vecinas, un caballero que usa Presencia + Etiqueta para hacer preguntas discretas en la corte, y un pícaro que usa Inteligencia + Don de gentes para obtener información de los aldeanos."
+    },
+    {
+     "p": "Los magos Ex Miscellanea del linaje de Pralix son muy buenos en la detección de individuos con el Don, utilizando la virtud sobrenatural Comprensión que es inherente dentro de la línea (Houses of Hermes: Societates, página 128). Tal mago se concentra en encontrar magos con el Don para traerlos a la Orden, en lugar de niños con el Don como aprendices, pero un mago buscador de aprendices que conozca a tal mago pralixiano podría pedirle ayuda. Como la mayoría de los magos no tienen esta virtud sobrenatural, muchos han diseñado hechizos para facilitar la búsqueda de un aprendiz. Desafortunadamente, tales hechizos no siempre son precisos. Detectar el Don no es tan sencillo como detectar un aura mágica o un objeto encantado. Los poderes sobrenaturales son más comunes que el Don, y los hechizos diseñados para detectar el Don a veces indican inexactamente aquellos que poseen otros rasgos sobrenaturales."
+    },
+    {
+     "caja": "Compañero: El Hijo del comerciante",
+     "p": [
+      "Características: Int +1, Per 0, Pre +1, Com +3, Fue 0, Vit 0, Des -1, Rap 0 (Modificador de características -1)",
+      "Tamaño: -1 Edad: 13 (13)",
+      "Virtudes y defectos: Hijo de comerciante; Rico, Heredero de Fe verdadera; Suerte, Reliquia; Secreto oscuro, Presuntuoso; Obsesión (con las vidas de los santos), Falto de aliento.",
+      "Rasgos de personalidad: Matón +3, Valiente +2, Leal +1 Combate:",
+      "Esquivar: Inic -1, Ataque n/d, Defensa +1, Daño n/d Daga: Inic +2, Ataque +1, Defensa +2, Daño +2 Aguante: -1 Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-4), -3 (5-8), -5 (9-12), Incapacitado (13-16), Muerto (17+)",
+      "Habilidades: Conocimiento de área: Area A 1 (personas), Conocimiento de área: Área B 1 (historia), Manejo de animales 2 (mulas de carga), Regatear 2 (mejor precio), Pelea 2 (daga), Conocimiento de la Iglesia 3 (días de los santos), Don de gentes 2 (comerciantes), Liderazgo 3 (transportistas), Lengua viva 3 (terminología comercial), Idioma materno 5 (terminología comercial), Profesión: Comerciante 2 (tipos de cambio), Montar 2 (largas distancias), Supervivencia 2 (carreteras)",
+      "Equipo: Ropa fina de comerciante Carga: 0 (0)",
+      "Apariencia: El hijo del comerciante es de constitución y altura medias, con rasgos y color comunes a la zona de su nacimiento. Vestido con ropa fina, se ve incómodo, y continuamente se mueve y le pica su ropa.",
+      "El hijo del comerciante es un buen ejemplo de un personaje diseñado para desarrollarse según un plan predestinado. El jugador, en última instancia, quiere que el personaje abandone su camino mercantil y se convierta en un fraile predicador, muy parecido a San Francisco de Asís. Al crecer, el hijo del comerciante está fascinado con la vida de los santos, tanto en la recopilación de historias como en la visita a los lugares de martirio de los santos. Durante una de estas excursiones, encontró una reliquia sagrada, y el jugador asume que la veneración de la reliquia y del santo asociado llevará al personaje a ganar la Fe verdadera. Afortunado desde su nacimiento, el personaje tiene una medida de exceso de confianza que podría causar problemas.",
+      "En algún momento, el hijo del comerciante descubrió las prácticas comerciales ilegales de su padre, y teme que si es de dominio público lleve a la ruina de su familia. Mientras empieza a detestar los negocios, ama a su familia. El jugador espera que la tensión resultante entre guardar el secreto de su familia y su repulsa a la vida mercantil desencadene ese evento que cambia su vida y que conduce a la Fe verdadera.",
+      "El hijo del comerciante se basa en la muestra de infancia viajera. Debido a que es rico, recibió 20 puntos de experiencia por cada uno de los últimos cinco años, 160 en total."
+     ]
+    },
+    {
+     "h": "Convertirse en aprendiz"
+    },
+    {
+     "p": "La mayoría de las veces, el proceso es abrumadoramente fácil: es una declaración de intenciones seguida de una estación de acción. Una vez que el niño es encontrado, el mago regresa a la alianza con el niño y declara que el niño es su nuevo aprendiz. Para finalizar y legalizar el procedimiento, el mago abre las Artes de su nuevo aprendiz. La niñez es la etapa más común de la vida para iniciar un personaje aprendiz, y ocho es la edad media que un personaje se convierte en un aprendiz. Si el personaje niño empieza a jugar antes de convertirse en aprendiz, debe darle al personaje Habilidades generales que reflejen sus primeros años de vida, habilidades que habría aprendido durante su infancia temprana. Todas las Habilidades generales están disponibles para personajes de ocho años de edad y mayores. Las Habilidades restringidas también pueden estar disponibles dependiendo de la ocupación del padre de un niño (ver Capítulo 2). Las Habilidades sobrenaturales están permitidas si el personaje tiene la correspondiente virtud sobrenatural."
+    },
+    {
+     "p": "Durante el aprendizaje temprano, la promesa de ejercer un poderoso poder mágico parece distante. En vez de lanzar Pilums de Fuego, él limpia el laboratorio de su parens, tal vez incluso sus habitaciones personales, y estudia laboriosamente. Como el aprendiz vive con el mago, se le permite el acceso a su sanctum y se encarga de las tareas que el mago podría hacer solo. El peltre y la cristalería herméticos necesitan ser limpiados, los pisos fregados, los estantes desempolvados, la parafernalia organizada, y el laboratorio mantenido para un uso óptimo."
+    },
+    {
+     "p": "Inicialmente, la asistencia de un aprendiz en el laboratorio puede ser mínima. Un asistente de laboratorio apropiado necesita ser entrenado en Teoría Mágica, así como tener el Don. Un aprendiz también necesita otras habilidades; no es sólo el ayudante del mago, sino su vástago hermético. El aprendiz debe aprender a leer y escribir latín si quiere tener una carrera hermética estándar. Pero incluso antes de ser entrenado en Teoría Mágica, el niño puede ayudar en el laboratorio como un ayudante. El personaje añade su Inteligencia dividida por 2 a la Seguridad de un laboratorio, +1 a Estética, y +1 a una Especialidad de Mentem (Alianzas, página 156). El modificador de seguridad sólo es beneficioso para un mago si la Inteligencia del ayudante niño es un número positivo después de haber sido modificado debido a la edad. De lo contrario, esta ayuda será en realidad un obstáculo."
+    },
+    {
+     "caja": "Semilla de historia: Encontrar un Parens",
+     "p": [
+      "En lugar de una aventura en la que un mago adulto y su equipo encuentran un aprendiz, una compañía podría jugar al revés: un niño con el Don y sus amigos de la infancia salen de la ciudad en busca de un mago. Los niños saben que su amigo con el Don es \"especial\" y piensan que ayudarlo les proporcionará un nuevo hogar, además de fomentar el interés de un poderoso benefactor mágico en su futuro. Puede haber otras razones por las que los niños quieren dejar la aldea: un matón opresivo, padres desinteresados o un párroco autoritario. Después de que se descubre que los niños han desaparecido, el alguacil o el jefe de la aldea envía un grupo de búsqueda para encontrarlos. ¡Los siervos no pueden abandonar la granja por su propia voluntad! Una persecución prolongada tiene lugar, con los personajes de los jugadores cazando a través de los bosques feéricos místicos en busca de los rumores de la torre oculta de los magos, todo ello mientras que son perseguidos por el alguacil y sus sabuesos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-artes",
+   "n": "Abrir las Artes",
+   "pags": "26-27",
+   "pdf": 26,
+   "bloques": [
+    {
+     "h": "Abrir las Artes"
+    },
+    {
+     "p": "Abrir las artes del aprendiz es el comienzo mágico de su carrera. Una vez que su parens realiza este procedimiento, que ocupa toda la estación, el aprendiz puede lanzar hechizos, aunque sólo los efectos espontáneos más simples serán posibles al principio. Abrir las Artes también vincula legalmente al aprendiz con el mago. Antes de este procedimiento, el niño con el Don es simplemente un sirviente, asistente o admirador. Después de todo, el niño es del mago y considerado su propiedad legal."
+    },
+    {
+     "p": "Todo mago competente puede abrir las artes de un estudiante con el Don. Un mago debe tener una puntuación de 5 en las 15 Técnicas y Formas herméticas. Si el mago tiene una puntuación inferior a 5 en un Arte, su aprendiz gana automáticamente el defecto hermético Deficiente en esa Forma o Técnica , dependiendo de la puntuación inadecuada del Arte. Incluir deliberadamente Deficiencias al Abrir las Artes de un aprendiz es un delito menor, usualmente castigado con una multa. Incluir dos Deficiencias durante la Apertura de las Artes es un delito menor más severo y el mago puede ser castigado con la pérdida del aprendiz, apartándolo de él y entregándolo a un mago más competente. Incluir tres o más Deficiencias es extremadamente irresponsable. La mayoría de los Tribunales están de acuerdo en que esa defectuosa Apertura de las Artes produce magos inferiores y amenaza la saludable longevidad de la Orden. Un mago responsable de este fracaso se enfrenta a la pérdida de su aprendiz y al destierro del Tribunal."
+    },
+    {
+     "c": "Abrir las artes con Habilidades sobrenaturales"
+    },
+    {
+     "p": "Para un mago competente, Abrir las Artes es un proceso automático a menos que el aprendiz tenga una o más Habilidades sobrenaturales. Muchos, aunque no todos, los niños con el Don tienen una Habilidad sobrenatural. En esas situaciones, el Total de Laboratorio de Intellego Vim del parens debe igualar o exceder 5 veces la puntuación del aprendiz en cualquier Habilidad sobrenatural no hermética. Además, el Total del Laboratorio debe ser al menos 10 si la Habilidad sobrenatural del aprendiz proviene de una virtud menor y 30 si proviene de una mayor. Si la virtud sobrenatural del aprendiz no tiene una capacidad sobrenatural correspondiente, por ejemplo, una Inmunidad mayor , bastará con que el Total de Laboratorio mínimo de Intellego Vim coincida con el del aprendiz (10 para la menor y 30 para la mayor)."
+    },
+    {
+     "p": "Los niños con una sola habilidad sobrenatural suelen ser fáciles de abrir a las artes. Con un Total de Laboratorio de Intellego Vim de 10 es automático a menos que el parens que abre las artes tenga menos de 5 en Intellego o Vim, e incluso entonces es generalmente posible. Un total de laboratorio de 30 es más difícil pero no imposible. Un niño con más de una Habilidad sobrenatural es más difícil. Las virtudes y habilidades sobrenaturales se acumulan cuando se calcula el nivel necesario del Total de Laboratorio de Intellego Vim del parens. Por ejemplo, para Abrir las Artes de un niño con el Don con Inmunidad mayor y una puntuación de 3 en Zahorí, su parens necesitan un Total de Laboratorio de Intellego Vim de 45: 30 para la virtud mayor sin una Habilidad correspondiente, más 5 veces la puntuación en la Habilidad sobrenatural."
+    },
+    {
+     "p": "Simplemente alcanzar o exceder el Total de Laboratorio requerido Abre las Artes del aprendiz, pero destruye la Habilidad sobrenatural. Para mantener las habilidades sobrenaturales preexistentes, el Total de Laboratorio de Intellego Vim debe duplicar el nivel necesario. Las Habilidades sobrenaturales también pueden ser convertidas en virtudes herméticas, si el Total de Laboratorio del parens es lo suficientemente alto. La conservación o la conversión es decisión del parens. Las Habilidades sobrenaturales derivadas de una virtud sobrenatural menor se convierten en virtudes herméticas menores, y las habilidades sobrenaturales derivadas de virtudes sobrenaturales mayores se convierten en virtudes herméticas mayores. Si se convierten, las habilidades sobrenaturales normalmente deben convertirse en virtudes herméticas que posea el parens. Esto es similar a la enseñanza de las virtudes herméticas del aprendiz (ver más adelante); sólo las virtudes herméticas poseídas por el mago pueden ser transmitidas, ya sea a través de la enseñanza o de la conversión. Mientras que el parens no necesitan saber cómo usar la habilidad sobrenatural, él debe saber cómo usar la virtud hermética. Alternativamente, el parens pueden convertir una virtud sobrenatural en una virtud hermética que él no conoce, si las dos virtudes son muy similares. Por ejemplo, Cambiapieles podría convertirse en un Focus mágico menor con autotransformación, o Sensibilidad a la magia en una Afinidad con Intellego o Vim. En este caso, la virtud sobrenatural era una característica del Don del niño, y el parens simplemente convierten esa característica en un nuevo canal hermético. Ni el parens ni el niño saben lo que es este canal, y es probable que el niño crea que simplemente ha perdido la habilidad. La compañía debe decidir si dos virtudes son suficientemente similares."
+    },
+    {
+     "c": "Después de que las Artes sean abiertas"
+    },
+    {
+     "p": "Una vez abiertas las Artes, el personaje aprendiz tiene 0 en cada una de las cinco Técnicas y diez Formas. Inmediatamente puede lanzar hechizos espontáneos. Puede leer cualquier Tableta de lanzamiento que tenga la alianza, siempre y cuando tenga una puntuación de 1 en Artes Liberales y 4 en latín. Salvo algunas limitaciones lógicas - el aprendiz no puede lanzar hechizos formulaicos porque no conoce ninguno - un aprendiz puede emprender cualquier actividad mágica que pudiese emprender un mago. Simplemente utilice la fórmula aplicable basada en las puntuaciones actuales de Artes del aprendiz para cualquier actividad mágica que emprenda."
+    },
+    {
+     "c": "Retrasando la apertura de las Artes"
+    },
+    {
+     "p": "No todos los magos abren las artes de su aprendiz inmediatamente. Puede ser que quiera que el niño sea entrenado en Habilidades Académicas o Arcanas primero, que necesite aumentar su propia puntuación baja en algún Arte antes de Abrir las Artes, o que tenga otros asuntos urgentes que atender. Puede declarar al niño su aprendiz, pero no está legalmente ligado a él hasta que el mago le abra las artes. Esto es un riesgo; hasta que el niño sea oficialmente suyo, puede ser tomado por otros magos. Sus amigos y sodales probablemente honrarán su decisión y no arrebatarán al niño, pero eso no es una garantía, ni impide que otros magos se lleven al niño. Si un mago arrebata al niño y lo convierte rápidamente en aprendiz, hay pocas opciones para el mago que ha sido privado del niño. Podría declarar una Guerra Magos y esperar recuperar al niño, pero esto es arriesgado y podría perder al niño como una víctima de la guerra. También podría ofrecer al mago algo más valioso, e incluso endeudarse para asegurar el retorno del aprendiz."
+    },
+    {
+     "p": "También existe la posibilidad de que el mago nunca tuviese la intención de abrir las artes del niño con el Don y fuera simplemente a mantenero como asistente de laboratorio con el Don. La Orden desaprueba esta práctica y la mayoría de los Tribunales declaran que mantener un asistente de laboratorio con el Don es un delito menor. Si bien esto está bien en la teoría legal, es difícil de probar, porque el acusado siempre puede decir que él estaba simplemente retrasando la apertura de las artes del niño hasta que el niño fuera entrenado apropiadamente. En lugar de un juicio engorroso e incierto, los magos prefieren que un individuo actúe con decisión y simplemente tome al asistente de laboratorio como aprendiz. Si el momento es el correcto, y el asistente de laboratorio es tomado un día o dos antes de que comience una nueva estación, el rescatador podría comenzar inmediatamente a Abrir sus Artes. Esto lo convierte automáticamente en aprendiz, e inmediatamente le otorga tanto al mago como al aprendiz la protección legal que ofrece el Código de Hermes. Específicamente, el antiguo mago no puede reclamar y exigir que su asistente de laboratorio sea devuelto."
+    },
+    {
+     "caja": "Detectando el Don",
+     "p": [
+      "Los hechizos de Intellego Vim pueden detectar el Don. El nivel de base es 10: \"Detecta restos de magia poderosa.\", que detectará tanto el Don estridente como el Don silencioso, así como el Don regular. No puede diferenciar entre el Don y el Falso Don, sin embargo, sufriendo las usuales limitaciones que la magia hermética tiene contra el Infierno. Cualquier hechizo utilizado para identificar el Don debe superar la Resistencia mágica, si la hay, del objetivo. Un mago debe recordar que usar los hechizos de Intellego Vim en otro mago cuenta como delito de escrutinio, y está prohibido por el Código de Hermes.",
+      "Aquí hay dos hechizos herméticos comunes para detectar el Don.",
+      "El entumecimiento del don",
+      "InVi 20 A: Per, D: Conc., O: Tacto Cuando el lanzador coloca su mano sobre otro personaje que tiene el Don, su mano se siente entumecida. Este hechizo se inventó inicialmente para detectar a los hechiceros limítrofes con el Don, y se describió por primera vez en Hedge Magic, página 6.",
+      "(Base 10, +1 Concentración, +1 Tacto)",
+      "Vista del parens perezosos",
+      "InVi 40 A: Per, D: Solar, O: Vista Los ojos del lanzador se vuelven mágicamente sensibles a los individuos con el Don, que parecen estar rodeados por un aura magenta. Este hechizo no causa un punto de Informidad si es usado con moderación o diseñado personalmente (inventado) por el lanzador. Si se usa continuamente, o si es lanzado por alguien para quien el hechizo no está específicamente diseñado, el lanzador recibe un punto de Informidad.",
+      "(Base 10, +2 Solar, +4 Vista)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-legales",
+   "n": "Asuntos legales",
+   "pags": "27-29",
+   "pdf": 27,
+   "bloques": [
+    {
+     "h": "Asuntos legales"
+    },
+    {
+     "p": "El Código de Hermes contiene varias normas relativas a los aprendices, que son fáciles de resumir. Un niño con el Don es legalmente reconocido como aprendiz de un mago sólo cuando el mago abre las Artes del aprendiz. Esta protección es inmediata y comienza el primer día de la estación de apertura de las Artes del aprendiz. El parens deben instruir personalmente al aprendiz durante una estación cada año de aprendizaje, aunque no se especifica el tipo de instrucción. El parens también deben \"ser el primero en golpear\" si el aprendiz, probablemente un mago en ese momento, se vuelve contra la Orden."
+    },
+    {
+     "p": "El Código no protege al aprendiz de su maestro, que puede tratar al aprendiz como le parezca. El parens pueden entrenar al aprendiz de cualquier manera imaginable, y el aprendiz debe realizar todas y cada una de las tareas asignadas. El no complacer al mago puede tener consecuencias nefastas, y un mago no se enfrentará a repercusiones legales si destruye a su insatisfactorio aprendiz. Hay muchas tareas desagradables para los aprendices ingratos; casi cualquier magus Tytalus podría escribir un tractatus sobre las formas de instruir abusivamente a un aprendiz fracasado."
+    },
+    {
+     "p": "El aprendiz puede ser intercambiado a otro mago y no tiene voz en la transacción. Un mago no necesita explicar por qué regala a un aprendiz. Quizás el aprendiz tiene la culpa y el mago se haya cansado de un muchacho estúpido, perezoso o sin sentido. Tal vez el mago es el culpable, subestimando el compromiso de tiempo involucrado en la formación de un aprendiz. Tal vez simplemente cambie de opinión. Por otro lado, podría ganar algo más valioso que un aprendiz comerciando con otro mago. Es algo únicamente decidido por el parens."
+    },
+    {
+     "p": "El Código de Hermes protege indirectamente al aprendiz de otros magos porque el aprendiz es propiedad del mago, y recibe la misma protección legal que los objetos imbuidos, familiares, las fuentes de vis y otros bienes mágicos del mago. Matar al aprendiz de un mago es privar a ese mago de su poder mágico, y está cubierto por la primera disposición del Código. En los casos de violencia sancionada por la ley en los que la propiedad de un mago es accesible, las Guerras de Magos y las Marchas de Magos, un aprendiz es un blanco válido. Al igual que cualquier otra propiedad del acusado, un aprendiz puede ser destruido o tomado. Un mago podría declarar una Guerra de Magos a otro mago con la única intención de llevarse a su aprendiz. Si tiene éxito, podría necesitar defender al aprendiz de su antiguo parens en futuras Guerras de Magos. Al igual que otras propiedades, un aprendiz puede servir como compensación por crímenes. Un Tribunal podría decidir que un aprendiz está confiscado, y debe ser entregado a otra persona, o destruido. El crimen no tiene que involucrar al aprendiz para que el Tribunal decida tal castigo."
+    },
+    {
+     "p": "Si un aprendiz comete un crimen hermético, entonces su parens es el responsable. La mayoría de los Tribunales suponen que el aprendiz actuó bajo las órdenes del mago. Si un mago puede probar que el aprendiz actuó por su propia voluntad, lo que la magia hermética puede hacer, entonces el Tribunal tiene opciones. Puede tratar al aprendiz como propiedad del mago y castigar al parens, o tratar al aprendiz como un intruso sin ningún reconocimiento legal dentro del grupo. Si un hechicero limítrofe cometió el crimen, ¿cómo respondería la Orden? Esencialmente el parens pueden quitar cualquier protección indirecta que el código pueda haber ofrecido del aprendiz. A menudo, esto es una sentencia de muerte."
+    },
+    {
+     "p": "El Código de Hermes no proporciona ningún medio de apelación si el aprendiz siente que su parens no están acatando el acuerdo de parens-aprendiz. Un aprendiz no puede pedir un nuevo maestro, exigir un mejor trato del maestro actual, o intentar su Desafío del Aprendiz temprano. En cuanto al aprendiz, el Código garantiza que su parens pueden tratarlo mal, y su único recurso es sufrirlo. Si quiere un nuevo maestro, tendrá que ser sutil. Necesita mostrar su valía a un posible nuevo parens, y al mismo tiempo demostrar la falta de valía de su actual maestro. Hasta dónde puede llegar depende del temperamento de su parens."
+    },
+    {
+     "p": "La casa Bonisagus tiene privilegios legales adicionales, porque los magos de esa casa pueden hacerse con un aprendiz de otro mago. La casa tiene algunas pautas de autogobierno que se aplican, pero éstas son meramente sugerencias, no leyes (Las Casas de Hermes: Castas, página 19). Algunos magos Bonisagus intercambian aprendices por períodos cortos de tiempo a través de la Acogida, rompiendo efectivamente la regla de que un aprendiz debe recibir instrucción personal. Otras casas y otros magos también acogen aprendices. Esto es una violación del Código, y si se lleva a juicio, cada mago de acogida podría ser acusado de un delito menor si no está también proporcionando a cada aprendiz una estación de instrucción personal durante el período de acogida. Debido a que el acogimiento familiar siempre es acordado por ambos magos participantes, la probabilidad de que uno acuse al otro de un crimen es pequeña. Ni tampoco podía ninguno de los dos aprendices presentar cargos contra el parens. Otros podrían, sin embargo, y los magos fuera del acuerdo de acogida podrían acusar a cualquiera de ellos de un delito menor. Dado que el acogimiento es común, la mayoría de los magos verían al acusador negativamente, aunque técnicamente tenga razón."
+    },
+    {
+     "caja": "Aprendiz de la casa Bonisagus",
+     "p": [
+      "Características: Int +1, Per +1, Pre +1, Com -2, Fue -1, Vit +3, Des +1, Rap +1 (Modificador características -3)",
+      "Tamaño: -2 Edad: 8 (8)",
+      "Puntuación de Informidad: 0 (0)",
+      "Puntuación de confianza: 1 (3)",
+      "Virtudes y defectos: El Don; Aprendiz; Estudiante competente; Blanda de corazón Rasgos de personalidad: Obediente +3, Generosa +2, Agradable +1 Combate:",
+      "Esquivar: Inic -2, Ataque n/d, Defensa 0, Daño n/d Aguante: 0 Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-3), -3 (4-6), -5 (7-9), Incapacitada (10-12), Muerta (13+)",
+      "Habilidades: Conocimiento de área 1 (senderos de caza), Atletismo 1 (saltos), Atención 1 (vigilancia), Pelea 1 (esquivar), Latín 2 (uso hermético), Lengua materna 5 (narración de cuentos), Profesión: Guardabosques 1 (recoger leña), Sigilo 2 (esconderse), Supervivencia 3 (bosque), Nadar 1 (bajo el agua)",
+      "Artes: Cr 0, In 1, Mu 0, Pe 0, Re 0; An 2, Aq 0, Au 0, Co 0, He 0, Ig 0, Im 0, Me 0, Te 0, Vi 0 Equipo: Vestimenta de aprendiz Carga: 0 (0)",
+      "Apariencia: Una chica de aspecto alegre, con el pelo trenzado y una amplia sonrisa. El personaje acaba de ser aceptado en la casa Bonisagus, comenzando a jugar después de su primer año de aprendizaje. Antes de su descubrimiento, vivía en el bosque con sus padres. El personaje comenzó con la infancia de ejemplo de la vida salvaje, recibió 30 puntos de experiencia por los dos años antes de ser aceptada como aprendiz, y 19 puntos de experiencia por su primer año con el mago Bonisagus.",
+      "El personaje no comienza a jugar con ninguna de las virtudes herméticas y espera aprenderlas de su parens. La virtud de Estudiante compente se añade a la Calidad de la Fuente de Enseñanza cuando su parens le enseña."
+     ]
+    },
+    {
+     "caja": "Semilla de historia: ¡No voy a ir a ningún lado!",
+     "p": [
+      "A los magos les gusta pensar que volver a la alianza con un niño con el Don es fácil. En cuanto a la historia, lo es sólo si tú quieres que lo sea. Lo más probable es que el niño se encuentre con el mago por primera vez y reaccione negativamente a su Don. Escapar, no acompañarle, es un primer pensamiento probable. Una aventura inicial interesante podría ser que los jugadores regresen a la alianza con un niño jugador con el Don. El niño hace todo lo posible para escapar, mientras que los otros jugadores actúan para contenerlo sin hacerle daño. Esto puede ser especialmente divertido si los otros personajes son grogs o compañeros, y no tienen los medios mágicos necesarios para transportar fácilmente al niño."
+     ]
+    },
+    {
+     "caja": "Terminología hermética",
+     "p": [
+      "Los magos herméticos han adoptado títulos para referirse a posiciones específicas dentro de la Orden. Los maestros y aprendices también tienen títulos latinos. Ambos títulos parens (\"padre\") y filius o filia (\"hijo\"/\"hija\") son utilizados por los magos después del aprendizaje. Durante el aprendizaje, los personajes también utilizan los siguientes términos:",
+      "Adolescentia: Un tiempo de servicio y preparación en la vida de un aprendiz, los años de \"adolescencia\" en los que sabe lo suficiente para ayudar a su maestro en el laboratorio.",
+      "Discipulus: Un aprendiz durante el aprendizaje. Una aprendiz se llama discípula. El masculino plural es discipuli y el femenino plural discipulae.",
+      "Dominus: \"Maestro\" o \"señor\", este término es usado por un aprendiz para su maestro. Una maga femenina es una domina. El plural masculino es domini y el plural femenino es dominae.",
+      "Frater: \"Hermano\", esta palabra significa un hombre al que el maestro del aprendiz le enseñó magia hermética. Una maga fémina es una soror.",
+      "Infantia: El período de la vida de un aprendiz antes de ser aceptado por su maestro, la \"infancia\".",
+      "Magister: Un término para el maestro o tutor de un aprendiz, más comúnmente aplicado a los maestros mundanos. Esta palabra también se usa en círculos escolares y universidades.",
+      "Pater: \"padre\", a menudo usado después del aprendizaje en lugar de parens para indicar afecto o respeto, a veces usado durante el aprendizaje en lugar de dominus como un término de cariño. El equivalente femenino es mater.",
+      "Parens: \"Padre\", como ya se ha dicho. El plural de parens es parentes.",
+      "Pueritia: Las primeras etapas de la educación de un aprendiz, generalmente asociadas con la infancia.",
+      "Tiro: \"Soldado joven, recluta o principiante\", esta palabra es utilizada por los aprendices para referirse unos a otros. Los magos mayores lo usan burlonamente para insinuar inexperiencia o torpeza en sus semejantes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-virtudes",
+   "n": "Enseñar virtudes herméticas",
+   "pags": "29-31",
+   "pdf": 29,
+   "bloques": [
+    {
+     "h": "Enseñando virtudes herméticas"
+    },
+    {
+     "p": "Enseñar una virtud hermética combina aspectos de aprender una habilidad sobrenatural (ArM5, página 248) con aprender una virtud de Culto Mistérico (The Mysteries Revised Edition, página 13). El instructor, típicamente el parens de un aprendiz, genera un total de Calidad de la Fuente de Enseñanza que se compara con un Nivel Objetivo requerido. Tanto el profesor como el estudiante deben ser individuos con el Don entrenados en Teoría de Magia hermética. Un mago no puede enseñar a un hechicero limítrofe con el Don una virtud hermética porque los dos hombres no entienden la magia de la misma manera. Al final de la instrucción durante una estación, el parens generan una Calidad de Fuente de Enseñanza como si estuvieran enseñando una Habilidad o un Arte."
+    },
+    {
+     "c": "Calidad de la Fuente de Enseñanza:"
+    },
+    {
+     "p": "Comunicación + Enseñanza + 3 + bonos"
+    },
+    {
+     "p": "Los bonos para el Total de Instrucción son los mismos bonos que se aplican a cada maestro (ArM5, página 246). Al igual que las Artes, las virtudes herméticas sólo pueden ser enseñadas uno a uno, así que la Calidad de la Fuente de Enseñanza de cada parne recibe un bono de +6. Las virtudes que afectan la enseñanza también se aplican."
+    },
+    {
+     "p": "Un bono adicional puede ser añdido si el profesor incluye un defecto hermético junto con la virtud hermética. Las iniciaciones de los Cultos Mistéricos a veces incluyen ordalías, que agregan un bono al aprendizaje de la virtud de los Cultos Mistéricos. En su sentido más áspero, una ordalía es un defecto. Por cualquier razón - la magia es quijotesca en su núcleo - es más fácil enseñar una virtud hermética si se incluye un defecto Hermético. Incluir un defecto hermético menor añade una bonificación de +3. Incluir un defecto hermético mayor añade una bonificación de +9. Un maestro sólo puede incluir un defecto hermético que tenga."
+    },
+    {
+     "p": "Al igual que las Iniciaciones Mistéricas y la enseñanza regular, no hay tirada de dado. La virtud hermética se enseña en una sola estación si la Calidad de la Fuente de Enseñanza alcanza o excede el Nivel Objetivo."
+    },
+    {
+     "c": "El Nivel Objetivo es 15 para aprender una virtud hermética menor"
+    },
+    {
+     "c": "El Nivel Objetivo es 21 para aprender una virtud hermética mayor"
+    },
+    {
+     "p": "Cuantas más virtudes herméticas tenga un estudiante con el Don, más difícil será enseñarle nuevas virtudes herméticas. Aprender Habilidades sobrenaturales también se ve obstaculizado por el conocimiento poseído en otras Habilidades sobrenaturales (ArM5, página 248), y los teóricos herméticos especulan que cualquier matiz del Don limita tanto el aprendizaje de Habilidades sobrenaturales que también limita el aprendizaje de virtudes herméticas a través de la instrucción. Cada virtud hermética Menor que el personaje ya posea suma +3 al Nivel Objetivo, y cada virtud hermética Mayor suma +9."
+    },
+    {
+     "p": "Un maestro sólo puede enseñar una virtud hermética que tenga. Si decide incluir un defecto Hermético en la instrucción, para facilitar el proceso, sólo puede incluir un defecto Hermético que posea. El estudiante no puede instruirse a sí mismo, otra diferencia entre aprender virtudes herméticas y virtudes de Culto de Mistérico. No todos los magos enseñan virtudes herméticas a su aprendiz, aunque al hacerlo cumple con el requisito anual de una estación de instrucción personal debida al aprendiz. Si un mago prefiere enseñar virtudes herméticas antes que Artes o Habilidades, el aprendiz puede terminar con menos conocimiento (menos puntos de experiencia) que sus compañeros. Como la mayor parte del aprendizaje, es decisión del parens. No es inusual que el parens enseñen Artes, Habilidades y hechizos durante las estaciones requeridas de instrucción, y que pasen estaciones adicionales enseñando al aprendiz una o dos virtudes herméticas."
+    },
+    {
+     "c": "Adquiriendo las virtudes de la Casa"
+    },
+    {
+     "p": "Cada casa hermética tiene una o más virtudes herméticas asociadas a ella, y cada mago hermético recibe una virtud hermética menor gratuita basada en su casa. Los jugadores a menudo se refieren a esta virtud como la \"virtud de la casa\", porque viene gratis con la casa hermética del personaje. La virtud de la casa no tiene que ser enseñada específicamente, aunque puede serlo. A menudo se aprende con el tiempo, asumido por el joven aprendiz impresionable a medida que aprende magia durante las prolongadas interacciones de enseñanza y laboratorio con su parens."
+    },
+    {
+     "p": "Para más de la mitad de las casas, se necesitan 10 estaciones de interacciones individuales con un parens para que un aprendiz obtenga la virtud de la casa menor gratis. Enseñar Artes, Habilidades Arcanas, y hechizos y ayudar en el laboratorio cuentan como estaciones de interacciones uno a uno. Si un aprendiz no recibe 10 estaciones de instrucción individual, no recibe la virtud de la casa gratis. En tal caso, probablemente habría otros problemas debido a cuestiones legales."
+    },
+    {
+     "c": "Adquirir la virtud menor de la casa hermética requiere 10 estaciones de Interacción uno a uno con el parens"
+    },
+    {
+     "p": "Esta regla se aplica a siete de las doce Casas, a las cuatro Castas y a tres de las Sociedades. La cuarta Sociedad, la casa Ex Miscellanea, es un caso especial porque un aprendiz de un magus de la casa Ex Miscellanea recibe un paquete de virtudes y defectos de la casa: una virtud hermética menor, una virtud no hermética mayor y un defecto hermético mayor. Debido a que existen varios tipos de magi Ex Miscellanea, el grupo debe decidir si un aprendiz de una tradición específica aprende las virtudes y defectos de la casa a través de una asociación individual o a través de un proceso similar a una iniciación mistérica como las casas de los Cultos Mistéricos."
+    },
+    {
+     "caja": "Programa de enseñanza",
+     "p": [
+      "Para asegurar que un nuevo aprendiz aprenda todo lo necesario para convertirse en mago, la mayoría de los nuevos maestros siguen el siguiente programa, que se cree que proviene de las cartas que Bonisagus escribió a Trianoma, y es más o menos lo que dictan las tradiciones de la Orden.",
+      "\"La vida del Arte requiere un maestro y un estudiante. El estudiante le da su magia a su maestro para que le dé forma, y para ser digno de este Don, primero debe lograr un entendimiento maestro de todas las Técnicas y Formas\".",
+      "Si un mago no tiene al menos una puntuación de 5 en cada Técnica y Forma cuando abre al estudiante a las Artes, la magia del estudiante se verá perjudicada. Hacer esto es generalmente considerado un crimen hermético (ver Asuntos Legales, más atrás). El aprendizaje no se considera que ha comenzado hasta que el maestro haya abierto las artes del estudiante.",
+      "Muchos magos creen que este pasaje es donde se originó el término \"el Don\" para la habilidad de hacer magia.",
+      "\"Cada año, el estudiante debe pasar una estación estudiando el arte con su maestro, por seguridad. Que el maestro favorezca las formas al principio, porque le ayudarán a protegerla cuando no pueda compartir su Parma\".",
+      "Según el Código Periférico, un mago debe enseñar a su aprendiz durante una estación cada año. Muchos magos prefieren hacer esto en primavera, aunque sólo sea por el hecho de que resuena fuertemente en la naturaleza. Mientras que algunos magos siguen exactamente las instrucciones de Bonisagus, y se aseguran de que sus estudiantes tengan algún conocimiento de cada Forma antes de enseñarles las Técnicas o hechizos, la mayoría prefiere enfocarse en las Artes que ellos piensan que servirán mejor al estudiante.",
+      "Las palabras \"por seguridad\" han desconcertado a muchos magos; algunos piensan que se trata de una instrucción para pasar sólo una estación al año enseñando las artes (tal vez para evitar el peligro de un estudio excesivo), mientras que otros creen que esto significa que sólo el maestro de la criatura debe enseñarle magia, para mantenerla a salvo dentro de su Parma.",
+      "\"Antes de cumplir los 15 años, es mejor que lea y escriba, para que después pueda estudiar la Teoría Mágica del libro.\"",
+      "Un aprendiz no puede hacer magia de manera efectiva hasta que sepa suficiente latín, y es más útil en el laboratorio si estudia Teoría Mágica. Generalmente, los magos aprendices ganan puntuaciones de Latín 4, Artes Liberales 1 y Teoría Mágica 3 para cuando llegan a la adolescencia. Algunos maestros enseñan a sus aprendices estas habilidades ellos mismos, pero muchos contratan tutores educados para que les enseñen a leer y escribir.",
+      "\"Una vez que ha servido quince años, el maestro debe hacerle una prueba para estar seguro de su valor. Sólo entonces le enseñará el secreto de la Parma Mágica y le liberará de su servicio\".",
+      "Esta prueba se conoce como el Desafío del Aprendiz, y cada Casa tiene sus propios métodos para determinar si sus aprendices están listos para convertirse en magos. (Ver Capítulo 5 para ejemplos.)"
+     ]
+    },
+    {
+     "p": "Un aprendiz de un mago de un Culto Mistérico obtiene la virtud de la casa gratuita por medio de una Iniciación para aprender el Misterio exterior de la casa (como se describe en Cultos Mistéricos). La casa Verditius inicia un aprendiz inmediatamente después de la apertura de las Artes del aprendiz. La Casa Bjornaer inicia la Bestia Interior de un aprendiz en algún momento durante su aprendizaje, en el Ritual de los Doce Años (ver Houses of Hermes: Mystery Cults, página 16). La casa Criamon y la Merinita inician aprendices en diversas épocas, generalmente dependiendo del maestro. La iniciación en el Misterio exterior de una casa lleva toda una estación."
+    },
+    {
+     "p": "El aprendiz debe aprender la misma virtud gratuita de la casa que su parens conoce. En una casa donde hay una elección de virtudes de la casa, el parens pueden decidir cual se adquiere, si tiene ambas. La casa Flambeau, por ejemplo, tiene la opción de Maña en Perdo o Maña en Ignem. Si el maestro tiene ambas virtudes, puede elegir cualquiera de ellas como la virtud de la casa del aprendiz."
+    },
+    {
+     "c": "Ganado defectos herméticos"
+    },
+    {
+     "p": "Pocos aprendices ganan defectos herméticos a propósito. Un jugador siempre puede seleccionar un defecto heredado en la generación del personaje, y aunque esto se desarrollará en algún momento de la vida del personaje infantil, eso es diferente a ganar un defecto hermético después de crear el personaje. Los defectos herméticos adquiridos después de la generación del personaje afectan a un personaje tan pronto como se ganan, y sus efectos se manifiestan inmediatamente. Los magos herméticos no han encontrado la manera de eliminar los defectos herméticos, y una vez obtenido un defecto hermético es permanente, a excepción de una historia."
+    },
+    {
+     "p": "Las dos formas más comunes en que los personajes ganan defectos herméticos son a través del aprendizaje de virtudes herméticas, y como consecuencia del juego. Como se mencionó anteriormente, es más fácil aprender una virtud hermética de un maestro si ese maestro incluye un defecto hermético en el proceso. Los magos herméticos no entienden completamente por qué es así, pero al igual que las Iniciaciones de los Cultos Mistéricos, manchar el proceso de aprendizaje con una dificultad contraída hace que la instrucción sea más fácil. La segunda forma en que los personajes ganan defectos herméticos es a través del juego. Los episodios incontrolados de Crepúsculo Temporal son una causa frecuente, otorgando defectos herméticos a un aprendiz de la misma manera que otorgan defectos herméticos a un mago (ArM5, página 143). Obtener un defecto hermético durante la apertura de las Artes es otro camino para recibir un nuevo defecto durante el juego. Algunas criaturas sobrenaturales tienen el poder de otorgar defectos menores y mayores, y aunque estas no siempre son herméticas, pueden serlo. Estos defectos no son necesariamente permanentes y muchos son inconvenientes temporales. En Reinos del Poder Mágico y en Reinos del Poder Feérico tienen detalles y ejemplos de tales criaturas."
+    },
+    {
+     "caja": "Semilla de historia: Rescate a medianoche",
+     "p": [
+      "Un mago descubre que un rival que vive en otra alianza ha estado manteniendo a una niña con el Don como asistente de laboratorio durante dos años y aún no ha abierto sus artes. El mago quiere a la criatura pero no quiere arriesgarse a usar métodos mágicos para tomarla. Sin embargo, está dispuesto a usar métodos mundanos y reúne un equipo de los miembros de su alianza para llevar a cabo la misión. ¿Pueden los grogs colarse en la alianza rival, encontrar a la chica con el Don y escapar con ella?"
+     ]
+    },
+    {
+     "caja": "Semilla de historia: Un alivio temporal",
+     "p": [
+      "Un parens autoritario y cruel se olvida equivocadamente de entrenar a su aprendiz durante una estación del año. Otro mago se da cuenta de esto y, mientras el parens está distraído, secuestra al aprendiz y declara que es el nuevo parens del aprendiz. Naturalmente, el primer parens discrepa y exige la vuelta del aprendiz, a lo que el segundo parens responde que debe ser resuelto en el Tribunal, dentro de cinco años. Mientras tanto, el aprendiz debe evitar al primer parens, que seguramente tratará de raptarlo de nuevo, y aprender todo lo que pueda de su nuevo parens. Si el asunto se pone demasiado tenso, un mago puede declarar la Guerra de Magos contra el otro, y la única esperanza del aprendiz es sobrevivir al conflicto. Esto puede ser particularmente complicado si ambos magos viven en la misma alianza."
+     ]
+    },
+    {
+     "caja": "Semilla de historia: Un sospechoso conveniente",
+     "p": [
+      "El personaje aprendiz de un jugador entra en el laboratorio de su parens una mañana y encuentra al mago muerto, con un cuchillo clavado en la espalda. Se sabía que el mago abusaba del aprendiz, que con razón sospecha que si se descubre el crimen, será culpado. El parens tenían una enemiga jurada, otra maga, y matar al parens y culpar al aprendiz está seguramente dentro de las capacidades de la maga. Peor aún, esa maga está de visita hoy, y el aprendiz sabe que está programada una reunión con el parens ya muerto y con los otros magos de la alianza en la cena. ¿Puede el aprendiz evitar acusaciones e identificar correctamente al asesino? ¿Puede atribuirse el mérito de haber resuelto el misterio, o necesita un detective más capaz, ya que pocos creerían a un niño?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-estudio",
+   "n": "Estudio",
+   "pags": "31-33",
+   "pdf": 31,
+   "bloques": [
+    {
+     "h": "Estudio"
+    },
+    {
+     "p": "La enseñanza en las instituciones de la Europa Mítica comienza alrededor de los siete años. A los futuros abogados y clérigos se les enseña lo básico del trivium, la primera etapa del aprendizaje medieval. Un aprendiz también puede encontrarse detrás de un escritorio de lectura, ya que es perfectamente razonable que un mago envíe a su aprendiz a un maestro mundano. En lugar de pasar un tiempo precioso enseñando a un aprendiz latín, Artes Liberales y Profesión: Escriba, muchos magos usan un tutor. Muchas alianzas tienen tales profesionales entre su personal, instructores escolásticos pagados para enseñar habilidades académicas, arcanas, y otras."
+    },
+    {
+     "c": "Profesores"
+    },
+    {
+     "p": "Enviar un aprendiz a un maestro mundano es problemático porque los maestros mundanos odian a los estudiantes con el Don. Mientras que la Parma Magica elimina las sospechas inherentes fomentadas por el Don, aquellos sin su protección encuentran a los estudiantes con el Don desagradables. El niño con el Don es percibido como perezoso, vago y deshonesto al principio, y luego, a medida que progresa en sus lecciones, como astuto, indigno y deshonesto."
+    },
+    {
+     "p": "Mecánicamente, el Don impone una penalización de -3 a todos los totales de interacción social (ArM5, página 122). Un maestro con el Don sufre esta penalización cuando calcula la Calidad de la Fuente de Enseñanza (ArM5, página 168). Un personaje con el Don silencioso no es penalizado, y un personaje con el Don estridente sufre una penalización de -6. Un estudiante con el Don sufre una penalización cuando aprende de un maestro porque enseñar es una actividad social. Si un maestro con el Don enseña a un estudiante con el Don, la penalización se duplica, - 3 por cada participante con el Don en el intercambio social. La Parma Magica niega completamente esta penalización, permitiendo al parens enseñar a un aprendiz sin problema. Los maestros mundanos usualmente no tienen una Parma Magica, y la penalización se mantiene. Un mago podría compartir su Parma Magica tanto con su aprendiz como con el maestro mundano, lo que cancelaría el efecto social negativo del Don. Para ello, el mago debe tener a la vista tanto al maestro como al aprendiz, lo que limita su trabajo en solitario. Podría tener a la pareja trabajando en su laboratorio mientras él trabaja en otra cosa, pero esto a menudo distrae en exceso."
+    },
+    {
+     "p": "Un estudiante con el Don podría encontrarse entre estudiantes sin el Don. Un aprendiz puede ser obligado a asistir a la clase de un maestro por orden de su parens. Ya que los niños con el Don son generalmente más brillantes que sus compañeros, un personaje con el Don que no es un aprendiz puede ser forzado a entrar en un aula de clases. Tal vez el sacerdote del pueblo se compadeció de un marginado con el Don y le dio la bienvenida al niño a la escuela parroquial local. Normalmente se enseña a los estudiantes en grupos, y sólo los niños más ricos y los aprendices herméticos suelen recibir tutoría individual. Las aulas de clase son estresantes, los maestros son estrictos, y los compañeros de clase son expertos en escoger a los bichos raros y aterrorizarlos. Incurrir en una Turbulencia sería una situación semanal, si no diaria."
+    },
+    {
+     "c": "Aprendiendo de los libros"
+    },
+    {
+     "p": "Otra buena manera de mejorar las habilidades de un aprendiz o erudito es permitirle el acceso a los libros. Tanto summae como tractatus pueden ser herramientas de instrucción muy valiosas para un estudiante joven, que necesita ser capaz de leer (Artes Liberales 1) y debe dominar el lenguaje utilizado en el libro (una puntuación de 4 o más en el lenguaje escrito) para obtener una visión útil. Los libros, sin embargo, son cosas preciosas, y no todos los propietarios desean que sus apreciados volúmenes se sometan al tratamiento vigoroso y a menudo perjudicial que reciben de un joven estudiante. Las universidades exigen que los estudiantes hagan sus propias copias de los textos, evitando el préstamo de libros de la biblioteca del profesor. La mayoría de los estudiantes no pueden permitirse comprar un ejemplar individual de un libro, pero aquellos que sí puedan podrán encontrar libreros en las ciudades más grandes de la Europa Mítica. La catedral y otras escuelas religiosas ponen aún más restricciones a los libros que poseen, manteniendo los tesoros escritos en buenas manos."
+    },
+    {
+     "p": "Los libros en la biblioteca de una alianza son ligeramente diferentes, en el sentido de que por lo general son propiedad del grupo de magos más que de un individuo. La mayoría de las alianzas tienen estipulaciones sobre quién tiene acceso a su repositorio escrito, y sólo en la alianza más liberal un aprendiz tendrá rienda suelta. Naturalmente, el parens de un aprendiz probablemente querrá acceso ilimitado a la biblioteca de la alianza, lo cual podría fácilmente crear tensiones si él es el único mago con un aprendiz. ¿Por qué sus sodales tienen que esperar una estación para leer la summa de Corpus porque está en manos de un niño? Otros magos toman un punto de vista más proactivo, pensando que la fácil y temprana diseminación de libros arcanos a un aprendiz finalmente fortalece a la Orden de Hermes como un todo. La casa Bonisagus ha jurado extender su conocimiento de la magia a cualquier mago que lo solicite. ¿Incluye esto a los aprendices?"
+    },
+    {
+     "c": "Entrenamiento"
+    },
+    {
+     "p": "Un mago puede entrenar a su aprendiz, usando las reglas de entrenamiento (ArM5, página 246). Sólo se pueden entrenar habilidades, no Artes, pero un entrenador no necesita una habilidad adicional (Enseñanza) para entrenar, como lo hace un maestro. Un mago sin una puntuación de Enseñanza podría considerar entrenar a su aprendiz en habilidades. En casi todos los casos, la Calidad de la Fuente de Entrenamiento será menor que la Calidad de la Fuente de Enseñanza."
+    },
+    {
+     "caja": "Semilla de historia: La herencia",
+     "p": [
+      "Un mago consigue un niño en el Don como aprendiz de un granjero próspero, que se alegra de que el niño tenga un lugar adonde ir. Unos años después, el padre muere. Con el niño ausente, la propiedad pasa a manos del hermano del agricultor, quien comienza a administrar la finca. Un abad cercano se entera de la transferencia de la propiedad y sabe que el tío no cuida al niño. El abad afirma que el monasterio debe administrar la finca hasta que el niño llegue a la mayoría de edad para heredar la granja. Para que el tío conserve la propiedad, debe criar al niño. Humildemente, incluso con temor, el tío se acerca al mago y le cuenta la situación. Según el abad, sólo puede conservar la granja si se le devuelve al niño.",
+      "Si el personaje del jugador es el aprendiz, tal vez con el defecto: Heredero o Fuertes lazos familiares (el tío), de alguna manera debe tratar con su tío. Lo más probable es que su parens no le dejen regresar con su tío, aunque él quiera. No puede firmar legalmente los derechos de la granja, ya que los niños no pueden hacer contratos legales. Tal vez pueda convencer al abad de que la propiedad está mejor administrada por su tío, mientras que su lugar está en la alianza.",
+      "Si el personaje del jugador es el parens, tiene varias opciones. Podría ignorar la situación por completo. Retendrá a su aprendiz, que llora y hace pucheros a causa de la desgracia de su tío. Puede que sea capaz de influir mágicamente en la situación, aunque el monasterio tiene un aura divina de 4 y el abad rara vez la abandona. Podría contratar a un abogado para que defienda el caso en el tribunal del obispo, aunque el abad y el obispo sean primos. Tal vez reclame la granja, diciendo que él es el tutor legal del niño, ya que se da cuenta del valor financiero de la propiedad para la alianza. Mientras tanto, debe asegurarse de que su relación con los mundanos no infrinja el Código, un camino difícil de recorrer."
+     ]
+    },
+    {
+     "p": "Un mago serviría mejor a su aprendiz a la larga si aprendiera a enseñar (es decir, si ganara una puntuación en Enseñanza). Aunque el entrenamiento puede no ser el mejor método de instrucción, cuenta como una estación de instrucción individual."
+    },
+    {
+     "caja": "Aprendiz de la casa Verditius",
+     "p": [
+      "Características: Int +1, Per +1, Pre -1, Com 0, Rue +1, Vit +2, Des +1, Rap +1 (Modificador de características -1)",
+      "Tamaño: -1 Edad: 12 (12)",
+      "Puntuación de confianza: 1 (3)",
+      "Virtudes y defectos: El Don; Aprendiz; Focus mágico mayor (Metal); Afinidad con habilidad: Orfebre, Magus cuidadoso, Magia Verditius*; Magia espontánea débil; Jorobado, Hechizos lentos *Virtud de una Casa gratuita.",
+      "Rasgos de personalidad: Leal +3, Celoso +2, Indeciso +1 Combate:",
+      "Daga: Inic 0, Ataque +5, Defensa +3, Daño +3 Esquivar: Inic 0, Ataque n/d, Defensa +2, Daño n/d Aguante: 0 Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-4), -3 (5-8), -5 (9-12), Incapacitado (13-15), Muerto (16+)",
+      "Habilidades: Artes Liberales 1 (retórica), Pelea 2 (daga), Artesanía: Orfebre 3 (finos detalles), Embaucar 2 (mujeres), Latín 2 (Uso hermético), Teoría mágica 2 (encantar objetos), Lenguaje materno 5 (terminología metalúrgica), Sigilo 2 (sombras).",
+      "Artes: Cr 0, In 0, Mu 4, Pe 0, Re 4; An 0, Aq 0, Au 0, Co 0, He 0, Ig 0, Im 0, Me 0, Te 5, Vi 3 Equipo: Túnica, delantal de cuero pesado y una bolsa que contiene las objetos de lanzamiento para sus cantationes.",
+      "Carga: 0 (0)",
+      "Hechizos conocidos:",
+      "Buscar el oro puro (InTe 4/ +6) Una variante de la Buscar la plata pura.",
+      "Toque demoledor (PeTe 5/ +6)",
+      "El dardo de cristal (MuTe(Re) 10/ +10) Apariencia: De aspecto vil y despeinado, el aprendiz lleva ropa de artesano apropiada para la forja.",
+      "El aprendiz de Verditius ha pasado cinco años de aprendizaje. El personaje partió de la infancia traviesa, obtuvo 30 puntos de experiencia en los dos años anteriores al aprendizaje y 95 puntos de experiencia (19 x 5) en los cinco años que pasó como aprendiz de Verditius. Su parens ya lo ha iniciado en el Misterio Exterior del Culto (virtud de Magia Verditius).",
+      "Se han gastado puntos de experiencia en Habilidades, Artes y hechizos, desviándose ligeramente del modelo estándar de aprendizaje. El personaje no se limita a los cantationes, y ha comprado un hechizo de nivel superior."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-cantationes",
+   "n": "Cantationes",
+   "pags": "33-36",
+   "pdf": 33,
+   "bloques": [
+    {
+     "h": "Cantationes"
+    },
+    {
+     "p": "Cuando los magos herméticos hablan de hechizos, a menudo usan la palabra latina incantamen, que puede significar tanto hechizos formulaicos como espontáneos. Con el tiempo varios magos empezaron a usar la palabra latina cantamen para significar \"pequeño hechizo\". Cuando se aplica a los lanzamientos mágicos de un mago, el término puede ser insultante: Vide Darii cantamen perdere! \"(\"¡Mira el pequeño hechizo de destrucción de Darío!\"). Sin embargo, el uso de cantamen o \"cantation\" es muy apropiado para un hechizo de bajo nivel lanzado por un aprendiz, y los magos a menudo llaman cantation a un hechizo formulaico de bajo nivel, especialmente cuando el lanzador es un aprendiz."
+    },
+    {
+     "p": "No todos los aprendices conocen hechizos formulaicos. Muchos magos consideran una pérdida de tiempo y recursos enseñar hechizos a un joven aprendiz. Pero no todos están de acuerdo, y a veces el parens le enseña a un niño aprendiz hechizos formulaicos. La enseñanza de los hechizos formulaicos se explica en ArM5, página 151. En una sola estación, un aprendiz puede aprender un número de hechizos igual al Total de Laboratorio aplicable más alto de su parens, mientras que el nivel individual más alto que puede aprender es su total de laboratorio en la técnica y forma del hechizo. En la mayoría de las circunstancias, un aprendiz será capaz de aprender muchos cantationes en una sola estación."
+    },
+    {
+     "p": "La principal ventaja de un cantation es que suele funcionar, o al menos suele ser lanzado. Debido a que un cantation es un hechizo formulaico, el Total de Lanzamiento tiene que estar por debajo del nivel del hechizo en más de 10 para fallar (ArM5, página 131). Si el Total de Lanzamiento es 10 o menos por debajo del nivel de hechizo, se lanza el cantation y el lanzador pierde un nivel de Fatiga. La magia espontánea puede tener el mismo efecto mágico que cualquier cantation, pero un lanzador necesita alcanzar o exceder el nivel de efecto deseado usando magia espontánea, algo que no todos los aprendices serán capaces de manejar. Conocer un cantation casi garantiza el éxito del lanzamiento del efecto mágico. La magia espontánea no ofrece la misma promesa, para un aprendiz."
+    },
+    {
+     "p": "A continuación se presentan algunos ejemplos de cantationes que son especialmente populares entre los aprendices:"
+    },
+    {
+     "c": "El deleite del aprendiz"
+    },
+    {
+     "p": "CrHe 3 A: Toque, D: Diám., O: Ind."
+    },
+    {
+     "p": "Este hechizo crea una manzana madura que dura dos minutos, el tiempo suficiente para ser devorada. La manzana no proporciona alimento; su placer está en la dulzura de comerla."
+    },
+    {
+     "p": "(Base 1, + 1 Toque, + 1 Diámetro)"
+    },
+    {
+     "c": "El atuendo apropiado"
+    },
+    {
+     "p": "MuAn 4 A: Toque, D: Solar, O: Ind."
+    },
+    {
+     "p": "Este hechizo cambia ligeramente el color y el corte de un justillo de cuero, túnica de lana, o capa de piel. En situaciones sociales donde la ropa es importante, el lanzador gana un bono de +1 a cualquier tirada de Etiqueta o Encanto que el jugador tenga que hacer."
+    },
+    {
+     "p": "(Base 1, +1 Toque, +2 Solar)"
+    },
+    {
+     "c": "El gato camaleón"
+    },
+    {
+     "p": "MuAn 5 A: Toque, D: Diám. O: Ind."
+    },
+    {
+     "p": "Este hechizo cambia el color de una bestia de hasta el tamaño +1. El cambio de color sólo dura un par de minutos, pero no se limita a cualquier color natural que un animal pueda poseer. Los gatos verdes son los favoritos en Durenmar."
+    },
+    {
+     "p": "(Base 2, +1 Toque, +1 Diámetro, +1 antinatural)"
+    },
+    {
+     "c": "La coronilla del clérigo"
+    },
+    {
+     "p": "PeCo 5 A: Toque, D: Mom., O: Parte Este hechizo hace que el objetivo pierda todo el pelo de su cabeza."
+    },
+    {
+     "p": "(Base 3, +1 Toque, +1 Parte)"
+    },
+    {
+     "c": "La venganza del cocinero"
+    },
+    {
+     "p": "PeHe(An) 5 Req: Animal A: Toque, D: Mom., O: Ind."
+    },
+    {
+     "p": "Este hechizo estropea un plato de comida."
+    },
+    {
+     "p": "(Base 3, +1 Toque, + 1 Requisito)"
+    },
+    {
+     "c": "La maldición de Diana"
+    },
+    {
+     "p": "PeAn 4 A: Toque, D: Mom., O: Ind."
+    },
+    {
+     "p": "Este hechizo hace que un animal de tamaño +1 o menor pierda todo su pelaje. Varios miembros de la Casa Jerbiton encuentran hermosos a los gatos sin pelo, pero su opinión no es compartida por muchos."
+    },
+    {
+     "p": "(Base 3, +1 Toque)"
+    },
+    {
+     "c": "Maldición de la vejiga del infante"
+    },
+    {
+     "p": "ReCo 5 A: Voz, D: Mom., O: Parte Al manipular el estómago y los músculos de la ingle del objetivo, este hechizo hace que el objetivo libere el agua, resultando en una situación (usualmente) embarazosa. Este hechizo no tiene como objetivo ni crea orina, de manera que si el objetivo ha orinado recientemente, el hechizo no tiene ningún efecto. Este cantation es desgraciadamente popular entre muchos aprendices."
+    },
+    {
+     "p": "(Base 2, + 2 Voz, +1 Parte)"
+    },
+    {
+     "c": "Cerrando la fogata"
+    },
+    {
+     "p": "PeIg 5 A: Toque, D: Mom., O: Ind."
+    },
+    {
+     "p": "Este hechizo apaga el fuego. El lanzador debe tocar las llamas. Este hechizo es más popular entre los aprendices de Flambeau, que a menudo tienen suficiente resistencia a la forma de Ignem para evitar quemarse."
+    },
+    {
+     "p": "(Base 4, + 1 Toque)"
+    },
+    {
+     "c": "La dama del bailarín"
+    },
+    {
+     "p": "ReHe 5 A: Toque, D: Conc., O: Ind."
+    },
+    {
+     "p": "Este hechizo anima un vestido de lino o vestido para bailar con el lanzador, que debe mantener la concentración mientras baila (Factor de Dificultad 9)."
+    },
+    {
+     "f": "(Base 3, + 1 Toque, + 1 Concentración)"
+    },
+    {
+     "c": "Orejas de liebre"
+    },
+    {
+     "p": "MuCo 4 A: Per, D: Solar, O: Ind Requisitos: Animal Este hechizo le da al lanzador la habilidad auditiva de una liebre, concediéndole +1 en tiradas de Percepción que involucren audición."
+    },
+    {
+     "caja": "Semilla de historia: El préstamo sin licencia",
+     "p": [
+      "Un aprendiz desea leer un tomo escrito sobre un arte en particular. Sin embargo, la alianza ha establecido que un aprendiz sólo puede estudiar un libro en la biblioteca una vez al año, y al aprendiz ya se le ha permitido este privilegio. Su parens sugiere que el aprendiz podría tener que resolver el asunto por sus propias manos, y promete hacer la vista gorda ante cualquier estrategia que el joven pueda inventar, siempre y cuando nadie resulte herido y nada sea destruido. Tal vez el aprendiz podría colarse en la biblioteca por la noche y reemplazar el libro por uno que se parezca a él, siempre y cuando pueda eludir al búho guardián mágico del bibliotecario."
+     ]
+    },
+    {
+     "caja": "Cuentos de encantamientos maravillosos",
+     "p": [
+      "Las historias del rey Arturo son populares en el siglo XIII. El compañero místico de Arturo, Merlín, es un maestro de los hechizos de autotransformación y las profecías, y sus cuentos capturan la imaginación de los aprendices. A los niños aprendices les encanta el drama de los cuentos y las legendarias proporciones que Merlín asume. A los adolescentes aprendices les gusta debatir si los cuentos son ciertos, discutir los pros y los contras con sus maestros, sus compañeros y cualquiera que tenga una opinión.",
+      "Su parte favorita de la historia es cuando Merlín le enseña magia a la joven damisela Nimiane. En ocho días, él le cuenta todos sus secretos arcanos, incluyendo tres grandes nombres usados para potenciar sus hechizos más potentes, los cuales ella registra en un diario secreto. Recordando este cuento, los magos adultos han buscado este diario, llamado \"El Libro de Nimiane\", recorriendo los Tribunales de Stonehenge y Normandía en busca del libro y de la cañada secreta donde se grabaron las instrucciones de Merlín. Los Buscadores, una sociedad de magos dentro de la Orden que a menudo buscan tales artefactos, afirman que no hay evidencia de que tal libro exista, pero pocos confían en estos exploradores secretos.",
+      "Si estas historias son verdaderas o no, depende de su saga."
+     ]
+    },
+    {
+     "p": "(Base 2, +2 Solar, requisito gratuito)"
+    },
+    {
+     "c": "Una iluminación nocturna"
+    },
+    {
+     "p": "MuAq 5 A: Toque, D: Solar, O: Ind Este hechizo hace que el agua se convierta en aceite para lámparas. Como antes, una cantidad excesiva de agua producirá un balde lleno de aciete."
+    },
+    {
+     "p": "(Base 2, +1 Toque, +2 Solar)"
+    },
+    {
+     "c": "Lanzando la gota de lejía"
+    },
+    {
+     "p": "CrAq 3 A: Toque, D: Diám., O: Ind."
+    },
+    {
+     "p": "Este hechizo produce una gota de lejía que puede quemar un agujero del tamaño de una moneda en una tela de cuero o en un pergamino. Si se arroja a un objetivo vivo, la sustancia corrosiva puede causar +1 Daño."
+    },
+    {
+     "p": "(Base 1, +1 Toque, +1 Diámetro)"
+    },
+    {
+     "c": "Mirada hipnótica"
+    },
+    {
+     "p": "ReMe 5 A: Ocular, D: Mom., O: Ind."
+    },
+    {
+     "p": "El objetivo se adormece y se queda dormido en pocos segundos."
+    },
+    {
+     "p": "(Base 4, +1 Ocular)"
+    },
+    {
+     "c": "Los pasos del juglar"
+    },
+    {
+     "p": "ReAn 4 A: Voz, D: Conc., O: Ind."
+    },
+    {
+     "p": "Este hechizo anima un zapato, haciéndolo bailar y bailar bajo el control del lanzador. Lanzado en un zapato que alguien lleve puesto, el hechizo hace que el portador tropiece."
+    },
+    {
+     "p": "(Base 1, +2 Voz, +1 Concentración)"
+    },
+    {
+     "c": "Las lágrimas de Júpiter"
+    },
+    {
+     "p": "CrAu 5 A: Visual, D: Conc, O: Ind."
+    },
+    {
+     "p": "Este hechizo hace que una sola nube en un día nublado libere su humedad, causando una ligera llovizna."
+    },
+    {
+     "f": "(Base 1, +1 Concentración, +3 Visual)"
+    },
+    {
+     "c": "El tendedero de la lavandera"
+    },
+    {
+     "p": "PeAq 4 A: Per, D: Mom., O: Ind."
+    },
+    {
+     "p": "Este hechizo seca inmediatamente la ropa del lanzador, la cual debe estar usando cuando se lanza este hechizo."
+    },
+    {
+     "p": "(Base 4)"
+    },
+    {
+     "c": "Imitar el milagro de cristo"
+    },
+    {
+     "p": "MuAq 5 A: Toque, D: Solar, O: Ind."
+    },
+    {
+     "p": "Este hechizo convierte el agua en vino. Cambiar el agua en un líquido procesado reduce su tamaño, y se necesita un barril de agua para producir una cantidad de vino del tamaño de una taza."
+    },
+    {
+     "p": "(Base 2, +1 Toque, +2 Solar)"
+    },
+    {
+     "c": "Una plaga de pulgas"
+    },
+    {
+     "p": "MuIm 4 A: Voz, D: Diám., O: Ind Esta ilusión sensorial produce comezón en el blanco. Las tareas que requieren concentración o actividad física se penalizan con -1."
+    },
+    {
+     "p": "(Base 1, +2 Voz, +1 Diámetro)"
+    },
+    {
+     "caja": "Regla opcional: Aprender Cantationes en el juego",
+     "p": [
+      "La mayoría de los magos no se toman el tiempo de enseñar cantationes a los aprendices. No es el uso más efectivo del tiempo y un aprendiz más joven estará limitado en lo que puede aprender. Una regla opcional es dejar que el lanzamiento repetido de un hechizo espontáneo de bajo nivel se convierta en un hechizo formulaico. En algún momento en la mente del aprendiz, lanzar el mismo hechizo espontáneo una y otra vez eventualmente se vuelve \"conocido\", la definición de un hechizo formulaico.",
+      "El uso de esta regla permite a un jugador gastar puntos de experiencia de aventuras en un hechizo espontáneo que su personaje utilice en el juego para convertirlo en uno formulaico. Debe usar el mismo hechizo repetidamente, al menos tantas veces como el nivel del hechizo. Si se cumple esta condición, el jugador puede comprar el hechizo con puntos de experiencia obtenidos en la aventura. El nivel del hechizo determina su coste, en un punto de experiencia por nivel.",
+      "Si usas esta regla, también debería estar disponible para los magos adultos. Sin embargo, los magos adultos pueden inventar muchos cantationes en una sola estación, y por lo tanto es poco probable que quieran aprovechar la regla muy a menudo."
+     ]
+    },
+    {
+     "c": "El sentido del galeno"
+    },
+    {
+     "p": "InCo 4 A: Per, D: Mom., O: Ind Al igual que El Ojo del Galeno, este hechizo determina la salud general del lanzador. Es útil para descubrir si un resfriado común o dolor recurrente es en realidad algo más severo."
+    },
+    {
+     "p": "(Base 4)"
+    },
+    {
+     "c": "La recompensa del artista sin talento"
+    },
+    {
+     "p": "CrTe 4 A: Toque, D: Solar, O: Ind Este hechizo crea un puñado de barro, útil para lanzar a un objetivo. Ya que este barro es creado mágicamente, es resistido por la Resistencia Mágica."
+    },
+    {
+     "p": "(Base 1, +1 Toque, +2 Solar)"
+    },
+    {
+     "c": "Podredumbre"
+    },
+    {
+     "p": "PeAn 4 A: Voz, D: Mom., O: Ind Este hechizo hace que los artículos de cuero se agrieten y se desgasten, estropeando su apariencia y haciéndolos más fáciles de romper."
+    },
+    {
+     "p": "(Base 2, +2 Voz)"
+    },
+    {
+     "c": "La recompensa entregada"
+    },
+    {
+     "p": "ReTe 4 A: Toque, D: Mom., O: Ind Este hechizo es el complemento a La recompensa del artista sin talento. Lanza la bola de barro a un blanco."
+    },
+    {
+     "p": "(Base 3, +1 Toque)"
+    },
+    {
+     "c": "Sentir al sabueso dormido"
+    },
+    {
+     "p": "InAn 5 A: Voz, D: Mom., O: Ind Este hechizo indica al lanzador si un animal dentro del rango está dormido. Se debe tener cuidado de que la vocalización de este hechizo no despierte a la bestia, lo cual es una buena práctica para determinar qué tan fuerte tiene que hablar un lanzador en situaciones específicas de hechizo."
+    },
+    {
+     "p": "(Base 3, +2 Voz)"
+    },
+    {
+     "c": "Toque rompedor"
+    },
+    {
+     "p": "PeTe 5 A: Toque, D: Mom., O: Ind Un objeto de piedra o un material terroso más débil y de hasta un paso de ancho se rompe."
+    },
+    {
+     "p": "(Base 4, +1 Toque)"
+    },
+    {
+     "c": "Bofetada del despertar"
+    },
+    {
+     "p": "ReMe 5 A: Toque, D: Mom., O: Ind Este hechizo saca a un objetivo del sueño para que esté consciente. No funciona en alguien inconsciente por la pérdida de niveles de fatiga o magia continua. Se despertará a alguien que fue mágicamente puesto a dormir, siempre y cuando la magia que puso a la persona a dormir haya terminado."
+    },
+    {
+     "p": "(Base 4, +1 Toque)"
+    },
+    {
+     "c": "La fogata sin humo"
+    },
+    {
+     "p": "MuIg 5 A: Voz, D: Solar, O: Ind Este hechizo cambia la naturaleza del fuego para que no produzca humo."
+    },
+    {
+     "p": "(Base 1, + 2 Voz, + 2 Solar)"
+    },
+    {
+     "c": "El doppleganger estudioso"
+    },
+    {
+     "p": "CrIm 5 A: Toque, D: Solar, O: Ind Este hechizo crea una copia estática del lanzador, que se sienta en un taburete y parece estar estudiando un libro. La imagen es sólo visual."
+    },
+    {
+     "p": "(Base 1, +1 Toque, +2 Solar, +1 complejidad)"
+    },
+    {
+     "c": "El viajero imperturbable"
+    },
+    {
+     "p": "ReAu 4 A: Per, D: Solar, O: Ind Este hechizo protege al lanzador de las brisas ligeras, redireccionándolas para que soplen alrededor del lanzador y lo deje intacto. Es ineficaz contra vientos fuertes."
+    },
+    {
+     "p": "(Base 2, +2 Solar)"
+    },
+    {
+     "c": "Dedos susurrantes"
+    },
+    {
+     "p": "CrMe 5 A: Toque, D: Conc., O: Ind."
+    },
+    {
+     "p": "Este hechizo permite que el lanzador hable directamente en la mente del objetivo mientras mantenga la concentración."
+    },
+    {
+     "f": "(Base 3, +1 Toque, +1 Concentración)"
+    },
+    {
+     "caja": "Las Brujas de los Sueños",
+     "p": [
+      "Algunas madres amenazan a sus hijos con cuentos de fantasmas, horribles criaturas nocturnas que devoran a los niños y niñas malos. Una práctica bastante común, el monstruo exacto que se invoca difiere según la región, y dependiendo de dónde viva la familia, el coco tradicional puede ser un duende, un escarabajo, un elfo, o un vampiro. Los aprendices pronto se dan cuenta de que estos fantasmas tradicionales son bastante benignos o se manejan fácilmente a través de la magia, y esta herramienta psicológica pierde gran parte de su impacto.",
+      "Pero hay criaturas peores en el mundo que los duendes y los bichos. En lugar de las tradicionales criaturas nocturnas, un mago podría asustar a su aprendiz que se comporta mal con las \"brujas de los sueños\", malvadas hechiceras vestidas con capas hechas jirones que se meten en los sueños de los aprendices y los convierten en horribles pesadillas. Las amenazas varían; el soñador es despojado de toda inteligencia, o su carne es destrozada y desgarrada, o quizás la pesadilla es tan terrible que le rompe el corazón.",
+      "La mayoría de los aprendices olvidan estos cuentos después de la infancia. Pocos recuerdan las horribles historias de su parens, o si lo hacen, se burlan de ellas como simples fantasías de los niños. Pero como en muchas leyendas de la Europa Mítica, las brujas de los sueños existen en realidad, escondidas en un esotérico Culto Mistérico de la Orden de Hermes, con poderes no muy diferentes a los que se les atribuyen."
+     ]
+    }
+   ]
+  }
+ ]
+}

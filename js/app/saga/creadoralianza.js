@@ -10,7 +10,7 @@ import { lista } from './filtros.js';
 import { arteDeTexto } from './imagenarte.js';
 import { ABBR, apaga, artOf, artVar, ARTS, ARTS_F, ARTS_T, h, norm, R } from '../base.js';
 import { S } from './state.js';
-import { AURA_TIPOS, canWrite, curSeason, esMagico as objMagico, isRitual, newId, numv, reservaVis, visAnual } from './rules.js';
+import { AURA_TIPOS, canWrite, curSeason, esMagico as objMagico, isRitual, newId, numv, puede, reservaVis, visAnual } from './rules.js';
 import { confirmButton, confirmar, dbWrite, falta, field as campo, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
 import { auraCtx, usaAjena } from './alianzactx.js';
@@ -76,7 +76,7 @@ function datosDeLibro(b) {
    starts with; onSaved(id): what to do with a new one (the lists of «Otras alianzas» add it) */
 async function abrirCreador(opts) {
   opts = opts || {};
-  if (S.owner !== true || !canWrite()) { toast('Solo el máster puede crear y cambiar alianzas.'); return; }
+  if (!(opts.id === 'propia' ? puede('ficha') : puede('alianzas', opts.id ? Object.assign({ _id: opts.id }, S.al[opts.id]) : null))) { toast('El máster no deja cambiar las alianzas.'); return; }
   const propia = opts.id === 'propia', nueva = !opts.id, id = propia || nueva ? null : opts.id;
   if (id && !S.al[id]) { toast('Esta alianza ya no está en la saga.'); return; }
   try { await cargar(); } catch (e) { toast('No se han podido cargar los datos de «Alianzas»: salen solo los campos básicos.'); }
@@ -1544,7 +1544,7 @@ async function abrirCreador(opts) {
   pintaVT(); avisoPoder(); pintaTpl(); pintaPjs(); pintaReparto(); pintaAvisos();
 
   // ----- Notas del máster
-  if (!propia) body.push(sec('Notas del máster', false, [field('Solo las ves tú en la web', h('textarea', { rows: 4, oninput: ev => { d.notasM = ev.target.value; } }, d.notasM || ''))]));
+  if (!propia && S.owner === true) body.push(sec('Notas del máster', false, [field('Solo las ves tú en la web', h('textarea', { rows: 4, oninput: ev => { d.notasM = ev.target.value; } }, d.notasM || ''))]));
 
   // ----- the guided steps: a new covenant goes through the template, the essentials and the data and is then opened again (now saved)
   // for its Boons and Hooks, Build Points and inhabitants; «Editar» keeps all the sections at once

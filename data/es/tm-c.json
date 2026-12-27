@@ -1,0 +1,1370 @@
+{
+ "es": true,
+ "fuente": "«The Mysteries, Revised Edition» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "c-alquimia",
+   "n": "Alquimia hermética",
+   "pags": "39-40",
+   "pdf": 39,
+   "bloques": [
+    {
+     "h": "Alquimia Hermética"
+    },
+    {
+     "p": "En el siglo XIII, la práctica de la alquimia es una ciencia nueva que está ganando popularidad en toda Europa, tras la introducción de los principios alquímicos del mundo árabe a mediados del siglo XII. Los alquimistas tratan de conocer las propiedades innatas de los materiales y, mediante sus experimentos, refinar sustancias y buscar nuevos descubrimientos, como tintes, aleaciones y productos químicos o fármacos útiles. Hay alquimistas en la mayoría de las grandes ciudades europeas y es un campo de estudio de moda y en expansión. El secreto para convertir el plomo en oro es la meta última de buena parte de la alquimia mundana, pero incluso los alquimistas sin el Don buscan también la perfección espiritual, y la ciencia se nutre de lo que se cree un antiguo secreto de iniciados místicos."
+    },
+    {
+     "p": "La Alquimia Hermética es una rama especializada de este saber que adapta las intuiciones de la ciencia alquímica y las aplica al Arte Hermético, en particular a la transmutación del vis. El principio básico de este Arte, entonces secreto, fue redescubierto en el siglo X por Jahm de Alejandría, un magus Ex Miscellanea, que fue el primero en adaptar las ciencias alquímicas al uso Hermético mediante una serie de avances mágicos que también desembocaron en el descubrimiento de la Alquimia Filosófica."
+    },
+    {
+     "caja": "La historia de la alquimia",
+     "p": [
+      "La alquimia es una tradición antigua. El texto alquímico griego más antiguo que se conoce, del siglo I, es el Pysika kai Mystika del Pseudo-Demócrito. Sinesio afirma que la obra constaba originalmente de cuatro libros sobre la fabricación del oro, la plata, las gemas y la púrpura. Estos, junto con la escuela de María la Judía (a quien se atribuye la invención de un alambique eficaz, el baño maría y el kerotakis), forman la base temprana del pensamiento alquímico, aunque el origen último de la tradición alquímica del Pseudo-Demócrito fue probablemente Bolo de Mendes, que vivió dos siglos antes de Cristo.",
+      "Esta tradición se amalgamó más tarde con conceptos gnósticos, como el uróboros, en La fabricación de oro de Cleopatra y el Diálogo de Cleopatra, que describen el trabajo de los metales en términos de la muerte y resurrección del alma, y en las Visiones de Zósimo, de finales del siglo III. En Zósimo, el proceso alquímico se identifica con Jesucristo, quien, como Hijo de Dios, se hizo uno con Adán para devolverlo a su lugar entre los Hombres de Luz.",
+      "Las obras griegas se tradujeron al árabe en el siglo IX y la teoría fue ampliada por Jabir Ibn Hayyan, que subrayó el papel del mercurio y de las cualidades de caliente, frío, húmedo y seco, que se convertirían en la piedra angular de la teoría alquímica. El símil del matrimonio para un proceso químico aparece por primera vez en la Turba Philosoporum, traducción de una obra árabe que puede haberse escrito ya en el año 900 d. C. Rhazes, el gran médico, también escribió sobre teoría alquímica y trató la producción de un elixir mediante un proceso de coagulación.",
+      "Avicena, sin embargo, en su obra De Congelatione negó la posibilidad de una transmutación real, aunque sí creía que los alquimistas podían hacer imitaciones eficaces. Esto influyó en Alberto Magno, Vicente de Beauvais y Ramon Llull. No obstante, otra obra atribuida a Avicena, De Anima in Arte Alchimiae, defendía la transformación, lo que permitió a los alquimistas descartar De Congelatione como un señuelo.",
+      "Así, cuando la alquimia llegó a Europa en el siglo XII, la teoría azufre-mercurio de los metales, el elixir, la secuencia de colores producida durante el proceso, el fermento, la separación y conjunción de elementos o cualidades, el proceso de destilación y las analogías del matrimonio, la muerte y el nacimiento y su interpretación mística estaban todos presentes en el Liber de Compositione Alchemiae de Morienus Romanus, la primera obra alquímica árabe traducida al latín, por Roberto de Chester en 1144. Le siguió la traducción de Gerardo de Cremona del De Aluminibus et Salibus, atribuido a Rhazes, y el Aristoteles de Perfecto Magisterio. En el siglo XIII, Vicente de Beauvais, Tomás de Aquino, Ramon Llull y Roger Bacon trataron la alquimia en sus obras enciclopédicas, y tras su muerte empezaron a aparecer obras alquímicas atribuidas a ellos."
+     ]
+    },
+    {
+     "h": "Alquimia Hermética — Virtud Hermética Menor"
+    },
+    {
+     "p": "La Alquimia Hermética permite al magus extraer más vis de un aura, o extraer vis específico de una Forma en lugar de vis Vim."
+    },
+    {
+     "c": "Extracción mejorada de vis"
+    },
+    {
+     "p": "Un magus puede aumentar su Total de Laboratorio para la extracción de vis fabricando un objeto que sirva de forma física para el vis, eligiendo uno que aporte Bonificaciones por Forma y Material para la actividad (ver más abajo)."
+    },
+    {
+     "f": "Total de Laboratorio de Extracción Alquímica de Vis = Creo + Vim + Inteligencia + Teoría Mágica + Modificador de Aura + Bonificaciones por Forma y Material"
+    },
+    {
+     "f": "Vis Vim extraído = una décima parte (redondeando hacia arriba) del Total de Laboratorio de Extracción de Vis"
+    },
+    {
+     "p": "Un magus Verditius puede además sumar su Habilidad de Artesanía e incorporar Runas Verditius (Philosophiae)."
+    },
+    {
+     "c": "Vis específico de una Forma"
+    },
+    {
+     "p": "Un magus que use Alquimia Hermética puede optar por extraer vis específico de una Forma, pero el proceso es menos eficiente que la extracción de vis Vim y el rendimiento se reduce a la mitad. El vis de Técnica no puede extraerse con este método."
+    },
+    {
+     "p": "Para extraer vis de Forma, el magus elige una forma y un material del objeto que recibe el vis que sean apropiados para la Forma deseada, y el Total de Laboratorio de Creo Vim queda limitado por un requisito de la Forma deseada."
+    },
+    {
+     "f": "Total de Laboratorio de Extracción de Vis de Forma = Creo + Vim (requisito de Forma) + Inteligencia + Teoría Mágica + Modificador de Aura + Bonificaciones por Forma y Material"
+    },
+    {
+     "f": "Vis de Forma extraído = una vigésima parte (redondeando hacia arriba) del Total de Laboratorio de Extracción de Vis"
+    },
+    {
+     "c": "Elegir los factores de Forma y Material adecuados"
+    },
+    {
+     "p": "Para determinar si se aplica a la extracción de vis una Bonificación de la tabla de Forma y Material, busca un único efecto investido que en principio podría infundirse en ese dispositivo y que use la Forma deseada. (En esta fase el objeto no se está encantando ni abriendo para su encantamiento, pero ver Alquimia Filosófica)."
+    },
+    {
+     "p": "Cualquier componente que añadiera una bonificación a ese efecto de referencia puede usarse en beneficio del Total de Laboratorio de esta extracción. El objeto puede adoptar la forma de un dispositivo compuesto (ArM5, página 97) con varios componentes, pero la Bonificación total por Forma y Material queda limitada por la puntuación de Teoría Mágica del magus."
+    },
+    {
+     "p": "Ejemplo: Rufus quiere extraer vis Vim. Considera que El olvido eterno del demonio sería un efecto de Vim si se encantara, así que un trozo de coral rojo (+10 contra demonios) es apropiado. Tiene Inteligencia +3, Creo 15, Vim 7, Teoría Mágica 7 y el aura es 5. Su Teoría Mágica es menor que la bonificación posible del coral rojo, así que la limita. Su Total de Laboratorio es: Creo 15 + Vim 7 + Int +3 + Teoría Mágica 7 + aura 5 + bonificación (limitada por la Teoría Mágica) 7 = 44. Rufus extrae cinco peones de vis Vim. (Sin Alquimia Hermética solo habría extraído cuatro peones)."
+    },
+    {
+     "p": "Más tarde decide que le gustaría mucho tener algo de vis Ignem, pero carece de una fuente a mano, así que decide extraerlo del aura. Plantea un efecto de Protección contra el calor y las llamas, y combina un trozo de arcilla cocida (+4 contener o proteger del fuego) con un sello de plomo (+4 protecciones). La bonificación de ambos es +8, que vuelve a superar su Teoría Mágica. Su puntuación de Ignem es 19, mayor que su Vim, así que su Total de Laboratorio vuelve a ser 44. Extraer vis específico de una Forma reduce el rendimiento a la mitad, a (44/20) redondeado hacia arriba, así que extrae tres peones de vis Ignem."
+    },
+    {
+     "caja": "Equipo alquímico",
+     "p": [
+      "En el laboratorio de cualquier alquimista hermético puede encontrarse un surtido del siguiente equipo.",
+      "Matraces: recipientes de cerámica, cristal o vidrio de formas, tamaños y grosores variados.",
+      "Cabezas de alambique: tapas de matraz con tubos de vidrio que conducen a otros matraces.",
+      "Cucúrbita: un matraz con una cabeza de alambique acoplada.",
+      "Alambique: un aparato de destilación que parece un matraz con una abertura de cuello estrecho que baja desde la parte superior.",
+      "Pelícano: un alambique con dos cuellos que permiten que la sustancia destilada regrese a su naturaleza original, lista para volver a destilarse y refinarse aún más.",
+      "Huevo filosófico: una retorta especial",
+      "(similar a un alambique) en la que se destilan las sustancias. Con el tiempo, la Piedra Filosofal «eclosionará» de este «huevo».",
+      "Kerotakis: un recipiente cerrado en el que materiales como láminas gruesas de metal se exponen a vapores para destilar esencias.",
+      "Embudos: de vidrio, con un surtido de filtros de tela y carbón.",
+      "Morteros y manos de mortero: de piedra o cerámica, pensados para triturar ingredientes.",
+      "Cristalizadores: platos poco hondos que permiten una evaporación rápida."
+     ]
+    },
+    {
+     "caja": "Nuevo hechizo",
+     "p": [
+      "La Alquimia Hermética llena un objeto con varios peones de vis, pero a los magi a menudo les resulta útil tener peones sueltos de vis en bruto en objetos separados, a mano para usarlos cuando haga falta. El siguiente hechizo reparte vis en bruto entre varios objetos.",
+      "Dividir la esencia recogida",
+      "ReVi 25 Alc: Toque, Dur: Mom, Obj: Grupo. Transfiere el vis en bruto de un objeto a uno o más recipientes. La maga puede elegir libremente cómo se reparte el vis.",
+      "(Base 10, +1 Toque, +2 Grupo)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-filosofica",
+   "n": "Alquimia filosófica",
+   "pags": "40-41",
+   "pdf": 40,
+   "bloques": [
+    {
+     "h": "Alquimia Filosófica — Virtud Mistérica Menor y Mayor"
+    },
+    {
+     "p": "La Alquimia Filosófica se basa en la Alquimia Hermética y permite al magus dejar el objeto alquímico asentado en el proceso de modo que digiera y fermente por sí solo, y extraer del aura vis Vim o específico de una Forma (mediante Alquimia Hermética) prestándole poca atención. (Esta Virtud requiere como requisito previo la Alquimia Hermética)."
+    },
+    {
+     "p": "Como alternativa, el magus puede tratar el objeto para crear espacios de encantamiento ya abiertos en lugar de vis en bruto. La decisión de extraer vis o de crear espacios abiertos se toma al comienzo del proceso."
+    },
+    {
+     "p": "Si una maga ya posee la Alquimia Filosófica Menor cuando intenta Iniciarse en la Virtud Mayor, la nueva Virtud sustituye a la antigua. La «pérdida» de la Virtud Menor cuenta como un Defecto de Ordalía (pérdida de una Virtud) para la Iniciación."
+    },
+    {
+     "p": "La Alquimia Filosófica Menor requiere un año (cuatro estaciones continuas) de fermentación y digestión antes de que la extracción de vis se complete y el vis pueda usarse. La Alquimia Filosófica Mayor permite establecer una digestión más eficiente, que se completa en una sola estación."
+    },
+    {
+     "c": "Extracción automática de vis"
+    },
+    {
+     "p": "El magus prepara un objeto igual que para extraer con Alquimia Hermética, con las mismas bonificaciones, y se extraen las mismas cantidades de vis."
+    },
+    {
+     "p": "Sin embargo, sabe cómo dejar asentado el proceso y que siga solo, y puede realizar otras actividades de laboratorio, tratando la extracción de vis como una distracción de siete días respecto del otro trabajo de laboratorio. (Puede hacer otras cosas mientras está en el laboratorio, como estudiar libros o vis, aunque no sean actividades de laboratorio). Como la extracción de vis avanza en gran medida por sí sola, no está obligado a que la otra actividad sea del mismo tipo, Técnica y Forma. Sin embargo, no puede llevar a cabo otra extracción de vis, ni siquiera una que no use las Virtudes de la Alquimia Hermética."
+    },
+    {
+     "p": "Debe atender la extracción a diario, así que cualquier actividad que planee debe girar en torno a permanecer en el laboratorio. Las distracciones que lo aparten del laboratorio se aplican al Total de Laboratorio de la extracción de vis y también a cualquier estudio o trabajo de laboratorio que se lleve en paralelo; si las distracciones superan los 20 días, la digestión se echa a perder y debe abandonarse (ArM5, página 103). (La distracción de siete días (por la atención a la extracción de vis) se añade solo a la otra actividad)."
+    },
+    {
+     "p": "Ejemplo: Parella inicia en su laboratorio una extracción de vis con Alquimia Filosófica Mayor. Tiene un Total de Laboratorio de Creo Vim de 62, más una bonificación de 9 (limitada por su Teoría Mágica 9) por la Forma y el Material del dispositivo, y espera obtener (71/10 redondeado hacia arriba) ocho peones de vis Vim. Además, tiene un Total de Laboratorio de Perdo Mentem de 63 y quiere inventar un hechizo de nivel 30, algo que puede hacer en una estación mientras cuida de la extracción en digestión."
+    },
+    {
+     "p": "Sin embargo, un grupo de grogs de la alianza sufre un desafortunado accidente y necesita que lo rescaten, y ella se ve obligada a ausentarse de su laboratorio 11 días. Esto supone una penalización de 12 puntos a la extracción de vis, que reduce su Total de Laboratorio de Creo Vim a 49, así que al final de la estación solo se extraen cinco peones de vis."
+    },
+    {
+     "p": "Los 11 días de ausencia se suman a los siete días de distracción respecto de la investigación del hechizo (por atender la extracción de vis), y su Total de Laboratorio de Perdo Mentem sufre una penalización de 18 días, o 26 puntos. Su Total de Laboratorio para el hechizo es ahora 63 – 26 = 37. No completa el hechizo, sino que solo acumula (37 – 30) = 7 puntos para inventarlo, y amenaza con convertir a los grogs en sapos."
+    },
+    {
+     "c": "Tiempo necesario para la extracción automática de vis"
+    },
+    {
+     "p": "La Alquimia Filosófica Menor requiere que el proceso continúe durante un año completo. En cada una de las cuatro estaciones, anota el Total de Laboratorio (menos las distracciones). Al final del año, el vis extraído lo determina el más bajo de los cuatro Totales de Laboratorio. Si se pierde alguna estación (más de 20 días fuera del laboratorio), se pierde toda la extracción y debe abandonarse. (Puede empezarse una nueva extracción en la estación siguiente)."
+    },
+    {
+     "p": "Un magus solo puede gestionar una extracción de vis por estación, ya use métodos alquímicos o corrientes. No puede llevar dos laboratorios separados a la vez y mantener las armonías mágicas necesarias para el trabajo de laboratorio."
+    },
+    {
+     "p": "El magus no puede experimentar con seguridad mientras hay una extracción en digestión, pues las distorsiones del aura desestabilizan la extracción y esta fracasará."
+    },
+    {
+     "f": "Dispositivos ya abiertos"
+    },
+    {
+     "p": "La Alquimia Filosófica puede producir un dispositivo con espacios de encantamiento ya abiertos."
+    },
+    {
+     "p": "Abrir un dispositivo para encantarlo consume vis Vim, así que se usa un Total de Laboratorio de extracción de vis de Creo Vim."
+    },
+    {
+     "p": "El número de espacios abiertos es igual al número de peones de vis Vim que se habrían extraído en él mediante la extracción automática de vis. (No puede extraerse vis: es como si el vis Vim se extrajera y se abriera en el dispositivo a la vez)."
+    },
+    {
+     "p": "Un objeto abierto mediante Alquimia Filosófica está listo para encantarse, o puede abrirse de la forma normal en la estación inmediatamente posterior al proceso alquímico. El magus que abre el dispositivo de la forma normal no tiene que ser alquimista. Un magus puede contar los espacios ya abiertos bien como un extra sobre lo que el dispositivo podría contener normalmente, bien como una reducción de los peones de vis necesarios para abrir el dispositivo."
+    },
+    {
+     "p": "Ejemplo: Parella repite su extracción de vis en una estación posterior, sin distracciones, pero decide dejar asentado el objeto para crear espacios de encantamiento abiertos. Su Total de Laboratorio + bonificación es 71, así que se crean (71/10 redondeado hacia arriba) ocho espacios abiertos."
+    },
+    {
+     "p": "Está usando un pequeño trozo de coral rojo (gema semipreciosa, tamaño x2) que requiere 24 peones de vis Vim para abrirse. Como tiene una Teoría Mágica de 9, puede manejar 18 peones de vis, lo que normalmente no basta para abrir un dispositivo así. Sin embargo, como ya hay ocho espacios abiertos, elige reducir el vis necesario en lugar de crear espacios extra: solo necesita 16 peones de vis, muy dentro de su capacidad."
+    }
+   ]
+  },
+  {
+   "id": "c-elixires",
+   "n": "Los elixires",
+   "pags": "42-44",
+   "pdf": 42,
+   "bloques": [
+    {
+     "h": "El Elixir Menor — Virtud Mistérica Menor"
+    },
+    {
+     "p": "Los alquimistas buscan la vida eterna. Algunos creen que, con solo crear el Ritual de Longevidad perfecto, podrán vivir para siempre. Como etapa en ese camino, han descubierto una fórmula mejorada conocida como el Elixir Menor de la Vida."
+    },
+    {
+     "p": "El Elixir Menor aumenta la bonificación de envejecimiento de un Ritual de Longevidad incorporando ingredientes adicionales. El Elixir Menor es una fórmula personal, exclusiva del magus; a diferencia de un Ritual de Longevidad, no puede crearse para otra persona."
+    },
+    {
+     "p": "La mayoría de los magi eligen para su Elixir una fórmula consumible, como una poción, pues probablemente estén trabajando hacia el Gran Elixir."
+    },
+    {
+     "p": "El Elixir Menor requiere Alquimia Hermética."
+    },
+    {
+     "p": "Los magi que buscan la vida eterna suelen intentar obtener además la Virtud Resistente a la Edad (posiblemente mediante la Iniciación en un culto), pues contribuye a la apariencia de inmortalidad."
+    },
+    {
+     "c": "Crear el Elixir Menor"
+    },
+    {
+     "p": "El magus puede inventar una fórmula de Elixir Menor, añadiendo ingredientes a su Ritual de Longevidad y aumentando el modificador de la fórmula combinada."
+    },
+    {
+     "p": "El magus realiza su Ritual de Longevidad e invierte el vis necesario, con lo que prepara una dosis de la fórmula. Esto puede hacerse aunque tenga un Ritual de Longevidad activo en ese momento. El Ritual de Longevidad del magus puede ser invención suya o de otro magus (como su parens), pero el Elixir Menor debe ser obra del propio magus."
+    },
+    {
+     "p": "Dedicando una estación al laboratorio, el magus crea o amplía una lista de ingredientes especiales. Cada vez que el magus reinventa el Elixir Menor, añade un ingrediente a la lista: cada ingrediente suma puntos a un total de Puntos de Elixir. El Nivel de Elixir se determina como un Arte, usando Puntos de Elixir en lugar de puntos de experiencia, pero no puede superar su Teoría Mágica en el momento en que concibe la fórmula. El Nivel de Elixir se suma a la Bonificación de Envejecimiento normal del Ritual de Longevidad base."
+    },
+    {
+     "f": "Puntos de Elixir = Total de Puntos de los ingredientes extra"
+    },
+    {
+     "p": "El Nivel de Elixir se determina a partir de los Puntos de Elixir, limitado por la puntuación de Teoría Mágica:"
+    },
+    {
+     "f": "Bonificación de Envejecimiento = Modificador del Ritual de Longevidad + Nivel de Elixir"
+    },
+    {
+     "p": "El Elixir Menor sustituye al modificador normal del Ritual de Longevidad mientras el Elixir Menor permanezca activo."
+    },
+    {
+     "c": "Puntos de Elixir"
+    },
+    {
+     "p": "Los Puntos de Elixir de cada ingrediente se determinan con la tabla de Bonificaciones por Forma y Material, eligiendo objetos apropiados para la forma y la función de la poción (Creo, Corpus, longevidad, curación, salud y la forma física de la fórmula), o bien según las cualidades de la propia maga (basándose en sus mejores Artes, en su Afinidad Mágica o en lo que mejor defina su magia; convendría que lo hablaras con el narrador o con la mesa)."
+    },
+    {
+     "p": "Los alquimistas tienen una afinidad especialmente estrecha con los objetos de bonificación que conciben personalmente (experimentando con la Alquimia Vulgar), y los Puntos de Elixir de esos objetos se duplican. Ningún objeto puede por sí solo tener una bonificación superior a la puntuación de Teoría Mágica del alquimista."
+    },
+    {
+     "p": "Ejemplo: el Ritual de Longevidad de Desperata lo creó su parens, y con su ayuda tenía un Total de Laboratorio de 74, así que su Ritual de Longevidad le concede una Bonificación de Envejecimiento de 15."
+    },
+    {
+     "p": "Ahora, con 53 años, ha aprendido el secreto del Elixir Menor, así que invierte otros (53/5) = 11 peones de vis para crear una dosis de su Ritual de Longevidad. Añade heliotropo (+4 sangre y heridas) como primer ingrediente especial, con lo que su Nivel de Elixir es 2. Su Bonificación de Envejecimiento combinada es 15+2 = 17."
+    },
+    {
+     "caja": "Límites de vis del Ritual de Longevidad",
+     "p": [
+      "Cuando se diseña un Ritual de Longevidad en el laboratorio, el encantamiento requiere un peón de vis por cada cinco años de edad (redondeando hacia arriba). El magus que diseña el Ritual de Longevidad puede manejar en una actividad de laboratorio de una estación tanto vis como el doble de su Teoría Mágica. Esto pone un techo a la edad del magus para quien se diseña la poción.",
+      "Cuando se vuelve a elaborar el Ritual de Longevidad tras una crisis de envejecimiento (o para preparar una dosis como base del Elixir Menor) usando el Texto de Laboratorio del ritual, el proceso no requiere una inversión de tiempo apreciable: en la práctica, lleva unos 15 minutos por magnitud del Texto de Laboratorio del Ritual de Longevidad, como si se lanzara un hechizo ritual. Los límites de manejo de vis en este proceso son los de un magus que lanza un ritual: se usa vis específico de cada Arte, limitado para cada Arte por la puntuación del magus en ella.",
+      "Así, si el magus obtuvo de un especialista en pociones una fórmula de Ritual de Longevidad con una bonificación preparada para durarle varios siglos (en principio), puede volver a elaborar él mismo las dosis de repuesto sin necesidad de pasarse la vida entera estudiando Teoría Mágica.",
+      "En la práctica, como el propio Ritual de Longevidad inflige Puntos de Informidad por ser un efecto continuo, la mayoría de los magi sucumben al Crepúsculo Final antes de llegar a los límites de la capacidad del encantador para diseñar fórmulas con bonificación de envejecimiento. Incluso los puntos de bonificación adicionales que concede el Elixir Menor son sobre todo cosméticos, una prórroga ante el inminente fin que supone el Crepúsculo.",
+      "El único modo en que el alquimista puede aspirar a prolongar sus Pociones de Longevidad hasta la verdadera inmortalidad es descubriendo los secretos del Gran Elixir."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "",
+      "cab": [
+       "Nivel de Elixir",
+       "Puntos de Elixir"
+      ],
+      "filas": [
+       [
+        "1",
+        "1"
+       ],
+       [
+        "2",
+        "3"
+       ],
+       [
+        "3",
+        "6"
+       ],
+       [
+        "4",
+        "10"
+       ],
+       [
+        "5",
+        "15"
+       ],
+       [
+        "6",
+        "21"
+       ],
+       [
+        "7",
+        "28"
+       ],
+       [
+        "8",
+        "36"
+       ],
+       [
+        "9",
+        "45"
+       ],
+       [
+        "10",
+        "55"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Algún tiempo después, ha reinventado su Elixir Menor otras dos veces, añadiendo ámbar (+3 Corpus) y aceite de laurel (+3 a aceites curativos, una bonificación de Alquimia Vulgar concebida por ella misma, así que la bonificación se duplica). Sus Puntos de Elixir son ahora 3+4+5 (la bonificación doble de 6 del aceite de laurel queda limitada por su Teoría Mágica de 5) = 12, y su Nivel de Elixir es 4. Su Bonificación de Envejecimiento es ahora 15+4 = 19."
+    },
+    {
+     "c": "Repetir el Elixir Menor"
+    },
+    {
+     "p": "Si el magus sufre una crisis de envejecimiento, el Elixir Menor pierde su eficacia y debe repetirse. Puede volver a realizar el ritual del Elixir Menor, tardando poco más de lo que tarda en repetir el Ritual de Longevidad existente: primero repite el Ritual de Longevidad con una nueva inversión de vis y después añade los ingredientes especiales del Elixir Menor."
+    },
+    {
+     "p": "El alquimista puede, en cambio, reinventar la fórmula de su Elixir Menor en cualquier momento, consumiendo otra dosis de su fórmula de Ritual de Longevidad y una estación más en el laboratorio. Dedicar una estación a reinventar el Elixir Menor permite al magus añadir otros ingredientes especiales a la lista."
+    },
+    {
+     "h": "El Gran Elixir — Virtud Mistérica Mayor"
+    },
+    {
+     "p": "La meta última —el Elixir de la Vida—, lograda hasta ahora por muy pocos alquimistas, consiste en transformarse en seres de magia, verdaderamente inmortales, aunque a costa de perder su humanidad. Esta Virtud enseña un método que es en sí mismo una forma de Ordalía Mistérica: crear y consumir una poción de Gran Elixir."
+    },
+    {
+     "p": "El magus debe poseer las Virtudes Resistente a la Edad y el Elixir Menor."
+    },
+    {
+     "c": "Preparar el Gran Elixir"
+    },
+    {
+     "p": "El magus abre un dispositivo investido en forma de objeto consumible, como una poción. También prepara una dosis de su fórmula de Elixir Menor. El Elixir Menor ocupa (nivel del Ritual de Longevidad/10) espacios de encantamiento en el dispositivo del Gran Elixir."
+    },
+    {
+     "p": "El magus inviste lo siguiente como si fueran efectos de encantamiento, pero basados en rituales no herméticos. Cada vez que se prepara el encantamiento, es único para el magus y la dosis de Elixir Menor; si el Gran Elixir debe intentarse más de una vez, los Textos de Laboratorio de los intentos anteriores solo conceden al siguiente intento puntos de bonificación por hechizos similares."
+    },
+    {
+     "c": "Convertirse en un ser de magia"
+    },
+    {
+     "p": "MuCo(Vi) 50 Pen +0, efecto constante. Alc: Toque, Dur: Siempre activo, Obj: Ind, Efecto Mistérico. Si el Gran Elixir funciona, el magus se transforma en un ser alineado con el reino mágico, lo que lo convierte en una criatura mágica."
+    },
+    {
+     "p": "Ten en cuenta que este es un Encantamiento Mistérico, ajeno a la teoría Hermética, y que no pueden reproducirlo quienes no posean la Virtud Gran Elixir. La teoría Hermética no tiene por sí misma la capacidad de transformar a un humano en un ser del reino mágico. Solo funciona como parte del ritual del Elixir y no puede lanzarse como hechizo."
+    },
+    {
+     "p": "(Misterio único)"
+    },
+    {
+     "c": "Conceder Poder"
+    },
+    {
+     "p": "CrVi, Gen Pen +0, efecto constante. Alc: Toque, Dur: Siempre activo, Obj: Ind, Efecto Mistérico. Si el Gran Elixir funciona, el magus obtiene un Poder Mágico igual a la mitad de (nivel del efecto–20)."
+    },
+    {
+     "p": "Ten en cuenta que este es un Efecto Mistérico, ajeno a la teoría Hermética general, y que no pueden reproducirlo quienes no posean la Virtud Gran Elixir. La teoría Hermética no tiene por sí misma la capacidad de conceder Poder Mágico a un humano. Solo funciona como parte del ritual del Elixir y no puede lanzarse como hechizo."
+    },
+    {
+     "p": "(Misterio único)"
+    },
+    {
+     "c": "Probar el Gran Elixir"
+    },
+    {
+     "p": "Cuando la poción está terminada, la maga la bebe y pone a prueba el Elixir con una tirada de:"
+    },
+    {
+     "f": "Dado simple + Vitalidad + Nivel de Elixir Menor + Bonificación por repetición contra un Factor de Dificultad de (Edad/10, redondeando hacia arriba)"
+    },
+    {
+     "p": "Si la maga falla, sabe que los efectos concretos de Convertirse en un ser de magia y Conceder Poder que ha intentado no le han funcionado. Sin embargo, no todo está perdido: solo necesita crear otra dosis de Elixir Menor (quizá reinventado para incluir más Puntos de Elixir) y usarla para crear una poción alternativa de Gran Elixir."
+    },
+    {
+     "p": "Los Textos de Laboratorio de los encantamientos de Gran Elixir anteriores conceden a los nuevos efectos de Gran Elixir una bonificación por hechizos similares de (magnitud del efecto), pero ningún otro beneficio. Además, cada intento de Gran Elixir concede una bonificación acumulativa de +1 a la tirada, hasta un límite igual a la Teoría Mágica de la maga."
+    },
+    {
+     "p": "Ejemplo: Desperata ha estudiado alquimia durante muchos años. Tiene 157 años. Tiene Vitalidad +2, Teoría Mágica 10 y 53 Puntos de Elixir Menor: un Nivel de Elixir de 9. Su jugador obtiene 4 + Vitalidad 2 + Nivel de Elixir Menor 9 = 15 contra un Factor de Dificultad de 16: fracaso. Desperata maldice su mala suerte y planea varias estaciones más para encantar efectos distintos en su Gran Elixir y probar después la nueva fórmula."
+    },
+    {
+     "c": "¡Éxito! Efectos del Elixir"
+    },
+    {
+     "p": "El magus que logra crear el Gran Elixir deja de ser humano y se convierte en un ser inmortal y alquímico del reino mágico, con una puntuación de Poder determinada por la poción del Gran Elixir. Puede ser asesinado, pero no morirá por heridas menores, ni envejecerá ni sufrirá Informidad."
+    },
+    {
+     "p": "La transformación es completa e irrevocable, y no puede disiparse, por ejemplo intentando disipar el foco del Gran Elixir; de hecho, el foco ya no existe, pues el magus lo ha consumido y digerido."
+    },
+    {
+     "p": "Consulta el Apéndice A: Magi inmortales para la descripción y las reglas de los inmortales y de los magi inmortales en particular."
+    },
+    {
+     "c": "Mejorar el Elixir tras la transformación"
+    },
+    {
+     "p": "El magus, ya inmortal, puede crear más adelante un nuevo Gran Elixir con un efecto de Conceder Poder mejorado. El magus repite el proceso, creando y probando una poción de Gran Elixir. El Factor de Dificultad para probar la poción queda fijado en el de la edad a la que el magus se transformó, pues ya no envejece. Cualquier bonificación acumulada en un proceso de Elixir anterior se pone a cero cuando empieza a hacer un nuevo Gran Elixir."
+    },
+    {
+     "p": "Si el nuevo Gran Elixir no supera la prueba, el Elixir se desperdicia, pero el inmortal no sufre ningún otro efecto adverso. La nueva poción concede una bonificación acumulativa de +1 a la prueba del Gran Elixir hasta que por fin tenga éxito, momento en que el Poder del magus mejora hasta el que proporciona el nuevo efecto de Conceder Poder."
+    },
+    {
+     "p": "Ejemplo: Desperata por fin tuvo éxito cuatro años y dos pociones después (a los 161 años). Su encantamiento de Conceder Poder de nivel 80 le dio una puntuación de Poder de 30. Cuarenta años más tarde, ha mejorado sus Artes y desea aumentar aún más su Poder. Crea una cuarta poción de Gran Elixir (con un Conceder Poder de nivel 100) y comienza una nueva serie de pruebas. El Factor de Dificultad para probar la poción es el mismo que cuando se hizo inmortal (161/10, o 17). La tirada es Vitalidad 2 + Elixir Menor 9 + tirada 3 = 14: fracaso. Sin desanimarse, crea otra poción y la prueba con una bonificación de +1: 1+2+9 + tirada 9: ¡éxito! Su puntuación de Poder sube a 40."
+    }
+   ]
+  },
+  {
+   "id": "c-galloverde",
+   "n": "Orden del Gallo Verde",
+   "pags": "44-46",
+   "pdf": 44,
+   "bloques": [
+    {
+     "h": "La Orden del Gallo Verde"
+    },
+    {
+     "p": "Mientras la nueva ciencia de la alquimia todavía se está asentando en buena parte de Europa, una sociedad secreta de alquimistas herméticos se reúne para debatir la Gran Obra: no la transmutación del metal vil en oro, sino la consecución del Elixir Vitae y la vida eterna."
+    },
+    {
+     "h": "La historia de la Orden del Gallo Verde"
+    },
+    {
+     "p": "El Gallo Verde nació de la conciliación de la alquimia con la teoría Hermética que llevó a cabo Jahm de Alejandría en el año 956 d. C. Recibió poca atención en la Orden de Hermes hasta que, en 1144, Roger de Chester publicó De Compositione Alchemiae, la primera obra latina que dio a conocer las ideas de la alquimia árabe al conjunto de la comunidad europea. Esto causó una gran sensación y despertó un amplio interés entre los eruditos mundanos y sin el Don, y los alquimistas se hicieron comunes en la mayoría de las grandes ciudades a medida que se desarrollaba la nueva ciencia."
+    },
+    {
+     "p": "La Orden del Gallo Verde, hasta entonces un pequeño Culto Mistérico Hermético que trabajaba pacientemente hacia la Gran Obra, se puso al instante de moda y se hizo popular en los círculos herméticos, pues cada vez más magi querían saber más de la nueva ciencia. La sociedad existente encajó bien la afluencia de sangre y talento nuevos, y ha adquirido cierto renombre. Su existencia es casi un secreto a voces en la Orden de Hermes, y sus miembros se esfuerzan poco en ocultar sus intereses o su vinculación con el grupo."
+    },
+    {
+     "h": "La Orden del Gallo Verde en la actualidad"
+    },
+    {
+     "p": "La Orden del Gallo Verde es una sociedad erudita que estudia los avances de la nueva ciencia de la alquimia e intenta conciliarlos con la teoría Hermética. Cuando sus miembros tratan con alquimistas sin el Don, siempre se disfrazan, se desvinculan cuanto pueden de la Orden de Hermes y recurren a pistas y demostraciones crípticas para fomentar el desarrollo de la ciencia mundana, en lugar de explicar abiertamente los secretos. Su papel es guiar y alentar el desarrollo de la ciencia experimental de la alquimia, no revelar sus misterios secretos."
+    },
+    {
+     "p": "Los miembros del Gallo Verde tienen, sin embargo, un secreto que posiblemente causaría gran consternación entre sus sodales herméticos si alguna vez se revelara: mantienen una comunicación frecuente y amistosa con muchos hechiceros del mundo islámico, cuyos conocimientos de alquimia se cree que superan con creces los de Europa Mítica. Esta comunicación va más allá del intercambio de secretos mágicos, y se rumorea que miembros del Gallo Verde han trabajado activamente para impedir que los cruzados estorben a ciudades, o incluso que lleguen a partir, para cultivar y proteger mejor a sus aliados no herméticos. Muchos miembros del Gallo Verde visitan con frecuencia lugares exóticos de Oriente Próximo, el norte de África y Granada. En la Orden del Gallo Verde se enseña árabe, y algunos textos de alto nivel solo pueden encontrarse en esa lengua; todos los textos del Gallo Verde están muy cifrados en el simbolismo alquímico hermético para evitar que los misterios secretos se revelen por descuido."
+    },
+    {
+     "p": "La Gran Convocación, potencialmente de todos los Iniciados, se celebra una vez cada siete años en Alejandría; sin embargo, el trabajo urgente de laboratorio impide a muchos asistir. En ella se comparten nuevos dispositivos, hallazgos, hechizos y Bonificaciones por Forma y Material, y se celebra un concurso al mejor avance de este periodo, conocido como el Ciclo de Fermentación."
+    },
+    {
+     "h": "Estructura de la Orden del Gallo Verde"
+    },
+    {
+     "p": "La extensión del Gallo Verde sigue siendo materia de conjeturas; lo seguro es que la alquimia mundana florece en las cortes y ciudades de Europa Mítica, aunque todavía es rara en los tribunales de Nóvgorod, Hibernia y Loch Leglean. No se conoce el número de miembros, aunque probablemente sea uno de los Misterios más numerosos, dado el interés actual por la alquimia entre los eruditos sin el Don."
+    },
+    {
+     "p": "Lo seguro es que la Gran Obra se ha logrado por el método Hermético solo en tiempos relativamente recientes, y probablemente una sola vez, aunque algunos escépticos niegan incluso eso. El único Iniciado que completó la Gran Obra nunca es visto por los miembros del Gallo Verde y se le llama el Maestro Secreto, aunque, para mayor confusión, los relatos de quienes afirman haber conocido a este Iniciado discrepan mucho sobre su verdadero sexo: Maestra Secreta puede ser igualmente apropiado."
+    },
+    {
+     "p": "Los siete grados de la Orden del Gallo Verde reflejan las siete etapas tradicionales del proceso alquímico. Cada grado está asociado a un planeta, un color y un metal, y recibe su nombre de un símbolo alquímico. El rico simbolismo del Gallo Verde se refleja a veces con discreción en los colores y símbolos que adornan las túnicas de los Iniciados. Los procesos reales de la alquimia se reflejan así en el mundo exterior, pues la Verdadera Obra no son los procesos alquímicos, sino la purga y el refinamiento mágico del espíritu del Iniciado, que lo preparan para la Gran Obra."
+    },
+    {
+     "c": "Los Sapos"
+    },
+    {
+     "p": "El primer grado representa el primer proceso: la calcinación, asociada a Saturno, al color negro y al plomo como metal. El aspirante sin refinar se expone al calor de la Iniciación y aprende sobre el sol invisible y la influencia de los planetas. Contemplados con reverencia por los alquimistas mundanos que conocen, a causa de sus grandes conocimientos, los Sapos son los miembros de menor rango de esta sociedad secreta, y su papel es en gran medida el de ayudantes de laboratorio, aún no versados en los misterios. En este grado son comunes las Búsquedas de ingredientes raros o de literatura alquímica. El Iniciado aprende la Virtud de Magia Planetaria."
+    },
+    {
+     "c": "Los Cisnes Blancos"
+    },
+    {
+     "p": "El segundo grado representa el proceso alquímico de la disolución. Está asociado al planeta Júpiter, al color blanco grisáceo y al estaño como metal. Ahora se pide al Iniciado que haga sacrificios: que disuelva sus preocupaciones mundanas en pos de la obra que apenas está comenzando. Para demostrar su saber, debe añadir nuevos conocimientos al corpus de la ciencia alquímica creando al menos siete nuevas Bonificaciones por Forma y Material antes de avanzar al siguiente grado de Iniciación, además de cumplir los requisitos habituales. Es muy admirado el uso de ingredientes exóticos y difíciles de obtener, hallados en Búsquedas. Para ayudarle en este empeño, se le Inicia en la Virtud de Alquimia Vulgar."
+    },
+    {
+     "c": "Los Reyes Verdes"
+    },
+    {
+     "p": "El tercer grado representa el proceso de separación y está asociado al planeta Marte, al hierro como metal y al color verde. Ten en cuenta que, aunque el rojo es el color tradicional de Marte, el verde es el color complementario del rojo; el Iniciado trata de separar simbólicamente el «verdor» de su «rojo» físico. Tras la Iniciación, el Rey Verde (término usado tanto para los hombres como para las mujeres del tercer grado) se aparta del contacto con sus hermanos alquimistas hasta que esté preparado para afrontar la Iniciación del cuarto grado, y no participa en ningún rito ni Convocación."
+    },
+    {
+     "p": "Durante este tiempo se espera que el Iniciado se purgue de la escoria material y descubra su verdadero potencial. El Mistagogo le abre camino Iniciándole en la Virtud Resistente a la Edad antes de que comience el exilio, en un rito pensado para purgar al Iniciado. El principio de eliminación de los rasgos de personalidad malsanos y negativos tiene mucho peso en este grado, y las historias pueden reflejar el intento de superar Defectos o Rasgos de Personalidad mediante empresas heroicas."
+    },
+    {
+     "c": "Los Pavos Reales"
+    },
+    {
+     "p": "Este cuarto grado representa el proceso de conjunción, en el que el Iniciado, ya purgado y purificado espiritualmente, se reúne con el Gallo Verde y vuelve a ser bienvenido en la comunidad alquímica. El planeta Venus rige este grado. El cobre es el metal asociado a los Pavos Reales, y las túnicas de los Iniciados lucen el esplendor de todos los colores del arco iris. Ahora se espera de ellos que sirvan como miembros activos del culto y aprendan algunos de los secretos de la Gran Obra. Se les Inicia en la Virtud de Alquimia Hermética."
+    },
+    {
+     "c": "Los Unicornios"
+    },
+    {
+     "p": "Este grado abarca el principio alquímico de la fermentación. El planeta y el metal simbólicos son Mercurio, y el color es el blanco más puro. Los Unicornios son los embajadores y emisarios del culto, y velan con ojo benévolo por los alquimistas mundanos, guiando experimentos y ayudando en las investigaciones mediante insinuaciones veladas y alusiones crípticas. Ahora comienza en serio la Gran Obra, cuando el Iniciado aprende el secreto de la Virtud Elixir Menor."
+    },
+    {
+     "c": "Los Pelícanos"
+    },
+    {
+     "p": "El sexto grado es el proceso de destilación. Está asociado simbólicamente a la Luna, a la plata como metal y al color rojo. Ahora se aprende el verdadero secreto de la destilación, representado por la Iniciación en la Virtud Alquimia Filosófica, y se asume el papel de Mistagogo y representante terrenal de la Orden del Gallo Verde, actuando como intermediario entre el verdadero maestro espiritual que ha completado la Gran Obra y los hermanos alquimistas, mundanos y esotéricos."
+    },
+    {
+     "c": "El Fénix"
+    },
+    {
+     "p": "El proceso del séptimo grado es el de la coagulación; el planeta es el Sol, y el metal y el color, el oro. Los Iniciados aprenden ahora el secreto de la Virtud Gran Elixir, que enseña el Maestro Secreto. Si tienen éxito, renacen como un fénix, habiéndose transformado de plomo vil en oro alquímico, y alcanzan la inmortalidad mágica. Este es el verdadero secreto de la alquimia, del que la alquimia mundana no es más que un reflejo apenas distorsionado, como visto a través de un cristal oscuro."
+    }
+   ]
+  },
+  {
+   "id": "c-astrologia",
+   "n": "Astrología: periaptos y celeste",
+   "pags": "47-49",
+   "pdf": 47,
+   "bloques": [
+    {
+     "h": "Astrología Hermética"
+    },
+    {
+     "p": "Desde los tiempos más remotos, el ser humano ha buscado sabiduría en las estrellas y se ha preguntado qué influencia tienen los planetas en los acontecimientos de la Tierra. Los astrólogos más famosos del pasado fueron los caldeos, y el saber astrológico babilónico se consideraba la cumbre de esta ciencia. Los astrólogos señalan la acción de las mareas y el paso de las estaciones, claramente ligados a fenómenos astronómicos, como prueba de la validez de su ciencia."
+    },
+    {
+     "p": "Los romanos se volvieron grandes entusiastas de la astrología, que llegó a rivalizar con muchas formas de adivinación anteriores y acabó por desplazarlas gracias a sus pretensiones de precisión científica; se usaba tanto para predecir el futuro como para encontrar el mejor momento para ciertos tipos de actividad, y pronto se convirtió en parte intrínseca de muchas operaciones mágicas, además de ser muy consultada por los ciudadanos particulares. La influencia de las estrellas alentó el fatalismo, la creencia de que el destino de una persona estaba escrito en las estrellas y de que sus propios actos no podían torcer su suerte eterna. En el Imperio romano se pusieron de moda las filosofías que animaban al valor y a la resignación ante esta inevitabilidad."
+    },
+    {
+     "p": "Los Padres de la Iglesia atacaron la astrología por tres razones fundamentales. Primera, su práctica conserva rastros de superstición pagana y de culto a las estrellas. Segunda, niega el principio cristiano fundamental del libre albedrío. Si las estrellas controlan todas las acciones humanas, las personas no son responsables de sus buenas o malas obras, y la esperanza de salvación carece de sentido. Tercera, la astrología expone a quien observa las estrellas a la actuación de espíritus hostiles."
+    },
+    {
+     "p": "San Agustín lanza el ataque más duro contra la astrología. En La ciudad de Dios reúne varios argumentos antiguos contra ella y subraya su incompatibilidad con las creencias cristianas. Sus ideas son familiares para todo erudito que estudie las estrellas. Agustín censura la falta de responsabilidad en un mundo en el que Dios gobierna las estrellas y las estrellas gobiernan a la humanidad. «¿Qué lugar le queda a Dios para juzgar las obras de los hombres —escribe— si estos están sometidos a fuerzas astrológicas y Dios es el Señor tanto de las estrellas como de los hombres?». Además, la responsabilidad del mal humano recae en la propia humanidad y no en Dios. Los astrólogos blasfeman al afirmar que Dios y las estrellas, como agentes suyos, son las fuentes de la maldad humana."
+    },
+    {
+     "p": "No obstante, la mayoría de los filósofos cristianos aceptan el lugar de la astrología en la medicina y la ciencia, siguiendo el célebre lema «El sabio dominará las estrellas». La influencia astral, sostienen, puede vencerse con la fuerza de la voluntad. Aprender astrología, en otras palabras, ayuda a derrotar a la astrología."
+    },
+    {
+     "p": "A muchos astrólogos simplemente les son indiferentes sus críticos teológicos, y no se molestan en refutar lo que consideran irrelevante."
+    },
+    {
+     "p": "La astrología científica era rara en Europa antes del siglo XII, pero la astrología popular, basada en las fases de la luna, se conocía desde muy antiguo. Esta forma de astrología usaba tablas que mostraban qué días del ciclo lunar eran buenos o malos para distintas actividades. La astrología científica, que implica trazar cartas y examinar con detalle las influencias planetarias, la practicaban sin embargo ampliamente muchos magos, así como los astrólogos de corte, que estaban ganando influencia en toda Europa, a menudo para consternación de los demás cortesanos. Un hombre hábil podía obtener por este medio una influencia reservada normalmente a nobles poderosos y servidores de confianza, e incluso los barones solían mantener un astrólogo personal, mientras que los mercaderes consultaban con frecuencia a los astrólogos y adivinos que ejercían en las crecientes villas y ciudades."
+    },
+    {
+     "p": "La astronomía se enseña en las universidades como parte de las artes liberales, así que la astrología podía incluirse en el plan de estudios por esa vía. En cuanto a la afluencia del saber árabe, la Gran introducción a la astrología de Abu Ma'shar se tradujo al latín en 1133, y el Tetrabiblos de Ptolomeo en 1138. Una de las obras más populares es el Centiloquium, una colección de aforismos falsamente atribuida a Ptolomeo. También se usan mucho los escritos sobre astrología de Julio Fírmico Materno. Federico II mandó hacer los horóscopos de sus hijos, y Miguel Escoto dio consejo astrológico al rey cuando entró a su servicio."
+    },
+    {
+     "p": "También se consideraba que las influencias de los cielos podían hacerse descender artificialmente y aprovecharse mediante el uso de periaptos: amuletos inscritos con los nombres e improntas de las estrellas y los planetas. Una minoría muy pequeña de autores sostenía que este proceso funcionaba por simple magia natural. Uno de los textos árabes de referencia para este proceso era el de Thabit ibn Qurra (836-901) y su fórmula para librar un lugar de escorpiones. La obra más conocida de magia astral es el Picatrix, traducido al castellano y al latín bajo Alfonso el Sabio. Además del uso de talismanes astrológicos, incluidas imágenes, para lograr diversos efectos, contiene apartados sobre sustancias con propiedades mágicas y sobre cómo rezar a los planetas."
+    },
+    {
+     "p": "La astrología se considera una ciencia respetable en Europa Mítica y, aunque los clérigos la denuncian de vez en cuando, en general se considera aceptable y se tolera, y de hecho puede considerarse una forma corriente de saber y de discurso."
+    },
+    {
+     "p": "Aunque la astrología se conoce en toda Europa Mítica, la Astrología Hermética se ocupa de incorporar a la magia Hermética la influencia de los cielos tal como se manifiesta en la Tierra. Muchos sistemas de magia incluyen formas de tratar las influencias astrales, pero la magia Hermética puede ignorarlas gracias a los avances de Bonisagus. Los Cultos Mistéricos astrológicos suelen enseñar una Afinidad Mágica o una Magia Potenciada relacionada con sus intereses en la Adivinación, que abarcan diversos aspectos de las magias de Intellego. La adivinación mediante astrología se trata en el Capítulo 7: Adivinación y augurio. El principio más básico de la Astrología Hermética es la Magia Planetaria, que se conoce en toda la Orden y se comenta en el Capítulo 4: Curiosas magias comunes."
+    },
+    {
+     "p": "La Habilidad Artes Liberales (Astronomía) suele abreviarse simplemente como Astronomía, y es una habilidad clave para el éxito de las magias astrológicas."
+    },
+    {
+     "p": "Las correspondencias astrológicas y los significados de los signos, planetas y casas se explican en un apéndice de este capítulo."
+    },
+    {
+     "h": "Periapto — Virtud Mistérica Menor"
+    },
+    {
+     "p": "Un periapto era originalmente un pequeño amuleto con símbolos astrológicos que contenía un encantamiento sencillo de un solo uso; la teoría Hermética ha permitido a los magi generalizarlo para hacer amuletos astrológicos como cualquier forma de dispositivo Hermético con cargas."
+    },
+    {
+     "p": "Creando un Horóscopo especial para la estación, el magus puede deducir los aspectos correctos de los cielos para crear amuletos con mayor eficiencia de lo normal: las cargas resultantes son iguales a las que produciría si ya tuviera un Texto de Laboratorio del encantamiento."
+    },
+    {
+     "c": "Crear un periapto"
+    },
+    {
+     "p": "Un magus con esta Virtud puede crear un Horóscopo de Periapto para una actividad propuesta y usarlo como Texto de Laboratorio temporal y de un solo uso para crear dispositivos con cargas (ArM5, página 102). El magus debe tener un Total de Laboratorio igual o superior al nivel del encantamiento propuesto. Además, el nivel de Efecto infundido con un Horóscopo de Periapto está limitado a las Artes Liberales (Astronomía) del encantador multiplicadas por 5."
+    },
+    {
+     "f": "Número de cargas = Total de Laboratorio / 5 (redondeando hacia arriba)"
+    },
+    {
+     "f": "Nivel máximo de Efecto = 5 x puntuación de Artes Liberales (Astronomía)"
+    },
+    {
+     "p": "Un magus puede trabajar en varios periaptos que compartan una misma Técnica y Forma. Se necesita un Horóscopo aparte para cada fórmula que quiera encantar."
+    },
+    {
+     "c": "Crear un Horóscopo de Periapto"
+    },
+    {
+     "p": "El Horóscopo se prepara al comienzo de la estación, el día del equinoccio o del solsticio. Lleva una hora y solo sirve para esa estación. Para crear el Horóscopo de Periapto, tira:"
+    },
+    {
+     "f": "Dado de Estrés + Inteligencia + Astronomía contra un Factor de Dificultad de 9"
+    },
+    {
+     "p": "Si la tirada falla, el magus sabe que el Horóscopo es defectuoso y puede plantearse una actividad distinta en lugar de este encantamiento. Si la tirada es una pifia, el magus no se da cuenta de que el Horóscopo es defectuoso e intenta alineaciones erróneas: se pierde toda la estación. Si un magus trabaja en varios periaptos, una pifia en cualquiera de las tiradas de Horóscopo arruina la estación entera."
+    },
+    {
+     "h": "Magia Celestial — Virtud Mistérica Mayor"
+    },
+    {
+     "p": "El astrólogo usa su gran conocimiento de los movimientos de los cielos para determinar los momentos más eficaces para realizar operaciones mágicas en el laboratorio, calculando las mejores horas y periodos para trabajar, modificando los encantamientos verbales e infundiendo en su obra las influencias astrales de los signos, planetas y casas regentes para obtener el mayor efecto posible."
+    },
+    {
+     "p": "Esta Virtud incluye y sustituye los beneficios de la Magia Planetaria, que es un requisito previo obligatorio. Los beneficios de la Magia Celestial incluyen:"
+    },
+    {
+     "l": [
+      "Amplía el alcance de los Horóscopos de Laboratorio (de la Magia Planetaria)",
+      "Nuevas Duraciones celestes",
+      "Determinar una hora del día favorable para lanzar hechizos",
+      "Crear encantamientos vinculados astrológicamente. El Iniciado sacrifica la Magia Planetaria para obtener la Magia Celestial, lo que cuenta como una Ordalía (pérdida de una Virtud) para la Iniciación."
+     ]
+    },
+    {
+     "c": "Horóscopos de Laboratorio mejorados"
+    },
+    {
+     "p": "El magus puede crear un Horóscopo de Laboratorio igual que con la Magia Planetaria, pero ahora puede aplicar la bonificación a cualquier actividad de Laboratorio. El magus potencia las influencias benignas de las estrellas y los planetas trabajando en los momentos correctos, y reduce los aspectos desfavorables evitando ciertas asociaciones u horas."
+    },
+    {
+     "p": "Decide de antemano un Modificador Astrológico al Total de Laboratorio, de +1 a +5. Para obtener esta bonificación, el magus debe superar una tirada de:"
+    },
+    {
+     "f": "Dado de Estrés + Inteligencia + Astronomía contra el triple de la bonificación deseada"
+    },
+    {
+     "p": "Si tiene éxito, suma el Modificador Astrológico a su Total de Laboratorio. Si la tirada falla, no hay más efecto que la pérdida de la bonificación; no es posible repetir la tirada en esta estación. Si sale un cero, tira un número de dados de pifia igual a la bonificación deseada; cualquier pifia hace que se pierda la estación entera, así como el vis gastado en el proyecto."
+    },
+    {
+     "p": "Ejemplo: Astra tiene Inteligencia +3 y una puntuación de Astronomía de 6. Quiere mejorar su trabajo de laboratorio la próxima estación y se plantea levantar un Horóscopo de Laboratorio para su trabajo. Decide que quiere una bonificación de +4, así que el Factor de Dificultad del Horóscopo propuesto es 12. Su jugador saca 7+3+6 = 16 y lo consigue con holgura. Suma 4 a su Total de Laboratorio esta estación."
+    },
+    {
+     "f": "Bonificación de Horóscopo: al abrir"
+    },
+    {
+     "p": "un dispositivo investido, resta la bonificación del Horóscopo de Laboratorio de la estación de apertura al número de peones de vis necesarios para abrir el dispositivo (mínimo un peón). Esto no reduce el número de espacios de encantamiento disponibles."
+    },
+    {
+     "p": "Distracciones: como con la Magia Planetaria, si una maga dedica su trabajo de laboratorio a las horas astrológicamente favorables y luego pierde tiempo fuera del laboratorio e intenta recuperarlo trabajando más durante el resto de la estación, se ve obligada a incluir trabajo en horas desfavorables además de en las favorables. Por ello, pierde el beneficio del Modificador Astrológico si alguna vez se ve obligada a faltar un día entero del laboratorio. Aparte de esto, las distracciones son como se indica en ArM5, página 103."
+    }
+   ]
+  },
+  {
+   "id": "c-duraciones",
+   "n": "Duraciones astrológicas",
+   "pags": "49-51",
+   "pdf": 49,
+   "bloques": [
+    {
+     "c": "Duraciones astrológicas"
+    },
+    {
+     "p": "El astrólogo puede vincular la duración de un hechizo a la salida y la puesta de las constelaciones, y a los momentos en que las constelaciones y el sol coinciden. Aunque las constelaciones y los signos zodiacales reales varían en longitud a lo largo de la banda del zodiaco, por comodidad los astrólogos dan por hecho que todos los signos tienen el mismo tamaño."
+    },
+    {
+     "p": "Un Minuto Astrológico para los hechizos es lo mismo que una Duración Diámetro Hermética: el tiempo que tarda el sol en recorrer su propio diámetro. La magia Hermética no distingue entre la longitud de estos dos periodos."
+    },
+    {
+     "p": "Una Hora Astrológica es el tiempo que tarda un signo (su constelación) en pasar de la salida a estar centrado sobre el horizonte, o de centrado a completamente salido (12 signos, 24 horas al día)."
+    },
+    {
+     "p": "Un Día Astrológico lo marca el regreso del sol a la misma constelación. Es casi exactamente un día de 24 horas."
+    },
+    {
+     "p": "Un Signo Astrológico («mes») lo marca el paso del amanecer a través de una constelación completa. Toma un mes del calendario en lugar de calcular periodos exactos."
+    },
+    {
+     "p": "Usar Duraciones Astrológicas requiere una tirada de Astronomía. Disponer de ayudas o desear una precisión adicional puede modificar la tirada básica de Astronomía. La tirada usa normalmente un Dado de Estrés, pero el magus puede dedicar más tiempo y mediciones y hacer una tirada sin estrés."
+    },
+    {
+     "f": "Nueva Duración: Minutos = Diámetro"
+    },
+    {
+     "p": "El magus puede hacer que un hechizo dure un número determinado de Minutos Astrológicos y después termine. Para calcular correctamente la duración, debe superar una tirada de:"
+    },
+    {
+     "f": "Tirada de Dado + Inteligencia + Astronomía contra 6 + número de Diámetros deseados"
+    },
+    {
+     "f": "Nueva Duración: Horas = Sol"
+    },
+    {
+     "p": "La maga puede hacer que un hechizo dure un número determinado de Horas Astrológicas y después termine (al margen del amanecer o el ocaso). Para calcular correctamente la duración, debe superar una tirada de:"
+    },
+    {
+     "f": "Tirada de dado + Inteligencia + Astronomía contra 6 + número de Horas deseadas"
+    },
+    {
+     "f": "Nueva Duración: Días = Luna"
+    },
+    {
+     "p": "El magus puede hacer que un hechizo dure un número de Días Astrológicos y después termine (al margen de la fase lunar). Para calcular correctamente la duración, debe superar una tirada de:"
+    },
+    {
+     "f": "Tirada de dado + Inteligencia + Astronomía contra 6 + número de Días deseados"
+    },
+    {
+     "f": "Nueva Duración: Signos = Año, Ritual"
+    },
+    {
+     "p": "La maga puede hacer que un hechizo dure un número de Signos Astrológicos. Para calcular correctamente la duración, debe superar una tirada de:"
+    },
+    {
+     "f": "Tirada de dado + Inteligencia + Astronomía contra 6 + número de Meses deseados"
+    },
+    {
+     "p": "La duración máxima es de un año, al margen de todos los demás factores."
+    },
+    {
+     "p": "Si el magus falla la tirada de Astronomía para calcular una Duración Astrológica, se ha equivocado en los cálculos, y la duración real del efecto del hechizo se desvía en un número de unidades de tiempo de hasta el error de la tirada. (Esto lo decide el narrador, pues el magus no lo sabrá hasta que el hechizo termine). Una pifia al calcular la Duración hace que el hechizo pifie."
+    },
+    {
+     "p": "Ejemplo: Erratus quiere que un hechizo dure diez Horas, con un Factor de Dificultad de 16, pero solo saca 11. El efecto real del hechizo dura entre cinco y 15 Horas, según determine el narrador."
+    },
+    {
+     "c": "Hora favorable para lanzar hechizos"
+    },
+    {
+     "p": "La maga puede intentar identificar una hora del día que sea favorable para ella y sus intenciones y obtener una bonificación Astrológica a los hechizos lanzados durante esa hora. Solo una hora de cada día favorecerá a la maga."
+    },
+    {
+     "caja": "Límites en el uso del tiempo astrológico",
+     "p": [
+      "El tiempo astrológico varía de un lugar a otro, pues el sol, las estrellas y los cielos brillan de forma distinta en cada sitio. Más allá de unos límites modestos, ni los Horóscopos Diarios ni los tiempos astrológicos pueden aplicarse de forma coherente. Sin embargo, el avance constante del tiempo a medida que transcurre el día en un mismo lugar es parte natural de los cálculos astrológicos y ya está incluido en ellos: un Horóscopo Diario dura un día en el lugar para el que se calcula.",
+      "A efectos de los hechizos Herméticos, las condiciones son esencialmente idénticas en una zona que se extiende aproximadamente 500 pasos en todas direcciones desde el punto de medición (un área de unos 100 Límites estándar, o un Tamaño de Límite +2 magnitudes). Un magus no puede ampliar el área de medición, pues son los propios movimientos de los cielos los que imponen el límite.",
+      "Esto limita, por ejemplo, la dispersión de un Objetivo de Grupo (todos sus miembros deben estar a menos de 500 pasos del punto de medición) y el Tamaño de cualquier Objetivo (que debe caber dentro del radio de medición). Si un Objetivo Hermético se extiende más de lo que permite la medición, ningún hechizo o efecto que use el Tiempo Astrológico puede afectar a ese Objetivo. (El objetivo puede salir de la zona una vez lanzado el hechizo)."
+     ]
+    },
+    {
+     "p": "La maga debe crear para sí misma un Horóscopo de lanzamiento, lo que lleva una hora. Decide de antemano el Modificador Astrológico que deseas como bonificación al lanzamiento, de +1 a +5. Para obtener esta bonificación, debes superar una tirada de"
+    },
+    {
+     "f": "Dado de Estrés + Inteligencia + Astronomía contra el triple de la bonificación deseada"
+    },
+    {
+     "p": "Si tienes éxito, suma la bonificación a las puntuaciones de lanzamiento de los hechizos lanzados durante la hora favorable."
+    },
+    {
+     "p": "La maga no sabrá si ha tenido éxito hasta que comience la hora (así que puedes optar por retrasar la tirada hasta entonces). Si la tirada falla, el cálculo era erróneo y las influencias invocadas no sirven de nada. Si la tirada es una pifia, la maga determinó factores equivocados y sufre durante toda la hora una penalización igual a la bonificación que pretendía."
+    },
+    {
+     "c": "Encantamientos vinculados astrológicamente"
+    },
+    {
+     "p": "Una maga puede crear encantamientos vinculados astrológicamente a un objetivo concreto o a una época del año."
+    },
+    {
+     "f": "Vínculo astrológico con un objetivo: vincular"
+    },
+    {
+     "p": "un encantamiento a un único objetivo requiere un Horóscopo de Natividad del objetivo, y puede usar además una Conexión Arcana si está disponible. El encantamiento queda automáticamente restringido a actuar sobre ese único objetivo, sin el habitual coste de +3 niveles de Efecto por restringir el uso del Efecto, pues forma parte del vínculo astrológico."
+    },
+    {
+     "p": "La maga obtiene una bonificación a su Total de Laboratorio para este efecto. Para calcularla, suma la bonificación por un Horóscopo de Natividad (+2) y, si tiene una Conexión Arcana, consulta la tabla de bonificaciones por Conexión Arcana en ArM5, página 84, y suma la bonificación del multiplicador."
+    },
+    {
+     "p": "Ejemplo: Notara quiere encantar su talismán para que la ayude a volar. Su talismán cuenta como una CA de Duración Indefinida (bonificación +4), y ha calculado antes su propio Horóscopo de Natividad (bonificación +2). Aplica una bonificación de +6 a su Total de Laboratorio. El efecto queda automáticamente limitado solo a Notara (sin coste para el nivel de Efecto)."
+    },
+    {
+     "f": "Encantamientos estacionales: es po-"
+    },
+    {
+     "p": "sible crear un dispositivo sintonizado con un ciclo astrológico concreto: bien un signo determinado, como Leo, bien un grupo de signos asociados a uno de los cuatro elementos."
+    },
+    {
+     "f": "Los elementos forman pares opuestos: fuego"
+    },
+    {
+     "caja": "Opciones: calcular una Duración Astrológica",
+     "p": [
+      "Opción: calcular un Horóscopo Diario. Como se describe en ArM5, página 84, requiere una tirada de Inteligencia + Astronomía contra un Factor de Dificultad de 9 y lleva una hora. Tener un Horóscopo Diario del lugar del objetivo resta 3 al Factor de Dificultad de las tiradas de Astronomía para el cálculo de la duración. El Horóscopo vale para los hechizos lanzados a lo largo de ese día, pero solo en la zona para la que se creó (ver Límites en el uso del tiempo astrológico para los límites de distancia que impone el tiempo astrológico).",
+      "Si la tirada falla, el magus se da cuenta y puede ignorar el Horóscopo.; Si la tirada es una pifia, el magus no se da cuenta hasta que usa el Horóscopo en un hechizo, y ese hechizo pifia por el error de cálculo.",
+      "Opción: medir el tiempo astrológico exacto. Usar un hechizo como La vista de la hora astrológica resta 3 al Factor de Dificultad para calcular una Duración Astrológica.",
+      "Opción: astrología de precisión. La maga puede optar por especificar exactamente cuándo terminará el hechizo, con precisión de un Minuto Astrológico (incluso a meses vista). La astrología de precisión suma 3 al Factor de Dificultad de la tirada para calcular la duración exacta. También debe calcular un Horóscopo Diario del día en que está previsto que termine el hechizo o consultar una esfera armilar mágica. El efecto es sobre todo cosmético, pero puede resultar muy llamativo.",
+      "Opción: consultar una esfera armilar mágica. Los cálculos de las Duraciones Astrológicas son complejos y es fácil equivocarse, pues obligan al magus a compaginar factores tanto del tiempo astrológico actual como del momento en que terminará el hechizo. Puede crearse una esfera armilar encantada (ver más abajo su descripción y construcción) que se ajusta sola para mostrar el tiempo astrológico ahora y al final del hechizo, tanto para quien lanza como para (el lugar de) el objetivo de un hechizo, lo que facilita muchísimo los cálculos.",
+      "El Factor de Dificultad de la tirada de Astronomía para la Duración Astrológica se reduce a la mitad. La reducción a la mitad se hace después de todas las sumas y restas al Factor de Dificultad.",
+      "Opción: cálculos sin estrés.",
+      "El magus debe conocer el tiempo astrológico exacto (ver La vista de la hora astrológica) y haber calculado ya un Horóscopo Diario adecuado, o consultar una esfera armilar mágica. Necesita comprobar sus cálculos observando los cambios en las condiciones a lo largo de un Diámetro completo, es decir, dos minutos.",
+      "Si lo hace, aunque todavía puede cometer errores de cálculo, puedes usar un dado simple y evitar desastres.",
+      "Calcular el Horóscopo Diario: resta 3 al Factor de Dificultad",
+      "Medir el tiempo astrológico exacto: resta 3 al Factor de Dificultad",
+      "Astrología de precisión (especificar la hora exacta del final): suma 3 al Factor de Dificultad",
+      "Consultar una esfera armilar mágica: reduce a la mitad el Factor de Dificultad ajustado (después de todas las sumas y restas)"
+     ]
+    },
+    {
+     "caja": "La hora de la hora favorable",
+     "p": [
+      "En lugar de consultar tablas astrológicas auténticas para determinar cuándo llegará una hora favorable, el narrador puede usar el siguiente proceso sencillo: tira un dado simple leído como 0-9 y multiplícalo por 10, y súmale otro dado simple (un número de 1 a 100); después divide entre 4 (redondeando hacia arriba). Repite la tirada si sale 25 (o elige el número que convenga). Las horas del día se cuentan con más facilidad de medianoche a medianoche. Si la hora indicada ya ha pasado, o bien el magus ha perdido la oportunidad, o bien esto indica una hora posterior a la siguiente medianoche."
+     ]
+    },
+    {
+     "p": "contra agua, y aire contra tierra. Si la maga aplica una bonificación en los signos de un elemento, el dispositivo recibe una penalización igual en los signos del elemento opuesto."
+    },
+    {
+     "p": "El ajuste por el ciclo astrológico es la puntuación de Artes Liberales (Astronomía) de la maga en el momento en que abre el dispositivo para encantarlo (o lo crea, en el caso de dispositivos menores u objetos con cargas). Todo el dispositivo tiene un único ciclo astrológico, que gobierna todos sus efectos, pero el ajuste concreto se elige cuando la maga infunde un Efecto:"
+    },
+    {
+     "l": [
+      "Bonificación a la Penetración: suma la bonificación o la penalización a la puntuación de Penetración del Efecto.",
+      "Bonificación a la Frecuencia: suma (o resta) la bonificación o penalización del ciclo astrológico (redondeando hacia arriba) a los niveles de Efecto usados en la tabla de Frecuencia del Efecto, y anota los usos diarios ajustados. Si esto deja los niveles de frecuencia por debajo de 0 (un uso al día), el efecto no puede usarse mientras se aplique el ajuste. No se gana nada aumentando la frecuencia por encima de diez niveles (usos Ilimitados). Los dispositivos encantados astrológicamente son por naturaleza más potentes, pero suelen verse limitados por factores astrológicos."
+     ]
+    },
+    {
+     "p": "Ejemplo: Notara crea una varita de Pilum de fuego. Sintoniza la varita con el ciclo de los signos elementales y elige los signos de fuego como ciclo del dispositivo. Su puntuación de Artes Liberales (Astronomía) es 7, así que durante los signos de Aries, Leo y Sagitario la varita tiene una bonificación de +7, pero durante los signos de agua (Cáncer, Escorpio y Piscis), la varita tiene una penalización de –7."
+    },
+    {
+     "p": "Notara debe elegir si el efecto de Pilum de fuego tiene un nivel cíclico de penetración o de uso. Elige el nivel de uso y encanta el efecto con +3 niveles básicos para seis usos al día. Durante los signos de fuego, cuenta como +10 niveles, o uso Ilimitado, pero durante los signos de agua la varita no puede usarse. La otra mitad del año puede usarla seis veces al día."
+    },
+    {
+     "c": "Hechizos para determinar el tiempo astrológico"
+    },
+    {
+     "p": "Estos hechizos no requieren Virtudes Astrológicas para aprenderse ni lanzarse, pero la información es de máxima utilidad para los magi que usan Duraciones Astrológicas."
+    },
+    {
+     "p": "Para lanzar un hechizo que depende de un tiempo astrológico medido basta con medir el tiempo astrológico cerca del objetivo, siempre que el punto de medición y el objetivo de los hechizos posteriores estén lo bastante cerca. Por eso, estos hechizos de medición suelen ser indirectos y Apuntados en lugar de Dirigidos (ver ArM5, página 86)."
+    },
+    {
+     "p": "Nuevas guías de Intellego Vim. Nivel 5: discernir y medir un único factor astrológico del entorno."
+    },
+    {
+     "p": "Discernir y medir el tiempo astrológico del entorno. (Quien lanza averigua las condiciones del lugar del objetivo, no las de su propio emplazamiento, así que normalmente habrá que ampliar el alcance)."
+    },
+    {
+     "p": "Nivel 10: discernir y medir todos los factores astrológicos del entorno."
+    },
+    {
+     "p": "Esto proporciona información suficiente para reajustar una esfera armilar mágica a las condiciones de un entorno distinto."
+    },
+    {
+     "c": "Sentir la hora"
+    },
+    {
+     "p": "InVi 10 Alc: Toque, Dur: Mom, Obj: Ind. Mide el tiempo astrológico en la zona que rodea al magus. Saber la hora exacta resta 3 al Factor de Dificultad de la tirada de Astronomía para un hechizo de Duración Astrológica."
+    },
+    {
+     "p": "Medir las condiciones en un solo punto es suficiente, pues las condiciones idénticas (válidas para las Duraciones Astrológicas) se extienden unos 500 pasos desde el punto (área de Límite estándar x 100). Aumentar el tamaño del Objetivo del hechizo no sirve de nada, pues el área de medición está limitada por los cambios en las condiciones astrológicas, no por el hechizo del magus."
+    },
+    {
+     "p": "(Base 5, +1 Toque)"
+    },
+    {
+     "c": "La vista de la hora astrológica"
+    },
+    {
+     "p": "InVi 20 Alc: Vista, Dur: Mom, Obj: Ind. Mide el tiempo astrológico en la zona que rodea un punto que quien lanza pueda ver."
+    },
+    {
+     "p": "(Base 5, +3 Vista)"
+    },
+    {
+     "c": "Adivinar el aspecto del cielo"
+    },
+    {
+     "p": "InVi 30 Alc: Arc, Dur: Mom, Obj: Ind. Informa de todos los aspectos de las condiciones astrológicas (minuto, hora, día, signo, planetas) en un punto que quien lanza pueda ver o con el que tenga una Conexión Arcana. Las condiciones idénticas se extienden unos 500 pasos desde ese punto (100 Límites estándar)."
+    },
+    {
+     "p": "(Base 10, +4 Arc)"
+    }
+   ]
+  },
+  {
+   "id": "c-armilar",
+   "n": "Esfera armilar",
+   "pags": "51-54",
+   "pdf": 51,
+   "bloques": [
+    {
+     "h": "Nuevo dispositivo encantado: Esfera armilar mágica"
+    },
+    {
+     "p": "Una esfera armilar es un complejo aparato mecánico que indica la hora y los movimientos de los planetas y las estrellas. Construyendo una esfera armilar precisa y marcándola con exactitud con los signos astrológicos, la maga puede colocar las ruedas en cualquier configuración de los cielos y leer en las ruedas y esferas graduadas la configuración de los cielos en un momento anterior o posterior. La predicción de conjunciones astrológicas en momentos futuros es posible porque las ruedas de los cielos siguen girando de forma indefinida y precisa. (La esfera armilar no predice nada ni rompe el Límite Hermético del Tiempo, solo mecaniza los cálculos del astrólogo)."
+    },
+    {
+     "p": "Vinculando un encantamiento que mueva los círculos a un efecto de Conocer los cielos, el magus obtiene un dispositivo que informa de las condiciones astrológicas actuales y además traduce entre estas y otro momento. Esto es de utilidad algo limitada en los Horóscopos, que son sobre todo cuestión de interpretación, pero ayuda enormemente a calcular las Duraciones Astrológicas y a trabajar con ellas."
+    },
+    {
+     "c": "Fabricar una esfera armilar"
+    },
+    {
+     "p": "Una esfera armilar mágica requiere una esfera armilar real, que funcione y de considerable precisión, a la que luego dan vida los efectos investidos. Fabricar una esfera así requiere un mecanismo físico de precisión: sus marcas deben ser exactas para que el astrólogo pueda leerla con precisión (y usarla en magia con seguridad). El juego de ciclos y las marcas de precisión hacen que el mecanismo sea difícil de construir:"
+    },
+    {
+     "p": "En primer lugar, es necesario diseñar la esfera armilar para que funcione según principios astrológicos. El diseñador (el magus) debe superar una tirada de:"
+    },
+    {
+     "f": "Dado de Estrés + Inteligencia + Astronomía contra un Factor de Dificultad de 12"
+    },
+    {
+     "p": "o el propio diseño será defectuoso. Después, el magus debe fabricar su esfera armilar. Esto requiere que el magus que construye el aparato supere una tirada de:"
+    },
+    {
+     "f": "Dado de Estrés + Destreza + Artesanía (Mecanismos o Relojes) contra un Factor de Dificultad de 12"
+    },
+    {
+     "p": "o el mecanismo será defectuoso. Puede usar Artesanía (Herrería) en lugar de Artesanía (Mecanismos), pero con –3 a la tirada y +3 dados de pifia. El astrónomo puede emplear a otra persona como artesano para fabricar el mecanismo, pero entonces debe supervisarla durante toda la construcción, ofreciendo consejo y correcciones en todo momento. Esto suma +3 a los Factores de Dificultad tanto del diseño como de la artesanía."
+    },
+    {
+     "f": "Diseñar una esfera armilar que fabricará otra persona: Dado de Estrés + Inteligencia + Astronomía contra un Factor de Dificultad de 15"
+    },
+    {
+     "f": "Fabricar una esfera armilar diseñada por otra persona: Dado de Estrés + Destreza + Artesanía (Mecanismos) contra un Factor de Dificultad de 15"
+    },
+    {
+     "p": "Los Factores de Dificultad se reducen en 3 si se copia una esfera armilar de precisión ya existente."
+    },
+    {
+     "p": "Fabricar una esfera armilar lleva una estación entera de trabajo mundano, durante la cual el astrólogo necesita probar, diagnosticar y determinar los ajustes del mecanismo en crecimiento, corrigiendo cualquier cosa que haga que se desalinee. Lleva mucho tiempo porque hay que repetir las mediciones astrológicas a medida que se mueven los cielos y después rehacer partes del mecanismo."
+    },
+    {
+     "p": "Si el astrólogo no es el artesano, sino que solo prueba un mecanismo que ha diseñado, puede realizar otras actividades: es, en la práctica, una distracción de siete días."
+    },
+    {
+     "c": "Duplicación mágica"
+    },
+    {
+     "p": "Fabricar una esfera armilar de precisión es lo bastante complejo y lento como para que muchos magi recurran a la magia para crear una. Una forma fácil de obtener un mecanismo (mundano) ya construido es duplicar mágicamente uno existente."
+    },
+    {
+     "c": "Duplicar el mecanismo"
+    },
+    {
+     "p": "Cr(In)Te 35 Alc: Toque, Dur: Mom, Obj: Grupo, Ritual. Este hechizo crea un duplicado exacto de un mecanismo existente. La esfera armilar en sí es compleja y delicada, pero no mágica. La precisión del mecanismo está limitada por la precisión del original duplicado."
+    },
+    {
+     "p": "Los magi preocupados por el prestigio pueden preferir el ritual alternativo de nivel 45 Duplicar el noble mecanismo, que crea un mecanismo de metal precioso (plata u oro, o ambos)."
+    },
+    {
+     "p": "(Base 5 crear metal, +1 Toque, +2 Grupo, +2 por sutileza, +1 por requisito de Intellego)."
+    },
+    {
+     "p": "Un hechizo similar sin requisito de Intellego, Fabricar el mecanismo, puede crear un mecanismo nuevo, pero está limitado por la comprensión que el magus tenga de lo que está creando y requiere Finesse para que la magia instantánea se ajuste al diseño."
+    },
+    {
+     "c": "Fabricar el mecanismo"
+    },
+    {
+     "p": "Cr(In)Te 35 Alc: Toque, Dur: Mom, Obj: Grupo, Ritual. Para hacer una esfera armilar con Fabricar el mecanismo, el magus debe diseñar el dispositivo con una tirada de Inteligencia + Astronomía o de la Habilidad de Artesanía apropiada:"
+    },
+    {
+     "f": "Dado de Estrés + Inteligencia + Astronomía o Artesanía (Mecanismos o Relojes) contra un Factor de Dificultad de 18"
+    },
+    {
+     "p": "y después debe guiar la magia hasta la forma correcta: Dado de Estrés + Percepción + Finesse contra un Factor de Dificultad de 18. Si cualquiera de las tiradas falla, el mecanismo es defectuoso e impreciso; si cualquiera es una pifia, el defecto es sutil y pasa inadvertido hasta que se usa fuera de una prueba, momento en que introduce una pifia en un cálculo importante hecho con el dispositivo."
+    },
+    {
+     "c": "Encantar la esfera armilar"
+    },
+    {
+     "caja": "La esfera armilar",
+     "p": [
+      "Una esfera armilar, o astrolabio esférico, es un modelo de la esfera celeste centrado en la Tierra. Su nombre viene de armilla, brazalete o círculo, es decir, que su forma es la de unos círculos de metal (graduados para marcar signos y grados) que enlazan los polos celestes, el ecuador, los meridianos y paralelos, y el círculo del Zodiaco (también llamado eclíptica). La esfera armilar la ideó Eratóstenes en la antigüedad, y la mencionan en sus escritos Ptolomeo y otros grandes autores de astronomía y astrología. El aparato indica el movimiento de las estrellas en torno a la Tierra y puede ampliarse para mostrar los planetas.",
+      "Para el magus de mente práctica, la maravilla de este aparato es que puede ajustarse para mostrar cualquier configuración de los cielos, y las lecturas de los círculos graduados sirven para los cálculos astrológicos. Puede hacerse una esfera armilar encantada que se ajuste continuamente a medida que cambian los cielos, y que aun así pueda ajustarse para indicar el estado de los cielos en cualquier momento pasado o presente.",
+      "El astrolabio plano, o simplemente astrolabio, es un aparato emparentado que comprime el diseño en una serie de discos planos y tiene miras para medir la posición de las estrellas. Lo usan tanto navegantes como astrólogos para medir las estrellas. Es menos adecuado que la esfera armilar para los fines especiales de la magia celeste; sin embargo, como aparato de medición, el astrolabio es el preferido en la Adivinación (Astrología).",
+      "Nuevas Bonificaciones por Forma y Material. Esfera armilar: +5 mostrar los cielos, el tiempo celeste",
+      "Astrolabio: +5 medir las estrellas y los cielos, astrología y navegación"
+     ]
+    },
+    {
+     "p": "Una vez fabricado el mecanismo, está listo para ser encantado. El mecanismo debe abrirse como dispositivo investido, lo que requiere 15 peones (metal vil, x3 por ser del tamaño de un cráneo), o 18 si está hecho de plata, 30 si es de oro."
+    },
+    {
+     "p": "Ahora se necesitan dos efectos:"
+    },
+    {
+     "c": "Conocer los cielos"
+    },
+    {
+     "p": "InVi 29 Pen +0, efecto constante. Alc: Toque, Dur: Siempre activo, Obj: Ind. La esfera armilar percibe continuamente el tiempo astrológico y la influencia de los planetas a su alrededor."
+    },
+    {
+     "p": "(Base 10, +1 Toque, +2 y 4 niveles por «siempre activo»)"
+    },
+    {
+     "c": "Seguir los cielos"
+    },
+    {
+     "p": "ReTe 28 Pen +0, usos ilimitados. Alc: Pers, Dur: Mom, Obj: Grupo. La esfera armilar se va reajustando para volver al tiempo astrológico local actual."
+    },
+    {
+     "p": "(Base 2, +2 metal, +2 grupo, +1 complejidad, +10 niveles usos ilimitados, +3 niveles vinculado a Conocer los cielos)"
+    },
+    {
+     "p": "Los dos efectos combinados consumen siete espacios y siete peones de vis, y dejan espacios para otros encantamientos si el magus lo desea."
+    },
+    {
+     "c": "Consultar la esfera armilar"
+    },
+    {
+     "p": "Consultar la esfera armilar antes de lanzar un hechizo de Duración Astrológica mecaniza los difíciles cálculos necesarios y da acceso instantáneo a las condiciones actuales y previstas mientras el magus compagina mentalmente las conjunciones y obra el hechizo. Esto reduce a la mitad el Factor de Dificultad de los cálculos de Duración Astrológica."
+    },
+    {
+     "p": "El magus puede usar la esfera armilar sin ajustarla si el lugar del objetivo comparte su tiempo astrológico (todo el objetivo previsto del hechizo está a menos de 500 pasos del instrumento). Para usar la esfera armilar mágica en cálculos basados en un lugar más lejano, debe conocer las condiciones de allí (por ejemplo, lanzando Adivinar el aspecto del cielo) y hacer una tirada de Inteligencia + Astronomía contra un Factor de Dificultad de 9 para ajustar la esfera armilar."
+    },
+    {
+     "f": "Para ajustar la esfera armilar: Dado de Estrés + Inteligencia + Astronomía contra un Factor de Dificultad de 9"
+    },
+    {
+     "p": "Esto lleva solo un asalto; si la tirada falla, el magus puede volver a intentarlo (si es una pifia, el hechizo también pifia). Cuando el magus termina sus lecturas y suelta las ruedas de ajuste de la esfera armilar, los encantamientos devuelven los ajustes a la hora local. Para nuevas lecturas se necesita otro hechizo y más ajustes."
+    }
+   ]
+  },
+  {
+   "id": "c-estrella",
+   "n": "Los Magoi de la Estrella",
+   "pags": "54-56",
+   "pdf": 54,
+   "bloques": [
+    {
+     "h": "Los Magoi de la Estrella"
+    },
+    {
+     "p": "Sabios astrólogos que ven en sus artes un medio para vencer el destino de las estrellas y ejercer el libre albedrío que Dios les ha dado."
+    },
+    {
+     "h": "La historia de los Magoi de la Estrella"
+    },
+    {
+     "p": "Desde la antigua Roma, los eruditos han discutido si la influencia de los planetas es compatible con el libre albedrío humano. Si las estrellas dictan todos nuestros actos, y el astrólogo puede conocer el curso de la vida de un hombre con solo mirar su Horóscopo de Natividad, ¿no estamos atados a su influencia? ¿Puede castigarse a un criminal cuando sus actos fueron dictados por los planetas en el momento de su nacimiento? ¿La capacidad de predecir el futuro significa que nuestra salvación o condenación final ya está establecida?"
+    },
+    {
+     "p": "Los Magoi dicen que no; creen que los principios cristianos del libre albedrío son del todo compatibles con la influencia de las estrellas, que son influencias, no determinantes. Un hombre nacido bajo un Marte bien aspectado bien puede ser un gran guerrero; pero si elige desoír la llamada a las armas y hacerse campesino, las estrellas no pueden hacer de él un soldado. Según estos teóricos, el Límite del Tiempo es un límite Divino, y solo Dios puede tener verdadero conocimiento del futuro. Las estrellas dictan patrones generales y fuerzas que actúan sobre los hombres, pero en realidad no los obligan a tomar determinadas decisiones; los Magoi refutan con rigor el determinismo astral y la herejía del fatalismo que de él resulta, según la cual el hombre no tiene control alguno sobre su destino. ¿Acaso el Dios que hizo a la humanidad con el don divino del libre albedrío no puso también las estrellas en el cielo? Afirmar que la astrología es incompatible con el libre albedrío es a todas luces absurdo."
+    },
+    {
+     "p": "Los Magoi están muy influidos por el pensamiento de Orígenes, teólogo y estudioso bíblico de la Iglesia primitiva. Durante la persecución del emperador Trajano Decio (250 d. C.), Orígenes fue encarcelado y torturado, pero sobrevivió y murió varios años después. Su tumba en Tiro es venerada hasta hoy por la iglesia local y es un lugar de gran importancia para los Magoi de la Estrella, pero en su ánimo pesan todavía más las reliquias de los tres magos persas en Colonia."
+    },
+    {
+     "p": "Los Magoi de la Estrella sostienen que, aunque la influencia de los planetas no puede dictar directamente el futuro de nadie, esa influencia se deja sentir y es fuerte. Muchas debilidades y errores humanos proceden de la influencia funesta de los planetas, que nubla la razón y provoca elecciones desafortunadas. Solo comprendiendo cuáles son las influencias, y actuando con pleno conocimiento de su efecto, puede uno ejercer de verdad el libre albedrío y la razón y liberarse por completo de los dictados de los planetas. Por eso adoptan una postura irónica: aprenden astrología para poder usar sus secretos con los que contrarrestar las influencias negativas y liberarse de los objetos que estudian los astrólogos."
+    },
+    {
+     "p": "Afirman descender de los magos de la Biblia que, siguiendo una estrella brillante, llevaron al niño Jesús presentes de oro, incienso y mirra. Declaradamente cristianos, rinden especial reverencia a los tres Reyes Magos, Gaspar, Melchor y Baltasar, cuyos cuerpos yacen en el Relicario de los Reyes de la catedral de Colonia, adonde los llevó desde Milán Federico I en 1164, y que originalmente habían sido descubiertos por la emperatriz Elena en su peregrinación a Tierra Santa. Los secretos de los magos de la Biblia eran los de las ciencias astrológicas, y hay quien dice que los Magoi de la Estrella esperan la Segunda Venida y prestan especial atención a la profecía del fin de los tiempos que se ofrece en el Libro de Daniel y el Libro del Apocalipsis. Sin embargo, no son magos santos, y muchas de sus creencias serían vistas con profunda sospecha por los clérigos ortodoxos, como incompatibles con la sabiduría del gran Agustín."
+    },
+    {
+     "caja": "La doctrina de Orígenes",
+     "p": [
+      "Para Orígenes no existe la condenación del Infierno; con el tiempo todas las cosas se salvarán y se unirán a Dios, en lo que se conoce como la Perfectibilidad del Hombre, una doctrina herética. El mal es resultado del libre albedrío del alma, no de la materia. De hecho, para Orígenes el alma existe antes del nacimiento, y es ella la que hace una mala elección al entrar en un cuerpo. La encarnación de las almas es, por tanto, una especie de caída de la gracia. Orígenes se oponía a la idea de que toda la vida de una persona pudiera determinarse a partir de un horóscopo.",
+      "Admitir la verdad de los horóscopos aniquila el libre albedrío. Según Orígenes, las estrellas y los planetas son seres vivos y racionales compuestos a la vez de materia y espíritu. Las estrellas poseen libre albedrío y brillan porque están llenas del conocimiento que les llega del reflejo de la luz eterna de la sabiduría de Dios. Las estrellas son incluso capaces de pecar. Orígenes interpretaba un pasaje del Deuteronomio en el sentido de que Dios ha asignado en general las estrellas a todas las naciones que hay bajo el Cielo. Admite que las estrellas predicen muchas cosas, y deposita especial fe en los cometas como augurios. Orígenes sostiene que las estrellas son meros signos instituidos por Dios, no causas del futuro. La presciencia divina no impone necesidad, y el individuo sabio es capaz de vencer el poder de la influencia de las estrellas sobre la Tierra.",
+      "A pesar de su confusión teológica en la cuestión del Infierno, la Iglesia todavía admira mucho a Orígenes."
+     ]
+    },
+    {
+     "h": "Los Magoi de la Estrella en la actualidad"
+    },
+    {
+     "p": "Los Magoi de la Estrella son los mayores astrólogos de la Orden de Hermes y sus expertos en materias relativas a la magia astrológica. Aunque el grupo está poco organizado, se espera que cada miembro haga al menos una vez la peregrinación a la catedral de Colonia para celebrar el día de Navidad, y muchos emprenden también el viaje a Belén. La festividad del culto es el día de Navidad, 25 de diciembre, y cada miembro celebra además su propio cumpleaños con elaborados ritos; ambas ocasiones se señalan con generosos regalos a los demás Magoi de la Estrella. En los últimos tiempos al culto le preocupan las profecías sobre un Anticristo, y busca con fervor información sobre la veracidad y el significado de estos portentos. Su adivinación y su astrología les permiten comprender el presente, pero no ver el futuro, e incluso el adivino más sabio debe saber qué preguntas hacer."
+    },
+    {
+     "h": "Estructura de los Magoi de la Estrella"
+    },
+    {
+     "p": "El culto enseña sus secretos por transmisión directa de maestro a discípulo, con poca estructura más allá de la relación entre maestro y estudiante. Cuando el maestro cree que el discípulo está preparado, lo Inicia en un nuevo secreto. Cuando un maestro decide que un discípulo ha aprendido bastante, el discípulo sale al mundo para convertirse en maestro. Se rumorea que el grupo tiene sedes del culto (en Belén, Babilonia, Colonia y posiblemente otros lugares además) que albergan grandes depósitos de saber astrológico y antiguos libros de magia, pero la verdad de ello es un secreto del culto celosamente guardado."
+    },
+    {
+     "p": "El culto se organiza en siete grados de Iniciación distintos."
+    },
+    {
+     "c": "Grado de Saturno"
+    },
+    {
+     "p": "Es el primer grado de Iniciación, y para los ritos los miembros visten tradicionalmente túnicas negras con símbolos de estrellas y lunas. Para ser Iniciado se necesita un conocimiento de Artes Liberales de 4 o más, que refleja un buen saber astronómico y la capacidad matemática para construir cartas astrológicas. Al Iniciado se le enseña a vencer las influencias planetarias y a usarlas en provecho propio. La Virtud en la que se Inicia es Magia Planetaria."
+    },
+    {
+     "c": "Grado de Júpiter"
+    },
+    {
+     "p": "El segundo grado concede a la Iniciada la Virtud Menor Magia Potenciada en su propia casa natal (Capítulo 6: Apéndice — Correspondencias astrológicas, y Capítulo 4: Curiosas magias comunes, Virtudes y Defectos Herméticos modificados: Afinidades Mágicas y Magia Potenciada astrológicas), a medida que la Iniciada aprende a usar su conocimiento de las influencias astrales con un efecto aún mayor. Las túnicas de este grado llevan símbolos astrológicos y suelen ser de un azul intenso."
+    },
+    {
+     "c": "Grado de Marte"
+    },
+    {
+     "p": "Al Iniciado, resplandeciente en sus ropas rojas, se le exige ahora que sirva activamente al culto vigilando las señales de lo infernal y oponiéndose de forma activa a las maquinaciones de diabolistas y otros infernalistas. A medida que ahonda en su conocimiento, el Iniciado aprende la Virtud Periapto. A menudo se le enseña la habilidad de Medicina durante una estación, mientras aprende más sobre los cuatro humores."
+    },
+    {
+     "c": "Grado de Venus"
+    },
+    {
+     "p": "Con una diadema de cobre y una túnica esmeralda, la Iniciada tiene ahora la responsabilidad de trabajar activamente en recabar información acorde con los intereses actuales del culto, y debe participar en la peregrinación a Colonia el día de Navidad si no lo ha hecho antes. Ahora se enseñan a la Iniciada los secretos de la astrología, a saber, la Virtud Mayor Magia Celestial."
+    },
+    {
+     "c": "Grado de Mercurio"
+    },
+    {
+     "p": "Este grado exige que el Iniciado empiece a enseñar en nombre del culto y a formar a nuevos Iniciados en el misterio. Es también el grado en el que el Iniciado más viaja, a Colonia, Belén y Babilonia, en busca de secretos astrológicos y para reunirse con otros astrólogos destacados, tanto de los Magoi de la Estrella como de otras tradiciones. Se le enseña la Virtud Afinidad Mágica Mayor, relacionada con la casa Potenciada del Iniciado (como se enseña en el Grado de Júpiter), salvo que ya tenga una Afinidad Mágica, en cuyo caso puede enseñársele Magia Potenciada para su planeta o signo natal. Las túnicas de este grado son naranjas o de color ámbar."
+    },
+    {
+     "c": "El Sabio"
+    },
+    {
+     "p": "Considerado ya un miembro destacado del culto, por fin se le revelan por completo los verdaderos secretos de la filosofía y las actividades del culto. Con una túnica de plata con el símbolo de la Luna Nueva, este grado confiere a la Iniciada algunos de los grandes secretos de la astrología, y se le enseñan los secretos de la Virtud Mayor Adivinación y augurio: Astrología (ver el Capítulo 7)."
+    },
+    {
+     "c": "Los Hierofantes"
+    },
+    {
+     "p": "Se dice que los tres Hierofantes, los mayores astrólogos de todos, que dirigen a los Magoi de la Estrella, conocen muchas Virtudes relativas a la magia astrológica y son capaces de Iniciar en un gran número de Virtudes astrológicas a quienes alcanzan esta posición de liderazgo en el culto. Las verdaderas identidades de los tres Hierofantes actuales son un misterio, y solo cuando uno de ellos muere o pasa al Crepúsculo Final queda una vacante."
+    },
+    {
+     "tabla": {
+      "t": "Signos por categoría",
+      "cab": [
+       "Elemento",
+       "Humor",
+       "Género",
+       "Cardinal",
+       "Fijo",
+       "Mutable"
+      ],
+      "filas": [
+       [
+        "Fuego",
+        "Colérico",
+        "Masculino",
+        "Aries",
+        "Leo",
+        "Sagitario"
+       ],
+       [
+        "Agua",
+        "Flemático",
+        "Femenino",
+        "Cáncer",
+        "Escorpio",
+        "Piscis"
+       ],
+       [
+        "Aire",
+        "Sanguíneo",
+        "Masculino",
+        "Libra",
+        "Acuario",
+        "Géminis"
+       ],
+       [
+        "Tierra",
+        "Melancólico",
+        "Femenino",
+        "Capricornio",
+        "Tauro",
+        "Virgo"
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Signos y decanatos",
+      "cab": [
+       "Signo",
+       "Primer decanato",
+       "Segundo decanato",
+       "Tercer decanato"
+      ],
+      "filas": [
+       [
+        "Aries",
+        "aventura, celo, deshonor y desgracia",
+        "nobleza, liderazgo",
+        "propaganda, escándalo"
+       ],
+       [
+        "Tauro",
+        "determinación",
+        "lucha, competición",
+        "maestría, fisicidad, materialismo"
+       ],
+       [
+        "Géminis",
+        "cerebro, deducción",
+        "fidelidad",
+        "razón, objetividad"
+       ],
+       [
+        "Cáncer",
+        "humores, poética, drama",
+        "revelación, energía, emoción",
+        "investigación, curiosidad, inquietud y confusión sexual"
+       ],
+       [
+        "Leo",
+        "conquistador, hedonismo",
+        "observación astuta",
+        "ambición despiadada"
+       ],
+       [
+        "Virgo",
+        "logro, grandes empresas",
+        "experiencia, diplomacia",
+        "deber, renuncia"
+       ],
+       [
+        "Libra",
+        "sabiduría, sutileza",
+        "independencia, rebelión",
+        "artes y letras, superar en ingenio a otros"
+       ],
+       [
+        "Escorpio",
+        "exceso de energía, fertilidad",
+        "restricción, pasión viva",
+        "victoria, ideas vivas, intuición, sexo"
+       ],
+       [
+        "Sagitario",
+        "devoción, instinto",
+        "búsqueda",
+        "iluminación, desvelar la ilusión"
+       ],
+       [
+        "Capricornio",
+        "organización, coordinación",
+        "martirio, esfuerzo incansable",
+        "idealismo, conocimiento"
+       ],
+       [
+        "Acuario",
+        "manipulación, enseñanza",
+        "inspiración, convencer a otros",
+        "represión"
+       ],
+       [
+        "Piscis",
+        "misticismo, búsqueda de la verdad",
+        "barreras, sacrificio propio",
+        "vicisitudes, sexo"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "c-correspondencias",
+   "n": "Correspondencias",
+   "pags": "56-57",
+   "pdf": 56,
+   "bloques": [
+    {
+     "h": "Apéndice: correspondencias astrológicas"
+    },
+    {
+     "p": "Las 12 grandes constelaciones (los signos del Zodiaco) y los siete planetas giran en torno a la Tierra en una compleja secuencia. (La esfera armilar mágica, detallada antes, puede usarse para seguir esta secuencia y, mediante ingeniosos mecanismos, imitar aquí abajo el gran artificio de los cielos de arriba). La astrología estudia la influencia de los signos y los planetas, y los complejos cálculos y cartas que se conocen como horóscopo describen cómo influyen los cielos en una persona, un lugar o un acontecimiento."
+    },
+    {
+     "p": "Como se describe en ArM5, página 84, un magus puede calcular un Horóscopo Diario de una persona, si conoce dónde está, superando una tirada de Inteligencia + Artes Liberales (Astronomía) contra un Factor de Dificultad de 9. Crear un Horóscopo Diario lleva una hora. Un magus puede crear un Horóscopo de Natividad si conoce la hora y el lugar de nacimiento del objetivo y supera una tirada de Inteligencia + Artes Liberales (Astronomía) contra un Factor de Dificultad de 9. Crear un Horóscopo de Natividad lleva un día de trabajo. Nota: la mayoría de los magi procuran ocultar y disfrazar la información sobre su nacimiento."
+    },
+    {
+     "c": "Signos del Zodiaco"
+    },
+    {
+     "p": "Los signos del Zodiaco se dividen en varias categorías, algunas opuestas entre sí. A los signos se les asigna correspondencia con los cuatro elementos (fuego, agua, aire, tierra), los cuatro humores (colérico, flemático, sanguíneo, melancólico, que corresponden a los cuatro elementos), tres temperamentos (cardinal, fijo, mutable) y dos géneros."
+    },
+    {
+     "p": "Los 12 signos del Zodiaco gobiernan el mundo de abajo e influyen en distintos aspectos de él. Cada signo se divide además en tres subperiodos llamados decanatos, que revelan distintos aspectos de la influencia del signo a medida que el sol pasa por cada casa:"
+    },
+    {
+     "c": "Las 12 casas astrológicas"
+    },
+    {
+     "p": "En todo momento y lugar hay un signo saliendo por el horizonte al este. Ese signo se conoce como el ascendente y es el punto de partida del horóscopo. En la carta del horóscopo, el círculo del Zodiaco se traslada a un círculo de 12 divisiones (llamadas casas) que empieza por el signo ascendente, y los signos restantes se colocan en las casas restantes en sentido contrario a las agujas del reloj. En las casas residen signos distintos según la hora y el lugar del horóscopo. La casa en la que reside un signo afecta al modo en que ese signo influye en el mundo. Las 12 casas tienen sus propias influencias, o provincias, como se muestra."
+    },
+    {
+     "c": "Los planetas"
+    },
+    {
+     "p": "Los magi Herméticos han desarrollado su propia comprensión de las sutiles influencias astrales de las estrellas. Usando la Magia Planetaria es posible elegir un planeta regente apropiado para la mayoría de los efectos infundidos en dispositivos encantados."
+    },
+    {
+     "tabla": {
+      "t": "Casas astrológicas",
+      "cab": [
+       "Número",
+       "Nombre",
+       "Provincia"
+      ],
+      "filas": [
+       [
+        "I",
+        "Vita",
+        "Personalidad, apariencia e infancia"
+       ],
+       [
+        "II",
+        "Lucrum",
+        "Posesiones y finanzas"
+       ],
+       [
+        "III",
+        "Frates",
+        "Familia, comunicación y habla"
+       ],
+       [
+        "IV",
+        "Genitor",
+        "Padres, hogar de la infancia y aislamiento"
+       ],
+       [
+        "V",
+        "Nati",
+        "Descendencia, sexualidad y creatividad"
+       ],
+       [
+        "VI",
+        "Valetudo",
+        "Subordinados, trabajo y salud"
+       ],
+       [
+        "VII",
+        "Uxor",
+        "Matrimonio, asociación y amigos íntimos"
+       ],
+       [
+        "VIII",
+        "Mors",
+        "Muerte, accidentes y misticismo"
+       ],
+       [
+        "IX",
+        "Pietas",
+        "Estudio, contemplación y viajes"
+       ],
+       [
+        "X",
+        "Regnum",
+        "Carrera, ambición y logros"
+       ],
+       [
+        "XI",
+        "Benefacta",
+        "Ideales, causas nobles y sociedad"
+       ],
+       [
+        "XII",
+        "Carcer",
+        "Restricción, pesar y enfermedad"
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Ámbitos de influencia de los planetas",
+      "cab": [
+       "Planeta",
+       "Influencias"
+      ],
+      "filas": [
+       [
+        "El Sol",
+        "Influye en el gobierno, los reyes, el liderazgo y la autoridad, la salud y el bienestar, y gobierna las características Presencia y Vitalidad."
+       ],
+       [
+        "La Luna",
+        "Influye en las emociones, las mareas, cualquier magia cíclica, la fertilidad y el parto, y gobierna la característica Destreza."
+       ],
+       [
+        "Mercurio",
+        "Influye en los viajes, la escritura, los libros y los mensajeros, y gobierna la característica Rapidez."
+       ],
+       [
+        "Venus",
+        "Influye en la belleza, el romance, el matrimonio y las artes interpretativas, y gobierna la característica Comunicación."
+       ],
+       [
+        "Marte",
+        "Influye en la guerra, la violencia, la ambición y el sexo, y gobierna la característica Fuerza."
+       ],
+       [
+        "Júpiter",
+        "Influye en la diversión, la razón, la prosperidad, la suerte y los juegos de todo tipo, y gobierna la característica Inteligencia."
+       ],
+       [
+        "Saturno",
+        "Influye en la edad, el tiempo, la sabiduría y la resistencia a las distracciones, y gobierna la característica Percepción."
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

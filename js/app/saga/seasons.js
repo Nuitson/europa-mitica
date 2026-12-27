@@ -15,7 +15,7 @@ import { ACT_OCULTOS, ACT_TIPOS, conFuera, otraXp, otrasTxt, S, SEASONS, tkey } 
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
+import { puede, SIN_PERMISO, abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { aplicaRutinas, rutDibujo, rutGuarda, rutinaBox, rutLinea, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -198,10 +198,10 @@ function viewSeasons(slug) {
   const cols = h('div', { class: 'cols', style: '--n:2' });
   const cv = h('div', { class: 'col' }, [h('h4', { text: 'Movimientos de vis' })]);
   cv.appendChild(visRows.length ? visMiniTable(visRows) : h('p', { class: 'note', text: 'Ninguno en esta estación.' }));
-  if (canWrite()) cv.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openVisEditor(null, a, e) }, 'Añadir movimiento de vis'));
+  if (puede('vis')) cv.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openVisEditor(null, a, e) }, 'Añadir movimiento de vis'));
   const ct = h('div', { class: 'col' }, [h('h4', { text: 'Tesorería' })]);
   ct.appendChild(tesRows.length ? tesMiniTable(tesRows) : h('p', { class: 'note', text: 'Ninguno en esta estación.' }));
-  if (canWrite()) ct.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, a, e) }, 'Añadir movimiento de tesorería'));
+  if (puede('tesoreria')) ct.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, a, e) }, 'Añadir movimiento de tesorería'));
   cols.appendChild(cv); cols.appendChild(ct);
   content.appendChild(cols);
   const seasons = new Map();
@@ -240,14 +240,22 @@ function viewSeasons(slug) {
    The state is one document that several pages write (the season, the aura, the covenant's sheet…): it is saved only if nobody saved it
    after this page read it; if someone did, it is read again and the patch goes over theirs. patch can be a function, asked again then
    (the covenant's sheet merges itself part by part: alianza.js) */
-// jugador: a change any player may make (adding a source of vis: alianza.js); the rest is the master's
+// jugador: adding a source of vis (alianza.js). A player writes only the covenant's sheet, with the permission «fuentes» (jugador)
+// or «ficha»; the rest is the master's
 async function writeEstado(patch, msg, ops, jugador) {
   // the saga's state has not arrived yet: writing now would rebuild it from defaults and lose the scene aura
   if (!S.seen.estado) { toast('Espera a que lleguen los datos de la saga y vuelve a intentarlo.'); return false; }
-  if (S.owner !== true && !(jugador && canWrite())) { toast('Solo el máster puede cambiar la estación y el aura de la saga.'); return false; }
+  const soloFicha = S.owner !== true;
+  if (soloFicha) {
+    const p = typeof patch === 'function' ? patch() : patch;
+    if (!(p && p.ficha)) { toast('Solo el máster puede cambiar la estación y el aura de la saga.'); return false; }
+    if (!puede(jugador ? 'fuentes' : 'ficha')) { toast(SIN_PERMISO); return false; }
+  }
   let doc, ok;
   for (let i = 0; ; i++) {
-    doc = Object.assign({ aura: sagaAura() }, S.estado || {}, typeof patch === 'function' ? patch() : patch);
+    const cambio = typeof patch === 'function' ? patch() : patch;
+    // (a player's patch: only the sheet; the server keeps the rest as it was)
+    doc = Object.assign({ aura: sagaAura() }, S.estado || {}, soloFicha ? { ficha: cambio.ficha } : cambio);
     if (!doc.anio || !doc.est) { const [ca, ce] = curSeason(); doc.anio = doc.anio || ca; doc.est = doc.est || ce; }
     ok = await dbWrite(() => {
       if (!ops || !ops.length) return S.db.doc('saga/estado').set(stamp(doc), { si: true });
@@ -315,7 +323,7 @@ function visMiniTable(rows) {
   const t = h('table', { class: 'mini' });
   const tb = h('tbody');
   rows.forEach(v => tb.appendChild(h('tr', { 'data-k': 'vw.' + v._id }, [h('td', null, [h('div', { text: (v.tipo || 'Movimiento') + (VIS_NOM[v.reino] ? ' · vis ' + VIS_NOM[v.reino] : '') }), v.nota ? h('div', { class: 'note', text: v.nota }) : null, visChips(v)]),
-    h('td', { class: 'num', text: signed(visNet(v)) || '0' }), canWrite() ? h('td', { class: 'act' }, h('button', { type: 'button', class: 'lnk', onclick: () => openVisEditor(v._id) }, 'Editar')) : null])));
+    h('td', { class: 'num', text: signed(visNet(v)) || '0' }), canWrite() ? h('td', { class: 'act' }, puede('vis', v) ? h('button', { type: 'button', class: 'lnk', onclick: () => openVisEditor(v._id) }, 'Editar') : null) : null])));
   t.appendChild(tb);
   return h('div', { class: 'tw' }, t);
 }
@@ -344,7 +352,7 @@ function tesMiniTable(rows, withSeason) {
   rows.forEach(v => tb.appendChild(h('tr', { 'data-k': 'tw.' + v._id }, [withSeason ? h('td', { class: 'nw', text: sname(v.anio, v.est) }) : null,
     h('td', null, [document.createTextNode(v.concepto || 'Movimiento'), v.cat && contabilidad() === 'compleja' ? h('small', { class: 'tes-cat', text: ' · ' + v.cat }) : null]),
     h('td', { class: 'num ' + (numv(v.libras) < 0 ? 'neg' : 'pos'), text: libras(v.libras) }),
-    canWrite() ? h('td', { class: 'act' }, h('button', { type: 'button', class: 'lnk', onclick: () => openTesEditor(v._id) }, 'Editar')) : null])));
+    canWrite() ? h('td', { class: 'act' }, puede('tesoreria', v) ? h('button', { type: 'button', class: 'lnk', onclick: () => openTesEditor(v._id) }, 'Editar') : null) : null])));
   t.appendChild(tb);
   return h('div', { class: 'tw' }, t);
 }
@@ -1331,6 +1339,7 @@ const aplicaExtra = L => L.forEach(([k, id, doc]) => { if (doc) localPut(k, id, 
 /* ---------- vis / treasury editors */
 function openVisEditor(id, anio, est) {
   const ex = id ? S.vis[id] : null;
+  if (S.owner !== true && canWrite() && !puede('vis', ex)) { toast(SIN_PERMISO); return; }
   const d = ex ? clone(ex) : { anio: anio, est: est, tipo: '', nota: '', v: {} };
   d.v = d.v || {};
   const types = [];
@@ -1425,6 +1434,7 @@ function openVisEditor(id, anio, est) {
    once; about ten pounds a pawn is the book's rule of thumb */
 /* pre (optional, interacciones.js): { con: who, valida(v): an error or '', despues(v): after saving } with v = { venta, arte, n, lb, anio, est, txt } */
 function openVisPlata(anio, est, pre) {
+  if (S.owner !== true && canWrite() && !(puede('vis') && puede('tesoreria'))) { toast(SIN_PERMISO); return; }
   const d = { anio: anio, est: est, que: 'venta', arte: ARTS[0], peones: '', precio: 10, con: (pre && pre.con) || '' };
   const tot = h('p', { class: 'note' });
   const upd = () => { const n = Math.max(0, numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100; tot.textoArtes = (d.que === 'venta' ? 'Salen ' : 'Entran ') + n + (n === 1 ? ' peón' : ' peones') + ' de ' + d.arte + ' y ' + (d.que === 'venta' ? 'entran ' : 'salen ') + lb + (lb === 1 ? ' libra' : ' libras') + ' de plata.'; };
@@ -1468,6 +1478,7 @@ function plataCreada(anio, sin) {
 }
 function openTesEditor(id, anio, est, pre) {
   const ex = id ? S.tes[id] : null;
+  if (S.owner !== true && canWrite() && !puede('tesoreria', ex)) { toast(SIN_PERMISO); return; }
   const d = ex ? clone(ex) : Object.assign({ anio: anio, est: est, concepto: '', libras: '' }, pre || {});
   const body = [seasonPicker(d), field('Movimiento', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Balance de la estación, compra de libros…' }))];
   const compleja = contabilidad() === 'compleja';

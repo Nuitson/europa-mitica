@@ -19,6 +19,7 @@ import { calc, entriesOf, habLevel, numv, pjCar, skey } from './rules.js';
 import { estres } from './combate.js';
 import { labCalc, labData, PTS } from './laboratory.js';
 import { LAB_ADUENARSE, LAB_DEFECTOS, LAB_PERFEC, LAB_VIRTUDES } from './laboratoriolibro.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const TIPO = 'Laboratorio: mejorar el laboratorio';
 const ESTACIONES = d => (d && d.valor === 'Mayor' ? 2 : 1);
@@ -114,7 +115,7 @@ function mejoraBox(d, pj, pjId, origId, c) {
       const out = h('span', { class: 'fh' });
       const res = () => { out.textContent = t.pifia ? 'Pifia.' : t.tot == null || t.tot === '' ? '' : 'Total ' + t.tot + '.'; pinta(); };
       const b = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar');
-      b.addEventListener('click', () => { const r = estres(1); t.pifia = r.pifia; t.tot = r.pifia ? 0 : r.v + mod; tot.value = String(t.tot); out.textContent = 'Dado ' + r.txt + (r.pifia ? '' : ' + ' + mod + ' = ' + t.tot) + '.'; pinta(); });
+      b.addEventListener('click', () => { const r = estres(1); t.pifia = r.pifia; t.tot = r.pifia ? 0 : r.v + mod; anotaTirada({ n: etiqueta, pjN: pj && pj.nombre, d: r, total: t.tot, fd: fd || null, exito: fd ? !r.pifia && t.tot >= fd : null, oculta: k === 'adu' ? true : undefined }); tot.value = String(t.tot); out.textContent = 'Dado ' + r.txt + (r.pifia ? '' : ' + ' + mod + ' = ' + t.tot) + '.'; pinta(); });
       return h('div', { class: 'fld-row' }, [field(etiqueta + (fd ? ' (contra ' + fd + ')' : ''), tot), b, out]);
     };
     kids.push(tirada('tir', 'Inteligencia + Teoría Mágica + dado de estrés', int + tm));

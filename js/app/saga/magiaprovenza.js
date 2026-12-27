@@ -9,6 +9,7 @@ import { h } from '../base.js';
 import { page } from '../views.js';
 import { stress } from './aura.js';
 import { calc, linea, sg, texto } from './tradiciones.js';
+import { anotaTirada } from './registrotiradas.js';
 
 let DATOS = null;
 const cargar = () => DATOS || (DATOS = fetch('data/provenza.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -42,6 +43,7 @@ const CALC = {
       const base = v.int + v.ext;
       return { base: base, pifia: 1, res: t => {
         const o = stress(1), opp = v.inf + o.v; // the die of the Warping Score: a 0 is 0 (its botch dice do not matter)
+        anotaTirada({ n: 'Puntuación de Informidad (dado)', d: o, total: opp, pifia: 0 });
         return 'Dado de la Informidad: ' + o.v + ', contra ' + opp + '. ' + (t >= opp ? 'Asimila la Catarsis: Epifanía.' : 'No la Asimila: Degradación.') + ' El éxtasis dura ' + v.inf + (v.inf === 1 ? ' hora' : ' horas') + '.';
       },
         lineas: [linea('Total sin el dado:', base + ' contra la Puntuación de Informidad (' + v.inf + ') + un dado de estrés (se tira con el suyo).'),

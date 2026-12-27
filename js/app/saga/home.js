@@ -5,9 +5,9 @@ import { covenantsOf, fichaArchivo, imgAlianzaDe, otrasList, TRIBUNALES, tribHid
 import { archivoDe, S, SEASONS } from './state.js';
 import { retratoDe, retratoPj } from './imagenes.js';
 import { monogram, pjsSorted, sagaChanged, statusNote } from './core.js';
-import { enfoca, focusPending } from '../views.js';
+import { enfoca, focusPending, ladoInvitado } from '../views.js';
 import { hbActive, hbSync, hbTitle } from './homebrew.js';
-import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esGrog, esReserva, porElegir, numv, quedaArm, reservaVis, skey, sname } from './rules.js';
+import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esGrog, esReserva, porElegir, numv, puede, quedaArm, reservaVis, skey, sname } from './rules.js';
 import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { galeriaFlotante } from './galeria.js';
@@ -18,9 +18,12 @@ import { avisaLanz } from './lanzapend.js';
 import { criaturasSorted } from './criaturas.js';
 import { pnjPorLugar } from './pnjlugar.js';
 import { sigue } from './paquetes.js';
+import { tarjetaProxima } from './agenda.js';
+import { avisoPartida } from './mesa.js';
 
 /* ---------- side panel, home and live figures on the Excel pages */
 const SVG = {
+  cal: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 1.8v3M10.5 1.8v3"/></svg>',
   saga: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.2 9.6 6h5l-4 3 1.5 4.8L8 10.9l-4.1 2.9L5.4 9l-4-3h5z"/></svg>',
   est: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>',
   pj: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.8 14c.6-3 2.7-4.6 5.2-4.6s4.6 1.6 5.2 4.6"/></svg>',
@@ -59,21 +62,20 @@ function renderSagaSide() {
   avisaCrepPend();
   // a spell someone cast on a character of this player: the toast, once each
   avisaLanz();
+  // a game in course: «Partida en curso · Entrar» on every page
+  avisoPartida();
   const box = document.getElementById('sagaside'), mbox = document.getElementById('masterside');
   if (!box) return;
   box.innerHTML = '';
   if (mbox) mbox.innerHTML = '';
-  if (window.EM_WEB.guest) {
-    box.appendChild(h('div', { class: 'guest-side' }, [h('p', { text: 'Estás como invitado: ves las ayudas públicas. Entra para abrir tu saga, tus personajes y las estaciones.' }),
-      h('button', { type: 'button', class: 'btn', onclick: () => window.EM_WEB.entrar() }, 'Entrar o crear cuenta')]));
-    return;
-  }
+  if (window.EM_WEB.guest) { ladoInvitado(); return; }
   const raw = currentRaw();
   const [a, e] = curSeason();
   const sd = sagaDocs();
   box.appendChild(h('a', { class: 't-folder', href: '#saga', html: SVG.saga + '<span>Saga en curso</span>' }));
   const u = h('ul');
   u.appendChild(h('li', null, docLink('#estaciones', SVG.est, 'Estación actual', /^estaciones/.test(raw), sname(a, e))));
+  u.appendChild(h('li', null, docLink('#agenda', SVG.cal, 'Calendario', raw === 'agenda', '')));
   // the chronicle is the saga's, not the covenant's
   const ncro = Object.keys(S.cro).length;
   u.appendChild(h('li', null, docLink('#cronica', SVG.cro, 'Crónica', raw === 'cronica' || raw.startsWith('cronica--'), ncro ? String(ncro) : '')));
@@ -192,6 +194,8 @@ function homeSaga() {
   });
   if (pjs.length > 7) grid.appendChild(h('a', { class: 'dcard', href: '#personajes' }, h('div', { class: 'in' }, [h('div', { class: 'dt1', text: 'Ver los ' + pjs.length }), h('div', { class: 'dm', text: 'Personajes →' })])));
   if (canWrite()) grid.appendChild(h('a', { class: 'dcard add-card', href: '#pj-nuevo' }, h('div', { class: 'in' }, [h('div', { class: 'plus', 'aria-hidden': 'true', text: '+' }), h('div', { class: 'dt1', text: 'Nuevo personaje' }), h('div', { class: 'db', text: 'Magus, aprendiz, compañero o grog.' })])));
+  const proxima = tarjetaProxima();
+  if (proxima) s.appendChild(proxima);
   s.appendChild(grid);
   if (note) s.appendChild(note);
   return s;
@@ -239,17 +243,17 @@ R.dynvis = b => {
   else if (b.x) box.appendChild(h('p', { class: 'note', text: b.x }));
   const con = visContaminada();
   Object.keys(con).forEach(k => box.appendChild(h('p', { class: 'note vis-con' }, [h('b', { text: 'Vis ' + VIS_NOM[k] + ' en la reserva: ' + con[k] + (con[k] === 1 ? ' peón. ' : ' peones. ') }), VIS_AVISO[k]])));
-  if (canWrite()) { const [ca, ce] = curSeason(); box.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openVisEditor(null, ca, ce) }, 'Añadir movimiento de vis')); box.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./seasons.js').then(m => m.openVisPlata(ca, ce)) }, 'Vender o comprar vis por plata')); }
+  if (puede('vis')) { const [ca, ce] = curSeason(); box.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openVisEditor(null, ca, ce) }, 'Añadir movimiento de vis')); box.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./seasons.js').then(m => m.openVisPlata(ca, ce)) }, 'Vender o comprar vis por plata')); }
   return box.children.length ? box : null;
 };
 R.dyntes = () => {
   if (!S.db) return null;
   const rows = Object.keys(S.tes).map(id => Object.assign({ _id: id }, S.tes[id])).sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
-  if (!rows.length && !canWrite()) return null;
+  if (!rows.length && !puede('tesoreria')) return null;
   const box = h('div', { class: 'dynbox' }, [h('h4', { text: 'Movimientos añadidos desde la web' })]);
   if (rows.length) box.appendChild(tesMiniTable(rows, true));
   else box.appendChild(h('p', { class: 'note', text: 'Todavía no hay ninguno: los nuevos ingresos y gastos se apuntan aquí o en cada estación.' }));
-  if (canWrite()) { const [ca, ce] = curSeason(); box.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Añadir movimiento de tesorería')); }
+  if (puede('tesoreria')) { const [ca, ce] = curSeason(); box.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Añadir movimiento de tesorería')); }
   return box;
 };
 R.pjlink = b => {

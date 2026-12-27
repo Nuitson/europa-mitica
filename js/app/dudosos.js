@@ -1,5 +1,5 @@
 /* Resalta, en los libros traducidos al castellano (data/es/<libro>-x.json), los términos de la traducción que conviene revisar.
-   La lista está en data/es/dudosos.json: por libro (lom, ri, rd, cg, aa), pares [castellano, original en inglés]. Solo con el idioma «Castellano»
+   La lista está en data/es/dudosos.json: por libro (lom, ri, rd, cg, aa, tm), pares [castellano, original en inglés]. Solo con el idioma «Castellano»
    (EM_I18N.modo === 'es') y si la casilla «Resaltar términos dudosos» (que sale bajo la presentación del libro; se guarda en em:dudosos) está marcada.
    Un observador vigila el panel del libro y marca también lo que se pinta después, al cambiar de pestaña. */
 const KEY = 'em:dudosos';
@@ -28,7 +28,7 @@ function marca(raiz, re, por) {
   });
 }
 
-/* área: el panel del libro; libro: 'lom', 'ri', 'rd', 'cg' o 'aa'; conCasilla: false en las guías (ya hay una en la página del libro) */
+/* área: el panel del libro; libro: 'lom', 'ri', 'rd', 'cg', 'aa' o 'tm'; conCasilla: false en las guías (ya hay una en la página del libro) */
 export function resaltarDudosos(area, libro, conCasilla = true) {
   if (!window.EM_I18N || window.EM_I18N.modo !== 'es' || !area) return;
   lista().then(L => {

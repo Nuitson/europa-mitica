@@ -1,0 +1,437 @@
+{
+ "fuente": "«Magia Antigua» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "b-necromancia",
+   "n": "Necromancia cananea",
+   "pags": "30-32",
+   "pdf": 30,
+   "bloques": [
+    {
+     "h": "Necromancia Cananea"
+    },
+    {
+     "p": "Entonces la mujer dijo: ¿A quién debo traer ante ti? Y él dijo: “Tráeme a Samuel”."
+    },
+    {
+     "p": "— I Samuel 28:11"
+    },
+    {
+     "p": "En Canaán, un reino de la Tierra Santa bíblica, existía una tradición mágica de necromantes que podían convocar y hablar con los muertos. A finales del segundo milenio antes de Cristo Canaán fue conquistada por los israelitas. Durante un corto periodo de tiempo los necromantes continuaron trabajando en la ciudad de En-Dor hasta que fueron destruidos en una purga de profetas, sacerdotes y brujas llevada a cabo por el rey israelita Saúl."
+    },
+    {
+     "p": "Es de conocimiento común entre los eruditos de la Europa Mítica que tal tradición mágica existió, ya que en el Libro I de Samuel del Antiguo Testamento se menciona su existencia, aunque la tradición en sí misma no estaba relacionada con la Divinidad. A pesar de este tentador indicio, la Orden de Hermes tiene poco conocimiento útil de la antigua tradición y, en concreto, se ha perdido la ubicación exacta de la ciudad de En-Dor."
+    },
+    {
+     "p": "Algunos autores clásicos también escribieron sobre los cananeos y sus prácticas, y recientemente los cruzados que regresan de Tierra Santa hablan sobre ciudades en ruinas en el desierto levantino, lo que ha llevado a algunos magos a plantearse expediciones para buscar artefactos bíblicos y mágicos. Artefactos supuestamente cananeos, en forma de tablillas de arcilla con inscripciones, también han aparecido ocasionalmente en los mercados de Constantinopla y en otros lugares de la Europa mítica, aunque la autenticidad de estos es cuestionable."
+    },
+    {
+     "h": "Los secretos de los necromantes"
+    },
+    {
+     "p": "La Necromancia cananea, tal y como la practicaban Sofonías y sus colegas en la Canaán bíblica, está representada por la nueva Virtud Sobrenatural Mayor Necromancia cananea, y la correspondiente Habilidad Sobrenatural Necromancia cananea. Un personaje con el Don puede aprender esta Habilidad del fantasma de Sofonías usando las reglas para el aprendizaje de Habilidades Sobrenaturales (ArM5, página 166). Sin embargo, esto no resulta muy práctico para ningún mago, excepto para un aprendiz, ya que la penalización a la Calidad de la Fuente de enseñanza debido a las puntuaciones de Arte del estudiante a efectos prácticos vuelve imposible aprender la Virtud. Por lo tanto, un mago que desee revivir la Necromancia cananea necesitará integrar las habilidades de los necromantes cananeos en la teoría Hermética."
+    },
+    {
+     "h": "Virtud sobrenatural mayor: Necromancia cananea"
+    },
+    {
+     "p": "Los necromantes cananeos tienen habilidades especiales para hablar y convocar a los muertos. Un personaje con esta Virtud tiene una puntuación de 1 en la Habilidad Sobrenatural Necromancia cananea, que puede usar para replicar cualquier efecto de hechizos Herméticos de Corpus o Mentem relacionados con la comunicación, el control o la invocación de los muertos. Una tirada de estrés de Comunicación + Habilidad Necromancia cananea contra un Factor de Dificultad de (3 x la magnitud del efecto) indica que el personaje ha replicado con éxito el hechizo. Por ejemplo, si Sofonías intenta replicar Susurros desde el otro lado (InCo 15) (ArM5, página 200), debe hacer una tirada de estrés contra un Factor de Dificultad de 9. Los necromantes cananeos también pueden acceder al Alcance especial: Velo de la Muerte, que se detalla a continuación."
+    },
+    {
+     "c": "Necromancia Cananea:"
+    },
+    {
+     "c": "Comunicación + Habilidad Necromancia cananea + dado de estrés vs. Factor de Dificultad (3 x magnitud del efecto)"
+    },
+    {
+     "p": "A pesar de los comentarios bíblicos, la Necromancia cananea no es inherentemente divina ni infernal en su naturaleza. Está alineada con el reino mágico, aunque existe una variante infernal (ver Semilla de historia: El Sho’elim’ov, en el inserto). La habilidad Necromancia cananea puede mejorarse con el estudio, la práctica o la enseñanza."
+    },
+    {
+     "h": "Integración hermética"
+    },
+    {
+     "p": "Un mago puede trabajar en su laboratorio con un asistente que tenga la Virtud mayor Necromancia cananea (el fantasma de Sofonías o un personaje al que ella haya enseñado, por ejemplo), para integrar las prácticas Hermética y Cananea. Estudiando con un asistente necromante durante una estación el mago puede ganar una Aprehensión en el marco teórico de la Necromancia cananea y producir un Texto de Laboratorio de Aprehensión, como se describe en la Introducción."
+    },
+    {
+     "p": "Una vez que el mago ha ganado una Aprehensión en Necromancia cananea, puede intentar incorporar su Aprehensión, usando el Texto de Laboratorio de Aprehensión para inventar un efecto (hechizo u objeto) que trate con los muertos de alguna manera. A menudo, este será un efecto Hermético estándar, pero el Director de Juego puede especificar que se puede inventar un efecto particular no Hermético, que utilice el Alcance especial Velo de la Muerte. En cualquier caso, como se describe en la Introducción, esto le da al mago un número de Puntos de Avance igual a la magnitud del efecto inventado. Una vez que el mago acumule 45 Puntos de Avance (hay que recordar que cada efecto adicional requiere un Texto de Laboratorio de Aprehensión adicional),habrá integrado con éxito la Necromancia cananea y obtendrá la Virtud Hermética Menor Magia Cananea."
+    },
+    {
+     "c": "Integrar la Necromancia"
+    },
+    {
+     "f": "Cananea: Acumular 45 o más Puntos de Avance"
+    },
+    {
+     "p": "Hay que tener en cuenta que el personaje no adquirirá la Virtud Hermética hasta que la integración se complete; hasta entonces no dispondrá de la Conexión Arcana especial y solo podrá utilizar el Alcance especial Velo de la Muerte en aquellos hechizos que inventó usando Textos de Laboratorio de Aprehensión."
+    },
+    {
+     "c": "ASISTENTES DE LABORATORIO CANANEOS"
+    },
+    {
+     "p": "El mago necesita la asistencia de un necromante cananeo para ganar Aprehensión en la tradición antigua. Esto se debe a que la Necromancia cananea era una tradición oral y no hay textos escritos o artefactos en los que basar la investigación, aunque el papel puede desempeñarlo un estudiante moderno de Sofonías. Un necromante cananeo también puede ayudar al mago a inventar hechizos y objetos durante la fase de experimentación de la integración, cuando se acumulan los Puntos de Avance."
+    },
+    {
+     "p": "El mago recibirá un bono a su Total de Laboratorio igual a la Inteligencia + Puntuación en la Habilidad Necromancia cananea del necromante durante cualquier estación en la que el necromante proporcione asistencia para inventar efectos que exploten una Aprehensión. Esta ayuda es comparable a la de los asistentes herméticos que pueden ayudar en el laboratorio (ArM5, página 163) y sigue las mismas reglas, pero el necromante cananeo solo puede ayudar en los experimentos de laboratorio diseñados para integrar las prácticas Hermética y Cananea. Si el mago ha logrado aprender la Habilidad Sobrenatural Necromancia cananea y está produciendo por sí mismo los Textos de Laboratorio de Aprehensión, entonces no obtendrá ninguna bonificación por “ayudarse” a sí mismo, pero puede elegir entre usar su Teoría Mágica o su Puntuación en la Habilidad Necromancia cananea para calcular su Total de Laboratorio."
+    },
+    {
+     "caja": "Saúl, Samuel y la bruja",
+     "p": [
+      "El Libro I de Samuel en la Biblia cuenta la historia de Saúl el benjaminita, a quien el anciano profeta Samuel ungió como primer rey de Israel alrededor del año 1000 a.C. Desde su fortaleza en Gabaa, Saúl y su hijo Jonatón dirigieron con éxito a los israelitas en la batalla contra los reinos hostiles que los rodeaban, incluyendo a los amonitas (que fueron derrotados en Jabesh Galaad) y a los filisteos (a los que obligaron a retirarse en Micmas). Sin embargo, durante la guerra contra los filisteos, Saúl cometió un terrible pecado al construir un altar en el que hizo un sacrificio para averiguar la voluntad de Dios; fue un pecado porque tal sacrificio solo podía practicarlo un sacerdote, como Samuel. Además de apropiarse de las atribuciones del sacerdote, Saúl también desobedeció directamente la voluntad de Dios -como le fue comunicado por Samuel- al dividir las mejores ovejas y bueyes de la ciudad derrotada de Amalec entre sus soldados, en lugar de destruirlos, y al no ejecutar al rey derrotado de los amalecitas, Agag.",
+      "La lucha por el poder entre Saúl y Samuel -entre rey y profeta- llevó a Samuel a preparar un posible rey sustituto, David, que por voluntad de Dios derrotó al campeón filisteo Goliat. Celoso y asustado por la amenaza que David representaba, Saúl planeó matarlo, sin éxito. Samuel murió entonces y David huyó al desierto mientras Saúl purgaba el sacerdocio israelita, eliminando en el proceso a los necromantes cananeos y otras tradiciones mágicas. David, mientras tanto, se alió con los filisteos y finalmente regresó a Israel con el ejército de estos. Mientras observaba la hueste filistea acampada en Sunem, Saúl temía un desastre militar y por ello intentó descubrir la voluntad de Dios. Sin recibir ninguna visión, viajó entonces a la ciudad de En-Dor, donde vivía la última necromante que escapó de sus purgas. El nombre de esta bruja era Sofonías y, a pesar de desconfiar de Saúl, convocó al espíritu de Samuel, al que Saúl suplicó ayuda. El fantasma de Samuel rechazó a Saúl; dijo que Dios le había abandonado , y que él y su dinastía se extinguirían al día siguiente. Y tal y como el fantasma predijo,al día siguiente los israelitas fueron derrotados, los tres hijos de Saúl murieron en la batalla y Saúl se suicidó después de ser gravemente herido por los arqueros filisteos."
+     ]
+    },
+    {
+     "caja": "Nuevo Alcance: Velo de la Muerte",
+     "p": [
+      "Los hechizos lanzados con este Alcance pueden afectar a cualquier humano mortal fallecido. La distancia entre el lanzador y cualquier resto físico del objetivo es irrelevante, pero el lanzador debe estar aún conectado al objetivo de alguna manera, lo cual se puede lograr con magia de Intellego apropiada con este Alcance, o poseyendo una Conexión Arcana con el objetivo. Los restos físicos son Conexiones Arcanas válidas y la Virtud hermética menor Magia Cananea (que el lanzador ya poseerá en condiciones normales) también proporciona suficiente información para poder usar los hechizos correspondientes. A efectos de las magnitudes de los hechizos, este Alcance es equivalente a Visual."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-hechizos",
+   "n": "Magia Cananea y sus guías",
+   "pags": "32-34",
+   "pdf": 32,
+   "bloques": [
+    {
+     "h": "Virtud Hermética Menor: Magia Cananea"
+    },
+    {
+     "p": "Un mago con esta Virtud tiene una especial comprensión de los muertos, basada en las arcaicas técnicas de los necromantes cananeos. Esta comprensión proviene del hecho de que el mago pasa a estar a medias en el mundo de los vivos y a medias en el mundo de los muertos. Esta transformación es permanente e irreversible."
+    },
+    {
+     "l": [
+      "El primer beneficio es que el mago puede acceder al Alcance especial Velo de la Muerte. Puede usar este Alcance para afectar a cualquier muerto (ver inserto).",
+      "El segundo beneficio es que el mago se convierte en una Conexión Arcana permanente con los muertos. Esto significa que siempre está conectado con todos los muertos, y por lo tanto siempre puede dirigirse a ellos mediante la magia (ver Guías de la Magia Cananea, a continuación).",
+      "El tercer beneficio es que el mago puede aprovechar esta Conexión Arcana para obtener un bono multiplicador de Penetración +4, como cualquier otra Conexión Arcana permanente (ArM5, página 135), al lanzar hechizos sobre los muertos. El valor del bono de Penetración puede incrementarse con Conexiones afines, como es normal. También hay riesgos inherentes a la Magia Cananea:",
+      "Los muertos siempre son conscientes de la presencia del mago. A efectos prácticos, esto significa que un fantasma u otro espíritu de una persona muerta se acerca a menos de 10 kilómetros, y más tarde puede identificar con precisión la ubicación del mago con una tirada simple de Percepción contra un Factor de Dificultad de 6.",
+      "Los muertos también tienen una Conexión Arcana permanente con el mago, que pueden aprovechar para obtener un bono multiplicador de Penetración +4 cuando atacan mágicamente al mago. Dado que un fantasma necesita tener una puntuación en la Habilidad de Penetración para aprovechar el bono, esto no suele ser un problema para el mago."
+     ]
+    },
+    {
+     "h": "Nuevos hechizos"
+    },
+    {
+     "p": "A continuación se enumeran algunos hechizos que usan el Alcance Velo de la Muerte. Estos hechizos son, con la aprobación del Director de Juego, efectos apropiados para que un mago los invente durante el proceso de integración de la magia Cananea con la teoría Hermética."
+    },
+    {
+     "c": "Búsqueda de Anat en el Abismo de Miry"
+    },
+    {
+     "p": "InMe 20 A: Velo, D: Diámetro, O: Ind Este hechizo localiza una persona específica en el mundo de los muertos. Si no se logra localizar a una persona, entonces está viva o fuera del alcance del hechizo. La única razón por la que una persona muerta estaría normalmente más allá del alcance del hechizo es porque está en el Cielo. Una vez localizado, el mago puede lanzar otros hechizos sobre el objetivo, siempre y cuando este hechizo esté activo."
+    },
+    {
+     "p": "(Base 4, +3 Velo, +1 Diámetro)"
+    },
+    {
+     "c": "El Ob de Mot"
+    },
+    {
+     "p": "CrMe 25 A: Velo, D: Conc, O: Grupo Este hechizo permite a quienes estén a cerca del lanzador hablar con una persona específica en el mundo de los muertos; a ellos les parecerá que el lanzador está hablando con la voz de la persona muerta. A efectos prácticos el lanzador actúa como un contenedor o recipiente temporal para el espíritu del muerto; la pifia de este hechizo puede hacer que el lanzador sea poseído por un espíritu malévolo."
+    },
+    {
+     "p": "El lanzador debe tener una conexión arcana con el objetivo, o ser capaz de sentirlo, y el objetivo debe estar en el mundo de los muertos, es decir, ni vivo ni en el cielo. La persona muerta no está obligada a hablar ni a hacerlo con veracidad. El lanzador es consciente de la conversación, pero no puede participar sin hacer una tirada de Inteligencia + Concentración contra un Factor de Dificultad de 12."
+    },
+    {
+     "p": "(Base 3, +3 Velo, +1 Concentración, +2 Grupo)"
+    },
+    {
+     "c": "El Rostro de Mot"
+    },
+    {
+     "p": "ReMe 35 A: Velo, D: Conc, O: Ind, Ritual Este hechizo invoca al fantasma de una persona específica del mundo de los muertos. El lanzador debe tener una conexión arcana con el objetivo, o ser capaz de sentirlo, y el objetivo debe estar en el mundo de los muertos, es decir, ni vivo ni en el cielo."
+    },
+    {
+     "p": "(Base 15, +3 Velo, +1 Concentración)"
+    },
+    {
+     "caja": "El problema de Samuel",
+     "p": [
+      "Sofonías pudo invocar el espíritu de Samuel que, siendo un profeta de Dios, debería haber estado en el Cielo y por lo tanto fuera del alcance de la Necromancia cananea, lo que en un principio parece indicación de que Sofonías rompió el Límite de lo Divino. De hecho, Samuel no estaba en el Cielo. Su espíritu, junto con el de todos los santos del Antiguo Testamento, inicialmente habitaba bajo la tierra del paraíso. No fue hasta después de la crucifixión de Jesucristo que el Cielo se hizo accesible al hombre, permitiendo a Samuel, y a los otros profetas, entrar."
+     ]
+    },
+    {
+     "h": "Nuevos objetos"
+    },
+    {
+     "p": "A continuación se enumeran algunos objetos que utilizan el Alcance Velo de la Muerte. Los objetos son también efectos apropiados para que un mago los invente, con la aprobación del Director de Juego, durante el proceso de integración de la magia cananea con la teoría Hermética."
+    },
+    {
+     "c": "El Brasero de Sofonías"
+    },
+    {
+     "p": "InMe 15 Pen +0, 1/día A: Velo, D: Mom, O: Ind Este brasero es un plato de cobre de quince centímetros de diámetro. El color del humo del brasero determina si un individuo está muerto. Para usar el brasero hay que encenderlo y, cuando el humo blanco suba en espiral desde el plato, pronunciar el nombre del objetivo. Si el individuo está muerto, el humo cambia, volviéndose acre y de color púrpura. El brasero puede usarse una vez al día."
+    },
+    {
+     "p": "(Efecto: Base 4, +3 Velo)"
+    },
+    {
+     "c": "La Mano de Mot"
+    },
+    {
+     "p": "ReMe 37 Pen +20, 3/día A: Velo, D: Diámetro, O: Ind Este objeto es una marioneta esquelética de 30 centímetros de altura. Manipulando la marioneta el usuario puede dirigir las acciones del fantasma más cercano. Como este efecto tiene Alcance Velo de la Muerte siempre hay un fantasma en el alcance, aunque por supuesto, pueden darse consecuencias imprevistas si el fantasma manipulado no está a la vista del usuario. El efecto solo puede penetrar en un Poder de 19, por lo que los fantasmas más poderosos no se ven afectados."
+    },
+    {
+     "p": "Los movimientos generales del fantasma (detenerse, moverse a la izquierda, etc.) se controlan sin tirar. Debe hacerse una tirada de estrés de Destreza + Profesión Titiritero contra un Factor de Dificultad de 9 para dirigir los movimientos del fantasma con más precisión (para atravesar una puerta o subir unas escaleras, por ejemplo). Para intentar movimientos muy precisos (escribir o luchar, por ejemplo) se debe realizar una tirada de estrés de Destreza + Profesión Titiritero contra un Factor de Dificultad de 12."
+    },
+    {
+     "p": "(Efecto: Base 5, +3 Velo, +1 Diámetro; Modificaciones: +10 Penetración, +2 3/día)"
+    },
+    {
+     "h": "Guías para la Magia Cananea"
+    },
+    {
+     "c": "¿Quién Está Muerto?"
+    },
+    {
+     "p": "La Virtud menor Magia Cananea proporciona una Conexión Arcana con los muertos, y el Alcance Velo de la Muerte permite a un mago interactuar con cualquiera de los muertos que pueda sentir. En este caso, “los muertos” incluye cualquier hombre, mujer o niño mortal que haya fallecido pero que aún no haya entrado en el Cielo. Esto incluye a los mortales que residen en el Infierno o el Purgatorio, los que mueren mientras estén en un Reino Mágico o Feérico, y los fantasmas, incluyendo los fantasmas vivientes (ver The Mysteries Revised Edition, páginas 70-74) y los fantasmas Infernales (ver Realms of Power: The Infernal, página 36)."
+    },
+    {
+     "p": "Los magos en Crepúsculo Final, que se han convertido en seres feéricos, o que se han convertido en criaturas mágicas no están muertos. Los seres feéricos muertos o vivos, ángeles, demonios, o criaturas sobrenaturales tampoco son accesibles para la Necromancia cananea; un mago con Necromancia cananea tampoco puede interactuar con animales muertos. Sin embargo, una vez que se conoce la Virtud Hermética Menor Magia Cananea, basta un Avance Menor para crear, a través de la investigación original (ver Las Casas de Hermes: Castas, página 29), un equivalente que permita la interacción con animales muertos."
+    },
+    {
+     "p": "Las personas que están en el Cielo no pueden verse afectadas, debido al Límite de lo Divino. Sin embargo, las que han recibido un rito de entierro divino -un entierro convencional cristiano, judío o islámico, por ejemplo- pueden seguir siendo afectadaos, si no han entrado en el Cielo, pero en este caso si el lanzador obtiene una pifia doblará el número de dados de pifia. La inmunidad a la necromancia otorgada por la extrema unción (ver Realms of Power: The Divine, página 75) es solo un defecto de la teoría Hermética, que se corrige con la integración de la Necromancia cananea."
+    },
+    {
+     "c": "Hablar con Los Muertos"
+    },
+    {
+     "p": "Es ciertamente posible, y de hecho probable, que un mago use Necromancia cananea para hablar con los muertos fallecidos hace mucho tiempo. Sin embargo, el mago pronto descubrirá que comunicarse con los muertos no es algo trivial. Aunque hay simples hechizos de Intellego Mentem que eliminan las barreras del idioma, muchos conceptos (naciones, teorías de la magia y la naturaleza, nociones de la vida después de la muerte, etc.) resultarán mutuamente ininteligibles para el mago y su contertulio del pasado. Y aunque el mago logre hacerse entender, los muertos de tiempos antiguos tienen pocas razones para cooperar con los vivos, y muy posiblemente estarán disgustados por la perturbación. Además, es más probable que los muertos que fallecieron hace mucho tiempo no estén accesibles para el mago, ya que muchos han dejado el Purgatorio para ir al Cielo."
+    },
+    {
+     "p": "Sin duda,el mago también querrá preguntar a los muertos sobre la naturaleza de la vida después de la muerte en la que se encuentran, pero encontrará que tales preguntas no tienen respuesta. Por ejemplo, algunas autoridades sostienen que Arcadia es el mundo de los muertos, y la magia cananea no ofrece ninguna prueba para apoyar o refutar esto, aunque los mortales que mueren mientras visitan el reino feérico siguen siendo accesibles para un necromante cananeo. En cualquier caso, es imposible transmitir ninguna información sobre el mundo de los muertos, aparte de quién está en él. Posiblemente, esto es resultado de un error en la Necromancia cananea o en la teoría Hermética."
+    },
+    {
+     "c": "La Necromancia y lo Infernal"
+    },
+    {
+     "p": "La necromancia cananea, y de hecho cualquier tipo de necromancia, puede atraer la atención de lo Infernal. Si un personaje pifia cuando intenta invocar o hablar con los muertos, un resultado probable es que un espíritu malévolo finja ser el objetivo original. Por lo general, este espíritu será alguno de los muchos demonios menores con Poder 10 (Mentem), pero también se podría atraer a un demonio más poderoso ; en cualquier caso el demonio es a menudo un fantasma Infernal (ver Realms of Power: The Infernal, página 36). El demonio normalmente juega su papel con la mayor credibilidad que puede y durante todo el tiempo que le sea posible, al tiempo que tratará de corromper sutilmente cualquier información proporcionada. La magia hermética es incapaz de penetrar el engaño del demonio, pero el demonio puede cometer errores que revelen que no es quien dice ser."
+    }
+   ]
+  },
+  {
+   "id": "b-muertos",
+   "n": "Buscar a los muertos",
+   "pags": "34-39",
+   "pdf": 34,
+   "bloques": [
+    {
+     "h": "Buscar a los muertos"
+    },
+    {
+     "p": "Para revivir las tradiciones de la necromancia cananea el mago buscador deberá localizar y luego viajar a la ciudad en ruinas de En-Dor. Una vez allí, el mago tendrá que descubrir una regio escondida habitada por el fantasma de la última necromante, Sofonías, y convencerla de que le enseñe Necromancia cananea o proporcione Aprehensión en sus prácticas."
+    },
+    {
+     "h": "Encontrar En-Dor"
+    },
+    {
+     "p": "En-Dor se encuentra en la cara norte del monte Hermón, unos pocos kilómetros al suroeste de la ciudad de Tiberíades, que a su vez está situada a orillas del lago Tiberíades (o mar de Galilea). La ubicación aproximada de En-Dor es relativamente conocida y durante el siglo XII se hicieron muchas peregrinaciones a varios sitios que se decía que eran En-Dor. Los peregrinos cristianos viajan con menos frecuencia a estos sitios hoy en día, ya que la zona está bajo control musulmán, y un gran grupo de exploradores armados ciertamente llamaría la atención. Sin embargo, la población local, tal vez de la ciudad de Tiberíades, puede ser fácilmente persuadida para que guíe a los interesados a los antiguos sitios de peregrinación."
+    },
+    {
+     "p": "Desafortunadamente, es muy difícil discernir cuál de los sitios de peregrinación del siglo XII, si es que hay alguno, es la verdadera ubicación de En-Dor. Para buscar entre los diversos lugares posibles y encontrar la auténtica ubicación de En-Dor se necesita una estación. Un mago ingenioso puede usar la magia como ayuda en la búsqueda, pero esto no es una tarea intrínsecamente mágica y ciertamente podría ser llevada a cabo por un compañero o equipo de grogs con la habilidad adecuada. De hecho, no es necesario que un personaje esté presente en el lugar para buscar En-Dor; por ejemplo, un mago podría escudriñar mapas y documentos en su laboratorio. Sin embargo,el hecho de estar presente en la región facilita la búsqueda."
+    },
+    {
+     "p": "Una tirada exitosa de Inteligencia + Conocimiento de Área Canaán, contra un Factor de Dificultad de 18 (o un Factor de Dificultad de 21 si el buscador no está presente en la zona), indica que el buscador localiza la verdadera ubicación de En-Dor durante la estación. Aunque se trata de una tirada de estrés, una pifia no tiene ninguna consecuencia a menos que el buscador no esté en la región, en cuyo caso creerá erróneamente que ha encontrado el sitio correcto; el error se revelará con una visita a la supuesta ubicación. Cualquier habilidad similar -Conocimiento de Área Galilea o Conocimiento de Área Levante, por ejemplo- puede sustituir a la anterior con la aprobación del Director de Juego."
+    },
+    {
+     "p": "Si son varios personajes los que buscan juntos, usa la Característica y Puntuaciones de habilidad del líder del equipo para la tirada, pero añade una bonificación igual al número de miembros del equipo con una puntuación de Conocimiento de Área Levante a menos de 5 de la puntuación del líder del equipo, hasta un máximo igual a la Puntuación de habilidad de Liderazgo del líder."
+    },
+    {
+     "f": "Para encontrar EN-Dor: Int + Conocimiento de Área Canaán + dado de estrés vs. Factor de Dificultad 18 (o 21 si no está en la región)"
+    },
+    {
+     "f": "Bono de Grupo: Número de miembros del equipo con una Puntuación en Conocimiento de Área Canaán a menos de 5 de la del líder, con un bono máximo igual a la Puntuación de habilidad de Liderazgo del líder."
+    },
+    {
+     "p": "Si varios grupos competidores logran descubrir el emplazamiento de En-Dor durante la misma estación, el grupo cuya tirada total sea la mayor encuentra primero En-Dor. Sin embargo, como la zona en cuestión es relativamente pequeña, su descubrimiento no puede mantenerse en secreto más allá de unos pocos días, ni siquiera ante los competidores presentes en la región que no han tenido éxito, a menos que se tomen precauciones extraordinarias."
+    },
+    {
+     "c": "Libros"
+    },
+    {
+     "p": "Como la búsqueda de En-Dor es bastante difícil, un personaje sensato tratará de mejorar su conocimiento de Canaán antes de embarcarse seriamente en la búsqueda. Aunque Canaán no ha existido como entidad política durante algunos milenios, el Conocimiento de Área Canaán es una Habilidad General de Conocimiento de Área que puede mejorarse a través del estudio o la práctica (ArM5, página 244)."
+    },
+    {
+     "caja": "Semilla de historia: Los Caballeros Teutónicos",
+     "p": [
+      "La orden religiosa militar de los Caballeros Teutónicos se fundó en 1190 durante el asedio de Acre, que es donde su hospital está hoy en día. Los Caballeros Teutónicos llevan un hábito blanco blasonado con una cruz negra. En 1220 el número total de caballeros es de unos 300. La mayoría, incluyendo al actual Gran Maestre Hermann von Salza, tienen su base en Acre, aunque un número significativo vive en Burzenland, Transilvania, que controlan desde 1211. Von Salza viaja mucho por toda la Europa Mítica, a menudo como parte del séquito del Emperador del Sacro Imperio Romano Germánico Federico II, y -si tu saga sigue la línea histórica- los Caballeros Teutónicos son expulsados de Burzenland en 1225, pero inmediatamente se les da un hogar en Prusia donde, en 1226, Federico II concede a la orden poderes muy amplios para actuar en su nombre. A mediados de la década de 1230 los caballeros controlan de forma efectiva toda Prusia, un estatus que es entonces reconocido formalmente por el Papa. Una orden relacionada, los Hermanos Livonios de la Espada, opera en el Báltico y -de nuevo, si tu saga sigue la línea histórica- se fusionarán con los Caballeros Teutónicos en 1237, lo que pone a Estonia y otras regiones bálticas también bajo el control de estos últimos.",
+      "Los Caballeros Teutónicos buscan la ubicación de En-Dor. Como todas las órdenes militares, en última instancia su objetivo es completar la recaptura de Tierra Santa, y creen que los poderes de los necromantes cananeos pueden usarse para alcanzar este objetivo. Los caballeros aún no han descubierto En-Dor, y no revelarán cómo han tenido conocimiento de la Necromancia cananea ni por qué están dedicando recursos a la búsqueda de la antigua ciudad. Los Maestres de los Caballeros Teutónicos son conscientes de la existencia de la Orden de Hermes y, aunque aparentemente sospechan de la magia, han tenido tratos con la Casa Tremere en Transilvania. Los caballeros pueden (a sabiendas o no) estar actuando como apoderados de la Casa Tremere en este asunto. Los caballeros podrían ser convencidos de cooperar con un mago que busca En-Dor, pero también es posible que intenten eliminar a los buscadores rivales. Los Caballeros Teutónicos que buscan En-Dor están dirigidos por los hermanos Konrad y Adolph, y un talentoso escriba llamado Otto."
+     ]
+    },
+    {
+     "p": "Para estudiar esta Habilidad se considera tanto la Biblia como la Mishna (una obra judía) sendos tractati de Calidad de 5. Estos libros están fácilmente disponibles, aunque hay que buscar un rabino, raro en algunas partes de la Europa Mítica, para obtener un ejemplar de la Mishna."
+    },
+    {
+     "p": "Entre los libros clásicos sobre Conocimiento de Área Canaán se incluyen: Historia Fenicia de Philo Byblius, una summa de Calidad 10 y nivel 5; La Diosa Siria atribuida a Lucian de Samotracia, una summa de Calidad 11 y nivel 6; y Praeparatio evangelica de Eusebio, un tractatus de Calidad 7. La localización y el acceso a las versiones completas de estos textos pueden convertirse en aventuras significativas en sí mismas. Es probable que los manuscritos originales se hayan perdido, pero las copias, que pueden haber sido traducidas varias veces al árabe, al griego, al hebreo o al latín, se encuentran en las bibliotecas clericales de Constantinopla y Roma, y en la Universidad de París. Las traducciones inexactas o incompletas tienen calidades menores."
+    },
+    {
+     "c": "Las Tablillas de Arcilla"
+    },
+    {
+     "p": "A mediados del siglo XII, en Jerusalén, cuando se demolieron varios edificios para dar paso a una ampliación de la Iglesia del Santo Sepulcro por parte de los cruzados, se descubrió un conjunto de tablillas de arcilla cuidadosamente conservadas. Desde entonces, las tablillas han sido repartidas y ahora están esparcidas por toda la Europa Mítica."
+    },
+    {
+     "p": "En las tablillas está inscrito un texto en un antiguo sistema de escritura. Se ha perdido el conocimiento de este sistema de escritura, pero un personaje que adquiera una o más tablillas puede intentar descifrarlas, si sabe leer el hebreo; las tablillas están escritas en una forma arcaica de ese idioma. Invirtiendo una estación de trabajo de decodificación podrá hacer una tirada de Inteligencia + hebreo contra un Factor de Dificultad de 18. Si el personaje tiene éxito determina que las tablillas forman una lista de las ciudades del antiguo reino de Canaán. Originalmente había 42 tablillas que formaban siete secuencias, cada una de seis tablillas de longitud. Cada secuencia de tablillas puede estudiarse como si fuera una summa de la Calidad 15 y nivel 10 de la Habilidad Conocimiento de Área Canaán, siempre que sea por un personaje que haya descifrado las tablillas y que hable con fluidez el hebreo (Puntuación de habilidad 4 o superior). Si faltan algunas tablillas en una secuencia, la Calidad de la Fuente se reduce en 3 por cada tablilla que falte; es decir, una secuencia debe tener una longitud mínima de dos tablillas para que tenga algún valor para su estudio."
+    },
+    {
+     "p": "La mayoría de las tablillas están en manos de coleccionistas de las casas comerciales venecianas, genovesas y florentinas, que no saben leerlas. Los Caballeros Teutónicos tienen la mayor colección -una secuencia completa de seis tablillas y tres tablillas de otras secuencias- y uno de sus escribanos de Acre ha conseguido descifrarlas. Recientemente, unos Boinas Rojas que trabajan para la Biblioteca Hermética de Durenmar compraron varias tablillas en Constantinopla a un comerciante, y es posible que otras tablillas se hayan perdido o destruido."
+    },
+    {
+     "p": "Cada tablilla forma una conexión arcana con las otras cinco tablillas de la misma secuencia, y así una vez que una tablilla ha sido encontrada las otras pueden ser encontradas usando un hechizo de Intellego Terram. Sin embargo, las tablillas no forman conexiones arcanas con la ciudad de En-Dor; han pasado más de 2.000 años desde que las tablillas estuvieron allí."
+    },
+    {
+     "caja": "Tiberíades",
+     "p": [
+      "Nombrada en honor a un emperador romano, la ciudad de Tiberíades está construida a orillas del lago Tiberíades (que también se conoce como el mar de Galilea), y se cree que fue el lugar de muchos de los milagros de Cristo. La región es reclamada por el rey de Jerusalén, que actualmente tiene su sede en Acre. Tiberíades fue la capital de los cruzados del principado de Galilea. Sin embargo, después de que Saladino derrotara a los cruzados en 1187 en Hattin (que está justo al oeste de Tiberíades), la mayor parte de Galilea, incluyendo En-Dor, quedó bajo control musulmán. Una gran congregación de cristianos ortodoxos todavía rinde culto en Tiberíades, sin fricciones significativas con sus señores musulmanes.",
+      "Tiberíades es también un centro espiritual para la comunidad judía. Rabí Iehudá HaNasi editó la forma final de la Mishná allí en el siglo II; recientemente el sabio judío Maimónides, que escribió la Mishné Torá (una codificación reductora de la ley judía) y muchos otros libros de filosofía y medicina, fue enterrado en una tumba cercana al centro de Tiberíades después de su muerte en 1204. Muchos eruditos judíos influyentes estudian en las escuelas rabínicas de Tiberíades."
+     ]
+    },
+    {
+     "caja": "Semilla de historia: El Sho’elim’ov",
+     "p": [
+      "Algunos miembros solitarios de la comunidad judía practican todavía una forma de Necromancia cananea, corrompida por lo Infernal y apropiada por los israelitas que conquistaron Canaán, conocida como el Sho’elim’ov (detallado en Realms of Power: The Infernal, página 119). Sus prácticas han variado considerablemente a lo largo de los milenios y no tienen ningún conocimiento útil de sus precursores cananeos, pero sienten curiosidad por los magos que buscan información sobre En-Dor dentro de la comunidad judía. Si los Sho’elim’ov descubren a los buscadores de Necromancia cananea, pueden decidir vigilar o interferir en la búsqueda."
+     ]
+    },
+    {
+     "c": "Conexiones de Piedra"
+    },
+    {
+     "p": "InTe 20 A: Con. Arcana, D: Mom, O: Ind El lanzador sostiene un pedazo de piedra en sus manos y recibe una breve imagen mental del entorno del objeto con el que esta piedra tiene una Conexión Arcana. Este hechizo podría usarse para encontrar la estatua de la que proviene un fragmento, o la cantera de la que fueron cincelados los bloques de un castillo. Si la piedra es una Conexión Arcana con varias cosas, entonces ofrecerá una imagen de la Conexión Arcana más reciente, o la más cercana."
+    },
+    {
+     "p": "(Base 4, + 4 Conexión Arcana)"
+    },
+    {
+     "caja": "Semillas de historias: Las tablillas de Arcilla",
+     "p": [
+      "Las tablillas de arcilla inscritas son un buen artefacto que los Directores de Juego pueden usar para introducir la antigua tradición de Necromancia cananea a los personajes. Algunas historias posibles son:",
+      "• Un comerciante que trata con la Alianza ha adquirido una tablilla de un coleccionista en Italia y, conociendo los intereses esotéricos de los magos, les ofrece la tablilla, para su venta",
+      "• Los Boinas Rojas, que llevan las tablillas recién compradas de Constantinopla a Durenmar, se detienen por la noche en la Alianza, pero finalmente no llegan a Durenmar. Un Quaesitor visita más tarde la Alianza buscando a los Boinas Rojas y, después de ser convencido de la inocencia de la Alianza en su desaparición, solicita su ayuda para continuar la búsqueda.",
+      "• Varias tablillas han sido compradas por un falsificador de reliquias veneciano que, aunque no sabe leer las tablillas, ha hecho varios duplicados. Un grupo de monjes cistercienses corruptos venden las falsificaciones para él en ferias; las tablillas no tienen ningún valor, pero al interrogar a los monjes se puede encontrar al falsificador de reliquias y las tablillas originales."
+     ]
+    },
+    {
+     "h": "En En-Dor"
+    },
+    {
+     "p": "Una vez que En-Dor ha sido localizada, un mago debe encontrar el camino hacia la regio mágica del lugar. La regio consta de dos niveles."
+    },
+    {
+     "c": "Nivel Uno de la Regio de En-Dor"
+    },
+    {
+     "p": "El primer nivel de la regio en En-Dor es accesible para cualquiera que pueda avistar este nivel (ArM5, página 276). Tiene un aura mágica de 2, pero está inundado por un aura divina de 4 generada por la veneración de los peregrinos cristianos que llegaron al sitio el siglo pasado."
+    },
+    {
+     "p": "Este nivel de la regio parece estar deshabitado, y solo quedan algunas estructuras parciales de piedra de origen romano. De hecho, hay un solo habitante en esta regio: un anciano peregrino llamado Roland de Toulouse. Observará a los intrusos de la regio desde su escondite en las ruinas de piedra y, si los intrusos no son claramente hostiles, se acercará y los saludará."
+    },
+    {
+     "p": "Roldán es amable y responderá a las preguntas sobre su pasado y el lugar lo mejor que pueda. Roland es un primo lejano del Conde de Toulouse: dejó Francia de joven, en 1170, en peregrinación a Jerusalén. Una observación cercana revela que culminó este viaje con éxito, ya que lleva el tatuaje de una cruz en la parte interna de su muñeca, que indica una peregrinación a Jerusalén. Después de un año más o menos, Roldán dejó Jerusalén y viajó a otros lugares sagrados, llegando al mar de Galilea a principios de 1185 y a En-Dor más tarde, ese mismo año, donde ha permanecido desde entonces. Reza tres veces al día y se sostiene con la oración y el agua de un arroyo que fluye a través de En-Dor. Roland cree que ha estado en En-Dor durante unos años, aunque no está muy seguro. En otros tiempos los peregrinos venían de visita con bastante frecuencia, pero su número ha disminuido hasta que recientemente se ha detenido por completo."
+    },
+    {
+     "p": "La inspección del arroyo del que bebe Roland indica que es mágico. Beber del arroyo diariamente provee sustento y actúa como un Ritual de Longevidad +5 (ArM5, página 160); pero este efecto solo es efectivo mientras se está dentro de la regio. Un personaje que beba del arroyo debe hacer inmediatamente una tirada de Envejecimiento (ArM5, página 215) cuando deje la regio, aunque sea menor de 35 años. Un mago con un laboratorio hermético puede extraer dos peones de vis Aquam de las aguas del arroyo cada estación, pero la vis resultante está contaminada con la Divinidad (ArM5, página 277). El arroyo sale de una cueva, situada en la ladera del Hermón, que domina la ciudad en ruinas. Roland puede mencionar que una anciana judía que vive en la cueva a veces se aventura a hablar con él. Sin embargo, sus conversaciones no tienen mucho éxito, ya que el hebreo de Roland es pobre y la mujer no parece hablar ningún otro idioma. Roland ha estado en la cueva, pero no ha encontrado a nadie dentro."
+    },
+    {
+     "p": "La cueva es, de hecho, la entrada al siguiente nivel de la regio."
+    },
+    {
+     "c": "Nivel Dos de la Regio de En-Dor"
+    },
+    {
+     "p": "El segundo nivel de la regio de En-Dor tiene un aura mágica de 5. A esta regio solo se puede entrar a través de la cueva del primer nivel, algo que puede hacer cualquiera que pueda ver a través del límite de la regio. Para un personaje que no pueda encontrar el camino al segundo nivel de la regio, la cueva parece tener solo una apertura, que lleva de vuelta al primer nivel de la regio."
+    },
+    {
+     "p": "En el segundo nivel de la regio, la cueva tiene una segunda salida, que da acceso al pie de un pequeño valle. El valle tiene varios cientos de metros de anchura y casi un kilómetro y medio de longitud. En la cabecera del valle fluye un manantial de la boca de una cara de piedra tallada en la pared del valle, cuyas aguas rompen en un estanque poco profundo, de unos tres metros de diámetro, que está embaldosado en piedra. Desde el estanque, un arroyo fluye por el valle y entra en la boca de la cueva. Este arroyo tiene las mismas propiedades que el arroyo del primer nivel de la regio, ya que es, por supuesto, el mismo arroyo. Un personaje que intente abandonar el valle, excepto pasando por la cueva, se encuentra de nuevo en el valle."
+    },
+    {
+     "p": "El suelo del valle está seco y vacío, excepto por algunas docenas de edificios de piedra, cada uno del tamaño de una pequeña casa o un laboratorio hermético. Todos los edificios están construidos de manera similar, con un suelo de piedra y un techo soportado por columnas, pero sin paredes ni puertas. Los edificios son prerromanos y recuerdan a la arquitectura griega. Todos los edificios están enteros y en buen estado, y cada uno contiene una o más losas de piedra sobre las que yacen restos óseos: En-Dor es una ciudad de muertos. En total, hay unos 100 esqueletos, algunos de los cuales están adornados con joyas de oro y plata, fragmentos de ropa en descomposición y mortajas funerarias, o armas de bronce simples."
+    },
+    {
+     "c": "Los Fantasmas de En-Dor"
+    },
+    {
+     "p": "No hay habitantes vivos en el segundo nivel de la regio de En-Dor, pero una docena de fantasmas acechan los edificios del valle. Estos son los fantasmas de los necromantes cananeos que fueron asesinados en las purgas del rey Saúl, junto con el fantasma de la última necromante, Sofonías, la bruja de En-Dor. Los fantasmas suelen aparecer por la noche, cuando se reúnen alrededor del estanque que hay en la cabecera del valle, y Sofonías actúa como su líder. Ella tiene un poder mágico de 25 (Mentem) y es consciente de que es un fantasma y aun así es capaz de afectar al mundo de los vivos. Los otros fantasmas son mucho más débiles, con un poder mágico de 10 (Mentem), y ya no son verdaderamente conscientes."
+    },
+    {
+     "caja": "Sofonías",
+     "p": [
+      "Poder Mágico: 25 (Mentem)",
+      "Características: Int +2, Per +1, Pre +1, Com +2, Fue -1, Vit 0, Des 0, Rap 0 Tamaño: 0 (incorpórea)",
+      "Edad: n/a (50)",
+      "Decrepitud: Ya está muerta",
+      "Puntuación de confianza: 1 (3) Virtudes y defectos: Sabia, Necromancia cananea, Famosa, Pedagoga; Enemigos (israelitas); Propósito elevado, Nocturna",
+      "Rasgos de personalidad: Protectora",
+      "+3, Amable +1 Reputación: Necromante 6 (Eclesiástico, Hermético)",
+      "Combate:",
+      "Pelea (cuchillo): Ini +2, Ataq +3, Def +2, Daño +1* * Cuando se manifiesta físicamente.",
+      "Cuando Sofonías es incorpórea no puede dañar a otros o ser dañada en combate.",
+      "Aguante: +2 Niveles de fatiga: n/a cuando es incorpórea. OK, 0, -1, -3, -5, Inconsciente, cuando se manifiesta.",
+      "Penalizaciones por heridas: n/a cuando es incorpórea. -1 (1-5), -3 (6-10), -5 (11-15), Incapacitada (16-20), cuando se manifiesta.",
+      "Habilidades: Conocimiento de Área Canaan 5 (sitios antiguos), Artes Liberales 3 (cuneiforme), Atención 3 (En-Dor), Regatear 5 (fantasmas), Pelea 1 (cuchillo), Necromancia cananea 5 (invocación), Concentración 5 ( necromancia), Hebreo 5 (dialecto cananeo), Liderazgo 4 (fantasmas), Conocimiento Mágico 4 (tradiciones antiguas), Penetración 3 (órdenes), Supervivencia 2 (desierto), Enseñar 4 (necromantes)",
+      "Poderes:",
+      "Necromante cananea muerta, 0 puntos, constante, Mentem: Sofonías es consciente de que es un fantasma y cuando es incorpórea puede volverse invisible a voluntad, atravesar paredes e ignorar los ataques físicos, las Penalizaciones de Heridas y Fatiga. También tiene una Conexión Arcana permanente con los muertos que puede aprovechar como un multiplicador de Penetración +4, como cualquier otra Conexión Arcana permanente (ArM5, página 135), al interactuar con los muertos. Volverse Carne, 10 puntos, Ini, Corpus:",
+      "Sofonías está vinculada al mundo de los vivos y al mundo de los muertos.",
+      "Este Poder Sobrenatural le permite manifestarse físicamente, devolviéndola al mundo de los vivos durante un día. Cuando se manifiesta físicamente, interactúa con el mundo como si todavía estuviera viva.",
+      "No puede volver a morir, sino que debe esperar a que la duración de este Poder expire. Si sufre una herida o sufre un nivel de Fatiga deberá hacer una tirada de Concentración para mantener la manifestación, y si resulta incapacitada, muerta o pierde la conciencia se convertirá inmediatamente en un fantasma incorpóreo, de nuevo.",
+      "Vis: 5 peones de Mentem Apariencia: Sofonías es un fantasma, pero es solo ligeramente transparente y, con poca luz, se la podría confundir con una persona viva. Tiene la piel oscura y un largo pelo negro grisáceo, en el que se ata cuentas de madera de colores. Sofonías parece tener unos 50 años; su cara está cubierta de arrugas, y sus ojos están ligeramente encogidos en sus cuencas. Es delgada y huesuda y va vestida con una simple túnica gris.",
+      "Cuando se manifiesta físicamente desprende un olor ligeramente rancio, que aquellos sin el Don encuentran desconcertante."
+     ]
+    },
+    {
+     "p": "Sofonías no es hostil, pero es obsesivamente protectora con los otros fantasmas, que fueron sus amigos y colegas hasta que Saúl ordenó a sus soldados asesinarlos. Aunque los otros fantasmas son esencialmente incapaces de razonar, Sofonías sigue intentando interactuar con ellos, tratándolos como si fueran parientes queridos y ancianos que se han vuelto seniles. Sin duda no apreciará los intentos de los magos de cosechar los fantasmas para conseguir vis."
+    }
+   ]
+  },
+  {
+   "id": "b-orden",
+   "n": "La Orden y los muertos",
+   "pags": "39-40",
+   "pdf": 39,
+   "bloques": [
+    {
+     "h": "La Orden de Hermes y los muertos"
+    },
+    {
+     "p": "La regio de En-Dor es un buen lugar para una Alianza porque tiene un aura mágica alta, es difícil entrar, y ya contiene un número de edificios adecuados para su conversión en laboratorios herméticos. Obviamente, los magos que deseen ubicar una Alianza en En-Dor necesitan llegar a algún tipo de acuerdo con Sofonías. Sofonías no conoce la Orden de Hermes, pero está muy interesada en conocerla y puede, en parte motivada por su traumática experiencia de la purga llevada a cabo por los israelitas, pedir protección a la Orden. Decidir si conceder esa protección podría ser una historia interesante, incluyendo un debate a nivel de Tribunal o de Casa. A cambio, Sofonías puede ofrecerse a enseñar la habilidad sobrenatural Necromancia cananea o ayudar a integrar la Necromancia cananea con la teoría Hermética."
+    },
+    {
+     "p": "Los poderes de Necromancia cananea, una vez que son conocidos por la Orden de Hermes, pueden provocar una gran cantidad de intriga política a medida que los magos con agendas diversas intentan contactar, o al menos confirmar la muerte de, víctimas históricas dentro de la Orden, incluyendo a los Fundadores. A continuación se indican algunas consecuencias sugeridas, aunque no todas estas cuestiones necesariamente surgirán en cada saga, y las acciones específicas tomadas por los personajes que revivan la Necromancia cananea obviamente influirán en la actitud de la Orden en general."
+    },
+    {
+     "l": [
+      "Tytalus desapareció en misteriosas circunstancias y un grupo de magos busca resolver el misterio de su destino mediante la Necromancia cananea. Otros magos podrían tratar de aclarar la desaparición de los otros Fundadores, muchos de los cuales también tuvieron fines ambiguos.",
+      "La Casa Tremere tiene mucho cuidado de asegurarse -disponiendo de sus cenizas a través de la Puerta de Eurídice en Coerisde que los magos Tremere muertos no dejan conexiones arcanas sueltas que puedan utilizarse para amenazar el futuro de la Casa. Por lo tanto, la Casa puede ver el desarrollo de la Necromancia cananea, con su potencial capacidad de contactar arbitrariamente con los muertos, como una amenaza.",
+      "Los intentos de contactar con los mundanos muertos, para aclarar sucesiones y herencias, pueden provocar un conflicto entre la Orden de Hermes y los nobles.",
+      "La Casa Guernicus, con razón o sin ella, puede temer que los sobrevivientes ocultos de la Guerra del Cisma busquen adquirir la Necro-",
+      "mancia cananea para contactar con el líder de la Casa Diedne. Las fuerzas conservadoras dentro de la Orden de Hermes, lideradas por la Casa Guernicus, podrían reconocer que la Necromancia cananea tiene el potencial de resucitar muchos viejos conflictos que habían muerto con sus protagonistas. Por lo tanto, los Quasitores interesados podrían intentar extender la prohibición del Código Periférico de escrutinio al",
+      "uso de Necromancia cananea, y así hacer ilegal el intento de “escrutinio” a los magos muertos. Algunos Quasitores podrían estar tan preocupados por la influencia desestabilizadora de la Necromancia cananea que podrían convocar una Marcha de Magos contra aquellos que revivan las prácticas cananeas, similar a la purga de Saúl hace más de dos mil años."
+     ]
+    },
+    {
+     "caja": "Semilla de historia: Dioses cananeos",
+     "p": [
+      "La investigación de la Necromancia cananea y su integración con la teoría Hermética es independiente de la mayoría de los aspectos de la cultura cananea original. Sin embargo, un mago puede descubrir en su investigación pistas sobre la cosmología cananea, ya sea a partir de documentos clásicos o hablando con Sofonías, y decidir embarcarse en búsquedas para contactar con los dioses cananeos, que pueden ser de naturaleza Feérica o Mágica. Tales búsquedas quedan más allá del alcance de la información presentada aquí, pero brevemente, el panteón cananeo incluye: El, padre de los dioses; su consorte, Elat; Ba’al, un dios agrario del clima y también el señor de los dioses; y la hermana/consorte de Ba’al, Anat, una diosa virginal, cazadora y guerrera. Una historia crucial, conocida por Sofonías, cuenta cómo Baal desafió a otro hijo de El, Mot, el dios de la muerte. En la historia, Baal es asesinado por Mot, pero su cadáver es recuperado y enterrado por Anat, que luego busca a Mot y le ruega que devuelva a Baal a la vida. Mot se niega, y entonces Anat mata a Mot, lo que permite la resurrección de Baal. La victoria de Anat sobre Mot es celebrada por Sofonías en el equinoccio de primavera."
+     ]
+    },
+    {
+     "caja": "Fantasmas de necromantes",
+     "p": [
+      "Poder mágico: 10 (Mentem)",
+      "Características: Int -2, Per +3, Pre 0, Com 0, Fue +1, Vit 0, Des 0, Rap +2 Tamaño: 0 (incorpóreo)",
+      "Edad: n/a (varía)",
+      "Decrepitud: Ya está muerto",
+      "Rasgos de personalidad: Despreocupado +3, Leal +2 Combate: Los fantasmas son incorpóreos y por lo tanto no pueden dañar ni ser dañados por otros en combate.",
+      "Habilidades: Conocimiento de Área En-Dor 3 (escondites), Atención 2 (En-Dor), Pelea 3 (lucha), Hebreo 5 (dialecto cananeo), Sigilo 10 (nocturno)",
+      "Poderes:",
+      "Muerte traumática, 0 puntos, constante, Mentem: Los fantasmas están unidos por la muerte traumática que sufrieron a manos de los soldados de Saúl. Los fantasmas son Conexiones Arcanas entre sí. Son constantemente conscientes de todo lo que los demás sienten, y pueden comunicarse entre sí sin importar la distancia.",
+      "Marioneta, 5 puntos, Ini +0, Corpus: Los fantasmas necromantes son atraídos por los vivos y a veces intentan moverlos como si fueran marionetas.",
+      "Este poder sobrenatural permite a cada fantasma intentar controlar los miembros de una sola persona, la marioneta, por un período de un Diámetro. Los fantasmas no son muy hábiles y su influencia es comparable a la de un niño tratando de empujar la marioneta. Una marioneta consciente puede resistir automáticamente el empuje del necromante fantasma, pero para hacer cualquier otra cosa al mismo tiempo debe hacer una tirada simple de Inteligencia + Concentración contra un Factor de Dificultad de 9 - Tamaño.",
+      "Vis: 1 peón de Mentem.",
+      "Apariencia: Los fantasmas son translúcidos, y solo pueden verse con dificultad. Van vestidos con vendas funerarias o mortajas que pueden estar adornadas con joyas. Se desplazan a varios centímetros sobre el suelo cuando se mueven."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Europa Mítica",
+  "short_name": "Europa Mítica",
+  "description": "Fichas, estaciones y ayudas de juego de las sagas de Ars Magica de Europa Mítica.",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7ec",
+  "theme_color": "#85200c",
+  "icons": [
+    { "src": "img/app/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/app/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/app/icono-lleno-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

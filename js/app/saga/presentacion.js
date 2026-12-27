@@ -21,6 +21,8 @@ import { newId } from './rules.js';
 import { notasDe } from './partidas.js';
 import { defecto, tipoPj } from './imagenes.js';
 import { fotosDe, galeria, jugadoresPres } from './galeria.js';
+import { desmontaMesa, pintaMesa } from './mesa.js';
+import { marcas } from './mesacombate.js';
 
 const RAPIDO = 4000;   // how often it reads the saga while open (the changes from this browser arrive at once)
 const P = { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, celdas: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null, notas: null };
@@ -50,8 +52,12 @@ function pinta() {
     P.lado.replaceChildren(); P.lados.clear(); P.firmaLado = '';
     P.root.classList.add('sin-lado');
     cierraNotas();
+    desmontaMesa();
     return;
   }
+  // while a game is in course, the common table: characters, rolls and combat (saga/mesa.js)
+  const jugando = !!(S.estado && S.estado.enCurso && S.estado.enCurso.par);
+  pintaMesa(P.root, jugando);
   const g = galeria();
   pintaLado(g.pres);
   pintaEscena(g);
@@ -60,17 +66,18 @@ function pinta() {
 
 // the players' characters, on the right
 function pintaLado(p) {
-  const L = jugadoresPres(p).map(pj => ({ id: pj._id, n: pj.nombre || '', src: (pj.retrato && pj.retrato.id ? window.EM_WEB.blobUrl(pj.retrato.id) : null) || defecto(tipoPj(pj)), pos: pj.retrato && pj.retrato.id ? retratoPos(pj) : '' }));   // (no portrait: the figure of its kind)
+  const jugando = !!(S.estado && S.estado.enCurso && S.estado.enCurso.par);
+  const L = jugadoresPres(p).map(pj => ({ pj: jugando ? pj : null, est: jugando ? JSON.stringify([pj.heridas, pj.fatiga, pj.contusiones]) : '', id: pj._id, n: pj.nombre || '', src: (pj.retrato && pj.retrato.id ? window.EM_WEB.blobUrl(pj.retrato.id) : null) || defecto(tipoPj(pj)), pos: pj.retrato && pj.retrato.id ? retratoPos(pj) : '' }));   // (no portrait: the figure of its kind)
   P.root.classList.toggle('sin-lado', !L.length);
-  const firma = JSON.stringify(L.map(x => [x.id, x.n, x.src ? x.src.length + x.src.slice(-40) : '', x.pos]));
+  const firma = JSON.stringify(L.map(x => [x.id, x.n, x.src ? x.src.length + x.src.slice(-40) : '', x.pos, x.est]));
   if (firma === P.firmaLado) return;
   P.firmaLado = firma;
   const nuevos = new Map();
   const els = L.map(x => {
-    const f = x.n + '|' + (x.src ? x.src.length + x.src.slice(-40) : '') + '|' + x.pos;
+    const f = x.n + '|' + (x.src ? x.src.length + x.src.slice(-40) : '') + '|' + x.pos + '|' + x.est;
     const viejo = P.lados.get(x.id);
     if (viejo && viejo.f === f) { nuevos.set(x.id, viejo); return viejo.el; }
-    const el = h('li', { class: 'pr-pj entra' }, [x.src ? h('img', { src: x.src, alt: '', style: x.pos ? 'object-position:' + x.pos : null }) : h('span', { class: 'pr-pj-sin', 'aria-hidden': 'true', text: inicial(x.n) }), h('span', { class: 'pr-pj-n', text: x.n })]);
+    const el = h('li', { class: viejo ? 'pr-pj' : 'pr-pj entra' }, [x.src ? h('img', { src: x.src, alt: '', style: x.pos ? 'object-position:' + x.pos : null }) : h('span', { class: 'pr-pj-sin', 'aria-hidden': 'true', text: inicial(x.n) }), h('span', { class: 'pr-pj-n', text: x.n }), x.pj ? marcas(x.pj) : null]);
     yaEntro(el);
     nuevos.set(x.id, { el: el, f: f });
     return el;
@@ -222,7 +229,7 @@ function crear() {
   const despierta = () => { root.classList.remove('quieto'); clearTimeout(P.quieto); P.quieto = setTimeout(() => { if (!barra.matches(':hover, :focus-within') && !P.notas) root.classList.add('quieto'); }, 2600); };
   ['pointermove', 'pointerdown', 'keydown'].forEach(t => root.addEventListener(t, despierta));
   despierta();
-  root.addEventListener('dblclick', e => { if (!e.target.closest('.pres-barra, .pr-notas, .pr-img')) pantallaCompleta(); });
+  root.addEventListener('dblclick', e => { if (!e.target.closest('.pres-barra, .pr-notas, .pr-img, .ms-panel, .ms-arena')) pantallaCompleta(); });
   // a click outside the notes folds them
   root.addEventListener('click', e => { if (P.notas && !e.target.closest('.pr-notas, .pr-img')) cierraNotas(); });
   document.addEventListener('keydown', teclas);
@@ -267,6 +274,7 @@ function salir() {
   document.removeEventListener('visibilitychange', despiertaPantalla);
   window.removeEventListener('hashchange', salir);
   cierraNotas();
+  desmontaMesa();
   P.root.remove();
   Object.assign(P, { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, celdas: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null, notas: null });
   document.body.classList.remove('pres-on');

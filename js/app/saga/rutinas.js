@@ -15,6 +15,7 @@ import { curSeason, entriesOf, humano, numv, pjCar, sprev } from './rules.js';
 import { estres } from './combate.js';
 import { LAB_RUTINAS } from './laboratoriolibro.js';
 import { dibujo } from './elegiractividad.js';
+import { anotaTirada } from './registrotiradas.js';
 
 // q: what it is, in short (its card); img: its picture (img/actividades/rutina-*.svg); gr: only one of each group at a time
 const RUTINAS = [
@@ -191,6 +192,7 @@ function rutinaBox(d, pj, pjId, origId, onChange, ponInf, onReparto) {
       const tirar = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar');
       tirar.addEventListener('click', () => {
         const r = estres(1), t = r.pifia ? 0 : r.v + vit - numv(adi.value);
+        anotaTirada({ n: 'Recuperarse de la rutina Estimulada', d: r, total: t });
         d.abst.dado = r.txt; d.abst.tot = t; tot.value = String(t); pinta(); avisa();
         res.textContent = 'Dado ' + r.txt + ' + Vitalidad ' + vit + ' − Adicto ' + numv(adi.value) + ' = ' + t + '. ' + res.textContent;
       });

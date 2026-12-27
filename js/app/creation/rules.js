@@ -1,7 +1,7 @@
 /* Creación de personajes: el compendio de virtudes y defectos y las reglas de creación. */
 import { artOf, ARTS, ARTS_F, ARTS_T, DATA, DOCS, esc, h, norm } from '../base.js';
-import { ABIL_STD, CASAS, CAT_OF, CHARS, KEYP, S, tkey, VD_CATS } from '../saga/state.js';
-import { abCost, abLvl, afXp, artLvl, calc, curSeason, guessCat, multPx, numv, sgn } from '../saga/rules.js';
+import { ABIL_STD, CASAS, CAT_OF, catOficio, CHARS, claveHab, KEYP, S, tkey, VD_CATS } from '../saga/state.js';
+import { abCost, abLvl, afHab, afXp, artLvl, calc, curSeason, guessCat, multPx, numv, sgn } from '../saga/rules.js';
 import { GEN_F } from './generos.js';
 
 /* ---------- the character's grammatical gender (pj.genero: 'm', 'f' or 'n'; none means the compendium's masculine).
@@ -1006,10 +1006,10 @@ function creationCheck(d) {
   if (hasV('trotamundos')) pool('Trotamundos', 50, 'habilidades', habT, 5);
   if (hasV('magister')) pool('Magister in Artibus (8 años de universidad × 30)', 240, 'habilidades académicas, lenguas muertas o Enseñanza', t => habT(t) && (['Académicas', 'Lenguas muertas'].includes(t.cat) || t.k === 'ensenanza'), 2);
   // Lords of Men, Art & Academe, Realms of Power: the Virtues that give extra px for certain Abilities at character generation
-  const enP = (ks, pre) => t => habT(t) && (ks.includes(t.k) || (pre || []).some(p => t.k.startsWith(p)));
+  const enP = (ks, pre) => t => habT(t) && (ks.includes(t.k) || (pre || []).some(p => t.k.startsWith(p)) || (pre === PROF && catOficio(t.n) === 'Profesiones'));
   const PROF = ['profesion'];
   const LOM_K = ['manejo-de-animales', 'trato-con-animales', 'etiqueta', 'cazar', 'latin', 'montar'];
-  if (hasV('cetrero')) pool('Cetrero', 50, 'Manejo de animales, Conocimiento de área, Etiqueta, Cazar, Latín, Profesión: Cetrero y Montar', t => habT(t) && (LOM_K.includes(t.k) || t.cat === 'Conocimientos de área' || t.k.startsWith('profesion')), 2);
+  if (hasV('cetrero')) pool('Cetrero', 50, 'Manejo de animales, Conocimiento de área, Etiqueta, Cazar, Latín, Profesión: Cetrero y Montar', t => enP(LOM_K, PROF)(t) || (habT(t) && t.cat === 'Conocimientos de área'), 2);
   if (hasV('mariscal')) pool('Mariscal', 50, 'Manejo de animales, Etiqueta, Cazar, Latín, Profesión: Marshal y Montar', enP(LOM_K, PROF), 2);
   if (hasV('perreras')) pool('Maestro de Perreras', 50, 'Manejo de animales, Etiqueta, Cazar, Latín, Profesión: Master of Kennels y Montar', enP(LOM_K, PROF), 2);
   if (hasV('bachiller')) pool('Baccalaureus (3 años de universidad × 30)', 90, 'Latín y Artes Liberales', enK(['latin', 'artes-liberales']), 1);
@@ -1071,7 +1071,7 @@ function creationCheck(d) {
   const over = [];
   (d.hab || []).forEach(x => {
     if (!String(x.n || '').trim()) return;
-    const on = fx.af.hab.has(tkey(x.n)), L = abLvl(afXp(numv(x.base), multPx(fx, x.n, x.cat)));
+    const on = afHab(fx, x.n), L = abLvl(afXp(numv(x.base), multPx(fx, x.n, x.cat)));
     if (L > cap + (on ? 2 : 0)) over.push(x.n + ' ' + L);
   });
   if (over.length && cls !== 'otro') avisos.push('Con ' + (age == null ? '?' : age) + ' años, ninguna habilidad debería pasar de ' + cap + ' al crear el personaje (' + (cap + 2) + ' con Afinidad): ' + over.join(', ') + '.');
@@ -1171,9 +1171,9 @@ function objOptionsHtml(kind, d) {
   if (kind === 'tec') return optH('', '— Elige la Técnica —') + ARTS_T.map(a => optH(a)).join('');
   if (kind === 'casa') return optH('', '— Elige la casa —') + CASAS.map(c => optH(c)).join('');
   const mine = [], seen = new Set();
-  (d.hab || []).forEach(x => { const n = String(x.n || '').trim(); if (n && !seen.has(tkey(n))) { seen.add(tkey(n)); mine.push(n); } });
+  (d.hab || []).forEach(x => { const n = String(x.n || '').trim(); if (n && !seen.has(claveHab(n))) { seen.add(claveHab(n)); mine.push(n); } });
   let html = optH('', '— Elige —') + grpH('En la ficha', mine.sort((a, b) => a.localeCompare(b, 'es')).map(n => optH(n)).join(''));
-  Object.keys(ABIL_STD).forEach(c => { html += grpH(c, ABIL_STD[c].filter(n => !seen.has(tkey(n))).map(n => optH(n)).join('')); });
+  Object.keys(ABIL_STD).forEach(c => { html += grpH(c, ABIL_STD[c].filter(n => !seen.has(claveHab(n))).map(n => optH(n)).join('')); });
   return html;
 }
 function vdEffTxt(x, clase, f) {

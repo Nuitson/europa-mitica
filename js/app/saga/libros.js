@@ -7,10 +7,11 @@ import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { ABIL_STD, S, SEASONS, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, pjsSorted, seasonPicker, sel, stamp, toast } from './core.js';
-import { calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, sgn } from './rules.js';
+import { puede, SIN_PERMISO, calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, sgn } from './rules.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { estres } from './combate.js';
 import { ALTERNATIVAS_TXT, CALIDAD_INTRO, COMPONENTES, EDICIONES_TXT, OBRAS_TXT, INVESTIGACION_TXT, OPUS_INTRO, OPUS_TXT, PRECIOS_TXT, REALIA_TXT, RESONANCIAS, TABLETAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
+import { anotaTirada } from './registrotiradas.js';
 
 // a collection of realia and a lot of pictorial works («Alianzas», págs. 123 y 137–138) live in the library too
 const LIBRO_TIPOS = [['Summa', 'Summa'], ['Tractatus', 'Tractatus'], ['Tableta', 'Tableta de lanzamiento'], ['Realia', 'Colección de realia'], ['Pictóricas', 'Obras pictóricas']];
@@ -339,6 +340,7 @@ async function crearLibro(d) {
    was, when it is drawn again) */
 function openLibroEditor(id, pre, onSaved, como) {
   const ex = id ? S.li[id] : null;
+  if (canWrite() && !puede('biblioteca', ex)) { toast(SIN_PERMISO); return; }
   const d = Object.assign(libroVacio(), ex || pre || {});
   const info = h('p', { class: 'fh lib-pts', 'aria-live': 'polite' });
   const upd = () => { const p = libroProblemas(d); info.textContent = libroPts(d) + ' Puntos de Construcción' + (p.length ? ' · ' + p[0] : ''); info.classList.toggle('bad', !!p.length); };
@@ -439,8 +441,10 @@ function openPrecioLibro() {
     pagoBox, seasonPicker(d), vacaF];
   pinta();
   const buy = h('button', { type: 'button', class: 'btn' }, 'Comprarlo');
+  const sinCompra = () => !puede('biblioteca') || !puede(d.cat === 'mundano' ? 'tesoreria' : 'vis');
   const close = openModal('Precio de un libro', body, [buy, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
   buy.addEventListener('click', async () => {
+    if (sinCompra()) { toast(SIN_PERMISO); return; }
     const mundano = d.cat === 'mundano', p = precioLibro(d), con = String(d.con || '').trim();
     const pe = Math.round(numv(d.peones)), lb = Math.round(numv(d.libras) * 100) / 100;
     if (mundano ? !(lb > 0) : !(pe > 0)) { toast(mundano ? 'Indica las libras que se pagan.' : 'Indica los peones que se pagan.'); return; }
@@ -505,9 +509,11 @@ function openInvestigacion() {
     if (d.dado === 'estres') {
       const r = estres(1);
       const tot = r.pifia ? 0 : x.total + r.v;
+      anotaTirada({ n: 'Investigación en la biblioteca', pjN: x.pj && x.pj.nombre, d: r, total: tot, fd: d.fd, exito: !r.pifia && tot >= d.fd });
       txt = 'Dado de estrés ' + r.txt + (r.pifia ? ': pifia. No encuentra nada (o encuentra algo equivocado, si el narrador lo quiere).' : ' + ' + x.total + ' = ' + tot + ' contra ' + d.fd + ': ' + (tot >= d.fd ? 'lo encuentra.' : 'no lo encuentra.'));
     } else {
       const v = Math.floor(Math.random() * 10) + 1, tot = x.total + v;
+      anotaTirada({ n: 'Investigación en la biblioteca', pjN: x.pj && x.pj.nombre, tipo: 'simple', dados: [v], total: tot, fd: d.fd, exito: tot >= d.fd });
       txt = 'Dado simple ' + v + ' + ' + x.total + ' = ' + tot + ' contra ' + d.fd + ': ' + (tot >= d.fd ? 'lo encuentra.' : 'no lo encuentra.');
     }
     out.replaceChildren(h('p', { class: 'note', text: (x.pj ? x.pj.nombre + ': ' : '') + txt }));

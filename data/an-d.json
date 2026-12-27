@@ -1,0 +1,460 @@
+{
+ "fuente": "«Magia Antigua» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "d-culto",
+   "n": "Magia de la fertilidad",
+   "pags": "54-56",
+   "pdf": 54,
+   "bloques": [
+    {
+     "h": "Magia de la Fertilidad"
+    },
+    {
+     "p": "Hace varios milenios existía un culto a la fertilidad omnipresente en la Europa Mítica. Los practicantes del culto eran capaces, a través de rituales y hechizos, de influir en la concepción para promover rasgos deseables en los niños. Los restos del culto, en forma de pequeñas estatuillas fetiche talladas para parecerse a una mujer embarazada de caderas anchas, pueden encontrarse en cuevas remotas, pero rara vez son identificados como artefactos de una práctica cultural coherente, y a menudo suelen ser confundidos con las reliquias de la Magia Icónica (véase Las Casas de Hermes: Castas, página 35)."
+    },
+    {
+     "p": "Aparte de los fetiches de la fertilidad y algunas pinturas rupestres no hay reliquias o registros de la cultura que produjo los rituales de la fertilidad, por lo que no está claro exactamente quiénes eran los miembros del culto de la fertilidad; habían sido eliminados o asimilados mucho antes de que los legionarios de Roma marcharan por Europa. El culto a la fertilidad pudo haber sido parte de una cultura antediluviana que fue destruida por el diluvio, y que algunas de las cuevas de montaña aisladas en las que se encuentran las estatuillas fetiche contengan conchas y huesos conservados de criaturas marinas refuerza esta teoría. También es posible que existieran varios cultos similares, en lugar de un solo culto monolítico, y esto es probable dada la amplia distribución de los fetiches de la fertilidad y su aparente independencia de cualquier imperio antiguo."
+    },
+    {
+     "h": "Culto Magia de la Fertilidad"
+    },
+    {
+     "p": "Las prácticas originales del culto de fertilidad son irrecuperables: las reliquias que sobreviven son demasiado difusas y no conservan suficiente conocimiento sobre el culto. A pesar de la escasez de información recuperable sobre el culto a la fertilidad en sí mismo, los antiguos fetiches proporcionan suficiente registro mágico para que un Buscador descubra su uso y así intente reconstruir los rituales de fertilidad del culto. Sin embargo, los rituales reconstruidos, producto de la integración con la teoría Hermética, no son los rituales originales del culto, ya que están integrados en la teoría Hermética del Buscador."
+    },
+    {
+     "h": "Integrar la Magia de la Fertilidad en la teoría Hermética"
+    },
+    {
+     "p": "Un mago puede ganar Aprehensión en Magia de la Fertilidad estudiando una antigua estatuilla fetiche, o una pintura rupestre (ver Galerías de pintura rupestre, más adelante). Se puede obtener Aprehensión adicional, según sea necesario, estudiando otras reliquias, pero una estatuilla fetiche que ha sido destruida para extraer su vis no puede ser estudiada para obtener Aprehensión."
+    },
+    {
+     "p": "Cuando el mago tenga un Texto de Laboratorio de Aprehensión puede comenzar el proceso de integración con la teoría Hermética, inventando un efecto que trate sobre el nacimiento, el embarazo o la fertilidad de las mujeres, ganando así Puntos de Avance, como se describe en la Introducción. Entre los posibles efectos herméticos que pueden ser inventados de manera útil se encuentran un efecto Intellego Corpus que revela un embarazo (InCo, base 4) o un efecto Creo Corpus que devuelve el cuerpo de la mujer a su estado pre embarazo (CrCo, base 20). Con la aprobación del Director de Juego, se puede inventar durante este proceso de integración un efecto no Hermético, elegido entre los que se muestran a continuación, que utiliza Niño no nacido como Alcance. Sin embargo, el Ritual de Fertilidad en sí mismo no puede ser intentado hasta que se haya logrado el Avance apropiado."
+    },
+    {
+     "p": "Hay dos Avances en la Magia de la Fertilidad. El primero permite que el mago aprenda la Habilidad Arcana Conocimiento Fertilidad; esto es relativamente simple y requiere solo 15 Puntos de Avance. El segundo concede al mago la Virtud Hermética Menor de la Magia de la Fertilidad Ritual, y es más complejo, requiriendo 35 Puntos de Avance. No es necesario lograr ambos Avances, aunque la habilidad de Conocimiento Fertilidad es útil para desarrollar los Rituales de Fertilidad."
+    },
+    {
+     "h": "Habilidad Arcana Conocimiento Fertilidad"
+    },
+    {
+     "p": "Esta habilidad abarca el Conocimiento Fertilidad y puede utilizarse para determinar la fertilidad y las relaciones sanguíneas entre los personajes. La Habilidad Arcana Conocimiento Fertilidad no es una habilidad sobrenatural, y las deducciones se hacen a través de una simple inspección visual, que lleva unos cinco minutos. Si el personaje desea hacer la inspección subrepticiamente, se deben incrementar los Factores de Dificultad aquí listados en 3. Hay que tener en cuenta que como las inspecciones son puramente visuales, el personaje no puede llegar a ninguna conclusión sobre un Niño no nacido usando solo esta Habilidad."
+    },
+    {
+     "l": [
+      "Una tirada de Percepción + Conocimiento Fertilidad contra un Fac-",
+      "",
+      "tor de Dificultad de 3 indica si un personaje está embarazada y cuál es la fecha natural de parto, dentro del 10% del tiempo restante. Por lo tanto, cuanto menos tiempo falte para el nacimiento, más exacta será la estimación, aunque si la magia ha alterado la duración del embarazo la estimación puede ser errónea. Una tirada de Percepción + Conocimiento Fertilidad contra un Factor de Dificultad de 3 determina si dos personajes están relacionados o no. El Factor de Dificultad se incrementa en 1 por cada generación de separación entre los personajes, y se modifica en otro +3 si el personaje quiere determinar la relación exacta. Por ejemplo, para identificar que dos hermanos están emparentados el Factor de Dificultad es 3, y para identificar al abuelo de un personaje el Factor de Dificultad es 8 (3, + 2 dos generaciones de separación, + 3 relación exacta). Una tirada de Percepción + Conocimiento Fertilidad contra un Factor de Dificultad de 12 revela si un personaje (masculino o femenino) es fértil; recuerda que los personajes que usan un Ritual de Longevidad no son fértiles."
+     ]
+    },
+    {
+     "p": "Se pueden escribir libros sobre la Habilidad Arcana Conocimiento Fertilidad y puede ser estudiada, practicada y enseñada como cualquier otra habilidad."
+    },
+    {
+     "caja": "Semilla de historia: Antiguas figuras fetiche",
+     "p": [
+      "Los personajes que exploren los sistemas de cuevas pueden encontrar fetiches hechos por los antiguos practicantes del culto a la fertilidad. Tal descubrimiento es el método más probable por el cual un personaje puede tener conocimiento del antiguo culto a la fertilidad. Las formas exactas de los fetiches varían considerablemente -algunos están tallados en hueso o cuerno de animal, otros en piedra o madera- pero todos representan una figura femenina, normalmente sin rostro, y son aproximadamente del tamaño de un puño. Cada figura fetiche contiene un peón de vis Creo, pero al extraer la vis se destruye el fetiche.",
+      "Las pinturas rupestres (ver Galerías de pinturas rupestres, más adelante) también son fuentes de información sobre el culto a la fertilidad."
+     ]
+    },
+    {
+     "caja": "Nuevo objetivo: Niño no nacido",
+     "p": [
+      "La Virtud Hermética Menor Magia de la Fertilidad Ritual permite a un mago acceder al nuevo Objetivo Niño no nacido. Este Objetivo es equivalente a Individuo para el cálculo del nivel de un hechizo, y puede ser usado para hacer que un Niño no nacido, desde el momento de la concepción hasta el nacimiento, sea el objetivo de un hechizo. El mago debe ser capaz de percibir a la madre para apuntar al feto, y la Resistencia mágica de la madre (si existe) protege a su hijo no nacido."
+     ]
+    },
+    {
+     "caja": "Magia Hermética y madre e hijo",
+     "p": [
+      "Un Niño no nacido, llevado en el útero, es difícil de apuntar para la magia hermética, ya que no es un individuo separado. La corriente principal de la magia hermética puede dirigirse a un bebé en el segundo trimestre, y en adelante hasta el nacimiento, como una Parte de la madre, pero dirigirse a una Parte de un Individuo aumenta la magnitud de un hechizo (ver ArM5, página 176). Por lo tanto, el objetivo Niño no nacido permite que un mago afecte a un bebé no nacido con hechizos de menor magnitud. Además, la magia Hermética convencional no puede discriminar en absoluto entre la madre y el niño en el primer trimestre. Este es un defecto de la teoría Hermética, que se evita con la integración de la Magia de Fertilidad."
+     ]
+    },
+    {
+     "h": "Virtud hermética menor: Magia de la fertilidad ritual"
+    },
+    {
+     "p": "El mago con esta Virtud Hermética tiene acceso al nuevo Objetivo Niño no nacido, y puede inventar Rituales de Fertilidad que se realicen durante la concepción para influir en los rasgos con los que nace el niño."
+    },
+    {
+     "h": "Nuevos hechizos"
+    },
+    {
+     "p": "A continuación se muestran algunos ejemplos de hechizos que utilizan el Objetivo Niño no nacido. Una maga podría inventar versiones de estos hechizos con Alcance Personal para afectar a su propio hijo no nacido, y estos hechizos pueden ser inventados durante la integración de la Magia de Fertilidad y la teoría Hermética."
+    },
+    {
+     "c": "El Ojo de la Partera"
+    },
+    {
+     "p": "InCo 5 A: Toque, D: Mom, O: Niño no nacido Este hechizo indica la salud general y el sexo de un niño no nacido. Una tirada de Percepción + Conocimiento Fertilidad contra un Factor de Dificultad de 3 indica la fecha esperada de nacimiento."
+    },
+    {
+     "p": "(Base 4, +1 Toque)"
+    },
+    {
+     "c": "El Útero Congelado"
+    },
+    {
+     "p": "MuCo 35 A: Toque, D: Año, O: Niño no nacido, Ritual Este hechizo ritual congela el desarrollo de un niño no nacido durante un año. El hechizo no daña ni al niño ni a la madre -aunque la madre puede verse seriamente afectada por un embarazo tardío- pero tanto la madre como el niño ganan Puntos de Informidad debido a que están bajo la influencia de un constante y poderoso efecto místico (ver ArM5, página 248). El hechizo puede ser lanzado a intervalos anuales con el fin de retrasar un embarazo por años, o incluso décadas, y versiones de este hechizo con otras duraciones podrían ser utilizadas para retrasar un nacimiento hasta un momento astrológicamente favorable."
+    },
+    {
+     "p": "(Base 10, +1 Toque, +4 Anual)"
+    },
+    {
+     "c": "El Beso de Ana la Negra"
+    },
+    {
+     "p": "PeCo 10 A: Toque, D: Mom, O: Niño no nacido Este hechizo hiere a un niño no nacido, causando que el feto aborte. Una tirada de estrés contra un Factor de Dificultad de 6 debe ser hecha para la madre; si la falla sufrirá una herida media."
+    },
+    {
+     "p": "(Base 5, +1 Toque)"
+    },
+    {
+     "c": "El Camino de César"
+    },
+    {
+     "p": "ReCo 15 A: Toque, D: Mom, O: Niño no nacido Este hechizo transporta a un niño no nacido instantáneamente fuera del vientre de su madre, a una distancia de hasta cinco pasos de distancia. Esto es normalmente fatal para el niño pero no daña a la madre -el hechizo también remueve la placenta. Para determinar si el niño sobrevive, haz una tirada de Vitalidad contra un Factor de Dificultad de 3 + 3 por cada mes antes del nacimiento natural. Por ejemplo, si El camino de César es lanzado sobre un feto de ocho meses el Factor de Dificultad es 6. Un niño no nacido tiene una penalización de -4 a su Vitalidad."
+    },
+    {
+     "p": "(Base 10, +1 Toque)"
+    },
+    {
+     "h": "Nuevos objetos"
+    },
+    {
+     "p": "A continuación se describen algunos ejemplos de objetos que utilizan el objetivo Niño no nacido. Estos objetos pueden ser inventados durante la integración de la Magia de la Fertilidad y la teoría Hermética."
+    },
+    {
+     "c": "Las Pinzas del Místico"
+    },
+    {
+     "p": "MuCo 5 Pen +0, 1/día A: Toque, D: Conc, O: Niño no nacido Estos fórceps se usan durante el nacimiento, y reducen temporalmente el tamaño del bebé mientras viaja por el canal de parto. Esto acelera y facilita enormemente el proceso de nacimiento, lo que significa que hay menos oportunidades para que los demonios causantes de enfermedades hieran a la madre o al niño. Si los fórceps se utilizan para ayudar en el parto, garantizan el nacimiento de un bebé vivo, y evitan que cualquier lesión o enfermedad le ocurra a la madre o al niño debido al nacimiento."
+    },
+    {
+     "p": "(Efecto: Base 3, +1 Toque, +1 Conc; Modificaciones: Ninguna)"
+    },
+    {
+     "c": "El Ungüento de Ana la Negra"
+    },
+    {
+     "p": "PeCo 10 Pen +0, artículo con cargas A: Toque, D: Mom, O: Niño no nacido Cuando esta pomada se unta sobre el vientre de una mujer embarazada, hiere a su bebé no nacido, lo que lo mata. Si la madre está embarazada de más de un mes, se debe hacer una tirada de estrés contra un Factor de Dificultad de 6, y si la falla sufrirá una herida media. De lo contrario, la mujer no sufre ningún daño físico."
+    },
+    {
+     "p": "(Efecto: Base 5, +1 Toque; Modificaciones: Ninguna)"
+    },
+    {
+     "c": "Poción de Creación"
+    },
+    {
+     "p": "CrCo 30 Pen +0, objeto con cargas A: Toque, D: Solar, O: Niño no nacido Cuando una mujer fértil bebe esta poción se le garantiza que concebirá si tiene relaciones con un hombre fértil en un día. Si el hombre no es humano (un ser feérico, por ejemplo), entonces la mujer todavía concibe si supera una tirada de estrés contra un Factor de Dificultad de 9; tal niño hereda algunos rasgos de su padre."
+    },
+    {
+     "p": "(Efecto: Base 15, +1 Toque, +2 Solar; Modificaciones: Ninguna)"
+    }
+   ]
+  },
+  {
+   "id": "d-ritual",
+   "n": "El Ritual de fertilidad",
+   "pags": "56-59",
+   "pdf": 56,
+   "bloques": [
+    {
+     "h": "El Ritual de fertilidad"
+    },
+    {
+     "p": "El Ritual de fertilidad es un ritual especial que se realiza durante la concepción. Es similar al Ritual de Longevidad: el desarrollo del ritual es una actividad de laboratorio que toma una estación, y esto produce un texto de laboratorio que describe el Ritual de Fertilidad. Cualquier personaje con el Don puede realizar un Ritual de Fertilidad para el cual tenga el Texto de Laboratorio, y el Texto de Laboratorio se requiere para realizar el ritual -este es el único beneficio del Texto de Laboratorio de un Ritual de Fertilidad."
+    },
+    {
+     "p": "El primer paso para diseñar un Ritual de Fertilidad es calcular el número máximo de Puntos de Características del ritual. El ritual otorga 1 Punto de Característica por cada 10 puntos o fracción del Total de Laboratorio de Creo Corpus del mago. El mago puede recibir una bonificación a su Total de Laboratorio si tiene un fetiche de fertilidad preparado por la madre prevista (ver más abajo)."
+    },
+    {
+     "c": "Puntos Máximos de Caracte-"
+    },
+    {
+     "f": "rísticas: 1 por cada 10 puntos o fracción del Total de Laboratorio de Creo Corpus."
+    },
+    {
+     "p": "A continuación, se eligen las características que el niño debe manifestar. Cada característica cuesta un número de Puntos de Características, y el número total de Puntos de Características no puede exceder el máximo calculado para el ritual."
+    },
+    {
+     "c": "Característica Coste de Puntos de Carac-"
+    },
+    {
+     "p": "TERÍSTICA Especificar características 1 precisas (por ejemplo, los rasgos del niño son los del rey de Francia)"
+    },
+    {
+     "p": "Las características de la Virtudes y Defectos son elegidas de la lista de Virtudes y Defectos (ArM5, página 71). Virtudes y defectos herméticos pueden ser elegidos si también se elige el Don, pero no pueden ser accesibles al personaje hasta después de que se abran las Artes durante el aprendizaje (ver ArM5, página 168). En cualquier caso, solo se pueden elegir las virtudes y defectos que son inherentes a la naturaleza del personaje. Así, por ejemplo, la Virtud General menor Afinidad con (Habilidad) es apropiada, pero la Virtud General menor Influencia política no lo es. Virtudes y defectos de estatus social no son normalmente apropiados, pero el juicio del Director de Juego es el árbitro final sobre si una característica es apropiada o no. Las Virtudes y Defectos detalladas en otros suplementos de la"
+    },
+    {
+     "c": "quinta edición de Ars Magica también"
+    },
+    {
+     "p": "pueden ser tomadas, con la aprobación del Director de Juego."
+    },
+    {
+     "p": "Se tarda alrededor de media hora en realizar el Ritual de la Fertilidad, durante el cual se produce la concepción. Ambos padres deben ser fértiles (hay que recordar que el Ritual de Longevidad esteriliza a un personaje); el ritual puede ser realizado por uno de los padres (si alguno de ellos tiene con el Don), o puede ser realizado por un tercero, que debe estar presente. La realización del Ritual de Fertilidad consume una cantidad de vis igual al coste total de puntos de las características deseadas. Normalmente, la vis que se consume es una combinación de vis Creo y Corpus pero, con el permiso del Director de Juego, se pueden sustituir por otros tipos de vis que coincidan con los rasgos del niño. Por ejemplo, un Ritual de Fertilidad que tiene por objeto conceder al niño la Virtud hermética mayor Elementalista puede utilizar la vis de cada elemento."
+    },
+    {
+     "caja": "Ejemplo: Coste por punto de característica para Ritual de fertilidad",
+     "p": [
+      "A un mago se le acerca una noble que quiere encargar un Ritual de Fertilidad, para que dé a luz a un hijo con Características mejoradas, sea Alentador, y tenga Voluntad de hierro. El mago tiene un Total de Laboratorio de Creo Corpus de 50, y por lo tanto puede inventar un ritual con un número máximo de 5 Puntos de Características. El coste de Puntos de Características del ritual que la noble desea es: 1 (Características mejoradas) + 1 (Alentador) +1 (Voluntad de hierro) + 1 (un hijo) = 4. Así, el mago puede crear un ritual para cumplir con el encargo. Siendo reflexivamente astuto, el mago secretamente agrega un Defecto Menor al ritual: el Defecto Menor de Personalidad Prohibición. Decide que si el hijo desobedece una instrucción del mago, le dará un dolor de cabeza punzante y migrañoso que durará un día; para intentar cualquier actividad compleja mientras tiene una migraña, deberá hacer una tirada de estrés de Vitalidad contra un Factor de Dificultad de 12. El coste total en puntos de característica del ritual es por lo tanto de 5 (el máximo que el mago puede crear), le lleva al mago una estación desarrollar el ritual, y se deben gastar 5 peones de vis durante la realización del ritual."
+     ]
+    },
+    {
+     "caja": "",
+     "p": [
+      "Virtud o Defecto Mayor 3 Virtud o Defecto Menor 1 El Don 3 Especificar el género 1 Especificar otras características 1 generales (por ejemplo, pelo rojo, ojos verdes)"
+     ]
+    },
+    {
+     "caja": "El propio hijo de la Maga",
+     "p": [
+      "Una maga puede crear un Ritual de Fertilidad para influir en la concepción de su propio hijo. En este caso, el número máximo de puntos de características para el ritual es igual a 1 por cada 5 puntos, o fracción de su Total de Laboratorio de Creo Corpus . Sin embargo, esto vincula el ritual a la maga y no puede ser realizado para otra madre. Esta bonificación solo se aplica a las madres."
+     ]
+    },
+    {
+     "p": "Nueve meses después el niño nace y manifiesta las características determinadas por el Ritual de Fertilidad. El ritual es específico para el niño, por lo que normalmente debe concebirse un ritual diferente para cada actuación, aunque es posible repetir el ritual (véase más abajo)."
+    },
+    {
+     "caja": "Puntos de Avance de la Creación Fetiche",
+     "p": [
+      "Una maga que ha logrado el primer Avance de Magia de la Fertilidad, y por lo tanto tiene la Habilidad Arcana de Conocimiento Fertilidad, puede crear su propio fetiche de la fertilidad (si es fértil) como un efecto que vale 5 Puntos de Avance para el segundo Avance de Magia de la Fertilidad. Esto no requiere ninguna Aprehensión adicional, y los fetiches creados por otros personajes bajo su supervisión no generan Puntos de Avance, ni pueden ser estudiados como fuentes de Aprehensión."
+     ]
+    },
+    {
+     "h": "Equilibrar las características"
+    },
+    {
+     "p": "Las virtudes y defectos determinados por el Ritual de la Fertilidad no necesitan equilibrarse. Sin embargo, si el niño es un personaje jugador, se recomienda que el grupo permita que el niño desarrolle virtudes y defectos adicionales a medida que crezca, para que cuando llegue a la edad adulta las características se equilibren. La adquisición de una característica de equilibrio podría ser un buen tema para una historia"
+    },
+    {
+     "h": "Características sobrenaturales"
+    },
+    {
+     "p": "Las características de los padres son irrelevantes para el Ritual de Fertilidad, por lo que es perfectamente posible elegir Virtudes Sobrenaturales como Sangre de gigantes, o Sangre feérica, aunque ninguno de los padres manifieste estas características. Sin embargo, el mago solo puede desarrollar un ritual que le otorgue poderes que se deriven de los reinos con los que tiene una conexión. Esto significa que solo un mago con la Virtud Magia feérica puede desarrollar hechizos que otorguen Virtudes feéricas, como Sangre feérica, y se aplican condiciones equivalentes a los rasgos Divinos e Infernales. El Don proporciona una conexión con el reino de la Magia."
+    },
+    {
+     "h": "Fetiches de fertilidad"
+    },
+    {
+     "p": "Los fetiches de fertilidad son pequeñas representaciones de una mujer embarazada fabricadas por una mujer bajo la tutela de un personaje que tiene la habilidad de Conocimiento Fertilidad. Sólo un fetiche de la fertilidad puede ser usado para añadir una bonificación al Total de Laboratorio del mago cuando se diseña un hechizo del Ritual de la Fertilidad. Si se utiliza un fetiche de la fertilidad, entonces el Ritual de la Fertilidad así desarrollado solo puede ser utilizado para un hijo de la mujer que hizo el fetiche."
+    },
+    {
+     "c": "Bono al Total de Laboratorio"
+    },
+    {
+     "f": "por Fetiche de Fertilidad : (Des + habilidad Manufactura) de la madre + habilidad Conocimiento Fertilidad del supervisor"
+    },
+    {
+     "p": "Una mujer debe construir su propio fetiche de fertilidad, pero puede usar virtualmente cualquier habilidad de manufactura que produzca un objeto físico. La construcción del fetiche de fertilidad ocupa a la mujer una estación, durante la cual debe ser supervisada por un personaje con la Habilidad Arcana Conocimiento Fertilidad. La creación de un fetiche de la fertilidad es automática, pero la habilidad de la madre y del supervisor afecta la bonificación que el mago obtiene. Un personaje solo necesita tener Puntuación en la Habilidad Conocimiento Fertilidad para supervisar la construcción de los fetiches, y puede supervisar un número de madres, por estación, igual hasta su Puntuación en la Habilidad Liderazgo. Esto no lo distrae de otros trabajos durante la estación Un fetiche de la fertilidad solo puede ser hecho por una mujer fértil, y en el proceso de creación de un fetiche de la fertilidad, la mujer lo imbuye con su fertilidad, con un peón de vis Creo, y le impide crear otro fetiche. El fetiche es una conexión arcana permanente con la madre, y con cualquier niño concebido bajo un Ritual de Fertilidad que utilice el fetiche. Al igual que las antiguas figuras fetiche (ver arriba), que fueron creadas por razones similares, la vis puede ser extraída de un fetiche de fertilidad. Esto destruye el fetiche y hace que la mujer sea infértil. Sin embargo, un fetiche puede mantenerse indefinidamente, dependiendo de los materiales utilizados en la construcción, y se utiliza para ayudar a inventar Rituales de Fertilidad para varios niños."
+    },
+    {
+     "h": "Repetición de un Ritual de Fertilidad"
+    },
+    {
+     "p": "Un Ritual de Fertilidad solo puede repetirse con éxito, sin riesgo, si el niño original muere. Sin embargo, un mago temerario puede experimentar con la repetición de un Ritual de Fertilidad, o un mago puede descubrir un texto de laboratorio para un Ritual de Fertilidad y realizarlo sin ser consciente de que está duplicando las acciones de otro. En cualquier caso, el mago gana inmediatamente un número de Puntos de Informidad igual a la mitad del coste en Puntos de Característica del ritual ( redondeando hacia arriba), lo que puede hacer que entre en el Crepúsculo de Mago (ArM5, página 141). El nuevo niño, cuando nazca, tiene Defecto Sobrenatural Menor Ritual de Fertilidad Corrupto (ver inserto)."
+    },
+    {
+     "caja": "Defecto Sobrenatural Menor Ritual de Fertilidad Corrupto",
+     "p": [
+      "La concepción del personaje fue influenciada por un Ritual de Fertilidad que ya había sido usado para influenciar el nacimiento de otro. El personaje es físicamente similar a su(s) predecesor(es), pero no idéntico; incluso podría ser de un sexo o raza diferente, siempre que esos factores no estuvieran determinados por el ritual. El personaje tiene una Conexión Afín a su(s) predecesor(es), y ellos a él, lo que proporciona un bono multiplicador +2 a la Penetración de los hechizos o habilidades mágicas que usen entre ellos (ArM5, página 136). El personaje también sufre una penalización de -3 en todas las interacciones sociales (ya que los demás perciben que hay algo que no está del todo bien en el personaje), y cada año, en su cumpleaños, gana un Punto de Informidad. A la muerte de su predecesor o predecesores, pierde Defecto Ritual de Fertilidad Corrupto, aunque los Puntos de Informidad sufridos permanecen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-cuevas",
+   "n": "Sistemas de cuevas",
+   "pags": "59-63",
+   "pdf": 59,
+   "bloques": [
+    {
+     "h": "Sistemas de cuevas"
+    },
+    {
+     "p": "Las principales fuentes de información sobre la Magia de la Fertilidad son las antiguas figuras fetiche que se encuentran normalmente en los sistemas de cuevas multicamerales, en las que alguna vez habitaron los miembros del culto a la fertilidad. Las cuevas se encuentran a menudo en zonas aisladas de la Europa Mítica, ya que es el aislamiento de los sistemas de cuevas lo que ha preservado las reliquias de los antiguos practicantes de la Magia de la Fertilidad: las cuevas más accesibles han visto sus tesoros saqueados o despojados a lo largo de los milenios. Para determinar si un personaje puede encontrar el sitio de una cueva en una zona determinada, haz una tirada de Percepción + Conocimiento de Área contra un Factor de Dificultad de 18. Por supuesto, el personaje solo puede encontrar tal sitio si el Director de Juego determina que hay una en el área local. Como el culto estaba muy extendido, la mayoría de las regiones de la Europa Mítica contienen algunos ejemplos, aunque obviamente no todas las cuevas de la Europa Mítica fueron utilizadas por el culto a la fertilidad."
+    },
+    {
+     "c": "Para Encontrar un Sistema de"
+    },
+    {
+     "f": "Cuevas Adecuado: Per + Conocimiento de Área vs. Factor de Dificultad 18"
+    },
+    {
+     "p": "Aunque hay variaciones, dictadas por la estructura física de las cuevas, cada sistema de cuevas utilizado por el antiguo culto a la fertilidad tiene una disposición similar que consiste en una serie de habitaciones conectadas por pasadizos. Las habitaciones típicas incluyen una cámara de cocina, cámaras para dormir, una cámara de parto, galerías, un pozo de basura y a veces una cámara de entierro. La cámara de parto, donde se encuentran las figuras fetiche, normalmente está en la parte posterior del sistema de cuevas. A veces hay un aura en el sistema de cuevas, que es más fuerte en las galerías, las cámaras de parto y las cámaras de entierro. El pozo de basura no suele formar parte del sistema principal de cuevas, sino que es un barranco o foso cercano en el que se vertían huesos de animales y otros restos de comida. Estos desechos se han descompuesto a lo largo de los milenios provocando el crecimiento de exuberantes y fértiles valles, que son ahora el signo revelador de una antigua morada cercana. La superfecundidad y la rica diversidad de la vida silvestre en estos valles también atrae a varios espíritus de la naturaleza, y estos se encuentran frecuentemente viviendo cerca de las cuevas que una vez fueron habitadas por el culto a la fertilidad."
+    },
+    {
+     "p": "Los antiguos practicantes de la Magia de la Fertilidad eran aparentemente muy conscientes de que las estatuillas fetiche que creaban formaban conexiones arcanas potencialmente peligrosas con la madre y el niño, por lo que la mayoría de las estatuillas se destruían una vez que la madre pasaba la edad de procrear. Otras figurillas fetiche han sido destruidas desde la ignorancia para extraer la vis que contenían. Algunas, sin embargo, permanecen -quizás olvidadas cuando la cueva fue abandonada apresuradamente debido a alguna amenaza, o dejadas intactas cuando una madre murió joven y sin hijos- y un sistema típico de cuevas podría contener dos o tres estatuillas."
+    },
+    {
+     "h": "Galerías de pintura rupestre"
+    },
+    {
+     "p": "Algunas cuevas tienen cámaras cuyas paredes están adornadas con pinturas, dibujadas en ocre y carbón, o en algunos casos raspadas directamente sobre la superficie de la roca. Las representaciones comunes en estas galerías incluyen animales como ciervos, íbices, caballos, bisontes y urogallos; trazas de manos y diagramas abstractos que describen la caza y los rituales de fertilidad. Estas representaciones se utilizaban para enseñar a los iniciados la caza o las habilidades de fertilidad, y un mago moderno también podría estudiar y aprender de estas imágenes."
+    },
+    {
+     "p": "Una galería que representa los Rituales de Fertilidad puede ser investigada por un mago, como una fuente de la Aprehensión necesaria para integrar la Magia de la Fertilidad y la teoría Hermética. Además, se puede construir un laboratorio en la galería, que (además de las bonificaciones y penalizaciones normales para el laboratorio) proporciona un bono +3 al Total de Laboratorio Creo Corpus (incluso durante el desarrollo de un Ritual de Fertilidad). Alternativamente, las pinturas pueden ser retiradas de la cueva y llevadas a un laboratorio remoto (incluso a un laboratorio en otra cueva de la galería), lo que reduce la bonificación del Total de Laboratorio a +1. Las pinturas rupestres que representan rituales de caza proporcionan un bono +1 a los Totales de Laboratorio, independientemente del lugar en el que se instalen. Un mago puede beneficiarse de no más de tres pinturas rupestres diferentes, y las réplicas de pinturas rupestres (ya sean producidas por medios mágicos o mundanos) no pueden utilizarse ni como fuentes de Aprehensión ni para proporcionar bonificaciones a un Total de Laboratorio. Esto se debe a que las grietas, la textura y la naturaleza de la superficie de la cueva añaden un significado resonante a la pintura, que no se conserva por una mera imagen. Las pinturas rupestres son más que imágenes: son artefactos del culto."
+    },
+    {
+     "p": "Un albañil mundano puede extraer con éxito una pintura rupestre con una tirada de estrés de Destreza + Manufactura Albañil contra un Factor de Dificultad de 15: una pifia significa que el albañil destruye la pintura. Una vez extraída, la pintura pesa alrededor de 180 kilogramos. Alternativamente, se puede usar un hechizo Rego Terram similar a Mano del Anticuario."
+    },
+    {
+     "c": "Mano del Anticuario"
+    },
+    {
+     "p": "ReTe 15 A: Toque, D: Solar, O: Ind El mago dibuja alrededor de una sección de piedra de hasta un paso de diámetro. Esa sección, con una profundidad de hasta una pulgada de espesor, flota fuera de la pared. Mientras el mago toca la piedra, es efectivamente ingrávida."
+    },
+    {
+     "p": "(Base 3, +1 Toque, +2 Solar, +1 Piedra)"
+    },
+    {
+     "h": "Ejemplo de sistemas de cuevas"
+    },
+    {
+     "p": "Por supuesto, cualquier mago que empiece a investigar cuevas aisladas en busca de antiguos fetiches y pinturas rupestres puede encontrarse con los actuales habitantes, que pueden no dar la bienvenida a la intrusión. Cualquiera o cualquier cosa puede vivir en una cueva: un ser feérico, un animal, una bestia mágica, un demonio, o nada en absoluto. La mayoría desconoce por completo cualquier conexión entre su cueva y las prácticas de un antiguo culto a la fertilidad. Exactamente lo que hay en cualquier cueva en particular está totalmente a discreción del Director de Juego, pero a continuación hay algunos ejemplos de lo que podría encontrarse en diferentes cuevas individuales."
+    },
+    {
+     "c": "La Cueva de Duergar"
+    },
+    {
+     "p": "Esta cueva tiene un aura feérica de 3 y es el hogar de un ser feérico de mal humor llamado Orpee. Orpee es un Duergar, una raza de seres feéricos enanos que son notoriamente maliciosos con los hombres, y trabaja en la herrería de un señor feérico local. La cueva de Orpee contiene dos galerías excelentes; una ilustra un ritual de caza, y la otra detalla un ritual de fertilidad. Orpee es muy aficionado a sus galerías y, cuando no está en la herrería, pasa su tiempo contemplando y protegiendo cuidadosamente las imágenes, que teme que los visitantes dañen o destruyan."
+    },
+    {
+     "caja": "Orpee",
+     "p": [
+      "Poder feérico: 15 (Terram) Características: Int 0, Per 0, Pre -2, Com -3, Fue +4, Vit +3, Des 0, Rap -1",
+      "Tamaño: -1 Edad: n/a (40)",
+      "Puntuación de confianza: 1 (3) Virtudes y defectos: Ninguno Rasgos de personalidad: Enojado +3,",
+      "Solitario +3, Intolerante +2 Reputación: Ser feérico enojado 4 (local)",
+      "Combate:",
+      "Garrote: Ini +1, Ataq +6, Def +4, Daño +6",
+      "Aguante: +5 Niveles de fatiga: n/a Penalizaciones por heridas: -1 (1-4),",
+      "-3 (5-8), -5 (9-12), Incapacitado (13-16)",
+      "Habilidades: Conocimiento de Área 2 (yacimientos de hierro), Atención 3 (subterránea), Pelea 4 (garrote), Socializar 1 (con Manufactureros), Manufactura Herrería 3 (herraduras), Cultura Feérica 2 (Duergar), Lengua Viva 5 (términos de herrería), Sigilo 4 (subterránea), Supervivencia 5 (subterránea)",
+      "Poderes:",
+      "Resplandor de hierro, 3 puntos, Ini +10, Terram: Orpee puede infligir una herida media a cualquiera con quien haga contacto ocular (para una descripción de los efectos de apuntar con Alcance Ocular ver ArM5, página 175).",
+      "Sentido del Hierro, 0 puntos, constante, Terram: Orpee puede sentir y es consciente de dónde está exactamente cualquier objeto de hierro, dentro de la habitación en la que se encuentra.",
+      "Equipo: Delantal de cuero, herramientas de trabajo en metal",
+      "Carga: 0 Vis: 1 peón de Terram en cada ojo. Apariencia: Orpee es un hombre fornido con brazos musculosos que lleva una ropa simple de cuero y un delantal de cuero con hollín del que cuelgan una serie de herramientas para trabajar el metal. Con poca luz, sus ojos tienen un cálido brillo naranja, como brasas moribundas."
+     ]
+    },
+    {
+     "caja": "Senna",
+     "p": [
+      "Poder feérico: 10 (Herbam)",
+      "Características: Int +1, Per +1, Pre +3, Com +2, Fue -2, Vit -2, Des +3, Rap +1",
+      "Tamaño: -1 Edad: n/a (30)",
+      "Puntuación de confianza: 1 (3) Virtudes y defectos: Ninguno Rasgos de personalidad: Celosa +3,",
+      "Astuta +2 Reputación: Ser feérico del bosque 4 (local)",
+      "Combate: Esquivar: Ini +1, Ataq n/a, Def +1, Daño n/a",
+      "Aguante: -1 Niveles de fatiga: n/a Penalizaciones por heridas: -1 (1-4),",
+      "-3 (5-8), -5 (9-12), Incapacitada (13-16)",
+      "Habilidades: Conocimiento de Área 3 (plantas), Atención 4 (bosques), Encanto 3 (hombres), Don de Gentes 2 (viajeros), Embaucar 3 (Orpee), Cultura Feérica 2 (bosques), Lengua Viva 5 (plantas), Profesión Herbolaria 4 (cultivo de plantas), Sigilo 7 (bosque), Supervivencia 3 (bosque)",
+      "Poderes:",
+      "En los árboles, 2 puntos, Ini +10, Herbam: Senna puede moverse dentro de cualquier planta viviente que sea más grande que ella. Es consciente de todo lo que le rodea, como es normal, y no puede ser dañada cuando está dentro de una planta, pero si la planta es destruida, Senna también lo es. Una planta puede ser destruida al ser desarraigada, o totalmente consumida por el fuego.",
+      "Ella puede dejar la planta de nuevo a voluntad.",
+      "Plegaria a las plantas, 1 punto, Ini +2, Herbam: Senna puede duplicar cualquier hechizo hermético de Creo Herbam de magnitud 2 o menos. Lenguaje de los Árboles, 0 puntos, constante, Herbam: Senna puede hablar con cualquier planta viviente.",
+      "Equipo: Vestido hecho de hojas",
+      "Carga: 0 Vis: 2 peones de Herbam en su cabello.",
+      "Esta vis puede ser cosechada sin dañar a Senna, aunque ella no dé permiso, y vuelve a crecer en primavera. Apariencia: Senna es una mujer pequeña y ágil con un tinte verde en su piel, y un largo pelo verde oliva, que se retuerce en varias hebras gruesas que tienen el aspecto de las raíces de un árbol joven. Lleva un vestido hecho de: en primavera, de hojas diminutas intercaladas con pequeñas flores blancas; en verano, de hojas verdes exuberantes; y en otoño, de hojas amarillas y anaranjadas que crujen. En invierno su vestido desaparece por completo, lo que la obliga, ligeramente avergonzada, a pasar la estación durmiendo dentro de un árbol."
+     ]
+    },
+    {
+     "p": "La esposa de Orpee, un espíritu del bosque llamado Senna, vive en una fértil hondonada cerca de la cueva, que tiene un aura de feérica de 2. Según los habitantes de la región cercana a la cueva, Seena cuida de las plantas del bosque y se encarga de plantar nuevos árboles donde los viejos han caído. Seena está celosa del tiempo que Orpee dedica a sus galerías y trata de convencer a los viajeros que pasan para que destruyan las galerías mientras Orpee está trabajando para que él la visite en su lugar. Está demasiado asustada por la reacción de Orpee como para intentarlo por sí misma."
+    },
+    {
+     "p": "La cueva contiene dos antiguos fetiches de la fertilidad."
+    },
+    {
+     "c": "La Cueva de las Luces"
+    },
+    {
+     "p": "El techo de este sistema de cuevas está lleno de pequeñas luces que son de hecho pequeños insectos mágicos, que brillan en la oscuridad como estrellas. La configuración de los insectos en el techo de la cueva en realidad coincide con el campo de estrellas fuera de la cueva, pero el campo de estrellas dentro de la cueva incluye estrellas adicionales que son invisibles a simple vista. Un personaje puede usar el techo de la cueva como una ayuda astronómica y gana un bono +3 a todas las tiradas de la Habilidad Artes Liberales (astronomía) hechas dentro de la cueva. Además, dos veces al año, los insectos que representan las posiciones de Júpiter y Marte pueden ser cosechados cada uno como vis y contienen un peón de vis Rego y Perdo, respectivamente. El momento exacto en que esto ocurre varía de año en año y es diferente para cada planeta, pero puede determinarse con una tirada exitosa de Inteligencia + Artes Liberales (astronomía) contra un Factor de Dificultad de 9. La cueva contiene dos fetiches de la fertilidad y una galería que representa el ritual de la fertilidad."
+    },
+    {
+     "c": "La Cueva del Gusano"
+    },
+    {
+     "p": "Un gran y antiguo gusano, de casi 30 metros de largo, habita esta cueva. La población local teme enormemente al gusano, especialmente sus frecuentes incursiones durante las inclemencias del tiempo, cuando come ganado perdido e incluso ocasionalmente algún pastor. Una vez, el gusano fue una criatura marina: nadó dentro de la cueva durante la inundación, y se quedó varado cuando las aguas retrocedieron. Desde entonces, el gusano se ha adaptado a vivir lejos del mar; de hecho, ha prosperado depredando el ganado de los granjeros locales. El gusano ya no desea volver al mar, pero cuando llueve recuerda la caricia envolvente del mar y se aventura desde la cueva para poder sentir de nuevo el agua fluyendo sobre su cuerpo. El gusano no conoce la Orden de Hermes ni ninguna otra institución humana; su única preocupación real es por sí mismo y su continua supervivencia. La cueva del gusano contiene tres antiguos fetiches de la fertilidad."
+    },
+    {
+     "c": "La Cueva Inundada"
+    },
+    {
+     "p": "En los milenios transcurridos desde que esta cueva fue abandonada por el culto a la fertilidad, se han producido varios terremotos que han perturbado la geografía de la región. Uno de los terremotos causó el desvío de un río, que inundó la cueva. Hoy en día, el río corre hacia la cueva y drena a través de un remolino en la cámara trasera de la misma. El remolino, a través de una red de túneles, alimenta un lago cercano. Un personaje que explore la cueva inundada se dará cuenta de que el agua fluye, con una velocidad rápidamente creciente, hacia la cámara trasera, Si entra en la cámara trasera debe, cada vez, hacer una tirada de Fuerza + Nadar contra un Factor de Dificultad de 12 para evitar ser absorbido por el remolino. Después de unos diez minutos de chocar y golpear a través de la red de túneles, un personaje que sea absorbido (o que entre voluntariamente) en el remolino es expulsado al lago. Cada minuto se hace una tirada de Vitalidad + Nadar para el personaje contra un Factor de Dificultad de 12; si la tirada falla el violento golpeteo inflige una herida de +15 (ver ArM5, página 266). Además, el personaje puede sufrir daños y ahogarse por falta de aire (ver ArM5, página 265). El sistema de cuevas contiene dos fetiches de la fertilidad que pueden ser recuperados desde el interior de la red de túneles inundados."
+    },
+    {
+     "c": "La Cueva de los Huesos"
+    },
+    {
+     "p": "Este sistema de cuevas tiene una única entrada formada por una fisura en la ladera de una montaña, y actualmente se utiliza como lugar de enterramiento por un grupo de pueblos que se agrupan a la sombra de la montaña. Los aldeanos han estado usando la cueva para este propósito durante siglos, y ahora la cueva está llena de los cadáveres esqueléticos de sus antepasados. Los misioneros romanos que adaptaron sus propios rituales, para aliviar las dudas de los aldeanos sobre la conversión, preservaron este excéntrico ritual de entierro cuando convirtieron la región al cristianismo."
+    },
+    {
+     "p": "Los aldeanos estarían muy disgustados al encontrar un mago interfiriendo con los restos de sus antepasados. Además, el sacerdote, que predica desde una iglesia en el pueblo más grande, teme que la presencia de los personajes moleste a la santa local cuyos huesos también están enterrados en la cueva, por lo que intenta reunir a los aldeanos contra los intrusos. Los huesos de la santa están alojados en un santuario en la parte trasera de la cueva, en lo que una vez fue la cámara de la fertilidad. La veneración de los aldeanos a la santa ha generado un aura divina de 4 en la cueva, y contiene tres antiguos fetiches de la fertilidad."
+    },
+    {
+     "caja": "El gusano en la cueva",
+     "p": [
+      "Poder mágico: 35 (Aquam) Características: Int -1, Per +1, Pre -2, Com -2, Fue +5, Vit +7, Des +3, Rap +3",
+      "Tamaño: +7 Edad: n/a (30)",
+      "Puntuación de confianza: 2 (10)",
+      "Virtudes y defectos: Ninguno",
+      "Rasgos de personalidad: Sigiloso +3, Egoísta +2 Reputación: Gusano malvado que vive en una cueva y causa tormentas 6 (local)",
+      "Combate:",
+      "Presa en espiral: Ini +3, Ataq +10, Def +5, Daño +10 El gusano ataca intentando envolver e inutilizar a las presas agarrándolas en espiral. Esto se resuelve usando las reglas de combate no letal (ArM5, página 258). Una vez que su presa está inconsciente, el gusano se la traga. Esta acción, cuando se completa, mata a la presa. Tarda media hora en tragar a un personaje de tamaño -1, una hora en tragar a un personaje de tamaño 0, dos horas en tragar a un personaje de tamaño +1 y seis horas en tragar a un personaje de tamaño +2. El gusano no puede tragar personajes más grandes y los más pequeños son tragados casi instantáneamente.",
+      "Aguante: +15 Niveles de fatiga: OK, 0/0/0, -1, -3, -5, Inconsciente",
+      "Penalizaciones por heridas: -1 (1-12),",
+      "-3 (13- 24), -5 (25-36), Incapacitado (37-48)",
+      "Habilidades: Conocimiento de Área 5 (sitios de emboscada), Atención 5 (movimiento), Pelea 5 (presa), Cazar 7 (presas perdidas en una tormenta), Conocimiento Mágico 3 (gusanos), Lengua Viva 5 (terminología de pastor), Sigilo 6 (esconderse), Supervivencia 10 (área local), Nadar 10 (grandes profundidades)",
+      "Poderes:",
+      "Herir el cielo, 10 puntos, Ini, Aquam: El gusano puede invocar un inmenso diluvio que hace que la lluvia caiga del cielo durante un periodo solar, sobre un área de unos 16 kilómetros de diámetro. Es virtualmente imposible para un individuo normal moverse durante el diluvio, y para cada personaje al aire libre, se hace una tirada de Vitalidad contra un Factor de Dificultad de 12 cada diez minutos. Si la tirada falla, el personaje pierde un nivel de Fatiga, y cualquier personaje que quede Inconsciente probablemente se ahogue. El diluvio también hace que los ríos de la zona se inunden, lo que puede causar daños que duren años.",
+      "Sabiduría de agua, 2 puntos, Ini +2, Aquam: El gusano puede duplicar cualquier hechizo Hermético de Intellego Aquam de nivel 25 o menos. Reconstrucción del cuerpo, 1 punto,Ini +5, Animal: El gusano puede reducir una herida que ha sufrido en un nivel cada vez que se utiliza este poder: una herida media se convierte en una herida leve y así sucesivamente. La única forma de evitar que el gusano repare una herida es cortar completamente su carne, infligiendo una herida incapacitante y luego separando físicamente los segmentos antes de que el gusano pueda empezar a reconectarlos, lo que hace reduciendo la herida incapacitante a una herida grave.",
+      "Vis: 10 peones de Aquam.",
+      "Apariencia: El gusano tiene 100 pies de largo, 5 pies de diámetro y está cubierto de una armadura ósea segmentada que originalmente protegía al gusano de la presión de las profundidades del océano. El gusano no tiene órganos sensoriales visibles, sino una boca abierta y sin dientes.",
+      "De hecho, el gusano percibe a través de delicados zarcillos a lo largo de su cuerpo, que detectan los cambios de presión. Aunque estos funcionan bien, el gusano tiene una penalización de -3 al hacer tiradas para detectar objetivos inmóviles. El gusano ataca envolviendo a su presa en sus espirales, constriñéndola hasta que muere, y luego lentamente tragándose el cuerpo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-consecuencias",
+   "n": "Consecuencias",
+   "pags": "63-64",
+   "pdf": 63,
+   "bloques": [
+    {
+     "h": "Consecuencias de la Magia de la Fertilidad"
+    },
+    {
+     "p": "La introducción del Ritual de la Fertilidad en la Orden de Hermes podría resultar en historias interesantes, y algunas posibilidades se describen a continuación. Exactamente cuál de estas historias, si alguna, se produce en tu saga debería depender de las acciones de los magos que desarrollen la Magia de la Fertilidad, y del alcance de tu saga. En cualquier caso, probablemente hay facciones dentro de todas las Casas de la Orden de Hermes que querrán aprovechar el desarrollo de los hechizos del Ritual de Fertilidad."
+    },
+    {
+     "l": [
+      "Un Archimago Bonisagus ofrece una gran cantidad de vis, o un número de libros valiosos, a cambio de que se les enseñe la Virtud Mágica del Ritual de Fertilidad. El Archimago quiere criar un número de aprendices con el Don con interesantes combinaciones de rasgos.",
+      "Un noble rico busca al mago para encargar un Ritual de Fertilidad para ayudar en la concepción de un heredero. Su hermano, que por lo demás es el heredero, se entera de ello e intenta evitar que el mago invente o realice con éxito el Ritual de la Fertilidad. Obviamente, el mago también corre el riesgo de ser censurado por interferir en los asuntos de los mundanos.",
+      "Un mago Mercere aprende la Virtud Mágica del Ritual de Fertilidad y desarrolla un nuevo avance para crear variantes de Creo Animal del Ritual de la Fertilidad, que utiliza para crear fantásticas monturas para los Boinas Rojas.",
+      "Los magos de una Alianza aislada aprenden la Virtud de Magia de la Fertilidad Ritual y se dedican a crear y entrenar a una serie de sirvientes con rasgos óptimos -incluyendo guardias, asesinos, cortesanos, espías y mercaderes. Dependiendo de la amplitud de sus ambiciones, los magos también pueden haber investigado un método para aislarse del efecto de Informidad de la repetición del Ritual de Fertilidad. Cuando los planes de los magos llaman la atención de la Orden en general, afirman que este verdadero ejército es solo una contingencia defensiva, pero un Quaesitor investigador teme que se haya descubierto un intento masivo de interferir en el mundo mundano.",
+      "Los rumores del descubrimiento del Ritual de la Fertilidad por parte de la Orden de Hermes llegan al Papado en Roma, y un monje dominico, llevando una carta de la Inquisición, se encarga de investigar a la Orden de Hermes. La Iglesia está preocupada tanto por el resurgimiento de lo que ve como rituales de parto paganos, como por la perspectiva de una alarmante explosión en el número de personas con el Don."
+     ]
+    },
+    {
+     "caja": "Santa Anna-Marie",
+     "p": [
+      "Santa Anna-Marie era una niña que vivía en uno de los pueblos cercanos hace 200 años. En ese momento, el señor local había impuesto un duro régimen fiscal a las aldeas, que no pudieron cumplir debido a una mala cosecha. No convencido, o indiferente, a las afirmaciones de pobreza de los aldeanos, el señor envió a sus soldados a la aldea para recaudar por la fuerza los impuestos no pagados. Un tenso enfrentamiento entre los soldados y los hombres de la aldea se disipó milagrosamente con la oferta de Anna-Marie de regresar con los soldados al castillo del señor para que ella pudiera suplicar por la aldea. Pasaron varias semanas y luego, para deleite de los aldeanos, Anna-Marie regresó acompañada por el cantero del señor. Anna-Marie había rezado por la liberación de su pueblo en el viaje al castillo y, a su llegada, no solo avergonzó al señor para que le concediera al pueblo una desgravación fiscal, sino que también le convenció para que enviara a su cantero a construir una iglesia para los aldeanos. Todos los aldeanos ayudaron en la construcción de la iglesia, y fue rápidamente completada. En los años siguientes, las cosechas mejoraron y la aldea pudo cumplir con las demandas de impuestos más razonables del señor, quien frecuentemente asistía a misa en la nueva iglesia. Anne-Marie pasó el resto de su vida limpiando la iglesia y cocinando para los sacerdotes itinerantes que predicaban al pueblo. A su muerte fue internada en la cueva de los huesos, y desde entonces ha sido venerada por los aldeanos.",
+      "Poder Divino: 25",
+      "Características: Int +5, Per +5, Pre +5, Com +5, Fue n/a, Vit n/a, Des n/a, Rap n/a",
+      "Tamaño: 0 Edad: n/a",
+      "Puntuación de confianza: 2 (10) Virtudes y defectos: Ninguno",
+      "Rasgos de personalidad: Pía +3, Atenta +2, Benévola +2 Reputación: Santa 6 (local), Santa 2 (eclesiástico)",
+      "Combate: n/a",
+      "Aguante: n/a Niveles de fatiga: n/a Penalizaciones por heridas: n/a Habilidades: Ninguna Poderes:",
+      "La recompensa del mañana, 2 puntos, Ini +0, Herbam: Este poder permite a la santa crear instantáneamente suficiente comida para alimentar a una gran multitud -a menudo sacos de grano o panes horneados.",
+      "Aterrorizar al no creyente, 2 puntos, Ini +18, Mentem: Esta maldición causa miedo en el objetivo, aterrorizándolo de la santa y su poder y forzándolo a huir. Hay que superar una tirada contra un Factor de Dificultad 12 de rasgo de personalidad valiente o equivalente para sobreponerse a este terror, que dura hasta el amanecer. Reconocimiento del Mal, 1 punto, Ini +10, Vim: Este poder obliga a cualquier demonio dentro del Alcance Voz del peticionario a declarar su naturaleza Infernal, diciendo en voz alta que es un demonio. La Penetración de este milagro (Poder Divino - 5) debe ser igual o superior al Poder Infernal del demonio para que sea efectivo.",
+      "Equipo: ropas blancas Carga: 0 (0)",
+      "Vis: 0 Apariencia: Santa Anna-Marie no suele aparecer ante los fieles, pero cuando lo hace es como una joven, de unos 13 años, vestida con una sencilla túnica de color blanco puro, acompañada de un delicado, pero inidentificable, perfume."
+     ]
+    }
+   ]
+  }
+ ]
+}

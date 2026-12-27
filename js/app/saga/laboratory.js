@@ -16,7 +16,7 @@ import { conIcono } from '../estandarte.js';
 import { S } from './state.js';
 import { confirmButton, dbWrite, falta, field, inp, localPut, openModal, sagaChanged, sel, shrinkImage, stamp, toast } from './core.js';
 import { zoomImg } from '../blocks.js';
-import { canWrite, labDe, numv, sgn } from './rules.js';
+import { puede, SIN_PERMISO, canWrite, labDe, numv, sgn } from './rules.js';
 import { openGenerarLab } from './generadores.js';
 import { openObjeto } from '../objetos.js';
 import { openLabAsist } from './labasist.js';
@@ -253,7 +253,7 @@ function esquemaSec(content, lab, D, pj) {
 
 /* ---------- la pestaña «Laboratorio» de la ficha */
 function pjLab(content, id, pj) {
-  const D = labData(), lab = labDe(id), mio = canWrite();
+  const D = labData(), lab = labDe(id), mio = puede('laboratorios', lab || { dueno: id });
   // the enchanted-item generator, with this magus's Lab Totals (objetos.js)
   const disenar = conIcono(h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjeto({ pjId: id }) }, 'Diseñar un objeto mágico'), 'anillo'), asist = h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabAsist(id) }, 'Asistentes de laboratorio');
   const imprimir = h('button', { type: 'button', class: 'btn ghost', title: 'Las dos hojas de Laboratorio de «Alianzas», rellenas con su laboratorio y su sanctum, en una pestaña nueva', onclick: () => import('./hojasimp.js').then(m => m.imprimirLab(id)) }, 'Imprimir la hoja de laboratorio');
@@ -366,6 +366,7 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
   const D = labData();
   if (!D) { toast('Cargando las reglas del laboratorio… vuelve a pulsar en un momento.'); return; }
   const ex = labId ? S.lab[labId] : null;
+  if (canWrite() && !(ex ? puede('laboratorios', ex) : puede('laboratorios', { dueno: pjId }) || puede('laboratorios'))) { toast(SIN_PERMISO); return; }
   const pj = S.pj[pjId] || {};
   const d = JSON.parse(JSON.stringify(Object.assign({ n: '', tam: 0, perf: 0, vd: [], obj: [], ajuste: {}, espAjuste: {}, descartes: [], rasgos: '', foco: '', desc: '' }, base || ex || {})));
   if (!d.n) d.n = pjId ? 'Laboratorio de ' + (pj.nombre || 'magus') : 'Laboratorio de la alianza';
@@ -661,6 +662,7 @@ function openLabChooser(pjId) {
     const de = l.dueno ? (S.pj[l.dueno] ? S.pj[l.dueno].nombre : 'otro magus') : '';
     const suyo = l.dueno === pjId;
     const btn = suyo ? h('span', { class: 'fh', text: 'Ya es el suyo' })
+      : l.dueno && !puede('laboratorios', l) ? h('button', { type: 'button', class: 'btn ghost', disabled: true, title: SIN_PERMISO }, 'Elegir')
       : l.dueno ? confirmButton('Elegir', 'Pulsa otra vez: deja de ser de ' + de, async () => { if (await asignar(l._id, pjId, 'Laboratorio de ' + (pj.nombre || 'el magus'))) close(); })
         : h('button', { type: 'button', class: 'btn ghost', onclick: async () => { if (await asignar(l._id, pjId, 'Laboratorio de ' + (pj.nombre || 'el magus'))) close(); } }, 'Elegir');
     const prev = l.dueno || l.previo, ajeno = prev && prev !== pjId && numv(l.perf) > 0;

@@ -2,9 +2,9 @@
 import { ABBR, artOf, artVar, DATA, DOCS, esc, h, ICON, IMG, scrollHint } from './base.js';
 import { conIcono } from './estandarte.js';
 import { PATH } from './tree.js';
+import { LIBROS_TEXTO } from './librostexto.js';
 import { monta } from './buscador.js';
-import { renderBlocks } from './blocks.js';
-import { glanceNode, homeSaga } from './saga/home.js';
+import { cargada, cargaSaga } from './carga.js';
 
 /* ---------------------------------------------------------------- views */
 const page = document.getElementById('page');
@@ -53,7 +53,7 @@ function viewDoc(doc, sheetId, anchor, keepY) {
   if (secs.length > 1) {
     content.appendChild(h('nav', { class: 'toc', 'aria-label': 'Secciones' }, secs.map(s => h('a', { class: 'chip', href: '#' + doc.id + '--' + sheet.id + '--' + s.id, html: (artOf(s.a) ? '<span class="dot art-' + ABBR[artOf(s.a)].toLowerCase() + '" style="--art:' + artVar(artOf(s.a)) + '"></span>' : '') + esc(s.a) }))));
   }
-  content.appendChild(renderBlocks(sheet.blocks, { doc: doc, sheet: sheet }));
+  content.appendChild(cargada().blocks.renderBlocks(sheet.blocks, { doc: doc, sheet: sheet }));
   page.appendChild(content);
   document.title = doc.title + (doc.sheets.length > 1 ? ' · ' + sheet.title : '') + ' — Europa Mítica';
   // focus handling
@@ -136,6 +136,9 @@ function reinoInfernalCard() {
     h('div', { class: 'db', text: 'El libro «Realms of Power: The Infernal» (en inglés) con calculadoras: auras, regiones y vis infernales, pecado y tentación, el Diablo y los demonios, los personajes infernales, los maleficia, el Ars Goetia, la magia negra y las tradiciones infernales.' }),
     h('div', { class: 'dm', text: 'Una pestaña por tema' })]));
 }
+/* the books read whole in the common viewer (librostexto.js) */
+const librosTextoCards = () => Object.keys(LIBROS_TEXTO).map(r => h('a', { class: 'dcard', href: '#' + r }, h('div', { class: 'in' }, [
+  h('div', { class: 'dt1', text: LIBROS_TEXTO[r].t }), h('div', { class: 'db', text: LIBROS_TEXTO[r].blurb }), h('div', { class: 'dm', text: 'Una pestaña por tema' })])));
 function reinoDivinoCard() {
   return h('a', { class: 'dcard', href: '#reino-divino' }, h('div', { class: 'in' }, [
     h('div', { class: 'dt1', text: 'El Reino Divino' }),
@@ -159,7 +162,11 @@ function lordsOfMenCard() {
 function folderSection(top) {
   const s = h('section', { class: 'folder-sec' });
   s.appendChild(h('div', { class: 'folder-h' }, [h('h2', { text: top.f }), top.about ? h('span', { class: 'path', text: top.about }) : null]));
-  if (top.glance && top.glance.length) s.appendChild(glanceNode(top.glance));
+  if (top.glance && top.glance.length) {
+    const hueco = s.appendChild(h('div'));
+    const pon = m => hueco.replaceWith(m.home.glanceNode(top.glance));
+    if (cargada()) pon(cargada()); else cargaSaga().then(pon, () => null);
+  }
   const grid = h('div', { class: 'docs' });
   (function walk(node, trail) {
     (node.children || []).forEach(c => { if (c.d) grid.appendChild(docCard(DOCS[c.d], trail.join(' / '))); });
@@ -167,6 +174,16 @@ function folderSection(top) {
   })(top, []);
   if (grid.children.length) s.appendChild(grid);
   return s;
+}
+
+/* el panel lateral del invitado (también lo usa saga/home.js) */
+function ladoInvitado() {
+  const box = document.getElementById('sagaside'), mbox = document.getElementById('masterside');
+  if (!box) return;
+  box.innerHTML = '';
+  if (mbox) mbox.innerHTML = '';
+  box.appendChild(h('div', { class: 'guest-side' }, [h('p', { text: 'Estás como invitado: ves las ayudas públicas. Entra para abrir tu saga, tus personajes y las estaciones.' }),
+    h('button', { type: 'button', class: 'btn', onclick: () => window.EM_WEB.entrar() }, 'Entrar o crear cuenta')]));
 }
 
 /* the saga's own page: what belongs to this saga only (season, characters, its vis and treasury, its spreadsheets) */
@@ -177,7 +194,7 @@ function viewSaga() {
   page.appendChild(h('div', { class: 'crumbs' }, [h('a', { href: '#inicio', text: DATA.root.short }), h('span', { class: 'sep', text: '/' }), h('span', { text: 'La saga' })]));
   page.appendChild(h('header', { class: 'home-hero saga-hero' }, h('div', null, [
     h('div', { class: 'k', text: 'Tu saga' }), h('h1', { text: name }), h('p', { class: 'lead', text: DATA.sagaLead || '' })])));
-  page.appendChild(homeSaga());
+  page.appendChild(cargada().home.homeSaga());
   if (saga) {
     const sec = folderSection(Object.assign({}, saga, { f: 'Documentos de la saga', about: 'Solo los ve esta saga' }));
     if (sec.querySelector('.dcard') || sec.querySelector('.glance')) page.appendChild(sec);
@@ -223,7 +240,7 @@ function viewHome(q) {
     h('p', { text: 'Material de consulta compartido por todas las sagas: guías para diseñar hechizos, maleficios y ritos feéricos, el compendio de virtudes y defectos, la pantalla del jugador, las tablas de artesanía y el Bestiario del libro.' })]));
   DATA.tree.filter(n => !n.saga).forEach(top => {
     const sec = folderSection(top), grid = sec.querySelector('.docs');
-    if (top.f === 'Ayudas de juego') { (grid || sec).insertBefore(reglasCard(), grid ? grid.firstChild : null); (grid || sec).appendChild(hechizosCard()); (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(noHermeticaCard()); (grid || sec).appendChild(ordenCard()); (grid || sec).appendChild(reinoMagicoCard()); (grid || sec).appendChild(lordsOfMenCard()); (grid || sec).appendChild(artAcademeCard()); (grid || sec).appendChild(reinoInfernalCard()); (grid || sec).appendChild(reinoDivinoCard()); }
+    if (top.f === 'Ayudas de juego') { (grid || sec).insertBefore(reglasCard(), grid ? grid.firstChild : null); (grid || sec).appendChild(hechizosCard()); (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(noHermeticaCard()); (grid || sec).appendChild(ordenCard()); (grid || sec).appendChild(reinoMagicoCard()); (grid || sec).appendChild(lordsOfMenCard()); (grid || sec).appendChild(artAcademeCard()); (grid || sec).appendChild(reinoInfernalCard()); (grid || sec).appendChild(reinoDivinoCard()); (grid || sec).append(...librosTextoCards()); }
     folders.appendChild(sec);
   });
   if (q) input.value = q;
@@ -244,4 +261,4 @@ function focusPending() {
   });
 }
 
-export { enfoca, focusPending, page, pendingFocus, viewDoc, viewHome, viewSaga };
+export { enfoca, focusPending, ladoInvitado, page, pendingFocus, viewDoc, viewHome, viewSaga };

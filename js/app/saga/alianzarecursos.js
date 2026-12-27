@@ -14,7 +14,7 @@ import { confirmButton, dbWrite, field, inp, localPut, openModal, sel, stamp, to
 import { esPlan, panelViabilidad } from './alianzaviabilidad.js';
 import { lista } from './filtros.js';
 import { miniFila } from './imagenes.js';
-import { canWrite, curSeason, numv } from './rules.js';
+import { puede, canWrite, curSeason, numv } from './rules.js';
 import { libroLabel, libroPts } from './libros.js';
 import { cargarNombres } from './librosnombres.js';
 import { recursosAlAzar } from './alianzaazar.js';
@@ -23,7 +23,8 @@ import { autoGuardado, restaura } from './autoguardado.js';
 
 const PESTANAS = [['biblioteca', 'Biblioteca'], ['recursos', 'Puntos de Construcción']];
 const normName = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const esMaster = () => S.owner === true && canWrite();
+// whoever may change another covenant: the master, and a player with the permission «alianzas»
+const esMaster = () => puede('alianzas');
 const tefo = t => (ABBR[artOf(t.tec)] || '?') + (ABBR[artOf(t.forma)] || '?');
 const ptsTexto = t => Math.ceil((Number(t.nivel) || 0) / 5);
 let clave = 0;

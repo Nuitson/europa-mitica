@@ -1,0 +1,1641 @@
+{
+ "fuente": "«Magia Limítrofe, edición revisada» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "c-gruagachan",
+   "n": "Gruagachan y entrenamiento",
+   "pags": "62-64",
+   "pdf": 62,
+   "bloques": [
+    {
+     "h": "Gruagachan"
+    },
+    {
+     "p": "Los Gruagachan (pronunciados: GROOuh-guk-an; singular: Gruagach, pronunciado: GROO-uh-guk) son una tradición de hechiceros limítrofes descendientes de los antiguos sacerdotes pictos del dios Gruagach. Los pictos eran un pueblo originario de lo que hoy es Escocia, descrito por los invasores romanos como bárbaros feroces cubiertos de tatuajes. Gruagach - el dios picto del sol, las plantas y los animales - ha sido casi olvidado fuera de los Gruagachan, cuyo número está disminuyendo. Pero adoran en secreto a la deidad, mantienen un culto en su honor y adoptan su nombre de él."
+    },
+    {
+     "p": "Los Gruagachan actúan como jueces de Gruagach, otorgando bendiciones e infligiendo terribles maldiciones con el fin de lograr la justicia poética. Gruagach también les otorga un alma externa que evita la muerte por daño físico, así como la magia del tatuaje, la capacidad de cambiar de forma, un talento para crear ilusiones y recibir Premoniciones, y unos compañeros animales invisibles llamados fetches. Sin embargo, los hechiceros limítrofes pagan un precio por estos favores, ya que la Informidad transforma lentamente a cada Gruagachan en un troll."
+    },
+    {
+     "p": "Los Gruagachan se encuentran principalmente en el Tribunal Loch Leglean, pero también existen en los Tribunales de Stonehenge y Hibernia. Los Gruagachan tienen una larga historia con la Orden de Hermes. Eran amargos rivales de la tradición que se convertiría en la Casa Diedne, tanto antes como después de su ingreso en la Orden, y debido a esa animosidad se unieron al mago Damhan-Allaidh contra la Orden. Después de la Guerra del Cisma y la destrucción de la Casa Diedne, las relaciones entre la Orden y el Gruagachan se calmaron un poco. Algunos Gruagachan incluso se han unido a la Orden, pero la gran mayoría sigue siendo independiente."
+    },
+    {
+     "h": "Generación de personajes"
+    },
+    {
+     "p": "Hay tanto Gruagachan con el Don como sin el Don. Un Gruagach sin el Don es tratado como un personaje compañero al asignar Virtudes y Defectos, mientras que un Gruagach con el Don puede ser tratado como un mago o como un personaje compañero, a discreción de la compañía."
+    },
+    {
+     "p": "Un Gruagachan recibe puntos de experiencia utilizando las reglas normales de la generación de personajes antes del aprendizaje. Los Gruagachan con el Don son usualmente tomados como aprendices en la adolescencia, al mismo tiempo que un niño mundano puede comenzar un aprendizaje, entre los 10 y los 15 años de edad. El aprendizaje de Gruagach generalmente dura 10 años."
+    },
+    {
+     "p": "Después de una formación inicial en la lengua picta, el maestro Gruagach realiza el ritual necesario para la Apertura del Don. Este ritual, que dura una estación, le otorga al aprendiz de Gruagach una puntuación de 0 en las siguientes Artes: Dar, Tomar, Bendición, Maldición, Forma, y Visión. El Total de Apertura del maestro Gruagach es su Total de Laboratorio Dar Visión , descrito más adelante. Este total sólo importa si el estudiante tiene Habilidades Sobrenaturales preexistentes. El proceso de Apertura del Don se describe en la Introducción de este libro."
+    },
+    {
+     "p": "El Gruagach también puede realizar cualquiera de las actividades de laboratorio descritas en este capítulo. Después de abrir el Don del Gruagach, el jugador puede gastar puntos de experiencia en cualquiera de estas Artes, y no necesita comprar ninguna de las Virtudes correspondientes. El aprendizaje de Gruagach le otorga al personaje 160 puntos de experiencia en cualquier Habilidad, incluyendo las Arcanas o las Artes Gruagach, y 80 niveles de hechizos. Después del aprendizaje de Gruagach, el personaje acumula experiencia utilizando las reglas estándar."
+    },
+    {
+     "p": "Los Gruagachan sin el Don generalmente no se toman como aprendices durante la infancia. A menudo no comienzan a entrenar en magia Gruagach hasta mucho más tarde en la vida. Un Gruagachan sin el Don sólo puede ganar puntos de experiencia en Artes para las que posea las Virtudes correspondientes. A veces los maestros Gruagach encuentran individuos que nacen con las Virtudes requeridas y los entrenan en su magia; sin embargo, esto es algo raro. Con mayor frecuencia, un potencial estudiante que exhibe el temperamento adecuado y posee las Virtudes de la Sangre de gigantes, Grande o Cambiaformas -que son consideradas como favores otorgados por Gruagach- es reclutado por un Gruagach, quien luego lo inicia en la tradición. Los personajes sin el Don que se vuelven Gruagach a través de la Iniciación también deben tomar los Defectos infligidos por las Ordalías que se asocian a cada uno de los rituales. Debido a que las Técnicas de Gruagach son Virtudes Mayores, ningún Gruagach puede ser un personaje grog."
+    },
+    {
+     "p": "El aprendizaje del Gruagach sin el Don es más corto, y a menudo los aprendices no reciben la Iniciación en todas las Artes Gruagach. Debido a que los Gruagach sin el Don siguen siendo miembros de sus comunidades, reciben su entrenamiento mientras mantienen sus vocaciones normales. El aprendizaje de un aprendiz sin el Don generalmente dura de tres a cinco años. Por cada año de entrenamiento, el jugador puede gastar 16 puntos de experiencia en Habilidades o Artes Gruagach y elegir 8 niveles de hechizos."
+    },
+    {
+     "caja": "Nueva virtud: Gruagach",
+     "p": [
+      "Gratuita, estatus social El personaje es un miembro de la tradición mágica Gruagach. El personaje puede realizar actividades de laboratorio de Gruagach y es miembro de un colectivo Gruagach. Esta Virtud es compatible con muchas otras Virtudes y Defectos Sociales, y con Rico y Pobre. Un Gruagach normal debe dedicar tiempo a mantenerse a sí mismo. Los Gruagachan sin el Don usualmente hacen esto realizando sus profesiones normales, pero los Gruagachan con el Don más poderoso pueden realizar servicios para la comunidad, proveer servicios a los señores locales, o recibir recompensas por hacer cumplir la justicia - estos servicios son usualmente gestionados por los Gruagachan sin el Don, los cuales se comunican con la población general."
+     ]
+    },
+    {
+     "h": "Entrenamiento"
+    },
+    {
+     "p": "La tradición mágica del Gruagachan es en gran parte oral, y hay pocos textos conocidos sobre las Artes de los Gruagachan. Los maestros Gruagach entrenan inicialmente a sus estudiantes de uno en uno. Si un Gruagach ya no tiene acceso a un maestro, debe mejorar sus habilidades a través del estudio de la vis, la exposición o la aventura. Las habilidades también pueden ser elevadas por la práctica, pero el Gruagachan no puede mejorar sus Artes a través de la práctica."
+    },
+    {
+     "c": "Habilidades típicas de Gruagach"
+    },
+    {
+     "p": "Un Gruagach con el Don acabado su aprendizaje debe tener una puntuación de 2 en Picto y Conocimiento Gruagach, así como Puntuaciones de 1 en todas las Artes Gruagach. Más allá de estos requisitos, el Gruagach puede tener cualquier habilidad apropiada para el concepto de personaje. Las habilidades comunes incluyen Concentración, Cultura Feérica, Precisión, Don de Gentes, Conocimiento Mágico y Penetración."
+    },
+    {
+     "p": "Los Gruagachan con el Don son capaces de aprender mucha más magia que sus contrapartes sin el Don. Son capaces de obtener las Virtudes de Fetch y de Alma Externa, pero sólo pueden hacerlo después de que sean capaces de tomar estudiantes sin el Don como propios. Esto requiere que el Gruagach tenga una puntuación de 2 en ambas Técnicas de Gruagach, de 4 en Picto, de 5 en las cuatro Formas Gruagach, y una puntuación de Conocimiento Gruagach suficiente para Iniciar a los estudiantes sin el Don. En la sección \"Iniciación Gruagach con el Don\" se enumeran los Guiones para la obtención de las Virtudes de Fetch y de Alma Externa."
+    },
+    {
+     "c": "Habilidades de Gruagach"
+    },
+    {
+     "p": "Conocimiento Gruagach: Este es el Conocimiento de (Organización) de los Gruagachan. Un personaje con esta Habilidad tiene conocimiento de las clases generales de cosas que la magia Gruagach puede hacer, las identidades de otros Gruagachan poderosos y los secretos de la tradición. Los secretos de Gruagach incluyen el conocimiento de Gruagach - la deidad patrona de los Gruagachan - los ritos necesarios para invocar a Gruagach, y los rituales para Iniciar a otro en los poderes de la tradición. Debido a que los Gruagachan sin el Don juegan un papel tan importante en los colectivos de Gruagach, esta Habilidad es estudiada extensamente."
+    },
+    {
+     "p": "Lenguaje Picto: Esta es una Lengua Muerta en la Europa Mítica, y sólo es conocida por los Gruagachan. Para los Gruagachan es un lenguaje sagrado y mágico para aprender y usar su magia. Picto es el equivalente Gruagach de la Teoría (Magia limítrofe), y proporciona al Gruagachan el mismo tipo de información que Teoría Mágica proporciona a los magos. Es especialmente útil para inventar nuevos hechizos, evitar los efectos de la Informidad y crear inscripciones Gruagach."
+    },
+    {
+     "p": "La habilidad mágica de un Gruagach está limitada por su conocimiento de Picto. Con una puntuación de Picto de 1, las Artes de un Gruagach no pueden exceder una puntuación de 5. Con una puntuación de 2 en Picto, las Artes del Gruagach no pueden superar la puntuación de 15. Con un puntaje de 3 en Picto, el Gruagach puede tener Puntuaciones de Artes que no excedan de 30. Con una puntuación de 4 en Picto, no hay límite en las Puntuaciones de Artes Gruagach."
+    },
+    {
+     "h": "Virtudes y Defectos"
+    },
+    {
+     "p": "Además de las Virtudes No-Herméticas listadas en el capítulo introductorio, los Gruagachan pueden tener las siguientes Virtudes y Defectos. Un personaje sin el Don debe poseer una de las Virtudes Sangre de gigantes, Grande, o Cambiaformas y al menos un par de Técnicas y Formas Gruagach para acceder a las habilidades de esta tradición limítrofe."
+    },
+    {
+     "c": "Virtudes de Gruagach"
+    },
+    {
+     "p": "Con la excepción de la Virtud de Fetch, la lista de Virtudes a continuación sólo es adecuada para personajes Gruagach o personajes de una tradición mágica relacionada."
+    },
+    {
+     "c": "Magia de Cailleach"
+    },
+    {
+     "p": "Mayor, Sobrenatural La tradición de Gruagach del personaje ha incorporado aspectos de los seguidores de Cailleach, la diosa de la tierra Picta y compañera de Gruagach. Cuando el personaje lanza un hechizo espontáneo, el Arte aplicable menor se duplica antes de que el Total de Lanzamiento se divida por dos."
+    },
+    {
+     "c": "Alma Externa"
+    },
+    {
+     "p": "Mayor, Sobrenatural Esta virtud evita que un personaje muera a causa de una herida física. Un Gruagach sólo puede obtener esta Virtud a través de la Iniciación, como se describe más adelante. Como parte del proceso de iniciación, el personaje y su mentor colocan el alma del personaje en un objeto separado. El personaje debe proteger este objeto estrechamente porque cualquier Daño que se le haga, aunque sea un solo rasguño, mata al personaje."
+    },
+    {
+     "p": "Mientras que el alma externa del personaje está intacta, no puede ser decapitado ni se le puede cortar una extremidad. Ninguna magia o fuerza física puede desmembrar al personaje, y no puede recibir ninguna herida que resulte en Incapacidad o Muerte. Si la Tabla de Daño indica que el personaje sufriría muerte o una herida incapacitante, el Director de Juego debe distribuir la cantidad de Daño entre múltiples niveles de heridas hasta que todo el Daño sea aplicado al personaje."
+    },
+    {
+     "p": "Por ejemplo, Domhnall el Gruagach sufre un ataque de lanza devastador en el que el Daño Total supera en 30 puntos a su Aguante Total. Normalmente esto significaría la muerte inmediata para Domhnall, pero el Gruagach tiene un Alma Externa, por lo que el Director de Juego consulta la Tabla Daño (ArM5, página 255) y notifica al jugador de Domhnall que su personaje ha sufrido una Herida Grave y una herida media (18 + 12 = 30, Domhnall es Grande)."
+    },
+    {
+     "p": "Cada vez que una Herida al personaje deba ser redistribuida de esta manera, el personaje sufre un Punto de Informidad a menos que el jugador supere una tirada de dado de estrés + Vitalidad + Picto del personaje contra un Factor de Dificultad de 9."
+    },
+    {
+     "p": "Si, en una sola batalla, un personaje sufre Puntos de Informidad que exceden la puntuación de Picto del personaje, el jugador debe tirar por efectos negativos de Informidad en ese momento. Los efectos de la informidad se describen en la sección Peligros Mágicos, Informidad de este capítulo."
+    },
+    {
+     "p": "El Alma Externa también confiere el beneficio de Resistente a la edad al personaje. Un personaje con la Virtud del Alma Externa sufre de una Informidad de 1 punto por año debido al efecto místico continuo; ver ArM5, página 250. El proceso de extraer el alma de un personaje es irreversible."
+    },
+    {
+     "c": "Dar"
+    },
+    {
+     "p": "Mayor, Sobrenatural Esta Virtud le da al personaje la Técnica de Dar. Es un Arte Difícil que avanza como Habilidad. Se describe con más detalle más adelante en este capítulo y es inútil a menos que el personaje también posea una de las Formas de este capítulo."
+    },
+    {
+     "c": "Tomar"
+    },
+    {
+     "p": "Mayor, Sobrenatural Esta Virtud le da al personaje la Técnica de Tomar. Es un Arte Difícil que avanza como Habilidad. Se describe con más detalle más adelante en este capítulo y es inútil a menos que el personaje también posea una de las Formas de este capítulo."
+    },
+    {
+     "c": "Maestro Gruagach"
+    },
+    {
+     "p": "Menor, estatus social El personaje es el líder de un colectivo de Gruagach. El personaje tiene estudiantes sin el Don que le proporcionan muchas de las necesidades básicas de la vida. A cambio de estas necesidades, el personaje debe gastar una estación al año en la formación de los estudiantes. Si el personaje es Pobre, sólo tiene unos pocos seguidores con relativamente pocos recursos, por lo que debe dedicar una cantidad normal de tiempo cada año a mantenerse a sí mismo, además del tiempo que dedica a Enseñar. Si el personaje es Rico, tiene muchos aprendices o algunos recursos. El grupo debe determinar el nivel de experiencia de los estudiantes y sus identidades."
+    },
+    {
+     "c": "Bendición"
+    },
+    {
+     "p": "Menor, Sobrenatural Esta Virtud le da al personaje la Forma Bendición. La Forma avanza como un Arte. Se describe con más detalle más adelante en este capítulo y es inútil a menos que el personaje también posea una Técnica de este capítulo."
+    },
+    {
+     "c": "Maldición"
+    },
+    {
+     "p": "Menor, Sobrenatural Esta Virtud le da al personaje la Forma Maldición. La Forma avanza como un Arte. Se describe con más detalle más adelante en este capítulo y es inútil a menos que el personaje también posea una Técnica de este capítulo."
+    },
+    {
+     "c": "Fetch"
+    },
+    {
+     "p": "Menor, Sobrenatural Los Gruagachan utilizan sus fetches en su magia, y no necesitan poseer esta Virtud para hacerlo, pero otros personajes también pueden tener acceso a un fetch. Los fetches son esencialmente compañeros animales invisibles, no corpóreos y mágicos. Un fetch no interactúa con su entorno y sólo puede solidificarse si es necesario para advertir a su amo del peligro inminente; por ejemplo, un fetch puede golpear a su amo o tropezar con él para evitar que pise una trampa o caiga hacia su muerte. Los fetches a menudo encarnan algún aspecto de la personalidad de sus amos - un personaje engañoso puede tener un fetch de un lobo, mientras que un personaje sabio puede poseer un fetch de un cuervo o un búho, por ejemplo."
+    },
+    {
+     "p": "Esta Virtud le da al personaje acceso constante a su fetch. El fetch tiene la Habilidad Sobrenatural Clarividencia con una puntuación de 9, y es muy vigilante. El fetch advierte al personaje cuando siente el peligro. Es casi imposible atraer al personaje a una emboscada o a cualquier forma de trampa sin que el personaje sea advertido. La advertencia puede ser difícil de interpretar para el personaje, y a veces puede ser injustificada porque el fetch sólo tiene la astucia de un animal muy brillante. Los Gruagachan sin esta Virtud sólo pueden utilizar su fetch a través de la magia de Visión, y puede que ni siquiera sepan la forma que toma."
+    }
+   ]
+  },
+  {
+   "id": "c-magia",
+   "n": "Magia gruagach",
+   "pags": "65-69",
+   "pdf": 65,
+   "bloques": [
+    {
+     "c": "Magia Gruagach flexible"
+    },
+    {
+     "p": "Menor, Sobrenatural Los hechizo formulaicos del gruachan son más versátiles que la mayoría. En lugar de poder variar el Alcance, la duración o el objetivo de un hechizo conocido en 10 niveles, el Gruagach puede variar los hechizos en 15 niveles."
+    },
+    {
+     "c": "Transformación"
+    },
+    {
+     "p": "Menor, Sobrenatural Esta Virtud le da al personaje la Forma de Transformación. La Forma avanza como un Arte. Se describe con más detalle más adelante en este capítulo y es inútil a menos que el personaje también posea una Técnica de este capítulo."
+    },
+    {
+     "c": "Dominio del tatuaje"
+    },
+    {
+     "p": "Menor, Sobrenatural Un personaje con la Virtud de la Dominio del tatuaje es más hábil que otros al crear tatuajes Gruagach. El Gruagach puede reducir el coste de vis de un tatuaje en su puntuación en Picto, pero el coste nunca puede ser menos de la mitad del coste habitual."
+    },
+    {
+     "c": "Visión"
+    },
+    {
+     "p": "Menor, Sobrenatural Esta Virtud le da al personaje la Forma de Visión. La Forma avanza como un Arte. Se describe con más detalle más adelante en este capítulo y es inútil a menos que el personaje también posea una Técnica de este capítulo."
+    },
+    {
+     "c": "Gruagach bien entrenado"
+    },
+    {
+     "p": "Menor, Sobrenatural Debido a la habilidad del maestro del Gruagach o su extenso tiempo estudiando con él, el personaje puede gastar 50 puntos de experiencia extra en Artes Gruagach y tomar 25 niveles extra de hechizos. Esta Virtud puede ser tomada varias veces."
+    },
+    {
+     "c": "Defectos de Gruagach"
+    },
+    {
+     "p": "La lista de defectos que aparece a continuación sólo es adecuada para personajes Gruagach o personajes de una tradición mágica relacionada."
+    },
+    {
+     "c": "Sin magia de tatuajes"
+    },
+    {
+     "p": "Mayor, Sobrenatural El Gruagach es incapaz de entender la creación de tatuajes. El personaje no puede crear o investigar un tatuaje Gruagach."
+    },
+    {
+     "c": "Propenso a la Transmutación"
+    },
+    {
+     "p": "Mayor, Sobrenatural El personaje es especialmente propenso a sufrir una Transmutación, el equivalente Gruagach al Crepúsculo. El jugador debe tirar para resistir la Transmutación con una sola pifia mágica, en lugar de en una pifia doble como la mayoría de los Gruagachan."
+    },
+    {
+     "c": "Artes limítrofes incompatibles"
+    },
+    {
+     "p": "Menor, Sobrenatural El personaje no puede usar una combinación de una Técnica y una Forma. El personaje debe poseer la capacidad de usar la Técnica y la Forma. Por ejemplo, un personaje podría ser incapaz de usar los encantamientos de Dar Bendición, pero aún así podría usar los hechizos de Tomar Bendición, Dar Maldición, Dar Transformación o Dar Visión."
+    },
+    {
+     "c": "Magia Inflexible"
+    },
+    {
+     "p": "Menor, Sobrenatural Los hechizo formulaicos del Gruagach no son tan versátiles como la mayoría. En lugar de poder variar el Alcance, la Duración y el Objetivo de un hechizo conocido en 10 niveles, el Gruagach sólo puede variar sus hechizos en 5 niveles."
+    },
+    {
+     "c": "Gruagach pobremente entrenado"
+    },
+    {
+     "p": "Menor, Sobrenatural Debido a la incompetencia o negligencia del maestro del Gruagach, el personaje debe gastar 50 puntos de experiencia menos en Artes Gruagach y tomar 25 niveles de hechizos menos de lo normal. Este Defecto puede ser tomado varias veces, pero no puede reducir la experiencia adquirida a 0."
+    },
+    {
+     "c": "Magia del Tatuaje débil"
+    },
+    {
+     "p": "Menor, Sobrenatural El Gruagach no es capaz de entender completamente la creación del tatuaje. Reduce a la mitad el Total de Laboratorio del personaje cada vez que éste cree o investigue un tatuaje de Gruagach."
+    },
+    {
+     "c": "Virtudes y Defectos Herméticos para Gruagachan"
+    },
+    {
+     "p": "Los personajes Gruagach pueden poseer el equivalente de un número de Virtudes y Defectos Herméticos; sin embargo, algunos de los siguientes sólo son apropiados para personajes con el Don."
+    },
+    {
+     "p": "Virtudes mayores herméticas: Maestría de la magia, Don silencioso, Focus mágico mayor, Estudio polivalente."
+    },
+    {
+     "p": "Virtudes menores Herméticas: Estudiante aplicado, Afinidad con (Arte), Magus cuidadoso, (Forma) Depurada, Hechizos rápidos, Experimentador, Control de la magia, Genio inventivo, Estímulo vital, Focus mágico menor, Memoria mágica, Fuente de vis personal, Maña con Arte, Efectos complementarios, Maestro experimentado, Circunstancias especiales, Magia discreta."
+    },
+    {
+     "p": "Defectos mayores herméticos: Don estridente, Deficiencia en (Técnica), Condición necesaria, Magia dolorosa, Restricción, Magia de contacto, Despilfarrador de vis."
+    },
+    {
+     "p": "Defectos menores herméticos: Magus descuidado, Bloqueo creativo, Deficiencia en (Forma), Circunstancias adversas, Falta de control, Artes incompatibles, Maestro infame, Ofensivo para los animales, Vulnerable al poder divino, Vulnerable al poder feérico, Vulnerable al poder infernal, Obtuso, Magia impredecible, Efectos secundarios, Magia débil, Magia extraña."
+    },
+    {
+     "p": "El Gruagach sólo puede tomar Virtudes o Defectos Herméticos de la lista anterior, a menos que la compañía decida lo contrario, pero si la compañía decide que un personaje Gruagach puede tener Magia silenciosa, debe ser tratado como una Virtud Mayor. La compañía puede añadir Virtudes y Defectos a esta lista de otros libros de Ars Magica Quinta Edición si es apropiado. Los Gruagachan sin el Don nunca deberían tener los Defectos Enano o Pequeño, ya que estos Defectos son considerados como antítesis de Gruagach y un signo de su desaprobación."
+    },
+    {
+     "h": "Magia Gruagach"
+    },
+    {
+     "p": "Los Gruagachan son capaces de combinar sus artes para obligar a los personajes a cumplir con ciertas órdenes y prohibiciones o a sufrir terribles consecuencias. También pueden conceder a los personajes Bendiciones de Virtudes o Bonificaciones a Habilidades, o Maldiciones de Defectos y Penalizaciones a Habilidades, que duran mientras no se cumplan ciertas condiciones. Los Gruagachan también puede transformarse a sí mismo o a otros en apariencia y forma. Los Gruagachan más poderosos son capaces de ofrecer a sus objetivos un destello del futuro."
+    },
+    {
+     "h": "Artes Gruagach"
+    },
+    {
+     "p": "Para lanzar cualquiera de estos hechizos, el personaje debe poseer conocimiento de la Técnica y Forma aplicable, la cual está representada por una puntuación de 0 en el Arte aplicable. Un personaje sin el Don que no posea una Virtud para un Arte en particular no puede utilizar las guías listadas aquí independientemente de su conocimiento de otras Técnicas o Formas."
+    },
+    {
+     "c": "Técnicas Dar"
+    },
+    {
+     "p": "Esta Técnica gobierna la habilidad de un Gruagach para otorgar bendiciones, infligir maldiciones, impartir formas y proveer visiones a otros. No tiene un equivalente hermético cercano, pero abarca aspectos de la mayoría de las Técnicas. También puede infligir maldiciones y geasa (singular: geas) a un objetivo."
+    },
+    {
+     "c": "Tomar"
+    },
+    {
+     "p": "Esta técnica permite que un Gruagach elimine algo de un objetivo. Un hechizo de Tomar puede eliminar un aspecto de un objetivo o simplemente adquirir un componente del mismo. Este Arte cubre casi todas las Técnicas Herméticas. Puede permitir que una persona se recupere de la magia hostil, y puede adquirir información sobre un objetivo. Los hechizos de Tomar también pueden eliminar las Virtudes de un personaje y reducir sus Habilidades."
+    },
+    {
+     "c": "Formas Bendición"
+    },
+    {
+     "p": "Esta Forma otorga al Gruagach la habilidad de conferir Virtudes, otorgar bonos a Habilidades, y mejorar las Características de otros personajes. En todos los casos, el Gruagach debe equilibrar el beneficio con una prohibición específica de las acciones del objetivo, que si se viola hace que el beneficio desaparezca. Cuanto más poderoso sea el beneficio concedido, más difícil será el hechizo. Los hechizos de Bendición permiten que el personaje anule ciertas Virtudes o Habilidades que posee un personaje. Esta Forma no puede afectar a algunas Virtudes - Estatus Sociales y Virtudes Divinas, Infernales, Herméticas y Feéricas, por ejemplo. Las virtudes que afectan a la acumulación de puntos de experiencia, dan acceso a Habilidades específicas o conceden objetos físicos no pueden verse afectadas."
+    },
+    {
+     "c": "Maldición"
+    },
+    {
+     "p": "Esta Forma permite al Gruagach infligir Defectos a un objetivo o reducir sus Características y Habilidades. Todos los hechizos Dar Maldición deben contener una condición que, si el objetivo la cumple, elimina la maldición. Los hechizos Tomar Maldición permiten al lanzador eliminar sus propias maldiciones o los efectos persistentes de magia, maldiciones u otros hechizos lanzados sobre un individuo."
+    },
+    {
+     "c": "Transformación"
+    },
+    {
+     "p": "Esta Forma permite que el Gruagach cambie la forma de otra persona. Un hechizo Dar Transformación sólo funcionará en un objetivo dispuesto, y el lanzador puede conceder aspectos de otra criatura al objetivo o permitir que el objetivo tome otras formas. Tomar Transformación obliga a otro a cambiar de su forma actual a otra. Un hechizo de Tomar puede devolver al objetivo a su forma original o forzarlo a una forma extraña."
+    },
+    {
+     "c": "Visión"
+    },
+    {
+     "p": "Esta Forma permite a un lanzador manipular la percepción del mundo de un sujeto. Esta Forma no sólo gobierna el uso de las ilusiones de un Gruagach, sino que también permite a un personaje percibir cosas más allá de sus sentidos normales, incluyendo la detección de vis. En su forma más poderosa, puede dar al objetivo un anticipo de un posible futuro."
+    },
+    {
+     "h": "Hechizos Gruagach"
+    },
+    {
+     "p": "Un Gruagach lanza hechizos de una manera casi idéntica a la de sus homólogos herméticos. Los Gruagachan son capaces de lanzar hechizos espontáneos, pero siempre deben gastar fatiga cuando los lanzan. Los Gruagachan son capaces de aprender y lanzar hechizos formulaicos también, y aquí es donde sobresalen. Sus hechizo formulaicos son mucho más adaptables que los de los Magos Herméticos. Pero esta adaptabilidad tiene un precio, y los Gruagachan no son capaces de realizar lanzamientos ceremoniales ni de realizar Rituales."
+    },
+    {
+     "p": "Un Gruagach usa las siguientes fórmulas para lanzar sus hechizos:"
+    },
+    {
+     "c": "Puntuación de Lanzamiento:"
+    },
+    {
+     "f": "Técnica + Forma + Vitalidad + Modificador del aura"
+    },
+    {
+     "c": "Total de Lanzamiento"
+    },
+    {
+     "p": "Formulaico: Puntuación de"
+    },
+    {
+     "f": "Lanzamiento + Dado"
+    },
+    {
+     "c": "Total de Lanzamiento"
+    },
+    {
+     "p": "Espontáneo: (Puntuación de"
+    },
+    {
+     "f": "Lanzamiento + dado de estrés) / 2"
+    },
+    {
+     "p": "Para los hechizos formulaicos, el lanzador tiene éxito y no pierde ninguna fatiga si el Total de Lanzamiento Formulaico es mayor o igual al nivel del hechizo. Cuando el Total de Lanzamiento Formulaico es menor que el nivel de hechizo, pero fallar por menos de 10 del nivel de hechizo, el lanzador pierde un nivel de Fatiga pero el hechizo es lanzado con éxito. Si la diferencia entre el nivel de hechizo y Total de Lanzamiento Formulaico es superior a 10, el hechizo falla y el personaje pierde 1 nivel de Fatiga."
+    },
+    {
+     "p": "Los Gruagachan son capaces de variar los efectos de su magia Formulaica hasta cierto punto. Pueden lanzar cualquiera de sus hechizos conocidos con un Alcance, Duración u Objetivo diferente. El hechizo final debe estar a menos de 10 niveles del hechizo original y el nuevo Alcance, Duración u Objetivo debe ser uno que esté disponible para el personaje. El éxito del lanzamiento, la pérdida de fatiga y la penetración se calculan en base al nivel de lanzamiento del hechizo final. Esto funciona igual que la Virtud Hermética Magia formulaica flexible, pero permite que el Gruagach altere 10 niveles de hechizos."
+    },
+    {
+     "c": "Dominio de Hechizos"
+    },
+    {
+     "p": "Los Gruagachan pueden dominar sus hechizo formulaicos como lo hacen los Magos Herméticos (ver ArM5, página 140-141). Además de las Habilidades de Maestría que figuran en la Quinta Edición del Ars Magica, el Gruagachan puede usar cualquier otra Habilidad de Maestría que la compañía decida que es apropiada. La única excepción es que en ningún caso un Gruagach puede tener la Habilidad de Maestría: Lanzamiento silencioso. La siguiente Habilidad de Maestría también está disponible para el Gruagachan."
+    },
+    {
+     "c": "Lanzamiento flexible"
+    },
+    {
+     "p": "La Puntuación de Maestría del Gruagach se añade al número de niveles por los que puede variar la Alcance, Duración u Objetivo de un hechizo formulaico conocido."
+    },
+    {
+     "c": "Alcances, Duraciones y Objetivos"
+    },
+    {
+     "p": "Al igual que los hechizos herméticos, todos los hechizos contenidos en este capítulo deben tener un Alcance, Duración y Objetivo. Sólo los parámetros que se indican a continuación están disponibles para su uso en los hechizos Gruagach. Los parámetros básicos para los hechizos Transformación y Visión son Personal, Momentáneo e Individuo. Los parámetros básicos para los hechizos de Bendición y Maldición son Conversación, Momentáneo e Individuo. Los hechizos que varían de estos parámetros son más difíciles de lanzar, y el nivel del hechizo aumenta con los parámetros más poderosos."
+    },
+    {
+     "p": "Todos los hechizos Gruagach requieren vocalización. Un Gruagach nunca puede lanzar un hechizo en silencio, a menos que el Alcance sea Personal, y no tenga la Virtud de la Magia silenciosa. Un Gruagach no necesita sentir el objetivo de su hechizo si la víctima puede oír el sonido de su voz y el Gruagach es capaz de describir al objetivo, incluso en términos muy vagos."
+    },
+    {
+     "p": "Por ejemplo, un Gruagach que cree que alguien puede estar escuchando a escondidas su conversación podría poner un geas en contra de \"cualquiera que no se ocupe de sus propios asuntos\". Si hubiera alguien dentro del alcance del sonido de la voz del Gruagach que cayera dentro de esta descripción, el geas podría afectar a esa persona."
+    },
+    {
+     "p": "El Alcance Conversación es equivalente al Alcance Hermético: Toque/Ocular. El Gruagach sólo puede utilizar este Alcance si está involucrado en una conversación con el objetivo deseado, el objetivo debe escuchar al lanzador verbalizar el hechizo, y el lanzador debe estar a unos tres pasos de su objetivo."
+    },
+    {
+     "p": "Un Gruagach puede, usando las duraciones Geas (Condición) o Límite (Condición),crear hechizos que duran hasta que se disipan al cumplirse alguna condición. La condición debe ser especificada cuando se lanza el hechizo y no puede cambiar durante la duración del hechizo. Estas duraciones se describen con más detalle más adelante en este capítulo."
+    },
+    {
+     "h": "Actividades de laboratorio Gruagach"
+    },
+    {
+     "p": "Aunque los Gruagachan utilizan la misma mecánica básica que los magos herméticos para sus actividades de laboratorio, su alcance es mucho más limitado. Sólo pueden realizar cuatro actividades: inventar hechizos, tatuajes encantados, manipulación de vis y creación de Textos de Laboratorio. Los \"laboratorios\" de Gruagach son cosas sencillas, muy diferentes de los equivalentes herméticos. Un laboratorio para un Gruagach consiste en poco más que material de escritura y cualquier Texto de Laboratorio que el personaje pueda poseer."
+    },
+    {
+     "p": "El Total de Laboratorio de un Gruagach se determina de la misma manera que el de un mago Hermético, excepto que el Lenguaje Picto sustituye a Teoría Mágica."
+    },
+    {
+     "p": "Total de Laboratorio: Técnica"
+    },
+    {
+     "f": "Gruagach + Forma Gruagach + Inteligencia + Lenguaje Picto + Modificador de Aura"
+    },
+    {
+     "c": "Aprender e inventar nuevos"
+    },
+    {
+     "p": "HECHIZOS"
+    },
+    {
+     "p": "Los Gruagachan pueden aprender hechizos de maestros e inventarlos exactamente como lo hacen sus homólogos herméticos (ver ArM5, página 151)."
+    },
+    {
+     "c": "Tatuajes encantados"
+    },
+    {
+     "p": "Los Gruagachan pueden encantar los tatuajes que confieren efectos mágicos a su portador. El Gruagach usa las mismas reglas que los magos herméticos para crear un Encantamiento Menor. Ver ArM5, página 153. El Gruagach sustituye su puntuación de Lenguaje Picto por la de Teoría Mágica en el cálculo de su Total de Laboratorio. Un Gruagach no puede crear objetos imbuidos ni objetos con cargas."
+    },
+    {
+     "p": "Un Gruagach puede usar cualquier combinación de Técnicas y Formas que conozca para crear un tatuaje. Los tatuajes de Dar Bendición se utilizan de manera diferente. Los hechizos de Bendición siempre deben usar la Duración Límite (Condición), pero un encantamiento que otorga una Bendición puede utilizar cualquiera de las Duraciones Gruagach. Además, un Gruagach puede encantar un tatuaje que le otorga una Bendición a sí mismo."
+    },
+    {
+     "p": "Un tatuaje tiene una puntuación de material base de 2, multiplicada por un modificador de tamaño. Un tatuaje diminuto, aproximadamente del tamaño de una oreja, tiene un multiplicador de 1. Un tatuaje del tamaño de una palma o la frente tiene un multiplicador de 2. Un tatuaje que cubre una extremidad entera o el cuero cabelludo tiene un multiplicador de 3. Un tatuaje que cubre la parte de atrás o de adelante de un torso tiene un multiplicador de 4. Un tatuaje encantado debe estar diseñado específicamente para el receptor, y, por lo tanto, no causa informidad cuando se crea, ni si afecta brevemente al receptor con un poderoso efecto místico. Los tatuajes que ponen al personaje bajo un efecto místico a largo plazo causan, sin embargo, Informidad. Además, un tatuaje no puede ser recreado a partir de un Texto de Laboratorio, a menos que sea asignado al mismo destinatario por alguna razón. Debido a que un tatuaje se convierte en una parte integral del receptor, utiliza el Alcance Gruagach Personal y el Objetivo Individuo. Los tatuajes ganan bonificaciones materiales basadas en los minerales o plantas utilizados en los tintes, y las bonificaciones de Forma basadas en la forma del tatuaje."
+    },
+    {
+     "p": "Los tatuajes de Gruagach suelen tener forma de animales e imitan la forma de las tallas de los Pictos. Debido a la herencia pagana de sus tatuajes, las zonas de tatuaje Gruagachan usualmente no son fácilmente visibles."
+    },
+    {
+     "c": "Ejemplo: Tatuaje de Jabalí"
+    },
+    {
+     "p": "Domhnall quiere crear un tatuaje para concederse un bono a su habilidad Un Arma. Decide que un jabalí es la forma más apropiada. Domhnall tiene una puntuación de 2 en Dar, 14 en Bendición y 3 en Lenguaje Picto, una Inteligencia de 2, y trabaja en un aura mágica de nivel 3, lo que le da un Total de Laboratorio de 24. También conoce un hechizo de nivel 25 similar, que añade +5, y el bono de Forma del jabalí añade +3, para un total de 32. Si la puntuación de Lenguaje Picto de Domhnall fuera un punto más alta, obtendría la bonificación completa de +4 por la forma del jabalí. Domhnall puede crear un efecto único de nivel 16 como máximo."
+    },
+    {
+     "p": "Un hechizo de Dar Bendición de nivel 15 proporciona una puntuación de +2 a una sola Habilidad para una Duración de Diámetro (nivel 10, +1 Diámetro). Debido a que Domhnall tiene 1 nivel de sobra, sólo puede usar el efecto dos veces al día. El tatuaje requiere una estación para ser creado, requiere dos peones de vis Animal o Corpus, y no necesita ser más grande que una oreja humana."
+    },
+    {
+     "c": "Vis"
+    },
+    {
+     "p": "Los Gruagachan pueden utilizar vis en bruto para lanzar hechizos. El modificador de Puntuación de Lanzamiento, los modificadores de pifia y el límite de vis son los mismos que para los magos herméticos (ver ArM5, página 133). Los Gruagachan también pueden estudiar a partir de vis en bruto utilizando las reglas normales (ver ArM5, página 246). El conocimiento de su tradición de las Artes no encaja perfectamente con las Artes Herméticas. El Director de Juego debe usar el sentido común para permitir qué vis puede ser estudiada o usada en el lanzamiento de hechizos. Si los efectos de un hechizo pueden ser duplicados por un hechizo hermético, cualquier vis que se pueda usar para ayudar a ese hechizo debe beneficiar al Gruagach. El Gruagach puede estudiar desde diferentes clases de vis en la misma estación, siempre y cuando todas las clases puedan ser utilizadas por un solo Arte Gruagach."
+    },
+    {
+     "p": "Los hechizos que usan el Arte de Dar generalmente se corresponden con la vis de Rego o Creo, y los que usan el Arte de Tomar generalmente pueden usar vis Intellego, Rego, o Perdo, dependiendo del hechizo específico. En general, los hechizos de Bendición y Maldición se pueden beneficiar del uso de vis of Corpus, Mentem, o de la Forma del objetivo del hechizo. El efecto específico puede permitirles utilizar Formas adicionales. Los hechizos de Transformación siempre pueden usar las Formas apropiadas para el objetivo del hechizo y la Forma en la que se transforma el objetivo. Todos los hechizos de Transformación también pueden usar vis Muto para ayudar en su lanzamiento. Los hechizos de Visión son aumentados por vis Imaginem, cuando afectan las apariencias, y vis Vim cuando se conceden visiones."
+    },
+    {
+     "p": "Un Gruagach puede extraer un número de peones de vis Vim de un aura mágica igual a una décima parte de su Total de Laboratorio de Dar Visión. El Gruagach también puede mover vis en bruto de una forma física a otra en un día, para lo cual utiliza las mismas reglas que para los Magos Herméticos (ver ArM5, página 150). El Gruagach está limitado en el número de peones que puede usar en una sola estación a dos veces su puntuación en Lenguaje Picto. El Gruagach debe marcar la nueva forma física a la que se transfiere la vis con intrincados diseños en Picto, haciendo que sus contenedores de vis sean muy distintivos."
+    },
+    {
+     "caja": "Alcances, duraciones y objetivos adecuados",
+     "p": [
+      "Alcance: Personal, Conversación (0/+1) y Voz (+1/+2)",
+      "Duración: Momentáneo, Diámetro (+1), Solar (+2), Lunar (+3) y Geas/Límite (ver más adelante)",
+      "Objetivo: Individuo, Grupo (+1) y Línea de sangre (+2)"
+     ]
+    },
+    {
+     "caja": "Bonos de Transformación Gruagach",
+     "p": [
+      "Oso: +3 Fuerza , +5 Defensa vs. ataques Pájaro: +5 vuelo mágico Jabalí: +3 ferocidad, + 4 ataque Toro: +3 Vitalidad Cuervo: + 3 Comunicación, +5 otorgar conocimiento o sabiduría Paloma: +6 otorgar visiones o Premoniciones Águila: +7 mejorar la vista, +3 Percepción Cabra silvestre: +3 Destreza Halcón: +3 Rapidez Caballo: +3 Vitalidad, +5 movimiento mágico León: +3 Presencia, 5 valentía Perdiz: +6 ocultación Salmón: +4 otorgar longevidad Ciervo: +5 mejorar la audición, +6 virilidad Cisne: +4 otorgar suerte Lobo: +6 mejorar el olfato, +7 ferocidad"
+     ]
+    },
+    {
+     "c": "Textos de laboratorio"
+    },
+    {
+     "p": "Los Gruagachan crean y utilizan los textos de laboratorio de la misma manera básica que los textos de laboratorio herméticos (véase ArM5, página 161). La única diferencia es que el Picto es el lenguaje mágico de los Gruagachan, y reemplaza al latín para determinar el número de niveles que se pueden escribir por estación."
+    },
+    {
+     "p": "Los Gruagachan no utilizan el alfabeto latino para sus textos, sino el alfabeto Picto de Ogham. El Gruagach talla sus textos en piedra, varas de madera u otros medios duraderos. Un personaje con una puntuación de 1 en Artes Liberales puede ser alfabetizado en Ogham, si puede encontrar un maestro. Hay muy pocas personas en la Europa Mítica que sepan leer y escribir en Ogham, fuera de los Gruagachan con el Don. La mayoría de los Gruagachan sin el Don no están alfabetizados en Ogham, e incluso entre los Gruagachan con el Don la alfabetización es poco común y las bibliotecas extensas son raras, lo que hace que los textos de laboratorio que existen sean muy valiosos."
+    },
+    {
+     "caja": "Magia espiritual",
+     "p": [
+      "La magia de los Gruagachan no puede afectar a los muertos ni a sus espíritus. Sin embargo, algunos Gruagachan son capaces de contactar, convocar y comandar espíritus usando otras fuentes de poder. Si un jugador desea crear un personaje de este tipo, debe consultar las reglas del Ars Goetica (Realms of Power: The Infernal, página 114)."
+     ]
+    },
+    {
+     "caja": "Semilla de historia: En busca de la torre de los hechiceros",
+     "p": [
+      "Un Gruagach que está distanciado de su maestro quiere obtener las Virtudes de Fetch de Alma externa a través de la autoiniciación. El Gruagach descubre que los Guiones están inscritos en un conjunto de piedras en pie bajo el control de los personajes. ¿Cómo reaccionan los personajes cuando el Gruagach y sus aliados intenten acceder a las piedras? El Gruagach no explica su verdadera razón para buscar las piedras, y no quiere que permanezcan en manos de la Orden. Los personajes pueden no estar dispuestos a dárselas al Gruagach porque son importantes para el acceso a una regio o parte de una fuente de vis. Si las piedras desaparecen, los personajes investigan. ¿Las tomó el Gruagach, o las tomó su maestro para causar problemas al aprendiz descontento?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-defensas",
+   "n": "Iniciaciones y defensas",
+   "pags": "69-73",
+   "pdf": 69,
+   "bloques": [
+    {
+     "h": "Iniciaciones de Gruagach con el Don"
+    },
+    {
+     "p": "Debido a que enseñar nuevas Habilidades Sobrenaturales una vez que las Artes han sido abiertas es en gran parte imposible, el Gruagachan debe Iniciar a sus estudiantes en estas habilidades adicionales. Los siguientes Guiones sólo están disponibles para Gruagachan con el Don y deben ser completados en el orden presentado."
+    },
+    {
+     "c": "Total de Iniciación de Gruagach:"
+    },
+    {
+     "p": "Presencia + Conocimiento Gruagach + Bono de Guión"
+    },
+    {
+     "p": "Aunque el camino típico de la Iniciación es que un Gruagach de alto nivel actúe como Mistagogo e inicie a su aprendiz, éste no es el único camino. Los Guiones de Iniciación escritos existen, pero estos Guiones son extremadamente raros y a menudo son grabados en grandes piedras en escritura Ogham en lugares peligrosos o casi inaccesibles. Cuando el Gruagach tiene un Mistagogo para Iniciarlo, se utilizan las Puntuaciones del Mistagogo. Si un Gruagach debe autoIniciarse en una Virtud, se utilizan sus Puntuaciones y el Factor de Dificultad de Iniciación más alto."
+    },
+    {
+     "c": "Ritual de llamar al Fetch"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15/18 Bono de Guión: +13 (+3 Búsqueda, +9 Ordalía mayor, +1 Simpatía)"
+    },
+    {
+     "p": "El Gruagach debe viajar a una cima de montaña especial dentro de una poderosa aura mágica. Comenzando en la noche de luna llena, el Gruagach ayuna hasta que descubre lo que busca. El jugador debe tener éxito en una tirada de Vitalidad + Concentración contra un Factor de Dificultad de 9 en tres intentos consecutivos. Cada intento toma seis horas de tiempo. Después de un día sin agua, el personaje comienza a sufrir carencia (ver ArM5, página 265)."
+    },
+    {
+     "p": "El fetch es un espíritu mágico que es un aspecto de la personalidad del personaje y una extensión de su alma. Un Fetch es siempre un animal noble y debe ser seleccionado utilizando las Guías presentadas en la sección \"Elegir la Bestia interior\" del capítulo de Bjorner de Houses of Hermes: Mystery Cults, página 19. Los animales nobles no son animales domésticos ni alimañas. Existen equivalentes salvajes de animales domésticos; un jabalí es adecuado, pero un cerdo común no lo es. Al final del ayuno, el personaje gana la Virtud Fetch y el Defecto Restricción. El personaje nunca puede usar magia en cualquier tipo de animal del tipo de su Fetch. Por ejemplo, si el Fetch del personaje es un lobo, nunca podrá usar magia en los cánidos, ya sean salvajes o domesticados."
+    },
+    {
+     "c": "Extraer el alma de su cáscara"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 21/30 Bonificación de Guión: +22 (+3 Búsqueda, +9 Ordalía mayor, +3 Ordalía menor, +3 Búsqueda, +3 Tiempo de Mistagogo, +1 Tiempo de Iniciado)"
+    },
+    {
+     "p": "Antes de la Iniciación, el personaje debe realizar varias tareas. Debe localizar a una persona con el Don que sea adecuada como aprendiz. El Gruagach debe jurar un solemne Voto para formar adecuadamente a todos sus aprendices, lo que requiere que posea la Habilidad y Puntuaciones de Artes necesarias para formar a un aprendiz sin impartir Defectos, y que dedique suficiente tiempo a la formación de manera que las Puntuaciones del aprendiz sean suficientes para formar a los aprendices por su propia cuenta. El Gruagach también debe localizar una piedra mágica perfecta que le servirá de recipiente para su alma. La piedra es generalmente de una sola pieza y posee algún significado místico. El Mistagogo y el Iniciado pasan juntos una estación completando el ritual para extraer el alma del Iniciado y colocarla en la piedra. Al final de la estación, el Gruagach gana la Virtud del Alma externa y el Defecto Don estridente, o pierde el Don silencioso si el personaje lo poseía."
+    },
+    {
+     "h": "Iniciaciones de Gruagach sin el Don"
+    },
+    {
+     "p": "Gruagachan sin el Don son incapaces de obtener Virtudes Sobrenaturales a través de la enseñanza, como pueden hacer los individuos con el Don. Cada una de las Artes del Gruagach sin el Don deben ser ganadas a través de un Guión de Iniciación. Cada Guión de Iniciación de Gruagach es independiente de los otros, y un maestro Gruagach puede Iniciar las Artes en cualquier orden u omitir ciertas Artes enteramente. Los Gruagachan sin el Don se inician en las Artes Gruagach usando las reglas generales dadas en la Introducción de este libro. Como se dijo allí, un Gruagach sin el Don no puede autoiniciarse ningún Arte."
+    },
+    {
+     "p": "El maestro Gruagach suele entrenar a un Gruagach sin el Don en Picto y Conocimiento Gruagach antes de su primera iniciación. Durante este tiempo, el Gruagach pone a prueba a su aprendiz para asegurarse de que tiene el temperamento adecuado para convertirse en un Gruagach. Una vez que el Gruagach se somete a la Iniciación en una Técnica y Forma, los otros Gruagachan lo considerarán un miembro de pleno derecho de la tradición. La mayoría de los Gruagachan permanecen con sus maestros por un período mucho más largo, y continúan aprendiendo mientras sus maestros tengan algo que enseñarles."
+    },
+    {
+     "p": "La progresión usual para un Gruagach sin el Don es obtener Dar y Bendecir o Maldecir. Si el maestro Gruagach cree que el estudiante será incapaz de cumplir con los Guiones de Bendición y Maldición debido a la inmadurez del candidato, un maestro Gruagach puede Iniciar al estudiante en Dar o Tomar y Transformación. No hay un orden fijo, y como las Ordalías infligidas no pasan de una Iniciación a otra, el maestro Gruagach es libre de Iniciar al estudiante en cualquier orden."
+    },
+    {
+     "c": "Iniciación a la Técnica Dar"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 21 Bonificación de Guión: +17 (+3 Búsqueda, +9 Ordalía mayor, +3 Tiempo de Mistagogo, +1 Tiempo de Iniciado, +1 Bonificación Simpática)"
+    },
+    {
+     "p": "El Iniciado debe realizar una búsqueda donde se asegura de que se haga justicia. Esto podría ser exonerar a un hombre acusado injustamente, llevar a un criminal ante la justicia o defender a los indefensos. El acto debe impresionar adecuadamente al maestro por su peligrosidad y si el personaje fue en contra de la opinión popular para asegurar que se hiciera justicia. El personaje pasa entonces dos estaciones con su maestro, una a su servicio y otra aprendiendo la nueva Técnica. El Iniciado gana una puntuación de 1 en Dar. El personaje también gana el Defecto Restricción, que prohíbe el uso de magia por parte del Gruagach mientras esté calvo."
+    },
+    {
+     "c": "Iniciación a la Técnica Tomar"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 21 Bonificación de Guión: +17 (+3 Lugar Especial, +9 Ordalía mayor, +3 Tiempo de Mistagogo, +1 Sacrificio, +1 Tiempo de Iniciado)"
+    },
+    {
+     "p": "El Iniciado debe viajar a un lugar de adoración al dios Gruagach y hacerle ofrendas. El sacrificio debe ser algo de valor para el Gruagach, aproximadamente equivalente al ingreso de un mes. El Iniciado pasa entonces dos estaciones con su maestro, una a su servicio y otra aprendiendo la Técnica de Tomar. El personaje también adquiere el Defecto Secreto oscuro y una puntuación de 1 en Tomar. Si las autoridades religiosas descubren que el personaje ha realizado un ritual pagano, es posible que sufra acoso, vergüenza y excomunión. Si el personaje no es particularmente devoto o elige renunciar al cristianismo, sustituya Pagano como el Defecto adquirido."
+    },
+    {
+     "c": "Iniciación a la Forma Bendición"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bono de Guión: +11 (+3 Búsqueda, +3 Ordalía menor, +3 Tiempo de Mistagogo, +1 Tiempo de Iniciado, +1 Bonus Simpático)"
+    },
+    {
+     "p": "El Iniciado debe buscar y asistir a una persona verdaderamente desfavorecida que no tiene esperanza de escapar de su crisis sin la ayuda del Gruagach. El Gruagach debe ofrecer asistencia en forma de una solución permanente al problema de la víctima. No basta con dar limosna a un mendigo, porque es una solución temporal a su vagabundeo. La asistencia prestada debe impresionar adecuadamente al Mistagogo. El Iniciado pasa entonces una estación sirviendo a su maestro y una estación entrenando, tras lo cual adquiere el Defecto Magia extraña y una puntuación de 1 en la Forma Bendición."
+    },
+    {
+     "c": "Iniciación a la Forma Maldición"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bono de Guión: +11 (+3 Búsqueda, +3 Ordalía menor, +3 Tiempo de Mistagogo, +1 Tiempo de Iniciado, +1 Bonus Simpático)"
+    },
+    {
+     "p": "El Iniciado debe buscar y castigar a un verdadero malvado que cometió algún acto atroz que quedó impune. El Gruagach debe seleccionar un objetivo, que sea lo suficientemente poderoso como para impresionar adecuadamente a su maestro con su dedicación al servicio de la justicia, y debe idear un castigo poéticamente justo, en lugar de limitarse a buscar la retribución. El Iniciado entonces pasa una estación sirviendo a su maestro y una estación entrenando, después de lo cual adquiere el Defecto Voto y una puntuación de 1 en la Forma de Maldición. El voto del Gruagach requiere que luche contra la injusticia siempre que sea posible."
+    },
+    {
+     "c": "Iniciación a la Forma Transformación"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bono de Guión: +11 (+3 Búsqueda, +3 Ordalía menor, +3 Tiempo de Mistagogo, +1 Tiempo de Iniciado, +1 Bono Simpático)"
+    },
+    {
+     "p": "El Iniciado debe encontrar y derrotar a una criatura con poder para cambiar de forma. El Iniciado no necesita realizar el acto solo, pero sus esfuerzos deben ser parte integral a la derrota de la criatura. La criatura podría ser un hombre lobo, un ser feérico o cualquier cambiaformas. El Gruagach entregará a su maestro la vis del cadáver del Cambiaformas. El Maestro transforma entonces al Iniciado en la forma de la criatura vencida. El Iniciado debe permanecer en esa forma desde una luna llena hasta la siguiente. El Iniciado entonces pasa una estación aprendiendo la nueva Forma y el personaje adquiere el Defecto Magia de tatuaje débil y una puntuación de 1 en Transformación."
+    },
+    {
+     "c": "Iniciación a la Forma Visión"
+    },
+    {
+     "p": "Factor de Dificultad Iniciación: 15 Bono de Guión: +11 (+3 Búsqueda, +3 Ordalía menor, +3 Tiempo de Mistagogo, +1 Tiempo de Iniciado, +1 Bonus Simpático)"
+    },
+    {
+     "p": "El Iniciado debe viajar a un antiguo lugar Picto de adoración al dios Gruagach. Allí el Gruagach debe ayunar y meditar hasta que reciba una visión. El jugador debe tener éxito en una tirada de Vitalidad + Concentración contra un Factor de Dificultad de 9 en tres intentos consecutivos. Cada intento toma seis horas de tiempo. Como se describió anteriormente, el personaje puede comenzar a sufrir carencia; sin embargo, cualquier penalización por carencia se añade a su tirada de Concentración con el propósito de recibir esta visión. El Iniciado entonces pasa una estación sirviendo a su maestro y una estación adicional aprendiendo la Forma Visión. El personaje adquiere el Defecto Propenso a la Transformación y una puntuación de 1 en Visión."
+    },
+    {
+     "caja": "Semilla de historia: Transformación y forma",
+     "p": [
+      "Un Gruagach sin el Don es testigo de cómo un mago Bjornaer se transforma en su Bestia interior. El Gruagach y sus aliados comienzan a rastrear al mago con la intención de cumplir su Iniciación de Transformación."
+     ]
+    },
+    {
+     "caja": "Semilla de historia: Justicia poética",
+     "p": [
+      "Uno de los personajes maltrata severamente a los campesinos de un pueblo y un Gruagach se entera de ello. El Gruagach decide que puede completar la Iniciación de Maldición castigando al personaje."
+     ]
+    },
+    {
+     "caja": "Magnitudes de Duración Geas y Límite",
+     "p": [
+      "Duración Prohibición del hechizo Amplia",
+      "Geas (Condición) +4 magnitudes Límite (Condición) +1 magnitud",
+      "Prohibición General",
+      "+2 magnitudes +2 magnitudes",
+      "Prohibición Específica",
+      "+1 magnitud +4 magnitudes"
+     ]
+    },
+    {
+     "h": "Defensas mágicas"
+    },
+    {
+     "p": "Los Gruagachan reciben una Defensa Mágica contra ciertas Formas específicas de efectos mágicos. Las defensas específicas que poseen se enumeran a continuación, y sus mecanismos se describen en la Introducción a este libro. Si un personaje no posee una Forma o Habilidad sobrenatural en particular, no obtiene ninguna defensa."
+    },
+    {
+     "c": "Dar"
+    },
+    {
+     "p": "Fortaleza Mágica: Defensa contra los efectos de Corpus."
+    },
+    {
+     "c": "Tomar"
+    },
+    {
+     "p": "Expiración acelerada: Defensa contra los efectos de Mentem."
+    },
+    {
+     "c": "Bendición"
+    },
+    {
+     "p": "Magias de confusión: Defensa contra los efectos de Corpus o Mentem."
+    },
+    {
+     "c": "Maldición"
+    },
+    {
+     "p": "Objeto inamovible: Defensa contra los efectos de Mentem o Corpus."
+    },
+    {
+     "c": "Transformación"
+    },
+    {
+     "p": "Fuerza de la forma: Defensa contra Corpus o efectos de Animal."
+    },
+    {
+     "c": "Visión"
+    },
+    {
+     "p": "Magias de confusión: Defensa contra los efectos de Imaginem."
+    },
+    {
+     "h": "Duraciones Geas y Límite"
+    },
+    {
+     "p": "Las duraciones de Geas y Límite son similares a las de Hasta (Condición), Mientras (\"Condición\"), No (\"Condición\"), y Si (\"Condición\") de las Duraciones de la Casa de Mérinita; ver ArM5, página 148, y Houses of Hermes: Mystery Cults, página 100. Las Duraciones Gruagach nunca requieren un Ritual y, a diferencia de las Duraciones Merinita, la dificultad de lanzar un hechizo de Duración Geas o Límite varía en función de la amplitud de la prohibición impuesta al Objetivo de un hechizo o de la facilidad con la que se puede terminar el hechizo. Un Geas que prohíbe radicalmente las acciones de una víctima es más difícil de lanzar que uno más estrechamente definido, y una maldición que la víctima puede contrarrestar fácilmente es relativamente fácil de lanzar. En cualquier caso, la prohibición debe ser viable por el objetivo del hechizo, y una condición que no limite al personaje nunca es apropiada."
+    },
+    {
+     "c": "Duración Geas (Condición)"
+    },
+    {
+     "p": "Un geas (plural: geasa) es una prohibición u orden mágica que tiene graves consecuencias si el objetivo no actúa dentro de sus límites. Una prohibición amplia sobre el objetivo con una maldición poderosa es difícil de lanzar, pero incluso si el mago puede crear tal geas, debe ser apropiado a la situación y debe hacer cumplir la justicia poética, de lo contrario es probable que el objetivo se resista fácilmente. Las Geasa se presentan en las siguientes tres variedades: prohibiciones amplias (+4 magnitudes), prohibiciones generales (+2 magnitudes) y prohibiciones específicas (+1 magnitud). La compañía debe usar el sentido común para determinar el nivel de cualquier prohibición. La prohibición de usar armas tiene un impacto mucho mayor en el capitán de la turba que en un erudito anciano confinado en su cama, y debería ser un hechizo de mayor magnitud para el primero, por ejemplo."
+    },
+    {
+     "p": "El lanzador debe verbalizar la condición que el geas prohíbe y las consecuencias de violar el geas. El mago y la víctima no necesitan compartir un lenguaje común, y la víctima no necesita escuchar o entender los términos del geas. El lanzador no necesita ser específico sobre las consecuencias de violar el geas, tampoco, por lo que los Gruagachan a menudo expresan los términos del castigo en un lenguaje florido o irónico. Si el lanzador no realiza este requisito, el geas siempre falla. No es necesario que el objetivo entienda los términos o las condiciones específicos de un geas o maldición."
+    },
+    {
+     "p": "Un geas es esencialmente una amenaza de que si la víctima no evita alguna actividad, sufrirá graves consecuencias. Como tal, la Duración del Geas sólo es apropiada para los hechizos Dar Maldición, Tomar Bendición o Tomar Transformación. El efecto que se deriva de la violación del geas tiene una Duración Límite. Al calcular la Duración de un geas, el jugador debe determinar la especificidad de las Duraciones Geas y Límite, y sólo la mayor de las dos Duraciones se añade a la magnitud del hechizo. La Duración de los hechizos Geas (Condición) es permanente y dura hasta que se cumple la condición relevante o hasta que el hechizo se disipa."
+    },
+    {
+     "c": "Duración Límite (Condición)"
+    },
+    {
+     "p": "Todos los hechizos de Bendición y Maldición deben usar la Duración Límite (Condición). La duración también está disponible para las otras Formas. Este requisito incluye a las geasa que infligen maldiciones a las víctimas cuando se violan sus condiciones. Por lo tanto, las geasa tienen dos duraciones y condiciones. Un geas debe tener una condición que desencadene el efecto y una condición que lo levante."
+    },
+    {
+     "p": "Las maldiciones y bendiciones se definen por la facilidad con la que una víctima puede levantarlas. Cuanto más fácil es detener el hechizo, tanto si la víctima desea que el hechizo sea levantado como si no, más fácil es lanzarlo. La duración Límite (Condición) de los hechizos tiene tres variedades: prohibiciones amplias (+1 magnitud), prohibiciones generales (+2 magnitudes), y prohibiciones específicas (+4 magnitudes). La compañía debe usar el sentido común para determinar el nivel de cualquier prohibición. Una bendición que cesa cuando un mago emite una orden es más fácil de emitir que una que termina cuando un nuevo recluta de la turba emite una orden, por ejemplo."
+    },
+    {
+     "c": "Prohibiciones amplias"
+    },
+    {
+     "p": "Un geas con una prohibición amplia obliga a la víctima a restringir sus acciones de alguna manera que es casi imposible de evitar. Una maldición o bendición con una prohibición amplia se levanta cuando se cumple algún criterio fácil de cumplir. Las compañías pueden utilizar el Defecto Restricción como guía para las prohibiciones amplias; una prohibición amplia tiene restricciones más amplias o más expansivas que el Defecto Restricción. Los Defectos de Personalidad Menores que son particularmente apropiados para un personaje pueden ofrecer una guía apropiada para determinar una prohibición amplia, como No combatiente para un grog. Ejemplos de prohibiciones amplias incluyen: comer cualquier carne animal, hablar, usar ropa, levantar la voz con ira, usar un Arte Hermético en particular para un mago, o usar cualquier arma para un guerrero. Las prohibiciones amplias para geasa son el equivalente a la duración anual y añaden +4 magnitudes al nivel del hechizo. Las bendiciones y maldiciones con prohibiciones amplias son el equivalente de Diámetro y añaden +1 magnitud al nivel del hechizo."
+    },
+    {
+     "c": "Prohibiciones generales"
+    },
+    {
+     "p": "Una prohibición general es más o menos comparable a las limitaciones impuestas por el Defecto Restricción. Estas prohibiciones deben ser poco comunes, pero difíciles de evitar por completo. Cualquier prohibición que la compañía considere apropiada para el Defecto Restricción debe caer dentro de la categoría de prohibición general. Los Defectos menores de Personalidad también pueden ofrecer una guía apropiada para determinar una prohibición general. Por ejemplo, para un personaje Moderado, el exceso en cualquier comportamiento sensual -como beber o comer demasiado, o dormir hasta demasiado tarde- podría ser una prohibición general. Ejemplos adecuados de prohibiciones generales también incluyen: comer carne cocida, dormir bajo un techo, decir una mentira, repetir un rumor, o usar una espada para un guerrero. Prohibiciones generales son el equivalente a Duración Solar y añaden +2 magnitudes al nivel del hechizo."
+    },
+    {
+     "c": "Prohibiciones específicas"
+    },
+    {
+     "p": "Un geas con una prohibición específica es relativamente fácil de evitar y sólo limita las acciones del objetivo en un campo de actividades acotado. Una prohibición específica debe ser de naturaleza más limitada de lo que se le permitiría a un personaje que tuviese el Defecto Restricción. Ejemplos adecuados incluyen: comer la carne de una vaca, golpear a un miembro de su familia, decir una palabra específica o usar la espada de un antepasado. Las prohibiciones específicas para geasa son las equivalentes a Duration Diámetro y añaden +1 magnitud al nivel del hechizo. Las bendiciones y maldiciones con prohibiciones específicas son el equivalente a los hechizos de duración anual y añaden +4 magnitudes al nivel del hechizo."
+    },
+    {
+     "c": "Justicia Poética"
+    },
+    {
+     "p": "Un cese o maldición es más efectivo cuando sus términos encajan con los eventos previos de una historia. Un personaje puede intentar infligir un geas o maldición a alguien, pero si el geas no es apropiado para tratar los actos específicos de la víctima, es menos probable que le afecte. La compañía debe discutir si la prohibición y los efectos resultantes son apropiados para la historia. Si no lo son, la víctima recibe un bono en su tirada de Vitalidad para evitar los efectos del geas o maldición."
+    },
+    {
+     "p": "Por ejemplo, un Gruagach negocia con un mago hermético para cosechar una fuente de vis Mentem. Si el mago reniega de la promesa, el personaje Gruagach podría recibir un bono a un geas si se relaciona con decir la verdad, mantener regateos, o la fuente de vis impugnada. Un geas que penaliza al mago por coleccionar otras fuentes o por usar su Arte Mentem sería ligeramente inapropiado, y le daría al mago sólo un pequeño bono. Si el Gruagach intenta excederse prohibiendo al mago el uso de su Arte Ignem, que no tuvo nada que ver con los eventos, el mago disfrutaría de un importante bono a su tirada de Vitalidad para resistir al geas."
+    },
+    {
+     "c": "Modifi Situación cador"
+    },
+    {
+     "p": "-6 El geas y/o la maldición son perfectamente apropiados para tratar algún evento pasado."
+    },
+    {
+     "p": "-3 El geas y/o la maldición son apropiados para abordar algún acto pasado de la víctima."
+    },
+    {
+     "p": "0 Ya sea el geas o la maldición, pero no ambos, son sólo ligeramente apropiados para abordar los eventos anteriores +3 Tanto el geas como la maldición son levemente inapropiados para abordar los eventos anteriores."
+    },
+    {
+     "p": "+6 O el geas o la maldición, pero no ambos, son inapropiados para tratar los eventos anteriores."
+    },
+    {
+     "p": "+9 Tanto el geas como la maldición son inapropiados para abordar los eventos anteriores."
+    },
+    {
+     "c": "Duraciones de Geas y Límite en el Juego"
+    },
+    {
+     "p": "Todos los hechizos que usan las Duraciones de Geas o de Límite deben tener condiciones expuestas que desencadenen el castigo en el caso de geasa o que terminen el hechizo en el caso de bendiciones y maldiciones. La condición actual de un hechizo depende de las circunstancias que afronte el lanzador. Por ejemplo, Geas para la Doncella Narcisista, descrito a continuación, permite al Gruagach afligir a una víctima con el Defecto menor Desfigurado. Como se escribe a continuación, el hechizo se lanza con una Duración de Geas con un desencadenante de condición general (afecta a la víctima si actúa sin humildad) y una condición general sobre la Duración Límite del geas (dura hasta que actúa con humildad). Sin embargo, un Gruagach podría sustituir libremente el evento desencadenante por otros términos y limitar el geas."
+    },
+    {
+     "p": "Por ejemplo, un Gruagach que vea a un noble escupiendo a un mendigo callejero podría lanzar un geas sobre el señor diciendo: \"Si alguna vez vuelves a ser grosero, que tu rostro se vuelva tan feo como tu alma\". El hechizo infligiría el Defecto Desfigurado al noble si es grosero con alguien por debajo de él (prohibición general) y duraría hasta que el noble haga un gesto genuino de caridad (prohibición general), que es de +2 magnitudes y mantiene el hechizo en el mismo nivel."
+    },
+    {
+     "p": "Debido a que la magia Gruagach es muy flexible, un Gruagach típico puede alterar libremente la Alcance, Objetivo o Duración de un hechizo en 10 niveles. Por lo tanto, un Gruagach podría cambiar la Duración base del Geas para la Doncella Narcisista de un Geas y Límite general, a uno con prohibiciones amplias o específicas. La mayoría de los Gruagach eligen aprender hechizos con prohibiciones generales (+2 Duración) porque su magia flexible les permite lanzar hechizos de +1 Duración o +4 Duración sin ningún problema."
+    },
+    {
+     "p": "Por ejemplo, un Gruagach se encuentra con un salteador de caminos y lo ahuyenta, pero mientras el ladrón huye, el Gruagach dice: \"Que tu presa sea advertida de tus malos caminos\". La víctima se ve afectada por la prohibición amplia del Defecto Desfigurado si alguna vez intenta volver a robarle a alguien (prohibición amplia) y el Defecto permanece hasta que renuncia a la prohibición específica. Debido a que la víctima es un salteador de caminos, estas prohibiciones son especialmente punitivas hacia él; un detonante de robo sería una prohibición específica contra la mayoría de los personajes honestos y un límite amplio sobre una maldición o bendición por sólo una duración de +1. El disparador de geas de una prohibición amplia (+4) aumenta el nivel del hechizo en +2 magnitudes, porque sólo la magnitud mayor se añade al nivel final del hechizo. Debido a que el hechizo final está dentro de los 10 niveles del original, el Gruagach puede lanzarlo como si lo conociera como un hechizo formulaico."
+    },
+    {
+     "p": "Un hechizo con Duración de Geas no cuenta como un efecto sobrenatural activo hasta que el personaje rompe la prohibición, y por lo tanto un personaje que respeta un Geas no sufre Informidad. Un hechizo con Duración Límite es un efecto sobrenatural activo hasta que el personaje viola el límite, y por lo tanto causa Infromidad."
+    }
+   ]
+  },
+  {
+   "id": "c-guias",
+   "n": "Guías de hechizos",
+   "pags": "73-81",
+   "pdf": 73,
+   "bloques": [
+    {
+     "h": "Guías de hechizos"
+    },
+    {
+     "p": "Los siguientes hechizos y Guías están diseñados para los personajes Gruagachan."
+    },
+    {
+     "h": "Bendiciones"
+    },
+    {
+     "p": "Un Gruagach con conocimiento de este Arte puede conceder temporalmente Virtudes, bonificaciones a Habilidades, y mejoras Características. Los hechizos de Bendición eliminan ciertas Virtudes que un personaje puede poseer. La prohibición debe ser apropiada para la situación, el personaje afectado y las circunstancias de la historia."
+    },
+    {
+     "c": "Dar Bendición Bendición de la sabiduría urbana para el rústico"
+    },
+    {
+     "p": "DaBe Nivel 20 A: Conversación, D: Límite, O: Ind."
+    },
+    {
+     "p": "Este hechizo otorga al objetivo la Virtud Perspicaz con un Límite General. Aunque este hechizo otorga la Virtud Perspicaz, existen otros hechizos que podrían ser usados para otorgar otras Virtudes Menores."
+    },
+    {
+     "p": "Ejemplo: El hechizo puede ser limitado hasta que el objetivo mismo disimule o participe en alguna forma de subterfugio."
+    },
+    {
+     "p": "(Base 10, +2 Límite (general))"
+    },
+    {
+     "c": "Bendición de la pericia del espadachín"
+    },
+    {
+     "p": "DaBe Nivel 20 A: Conversación, D: Límite, O: Ind."
+    },
+    {
+     "p": "Este hechizo le da al objetivo +2 a su puntuación en la Habilidad Un Arma. Aunque este hechizo otorga un bono a Un Arma, diferentes hechizos podrían otorgar bonos a diferentes Habilidades."
+    },
+    {
+     "p": "Ejemplo: El hechizo puede ser limitado hasta que el objetivo sufra una herida media en combate."
+    },
+    {
+     "p": "(Base 10, +2 Límite (general))"
+    },
+    {
+     "c": "Tomar Bendición Atacar la bajeza de la Soberbia"
+    },
+    {
+     "p": "ToBe Nivel 25 A: Voz, D: Límite, O: Ind Este hechizo reduce una sola Habilidad de la víctima a 0. La Habilidad debe estar relacionada con la destreza marcial, y el Director de Juego selecciona la Habilidad afectada en el momento del lanzamiento."
+    },
+    {
+     "p": "Ejemplo: Un Gruagach es testigo de cómo un noble altivo humilla a uno de sus vasallos por hacer una declaración honesta a su señor. El hechicero lanza el hechizo para castigar al señor hasta que actúe con humildad, admitiendo que estaba equivocado y pidiendo disculpas a alguien inferior en posición a él. El Director de Juego elige reducir la Habilidad del señor en Arma Grande a 0 durante la duración del hechizo. El señor resiste el hechizo con una tirada de Vitalidad contra un Factor de Dificultad de 9, pero la tirada es modificada por -3 debido a lo apropiado de la limitación."
+    },
+    {
+     "p": "(Base 10, +1 Voz, +2 Límite (general))"
+    },
+    {
+     "c": "Hacer generoso al miserable"
+    },
+    {
+     "p": "ToBe Nivel 30 A: Conversación, D: Límite, O: Ind."
+    },
+    {
+     "p": "Este hechizo elimina una virtud General o Sobrenatural de la víctima. Debe tener algo que ver con la habilidad de negociar con otros, y el Director de Juego selecciona la Virtud afectada en el momento del lanzamiento."
+    },
+    {
+     "p": "Ejemplo: Al hacer un trueque con un comerciante sin escrúpulos, un Gruagach se da cuenta de que el comerciante tiene balanzas cargadas. Decide castigar al comerciante reduciendo su capacidad para el trueque. El Director de Juego ve que el comerciante tiene Comunicación +3, una puntuación de trueque de 3, y Afinidad con (Regatear), pero no una Virtud Mayor. El Director de Juego elige reducir la puntuación de trueque del comerciante a 0 durante la duración del hechizo. El Gruagach afirma que el comerciante no puede recuperar su Habilidad en el trueque hasta que se comporte honestamente, por ejemplo, haciendo que su balanza sean correctas. El comerciante es capaz de resistir el hechizo con una tirada de Vitalidad contra el Factor de Dificultad 9, pero debido a que la condición y el efecto del hechizo son particularmente apropiados para la situación, el comerciante tiene un -6 a su tirada de Vitalidad."
+    },
+    {
+     "p": "(Base 20, +2 Límite (general))"
+    },
+    {
+     "caja": "Guías de Dar Bendición",
+     "p": [
+      "Esta Forma no puede afectar a algunas Virtudes - la Virtudes de Estatus Social, Divinas, Feéricas, Herméticas o Infernales, por ejemplo, no se ven afectadas. Una Bendición no puede otorgar Virtudes que afecten la acumulación de puntos de experiencia, permitir que se aprendan clases específicas de Habilidades, proporcionar al personaje beneficios de un tercero u otorgarle un objeto físico. Cuando se concede una Virtud Sobrenatural que tiene una Habilidad correspondiente, el personaje puede usar la Habilidad a un nivel de 4. La prohibición impuesta a la Virtud debe estar relacionada con la Virtud, el personaje, o la historia. Un Gruagach nunca puede lanzarse un Dar Bendición sobre sí mismo.",
+      "Las prohibiciones amplias son aquellas que son muy fáciles de cumplir y se relacionan con la Virtud concedida, haciendo que la Virtud sólo sea útil en relativamente pocas situaciones. Por ejemplo, si un hechizo le otorga a un personaje Dureza que sólo funciona hasta que el personaje ataca a otro, esto sería una prohibición amplia.",
+      "Las prohibiciones generales son relativamente fáciles de cumplir y se relacionan con la Virtud concedida, lo que impide que la Virtud dure sin restricciones. Por ejemplo, si un personaje recibe una Bendición de la Dureza que sólo funciona hasta que reciba una herida media, esto sería una prohibición general.",
+      "Las prohibiciones específicas son restricciones que apenas limitan el uso de la Virtud concedida. Por ejemplo, si un personaje recibe la Virtud de la Dureza con la restricción de que sólo dura hasta que el personaje reciba una forma específica de Daño como el fuego, sería una prohibición específica.",
+      "Los hechizos de Dar Bendición se lanzan con la Duración Límite (Condición), que determina cuánto tiempo duran los efectos mágicos. Los Hechizos con Duración Límite (Condición) son permanentes a menos que el personaje cumpla con la prohibición de la Bendición. Existe una Bendición diferente para cada posible Virtud, pero un Gruagach es capaz de alterar las condiciones específicas de la Duración para adaptarse a las circunstancias sin tener que aprender un nuevo hechizo. El nivel base de todos los hechizos de Bendición incluye el Alcance Conversación.",
+      "Un hechizo de Dar Bendición afecta a una Habilidad o característica específica, o concede un Virtud en particular.",
+      "Nivel 5: Proporciona un bono de +1 a una sola tirada de Habilidad.",
+      "Nivel 10: Concede una Virtud menor General o Sobrenatural (Mágica).",
+      "Nivel 10: Proporciona un bono de +2 a una sola tirada de Habilidad.",
+      "Nivel 15: Proporciona un bono de +3 a una sola tirada de Habilidad.",
+      "Nivel 15: Proporcionar un bono de +1 a todas las tiradas de Habilidad usando una única característica.",
+      "Nivel 20: Concede una Virtud Mayor General o Sobrenatural (Mágica).",
+      "Nivel 20: Proporciona un bono de +2 a todas las tiradas de Habilidad usando una única característica.",
+      "Nivel 20: Aumenta las características de una persona en un punto, hasta no más de 0.",
+      "Nivel 25: Proporcionar un bono de +3 a todas las tiradas de Habilidad usando una única característica.",
+      "Nivel 25: Aumenta las características de una persona en un punto, hasta un máximo de +1.",
+      "Nivel 30: Aumenta las características de una persona en un punto, hasta un máximo de +2."
+     ]
+    },
+    {
+     "h": "Maldiciones"
+    },
+    {
+     "p": "Los Gruagachan son capaces de infligir ciertos Defectos a un objetivo para reducir sus Características o Habilidades, infligirle problemas sobrenaturales o alterar temporalmente la personalidad del personaje. Los hechizos de Tomar Maldición permiten al lanzador eliminar sus propias maldiciones, ya sea de Dar Maldición o Tomar Bendición, y eliminar los efectos persistentes de magia, maleficios u otros hechizos lanzados sobre un individuo."
+    },
+    {
+     "c": "Dar Maldición Geas para la doncella narcisista"
+    },
+    {
+     "p": "DaMa Nivel 15 A: Conversación, D: Geas, O: Ind El hechizo inflige el Defecto menor Desfigurado a una víctima. Aunque este ejemplo otorga el Defecto Desfigurado, existen otros hechizos para otorgar otros Defectos menores."
+    },
+    {
+     "p": "Ejemplo: Para castigar a una vana doncella por despreciar sus avances, el Gruagach lanza un geas que le ordena actuar con humildad o después se arrepentirá de no hacerlo. La maldición que acompaña al geas le da al objetivo el Defecto menor Desfigurado hasta que la víctima hace una sincera disculpa a alguien (prohibición general). El objetivo debe hacer una tirada de Vitalidad contra un Factor de Dificultad de 9 con un modificador de -6 debido a la idoneidad del geas y la maldición."
+    },
+    {
+     "p": "(Base 5, +2 Geas (general, Límite (general))"
+    },
+    {
+     "c": "Geas de Retribución por la bofetada irreflexiva"
+    },
+    {
+     "p": "DaMa Nivel 25 A: Conversación, D: Geas, O: Ind El hechizo paraliza un brazo del objetivo si rompe el geas, hasta que se cura normalmente. El lanzador elige qué brazo afecta al hechizo en el momento del lanzamiento."
+    },
+    {
+     "p": "Ejemplo: Cuando las palabras se calientan entre un Gruagach y un mago, un grog escudo levanta su mano como amenaza contra el hechicero limítrofe. El Gruagach echa un geas sobre el grog y le advierte: \"Si me vuelves a levantar la mano, la perderás\". La maldición que acompaña al geas hace que la víctima pierda todo uso de su brazo de la espada. El grog puede resistir el geas con una tirada de Vitalidad contra un Factor de Dificultad de 9, con un modificador de -3 debido a la idoneidad del geas y la maldición."
+    },
+    {
+     "p": "(Base 15, +2 Geas (general, Momentáneo)"
+    },
+    {
+     "c": "Maldición para el espía espiado"
+    },
+    {
+     "p": "DaMa Nivel 35 A: Voz, D: Límite, O: Ind."
+    },
+    {
+     "p": "El hechizo ciega al objetivo hasta que la Condición del hechizo se cumpla o se cure normalmente."
+    },
+    {
+     "p": "Ejemplo: Mientras el explorador de la alianza investiga el campamento del Gruagach en un pantano, el hechicero limítrofe se fija en el intruso y lo maldice. La víctima queda ciega hasta que abandone el pantano o hasta que la herida sane. La compañía decide que el castigo se ajusta al crimen, y el explorador debe tener éxito en una tirada de Vitalidad contra un Factor de Dificultad de 9 con un -6 a la tirada."
+    },
+    {
+     "caja": "Alternativa Gruagach",
+     "p": [
+      "Bajo las reglas estándar, sólo los hechizos de Bendición y Maldición requieren del uso de las Duraciones y Geas de Límite. Para hacer al Gruagach aún más exótico, el grupo puede decidir que todos los hechizos y efectos de laboratorio de los Gruagachan deben usar las Duraciones de Límite o Geas. Esto complica un poco las cosas, pero añade sabor a los Gruagachan y los aleja de la magia hermética estándar."
+     ]
+    },
+    {
+     "caja": "Guías de Tomar Bendición",
+     "p": [
+      "Los hechizos de Tomar Bendición anulan las Virtudes, Habilidades o Características de un personaje hasta que el hechizo expire o se cumpla la prohibición que se le impuso. Cualquier Virtud que se elimine debe cumplir con las Guías mencionadas anteriormente. El lanzador no necesita conocer las Virtudes, Habilidades, característica o Puntuaciones de la víctima para lanzar un hechizo de Tomar Bendición. El Gruagach lanza el hechizo al nivel deseado e informa al Director de Juego de cómo desea dañar al Objetivo. El Director de Juego selecciona entonces la Virtud, característica o Puntuación de Habilidad más apropiada para ser anulada. Un hechizo que apunta a un Virtud Mayor, si no hay ninguna disponible, puede afectar a una Virtud Menor, característica o Habilidad. Si varias cosas cumplen con los requisitos del hechizo, el Director de Juego selecciona la que mejor se adapte a la historia. La prohibición que acompaña al hechizo debe estar ligada al personaje, la característica, la Virtud y la historia.",
+      "Las prohibiciones amplias son aquellas que son simples de cumplir y están relacionadas con la Virtud, Habilidad, o característica, haciendo que la maldición sea fácil de eliminar. Por ejemplo, si un personaje es maldecido con debilidad y su Fuerza se reduce a 0, pero la maldición se elimina cuando el jugador añade la puntuación de Fuerza del personaje a una Habilidad, esto sería una prohibición amplia.",
+      "Las prohibiciones generales son poco comunes, pero no terriblemente difíciles de cumplir y están relacionadas con la Virtud, Habilidad, o característica, haciendo que la maldición sea relativamente fácil de eliminar. Por ejemplo, un personaje puede ser maldecido con debilidad y su Fuerza reducida a 0, lo cual sólo permanece en efecto hasta que el personaje derrota a otro en una contienda de Fuerza .",
+      "Las prohibiciones específicas son aquellas que requieren circunstancias inusuales para ser cumplidas, están relacionadas con la Virtud, Habilidad, o característica, y hacen que la maldición sea difícil de eliminar. Por ejemplo, el personaje puede ser maldecido con debilidad y su Fuerza reducida a 0, que sólo se elimina después de que el personaje sufra una pifia que involucre su puntuación de Fuerza.",
+      "Si el hechizo de Tomar Bendición supera la Resistencia mágica del objetivo, el objetivo tiene la oportunidad de resistirlo con una tirada de Vitalidad frente a un Factor de Dificultad de 9. La compañía decide entonces la idoneidad de la Virtud tomada y la prohibición de la tirada, y la tirada de Vitalidad de la víctima se modifica de acuerdo con los modificadores de la Justicia Poética listados anteriormente.",
+      "Todos los hechizos de Tomar Bendición se lanzan con la Duración Límite (Condición) o Geas (Condición). Aquellos lanzados con la Duración Geas (Condición) también deben tener una segunda Duración, como se señaló anteriormente, por el tiempo que dure la penalización. Un lanzamiento de Tomar Bendición como geas utiliza el mayor de los dos modificadores de Duración para determinar el nivel del hechizo. Los Hechizos con Duración Límite (Condición) son permanentes a menos que el personaje cumpla con la prohibición de la Bendición. El nivel base de todos los hechizos de Bendición incluye el Alcance Conversación.",
+      "Un hechizo individual de Tomar Bendición afecta a un área particular de actividad, como el combate, la negociación, el trabajo de Manofactura, el Atletismo, y así sucesivamente. Esto es más amplio que Dar Bendición, pero el lanzador no puede controlar exactamente lo que se toma del objetivo.",
+      "Nivel 10: Toma un Virtud Menor General o Sobrenatural (Mágico).",
+      "Nivel 10: Reduce la puntuación en una sola característica a 0.",
+      "Nivel 10: Reduce la puntuación en una sola Habilidad a 0.",
+      "Nivel 20: Toma una Virtud Mayor General o Sobrenatural (Mágica)."
+     ]
+    },
+    {
+     "p": "(Base 20, +1 Voz, +2 Límite (general))"
+    },
+    {
+     "c": "Maldición por la justicia injusta"
+    },
+    {
+     "p": "DaMa Nivel 25 A: Conversación, D: Límite, O: Sangre El hechizo maldice una Línea de sangre con el Defecto menor Incomprendido durante la duración del hechizo. Este hechizo otorga Incomprendido, pero existen otros hechizos para otros Defectos menores."
+    },
+    {
+     "p": "Ejemplo: Un señor local ignora las pruebas que se le presentan y condena a un hombre inocente a para que pierda sus propiedades. El Gruagach es testigo de esto y maldice al señor y a toda su línea con el Defecto Incomprendido hasta que la propiedad de la familia del hombre inocente sea devuelta. Debido a que esto es una prohibición específica, el Gruagach lanza el hechizo como si fuera 5 niveles más bajo. El señor es capaz de resistir el hechizo con una tirada de Vitalidad contra un Factor de Dificultad de 9, pero debido a que el castigo se ajusta al crimen, el señor hace la tirada a -6."
+    },
+    {
+     "p": "(Base 5, +2 Límite (general), +2 Línea de sangre)"
+    },
+    {
+     "c": "Tomar Maldición Preguntar a la maldición"
+    },
+    {
+     "p": "ToMa Level Gen A: Conversación, D: Mom, O: Ind Si el nivel del hechizo más un dado de estrés alcanza o excede el nivel del hechizo, el Gruagach sabrá quién lanzó la maldición, qué nivel de hechizo es, la duración de la maldición y el límite de la misma. Si el objetivo está bajo un geas, el lanzador descubrirá los términos del geas y la maldición que conlleva."
+    },
+    {
+     "p": "(Base)"
+    },
+    {
+     "c": "Levantar la maldición injusta"
+    },
+    {
+     "p": "ToMa Nivel Gen A: Conversación, D: Mom, O: Ind Si el nivel del hechizo más un dado de estrés alcanza o excede el doble del nivel del hechizo en cuestión, lo elimina. Para determinar el nivel de hechizo equivalente a una Habilidad Sobrenatural, usa la puntuación de Habilidad x 5. Ver Houses of Hermes: Societates, Ex Miscellanea, página 104. Un Gruagach sólo necesita igualar o exceder el nivel de hechizo de una maldición que lanzó para eliminarla."
+    },
+    {
+     "p": "(Base)"
+    },
+    {
+     "h": "Hechizos de Transformación"
+    },
+    {
+     "p": "Esta Forma permite que un Gruagach altere la forma física de otra persona. Los hechizos de Dar Transformación añaden características de otras criaturas o transforman completamente un objetivo dispuesto. Los hechizos de Tomar Transformación toman por la fuerza la forma de alguien y pueden forzar al objetivo a tomar una forma extraña o permitir que el lanzador imite su forma. Todos los hechizos de Transformación también afectan a los objetos transportados por el Objetivo, incorporándolos a la nueva forma."
+    },
+    {
+     "c": "Dar Transformción Tomar prestada la nariz del sabueso"
+    },
+    {
+     "p": "DaTr Nivel 3 A: Per, D: Solar, O: Ind La nariz del lanzador se convierte en la de un sabueso. El Gruagach recibe un bono de +6 a todas las tiradas de Percepción asociadas con el olfato. El personaje recibe un modificador de -3 en todas las tiradas que involucren interacción con individuos que no están frecuentemente expuestos a los efectos de la magia."
+    },
+    {
+     "p": "(Base 1, +2 Solar)"
+    },
+    {
+     "c": "Pedir prestadas las alas del águila"
+    },
+    {
+     "p": "DaTr Nivel 10 A: Per, D: Solar, O: Ind Los brazos del lanzador se convierten en alas gigantescas. El Gruagach es capaz de volar tan rápido como un caballo normal galopando. El personaje recibe un modificador de -6 a todas las tiradas que involucren confiar."
+    },
+    {
+     "p": "(Base 4, +2 Solar)"
+    },
+    {
+     "c": "Asumir la forma de los antepasados"
+    },
+    {
+     "p": "DaTr Nivel 15 A: Per, D: Solar, O: Ind Durante la duración del hechizo, el lanzador crece hasta alcanzar un tamaño gigante. El tamaño del personaje aumenta en +5, pero no más de +5, y por cada punto de tamaño que el personaje gana, ajusta su Fuerza en +2 y su Rapidez en -1."
+    },
+    {
+     "p": "(Base 5, +2 Solar)"
+    },
+    {
+     "c": "Tomar Transformación Transformar al Licántropo a su forma natural"
+    },
+    {
+     "p": "ToTr Nivel Gen A: Conversación, D: Mom, O: Ind Si el nivel del hechizo más un dado de estrés alcanza o excede el doble del nivel del hechizo causante de la transformación, ésta se elimina. Para determinar el nivel de hechizo equivalente a una Habilidad Sobrenatural, usa la puntuación de Habilidad x 5. Ver Houses of Hermes: Societates, Ex Miscellanea, página 104. Un Gruagach sólo necesita igualar o superar el nivel de hechizo de un hechizo que ha lanzado para hacer que el objetivo vuelva a su forma natural."
+    },
+    {
+     "caja": "Guías de Dar Maldición",
+     "p": [
+      "Esta Forma no puede afectar a algunos Defectos - Los Estatus Sociales, Defectos de Historia, y Defectos Herméticos, Divinos, Infernales o Feéricos, por ejemplo, no se ven afectados. Una maldición no puede infligir Defectos Generales que afecten la acumulación de puntos de experiencia, que restrinjan el aprendizaje de clases específicas de Habilidades, o que se relacionen con la riqueza del personaje. La prohibición impuesta a la maldición debe estar relacionada con el Defecto, el personaje o la historia. Aunque las Guías enumeran los efectos de maldición que no requieren prohibición, sólo son ilustrativas. Una maldición sin una prohibición que la acompañe sólo puede existir como castigo por violar un geas, porque el geas provee la prohibición en sí misma.",
+      "Las prohibiciones amplias son las que son simples de cumplir y están relacionadas con el Defecto, haciendo que la maldición sea fácil de eliminar. Por ejemplo, si un personaje es maldecido con Mudo, pero la maldición se levanta la primera vez que alguien dice el nombre del personaje, esto sería una prohibición amplia.",
+      "Las prohibiciones generales son aquellas que son poco comunes, pero no terriblemente difíciles de cumplir y están relacionadas con el Defecto, haciendo que la maldición sea relativamente fácil de eliminar. Por ejemplo, si un personaje es maldecido con el Defecto Mudo que sólo permanece en efecto hasta que el personaje oye el nombre del lanzador, esto sería una prohibición general.",
+      "Las prohibiciones específicas son aquellas que requieren circunstancias inusuales para ser cumplidas, están relacionadas con el Defecto, y hacen que la maldición sea difícil de eliminar. Por ejemplo, si un personaje es maldecido con el Defecto Mudo que sólo puede ser eliminado después de que el personaje escuche a alguien expresar su gratitud extrema por un acto desinteresado del personaje, sería una prohibición específica.",
+      "Si el hechizo Dar Maldición supera la Resistencia mágica del objetivo, el objetivo tiene la oportunidad de resistirlo con una tirada de Vitalidad contra un Factor de Dificultad de 9. La compañía decide entonces si la Maldición es apropiada y la prohibición sobre ella. La tirada de Vitalidad de la víctima es entonces modificada de acuerdo a los modificadores de Justicia Poética listados anteriormente.",
+      "Todos los hechizos de Dar Maldición deben tener como Duración Geas o Límite. Aquellos con una Duración Geas pueden usar cualquier Duración disponible para la duración de la Maldición infligida si el geas se rompe, de la manera normal. En particular, la maldición puede tener una Duración Límite. Todas las Guías son para un Alcance Conversación.",
+      "Un hechizo de Dar Maldición individual afecta a una Habilidad, enfermedad, Defecto, sentido, etc. en particular. Los hechizos para maldecir la Inteligencia y la Percepción son diferentes y deben aprenderse por separado.",
+      "Nivel 5: Modifica la Puntuación en una sola Habilidad en -1.",
+      "Nivel 5: Inflige un Defecto Menor General, Sobrenatural (mágico) o de Personalidad.",
+      "Nivel 10: Inflige una enfermedad menor.",
+      "Nivel 10: Modifica la Puntuación en una sola Habilidad en -2.",
+      "Nivel 15: Paraliza un miembro, haciéndolo inutilizable (pero aún así capaz de sanar como una herida media.)",
+      "Nivel 15: Inhabilita uno de los sentidos menores de una persona. Se cura como una herida media.",
+      "Nivel 15: Inflige una enfermedad grave.",
+      "Nivel 15: Modifica la puntuación de una Habilidad en -3.",
+      "Nivel 15: Modifica la Puntuación de una característica en -1.",
+      "Nivel 15: Inflige un Defecto Mayor General, Sobrenatural (mágico) o de Personalidad.",
+      "Nivel 20: Inhabilita uno de los principales sentidos de una persona. Se cura como una Herida Grave.",
+      "Nivel 20: Inflige una enfermedad grave.",
+      "Nivel 20: Modifica la puntuación de una característica en -2.",
+      "Nivel 25: Modifica la Puntuación de una característica en -3."
+     ]
+    },
+    {
+     "caja": "Guías de Tomar Maldición",
+     "p": [
+      "Los hechizos de Tomar Maldición son peligrosos de lanzar. Si un Gruagach falla al eliminar una maldición, el lanzador también sufre los efectos de la maldición. Si el lanzador pifia mientras intenta eliminar una maldición, se ve afligido por una versión más poderosa de la maldición que está específicamente diseñada para él. Los parámetros básicos para los hechizos de Tomar Maldición son Conversación, Momentáneo e Individuo.",
+      "La magia hermética puede disipar maldiciones usando las Guías normales en ArM5, página 239. Un mago debe tener algún conocimiento de la magia Gruagach para inventar un hechizo específico de Perdo Vim para disiparlo. El Director de Juego determina cuando el mago tiene suficiente conocimiento para inventar un hechizo para contrarrestar la magia Gruagach. Varios encuentros con hechiceros Gruagachan deberían ser suficiente conocimiento, pero también Conocimiento de Área 2 o Conocimiento Mágico 5 sería apropiado. Los hechizos de Perdo Vim diseñados para disipar toda la magia pueden ser usados sin conocimiento, pero son sustancialmente más débiles en el mismo nivel.",
+      "General: Determina los términos de una maldición y la prohibición que conlleva.",
+      "General: Elimina una maldición que el lanzador ha infligido a alguien.",
+      "General: Elimina una maldición, un maleficio o un hechizo continuo lanzado por otro."
+     ]
+    },
+    {
+     "p": "(Base)"
+    },
+    {
+     "c": "Convertir al hombre en su forma apropiada"
+    },
+    {
+     "p": "ToTr Nivel 20 A: Conversación, D: Solar, O: Ind."
+    },
+    {
+     "p": "El Gruagach es capaz de convertir a un humano en un animal terrestre con características que reflejan más fielmente los rasgos de personalidad del objetivo. Un mentiroso puede convertirse en serpiente; un traidor puede convertirse en rata; un glotón puede convertirse en cerdo. El lanzador no sabe en qué forma cambiará el objetivo antes de lanzar el hechizo."
+    },
+    {
+     "p": "(Base 5, +1 Conversación, +2 Solar)"
+    },
+    {
+     "c": "Piel del Doppelganger"
+    },
+    {
+     "p": "ToTr Nivel 20 A: Conversación, D: Solar, O: Ind."
+    },
+    {
+     "p": "Al objetivo de este hechizo se le concede una tirada de Vitalidad contra un Factor de Dificultad de 9. Si la tirada de Vitalidad falla, entonces durante el tiempo que dure este hechizo el lanzador puede asumir la forma de la víctima. La apariencia física es una duplicación perfecta de la víctima, y cualquier ropa que la víctima llevaba puesta también se replica. Si la víctima se cambia de ropa durante el hechizo, la ropa del lanzador no se cambia."
+    },
+    {
+     "p": "El hechizo no permite que el lanzador imite la voz o los gestos de la víctima. Cualquiera que conozca a la víctima puede hacer una tirada de Percepción contra un Factor de Dificultad de 6 para notar que algo es peculiar o está fuera de lugar en el objetivo. Los observadores reciben un bono a su tirada de Percepción basado en su familiaridad con el personaje imitado: un conocido casual (+1), un amigo cercano (+3), y un familiar o amante (+6)."
+    },
+    {
+     "p": "(Base 5, +1 Conversación, +2 Solar)"
+    },
+    {
+     "caja": "Guías de Dar Transformación",
+     "p": [
+      "Los hechizos de Dar Transformación sólo son efectivos en un receptor dispuesto. Cualquier objetivo puede decidir rechazar el cambio a medida que el hechizo comienza a surtir efecto; en general, esto le da al objetivo una idea general de la forma final, pero puede ser ligeramente engañoso. Por ejemplo, un hechizo para conceder alas sería fácil de confundir con un hechizo para convertir a uno en un pájaro, a menos que el objetivo tenga experiencia en ambos. Una vez que el objetivo ha decidido aceptar el cambio, no puede cambiar de opinión más tarde, ni disipar el efecto antes de que termine su duración.",
+      "Nivel 1: Cambia a alguien para darle una habilidad menor derivada de la forma de otra criatura, como ojos de gato para permitir la visión nocturna u ojos de águila para otorgarle Vista aguda. Mientras la transformación esté en efecto, el personaje sufre del Defecto Hándicap social debido a su apariencia obviamente antinatural.",
+      "Nivel 2: Aumenta el tamaño de un humano a no más de +3.",
+      "Nivel 3: Convierte a un humano en un animal terrestre.",
+      "Nivel 4: Le da a alguien un aspecto de otra forma que le otorgue una habilidad significativa, como la fuerza de un oso o las alas de un pájaro para volar. Mientras la transformación esté en efecto, el personaje sufre una penalización de -6 a todas las tiradas que impliquen confianza debido a su apariencia monstruosa.",
+      "Nivel 5: Convierte a un humano en un pájaro o un pez.",
+      "Nivel 5: Cambia un animal por otro.",
+      "Nivel 5: Aumenta el tamaño de un humano a no más de +5.",
+      "Nivel 10: Convierte a un humano en un objeto inanimado sólido.",
+      "Nivel 10: Convierte a un humano en una planta.",
+      "Nivel 15: Convierte a un humano en un objeto insustancial."
+     ]
+    },
+    {
+     "caja": "Guías de Tomar Transformación",
+     "p": [
+      "Los hechizos de Tomar Transformación permiten al lanzador asumir la forma de criaturas en su presencia o forzar a otro a tomar alguna forma extraña. Si un hechizo de Tomar Transformación supera la Resistencia Mágica de un personaje, éste puede resistir los efectos con una tirada de Vitalidad contra un Factor de Dificultad de 9. La tirada de Vitalidad es modificada por cualquier Rasgo de Personalidad apropiado. Por ejemplo, un personaje codicioso o glotón se transforma más fácilmente en un cerdo o un lobo, ambos conocidos por sus voraces apetitos. Del mismo modo, es más difícil convertir a un personaje muy valiente en un ratón, conejo u otra criatura asustadiza. Por ejemplo, si un Gruagach lanza un hechizo para transformar a un personaje con el Rasgo de Personalidad de Valiente +3 en un ratón, el jugador necesitaría tener éxito en una tirada contra un Factor de Dificultad de 6 para resistir, mientras que un personaje con el Rasgo de Personalidad de Valiente -3 se resistiría a la transformación contra un Factor de Dificultad de 12.",
+      "General: Causa que alguien regrese a su verdadera forma en Alcance Conversación.",
+      "Nivel 5: Convierte a un humano en un animal terrestre.",
+      "Nivel 5: Imita perfectamente la apariencia de otra persona.",
+      "Nivel 5: Cambia un animal por otro.",
+      "Nivel 15: Convierte a un humano en un pájaro o un pez.",
+      "Nivel 20: Convierte a un humano en un objeto inanimado sólido.",
+      "Nivel 20: Convierte a un humano en una planta.",
+      "Nivel 25: Convierte a un humano en un objeto insustancial."
+     ]
+    },
+    {
+     "h": "Hechizos de Visión"
+    },
+    {
+     "p": "Los Gruagachan que usan hechizos de Visión son capaces de controlar la percepción que una persona tiene del mundo. Esta Forma permite la creación de ilusiones simples y puede otorgar invisibilidad. La magia de Visión también permite a un personaje enviar su fetch antes que él para reunir información. Los hechizos de magia de Visión están disponibles para un Gruagach tanto si éste posee la Virtud Fetch como si no. En su forma más poderosa, la magia de Visión le da a un personaje un destello del futuro."
+    },
+    {
+     "c": "Dar Visión Concede un destello del futuro"
+    },
+    {
+     "p": "DaVs Nivel 30 A: Conversación, D: Lunar, O: Ind."
+    },
+    {
+     "p": "Cuando se lanza este hechizo, el receptor recibe pistas, visiones e imágenes que se relacionan con un tema específico durante la duración del hechizo. Los temas de ejemplo incluyen: la futura novia o novio del destinatario, el sexo de un futuro niño, o los peligros que se encuentran en un próximo viaje. Al igual que con el Defecto Visiones, todas las imágenes, visiones y pistas son a discreción del Director de Juego y revelan sólo lo que éste quiere revelar."
+    },
+    {
+     "p": "(Base 10, +1 Conversación, +3 Lunar)"
+    },
+    {
+     "c": "Crear el apostadero de los cazadores"
+    },
+    {
+     "p": "DaVs Nivel 10 A: Voz, D: Solar, O: Grupo Este hechizo cubre un pequeño grupo de personas con una ilusión de rocas, arbustos u otros objetos apropiados para el lugar en particular. El hechizo permite a los que están cubiertos por la ilusión ver hacia afuera. No afecta a ningún otro sentido que no sea la vista; un arbusto no cruje con el viento ni tiene sensación alguna al ser tocado. Aquellos que están dentro de la ilusión todavía pueden ser escuchados, olfateados o tocados."
+    },
+    {
+     "p": "(Base 1, +2 Voz, +2 Solar, +1 Grupo)"
+    },
+    {
+     "c": "Tomar Visión Escuchar a escondidas con los ojos"
+    },
+    {
+     "p": "ToVs Nivel 10 A: Per, D: Diam, O: Vista Este hechizo permite al fetch del Gruagach transmitir el contenido de cualquier conversación de los participantes que están dentro del campo de visión del lanzador."
+    },
+    {
+     "p": "(Base 1, +1 Diámetro, +4 Visión)"
+    },
+    {
+     "c": "Rastrear la presencia de Vis"
+    },
+    {
+     "p": "ToVs Nivel 5 A: Per, D: Diam, O: Oído El hechizo permite al fetch del Gruagach identificar la ubicación de la vis cercana. Si hay alguna vis de la que el Gruagach no es consciente, su fetch a la vis y emite sonidos de cualquier manera que pueda durante la duración del hechizo. Sólo el hechicero que lanza el hechizo puede escuchar los ladridos, gruñidos, graznidos u otros sonidos del fetch."
+    },
+    {
+     "f": "(Base 1, +1 Diámetro, +3 Sonido)"
+    },
+    {
+     "c": "Capa para el ladrón de la noche"
+    },
+    {
+     "p": "ToVs Nivel 25 A: Conversación, D: Solar, O: Ind."
+    },
+    {
+     "p": "Cuando el lanzador cuelga una capa sobre el objetivo, se vuelve incapaz de producir sonido y no tiene imagen. El objetivo aún proyecta una sombra y deja huellas. Si el objetivo se quita la capa, el hechizo termina."
+    },
+    {
+     "p": "(Base 4, +1 Conversación, +2, Solar, +1 cambio de imagen, +1 efecto extra)"
+    },
+    {
+     "caja": "Guías de Dar Visión",
+     "p": [
+      "A diferencia de los hechizos herméticos de Imaginem, los hechizos de Dar Visión sólo afectan la vista y el oído. En sus niveles más bajos, son relativamente simples para los estándares herméticos. Las ilusiones complejas -las que van más allá de las simples imágenes o sonidos- requieren una magnitud adicional. Las imágenes que se mueven o cambian en la dirección del lanzador son 2 magnitudes más altas. En general, los efectos de los hechizos de Dar Visión se rigen por los hechizos Creo o Rego Imaginem, y esas Guías se aplican aquí.",
+      "Los hechizos de Dar Visión que otorgan Visiones o Premoniciones están más enfocados que los respectivos Defecto y Virtud. El lanzador debe seleccionar un tema o pregunta específica con la cual todas las visiones deben relacionarse. Los temas apropiados incluyen: el verdadero amor del objetivo, el enemigo jurado del objetivo, el viaje de una persona, o similares.",
+      "Nivel 1: Crea una imagen que afecta a la vista o al oído.",
+      "Nivel 2: Crea una imagen que afecta a la vista y al oído.",
+      "Nivel 2: Hace que un objeto suene y parezca estar a un paso de su posición real.",
+      "Nivel 3: Hace que los objetos parezcan moverse rápidamente de forma desorientadora.",
+      "Nivel 5: Concede a una persona el Defecto Visiones, que sólo se aplica a una sola pregunta o tema.",
+      "Nivel 10: Concede a una persona la Virtud Premoniciones con una puntuación de Habilidad de 4, que sólo se aplica a un tipo particular de peligro."
+     ]
+    },
+    {
+     "caja": "Guías de Tomar Visión",
+     "p": [
+      "Los hechizos de Tomar Visión se rigen por las Guías que cubren los hechizos Intellego y Perdo Imaginem. Como todos los hechizos de Visión, sólo afectan la vista y el oído. Para los hechizos que permiten a un personaje usar un sentido a distancia, el Gruagach manda a su fetch para hacer un reconocimiento. Esto tiene poco efecto en la aplicación práctica del hechizo, excepto que cualquier personaje con Clarividencia ve el fetch del Gruagach.",
+      "General: Distingue las ilusiones causadas por hechizos de igual o menor nivel que el nivel de este hechizo (Objetivo Vista).",
+      "General: Disipa las ilusiones causadas por hechizos con un nivel menor o igual al nivel del hechizo + un dado de estrés (Alcance Voz).",
+      "Nivel 1: Usa un sentido a distancia.",
+      "Nivel 1: Detecta la presencia de vis.",
+      "Nivel 2: Utiliza dos sentidos a distancia.",
+      "Nivel 3: Destruye la capacidad de un objeto para afectar la audición.",
+      "Nivel 4: Destruye la capacidad de un objeto para afectar la vista."
+     ]
+    },
+    {
+     "h": "Peligros mágicos"
+    },
+    {
+     "p": "Los Gruagachan se exponen a varios peligros mágicos cada vez que lanzan un hechizo."
+    },
+    {
+     "c": "Pifias"
+    },
+    {
+     "p": "Las pifias de los Gruagachan son similares a las de los magos herméticos, y las Guías generales que uno usaría para los hechizos herméticos son aplicables aquí. Las pifias que involucran hechizos de Bendición y Maldición pueden causar que el objetivo perseguido actúe en oposición a la restricción perseguida, o bien que el objetivo perseguido sea lanzado sobre un objetivo no perseguido. Los hechizos de transformación pueden hacer que el objetivo tome una forma incorrecta, que cambie la forma de un objetivo diferente o que tenga una duración muy diferente a la deseada por el lanzador. Los hechizos de Visión tienen el potencial de proporcionar predicciones falsas. Aunque todas las pifias tienen el potencial de exponer al personaje a Informidad, para los hechizos de Visión es aún más probables que esto ocurra, y cada pifia de Visión inflige el doble de los Puntos de Informidad normales (ArM5, página 248)."
+    },
+    {
+     "c": "Transmutación"
+    },
+    {
+     "p": "Tanto los los Gruagachan con el Don como aquellos sin el Don sufren los efectos de la Informidad. La Transmutación es el equivalente Gruagach del Crepúsculo de los magos, y reemplaza las reglas normales de Informidad. Esta Transmutación se conoce como la Maldición de Gruagach, que, según se dice, inflige a los magos que abusan del Don de su magia. Un Gruagach que sufre la Maldición de Gruagach puede perder su humanidad, y a medida que el Gruagach acumula Puntos de Informidad se convierte lenta e inexorablemente en una criatura más mágica y menos humana hasta que finalmente el personaje se convierte en un troll."
+    },
+    {
+     "p": "A medida que un Gruagach acumula Puntos de Informidad, adquiere constantemente las características mentales y físicas de un troll hasta que se convierte en uno. Cuando un Gruagach recibe dos o más Puntos de Informidad de una sola pifia, o sufre cualquier otro efecto mágico poderoso que el Director de Juego determine que es apropiado, puede sufrir una Transmutación. El Gruagach tiene una oportunidad para evitar el efecto."
+    },
+    {
+     "p": "Evitar la Transmutación: Vitalidad + Concentración + Bono de Defensa de"
+    },
+    {
+     "f": "magia de Visión + dado de estrés vs."
+    },
+    {
+     "p": "Puntuación de Informidad + Número de Puntos de Informidad Obtenidos + aura"
+    },
+    {
+     "f": "local + dado de estrés"
+    },
+    {
+     "p": "Si el personaje evita la Transmutación, no pasa nada negativo. El personaje simplemente se concentra y enfoca su atención en su cuerpo momentáneamente. Sin embargo, si el personaje no puede evitar la Transmutación, se acerca a su herencia mágica de manera positiva o negativa."
+    },
+    {
+     "c": "Efectos de la Transmutación"
+    },
+    {
+     "p": "Un Gruagach que sufre una Transmutación puede desarrollar una comprensión más profunda de su magia o adquirir algún atributo de un troll. Si tiene éxito en su tirada Entendiendo la Transmutación, la experiencia es buena. Si fracasa, la experiencia es mala. El Director de Juego deberá seleccionar un efecto apropiado entre los que se indican más adelante en esta sección."
+    },
+    {
+     "c": "Entendiendo la Transmutación:"
+    },
+    {
+     "f": "Inteligencia + dado de estrés vs."
+    },
+    {
+     "p": "Puntuación de Informidad + dado de estrés"
+    },
+    {
+     "p": "Cuando un personaje llega a una Puntuación de Informidad de 10, la Transmutación a troll se completa. Los trolls son criaturas monstruosas que devoran a los humanos; pocos Gruagachan están dispuestos a arriesgarse a que el destino le suceda a aquellos que están cerca de ellos. Una vez que un personaje sufre la Transmutación completa en un troll, el Director de Juego controla las acciones del personaje. La mayoría de los Gruagachan se retiran a la espesura o destruyen sus propias almas externas antes de que estén en peligro inminente de la Transmutación final."
+    },
+    {
+     "c": "Buenas experiencias"
+    },
+    {
+     "p": "Virtud mágica de Gruagach: El Gruagach adquiere conocimiento de un Arte Gruagach o el equivalente del Gruagach de Focus mágico mayor, Estudio polivalente, Afinidad con (Arte), Magus cuidadoso, (Forma) Depurada, Hechizos rápidos, Experimentador, Control de la magia, Focus mágico menor, Memoria mágica, Fuente de vis personal, Maña con Arte, Efectos complementarios, Circunstancias especiales, o Magia discreta Virtud Troll: El Gruagach adquiere un Virtud que sería apropiado para un troll. Los ejemplos incluyen Grande, Oído fino, Sangre de gigantes, Duro, o Reservas de fuerza."
+    },
+    {
+     "caja": "Semillas de Historia de Forma y Técnica de Gruagachan",
+     "p": [
+      "El hacedor de magos",
+      "Un poderoso Gruagachan pierde la cabeza y construye un ejército de Gruagachan, usando Dar Bendición para dar a sus secuaces las Técnicas y Formas Gruagach. Otros Gruagachan ven esto como una afrenta a su tradición, pero debido al tamaño de su ejército, son incapaces de detenerlo. Estos Gruagachan se acercan a los personajes en busca de ayuda.",
+      "Maldito si lo haces...",
+      "Un Gruagachan maldice a un aliado de la alianza, que luego pide ayuda a los personajes. La maldición es demasiado fuerte como para que los personajes puedan disiparla con un Perdo Vim general, por lo que si los personajes no están familiarizados con la magia de los Gruagachan, deben adquirir algún conocimiento de la misma antes de eliminar la maldición. Si los personajes eliminan la maldición, el Gruagach descubre sus acciones, inventa una maldición más punitiva para su aliado y busca venganza contra la alianza por permitir que su aliado subvierta la \"justicia\".",
+      "Cerdo en un saco",
+      "Un aprendiz de Gruagach se transforma en excelentes ejemplares de varios animales, y hace que su padre lo venda en el mercado. Más tarde, el Gruagach se escapa de sus compradores y regresa con su padre. Un personaje visita el mercado y compra al aprendiz, creyendo que el Gruagach transformado es un animal mágico adecuado como familiar o para extraer la vis que cree que posee el animal. Cuando el aprendiz no regresa, su padre le informa de su ausencia y el maestro del Gruagach investiga."
+     ]
+    },
+    {
+     "p": "Mayor conocimiento: El Gruagach adquiere Puntos de Experiencia en un Arte preexistente equivalente a la Puntuación de Informidad + dado simple del personaje."
+    },
+    {
+     "c": "Malas experiencias"
+    },
+    {
+     "p": "Defecto mágico de Gruagach: El Gruagach adquiere el equivalente de Gruagach de Don estridente, Deficiencia en (Técnica), Condición necesaria, Magia dolorosa, Restricción, Magia rígida, Magus descuidado, Deficiencia en (Forma), Circunstancias adversas, Falta de control, Artes incompatibles, Efectos secundarios, Magia débil, o Magia extraña."
+    },
+    {
+     "p": "Defecto de Troll: El Gruagach adquiere un Defecto que sería apropiado para un troll. Los ejemplos incluyen Desfigurado (Piel Azul), Aire Mágico, Nocturno, Gula, Ira, Ofensivo para los animales, o Repelente* (Cuernos, Colmillos, Garras, o Escamas)."
+    },
+    {
+     "p": "Disminución del Conocimiento: El Gruagach pierde Puntos de Experiencia en un Arte preexistente equivalente a la Puntuación de Informidad + dado simple del personaje."
+    },
+    {
+     "p": "* Un personaje con el Defecto Repelente (ver Realms of Power: The Infernal, página 89) sufre una penalización de -6 a todos los tiradas que requieran confianza. El personaje obtiene un pequeño beneficio para acompañar su monstruosa apariencia. Las escamas otorgan +3 Aguante, y los cuernos, colmillos y garras pueden ser usados en combate y tienen los mismos modificadores de iniciativa, ataque, defensa y Daño que las dagas."
+    }
+   ]
+  },
+  {
+   "id": "c-historia",
+   "n": "Gruagachan en la saga",
+   "pags": "81-85",
+   "pdf": 81,
+   "bloques": [
+    {
+     "h": "Gruagachan en tu saga"
+    },
+    {
+     "p": "Los Gruagachan pueden jugar una variedad de papeles en una saga de Ars Magica. Para sagas ambientadas en los Tribunales de Loch Leglean, Stonehenge e Hibernia, el Gruagachan es particularmente adecuado para personajes como equivalentes de magos o como compañeros. Los Gruagachan tienen una historia de antagonismo hacia la Orden, y proporcionan oponentes adecuados para los magos menores. Finalmente, el Gruagachan puede ser un buen tema de estudio para que los magos mejoren la magia hermética."
+    },
+    {
+     "p": "Los Gruagachan tienen una gran interacción con la Orden de Hermes donde se encuentran. Estos encuentros no siempre son pacíficos, y los Gruagachan y los magos a menudo compiten por recursos mágicos. Los Gruagachan no son tan poderosos como los magos herméticos, pero a menudo tienen más apoyo en la comunidad. Los Gruagachan ofrecen acceso a sus poderes a los gobernantes locales, y con gusto sirven como asesores a cambio de protección. Los efectos negativos del Don obligan a los más poderosos Gruagachan a permanecer en las sombras, pero sus secuaces a menudo juran lealtad a los gobernantes locales. Unos pocos Gruagachan con el Don, cada uno con varios estudiantes sin el Don y unos pocos guerreros de clanes aliados, son suficientes para proporcionar un desafío a una alianza de magos de primavera o incluso de verano."
+    },
+    {
+     "h": "Historia de los Gruagachan"
+    },
+    {
+     "p": "Los Gruagachan descienden de los antiguos Picti. Los Picti eran un pueblo feroz originario de Caledonia, el nombre romano de la zona al norte de Britannia, la Escocia moderna. Los Picti son mencionados por primera vez en 297 por escritores romanos que los describieron como feroces bárbaros cubiertos de tatuajes que lucharon contra la invasión romana. No hay registro de cómo se llamaban los Picti, o incluso si reconocían tal concepto, pero desde entonces se ha utilizado el nombre latino."
+    },
+    {
+     "c": "Sacerdocio de Gruagach"
+    },
+    {
+     "p": "Los Picti adoraban a varios dioses, pero las dos deidades más poderosas eran Cailleach, la madre de todos, y Gruagach, \" el de pelo largo \". Cailleach aparece generalmente como una vieja bruja con los dientes de un oso o colmillos de jabalí. Era capaz de lanzar hechizos muy poderosos, y sus sacerdotisas también poseían un gran poder. Gruagach era su equivalente masculino y dios del sol, las plantas y los animales. La leyenda cuenta que Gruagach enseñó a su sacerdote más antiguo el secreto de la magia Gruagach. Otros dioses de los Picti eran Toranos, el dios del trueno; Shoney, el dios de los peces; Muireartach, la diosa de las tormentas marinas; Fionn, protector del hombre y destructor de gigantes y monstruos; y Sluag, el señor de los muertos, poseedor de conocimientos secretos y creador de la palabra escrita."
+    },
+    {
+     "p": "Los sacerdotes o sacerdotisas de cada dios realizaban varios servicios para el pueblo Picti. Éstas incluían garantizar la paz en la otra vida, protegerse de las tormentas, proporcionar capturas abundantes o sanar a los enfermos y heridos. Los sacerdotes de Gruagach se aseguraban de que los cultivos de los Picti prosperasen y los rebaños de ganado aumentasen. Además, los Gruagachan, como se conocía a los sacerdotes de Gruagach, arbitraban las disputas entre los Picti y administraban justicia cuando se violaban las leyes de los Pictos."
+    },
+    {
+     "c": "Alianza con Damhan-Allaidh"
+    },
+    {
+     "p": "Aunque algunos sacerdotes Picti practicaban una forma de magia similar a la que practicaban los druidas que formarían la Casa Diedne en el año 767, los sacerdotes Pictos frecuentemente se enfrentaban con los druidas de la Casa Diedne por recursos mágicos y aprendices. Además, ambos se encontraban a menudo en bandos opuestos durante los conflictos intertribales. Cuando la maga romana Pralix llegó a las Islas Británicas en una misión para asesinar a Damhan-Allaidh por su negativa a someterse a la Orden de Hermes, los Gruagachan se unieron rápidamente al bando de este. Junto con los seguidores de Damhan-Allaidh y un grupo de magos rúnicos anglosajones, los Gruagachan estaban ansiosos por luchar contra lo que consideraban otra invasión romana. Los Gruagachan y otros sacerdotes Picti también buscaron los recursos mágicos de sus antiguos rivales en la Casa Diedne."
+    },
+    {
+     "p": "Desafortunadamente para los Gruagachan y sus aliados Pictos, el ejército de Pralix era demasiado poderoso y fueron derrotados después de una batalla monumental. Los Gruagachan creen que Pralix tenía aliados Diedne en su ejército, quienes lanzaron un poderoso hechizo que borró el Lenguaje Picto de la memoria de todos excepto de unos pocos Picti con el Don. Con su habilidad para lanzar hechizos en Picto eliminada, los Gruagachan sin el Don fueron fácilmente derrotados. Cuando los Gruagachan con el Don vieron disminuir su número, muchos huyeron, perseguidos por los aliados de Pralix. Los Gruagachan que sobrevivieron a la Batalla del Falso Sol se retiraron a las zonas más aisladas de Escocia para recuperar y reconstruir sus colectivos."
+    },
+    {
+     "p": "Los actuales Gruagachan no saben si alguno de los otros sacerdocios Picto sobrevivió a la batalla, y la mayoría de los eruditos herméticos no saben de su presencia en la batalla y sólo identifican a los Gruagachan como aliados de Damhan-Allaidh."
+    },
+    {
+     "c": "Asimilación de los Picti"
+    },
+    {
+     "p": "Con la destrucción casi universal de su lengua y la destrucción de su sacerdocio, los Picti dejaron de existir como tribu independiente después de la Batalla del Falso Sol. Los Gruagachan hicieron lo que pudieron para reclutar y entrenar a sus hermanos Pictos, pero su número era demasiado escaso. Muchos picti hablaban gaélico o las otras lenguas de sus tribus vecinas, sin saber que alguna vez habían hablado picto. El sacerdocio fue el depositario de gran parte de la cultura Picta, y con ella desaparecida o escondida, los Picti adoptaron la religión y la cultura de sus vecinos. El cristianismo ya había penetrado profundamente en Escocia y la mayoría de los Picti se habían convertido."
+    },
+    {
+     "p": "Después de la Batalla del Falso Sol, cuando los Gruagachan se dieron cuenta del destino que había corrido su gente, los Gruagachan restantes juraron que se vengarían de los Diedne. Se reunieron para maldecir colectivamente a los Diedne, y juraron terriblemente que los Diedne serían borrados de la faz de la tierra como lo fueron los Picti."
+    },
+    {
+     "c": "Guerra del Cisma"
+    },
+    {
+     "p": "Los Gruagachan tuvieron que esperar dos siglos para que su deseo se hiciera realidad. Cuando los Gruagachan se enteraron por primera vez de que los Diedne habían sido expulsados de la Orden y estaban siendo cazados por los romanos, los Gruagachan acosaron a los Diedne en todos los lugares en los que podían encontrarlos. Los Gruagachan a menudo tomaban la forma de gigantes y lanzaban piedras y árboles a los Diedne y a sus aliados para eludir la terrible Parma Mágica detrás de la cual se escondían."
+    },
+    {
+     "p": "Aunque los Gruagachan eran una sombra de su antiguo esplendor, con la desaparición de los Diedne experimentaron un rápido crecimiento, y se expandieron para tomar y mantener muchas de las auras mágicas y sitios de vis que los Diedne habían controlado anteriormente. Este crecimiento se ralentizó a medida que los magos herméticos se trasladaron más tarde a las zonas desocupadas por los Diedne. Aunque ambos bandos compartían un enemigo común en los Diedne, no empezaron a confiar el uno en el otro. Los Gruagachan todavía albergan resentimiento contra la Orden por la Batalla del Falso Sol, y contra las tradiciones romanas por su papel de apoyo a los muchos intentos de Roma de conquistar a los antiguos Picti."
+    },
+    {
+     "caja": "El Dios Gruagach y el Gruagachan feérico",
+     "p": [
+      "Cuando el pueblo Picto se encontró con Gruagach, él era una entidad mágica preocupada sólo por el sol, las plantas y los animales. Los Picti adoraban a Gruagach con la esperanza de obtener un clima favorable para sus cultivos y aumentar la fecundidad de sus rebaños de ganado. Los Picti finalmente llegaron a considerar a Gruagach el dios de la ganadería y la agricultura, y ofrecieron oblaciones en forma de sacrificios de leche y ganado.",
+      "Es posible que este creciente énfasis en los asuntos humanos haya creado una versión feérica de Gruagach. Cuando el cristianismo superó a las religiones paganas y los Picti dejaron de existir como pueblo independiente, el dios Gruagach fue olvidado, pero la práctica de sacrificar la leche en su nombre permaneció. En la Europa Mítica, muchas granjas lecheras escocesas tienen hendiduras cinceladas en piedra donde un granjero vierte una pequeña cantidad de leche para obtener un \"Gruagach\". Los escoceses creen que los Gruagachan son pequeños seres feéricos, de la altura de la rodilla de un hombre, con pelo largo y vestidos con ropa de noble. El Gruagachan feérico puede hacer que la leche se cuaje o que las vacas se sequen, si no se les da el respeto adecuado. Si los granjeros ofrecen diariamente leche a los seres feéricos, se aseguran de que la nata suba y que las vacas de la granja sean productivas.",
+      "La naturaleza exacta de Gruagach, su relación con los Gruagachan feéricos y su grado de interacción con los magos Gruagach de la saga se deja a la discreción de la compañía."
+     ]
+    },
+    {
+     "c": "Estado actual"
+    },
+    {
+     "p": "Existe una inquietante distensión entre los Gruagachan y la Orden de Hermes. Algunos Gruagachan han visto el beneficio de pertenecer a la Orden y disfrutar del milagro de la Parma Mágica. Pero el número de los que se han unido a la Orden sigue siendo pequeño. Aquellos que se unen a menudo son vistos como traidores o son perseguidos por sus aliados Gruagach para enseñarles el secreto de la Parma Mágica. Algunos Gruagachan han hecho del proselitismo su misión, y buscan compañeros Gruagachan para enseñarles lo mínimo sobre el Código y la Orden, para que puedan prestar el Juramento Hermético y aprender la Parma Mágica. Estos Gruagachan ven esta táctica como la única manera posible de asegurar que la tradición Gruagach sobreviva."
+    },
+    {
+     "h": "Cultura Gruagachan"
+    },
+    {
+     "p": "A pesar de la destrucción de su pueblo, los Gruagachan han logrado mantener gran parte de su antigua cultura y tradiciones."
+    },
+    {
+     "c": "Tradiciones de los Gruagachan"
+    },
+    {
+     "p": "Los sacerdotes de Gruagach eran los jueces de la antigua sociedad Picta. El sacerdote juzgaba las disputas entre las partes y se aseguraba de que se hiciera justicia. Si un litigante se comportaba de manera inapropiada, los sacerdotes de Gruagach le ponían un geas a ese individuo para evitar que se comportara de esa manera de nuevo. Esta ética permanece hoy en día con los Gruagachan, y se ven a sí mismos como árbitros de disputas y ejecutores de la justicia. El Gruagach cuida poco de la ley civil o canónica, y en su lugar busca resolver disputas basadas en consideraciones equitativas. El factor más importante es lo que es justo, independientemente de si una parte tiene el derecho legal a algo. Los Gruagachan a menudo hacen todo lo posible para limpiar el nombre de una persona inocente o, si eso es imposible, para asegurar que una parte culpable sea castigada adecuadamente, especialmente cuando las autoridades convencionales no lo han hecho. En lugar de ser meramente vengativos, los Gruagachan buscan asegurar que se logre la justicia poética. Naturalmente, los Gruagachan se creen más capaces de hacer tales juicios que cualquier otra persona, y muchos consideran como muy pobres sus juicios."
+    },
+    {
+     "p": "Debido a que los Gruagachan descienden del sacerdocio del dios Gruagach, todavía mantienen algunos vestigios de esa adoración, aunque muchos Gruagachan, especialmente los miembros sin el Don, no tienen conocimiento de la fuente de estos ritos. Gruagach es el dios del sol, las plantas y los animales. Como tal, los Gruagachan observantes no dañan innecesariamente a ningún ser vivo, planta o animal. Los Gruagachan más devotos son los vegetarianos. A menudo se representa a Gruagach como si tuviera un pelo largo y suelto que irradia de su cabeza, como rayos de luz. Muchos Gruagachan con el Don emulan esta apariencia y no se cortan el pelo."
+    },
+    {
+     "p": "La mayoría de los Gruagachan con el Don son paganos y en secreto adoran a Gruagach y a los dioses de los Picti. Para los Gruagachan sin el Don, hay un amplio grado de variación religiosa. Algunos hablan de la veneración de Gruagach, mientras mantienen sus creencias cristianas, para tener acceso a un entrenamiento más mágico. Otros reconocen que el aura del Dominio interfiere con su magia, y abandonan la Iglesia por completo para seguir las viejas costumbres. Los Gruagachan son sensibles a las enseñanzas de la Iglesia con respecto a la magia y hacen todo lo posible para ocultar sus costumbres paganas. Las personas devotas, incluso aquellas con aptitudes para la magia Gruagach, rara vez son abordadas por temor a despertar el interés de las autoridades religiosas locales."
+    },
+    {
+     "c": "Organización de los Gruagachan"
+    },
+    {
+     "p": "El típico colectivo de Gruagachan consiste de uno a tres Gruagachan con el Don. Los efectos sociales del Don impiden la formación de grupos más grandes. El Gruagach con el Don más antiguo suele ser el maestro de los otros Gruagachan del colectivo. A diferencia de los aprendices herméticos, los Gruagachan a menudo permanecen con sus maestros mucho tiempo después de que el aprendizaje haya terminado. No hay estigma en esto, y los Gruagachan con el Don a menudo continúan estudiando con sus maestros después de salir de la etapa de aprendiz. Los Gruagachan también saben que hay fuerza en los números, y hacer amigos fuera del colectivo es difícil dados los efectos sociales del Don."
+    },
+    {
+     "p": "Al morir el Gruagach mayor, un colectivo tiende a desintegrarse en grupos más pequeños. Mientras que un Gruagach con sus propios estudiantes a menudo está dispuesto a seguir las instrucciones de su maestro, pocos están dispuestos a obedecer a otro Gruagach. Los colectivos de Gruagach a menudo compiten ferozmente entre sí por vis, aprendices con el Don y otros recursos mágicos, pero tienden a cooperar cuando se enfrentan a un enemigo común."
+    },
+    {
+     "p": "La mayoría de los Gruagachan no tienen el Don y son introducidos a su magia a través de la Iniciación. Un maestro Gruagach a menudo tiene tres o más estudiantes Gruagach y otros seguidores. Los Gruagachan sin el Don siguen siendo parte de sus clanes o de la sociedad, incluso mientras aprenden su magia. Esta estrecha integración proporciona al maestro Gruagach una gran cantidad de información sobre la sociedad mundana. Los Gruagachan sin el Don también sirven como emisarios de los gobernantes locales, ofreciendo servicios mágicos y consejos que a menudo son proporcionados subrepticiamente por sus maestros con el Don."
+    },
+    {
+     "p": "Los Gruagachan con el Don se cuidan de evitar el contacto con la sociedad mundana y dependen en gran medida de sus seguidores si el Don. Los efectos sociales del Don, y la aparición monstruosa de los Gruagachan más antiguos debido a los defectos de la informidad, hacen imposible la interacción con la población mundana para los Gruagachan más poderosos. Estas limitaciones obligan a los Gruagachan a depender en gran medida de sus aprendices, y la adquisición de un aprendiz es una de las primeras tareas que realizan los Gruagachan con el Don después del aprendizaje."
+    },
+    {
+     "caja": "Domhnall el Maestro Gruagach",
+     "p": [
+      "Características: Int +2, Per 0, Pre +2, Com 0, Fue +1, Vit +2, Des 0, Rap 0 Tamaño: +1 Edad: 31 Decrepitud: 0 Puntuación de Informidad: 1 (2)",
+      "Puntuación de confianza: 1 (3)",
+      "Virtudes y Defectos: el Don; Gruagach, Maestro Gruagach; Don Silencioso; Magia Flexible, Características mejoradas, Grande, Focus mágico menor (autotransformación), Guerrero; Envidia, Despilfarrador de vis; Magus descuidado, Fuertes lazos familiares, Pagano Rasgos de personalidad: Valiente +3, Soberbia +2, Justo +1 Reputación: Sabio más allá de sus años 3 (local)",
+      "Combate:",
+      "Garrote (normal): Inic 0, Ataque +8, Defensa +5, Daño +8 Garrote (forma gigante): Inic -3, Ataque +8, Defensa +2, Daño +16 Aguante: +4 Niveles de Fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas (normal): -1 (1-6), -3 (7-12), -5 (13-18), Incapacitado (19-24), Muerto (25+)",
+      "Penalizaciones por heridas (forma gigante): -1 (1-10), -3 (11-20), -5 (21-30), Incapacitado (31-40), Muerto (41+)",
+      "Habilidades: Manejo de Animales 2 (ganado), Atletismo 1 (correr), Artes Liberales 1 (Ogham), Pelea 2 (puñetazos), Encanto 2 (damas), Don de Gentes 2 (nobles), Gaélico 5 (maldiciones), Arma Grande 3 (garrote), Conocimiento Gruagach 2 (Iniciaciones), Embaucar 2 (fingir ignorancia), Conocimiento de las Highlands 2 (leyendas), Conocimiento Mágico 2 (auras), Picto 2 (religioso), Arma Arrojadiza 1 (lanza), Conocimiento aldeas 2 (historia)",
+      "Artes: Da 2, To 2, Be 14, Ma 14, Tr 9, Vs 5 Equipamiento: Piel parcialmente pesada, equipo de supervivencia y garrote.",
+      "Carga:1 (2) (en forma humana; ninguna en forma gigante)",
+      "Hechizos conocidos:",
+      "Bendición de la pericia del espadachín (Arma Grande) (DaBe 20/+18)",
+      "Bendición de la pericia del espadachín (Un Arma) (DaBe 20/+18)",
+      "Geas para la doncella narcisista (DaMa 15/+18)",
+      "Asumir la forma de los antepasados (DaTr 15/+15)",
+      "Crear el apostadero de los cazadores (DaVs 10/+9)",
+      "Vis: 2 peones de vis Animal en forma de piel de venado sobre su hombro.",
+      "Apariencia: Domhnall es un hombre grande con pelo castaño arenoso y ojos verdes. Está en forma y usa su armadura de cuero siempre que espera problemas. Lleva un garrote grande de madera con clavos de metal en el extremo. Habla con una voz estruendosa y se ríe rápidamente. Su piel bronceada está empezando a arrugarse.",
+      "Domhnall nació y creció en un pequeño pueblo de las tierras altas escocesas. Fue descubierto por su maestro cuando tenía 10 años. Después de su aprendizaje, Domhnall fue reclutado en un ejército local para luchar contra los ingleses. Aunque sobresalía en la lucha, no le gustaba y regresó a las tierras altas tan pronto como pudo. Cuando regresó, Domhnall descubrió que su maestro y su compañero Gruagach habían desaparecido. Domhnall anhela una vida mejor en la que pueda usar su magia para mantenerse a sí mismo y a los demás, pero no está dispuesto a abandonar su aldea y su familia para buscar más estudiantes que le ayuden. Domhnall ha tenido problemas para convencer a los pocos miembros potenciales de la comunidad para que se conviertan en sus estudiantes, y está considerando pedirle a Conall que se vaya con él para establecer un nuevo colectivo en otro lugar."
+     ]
+    },
+    {
+     "h": "Gruagachan en el juego"
+    },
+    {
+     "p": "Además de interpretar un personaje de Gruagach, los Gruagachan puede participar en una saga como aliados o adversarios de una alianza. Si un Gruagach no es miembro de la Orden, entonces el personaje debe ser generado como se describió anteriormente. Si el Gruagach es miembro de la Orden, siga las Guías que se indican más adelante en \"Gruagach Hermético\". Los Gruagachan fuera de la Orden puede crear Ventajas o Trabas para una alianza."
+    },
+    {
+     "c": "Ventaja mayor de Alianza: Colectivo amistoso Gruagach"
+    },
+    {
+     "p": "Esta es una variante de la Ventaja Tradición Chamánica (ver Alianzas página 29)."
+    },
+    {
+     "p": "La alianza tiene un control significativo sobre un colectivo cercano de Gruagach. El colectivo utiliza sus estrechos vínculos con la comunidad para proporcionar información útil a la alianza sobre eventos en el campo, comercia con la alianza, y advierte a la alianza sobre eventos mágicos en el área. Sus miembros también proporcionan ayuda mágica menor de forma regular, y luchan por la alianza en caso de crisis."
+    },
+    {
+     "c": "Traba mayor de Alianza: Colectivo hostil Gruagach"
+    },
+    {
+     "p": "Incorpora esta Traba si la compañía quiere experimentar con la magia Gruagach antes de que alguno de los jugadores decida crear un personaje de Gruagach."
+    },
+    {
+     "p": "La alianza está en conflicto con un colectivo de Gruagach cercano. El colectivo utiliza sus estrechos vínculos con la sociedad mundana para difundir rumores viciosos sobre la alianza y volver a la nobleza local en contra de los personajes. El colectivo Gruagach cosecha las fuentes de la alianza siempre que es posible, y trata de fomentar problemas con los vecinos mágicos y seres feéricos cercano de la alianza."
+    },
+    {
+     "c": "Ventaja menor Alianza: Aliado Gruagach"
+    },
+    {
+     "p": "Elige esta ventaja si la compañía quiere limitar las historias sobre la existencia del aliado Gruagach. Un solo Gruagach vive cerca de la alianza. Asiste a los magos cuando es posible y puede compartir recursos con ellos. Otros Gruagachan que se enteren de esta cooperación pueden investigar para asegurarse de que no está colaborando demasiado estrechamente con los Romanos."
+    },
+    {
+     "c": "Traba menor Alianza: Residente de Gruagach"
+    },
+    {
+     "p": "Elige esta Traba si la compañía quiere contar historias sobre el hecho de que un Gruagach vive con los magos."
+    },
+    {
+     "p": "Uno o más Gruagachan viven en la alianza. A menos que la alianza esconda la existencia de los Gruagachan de los visitantes herméticos, la alianza recibe la visita de un Quaesitor. Los magos que buscan Gruagachan para ganar Aprehensión en proyectos de investigación también pueden visitar la alianza. Cualquier Gruagachan que descubra que uno de sus compañeros vive con los romanos puede sospechar y causar problemas a la alianza o al Gruagachan."
+    },
+    {
+     "c": "Gruagachan hermético"
+    },
+    {
+     "p": "Algunos Gruagachan son nominalmente miembros de la Orden de Hermes. Siguen practicando su magia de geas, pero se han unido a la Orden para evitar la persecución o disfrutar de los beneficios de la Parma Mágica. Un personaje Gruagach hermético nominal debe tomar el Defecto Brujo y la Virtud Conocimiento arcano. Los 50 puntos de experiencia del Conocimiento arcano pueden ser utilizados para aprender cualquier Habilidad Arcana, pero el personaje debe tener un mínimo de Puntuaciones de 1 en Derecho Hermético y Parma Mágica. De lo contrario, el jugador genera el Gruagach exactamente como se describió anteriormente."
+    },
+    {
+     "caja": "Conall el Gruagach",
+     "p": [
+      "Características: Int 0, Per +3, Pre -2, Com -2, Fue 0, Vit +1, Des +2, Rap +2 Tamaño: 0 Edad: 25 Decrepitud: 0 Puntuación de Informidad: 0 Puntuación de confianza: 1 (3)",
+      "Virtudes y Defectos: Gruagach, Campesino; Dar, Cambiaformas, Tomar; Transformación, Guerrero; Secreto oscuro, Restricción; Incomprendido, Mentor, Sin Defensas Mágicas, Obtuso, Magia de Tatuajes Débil Rasgos de personalidad: Leal +2, Valiente +1 Reputación: Desafortunado 3 (local)",
+      "Combate:",
+      "Arco corto: Inic -1, Ataque +9, Defensa +6, Daño +6 Garras (en forma de oso): Inic 0, Ataque +13, Defensa +9, Daño +10 Aguante: +3 (+10 en forma de oso)",
+      "Niveles de Fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas (normal): -1 (1-5), -3 (6-10), -5 (11-15), Incapacitado (16- 20), Muerto (21+)",
+      "Penalizaciones por heridas (forma de oso): -1 (1-7), -3 (8-14), -5 (15-21), Incapacitado (22-28), Muerto (29+)",
+      "Habilidades: Atletismo 1 (escalada), Atención 3 (altiplano), Arcos 4 (tiro a cubierto), Pelea 3 (esquivar), Gaélico 5 (defenderse), Conocimiento Gruagach 1 (historia), Caza 5 (ciervo), Conocimiento Mágico 1 (animales), Picto 2 (tradiciones), Cambiaformas 4 (oso), Sigilo 3 (emboscadas), Supervivencia 4 (altiplano), Conocimiento aldeas 2 (senderos de caza)",
+      "Artes: Da 1, To 1, Be (n/a), Ma (n/a), Tr 10, Vs (n/a)",
+      "Equipo: Armadura parcial de cuero pesado, arco corto, flechas y equipo de supervivencia.",
+      "Carga:2 (2)",
+      "Hechizos conocidos:",
+      "Tomar prestada la nariz del sabueso (DaTr 3/+12)",
+      "Tomar prestados los ojos del gato (DaTr 5/+12) (Alcance Voz)",
+      "Pedir prestadas las alas del águila (DaTr 10/+12)",
+      "Convertir al hombre en su forma apropiada (ToTr 20/+12)",
+      "Apariencia: Conall es un hombre de complexión media y cabello negro largo y despeinado. Sus ojos azul pálido son apenas visibles detrás de la caída del cabello. Conall se viste frecuentemente con su piel de cuero y rara vez está lejos de su arco. Se mueve nerviosamente cuando habla.",
+      "Conall nació en el mismo pueblo que Domhnall. Desde que Conall puede recordar, la gente lo ha culpado por cada percance, accidente o golpe de mala suerte. Conall no necesita estar cerca del accidente, y aún así recibe la culpa. Conall se ocupó de esto dedicando el menor tiempo posible a la gente, vagando por las tierras altas en busca de caza. Cuando Conall se sintió solo, buscó a Domhnall, que era una de las pocas personas dispuestas a hablar con él. Cuando Domhnall regresó de su servicio militar, comenzaron a pasar más tiempo juntos. Domhnall le ha estado instruyendo en los caminos de los Gruagachan durante cinco años. Conall nunca fue muy devoto y estaba dispuesto a aprender los caminos de los Gruagachan. Aprendió rápidamente de Domhnall y se inspiró en la ética Gruagach para luchar contra la injusticia. Conall anhela evitar que la gente sea acusada falsamente como lo es él tan a menudo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-alternativas",
+   "n": "Otras tradiciones",
+   "pags": "86-88",
+   "pdf": 86,
+   "bloques": [
+    {
+     "h": "Tradiciones alternativas"
+    },
+    {
+     "p": "Hay varios grupos en la Europa Mítica que usan magia similar a la de los Gruagachan. El trollsynir y el kolduni son dos de estas tradiciones."
+    },
+    {
+     "h": "Trollsynir"
+    },
+    {
+     "p": "Virtudes y Defectos requeridos: Sangre de gigantes, Sin magia de tatuajes Artes: Todas las artes de Gruagach Las historias nórdicas cuentan de un tiempo antes de los hombres cuando el gigante primordial, Ymir, se formó a partir del hielo. Él engendró una raza entera de gigantes, llamados el Jotnar (singular: Jotun), y otras criaturas. Los Jotnar eran abundantes y amenazaban con aplastar a los dioses. Odín y sus hermanos mataron a Ymir y usaron su cadáver para crear el mundo de los hombres. La sangre de Ymir lo inundó todo y ahogó la mayor parte de la progenie de Ymir, pero algunos Jotnar sobrevivieron."
+    },
+    {
+     "p": "En la mitología nórdica, hay muchas clases de gigantes. Los gigantes van desde los colosales que combaten a los dioses nórdicos, hasta los trolls y ogros apenas más grandes que los hombres normales. Todos poseen poderes mágicos. Algunos gigantes son malvados y son el enemigo jurado de los dioses y los hombres, pero otros son conocidos por su sabiduría y ocasionalmente se hacen amigos de los humanos. De estos Jotnar, los dioses y los hombres a veces toman esposas."
+    },
+    {
+     "c": "Historia y Cultura"
+    },
+    {
+     "p": "Los trollsynir suelen ser los hijos o nietos de un Jotun. Una hembra Jotun que ha tomado a un humano como marido se llama una esposa etin. Las esposas Etin enseñan magia, \"Trollskap\" como lo llaman, a sus hijos y nietos. Estos trollsynir crecen en la naturaleza y a menudo tienen una apariencia áspera, son incultos e ignorantes de las costumbres de los hombres. Un practicante masculino soltero de Trollskap se llama trollson, y una hembra soltera se llama trollsdottir. Por razones desconocidas, las trollsdottir a menudo tienen el Don Silencioso y los trollson raramente lo tendrán."
+    },
+    {
+     "p": "El trollsynir es más común en Islandia. Pero también viven en otras áreas, como Ultima Thule, las áreas más septentrionales del Tribunal de Novgorod, u otros lugares donde se pueden encontrar gigantes, especialmente áreas con poderosas auras mágicas o regiones."
+    },
+    {
+     "p": "No todos los trollsynir nacen con el Don, pero todos los trollsynir sin el Don nacen con la habilidad de realizar algunos aspectos del Trollskap. Debido a que los miembros de la familia enseñan al trollsynir su magia, los efectos sociales del Don tienen menos impacto en el entrenamiento que en algunas tradiciones limítrofes. Los miembros de su familia tienen años para acostumbrarse al Don."
+    },
+    {
+     "p": "El Trollsynir no busca aprendices y rara vez capacita a nadie fuera de su familia inmediata. Ocasionalmente, una esposa etin tomará un trollson o trollsdottir huérfano en lugar de permitir que el huérfano se convierta en presa fácil de los enemigos del trollsynir y el Jotnar. Aunque cualquier persona con el Don puede aprender el Trollskap, el trollsynir y los gigantes raramente enseñan sus secretos a aquellos que no tienen Sangre de gigantes."
+    },
+    {
+     "p": "Los efectos sociales del Don sí limitan el tamaño de los grupos de trollsynir. Mientras que los trollsynir mantienen relaciones estrechas con su familia extendida, rara vez interactúan con otros trollsynir. Un grupo de parientes trollsynir puede exceder una docena de individuos, incluyendo hermanos, hermanas y primos. Los lazos familiares del trollsynir los hacen grupos muy unidos, y cuando se combinan con el poder de sus parientes Jotnar, son adversarios formidables."
+    },
+    {
+     "c": "Magia"
+    },
+    {
+     "p": "El Trollskap se realiza de la misma manera que la magia Gruagach, con dos excepciones. Cualquier requisito para obtener una puntuación en el Lenguaje Picto es reemplazado por la lengua Jotnar, que es la antigua lengua de los gigantes. Los gigantes nórdicos lo hablan como su lengua materna, y es la lengua mágica del trollsynir. El Trollsynir no practica la magia del tatuaje de los Gruagachan; por lo tanto, todos los trollsynir tienen el Defecto Sin Magia de los Tatuajes."
+    },
+    {
+     "p": "Aunque la sangre de los gigantes potencia la magia del trollsynir, el uso excesivo de la magia le quita la humanidad al personaje. A medida que un trollson acumula Puntos de Informidad, adquiere las características mentales y físicas de un gigante menor, o troll, como si fuera un Gruagach."
+    },
+    {
+     "p": "Los Guiones de Iniciación para el trolsynir son similares a los de los Gruagachan, excepto que están menos preocupados por hacer justicia y se enfocan más en realizar acciones heroicas, tales como derrotar a las criaturas de poder. Además, los trollsynir se refieren a sus fetches como \"fylgjur\" (singular: fylgja)."
+    },
+    {
+     "c": "Personajes"
+    },
+    {
+     "p": "No hay aprendizaje formal para el trollsynir. Debido a que los trollsynir suelen mantener vínculos estrechos con sus familias, continúan aprendiendo unos de otros a lo largo de sus vidas. No hay ningún estigma asociado a que un trollson adulto aprenda de otro."
+    },
+    {
+     "p": "De la misma manera, no hay requisitos formales de entrenamiento para el trollsynir, y cada familia tiene diferentes fortalezas y debilidades. Dicho esto, hay ciertas Habilidades que son universalmente enseñadas, y todos los trollsynir tendrán algún conocimiento de las siguientes Habilidades: Lenguaje Jotun, Conocimiento Mágico, Cultura Feérica, Penetración, Precisión y Conocimiento Jotun. Más allá de estas habilidades, cada familia y clan puede variar ampliamente en las habilidades que enfatiza."
+    },
+    {
+     "p": "El Trollsynir a menudo posee una o más de las siguientes Virtudes: Herbalismo mítico, Sabiduría de (Tipo de terreno), o Conexión con la naturaleza. Más allá de esas Virtudes y las que se encuentran en este capítulo, los trollsynir no son conocidos por ninguna aptitud en particular. Los Defectos de Fuertes lazos familiares, Pagano y Criado en soledad son particularmente apropiados, pero no obligatorios. Instruido e Influencia política no son apropiados para el trollsynir, y el jugador que los seleccione debe buscar la aprobación de la compañía."
+    },
+    {
+     "h": "Kolduni"
+    },
+    {
+     "p": "Defectos requeridos: Sin magia de tatuajes Artes y Habilidades Favoritas: Todas las Artes de Gruagach, Empatía animal y Herbalismo mítico En las zonas salvajes del Tribunal de Novgorod, los magos paganos viven en las afueras de la sociedad campesina. Estos magos intercambian sus servicios en la eliminación de maldiciones, sanar a los heridos y actuar como intermediarios con el mundo feérico para las cosas básicas de la vida. Estos magos paganos son conocidos como kolduni (singular: koldun)."
+    },
+    {
+     "c": "Historia y Cultura"
+    },
+    {
+     "p": "Los campesinos en el campo en todo el Tribunal de Novgorod adoran abiertamente a los dioses paganos. Aquí los poderes feéricos son más frecuentes que en las partes más civilizadas de la Europa mítica. Los kolduni obtienen acceso a sus poderes del contacto con estos seres feéricos y de la adoración de dioses paganos."
+    },
+    {
+     "p": "Debido a que los kolduni no tienen miembros sin el Don, su relación con la sociedad mundana es a menudo tensa. Los aldeanos soportan la presencia de los kolduni sólo de forma limitada, y los hechiceros se ven obligados a vivir solos en la naturaleza salvaje. Sólo se aventuran en el pueblo cuando se les llama. A diferencia de los Gruagachan, que están motivados por un sentido de la justicia, los kolduni tienden a ser puramente mercenarios en sus actividades. Los kolduni pueden eliminar maldiciones, proveer sanación, y lanzar sus hechizos a cambio de comida, ropa, y otras necesidades. Cuando los aldeanos y los seres feéricos maliciosos entran en conflicto, los kolduni pueden intervenir para proteger a los aldeanos, pero se les considera poco mejores que las propias criaturas feéricas."
+    },
+    {
+     "c": "Magia"
+    },
+    {
+     "p": "La magia de Koldun, llamada \"koldovali\" por sus practicantes, es muy similar a la magia Gruagach. Los kolduni aprenden y lanzan hechizos usando la misma mecánica que los Gruagachan, excepto que la Habilidad Teoría Koldovali reemplaza al Lenguaje Picto en las fórmulas relevantes. A diferencia de los Gruagachan, los kolduni practican una tradición de magia completamente oral, por lo que no pueden realizar ninguna de las actividades de Laboratorio Gruagach que requieren alfabetización. Los kolduni no usan el término geas, sino que se refieren a un geas o maldición como \"kara\"."
+    },
+    {
+     "p": "El agua juega un papel importante en la magia de los kolduni y es necesaria para sus hechizos más poderosos. Cuando un koldun lanza un hechizo de Visión que le permite sentir las cosas a distancia, debe hacerlo mirando al agua. Los kolduni tienen acceso al Alcance Conexión Arcana, que añade +4 Magnitudes al nivel de un hechizo. Si el mago lanza cualquier hechizo con una Conexión Arcana, para que funcione debe sumergir la Conexión en una cantidad de agua lo suficientemente grande como para cubrirla completamente."
+    },
+    {
+     "p": "Los kolduni pueden aprender a tener un alma externa. Las almas externas de los kolduni son diferentes de las de los Gruagachan. Un Gruagach muere inmediatamente si su alma externa sufre un solo rasguño, pero para matar a un koldun su alma externa debe ser destruida de una manera muy específica. Si se destruye de cualquier otra manera, el alma del koldun simplemente regresa a su cuerpo; por supuesto, esto significa que el koldun puede entonces ser matado de la manera normal. Esto hace que la Virtud koldun sea más poderosa, y los jugadores kolduni deben comprar una Virtud Mayor extra (Alma Externa Duradera) para reflejar este hecho. Así pues, hay dos Iniciaciones involucradas; la primera para el Alma Externa Duradera, que no tiene efecto por sí misma, y la segunda para el Alma Externa, que entonces obtiene el beneficio de la Virtud del Alma Externa Duradera. Si el alma externa de un koldun es destruida por el método equivocado, debe repetir la Iniciación para el Alma Externa. Sin embargo, puede simplemente repetir la Iniciación que realizó la primera vez."
+    },
+    {
+     "p": "El proceso de informidad koldun no los convierte en trolls, sino que sigue una progresión similar a la de los Brujos Ilustrados (ver Capítulo Cinco). A medida que los kolduni sufren pifias y acumulan Puntos de Informidad, pasan más y más tiempo en las regiones feéricas hasta que los seres feéricos finalmente llevan a los koldun a su reino permanentemente."
+    },
+    {
+     "c": "Personajes"
+    },
+    {
+     "p": "Los Kolduni utiliza las mismas reglas básicas de generación de personajes descritas anteriormente. Además de sus Artes, los kolduni a menudo dedican su tiempo a aprender Cirugía, Herbalismo, Teoría Koldovali, Conocimiento Koldun, Cultura Feérica, y Conocimiento Mágico. Los Kolduni pueden poseer el estatus social de Sabio o Renegado. Además de las Virtudes requeridas y Favoritas, las Virtudes y Defectos apropiadas incluyen lo siguiente: Sangre feérica, Premoniciones, Clarividencia, Erudito del Reino Feérico, Amigo feérico y Visiones. Ver Realms of Power: Faerie para otras Virtudes, Defectos, e ideas de historias."
+    },
+    {
+     "caja": "Semilla de historia: Koshchey el Inmortal",
+     "p": [
+      "Un mago koldun secuestra a la prometida de un amigo de la alianza, que se acerca a los personajes en busca de ayuda. El mago es inmune a la muerte debido a su alma externa. Si los personajes son capaces de descubrir la ubicación del alma externa, los magos pueden investigarla y determinar la manera exacta que se requiere para su destrucción.",
+      "Koshchey el Inmortal es un poderoso koldun que colocó su alma en un huevo dentro de un pato dentro de una liebre dentro de un cofre enterrado bajo un roble en el centro de una isla aislada en una poderosa regio. Koshchey sólo puede morir si el huevo que contiene su alma es aplastado contra su frente."
+     ]
+    },
+    {
+     "h": "Integración de la magia Gruagach"
+    },
+    {
+     "p": "La magia de los Gruagachan ofrece varias vías posibles para que los magos realicen investigaciones y expandan los límites de la teoría hermética. Aquí se discuten tres de estas vías de integración."
+    },
+    {
+     "h": "Magia de Cailleach"
+    },
+    {
+     "p": "Los Gruagachan con la Virtud Mágica de Cailleach son capaces de lanzar Magia Espontánea con la facilidad de un mago con la Virtud Magia Diedne. Esto proporciona una posible área de integración a la investigación hermética, aunque cualquier intento de introducir esta habilidad en la Orden en general podría encontrar una fuerte resistencia."
+    },
+    {
+     "p": "La integración de la Magia de Cailleach usada por los Gruagachan presenta varias dificultades a un potencial investigador hermético. El lenguaje mágico de los Gruagachan es el Picto, y no es conocido fuera de los Gruagachan. La tradición Gruagach es principalmente oral, y los pocos textos que existen están escritos en ogham. Un Gruagach que enseñe Picto u Ogham a un mago hermético sería tratado como un traidor a su tradición. Además, la mayoría de los Gruagachan generalmente desconfían de los miembros de la Orden de Hermes, e incluso aquellos que no lo hacen, tienen miedo de atraer la ira de sus compañeros Gruagachan."
+    },
+    {
+     "p": "Puntos de avance sugeridos: 45"
+    },
+    {
+     "c": "Efectos de la integración"
+    },
+    {
+     "p": "La plena integración de la capacidad de lanzamiento espontáneo de los Gruagachan permite al investigador enseñar la Nueva Virtud: Magia de Cailleach a futuros aprendices. La Virtud de Magia Cailleach es idéntica a Magia Diedne, excepto que el personaje no recibe Defecto el Secreto oscuro, sino que sufre del Defecto Brujo."
+    },
+    {
+     "c": "Consecuencias de la"
+    },
+    {
+     "p": "INTEGRACIÓN"
+    },
+    {
+     "p": "Debido a que el Virtud Magia Diedne ya existe, el impacto mecánico en el juego debería ser relativamente menor. La integración de la Magia de Cailleach en la Orden, sin embargo, podría tener consecuencias significativas. Debido a la escasez de material escrito sobre los Gruagachan, las únicas fuentes probables de Aprehensión en esta tradición son los maestros vivos. Dado el relativamente bajo nivel de Puntuaciones que la mayoría de los Gruagachan poseen en Picto, un mago debería tener que buscar muchos Gruagachan diferentes y convencer a cada uno de ellos para que le enseñen."
+    },
+    {
+     "p": "Es poco probable que un Gruagachan renuncie a los secretos de su magia sin aprender los secretos de la magia hermética a cambio. El efecto más duradero de la incorporación de la Magia de Cailleach en la Orden podría ser la introducción de docenas de Gruagachan en la Casa Ex Miscellanea. La existencia de un gran contingente de estos magos, con sus habilidades mágicas espontáneas mejoradas, podría permitir a los magos descendientes de la Casa Diedne practicar su magia más abiertamente sin temor a ser perseguidos."
+    },
+    {
+     "h": "Magia formulaica flexible"
+    },
+    {
+     "p": "Los Gruagachan tienen una magia formulaica muy flexible. Las mismas dificultades descritas anteriormente están presentes para cualquier mago que intente incorporar esta flexibilidad en la teoría hermética."
+    },
+    {
+     "p": "Puntos de avance sugeridos: 30"
+    },
+    {
+     "c": "Efectos de la integración"
+    },
+    {
+     "p": "Un mago hermético que integra con éxito este aspecto de la magia Gruagach podría crear una nueva Habilidad de Maestría de Hechizos de Magia formulaica flexible, que permite a cualquier mago obtener los beneficios de la Virtud de la Maestría Formulaica Flexible. Un mago con dominio del hechizo en Magia formulaica flexible es capaz de variar un parámetro de un hechizo formulaico (Alcance, Duración, u Objetivo) siempre y cuando el nivel final del hechizo esté dentro de un número de niveles igual a la puntuación de maestría del mago."
+    },
+    {
+     "p": "Dos Avances separados, pero relacionados, podrían ser hacer de Magia formulaica flexible una Habilidad y enseñable, como la Habilidad de Parma Mágica, podiéndo aprenderlo por cualquier mago; o aumentar la efectividad de la actual Virtud de Magia formulaica flexible haciendo la diferencia de nivel en la variación en 10 niveles en vez de en la variación de 5 niveles."
+    },
+    {
+     "c": "Consecuencias de la"
+    },
+    {
+     "p": "INTEGRACIÓN"
+    },
+    {
+     "p": "Debido a que Magia formulaica flexible ya existe como una Virtud, los efectos sociales en la Orden de esta Integración probablemente sean leves. La capacidad de lanzar hechizos cercanos, pero no exactamente iguales a los ya conocidos, sin sufrir los duros efectos de los hechizos espontáneos en el Total de Lanzamiento, reduciría el énfasis en el aprendizaje de muchos hechizos. Los Personajes pueden pasar más tiempo aprendiendo Artes."
+    },
+    {
+     "p": "Una consideración importante fuera del juego sería para los jugadores con personajes que poseen la antigua Virtud de Magia Formulaica Flexible. Aunque es una dura realidad que los nuevos descubrimientos en un campo a menudo dejan a las generaciones anteriores faltas de habilidad, un jugador que siente que ha \"desperdiciado\" una Virtud Mayor en una habilidad que todos los personajes de repente obtienen gratis, puede sentirse amargado."
+    },
+    {
+     "h": "Alcance Voz mejorado"
+    },
+    {
+     "p": "Los Gruagachan son capaces de lanzar sus maldiciones sobre cualquiera que esté al alcance de sus voces, sin tener en cuenta la percepción del objetivo individual. Esta es una habilidad que es imposible bajo la Teoría Hermética. Una Conexión Arcana es necesaria para que un mago lance un hechizo directamente sobre un individuo, incluso si ese individuo está oculto sólo por un paño delgado y opaco y un ambiente ruidoso."
+    },
+    {
+     "p": "Puntos de avance sugeridos: 60"
+    },
+    {
+     "c": "Efectos de la integración"
+    },
+    {
+     "p": "El mago no necesita percibir al objetivo de un hechizo; mientras el objetivo pueda oír el sonido de la voz del mago y el mago sea capaz de describir al objetivo, incluso en términos muy vagos, el hechizo puede afectarlo."
+    },
+    {
+     "p": "Por ejemplo, un mago que oye un sonido fuera de su puerta y sospecha de un intruso podría lanzar un hechizo dirigido a \"quienquiera que esté al otro lado de esa puerta\". Si hubiera alguien o algo al otro lado de la puerta que pudiera oír al mago, el hechizo afectaría a esa persona."
+    },
+    {
+     "p": "Se sugiere que la magnitud de los hechizos de Voz Mejorada sea +3, pero la compañía puede considerar el beneficio adicional de afectar a objetivos no detectados no merecedor de la magnitud adicional de la dificultad."
+    },
+    {
+     "c": "Consecuencias de la"
+    },
+    {
+     "p": "INTEGRACIÓN"
+    },
+    {
+     "p": "Muchos magos sienten que el requisito de usar una Conexión Arcana para lanzar hechizos sobre objetivos es un sin sentido y que es un defecto en la teoría de Bonisagus. El mago que arregle este defecto, aún en un contexto tan limitado, lograría una Avanze Hermético que probablemente le ganaría el título de mayor teórico hermético viviente. Si el mago fuera miembro de la Casa Bonisagus, probablemente sería el candidato más popular para suceder al actual Primus."
+    }
+   ]
+  }
+ ]
+}

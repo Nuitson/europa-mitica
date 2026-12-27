@@ -11,6 +11,7 @@ import { hbGroup, hbSpells, hbSpellSig } from './saga/homebrew.js';
 import { openGuiaRapida, openGenerador } from './generador.js';
 import { ETQ, ETQ_TODAS, etiquetas } from './guias.js';
 import { autoGuardado } from './saga/autoguardado.js';
+import { anotaTirada } from './saga/registrotiradas.js';
 
 /* ================================================================== DESCRIPCIONES AL PULSAR
    On a character, a spell or a Virtue/Flaw opens a card with its description: the catalogue's (summarised in Spanish
@@ -186,6 +187,8 @@ function castBox(pj, pjId, s) {
       else txt += ' → sin pifia, ' + castOutcome(tot, lv, rit);
     } else txt += ' → ' + castOutcome(tot + d.v, lv, rit);
     if (!cls) cls = isFinite(lv) && tot + d.v >= lv ? 'ok' : isFinite(lv) && !rit && tot + d.v < lv - 10 ? 'fail' : '';
+    const pif = cls === 'botch';
+    anotaTirada({ n: 'Hechizo: ' + (s.n || ''), pj: pjId, dados: d.caras, total: pif ? 0 : tot + d.v, fd: isFinite(lv) ? lv : null, pifia: pif ? 1 : 0 });
     log.prepend(h('li', { class: cls || null, text: txt }));
     while (log.children.length > 6) log.lastChild.remove();
   };

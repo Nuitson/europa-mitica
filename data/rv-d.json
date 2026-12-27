@@ -1,0 +1,1520 @@
+{
+ "fuente": "«Magia Rival» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "d-soqotra",
+   "n": "Los hechiceros de Soqotra",
+   "pags": "102-103",
+   "pdf": 102,
+   "bloques": [
+    {
+     "h": "Hechiceros de Soqotra"
+    },
+    {
+     "p": "Soqotra, en el Golfo de Adén del Mar Arábigo, es una isla que es el bastión de una casta de hechiceros. Es famosa en todas las tierras árabes, pero los miembros de la Orden sólo tuvieron conocimiento de ella cuando se tradujo una obra árabe para el Libro de Roger, un compendio geográfico completado para el rey de Sicilia en el siglo pasado. Los hechiceros de Soqotra son famosos, pero sólo un detalle es seguro: eligen no permanecer lejos de su isla."
+    },
+    {
+     "caja": "El secreto de la vis",
+     "p": [
+      "Durante las antiguas guerras, un mago de la tribu Cinabrio descubrió que las criaturas mágicas contienen una sustancia que se puede utilizar para hacer hechizos, en lugar de las esencias mágicas de los árboles. Como resultado, varios espíritus más jóvenes fueron asesinados por su vis. El Rey de las Serpientes Olibanum mató personalmente a ese mago y ordenó que esto no volviera a suceder. Uno de los efectos de la dependencia de los hechiceros de Soqotra de sus espíritus es que ninguno de ellos sabe que las esencias de los árboles son simplemente ejemplos de una clase más amplia de sustancias mágicas.",
+      "Los hechiceros de Soqotra usan las esencias de los árboles para lanzar hechizos; si supieran que existe la vis, podrían usarla. Sin embargo, creen que las esencias de aloe y cinabrio sólo se pueden encontrar en sus islas. Y aunque son conscientes de que el olibanun y la esencia de la mirra se pueden encontrar en lugares selectos en otras ubicaciones, no consideran que valga la pena viajar. Esta falta de esencias deseables en lugares extranjeros hace que los hechiceros de Soqotra duden en abandonar las islas, lo que se adecua a los espíritus que son sus ayudantes y aliados.",
+      "Las esencias de los árboles pueden ser utilizadas como vis por los magos herméticos. El cinabrio es a partes iguales vis Creo y Perdo, el olibanum es vis Rego, el aloe es vis Creo y la mirra es vis Mentem o Vim Los Soqotranos usan vis en \"chispas\". Una chispa es una décima parte de un peón hermético."
+     ]
+    },
+    {
+     "h": "Origen"
+    },
+    {
+     "p": "Uno de los primeros relatos de la isla fue registrado por los antiguos egipcios. Una enorme serpiente incrustada de oro que se hacía llamar el rey de la isla ayudó a un mercader náufrago egipcio. La serpiente alimentó al mercader y, cuando llegaron los rescatadores, le dio un cargamento de oro, joyas e incienso. Esta serpiente real afirmó que había 75 grandes serpientes en la isla, y una joven muchacha."
+    },
+    {
+     "p": "Los Soqotranos creen que esa chica fue la primera hechicera de Soqotra. Estos magos indígenas se ocuparon posteriormente de los espíritus de la isla, controlaron las fuerzas del océano y descubrieron los usos místicos de los animales y plantas de Soqotra. La historia mágica temprana de Soqotra es una serie de guerras medio olvidadas entre magos individuales. Con el tiempo, los espíritus familiares de los magos que realizaban estilos similares de magia fueron capaces de negociar treguas entre sí. Cuatro alianzas distintivas pero desorganizadas dominaron la isla, cada una basada en un estilo de magia y en el árbol cuya esencia les da poder. Estas alianzas fueron los antepasados de las tribus Aloe, Cinabrio, Olibanum y Mirra."
+    },
+    {
+     "p": "Durante el breve imperio de Alejandro, sacerdotes de Zeus de Minos fueron enviados con una escolta militar para colonizar la isla. Muchos lugareños creen que Alejandro conquistó la isla por sí mismo, mientras regresaba de la India. El Rey de las Serpientes Olibanum forjó un ejército unificado de magos indígenas para luchar contra los invasores helénicos, pero no pudo obligarlos a abandonar la isla. Se negoció la paz."
+    },
+    {
+     "p": "Los colonos originales enviados por Alejandro fueron reforzados por otros colonos, enviados periódicamente por los Ptolomeos. Esta dinastía de faraones egipcios descendía de uno de los generales de Alejandro, y reclamaba parentesco espiritual con Alejandro. Durante este tiempo la adoración de Zeus disminuyó y la de Serapis, una imposición helenística en el panteón egipcio más antiguo, creció."
+    },
+    {
+     "p": "Los Soqotranos tienen tres historias diferentes para explicar la desaparición de la casta heleno-egipcia de sacerdotes. Algunos creen que se negaron a tomar esposas locales, mientras que otros dicen que todos ellos tomaron esposas locales y que sus descendientes fueron absorbidos por la población de la isla. Sin embargo, otros dicen que su magia era religiosa, y que cuando santo Tomás convirtió a los isleños al cristianismo, abandonaron a sus dioses. La invasión y la convivencia con los griegos y egipcios hizo que la Magia Soqotrana fuera sistemática y creó la estructura política de la isla. Un consejo de magos indígenas ha reemplazado a los altos sacerdotes de épocas pasadas."
+    },
+    {
+     "p": "La Magia Soqotrana también puede haber reunido contribuciones de los estados que vinieron brevemente a dominar su área circundante. El Imperio Romano, el reino etíope de Axum y el Imanato de Omán fueron, durante un tiempo, importantes potencias políticas y económicas en el Mar Rojo. Sus prácticas mágicas pueden haber sido vistas, y quizás incorporadas, por los Soqotranos. Soqotra también es visitada regularmente por comerciantes de la India y de lugares aún más oscuros más al este."
+    },
+    {
+     "h": "Organización"
+    },
+    {
+     "p": "En 1220, Soqotra y algunas de sus islas cercanas son gobernadas por una casta de magos. Estos magos sólo pueden mantener su sociedad con la ayuda continua de los espíritus mágicos que actúan como sus intermediarios y aliados, evitando los efectos negativos de sus Dones. Ocho magos son seleccionados a través de un sistema de elección y azar para formar un consejo de gobierno llamado el Consejo de Tribus. Estos magos se comunican a través de mensajeros espirituales, y practican el gobierno a través de una pequeña casta de asistentes sin el Don, quienes generalmente son descendientes de magos."
+    },
+    {
+     "p": "La casta de los magos está dividida, políticamente, en cuatro tribus. Cada tribu contribuye con dos miembros al consejo de gobierno: uno por voto de los miembros y otro por selección aleatoria. Cada tribu desciende, teóricamente, de una de las tradiciones indígenas de magia que precedieron a la invasión heleno-egipcia. Cada estilo de magia utiliza la vis del árbol que le da nombre - aloe, cinabrio, olibanum y mirra - y ordena, al mismo tiempo que es comandado sutilmente por algunos de los habitantes místicos de la isla."
+    },
+    {
+     "p": "Cada mago está especializado en uno de estos cuatro estilos de magia. Cada tribu también enseña las formas básicas de magia de las otras tres tribus a sus magos adolescentes. No es inusual, por ejemplo, que un joven mago se especialice en la mortífera magia del Olibanum, pero adquiera más habilidad en la magia del Cinabrio a medida que envejece y se apacigua. Los magos cambian de tribu muy raramente, y sólo al principio de sus vidas. Después de obtener un ayudante espiritual, como se describe más adelante, es imposible cambiar de tribu."
+    },
+    {
+     "p": "Los miembros del Consejo de Tribus suelen vivir en un templo dorado levantado por los sacerdotes helénicos poco después de su invasión, pero rara vez se reúnen realmente. En la mayoría de los casos, negocian a través de mensajes llevados por serpientes olíbanas menores. Esta forma restringida de comunicación, que parece completamente normal para los magos de la isla, fue ideada por espíritus mágicos en tiempos antiguos para prevenir la desconfianza y la violencia innecesaria que se producía entre los individuos con el Don."
+    },
+    {
+     "p": "Cuando el consejo se reúne, cada consejero espera en una sala que colinda con un patio, desde donde puede ver y oír todo lo que se dice, pero no puede ser visto ni oído. Cada uno envía una serpiente olibanum como su representante. El techo de esta sección del palacio ha sido eliminada, pues la lluvia nunca cae sobre él. Un antiguo árbol de sangre de dragón sirve de dosel para la reunión, que es controlada por el Rey de las Serpientes Olibanum. El rey es el noveno miembro del concilio, y lo guía cuando está estancado. Durante la reunión, el Rey de las Serpientes Olibanum se reclina enroscado alrededor de la Cama del Dios - aparentemente un bloque de oro de seis codos de largo por cuatro de ancho y cuatro de alto, que era el altar del culto a Serapis."
+    },
+    {
+     "caja": "Duelo",
+     "p": [
+      "Los soqotranos, tanto mágicos como mundanos, se baten en duelo por el prestigio en eventos públicos intercambiando poemas de memoria. Cada persona recita un poema adaptado a un tema en cuestión, y luego sus rivales a su vez recitan. La persona que se queda sin poemas en último lugar es considerada la más sabia, lo que le otorga prestigio y ayuda en las negociaciones. Los hechiceros de Soqotra utilizan esta forma de duelo en lugar de la batalla mágica, ya que carecen de una forma de guerra limitada equivalente al certamen hermético. Esto es mecánicamente una tirada opuesta de Comunicación + Habilidad Mágica apropiada, o Comunicación + Don de Gentes para duelos entre mundanos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-tribus",
+   "n": "Las cuatro tribus",
+   "pags": "103-106",
+   "pdf": 103,
+   "bloques": [
+    {
+     "h": "Las Cuatro Tribus"
+    },
+    {
+     "p": "Cada uno de los estilos de magia que se practican en Soqotra es practicado por un grupo político llamado tribu. Los miembros de una tribu casi nunca se encuentran en persona; los espíritus actúan como sus intermediarios. Los hechiceros de Soqotra creen que esto es un intento de prevenir las guerras que llevaron a la formación del sistema político actual, pero también permite que el Rey de las Serpientes Olibanum controle el flujo de información entre los magos de Soqotra. Los miembros de cada tribu son ayudados en su trabajo mágico por un grupo de espíritus aliados."
+    },
+    {
+     "p": "Cada una de las tribus está dirigida por un espíritu poderoso, el cual está relacionado con los espíritus menores que actúan como ayudantes de los hechiceros. Son estos grandes espíritus los que abren el Don de los niños. Estos niños son entonces, por lo general, enseñados por sus ayudantes espirituales. Los mecenas místicos de cada tribu pueden generar un total de Apertura de 12, y cada uno tiene algún conocimiento de las prácticas de las otras tribus, por lo que los nuevos hechiceros no suelen sufrir deficiencias."
+    },
+    {
+     "p": "Todos los hechiceros de Soqotra, sin importar su edad, son instruidos de manera similar. Los magos, en el sistema soqotrano, no crean otros magos y por lo tanto no hay un concepto de aprendizaje. La única distinción notable es que si un mago es elegido para el Consejo de Tribus por sorteo, y tiene menos de veintiún años de edad, no vota en el consejo de gobierno. Del mismo modo, no obtiene el aumento de poder que su puesto en el consejo normalmente permitiría. Sin embargo, su lugar no será ocupado por un nuevo sorteo, y si cumple veintiún años durante su mandato, será investido y tendrá acceso a un mayor poder. Los hechiceros creen que esto se debe a que los jóvenes carecen de la capacidad de canalizar esa fuerza mágica de manera segura. Sin embargo, puede ser que la gente más joven sea más maleable para los poderes feéricos, e inducir a una persona joven al sacerdocio de Serapis (el Consejo de Tribus) puede darle al ser feérico una oportunidad de manipular a esa persona, y buscar una escapatoria."
+    },
+    {
+     "c": "Aloe"
+    },
+    {
+     "p": "La Tribu del Aloe es experta en magia que restaura las cosas dañadas. Sus magos son mayoritariamente mujeres. Los aloes amargos, que son la base de esta tradición, se cosechan sólo en los años de buenas lluvias. Esto condujo, en tiempos antiguos, a la derrota de la Tribu Aloe por la Tribu Olibanum, que tiene la capacidad de controlar el clima. Pero la animosidad entre estas tribus se desvaneció hace mucho tiempo. Hoy en día, la magia del Aloe es muy apreciada por los magos guerreros de la Tribu Olibanum, porque permite una curación lenta, pero completa y mágica de las heridas."
+    },
+    {
+     "p": "Los magos del aloe se encuentran dispersos al azar en la isla, excepto en las zonas montañosas. La planta de la que procede su tradición está ampliamente difundida, tal vez de la agricultura antigua. El aloe no se encuentra fuera de la isla, lo que limita el deseo de la tribu de marcharse."
+    },
+    {
+     "p": "El mecenas místico de esta tradición es el bennu, una especie de ave fénix que anida en Soqotra. Es servida por sus parientes, las garzas de la luz. Los hechiceros del aloe creen que el bennu se convirtió en el patrón de su tribu sólo en tiempos históricos más recientes. Creen que el elefante mencionado en la historia de origen de los árboles de cinabrio fue su patrón en la antigüedad."
+    },
+    {
+     "c": "Cinabrio"
+    },
+    {
+     "p": "La Tribu Cinabrio es experta en magia que preserva objetos y circunstancias. Se nutre de los árboles de cinabrio. Los árboles florecen a 4,000 pies sobre el nivel del mar, así que los magos de esta tribu viven en las montañas. La magia del cinabrio es principalmente defensiva en efecto, por lo que es popular como una habilidad secundaria entre los hechiceros de otras tribus."
+    },
+    {
+     "p": "Al igual que el homónimo de la Tribu del Aloe, la planta de la que se extrae el cinabrio no se encuentra fuera del archipiélago, que lo que los hechiceros sepan. Esto, combinado con el enfoque defensivo de su magia, hace que los magos cinabrio duden en abandonar las islas. Cada hechicero de esta tribu es ayudado por un espíritu en forma de un enorme lagarto sanguinolento."
+    },
+    {
+     "p": "El cinabrio se puede cosechar cada dos años, y la vis del árbol tarda dos años en formarse, aunque puede almacenarse en el árbol hasta dos años más sin perderse. Los magos de esta tribu no coordinan actualmente sus cosechas. En las guerras anteriores a la unificación de las tradiciones indígenas, era común que un grupo de magos cinabrio cosecharan su vis al mismo tiempo, y utilizaran este material para ataques preventivos contra sus enemigos. Quemar los árboles de cinabrio, una táctica obvia al luchar contra los hechiceros de Cinabrio, ofende a los espíritus de todas las tribus, por lo que nunca se ha practicado ampliamente durante la guerra en Soqotra."
+    },
+    {
+     "caja": "¿Qué hay en la caja?",
+     "p": [
+      "El altar de Serapis no es un bloque de oro macizo, sino un arca. Las arcas son cajas doradas utilizadas para guardar objetos sagrados. El Rey de las Serpientes Olibanum siempre se enrosca fuertemente en el arca cuando reúne al Consejo de Tribus, pero sólo la Tribu Mirra sospecha por qué. En la lista de las fechas de la Tribu Mirra de los nacimientos y muertes de los dioses, Serapis no tiene fecha de muerte.",
+      "Serapis, el dios feérico que los Tolomeo crearon, está atrapado en el interior de su arca, sujetado por las vueltas del Rey de las Serpientes Olibanum. Continúa proporcionando poder a sus sacerdotes, porque el rey lo amenaza con la destrucción. Si alguna vez escapara, podría devastar la región. Es probable que esté loco por su largo encarcelamiento, y aunque no lo esté, fue diseñado como el dios antepasado de una familia dedicada a someter al mundo por medio de la conquista. Es su naturaleza verter inmediatamente su espíritu en una persona, y luego usar ese títere de carne para conquistar el mundo, saltando de cuerpo en cuerpo hasta que él sea emperador de todo.",
+      "Serapis es un ser feérico muy poderoso, incluso después de la caída de su culto en otros lugares, porque este centro de culto sigue proporcionándole vitalidad. Las historias que los soqotranos comunes cuentan sobre sus magos, y los extraños cuentos que sus sirvientes esparcen por el mundo, mantienen sano al encarcelado Serapis. Los personajes de los jugadores pueden darse cuenta de la existencia de Soqotra al encontrar un sitio de culto similar. En una de las historias contenidas en el suplemento de Ancient magic, por ejemplo, los personajes buscan los objetos mágicos de Heron en el Serapieum de Alejandría. Un mapa o un trozo de texto puede llevar a los personajes a otros Serapieums, incluyendo éste."
+     ]
+    },
+    {
+     "caja": "Incienso Aloe",
+     "p": [
+      "Los estudiantes europeos medievales de Medicina tienen dudas sobre el aloe. Algunos afirman que el aloe amargo, una medicina purgante, y la madera de aloe, un duramen resinoso utilizado como incienso, provienen del mismo árbol. Otros lo niegan. En este capítulo se asume que el folclore que une madera de aloe y aloes amargos es falso, porque en el mundo real es falso. Es posible que los personajes de los jugadores no lo sepan y que las compañías prefieran, por razones de simplicidad o temáticas, las sagas en las que el aloe amargo proviene de árboles de madera de aloe.",
+      "La madera de Aloe, a menudo llamada madera agar en los tiempos modernos, es un árbol que sufre un ataque de hongos en su corazón, y en respuesta crea una resina oscura que empapa la madera. Esta madera se corta en trozos pequeños o en polvo. Es particularmente bueno para conservar cosas, por lo que se utilizó en los rituales de momificación, y se dice que se usó en el entierro de Jesús. Tiene un olor complejo, como a champiñón y zanahoria.",
+      "Asumiendo, como el resto de este capítulo, que el incienso de aloe de Soqotra proviene de aloes amargos, entonces carece de un olor distintivo. Esto se debe a que la vis en las plantas de aloe no está contenida en su madera, sino en su jugo. Este jugo se cuelga en bolsas de cuero para que se evapore y se mezcle con el combustible antes de ser quemado. Que el incienso de aloe sea tan suave comparado con las otras esencias de árboles ya no es considerado notable por lo soqotranos. Los magos herméticos que intenten convencer a los soqotranos de que las esencias no son más que una expresión de una clase más grande, encontrarán que los magos del aloe son los más receptivos a la idea."
+     ]
+    },
+    {
+     "c": "Mirra"
+    },
+    {
+     "p": "La Tribu de la Mirra tiene una magia que conmemora, y los acerca, a un ideal histórico. Las plantas mágicas de la mirra se encuentran generalmente en las partes casi inaccesibles del sur de la isla. La Tribu de la Mirra está aliada con los seres feéricos, aunque los hechiceros de Soqotra no distinguen claramente entre los espíritus mágicos y los feéricos."
+    },
+    {
+     "p": "La Tribu de la Mirra a menudo lucha contra la malvada jinniyah - jinns femeninos que causan enfermedad y mala fortuna. Lo hacen realizando magia folclórica simple que les permite oponerse personalmente al poder espiritual de la jinniyah, o llamando a la jinniyah amistosa que vive cerca de la persona afligida. La jinniyah amistosa, ayudada por el mago folclórico, puede ahuyentar a la malvada jinniyah. Los miembros de la Tribu de la Mirra a menudo son ayudados por una o más jinniyah amistosas, y muchos tienen la virtud de la Sangre feérica (jinniyah)."
+    },
+    {
+     "p": "Los aliados de la Tribu Mirra son liderados por una jinniyah de alto rango, su reina, que tiene poco que ver con los humanos. Entró en pacto con el Rey de las Serpientes Olibanum al final de la guerra final entre las tribus Olibanum y Mirra. Los detalles de este acuerdo son confusos, pero parecen haber incluido el gobierno efectivo del rey de la isla y la aquiescencia de la reina a su política de aislamiento del mundo. La reina también guarda muchos de los secretos del rey; por ejemplo, ella conoce la verdadera naturaleza de la vis, pero decide no compartirla con su tribu."
+    },
+    {
+     "c": "Olibanum"
+    },
+    {
+     "p": "Los hechiceros de esta tribu tienden a vivir en el fértil norte de la isla. Son los guerreros más hábiles de las cuatro tribus. La distensión actual, bajo el Rey de las Serpientes de Olibanum, puede ser vista como una victoria final de esta tribu sobre las demás."
+    },
+    {
+     "p": "Cada árbol mágico Olibanum tiene una serpiente mística que lo protege. Estas criaturas ayudan a los magos, y están bien dispuestas hacia ellos, pero son reacias a ser descubiertas por extranjeros. Su existencia contribuye tanto a la defensibilidad de la isla como a la renuencia de estos magos a relacionarse con emisarios de la Orden de Hermes. La tribu Olibanum y sus aliados serpenteantes administran justicia mágica en la isla."
+    },
+    {
+     "p": "El árbol mágico Olibanum se recolecta sólo durante una quincena cada año, cuando la estrella Sirio se levanta al amanecer. Se cree que cosechar olibanum, incluso de árboles que no producen vis, es un acto sagrado. Aquellos que no son expertos en el manejo de las herramientas necesarias pueden fácilmente herir o matar los olibanum. Esto es un crimen, y es castigado por los hechiceros. El olibanum también es llamado \"frank-inciense\" - que literalmente significa \"el incienso de los franceses\" - en algunas áreas, pero no en Soqotra."
+    },
+    {
+     "p": "Theophrastus, un estudiante de Aristóteles, registra que los marineros fueron enviados por Alejandro Magno para espiar Soqotra. Cuando llegaron a la isla tenían sed y se aventuraron a buscar agua en el interior. Sin ver guardias, robaron el olibanum y la mirra de los árboles. Los recolectores no cualificados suelen dañar los árboles. Este robo y lesiones pueden haber llevado a la alianza de las tribus Olibanum y Mirra, tradicionalmente rivales, contra los invasores griegos."
+    },
+    {
+     "caja": "Incienso Cinabrio",
+     "p": [
+      "El término \"cinabrio\" se utiliza para dos sustancias completamente diferentes, una mineral y otra vegetal, que pueden utilizarse como colorante rojo sangre. Plinio observa que incluso los médicos los encuentran confusos, lo que a veces lleva a la muerte de sus pacientes. El cinabrio mineral no se puede utilizar como incienso. El cinabrio vegetal se almacena en forma de gotas de color granate que se muelen hasta convertirse en polvo antes de mezclarse con el combustible para fabricar incienso convencional. Los hechiceros de Soqotra no necesitan hacer esto cuando lanzan sus hechizos, aunque normalmente lo hacen si el hechizo tiene Duración Incensario. El cinabrio tiene un olor terroso y ácido."
+     ]
+    },
+    {
+     "caja": "Incienso Mirra",
+     "p": [
+      "El incienso Mirra es una resina de color marrón rojizo, con incienso más fuerte y de color más oscuro. Tiene un olor pesado, terroso y ligeramente amargo. Se asocia en gran parte de la Europa Mítica con costumbres funerarias. También se usa en la unción con aceite, particularmente entre los cristianos orientales. La mirra no necesita ser molida en polvo cuando se mezcla con combustible para quemar, ya que no se licua como muchas otras resinas."
+     ]
+    },
+    {
+     "caja": "Incienso Olibanum",
+     "p": [
+      "El incienso Olibanum, llamado \"frankincense\" en inglés, es una resina de color amarillo pálido y grueso. Cuanto más pálido y opaco sea el incienso, mayor será su calidad. Las piezas individuales grandes son de mayor calidad que las piezas pequeñas combinadas del mismo peso. El olibanum se muele y se mezcla con combustible antes de su uso como incienso convencional. Los hechiceros de Soqotra pueden, sin embargo, usarla en forma cruda. Por lo general, prefieren molerlo si lanzan hechizos con Duración Incensario. Esto no tiene ninguna ventaja mecánica, pero es visto como la manera correcta de tratar la esencia. El Olibanum huele picante, resinoso y ligeramente cítrico."
+     ]
+    },
+    {
+     "h": "Tradiciones menores"
+    },
+    {
+     "p": "Hay algunas tradiciones de brujas limítrofes en la isla, cuyos miembros se construyen mejor usando las reglas dadas en la Hedge Magic Revised edition. Las brujas de Soqotra son hábiles en maldecir a la gente, particularmente para causar enfermedades, transformar a las víctimas en civetas, o arruinar las cosechas con mal tiempo. Algunas brujas limítrofes pueden llamar a las jinniyahs malvadas para hacer daño. Las brujas de Soqotra también son conocidas en todo el territorio árabe por su habilidad para hechizar a los marineros con sus sonrisas para que los barcos encallen en las rocas y se transformen en focas."
+    },
+    {
+     "p": "En Soqotra, usar la brujería, particularmente para dañar a otros, es un crimen. Los acusados son puestos a prueba al ser cargados con piedras pesadas y arrojados a aguas profundas, para luego ser arrastrados de nuevo a la superficie. Si la acusada tiene barro, arena o trozos de concha en los pies, se la declara inocente. Si no pasa esta prueba tres veces, entonces es atada con firmeza y regresada a la orilla. La líder de su comunidad le cubre la cabeza y las cejas con la savia de un árbol local. Esto hace que se le caiga todo el cabello y evita que vuelva a crecer. La mujer es enviada fuera de la isla en el siguiente barco disponible, y se le prohíbe regresar. Esta prueba técnicamente sólo determina si la mujer es una bruja, no si sus poderes fueron mal utilizados. Hay algunos hombres brujos de Soqotra, pero las mujeres son mucho más comunes."
+    },
+    {
+     "caja": "Notas de creación de personaje",
+     "p": [
+      "Un hechicero de Soqotra está diseñado usando las reglas del libro básico, con ligeros cambios.",
+      "Virtudes",
+      "El diseño de los hechiceros de Soqotra es similar al de los magos herméticos. Se les permiten 10 puntos de defectos, equilibrados por la misma cantidad de virtudes, más un virtud menor. Esta virtud menor es Maña en magia (Favorecida). Otorga +2 en tiradas de hechizos en el estilo de magia designado. Todos los hechiceros de Soqotra tienen el Don, que es una virtud gratuita, y deben tomar la virtud de estatus gratuita de Hechicero de Soqotra .",
+      "Hechicero de Soqotra es una virtud que reemplaza la de Mago hermético en el diseño de personajes. Así como los magos herméticos tiene poderes y obligaciones que no se reflejan en sus virtudes, de la misma manera Hechicero de Soqotra no tiene virtudes o defectos que detallen su estilo único de hechicería o los recursos que les otorga su sociedad. La virtud Hechicero de Soqotra agrupa estas características de manera muy similar a la virtud de Mago hermético.",
+      "Efectos de la virtud Hechicero de Soqotra",
+      "Los hechiceros de Soqotra son tratados como hechiceros limítrofes fuera del área donde las leyendas sobre ellos son bien conocidas. Esta virtud permite al personaje acceder a las habilidades de Precisión, Conocimiento Mágico y Penetración. Los hechiceros de Soqotra no tienen una Teoría mágica, pero tienen una cosmología que se cuantifica usando la habilidad de Artes liberales, y el acceso a esa habilidad es proporcionado por esta virtud. Algunos hechiceros de Soqotra también tienen habilidades marciales, las cuales son desbloqueadas por esta virtud.",
+      "Todos los hechiceros de Soqotra tienen un aliado espiritual que puede actuar como protector, tutor y ayudante de hechicería. Hay que tener en cuenta que, teóricamente, un hechicero puede pasar por el entrenamiento de Soqotra y estar atado a cualquier espíritu, y obtener ayuda de ese espíritu. La división en cuatro tribus no se debe a un límite de la Magia Soqotrana, simplemente se adapta a los cuatro espíritus reales.",
+      "El árbol que el espíritu controla proporciona 120 chispas de vis por año, y en algunas circunstancias los hechiceros de Soqotra pueden pedir prestados vis adicional de los miembros más antiguos de sus tradiciones, líderes del consejo, o espíritus que carecen de magos. Todos los soqotranos necesitan usar vis para lanzar hechizos, pero este defecto ya está incluido en la virtud del Hechicero de Soqotra.",
+      "La edición revisada magia Poseen una puntuación de habilidad de 0 en una habilidad favorecida para cada estilo de magia (Aloe, Cinabrio, Mirra y Olibanum). Los personajes pueden superar el máximo habitual de habilidades por edad indicado en la página 61 de ArM5, en la magia de su tribu.",
+      "A los hechiceros de Soqotra se les exige efectivamente que hagan lo que sus espíritus les piden. Esto no impide que el personaje seleccione un defecto de Historia, ya que magos herméticos está obligado a guardar el Código y puede tener otros defectos de Historia.",
+      "Hechicero de Soqotra Senior: Virtud mayor",
+      "Esta virtud es adecuada para miembros respetados y poderosos de las tribus hechiceras de Soqotra. Es raro que un personaje menor de treinta y cinco años tenga esta virtud. Los personajes con esta virtud tienen ayudantes espirituales, como se describe más adelante. En resumen, esto permite que el personaje tenga un Total de Lanzamiento más alto, gastando hasta el doble de puntos de la reserva de poder de su espíritu.",
+      "Habilidades",
+      "Todos los hechiceros de Soqotra obtienen los puntos de experiencia gratuitos habituales desde la infancia. Esto incluye una puntuación de 5 en el idioma de su área nativa y otros 45 puntos para gastar en habilidades de una lista restringida en la página 62 del libro de reglas básicas. Muchos hechiceros de Soqotra hablan árabe como lengua de su infancia, y aprenden Soqotri después de ser llevados a la isla.",
+      "Durante el entrenamiento posterior, que a menudo dura 15 años, los hechiceros de Soqotra ganan 240 puntos de experiencia y 72 niveles de hechizos. Artes liberales juega un papel importante en la hechicería ritual de Soqotra, por lo que es mayor que en magos herméticos equivalentes.",
+      "Por cada año adicional, el personaje gana 30 puntos que puede gastar en habilidades a razón de 1 punto por punto de experiencia, o puede gastar en hechizos a razón de 3 niveles por cada 5 puntos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-poder",
+   "n": "Habilidades y fuentes de poder",
+   "pags": "106-115",
+   "pdf": 106,
+   "bloques": [
+    {
+     "h": "Habilidades mágicas"
+    },
+    {
+     "p": "Los magos de Soqotra tienen acceso a cuatro habilidades sobrenaturales, llamadas Magia de Aloe, Magia de Cinabrio, Magia de Mirra y Magia de Olibanum. Pueden utilizarse para producir efectos de hechizo de acuerdo con la siguiente fórmula."
+    },
+    {
+     "p": "Total de Lanzamiento: dado de estrés + Aura + Comunicación + Habilidad Mágica + chispas adicionales de vis gastada + puntos de poder gastado del espíritu aliado o ayudante (+ Artes Liberales para magia ceremonial)"
+    },
+    {
+     "p": "Un personaje que alcanza o supera el nivel de hechizo lo lanza con éxito. Un personaje que no alcanza el nivel por hasta 6 puntos sigue lanzando el hechizo con éxito, pero pierde un nivel de Fatiga. Un Total de Lanzamiento inferior a este es un fallo y cuesta un nivel de Fatiga. Un personaje que pifia está sujeto a los mismos efectos negativos que sufren los magos herméticos. Un personaje que usa chispas adicionales de vis gana un solo dado de pifia extra, a menos que esté usando más de 10 chispas, en cuyo caso se divide el número de chispas por 10 y se redondea hacia arriba."
+    },
+    {
+     "p": "Como regla general para la construcción de personajes no jugadores, los hechiceros de Soqotra de igual edad a un nuevo mago hermético tendrán una puntuación de 5 en la Habilidad favorecida por su tribu, con una bonificación de +2 debido a la Maña. Los líderes de cada tribu tendrán generalmente una puntuación de 9, con una bonificación de +2 por su Maña. Algunos personajes, con afinidades en la habilidad de su tribu, alcanzan estas puntuaciones más rápidamente que sus compañeros de tribu. En lugar de alcanzar mayores niveles de poder, tienden a ampliar su estudio sobre las habilidades de las otras tres tribus."
+    },
+    {
+     "caja": "Nueva virtud mayor: Espíritu aliado",
+     "p": [
+      "Todos los personajes mágicos siguientes tienen una virtud mayor llamada Espíritu aliado. Esta virtud tiene los siguientes efectos:",
+      "El personaje no sufre Aclimatación. Aclimatación, descrita en los Reinos del poder mágico, es un proceso en el que las criaturas mágicas se vuelven progresivamente más mundanas si permanecen en el mundo mortal. Los familiares herméticos no sufren aclimatación debido a su vínculo con un mago. De manera similar, los espíritus aliados de Soqotra no sufren aclimatación, ya sea porque tienen un vínculo con un hechicero o, en el caso de la jinniyah, porque la aclimatación no afecta a los seres feéricos.",
+      "Un Espíritu aliado tiene una conexión arcana con su hechicero, o, para aquellos hechiceros que tienen múltiples aliados, con cualquier otro aliado del mismo hechicero. El hechicero, o cualquier otro aliado espiritual del mismo hechicero, puede usar este enlace para sentir la dirección y el estado emocional del aliado.",
+      "Un espíritu aliado que está tocando al hechicero extiende ese Alcance Toque del hechicero, que es de mayor utilidad con los aliados serpiente olibanum ya que pueden llegar a medir más de veinte pies de largo."
+     ]
+    },
+    {
+     "h": "Fuentes de poder"
+    },
+    {
+     "p": "Los hechiceros de Soqotra obtienen su poder de varias fuentes. El hechicero gana el bono más alto en cada categoría."
+    },
+    {
+     "c": "Auras"
+    },
+    {
+     "p": "Los hechiceros de Soqotra obtienen las mismas bonificaciones de la presencia de un aura mágica que otros magos. Gran parte de la isla tiene un aura mágica de 2. El aura es mucho más alta en las cuevas que han albergado generaciones de hechiceros."
+    },
+    {
+     "c": "Ceremonia del incienso"
+    },
+    {
+     "p": "Se requiere una ceremonia de incienso para todos los lanzamientos de hechizos. Todas las ceremonias de incienso requieren que el hechicero queme al menos un poco de \"incienso esencial\", que es lo que magos herméticos llamarían vis. La cantidad consumida es llamada \"chispa\" por los Soqotranos, que es una décima parte de un peón hermético."
+    },
+    {
+     "p": "Una ceremonia de incienso superficial ocurre cuando un personaje, sobresaltado por enemigos o de alguna otra manera falto de tiempo, simplemente destruye una pequeña cantidad del incienso esencial apropiado con un toque y un pensamiento. Esta ceremonia permite lanzar hechizos en el mismo asalto. Una ceremonia superficial no añade nada al Total de Lanzamiento: es necesario para que un hechizo sea posible."
+    },
+    {
+     "p": "Un personaje puede crear hechizos de Duración Incienso con una ceremonia de incienso superficial, siempre y cuando el hechicero haya preparado un incensario de antemano. El incensario se enciende mágicamente cuando termina el hechizo. Esta ignición mágica ocurre siempre y cuando el incensario haya sido usado para lanzar hechizos antes, contenga combustible mundano, y contenga una décima parte de un peón de vis. La unidad soqotrana para medir el incienso esencial, la chispa, proviene de la observación de que una cantidad más pequeña no se autoinmolará durante las ceremonias de incienso superficial, haciendo que fracasen."
+    },
+    {
+     "p": "Una ceremonia menor de incienso implica la quema de una sola chispa de incienso esencial (vis) y una pequeña cantidad de incienso común, la cantidad de incienso común aumenta con la magnitud del hechizo. Una ceremonia menor toma quince minutos para completarse, y agrega la puntuación de Artes liberales del personaje al Total de Lanzamiento. Esta es la forma soqotrana de la Magia Ceremonial."
+    },
+    {
+     "p": "Una ceremonia completa de incienso toma quince minutos para completarse. Requiere una chispa de incienso esencial por cada 3 puntos de Factor de Dificultad, y una pila de incienso común del tamaño del puño del hechicero. Al igual que con una ceremonia de incienso menor, la puntuación de Artes liberales del personaje se añade al Total de Lanzamiento. Esta es la forma soqotrana de Lanzamiento Ritual, pero es más rápida que el método hermético. Hay, sin embargo, una debilidad en el método soqotrano que la Magia Hermética no comparte: un aliado espiritual soqotrano debe estar presente para que este estilo de lanzamiento sea posible."
+    },
+    {
+     "p": "Un personaje que utilice cualquiera de las tres formas de ceremonia no gana ningún bono al Total de Lanzamiento por la vis consumida en esa ceremonia. El hechicero puede, sin embargo, elegir utilizar vis adicional de la que la ceremonia requiere, para que sea más fácil manifestar el efecto mágico deseado."
+    },
+    {
+     "p": "Cada chispa adicional de vis apropiada usado añade 1 al Total de Lanzamiento. Un personaje no puede gastar más chispas para aumentar el Total de Lanzamiento que la puntuación del personaje en la Habilidad mágica apropiada."
+    },
+    {
+     "c": "Espíritu aliado o ayudante"
+    },
+    {
+     "p": "La Magia Soqotrana está íntimamente ligada a las fuerzas naturales de la isla, y estas fuerzas están representadas por los espíritus de los árboles locales. Un personaje que entra en una relación con los espíritus locales encuentra sus poderes místicos magnificados. Todos los hechiceros de Soqotra tienen aliados mágicos desde la finalización de su entrenamiento. Los jugadores que deseen esto para sus personajes deben seleccionar el paquete de virtudes y defectos de los hechiceros de Soqotra y una habilidad sobrenatural de Soqotra apropiada con al menos puntuación 5. Los personajes que carezcan de esta virtud pueden desarrollarla durante el juego, llevando a cabo una búsqueda en nombre de uno de los espíritus que deseen tener como aliado, el líder de su tribu o el Rey de las Serpientes de Olibanum. Esta búsqueda es una prueba del Don, el aprendizaje, la inventiva y la moral del personaje."
+    },
+    {
+     "p": "A los personajes que son mayores en su tribu se les ofrece eventualmente un compañerismo más cercano con su aliado espiritual. La forma que adopta este compañerismo más cercano varía. Las diferentes formas de relación que ofrecen los cuatro tipos de espíritu se discuten en sus respectivos bloques estadísticos, más adelante. Esta señal de respeto se ofrece a los magos que realizan actos heroicos en nombre de los isleños, que han adquirido un gran conocimiento de su magia (representado por una puntuación de 9), que se han convertido en líderes electos del consejo, o que necesitan poder adicional para llevar a cabo una tarea, de otro modo insuperable, que el Rey de las Serpientes de Olibanum desea asignarles."
+    },
+    {
+     "p": "Un espíritu aliado o ayudante puede gastar puntos de su Reserva de Poder para conceder una bonificación de +1 por punto de poder en una sola tirada de hechizos. Un aliado espiritual no puede gastar más poder que la puntuación del personaje en la Habilidad mágica relacionada. Un ayudante espiritual no puede gastar más del doble de la puntuación del personaje en la habilidad mágica relacionada. Este bono sólo puede ser concedido al hechicero del espíritu, y sólo puede ser concedido cuando se lanza magia relacionada con la tribu y el árbol del espíritu. Un espíritu puede gastar la misma cantidad de puntos que gastó originalmente para destruir cualquier hechizo que su propio poder haya ayudado a crear."
+    },
+    {
+     "p": "Aunque los espíritus de las otras tres tribus nunca ofrecen ayuda sin el permiso del Rey de las Serpientes Olibanum, el jinniyah de la Tribu Mirra lo hace frecuentemente. Los hechiceros de todas las tribus ignoran cuidadosamente mencionar esta única área de fricción entre los dos grandes poderes sobrenaturales. La Reina de la Mirra sabe que aunque hay un límite práctico en el número de magos que pueden obtener poder adicional a través de sus ayudantes espirituales, los magos de la isla no se acercan en absoluto a ese número máximo. El rey ha reservado la ayuda como recompensa por la diligencia y la obediencia, y la reina generalmente sigue su política. En realidad no hay nada que impida que el rey ofrezca ayuda a todos los magos de la isla -en tiempos de guerra, por ejemplo-, aunque nunca lo ha hecho."
+    },
+    {
+     "p": "Los espíritus aliados de los hechiceros de Soqotra les ayudan en la práctica de la magia, pero no hacen magia al estilo humano. Las estadísticas que siguen a continuación tienen puntuaciones mágicas con el propósito de enseñar a sus humanos. Las compañías que utilizan los Reinos del poder mágico para jugar personajes mágicos puede que prefiera combinar las habilidades mágicas y de conocimiento de los personajes. Los puntos de experiencia de la puntuación de habilidad descartada se pueden gastar en otras habilidades para diferenciar este espíritu de otros de su tribu."
+    },
+    {
+     "p": "Hay que tener en cuenta que varias de los poderes que se indican a continuación son similares a, pero no pueden ser simulados por, los efectos herméticos. Efectos herméticos similares han sido usados para proporcionar escala a su mecánica, pero los espíritus de Soqotra comparten, con los hechiceros locales, la habilidad de hacer algunas cosas que los magos herméticos simplemente no pueden hacer."
+    },
+    {
+     "c": "Gecko gigante de Soqotra"
+    },
+    {
+     "p": "Poder mágico: 23 (Animal)"
+    },
+    {
+     "p": "Características: Int +2, Per +1, Pre 0, Com +2, Fue +2, Vit +2, Des +2, Rap 0 Tamaño: +1 Puntuación de confianza: 2 (5)"
+    },
+    {
+     "p": "Virtudes y defectos (Tamaño 0): Animal mágico , Amigo mágico, Espíritu aliado, Conocimiento arcano, Maña en pelea, Maña en enseñar, Determinación, No afectado por el Don, Juramento de fidelidad (al Rey de las Serpientes Olibanum), Vulnerabilidad (Árbol), Alegre (menor)"
+    },
+    {
+     "p": "Cualidades e Inferioridades (Tamaño 0): Focus en Poder x1, Poder Mágico Mayor x2, Sin Fatiga, Don de Habla, Virtud Menor x3 (Características mejoradas), Habilidades mejoradas x2, Ataque mejorado, Daño mejorado x2, Defensa mejorada x2, Iniciativa mejorada, Poderes mejorados, Aguante mejorado."
+    },
+    {
+     "p": "Rasgos de personalidad: Gecko +3, Sociable +2, Fiero +1, Perezoso +1 Combate:* Dientes: Inic +3, Ataque +14, Defensa +12, Daño +6 *+3 en todos los ataques de presa Aguante: +3 Penalizaciones por heridas: -1 (1-6), -2 (7-12), -5 (13-18), Incapacitado (19-24), Muerto (25+)"
+    },
+    {
+     "p": "Habilidades: Atención 2 (cosas sobrenaturales), Regatear 3 (hechiceros), Pelea 5+2 (mordisco), Encanto 2 (usuarios mágicos), Conocimiento Cinabrio 5 (enseñanza), Conocimiento del Dominio 2 (Soqotra), Etiqueta 3 (usuarios mágicos), Cultura Feérica 2 (Soqotra), Don de Gentes 3 (festivales de Soqotra), Cazar 1 (cabras), Conocimiento del Poder Infernal 2 (Soqotra), Conocimiento Mágico 3 (Cinabrio), Penetración 2 (Olibanum), Conocimiento de Soqotra 2 (lugares mágicos), Conocimiento hechiceros de Soqotra 2 (motivaciones), Hablar Socotri 5 (usuarios de magia), Nadar 3 (mar), Enseñar 3+2 (hechiceros)."
+    },
+    {
+     "p": "Poderes:"
+    },
+    {
+     "p": "Emboscada del depredador, 0 puntos, Inic 0, Imaginem: Este poder hace que el gecko, y cualquiera que toque, sea invisible a la vista normal, independientemente de lo que haga el individuo. Este efecto permite al gecko y a su mago escabullirse sin ser vistos; pero, más espectacularmente, permite a un gecko invisible hacer a un enemigo igualmente invisible, y matarlo mientras grita pidiendo ayuda de sus confundidos amigos. Este poder también ayuda a cazar cabras por deporte."
+    },
+    {
+     "p": "PeIm 25 (Base 4 +1 Toque, +2 Solar +1 Grupo, +1 imágenes cambiantes) Poder mayor 25 niveles, 25 niveles libres convertidos en puntos de Maestría y gastados en coste e Inic."
+    },
+    {
+     "p": "La Bendición del Tercer Hermano, 0 puntos, Momentáneo (desencadenado por un mordisco exitoso), Vim: La mordedura de estos geckos es tremendamente peligrosa, porque la exposición a la sangre de gecko expone a un personaje a fuerzas mágicas poderosas y conflictivas. Un objeto o criatura sometido a estas fuerzas gana cinco Puntos de Informidad y debe comprobar si entra en Crepúsculo, o su equivalente, si es un mago. Si el personaje sufre Crepúsculo, se le aparece a la gente mundana como una estatua incorruptible que es inmune a cualquier forma de daño mundano, hasta que el Crepúsculo termina. los personajes que han herido a un gecko, y luego pifian más tarde, en el mismo combate, pueden sufrir los efectos descritos más arriba, ya que la sangre derramada por el gecko entra en los ojos, en la boca, o por un corte en su piel. La sangre se vuelve inerte en uno o dos minutos como máximo."
+    },
+    {
+     "p": "CrVi 45 (Base 25 (5 Puntos de Informidad) +1 Toque (normalmente requiere un ataque de mordisco con éxito), +5 interesante efecto Crepúsculo, +10 Constante) Poder mayor: 45 niveles (5 puntos de maestría de la virtud de Poderes mejorados gastados en coste, 5 niveles libres convertidos en un punto de Maestría y gastados en poder del Emboscada del depredador)."
+    },
+    {
+     "p": "Piel de Gecko, 5 puntos, Inic -5, Animal. Este Focus en poder permite al gecko realizar hazañas mágicas similares a los trucos de las pequeñas y mundanas salamanquesas. El gecko apunta a su propia piel con pequeños efectos mágicos, permitiéndole moverse lentamente sobre superficies aparentemente imposibles, como lo hacen las salamanquesas. Un gecko que usa este poder puede escalar una pared vertical, independientemente de la fragilidad o el deslizamiento de la pared. Puede caminar sobre el agua, a pesar de las olas, sin hundirse. Puede aferrarse a los techos, sin tener en cuenta su propio peso o la fragilidad del techo. Como efecto útil final, el gecko puede hacer que la ropa de su jinete se adhiera a su propia piel, por lo que el jinete no se caerá si es transportado por caminos extraños. Como todos los Focus en poder, este poder puede extenderse a un Alcance mayor, pero limitando sus efectos. El gecko puede tocar las botas de su hechicero e infundirle una habilidad similar para caminar sobre el agua. El hechicero puede tropezar, sin embargo, y sólo su ropa encantada no romperá la superficie del agua. Alternativamente, si el lagarto otorga la propiedad correcta a sus guantes, el hechicero puede escalar paredes o colgarse de techos que puedan soportar su peso. Los hechiceros de la Tribu Cinabrio generalmente usan botas y guantes de cuero, para que puedan beneficiarse de la habilidad del lagarto. Sin embargo, generalmente no usan ropa de cuero o lana, porque el clima desértico de Soqotra los hace insoportables. La mayoría tiene una armadura ligera de cuero, usada en la guerra."
+    },
+    {
+     "p": "Focus en poder: 25 niveles."
+    },
+    {
+     "p": "Restauración, 0 puntos, Animal: Este efecto poderoso permite que la lagartija recupere su salud después de haber sido dañada. Le vuelven a crecer las extremidades perdidas en el transcurso de una estación y cura lesiones menores en un día. Este \"poder\" es gratuito; es un efecto de la forma natural del gecko y se asemeja místicamente a las cosas que pueden hacer los geckos comunes."
+    },
+    {
+     "p": "Vis: 5 peones, sangre Apariencia: Los geckos gigantes de Soqotra son espíritus que toman la forma de lagartijas grandes, con ojos prominentes y dedos del pie espatulados. Son de color rojo intenso y tienen pequeñas protuberancias angulares alrededor de las crestas de los ojos. Algunos geckos pueden permanecer de pie durante breves períodos de tiempo. Los geckos gigantes de Soqotra regeneran cualquier parte perdida del cuerpo casi instantáneamente."
+    },
+    {
+     "p": "La sangre, y por lo tanto la mordedura, del gecko es particularmente peligrosa. Cuando un gecko mágico muerde a su enemigo, su saliva suele contener sangre, porque los dientes del geco están cubiertos en gran parte de su longitud con tejido gingival que se rompe cuando se ejerce presión sobre él. Esto expone a la víctima a la sangre de la lagartija, lo que hace que un personaje parezca desquiciarse durante un tiempo."
+    },
+    {
+     "p": "Los geckos gigantes de Soqotra son altamente sociales y no tienen instinto territorial. Se emparejan de forma exclusiva, y los hechiceros de una pareja de geckos son generalmente aliados. Los geckos son los menos activos y aventureros de todos los tipos de espíritus aliados, generalmente contentos de holgazanear bajo el sol y contarse historias unos a otros. Disfrutan particularmente de la caza y devorando cabras en grupo. No requieren sustento, pero este es un importante ritual social en el que la mayoría de los geckos participan por lo menos una vez al mes."
+    },
+    {
+     "p": "De los cuatro grupos de espíritus, los geckos son los que más se oponen a la islamización de la isla. Creen que uno de los hadices -los dichos registrados del Profetaindica que los buenos musulmanes deben destruir a las criaturas inmundas, y que los geckos son inmundos. En contraste, los cristianos han llevado a la extinción a los lagartos convencionales de los que estos espíritus originalmente tomaron su forma. Hicieron esto comiendo los lagartos, o convirtiendo su carne en aceite de cocina."
+    },
+    {
+     "p": "Los geckos gigantes de Soqotra están espiritualmente ligados a una planta de cinabrio en particular, y morirán si esa planta es destruida. Los geckos varían en tamaño, de acuerdo con la edad de su planta. Se dice que crecen una pulgada de largo cada año, aunque la mitad de esta longitud es la cola del geco. Los lagartos más viejos, que interactúan con hechiceros mayores a instancias de sus aliados más jóvenes, tienen más de cien años. Los magos de la isla creen que en los venerables y antiguos árboles viven en los remotos valles montañosos de la isla, y en tiempos de guerra tribal los espíritus de estos árboles ayudan a sus hermanos menores. El folclore registra que algunos geckos han alcanzado los dieciocho pies de largo."
+    },
+    {
+     "p": "Los geckos no tienen un poderoso señor espiritual al que servir, como un rey, una reina o un bennu. Justo antes de abrir a un niño a su magia, un viejo gecko se quitará la cola y la reemplazará por una cola que guarda en una caja de marfil. Esta es, tal vez, la cola viva de su soberano espiritual. Cuando el ritual se completa, el gecko se deshace de la cola real y vuelve a usar la suya propia. Los Geckos sirven al Rey de las Serpientes Olibanum, pero su falta de sentido de urgencia las hace pobres agentes."
+    },
+    {
+     "c": "Garzas de Luz"
+    },
+    {
+     "p": "Poder mágico: 31 (Animal)"
+    },
+    {
+     "p": "Características: Int +3, Per +2, Pre +2, Com +2, Fue +1, Vit +2, Des +1, Rap +3 Tamaño: +1 Puntuación de Confianza: 1 (3 puntos)"
+    },
+    {
+     "p": "Virtudes y defectos: Animal Mágico, Amigo Mágico, Aliado Espiritual, Conocimiento Arcano, Características Mejoradas x2 , Maña en enseñar, Clarividencia, No afectado por el Don, Juramento de fidelidad (Bennu), Diurno*, Propósito Elevado***, Ofensivo a las Serpientes Voladoras***, Soberbia, (menor), Poder Restringido (La Llama Revivificadora requiere una herida fatal, aunque ésta pueda ser autoinfligida), Moderado."
+    },
+    {
+     "p": "* Como el defecto Nocturno, pero invertido para la actividad durante el día."
+    },
+    {
+     "p": "** Las garzas de la luz son fanáticamente religiosas, pero su religión es muy difícil de entender para los humanos."
+    },
+    {
+     "p": "*** Las serpientes voladoras de Arabia son los enemigos hereditarios de las garzas, y han luchado en guerras anuales durante miles de años. La capacidad de las garzas para recuperarse de las heridas mortales hace que estas batallas sean más bien unidireccionales."
+    },
+    {
+     "caja": "Nuevo defecto mayor: Vulnerabilidad (Árbol)",
+     "p": [
+      "Tres de los cuatro tipos de espíritus aliados en Soqotra mueren, o al menos son desterrados a sus respectivos reinos, si su árbol es destruido. El árbol comparte la Resistencia Mágica del espíritu, y el espíritu puede decir cuando su árbol es dañado. Siempre puede encontrar la dirección de su árbol con una tirada de Concentración + Atención de 6+. Las garzas de luz no tienen este defecto."
+     ]
+    },
+    {
+     "p": "Cualidades e Inferioridades: Gigantesco, Poder Mágico Mayor x4, Sin Fatiga, Poder Ritual, Don de la Palabra, Ataque Mejorado (garras), Habilidades Mejoradas x3, Iniciativa Mejorada (garras), Recuperación Mejorada, Poderes Mejorados, Aguante Mejorado, Virtud menor (Características Mejoradas) x4 Rasgos de personalidad: Garza +3, Inquisitivo +3, Esperanzador +2, Superior +1 Combate:"
+    },
+    {
+     "p": "Garras: Inic +5, Ataque +5, Defensa +6, Daño +3*"
+    },
+    {
+     "f": "* +5 si se utiliza el poder de Incinerar."
+    },
+    {
+     "p": "Aguante: +4 Penalizaciones por heridas: -1 (1-6), -3 (7-12), -5 (13-18), Incapacitado (19-24), Muerto (25+)"
+    },
+    {
+     "p": "Habilidades: Magia Aloe 6 (enseñanza), Atletismo 3 (vuelo), Atención 3 (depredadores), Regatear 3 (usuarios de magia), Pelea 2 (esquivar), Etiqueta 1 (otras aves), Conocimiento del Dominio 1 (ángeles), Conocimiento del Poder Infernal 2 (cosas que vuelan), Cultura Feérica 2 (Soqotra), Don de Gentes 2 (Soqotranos), Conocimiento Mágico 3 (Soqotra), Penetración 3 (incinerar), Clarividencia 4 (demonios), Conocimiento de Soqotra 2 (lugares donde crecen los álamos), Conocimiento hechiceros de Soqotra 4 (hechiceros Aloe), Hablar Socotri 5 (formal), Enseñanza 4+2 (Magia Aloe)."
+    },
+    {
+     "p": "Poderes:"
+    },
+    {
+     "p": "Disipar los espíritus sombra, 0 puntos, Inic 0, Forma: Este hechizo restaura la salud de los lugares destruyendo los demonios menores que causan enfermedad, mala suerte, mal tiempo y muchos otros males."
+    },
+    {
+     "p": "PeVi 30 (Base 20, +2 Voz): Poder Mayor (30 niveles, 20 niveles restantes convertidos en puntos de Maestría y gastados en reducir coste)"
+    },
+    {
+     "p": "Incinerar: 0 puntos, Inic +1, Ignem: La garza puede prender fuego a las cosas simplemente ordenándoles que ardan. Este poder causa +5 de daño por asalto y puede ser usado para aumentar el daño de las garras de la garza."
+    },
+    {
+     "p": "CrIg 10 (Base 4, +2 Voz, +1 Diámetro): Poder Mayor (15 niveles -2 coste de Poder, los niveles restantes han sido utilizados para comprar Poder de Rejuvenecimiento No Deseado y reducir su coste en 1)."
+    },
+    {
+     "p": "Llama revitalizante, 4 puntos, Inic -11, Animal: La garza estalla en llamas, y parece ser consumida por ella. Pero cuando la terrible luz del fuego se apaga, es completamente sanada de todas las heridas. La luz no hace daño a los observadores, pero puede temporalmente cegar a los que la miran directamente."
+    },
+    {
+     "p": "CrAn 35 (Base 35): Poder ritual (35 niveles, 15 niveles restantes convertidos en puntos de maestría y utilizados para reducir coste)"
+    },
+    {
+     "p": "Viaje en el ala de puesta de sol, 0 puntos, Inic -2, Animal o Corpus: Este poder transforma su objetivo en una species óptica -una especie de partícula que es transportada por la luz- y lo lleva a un lugar distante. Aparte de este efecto visual, el poder está diseñado como una versión de Zancada de las siete leguas basada en Rego Animal con un requisito de Corpus. El hechizo permite a la garza huir de enemigos, pero también permite a la garza transportar a sus enemigos para que reaparezcan en islas desoladas a muchos kilómetros de Soqotra. La garza debe saber el lugar al que está enviando al objetivo."
+    },
+    {
+     "p": "ReAn(Co) 45 (Base 30, +2 Voz, +1 requisito): Poderes mayores (45 niveles, 5 niveles restantes convertidos en puntos de maestría y gastados en la reducción de coste. 4 puntos de maestría de Poderes Mejorados para reducir el coste)"
+    },
+    {
+     "p": "Rejuvenecimiento no deseado, 1 punto, Inic +1, Animal o Corpus: Este poder se usa ofensivamente. Se revierte el objetivo del poder a la infancia. El objetivo, si es humano, retiene sus memorias y Habilidades, pero generalmente es incapaz de usarlas debido a la falta de coordinación inherente a su cuerpo de bebé. Los animales infantes pueden ser combatientes más eficaces, dependiendo del ciclo de desarrollo de su especie."
+    },
+    {
+     "p": "MuCo 20 (Base 3, +2 Voz, +2 Solar, +1 requisito): Poder Mayor (20 niveles, con 5 niveles gastados para reducir el coste en 1. Los niveles restantes gastados en el poder Incinerar)"
+    },
+    {
+     "p": "Vis: 5 peones Ignem, plumas Apariencia: Estos espíritus toman la forma de grandes garzas. Cada garza está conectada espiritualmente a un campo de aloe, el cual considera que es su responsabilidad. Sin embargo, a diferencia de los otros espíritus de la isla, si las plantas de una garza son destruidas, simplemente se enfurece; no muere. Las garzas forman una sociedad dispersa que se reúne en momentos formalizados. Las garzas exigen cortesía y orden, y tienen maneras abruptas hacia aquellos que interrumpen los ritmos de la vida isleña."
+    },
+    {
+     "p": "Las garzas que actúan como aliadas y ayudantes de los hechiceros son las más jóvenes de su especie. Las garzas ancianas dejan sus campos de aloe para las tareas asignadas por su líder. También ayudan en la enseñanza de magos poderosos de Aloe. Las garzas varían en tamaño de un pie de alto a tres pies de alto. No hay una razón obvia para esta variación: no es una marca de edad o un reflejo de la salud de las aves de aloe."
+    },
+    {
+     "p": "Las garzas de luz son de colores brillantes. Cada una tiene plumas moradas en el pecho y un cuello amarillo azafrán. Las patas son del color ocre. Los lomos de los pájaros varían, siendo la mayoría de ellos de un azul marino profundo, pero también se pueden ver ampliamente los colores rojos dorados y una mezcla iridiscente de todos los colores del arco iris. Los pájaros tienen cada uno un par de plumas largas como cresta. Los huesos de las garzas de luz son delicados y frágiles, pero están hechos de oro."
+    },
+    {
+     "p": "Algunos miembros de esta tradición son atendidos por garzas nocturnas. Estos espíritus parecen cuervos blancos con cráneos negros. Las garzas nocturnas están inactivas durante el día. Una garza de luz y una garza nocturna pueden compartir territorio de una manera que cualquiera de ellas rechazaría si fuera invadida por otra de su propia especie. Las garzas nocturnas parecen preferir los hechiceros con el Don Silencioso como aliado, por lo que son relativamente raras. Las garzas nocturnas tienen los poderes mencionados anteriormente, y aunque son idénticas mecánicamente, sus efectos detectados están relacionados con las sombras y el frío."
+    },
+    {
+     "p": "Las garzas están alineadas con una criatura llamada bennu, que es similar al ave fénix griego y anida en partes inaccesibles de la isla. Este ser raramente interactúa con los humanos, pero es increíblemente poderoso. Es capaz, por ejemplo, de hacer grandes ilusiones. Quizás fue responsable de la incapacidad del hermano de Saladino para encontrar la isla de Soqotra cuando peinó el Mar Rojo con una flota de guerra, buscándola. El bennu también puede parecer que se protege de la salida del sol."
+    },
+    {
+     "p": "La naturaleza de la distensión entre el bennu y el Rey de las Serpientes Olibanum no está clara. El bennu puede ser la única criatura de la isla, aparte del rey, capaz de responder definitivamente a las preguntas sobre la identidad del rey."
+    },
+    {
+     "c": "Jinniyah de Soqotra (Maligna)"
+    },
+    {
+     "p": "Poder feérico: 15 Características: Int 0, Per 0, Pre +3, Com +1, Fue +1, Vit 0, Des 0, Rap 0 Tamaño: -1 Virtudes y defectos: Poder feérico mayor, Ligeramente cognoscente, Visión feérica, Habla feérica, Festín de los muertos, Feérico humanoide, Poder feérico incrementado x2, Poder feérico menor, Observadora, Poder feérico Personal, Poderes Restringidos (día), Protección suprema (destrucción de un árbol), Pequeña, Protección Tradicional (amuletos folclóricos)."
+    },
+    {
+     "p": "Rasgos de personalidad: Audaz +3 Combate:"
+    },
+    {
+     "p": "Garras: Inic 0, Ataque +11, Defensa +10, Daño +5 Colmillos: Inic +1, Ataque +10, Defensa +8, Daño +4 Aguante: 0 Penalizaciones por heridas: -1 (1-4), -3 (5-8), -5 (9-12), Incapacitada (13-16), Muerta (17+)"
+    },
+    {
+     "p": "Simulaciones: Atletismo 5 (senderos de montaña), Atención 3 (humanos), Pelea 6 (áreas oscuras), Socializar 3 (pastores), Encanto 3 (hombres solitarios), Etiqueta 2 (comer), Habla feérica 5 (conversación)"
+    },
+    {
+     "p": "Poderes: Glamour extendido: 0 puntos, constante, Mentem Los tentáculos del bosque: 2 puntos, Inic. -2, Herbam: como el hechizo del mismo nombre, ArM5 página 211."
+    },
+    {
+     "p": "Sonido embrujador: 3 puntos, Inic -3, Mentem: Puede crear un enamoramiento con el sonido de su canto. Cuando la jinniyah se acerca a un hombre, ella canta un hermoso lamento para él. Algunos de estos espíritus, en cambio, tienen el poder de Embrujo, y causan naufragios con sus sonrisas. Una tirada de estrés con un rasgo de Personalidad apropiado contra un Factor de Dificultad de 9 permite a la víctima superar el efecto de este poder."
+    },
+    {
+     "p": "CrMe Base 4 +2 Voz +2 Solar +2 Grupo Transformarse en humano: 0 puntos, Inic. 0, Animal (3 puntos de complejidad para el coste, 2 para la iniciativa): Este poder transforma al personaje entre forma humana y forma de combate. La forma de combate tiene dientes afilados como cuchillos y garras afiladas. Esto se trata como un efecto de nivel personal 25 MuCo(An)."
+    },
+    {
+     "p": "Equipo: Ropa, brazaletes."
+    },
+    {
+     "p": "Vis: 3 peones Perdo, una araña muerta Aspecto: los hechiceros saben que la jinniyah de la isla puede estar ligada a cualquier arboleda, pero los que ayudan a la Tribu de la Mirra son los espíritus de las antiguas arboledas de la mirra. Se comen a los viajeros nocturnos y causan naufragios. La jinniyah de la mirra parece ser una mujer hermosa. Si la arboleda de una jinniyah es destruida, ella parece morir, aunque en realidad sólo cambia de roles."
+    },
+    {
+     "c": "Jinniyah de Soqotra (Benigna)"
+    },
+    {
+     "p": "Poder feérico: 25 Características: Int +2, Per 0, Pre +3, Com +1, Fue +1, Vit 0, Des 0, Rap 0 Tamaño: -1 Virtudes y defectos: Poder feérico mayor, Ligeramente cognoscente de su Papel, Visión feérica, Lenguaje feérico, Feérico Humanoide, Características mejoradas, Daño mejorado, Poderes incrementados, Poder feérico incrementado x4, Poderes feérico menor, Ostentosa, Protección suprema (destrucción de árboles), Pequeña, Protección Tradicional (Amuletos folclóricos)."
+    },
+    {
+     "p": "Rasgos de personalidad: Audaz +3 Combate:"
+    },
+    {
+     "p": "Cuchillo Cosechador de Mirra: Inic 0, Ataque +8, Defensa +6, Daño +11* Patada: Inic -1, Ataque +6, Defensa +5, Daño +4 * Incluye +5 por la virtud de Daño mejorado."
+    },
+    {
+     "p": "Aguante: 0 Penalizaciones por heridas: -1 (1-4), -3 (5-8), -5 (9-12), Incapacitada (13-16), Muerta (17+)"
+    },
+    {
+     "p": "Simulaciones: Atletismo 5 (senderos de montaña), Atención 3 (humanos), Pelea 6 (áreas oscuras), Socializar 3 (pastores), Encanto 3 (hombres solitarios), Etiqueta 2 (comiendo), Lenguaje feérico 5 (conversación)"
+    },
+    {
+     "p": "Poderes:"
+    },
+    {
+     "p": "Los tentáculos del bosque: 0 puntos, Inic.-2, 2 puntos intrincados en el coste, Herbam: Como el hechizo del mismo nombre, ArM5 página 211."
+    },
+    {
+     "p": "Emular a los muertos honrados: 4 puntos, Inic -5, Corpus: Este hechizo transforma al enemigo en una nube de cenizas, como las cenizas de un guerrero cremado, que es dispersado por el viento. Un personaje en un lugar suficientemente tranquilo, como una habitación cerrada, puede ser capaz de mantenerse unido hasta que el hechizo termine."
+    },
+    {
+     "p": "MuCo(Te) 45 (Base 30, +1 Toque, +2 Solar), 1 punto intrincado en el coste."
+    },
+    {
+     "p": "Glamour extendido: 0 puntos, constante, Mentem."
+    },
+    {
+     "p": "Sonido embrujador: 0 puntos, Inic -3, Mentem, 3 puntos intrincados en el coste: Puede crear un enamoramiento con el sonido de su canto. Algunos de estos espíritus, en cambio, tienen el poder de Embrujo. Una tirada de estrés con un rasgo de Personalidad apropiado contra un Factor de Dificultad de 9 permite a la víctima superar el efecto de este poder."
+    },
+    {
+     "p": "CrMe Base 4 +2 Voz +2 Solar +2 Grupo Equipo: Ropa, brazaletes."
+    },
+    {
+     "p": "Vis: 5 peones Creo, en árbol Apariencia:"
+    },
+    {
+     "p": "Los hechiceros saben que la jinniyah de la isla puede estar ligada a cualquier arboleda, pero los que ayudan a la Tribu de la Mirra son los espíritus de las antiguas arboledas de la mirra. Son muy similares a la jinniyah malvada de la isla, que come viajeros nocturnos y causa naufragios. La jinyah de la mirra parece ser una mujer hermosa, y a menudo están felices de casarse con hechiceros que han alcanzado un estatus suficiente para merecer ayudantes espirituales. Los descendientes de estas uniones tienen la virtud de la Sangre de la Mirra, que proporciona la Visión feérica. Si la arboleda de una jinniyah es destruida, ella parece morir, aunque en realidad sólo cambia de rol."
+    },
+    {
+     "p": "La Reina de la Mirra se parece mucho a sus \"hijas\", pero es una criatura de mucho mayor poder. Ella guarda un objeto, que fue mencionado por primera vez por un antiguo autor griego que juró que la isla y su Reliquia eran ficticios. Es una estela dorada que registra, en escritura antigua, la fecha de nacimiento y muerte de todos los dioses. No está claro si la estela registra la fecha de la muerte de aquellos dioses que aún no han abandonado el mundo de los mortales, o si predice los dioses que aún no han nacido."
+    },
+    {
+     "p": "Es el deber de la reina y sus seguidores quemar mirra en conmemoración de estos dioses, y recitar sus nombres. No está claro qué pasaría si la reina abandonara sus obligaciones. Del mismo modo, no se sabe qué pasaría si la estela fuera robada de la isla. La existencia de la estela puede haber sido decisiva en las guerras entre las primeras tribus. El Rey de las Serpientes Olibanum puede dañar seriamente a la Reina de la Mirra destruyendo su estela, por ejemplo. Pero él no puede, a su vez, ser chantajeado con amenazas a su árbol ya que o carece de uno o la tribu de la Mirra ha sido incapaz de determinar su ubicación."
+    },
+    {
+     "p": "Un secreto conocido sólo por la jinniyah de la mirra es que su similitud con la jinniyah que se alimenta de humanos no es una coincidencia. La jinniyah \"malvada\" es la forma juvenil de la jinniyah \"buena\". Aceptar a un hechicero como aliado es parte del proceso de cambio de roles. La jinniyah buena eventualmente cambia de papel de nuevo, en una especie de espíritu filial ancestral, y estos a veces enseñan a sus descendientes, o hechiceros que ellos reclaman como descendientes, en nombre de sus \"hermanas\". La reina también entrena ocasionalmente a hábiles hechiceros."
+    },
+    {
+     "c": "Serpiente Olibanum"
+    },
+    {
+     "p": "Estas criaturas se refieren a sí mismas como \"serpientes olibanum\", pero desde una perspectiva hermética, y desde la perspectiva de las clasificaciones dadas en el Reino del Poder: Magia, son gusanos. Tienen la virtud de los Animales Mágicos, que se explica en los Reinos del poder mágico, pero no tienen la clásica forma de dragón. En la mayoría de los casos carecen de alas y garras, y tienen algunos rasgos que no son de reptiles."
+    },
+    {
+     "p": "Serpiente Olibanum Grande Poder mágico: 33 (Animal)"
+    },
+    {
+     "p": "Características: Int +3, Per -2, Pre +3, Com 0, Fue +4, Vit +2, Des +2, Rap -4 Tamaño: +2 Puntuación de Confianza: Generalmente superior a 2 (5 puntos)"
+    },
+    {
+     "p": "Virtudes y defectos: Animal mágico, Amigo mágico, Aliado espiritual, Conocimiento arcano, Sensibilidad a la Magia, Maña en pelea, Maña en enseñar, Duro, No afectado por el Don, Juramento de fidelidad, Vulnerabilidad (Árbol), Susceptible (a los olores amargos, particularmente el humo), Prohibición (no se puede decir el secreto de la vis a los humanos)"
+    },
+    {
+     "p": "Cualidades e inferioridades:* Poder mágico mayor x4, Sin fatiga, Don del habla, Virtud Menor (Características mejoradas) x3, Habilidades mejoradas x3, Ataque mejorado x2, Defensa mejorada x3, Iniciativa mejorada x3, Poderes incrementados, Aguante mejorado x3."
+    },
+    {
+     "p": "Rasgos de personalidad: Serpiente Olibanum +3, Lealtad al Rey de las serpientes olibanum +3, Sigiloso +2, Fácilmente distraído +2 Combate:"
+    },
+    {
+     "p": "Colmillos: Inic +5, Ataque +19, Defensa +15, Daño +9 Constricción:** Inic +2, Atq +16, Def +9, Presa n/a Garras (variante opcional): Inic +4, Ataque +17, Defensa +14, Daño +10 Aguante: +9 Penalizaciones por heridas: -1 (1-7), -3 (8-14), -5 (15-21), Incapacitado (22-28), Muerto (29+)"
+    },
+    {
+     "p": "Habilidades: Atención 3 (cosas sobrenaturales), Regatear 3 (hechiceros), Pelea 7+2 (mordisco), Encanto 2 (usuarios mágicos), Conocimiento del Dominio 2 (Soqotra), Etiqueta 2 (usuarios mágicos), Cultura feérica 2 (Soqotra), Precisión 1 (objetos en movimiento), Don de gentes 4 (festivales de Soqotra), Magia Olibanum 9 (enseñanza), Embaucar 1 (usuarios de magia), Conocimiento del Poder Infernal 2 (Soqotra),Conocimiento Mágico 5 (Olibanum), Sensibilidad a la magia 3 (lugares), Penetración 2 (Olibanum), Conocimiento de Soqotra 3 (lugares mágicos), Conocimiento hechiceros de Soqotra 4 (motivaciones), Hablar Socotri 5 (usuarios de magia), Nadar 1 (mar), Enseñar 4+2 (hechiceros)."
+    },
+    {
+     "p": "Poderes:*** El regalo del vigor: 0 puntos, Inic -7, Corpus Este efecto es muy similar al hechizo Hermético del mismo nombre (ArM5, página 205). Se diferencia en que, a diferencia de los magos, las serpientes olibanum no tienen niveles de fatiga; son criaturas incansables y sobrenaturales. Cada uso de este poder simplemente revitaliza a la persona que la serpiente toca, que es generalmente su hechicero. Los hechiceros de Soqotra no pierden fatiga al lanzar hechizos. Este poder, sin embargo, les permite luchar continuamente, sin dormir, durante semanas."
+    },
+    {
+     "p": "ReCo 25 (Base 15, +1 Toque, +5 por requisito Animal): Poder mayor (25 niveles)"
+    },
+    {
+     "p": "Indagar en la mente de los mortales, 2 puntos, Inic -8, Mentem A: Visual, D: Mom, O: Ind Como el hechizo de la página 224 de ArM5, pero el objetivo no necesita hacer contacto ocular con la serpiente. Por otro lado, la serpiente sólo tiene un momento y por lo tanto no puede leer más que pensamientos superficiales."
+    },
+    {
+     "p": "InMe 40 (Base 25, +3 Visual): Poder mayor (40 niveles, -2 coste Poder)."
+    },
+    {
+     "p": "Aliento perfumado, 0 puntos, constante, Mentem y Animal A: Aroma D: Solar O: Incensado El aliento de la serpiente está perfumado con olibanum. Aquellas personas o animales que huelen su aliento quedan bajo su control. Esto permite al dragón dar órdenes complejas a los personajes, que intentan llevar a cabo lo mejor que pueden, pero no les otorga un control total sobre los pensamientos y las emociones. Las serpientes generalmente eligen no ejercer control sobre sus hechiceros, porque a largo plazo les causa informidad. Los personajes que dejan la presencia del dragón pueden desatender sus instrucciones en el próximo orto u ocaso."
+    },
+    {
+     "p": "Los personajes pueden protegerse de este efecto tapando sus fosas nasales con cera, pero esto no es evidente inmediatamente para aquellos que no están familiarizados con la Magia Soqotrana. Las guaridas de las serpientes olibanum a menudo están llenas de ciempiés mansos, serpientes mágicas menores, ratas y arañas, a las que se les puede ordenar que ataquen a los intrusos que tienen tapones de cera en la nariz."
+    },
+    {
+     "p": "ReMe 50 (Base 20, +2 Aroma (como Voz), +2 Solar, +2 Incensado (como Grupo), +5 niveles por constante, -7 coste)."
+    },
+    {
+     "p": "Servidores invisibles, 1 punto, Inic -7 Este efecto, similar al del Porteador Invisible (ArM5, página 232), permite a la serpiente alterar su entorno sin el beneficio de las manos. En cualquier momento, la serpiente puede mandar hasta una docena de objetos dentro de la nube de aire perfumada por su aliento. El control de la serpiente sigue siendo comparativamente torpe, por lo que ordena a los animales que muevan objetos que requieran una colocación precisa. Las serpientes con garras a menudo tienen diferentes poderes que este."
+    },
+    {
+     "p": "ReTe 20 (Base 3, +2 Aroma (como Voz), +1 Conc, +2 Incensado (como Grupo))"
+    },
+    {
+     "p": "Corona de humo asfixiante, 1 punto, Inic -5, Auram A: Toque, D: Diám, O: Incensado Este hechizo hace que la nube de olibanum que rodea a la serpiente se vuelva acre por unos minutos. Aquellos dentro de la nube deben hacer una tirada de estrés de vitalidad de 3+ cada asalto o perder un nivel de Fatiga. Una vez que el personaje llega a la inconsciencia, más tiradas fallidas causan una Herida Leve en su lugar. Este hechizo es útil para destruir alimañas en cuevas, y para incapacitar a los humanos que han descubierto que las serpientes no pueden controlar las mentes de aquellos que se tapan la nariz, para hacer que sea menor el esfuerzo para matarlos. Un personaje hábil en Magia Olibanum puede añadir su puntuación en la habilidad a la tirada de resistencia."
+    },
+    {
+     "p": "CrAu 15 (Base 3, +1 Toque, +1 Diám, +2 Incensado): Poder mayor (15 niveles)"
+    },
+    {
+     "p": "Vis: 4 peones, piel"
+    },
+    {
+     "p": "Serpiente Olibanum Mediana Poder mágico: 25 (Animal)"
+    },
+    {
+     "p": "Características: Int +3, Per -2, Pre +2, Com 0, Fue 0, Vit +2, Des +2, Rap -2 Tamaño: de -2 a +2 Puntuación de confianza: 2 (5 puntos)"
+    },
+    {
+     "p": "Virtudes y defectos: Animal mágico, Amigo mágico, Aliado Espiritual, Conocimiento arcano, Sensibilidad a la magia, Maña en pelea, Maña en enseñar, Duro, No afectado por el Don, Juramento de fidelidad, Vulnerabilidad (Árbol), Susceptible (a los olores amargos, particularmente el humo), Prohibición (no puede decir el secreto de la vis a los humanos)"
+    },
+    {
+     "p": "Cualidades e inferioridades:* Poder mágico mayor x3, Sin Fatiga, Don del habla, Virtud menor (Características mejoradas) x3, Habilidades mejoradas x2, Ataque mejorado, Defensa mejorada x2, Iniciativa mejorada x2, Poderes mejorados, Aguante mejorado."
+    },
+    {
+     "p": "Rasgos de personalidad: Serpiente Olibanum +3, Leal al Rey de las serpientes olibanum +3, Sigiloso +2, Fácilmente distraído +2 Combate:"
+    },
+    {
+     "p": "Colmillos: Inic +4, Ataque +15, Defensa +11, Daño +5 Constricción:** Inic +1, Atq +13, Def +7, Daño n/a Garras (variante opcional): Inic +3, Ataque +13, Defensa +12, Daño +6 Aguante: +7 Penalizaciones por heridas: -1 (1-5), -3 (6-10), -5 (11-15), Incapacitado (16-20), Muerto (21+)"
+    },
+    {
+     "p": "Habilidades: Atención 2 (cosas sobrenaturales), Regatear 3 (hechiceros), Pelea 5+2 (mordisco), Encanto 2 (usuarios mágicos), Conocimiento del Dominio 2 (Soqotra), Etiqueta 2 (usuarios mágicos), Cultura feérica 2 (Soqotra), Don de Gentes 3 (festivales de Soqotra), Magia Olibanum 5 (enseñanza), Embaucar 1 (usuarios mágicos), Conocimiento del Poder Infernal 2 (Soqotra), Conocimiento Mágico 3 (Olibanum), Sensibilidad a la Magia 3 (lugares), Penetración 2 (Olibanum), Conocimiento de Soqotra 2 (lugares mágicos), Conocimiento de hechiceros de Soqotra 2 (motivaciones), Hablar Socotri 5 (usuarios mágicos), Enseñanza 3+2 (hechiceros)."
+    },
+    {
+     "p": "Poderes:*** El regalo del vigor: 0 puntos, Inic -5, Corpus Ver Serpiente Olibanum Grande para más detalles. ReCo 25 (Base 15, +1 Toque, +5 para requisitos de animales): Poder mayor (25 niveles)."
+    },
+    {
+     "p": "Aliento perfumado, 0 puntos, Inic -7, Mentem y Animal A: Aroma D: Solar O: Incensado Ver Serpiente Olibanum Grande para más detalles. ReMe 50 (Base 20, +2 Aroma (como Voz), +2 Solar, +2 Incensiario (como Grupo): Poder mayor (50 niveles +1 en coste para afectar a una segunda forma, -6 coste)."
+    },
+    {
+     "p": "Servidores invisibles, 1 punto, Inic -5 Ver Serpiente Olibanum Grande para más detalles. ReTe 20 (Base 3, +2 Aroma (como Voz), +1 Conc, +2 Incensado (como Grupo)"
+    },
+    {
+     "p": "Corona de humo asfixiante, 1 punto, Inic -3, Auram A: Toque, D: Diám, O: Incensado Ver Serpiente Olibanum Grande para más detalles. CrAu 15 (Base 3, +1 Toque, +1 Diám, +2 Incensado): Poder mayor (15 niveles)"
+    },
+    {
+     "p": "Vis: 3 peones, piel"
+    },
+    {
+     "p": "Serpiente Olibanum Pequeña Poder mágico: 17 (Animal)"
+    },
+    {
+     "p": "Características: Int +3, Per -2, Pre 0, Com 0, Fue -4, Vit +2, Des +2, Rap 0 Tamaño: -2 Virtudes y defectos: Animal mágico, Amigo mágico, Aliado Espiritual, Conocimiento arcano, Sensibilidad a la magia, Maña en pelea, Maña en enseñar, Duro, No afectado por el Don, Juramento de fidelidad, Vulnerabilidad (Árbol), Susceptible (a los olores amargos, particularmente el humo), Prohibición (no puede decir el secreto de la vis a los humanos)"
+    },
+    {
+     "p": "Cualidades e inferioridades:* Poder mágico mayor x2, Sin fatiga, Don del habla, Virtud menor (Características Mejoradas) x3, Habilidades Mejoradas x2, Defensa mejorada, Iniciativa mejorada."
+    },
+    {
+     "p": "Rasgos de personalidad: Serpiente Olibanum +3, Leal al Rey de las serpientes olibanum +3, Sigiloso +2, Fácilmente distraído +2 Combate:"
+    },
+    {
+     "p": "Colmillos: Inic +3, Ataque +10, Defensa +8, Daño +1 Constricción:** Inic +0, Ata +10, Def +5, Daño n/a Garras (variante opcional): Inic +2, Ataque +8, Defensa +10, Daño +2 Aguante: +2 Penalizaciones por heridas: -1 (1-3), -3 (4-6), -5 (7-9), Incapacitado (11-12), Muerto (13+)"
+    },
+    {
+     "p": "Habilidades: Atención 2 (cosas sobrenaturales), Regatear 2 (hechiceros), Pelea 2+2 (mordisco), Encanto 1 (usuarios mágicos), Conocimiento del Dominio 1 (Soqotra), Etiqueta 1 (usuarios mágicos), Cultura feérica 1 (Soqotra), Don de gentes 1 (festivales de Soqotra), Magia Olibanum 3 (enseñanza), Embaucar 1 (usuarios mágicos), Conocimiento del Poder Infernal 1 (Soqotra), Conocimiento de Soqotra 2 (lugares mágicos), Conocimiento de hechiceros de Soqotra 2 (motivaciones), Hablar Socotri 5 (usuarios mágicos), Conocimiento mágico 2 (Olibanum), Sensibilidad a la magia 2 (lugares), Penetración 2 (Olibanum), Enseñanza 2+2 (hechiceros)"
+    },
+    {
+     "p": "Poderes:*** El regalo del vigor, 3 puntos, Inic -3, Corpus Ver Serpiente Olibanum Grande para más detalles. ReCo 25 (Base 15, +1 Toque, +5 por requisito de Animal): Poder mayor (25 niveles)."
+    },
+    {
+     "p": "Servidores invisibles, 1 punto, Inic -3 Ver Serpiente Olibanum Grande para más detalles. ReTe 20 (Base 3, +2 Aroma (como Voz), +1 Conc, +2 Incensado (como Grupo)"
+    },
+    {
+     "p": "Corona de humo asfixiante (como Grupo), 1 punto, Inic -1, Auram A: Toque, D: Diám, O: Incensado Ver Serpiente Olibanum Grande para más detalles. CrAu 15 (Base 3, +1 Toque, +1 Diám, +2 Incensado): Poder mayor (15 niveles)"
+    },
+    {
+     "p": "Vis: 2 peones, piel"
+    },
+    {
+     "p": "Apariencia: Las serpientes olibanum son espíritus en forma de enormes gusanos reptiloides. Tienen escamas que varían en color de rosa, a blanco, limón y luego ámbar pálido a medida que la serpiente envejece; el Rey de las Serpientes Olibanum es azul. Estas criaturas tienen ojos profundos, carecen de orejas visibles, y tienen colas que se afilan extrañamente si se las compara con una serpiente. Las serpientes Olibanum no son estrictamente venenosas, pero sí producen veneno que tiene efectos místicos."
+    },
+    {
+     "p": "* Las serpientes olibanum a veces tienen garras o alas, y en algunos casos ambas. Las garras y las alas, ya sean vestigiales o funcionales, son opciones gratuitas para Animales Mágicos."
+    },
+    {
+     "p": "** Una serpiente sólo puede constreñir a una víctima cuyo tamaño es menor que el suyo. La constricción se basa en las reglas de presa (ver \"Combate No Letal\" en la página 258 de ArM5). Mientras la serpiente mantenga la presa, se considera que su oponente está privado de aire (ver ArM5, página 265). La víctima debe hacer una tirada de vitalidad cada 30 segundos (es decir, cada cinco asaltos), o sufrir los efectos normales de la carencia. Una vez que la serpiente ha apresado con éxito a un oponente (y ha comenzado la constricción), en asaltos subsiguientes puede continuar la constricción y aún así atacar con sus garras o mordisco. Estos ataques pueden estar dirigidos a la víctima o a otro oponente."
+    },
+    {
+     "p": "*** Los poderes listados aquí son típicos, pero las serpientes tienen diferentes poderes. Esta variación es parcialmente innata, ya que es más común en aquellas serpientes con miembros adicionales, pero también está parcialmente bajo el control del Rey de las Serpientes Olibanum; las serpientes con tareas particulares son las que a menudo desarrollan poderes apropiados para esas tareas a medida que envejecen."
+    },
+    {
+     "p": "Es raro, pero algunas serpientes olibanum tienen miembros adicionales, que pueden ser vestigiales o funcionales. El tipo más común son los miembros anteriores, que, si son funcionales, pueden manipular objetos y desgarrar enemigos. Otras serpientes tienen cuatro pies. Las alas vestigiales se ven a menudo en las serpientes juveniles, pero se despojan de ellas con la edad. Unas pocas serpientes retienen las alas verdaderas hasta la edad adulta. Un puñado de serpientes tienen cabezas en ambos extremos."
+    },
+    {
+     "p": "Las serpientes olibanum están espiritualmente atadas a un árbol olibanum de virtud en particular. Se cree que las serpientes aladas de olibanum son los espíritus de los árboles de olibanum que han sobrevivido a los relámpagos en días místicamente significativos. Otras extremidades podrían, de manera similar, ser un efecto del daño místico al árbol de la serpiente. Algunos de los hechiceros más antiguos afirman que las serpientes con extremidades y alas añadidas son más comunes que hace cien años."
+    },
+    {
+     "p": "La longitud de una serpiente olibanum es exactamente igual a la altura de su árbol, por lo que las serpientes varían en longitud desde unas pocas pulgadas para la más pequeña de las plantas, hasta más de veinte pies de largo. Cuanto más antigua es una serpiente, más se preocupa por su apariencia; muchas de las más antiguas tienen adornos hechos de oro y piedras preciosas que usan. Los árboles mágicos Olibanum no mueren de viejos, así que una sola serpiente venerable puede aliarse con una serie de hechiceros. Pero si su árbol muere, también lo hace la serpiente olibanum."
+    },
+    {
+     "p": "Las serpientes olibanum se mueven como otros gusanos-lagartos, lo cual es distinto de los movimientos fluidos de las serpientes. Parece que la piel de la serpiente se desprende, se desliza hacia adelante y arrastra su cuerpo hacia adelante. Las serpientes olibanum, a diferencia de las serpientes, pueden arrastrarse hacia atrás con perfecta facilidad. Esto es de particular importancia para las raras serpientes de doble cabeza."
+    },
+    {
+     "p": "Una nota sobre el envejecimiento: Las reglas en los Reinos del poder mágico divide las vidas de personajes mágicos en cuatro estaciones. La serpiente aliada de un adolescente humano es generalmente un personaje de primavera, y es de un tamaño menor a 0. El aliado de un hechicero adulto es generalmente un personaje de verano, y es de tamaño 0 a +2. El ayudante de un hechicero experto es un personaje de otoño, y es de tamaño +4. Las serpientes más viejas y grandes tienden a no tener a los magos como aliados, pasando mucho de su tiempo en el Reino Mágico. El cambio entre estaciones, para las serpientes, no es tan abrupto como el cambio de estatus social para sus humanos, pero sigue marcado por celebraciones y cambios fisiológicos. A medida que una serpiente pasa de un estado a otro puede desprenderse de su piel, un proceso que a menudo resulta en cambios de color, patrones e incluso en el desprendimiento o la adición de miembros."
+    },
+    {
+     "p": "Hay quizás 75 árboles olibanums de virtud en la isla, y la mayoría de las poderosas serpientes olibanum que son sus espíritus guardianes tienen un hechicero humano que actúa como aliado o ayudante. Debido a que una serpiente cuyo árbol es destruido muere, es raro que estas criaturas viajen lejos de casa. Cuando una se va temporalmente, las otras serpientes olibanum protegen el árbol del viajero."
+    },
+    {
+     "p": "Las serpientes Olibanum son servidas por serpientes mágicas menores. Muchas vuelan, y estas son las bases de la temida sirena del folclore hermético. Otras son llamadas \"saltadores rojas\" y actúan como guardianes del sitio. Estas serpientes menores sólo tienen Inteligencia animal, pero están conectadas místicamente con su serpiente olibanum al mando. Cuando siguen instrucciones detalladas, a menudo parecen ser muy inteligentes."
+    },
+    {
+     "p": "El Rey de las Serpientes Olibanum no parece tener un árbol. Sin embargo, los hechiceros de Soqotra rara vez se dan cuenta de esto; tienden a asumir que su árbol está en uno de los valles inaccesibles de las montañas. La Tribu de la Mirra, cuyos miembros pueden viajar por el desierto con relativa facilidad, buscaba diligentemente el árbol del rey cuando las tribus estaban en guerra. Ellos creen que simplemente no existe. Este es otro asunto que no discuten con extranjeros, porque creen que molestariá al Rey de las Serpientes Olibanum sin un buen propósito."
+    },
+    {
+     "c": "Miembros del Consejo de Tribus"
+    },
+    {
+     "p": "Los miembros del Consejo de Tribus son descendientes espirituales de los líderes de los sacerdotes Heleno-Egipcios que alguna vez rindieron culto en el templo de Soqotra. El consejo actual contiene dos miembros de cada tribu. El líder electo de cada tribu es miembro del consejo y continúa en este cargo por un período de siete años. El segundo miembro de cada tribu es nombrado por sorteo el día del solsticio de verano, y sirve hasta el siguiente solsticio de verano."
+    },
+    {
+     "p": "Los miembros del concilio no tienen sus poderes místicos aumentados hasta que participan en un ritual menor supervisado por el Rey de las Serpientes Olibanum, y no pierden esta profunda conexión con el poder hasta que sus sucesores participan en el ritual. El ritual se celebra generalmente en pleno verano, después del sorteo, pero se puede retrasar indefinidamente. Si uno de los consejeros muere, entonces se elige un nuevo líder para la tribu o se realiza un nuevo sorteo. El nuevo consejero se somete al ritual solo, y esto no afecta el estatus de los otros consejeros."
+    },
+    {
+     "p": "Los miembros del consejo aumentan su poder mágica, sin saberlo, obteniendo poder del dios feérico Serapis. Cada punto añadido a una tirada de dados drena un punto de la Reserva de Poder de Serapis. Recupera su poder más rápidamente que otros seres feéricos, en el transcurso de cuatro horas. El bono de la hechicería debido a la ayuda de Serapis (un ser feérico), y el beneficio otorgado por la mayoría de los aliados espirituales (animales mágicos) no puede ser combinado en un solo hechizo. Sin embargo, la Tribu Mirra, cuyos espíritus aliados son seres feéricos, es capaz de combinar estos bonos."
+    },
+    {
+     "p": "El poder de Serapis es racionado por el Rey de las Serpientes Olibanum. Un miembro del consejo por sorteo puede extraer hasta 5 de Poder al día. Un miembro del consejo por elección o nombramiento puede extraer 10 de Poder por día. En tiempos desesperados, el rey relaja esta Restricción como sabia decisión, pero el Poder de Serapis aunque Grande (65), es limitado. Cada punto de Poder añade +1 al Total de Lanzamiento del personaje."
+    },
+    {
+     "caja": "Una tabla de comparaciones",
+     "p": [
+      "Alcance, Duración, Equivalente hermético u Objetivo para calcular niveles",
+      "Aroma Voz Incensario Diámetro Regeneración Diámetro Perpetuo Anual Incienso Uno por debajo de Individuo Incensado Grupo",
+      "¿Cuán lejos? ¿Cuánto tiempo? ¿Quién o qué?",
+      "Tan lejos como el olor del incienso quemado viaje.",
+      "Mientras el incensario arda.",
+      "Permanente después de un retraso prolongado.",
+      "Hasta que se destruya Incienso y herramientas para la cosecha del incienso.",
+      "Cosas tocadas por el humo del incienso del hechicero"
+     ]
+    },
+    {
+     "c": "El Consejo de las Tres Aves"
+    },
+    {
+     "p": "El Consejo de las Tres Aves está formado por todos aquellos hechiceros que cuentan tanto con la confianza del Rey de las Serpientes Olibanum como con el Don Silencioso. Quizás uno de cada diez hechiceros tiene el Don Silencioso, por lo que este grupo siempre es reducido, y tiene un continuo de edades en sus miembros. Son los únicos magos Soqotranos, aparte de los miembros del Consejo de Tribus y los íntimos de la Reina de la Mirra, que se reúnen regularmente. Se utilizan principalmente como herramienta de influencia en puertos extranjeros. Los líderes tribales del consejo de gobierno son conscientes de la existencia de este segundo consejo, aunque a veces se considera que los elegidos por sorteo no son dignos de este conocimiento."
+    },
+    {
+     "p": "El Consejo de las Tres Aves es inusual porque puede cooperar sin ayuda mágica, ya que sus miembros no sufren la sospecha mutua causada por el Don. Esto les permite, en caso de emergencia, actuar como un equipo estrechamente estructurado. En tiempos menos difíciles, son enviados a los puertos de tierra firme para hacer frente a situaciones que el Consejo de Tribus cree que podrían llegar a ser problemáticas. Los miembros del Consejo de Aves, en comparación con sus compañeros de tradición más ocultos, son magos menos capaces, pero mucho más hábiles para tratar con el mundo mundano. Cada uno puede usar hasta 10 puntos de la Reserva de Poder al día del dios feérico Serapis."
+    },
+    {
+     "p": "Los miembros de este consejo pueden unirse al consejo de gobierno, pero no obtienen ningún beneficio en términos de sus poderes. Esto demuestra que no hay un significado místico en el número de miembros del Consejo de Tribus."
+    },
+    {
+     "c": "Habilidad mágica"
+    },
+    {
+     "p": "Una manera obvia de volverse más hábil en el control de las fuerzas mágicas es estudiar la naturaleza de esas fuerzas. Los magos soqotranos pueden aprender a manipular la magia a través del entrenamiento y la práctica de sus habilidades. Sus aliados espirituales pueden negarse a entrenar a los magos que tienen rasgos de personalidad indeseables. Lo hacen para evitar la aparición de poderosos villanos mágicos en la isla. La cultura de los magos de Soqotra es tal que no piensan que sea inusual proporcionar servicio a los espíritus a cambio de entrenamiento."
+    }
+   ]
+  },
+  {
+   "id": "d-magia",
+   "n": "La magia soqotrana",
+   "pags": "115-122",
+   "pdf": 115,
+   "bloques": [
+    {
+     "h": "La Magia Soqotrana"
+    },
+    {
+     "p": "La Magia Soqotrana usa hechizos que tienen niveles tomados de las tablas de las siguientes secciones. La Magia Soqotrana difiere de la de Hermética en eso:"
+    },
+    {
+     "l": [
+      "Todos los hechizos requieren, como mínimo del gasto de una décima parte de un peón de vis, para ser lanzado.",
+      "Los cambios en la magnitud de los hechizos de Soqotra ajustan el nivel en 3, no en 5. Esto se debe a que los Soqotranos están haciendo tiradas de Habilidad, no de Arte.",
+      "Los cálculos de niveles se dan en niveles, no en magnitudes, porque los hechizos de Soqotra no se vuelven mucho más fáciles por debajo de nivel 5 como lo hacen los hechizos herméticos por debajo del nivel 5.",
+      "Todos los hechizos por encima del nivel 18 son efectos místicos poderosos (como se describe en ArM5, página 249) y hacen que el objetivo sufra Informidad.",
+      "Los magos de Soqotra no tienen la habilidad de lanzar hechizos espontáneos.",
+      "La mayoría puede hacer objetos mágicos simples usando hechizos perpetuos, pero no hay tradición indígena de crear objetos encantados."
+     ]
+    },
+    {
+     "p": "El Rey de las Serpientes Olibanum presta artículos mágicos a sus magos, como los cetros llevados por el Sacerdocio del dios feérico Serapis (es decir, el Consejo de Tribus). Se trata de objetos antiguos de la época egipcio-helénica que fueron capturados por los espías del consejo de gobierno en zonas extranjeras, o son objetos herméticos construidos por magi Verditius. No se detalla quiénes son estos magos y cómo llegaron sus objetos a manos del Rey de las Serpientes Olibanum, pero puede servir como una semilla de historia para guiar a los personajes hacia Soqotra."
+    },
+    {
+     "c": "Alcances y duraciones inusuales"
+    },
+    {
+     "p": "Los magos de Soqotra también tienen un conjunto distintivo de alcances y duraciones que pueden usar además de los empleados por los magos herméticos."
+    },
+    {
+     "p": "Incensario: Esta duración permite que un efecto mágico continúe mientras un incensario de incienso, encendido durante su lanzamiento, permanece encendido. Sólo el lanzador puede añadir combustible adicional al incensario: si otra persona añade combustible, el hechizo expira cuando el combustible original se haya quemado. El incensario puede ser apagado o su combustible derramado por cualquier persona, utilizando medios mecánicos normales. El Incensario se trata como equivalente a la duración Diámetro."
+    },
+    {
+     "p": "Los jugadores más familiarizados con el incienso moderno quemado directamente al estilo indio deben tener en cuenta que el incienso soqotrano se quema indirectamente. Es decir, para quemar el incienso soqotrano se mezcla con combustible y se quema a medida que el combustible se quema, o se coloca en un recipiente que quema combustible para calentar una placa de metal, y el incienso descansa sobre esa placa. El carbón vegetal es el combustible habitual para los incensarios."
+    },
+    {
+     "p": "Los magos de Soqotra usan tres estilos de incensarios. Los braseros se usan para lanzar un hechizo con Duración del Incensario. La forma de plato de los braseros permite añadir fácilmente combustible adicional. Los incensarios con asas permiten un fácil movimiento, por ejemplo, al lanzar los efectos de límite en terrenos accidentados. Los incensarios con cadenas permiten al lanzador dispersar ampliamente el humo del incienso, lo que es útil para los hechizos con Objetivo inciensiado, o Alcance de Aroma."
+    },
+    {
+     "p": "Diámetro: Los magos soqotranos tienden a usar el Incensario en lugar de la duración del Diámetro, pero pueden usarlo si lo desean."
+    },
+    {
+     "p": "Incienso: Este blanco especial para los magos de Soqotra es tratado como una magnitud menor que Individuo. Afecta sólo al incienso no quemado, a los recipientes tradicionales para incienso no quemado o a las herramientas utilizadas para preparar incienso. También, necesariamente, incluye todas las formas de vis que utilizan los hechiceros de Soqotra."
+    },
+    {
+     "p": "Incensado: Este objetivo afecta a todas las cosas tocadas por el humo de un incensario que el hechicero ha tocado o llevado durante el lanzamiento del hechizo. Se trata como Grupo."
+    },
+    {
+     "p": "Perpetuo: Los hechiceros de Soqotra creen, y se les enseña, que la magia no expira a menos que se diseñe específicamente para ello. Es posible disipar los efectos mágicos aplastándolos con magia más poderosa, haciendo que un espíritu consuma su propia magia (descrita más adelante), o poniendo objetos mágicos en contacto con objetos cercanos a lo Divino, pero estas son excepciones. La hechicería en general es considerada, por los hechiceros de Soqotra, como la creación de un proceso de autoperpetuación natural, como la siembra de una semilla. La Perpetuo se trata como la duración Anual a efectos de calcular las magnitudes de los efectos, pero no necesariamente requiere que el hechizo sea lanzado como un Ritual."
+    },
+    {
+     "p": "Regeneración: Esta Duración, que es equivalente a Diámetro, permite que la magia permanezca en un objeto, permitiéndole sanar para que sea restaurado al amanecer. Los hechizos iniciados después de la medianoche completan su curación al segundo amanecer. Cada hechizo de Regeneración se lanza con la iluminación de un incensario. El incensario debe arder durante todo ese tiempo hasta la salida del sol, o la restauración será parcial en proporción al tiempo de quemado del incensario y al tiempo de salida del sol."
+    },
+    {
+     "p": "Aroma: Este Alcance afecta a todas las personas que pueden oler el incienso que fue encendido por el lanzador durante la recitación de este hechizo. Se trata como una alternativa a Voz. La Magia Hermética ya tiene un Objetivo Olfato, aunque su uso es raro comparado con la práctica de Soqotra."
+    },
+    {
+     "c": "Una nota sobre la magia ritual"
+    },
+    {
+     "p": "La Magia Soqotrana usualmente tiene un elemento ritual, como se describe en Fuentes de Poder, a continuación. Sin embargo, los hechiceros de Soqotra no dividen su magia en efectos Formulaicos y Rituales. Los hechiceros poderosos pueden producir un efecto con una ceremonia de incienso momentánea mientras que sus compañeros de tribu menos hábiles deben alimentar con una ceremonia de incienso completa la consecución del mismo efecto."
+    },
+    {
+     "p": "Hay, sin embargo, algunos efectos potentes que sólo se pueden producir con ceremonias de incienso completo. Este tipo especial de magia rara vez se realiza, y se confía sólo a los miembros más antiguos de cada tradición. Muchos hechiceros de Soqotra no se dan cuenta de que el ritual completo es obligatorio, más que un reflejo de su nivel de habilidad. Este vacío en el conocimiento ocurre porque muchos de los rituales menores realizados por la Magia Hermética, por ejemplo los relacionados con la sanación y la protección, no son utilizados por los hechiceros de Soqotra."
+    },
+    {
+     "p": "En general, los hechizos requieren un ritual de incienso completo si tienen un Factor de Dificultad de 30 o más. La Duración Perpetua, por sí misma, no requiere un ritual de incienso completo, pero sí eleva el nivel de efecto subyacente tanto que a menudo se requiere uno."
+    },
+    {
+     "c": "Grimorio Aloe"
+    },
+    {
+     "p": "Cada hechizo dado en las secciones del Grimorio de este capítulo tiene una equivalencia hermética en las breves notas de diseño que siguen a su descripción. Estas equivalencias se usan para calcular tiradas de dados cuando los personajes de la herencia de Soqotra chocan con los personajes herméticos, pero no son guía válida en la creación de hechizos herméticos que imitan el funcionamiento de la Magia Soqotrana."
+    },
+    {
+     "p": "Algunos efectos soqotranos no pueden ser reproducidos por la Magia Hermética, pero tienen notas de equivalencia que permiten a los jugadores calcular la Resistencia mágica y la Penetración si sus personajes se ven afectados por los efectos soqotranos. Por ejemplo, La nueva forja de espadas no es precisamente duplicable por la Magia Hermética, pero un hechizo Hermético con efecto similar sería Rego Terram. El hechizo tiene una equivalencia hermética de CrTe 40, sin embargo, porque eso es lo que, en términos herméticos, la Magia Soqotrana está haciendo realmente y la cantidad de fuerza mística que está usando."
+    },
+    {
+     "p": "Otros efectos soqotranos pueden ser reproducidos herméticamente, pero a un nivel de potencia diferente. Por ejemplo, Reparar las herramientas del arte hechicero es un hechizo de Aloe de Nivel 21, con una equivalencia hermética de CrAn(HeTe) 35. Un Mago Hermético que intentara hacer un hechizo que hiciera lo mismo necesitaría, sin embargo, un hechizo 15 niveles más alto que éste, porque la Magia Hermética no tiene un Objetivo de Incienso; en su lugar se requeriría Individuo (+5 niveles) y los hechizos herméticos necesitarían requisitos (+5 por requisito para un total de 10 niveles)."
+    },
+    {
+     "p": "Hay que tener en cuenta que las equivalencias herméticas utilizan niveles, no magnitudes. Traducen los hechizos soqotranos a términos herméticos, y la Magia Soqotrana no cambia de escala en la forma en que lo hace Magia Hermética en por nivel 5."
+    },
+    {
+     "p": "Cierre de laceraciones de la piel Aloe 9 A: Toque, D: Regeneración, O: Individuo Este hechizo se usa para reparar el daño superficial de las armas cortantes o punzantes. También es adecuado para reparar lesiones de muchos accidentes de trabajo que involucran pinchazos accidentales con objetos punzantes. No cura las heridas, pero hace que toda la lesión sea estable para que el personaje pueda continuar trabajando sin la amenaza de que la herida empeore. Existen hechizos similares para curar lesiones por moratones y aplastamiento, lesiones por fuego y envenenamiento."
+    },
+    {
+     "p": "Magia Aloe Nivel 9 (Base 6 +3 Toque) /CrCo 15 (Base 10 +5 Toque)"
+    },
+    {
+     "p": "Regeneración del dedo perdido Aloe 9 A: Toque, D: Regeneración, O: Individuo Este hechizo se usa como recompensa por un buen servicio. Los personajes a menudo pierden los dedos debido a lesiones en el trabajo o en la guerra. Este hechizo hace que vuelvan a crecer en un período de hasta dos días. El proceso es doloroso, así que los soqotranos mastican qat -una hierba importada de África- para aliviar el dolor."
+    },
+    {
+     "p": "Magia Aloe Nivel 9 (Base 6 +3 Toque) /CrCo 15 (Base 10 +5 Toque)"
+    },
+    {
+     "p": "Restauración del guerrero herido Aloe 18 A: Toque, D: Regeneración, O: Individuo Este hechizo cura completamente las heridas de un personaje, pero el proceso es doloroso en proporción a las heridas que el personaje ha sufrido. En muchos casos es más bondadoso dejar al personaje inconsciente antes de lanzar el hechizo, pero los métodos mundanos de distracción, como el alcohol y los golpes en la cabeza, se curan al principio del proceso."
+    },
+    {
+     "p": "Magia Aloe Nivel 18 (Base 15 +3 Toque) / CrCo 30 (Base 25 +5 Toque)"
+    },
+    {
+     "p": "Reparar las herramientas del arte hechicero Aloe 21 A: Toque, D: Regeneración, O: Incienso Versiones de este hechizo se utilizan para reparar herramientas hechiceras dañadas. Esto incluye los cuchillos e incensarios de los hechiceros de la isla."
+    },
+    {
+     "p": "Magia Aloe Nivel 21 (Base 21 -3 Incienso +3 Toque) / CrAn(HeTe) 35 (Base 35 -5 Incienso +5 Toque)"
+    },
+    {
+     "p": "Idoneidad para el entierro Aloe 21 A: Toque, D: Regeneración, O: Individuo Este hechizo permite a los hechiceros de Aloe obligar a un cadáver dañado a repararse a sí mismo, de modo que pueda ser enterrado públicamente por sus familiares. Incluso la más pequeña parte de la persona desaparecida puede ser usada para cultivar un cadáver adecuado, aunque esa parte debe ser colocada en suficiente agua, carne y hueso para poder formar un cadáver. Este hechizo también funciona perfectamente para los personajes que quieren fingir sus propias muertes, o proporcionar comida para los jinniyahs caníbales. Incluso los peces pueden ser usados para hacer cadáveres humanos de esta manera, porque los humanos, desde una perspectiva local, están hechos de carne."
+    },
+    {
+     "p": "Hechizos similares a este pueden ser usados para reconstruir los cadáveres de los animales antes de que sean devueltos a la vida con magia de Aloe de alto nivel. También se pueden utilizar para transformar un tipo de carne en otro, o para \"refrescarla\". Por ejemplo, el cadáver podrido de un camello puede ser utilizado para alimentar un trozo de lana hasta que se convierta en el cadáver fresco de un cordero."
+    },
+    {
+     "caja": "Guías de magia Aloe",
+     "p": [
+      "La magia del aloe restaura las cosas, incluso las que han sido seriamente dañadas por la magia o las fuerzas naturales. Puede prestar un atributo biológico a los objetos dañados, para que vuelvan a crecer sus partes perdidas. La siguiente tabla asume que el Alcance base es Personal, y el Objetivo base es Individuo. La Duración base es Regeneración. Hay que tener en cuenta que ningún efecto de Aloe está diseñado específicamente para la persona sobre la que se ha proyectado, por lo que se aplican las reglas de Informidad.",
+      "General: Disipa un efecto mágico actualmente activo del estilo de Aloe que sea de un nivel más bajo que este hechizo, u otro efecto sobrenatural que la escuela de Aloe podría imitar a un nivel más bajo que este hechizo.",
+      "Factor de Dificultad 6: Los seres vivos dejan de degradarse y reparan los daños superficiales. Para los humanos, esto incluye cicatrices, abrasiones menores, quemaduras, la pérdida de dientes o uñas, o una enfermedad leve como un resfriado.",
+      "Factor de Dificultad 9: Lo biológico, pero muerto, deja de degradarse y repara daños superficiales. Los personajes requieren un hechizo diferente para cada sustancia, por lo que un mago puede tener hechizos separados para la marroquinería y la madera, por ejemplo.",
+      "Factor de Dificultad 12: Las cosas no biológicas dejan de degradarse y reparan el daño superficial. Los personajes requieren un hechizo diferente para cada sustancia, por lo que un mago puede tener hechizos separados para cerámica y metal, por ejemplo. Algunos hechizos están diseñados para tipos de objetos individuales, que se componen de múltiples sustancias. Por ejemplo, es posible tener un hechizo que sólo repara monturas o barriles.",
+      "Factor de Dificultad 15: Los seres vivos regeneran las partes perdidas. Esto hace que el sujeto del hechizo esté vorazmente hambriento. El proceso de regeneración nerviosa también es muy doloroso. Las heridas se tratan con este tipo de hechizos, al igual que los efectos de las enfermedades.",
+      "Factor de Dificultad 18: Lo biológico, pero muerto, regenera las partes perdidas. El objeto debe colocarse junto a otro objeto hecho de la misma sustancia, del cual absorbe gradualmente material durante el proceso. Los personajes requieren un hechizo diferente para cada sustancia o para cada tipo de objeto.",
+      "Factor de Dificultad 21: Las cosas no biológicas regeneran sus partes perdidas. El objeto debe colocarse junto a otro objeto hecho de la misma sustancia, del cual absorbe gradualmente material durante el proceso. Los personajes requieren un hechizo diferente para cada sustancia o para cada tipo de objeto. Los objetos que contienen sustancias biológicas y no biológicas se reparan con este nivel de hechizo.",
+      "Factor de Dificultad 24: Los productos vegetales o animales muertos pueden ser devueltos a la vida como animales o plantas completos, no mágicos. Se requiere un hechizo separado para los objetivos de animales y plantas. Estos hechizos requieren 1 peón de vis por cada 3 niveles de efecto, pero no tardan más tiempo en ser lanzados que otros hechizos de Aloe. La Magia Soqotrana no puede resucitar a los humanos muertos a la vida o a la nomuerte.",
+      "Factor de Dificultad 27:* Un defecto menor que el personaje ha ganado puede ser eliminado. Se requiere un hechizo separado para cada defecto. Los defectos basados en la pérdida de partes del cuerpo pueden ser sanados por hechizos de nivel inferior.",
+      "Factor de Dificultad 30:* Una virtud menor que el personaje ha perdido puede ser restaurada. Se requiere un hechizo separado para cada virtud.",
+      "Factor de Dificultad 33:* Un defecto mayor que el personaje ha ganado puede ser eliminado. Se requiere un hechizo separado para cada defecto. Los defectos basados en la pérdida de partes del cuerpo pueden ser sanados por hechizos de nivel inferior.",
+      "Factor de Dificultad 36:* Una virtud mayor que el personaje ha perdido puede ser restaurada. Se requiere un hechizo separado para cada virtud.",
+      "* Hay que tener en cuenta que la magia Aloe no funciona en muchas virtudes y defectos, y las compañías deben considerar la conveniencia de cada hechizo. El estatus social, por ejemplo, no puede ser alterado usando estos hechizos. Del mismo modo, los personajes marcados por otros reinos, por la informidad, por una enseñanza inadecuada como aprendiz, o por la edad, es poco probable que encuentren alivio a través de estos hechizos."
+     ]
+    },
+    {
+     "p": "Magia Aloe Nivel 21 (Base 18, +3 Toque) / Cr(Mu)Co(An) 35 (Base 30 +5 Toque)"
+    },
+    {
+     "p": "La nueva forja de espadas Aloe 24 A: Toque, D: Regeneración, O: Individuo Este hechizo permite a un personaje crear armas útiles a partir de trozos de metal y madera oxidados y aleatorios, siempre y cuando ya tenga una espada excelente. El mago separa las piezas de la espada, y lanza este hechizo sobre cada una de ellas, teniendo cuidado de asegurarse de que cada pieza tenga suficiente metal para reconstruirse, y de que las espadas que crecen no estén tan cerca unas de otras que simplemente se fusionen."
+    },
+    {
+     "p": "Magia Aloe Nivel 24 (Base 21, +3 Toque) / CrTe 40 (Base 35 +5 Toque)"
+    },
+    {
+     "p": "Reparación del barco Aloe 30 A: Toque, D: Regeneración, O: Individuo Este hechizo permite que el personaje repare el casco o los mástiles de un barco colocando materia vegetal en su cubierta, y luego esperando a que la embarcación se cure por sí misma. A pesar de su nombre, funciona perfectamente en cualquier estructura de madera, por lo que los techos de las casas y fortificaciones menores también pueden ser reparados de esta manera."
+    },
+    {
+     "p": "Magia Aloe Nivel 30 (Base 18, +3 Toque, +9 Estructura) / CrHe 50 (Base 30 +5 Toque, +15 Estructura)"
+    },
+    {
+     "p": "Regreso del vigor Aloe 30 A: Toque, D: Regeneración, O: Individuo Este hechizo elimina el defecto de Impotencia. La impotencia es uno de los efectos complementarios del qat masticable, una actividad popular entre los mercaderes del Soqotra."
+    },
+    {
+     "p": "Magia Aloe Nivel 30, (Base nivel 27, +3 Toque) / CrCo 50 (Base 45 +5 Toque)"
+    },
+    {
+     "c": "Grimorio Cinabrio"
+    },
+    {
+     "p": "Como se indica en el Grimorio de Aloe, arriba, los niveles herméticos dados en las notas de diseño de cada uno de estos hechizos son para usar con la resistencia de la Magia Hermética y contrahechizos. No debe interpretarse como una indicación de que los magos herméticos podría producir los mismos efectos en los niveles indicados."
+    },
+    {
+     "p": "La continuidad de la buena fortuna Cinabrio 9 A: Toque, D: Incensario, O: Individuo Este hechizo permite a un jugador usar la tirada que su personaje hace directamente después de que el hechizo es lanzado en asaltos futuros, hasta que la duración del hechizo expire. El jugador puede elegir no continuar usando la tirada, lo que hace que el hechizo termine. Por ejemplo, un personaje desea escalar uno de los acantilados de las montañas para explorar un complejo de cuevas que se dice que fue utilizado como refugio por los sacerdotes egipcios en el pasado lejano de la isla. Un hechicero amistoso con el personaje lanza este hechizo, y el personaje inmediatamente intenta escalar una pared cercana. El jugador saca un 8 en su habilidad de Atletismo. Mientras el hechizo permanezca en su lugar, el jugador puede, en lugar de tirar Atletismo, simplemente actuar como si hubiera tirado un 8. Si el jugador hubiera tirado un número más bajo, podría elegir ignorarlo y tirar como de costumbre cuando vuelva a subir. Esto causaría que el hechizo terminara."
+    },
+    {
+     "caja": "Siembra",
+     "p": [
+      "Hechizos como La nueva forja de espadas demuestran un truco que los magos Aloe usan llamado \"siembra\". La siembra es la duplicación de objetos mediante la separación de una pequeña porción de un objeto completo, y luego el uso de magia Aloe para que esta porción vuelva a crecer hasta la integridad. Esta fracción se llama \"semilla\", de ahí el nombre de la técnica. Los magos Aloe, y aquellos que trafican con ellos, valoran las semillas útiles.",
+      "Los magos Aloe utilizan este truco para todo tipo de cosas. Por ejemplo, un mago Aloe con un hechizo similar diseñado para la piedra puede construir una pared para su nueva casa y luego derribar la pared. Usando magia, el hechicero entonces vuelve a hacer crecer la pared de un solo bloque y un montículo de grava. Esto deja al hechicero con suficientes piedras labradas para construir la siguiente pared, y repetir el proceso; esto le permite al mago crear estructuras grandes con poco material manufacturado. La siembra tiene limitaciones significativas:",
+      "• La copia es exacta. No se puede variar con Precisión.",
+      "• Una semilla sólo permanece activa mientras mantiene una conexión arcana con el objeto original.",
+      "• Una semilla copia el material, pero no la naturaleza mágica del objeto.",
+      "• El hechicero necesita suficiente material para nutrir la semilla del objeto que se está creando. Duplicar monedas de oro, por ejemplo, es imposible a menos que los personajes tengan suficiente oro para alimentar sus monedas hasta el tamaño final.",
+      "• Los duplicados cultivados a partir de semillas nunca están vivos, pero pueden parecer recién muertos. Se pueden usar hechizos adicionales para dar vida a estos animales y plantas. Hay que tener en cuenta que esto no funciona en los espíritus, que simplemente parecen ser animales. Tampoco funciona en humanos."
+     ]
+    },
+    {
+     "caja": "Magia Cinabrio y el envejecimiento",
+     "p": [
+      "Los personajes expertos en la magia Cinabrio envejecen más lentamente que los humanos mundanos. Este poder no se acumula con los efectos similares que ofrecen otras tradiciones de la magia. Un personaje que hace una tirada de Envejecimiento puede reclamar un modificador de Ritual de Longevidad igual a la mitad de la puntuación del personaje en magia Cinabrio. Tan pronto como el personaje lo hace por primera vez, gana un Punto de Informidad y pierde la capacidad de tener hijos. El personaje gana entonces un Punto de Informidad cada año, como lo hacen los magos con los Rituales de Longevidad Herméticos, porque su vida está siendo, en parte, sostenida con energía mística.",
+      "Muchos de los hechiceros de Soqotra logran entender la magia Cinabrio a principios de sus treinta años, para evitar el envejecimiento durante unas cuantas décadas. Pero eventualmente la mayoría de los hechiceros de Soqotra llegan a un punto en el que sienten que el estudio adicional de Magia Cinabrio no vale la pena.",
+      "Hay varias razones por las que esto ocurre. La magia Cinabrio es mucho más débil que la Magia Hermética de Creo Corpus, por lo que cada estación de estudio adicional para ganar longevidad es menos rentable de lo que sería para un mago hermético. Un estudio adicional también involucra hacer una sucesión de diligencias para distraer a los viejos geckos gigantes de Soqotra. Estos seres pueden proporcionar instrucción superior en la magia Cinabrio, pero tienen una naturaleza tan displicente que los magos sospechan correctamente que muchas de estas tareas son inútiles y se realizan simplemente por diversión de los lagartos. Luego está la informidad y el hecho de que muchos de los hechiceros de Soqotra son cristianos y no le temen a la muerte."
+     ]
+    },
+    {
+     "p": "Magia Cinabrio Nivel 9 (Base 3 +3 Toque +3 Incensario) / ReVi(CoMe) 15 (Base 5 +5 Toque +5 Incensario)"
+    },
+    {
+     "p": "El Mantenimiento de la Valentía Cinabrio 9 A: Toque, D: Incensario, O: Individuo El objetivo hace una tirada de Valiente, entonces se lanza este hechizo. Esto permite que el personaje utilice esa tirada en lugar de cualquier otra tirada de Valiente hasta que el hechizo expire. Si la tirada de Valiente fue mala, el jugador puede ignorarla y tirar en la siguiente tirada, pero esto termina el hechizo. Es común que este hechizo sea lanzado después de un discurso conmovedor, para forzar la tirada de Valiente."
+    },
+    {
+     "p": "Magia Cinabrio Nivel 9 (Base 3 +3 Toque +3 Incensario) / ReMe15 (ReMe 5 +5 Toque +5 Incensario)"
+    },
+    {
+     "p": "La continuidad de la mala fortuna Cinabrio 15 A: Visual, D: Incensario, O: Individuo Este hechizo hace que el personaje continúe sufriendo un modificador negativo en una tirada de dados, incluso si se elimina la causa de ese modificador. Por ejemplo, un hechicero quiere ser capaz de pasar por delante de un centinela más tarde durante el día. Espera hasta la niebla de la mañana, y lanza este hechizo sobre el centinela. El centinela tiene un modificador de -3 en las tiradas de Atención, como si hubiera niebla sin importar el tiempo actual, hasta que el hechizo termine. El hechizo termina si el centinela deja de mirar, por ejemplo para comer su almuerzo, porque sólo afecta a las actividades continuas."
+    },
+    {
+     "p": "Magia Cinabrio Nivel 15 (Base 3 +9 Visual +3 Incensario) / ReVi (CoMe) 25 (Base 5 +15 Visual +5 Incensario)"
+    },
+    {
+     "p": "Conservación de la cosecha Cinabrio 9 A: Toque, D: Anillo, O: Círculo Este hechizo evita que toda la comida dentro de un círculo sea atacada por roedores. Esto lo hace dando al grano una puntuación de 3 en el Aguante contra los ataques de roedores. Esto significa que de vez en cuando, con una suerte increíble, el ratón podrá robar un bocado de grano."
+    },
+    {
+     "p": "Magia Cinabrio Level 9 (Base 0 +3 Toque, +6 Anillo, +0 Círculo) / ReAn 15 (Base 0, +5 Anillo +10 Toque)"
+    },
+    {
+     "p": "Seguridad en el nido en llamas Cinabrio 12 A: Personal, D: Solar, O: Individuo Este hechizo aumenta la resistencia del hechicero a las lesiones por fuego, al aumentar el Aguante del personaje contra las fuentes de calor en +9. Es particularmente útil en el combate a bordo de los barcos."
+    },
+    {
+     "p": "Magia Cinabrio Level 12 (Base 6, +6 Solar) / MuCo 20 (Base 10, +10 Solar)"
+    },
+    {
+     "p": "Duelo naval injusto Cinabrio 21 A: Toque, D: Incensario, O: Grupo Este hechizo, utilizado para la defensa de la isla y para ayudar a la piratería, hace que la tripulación de un barco sea casi inmune a las flechas (Aguante +12). Esto permite que una tripulación amistosa ataque con éxito a un buque de guerra enemigo, permaneciendo en el alcance de los arcos y golpeando a la tripulación rival cuando intentan manejar en su barco. El Mar Rojo es notoriamente difícil de navegar, por lo que con la paciencia suficiente y la eliminación constante de cualquiera que intente desviar su barco de los obstáculos, el barco enemigo puede ser dirigido contra las rocas. Como alternativa, después de que este hechizo ha sido usado para debilitar a la víctima, el barco rival puede ser abordado e incautado."
+    },
+    {
+     "caja": "Guías de magia Cinabrio",
+     "p": [
+      "El árbol de cinabrio tiene magia que preserva cosas, como la salud y la suerte. Los efectos de los hechizos de esta tribu duran mucho tiempo, y sus usuarios más hábiles viven hasta edades tremendas. Hay relativamente pocos magos jóvenes expertos en magia Cinabrio, pero la mayoría de los magos mayores de las otras tres tribus aprenden por lo menos un poco, para extender la duración de sus años.",
+      "La magia Cinabrio es eficaz en cuatro aspectos principales. Permite a los personajes preservar sus cuerpos resistiendo el daño y la carencia. Permite a los personajes mantener tiradas útiles de los rasgos de personalidad a lo largo de mucho tiempo. La habilidad en magia Cinabrio actúa como un retardante de la edad. La magia Cinabrio también permite a los personajes mantener la buena o mal fortuna.",
+      "Mecánicamente, esto significa que un jugador puede tirar un dado de estrés al comienzo del hechizo, y luego elegir usar ese número tirado, en lugar de volver a tirar, en todos las tiradas adecuadas hasta que el hechizo expire. Del mismo modo, un personaje puede forzar a un enemigo a seguir usando una sola tirada de Habilidad desfavorable, en lugar de volver a lanzar en todos las tiradas apropiadas, mientras dure el hechizo. El uso de un punto de confianza, si es para aumentar la tirada, afecta sólo al primer uso de la tirada. La preservación de los chequeos de habilidad no puede ser usada para hechizos o tiradas que resuman un largo período de trabajo.",
+      "El Alcance base para estos hechizos es Personal, la Duración base es Momentánea, y el Objetivo Base es Individuo.",
+      "General: Disipa un efecto mágico actualmente activo del estilo Cinabrio que sea de un nivel más bajo que este hechizo, u otro efecto sobrenatural que la escuela Cinabrio podría imitar a un nivel más bajo que este hechizo.",
+      "Factor de Dificultad 0: Añade +3 a las tiradas de Aguante contra un solo material no más amplio que una Forma Hermética, o a una tirada de carencia (ArM5, página 265), o a una tirada para resistir el daño por enfermedad o veneno (ArM5, página 265). Añade +3 a todas las tiradas para mantener una pasión o emoción actualmente activa.",
+      "Factor de Dificultad 3: Añade +6 a las tiradas de Aguante contra un solo material que no sea más amplio que una Forma Hermética, o a una tirada para resistir el daño de una enfermedad o veneno. Un hechizo lanzado con éxito contra este Factor de Dificultad obliga a un objetivo a mantener una buena o mala suerte, llevando una tirada o modificador de tirada a futuros asaltos de una actividad continua.",
+      "Factor de Dificultad 6: Añade +9 a las tiras de Aguante contra un solo material que no sea más amplio que una Forma Hermética, o a una tirada de carencia, o a una tirada para resistir el daño de una enfermedad o veneno.",
+      "Factor de Dificultad 9: Añade +12 a las tiradas de Aguante contra un solo material no más amplio que una Forma Hermética, o a una tirada de carencia, o a una tirada para resistir el daño de una enfermedad o veneno.",
+      "Factor de Dificultad 12: Inmunidad a un solo material no más amplio que una Forma Hermética.",
+      "Factor de Dificultad 15: Inmunidad a un veneno o enfermedad en particular.",
+      "Factor de Dificultad 18: Inmunidad a la carencia de agua.",
+      "Factor de Dificultad 21: Inmunidad a la carencia de alimentos.",
+      "Factor de Dificultad 24: Inmunidad a la carencia de aire."
+     ]
+    },
+    {
+     "p": "Magia Cinabrio Nivel 21 (Base 9, +3 Toque, +6 Grupo, +3 Incensario) / MuCo 35 (Base 15 +5 Toque +10 Grupo)"
+    },
+    {
+     "c": "Grimorio Mirra"
+    },
+    {
+     "p": "Como se indica en el Grimorio de Aloe, más arriba, los niveles herméticos dados en las notas de diseño de cada uno de estos hechizos son para usar con la Resistencia de Magia Hermética y contrahechizos. No debe interpretarse como una indicación de que los magos herméticos puedan producir los mismos efectos en los niveles indicados."
+    },
+    {
+     "p": "La vista del héroe antiguo Mirra 6 A: Personal, D: Diámetro, O: Individuo Este hechizo otorga la virtud Vista aguda, que concede +3 en las tiradas que involucran la vista. Esta es una faceta de la habilidad de Atención."
+    },
+    {
+     "p": "Magia Mirra Nivel 6 (Base 3, +3 Diámetro) / MuCo 10 (Base 5 +5 Diámetro)"
+    },
+    {
+     "p": "Enormidad del héroe antiguo Mirra 9 A: Toque, D: Incensario, O: Individuo Este hechizo otorga la virtud Grande, y ajusta las niveles de herida del personaje a la medida."
+    },
+    {
+     "p": "Magia Mirra Nivel 9 (Base 3, +3 Toque, +3 Incensario) / MuCo 15 (Base 5 +5 Toque +5 Incensario)"
+    },
+    {
+     "p": "El movimiento del espíritu Mirra 12 A: Toque, D: Solar, O: Individuo Este hechizo otorga la virtud de Poder feérico menor, y el Poder feérico Vuelo (como se describe en Realms of Power: Faerie, páginas 54 y 62)."
+    },
+    {
+     "p": "Magia Mirra 12 (Base 3 +3 Toque, +6 Solar) / MuCo(Vi) 20 (Base 5 +5 Toque +10 Solar)"
+    },
+    {
+     "c": "Grimorio Olibanum"
+    },
+    {
+     "p": "Como se indica en el Grimorio Aloe, más arriba, los niveles herméticos dados en las notas de diseño de cada uno de estos hechizos son para usar con la Resistencia de la Magia Hermética y contrahechizos. No debe interpretarse como una indicación de que los magos herméticos podría producir los mismos efectos en los niveles nominados."
+    },
+    {
+     "p": "Cuchillo de cosecha Olibanum 3 A: Toque, D: Concentración, O: Incienso Este hechizo controla el cuchillo de cosecha utilizado por el mago Olibanum, permitiéndole levitar y realizar tareas sencillas. Se puede usar para atacar a un enemigo, pero esto requiere una tirada de Ataque usando Precisión en lugar de las Habilidades de combate del personaje. Este es generalmente el primer hechizo que se enseña a los jóvenes magos Olibanum, ya que les ayuda a practicar Precisión y Concentración. Los hechiceros más viejos a menudo tienen versiones más complicadas de este hechizo, u otros hechizos que afectan a sus cuchillos, para aprovechar la relativa facilidad de los hechizos dirigidos al equipo de recolección de olibanum."
+    },
+    {
+     "p": "Magia Olibanum 3 (Base 0, Toque +3, Concentración +3, Incienso -3) / ReTe(An) 5 (Base 0, +5 Toque, +5 Concentración -5 Incienso)"
+    },
+    {
+     "p": "Robo de esencias Olibanum 6 A: Visual, D: Momentáneo, O: Incienso Este hechizo intenta robar el incienso de un oponente. Este hechizo se usa para agarrar y lanzar las esencias que un mago rival está usando para lanzar sus hechizos. Es ineficaz si las esencias están firmemente sostenidas o encerradas en algo que está asegurado, como una bolsa, por lo que su uso práctico es raro. Sin embargo, es conocido por prácticamente todos los hechiceros Olibanum, y se deleitan con el éxito de su uso. Un hechizo del mismo nivel, Despojar al Adversario del Don de Prometeo, se utiliza para derribar incensarios, que a menudo los extingue."
+    },
+    {
+     "p": "Magia Olibanum 6 (Base 0, Visual +9, -3 Incienso)/ReVi 10 Cuchillo volador Olibanum 12 A: Toque, D: Perpetuo, O: Incienso Uno de los más populares de los hechizos usados en los cuchillos de cosecha es este: permite que el cuchillo vuele mientras lleva un peso tremendo. No es particularmente cómodo ni digno para un hechicero volar de esta manera, pero es mucho más fácil que los hechizos que se dirigen el propio cuerpo del mago. Un personaje que vuele de esta manera por más de cinco minutos debe hacer una tirada de Fuerza contra un Factor de Dificultad de 3. Si el personaje falla, debe aterrizar en el siguiente asalto o perder su agarre y caer. Se hace una nueva tirada cada minuto, y el Factor de Dificultad aumenta en 1 por cada tirada añadida."
+    },
+    {
+     "p": "Magia Olibanum 12 (Base 0, +3 Toque, +12 Perpetuo, -3 Incienso) / ReTe(An) 20 (Base 0, +5 Toque +20 Perpetuo -5 Incienso)"
+    },
+    {
+     "p": "Lluvia de rocas Olibanum 12 A: Voz, D: Momentáneo, O: Grupo Este es un hechizo ofensivo simple que funciona lanzando grava y piedras pequeñas a un objetivo designado. Es un hechizo ofensivo común usado por los hechiceros en duelos porque el material para él es ubicuo, pero esto significa que la mayoría de las otras tribus saben que pueden esperar este efecto. A su vez, esto significa que los hechiceros Olibanum pueden optar por no utilizarlo, porque asumen que existen contramedidas. En cambio, pueden reservarlo para animales salvajes y personas no mágicas. Con guijarros suaves y naturales, este hechizo causa +10 de daño; pero los clavos, normalmente llevados por un mago que planea lanzar este hechizo, pueden causar +15 de daño."
+    },
+    {
+     "p": "Magia Olibanum 12 (Base 0, +6 Voz, +6 Grupo) / ReTe 20 (Base 0, +10 Voz, +10 Grupo)"
+    },
+    {
+     "p": "Comandar a los ciempiés Olibanum 24 A: Toque, D: Perpetuo, O: Grupo Los ciempiés de Soqotra son venenosos y miden alrededor de un pie de largo. Este hechizo comanda un nido de ellos, a perpetuidad, incluso si esas órdenes resultan en la muerte de los ciempiés. La gente de la isla, que es consciente de la naturaleza venenosa de los ciempiés, debe hacer una tirada de valiente contra un Factor de Dificultad de 6 para enfrentarse a un nido de ellos. Los hechiceros Olibanum a menudo tienen nidos de alimañas cerca de sus cuevas, a las que se les ordena permanecer en su lugar y atacar a los intrusos. Las arañas y las ratas también son opciones frecuentes. Las alimañas también son particularmente útiles para sabotear las cosechas y dañar las posesiones personales de enemigos."
+    },
+    {
+     "p": "Magia Olibanum 24 (Base 3, +3 Toque, +12 Perpetuo, Grupo +6) / ReAn40 (Base 5, +5 Toque +20 Perpetuo +10 Grupo)"
+    },
+    {
+     "p": "Marca de la justicia Olibanum 33 A: Toque, D: Perpetuo, O: Individuo Este hechizo es el más famoso lanzado por los magos olibanum; sus efectos son conocidos por prácticamente todos los piratas en el Mar Rojo. Cuando esta marca está en una parte de un barco, no saldrá de puerto sin importar el viento o la marea. Los hechiceros de Soqotra lo utilizan para impedir la fuga de los piratas que han perjudicado a la población local. Dibujar una marca con tinte de cinabrio en el casco del barco no es realmente una parte necesaria del hechizo, es un buen teatro y tiene un efecto psicológico en los alborotadores."
+    },
+    {
+     "p": "La Marca de justicia se usa muy raramente, porque es un hechizo difícil. Dicho esto, hay un segundo hechizo, llamado la Marca menor, que tiene una duración de Incensario y tiene un Factor de Dificultad de 21. La ceremonia pública de marcar el barco es visualmente indistinguible entre hechizos, porque es puro teatro en ambos casos, en lugar de un requisito del hechizo."
+    },
+    {
+     "p": "Magia Olibanum nivel 33 (Base 18, +3 Toque, +12 Perpetuo) / ReHe 55 (Base 30, +5 Toque +20 Perpetuo)"
+    },
+    {
+     "p": "Control del viento Olibanum 33 A: Visual, D: Incensario, O: Individuo Este hechizo permite a los magos olibanum ordenar al viento que atraiga un barco a cualquier lugar particular de la costa de la isla. Se puede utilizar para evitar la fuga de la isla, pero también se puede utilizar para arrastrar barcos sobre las rocas. Algunos magos hacen esto para permitir a sus aliados mundanos escarbar entre los escombros, lo que muestra una actitud hacia el valor de la vis totalmente ajena a la mentalidad europea, mientras que otros la utilizan para defender la isla de la invasión. Un hechizo similar comanda el agua del mar."
+    },
+    {
+     "caja": "Guías de magia Mirra",
+     "p": [
+      "La Tribu de la Mirra tiene magia que conmemora las cosas. La magia Mirra es capaz de realzar objetos, lugares y personas para que se parezcan más a sus predecesores míticos. La Tribu de la Mirra está ligada a las historias y a la memoria, por lo que son la tribu más fuertemente ligada a los seres feéricos de la isla.",
+      "La magia Mirra concede virtudes, pero no todas las virtudes están disponibles. Las virtudes que requieren un papel particular en la sociedad, que reescriben el pasado del personaje, que se deben a la influencia de lo Divino o lo Infernal, o que proveen inmunidad contra el daño, no pueden ser otorgadas con la magia Mirra. La mayoría de las virtudes herméticas son también inapropiados: el Don Silencioso y la Resistencia mágica son particularmente inapropiados. La magia Mirra sólo puede conceder atributos que estén registrados en el folclore; los jugadores deberían limitar sus efectos a los atributos que se ven comúnmente en los cuentos de hadas europeos.",
+      "El Alcance base para estos hechizos es Personal, la Duración base es Momentánea, y el Objetivo Base es Individuo.",
+      "General: Disipa un efecto mágico actualmente activo del estilo Mirra que sea de un nivel más bajo que este hechizo, u otro efecto sobrenatural que la escuela de Mirra podría imitar a un nivel más bajo que este hechizo.",
+      "Factor de Dificultad 3: Otorga una virtud menor. Una virtud menor debe: estar incluida en un suplemento del Ars Mágica; o conceder una bonificación de +3 en una situación mucho más limitada que una habilidad; o conceder una bonificación de +2 en una habilidad, a través de la virtud Maña en habilidad; o conceder una bonificación de +1 en una situación más amplia que una única habilidad.",
+      "Factor de Dificultad 6: Otorga un defecto menor. De forma similar, un defecto menor debe: conceder un -3 en las tiradas más limitadas que una habilidad; o concede un -2 en las tiradas tan amplias como una habilidad; o concede un -1 en las tiradas más amplias que una habilidad.",
+      "Factor de Dificultad 9: Otorga una virtud mayor Factor de Dificultad 12: Otorga un defecto mayor",
+      "No hay hechizos espontáneos en la hechicería de Soqotra, lo que impide que la magia Mirra tenga la virtud adecuada para cada situación. Las compañías deben vetar las virtudes que no se adapten al estilo de historia que desean jugar, en particular aquellos que son altamente adaptables. Muchas virtudes mágicas y feéricas - como Focus en poder, por ejemplo - permiten a los personajes simular hechizos espontáneos, y no son aceptables para los magos de Soqotra.",
+      "Para compensar parcialmente esto, los magos de Mirra son conscientes, a través de sus aliados espirituales, de qué hechizos están disponibles como favores de otros miembros de su extenso clan. Esto plantea un segundo problema para los jugadores: los hechizos que son muy útiles en situaciones dramáticas pueden adquirir menos estatus social que los poderes más modestos que se pueden usar regularmente. Un mago que tiene un hechizo que crea el Toque curativo menor para el dolor de muelas es mucho más probable que sea buscado que uno que tiene el poder de convertir a enemigos en piedra con su mirada, o aplastarlos con su fuerza masivamente mejorada.",
+      "La magia Mirra no se puede adaptar a las personas, por lo que los efectos constantes que se obtienen de ella otorgan Informidad. La Magia Soqotrana parece ser incapaz de otorgar Resistencia mágica."
+     ]
+    },
+    {
+     "p": "Magia Olibanum 33 (Base 21, +9 Visual, +6 Incensario) / CrAu 55 (Base 35, +15 Visual, +10 Incensario)"
+    },
+    {
+     "caja": "Guías de magia Olibanum",
+     "p": [
+      "La magia Olibanum permite a sus usuarios emitir órdenes mágicas. De los cuatro estilos de magia que se practican en la isla, la magia Olibanum es la más parecida a la de la Magia Hermética. Los especialistas de Rego pueden producir muchos de los efectos producidos por la magia Olibanum. La única Debilidad sustancial de la magia Olibanum comparada con la Magia Hermética de Rego es que Rego permite órdenes que están implícitas, mientras que la magia Olibanum nunca ha aprendido que esto es posible; de hecho, puede que no lo sea para la Magia Soqotrana.",
+      "Los magosa Olibanum deben dar órdenes verbales a los objetivos de sus hechizos. Por ejemplo, el hechizo hermético Desviar la muerte de madera permite al mago evitar que las flechas lo golpeen, mientras dure el hechizo, independientemente de la distancia que recorra. Un mago olibanum sólo podría desviar esos proyectiles dentro del alcance cuando se creara el hechizo, porque sus hechizos son órdenes para objetos particulares. Un hechicero de Soqotra protegiéndose a sí mismo contra las flechas usaría en su lugar la magia Cinabrio para hacer su Aguante contra las flechas tan alto que no podría ser dañado por ellas.",
+      "Hay que tener en cuenta que el objetivo no necesita oír al hechicero, y no necesita hablar Soqotri, para ser obligado a obedecer. Las rocas del fondo de un río responderán a las órdenes Olibanum, siempre y cuando el mago pueda verlas o tenga una conexión arcana con ellas, y pueda enunciar lo que quiere que hagan. Las órdenes deben ser simples.",
+      "La magia Olibanum tiene una segunda limitación, que sus practicantes llaman el límite del objeto o de la acción. Un hechizo de un hechicero Olibanum sólo puede tener una variable: el tipo de objeto afectado, o la acción que el tipo de objeto debe realizar, pero no ambas. Algo en que la Magia Hermética es notablemente más flexible que esto.",
+      "Por ejemplo, es posible que un mago olibanum tenga un hechizo que ordene a un cuchillo seguir órdenes, o un hechizo que haga que cualquier objeto se arroje hacia un objetivo dado. Sin embargo, no puede crear hechizos que le permitan dar cualquier orden a cualquier pequeño objeto de metal, como los magos herméticos pueden hacer con los hechizos de Rego Terram.",
+      "La magia Olibanum no puede afectar a la mente directamente. Un hechicero Olibanum que quiere que una persona salga de su cueva puede ordenarle que se vaya, pero es obvio para la víctima que se le ha quitado el control muscular, al salir por la entrada. La magia Olibanum puede afectar a los fantasmas, espíritus y demonios porque se piensa en ellos como cosas físicas sutiles. La manipulación de las emociones se deja a los hechiceros de Mirra.",
+      "La magia Olibanum tiene algunas ventajas sobre la Magia Hermética. Aunque son leves, fascinan a los investigadores. Los hechiceros Olibanum no requieren, y de hecho no entienden la necesidad de, requisitos a la hora de lanzar hechizos sobre objetos hechos de materiales mixtos. Además, la magia Olibanum no distingue entre materiales, por lo que no es más difícil controlar la arena que las plantas, o incluso las personas.",
+      "Los magos Olibanum suelen trabajar juntos para crear efectos impresionantes. Sin embargo, esto no se logra a través de la magia ritual combinada. En vez de eso, los aliados serpientes de cada mago hacen que se reúnan, ligeramente fuera de la vista del otro, y cada uno lanza un hechizo similar a un objetivo. Estos hechizos tienen un efecto acumulativo en el objetivo; por ejemplo, si varios de estos magos se reúnen para cambiar los vientos y la corriente para detener a un barco que escapa de la isla, entonces la pequeña contribución de cada uno es suficiente para completar la tarea haciendo que el mar esté demasiado embravecido y difícil de navegar.",
+      "El Alcance base para estos hechizos es Personal, la Duración base es Momentánea, y el Objetivo Base es Individuo.",
+      "General: Disipa un efecto mágico actualmente activo del estilo Olibanum que sea de un nivel más bajo que este hechizo, u otro efecto sobrenatural que la escuela Olibanum podría imitar a un nivel más bajo que este hechizo.",
+      "Factor de Dificultad 0: Controla los movimientos de un objeto no vivo más pequeño que una barra de pan.",
+      "Factor de Dificultad 3: Controla los movimientos de un ser vivo más pequeño que una barra de pan.",
+      "Factor de Dificultad 6: Controla el movimiento de un objeto no vivo de tamaño humano.",
+      "Factor de Dificultad 9: Controla el movimiento de un ser vivo de tamaño humano.",
+      "Factor de Dificultad 12: Controla el movimiento de un objeto no vivo del tamaño de una cabaña.",
+      "Factor de Dificultad 15: Controla el movimiento de un ser vivo del tamaño de una cabaña.",
+      "Factor de Dificultad 18: Controla el movimiento de un objeto no vivo del tamaño de un barco.",
+      "Factor de Dificultad 21: Controla el movimiento de una ballena, o cualquier otro ser vivo del tamaño de un barco.",
+      "Factor de Dificultad 24: Controla todas las partes visibles de un objeto de enorme tamaño, como el océano, el cielo o las montañas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-recursos",
+   "n": "Recursos",
+   "pags": "122-126",
+   "pdf": 122,
+   "bloques": [
+    {
+     "h": "Avance"
+    },
+    {
+     "p": "Los hechiceros de Soqotra son entrenados en magia por otros magos, sus aliados espirituales, o por los otros miembros de la tribu espiritual a la que pertenece su aliado. Los hechiceros de Soqotra podrían aprender de libros o vis, pero no lo hacen. Su sociedad ha sido diseñada (por los espíritus) para que no entiendan el potencial de la vis, y no escriban libros mágicos."
+    },
+    {
+     "p": "Las obligaciones sociales que rodean a la enseñanza varían notablemente en cada tribu. Las serpientes olibanum otorgan a los hechiceros los ayudantes más hábiles, y estos actúan como maestros pero también controlan las vidas de estos hechiceros en gran medida. Las garzas de luz, en comparación, sólo designan espíritus de poder medio como ayudantes, así que los magos mayores deben buscar y regatear con pájaros mayores para obtener enseñanza adicional. Un proceso similar de regateo ocurre en la Tribu Cinabrio, mientras que la Tribu Mirra utiliza los lazos de la familia para restringir el desarrollo de sus magos."
+    },
+    {
+     "p": "Los espíritus de mirra evolucionan hacia formas más maduras usando las reglas dadas en los Realms of Power: Faerie, páginas 64 - 65. En la medida en que los seres feéricos sacan parte de la vitalidad y conceptos de rol de su entorno, los seres feéricos de la mirra muestran una mayor variación individual que los espíritus mágicos de las otras tribus. Como la mayoría de los seres feéricos, la jinniyah no puede entrenar a los humanos en habilidades. Esto crea una necesidad de maestros humanos, lo que explica la estructura filial de la Tribu Mirra."
+    },
+    {
+     "p": "Un mago de Soqotra gana experiencia adicional en Habilidades sobrenaturales a través de la práctica o el entrenamiento (como se describe en la página 248 de ArM5). Las Habilidades Sobrenaturales de Soqotra no reducen la Calidad de la Fuente para el entrenamiento en otras Habilidades Sobrenaturales de Soqotra."
+    },
+    {
+     "p": "Un hechicero de Soqotra gana niveles en hechizos cada estación que estudia con un maestro. El número de niveles obtenidos depende de si el profesor es un hechicero o un espíritu, como muestran las siguientes fórmulas:"
+    },
+    {
+     "c": "Niveles ganados bajo la tutela de hechicero en cada estación:"
+    },
+    {
+     "p": "Comunicación del Maestro + Habilidad Mágica + Fuentes de Poder del Maestro* - Factor de Dificultad del hechizo, hasta que los puntos ganados equivalgan a Factor de Dificultad * Las chispas utilizadas están limitadas por la puntuación del profesor en la Habilidad Mágica apropiada."
+    },
+    {
+     "c": "Niveles ganados bajo la enseñanza de un Espíritu Maestro cada estación:"
+    },
+    {
+     "p": "Comunicación + (3 x Habilidad Mágica) + Enseñanza + Aura + Puntos de poder* - Factor de Dificultad del hechizo, hasta que los puntos ganados equivalgan a Factor de Dificultad."
+    },
+    {
+     "p": "* No más que igual a la Habilidad Mágica del estudiante si tiene un aliado; no más del doble de la Habilidad Mágica del estudiante si tiene un ayudante."
+    },
+    {
+     "p": "El método de enseñanza es más rápido para los hechiceros de Soqotra que para los de magos herméticos, pero las consideraciones políticas que rodean el entrenamiento en Soqotra limitan su desarrollo. Los hechizos de alto nivel siempre deben ser enseñados por espíritus antiguos, que buscan favores a cambio. El entrenamiento en hechizos de fuera de la escuela nativa del personaje, se compra de forma similar haciendo favores para un mago o un espíritu de la escuela deseada."
+    },
+    {
+     "p": "Los magos herméticos lanzan hechizos menores espontáneamente, y guardan su estudio para unos cuantos hechizos potentes. En contraste, los hechiceros de Soqotra a menudo tienen muchos hechizos pequeños en su lugar, ya que son más fáciles de obtener entrenamiento en ellos. Como resultado, tratan de encontrar maneras de usar pequeños hechizos en combinaciones versátiles."
+    },
+    {
+     "c": "Informidad"
+    },
+    {
+     "p": "En lugar de sufrir Crepúsculo, los hechiceros de Soqotra se transforman en la forma del árbol correspondiente a su tribu. Esta transformación puede desencadenarse cuando el personaje gana 2 o más Puntos de Informidad en un mismo evento. El aliado del personaje puede transformar al hechicero de nuevo gastando puntos de poder iguales a la Informidad obtenida durante la primavera siguiente. Después de volver a la forma humana, el personaje gana puntos de Experiencia en su Habilidad Mágica relacionada con su tribu igual al número de Puntos de Informidad obtenidos. En la forma de árbol el personaje no es consciente de sí mismo."
+    },
+    {
+     "c": "Tirada para evitar la transformación:"
+    },
+    {
+     "p": "Vitalidad + Habilidad mágica + dado de estrés"
+    },
+    {
+     "p": "Factor de Dificultad: Puntuación de Informidad + número de Puntos de Informidad ganados + modificador de aura + dado de estrés (no pifia)"
+    },
+    {
+     "p": "Estos árboles son mágicos, y después de muchos años de cuidado producen vis. Después de muchos años más desarrollan la capacidad de generar guardianes espirituales. Muchos hechiceros Soqotra creen que estos espíritus guardianes son, de hecho, los mismos hechiceros muertos, devueltos a través de una forma de transmutación espiritual. Parece que algunos de los recuerdos del mago están en el espíritu guardián de su forma de árbol, pero esta es una prueba poco concluyente."
+    },
+    {
+     "h": "Recursos"
+    },
+    {
+     "p": "Los hechiceros de Soqotra son inusuales, desde una perspectiva hermética, ya que su tradición tiene acceso a los recursos completos de un reino. Las islas del archipiélago, aunque son pequeñas y distantes de la Orden, son ricas en productos deseables como incienso y metales, y tienen acceso a enlaces comerciales que se extienden hasta Serica."
+    },
+    {
+     "c": "Aura de Soqotra"
+    },
+    {
+     "p": "Toda la isla principal de Soqotra, y las islas menores que los magos han reclamado como suyas, tienen un aura mágica de 2 en cualquier lugar que no esté influenciado de otra manera. Es decir, la isla está llena de magia, con la excepción de la ciudad y el puerto, que tienen un aura de Dominio. Muchas aldeas y cementerios tienen auras de Dominio, y hay anillos de sitios feéricos alrededor de cada asentamiento humano. Unos pocos sitios infernales se encuentran también en el desierto. Este aura no aumenta de tamaño si los hechiceros reclaman más territorio lejos de la isla. Las fronteras políticas y místicas de Soqotra son idénticas porque los magos eligen no expandir su territorio más allá del área ricamente dotada de magia."
+    },
+    {
+     "c": "Geografía de Soqotra"
+    },
+    {
+     "p": "La isla principal del archipiélago, Soqotra, tiene aproximadamente 80 millas de largo, y alrededor de 20 millas de ancho en gran parte de su longitud. Tiene tres terrenos básicos: llanura, montaña y meseta. Las llanuras costeras discontinuas rodean la isla, pero éstas son más amplias y fértiles en el norte. La mayoría de los soqotranos viven en ellas. Las montañas Haggeher llenan el centro de la isla. Estas son consideradas inhabitables, excepto por hechiceros. El resto de la isla está llena de meseta caliza."
+    },
+    {
+     "p": "La meseta está salpicada de cuevas, y éstas han sido habitadas por la gente más pobre de Soqotra desde los primeros tiempos. Las cuevas también se utilizan como lugares frescos para almacenar productos perecederos. Algunas de las cuevas más grandes, ya sean naturales o ampliadas por el hombre, han pasado de un hechicero a otro durante miles de años, y tienen potentes auras mágicas. Otras cuevas se utilizan como cementerios familiares y están protegidas por los espíritus de los muertos."
+    },
+    {
+     "p": "Las tres islas más pequeñas del archipiélago son bajas. La más grande, Abd Al Kuri, tiene unos pocos cientos de habitantes; la más pequeña, Darsah, carece de habitantes."
+    },
+    {
+     "c": "Población"
+    },
+    {
+     "p": "La población del archipiélago varía, históricamente, de unos 1.000 a unos 40.000 habitantes. Directores de Juego debe variar la población para adaptarse a las historias que desean contar. Una población más grande hace posible una mayor casta de magos gobernantes, pero también proporciona fuerzas navales armadas, para historias que involucran el choque de naciones. Cuando la población de Soqotra aumenta, su déficit de alimentos producidos localmente se hace más severo, lo que tienta a su gente a conquistar las ciudades portuarias vecinas y convertirlas en tributarias. Si un Director de Juego selecciona una Soqotra muy poblada, también podría considerar una presencia más fuerte de Soqotra en los puertos del Mar Rojo."
+    },
+    {
+     "p": "La población de Soqotra se concentra en el lado norte de la isla. La gente que vive aquí es una mezcla de indígenas árabes del sur, árabes, africanos, y algunos pocos de lugares más al este. Hay una sola ciudad, Panara Tamara, aunque un pueblo llamado Shiq (palabra de préstamo del árabe \"zoco\" o mercado) sirve como el principal mercado para los extranjeros, y también es muy concurrido. El interior montañoso de la isla está mucho menos poblado que las comunidades costeras. La población de las tierras altas del interior es anterior a la llegada de los árabes. Los pequeños pueblos dispersos por esta región eligen a sus propios jefes, quienes son aprobados por un representante de los hechiceros."
+    },
+    {
+     "p": "Cuentan con una población permanente de 25.000 habitantes, la cual se incrementa hasta en 1.000 personas durante las épocas de mayor auge del comercio y la piratería. Esto mantiene una población de 80 hechiceros con el Don, la mayoría de los cuales no nacieron en la isla. Antiguos escritores afirmaban que la gente de la isla vivía en comunidad y tenía una casta guerrera para la defensa de la isla, pero esto no es cierto en 1220."
+    },
+    {
+     "p": "El Consejo de Tribus mantiene un grupo especial de sirvientes, llamado la Tribu Dátil. Los miembros de la tribu tienen dos responsabilidades clave. Son enviados como recolectores de información a las ciudades continentales que rodean la isla, y alertan a los isleños si uno de esos estados comienza los preparativos para una campaña militar. También buscan a los niños con el Don, y los transportan a la isla para entrenarlos como hechiceros. Algunos miembros de la Tribu Dátil seleccionan a los niños con el Don simplemente encontrando a aquellos con el aire mágico que causa desconfianza y odio. Otros tienen camaleones de Soqotra que han sido entrenados para ver a la gente de El Don. El nombre de la Tribu Dátil proviene del uso de dátiles terrestres como provisiones de larga duración, fáciles de transportar y de alta energía para aquellos que planean viajar largas distancias en un país duro."
+    },
+    {
+     "p": "La gente de las islas habla Soqotri, una lengua indígena que no se encuentra en ninguna otra parte. Muchos pobladores también hablan árabe, porque es el idioma del comercio con los extranjeros. Los jóvenes hechiceros suelen hablar un pobre Soqotri, ya que son llevados a la isla desde zonas árabeparlantes y están aislados de los hablantes de Soqotri por sus espíritus, que actúan como traductores y mensajeros. Estos espíritus hablan la lengua materna del joven mago para distanciarlo de la población nativa."
+    },
+    {
+     "c": "Industrias"
+    },
+    {
+     "p": "La población de Soqotra vive en una economía agraria. Los habitantes de la costa suelen ser pescadores, y sus excedentes de pescado se secan y se exportan. Soqotra es también famosa como la fuente de cuatro tipos diferentes de conchas de tortuga. Algunos soqotranos también se dedican a la caza de ballenas. Arponean a la ballena con un arpón de hierro, con una cuerda y un flotador atado, para que puedan rastrear a la ballena y recuperar su cuerpo una vez que haya muerto por su herida. Otros se alimentan de los cadáveres de ballenas que se varan regularmente en las playas de Soqotra. La sustancia más valiosa tomada de las ballenas es el ámbar gris (ver el inserto, más adelante). Las ballenas también proveen aceite de cetáceo, carne y marfil."
+    },
+    {
+     "p": "Además de la agricultura de los cuatro grandes árboles, los Soqotranos complementan su pesca con cultivos que incluyen mijo y vegetales. Los dátiles también se cultivan y se exportan en cantidad. Se crían cabras y una raza inusual de vacas en miniatura, que se matan para celebraciones especiales. La isla exporta ghee, que se obtiene a partir del refinado de la mantequilla, que es el principal aceite de cocina de la isla. Antiguos escritores afirmaban que el principal aceite de cocina de la isla se obtenía de la carne de enormes lagartos, aunque no mencionan si estos eran criados o cazados."
+    },
+    {
+     "p": "La isla exporta pocos productos manufacturados, pero tanto el algodón como la cerámica se producen. Muchos otros productos manufacturados son comprados en la isla por piratas, que los intercambian por las exportaciones enumeradas anteriormente, o por metales valiosos o piedras preciosas extraídas en la meseta de la isla."
+    },
+    {
+     "c": "Comercio"
+    },
+    {
+     "p": "Soqotra se encuentra en una antigua ruta comercial, una alternativa a la Ruta de la Seda terrestre. La ruta del Mar Rojo fue apoyada por los romanos como una forma de eliminar a los nativos de Oriente Medio de su comercio con Oriente, para reducir los precios pagados por las especias; la ruta es bien conocida por cualquier estudiante de los clásicos. La mayoría de las especias exportadas de Egipto se encuentran en la ruta del Mar Rojo, en lugar de por la Ruta de la Seda."
+    },
+    {
+     "p": "Soqotra es un refugio perfecto para los piratas. Se encuentra en una valiosa y muy transitada ruta comercial. Es independiente de cualquiera de los estados vecinos y puede repeler las incursiones en sus puertos. Tiene una población y una red de comercio suficiente para comprar el saqueo con beneficios. Los gobernantes cristianos de Soqotra no persiguen a los piratas mientras limiten su depredación a los musulmanes. Los piratas de Soqotra son un azote para los estados vecinos, pero se ven obligados a comportarse mientras están en la isla por la magia de la Tribu Olibanum."
+    },
+    {
+     "p": "Soqotra está aislada del resto del mundo durante el monzón. Los puertos están cerrados de junio a septiembre, aunque todavía hay pesca local."
+    },
+    {
+     "c": "Recursos naturales inusuales"
+    },
+    {
+     "p": "Soqotra tiene algunos animales nativos que son inusuales, y pueden ser comandados por los hechiceros de Soqotra para un efecto útil."
+    },
+    {
+     "p": "Las islas contienen muchas variedades enormes y venenosas de bichos que se encuentran en otros lugares. Las arañas naturales con cuerpos de una mano de ancho, y ciempiés venenosos de 18 pulgadas de largo se encuentran a menudo en las cuevas. Uno de los escorpiones nativos de Soqotra tiene una picadura que no envenena a la víctima, sino que crea una especie de quemadura química en la carne, que se necrosa rápidamente y a menudo es mortal. Las plagas de saltamontes a veces llegan a la isla desde África, devastando los cultivos hacia los que son guiados."
+    },
+    {
+     "p": "Soqotra carece de anfibios nativos, o mamíferos que no sean murciélagos. Los depredadores de la cúspide de las islas son cocodrilos. Las civetas han sido introducidas en la isla y se utilizan para la carne y para la pasta de civeta, que es un extracto que actúa como fijador en el perfume para que su aroma dure más tiempo. Los magos pueden capturar civetas y cosechar sus excreciones sin matarlas, pero esto es inusual. Los perros son desconocidos en la isla. Los soqotranos que no están familiarizados con ellos reaccionan particularmente mal, asumiendo que es probable que se comporten como animales salvajes."
+    },
+    {
+     "p": "La más mortal de los habitantes nativos de Soqotra es una mosca que se encuentra en áreas pantanosas. Si se ingiere, causa que la víctima muera de neumonía. Hay pocas curas, por lo que se evitan las áreas donde se encuentra la mosca; muchas personas usan máscaras o se llevan la barba a la boca en áreas pantanosas. La mosca hace un ruido distintivo, por lo que muchos hombres mayores, que han escuchado la mosca antes y saben cerrar la boca cuando oyen su sonido único, no toman precauciones contra ella."
+    },
+    {
+     "caja": "La Iglesia en Soqotra",
+     "p": [
+      "La iglesia de Soqotra es una iglesia nestoriana fundada por Santo Tomás cuando naufragó en la isla en el año 52 DC. Está encabezada por un obispo nombrado por el Patriarca de la Iglesia Asiria, y sus escritos utilizan la escritura siríaca oriental. El Obispo de Soqotra no aprueba la magia, y ha condenado formalmente su pecaminosidad a los habitantes de la isla en muchas ocasiones, pero los lugareños simplemente no están de acuerdo. Contestan que la magia es su costumbre ancestral, y que como tal continuarán con ella. La mayoría de los hechiceros de Soqotra son cristianos practicantes, aunque no fervientes. El obispo no los excomulga, porque cree que eso sólo empeoraría las cosas.",
+      "Una práctica común de entierro en la isla es amurallar a los muertos en cuevas. Esto crea pequeñas bolsas del Dominio en lugares que de otra manera parecerían salvajes. Los hechiceros de la isla pueden sentir el parpadeo del Don en estos lugares, al igual que los magos herméticos, y los evitan cuando lanzan magia."
+     ]
+    },
+    {
+     "caja": "Ambargris",
+     "p": [
+      "El ámbar gris ceroso es una sustancia que normalmente se encuentra flotando en el mar, o en el tracto digestivo de las ballenas. Es muy apreciada como medicina y como base para perfumes. Los soqotranos extraen el ámbar gris de las ballenas que matan, y a menudo lo encuentran en las playas. Hay dos historias que explican la tremenda cantidad de ámbar gris que se encuentra en estas aguas.",
+      "Los soqotranos creen que en lo profundo del océano hay un gran árbol hecho de ámbar gris. Este árbol es pastado por las ballenas, que lo comen como medicina cuando están enfermas. Para agarrar las ramas del árbol de ámbar gris, las ballenas deben abrirse paso entre los defensores del árbol. Para hacer esto más simple, algunas ballenas atacan el árbol en grupos. Cuando la ballena, que se encuentra acelerada por las batallas a su alrededor, arranca un trozo del árbol y lo mastica, algunos pequeños fragmentos se desprenden como las migajas de un pastel. Estos trozos flotan a la superficie y, finalmente, se depositan en las playas de la isla.",
+      "Los árabes tienen otra historia, registrada en uno de los viajes de Sinbad, que indica que en una de las islas del Mar Rojo hay un río de ámbar gris que fluye desde cuevas en las profundidades de la tierra. El ámbar gris se congela por la noche cuando golpea las frías aguas del océano, pero es líquido cuando el día es más caluroso. Este río de ámbar gris líquido está escondido en un valle con acantilados por todos lados, que Sinbad encontró por casualidad, y escapó sólo gracias a la suerte."
+     ]
+    },
+    {
+     "caja": "Semilla de Saga: La Flor de la inmortalidad",
+     "p": [
+      "La historia de Gilgamesh es poco conocida en la parte europea de la Europa mítica. Es la saga de un gran rey héroe, en parte dios, que teme a la muerte y completa una serie de búsquedas para encontrar la cura de la muerte. Al final de su búsqueda, Gilgamesh va a una isla y arranca una flor de las profundidades del agua. Después de esto, va a un lago fresco para bañarse, y una serpiente roba la flor y se la come. Algunos estudiantes de la tradición soqotrana piensan que la flor era un coral, y Soqotra es uno de los pocos lugares cerca del Mar Rojo donde se encuentra coral. Esto también proporciona una posible historia de origen para el Rey de las Serpientes Olibanum.",
+      "Gilgamesh es más conocido por los lectores modernos a través de un grupo de 12 tablillas que permanecieron ocultas durante miles de años en la destruida Biblioteca de Ashurbanpil en Nínive. Estas fueron excavadas después del período de juego de Ars Magica, pero podría proporcionar un objeto de tesoro adecuado para los personajes en una búsqueda para desbloquear un misterio antiguo. Los personajes que encuentren las tablillas podrían seguir los pasos de Gilgamesh."
+     ]
+    },
+    {
+     "c": "Criaturas mágicas endémicas"
+    },
+    {
+     "p": "Hay varias criaturas soqotranas que tienen habilidades mágicas inusuales. Los hechiceros de Soqotra controlan a estas criaturas y las usan para dañar a sus enemigos."
+    },
+    {
+     "p": "El camaleón de Soqotra es un animal inusual que contiene un peón de vis Imaginem. Además del poder de cambiar su color para adaptarse a su entorno, tiene la capacidad de robarle la voz a un hombre simplemente mirándolo fijamente. El poder, de la misma manera, evita que los animales griten. Los hechiceros de Soqotra ven poca ventaja a este poder, porque ningún depredador que acecha al camaleón usa un grito para coordinarse con los demás. El efecto dura sólo mientras el camaleón se concentre."
+    },
+    {
+     "p": "Los camaleones de Soqotra pueden ser entrenados para reconocer el Don. Algunos están entrenados para responder robando inmediatamente la voz de cualquier persona con el Don que vean que no sea su dueño. Otros cambian de color. Esto es de poca utilidad contra magos herméticos, porque el camaleón carece de Penetración. Sin embargo, es útil cuando se buscan aprendices, porque los soqotranos carecen de magia que detecte directamente el Don."
+    },
+    {
+     "p": "El saltador rojo es una especie de serpiente que se esconde en una madriguera bajo la tierra, cubriendo la entrada a su guarida con una fina capa de arena, o con hojas. Cuando una criatura se acerca a su madriguera, el saltador sale disparado con tremenda velocidad y fuerza. El folclore local varía en cuanto a la letalidad de estas serpientes. Algunos piensan que matan simplemente con su rápida y profunda mordedura, lo que deja a la víctima y a la serpiente cubiertas de sangre. Otros afirman que el saltador rojo tiene un veneno que siempre mata si la persona es mordida por encima de la cintura, pero que su víctima puede ser salvada si recibe atención médica rápidamente si el golpe es más bajo."
+    },
+    {
+     "p": "Estas serpientes se utilizan individualmente como trampas, pero también pueden ser comandadas en manadas. Un grupo de saltadores puede ser utilizado para crear líneas perimetrales para la defensa de los campamentos, y los grandes grupos pueden ser dispersados sobre el territorio para negar su uso al enemigo. Los saltadores rojos son llamados \"serpientes lanza\" o \"iacului\" por algunos escritores antiguos."
+    },
+    {
+     "p": "Soqotra es también el hogar de una especie de pequeña serpiente alada, llamada sirena en la tradición hermética. Estas serpientes, que son de tamaño convencional, tienen pieles de colores brillantes y metálicos. Tienen alas de murciélago y cuero. Las criaturas son guardianes de los olibanum mundanos, y viven en estrecha asociación con las serpientes olibanum, cuyas órdenes entienden y obedecen. Estas serpientes son sociales y pueden ser domesticadas por magos con suficiente paciencia y habilidad en Manejo de animales. Estas criaturas son utilizadas como espías, para llevar mensajes escritos y para proteger sitios valiosos. Cualquier personaje que haga una tirada de Inteligencia + Conocimiento mágico contra un Factor de Dificultad de 9 o más recordará que estas criaturas pueden ser dispersadas quemando la resina del árbol styrax."
+    },
+    {
+     "caja": "Semilla de historia: La ciudad perdida de Ubar",
+     "p": [
+      "Las serpientes olibanum recuerdan que en la antigüedad hubo un rey aún más poderoso que el suyo. Vivía cerca de un pueblo llamado Ubar, famoso por su olibanum. El Corán registra que Dios empujó a Ubar a la arena, como castigo por la transgresión espiritual de su pueblo. Ubar es otro nombre para Irem, la Ciudad de los Pilares, famosa por su increíble riqueza. Un mago soqotrano puede pretender ser de Ubar cuando hace contacto con magos herméticos, o si es interrogado. Una expedición a Ubar de magos herméticos obligaría al Rey de las Serpientes Olibanum a responder, ya que esconde información y poder que quiere que permanezca oculta."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-orden",
+   "n": "Soqotra y la Orden",
+   "pags": "126-130",
+   "pdf": 126,
+   "bloques": [
+    {
+     "h": "Los hechiceros de Soqotra y la Orden de Hermes"
+    },
+    {
+     "p": "Los hechiceros de Soqotra no son conducidos por un odio a la Orden, y carecen de todo deseo de expandir su territorio. Esto significa que la Orden en su conjunto puede ignorarlos con seguridad, o puede intentar desarrollar relaciones pacíficas. Este es el estado por defecto para los soqotranos."
+    },
+    {
+     "p": "Sin embargo, el conflicto entre partes de la Orden y los soqotranos puede llegar a ser inevitable. Los soqotranos creen que es probable que la Orden intente exterminarlos o esclavizarlos, lo que los hace distantes y reservados con los magos. También por esta razón, en un principio, no están dispuestos a entablar conversaciones con la Casa Ex Miscellanea u otros embajadores de la paz. Y por supuesto, hay elementos en la Orden que, una vez que descubran lo ricos que son los soqotranos, estarán a la altura de los prejuicios de Soqotra."
+    },
+    {
+     "h": "El estado actual"
+    },
+    {
+     "p": "En 1220 la esfera de influencia que mantienen los soqotranos, para asegurar la entrega de grano a sus islas, se encuentra al margen del mundo hermético. Los dos grupos están comenzando a tomar conciencia el uno del otro, aunque la información que tienen es incompleta e incomprendida."
+    },
+    {
+     "c": "Lo que la Orden sabe"
+    },
+    {
+     "p": "La Orden de Hermes es consciente de la existencia de los hechiceros de Soqotra. No han desempeñado ningún papel en la historia de la Orden. Están muy lejos - demasiado lejos para la reunión inicial de los Fundadores, y demasiado lejos para las guerras de expansión bajo Flambeau, Tytalus, y Tremere. Trianoma ciertamente viajó por esta área cuando se aventuró profundamente en África para encontrar al dragón que la envió a la cueva de Bonisagus, pero no hay registro de contacto en sus diarios (conocidos)."
+    },
+    {
+     "p": "La línea de Pralix ha considerado a menudo el envío de una expedición a Soqotra, y ha recogido información sobre los soqotranos de los estados circundantes, generalmente utilizando a Boinas Rojas ya en el Tribunal del Levante. La calidad de la información que han recibido es pobre. Creen que exagera los poderes y el tamaño del grupo, aunque no lo hace. Los define como tribus de elementalistas y adoradores de espíritus, aunque este no es el caso. La Línea de Pralix también piensa que un monarca dragón de un reino humano de hechiceros cristianos parece poco probable, particularmente como parte de un triunvirato gobernante con una reina feérica y un fénix aislado."
+    },
+    {
+     "p": "Los descendientes de Pralix siempre han sido capaces de encontrar nuevas tradiciones para acercarse más a sus propios lugares de poder. En el siglo XIII, hay algunos cambios que pueden hacer que esta expedición sea más práctica. La Orden tiene más miembros árabes, lo que hace que los miembros de la expedición sean menos visibles. El comercio florece en el Mediterráneo, y esto conduce a mayores oportunidades para viajar. La construcción naval ha mejorado notablemente, lo que hace que las largas expediciones desde Gran Bretaña, donde viven la mayoría de los pralixianos, sean más prácticas. La Casa Bonisagus siempre ha apoyado este tipo de contacto, pero el reciente interés en la cultura árabe en las Casas Jerbiton y Criamon hacen más probable que esta expedición sea copatrocinada. Finalmente, alianzas en el Este puede servir como puntos de abastecimiento para la expedición."
+    },
+    {
+     "c": "Lo que saben los soqotranos"
+    },
+    {
+     "p": "Los soqotranos saben más de la Orden que la Orden sabe de los soqotranos. El Rey de las Serpientes Olibanum ha sido consciente del crecimiento de la Orden desde los tiempos de los Fundadores, pero no estaba dispuesto a enviar a un miembro investigarlo. Sabe que los miembros de la Orden cazan animales mágicos por la vis, lo que no se practica en Soqotra, y que han sido beligerantemente expansionistas. El rey piensa que si la Orden descubre lo ricos que son sus magos, entonces los magos intentarán apoderarse de la isla por la fuerza. Muchos de los consejeros también son conscientes de que existe una orden de hechiceros más poderosa en Europa, y que es política de los soqotranos evitar el contacto con ellos."
+    },
+    {
+     "p": "Los soqotranos tienen una buena idea de la estructura de la Orden, en la medida en que conocen los nombres, filosofías y estilos mágicos preferidos de las diversas Casas. Saben que los Tribunales existen y que son órganos legislativos. Ellos saben de la red de Boinas Rojas, y para qué sirve. El Rey de las Serpientes Olibanum y la Reina de la Mirra tienen cierta comprensión de la diversidad de los hechizos herméticos, y está claro para ellos que la Magia Hermética es más poderosa que la suya propia. Saben que los magos herméticos tienen Resistencia mágica genérica, aunque no saben cómo funciona la Parma Mágica o el Aegis de la alianza."
+    },
+    {
+     "caja": "¿Puede la Orden tener paz alguna vez con los extranjeros?",
+     "p": [
+      "Existe la posibilidad de que un Gran Tribunal designe a los soqotranos como \"aliados de la Orden\". El Código establece teóricamente que todos los magos deben aceptar a los aliados de la Orden como sus propios aliados. Lo que esto significa en la práctica no está claro, porque nunca se ha permitido que un grupo tan potente como los soqotranos siga existiendo en el área de influencia hermética. ¿Pueden los magos, por ejemplo, declarar una Guerra de magos a los soqotranos individuales si son aliados de la Orden? ¿Pueden los magos engañarlos en transacciones mercantiles, y si lo hacen, cómo se resuelve esto? Los mecanismos de la Orden para el mantenimiento de la paz son débiles, pero los magos más pacíficos de la Orden lo saben, y una serie de historias podrían construirse alrededor de una Alianza especial establecida para desarrollar y vigilar la relación con los soqotranos.",
+      "Una alternativa, que los soqotranos puedan entrar en la Orden como una nueva Casa, es inicialmente aún más difícil. La Orden no tiene, actualmente, ninguna manera de aceptar que un espíritu pueda ser el Primus de una Casa. La incorporación de otra Casa, con tantos miembros, también cambia la estructura de votación de la Orden. Si los soqotranos se convierten en una Casa de la Orden, entonces su sociedad debe cambiar, ya que la relación entre los espíritus y los humanos debe ser renegociada."
+     ]
+    },
+    {
+     "h": "Puntos de conflicto potencial"
+    },
+    {
+     "p": "Los hechiceros de Soqotra podrían salir de su isla y competir con los magos herméticos por una variedad de razones."
+    },
+    {
+     "c": "En respuesta a un ataque"
+    },
+    {
+     "p": "Si se intenta una incursión en la isla, los soqotranos tratan con el grupo inmediato de agresores. Capturan a los asaltantes si es seguro hacerlo, para interrogarlos. A continuación, recogen más información sobre la Orden, haciendo que uno de los miembros del Consejo de las Tres Aves se ponga en contacto con el Linaje de Pralix. Esperan que las tentaciones de reclutamiento de los pralixianos sean suficientes para que puedan obtener suficiente información sobre la Orden para formular una estrategia."
+    },
+    {
+     "p": "La Parma Mágica es un premio fantástico, y unirse a la Orden es una forma de conseguirlo. En este punto, los soqotranos tendrán claro que la posesión de la Parma Mágica es considerada una causa de guerra entre los magos herméticos. También está claro que existen alternativas políticas a la guerra."
+    },
+    {
+     "p": "Los soqotranos son reacios a unirse a la Orden, sin embargo, porque su rey no desea que se sepa que ocultó la naturaleza de la vis a sus hechiceros. Dicho esto, una vez que sus magos tienen la Parma Mágica, la estructura de su sociedad debe cambiar. Puede ser más fácil para él afirmar que esta información es nueva y transmitirla a sus tropas como un botín de guerra."
+    },
+    {
+     "c": "En respuesta a una incursión en el Mar Rojo"
+    },
+    {
+     "p": "Una presencia hermética permanente en el Mar Rojo desencadena una respuesta de recolección de información del Rey de las Serpientes Olibanum. El rey ve a la red Boina Roja como el punto débil de la Orden, y utiliza la Tribu de la Mirra para sacarles toda la información que pueda. A esto le sigue un ataque, si le parece prudente."
+    },
+    {
+     "p": "En este escenario, al menos inicialmente, no hay guerra entre la Orden y los soqotranos, simplemente entre los hechiceros y las alianzas locales -quizás incluyendo la alianza de los personajes jugadores. A esta escala, los soqotranos son mucho más amenazadores. Puede ser que los miembros lejanos de la Orden no vean un beneficio en competir por el poder con una tradición limítrofe remota, aunque poderosa."
+    },
+    {
+     "c": "En respuesta a una agresión"
+    },
+    {
+     "p": "MUNDANA"
+    },
+    {
+     "p": "En el pasado, varios gobernantes del continente han intentado conquistar a los soqotranos. Con la excepción de Alejandro Magno, siempre han fracasado, y los soqotranos guardan ahora en una caja al dios feérico de Alejandría. El último en hacer un esfuerzo serio fue el hermano de Saladino, a quien escondieron toda la isla usando ilusiones de Aloe y corrientes de Olibanum, para que su flota no pudiera encontrarla. Decidió ignorar Soqotra, y fue colocado convenientemente en su camino hacia la conquista de Yemen. Los soqotranos no ven la necesidad de desperdiciar a sus sirvientes mundanos en guerras con los gobernantes de los estados vecinos. Sin embargo, hay una excepción: los puertos nunca se cierran a los buques de Soqotra."
+    },
+    {
+     "p": "La población de Soqotra puede subsistir durante unos dos años con los alimentos almacenados. Más allá de esto, la gente de la isla se moriría de hambre. Algunos gobernantes han intentado usar esto contra el Consejo de Tribus que gobierna la isla, para exigir su sumisión. Los soqotranos siempre han hecho un ejemplo de tales gobernantes, ya sea enviando asesinos de la Tribu Dátil o, en raras ocasiones, de la Tribu Olibanum montando en sus serpientes hasta la ciudad y masacrando a la mayor parte de la clase dominante."
+    },
+    {
+     "p": "Esta acción puede causar fricción con los intereses herméticos. Ahora que hay alianzas en el Levante, la destrucción de la clase dominante de una ciudad llamará la atención de los magos herméticos. Los magos herméticos a menudo sufren cuando otros tipos de magos enfurecen la nobleza de un área, por lo que los miembros de la Orden pueden querer frenar las actividades de los soqotranos. Puede que, inicialmente, no se den cuenta de que los soqotranos son más que una cábala de Hechiceros Limítrofes."
+    },
+    {
+     "c": "Si Serapis escapa"
+    },
+    {
+     "p": "El ser feérico Serapis es un dios imperial. Elige un recipiente humano, y luego, con paciencia inmortal, construye sus fuerzas antes de derribar a sus potenciales enemigos. Después de que Serapis escape, su ejército soqotrano conquista una sección de África. Después de suficiente tiempo para acomodar su conquista y entrenar a los locales como sus ejércitos, una horda cruzada de cristianos africanos emerge del desierto y ataca Egipto. Los emisarios son enviados a los principales tribunales de Europa, pidiendo ayuda para aplastar a los musulmanes."
+    },
+    {
+     "p": "Una vez que Serapis recupere Egipto, su emperador títere interpretará el papel de gobernante cristiano cortesano ante los europeos. Simultáneamente, Serapis subordina despiadadamente las partes económicamente valiosas de África utilizando a sus magos soqotranos y a sus nuevos aliados. Este proceso puede llevar décadas, pero una vez que África está sometida y sus recursos estén disponibles, Serapis vuelve los ojos hacia Europa."
+    },
+    {
+     "caja": "Una nota histórica",
+     "p": [
+      "El folclore oral registra que cuando Soqotra fue invadido en 1800, los wahabíes destruyeron todos los libros de la isla que no eran el Corán. No hay ningún registro, escrito por los propios Soqotranos, sobre cuáles fueron sus creencias durante el período medieval.",
+      "Los registros de las culturas circundantes que dan ejemplos del gran poder de los magos soqotranos, y los registros orales limitados dados por los modernos musulmanes Soqotranos, proporcionan sólo fragmentos y vagos contornos de los hechiceros medievales. Las historias de los estados vecinos a menudo contienen geografía, economía, historia y ecología de fantasía para la cadena de islas. Del mismo modo, se ha preferido algo de folclore soqotrano por encima de los hechos, por lo que las arañas de la isla son venenosas y la mosca de la neumonía existen. Este libro también se toma muchas libertades para crear estilos distintivos de magos que son divertidos para jugar.",
+      "El autor pide disculpas a cualquiera que se sienta ofendido por este capítulo, que, por necesidad, debe ser una ficción construida a partir de estos restos de historia y folclore."
+     ]
+    },
+    {
+     "h": "Puntos de distensión potencial"
+    },
+    {
+     "p": "La Orden y los soqotranos no necesitan luchar una guerra de destrucción. Existen otras alternativas, y pueden estar motivadas por eventos que fuerzan el contacto entre los dos grupos."
+    },
+    {
+     "p": "El Rey de las Serpientes Olibanum necesita una excelente razón para romper su política de aislamiento, pero los otros grupos en este libro pueden darle una. La Orden es una amenaza, pero no inminente. Si la Orden puede ser reemplazada por algo peor, como los mongoles que construyen su imperio, o si los magos se enfrentan a una amenaza que podría destruir el mundo, como los Muspelli, el rey puede enviarles ayuda. La alianza con la Orden podría ser la mejor de sus opciones limitadas."
+    },
+    {
+     "p": "Una Orden que es hondamente humillada, ya sea por una guerra civil o por una guerra exitosa contra un poderoso grupo externo como las Amazonas, podría llevar al Rey de las Serpientes Olibanum a la negociación. Es más probable que una Orden debilitada acepte las demandas del rey de no interferencia y el establecimiento de los puertos del Golfo de Adén y del Mar Rojo como una zona de uso exclusivo de sus hechiceros. En este escenario, el rey espera que la distancia, los buenos deseos hacia un aliado y una política cuidadosa protejan a su pueblo de las Casas más violentas."
+    },
+    {
+     "h": "Eventos que pueden conducir a un conflicto o a una distensión"
+    },
+    {
+     "p": "Algunos eventos pueden empujar a los dos grupos de magos en el camino del otro, y sólo la suerte decide si el contacto es beligerante o amistoso."
+    },
+    {
+     "c": "Si un cuarto espíritu soberano se"
+    },
+    {
+     "p": "LEVANTA"
+    },
+    {
+     "p": "La política actual de los soqotranos está determinada por la paranoia del Rey de las Serpientes Olibanum. Sabe que la Orden, a veces, es una máquina de guerra genocida que con gusto consumiría a su pueblo. También sabe que sus siervos pueden odiarlo si descubren que los ha engañado sobre la naturaleza de la vis. Para proteger a su pueblo y a sí mismo ha amedrentado, y en el caso de la Tribu Cinabrio quizás destruido, a los otros soberanos espirituales. Las cosas pueden cambiar si surge un cuarto soberano espiritual."
+    },
+    {
+     "p": "Una fuente de un nuevo soberano es la Tribu Cinabrio. Pueden ganar un soberano por un gecko gigante de Soqotra que simplemente se hace tan viejo que toma el papel, por uno de los geckos que se niega a devolverle la cola al soberano, o por un Bjornaer con la Bestia Interior correcta que cae en Crepúsculo y se siente obligado a viajar hacia el sur. Hay que tener en cuenta que no es necesario que sea un lagarto; originalmente, los espíritus del lagarto tenían la forma de una lagartija diferente. El nuevo soberano puede hacer el contacto con extranjeros parte del precio de su lealtad al Rey de las Serpientes Olibanum, puede negarse a inclinarse ante el rey y pedir ayuda hermética en una guerra civil, o puede jurar acatar las decisiones del rey y llevar a cabo una política secreta de contacto internacional a sus espaldas, tratando de fortalecer a su tribu de manera tal que se rebele o fuerce un acuerdo político más equitativo."
+    },
+    {
+     "p": "Cada uno de los otros soberanos puede morir o ser reemplazado. El bennu es destruido y renace periódicamente. La Reina de la Mirra puede pasar a Arcadia en busca de nuevas historias. El Rey de las Serpientes Olibanum puede convertirse en alguna otra forma de espíritu no ligado a la isla. Los nuevos soberanos pueden tener nuevas políticas."
+    },
+    {
+     "c": "Contacto con las Hespérides"
+    },
+    {
+     "p": "En Ancient Magic, los personajes reciben incentivos para viajar al Jardín de las Hespérides, situado en la costa noroeste de África, que es el único otro lugar donde se sabe que crece el árbol de cinabrio. Allí pueden descubrir una gran serpiente llamada Ladon, nacida de la destrucción de la Atlántida, con un conocimiento místico almacenado y un deseo de crear una nueva era de magia. Junto con esto, saben que hay otro jardín de magia gobernado por un dragón en la profundidad de África, porque es allí donde se le dijo a Trianoma que buscara Bonisagus, comenzando la actual era de cooperación mística."
+    },
+    {
+     "p": "Cuando sólo había dos jardines, uno observado y otro notificado, había alguna posibilidad de que Trianoma simplemente mintiera sobre dónde había encontrado a su dragón, o que Ladón fuera un espíritu astral que pudiera manifestar múltiples avatares. Un tercer jardín mágico gobernado por un rey serpiente diferente que desea forjar un orden místico, sin embargo, comienza a parecerse a un patrón."
+    },
+    {
+     "p": "El significado de este patrón no está claro. Cada serpiente, si se le pregunta, responderá desde su propia cosmología. Ladon puede pensar que Soqotra era una colonia atlante. El Rey de las Serpientes Olibanum creerá que el Jardín de los Hesperides es otra concentración de magia, como Soqotra. Cualquiera de las dos explicaciones -que los jardines fueron dejados como marcadores por una sociedad antigua y en decadencia para ayudar a los que los siguieron, o que los jardines son un patrón que se repite naturalmente en lugares de gran importancia mágica- conduce a las historias. Si los jardines fueron dejados por una civilización en decadencia, ¿qué otras ayudas, y qué amenazas durmientes, también han dejado atrás? Si los jardines ocurren naturalmente, entonces hay otros - ¿dónde están, y los vínculos místicos entre ellos pueden ser utilizados para la comunicación o para viajar?"
+    },
+    {
+     "caja": "Ali, conocido como Tomás, un joven guerrero de la tribu Olibanum",
+     "p": [
+      "Este joven hechicero está deseoso de ponerse a prueba en la batalla, pero su serpiente olibanum y sus superiores saben que tiene poca experiencia y que puede encontrar amenazas místicas demasiado difíciles de manejar. Su cuerpo no reacciona normalmente a la magia Cinabrio, por lo que envejecerá a una velocidad cercana a la normal de los humanos. Sabiendo esto, se ha especializado en magia militar, decidido a llevar una vida gloriosa, aunque breve. Este personaje está diseñado para sustituir a un jugador personaje mago hermético de edad similar.",
+      "Su Don silencioso le ha hecho apto como recluta para el Consejo de los Tres Pájaros, por lo que los personajes pueden encontrarse con él lejos de Soqotra. Cuando está en áreas fuertemente cristianas usa el nombre de \"Tomás\", en honor al santo que trajo el cristianismo a Soqotra. Muchos miembros del Consejo de las Tres Aves hacen esto - un pequeño defecto en su red de recolección de información que no han detectado. Su lugar en el Consejo de las Tres Aves, patrocinado por el Rey de las Serpientes Olibanum y que contiene magos cooperativos, le ha permitido a Ali desarrollar hechizos fuera del enfoque habitual de su tribu.",
+      "Su mayor defecto es que carece de habilidad en el uso de armas convencionales. Los magos de Soqotra tienen grandes dificultades para superar la Resistencia mágica, por lo que muchos son expertos en armas no mágicas. Su habilidad para volar y los ataques de Aguante incluso sin armadura le proporcionan ventajas de combate que aún no ha aprendido a explotar.",
+      "Características: Int +1, Per 0, Pre 0, Com +2, Fue 0, Vit +2, Des 0, Rap 0 Tamaño: 0 Edad: 21 (Edad aparente: 21)",
+      "Puntuación de Confianza: 1 (3)",
+      "Virtudes y defectos: el Don, Hechicero de Soqotra , el Don silencioso, Maña en magia Olibanum, Circunstancias especiales, Trotamundos, Juramento de fidelidad, Propósito elevado, Ritual de longevidad complicado.",
+      "Rasgos de personalidad: Valiente +2, Soberbia +1 Combate:",
+      "Cuchillo para cosechar (daga): Inic 0, Ataque +5*, Defensa +3*, Daño +3 * Asume que el cuchillo está siendo manejado mágicamente, usando Precisión; si se usa manualmente, reduce cada uno de ellos en 1.",
+      "Aguante: +3 (1 punto por ropa de viaje resistente)",
+      "Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente.",
+      "Penalizaciones por heridas: -1 (1-5), -3 (6-10), -5 (11-15), Incapacitado (16-20), Muerto (21+)",
+      "Habilidades: Magia Aloe 1 (curación), Conocimiento de Área 1 (Shiq), Artes Liberales 1 (rituales de incienso), Atletismo 1 (caminar), Atención 1 (animales mágicos), Regatear 2 (Campesinos), Pelea 2 (marineros), Encanto 1 (Campesinos), Magia Cinabrio 1 (autodefensa), Concentración 1 (Olibanum), Etiqueta 1 (otros magos), Cultura Feérica 1 (Soqotra), Precisión 2 (Magia Olibanum), Don de gentes 2 (Soqotra), Conocimiento mágico 2 (Soqotra), Magia Mirra 1 (heroico), Magia Olibanum 5+2 (objetos en movimiento), Penetración 1 (animales mágicos), Profesión 3 (Mercader ambulante), Hablar Árabe, u otro según saga 5 (Campesinos), Hablar Soqotri 5 (espíritus), Nadar 1 (océano). Equipo: Este mago pretende ser un mercader, por lo que a menudo tiene artículos de comercio y un carro, además de animales de carga o un pequeño barco para llevarlos. Su serpiente se esconde en uno de los barriles. El hechicero a menudo finge ser un comerciante árabe.",
+      "Carga: 0 (0)",
+      "Hechizos conocidos:",
+      "Cierre de Laceraciones de la piel: Aloe 9/+4* Resistencia mejorada al hueso: Cinabrio 9/+4* Añade +6 al Aguante contra los dientes y las armas óseas, aunque no, lamentablemente, las garras. (Base 3, +6 Solar)",
+      "Resistencia mejorada al acero: Cinabrio 9/+4* Añade +6 al Aguante contra las armas de acero. (Base 3, +6 Solar)",
+      "Cuchillo volador: Olibanum 12/+10* Cuchillo de cosecha: Olibanum 3/+10* Lluvia de rocas: Olibanum 15/+10* Ali lleva una bolsa de clavos para usar con este hechizo, para que haga +15 de daño. Robo de esencias: Olibanum 6 / +10* La coacción de Aquiles: Mirra 9/+4* Concede la virtud de Duro (+3 Aguante). Se acumula con Resistencia Mejorada al Acero y hechizos similares.",
+      "(Base 3, +6 Solar)",
+      "Ha aprendido 3 niveles de hechizos no listados contra otros.",
+      "* Incluye Comunicación, Habilidad, especialización en Habilidad y Afinidad si es aplicable, pero no incluye aura, ceremonia de incienso menor (+2 para la puntuación de Artes Liberales), poder de espíritu asistente (hasta +5 en Magia Olibanum), o asistencia debido a la membresía en el Consejo de Tres Aves (hasta +10 por día, dividido entre hechizos si se desea).",
+      "Apariencia: Un joven de origen árabe."
+     ]
+    },
+    {
+     "h": "Avances Herméticos de Magia Soqotrana"
+    },
+    {
+     "p": "Los investigadores que incorporen la Magia Soqotrana a la práctica hermética pueden realizar una serie de avances."
+    },
+    {
+     "c": "Mayor facilidad para vincular a"
+    },
+    {
+     "p": "LOS FAMILIARES"
+    },
+    {
+     "p": "Como Avance Mayor, el método soqotrano de vincular a los niños con los espíritus puede ser incorporado a la Magia Hermética. Después de que esto ocurre, para un rango altamente limitado de potenciales familiares, la puntuación de Poder de la criatura no aumenta el Nivel para vincular un familiar, descrito en la página 165 de la Quinta Edición de Ars Magica."
+    },
+    {
+     "c": "Mayor longevidad"
+    },
+    {
+     "p": "Los hechiceros de Soqotra viven más tiempo simplemente por ser expertos en la magia de la preservación. Su conocimiento limitado en este campo es inferior al de los especialistas del Corpus de la Orden, pero la inclusión de su conocimiento, como Avance Mayor, añade un modificador adicional al total del ritual de longevidad, igual a (la puntuación del Corpus del receptor del ritual /10)."
+    },
+    {
+     "c": "Nuevas duraciones"
+    },
+    {
+     "p": "Un personaje que comienza a investigar la Duración Incensario puede encontrar que un trabajo similar, basado en la Duración de Fuego que se encuentra en la Magia Feérica de la Casa Merinita, ya está completo. Esto debe ser tratado como una garantía de Aprehensiones, pero los personajes deben buscar al mago de cuyos experimentos esperan beneficiarse, y a regatear para acceder a la investigación. Como se trata de un Avance Menor, y la ayuda a la investigación puede venir de lugares inesperados (Casa Flambeau, por ejemplo), este proyecto es uno de los más simples Avances Menores que un personaje puede tratar de llevar a cabo."
+    },
+    {
+     "p": "La Duración Perpetua es un Avance Hermético. Es de gran interés para todos los magos, ya que permitiría, a modo de ejemplo, protecciones que no requieren renovación periódica. Investigaciones similares pueden haber sido realizadas por otros magos, ya que esta es una idea obvia y ampliamente aplicable."
+    },
+    {
+     "c": "Tiradas Preservadas"
+    },
+    {
+     "p": "La habilidad de preservar la suerte (o desde la perspectiva del jugador, tiradas de dados) sería invaluable en el combate mundano. Para los magos herméticos no está claro cómo funciona esta característica de la Magia Soqotrana. Es quizás un efecto ReMe(Co). Los investigadores herméticos necesitan un Avance Mayor para imitar este efecto."
+    },
+    {
+     "c": "La Chispa"
+    },
+    {
+     "p": "El secreto más valioso de la hechicería Soqotrana, para magos herméticos, es su capacidad de utilizar fracciones de vis como si fueran peones enteros. Esto es superficialmente notable, pero no es una forma completamente ajena de hechizar para los magos herméticos. Los magos Verditius lanzan los hechizos de la misma manera que los Soqotranos. Los magos Verditus crean una herramienta de lanzamiento que se adapta a cada hechizo. Los Soqotranos usan vis, que está conectada a todos los hechizos posibles para los que la vis podría ser usada, en lugar de herramientas específicas."
+    },
+    {
+     "p": "Los magos herméticos han pensado tradicionalmente en las herramientas de lanzamiento como las muletas de una tradición débil. La investigación en herramientas de lanzamiento ha tendido a hacerlas \"mejores\" en el sentido hermético, por lo que son menos, más simples, más baratas o incorporadas a objetos mágicos. La forma de Magia Soqotrana ha seguido el enfoque opuesto, y ha abrazado el lanzamiento con herramientas como algo superior al lanzamiento sólo con gestos, y luego ha abstraído las herramientas individuales. Los magos Verditius que investigasen la integración de la Magia Soqotrana garantizarían Aprehensiones debido al defecto que les obliga a utilizar herramientas de lanzamiento."
+    },
+    {
+     "p": "La investigación sobre el lanzamiento soqotrano rápidamente hace obvio que un mago que integrara las técnicas de manejo de la vis de las dos tradiciones podría usarlas simultáneamente. Los magos Verditus utilizan actualmente una herramienta de lanzamiento al principio de la creación de un hechizo, y luego vierten la vis en el hechizo para darle fuerza. De manera similar, un Verditius que hubiera integrado las técnicas soqotranas podría usar vis como herramienta de lanzamiento, y luego agregar vis nuevamente durante el lanzamiento como lo hacen los magos herméticos. Esto permite al lanzador eludir la limitación de que sólo puede gastar su puntuación de arte en vis para ayudar a cualquier hechizo en particular, permitiéndoles usar su puntuación de arte en chispas como una herramienta de lanzamiento. También permite que la magia se haga mucho más barata en algunas circunstancias limitadas, al trasladar el coste de los hechizos de la escala hermética a la escala Soqotrana."
+    }
+   ]
+  }
+ ]
+}

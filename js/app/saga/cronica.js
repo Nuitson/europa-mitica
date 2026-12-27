@@ -20,7 +20,7 @@ import { zoomImg } from '../blocks.js';
 import { page } from '../views.js';
 import { S, SEASONS } from './state.js';
 import { confirmButton, dbWrite, falta, field, inp, localDel, localPut, openModal, sagaCrumbs, seasonPicker, shrinkImage, stamp, statusNote, toast } from './core.js';
-import { canWrite, curSeason, numv, sname } from './rules.js';
+import { puede, SIN_PERMISO, canWrite, curSeason, numv, sname } from './rules.js';
 import { EXTS, esDocumento, leerDocumento } from './documentos.js';
 import { CASAS, casaDeSlug, casaSlug, color, COLOR_HISTORIA, COLOR_ORDEN, COLOR_SAGA, PAGINA } from './casas.js';
 import { autoGuardado, restaura } from './autoguardado.js';
@@ -116,7 +116,7 @@ function detalle(x) {
     const fig = x.img ? (() => { const img = h('img', { src: x.img, alt: 'Imagen de «' + x.titulo + '»' }); zoomImg(img, x.img); return h('figure', { class: 'cro-img' }, img); })() : null;
     const body = [h('p', { class: 'crn-pop-k', style: '--c:' + tinta(x) }, [h('span', { class: 'crn-sw', 'aria-hidden': 'true' }), etiqueta(x)]),
       h('div', { class: 'cro-b' }, [fig, ...parrafos(x.texto).map(p => h('p', { text: p }))])];
-    const close = openModal(x.titulo, body, [canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openCroEditor(x._id); } }, 'Editar') : null,
+    const close = openModal(x.titulo, body, [puede('cronica', S.cro[x._id]) ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openCroEditor(x._id); } }, 'Editar') : null,
       h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
     return;
   }
@@ -146,7 +146,7 @@ function viewCronica(param) {
   page.appendChild(h('h1', { class: 'doc-title', text: 'Crónica' }));
   document.title = 'Crónica — Europa Mítica';
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Lo que ha pasado en la saga, la historia de la Orden de Hermes y los eventos históricos, de lo más antiguo a lo más reciente. Pasa el ratón por un punto para ver el evento; púlsalo para verlo entero.' }));
-  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openCroEditor(null) }, 'Añadir a la crónica'),
+  if (puede('cronica')) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openCroEditor(null) }, 'Añadir a la crónica'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openImport() }, 'Importar resúmenes')]));
   const filtros = h('div', { class: 'crn-f' }), content = h('div', { class: 'content crn-c' });
   page.append(filtros, content);
@@ -204,7 +204,7 @@ function viewCronica(param) {
       }
       tl.appendChild(h('article', { class: 'cro-e', id: x.id, 'data-k': 'cro.' + x._id, tabindex: '-1' }, [punto(x),
         h('div', { class: 'cro-h' }, [h('span', { class: 'cro-s', text: SEASONS[x.est - 1] || '' }), h('h3', { text: x.titulo }),
-          canWrite() ? h('button', { type: 'button', class: 'lnk', onclick: () => openCroEditor(x._id) }, 'Editar') : null]),
+          puede('cronica', S.cro[x._id]) ? h('button', { type: 'button', class: 'lnk', onclick: () => openCroEditor(x._id) }, 'Editar') : null]),
         h('div', { class: 'cro-b' }, [fig, ...parrafos(x.texto).map(p => h('p', { text: p }))])]));
     });
     content.appendChild(tl);
@@ -272,6 +272,7 @@ function imgLibre(id, sin) { return id && !Object.keys(S.cro).some(k => k !== si
 /* ---------- one entry */
 function openCroEditor(id) {
   const ex = id ? S.cro[id] : null;
+  if (canWrite() && !puede('cronica', ex)) { toast(SIN_PERMISO); return; }
   const [ca, ce] = curSeason();
   const d = Object.assign({ anio: ca, est: ce, titulo: '', texto: '' }, ex || {});
   const txIn = h('textarea', { rows: 9, oninput: ev => { d.texto = ev.target.value; } }, d.texto || '');

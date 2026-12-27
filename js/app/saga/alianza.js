@@ -9,7 +9,7 @@ import { page } from '../views.js';
 import { coordsDe, coordsTxt } from '../astro.js';
 import { S, SEASONS } from './state.js';
 import { confirmButton, datalist, dbWrite, field, fusiona, inp, localPut, openModal, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
-import { calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, reservaVis, sname, TXT_CALENDARIO, tiempoAlianza, visAnual } from './rules.js';
+import { puede, SIN_PERMISO, calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, reservaVis, sname, TXT_CALENDARIO, tiempoAlianza, visAnual } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
 import { auraCtx as sagaAura, ctxId, docAjena, enCtx, esAjena, usaAjena } from './alianzactx.js';
@@ -343,6 +343,8 @@ function opsSecreto(f) {
   else if (hay && (s || para)) d = { para: para, vt: s && s.vt && String(s.para || '') === para ? s.vt : null };  // given to another player, they choose it again
   else if (!S.seen.sec) return [];
   const mismo = (a, b) => { const c = x => JSON.stringify({ para: (x || {}).para || '', vt: (x || {}).vt || null, pc: (x || {}).pc || [], extra: (x || {}).extra || 0 }); return c(a) === c(b); };
+  // (a player only changes their own: the server refuses anything else, and the whole save with it)
+  if (S.owner !== true && (!d || !s)) return [];
   if (!d) return s ? [['secretos/' + SEC, null]] : [];
   return s && mismo(s, d) ? [] : [['secretos/' + SEC, d]];
 }
@@ -358,7 +360,7 @@ function avisaChoques(choques) {
 /* another covenant's sheet: in its own document (alianzas/{id}), with the data the lists of covenants read kept beside it */
 async function guardaAjena(f, extra, msg, id) {
   if (!S.al[id]) { toast('Esta alianza ya no está en la saga.'); return false; }
-  if (S.owner !== true) { toast('Solo el máster puede cambiar la ficha.'); return false; }
+  if (!puede('alianzas')) { toast(SIN_PERMISO); return false; }
   // (always in this covenant's context, whatever the page shows meanwhile)
   const base = enCtx(id, () => limpia(fichaDe())), mio = enCtx(id, () => limpia(f)), choques = [];
   let patch = null, ok;
@@ -536,7 +538,7 @@ function viewFicha(tab, id, ext) {
   const AJ = esAjena(), dA = docAjena(), base = '#alianza--' + (AJ ? id : 'propia');
   const D = datos();
   if (!AJ) pregenPendiente();
-  const c = AJ ? { n: dA.n } : sagaCov(), can = canWrite() && S.owner === true, doc = AJ ? null : fichaArchivo(), trib = AJ ? dA.tribunal : sagaTrib();
+  const c = AJ ? { n: dA.n } : sagaCov(), can = puede(AJ ? 'alianzas' : 'ficha'), doc = AJ ? null : fichaArchivo(), trib = AJ ? dA.tribunal : sagaTrib();
   const f = fichaDe();
   // another covenant keeps its Build Points in its resources (alianzarecursos.js): those are what counts, as in the editor
   const recA = AJ ? (S.al[id] || {}).rec || {} : null;
@@ -636,7 +638,7 @@ function viewFicha(tab, id, ext) {
   // «Sobrenatural», as in the editor: the aura, the vis, the sources of vis and the spells that last, and the enchanted items
   // (the sheets of this view always save into the covenant it shows, whatever the page shows by the time they save)
   const vistaCid = AJ ? id : null;
-  const GH = (ff, msg, extra) => guarda(ff, extra, msg, vistaCid);
+  const GH = can ? (ff, msg, extra) => guarda(ff, extra, msg, vistaCid) : null;
   const secSob = caja => {
     const vtS = f.vt.map(vtDe), ir = pestana => (can ? h('button', { type: 'button', class: 'lnk cov-edita', title: 'Abre el editor de la alianza en «' + pestana + '»', onclick: () => ctxF.abre(pestana) }, 'Editar «' + pestana + '»') : null);
     const sec = (t, kids, id) => { const bloque = h('section', { class: 'sob-sec' }, [h('h2', { class: 'sheet-h hoja-h', text: t })].concat(kids.filter(Boolean))); bloque.dataset.sob = id; return bloque; };
@@ -799,7 +801,7 @@ function filas(rows, cols, add) {
 }
 /* ---------- «Puntos de construcción»: the power level and the rows of the distribution */
 async function openPC(re, op) {
-  if (S.owner !== true) return;
+  if (!puede(cidDe(op) ? 'alianzas' : 'ficha')) return;
   const cid = cidDe(op);
   try { await cargar(); } catch (e) { /* not needed here */ }
   const f = fichaDe(cid), f0 = fichaDe(cid);
@@ -847,7 +849,7 @@ async function openPC(re, op) {
 const VT_ST = { q: '', tipo: '', cat: '', valor: '', solo: false };
 const TV = [['Ventaja|Mayor', 'Ventaja Mayor (3)'], ['Ventaja|Menor', 'Ventaja Menor (1)'], ['Traba|Mayor', 'Traba Mayor (3)'], ['Traba|Menor', 'Traba Menor (1)'], ['Gratuita|Gratuita', 'Elección Gratuita']];
 async function openVT(tipo, re, op) {
-  if (S.owner !== true) return;
+  if (!puede(cidDe(op) ? 'alianzas' : 'ficha')) return;
   if (tipo) Object.assign(VT_ST, { q: '', tipo: tipo, cat: '', valor: '', solo: false });   // from a column's button: only that kind
   const cid = cidDe(op);
   try { await cargar(); } catch (e) { toast('No se han podido cargar las Ventajas y Trabas del libro: prueba otra vez.'); return; }
@@ -882,7 +884,7 @@ async function openVT(tipo, re, op) {
       if (tipoDe(p) !== 'Traba') delete p.desc;
       redraw(); drawBal();
     }, { 'aria-label': 'Valor de ' + e.n + ' en esta alianza' });
-    const desc = tipoDe(p) === 'Traba' && valorDe(p) === 'Menor' && e.desc ? h('label', { class: 'chk cov-desc' }, [
+    const desc = tipoDe(p) === 'Traba' && valorDe(p) === 'Menor' && e.desc && S.owner === true ? h('label', { class: 'chk cov-desc' }, [
       h('input', { type: 'checkbox', checked: p.desc ? true : null, onchange: ev => { if (ev.target.checked) p.desc = true; else delete p.desc; drawBal(); } }), h('span', { text: 'Desconocida' })]) : null;
     return h('div', { class: 'cov-pick' }, [inp(p.nota || '', v => { p.nota = v; }, { placeholder: 'Nota: cuál, quién, dónde…', 'aria-label': 'Nota de ' + e.n }), val, desc,
       h('button', { type: 'button', class: 'lnk', onclick: () => { vt.splice(vt.indexOf(p), 1); redraw(); drawBal(); } }, 'Quitar')]);
@@ -1047,7 +1049,7 @@ async function openVT(tipo, re, op) {
 /* ---------- «Editar el calendario»: the season of the Aegis, the council's meetings and the master's own events (the ageing rolls and
    the vis sources come by themselves) */
 function openCalendario(re, op) {
-  if (S.owner !== true) return;
+  if (!puede(cidDe(op) ? 'alianzas' : 'ficha')) return;
   const cid = cidDe(op), f = fichaDe(cid), c = f.cal;
   const EST = SEASONS.map((n, i) => [String(i + 1), n]);
   const otros = c.otros.map(x => [x.n, String(x.est)]);
@@ -1071,7 +1073,7 @@ function openCalendario(re, op) {
 /* ---------- «Cambio en juego» («Alianzas», p. 7): what happens in play gives or takes Boons and Hooks; a Boon gained brings a Hook
    with it, and a Boon lost becomes a Hook while the characters try to get it back */
 async function openCambio(op) {
-  if (S.owner !== true) return;
+  if (!puede(cidDe(op) ? 'alianzas' : 'ficha')) return;
   const cid = cidDe(op);
   try { await cargar(); } catch (e) { toast('No se han podido cargar las Ventajas y Trabas del libro: prueba otra vez.'); return; }
   const f = fichaDe(cid), [ca, ce] = curSeason();
@@ -1258,7 +1260,7 @@ const fichaPropia = () => conPropia(() => { const f = fichaDe(); return { f: f, 
 /* new sources of vis for the saga's covenant, from the master or any player: only added at the end of the list, over the sheet as it is
    saved at that moment, so nothing else of it changes. A saga with no sheet saved yet keeps the one the page shows (the archive's) */
 async function anadeFuentesVis(filas) {
-  if (!canWrite()) return false;
+  if (!puede('fuentes')) { toast(SIN_PERMISO); return false; }
   if (!guardadaPropia() && fichaArchivo()) { try { await cargar(); } catch (e) { toast('No se han podido cargar los datos de la alianza: prueba otra vez.'); return false; } }
   return writeEstado(() => conPropia(() => {
     const st = S.estado && S.estado.ficha, g = st && st.v === 2 && st.hab ? JSON.parse(JSON.stringify(st)) : limpia(fichaDe());

@@ -1,0 +1,1292 @@
+{
+ "es": true,
+ "fuente": "«The Mysteries, Revised Edition» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "g-mitra",
+   "n": "La Legión de Mitra",
+   "pags": "118-121",
+   "pdf": 118,
+   "bloques": [
+    {
+     "h": "Cultos Mistéricos"
+    },
+    {
+     "p": "Este capítulo esboza varios Cultos Mistéricos más, que sirven de ejemplo de la variedad de intereses y de las distintas formas de organización que se encuentran ocultas en la Orden de Hermes, y que abarcan las nuevas Virtudes disponibles en The Mysteries Revised Edition. En los capítulos dedicados a un tema concreto se pueden encontrar más cultos; el Gallo Verde, por ejemplo, se encuentra en el Capítulo 5: Alquimia Hermética."
+    },
+    {
+     "p": "Como se explica en el Capítulo 3: Los narradores y los Misterios, no todos estos cultos intervendrán en todas las sagas; de hecho, es muy probable que solo uno o dos lleguen a ser importantes y que magi de los jugadores ingresen en ellos, mientras que quizá otro par se mencionen de pasada en una historia. Como son Cultos Mistéricos, esto no es un problema: muy pocos en la Orden de Hermes han oído hablar de ellos, y haber oído siquiera un rumor sobre la existencia de un culto concreto suele requerir superar una tirada de:"
+    },
+    {
+     "f": "Comunicación + Saber de la Orden de Hermes contra un Factor de Dificultad de 15"
+    },
+    {
+     "p": "Aquí los cultos reciben poco más que breves esbozos, y los verdaderos secretos y poderes de las organizaciones, si es que existen, quedan en manos de cada narrador y compañía. Se especifican Guiones de Iniciación de ejemplo, y se espera que los ejemplos de estas páginas, junto con las reglas del Capítulo 2, ofrezcan al narrador una base sólida a la hora de desarrollar sus propias tradiciones mistéricas esotéricas."
+    },
+    {
+     "p": "Los cultos que se ofrecen abarcan una amplia gama de intereses: desde ritos reconstruidos de la antigüedad clásica hasta grupos de eruditos afines que trabajan en un aspecto concreto de la magia. Los narradores deben sentirse libres de diseñar Cultos Mistéricos que cumplan una función específica en su saga y que atraigan la sensibilidad de los jugadores: estos cultos se presentan como ejemplos de lo que es posible, no como límites a la imaginación del narrador."
+    },
+    {
+     "p": "Los cultos presentados están pensados para encajar en cualquier Tribunal, pero los detalles sobre su tamaño e influencia son muy someros. Es improbable que un solo culto cuente con más de cien miembros, y todos son muchísimo más débiles en influencia y poder que incluso la más pequeña de las 12 Casas de la Orden. Aunque puedan parecer genéricos y faltos de detalle local, ese era aquí el objetivo: son ejemplos diseñados para encajar con facilidad en la mayoría de las sagas, aunque algunos estarán fuera de lugar en la saga de una compañía determinada. El narrador debe elegir cuáles, si alguno, van a aparecer en su saga."
+    },
+    {
+     "p": "Muchos de los cultos ofrecen un programa Iniciático de grados y Virtudes conferidas, pero no todos. Algunos cultos reconstruyen Iniciaciones recuperando conocimientos perdidos, y por ello cada Iniciado tiende a seguir un camino dictado por sus propias aspiraciones e intereses, y por las extrañas magias que tradujo de la peculiar tablilla de arcilla que encontró en las ruinas de la ciudad sumeria que exploró en la historia anterior."
+    },
+    {
+     "p": "Incluso donde existe un sistema de grados de Iniciación, es un ejemplo, no una norma. Ningún culto está obligado a seguir este patrón con exactitud, y a cada individuo se le pueden otorgar Virtudes distintas en la Iniciación para reflejar sus particulares aptitudes y debilidades, o su función en el culto. En caso de que un Iniciado ya posea una Virtud que se le conferiría en la siguiente Iniciación, el Mistagogo invariablemente encuentra o intenta crear un nuevo Guion de Iniciación para conferir a ese magus una Virtud alternativa. La mayoría de los Cultos Mistéricos tienen Guiones de Iniciación para al menos unas cuantas Virtudes alternativas, y por cada Virtud en la que se Inicia habitualmente poseen una pequeña biblioteca de Guiones, que describen distintos métodos de Iniciación a diversos niveles para dar cabida a Mistagogos carismáticos o menos dotados."
+    },
+    {
+     "h": "La Legión de Mitra"
+    },
+    {
+     "p": "Heroicos defensores de la Orden y herederos de una antigua tradición mágica, la Legión de Mitra recluta entre los miembros más leales de la Orden, aunque sus enemigos susurran sobre planes secretos."
+    },
+    {
+     "h": "La historia de la Legión de Mitra"
+    },
+    {
+     "p": "La Legión de Mitra es uno de los Misterios Esotéricos más públicos, y es probable que la mayoría en la Orden de Hermes haya oído al menos rumores sobre esta organización."
+    },
+    {
+     "p": "Mitra era una deidad pagana, un dios redentor cuyos misterios se dice que se celebraban el 25 de diciembre, y en quien muchos en la Orden ven un anuncio, en la antigüedad pagana, de las verdades del cristianismo. Así como el Señor, con su ministerio, crucifixión y resurrección, cumplió las profecías de las Escrituras hebreas, los adeptos de la Legión creen también que su obra de salvación y su ministerio fueron prefigurados por muchos de los Cultos Mistéricos que proliferaban en el Imperio romano en la época del ministerio de los Apóstoles. Los Legionarios ven en los misterios originales de Mitra precisamente uno de esos tenues presagios de la luz que había de venir. Conocida como la doctrina de la prefiguración, justifica así la práctica renovada de ritos paganos de la antigua magia ante quienes tienen reparos en celebrar una práctica declaradamente pagana. En realidad, sin embargo, la religión tiene poco que ver con un Culto Mistérico que celebra tanto la virtud como la excelencia personales, mediante una severa dedicación a la verdad y una lealtad inquebrantable a la Orden de Hermes."
+    },
+    {
+     "p": "Mientras que el Culto de Mitra original era declaradamente un misterio pagano, los misterios de la Legión moderna reflejan un enfoque más pragmático. Dentro de la Orden existe una agrupación de magi a quienes de cuando en cuando se llama a servir a los Quaesitores en la protección del Código, magi conocidos como Hoplitas. A estos Hoplitas se les puede convocar para marchar contra magi renegados, para ayudar a proteger a los Quaesitores en sus asuntos oficiales y para enfrentarse a criaturas mágicas hostiles o a enemigos de fuera de la Orden, o para cumplir cualquier otro deber que se les exija. Fue un grupo de tales magi, todos los cuales habían actuado con gran diligencia como Hoplitas en muchas ocasiones, el que estableció por primera vez la Legión de Mitra como organización fraternal. Hoy no todos los Legionarios son Hoplitas, y muchos Hoplitas no son miembros de la Legión de Mitra, pero los Hoplitas han estado tradicionalmente bien representados en las filas de la Legión."
+    },
+    {
+     "p": "Uno de los primeros teóricos de la nueva sociedad fue Joachim de Jerbiton, que en el curso de sus investigaciones no solo descubrió las ideas doctrinales que legitimaban, a ojos del culto, el uso de un misterio pagano (y que legitimaban además el uso que toda la Orden hace de ritos Mercurianos, y el fundamento de la Orden en magias paganas, como prefiguración de la posterior Verdad cristiana), sino que escribió también extensamente sobre el papel del culto mitraico original en las Legiones de Roma, donde fue un culto predilecto de los soldados que servían en los ejércitos imperiales."
+    },
+    {
+     "p": "La Legión de Mitra moderna sabe muy poco sobre el antiguo misterio, pero busca con avidez esa sabiduría. Joachim afirmó haber encontrado un manual Iniciático que revelaba muchas verdades, incluidos los ritos cristianizados de Mitra, libres de toda posible sospecha de infernalismo. Este libro constituye la base de la moderna Legión de Mitra, y se guarda bajo llave en el secreto Gran Templo de la Orden, donde solo puede consultarlo el Padre de la Legión en ejercicio."
+    },
+    {
+     "h": "La Legión en la actualidad"
+    },
+    {
+     "p": "La Legión de hoy mantiene su función como asociación de quienes han servido y están consagrados a la protección de la Orden de Hermes, aunque incluso quienes rara vez han desempeñado deberes de Hoplita (como parte de ese grupo o por iniciativa propia) son bien recibidos si su lealtad, valentía y honradez son de pública reputación. La Legión exige cualidades morales sobresalientes; mientras que el cristianismo admite que todos los hombres son pecadores, las raíces paganas de la Legión ponen el acento en una virtud moral extraordinaria más que en la penitencia, en una vida exuberante y heroica antes que en la humilde confesión de la culpa. Esta insistencia en la gran virtud lleva a una tendencia al orgullo, al exceso de confianza y a una visión de la moral bastante en blanco y negro, con poca paciencia para quienes se permiten una conducta moralmente ambigua o engañosa. Los Legionarios no son necios; se disfrazan y ocultan su propósito a quienes están investigando o a quienes pretenden enfrentarse si así lo requiere el cumplimiento de su función, pero hacen todo lo posible por proteger al inocente, y nada que dañe a la Orden que aman, honran y sirven."
+    },
+    {
+     "p": "Algunos susurran que esta lealtad a la Orden y a la idea de virtud puede dar lugar a Legionarios sin ningún reparo en cometer atrocidades terribles o en emplear medios dudosos contra enemigos conocidos y sus asociados, alegando que todo lo que se haga para proteger la seguridad de la Orden está justificado, pero quizá no sean más que palabras vacías de sus enemigos."
+    },
+    {
+     "p": "Aunque tradicionalmente el antiguo culto estaba restringido a los hombres, la nueva forma del misterio tiene en cuenta las palabras de san Pablo en Gálatas 3:28, que en Cristo «no hay varón ni mujer», y por ello la Legión acepta Iniciados de ambos sexos. Los candidatos a la Iniciación son elegidos por haber demostrado lo que se denomina «virtud heroica», es decir, la valentía, honradez, diligencia y lealtad que cabría esperar de una persona verdaderamente noble, digna de sostener una tarea y un honor tan grandes. Deben demostrar que son capaces de resistir la tentación y que permanecerán junto a sus hermanos en la batalla, obedeciendo las órdenes sin cuestionarlas, pero honrando siempre su sagrado deber para con el Código y la Orden. Raro es el Legionario que no ha logrado ganarse una Reputación como «Consagrado a la Orden» o similar. Ganarse tal reputación es la manera más segura de atraer la atención de la Legión y de que se acerquen sus reclutadores."
+    },
+    {
+     "p": "Los grados de la Legión se denominan rangos, y derivan del antiguo culto. Se impone una estructura de mando casi militar: los rangos inferiores responden sin cuestionar a las órdenes de los Iniciados superiores. El sistema de señas y contraseñas secretas es bien conocido dentro del culto, y todos los miembros saben la identidad de los Legionarios del rango inmediatamente superior al suyo, aunque desconocen los nombres de quienes están más arriba en la cadena de mando. En las ceremonias del templo se mantiene el anonimato, y todos van ataviados y enmascarados simbólicamente, tanto de forma mundana como mágica. Se rumorea que Magvillus tiene una lista de todos los miembros de la Legión, y que elige a sus Hoplitas de esta lista con preferencia sobre todos los demás, pero a los Legionarios se les enseña a no revelar su pertenencia al culto a los Quaesitores, y muchos fuera de la Legión se preguntan si las pretensiones de la Legión de una estrecha vinculación con los Quaesitores tienen algún fundamento real. La verdad es que nadie, salvo el Padre de la Legión y el Primus de la Casa Guernicus, lo sabe realmente, y ninguno de los dos habla del asunto. Tanto si los Quaesitores como grupo apoyan a la Legión como si desconfían de ella, lo cierto es que hay Quaesitores dentro de la estructura de la Legión. Como en la mayoría de los Cultos Mistéricos, mucho es incierto y queda en manos de cada narrador decidir lo que conviene a su saga."
+    },
+    {
+     "p": "El tamaño y el alcance de la Legión son también muy discutidos. Por lo general se piensa que la Legión es grande, poderosa y bien ordenada y que se ha extendido por todos los Tribunales, pero, debido al sistema de rangos, al secreto y a la estructura basada en los Tribunales, nadie por debajo del rango de Heliodromus puede afirmarlo con certeza. Solo a los miembros de rango muy alto se les invita a asistir a las reuniones en el Gran Templo, cuya ubicación exacta es un secreto celosamente guardado, pero que la leyenda sitúa en una caverna en algún lugar del Tribunal de los Grandes Alpes. Nadie puede saber con certeza si es una fuerza poderosa y bien organizada de Hoplitas entregados o una pequeña asociación informal de mystae. Bien podría ser que el poder y la influencia exactos de la Legión varíen de un Tribunal a otro; solo el narrador lo sabe con seguridad. Sea cual sea la verdad, se habla mucho de la Legión, que sirve de base a muchas leyendas y rumores en la Orden."
+    },
+    {
+     "h": "La estructura de la Legión"
+    },
+    {
+     "p": "Los ritos de Mitra se practican en templos subterráneos, situados en auras Mágicas fuertes. Los templos suelen contar con abundante decoración de estilo romano: mosaicos, estatuas y columnas, todo ello con marcados motivos militares. Las celebraciones que tradicionalmente tenían lugar el 25 de diciembre fueron trasladadas por Constantino a la fecha más apropiada del equinoccio de verano, para que los miembros pudieran asistir a la iglesia si así lo deseaban."
+    },
+    {
+     "p": "Los templos están atendidos por grogs leales, o Auxiliares, que son extremadamente disciplinados y están bien entrenados en las artes del combate, y a quienes a menudo se llama para apoyar a los miembros en sus misiones. La Legión Auxiliar está abierta a grogs y compañeros fieles, y sus rangos reflejan la estructura de la Legión, pero tiene un mando independiente. Una maga que viaje por asuntos de la Legión puede toparse en el camino con un grupo de mercenarios que aparentemente deciden unir su suerte a la de ella —y solo la Iniciada sabe que son Auxiliares del templo, pues hacen mucho por ocultar su filiación y aparentan prestar poca atención a la maga a la que sirven. Cuando concluye el asunto en cuestión, se marchan tan discretamente como llegaron."
+    },
+    {
+     "p": "La Legión se divide en rangos equivalentes a los grados de otros Cultos Mistéricos. A continuación figuran los títulos y funciones oficiales de los distintos rangos, junto con su emblema simbólico y su planeta, que determina los colores de las túnicas y los accesorios que se llevan en las ceremonias."
+    },
+    {
+     "c": "Primer rango: Cuervos"
+    },
+    {
+     "p": "Cuervo de Mitra es el primer rango de Iniciados. Los Cuervos se eligen entre quienes demuestran el ideal requerido de virtud heroica. La ceremonia de Iniciación en sí es sencilla, pero requiere una Ordalía: prestar un juramento mágico que graba a fuego en el ser del Iniciado un nuevo defecto menor de personalidad: Condicionado (Legión de Mitra). Luego se les enseña una serie de palabras y frases secretas, y se les entrega una copa con un caldo de hierbas amargas, como símbolo de sus nuevos deberes. A partir de entonces pueden ser convocados en cualquier momento por Iniciados de rango superior, si una crisis amenazase la Orden. Su función es llevar mensajes y actuar como los ojos y oídos de la Legión, vigilando en busca de signos de corrupción y recogiendo información vital. Se les enseña la Virtud Voluntad de Hierro mediante un proceso de entrenamiento que dura toda una estación, mientras aprenden el deber de la Legión de servir incansablemente y sin queja."
+    },
+    {
+     "p": "Por lo general se usa un pequeño objeto de color naranja para adornar la vestimenta diaria de la maga, como señal de su nuevo compromiso."
+    },
+    {
+     "c": "Segundo rango: Esposas"
+    },
+    {
+     "p": "El segundo rango de la Legión es Esposa de Mitra. A las Esposas se les encarga organizar activamente a los Cuervos y asignar misiones de reconocimiento y recogida de información. La Iniciación de las Esposas suele implicar un Guion de Iniciación que exige una Búsqueda para investigar algún asunto menor que pueda ser preocupante, y evaluar si hay un riesgo para la Orden en su conjunto. Si el Iniciado muestra la debida contención y buen juicio, y llega a una conclusión razonable, alcanza este rango. Las Esposas están simbólicamente casadas con la Orden, y deben mostrar la obediente lealtad que una esposa muestra a su marido. A menudo los Iniciados aprenden, durante una estación de cuidadosa instrucción bajo los Leones (Iniciados de alto rango que residen en el templo), la Virtud Perspicaz, inculcada mediante extraños ritos mágicos."
+    },
+    {
+     "p": "Las Esposas suelen adoptar una prenda de color verde como señal secreta de su rango. El símbolo de este rango es una lámpara, que representa la luz de la verdad que debe arrojarse sobre los enemigos de la Orden."
+    },
+    {
+     "c": "Tercer rango: Soldados"
+    },
+    {
+     "p": "Los Soldados de Mitra son los heroicos campeones de la Legión. Constituyen la mayoría de los miembros, y la mayor parte nunca pasa de este grado de Iniciación, ni lo desea. El Guion de Iniciación casi siempre exige una Búsqueda para encontrar y derrotar a un terrible enemigo de la Orden, sea un poderoso hechicero menor, un monstruo voraz o una siniestra conspiración. No se indica ningún enemigo concreto, sino que al aspirante a Soldado se le comunica el requisito y se le deja que lo cumpla. Algunos han salvado la vida de un Quaesitor; otros han ayudado a un parens a dar muerte a su filius objeto de una Marcha, mientras que otros han descubierto una corrupción y han contribuido decisivamente a que se haga justicia. La hazaña debe ser heroica y, aunque la ayuda de sus sodales y de la Legión no resta valor al acto, debe ser iniciada y dirigida principalmente por el aspirante a Iniciado, que además debe tener en ella el papel más destacado. Una vez representada esa historia, se vuelve a llamar al Iniciado al templo, donde emprende una tercera estación de entrenamiento, en el curso de la cual se le enseña una de las Virtudes místicas del guerrero: la Virtud Reservas de fuerza o Constitución resistente."
+    },
+    {
+     "p": "Se les entrega una lanza como símbolo de que han derrotado al dragón de la iniquidad; los Soldados prefieren un manto rojo sangre, aunque otros adoptan el símbolo de Marte o un toro, el signo de Mitra, como emblema de su afinidad con la Legión."
+    },
+    {
+     "c": "Cuarto rango: Leones (Capitán)"
+    },
+    {
+     "p": "Muy pocos miembros de la Legión aspiran al rango de Capitán, como también se conoce a los Leones, pues la tasa de mortalidad y el precio del servicio son altos. Quienes han demostrado sin lugar a dudas su lealtad a la Legión y a la Orden aprenden que la Legión conserva secretos del antiguo Culto de Mitra. A quienes entonces preguntan por la naturaleza de esos secretos, mostrando discreción y a la vez perseverancia al hacerlo, se les pone a prueba para ver si son aptos para ser admitidos en los grados superiores. El requisito aquí es la sabiduría; se invita a los candidatos capaces de demostrar un buen juicio infalible, pero antes deben probar su valía."
+    },
+    {
+     "p": "El Guion de Iniciación siempre exige Búsquedas, incluida una en la que el Iniciado manda a varios Soldados y a los Auxiliares asociados en una misión de vital importancia. Se enseña la Virtud Inscribir el Alma, pero el poder mundano del puesto en la Legión supera con mucho los beneficios de este secreto."
+    },
+    {
+     "p": "A los Leones se les enseñan también los secretos de cómo el Culto de Mitra prefiguró el cristianismo, y aprenden muchos de los misterios de la antigüedad. El símbolo de este rango es una pala; el León muere simbólicamente a su antigua vida y renace como servidor de la Orden, pero en esa servidumbre gana fuerza. El azul intenso es el color preferido por los Leones, que a menudo lucen una insignia de un león dorado como símbolo de su autoridad."
+    },
+    {
+     "p": "Se exige a los Leones que pasen siete años viviendo en el templo, sirviendo como Iniciadores y fortaleciendo a la Legión en su Tribunal (y obteniendo una bonificación de +5 a su siguiente Total de Iniciación, a pesar del límite normal de +1 a la bonificación por el tiempo dedicado a servir a un Culto Mistérico, pues siete años es un servicio excepcional). Aunque mantienen su vinculación con sus alianzas de origen, y pueden pasar en ellas una estación al año cumpliendo sus deberes, ahora están dedicados principalmente a misterios más profundos. Muchos Leones, sin embargo, disfrutan Iniciando a sus compañeros de alianza y guiándolos en heroicas aventuras al servicio de la Legión."
+    },
+    {
+     "c": "Quinto rango: Persa"
+    },
+    {
+     "p": "Este es el rango más alto al que es probable que aspiren los personajes de los jugadores. El origen del título se pierde en la noche de los tiempos, pero a veces se dice que es Perseo. Vestido de plata y luciendo el signo de Tauro, el Persa es casi siempre el miembro de mayor rango de la Legión en el Tribunal, y actúa como general. Porta una hoz simbólica de plata, y la Iniciación a este rango suele exigir el sacrificio del talismán que el magus tenga, para que pueda encantar la hoz como sustituto. Al Persa siempre se le Inicia en el misterio de los familiares espirituales, y comprende plenamente muchos secretos que no pueden exponerse aquí, sino que quedan a la invención del narrador. El Persa tiene una influencia considerable sobre los miembros de la Legión, y se le invita a los ritos internos que la Legión celebra en el Gran Templo, donde conocerá a los del sexto rango, tanto a los siete miembros del rango de Heliodromus, vestidos con túnicas doradas, como al Padre, vestido por entero de negro, de quien algunos susurran que abandonó este mundo hace mucho y permanece solo como un Fantasma Viviente, encadenado para siempre al templo por un deber que se extiende mucho más allá de la muerte."
+    },
+    {
+     "caja": "La verdad sobre el mitraísmo",
+     "p": [
+      "El diminuto puñado de eruditos Herméticos que han investigado el asunto tienen pocas dudas de que las raíces del culto mitraico original estaban en el zoroastrismo y en un misterio astrológico. Sin embargo, los adeptos de los Misterios zoroastrianos (detallados en Realms of Power: The Divine) se muestran en general indiferentes a la Legión. También se ha relacionado el mitraísmo con Sol Invictus, pero los magi de Sol Invictus y la Legión tienen hoy poco en común."
+     ]
+    },
+    {
+     "caja": "Un Guion de Iniciación típico de los Cuervos",
+     "p": [
+      "Los Mistagogos que Inician a aspirantes en los Cuervos son normalmente Leones, han alcanzado un Saber de la Legión de Mitra de al menos 6 y suelen tener una Presencia de +1 o más. Ellos mismos habrán sido Iniciados en la Virtud Voluntad de Hierro, de modo que, con la reducción de –3 al nivel objetivo por la primera Iniciación tras una Ordalía Menor, el Nivel Objetivo es 12, y se emplea normalmente un Guion de Iniciación que concede una bonificación de +5.",
+      "El Guion habitual tiene dos componentes: una Búsqueda que debe jugarse, y una actividad estacional (Sacrificio) que se realiza bajo los Auxiliares en el templo. El Iniciado debe completar un largo viaje, que tradicionalmente consiste en buscar a un Legionario leal que en ese momento esté profundamente inmerso en el combate contra los enemigos de la Orden y entregarle un mensaje, afrontando los peligros que esto le depare. Si es capturado o conduce al enemigo hasta el Legionario, se espera de él que se suicide, si no puede escapar ni lograr un rescate inmediato, antes que traicionar ante el enemigo los secretos de la Legión. (+3 Búsqueda)",
+      "El Iniciado debe después dedicar una estación a trabajar con el culto en ejercicios destinados a mejorar su voluntad, soportando duras condiciones y privaciones, y resistiendo la tentación en nombre del deber, lo que otorga experiencia por exposición en Saber de la Legión de Mitra y una bonificación de +1 al Guion. Hay una bonificación de +1 por adecuación simpática, para un total de un Guion de Iniciación de +5.",
+      "Los Mistagogos menos carismáticos o de rango inferior, con menos conocimiento del Saber de la Legión de Mitra, emplean a veces Guiones más arduos, que exigen mayores esfuerzos por parte del Iniciado. El culto tiene muchos Guiones variados a diversos niveles para esta Iniciación, pero rara vez usa uno de menos de +5, incluso si el Mistagogo es muy capaz, pues desea que el Iniciado demuestre su valía. Si ya se posee Voluntad de Hierro, se Inicia en su lugar en otra Virtud (como Determinación), generalmente con un Guion similar."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g-filosofos",
+   "n": "Filósofos de Roma",
+   "pags": "122-124",
+   "pdf": 122,
+   "bloques": [
+    {
+     "h": "Los Filósofos de Roma"
+    },
+    {
+     "p": "Érase una vez, yo, con mi poder, convirtiendo el aire en agua, y el agua a su vez en sangre, y solidificándola en carne, formé una nueva criatura humana —un niño— y produje una obra mucho más noble que la de Dios Creador. Pues Él creó al hombre de la tierra, pero yo del aire, cosa mucho más difícil; y de nuevo lo deshice y lo devolví al aire, mas no antes de haber colocado su retrato y su imagen en mi alcoba, como prueba y memoria de mi obra."
+    },
+    {
+     "p": "— Simón el Mago, de las Recognitiones Clementinas"
+    },
+    {
+     "h": "La historia de los Filósofos"
+    },
+    {
+     "p": "Este grupo sumamente reservado, explícitamente no cristiano, es quizá uno de los Cultos Mistéricos más profundamente ocultos de la Orden de Hermes. Afirma descender del archiheresiarca Simón el Mago, bien conocido en la Iglesia por su enfrentamiento con los Apóstoles, que se narra en la Biblia (Hechos 8:9-24). Este pasaje relata cómo intentó comprar el Espíritu Santo, creyendo que era un secreto mágico. Célebre como padre del gnosticismo y de falsas doctrinas, la tradición de la Iglesia lo sitúa más tarde en Roma, donde fundó un culto que lo adoraba como a un dios, según atestigua san Justino."
+    },
+    {
+     "p": "Los Padres de la Iglesia cuentan dos versiones de su muerte. Hipólito de Roma, en su libro Philosophumena, cuenta cómo Simón el Mago, reprendido de nuevo por san Pedro, regresó a su Samaria natal y, tras jactarse de su capacidad para sobrevivir a la muerte y resucitar, fue enterrado en una tumba de la que, a pesar de sus afirmaciones, nunca salió."
+    },
+    {
+     "p": "Los apócrifos Hechos de san Pedro cuentan, sin embargo, una historia distinta, quizá más conocida y representada a menudo en el arte de la Iglesia y en los sermones. Simón volvió a enfrentarse a los Apóstoles en la corte del emperador Nerón. Nerón, impresionado por las habilidades de Simón, propuso una competición entre Simón el Mago y los apóstoles Pedro y Pablo, que se celebraría en el Foro a la vista de todos los ciudadanos principales de Roma, quienes decidirían qué doctrinas eran las correctas. Simón el Mago invocó a unos espíritus que lo alzaron por los aires, permitiéndole levitar muy por encima del Foro abarrotado, para asombro y deleite del emperador y de los ciudadanos. Pedro y Pablo se negaron a participar en este vulgar certamen y, en cambio, se limitaron a rezar a Dios, y de pronto Simón cayó gritando desde el aire y sufrió heridas horribles al estrellarse contra las losas de la Via Sacra, justo a las afueras del Foro. Murió poco después a causa de sus heridas, y en el lugar donde cayó hay hoy una iglesia dedicada a los dos santos, Pedro y Pablo. Los viajeros que van a Roma pueden visitar la iglesia todavía hoy, y muchos miembros piadosos de la Orden de Hermes lo hacen como recordatorio del terrible precio de la soberbia."
+    },
+    {
+     "p": "No obstante, la mayoría de las fuentes reconoce que Simón el Mago no era un diabolista ni un aliado del reino Infernal, sino un mago. Buscador sincero de poder mágico, sus creencias (que se exponen y refutan en las Pseudoclementinas) giraban en torno a un complicado conjunto de principios filosóficos que creía que eran el camino al poder mágico y, en última instancia, a la apoteosis o deificación. No obstante, sostiene la Iglesia, de sus doctrinas erróneas surgió todo el gnosticismo posterior y, por tanto, la mayoría de las herejías. La Iglesia tardó muchos siglos en refutar sus errores y erradicar estas creencias, pero al final triunfó, y el gnosticismo quedó aparentemente destruido."
+    },
+    {
+     "p": "Sin embargo, entre los magos hubo muchos que vieron en el gnosticismo muchas cosas que percibían como verdaderas. ¿Era posible, se preguntaban, salirse de la creación por medio de la magia y llegar a ser como los dioses paganos de antaño, una deidad mágica inmortal? ¿Acaso los héroes de antaño no fueron capaces de alcanzar la trascendencia y, mediante la apoteosis y el conocimiento de nombres secretos y pavorosos secretos mágicos, llegar finalmente a convertirse ellos mismos en Daimons?"
+    },
+    {
+     "p": "Aunque la mayoría cree que este secreto se perdió en la Edad de Oro, y que los Daimons no son en realidad el espíritu o genius de quienes vivieron, sino reflejos mágicos de sus logros, otros siguen igualmente convencidos de que es posible ascender y convertirse en héroes mágicos inmortales. Expresar tales pensamientos abiertamente es invitar a un juicio por herejía si la Iglesia se entera, y pocos son tan audaces en su pensamiento, tan temerarios en su ambición, tan llenos de orgullo. A esos pocos que lo son suele abordarlos el grupo que responde al inocuo nombre de Los Filósofos de Roma."
+    },
+    {
+     "h": "Los Filósofos en la actualidad"
+    },
+    {
+     "p": "Hay dos corrientes enfrentadas en el pensamiento gnóstico: la Ascética, que busca la pureza espiritual mediante la mortificación de la carne; y la Sensual, que busca el poder y la gloria, y alcanzar la inmortalidad viviendo la vida al máximo, en especial disfrutando de la alabanza y adoración de otros y gratificando la carne. Los Filósofos de Roma pertenecen sin duda a la segunda escuela, y su temeraria búsqueda del vino, las mujeres (y/o los hombres) y la música es una peculiar manifestación del deseo de inmortalidad. El objetivo del culto es claro: la inmortalidad mediante el logro de la apoteosis, convirtiéndose en un dios por el ascenso al Salón de los Héroes. Algunos susurran que a quienes logran esta meta se les ve en los cielos como una nueva estrella, o nova stella, pero otros se burlan de ello como de una leyenda. Si se ha logrado, o si siquiera puede lograrse, es materia de disputa."
+    },
+    {
+     "p": "El grupo lleva un estilo de vida peculiarmente paradójico. Por una parte, sus miembros se entregan a un riguroso estudio de antiguos textos teológicos que denuncian el gnosticismo, para aprender de lo que se condena los secretos que desean perseguir. (Los manuscritos gnósticos en sí son atesorados pero raros; a menudo es más fácil reconstruir, a partir de la denuncia de sus adversarios, cuáles son los caminos correctos.) En marcado contraste con este énfasis erudito, abrazan también un apasionado amor por los placeres terrenales y los pecados de la carne. Si se les reprocha su vida libertina, suelen observar que la Escritura enseña que hay más alegría en el Cielo por un solo pecador que se arrepiente que por 99 hombres buenos, y que, por tanto, pecando y arrepintiéndose repetidamente se elevan a los ojos de Dios. Tales cinismos y absurdos teológicos son muy queridos por estos cultistas profundamente heréticos, cuyo único interés real en los estudios dentro de la Iglesia es aprender los secretos de aquellos cuyas creencias y prácticas mágicas la Iglesia suprimió."
+    },
+    {
+     "p": "La licenciosidad, la depravación y las pasiones carnales a las que se entregan estos magi no son en realidad una simple distracción de los fines del culto de los Filósofos, sino una parte importante de la celebración de sus propias personalidades y egos; persiguiendo sus propios deseos, creando una leyenda en torno a sí mismos y sus hazañas y atrayendo a adoradores y devotos confundidos, esperan trascender la carne aceptándola, abrazándola y, en cierto sentido, colmándola, lo que les permitirá finalmente pasar a una gloria mayor en el otro mundo, preparados para la deificación por haber abrazado absolutamente su humanidad en este. El cultivo de un orgullo increíble y de una absoluta confianza en sí mismos son partes importantes de su camino, y si se dice que a Alejandro Magno había que recordarle que no era un dios, el sincero deseo de los Filósofos es que sus amigos les recuerden a diario que son como dioses."
+    },
+    {
+     "p": "Aunque el exceso de confianza, el orgullo y unas increíbles ganas de vivir puedan parecer virtudes muy poco atractivas, quizá no sean atributos infrecuentes entre los magi Herméticos, que ya están muy por encima de la multitud mundana en poder. Los miembros de los Filósofos creen que su Don los hace, al menos potencialmente, inmortales y capaces de deificación. Otros magi se han preguntado en el pasado si ellos mismos son del todo humanos, y los Filósofos se consideran algo más y más grande. Curiosamente, a menudo son personas carismáticas y populares, y sus extrañas creencias no suelen provocar el tipo de resentimiento que cabría esperar. Sin embargo, la mera licenciosidad y el exceso por sí solos no son un camino al poder mágico: sin las enseñanzas mágicas y místicas del culto, no son más que una vía directa a la condenación."
+    },
+    {
+     "caja": "Guion de Iniciación típico de los Filósofos de Roma",
+     "p": [
+      "La singular mezcla de gratificación sensual e inquietudes eruditas y espirituales de los Filósofos da lugar a Guiones de Iniciación muy extraños. El culto tiende a atraer a Iniciados con una Presencia alta (lo que resulta útil, ya que en este culto es habitual la autoIniciación tras investigar en antiguos papiros desmenuzados e idear tus propios Guiones experimentales) y un Saber de (Culto Mistérico) de al menos 6. La bonificación del Guion suele rondar +6 para esta Iniciación.",
+      "Un Guion de Iniciación típico para la Synthemata Hermética (normalmente la primera Iniciación que se enseña a los nuevos Filósofos) se basa en un antiguo códice gnóstico en papiro recuperado de las arenas cercanas a Alejandría. Ha sido muy modificado por sucesivas generaciones de Mistagogos, pero todavía incluye el canto de mil y un nombres de poder bajo la luna llena (bonificación simpática +1), y que el Iniciado vista una costosa túnica blanca, lleve una corona de oro y vaya descalzo. Debe prepararse un incienso caro con raras hierbas de Oriente Próximo; el coste total y la dificultad de las gestiones para adquirir estas cosas son considerables (Sacrificio de riqueza mundana +1). Debe dedicarse al menos una estación a estudiar con el Mistagogo, para dominar la base de las Synthemata, la «gramática» con la que se construyen estas potentes expresiones simbólicas de la naturaleza de las entidades (+3 de bonificación por el tiempo que sacrifica el Mistagogo). El Mistagogo debe ser generosamente recompensado, tanto en bienes materiales como con el trabajo del Iniciado, lo que requiere una estación más de trabajo a las órdenes del Mistagogo (tiempo que sacrifica el Iniciado +1)."
+     ]
+    },
+    {
+     "h": "La estructura de los Filósofos de Roma"
+    },
+    {
+     "p": "Los Filósofos de Roma forman congregaciones poco estructuradas de eruditos afines, y a veces atraen a Iniciados que hacen de adoradores, tanto mágicos como mundanos. En última instancia esperan usar estas congregaciones para obtener el poder necesario para el ascenso, aunque esto sigue siendo una ambición teórica para la mayoría de los Filósofos, que suelen sucumbir a su vida disipada o a una muerte accidental mucho antes de poder esperar alcanzar esa meta."
+    },
+    {
+     "p": "A todos los Iniciados que son instruidos por un Mistagogo del culto ya establecido se les enseña primero el secreto de la Virtud Nombre Verdadero, y normalmente después el misterio de la Evocación Hermética, pero hacen falta una ambición despiadada y un gran potencial para que los maestros del culto enseñen cualquier otra Virtud."
+    },
+    {
+     "p": "Los Filósofos tienen un sistema laxo de contraseñas y señas secretas con las que pueden identificarse entre sí, pero muchos son bastante solitarios en sus búsquedas, y a menudo las señas son poco más que deslizar, en una conversación aparentemente inocua, referencias a filósofos declaradamente paganos o gnósticos. No hay un sistema fijo de grados ni un orden en que se adquieran las Virtudes; a menudo el Iniciado debe descubrirlas por sí mismo, esforzándose por adquirir fragmentos de textos antiguos y luego estudiando los secretos mágicos para adquirir Saber de los Filósofos de Roma, antes de inventar sus propios Guiones de Iniciación y ejercer de Mistagogo de sí mismo. Algunos miembros de los Filósofos tienen muy poco contacto formal con el culto después de que un miembro ya existente los introduzca en las enseñanzas."
+    },
+    {
+     "p": "Las congregaciones de los Filósofos sí enseñan sus secretos. Pero la naturaleza egoísta y egocéntrica del culto hace que ni siquiera entonces se enseñe a menudo a los Iniciados. No obstante, al miembro del culto despiadado, disipado y extremadamente egoísta que se lleve bien con los demás se le Iniciará en todas las Virtudes de la escuela de la teúrgia hermética, y con el tiempo puede esperar aprender el secreto del ascenso al Salón de los Héroes, aunque no se conoce ningún Guion de Iniciación para este rito; si alguna vez se ha logrado, el nuevo dios destruyó el texto para ocultar el camino. Por tanto, el Iniciado que busque el ascenso debe idear su propio Guion de Iniciación experimental: convertirse en un dios no es asunto fácil."
+    },
+    {
+     "p": "El último secreto requiere un número considerable de magi que apoyen el ascenso del Iniciado, y los aspirantes a menudo intentan construir una poderosa red de cultistas con El Don que ayuden y cumplan cualquier deber que se requiera, mágico o físico, con la esperanza de pequeñas recompensas y bendiciones mágicas, o por una lealtad y devoción mal entendidas. Tal devoción sigue siendo importante incluso después de un ascenso logrado; solo si se sigue invocando al nuevo Daimon puede este esperar crecer y hacerse más poderoso, y el Aspecto que se invoca puede recompensar y ayudar a quienes le ayudaron a alcanzar la inmortalidad."
+    }
+   ]
+  },
+  {
+   "id": "g-hermes",
+   "n": "Hijos de Hermes",
+   "pags": "124-126",
+   "pdf": 124,
+   "bloques": [
+    {
+     "h": "Los Hijos de Hermes"
+    },
+    {
+     "p": "Un culto mágico mesiánico, dirigido por un líder carismático a quien se tiene por un dios viviente, que está causando escándalo y consternación en toda la Orden con sus extraordinarias afirmaciones. ¿Podrían ser ciertas?"
+    },
+    {
+     "h": "La historia de los Hijos de Hermes"
+    },
+    {
+     "p": "La mayoría de los Cultos Mistéricos afirman encarnar la sabiduría de los antiguos, pero pocos lo hacen tan literalmente como el líder de este culto pequeño pero cada vez más activo, que desafía en todos los sentidos la idea corriente de lo que es un Culto Mistérico y de cómo se comporta. Mientras muchos miembros de Cultos Mistéricos tratan de ocultarse y guardar sus secretos, a los Hijos de Hermes les gusta regodearse en su notoriedad, que crece rápidamente en la Orden de Hermes. La mayoría de los Cultos Mistéricos son extremadamente selectivos a la hora de elegir a quién divulgan sus secretos e Inician; el proselitismo y el fervor evangélico de los Hijos de Hermes hacen de ellos algo bastante excepcional. Algunos han llegado a sugerir que no es en absoluto un Culto Mistérico; desde luego, ninguno de los demás cultos desea que se le asocie con él, lo que quizá contribuya no poco a la obsesión paranoica de los Hijos con la conspiración que, según creen, controla y esclaviza a la mayoría de la Orden de Hermes."
+    },
+    {
+     "p": "Sobre los Hijos escasean los hechos, pero no las opiniones. A su líder se le conoce hoy como Hermes el Bienaventurado, y el advenimiento del culto puede fecharse sin problemas en los últimos años del siglo XII, hace unos 30 años. Aunque la identidad y la Casa originales del magus que ahora se conoce como Hermes se han perdido y son objeto de agria disputa, se sabe que la revelación con la que empezó el culto lo convenció de que había ascendido a la inmortalidad. Los críticos del culto se apresuran a denunciar que esto no es más que el resultado de un terrible episodio de Crepúsculo en un magus ya confuso y muy deformado. Aunque su origen y los hechos que subyacen al episodio siguen siendo confusos, muy pocos fuera de los Hijos aceptan su pretensión de haber alcanzado la apoteosis."
+    },
+    {
+     "p": "Hoy se presenta como un varón bronceado de unos 21 años, de una belleza increíble. Su carisma es innegable —está bendecido con una Presencia mítica— y sus discípulos, hombres y mujeres, a menudo parecen estar locamente enamorados de él, lo veneran como a un dios viviente y le sirven con una devoción servil."
+    },
+    {
+     "p": "El culto llamó por primera vez la atención de los Quaesitores durante una visita del Bienaventurado al Tribunal de Hibernia, donde hizo varias profecías sobre el inminente derrumbamiento de la Orden de Hermes y su control por sociedades secretas. Se intentó llevarlo a juicio, pero de algún modo convenció al Tribunal de su inocencia, y uno de los jóvenes Quaesitores, Erin, se marchó con él, y hoy sirve a la diestra del Bienaventurado como uno de sus discípulos más leales."
+    },
+    {
+     "p": "Aunque la mayoría de los cultos hunden sus raíces en una larga y oscura historia de tradición mágica, los Hijos sostienen que el Bienaventurado no es otro que Hermes Trismegisto renacido. Entre sus discípulos se cree además que en vidas anteriores fue Pitágoras, Simón el Mago, Alejandro Magno y un sinfín de otras figuras poderosas y míticas. Y se dice que es capaz de ayudar a sus seguidores a recordar sus vidas pasadas: su colaboradora más estrecha y consorte, Cleopatra, fue al parecer la reina egipcia de ese nombre en una vida anterior."
+    },
+    {
+     "p": "Fuera del Círculo Interno poco se sabe en realidad de la teología o las creencias del Bienaventurado, pues sus enseñanzas se consideran sagradas, pero los Quaesitores están seguros de que en alguna ocasión ha hecho comentarios en los que se arroga un papel mesiánico que haría que lo ejecutasen por herejía del más negro matiz si la Iglesia llegase a dar con él. Aunque para muchos esta sería una solución muy útil para una espina clavada en el costado de la Orden, las doctrinas del Bienaventurado dictan que solo quienes tienen El Don pueden participar en su sistema de salvación, y no intenta hacer proselitismo ni siquiera entre los grogs y compañeros de la Orden, de quienes (se rumorea) ha afirmado que poseen almas de perros y de cerdos respectivamente, renacidas en ellos por metempsicosis."
+    },
+    {
+     "h": "Los Hijos de Hermes en la actualidad"
+    },
+    {
+     "p": "Aunque circulan muchas afirmaciones sobre las enseñanzas y creencias exactas del Bienaventurado, está claro que él cree que debe reformar la Orden, y que una conspiración de Cultos Mistéricos controla actualmente casi todas las alianzas. Dos de sus seguidores fueron recientemente objeto de una Marcha por crímenes cometidos al asaltar la alianza de Duresca, en el Tribunal de Iberia, a la que el folclore Hermético señala desde hace mucho como el centro de una conspiración de la Casa Guernicus para controlar la Orden en épocas pasadas. Los miembros del culto suelen aludir oscuramente a tales asuntos, y sugieren que la Escisión de la Casa Tremere no fue tan efectiva como la Orden prefiere creer, o incluso que la Casa Diedne pudo ser del todo inocente de cualquier delito, pero fue destruida por intentar sacar a la luz la terrible verdad de los Maestros Secretos. Tales alegaciones suelen resultar imposibles de probar, pues los testigos se niegan a declarar, y quienes investigan al magus salen, después de una entrevista personal franca y completa, con la convicción de que puede haber algo de verdad en sus enseñanzas, y de que es en todos los sentidos un miembro admirable y útil de la Orden de Hermes."
+    },
+    {
+     "p": "No se conoce el alcance ni la difusión exactos de los Hijos de Hermes, y los rumores sitúan actualmente al Bienaventurado residiendo en una alianza fortificada en lo alto de una montaña de los Cárpatos, como huésped permanente en Durenmar o —quizá lo más probable— en una alianza establecida en un barco que surca los mares sin cesar, pasando de la jurisdicción de un Tribunal a la de otro antes de que los Quaesitores puedan actuar contra él."
+    },
+    {
+     "h": "La estructura de los Hijos de Hermes"
+    },
+    {
+     "p": "Los Hijos son un ejemplo de culto moderno, fundado por un líder intensamente carismático que afirma haber ascendido a la divinidad. Hasta qué punto son conocidos es cosa de cada narrador, pero las creencias en una oscura conspiración, una catástrofe inminente y una salvación mágica para los elegidos (con El Don) por un Hermes renacido resultan atractivas para algunos desencantados de la Orden, en especial magi jóvenes. Probablemente no haya más de 30 miembros del culto repartidos por la Europa Mítica, con un Círculo Interno formado por el Bienaventurado, Cleopatra, Erin y otros cuatro magi."
+    },
+    {
+     "p": "El sistema de Iniciación de los Hijos es muy poco común. Los miembros del Círculo Interno afirman que Hermes conoce todos los misterios y está familiarizado con todas las escuelas, pues las creó todas. Se envían misioneros a reclutar nuevos miembros. Al aceptar la verdad de las afirmaciones del Bienaventurado, a la maga se le enseña durante una estación Saber de los Hijos de Hermes, y luego se la Inicia en una Virtud Mistérica y se le entrega una copia del Guion de Iniciación. Queda entonces obligada a pagar las cuotas anuales, que se abonan en dos o más peones de vis, enviados por Gorro Rojo a un lugar distinto cada año. Se la anima ahora a Iniciar a más magi en los Hijos, y ejerce de Guardiana de la Fe local, recaudando el mismo impuesto de vis de cada uno de sus nuevos reclutas, que a su vez están obligados a reclutar más magi y recoger sus cuotas. Desde hace algunos años se han recogido grandes cantidades de vis que se han remitido a la sede secreta del culto; se desconoce con qué fin. El proceso no siempre es de un solo sentido; a veces miembros veteranos de los Hijos, o incluso jóvenes aparentemente escogidos al azar, reciben una enorme cantidad de vis: quizá dos torres (20 peones). Se dice que tales regalos aparentemente aleatorios sirven a los fines del Bienaventurado, pero nadie lo entiende de verdad, salvo el Círculo Interno, que guarda silencio al respecto."
+    },
+    {
+     "p": "A veces circulan nuevos Guiones de Iniciación por el culto, y a quienes proporcionan un Guion de Iniciación y las tradiciones mágicas de otro culto, enseñando el Saber de ese culto a un misionero, a menudo se les agasaja y recompensa por su lealtad y servicio a los Hijos, e incluso pueden sobrevivir a la venganza de aquellos a quienes han traicionado."
+    },
+    {
+     "p": "Los mensajeros del Bienaventurado piden también de vez en cuando libros, aprendices y otros recursos, y raro es el miembro del culto que deja de hacer una «ofrenda de amor» de este tipo. Corren rumores de grandes ritos celebrados en secreto con la Comunión Entre Magi que confieren poder al Bienaventurado, pero poco saben de ello los ajenos."
+    },
+    {
+     "p": "Se sabe que las enseñanzas del Bienaventurado son un sistema mágico de teología sumamente complejo, que bien puede tener raíces gnósticas u orientales y que es muy sincrético, combinado con un sencillo sistema de filosofía moral que pone el acento en la fraternidad, el amor, la devoción al culto y la libertad personal. Aceptando todas las verdades mágicas como expresiones de la Verdad Mayor del Bienaventurado, los misioneros emplean la analogía de la Orden de Hermes: cada Casa representa una faceta de una verdad mayor, la Orden en su conjunto. Así ven los Misterios: todos ellos no son para ellos, en última instancia, sino expresiones fragmentarias de su propio sistema de creencias mágicas y teúrgicas. Una vez aprendido un fragmento del saber de otro culto, los Hijos pueden beber de él e incorporarlo a sus propias enseñanzas, asimilándolo al sistema que propugna el Bienaventurado, proceso que siempre dirige el Círculo Interno. El grupo cuenta por ello con una amplia y variadísima selección de Guiones de Iniciación, que se han modificado y con los que se ha experimentado para hacerlos parte de su propio saber, mediante un proceso que ningún otro grupo conoce."
+    },
+    {
+     "caja": "Guion de Iniciación de ejemplo para los Hijos de Hermes",
+     "p": [
+      "No hay un único método ni una serie preferida de Iniciaciones que usen los Hijos de Hermes, así que los Guiones varían enormemente. Los Hijos creen que el Bienaventurado influye místicamente en la elección del Mistagogo, de modo que la elección siempre es la correcta para ese candidato; a todo Iniciado se le enseña siempre el misterio que le corresponde conocer.",
+      "Un Guion de ejemplo fue en tiempos una Iniciación usada por un pequeño Culto Mistérico de brujas, y enseña la Virtud Sobrenatural Mayor de Adivinación y Augurio basada en la forma de la ofiomancia, es decir, responder a preguntas a partir de los movimientos de las serpientes sagradas del bosquecillo. Un Mistagogo típico del culto no es especialmente carismático, así que puede suponerse Presencia 0, y su Saber de los Hijos de Hermes puede ser de solo 7, por lo que el Guion de Iniciación está diseñado para dar una bonificación de +14. Se da por supuesto que el Mistagogo conoce la Virtud en cuestión. El Iniciado debe estar bastante avanzado en el saber del culto y poseer una puntuación de 6 para ser Iniciado en una Virtud Mayor.",
+      "La primera parte del Guion de Iniciación es una Búsqueda para encontrar un bosquecillo sagrado donde moran las serpientes sagradas y trabar amistad con ellas (+3). Luego el Iniciado debe dedicar una estación adicional a estudiar las serpientes (+1), a la vez que ofrece costosos sacrificios que deben quemarse ritualmente en una pira de cedro, tejo y sándalo (+1). Por último está la Ordalía que marca la culminación del ritual y consiste en un complejo y extraño ritual mágico que, como efecto secundario, confiere el Defecto Mayor Requerimientos de estudio (+9)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g-samos",
+   "n": "Fraternidad de Samos",
+   "pags": "126-129",
+   "pdf": 126,
+   "bloques": [
+    {
+     "h": "La Fraternidad Mística de Samos"
+    },
+    {
+     "p": "La sabiduría de Pitágoras es conocida en toda la Orden y más allá de ella. La Fraternidad de Samos conserva lo que considera su legado místico, musical y matemático y, caso casi único entre los Cultos Mistéricos, sus miembros reconocen abierta y orgullosamente su pertenencia, pero nunca sus secretos."
+    },
+    {
+     "h": "La historia de la Fraternidad de Samos"
+    },
+    {
+     "p": "Natural de la isla jónica de Samos, Pitágoras (hacia 560-450 a. C.) se formó en Egipto y llegó a ser un maestro místico y teórico en Babilonia, célebre cuna de secretos mágicos. Pitágoras regresó a Samos para fundar una escuela, el Semicírculo. Vivía en una cueva a las afueras de la ciudad, donde ahondaba en los misterios e investigaba los enigmas de las matemáticas. Como ganó pocos seguidores en su país natal, se trasladó a Crotona, estableció una renombrada escuela de filosofía y religión y empezó su culto, llamado la Sociedad. Los miembros de la Sociedad, mujeres y hombres por igual, se consagraban al cultivo de la numerología, la purificación, la amistad, la honradez, la lealtad y el secreto. Se dice que Pitágoras vivió mucho más de 100 años, antes de encontrar un trágico final en casa de Milón, uno de sus discípulos."
+    },
+    {
+     "p": "Hay varios relatos de lo que condujo a este desastre, pero lo que está claro es que Pitágoras se negó a aceptar como discípulo a un joven rico, pues consideraba que carecía de las cualidades morales necesarias para la Iniciación. El hombre, ofendido, reunió a sus amigos y formó una partida que atacó a los pitagóricos, matando a muchos. El propio Pitágoras quizá muriera en la casa de Milón, aunque algunos dicen que sobrevivió gracias al heroico sacrificio de sus adeptos y murió de pena muy poco después."
+    },
+    {
+     "p": "El sistema pitagórico, con su énfasis en las matemáticas, la armonía, la geometría y la astronomía, es bien conocido, pero los secretos Iniciáticos que sin duda permitían comprender toda la belleza de su sistema se perdieron en los siglos que siguieron a su muerte. Sin embargo, algunas formas del saber pitagórico pervivieron, tanto en el mundo académico como en los Cultos Mistéricos. Era inevitable que alguien acabase intentando fundir los misterios pitagóricos con la teoría Hermética, y la Fraternidad de Samos sostiene que el propio Bonisagus fue un pitagórico del más alto grado."
+    },
+    {
+     "p": "Sea cual sea la verdad, la Fraternidad de Samos figura entre los más respetables de los Cultos Mistéricos, tanto por la excelencia moral de sus miembros como por el inmenso acervo de saber que se cree que ha conservado, aunque hasta qué punto sus ritos reflejan los de la antigüedad y los del propio Pitágoras es discutible. Muy popular entre los magi de la Casa Jerbiton, el culto fue organizado a comienzos del siglo X por Anaximander de Tebas, y se cree que se basa en sus investigaciones Herméticas sobre la teoría numérica pitagórica y la geometría euclidiana, y en su adaptación a la magia Hermética."
+    },
+    {
+     "h": "La Fraternidad de Samos en la actualidad"
+    },
+    {
+     "p": "La Fraternidad de Samos quizá tenga un nombre inapropiado, pues, aunque Samos fue el lugar de nacimiento de Pitágoras, el culto no mantiene actualmente ningún templo (o, como se les conoce en la Fraternidad, Escuela) en esa isla. Atrae sobre todo a quienes se interesan por la erudición mundana y la música, y es muy apreciada por los magi de la Casa Jerbiton; la Fraternidad tampoco es una hermandad en el sentido estricto, pues practica una estricta igualdad entre hombres y mujeres. El ascetismo, combinado con el estudio académico y un agotador plan de al menos seis Iniciaciones, y algunos afirman que 12, disuade a muchos magi de la tentación de explorar los misterios del culto, pero se rumorea que hay un número considerable de Iniciados que han adoptado el sistema de creencias pitagórico y tratan de dominar la filosofía y las matemáticas como primera etapa del camino que acabará llevándolos a la inmortalidad mágica."
+    },
+    {
+     "p": "No hay verdadera necesidad de secreto ni del marco cultual, pues hoy la Fraternidad tiene pocos enemigos conocidos, e incluso el Defecto Legado de la Cábala no representa más que el constante acoso de quienes aspiran a la Iniciación y de candidatos rechazados y resentidos, aunque la muerte de Pitágoras demuestra lo peligroso que eso puede llegar a ser. Aun así, el sistema tradicional de Iniciación se observa con rigidez, y el culto no ha olvidado la lección de la Casa de Milón. Aunque probablemente los candidatos puedan averiguar con bastante facilidad dónde solicitar el ingreso, pues los pitagóricos no ocultan su existencia como hacen la mayoría de los miembros de Cultos Mistéricos, los requisitos para ingresar son extremadamente estrictos y exigen excelencia en varias Habilidades mundanas, además de un carácter moral y una discreción probados. Quienes hablan abiertamente de los secretos del culto o, peor aún, los enseñan, pueden esperar una respuesta tan brutal y rápida como la de cualquier otro culto, y descubrir al morir que su espíritu renace en forma de judía verde, o eso se dice. (Los pitagóricos no comen judías verdes, pues pueden contener las almas de los muertos.)"
+    },
+    {
+     "p": "Un gran número de Acusmáticos (Iniciados de la Orden Exterior) exhiben con orgullo su filiación en símbolos pitagóricos que llevan en las túnicas, lo que los señala como parte de una élite intelectual y moral. El signo conocido más importante de los Acusmáticos es el pentagrama; el que usan los Matemáticos (la Orden Interior), que solo obtienen los más entregados, es el triángulo, la más perfecta de las figuras."
+    },
+    {
+     "caja": "Creencias de la Fraternidad",
+     "p": [
+      "En su nivel más profundo, la realidad es de naturaleza matemática.",
+      "La filosofía puede usarse para la purificación espiritual.",
+      "El alma puede elevarse hasta la unión con lo divino.",
+      "Ciertos símbolos tienen un significado místico.",
+      "Todos los hermanos y hermanas de la fraternidad deben observar estricta lealtad y secreto, y son responsables unos de otros.",
+      "Renacemos muchas veces mediante el proceso de metempsicosis, o transmigración, en formas inferiores, como animales, o como seres humanos, y con el tiempo se puede aspirar a ascender más allá de la mortalidad y convertirse en un inmortal mágico."
+     ]
+    },
+    {
+     "caja": "Guion de Iniciación de ejemplo para la Fraternidad de Samos",
+     "p": [
+      "El primer grado de la Orden Exterior trata de los principios de las matemáticas, e Inicia en la Virtud Numerología Hermética. El Mistagogo pitagórico medio puede ser razonablemente carismático, no siendo raro que tenga Presencia +1, y muy versado en Saber de la Fraternidad de Samos, con esa habilidad en 7. Los Guiones de Iniciación con una bonificación de +7 son muy habituales, pero existen muchas variantes.",
+      "Tras haber demostrado ya su capacidad en Artes Liberales, Matemáticas y las demás Habilidades del culto (+1 de bonificación especial), la Iniciada puede pasar una estación estudiando con el Mistagogo en una Escuela, aprendiendo los secretos de la magia de los números y del sistema pitagórico (+3), antes de tomar un Voto, como Ordalía Menor, de seguir los Sagrados Preceptos de Pitágoras (+3), para una bonificación total del Guion de Iniciación de +7. Los Guiones que usan los Mistagogos con menor Presencia o Saber de la Fraternidad de Samos suelen añadir una Búsqueda."
+     ]
+    },
+    {
+     "h": "La estructura de la Fraternidad de Samos"
+    },
+    {
+     "p": "La Fraternidad Pitagórica sigue un estricto sistema de Iniciación y jerarquía, y es un Culto Mistérico arquetípico en cuanto a sus grados de Iniciación. Se dice que dominar el sistema, o programa, completo de Iniciación lleva un mínimo de 33 años, pero que la cifra habitual es de 84."
+    },
+    {
+     "p": "La Fraternidad no sigue exactamente el sistema Iniciático que establecieron los primeros pitagóricos, sino una variante; la incorporación de los ritos a la teoría Hermética se justifica en que los Iniciados ya habían estudiado los antiguos misterios de Pitágoras en vidas anteriores. Se hace mucho más hincapié en las pruebas de capacidad mundana que en la mayoría de los Cultos Mistéricos: se exige que el aspirante a probando pueda aprobar exámenes de philosophiae y artes liberales, lo que puede representarse por haber alcanzado una puntuación de 3 en ambas habilidades. También se exige cierta destreza con un instrumento musical, además de conocimiento teórico de música, representados por una puntuación de 1 en Música. Estos requisitos se suman a los habituales de Guion de Iniciación y de Saber de la organización para una primera Iniciación, y confieren una bonificación de +1 al Guion de Iniciación empleado."
+    },
+    {
+     "p": "Hay dos Órdenes en la Fraternidad: la Orden Exterior, o Acusmáticos, y la Orden Interior, o Matemáticos. Los Iniciados deben pasar por los Acusmáticos antes de ser admitidos en los Matemáticos. Los tres grados de los Acusmáticos por los que deben pasar todos los miembros de la Fraternidad son, en orden:"
+    },
+    {
+     "c": "Mathematicus"
+    },
+    {
+     "p": "El primer grado de la Fraternidad de Samos es el de Mathematicus. En el sistema original de Pitágoras exigía desarrollar una gran destreza en matemáticas y geometría. El conocimiento de las matemáticas se considera la base de todo otro conocimiento, y en el sistema Hermético se espera que el aspirante sea capaz de demostrar su conocimiento de estos principios mediante pruebas de sus artes liberales, lo que significa poseer al menos una puntuación de 3 en Artes Liberales (Matemáticas), como se indicó más arriba. Los Guiones de Iniciación suelen exigir sacrificios de tiempo, que debe dedicarse a escribir libros sobre saberes mundanos, o Búsquedas para encontrar y demostrar sabiduría y conocimiento. A los Iniciados se les enseña el secreto de la Virtud Numerología Hermética."
+    },
+    {
+     "c": "Theoreticus"
+    },
+    {
+     "p": "El segundo grado de Iniciación en la Fraternidad requiere que se empiecen a aplicar los principios aprendidos en el primer grado. Ahora se exige a los Iniciados que superen una prueba de geometría, como antes demostraron su conocimiento de las matemáticas, lo que significa poseer al menos una puntuación de 4 en Artes Liberales (Geometría). Se examina además a fondo su habilidad en Numerología Hermética, exigiéndoles tanto crear un Libro de Numerólogo como aplicar y demostrar destreza con los Memorismos durante un viaje a un destino fijado por la Fraternidad. Pueden usarse otros Guiones de Iniciación, pero este es el típico. El Iniciado aprende los principios de la Virtud Geometría Hermética."
+    },
+    {
+     "c": "Electus"
+    },
+    {
+     "p": "El tercer grado de la Fraternidad enseña a aplicar los principios y la comprensión de las enseñanzas a los misterios de los planetas. Aunque la astrología mundana cae dentro de la habilidad Artes Liberales, el Iniciado aprende ahora los principios esotéricos que subyacen a ese arte y es, por tanto, capaz de incorporarlos a su magia, obteniendo la Virtud Magia Planetaria. Los Guiones de Iniciación de este grado deben incluir siempre un considerable simbolismo astrológico y la necesidad de trazar una carta natal correcta del Iniciado, que guardan los Iniciadores."
+    },
+    {
+     "p": "Los Iniciadores toman también un mechón de cabello, que se fija como Conexión Arcana permanente, y anotan el nombre de nacimiento y la firma del Iniciado. Junto con el Horóscopo de Natividad, estos proporcionan a quien use estos objetos una bonificación de ocho veces la puntuación de Penetración al lanzar hechizos contra el Iniciado. Esto se asemeja a los diversos Defectos relacionados con la Parma Magica Defectuosa y la Resistencia Mágica Limitada, y constituye una Ordalía para la Iniciación."
+    },
+    {
+     "c": "La Orden Interior: los Matemáticos"
+    },
+    {
+     "p": "A continuación el Iniciado entra en la Orden Interior, los Matemáticos, y viste túnicas negras o blancas, que demuestran su conocimiento del sistema filosófico, su renuncia mundana y su pureza espiritual. Debe abstenerse de comer carne y judías verdes, que Pitágoras creía capaces de actuar como receptáculo de la metempsicosis de las almas. En el Tribunal del Languedoc las túnicas tienen el desafortunado problema de que hacen que la maga parezca, a ojos no iniciados, muy semejante a uno de los perfecti de los cátaros, lo que la señala como posible hereje."
+    },
+    {
+     "p": "Los miembros de los Matemáticos deben poseer la habilidad mundana Enseñar con una puntuación de al menos 2, y tienen la responsabilidad de impartir sus conocimientos a los nuevos Iniciados. Además, según la tradición pitagórica, deben convivir con otros miembros de la Fraternidad, pero el requisito se interpreta de forma laxa, y lo normal es introducir en el Misterio a un candidato adecuado de la propia alianza, cumpliendo así el requisito sin necesidad de viajar ni trasladarse. Otro deber es la obligación de alimentar y alojar a los Iniciados visitantes, durante todo el tiempo que haga falta, ofreciendo una hospitalidad generosa y sin escatimar. Una alianza en la que reside un miembro de la Orden Interior se convierte en una Escuela, y es de conocimiento público: un punto de encuentro para magi interesados en la Iniciación y para los actuales miembros de los Acusmáticos que buscan más conocimiento o enseñanza."
+    },
+    {
+     "p": "También se exige que los miembros de los Matemáticos formen a tantos aprendices como sea posible, y formar a un aprendiz bien puede ser un Sacrificio apropiado para algunos de los Guiones de Iniciación de los grados superiores, confiriendo una bonificación de +6 por las 15 estaciones sacrificadas. Un sólido conocimiento teórico de Teoría Mágica, Filosofía y Enseñar, representado por puntuaciones muy altas en esas áreas, otorga además favor y respeto dentro de la Fraternidad."
+    },
+    {
+     "c": "Tertius, o 3=4"
+    },
+    {
+     "p": "El Iniciado ha dejado ya atrás las preocupaciones terrenales y se prepara para afrontar su comprensión de la metempsicosis, la transmigración de las almas. Tres, el nombre de este cuarto grado, representado por el triángulo pitagórico perfecto, es el primer número real según el Saber pitagórico, pues los números uno y dos representan las esferas supramundanas de la existencia, a las que el Iniciado planea ascender. El Iniciado aprende el secreto de la aplicación de los sólidos geométricos a los elementos: las partículas de tierra son cúbicas, el fuego es tetraédrico, el agua es icosaédrica y el aire, octaédrico. Vim, en cuanto magia o espíritu, es un dodecaedro, una figura de 12 caras, la más difícil y misteriosa de las cinco formas geométricas. Sobre estos principios se Inicia ahora en la Virtud Arquitectura hermética. Sin embargo, algunos afirman haber conocido a miembros de este Rango con la Virtud Gran Talismán, y otros con la Virtud Magia Dramática (Música hechicera)."
+    },
+    {
+     "c": "Secundus, o 2=5"
+    },
+    {
+     "p": "El quinto grado, llamado confusamente El Segundo, muestra cómo, partiendo de los principios ya expuestos, el Iniciado llega a una verdadera comprensión que supera toda capacidad humana normal. Se rumorea que algunos Iniciados aprenden el misterio de la Virtud Inscribir el Alma, y es posible también que en este nivel se enseñe la Virtud Teúrgia Hermética, o la Virtud Familiar espiritual teúrgico. Quizá existan Guiones para las tres y se elija uno, o posiblemente las tres se enseñen en una serie de Iniciaciones de este grado. Los ajenos no participan de tales secretos."
+    },
+    {
+     "c": "Pitagórico, o Verdadero Iniciado"
+    },
+    {
+     "p": "Se dice que el grado final de la Iniciación pitagórica exige un voto de silencio que no debe romperse durante cinco años, lo que dificulta el lanzamiento de hechizos; cuenta como una Ordalía Mayor a efectos del Guion de Iniciación. A medida que se acercan los misterios finales se requiere una ardua serie de Búsquedas y Sacrificios Iniciáticos. Algunos dicen que a los pitagóricos se les enseña la Virtud Magia Potenciada (Artes Liberales y Filosofía), un foco que abarca estas dos habilidades, o el secreto de la Virtud Nombres de Poder, mientras que otros dicen que se enseña la liberación definitiva de las cadenas del ser y de la metempsicosis, y el ascenso a la inmortalidad, reflejado en la Virtud Ascenso al Salón de los Héroes."
+    },
+    {
+     "p": "Unos pocos no Iniciados han especulado con que, partiendo del principio de la tríada y del tres como el más perfecto de todos los números, cada una de las afirmaciones anteriores es cierta, y el pitagórico pasa en verdad por 12 Iniciaciones hasta dominar todos los Misterios de su programa, pero nadie puede asegurarlo."
+    }
+   ]
+  },
+  {
+   "id": "g-gusano",
+   "n": "Discípulos del Gusano",
+   "pags": "129-130",
+   "pdf": 129,
+   "bloques": [
+    {
+     "h": "Los Discípulos del Gusano"
+    },
+    {
+     "p": "La nigromancia rara vez se considera una profesión noble, y los antiguos saqueadores de tumbas de los Discípulos del Gusano tienen una reputación siniestra. Sin embargo, los secretos que han aprendido y las magias que manejan quizá sean cierto consuelo."
+    },
+    {
+     "h": "La historia de los Discípulos del Gusano"
+    },
+    {
+     "p": "A comienzos del siglo X, el magus Titus Herennius Vespillo de Roma tenía renombre en toda la Orden por su conocimiento de los rituales nigrománticos. Asociado al célebre Flambeau Julius del Óder, pasó unos 14 años en una serie de campañas que devastaron a los hechiceros menores de los Grandes Alpes, Roma y Transilvania, mientras la siniestra pareja buscaba a los posibles rivales de la Orden y les ofrecía la elección de unirse o morir. Muchos se unieron a la Orden, pero muchos otros perecieron."
+    },
+    {
+     "p": "Sin embargo, la muerte no era la última indignidad: después de que perecieran en una ráfaga de fuego, Vespillo tomaba sus cadáveres carbonizados e invocaba sus espíritus, para interrogarlos minuciosamente sobre sus asociados conocidos y sus planes contra la Orden. Los espíritus que se negaban a cooperar sufrían terribles tormentos a causa de sus nuevas magias, y quedaban atados para siempre en prisiones mágicas de su invención."
+    },
+    {
+     "p": "Algunos dicen que fue durante esta campaña, en la que la pareja a menudo mataba primero y preguntaba después, cuando se le ocurrió la idea de que el mismo método que usaba para atrapar fantasmas podía aplicarse de algún modo a los espíritus mágicos y a los muertos más antiguos. Otros dicen que dio con el secreto en una diminuta aldea enclavada en lo alto de un paso oculto de los Alpes, donde durante siglos un culto siniestro había atado espíritus a su voluntad, y que su hallazgo vino de adaptar los ritos de ese culto al sistema Hermético más que de un pensamiento original. Sea cual sea la verdad, Vespillo fue pionero en buena parte de lo que los magi conocen hoy como magia Hermética de espíritus."
+    },
+    {
+     "p": "Poca duda cabe de que Vespillo fue un magus cambiado tras su gran descubrimiento. A medida que las antiguas magias de quienes no querían unirse a la Orden se perdían para siempre, empezó a buscar cada vez más las tumbas de los hechiceros de la antigüedad, turbando su descanso para interrogarlos sobre sus secretos mágicos largo tiempo olvidados. Usó hechizos para acceder a las calles largo tiempo sepultadas de Pompeya y Herculano; exploró pozos funerarios etruscos; y por último condujo a un grupo de magi a lo más profundo de las catacumbas de Roma, apartando a puntapiés los restos de los primeros cristianos por inútiles para él, buscando apasionadamente las tumbas del sacerdocio Mercuriano."
+    },
+    {
+     "p": "Cuando salió de las catacumbas, estaba solo. Los otros magi, incluido Julius, habían perecido dentro, y Vespillo declaró con calma que sus espíritus ya descansaban. Circularon rumores, pero se negó a decir exactamente qué había ocurrido o qué había encontrado muy por debajo de la ciudad de Roma."
+    },
+    {
+     "p": "Sin embargo, antes de un año había fundado una nueva hermandad, los Discípulos del Gusano. Su grupo, sumamente reservado, había descubierto uno de los secretos mágicos más poderosos de todos: la capacidad de atar un espíritu para alimentar un hechizo, de modo que su duración pudiera prolongarse indefinidamente. Consagrados a la búsqueda de antiguos secretos mágicos, y rodeados de espíritus que ataban a su voluntad, los discípulos empezaron a viajar por toda la Europa Mítica en busca de las tumbas de antiguos hechiceros. Muchos perecieron a manos de siniestros guardianes de tumbas o por mortíferas magias exóticas, y otros enloquecieron por terribles revelaciones de ultratumba, pero poco a poco el culto ganó poder e influencia."
+    },
+    {
+     "p": "A los Discípulos del Gusano se les ha acusado repetidamente de infernalismo o de practicar la demonología. De algún modo, los miembros del culto que han sido investigados siempre han logrado probar su inocencia, o han muerto durante la investigación. El ejemplo más famoso fue el de Bellephon de Praga, devorado vivo por gusanos mientras lo interrogaban los Quaesitores en 1034."
+    },
+    {
+     "caja": "Guion de Iniciación de ejemplo para los Discípulos",
+     "p": [
+      "Los Discípulos del Gusano pueden tener tanta Presencia como cualesquiera otros magi, pero, como su reputación es quizá algo sombría, se supone que un Mistagogo con Presencia 0 es el mejor disponible para los aspirantes a nuevos Iniciados. El Mistagogo tendrá normalmente un Saber del Gusano de al menos 6; suele emplearse un Guion de +9 para Iniciar a los discípulos de segundo grado en los Misterios de la atadura de hechizos.",
+      "El Iniciado debe dedicar primero una estación a trabajar para el culto, transcribiendo copias de Textos de Laboratorio sobre la creación de ingenios encantados (+1). Luego se la lleva a una antigua catacumba, donde debe superar una prueba de resistencia entrando en las antiguas tumbas y pasando allí un tiempo, sobreviviendo a los terrores que la acometan y tratando de localizar un objeto escondido por el Mistagogo (+3). Sigue una estación en la que el Mistagogo le enseña los verdaderos secretos de la Evocación Hermética (+3); el talento solo se despierta al final de la estación, cuando, vestida con un sudario, debe entrar en una tumba con el Mistagogo y hacer allí generosas ofrendas a los espíritus (+1), y someterse al aterrador rito (bonificación simpática +1), para un total de +9."
+     ]
+    },
+    {
+     "h": "Los Discípulos del Gusano en la actualidad"
+    },
+    {
+     "p": "En la Orden se sabe muy poco de este, el más reservado de los Cultos Mistéricos, y casi todos lo aborrecen. Abundan los rumores de violaciones del Código, de magi muertos atados como familiares espirituales, y de ritos obscenos e incluso sacrificios humanos, aunque parece claro que en realidad el culto del Gusano solo busca conocimiento y poder mágicos por un método inusual, y algunos dirían que desagradable. Nadie va a admitir su pertenencia, sin embargo, y, aunque de vez en cuando surgen rumores de que los secretos de los Discípulos han salvado a la Orden muchas veces, y de que son un grupo altruista dedicado a proteger a los magi y servir al Código, nadie los cree de verdad."
+    },
+    {
+     "p": "Hoy quedan muchos menos enterramientos paganos sin descubrir, y el culto se ha orientado algo más a aplicar a sus magias su inigualado conocimiento de cómo invocar, controlar y atar espíritus, y se ha alejado del interrogatorio y la tortura mágicos de los muertos con la esperanza de aprender sus secretos, aunque ambas prácticas continúan. Muy de cuando en cuando un Discípulo se reúne con mystae de alto rango de otros cultos para intercambiar secretos o favores, y el contacto habitual para tales tratos es el único miembro conocido del culto del Gusano, el nigromante Pertinax de Tytalus, que viaja por toda la Europa Mítica dejando pesadillas y magi sobrecogidos allí donde se aloja. Invitado poco ideal para una cena, se dice que se deleita susurrando algunos de los secretos más macabros de la tumba a cualquier mago recién salido de la Prueba con el que se encuentra, aunque nunca traiciona los ritos del culto."
+    },
+    {
+     "h": "La estructura de los Discípulos del Gusano"
+    },
+    {
+     "p": "Los Discípulos del Gusano son un grupo siniestro, y sus ritos de Iniciación no ayudan nada a su imagen. Sus miembros visten tradicionalmente sudarios, y todos los ritos del culto se celebran en antiguas tumbas, por lo general la víspera de Todos los Santos, el 31 de octubre. Sin embargo, los fines del culto son elevados: la conservación de las antiguas magias y la comprensión definitiva de la muerte y sus misterios."
+    },
+    {
+     "p": "Los Iniciados se dividen en siete grados, cada uno de los cuales enseña una nueva Virtud al aspirante cuando completa con éxito los Guiones de Iniciación, que figuran entre los más aterradores y destrozanervios de los Cultos Mistéricos. Organizados en células de tres miembros que viven dentro de un distrito geográfico, pero no necesariamente de la misma alianza, solo un miembro conoce el nombre de un miembro veterano de la célula superior en la jerarquía."
+    },
+    {
+     "p": "Los grados reflejan la siniestra fascinación del culto:"
+    },
+    {
+     "l": [
+      "El primer grado enseña la Habilidad Sobrenatural Clarividencia. Es sumamente útil para la labor del culto. Como miembros de menor rango, conocen pocos secretos del culto, si es que conocen alguno.",
+      "Los Iniciados de segundo grado aprenden la Virtud Menor Atadura de Hechizos, un poderoso rito que permite atar a hechizos espíritus mágicos menores o fantasmas antiguos para sostenerlos.",
+      "El tercer grado es difícil de alcanzar; el Guion de Iniciación siempre exige que el Iniciado entre en una tumba pagana no profanada y obligue al espíritu que hay en ella a revelar un secreto mágico desconocido para el culto. Muchos perecen en esta tarea. Para quienes lo logran, la recompensa es la Virtud Empoderamiento Hermético.",
+      "El cuarto grado enseña algunas de las antiguas magias que el culto ha aprendido, representadas por la Virtud Inscribir el Alma.",
+      "El quinto grado Inicia en la Virtud Menor Magia Potenciada: Fantasmas. A tales Iniciados se les habla ahora del depósito secreto de textos mágicos del culto, y a los candidatos adecuados se les enseñan los verdaderos fines del culto. Los candidatos inadecuados nunca alcanzan este rango.",
+      "El sexto grado enseña al Iniciado a coaccionar, atar e intimidar como es debido a los espíritus de los muertos, y enseña a vincular un familiar espiritual.",
+      "El séptimo grado enseña la Virtud Mayor Fantasma Viviente. Al ser muerto ritualmente y atado a uno de los lugares sagrados del culto, se alcanza el séptimo grado; su magia está ahora disponible para siempre para el culto, que tiene gran interés en conservar a sus miembros mucho más allá de esta vida."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g-piedra",
+   "n": "Caballeros de la Piedra Verde",
+   "pags": "131-132",
+   "pdf": 131,
+   "bloques": [
+    {
+     "h": "Los Caballeros de la Piedra Verde"
+    },
+    {
+     "p": "Trovadores mágicos en busca de una piedra que cayó del Cielo. Poetas, Amantes y Guerreros caballerescos, buscan los secretos últimos de la Creación, no el Santo Grial."
+    },
+    {
+     "h": "La historia de los Caballeros de la Piedra Verde"
+    },
+    {
+     "p": "En el Rin, los minnesingers son los grandes poetas, amantes y trovadores caballeros de la tradición cortés. El nombre deriva de Minnesang, que significa poema lírico, y en los siglos XII y XIII la pequeña nobleza alemana inició la tradición de escribir estos poemas a damas casadas de rango superior, expresándoles su amor apasionado y lamentando el cruel rechazo de la dama. Muy formalizados como parte de la tradición de las Cortes de Amor, los minnesingers alababan también la guerra, los torneos, el valor y los perfectos modales del gentil caballero, versado en las artes de la etiqueta. Pero no eran meros juglares, sino caballeros heroicos que vivían según los principios que ensalzaban, mientras cantaban sus poemas en las cortes de Alemania, acompañados de una lira o un arpa que tañían al cantar."
+    },
+    {
+     "p": "Dentro del grupo de más de 300 minnesingers nobles existe un pequeño Culto Mistérico de magi Herméticos que suman su poder mágico a los indudables talentos que poseen todos los minnesingers. Los Caballeros de la Piedra Verde ensalzan las virtudes de la caballería, el amor (¡un misterio que va más allá de la magia Hermética!) y el heroísmo, y encarnan estas virtudes en su búsqueda de la Piedra de la Creación, una roca misteriosa que se dice que cayó del Cielo antes de que comenzara el tiempo. Algunos dicen que es la clave de la vida eterna, mientras que otros susurran que era una gran gema engastada en la frente de Lucifer, que salió despedida hacia la Tierra por un golpe de la espada de Miguel cuando Lucifer recibió el terrible golpe que lo precipitó desde el Cielo."
+    },
+    {
+     "p": "Otros sostienen que la piedra fue tallada más tarde como el Santo Grial, y que solo cuando se encuentre quedará Jerusalén asegurada para siempre en manos de los cristianos, y los paganos derrotados para siempre. Algunas leyendas afirman que, como piedra venida de más allá de la Esfera Lunar, es la fuente de magias que escapan a la comprensión, y que podría dar nueva forma a la Creación según los deseos de quien la empuñe."
+    },
+    {
+     "p": "Las piedras mágicas y las peculiares propiedades mágicas de las piedras que caen del Cielo no son desconocidas para la Orden de Hermes ni para la sociedad medieval, como la que confería invencibilidad en combate y que se suponía que Hubert de Burgh había robado del tesoro real. El texto clásico sobre el uso mágico de tales gemas es el Lapidario del obispo Marbodo de Rennes, del siglo XI. Aunque hubo cierto escepticismo sobre algunas de sus afirmaciones, Gervasio de Tilbury defendió estos lapidarios, y hasta se atribuyó la autoría de uno al rey Alfonso el Sabio de Castilla y León."
+    },
+    {
+     "p": "Los Caballeros de la Piedra Verde se fundaron en el Wartburgskrieg, o Torneo de los Poetas, en los primeros años del siglo XIII, cuando los minnesingers competían en una corte alemana por el favor y el honor (consulta el suplemento de Ars Magica Guardians of the Forests). Uno de los competidores, Gunnar von Falster, caballero de origen danés, era además miembro de la Casa Tytalus y gran amante de los retos, las historias románticas y las aventuras épicas. Al reconocer a otros magi entre la multitud, les contó la extraña historia que había oído de una hermosa doncella en un castillo encantado en lo profundo de un regio de los bosques de Prusia Oriental. Ella le había hablado de la Piedra Verde, y le había encargado fundar una compañía de caballeros magos de la más alta virtud noble que emprendiera esta aventura. La historia se vio pronto confirmada por extraños presagios, inquietantes apariciones y un enano contrahecho que aquella noche se presentó en la reunión de magi llevando un unicornio con un cabestro hecho enteramente de esmeraldas, y que dijo que lo que se había contado era cierto."
+    },
+    {
+     "p": "Aquella misma noche nació el Culto de los Caballeros de la Piedra Verde y, a pesar de la exigencia de que los Iniciados vivan como caballeros andantes, sea cual sea su origen real, practiquen las gracias de la Etiqueta, la Música y el Encanto, y se integren en la sociedad noble, muchos magi de la Casa Jerbiton y de la Casa Tytalus en particular encuentran irresistibles el reto y el misterio. Jurando votos de caballería y romance, emprendieron la épica búsqueda. Se dice que en lo profundo del Tribunal del Rin, en un bosque, los Caballeros mantienen un castillo donde atesoran sus secretos y se confieren las Iniciaciones, pero ningún ajeno sabe la verdad de ello."
+    },
+    {
+     "h": "Los Caballeros de la Piedra Verde en la actualidad"
+    },
+    {
+     "p": "Con menos de 20 años de existencia, el Culto Mistérico está todavía en expansión, y muchos dicen que hay señales de que la búsqueda pronto se completará, mientras que otros creen que la meta puede estar a años de distancia. Los Caballeros han vuelto recientemente su atención a la costa del Báltico, siguiendo rumores sobre la Piedra Verde, mientras que otros se han adentrado en el Levante, y algunos buscan en lugares tan remotos como Loch Leglean, Hibernia e Iberia. Adondequiera que los lleve la búsqueda, de cuando en cuando aparecen extrañas criaturas mágicas y presagios inquietantes, que los guían hacia la resolución del misterio."
+    },
+    {
+     "p": "El culto recluta sobre todo entre quienes han quedado fascinados por el poema épico Parzival del minnesinger Wulfram Von Eschenbach, del que se dice que contiene una alegoría cifrada sobre los Caballeros y su búsqueda, e incluso indicaciones simbólicas para hallar su Castillo del Grial, la sede del culto. En apariencia es la historia de la búsqueda del Santo Grial por Sir Percival, pero se rumorea que Gunnar Von Falster compuso él mismo la epopeya como alegoría para promover su culto y luego se la «transmitió» a Wulfram Von Eschenbach mediante magia. La verdad o falsedad de esta afirmación es discutible, pero poca duda cabe de que la mística hermandad se toma muy en serio su búsqueda, y es diestra en el uso de la Magia Dramática: Música o, como la llaman, Poesía Hechicera. Los magi caballeros practican además una extraña tradición: casi todos eligen sus escudos como talismanes, y creen que, en algún sentido mágico, su heráldica dicta el papel que desempeñarán en la culminación de la Gran Aventura."
+    },
+    {
+     "caja": "Guion de Iniciación de ejemplo para la Piedra Verde",
+     "p": [
+      "La primera Virtud que se enseña es Creatividad, y el Mistagogo es normalmente al menos un Escudero con Saber de la Piedra Verde 4 o más, y Presencia positiva. Este Guion de Iniciación confiere una bonificación de +7; contiene una Ordalía Menor que rebaja el nivel objetivo de esta Iniciación a 12. El nuevo Iniciado de los Caballeros afronta siempre el mismo reto como parte del Guion de Iniciación: usando Parzival como guía, debe encontrar el castillo de los Caballeros y viajar hasta él para llegar y presentarse a la Iniciación en la fiesta de Pentecostés (+3). Jura mantener las reglas de la Orden y comportarse con caballerosidad, cortesía y valentía. Esta es la Ordalía Menor, que crea el defecto Condicionado (+3), y luego el Iniciado debe aceptar el gran coste mundano de equiparse con el atuendo de un noble caballero, lo que concede una bonificación de +1 por el sacrificio.",
+      "Algunos Iniciados tienen que aprender hechizos que les permitan hacer mágicamente que un caballo sea dócil y no tema su Don, pero tradicionalmente los Caballeros atraen sobre todo a magi con Don Silencioso.",
+      "También es requisito de la Iniciación que el nuevo paje estudie la habilidad Música hasta una puntuación de al menos 1."
+     ]
+    },
+    {
+     "h": "La estructura de los Caballeros de la Piedra Verde"
+    },
+    {
+     "p": "Todos los Caballeros de la Piedra Verde son ante todo magi de la Orden de Hermes y, a pesar de sus épicas aventuras y andanzas, la mayoría sigue pasando casi todo el año en sus alianzas de origen aprendiendo magia y trabajando en proyectos como cualquier otro magus, aunque soñando con su próxima oportunidad de participar en la gloriosa búsqueda. Sorprendentemente, las mujeres son admitidas como miembros de pleno derecho, pero se espera de ellas que se ciñan armas y armadura y se hagan pasar por hombres mientras están en la búsqueda, al menos entre la gente sin El Don."
+    },
+    {
+     "p": "Aunque asuman el papel de caballeros, no es necesario prestar juramento de vasallaje a un noble mundano; de hecho, tomar tal señor está expresamente prohibido. El culto mantiene una sede, conocida como el Castillo del Grial, probablemente dentro del Tribunal del Rin, aunque otros la han situado en otra parte, lo que lleva a algunos observadores interesados a especular que puede estar en un regio con varias entradas que se desplazan por la Europa Mítica, lo que facilitaría el acceso a las remotas tierras salvajes y ciudades orientales en las que parece emprenderse buena parte de la búsqueda. El culto lo sabe, pero no lo dice."
+    },
+    {
+     "p": "Los Caballeros dividen a sus Iniciados en tres grados, cada uno de los cuales ofrece hasta tres Iniciaciones. Los miembros pueden elegir tomar más Iniciaciones en el mismo grado después de la primera, o progresar directamente al grado siguiente, renunciando a los demás poderes que se ofrecen. Todos los miembros desempeñan el papel de caballeros y, habiendo adoptado esa condición en público, puede considerarse que poseen gratis esa Virtud Menor de Estatus, pero sus beneficios, un caballo y una armadura, deben proporcionarlos los magi. No se requiere Iniciación para esta Virtud, pues en realidad los magi siguen siendo magi Herméticos que simplemente representan un papel."
+    },
+    {
+     "c": "Paje"
+    },
+    {
+     "p": "A los nuevos Iniciados se les Inicia en los misterios de la Virtud Creatividad y, después de componer varios poemas, pueden ser Iniciados de nuevo en la Magia Dramática: Música. La tercera Virtud que se enseña es la Virtud secreta antigua del Arte de la Memoria."
+    },
+    {
+     "c": "Escudero"
+    },
+    {
+     "p": "El rango intermedio del Culto de los Caballeros de la Piedra Verde; de los Escuderos se espera que desempeñen un importante papel de apoyo equipando y acompañando en la búsqueda a los Caballeros de tercer grado. En este grado pueden conferirse las Virtudes Alquimia Vulgar, Numerología Hermética y Consumar Talismán."
+    },
+    {
+     "c": "Caballero"
+    },
+    {
+     "p": "Los heroicos líderes de la búsqueda, que se reúnen regularmente en la fiesta de Pentecostés para debatir los progresos y las nuevas revelaciones. Aprenden las Virtudes Magia Planetaria, Foco Mágico Mayor: Piedras preciosas o Magia Potenciada: Piedras preciosas, y Nombres Verdaderos Herméticos, mientras persiguen el misterio de la esquiva Piedra."
+    }
+   ]
+  },
+  {
+   "id": "g-inmortales",
+   "n": "Magi inmortales",
+   "pags": "133-135",
+   "pdf": 133,
+   "bloques": [
+    {
+     "h": "Magi inmortales"
+    },
+    {
+     "p": "Los únicos magi verdaderamente inmortales son los que se han transformado en seres de uno de los reinos sobrenaturales, dejando en el proceso de ser humanos."
+    },
+    {
+     "p": "Este apéndice ofrece reglas comunes para los magi inmortales, en especial para las tres vías descritas en este libro. Este libro solo trata de quienes se incorporan al reino Mágico; los otros reinos son posibles mediante otros métodos de inmortalidad."
+    },
+    {
+     "p": "Un ser de uno de los reinos tiene una puntuación de Poder: tener una puntuación de Poder lo señala como parte de ese reino, pero por sí solo no lo hace inmortal. (consulta ArM5, página 182). Un ser con una puntuación de Poder está sujeto a los hechizos de Custodia, incluida la Égida del hogar, y puede optar por resistir los hechizos con su puntuación de Poder o con (Forma + [5xParma Magica]), pero los efectos no se combinan."
+    },
+    {
+     "p": "Un inmortal deja de hacer tiradas de Envejecimiento —verdaderamente no envejece— y está fuera del alcance de los efectos de la Informidad y el Crepúsculo. No necesita comer, beber ni respirar, aunque puede hacerlo si lo desea. (Es difícil hablar, por ejemplo, si se olvida de respirar.) Según el tipo de inmortal, puede ser muerto (si tiene cuerpo) o destruido (si su espíritu es destruido mágicamente; p. ej., mediante Perdo Vim)."
+    },
+    {
+     "p": "Un inmortal sacrifica además el cambio a cambio de una continuidad eterna, y en consecuencia tiene una tendencia natural a volver a la estasis. Por lo general esto es un beneficio: los efectos de los hechizos impuestos al magus se desvanecen en cuanto el hechizo deja de mantenerse, los cambios mentales se desvanecen y las heridas sanan, incluso las heridas potencialmente letales o los miembros cercenados. El inmortal sí conserva el recuerdo de los acontecimientos, pero no puede estudiar sin refuerzo mágico."
+    },
+    {
+     "p": "Sin embargo, si un inmortal desea cambiar, la magia puede lograr lo que la naturaleza resiste. Un magus inmortal puede hacer permanente lo aprendido vinculando el conocimiento a su talismán, si tiene uno."
+    },
+    {
+     "h": "Los seres inmortales y el cambio permanente"
+    },
+    {
+     "p": "Los seres inmortales se resisten al cambio, y tienen una tendencia natural a volver a su ser inmortal básico. Quienes se han transformado recientemente a menudo desean continuar sus estudios, y por ello buscan maneras de reforzar lo aprendido para que no se desvanezca."
+    },
+    {
+     "p": "Una maga Hermética que se transforma en un ser mágico inmortal (mediante el Gran Elixir) o en un fantasma (el Fantasma Viviente) y conserva su talismán puede vincular lo que aprende a su talismán y así retener el conocimiento. Un magus que tiene Inscribir el Alma puede seguir imbuyendo tales efectos en su talismán espiritual. Esto requiere un laboratorio en el que trabajar. (Los magi ascendidos a Daimon tienen sus propias maneras de mejorar mediante los esfuerzos de sus cultos en la Tierra. Consulta el Capítulo 10: Teúrgia Hermética, Ascenso al Salón de los Héroes, Aprender y Mejorar Siendo un Espíritu Demónico.)"
+    },
+    {
+     "p": "Todos estos efectos quedan vinculados al talismán del magus y, como las sintonizaciones del talismán, solo están disponibles cuando el magus está tocando el talismán. Se pierden si el ingenio se pierde o se rompe. Las leyendas de objetos de gran poder asociados a espíritus y encantadores fabulosos pueden haber surgido de relatos sobre magi que han seguido este camino u otros parecidos."
+    },
+    {
+     "p": "Adquirir nuevas Virtudes o Defectos (como los que la Iniciación concede a los mortales) puede ser posible, pero es lo bastante difícil como para quedar fuera del alcance de este libro: debes negociar con tu narrador una serie aceptable de búsquedas y rituales. (Ten en cuenta que no se pueden usar Ordalías para la Iniciación de seres inmortales, ¡pues los Defectos les son tan difíciles de adquirir como las Virtudes!)"
+    },
+    {
+     "c": "Aprender Artes o Habilidades"
+    },
+    {
+     "p": "Después de que un magus inmortal estudie y gane puntos de experiencia, ya sea en Artes o en Habilidades, su naturaleza inmutable se impone y el cambio se desvanece en el curso de la estación siguiente, mientras el espíritu se «repara» a sí mismo. El magus puede impedirlo dedicando la estación siguiente a crear un efecto encantado que vincule la experiencia a su talismán. Para ello necesita espacios ya abiertos antes de que empiece el encantamiento, así que se aconseja al magus prepararse antes de comenzar el estudio."
+    },
+    {
+     "p": "Un inmortal debe tener especial cuidado de no perder el ingenio, pues contiene parte de su vida."
+    },
+    {
+     "p": "La transformación inmortal enseña al magus cómo realizar estos ritos —una vez que un magus es inmortal, parece evidente—, pero los magi mortales carecen de esa perspicacia, que procede de los Misterios."
+    },
+    {
+     "c": "Vincular la memoria inmortal"
+    },
+    {
+     "p": "CrMe Gen Pen +0, efecto constante A: Personal, D: Siempre activo, O: Ind, encantamiento Mistérico Este encantamiento vincula un periodo de estudio aprendido al talismán del magus, de modo que el magus conserva los beneficios del estudio. Si el talismán es destruido, todo estudio vinculado a él se pierde. El nivel de Efecto necesario es 10 x PX que se quiere conservar. El efecto debe completarse en una estación, o todos los nuevos puntos de experiencia se perderán por el efecto de reparación. Si no se puede imbuir el efecto completo en una sola estación, se puede usar un encantamiento menor para conservar parte de los PX, perdiendo el resto."
+    },
+    {
+     "p": "(Nivel de guía Mistérica)"
+    },
+    {
+     "p": "Ejemplo: una maga estudia durante una estación un tractatus de Calidad 10. La estación siguiente, imbuye otro efecto de Vincular la memoria inmortal en su talismán. Tiene un total de laboratorio de Creo Mentem de 90, y puede imbuir un efecto de nivel 45 en una estación. Esto basta para vincular permanentemente 4 PX (un efecto de nivel 40), pero perderá los 6 PX restantes."
+    },
+    {
+     "c": "Aprender hechizos"
+    },
+    {
+     "p": "Cuando un magus inmortal aprende un hechizo, de nuevo la tendencia natural del espíritu inmortal es repararse a lo largo de la estación siguiente, así que el hechizo se desvanece de la memoria a menos que se impida. El magus puede vincular el conocimiento de un hechizo creando un encantamiento en su talismán. Esto requiere espacios ya abiertos en el talismán."
+    },
+    {
+     "c": "El grimorio del inmortal"
+    },
+    {
+     "p": "ReVi Gen Pen +0, efecto constante A: Personal, D: Siempre activo, O: Ind, encantamiento Mistérico Este encantamiento imbuido permite al talismán del magus guardar el conocimiento para lanzar un hechizo. El efecto no puede activarse como un efecto normal de ingenio, sino que está siempre activo, como un «recuerdo»."
+    },
+    {
+     "p": "Una vez completado, el magus puede lanzar el hechizo con normalidad."
+    },
+    {
+     "p": "El nivel del efecto imbuido debe igualar el nivel del hechizo que se quiere conservar. El efecto debe completarse en una estación, o el conocimiento del hechizo se pierde. El magus obtiene una bonificación por hechizo similar para este encantamiento, sea cual sea la Técnica y la Forma del hechizo: en la práctica está encantando el hechizo."
+    },
+    {
+     "p": "(Nivel de guía Mistérica)"
+    },
+    {
+     "p": "La ventaja de imbuir El grimorio del inmortal es que, al lanzar el hechizo con normalidad, el magus usa su Total de Lanzamiento completo, obtiene la Penetración completa (Total de Lanzamiento – nivel del hechizo + bonificación de Penetración) y tiene usos ilimitados al día. El efecto de un ingenio tiene Penetración cero y un uso al día, a menos que se inviertan niveles adicionales. Un magus que pueda imbuir El grimorio del inmortal en una estación puede esperar lanzar el hechizo con mucha más eficacia que un efecto equivalente imbuido en una sola estación."
+    },
+    {
+     "c": "Vincular hechizos de alto nivel"
+    },
+    {
+     "p": "Si el magus no puede imbuir el efecto de El grimorio del inmortal en su talismán en una estación, puede emprender en su lugar un proceso especialmente laborioso. El magus puede imbuir el hechizo, incluso un hechizo Ritual, como un efecto normal en su talismán. Un Ritual no puede lanzarse desde el talismán, pero eso no es lo importante: lo importante es proporcionar una base para El grimorio del inmortal. El magus puede crear el efecto imbuido a lo largo de varias estaciones, pero debe aceptar que cada vez que lo hace pierde el hechizo fijado de forma incompleta. Después de cada estación de encantamiento, debe volver a la fuente del hechizo y reaprenderlo, alternando una estación de aprendizaje del hechizo y una estación de inversión, hasta que se complete el efecto del hechizo vinculado. (Sigue siendo posible crear un efecto imbuido ordinario sin conocer un hechizo equivalente, pero eso no proporciona la clave para crear El grimorio del inmortal y permitir al magus lanzar el hechizo con normalidad.)"
+    },
+    {
+     "p": "Como este proceso se basa en aprender y reaprender un hechizo, el magus debe asegurarse de que el hechizo se ha reinventado como una coincidencia perfecta, sin variaciones no deseadas. Debe superar una tirada de Inteligencia + Teoría Mágica contra un Factor de Dificultad de 6 + la magnitud del hechizo. Para vincular un hechizo como efecto a lo largo de varias estaciones, el magus debe reaprender el hechizo después de cada estación de encantamiento."
+    },
+    {
+     "p": "Para que coincida con cada vinculación parcial del hechizo, tira un dado de estrés + Inteligencia + Teoría Mágica contra (6 + Magnitud del hechizo). Si se falla esta tirada, el hechizo reaprendido no coincide con el encantamiento parcial, pero el magus se da cuenta y abandona la segunda estación. Puede continuar el ciclo, retomándolo desde el reaprendizaje del hechizo."
+    },
+    {
+     "p": "Si la tirada es una pifia, el magus no advierte la falta de coincidencia y arruina la inversión, y puede arriesgar su talismán. Por cada cero de pifia obtenido, tira en las tablas de Efecto Modificado o Efecto Secundario de la tabla de Resultados Extraordinarios de ArM5, página 109, y aplica la alteración a un efecto existente en el talismán. Tira para determinar el efecto, o decídelo consultando con el narrador. Si el magus estaba experimentando, suma el Modificador de Riesgo al número de dados de pifia; si un experimento así acaba en pifia, tira en la tabla de Desastre además de en las tablas de Efecto Modificado o Secundario."
+    },
+    {
+     "p": "Una vez invertido el Efecto, el magus puede imbuir el efecto de El grimorio del inmortal a lo largo de varias estaciones."
+    },
+    {
+     "caja": "Hacerse inmortal con un familiar",
+     "p": [
+      "El familiar de un magus mortal no morirá de vejez mientras el magus viva, y solo sufre los efectos negativos del envejecimiento cuando los sufre el magus; el familiar envejece a la par que el magus, y muere por lo general unos días antes o unas semanas después que él (ArM5, página 105).",
+      "Como las vías a la inmortalidad implican, según el caso, morir, retirarse del mundo o transformarse en un ser alquímico, estos cambios cortarían normalmente el vínculo con el familiar y lo abandonarían a la muerte. Sin embargo, el vínculo ya existente con el familiar permite al magus arrastrarlo por la vía elegida para que se una a él en su estado inmortal: fantasmal, demónico o como una bestia mágica alquímica.",
+      "En términos de juego, el magus debe añadir a su rito de transformación vis en bruto adicional, igual a su puntuación de Vínculo con el familiar/5 (redondeando hacia arriba). Si se hace así, el familiar se transforma junto con su maga; de lo contrario, permanece como una bestia mortal, separada del nuevo inmortal, y morirá pronto.",
+      "Un magus con un familiar espiritual sale beneficiado, pues su familiar ya es un espíritu incorpóreo inmortal: no se necesita vis adicional para transformar a un familiar espiritual."
+     ]
+    },
+    {
+     "caja": "Inmortal e inmutable",
+     "p": [
+      "La naturaleza inmutable del inmortal implica que, aunque los cambios temporales son posibles, se desvanecen a menos que se vinculen mediante magia. Si un cambio está causado por un efecto mágico con una duración superior a Momentáneo, la recuperación o el desvanecimiento no empiezan hasta que el efecto expira.",
+      "Como guía, una vez que cesa la causa, ningún cambio temporal no vinculado dura más de una estación: pasada una estación, todo rastro se habrá desvanecido. Si pasa una estación entera, basta suponer que las heridas y cicatrices desaparecen por completo, sin necesidad de tirar dados.",
+      "Todo cambio temporal no vinculado se desvanecerá por completo en el plazo de una estación.",
+      "Un inmortal con cuerpo puede ser herido y, si la herida es lo bastante profunda (más allá de Incapacitado), puede morir. Si es herido pero no muere, sus heridas siempre sanarán. En términos de juego, si necesitas llevar la cuenta de las heridas durante un periodo corto, haz una Tirada de Recuperación por cada herida una vez por semana (sea cual sea su gravedad), y ninguna herida empeora: una herida solo puede permanecer estable o mejorar. Como el inmortal no puede empeorar drásticamente, la tirada de estrés normal pasa a ser una tirada simple.",
+      "Si pasa una estación entera, basta suponer que todas las heridas desaparecen por completo; esto incluye la regeneración de miembros aplastados o cercenados. (La recuperación de heridas se detalla en ArM5, página 179, y se resume más abajo.)",
+      "Total de Recuperación: Dado simple + Vitalidad + puntuación de Cirugía o de Medicina del médico + Ayuda mágica",
+      "Tirada para recuperarse de la Incapacidad al amanecer y al anochecer: si la Tirada de Recuperación es de 9+, todas las heridas Incapacitantes mejoran a heridas Graves; en caso contrario, el inmortal permanece estable pero Incapacitado.",
+      "Tirada para recuperarse de heridas Leves, Medias y Graves una vez por semana: mejoran si el Total de Recuperación es de 10+ (heridas Leves), 12+ (heridas Medias), 15+ (heridas Graves); en caso contrario, la herida de un inmortal permanece estable (+3 de bonificación a las tiradas futuras)",
+      "Un fantasma puede ser herido por otros fantasmas, pero sus heridas desaparecen en el plazo de un día (consulta el Capítulo 8: Magia Hermética de espíritus, Fantasmas en Ars Magica). Un Aspecto de un Daimon puede ser herido si adopta forma corpórea, pero puede descartarse a voluntad: no se puede matar al Daimon causando heridas corporales a un Aspecto.",
+      "Los cambios mentales, como los infligidos por hechizos o poderes, se recuperan de forma parecida. Otros hechizos pueden compararse entre guías, o puede usarse una aproximación. Si importa la velocidad de recuperación, compara el efecto con las magias que causan heridas, clasifica la pérdida en la escala de heridas y haz tiradas de recuperación como se indica arriba.",
+      "Si pasa una estación entera, supón que todo rastro desaparece sin tirar.",
+      "Los cambios mentales se recuperan como una herida física comparable.",
+      "Consulta la tabla adjunta.",
+      "El daño de Poder, como el de las magias de Perdo Vim equivalentes a El olvido eterno del demonio, solo produce una pérdida temporal de Poder si el espíritu no queda completamente destruido: el Poder completo se recupera al día siguiente.",
+      "El sacrificio o drenaje de la puntuación de Poder causado por ritos o rituales Mistéricos es una pérdida permanente, aunque existen métodos para mejorar la puntuación de Poder. Por ejemplo, un Fantasma Viviente puede sacrificar puntos de su puntuación de Poder para sustituir la vis en los hechizos, pero puede aumentar más tarde su puntuación de Poder repitiendo su ritual de Transformación del Fantasma Viviente."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Los cambios mentales se recuperan como una herida física comparable",
+      "cab": [
+       "Guía del hechizo",
+       "Se cura como...",
+       "Efecto de Perdo Corpus",
+       "Efecto de Perdo Mentem"
+      ],
+      "filas": [
+       [
+        "3",
+        "Herida Leve",
+        "",
+        "Eliminar un detalle menor de la memoria."
+       ],
+       [
+        "4",
+        "Herida Leve",
+        "",
+        "Eliminar un detalle importante de la memoria. Disminuir una capacidad mental."
+       ],
+       [
+        "5",
+        "Herida Leve",
+        "Infligir una Herida Leve.",
+        ""
+       ],
+       [
+        "10",
+        "Herida Media",
+        "",
+        "Eliminar un recuerdo menor. Reducir todas las capacidades mentales."
+       ],
+       [
+        "15",
+        "Herida Media",
+        "Lisiar un miembro.",
+        ""
+       ],
+       [
+        "15",
+        "Herida Grave",
+        "Destruir un sentido menor.",
+        "Eliminar un recuerdo importante o todas las emociones. Volver loco."
+       ],
+       [
+        "20",
+        "Herida Grave",
+        "Destruir un sentido principal.",
+        ""
+       ],
+       [
+        "20",
+        "Incapacitante",
+        "Herida Incapacitante. Destruir o cercenar un miembro.",
+        ""
+       ],
+       [
+        "25",
+        "Incapacitante",
+        "",
+        "Dejar un cascarón sin mente."
+       ],
+       [
+        "30",
+        "Muerto",
+        "Matar a una persona.",
+        ""
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "g-conversion",
+   "n": "Conversión",
+   "pags": "136",
+   "pdf": 136,
+   "bloques": [
+    {
+     "h": "Conversión"
+    },
+    {
+     "p": "Las siguientes notas tratan de la conversión de personajes de The Mysteries, de cuarta edición, a The Mysteries Revised Edition."
+    },
+    {
+     "h": "Conversión general"
+    },
+    {
+     "p": "Sigue las pautas de ArM5, página 223, sobre la conversión de personajes. Usa tu criterio para reequilibrar los puntos gastados en Virtudes, pero ten en cuenta que The Mysteries Revised Edition pone mucho más énfasis en que las Iniciaciones se paguen con historias en lugar de con puntos de Defecto, así que los personajes convertidos tendrán muchos más Defectos que personajes comparables de The Mysteries Revised Edition. Al convertir, puede que quieras eliminar algunos de los Defectos adicionales adquiridos como Ordalías en The Mysteries de cuarta edición."
+    },
+    {
+     "c": "Habilidades"
+    },
+    {
+     "p": "Los Misterios Exteriores ya no son Habilidades de «Afinidad Mágica». Puedes colocar la experiencia de las Habilidades eliminadas en Saber de (Culto Mistérico), Teoría Mágica o Habilidades similares. Algunas Virtudes nuevas usan Saberes de (Reino), así que quizá quieras repartir puntos en esas Habilidades."
+    },
+    {
+     "c": "Virtudes y Defectos no propios de mystae"
+    },
+    {
+     "p": "Legado de la Cábala se mantiene; Música hechicera pasa a ser Magia Dramática (Música); Arquitectura Sagrada pasa a ser Arquitectura hermética. Las Virtudes de Maestría se sustituyen por habilidades especiales de Maestría; consulta ArM5, página 87. Los magi con estas Virtudes deben añadir la habilidad especial de Maestría correspondiente a todos los hechizos Formulaicos que conozcan, sumando un nivel de Maestría por cada habilidad añadida. Muchos linajes y cultos remiten a Virtudes y Defectos de suplementos de cuarta edición, y simplemente debes elegir el equivalente de ArM5 más próximo."
+    },
+    {
+     "c": "Métodos mágicos"
+    },
+    {
+     "p": "La Magia Ceremonial se encuentra en ArM5, página 83; la magia simpática, en ArM5, página 84."
+    },
+    {
+     "h": "Magias de los mystae"
+    },
+    {
+     "p": "The Mysteries Revised Edition divide las magias Mistéricas en escuelas informales en lugar de en magias formales de mystae. Debes fijarte en el estilo del personaje además de en los nombres de las Virtudes."
+    },
+    {
+     "c": "Alquimia"
+    },
+    {
+     "p": "Alquimia Hermética, Alquimia Vulgar y Alquimia Filosófica tienen equivalentes directos. Puede que quieras incluir Magia Potenciada o Foco Mágico en Muto Terram (Menor). Un magus con El Elixir debe sustituirlo por las Virtudes Elixir Menor y Gran Elixir juntas."
+    },
+    {
+     "c": "Astrología"
+    },
+    {
+     "p": "Sustituye Astrología Hermética por Magia Planetaria, y mantén la Magia Celestial. Incepción Hermética no tiene equivalente. Magia Astral equivale sobre todo a los Periaptos, pero es muy distinta. Los aspectos adivinatorios quedan cubiertos por la Adivinación (Astrología)."
+    },
+    {
+     "c": "Imaginación Mágica"
+    },
+    {
+     "p": "Imaginación Mágica se sustituye por la habilidad Arte de la Memoria (que no requiere Virtud) y por la Virtud Magia Potenciada (Sueños) o Foco Mágico Menor (Sueños). Oniromancia pasa a ser Magia Onírica y Magia Onírica mayor. Intérprete de Sueños pasa a ser Oniromancia Hermética, una variante de la Adivinación Hermética."
+    },
+    {
+     "p": "Augurio se sustituye por la Adivinación Hermética, una Magia Mistérica independiente; los distintos métodos de Adivinación comparten una sola habilidad de Adivinación. Inscribir el Alma forma parte ahora de la magia de espíritus."
+    },
+    {
+     "c": "Teúrgia"
+    },
+    {
+     "p": "La teúrgia y la taumaturgia herméticas pasan a ser teúrgia Hermética. Los taumaturgos quizá quieran añadir la synthemata hermética o el ascenso. Parhedros es un nombre alternativo del familiar espiritual (magia de espíritus). Ars Notoria no tiene equivalente; sin embargo, Nombres de Poder y Magia de Invocación apelan a las potencias."
+    },
+    {
+     "h": "Nuevas escuelas y Misterios"
+    },
+    {
+     "p": "La magia de espíritus es nueva y reúne las magias para los espíritus que no son Daimons. La Magia Potenciada y los hechizos Potenciados son nuevos; los Cultos Mistéricos suelen favorecer estas magias especializadas, ya que los magi solo pueden tener un Foco Mágico. La Numerología y la Geometría son nuevas, y actúan junto con la Arquitectura para formar la escuela de la Aritmética."
+    }
+   ]
+  },
+  {
+   "id": "g-daimones",
+   "n": "Daimones",
+   "pags": "137-140",
+   "pdf": 137,
+   "bloques": [
+    {
+     "h": "Daimons"
+    },
+    {
+     "p": "Los magi que se dedican al estudio de los Misterios tratan a menudo con seres mágicos extraños y poderosos. La sección que sigue ofrece ejemplos de los tipos de Daimons, poderosas criaturas mágicas, a los que los mystae pueden invocar o con los que pueden toparse en el curso de sus ritos."
+    },
+    {
+     "p": "Los espíritus demónicos son seres poderosos y únicos, y el narrador debe crearlos de modo que permitan contar historias interesantes. Los siguientes ejemplos pueden servir de modelos útiles para diseñar tus propias entidades demónicas."
+    },
+    {
+     "p": "Los Daimons y algunos espíritus y fantasmas suelen manifestarse físicamente. Si se les lleva al nivel de herida Desterrado, son expulsados y puede pasar muchos años antes de que regresen a la Tierra; el combate físico nunca mata ni Incapacita a un Daimon."
+    },
+    {
+     "p": "Además, un Daimon no responde en persona: envía un Aspecto de su espíritu. El Aspecto se comporta como un espíritu terrenal independiente mientras está activo, pero cuando termina su razón de existir es reabsorbido por el Daimon, que reside entre las estrellas, de modo que el Daimon sabe todo lo que han hecho sus Aspectos. No obstante, atar o destruir un Aspecto no tiene ningún efecto sobre el propio Daimon. La capacidad de los Daimons para crear múltiples Aspectos en distintos lugares permite que más de un magus establezca un pacto con un mismo Daimon. Los demás espíritus carecen por lo general de la capacidad de crear múltiples Aspectos."
+    },
+    {
+     "p": "Los teúrgos Herméticos suelen establecer pactos con Daimons, conjurándolos como se describe en el Capítulo 9: Teúrgia Hermética, y negociando un servicio mediante el rito y la ofrenda de vis que forma parte de Invocar el Pacto de (Demon). Los Daimons suelen estar contentos de que se invoque un Aspecto, pues esto aumenta su poder, como se describe en el Capítulo 9: Teúrgia Hermética, Ascenso al Salón de los Héroes, Aprender y Mejorar Siendo un Espíritu Demónico."
+    },
+    {
+     "p": "El servicio que presta el Aspecto y que sella el pacto varía según el Daimon concreto que se invoca. Todos los Daimons tienen poderes, que son el servicio que se solicita con más frecuencia. Por ejemplo, una maga que sufra una terrible maldición no Hermética echada sobre ella, y no encuentre la manera de quitársela con magia, puede invocar el pacto de Hipta, uno de cuyos poderes es eliminar maldiciones, y pedirle que le preste este servicio. Un teúrgo envuelto en un terrible conflicto mágico podría recurrir a la antigua deidad albanesa Gydryty-kom, un gigante capaz de tragarse hechizos, y usarlo para protegerse del ritual que se está lanzando contra él."
+    },
+    {
+     "p": "Los Daimons pueden servir de muchas otras maneras. A Chnoubis la Serpiente se le invoca a menudo para espiar a los enemigos, mientras que Lasa Vegoia es bien conocida por su capacidad de enseñar teúrgia mediante sus poderes."
+    },
+    {
+     "p": "Muchos Daimons tienen Habilidades mundanas, que pueden usarse para responder preguntas o revelar antiguos secretos, o las synthemata y secretos de otros Daimons menores. Por ejemplo, el bardo galés Aneirin, ahora un Daimon ascendido, puede ser conjurado para describir muchas de las antiguas costumbres del Tribunal de Stonehenge con su excelente habilidad de Saber de la zona. Sin duda los magi serán creativos a la hora de invocar y usar a estos poderosos espíritus para sacar adelante sus planes, y el narrador debería plantearse crear varios Daimons nuevos a los que se pueda invocar para prestar servicios curiosos que reflejen sus ámbitos tradicionales de conocimiento, y cuyos pactos secretos se puedan aprender en grimorios mohosos."
+    },
+    {
+     "h": "Daimons de ejemplo"
+    },
+    {
+     "p": "Aquí se ofrecen las características de juego de unos cuantos Daimons de ejemplo. Los narradores pueden diseñar otros usando sus conocimientos de mitología y según las necesidades de sus sagas, que ofrezcan poderes o conocimientos igualmente útiles a quienes deseen establecer pactos con ellos."
+    },
+    {
+     "h": "Chnoubis la Serpiente"
+    },
+    {
+     "p": "Poder mágico: 30 (Mentem) Características: Int +3, Per +6, Pre 0, Com +2, Fue 0, Vit +3, Des +3, Rap +5"
+    },
+    {
+     "p": "Tamaño: –1 Rasgos de personalidad: Curioso +4, Diplomático +3, Orgulloso +2, Noble +1"
+    },
+    {
+     "c": "Combate:"
+    },
+    {
+     "p": "Mordisco: Iniciativa +5, Ataque +8, Defensa +8, Daño +5* * Al ser mordida, la víctima debe hacer una tirada de Fatiga contra un Factor de Dificultad de 9 o perder un nivel de Fatiga cada asalto hasta que tenga éxito durante tres asaltos consecutivos o caiga inconsciente. Mientras sufre estos efectos, la víctima es incapaz de mentir (penetración 25, Mentem) y está ansiosa por hablar con cualquiera que esté presente de cualquier cosa que tenga en la cabeza, hablando sola si es necesario. Una vez que la víctima cae inconsciente no pierde más Fatiga, pero despierta con un terrible dolor de cabeza y debe hacer una tirada de estrés de Vitalidad (más Arte de la Memoria si tiene esa habilidad) contra un Factor de Dificultad de 6 para recordar lo ocurrido."
+    },
+    {
+     "p": "Aguante: +9 Penalizadores por heridas: –1 (1-5), –3 (5-9), –5 (10-14), Desterrado (15+)"
+    },
+    {
+     "c": "Poderes:"
+    },
+    {
+     "p": "Augurio, variable, Ini +5, Mentem: usando este poder, Chnoubis puede realizar augurios como con la Virtud Adivinación y Augurio, y cada punto de Poder permite 10 niveles de éxito."
+    },
+    {
+     "p": "Aura de autoridad legítima, 4 puntos, Ini +5, Mentem: equivale al hechizo Hermético ReMe20."
+    },
+    {
+     "p": "Descorporeización, variable, 1 punto, Ini +7, Mentem: se convierte en un espíritu incorpóreo que puede moverse tan rápido como el rayo y que solo es visible para las magias de Intellego Vim o la Clarividencia. Se acerca sigilosamente a las víctimas de forma invisible, las muerde y luego escucha sus secretos mientras la toxina hace efecto."
+    },
+    {
+     "p": "Vis: al ser desterrado, permanecen sus escamas, que contienen tres peones de vis de Intellego y dos de Mentem."
+    },
+    {
+     "p": "Apariencia: Chnoubis es una serpiente con cabeza de león a la que se recurre por sus capacidades para escrutar y desentrañar secretos. Afirma ser natural del Nilo, pero teúrgos de toda Europa logran invocarlo. Fiel a su apariencia, Chnoubis es un poderoso combatiente, pero le interesa mucho más el poder de las palabras."
+    },
+    {
+     "h": "Gydryty-kom el Gigante"
+    },
+    {
+     "p": "Poder mágico: 40 (Auram) Características: Int 0, Per +1, Pre 0, Com"
+    },
+    {
+     "f": "–2, Fue +8, Vit +6, Des +3, Rap +3"
+    },
+    {
+     "p": "Tamaño: +3 Rasgos de personalidad: Odia que le interrumpan"
+    },
+    {
+     "f": "+4, Decidido +3, Protector +2"
+    },
+    {
+     "c": "Combate:"
+    },
+    {
+     "p": "Pelea: Iniciativa +3, Ataque +10, Defensa +10, Daño +8"
+    },
+    {
+     "p": "Aguante: +20 Penalizadores por heridas: –1 (1-8), –3 (9-16), –5 (17-24), Desterrado (25+)"
+    },
+    {
+     "c": "Poderes:"
+    },
+    {
+     "p": "Magia de Auram, variable, Ini +3, Auram: puede realizar efectos equivalentes a cualquier magia de Auram a un coste de 1 punto por magnitud o, para hechizos relacionados con el granizo, 1 punto por cada tres magnitudes. Puede realizar hechizos Rituales de Auram como si fueran hechizos Formulaicos; no requiere tiempo ni vis adicionales."
+    },
+    {
+     "p": "Tragar hechizos, 5 puntos, Ini +3, Vim: puede tragar cualquier hechizo o efecto mágico de nivel 50 o inferior, disipándolo por completo."
+    },
+    {
+     "p": "Vis: al ser desterrado, permanece su lengua. Contiene ocho peones de vis de Auram."
+    },
+    {
+     "p": "Apariencia: señor del granizo, Gydryty-kom es un gigante capaz de estirar la boca desde el suelo hasta las nubes."
+    },
+    {
+     "p": "Se traga las tormentas y los rayos, pero se enfurece cuando se le invoca porque eso interrumpe su eterna batalla contra una serpiente demónica de niebla que amenaza con tragarse el mundo. Gydryty-kom fue antaño muy venerado en las tierras de los albaneses, pero su poder se ha desvanecido a causa del cristianismo."
+    },
+    {
+     "h": "Hipta la Nodriza"
+    },
+    {
+     "p": "Poder mágico: 15 (Animal)"
+    },
+    {
+     "p": "Características: Int +3, Per +1, Pre +3, Com +2, Fue variable, Vit variable, Des variable, Rap variable Tamaño: varía de –5 a +2 Rasgos de personalidad: Tranquila +4, Protectora +2"
+    },
+    {
+     "c": "Combate:"
+    },
+    {
+     "p": "Varía según la forma Aguante: variable Penalizadores por heridas: varían según la forma."
+    },
+    {
+     "p": "Sustituye Incapacitado por Desterrado."
+    },
+    {
+     "c": "Poderes:"
+    },
+    {
+     "p": "Cambio de forma, 1 punto, Ini +5, Animal: puede cambiar su forma a la de cualquier bestia natural o fantástica de Tamaño –5 a +2. El cambio es instantáneo, y siempre puede hablar bajo cualquier forma."
+    },
+    {
+     "p": "Disipar, variable, Ini +5, Vim: puede realizar a voluntad cualquier hechizo de Perdo Vim, a un coste de 1 punto de Poder por magnitud."
+    },
+    {
+     "p": "Para este fin, se considera que Hipta está familiarizada con todos los estilos de magia, y tiene una habilidad de Penetración de 30, por lo que invocarla es una manera habitual de poner fin a maldiciones malévolas."
+    },
+    {
+     "p": "Vis: al ser desterrada deja tres peones de vis de Animal, en forma de una pluma blanca."
+    },
+    {
+     "p": "Apariencia: nodriza de Dioniso, Hipta es una poderosa cambiaformas que prefiere la forma de una hermosa paloma. Su nombre y hechizos para invocarla se encuentran en varios textos antiguos. Se la invoca para obtener el perdón de maldiciones y daños mágicos."
+    },
+    {
+     "h": "Lasa Vegoia la Matrona"
+    },
+    {
+     "p": "Poder mágico: 30 (Aquam) Características: Int +5, Per +3, Pre +5, Com +2, Fue –1, Vit +2, Des 0, Rap +3"
+    },
+    {
+     "p": "Tamaño: 0 Rasgos de personalidad: Reservada +4, Segura de sí +3, Maternal +2"
+    },
+    {
+     "c": "Combate:"
+    },
+    {
+     "p": "Pelea: Iniciativa +3, Ataque 0, Defensa +3, Daño –1"
+    },
+    {
+     "p": "Aguante: +2 Penalizadores por heridas: –1 (1-5), –3 (6-10), –5 (11-20), Incapacitado (21-25)"
+    },
+    {
+     "p": "Habilidades: Arte de la Memoria 10, Augurio 20, Saber mágico 10, Enseñar 12"
+    },
+    {
+     "c": "Poderes:"
+    },
+    {
+     "p": "Teúrgo primigenio, variable, Ini +3, Vim: puede realizar cualquier hechizo de la tradición de la teúrgia Hermética a un coste de 1 punto de Poder por magnitud. Los hechizos que implican la forma Aquam cuestan solo 1 punto por cada 3 magnitudes."
+    },
+    {
+     "p": "Enseñar teúrgia, variable, Ini +3, Mentem:"
+    },
+    {
+     "p": "Puede enseñar cualquier hechizo de teúrgia Hermética a un coste de 1 punto de Poder por magnitud; lo enseña y luego se marcha, pero el estudiante debe dedicar la estación a memorizarlo."
+    },
+    {
+     "p": "Enseñar Augurio y Adivinación, 5 puntos, Ini –10, Mentem: que el aspirante a Iniciado en Adivinación y Augurio logre invocarla y establecer un pacto como parte de un Guion de Iniciación concede una bonificación de +5 a efectos de ese Guion."
+    },
+    {
+     "p": "Vis: deja seis peones de vis de Intellego en su túnica, que permanece cuando es desterrada."
+    },
+    {
+     "p": "Apariencia: poderosa ninfa y gran espíritu del agua, Lasa Vegoia enseñó a los etruscos los secretos de la teúrgia y la adivinación. Es un espíritu matrona del augurio, y normalmente la invocan quienes desean aprender secretos mágicos relacionados con la adivinación o la teúrgia."
+    },
+    {
+     "h": "Portunes, Espíritu del Puerto Seguro"
+    },
+    {
+     "p": "Poder mágico: 25 (Auram) Características: Int +1, Per +3, Pre 0,"
+    },
+    {
+     "f": "Com +1, Fue 0, Vit 0, Des 0, Rap 0"
+    },
+    {
+     "c": "Tamaño: n/a Rasgos de personalidad: Vigilante +3 Combate:"
+    },
+    {
+     "p": "Ninguno. Se desvanece si es atacado. Solo pueden dañarlo los hechizos de Perdo Vim."
+    },
+    {
+     "p": "Aguante: n/a (nunca se materializa)"
+    },
+    {
+     "c": "Penalizadores por heridas: n/a Poderes:"
+    },
+    {
+     "p": "Puerto seguro, 12 puntos, Ini 0, Auram:"
+    },
+    {
+     "p": "Garantiza tiempo en calma en la dársena de un puerto durante toda una estación, y resiste con una Resistencia Mágica de 60 todos los hechizos que lo perturbarían. Abrir cerraduras encantadas, 8 puntos, Ini 0, Vim: con este poder, Portunes puede disipar cualquier cerradura mágica de nivel inferior a 40."
+    },
+    {
+     "p": "Vis: ninguna Apariencia: espíritu encargado de los puertos, los griegos lo llamaban Palemón y Melicertes. Su ámbito abarca también las llaves, las cerraduras y los animales domésticos. En Roma se le adoraba como a un dios, con un templo situado cerca del Foro Boario. Su fiesta, las Portunales, se celebra el 17 de agosto. El rito para invocarlo consiste en arrojar llaves al fuego."
+    },
+    {
+     "p": "Cuando se le invoca, aparece como una serpiente fantasmal o como la visión sombría de un hombre barbado con un delantal de cuero, pero nunca adopta una forma física sólida."
+    },
+    {
+     "h": "Honos"
+    },
+    {
+     "p": "Poder mágico: 30 (Corpus)"
+    },
+    {
+     "p": "Características: Int 0, Per +1, Pre +2, Com +1, Fue +3, Vit +5, Des +4, Rap +4"
+    },
+    {
+     "c": "Tamaño: 0 Rasgos de personalidad: Honorable +6,"
+    },
+    {
+     "p": "Autoritario +3, Disciplinado +3"
+    },
+    {
+     "c": "Combate:"
+    },
+    {
+     "p": "Lanza larga: Iniciativa +7, Ataque +14, Defensa +12, Daño +10 Aguante: +14 (coraza de plata)"
+    },
+    {
+     "p": "Penalizadores por heridas: –1 (1-5), –3 (6-10), –5 (11-20), Incapacitado (21-25)"
+    },
+    {
+     "p": "Habilidades: Atletismo 4, Arma Grande (lanza larga) 6, Liderazgo 6, Enseñar (liderazgo) 3"
+    },
+    {
+     "c": "Poderes:"
+    },
+    {
+     "p": "Inculcar liderazgo, 5 puntos, Ini +4, Mentem:"
+    },
+    {
+     "p": "Con un toque de su lanza larga, Honos puede enseñar 17 PX en la habilidad Liderazgo, hasta una puntuación máxima de 6 en la habilidad. El Teúrgo recibe las revelaciones de inmediato, pero luego debe dedicar una estación a estudiarlas y reflexionar sobre ellas para obtener el aumento."
+    },
+    {
+     "p": "Banquete de los centuriones, 30 puntos, Ini +4, Corpus:"
+    },
+    {
+     "p": "Produce un banquete mágico suficiente para alimentar a 100 personas. Todos los que participen en él y posean el Defecto Condicionado quedan curados al instante de cualquier herida Leve o Media, y obtienen +10 en sus siguientes comprobaciones de recuperación."
+    },
+    {
+     "p": "La comida dura una hora y luego se disipa, pero los efectos son permanentes. Vis: al ser desterrado deja seis peones de vis de Corpus en su armadura."
+    },
+    {
+     "p": "Apariencia: Honos es un Daimon romano de la moralidad y el honor militar, con varios templos erigidos en su nombre."
+    },
+    {
+     "p": "Honos aparece como un joven guerrero con armadura antigua, que porta una lanza y una cornucopia («cuerno de la abundancia»). Los templos de Honos en Roma han sido destruidos o cubiertos por el Dominio, aunque se rumorea que la Legión de Mitra conoce la ubicación de un santuario superviviente donde se le puede invocar."
+    },
+    {
+     "h": "Pukis, Dragón del Hogar"
+    },
+    {
+     "p": "Poder mágico: 10 (Ignem) Características: Int –1, Per +3, Pre 0, Com 0, Fue –1, Vit +4, Des +3, Rap +6"
+    },
+    {
+     "p": "Tamaño: –2 Rasgos de personalidad: Leal +3, Travieso +3, Voluble +2"
+    },
+    {
+     "c": "Combate"
+    },
+    {
+     "p": "Mordisco: Iniciativa +5, Ataque +6, Defensa +9, Daño +3* Latigazo con la cola: Iniciativa +6, Ataque +10, Defensa +13, Daño +0* * Aunque pequeño, Pukis es largo y delgado. Puede combatir contra dos adversarios sin penalizador, atacando a uno con las fauces y al otro con su rápida cola. Además está ardiendo, y puede prender al tacto materiales fácilmente inflamables."
+    },
+    {
+     "p": "Aguante: +8 (piel curtida)"
+    },
+    {
+     "p": "Penalizadores por heridas: –1 (1-3), –3 (4-6), –5 (7-9), Desterrado (10+)"
+    },
+    {
+     "c": "Poderes:"
+    },
+    {
+     "p": "Invisibilidad, 3 puntos, Ini +6, Imaginem:"
+    },
+    {
+     "p": "Pukis puede volverse completamente invisible e inaudible, durante todo el tiempo que quiera o hasta que toque a una persona o un animal."
+    },
+    {
+     "p": "Llama traviesa, 2 puntos, Ini +6, Ignem:"
+    },
+    {
+     "p": "Con una mirada, Pukis puede prender fuego a cualquier cosa mínimamente inflamable."
+    },
+    {
+     "p": "Ladronzuelo furtivo, 5 puntos, Ini +6, Terram: al tocar cualquier objeto que pese menos de tres libras, Pukis puede teletransportarlo al instante a la casa del dragón, de modo que aparezca al borde del hogar de su amo."
+    },
+    {
+     "p": "Fuego sagrado, 0 puntos, Ini +6, Ignem: mientras Pukis viva en un hogar determinado, y el fuego se mantenga caliente todo el año, las cenizas del fuego pueden recogerse por 1 peón de Ignem por estación."
+    },
+    {
+     "p": "Vis: dos peones de vis de Ignem, uno de Rego Apariencia: invocado por primera vez por hechiceros bálticos, este Daimon adopta la forma de un pequeño dragón de fuego que mora en el hogar o en una chimenea. Le gusta dormitar entre los leños y las brasas ardientes, enroscando su largo cuerpo de serpiente bajo las llamas para ocultar su presencia. Deja regalos al amo de la casa, posiblemente robados de otra parte, y ataca a los extraños si actúan de forma destructiva. Si se le trata mal, hace travesuras antes de marcharse."
+    },
+    {
+     "p": "El magus Andrilikes, un teúrgo del Tribunal de Novgorod, escribió un ritual Hermético para invocar a este Daimon menor a su sanctasanctórum. Ha dado copias de Abjuración demónica de Pukis a varios de sus amigos."
+    },
+    {
+     "h": "Aneirin el Bardo"
+    },
+    {
+     "p": "Poder mágico: 15 (Corpus)"
+    },
+    {
+     "p": "Características: Int +3, Per +3, Pre +2, Com +4, Fue n/a, Vit n/a, Des n/a, Rap n/a"
+    },
+    {
+     "p": "Tamaño: n/a Rasgos de personalidad: Cuidadoso +3, Observador +2"
+    },
+    {
+     "c": "Combate:"
+    },
+    {
+     "p": "n/a Aguante: n/a (nunca se materializa)"
+    },
+    {
+     "p": "Penalizadores por heridas: n/a Habilidades: Saber mágico 8, Música 12, Saber del Tribunal de Stonehenge 10, Enseñar 5"
+    },
+    {
+     "c": "Poderes:"
+    },
+    {
+     "p": "Descorporeizarse, 0 puntos, Vim: Aneirin nunca se manifiesta físicamente, salvo como una sombra y una voz melodiosa. Solo se le puede dañar con magia."
+    },
+    {
+     "p": "Nombres de Poder, 0 puntos: Aneirin conoce muchos nombres de espíritus menores y puede enseñarlos como resultado de un pacto."
+    },
+    {
+     "p": "Vis: si de algún modo se embotella su espíritu en lugar de desterrarlo, quedan dos peones de vis de Imaginem."
+    },
+    {
+     "p": "Uno de los cinco grandes poetas galeses que, según cree la Orden, dejaron Daimons tras su muerte (los otros cuatro son Taliesin, Talhaearn Tad Awen, Blwchbardd y Cian). Célebre por un solo poema, Y Gododdin, Aneirin alaba a sus camaradas de la mesnada de Mynyddawg Mwynfawr (Mynyddawg el Rico) de Caereidyn (cerca de Edimburgo), un ejército de 300 hombres enviado en una misión condenada a reconquistar a los sajones una antigua fortaleza romana. Su tumba está en algún lugar de los montes Cámbricos. Su espíritu vaga por toda la cordillera, ayudando a quienes promueven sus ideales y castigando a quienes van contra ellos, pero donde es más poderoso es dentro de su propia tumba."
+    },
+    {
+     "h": "Dietrich von Bern"
+    },
+    {
+     "p": "Poder mágico: 35 (Rego) Características: Int +2, Per +3, Pre +5, Com +3, Fue +5, Vit +5, Des +5, Rap +3"
+    },
+    {
+     "p": "Tamaño: +2 Rasgos de personalidad: Orgulloso +3, Bárbaro +2, Astuto +2"
+    },
+    {
+     "c": "Combate:"
+    },
+    {
+     "p": "Espada grande: Iniciativa +5, Ataque +19, Defensa +17, Daño +15* *La espada de Dietrich ha sido bañada en sangre de dragón. Ningún hechizo mágico de nivel 40 o inferior puede desviarla, dañarla ni controlarla. Tras el golpe, la sangre de dragón quema y causa un daño adicional de +5 por asalto (la armadura no lo absorbe) a menos que un alquimista, herbolario o sanador pueda curar la herida."
+    },
+    {
+     "p": "Aguante: +22 (cota de malla completa empapada en sangre de dragón)"
+    },
+    {
+     "p": "Penalizadores por heridas: –1 (1-7), –3 (8-14), –5 (15-21), Desterrado (22+)"
+    },
+    {
+     "p": "Habilidades: Atletismo 6, Arma Grande 10, Intriga 6, Liderazgo 8"
+    },
+    {
+     "c": "Poderes:"
+    },
+    {
+     "p": "Realeza sagrada, 10 puntos, Ini +3, Vim:"
+    },
+    {
+     "p": "Imponiendo las manos sobre otro personaje, Dietrich puede aumentar permanentemente en 1 punto la Percepción, la Presencia o la Comunicación del personaje. Solo puede hacerlo una vez por persona, y solo hasta un máximo de +3. Aumentar la Presencia de este modo es una ayuda muy útil para quien aspira a Mistagogo."
+    },
+    {
+     "p": "Vis: siete peones de vis de Rego."
+    },
+    {
+     "p": "Héroe de la poesía y el canto alemanes, Dietrich fue el rey niño de Berna tras la caída de Roma. Durante su reinado, varios grandes héroes nibelungos (incluido el propio Sigfrido) fueron miembros leales de su corte. Cuando su tío Ermenrik, soberano germano de Roma, conquistó Berna, Dietrich huyó a la corte de Atila el huno, donde corrió muchas aventuras y se convirtió en uno de los guerreros más grandes de la historia. Regresó tras la muerte de su tío, recuperó Berna y tomó Roma. Murió en una búsqueda de venganza contra un amigo que lo traicionó, y fue enterrado en una tumba ornamentada en los montes Lessinos, donde los Alpes pasan a Italia. Su tumba es un tesoro de armas y armaduras, encantadas al ser bañadas en la sangre de un gran dragón que Dietrich mató."
+    },
+    {
+     "p": "Sin embargo, cuando alguien entra en la tumba, el Daimon de Dietrich anima su corpulento cadáver. Si el intruso viene en busca de sabiduría y demuestra ser digno, le dispensará consejos regios. Si viene en busca de poder, se enfrenta a uno de los guerreros más grandes de la Tierra, incluso muerto."
+    },
+    {
+     "p": "Otra leyenda que propaga la Iglesia dice que Dietrich, un hereje sospechoso de arrianismo, fue arrojado al volcán Etna."
+    },
+    {
+     "p": "La leyenda de Dietrich aparece en Das Heldenbuch («El libro de los héroes»), una colección de romances alemanes publicada a comienzos del siglo XIII, que organiza los relatos de los ostrogodos y los francones en dos ciclos épicos."
+    }
+   ]
+  }
+ ]
+}

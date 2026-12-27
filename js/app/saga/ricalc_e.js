@@ -6,6 +6,7 @@
 import { h } from '../base.js';
 import { calc, dec, linea } from './tradiciones.js';
 import { ALCANCES, DURACIONES, OBJETIVOS, sube } from './hechizoregla.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
 const aviso = t => h('p', { class: 'warn', text: t });
@@ -164,6 +165,7 @@ function pasion() {
   const tirar = h('button', { type: 'button', class: 'btn ghost', onclick: () => {
     const r = Number(tr.value) || 0, n = Math.max(0, Math.min(200, ent(nn.value))); let a = 0;
     for (let i = 0; i < n; i++) if (simple() + r >= 6) a++;
+    if (n) anotaTirada({ n: 'Afectados entre ' + n + ' personas', tipo: 'simple', dados: [], total: a });
     dado.textContent = 'Tirada para ' + n + ' personas: ' + a + ' afectadas.';
   } }, 'Tirar para cada persona');
   pinta();

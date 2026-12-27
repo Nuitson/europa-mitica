@@ -11,6 +11,7 @@ import { dadoEstres } from './envejecimiento.js';
 import { cajaDado, dadosDe, dadosVerdad, lee, nota, num, salida, simple, simpleDe } from './crepcomun.js';
 import { anota, base, campos, casillaYa, dado, decidir, formula, tieneVd, veces } from './crepusculos.js';
 import { elReino, gleipnirTxt, magicas, REINOS, SABER, sagradaDe } from './crepefectoslim.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const LIC = ' (Atlas Games), licencia CC BY-SA 4.0.';
 const HM = 'Resumen propio de «Hedge Magic, Revised Edition», ', RM = 'Resumen propio de «Rival Magic», ';
@@ -46,8 +47,10 @@ export function botonesLim(pj, c) {
 const boton = (txt, fn, clase) => h('button', { type: 'button', class: clase || 'btn', onclick: fn }, txt);
 const acciones = bs => h('div', { class: 'actions' }, bs);
 /* una tirada de estrés contra algo: d1 y d2 son los dados (d2 null: no hay dado del otro lado); suma y contra, [[rótulo, valor]]. { ok, pifia, z, txt } */
+let QUIEN = '';   // whose panel is open (for the shared record of rolls)
 function enfrenta(que, d1, suma, contra, d2) {
   const t = L => L.map(([l, v]) => l + ' ' + v).join(', '), mio = d1.pifia ? 0 : d1.v + suma.reduce((s, x) => s + x[1], 0), df = contra.reduce((s, x) => s + x[1], 0) + (d2 ? d2.v : 0), ok = !d1.pifia && mio >= df;
+  anotaTirada({ n: 'Informidad: ' + que, pj: QUIEN, d: d1, total: mio, fd: df, exito: ok });
   return { ok: ok, pifia: d1.pifia, z: d1.pifia ? (d1.dados || []).filter(n => n === 0).length || 1 : 0,
     txt: que + ': ' + mio + ' (dado ' + d1.txt + ', ' + t(suma) + ') contra ' + df + ' (' + t(contra) + (d2 ? ', dado ' + dado(d2) : '') + ') → ' };
 }
@@ -67,6 +70,7 @@ const total = (st, extra) => st.pts + (extra || 0);
 /* ================================================================== Luna de Bruja (HMRE pp. 42-43) */
 function pLun(ctx) {
   const { pj, c, id } = ctx, b = base(ctx), st = { inf: b.infMod, pts: b.pts, vit: numv(b.car.Vitalidad), ya: b.ya, mes: 0, extra: 0 }, F = { fin: '' };
+  QUIEN = id;
   const sinDolor = tieneVd(pj, /^(luna-sin-dolor|painless-moon)$/), aspera = tieneVd(pj, /^(luna-aspera|harsh-moon)$/), herida = sinDolor ? 'sin herida (Luna sin dolor)' : aspera ? 'una herida grave (Luna Áspera)' : 'una herida media por la fiebre';
   const pts0 = numv(c.inf) + (b.ya ? 0 : b.pts), infAhora = () => st.inf + abLvl(pts0 + st.extra) - abLvl(pts0), lista = h('ol'), pos = h('div'), caja = cajaDado(F, 'fin', 'Fin del mes: tu dado', 'p. ej. 0 3 5');
   const bt = boton('Tirar al acabar el mes', () => {
@@ -95,6 +99,7 @@ function pLun(ctx) {
 /* ================================================================== Transmutación (HMRE pp. 71-72) */
 function pGru(ctx) {
   const { c, id } = ctx, b = base(ctx), st = { inf: b.infAntes, pts: b.pts, aura: b.aura, vit: numv(b.car.Vitalidad), conc: habLevel(c, 'Concentración'), vis: nivArte(c, /^(vision)$/), int: numv(b.car.Inteligencia), ya: b.ya };
+  QUIEN = id;
   const F = { a: '', b: '', c: '', d: '', s: '' }, o1 = salida(), o2 = salida(), pos = h('div');
   const tirar = () => {
     const f = lee(() => [dadosDe(F.a), dadosDe(F.b, true), dadosDe(F.c), dadosDe(F.d, true), simpleDe(F.s)]);
@@ -118,6 +123,7 @@ function pGru(ctx) {
 /* ================================================================== Intervención (HMRE p. 96) */
 function pInt(ctx) {
   const { pj, c, id } = ctx, b = base(ctx), k = esKoldun(pj, c), st = { inf: b.infAntes, pts: b.pts, aura: b.aura, reino: k ? 'feerica' : reinoAura(), int: numv(b.car.Inteligencia), conc: habLevel(c, 'Concentración'), mag: nivArte(c, /^magicam$/), com: numv(b.car['Comunicación']), ya: b.ya };
+  QUIEN = id;
   const F = { a: '', b: '', c: '', d: '', e: '' }, o1 = salida(), o2 = salida(), pos = h('div');
   const tirar = () => {
     const f = lee(() => [dadosDe(F.a), dadosDe(F.b, true), dadosDe(F.c), dadosDe(F.d, true), dadosDe(F.e, true)]);
@@ -147,6 +153,7 @@ function pInt(ctx) {
 const DURA_NAT = [[15, null], [12, 'año', 'años'], [9, 'luna', 'lunas'], [6, 'sol', 'soles'], [3, 'diámetro', 'diámetros'], [0, 'momento', 'momentos']];
 function pNat(ctx) {
   const { c, id } = ctx, b = base(ctx), st = { inf: b.infMod, pts: b.pts, vit: numv(b.car.Vitalidad), conc: habLevel(c, 'Concentración'), dis: 0, prot: 0, ya: b.ya }, F = { a: '', s: '' }, o1 = salida(), o2 = salida(), pos = h('div');
+  QUIEN = id;
   const pts0 = numv(c.inf) + (b.ya ? 0 : b.pts);
   const sufre = s => {
     const prot = Math.max(0, Math.round(st.prot)), inf = st.inf + abLvl(pts0 + prot) - abLvl(pts0), n = st.pts + prot, v = (s || simple()) + inf, [, u, us] = DURA_NAT.find(x => v >= x[0]) || DURA_NAT[5];
@@ -175,6 +182,7 @@ function pNat(ctx) {
 /* ================================================================== Enfermedad sagrada (RM p. 29) */
 function pAma(ctx) {
   const { pj, c, id } = ctx, b = base(ctx), RE_CULTO = /^(conocimiento-(de-|del-)?culto-(de-las-)?amazonas?|amazonian-cult-lore|con-(del-)?culto-amazonas?|culto-(de-las-)?amazonas?)$/, hb = (c.hab || []).find(x => RE_CULTO.test(tkey(x.n)));
+  QUIEN = id;
   const st = { inf: b.infAntes, pts: b.pts, culto: hb ? abLvl(hb.xp) : 0, int: numv(b.car.Inteligencia), ya: b.ya }, F = { a: '', b: '', s: '' }, o1 = salida(), o2 = salida(), pos = h('div'), s = sagradaDe(pj);
   const tirar = () => {
     const f = lee(() => [dadosDe(F.a), dadosDe(F.b, true), simpleDe(F.s)]);
@@ -196,6 +204,7 @@ function pAma(ctx) {
 /* ================================================================== Destino fatal (RM p. 65) */
 function pAug(ctx) {
   const { pj, c, id } = ctx, b = base(ctx), st = { inf: b.infAntes, pts: b.pts, aura: b.aura, reino: reinoAura(), saber: 0, int: numv(b.car.Inteligencia), com: numv(b.car['Comunicación']), ent: String(pj.entidadDestino || ''), ya: b.ya };
+  QUIEN = id;
   st.saber = habLevel(c, SABER[st.reino]);
   const F = { a: '', b: '', c: '', d: '' }, o1 = salida(), o2 = salida(), pos = h('div');
   const tirar = () => {
@@ -220,6 +229,7 @@ function pAug(ctx) {
 /* ================================================================== Heipt (RM pp. 85-86) */
 function pMus(ctx) {
   const { pj, c, id } = ctx, b = base(ctx), st = { inf: b.infAntes, pts: b.pts, aura: b.aura, reino: reinoAura(), saber: 0, vit: numv(b.car.Vitalidad), ya: b.ya };
+  QUIEN = id;
   st.saber = habLevel(c, SABER[st.reino]);
   const F = { a: '', b: '' }, o1 = salida(), pos = h('div'), fin = h('div');
   const acaba = (bien, txt) => fin.replaceChildren(h('p', { class: 'note', text: txt }), decidir(id, { tipo: 'mus', comprende: bien, pts: st.pts, dat: { inf: b.infMod }, txt: bien ? 'venció al enviado y consumió su vis: un gipt' : 'el enviado lo venció: un gleipnir' }) || '');
@@ -245,6 +255,7 @@ function pMus(ctx) {
 /* ================================================================== el árbol de Soqotra (RM p. 133) */
 function pSoc(ctx) {
   const { c, id } = ctx, b = base(ctx), habs = magicas(c), niv = n => habLevel(c, n), st = { inf: b.infAntes, pts: b.pts, aura: b.aura, vit: numv(b.car.Vitalidad), n: habs.length ? habs.map(x => x[0]).sort((x, y) => niv(y) - niv(x))[0] : '', hab: 0, ya: b.ya };
+  QUIEN = id;
   st.hab = st.n ? niv(st.n) : 0;
   const F = { a: '', b: '' }, o1 = salida(), pos = h('div'), nHab = num('Puntuación en ella', st.hab, v => { st.hab = numv(v); });
   const tirar = () => {

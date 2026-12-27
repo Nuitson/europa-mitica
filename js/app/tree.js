@@ -1,5 +1,6 @@
 /* El árbol de carpetas de la barra lateral. */
 import { DATA, DOCS, esc, h, ICON, load, store } from './base.js';
+import { LIBROS_TEXTO } from './librostexto.js';
 import { abreCronologia, conCasa } from './saga/casas.js';
 
 /* ---------------------------------------------------------------- tree / paths */
@@ -98,6 +99,9 @@ function artAcademeLi() {
 function lordsOfMenLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#lords-of-men', html: ESTRELLA + '<span>Señores de Hombres</span>' }));
 }
+/* the books read whole in the common viewer (librostexto.js, saga/librotexto.js) */
+const abreLibroTexto = (ruta, k) => import('./saga/librotexto.js').then(m => m.viewLibroTexto(ruta, k));
+const librosTextoLi = () => Object.keys(LIBROS_TEXTO).map(r => h('li', null, h('a', { class: 't-doc', href: '#' + r, html: ESTRELLA + '<span>' + esc(LIBROS_TEXTO[r].t) + '</span>' })));
 function citiesGuildsLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#cities-guilds', html: ESTRELLA + '<span>Ciudades y Gremios</span>' }));
 }
@@ -127,7 +131,7 @@ function renderTree() {
         const aids = !trail.length && n.f === 'Ayudas de juego', esGuia = c => c.d && /^Guía/.test(DOCS[c.d].title);
         const dentro = ul((n.children || []).filter(c => !aids || !esGuia(c)), trail.concat(n.f));
         if (aids) dentro.insertBefore(foldLi('t:' + key + '/Guías', folderLabel('Guías'), ul(n.children.filter(esGuia), trail.concat(n.f, 'Guías'))), dentro.firstChild);
-        if (!trail.length && n.f === 'Ayudas de juego') { dentro.insertBefore(reglasLi(), dentro.firstChild); dentro.appendChild(hechizosLi()); dentro.appendChild(bestiarioLi()); dentro.appendChild(noHermeticaLi()); dentro.appendChild(ordenLi()); dentro.appendChild(reinoMagicoLi()); dentro.appendChild(lordsOfMenLi()); dentro.appendChild(citiesGuildsLi()); dentro.appendChild(artAcademeLi()); dentro.appendChild(reinoInfernalLi()); dentro.appendChild(reinoDivinoLi()); }
+        if (!trail.length && n.f === 'Ayudas de juego') { dentro.insertBefore(reglasLi(), dentro.firstChild); dentro.appendChild(hechizosLi()); dentro.appendChild(bestiarioLi()); dentro.appendChild(noHermeticaLi()); dentro.appendChild(ordenLi()); dentro.appendChild(reinoMagicoLi()); dentro.appendChild(lordsOfMenLi()); dentro.appendChild(citiesGuildsLi()); dentro.appendChild(artAcademeLi()); dentro.appendChild(reinoInfernalLi()); dentro.appendChild(reinoDivinoLi()); dentro.append(...librosTextoLi()); }
         u.appendChild(foldLi('t:' + key, folderLabel(n.f), dentro));
       }
     });
@@ -136,4 +140,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreCitiesGuilds, abreReinoMagico, abreHechizos, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, abreReglas, foldLi, folderLabel, PATH, renderTree };
+export { abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreCitiesGuilds, abreReinoMagico, abreLibroTexto, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, abreReglas, foldLi, folderLabel, PATH, renderTree, abreHechizos };

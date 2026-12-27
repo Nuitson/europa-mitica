@@ -1,0 +1,696 @@
+{
+ "fuente": "«Reinos de Poder: Feérico» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "d-contar",
+   "n": "Contar historias feéricas",
+   "pags": "136",
+   "pdf": 136,
+   "bloques": [
+    {
+     "h": "Contar Historias Feéricas"
+    },
+    {
+     "p": "Las historias de seres feéricos raramente tratan de seres feéricos, y muchas ni siquiera contienen seres feéricos. Se trata de personas que van a lugares desconocidos, lo que encuentran allí y cómo se transforman. Este capítulo ofrece consejos al Director de Juego que desee incorporar historias feéricas a su saga, pero manteniendo el sabor distintivo de esas historias para distinguirlas de los cuentos legendarios de los héroes y de las maravillas de los santos. Se trata principalmente de historias con elementos de cuento feérico, no necesariamente historias para personajes feéricos."
+    },
+    {
+     "h": "Disfruta del anacronismo y la apropiación"
+    },
+    {
+     "p": "Cuando se cuentan historias feéricas, la mayoría de las compañías deben ser menos exactas históricamente que lo usual. Los juegos de Ars Magica suelen tener lugar en el siglo XIII. Pero en el verdadero siglo XIII, muchas de las historias feéricas más queridas por los jugadores no existen. Las versiones escritas de los cuentos feéricos que la mayoría de los jugadores conocen son el resultado de los movimientos nacionalistas y literarios que florecieron en las clases medias y altas de Europa después del periodo de juego. La etiqueta \"cuentos de hadas\" no aparece en la Europa real del siglo XIII, y las palabras \"elfo\" y \"feérico\" todavía no están escritas en inglés. Los Directores de Juego deben utilizar los mejores cuentos feéricos, de cualquier cultura o época histórica, como inspiración para sus historias."
+    },
+    {
+     "p": "Los lugares feéricos tocan, pero no alteran mucho, la Europa Mítica. Eso permite a las compañías utilizar los lugares feéricos como escenarios de historias que dañarían la verosimilitud del mundo del juego. Por ejemplo, si el Director de Juego tiene una trama que requiere que los personajes viajen en un barco volador, pero no quiere que un barco volador haga que viajar en historias míticas europeas sea demasiado fácil, entonces la historia podría ser ambientada en un lugar feérico. Los narradores de cuentos medievales a menudo usaban el mismo dispositivo; fijaban figuras históricas en los tiempos modernos, o daban a la gente poderes que sólo podían usar mientras estaban en otras tierras. Las historias feéricas son una excusa para evitar, o suspender temporalmente, cualquier limitación de precisión histórica que cada compañía haya decidido para sí misma."
+    },
+    {
+     "h": "Anacronismo"
+    },
+    {
+     "p": "Muchas historias medievales contienen figuras históricas prominentes, y sin embargo tienen estos personajes usando tecnología y lenguaje contemporáneo. El Reino Feérico está lleno de historias históricas. Algunos magos creen que estas historias no son meras fantasías contadas para llamar la atención de los magos: son recitaciones de hechos ocurridos hace mucho tiempo, y pueden contener información útil para la gente moderna que busca sitios antiguos y tradiciones perdidas. Las historias que son recreadas por seres feéricos que afirman ser los muertos paganos son particularmente propensas a contener motivos que reflejan hechos históricos."
+    },
+    {
+     "p": "Los escenarios incluyen las conquistas de Julio César, el imperio de Alejandro, la caída de Troya, el antiguo Nilo, la corte de Arturo, el palacio de Carlomagno, los mitos fundadores de cada una de las tribus de Europa, batallas cruciales, y asesinatos significativos."
+    },
+    {
+     "p": "Las historias de lo que hay más allá de Europa también son populares, y los seres feéricos las escuchan y las reproducen. Los magos han encontrado muchas cortes feéricas que reclaman ser el reino del Preste Juan, o la tierra de la Gente de Seda. No está claro qué elementos de estas cortes se extraen de las expectativas de los observadores, y cuáles son observaciones hechas por seres feéricos que han viajado a lugares lejanos a través de Arcadia y han regresado. Muchos magos creen que estas cortes podrían utilizarse para viajar a los lugares que representan, pero nadie ha informado de que haya utilizado una corte feérica como punto de tránsito fiable."
+    },
+    {
+     "p": "Con el acuerdo del resto de la compañía, los seres feéricos pueden tener papeles que se adapten a estos pasados fantásticos, regalos distorsionados o futuros especulativos."
+    },
+    {
+     "h": "Apropiación"
+    },
+    {
+     "p": "La apropiación es el robo de historias. El Reino Feérico es un escenario que permite a las compañías tomar historias de otros medios, o de los suplementos de otros sistemas de juego, e incluirlas en una saga. Al colocarlas en el Reino Feérico, se separan los materiales apropiados del entorno de la saga. Esto los hace particularmente útiles para los juegos en los que sólo una parte de la compañía acude a la sesión, y el Director de Juego quiere rellenar una sesión con materiales pregenerados en lugar de proceder con el arco de la saga. El Reino Feérico es también un escenario adecuado para el encuentro con las muchas criaturas interesantes desarrolladas para otros sistemas de juego que no encajan cómodamente dentro de la Europa Mítica. Las compañías que quieren que su saga se adentre en los escenarios creados por autores de ficción popular también pueden considerar que esos mundos están en el Reino Feérico, donde son accesibles, pero todavía distintos de la Europa mítica."
+    },
+    {
+     "c": "Sé actual"
+    },
+    {
+     "p": "Los narradores medievales utilizaban material de actualidad para comentar la situación política de su época, escondidos bajo una capa de personajes tipo y ambientados en una tierra lejana. El Director de Juego debe robar ideas y personajes de la literatura moderna. Del mismo modo, el Director de Juego, que se inspira en las controversias sociales y políticas modernas, sigue una antigua tradición de narración folclórica."
+    }
+   ]
+  },
+  {
+   "id": "d-diseccion",
+   "n": "Diseccionar historias",
+   "pags": "137-138",
+   "pdf": 137,
+   "bloques": [
+    {
+     "h": "Usar otras historias"
+    },
+    {
+     "p": "Busca en los libros de la bibliografía de este libro historias que la compañía no ha escuchado, porque son un pozo interminable de aventuras de Ars Mágica. Las historias de Oriente Medio y Asia son particularmente útiles, porque son a la vez extrañas y reconocibles. Estos cuentos proporcionan la sorpresa necesaria para una historia de éxito, a la vez que conservan muchos de los ritmos y estructuras con los que los jugadores están familiarizados. El director de Juego, deseando historias originales, pero prefiriendo no tener que cambiar los motivos para adaptarse al entorno europeo, podría encontrar particularmente útiles las colecciones de cuentos de hadas italianos. Tienen muchas de las características de los cuentos franceses, alemanes y daneses más conocidos, pero sus detalles difieren lo suficiente como para sorprender a los jugadores."
+    },
+    {
+     "caja": "Errores a evitar",
+     "p": [
+      "Varias formas tradicionales de contar historias feéricas no funcionan bien en los juegos de rol. En resumen, son estas:",
+      "Genuinidad",
+      "Los autores que escriben sobre cuentos de hadas pueden llegar a ser muy estridentes sobre qué versión de una historia precede a las demás, y sobre la división entre los auténticos cuentos populares y los relatos literarios. El director de Juego no debe preocuparse demasiado por contar la versión \"genuina\" de un cuento feérico. Dos historias que comparten los mismos motivos no son la misma historia: el color, la atmósfera y los detalles importan y necesitan ser adaptados a los jugadores. Para los propósitos del juego, las versiones de Caperucita Roja donde es salvada por un leñador, comida por el lobo o seduce al lobo son todo buen material. Qué versión de una historia es la mejor depende de la compañía y de la saga.",
+      "Catálogo de lo fantástico",
+      "Algunos autores de historias feéricas simplemente describen una cabalgata de cosas maravillosas. El Reino Feérico es un buen lugar para desarrollar escenarios emocionalmente resonantes, pero a menos que el escenario tenga alguna relación con la trama, y la trama sea impulsada por los deseos de los personajes de los jugadores, los catálogos de lo fantástico reducen a los personajes de los jugadores a un público.",
+      "Lindo",
+      "Diminutos seres feéricos con ceceo y nombres que suenan como los simples barboteos de bebés son una reacción eduardiana a la dureza del mundo victoriano. Fracasan, en el sentido de los juegos de rol, porque las tramas de los juegos de rol tratan sobre el conflicto, y los bebés feéricos no encajan en ese medio, excepto como víctimas.",
+      "Todo fue un sueño",
+      "Las historias feéricas son a menudo alegóricas, lo que las hace parecer un sueño. Puede ser tentador para la historia haber sido un sueño. Esto rebaja los logros de los personajes de los jugadores, a menos que el sueño tenga consecuencias continuas en la saga. Las historias feéricas deben ser significativas."
+     ]
+    },
+    {
+     "h": "Diseccionando historias"
+    },
+    {
+     "p": "Los seres feéricos son muy diversos, lo que ayuda a ocultar el hecho de que juegan pocos papeles en las historias. Las siguientes listas incluyen personajes de cuentos de hadas populares, modernos, para demostrar cada papel. Los seres feéricos a menudo:"
+    },
+    {
+     "p": "Crea el problema que obliga a los personajes a actuar..."
+    },
+    {
+     "l": [
+      "La bruja de Rapunzel roba a una niña de una familia con un pacto mágico que implica comer comida de hadas, y la mantiene en una torre. Rapunzel desarrolla poderes mágicos, incluyendo lágrimas que pueden curar permanentemente las lesiones y el cabello que crece a un ritmo alarmante. Ella es probablemente una fuente potencial de vis Corpus o Creo.",
+      "El insultado ser feérico de la Bella Durmiente la maldijo para que se pinchara el dedo, sufriera una herida y luego muriera. Esto se conmuta por enviar a toda su comunidad a una regio a dormir durante cien años.",
+      "El mago del Ataúd de Cristal encanta las tierras, convierte a los príncipes en animales y sella a la princesa en un ataúd de cristal cuando se niega a casarse con él.",
+      "El Enano en Blancanieves, Rosa Roja maldice a un príncipe para que tome forma de oso robando su dinero.",
+      "Eris, en La Ilíada, lanza al mundo entero a la guerra, porque le parece divertido."
+     ]
+    },
+    {
+     "p": "Son sirvientes de personajes de jugador..."
+    },
+    {
+     "l": [
+      "El djinn de Aladino y la lámpara maravillosa concede deseos.",
+      "El Gato de Dick Whittington y el Gato con Botas ayudan a sus amos a hacerse inmerecidamente ricos.",
+      "Los Enanos de Blancanieves hacen cosas para ella.",
+      "Cualquier Duendecillo o duende de la casa hace las tareas.",
+      "Los Enanos actúan como escuderos de grandes guerreros en los cuentos de Arturo."
+     ]
+    },
+    {
+     "p": "Otorga un elemento útil, o puede enseñar una habilidad útil, después de que los personajes son probados..."
+    },
+    {
+     "l": [
+      "Quien ayuda a Cenicienta (ya sea una madrina, un fantasma de su madre o pájaros mágicos) le proporciona, al menos, un vestido y un juego de zapatos.",
+      "Los elfos del Zapatero y los Elfos hacen zapatos.",
+      "Los Enanos fabrican las armas de héroes y dioses que lo merezcan en la mitología nórdica.",
+      "Una Dama del Lago es la guardiana de Excalibur y se la da a Arturo, mientras que otra guarda tres escudos mágicos, que ella le da a Lancelot."
+     ]
+    },
+    {
+     "p": "Permite que los personajes viajen para completar la historia..."
+    },
+    {
+     "l": [
+      "El Djinn de Aladino y la Lámpara Maravillosa le permite volar por el mundo.",
+      "Quien ayuda a Cenicienta (madrina, fantasma de su madre, o pájaros mágicos) le proporciona un carruaje.",
+      "El ciervo en el Ataúd de Cristal lleva al sastre a donde puede romper la maldición.",
+      "Las valquirias en el mito nórdico llevan a los muertos a su conclusión.",
+      "Algunos duendes crean polvo que permite a otros volar Encarna una amenaza que debe ser superada...",
+      "Muchos seres feéricos quieren comerse a los héroes, como el gigante de Jack el Matagigantes, la bruja de Hansel y Gretel, el troll de la Gruta de las tres cabras, el lobo de Caperucita roja o los Tres cerditos, o casi cualquier otra historia.",
+      "Otros quieren capturar a los héroes. La Reina de las Nieves se lleva a Kay y lo encarcela. Calipso, en La Odisea, quiere evitar que Odiseo se convierta en Famoso o regrese a casa."
+     ]
+    },
+    {
+     "p": "Es a quien hay que ayudar..."
+    },
+    {
+     "l": [
+      "Cualquier número de príncipes malditos, como la Bestia de la Bella y la Bestia, la rana en Príncipe Rana, el príncipe en La Cabaña en el Bosque, y el oso en Blancanieves y Rosa Roja.",
+      "Un número ilimitado de princesas que deben ser salvadas de monstruos o caballeros malvados.",
+      "Los animales en La Cabaña en el Bosque.",
+      "El león con la espina en la pata en Las Fábulas de Esopo."
+     ]
+    },
+    {
+     "p": "Son los que entregan las recompensas finales..."
+    },
+    {
+     "l": [
+      "Las hadas bienvenidas en La Bella Durmiente.",
+      "Cualquier príncipe casadero, o rey con una hija.",
+      "Cualquier ser feérico que recompense a la hija buena y castigue a la malvada.",
+      "El cailleach que otorga la soveranía de Irlanda después de probar el coraje de un hombre."
+     ]
+    },
+    {
+     "p": "Desempeña varios de estos papeles en varias partes de la historia..."
+    },
+    {
+     "l": [
+      "Rumplestiltzkin proporciona servicio, y la oportunidad de casarse con un príncipe, pero se convierte en una amenaza.",
+      "La Bestia de la Bella y la Bestia es inicialmente una amenaza, luego necesita ayuda, y da recompensas.",
+      "El Príncipe Rana sirve a la princesa (recuperando su bola perdida), luego se convierte en una prueba moral, necesita ayuda y otorga recompensas."
+     ]
+    },
+    {
+     "p": "Son los héroes de las historias (aunque esto es más infrecuente)..."
+    },
+    {
+     "l": [
+      "La Sirenita invierte deliberadamente las historias tradicionales, con la sirenita perdiendo su voz, luego su vida, enamorada de un mortal.",
+      "Los músicos de Bremen.",
+      "El Hombre de Jengibre. Expoliar historias mediante la disección de los papeles de los seres feéricos, sin embargo, pierde gran parte de su magia hurtable. Los cuentos feéricos están inundados de pequeños detalles que parecen perfectos cuando se leen, y pueden ser reutilizados en las historias. Cuando Charles Perrault cambió las zapatillas de Cenicienta a vidrio, para representar la ligereza de su paso y la sobrenaturalidad de sus zapatos, creó una imagen resonante. Las recopilaciones de cuentos de hadas están llenas de momentos, objetos y giros de trama igualmente perfectos, todo ello listo para que el narrador lo asimile y lo utilice."
+     ]
+    },
+    {
+     "h": "Flujo de la historia"
+    },
+    {
+     "p": "Toda buena historia tiene un principio, un medio y un final; o, como dijo Aristóteles, una tesis, una antítesis y una síntesis. La tesis es la posición inicial de los personajes en la historia, apoyada por premisas apropiadas que son generalmente aceptadas por los oyentes. En términos de una historia, la tesis está representada por el gancho y el disparador. La siguiente etapa de la historia es presentar la antítesis de los héroes - un cambio repentino en sus circunstancias que pone a prueba a su personaje y presenta la tesis en la mejor forma posible. En términos de historia, la antítesis proporciona el escenario de la historia y el giro. La tarea final del narrador es conciliar la tesis y la antítesis en la síntesis, presentando la historia como un todo coherente. Esto resulta tanto en resolución como en consecuencias."
+    },
+    {
+     "p": "Un buen consejo al planear una historia es dar a cada una de las tres etapas básicas de la trama un tema. Típicamente, estos temas son emociones o Rasgos de Personalidad, pero podrían ser otros símbolos como signos del zodíaco, simbolismo planetario, fábulas morales, o cualquier otro sistema de temas arquetípicos. Estos son sólo simples conductores de la imaginación, que ayudan a la concepción de la trama en su conjunto. Para historias verdaderamente complejas, la tesis, la antítesis y la síntesis podrían ser tramas enteras por derecho propio, tal vez cada una derivada de una de las Treinta y Seis Situaciones Dramáticas (ver inserto). Sin embargo, este nivel de complejidad es una tarea de enormes proporciones y debería reservarse para las historias fundamentales de la saga."
+    },
+    {
+     "p": "Ejemplo (basado en emociones): La tesis está simbolizada por la Lealtad - un personaje escucha que un aliado feérico está en problemas, y le promete su apoyo. La antítesis es la Venganza - el ser feérico no está en problemas; ha fingido su situación para vengar un desaire anterior del personaje. La síntesis es Valor - el personaje debe capear la tormenta de la ira del ser feérico para revelar que ha sido engañado por un malhechor."
+    },
+    {
+     "p": "Ejemplo (basado en el simbolismo planetario): La tesis es Mercurio - un mensaje es recibido por un personaje de un viejo amigo. La antítesis es Marte - viejas rivalidades han llevado a un conflicto abierto, y el amigo espera que los personajes puedan proporcionar una cabeza sensata. La síntesis es Venus - conseguir que las partes opuestas recuerden su amor mutuo resolverá la historia. Alternativamente, la síntesis podría ser Saturno (sólo la muerte de una de las partes resolverá la situación); o Júpiter (los personajes deben apelar a figuras de autoridad para lograr la resolución)."
+    },
+    {
+     "p": "Una vez decididos los temas generales de la tesis, la antítesis y la síntesis, la siguiente etapa es dar cuerpo a los seis componentes de la historia."
+    }
+   ]
+  },
+  {
+   "id": "d-trama",
+   "n": "Gancho, giro y resolución",
+   "pags": "139-140",
+   "pdf": 139,
+   "bloques": [
+    {
+     "c": "El gancho"
+    },
+    {
+     "p": "El gancho es el dispositivo que arrastra a los personajes a la acción. Los ganchos a menudo se presentan como si estuvieran conectados al Defecto de Historia o de Personalidad de un personaje clave - una viuda apela a la caridad de un personaje Compasivo, un Mentor pide que un personaje realice una pequeña tarea para él, etc. Sin embargo, no todas las historias derivan de los personajes mismos; pueden ser el resultado de escapadas anteriores o de los Defectos de los personajes del Director de Juego que interfieren con los jugadores."
+    },
+    {
+     "c": "El disparador"
+    },
+    {
+     "p": "El disparador es el evento precipitante de la trama. Puede basarse en las acciones de los personajes - por ejemplo, si el gancho se presenta una vez que los personajes han adquirido la Ficha de la Estrella - o puede ser externo a ellos por completo - el gancho se presenta él mismo en la Primavera de 1223."
+    },
+    {
+     "c": "El escenario"
+    },
+    {
+     "p": "El escenario de una trama es una descripción del lugar en el que tiene lugar la mayor parte de la acción. El escenario suele estar determinado por el gancho, que permite a los intrigantes ejercer control sobre la situación al decidir sobre el campo de batalla. Si los personajes necesitan viajar al escenario, entonces este viaje no debe ser menospreciado indebidamente, o de lo contrario el impulso del disparador se perderá."
+    },
+    {
+     "caja": "Las treinta y seis situaciones dramáticas",
+     "p": [
+      "Hay una serie de manuales modernos sobre estilo literario que ofrecen consejos a los aspirantes a autor, y un Director de Juego haría bien en recurrir a tales fuentes al planear una historia feérica. Una de las más útiles es Treinta y seis situaciones dramáticas de Georges Polti, que propone que hay treinta y seis emociones primarias que impulsan todas las tramas dramáticas de la literatura.",
+      "Demasiadas tramas en los juegos de rol evolucionan a una de dos situaciones - en el esquema de Polti, los números 9 (Empresa Atrevida) y 12 (Obtención). Identificando nuevas parcelas, se puede obtener una excelente inspiración para historias feéricas, particularmente si los elementos dinámicos listados son interpretados metafóricamente en lugar de literalmente. El adulterio es la traición a un juramento sagrado, que abarca algo más que los votos nupciales; los \"parientes\", que aparecen en muchas de estas situaciones, pueden ser miembros de la propia Casa o de la Orden; y un \"conflicto con un Dios\" puede representar la batalla de cualquier hombre contra un concepto invencible como el Amor o la Verdad.",
+      "En este tipo de historias, los personajes suelen jugar un papel activo, dejando que los seres feéricos rellenen el resto de los elementos dinámicos. Pero los seres feéricos podrían asumir todos los papeles, y los personajes verse empujados en medio. En la situación de la Revuelta, por ejemplo, los personajes podrían ser contratados por el Tirano para sofocar la rebelión, o en su lugar ayudar a los Conspiradores a liberar a los oprimidos."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Las treinta y seis situaciones dramáticas",
+      "cab": [
+       "Situación dramática",
+       "Elementos dinámicos"
+      ],
+      "filas": [
+       [
+        "1. Súplica",
+        "Perseguidor, Suplicante, Autoridad con poder"
+       ],
+       [
+        "2. Liberación",
+        "Víctima, Amenazador, Rescatador"
+       ],
+       [
+        "3. Crimen perseguido por venganza",
+        "Vengador, Criminal"
+       ],
+       [
+        "4. Venganza tomada por pariente vengador, Pariente por pariente.",
+        "Familiar culpable, Recuerdo de la víctima, Parientes de ambos"
+       ],
+       [
+        "5. Persecución",
+        "Castigo, Fugitivo"
+       ],
+       [
+        "6. Desastre",
+        "Poder derrotado, Enemigo victorioso o Mensajero"
+       ],
+       [
+        "7. Caer presa de la crueldad o la desgracia",
+        "Víctima, Amo o Desgracia"
+       ],
+       [
+        "8. Revuelta",
+        "Tirano, Conspirador"
+       ],
+       [
+        "9. Empresa atrevida",
+        "Líder audaz, Objeto de búsqueda, Adversario"
+       ],
+       [
+        "10. Secuestro",
+        "Secuestrador, Secuestrado, Guardián"
+       ],
+       [
+        "11. El Enigma",
+        "Interrogador, Buscador, Problema"
+       ],
+       [
+        "12. Obtención",
+        "Objeto buscado, y ya sea Solicitante y Adversario o Árbitro y Partes opositoras"
+       ],
+       [
+        "13. Enemistad entre parientes",
+        "Pariente malvado, Pariente odiado o un segundo Pariente malvado"
+       ],
+       [
+        "14. Rivalidad entre parientes",
+        "Pariente preferido, Pariente rechazado, Objeto de rivalidad"
+       ],
+       [
+        "15. Adulterio asesino",
+        "Dos adúlteros, Esposo traicionado Loco, Víctima"
+       ],
+       [
+        "16. Locura",
+        "Loco descuidado, Víctima u"
+       ],
+       [
+        "17. Imprudencia fatal",
+        "Objeto perdido"
+       ],
+       [
+        "18. Crímenes involuntarios de amor",
+        "Amante, Amado, Desvelador"
+       ],
+       [
+        "19. Asesinato de un pariente no reconocido",
+        "Asesino, Víctima no reconocida"
+       ],
+       [
+        "20. Autosacrificio por un ideal",
+        "Héroe, Ideal, Acreedor o Persona/Cosa sacrificada"
+       ],
+       [
+        "21. Autosacrificio por los parientes",
+        "Héroe, Pariente, Acreedor o Persona/Cosa sacrificada"
+       ],
+       [
+        "22. Sacrificarlo todo por una pasión",
+        "Amante, Objeto de pasión fatal, Persona o Cosa sacrificada"
+       ],
+       [
+        "23. Necesidad de sacrificar a los amados",
+        "Héroe, Víctima amada, Necesidad de sacrificio"
+       ],
+       [
+        "24. Rivalidad de superior e inferior",
+        "Rival superior, Rival inferior, Objeto de rivalidad"
+       ],
+       [
+        "25. Adulterio",
+        "Dos adúlteros, Esposo(a) engañado(a)"
+       ],
+       [
+        "26. Crímenes de amor",
+        "Amante, Amado"
+       ],
+       [
+        "27. Descubrimiento del deshonor de un ser querido",
+        "Descubrimiento, Culpable"
+       ],
+       [
+        "28. Obstáculos para el amor",
+        "Dos amantes, Obstáculo"
+       ],
+       [
+        "29. Un enemigo amado",
+        "Amado enemigo, Amante, Odiador"
+       ],
+       [
+        "30. Ambición",
+        "Persona ambiciosa, Cosa codiciada, Adversario"
+       ],
+       [
+        "31. Conflicto con un dios",
+        "Mortal, Inmortal"
+       ],
+       [
+        "32. Celos erróneos",
+        "Celos, Objeto de celos, Supuesto cómplice, Causa del error"
+       ],
+       [
+        "33. Juicio erróneo",
+        "El que se equivoca, Víctima del error, Causa del error, Culpable"
+       ],
+       [
+        "34 .Remordimiento",
+        "Culpable, Víctima o Pecado, Interrogador"
+       ],
+       [
+        "35. Recuperación de lo perdido",
+        "Buscador, lo Encontrado"
+       ],
+       [
+        "36. Pérdida de seres queridos",
+        "Parientes perdidos, Parientes espectadores, Verdugos"
+       ]
+      ]
+     }
+    },
+    {
+     "c": "El giro"
+    },
+    {
+     "p": "El giro es un elemento particularmente importante en las historias de intriga. Su manifestación más común es que las cosas no son lo que parecían al principio. Esto puede ser debido a un engaño intencional por el gancho, o puede ser porque el escenario es más complejo de lo que el gancho o los personajes percibieron al principio."
+    },
+    {
+     "c": "La resolución"
+    },
+    {
+     "p": "La resolución es la parte más importante de la síntesis; cómo se puede llegar a una conclusión sobre la situación. A menudo es mejor describir una serie de estados finales que podrían resultar de las acciones de los personajes, en lugar de confiar en hacer que los jugadores sigan un curso de acción específico hacia una conclusión predeterminada."
+    },
+    {
+     "c": "Las consecuencias"
+    },
+    {
+     "p": "Las consecuencias de la historia son aquellas cosas que resultan de las acciones de los personajes. Derrotar a un enemigo es una resolución, pero las ramificaciones políticas de esa derrota constituyen las consecuencias de la historia. Si se le deja con vida, el enemigo podría redoblar sus esfuerzos contra los jugadores; sin embargo, su muerte puede traer consecuencias legales o punitivas de otros sectores de la sociedad. Finalmente, no olvides las recompensas; aparte del premio que los personajes pensaban que estaban persiguiendo, siempre existe el potencial de adquirir nuevos amigos, información que podría servir de gancho para más historias; y, en términos de juego, puntos de experiencia, puntos de confianza y cambios en Rasgos de Personalidad y Reputaciones."
+    }
+   ]
+  },
+  {
+   "id": "d-dramatis",
+   "n": "Dramatis personae",
+   "pags": "140-141",
+   "pdf": 140,
+   "bloques": [
+    {
+     "h": "Elementos dramáticos"
+    },
+    {
+     "p": "Además del tema general de una historia (discutido anteriormente en Flujo de la Historia), la estructura de la historia puede dividirse en elementos dramáticos. Algunos narradores de cuentos populares creen que todos los cuentos tienen la misma estructura básica de elementos. Una historia que sigue la estructura a veces salta o repite pasos individuales, pero sigue el patrón general. La mayoría de las descripciones estructurales no se ajustan a las sagas de Ars Magica porque asumen que el personaje comienza como una persona normal, y termina como un rey. Esto proporciona poca flexibilidad para que los personajes sean usados en muchas historias."
+    },
+    {
+     "p": "Una versión simplificada de la descripción estructural más popular es:"
+    },
+    {
+     "l": [
+      "Cada historia comienza donde terminó la última, quizás después de un período de tiempo.",
+      "Se perpetra villanía, o se hace evidente la falta de alguna cosa necesaria.",
+      "Los personajes del jugador se dan cuenta de la necesidad de actuar.",
+      "Viajan, y son puestos a prueba por los acontecimientos.",
+      "Los personajes resuelven los pequeños desafíos que se interponen entre ellos y el desafío principal.",
+      "Al hacerlo, ganan ayuda mágica.",
+      "Los personajes viajan hasta donde se encuentra el villano.",
+      "Luchan contra el villano, que es derrotado",
+      "La villanía, o la falta, se remedia",
+      "Los personajes se dirigen a casa, pero tienen aventuras en el camino.",
+      "Los personajes son recompensados. Las historias de este tipo -de hecho, cualquier historia- pueden dividirse en elementos dramáticos constitutivos que consisten en los personajes principales de una historia (los actores, el elenco o dramatis personae) y las cosas que esos personajes hacen (las partes, actos y escenas de la obra). En esta sección se discuten algunos principios generales, y los métodos para generar e interpretar elementos dramáticos se pueden encontrar en el Capítulo 2: El Reino Feérico."
+     ]
+    },
+    {
+     "h": "Dramatis personae"
+    },
+    {
+     "p": "Dentro de los cuentos de hadas, mitos e historias morales, hay un número de personajes que juegan papeles específicos. Estos elementos de la historia no necesitan tener forma humana, ni siquiera estar vivos, y cualquier personaje puede combinar más de uno de estos papeles"
+    },
+    {
+     "c": "El héroe"
+    },
+    {
+     "p": "El héroe es el que se lanza a la aventura. El héroe puede ser un héroe buscador (en busca de un premio) o un héroe víctima (forzado a la aventura por las acciones del villano). En muchas historias del Reino Feérico, los personajes asumen colectivamente el papel del héroe, aunque no siempre es así."
+    },
+    {
+     "p": "Ejemplos: Odiseo (en La Odisea); Sansón (en el Libro de los Jueces); Es-Sindibad (\"Sinbad\")."
+    },
+    {
+     "c": "El villano"
+    },
+    {
+     "p": "El villano se opone al héroe varias veces durante la historia, sumándose a una pelea u otra forma de lucha, y/o una persecución. A menudo hay más de un villano en una larga historia uno que engaña al héroe, uno que establece tareas para el héroe, uno que lucha contra el héroe, uno que persigue al héroe, y así sucesivamente."
+    },
+    {
+     "p": "Ejemplos: Thrym (en el Robo del Martillo de Thor); Hera (en los Dolores y Trabajos de Heracles); Kostchei el Inmortal (en María Morevna)."
+    },
+    {
+     "c": "El donante"
+    },
+    {
+     "p": "El donante le otorga al héroe un don mágico o poder que es vital para la ejecución de su tarea. Sin embargo, el donante no necesariamente tiene que ser amable con el héroe o actuar por altruismo; el héroe a menudo tiene que forzar al donante a proporcionar la ayuda mágica completando una tarea o derrotándolo en Combate."
+    },
+    {
+     "p": "Ejemplos: Fafnir (en la Saga de los Nibelungos); Ceridwen (en la historia de Gwion Bach, la bruja cuyo caldero le da poderes mágicos)."
+    },
+    {
+     "c": "El ayudante"
+    },
+    {
+     "p": "El ayudante asiste al héroe; a diferencia del donante, el ayudante siempre tiene una buena inclinación hacia el héroe, y sus motivos son puros. La ayuda proporcionada siempre es oportuna y perfectamente adaptada a la historia. El ayudante ayuda al héroe a viajar entre lugares, invierte su mala fortuna, lo rescata de la persecución o lo ayuda en sus difíciles tareas."
+    },
+    {
+     "p": "Ejemplos: Hermes que muestra a Odiseo la planta de moly; el Lobo Gris (en Príncipe Ivan)"
+    },
+    {
+     "c": "La princesa"
+    },
+    {
+     "p": "La princesa es el objeto de la búsqueda del héroe o un premio adquirido a lo largo del camino. El papel de Princesa puede ser ocupado por cualquier persona u objeto, no sólo por una joven real."
+    },
+    {
+     "p": "Ejemplos: La manzana mágica que cura la enfermedad de la abuela del Héroe."
+    },
+    {
+     "c": "El que establece tareas"
+    },
+    {
+     "p": "El que Establece Tareas plantea desafíos para que el héroe pase, y si tiene éxito, ganará a la princesa. El que establece las tareas es distinto del donante (cuyas tareas resultan en un regalo mágico o ayudante) y del villano (cuyas tareas son oponerse al héroe, no ocultarle el premio)."
+    },
+    {
+     "p": "Ejemplos: La Esfinge frente a Edipo; un rey que exige que el héroe se pruebe a sí mismo antes de ganar la mano de su hija; el dragón que guarda el Vellocino de Oro."
+    },
+    {
+     "c": "El falso héroe"
+    },
+    {
+     "p": "El falso héroe es un papel poco frecuente en una historia. El falso héroe intenta atribuirse el mérito de las acciones del héroe, y casi se lleva el premio que busca. Sin embargo, el engaño del falso héroe siempre se descubre en el momento justo. A veces el falso héroe y el villano son el mismo personaje."
+    },
+    {
+     "p": "Ejemplos: Un caballero cobarde que encuentra un dragón muerto y dice haberlo matado"
+    }
+   ]
+  },
+  {
+   "id": "d-actos",
+   "n": "Actos",
+   "pags": "141-142",
+   "pdf": 141,
+   "bloques": [
+    {
+     "h": "Actos"
+    },
+    {
+     "p": "Los dramatis personae de un cuento de hadas interactúan entre sí en una serie de escenas vinculadas o Actos. Algunos actos arquetípicos se detallan en esta sección, pero pocas historias tienen un gran número de estos elementos; la mayoría combinan sólo dos o tres. Los siguientes actos han sido escritos en un sentido general, porque los papeles tradicionales varían dramáticamente de acuerdo a la naturaleza de los papeles. Por ejemplo, el acto final de Reconciliación puede ser una boda (si la Princesa es una princesa literal) o un regreso a la comodidad del hogar (si la Princesa es una cura mágica)."
+    },
+    {
+     "p": "Los actos que se presentan a continuación están en el orden en que se encuentran normalmente en un cuento de hadas. Notablemente, la lucha principal con el villano no es necesariamente el acto final, sino que a menudo es seguido por una fuga, prueba, y/o la adquisición del premio final. La mayoría de los cuentos de hadas comienzan con una etapa preparatoria en la que se presenta al héroe; en las historias en las que los personajes toman el papel del héroe, esto no es necesario."
+    },
+    {
+     "c": "Prohibición"
+    },
+    {
+     "p": "A menudo el acto desencadenante de la historia, el héroe recibe una orden de alguna figura de autoridad, como un rey o un padre. Esta orden o prohibición es entonces intencional o accidentalmente violada por el héroe. Es debido a esta prohibición rota que el héroe se embarca en una aventura. Las prohibiciones típicas incluyen:"
+    },
+    {
+     "l": [
+      "\"No salgas de las murallas del castillo.\"",
+      "\"No robes de la riqueza del dragón.\"",
+      "\"No hables con Baba Yaga.\"",
+      "\"Cuida de tu hermanita\". A menudo es el villano quien manipula al héroe para que rompa la prohibición al presentar una situación en la que se siente muy tentado, por la codicia o por la conciencia. Alternativamente, el villano rompe la prohibición él mismo, llevándose a la hermanita del héroe o escondiendo el oro del dragón en los bolsillos del héroe."
+     ]
+    },
+    {
+     "c": "Reconocimiento"
+    },
+    {
+     "p": "El villano hace su primera aparición en la historia. Desea información sobre el héroe que se le opondrá, así que reúne información sobre él. Este acto a menudo tiene lugar antes de que el villano haya revelado su naturaleza maléfica, y el propio héroe podría ofrecer ingenuamente la información buscada. Un héroe de inteligencia rápida también tiene la oportunidad de aprender sobre el villano."
+    },
+    {
+     "c": "Engaño"
+    },
+    {
+     "p": "El villano engaña a su víctima para tomar posesión de él o de sus pertenencias. En los cuentos de hadas, tales engaños casi siempre son creídos. El villano puede emplear un número de medios para obtener el control del héroe - persuasión, magia o fuerza. Pero no tiene por qué haber ningún engaño activo por parte del villano; por ejemplo, el héroe puede quedarse dormido y, por lo tanto, ponerse en manos del villano."
+    },
+    {
+     "c": "Villanía"
+    },
+    {
+     "p": "Aquí es donde la acción suele comenzar, con el villano causando daño directo o lesiones a alguien cercano al héroe, o tal vez incluso al propio héroe. El villano se revela así mismo como tal, y el héroe lo persigue durante el resto de la historia. Ejemplos de formas de villanía son:"
+    },
+    {
+     "l": [
+      "Secuestro de una persona;",
+      "Apropiación o robo de un objeto importante;",
+      "Pillaje o deterioro de alimentos o manufactura;",
+      "Infligir enfermedades o lesiones corporales, o asesinato;",
+      "Seducción de un ser querido;",
+      "Sustitución de un niño o una novia;",
+      "Incitar a otros al crimen;",
+      "Expulsión o imposición de dificultades;",
+      "Encarcelamiento;",
+      "Tormento nocturno;",
+      "Declaraciones de guerra. Si el villano de la historia está ausente o es una fuerza sin rostro de la naturaleza, entonces la villanía puede tomar la forma de una falta o insuficiencia. El robo de un caballo mágico y la falta de un caballo mágico cumplen el mismo papel en la historia - el héroe carece de un caballo mágico cuando lo necesita."
+     ]
+    },
+    {
+     "c": "Recepción"
+    },
+    {
+     "p": "El héroe obtiene el uso de un agente mágico o un obsequio de un donante. Hay que tener en cuenta que un donante no necesita estar dispuesto o ser benévolo; una bruja engañada para obtener su caballo mágico es un ejemplo de donante involuntario. El encuentro inicial con el donante puede tener lugar de varias maneras:"
+    },
+    {
+     "l": [
+      "El donante pone pruebas u obstáculos ante el héroe;",
+      "El donante acoge e interroga al héroe;",
+      "Un donante moribundo (o fallecido) solicita un servicio;",
+      "Un prisionero ruega por su libertad;",
+      "El donante hace una petición al héroe;",
+      "El donante intenta matar al héroe;",
+      "El donante ofrece un intercambio o acuerdo."
+     ]
+    },
+    {
+     "p": "Una vez que el héroe ha pasado la prueba, hecho el trato, realizado el servicio, o lo que la historia demande, adquiere el obsequio. Esto puede ser tan simple como que el donante le entregue un objeto o un animal, pero no es la única opción. Si el obsequio es un poder mágico, entonces al héroe se le muestra cómo usarlo, o el obsequio se come o se bebe para obtener el poder. El obsequio puede ser entregado al héroe o arrebatado al donante como parte de la prueba."
+    },
+    {
+     "p": "Otra fuente de variación es la naturaleza del obsequio. Para que aparezca en la historia, debe tener alguna relevancia para un acto posterior - el tesoro aleatorio es un concepto ajeno al cuento de hadas. La finalización exitosa de la historia por parte del héroe siempre depende del obsequio, independientemente de si el héroe se da cuenta de su significado. Los obsequios de ejemplo son:"
+    },
+    {
+     "l": [
+      "Un corcel mágico que puede volar;",
+      "La capacidad de transformarse en un animal;",
+      "Un ungüento que permite ver lo invisible;",
+      "La ayuda de tres animales mágicos;",
+      "Un barco que se pliega como un pañuelo;",
+      "El secreto de cómo matar al gigante."
+     ]
+    },
+    {
+     "c": "Transferencia"
+    },
+    {
+     "p": "El héroe es transportado, guiado o conducido al paradero del objeto de su búsqueda. Un número notable de cuentos de hadas implican viajar a través de grandes distancias, a menudo en un abrir y cerrar de ojos, efectuado por algún objeto mágico poseído o ganado por el héroe."
+    },
+    {
+     "c": "Lucha"
+    },
+    {
+     "p": "A parte de la lucha con un donante hostil (ver Recepción), este acto es un conflicto directo entre el héroe y el villano. El premio no es un agente mágico que le ayude en su búsqueda, sino el objeto mismo de su búsqueda. No es raro que el héroe reciba una herida u otra marca durante la lucha, u obtenga un objeto identificador de su enemigo. Este elemento es importante si hay un falso héroe en la historia (ver arriba). Por supuesto, la lucha suele terminar en victoria para el héroe. Y en virtud de esa derrota, la desgracia inicial que lo envió en la búsqueda en primer lugar se liquida."
+    },
+    {
+     "c": "Persecución"
+    },
+    {
+     "p": "El viaje de regreso a casa no siempre es sencillo para el héroe; a veces es perseguido. El villano, si no muere durante la lucha con el héroe, suele ser el perseguidor. Sin embargo, podría ser algún guardián o compatriota del villano quien tome el papel de perseguidor. El héroe que es perseguido nunca simplemente supera a su perseguidor; más bien, es rescatado de la persecución empleando el agente mágico recibido del donante, por el ayudante, o por el objeto de su búsqueda."
+    },
+    {
+     "c": "Ordalía"
+    },
+    {
+     "p": "Uno de los elementos favoritos del cuento de hadas es el requisito de que el héroe realice alguna tarea difícil. Sin embargo, El que establece tareas no siempre es el villano. Por ejemplo, un héroe puede tener que demostrar su valía a un rey para obtener permiso para casarse con su hija. Algunos ejemplos típicos:"
+    },
+    {
+     "l": [
+      "Adivinanzas o enigmas;",
+      "Elección (el héroe debe seleccionar su premio entre doce objetos idénticos);",
+      "La prueba de la comida y la bebida (el héroe debe consumir una gran cantidad de comida o bebida);",
+      "Esconder y buscar (el héroe debe esconderse del que establece las tareas);",
+      "Prueba de fuerza, habilidad o fortaleza;",
+      "Suministro o fabricación (el héroe debe hacer un objeto complejo en una sola noche, u obtener un premio mítico)."
+     ]
+    },
+    {
+     "c": "Impostura"
+    },
+    {
+     "p": "El héroe a veces no es reconocido por sus actos. En cambio, un falso héroe (que también puede ser el villano) se atribuye el mérito de las pruebas pasadas por el héroe. Sin embargo, en la manera predestinada del cuento de hadas, el héroe siempre tiene algunos medios para identificarse positivamente como el héroe, y exponer al falso héroe para recibir el castigo que merece. Esta señal identificadora puede ser la herida que sufrió en su lucha contra el villano, una señal que le quitó al villano, o una señal que recibió de su princesa."
+    },
+    {
+     "c": "Reconciliación"
+    },
+    {
+     "p": "El acto final del cuento de hadas es que el héroe finalmente adquiere el objeto que ha buscado. Una resolución común es una boda seguida de una ascensión al trono, pero igualmente podría ser el regreso a casa de su abuela enferma para darle la poción curativa que ha buscado."
+    }
+   ]
+  },
+  {
+   "id": "d-bibliografia",
+   "n": "Bibliografía",
+   "pags": "143",
+   "pdf": 143,
+   "bloques": [
+    {
+     "h": "Apéndice"
+    },
+    {
+     "h": "Bibliografía"
+    },
+    {
+     "p": "Anderson, Graham. Fairytale in the Ancient World. Routledge: New York, 2000."
+    },
+    {
+     "p": "Bishop, Morris (Ed). A Medieval Storybook. Cornell University Press: Ithaca, 1970"
+    },
+    {
+     "p": "Briggs, Katharine. A Dictionary of Fairies. Penguin: London, 1977"
+    },
+    {
+     "p": "Briggs, Katharine. Abbey Lubbers, Banshees & Boggarts: An Illustrated Encyclopedia of Fairies. Pantheon Books: New York: 1979 Gerritsen, Willem and van Melle, Anthony (Eds). A Dictionary of Medieval Heroes. Boydell Press: Woodbridge, 1998."
+    },
+    {
+     "p": "Palsson, Hermann and Edwards, Paul (Tr). Seven Viking Romances. Penguin: London, 1985."
+    },
+    {
+     "p": "Polti, Georges. Thirty-Six Dramatic Situations. Lucille Ray trans. James Knapp Reeve: Franklin, Ohio, 1921."
+    },
+    {
+     "p": "Propp, Vladimir. The Morphology of the Folktale. University of Texas Press: Austin, 1968."
+    },
+    {
+     "p": "Purkiss, Diane. Troublesome Things: A History of Fairies and Fairy Stories. Penguin: London, 2000."
+    },
+    {
+     "p": "Rose, Carol. Giants, Monsters, and Dragons: an Encyclopedia of Folklore, Legend, and Myth. ABC-CLIO: Santa Barbara, 2000."
+    },
+    {
+     "p": "Synge, Ursula. Kalevala. Bodley Head: London, 1977."
+    },
+    {
+     "p": "Wheeler, Post. Russian Wonter Tales. A&C Black: London, 1912."
+    }
+   ]
+  }
+ ]
+}

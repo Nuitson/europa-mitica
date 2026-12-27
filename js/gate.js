@@ -305,7 +305,8 @@ async function startApp(ses) {
   try { await import(APP); }
   catch (e) {
     console.error(e);
-    showGate([el('p', { class: 'gate-err', role: 'alert', text: 'No se ha podido cargar la página. Recárgala para volver a intentarlo.' })]);
+    showGate([el('p', { class: 'gate-err', role: 'alert', text: 'No se ha podido cargar la página. Comprueba la conexión.' }),
+      el('div', { class: 'gate-act' }, [el('button', { type: 'button', class: 'gbtn', text: 'Reintentar', onclick: () => location.reload() })])]);
     return;
   }
   sessionStrip(ses);
@@ -545,9 +546,11 @@ function makeDb(ses) {
     let r, extra = [];
     // (what each document was before: the base of a merge, and for whoever listens)
     const clashes = [];
+    // (a silent set takes no part in merges: what is on the table now, the last one wins)
+    const manda = op => !!(o && o.callado) && op.op === 'set' && !op.si;
     let fusionado = false;   // (merged with someone else's change: the page is told again after the caller's own local copy)
     ops = ops.map(op => {
-      if (op.op === 'delete' || !bases.has(op.ruta) || !docs.has(op.ruta)) return op;
+      if (op.op === 'delete' || manda(op) || !bases.has(op.ruta) || !docs.has(op.ruta)) return op;
       const base = bases.get(op.ruta), now = docs.get(op.ruta);
       if (same(base, now)) return op;
       fusionado = true;
@@ -561,7 +564,7 @@ function makeDb(ses) {
     for (let vez = 0; ; vez++) {
       extra = sueltas(ops);
       // (a delete carries its version only when asked to: {si: true}; then, if someone changed it meanwhile, it is not deleted)
-      const env = ops.map(op => ((op.op !== 'delete' && (op.si || vers.has(op.ruta))) || (op.op === 'delete' && op.si) ? Object.assign({}, op, { si: vers.get(op.ruta) || 0 }) : Object.assign({}, op, { si: undefined }))).concat(extra);
+      const env = ops.map(op => ((op.op !== 'delete' && !manda(op) && (op.si || vers.has(op.ruta))) || (op.op === 'delete' && op.si) ? Object.assign({}, op, { si: vers.get(op.ruta) || 0 }) : Object.assign({}, op, { si: undefined }))).concat(extra);
       wseq++;
       try { r = await call('escribir', { ops: env }); break; } catch (e) {
         if (e.code === 'unavailable') setOnline(false);
@@ -619,8 +622,8 @@ function makeDb(ses) {
     return {
       id: id, path: path,
       get: async () => { if (!loaded) await poll(); const d = docs.get(path); return { exists: d !== undefined, id: id, data: () => clone(d) }; },
-      // (opts.si: only if nobody has saved it since this page read it)
-      set: (data, opts) => write([Object.assign({ op: 'set', ruta: path, datos: clean(data) }, opts && opts.si ? { si: true } : {})]),
+      // (opts.si: only if nobody has saved it since this page read it; opts.callado: «Deshacer» does not see it)
+      set: (data, opts) => write([Object.assign({ op: 'set', ruta: path, datos: clean(data) }, opts && opts.si ? { si: true } : {})], opts),
       update: (data, opts) => write([Object.assign({ op: 'update', ruta: path, datos: clean(data) }, opts && opts.si ? { si: true } : {})]),
       delete: opts => write([Object.assign({ op: 'delete', ruta: path }, opts && opts.si ? { si: true } : {})]),
       onSnapshot: (cb, err) => { const s = { kind: 'doc', path: path, cb: cb, err: err }; subs.add(s); if (loaded) setTimeout(() => deliver(s), 0); else poll(); return () => subs.delete(s); }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 236">
+<title>Escudo del Tribunal de Nóvgorod</title>
+<clipPath id="e"><path d="M6 6H194V64C194 150 152 200 100 230C48 200 6 150 6 64Z"/></clipPath>
+<filter id="t" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .07 1.6 0 0 0 -.62"/></filter>
+<filter id="m" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .1 1.3 0 0 0 -.55"/></filter>
+<filter id="h" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="a"/><feFlood flood-color="#3a2a12"/><feComposite in2="a" operator="in" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<g clip-path="url(#e)"><path d="M6 6H194V64C194 150 152 200 100 230C48 200 6 150 6 64Z" fill="#1f4f8f"/></g>
+<g filter="url(#h)"><path d="M60 48C56 92 62 124 92 134L84 150L97 160V186L100 194L103 186V160L116 150L108 134C138 124 144 92 140 48L118 70C120 96 116 110 106 116V62L100 46L94 62V116C84 110 80 96 82 70Z" fill="#d39e2a" fill-rule="evenodd"/></g>
+<g clip-path="url(#e)"><rect width="200" height="236" filter="url(#m)" opacity=".55"/><rect width="200" height="236" filter="url(#t)" opacity=".5"/></g>
+<path d="M6 6H194V64C194 150 152 200 100 230C48 200 6 150 6 64Z" fill="none" stroke="#3a2a12" stroke-width="7" stroke-linejoin="round"/>
+<path d="M14 14H186V64C186 145 147 192 100 221C53 192 14 145 14 64Z" fill="none" stroke="#d39e2a" stroke-width="2.4" opacity=".8"/>
+</svg>

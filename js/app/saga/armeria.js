@@ -10,7 +10,7 @@ import { ABBR, artOf, ARTS_F, ARTS_T, artVar, h, R, scrollHint } from '../base.j
 import { page } from '../views.js';
 import { S } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
-import { ARM_CLASES, ARM_TIPOS, canWrite, claseArm, esMagico, esMio, numv, quedaArm } from './rules.js';
+import { puede, SIN_PERMISO, ARM_CLASES, ARM_TIPOS, canWrite, claseArm, esMagico, esMio, numv, quedaArm } from './rules.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { campoImagen, guardaImagen } from './imagenlibro.js';
 import { cuadricula, filas, tarjeta } from './tarjetalibro.js';
@@ -79,9 +79,9 @@ function abreObjeto(x) {
   const cuerpo = [objetoTarjeta(x, { grande: true }), filas([['Tipo', x.tipo], ['Cantidad', String(cantOf(x))], ['Quién lo lleva o dónde está', x.donde], ['Uso', x.uso === 'secreto' ? 'En secreto: solo lo ven su jugador y el máster' : x.uso ? 'De uso común' : ''], ['Técnica y Forma', a ? a.t + ' ' + a.f : ''],
     ['Versión mundana', stDe(x) && x.base ? x.base + (x.cob ? ' (' + x.cob.toLowerCase() + ')' : '') : ''], ['Al equiparlo', stTxt(x)],
     ['Cargas', conCargas(x) ? (numv(x.cargas) ? String(numv(x.cargas)) : 'Ninguna: está gastado') : ''], ['Nivel de los efectos', esMagico(x) ? x.nivel || '' : ''], ['Puntos de Construcción', pts ? pts + ' PC, si se cuentan en la alianza' : '']])];
-  const edit = canWrite() && x._id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openArmEditor(x._id); } }, 'Editar') : null;
-  const foto = canWrite() && x._id && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (String(x.n || '').trim() || 'el objeto') + '»', x.img, 'objeto', guardaFoto('armeria', 'arm', x._id, y => { close(); abreObjeto(Object.assign({}, y, { _id: x._id })); })) }, 'Cambiar la foto') : null;
-  const gasta = canWrite() && x._id && conCargas(x) && numv(x.cargas) > 0 ? h('button', { type: 'button', class: 'btn ghost', onclick: async ev => {
+  const edit = x._id && puede('armeria', x) ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openArmEditor(x._id); } }, 'Editar') : null;
+  const foto = x._id && puede('armeria', x) && S.assets ? h('button', { type: 'button', class: 'btn ghost', onclick: () => cambiaImg('Foto de «' + (String(x.n || '').trim() || 'el objeto') + '»', x.img, 'objeto', guardaFoto('armeria', 'arm', x._id, y => { close(); abreObjeto(Object.assign({}, y, { _id: x._id })); })) }, 'Cambiar la foto') : null;
+  const gasta = x._id && puede('armeria', x) && conCargas(x) && numv(x.cargas) > 0 ? h('button', { type: 'button', class: 'btn ghost', onclick: async ev => {
     const y = S.arm[x._id], q = Math.max(0, numv((y || {}).cargas) - 1);
     ev.target.disabled = true;
     if (y && await dbWrite(() => S.db.doc('armeria/' + x._id).update(stamp({ cargas: q }, false)), 'Una carga menos: ' + (q ? (q === 1 ? 'queda 1' : 'quedan ' + q) : 'ya no quedan') + '.')) { localPut('arm', x._id, Object.assign({}, y, { cargas: q })); close(); abreObjeto(Object.assign({ _id: x._id }, S.arm[x._id])); } else ev.target.disabled = false;
@@ -118,13 +118,13 @@ function viewArmeria(tab) {
   if (cur === 'inicio') {
     content.appendChild(h('p', { class: 'doc-blurb', text: 'Las armas, armaduras y objetos de la alianza, mágicos y mundanos, y quién los lleva.' }));
     content.appendChild(R.stats({ items: TABS.slice(1).map(([k, t]) => ({ l: t, v: String(n[k] || 0) })) }));
-    if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openArmEditor(null) }, 'Añadir a la armería'), ejemplos()]));
+    if (puede('armeria')) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openArmEditor(null) }, 'Añadir a la armería'), ejemplos()]));
     lista(content, L, 'La armería está vacía.');
     const n0 = canWrite() ? objetos(true).length : 0;
     if (n0) content.appendChild(h('p', { class: 'fh' }, [n0 === 1 ? 'Hay 1 objeto con cantidad 0, que no se muestra. ' : 'Hay ' + n0 + ' objetos con cantidad 0, que no se muestran. ', h('button', { type: 'button', class: 'btn ghost', onclick: abreAgotados }, n0 === 1 ? 'Verlo' : 'Verlos')]));
   } else {
     content.appendChild(h('p', { class: 'doc-blurb', text: AYUDA[cur] }));
-    if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openArmEditor(null, { tipo: T[2] ? T[2][0] : 'Arma' }) }, T[3])].concat(cur === 'objetos' ? [ejemplos()] : [])));
+    if (puede('armeria')) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openArmEditor(null, { tipo: T[2] ? T[2][0] : 'Arma' }) }, T[3])].concat(cur === 'objetos' ? [ejemplos()] : [])));
     lista(content, L.filter(x => tabDe(x) === cur), VACIO[cur], cur);
   }
   page.appendChild(content);
@@ -143,6 +143,7 @@ function lista(content, L, vacio, k) {
 /* ---------- its editor (pre: what a new one starts with) */
 function openArmEditor(id, pre, alGuardar) {
   const ex = id ? S.arm[id] : null;
+  if (canWrite() && !puede('armeria', ex)) { toast(SIN_PERMISO); return; }
   const d = Object.assign({ n: '', tipo: 'Objeto mágico', cant: 1, donde: '', nota: '' }, pre || {}, ex || {});
   d.st = stDe(d);   // (a copy: null if it has no figures or its kind does not carry them)
   const dl = datalist('dl-arm-donde', ['En la armería'].concat(pjsSorted(true).map(p => p.nombre)));

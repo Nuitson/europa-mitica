@@ -19,6 +19,7 @@ import { estres } from './combate.js';
 import { cajaDado, dadosDe, lee } from './crepcomun.js';
 import { domasHasta } from './doma.js';
 import { reglaOf } from './reglasoficiales.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const TIPO_GRUPO = 'Entrenar en grupo', PX = 4;
 const ENTRENA = [[6, 'Dos meses'], [9, 'Seis semanas'], [12, 'Un mes'], [15, 'Quince días'], [18, 'Una semana']];
@@ -99,6 +100,7 @@ function grupoPanel(d, pj, pjId, origId) {
           if (f === false) return;
           const z = f || estres(1), com = numv(pjCar(S.pj[w.lider]).Comunicación), tot = z.pifia ? 0 : z.v + com + L, ok = !z.pifia && tot >= ENTRENA[t][0];
           w.rapido = { t: ENTRENA[t][1], tot, ok, pifia: !!z.pifia, txt: 'Comunicación ' + sgn(com) + ' + Liderazgo ' + L + ' + dado ' + z.txt + ' = ' + tot + ' contra ' + ENTRENA[t][0] };
+          anotaTirada({ n: 'Entrenamiento acelerado', pj: w.lider, d: z, total: tot, fd: ENTRENA[t][0], exito: ok });
           redraw();
         };
         nodos.push(h('details', { open: w.rapido ? true : null }, [h('summary', { text: 'Entrenamiento acelerado (Lords of Men, pág. 133)' }), fh('El grupo tarda la estación entera. El líder puede acortarla con una tirada; si falla, se tarda lo de siempre, y si pifia, la estación no sirve para formar el grupo. La experiencia es la misma.'),

@@ -14,6 +14,7 @@ import { ICONOS } from './iconos.js';
 import { fichaRegla, reglaOf } from './reglasoficiales.js';
 import { bonoDeGrupo } from './grupo.js';
 import { plegable } from './sobreui.js';
+import { anotaTirada } from './registrotiradas.js';
 
 /* ------------------------------------------------------------------ la casilla */
 const CLAVE = id => 'em:modo-combate:' + id;
@@ -43,6 +44,7 @@ function contusionesSec(id, can, soak, tam) {
     const pj = S.pj[id], L = listaCon(pj), x = L[i], c = CON[x.n], f = lee(() => dadosDe(F.d));
     if (f === false) return;
     const d = f || estres(1), vit = numv(pjCar(pj).Vitalidad), tot = d.pifia ? 0 : d.v + vit + F.med, ok = tot >= c[3], txt = 'Recuperación: ' + tot + ' (dado ' + d.txt + ', Vit ' + vit + (F.med ? ', ayuda ' + F.med : '') + ') contra ' + c[3];
+    anotaTirada({ n: 'Recuperación de contusión', pj: id, d: d, total: tot, fd: c[3], exito: ok });
     if (!ok) { out.textContent = txt + ' → sigue igual; puede volver a tirar tras ' + c[2] + ' de descanso.'; return; }
     const g = GRADOS.indexOf(x.n), her = !x.r && c[4], hw = Object.assign({}, pj.heridas || {});
     if (her) hw[her] = Math.max(0, numv(hw[her])) + 1;
@@ -300,6 +302,7 @@ function abre(m, x) {
       let d = m.fija ? { v: 6, pifia: false, txt: '6 fijo', dados: [] } : f || estres(Math.max(1, O.pif + (O.yel ? 1 : 0)));
       if (!f && !m.fija && O.pif + (O.yel ? 1 : 0) < 1 && d.pifia) d = Object.assign({}, d, { pifia: false, txt: '0 · sin dados de pifia' });
       const tot = d.pifia ? 0 : d.v + suma(L) + ml, T = [m.tl + ' ' + totalTxt(tot) + (d.pifia ? ' (pifia: ' + d.txt + ')' : ' (dado ' + d.txt + ', ' + L.map(([l, v]) => l + ' ' + sgn(v)).join(', ') + (ml ? ', heridas y fatiga ' + sgn(ml) : '') + ')') + '.'];
+      if (!m.fija) anotaTirada({ n: m.n, pj: id, d: d, total: tot, mod: suma(L) + ml, fd: fd(), exito: fd() != null ? !d.pifia && tot >= fd() : null });
       if (O.esf && !gastado) { gastado = true; if (can) { saveHurt(id, { fatiga: Math.min(e.tr.length - 1, e.fl + 1) }); toast((pj.nombre || 'El personaje') + ': gasta un nivel de Fatiga'); } T.push(can ? 'Ha gastado un nivel de Fatiga (si vuelves a tirar en esta ventana, no gasta otro).' : 'Apunta el nivel de Fatiga gastado.'); }
       if (fd() != null) T.push('Contra Dificultad ' + fd() + ': ' + (!d.pifia && tot >= fd() ? m.bien : m.mal));
       else if (m.contra && String(O.rival).trim() !== '') T.push(contra(Object.assign({}, m, { dan: dan() }), tot, numv(O.rival)));

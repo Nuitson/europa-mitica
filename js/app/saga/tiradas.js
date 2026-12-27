@@ -12,6 +12,7 @@ import { dadoEstres } from './envejecimiento.js';
 import { anotaAvance } from './informidad.js';
 import { libraseDe, sumaRep } from './pasoregla.js';
 import { canWrite } from './rules.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const PERS_DF = [
   [0, 'No da miedo. Enfrentarse a un perro que ladra.', 'La lealtad y el interés propio coinciden. Alertar a los magi de que tu enemigo va a atacar la alianza.', 'La mayoría de la gente siempre lo haría.'],
@@ -54,7 +55,7 @@ function openTiradasPers(id) {
     function pintaP() { const r = PERS_DF.find(x => String(x[0]) === df.value); lin.textContent = r ? r[Number(tipo.value)] : ''; }
     pintaP();
     const tira = h('button', { type: 'button', class: 'btn' }, 'Tirar');
-    tira.addEventListener('click', () => { const t = rasgos[Number(rs.value)], d = dadoEstres(), tot = d.v + numv(t.v); out.textContent = res(t.n, tot, Number(df.value)) + ' (dado ' + d.caras.map(x => x || 10).join(' → ') + ' = ' + d.v + ' ' + sgn(numv(t.v)) + ').'; });
+    tira.addEventListener('click', () => { const t = rasgos[Number(rs.value)], d = dadoEstres(), tot = d.v + numv(t.v); anotaTirada({ n: 'Rasgo: ' + t.n, pj: id, d: d, total: tot, fd: Number(df.value), exito: tot >= Number(df.value) }); out.textContent = res(t.n, tot, Number(df.value)) + ' (dado ' + d.caras.map(x => x || 10).join(' → ') + ' = ' + d.v + ' ' + sgn(numv(t.v)) + ').'; });
     body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Rasgo ', rs]), h('label', { class: 'fh' }, ['Qué se pone a prueba ', tipo]), h('label', { class: 'fh' }, [df]), tira]), lin);
   }
   // reputation
@@ -71,6 +72,7 @@ function openTiradasPers(id) {
   const tr = h('button', { type: 'button', class: 'btn' }, 'Tirar');
   tr.addEventListener('click', () => {
     const r = REP_DF[Number(al.value)], d = dadoEstres(), v = numv(niv.value), tot = d.v + v, m = tot - r[0];
+    anotaTirada({ n: 'Reputación: ' + (nom.value || ''), pj: id, d: d, total: tot, fd: r[0], exito: m >= 0 });
     out.textContent = (nom.value || 'Reputación') + ': ' + tot + ' contra ' + r[0] + (m >= 0 ? ' → ha oído hablar de él' + (m >= 6 ? ' (y mucho: sabe bastante)' : m >= 3 ? ' (algo más que el nombre)' : ' (lo justo)') : ' → no ha oído hablar de él') + ' (dado ' + d.caras.map(x => x || 10).join(' → ') + ' = ' + d.v + ' ' + sgn(v) + ').';
   });
   body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, [nom, dl]), h('label', { class: 'fh' }, ['nivel ', niv]), h('label', { class: 'fh' }, [tp]), h('label', { class: 'fh' }, [al]), tr]), lr);

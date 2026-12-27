@@ -1,0 +1,214 @@
+{
+ "fuente": "«El Tribunal de Iberia» (CC BY-SA 4.0)",
+ "sec": [
+  {
+   "id": "i-codigo",
+   "n": "El Código Periférico",
+   "pags": "331-332",
+   "pdf": 332,
+   "bloques": [
+    {
+     "h": "Apéndice III: El Código Periférico de Iberia en 1220"
+    },
+    {
+     "c": "899 d. C., Sobre el impuesto ibérico"
+    },
+    {
+     "p": "(Ṭāmis al-Išbīlī al-Gernikī)"
+    },
+    {
+     "p": "Toda alianza del Tribunal de Iberia que pueda demostrar su trabajo para con la Orden podrá pedir una retribución para sufragar los gastos de su labor. Para poder satisfacer dichas demandas, todas las alianzas del Tribunal deben entregar al tesoro ibérico una cantidad de vis a determinar por la riqueza de sus fuentes declaradas27. La vis puede ser de cualquier Arte y ha de ser entregada cada siete años, coincidiendo con las celebraciones ordinarias del Tribunal de Iberia."
+    },
+    {
+     "p": "Una misma alianza no podrá solicitar este servicio dos veces en un plazo inferior a diez años. Las solicitudes serán evaluadas por los Quaesitores del Tribunal de Iberia y la vis será custodiada en el tesoro del Tribunal. Ninguna guerra, sin importar su naturaleza, podrá ser financiada con los fondos del tesoro."
+    },
+    {
+     "c": "899 d. C., Sobre los privilegios Mercere"
+    },
+    {
+     "p": "(Ṭāmis al-Išbīlī al-Gernikī)"
+    },
+    {
+     "p": "El tesoro reservará un 5 % del impuesto ibérico para el uso de los Mercere, destinado a crear y mantener la red de portales de Iberia."
+    },
+    {
+     "c": "899 d. C., Sobre las fuentes de vis"
+    },
+    {
+     "p": "(Ṭāmis al-Išbīlī al-Gernikī)"
+    },
+    {
+     "p": "Toda fuente de vis declarada será revisada, evaluada y censada por un Quaesitor y un Mercere para evitar que su posesión pueda entrar en conflicto con otras alianzas."
+    },
+    {
+     "c": "906 d. C., Sobre el Praeco"
+    },
+    {
+     "p": "(Ṭāmis al-Išbīlī al-Gernikī)"
+    },
+    {
+     "p": "El Praeco ha de elegirse al finalizar cada Tribunal entre los cinco magi más ancianos (salvo que al inicio del Tribunal no haya Praeco). Además, los candidatos han ser miembros de alguna alianza de Iberia, por lo que deben pertenecer al Tribunal y estar censados en él."
+    },
+    {
+     "p": "Tras la conclusión de los temas por tratar en el Tribunal, el Quaesitor presidente debe preguntar a la concurrencia si desea elegir un nuevo Praeco. En la votación, cada miembro del Tribunal tiene un único voto (los Tremere sin sigil pueden votar y aquellos que cuentan con los de sus filii no pueden más que emitir el suyo),28 y no pueden votar los Quaesitores, los Boinas Rojas ni el Praeco. Los cinco candidatos deben estar en plenas facultades mentales y no pueden ser de una única alianza ni pueden pertenecer a una misma Casa. Si se diera el caso, el más joven de ellos tendrá que ser reemplazado por el siguiente magus más anciano del Tribunal. Además, los cinco candidatos no pueden exonerarse de sus obligaciones, por lo que no pueden renunciar al cargo; hacerlo está tipificado como un delito mayor y, por tanto, puede acabar con la expulsión del magus."
+    },
+    {
+     "p": "Por último, los Quaesitores, archimagi o Primi nunca pueden ser Praecones."
+    },
+    {
+     "c": "906 d. C., Sobre el Don Silencioso"
+    },
+    {
+     "p": "(Ṭāmis al-Išbīlī al-Gernikī)"
+    },
+    {
+     "p": "El primer aprendiz con el Don Silencioso de un magus puede ser reclamado por los Quaesitores de Iberia a sus maestros. Este reclamo no es de rango superior al de los Bonisagus, es decir, si un Bonisagus desea el mismo aprendiz que un Guernicus, la preferencia del Bonisagus siempre prevalecerá."
+    },
+    {
+     "c": "920 d. C., Sobre los astrónomos de la corte"
+    },
+    {
+     "p": "(Ṭāmis al-Išbīlī al-Gernikī)"
+    },
+    {
+     "p": "Ningún magus hermético podrá servir como astrónomo de la corte."
+    },
+    {
+     "c": "941 d. C., Sobre las actas de Iberia"
+    },
+    {
+     "p": "(Maryam al-Gernikiyya)"
+    },
+    {
+     "p": "Las actas de Iberia serán custodiadas en la alianza de Duresca."
+    },
+    {
+     "c": "948 d. C., Sobre los manuscritos de Duresca"
+    },
+    {
+     "p": "(Alvarra de Guernicus)"
+    },
+    {
+     "p": "Cualquier referencia o difusión de los probadamente fraudulentos «manuscritos de Duresca» contribuirá a la desestabilización de la integridad de la Orden y, por tanto, se considerará un delito menor. La reiteración de este hecho podrá llegar a ser considerado un delito mayor."
+    },
+    {
+     "c": "969 d. C., Sobre la mezquita aljama de Córdoba"
+    },
+    {
+     "p": "(Qāsim ibn Muṭarrif al-Gernikī)"
+    },
+    {
+     "p": "Cualquier magus con el Don Silencioso o cualquiera de sus agentes puede reclamar una columna libre de la mezquita aljama de Córdoba para impartir clases de conocimientos herméticos o mundanos. Las clases deben circunscribirse en el marco de la doctrina mālikí para no violar el Código Hermético. En cualquier caso, la responsabilidad recae sobre el maestro y en ningún caso debe prodigar su vinculación con la Orden de Hermes bajo pena de expulsión. Por supuesto, las clases deberán suspenderse para atender las oraciones del día y el maestro debe siempre acudir antes a la sala de abluciones, de acuerdo a los preceptos de la ley islámica. En el caso de que haya niños, el maestro será el responsable de su cuidado y de que no ensucien las esteras sobre las que los fieles han de prosternarse. Bajo ningún concepto los maestros tendrán derecho a percibir ningún sueldo a cambio de sus clases."
+    },
+    {
+     "c": "1018 d. C., Sobre la cámara íbera"
+    },
+    {
+     "n": "27 En términos de juego, las de Primavera pagan un peón de vis, las de Verano cinco, las de Otoño siete y las de Invierno dos."
+    },
+    {
+     "n": "28 Ten en cuenta que esto invalida la delegación del voto, ver Las Casas de Hermes: Castas , página 55."
+    },
+    {
+     "p": "(Iustum de Guernicus)"
+    },
+    {
+     "p": "Duresca dará cobijo cada decenio (a partir de 1020, durante el equinoccio de otoño) a una reunión de magi del Tribunal, en la denominada cámara íbera, a la que podrán acudir los miembros de Duresca, los Trianomae, los regentes de las Casas Mercer del Tribunal, el Praeco, los Quaesitores y los praefectus praetorio y quaestor aerarii. Además, la cámara tendrá tres asientos adicionales que podrán ser utilizados por cualquier otro miembro que sea invitado por el disceptator de Duresca, el Praeco o los Trianomae (un asiento para cada uno de estos poderes)."
+    },
+    {
+     "p": "La cámara tendrá como objetivo discutir sobre la situación del Tribunal para su análisis global: en ningún caso servirá como instrumento legislativo, por lo que la cámara íbera no tendrá poder sobre las reuniones de los Tribunales y a todos los efectos se considerará de orden inferior. Sin embargo, la cámara íbera tendrá la potestad de fiscalizar las cuentas del tesoro del Tribunal y podrá intervenirlas si el Tribunal ordinario lo aprueba."
+    },
+    {
+     "c": "1025 d. C., Sobre el legado Diedne"
+    },
+    {
+     "p": "(Iustum de Guernicus)"
+    },
+    {
+     "p": "La Casa Diedne será borrada de los registros de la historia de Iberia. Todo conocimiento o referencia a ella será purgado y su posesión será motivo de castigo (considerado un delito mayor) por parte de las fuerzas del Tribunal."
+    },
+    {
+     "p": "Buscar de forma intencionada cualquier conocimiento relacionado con esta Casa se considerará un delito menor por el que el responsable tendrá que responder ante el Tribunal. Del mismo modo, proteger o refugiar a un magus de esta Casa será motivo de expulsión."
+    },
+    {
+     "c": "1116 d. C., Sobre el tesoro ibérico"
+    },
+    {
+     "p": "(Danāʾ al-Gernikiyya)"
+    },
+    {
+     "p": "El tesoro del Tribunal se repartirá entre las Casas Mercer de Porta Pandere y Aedes Saturni. La primera custodiará el tesoro del Tribunal de las alianzas del territorio de al-Ándalus y el reino de Portugal, y la segunda el de los territorios de los reinos de León, Castilla, Navarra y la corona de Aragón y los condados catalanes. Para ello, contarán con la regulación y protección de dos magi (tradicionalmente un Flambeau y un Guernicus), que ostentarán los títulos de praefectus praetorio (ḥárisun) y quaestor aerarii (jāzin), respectivamente."
+    },
+    {
+     "c": "1116 d. C., Sobre el árabe"
+    },
+    {
+     "p": "(Danāʾ al-Gernikiyya)"
+    },
+    {
+     "p": "El Tribunal de Iberia reconoce el árabe como segunda lengua. Por estos términos, los magi del Tribunal de Iberia podrán expresarse con sus sodales usando el árabe, tanto de forma oral como escrita."
+    },
+    {
+     "c": "1116 d. C., Sobre el intercambio de encantamientos con mundanos"
+    },
+    {
+     "p": "(Danāʾ al-Gernikiyya)"
+    },
+    {
+     "p": "Un mismo magus podrá vender tantos encantamientos mágicos al año como clientes tenga bajo el gobierno de distintos príncipes mundanos, y siempre mediante intermediarios mundanos."
+    },
+    {
+     "c": "1123 d. C., Sobre al-ʿIdwa"
+    },
+    {
+     "p": "(Danāʾ al-Gernikiyya)"
+    },
+    {
+     "p": "La fundación de cualquier alianza más allá de las Columnas de Hércules se considerará un delito mayor. Esta prohibición estará vigente hasta el año 1225."
+    },
+    {
+     "c": "1165 d. C., Sobre Occelum Durii, posada hermética"
+    },
+    {
+     "p": "(Jayrān al-Gernikī)"
+    },
+    {
+     "p": "Se dispondrá de la antigua alianza de Occelum Durii como posada hermética para todos los miembros del Tribunal. Será responsabilidad de Porta Pandere renovar el Aegis de la Alianza cada año y proporcionar tantas invitaciones como sea necesario a cualquier miembro censado en el Tribunal de Iberia. Del mismo modo, cualquier compañero o grog reconocido tendrá el privilegio de pedir hospedaje en Occelum Durii, cuyo suelo estará siempre libre de disputas."
+    },
+    {
+     "c": "1193 d. C., Sobre las relaciones mundanas en al-Ándalus"
+    },
+    {
+     "p": "(Jayrān al-Gernikī)"
+    },
+    {
+     "p": "Ninguna alianza ni magus podrá iniciar un acuerdo con una parte mundana, sin importar los términos. Además, cualquier acuerdo en curso deberá ser tratado por un Quaesitor para que pueda llevar a cabo las acciones pertinentes y pueda recomendar el curso de acción a seguir en todo momento."
+    },
+    {
+     "p": "Por último, ningún magus podrá hacer uso de la magia ni utilizar ningún objeto mágico en un núcleo de población de al-Ándalus así como en sus aledaños, o en cualquier otro lugar donde su vida se vea comprometida ante cualquier posible denuncia ante las autoridades."
+    },
+    {
+     "c": "1207 d. C., Sobre la tenencia del Tribunal"
+    },
+    {
+     "p": "(Lía al-Gernikiyya, pendiente de aprobar por el Gran Tribunal de 1228)"
+    },
+    {
+     "p": "Todo magus nombrado en Iberia deberá permanecer al menos siete años en el Tribunal. Si tras este periodo no encontrara ninguna alianza donde alojarse, su parens tendrá la obligación de darle cobijo."
+    },
+    {
+     "c": "1214 d. C., Sobre la frontera meridional"
+    },
+    {
+     "p": "(Lía al-Gernikiyya, pendiente de aprobar por el Gran Tribunal de 1228)"
+    },
+    {
+     "p": "El límite meridional de Iberia se extenderá hacia el sur hasta alcanzar los límites impuestos por la cordillera del Atlas, a saber, el Antiatlas, Atlas Alto, Atlas Medio y Atlas Sahariano. Todas las alianzas en estos nuevos territorios estarán bajo la jurisprudencia del Tribunal de Iberia.29"
+    },
+    {
+     "n": "29 Ten en cuenta que esto entra en conflicto con la camarilla Tytalus del ojo resplandeciente, la cual pretende que el Tribunal del Rin colonice el norte de África."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1349 @@
+{
+ "fuente": "«El Tribunal de Iberia» (CC BY-SA 4.0)",
+ "sec": [
+  {
+   "id": "e-castilla",
+   "n": "El reino de Castilla y Salionca",
+   "pags": "146-154",
+   "pdf": 147,
+   "bloques": [
+    {
+     "h": "VI. El reino de Castilla"
+    },
+    {
+     "p": "Castilla está gobernada desde 1217 por el joven Fernando III, hijo de Alfonso IX de León, quien ha conseguido que su reino goce de una gran estabilidad gracias a los tratados de paz que ha firmado con su padre y los monarcas de Aragón, Navarra y al-Ándalus. Armado caballero hace apenas un año, y recién casado con Beatriz de Suabia, Fernando todavía no ha acudido al llamamiento contra los musulmanes que realizó el papa Honorio III en 1219 (ver «Las cruzadas de Iberia», página 41). De hecho, no será hasta 1224 cuando Fernando III decida luchar por la expansión de las fronteras de su reino a costa de los territorios de la provincia almohade de al-Ándalus."
+    },
+    {
+     "p": "El extenso reino de Castilla limita al norte con el mar Cantábrico (desde Fuenterrabía al este, hasta poco más allá de San Vicente de la Barquera al oeste), al sur con la provincia andalusí del Imperio almohade (la ciudad de Baeza está en el límite de sus fronteras), al oeste con el reino de León (son limítrofes las ciudades de Sahagún, Tordesillas, Béjar y Plasencia) y al este con el reino de Navarra (con la ciudad de Logroño al límite del reino) y la corona de Aragón (las ciudades de Molina y Moya están cerca de la frontera)."
+    },
+    {
+     "caja": "Ideas para relatos: el reino de los pataricos",
+     "p": [
+      "Según el Comentarii de Bello Iberico, frente a la costa entre los ríos Navia y Eo hay una regio que alberga una exuberante isla poblada por gigantes. Los pataricos (como se les conocía en la antigüedad) se vieron obligados a abandonar su reino del norte de Iberia tras la muerte de su rey, el gigante Equión, a manos de Grimoald Niger de Flambeau, y desde entonces no han vuelto.",
+      "Cuando los personajes se encuentran con un Boina Roja, les dice que un grupo de balleneros que se echaron a la mar desde San Sebastián varios meses atrás ha sido hallado en un bote improvisado cerca de las costas de Asturias. Al parecer, desde que dieron con ellos, no han dejado de hablar de una isla poblada por gigantes.",
+      "Lo más seguro es que dichas noticias vuelen en el Tribunal, por lo que si no se dan prisa, quizás no sean los primeros en llegar. ¿Se lanzarán a investigar las aguas de inmediato o buscarán a los balleneros supervivientes para investigar los hechos y averiguar así cómo acceder a la regio?"
+     ]
+    },
+    {
+     "caja": "Castilla",
+     "p": [
+      "[…] pasados los Montes de Oca, en dirección a Burgos continúa el territorio español con Castilla y Campos. Es una tierra llena de tesoros, de oro, plata, rica en paños y vigorosos caballos, abundante en pan, vino, carne, pescado, leche y miel. Sin embargo, carece de arbolado y está llena de hombres malos y viciosos.11"
+     ]
+    },
+    {
+     "n": "11 Fragmento del Codex Calixtinus , anónimo (traducción de Millán Bravo Lozano)."
+    },
+    {
+     "h": "Las alianzas del reino de Castilla"
+    },
+    {
+     "p": "El reino de Castilla se divide en cuatro grandes unidades regionales (de norte a sur): Castilla, Extremadura, la Transierra y Toledo, donde se encuentran ubicadas las alianzas del Tribunal."
+    },
+    {
+     "tabla": {
+      "t": "Alianzas habitadas",
+      "cab": [
+       "Alianza",
+       "Vida",
+       "Votos"
+      ],
+      "filas": [
+       [
+        "Salionca",
+        "780 – Act.",
+        "6"
+       ],
+       [
+        "Laminium",
+        "1012 – Act.",
+        "9"
+       ],
+       [
+        "Durato",
+        "1018 – Act.",
+        "5"
+       ],
+       [
+        "Iššáh",
+        "1025 – Act.",
+        "8"
+       ],
+       [
+        "Pallantia, studium generale",
+        "1151 – Act.",
+        "2"
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Alianzas en ruinas",
+      "cab": [
+       "Alianza",
+       "Vida"
+      ],
+      "filas": [
+       [
+        "Tertia",
+        "843 – 1046"
+       ],
+       [
+        "Nebula",
+        "871 – 1017"
+       ],
+       [
+        "Izaro",
+        "899 – 982"
+       ],
+       [
+        "Harra",
+        "934 – 1195"
+       ],
+       [
+        "Aẓm Alfíl",
+        "1012 – 1177"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "La unidad regional de Castilla es la que se encuentra más al norte del reino y alberga los importantes sistemas concejiles de San Sebastián, Burgos, Santander, Lara, Palencia, Nájera y Logroño, entre otros. El norte de Castilla está dominado por la cordillera Cantábrica y sus estribaciones, lo que conforma un territorio muy accidentado que se va suavizando hacia el sur. La mayoría de las fuentes de vis más poderosas del reino se encuentran en esta unidad regional y, como no podía ser de otra forma, están en manos de la alianza de Salionca."
+    },
+    {
+     "n": "Los gigantes pataricos: su ficha está en el Bestiario."
+    },
+    {
+     "p": "La unidad territorial de Castilla hace frontera con el Tribunal de Provenza (de hecho, la ciudad de San Sebastián está dentro de los límites provenzales) y, como en toda región fronteriza, es normal que existan litigios entre Tribunales con respecto a las fuentes de vis de la zona. En más de una ocasión, los magi de Iberia han tenido que comparecer en el Tribunal de Provenza y no ha sido menor el número de disputas que han tenido que ser resueltas en suelo ibérico. El narrador o la narradora debería utilizar este recurso para crear relatos que involucren a ambos Tribunales."
+    },
+    {
+     "p": "Actualmente, la región de Castilla alberga las alianzas de Salionca y Pallantia, las cuales conviven en relativa armonía."
+    },
+    {
+     "p": "Estación: Invierno"
+    },
+    {
+     "p": "Votos: 6"
+    },
+    {
+     "p": "Salionca es la primera alianza de Iberia (si no se tiene en cuenta a Barzaj): fue formada pocos años después de la Fundación de la Orden y constituida durante el primer Tribunal del Rin. Por su antigüedad, sus orígenes se han mitificado con el tiempo por los pasajes donde aparece nombrada en el Comentarii de Bello Iberico. Así, en 1220, hay muchos magi que creen que Flambeau levantó la alianza allí donde Grimoald Niger acabó con Equión (rey de los gigantes pataricos), y que sus lágrimas, cuando murió, salaron la tierra y crearon la extensa e intermitente regio donde se alza Salionca."
+    },
+    {
+     "p": "La que fuera la alianza más poderosa del Tribunal, ahora es poco más que un vasto complejo de estancias vacías donde muy pocos magi desean estar; sus habitantes viven bajo el efecto de la Informidad y, al morir, acaban convertidos en estatuas de sal. Para los magi recién llegados al Tribunal, Salionca no es más que una alianza maldita en las postrimerías de una época que pertenece al pasado, mientras que para los que conocieron su poder y riquezas, su caída es una promesa que hay que celebrar y, por qué no, también acelerar."
+    },
+    {
+     "p": "Salionca siempre ha estado en buenas relaciones con los nobles del reino de Castilla. De hecho, hasta la prohibición del precepto del Código Periférico «Sobre los astrónomos de la corte» (920), muchos de sus miembros trabajaron como astrónomos de los monarcas y, desde finales del siglo xii, ha estado vinculada a la poderosa casa de los Lara."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Salionca fue proyectada por Flambeau como un bastión para la expansión hermética en la Península. Con este propósito, los magi Grimoald Niger, Clodio y Gunthar abandonaron Val-Negra y se emplazaron junto a un antiguo castro abandonado, no muy lejos del Ebro, en la cima de una colina desde donde se dominaba el paisaje circundante. Levantaron su alianza sobre un afloramiento de sal del que emanaba una poderosa y extensa aura mágica, por lo que llamaron a su alianza Salionca."
+    },
+    {
+     "p": "Salionca fue una alianza destacada durante los primeros años de la historia hermética peninsular, en los que, tal y como se describe en el Comentarii de Bello Iberico (ver página 63), abundaron los hechos heroicos protagonizados por Grimoald Niger. Más tarde, figuras como el polémico Ruiz Sánchez de Esco (aquel que se negó a aceptar a los saḥirs en el 925) y el héroe de la Guerra del Cisma y Praeco del Tribunal, el archimagus Bruto de Flambeau, contribuyeron a alimentar su fama. Sin embargo, cuando Bruto anunció su retiro por una extraña enfermedad, Salionca desapareció de la vida hermética y se adentró en el Invierno en el que todavía se encuentra. Lo cierto es que el dictator que reemplazó a Bruto tras su muerte, Marco Gayo de Flambeau (del linaje de Clodio), no demostró poseer las capacidades que, en su día, Bruto vio en él."
+    },
+    {
+     "p": "Al poco de proclamarse dictator en 1185, Marco Gayo sufrió un Crepúsculo durante su lucha por el título de archimagus contra la Tytalus de Duresca, Sepsis. Marco Gayo fue abatido en la cordillera Cantábrica y, en el lugar donde cayó, su amante y antiguo aprendiz, Tito Octavio de Flambeau, levantó un refugio para resguardar su cuerpo. Ante la ausencia de liderazgo, el triunviro Nuño Álvarez de Lara asumió el gobierno de Salionca, malversando los recursos de la alianza para favorecer a su familia."
+    },
+    {
+     "p": "Por desgracia para Salionca, Nuño es el único contacto que Tito Octavio tiene con el mundo, y el triunviro se ha encargado de ocultarle que Salionca está al borde de la muerte. En los últimos años, el triunviro ha destinado casi todos los fondos de la alianza al sufragio de la guerra civil entre la casa de Borgoña (a la que pertenece el rey de Castilla, Fernando III) y la casa de su familia, los Lara. Sin embargo, y a pesar del dineral que sepultó, los Lara fueron derrotados en 1217."
+    },
+    {
+     "p": "La malversación de bienes de la alianza y su pésima gestión propiciaron la marcha del autócrata de la alianza, lo que también provocó que muchos otros habitantes se fueran. Así, en esos tres años, la alianza ha perdido a casi toda su plantilla y los que no se han ido están demasiado afectados por la Informidad como para trabajar. Sin mano de obra, los tratados comerciales con San Sebastián para vender la sal en la ciudad de Brujas (en un viaje que lleva seis meses) no se explotan, los cargamentos que navegaban por el Ebro se han detenido, la sal se amontona en los almacenes y los pétreos habitantes de la alianza no dan abasto. Además, para colmo de males, ningún mundano de los que queda quiere desempeñar ni asumir la labor del autócrata. Con semejante situación, Nuño ha empezado a negociar con los Mercere de Aedes Saturni para venderles los derechos de distribución y una quinta parte de la explotación de las salinas de Salionca."
+    },
+    {
+     "caja": "Salionca",
+     "p": [
+      "Escondido el fuego está en las piedras. Y mientras no se entrechocan no prende.12"
+     ]
+    },
+    {
+     "caja": "",
+     "p": [
+      "Vida: 780 - Actualidad Grimoald Niger de Flambeau",
+      "Fundadores: Clodio de Flambeau Gunthar de Flambeau",
+      "Aura (tipo y poder): Mágica, poder 8 (ver más abajo)",
+      "Maldita (Castilla) 3",
+      "Reputaciones: Decadente (Orden de Hermes) 2 Dictatorial (Tribunal de Iberia) 2"
+     ]
+    },
+    {
+     "n": "12 Fragmento de El esplendor de los frutos del viaje de Ibn ʿArabī (traducción de Carlos Varona Narvión)."
+    },
+    {
+     "p": "Sin embargo, en 1220, la joven maga Pyra ha conseguido que el Boina Roja que acude regularmente a la alianza le cuente los acuerdos a los que han llegado el triunviro y la Casa Mercer. Para abordar el problema, Pyra se lo ha comunicado al resto de miembros en una asamblea secreta del Decenvirato, en la que se ha resuelto deponer al triunviro antes del verano de 1221 (momento en que se celebrará el Tribunal ordinario de Iberia y Nuño venderá los derechos de explotación a la Casa Mercere). No obstante, los decenviros saben que Duresca está involucrada, por lo que no descartan pedir ayuda a otra alianza antes de que el Tribunal se celebre."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "Salionca es una alianza de tamaño monumental. En sus comienzos se construyó un único edificio en la colina del castro de la antigua civitas romana del mismo nombre, junto al río Oca, donde había una poderosa aura mágica que cuando afloraba a la superficie hacía brotar la sal de la tierra. Toda la zona está llena de salinas, cuyo origen ha sido profundamente estudiado por los magi de Salionca, quienes han escrito numerosos tratados sobre el tema."
+    },
+    {
+     "p": "Con el tiempo, la alianza creció. El primer emplazamiento aún se conserva como salón de concilios y tiene aforo suficiente como para albergar un Tribunal ordinario. Aunque esta cámara también ha sido utilizada por los miembros de la alianza para celebrar sus concilios, en la actualidad es un espacio demasiado abierto y frío, por lo que los miembros se reúnen en un salón anejo más pequeño que solían usar los Quaesitores durante los Tribunales ordinarios. En los subterráneos de estas dependencias se encuentra el portal de Hermes Quintus, custodiado por un ominoso autómata creado a finales del siglo x por un maestro Verditius de la alianza de Ajabeba. Sin embargo, a día de hoy, el autómata no funciona correctamente, pues se ha descuidado su mantenimiento, por lo que un grupo de grogs custodian el portal. Como sucede con el resto de edificios, las paredes están llenas de excrecencias salinas y en algunos casos la misma piedra se ha convertido en un enorme bloque de sal debido a la Informidad. De hecho, la colina donde se alza el edificio del salón de concilios tiene una coloración blanquecina en los alrededores de los cimientos de la estancia."
+    },
+    {
+     "p": "El siguiente edificio más importante es la impresionante construcción que alberga los sancta de los magi, la cámara del tesoro de Salionca y el panteón de los dictatores (ver más abajo). Para su protección, se erigió mágicamente al abrigo de los desfiladeros del río Oca. Sus dependencias se alzan de forma imposible sobre las paredes verticales de los cortados del río, en una visión que denuncia el antiguo poderío de Salionca. De los quince sancta existentes en esta construcción, actualmente solo hay seis ocupados. Aquí la sal también devora las estancias y las convierte en habitaciones poco apacibles y extremadamente secas, donde en ocasiones cuesta respirar. Sin embargo, la Informidad no solo afecta a las estructuras, sino también a las paredes del desfiladero: la roca circundante debilitado los anclajes de los antiguos edificios. Por este motivo, dos de los sancta ya se han derrumbado parcialmente. Los magi aún recuerdan con terror cómo el anciano judío Elifaz de Flambeau acabó aplastado contra el lecho del río después de que un temblor de tierra arrojara el primer sanctum al vacío en 1170."
+    },
+    {
+     "p": "El resto de construcciones de Salionca (tres pequeñas villas) controlan la explotación de las salinas mágicas y se distribuyen en un radio de hasta cien kilómetros al norte del edificio de los sancta de la alianza, y aún más lejos si se tienen en cuenta los derechos de explotación pesquera de la antigua alianza de Izaro, que Salionca todavía controla (ver más abajo)."
+    },
+    {
+     "p": "A finales del siglo xi, la alianza registró el mayor número de habitantes de su historia: Salionca llegó a estar poblada por más de 1000 personas. Sin embargo, en la actualidad, no tiene censados ni 200 habitantes, todos ellos afectados profundamente por la Informidad del aura."
+    },
+    {
+     "c": "El panteón de la alianza"
+    },
+    {
+     "p": "Como se ha dicho más arriba, los dictatores de Salionca tienen el honor (y la obligación) de ser enterrados en el panteón de la alianza y, junto con ellos, todas sus armas, riquezas, libros, objetos mágicos y talismanes. Desafortunadamente, muchos de los dictatores sufrieron su Crepúsculo Final antes de abandonar el cargo (como es el caso del fundador de la alianza, Grimoald Niger), por lo que solo se conserva de ellos un nicho vacío y las pertenencias que no llevaron consigo. recinto y solo ellos saben lo que guarda el panteón: posiblemente, innumerables riquezas, libros, vis y encantamientos acumulados durante más de cuatro siglos. Gran parte del poder de Salionca reside en este secreto y, si fuera desvelado, sus enemigos podrían estimar sus recursos, y valorar de forma precisa cómo acabar con la alianza."
+    },
+    {
+     "c": "El aura de Salionca"
+    },
+    {
+     "p": "Tanto el edificio de los magi como el salón de concilios de Salionca están embebidos en una poderosa aura mágica de nivel 8. Por desgracia para sus habitantes, en algún momento del siglo xi, el aura comenzó a aflorar en el resto de ubicaciones, causando Informidad a los trabajadores mundanos de las salinas. Los primeros síntomas aparecieron en las edificaciones: las excrecencias salitrosas comenzaron a aparecer en los diedros de los muros, luego se extendieron a las paredes y los techos, y finalmente afloraron en el suelo."
+    },
+    {
+     "p": "A medida que pasan los años, las construcciones se van transformando en bloques de salitre y los mundanos van perdiendo movilidad y se van quedando más rígidos: sus cuerpos se van transformando en sal con la edad hasta que, finalmente, se convierten en estatuas de sal. Aunque esto les confiere una defensa natural, también les aletarga y, sobre todo, les asusta. Algunos de los habitantes se marcharon de Salionca cuando la Informidad se empezó a hacer patente en muchos de los trabajadores de las salinas, pero el por aquel entonces autócrata consiguió que casi todos se quedaran. Sin embargo, desde su marcha, los que no tenían la suficiente Informidad como para no sentir deseos de alejarse también se han ido. Actualmente, la alianza está poblada por hombres y mujeres de sal que apenas se mueven y que trabajan penosamente en las minas o patrullan lentamente las estancias de los edificios principales de la alianza (ver recuadro de la página anterior)."
+    },
+    {
+     "caja": "Los grogs de Salionca",
+     "p": [
+      "Casi todos los grogs que quedan en Salionca tienen una puntuación de Informidad de 5, por lo que no sienten la necesidad de abandonar la alianza. Los soldados de Salionca siempre han tenido fama de formidables guerreros. Aunque el endurecimiento de la piel les impida moverse con rapidez, son combatientes duros y leales. A continuación se presenta la ficha de un soldado estándar de Salionca. Puedes modificarla para crear al capitán de la turba o a los oficiales que están al mando.",
+      "Soldado típico de Salionca Características: Int +1, Per +3, Pre -3, Com -2, Fue +3, Vit +3, Des 0, Rap -2",
+      "Tamaño: +1 Edad: 50 Decrepitud: 3 (0) Puntuación de Informidad: 5 (0) Virtudes y Defectos: Custos; Alma de Sal*; Constitución Resistente, Grande, Guerrero; Artritis*; Hándicap Social*, Moderado, Propenso al Mareo * Virtudes y Defectos ganados debido al aura de Salionca Rasgos de Personalidad: Valiente +3, Apático +1, Leal +1 Reputaciones: Maldito (Castilla) 2",
+      "Combate:",
+      "Puñetazo: Ini -2, Ataq +6, Def +4, Daño +3 Espada larga: Ini 0, Ataq +13, Def +8, Daño +9 Espada larga y adarga: Ini 0, Ataq +13, Def +10, Daño +9",
+      "Arma de asta: Ini +1, Ataq +11, Def +6, Daño +11 se está convirtiendo en sal que, como es más frágil, ha Aguante: +6 sin armadura; +13 con armadura completa de escamas de metal Niveles de Fatiga: OK, 0, 0, -2, -4, Inconsciente Penalizaciones por Heridas: -1 (1-6), -3 (7-12), -5 (13-18), Incapacitado (19-24), Muerto (25+)",
+      "Habilidades: Árabe 3 (insultos), Arcos 4 (arco corto), Arma Grande 6 (arma de asta), Atención 6 (alerta), Atletismo 3 (caídas), (Castellano o Euskera) 5 (argot soldadesco), Cazar 1 (seguir rastros), Conocimiento de Salionca 4 (puntos defensivos), Conocimiento del Reino de Castilla 4 (caminos), Don de Gentes 2 (turba), Latín 3 (órdenes militares), Pelea 5 (puñetazo), Socializar 3 (permanecer sobrio), Supervivencia 3 (meseta), Un Arma 8 (espada larga)",
+      "Equipo: Armadura completa de escamas de metal, espada larga y adarga.",
+      "Carga: 0 (3)",
+      "Apariencia: Los soldados de Salionca son imponentes y temibles, escogidos entre los niños más fuertes e inteligentes de la alianza. Estos grogs han participado en numerosas batallas mundanas contra los reinos vecinos (sobre todo defendiendo los intereses de los Lara), por lo que son guerreros formidables. Al estar afectados por la Informidad, tienen una vida longeva y no muestran achaques; cuando se ofrecen para el combate, son como estatuas vivientes que no parecen acusar la fatiga ni el dolor. Cuando los habitantes de Salionca mueren, se transforman en estatuas de sal y en su cuerpo se puede encontrar un peón de vis Ignem.",
+      "Solo los dictatores tienen derecho a pisar este sagrado"
+     ]
+    },
+    {
+     "p": "En términos de juego, el aura sigue las reglas de la Traba Informidad Pautada (ver Alianzas, página 15): el reino mineral dentro del aura acaba transformándose en sal gema (halita) y salitre, y el resto de reinos (vegetal y animal) se va transmutando de la misma forma, aunque más lentamente. En el siglo x, uno de los miembros de Salionca, Birbón de Flambeau, dedicó muchos años a la investigación del aura. En sus estudios, concluyó que el lugar terminaría por convertirse en una enorme salina y profetizó que en ese momento los gigantes de la Península regresarían."
+    },
+    {
+     "p": "En términos de juego, los Defectos (todos de origen sobrenatural) que otorga el aura de Salionca a los mundanos son los siguientes: Artritis (al alcanzar una puntuación de Informidad de uno), debido al endurecimiento de las articulaciones; Hándicap Social (al alcanzar una puntuación de Informidad de tres), debido a que la piel se torna blanquecina con iridiscencias rosadas, y Alma de Sal (al alcanzar una puntuación de Informidad de cinco; ver «Nuevas Virtudes y Defectos», página 305)."
+    },
+    {
+     "c": "Sociedad y costumbres"
+    },
+    {
+     "p": "Fundada como una democracia por Grimoald Niger, al que nominalmente se le considera el primer dictator, actualmente Salionca es una autocracia que cuenta con los mecanismos de una organización jerárquica para tomar decisiones; la jerarquía es muy estricta y el certamen no sirve para dirimir ninguna disputa relacionada con Salionca (tal y como se recoge en sus estatutos)."
+    },
+    {
+     "p": "Salionca cuenta con cuatro cámaras legislativas capaces de decidir sobre sus propios asuntos. Sin embargo, cualquier miembro de rango superior puede asistir a las cámaras inferiores para emitir su voto y ejercer su autoridad (es decir, el dictator puede asistir a cualquier otra reunión y llevar sus resoluciones a la Comitia Centuriata para someterlas a una audiencia privada)."
+    },
+    {
+     "p": "Comitia Centuriata: en esta asamblea están representados el dictator y el magister equitum, las máximas autoridades del gobierno de Salionca."
+    },
+    {
+     "p": "Triunvirato: es la asamblea de gobierno de los tres triunviros (hasta tres asientos)."
+    },
+    {
+     "p": "Decenvirato: es la asamblea de gobierno de los decenviros (hasta diez asientos)."
+    },
+    {
+     "p": "Curia: es la asamblea de gobierno del resto de habitantes de la alianza, mundanos en su mayoría. Esta asamblea está regida por el autócrata de la alianza, el cual tiene la última palabra sobre cualquier decisión que tome esta cámara."
+    },
+    {
+     "p": "El dictator es la máxima autoridad de Salionca, su voto vale doble y puede someter cualquier decisión a una audiencia privada de la Comitia Centuriata (lo que de facto implica que puede tomar cualquier decisión de forma unilateral). Además, tiene derecho de veto sobre cualquier número de votos emitidos por el Triunvirato y puede promocionar o degradar a cualquier miembro de la alianza. El dictator tiene la máxima asignación de recursos mágicos y mundanos, y tiene derecho a vivir en el sanctum de Grimoald Niger (posiblemente, el más opulento de todo el Tribunal de Iberia) y a entrar en el panteón de la alianza. Antiguamente, el dictator debía ser un archimagus, pero Bruto derogó esa cláusula del estatuto para que Marco Gayo pudiera acceder al cargo."
+    },
+    {
+     "p": "El magister equitum es el general del dictator, su mano derecha y el encargado de dirigir a las milicias de la alianza en la batalla. El magister equitum puede anular hasta dos votos del Triunvirato y hasta seis votos del Decenvirato (siempre que no estén a favor de lo que haya pronunciado el dictator). En ausencia del dictator, tiene la obligación de llevar las riendas de la alianza, aunque no tiene derecho a utilizar el sanctum del dictator ni a entrar en el panteón de la alianza."
+    },
+    {
+     "p": "Los triunviros son un grupo de hasta tres magi. Son los encargados de llevar los asuntos menores de la alianza, por lo que pueden convocar concilios a este respecto sin la presencia de la Comitia Centuriata y tienen potestad sobre la cámara del Decenvirato: cada triunviro puede anular hasta tres votos del Decenvirato, siempre que no estén alineados con el voto del dictator. Cada triunviro cuenta con un voto, y su cámara puede proponer temas para que sean aprobados por la Comitia Centuriata. Si la Comitia Centuriata quedara desierta, los triunviros podrían gobernar la alianza. De hecho, en una ocasión, los miembros del Triunvirato decidieron no promocionar a la Comitia Centuriata para gobernar la alianza de una forma más democrática, aunque eso les impidió utilizar el sanctum de Grimoald Niger y entrar en el panteón de la alianza. Por último, los triunviros son los responsables del lanzamiento del Aegis de la Alianza."
+    },
+    {
+     "p": "Los decenviros constituyen la asamblea del Decenvirato y son en número de diez. Esta asamblea puede proponer nuevos temas al Triunvirato y gobierna sobre la Curia, por lo que puede trasladar cualquier opinión al autócrata para que regule el funcionamiento de los mundanos de la alianza."
+    },
+    {
+     "c": "Promocionar en Salionca"
+    },
+    {
+     "p": "Todos los magi que entran en la alianza comienzan en el Decenvirato. Para poder acceder al Triunvirato, los decenviros deben llevar al menos veintiún años en la alianza. Solo entonces pueden solicitar su promoción al Triunvirato, en el que además tiene que haber algún asiento libre."
+    },
+    {
+     "p": "Para acceder a la Comitia Centuriata, el triunviro debe haber estado en el Triunvirato al menos catorce años. La promoción siempre la propone la Comitia Centuriata, por lo que suele suceder cuando el magister equitum promociona a dictator y su asiento queda vacante."
+    },
+    {
+     "p": "La promoción del magister equitum a dictator se hace mediante asignación directa del dictator. Es decir, si el trono del dictator se queda vacío antes de haber elegido a un sustituto, el magister equitum no puede sentarse en él salvo mediante una justa en la arena. Para ello, el magister equitum debe declarar una Guerra de Magi a cada uno de los miembros del Triunvirato y salir victorioso de todas ellas. Por supuesto, este proceso podría implicar que el asiento del dictator se quedara vacío durante años."
+    },
+    {
+     "p": "Aparte de los mecanismos descritos para el ascenso en el poder de Salionca, los miembros de la alianza siempre pueden recurrir a la usurpación, que es el mecanismo que pueden utilizar para acceder a un asiento ocupado de rango superior: para ello, el peticionario debe declarar una Guerra de Magi al magus al que quiere derrocar."
+    },
+    {
+     "c": "Los magi de Salionca"
+    },
+    {
+     "p": "Dictator Marco Gayo de Flambeau"
+    },
+    {
+     "p": "Marco Gayo es el dictator de la alianza. Fue designado en el cargo por Bruto de Flambeau cuando solo era un triunviro, por lo que tuvo que enfrentarse y vencer al antiguo magister equitum en una Guerra de Magi, de la que solo sobrevivió gracias a Bruto. Sin embargo, una vez derrotado, Marco Gayo no se atrevió a tomar el cargo de magister equitum, pues consideraba que no estaba preparado para asumirlo."
+    },
+    {
+     "p": "Bruto designó a Marco Gayo como su sucesor por su temperamento comedido y su diplomacia. Con la llegada de los almohades, lo último que Bruto quería era que la Orden volviera a entrar en guerra, pues, según sus palabras, suficiente tenían con la insensatez del por aquel entonces Praeco del Tribunal, Munio Alfonso Garcés al-Flambī, de la alianza de Harra. Pero cuando Bruto quedó postrado por su enfermedad, Marco Gayo no se atrevió a usurpar su cargo y la alianza comenzó a languidecer ante la falta de liderazgo. La cosa no mejoró cuando Bruto se convirtió en una estatua de sal y Marco lo enterró en el panteón de la alianza: el nuevo dictator demostró ser un líder débil y los triunviros acabaron desafiándolo. De hecho, lo habrían depuesto del cargo de no haber sido por la intervención del por entonces decenviro, Nuño Álvarez de Lara, que le permitió cerrar un ventajoso pacto con los Lara que aplacó a los triunviros. Como agradecimiento, Marco le entregó el asiento vacante del Triunvirato y, con el tiempo, comenzó a delegar en él la mayoría de las tareas del gobierno de la alianza. De esta forma, Marco Gayo pudo dedicarse a la enseñanza de su primer aprendiz, Tito Octavio, del que se enamoró perdidamente. Así, cuando Tito Octavio fue nombrado magus, Marco Gayo lo nombró magister equitum."
+    },
+    {
+     "p": "Pocos años después, Marco Gayo descubrió que estaba aquejado por la misma enfermedad que Bruto, por lo que relacionó la afección al cargo y, aunque no se lo dijo a nadie, le hizo jurar a Tito Octavio que jamás reclamaría el puesto de dictator. Fue entonces cuando su amicus y confidente, Nuño Álvarez, le convenció para que retara a Sepsis de Tytalus para hacerse con el título de archimagus. Y así fue como la hoplita le provocó un Crepúsculo del que todavía no ha salido."
+    },
+    {
+     "p": "Magister equitum Tito Octavio de"
+    },
+    {
+     "c": "Flambeau"
+    },
+    {
+     "p": "Tito Octavio no ha abandonado el cuerpo de su amante, Marco Gayo, desde que lo encontrara en las altas cumbres cántabras. Para evitar las inclemencias del tiempo, Tito mandó construir un refugio donde poder velar a su antiguo maestro. Sin apenas experiencia, Tito se vio en la necesidad de delegar todo su poder en el amicus de su parens, Nuño, en el que confía plenamente. Desde entonces, Tito no ha salido apenas del refugio por miedo a no estar al lado de su amante cuando despierte. La alianza poco le importa, pues no puede evitar rememorar los años en los que fue feliz al lado de Marco Gayo; en comparación con dicha felicidad, el resto del mundo no es más que un borrón gris."
+    },
+    {
+     "p": "En 1220, Tito se da cuenta de que muchas de sus peticiones son pospuestas indefinidamente en el tiempo y que no consigue prácticamente nada de lo que pide, por lo que sospecha que la alianza debe de estar pasando por un mal momento, lo que, a decir verdad, tampoco le preocupa demasiado. Sin embargo, cada año que pasa confirma la posibilidad de que su amante haya alcanzado el Crepúsculo Final, por lo que está decidido a acudir al Tribunal de 1221 para conseguir la ayuda necesaria para que Gayo regrese (ver recuadro de la página 154)."
+    },
+    {
+     "c": "Triunviro Nuño Álvarez de Lara de Flambeau, seguidor de Apromor"
+    },
+    {
+     "p": "De la casa de los Lara, Nuño Álvarez ayudó al dictator a asentar su poder cuando los triunviros lo desafiaron. Gracias a sus hábiles maniobras, Nuño consiguió sentarse en una de las tres sillas del Triunvirato y, haciendo gala de una gran falta de escrúpulos, logró que los otros dos triunviros se marcharan a la alianza de Harra. Sin ellos, Nuño tuvo vía libre para poder ejercer su poder y, por qué no, aprovecharse de ello."
+    },
+    {
+     "p": "Después de conseguir que el dictator retara a Sepsis, Nuño comenzó a reunirse con los líderes de su familia para acordar la usurpación del trono de Castilla; sabía que Marco Gayo no podía derrotar a la archimaga, pero nunca imaginó que pudiera sobrevivir, aunque fuera mediante un Crepúsculo. A pesar de que los decenviros lo consideran una persona cruel, Nuño no se ve así."
+    },
+    {
+     "p": "Tras haber invertido todos los fondos de Salionca en una guerra perdida por controlar el trono de Castilla y asumir que Salionca nunca abandonará su Invierno, Nuño ha llegado a un acuerdo con Aedes Saturni y Duresca. A cambio de los derechos de distribución y una quinta parte de la explotación de las salinas de Salionca, las arcas del Tribunal reconstruirán la alianza de Harra y, después de que Nuño se haga con el cargo de dictator, disolverá Salionca y será nombrado ductor de la nueva Harra. Para la consecución de sus intereses, desde 1217 Nuño ha cancelado todas las asambleas y ha prohibido reunirse a los decenviros con la esperanza de que el Tribunal de 1221, momento en el que se cerrará el acuerdo, llegue sin sobresaltos."
+    },
+    {
+     "caja": "",
+     "p": [
+      "Amigo, álzate que ya es tarde, ¿hemos estado todo el tiempo en vela?, pero él me dijo: «Alzarnos no podemos, sigue la tierra encima de nosotros». ¿Te acuerdas tú de una noche a su sombra cuando los días eran una fiesta? ¡Cuánta alegría derramada entonces sobre nosotros cual lluvia abundante!",
+      "Todo pasó cual si no hubiera sido y el infortunio ahora está presente.13"
+     ]
+    },
+    {
+     "caja": "",
+     "p": [
+      "El cumplimiento de las obligaciones es un penoso deber para toda persona razonable, y el echar de menos el pasado, y no olvidar lo que fue y lo que ya no tiene remedio, es el más firme indicio de la lealtad verdadera.14"
+     ]
+    },
+    {
+     "n": "13 Poema de Ibn Xuhaid escrito en su tumba, de La epístola de los genios (traducción de S. Barberá)."
+    },
+    {
+     "n": "14 Fragmento de El collar de la paloma de Ibn Ḥazm (traducción de Emilio García Gómez)."
+    },
+    {
+     "c": "Decenviro Pyra de Flambeau"
+    },
+    {
+     "p": "La decenviro Pyra es la única esperanza de Salionca. De toda la asamblea del Decenvirato, Pyra es la maga más experimentada y con más iniciativa. Enterada de las maniobras de Nuño, Pyra planea neutralizarle antes de que cierre el trato con los Mercere de Aedes Saturni. Sin embargo, Pyra conoce sus limitaciones: Nuño es un magus anciano con mucha más experiencia que ella y si lo retara a una Guerra de Magi, acabaría muerta en el mejor de los casos. Por este motivo, la maga está dispuesta a pedir ayuda a otra alianza si fuera necesario (la de los personajes sería una buena elección), aunque si no le queda otra opción, tampoco descarta enfrentarse al triunviro sola."
+    },
+    {
+     "c": "Decenviro Rescaldo de Flambeau"
+    },
+    {
+     "p": "El joven Rescaldo es el filius de Birbón, uno de los triunviros que se marchó a Harra y que pereció en la batalla de Alarcos (ver página 94). Rescaldo no está demasiado interesado en la política y pasa las estaciones disfrutando de la magnífica biblioteca de Salionca y mejorando sus Artes, con la esperanza de poder combatir a los almohades algún día. A pesar de su aparente desinterés, Rescaldo apoya a Pyra, pues conoce las consecuencias que el trato que pretende cerrar Nuño puede acarrear. Si Salionca desapareciera, perdería su hogar y, además, ¿quién no querría salvar la alianza más antigua del Tribunal fundada por el mismísimo Flambeau?"
+    },
+    {
+     "n": "Nuño Álvarez de Lara, seguidor de Apromor: su ficha está en el Bestiario."
+    },
+    {
+     "c": "Decenviro Focus de Flambeau, seguidor de Apromor"
+    },
+    {
+     "p": "Focus es el magus más joven de Salionca. Llegó a la alianza en 1195, después de ser expulsado de Harra al negarse a acudir a Alarcos. Aunque Nuño aprobó su admisión, fue Pyra la que se lo llevó a su bando. Junto a Pyra, es el único miembro que daría su vida por Salionca, pero es demasiado inmaduro como para poder hacer sombra al triunviro Nuño."
+    },
+    {
+     "p": "Vida: 1151 - Actualidad Aldonza Ierbitonis de Careluega"
+    },
+    {
+     "p": "Fundadoras:"
+    },
+    {
+     "p": "Osoro de Bonisagus de Burgos"
+    },
+    {
+     "p": "Estación: Primavera"
+    },
+    {
+     "p": "Aura (tipo y poder): Mágica, poder 1 Pactos mundanos (Tribunal de Iberia) 6"
+    },
+    {
+     "p": "Reputaciones:"
+    },
+    {
+     "p": "Studium generale (Europa Mítica) 4"
+    },
+    {
+     "p": "Votos: 2"
+    },
+    {
+     "p": "El studium generale (ver recuadro de la página 55) de Pallantia es la alianza más moderna del reino de Castilla. Sin embargo, a pesar de sus ya setenta años de vida, sigue sin poder abandonar una Primavera que parece amenazar con mudar a un Invierno prematuro."
+    },
+    {
+     "p": "Su fundadora, seguidora de los «modelos educativos» musulmanes y judíos de la Península, eligió una llave rota como símbolo para demostrar que no hace falta descubrir aquello que no está oculto."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Cuando Aldonza ideó el proyecto de su alianza, sabía que era arriesgado, pues pretendía arraigarse en una institución mundana (nada menos que la Iglesia) y crecer conjuntamente con ella. Debido a ello, tardó cuatro años en encontrar a Osoro (un antiguo acólito): la única persona que se atrevió a fundar la alianza con ella en 1151."
+    },
+    {
+     "p": "La creación de Pallantia revitalizó la escuela catedralicia palentina. Aldonza y Osoro consiguieron atraer a grandes maestros de teología y artes liberales a la escuela y, durante casi medio siglo, convirtieron Pallantia en un lugar al que los parentes podían mandar a sus aprendices a recibir la formación formal básica para posteriormente convertirse en magi a cambio de un pago simbólico de vis. Además, Pallantia propició algunos descubrimientos tempranos de niños con el Don y, en el Tribunal ordinario de 1200, la alianza consiguió el título de alianza dedicada a la promoción de la educación hermética de Iberia, por el que recibió una cierta remuneración mágica y mundana para poder llevar a cabo su tarea."
+    },
+    {
+     "caja": "Ideas para relatos: la vuelta de Marco Gayo",
+     "p": [
+      "En la primera parte del Comentarii de Bello Iberico se narra el popular episodio en el que Clodio de Flambeau, compañero de Grimoald, acude al monte Anboto para librar una guerra contra la divinidad que lo habita y conseguir así sus fuentes de vis. En los versos, Clodio se interna en una gruta excavada en la pared oriental del monte, donde encuentra el refugio de una divinidad del mundo antiguo conocida como Mariurrika Kobea. El relato la describe como una joven que siempre está desenredándose el pelo con un peine de oro. En su encuentro, Clodio debe utilizar el viento para descifrar el lenguaje de la divinidad, y sus palabras son tan poderosas que le hacen sangrar los oídos. En la narración, el mensaje prosificado de la deidad es el siguiente:",
+      "Vence a los gigantes mairuak para obligarles a alzar un templo donde pueda descansar; dirime la verdad de la disputa eterna de mis hijos, Mikelatz y Atarrabi, y, por último, libera a mi hija Llargui del dios de las tinieblas Gaueko, pues cada veintiocho días la encierra bajo su manto, y mi progenie está desamparada sin una luz que ilumine sus pasos cuando las ánimas caminan errantes sobre la tierra.",
+      "Tito Octavio cree que este pasaje es cierto y sospecha que Clodio no pudo superar las pruebas, pues el Comentarii de Bello Iberico no vuelve a hablar de ello. Y aunque muchos magi han vuelto al Anboto, nadie ha encontrado la entrada que el libro describe, por lo que se considera un mito.",
+      "En el Tribunal de 1221, el magister equitum de Salionca acude a los personajes jugadores para pedirles ayuda. Evocando el pasaje anterior, les ruega que asciendan al Anboto para ponerse al servicio de la diosa Maddi y así puedan exigirle la vuelta de Marco Gayo. A cambio, Tito Octavio les ofrecerá cualquier cosa: fuentes de vis, recursos mágicos, riquezas, ¡hasta el mismísimo cargo de dictator!",
+      "¿Lograrán superar sus pruebas? Y si las superan, ¿pedirán la vuelta de Marco Gayo o solicitarán otra cosa a cambio? ¿Qué pasaría si las pruebas hubieran sido superadas por otro magus en el pasado? Quizás Maddi les plantee otros retos o se muestre hostil con ellos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-pallantia",
+   "n": "Pallantia y sus vecinas",
+   "pags": "154-160",
+   "pdf": 155,
+   "bloques": [
+    {
+     "caja": "Pallantia, studium generale",
+     "p": [
+      "¡Cuánta es la ceguera de la ignorancia, y cuán peligrosa!15"
+     ]
+    },
+    {
+     "n": "15 Fragmento de Guía de perplejos de Maimónides (traducción de David Gonzalo Maeso)."
+    },
+    {
+     "p": "En 1212, Pallantia consiguió una cuantiosa dotación del monarca Alfonso VIII de Castilla y le fue entregado el título de studium generale. En sus aulas había sido educado Domingo de Guzmán (fundador de la Orden de Predicadores), y cada año acudían a dar clase a Pallantia eminencias de todos los rincones de la Europa Mítica. Sin embargo, los Quaesitores de Duresca empezaron a investigarla, pues la generosa donación de Alfonso VIII les hizo sospechar de Aldonza."
+    },
+    {
+     "p": "El año 1214 fue terrible para Pallantia. Ante las sospechas vertidas por los Quaesitores, el Tribunal votó en pleno para que le retiraran el título de alianza dedicada, le impusieron una multa por sus relaciones mundanas y le prohibieron seguir negociando con la corona. Además, en otoño de ese mismo año falleció Alfonso VIII, el gran protector del studium generale palentino. Como consecuencia, la alianza se sumió en una grave crisis financiera y muchos de los profesores empezaron a marcharse a la escuela catedralicia de Salamanca después de que, en 1218, Alfonso IX de León le otorgara el título de studium generale."
+    },
+    {
+     "p": "A pesar de todo, Aldonza y Osoro siguen trabajando por Pallantia; su objetivo es seguir educando a sus alumnos, a lo que dedican todos sus esfuerzos. Pero la difamación de la que ha sido objeto por parte de los Boinas Rojas ha frenado el flujo de profesores herméticos que acudían anualmente a sus aulas y los magi del Tribunal tampoco quieren arriesgarse a enviar a sus aprendices a una alianza con tan mala fama. Por si fuera poco, casi todos los grandes maestros prefieren acudir a Salamanca, por lo que el studium generale de Palencia está casi abandonado."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "Pallantia se encuentra enclavada en la calle mayor de Palencia, a escasos metros de la catedral visigótica de San Antolín y muy cerca del río Carrión. El edificio tiene doble altura y está organizado en torno a un patio desde el que se puede subir a las aulas donde se imparten las clases. El pórtico que entra en el patio es de piedra, y la fachada del edificio está decorada con doce corderos en un palmeral, adornado con no pocos motivos herméticos."
+    },
+    {
+     "p": "El complejo del studium generale cuenta con una capilla donde los estudiantes pueden acudir a rezar en cualquier momento y dependencias que se pueden alquilar durante todo el año escolar. Los sancta de Aldonza y Osoro se encuentran en las cercanías del río, donde disfrutan de una débil lacuna en la que pueden llevar a cabo sus investigaciones mágicas sin necesidad de verse impedidos por la poderosa aura divina de la ciudad."
+    },
+    {
+     "caja": "La teoría mágica atomista",
+     "p": [
+      "Fatigar las mentes con cuestiones que exceden su capacidad, careciendo hasta de aparatos adecuados, implica una falta de sindéresis y una especie de locura.vii",
+      "Cuando en 1144 Osoro fue nombrado magus, estaba obsesionado con la teoría de los átomos enunciada por Demócrito y reformulada por Epicuro. En sus años de aprendizaje y madurez leyó numerosos tratados árabes acerca de sus principios y, basándose en ellos y en las leyes elementales de Aristóteles, renombró las Formas y Técnicas y las redujo en número. Así, Osoro consiguió reformular las bases de una nueva teoría mágica de acuerdo a los siguientes principios:",
+      "Toda materia está constituida de partículas indivisibles de masa fija; estas partículas pertenecen a cada uno de los cuatro elementos que componen todos los cuerpos y sus atributos, a saber, fuego, aire, agua y tierra. Estos llamados átomos son iguales si pertenecen a una misma especie y, por tanto, no existe diferencia alguna entre ellos.",
+      "Los átomos son increados y por tanto eternos.",
+      "Toda materia nace, se modela y se degrada en función de los procesos atómicos de aglomeración, separación, movimiento y reposo.",
+      "Para que los átomos puedan moverse, unirse (para generar materia) o disociarse (para disgregarla) es necesaria la existencia del vacío.",
+      "Osoro redujo las Formas a cuatro atomi: atomus ignis, atomus terrae, atomus aurae y atomus aquae; y convirtió las Técnicas en los cuatro procesos fundamentales con los que manipular los atomi: unio (unir), discindo (disgregar), moveo (desplazar) y quiesco (detener). Sin embargo, todavía no ha conseguido estabilizar sus descubrimientos; manipular la materia de esta forma le resulta extremadamente costoso en vis, por minúsculo que sea el proceso involucrado, pero puede hacer cosas que están más allá de las capacidades herméticas y sus límites, aunque también lleva implícitos otros nuevos, como la imposibilidad de crear nuevos átomos.",
+      "Por ahora, Osoro solo ha compartido sus hallazgos con Marŷān (de Dār Malīḥaʾ), quien ha señalado la importancia de los mismos. Sin embargo, su nueva teoría conlleva ciertas implicaciones lógicas y teológicas que chocan contra los cimientos del mundo conocido: en primer lugar, considera eterna la materia (de acuerdo a Aristóteles), pues en ningún caso ha conseguido crear atomi, lo que refuta la creación del mundo y, por tanto, que exista un principio; en segundo lugar, si lo existente es eterno e increado, refuta la existencia de la creación y ataca la existencia de Dios. De la misma forma, no puede integrar en su postulado la existencia de los cuatro reinos; ni siquiera interfieren con su nueva teoría, pero en el fondo sabe que no puede despreciarlos. Estas conclusiones lo han obligado a dejar de lado sus estudios y está prácticamente dispuesto a rendirse ante los límites de su intelecto. A pesar de la insistencia de Marŷān, no se atreve a publicar sus resultados, pues refutan la providencia teleológica de Aristóteles y ponen en entredicho las críticas que Maimónides hace a los atomistas en la Guía de perplejos. de Maimónides (traducción de David Gonzalo Maeso). VII Fragmento de Guía de perplejos"
+     ]
+    },
+    {
+     "c": "Sociedad y costumbres"
+    },
+    {
+     "p": "La alianza de Pallantia está perfectamente integrada en la urbe y la sociedad mundana; aunque forma parte de la Orden, depende en última instancia del cabildo de la catedral de San Antolín."
+    },
+    {
+     "p": "Aunque los fundadores siempre han podido conciliar su vida hermética y sus enseñanzas, desde 1214, Aldonza y Osoro se han visto en la necesidad de impartir clases a tiempo completo. Como profesores, son grandes comunicadores (aunque Aldonza tiene que ir disfrazada de hombre en todo momento) y han conseguido suplir la pérdida que han acusado desde que, en 1218, Salamanca se llevara a la mayoría de los profesores en plantilla."
+    },
+    {
+     "p": "Aunque a muchos les extraña, ni Aldonza ni Osoro han tenido aprendices. Todos los niños con el Don que han encontrado se los han entregado a otros maestros, con la esperanza de que alguno de ellos pudiera volver una vez hubiera sido nombrado magus. Sin embargo, hasta el momento nunca ha sucedido tal cosa y Pallantia envejece sin garantías de ser revitalizada."
+    },
+    {
+     "p": "Con respecto a los estudiantes, siempre hacen una celebración al licenciarse, donde familiares y profesores se reúnen en el gran salón de Pallantia y charlan y beben durante todo el día. Sin embargo, por la noche la celebración continúa, para vergüenza de los canónigos que viven en la alianza. Entonces, a la mañana siguiente, Aldonza imprime mediante magia los nombres de los licenciados en el muro oeste que mira al río, y durante las noches sin luna ni estrellas, sus estelas iluminan tenuemente el jardín de la alianza. Para Aldonza y Osoro es un verdadero orgullo contemplarlos."
+    },
+    {
+     "p": "Aunque no existe jerarquía en Pallantia, Aldonza goza del título de decanus de la alianza (como portavoz en los Tribunales) y Osoro el de professor."
+    },
+    {
+     "c": "Las magae de Pallantia"
+    },
+    {
+     "p": "Decanus Aldonza Ierbitonis de Careluega Aldonza es una maga anciana con el Don Silencioso y muy cercana a su Crepúsculo Final. La situación se ha agravado desde hace seis años, ya que para dar clases se ha visto obligada a disfrazarse de hombre con magia. El uso continuado de hechizos de MuIm le está otorgando Informidad, lo que no hace sino empeorar su ya de por sí delicada situación. Aunque Osoro le ha pedido que se retire, Aldonza no está dispuesta a abandonar sus obligaciones simplemente por el hecho de estar expuesta a una segunda fuente de Informidad."
+    },
+    {
+     "p": "Como promotora de Pallantia, lo único que desea es conseguir que sus aulas vuelvan a estar repletas de muchachos. Muchas noches pasea por los jardines de la alianza contemplando la gran lista de nombres que han abandonado Pallantia y se pregunta cómo la Orden puede ser tan necia: «¿es que nadie va a ayudarnos? ¿No hay nadie que valore nuestra labor?»."
+    },
+    {
+     "p": "Aldonza sabe que Osoro se está sacrificando por ella; es un hombre brillante y siente pesar al verlo abandonar sus estudios en pro de la docencia y el marchito sueño de Pallantia. Aldonza es consciente de las cartas que Osoro recibe cada año con ofertas de otras alianzas y, aunque sabe que es un sentimiento egoísta, desea con todas sus fuerzas que Osoro no se marche, pues supondría el final de la alianza."
+    },
+    {
+     "p": "Professor Osoro de Bonisagus de Burgos Osoro es un magus maduro que ha dedicado toda su vida a la investigación de la teoría hermética y que, como Aldonza, posee el Don Silencioso. Muchos en Iberia lo consideran un genio y no se equivocan: Osoro fue el verdadero responsable del pacto con Alfonso, lo que llevó a Pallantia a un efímero Verano y también trajo las multas de los Quaesitores. Sin embargo, Osoro no es ambicioso ni rencoroso, por lo que no cree en la venganza ni tiene ningún interés en demostrar su inocencia, pues no hace falta demostrar lo que cualquiera versado en lógica podría deducir fácilmente."
+    },
+    {
+     "p": "Desde 1218 ha tenido que dejar a un lado sus investigaciones herméticas (ver recuadro de la página 155), en las que estaba trabajando junto con Marŷān al-Bonisagiyya de Dār Malīḥaʾ, ya que la vida docente le ocupa todo su tiempo. Como respuesta, su colega le ha pedido que se marche, y aunque Osoro sabe que Pallantia tiene los días contados, no se ve capaz de abandonar a Aldonza. De esta forma, el que es considerado por muchos eruditos de Iberia como el nuevo Isidoro, pasa sus días con humildad enseñando a los alumnos que llegan cada año a las aulas del studium generale palentino."
+    },
+    {
+     "p": "Aura (tipo y poder): Mágica, poder 5"
+    },
+    {
+     "p": "Reputaciones:"
+    },
+    {
+     "p": "La alianza de Tertia se constituyó oficialmente en el Tribunal del Rin del 843 y, como Secunda, formaba parte del plan hegemónico de los Tremere."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Tertia fue fundada por la hermana hermética de Somnus, pues ambos habían sido adiestrados en Lycaneon por Erebus filius Tremere. Su llegada obedecía al plan maestro de Tremere para dominar la Orden."
+    },
+    {
+     "p": "Con Átropo como rector de Tertia y Somnus como rector de Secunda, la red de influencia de los Tremere se consolidó con fuerza en el borde occidental de la Orden."
+    },
+    {
+     "p": "Átropo entabló buenas relaciones con los Qasī de Arnedo, de quienes obtuvo los permisos de construcción de una impresionante alianza en un suave barranco de Viejo Cameros, cerca de la casa solariega de los Qasī. Durante su vida, la maga violó sistemáticamente el Código en pos de sus intereses, y aunque todos los registros de la alianza fueron eliminados tras la Ruptura, los magi peninsulares llegaron a conocer algunas de sus actuaciones."
+    },
+    {
+     "p": "En el 844, con los Qasī en el apogeo de su poder, Átropo aprovechó los enfrentamientos entre Asturias y al-Ándalus para su beneficio. Así, cuando los ejércitos de Ramiro I lucharon contra las tropas de ʿAbd al-Raḥmān II en Clavijo (para eliminar el impuesto de las cien doncellas), la Tremere intervino en la lucha y concedió la victoria a las fuerzas cristianas a cambio de una cuantiosa recompensa."
+    },
+    {
+     "p": "Un año después, en el 845, consiguió que Ramiro I decretara la quema de todos los hechiceros de su reino, quitándose de en medio a la molesta Tancoystl Ex Miscellanea y provocando una nada modesta migración hermética hacia el sur peninsular."
+    },
+    {
+     "p": "Por último, en el 848, se vio involucrada en la Ruptura y, aunque como les sucedió al resto de lugartenientes de Tremere, Átropo fue anulada, Tertia fue la única alianza Tremere del Tribunal que perduró más allá de ese día."
+    },
+    {
+     "caja": "Ideas para relatos: la teoría mágica atomista",
+     "p": [
+      "Marŷān acude al Tribunal ordinario de 1221 esperando encontrar a Osoro, pero allí no hay ningún representante de Pallantia. Llevada por el entusiasmo, expone los principios de la investigación del maestro del studium generale ante un pequeño foro entre los que se encuentran los magi de los personajes jugadores. Según cuenta, «la nueva teoría mágica acaba con los límites que estableció artificialmente Bonisagus». Quizás estas noticias solo acrecienten la desconfianza que el Tribunal siente hacia Pallantia o despierten la curiosidad de los personajes y los lleve a conocer la situación y realidad de la alianza. Entonces, quizás se decidan a ayudarlos o, por qué no, a denunciarlos ante las autoridades eclesiásticas de Palencia, pues ¿acaso Osoro es un ateo?"
+     ]
+    },
+    {
+     "caja": "Ideas para relatos: las huellas del dragón",
+     "p": [
+      "La fuente de vis más importante de Tertia procedía de las huellas petrificadas de un antiguo dragón. Si se recogían las primeras nieves depositadas en ellas, los magi de Tertia podían extraer una gran cantidad de vis Vim.",
+      "Con la caída de Tertia, las fuentes pasaron a estar en posesión de Salionca, que ha dejado de recolectarlas en los últimos años. Si los personajes jugadores se enterasen, podrían intentar explotarlas. Además, si Salionca acabara desapareciendo, la fuente pasaría a ser de su posesión. Por supuesto, los personajes no tienen por qué conocer el pacto que Aedes Saturni y Duresca han hecho con Salionca, lo que podría llevar a una interesante situación entre la alianza de los personajes y dos de las alianzas más poderosas del Tribunal."
+     ]
+    },
+    {
+     "caja": "Tertia",
+     "p": [
+      "Vida: 843 - 1046",
+      "Fundadora: Átropo de Tremere",
+      "Vergonzosa (Tribunal de Iberia) 3 Deshonrosa (Tremere de Iberia) 2"
+     ]
+    },
+    {
+     "p": "Tras la muerte de Átropo, la nobleza asturiana concedió los derechos de Clavijo a Fata filia Átropo de Tremere, quien se hizo con las riendas de Tertia después de la Ruptura. Fata siguió una política continuista con los Qasī, de forma que, cuando llegaron los Tremere de Tremébriga (Acutus y Tremula Flamma), logró que Musā ibn Musā les vendiera un terreno de sus dominios donde poder construir su alianza. Sin embargo, con la fundación de Tremébriga, Tertia pasó a un segundo plano. Entre sus atribuciones, Tertia tenía el deber de seguir manteniendo sus relaciones con los Qasī, pero cuando el débil hijo de Musā, Lubb, juró obediencia a Ordoño I de Asturias, Tremébriga obligó a Tertia a centrarse en los cristianos asturianos. De esta forma, Fata consiguió hacerse con la fortaleza de Clavijo y todos sus dominios, lo que le reportó grandes beneficios e influencia."
+    },
+    {
+     "p": "Sin embargo, la luz de Tertia se apagó con la Guerra del Cisma, en la que todos sus miembros perecieron a excepción de una jovencísima maga que había superado su Desafío hacía apenas cinco años. La influencia de Tertia fue menguando en la zona hasta que, en 1033, el rey de Pamplona se apoderó de la fortaleza de Clavijo y donó todos sus territorios al monasterio de San Martín de Albelda. De esta forma, Tertia, que había tenido los derechos de explotación sobre caminos, puentes, viñas, prados y molinos, se vio despojada de todas sus riquezas, lo que, junto con las pérdidas de la Guerra del Cisma, la sumió en un cruento Invierno que finalizó cuando Salionca la acusó de haber mantenido relaciones mundanas con el monasterio de San Martín. En el Tribunal ordinario de 1046, Duresca condenó a su jovencísima rector a pagar una cuantiosa multa o a ser expulsada del Tribunal. Así, al no poder afrontar el pago, la última heredera de las Tremere relacionadas con la Ruptura se marchó de Iberia y Tertia quedó abandonada."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "Para los Tremere de la Península, el recuerdo de Tertia siempre ha sido una mácula, por lo que no han hecho ningún esfuerzo por recuperar ni preservar sus salones. Para el resto de magi, Tertia es un sinónimo de vileza, por lo que, aunque está ubicada en una poderosa aura, casi nadie se atrevería a ocupar un lugar con semejante reputación (aunque lo cierto es que facilitaría el asentamiento de cualquier alianza de Primavera que quisiera dar sus primeros pasos en el Tribunal)."
+    },
+    {
+     "p": "Las ruinas de Tertia son difíciles de encontrar, ya que han sido devoradas por la naturaleza, aunque los antiguos muros de los edificios todavía permanecen en pie (no así los techos y suelos de madera). Las riquezas y la biblioteca de la alianza fueron requisadas por Duresca y Salionca; sus fuentes de vis, repartidas. Hoy no queda nada de interés en Tertia para los magi peninsulares."
+    },
+    {
+     "p": "Fundadores:"
+    },
+    {
+     "p": "Aura (tipo y poder): Mágica, poder 5"
+    },
+    {
+     "p": "Reputaciones: Ninguna"
+    },
+    {
+     "p": "Fundada inicialmente como sala capitular de Salionca, Izaro (del euskera, pronunciado isaro) nunca consiguió independizarse de su alianza madre y vivió supeditada a ella hasta su destrucción."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Cuando, a mediados del siglo ix, los magi de Salionca descubrieron las abundantes fuentes de vis en torno al estuario del río Oca (un antiguo lugar de poder de los vates astures), enviaron un destacamento para recoger localmente la vis, lo que requería un complejo método de recolección mediante el uso de magia."
+    },
+    {
+     "p": "Cuando Geralla de Salionca se ofreció voluntaria, se llevó a su aprendiz Vitalis con ella. Sin embargo, encontró numerosos problemas mundanos para asentarse en la zona, hasta que, gracias a sus capacidades diplomáticas, firmó un acuerdo con el nieto del rey de Escocia, Jaun Zuria, por el que si le ayudaba a expulsar a los castellanos de Vizcaya, le entregaría una parcela donde edificar su alianza. Para cerrar el pacto, Geralla participó en la batalla de Arrigorriaga, donde, según cuentan, murieron tantos hombres que todas las piedras del suelo quedaron teñidas de rojo. Tras la victoria, Jaun Zuria fue nombrado señor de Vizcaya y le entregó a Geralla la isla donde fundó Izaro."
+    },
+    {
+     "p": "Izaro nunca tuvo más de dos magi en sus filas; supeditada como estaba al gobierno de Salionca, sus votos eran usados en bloque durante los Tribunales."
+    },
+    {
+     "caja": "Ideas para relatos: las serenas de Izaro",
+     "p": [
+      "Cuando, en 1147, el cruzado Osborne llegó a la isla fortificada de Cimavilla tras haber zarpado desde la ciudad inglesa de Dartmouth rumbo a Damasco, describió el canto de las serenas como «un lamento de dolor que se transforma en risas».viii Y no es de extrañar que las escuchara: el mar Cantábrico está lleno de ellas.",
+      "Desde el intento fracasado de Izaro por gobernar las aguas del Cantábrico, nadie se ha vuelto a internar en los dominios de las sirenas. Aunque en los registros cartográficos de Aedes Saturni hay una zona al norte de Izaro que aparece marcada como posible fuente de vis, ninguna alianza ha creído que merezca la pena reclamarla. La mayoría de los magi considera que son fuentes pobres, aunque lo cierto es que nadie las ha verificado in situ.",
+      "Esta fuente de vis es una buena oportunidad para que los personajes jugadores se adentren en el mar Cantábrico y exploren sus aguas. Seguro que se encuentran con serenas, pero la recompensa merecerá la pena, ¿verdad?",
+      "VIII Tomado de Álvarez Peña, 2001."
+     ]
+    },
+    {
+     "caja": "Izaro",
+     "p": [
+      "Vida: 899 - 982 Geralla de Apromor Vitalis de Apromor"
+     ]
+    },
+    {
+     "p": "tante puerto ballenero que contribuyó a enriquecer aún más a Salionca. En el 941, mientras el resto del Tribunal se convulsionaba con los manuscritos de Duresca, Geralla intentó desvincular Izaro de Salionca. Para ello, aprovechó el periodo de inestabilidad por el que pasaba Salionca (la Comitia Centuriata estaba desierta y apenas hacía un año desde que el expulsado e infame dictator Ruiz Sánchez de Flambeau había sido asesinado) y retó a una Guerra de Magi al único triunviro que quedaba en la alianza. Por desgracia para Izaro, Geralla murió en el enfrentamiento y Vitalis se quedó solo al mando de la alianza."
+    },
+    {
+     "p": "Vitalis tuvo que demostrar su lealtad a Salionca, por lo que le hicieron embarcarse hacia el norte del mar Cantábrico con el objetivo de derrotar a las sirenas que poblaban esas aguas y así conseguir las fuentes de vis que custodiaban. Sin embargo, Vitalis no consiguió cerrar ningún acuerdo; regresó mediante del barco. Sus actos fueron condenados por Salionca y Vitalis fue expulsado de Izaro en el año 982. Por aquel entonces, el autócrata de la alianza ya tenía el conocimiento y los objetos mágicos necesarios para explotar las fuentes de vis del litoral y controlaba todo el comercio mundano que pasaba por su puerto, por lo que Salionca decidió cerrar la alianza y abandonarla."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "Las ruinas de Izaro se alzan sobre una pequeña isla alargada de unos quinientos metros de largo por cerca de ciento cincuenta metros en su parte más ancha. La isla apenas tiene vegetación y está rodeada de farallones, por lo que es complicado llegar a ella en días de mar brava. Izaro se encuentra a un kilómetro y medio desde su punto más cercano a la costa y, en los días soleados, es claramente visible desde tierra firme. En 1220, de Izaro no quedan nada más que ruinas."
+    },
+    {
+     "n": "Las serenas del Cantábrico: su ficha está en el Bestiario."
+    },
+    {
+     "p": "La alianza de Izaro ha sido saqueada en numerosas ocasiones desde que Salionca decidiera abandonarla. Sin embargo, la isla no se despobló de forma inmediata, sino gradualmente. Sus últimos habitantes no se marcharon hasta finales del siglo x, cuando las pocas familias que quedaban (antiguos descendientes de los habitantes de Izaro) fueron masacradas por los vikingr (ver página 286). Desde entonces, algunos magi la han recorrido en busca de algún resto mágico, e incluso ha habido intentos de colonizarla por magi de Primavera, pero Salionca siempre ha conseguido que se marchen de allí, pues no quiere que ninguna alianza ande tan cerca de una de sus fuentes de ingresos."
+    },
+    {
+     "p": "En 1112, los Flambeau de Salionca celebraron unos de los encuentros de la Casa en Izaro, y los aprendices tuvieron que apañárselas para llegar a ella en pleno otoño (de hecho, uno desapareció en la travesía y muchos achacaron su pérdida a las serenas del Cantábrico)."
+    },
+    {
+     "n": "16 Sin embargo, este privilegio finalizó en 1076, año en el que se aprobó el fuero de Sepúlveda, en el que se obligaba a estar vinculado a un área jurisprudencial de rango superior."
+    }
+   ]
+  },
+  {
+   "id": "e-extremadura",
+   "n": "La Extremadura y Nebula",
+   "pags": "160-164",
+   "pdf": 161,
+   "bloques": [
+    {
+     "h": "La Extremadura"
+    },
+    {
+     "p": "La unidad territorial de la Extremadura ocupa la cuenca del Duero del reino de Castilla (en su parte alta y nacimiento) y durante muchos años fue la frontera entre los reinos cristianos y musulmanes de la Península. De hecho, la guerra de fronteras permitió la creación de alianzas no fiscalizadas por los mundanos,16 como Durato. En la Extremadura castellana florecen sistemas concejiles como el de Soria, Sepúlveda, Valladolid, Peñafiel y Tordesillas, entre otros."
+    },
+    {
+     "p": "La Extremadura castellana no ha sido un lugar atractivo para los magi herméticos, pues ha sido tierra de frontera durante años y siempre ha estado expuesta al pillaje y el saqueo. Por eso, solo se encuentra en ella la alianza de Durato, establecida tras la conquista definitiva de los cristianos."
+    },
+    {
+     "h": "Durato"
+    },
+    {
+     "p": "Vida: 1018 - Actualidad Domingo Garcés Trianomae"
+    },
+    {
+     "p": "Fundadores: Maʿbad al-Ŷerbitonī Al-Garīd al-Ŷerbitonī"
+    },
+    {
+     "p": "Estación: Verano"
+    },
+    {
+     "p": "Aura (tipo y poder): Divina, poder 3 Ecuánime (Tribunal de Iberia) 6"
+    },
+    {
+     "p": "Reputaciones:"
+    },
+    {
+     "p": "Pía (Tribunal de Iberia) 3"
+    },
+    {
+     "p": "Votos: 5 Durato se encuentra en las profundidades de las hoces del río Duratón y fue fundada por tres supervivientes de la Guerra del Cisma. Los magi construyeron la alianza unos años después de que el conde de Castilla, Sancho García, conquistara definitivamente Sepúlveda en 1010, y eligieron el lugar aun a sabiendas de que en los alrededores había numerosas ermitas horadadas en la piedra (las cuales se crearon en el siglo vi a raíz de la conversión al cristianismo del rey visigodo Recaredo). En 1220, los eremitorios aún ocupan muchas cuevas del Duratón."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Cuando la Trianomae Ḥafṣa ibn ʿAbbās al-Bonisagiyya de Dār Malīḥaʾ hizo un llamamiento al Tribunal para que no participara en la Guerra del Cisma, el que fuera su aprendiz, Domingo Garcés, y dos de sus miembros más eminentes, los músicos y poetas Maʿbad y Al-Garīd al-Ŷerbitonī, abandonaron la alianza y se marcharon a luchar contra los Diedne de la Península. Los tres viajaron al Tribunal de Stonehenge y estuvieron hasta el final de la guerra junto a Bruto. Después, regresaron a su Tribunal de origen para establecerse en una alianza que llamaron Durato."
+    },
+    {
+     "p": "Los tres magi aprovecharon el movimiento repoblador de la zona propiciado por el monarca leonés, Alfonso V, tras la restauración de importantes enclaves militares como Curiel y Peñafiel. Al ser los primeros magi en ocupar la región, pudieron reclamar las fuentes de vis de los alrededores. Sin embargo, aunque habían elegido una zona herméticamente virgen, todavía no estaba pacificada; las numerosas algaras musulmanas que llegaban hasta sus territorios les obligaron a buscar un emplazamiento más protegido. Así, pocos años antes de que Alfonso VI conquistara Toledo, los tres magi se marcharon al fondo del cañón del río, donde construyeron una impresionante fortaleza mágica totalmente resguardada de miradas indiscretas."
+    },
+    {
+     "p": "Tras la conquista de Toledo y la mejora defensiva de los pasos del sistema central, los magi de Durato comenzaron a vivir épocas sin incursiones musulmanas en sus dominios. Entonces comenzaron a experimentar una cierta bonanza mágica y mundana. Durato se especializó en la cría de ganado lanar e introdujo su lana en los mercados ingleses y flamencos."
+    },
+    {
+     "p": "Durato fue una de las máximas responsables de la unión del Tribunal durante el periodo conocido como «La desintegración del Tribunal de Iberia». Domingo Garcés al-Trianomī, antiguo aprendiz de Ḥafṣa ibn ʿAbbās (primera Praeco de al-Ándalus), alcanzó el título de Tenens Otoño (ver Las Casas de Hermes: Castas, página 13) y actuó como mediador durante todo el proceso de la desintegración y en el decisivo Tribunal de al-Ándalus de 1089, colaborando con los jueces de Duresca y los Praecones de ambos Tribunales. Gracias a Durato, el Tribunal consiguió que, en 1103, al-Ándalus se uniera pacíficamente a Iberia. Como reconocimiento a su labor, Durato fue recompensada con el título de alianza dedicada y desde entonces ha seguido velando por la unidad y estabilidad del Tribunal, siempre en colaboración con otras alianzas o grupos de magi, como Duresca, Dār Malīḥaʾ, las Casas Mercer y los Praecones."
+    },
+    {
+     "p": "Actualmente, Durato se concentra en evitar la amenaza almohade y se ha involucrado en asuntos mundanos hasta tal punto que, de ser otra alianza, ya habría sido expulsada de la Orden. Además de la influencia que ejerce en el norte de África, en 1216, con la ayuda de Dār Malīḥaʾ, consiguió que un grupo de importantes ulemas de Sevilla iniciara su campaña de desprestigio contra los gobernantes almohades, por lo que la maga Nazhūn cree que el final de su dominio en la Península está próximo."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "La impresionante alianza de Durato se encuentra enclavada en las profundidades del cañón del río Duratón, en el interior de un pronunciado meandro. Construida como una fortaleza sin torres, los muros de Durato nacen en el agua y carecen de ventanas. La alianza cuenta además con varios enclaves horadados en las paredes de los cañones para controlar el curso del río, tanto aguas arriba como aguas abajo. Sea lo que sea lo que se acerque por el río, Durato lo sabe cinco diámetros antes de que llegue a sus puertas. Durato también controla un embarcadero en ambas orillas, que utiliza para abastecerse y para permitir que los Boinas Rojas y el resto de visitantes lleguen hasta la alianza."
+    },
+    {
+     "p": "El cuerpo de la fortaleza de Durato es del todo compacto, salvo por un pequeño claustro construido a mediados del siglo xii. Aunque los magi eran conscientes de que estaban debilitando la estructura, decidieron construirlo para tener un espacio donde pasear y poder mirar al cielo. Por lo demás, todo en Durato es práctico hasta el punto de resultar austero: sus sancta, su cámara de concilios, sus amplios salones de lectura, hasta sus magi… la alianza carece de lujos ornamentales y hasta de ventanas. La única distracción que les está permitida es la lectura de los centenares de libros que guardan con celo en sus sótanos abovedados. Una tarea que se ha visto potenciada desde que se alzara un aura divina en la alianza (ver recuadro de la página siguiente), pues los magi prefieren no pasar demasiado tiempo experimentando en sus laboratorios."
+    },
+    {
+     "c": "Sociedad y costumbres"
+    },
+    {
+     "p": "Desde su fundación en 1018, Durato ha funcionado como una democracia. Todos sus miembros se hacen llamar fratres («hermanos» en latín; frater en singular) o sorores («hermanas»; soror en singular), y cuentan con un voto (aunque no tengan sigil) con el que pueden participar en los concilios de la alianza. Todos los miembros de Durato tienen acceso a los mismos recursos, con independencia de su cargo o edad. Sus estatutos no otorgan ningún privilegio a ningún magus o Casa por encima de las demás y, para formar parte de la alianza, hay que renunciar a la propiedad privada y aprender a llevar una vida humilde y libre de pecado (casi todos sus miembros tienen el Defecto Menor de Personalidad Voto); además, sus miembros tienen que jurar entregar sus vidas al Tribunal, por lo que están en la obligación de ayudar a los Trianomae de la Orden (sean o no de la alianza) cuando estos lo requieran. Cualquier miembro que no atienda a estas sencillas normas habiendo jurado los estatutos de la alianza será llevado ante el Tribunal de Iberia por haber cometido un delito menor, lo que suele conllevar la realización de uno o varios trabajos para Durato y la posterior expulsión del Tribunal."
+    },
+    {
+     "p": "Los estatutos de Durato recogen que ninguno de sus miembros puede hacer méritos para ser elegido Praeco y, si a pesar de ello fuera elegido, se ha de retirar de su candidatura siempre que sea posible. Además, por deferencia a sus fundadores, el idioma que se utiliza en Durato es el árabe."
+    },
+    {
+     "p": "Durante toda su vida, Durato ha trabajado hombro con hombro con los Quaesitores del Tribunal y siempre ha preferido a los magi de la alianza rondeña de Dār Malīḥaʾ que a los jueces de Duresca."
+    },
+    {
+     "c": "Los magi de Durato"
+    },
+    {
+     "p": "Soror Nazhūn Ḅint Domingo"
+    },
+    {
+     "c": "al-Trianomiyya"
+    },
+    {
+     "p": "La maga Nazhūn, natural de Granada, fue aprendiza de Domingo Garcés, por lo que se instruyó en los secretos del oficio viendo trabajar a su maestro. Por influencia de este fue nombrada Tenens Primavera tras superar el Desafío de su Casa y actualmente lleva a cabo la difícil tarea de neutralizar la amenaza almohade y frenar el éxodo de Iberia, siempre con ayuda de los miembros de la cámara íbera, con los que se reúne cada diez años. Además, Nazhūn tiene que ocuparse del resto de conflictos que se producen en la geografía ibérica, como evitar que lo que está pasando en Duresca salga a la luz, vigilar los movimientos de la alianza de ʾAlif o lidiar con las constantes violaciones de la alianza andalusí de Chazāʾir, entre otras cosas."
+    },
+    {
+     "p": "Nazhūn siempre viaja con su aprendiz, el aún niño Saʿīd al-Tulaytulī, y con su amicus, el frater ʿUsfūr-al-Šawk al-Biŷornī, que tan útil le resulta para enterarse de todo lo que arrastran los vientos de Iberia. Además, según la naturaleza de sus viajes, también puede estar acompañada de los fratres Muʿāwiya o Vitiza, o de la archimaga Danāʾ."
+    },
+    {
+     "p": "Frater ʿUsfūr-al-Šawk al-Biŷornī El magus Bjornaer ʿUsfūr-al-Šawk (laqab que significa «pajarito al refugio de los espinos») es amicus de la Trianomae Nazhūn y siempre la acompaña en sus viajes y negociaciones (en este último caso nunca en forma humana). Cuando no está viajando por el Tribunal, sus fratres y sorores disfrutan de su melodioso canto, pues son pocos los sonidos que alguna vez quiebran el pesado silencio de Durato."
+    },
+    {
+     "p": "ʿUsfūr-al-Šawk es un magus muy anciano cuya bestia interior es un pequeño estornino. Gracias a sus habilidades, puede surcar el viento y recoger la información que arrastra, por lo que Nazhūn se ha valido más de una vez de sus servicios para ir un paso por delante de los acontecimientos."
+    },
+    {
+     "p": "Frater Vitiza al-Gernikī Vitiza es el único Guernicus de la alianza. Fue educado en Dār Malīḥaʾ y, como su predecesor, enviado a Durato para ayudar a los Trianomae. Vitiza se encarga principalmente de los asuntos legales de la alianza; se podría decir que es su asesor en materia legal. Entre sus otras atribuciones también tiene encomendada la tarea de hacer desaparecer el aura divina que ha engullido a la alianza, aunque apenas tiene tiempo para ello y está pensando en delegar esta responsabilidad. De hecho, el lastre del aura divina lleva décadas incordiando a los habitantes de Durato y es culpable de la prolongación de su ya de por sí largo Verano."
+    },
+    {
+     "p": "Frater Muʿāwiya al-Merkerī Muʿāwiya es el Boina Roja residente de Durato. Natural de al-Gharb, fue educado en Porta Pandere y enviado a la alianza hace apenas siete años. Sin embargo, su juventud no interfiere en su trabajo, del que el resto de fratres y sorores están muy orgullosos. Como miembro de Durato, tiene acceso a todo tipo de objetos encantados, así que, aunque no tiene el Don, no está para nada desamparado."
+    },
+    {
+     "p": "El frater Muʿāwiya ayuda a la Trianomae Nazhūn de muchas formas, ya sea actuando como guía, organizando a los agentes mundanos de Durato, recopilando información de las alianzas que visita, extendiendo rumores o desmintiéndolos, y haciendo cambiar de opinión a los que le escuchan (Muʿāwiya es un gran orador y tiene un talento natural para llevarse las discusiones a su terreno). Además, es un excelente jugador de ajedrez, por lo que en más de una ocasión ha resuelto favorablemente una disputa en el tablero. El único problema que aún no ha podido resolver es el de los agentes Verditius de Ajabeba. Cuando la red de agentes de Durato se cruza en su camino, alguno de sus integrantes suele acabar muerto. Por ese motivo, cuando identifica un agente Verditius, extrema las precauciones."
+    },
+    {
+     "p": "Soror Danāʾ al-Qurtubiyya"
+    },
+    {
+     "c": "al-Ŷerbitoniyya"
+    },
+    {
+     "p": "La soror Danāʾ al-Ŷerbitoniyya es una excelente guerrera. Natural de la ciudad de Córdoba, la archimaga y hoplita Danāʾ se encarga de la defensa de Durato y, en última instancia, del Tribunal. Junto con Muchāhid al-Muwaffaq al-Ŷerbitonī, Danāʾ es la responsable de proteger la alianza de cualquier influencia o ataque externo, por lo que uno u otro deben estar presentes en todo momento. Su reputación es tal, que la simple mención de su nombre es defensa más que suficiente para evitar que cualquier miembro de Durato sea atacado por otro magus del Tribunal. Por supuesto, cuando la soror Nazhūn así lo requiere, Danāʾ se pone a su servicio, lo que suele suavizar bastante las cosas."
+    },
+    {
+     "p": "Frater Muchāhid al-Muwaffaq"
+    },
+    {
+     "c": "al-Ŷerbitonī"
+    },
+    {
+     "p": "El joven Muchāhid fue aprendiz de Danāʾ y, como su parens, es el encargado de proteger a los fratres y sorores de la alianza y a la propia Durato. Aunque todavía es muy joven, cuenta con la protección que le otorga tanto la reputación de Durato como la de su maestra. En cualquier caso, si alguien quisiera atacar la alianza, tendría que esperar que fuera Muchāhid y no Danāʾ quien se encontrara de guardia."
+    },
+    {
+     "caja": "Ideas para relatos: el aura divina de Durato",
+     "p": [
+      "Cuando Maʿbad, Al-Garīd y Domingo Garcés se mudaron al fondo de la hoz del Duratón, existía una nada despreciable aura mágica de poder 5 (a pesar de los numerosos eremitorios de la zona). Sin embargo, en otoño de 1111, el aura cambió; el aura mágica desapareció y en su lugar brotó un aura divina de poder 3. Como consecuencia, algunos de los fratres presentes en Durato experimentaron un Crepúsculo (el por aquel entonces jovencísimo ʿUsfūr-al-Šawk resultó especialmente afectado) y achacaron el cambio a la consagración de la recién construida ermita de Frutos, apenas tres vueltas de meandro más arriba de la alianza, donde en el siglo viii se había producido un milagro.",
+      "Para intentar atenuar el aura divina, los magi de Durato desalojaron a mediados del siglo xii varios eremitorios de las cercanías. Pero el aura divina no resultó afectada. Ahora que el frater Vitizia está al cargo del problema, ha planteado expulsar al abad de la ermita de Frutos y ahuyentar a los monjes que le acompañan, pero ni la soror Nazhūn ni el resto están de acuerdo, por lo que la única alternativa que se le ocurre es mudarse. Sin embargo, por ahora nadie quiere siquiera pensar en ello, por lo que le ha pedido a Muʿāwiya que busque ideas y posibles candidatos entre las alianzas que visita para resolver el problema. A cambio, Durato entregará una fuente de vis y permitirá la copia de varios libros de su alianza a los que resuelvan este problema. ¿Querrán los magi de los personajes jugadores llevar a cabo esta tarea?"
+     ]
+    },
+    {
+     "caja": "Ideas para relatos: el legado de Nebula",
+     "p": [
+      "En busca de un hogar en Gredos",
+      "Los magi de los personajes jugadores están buscando un lugar donde vivir y deciden establecerse en la serranía de Gredos para no tener ningún contacto con los poderes mundanos. Sin embargo, el primer invierno que pasan en la alianza reciben la visita de una extraña mujer, que llega de noche y les solicita cobijo. Aunque parezca una campesina, en realidad es una mujer del lago, del linaje que ayudó a los Diedne durante la Guerra del Cisma. Quizás haya llegado para observar a los magi y recopilar información, o quizás aún recuerde cómo los magi de la Orden destruyeron sus hogares durante la guerra. ¿Qué ha motivado su visita? ¿Qué harán los personajes para averiguarlo?",
+      "La desaparición de los Boinas Rojas",
+      "En el siguiente Tribunal ordinario (por ejemplo, de 1221), el representante de Aedes Saturni narra la desaparición de varios Boinas Rojas que estaban cartografiando la sierra de Gredos. Cualquiera que supere una tirada de Conocimiento del Tribunal de Iberia de 6+ evocará los hechos no censurados de la Guerra del Cisma y recordará cómo toda aquella zona estuvo controlada en su día por los Diedne. A cambio de algún peón de vis o un libro (a discreción del narrador), el Tribunal pedirá voluntarios para que alguien investigue la serranía y encuentre a los desaparecidos. Si los personajes jugadores aceptan, ¿qué podrán encontrar en las montañas?"
+     ]
+    },
+    {
+     "caja": "Nebula",
+     "p": [
+      "Vida: 871 - 1017 Efrddyl de Diedne Gwladus de Diedne",
+      "Aura (tipo y poder): Mágica, poder 7 (Peñalara)"
+     ]
+    },
+    {
+     "h": "La Transierra"
+    },
+    {
+     "p": "La unidad territorial de la Transierra ocupa el sistema central de la Península. En sus montañas se alza el pico más alto de todo el reino, el Almanzor (se dice que en honor al ḥaŷib Muḥammad ibn Abī ʿAmir, al ser el primer hombre que lo coronó), y proliferan numerosas fuentes de vis, la mayoría de ellas reclamadas por la alianza toledana de Iššáh."
+    },
+    {
+     "p": "Tras la conquista de Toledo por Alfonso VI en 1085, la Transierra dejó de ser escenario de luchas entre Córdoba y los reyes cristianos y, en 1220, alberga los importantes sistemas concejiles de Ávila, Alcalá, Madrid y Guadalajara, entre otros. En la actualidad, esta región no cuenta con ninguna alianza viva, aunque en tiempos la montaña estuvo gobernada por los magi de la alianza Diedne de Nebula."
+    },
+    {
+     "p": "Fundadores:"
+    },
+    {
+     "p": "Reputaciones: Ninguna"
+    },
+    {
+     "p": "En 1025, el Tribunal de Iberia aprobó la entrada del Código Periférico «Sobre el legado Diedne», por lo que todos los registros relacionados con dicha Casa fueron destruidos. Por lo tanto, aunque aquí se describan tanto su ubicación como su historia, todo este conocimiento se perdió y, en el caso de que Duresca hubiera guardado una copia de todos sus registros, dicha información estaría reservada a unos pocos magi del Tribunal."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Los magi Efrddyl y Gwladus fueron educados en Duresca, donde vivieron sus primeros años tras superar su Desafío y desde donde partieron en el 845, después de que el monarca de Asturias, Ramiro I, condenara a la pira a todos los hechiceros de su reino. Llamados por el inmenso poder que emanaba del sistema central, la pareja Diedne exploró sus montañas durante varios lustros y, tras haber recorrido sus valles, laderas, picos y lagos, se establecieron en ellas, declarando como edificio principal aquel que erigieron a la sombra de Peñalara, junto a la gran laguna de aguas invernales de la que los magi de Mons Vindius decían que era un nodo de comunicación con otros cuerpos lacustres. Su fundación coincidió en el tiempo con la alianza Diedne de Ipagrum en al-Ándalus, que también fue erigida junto a una de estas lagunas."
+    },
+    {
+     "p": "Efrddyl y Gwladus construyeron otro edificio de Nebula junto a la laguna grande de Gredos, a la sombra del pico que sería llamado Almanzor, y levantaron numerosos círculos de piedras en muchas lagunas de la serranía, que utilizaron para llevar a cabo sus ritos o para señalizar antiguos puntos de poder de los dioses a los que adoraban."
+    },
+    {
+     "p": "Nebula tuvo una escasa participación política a lo largo de su vida. Su nombre solo empezó a conocerse al estallar la Guerra del Cisma, pues ayudó a destruir Tremébriga y participó en los ataques fallidos contra Duresca, Tertia y Salionca. Nebula fue la última alianza Diedne del Tribunal en caer durante la guerra. En los primeros días de invierno de 1017, las fuerzas de la Orden, dirigidas por el héroe y archimagus Bruto de Flambeau, arrasaron todos sus edificios y evaporaron sus lagunas para evitar que ningún otro Diedne pudiera escapar por ellas (ver El Reino del Poder Mágico, página 137)."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "Las ruinas de Nebula están diseminadas por todo el sistema central, casi siempre ubicadas junto a grandes lagunas, aunque en 1220 son difíciles de localizar: lo que quedó tras la Guerra del Cisma fue arrasado tras el decreto de 1025. En el mejor de los casos será posible distinguir algún remanente de piedra, que por su talla o composición pueda denunciar su relación con los Diedne (como Mons Vindius, Nebula se construyó con piedras traídas desde Asturias, Galicia y Gales)."
+    },
+    {
+     "caja": "La trashumancia",
+     "p": [
+      "La unidad regional de Toledo forma parte de la gran organización de terrenos que está empezando a ser custodiada por las recién creadas hermandades o comunidades de pastos interconcejiles (entre los concejos de Escalona y Plasencia; Escalona y Segovia; y Montalbán y Maqueda, por ejemplo).",
+      "Estas hermandades son las encargadas de cobrar los impuestos de tránsito del ganado por los pastos, establecer las cuotas de cabezas de ganado por vecino y cobrar el uso que se le da al terreno por los ganaderos (impuestos conocidos como montaticum y herbaticum). Para poder fiscalizar todos estos pagos, los concejos cuentan con los conocidos caballeros de la sierra y montaneros, que son los encargados de vigilar los pastos para el cobro del paso y regular el tiempo que está el ganado en ellos. Lo normal es que estas dos figuras trabajen únicamente durante los meses estivales, es decir, desde san Juan (24 de junio) hasta san Vicente (29 de septiembre).",
+      "Ideas para relatos: el rebaño robado"
+     ]
+    },
+    {
+     "caja": "",
+     "p": [
+      "La alianza de los personajes jugadores controla la hermandad de los pastos interconcejiles vecinos. En su último consejo, el montanero denuncia la desaparición de un rebaño de más de cien ovejas. Cuando por la mañana dio paso franco a los pastores, les confió el terreno hasta el alba del día siguiente. Sin embargo, cuando volvió por la tarde ya no estaban y solo quedaban los cadáveres de los perros. ¿Qué habrá hecho desaparecer a las ovejas? ¿Podrían los señores de semejante rebaño acusar al concejo (y, por tanto, a la alianza) de haberles robado el ganado?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-toledo",
+   "n": "Toledo",
+   "pags": "164-175",
+   "pdf": 165,
+   "bloques": [
+    {
+     "h": "Toledo"
+    },
+    {
+     "p": "La unidad territorial de Toledo ocupa el curso medio de la cuenca del Tajo y la cuenca del Guadiana en su curso alto. La frontera sur con la provincia de al-Ándalus del Imperio almohade es una zona conflictiva y difusa; los territorios de Toledo limitan con Baeza y Úbeda al sur, engloban a la ciudad de Plasencia al oeste y llegan hasta la ciudad de Moya al este. Casi todos los sistemas concejiles de este vasto territorio se encuentran al norte del mismo: Toledo, Talavera, Escalona, Illescas, Uclés y Cuenca, entre otros, mientras que al sur tan solo se encuentra el de Alcaraz."
+    },
+    {
+     "p": "El hecho de que Toledo fuera una región fronteriza hasta su conquista no impidió que los magi buscaran en sus terrenos el lugar para hacer crecer sus alianzas, pues es bien sabido que en esta zona existen importantes fuentes vis. Actualmente, en la región de Toledo existen dos alianzas vivas con muy poco en común: la erudita Iššáh y la decana y aislada Laminium."
+    },
+    {
+     "c": "La ciudad de Toledo"
+    },
+    {
+     "p": "Toledo fue capital visigótica, capital de la Marca Media durante el emirato y el califato omeya, foco de numerosas revueltas en contra del poder central de Córdoba, epicentro de una gran taifa gobernada por el antiguo clan beréber de los Banū Ḏū-l-Nūn y conquistada finalmente por Alfonso VI de León en 1085."
+    },
+    {
+     "p": "Cuando el monarca cristiano se hizo con la ciudad, Roma consiguió desplazar el rito mozárabe y se restableció la archidiócesis y primacía de Iberia: la iglesia de Toledo se convirtió en el centro cristiano más poderoso de la Península. Los arzobispos de Toledo o «primados de las Hispanias» pasaron a ser la cabeza de la provincia eclesiástica, con varias diócesis a su cargo, múltiples arcedianatos y más de veinte arciprestazgos."
+    },
+    {
+     "p": "En 1220, aunque el rito romano es el oficial, los mozárabes (que siguen hablando árabe) superan en número a los castellanos latinos y estos a los mudéjares (que pueden ser libres o esclavos) y muladíes, que se cuentan en escaso número. Aún menos frecuentes son los musulmanes convertidos al cristianismo y los beréberes, y los árabes son del todo inexistentes. Debido al alto número de mozárabes, la ciudad cuenta con dos alcaldes del rey (asistidos por diez nobles): uno para tratar los asuntos de los cristianos latinos y otro para los mozárabes. Los judíos, por su parte, viven en su aljama (madinat al-yahud), en un número algo superior al de los musulmanes."
+    },
+    {
+     "p": "Por otro lado, en 1220, la actividad comercial de Toledo es tal que no necesita ferias (ver página 58). En sus mercados se pueden encontrar perfumistas, encuadernadores, especieros, alfareros, sastres, calceteros, tundidores, ropavejeros, zapateros, guarnicioneros, esparteros, drogueros, alatares, bruñidores, cambiadores, herreros, tintoreros, velluteros, orebces, carniceros, pescadores, vaineros, ballesteros y armeros, lo que la convierte en un foco de interés para todos los magi de la meseta, que pueden encontrar sin problemas sus raros materiales de laboratorio. Sin embargo, desde su conquista, se ha ido restringiendo el comercio con al-Ándalus. Antes de 1085, los toledanos comerciaban por medio de recuas con Córdoba, Valencia y Murcia, con las que exportaban cuero, ganado, armas, caballos, madera (que llegaba por el Tajo), miel y pieles de conejo, e importaban tejidos y joyas del sur. Sin embargo, al cabo de los años, las restricciones comerciales con el sur de la Península se agravaron. Así, en 1118, se prohibió exportar cueros y caballos a al-Ándalus y, en 1138, Alfonso VII eximió a los toledanos que no comerciaran con al-Ándalus de pagar el diezmo y el portazgo (o portaticum, que es el impuesto por pasar mercancías a la ciudad)."
+    },
+    {
+     "c": "Los pogromos de Toledo"
+    },
+    {
+     "p": "Por desgracia, la ciudad de Toledo ha sido testigo de tres terribles ataques a la población judía perpetrados por el resto de ciudadanos. El primer pogromo se produjo en 1108, tras la derrota de Uclés: el pueblo culpó de ella a los judíos por haber comprado prisioneros cristianos para venderlos como esclavos. El segundo se produjo en 1175 y terminó con el asesinato del rabino de la ciudad. El último aconteció en 1212, cuando los ejércitos europeos cruzados atacaron la aljama, donde los caballeros de la ciudad acudieron al auxilio de sus vecinos sefardíes."
+    },
+    {
+     "caja": "La caída de Toledo (1085)",
+     "p": [
+      "Andaluces, arread vuestras monturas, el quedarse aquí es un error.",
+      "Los vestidos suelen comenzar a deshilacharse por las puntas, y veo que el vestido de la península se ha roto desde el principio por el centro.ix",
+      "La ciudad de Toledo, dividida como estaba entre los musulmanes (partidarios del acercamiento de otras taifas) y cristianos y judíos (partidarios de la alianza con el monarca cristiano, Alfonso VI de León), acabó por entregarse pacíficamente a Alfonso VI en los siguientes términos: los musulmanes podían quedarse en la ciudad con sus bienes y familias, siempre que pagaran a Alfonso VI el mismo tributo que antes pagaban al gobernador musulmán; cualquier toledano podía marcharse con todos sus bienes muebles, con la posibilidad de regresar a la ciudad cuando lo deseara; la mezquita mayor de Toledo seguía siendo para los musulmanes; Alfonso VI se quedaba con el alcázar, la huerta del rey y el tesoro del nieto de Ibn Ḏū-l-Nūn; los mozárabes podían seguir practicando el rito cristiano visigodo; los judíos tenían que pagar treinta dineros anuales a la catedral como recordatorio de la cantidad de dinero por la que Judas vendió a Jesús.",
+      "Como consecuencia, se marcharon casi todos los musulmanes, salvo aquellos que no tenían los suficientes recursos como para irse.",
+      "Cuando, apenas un año después, el pacto se violó (la mezquita pasó a convertirse en catedral y sede del arzobispado de la Península), la iglesia de los mozárabes perdió el estatus de catedral. Desde entonces, los cristianos de Toledo han utilizado la mezquita de once naves como catedral y, en 1220, ya se están expropiando numerosas viviendas de las cercanías de la mezquita y se ha planeado cambiar la ubicación del mercado para la construcción de la catedral, de la que no se pondrá la primera piedra hasta 1226.",
+      "Escrito por ʿAbd Allāh al-ʿAssāl (1094) tras la caída de Toledo (traducción de E. García Gómez, 1987). IX"
+     ]
+    },
+    {
+     "h": "Laminium"
+    },
+    {
+     "p": "Vida: 1012 - Actualidad Modron Ex Miscellanea"
+    },
+    {
+     "p": "Fundadores:"
+    },
+    {
+     "p": "Dwywai Ex Miscellanea"
+    },
+    {
+     "p": "Estación: Invierno"
+    },
+    {
+     "p": "Aura (tipo y poder): Mágica, poder 6 (nivel tres de la regio )"
+    },
+    {
+     "p": "Reputaciones: Ninguna"
+    },
+    {
+     "p": "Votos: 9"
+    },
+    {
+     "p": "Laminium se fundó como consecuencia de la condena pronunciada por el rey de Asturias, Ramiro I, a todos los hechiceros de su reino. Tras la muerte de Tancoystl, los Ex Miscellanea que vivían en Duresca se marcharon y fundaron su propia alianza entre las brumas del humedal de una regio. Aunque los magi se establecieron en el tercer cuarto del siglo ix, no acudieron a ningún Tribunal hasta el 1012, momento en el que se constituyeron."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Laminium fue la primera alianza fundada íntegramente por miembros de la Casa Ex Miscellanea, apartada de los hombres y la Orden. Desde su creación, la alianza no ha tenido representación política alguna en los Tribunales y, durante años, los Boinas Rojas solo la han visitado para comunicarles la celebración de los Tribunales ordinarios. Su participación en la vida hermética de Iberia ha sido tan escasa que en la actualidad hay magi que ni siquiera conocen de su existencia. Laminium siempre ha estado rodeada de cierto misterio y, en toda su historia, sus miembros solo han acudido al Tribunal de 1012, donde votaron a favor de la escisión de al-Ándalus."
+    },
+    {
+     "p": "Hace poco más de diez años, el consejo de la alianza decidió llevar a cabo un ritual para aumentar el poder del aura. Tras su ejecución, el tejido de la regio no experimentó ningún cambio, pero al cabo de un año sus habitantes sufrieron una sacudida mágica que les hizo entrar en Crepúsculo (en algunos casos de forma indefinida) y les arrojó, junto con los edificios de la alianza, al último nivel de la regio (ver su descripción más abajo). Los magi que no perdieron la cordura en el proceso descubrieron que dicho nivel tenía un aura de 9 y estaba aparentemente deshabitado, por lo que lo celebraron por todo lo alto. Sin embargo, en 1214, el nivel sufrió lo que los ancianos de la alianza denominan una pulsación y uno de los magi y su sanctum desaparecieron sin dejar rastro. La cosa empeoró cuatro años después, cuando en una segunda pulsación apareció una enorme sierpe de niebla y los magi tuvieron que huir del último nivel de la regio para salvar sus vidas."
+    },
+    {
+     "p": "Los ancianos llevan intentado regresar al último nivel desde 1218, ya que es donde se encuentra la alianza, pero como no cuentan con ningún guía, no pueden acceder al mismo. Además, aunque su pretensión era quedarse en el nivel inmediatamente inferior, resultó ser extremadamente peligroso, por lo que los magi se vieron obligados a malvivir en las ruinas que quedaron tras la catástrofe, en el nivel tres de la regio. Los ancianos esperan que en 1222 (cuando debería producirse la siguiente pulsación) desaparezca la sierpe y se abra una puerta al último nivel de la regio, para lo que no han dejado de rezar y sacrificar animales a sus antiguos dioses."
+    },
+    {
+     "p": "Pero estas no son todas las desgracias de Laminium, pues, desde hace pocos años, la alianza de Iššáh ha comenzado a robarles las fuentes de vis que los ancianos dejaron de recolectar tras la catástrofe."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "Laminium se encuentra en el impresionante humedal de la confluencia de los ríos Guadiana y su afluente, el Cigüela. Construida en el último nivel de una poderosa regio mágica, Laminium tiene edificios dispersos entre el agua y las islas que salpican el humedal."
+    },
+    {
+     "p": "Laminium no cuenta con edificios de uso común; sus miembros siempre han celebrado sus concilios en la explanada de la isla central de la regio, donde levantaron un menhir tallado con los nombres de sus dioses celtas. Del mismo modo, todos sus avances, sus textos de laboratorio y sus libros herméticos, los fueron tallando en rocas que trajeron para tal fin, por lo que, en sus casi cuatro siglos de existencia, la isla central se ha convertido en un bosque pétreo repleto de sabiduría."
+    },
+    {
+     "p": "La regio de Laminium La regio donde se encuentra Laminium tiene cinco niveles, a los cuales solo se puede acceder si se cuenta con un guía. El nivel mundano llega hasta la vega del río y es la puerta de acceso al siguiente nivel, donde existe un aura de poder 3. El tercer nivel tiene un aura de poder 6 y es donde se encuentran las ruinas de la antigua Laminium, ahora habitadas por los magi, que no son más que un reflejo de los edificios que existían antes de la catástrofe mágica. El cuarto nivel era el último antes de la catástrofe, y los fundadores lo evitaban por considerarlo muy peligroso debido a los seres que lo pueblan. En él se reflejan los dobles brumosos (edificios, criaturas y plantas) del último nivel de la regio, que en ocasiones poseen una cierta corporeidad. El quinto y último nivel apareció tras la catástrofe y cuenta con un aura de poder 9. Es aquí donde, tocados por una densa niebla, se encuentran los edificios de Laminium. Cada cuatro años, este nivel sufre una pulsación que hace desaparecer o aparecer algo en sus confines."
+    },
+    {
+     "c": "Sociedad y costumbres"
+    },
+    {
+     "p": "Laminium siempre ha sido una gerontocracia, por lo que los miembros más ancianos son los que gobiernan la alianza. El consejo de ancianos se reúne cada equinoccio y solsticio en la explanada de la isla central, en el bosque de menhires, para discutir los asuntos de la alianza. Los concilios se inician cuando uno de los ancianos enciende un fuego en la isla y duran todo un día y toda una noche, concluyendo con la inhalación del humo que desprenden ciertas raíces del lugar al ser quemadas. Tras esto se comunican las decisiones tomadas a los jóvenes, que no tienen capacidad de réplica: la resolución de los ancianos es inapelable. Sin embargo, el consejo de ancianos quedó ocupado por magi dementes tras la catástrofe, por lo que la alianza está gobernada por sus desvaríos."
+    },
+    {
+     "p": "Cualquier magus puede ingresar en Laminium. El consejo de ancianos solo pide a cambio que consiga una nueva fuente de vis y jure plasmar todo el conocimiento adquirido (al inventar un nuevo hechizo, encantar un objeto o escribir un libro) en un menhir que disponga del espacio suficiente como para albergarlo por completo (cuando los menhires se acaban, los ancianos hacen traer una nueva piedra a la isla para tallarla, a veces desde lejanas canteras). Estos son los dos únicos requisitos para ingresar en la alianza, y han permanecido invariables desde el principio de los tiempos."
+    },
+    {
+     "p": "Cuando un miembro de Laminium cumple los ochenta años desde su Desafío, pasa a formar parte del consejo de ancianos. Si ya tiene esa edad al ingresar en la alianza, es admitido en el mismo de forma inmediata."
+    },
+    {
+     "c": "Los magi de Laminium"
+    },
+    {
+     "c": "El consejo de ancianos"
+    },
+    {
+     "p": "El miembro más decano de Laminium es Anas Bjornaer, un magus de más de cien años cuya bestia interior es un pato colorado. Hasta la catástrofe, Anas migraba todos los inviernos al norte de África, pero desde que se viera arrojado al Crepúsculo no ha abandonado la alianza ni su forma de pato y está claramente trastornado. Anas habita las ruinas del nivel tres de la regio y va de un lado para otro vigilando a los miembros de la alianza, diciéndoles qué tienen que hacer y cómo. Anas ya no estudia, simplemente se pasa los días amonestando con su voz aguda a sus sodales."
+    },
+    {
+     "p": "El siguiente magus de más edad es Pedro Ruiz de Tytalus, un hombre ambicioso que llegó a Laminium huyendo de los almohades de al-Ándalus con la idea de revitalizar la alianza y hacerse con su control. Con poco acierto, convenció a los ancianos para mejorar el aura con uno de sus hechizos, lo que acabó desestabilizando la regio y causando la catástrofe de la que tampoco salió indemne. Cuando regresó del Crepúsculo, Pedro no sabía lanzar hechizos y su personalidad había quedado trastornada. Desde aquel momento, se pasa el día al sol y duerme al abrigo de las cañas, en el río. Solo habla si se le pregunta, aunque en dichas ocasiones parece mostrarse lúcido e incluso razonable."
+    },
+    {
+     "p": "La siguiente maga en edad es Sol Ex Miscellanea. Sol es una saḥira y era la encargada de traer las nuevas piedras para el bosque de menhires. Ella las tallaba y también se ocupaba de preservar sus escrituras. Desde la catástrofe, su Crepúsculo la dejó fuera de sí. Ahora, Sol tiene que ser asistida por los habitantes de la alianza, ya que no puede comer ni andar sola. Sol únicamente habla cuando se convoca el concilio, al que, como el resto de ancianos, acude sin demora."
+    },
+    {
+     "p": "Muŷāhid Ex Miscellanea es el último anciano de Laminium y, como sus compañeros, también resultó gravemente afectado durante el Crepúsculo que sufrió durante la catástrofe. A primera vista, no parece haber perdido facultades, sigue trabajando en su ruinoso laboratorio, no desatiende sus quehaceres (como encender la fogata en la isla central que marca el inicio del consejo de ancianos) y sigue escribiendo sus investigaciones en los menhires. Sin embargo, algo en su percepción se ha trastocado: Muŷāhid reverencia a Anas su forma de pato hasta el punto de postrarse cuando Anas le dirige la palabra."
+    },
+    {
+     "caja": "Nu um Ex Miscellanea",
+     "p": [
+      "Características: Int +3, Per -2, Pre +2, Com +1, Fue +1, Vit +2, Des +1, Rap +1",
+      "Tamaño: 0 Edad: 37 (37)",
+      "Decrepitud: 0 (0) Puntuación de Informidad: 2 (11) Puntuación de Confianza: 1 (3) Impronta: Cuando utiliza su magia, las facciones de Nuʿum se endurecen.",
+      "Virtudes y Defectos: Maga Hermética; El Don; Sabiduría de los Humedales, Siḥr*; Características Mejoradas x2, Clarividencia, Curación Rápida, Dura, Focus Mágico Menor (yinn)*, Inofensiva para los Animales, Maña con Regatear; Deficiencia en Intellego, Propensa al Crepúsculo*, Protegida (Buayna); Compañero Animal (Babieca), Disconformidad de Género, Magia Extraña, Propensa al Mareo * Virtudes y Defectos gratuitas por la tradición saḥir de la Casa Ex Miscellanea.",
+      "Rasgos de Personalidad: Valerosa +3, Honorable +2, Soñadora +1",
+      "Reputaciones: Ninguna. Combate:",
+      "Esquivar: Ini -1, Ataq n/a, Def +4, Daño n/a Espada larga y adarga: Ini +1, Ataq +11, Def +11, Daño +7",
+      "Aguante: +9 Niveles de Fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por Heridas: -1 (1-5), -3 (6-10), -5 (11-15), Incapacitada (16-20), Muerta (21+)",
+      "Habilidades: Ajedrez 1 (aventurero), Árabe 5 (poesía), Artes Liberales 1 (astronomía), Atención 1 (alerta), Atletismo 2 (trepar), Castellano 4 (recitar), Cazar 1 (seguir rastros), Clarividencia 1 (espíritus), Conocimiento del Humedal de Laminium 2 (lugares de caza), Conocimiento del Reino de Castilla 2 (caminos), Conocimiento Mágico 1 (inferir el Poder de los yinn), Latín 3 (uso hermético), Liderazgo 1 (yinn), Manejo de Animales 2 (caballos), Montar 1 (en la naturaleza), Nadar 2 (ríos), Parma Magica 3 (Ignem), Pelea 2 (esquivar), Penetración 2 (Vim), Regatear 5+2 (yinn), Sigilo 1 (esconderse), Siḥr 7 (negociar), Supervivencia 1 (recursos), Teoría Mágica 3 (inventar hechizos), Un Arma 5 (espada larga) Artes: Cr 5, In 0, Mu 5, Pe 3, Re 10; An 5, Aq 3, Au 0, Co 5, He 0, Ig 2, Im 7, Me 0, Te 0, Vi 10 Cicatrices del Crepúsculo: Por las noches, las pupilas de Nuʿum reflejan la luz como las de un gato.",
+      "Equipo: Espada larga, adarga, armadura parcial de escamas de metal, cuchillo, una copia bastante manida del Cantar de mio Cid. Ritual de longevidad (total de laboratorio 22, +5 al bono contra el envejecimiento).",
+      "Carga: 2 (3)",
+      "Hechizos conocidos",
+      "El Verdadero Descanso de la Bestia Herida (CrAn 20/+12) Jubón de Seda Impenetrable (MuAn 15/+12)",
+      "La Agonía de la Bestia (PeAn 15/+10)",
+      "Círculo de Protección Contra las Bestias (ReAn 5/+17)",
+      "Apaciguar la Bestia Enfurecida (ReAn 10/+17)",
+      "El Consuelo del Viajero Empapado (PeAq 5/+8)",
+      "Aura de Líder (MuIm 10/+14)",
+      "Baile de Máscaras (MuIm 15/+14)",
+      "Disfraz Ilusorio (MuIm 20/+14)",
+      "Manto de Invisibilidad (PeIm 20/+12)",
+      "El Reflejo del Hechicero (ReIm 10/+19)",
+      "La Ira de Suleimán sobre el Yinnī Traidor (PeVi 25/+18; ver página 299)",
+      "Círculo de Protección Contra Yinn (ReVi 30/+32)*",
+      "* Nuevos hechizos Círculo de protección contra yinn",
+      "ReVi Gen A: Toque, D: Anillo, O: Círculo Todas las criaturas con Poder mágico igual o menor que el nivel del hechizo son incapaces de entrar en el círculo o herir a los que se encuentran en su interior. Si se lanza el hechizo de nuevo, el anillo de más poder disipa al de menor poder, sin tener en cuenta el orden de lanzamiento.",
+      "Por la noche, desde ciertos ángulos, el anillo se proyecta hacia arriba hasta crear una cúpula de tonos plateados.",
+      "(Base general)",
+      "Apariencia: Nuʿum es una joven de ascendencia árabe de belleza andrógina. Su piel es morena, casi como el azabache, sus ojos oscuros (con unas pestañas larguísimas), sus facciones angulosas y atractivas, y su voz posee el dulce timbre de las contraltos. Aunque tiene una hermosa cabellera negra, siempre lleva el pelo corto, al estilo de los nobles castellanos, lo que, junto con su complexión, su armadura y sus armas, le otorgan la apariencia de un apuesto joven. De hecho, es una imagen con la que se siente cómoda, pues aborrece las prendas que otros podrían llamar «femeninas»."
+     ]
+    },
+    {
+     "c": "Los jóvenes de Laminium"
+    },
+    {
+     "p": "Los jóvenes de Laminium viven en las ruinas de la alianza del nivel tres de la regio. Sin apenas recursos y liderados por unos ancianos seducidos por el Crepúsculo, buscan la manera de subsistir, cada uno a su manera."
+    },
+    {
+     "p": "Nuʿum Ex Miscellanea es la mayor de los jóvenes, una antigua aprendiza de Sol. Nuʿum no estaba en la regio durante la catástrofe, se encontraba en Medina, escuchando cantar a un juglar las gestas de mio Cid, adonde había acudido a lomos de su corcel Babieca. A Nuʿum le encantan las historias de caballería, de hecho, ella misma viste como un caballero y en las noches de verano suele cantar las hazañas del Cid al resto de los habitantes de la alianza."
+    },
+    {
+     "p": "Desde la catástrofe, Nuʿum está al cargo de su hermana hermética, Buayna, a quien cuida y provee de todas las atenciones posibles. Esta responsabilidad es en parte la causante de que Nuʿum no pueda dedicarle tanto tiempo a la alianza como quisiera. Además, la catástrofe cortó de raíz las negociaciones que estaba llevando a cabo con uno de los yinn que moran en el humedal de la alianza. Después del suceso, no ha podido volver a invocar al espíritu mágico y está empezando a sospechar que haya podido ser afectado de alguna forma por las pulsaciones de la regio o, aún peor, que se haya marchado. En cualquier caso, sabe de la existencia de otros yinn de menos poder con los que puede contar para realizar otras tareas menores."
+    },
+    {
+     "p": "En la actualidad, Nuʿum no se plantea abandonar la alianza precisamente por su hermana, a pesar de la precariedad en la que vive. De hecho, hace dos años realizó su ritual de longevidad, que sabe que no aguantará bien el paso del tiempo, y se vio obligada a destilarlo entre las ruinas de los edificios de la alianza, en un laboratorio improvisado. Por el momento no es algo que le preocupe, pero tarde o temprano, si no consigue revitalizar Laminium, se verá obligada a marcharse y llevarse a Buayna con ella. Al fin y al cabo, fue la única que salió indemne de la catástrofe, por lo que la responsabilidad de sacar a flote la alianza recae sobre sus hombros."
+    },
+    {
+     "p": "La hermana hermética de Nuʿum, Buayna Ex Miscellanea, no tuvo tanta suerte. La catástrofe destrozó su mente, como ocurrió a los ancianos, y desde entonces no ha dejado de repetir lo que estaba haciendo aquella noche: se pasa los días destilando un brebaje en las ruinas del que fuera su laboratorio."
+    },
+    {
+     "p": "El resto de jóvenes, Ibn Muŷāhid Ex Miscellanea, Yulyān ibn Muŷāhid Ex Miscellanea y Clypeata Bjornaer, no resultaron afectados por la catástrofe más que superficialmente y, aunque tienen sus peculiaridades, viven su día a día entre las ruinas que les legaron sus ancianos, acondicionando una alianza que, con el tiempo, podrían devolver a la Primavera. Sin embargo, al no conocer prácticamente nada de sus recursos (pues son cosas de los ancianos), no recogen más que la vis de la que tienen conocimiento, que es la que está en el interior de la regio."
+    },
+    {
+     "p": "Vida: 1025 - Actualidad ʿĀtika al-Bonisagiyya"
+    },
+    {
+     "p": "Fundadores:"
+    },
+    {
+     "p": "Salāmān al-Ŷerbitonī"
+    },
+    {
+     "p": "Estación: Verano"
+    },
+    {
+     "p": "Aura (tipo y poder): Mágica, poder 4 Biblioteca (Tribunal de Iberia) 6"
+    },
+    {
+     "p": "Reputaciones:"
+    },
+    {
+     "p": "Taller amanuense (local) 3"
+    },
+    {
+     "p": "Votos: 8 Iššáh (del árabe andalusí, «escaque») nació tras la destrucción del califato y germinó con la desintegración de Iberia junto con el resto de alianzas que formaron parte durante el siglo xi del Tribunal de al-Ándalus."
+    },
+    {
+     "caja": "Ideas para relatos: Laminium",
+     "p": [
+      "Las abundantes fuentes de vis de Laminium llevan abandonadas más de diez años, por lo que Iššáh comenzó a recolectarlas cuando supo que nadie las estaba explotando. Los ancianos parecen haberse olvidado de ellas y los jóvenes no saben de su existencia.",
+      "Aunque en 1214 un Boina Roja les trajo un comunicado anunciando que si no explotaban las fuentes de vis de Ruidera alguien podría reclamarlas, Anas lo despachó a picotazos y, furibundo, echó la carta al agua.",
+      "Los Boinas Rojas conocen la situación de Laminium, por lo que podrían convencer a los personajes jugadores para que les ayuden o, por el contrario, para que les quiten y compartan con la Casa Mercer las fuentes de vis que les quedan. En el primer caso, los personajes jugadores tendrán que visitar la alianza para desentrañar parte de sus misterios y averiguar cómo entrar en el último nivel de la regio para acabar con la sierpe de niebla. En el segundo, tendrán que conseguir la ubicación de sus fuentes de vis (para lo que seguramente tengan que negociar con los Mercere) y quizás asociarse con Iššáh para arrebatárselas.",
+      "Por otra parte, Laminium es una buena candidata para haber servido de refugio de algún Diedne durante la Guerra del Cisma. Al ser una alianza aislada, podría haber acogido a alguno de sus aprendices y haber terminado su educación como un Ex Miscellanea. No sería mala idea que de aquí pudiera surgir algún personaje con la Virtud Mayor Magia Diedne, aunque como siempre, la última palabra la tiene el narrador. como a un dios. Ha levantado altares en su nombre y venera"
+     ]
+    },
+    {
+     "caja": "Iššáh",
+     "p": [
+      "Debe prohibirse jugar al ajedrez, a las tablas reales, a las damas y a las flechas, por ser juegos de azar, que son pecado y distraen del cumplimiento de los deberes religiosos.17"
+     ]
+    },
+    {
+     "n": "17 Fragmento de El tratado de ibn ʿAbdūn (traducción de Emilio García Gómez y E. Levi-Provençal)."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Cuando los alfaquíes de Córdoba condenaron al líder de la alianza de al-Zahrāʾ y antiguo Praeco, ʿAbbās ibn Munḏīr al-Bonisagī, ʿĀtika y Salāmān abandonaron la alianza y buscaron refugio en Fafḥṣ al-Luŷŷ, donde, al contrario que sus habitantes, votaron a favor de la escisión del Tribunal. Como el resto de sus compañeros había decidido marcharse a la guerra, los dos magi abandonaron Fafḥṣ al-Luŷŷ para fundar una alianza en la ciudad de Toledo, bajo la égida de al-Ándalus."
+    },
+    {
+     "p": "En aquellos tiempos llamaron a su alianza al-Dhahabī (del árabe, «la dorada»), pues querían evocar con su nombre el profundo significado de un antiguo proverbio árabe que decía: «si el habla es plata, el silencio es oro».18 La Bonisagus y el Jerbiton vivieron el esplendor de Toledo con la llegada de los Banū Ḏū-l-Nūn: la ciudad reverberó de cultura, sus calles se llenaron de música y sus patios de fuentes y jardines. ʿĀtika y Salāmān también exploraron los enormes subterráneos de la ciudad, donde encontraron restos de sus antiguos ocupantes, a todas luces hechiceros del culto de Mercurio. De su interior recuperaron grandes riquezas que guardaron en las arcas de su alianza (ver recuadro)."
+    },
+    {
+     "p": "Al-Dhahabī disfrutó de la protección y el mecenazgo de Ṣāʿid al-Andalusī y, si los registros no mienten, contó entre sus filas con el astrólogo Ibn al-Jayyāṭ (el cual permaneció allí hasta su muerte) y los matemáticos Abū-l-Ḥasan ʿAlī al-Riŷal y Azarquiel, quien estuvo desde 1068 hasta la conquista de Toledo de 1085, momento en el que regresó a Sevilla, su ciudad natal."
+    },
+    {
+     "p": "Con el avance del rey de León, la alianza de ʿĀtika y Salāmān apoyó a los musulmanes para impedir que Alfonso VI entrara a Toledo. Sin embargo, como los cristianos, judíos y musulmanes no se pusieron de acuerdo al respecto, estallaron las revueltas en la ciudad y comenzaron los saqueos. Entonces, la taifa de Toledo perdió Córdoba y Valencia, y el emir de Badajoz, al que los toledanos habían pedido auxilio para ayudarles a resolver la situación, se limitó a llenarse los bolsillos con el oro de la ciudad y se marchó. Finalmente, el nieto de Ibn Ḏū-l-Nūn entregó la ciudad a Alfonso VI, y la élite cultural de Toledo la abandonó. Así también lo hicieron casi todos los magi de al-Dhahabī, salvo su rector, el judío y doctor Ben Zômá al-Bonisagī, y otros pocos magi judíos y mozárabes."
+    },
+    {
+     "p": "Cuando Ben Zômá se unió a la Orden perfecta en 1127, la dirección de al-Dhahabī recayó en el resto de sus miembros, que decidieron renombrar la alianza como Iššáh, pues todos eran grandes aficionados al ajedrez. La nueva etapa de la alianza coincidió casi en el tiempo y el espacio con el movimiento cultural que iba a transformar la Europa Mítica: la escuela de traductores de Toledo. Sitt Nasim se sumó a la iniciativa y, desde Iššáh, consiguió que la alianza se beneficiara de la llegada de eruditos de todo el mundo, haciendo de Toledo la capital europea de la cultura. La recién bautizada alianza comenzó una labor de traducción de las obras herméticas y mundanas que hasta el momento estaban escritas en árabe, y puso en marcha un mercado del que todavía hoy disfrutan muchos de los magi de Iberia, y es que el catálogo de Iššáh tiene una gran variedad de libros, tanto herméticos como mundanos."
+    },
+    {
+     "p": "El prestigio de la alianza creció aún más cuando en el Tribunal ordinario de 1151 se unieron a Iššáh dos magi de la destruida alianza de ʿÔlām wā-ʿed: el antiguo rosh yeshiva de Lucena, Meʾir ibn Yosef, y el gran crítico de la mishneh torá de Maimónides, Abraham ben David."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "La alianza de Iššáh se encuentra intramuros en la ciudad de Toledo. Cercana a la puerta de Alcántara, utiliza la fachada de un taller amanuense para relacionarse con la sociedad mundana. Gracias a que Iššáh tiene una actividad política muy baja, la alianza ha podido vivir sin llamar atenciones no deseadas. Sin embargo, la «privilegiada» situación que eligieron ʿĀtika y Salāmān hoy no es del todo conveniente para sus actuales ocupantes, que echan en falta un aura más poderosa de la que poder nutrirse en sus investigaciones herméticas, y es que Iššáh está arropada por una débil aura mágica de poder 4 que emana del antiguo santuario mercuriano sobre el que se levanta la alianza. Para empeorar las cosas, durante la Natividad y el Domingo de Ramos el aura divina de Toledo engulle la débil aura de Iššáh y anula todas sus defensas mágicas."
+    },
+    {
+     "caja": "Ideas para relatos: las riquezas de Toledo",
+     "p": [
+      "Cuando ʿĀtika y Salāmān se adentraron en los palacios mercurianos de Toledo, encontraron todo tipo de riquezas heredadas de los reyes visigodos. Aunque la actual Iššáh nunca ha desmentido ni confirmado su existencia, el Buscador de Aedes Saturni, Filemón de Bonisagus, les ha pedido que compartan con el Tribunal sus tesoros o las posibles investigaciones que hayan hecho de los mismos. A continuación sugerimos algunas ideas de lo que podrían guardar las arcas de Iššáh.",
+      "La mesa de Salomón: tallada a partir de una única piedra esmeralda, la mesa fue un regalo de los yinn al monarca hebreo, aunque en la actualidad una de las patas es de oro. Según se cree, la mesa lleva escrito el jeroglífico que contiene el nombre secreto de Dios (el Shem Hameforash o Shemaforash de la cábala).",
+      "El espejo del mundo: se trata de un espejo en el que, si alguien se mira, contempla todo el mundo ante sus ojos. Está manufacturado a partir de arcilla seca, en una mezcla de piedras y drogas. Sus bordes y mango están grabados con letras griegas.",
+      "Las coronas de los reyes: dicen que entre los tesoros había veinticinco coronas de reyes cuyos poderes son desconocidos.",
+      "Los libros de la Ley: el tesoro cuenta con ejemplares de la Torá, el evangelio de los Salmos y los libros de Abraham y Moisés.",
+      "Libros de alquimia: donde se describen los misterios alquímicos de los antiguos, por los que los riadiines pagarían cualquier cosa."
+     ]
+    },
+    {
+     "n": "18 Proverbio árabe (traducción de Ahmed-Salem Ould Mohamed Baba)."
+    },
+    {
+     "p": "El pequeño taller que sirve de fachada a Iššáh está situado en una calle estrecha. Una vez se cruzan las primeras dependencias mundanas, la alianza se abre y se organiza en torno a un espectacular y luminoso patio interior cultivado con todo tipo de plantas ornamentales (aunque sin árboles que puedan tapar la luz tan necesaria para los amanuenses). En el mismo, las grandes ventanas del gran scriptorium de Iššáh están orientadas al sur."
+    },
+    {
+     "caja": "X La escuela de traductores",
+     "p": [
+      "No deben venderse a judíos ni cristianos libros de ciencia, salvo los que traten de su ley, porque luego traducen los libros científicos y se los atribuyen a los suyos y a sus obispos, siendo así que se trata de obras de musulmanes.xi",
+      "La caída de Toledo en 1085 otorgó a Castilla el tesoro de la biblioteca real de la dinastía de los Banū Ḏū-l-Nūn, la única de toda la Península dedicada en su totalidad a las ciencias de los antiguos. Con semejantes archivos, el monje cluniacense (nombrado arzobispo de Toledo en el siglo xii), Raimundo de Sauvetat, comenzó lo que sería la reforma cultural que introduciría lo que podría considerarse el renacimiento del siglo xii.",
+      "Raimundo congregó y dirigió un grupo de traductores a los que alojó en unas dependencias del palacio episcopal que había mandado construir para tal fin. Después de las traducciones realizadas en Zaragoza, Tarazona y Tudela durante la primera mitad del siglo xii (y durante el siglo xi en Ripoll, ver página 205), Toledo recogió el testigo y produjo el mayor número de traducciones de libros de filosofía, matemáticas y conocimiento clásico que habían llegado a la Península después de haber sido copiados en Bagdad. En Toledo se dieron cita un gran número de eruditos que trabajaban en dos fases: primero traducían del árabe al romance (generalmente un judío o mozárabe leía el texto y lo traducía oralmente) y después otro traductor trasladaba el texto al latín culto o, a partir de un momento dado en la historia de la escuela, directamente al castellano. Pero no solo había traducciones, los sabios que llegaron a Toledo también dejaron en ocasiones obras escritas por ellos mismos, casi siempre de una gran calidad.",
+      "Desde su comienzo, a mediados del siglo xii, hasta su final, a principios del siglo xiii, la vida de la escuela de traductores vivió dos etapas diferenciadas.",
+      "La primera etapa (segunda mitad del siglo xii)",
+      "Propiciada y potenciada por el cabildo catedralicio, con los siguientes traductores como principales protagonistas:",
+      "Gerardo de Cremona. Natural de Lombardía, estudió filosofía en Italia y durante esos años se interesó por las obras de Ptolomeo. Buscando sus escritos en árabe llegó hasta Toledo, donde aprendió el idioma y tradujo más de setenta obras, como el Almagesto de Ptolomeo, el Canon de Avicena, la Enciclopedia médica de Al-Rāzī, la Cirugía de Abulcasis, las obras de geometría esférica del sevillano Abū Muḥammad Ŷābir ben Aflaḥ, la Cosmología y Analíticos de Aristóteles, De elementa de Euclides y el Arte médica de Galeno. Durante su estancia en Toledo también dio clases de astrología.",
+      "Dominicus Gundissalinus. Arcediano de Cuéllar",
+      "(Segovia) y protegido del arzobispo de Toledo, colaboró en numerosas traducciones de Al-Fārābī, Ibn Sīnā, Ibn Gabirol y Al-Gazālī. Además, escribió el libro de clasificaciones titulado De la división de la filosofía.",
+      "Johannes Hispalensis, quien tradujo los libros de astronomía Introductorium maius y De magnis coniunctionibus et annorum revolutionibus de Abulmasar, así como la Curación de Avicena.",
+      "Hermann el Dálmata. Clérigo eslavo que tradujo El planisferio de Ptolomeo con los comentarios del matemático Maslama (ver página 287) y la Introducción a la Astronomía del persa Albumasar, que ya había sido traducida al Latín por Johannes Hispalensis.",
+      "La segunda etapa (finales del siglo xii y principios del siglo xiii)",
+      "Esta etapa coincidió con el arzobispo de Toledo, Jiménez de Rada, y la llegada a la ciudad del gran Michael Scotus. Entre las personalidades más notables estarían las siguientes:",
+      "El mozárabe y canónigo Marcos de Toledo, quien estudió medicina en Francia y regresó a Toledo para traducir a Galeno. Entre sus trabajos tuvo que traducir el Corán y el Tratado de la unicidad de Dios de Ibn Tūrmat, fundador del movimiento almohade, para poder combatir la religión musulmana en Iberia.",
+      "Michael Scotus, que tradujo al latín (con la ayuda de un traductor judío) la obra del astrónomo Abū Ishāq al-Bitrūŷī en 1217. Además, tradujo el gran compendio zoológico (Historia animalium) de Aristóteles y, junto con Hermannus Alemannus, los comentarios de Averroes a las obras de Aristóteles, lo que supuso la entrada y difusión de Aristóteles en el mundo cristiano (de hecho, fue en 1250 cuando se comenzó a estudiar a Aristóteles en las clases de la universidad de París) y el triunfo del racionalismo.",
+      "Salio, canónigo de Padua, quien tradujo varias obras de astrología árabes."
+     ]
+    },
+    {
+     "n": "X Las autoras consultadas están de acuerdo en que no se puede hablar de una escuela física como tal, pero sí de una infraestructura que permitiera un almacenamiento y una circulación de códices para que estuvieran disponibles, lo que impele a pensar en algún tipo de biblioteca, posiblemente la de la catedral (aunque esta teoría parece poco probable en el siglo xii)."
+    },
+    {
+     "n": "XI Fragmento de El tratado de ibn ʿAbdūn (traducción de Emilio García Gómez y E. Levi-Provençal)."
+    },
+    {
+     "p": "así como la cámara de concilios, y la gran biblioteca se halla en los sótanos, donde es más fácil preservar los libros. La cámara que guarda los innumerables tomos de Iššáh antaño albergó los tesoros de los visigodos, y está decorada con preciosos mármoles y jade. Además, esta sala cuenta con todo tipo de hechizos que mantienen la humedad y la temperatura constantes y protegen los valiosos códices de cualquier agente externo (como fuego, agua o alimañas)."
+    },
+    {
+     "p": "A las afueras de Toledo, Iššáh conserva en funcionamiento el reloj anafórico (precursor de los relojes mecánicos) que construyó Al-Zarqālī, formado por grandes estanques que se llenan y vacían con los ciclos lunares. De esta forma, Iššáh recibe numerosas peticiones de alianzas de toda la Europa Mítica para revisar sus cálculos astronómicos y cotejarlos con el fabuloso registro temporal que lleva la alianza toledana."
+    },
+    {
+     "c": "Sociedad y costumbres"
+    },
+    {
+     "p": "Cuando el antiguo rector de al-Dhahabī abandonó la alianza, sus miembros no solo cambiaron su nombre, sino también su estilo de gobierno, que pasó de ser una oligarquía a una burocracia, en la que se dividieron las responsabilidades de la alianza en tres departamentos únicos y sin capacidad de gobierno sobre los demás, a saber, scriptorium, bibliotheca y oeconomia."
+    },
+    {
+     "p": "El scriptorium se encarga de la copia de los libros que llegan a la alianza, tanto herméticos como mundanos, y su manufactura (iluminación, cosido, encuadernación, creación de resonancias, etc.), así como del mantenimiento y la fabricación de los materiales necesarios para su elaboración. La bibliotheca se ocupa de conseguir nuevos manuscritos (mediante la compra o el intercambio), mantener y preservar los libros de la colección, actualizar el catálogo de la alianza y vender o reciclar los volúmenes que considere oportunos. Por último, el departamento de oeconomia se encarga de las cuentas de la alianza (tanto herméticas como mundanas), y en su poder está la decisión de aprobar o rechazar las peticiones monetarias o de vis del resto de departamentos. Además, este departamento también tiene la obligación de recolectar y mantener las fuentes de vis de Iššáh."
+    },
+    {
+     "caja": "El torneo de ajedrez",
+     "p": [
+      "Los miembros de Iššáh convocan un torneo de ajedrez antiguo cada siete años (coincidiendo en espacio y tiempo con los Tribunales ordinarios de Iberia), en el que cualquier magi del Tribunal puede inscribirse hasta con una estación de antelación. Para que pueda celebrarse tiene que haber al menos 16 jugadores, y puede haber tantos grupos (en número par) como múltiplos de ese número. Es decir, con 18 jugadores apuntados se haría un grupo único y los dos últimos inscritos se quedarían sin jugar, y si fueran 47 los apuntados, se harían dos grupos de 16 y los últimos 15 apuntados se quedarían sin participar. El formato del torneo es por eliminación directa, es decir, se crea un árbol de enfrentamiento para cada grupo de dieciséis jugadores; como premio, Iššáh entrega al ganador una figura de ajedrez y un espectacular libro (que puede ser hermético o mundano) con resonancias (ver Alianzas, página 117).",
+      "Los torneos comienzan tres días antes de los Tribunales ordinarios y duran un máximo de dos jornadas (aunque las partidas se pueden prolongar hasta la noche). El primer día se juegan las dos primeras rondas y el segundo las semifinales, las finales de cada grupo y, si las hubiera, las eliminatorias entre los campeones de cada grupo. La final absoluta siempre se juega después del ocaso del último día.",
+      "La mecánica del ajedrez",
+      "Cada jugador sortea el color a elegir, rojo o negro (las rojas empiezan) y puede llevar sus propias fichas (existe todo un mercado hermético al respecto, ver Las Casas de Hermes: Castas, página 95). Para resolver el encuentro, cada asalto hay que hacer tiradas enfrentadas basadas en el siguiente total, usando la nueva habilidad de ajedrez descrita en la página 310.",
+      "Total de Ajedrez: Inteligencia + Ajedrez + bono de concentración + ventaja de ajedrez + dado de estrés",
+      "Donde el bono de concentración es igual a la puntuación de Concentración del personaje dividida entre dos (redondeando hacia arriba y sin que pueda ser mayor que la puntuación en Ajedrez) y la ventaja de ajedrez es igual a Los sancta de los magi se encuentran en la planta superior, la diferencia del total mayor menos el total menor generado del asalto anterior, por lo que en la primera tirada la ventaja de ajedrez es siempre cero. Una pifia reduce el total de ajedrez del jugador a cero y a discreción del narrador podría conllevar otros efectos negativos.",
+      "Cada partida puede durar de diez minutos a cuatro horas o más (según el total de ajedrez de los contrincantes y cómo se desarrolle el juego) y en ese tiempo se pueden hacer hasta diez tiradas. Si en algún momento un jugador duplica el total del contrario, se produce un jaque mate (del árabe, al-šah māt, literalmente, «el rey ha muerto») y la partida acaba. Si la partida finaliza sin jaque mate, termina en tablas y ambos oponentes quedan eliminados.",
+      "La final se celebra al mejor de tres juegos; si las tres partidas acaban en tablas, ese año no hay ganador del torneo.",
+      "Aunque no haya ninguna regla que lo prohíba, los miembros de Iššáh que ostentan un cargo de responsabilidad (es decir, los maior) no suelen participar en los torneos de ajedrez.",
+      "El premio",
+      "Los libros que entregan a los campeones suelen tener calidades en torno a 12 y, en el caso de que sean summae, niveles en torno a 10. Junto con los libros, Iššáh entrega la pieza de ajedrez del elefante (en árabe, fīl, que sería el actual alfil) manufacturada en oro y con el año del torneo y el nombre del ganador tallados en la peana. Además, la pieza es un encantamiento menor que tiene imbuidos 20 niveles de efectos (por ejemplo, resistencia a los agentes externos, como la humedad y el fuego, la capacidad de desplazarse por el tablero siguiendo las órdenes verbales de su dueño o la posibilidad de cambiar de aspecto para encajar con el estilo de las fichas de otras colecciones).",
+      "Los mejores jugadores del torneo también reciben puntos de experiencia en la Reputación de Ajedrecista (Tribunal de Iberia): el campeón gana 15 puntos, los finalistas 5 y los semifinalistas 3. Cada torneo en el que los ajedrecistas con esta Reputación no consiguen llegar a las semifinales (porque no ganen o porque no se presenten), pierden un punto de experiencia, aunque nunca pueden reducir su Reputación por debajo de cero."
+     ]
+    },
+    {
+     "p": "Además del alquiler y la venta de libros, Iššáh tiene varias hectáreas de viñedos (junto a las vides que los monarcas castellanos poseen en los campos de Toledo), cuenta con un pequeño criadero de anguilas, barbos y lampreas (que mantiene en las vegas del Tajo) y posee los derechos de explotación de varios molinos del Tajo (donde molturan trigo, cebada y centeno de los campos de la localidad)."
+    },
+    {
+     "p": "Lo normal es que los Boinas Rojas lleven sus encargos a Iššáh y que el responsable de la bibliotheca los entregue en los Tribunales ordinarios o en las alianzas que hayan hecho el pedido, pero nunca en la propia Iššáh, pues sus estatutos prohíben comerciar en la alianza con otros magi para evitar llamar la atención de los poderes mundanos."
+    },
+    {
+     "p": "En Iššáh, todos sus habitantes hablan árabe como primera lengua y hebreo como segunda, aunque casi todos (los magi, por supuesto) también hablan latín."
+    },
+    {
+     "c": "Los magi de Iššáh"
+    },
+    {
+     "p": "Scriba maior Sitt Nasim"
+    },
+    {
+     "c": "al-Bagdadiyya al-Tremeriyya"
+    },
+    {
+     "p": "Sitt Nasim es la maga más anciana de la alianza y posible candidata a Praeco (ver página 333). Llegó al Tribunal a finales del siglo xi, después de fundar, junto con Anteo, la alianza de Victrix, donde se encuentra su superior, la Exarca de Iberia y Provenza, Medea de Tremere. Sitt Nasim tiene cinco sigils en su poder: el suyo, tres de sus aprendices y uno del aprendiz de su aprendiz, y en un futuro no muy lejano intentará que los que quedan de su linaje en Iššáh se marchen a otras alianzas."
+    },
+    {
+     "p": "Actualmente, es la responsable del departamento del scriptorium. Como tal, es la encargada de copiar todos los libros que llegan a la alianza y de valorar aquellos que puedan tener más demanda para mejorarlos, y así puedan intercambiarse o venderse por mayores cantidades de vis o mejores objetos encantados. Sitt Nasim dirige los talleres de encuadernación de la alianza, que cuentan con más de medio centenar de trabajadores (encuadernadores, copistas, tinteros, etc.)."
+    },
+    {
+     "p": "Sitt Nasim organizó el primer torneo de ajedrez en 1151 y, aunque nunca ha participado en ninguna de las ediciones, nadie la ha visto perder ninguna partida. Como aficionada al juego, posee una impresionante colección de fichas de ajedrez, muchas de ellas encantadas."
+    },
+    {
+     "p": "Scriba minor Asāl al-Tremerī Asāl no está en poder de su sigil y trabaja para su parens, Sitt Nasim, en el departamento del scriptorium. Para hacerse con su voto, el joven Asāl tiene que ganar al ajedrez a su maestra, por lo que cuando no está estudiando Artes, o encantando algún libro para la biblioteca de la alianza, emplea sus pocas horas de tiempo libre en leer tratados sobre el juego y así memorizar nuevas jugadas con las que poder sorprender a su maestra."
+    },
+    {
+     "p": "Bibliothecarius maior"
+    },
+    {
+     "c": "Abū Dulaf al-Tremerī"
+    },
+    {
+     "p": "Abū Dulaf fue el primer aprendiz de Sitt Nasim y aún no tiene su sigil. Como bibliothecarius se encarga de preservar la inmensa biblioteca de Iššáh y de ampliarla a toda costa. Abū Dulaf actúa como un coleccionista, por lo que la alianza cuenta con tantas copias y traducciones haya de un mismo libro (máxime si se trata de un ejemplar valioso). Aunque el Tremere se apoya en una docena de mundanos que recorren la Europa Mítica para conseguir nuevos ejemplares, también viaja bastante; sin embargo, procura delegar en sus subordinados para poder cuidar de la biblioteca."
+    },
+    {
+     "p": "Abū Dulaf es el encargado de elegir los volúmenes para los ganadores del torneo de ajedrez, y a veces filtra su elección a otras alianzas para conseguir algo a cambio. Como bibliothecarius maior tiene al alcance de su mano una gran cantidad de manuscritos persas de ajedrez, pero ni con ellos ha sido capaz de ganar una sola vez a la que fue su maestra, Sitt Nasim."
+    },
+    {
+     "p": "Bibliothecarius minor"
+    },
+    {
+     "c": "al-Aʿmaš al-Tremerī"
+    },
+    {
+     "p": "Al-Aʿmaš fue aprendiz de Abū Dulaf y, como en el caso de su maestro, su sigil está en posesión de Sitt Nasim. El joven Tremere suele pasar poco tiempo en la alianza, pues casi siempre está yendo y viniendo de un lugar a otro para hacerse con los libros que demanda su maestro. Y lo hace bastante bien, en parte gracias a su belleza, su melodiosa voz, su destreza con el būq y su desbordante carisma."
+    },
+    {
+     "p": "Bibliothecarius minor"
+    },
+    {
+     "c": "Abraham ben David al-Bonisagī"
+    },
+    {
+     "p": "Abraham ben David es un gran escritor; sus reflexiones y lucidez son lo bastante valiosas para Iššáh como para que el bibliothecarius maior, Abū Dulaf, siga contando con él. Abraham es un filósofo y vive encerrado en sus tratados sobre el derecho hebreo; su única ventana al mundo es su correspondencia, ingente y fluida con otras alianzas de filósofos y, por supuesto, con sus antiguos compañeros judíos de Lucena, ahora dispersos entre el reino de León y la corona de Aragón. Cuando no está estudiando ni escribiendo, pasa todo el tiempo que puede con su amigo, el administrator maior, Meʾir ibn Yosef."
+    },
+    {
+     "p": "Bibliothecaria minor Agar al-Merkeriyya La Boina Roja Agar es natural de Egipto. Se educó en Porta Pandere y su afición por el ajedrez (además de su religión judía) la llevó hasta la alianza de Iššáh. Agar trabaja para la Orden y, como tal, actúa como mensajera para varias alianzas cercanas a Toledo. Sin embargo, también recorre todo el Tribunal para mostrar el catálogo de libros de Iššáh a aquellas alianzas que visita o para conseguir los libros que el bibliothecarius maior le encarga. Aunque siempre suele llevar algún ejemplar encima, generalmente recoge las peticiones y deseos de los magi que visita para comentarlas con Abū Dulaf y Meʾir ibn Yosef, y así poder cerrar la compra o venta en el siguiente Tribunal. Por supuesto, como buena ajedrecista (ver Las Casas de Hermes: Castas, página 95), Agar nunca desperdicia la oportunidad de echar una partida de ajedrez y, como buena coleccionista, trabaja en nuevas piezas que luego vende a los magi que todavía están interesados en ellas."
+    },
+    {
+     "p": "Administrator maior"
+    },
+    {
+     "c": "Meʾir ibn Yosef al-Ŷerbitonī"
+    },
+    {
+     "p": "El antiguo rosh yeshiva de Lucena, Meʾir ibn Yosef, es el responsable de las riquezas mundanas y mágicas de la alianza. Como tal, es el encargado de conseguir el mayor rendimiento de cada una de las explotaciones que tiene Iššáh. Meʾir acaba de conseguir las importantes fuentes de vis que estaban en posesión de la recién desaparecida Harra y el secreto de cómo explotar algunas fuentes de la olvidada Laminium. Gracias a su trabajo, Iššáh está a punto de entrar en el Otoño y, después de disfrutar de un Verano de casi 200 años, promete ser un periodo glorioso."
+    },
+    {
+     "p": "Meʾir está completamente involucrado en los asuntos judíos de la ciudad de Toledo. De hecho, es uno de los dayaním (ver página 15) y sigue dando clases en la yeshiva (academia talmúdica) de la ciudad. Durante el pogromo de 1212, Meʾir sufrió graves heridas intentando defender a los suyos. Desde ese año, ha estado sopesando marcharse a otra alianza, pero por el momento todavía prefiere la refinada vida de Toledo a la ignorancia de otras ciudades más seguras."
+    },
+    {
+     "p": "Administratrix minor"
+    },
+    {
+     "c": "Zaida al-Ŷerbitoniyya"
+    },
+    {
+     "p": "La muladí y granadina Zaida es la maga que menos tiempo lleva en la alianza: fue educada en el Tribunal de Roma y, tras superar su Desafío, decidió regresar a su hogar. Sin embargo, cuando se encontró con la presencia almohade, buscó alianzas más al norte donde poder establecerse. Cuando, en 1214, Meʾir ibn Yosef la escuchó recitar poesía, la invitó a la alianza y, tras superar la exigente prueba del administrator maior, fue admitida como nuevo miembro. Como administratrix minor, su obligación es supervisar las fuentes de riqueza de la alianza y seguir las directrices de su superior."
+    },
+    {
+     "p": "Aura (tipo y poder): Mágica, poder 5"
+    },
+    {
+     "p": "Reputaciones: Ninguna"
+    },
+    {
+     "p": "La recientemente destruida alianza de Harra (del árabe, «desierto de basalto» o «terrenos volcánicos de piedras negras») tuvo una gran relevancia en la política hermética del Tribunal casi desde sus comienzos. Harra es la heredera de la tradición de Apromor en la Península, pues dicen que su fundadora fue aquella responsable de llevar a cabo las negociaciones con los saḥirs."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Harra se fundó en el 934, nueve años después de la admisión de los saḥirs en la Orden. En el acta constitucional de la alianza, conservada en Duresca, aparece el nombre de sus tres fundadoras, las saḥiras Raina e Ibn Jalaf y la Flambeau Eio. El hecho de que una Flambeau decidiera fundar una alianza con dos saḥiras, y de que ese mismo nombre, Eio, aparezca en los registros de la centenaria Brigantia, hace suponer a los eruditos herméticos del Tribunal que ella debió ser la que llevó a cabo las negociaciones con los saḥirs tras el asesinato de Tareyja, por lo que las otras dos fundadoras, Raina e Ibn Jalaf, bien podrían haber pertenecido a la destruida alianza de Ribāṭ al-ʿAbraj."
+    },
+    {
+     "p": "Eio eligió el nombre de Harra por el antiguo origen volcánico del campo de Calatrava, donde se asentaba su alianza y donde se podía recolectar una abundante fuente de vis Ignem a partir de las ignimbritas de los alrededores."
+    },
+    {
+     "p": "En el último cuarto del siglo x, Harra fue elegida por el Tribunal para albergar el portal Mercere Undecimus, que la comunicaba con Porta Pandere. Este hecho impuso que el adelante) de la Casa Mercer lusa fuera elegido entre los Flambeau de la alianza de Harra, convirtiéndose así en la primera alianza saḥira (aunque siempre con presencia Flambeau) dedicada."
+    },
+    {
+     "caja": "Harra",
+     "p": [
+      "Todo fuego posee luz al arder, y quema sin posible falla a los cuerpos combustibles. Tal y como dice un dicho profético «verdadero»: «los resplandores de su Cara abrasaron a cuantas criaturas su mirada alcanzaba».19"
+     ]
+    },
+    {
+     "caja": "",
+     "p": [
+      "Vida: 934 - 1195 Eio de Flambeau",
+      "Fundadores: Raina Ex Miscellanea Ibn Jalaf Ex Miscellanea"
+     ]
+    },
+    {
+     "n": "19 Fragmento de El esplendor de los frutos del viaje de Ibn ʿArabī (traducción de Carlos Varona Narvión)."
+    },
+    {
+     "p": "Como andalusíes, los magi de Harra no participaron en la Guerra del Cisma y votaron a favor de la escisión de al-Ándalus. Durante «La desintegración», casi todos sus miembros eran ya Flambeau, y años después la alianza se involucró en intrigas mundanas apoyando la figura del Rey Lobo. Sin embargo, siendo Praeco Munio Alfonso Garcés al-Flambī, Harra dejó de lado sus intereses mundanos para que el Tribunal pudiera negociar con los almohades, lo que funcionó hasta que, en 1190, los magi fueron condenados en Sevilla. Entonces, al finalizar el Tribunal de 1193, los miembros de Harra convocaron un Tribunal extraoficial cuyos asistentes juraron detener a los seguidores de Ibn Tūrmat, y, en 1195, se presentó la oportunidad de cumplir su promesa. Los magi de Harra que no acudieron a Alarcos fueron expulsados de la alianza, mientras que los que sí lo hicieron murieron. Tras la batalla de Alarcos, la alianza de Harra fue destruida."
+    },
+    {
+     "p": "En 1220, existe un proyecto de rehabilitación de Harra por parte del triunviro Nuño de Salionca y las alianzas de Duresca y Aedes Saturni (ver más arriba)."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "Las ruinas de Harra se sitúan junto a las lagunas de los antiguos cráteres de los volcanes de los campos de Calatrava, específicamente junto a la laguna de Lucianego. Aunque el ambiente es algo insalubre, las fuentes de vis Ignem que se pueden recoger anualmente son lo suficientemente abundantes como para ignorar las pestilencias que desprenden los humedales de las cercanías."
+    },
+    {
+     "p": "Vida: 1012 - 1177"
+    },
+    {
+     "p": "Fundadora: Faŷrun al-Verditiyya"
+    },
+    {
+     "p": "Aura (tipo y poder): Mágica, poder 2"
+    },
+    {
+     "p": "Reputaciones: Ninguna"
+    },
+    {
+     "p": "Las ruinas de Aẓm Alfíl (del árabe, «marfil») han sido ocupadas por los mundanos. Esta alianza Verditius que intentó rivalizar con las manufacturas de Ajabeba cayó cuando Alfonso VIII de Castilla conquistó Cuenca."
+    },
+    {
+     "c": "Historia"
+    },
+    {
+     "p": "Cuando Maslama dictaminó la ruina del califato (antes de que la Corrupción de la Casa Tytalus sacara a la luz las negociaciones del Praeco ʿAbbās ibn Munḏīr con el califa Al-Ḥakam II), la artesana Verditius, Faŷrun al-Verditiyya, abandonó la alianza de al-Zahrāʾ y se instaló en las cercanías de Cuenca para fundar la alianza de Aẓm Alfíl."
+    },
+    {
+     "p": "Aẓm Alfíl no se constituyó oficialmente hasta el primer Tribunal de al-Ándalus, en 1012. Durante su vida produjo excelentes trabajos en marfil y continuó con la labor que había efectuado hasta entonces en la ciudad palatina de Madīnat al-Zahrāʾ, de donde se llevó sus contactos africanos para poder seguir importando el valioso marfil del Magreb."
+    },
+    {
+     "p": "Faŷrun hizo trabajos para emires y reyes y educó a dos aprendices: Catena (que se marchó a Duresca tras completar su Desafío) y ʾAbyaḍun. De sus talleres salieron todo tipo de preciosas artesanías que hicieron prosperar a Aẓm Alfíl, pero su suerte cambió cuando uno de los agentes de Faŷrun se hizo con los derechos comerciales de un importante cliente de Ajabeba. La relación entre ambas alianzas se tensó y se declararon varias vendettas (ver Las Casas de Hermes: Cultos Mistéricos, página 199), hasta que presumiblemente una de ellas acabó con la vida de Faŷrun mientras viajaba hacia Barcelona por el Mediterráneo. Cuando las noticias llegaron a la alianza, ʾAbyaḍun escribió al Primus y juró vengarse, pero no pudo cumplir su palabra, pues pocos meses después (en 1177), Alfonso VIII de Castilla conquistó Cuenca. Pronto, todos los musulmanes tuvieron que abandonar la ciudad: sus ayudantes de taller se marcharon y ʾAbyaḍun tuvo que emigrar y abandonar la fragua."
+    },
+    {
+     "caja": "Ideas para relatos: la destrucción de Harra",
+     "p": [
+      "Tras investigar las ruinas de Harra, ʿUmar ibn Abī Ṭūṭ, de la alianza andalusí de Chazāʾir, llegó a la conclusión de que había sido destruida por los saḥirs de Oriente. Aunque no compartió ninguna de sus pruebas, sus sospechas se propagaron por Iberia y otros magi empezaron a secundarlas, hasta el punto de que en 1214 se trató en el Tribunal la posible amenaza de la Orden de Suleimán.",
+      "Estos magi sostienen que Harra no fue destruida por las fuerzas mundanas de los ejércitos del califa almohade Abū Yūsuf Yaʿqūb al-Manṣūr, sino por la Orden de Suleimán, que además estuvo involucrada en la extraña retirada de las fuerzas europeas cruzadas antes del comienzo de la batalla de las Navas de Tolosa. Según ellos, la amenaza es real, por lo que el Tribunal debería tomar medidas para evitar una catástrofe, a ser posible antes de 1225, pues creen que será el año en el que los saḥirs lancen su ataque definitivo contra Iberia. praefectus praetorio (o ḥárisun, como empezó a llamarse más"
+     ]
+    },
+    {
+     "caja": "Aẓm Alfíl",
+     "p": [
+      "Entre el conocimiento que el artista posee de su obra y cualquier otro al respecto existe una gran diferencia. Si la obra ha sido ejecutada de acuerdo con la ciencia del artista, éste la realiza conforme a su saber; en cambio, para cualquiera que contemple esa obra, y la entienda a su manera, el conocimiento subsigue a la obra.20"
+     ]
+    },
+    {
+     "n": "20 Fragmento de Guía de perplejos de Maimónides (traducción de David Gonzalo Maeso)."
+    },
+    {
+     "p": "Tras la conquista, Cuenca se repobló como ciudad de realengo, se creó un hospital para cautivos atendido por la Orden de Santiago, fue nombrada sede episcopal y se le otorgó el famoso fuero de Cuenca, con 950 leyes, entre las que se encontraba aquella que decía que todo aquel que fuera en algara contra los moros cobraría el quinto de lo que de ella se ganara."
+    },
+    {
+     "c": "Ubicación y descripción"
+    },
+    {
+     "p": "En la base de las altas paredes de las hoces del río Huécar existen unas oquedades, ya expoliadas, que hoy son refugio de gentes sin recursos. La antigua fragua sirve de almacén para las familias que ocupan las ruinas de la alianza de Aẓm Alfíl, sus dependencias se abren al cielo y están arropadas por la vegetación del río que estacionalmente las inunda."
+    },
+    {
+     "caja": "Ideas para relatos: ¿dónde está Abya un?",
+     "p": [
+      "El antiguo aprendiz de Faŷrun, ʾAbyaḍun, abandonó Cuenca en la más absoluta de las miserias. Desde que se marchara, hace más de cincuenta años, nadie ha vuelto a verlo. Los Verditius de Ajabeba sospechan que podría haberse ahogado al intentar cruzar el Mediterráneo para cumplir con su venganza, pero no son más que especulaciones. ʾAbyaḍun es el único que recuerda las técnicas de trabajo de marfil del califato de los omeyas, una manufactura que se ha olvidado con el paso de los años. Los personajes de la alianza podrían encontrar alguna evidencia de este Verditius, quizás uno de sus trabajos, y seguirle la pista hasta llegar a él. Quizás puedan convencerle de que se una a la alianza o, si está muerto, puedan recoger e investigar todos sus tesoros mágicos."
+     ]
+    }
+   ]
+  }
+ ]
+}

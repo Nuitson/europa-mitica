@@ -25,6 +25,7 @@ import { poderSanto } from './milagros.js';
 import { avisaMaster } from './crepusculopend.js';
 import { botonesLim, PANELES_LIM } from './crepusculoslim.js';
 import { botonInformidad, cajaDado, ceros, dadosDe, dadosVerdad, lee, nota, num, salida, simple, simpleDe } from './crepcomun.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const LIC = ', licencia CC BY-SA 4.0.';
 const PIE = {
@@ -123,6 +124,7 @@ function pVit(ctx) {
     if (!fis) return;
     const mia = fis[0] || estres(1), riv = fis[1] || dadoEstres();
     const mio = mia.pifia ? 0 : mia.v + st.vit + st.conc + st.conf, df = st.inf + st.pts + st.jer + st.aura + riv.v, ok = !mia.pifia && mio >= df;
+    anotaTirada({ n: 'Informidad: evitarla', pj: id, d: mia, total: mio, fd: df, exito: ok });
     o1.textContent = 'Evitarla: ' + mio + ' (dado ' + mia.txt + ', Vit ' + st.vit + ', Conc ' + st.conc + ', Confianza ' + st.conf + ') contra ' + df + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', Jerarquía ' + st.jer + ', aura ' + st.aura + ', dado ' + dado(riv) + ') → '
       + (ok ? 'la evita.' : mia.pifia ? 'pifia: la sufre y no gana Puntos de Confianza.' : 'la sufre.');
     resuelve(ok, mia.pifia);
@@ -163,6 +165,7 @@ function pAsc(ctx) {
     if (!fis) return;
     const mia = fis[0] || estres(1), riv = fis[1] || dadoEstres();
     const mio = mia.pifia ? 0 : mia.v + st.pre + st.conc, rival = st.inf + st.pts + st.fe + st.aura + riv.v, ok = mio >= rival;
+    anotaTirada({ n: 'Informidad: Ascensión', pj: id, d: mia, total: mio, fd: rival, exito: ok });
     const extra = ok ? 0 : rival - mio, total = st.pts + extra, dias = Math.max(1, st.inf + total - st.fe), dura = dias + (st.inf >= 6 ? (dias === 1 ? ' mes' : ' meses') : (dias === 1 ? ' día' : ' días'));
     o1.textContent = 'Ascensión: ' + mio + ' (dado ' + (mia.pifia ? mia.txt + ', pifia: 0' : mia.txt) + ', Presencia ' + st.pre + ', Conc/Med ' + st.conc + ') contra ' + rival + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', Fe ' + st.fe + ', aura ' + st.aura + ', dado ' + dado(riv) + ') → '
       + (ok ? 'no asciende: está demasiado atado al mundo.' : 'asciende. Gana ' + veces(extra, 'Punto', 'Puntos') + ' de Informidad más (' + total + ' en total) y la Ascensión dura ' + dura + '.');
@@ -207,12 +210,14 @@ function pFee(ctx) {
     const fis = lee(() => dadosDe(F.act));
     if (fis === false) return;
     const d = fis || estres(1), mio = d.pifia ? 0 : d.v + st.per + st.alerta, df = (st.inf + st.pts) * 3;
+    anotaTirada({ n: 'Informidad: actuar', pj: id, d: d, total: mio, fd: df, exito: mio >= df });
     o1.textContent = 'Actuar: ' + mio + ' (dado ' + d.txt + ', Percepción ' + st.per + ', Alerta ' + st.alerta + ') contra ' + df + ' → ' + (mio >= df ? 'consigue actuar por su cuenta.' : 'no lo consigue: la Llamada lo arrastra.');
   });
   b2.addEventListener('click', () => {
     const fis = lee(() => dadosDe(F.res));
     if (fis === false) return;
     const d = fis || estres(1), mio = d.pifia ? 0 : d.v + st.per + st.conc, umbral = (st.inf - st.rango) * 3, bien = mio > umbral, hada = bien ? st.rango >= 10 : st.rango <= -10;
+    anotaTirada({ n: 'Informidad: resolverla', pj: id, d: d, total: mio, fd: umbral, exito: bien });
     o2.textContent = 'Resolverla: ' + mio + ' (dado ' + d.txt + ', Percepción ' + st.per + ', Concentración ' + st.conc + ') contra ' + umbral + ' ((Inf ' + st.inf + ' − Rango ' + st.rango + ') × 3) → ' + (bien ? 'positiva: un Rasgo de Simpatía nuevo a +1 o +1 a uno adecuado.' : 'negativa: un Rasgo de Simpatía nuevo a −1 o −1 a uno.')
       + (hada ? ' Con Rango Feérico ' + st.rango + ' no vuelve: se convierte en hada (el narrador toma el personaje).' : '');
     pos.replaceChildren(decidir(id, { tipo: 'fee', comprende: bien, pts: st.pts, dat: { rango: st.rango }, txt: (bien ? 'positiva' : 'negativa') + (hada ? '; con Rango Feérico ' + st.rango + ' se convierte en hada' : '') }));
@@ -247,6 +252,7 @@ function pCat(ctx) {
         if (!(await gastaUno(id))) { bRec.disabled = false; return; }
       }
       const d = fis || estres(1), r = d.pifia ? 0 : d.v + st.per + st.clari, z = ceros(d);
+      anotaTirada({ n: 'Informidad: recobrar el juicio', pj: id, d: d, total: r });
       if (d.pifia) { st.horas = rest * (1 + z); o3.textContent = 'Recobrar el juicio: pifia (' + d.txt + '): el tiempo se multiplica por ' + (1 + z) + ' (' + st.horas + ' horas).'; } else {
         const queda = rest - r; st.horas = Math.max(0, queda);
         o3.textContent = 'Recobrar el juicio: ' + r + ' (dado ' + d.txt + ', Percepción ' + st.per + ', Clarividencia ' + st.clari + ') horas menos → ' + (queda <= 0 ? 'recupera el control al instante, sin confusión ni tiradas de Concentración.' : 'le quedan ' + queda + (queda === 1 ? ' hora' : ' horas') + ' de éxtasis.');
@@ -268,6 +274,7 @@ function pCat(ctx) {
     const fis = lee(() => [dadosDe(F.asi), dadosDe(F.asi2, true)]);
     if (!fis) return;
     const mia = fis[0] || estres(1), riv = fis[1] || dadoEstres(), mio = mia.pifia ? 0 : mia.v + st.int + st.ext, df = st.inf + riv.v, ok = mio >= df;
+    anotaTirada({ n: 'Catarsis: asimilarla', pj: id, d: mia, total: mio, fd: df, exito: ok });
     o2.textContent = (abrazada ? 'La abraza. ' : '') + 'Asimilarla: ' + mio + ' (dado ' + mia.txt + ', Int ' + st.int + ', Magia Extática ' + st.ext + ') contra ' + df + ' (Inf ' + st.inf + ', dado ' + dado(riv) + ') → ' + (ok ? 'la asimila: Epifanía.' : 'no la asimila: Degradación.');
     const e = efecto(ok);
     pos.replaceChildren(o2, ...(e || []), anota(st, id, 0, 'Catarsis extática') || '');
@@ -278,6 +285,7 @@ function pCat(ctx) {
     const fis = lee(() => dadosDe(F.evi));
     if (fis === false) return;
     const d = fis || estres(1), mio = d.pifia ? 0 : d.v + st.vit + st.conc + st.premo, df = st.inf + st.pts + st.ext + st.aura, ok = !d.pifia && mio >= df;
+    anotaTirada({ n: 'Informidad: evitarla', pj: id, d: d, total: mio, fd: df, exito: ok });
     o1.textContent = 'Evitarla: ' + mio + ' (dado ' + d.txt + ', Vit ' + st.vit + ', Conc ' + st.conc + ', Premoniciones ' + st.premo + ') contra ' + df + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', Magia Extática ' + st.ext + ', aura ' + st.aura + ') → ';
     if (ok) {
       const asaltos = Math.max(0, 40 - (mio - df + st.clari));

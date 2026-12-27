@@ -2,6 +2,8 @@
 import { imgVd } from '../imagenvd.js';
 import { hechosDe } from './actosregla.js';
 import { botonSobre } from './correspondencia.js';
+import { viewAgenda } from './agenda.js';
+import { anotaTirada } from './registrotiradas.js';
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, load, R, scrollHint, signed, store } from '../base.js';
 import { conIcono, estandarte, pintaLanzar, tejaEstacion } from '../estandarte.js';
 import { dibujoDe, nombreTipo } from './elegiractividad.js';
@@ -13,7 +15,8 @@ import { autoGuardado, restaura } from './autoguardado.js';
 import { conFoto, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { gridGrogs } from './grogselegir.js';
-import { heridaEspontanea, esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
+import { openHistorial } from './historial.js';
+import { esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp, heridaEspontanea } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
@@ -270,6 +273,8 @@ function viewPj(id, tab) {
   acts.push(h('button', { type: 'button', class: 'btn ghost', title: 'La hoja de personaje de Ars Magica, rellena con esta ficha y editable, en PDF', onclick: () => imprimirHoja(id) }, 'Imprimir ficha'));
   // a file with the sheet, its seasons and the portrait, to keep or to import into this saga or another one
   acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => exportPj(id) }, 'Exportar'));
+  // the sheet's earlier versions: the master and its player
+  if (S.owner === true || (S.mios && S.mios.has(id))) acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => openHistorial(id) }, 'Historial'));
   // dead: «Enterrar» moves the character to the cemetery (Personajes) and out of the game; the master can take it out again
   if (puedo(id) && !pj.enterrado && estadoFisico(pj).muerto) {
     acts.push(confirmButton('Enterrar', 'Pulsa otra vez: pasa al cementerio de Personajes', async () => {
@@ -959,6 +964,8 @@ function tarjetaLanzamiento(id, pj, c, onChange) {
           t.addEventListener('click', () => {
             const fa = formaActiva(pj), tam = tamEf(pj), agu = numv(pjCar(pj).Vitalidad) + numv(efectosDe(pj).ag) + (fa ? formaAbs(pj, fa).reduce((s, x) => s + x[1], 0) : 0);
             const dm = dadoDano(), sk = dadoDano(), dano = 5 * ev.extra + dm.v, abs = agu + sk.v, ex = dano - abs, k = ex > 0 ? nivelHerida(ex, tam) : '';
+            anotaTirada({ n: 'Estímulo vital: daño', pj: id, dados: dm.tir, total: dano });
+            anotaTirada({ n: 'Estímulo vital: Aguante', pj: id, dados: sk.tir, total: abs });
             const nom = k ? (HER.find(y => y[0] === k) || [])[1] : '';
             ev.dano = { k: k, txt: 'Daño: ' + (5 * ev.extra) + ' + dado ' + dm.tir.join(' → ') + (dm.m > 1 ? ' (×' + dm.m + ')' : '') + ' = ' + dano + ' contra Aguante ' + agu + ' + dado ' + sk.v + ' = ' + abs + ': ' + (k ? 'herida ' + nom.toLowerCase() + '.' : 'no la supera, sin herida.'), hecho: !k };
             pintaEv();
@@ -1017,7 +1024,7 @@ function tarjetaLanzamiento(id, pj, c, onChange) {
     const dn = danoDe(x.desc, x.nota, (spellCat(x) || {}).desc);
     if (dn != null) {
       const tira = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar el daño (dado de estrés +' + dn + ')'), sal = h('p', { class: 'note', 'aria-live': 'polite' });
-      tira.addEventListener('click', () => { const d = dadoDano(); sal.textContent = 'Daño: dado de estrés ' + d.tir.join(' → ') + (d.m > 1 ? ' (×' + d.m + ')' : '') + ' = ' + d.v + ' + ' + dn + ' = ' + (d.v + dn) + ' (menos el Aguante del objetivo; si el hechizo penetra su Resistencia Mágica).'; });
+      tira.addEventListener('click', () => { const d = dadoDano(); anotaTirada({ n: 'Daño: ' + (x.n || 'hechizo'), pj: id, dados: d.tir, total: d.v + dn }); sal.textContent = 'Daño: dado de estrés ' + d.tir.join(' → ') + (d.m > 1 ? ' (×' + d.m + ')' : '') + ' = ' + d.v + ' + ' + dn + ' = ' + (d.v + dn) + ' (menos el Aguante del objetivo; si el hechizo penetra su Resistencia Mágica).'; });
       lanzado.append(tira, sal);
     }
   });
@@ -1509,6 +1516,7 @@ function sagaRoute(raw) {
   usaAjena(null);   // every page works on the saga's own covenant, until one of another's sets its own (alianzactx.js)
   if (raw === 'estaciones--analisis' || raw.startsWith('estaciones--analisis--')) { viewAnalisis(raw.split('--')[2]); return true; }
   if (raw === 'estaciones' || raw.startsWith('estaciones--')) { viewSeasons(raw.split('--')[1]); return true; }
+  if (raw === 'agenda') { viewAgenda(); return true; }
   if (raw === 'personajes') { viewCharacters(); return true; }
   if (raw === 'grogs') { viewGrogs(); return true; }
   if (raw === 'armeria' || raw.startsWith('armeria--')) { viewArmeria(raw.split('--')[1]); return true; }

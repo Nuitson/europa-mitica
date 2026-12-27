@@ -6,9 +6,10 @@ import { LIBROS, ABBR, artChip, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, br
 import { conIcono } from './estandarte.js';
 import { cell, field, openModal, sel, toast } from './saga/core.js';
 import { resetIndex } from './search.js';
-import { canWrite } from './saga/rules.js';
+import { canWrite, puede } from './saga/rules.js';
 import { imgSer, imgVd } from './imagenvd.js';
 import { liveStats, liveStock, visDbRows } from './saga/home.js';
+import { pendingFocus } from './views.js';
 import { openVisEditor } from './saga/seasons.js';
 
 /* ---------------------------------------------------------------- block renderers */
@@ -421,6 +422,31 @@ R.artstock = b => { const vals = b.live ? liveStock(b.v) : b.v; return h('div', 
 const MAS_ABIERTAS = new Map();
 const ESTADOS = new Map();
 const VARITA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20L15 9M13 7l4 4M18 3v4M16 5h4M9 3v3M7.5 4.5h3M20 13v3M18.500 14.500h3"/></svg>';
+/* a table with more than PAG_MIN rows (after filtering) comes in pages; how many per page is remembered (0: all of them) */
+const PAG_MIN = 60, PAG_KEY = 'em:filas';
+const porPagina = () => { const v = load(PAG_KEY); return v === '100' ? 100 : v === '0' ? 0 : 50; };
+const PAGINA = new Map(); // table and address → { sig, p }: a table painted again with the same filters and order stays on its page
+// the page numbers: all of them up to 7; after that the first, the last and those around the current one (0: «…»)
+function numerosPagina(p, n) {
+  if (n <= 7) return Array.from({ length: n }, (_, i) => i + 1);
+  const de = p <= 4 ? 2 : p >= n - 3 ? n - 4 : p - 1, a = p <= 4 ? 5 : p >= n - 3 ? n - 1 : p + 1;
+  const out = [1, de > 2 ? 0 : null];
+  for (let i = de; i <= a; i++) out.push(i);
+  out.push(a < n - 1 ? 0 : null, n);
+  return out.filter(x => x !== null);
+}
+/* the name of the last result of the general search: its row may be on another page (buscador.js looks for it on screen) */
+let BUSCADO = null;
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a.bus-r'), t = a && a.querySelector('.rt');
+  if (t) BUSCADO = { href: a.getAttribute('href'), n: norm(t.textContent), t: Date.now() };
+  // on the same page nothing is painted again: the table turns to the row now, before views.js looks for it (next frame)
+  if (a || pendingFocus) document.querySelectorAll('.dt').forEach(w => { if (w._destino) w._destino(); });
+});
+// on paper, the whole table (or what the filters leave)
+window.addEventListener('beforeprint', () => document.querySelectorAll('.dt').forEach(w => { if (w._imprime) w._imprime(true); }));
+window.addEventListener('afterprint', () => document.querySelectorAll('.dt').forEach(w => { if (w._imprime) w._imprime(false); }));
+
 R.table = (b, ctx) => {
   // a table that changes with the saga (its library of lab texts, with what the seasons did): rows and a footer from saga/library.js
   const live = R.tableRows && R.tableRows(b, ctx);
@@ -464,7 +490,8 @@ R.table = (b, ctx) => {
     selects.push(sel);
     tools.appendChild(sel);
   });
-  const clear = h('button', { type: 'button', class: 'dt-clear', hidden: true, onclick: () => { st.q = ''; st.f = {}; if (input) input.value = ''; selects.forEach(s => { s.value = ''; }); draw(); } }, 'Quitar filtros');
+  const limpia = () => { st.q = ''; st.f = {}; if (input) input.value = ''; selects.forEach(s => { s.value = ''; }); };
+  const clear = h('button', { type: 'button', class: 'dt-clear', hidden: true, onclick: () => { limpia(); draw(); } }, 'Quitar filtros');
   tools.appendChild(clear);
   if (canEdit) {
     const eb = h('button', { type: 'button', class: 'btn ghost dt-edit', 'aria-pressed': 'false', title: 'Cambiar cualquier celda: pulsa una celda y escribe' }, 'Editar celdas');
@@ -477,6 +504,10 @@ R.table = (b, ctx) => {
   tools.appendChild(sortSel);
   tools.appendChild(count);
   wrap.appendChild(tools);
+  // the page bars, above and below the table
+  const barra = () => h('nav', { class: 'dt-pag', 'aria-label': 'Páginas de la tabla', tabindex: '-1', hidden: true });
+  const navA = barra(), navB = barra();
+  wrap.appendChild(navA);
   const tw = h('div', { class: 'tw' });
   const t = h('table', { class: 'stack' });
   const ths = b.cols.map((c, ci) => {
@@ -499,7 +530,43 @@ R.table = (b, ctx) => {
   t.appendChild(tb);
   tw.appendChild(t);
   wrap.appendChild(tw);
+  wrap.appendChild(navB);
   const rowsN = b.rows.map((r, i) => ({ r: r, i: i, n: norm(r.join(' ')) }));
+  let pagina = 1, imprimiendo = false, firmaAnt = null;
+  const dir = location.hash, memo = b.id ? b.id + '|' + dir : '';
+  const firma = () => JSON.stringify([st.q, st.f, st.sort, st.dir]);
+  // all the rows that pass the search and the filters, in order
+  function lista() {
+    const terms = st.q.split(/\s+/).filter(Boolean);
+    const rows = rowsN.filter(o => terms.every(tm => o.n.includes(tm)) && Object.keys(st.f).every(ci => !st.f[ci] || valsOf(o.r, +ci).includes(st.f[ci])));
+    return st.sort != null ? rows.sort(cmp) : rows;
+  }
+  // to another page: the view goes to the top of the table and the focus stays on the bar above
+  function irA(p, foco) {
+    pagina = p;
+    draw();
+    navA.scrollIntoView({ block: 'start' });
+    const el = [foco, 'actual'].map(k => navA.querySelector('[data-pg="' + k + '"]:not(:disabled)')).find(x => x && x.offsetParent) || navA;
+    el.focus({ preventScroll: true });
+  }
+  function pintaBarra(nav, paginada, np, tam, ini) {
+    nav.hidden = !paginada;
+    nav.replaceChildren();
+    if (!paginada) return;
+    const boton = (txt, k, p, attrs) => h('button', Object.assign({ type: 'button', 'data-pg': k, onclick: () => irA(p, k) }, attrs), txt);
+    if (np > 1) {
+      nav.appendChild(boton('‹ Anterior', 'ant', pagina - 1, { disabled: pagina === 1 ? true : null }));
+      nav.appendChild(h('span', { class: 'dt-nums' }, numerosPagina(pagina, np).map(p => p
+        ? boton(String(p), p === pagina ? 'actual' : 'p' + p, p, { 'aria-label': 'Página ' + p, 'aria-current': p === pagina ? 'page' : null })
+        : h('span', { 'aria-hidden': 'true', text: '…' }))));
+      nav.appendChild(h('span', { class: 'dt-de', text: pagina + ' / ' + np }));
+      nav.appendChild(boton('Siguiente ›', 'sig', pagina + 1, { disabled: pagina === np ? true : null }));
+    }
+    const s = h('select', { 'data-pg': 'tam' }, [['50', '50'], ['100', '100'], ['0', 'Todas']].map(([v, tx]) => h('option', { value: v, text: tx })));
+    s.value = String(tam);
+    s.addEventListener('change', () => { store(PAG_KEY, s.value); irA(+s.value ? Math.floor(ini / +s.value) + 1 : 1, 'tam'); });
+    nav.appendChild(h('label', { class: 'dt-tam' }, [h('span', { text: 'Por página' }), s]));
+  }
   function cmp(a, c) {
     const x = a.r[st.sort], y = c.r[st.sort];
     const nx = toNum(x), ny = toNum(y);
@@ -538,15 +605,23 @@ R.table = (b, ctx) => {
     });
   }
   function draw() {
-    const terms = st.q.split(/\s+/).filter(Boolean);
-    let rows = rowsN.filter(o => terms.every(tm => o.n.includes(tm)) && Object.keys(st.f).every(ci => !st.f[ci] || valsOf(o.r, +ci).includes(st.f[ci])));
-    if (st.sort != null) rows = rows.slice().sort(cmp);
+    const rows = lista();
+    // a new search, filter or order goes back to the first page
+    const sig = firma();
+    if (firmaAnt !== null && sig !== firmaAnt) pagina = 1;
+    firmaAnt = sig;
+    const tam = porPagina(), paginada = !imprimiendo && rows.length > PAG_MIN;
+    const np = paginada && tam ? Math.ceil(rows.length / tam) : 1;
+    pagina = Math.min(Math.max(1, pagina), np);
+    const ini = paginada && tam ? (pagina - 1) * tam : 0;
+    const vistas = paginada && tam ? rows.slice(ini, ini + tam) : rows; // only these are built
+    if (memo) PAGINA.set(memo, { sig: sig, p: pagina });
     ths.forEach((th, ci) => th.setAttribute('aria-sort', st.sort === ci ? (st.dir > 0 ? 'ascending' : 'descending') : 'none'));
     tb.innerHTML = '';
     let grp = null;
     const useGroup = b.group != null && st.sort == null;
     const frag = document.createDocumentFragment();
-    rows.forEach(o => {
+    vistas.forEach(o => {
       if (useGroup && o.r[b.group] !== grp) {
         grp = o.r[b.group];
         frag.appendChild(h('tr', { class: 'grp' }, h('td', { colspan: nCol, text: grp })));
@@ -605,7 +680,10 @@ R.table = (b, ctx) => {
     });
     tb.appendChild(frag);
     if (!rows.length) tb.appendChild(h('tr', null, h('td', { colspan: nCol, class: 'dt-empty', text: 'Ninguna fila coincide con el filtro.' })));
-    count.textContent = rows.length === b.rows.length ? b.rows.length + ' filas' : rows.length + ' de ' + b.rows.length;
+    count.textContent = paginada ? (ini + 1) + '–' + (ini + vistas.length) + ' de ' + rows.length
+      : rows.length === b.rows.length ? b.rows.length + ' filas' : rows.length + ' de ' + b.rows.length;
+    pintaBarra(navA, paginada, np, tam, ini);
+    pintaBarra(navB, paginada, np, tam, ini);
     clear.hidden = !(st.q || Object.values(st.f).some(Boolean));
     if (masTodas) { masTodas.setAttribute('aria-expanded', String(todas)); masTodas.textContent = todas ? '−' : '+'; }
   }
@@ -614,8 +692,30 @@ R.table = (b, ctx) => {
     if (input) input.value = st.q;
     selects.forEach(s => { s.value = st.f[s.id.slice(s.id.lastIndexOf('-') + 1)] || ''; });
   }
+  const antes = PAGINA.get(memo);
+  if (antes && antes.sig === firma()) pagina = antes.p;
   draw();
-  wrap._reset = () => { st.q = ''; st.f = {}; draw(); };
+  wrap._reset = () => { limpia(); draw(); };
+  wrap._imprime = v => { if (v ? rowsN.length > PAG_MIN : imprimiendo) { imprimiendo = v; draw(); } };
+  // the page of the row the page is going to (views.js enfoca, or the name picked in the search), taking off the filters that hide it
+  wrap._destino = () => {
+    let o = null;
+    if (pendingFocus && pendingFocus.startsWith(b._k + '.')) {
+      const i = pendingFocus.slice(String(b._k).length + 1);
+      o = rowsN.find(x => String(x.i) === i);
+    } else if (BUSCADO && BUSCADO.href === dir && Date.now() - BUSCADO.t < 9000) {
+      o = rowsN.find(x => { const n = norm(x.r[0]); return n === BUSCADO.n || n.startsWith(BUSCADO.n + ' · '); });
+      if (o) BUSCADO = null;
+    }
+    if (!o || tb.querySelector('tr[data-k="' + CSS.escape(b._k + '.' + o.i) + '"]')) return;
+    let rows = lista();
+    if (!rows.includes(o)) { limpia(); rows = lista(); }
+    const tam = porPagina();
+    pagina = rows.length > PAG_MIN && tam ? Math.floor(rows.indexOf(o) / tam) + 1 : 1;
+    firmaAnt = firma();
+    draw();
+  };
+  wrap._destino();
   if (b.foot) wrap.appendChild(b.foot());
   return wrap;
 };
@@ -678,7 +778,7 @@ R.visledger = (b) => {
       const what = h('td', { text: r.tp + (r.n ? ' · ' + r.n : '') });
       if (r.web) {
         what.appendChild(h('span', { class: 'webtag', title: 'Añadido desde la web', text: 'web' }));
-        if (canWrite()) what.appendChild(h('button', { type: 'button', class: 'lnk', style: 'margin-left:6px', onclick: () => openVisEditor(r.web) }, 'Editar'));
+        if (puede('vis', Object.assign({ _id: r.web }, S.vis[r.web]))) what.appendChild(h('button', { type: 'button', class: 'lnk', style: 'margin-left:6px', onclick: () => openVisEditor(r.web) }, 'Editar'));
       }
       frag.appendChild(h('tr', { 'data-k': r.web ? 'vw.' + r.web : b._k + '.' + i, class: r.web ? 'web' : null }, [
         h('td', { class: 'num', text: r.y }), h('td', { text: r.s }), what,
@@ -825,8 +925,13 @@ function pdfLink(href, text, title, cls) {
   return h('a', { class: cls || 'ref-a', href: href, target: '_blank', rel: 'noopener', title: title, text: text });
 }
 function refCell(v, name) {
-  const ab = String(v).split(/\s+/)[0], bk = LIBROS.libros[ab];
   const box = h('span', { class: 'ref' });
+  // («RoP:D 92; TdI 308»: the same entry in several books)
+  String(v).split(/;\s*/).filter(Boolean).forEach((r, i) => { if (i) box.appendChild(document.createTextNode('; ')); if (refBook('Pág.', r)) refUna(box, r, name); else box.appendChild(document.createTextNode(r)); });
+  return box;
+}
+function refUna(box, v, name) {
+  const ab = String(v).split(/\s+/)[0], bk = LIBROS.libros[ab];
   String(v).slice(ab.length).split(',').forEach((piece, i) => {
     const n = parseInt(piece, 10);
     if (i) box.appendChild(document.createTextNode(', '));
@@ -836,7 +941,6 @@ function refCell(v, name) {
   });
   const es = bk.es && LIBROS.es[ab + '|' + name + '|' + v];
   if (es) { box.appendChild(document.createTextNode(' ')); box.appendChild(pdfLink(bk.es + '#page=' + es, 'ES', 'Abrir «' + bk.nombre + '» en castellano, página ' + es, 'ref-a ref-es')); }
-  return box;
 }
 
 export { lightbox, renderBlocks, zoomImg };

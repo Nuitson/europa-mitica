@@ -11,6 +11,7 @@ import { estres } from './combate.js';
 import { feDisponible } from './reinosregla.js';
 import { chk, fila, mas, num, plegable, sel } from './sobreui.js';
 import { openGeneradorMagia } from '../generadormagia.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const METODOS = [['Invocación', 'Invocation', 'Comunicación', ['Abjuración', 'Bendición', 'Maldición', 'Maravillas']], ['Meditación', 'Meditation', 'Inteligencia', ['Bendición', 'Intervención', 'Trascendencia', 'Comprensión']],
   ['Pureza', 'Purity', 'Vitalidad', ['Abjuración', 'Maldición', 'Intervención', 'Trascendencia']]];
@@ -53,6 +54,7 @@ export function sheetMilagros(pj, c, id) {
     const dado = () => modo() && !v.estres ? { v: simple(), pifia: false, txt: String(0), dados: [], simple: true } : estres(Math.max(1, v.dp));
     const lanza = () => {
       const b0 = base(), niv = nivel(), d = dado(), total = d.pifia ? 0 : b0 + d.v, ceros = d.pifia ? (d.dados || []).filter(n => n === 0).length : 0;
+      anotaTirada({ n: modo() ? 'Poder santo' : 'Milagro', pj: id, d: d, tipo: d.simple ? 'simple' : 'estres', total: total, fd: niv, exito: total >= niv });
       const tirada = d.pifia ? 'Pifia en el dado (' + d.txt + ')' : (d.simple ? 'Dado ' + d.v : 'Dado ' + d.txt) + ' + ' + b0 + ' = ' + total;
       let res;
       if (!modo()) res = total >= niv ? 'Alcanza el nivel: se concede el milagro (la última palabra es del narrador).' : 'No alcanza: el narrador puede dar una ayuda menor, pero no está obligado.';

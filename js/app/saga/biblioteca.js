@@ -14,7 +14,7 @@ import { ARTS_F, ARTS_T, artOf, DOCS, h, IMG, R, scrollHint } from '../base.js';
 import { page } from '../views.js';
 import { archivoDe, S } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, sagaCrumbs, sagaChanged, sel, shrinkImage, stamp, statusNote, toast } from './core.js';
-import { canWrite, numv } from './rules.js';
+import { puede, SIN_PERMISO, canWrite, numv } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { CONOCIMIENTO_TXT } from './bibliotecalibro.js';
 import { openGenerarLibros } from './generadores.js';
@@ -95,9 +95,9 @@ function inicio(content, n) {
   // tablets, realia and pictorial works, which have no tab of their own
   const ot = otros();
   if (ot.length) content.appendChild(h('section', { class: 'eq-sec' }, [h('h3', { class: 'sh-h', text: 'Otros fondos' }),
-    h('ul', { class: 'bib-otros' }, ot.map(x => h('li', null, [canWrite() ? h('button', { type: 'button', class: 'lnk', onclick: () => openLibroEditor(x._id) }, x.n) : h('b', { text: x.n }),
+    h('ul', { class: 'bib-otros' }, ot.map(x => h('li', null, [puede('biblioteca', x) ? h('button', { type: 'button', class: 'lnk', onclick: () => openLibroEditor(x._id) }, x.n) : h('b', { text: x.n }),
       ' · ' + (LIBRO_TIPOS.find(t => t[0] === x.tipo) || [0, x.tipo])[1] + (x.tema ? ' de ' + x.tema : '')])))]));
-  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null) }, 'Añadir un libro'),
+  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [puede('biblioteca') ? h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null) }, 'Añadir un libro') : null,
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openPrecioLibro() }, 'Precio de un libro'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openInvestigacion() }, 'Investigar en la biblioteca'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLibros() }, 'Generar libros'),
@@ -182,7 +182,7 @@ const COLS_L = {
 const VACIO = { summas: 'No hay summae todavía.', tractatus: 'No hay tractatus todavía.', mundanos: 'No hay libros mundanos todavía.' };
 const NUEVO = { summas: ['Añadir una summa', { tipo: 'Summa' }], tractatus: ['Añadir un tractatus', { tipo: 'Tractatus' }], mundanos: ['Añadir un libro mundano', { tipo: 'Summa', mundano: true }] };
 function tablaLibros(content, L, k) {
-  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null, Object.assign({}, NUEVO[k][1])) }, NUEVO[k][0])));
+  if (puede('biblioteca')) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null, Object.assign({}, NUEVO[k][1])) }, NUEVO[k][0])));
   if (!L.length) { content.appendChild(h('p', { class: 'note', text: VACIO[k] })); return; }
   const C = COLS_L[k], ci = n => C.findIndex(c => c[0] === n);
   const rows = L.map(x => C.map(c => String(c[1](x) == null ? '' : c[1](x))));
@@ -196,7 +196,7 @@ function tablaLibros(content, L, k) {
 /* ---------- Hechizos: the lab texts of spells */
 function tablaHech(content) {
   const L = hechizos();
-  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openTextEditor(null) }, 'Añadir un texto de hechizo')));
+  if (puede('biblioteca')) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openTextEditor(null) }, 'Añadir un texto de hechizo')));
   if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'No hay textos de laboratorio de hechizos todavía.' })); return; }
   const rows = L.map(t => [t.n || '', t.tec || '', t.forma || '', String(t.nivel || ''), t.alc || '', t.dur || '', t.obj || '', t.idioma || '', t.autor || '', t.prop || '', lista(t.agotado), t.ritual ? 'Sí' : '', t.pag || '', t.nota || t.traducido && 'Traducido al latín en ' + t.traducido + ' (es otro texto)' || '']);
   conVista(content, () => R.table({ id: 'bib-hech', _k: 'bibhech', cols: ['Efecto', 'Técnica', 'Forma', 'Nivel', 'Alcance', 'Duración', 'Objetivo', 'Idioma', 'Autor', 'Propietario', 'Agotado por', 'Ritual', 'Página', 'Notas'],
@@ -211,7 +211,7 @@ function tablaHech(content) {
 const ENC_TIPOS = ['Encantamiento Menor', 'Encantamiento Mayor', 'Objeto con Cargas', 'Poción o ungüento', 'Talismán', 'Familiar'];
 function tablaEnc(content) {
   const L = encantamientos();
-  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openEncEditor(null) }, 'Añadir un encantamiento')));
+  if (puede('biblioteca')) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openEncEditor(null) }, 'Añadir un encantamiento')));
   if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'No hay textos de encantamientos todavía.' })); return; }
   const rows = L.map(t => [t.n || '', t.tipo || '', t.tec || '', t.forma || '', String(t.base || ''), t.alc || '', t.dur || '', t.obj || '', t.extra || '', t.usos || '', String(t.nivel || ''), t.autor || '', t.prop || '', t.nota || '']);
   conVista(content, () => R.table({ id: 'bib-enc', _k: 'bibenc', cols: ['Efecto', 'Tipo', 'Técnica', 'Forma', 'Base', 'Alcance', 'Duración', 'Objetivo', 'Extra', 'Usos al día', 'Nivel', 'Autor', 'Propietario', 'Notas'],
@@ -221,6 +221,7 @@ function tablaEnc(content) {
 }
 function openEncEditor(id, como) {
   const ex = id ? S.tx[id] : null;
+  if (canWrite() && !puede('biblioteca', ex)) { toast(SIN_PERMISO); return; }
   const d = Object.assign({ n: '', tipo: 'Encantamiento Menor', tec: '', forma: '', base: '', alc: '', dur: '', obj: '', extra: '', usos: '', nivel: '', autor: '', prop: 'Alianza', nota: '' }, ex || {});
   const f = (k, l, o, cls) => field(l, inp(d[k] == null ? '' : String(d[k]), v => { d[k] = v; }, o || {}), null, cls);
   const body = [f('n', 'Efecto', { placeholder: 'El nombre del objeto o del efecto' }, 'req'),

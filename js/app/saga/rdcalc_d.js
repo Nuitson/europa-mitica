@@ -187,7 +187,7 @@ function milagros() {
 /* ---------- p. 89: diseñar un santo */
 function disenar() {
   const CAT = [['100', 'La Virgen María (Poder Divino 100)'], ['75', 'Santo mayor (75): apóstol, del Antiguo Testamento o padre de la Iglesia'], ['50', 'Santo de zona (≈ 50): Inglaterra, Imperio, reinos continentales'], ['25', 'Santo local (25): una o dos ciudades']];
-  const campos = [{ k: 'cat', l: 'Categoría', op: CAT, v: '50' }].concat(TODOS.map((p, i) => ({ k: 'p' + i, l: p[0] + ' (' + p[1] + ')', chk: false })));
+  const campos = [{ k: 'cat', l: 'Categoría', op: CAT, v: '50' }].concat(TODOS.map((p, i) => ({ k: 'p' + i, l: p[0] + ' (' + p[1] + ')', chk: true })));
   return [calc('Diseñar un santo: poderes y Poder Divino (p. 89)', campos, v => {
     const dm = Number(v.cat), ps = TODOS.map((p, i) => (v['p' + i] ? p : null)).filter(Boolean), coste = ps.reduce((a, p) => a + p[1], 0), tope = dm / 5;
     return { base: null, lineas: [linea('Poder Divino:', String(dm)), linea('Coste total de los poderes elegidos:', coste + ' Puntos de Poder'), linea('Tope de la regla práctica (un quinto del Poder Divino):', dec(tope)),

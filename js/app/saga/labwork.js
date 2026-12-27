@@ -22,6 +22,7 @@ import { quiere } from './anadir.js';
 import { conocidosAntes, magSim, selectorSimilar, simComun, simDe, similares } from './similar.js';
 import { MEZCLA_TXT, artesMenores, clave, matrizLab, mezclaArtes } from './matrizlab.js';
 import { conSigno, tarjetaCuenta, tarjetaCupo, tarjetaPuntos } from './tarjetaavance.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const LAB_KIND = { 'Laboratorio: extraer vis': 'extraer', 'Laboratorio: aprender de textos': 'aprender', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: ayudar a otro mago': 'ayudar', 'Laboratorio: descifrar un texto': 'descifrar', 'Traducir textos de laboratorio': 'traducir' };
 /* the works of the laboratory in which one magus can help another (seasons' types, state.js ACT_TIPOS). obra: the label of what it is
@@ -224,6 +225,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
   const expTira = riesgo => {
     const r = tiraExtraordinaria({ riesgo: riesgo, aura: Math.max(0, numv(auraLab(base, pjId).v)), per: numv(pjCar(pj)['Percepción']) });
     w.exp = { riesgo: numv(riesgo), dado: simple(), k: r.k, fila: r.n, lineas: r.lineas };
+    anotaTirada({ n: 'Experimentación', pj: pjId, tipo: 'simple', dados: [w.exp.dado], total: w.exp.dado });
   };
   function expBox() {
     const box2 = h('div', { class: 'lab-exp' });

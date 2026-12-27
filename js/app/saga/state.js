@@ -87,6 +87,60 @@ const ABIL_STD = {
   'Lenguas muertas': ['Latin', 'Griego', 'Hebreo'],
   'Conocimientos de Organización': ['Orden de Hermes', 'Iglesia']
 };
+/* the trades the books use for something: [name, 'M' Manufactura | 'P' Profesión, other ways of writing it (tkeys), what it is for] */
+const OFICIOS = [
+  ['Armero', 'M', 'armeria armorer armourer', 'Ahorra gasto de Armas y Armaduras a la alianza.'],
+  ['Autómatas', 'M', 'automata', 'Construye autómatas (Cultos Mistéricos).'],
+  ['Calderero', 'M', 'caldereria', 'Ahorra gasto de Consumibles a la alianza.'],
+  ['Cantero', 'M', 'canteria mason stonemason stonemasonry', 'Ahorra gasto de Edificios; arquitectura como arte.'],
+  ['Carpintero', 'M', 'carpinteria carpenter carpentry', 'Ahorra gasto de Consumibles y Edificios.'],
+  ['Cervecero', 'M', 'brewer brewing', 'Ahorra gasto de Provisiones a la alianza.'],
+  ['Curtidor', 'M', 'curtiduria tanner tanning', 'Ahorra gasto de Consumibles a la alianza.'],
+  ['Ebanista', 'M', 'ebanisteria fabricante-de-muebles furniture-maker', 'Muebles: ahorra gasto de Edificios.'],
+  ['Encuadernador', 'M', 'encuadernacion bookbinder bookbinding', '+1 a la Calidad máxima de un libro (con 6 o más).'],
+  ['Escultor', 'M', 'escultura sculptor sculpture', 'Obras de arte: Calidad Estética.'],
+  ['Espadero', 'M', 'swordsmith', 'Ahorra gasto de Armas y Armaduras a la alianza.'],
+  ['Fabricante de tintas', 'M', 'tintas ink-maker', 'Ahorra gasto de Materiales de Escritura.'],
+  ['Flechero', 'M', 'fletcher fletching', 'Ahorra gasto de Armas y Armaduras a la alianza.'],
+  ['Herrador', 'M', 'farrier', 'Cuida los cascos y hierra a los caballos.'],
+  ['Herrero', 'M', 'herreria blacksmith blacksmithing metalsmith metalurgia metalista forjador', 'Ahorra gasto de Consumibles; runas de Verditius.'],
+  ['Iluminador', 'M', 'iluminacion illuminator illumination', '+1 a la Calidad máxima de un libro (con 6 o más).'],
+  ['Lapidario', 'M', 'lapidary', 'Ahorra gasto de Laboratorios a la alianza.'],
+  ['Orfebre', 'M', 'orfebreria goldsmith', 'Artesano raro (Laboratorios); joyas como arte.'],
+  ['Pergaminero', 'M', 'percamenarius percamenario pergamineria parchment-maker', 'Artesano raro: ahorra en Materiales de Escritura.'],
+  ['Pintor', 'M', 'pintura painter painting', 'Obras de arte: Calidad Estética.'],
+  ['Platero', 'M', 'plateria silversmith', 'Ahorra gasto de Laboratorios a la alianza.'],
+  ['Poeta', 'M', 'poesia poetry poet', 'Poemas y canciones: Calidad Estética.'],
+  ['Runas', 'M', 'runes', 'Graba runas (vitkir).'],
+  ['Techador', 'M', 'roofer thatcher', 'Ahorra gasto de Edificios a la alianza.'],
+  ['Tejedor', 'M', 'tejer tejido weaver weaving', 'Ahorra gasto de Consumibles a la alianza.'],
+  ['Tonelero', 'M', 'toneleria cooper cooperage', 'Ahorra gasto de Consumibles a la alianza.'],
+  ['Velero', 'M', 'cereria candlemaker candle-maker', 'Velas: ahorra gasto de Consumibles.'],
+  ['Vidriero', 'M', 'cristalero soplador-de-vidrio vidrio cristaleria glassblower glazier', 'Artesano raro: vidrio de laboratorio.'],
+  ['Viticultor', 'M', 'viticultura vintner', 'Ahorra gasto de Provisiones a la alianza.'],
+  ['Zapatero', 'M', 'zapateria shoemaker cobbler', 'Ahorra gasto de Consumibles a la alianza.'],
+  ['Acróbata', 'P', 'acrobat', 'Espectáculos: Calidad Estética.'],
+  ['Adiestrador de animales', 'P', 'animal-trainer domador', 'Enseña trucos a los animales.'],
+  ['Apotecario', 'P', 'boticario apothecary', 'Busca ingredientes y prepara medicinas.'],
+  ['Barquero', 'P', 'boating boatman', 'Gobierna barcas en ríos difíciles.'],
+  ['Cetrero', 'P', 'halconero falconer', 'Lleva la halconera (tirada de invierno).'],
+  ['Chambelán', 'P', 'chamberlain', 'Suma Lealtad en la alianza.'],
+  ['Escriba', 'P', 'escribano copista scribe', 'Copia libros; +1 a la Calidad máxima (con 6 o más).'],
+  ['Heraldo', 'P', 'herald', 'Reconoce blasones y encuentra torneos.'],
+  ['Ingeniero de asedio', 'P', 'siege-engineer', 'Máquinas de asedio y defensa de castillos.'],
+  ['Maestro de Perreras', 'P', 'maestro-de-perrera master-of-kennels', 'Lleva la perrera (tirada de invierno).'],
+  ['Marinero', 'P', 'sailor sailing', 'Gobierna barcos: tormentas y combate naval.'],
+  ['Mariscal', 'P', 'marshal', 'Lleva la cuadra y cura caballos.'],
+  ['Mayoral', 'P', 'steward', 'Suma Lealtad en la alianza.'],
+  ['Mercader', 'P', 'comerciante merchant', 'Comercio: puntos de trabajo.'],
+  ['Minero', 'P', 'miner mining', 'Cava minas y túneles.'],
+  ['Narrador', 'P', 'storyteller cuentacuentos', 'Crea ofrendas habladas a las hadas.'],
+  ['Predicador', 'P', 'predicacion preacher preaching', 'Conmueve y enseña la fe a un público.'],
+  ['Trovador', 'P', 'trouvere juglar minstrel minnesinger', 'Canciones y poemas en público: Calidad Estética.'],
+  ['Zapador', 'P', 'sapper', 'Mina murallas y las defiende.']
+];
+const OF_SEC = { M: 'Manufacturas', P: 'Profesiones' };
+['M', 'P'].forEach(s => { ABIL_STD[OF_SEC[s]] = OFICIOS.filter(o => o[1] === s).map(o => (s === 'M' ? 'Manufactura (' : 'Profesión (') + o[0] + ')'); });
 /* what each Characteristic stands for (Reglas básicas, «Aspectos básicos del personaje», p. 25) */
 const CHAR_DESC = {
   Inteligencia: 'Capacidad de análisis y síntesis de conceptos, y la memoria. Importa para lo que pide razonar y es primordial para las Artes herméticas (y el trabajo de laboratorio). Una Inteligencia baja no es ser estúpido: el sentido común y la sabiduría no dependen de ella.',
@@ -114,15 +168,37 @@ function catLengua(n) {
   return LENG_MUERTAS.has(w) || /^(idioma|lengua)-muert[oa]/.test(k) ? 'Lenguas muertas' : LENG_VIVAS.has(w) || /^((alto|bajo)-aleman|idioma|(lengua|lenguaje|lingua)-(matern[oa]|viv[oa]|mater|nativ[oa])|segundo-idioma)(-|$)/.test(k) ? 'Idiomas vivos' : '';
 }
 
+/* the same trade however it is written: «Profesión: Escriba», «Profesión (Escriba)», «Profesion Escriba», «Manufactura (…)», «Craft: …»
+   and, for the trades of OFICIOS, the bare name («Copista»). '' if the name is not a trade */
+const OF_ID = new Map(), OF_DE = new Map();
+OFICIOS.forEach(([n, sec, otros, uso]) => {
+  const id = tkey(n);
+  [id].concat(otros.split(' ')).forEach(a => { OF_ID.set(a, id); if (/^[a-z]+o$/.test(a)) OF_ID.set(a.slice(0, -1) + 'a', id); else if (/^[a-z]+or$/.test(a)) OF_ID.set(a + 'a', id); });
+  OF_DE.set('of:' + id, { sec: OF_SEC[sec], uso: uso });
+});
+const OF_PRE = /^(?:profesion|profession|manufactura|artesania|craft)-(?:(?:de-la|de-los|de-las|del|de)-)?(.+)$/;
+function claveOficio(n) {
+  const k = tkey(String(n || '').replace(/\((?:corrupta|corrupto)\)\s*$/i, '')), m = OF_PRE.exec(k), id = OF_ID.get(m ? m[1] : k);
+  return id ? 'of:' + id : m ? 'of:' + m[1] : '';
+}
+/* the key to compare two Abilities by name */
+const claveHab = n => claveOficio(n) || tkey(n);
+/* the row of an Ability in a list of a sheet: by its name, or by its trade (a Reputation is never a trade) */
+function filaHab(L, n) {
+  const k = tkey(n), of = claveOficio(n);
+  return L.find(x => tkey(x.n) === k) || (of ? L.find(x => x.cat !== 'Reputaciones' && claveOficio(x.n) === of) : undefined);
+}
+const usoOficio = n => (OF_DE.get(claveOficio(n)) || { uso: '' }).uso;
+
 /* the trades: «Manufactura (…)» and «Profesión: …», and the ones that make things written by their bare name («Cristalero»), which are a
    Manufactura (ArM5: a Profesión is a job that makes no objects): '' if it is not one */
 const MANUF = /^(manufactura|artesan[oi]a?|(cristaler|vidrier|herrer|carpinter|ebanist|canter|albanil|alfarer|ceramist|zapater|orfebre|joyer|plater|cuchiller|espader|toneler|cester|tintorer|peleter|talabarter|guarnicioner|cordeler|flecher|hilander|costurer|encuadernador|sastre)[a-z]*|(herrador|escultor|pintor|tejedor|curtidor|bordador|fundidor|forjador|iluminador)a?|escultura|pintura|armer[oa])(-|$)/;
-const catOficio = n => { const k = tkey(n); return MANUF.test(k) ? 'Manufacturas' : /^profesion(-|$)/.test(k) ? 'Profesiones' : ''; };
+const catOficio = n => { const k = tkey(n); return MANUF.test(k) || /^craft-/.test(k) ? 'Manufacturas' : /^profess?ion(-|$)/.test(k) ? 'Profesiones' : (OF_DE.get('of:' + OF_ID.get(k)) || { sec: '' }).sec; };
 
 /* js/gate.js sets window.EM_WEB (saga, role, database) before starting the page; keys in this browser carry the saga */
 const KEYP = (window.EM_WEB.saga ? window.EM_WEB.saga.id : 'invitado') + ':';
-const S = { db: null, assets: null, uid: null, canWrite: null, owner: null, status: 'loading', pj: {}, av: {}, vis: {}, tes: {}, vd: {}, tx: {}, li: {}, arm: {}, cro: {}, al: {}, lab: {}, par: {}, pno: {}, pla: {}, lug: {}, sec: {}, con: {}, vot: {}, estado: null, fuera: {}, seen: {}, fresh: {}, timer: null };
-const SUBS = [['personajes', 'pj'], ['avance', 'av'], ['vis', 'vis'], ['tesoreria', 'tes'], ['virtudes', 'vd'], ['textos', 'tx'], ['libros', 'li'], ['armeria', 'arm'], ['cronica', 'cro'], ['alianzas', 'al'], ['laboratorios', 'lab'], ['partidas', 'par'], ['pnotas', 'pno'], ['plantillas', 'pla'], ['lugares', 'lug'], ['secretos', 'sec'], ['concilio', 'con'], ['votos', 'vot'], ['saga/estado', 'estado']];
+const S = { db: null, assets: null, uid: null, canWrite: null, owner: null, status: 'loading', pj: {}, av: {}, vis: {}, tes: {}, vd: {}, tx: {}, li: {}, arm: {}, cro: {}, al: {}, lab: {}, par: {}, pno: {}, pla: {}, lug: {}, sec: {}, con: {}, vot: {}, ses: {}, asi: {}, estado: null, fuera: {}, seen: {}, fresh: {}, timer: null };
+const SUBS = [['personajes', 'pj'], ['avance', 'av'], ['vis', 'vis'], ['tesoreria', 'tes'], ['virtudes', 'vd'], ['textos', 'tx'], ['libros', 'li'], ['armeria', 'arm'], ['cronica', 'cro'], ['alianzas', 'al'], ['laboratorios', 'lab'], ['partidas', 'par'], ['pnotas', 'pno'], ['plantillas', 'pla'], ['lugares', 'lug'], ['secretos', 'sec'], ['concilio', 'con'], ['votos', 'vot'], ['sesiones', 'ses'], ['asistencia', 'asi'], ['saga/estado', 'estado']];
 
 /* the goods that stayed with a covenant when it stopped being the main one (alianzaprincipal.js): their documents carry deAl, that covenant's
    id, and go to S.fuera[key] instead of S[key], so no page counts them. conFuera(key): all of them, for what a past season left written.
@@ -131,4 +207,4 @@ const CON_DUENO = ['vis', 'tes', 'li', 'tx', 'arm', 'con'];
 const conFuera = key => Object.assign({}, S.fuera[key], S[key]);
 const archivoDe = que => ((S.estado && S.estado.archivoDe) || {})[que] || '';
 
-export { otraXp, otrasTxt, archivoDe, CON_DUENO, conFuera, CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, catLengua, catOficio, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };
+export { otraXp, otrasTxt, archivoDe, CON_DUENO, conFuera, CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, catLengua, catOficio, claveHab, claveOficio, filaHab, usoOficio, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };

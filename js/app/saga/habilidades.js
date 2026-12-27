@@ -4,10 +4,12 @@
    - con especialidad, +1 a la puntuación en lo que cubre.
    Los datos están en data/habilidades.json (nombres del libro; «web» es el nombre con que la web guarda la Habilidad en las fichas). */
 import { h } from '../base.js';
-import { CHARS, tkey } from './state.js';
+import { CHARS, claveHab, claveOficio, tkey } from './state.js';
 import { auraNow, habLevel, numv, sgn } from './rules.js';
 import { estres } from './combate.js';
 import { openModal } from './core.js';
+import { S } from './state.js';
+import { anotaTirada } from './registrotiradas.js';
 
 /* the short name of a book out of a «lib» text: what goes before the first «, «» or comma */
 const LIB_ALIAS = { 'Art & Academe': 'Arte y Academia' };
@@ -22,12 +24,14 @@ async function cargar() {
   DATOS = await r.json();
   INDICE = new Map();
   DATOS.hab.forEach(x => { INDICE.set(tkey(x.web), x); INDICE.set(tkey(x.n), x); });
+  // a trade is found however it is written («Escriba», «Profesión: Escriba»)
+  DATOS.hab.forEach(x => { const of = claveOficio(x.web) || claveOficio(x.n); if (of && !INDICE.has(of)) INDICE.set(of, x); });
   return DATOS;
 }
 /* the book's entry for an Ability of a sheet: by its name, or by its category («Idiomas vivos» → (Lenguaje)) */
 function entradaDe(name, cat) {
   if (!DATOS) return null;
-  const e = INDICE.get(tkey(name));
+  const e = INDICE.get(tkey(name)) || INDICE.get(claveOficio(name));
   if (e) return e;
   const k = tkey(name);
   if (/^manufactura/.test(k) || cat === 'Manufacturas') return DATOS.hab.find(x => x.cat === 'Manufacturas') || null;
@@ -57,7 +61,7 @@ function openHabilidad(name, ctx) {
   cargar().then(() => abre(name, ctx)).catch(() => abre(name, ctx));
 }
 function abre(name, ctx) {
-  const c = ctx.c, hb = c && c.hab.find(x => tkey(x.n) === tkey(name)), cat = hb ? hb.cat : '';
+  const c = ctx.c, hb = c && c.hab.find(x => claveHab(x.n) === claveHab(name)), cat = hb ? hb.cat : '';
   const e = entradaDe(name, cat);
   const lv = c ? habLevel(c, name) : 0, xp = hb ? hb.xp : 0, esp = hb && String(hb.esp || '').trim();
   const body = [];
@@ -125,6 +129,8 @@ function roller(name, e, ctx, lv, uso, ast, tieneEsp) {
     const cv = selCar.value ? numv(car[selCar.value]) : 0, esp = espC.checked ? 1 : 0, mal = malusC.checked ? numv(ctx.malus) : 0, ex = numv(extra.value) + (emb && emb.checked ? 1 : 0);
     const tot = d.v + cv + lv + esp + mal + ex, ob = df.value === '' ? null : numv(df.value);
     const txt = d.pifia ? 'PIFIA (' + d.txt + ')' : 'Dado ' + d.txt + ' + ' + (selCar.value ? selCar.value + ' ' + sgn(cv) + ' + ' : '') + 'nivel ' + lv + (esp ? ' + 1 (especialidad)' : '') + (mal ? ' ' + sgn(mal) + ' (heridas y fatiga)' : '') + (ex ? ' ' + sgn(ex) : '') + ' = ' + tot + (ob != null ? ' contra ' + ob + ': ' + (tot >= ob ? 'lo consigue' + (tot - ob >= 3 ? ' (por ' + (tot - ob) + ')' : '') : 'no llega') : '') + '.';
+    const quien = ctx.id || Object.keys(S.pj || {}).find(k => ctx.pj && (S.pj[k] === ctx.pj || S.pj[k].nombre === ctx.pj.nombre));
+    anotaTirada({ n: name + (selCar.value ? ' + ' + selCar.value : ''), pj: quien, tipo: e && e.dado === 'simple' ? 'simple' : 'estres', d: d, total: tot, mod: tot - d.v, fd: ob, exito: ob == null ? null : !d.pifia && tot >= ob, oculta: secreta && secreta.checked ? true : undefined });
     if (secreta && secreta.checked) {
       out.replaceChildren(h('button', { type: 'button', class: 'btn ghost', onclick: () => { out.textContent = 'Resultado secreto (solo para el narrador): ' + txt; } }, 'Mostrar el resultado (tirada secreta)'));
     } else out.textContent = txt;
@@ -144,7 +150,7 @@ function openGuiaHabilidades(ctx) {
     const pinta = () => {
       lista.replaceChildren();
       DATOS.hab.filter(x => (!tipo || x.tipo === tipo) && (!libro || libros(x).includes(libro)) && (!q || tkey(x.n + ' ' + x.web + ' ' + x.desc + ' ' + (x.ampliaciones || []).map(a => a.desc || '').join(' ')).includes(tkey(q)))).forEach(x => {
-        const hb = ctx && ctx.c ? ctx.c.hab.find(y => tkey(y.n) === tkey(x.web)) : null;
+        const hb = ctx && ctx.c ? ctx.c.hab.find(y => claveHab(y.n) === claveHab(x.web)) : null;
         lista.appendChild(h('button', { type: 'button', class: 'lnk', style: 'display:block', onclick: () => abre(x.web, ctx || {}) }, x.n + (x.ast ? '*' : '') + ' · ' + x.tipo + (x.acel ? ' (acelerada)' : '') + (x.lib ? ' · ' + libCorto(x.lib) : '') + (x.ampliaciones ? ' (ampliada)' : '') + (hb ? ' · nivel ' + habLevel(ctx.c, x.web) : '')));
       });
       if (!lista.childNodes.length) lista.appendChild(h('p', { class: 'fh', text: 'Ninguna coincide.' }));

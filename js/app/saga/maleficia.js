@@ -12,6 +12,7 @@ import { estres } from './combate.js';
 import { anotaInformidad } from './informidad.js';
 import { chk, fila, mas, num, plegable, sel } from './sobreui.js';
 import { openGeneradorMagia } from '../generadormagia.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const METODOS = [['Libertinaje', 'Debauchery', 'Vitalidad'], ['Encantamiento', 'Incantation', 'Comunicación']];
 const PODERES = [['Consumición', 'Consumption'], ['Diablería', 'Diablerie'], ['Efusión', 'Effusion'], ['Maldición', 'Malediction'], ['Fantasma', 'Phantasm'], ['Psicomaquia', 'Psychomachia']];
@@ -44,6 +45,7 @@ export function sheetMaleficia(pj, c, id) {
     const T = total(), estacion = T.estacion;
     let d = null, tot = T.t;
     if (!estacion) { d = estres(Math.max(1, v.dp)); tot = d.pifia ? 0 : T.t + d.v; }
+    if (d) anotaTirada({ n: 'Maleficium: ' + v.m + ' + ' + v.p, pj: id, d: d, total: tot, fd: v.niv, exito: tot >= v.niv });
     const f = fallo(v.niv, tot, v.jer), ceros = d && d.pifia ? (d.dados || []).filter(n => n === 0).length : 0, informidad = f.pif + ceros;
     const dado = estacion ? 'Sin dado: ' + tot : d.pifia ? 'Pifia en el dado (' + d.txt + ')' : 'Dado ' + d.txt + ' + ' + T.t + ' = ' + tot;
     const box = h('div', {}, [h('p', { class: 'note', text: dado + ' contra ' + v.niv + '. ' + textoFallo(v.niv, tot, v.jer) })]);

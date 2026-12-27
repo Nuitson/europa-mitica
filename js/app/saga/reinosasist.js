@@ -6,6 +6,7 @@ import { dbWrite, inp, localPut, openModal, sel, stamp, toast } from './core.js'
 import { canWrite, numv } from './rules.js';
 import { dadoEstres } from './envejecimiento.js';
 import * as G from './reinosregla.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
 const salida = () => h('p', { class: 'note', 'aria-live': 'polite' });
@@ -35,7 +36,7 @@ function pReg() {
     out.textContent = 'Factor de Dificultad para avistar el nivel ' + st.objetivo + ' de la regio: 5 + 2 × ' + (st.mismo ? 'la diferencia entre ' + st.actual + ' y ' + st.objetivo : 'la suma de las dos auras (' + st.actual + ' + ' + st.objetivo + ')') + ' = ' + df + '.';
   }
   const tira = h('button', { type: 'button', class: 'btn' }, 'Tirar para avistarla');
-  tira.addEventListener('click', () => { const d = dadoEstres(), df = G.dfAvistar(st.actual, st.objetivo, st.mismo), t = d.v + st.per + st.hab; res.textContent = 'Dado ' + d.caras.map(x => x || 10).join(' → ') + ' + Percepción ' + st.per + ' + Habilidad ' + st.hab + ' = ' + t + ' contra ' + df + ': ' + (t >= df ? 'la avista, y puede guiar a cualquier número de personas a ese nivel.' : 'no la avista.'); });
+  tira.addEventListener('click', () => { const d = dadoEstres(), df = G.dfAvistar(st.actual, st.objetivo, st.mismo), t = d.v + st.per + st.hab; anotaTirada({ n: 'Avistar una regio', d: d, total: t, fd: df, exito: t >= df }); res.textContent = 'Dado ' + d.caras.map(x => x || 10).join(' → ') + ' + Percepción ' + st.per + ' + Habilidad ' + st.hab + ' = ' + t + ' contra ' + df + ': ' + (t >= df ? 'la avista, y puede guiar a cualquier número de personas a ese nivel.' : 'no la avista.'); });
   root.append(nota('A veces, en aquellos lugares sobrenaturales muy especiales, surgen tipos especiales de aura. Pueden existir dentro de grandes dominios o por sí mismas, y pueden ser de cualquier tipo. En latín se llaman “regiones” (en singular femenino “regio”, pronunciadas ambas con “g” sonora), que se traduce como “reinos”.'),
     nota('Las regiones están constituidas por auras de varios niveles, puestas una sobre otra en orden de poder creciente, y donde el nivel más bajo está conectado con el mundo. Para representar este fenómeno, imagina un edificio con muchas plantas. La planta baja es el nivel de la regio que está en contacto con lo mundano, mientras que las plantas superiores son los niveles superiores de la regio. Para subir tienes que utilizar las escaleras, y para ello tienes que saber dónde se encuentran o deambular hasta que des con ellas. Los pisos más altos tienen auras más altas, por lo que tendrán más características del reino de la regio.'),
     nota('Igual que todas las plantas de un edificio ocupan la misma superficie de terreno, todos los niveles de una regio ocupan la misma porción de espacio. Es perfectamente posible atravesar el nivel más bajo de una regio sin darse cuenta de que hay más niveles de lo que parece.'),

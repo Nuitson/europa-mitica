@@ -7,7 +7,7 @@
    El catálogo está en data/grog-paquetes.json. */
 import { esc, fmt, h } from '../base.js';
 import { accessOf, vdEffects, vdEntry, vdFx } from '../creation/rules.js';
-import { ABIL_STD, CAT_OF, S, tkey } from './state.js';
+import { ABIL_STD, CAT_OF, claveHab, filaHab, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { abLvl, afXp, calc, canWrite, curSeason, entriesOf, estadoFisico, habCanon, multNum, multPx, multTxt, newId, numv, skey, sname } from './rules.js';
 import { cartasEn } from './correspondencia.js';
@@ -25,7 +25,7 @@ const tieneVd = (pj, nombres) => { const ks = nombres.map(tkey); return listaDe(
 /* the name the sheet knows an Ability by: the one it already has, or the standard one */
 function nombreHab(base, n) {
   const k = tkey(n), c = tkey(habCanon(n));
-  const x = base.hab.find(y => tkey(y.n) === k) || base.hab.find(y => tkey(habCanon(y.n)) === c);
+  const x = base.hab.find(y => tkey(y.n) === k) || base.hab.find(y => tkey(habCanon(y.n)) === c) || filaHab(base.hab, n);
   return x ? x.n : habCanon(n);
 }
 
@@ -36,7 +36,7 @@ const filasDe = (P, v, base) => P.r.map(([spec, px], i) => {
   let n = String(v[spec.k] || '').trim();
   if (!n) return { falta: spec.k, px: px };
   const tipo = spec.k.replace(/\d$/, '');
-  if (tipo === 'manuf' && !/^manufactura/i.test(n) && !base.hab.some(y => tkey(y.n) === tkey(n))) n = 'Manufactura (' + n + ')';
+  if (tipo === 'manuf' && !/^(manufactura|artesan|craft)/i.test(n) && !filaHab(base.hab, n)) n = 'Manufactura (' + n + ')';
   n = nombreHab(base, n);
   return { n: n, px: px, cat: CAT_OF[tkey(n)] ? null : CAT_CAMPO[tipo] || null };
 });
@@ -156,7 +156,8 @@ async function openPaquete(pjId, avId) {
   const opcionesDe = k => {
     const tipo = k.replace(/\d$/, '');
     const L = base.hab.filter(x => tipo === 'escrita' ? (x.cat === 'Idiomas vivos' || x.cat === 'Lenguas muertas') : x.cat === CAT_CAMPO[tipo]).map(x => x.n);
-    return tipo === 'org' ? L.concat(ABIL_STD['Conocimientos de Organización']) : tipo === 'escrita' ? L.concat(ABIL_STD['Lenguas muertas']) : L;
+    const std = { org: 'Conocimientos de Organización', escrita: 'Lenguas muertas', oficio: 'Profesiones', manuf: 'Manufacturas' }[tipo], hay = new Set(L.map(claveHab));
+    return std ? L.concat(ABIL_STD[std].filter(n => !hay.has(claveHab(n)))) : L;
   };
   const filas = () => filasDe(P, v, base);
   // one row per Ability, with the Affinity applied to what the package gives it (pág. 68)

@@ -1,29 +1,34 @@
 /* Punto de entrada: rutas y arranque. js/gate.js lo importa cuando los datos están listos. */
 import { DOCS, h, load, store } from './base.js';
-import { currentRaw } from './saga/rules.js';
-import { abreReglas, abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreCitiesGuilds, abreReinoMagico, abreHechizos, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, renderTree } from './tree.js';
-import { focusPending, pendingFocus, viewDoc, viewHome, viewSaga } from './views.js';
-import { sagaInit } from './saga/core.js';
-import { renderSagaSide } from './saga/home.js';
-import { sagaRoute } from './saga/characters.js';
+import { abreReglas, abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreCitiesGuilds, abreReinoMagico, abreLibroTexto, abreHechizos, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, renderTree } from './tree.js';
+import { LIBROS_TEXTO } from './librostexto.js';
+import { focusPending, ladoInvitado, page, pendingFocus, viewDoc, viewHome, viewSaga } from './views.js';
+import { cargada, cargaSaga } from './carga.js';
 import './search.js';
 import { iniciaBuscador } from './buscador.js';
 import { iniciaEfectos } from './efectos.js';
-import './blocks.js';
-import './saga/iconosdatos.js';
-import './saga/iconosvd.js';
-import './saga/reinos.js';
-import './saga/state.js';
-import './saga/rules.js';
-import './saga/seasons.js';
-import './creation/rules.js';
-import './creation/editor.js';
-import './master.js';
-import './info.js';
+
+// como currentRaw de saga/rules.js, sin cargar la saga
+const currentRaw = () => { const r = location.hash.replace(/^#/, ''); try { return decodeURIComponent(r); } catch (e) { return r; } };
+// las páginas de ayudas (tree.js) y su módulo en saga/
+const PAGINAS = { reglas: 'librosreglas', bestiario: 'bestiarioasist', cronologia: 'casas', orden: 'orden', hechizos: 'hechizossaga' };
+['bonisagus', 'guernicus', 'mercere', 'tremere', 'nohermetica', 'jerbiton', 'tytalus', 'exmiscellanea', 'agencias', 'misterios', 'bjornaer', 'criamon', 'merinita', 'verditius',
+  'reino-infernal', 'reino-divino', 'art-academe', 'lords-of-men', 'cities-guilds', 'reino-magico', 'flambeau', 'tradiciones', 'magiaprovenza'].forEach(p => { PAGINAS[p] = p; });
+Object.keys(LIBROS_TEXTO).forEach(p => { PAGINAS[p] = 'librotexto'; });
+let turno = 0, reposo = false;
+
+/* con sesión, en un momento libre tras la portada, lo de la saga */
+function enReposo() {
+  if (reposo) return;
+  reposo = true;
+  const pide = () => cargaSaga().catch(() => null);
+  if (window.requestIdleCallback) requestIdleCallback(pide, { timeout: 2000 }); else setTimeout(pide, 300);
+}
 
 function route(keep) {
   const raw = currentRaw();
   const y = window.scrollY;
+  const n = ++turno;
   // on a phone the index covers the page, so opening a section closes it; on a computer it stays open
   if (!window.matchMedia('(min-width: 901px)').matches) {
     document.body.classList.remove('nav-open');
@@ -32,10 +37,17 @@ function route(keep) {
   const parts = raw.split('--');
   const doc = DOCS[parts[0]];
   document.querySelectorAll('#tree .t-doc').forEach(a => a.setAttribute('aria-current', doc && a.dataset.doc === doc.id ? 'page' : 'false'));
-  renderSagaSide();
   const guest = window.EM_WEB.guest;
+  if (cargada()) cargada().home.renderSagaSide(); else if (guest) ladoInvitado();
+  // solo la portada se dibuja sin lo de la saga; lo demás lo espera
+  const conSaga = !!doc || (guest ? Object.prototype.hasOwnProperty.call(PAGINAS, parts[0]) : raw !== '' && raw !== 'inicio');
+  if (conSaga && !cargada()) {
+    const aviso = setTimeout(() => { if (n === turno) page.replaceChildren(h('p', { class: 'note saga-note', role: 'status', text: 'Cargando…' })); }, 150);
+    cargaSaga(!doc && PAGINAS[parts[0]] ? ['saga/' + PAGINAS[parts[0]] + '.js'] : null).then(() => { clearTimeout(aviso); if (n === turno) route(keep); }, () => clearTimeout(aviso));
+    return;
+  }
   if (!doc && !guest && raw === 'saga') { viewSaga(); return; }
-  if (!doc && !guest && sagaRoute(raw)) {
+  if (!doc && !guest && cargada() && cargada().characters.sagaRoute(raw)) {
     if (keep) requestAnimationFrame(() => window.scrollTo(0, y));
     else if (!pendingFocus) window.scrollTo(0, 0);
     focusPending();
@@ -63,6 +75,7 @@ function route(keep) {
   if (!doc && parts[0] === 'art-academe') { abreArtAcademe(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'lords-of-men') { abreLordsOfMen(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'cities-guilds') { abreCitiesGuilds(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
+  if (!doc && LIBROS_TEXTO[parts[0]]) { abreLibroTexto(parts[0], parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'reino-magico') { abreReinoMagico(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'flambeau') { abreFlambeau(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'cronologia') { abreCronologia(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
@@ -71,6 +84,7 @@ function route(keep) {
   if (!doc && parts[0] === 'magiaprovenza') { abreMagiaProvenza(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc) {
     viewHome();
+    if (!guest) enReposo();
     return;
   }
   viewDoc(doc, parts[1], parts[2], keep ? y : null);
@@ -82,7 +96,6 @@ function init() {
   sideToggle();
   window.addEventListener('hashchange', () => route());
   route();
-  sagaInit();
 }
 
 /* the side panel. On a phone, the top bar's button slides it in. On a computer it is hidden too, behind its own button; the

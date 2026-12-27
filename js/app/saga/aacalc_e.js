@@ -4,6 +4,7 @@
 import { h } from '../base.js';
 import { calc, dec, linea, tablaDe } from './tradiciones.js';
 import { stress } from './aura.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
 const lineaOk = (t, ok) => h('p', { class: ok ? 'note' : 'warn', text: t });
@@ -246,6 +247,7 @@ function disputa(a, b, cfg) {
   const ganador = pa >= 5 ? 'b' : pb >= 5 ? 'a' : pa < pb ? 'a' : pb < pa ? 'b' : null;
   const esfuerzo = (d, sta) => { const r = stress(cfg.pif), tot = r.v + sta; return { tot, perd: tot < hecho ? 1 + (r.v === 0 ? r.pifia : 0) : 0, caras: r.caras.join(', '), pif: r.v === 0 && r.pifia > 0 }; };
   const ea = esfuerzo(a, a.sta), eb = esfuerzo(b, b.sta);
+  for (const [x, e] of [[a, ea], [b, eb]]) anotaTirada({ n: 'Disputatio: aguante', pjN: x.nom, dados: e.caras.split(', ').map(Number), total: e.tot });
   return { reg, pa, pb, ganador, hecho, ea, eb };
 }
 const filaTxt = (n, f) => [String(n[0]), n[1], f.ata + ' (dado ' + f.ra + ')', f.def + ' (dado ' + f.rd + ')', f.ven != null ? String(f.ven) : '—', f.deb != null ? String(f.deb) : '—', f.res != null ? String(f.res) : '—', f.txt];
@@ -280,6 +282,7 @@ function publico() {
   const pinta = () => { estado.textContent = 'Preguntas recibidas: ' + n + '. Niveles simbólicos perdidos: ' + Math.min(5, perdidos) + ' de 5' + (perdidos >= 5 ? ' (se queda sin argumentos).' : '.'); };
   const pregunta = () => {
     const d = A.leer(), r = dado(), ata = r + (tipo.get() === 'd' ? 6 : 3) + (adv.get() ? 3 : 0);
+    anotaTirada({ n: 'Pregunta del público', dados: [r], total: ata });
     const def = d.per + d.hab + dado() + penal(d, perdidos, 1) - (d.v.short ? 3 : 0), res = d.pre + d.rep + (d.v.strong ? 3 : 0);
     n++;
     let txt = 'Pregunta ' + n + ': Ataque del público ' + ata + ' (dado ' + r + ' + ' + (tipo.get() === 'd' ? 6 : 3) + (adv.get() ? ' + 3' : '') + ') contra Defensa ' + def + ': ';

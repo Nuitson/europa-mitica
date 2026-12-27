@@ -4,6 +4,7 @@
 import { h } from '../base.js';
 import { calc, dec, linea, sg } from './tradiciones.js';
 import { stress } from './aura.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
 const aviso = t => h('p', { class: 'warn', text: t });
@@ -208,6 +209,7 @@ function simuladorMelee() {
   const pinta = () => { cuenta.textContent = 'Eventos tirados hasta ahora: ' + n + '. Dados de pifia en la próxima tirada: ' + (1 + n) + '. Heridas leves de corta duración de los oponentes en el próximo evento: ' + n + '.'; };
   const tirar = () => {
     const pif = 1 + n, r = estres(pif);
+    anotaTirada({ n: 'Evento del torneo', dados: [r.v], total: r.v, pifia: r.v === 0 ? r.pifia : 0 });
     n++;
     if (r.v === 0 && r.pifia) { log.append(h('li', { text: 'Evento ' + n + ': ' + r.txt + '. Un accidente: caerse del caballo, romper el equipo o herir gravemente a un oponente.' })); }
     else {

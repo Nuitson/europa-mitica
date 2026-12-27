@@ -1,7 +1,7 @@
 /* Las actividades de la estación de las nuevas reglas oficiales sobre arte, academia, oficios, animales y nobleza (el motor es actosregla.js):
    «Art & Academe», «City & Guild», «Lords of Men» y la enseñanza a los animales domados de «Reinos de Poder: La Magia». */
 import { artOf, h } from '../base.js';
-import { conFuera, S } from './state.js';
+import { claveOficio, conFuera, S } from './state.js';
 import { abCost, entriesOf, numv, skey } from './rules.js';
 import { domasHasta, penDon } from './doma.js';
 import { carCampo, carDe, chk, dado, deVoz, filaRep, num, op, oficioCampo, pl, repCampo, repDe, s, sg, simpleD, suma, tieneOficio, txt, unMenos, unNivel, v } from './actosbase.js';
@@ -310,9 +310,9 @@ const torneo = { t: 'Ir de torneos', r: 'lom-torneos', g: 'Oficio y sociedad', d
   txt: ['De una estación de torneos se gana una sola recompensa, la más alta de las conseguidas. Las reglas de la melé y los rescates están en «Reglas varias» de la ficha y en la pantalla del máster.'] };
 const estable = { t: 'Dirigir una perrera, una halconera o una cuadra', r: 'lom-establos', g: 'Oficio y sociedad', da: '2 px de exposición', sirve: true, repite: ['que', 'bon', 'hab', 'n'], ini: () => ({ que: 'La cuadra', bon: '0' }),
   campos: x => [[op('que', 'Qué dirige', ['La perrera', 'La halconera', 'La cuadra']), txt('n', 'De quién', 'El castillo de…'), op('bon', 'Calidad', [['-1', 'Defectuosa (−1)'], ['0', 'Normal (0)'], ['1', 'Superior (+1)'], ['2', 'Excelente (+2)'], ['3', 'Regia (+3)']])],
-    op('hab', 'Con qué Habilidad', [['Manejo de animales', 'Manejo de animales ' + x.hab('Manejo de animales')]].concat((x.base.hab || []).filter(y => /^profesi/i.test(y.n)).map(y => [y.n, y.n + ' ' + x.hab(y.n)]))), x.est === 4 ? dado('t', 'Tirada de invierno: dado de estrés') : null],
+    op('hab', 'Con qué Habilidad', [['Manejo de animales', 'Manejo de animales ' + x.hab('Manejo de animales')]].concat((x.base.hab || []).filter(y => y.cat !== 'Reputaciones' && claveOficio(y.n)).map(y => [y.n, y.n + ' ' + x.hab(y.n)]))), x.est === 4 ? dado('t', 'Tirada de invierno: dado de estrés') : null],
   calc: x => {
-    const hab = s(x, 'hab') || 'Manejo de animales', H = x.hab(hab), b = v(x, 'bon'), pide = b > 0 ? b * (/^profesi/i.test(hab) ? 2 : 3) : 0, lin = [], req = [], n = s(x, 'que').toLowerCase(); let ok = pide > H ? 'Los animales no reciben el +' + b + ' de Condiciones de Vida.' : 'Los animales tienen ' + (b ? sg(b) + ' a sus' : 'las') + ' Condiciones de Vida' + (b ? '' : ' normales') + '.', res = 'dirige ' + n;
+    const hab = s(x, 'hab') || 'Manejo de animales', H = x.hab(hab), b = v(x, 'bon'), pide = b > 0 ? b * (claveOficio(hab) ? 2 : 3) : 0, lin = [], req = [], n = s(x, 'que').toLowerCase(); let ok = pide > H ? 'Los animales no reciben el +' + b + ' de Condiciones de Vida.' : 'Los animales tienen ' + (b ? sg(b) + ' a sus' : 'las') + ' Condiciones de Vida' + (b ? '' : ' normales') + '.', res = 'dirige ' + n;
     if (pide) lin.push('Para aprovechar el +' + b + ' hace falta ' + hab + ' ' + pide + ': tiene ' + H + '.');
     if (x.est === 4) { const t = x.w.t; if (!t) req.push(falta + 'la tirada de invierno.'); else { const L = suma([['Inteligencia', x.car('Inteligencia')], [hab, H], ['dado', t.v]]); lin.push('Tirada de invierno: ' + L.t + ' contra 9.'); const m = t.pifia ? ' Pifia: una catástrofe. Que el máster decida qué pierden.' : L.n >= 9 ? ' Está bien llevada.' : ' Falla: baja un grado de calidad hasta que un invierno acierte.'; ok += m; res += t.pifia ? ': catástrofe' : L.n >= 9 ? ', bien llevada' : ', baja un grado de calidad'; } }
     return { lin, req, ok, desc: 'Dirigir ' + n + (s(x, 'n') ? ' de ' + s(x, 'n') : ''), res };

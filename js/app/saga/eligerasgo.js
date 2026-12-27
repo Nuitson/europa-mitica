@@ -11,7 +11,7 @@
      o.elegir(nombre, px)     al pulsar una tarjeta (la ventana ya está cerrada) */
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, fmt, h, ICON, norm } from '../base.js';
 import { iconoHab } from './iconos.js';
-import { ABIL_CATS, ABIL_STD, tkey } from './state.js';
+import { ABIL_CATS, ABIL_STD, claveOficio, tkey, usoOficio } from './state.js';
 import { inp, openModal, sel } from './core.js';
 import { abCost, abLvl, artCost, artLvl, domName, guessCat, habCanon, manaArt, manaHab, multNum, multPx, multTxt, numv, traitLevel } from './rules.js';
 
@@ -20,7 +20,7 @@ const ORDENES = [['grupo', 'Por grupos'], ['cerca', 'Lo que menos PX necesita'],
 let ordenUlt = 'grupo';   // (the order chosen stays for the next time)
 
 /* the same trait written in two ways («Maestría de X» y «Maestría: X», «Sabiduría Enigmática» y «Sab. Enigmática») has one key */
-const claveRasgo = n => { const d = domName(n); return d ? 'dom:' + tkey(d) : artOf(n) || tkey(habCanon(n)); };
+const claveRasgo = n => { const d = domName(n); return d ? 'dom:' + tkey(d) : artOf(n) || claveOficio(n) || tkey(habCanon(n)); };
 
 function rasgosDe(o) {
   const { pj, base } = o, L = [], vistas = new Set();
@@ -35,7 +35,7 @@ function rasgosDe(o) {
   // the Arts are for magi and apprentices
   if (/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) ARTS.forEach(suelto);
   // the character's own Abilities go first, so they keep the name and the category of the sheet
-  base.hab.forEach(x => pon(x.n, 'hab', ABIL_CATS.includes(x.cat) ? x.cat : guessCat(x.n), { esp: x.esp || '' }));
+  [...base.hab].sort((a, b) => b.xp - a.xp).forEach(x => pon(x.n, 'hab', ABIL_CATS.includes(x.cat) ? x.cat : guessCat(x.n), { esp: x.esp || '' }));
   Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => pon(n, 'hab', c)));
   (pj.hechizos || []).forEach(s => { if (s && String(s.n || '').trim()) pon('Maestría: ' + String(s.n).trim(), 'dom', 'Maestrías de hechizos', hechizo(s)); });
   // what the reparto already has, and what the game lets raise, even if it is in no list
@@ -65,7 +65,7 @@ function openEligeRasgo(o) {
   const elige = n => { close(); o.elegir(n, st.px); };
   const tarjeta = x => {
     const c = x.c, sube = c.lv2 > c.lv, mult = multPx(base.fx, x.n, x.grupo), mana = x.tipo === 'arte' ? manaArt(base, artOf(x.n)) : x.tipo === 'hab' ? manaHab(base, x.n) : 0;
-    const sub = x.tipo === 'dom' ? [x.tec && x.forma ? x.tec + ' ' + x.forma : '', x.nivel ? 'nivel ' + x.nivel : ''].filter(Boolean).join(' · ') : x.esp || '';
+    const sub = x.tipo === 'dom' ? [x.tec && x.forma ? x.tec + ' ' + x.forma : '', x.nivel ? 'nivel ' + x.nivel : ''].filter(Boolean).join(' · ') : x.esp || (x.tipo === 'hab' ? usoOficio(x.n) : '');
     const color = x.tipo === 'arte' ? artOf(x.n) : x.forma || null;
     const marcas = [x.k === actual ? h('small', { class: 'vtag ok' }, 'Elegida ahora') : null,
       enOtras.has(x.k) ? h('small', { class: 'vtag warn', title: 'Otra fila de este reparto ya le da PX: están contados' }, 'En otra fila: +' + fmt(enOtras.get(x.k))) : null,

@@ -10,6 +10,7 @@ import { stress } from './aura.js';
 import { filaExtra } from './labregla.js';
 import { calc, dec, linea, tablaDe } from './tradiciones.js';
 import { PLIEGUES, parmaDe } from './resistencia.js';
+import { anotaTirada } from './registrotiradas.js';
 
 let DATOS = null;
 const cargar = () => DATOS || (DATOS = fetch('data/bonisagus.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { DATOS = null; throw e; }));
@@ -49,6 +50,7 @@ function estabilizar() {
   const mag = h('input', { type: 'number', inputmode: 'numeric', min: '1', value: '1', style: 'width:5em', 'aria-label': 'Magnitud del descubrimiento estabilizado' }), out = h('p', { 'aria-live': 'polite' });
   const tira = h('button', { type: 'button', class: 'btn ghost', onclick: () => {
     const m = Math.max(1, Math.round(Number(mag.value) || 0)), d = simple(), g = Math.max(0, m - d);
+    anotaTirada({ n: 'Dado simple (Bonisagus)', tipo: 'simple', dados: [d || 10], total: d });
     out.textContent = 'Dado simple: ' + d + '. Puntos de Avance: ' + m + '. Puntos de Informidad ganados: ' + g + (g > 2 ? ' (más de 2: tira para evitar el Crepúsculo)' : '') + '.';
   } }, 'Estabilizar (tirar el dado simple)');
   return h('section', { class: 'cr-card', style: 'margin:10px 0' }, [h('h3', { class: 'm-sub', text: 'Estabilizar un descubrimiento: Puntos de Informidad' }),

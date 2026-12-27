@@ -24,6 +24,7 @@ import { fichaRegla, libroDeRegla, reglaOf } from './reglasoficiales.js';
 import { ACTOS_OFICIO } from './actosoficio.js';
 import { ACTOS_MISTERIO } from './actosmisterio.js';
 import { ACTOS_INVESTIGA } from './actosinvestiga.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const ACTOS = [...ACTOS_OFICIO, ...ACTOS_MISTERIO, ...ACTOS_INVESTIGA];
 const EXPO = 'exposición: 2 px en algo relacionado.';
@@ -83,6 +84,7 @@ function actosPanel(d, pj, pjId, base, origId, hooks) {
         const v = lee(() => (simpleT ? simpleDe(F[c.k]) : dadosDe(F[c.k])));
         if (v === false) return;
         const z = simpleT ? { v: v || simple() } : v || estres(Math.max(1, c.pif || 1));
+        anotaTirada({ n: c.l, pj: x && x.pjId, d: z, tipo: simpleT ? 'simple' : 'estres', total: z.pifia ? 0 : z.v });
         w[c.k] = simpleT ? { v: z.v, txt: String(z.v) } : { v: z.v, txt: z.txt, pifia: !!z.pifia, ceros: (z.dados || []).filter(n => n === 0).length };
         delete F[c.k];
         redraw();

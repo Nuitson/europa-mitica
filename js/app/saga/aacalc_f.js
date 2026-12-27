@@ -8,6 +8,7 @@
 import { h } from '../base.js';
 import { calc, dec, linea, sg } from './tradiciones.js';
 import { stress } from './aura.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
 const arriba = x => Math.ceil(x - 1e-9);
@@ -27,10 +28,10 @@ function dadoSimple(base, fd) {
 
 /* una tirada de estrés con su pifia (un dado de pifia): { v, txt } */
 function tira(base, pifia) {
-  const r = stress(pifia == null ? 1 : pifia);
-  if (r.v === 0) return { t: r.pifia ? null : base, txt: r.pifia ? 'dado 0 y ' + r.pifia + (r.pifia === 1 ? ' cero' : ' ceros') + ' en los dados de pifia: PIFIA' : 'dado 0 sin pifia: total ' + base, pifia: r.pifia };
+  const r = stress(pifia == null ? 1 : pifia), d = r;
+  if (r.v === 0) return { d: d, t: r.pifia ? null : base, txt: r.pifia ? 'dado 0 y ' + r.pifia + (r.pifia === 1 ? ' cero' : ' ceros') + ' en los dados de pifia: PIFIA' : 'dado 0 sin pifia: total ' + base, pifia: r.pifia };
   const caras = r.caras.length > 1 ? ' (' + r.caras.join(', ') + ')' : '';
-  return { t: base + r.v, txt: 'dado ' + r.v + caras + ': total ' + (base + r.v), pifia: 0 };
+  return { d: d, t: base + r.v, txt: 'dado ' + r.v + caras + ': total ' + (base + r.v), pifia: 0 };
 }
 
 /* ---------- los artistas de producción (p. 114) */
@@ -60,6 +61,8 @@ function carteristas() {
     const L = Number(des.value) || 0, J = Number(leg.value) || 0, P = Number(per.value) || 0, A = Number(ale.value) || 0;
     const bl = L + J + (cap.checked ? 3 : 0), bv = P + A;
     const a = tira(bl), d = tira(bv);
+    anotaTirada({ n: 'Robar una cartera: ladrón', d: a.d, total: a.t || 0, pifia: a.pifia });
+    anotaTirada({ n: 'Robar una cartera: víctima', d: d.d, total: d.t || 0, pifia: d.pifia });
     const out = [linea('Ladrón:', 'Destreza ' + sg(L) + ' + Juego de manos ' + J + (cap.checked ? ' + 3 (multitud cautivada)' : '') + ' = ' + bl + '; ' + a.txt + '.'),
       linea('Víctima:', 'Percepción ' + sg(P) + ' + Atención ' + A + ' = ' + bv + '; ' + d.txt + '.')];
     if (a.pifia) out.push(linea('Resultado:', 'el ladrón pifia: lo pillan con la mano en la bolsa.'));
@@ -146,6 +149,7 @@ function experimento() {
     const Q = Number(aq.value) || 0;
     const simple = 1 + Math.floor(Math.random() * 10), bono = arriba(simple / 2), r = stress(1);
     const pifia = r.v === 0 && r.pifia > 0, v = r.v, caras = r.caras.length > 1 ? ' (' + r.caras.join(', ') + ')' : '';
+    anotaTirada({ n: 'Obra de arte', d: r, total: r.v, pifia: pifia ? r.pifia : 0 });
     const L = [linea('Bono del experimento:', 'dado simple ' + simple + ' ÷ 2, hacia arriba = +' + bono + '.'), linea('Dado de estrés:', pifia ? '0 con ' + r.pifia + (r.pifia === 1 ? ' cero' : ' ceros') + ' en el dado de pifia: PIFIA.' : v + caras + '.')];
     let k, t;
     if (pifia) { k = 0; t = 'Disaster: algo terrible destruye la obra y daña al artista: su Reputación de artista baja 1 punto entero' + (r.pifia > 1 ? ' y, por pifias múltiples, puede recibir un Defecto General menor (una pared que cae, un ojo perdido, la cara desfigurada…)' : '') + '.'; }

@@ -2,7 +2,7 @@
 import { artOf, ARTS, ARTS_T, DATA, DOCS, h, load, R, store, toNum } from '../base.js';
 import { botonMarca } from './botonmarca.js';
 import { page } from '../views.js';
-import { archivoDe, CASAS, CAT_OF, catLengua, catOficio, KEYP, S, SEASONS, tkey } from './state.js';
+import { archivoDe, CASAS, CAT_OF, catLengua, catOficio, claveOficio, KEYP, S, SEASONS, tkey } from './state.js';
 import { dbWrite, localPut, stamp } from './core.js';
 import { AFIN_POR, magiaFx, vdEffects, vdLabel, vdNest } from '../creation/rules.js';
 import { spellCat, vdInfo } from '../info.js';
@@ -279,6 +279,36 @@ const esMio = id => S.owner === true || !S.mios || S.mios.has(id) || esReserva(S
 /* the base sheet is closed once the character is finished (published): what changes comes from the seasons. Only a master reopens it (cerrada: false). A PNJ and a creature are the master's */
 const fichaCerrada = pj => !!pj && pj.publicado !== false && pj.cerrada !== false && !pj.pnj && pj.tipo !== 'Criatura';
 function canWrite() { return !!S.db && S.canWrite !== false; }
+/* permissions by section (saga/estado.permisos, set in «Opciones»): 'todo' | 'suyo' (only what is theirs) | 'no' (only the master).
+   What is missing: what the web has always allowed. A master can always; the server decides in any case */
+const PERMISOS_SERIE = { biblioteca: 'todo', armeria: 'todo', vis: 'todo', tesoreria: 'todo', cronica: 'todo', laboratorios: 'todo', virtudes: 'suyo', fuentes: 'todo', ficha: 'no', alianzas: 'no' };
+function nivelPermiso(sec) { const v = ((S.estado && S.estado.permisos) || {})[sec]; return v === 'todo' || v === 'suyo' || v === 'no' ? v : PERMISOS_SERIE[sec] || 'no'; }
+// linked to one of this account's characters, as the server looks at it (lib.php, deLosSuyos): pj, mago, personaje, dueno, or the season
+// it came out of (auto, est, the ids); in the armoury, also who carries it (donde, by name)
+function esDeMiPj(d, sec) {
+  const mio = id => typeof id === 'string' && !!S.pj[id] && esMio(id);
+  if ([d.pj, d.mago, d.personaje, d.dueno, d.avance && d.avance.pj, d.dueno ? null : d.previo].some(mio)) return true;
+  const est = '(.+)---?\\d+-[1-4]';
+  if ([['(?:estudio|extrae|obj|ca|libro|montalab)-' + est, d.auto], [est, d.est], ['(?:esc|obj|ca|av|cop)-' + est + '(?:-\\d+)?', d._id]]
+    .some(([re, v]) => typeof v === 'string' && mio((new RegExp('^' + re + '$').exec(v) || [])[1]))) return true;
+  return sec === 'armeria' && !!d.donde && Object.keys(S.pj).some(id => S.pj[id].nombre === d.donde && esMio(id));
+}
+// written by this account: the server says which (S.suyo, routes: core.js)
+const COL_DE = { biblioteca: [['libros', 'li'], ['textos', 'tx']], armeria: [['armeria', 'arm']], vis: [['vis', 'vis']], tesoreria: [['tesoreria', 'tes']], cronica: [['cronica', 'cro']], laboratorios: [['laboratorios', 'lab']], virtudes: [['virtudes', 'vd']] };
+const esMiDoc = (sec, doc) => !!S.suyo && (COL_DE[sec] || []).some(([col, k]) => { const id = doc._id || Object.keys(S[k] || {}).find(i => S[k][i] === doc); return !!id && S.suyo.has(col + '/' + id); });
+/* puede(section, doc?): without doc, adding; with doc, changing or deleting that one. «suyo»: made by this account (or the last to
+   save it) or of one of its characters. «no»: only their own laboratory and things */
+function puede(sec, doc) {
+  if (!canWrite()) return false;
+  if (S.owner === true) return true;
+  const n = nivelPermiso(sec);
+  if (n === 'todo') return true;
+  if (!doc) return n === 'suyo';
+  if (n === 'suyo' && ((!!S.uid && (doc.autor === S.uid || doc.por === S.uid)) || esMiDoc(sec, doc))) return true;
+  return (n === 'suyo' || sec === 'laboratorios' || sec === 'armeria') && sec !== 'alianzas' && esDeMiPj(doc, sec);
+}
+// the same words the server answers with
+const SIN_PERMISO = 'El máster no deja cambiar esta sección.';
 function slugify(s) { return tkey(s).slice(0, 40); }
 function newId(prefix) { return (slugify(prefix) || 'pj') + '-' + Math.random().toString(36).slice(2, 7); }
 // a malformed % sequence in the address (#100%) must not stop the page: keep the hash as it is
@@ -318,18 +348,21 @@ function lectoresTexto(id, anio, est, pjId) {
 const LORE_CASAS = new Set(CASAS.map(tkey));
 function guessCat(name) { return CAT_OF[tkey(name)] || catLengua(name) || (LORE_CASAS.has(tkey(name)) ? 'Conocimientos de Organización' : catOficio(name) || 'Otras'); }
 /* the section of an Ability of a sheet: the one written on it, but a trade that was put in Profesiones or Otras goes to its own */
-const catHab = (name, cat) => ((!cat || cat === 'Otras' || cat === 'Profesiones') && !CAT_OF[tkey(name)] && catOficio(name)) || cat || guessCat(name);
+const catHab = (name, cat) => ((!cat || cat === 'Otras' || cat === 'Profesiones') && (!CAT_OF[tkey(name)] || claveOficio(name)) && catOficio(name)) || cat || guessCat(name);
 /* starting xp + every season's allocation → totals per Art, Ability and Warping */
 /* Affinity (ArM5): creation xp in that Ability or Art rises by half, rounded up; season entries store it already applied */
 const afXp = (b, on) => { const m = on === true ? 1.5 : Number(on) || 1; return m > 1 ? Math.ceil(b * m) : b; };
 /* Lingüista (HoH:TL p. 25): every study total and the creation xp of any language, living or dead, rise by a quarter; on top of an Affinity
    if it has one. fx.cat: the category each Ability has on the sheet (vdEffects); without it, the one its name says */
 const esLengua = (fx, n, cat) => /^(Idiomas vivos|Lenguas muertas)$/.test(cat || (fx.cat && fx.cat[tkey(n)]) || guessCat(n)) || !!catLengua(n);
+/* what a Virtue gives an Ability (fx.af.hab, fx.mana.hab: keys by name); a trade counts however each of the two is written */
+const deVirtud = (ks, n) => { const k = tkey(n), of = claveOficio(n); return ks.includes(k) ? k : (of && ks.find(x => claveOficio(x) === of)) || ''; };
+const afHab = (fx, n) => !!deVirtud([...fx.af.hab], n);
 /* what the px of an Art or an Ability are multiplied by, and why: 1 if nothing does */
 function multPx(fx, n, cat) {
   const a = artOf(n);
   if (a) return fx.af.art.has(a) ? 1.5 : 1;
-  return (fx.af.hab.has(tkey(n)) ? 1.5 : 1) * (fx.len && !domName(n) && esLengua(fx, n, cat) ? 1.25 : 1);
+  return (afHab(fx, n) ? 1.5 : 1) * (fx.len && !domName(n) && esLengua(fx, n, cat) ? 1.25 : 1);
 }
 const multTxt = m => (m === 1.5 ? 'Afinidad' : m === 1.25 ? 'Lingüista' : m > 1 ? 'Afinidad y Lingüista' : '');
 const multNum = m => '×' + String(m).replace('.', ',');
@@ -357,7 +390,7 @@ function calc(pj, entries, skip, todo) {
   const hab = new Map();
   (pj.hab || []).forEach(x => {
     if (!x || !x.n) return;
-    const k = tkey(x.n), on = fx.af.hab.has(k), m = multPx(fx, x.n, x.cat), b = afXp(numv(x.base), m);
+    const k = tkey(x.n), on = afHab(fx, x.n), m = multPx(fx, x.n, x.cat), b = afXp(numv(x.base), m);
     hab.set(k, { n: String(x.n).trim(), esp: x.esp || '', cat: catHab(x.n, x.cat), base: b, paid: numv(x.base), xp: b, af: on, mult: m });
   });
   let inf = numv(pj.informidad), total = 0;
@@ -374,18 +407,21 @@ function calc(pj, entries, skip, todo) {
       if (juego && !deJuego && !(r.auto || r.corr || r.ahora)) return;
       const dn = domName(r.r);
       if (dn) { total += px; dom[tkey(dn)] = (dom[tkey(dn)] || 0) + px; return; }
-      const art = artOf(r.r), k = tkey(r.r);
+      const art = artOf(r.r), of = art ? '' : claveOficio(r.r);
+      let k = tkey(r.r);
       if (!art && k === 'informidad') { inf += px; return; }   // Informidad points are not experience
       total += px;
       if (art) { arts[art] += px; return; }
-      if (!hab.has(k)) hab.set(k, { n: String(r.r).trim(), esp: '', cat: catHab(r.r, r.cat), base: 0, paid: 0, xp: 0, implicit: true, af: fx.af.hab.has(k), mult: multPx(fx, r.r, r.cat) });
+      // («Profesión: Escriba» in a season and «Escriba» on the sheet are the same Ability)
+      if (of && !hab.has(k)) { const ya = [...hab.keys()].find(x => hab.get(x).cat !== 'Reputaciones' && claveOficio(hab.get(x).n) === of); if (ya) k = ya; }
+      if (!hab.has(k)) hab.set(k, { n: String(r.r).trim(), esp: '', cat: catHab(r.r, r.cat), base: 0, paid: 0, xp: 0, implicit: true, af: afHab(fx, r.r), mult: multPx(fx, r.r, r.cat) });
       hab.get(k).xp += px;
     });
   });
   return { arts, hab: [...hab.values()], inf, total, fx, dom };
 }
 /* Puissant (Maña): +2 to an Ability, +3 to an Art, whenever it is used */
-const manaHab = (c, n) => (c.fx && c.fx.mana.hab[tkey(n)]) || 0;
+const manaHab = (c, n) => (c.fx && c.fx.mana.hab[deVirtud(Object.keys(c.fx.mana.hab), n)]) || 0;
 const manaArt = (c, a) => (c.fx && c.fx.mana.art[a]) || 0;
 const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
 /* an Ability's score with its Puissant bonus (0 when the character lacks it) */
@@ -399,7 +435,16 @@ const HAB_CANON = { 'conocimiento-del-poder-infernal': 'Con. infernal', 'conocim
   'conocimiento-de-la-casa-merinita': 'Merinita', 'conocimiento-de-organizacion-merinita': 'Merinita', 'con-merinita': 'Merinita' };
 // (the book's «Artes Liberales (corrupta)»: the Flaw «Habilidades corruptas» says it, the name stays the Ability's)
 const habCanon = n => { const t = String(n || '').replace(/\s*\((?:corrupta|corrupto)\)\s*$/i, '').trim(); return HAB_CANON[tkey(t)] || t; };
-function habLevel(c, name) { const k = tkey(name), kc = tkey(habCanon(name)), hb = c.hab.find(x => tkey(x.n) === k) || c.hab.find(x => HAB_ALIAS[k] && tkey(x.n) === HAB_ALIAS[k]) || c.hab.find(x => tkey(habCanon(x.n)) === kc); return (hb ? abLvl(hb.xp) : 0) + manaHab(c, name); }
+// (a trade counts however it is written; with it twice on the sheet, the higher one, not the sum)
+function habLevel(c, name) {
+  const of = claveOficio(name);
+  if (of) {
+    const L = c.hab.filter(x => tkey(x.n) === tkey(name) || (x.cat !== 'Reputaciones' && claveOficio(x.n) === of));
+    return Math.max(0, ...L.map(x => abLvl(x.xp))) + Math.max(manaHab(c, name), ...L.map(x => manaHab(c, x.n)));
+  }
+  const k = tkey(name), kc = tkey(habCanon(name)), hb = c.hab.find(x => tkey(x.n) === k) || c.hab.find(x => HAB_ALIAS[k] && tkey(x.n) === HAB_ALIAS[k]) || c.hab.find(x => tkey(habCanon(x.n)) === kc);
+  return (hb ? abLvl(hb.xp) : 0) + manaHab(c, name);
+}
 /* Lab Total (ArM5 p. 102): Technique + Form (with their Puissant Art) + Intelligence + Magic Theory + the covenant's aura.
    From another magus' lab text, Adept Laboratory Student adds 6 and Weak Scholar takes 6; inventing without a text,
    Creative Block takes 3 (ArM5 p. 73, 52 and 61). mod: what the player adds (lab, familiar, specialty…); sim: the similar spell the magus knows.
@@ -461,7 +506,7 @@ function traitLevel(c, name) {
   if (art) return { lv: artLvl(c.arts[art]), xp: c.arts[art], art: true };
   const k = tkey(name);
   if (k === 'informidad') return { lv: abLvl(c.inf), xp: c.inf };
-  const hb = c.hab.find(x => tkey(x.n) === k);
+  const of = claveOficio(name), hb = c.hab.find(x => tkey(x.n) === k) || (of && c.hab.find(x => x.cat !== 'Reputaciones' && claveOficio(x.n) === of));
   return hb ? { lv: abLvl(hb.xp), xp: hb.xp } : { lv: 0, xp: 0, nuevo: true };
 }
 
@@ -565,4 +610,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
 const quedaArm = x => !!x && (x.cant === '' || x.cant == null || numv(x.cant) > 0);
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { heridaEspontanea, catHab, auraLab, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea };

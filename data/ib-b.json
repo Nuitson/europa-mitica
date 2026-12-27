@@ -1,0 +1,1480 @@
+{
+ "fuente": "«El Tribunal de Iberia» (CC BY-SA 4.0)",
+ "sec": [
+  {
+   "id": "b-pobladores",
+   "n": "Los primeros pobladores",
+   "pags": "62-67",
+   "pdf": 63,
+   "bloques": [
+    {
+     "p": "La historia y cultura hermética de Iberia está profundamente entrelazada con su historia y sociedad mítica; la huella de la política mundana se ha impreso en las actitudes del Tribunal desde que fuera ocupado por primera vez por la Orden tras la segunda reunión del Primer Tribunal y su constitución oficial en el séptimo Gran Tribunal (898)."
+    },
+    {
+     "p": "Esta sección narra de forma sucinta los hechos más importantes del Tribunal de Iberia en orden cronológico. A lo largo de la misma podrás encontrar numerosas entradas del Código Periférico, señaladas con el año de aprobación según la cronología ibérica oficial (establecida por la alianza de Duresca) y el Quaesitor presidente entre paréntesis. Dado que la fundación oficial del Tribunal se realizó en el 898, las entradas pretéritas fueron asimiladas con posterioridad al Código Periférico, aunque en aras de la simplicidad se recogen de la misma forma. Salvo que se indique lo contrario, todas las entradas han sido aprobadas en los Grandes Tribunales subsecuentes."
+    },
+    {
+     "p": "Cualquier personaje que supere una tirada de Inteligencia + Conocimiento del Tribunal de Iberia contra un factor de dificultad de 6 podrá conocer a grandes rasgos los hechos que se detallan en esta sección. Del mismo modo, cualquiera que supere una tirada de Inteligencia + Derecho Hermético de 6+ podrá recurrir a las entradas del Código Periférico de Iberia que aquí se describen. Ten en cuenta que hay varias excepciones a esta norma: en primer lugar, las reuniones acontecidas en Lucis hasta el 799 fueron registradas en dicha alianza, la cual desapareció un año después. Además, cualquier acta previa a los manuscritos de Duresca podría haberse perdido o haber sido destruida. Por último, la cláusula aprobada en el Tribunal de 1025 (ver la entrada del Código Periférico «Sobre el legado Diedne») implica que los registros relacionados con la Casa Diedne podrían haber sido modificados o eliminados. Por lo tanto, dicho conocimiento quedará en manos del narrador o la narradora para que lo utilice según considere oportuno."
+    },
+    {
+     "caja": "III. Historia y cultura hermética",
+     "p": [
+      "[…] la verdadera perfección humana […] consiste en la adquisición de las virtudes intelectuales, es decir, en concebir especies inteligibles que puedan proporcionarnos ideas sanas sobre asuntos metafísicos. En esto estriba el fin último del hombre, que confiere al ser humano una autentica perfección; le pertenece a él solo, por ella alcanza la inmortalidad, y por ella el hombre es realmente hombre.27"
+     ]
+    },
+    {
+     "n": "27 Fragmento de Guía de perplejos de Maimónides (traducción de David Gonzalo Maeso)."
+    },
+    {
+     "h": "Los primeros pobladores"
+    },
+    {
+     "p": "La Orden de Hermes se fundó en Durenmar (domus magna de la Casa Bonisagus) en el año 767; tanto Bonisagus como el resto de los Fundadores pronunciaron el Juramento Hermético en lo que se dio a conocer como la primera reunión del Primer Tribunal de la Orden. Ese mismo año, Flambeau se marchó junto con varios de sus seguidores hacia los Pirineos, donde entre los años 767 y 773 fundó la poderosa y mítica alianza de Val-Negra (antigua domus magna de la Casa Flambeau, constituida oficialmente en el 774), alrededor de la que se acabaría formando un Tribunal regional. Muchos otros magi partieron entonces tras los Fundadores y se establecieron en otros lugares de la Europa Mítica siguiendo el modelo de la alianza de Durenmar."
+    },
+    {
+     "p": "Durante aquellos días todavía no se habían creado los Tribunales regionales. De hecho, no fue hasta el año 773, durante la segunda reunión del Primer Tribunal del Rin (también llevada a cabo en Durenmar), cuando se constituyeron oficialmente. Sin embargo, en esta reunión no se definieron sus fronteras ni todas las demarcaciones actuales; los Tribunales no eran más que agrupaciones de alianzas afines y, para que pudieran constituirse, debían estar compuestos por un mínimo de cuatro alianzas y doce magi."
+    },
+    {
+     "p": "A pesar de estar dispersos, había pocos miembros de la Orden en Europa y los magi tenían que seguir acudiendo a Durenmar para seguir en contacto con el poder central y legislar cualquier disputa que surgiera entre ellos. En estos tiempos, la confianza entre los magi de la Orden no era especialmente sólida, por lo que la región de lo que sería el futuro Tribunal de Iberia vivió un tímido florecimiento de pequeñas alianzas pobladas por uno o dos magi herméticos. Los primeros cuatro emplazamientos herméticos de la Península evitaron el campo de atracción de la poderosa Val-Negra en los Pirineos y se fundaron tras la segunda reunión del Primer Tribunal, quedando constituidas durante el primer Tribunal del Rin, en el año 780. Así nacieron Salionca, Brigantia, Duresca y Lucis, todas ellas en el norte de la Península y retiradas, por tanto, de los temidos saḥirs (hechiceros no herméticos que habían acabado con la vida del maestro de Flambeau y que vivían en al-Ándalus)."
+    },
+    {
+     "p": "De estas cuatro alianzas, Salionca y Brigantia (ambas habitadas a día de hoy) fueron ideadas por Flambeau como plazas fuertes desde donde poder articular la expansión de la Orden mediante la conquista mágica de las extensas tierras de de Salionca y Brigantia atravesaron los Pirineos, se asentaron en las cercanías del río Ebro, no muy lejos de Val-Negra, pero a suficiente distancia como para gobernar una vasta región independiente de la alianza del Fundador. Allí celebraron una reunión de la que no quedó ningún registro escrito, ya que no fue más que una discusión militar para debatir las mejores estrategias de ataque a los enclaves no herméticos que los magi de aquel tiempo conocían, y posiblemente también se decidió en ese momento el emplazamiento de Brigantia."
+    },
+    {
+     "caja": "Las campañas de Grimoald Niger",
+     "p": [
+      "Algunos seguidores de la Casa Flambeau del Tribunal consideran que el vasco Grimoald Niger filius Flambeau (uno de los fundadores de Salionca) fue una pieza fundamental en la creación del Tribunal de Iberia. Este poderoso magus participó en las primeras campañas llevadas a cabo para dominar la Península, y de él se conserva una crónica, probablemente escrita por uno de sus seguidores o quizás uno de sus aprendices (nadie se pone de acuerdo en este punto), que supuso una importante fuente de conocimiento para el trabajo de cartografía que más tarde asumirían los Mercere para la localización de recursos mágicos de la Península. Además, es costumbre entre los Flambeau seguir la ruta descrita en esta crónica para rememorar las hazañas de Grimoald.",
+      "Aunque el manuscrito original se perdió, los magi de Salionca conservan una transcripción de principios del siglo ix, a partir de la cual se hicieron numerosas copias. Debido a ello, todo aquel interesado en estas crónicas puede encontrarlas en la biblioteca de Salionca, donde a cambio de un peón de vis puede copiarlas o estudiarlas según sea su deseo.",
+      "Comentarii de Bello Iberico",
+      "Tractatus de Conocimiento del Tribunal de Iberia Calidad 6 Narrado en tercera persona y escrito en verso, el libro se divide en tres partes de dimensiones desiguales (la extensión disminuye y el detalle se pierde a medida que avanza el texto, de forma que la tercera parte es sustancialmente más breve que la primera).",
+      "En la primera parte del relato, que engloba sus periplos por el norte de Iberia, el cronista ubica el comienzo de la acción en el monte Orçiren çorita, del que dice que es su primera parada tras abandonar Val-Negra en los Pirineos. Algunos han recurrido a este texto con la esperanza de encontrar en él alguna evidencia acerca del paradero de la antigua domus magna Flambeau; sin embargo, como sucede con muchas partes de este relato, el texto es enrevesado y obscuro, y no ofrece más que pistas equívocas que no han permitido que nadie pueda sacar nada en claro, aunque eso no quita para que en cada generación surja alguien con el deseo de volver a intentarlo.",
+      "En el texto, tras bajar del monte, Grimoald y los suyos atraviesan Roncesvalles y siguen la antigua vía romana del Ebro hasta llegar a un cortado junto a un río donde se describe una piedra blanca del tamaño de una mesa pequeña. Hoy está plenamente aceptado que este debió ser el lugar que Grimoald y los suyos eligieron para establecer el fuerte de Salionca. Desde aquí se describe cómo la comitiva sigue la calzada romana que cruza el territorio de los vascones hasta llegar a Abelania, donde el cronista narra sin apenas adornos cómo Grimoald se para a rezar a los pies de la tumba del rey Pelagius y su reina Gaudiosa. A partir de este punto se describen diversos encuentros con hechiceros no herméticos, posiblemente antiguos integrantes del culto de Mercurio o del culto romano de Mitra. Al final de esta parte aparece descrito el combate que mantuvo Grimoald con el hechicero Leuvigild, al que consiguió derrotar tras nueve meses de lucha. Según el cronista, esta victoria supuso un gran avance para la Orden en Iberia: «además de pacificar los entornos más inmediatos a Val-Negra, con la capitulación de Leuvigild se unieron el resto de los hechiceros pertenecientes a los antiguos cultos romanos de toda Iberia», apreciación que los estudiosos del tratado consideran exagerada, si bien es cierto que los antiguos seguidores de Mercurio de la Península emigraron a Provenza (cuyo culto fue revitalizado en Val-Negra bajo la guía de Priamitus de Mercere y la ayuda de Apromor de Flambeau), donde aún se puede encontrar su legado en 1220.",
+      "Tras su lucha con Leuvigild, Grimoald y los suyos siguen su periplo hasta llegar a las tierras de los gigantes pataricos (ver página 146), donde, tras un violento combate descrito en más de cien versos, el cronista finaliza abruptamente con el triunfo de los Flambeau sobre Equión, monarca de los gigantes. Sin más preámbulos, la narración continúa entre referencias geográficas hoy perdidas (aunque se cree que debían encontrarse en el antiguo reino de Asturias) con el asalto mágico que los Flambeau de Grimoald lanzaron contra los vates o augures astures. En la narración, el líder de las huestes astures, un sacerdote hieroskópo,xx recibe el nombre de Balaudos Petrocirios. A pesar de la importancia de este encuentro, el cronista lo resuelve en apenas cincuenta versos; en su descripción, el enfrentamiento termina al comienzo del segundo año, cuando en el solsticio de verano del 778 Grimoald acaba con Balaudos y deja la lucha en manos de uno de sus aprendices, al que no nombra, para seguir avanzando hacia el oeste.",
+      "El relato continúa hacia los territorios galaicos, donde, en el fin del mundo, Grimoald se enfrenta a lo que a todas luces parecen tempestiarios (ver página 299). Este encuentro es aún más breve que el anterior. Según el cronista, Grimoald destruye al líder de los tempestiarios y aniquila a todos sus seguidores, permitiendo la fundación de la alianza de Brigantia, a la que nombra como Geriona. Por supuesto, el valor histórico de este encuentro es escaso, pues los conflictos con los tempestiarios se prolongaron hasta finales del siglo viii. Terminado este encuentro, el copista da gracias a Dios y da por finalizada la primera parte de las crónicas de Grimoald Niger.",
+      "En la segunda parte del libro, el cronista narra el viaje de Grimoald y sus compañeros de armas hacia el sur de Iberia. Se nombra su paso por la ciudad de Velegia, la región de las Bardulias y su llegada a las orillas del río Durius. Tras cruzar su cauce, el relato se centra en la descripción de varios lugares de poder y trata por encima algunos encuentros con hechiceros no herméticos a quienes Grimoald somete sin dificultades. Esta parte concluye con la conquista de Augusta Emerita, donde Grimoald derrota a los adoradores de los démones (ver El Reino del Poder Mágico, página 106) de la segunda esfera en veintiún días. El copista añade la fecha de finalización de la copia de esta parte y realiza un epílogo ensalzando la valentía de los Flambeau frente al resto de Fundadores.",
+      "La tercera parte del libro es la más breve y narra las batallas de Grimoald contra los saḥirs. El estilo cambia en estas últimas páginas, pues pasa del verso a la prosa rimada (quizás por la muerte del anterior cronista o por tratarse de un texto apócrifo añadido con posterioridad). La epopeya culmina con el combate y victoria de Grimoald contra una docena de yinn en las Columnas de Hércules, descrito de forma somera en menos de cien líneas. Su final es ambiguo, pues insinúa que, tras la victoria, Grimoald se sumió en un Crepúsculo del que aún no ha regresado: «persiguió a los demonios en su huida y desapareció del mundo». El libro termina con un epílogo del copista que Salionca nunca divulga con las copias que proporciona a los visitantes. ¿La razón? Nunca se han prestado a explicarla."
+     ]
+    },
+    {
+     "n": "XX Descritos por el geógrafo griego Estrabón (siglo i a. C.), se trata de una casta sacerdotal de Asturias (augures) encargada de sacrificar a los prisioneros de guerra y realizar predicciones estudiando sus entrañas, con capacidades adivinatorias sobre la observación del vuelo de los pájaros y los relámpagos."
+    },
+    {
+     "p": "Descritas con gran detalle en el libro de las campañas de Grimoald Niger, las guerras llevadas a cabo por los Flambeau pacificaron las regiones aledañas a los Pirineos, el cuadrante noroccidental de la Península (salvo los dominios de los hechiceros galaicos, tanto tempestiarios como vates) y la meseta peninsular hasta Sierra Morena, donde comenzaba el dominio de los saḥirs. Por supuesto, tanto Salionca como Brigantia tuvieron un papel predominante durante este primer periodo."
+    },
+    {
+     "p": "Durante las batallas para conquistar la Península, los grupos no herméticos que no pudieron contener las embestidas de los Flambeau acabaron uniéndose a la Orden. Pero, a pesar de los esfuerzos de estos, no se conquistó toda Iberia durante este primer periodo. De hecho, los magi que aborrecen aquellos años de barbarie señalan que tan solo se conquistó una pequeña parte de todo el territorio del actual Tribunal; a pesar de toda la sangre vertida, ni siquiera el norte de Iberia quedó del lado de la Orden, pues los vates y los tempestiarios crearon una resistencia formidable a la ocupación hermética."
+    },
+    {
+     "p": "Los pésimos resultados de estas campañas han sido usados a menudo por los Criamon de la Península para compararlos con los éxitos alcanzados mediante la diplomacia en los años siguientes. Según ellos, fue entonces cuando se gestó la identidad del futuro Tribunal de Iberia. Para más inri, hay quienes recalcan que en este tratado del siglo viii se describen gran cantidad de tradiciones no herméticas de las que hoy no queda nada, algunas realmente fabulosas, según la explicación que hacen de ellas. Los Flambeau menosprecian tales ideas y en más de una ocasión se han llevado disputas de esta índole a los Tribunales o se ha mediado a través de certamina o Guerras de Magi."
+    },
+    {
+     "caja": "Las sorginas",
+     "p": [
+      "La historia de las brujas vascas y navarras se narra en el manual del Tribunal de Provenza (ver bibliografía), ya que sus límites engloban la mayoría de sus territorios. Esta tradición brujesca permaneció ajena a la Orden cuando otras tradiciones menores se unieron a la Casa Ex Miscellanea. Los intentos por anexionarla fracasaron y en 1220 siguen sin formar parte de la Orden de Hermes.",
+      "Iberia. Por ese motivo, cuando los que serían los fundadores"
+     ]
+    },
+    {
+     "caja": "De belli flambonis",
+     "p": [
+      "[…] si el combatiente advierte el fuego que anuncia la guerra […], se moviliza para el combate y se prepara para él como si hubiera visto por el sentido el combate mismo. […] La apreciación que él tiene de las cosas futuras procede de su apreciación de las cosas actuales.28"
+     ]
+    },
+    {
+     "n": "28 Fragmento del Comentario medio al libro «Sobre el alma» de Aristóteles (traducción de Abdelali Elamrani-Yamȃl, sacado del tratado Sobre el intelecto )."
+    },
+    {
+     "h": "La Predicación"
+    },
+    {
+     "p": "Los eruditos herméticos señalan el año 782 como el inicio de un periodo que denominan «la Predicación», y que coinciden en finalizar en el año 800, un año después de la celebración del tercer Gran Tribunal."
+    },
+    {
+     "p": "Este periodo supuso el inicio del cambio de la política de los magi de la región, pues se produjeron las primeras treguas y comenzaron las negociaciones con las tradiciones no herméticas de la Península, dejando a un lado los conflictos bélicos que habían imperado hasta el momento. Las figuras más relevantes fueron tanto Ranemiro de Sahagún (ver recuadro de la página siguiente) como Tancoystl de Diedne, fundadora de Duresca."
+    },
+    {
+     "p": "En el año 780, poco después de la desaparición de Grimoald Niger, los magi de la Península acudieron al Rin para celebrar su primer Tribunal. Durante el encuentro, Ranemiro de Guernicus expuso las dificultades que se estaban encontrando en la Península: vates, tempestiarios y saḥirs se oponían con fuerza a los avances de la Orden y, tras siete años de luchas, el conflicto se había intensificado. Ranemiro y Tancoystl solicitaron entonces una votación para que los Flambeau que luchaban en la Península les dieran una tregua, que solo aceptaron tras excluir a los saḥirs de cualquier tipo de negociación. El Tribunal del Rin suscribió el acuerdo entre los magi de la Península y Ranemiro emplazó a sus sodales en Lucis para formalizar los detalles de la tregua."
+    },
+    {
+     "h": "Lucis, el primer encuentro peninsular"
+    },
+    {
+     "p": "En el 782, Ranemiro hospedó en Lucis el encuentro para definir los términos de la tregua entre la Orden y los tempestiarios galaicos y vates astures, abriendo la que sería la primera acta regional peninsular, atendida por las cuatro únicas alianzas de la región, a saber: Lucis, Salionca, Duresca y Brigantia."
+    },
+    {
+     "p": "El encuentro planteó los términos de la tregua desde el perjuicio que la guerra les estaba ocasionando y se estableció un plazo no superior a diez años (hasta el 792) para conseguir la unión de los linajes del norte de la Península a la Orden. Si pasado ese tiempo no se llegaba a un acuerdo, las negociaciones se darían por finalizadas y se procedería a someterlos por la fuerza."
+    },
+    {
+     "h": "Las negociaciones con los vates y los tempestiarios"
+    },
+    {
+     "p": "Tancoystl de Diedne fue la encargada de hacer llegar la decisión tomada al líder espiritual de los vates, Clutoso, y a su sacerdote hieroskópo, Ágila (hijo de Balaudos Petrocirios), pues estaba en buenas relaciones con ellos. Los dos aceptaron encontrarse en Lucis con Ranemiro, donde este registró de forma minuciosa sus entrevistas y donde, dos años después, los vates aceptaron unirse a la Orden a condición de que sus misterios se quedaran en la Casa Diedne y fueran respetados sus lugares de culto."
+    },
+    {
+     "caja": "Ranemiro de Sahagún",
+     "p": [
+      "Ranemiro nació en Sahagún, cerca del santuario Domnos Sanctos que guardaba las reliquias de los santos Facundo y Primitivo. Cuando todavía era niño, su tío Alfonso, un mozárabe de la nobleza de Toledo, decidió llevarlo a estudiar a la abadía de Montecassino, en la Terra Sancti Benedicti.",
+      "Ranemiro tomó los votos de la orden Benedictina y estudió los 73 capítulos de la Regula Sancti Benedicti. Aunque podría haberse quedado en Montecassino, decidió regresar a Iberia para formar parte de un pequeño grupo de religiosos liderados por Máximo y Fromestano que, con la venia del rey de Asturias, Fruela I, estaban erigiendo en Oueto (no lejos de las ruinas romanas de Lucus Asturum) un monasterio dedicado al mártir valenciano san Vicente.",
+      "Ranemiro oyó hablar por primera vez de la Orden de Hermes durante su segundo invierno en el ya acabado monasterio de San Vicente, de boca de un noble italiano llamado Oderisio. El caballero, que había pedido refugio de la tormenta, les habló de esa nueva Orden: «formada por mujeres y hombres, e inspirada en las escrituras del santo Bonisagus». Cuando se fue, todos lo tomaron por un loco… Sin embargo, a la semana de su partida, Ranemiro tuvo una revelación mientras dormía: san Benito le habló al oído derecho y le encomendó que cuidara de la nueva Orden para que no cayera en el pecado y estuviera así al servicio de Dios.",
+      "Aunque al principio Ranemiro no dio importancia a aquel «sueño», a la semana comenzaron a sangrarle los oídos y a llorarle los ojos, señales que interpretó como un castigo por su desacato. Para solucionarlo, Ranemiro pidió permiso al abad Fromestano para abandonar el monasterio y llevar a cabo su sagrada misión. En seguida supo que había hecho lo correcto, porque al día siguiente sus oídos dejaron de sangrar y su visión dejó de estar enturbiada por las lágrimas. Antes de salir de la Península, visitó a su tío Alfonso en Toledo y se confesó ante el mismísimo Elipando, arzobispo de la ciudad, quien lo confirmó en su tarea. Así, en Santa María de Alfizén, Ranemiro juró llevar a cabo lo que san Benito le había pedido.",
+      "Sin muchos indicios, Ranemiro siguió las pocas pistas que había dejado Oderisio y sus pesquisas le llevaron hasta el Piamonte, desde donde llegó a Harco, domus magna de la Casa Mercere (no muy lejos, Flambeau luchaba en los Alpes contra el hechicero Varstus, y en Iberia, Grimoald y los suyos se abrían camino a fuego hacia el sur de la Península). En Harco, Ranemiro fue recibido por uno de los hijos de Mercere, Priamitus, y, tras conversar unos días con él, le franqueó el paso hacia Durenmar, donde fue adiestrado en las Artes y la teoría hermética por el Fundador Guernicus. Al terminar su aprendizaje, Ranemiro regresó a Oviedo, donde comenzó a idear la forma de llevar a cabo su sagrada tarea. uno de los ancianos se presentó en Duresca para decirle que estaban dispuestos a llegar a un acuerdo con ciertas condiciones: los tempestiarios debían formar una nueva Casa para mantener sus misterios a salvo y ron. La magnitud del enfrentamiento llamó la atención de los mundanos del reino de Asturias y Tancoystl volvió a convocar a los magi peninsulares en su alianza de Duresca en el año 794."
+     ]
+    },
+    {
+     "p": "Su claudicación fue un punto de inflexión para muchos otros hechiceros de tradiciones más pequeñas, a los que la paz con los vates sirvió como acicate para acudir a Duresca o Lucis para informarse acerca de la Orden sin correr riesgos. Pero no sucedió así con los tempestiarios. En el 785, Ranemiro resultó gravemente herido cuando violó uno de sus santuarios y Tancoystl tuvo que hacerse cargo de las negociaciones. A pesar de las advertencias de Ágila (en sus vaticinios no había más que guerra), la Diedne siguió acercándose a ellos hasta ser aceptada entre los sacerdotes de las tempestades, momento en el que logró sentar a uno de sus ancianos frente a Ranemiro, en el 787, previo juramento de guardar silencio sobre los secretos del culto. Cuatro años después, los magi peninsulares acudieron al Tribunal del Rin a anunciar el éxito de sus negociaciones. Para desagrado de los Flambeau, el Tribunal quedó tan complacido que se amplió el tiempo de las negociaciones en diez años más."
+    },
+    {
+     "p": "Ese mismo año, Ranemiro convocó de nuevo a los magi peninsulares para renovar los términos de la tregua que los Flambeau habían firmado en el 782 y tratar algunos asuntos propios de los magi de la Península para poder exponerlos en el siguiente Tribunal del Rin. Sin embargo, una estación después de dicha reunión, Tancoystl descubrió que la situación había cambiado radicalmente. Los tempestiarios parecían haber perdido el poco interés que tenían en pertenecer a la Orden y le prohibieron la entrada a sus santuarios. La Diedne no volvió a tener noticias hasta el verano del 792, cuando Ranemiro tenía que expulsar a los sacerdotes cristianos que vivían cerca de sus santuarios. Tancoystl supo entonces que no habría negociación posible y, al transmitírselo a Ranemiro, este no quiso seguir adelante. Ese mismo año, Tancoystl volvió a convocar a todos los magi en Duresca y anunció que las negociaciones habían fracasado."
+    },
+    {
+     "h": "La caída de los tempestiarios"
+    },
+    {
+     "p": "Ranemiro se hizo a un lado para dejar paso a los Flambeau y los Tremere de la Península, ahora dirigidos por el líder de Brigantia, Dehewint de Flambeau. Para consternación de Tancoystl, Ranemiro faltó a su palabra y les facilitó toda la información que había obtenido en las negociaciones con los tempestiarios: identidades, poderes conocidos, asentamientos y santuarios, aunque no pudo entregarles los secretos que solo ella sabía y que se guardó para sí misma."
+    },
+    {
+     "p": "Los magi atacaron las poblaciones septentrionales donde sabían que vivían los hechiceros, pero sin abatir un solo tempestiario: era como si adivinaran sus movimientos. Sin embargo, se llevaron muchas vidas inocentes, y cuando los tempestiarios contraatacaron, su respuesta fue terrible: las tormentas asolaron el norte peninsular durante meses; se anegaron tierras, se crispó la mar (hasta hacer imposible su navegación), Brigantia fue destruida y Dehewint y dos Tremere que habían abandonado la efímera alianza de Prima murie-Durante la reunión se acusó a Tancoystl y a los antiguos vates de haber colaborado con los tempestiarios y Ranemiro les obligó a compartir los secretos de los hechiceros de las tormentas y a permanecer en Duresca. Con métodos poco ortodoxos, Ranemiro consiguió de su antigua amiga la información que los magi de la Orden anhelaban: la localización del santuario y foco de poder más importante de los tempestiarios, ubicado en la costa occidental asturiana. Durante el equinoccio de primavera del 794 los magi peninsulares realizaron un ritual para arrasar la playa donde los tempestiarios adoraban a sus dioses, destruyendo el foco de su poder y, posiblemente, la fuente de vis más abundante de Iberia. El golpe fue definitivo. Tras la batalla, la mayoría de los tempestiarios prefirió morir a unirse a la Orden; los que lo hicieron (jóvenes en su mayoría) se unieron a la Casa Diedne, así que los misterios interiores de los tempestiarios se perdieron, por lo que los descendientes de los que sobrevivieron no poseen sino una pequeña fracción de su poder (ver página 299)."
+    },
+    {
+     "h": "La expulsión de Ranemiro y la desaparición de Lucis"
+    },
+    {
+     "p": "Las consecuencias de la batalla contra los tempestiarios llegaron hasta el Tribunal del Rin, y Ranemiro, como Quaesitor al cargo de las negociaciones, tuvo que comparecer en el Gran Tribunal del 799. Guernicus sentenció que la batalla contra los tempestiarios había violado el Código, por lo que Ranemiro perdió su autoridad quaesitorial y fue expulsado de la Orden. Al resto de magi peninsulares se les amonestó y se les impuso una multa a pagar en siete años."
+    },
+    {
+     "p": "Tras la expulsión, el anciano Ranemiro, que no había realizado su ritual de longevidad por creerlo contrario a la voluntad de Dios, regresó a su alianza, se encerró en su capilla y se puso a rezar. Así debería haberlo encontrado el antiguo aprendiz de Grimoald, Égica de Flambeau, cuando acudió a cumplir con la sentencia del Gran Tribunal durante la primavera del año 800; sin embargo, al llegar a Lucis no descubrió más que unas ruinas, de apariencia inexplicablemente antigua. Según reportó el único superviviente de la alianza, Tello de Guernicus filius Ranemiro, su parens y Lucis habían ascendido al reino divino. A pesar de lo extraño de la declaración, Égica confirmó la existencia de una poderosa aura divina en el lugar."
+    }
+   ]
+  },
+  {
+   "id": "b-transicion",
+   "n": "La Transición",
+   "pags": "67-70",
+   "pdf": 68,
+   "bloques": [
+    {
+     "h": "La Transición"
+    },
+    {
+     "p": "La desaparición de Lucis marca el final del segundo periodo de la historia de Iberia y el inicio de lo que los eruditos llaman «la Transición». En este periodo comenzó la desintegración del Imperio carolingio, se produjo la diferenciación de los Tribunales regionales y aconteció la primera crisis de la Orden. La figura más destacada de este tiempo es Somnus de Tremere, un anciano magus llegado de Lycaneon en el 801, cuyo final coincide con el término de este periodo y la Ruptura."
+    },
+    {
+     "p": "Tras la desaparición de Lucis, Salionca convocó una reunión en el 801 para concretar cómo pagar la multa que el Gran Tribunal les había impuesto. Para poder sufragar la multa y las pérdidas que habían sufrido debido a las guerras, los magi redactaron una primera cláusula de lo que sería el futuro Código Periférico de Iberia y que a la postre serviría para financiar las guerras contra los saḥirs hasta el año 864 (ver más abajo). Sin embargo, cuando llevaron su propuesta al Gran Tribunal del 817, el encuentro no aprobó su propuesta y los magi peninsulares decidieron aplicarla en su territorio a pesar de no haber sido constituidos como Tribunal regional por falta de quorum."
+    },
+    {
+     "f": "801 d. C., Sobre el impuesto ibérico"
+    },
+    {
+     "p": "(Quinto de Guernicus)"
+    },
+    {
+     "p": "Toda alianza peninsular que pueda demostrar su trabajo para con la Orden podrá pedir una retribución para sufragar los gastos de su labor. Para poder satisfacer dichas demandas, todas las alianzas peninsulares deben entregar al tesoro de Salionca tres peones de vis de cualquier Arte cada lustro. Una misma alianza no puede solicitar este servicio dos veces en un plazo inferior a diez años. Las solicitudes serán evaluadas por los jueces peninsulares y la vis será custodiada en Salionca."
+    },
+    {
+     "p": "Además, el encuentro decidió reunir y custodiar las actas existentes peninsulares en la alianza de Salionca. Para acatar esta norma, Duresca hizo entrega de las actas del encuentro que habían mantenido en el 794, en el que se acordó atacar el foco de poder de los tempestiarios."
+    },
+    {
+     "f": "801 d. C., Sobre las actas peninsulares"
+    },
+    {
+     "p": "(Quinto de Guernicus)"
+    },
+    {
+     "p": "Las actas peninsulares serán custodiadas en la alianza de Salionca."
+    },
+    {
+     "h": "La lucha contra Damhan-Allaidh"
+    },
+    {
+     "p": "La Orden vivió su primera crisis global durante este segundo periodo del futuro Tribunal de Iberia. Mientras los magi peninsulares seguían luchando contra los saḥirs en al-Ándalus, en las islas británicas apareció el hechicero Damhan-Allaidh, el cual frenó en seco los avances de la Orden en aquellas tierras (ver Ars Magica, página 12). Entre las magae que habían acudido a luchar contra Damhan-Allaidh se encontraba Tancoystl, pues conocía bien el terreno en el que se desarrollaba la guerra de guerrillas. Sin embargo, cuando el enfrentamiento terminó y Pralix sorprendió a la Orden con la creación de la Ordo Miscellanea, Tancoystl se unió a ella."
+    },
+    {
+     "p": "Cuando la noticia llegó a Duresca, los antiguos tempestiarios y vates de la Casa Diedne también se unieron, y los que no, abandonaron la alianza y fundaron la alianza Diedne de Mons Vindius. Duresca quedó por tanto habitada por renegados, aunque no llegó a estar expulsada ni dos años. Durante el cuarto Gran Tribunal del 817 se creó la Casa Ex Miscellanea y la Orden condonó las penas de sus integrantes. A pesar de las demandas de los Flambeau de la Península, Duresca evitó ser castigada y se revocaron sus crímenes en relación con la Ordo Miscellanea. Como consecuencia, Duresca volvió a estar al amparo del Código Hermético y pasó a estar habitada enteramente por magi de la Casa Ex Miscellanea."
+    },
+    {
+     "h": "La llegada de Priamitus de Mercere"
+    },
+    {
+     "p": "Cuatro años después de la muerte del Fundador Mercere, su hijo Priamitus (fundador del culto hermético de Mercurio) y el hijo de este (un Boina Roja mozárabe llamado Don Šaybān) acudieron a la Península para emprender un ambicioso plan: la construcción de la primera Casa Mercer peninsular y los portales Mercere. Para ello se pusieron en contacto con Somnus de Tremere, de la alianza de Secunda, y el anciano magus convocó a todos los magi peninsulares en el año 822, esta vez emulando completamente las reuniones del Rin, con la esperanza de poder fundar un Tribunal regional durante el siguiente Gran Tribunal (que sería el quinto, en el 832)."
+    },
+    {
+     "p": "El encuentro celebrado en Secunda se centró en atender la solicitud de Priamitus para la fundación de la primera Casa Mercer de la Península y la construcción de los portales Mercere. Los magi peninsulares les dieron la bienvenida y se acordó la compra (a partes iguales entre las alianzas de la Península y la alianza de Harco) de un magnífico edificio en el interior de la muralla romana de la ciudad de Barcelona, que Priamitus llamó Aedes Saturni. Adicionalmente, los magi peninsulares aprobaron la modificación y creación de las siguientes entradas de sus actas no oficiales."
+    },
+    {
+     "f": "822 d. C., Sobre el impuesto ibérico II"
+    },
+    {
+     "p": "(Tello de Guernicus)"
+    },
+    {
+     "p": "Como «Sobre el impuesto ibérico» (801), pero sin la referencia al tesoro peninsular."
+    },
+    {
+     "f": "822 d. C., Sobre el tesoro ibérico"
+    },
+    {
+     "p": "(Tello de Guernicus)"
+    },
+    {
+     "p": "El tesoro peninsular será custodiado en Aedes Saturni."
+    },
+    {
+     "f": "822 d. C., Sobre los privilegios Mercere"
+    },
+    {
+     "p": "(Tello de Guernicus)"
+    },
+    {
+     "p": "El tesoro reservará un 5 % del impuesto ibérico para el uso de los Mercere, con el que crear y mantener la red de portales de Iberia."
+    },
+    {
+     "p": "Durante esta reunión histórica, los magi peninsulares volvieron a escribir en sus propias actas para aumentar la complejidad del germen de su Código Periférico, lo que no hizo sino reforzar la identidad de los magi de la región. Pero lo que sucedía en Iberia no era un caso aislado: en toda la Europa Mítica el resto de regiones también estaban empezando a definirse. Para regular esta nueva situación, durante el quinto Gran Tribunal del 832 se establecieron los tiempos de reunión entre Tribunales a partir del 836: los Grandes Tribunales se reunirían cada treinta y tres años y los Tribunales regionales cada siete. Sin embargo, y para pena de los magi peninsulares, el Gran Tribunal denegó la creación de un Tribunal regional en Iberia, ya que no pudieron contar con los miembros de Brigantia, pues su alianza había sido destruida hacía poco por los vikingos. Sin embargo, el Gran Tribunal validó la creación de los portales Mercere y la fundación de Aedes Saturni."
+    },
+    {
+     "caja": "Los portales de Iberia",
+     "p": [
+      "Priamitus de Mercere acordó con Somnus de Tremere, los Quaesitores y los líderes de todas las alianzas peninsulares presentes en el encuentro del 822, la creación de cinco portales Mercere en Iberia. Priamitus puso como condición que todos ellos debían conectar con la Casa Mercer de Aedes Saturni, desde donde se podría viajar hasta Harco, la domus magna de su Casa, mediante un portal construido para tal fin.",
+      "De los cinco portales, dos se clausuraron durante la Guerra del Cisma, pues no estaban alojados en el interior de ninguna alianza y los Mercere los inhabilitaron tras los sucesos acontecidos en la domus magna Bonisagus (ver Las Casas de Hermes: Castas, página 87). Los otros tres, localizados en las alianzas de Duresca, Salionca (conectados con la sala de los portales de Aedes Saturni) y en la propia Aedes Saturni (conectado con Harco), siguen en funcionamiento a día de hoy.",
+      "Todos los pares de portales de Iberia fueron numerados según su orden de creación, por lo que los magi del Tribunal los conocen por sus nombres cardinales.",
+      "Primus: el primer par de portales de Iberia. Une Aedes Saturni con Harco.",
+      "Secundus: este par comunica Duresca con Aedes Saturni.",
+      "Tertius y Quartus: se desconoce adónde van a parar las arcadas ciegas de Aedes Saturni.",
+      "Quintus: comunica Salionca con Aedes Saturni.",
+      "Posteriormente, con la creación de la Casa Mercer lusa de Porta Pandere (ver más adelante), se aprobó la construcción de cuatro pares de portales más, numerados a partir del número diez.",
+      "Decimus: comunica Porta Pandere con Aedes Saturni.",
+      "Undecimus: comunica Porta Pandere con la alianza de Harra.",
+      "Duodecimus: comunica Porta Pandere con la alianza de Duresca.",
+      "Tertius Decimus: comunicaba Porta Pandere con la Casa Mercer de Tāfīlālt, Aedes Iris (este portal se clausuró con la destrucción de Aedes Iris).",
+      "Por último, durante la desintegración del Tribunal, Porta Pandere aprobó la creación de un nuevo par de portales para comunicarse con la alianza de Dār Malīḥaʾ.",
+      "Vicesimus: comunica Porta Pandere con Dār Malīḥaʾ."
+     ]
+    },
+    {
+     "caja": "Ideas para relatos: el portal Sextus",
+     "p": [
+      "Cuando uno de los magi de los jugadores encuentra una arcada ciega en los sótanos de algún edificio del Tribunal (como una abadía, una antigua Casa Mercer o las ruinas de alguna alianza), observa que en su alfiz es claramente visible una talla del número seis romano inscrito en el emblema de la Casa Mercere. Con una tirada de Inteligencia + Conocimiento del Tribunal de Iberia de 6+ el magus sabrá que esa misma notación es la que los Mercere han utilizado tradicionalmente para la creación de los portales del Tribunal. Por supuesto, en la sala de los portales de Aedes Saturni no existe ninguna arcada numerada con el VI, ¿habrá encontrado el magus el portal Sextus? ¿Adónde conducirá si desbloquea su acceso?"
+     ]
+    },
+    {
+     "p": "Con el establecimiento de Don Šaybān en Iberia, los Boinas Rojas realizaron el primer censo de las fuentes de vis del norte de la Península con la ayuda de los Diedne y los Guernicus de Iberia. Más tarde, en el 836, los magi peninsulares se reunieron en Secunda para enmendar, de nuevo, la entrada sobre el impuesto ibérico y crear un nuevo precepto sobre las fuentes de vis:"
+    },
+    {
+     "f": "836 d. C., Sobre el impuesto ibérico III"
+    },
+    {
+     "p": "(Tello de Guernicus)"
+    },
+    {
+     "p": "Como «Sobre el impuesto ibérico II» (822), salvo porque el pago se normaliza cada siete años, coincidiendo con la celebración estival de los Tribunales ordinarios del Rin."
+    },
+    {
+     "f": "836 d. C., Sobre las fuentes de vis"
+    },
+    {
+     "p": "(Tello de Guernicus)"
+    },
+    {
+     "p": "Toda fuente de vis declarada será revisada, evaluada y censada por un Quaesitor y un Mercere para evitar el conflicto con otras alianzas."
+    },
+    {
+     "h": "Magicis per ignem finem imposuit"
+    },
+    {
+     "p": "En el año 845, las figuras políticas más poderosas de la Península eran Tremere o estaban bajo su influencia (entre ellas, Somnus de Tremere, Teodoric de Guernicus, también miembro de Secunda, y Átropo de Tremere de la alianza de Tertia) y tenían a la alianza de Duresca como acérrima enemiga. Para el plan del Fundador transilvano, su oposición se planteaba como un impedimento real a la escalada de poder de la Casa Tremere."
+    },
+    {
+     "p": "En aquellos años, el monarca de Asturias, Ramiro I, estaba consolidando su poder en el trono, y Átropo de Tremere utilizó la influencia que tenía en la nobleza asturiana para provocar el decreto Magicis per ignem finem imposuit, por el que Ramiro I ordenó quemar a todos los hechiceros del reino por oponerse a los cristianos que apoyaban su coronación."
+    },
+    {
+     "p": "Cuando estas noticias llegaron a oídos de Tancoystl Ex Miscellanea, convocó a los magi peninsulares en su alianza para tratar el asunto, ya que el siguiente Tribunal del Rin quedaba alejado en el tiempo. En el encuentro, Tancoystl expuso el problema y lo englobó en el ámbito del avance mundano: el descubrimiento del sepulcro del apóstol Santiago había mermado considerablemente muchas de las fuentes de vis de Duresca y el decreto del monarca astur era una amenaza para todos los magi del reino. Para evitar que la situación empeorara, y Duresca y otras alianzas acabaran siendo perjudicadas o destruidas, Tancoystl pidió ayuda a la asamblea para frenar el avance del Dominio y abolir el decreto de Ramiro I. Sin embargo, tras su exposición, el Quaesitor Teodoric llamó al orden a los presentes y disolvió la reunión por considerarla «una incitación a la violencia contra los mundanos y, por tanto, un delito mayor del Código Hermético»."
+    },
+    {
+     "p": "Cuando, meses más tarde, una filia de Tancoystl murió en la hoguera del monarca, la vieja Ex Miscellanea y otras magae de Duresca (antiguas tempestiarias y vates) decidieron asesinar al rey Ramiro para poner fin a su edicto y vengar así la muerte de la maga. Sin embargo, el regicidio nunca llegó a consumarse: siete días después del solsticio de verano del 845, las magae implicadas fueron emboscadas y entregadas al monarca en Oviedo, quien ordenó formar una inmensa pira en las laderas del monte Naranco, frente al Aula Regia de la corte asturiana. De esta forma, Tancoystl Ex Miscellanea, una de las primeras habitantes herméticas de Iberia y antigua miembro de la Ordo Miscellanea, murió en la hoguera junto con sus compañeras y los Tremere allanaron todavía más el terreno para alcanzar la supremacía en la Orden."
+    },
+    {
+     "p": "El decreto del rey de Asturias propició la marcha de algunos magi asturianos hacia el sur de la Península, que decidieron probar suerte en los territorios de al-Ándalus aun a riesgo de los saḥirs, lo que, junto con las desavenencias provocadas por las decisiones de Baldiccione (ver más adelante), contribuyó a la falta de quorum del Gran Tribunal del 865 para la constitución oficial del Tribunal de Iberia, ya que un buen número de ellos tardó varios lustros en asentarse."
+    },
+    {
+     "p": "La Ruptura del 848 (ver Las Casas de Hermes: Castas, «El último Fundador», página 120) supuso la destrucción de las mentes de Somnus y Átropo, lugartenientes de Tremere, al frustrarse el complot de los magi transilvanos. Cuando la Quaesitora Qatr al-Nadà, encargada de las investigaciones realizadas en la Península, anunció públicamente la traición de los Tremere, convocó a los magi peninsulares en la alianza de Dār Malīḥaʾ, donde no acudió ningún Tremere. Este encuentro fue el preámbulo de la reunión del Rin del 850, donde Qatr al-Nadà abordó la inclusión de un nuevo precepto en el Código, llamado «Sobre el Praeco» (ver la página siguiente), para evitar la situación que se había vivido en la Orden. Sin embargo, el Tribunal no apoyó la moción, que finalmente sería rechazada en firme durante el Gran Tribunal del 865. Aun así, este precepto sería incluido en el futuro tras la constitución oficial del Tribunal (ver más adelante)."
+    },
+    {
+     "p": "Los eruditos de Iberia consideran este periodo como fundamental en la historia del Tribunal, pues sentó las bases para alcanzar la ansiada paz con los saḥirs y por fin se consiguió la constitución oficial del Tribunal de Iberia durante el séptimo Gran Tribunal del 898. Muchos se refieren a este periodo como los días de Nuʿmān, haciendo referencia a la conocida leyenda del rey de Hira, del que se decía que tenía dos días, en los cuales podía castigar al inocente o colmarle de bienes; tal fue la inestabilidad de este tiempo."
+    },
+    {
+     "p": "La figura más relevante de este periodo fue Baldiccione de Guernicus, uno de los aprendices del Fundador, que llegó al norte peninsular para fundar la alianza de Campus Stellae. Baldiccione fue acogido con gran esperanza por los magi peninsulares, que materializaron en su persona el deseo por alcanzar una estabilidad que no acababa de llegar. De hecho, tras la constitución del Tribunal en el 898, Baldiccione fue nombrado el primer Praeco durante el primer Tribunal de Iberia."
+    },
+    {
+     "f": "Praeco Años"
+    },
+    {
+     "p": "Baldiccione de Guernicus 899-906"
+    }
+   ]
+  },
+  {
+   "id": "b-ruptura",
+   "n": "La Ruptura y los saḥirs",
+   "pags": "70-73",
+   "pdf": 71,
+   "bloques": [
+    {
+     "caja": "La Ruptura",
+     "p": [
+      "No hay duda de que eres el hombre más cándido del mundo, y el de mejor fe, intención y conciencia.",
+      "Pero despabílate, porque alguno de los que estaban ayer haciéndonos la tertulia urdía cosas feas.",
+      "Advierte que no toda prosternación es plegaria y que no ve todo el que tiene ojos en la cara.29"
+     ]
+    },
+    {
+     "caja": "Los días de Nuʿmān",
+     "p": [
+      "No te fíes de la tiniebla, porque luego sale la aurora, ni te engañes con la luz, porque el sol también se pone.30"
+     ]
+    },
+    {
+     "n": "29 Fragmento de El collar de la paloma de Ibn Ḥazm (traducción de Emilio García Gómez)."
+    },
+    {
+     "n": "30 Ibidem."
+    },
+    {
+     "h": "Baldiccione de Guernicus y la paz con los saḥirs"
+    },
+    {
+     "p": "Antes de constituir oficialmente su alianza, Baldiccione aprovechó para recorrer el Tribunal y aprender de sus habitantes y costumbres. Para ello contó con la inestimable ayuda de Àlvar, un Boina Roja de Aedes Saturni, y tal fue su diligencia a la hora de realizar su trabajo, que resultó fundamental a la hora de mejorar la imagen que los magi peninsulares tenían de los Boinas Rojas, a los que consideraban miembros menores de la Orden por no tener el Don."
+    },
+    {
+     "p": "En sus viajes, Baldiccione visitó numerosas alianzas y concluyó que el mayor problema al que se enfrentaban las alianzas peninsulares era la guerra que durante casi un siglo llevaba desgastando su identidad y sus riquezas, así como la confianza de sus miembros y alianzas. Los constantes conflictos de la región habían impedido el quorum durante los Grandes Tribunales de los años 817 y 832, por lo que resolvió como prioritario conseguir acabar con las guerras e intrigas peninsulares."
+    },
+    {
+     "p": "Baldiccione tardó algunos años en aprehender la idiosincrasia de los magi peninsulares, pues había grandes diferencias entre los que vivían en los reinos cristianos y los que habitaban en los dominios del emirato omeya. Lo que más le sorprendió en sus viajes fue que muchos de los magi del norte utilizaban sus propias leyes al margen de la legalidad de la Orden, las cuales eran custodiadas en la alianza de Salionca. Sin embargo, casi ningún magus andalusí las acataba y la eminente jueza Qatr al-Nadà había denunciado su existencia en varias ocasiones durante los Tribunales del Rin."
+    },
+    {
+     "p": "Baldiccione resolvió pedir ayuda a Qatr al-Nadà para abolir estas leyes en el territorio peninsular y, como la maga había estado en contacto con los saḥirs durante su juventud, también contó con ella para iniciar las negociaciones de paz con los hechiceros musulmanes. Para esta segunda empresa, la jueza se puso en contacto con Tareyja de Apromor, una maga de Brigantia que había sido bendecida con el Don Silencioso, pues pensaba que su participación podría calmar los ánimos de los Flambeau de Salionca cuando se anunciara que se estaba persiguiendo firmar la paz con los saḥirs, aunque por desgracia no fue así."
+    },
+    {
+     "p": "Los dos jueces llevaron la abolición del Código Periférico ibérico y el fin de las hostilidades con los saḥirs para lograr la paz al Tribunal del Rin del 864. Durante el encuentro, la concurrencia falló a favor de ambos temas y resolvió intervenir el tesoro ibérico de Aedes Saturni, que se vio privado de las riquezas acumuladas desde hacía más de cincuenta años. Muchos de los magi peninsulares del norte elevaron sus quejas, con el por aquel entonces dictator de Salionca, Ruiz Sánchez de Esco, a la cabeza. El encuentro fue un desastre desde la perspectiva política que Baldiccione buscaba, pues no solo se ganó la enemistad de numerosas alianzas de Iberia por haber eliminado su identidad en aquel Tribunal, sino que acabó por definir dos facciones en el territorio peninsular: los que estaban a favor de la guerra y los que no."
+    },
+    {
+     "p": "El Tribunal del 864 tuvo su eco un año más tarde, durante el sexto Gran Tribunal. En aquel encuentro se constituyeron los Tribunales regionales del Rin, los Francos Occidentales, Lotaringia, Britania, Roma, Tebas, Oriente y los Grandes Alpes, pero no el de Iberia. Muchos de los magi peninsulares no acudieron a la asamblea a raíz del cisma que habían causado las decisiones de Baldiccione y Qatr al-Nadà, por lo que no se pudo dictaminar el quorum necesario para la constitución del Tribunal. Por otro lado, y para compensar el fracaso diplomático hermético, el alto el fuego con los saḥirs permitió avanzar en las negociaciones hasta que en el 870 la Orden firmó la primera tregua con ellos, la cual fue validada por el Tribunal del Rin en el 871. Esta fue una época de paz y bonanza que cristalizó con la creación del Círculo Isidoriano (ver página 103)."
+    },
+    {
+     "n": "31 En términos de juego, las de Primavera pagan un peón de vis, las de Verano cinco, las de Otoño siete y las de Invierno dos."
+    },
+    {
+     "n": "32 Ten en cuenta que esto invalida la delegación del voto, ver Las Casas de Hermes: Castas , página 55."
+    },
+    {
+     "h": "El Gran Tribunal del 898"
+    },
+    {
+     "p": "La paz del 871 permitió que los magi peninsulares vivieran por primera vez alejados de la amenaza de los saḥirs y que la sociedad hermética de la Península se estabilizara. Gracias a ello, los magi andalusíes accedieron a acudir al Gran Tribunal del 898 con la intención de formar el Tribunal regional de Iberia, y las alianzas íberas accedieron a sumar quorum si se restablecía el Código Periférico que había sido abolido en el 864 y se devolvían los tesoros que Durenmar había requisado. El Rin falló a favor de la propuesta y el Tribunal de Iberia fue creado y censado con dieciséis alianzas (Salionca, Brigantia, Duresca, Aedes Saturni, Mons Vindius, Barzaj, Tertia, Campus Stellae, Fafḥṣ al-Luŷŷ, Dār Malīḥaʾ, Ipagrum, Nebula, Ajabeba, Inverneira, Tremébriga y Qasr Dār al-Muchaddad) y treinta magi."
+    },
+    {
+     "h": "El primer Tribunal de Iberia"
+    },
+    {
+     "p": "En el 899 se celebró el primer Tribunal de Iberia en Campus Stellae, con Baldiccione como Praeco y su filius Ṭāmis al-Išbīlī al-Gernikī como Quaesitor presidente. Durante el encuentro se recuperaron y modificaron las actas pretéritas peninsulares, se incluyó aquella cláusula propuesta por Qatr al-Nadà en el 850 («Sobre el Praeco») y se aprobaron nuevas normas. Además, Durenmar entregó el tesoro que había sido requisado en el 864, el cual fue devuelto a las arcas de Aedes Saturni."
+    },
+    {
+     "f": "899 d. C., Sobre el tesoro ibérico"
+    },
+    {
+     "p": "(Ṭāmis al-Išbīlī al-Gernikī)"
+    },
+    {
+     "p": "El tesoro del Tribunal será custodiado en Aedes Saturni y estará regulado y protegido por un Flambeau y un Guernicus, que ostentarán los títulos de praefectus praetorio y quaestor aerarii, respectivamente (ver «Nuevas Virtudes y Defectos», página 305)."
+    },
+    {
+     "f": "899 d. C., Sobre el impuesto ibérico"
+    },
+    {
+     "p": "(Ṭāmis al-Išbīlī al-Gernikī)"
+    },
+    {
+     "p": "Toda alianza del Tribunal de Iberia que pueda demostrar su trabajo para con la Orden podrá pedir una retribución para sufragar los gastos de su labor. Para poder satisfacer dichas demandas, todas las alianzas del Tribunal deben entregar al tesoro ibérico una cantidad de vis a determinar por la riqueza de sus fuentes declaradas31."
+    },
+    {
+     "p": "La vis puede ser de cualquier Arte y ha de ser entregada cada siete años, coincidiendo con las celebraciones ordinarias del Tribunal de Iberia."
+    },
+    {
+     "p": "Una misma alianza no podrá solicitar este servicio dos veces en un plazo inferior a diez años. Las solicitudes serán evaluadas por los Quaesitores del Tribunal de Iberia y la vis será custodiada en el tesoro del Tribunal."
+    },
+    {
+     "p": "Ninguna guerra, sin importar su naturaleza, podrá ser financiada con los fondos del tesoro."
+    },
+    {
+     "f": "899 d. C., Sobre los privilegios Mercere"
+    },
+    {
+     "p": "(Ṭāmis al-Išbīlī al-Gernikī)"
+    },
+    {
+     "p": "El tesoro reservará un 5 % del impuesto ibérico para el uso de los Mercere, destinado a crear y mantener la red de portales de Iberia."
+    },
+    {
+     "f": "899 d. C., Sobre las fuentes de vis"
+    },
+    {
+     "p": "(Ṭāmis al-Išbīlī al-Gernikī)"
+    },
+    {
+     "p": "Toda fuente de vis declarada será revisada, evaluada y censada por un Quaesitor y un Mercere para evitar que su posesión pueda entrar en conflicto con otras alianzas."
+    },
+    {
+     "p": "La siguiente cláusula no solo se modificó, sino que se renombró para adecuarla a la nueva realidad del Tribunal de Iberia."
+    },
+    {
+     "f": "899 d. C., Sobre las actas de Iberia"
+    },
+    {
+     "p": "(Ṭāmis al-Išbīlī al-Gernikī)"
+    },
+    {
+     "p": "Las actas del Tribunal serán custodiadas en la alianza de Salionca."
+    },
+    {
+     "f": "899 d. C., Sobre el Praeco"
+    },
+    {
+     "p": "(Ṭāmis al-Išbīlī al-Gernikī)"
+    },
+    {
+     "p": "El Praeco ha de elegirse al finalizar cada Tribunal entre los cinco magi más ancianos (salvo que al inicio del Tribunal no haya Praeco)."
+    },
+    {
+     "p": "Además, los candidatos han ser miembros de alguna alianza de Iberia, por lo que deben pertenecer al Tribunal y estar censados en él."
+    },
+    {
+     "p": "Tras la conclusión de los temas por tratar en el Tribunal, el Quaesitor presidente debe preguntar a la concurrencia si desea elegir un nuevo Praeco. En la votación, cada miembro del Tribunal tiene un único voto (los Tremere sin sigil pueden votar y aquellos que cuentan con los de sus filii no pueden más que emitir el suyo),32 y no pueden votar los Quaesitores, los Boinas Rojas ni el Praeco. Los cinco candidatos deben estar en plenas facultades mentales y no pueden ser de una única alianza ni pueden pertenecer a una misma Casa. Si se diera el caso, el más joven de ellos tendrá que ser reemplazado por el siguiente magus más anciano del Tribunal. Además, los cinco candidatos no pueden exonerarse de sus obligaciones, por lo que no pueden renunciar al cargo; hacerlo está tipificado como un delito mayor y, por tanto, puede acabar con la expulsión del magus."
+    },
+    {
+     "p": "Por último, un Quaesitor nunca puede ser Praeco."
+    },
+    {
+     "p": "A raíz de esta última cláusula, Baldiccione accedió a renunciar a su título de Quaesitor para seguir ejerciendo como Praeco y poder terminar de materializar la paz con los saḥirs."
+    },
+    {
+     "h": "El final de la tregua con los saḥirs y la caída de Baldiccione"
+    },
+    {
+     "p": "A pesar de haber recuperado el tesoro ibérico, que otorgaba una cierta preeminencia a las alianzas del norte, los Flambeau no olvidaron lo que Baldiccione, Qatr al-Nadà y Tareyja habían hecho. Ruiz Sánchez de Esco fue el adalid de un movimiento de desprestigio en contra de los «pacificadores» del Tribunal, ya que no solo habían contravenido la sentencia que el Rin tomó en el 780 y que excluía a los saḥirs de cualquier acercamiento diplomático para alcanzar la paz, sino que habían insultado la memoria del Fundador."
+    },
+    {
+     "p": "Baldiccione, Qatr al-Nadà y Tareyja recibieron numerosas declaraciones de Guerras de Magi durante este periodo, que finalmente se saldaron con la muerte de las dos magae en el 907, precisamente cuando estaban reunidas con un grupo de saḥirs en un ribāṭ al norte de Jaén. Los Flambeau acabaron con todos ellos y descubrieron que las magae llevaban un nutrido cargamento de riquezas mundanas y vis, que a todas luces parecía estar destinado a los hechiceros andalusíes. Ruiz Sánchez de Esco supo entonces que el final de Baldiccione estaba cerca."
+    },
+    {
+     "p": "Pocos meses después, tras más de cuarenta años de tregua, los saḥirs lanzaron un ataque al noroeste de la Península que acabó con las alianzas de Inverneira e Ipagrum y causó graves daños y más de una baja hermética a Occelum Durii, Fafḥṣ al-Luŷŷ y Duresca (de la que robaron una gran cantidad de vis y asesinaron a todos sus aprendices)."
+    },
+    {
+     "p": "Para abordar la crisis y reparar los estragos causados por la incursión saḥir, la decana de Duresca, Briatiz de Moncharro de Diedne (que estaba profundamente afectada por haber perdido a su aprendiz en el ataque), convocó un Tribunal extraordinario en su alianza. Sin embargo, la reunión tomó un giro inesperado cuando el quaestor aerarii anunció que las arcas no tenían ni la vis ni el dinero suficiente como para reparar los daños, a pesar de que todo el tesoro había sido devuelto por el Tribunal del Rin. Entonces, Briatiz de Moncharro le exigió que compartiera con la asamblea todos los libros de cuentas, a lo que los Quaesitores accedieron."
+    },
+    {
+     "p": "Después de largas y tediosas horas, los jueces denunciaron un cuantioso desfalco en las arcas y se dispusieron a interrogar al quaestor aerarii. Sin embargo, no llegaron a hacerlo: Baldiccione tomó la palabra y, para asombro de todos, se arrogó las culpas. El Praeco confesó haber tomado los bienes del Tribunal para negociar la paz con los saḥirs y haber pagado a un tal Al-Muzaffar para evitar la guerra en pos del fin del conflicto, aunque puntualizó que solo había hecho uso del tesoro durante los últimos ocho años. En su discurso también acusó a Ruiz Sánchez de Esco de haber roto la tregua, responsabilizándolo así de todo lo ocurrido; sin embargo, su réplica sonó desesperada y el Flambeau de Salionca se acogió a la Guerra de Magi que había declarado para después especular con la posibilidad de que los saḥirs no hubieran atacado porque se hubiera roto la tregua, sino porque no hubieran llegado a percibir las parias de vis que las magae iban a pagarles. Así, aunque Baldiccione negó esa posibilidad, a esas alturas ya se había ganado la enemistad de toda la asamblea: resultaba obvio que la paz había sido comprada y que Baldiccione, en nombre de la Orden de Hermes, había estado pagando parias para mantenerla."
+    },
+    {
+     "p": "Tras las declaraciones y los interrogatorios quaesitoriales, la asamblea empezó a discutir si exiliar o no a Baldiccione cuando, anegada en lágrimas, Briatiz de Moncharro se levantó y lo culpabilizó de la muerte de su aprendiz. Aunque el anciano magus intentó razonar con ella e hizo todo lo posible por aliviar la pena de la Diedne, la maga le declaró una Guerra de Magi la siguiente luna llena y acabó con Baldiccione a finales de ese mismo año. Con su muerte también llegaron a su fin los que pasarían a conocerse como los días de Nuʿmān."
+    },
+    {
+     "caja": "La contribución de Baldiccione al Código",
+     "p": [
+      "Muchos magi actuales del Tribunal (ningún Flambeau entre ellos) consideran a Baldiccione un ejemplo a seguir en cuanto a labor hermética social. Parte de su política se materializó en la modificación de los preceptos del antiguo Código Periférico peninsular (como escalonar el pago de vis según la edad de las alianzas o el nombramiento del praefectus praetorio y el quaestor aerarii) y en la limitación del poder de los Praecones en el Tribunal según la siguiente entrada:",
+      "906 d. C., Sobre el Praeco II",
+      "(Ṭāmis al-Išbīlī al-Gernikī)",
+      "Como «Sobre el Praeco» (899), con el añadido: el Praeco del Tribunal no podrá ser en ningún caso archimagus ni Primus.",
+      "Sin embargo, también fue suya la curiosa inclusión de esta singular entrada:",
+      "906 d. C., Sobre el Don Silencioso",
+      "(Ṭāmis al-Išbīlī al-Gernikī)",
+      "El primer aprendiz con el Don Silencioso de un magus puede ser reclamado por los Quaesitores de Iberia a sus maestros. Este reclamo no es de rango superior al de los Bonisagus, es decir, si un Bonisagus desea el mismo aprendiz que un Guernicus, la preferencia del Bonisagus siempre prevalecerá.",
+      "Hoy en día, los eruditos del Tribunal piensan que este precepto podría haber estado relacionado de alguna forma con los manuscritos de Duresca, pero nadie ha podido probarlo de forma fehaciente. A pesar de lo insólito del mismo, la entrada nunca ha sido revocada y los Quaesitores del Tribunal siguen pudiendo hacer uso de ella.",
+      "Los perfumistas",
+      "[…] el alma se expansiona ante los buenos olores, sintiéndeterminado por una tirada de estrés de Inteligencia + Precisión. El factor de dificultad de la tirada varía según la dose atraída; en cambio se retrae ante los malos olores y los rehúye.xxi",
+      "En el siglo x comenzó a florecer en al-Ándalus la profesión de perfumista, y muchos magi de la Península recurrieron a esta fuente de ingresos mundana. Los perfumistas no solo elaboraban esencias, sino que también eran requeridos por sus clientes para echar o librarse del mal de ojo, preparar filtros de amor o comprar un hechizo que pusiera fin a su mal de amores. En la Córdoba del siglo x cualquiera podía encontrar una tienda de magia de estas características.",
+      "Antes de que Ǧamīla fuera elegida Praeco ya había comenzado a extenderse el uso de perfumes de estilo oriental (es decir, dulces y espesos) entre los magi, que los quemaban para perfumar sus alianzas o los llevaban bajo la ropa para perfumarse a sí mismos: usaban el ámbar gris, la algalia, el almizcle y los aceites aromatizados, perfumes únicamente accesibles a las clases más altas de la sociedad por su alto valor económico. Sin embargo, como bien señaló Ǧamīla, para utilizarlos correctamente había que tener en cuenta la estación en la que se querían utilizar (superando una tirada de estrés de Inteligencia + Etiqueta contra un factor de dificultad de 6+), si no se quería parecer un bruto adinerado.",
+      "Invierno: es época para el almizcle, la algalia y el aceite de jazmín.",
+      "Primavera: da paso a perfumes más suaves, como el agua de azahar, los narcisos, los jazmines, el malvavisco y la albahaca.",
+      "Verano: es recomendable el uso de fragancias frescas, como el polvo de musgo y sándalo, y el agua de manzana.",
+      "Otoño: es la estación para el agua de rosas.",
+      "El émulo del perfume del califa",
+      "CrIm 4 A: Toque, D: Solar, O: Individuo El objetivo emite species olfativas en función del conocimiento de perfumes que tenga el magus que lanza el hechizo, siguiente tabla:",
+      "Factor de dificultad Perfume emulado",
+      "El objetivo del hechizo genera un olor nausea-Pifia bundo (-3 a cualquier tirada social)",
+      "El objetivo no emite más que un olor agradable 3 pero anodino 6 Jazmín, azahar, agua de rosas, agua de manzanas 9 Malvavisco, albahaca, narcisos 12 Polvo de musgo, sándalo 15 Algalia 18 Almizcle 21+ Ámbar gris",
+      "Con tiradas de Precisión de 6 o más, el objetivo gana un +1 a sus tiradas sociales. Ten en cuenta que el magus debe conocer el perfume y estar familiarizado con él (si no lo conoce, no puede emularlo). Además, si el magus ha estado en contacto menos de un año con el perfume en cuestión, el factor de dificultad aumenta en +3.",
+      "Este hechizo se hizo popular durante la Iberia de Ǧamīla, cuya impronta se dice que era el olor del ámbar gris. De hecho, todos los magi del Tribunal conocen la historia de un magus de aquella época llamado Abū-l-Walīd Muḥammad al-Ŷerbitonī, al que los maestros suelen utilizar como moraleja para sus aprendices. Según la historia, Abū-l-Walīd Muḥammad no tenía los suficientes recursos como para hacerse con perfumes caros, por lo que abusó del uso de este hechizo a lo largo de su vida y provocó su Crepúsculo Final a una temprana edad (para ver otro hechizo relacionado con los perfumes, ve a la página 3 del Códice Hermético).",
+      "(Base 1, +1 Toque, +2 Solar)"
+     ]
+    },
+    {
+     "n": "XXI Fragmento de Guía de perplejos de Maimónides (traducción de David Gonzalo Maeso)."
+    }
+   ]
+  },
+  {
+   "id": "b-arabizacion",
+   "n": "La arabización",
+   "pags": "74-79",
+   "pdf": 75,
+   "bloques": [
+    {
+     "h": "La arabización del Tribunal"
+    },
+    {
+     "p": "Los eruditos herméticos sitúan en este punto el inicio de la influencia musulmana en el Tribunal de Iberia. Tras casi dos siglos aprendiendo de la cultura oriental en los muchos viajes que los hispanos hicieron a Oriente, al-Ándalus se convirtió en un foco emisor de conocimientos. Con el gobierno de los omeyas en su cenit, los magi del Tribunal se dejaron seducir por la sofisticación cultural de al-Ándalus; todas las obras y saberes de los pensadores clásicos estaban reunidas en Córdoba y, como la piedra imán, atrajeron a los magi de la Península y de todos los rincones de la Orden."
+    },
+    {
+     "p": "La máxima responsable de esta difusión entre los miembros de la Orden fue la venerable Ǧamīla al-Qurṭubiyya al-Ŷerbitoniyya, de la alianza de Qasr Dār al-Muchaddad, conocida también como la Ziryāb hermética. Su reputación era tal, que fue elegida Praeco durante el Tribunal del 913."
+    },
+    {
+     "f": "Praecones Años"
+    },
+    {
+     "p": "En este periodo, los magi de Iberia vivieron una revolución social (que culminó con la construcción de la alianza de al-Zahrāʾ), atestiguaron la paz con los saḥirs, la revuelta de los jariyíes, el escándalo de los manuscritos de Duresca y la expansión más allá de las Columnas de Hércules."
+    },
+    {
+     "caja": "Los astrónomos",
+     "p": [
+      "[…] la distancia entre el centro de la tierra y la cima de la esfera de Saturno es una andadura como de ocho mil setecientos años […]. Considera tan enorme y aterradora distancia.xxii",
+      "La astronomía llegó a al-Ándalus desde Bagdad, a la que había llegado desde la India. ʿAbd al-Raḥmān II mandó a ʿAbbās ibn Firnās (ver el apéndice I) junto a un grupo de investigadores a Iraq en misión científica. Cuando regresaron trajeron consigo, entre otras muchas cosas, un libro de astronomía indio llamado Sind-hind (Siddhānta en sánscrito), que fue estudiado por su astrónomo de cámara, ʿAbd Allāh ibn Assimir (contemporáneo de Ziryāb).",
+      "Muchos sabios consideran que la astronomía es una forma de adorar a Dios, y en sus estudios no solo están los horóscopos, sino también el clima, pues en él se sustenta la base económica de los imperios y reinos; en un mundo agrícola, predecir una sequía es vital. Los astrónomos decían que podían predecirlo estudiando la posición de los planetas: por ejemplo, la presencia de Saturno y Júpiter en los signos zodiacales del fuego (Aries, Leo y Sagitario) auguraba sequías.",
+      "Por su parte, los horóscopos son de gran importancia en la Europa Mítica, pues marcan el destino de los hombres. Los herederos de las tradiciones astrológicas de la India creen que los mensajes que transmiten los cuerpos celestes (que están más allá de la esfera lunar y, por tanto, no pueden ser tocados por la magia) incluyen la verdad absoluta, y eligen a sus gobernantes por su horóscopo antes que por su capacidad, pues ¿qué puede hacer la voluntad del hombre contra el destino? De hecho, algunos magi emiten su voto para elegir Praeco guiándose por su horóscopo. A pesar de ello, hay un pequeño número de astrónomos andalusíes que considera totalmente falaz esta creencia, y hay quien postula que la astronomía solo puede obtener indicios sobre lo que está bien o mal, pues los términos absolutos de estos conceptos solo están en manos de Dios (en la décima sección encontrarás dos tradiciones no herméticas, los riadiines y los hechiceros astrales, con potentes bases astronómicas).",
+      "El Código Hermético y los astrónomos de la corte",
+      "A principios del siglo x, Abū Šakir ʿAbd al-Raḥmān al-Ŷerbitonī, de la alianza granadina de Qasr Dār al-Muchaddad, presentó en el Tribunal las penosas consecuencias de la constante presencia de los magi en las cortes reales. Durante casi dos siglos, los magi habían influido en mayor o menor medida en las decisiones regias y los resultados habían sido desastrosos casi siempre. Abū Šakir puso dos ejemplos. El primero estaba relacionado con el monarca Ramiro I y su mandato contra los hechiceros de Asturias emitido por influencia de Átropo de Tremere. El segundo, más limitado en alcance, pero no por ello menos grave, hacía referencia al emir Hišām I cuando hizo llamar al magus errante de la ciudad de al-Ŷazīra al-Jaḍrāʾ, ʿAbd al-Wāḥid ibn Isāḥq al-Ḍabbī al-Ŷerbitonī, para que leyera las estrellas y predijera la longevidad de su reinado. Aunque Al-Ḍabbī se negó a darle una respuesta, el emir le rogó hasta que no tuvo más remedio que emitir su veredicto. «De seis a siete», fue lo que dijo. Tras su acierto, los siguientes emires lo llamaron a palacio, donde se vio obligado a residir y donde vivió colmado de bienes hasta que, casi un siglo después, el nieto de Hišām I, el emir Muḥammad I, cansado de que Al-Ḍabbī aireara sus secretos en la corte, lo exilió a Tortosa y lo condenó a muerte. Al-Ḍabbī usó la magia para defenderse y, aunque consiguió resistir durante un tiempo, finalmente fue reducido y ejecutado, poniendo en peligro al resto de alianzas de Iberia. Tras la exposición de Abū Šakir, el Tribunal aprobó la siguiente entrada del Código Periférico:",
+      "920 d. C., Sobre los astrónomos de la corte",
+      "(Ṭāmis al-Išbīlī al-Gernikī)",
+      "Ningún magus hermético podrá servir como astrónomo de la corte.",
+      "Cuando se aprobó esta sentencia, los magi de Salionca ya llevaban un tiempo en la corte de León y contaban con Alfonso Álvarez de Flambeau como consejero de Ordoño II, cargo que tuvo que abandonar definitivamente cuando en el Gran Tribunal del 931 se amplió la entrada del Código Hermético acerca de las relaciones con mundanos (ver el apartado «Relacionarse con mundanos» de Ars Magica, página 18) condenando definitivamente la participación de los miembros de la Orden como hechiceros de la corte."
+     ]
+    },
+    {
+     "caja": "",
+     "p": [
+      "Ǧamīla al-Qurṭubiyya al-Ŷerbitoniyya 913-941 ʿAbbās ibn Munḏīr al-Bonisagī 948-990 Ibn Sahl al-Tremerī 996"
+     ]
+    },
+    {
+     "n": "XXII Fragmento de Guía de perplejos de Maimónides (traducción de David Gonzalo Maeso)."
+    },
+    {
+     "p": "Con la proclamación de ʿAbd al-Raḥmān III como califa de al-Ándalus se fundó en Córdoba la primera escuela de medicina de la Europa Mítica. Los avances sociales y médicos fueron tales, que la edad media de los ciudadanos de Córdoba alcanzó los setenta años. La ciudad comenzó a atraer a todos los sabios del mundo islámico, incluida la Praeco del Tribunal, Ǧamīla al-Qurṭubiyya al-Ŷerbitoniyya, que inició su acercamiento a la corte de los omeyas (lo que posteriormente sería aprovechado y explotado al máximo por su sucesor, el Trianomae ʿAbbās ibn Munḏīr al-Bonisagī)."
+    },
+    {
+     "caja": "Ideas para relatos; los perfumistas",
+     "p": [
+      "El perfume mágico",
+      "Uno de los magi de la alianza ha conseguido que el perfumista de mayor renombre de una importante ciudad de al-Ándalus (alguien que bien podría trabajar para un emir o un califa) destile sus perfumes. Por casualidad descubre trazas mágicas en él, por lo que decide indagar sobre el asunto para descubrir que está destilado a partir de uno de los siguientes ingredientes: ámbar gris, almizcle o algalia. Pero ¿de dónde vienen y cómo se consiguen? Los personajes jugadores tendrán que investigar el origen de los perfumes y qué animales los producen: si fuera ámbar gris, tendrían que hacerse a la mar y buscar al cachalote que lo produjo; en el caso del almizcle o la algalia, seguramente el animal ya esté muerto, pero ¿y si existiera algún linaje mágico entre los ciervos almizcleros o las civetas? Quizás los magi tengan que viajar a África y cruzar el Sahara en busca de civetas mágicas, o visitar el lejano oriente o la helada Siberia en pos de los ciervos almizcleros. En cualquier caso, el precio mundano de estos ingredientes (si se consiguieran de forma masiva) supondría una fuente de ingresos legendaria (ver Alianzas, página 79).",
+      "El sahumador",
+      "El zalmedina de una poderosa ciudad musulmana cercana a la alianza de los personajes acude a los magi para pedirles su ayuda. Según relata, todos los habitantes del arrabal de la ciudad se han levantado en contra de su príncipe. Las revueltas son constantes y parecen cegados por el odio. A pesar de las crucifixiones que se han realizado, los insurgentes atacan a los soldados del príncipe y, sin atender a razones, se arrojan al martirio. ¡El príncipe y su familia están aterrados!",
+      "Si los magi acuden a investigar, descubrirán que los arrabales tampoco son seguros para ellos; las gentes que los habitan los atacarán con frenesí, poseídos por una rabia ciega. Si pasan un día completo investigando, sus grogs (siempre que no tengan resistencia mágica) acabarán contagiados por la locura que les rodea y comenzarán a atacar a sus señores. El culpable de todo esto no es más que un sahumador (bajjār), un comerciante callejero que, por una propina, perfuma a sus clientes con aspersiones de agua de olor, fumigación de incienso o madera odorífera. ¿Quién es ese hombre, qué clase de magia está utilizando y por qué quiere acabar con el orden establecido? Si los magi resuelven el entuerto seguro que el príncipe les recompensará, pero ¿y si el sahumador les ofreciera algo mejor? O peor aún, ¿y si fuera otro magus hermético?"
+     ]
+    },
+    {
+     "caja": "Ideas para relatos: los astrónomos",
+     "p": [
+      "Un encargo delicado",
+      "Un compañero de la alianza trabaja como perfumista en una gran ciudad y recibe el encargo, por parte de un sirviente de un asiduo y poderoso señor, de elaborar un filtro de amor. Tras hablar con el sirviente, el compañero descubre que su señor quiere yacer con una humilde muchacha de los arrabales.",
+      "Realizar el elixir podría suponer la muerte de la chica, pues la diferencia de sus estatus sociales acabaría condenándola tras satisfacer los deseos carnales del poderoso señor. A su vez, él mismo podría caer en desgracia ante su familia, lo que le haría perder su estatus y hundiría la reputación de la perfumería de los magi. Sin embargo, negarse también podría hacerles perder al cliente, que acabaría acudiendo a otro perfumista. Por otro lado, ¿estará el señor realmente enamorado?",
+      "El astrónomo de la corte",
+      "Un buen día llega a la alianza de los personajes un mensajero mundano. Según dice, ha sido enviado por su señor (un emir, un califa o tal vez un rey) para reclamar los servicios de uno de los magi. Para asombro de los personajes, el emisario conoce el nombre hermético del magus en cuestión y le pide que acuda a la corte en un periodo no superior a veintiocho días.",
+      "Servir para tales propósitos supondría una violación del Código Hermético, pero desatender la llamada de un poderoso señor podría traerle problemas (en Castilla, la ira regia implicaba la expulsión de sus tierras). ¿Cómo ha llegado a oídos del señor mundano el nombre del magus y la ubicación de la alianza? ¿Será un ardid de alguno de sus enemigos?"
+     ]
+    },
+    {
+     "caja": "La revolución cultural de Ǧamīla",
+     "p": [
+      "Si los persas hubieran visto el fuego de tus mejillas, se habrían pasado sin emperadores ni magos.33"
+     ]
+    },
+    {
+     "n": "33 Fragmento de El collar de la paloma de Ibn Ḥazm (traducción de Emilio García Gómez)."
+    },
+    {
+     "p": "Ǧamīla trajo las costumbres orientales de al-Ándalus a la Orden. Los magi comenzaron a adoptar el ideal del hombre perfecto musulmán (ver recuadro «Ziryāb», página 22), empezaron a bordar en sus ropas versos o fórmulas de hechizos y a usar perfumes como símbolo de poder e influencia. Gracias a ella, las alianzas se empezaron a construir en torno a jardines, como representación del paraíso, y las paredes de los sancta se llenaron de versos que hacían referencia a las filias mágicas de sus dueños. Con Ǧamīla se desarrollaron al máximo los aspectos estéticos de la magia, y no solo los prácticos."
+    },
+    {
+     "p": "Por supuesto, estos cambios no permearon de forma homogénea el Tribunal de Iberia: el norte peninsular fue mucho menos receptivo, aunque su influencia también se notó en mayor o menor medida (con la posible excepción de Salionca)."
+    },
+    {
+     "caja": "Ideas para relatos: Non nobis, Flambo, non nobis sed nomini tuo da gloriam",
+     "p": [
+      "Un día de primavera llega a la alianza de los jugadores un grog malherido pidiendo auxilio. Los personajes lo reciben y le preguntan qué ha pasado. Según relata, su señor fue atacado cerca de allí mientras viajaba hacia el norte: toda su cohorte fue aniquilada con fuego. El grog, de nombre Yazīz, también dice que pudo escuchar la siguiente letanía durante el ataque: Non nobis, Flambo, non nobis sed nomini tuo da gloriam. Una tirada de Inteligencia + Teología contra un factor de dificultad de 9 les permitirá saber que se trata de una alteración de un salmo de la Biblia pronunciado por David, rey de Israel y padre de Salomón (el mismo que usan los caballeros templarios, también en la Península, tras la victoria).xxiii Los personajes deberán investigar el asesinato (quizás uno sea un Quaesitor y pueda liderar la investigación) para descubrir que no se trata de un ataque aislado: los asaltos a los saḥirs de la Península se llevan repitiendo durante casi dos siglos. ¿Serán los herederos de Clara de Apromor los responsables? Pero ¿por qué el Tribunal no ha hecho nada? ¿Y si la misma Duresca estuviera al corriente de los ataques y mirara hacia otro lado?",
+      "XXIII Para las sagas anteriores a la fecha de inicio canónico del juego, ten en cuenta que los templarios se fundaron en el año 1119 en Jerusalén y las primeras donaciones hacia la orden en la Península no aparecen hasta 1132 (o 1127-1129 según otras fuentes)."
+     ]
+    },
+    {
+     "h": "La paz con los saḥirs"
+    },
+    {
+     "p": "El Tribunal retomó las negociaciones de paz con los saḥirs en el año 920, de nuevo, con uno de los seguidores de Apromor, un magus de Brigantia, como embajador. Para evitar que corriera el mismo destino que la joven Tareyja, la identidad del negociador se mantuvo en secreto (incluso hasta el día de hoy, aunque algunos estudiosos de la historia del Tribunal dicen haberla inferido a partir de ciertas evidencias; ver «Harra», página 173), así como los lugares de reunión de ambas partes."
+    },
+    {
+     "p": "Gracias a los esfuerzos del Tribunal, las negociaciones se desarrollaron prácticamente sin incidentes y, en menos de cinco años, el juez Ṭāmis ibn Baldiccione al-Išbīlī al-Gernikī (fundador de la alianza de Pico Sacro) y la jueza Zaynab ḅint Qatr al-Nadà al-Gernikiyya (Quaesitora de la alianza de Dār Malīḥaʾ) convocaron a Ǧamīla para comunicarle que los saḥirs estaban dispuestos a firmar la paz con la Orden y formar parte de ella. Para formalizar el acuerdo, Ǧamīla convocó un Tribunal extraordinario en su alianza en el año 925. Al encuentro acudieron todos los magi del Tribunal y casi dos docenas de saḥirs, representados por el hechicero no hermético Al-Muzaffar. En presencia de todos, Al-Muzaffar rubricó un acuerdo de paz en el que como única condición impuso que la Orden no creara ninguna alianza en África en un plazo de 300 años años (ver recuadro de la página siguiente). Cuando la Praeco y el Quaesitor firmaron en nombre de la Orden, los saḥirs pronunciaron el juramento hermético y pasaron a formar parte de la Casa Ex Miscellanea, adoptando las nisba de al-Praliḥī y al-Praliḥiyya (en honor a Pralix). Sin embargo, el Tribunal no creó ningún precepto del Código Periférico que contemplara la petición de los saḥirs, lo que con el tiempo demostró ser un error (ver el apartado «Non plus ultra»)."
+    },
+    {
+     "p": "Tras la lectura del juramento, Ruiz Sánchez de Flambeau pidió la palabra y conminó a todos los presentes a rebelarse contra los que querían violar el recuerdo de los magi que habían perdido su vida luchando contra la amenaza saḥir. Sin embargo, su discurso no contó con la acogida que hubiera deseado: ya nadie quería seguir luchando esa guerra. Así, antes de dar por finalizado el Tribunal, Ruiz Sánchez abandonó la sala junto con algunos de sus seguidores. El magus Flambeau nunca perdonó que la Orden tendiera la mano a los que habían asesinado a numerosos y aguerridos magi herméticos."
+    },
+    {
+     "p": "A pesar de su juramento, los saḥirs no se integraron completamente en la Orden hasta cinco años después (tras la destrucción del ribāṭ de al-ʿAbraj en el año 930), cuando las alianzas andalusíes de Bayt al-Ḥikma, Dār Malīḥaʾ y Qasr Dār al-Muchaddad les abrieron las puertas para educarles en la teoría hermética y la Parma Magica, que hasta ese momento no conocían."
+    },
+    {
+     "h": "Los manuscritos de Duresca"
+    },
+    {
+     "p": "Para entender estos hechos hay que volver unos años atrás. Después de que Briatiz de Moncharro de Diedne hubiera acabado con Baldiccione de Guernicus en el año 907, asaltó su sanctum (avalada por la ley hermética) y se llevó todas sus pertenencias a Duresca. Entre las posesiones del magus había centenares de escritos que la maga abandonó en un rincón, pues no tenían ningún valor hermético inmediato. De esta manera, no fue hasta el 920 cuando por fin comenzó a catalogar los manuscritos del sanctum del Guernicus, embarcándose en una tarea de años. Así, en el 937 encontró unos pergaminos con la correspondencia que Baldiccione había mantenido con el Fundador Guernicus y otros Quaesitores, entre los que destacaban Ranemiro y Fenicil. Aunque todas las epístolas tenían cubrir que una serie de ellas hablaban de forma clasificada del curso de acción que debía seguir la Casa: en primer lugar dominar la Orden y, luego, el mundo."
+    },
+    {
+     "p": "Briatiz no sabía bien qué hacer con los documentos, por lo que convocó en un concilio al Quaesitor presidente Ṭāmis al-Išbīlī al-Gernikī, a la jueza Zaynab ḅint Qatr al-Nadà al-Gernikiyya, al ductor de la alianza de Brigantia Al-Harqal al-Apromorī al-Flambī y a Arnau al-Merkerī, miembro de la Casa Mercer de Aedes Saturni. En la reunión, Ṭāmis pudo confirmar que las cartas de su maestro tenían su letra; sin embargo, el contenido resultaba demasiado desconcertante como para asumir su autenticidad, por lo que realizaron copias de los documentos y Ṭāmis solicitó un encuentro urgente en la cámara baja de Magvillus."
+    },
+    {
+     "p": "Los hechos posteriores, conocidos hoy día por todos los magi del Tribunal, fueron los siguientes:"
+    },
+    {
+     "p": "Arnau al-Merkerī difundió la noticia de los manuscritos tanto en Iberia (a través de su red de Boinas Rojas) como en Europa (mediante las redes de comunicación de Harco)."
+    },
+    {
+     "p": "Ṭāmis acudió a Magvillus, donde se le retiró el título de Quaesitor."
+    },
+    {
+     "p": "La cámara alta envió a cinco Guernicus a investigar los manuscritos de Duresca con Alvarra de Guernicus a la cabeza."
+    },
+    {
+     "p": "Tres años después, en invierno del 940, los dos mayores defensores de la autenticidad de los manuscritos de Duresca, Briatiz de Diedne y Ṭāmis, perdieron la vida durante la batalla de Frías."
+    },
+    {
+     "p": "En el Tribunal del 941, la nueva Quaesitora presidente, Maryam ḅint Tello al-Gernikiyya, presentó las pruebas necesarias para declarar fraudulentos los manuscritos y proceder a su destrucción."
+    },
+    {
+     "p": "El Tribunal del 941 le costó la reelección a la Praeco. Para poder controlar el Tribunal, Ǧamīla tuvo que silenciar a varios magi tras las declaraciones de la Quaesitora Maryam. Su actitud fue considerada despótica y despertó la desconfianza de muchos magi, especialmente después de que los Guernicus de Dār Malīḥaʾ acusaran a Maryam de haberse dejado comprar por los enviados de Magvillus (no en vano, Maryam había aceptado un puesto de responsabilidad en su nueva alianza, Duresca). Como consecuencia, a la conclusión del Tribunal, la asamblea eligió al andalusí y Trianomae ʿAbbās ibn Munḏīr al-Bonisagī."
+    },
+    {
+     "p": "En los años siguientes salieron a la luz numerosas copias de los manuscritos de Duresca, hasta tal punto que, durante el siguiente Tribunal, los jueces de Duresca tipificaron su difusión como un delito menor (lo que no contribuyó a enfriar las opiniones que los habitantes de Iberia tenían de los jueces) y centralizaron en Duresca las actas que hasta entonces habían estado en Salionca."
+    },
+    {
+     "f": "941 d. C., Sobre las actas de Iberia II"
+    },
+    {
+     "caja": "Las condiciones de Al-Muzaffar",
+     "p": [
+      "Los saḥirs podrían haber impuesto otras condiciones para su anexión a la Orden de Hermes. Este punto puede dejarse abierto para que cada grupo de juego añada con total libertad las cláusulas que crea oportunas para ambientar sus sagas. información de importancia, Briatiz se sorprendió al des-"
+     ]
+    },
+    {
+     "p": "(Maryam al-Gernikiyya)"
+    },
+    {
+     "p": "Enmienda a «Sobre las actas de Iberia» (899). Las actas de Iberia serán custodiadas en la alianza de Duresca."
+    },
+    {
+     "f": "948 d. C., Sobre los manuscritos de Duresca"
+    },
+    {
+     "p": "(Alvarra de Guernicus)"
+    },
+    {
+     "p": "Cualquier referencia o difusión de los probadamente fraudulentos «manuscritos de Duresca» contribuirá a la desestabilización de la integridad de la Orden y, por tanto, se considerará un delito menor. La reiteración de este hecho podrá llegar a ser considerado un delito mayor."
+    },
+    {
+     "p": "En aquellos años, el descrédito de los Guernicus de Magvillus se hizo notar entre los pobladores de Iberia, y no fue hasta la purga de la Casa Tytalus al final del siglo x, cuando los magi del Tribunal comenzaron a mirarlos con otros ojos."
+    },
+    {
+     "p": "Tras el escándalo de los manuscritos de Duresca, los Criamon de la alianza de Bayt al-Ḥikma, en la sierra almeriense, comenzaron a predicar sus ideas en los Tribunales ordinarios. Decían ser discípulos de Aḥmed y Omar al-Harranī (aquellos que vinieron a la Península desde la lejana Harran, la ciudad de la magia y la sabiduría), del cordobés Ibn Masarra (ver recuadro de la página siguiente) y de las epístolas de los Hermanos de la Pureza."
+    },
+    {
+     "p": "Pronto se los conoció como los jariyíes (del árabe, «discrepantes»), por sus semejanzas con la rama islámica del mismo nombre. Este grupo abogaba por el desapego a las cosas mundanas y por la abolición de la propiedad privada. Para demostrarle a la Orden que las cosas se podían hacer de otra forma, abrieron las puertas de Bayt al-Ḥikma a todos los magi que quisieran aprovechar sus conocimientos. Al margen de la obscuridad inherente de su misterio (que como es costumbre en la Casa también se ofrecieron a compartir), el resto de sus conocimientos eran de utilidad general, por lo que se empezó a difundir la noticia entre los magi del Tribunal. Así, en una época en que la justicia había sido corrompida por el poder, los Criamon compartieron sus riquezas materiales y espirituales con el resto de la Orden como protesta."
+    },
+    {
+     "p": "Bayt al-Ḥikma se convirtió en un centro de enseñanza de primer orden para todos los magi de la Península y para los que llegaban de fuera. Los Criamon siempre empleaban su tiempo en enseñar a los que llamaban a su puerta, sin interponer nunca sus intereses sobre los de los demás. En sus enseñanzas filtraban sus doctrinas, pues al hacerlo decían estar recorriendo la senda: «el intelecto es un Don divino, entregado por el Dios único, que el hombre ha recibido para poder elevarse por encima del conocimiento revelado y alcanzar y ser parte del uno absoluto (o tawhīd)»."
+    },
+    {
+     "p": "Los Criamon de Bayt al-Ḥikma comenzaron a utilizar sus conocimientos y riquezas mágicas para dar cobijo no solo a los miembros de la Orden, sino también a los mundanos, pues, según sus ideas, la salvación del Fundador estaba al alcance de todos los mortales."
+    },
+    {
+     "p": "Cuando estas noticias llegaron hasta la corte de Madīnat al-Zahrāʾ, donde se habían condenado las doctrinas masarríes hacía menos de veinte años, se emitió una orden para detener a los Criamon de Bayt al-Ḥikma. De esta forma, los jariyíes fueron condenados por los alfaquíes mālikíes en la primavera del 963 y apresados por las autoridades del califa ese mismo verano."
+    },
+    {
+     "caja": "La caída de Ruiz Sánchez de Esco",
+     "p": [
+      "Cuando Ruiz Sánchez de Flambeau abandonó la sala del Tribunal extraordinario del 925 nadie sospechaba que en realidad estaba abandonando la Orden. Cinco años después, lideró el ataque contra la alianza de al-ʿAbraj, poblada exclusivamente por saḥirs Ex Miscellanea, sin mediar ninguna Guerra de Magi. Estos hechos le valieron la expulsión durante el Tribunal del 934, donde Ṭāmis al-Išbīlī al-Gernikī ejerció de Quaesitor presidente. Con su expulsión abandonaron la Orden otros magi herméticos, casi todos miembros de Salionca, entre ellos: Diego de Flambeau, Clara seguidora de Apromor y Klynoites de Tytalus.",
+      "A pesar de su expulsión, Ruiz Sánchez y los suyos siguieron viviendo en Salionca y atacando a los saḥirs de la Orden con total impunidad; aunque algunos magi intentaron detenerlos, no eran rivales para los Flambeau renegados. Poco después del escándalo de los manuscritos de Duresca, Ṭāmis se hizo con una conexión arcana de Ruiz Sánchez (dicen que por métodos poco ortodoxos) y, junto con Briatiz de Diedne, planificaron el ataque, en el que participaron los magi de Duresca, Ṭāmis, el saḥir Al-Muzaffar al-Praliḥī y el recién llegado de Magvillus, Alvarra de Guernicus.",
+      "Los renegados fueron interceptados cruzando el río Ebro y derrotados en las cercanías de Frías en invierno del 940. Por un lado, la batalla se saldó con las vidas de Briatiz de Moncharro y Ṭāmis al-Išbīlī (curiosamente los máximos defensores de la veracidad de los manuscritos de Duresca) y, por otro lado, con las de Ruiz Sánchez de Esco y sus seguidores (aunque nadie encontró el cuerpo de Clara de Apromor)."
+     ]
+    },
+    {
+     "caja": "Los jariyíes",
+     "p": [
+      "En este estado en que me ves, si atentamente lo consideras, soy el más feliz de los hombres.",
+      "Mi morada es el sitio que quiero en toda la superficie de la tierra. [...] No poseo vestidos que tema despierten envidia, ni me verás ningún dinero.",
+      "Como almohada pongo mi brazo derecho y, cuando me vuelvo, el izquierdo.",
+      "No tengo padre ni hijo y, desde que tengo uso de razón, no formé familia.",
+      "Algunas cosas me eran placenteras en tiempos; más reflexioné sobre ellas y vi que eran fantasmas.34"
+     ]
+    },
+    {
+     "n": "34 Versos de Abū Wahb al-ʿAbbāsī al-Qurṭubī (siglo  ix) sacados del Elogio del Islam (traducción de E. García Gómez)."
+    },
+    {
+     "p": "Cuando los magi de al-Ándalus alzaron sus voces para detener la ejecución, los Guernicus de Duresca les recordaron que cualquier acto que llevaran a cabo supondría una violación del Código e implicaría un gran peligro para todos los magi de Iberia. A su pesar, el Praeco, ʿAbbās ibn Munḏīr al-Bonisagī, apoyó a los Quaesitores de Duresca, pues no quería destruir las negociaciones que estaba llevando a cabo con Al-Ḥakam II."
+    },
+    {
+     "p": "En este clima tan hostil, la guerra civil solo se evitó por la intervención de los Criamon de Barzaj, que salieron en defensa de la Orden y la inacción por parte de los magi del Tribunal. «Es su decisión», dijeron y, aunque a muchos les costó admitir la victoria de Duresca, lo dejaron estar."
+    },
+    {
+     "p": "Los jariyíes fueron crucificados a finales de verano del 963 en la azotea (saṭḥ) de la puerta de la Azuda o bāb al-Sudda, y su alianza fue saqueada por la Orden y, un mes después, por las fuerzas mundanas de Córdoba. Desde entonces se ha utilizado el término «jariyí» para denominar a los detractores de la política de la Orden."
+    },
+    {
+     "caja": "Ibn Masarra",
+     "p": [
+      "Abū ʿAbd Allāh Muḥammad ibn Masarra al-Ŷabalī (ver página 316) se considera el primer místico andalusí (dos veces anatematizado y perseguido por los alfaquíes mālikíes de Córdoba) y el promotor de una revolución de clases durante el siglo x. Sus doctrinas y pensamientos estaban profundamente influidos por la filosofía griega de Platón, Plotino y Empédocles, así como por el sufismo, una rama de la mística musulmana. A pesar de ser profundamente gnóstico, pensaba que las tesis de Plotino escondían las claves para descifrar ciertos significados esotéricos del Corán. Sin embargo, para Ibn Masarra, el conocimiento racional (falsafa o intelecto humano) no podía considerarse superior al conocimiento revelado por Dios, pues el conocimiento interior únicamente podía alcanzarse por medio de la intuición y nunca a través del discurso racional o filosófico (criticando por tanto a los filósofos, pues seguían la senda equivocada, la de la racionalidad).",
+      "Según su doctrina, para lograr ser uno con el Spharios (o alcanzar el reconocimiento de la unidad divina, que es la verdad única y final) había que leer el libro del universo (que confirma todo lo expuesto por el Libro Revelado) con los ojos del pensamiento.",
+      "Después de que Ibn Masarra huyera a África con dos de sus aprendices, Ibn Abdullah al-Roʿayni fundó una escuela masarrí en Almería, donde empezaron a ser conocidos como «los locos de Pechina». Uno de sus aprendices, Ibn al-ʿArif, congregó en la sierra de Almería a todos los seguidores de esta escuela y redactó unas normas para la vida espiritual que entregó a tres de sus discípulos para que las difundieran: Abū Bakū al-Mallorquī se encargó de hablar de ellas en la cora de Granada, Ibn Qasī las difundió en la cora de al-Gharb, donde creó una especie de milicia religiosa (ver «Chazāʾir», página 230) e Ibn Barraŷán se marchó hasta la apartada cora de Sevilla para predicarlas.",
+      "La escuela de los seguidores de Masarra fue condenada en Madīnat al-Zahrāʾ y sus miembros fueron perseguidos hasta conseguir su disolución."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-cisma",
+   "n": "Omeyas, Tytalus y la Guerra del Cisma",
+   "pags": "79-83",
+   "pdf": 80,
+   "bloques": [
+    {
+     "h": "El Tribunal y los omeyas"
+    },
+    {
+     "p": "El Praeco y Trianomae ʿAbbās ibn Munḏīr culminó la revolución cultural que había comenzado su amante, Ǧamīla. Consiguió que el Tribunal prosperara gracias a su relación con los omeyas y logró un hito sin precedentes cuando el Tribunal aprobó en el 969 el uso de la mezquita aljama como lugar de enseñanza para los magi herméticos con el Don Silencioso o sus agentes. Ibn Munḏīr se valió de la buena reputación de los jariyíes para lograrlo, con un discurso que a menudo ha sido objeto de estudio por los eruditos del derecho hermético y esgrimido como tesis por los seguidores de Simprim en el siglo xii (ver Las Casas de Hermes: Castas, página 46). A continuación se reproduce un fragmento del mismo:"
+    },
+    {
+     "f": "969 d. C., Sobre la mezquita aljama de Córdoba"
+    },
+    {
+     "p": "(Qāsim ibn Muṭarrif al-Gernikī)"
+    },
+    {
+     "p": "Cualquier magus con el Don Silencioso o cualquiera de sus agentes puede reclamar una columna libre de la mezquita aljama de Córdoba para impartir clases de conocimientos herméticos o mundanos. Las clases deben circunscribirse en el marco de la doctrina mālikí para no violar el Código Hermético. En cualquier caso, la responsabilidad recae sobre el maestro y en ningún caso debe prodigar su vinculación con la Orden de Hermes bajo pena de expulsión. Por supuesto, las clases deberán suspenderse para atender las oraciones del día y el maestro debe siempre acudir antes a la sala de abluciones, de acuerdo a los preceptos de la ley islámica. En el caso de que haya niños, el maestro será el responsable de su cuidado y de que no ensucien las esteras sobre las que los fieles han de prosternarse. Bajo ningún concepto los maestros tendrán derecho a percibir ningún sueldo a cambio de sus clases."
+    },
+    {
+     "caja": "",
+     "p": [
+      "[…] Los jariyíes no nos han abandonado, no mientras pervivan sus enseñanzas, no mientras mantengamos vivo su recuerdo. Debemos continuar su labor, pero desbrozando la herejía de sus doctrinas para evitar la ira de los mundanos e incurrir en una violación del Código Hermético […].",
+      "[…] En el segundo aniversario de la muerte del gran lexicólogo Abū ʿAli al-Qalī al-Bagdadī, del que tuve la fortuna de recibir numerosas clases en la mezquita aljama de Córdoba, os cito a vosotros hermanos. A vosotros que habéis viajado a Qayrawān, Alejandría, Fusṭāṭ, Damasco, Constantinopla y Bagdad para aprender de los maestros orientales. […] A todas vosotras, hermanas, porque habéis cambiado el curso de la historia de al-Ándalus. ¡Devolvamos lo que hemos aprendido para poder seguir creciendo! […]"
+     ]
+    },
+    {
+     "n": "35 Del árabe, «la otra orilla del estrecho»."
+    },
+    {
+     "h": "Al-ʿIdwa: más allá de las Columnas de Hércules"
+    },
+    {
+     "p": "Las relaciones del Tribunal con el califato permitieron que la Orden se extendiera sobre los protectorados creados por al-Ándalus en África y, aunque en el 925 la Orden había aceptado no ocupar África en un plazo inferior a 300 años, los magi de Iberia se lanzaron igualmente a investigar el continente africano; su justificación se basaba en que no querían fundar una alianza per se, sino una Casa Mercer, y los jueces estuvieron de acuerdo en considerar que eso no suponía una violación del tratado. Así, tras el Tribunal del 976 se envió a un grupo de Boinas Rojas liderados por la maga Umm al-Kirām al-Merkeriyya a África. Sus viajes duraron cinco años y fueron recopilados por un Boina Roja de Porta Pandere en una extensa risāla de carácter épico que ha sido utilizada en más de una ocasión por los Merinitae como inspiración para la organización de lo que ellos denominan el Gran Juego (ver Las Casas de Hermes: Cultos Mistéricos, página 146). Cuando Umm al-Kirām regresó, el Tribunal aprobó la creación de la Casa Mercer de Aedes Iris (para saber más acerca de la posible veracidad de esta risāla, échale un vistazo al recuadro «El misterio de bilad al-Sūdān» de la página 272)."
+    },
+    {
+     "p": "Una vez establecidos plenamente en África, el Tribunal aprobó la creación de una segunda Casa Mercer en la Península, a la que los Mercere llamaron Porta Pandere (subsidiaria de Aedes Saturni). Para su comunicación se acordó la creación de nuevos portales Mercere y, para distinguirlos de los primeros, comenzaron a numerarlos a partir del número diez. Así se construyeron cuatro portales nuevos: Decimus, Undecimus, Duodecimus y Tertius Decimus. Sin embargo, hasta que no se creó Porta Pandere, la Península no se comunicó directamente con África, pues los Boinas Rojas de Aedes Saturni no querían arriesgarse a estar expuestos a las posibles repercusiones del establecimiento hermético en África."
+    },
+    {
+     "p": "Aedes Iris abrió las puertas del oro de bilad al-Sūdān a las arcas del Tribunal, que comenzó a exportar grandes riquezas a Harco. Eso contribuyó al despegue económico de la Casa Mercere en particular y de la Orden en general. El horizonte mágico que abrieron los primeros expedicionarios herméticos en África ayudó a la expansión mágica del Tribunal y a la cartografía de numerosas fuentes de vis africanas por parte de los Mercere de Aedes Iris… cuyos secretos murieron con ellos."
+    },
+    {
+     "caja": "Bilad al-S d n",
+     "p": [
+      "Cuando los árabes atravesaron el gran desierto del Sahara a mediados del siglo viii, descubrieron las riquezas del antiguo reino de Awkār, que llamaban el país del oro. Según escribió Abū Ishāq Ibrāhīm ibn al-Ḥabīb al-Fazārī, el reino fue creado por el clan soninké, descendientes del mítico clan sissé, el cual había hecho un pacto con una enorme y terrible serpiente negra a la que llamaban Bida, por el que, a cambio del sacrificio anual de una de las vírgenes de la ciudad de Wagadu (Gāna, como la llamaban los beréberes), la serpiente hacía caer oro junto con la lluvia.",
+      "El reino se enriqueció gracias a este pacto hasta la llegada del joven guerrero Mamadi, que, impelido por el inminente sacrificio de su amada, acudió al lugar donde se refugiaba Bida. Allí, después de un duro combate, Mamadi logró derrotar y decapitar a la serpiente. Entonces, una maldición cayó sobre Wagadu: una espantosa sequía. Con la ausencia de la lluvia, el oro dejó de caer del cielo y el reino se sumió en una profunda crisis que lo hizo desaparecer.",
+      "Aunque los árabes y beréberes se asentaron en bilad al-Sūdān combatiendo a las tribus del Sudán occidental, no lograron imponer su religión hasta la llegada de los almorávides; hasta entonces el islam convivió abiertamente con los cultos paganos indígenas del antiguo reino de Awkār.",
+      "Ideas para relatos: la maldición del reino de Awk r"
+     ]
+    },
+    {
+     "caja": "Ideas para relatos: las monedas de oro mágicas",
+     "p": [
+      "A partir de 1160 se produjo un aumento de la presencia cristiana en el Magreb, pues los califas almohades firmaron tratados comerciales con las repúblicas de Génova y Pisa. Debido a ello, a finales del siglo xii, Ceuta se convirtió en un importante centro de operaciones de los genoveses.",
+      "Mientras uno de los magi de la alianza de los personajes revisa las cuentas de su autócrata sobre los ingresos de sus negocios en Ceuta, descubre por casualidad que una de las monedas de oro alberga vis, y no una vis cualquiera, sino vis extraordinaria (ver El Reino del Poder Mágico, página 147). Desconcertado, el magus inspecciona la moneda, donde se puede leer en árabe:",
+      "Anverso",
+      "No hay más Dios que el Único Dios ninguno puede asociarse con Él.xxiv",
+      "Reverso",
+      "En el nombre de Dios fue acuñado este dinar en la dār al-sikka de Madīnat al-Zahrāʾ.",
+      "La vis no puede preservarse en ningún objeto manufacturado, pero este dinar lo desmiente. Además, ¿qué camino ha seguido el dinar emitido durante el califato de al-Ándalus? ¿Se podrán conseguir más siguiendo dicha pista? Los personajes tendrán que investigar el dinar y, con él, su historia. Quizás tengan que viajar a sus puestos comerciales en Ceuta y localizar al mercader genovés que les dio esa moneda para encontrar a sus gemelas. En el relato descubrirán que todo el oro de los califas procedía de bilad al-Sūdān, donde estuvo ubicada la destruida Casa Mercer de Aedes Iris. Sus investigaciones los llevarán a las Casas Mercer del Tribunal para investigar sobre el transporte del oro (ver recuadro de la página 26) y, finalmente, a las fuentes de vis de la antigua alianza de Aedes Iris, donde podrán indagar e incluso descubrir el secreto que se llevó a los pocos magi herméticos que llegaron a aquellas tierras.",
+      "XXIV Traducción de José Luis de Villar."
+     ]
+    },
+    {
+     "caja": "",
+     "p": [
+      "Uno de los magi de la alianza de los personajes se hace con la risāla de Umm al-Kirām al-Merkeriyya y se fija en la leyenda de la serpiente Bida. Después de meditarlo, cree que sería posible viajar hasta las antiguas ruinas de la Casa Mercer de Tāfīlālt y tratar de deshacer la maldición que trajo la sequía al reino de Awkār y, por tanto, la escasez de oro. Con una tirada de estrés de Inteligencia + Conocimiento del Tribunal de Iberia de 6+ sabrá que la Casa Mercer de Tāfīlālt fue destruida de forma misteriosa, y con una tirada de estrés de Inteligencia + Derecho Hermético de 6+ sabrá que el Tribunal acordó no asentarse en el continente africano hasta 1225. Quizás los personajes puedan acudir a la única alianza viva africana (al-Minẓār) para conseguir más información o adentrarse por su cuenta en el continente africano."
+     ]
+    },
+    {
+     "caja": "La represión a los filósofos (I): Almanzor",
+     "p": [
+      "Cuando Almanzor se hizo con el poder temporal de al-Ándalus, el ductor de la alianza de al-Zahrāʾ consiguió mantenerse en buenas relaciones con él mediante la entrega de suntuosos regalos, entre los que había preciosos códices sobre la doctrina jurídica mālikí, túnicas de tisú de Almería y un avestruz mecánica construido por los Verditius de la alianza mallorquina de Ajabeba. De esta forma, ʿAbbās pudo salvar muchas obras de la biblioteca real de Al-Ḥakam II, que el propio Almanzor había mandado incinerar. El Praeco también aprovechó las sequías producidas en el 989 y 992 para mejorar su reputación, al donar 22 000 panes diarios para repartirlos entre la población.",
+      "Sin embargo, la suerte de la adinerada alianza cordobesa cambió radicalmente con la publicación de las negociaciones que el Praeco había mantenido con el califa Al-Ḥakam II en el 962: un miembro anónimo de la Orden puso en conocimiento de un poderoso alfaquí que la alianza de al-Zahrāʾ poseía escritos prohibidos y Almanzor se vio en la obligación de mandar registrar la alianza. Cuando los alfaquíes encontraron en su inmensa biblioteca infinidad de libros de filosofía, conocimientos herméticos e historia natural, el antiguo Praeco fue hallado culpable de herejía y condenado en la mezquita aljama de Córdoba. Para evitar ser capturado, ʿAbbās ibn Munḏīr abandonó la alianza de al-Zahrāʾ y escapó de la justicia mundana y de la vergüenza hermética. Nadie más volvió a verle."
+     ]
+    },
+    {
+     "caja": "Ideas para relatos: las ruinas de al-Zahr",
+     "p": [
+      "Los magi de la alianza de los personajes jugadores se sirven de un grog para recolectar la vis de la fuente de las faldas de Ŷabal al-ʿArus, pero el grog no ha vuelto. Tras esperar un tiempo prudencial, envían a uno de los jóvenes magi de la alianza para averiguar qué le ha pasado. Aunque probablemente sospechen de otra alianza, la pista del grog perdido los lleva hasta un viejo silo entre los escombros de la antigua ciudad de Madīnat al-Zahrāʾ. El cuerpo del grog yace sin vida frente a un antiguo pórtico esculpido en mármol verde. El grog no parece haber sufrido una muerte violenta y lleva consigo toda la vis recolectada. ¿Y si hubiera descubierto una entrada hacia los sótanos de la suntuosa alianza de al-Zahrāʾ?"
+     ]
+    },
+    {
+     "caja": "la Guerra del Cisma",
+     "p": [
+      "Sus huellas se han borrado, sus vestigios han desaparecido [...]. La ruina lo ha trastocado todo. La prosperidad se ha cambiado en estéril desierto; la sociedad, en soledad espantosa; la belleza, en desparramados escombros; la tranquilidad, en encrucijadas aterradoras. Ahora son asilo de los lobos, juguete de los ogros, diversión de los genios y cubil de las fieras los parajes que habitaron […]. Su reunión ha quedado deshecha […]. Aquellas salas llenas de letreros, aquellos adornados gabinetes […], ahora […] son como fauces abiertas de bestias feroces que anuncian lo caedizo que es este mundo; te hacen ver el fin que aguarda a sus moradores; te hacen saber a dónde va a parar todo lo que en él ves, y te hacen desistir de desearlo, después de haberte hecho desistir durante mucho tiempo de abandonarlo.38"
+     ]
+    },
+    {
+     "n": "36 El Tribunal debería haberse celebrado en el 997, pero al coincidir con el Gran Tribunal se celebró un año antes."
+    },
+    {
+     "n": "37 Los legendarios y poderosos pueblos de Arabia de ʿĀd y Tamūd fueron destruidos por Dios debido a su impiedad. Para los árabes ejemplifican la inestabilidad de lo que construyen los hombres."
+    },
+    {
+     "n": "38 Fragmento de El collar de la paloma de Ibn Ḥazm (traducción de Emilio García Gómez)."
+    },
+    {
+     "h": "La corrupción de la Casa Tytalus"
+    },
+    {
+     "p": "Cuando se reveló la corrupción de la Casa Tytalus, los Guernicus aprovecharon la ocasión para desviar la atención respecto al escándalo de los manuscritos de Duresca, pues no lograban revitalizar la imagen de su Casa. Aunque en Iberia no hubo Tytalus implicados, los hechos contribuyeron a socavar todavía más la poca confianza que los magi de al-Ándalus tenían en la Orden."
+    },
+    {
+     "p": "La corrupción de los Tytalus coincidió con la publicación de las reuniones mantenidas en el 962 entre ʿAbbās y el califa Al-Ḥakam II. Según las actas reveladas por los Boinas Rojas, el Praeco había denunciado a los jariyíes para medrar en la corte omeya. Ante semejante noticia, el descontento de los habitantes de Iberia, ya con la Guerra del Cisma en ciernes, se transformó en cólera: la alianza de al-Zahrāʾ fue denunciada a los alfaquíes de Córdoba, los magi que la habitaban se dispersaron por toda la Península y el Praeco huyó del Tribunal. Por tanto, el Tribunal ordinario del 99636 se celebró en Duresca y, para evitar la ausencia del Praeco, los magi del norte de Iberia (ningún magus andalusí acudió a la convocatoria) votaron al comienzo del mismo para elegir al «efímero» y anciano ductor de la alianza de Tremébriga, Ibn Sahl al-Tremerī, cuya reputación como hoplita le precedía. Por su parte, Duresca apoyó su legislatura al haber participado activamente con los Guernicus de Magvillus en la purga de la Casa Tytalus."
+    },
+    {
+     "p": "El Tribunal del 996 fue un preámbulo de lo que estaba por suceder. Ibn Sahl al-Tremerī arremetió contra los Diedne del Tribunal y fue silenciando y expulsando de Duresca a todos ellos hasta que el ductor de la alianza de Otoño de Mons Vindius, Tridio de Diedne, se negó a abandonar la sala. Entonces, el Tribunal terminó de forma abrupta cuando Tremébriga declaró una Guerra de Magi a Mons Vindius, lo que marcó el final del periodo de la arabización del Tribunal de Iberia."
+    },
+    {
+     "h": "El destino de ʿĀd y Tamūd:"
+    },
+    {
+     "p": "Casi todos los eruditos herméticos de Iberia consideran que los sucesos acaecidos durante la Guerra del Cisma merecen un episodio aparte. Durante esos años no se celebró ningún Tribunal ordinario en la Península; las consecuencias en Iberia fueron el desgarro de la estructura social y la desintegración del Tribunal."
+    },
+    {
+     "p": "La violencia entre la Casa Diedne y la Tremere fue in crescendo en Iberia hasta que desapareció el Estado de derecho, por lo que en 1004 no pudo celebrarse el Tribunal y cuando llegó el año 1010 la Casa Tremere declaró la guerra a los Diedne. A los Tremere de la Península se les unieron los Flambeau de Salionca y los Jerbiton, como muestra representativa de lo que estaba pasando en toda la Orden."
+    },
+    {
+     "p": "Entonces, los Guernicus decidieron poner fin a los conflictos y el Primus de la Casa convocó un Gran Tribunal extraordinario en 1011 (en lugar de los Tribunales ordinarios regionales) para solucionar un problema que ya era global."
+    },
+    {
+     "p": "Gracias a los Boinas Rojas del Tribunal, las entidades más importantes de Iberia pudieron acudir a Magvillus para decidir el destino de las dos Casas en guerra. El Gran Tribunal decretó la expulsión de la Casa Diedne y de todos sus miembros y, cuando la noticia llegó a Iberia, el ductor de Mons Vindius, Tridio de Diedne, convocó a los Diedne del Tribunal para que se refugiaran en su alianza. Sin embargo, no lucharon solos en la Península, los Flambeau de Brigantia estuvieron a su lado y participaron con ellos en los subsiguientes asaltos fallidos a las alianzas de Tertia, Duresca y Salionca, y en la guerra que acabó con la destrucción de Tremébriga, donde falleció el Praeco del Tribunal, Ibn Sahl al-Tremerī."
+    },
+    {
+     "p": "Por su parte, cuando la Trianomae Ḥafṣa ibn ʿAbbās al-Bonisagiyya de la alianza andalusí de Dār Malīḥaʾ regresó del Gran Tribunal extraordinario de 1011, lanzó un comunicado invitando a todas las alianzas de Iberia a no respetar la resolución tomada en el mismo. Para sorpresa de los magi septentrionales de la Península, casi todas las alianzas de al-Ándalus suscribieron este manifiesto y la mayoría de los saḥirs, temerosos de correr la misma suerte que la Casa Diedne, se mantuvieron al margen del conflicto. De esta forma, en invierno de 1012, la práctica totalidad de las alianzas andalusíes votó durante un tribunal extraordinario escindirse del Tribunal de Iberia para formar el Tribunal de al-Ándalus, una decisión que muchos tomaron tras el vaticinio que realizó Maslama, el director de la escuela de matemáticas de Majrīṭ (ver página 287). Así, este encuentro se convirtió en el primer Tribunal de al-Ándalus (ver a continuación)."
+    },
+    {
+     "p": "Mientras en el sur peninsular los magi se mantenían al margen de la guerra, en el norte los magi penaban en su lucha contra los Diedne. Sin embargo, tras el ritual de la maldición de Thoth (ver Las Casas de Hermes: Castas, página 82), los renegados comenzaron a perder una batalla que a todas luces parecían tener ganada y sus aliados empezaron a retroceder con ellos. Así, los Flambeau de Salionca consiguieron finalmente doblegar a los de Brigantia, los cuales fueron juzgados en Salionca en 1016, en un proceso que dio a conocerse como la Concordia del Fuego. Al finalizar el mismo, el ductor de Brigantia fue ejecutado y el resto de los magi de la alianza fueron castigados, sometidos a vigilancia y condonados a cambio de su participación en el siguiente asalto a Mons Vindius. Gracias a la Concordia del Fuego, la Orden consiguió toda la información necesaria para arrasar el último bastión Diedne de la Península en el otoño de 1016. Antes de morir, Tridio pudo atestiguar cómo dos de sus filii lograban escapar a Nebula, desde donde presumiblemente huyeron hasta la alianza del Primus Diedne, en Gales."
+    },
+    {
+     "p": "Un año después, la Orden vivió el final de la guerra con la destrucción de la última plaza fuerte Diedne de toda la Europa Mítica. Sin embargo, la Orden siguió persiguiendo a los renegados que quedaban durante unos cuantos años más, lo que hizo que se prolongara el conflicto, aunque de forma localizada."
+    },
+    {
+     "p": "La Guerra del Cisma también provocó que las alianzas que sobrevivieron a la batalla en la región norte de los Pirineos decidieran tributar al Tribunal Provenzal y pasaran a formar parte del mismo. Una decisión que en parte se tomó para resistir el avance hacia el sur de los Tytalus, cuya intención era reclamar el tesoro de las alianzas caídas de los Diedne. En cualquier caso, el Tribunal apenas lo acusó, pues Aedes Saturni siempre había organizado las comunicaciones de Iberia y tenía una poderosa base peninsular. Cabe señalar que durante la Guerra del Cisma también cayó la alianza de Val-Negra, antigua domus magna Flambeau, ahora desaparecida; muchos de sus miembros supervivientes se retiraron hasta el templo de Mercurio que fundó Priamitus para crear Aedes Mercurii."
+    }
+   ]
+  },
+  {
+   "id": "b-desintegracion",
+   "n": "La desintegración",
+   "pags": "83-90",
+   "pdf": 84,
+   "bloques": [
+    {
+     "h": "La desintegración del Tribunal de Iberia"
+    },
+    {
+     "p": "Los eruditos herméticos decidieron agrupar los sucesos del Tribunal de Iberia y al-Ándalus bajo un mismo periodo que determinaron llamar «la desintegración del Tribunal de Iberia», pues el Tribunal de al-Ándalus nunca llegó a ser reconocido de facto por los poderes de la Orden. Sin embargo, cada región actuó con independencia de la otra, y mientras el norte se recuperaba de los estragos de la Guerra del Cisma, en el sur comenzaron a germinar corrientes de pensamiento que repercutirían profundamente en lo que estaba por llegar. A continuación se relatan los hechos más significativos en cada una de las regiones tras la Guerra del Cisma."
+    },
+    {
+     "p": "Durante este periodo hubo los siguientes Praecones en Iberia y, aunque nunca reconocidos oficialmente, en al-Ándalus:"
+    },
+    {
+     "f": "Praecones de al-Ándalus Años"
+    },
+    {
+     "p": "Ḥafṣa ibn ʿAbbās al-Bonisagiyya 1012-1068 Al-ʿĀsmarun al-Ŷerbitonī 1075-1103"
+    },
+    {
+     "f": "Praecones de Iberia Años"
+    },
+    {
+     "p": "Bruto de Flambeau 1018-1074 Yulyān ibn Muhŷa al-Bonisagī 1081-1109"
+    },
+    {
+     "h": "El Tribunal de al-Ándalus: entre"
+    },
+    {
+     "p": "El Tribunal de al-Ándalus nació como un Tribunal regional por votación popular y sin contar con la aprobación de los poderes de la Orden: estaban iniciando una revolución. Quien comenzara el movimiento, la anciana Ḥafṣa ibn ʿAbbās al-Bonisagiyya, fue elegida Praeco antes de que la Guerra del Cisma acabara. Mientras los magi del resto de la Europa Mítica libraban una guerra a escala global, la práctica totalidad de los magi de al-Ándalus se negaron a participar en ella, mostrando así su descontento con la política de la Orden. Además, por entonces no existía ninguna alianza Diedne viva en al-Ándalus, pues, salvo Ipagrum, destruida durante el ataque saḥir del 907, los miembros de esta Casa siempre habían mostrado predilección por los dominios de los antiguos druidas, localizados en el norte de Iberia."
+    },
+    {
+     "p": "No sin cierta controversia, Porta Pandere y Aedes Iris se unieron al movimiento de los andalusíes, retirando el apoyo que los magi norteños necesitaban en su lucha contra los Diedne. La pérdida de los ingresos del impuesto íbero de las alianzas de al-Ándalus y la marcha del tesoro mágico y mundano que llegaba a la Casa Mercer lusa desde Aedes Iris puso en dificultades a los combatientes de la Orden, y muchos culparon a los andalusíes de haber privado de los recursos necesarios al resto de magi de la Península. De hecho, los Tremere aún recuerdan que si Porta Pandere, Aedes Iris y las alianzas de al-Ándalus hubieran permanecido a su lado, no se habría perdido la poderosa alianza de Tremébriga. Sin embargo, la Casa Mercere tenía sus propios conflictos internos en el Tribunal, lo que fue aprovechado por Porta Pandere y Aedes Iris para independizarse de Aedes Saturni."
+    },
+    {
+     "p": "En términos generales, el Tribunal de al-Ándalus gozó de una larga época de bienestar y armonía mientras el resto de Europa se recuperaba de una larga guerra. El mantenerse al margen de los sucesos ayudó a la bonanza que viviría el Tribunal durante los años posteriores a la Guerra del Cisma en los llamados Tribunales de la Alegría. Pero ese largo idilio, que se sabía perecedero, también contó con momentos de oscuridad: cuando en Europa la Orden otorgaba poderes casi absolutos a la Casa Guernicus para evitar la posible repetición de un nuevo Cisma, en al-Ándalus vivieron la caída del califato, la destrucción de las ciudades palatinas de Madīnat al-Zahrāʾ y Madīnat al-Zaḥirāʾ, la aparición de los reinos de taifas y el inicio de la reforma gregoriana."
+    },
+    {
+     "caja": "39 Escila y Caribdis",
+     "p": [
+      "Si nuestro mundo es de noble origen ¿cómo, pues, sirve de alimento a perros, carroña hedionda a la que vuelan moscas?40"
+     ]
+    },
+    {
+     "n": "39 La ninfa Escila fue convertida en monstruo por Circe la hechicera, pues era amada por el dios marino Glauco, al que Circe deseaba. Caribdis, hija de Poseidón, fue convertida en monstruo por Zeus, como castigo por ayudar a su padre a anegar la tierra. Según Homero, los dos monstruos están en las orillas opuestas de un estrecho, por lo que evitar a uno supone caer en las garras del otro. Así se sintieron los magi de al-Ándalus al tener que elegir entre la independencia y la anexión al Tribunal de Iberia."
+    },
+    {
+     "n": "40 Poema de La epístola de los genios o árbol del donaire de Ibn Xuhaid (traducción de Salvador Barberá)."
+    },
+    {
+     "c": "El primer Tribunal de al-Ándalus"
+    },
+    {
+     "p": "Al-Ándalus celebró su primer Tribunal en invierno de 1012, en Dār Malīḥaʾ, donde los magi votaron por su independencia tras los vaticinios de Maslama y donde se aprobaron los dos primeros preceptos de su Código Periférico, que partía de la base legislativa del Tribunal de Iberia. Especialmente reseñable fue la decisión de eliminar el impuesto ibérico tras la aprobación de la construcción de una ceca en Porta Pandere con el metal que venía de bilad al-Sūdān desde Aedes Iris. En cuanto a los recursos mágicos, Aedes Iris se comprometió a donar al tesoro del Tribunal la cantidad necesaria de vis para satisfacer las necesidades que pudieran surgirles a los miembros de al-Ándalus, siempre que el juez presidente y el Praeco estuvieran de acuerdo y que hubiera al menos una votación por parte del Tribunal de la mitad más un voto."
+    },
+    {
+     "f": "1012 d. C., Sobre el tesoro andalusí"
+    },
+    {
+     "p": "(ʿAdlun al-Gernikī)"
+    },
+    {
+     "p": "Como «Sobre el tesoro ibérico» (822), con la siguiente enmienda: el tesoro del Tribunal estará custodiado en la alianza de Porta Pandere y por dos magi con los títulos de ḥárisun y jāzin que no tienen por qué residir en dicha alianza."
+    },
+    {
+     "f": "1012 d. C., Eliminación del impuesto ibérico"
+    },
+    {
+     "p": "(ʿAdlun al-Gernikī)"
+    },
+    {
+     "p": "El impuesto ibérico queda revocado para todas las alianzas del Tribunal de al-Ándalus."
+    },
+    {
+     "c": "El colapso de las ciudades de Madīnat al-Zahrāʾ y Madīnat al-ZaḤirāʾ"
+    },
+    {
+     "p": "Las predicciones de Maslama se cumplieron y muchos andalusíes vieron el fin de una época con la caída de las ciudades palatinas de Madīnat al-Zahrāʾ y Madīnat al-Zaḥirāʾ. Cuando el gobernador de Córdoba, Abu-l-Walid al-Rasid, decidió vender lo que quedaba de las ciudades y permitió su expolio, la Praeco y Trianomae Ḥafṣa ibn ʿAbbās al-Bonisagiyya mandó un comunicado a los Boinas Rojas de Porta Pandere y Aedes Iris para que reunieran todo el dinero del que dispusieran y acudieran a Córdoba a comprar lo que allí se estaba subastando. Los Boinas Rojas pudieron comprar mármoles, bellas columnas, maderas nobles, cobre labrado y una gran cantidad de libros que habían sido requisados de la biblioteca real de Al-Ḥakam II y la alianza de al-Zahrāʾ, y que se habían salvado de la quema de Almanzor. Sin embargo, la venta estuvo reñida, pues a pesar del oro con el que habían acudido los Boinas Rojas, los Verditius de la alianza de Ajabeba se presentaron con incontables riquezas para recuperar, según sus palabras, las manufacturas que habían dejado allí sus hermanos de Casa, pues junto con el resto de materiales a la venta, Córdoba subastaba los maravillosos ingenios que los Verditius de al-Zahrāʾ y Ajabeba habían creado (ver recuadro de la página anterior)."
+    },
+    {
+     "caja": "Los ingenios Verditius de Córdoba",
+     "p": [
+      "Entre los bienes subastados por el gobernador de Córdoba estaban las maravillas que la alianza de al-Zahrāʾ había manufacturado en sus talleres y que había comprado a los Verditius de Ajabeba, muchos de ellos entregados como presentes a los califas de Córdoba para ganarse su favor y utilizados para deslumbrar a los embajadores de otros reinos.",
+      "Esta no es una lista completa de todos los ingenios que hubo en Madīnat al-Zahrāʾ, no dudes en crear nuevos artificios con tu grupo de juego. Ten en cuenta que en muchos casos no se valora el poder hermético del objeto, sino lo singular de su artesanía. Estas piezas son manufacturas únicas y, aunque sus efectos imbuidos sean sencillos, el valor que tienen es incalculable.",
+      "El avestruz mecánico. Cuando el avestruz del ḥāŷib Almanzor murió, poco antes de que las negociaciones de ʿAbbās ibn Munḏīr salieran a la luz, este le regaló un bello autómata que emulaba los movimientos del ave. Sus ingenios mecánicos le permitían correr a gran velocidad y cada mes lunar ponía un delicioso huevo que los cocineros de la corte freían para disfrute de los miembros de la corte.",
+      "El nadador del Sudán. Cuando el embajador de Constantinopla le entregó la copia del libro de Dioscórides al califa ʿAbd al-Raḥmān III, pudo maravillarse con un autómata negro que nadaba en una de las albercas del palacio. El autómata, además de emular el movimiento de un nadador (sin que el agua dañara sus engranajes), tenía el poder de sumir a su observador en una plácida calma hipnótica que resultaba deliciosa para aquel que quisiera pensar con claridad sobre asuntos de gravedad.",
+      "Se cree que este autómata fue encargado por los talleres de Madīnat al-Zahrāʾ a los Verditius de Ajabeba.",
+      "El ruiseñor de oro. Entre los pájaros de mil colores que había enjaulados en el palacio de Madīnat al-Zahrāʾ, se escondía un precioso ingenio mecánico regalado por ʿAbbās ibn Munḏīr al califa Al-Ḥakam II. Los cortesanos jugaban a encontrarlo con los ojos cerrados entre el resto de aves de los grandes aviarios del palacio. Dicen que su canto era tan hermoso que inspiraba versos memorables.",
+      "El gran grifo de bronce. De más de un metro de alto, el grifo, considerado por los árabes una criatura protectora y benefactora, tenía tallado en su vientre cenefas cúficas con el siguiente mensaje: «bendición, beneficio, dicha, salud y felicidad completas y permanentes sean para su dueño». En la parte superior de las patas delanteras, los artesanos grabaron la figura de un león y, en las traseras, la de un águila. Las alas y la cabeza estaban decoradas con plumas esquemáticas, y el cuerpo con círculos incisos. Esta auténtica obra maestra formó parte de las riquezas de la alianza de al-Zahrāʾ hasta que fue comprada por los Verditius de Ajabeba (ver Las Casas de Hermes: Cultos Mistéricos, página 233).",
+      "El aguamanil en forma de pavo fue uno de los muchos regalos que el Praeco hizo al califa. Este aguamanil de bronce colado y cincelado de treinta y dos centímetros de alto estaba decorado con motivos vegetales y tenía tallado un delicado plumaje a lo largo de todo el cuerpo. Al hacer el ademán de verter agua, del pico del aguamanil brotaba un agua pura y cristalina; sin embargo, si se pronunciaba antes la palabra jamrun, del pico surgía un delicioso vino blanco. Si por el contrario se pronunciaba nabīḏun ʾaḥmarun, brotaba un especiado vino tinto. Los que lo probaron decían que era incluso superior a los vinos de Málaga. Este objeto es especialmente útil cuando su poseedor se encuentra en lugares donde la ley coránica se hace respetar con rigurosidad, pues esta prohíbe la ingesta de vino. El brasero trípode de bronce. Este gran brasero circular se sustenta sobre tres patas. El cuerpo está decorado con la talla de numerosos animales y las asas, en forma de cadenas, están unidas al cuerpo por la efigie de pequeños caballos. Sin necesidad de otro fuego, el brasero caldea e ilumina de forma tenue la sala en la que se encuentra. El ambiente que crea es tan acogedor, que cualquier mundano se mostrará propenso a escuchar o incluso a cerrar cualquier trato que le sea bellamente presentado.",
+      "El mercurio del salón de los reyes. Por desgracia, la pileta con mercurio se perdió en algún momento del incendio de la ciudad palatina durante la guerra civil cordobesa. Los Verditius cuentan que el mercurio estaba encantado con poderosos hechizos de Imaginem, los cuales podían crear luces y ambientes de maravilla capaces de condicionar las decisiones más relevantes hacia los intereses del califa. Dicen que su penetración era tal, que ni siquiera los magi podían quedar a salvo de su influencia."
+     ]
+    },
+    {
+     "p": "Ajabeba compró numerosas manufacturas herméticas y mundanas y la Praeco los emplazó en Dār Malīḥaʾ para llegar a un acuerdo con ellos, pues tenía planeado que muchas de las riquezas cordobesas fueran destinadas a una Gran Sala que iba a servir como espacio común para todos los magi del nuevo Tribunal de al-Ándalus. Sin embargo, los Verditius de Ajabeba no se presentaron. Eso solo aumentó la tensión entre los magi del Tribunal y Ajabeba; se empezó a decir que esta última había vendido objetos mágicos a los Diedne y Flambeau de Brigantia durante la Guerra del Cisma, algo que, sin embargo, nunca se ha podido probar."
+    },
+    {
+     "c": "Los Tribunales de la Alegría"
+    },
+    {
+     "p": "Durante el segundo Tribunal ordinario de al-Ándalus, los magi allí presentes acordaron crear un espacio común donde albergar sus encuentros y que sirviera como espacio neutral para compartir conocimientos. Aunque en un primer momento pensaron en la ciudad de Córdoba, la inestabilidad de esta debido a la guerra civil (además de la gran peste que la había asolado en 1011) obligó a los magi a buscar un emplazamiento mejor. La Praeco volvió a recurrir a los matemáticos de Madrid y, gracias a sus predicciones, decidieron crear la Gran Sala en una poderosa lacuna41 de la ciudad de Zaragoza, que por entonces estaba gobernada por el régulo tuŷībī Al-Munḍir ibn Yahya al-Tuŷībī."
+    },
+    {
+     "p": "La Gran Sala albergó durante toda la vida del Tribunal de al-Ándalus los mejores libros (mundanos y herméticos) y textos de laboratorio de todos los magi del Tribunal. De hecho, los Bonisagi andalusíes copiaban sus investigaciones para la Gran Sala antes de enviarlas a Durenmar. Con el tiempo, sirvió de residencia a una élite cultural de la Orden dotada con grandes infraestructuras gracias a las inconmensurables riquezas que llegaban desde las tierras de bilad al-Sūdān a través de la Casa Mercer de Aedes Iris."
+    },
+    {
+     "p": "Los aspectos más relevantes del derecho hermético de al-Ándalus se recogieron en dos entradas del Código Periférico."
+    },
+    {
+     "f": "1019 d. C., Los Tribunales de la Alegría"
+    },
+    {
+     "p": "(ʿAdlun al-Gernikī)"
+    },
+    {
+     "p": "Para la compartición de conocimientos de todos los magi del Tribunal de al-Ándalus, y para el crecimiento de la Orden, todos los magi de al-Ándalus tendrán laboratorios de la Gran Sala, además de tener garantizado un asiento en el foro de Ḥafṣa42. Los Tribunales ordinarios darán comienzo un día antes del solsticio de invierno y, antes del mismo, todos los presentes tendrán el deber de participar en el lanzamiento del Aegis de la Alianza. La responsable de la ejecución del ritual (así como de la custodia de las invitaciones generadas tras el lanzamiento) será la Praeco, y la vis necesaria saldrá del tesoro custodiado en Porta Pandere. La Gran Sala albergará todos los registros de los Tribunales y las copias de las investigaciones de los Bonisagi andalusíes, así como cualquier investigación llevada a cabo por cualquier miembro de la Orden en las instalaciones de la Gran Sala."
+    },
+    {
+     "p": "Para proteger la Gran Sala será necesario un magus, que habrá de presentarse voluntariamente a ejercer el cargo de al-gay’yūrun, de entre las alianzas del Tribunal."
+    },
+    {
+     "p": "Este magus tendrá que vivir en la Gran Sala durante el periodo entre Tribunales. El cargo será reelegido cada Tribunal y en ningún caso se forzará a ningún miembro a ejercerlo. En el supuesto de que el cargo quede desierto, será elegido por votación popular."
+    },
+    {
+     "p": "Por último, para reforzar la seguridad y no llamar la atención de los poderes mundanos, todos los miembros del Tribunal deben tener una conexión arcana con la Gran Sala y su acceso por otro medio que no sea el mágico estará prohibido salvo permiso expreso del Praeco y los Quaesitores."
+    },
+    {
+     "f": "1026 d. C., Sobre la lengua oficial del Tribunal"
+    },
+    {
+     "p": "(ʿAdlun al-Gernikī)"
+    },
+    {
+     "p": "La lengua oficial del Tribunal de al-Ándalus será el árabe. (Ver recuadro)."
+    },
+    {
+     "p": "En 1061, la Orden prohibió que los magi herméticos vendieran sus objetos mágicos a la sociedad mundana sin intermediarios. Además, uno de los edictos de la Casa Verditius limitó su venta a un objeto mágico al año como máximo. Por esta razón, los Verditius negociaron con los magi de al-Ándalus una entrada del Código Periférico que mejorara sus condiciones de venta bajo el amparo de la ley y, como muestra de buena voluntad, les regalaron siete autómatas de bronce y plata para custodiar el edificio insignia del Tribunal de al-Ándalus, lo que, además, ayudó a rebajar las tensiones que había con los Verditius de Ajabeba tras el incidente durante las subastas de las riquezas de las ciudades palatinas cordobesas. De esta forma, se aprobó la siguiente entrada del Código Periférico:"
+    },
+    {
+     "f": "1068 d. C., Sobre el intercambio de encantamientos con mundanos"
+    },
+    {
+     "caja": "El árabe como lengua de Iberia",
+     "p": [
+      "En el Tribunal de 1026 se eligió como lengua oficial el árabe clásico, del que derivaban el árabe andalusí (como un dialecto, que dista bastante del árabe clásico) y el mozárabe (en este caso un dialecto romance). A continuación, dado que en el árabe existen dos grafías principales (la cúfica, de uso eminentemente ornamental, y la nasjí, de tipo cursiva y de lectura más sencilla), el Tribunal votó por el uso de una u otra. El hecho de que la nasjí fuera la usada principalmente por los copistas de aquella época supuso su elección como grafía oficial del Tribunal de al-Ándalus (más tarde, los almorávides elegirían como grafía oficial la cúfica).",
+      "Durante la celebración de los Tribunales de la Alegría, todos los textos se escribieron en árabe. derecho a utilizar los espacios comunes, biblioteca y"
+     ]
+    },
+    {
+     "n": "41 Las lacunae ( lacuna en singular) son espacios en el tejido urbano que no están afectados por el Dominio y pueden tener, como en este caso, un aura mágica."
+    },
+    {
+     "n": "42 Así es como se llamó al salón de reuniones de los Tribunales ordinarios."
+    },
+    {
+     "p": "(Danāʾ al-Gernikiyya)"
+    },
+    {
+     "p": "Un mismo magus podrá vender tantos encantamientos mágicos al año como clientes tenga bajo el gobierno de distintos príncipes mundanos, y siempre mediante intermediarios mundanos. Es decir, en un mismo año (para la fecha de aprobación de la entrada), un magus podrá vender, por ejemplo, un objeto a un granadino, un cordobés y un valenciano, ya que los tres dependen de poderes mundanos distintos."
+    },
+    {
+     "p": "Esta entrada permaneció sin modificar, por lo que, con el fin de las taifas, los Verditius perdieron mucha diversidad en las ventas al congregarse todos los reinos bajo la bandera de los almorávides."
+    },
+    {
+     "p": "Con la llegada de los Banū Hūd a Zaragoza, se construyó el precioso Qasr al-Jaʿfariya y los magi de al-Ándalus fueron partícipes de la revolución cultural que trajeron consigo. En este ambiente se eligió a un carismático magus como Praeco, el poeta Al-ʿĀsmarun al-Ŷerbitonī de Dār Malīḥaʾ, natural de Bagdad. Al-ʿĀsmarun era un hombre extremadamente inteligente y con grandes dotes sociales; en parte, los magi de al-Ándalus lo habían escogido para evitar que la recién iniciada reforma gregoriana pudiera perjudicarlos y para volver al seno de la Orden, por lo que Al-ʿĀsmarun puso fin a la revolución que había iniciado Ḥafṣa y comenzó con los trámites legales para establecer de forma oficial el Tribunal de al-Ándalus. Como el resto de magi andalusíes, Al-ʿĀsmarun sabía que los magi de Iberia no habían llevado a los Grandes Tribunales de 1030 y 1063 el caso andalusí, por lo que el Tribunal de al-Ándalus envió una misiva al Tribunal de Iberia para que le concedieran a su Praeco una audiencia durante la siguiente reunión ordinaria. Su deseo era saldar esa deuda encubierta y sentar las bases necesarias con las que por fin establecerse como un Tribunal regional independiente reconocido por la Orden. Así, en el Tribunal de Iberia de 1081, el Praeco acudió como embajador del Tribunal de al-Ándalus para negociar su independencia. Sin embargo, las alianzas del norte estaban esperando dicho encuentro, especialmente Duresca y Aedes Saturni, y en ningún caso iban a aceptar el abandono de más de la mitad de las alianzas de la Península."
+    },
+    {
+     "p": "La reunión discurrió de forma tensa entre ambas partes y finalizó con un ultimátum por parte del Tribunal de Iberia: al-Ándalus tenía el plazo de un Tribunal completo (es decir, siete años) para disolver sus reuniones diacrónicas y ceder su administración y riquezas a los poderes de Iberia. En caso contrario, Iberia denunciaría su situación al Gran Tribunal y todos los magi andalusíes serían condenados y posiblemente expulsados."
+    },
+    {
+     "p": "Al año siguiente, los miembros de al-Ándalus se reunieron en Zaragoza durante el siguiente Tribunal ordinario. Los Guernicus de al-Ándalus aconsejaron a la concurrencia votar por la disolución del Tribunal, pues se debía evitar a toda costa un enfrentamiento contra la Orden (la Guerra del Cisma había acabado apenas hacía cincuenta años y los magi la tenían muy presente). Entonces, para sorpresa de todos, Porta Pandere anunció que si el fallo del Tribunal era la independencia, los Mercere dejarían de prestarles sus servicios, lo que, sin embargo, no fue secundado por Aedes Iris. Al finalizar el encuentro, el Praeco Al-ʿĀsmarun pidió la reflexión de todos los presentes hasta el siguiente Tribunal."
+    },
+    {
+     "caja": "Los poetas de la corte",
+     "p": [
+      "Durante los reinos de taifas, sus régulos o magnates actuaron como protectores y benefactores de las artes y las ciencias y tenían en altísima estima a los poetas y la poesía. Para aprovechar esta bonanza cultural, algunos magi se convirtieron en protegidos de los sultanes, de los que obtenían favores, riquezas o tierras en las que poder construir sus alianzas o explotar sus fuentes de vis.",
+      "Ideas para relatos: el certamen de poesía"
+     ]
+    },
+    {
+     "caja": "",
+     "p": [
+      "Los personajes acaban de superar su Desafío en Iberia y están deseosos de fundar una alianza. Después de recurrir al consejo de sus parentes, se decantan por un maravilloso solar cuya fuente de vis más cercana todavía no ha sido declarada. Sin embargo, cuando llevan una estación instalados, reciben la visita de un emisario del sultán. Escoltado por una docena de hombres armados, les exhorta a que lo acompañen a palacio, donde serán juzgados por haber ocupado la tierra de su señor sin su permiso. Los personajes jugadores tal vez quieran ganarse el favor del sultán, y qué mejor que mediante un certamen de poesía.",
+      "En estos enfrentamientos, los aspirantes deben superar una prueba de improvisación: el poeta y protegido de la corte es el que pronuncia el comienzo del poema y el aspirante debe continuarlo con el mismo metro y rima. Aspirante y protegido tienen que hacer tiradas enfrentadas de Comunicación + Árabe (especialidad improvisación poética) durante cinco asaltos. Gana el certamen quien duplica en una tirada a su oponente o quien gana más asaltos que su contrincante (en caso de empate, gana quien tiene más Presencia). Pero ¿y si el protegido fuera un hada?",
+      "Las habilidades de poesía del personaje se pondrán a prueba, y de su capacidad dependerá el futuro de sus vidas y su alianza de Primavera. Por otro lado, si ganara el certamen, sin duda acabaría enemistado con el anterior protegido, ahora desplazado por el personaje jugador. En cualquier caso, si deslumbrara al sultán, gustosamente retiraría su castigo y las tierras de la alianza serían el primero de sus muchos regalos.",
+      "Ten en cuenta que la capacidad para escribir poesía o improvisarla ante la audiencia es un arte que el folclore árabe atribuye a los yinn. Otras posibles especializaciones del árabe relacionadas con la poesía pueden ser la improvisación poética, la moaxaja, la jarcha, el zéjel o la poesía panegírica."
+     ]
+    },
+    {
+     "c": "La reforma gregoriana"
+    },
+    {
+     "p": "La reforma promovida por el papa Gregorio VII (ver página 39) supuso un cambio de mentalidad para los magi del Tribunal. Roma había creado un nuevo enemigo en los hombres y mujeres con los que los magi habían convivido durante años."
+    },
+    {
+     "p": "Los sodales del Tribunal vivieron con pesar estas nuevas y muchos empezaron a contemplar un futuro poco prometedor; al fin y al cabo, todo el enriquecimiento cultural que habían experimentado se debía casi por completo al pueblo al que Roma había declarado la guerra. La Reforma auguraba de forma ominosa el destino que parecía esperarle al Tribunal de al-Ándalus."
+    },
+    {
+     "c": "El Tribunal de al-Ándalus de 1089"
+    },
+    {
+     "p": "Durante los siete años de reflexión, en sus visitas a las alianzas del Tribunal, los Boinas Rojas de Porta Pandere hicieron una campaña propagandística para que los magi y magae de al-Ándalus votaran a favor de la unión con el Tribunal de Iberia."
+    },
+    {
+     "p": "El Tribunal ordinario de 1089 contó con la presencia del Trianomae de Durato, Domingo Garcés, como invitado y mediador de Iberia, y el Quaesitor de Duresca, Iustum de Guernicus. Durante el proceso, Porta Pandere se reafirmó en su decisión de no apoyar más a los andalusíes y Aedes Iris acabó siendo arrastrada por la Casa Mercer lusa y las amenazas de la poderosa Aedes Saturni. Por su parte, los Quaesitores apoyaron la disolución del Tribunal ilegítimo y el Trianomae Domingo Garcés habló con sagacidad a todos los presentes para evitar un enfrentamiento que tildó de inevitable si no volvían a Iberia. Para consternación del Praeco de al-Ándalus, el Tribunal decidió por escasa mayoría unirse al Tribunal de Iberia. Así, a al-Ándalus se le concedió un plazo de catorce años para entregar sus actas a Duresca, devolver su tesoro a las arcas de Iberia y disolverse."
+    },
+    {
+     "p": "Los Tribunales de la Alegría se celebraron hasta el año 1103, momento en el que el Tribunal de al-Ándalus fue asimilado pacíficamente por el Tribunal de Iberia, apenas siete años antes de la entrega de Zaragoza a los almorávides."
+    },
+    {
+     "caja": "Ideas para relatos: la reforma gregoriana",
+     "p": [
+      "Cuando los magi de los personajes jugadores de una alianza del norte peninsular se enteran del discurso de Gregorio VII, celebran sus decisiones y ven con optimismo el futuro. Sin embargo, al cabo de un año reciben una misiva del obispo: la iglesia que se erige en los terrenos de la alianza, que les reporta importantes beneficios debido al diezmo y a las donaciones de los nobles locales, pasará, desde el año siguiente, a formar parte de la parroquia dependiente del obispado en cuestión. Antes de la Reforma, las iglesias podían estar bajo el poder de los monasterios o los seglares, pero la centralización del movimiento reformista lo prohibió.",
+      "Los magi están a punto de perder su mayor fuente de ingresos, sin la cual no podrán mantener a todos los habitantes de la alianza. La crisis que se avecina tiene difícil solución, pues ¿cómo podrían conseguir que el obispado les deje mantener los beneficios del diezmo de la Iglesia? ¿Se enfrentarán a la pobreza (con lo que ello conlleva) o desafiarán a la Iglesia, y por tanto a Roma, aun a riesgo de que los Quaesitores les abran un proceso judicial?"
+     ]
+    },
+    {
+     "caja": "La represión a los filósofos (II): Y suf ibn T uf n",
+     "p": [
+      "Cuando el califa Yūsuf ibn Tāšufīn se hizo con el poder en la Península, los almorávides entregaron a los alfaquíes mālikíes grandes privilegios y un gran poder; fue en esa época cuando gozaron de una mayor influencia.",
+      "Contrarios al pensamiento aristotélico e intolerantes hacia todo conocimiento ajeno a las ciencias jurídicas, persiguieron los escritos filosóficos (incluidos los códices herméticos) en las bibliotecas de al-Ándalus para su destrucción o censura.",
+      "Este fue un tiempo de oscuridad; los magi tuvieron que redoblar sus esfuerzos para no ser vistos lanzando magia en las grandes ciudades del sur. De hecho, desde Porta Pandere y Aedes Saturni lanzaron advertencias a todas las alianzas del Tribunal para que evitaran mostrar un comportamiento que pudiera ser denunciado a los alfaquíes mālikíes en las ciudades de al-Ándalus."
+     ]
+    },
+    {
+     "h": "El Tribunal de Iberia: la búsqueda de la unidad"
+    },
+    {
+     "p": "A diferencia de al-Ándalus, que había permanecido neutral durante la Guerra del Cisma, los magi del norte peninsular acusaron la pérdida de casi todos los Tremere, más de la mitad de los Flambeau y una tercera parte de los Jerbiton y Ex Miscellanea; las víctimas de las otras Casas no tuvieron casi representación. Además, las alianzas de Tremébriga, Mons Vindius, Nebula y Pico Sacro fueron destruidas durante la contienda."
+    },
+    {
+     "c": "La legislación de Iberia tras el Cisma"
+    },
+    {
+     "p": "El Tribunal de 1018 fue un encuentro sin quorum celebrado en Duresca, donde los presentes decidieron elegir como nuevo Praeco (ya que Ibn Sahl al-Tremerī había fallecido en la batalla en la que cayó Tremébriga) al héroe peninsular, y superviviente de la Guerra del Cisma, Bruto de Flambeau. Bruto acabó con la alianza de Mons Vindius y viajó hasta Stonehenge después de participar en la destrucción de la alianza Diedne de Nebula, de la que decían servía como nexo de comunicación entre las alianzas rebeldes. Cuando los Boinas Rojas le pidieron que regresara para asistir al Tribunal de 1018, lo hizo con numerosos botines que guardó en su alianza de Salionca, y con la condición de volver a combatir a los renegados que quedaban ocultos en Stonehenge tras la conclusión de la reunión del Tribunal."
+    },
+    {
+     "p": "Descendiente de Grimoald Niger, las hazañas de Bruto han sido y serán narradas a los aprendices Flambeau durante generaciones. No hay Flambeau que no conozca ese nombre, y son muchos los aprendices que acaban llamándose así como homenaje y por respeto al héroe del Cisma."
+    },
+    {
+     "p": "Como sucedió en el resto de la Europa Mítica, el Tribunal de Iberia concedió más libertades a la Casa Guernicus, lo que después sería ratificado en el Gran Tribunal con los poderes de cooperación y libertad inquisitiva (ver Las Casas de Hermes: Castas, página 68)."
+    },
+    {
+     "p": "Por su parte, Duresca, Durato y Aedes Saturni aprovecharon la ausencia de los magi andalusíes para establecer las bases legislativas del Tribunal, creando la cámara íbera y eliminando la memoria histórica: se retiraron los registros Diedne de las actas, se destruyó su simbología, su historia y su legado; la ubicación de Mons Vindius y Nebula se eliminó de los registros que guardaba Aedes Saturni y se tipificó como delito menor el buscarlos de forma intencionada; sus fuentes de vis fueron distribuidas entre los que habían participado en la Guerra del Cisma."
+    },
+    {
+     "f": "1018 d. C., Sobre la cámara íbera"
+    },
+    {
+     "p": "(Iustum de Guernicus)"
+    },
+    {
+     "p": "Duresca dará cobijo cada decenio (a partir de 1020, durante el equinoccio de otoño) a una reunión de magi del Tribunal en la denominada cámara íbera, a la que podrán acudir los miembros de Duresca, los Trianomae, los regentes de las Casas Mercer del Tribunal, el Praeco, los Quaesitores y los praefectus praetorio y quaestor aerarii. Además, la cámara tendrá tres asientos adicionales que podrán ser utilizados por cualquier otro miembro que sea invitado por el disceptator de Duresca, el Praeco o los Trianomae (un asiento para cada uno de estos poderes)."
+    },
+    {
+     "p": "La cámara tendrá como objetivo discutir sobre la situación del Tribunal para su análisis global: en ningún caso servirá como instrumento legislativo, por lo que la cámara íbera no tendrá poder sobre las reuniones de los Tribunales y a todos los efectos se considerará de orden inferior. Sin embargo, la cámara íbera tendrá la potestad de fiscalizar las cuentas del tesoro del Tribunal y podrá intervenirlas si el Tribunal ordinario lo aprueba."
+    },
+    {
+     "f": "1025 d. C., Sobre el legado Diedne"
+    },
+    {
+     "p": "(Iustum de Guernicus)"
+    },
+    {
+     "p": "La Casa Diedne será borrada de los registros de la historia de Iberia. Todo conocimiento o referencia a ella será purgado y su posesión será motivo de castigo (considerado un delito mayor) por parte de las fuerzas del Tribunal."
+    },
+    {
+     "p": "Buscar de forma intencionada cualquier conocimiento relacionado con esta Casa se considerará un delito menor por el que el responsable tendrá que responder ante el Tribunal. Del mismo modo, proteger o refugiar a un magus de esta Casa será motivo de expulsión."
+    },
+    {
+     "c": "El conflicto con el Tribunal de al-Ándalus"
+    },
+    {
+     "p": "Cuando la noticia de la independencia de al-Ándalus llegó a oídos de los magi que estaban dando su vida en la Guerra del Cisma, el desánimo cundió entre los guerreros, pues temían que los Diedne acabaran refugiándose en aquellas tierras."
+    },
+    {
+     "p": "Sin embargo, su abatimiento se trocó en odio cuando Aedes Saturni anunció que Porta Pandere y Aedes Iris se habían independizado con el resto de alianzas andalusíes."
+    },
+    {
+     "p": "Iberia no pudo hacer nada al respecto hasta la conclusión de la Guerra del Cisma, cuando descubrieron que sus sodales andalusíes gozaban de una gran bonanza a costa de la crisis sufrida por el resto de la Orden."
+    },
+    {
+     "p": "El conflicto entre norte y sur fue manejado y pospuesto por el Praeco, Bruto de Flambeau, el Quaesitor Iustum de Duresca y el Tenens Otoño, Domingo Garcés al-Trianomī, quien se comprometió en la primera mitad del siglo xi a conseguir que los magi de al-Ándalus regresaran de forma pacífica a Iberia. Su primer éxito se produjo en 1067, cuando consiguió que la alianza andalusí de Fafḥṣ al-Luŷŷ se uniera al Tribunal de Iberia."
+    },
+    {
+     "p": "En el Tribunal de 1074, Bruto anunció su retirada de la vida hermética por haber contraído una extraña enfermedad, por lo que al final del encuentro se eligió como Praeco al rector de la alianza de Fafḥṣ al-Luŷŷ, Yulyān ibn Muhŷa al-Bonisagī, que conocía a la perfección los entresijos del autoproclamado Tribunal vecino."
+    },
+    {
+     "p": "Tras la marcha de Bruto, las negociaciones por la unidad de Iberia fueron asumidas completamente por Domingo Garcés, quien dos años después recibió una petición del Praeco de al-Ándalus para negociar la independencia durante el siguiente encuentro ordinario. Esos cinco años fueron de actividad frenética para el Trianomae."
+    },
+    {
+     "caja": "Los Grandes Tribunales de 1030 y 1063",
+     "p": [
+      "Bruto de Flambeau, Iustum de Guernicus y Domingo Garcés al-Trianomī no llevaron la situación del Tribunal de al-Ándalus a los Grandes Tribunales de 1030 y 1063, pues sabían que los andalusíes no acudirían a los poderes de la Orden para definir la demarcación de su Tribunal ilegítimo. En su lugar, optaron por seguir una estrategia de la que pudieran sacar mejores réditos a largo plazo. Así, aprovecharon la ausencia de los magi andalusíes para crear un organismo de gobierno desde el que controlar los aspectos más importantes del Tribunal.",
+      "Su intención siempre fue impedir que al-Ándalus se constituyera como Tribunal independiente de forma oficial, para lo que Domingo Garcés utilizó toda su influencia y recursos. De esta manera, cuando al-Ándalus regresó a Iberia, les entregó parte de sus riquezas y, lo más importante, tuvo que acatar una ley que ninguno de sus magi ni magae habían aprobado."
+     ]
+    },
+    {
+     "p": "El Tribunal de 1081 contó con la presencia del Praeco de al-Ándalus, Al-ʿĀsmarun al-Ŷerbitonī, y fue el encuentro más largo registrado en toda la historia de Iberia; todos los asistentes perdieron su estación de estudio. Fue una reunión complicada que, sin embargo, Yulyān condujo magistralmente, ya que consiguió que el Tribunal terminara sin que se produjera ningún altercado. A su conclusión, Iberia pudo emitir su veredicto y darle el ya mencionado ultimátum al Tribunal de al-Ándalus."
+    },
+    {
+     "p": "Con la unión del Tribunal de al-Ándalus a Iberia en 1103, los eruditos de la historia hermética dan por concluido el periodo conocido como «la Desintegración»."
+    },
+    {
+     "n": "43 Según la leyenda, Hércules grabó esta frase en el estrecho de Gibraltar para hacer saber a todos los viajeros que no había tierra más allá de ese punto; era el fin del mundo conocido."
+    }
+   ]
+  },
+  {
+   "id": "b-fusion",
+   "n": "La fusión y el éxodo",
+   "pags": "90-94",
+   "pdf": 91,
+   "bloques": [
+    {
+     "h": "El tiempo del fiʿāl"
+    },
+    {
+     "p": "Tras un siglo de cambios convulsivos, las magae y magi de Iberia vivieron una retracción de la vida política hermética: tras la Guerra del Cisma y el intento de independencia del Tribunal de al-Ándalus, muchos se acostumbraron a vivir con incertidumbre, preguntándose cuándo y dónde surgiría el siguiente conflicto."
+    },
+    {
+     "p": "Por analogía, los eruditos llaman a este periodo como el juego infantil con el que todavía disfrutan los aprendices herméticos. Para jugar al fiʿāl hay que esconder algo bajo un montón de arena y luego hacer otros montones similares que puedan disimular el primero; quien adivina dónde está el objeto, gana."
+    },
+    {
+     "p": "Durante esta época, los almorávides (o velados) se habían hecho con el control de casi todo al-Ándalus, aunque su presencia en la Península nunca fue vista con buenos ojos por los andalusíes; su estricta observancia irrumpió en su vida con violencia y muchos magi lamentaron todo lo que habían perdido con la caída de los reinos de taifas."
+    },
+    {
+     "p": "El Tribunal de 1109, el primero tras la anexión de al-Ándalus, fue un proceso lento, complicado y en ocasiones tedioso, en el que se tuvo que decidir qué hacer con cada una de las entradas del Código Periférico del derecho andalusí. A pesar de que Yulyān ibn Muhŷa al-Bonisagī demostró de nuevo ser un Praeco excepcional, su escasa popularidad entre los magi del sur le costó su puesto. Al finalizar la asamblea, los andalusíes se decantaron en bloque por la anciana Criamon de Barzaj, Fawd ḅint Abī Yaʿqūb."
+    },
+    {
+     "p": "La maga, que apenas había asistido a ningún Tribunal a lo largo de su vida, ejerció con diligencia su papel, pero sin la autoridad a la que los magi del Tribunal estaban acostumbrados. Su neutralidad fue aplaudida y criticada por igual: sus partidarios hallaron en su proceder la calma que el Tribunal necesitaba, mientras que sus detractores no vieron más que debilidad y laxitud."
+    },
+    {
+     "f": "Praeco Años"
+    },
+    {
+     "p": "Fawd ḅint Abī Yaʿqūb al-Criamoniyya 1116-1144"
+    },
+    {
+     "p": "En este periodo, el Tribunal perdió su dominio sobre África con la destrucción de la Casa Mercer de Aedes Iris y vivió la revolución intelectual de los perfectos, que atentó contra el orden establecido."
+    },
+    {
+     "c": "El Código Periférico tras la fusión"
+    },
+    {
+     "p": "El Tribunal invalidó las entradas «Eliminación del impuesto ibérico» (1012) y, por razones obvias, el precepto de «Los Tribunales de la Alegría» (1019). Sin embargo, aceptaron conservar la lengua árabe como idioma oficial, por lo que muchos magi todavía hablan árabe en el Tribunal y es tradición que las alianzas andalusíes lo enseñen a sus aprendices."
+    },
+    {
+     "f": "1116 d. C., Sobre el tesoro ibérico II"
+    },
+    {
+     "p": "(Danāʾ al-Gernikiyya)"
+    },
+    {
+     "p": "Como «Sobre el tesoro ibérico» (899), pero enmendado con la adaptación del precepto andalusí «Sobre el tesoro andalusí» (1012): el tesoro del Tribunal se repartirá entre las Casas Mercer de Porta Pandere y Aedes Saturni. La primera custodiará el tesoro del Tribunal de las alianzas del territorio de al-Ándalus y el reino de Portugal, y la segunda el de los territorios de los reinos de León, Castilla, Navarra y la corona de Aragón y los condados catalanes. Para ello, contarán con la regulación y protección de dos magi (tradicionalmente un Flambeau y un Guernicus), que ostentarán los títulos de praefectus praetorio (ḥárisun) y quaestor aerarii (jāzin), respectivamente."
+    },
+    {
+     "f": "1116 d. C., Sobre el árabe"
+    },
+    {
+     "p": "(Danāʾ al-Gernikiyya)"
+    },
+    {
+     "p": "Adaptación del precepto andalusí «Sobre la lengua oficial del Tribunal» (1026): el Tribunal de Iberia reconoce el árabe como segunda lengua. Por estos términos, los magi del Tribunal de Iberia podrán expresarse con sus sodales usando el árabe, tanto de forma oral como escrita."
+    },
+    {
+     "f": "1116 d. C., Sobre el intercambio de encantamientos con mundanos"
+    },
+    {
+     "p": "(Danāʾ al-Gernikiyya)"
+    },
+    {
+     "p": "Como el precepto andalusí del mismo nombre:"
+    },
+    {
+     "p": "«Sobre el intercambio de encantamientos con mundanos» (1068)."
+    },
+    {
+     "h": "Non Plus Ultra"
+    },
+    {
+     "p": "El Tribunal de 1123 recibió la noticia de la destrucción de Aedes Iris de boca de Pasífae al-Merkeriyya. La alianza fue arrasada por la noche en un ataque que se inició en el ocaso astronómico. Según su relato, Porta Pandere no tuvo tiempo de reacción, el quaestor aerarii solo vio cómo los miembros de Aedes Iris clausuraban el portal de Tertius Decimus."
+    },
+    {
+     "p": "Cuando los magi intentaron acudir allí mediante magia, descubrieron que todas las conexiones arcanas con Aedes Iris ya no funcionaban. Sea lo que fuere lo que acabó con la alianza, arrasó el edificio y, al parecer, segó la vida de todos sus habitantes."
+    },
+    {
+     "p": "Cuando los Boinas Rojas de Porta Pandere llegaron al lugar más de un mes después, no hallaron ningún indicio de que nadie hubiera sobrevivido, aunque sí que descubrieron que mucho más al norte se había erigido sin el permiso del Tribunal la alianza africana de al-Minẓār, la cual no había sufrido ningún ataque en sus más de cien años de existencia."
+    },
+    {
+     "p": "El Tribunal especuló sobre el posible ataque. Los Merinitae, Tremere, Jerbiton y Mercere que habían viajado a África dijeron que la región sufría una guerra civil que había arrasado la ciudad de Siŷilmāsa y que, por su cercanía, podría haber llegado hasta el cercano oasis de Tāfīlālt, donde estaba Aedes Iris. Por otra parte, los jueces sacaron a relucir la antigua cláusula del acuerdo firmado por los saḥirs en el 925, que prohibía a la Orden establecerse en África hasta 1225, lo que no explicaba por qué la recién descubierta alianza de al-Minẓār seguía con vida."
+    },
+    {
+     "p": "Finalmente, el Tribunal prohibió el asentamiento de nuevas alianzas en África y los miembros de al-Minẓār consiguieron que su alianza no fuera clausurada con la condición de incluir entre sus filas a un Guernicus."
+    },
+    {
+     "f": "1123 d. C., Sobre al-ʿIdwa"
+    },
+    {
+     "p": "(Danāʾ al-Gernikiyya)"
+    },
+    {
+     "p": "La fundación de cualquier alianza más allá de las Columnas de Hércules se considerará un delito mayor."
+    },
+    {
+     "p": "Esta prohibición estará vigente hasta el año 1225."
+    },
+    {
+     "p": "A la sombra de la críptica Praeco germinó una nueva corriente de pensamiento cuya semilla se plantó en los salones zaragozanos de Qasr al-Jaʿfariya y cuya filosofía estaba influenciada por Avempace, Abentofáil y Al-Fārābī (ver el apéndice I). La revolución de la Orden perfecta apareció durante el tiempo del fiʿāl y se sofocó durante el éxodo."
+    },
+    {
+     "p": "Nacidos del descontento de una generación posterior a la Guerra del Cisma, los magi perfectos (como se dieron a conocer en el Tribunal) criticaban la negación de la libertad del individuo impuesta por la Orden de Hermes y su imperfección implícita. Para ellos, la Orden estaba sumida en el vicio y el error; era una organización regida por la especulación de la verdad y una vida material al margen de las Artes. Los perfectos demostraron que la Orden estaba plagada de acciones injustas y juicios falsos, y que las virtudes y los vicios estaban tan entremezclados que sus miembros se habían acostumbrado a ello y eran incapaces de escapar de esa realidad, por lo que se habían convertido en esclavos de la Orden."
+    },
+    {
+     "p": "Para evitar esta alienación y pérdida de libertad, los perfectos predicaron sobre la figura del solitario (en plural, mutawaḥḥid) que, en ausencia de perfección, debe aislarse espiritualmente de la comunidad para no ser contaminado por ella y buscar en soledad la perfección a través de la razón, que en última instancia es el fin supremo de todo hombre y un derecho y obligación personal e inalienable. Sin embargo, esto no implicaba la segregación de los perfectos de la comunidad, pues podían seguir viviendo en ella sin ser partícipes de la misma, siguiendo la doctrina de la soledad del hombre superior."
+    },
+    {
+     "p": "En su búsqueda, los mutawaḥḥid deben asumir todos los poderes políticos y de gobierno propios de los líderes de la Orden para gobernarse a sí mismos y conducirse al fin último de la unión intelectual, dada la incapacidad que han demostrado los Primi, Trianomae y Quaesitores en la consecución de esta tarea para toda la comunidad. Este es el único camino que tienen los magi para alcanzar la plenitud de su yo y un dominio pleno de sí mismos y de los demás."
+    },
+    {
+     "p": "Los perfectos predicaron en los Tribunales de la Praeco Fawd para que sus sodales no se detuvieran tras abandonar la caverna platónica; no debían conformarse con la luz del sol, pues no era la realidad última; debían transformarse en la luz misma y alcanzar la perfección mediante la soledad espiritual."
+    },
+    {
+     "p": "Cuando su máximo representante, Ḥayy ibn Yaqẓān al-Bonisagī (de la alianza de Qasr Dār al-Muchaddad), salió victorioso en un duelo dialéctico contra la Praeco, los magi de Barzaj acudieron en su defensa, pues, como místicos, no creían que pudiera alcanzarse la salvación mediante el acto puro intelectual. Entonces, Ḥayy ibn Yaqẓān arremetió contra los ṣūfīes de Barzaj con el siguiente alegato:"
+    },
+    {
+     "p": "Los Criamon prorrumpieron en sollozos y Fawd los castigó silenciándolos durante los Tribunales, lo que finalmente acabó por deponerla del cargo de Praeco al quedar patente su incapacidad para controlar dicho conflicto. Como consecuencia, las doctrinas de los perfectos se extendieron entre los magi hasta que fueron suficientes en número como para crear la alianza de ʾAlif."
+    },
+    {
+     "p": "Buscando lograr la sociedad perfecta (la que llamaban al-madīna al-fāḍila), los perfectos de ʾAlif redactaron un nuevo Código Hermético en el que solo cupieran las acciones justas y donde las opiniones siempre fueran verdaderas mediante el uso de la razón recta, para poder separar el vicio de la virtud. Su primer y más controvertido precepto se basaba en la inexistencia de Quaesitores, Primi y Praecones, pues en una Orden sin defectos y compuesta por individuos perfectos no habría leyes que violar ni asambleas que regular. Al-madīna al-fāḍila suponía la renuncia del mundo material y la unificación del pensamiento y la opinión en lo que se denominaba el «intelecto agente»; una comunidad de amor fraternal entre sus miembros y de contemplación imperecedera."
+    },
+    {
+     "caja": "La Orden perfecta",
+     "p": [
+      "[...] la sociedad perfecta es lo único que es natural para el alma. [...] el solitario, dada su índole, no debe acompañarse de los hombres materiales ni de los que tienen un fin espiritual mezclado con materialidad [...].44"
+     ]
+    },
+    {
+     "caja": "",
+     "p": [
+      "Para vosotros, el fin último del hombre no está en la reflexión ni en el conocimiento, sino en la reunión placentera de las facultades sensibles, las cuales, y como bien sabéis, dan al hombre unas imágenes, sentimientos y placeres que, al unificarse, os hacen creer que son la felicidad y la perfección plenas. Lo cual es un error.",
+      "Además, os contentáis con las formas espirituales individuales, habéis malinterpretado el Spharios y no sois capaces de llegar a la contemplación y el conocimiento de las formas espirituales puras y universales… No mostráis más que un falso ascetismo y permitís que otros se desvíen para poder seguir viviendo sin mácula. ¡Sin duda ese es vuestro peor pecado!"
+     ]
+    },
+    {
+     "n": "44 Fragmento de El filósofo autodidacto de Ibn Ṭufayl (traducción de Ángel González Palencia)."
+    },
+    {
+     "p": "Cuando el número de perfectos de ʾAlif llegó a la veintena, la cámara íbera de 1150 (cuando Fawd ya no era Praeco) resolvió estudiar las posibles consecuencias que tendría sobre el Tribunal y la Orden. En aquella reunión, los presentes llegaron a una terrible conclusión: si las doctrinas de los perfectos seguían captando nuevos seguidores, la Orden podría enfrentarse a un nuevo cisma. Sin embargo, el encuentro contaba con la presencia de uno de los fundadores de ʾAlif, Salāmān al-Gernikī, que les ayudó a desmantelar la filosofía que los perfectos habían creado y a redactar los siguientes tres puntos derivados de las doctrinas de al-madīna al-fāḍila para acabar con ella:"
+    },
+    {
+     "p": "La unión última con el intelecto agente supone la destrucción de la identidad y la negación de la inmortalidad personal del alma humana, de lo que, además, se puede inferir que niega la vida tras la muerte."
+    },
+    {
+     "p": "Las doctrinas de los perfectos aprueban el suicidio (en última instancia, eso sí) al apoyar el desprendimiento de la materia como uno de los fines para alcanzar la perfección."
+    },
+    {
+     "p": "Alegan que solo la Orden perfecta puede regenerar la corrupción que gangrena la Orden de Hermes desde hace más de tres siglos. Pero su revolución social no usa las herramientas de la Orden de Hermes, sino que se basa en la contemplación y, por tanto, en la inacción."
+    },
+    {
+     "p": "Es decir, el perfecto no pretende cambiar ni mejorar la Orden, pretende crear una nueva a partir de los mutawaḥḥid."
+    },
+    {
+     "p": "Cuando se cerraron las actas, se acordó llevar la resolución al Gran Tribunal de 1162, donde los magi hablaron en contra de las consignas de los mutawaḥḥid y se acusó a ʾAlif de mermar el poder de la Orden mediante sus prerrogativas. ʾAlif se enfrentó entonces a la acusación de un delito mayor, de la que pudo salvarse al dar Ḥayy ibn Yaqẓān al-Bonisagī su palabra de destruir el código que estaba redactando y abandonar su predicación."
+    },
+    {
+     "p": "Las amenazas de la Orden surtieron efecto. En los años siguientes, ʾAlif perdió a la mitad de sus miembros y, con la llegada de los almohades, muchos se marcharon a Oriente con la esperanza de seguir desarrollando así la Orden perfecta. Desde entonces, el Tribunal no los considera una amenaza."
+    },
+    {
+     "p": "La reunión de la cámara íbera de 1150 y la llegada de los almohades marcan el final del fiʿāl."
+    },
+    {
+     "caja": "La represión a los filósofos (III): Ab Y suf Ya q b al-Man r",
+     "p": [
+      "Quien prohíbe el estudio de los libros de la sabiduría a quien es apto para leerlos, por el hecho de que gente vil y sospechosa se haya extraviado al interpretarlos, ése se parece a quien prohíbe agua fresca y deliciosa al sediento, hasta morir de sed; y sólo porque hay gente que se ha atragantado y ha muerto. Así pues, la muerte por ahogo es accidental, mientras que la sed es esencial y necesaria.xxv",
+      "En 1190, el excelso Avenzoar, en nombre del califa almohade Abū Yūsuf Yaʿqūb al-Manṣūr, publicó un edicto en las principales ciudades de al-Ándalus (Sevilla, Granada, Jaén, Málaga, Almería, Alcácer do Sal, etc.) donde no solo mandaba entregar todos los libros de ciencias antiguas (sobre todo de lógica y filosofía) al zalmedina del lugar, sino que condenaba el uso de la magia y pedía a la ciudadanía su participación a la hora de denunciar a cualquier hechicero ante los oficiales o alfaquíes.",
+      "Cuatro años después, las medidas censoras del califa se cobraron su primera víctima: la Boina Roja Muhŷa fue interrogada, torturada y apedreada en los arrabales de Sevilla; su cuerpo sin vida fue arrojado al Guadalquivir. Ni siquiera había utilizado magia, sino un objeto mágico para cambiar de apariencia. La última vez que fue vista con vida por un miembro de la Orden fue en el barrio mozárabe de Triana.",
+      "A la semana de su ejecución, un grupo de oficiales y soldados salió de Sevilla al mando del anciano alfaquí Al-Aʿmaš al-Išbīlī hacia las alianzas que tenía asignadas la Boina Roja. Temerosas de incumplir el precepto del Código Periférico de 1193, las alianzas sufrieron registros, y las bibliotecas cuyas alianzas no pudieron ocultarlas fueron requisadas y, en algunos casos, incendiadas. Especialmente sobrecogedora fue la destrucción de la alianza de ʾAlif: las autoridades civiles mandaron detener a sus habitantes y demoler sus edificios."
+     ]
+    },
+    {
+     "n": "XXV Fragmento de Coherencia entre filosofía y religión de Averroes (traducción de A. Yacine y P. Chabrera Calpe)."
+    },
+    {
+     "h": "El éxodo"
+    },
+    {
+     "p": "Los eruditos herméticos peninsulares hablan de un éxodo desde la llegada de los almohades a Iberia. Durante el más de medio siglo que llevan gobernando en la Península, los almohades han propiciado esta migración de los magi de al-Ándalus hacia Oriente y el norte de Iberia."
+    },
+    {
+     "p": "Durante el éxodo fueron elegidos dos Praecones de actitudes muy distintas."
+    },
+    {
+     "f": "Praecones Años"
+    },
+    {
+     "p": "Munio Alfonso Garcés al-Flambī 1151-1193 ʿEzraʾ ben Šēlomoh al-Bonisagī 1200-Act."
+    },
+    {
+     "h": "El Tribunal y los almohades"
+    },
+    {
+     "p": "El primer Tribunal en el que ejerció como Praeco Munio Alfonso Garcés fue el mismo en el que el rosh yeshiva de ʿÔlām wā-ʿed, Meʾir ibn Yosef al-Ŷerbitonī, denunció la pérdida irremisible de la alianza lucentina. Su relato fue el más sonado de cuantos se sucedieron tras la llegada de los almohades y el que daría comienzo al periodo del éxodo de al-Ándalus."
+    },
+    {
+     "p": "Munio era conocido en el Tribunal por las relaciones que tenía su alianza con el Rey Lobo de las tierras de Xarq al-Andalus (ver página 50). Sus dotes como líder y su capacidad analítica le habían hecho valedor del título de Praeco y, tras el relato de Meʾir ibn Yosef, estuvo de acuerdo en admitir que los almohades podían llegar a ser una amenaza para el Tribunal en al-Ándalus, pues no reconocían la protección de los ḏimmíes. Para valorar la situación, el Tribunal aprobó la creación de una embajada que abordara a los almohades en la Península, liderada por el judío ʿEzraʾ ben Šēlomoh al-Bonisagī. Además, para que pudiera llegar a buen puerto, Munio Alfonso se comprometió a no inmiscuirse en los conflictos mundanos entre su protegido, el Rey Lobo, y el califa Abū Yaʿqūb Yūsuf. Como consecuencia, el Rey Lobo cayó y los almohades se hicieron con todo al-Ándalus a excepción de las Baleares."
+    },
+    {
+     "p": "El Tribunal vivió en paz hasta que Abū Yaʿqūb Yūsuf murió violentamente y se coronó a su hijo, Abū Yūsuf Yaʿqūb al-Manṣūr. Durante su gobierno, todos los progresos obtenidos por los embajadores herméticos se disolvieron ante la presión de los alfaquíes: en 1190, el cadí de Sevilla condenó a los practicantes de magia en la mezquita aljama de al-ʿUdays. Como consecuencia, las alianzas cercanas a los grandes núcleos de población andalusíes fueron sometidas a registros y los libros herméticos y de ciencias antiguas que no habían sido escondidos fueron quemados. Para solucionar la crisis, el Tribunal de 1193 contó con la presencia del Tenens Invierno de la Orden, que orientó el encuentro en todo momento y consiguió que se aprobara la entrada del Código Periférico relacionada con las relaciones mundanas en al-Ándalus, a pesar de que pudiera agravar el movimiento migratorio de los magi andalusíes. Sin embargo, la resolución del Tribunal no agradó a Munio Alfonso Garcés, por lo que dimitió de sus funciones y se eligió otro Praeco a la conclusión del mismo."
+    },
+    {
+     "f": "1193 d. C., Sobre las relaciones mundanas en al-Ándalus"
+    },
+    {
+     "caja": "Ideas para relatos: la llegada del alfaquí",
+     "p": [
+      "El autócrata de la alianza de los personajes jugadores (que ha de encontrarse en al-Ándalus) convoca un concilio urgente y hace llamar a todos los miembros de la alianza. Según expone, no sin cierta aprensión, esa misma mañana ha visitado la alianza un oficial y ha dicho que en una semana vendrá un alfaquí para registrar el edificio en busca de obras heréticas. ¿Qué harán los personajes? ¿Llamarán a algún Quaesitor para pedirle consejo? ¿Se marcharán al norte de la Península? ¿Ocultarán su biblioteca? ¿Se opondrán a las autoridades mundanas, con las posibles consecuencias derivadas? ¿Buscarán a Avenzoar para intentar salvar la situación?",
+      "Cuando llegue el alfaquí (si los personajes siguen en la alianza e intentan afectar al alfaquí con algún hechizo), descubrirán que tiene Fe Verdadera, por lo que no les será tan fácil deshacerse de él."
+     ]
+    },
+    {
+     "p": "(Jayrān al-Gernikī)"
+    },
+    {
+     "p": "Ninguna alianza ni magus podrá iniciar un acuerdo con una parte mundana, sin importar los términos."
+    },
+    {
+     "p": "Además, cualquier acuerdo en curso deberá ser tratado por un Quaesitor para que pueda llevar a cabo las acciones pertinentes y pueda recomendar el curso de acción a seguir en todo momento."
+    },
+    {
+     "p": "Por último, ningún magus podrá hacer uso de la magia ni utilizar ningún objeto mágico en un núcleo de población de al-Ándalus, así como en sus aledaños, o en cualquier otro lugar donde su vida se vea comprometida ante cualquier posible denuncia ante las autoridades."
+    },
+    {
+     "c": "El otro Tribunal de Harra"
+    },
+    {
+     "p": "En 1193, a la conclusión del Tribunal ordinario, un pequeño número de magi se quedó en Harra para debatir cómo detener a los almohades. En «el otro Tribunal de Harra», como pasó a conocerse este encuentro, estuvieron presentes los siguientes magi: Munio Alfonso Garcés al-Flambī, Abū-l-Āfiya al-Flambī, Šuʿlatun al-Ŷerbitoniyya, Nāārun al-Flambī, Focus de Apromor, y Birbón y Remond de Flambeau (estos dos, antiguos triunviros de Salionca), de la alianza de Harra; ʿAbd Allāh ibn ʿUbayd Allāh al-Praliḥī, de la alianza de Chazāʾir; Guzmán Garcés de Flambeau, de la alianza de Praesidium Abditus. Y, por último, Prosérpina de Tremere, de la alianza de Victrix."
+    },
+    {
+     "p": "Durante el encuentro, los magi acordaron que acudirían a combatir a los ejércitos almohades en la siguiente guerra que hubiera, sobre la que serían prevenidos por los numerosos contactos de Munio en la corte castellana. Pero cuando en 1195 los ejércitos de Alfonso VIII de Castilla acudieron a enfrentarse a las tropas almohades en Alarcos, Abū-l-Āfiya, Nāārun y Focus se negaron, y el resto se marchó a encontrar la muerte en los campos de Calatrava; poco después, Harra fue destruida."
+    },
+    {
+     "n": "45 Ten en cuenta que esto entra en conflicto con la camarilla Tytalus del ojo resplandeciente, la cual pretende que el Tribunal del Rin colonice el norte de África."
+    }
+   ]
+  },
+  {
+   "id": "b-actualidad",
+   "n": "El Tribunal en la actualidad",
+   "pags": "94-95",
+   "pdf": 95,
+   "bloques": [
+    {
+     "h": "El Tribunal de Iberia en la actualidad"
+    },
+    {
+     "p": "El Tribunal de 1200 se celebró en la alianza de ʿĂrābôt, en Gerona, con el racionalista ʿEzraʾ ben Šēlomoh al-Bonisagī como Praeco, donde los magi herméticos conocieron los misteriosos hechos relacionados con la muerte de los magi del otro Tribunal de Harra y la destrucción de la alianza Flambeau."
+    },
+    {
+     "p": "Desde que fuera elegido, ʿEzraʾ ha luchado junto con la alianza de Durato contra el éxodo de muchas formas, y aunque en 1220 parece que los almohades están en decadencia, no se muestra optimista. Por otra parte, la cercanía de la fecha de vencimiento de la cláusula impuesta por los saḥirs en el año 925 ha hecho que muchos magi pongan sus miras en el continente africano, sobre todo desde que los mozárabes que lucharon en el Magreb junto al califa Al-Manṣūr atestiguaran que en aquellas tierras se disfrutaban de mayores libertades que en la provincia almohade de al-Ándalus. Preparándose para lo que prevé será una carrera por obtener esas riquezas, ʿEzraʾ ha conseguido que se apruebe una cláusula por la cual Iberia pasa a abarcar las tierras del norte de África hasta la cordillera del Atlas, lo que dará ventaja a los magi ibéricos cuando llegue el momento. La medida aprovecha un hueco legal en el acuerdo con los saḥirs, ya que no establece ninguna presencia hermética real en esas tierras."
+    },
+    {
+     "p": "Estas son las entradas que se han aprobado durante el mandato de ʿEzraʾ para someterlas a revisión durante el siguiente Gran Tribunal (que se celebrará en 1228) y puedan así ser incluidas en el Código Periférico. Por su parte, ʿEzraʾ teme que la cláusula de 1214 sea rebatida e incluso desechada durante el Gran Tribunal, ya que serán muchos los interesen que choquen una vez la restricción impuesta por los saḥirs venza."
+    },
+    {
+     "f": "1207 d. C., Sobre la tenencia del Tribunal"
+    },
+    {
+     "p": "(Lía al-Gernikiyya)"
+    },
+    {
+     "p": "Todo magus nombrado en Iberia deberá permanecer al menos siete años en el Tribunal. Si tras este periodo no encontrara ninguna alianza donde alojarse, su parens tendrá la obligación de darle cobijo."
+    },
+    {
+     "f": "1214 d. C., Sobre la frontera meridional"
+    },
+    {
+     "p": "(Lía al-Gernikiyya)"
+    },
+    {
+     "p": "El límite meridional de Iberia se extenderá hacia el sur hasta alcanzar los límites impuestos por la cordillera del Atlas, a saber, el Antiatlas, Atlas Alto, Atlas Medio y Atlas Sahariano. Todas las alianzas en estos nuevos territorios estarán bajo la jurisprudencia del Tribunal de Iberia.45"
+    },
+    {
+     "caja": "Ideas para relatos: Calebais",
+     "p": [
+      "¡Atención!, si no tienes pensando dirigir La Alianza Rota de Calebais no sigas leyendo este recuadro.",
+      "Aunque sea muy fácil adaptar el magnífico relato de La Alianza Rota de Calebais en Iberia con las indicaciones propuestas en el propio libro, a continuación te damos algunas ideas más para que puedas ubicarla, creando una alianza nueva o adaptándola a una de las ya existentes en el Tribunal.",
+      "Posibles ubicaciones de Calebais",
+      "En la cima de los meandros del río Huso, afluente del Tajo, cerca de la antigua ciudad musulmana de Vascos.",
+      "En lo alto de la cascada de la Cimbarra, en Sierra Morena (Ŷabal al-ʿArus).",
+      "En los acantilados que forman parte del actual parque de Calblanque (en la provincia de Murcia).",
+      "En las profundidades del lago de Carucedo (ver página 136).",
+      "Posibles alianzas íberas candidatas a ser Calebais",
+      "Sería fácil adaptar las siguientes alianzas del Tribunal para que funcionasen como Calebais; además, todo será más inesperado si Crenvalus se llama Munio, por ejemplo, o si el símbolo que ven no es el de una corona partida en llamas, sino el blasón de una de las alianzas de Iberia.",
+      "Harra: aunque lo más seguro es que su destrucción apunte a los hechos relacionados con la batalla de Alarcos, podría haber sucumbido a sus intrigas internas.",
+      "Mare Iacum: la historia de Mare Iacum puede ser suplantada por la de Calebais fácilmente y tratarla, por tanto, como una alianza en ruinas.",
+      "Pico Sacro: la ubicación es perfecta para Calebais. Borrar su pasado cristiano o desarrollarlo en el tiempo hasta el concepto de Calebais sería sencillo.",
+      "Fafḥṣ al-Luŷŷ: sus relaciones mundanas y su posible ubicación en una colina la hacen una buena candidata para encarnar el trasfondo y entorno de Calebais, ignorando todo aquello que la aleje de este propósito."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,7 @@
 import { h, norm } from '../base.js';
 import { S, tkey, VD_CATS } from '../saga/state.js';
 import { confirmButton, dbWrite, field, openModal, sel, stamp, toast } from '../saga/core.js';
-import { newId } from '../saga/rules.js';
+import { newId, puede } from '../saga/rules.js';
 import { imgVd } from '../imagenvd.js';
 import { autoGuardado } from '../saga/autoguardado.js';
 import { etqChips, FX_OBJ, PROPIAS, SLOT_TXT, VD_ETQ, vdEffTxt, vdEntry, vdFx, vdGen, vdIndex, vdSlots } from './rules.js';
@@ -79,7 +79,7 @@ function whereTxt(s) {
   return b === CORE ? 'en el ' + CORE : b === PROPIAS ? 'entre las propias de la saga' : 'en ' + b;
 }
 // who may change or delete one of the saga's own: whoever made it, or a máster
-const canEdit = e => !!e.propia && !!S.db && (!!S.owner || (!!e.autor && e.autor === S.uid));
+const canEdit = e => !!e.propia && puede('virtudes', e);
 
 /* o: { pjId, chosen(e) → bool, locked(e) → bool, toggle(e, on), summary() → text } — the editor keeps the character.
    The creation of creatures (saga/criaturaelige.js) also gives: reglas (its own box of rules, in place of the characters'),
@@ -289,7 +289,7 @@ function openVdTab(o) {
       if (otros) count.append(' · ', verOtros('+' + otros + ' en otros libros'));
       if (ocultas.length) count.append(' · ' + ocultas.length + (ocultas.length === 1 ? ' hermética oculta' : ' herméticas ocultas') + ' (solo con El Don)');
     } else if (otros) count.append('Nada ' + whereTxt(st.libros) + '. ', verOtros('Ver ' + otros + ' en otros libros'));
-    else if (qq && S.db) count.append('Nada coincide con la búsqueda. ', h('button', { type: 'button', class: 'lnk', onclick: () => openForm(null, qq.slice(0, 80)) }, 'Crear «' + qq.slice(0, 80) + '» para esta saga'));
+    else if (qq && puede('virtudes')) count.append('Nada coincide con la búsqueda. ', h('button', { type: 'button', class: 'lnk', onclick: () => openForm(null, qq.slice(0, 80)) }, 'Crear «' + qq.slice(0, 80) + '» para esta saga'));
     else count.textContent = 'Nada coincide con la búsqueda.';
     clear.hidden = !any;
     showPage(keep ? st.pag : 0);
@@ -382,7 +382,7 @@ function openVdTab(o) {
   const formBox = h('section', { class: 'vdt-new', 'aria-labelledby': 'vdt-new-h' });
   formBox.hidden = true;
   const newBtn = h('button', { type: 'button', class: 'btn ghost', onclick: () => openForm(null) }, 'Crear virtud o defecto');
-  newBtn.hidden = !S.db;
+  newBtn.hidden = !puede('virtudes');
   let formFrom = null;
   // the form of one that exists saves itself as it goes (autoguardado.js): its status and «Deshacer» go in the window's footer
   let fAuto = null;
@@ -531,7 +531,7 @@ function openVdTab(o) {
     formBox.hidden = true;
     formBox.innerHTML = '';
     [fbar, help, rules, ul].forEach(n => { n.hidden = false; });
-    newBtn.hidden = !S.db;
+    newBtn.hidden = !puede('virtudes');
     pagBot.hidden = pages() < 2;
     if (back) (formFrom && formFrom.isConnected && formFrom !== document.body ? formFrom : newBtn).focus();
   }

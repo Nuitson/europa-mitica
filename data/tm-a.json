@@ -1,0 +1,925 @@
+{
+ "fuente": "«The Mysteries, Revised Edition» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "a-misterios",
+   "n": "Qué son los Misterios",
+   "pags": "4-5",
+   "pdf": 4,
+   "bloques": [
+    {
+     "h": "The Mysteries"
+    },
+    {
+     "p": "Welcome to The Mysteries Revised Edition!"
+    },
+    {
+     "p": "Within this book lie many secrets known by the magi of the Order of Hermes. Some of these secrets are held in common, known by all magi. Others, however, are whispered only to chosen Initiates in dark caverns and moonlit shrines. Herein are revealed new Virtues and Flaws, new spells, and new paths to arcane wisdom for those magi brave enough to undertake the quest for hidden knowledge. Also detailed in these pages are the magical societies that flourish within the Order of Hermes, providing knowledge and power (and story opportunities) to those who join them or oppose their plans. Read on to learn of their secret magics, peculiar powers, unusual rites, secret devices, and powerful spells — some of which surpass the known limits of Hermetic magic!"
+    },
+    {
+     "h": "What are the Mysteries?"
+    },
+    {
+     "p": "A Mystery — very simply put — is a secret. It is a term used to describe both a cult that teaches secrets, and the secrets themselves. The latter meaning, when used in this book, usually describes strange forms of magic that have been adapted to the Hermetic system but are not widely known among Hermetic magi. Indeed, these secrets are taught only to Initiates, those who have proven their worth and joined a Mystery Cult."
+    },
+    {
+     "p": "Hermetic magic is a powerful and successful system, yet there are some magics, such as the heartbeasts of House Bjornaer and the well-known Ritual Wizard’s Communion, which do not fit into Bonisagus’s great theoretical framework very well. Many of these are vestiges of older magical traditions that were never fully incorporated into the framework of Hermetic magic. Others are newer ideas, such as Hermetic Alchemy, which was developed from alchemical knowledge first available in Latin translation as recently as 1134, and which comes from the Islamic world. These “exceptions” to Hermetic theory form the basis of many Mysteries."
+    },
+    {
+     "p": "The Order of Hermes is divided into 12 Houses, which are familiar to all. Four are True Lineages: Houses Bonisagus, Guernicus, Mercere, and Termere. Four — Houses Flambeau, Jerbiton, Tytalus, and Ex Miscellanea — are Societates. The remaining four are Mystery Houses: the followers of Criamon, Bjornaer, Merinita, and Verditius."
+    },
+    {
+     "p": "The four Mystery Houses are sometimes known as the Exoteric Mysteries. Every apprentice in the Order has heard of them, and can tell you a little about their traditions and beliefs. Although they share some similarities with the secretive groups that are the subject of this book, they do not receive full treatment here."
+    },
+    {
+     "p": "Important as they are, affiliations of House are not the only associations of magi. Houses themselves have factions and groups within them. Some magi look to their parentes, and their parentes’ parentes, above fellow members of their Houses. Magi also gather to live and work in covenants, where loyalty to those they live with often overcomes other loyalties. Further, there are political factions and groups who gather at Tribunals and seek power by agreeing to vote together on matters of common interest."
+    },
+    {
+     "p": "Finally, however, there are those who gather in secret to share private knowledge, hidden from outsiders. The activities and goals of these groups of magi are many and various. Perhaps all they share is that each group counts members across House boundaries, and each has secrets from which they exclude others. These groups are the Esoteric Mysteries, also called Mystery Cults, and are the subject of this book."
+    },
+    {
+     "p": "From this point on, references to the Mysteries, Mystery Cults, or Mystery magic always refer to Esoteric Mysteries, rather than Exoteric House Mysteries unless specifically stated otherwise."
+    },
+    {
+     "h": "What Do the Mystery Cults Believe?"
+    },
+    {
+     "p": "Each Mystery Cult has its own unique view of the world. While not all agree or uphold the same views, each teaches a particular mythic history by which it claims descent from the Mystery Cults of antiquity. In truth, however, there is little direct connection between the 13th-century Mystery Cults and the ancient cults — even the modern Cult of Mercury is only indirectly descended from the Roman priesthood. Another common thread across all Mystery Cults’ teachings is the idea that magic has changed since antiquity, and that the ancients were more powerful and glorious than modern magi. Even so, no one can actually prove whether magic is getting weaker, growing stronger, or staying the same; or whether the magicians of old were actually more potent, or simply different from those of today. Even though the notion that the world is degenerating is a powerful mythic image, many have challenged the idea that magic was more powerful in the past, . The Knights of the Green Stone, for example, are a Mystery Cult who contest this idea of the decline of magic; one central concept of their mythos is the idea of a quest meant to bring magic fully into the world, resulting in a magical golden age, the enchantment of Mythic Europe."
+    },
+    {
+     "p": "Mystery Cults are not religions, and their truth claims are not mutually exclusive. Even in antiquity this was the case; their insights or paths of spiritual advancement were merely ways of interacting with pagan pantheons, much as a medieval Christian might further his spiritual growth by going on a pilgrimage to the shrine of a saint, or to the Holy Land. Some Mystery Cults are avowedly pagan, while others are mystical or magical rather than religious. Many cults may be seen as fully compatible with monotheistic belief and practice."
+    },
+    {
+     "p": "The Church, for its part, often looks askance at practitioners of magic, for reasons both theological and mundane. Many unGifted people are terrified by blatant magic, and the problems caused by The Gift are well known. One of the major reasons the ignorant masses fear magicians, hedge wizards, and Hermetic magi is the fact that many older rites draw on the names of pagan gods, or involve complex invocations to angels or tutelary spirits, which the uneducated and pious can mistake for appeals to demons. (Indeed, infernal rites are not unknown, and the Corruption of House Tytalus is too recent a memory for anyone in the Order of Hermes to forget how easy it is to slip from practicing the true science of Hermetic magic to the blackest of sorceries of the Infernal realm.)"
+    },
+    {
+     "p": "Here Bonisagus made a great contribution to the success of the Order: when he created his system of Hermetic magic, he dispensed with the necessity to invoke spirits, call upon pagan deities, or recite blasphemous names. Even pious prayer was stripped from the workings of magic; while some in the Order maintain a cautious nine parts prayer to one part spellcasting, Hermetic magic is truly a “hermetic” (closed) system, with no need to call upon external forces, instead directly manipulating the very magical elements of Creation. Although this “secular” method of working magic is extremely potent, some have found its refusal to deal with other spiritual intelligences — whether demons, angels, faeries, or spirits — to be one of its greatest restrictions. All that said, even standard Hermetic magic sometimes contains names, abjurations, and invocations best not uttered in front of pious but ignorant folk. On the other hand, holy magi (see The Divine, page 66) relearn the standard ways of magic and practice magic in a properly religious and respectful form."
+    },
+    {
+     "caja": "What The Mysteries Revised Edition is Not!",
+     "p": [
+      "The Mysteries Revised Edition discusses both “historical” medieval magic and the fictional magic of the Order of Hermes. Although much of Ars Magica is based on what people thought in the 13th century, our chief aim has been to keep the reader firmly grounded in the Order of Hermes and the game experience. The Mystery Cults in this book, while based on legend and magical thought, are fiction created to work with your Ars Magica saga. If you seek real occult power, or help with an academic assignment, look elsewhere."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-casas",
+   "n": "Casas y léxico",
+   "pags": "5-8",
+   "pdf": 5,
+   "bloques": [
+    {
+     "h": "Bonisagus and the Mysteries"
+    },
+    {
+     "p": "Bonisagus was an enthusiast of the Mystery Cults of antiquity, and welcomed the four Exoteric Mysteries — those of Criamon, Verditius, Bjornaer, and Merinita — into the Order despite their imperfect match with Hermetic magic. Trianoma, likewise, worked long and hard to bring the Order together, and despite the exotic nature of some of the Founders’ magic, all of the Mystery House Founders taught secrets that shaped Hermetic theory."
+    },
+    {
+     "p": "New magics have continued to enter the Order as other magi have joined after the Founders, and some of their ways have been adopted and reworked to mesh with Hermetic theory, leaving their hedge magic origins far behind. Some of these have emerged as common Virtues and Flaws of magi in the Order; others became associated with Mystery Cults. While some Mysteries are just as secular as Hermetic magic proper, others are adaptations to Hermetic theory of older rites, and contain religious elements that some find disconcerting. Pragmatism and discretion therefore restrict these spells and magics to those who have proven their loyalty, wise counsel, and ability to hold their tongues."
+    },
+    {
+     "p": "Another notable aspect of Hermetic magic is that it can be worked by any Gifted individual who has mastered the appropriate knowledge. Furthermore, any Hermetic magus can recreate any Hermetic effect given time and ability; hence many young magi in Spring covenants invent Ball of Abysmal Flame independently, if their covenants’ grimoires prove lacking. Yet this is not true of the magic taught by Mystery Cults, whose secrets require something greater, and cannot be reproduced without the correct tuition and often-harrowing Initiation rites."
+    },
+    {
+     "p": "It is not entirely established why the magical Virtues of the Mysteries cannot easily be taught to non-Initiates. In some cases, it simply requires a peculiarity of worldview, a strange and eccentric way of looking at things not possessed by those outside the cult. Other Mysteries actually change Initiated magi in some subtle way; they are rendered magical themselves by the Initiation, or their Gift is altered to accommodate new ways of working magic. The traumatic rebirth of Initiation itself may explain why some Mystery magics are not common to the Order. In other cases there is simply no reason for the restriction of the Mystery, beyond the axiom scientia potentia — “knowledge is power.”"
+    },
+    {
+     "p": "Nonetheless, like supernatural abilities, Mystery Virtues can be taught to those who have not been Initiated, under the proper circumstances. This usually requires a Minor Breakthrough (see Houses of Hermes: True Lineages, page 26). This differentiates Mystery capabilities from intrinsic magical abilities like Mythic Blood, which are born out of some accident of birth or Gift, and cannot be taught in any way whatsoever. Although an Initiated maga who teaches her sodales Mystery abilities without requiring them to be Initiated themselves, or who transcribes and sends her knowledge by Redcap to Durenmar, is not in breach of the Oath of Hermes, there can be little doubt that terrible vengeance will be brought upon her by her fellow mystae in that cult. Many Mystery Cults back up their bloodcurdling oaths of secrecy with equally bloodcurdling threats of spells that slay those who reveal the cults’ secrets, even inadvertently, to outsiders."
+    },
+    {
+     "h": "The Mysteries and the Houses"
+    },
+    {
+     "p": "The attitudes of the Houses to the Mysteries vary wildly. The following guidelines are simply that — guidelines. Individual members of Houses are free to make up their own minds about each Mystery Cult."
+    },
+    {
+     "c": "The Mystery Houses and the Esoteric Mysteries"
+    },
+    {
+     "p": "The Mystery Houses are the smallest of the 12 Houses of the Order, and have a tendency to look inward. Their rites and ordeals bind them in a way that other magi are not bound — except those who take up Initiation in Mystery Cults. To outsiders, the Mystery Houses seem to be closed and their magi committed to each other; they say little about their practices."
+    },
+    {
+     "p": "To progress in a Mystery House often requires as much dedication and effort as to progress in a Mystery Cult, so members of Mystery Houses may seem unlikely candidates for Mystery Cults. And yet, there are those who are less dedicated, who find another calling draws them. Perhaps a Bjornaer shape-changer finds something special in alchemy, or a Verditius enchanter yearns to bind spirits into her fabulous creations. These magi may be looked down on, or even distrusted, by those of their House, but nevertheless find a personal satisfaction in an alternative path. It is likely that at some stage in their careers, the conflicting designs of House and cult may force a crisis for such magi — a choice between loyalties. Although difficult, this tension can be a rich source of stories and development for the character."
+    },
+    {
+     "c": "Non-Mystery Houses and the Mysteries"
+    },
+    {
+     "p": "The Mystery Houses are open participants in the Order, keen to declare that their practices are private but not untoward. The Mystery Cults are more secretive, and many magi distrust them to a greater degree because of their difference from the Mystery Houses. Other magi, however, note that they themselves can join the Mystery Cults, and perhaps those secrets are private because they are so tempting, so inviting."
+    },
+    {
+     "p": "Many magi hear of the exotic magics practiced by those with secret knowledge and yearn to try it, to join; these magi often do become the recruits of Mystery Cults. Others turn their backs on the Mystery Cults, asking why, if the cults are so special and their magics so wonderful, have they not come to dominate the Order? This is a valid question, and the answer is that there is no answer, or, perhaps more accurately, that the answer is unknown. A magus who dedicates himself to study of the Hermetic Arts, Magic Theory, and his House magics can rise far in his specialization. A magus who spends years pursuing vanishing secrets may indeed discover exotic powers, but may also end up lacking in skill at the core Arts of Hermetic magic. Which is the more powerful? This has never been tested; perhaps the magi of your saga can provide the answer."
+    },
+    {
+     "h": "Lexicon of the Mysteries"
+    },
+    {
+     "p": "The following is a short guide to commonly used terms you may encounter in this book."
+    },
+    {
+     "p": "Cabal Legacy: A rare Story Flaw, taken only with the storyguide’s permission. A magus with a Cabal Legacy was Initiated into an Esoteric Mystery Cult while still apprenticed, and may take cult Virtues and Ordeal Flaws as part of his normal limits. See Chapter 2: Entering the Mysteries, The Initiated Apprentice and Beyond."
+    },
+    {
+     "p": "Common Magics: Mystery Virtues that were once secret and are still taught to Mystery Cult Initiates, but which have escaped the clutches of the cults and are now well known throughout the Order. Common Mystery Virtues may be taken freely during character creation by any character. Characters who know such “secrets” are likely candidates to be approached to learn more in later life."
+    },
+    {
+     "f": "Common Mysteries: See “Common"
+    },
+    {
+     "p": "Magics.”"
+    },
+    {
+     "f": "Cult of Mercury: Refers to both"
+    },
+    {
+     "p": "the ancient Roman priesthood and the modern Hermetic group that has adopted the same name. Hermetic magi like to link themselves to Roman legends, and to claim descent from Rome."
+    },
+    {
+     "p": "Daimon: Daimons are spiritual intelligences — primarily those of pagan heroes and ancient (now fallen) gods. Daimons are typically more powerful than ghosts and elementals, and have some unique powers. Magi are very careful about spelling and pronouncing this word (“DAYmon”), lest they be thought to be dealing with Infernal spirits (“DEE-mons”)!"
+    },
+    {
+     "p": "Degree: A rank of status within a Mystery Cult. Not all cults are structured this formally."
+    },
+    {
+     "p": "Esoteric Magic: Secret variations on standard Hermetic magic practiced by those who belong to Mystery Cults."
+    },
+    {
+     "p": "Eremite: A magus who prefers isolation from the rest of the Order. A hermit."
+    },
+    {
+     "f": "Exoteric Mystery: The House"
+    },
+    {
+     "p": "Mysteries of Houses Criamon, Verditius, Merinita, and Bjornaer. Initiation into these Mysteries is synonymous with membership in these Houses."
+    },
+    {
+     "p": "Gnostic: Those who sought salvation in secret knowledge; heretical magical religions widely practiced in the first few centuries of the Christian era and exterminated by the Church."
+    },
+    {
+     "p": "Hierophant: One of many titles for the leader of a Mystery Cult. Such titles vary widely from cult to cult."
+    },
+    {
+     "f": "House Mysteries: See “Exoteric"
+    },
+    {
+     "p": "Mystery.”"
+    },
+    {
+     "p": "Initiate: A member of a Mystery Cult, or one undergoing the rite to become such"
+    },
+    {
+     "p": "Initiation: The process of learning a new Mystery, entering a Mystery Cult, or increasing status in a Mystery Cult. This experience changes the nature of the magus magically and profoundly."
+    },
+    {
+     "f": "Initiation Script: A document that"
+    },
+    {
+     "p": "sets out the rites, teachings, and prerequisites for Initiation, used by a Mystagogue to conduct an Initiation."
+    },
+    {
+     "p": "Mystae: A magus who has Mystery Virtues."
+    },
+    {
+     "p": "Mystagogue: A magus who conducts Initiation or teaches Mysteries; often a senior member of a Mystery Cult. In some cases the Mystagogue may be the Initiate himself, if self-Initiation is being attempted."
+    },
+    {
+     "p": "Mystery: A general term for the secret magics of Mystery Cults. These are represented in Ars Magica as Virtues and Flaws, but they differ from normal character Virtues and Flaws in that they are acquired after character generation, during the later life of the magus. They are usually acquired through stories and adventures."
+    },
+    {
+     "p": "Mystery Cult: An organization that practices and teaches Mysteries, and remains highly secretive as to its membership, rituals, and true purposes. A number of Mystery Cults are described in Chapter 14: Mystery Cults."
+    },
+    {
+     "f": "Outer Mysteries: The most basic"
+    },
+    {
+     "p": "Mysteries known to all Initiates of a given Mystery Cult. The term applies most precisely where the Outer Mystery is a prerequisite to learning more advanced Mysteries. Many cults teach magics that are less tightly coupled than this."
+    },
+    {
+     "p": "Philosophy: The pursuit and love of wisdom. Often used as a code word for “magic.”"
+    },
+    {
+     "p": "Probationer: One who seeks entry to a Mystery Cult but has not yet been Initiated."
+    },
+    {
+     "p": "School: A loose grouping of associated Mystery Virtues. For example, the school of Hermetic Astrology contains several Virtues, all concerned with the influence of the stars on magic. Some Mystery Cults favor one particular school."
+    },
+    {
+     "p": "Secular: Worldly, as opposed to religious. When Hermetic magic is described as “secular,” this stresses the abstractions of Bonisagus and the ways he removed the invocation of names and powers from the abstract Techniques and Forms. Secular magic avoids some of the Church’s proscriptions against magic."
+    },
+    {
+     "h": "Entering the Mysteries"
+    },
+    {
+     "p": "Now let us enter within the ancient crypt, where the mysteries of the maggots await. You have come so far blindfolded, stripped of power, stripped of prestige, and stripped of dignity, clothed only in your shroud. Within await the Great Secrets, secrets even death could not hold! Yet I must ask you — are you worthy to behold them?"
+    },
+    {
+     "p": "— Diana of Ex Miscellanea, a Mystagogue of the Disciples of the Worm"
+    },
+    {
+     "p": "This chapter describes how one is Initiated into a Mystery, how a Mystery Cult is born, what the benefits are to its members, and the bitter truth that power always has a price."
+    },
+    {
+     "p": "The price of power can take many forms. The time a magus spends pursuing the mystical rites of his cult, learning its secrets, and preparing for Ordeals, Sacrifices, and Quests is the most obvious price. An often overlooked but no less real cost of membership, however, are the adventures and stories required to progress in the paths of the Mysteries."
+    }
+   ]
+  },
+  {
+   "id": "a-ingreso",
+   "n": "Ingresar en un culto",
+   "pags": "8-11",
+   "pdf": 8,
+   "bloques": [
+    {
+     "h": "Secrecy and the Mysteries"
+    },
+    {
+     "p": "The first and central concept for any Mystery Cult is that secrecy is power. Part of the appeal of the Esoteric Mysteries is that they do not openly discuss what they know; the veil of secrecy is drawn tight around them, fastened by oaths and powerful rituals designed to prevent any disclosure. While some simply believe that sacred secrets should not be spoken openly, others say that a secret shared loses its potency, either figuratively or literally."
+    },
+    {
+     "p": "Furthermore, a group whose extent and membership are unknown can claim power and give rise to fear in excess of its true capabilities. A magus who finds a still-living raven nailed to his sanctum door cawing a vile message, or who awakens to discover a whispering dagger on his pillow, knows in a dreadful instant that he has stumbled across a Mystery Cult."
+    },
+    {
+     "p": "Who can such a magus trust? Even his sodales in the covenant could be members — did not Lucius vanish for three days last solstice? What of Svetlana’s late-night journeys to Gallows Wood? She said she was harvesting vis, but who was the crooked old hag who walked under the oaks with her? Can such a magus sleep well knowing he has angered the mighty, yet not even knowing their names?"
+    },
+    {
+     "p": "In addition to engendering fear of the unknown, secrecy also keeps the members of a Mystery Cult safe. If the members of a secret order advertise their status openly, their enemies can break up their meetings and hunt down their members by Wizard’s War. The unknown, however, are harder to target."
+    },
+    {
+     "p": "Even with the advantages of secrecy, however, some Mystery Cults are more secret than others. The Mystic Fraternity of Samos, for example, is a Mystery Cult that openly advertises its existence, attracting recruits by providing hints of its curriculum of learning and philosophical reflection, and even of the nature of the magics it can reveal. Indeed, in your saga the existence and general interests of the Mystery Cults could be open secrets, or matters of public discussion. Chapter 3: Storyguiding the Mysteries, discusses different ways Mystery Cults might fit into your saga to suit the atmosphere and themes of your game."
+    },
+    {
+     "p": "A Mystery Cult is more than a special interest group pursuing an obscure magical sideline; it is a spiritual and mystical exploration that changes the practitioner in ways that are not fully understood by even the leading magical theorists of the Order of Hermes. It is not merely that Initiates do not say what secrets have been revealed to them; in some sense, they cannot say. Such mystic understandings are beyond expression in language."
+    },
+    {
+     "p": "Even when general information about a cult is widely known, however, its secrets are still jealously guarded, and only an Initiate can fully understand and use its magics. Thus, while many Quaesitors have observed the rites of the Pythagoreans of the Samos Cult, and many magi of House Bonisagus have studied them in search of a magical breakthrough that will allow their incorporation in Hermetic magic theory, without the spiritual and mystical understanding that comes from Initiation, it is simply impossible to replicate the cult’s magical effects."
+    },
+    {
+     "p": "While it may be possible in some instances for a non-Initiate to learn a Mystery ability — and indeed this has happened in the past, as Chapter 4 demonstrates — it is an uncertain business, and without the mystical framework of understanding provided by knowledge of the cult’s Organization Lore, a hazardous one. The Children of Hermes, for example, introduced in Chapter 14, is a Mystery Cult that seeks to learn the secrets of other cults and introduce them into its own messianic religion."
+    },
+    {
+     "h": "Entering a Mystery Cult"
+    },
+    {
+     "p": "If Mystery Cults wrap their very existence in secrecy, how does one even learn of them? Although most Mystery Cults do not seek broad membership, there are three main ways a magus may become embroiled in secret rites."
+    },
+    {
+     "p": "One possibility is that a magus might learn of a particular Mystery and seek admission. Such a wizard’s motives come under great scrutiny by the cult, and the methods by which the magus sets about “applying” are of particular interest. Blatant or indiscreet attempts, which draw unwelcome attention to the Mystery, typically result in the supplicant being barred from admission forever (whether he ever becomes aware of this status or not). An aptitude for subtlety and intrigue is much more useful. Carefully ambiguous phrases spoken at Tribunal, or sealed epistles sent by bribed Redcap to certain magi are much more fruitful routes to finding a Mystery Cult."
+    },
+    {
+     "p": "However, a word of warning: Even inadvertently learning details about a Mystery can result in a very strongly worded offer, in the words of Flambeau, “Adjungite nobis an perete!” — Join us or die! Those who would sooner not join a particular cult had best not go looking."
+    },
+    {
+     "p": "Another way a magus may enter an Esoteric Mystery is via his parens. Although a few apprentices learn of a Mystery from an Initiated parens, it is far more common for a Gauntleted filius to be allowed to develop and show maturity before his parens considers drawing him further in, since it is well known that many young magi “fly the nest” after their Gauntlets, developing deeply ambiguous attitudes toward those who taught them magic. That said, if the relationship between a maga and her apprentice is very deep and trusting, or if the apprentice was born under peculiar omens of interest to the Mystery, it is not unheard of for a young magus to be taught the first level of a Mystery — the first threshold of the cult’s teachings — during apprenticeship."
+    },
+    {
+     "p": "Rules for creating these rare Initiated apprentices (that is, starting characters who begin play as members of a Mystery Cult), can be found later in this chapter under the heading “The Initiated Apprentice and Beyond.” Because of the story potential in the process of joining a Mystery Cult, however, and the complexity of the Mystery Virtues themselves, this is not recommended. It is less taxing for the player and more fun for the troupe when a character finds, joins, and is Initiated into a Mystery Cult in the course of play. This has the added benefit of allowing the player more time to learn how the Mystery Virtues conferred complement and add to her character’s existing abilities."
+    },
+    {
+     "p": "But Mystery Cults do not always increase their membership by waiting for potential Initiates to find them."
+    },
+    {
+     "p": "Perhaps the most common way to gain entrance to a Mystery Cult, is by invitation. And that is usually the result of the magus’s reputation: If a maga is particularly brilliant in some area, owns a powerful or ancient enchanted device of interest, or has shown noteworthy aptitude and interest in the field with which a Mystery concerns itself, that cult may decide to approach her."
+    },
+    {
+     "p": "How, then, do Mystery Cults approach prospective recruits? Again, nothing is said outright. It is often a matter of implication, circumlocution, and guarded phrases. Odd questions are asked, and the words of the would-be Initiate are noted. Powerful members of the Mystery may set up tests to see if the candidate is suitable. These are not mundane tests, like exams, nor tactical trials, where magical creatures must be bested. Rather, they take the form of odd occurrences, moral challenges, and situations that test one’s ability to hold one’s tongue. Such tests make excellent stories, and those already Initiated may from time to time be called upon to help devise and prepare them for those who may be under consideration."
+    },
+    {
+     "caja": "Rhiannon’s Rite",
+     "p": [
+      "Alone in a dark and desolate place just after sundown, Rhiannon was terribly apprehensive. The first requirement of the rite was very simple: She was to arrive naked. Not physically naked — although she imagined other cults also required that. Rather, she was to wear no enchanted devices or talismans, to arrive without spells protecting her, to forgo even the benefit of her Parma Magica, which she had cast every nightfall since her Gauntlet many years ago. Feeling more vulnerable than mere physical nakedness could explain, completely unprotected, awaiting the Mystagogue, she had been warned not to use her magic in any way until sunrise. The Quest she had endured as an Ordeal to bring her to this moment seemed a small price compared to the fear she felt now, as she waited, essentially helpless, in a cruel test of endurance. Though strange noises, visions, and magic assail her, she knew she must remain resolute — hobgoblins and foul fiends ignored, she must await the Mystagogue whatever happened.",
+      "A noise in the trees! Could it be some horror, stealthily approaching? Or was it a hidden Initiate watching over her, guarding her against the denizens of the wood? She shuddered as she thought of the tale of Hedvig of the Rhine, who turned up on the wrong night for her induction — or had the Mystagogue forgotten her, or the cult betrayed her? Accounts varied, but all of the legends agreed that she was set upon and consumed by werewolves as she waited, a classic piece of Order folklore about those foolish enough to submit to induction into a Mystery Cult.",
+      "In the distance wolves howled, and she heard them approaching. She smiled, for she had heard that the howling of wolves drawing close was a common trick of the Mystagogues. Winifred of the Four Oaks had told her that the only reason she had passed her own acceptance into the Knights of the Green Stone was because she had been frozen in fear, too terrified to run.",
+      "Finally, as fear left Rhiannon, a magnificent stag entered the clearing, and as the glade lit with light she knew she would pass the test, and soon become an Initiate of the Mystery."
+     ]
+    },
+    {
+     "p": "Once a candidate has been found worthy, a formal offer is made. The candidate may still not know the name of the cult, and the one who makes the offer may do so while in disguise or using magic, for example a talking rabbit or words appearing in gold upon a wall. This protects the identity of the one offering. Other formal offers may be more open — or appear to be. In any case, if the candidate accepts the offer he becomes a probationer, one preparing for Initiation in the full secrets of the Mystery Cult."
+    },
+    {
+     "p": "The candidate is instructed to proceed to some ritual site, telling no one of his plans. This may be a place sacred to the cult, or simply a lonely and frightening location meant to test the probationer’s resolve. It may be far away, or within the magus’s covenant. The journey may require symbolic and magical conduct significant to the cult. Whatever form the journey and destination, once the probationer arrives, he meets the one who will induct him into the cult, referred to as a Mystagogue. The journey to meet the Mystagogue may later count as a Quest if it required a story, and thus give a later bonus to the first Initiation."
+    },
+    {
+     "p": "The actual tone of the ritual experience varies markedly. Most reflect a symbolic transition from darkness to light, a death and rebirth experience designed to mark the psyche of the one seeking power. Each cult’s rites reflect the unique spiritual principles of that tradition."
+    },
+    {
+     "p": "Induction into membership of the cult, and subsequent Initiation into the cult’s magical secrets, is a profound moment in the life of a magus that is special and demands a story. It is an intense experience, and the tone of the session should be that of a life-changing occurrence, a rite of passage."
+    },
+    {
+     "p": "After the probationer’s journey, the arrival of the Mystagogue and his assistants marks the second phase of the ritual. The Mystagogue generally appears with some degree of splendor: brilliant light, music, and other Imaginem effects are not spared to make the moment as portentous as possible. Yet there is further mystery, for each of the Initiates present is traditionally costumed, and cloaked in Imaginem magics that conceal their true identities. Upon their arrival, they greet the probationer and ask a series of ritual questions that may be about his willingness to endure pain, torture, and horrific death, or may instead concern his spiritual progress, understanding, and commitment to the cult and its chosen path of magic. If the probationer decides to turn back, refusing the Mystery, a Perdo Mentem spell may be cast to remove his memory of what transpired, and a further Creo Mentem spell employed to confuse him with false memories of something quite prosaic. Those who fail the test are never approached again, although they are certainly watched, lest their curiosity lead them to betray the secrets they have failed to dare."
+    },
+    {
+     "p": "If the test is passed, the probationer may be given a new magical name known only to him and his Mystagogue. While it is a liability, it may be invoked for a sympathetic bonus to future Initiations."
+    },
+    {
+     "p": "The probationer must now commit a season to learning the secrets of the cult, attaining a score of 1 or more in the Ability (Mystery Cult) Lore. Some cults allow the probationer to study from books, or require the probationer to piece together a score of at least 1 on his own from ancient records, but most provide a season of one-on-one tuition from an experienced teacher in the cult. The knowledge of the rites, traditions, and secrets of the cult that is learned through this process is needed before the Initiation of the first Mystery Virtue can proceed."
+    },
+    {
+     "p": "During the formal test and acceptance into the Mystery Cult, one of the duties of the Mystagogue is to outline for the probationer the nature of the Mystery he is embarking upon and the requirements for his first Initiation, which follows once those requirements have been fulfilled. The requirements are laid out in a document called an Initiation Script, discussed later in this chapter."
+    },
+    {
+     "p": "Once a magus has been inducted into a Mystery Cult, and has learned some of its secrets (by gaining a (Mystery Cult) Lore score), he is ready to begin Initiation into the Mysteries of that cult."
+    },
+    {
+     "p": "Initiation, the process by which one progresses further into the Mystery, is represented in game terms by gaining new Virtues that are not balanced by Flaws, but rather by stories and by service to the cult. In game terms, Initiation is a seasonal activity that culminates in a special rite, often celebrated with a special ceremony in front of the gathered Initiates of the cult, but sometimes by something as simple as a symbolic gesture between the Mystagogue and the Initiate; cults vary in their practices."
+    },
+    {
+     "p": "The completion of the special Initiation rites changes the magus who is Initiated. It grants a Mystery Virtue, keyed to the Mystery Cult being joined, and also in some cases inflicts one or more new Flaws, which are called Ordeal Flaws. An Ordeal, Quest, or Sacrifice is a process one undergoes as either part of, or before, the Initiation."
+    },
+    {
+     "p": "The nature of the Initiation process makes the changes a true part of the magus, affecting the magus’s essential nature. Thus magic cannot undo Initiation effects. Even if a maga subsequently leaves a Mystery Cult, she does not lose the Virtues and Flaws she accrued."
+    },
+    {
+     "p": "Initiates often develop new Personality Traits that mark the effects of the Initiation on the maga and reflect her new perspective on the world. Typically such a trait begins at +1."
+    },
+    {
+     "p": "To undergo Initiation requires more, however, than a record of service to the cult and a requisite level of the relevant (Mystery Cult) Lore. It also requires that the candidate fulfill the initiatory requirements peculiar to that cult’s Initiation in the Mystery Virtue, by following a detailed set of instruction and rituals and undergoing peculiar magical rites. These rituals and necessary obligations are called Quests, Sacrifices, and Ordeals, and they are explained in the Initiation Script."
+    },
+    {
+     "caja": "Revised Ability: (Mystery Cult) Lore",
+     "p": [
+      "(Mystery Cult) Lore is the (Organization) Lore of a particular cult. It provides knowledge of the legends, history, structure, operation, and goals of the Mystery Cult in question. It includes knowledge of the magics, rites, and secret passwords and symbolism of the cult, how to covertly signal membership, and how to assess another magus’s membership or non-membership in the cult. Two magi with this Ability for the same Mystery Cult may well be able to hold a seemingly innocuous conversation without outsiders realizing that a second, secret, conversation is hidden within the innocent phrases. In order to prevent outsiders from learning secrets of the Mystery, many Mystery Cults’ specialty books require a score in this Ability for a magus to decode their symbolism. (Mystery Cult) Lore also covers the ceremonies of the cult, frequently enacted when the cult members gather formally. It is a key knowledge for a Mystagogue’s performance of the Initiation rites, to guide the Initiate through Ordeals, ceremonies, and meditations to gain new Virtues.",
+      "Knowledge of this Ability is passed from Mystagogue to Initiate, from mystae to mystae, in a chain of living secrets. Some cults also write down their secret lore, as this codifies the Mystery and lets others share the same view of the cult. Others prefer the secrecy of an oral tradition. Small cults may fade away from lack of members, especially if they are persecuted, but if they have committed some of their lore to writing, the cults may be restarted by those who discover and understand the texts. Some cults risk the loss of secrecy for this very reason: so that their secrets and magical rites may not be lost forever. Some magi search for lost texts, containing secret lore of the ancients, hoping to re-enact the rites and rituals that led them to power.",
+      "In game terms, experience points in (Mystery Cult) Lore can be acquired like any other knowledge, including through teaching, books, practice, and exposure. Learning (Mystery Cult) Lore from another ensures that master and pupil share the same rites; learning in isolation may lead to variant (or even deviant) rites and rituals — from such discrepancies schisms sometimes arise, and cults may break up and fragment.",
+      "A magus may build his (Mystery Cult) Lore from zero, even without instruction, but this means he has devised his own cult, and should treat his Lore as an entirely new (Mystery Cult) Lore."
+     ]
+    },
+    {
+     "caja": "(Mystery Cult) Lore and Degrees of Initiation",
+     "p": [
+      "Some Mystery Cults are very hierarchically defined, while others are quite informal and irregular in structure, but there is a general pattern of (Mystery Cult) Lore requirements. A level or rank of Initiation into a Mystery Cult is called a degree, and the number of degrees a cult has — or whether there is a formal degree structure at all — varies from cult to cult.",
+      "The first Initiation requires a single level of (Mystery Cult) Lore, which explains the significance of what is to be learned and how to participate in the rites of Initiation. Further Initiations are unlikely to be offered to characters with a score below 3, but this is sufficient for most members of a cult.",
+      "A score of 6 is normally required for Initiation to the inner circle; this is not necessarily a requirement for Initiation to Major Virtues, but to those degrees that the cult considers its most private secrets, which are often synonymous with the Major Virtues.",
+      "Finally, those wishing to become Mystagogues and Initiate others are also well advised to study (Mystery Cult) Lore, as it is an important factor in successful Initiations. See the section entitled The Mechanics of Initiation, below."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-pruebas",
+   "n": "Búsquedas, ordalías y sacrificios",
+   "pags": "12-13",
+   "pdf": 12,
+   "bloques": [
+    {
+     "h": "Quests, Ordeals, and Sacrifices"
+    },
+    {
+     "p": "Power has its price is another of the central maxims of all Mysteries. That price is paid in three distinct ways: through the"
+    },
+    {
+     "c": "Initiation Ordeal, the Initiation Quest, and the Initiation Sacrifice."
+    },
+    {
+     "p": "An Initiation Ordeal is a terrible process such as being ritually branded or scarred, made to walk through a raging bonfire without magic, or being pinned to a tree by a spear for nine days. Such rites permanently and magically scar the Initiate; the mundane wounds slowly heal, but the body or mind is forever marked. This is represented by a new Flaw, dictated by the nature of the Initiation Ordeal. These are generally Minor Flaws, although Major Flaws are sometimes inflicted. Flaws that arise from Ordeals cannot be lost in play or overcome by Hermetic magic. Some cults doubtless have their own unique Flaws, which mark those who have undergone their peculiar rites, but storyguides should feel free to use any Flaws they feel are appropriate in devising Initiation Scripts."
+    },
+    {
+     "p": "The Ordeal is a terrible price to pay, but has long-term benefits. If one undergoes an Ordeal as part of an Initiation, then, unlike Sacrifices and Quests, a further bonus is given to subsequent Initiations to learn later Virtues from the cult. This means that the most horrific Ordeals often come early in the cult’s Initiatory scheme, and later progress draws upon the price already paid. The mechanics for this are discussed later."
+    },
+    {
+     "p": "The Ordeal is usually performed at the time of and as part of Initiation and is part of that season’s activities."
+    },
+    {
+     "p": "Initiation Quests are perhaps the most common requirement of Initiation Scripts. They usually require a lengthy journey, great danger, and a series of challenges. Quests may take many forms: journeying to a sacred mountain and capturing a dragon’s egg, infiltrating a covenant and stealing an item; defeating a Tremere Archmagus at certamen; learning a lost secret; passing a Gauntlet-like test; delivering a message across Mythic Europe. A well-known Quest of the Philosophers of Rome requires the seduction without direct mind-altering magic of the mistresses of a prince of the realm, cardinal of the Church and a faerie lord, all in one season."
+    },
+    {
+     "p": "Such Quests are always stories; in some way they usually reflect the nature of the cult, or the type of Virtue being Initiated. Sometimes several Quests are required to gain the necessary degree of knowledge for Initiation.The magus may take his companions and fellow magi along on the story, but he must be the chief protagonist, and may well mislead them as to why he is attempting the feat, so as not to reveal the secret of his mystery."
+    },
+    {
+     "p": "All Initiation Quests take at least one season. If the Quest ends early, the maga must spend the rest of the season meditating on her experiences. No other study is possible, although Exposure experience in (Mystery Cult) Lore can be granted. Some Quests may, of course, require multiple seasons, or if initially failed, multiple attempts to complete. An Initiation Sacrifice is the least taxing of the requirements of most Initiation Scripts. This may be a Sacrifice of time, represented by seasons teaching new Initiates and probationers on behalf of, writing books for, inventing spells for or any other lab activity required by the cult, or it may be a Sacrifice of vast amounts of mundane wealth, or magical books, or of one’s talisman or even one’s apprentice or familiar. The Script specifies the exact Sacrifice required, and is usually worded so that no matter how rich or magically powerful the maga, is the Sacrifice reflects a real loss. Sacrifices generally make the smallest contribution to the Initiations success, and the number of sacrifices that can be called for in one Script is limited."
+    },
+    {
+     "p": "Quests, Ordeals, and Sacrifices vary greatly between Mystery Cults and according to the specific Initiation, and should reflect the magical and spiritual nature of the cult, as well as in some way the nature of the Initiation being conferred. They make the process of Initiation easier, as even the most powerful Mystagogue finds it hard or impossible to confer the magical Initiation on an unprepared candidate."
+    },
+    {
+     "p": "Specific Quests, Ordeals, and Sacrifices are called for by the Initiation Script for each different Mystery Virtue Initiated, although most cults have several Scripts for each Initiation, reflecting the different abilities of the Mystagogues who lead the Initiations. The more powerful and knowledgeable in (Mystery Cult) Lore the Mystagogue, the less difficult and strenuous the Initiation, and the easier the Script’s requirements are to achieve."
+    },
+    {
+     "caja": "Distractions and the Initiate",
+     "p": [
+      "If a season of Initiation is spent in study with the Mystagogue, the normal study distraction rules apply (see ArM5, page 165).",
+      "In addition, for each month lost to distractions, reduce the Initiation Total by one-third of its original amount (rounding fractions up); this may make the Initiation fail so that no Virtue is gained (although Ordeal Flaws are still acquired), and the Initiation must be repeated.",
+      "If the Initiate is distracted from reflection upon a successful Quest, this is less of a disaster: she can simply take more time to meditate and consider."
+     ]
+    },
+    {
+     "h": "Time and Initiation"
+    },
+    {
+     "p": "In addition to any time taken up by the Initiation Sacrifices and Quests, the Initiation (including associated Ordeals) itself requires an entire season. The time may be spent in preparations, such as meditation and fasting, before the Initiation Ceremony (appropriate for Virtues lacking an associated Ability), or in time spent studying with a tutor. When a magus gains a Virtue through Initiation, the Initiation and the required process of reflection, contemplation, preparation, etc. (and in the case of Abilities, studying with a teacher) count as the study for that season — no other activities can take place. The season spent being taught (Mystery Cult) Lore on first joining a cult as a probationer does not count as an Ordeal."
+    },
+    {
+     "p": "A probationer needs a single level of (Mystery Cult) Lore, so as to understand the significance of what he is to perform, and the rites that will be needed. He may be taught this whenever the cult approves him, but before the first Initiation in any case. He may be subject to an Ordeal first, or simply swear an oath of secrecy. The cult may impose any other requirements it sees fit. Second and subsequent Initiations typically require a score of at least 3 in (Mystery Cult) Lore."
+    },
+    {
+     "p": "Mystery Cults are often organized into degrees of Initiation, which correspond to ranks within the secret society — each degree teaches a distinct Mystery Virtue. Some cults offer a choice of path, or may even be so informal that there is a free choice made by the Mystagogue as to which Virtue is Initiated next."
+    },
+    {
+     "caja": "Time and the Mystagogue",
+     "p": [
+      "The Mystagogue who performs the Initiation need not spend a significant amount of time, unless he teaches a Supernatural Ability through Initiation. However all Initiates require some supervision and testing, which generally amounts to a seven-day distraction for the Mystagogue.",
+      "If the Mystagogue’s time is required, this is noted in the description of the Initiation."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-mecanica",
+   "n": "La Iniciación",
+   "pags": "13-14",
+   "pdf": 13,
+   "bloques": [
+    {
+     "h": "The Mechanics of Initiation"
+    },
+    {
+     "p": "Unlike character generation, where Virtues and Flaws are balanced against each other, progress in a Mystery Cult depicts an increase in power, with more gain than loss, and no fixed ratio. Indeed the greatest ‘currency’ transacted is the unit of the ‘story’ in which character activities reward the storyguide, and in turn the players’ characters. At the same time, we adopt the time-unit of the season, so that non-player characters may be assessed for progress using the same scale as player characters. We also extend the list of Flaws to include Hermetic Flaws, as the Sacrifice of Power is mythically very appropriate."
+    },
+    {
+     "p": "The storyguide and troupe should work together with the player of the Initiate character, to make the Initiation process feel mystical and to make the process into a story."
+    },
+    {
+     "h": "The Mystagogue"
+    },
+    {
+     "p": "“Mystagogue” is a technical term for one who teaches a Mystery. It is used of any maga who conducts an Initiation, and is a role rather than a title. A character who enters into a Mystery Cult may well be called upon to Initiate Mystery Virtues to suitable candidates once his knowledge is deep enough, and especially if the character is blessed with a high Presence. In a small cult, almost all Initiations may be conducted by the cult leader; in larger cults with many degrees, the Mystagogue may simply be a higher-ranking Initiate."
+    },
+    {
+     "p": "Usually the Mystagogue and the Initiate are two different individuals, and the Mystagogue teaches a Mystery he already understands, but this need not be the case. If the Mystagogue is attempting to discover a new Mystery path, or to recover and reconstruct a lost path through recently discovered texts, he then may be attempting to Initiate himself."
+    },
+    {
+     "p": "The key to the mystical rites of the cult is the (Mystery Cult) Lore Ability, which includes knowledge of these rites. Mystagogues are drawn from those with the best available (Mystery Cult) Lore and are of a higher degree, or rank of Initiation, than those they are Initiating."
+    },
+    {
+     "p": "A high Presence makes leading Initiations easier; to get the same results, a Mystagogue with low Presence must rely on greater levels of (Mystery Cult) Lore, or more complex Initiation Scripts that are harder for the candidate to complete."
+    },
+    {
+     "h": "Virtues Initiated"
+    },
+    {
+     "p": "It is possible to gain almost any Virtue through Initiation, although not those that depend on circumstance such as Landed Noble or Hermetic Prestige, or accident of birth such as Faerie Blood or Large, as common sense dictates. (Some Virtues, such as Temporal Influence, True Love, and Relic, are only Virtues if chosen during character generation; they may be gained through normal play without need of Initiation.)"
+    },
+    {
+     "p": "Hermetic Virtues are favorites for Initiation., along with Supernatural Abilities. (As described in ArM5 page 166, Supernatural Abilities can be taught to anyone with The Gift, but the Study Total is reduced by the sum total of all levels in other supernatural abilities, and the sum all Art scores; Mystery Cults can avoid the penalties described there through Initiation rituals and Ordeals, so that at the end of a season’s study with a teacher the Initiate reaches level 1 in the Ability.)"
+    },
+    {
+     "h": "Initiation Rites"
+    },
+    {
+     "p": "In order to be Initiated into a new Mystery Virtue, the Initiate needs at least (Mystery Cult) Lore 1; the Mystagogue must also know the same Lore, but generally needs a higher level if the Initiation is to succeed. To grant the Initiate a new Mystery Virtue, the Mystagogue generates an Initiation Total that determines the success or failure of the Initiation:"
+    },
+    {
+     "f": "Initiation Total: Presence + (Mystery Cult) Lore + Script Bonus"
+    },
+    {
+     "p": "There is no die roll; if the total is higher than the required target level the Initiation succeeds — all that is required is for the Mystagogue to be properly prepared, and skilled enough to succeed. Initiation Scripts and their bonuses are described in this chapter, Initiation Scripts. The Target Level depends on the kind of Virtue to be Initiated, Major or Minor:"
+    },
+    {
+     "f": "To Initiate a Minor Virtue known by the Mystagogue, the Target Level is 15"
+    },
+    {
+     "f": "To Initiate a Major Virtue known by the Mystagogue, the Target Level is 21"
+    },
+    {
+     "p": "The Target Level is increased in the unlikely event that the Mystagogue does not know the Virtue to be Initiated. This is most often the case when a maga decides to Initiate herself in a Mystery Virtue, usually while creating a new Mystery Cult or reconstructing the lost rites of an ancient Mystery Cult that has died out."
+    },
+    {
+     "f": "To Initiate a new Minor Virtue, the Target Level is 18"
+    },
+    {
+     "f": "To Initiate a new Major Virtue, the Target Level is 30"
+    },
+    {
+     "p": "In addition, if the Initiate went through a previous Ordeal for a previous Initiation, the next three Initiations’ Target Levels are reduced Gaining a Major Flaw or losing a Major Virtue is a Major Ordeal. Increasing a Minor Flaw to a Major Flaw is a Medium Ordeal. Gaining a Minor Flaw or losing a Minor Virtue is a Minor Ordeal."
+    },
+    {
+     "f": "First Initiation after an Ordeal: –3 for a Minor Ordeal, –6 for a Medium Ordeal, –9 for a Major Ordeal"
+    },
+    {
+     "f": "Second Initiation after an Ordeal: –2 for a Minor Ordeal, –4 for a Medium Ordeal, –6 for a Major Ordeal"
+    },
+    {
+     "f": "Third Initiation after an Ordeal: –1 for a Minor Ordeal, –2 for a Medium Ordeal, –3 for a Major Ordeal"
+    },
+    {
+     "p": "Only the past Ordeal providing the largest reduction to the Target Level of a new Initiation is counted. There is a minimum Target Level of 9 no matter how great a reduction is applied."
+    },
+    {
+     "p": "If the Mystagogue’s Initiation Total is too low, he may be able to vary and extend the Script to make it more effective. If that is still insufficient (for example, no Script exists), then the Mystagogue can experiment to attempt to improve the Script."
+    }
+   ]
+  },
+  {
+   "id": "a-guiones",
+   "n": "Guiones de Iniciación",
+   "pags": "15-18",
+   "pdf": 15,
+   "bloques": [
+    {
+     "c": "The Initiation Script"
+    },
+    {
+     "p": "Those who wish to be initiated have the custom, I believe, to turn first to the ‘Father’ of the sacred rites, to map out what preparations need to be made."
+    },
+    {
+     "p": "— Tertullian"
+    },
+    {
+     "p": "The Initiation Script is a written text (similar to a Lab Text) that describes a successful Initiation and the process followed: the chants and methods, the places and times, and any sacrifices made. If this Script is followed exactly, the Script grants its bonus to the Initiation Total."
+    },
+    {
+     "p": "Typical components of an Initiation Script, and their bonus contributions, include:"
+    },
+    {
+     "l": [
+      "+3: The Initiate has to travel far to reach a special place at a special time (one bonus only).",
+      "+3: The Initiate has to complete a specified Quest. The Quest may be performed any time prior to Initiation. Multiple Quests are possible. If the Quest is unique and no similar Quester could repeat it, then the bonus is +6.",
+      "+9: The Initiate suffers a Major Ordeal inflicting a specific Major Flaw during the Initiation.",
+      "+6: The Initiate suffers a Medium Ordeal increasing a specific Minor Flaw to a closely related Major Flaw (e.g., Minor to Major Personality Flaw).",
+      "+3: The Initiate suffers a Minor Ordeal inflicting a specific Minor Flaw during the Initiation.",
+      "+3: The Initiate has a Minor Virtue that is required for, and being replaced by, a Major Virtue; for example, Major Potent Magic requires and replaces Minor Potent Magic. This is equivalent to an Ordeal whereby the Initiate loses the original Minor Virtue.",
+      "+1: The Initiate sacrifices material goods or wealth (one bonus only).",
+      "+1: The Initiate sacrifices time (typically a season) serving another in the cult (one bonus only).",
+      "+3 to +6: the Initiate sacrifices something of great and symbolic value (his talisman or familiar, or a powerful invested device).",
+      "+3: The Mystagogue sacrifices time, such as teaching the Initiate a Supernatural Ability. (Any price the Mystagogue requires for her time is separate from the Initiation itself.)",
+      "+0 to +3 (but can range from –5 to +5): Sympathetic bonus for appropriateness of the rite to the Virtue being Initiated. Sympathetic bonuses should be agreed upon with the storyguide or troupe.",
+      "If experimenting (see Experimental Scripts, below), the bonus is determined at the end of experimentation, once all flaws and benefits are known. Experimental Scripts may be flawed, and include some Ordeals with no bonus. A bonus is granted only if the component genuinely costs the character something. If, for instance, he lives very close to the “special place” rather than having to travel far to reach it, then the travel takes no effort and is invalid. Worse still, if any component is invalid then the whole Script is invalidated. Temporary suffering does not provide a benefit — indeed in many rites it is just a normal part of the process."
+     ]
+    },
+    {
+     "caja": "To Gain a Major Supernatural Ability by Ordeal and Teaching",
+     "p": [
+      "The Mystagogue needs a Presence + (Mystery Cult) Lore of 9, and must have the Virtue being Initiated (the Target Level is 21). The Initiation Script provides a bonus of +10 (Mystagogue’s time, Ordeal, “special place” and sympathy bonus).",
+      "The Mystagogue must spend a whole season teaching the Initiate after the Initiation, which takes place on Easter Saturday, in an ancient crypt in a regio beneath a cathedral, only accessible on this one day. The Initiate voluntarily undergoes a Sacrifice of Power (Ordeal: Deficient Form).",
+      "The “special place” of this ritual is particularly difficult to enter, as the cathedral is very busy and full of worshipers and clergy at this time, and magic is hard to use in a cathedral. This grants an additional sympathy bonus of +1 for the place and time.",
+      "The Script bonus is +10 (+3 (teaching) +3 (sacrifice) +4 (special place)), which is not enough to guarantee success even with a Presence + (Mystery Cult) Lore of 9. However, if the previous Initiation had involved an Ordeal, then the next Initiation would receive a bonus of +3 – enough for this Initiation to succeed.",
+      "The Script calls for the Mystagogue to spend a season teaching after the Initiation ceremony, during which the special link of the Initiation permits the Initiate to learn the Ability and reach level 1 at the end of study. Any breaks in the study must be made up as soon as possible, until a full three months’ study is completed."
+     ]
+    },
+    {
+     "caja": "To Gain A Minor Virtue By Ordeal and Sacrifice",
+     "p": [
+      "The Mystagogue needs a Presence + (Mystery Cult) Lore of 8, and must have the Virtue being Initiated (the Target Level is 15). The Initiation Script provides a bonus of +7 (Ordeal, Sacrifice, and “special place”).",
+      "The Initiate must sacrifice several books, impressing the Mystagogue with their worth and the pain of their loss. The ceremony is performed in a hidden cave in the mountains, on the first day of Capricorn. The books are formed into a sacrificial pyre, mixed with herbs and incenses. The pyre is lit with magical fire, and as the books burn white hot, the Initiate undergoes an Ordeal of fire, plunging her arms into the flames.",
+      "Magic is available to ensure that her arms heal back to functionality, but she is not allowed magical healing to restore appearance — if the wounds appear to be healing too well, the Mystagogue intervenes to rub in ashes from the pyre. The Initiate acquires the Disfigured Flaw."
+     ]
+    },
+    {
+     "caja": "To Gain A Minor Virtue By Questing",
+     "p": [
+      "The Mystagogue needs a Presence + (Mystery Cult) Lore of 6, and must have the Virtue being Initiated (the Target Level is 15). The Initiation Script provides a bonus of +9 (two Quests and a “special place”).",
+      "The Initiate must complete two Quests. First, he must defeat a monster sufficiently powerful that it impresses the Mystagogue. Then he must discover the secret location of the Initiation, meeting the Mystagogue there. No cult member will assist in this task. The Initiation takes place on Midsummer’s Eve, on a remote island, in an ancient stone circle."
+     ]
+    },
+    {
+     "p": "Quests (such as “Slay a fearsome monster”) count toward a single Initiation only: a later Initiation that requires a similar Quest requires the slaying of a new monster. Unique Quests must be very specific; for example, bringing the head of the Minotaur. If your saga has a race of Minotaurs, this is no longer a Unique Quest."
+    },
+    {
+     "p": "Sacrificing items can be repeated but each significant item only counts once. If a magus previously sacrificed his talisman, and a new rite calls for a similar sacrifice, then he must make a new talisman in order to sacrifice it."
+    },
+    {
+     "c": "Example Initiation Script Designs"
+    },
+    {
+     "p": "An Initiation Script requires that the Mystagogue have a minimum Presence + (Mystery Cult) Lore, as specified in the Script. Such a Script can be applied to a nonplayer character by simply noting any time costs (counting a Quest as a season) and any Ordeals imposed."
+    },
+    {
+     "p": "Given the high totals needed, the Scripts for Major Virtues commonly fall short of providing the Initiation on their own. However, note that previous Ordeals provide a bonus to the Initiation Total, and this usually provides the extra needed to succeed."
+    },
+    {
+     "p": "Note that the process of Initiation relies upon the Mystagogue’s Presence + (Mystery Cult) Lore, not the Initiate’s. However it is the Initiate’s Quests, Sacrifices, and Ordeals that lower the Target Level. As there is no die roll, either the candidate has fulfilled the obligations required to meet the total and the Initiation succeeds, or it will not be attempted; the Mystagogue will not waste a season."
+    },
+    {
+     "c": "Modifying the Initiation Script"
+    },
+    {
+     "caja": "Example: Darius Undergoes Initiation",
+     "p": [
+      "Darius filius Xerxes, follower of Flambeau, is a Hoplite from the covenant of Semita Errabunda. He has been introduced by a fellow Hoplite, Pepino, to the Legion of Mithras, and has already been accepted as a member at a robed conclave, after a night alone in an underground temple, where he faced various magical tests and distractions, but bravely endured. His moral character is outstanding, and he has long been a devoted servant of the Order, as his Personality Traits and Reputation clearly show.",
+      "Following this test, he was formally admitted to the Legion and a great feast was held, with 25 other Legionnaires attending, wearing colorful robes symbolic of their rank and ornate masks. Immediately after the feast ended he was introduced to his new teacher, who would instruct him in the basic secrets of the cult. It happened to be his friend Pepino, and the two of them retired to Pepino’s sanctum, where they spent the rest of the season together, as Pepino taught Darius the secret rites and philosophies of Mithras.",
+      "The storyguide has invented some secrets and ideals that are held by the cult; she now explains them, and a brief overview of the nature and purpose of the cult to Darius’ player. She looks forward to further developing her idea of the mystical and magical principles of the cult later, as Darius learns more.",
+      "Darius’ player now notes the result of the season of teaching, and as Pepino is an accomplished teacher, Darius manages to gain an ability of Legion of Mithras Lore 1, with 6 experience points left over.",
+      "Darius is also told that he will be expected to learn the Ability Teaching, so that he can serve the Legion in the same capacity later, but for now he must prepare for his first Initiation, to be held when he has found time to prepare adequately. He is now a probationer, awaiting his first Initiation.",
+      "The Legion of Mithras is well-organized in the Tribunal, and picks Sebastiano, Lion of Mithras, to be the presiding Mystagogue at Darius’ Initiation. Sebastiano has a Presence of +3, and a Mithras Lore of 7. His Initiation Total before the Script bonus is, therefore, a respectable 10. He himself was Initiated into the Virtue Strong Willed as a Raven; if he was to teach this to Darius he would require a total of 15, as he knows the Mystery Virtue he is Initiating. However, Darius is already Strong Willed, so that will not suffice. An alternative Initiation is required.",
+      "After hunting around in the temple archives, Sebastiano discovers an old and little-used Initiation Script that teaches the Virtue Self-Confident. Sebastiano himself does not have this Virtue, but he can still Initiate it; the Target Level is, however, 18 not 15.Luckily the Script grants a +12 bonus which, with his Presence +3 and Legion of Mithras Lore 7, provides an Initiation Total of 22; more than the required Target Level of 18. The Initiation Script prescribes a rite that is much more arduous (Initiation Total 22) than technically necessary to exceed the modified Target Level of 15, but Sebastiano does not wish to try vary the Script to make it easier. The Target Level is reduced by 3 to 15, as it is Darius’s first Initiation after the previous Ordeal. Darius is certain to be successfully Initiated into the Self-Confident Virtue if he can fulfill all the requirements of the Script.",
+      "The Script bonus is comprised of a Minor Ordeal +3, a Quest +3, the Sacrifice of a talisman +5, and a sympathetic appropriateness bonus +1. The details of the Script have been outlined to Darius as the path he must pursue for Initiation; he sets out to fulfill the requirements, painfully aware that he is giving up much to receive little in ordinary terms in return, at this time at least.",
+      "The Minor Ordeal is that Darius must take the Flaw Dutybound: Serve the Order of Hermes — this is little cost to a magus who has devoted his life to that cause. This and the Sacrifice of his long spear talisman will occur during the actual ceremony of Initiation. Neither will require any time beyond the season he must spend on the Initiation itself. This means that he must fulfill one Quest, and, as the sympathetic appropriateness bonus of +1 suggests, it is somehow related to the gaining of Self-Confidence, the Virtue to be Initiated. The Quest requires Darius to identify his nemesis, that enemy who is most contrary to what Darius personally stands for, and his goals and aspirations, and who has personally thwarted or deceived Darius at least three times, and defeat that nemesis. Darius is already committed to defeating a renounced magus, from whom he narrowly escaped (as detailed in his character history).",
+      "After several seasons of lab work, and serving his covenant, Darius finally is ready to embark on his Quest. He decides to take along a fellow maga from the covenant , and several grogs and companions, but Darius must be the star of the story for it to count as his Quest; the others understand that this is a personal score.",
+      "The storyguide runs the adventure, and after the story, the nemesis is (apparently) killed, having fallen into a chasm. While his death cannot be verified, Darius has defeated him, and after a few seasons more of study he sets off for his Initiation. He is loathe to lose his talisman, but the Script demands it, and he starts to plan its replacement.",
+      "The Initiation ceremony takes a few hours at the temple in front of the gathered assembly, and subsequent study takes an entire season, but at the end of it, Darius is a proud and valued Raven of Mithras. His player writes the Virtue Self-Confident on his character sheet, reflecting Darius’s new-found confidence and mystically reinforced self-assurance.",
+      "Darius now needs to learn more about his cult and achieve an Ability score of Legion of Mithras 3 before he can be Initiated into the second degree. After several years’ more dedicated duty and heroic adventure, he manages to learn the basics of the Ability Teaching, so that in the future he can instruct new Initiates. During that time, the cult also asked him to carry a message, which required a story, and Darius made a copy of some useful laboratory texts in his possession to give to the Legion, for which they were grateful. Most importantly, his studies of a tractatus he was lent and two seasons’ more teaching from Pepino (who received vis and a lesser enchanted device in return for his services) gave Darius a score of Legion of Mithras Lore 3. He is ready to undertake further Initiations, and the cult invites him to prepare for his second degree, Bride of Mithras.",
+      "Sebastiano can use the normal Script this time, as Darius does not possess the Virtue Clear Thinker already. The Script calls for a Quest, to investigate a possible threat to the Order, and to show clear signs of good judgment +3, and there is a sympathetic appropriateness bonus of +1. This gives Sebastiano an Initiation Total of 14; less than the Target Level of 15 required for Initiation into a known Minor Virtue, but the Target Level is reduced to 12 as this is the first Initiation after the Ordeal of taking the Flaw Dutybound (it’s also the second Initiation after the Ordeal he underwent upon first entering the cult, but that would only reduce the Target Level to 13, so that Ordeal is ignored). Providing Darius completes the Quest set him, he is successfully Initiated into the Legion’s second degree."
+     ]
+    },
+    {
+     "p": "Any time a Mystagogue leads an Initiate (even himself) through an Initiation rite, following a Script, he may try to vary the Script. At the end of the Initiation, if successful, he may write down his precise actions as a Script for others to follow."
+    },
+    {
+     "p": "There are many reasons to vary the Script: the Script may not be valid for this Initiate, or the Script bonus may not guarantee success (particularly if this Mystagogue is less charismatic than his predecessor). Scripts have a tendency to become long and elaborate over time, as it is easiest to extend the original and quite hard to simplify it."
+    },
+    {
+     "p": "To vary the Script, the Mystagogue makes a roll of"
+    },
+    {
+     "f": "Stress Die + Intelligence + (Mystery Cult) Lore vs. Ease Factor"
+    },
+    {
+     "p": "The Ease Factor is 9 to extend the Script by adding a new component, such as an additional Quest. A magus with a low Presence or (Mystery Cult) Lore may try to extend a Script in this way."
+    },
+    {
+     "p": "The Ease Factor is 12 to make a change to a component, such as varying the place, the time, or the subject of a Quest. (Varying a Unique Quest should replace it with another Unique Quest.) It is not possible to change which Virtue the Script Initiates, or to modify a Script to Initiate a Minor Virtue into Initiating the Major Virtue."
+    },
+    {
+     "p": "The Ease Factor is 15 to remove a component from the Script, reducing the Script bonus."
+    },
+    {
+     "p": "The Mystagogue may only attempt one of the above changes in a given Initiation. If the attempt fails, the new Initiation Script is nonfunctional (and the Mystagogue knows this without attempting the Initiation), but the original Script works as normal. If the attempt is successful, the modified Script can be used to generate the Initiation Total."
+    },
+    {
+     "p": "If a single change is not enough to make this Script work, then either a different Script is needed, or the Mystagogue must study more (Mystery Cult) Lore, or experiment."
+    },
+    {
+     "c": "Experimental Scripts"
+    },
+    {
+     "p": "If the Mystagogue has no Initiation Script, or only has an inadequate one, then she may experiment to discover a new Script. This involves risk and uncertainty, with no guarantee of benefit at the end, but it is the only way to begin a new Initiation under such circumstances."
+    },
+    {
+     "p": "Determine the Initiation rite components (Quests, Ordeal, Sacrifices) that the Mystagogue proposes as a method for Initiation to this Virtue, and total the bonus this rite would have. The Mystagogue also determines how much risk she will take in experimenting: a Risk level from 0 to +3."
+    },
+    {
+     "p": "The Initiate carries out the steps of the rite, including all Quests, Sacrifices and Ordeals, and then the rite is checked to determine success or failure."
+    },
+    {
+     "p": "First the Mystagogue checks whether the rite invoked the correct sympathy with the desired goal, whether it had the power to bring about change, and whether experimentation went well or badly:"
+    },
+    {
+     "f": "Roll a Stress Die + Risk Modifier on"
+    },
+    {
+     "p": "the Extraordinary Results chart on ArM5, page 109."
+    },
+    {
+     "l": [
+      "Side effect and minor benefits or flaws results are usually (positive or negative) Personality Traits related to cult goals, affecting the Initiate, which become part of this Initiation Script.",
+      "Major flaw results add an extra Ordeal Flaw (usually Minor), affecting the Initiate, which becomes part of this Initiation Script. A flawed rite offers no Script bonus for this additional Flaw.",
+      "A fatal flaw result inflicts an Ordeal Flaw but fails to provide the Initiation Virtue.",
+      "A major benefit is an increase or stacking of the Initiated Virtue if this is possible (for example, Minor/Major Magical Focus, or a double increase to a Characteristic) or a second Minor Virtue. The benefit becomes part of this Initiation Script.",
+      "A discovery usually results in experience points in either (Mystery Cult) Lore or the Ability being Initiated, affecting the Mystagogue.",
+      "Modified effect Initiates a different Virtue, related sympathetically to the cult’s goals. The extent of change should be reviewed with the storyguide in the light of the suggestions in the Modified Effect table.",
+      "Disaster indicates that the Initiation fails completely, inflicting a Major Flaw on both the Mystagogue and the Initiate. Second, the Mystagogue must check the validity of the rite."
+     ]
+    },
+    {
+     "f": "Roll a Simple Die + Risk Modifier + Intelligence + (Mystery Cult) Lore vs. Ease Factor of (9 + Proposed Bonus)"
+    },
+    {
+     "p": "If experimenting on another Initiate rather than himself, the Ease Factor increases to (15 + desired bonus). If the validity roll fails, the rite fails too, with no Virtues, although Ordeal Flaws are still inflicted."
+    },
+    {
+     "p": "Third, the storyguide reviews the rite and awards a sympathy bonus (or penalty) according to how well the rite matches the final Virtue. The sympathy bonus becomes part of the Script."
+    },
+    {
+     "p": "The Mystagogue now generates the Initiation Total (no die roll):"
+    },
+    {
+     "f": "Presence + (Mystery Cult) Lore + Revised Script Bonus + Risk Modifier"
+    },
+    {
+     "p": "If this equals or exceeds the Initiation Target Level, the rite has worked, benefits are gained, and a Script can be written down for others to follow, including experimental flaws, benefits, and modifications. (The experimental Risk bonus is not carried over into the Script.)"
+    },
+    {
+     "caja": "Example: Darius Undergoes Initiation, Revisited",
+     "p": [
+      "In Darius’s first Initiation, discussed in the previous example, the Initiation Total was 22, and the modified Target Level was 15. The Initiation Script could have been less arduous, poviding a bonus of up to 7 less and still have succeeded. If Sebastiano had felt that the sacrifice of the talisman was unnecessary and unlikely to be mystically useful in granting Darius improved confidence, he could have decided to try modify the Script by dropping the requirement Darius sacrifice his talisman. Sebastino has an Intelligence of +3 and Legion of Mithras Lore 7. He would, therefore, have a total of 10 plus a stress die to try to beat an Ease Factor of 15 to drop an element from the Script. If he succeeded, the Script bonus would be +7, and he could record it for use in future rites.",
+      "If Darius had already possessed the Flaw Dutybound: Serve the Order of Hermes before joining the Legion of Mithras, Sebastiano could have tried substituting Higher Purpose in the Initiation Script, rolling against an Ease Factor of 12."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-cultos",
+   "n": "Crear tu culto",
+   "pags": "18-19",
+   "pdf": 18,
+   "bloques": [
+    {
+     "h": "Inventing Your Own Cult"
+    },
+    {
+     "p": "Ars Magica players being creative and imaginative sorts, the idea of the characters creating their own Mystery Cult, perhaps tied to a secret of their covenant, is bound to arise. Perhaps the magi have established themselves in the site of an ancient lost covenant, and discovered some old books that reveal much of the odd magics that were practiced there; or perhaps they have discovered a hedge magic tradition that, following much work, and maybe a Hermetic Breakthrough, seems adaptable to Hermetic theory. They now wish to establish their own Mystery Cult, based upon their researches, and Initiate others into appropriate Virtues and Flaws."
+    },
+    {
+     "p": "The first steps are for the storyguide to create a new (Mystery Cult) Lore for the new cult, and to assign some experience to the characters based on their work. If the new explorers of the old ruined covenant of Natura Antiqua in the Fens of the Stonehenge Tribunal have found secrets that seem appropriate, then the Ability of Natura Antiqua Cult Lore 0 may be conferred upon them."
+    },
+    {
+     "p": "Further investigations and seasons of study, as they read moldy ancient books, learn the mystical secrets, and set about devising appropriate rites and magical philosophies to pursue will grant increases in this new Organization Lore, and eventually one of the magi will be ready to experiment and create the cult’s first Initiation Script, using the rules for Experimental Scripts and Self-Initiation above. Within a few decades, the Order of Hermes will possess a new Mystery Cult."
+    },
+    {
+     "p": "Creating a new Mystery Cult should be arduous, intriguing, and the basis for many sessions of exciting play, not least when curious Quaesitors learn of the strange goings on at the covenant. The storyguide can base many stories on the adventures of the magi as they experiment, research, and learn Mystery Virtues from both the curious common magics and the established Mystery Virtues, or any existing Virtue that is deemed appropriate to this new mystical path."
+    },
+    {
+     "caja": "Experimenting To Discover a New Minor Virtue Script",
+     "p": [
+      "Lucius of Flambeau has created a new cult, the Seventh Wave, a group dedicated to rediscovering the lost magics of a ruined covenant where he dwells. The first Initiation of the new cult is designed to teach the Virtue Affinity with Art (Aquam). Lucius acts as Mystagogue, and desires but lacks the intended Virtue, so his Target Level is 18. Lacking an Initiation Script, he sets out to devise a new Script that can be used in future rituals of his cult.",
+      "Lucius has studied an ancient book on the magics practiced by his predecessors, and has also practiced on his own, devising new chants and rites that he has repeated with his circle of would-be Initiates, and has reached Seventh Wave Lore 9. He is charismatic for a magus, with Presence +2, Intelligence +3.",
+      "He performs what he hopes will be a Quest (discovering a lost magical wand in ancient ruins guarded by ghosts, and presenting it to the cult), and travels to the bottom of the deepest river in the Fens to commune with the spirits on the spring equinox (a day he hopes will be auspicious, as the high tide will rush up river and create an odd natural phenomenon called a tidal bore). These will afford a Script bonus of +6 if they work out.",
+      "He experiments on himself, adding a Risk Modifier of +1, and the Extraordinary Results chart roll is 6: Side Effect. A 3 on the Side Effect table is a minor flaw — he gains an undesirable Personality Trait related to the cult’s activities; for example, he may become over-dedicated, becoming a fanatic who protects the Fens from all threats, and who constantly serves and protects his new cult.",
+      "Checking the viability of the proposed rite,Lucius’s player rolls a simple die, scoring 9, + Risk Modifier 1 + Intelligence +3 + Lore 9 for a total of 22 vs, an Ease Factor of 9 + 6 =15, and so it is valid.",
+      "The storyguide rules that the Personality Trait brings the Initiate more into line with the cult, and awards a +1 sympathy bonus, making the final Script bonus +7. With Presence +2 + Lore 9 + Script +7 + Risk Modifier +1 vs. Ease Factor 18, he succeeds.",
+      "If he had failed, he would have wasted his time and effort, and could count neither the quest nor the putative special place in future attempts.",
+      "Succeeding, he gains the desired Virtue, and also writes down his actions and rituals. The next Initiate will benefit from his teaching, with an Initiation Script bonus of +7 (the Risk Modifier will not count for later Initiations). Since next time he will possess the Virtue, Lucius’s own Initiate pupils will have a Target Level of 15, not 18.",
+      "His apprentice Mystagogue, once Initiated, wishes to teach her own small circle of Initiates, but her (Mystery Cult) Lore is only 6, and her Presence is 0. She tries to vary the Script, adding a second Quest to the rite.",
+      "Her player rolls Intelligence +3 and Seventh Wave Lore 6 vs. an Ease Factor of 9 (to add a component). She succeeds if she avoids botching the roll. The apprentice Mystagogue’s modified Initiation rite requires more effort of her Initiates, but will work under her tutelage, and she writes down the Script for future Mystagogues to benefit from."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-aprendiz",
+   "n": "Aprendices iniciados",
+   "pags": "19-20",
+   "pdf": 19,
+   "bloques": [
+    {
+     "h": "The Initiated Apprentice And Beyond"
+    },
+    {
+     "p": "If the troupe agrees, an apprentice whose parens is a member of a Mystery Cult may be Initiated while still an apprentice, and gain one (or very rarely more) of the Mystery Virtues of that cult. All starting members of House Criamon, House Merinita, House Verditius, and House Bjornaer have passed through this process, but are not required to follow these rules — it is part of the standard character generation process for Initiates of these Exoteric, or House, Mysteries."
+    },
+    {
+     "p": "For those who wish to play characters already initiated into an Esoteric Mystery Cult, membership in the parens’s cult is represented by a required Story Flaw Cabal Legacy, representing the fact that others suspect the master (and hence the apprentice) of participating in hidden and untoward activities, and therefore do not fully trust them."
+    },
+    {
+     "p": "Once past Gauntlet and character generation, the purchase of Virtues and Flaws by character points ends — for most magi their powers grow by study and practice, and they do not normally acquire additional Virtues. Initiation into Mysteries is almost always by story and roleplaying, but (again with troupe permission, or to create an experienced non-player magus), a magus who is being advanced some years beyond apprenticeship may use some of those seasons for Initiations. As this rules out interesting stories, it is not encouraged for player characters."
+    },
+    {
+     "p": "Initiation with a Script is designed as a fixed process, much like other experience activities (although it is more complex than others), so that it can be applied as background experience if necessary."
+    },
+    {
+     "p": "More details are provided in the rules for The Mechanics of Initiation, but a summary follows here."
+    },
+    {
+     "p": "An Initiation Script indicates how many Quests are required, and any Ordeal (Flaw)"
+    },
+    {
+     "p": "imposed. The whole process takes one full season per Quest, and one for the Initiation itself. In addition, the Initiation may require sacrifice of items of value to a magus — books, vis or even an invested device or similar — and you must allocate seasons of background experience to making such an item for sacrifice (the time expended is a major part of the cost). You may wish to account for the vis expenditure too. As with background seasons allocated to Laboratory work (ArM5, page 32), each season of Initiation or Questing means the character loses 10 experience points from the yearly 30; it is more cost-effective to group Initiation seasons into whole years of background, if possible."
+    },
+    {
+     "p": "If a detailed Initiation Script is not available, you can create a sketchedout Script using the Initiation Rites rules above. Note the Presence and (Mystery Cult) Lore of the parens, and add sufficient Script components to provide a Script bonus that lets the parens meet the Initiation Target Level. It is usually appropriate for a probationer’s first Initiation to include an Ordeal, as this also provides a bonus for subsequent Initiations."
+    },
+    {
+     "p": "Experimentation to discover new Mystery paths is not really a matter for background experience rules, and player characters should go through a full roleplaying process to achieve this. If you are designing an nonplayer character cult founder, then you should discuss the process and estimate the number of failed attempts, but assume eventual success — else they would not be founders of the path you are creating!"
+    },
+    {
+     "caja": "Cabal Legacy — Minor Hermetic Story Flaw",
+     "p": [
+      "This Flaw applies to magi beginning play as Initiates in a Mystery Cult; it is not required of those seeking Initiation later, by story actions, nor is it required for membership in one of the four Mystery Houses. It allows a magus character to be designed with cult Virtues as normal Virtues, part of the standard ten Virtues and Flaws — something not otherwise possible. These Virtues and Flaws are accounted for exactly as normal: in particular, Flaws acquired now do not later count as past Ordeals. Note that if a particular Virtue requires some other specific Virtue or Flaw, then this is still required during Cabal Legacy character generation.",
+      "The magus’s master was an initiate of a Mystery cabal and taught him its secrets. As an apprentice, he was marked by the Mystery. Even if he renounces all the occult trappings of the society, most magi associate him with the Mystery, especially the mystae themselves. When a magus with Cabal Legacy speaks, magi often think he speaks for his entire cabal. When he acts, the mystae often assume he’s acting as their agent.",
+      "From time to time (rarely more than once every few years) he is approached by a senior mystae and commanded to perform a laborious task or undertake a bizarre quest on behalf of the cabal, usually requiring a season’s worth of activity. Performing this task well increases his status with the mystae and deepens his perceived connections to them. Refusing or bungling the task earns their wrath.",
+      "This Flaw is similar to a Minor version of the Major Story Flaw Favors."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-narrador",
+   "n": "El narrador y los Misterios",
+   "pags": "21-23",
+   "pdf": 21,
+   "bloques": [
+    {
+     "h": "Storyguides & the Mysteries"
+    },
+    {
+     "p": "What duties are involved in membership of a Mystery Cult? What stories do they inspire? This chapter is written primarily with storyguides in mind, but can be browsed by players, who may find much of interest within."
+    },
+    {
+     "h": "Responsibilities of Membership"
+    },
+    {
+     "p": "On joining the cult and undergoing Initiation, the magus immediately takes on board certain obligations and duties. Each cult varies in its ideals, aims, and long-term ambitions: whereas The Children of Hermes require primarily the payment of vis dues and the Initiation of more members into the Mystery Cult, the Neo-Mercurian temple may require an arduous journey to the sands of Egypt and participation in a search for a lost shrine, or several seasons’ work mapping the magical energies of a stone circle in Loch Leglean. Whatever the Mystery Cult, the magus is expected to participate in furthering the aims of that cult by committing time and effort, which might usually be spent on his own researches. While it is impossible to generalize, participation in a Mystery Cult should generate stories; not just the stories required to earn Initiation, but also other stories driven by the agenda and the need to progress within the cult."
+    },
+    {
+     "p": "Some cults require annual dues. This is usually not specified in the cult description, and is a matter for storyguide discretion. A single pawn of vis a year is a reasonable symbolic requirement, being used to pay for cult rituals and fund work on enchanted devices that are then used for the benefit of the whole cult. In vis-rich sagas this amount should be significantly increased. A donation of perhaps seven or more pawns of vis seems appropriate for Initiation into a new degree. Some cults have almost no interest in vis; instead service is rendered in other ways."
+    },
+    {
+     "p": "Storyguides should balance the cost to the character against the slowing of character progression; these costs should be significant enough to have some effect, but not to make Initiation undesirable or replace the fact that the new Virtues are primarily paid for in stories, not magical or mundane wealth."
+    },
+    {
+     "p": "Time is another consideration: Commitment to a Mystery Cult will take some of the maga’s available time that she could otherwise choose to spend in the lab, and also act as a brake on her progression as compared to her non-Initiated sodales. The exact amount of time required by a Mystery can vary widely: If attendance at a festival or ceremony is necessary, the travel may be only a distraction from the season’s laboratory work, but at least occasionally the magus should be asked to spend a season extracting vis, writing a book, teaching a new Initiate, creating an enchanted device, or performing other duties that further the cause of the cult."
+    },
+    {
+     "p": "It is up to the storyguide to ensure that the price of commitment is felt, but not to render it so time-consuming that the Initiate gains no practical benefit from his membership. Such duties, if freely undertaken on a voluntary basis, should eventually be rewarded with a loan of a book on the mystery of the cult, or a season being taught by the Mystagogue, allowing progression in (Mystery Cult) Lore. Those who volunteer to spend time on cult business, especially in the tedium of lab work, gain respect and are offered Initiation faster than those who seek power and privilege but do not offer anything but the bare minimum in return. This does not however replace the need to participate in stories."
+    },
+    {
+     "p": "Overall, the vast majority of the character’s involvement with the Mystery Cult should be in the form of participating in actual stories, telling their adventures."
+    },
+    {
+     "h": "Mystery Stories"
+    },
+    {
+     "p": "Such stories can have many themes. Along with the requirement to attend Initiations and to participate in testing probationers, many Mysteries have yearly festivals or ceremonies that require attendance — for example, the Neo-Mercurian celebration of Mercuralia — and storyguides should make the first attendance (at least) at each of these events the focus of a story so that a sense of atmosphere, people, and location is built. “Show, don’t tell” is good advice here; having the character participate in a rite, smell the incense, feel the strange magics, and hear the chanting makes the Mystery mysterious, and far more evocative. Mystery Cults should feel strange, distinct, and unlike other parts of the life of the magus; there should be a strong contrast between the warmth and familiarity of the covenant, and the strangeness and sense of awe in participating in the rites of the Mystery."
+    },
+    {
+     "p": "When designing stories, the storyguide should think about how they lead the character deeper into the secrets of the Mystery Cult and how they reflect the ultimate aim of the school."
+    },
+    {
+     "p": "For example, the Philosophers of Rome ultimately aspire to godhood, yet their hedonistic orgies and libertine excesses may prevent that from being apparent until the interested party has spent much time in the cult, trying to reconcile the reckless pursuit of sensuality with the dry academic researches in early Christian texts that that group carries out. A story may be told in which, in the course of an investigation of a hidden catacomb, a number of books clearly written by a Gnostic philosopher are found; yet shortly thereafter there are inscriptions venerating the same man as a god. In a later story the same being is met in a hidden magical regio, yet by now the young Philosopher has found records showing that the mysterious author/deity was once a member of his own covenant, and indeed worked in the very same lab that today is used by that Initiate."
+    },
+    {
+     "p": "As each layer of the mystery is peeled away, new secrets present themselves, and new questions requiring answers are uncovered. The player’s and character’s growing knowledge of the cult naturally creates many story ideas as well. The troupe should craft the Mystery Cult outline into something unique, using it as a guideline and thinking of secrets and revelations that can be learned in the course of play. Each revelation should change the way that the cult is perceived, and be quite dramatic — and make the Initiate wish to know more. These stories should be linked to the outline of the cult provided in this book, but go beyond it, exploring and defining the role of the cult in the saga, and changing details or even whole sections to better fit what the troupe wishes to do with the cult. Initiation into a mystery is a minor story arc, yet in a well-plotted saga it can link back to the themes and motifs of the main saga arc in surprising ways."
+    },
+    {
+     "caja": "Mystery Cults in the Ars Magica setting",
+     "p": [
+      "Although the existence of Mystery Cults is an official part of the setting of Ars Magica, the schools outlined in The Mysteries Revised Edition mostly exist as hidden traditions within the Order of Hermes. The Mystery Cults depicted in this book are primarily examples, and while they may be referred to in future Ars Magica supplements, storyguides should feel free to omit, alter, or change them as required.",
+      "It is very unlikely that the entire set of Mystery Cults will be mentioned even fleetingly in a single saga. The apparent absence of others does not mean they do not exist; rather, by their very nature Mystery Cults are secretive and hidden from view. They can, therefore, be introduced into a story at any time as required, without upsetting the background of the saga — the organization was always present, but only now have the magi become aware of its existence.",
+      "Storyguides are positively encouraged to change the details of the cults here to suit their own sagas. A Mystery Cult whose details are freely available to read, is, well, not very mysterious! Changing things prevents players who have read deeply in this book from becoming jaded, and allows the sense of awesome secrets and strange enigmas to pervade this part of the saga, as is proper. It also allows troupes free rein to use their own imaginations and creativity to great effect, making the saga an expression of the ideas and desires of the whole group."
+     ]
+    },
+    {
+     "h": "Character Focus"
+    },
+    {
+     "p": "It is, perhaps, normal in a saga for stories to focus on the covenant’s members working together to achieve some shared aim, resolve a conflict, or defeat some threat. Of course some stories focus on individual magi or companions, putting them in the spotlight — typically those that focus upon a Story or Personality Flaw — but even then the story often results in their fellows from the covenant joining the afflicted character, and seeking to find a solution together. At the very least they are usually aware of the problem their sodalis faces."
+    },
+    {
+     "p": "As the saga grows, House loyalties crop up, and parentes attempt to embroil filii in their own machinations. Magi develop long-term projects: creating greater invested devices or talismans, or finding and bonding familiars — quests that take them away from the other magi — but the saga adapts, and players find characters within the saga who join the errant magus, so that all the troupe members remain active. Characters acquire debts of favor: magi who have performed a vital service for a young magus (such as creating an enhanced Longevity Ritual) inevitably call in that favor later."
+    },
+    {
+     "p": "Introducing player characters into the Mystery Cults might seem to shift the balance away from the covenant and troupe play. Certain characters acquire new loyalties outside the covenant, and are oath-bound not to reveal the nature of that secret. Attempts to uncover their secret may be made, including formal challenges to certamen duels, yet still they refuse to divulge their activities. Suspicion can rapidly escalate to paranoia: This should not be pushed into causing a problem for the saga."
+    },
+    {
+     "p": "The involvement of the character in a Mystery Cult requires some stories that focus on the relationship between the Initiate and the cult, and the adventures arising from this. Some of those adventures — the search for a lost temple, or to slay a dragon, or to uncover a Hermetic criminal in clear breach of the Code — can easily involve all of the magi who wish to participate, the character undertaking the Quest inventing a cover story that explains the necessity to his sodales. Some stories, however, especially Initiation ones, require that magi to act alone — although even then he may have recruited a few loyal grogs and companions who are affiliated with the cult at the most basic level, for many cults prize even unGifted members if they know how to fight or possess useful skills."
+    },
+    {
+     "p": "While player knowledge is not character knowledge, some troupes will elect to conceal any knowledge of the Mystery Cult’s secrets from the players of non-Initiates."
+    },
+    {
+     "caja": "How to Deal with Mystery Stories",
+     "p": [
+      "Have the other players play cultinvolved companions and grogs. If you can involve these other characters in a Mystery Cult, it gives you opportunities to have an adventure with everyone playing a part. It is quite normal to play adventures with only one magus, although players must be careful to keep separate player knowledge and character knowledge.",
+      "Troupe play; beta storyguides. A",
+      "Mystery Cult is a good opportunity for another player to do a bit of storyguiding. You can divide responsibilities and even story time, with one group running a Mystery Cult adventure, and another running a different adventure or performing laboratory activities.",
+      "Non-player characters taken on by players. As at Tribunal, you can create powerful story characters that are part of the Mystery Cult, and encourage side-lined players to play them. It heightens the tension of an Initiatory rite when the Initiate is suddenly facing four completely new characters wearing black masks and judging his actions, and its easier (and more fun) for four players to run four NPCs than for the storyguide to do it all.",
+      "Proactive Quests. When the characters go on an adventure, have them think about what their cult would want them to do. Perhaps they can apply their adventure experience retrospectively to Initiation Quests if they do things with significance to the cult; then seek Initiation and favor within the normal stories they engage in. Evangelize. Since cults want members, make Initiating others into the cult an important goal; perhaps even a common Initiatory Quest can be held. If the character can get some or all of the other characters to join, you can run Initiatory rites as a group activity, and all problems vanish; the covenant may become more cohesive than ever. This works particularly well when the covenant members found their own new cult.",
+      "Instructions. Cults that are close to their members might give characters instructions to follow while on adventures, in lieu of a solo Mystery Quest. This gives the Initiate a particular goal that the rest of the party might not know about. It should, however, never include killing another player character: such betrayal rarely makes for good gaming experiences.",
+      "Catch up later. You might tell the player of the Initiated character that the magus went on an adventure for his cult, but leave it aside to play at another time when there are fewer players present. The player gains the Virtues but has no memory of the event until he goes back to play it through.",
+      "Blue-booking. The Mystery stories are handled by exchange of e-mail, Internet chat, phone calls, letters, or stories between the storyguide and the player. It never takes up a session, but events happen, stories unfold, and the plot is advanced through a non-traditional roleplaying medium. The player keeps a book in which he records his character’s off-camera stories — but it doesn’t have to be blue.",
+      "Make it secret. Since the other characters aren’t supposed to know that the character is in a cult, or what goes on at the cult rites, arrange to game privately with the cult member’s player for those bits, and pretend that the character is doing something else in-game. While possibly the most elegant solution, it depends on your time available before the next session, and can result in problems if one story is taking a long time, leaving the other characters playing grogs facing mundane threats as they wait for the mystery character to return so the game as a whole can progress at the same narrative rate.",
+      "Abstract it. Since it is a seasonal activity, you can do cult Initiation like you do other kinds of study. Everyone announces what they’re doing that season, and then you address each character in turn, making the necessary rolls and moving on. Not as much flavor this way, but it gets the job done, although it defeats the purpose of Mystery Cults as a way of driving stories."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-progreso",
+   "n": "Progreso y antagonistas",
+   "pags": "23-24",
+   "pdf": 23,
+   "bloques": [
+    {
+     "h": "Progression in a Mystery Cult"
+    },
+    {
+     "p": "The need to spread attention between the players, and to ensure that an equal number of stories concentrate on each character, is the prime method of determining how quickly magi should progress in a Mystery Cult. In a fast saga, where years pass between stories, it should take a very long period for the magi to achieve a high degree in the Mystery Cult, and by the time they do they should be ready for the awesome power that can be attained. In a slow saga, it may never prove possible to progress far into a mystery, but the figure of three years per Initiation provides a reasonable rule of thumb, whereas in a medium saga seven years could pass between degrees of Initiation. Ultimately, though, progression is measured by stories not years, and the number of stories that is required to attain each Initiation is set by the storyguide and the Initiation Script design."
+    },
+    {
+     "p": "The number of characters in the game also limits progression; a game with only two players will see more rapid advancement than a game with six. As always, the troupe should set the pace to suit their own tastes. Many of the Mystery Virtues do, however, require extensive commitment to lab work and considerable levels of ability in Arts and Magic Theory, or other Abilities, which may also prove decisive in establishing the pace of Initiation."
+    },
+    {
+     "caja": "Mysterious Knowledge",
+     "p": [
+      "A wise old magus known to the magi confides in them a secret. A maga named Flora, who has been brought before the Tribunal on a high crime, is almost certain to be found guilty and Marched tomorrow, so strong is the evidence against her. Yet, through the secret art of Divination, taught in a manner he cannot reveal as part of his Initiation into an ancient Mystery, he has learned that she is beyond all doubt innocent. Because he cannot confess his affiliation with the cult that taught him, and his nonstandard powers will not be counted as evidence, he can do nothing. However divination has provided him with a few seemingly contradictory clues as to the real culprit, who it seems has faked Flora’s casting sigil and used high-level spells to block the Intellego magics of the Quaesitors.",
+      "Can the player magi find enough evidence before dawn to prevent a miscarriage of justice and bring the real offender to light?"
+     ]
+    },
+    {
+     "h": "Player Knowledge"
+    },
+    {
+     "p": "The next question facing the troupe is whether to allow everyone access to The Mysteries or to allow its secrets only to those within a specific Mystery Cult. Both approaches have their advantages."
+    },
+    {
+     "p": "In the first, players can and should buy a copy, so that they may make intelligent design choices when creating their characters, and the major mysteries can act as long-term goals to work toward. Perhaps one player loves the hedonistic scholars who comprise the Philosophers of Rome, and wishes to aim at apotheosis into the Hall of Heroes. Another is excited by the idea of playing a magical archaeologist uncovering lost secrets, and chooses to play a member of the Neo-Mercurians. In such a way all of the troupe participate in deciding which mysteries are involve in the saga, and they may also decide which of the Mystery Cults, if any, become enemies of the covenant, and purchase an appropriate hook at covenant creation."
+    },
+    {
+     "p": "This is the default option; it is hard to restrict player access to books, although some will cheerfully agree not to read certain parts if it could spoil their enjoyment of the game. Everyone at the every least should have access to Chapter 4: Curious Common Magics, which outlines new Virtues and Flaws that, while rooted in the Mystery Cults, are now fairly common across the Order of Hermes. In a troupe-style game, or if you enjoy allowing players to seek the best potential for their characters through informed design, allowing access to this book is probably the best way; however you will need to make small changes to the Mystery Cult outlines, to ensure they remain mysterious."
+    },
+    {
+     "p": "With the second option, the storyguide restricts knowledge to those who are involved in a particular Mystery, perhaps allowing only a small part of the Mystery at a time to be revealed and the ultimate aim of the cult to be hidden from low-degree members. In fact, such members may even be fed false myths and untrue information, with the truth being only slowly revealed. If you play with a single storyguide and he alone tends to buy Ars Magica books, then this may be a fun option, but it can be used even if everyone in the troupe has read this book; simply declare chapters 5 through 14 off-limits, and make changes to frustrate players who succumb to the temptation to peek."
+    },
+    {
+     "h": "Mystery Cults as Antagonists"
+    },
+    {
+     "p": "Those relatively new to Ars Magica games may already be reeling from the wealth of options available to their characters, and may not be ready to embark on the process of Initiation into the Esoteric Mysteries. Most cults prefer to recruit from relatively mature magi, maybe ten to 30 years out of Gauntlet, and some, like the Legion of Mithras, require an exemplary record of service to the Order, or some equivalent degree of proof of worthiness, before they consider a character a potential probationer. (There are, however, also other societies, such as the Children of Hermes and the Volshebnii Mechtateli, who prefer to recruit from the younger magi of the Order.) It is usually wise to allow a player time to familiarize herself with the rules, setting, and Order of Hermes background before encouraging her to design characters who seek Initiation into the Mystery Cults, where the rules and options become even more complex."
+    },
+    {
+     "p": "Troupes that are not yet ready to embark on Initiation into the Mysteries should however consider another option: Mystery Cults as antagonists. Mystery Cults make superb villains, and unmasking the threat of a Mystery Cult that has designs inimical to the Order as a whole, and the player characters’ covenant in particular, can make for a memorable long-term saga arc. Cultists are secretive, have hidden bases to uncover and loot, have plans to disrupt, and have mysterious powers that must be learned and thwarted."
+    }
+   ]
+  }
+ ]
+}

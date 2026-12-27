@@ -1,12 +1,12 @@
 <?php
 /* Europa Mítica · servidor de la web (PHP + MySQL/SQLite).
    Cuentas de usuario (contraseña, perfil, avatar), pertenencia a sagas (máster o jugador) y los datos de cada saga.
-   Cada saga es un conjunto de «documentos» (ruta → JSON): personajes/…, avance/…, vis/…, tesoreria/…, retratos/…, virtudes/…, textos/…, libros/…, armeria/…, cronica/…, alianzas/…, laboratorios/… y saga/estado.
+   Cada saga es un conjunto de «documentos» (ruta → JSON): personajes/…, avance/…, vis/…, tesoreria/…, retratos/…, virtudes/…, textos/…, libros/…, armeria/…, cronica/…, alianzas/…, laboratorios/…, tiradas/…, mesa/…, sesiones/…, asistencia/… y saga/estado.
    Los JSON se guardan y se devuelven tal cual (sin decodificar siempre), para que un objeto vacío {} no se convierta en una lista []. */
 declare(strict_types=1);
 
 const VERSION = '2026-11-27';
-const ESQUEMA = '6';
+const ESQUEMA = '7';
 /* las claves de los tribunales (las mismas que js/app/tribunales.js) */
 const TRIBUNALES = ['hibernia', 'loch-leglean', 'stonehenge', 'normandia', 'rin', 'alpes', 'provenza', 'iberia', 'roma', 'tebas', 'levante', 'transilvania', 'novgorod'];
 /* las sagas que puede llevar como máster una cuenta que no es administradora */
@@ -14,8 +14,20 @@ const MAX_SAGAS = 5;
 const DIAS_SESION = 120;
 const MAX_DOC = 2500000;        // un retrato reducido cabe de sobra
 const MAX_AVATAR = 200000;      // caracteres del avatar (la web lo reduce a 256 px)
-const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas|plantillas|lugares|secretos|concilio|votos)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
+const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas|plantillas|lugares|secretos|concilio|votos|tiradas|mesa|sesiones|asistencia)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
 const JSON_OUT = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION;
+/* permisos de los jugadores por secciones (saga/estado → permisos); lo que falta, como aquí. «fuentes», «ficha» y «alianzas»: solo todo o no */
+const PERMISOS_SERIE = ['biblioteca' => 'todo', 'armeria' => 'todo', 'vis' => 'todo', 'tesoreria' => 'todo', 'cronica' => 'todo',
+    'laboratorios' => 'todo', 'virtudes' => 'suyo', 'fuentes' => 'todo', 'ficha' => 'no', 'alianzas' => 'no'];
+const SECCION_DE = ['libros' => 'biblioteca', 'textos' => 'biblioteca', 'armeria' => 'armeria', 'vis' => 'vis', 'tesoreria' => 'tesoreria',
+    'cronica' => 'cronica', 'laboratorios' => 'laboratorios', 'virtudes' => 'virtudes', 'alianzas' => 'alianzas'];
+const TXT_PERMISO = 'El máster no deja cambiar esta sección.';
+/* cuánto se guarda: copias diarias y de las otras, versiones por ficha, tiradas e imágenes borradas (días) */
+const COPIAS_DIARIAS = 14;
+const COPIAS_OTRAS = 6;
+const MAX_VERSIONES = 25;
+const MAX_TIRADAS = 200;
+const DIAS_PAPELERA = 16;
 
 /* ============================================================== utilidades */
 class Fallo extends Exception {
@@ -136,8 +148,12 @@ function crearTablas(): void {
     $db->exec('CREATE TABLE IF NOT EXISTS recuperaciones (hash VARCHAR(64) NOT NULL PRIMARY KEY, usuario VARCHAR(20) NOT NULL, expira BIGINT NOT NULL)' . $fin);
     $db->exec('CREATE TABLE IF NOT EXISTS ajustes (clave VARCHAR(40) NOT NULL PRIMARY KEY, valor TEXT NOT NULL)' . $fin);
     $db->exec('CREATE TABLE IF NOT EXISTS fallos (clave VARCHAR(80) NOT NULL PRIMARY KEY, n INT NOT NULL, hasta BIGINT NOT NULL)' . $fin);
-    // images deleted in the last two days, so that «Deshacer» can bring them back (the page only has their address, not their bytes)
+    // images deleted in the last DIAS_PAPELERA days, so that «Deshacer» or a restored copy can bring them back (the page only has their address, not their bytes)
     $db->exec('CREATE TABLE IF NOT EXISTS papelera (saga VARCHAR(40) NOT NULL, ruta VARCHAR(150)' . $bin . ' NOT NULL, borrado BIGINT NOT NULL, datos LONGTEXT NOT NULL, PRIMARY KEY (saga, ruta))' . $fin);
+    // copias de la saga e historial de fichas (id: el momento en ms × 1000, creciente)
+    $db->exec('CREATE TABLE IF NOT EXISTS copias (saga VARCHAR(40) NOT NULL, id BIGINT NOT NULL, creada BIGINT NOT NULL, motivo VARCHAR(30) NOT NULL, bytes BIGINT NOT NULL, docs INT NOT NULL, datos LONGTEXT NOT NULL, PRIMARY KEY (saga, id))' . $fin);
+    // (ruta, 140: the longest is personajes/ and 120 more, and the key stays within what an old MySQL takes)
+    $db->exec('CREATE TABLE IF NOT EXISTS historial (saga VARCHAR(40) NOT NULL, ruta VARCHAR(140)' . $bin . ' NOT NULL, id BIGINT NOT NULL, t BIGINT NOT NULL, usuario VARCHAR(20) NOT NULL, autor VARCHAR(20) NULL, datos LONGTEXT NOT NULL, PRIMARY KEY (saga, ruta, id))' . $fin);
     // de la versión con códigos de saga a la de cuentas
     if (!tieneColumna('docs', 'autor')) $db->exec('ALTER TABLE docs ADD COLUMN autor VARCHAR(20) NULL');
     if (!tieneColumna('usuarios', 'admin')) $db->exec('ALTER TABLE usuarios ADD COLUMN admin INT NOT NULL DEFAULT 0');
@@ -514,9 +530,9 @@ function crear(array $u, array $p): array {
 }
 
 function miembros(array $saga): array {
-    $l = consulta('SELECT u.usuario, u.nombre, u.avatar, m.rol FROM miembros m JOIN usuarios u ON u.id = m.usuario WHERE m.saga = ?', [$saga['id']])->fetchAll();
+    $l = consulta('SELECT u.id, u.usuario, u.nombre, u.avatar, m.rol FROM miembros m JOIN usuarios u ON u.id = m.usuario WHERE m.saga = ?', [$saga['id']])->fetchAll();
     usort($l, fn($a, $b) => [$a['rol'] === 'master' ? 0 : 1, mb_strtolower($a['nombre'])] <=> [$b['rol'] === 'master' ? 0 : 1, mb_strtolower($b['nombre'])]);
-    return ['miembros' => array_map(fn($m) => ['usuario' => $m['usuario'], 'nombre' => $m['nombre'], 'avatar' => $m['avatar'] ?: null, 'rol' => $m['rol']], $l)];
+    return ['miembros' => array_map(fn($m) => ['id' => $m['id'], 'usuario' => $m['usuario'], 'nombre' => $m['nombre'], 'avatar' => $m['avatar'] ?: null, 'rol' => $m['rol']], $l)];
 }
 
 function rolValido($r): string {
@@ -671,7 +687,8 @@ function autores(array $saga): array {
 function contenido(array $u): Crudo {
     $trozos = [];
     $st = consulta("SELECT d.saga, s.nombre, d.ruta, d.actualizado, d.datos FROM docs d JOIN sagas s ON s.id = d.saga JOIN miembros m ON m.saga = d.saga AND m.usuario = d.autor
-        WHERE d.autor = ? AND d.ruta NOT LIKE 'retratos/%' AND d.ruta <> 'saga/estado' ORDER BY d.actualizado DESC", [$u['id']]);
+        WHERE d.autor = ? AND d.ruta NOT LIKE 'retratos/%' AND d.ruta <> 'saga/estado'
+        AND d.ruta NOT LIKE 'tiradas/%' AND d.ruta NOT LIKE 'mesa/%' AND d.ruta NOT LIKE 'sesiones/%' AND d.ruta NOT LIKE 'asistencia/%' ORDER BY d.actualizado DESC", [$u['id']]);
     foreach ($st as $f) {
         $trozos[] = '{"saga":' . json_encode($f['saga']) . ',"sagaNombre":' . json_encode($f['nombre'], JSON_OUT) . ',"ruta":' . json_encode($f['ruta'], JSON_OUT)
             . ',"actualizado":' . (int) $f['actualizado'] . ',"datos":' . $f['datos'] . '}';
@@ -852,13 +869,29 @@ function sinSecreto(string $json): string {
     return json_encode($d, JSON_OUT);
 }
 
+/* las tiradas ocultas («oculta») solo las reciben los másteres y quien las hizo. {ruta: true} */
+function tiradasOcultas(string $saga, string $rol, string $uid): array {
+    if ($rol === 'master') return [];
+    $o = [];
+    foreach (consulta("SELECT ruta, autor, datos FROM docs WHERE saga = ? AND ruta >= 'tiradas/' AND ruta < 'tiradas0' AND datos LIKE ?", [$saga, '%"oculta":true%']) as $f)
+        if ($f['autor'] !== $uid && (json_decode((string) $f['datos'])->oculta ?? false) === true) $o[$f['ruta']] = true;
+    return $o;
+}
+/* a session of the calendar reaches the players without its game (par), which is the master's */
+function sinPartida(string $json): string {
+    $d = json_decode($json);
+    if (!($d instanceof stdClass)) return $json;
+    unset($d->par);
+    return json_encode($d, JSON_OUT);
+}
+
 function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): Crudo {
     $rev = $saga['rev'];
     if (!empty($p['rev']) && (string) $p['rev'] === $rev) return new Crudo(json_encode(['rev' => $rev, 'igual' => true]));
     $t = ahora();
     $desde = (int) ($p['desde'] ?? 0);
     $ocultos = ocultosPara($saga['id'], $rol, $uid);
-    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid) + votosOcultos($saga['id'], $rol, $uid) + lugaresOcultos($saga['id'], $rol) + armeriaOculta($saga['id'], $rol, $uid);
+    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid) + votosOcultos($saga['id'], $rol, $uid) + lugaresOcultos($saga['id'], $rol) + armeriaOculta($saga['id'], $rol, $uid) + tiradasOcultas($saga['id'], $rol, $uid);
     $reservadas = estacionesReservadas($saga['id'], $rol, $uid);
     $trozos = [];
     $rutas = null;
@@ -870,7 +903,7 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
         $ts = [];
         if ($solo) {
             $st = consulta('SELECT ruta, ' . SQL_DATOS . ', actualizado FROM docs WHERE saga = ? AND ruta IN (' . implode(',', array_fill(0, count($solo), '?')) . ')', array_merge([$saga['id']], $solo));
-            foreach ($st as $f) if (!deOculto($f['ruta'], $ocultos) && !isset($ocultas[$f['ruta']])) { if (isset($reservadas[$f['ruta']])) $f['datos'] = sinSecreto($f['datos']); $trozos[] = trozoDoc($saga['id'], $f); $ts[$f['ruta']] = (int) $f['actualizado']; }
+            foreach ($st as $f) if (!deOculto($f['ruta'], $ocultos) && !isset($ocultas[$f['ruta']])) { if (isset($reservadas[$f['ruta']])) $f['datos'] = sinSecreto($f['datos']); if ($rol !== 'master' && str_starts_with($f['ruta'], 'sesiones/')) $f['datos'] = sinPartida($f['datos']); $trozos[] = trozoDoc($saga['id'], $f); $ts[$f['ruta']] = (int) $f['actualizado']; }
         }
         return new Crudo('{"docs":{' . implode(',', $trozos) . '},"ts":' . ($ts ? json_encode($ts, JSON_OUT) : '{}') . '}');
     }
@@ -886,6 +919,7 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
         if (deOculto($f['ruta'], $ocultos) || isset($ocultas[$f['ruta']])) continue;
         if (isset($ya[$f['ruta']]) && (int) $ya[$f['ruta']] === (int) $f['actualizado']) continue;
         if (isset($reservadas[$f['ruta']])) $f['datos'] = sinSecreto($f['datos']);
+        if ($rol !== 'master' && str_starts_with($f['ruta'], 'sesiones/')) $f['datos'] = sinPartida($f['datos']);
         $trozos[] = trozoDoc($saga['id'], $f); $ts[$f['ruta']] = (int) $f['actualizado'];
     }
     // (an object that has just become a secret: the page may still hold what its earlier seasons said)
@@ -902,7 +936,10 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
    página lo vuelve a leer, junta los cambios y lo intenta otra vez. Una partida solo la cambian su autor y los másteres con
    permiso, y solo su autor la borra o cambia a quién deja verla; una nota de los jugadores (pnotas/) solo la cambia quien
    la escribió o un máster; un secreto (secretos/) lo guardan los másteres, y el jugador al que va solo puede rellenarlo; las
-   reuniones del concilio (concilio/) las convocan los másteres, y un jugador vota (votos/) solo por los miembros que lleva */
+   reuniones del concilio (concilio/) las convocan los másteres, y un jugador vota (votos/) solo por los miembros que lleva. Las
+   tiradas no se cambian y solo el máster las borra; el combate de la mesa y las sesiones son del máster; cada uno escribe su
+   asistencia. En las secciones de PERMISOS_SERIE manda además lo que haya puesto el máster (permisoSeccion).
+   Antes del primer cambio del día se copia la saga (copiaDiaria), y de cada ficha se guarda cómo estaba (apunta) */
 function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
     if (!is_array($ops) || !$ops) throw new Fallo('peticion', 'No hay nada que guardar.');
     if (count($ops) > 3000) throw new Fallo('peticion', 'Demasiados cambios a la vez.');
@@ -911,9 +948,17 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
         if (!preg_match(RUTA_OK, $ruta)) throw new Fallo('ruta', 'Ruta no permitida: ' . $ruta);
         if (($op->op ?? '') !== 'delete' && !(($op->datos ?? null) instanceof stdClass)) throw new Fallo('peticion', 'Datos no válidos en ' . $ruta);
     }
+    copiaDiaria($saga['id']);
     $t = ahora();
     return transaccion(function () use ($saga, $u, $ops, $t, $rol) {
         bloquear($saga['id']);
+        // (looked at before changing anything: what the players may, and whether a season of one of theirs comes in this request)
+        $permisos = $estacion = null;
+        if ($rol !== 'master') {
+            $permisos = permisosDe(estadoSaga($saga['id']));
+            $estacion = conEstacion($saga['id'], $u['id'], $ops);
+        }
+        $tirada = false;
         $saltadas = [];
         $usadas = null;
         $escritas = [];
@@ -934,6 +979,8 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
                 if ((int) ($ver === false ? 0 : $ver) !== (int) $op->si) throw new Fallo('conflicto', 'Otra persona acaba de cambiar esto.');
             }
             if ($rol !== 'master') permisoJugador($saga['id'], $u['id'], $ruta, (string) $que, $op);
+            $seccion = SECCION_DE[(string) strstr($ruta, '/', true)] ?? null;
+            if ($rol !== 'master' && $seccion !== null && !$estacion) permisoSeccion($saga['id'], $u['id'], $seccion, $permisos[$seccion], $ruta, (string) $que, $op);
             if (str_starts_with($ruta, 'partidas/')) {
                 if ($rol !== 'master') throw new Fallo('permiso', 'Solo los másteres preparan partidas.');
                 $fila = consulta('SELECT autor, datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetch();
@@ -965,14 +1012,42 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
             } elseif (str_starts_with($ruta, 'pnotas/') && $rol !== 'master') {
                 $autor = consulta('SELECT autor FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
                 if ($autor !== false && $autor !== $u['id']) throw new Fallo('permiso', 'Solo puedes cambiar tus notas.');
+            } elseif (str_starts_with($ruta, 'tiradas/')) {
+                // nobody changes a roll; who made it and when is put here
+                if ($que === 'delete') {
+                    if ($rol !== 'master') throw new Fallo('permiso', 'Solo el máster borra tiradas.');
+                } else {
+                    if (consulta('SELECT 1 FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn() !== false) throw new Fallo('permiso', 'Las tiradas no se cambian.');
+                    $op->datos->uid = $u['id']; $op->datos->quien = (string) $u['nombre']; $op->datos->t = $t;
+                    $tirada = true;
+                }
+            } elseif (str_starts_with($ruta, 'mesa/') && $rol !== 'master') {
+                // (mesa/pj-{id}: what its player declares in the combat)
+                if (!str_starts_with($ruta, 'mesa/pj-') || !esPropio($saga['id'], $u['id'], substr($ruta, 8))) throw new Fallo('permiso', 'Eso de la mesa solo lo cambia el máster.');
+                if ($que !== 'delete') $op->datos->pj = substr($ruta, 8);
+            } elseif (str_starts_with($ruta, 'sesiones/') && $rol !== 'master') {
+                throw new Fallo('permiso', 'Solo los másteres ponen las partidas en el calendario.');
+            } elseif (str_starts_with($ruta, 'asistencia/')) {
+                // asistencia/{sesión}--{cuenta}: each one says whether they come (and a master may note it for them)
+                if (!preg_match('#^asistencia/.+--([A-Za-z0-9_.\-]+)$#', $ruta, $m)) throw new Fallo('ruta', 'Esa asistencia no es válida.');
+                if ($rol !== 'master' && $m[1] !== $u['id']) throw new Fallo('permiso', 'Solo dices tu asistencia.');
+                if ($que !== 'delete') {
+                    $de = usuarioPorId($m[1]);
+                    if (!$de || ($de['id'] !== $u['id'] && !rolEn($saga['id'], $de['id']))) throw new Fallo('usuario', 'Esa cuenta no está en la saga.');
+                    $op->datos->quien = (string) $de['nombre'];
+                }
             }
             $img = str_starts_with($ruta, 'retratos/');
             if ($que === 'delete') {
-                // an image goes to the bin for two days (to bring it back with «Deshacer»)
+                // an image goes to the bin for a while (to bring it back with «Deshacer» or with a copy of the saga)
                 if ($img) {
-                    consulta('DELETE FROM papelera WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta]);
-                    consulta('INSERT INTO papelera (saga, ruta, borrado, datos) SELECT saga, ruta, ?, datos FROM docs WHERE saga = ? AND ruta = ?', [$t, $saga['id'], $ruta]);
-                    if (random_int(1, 20) === 1) consulta('DELETE FROM papelera WHERE borrado < ?', [$t - 2 * 86400 * 1000]);
+                    aPapelera($saga['id'], $ruta, $t);
+                    if (random_int(1, 20) === 1) consulta('DELETE FROM papelera WHERE borrado < ?', [$t - DIAS_PAPELERA * 86400 * 1000]);
+                }
+                // (and a sheet or one of its seasons, to the history: a sheet that is brought back brings its seasons)
+                if (str_starts_with($ruta, 'personajes/') || str_starts_with($ruta, 'avance/')) {
+                    $antes = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
+                    if ($antes !== false) apunta($saga['id'], $ruta, (string) $antes, $u['id'], $t, true);
                 }
                 consulta('DELETE FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta]);
                 continue;
@@ -999,8 +1074,23 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
             if ($ruta === 'saga/estado' && $rol !== 'master') $datos = estadoIntacto($saga['id'], votoIntacto($saga['id'], $datos));
             if ($rol !== 'master' && str_starts_with($ruta, 'personajes/')) $datos = cifrasIntactas($saga['id'], $ruta, fichaCerradaIntacta($saga['id'], $ruta, $datos));
             if (str_starts_with($ruta, 'avance/')) libroLibre($saga['id'], $ruta, $datos);
-            guardarDoc($saga['id'], $ruta, json_encode($datos, JSON_OUT), $t, $u['id']);
+            $json = json_encode($datos, JSON_OUT);
+            if (str_starts_with($ruta, 'personajes/')) {
+                $antes = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
+                if ($antes !== false && $antes !== $json) apunta($saga['id'], $ruta, (string) $antes, $u['id'], $t);
+                // (an earlier version written again may name a portrait that went to the bin)
+                recuperaImagenes($saga['id'], imagenesDe($json), $t);
+            }
+            // (a deleted sheet that a master brings back is still its player's)
+            $de = $u['id'];
+            if ($rol === 'master' && str_starts_with($ruta, 'personajes/') && $antes === false) $de = autorBorrada($saga['id'], $ruta) ?? $de;
+            guardarDoc($saga['id'], $ruta, $json, $t, $de);
             $escritas[$ruta] = true;
+        }
+        // (only the last MAX_TIRADAS rolls are kept)
+        if ($tirada) {
+            $rutas = consulta("SELECT ruta FROM docs WHERE saga = ? AND ruta >= 'tiradas/' AND ruta < 'tiradas0' ORDER BY actualizado DESC, ruta DESC", [$saga['id']])->fetchAll(PDO::FETCH_COLUMN);
+            foreach (array_slice($rutas, MAX_TIRADAS) as $r) consulta('DELETE FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $r]);
         }
         return ['ok' => true, 'rev' => subirRev($saga['id']), 't' => $t, 'saltadas' => $saltadas];
     });
@@ -1046,14 +1136,103 @@ function permisoJugador(string $saga, string $uid, string $ruta, string $que, st
         if (!avanceAjenoIgual($a, $nuevo)) throw new Fallo('permiso', 'Solo puedes pasar las estaciones de tus personajes.');
     }
 }
-/* un jugador no cambia la estación de la saga ni su aura ni cuál es su alianza principal (saga/estado): quedan como estaban */
-function estadoIntacto(string $saga, stdClass $datos): stdClass {
+/* ---------- permisos de los jugadores por secciones (el máster los pone en saga/estado → permisos) */
+function estadoSaga(string $saga): stdClass {
     $e = json_decode((string) consulta("SELECT datos FROM docs WHERE saga = ? AND ruta = 'saga/estado'", [$saga])->fetchColumn());
-    foreach (['anio', 'est', 'aura', 'extrasEstudio', 'alianza', 'tribunal', 'principal', 'archivoDe'] as $k) {
-        if ($e instanceof stdClass && property_exists($e, $k)) $datos->$k = $e->$k;
-        else unset($datos->$k);
+    return $e instanceof stdClass ? $e : new stdClass();
+}
+function permisosDe(stdClass $estado): array {
+    $o = PERMISOS_SERIE;
+    foreach ($o as $sec => $serie) {
+        $n = $estado->permisos->$sec ?? null;
+        if ($n === 'todo' || $n === 'no' || ($n === 'suyo' && !in_array($sec, ['fuentes', 'ficha', 'alianzas'], true))) $o[$sec] = $n;
     }
-    return $datos;
+    return $o;
+}
+/* whether a character is this account's to run: its own, or a reserve grog */
+function esPropio(string $saga, string $uid, string $pj): bool {
+    $f = personajeDe($saga, $pj);
+    return $f && ($f['autor'] === $uid || esReservaDoc($f['datos']));
+}
+/* whether the request writes (or deletes) a season of one of their characters: what goes with it is what that season does
+   (the vis it spends, the book it finishes, the laboratory it sets up…), and is saved whatever the sections say */
+function conEstacion(string $saga, string $uid, array $ops): bool {
+    foreach ($ops as $op) {
+        $ruta = (string) $op->ruta;
+        if (!str_starts_with($ruta, 'avance/') || ($i = strrpos($ruta, '--')) === false || !esPropio($saga, $uid, substr($ruta, 7, $i - 7))) continue;
+        if (($op->op ?? 'set') !== 'delete' || consulta('SELECT 1 FROM docs WHERE saga = ? AND ruta = ?', [$saga, $ruta])->fetchColumn() !== false) return true;
+    }
+    return false;
+}
+/* whether a document is of one of their characters: by its pj, mago, personaje or dueno, or by the season it came out of
+   (auto, est and the ids esc-, obj-, ca-, av-, cop-{personaje}--{año}-{estación}: js/app/saga/actividades.js) */
+function deLosSuyos(string $saga, string $uid, string $ruta, $d): bool {
+    if (!($d instanceof stdClass)) return false;
+    $ids = [$d->pj ?? null, $d->mago ?? null, $d->personaje ?? null, $d->dueno ?? null, $d->avance->pj ?? null];
+    if (($d->dueno ?? '') === '') $ids[] = $d->previo ?? null;   // (a laboratory they have just left)
+    $estacion = '(.+)---?\d+-[1-4]';
+    foreach ([['#^(?:estudio|extrae|obj|ca|libro|montalab)-' . $estacion . '$#', $d->auto ?? null], ['#^' . $estacion . '$#', $d->est ?? null],
+        ['#^(?:esc|obj|ca|av|cop)-' . $estacion . '(?:-\d+)?$#', substr($ruta, strpos($ruta, '/') + 1)]] as [$re, $v])
+        if (is_string($v) && preg_match($re, $v, $m)) $ids[] = $m[1];
+    foreach (array_unique(array_filter($ids, fn($x) => is_string($x) && $x !== '')) as $pj) if (esPropio($saga, $uid, $pj)) return true;
+    return false;
+}
+/* the names of their characters: the armoury notes by name who carries each thing (donde) */
+function nombresDe(string $saga, string $uid): array {
+    $o = [];
+    foreach (consulta("SELECT datos FROM docs WHERE saga = ? AND autor = ? AND ruta LIKE 'personajes/%'", [$saga, $uid]) as $f) {
+        $n = trim((string) (json_decode((string) $f['datos'])->nombre ?? ''));
+        if ($n !== '') $o[] = $n;
+    }
+    return $o;
+}
+/* a player in a section: «todo», anything; «suyo», creating, and changing or deleting what they created or is of their characters;
+   «no», only what is of their characters. (The season in the same request is looked at before: conEstacion) */
+function permisoSeccion(string $saga, string $uid, string $seccion, string $nivel, string $ruta, string $que, stdClass $op): void {
+    if ($nivel === 'todo') return;
+    $f = consulta('SELECT autor, datos FROM docs WHERE saga = ? AND ruta = ?', [$saga, $ruta])->fetch();
+    $enlaza = $seccion !== 'alianzas';   // (a covenant belongs to no character)
+    if (!$f) {
+        if ($que === 'delete' || $nivel === 'suyo' || ($enlaza && deLosSuyos($saga, $uid, $ruta, $op->datos ?? null))) return;
+        throw new Fallo('permiso', TXT_PERMISO);
+    }
+    if ($nivel === 'suyo' && $f['autor'] === $uid) return;
+    $antes = json_decode((string) $f['datos']);
+    if ($enlaza && deLosSuyos($saga, $uid, $ruta, $antes)) return;
+    if ($que !== 'delete' && $antes instanceof stdClass) {
+        // a free laboratory, taken for one of theirs
+        if ($seccion === 'laboratorios' && ($antes->dueno ?? '') === '' && is_string($op->datos->dueno ?? null) && esPropio($saga, $uid, $op->datos->dueno)) return;
+    }
+    if ($seccion === 'armeria' && $antes instanceof stdClass) {
+        // what one of theirs carries, and taking from the armoury (only «donde» changes) what theirs will carry
+        $suyos = nombresDe($saga, $uid);
+        $donde = trim((string) ($antes->donde ?? ''));
+        if (in_array($donde, $suyos, true)) return;
+        if ($que === 'update' && !array_diff(array_keys((array) $op->datos), ['donde', 'actualizado', 'por'])
+            && ($donde === '' || preg_match('/^en la armer/iu', $donde)) && in_array($op->datos->donde ?? null, $suyos, true)) return;
+    }
+    throw new Fallo('permiso', TXT_PERMISO);
+}
+/* de saga/estado un jugador no cambia nada: queda como estaba, salvo la ficha de la alianza (si «ficha» es «todo») o las fuentes de vis
+   (si «fuentes» es «todo»: alianza.js, anadeFuentesVis). Los permisos, nunca */
+function estadoIntacto(string $saga, stdClass $datos): stdClass {
+    $e = estadoSaga($saga);
+    $p = permisosDe($e);
+    $ficha = $datos->ficha ?? null;
+    $nuevas = $ficha instanceof stdClass && is_array($ficha->fin->visf ?? null) ? $ficha->fin->visf : [];
+    $habia = is_array($e->ficha->fin->visf ?? null) ? $e->ficha->fin->visf : [];
+    if ($p['ficha'] === 'todo' && $ficha instanceof stdClass) $e->ficha = $ficha;
+    elseif ($ficha instanceof stdClass && is_array($ficha->fin->visf ?? null) && json_encode($nuevas) !== json_encode($habia)) {
+        if ($p['fuentes'] !== 'todo') { if (count($nuevas) > count($habia)) throw new Fallo('permiso', TXT_PERMISO); }
+        // (with no sheet saved yet, the one the page shows is saved, with its new sources)
+        elseif (!(($e->ficha ?? null) instanceof stdClass)) $e->ficha = $ficha;
+        else {
+            if (!(($e->ficha->fin ?? null) instanceof stdClass)) $e->ficha->fin = new stdClass();
+            $e->ficha->fin->visf = $nuevas;
+        }
+    }
+    foreach (['actualizado', 'por'] as $k) if (property_exists($datos, $k)) $e->$k = $datos->$k;
+    return $e;
 }
 /* la ficha base cerrada (cerrada distinto de false) solo la reabre el máster: un jugador no pasa «cerrada» a false ni «publicado» a false */
 function fichaCerradaIntacta(string $saga, string $ruta, stdClass $datos): stdClass {
@@ -1112,7 +1291,9 @@ function mios(array $saga, string $rol, string $uid): array {
     $ids = [];
     foreach (consulta("SELECT ruta, autor FROM docs WHERE saga = ? AND ruta LIKE 'personajes/%'", [$saga['id']]) as $f)
         if ($rol === 'master' || $f['autor'] === $uid) $ids[] = substr($f['ruta'], 11);
-    return ['mios' => $ids, 'grogs' => $rol === 'master' ? [] : grogsPorElegir($saga['id'])];
+    // (what this account has made in the sections with permissions: «Solo lo suyo»)
+    $suyo = $rol === 'master' ? [] : array_values(array_filter(consulta('SELECT ruta FROM docs WHERE saga = ? AND autor = ?', [$saga['id'], $uid])->fetchAll(PDO::FETCH_COLUMN), fn($r) => isset(SECCION_DE[(string) strstr($r, '/', true)])));
+    return ['mios' => $ids, 'suyo' => $suyo, 'grogs' => $rol === 'master' ? [] : grogsPorElegir($saga['id'])];
 }
 
 /* lo que decide quién vota en el concilio (votoPermitido: de cada miembro, su cuenta, censura, expulsión y estado) solo lo cambia un
@@ -1177,7 +1358,7 @@ function imagenesSueltas(array $saga, array $p): array {
         $sueltas = transaccion(function () use ($saga, $sueltas) {
             bloquear($saga['id']);
             $hechas = [];
-            foreach ($sueltas as $r) if (!imagenUsada($saga['id'], $r)) { consulta('DELETE FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $r]); $hechas[] = $r; }
+            foreach ($sueltas as $r) if (!imagenUsada($saga['id'], $r)) { aPapelera($saga['id'], $r, ahora()); consulta('DELETE FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $r]); $hechas[] = $r; }
             subirRev($saga['id']);
             return $hechas;
         });
@@ -1207,7 +1388,7 @@ function resumenSaga(array $saga): array {
 /* elimina la saga para siempre: sus documentos, su archivo y sus miembros. Solo la pide un máster (o un administrador) */
 function eliminarSaga(array $saga): array {
     transaccion(function () use ($saga) {
-        foreach (['docs', 'archivos', 'miembros', 'papelera'] as $t) consulta("DELETE FROM $t WHERE saga = ?", [$saga['id']]);
+        foreach (['docs', 'archivos', 'miembros', 'papelera', 'copias', 'historial'] as $t) consulta("DELETE FROM $t WHERE saga = ?", [$saga['id']]);
         consulta('DELETE FROM sagas WHERE id = ?', [$saga['id']]);
     });
     return ['ok' => true];
@@ -1217,9 +1398,13 @@ function eliminarSaga(array $saga): array {
 function exportar(array $saga): Crudo {
     $trozos = [];
     foreach (consulta('SELECT ruta, datos FROM docs WHERE saga = ?', [$saga['id']]) as $f) $trozos[] = json_encode($f['ruta'], JSON_OUT) . ':' . $f['datos'];
+    return archivoSaga($saga, ahora(), $trozos);
+}
+/* el archivo de «exportar» y «bajarCopia»; trozos: «"ruta":datos» */
+function archivoSaga(array $saga, int $fecha, array $trozos): Crudo {
     $info = ['nombre' => $saga['nombre'], 'alianza' => $saga['alianza'], 'anio' => (int) $saga['anio'], 'est' => (int) $saga['est'], 'aura' => (int) $saga['aura']];
     $arc = consulta('SELECT datos FROM archivos WHERE saga = ?', [$saga['id']])->fetchColumn();
-    return new Crudo('{"formato":"europa-mitica/1","saga":' . json_encode($info, JSON_OUT) . ',"fecha":' . ahora() . ',"docs":{' . implode(',', $trozos) . '}'
+    return new Crudo('{"formato":"europa-mitica/1","saga":' . json_encode($info, JSON_OUT) . ',"fecha":' . $fecha . ',"docs":{' . implode(',', $trozos) . '}'
         . (is_string($arc) && $arc !== '' ? ',"archivo":' . $arc : '') . '}');
 }
 
@@ -1235,6 +1420,10 @@ function importar(array $saga, array $u, array $p): array {
         bloquear($saga['id']);
         $autores = [];
         if (!empty($p['reemplazar'])) {
+            // (first a copy of what there is, and its pictures to the bin, so that it can all be brought back)
+            if (consulta('SELECT 1 FROM docs WHERE saga = ? LIMIT 1', [$saga['id']])->fetchColumn() !== false) copiar($saga['id'], 'antes de importar');
+            foreach (consulta("SELECT ruta FROM docs WHERE saga = ? AND ruta LIKE 'retratos/%'", [$saga['id']])->fetchAll(PDO::FETCH_COLUMN) as $img)
+                if (!isset($docs->$img)) aPapelera($saga['id'], $img, ahora());
             foreach (consulta('SELECT ruta, autor FROM docs WHERE saga = ?', [$saga['id']]) as $f) $autores[$f['ruta']] = $f['autor'];
             consulta('DELETE FROM docs WHERE saga = ?', [$saga['id']]);
         }
@@ -1246,13 +1435,194 @@ function importar(array $saga, array $u, array $p): array {
             if (is_string($antes) && preg_match_all('#retratos/[a-z0-9]{8,40}#', $antes, $m)) foreach ($m[0] as $x) $viejas[$x] = true;
         }
         foreach ($docs as $ruta => $d) { guardarDoc($saga['id'], (string) $ruta, json_encode($d, JSON_OUT), $t, $autores[(string) $ruta] ?? null); $n++; }
-        foreach (array_keys($viejas) as $img) if (!isset($docs->$img) && !imagenUsada($saga['id'], $img)) consulta('DELETE FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $img]);
+        foreach (array_keys($viejas) as $img) if (!isset($docs->$img) && !imagenUsada($saga['id'], $img)) { aPapelera($saga['id'], $img, $t); consulta('DELETE FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $img]); }
         if (!empty($p['archivo'])) {
             consulta('REPLACE INTO archivos (saga, datos) VALUES (?, ?)', [$saga['id'], json_encode($p['archivo'], JSON_OUT)]);
             consulta('UPDATE sagas SET archivo_rev = ? WHERE id = ?', [(string) ahora(), $saga['id']]);
         }
         return ['ok' => true, 'n' => $n, 'rev' => subirRev($saga['id'])];
     });
+}
+
+/* ============================================================== imágenes borradas */
+function aPapelera(string $saga, string $ruta, int $t): void {
+    if (consulta('SELECT 1 FROM docs WHERE saga = ? AND ruta = ?', [$saga, $ruta])->fetchColumn() === false) return;
+    consulta('DELETE FROM papelera WHERE saga = ? AND ruta = ?', [$saga, $ruta]);
+    consulta('INSERT INTO papelera (saga, ruta, borrado, datos) SELECT saga, ruta, ?, datos FROM docs WHERE saga = ? AND ruta = ?', [$t, $saga, $ruta]);
+}
+/* las imágenes (retratos/{id}) que nombra un documento */
+function imagenesDe(string $json): array {
+    preg_match_all('#retratos\\\\?/([A-Za-z0-9_\-]{1,60})#', $json, $m);
+    return array_values(array_unique(array_map(fn($id) => 'retratos/' . $id, $m[1])));
+}
+/* de la papelera a la saga, las que falten */
+function recuperaImagenes(string $saga, array $rutas, int $t): void {
+    foreach ($rutas as $r) {
+        if (consulta('SELECT 1 FROM docs WHERE saga = ? AND ruta = ?', [$saga, $r])->fetchColumn() !== false) continue;
+        $d = consulta('SELECT datos FROM papelera WHERE saga = ? AND ruta = ?', [$saga, $r])->fetchColumn();
+        if ($d === false) continue;
+        guardarDoc($saga, $r, (string) $d, $t);
+        consulta('DELETE FROM papelera WHERE saga = ? AND ruta = ?', [$saga, $r]);
+    }
+}
+
+/* ============================================================== copias de la saga
+   Todos sus documentos con su autor, menos las imágenes (van a la papelera al borrarse), las tiradas y la mesa; comprimidos si hay
+   zlib (en base64; sin comprimir empiezan por «{»). Se hace una sola al día, antes del primer cambio, y a mano o antes de
+   restaurar o de importar reemplazando */
+function copiar(string $saga, string $motivo): int {
+    $docs = $autores = [];
+    foreach (consulta("SELECT ruta, autor, datos FROM docs WHERE saga = ? AND ruta NOT LIKE 'retratos/%' AND ruta NOT LIKE 'tiradas/%' AND ruta NOT LIKE 'mesa/%'", [$saga]) as $f) {
+        $k = json_encode($f['ruta'], JSON_OUT);
+        $docs[] = $k . ':' . $f['datos'];
+        $autores[] = $k . ':' . json_encode($f['autor']);
+    }
+    $datos = '{"docs":{' . implode(',', $docs) . '},"autores":{' . implode(',', $autores) . '}}';
+    if (function_exists('gzencode')) $datos = base64_encode((string) gzencode($datos, 6));
+    $creada = ahora();
+    $id = max($creada * 1000, (int) consulta('SELECT MAX(id) FROM copias WHERE saga = ?', [$saga])->fetchColumn() + 1);
+    consulta('INSERT INTO copias (saga, id, creada, motivo, bytes, docs, datos) VALUES (?, ?, ?, ?, ?, ?, ?)', [$saga, $id, $creada, $motivo, strlen($datos), count($docs), $datos]);
+    // the old ones go: the daily ones on one side and the rest on the other
+    foreach (["motivo = 'diaria'" => COPIAS_DIARIAS, "motivo <> 'diaria'" => COPIAS_OTRAS] as $cual => $n)
+        foreach (array_slice(consulta("SELECT id FROM copias WHERE saga = ? AND $cual ORDER BY id DESC", [$saga])->fetchAll(PDO::FETCH_COLUMN), $n) as $viejo)
+            consulta('DELETE FROM copias WHERE saga = ? AND id = ?', [$saga, $viejo]);
+    return $id;
+}
+/* la primera escritura de cada día (hora del servidor) copia la saga antes de cambiarla. Si no se puede, se guarda igual (y no se
+   vuelve a intentar en una hora, para no frenar cada escritura) */
+function copiaDiaria(string $saga): void {
+    try {
+        $hay = fn() => consulta("SELECT 1 FROM copias WHERE saga = ? AND id >= ? AND motivo = 'diaria' LIMIT 1", [$saga, strtotime('today') * 1000000])->fetchColumn() !== false;
+        if ($hay()) return;
+        $k = 'cf:' . substr(sha1($saga), 0, 30);
+        if ((int) ajuste($k) > ahora() - 3600000) return;
+        try {
+            transaccion(function () use ($saga, $hay) { bloquear($saga); if (!$hay()) copiar($saga, 'diaria'); });
+        } catch (Throwable $e) {
+            ponerAjuste($k, (string) ahora());
+            throw $e;
+        }
+    } catch (Throwable $e) {
+        error_log('Europa Mítica: no se pudo hacer la copia diaria de ' . $saga . ': ' . $e);
+    }
+}
+function listarCopias(array $saga): array {
+    $l = consulta('SELECT id, creada, motivo, bytes, docs FROM copias WHERE saga = ? ORDER BY id DESC', [$saga['id']])->fetchAll();
+    return ['copias' => array_map(fn($c) => ['id' => (int) $c['id'], 'creada' => (int) $c['creada'], 'motivo' => $c['motivo'], 'bytes' => (int) $c['bytes'], 'docs' => (int) $c['docs']], $l)];
+}
+function crearCopia(array $saga): array {
+    return ['ok' => true, 'id' => transaccion(function () use ($saga) { bloquear($saga['id']); return copiar($saga['id'], 'mano'); })];
+}
+/* [cuándo se hizo, {docs, autores}] */
+function leerCopia(string $saga, $id): array {
+    $f = consulta('SELECT creada, datos FROM copias WHERE saga = ? AND id = ?', [$saga, (int) $id])->fetch();
+    if (!$f) throw new Fallo('no_encontrado', 'Esa copia ya no está.');
+    $d = (string) $f['datos'];
+    if ($d !== '' && $d[0] !== '{') {
+        if (!function_exists('gzdecode')) throw new Fallo('config', 'La copia está comprimida y a este PHP le falta zlib.');
+        $d = (string) gzdecode((string) base64_decode($d));
+    }
+    $c = json_decode($d);
+    if (!($c instanceof stdClass) || !(($c->docs ?? null) instanceof stdClass)) throw new Fallo('interno', 'La copia está estropeada.');
+    return [(int) $f['creada'], $c];
+}
+/* la saga vuelve a como estaba en la copia (antes se copia como está): documentos y autores, y las imágenes que nombren y falten.
+   Las imágenes, las tiradas y la mesa de ahora no se tocan */
+function restaurarCopia(array $saga, array $p): array {
+    return transaccion(function () use ($saga, $p) {
+        bloquear($saga['id']);
+        [, $c] = leerCopia($saga['id'], $p['id'] ?? 0);
+        copiar($saga['id'], 'antes de restaurar');
+        $t = ahora(); $n = 0; $imagenes = [];
+        consulta("DELETE FROM docs WHERE saga = ? AND ruta NOT LIKE 'retratos/%' AND ruta NOT LIKE 'tiradas/%' AND ruta NOT LIKE 'mesa/%'", [$saga['id']]);
+        foreach ($c->docs as $ruta => $d) {
+            $json = json_encode($d, JSON_OUT);
+            guardarDoc($saga['id'], (string) $ruta, $json, $t, $c->autores->$ruta ?? null);
+            foreach (imagenesDe($json) as $img) $imagenes[$img] = true;
+            $n++;
+        }
+        recuperaImagenes($saga['id'], array_keys($imagenes), $t);
+        return ['ok' => true, 'n' => $n, 'rev' => subirRev($saga['id'])];
+    });
+}
+/* la copia como archivo, igual que «exportar», con las imágenes que aún estén (en la saga o en la papelera) */
+function bajarCopia(array $saga, array $p): Crudo {
+    [$creada, $c] = leerCopia($saga['id'], $p['id'] ?? 0);
+    $trozos = $imagenes = [];
+    foreach ($c->docs as $ruta => $d) {
+        $json = json_encode($d, JSON_OUT);
+        $trozos[] = json_encode((string) $ruta, JSON_OUT) . ':' . $json;
+        foreach (imagenesDe($json) as $img) $imagenes[$img] = true;
+    }
+    foreach (array_keys($imagenes) as $img) {
+        $d = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $img])->fetchColumn();
+        if ($d === false) $d = consulta('SELECT datos FROM papelera WHERE saga = ? AND ruta = ?', [$saga['id'], $img])->fetchColumn();
+        if ($d !== false) $trozos[] = json_encode($img, JSON_OUT) . ':' . $d;
+    }
+    return archivoSaga($saga, $creada, $trozos);
+}
+
+/* ============================================================== historial de las fichas */
+/* guarda cómo estaba una ficha antes de cambiarla: los guardados seguidos de una cuenta cuentan como uno (se apunta otra vez si
+   el último apunte es de otra o de hace más de 10 minutos); al borrarla ($siempre), se apunta */
+function apunta(string $saga, string $ruta, string $antes, string $uid, int $t, bool $siempre = false): void {
+    $u = consulta('SELECT id, t, usuario FROM historial WHERE saga = ? AND ruta = ? ORDER BY id DESC LIMIT 1', [$saga, $ruta])->fetch();
+    if (!$siempre && $u && $u['usuario'] === $uid && $t - (int) $u['t'] <= 600000) return;
+    $de = consulta('SELECT autor FROM docs WHERE saga = ? AND ruta = ?', [$saga, $ruta])->fetchColumn();
+    consulta('INSERT INTO historial (saga, ruta, id, t, usuario, autor, datos) VALUES (?, ?, ?, ?, ?, ?, ?)', [$saga, $ruta, max($t * 1000, $u ? (int) $u['id'] + 1 : 0), $t, $uid, $de === false ? null : $de, $antes]);
+    foreach (array_slice(consulta('SELECT id FROM historial WHERE saga = ? AND ruta = ? ORDER BY id DESC', [$saga, $ruta])->fetchAll(PDO::FETCH_COLUMN), MAX_VERSIONES) as $viejo)
+        consulta('DELETE FROM historial WHERE saga = ? AND ruta = ? AND id = ?', [$saga, $ruta, $viejo]);
+}
+/* de quién era una ficha borrada (si sigue en la saga) */
+function autorBorrada(string $saga, string $ruta): ?string {
+    $a = consulta('SELECT autor FROM historial WHERE saga = ? AND ruta = ? ORDER BY id DESC LIMIT 1', [$saga, $ruta])->fetchColumn();
+    return is_string($a) && $a !== '' && rolEn($saga, $a) ? $a : null;
+}
+/* el de una ficha lo ven los másteres y su jugador */
+function veHistorial(array $saga, string $rol, string $uid, string $ruta): void {
+    if (!str_starts_with($ruta, 'personajes/') || !preg_match(RUTA_OK, $ruta)) throw new Fallo('ruta', 'Solo las fichas tienen historial.');
+    if ($rol === 'master') return;
+    $f = personajeDe($saga['id'], substr($ruta, 11));
+    if (!$f || $f['autor'] !== $uid || porElegir($f['datos'])) throw new Fallo('permiso', 'El historial de esa ficha solo lo ven su jugador y el máster.');
+}
+/* {ruta}: sus versiones, de la más nueva a la más vieja; sin ruta (máster), las fichas borradas con su última versión */
+function verHistorial(array $saga, string $rol, string $uid, array $p): array {
+    $sql = 'SELECT h.id, h.t, h.datos, u.nombre AS quien FROM historial h LEFT JOIN usuarios u ON u.id = h.usuario WHERE h.saga = ? AND h.ruta = ?';
+    $ruta = (string) ($p['ruta'] ?? '');
+    if ($ruta !== '') {
+        veHistorial($saga, $rol, $uid, $ruta);
+        $l = consulta($sql . ' ORDER BY h.id DESC', [$saga['id'], $ruta])->fetchAll();
+        return ['versiones' => array_map(fn($v) => ['id' => (int) $v['id'], 't' => (int) $v['t'], 'quien' => (string) $v['quien'], 'bytes' => strlen($v['datos'])], $l)];
+    }
+    if ($rol !== 'master') throw new Fallo('permiso', 'Solo el máster ve las fichas borradas.');
+    $o = [];
+    $ult = consulta("SELECT ruta, MAX(id) AS id FROM historial WHERE saga = ? AND ruta LIKE 'personajes/%' AND ruta NOT IN (SELECT ruta FROM docs WHERE saga = ?) GROUP BY ruta ORDER BY MAX(id) DESC", [$saga['id'], $saga['id']])->fetchAll();
+    foreach ($ult as $b) {
+        $v = consulta($sql . ' AND h.id = ?', [$saga['id'], $b['ruta'], $b['id']])->fetch();
+        $o[] = ['ruta' => $b['ruta'], 'nombre' => (string) (json_decode((string) $v['datos'])->nombre ?? ''), 't' => (int) $v['t'], 'quien' => (string) $v['quien'], 'id' => (int) $v['id']];
+    }
+    return ['borradas' => $o];
+}
+/* las estaciones que se borraron a la vez que una ficha (con 10 minutos de margen): {ruta: datos}, en JSON */
+function estacionesBorradas(string $saga, string $pj, int $t): string {
+    $o = [];
+    $ini = 'avance/' . $pj . '--';
+    $l = consulta('SELECT ruta, datos FROM historial WHERE saga = ? AND ruta >= ? AND ruta < ? AND t BETWEEN ? AND ? ORDER BY id DESC', [$saga, $ini, 'avance/' . $pj . '-.', $t - 600000, $t + 600000])->fetchAll();
+    foreach ($l as $f) {
+        if (isset($o[$f['ruta']]) || strrpos($f['ruta'], '--') !== strlen($ini) - 2) continue;
+        if (consulta('SELECT 1 FROM docs WHERE saga = ? AND ruta = ?', [$saga, $f['ruta']])->fetchColumn() !== false) continue;
+        $o[$f['ruta']] = json_encode($f['ruta'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . ':' . $f['datos'];
+    }
+    return '{' . implode(',', $o) . '}';
+}
+/* una versión de una ficha; la de una ficha borrada, para el máster, con sus estaciones */
+function verVersion(array $saga, string $rol, string $uid, array $p): Crudo {
+    $ruta = (string) ($p['ruta'] ?? '');
+    veHistorial($saga, $rol, $uid, $ruta);
+    $d = consulta('SELECT t, datos FROM historial WHERE saga = ? AND ruta = ? AND id = ?', [$saga['id'], $ruta, (int) ($p['id'] ?? 0)])->fetch();
+    if (!$d) throw new Fallo('no_encontrado', 'Esa versión ya no está.');
+    $borrada = $rol === 'master' && consulta('SELECT 1 FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn() === false;
+    return new Crudo('{"datos":' . $d['datos'] . ($borrada ? ',"estaciones":' . estacionesBorradas($saga['id'], substr($ruta, 11), (int) $d['t']) : '') . '}');
 }
 
 /* ============================================================== ayudas de juego: ediciones de los administradores
@@ -1319,6 +1689,12 @@ function atender(array $p) {
             case 'escribir': [$s, $rol, $u] = acceso($p); return escribir($s, $u, $p['ops'] ?? null, $rol);
             case 'archivo': [$s] = acceso($p); return archivo($s);
             case 'exportar': [$s] = acceso($p, 'master'); return exportar($s);
+            case 'copias': [$s] = acceso($p, 'master'); return listarCopias($s);
+            case 'crearCopia': [$s] = acceso($p, 'master'); return crearCopia($s);
+            case 'restaurarCopia': [$s] = acceso($p, 'master'); return restaurarCopia($s, $p);
+            case 'bajarCopia': [$s] = acceso($p, 'master'); return bajarCopia($s, $p);
+            case 'historial': [$s, $rol, $u] = acceso($p); return verHistorial($s, $rol, $u['id'], $p);
+            case 'version': [$s, $rol, $u] = acceso($p); return verVersion($s, $rol, $u['id'], $p);
             case 'resumenSaga': [$s] = acceso($p, 'master'); return resumenSaga($s);
             case 'imagenesSueltas': [$s] = acceso($p, 'master'); return imagenesSueltas($s, $p);
             case 'eliminarSaga': [$s] = acceso($p, 'master'); return eliminarSaga($s);

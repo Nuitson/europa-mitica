@@ -8,7 +8,7 @@
 import { campoImagen, dibujoTexto, guardaImagen } from './imagenlibro.js';
 import { ABBR, ARTS_F, ARTS_T, artOf, DOCS, h, R } from '../base.js';
 import { archivoDe, S, tkey } from './state.js';
-import { canWrite, curSeason, numv, sname, skey } from './rules.js';
+import { puede, SIN_PERMISO, canWrite, curSeason, numv, sname, skey } from './rules.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
 import { hechCat } from '../info.js';
 import { textosAliados } from './bibaliada.js';
@@ -202,9 +202,9 @@ function libFoot() {
   const L = txList(), web = L.filter(t => t.src === 'web'), est = L.filter(t => t.src === 'estacion' && !t.original);
   const box = h('div', { class: 'lib-foot' }, [h('p', { class: 'fh', text: 'La tabla junta la hoja de Drive con lo que se hace en las estaciones de la web: quién agota cada texto, las traducciones al latín y ' +
     (est.length ? (est.length === 1 ? 'el hechizo inventado' : 'los ' + est.length + ' hechizos inventados') : 'los hechizos inventados') + (web.length ? ', más ' + (web.length === 1 ? 'un texto añadido' : web.length + ' textos añadidos') + ' aquí' : '') + '. La hoja de Drive no cambia.' })]);
-  if (canWrite()) {
+  if (puede('biblioteca')) {
     const row = h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openTextEditor(null) }, 'Añadir texto')]);
-    web.forEach(t => row.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openTextEditor(t.doc) }, 'Editar ' + txLabel(t))));
+    web.filter(t => puede('biblioteca', t.doc && S.tx[t.doc])).forEach(t => row.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openTextEditor(t.doc) }, 'Editar ' + txLabel(t))));
     box.appendChild(row);
   }
   return box;
@@ -213,6 +213,7 @@ function libFoot() {
 /* ---------- a text added in the web: one the covenant gets (bought, copied, a gift…) */
 function openTextEditor(id, como) {
   const ex = id ? S.tx[id] : null;
+  if (canWrite() && !puede('biblioteca', ex)) { toast(SIN_PERMISO); return; }
   const d = Object.assign({ n: '', tec: '', forma: '', nivel: '', alc: '', dur: '', obj: '', idioma: 'Latín', autor: '', prop: 'Alianza', nota: '' }, ex || {});
   const cat = hechCat();
   const dlH = cat.list.length ? datalist('dl-tx-hech', cat.list.map(x => x.n)) : null;

@@ -25,7 +25,7 @@ function sagaInit() {
   // the characters this account runs (the server knows: docs.autor); a master runs all
   S.mios = null;
   S.grogs = [];   // the covenant's grogs a player may choose (grogselegir.js)
-  if (!S.owner && W.api) { const pide = () => W.api('mios').then(r => { S.mios = new Set(r.mios || []); S.grogs = r.grogs || []; sagaChanged(); }).catch(() => null); pide(); setInterval(pide, 90000); }
+  if (!S.owner && W.api) { const pide = () => W.api('mios').then(r => { S.mios = new Set(r.mios || []); S.suyo = new Set(r.suyo || []); S.grogs = r.grogs || []; sagaChanged(); }).catch(() => null); pide(); setInterval(pide, 90000); }
   // the server stops (or starts again) answering: say so, and drop the note once it is back
   W.db.onConnection(ok => {
     if (!ok && S.status !== 'revoked' && S.status !== 'error') { clearTimeout(S.timer); S.status = 'error'; sagaChanged(); }
@@ -104,9 +104,9 @@ function applySagaChange() {
   }
   // never clobber a form being filled in (a character's, or a creature's creation page: saga/criaturaasist.js)
   if (/^pn?j-nuevo(--|$)/.test(raw) || /--(editar|reglas--\w+)$/.test(raw)) { if (!page.querySelector('form.pj-form')) route(true); return; }
-  if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|grogs$|pnj$|armeria|vis(--|$)|otras-alianzas$|libros(--|$)|cronica|alianza--|pj--|presentacion$)/.test(raw)) { if (!typing()) route(true); return; }
-  // the Opciones: the tab of the main covenant, and any other opened before the saga's data came (it has no tabs yet)
-  if (/^opciones(--|$)/.test(raw) && (raw === 'opciones--alianza' || !page.querySelector('.tabs'))) { if (!typing()) route(true); return; }
+  if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|grogs$|pnj$|armeria|vis(--|$)|otras-alianzas$|libros(--|$)|cronica|alianza--|pj--|presentacion$|agenda$)/.test(raw)) { if (!typing()) route(true); return; }
+  // the Opciones: the tab of the main covenant, and any other opened before the saga's data came (it has no tabs yet, or says it is loading)
+  if (/^opciones(--|$)/.test(raw) && (raw === 'opciones--alianza' || !page.querySelector('.tabs') || page.querySelector('.saga-note'))) { if (!typing()) route(true); return; }
   // a part of a page that is made again on its own (the characters of the page «Reglas»: librosreglas.js)
   page.querySelectorAll('[data-rehace]').forEach(el => { if (el._rehace && !el.contains(document.activeElement)) el._rehace(); });
   const box = document.getElementById('home-saga');

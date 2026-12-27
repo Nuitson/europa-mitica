@@ -1,0 +1,368 @@
+{
+ "fuente": "«Aprendices» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "a-introduccion",
+   "n": "Introducción",
+   "pags": "5-6",
+   "pdf": 5,
+   "bloques": [
+    {
+     "h": "Introducción"
+    },
+    {
+     "p": "Bienvenidos a Aprendices, un suplemento para Ars Magica Quinta Edición. Cada mago, independientemente de la Casa a la que pertenece, comienza su carrera mágica como aprendiz, y este suplemento se centra en ese momento en la vida de un personaje. Mientras que el poder y el prestigio pueden esperarle, la vida de un aprendiz también puede ser agotadora y poco glamurosa. Está rodeado de sus estudios — lectura, escritura, las siete artes liberales, la práctica de la hechicería y las complejidades de los encantamientos — y es sometido regularmente a un trabajo ruidoso y tedioso. Viviendo dentro de una alianza, un aprendiz también juega con sus amigos, explora el maravilloso mundo mágico y medieval de la Europa Mítica, e inevitablemente se mete en problemas."
+    },
+    {
+     "p": "Aprendices también incluyen pautas e historias para otros personajes infantiles: niños y niñas sin el Don con diferentes antecedentes. Hijos e hijas de los habitantes de la alianza, los niños son una manifestación natural de cualquier saga de larga duración. Personajes infantiles grog y compañeros son los compañeros de juego, amigos, enemigos y antagonistas de los aprendices, y pueden ser tan importantes como ellos. Descripciones de la infancia durante el período medieval proporcionan el escenario para estos personajes, que esperan la imaginación de tu grupo para corretear a través de sus propias aventuras."
+    },
+    {
+     "h": "Historias sobre niños"
+    },
+    {
+     "p": "Las leyendas de la Europa mítica incluyen muchas historias sobre niños. De niño, Merlín vio a los dragones luchando bajo tierra que estaban impidiendo que el rey Vortigern construyera su castillo, salvando así su propia vida y preparando el camino para Uther Pendragon. El rey Arturo, Heracles y Cú Chulainn son otros ejemplos famosos. Las historias de su infancia son tan peligrosas y emocionantes como las que se cuentan sobre su vida adulta. Aprendices te ayudará a crear historias similares para la infancia de los personajes de tus jugadores."
+    },
+    {
+     "p": "Recuerde que su grupo está contando historias sobre niños, no para niños. Como Director de Juego, no tienes que hacer un gran cambio del tipo de aventuras que creas para los personajes adultos. Como en cualquier aventura, se necesitan protagonistas, antagonistas, tensión dramática, conflicto y resolución. Las aventuras diseñadas para personajes infantiles requieren los mismos elementos que las aventuras diseñadas para personajes normales: un escenario, un gancho, un gatillo, resolución, consecuencias y PNJs. Si estás usando personajes de niños y adultos, necesitas pocas o ninguna alteración en tus historias habituales. Podrías, por ejemplo, permitir que un equipo de grogs liderado por dos aprendices adolescentes tropiece con La Alianza Rota de Calebais. Puede que no lleguen a las profundidades de la aventura antes de buscar la ayuda de sus maestros, pero podrían tener muchos éxitos en la primera mitad de la historia."
+    },
+    {
+     "p": "Si tu aventura es exclusivamente para personajes infantiles, debes pensar en las consecuencias del fracaso de los jugadores. Es mucho más fácil fracasar como niño que como adulto. Los personajes infantiles tienen bajas puntuaciones de habilidad y sufren un modificador de edad de sus características. Ten esto en cuenta cuando diseñes aventuras. Ten en cuenta que los personajes infantiles de tus jugadores fracasarán. Eso es parte de la infancia. Si bien es posible que desees consecuencias terribles, también es posible que desees resultados menos severos. Tales fracasos llevan naturalmente a más aventuras de juego de rol. Por ejemplo, en lugar de que un dragón incinere a un niño indefenso, la bestia ordena al niño que limpie su cueva. ¿Quién sabe lo que encontrará en la guarida del monstruo?"
+    },
+    {
+     "h": "Edades del hombre"
+    },
+    {
+     "p": "A los pensadores medievales les gusta clasificar las cosas, y el ciclo de la vida humana o \"las edades del hombre\" está incluido en el vasto repertorio de elementos categorizados. Creado por las plumas de escritores paganos, Esopo expresó una triple división, y Hesíodo menciona cuatro edades del hombre. Pero la división más popular fue la de Hipócrates, cuyas siete edades del hombre fueron validadas más tarde por escritores cristianos, sobre todo San Agustín y San Ambrosio. Las tres primeras edades del hombre, cada una de siete años de duración, son la infancia (infantia), la niñez (pueritia) y la adolescencia (adolescentia)."
+    },
+    {
+     "p": "Las edades del hombre son títulos aptos para las diferentes etapas de la vida. Los personajes más jóvenes se identifican con mayor precisión por la categoría de edad del hombre: un personaje infantil se encuentra entre el nacimiento y los siete años de edad, un personaje niño entre los ocho y los 14 años y un personaje adolescente entre los 15 y los 21 años. Entre cada etapa de la vida hay un período liminal, cuando un personaje puede cambiar, pasando de una etapa a la siguiente. El periodo de transformación permite a un jugador modificar su personaje, cambiando virtudes y defectos que ya no describen con precisión al personaje."
+    },
+    {
+     "h": "Cómo usar este libro"
+    },
+    {
+     "p": "Aprendices se enfoca en los personajes de los niños ofreciendo oportunidades para ser jugados, mostrando cómo los infantes, niños y adolescentes pueden tener roles importantes en las funciones diarias de su Alianza. Las nuevas reglas se mantienen al mínimo y se utilizan para cubrir eventos específicos y oportunidades que se encuentran al interpretar a un personaje joven. Debido a que hay varios matices para la creación de un personaje más joven, el capítulo dos está dedicado enteramente a esa tarea. Virtudes y defectos hereditarios e infantiles son nuevos tipos de virtudes y defectos permitidos sólo a los personajes jóvenes."
+    },
+    {
+     "p": "El resto del libro está dividido en tres secciones principales que reflejan los años formativos de un personaje. Capítulo tres: Infantia detalla a los infantes, tanto como personajes como elementos de historias. El nacimiento y el bautismo están incluidos, así como las dificultades y bendiciones de nacer con el Don. Los infantes con el Don pueden experimentar turbulencias, arrebatos mágicos engendrados por una rabieta, miedo paralizante u otro trauma emocional."
+    },
+    {
+     "p": "Capítulo 4: Pueritia describe la vida entre los 8 y los 14 años de edad, un rango muy bueno para comenzar un personaje infantil. La mayoría de los aprendices son encontrados y aceptados en esta etapa, y el capítulo cubre la búsqueda de un aprendiz y la apertura de las Artes del niño. Se cubren varios métodos de enseñanza, incluyendo reglas para enseñar virtudes herméticas. Los cantationes, hechizos formulaicos de bajo nivel, dan a los niños aprendices la oportunidad de lanzar hechizos formulaicos además de sus intentos de magia espontánea."
+    },
+    {
+     "p": "Capítulo 5: Adolescentia describe las edades de 15 a 21 años, el núcleo del aprendizaje hermético. Se explora la vida en el laboratorio, desde las tareas diarias que adormecen la mente hasta las oportunidades de aventura dentro de una estación de actividad en el laboratorio. Algunos desafortunados fracasan en el aprendizaje, perdiendo su Don pero permaneciendo útiles a la Orden. Bellum es un juego mágico que juegan aprendices adolescentes y jóvenes magos para practicar sus Habilidades Arcanas. Un aprendizaje hermético se cierra con el Desafío del Aprendiz, una prueba para determinar si un aprendiz está listo para prestar el Juramento de Hermes y unirse a las filas de los magos como un verdadero mago. Se incluyen otros aspectos de la adolescencia, los que afectan tanto a los niños y niñas con el Don como a los no tienen el Don: crecer, casarse y navegar con interés por las fuerzas sobrenaturales que esperan a cada adolescente en la Europa Mítica."
+    },
+    {
+     "p": "Una última advertencia: ocurrirán situaciones en las que usted y su compañía deberán decidir cómo aplicar la información contenida en este suplemento respecto a las reglas que se encuentran en otros productos de la Quinta Edición de Ars Magica. Cada personaje ha tenido una infancia y las reglas de la infancia se pueden utilizar para todos los personajes de la Europa mítica, pero la forma en que esto suceda depende del personaje, de su ubicación y de su papel en las historias. Magos ilustrados, Muspelli, diabolistas, espíritus devotos y doctores feéricos, todos tuvieron infancia, pero un volumen de este tamaño no puede tratar todos los temas que surgen al tratar preocupaciones específicas con la panoplia de tradiciones no herméticas que existen en la Europa Mítica. Utiliza Aprendices como guía para disfrutar de tus aventuras en la Europa Mítica."
+    }
+   ]
+  },
+  {
+   "id": "a-personajes",
+   "n": "Personajes jóvenes",
+   "pags": "7",
+   "pdf": 7,
+   "bloques": [
+    {
+     "h": "Creando personajes jóvenes"
+    },
+    {
+     "p": "Crear personajes más jóvenes que los adultos es similar a crear personajes adultos: un jugador comienza con un concepto y luego selecciona atributos específicos del juego para definir el personaje en juego. Se proporcionan ejemplos de infancias para aquellos que desean asistencia. Debido a que los niños interactúan con el mundo del juego de forma diferente a los personajes adultos, muchos de estos atributos – Características, virtudes y defectos, Habilidades, etc. – necesitan ser ajustados cuando se aplican a los personajes jóvenes."
+    },
+    {
+     "p": "Al igual que un personaje adulto, un personaje más joven se detalla tal y como existe en el momento en que comienza a jugar. Por ejemplo, si estás creando un personaje de 10 años, ese personaje se define mecánicamente como si existiera a los 10 años, no como te gustaría verlo como un adulto. Está bien pensar que el hijo del caballero que estás creando eventualmente se convertirá en caballero, pero el personaje que estás interpretando no es un caballero en el momento en que lo estás creando. Esto es importante. Todos los personajes cambian, una consecuencia natural de la interacción con los personajes de otros jugadores y la Europa Mítica de la compañía. Debido a que está creciendo, el personaje de un niño cambia inicialmente más que el de un adulto, y Aprendices le ayudarán a manejar esos cambios esperados."
+    },
+    {
+     "p": "Es natural, aunque no necesario, prever un fin deseado para el crecimiento del personaje de un niño. Aunque podría estar creando un hijo de caballero como mi personaje, en última instancia me imagino al personaje como un caballero cuando llegue a la mayoría de edad. Los jugadores que disfrutan de este tipo de pronóstico pueden influir en el desarrollo futuro de un personaje garantizando virtudes y defectos predeterminados (ver virtudes y defectos Heredados más adelante en este capítulo). Discute con tu grupo cómo ves el desarrollo de estas virtudes y defectos, y pídeles ayuda para guiar al personaje a lo largo de este camino. Además de las virtudes y defectos predeterminados, hay métodos que permiten que tu joven personaje cambie a medida que crece y se convierte en un adulto. También hay etapas fijas que te permiten cambiar tu personaje si no se ha desarrollado a tu gusto, cambiando el personaje para que refleje con mayor precisión tu visión de él."
+    },
+    {
+     "caja": "Tabla de Edad",
+     "p": [
+      "En la tabla de abajo, aplica el Modificador de Característica a todas las Características del personaje."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Tabla de Edad",
+      "cab": [
+       "Edad",
+       "Modificador de Características",
+       "Modificador de Tamaño"
+      ],
+      "filas": [
+       [
+        "<1 año",
+        "-10",
+        "-3"
+       ],
+       [
+        "1 año",
+        "-9",
+        "-3"
+       ],
+       [
+        "2 años",
+        "-8",
+        "-3"
+       ],
+       [
+        "3 años",
+        "-7",
+        "-2"
+       ],
+       [
+        "4 años",
+        "-6",
+        "-2"
+       ],
+       [
+        "5 años",
+        "-5",
+        "-2"
+       ],
+       [
+        "6-7 años",
+        "-4",
+        "-2"
+       ],
+       [
+        "8-9 años",
+        "-3",
+        "-2"
+       ],
+       [
+        "10-11 años",
+        "-2",
+        "-2"
+       ],
+       [
+        "12-13 años",
+        "-1",
+        "-1"
+       ],
+       [
+        "14+ años",
+        "0",
+        "0"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Características generales"
+    },
+    {
+     "p": "Los personajes de niño se distinguen más obviamente de los personajes de adulto por factores derivados de su edad y tamaño. Sin duda, algunos de estos factores son desventajas para aventurarse en la Europa Mítica, pero incluso la mayor debilidad puede ser la fuente de drama para tu compañía."
+    },
+    {
+     "h": "Edad"
+    },
+    {
+     "p": "Una de las decisiones más importantes a la hora de crear un personaje joven es la selección de su edad de inicio. Elige la etapa de la vida que más te gustaría que explorara tu personaje: la infancia, la niñez o la adolescencia. Cualquier edad está permitida, pero algunas serán más desafiantes que otras. A los menores de 14 años se les aplican penalizaciones por Características y Tamaño, y estas penalizaciones pueden dificultar el juego. Los personajes infantes, aquellos de 7 años o menos, reciben las penalizaciones más duras. Un modificador Característico negativo alto y un Tamaño más pequeño hacen que casi cualquier encuentro violento sea letal. Los personajes niños, de 8 a 14 años de edad, reciben un penalizador menor. Estos personajes también tienen más opciones en sus acciones, ya que 8 años es la edad estándar a la que la mayoría de los niños se embarcan en su carrera profesional."
+    },
+    {
+     "p": "La edad inicial de un personaje también determina el número de puntos de experiencia inicial, como se detalla más adelante."
+    },
+    {
+     "h": "Características y Tamaño"
+    },
+    {
+     "p": "Al igual que los personajes adultos, los personajes más jóvenes tienen 7 puntos asignados en Características, con virtudes y defectos sumando o restando puntos de ese total. Una puntuación de 0 representa una característica media para el grupo de edad del personaje. Una vez determinado, las características de los personajes jóvenes se ajustan negativamente debido a la edad. Usa la Tabla de Edad adjunta para determinar el Modificador de características y el Modificador de tamaño de un personaje. Con el tiempo, el personaje superará ambos negativos a medida que crece."
+    }
+   ]
+  },
+  {
+   "id": "a-virtudes",
+   "n": "Virtudes y Defectos",
+   "pags": "7-9",
+   "pdf": 7,
+   "bloques": [
+    {
+     "h": "Virtudes y defectos"
+    },
+    {
+     "p": "La edad de un personaje no influye en el número de virtudes y defectos permitidos. Al igual que sus homólogos adultos, los personajes más jóvenes tienen un número de virtudes y defectos determinados por el tipo de personaje. Los jóvenes grogs pueden tener hasta tres puntos de virtudes y defectos, y los jóvenes compañeros y aprendices pueden tener hasta diez. Muchas de las virtudes y defectos existentes son apropiados para los personajes más jóvenes, aunque algunos necesitan ser modificados para adaptarse mejor a ellos."
+    },
+    {
+     "p": "En la generación del personaje, el número de virtudes debe ser igual al número de defectos. La excepción es un personaje aprendiz que ha estado estudiando lo suficiente con su parens como para haber adquirido la virtud de la casa gratuita (ver Capítulo Cuatro: Pueritia). También se debe seguir el inserto de las Reglas y guías para virtudes y defectos (ArM5, página 37)."
+    },
+    {
+     "c": "Las virtudes y defectos deben equilibrarse en la creación de personajes infantiles"
+    },
+    {
+     "p": "Los personajes no tienen que tener el número máximo de virtudes y defectos permitidos por tipo de personaje, y siempre puedes elegir menos virtudes y defectos de los permitidos para tu personaje."
+    },
+    {
+     "caja": "Ejemplos de infancia",
+     "p": [
+      "Los siguientes paquetes de habilidades describen cómo gastar los 45 puntos de experiencia que un personaje ha acumulado a la edad de 5 años, para acelerar la creación de personajes. La mayoría de ellos provienen de la Quinta Edición de Ars Magica, aunque hay algunas adiciones.",
+      "Infancia Atlética: Atletismo 2, Pelea 2, Idioma materno 5, Nadar 2 Infancia Fronteriza: Conocimiento de área: Área A 1, Conocimiento de área: Área B 1, Don de Gentes 1, Idioma Vivo 3, Idioma materno 5 Infancia de Criado en alianza: Atletismo 1, Conocimiento de área: Alianza 2, Don de Gentes 1, Latín 2, Idioma materno 5, Conocimiento de organización: Orden de Hermes 1 Infancia de Explorador: Conocimiento de área 2, Atletismo 1, Atención 1, Lengua materna 5, Sigilo 1, Supervivencia 2 Infancia Salvaje: Manejo de animales 1, Conocimiento de área 2, Atletismo 2, Atención 2, Pelea 2, Cazar 2, Sigilo 1, Supervivencia 3, Nadar 1 Infancia Combatiente: Atención 1, Atletismo 1, Pelea 3, Embaucar 1, Idioma materno 5 Infancia Traviesa: Pelea 2, Embaucar 2, Idioma materno 5, Sigilo 2 Infancia Tímida: Atención 2, Idioma materno 5, Sigilo 3 Infancia Social: Encanto 2, Don de Gentes 2, Embaucar 2, Idioma materno 5 Infancia Viajera: Conocimiento de área: Área A 1, Conocimiento de área: Área B 1, Don de gentes 2, Idioma vivo 1, Idioma materno 5, Supervivencia 2 Infancia salvaje: Atletismo 1, Atención 1, Idioma materno 5, Supervivencia 3, Nadar 1"
+     ]
+    },
+    {
+     "h": "Virtudes y defectos de Estatus social"
+    },
+    {
+     "p": "Todo personaje necesita una virtud o un defecto de estatus social. En la mayoría de los casos, un niño sigue la vocación de su padre, una larga tradición desarrollada a partir de las prácticas legales del antiguo Imperio Romano. Cuando el padre de un niño es reconocido socialmente, el personaje del niño tiene la misma virtud o defecto de Estatus social. Designe la virtud o defecto de Estatus Social como \"Hijo de (Estatus Social)\" o \"Hija de (Estatus Social)\". El niño tiene privilegios y oportunidades similares a los del padre y las mismas limitaciones sociales. Los niños de la Alianza tendrá la virtud de la Estatus social gratuito: Hijo de la Alianza."
+    },
+    {
+     "p": "Si el padre no es reconocido socialmente, escoja una de las siguientes virtudes y defectos de estatus social. Hay muchas razones por las que una persona puede negar ser el padre de un niño, algunas honorables y otras no tanto. Independientemente de la situación, los niños sin padres son bastardos o huérfanos."
+    },
+    {
+     "n": "Las Virtudes y los Defectos de esta lista están en el compendio."
+    },
+    {
+     "caja": "Cambio de estatus social",
+     "p": [
+      "Las virtudes y defectos del estatus social pueden cambiar durante el transcurso del juego. Dado que un niño generalmente sigue la ocupación de sus padres, la mayoría de estos cambios son menores. El hijo del campesino se convierte en campesino cuando el personaje alcanza la mayoría de edad. A veces, el cambio es más dramático y requiere una virtud o un defecto de estatus social completamente diferente al que se poseía anteriormente. Por ejemplo, un joven escudero (virtud menor: Hijo de Caballero) mata a un sacerdote y se convierte en un forajido (defecto mayor: Forajido). En tales casos, simplemente hay que cambiar la virtud o el defecto del estatus social. No es necesario cambiar otras virtudes y defectos, ni tampoco es necesario reequilibrar la asignación total de virtudes y defectos del personaje para tener en cuenta el cambio."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-heredados",
+   "n": "Virtudes heredadas e infantiles",
+   "pags": "9-11",
+   "pdf": 9,
+   "bloques": [
+    {
+     "h": "Virtudes que otorgan puntos de experiencia"
+    },
+    {
+     "p": "Algunas virtudes, como Guerrero e Instruido, dan a los personajes puntos de experiencia adicionales al indicar que el personaje tenía un pasado que justifica tal ventaja. El pasado de un personaje más joven no es lo suficientemente extenso como para explicar estas experiencias y tales virtudes están prohibidas para los personajes creados antes de los 14 años."
+    },
+    {
+     "p": "Tanto la virtud Maestro experimentado como el defecto Formación defectuosa hacen suposiciones sobre el parens del personaje que los selecciona. Hay algo en el mago que es especialmente fuerte o inusualmente débil. Si estás siguiendo un aprendizaje estándar para el personaje joven (ver más adelante), un Maestro experimentado debe generar una Calidad de Fuente de Enseñanza de 18, o tener una Comunicación + Enseñanza combinada de 9, y necesita el Total de Laboratorio aplicable más alto de 50. Una Formación defectuosa sólo puede generar una Calidad de Fuente de Enseñanza de 8, lo que significa que su Comunicación combinada + Enseñanza debe ser -1, y su Total de Laboratorio más alto aplicable sólo puede ser de 30."
+    },
+    {
+     "p": "La virtud Maestro experimentado y el defecto Formación defectuosa están prohibidos si las fuentes de instrucción del aprendiz, incluyendo su parens, la alianza y la biblioteca, tienen estadísticas. Si el parens no es detallado, quizás un PNJ sin estadísticas, entonces la virtud o defecto pueden ser seleccionados. Un Maestro experimentado tiene una Calidad de Fuente de Enseñanza de 19, y enseña a un aprendiz Habilidades y Artes 12 veces (1 estación por 12 años). Él también tiene un total de laboratorio aplicable más alto de 50 y enseña los hechizos del aprendiz tres veces (una estación durante tres años). Una Formación defectuosa tiene una Calidad de Fuente de Enseñanza de 8 y un Total de Laboratorio aplicable más alto de 30 para la enseñanza de los hechizos."
+    },
+    {
+     "h": "Virtudes y defectos que afectan al Tamaño"
+    },
+    {
+     "p": "Todos los infantes humanos nacen de Tamaño -3. Un infante normal crece hasta la Tamaño 0 a los 14 años, pero no todo el mundo es normal en la Europa Mítica. Algunos personajes son más pequeños o más grandes que sus compañeros."
+    },
+    {
+     "p": "Durante el primer año, un infante que va a crecer más grande o más pequeño de lo normal crece de manera diferente a otros infantes, y al final de ese año es notablemente diferente. Un personaje con una virtud que aumenta su Tamaño aplica el ajuste después de 1 año, de modo que para su primer cumpleaños sea Tamaño -2 (si es Grande) o Tamaño -1 (si es Sangre de gigante). Continúe ajustando el tamaño del personaje a lo largo de su infancia."
+    },
+    {
+     "p": "Los personajes que son más pequeños de lo normal permanecen atrofiados, y mientras sus compañeros de juego crecen en tamaño, ellos no lo hacen. Ajuste continuamente el tamaño de un personaje más pequeño hacia abajo, teniendo en cuenta que un infante humano no puede ser más pequeño que el tamaño -3. Esto significa que los personajes más pequeños permanecen más pequeños durante su infancia. Un personaje con el defecto Pequeño, por ejemplo, permanecerá en el tamaño -3 hasta que tenga 12 años, cuando cambie al tamaño -2. Un enano se queda con el Tamaño -3 hasta que cumple 14 años, cuando se convierte enel Tamaño -2."
+    },
+    {
+     "h": "Virtudes y defectos heredados"
+    },
+    {
+     "p": "En un sentido general, las virtudes y los defectos denotan las fortalezas y debilidades de un personaje. Un personaje infantil puede no haber desarrollado tales fortalezas y debilidades en el momento en que el jugador lo crea. Es decir, el jugador quiere que el personaje se desarrolle de una cierta manera, pero quiere jugar el personaje antes de que este desarrollo se manifiesten. Las virtudes y defectos heredados permiten al jugador crear esa situación. Sólo los personajes magos y compañeros pueden empezar a jugar con virtudes y defectos heredados."
+    },
+    {
+     "p": "Una virtud o defecto heredado es aquel que aún no se ha manifestado, pero se manifestará bajo ciertas condiciones. Por ejemplo, Bill quiere que su personaje, Rufus, crezca a los 10 años y aumente de tamaño, adquiriendo la virtud general menor: Grande. En la generación del personaje, Bill selecciona la virtud heredada: Grande. Cuando Rufus cumple 10 años, o más o menos, sufre un cambio dramático que aumenta su tamaño. Hasta ese momento, sin embargo, Rufus no es más grande que el promedio. El personaje no recibe un beneficio de una virtud heredada hasta que se materializa, y lo mismo ocurre con un defecto heredado."
+    },
+    {
+     "p": "Una virtud o defecto heredada tiene el mismo valor, menor o mayor, que la virtud o defecto normal, y cuenta contra el número total de virtudes y defectos asignadas durante la generación del personaje. Usa el sentido común al seleccionar qué virtudes y defectos pueden ser Heredados. No necesita ser un evento biológico que desencadene la manifestación de la virtud o el defecto. \"Heredado\" simplemente significa que el potencial para la virtud o el defecto existe dentro del personaje o su entorno y aún no se ha materializado."
+    },
+    {
+     "p": "Todas las virtudes y defectos Heredados deben materializarse en la edad adulta (21 años). Se pueden manifestar a cualquier edad, ya sea a través de la decisión del jugador - \"Quiero que esto suceda cuando Rufus tenga 10 años\" - o en respuesta a una sesión de juego - \"Fue un encuentro muy divertido y explicaría el crecimiento de Rufus; ¡hagámoslo!"
+    },
+    {
+     "h": "Virtudes y defectos Infantiles"
+    },
+    {
+     "p": "Los personajes de 20 años de edad y menores pueden seleccionar virtudes y defectos infantiles, un nuevo tipo de virtud y defectos que refleja las virtudes y los defectos de la infancia que son superados por la edad adulta. Si seleccionas una virtud o un defecto Infantil para tu personaje, debes cambiar la virtud o el defecto Infantil por otra virtud o defecto de valor similar (Menor por Menor, Mayor por Mayor) durante una de las Transiciones de Maduración (ver más adelante)."
+    },
+    {
+     "p": "Aparte del valor de la virtud o el defecto, no hay un patrón establecido de cómo cambian estas cosas. Crece Rápidamente puede convertirse en Grande, Dedos ligeros, Oído fino, o Duro. Depende de ti y de tu grupo."
+    },
+    {
+     "p": "Un personaje puede tener virtudes y defectos Heredados e Infantiles. Las virtudes y defectos del niño deben cambiar durante una de las transiciones de maduración, y las virtudes y defectos heredados deben manifestarse antes de que el personaje cumpla 21 años."
+    },
+    {
+     "n": "Las Virtudes y los Defectos de esta lista están en el compendio."
+    },
+    {
+     "caja": "Regla opcional: Habilidades para infantes",
+     "p": [
+      "La mayoría de los personajes comenzarán a jugar después de los cinco años de edad, ya que el jugador ha seleccionado una infancia de ejemplo o ha creado una infancia equivalente. Para los jugadores que quieren hacer un personaje que tiene cinco años o menos, usa esta regla opcional para determinar cuántos puntos de experiencia recibe. Por cada uno de los primeros cinco años de la primera infancia de un personaje, recibe 24 puntos de experiencia al año. 15 de estos puntos de experiencia anuales deben ser gastados en un idioma vivo, típicamente el idioma materno de los padres del niño, pero pueden existir situaciones en las que un segundo o tercer idioma vivo reciba puntos de experiencia. Los 9 puntos de experiencia restantes deben ser gastados en Conocimiento de área, Atletismo, Atención, Pelea, Encanto, Don de gentes, Embaucar, Sigilo, Supervivencia, Nadar, o cualquier Habilidad sobrenatural que el personaje pueda tener debido a una virtud sobrenatural o el Don."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-habilidades",
+   "n": "Habilidades y maduración",
+   "pags": "11-12",
+   "pdf": 11,
+   "bloques": [
+    {
+     "h": "Habilidades"
+    },
+    {
+     "p": "Cada personaje gana un número de puntos de experiencia por Habilidades dependiendo de la edad inicial del personaje. Después de los 5 años de edad, el personaje gana 15 puntos de experiencia al año. Aquellos con la virtud Rico reciben 20 puntos de experiencia al año, y un personaje con el defecto Pobre recibe 10. Éstos se pueden gastar en cualquier Habilidad que el personaje tenga actualmente, Habilidades Generales lógicas para que tal personaje las tenga, y Habilidades permitidas por sus virtudes seleccionadas. Si el personaje del niño tiene una habilidad sobrenatural, el jugador puede gastar puntos de experiencia para aumentar su puntuación."
+    },
+    {
+     "p": "Un personaje con el Don puede poseer una Habilidad sobrenatural sin la correspondiente virtud Sobrenatural. El jugador simplemente selecciona una habilidad sobrenatural para el personaje. Esta es una opción, no un requisito; muchos niños con el Don tienen una Habilidad sobrenatural, pero no todos. Si un personaje con el Don con una Habilidad sobrenatural se convierte en aprendiz Hermético, la Habilidad sobrenatural usualmente se convierte en una virtud hermética (ver Capítulo 4: Pueritia)."
+    },
+    {
+     "p": "Los niños normalmente siguen la vocación de su progenitor del mismo sexo. Un personaje entre 6 y 14 años puede poner puntos de experiencia en Habilidades que su padre o su madre utiliza para ganarse la vida. Para muchos personajes, éste será un oficio (tipo) o profesión (tipo), pero existen excepciones. El hijo de un caballero, por ejemplo, puede poner puntos de experiencia en Montar y Un arma. Tu narrador decidirá qué habilidades se permiten en función de la infancia del personaje. La puntuación del personaje del niño se limita a la mitad de la puntuación de habilidad vocacional del padre durante estos años. Después de los 14 años, el único límite en las puntuaciones de habilidad se determina por la edad de generación del personaje (ArM5, página 61)."
+    },
+    {
+     "p": "Si está haciendo un personaje de aprendiz a mitad de su carrera, utilice el modelo estándar de aprendizaje. El personaje recibe 19 puntos de experiencia por año de aprendizaje durante los primeros 12 años, que debe gastar en Habilidades y Artes. Por cada uno de los 3 años restantes, el aprendiz gana 40 puntos de experiencia para gastar en hechizos, al coste de un punto de experiencia por 1 nivel de hechizo, y 6 puntos de experiencia para gastar en Artes y Habilidades. Puedes desviarte ligeramente del modelo estándar. En particular, es posible que desees gastar los puntos de experiencia obtenidos durante los primeros 12 años en hechizos, ganando 1 nivel de hechizo por cada punto de experiencia transferido. Además, los puntos de experiencia obtenidos durante los últimos 3 años que están destinados a hechizos, podrían ser gastados en Artes y Habilidades. El número de puntos de experiencia por año es más importante que cómo se gasta: Cada año se obtienen 19 puntos de experiencia durante los primeros 12 años de aprendizaje, y 46 puntos de experiencia durante cada uno de los últimos 3 años. El nivel permitido de hechizos comprados en la generación del personaje es el mismo para los aprendices que para los magos (ArM5, página 63)."
+    },
+    {
+     "p": "Las puntuaciones de habilidad de un personaje están limitadas por su edad; los personajes jóvenes tienen una puntuación máxima de habilidad de 5 (ArM5, página 61). Las artes herméticas no están limitadas por la edad."
+    },
+    {
+     "caja": "Más poderoso de lo normal",
+     "p": [
+      "Es concebible, e incluso probable, que crear un personaje joven con el Don y avanzarlo estación tras estación usando las reglas de este suplemento resulte en un personaje más poderoso que un mago creado usando sólo las reglas principales que se encuentran en la Quinta Edición de Ars Magica. Este no tiene por qué ser el caso, y esa decisión recae en su compañía y en qué medida quieren desviarse del aprendizaje estándar.",
+      "El modelo estándar de aprendizaje es una aproximación útil que explica cómo los personajes magos reciben 240 puntos de experiencia y 120 niveles de hechizos para el aprendizaje (ArM5, página 58). Los personajes creados utilizando la regla opcional Creación compleja de personaje (ArM5, página 64) probablemente comenzarán a jugar con más puntos de experiencia. El personaje hecho usando las reglas en este suplemento será diferente de ambos métodos, y generalmente tendrá más puntos de experiencia y posiblemente más virtudes y defectos. Si quieres que los personajes al final del aprendizaje tengan el mismo poder que los magos \"típico\" -los que se hacen con las reglas regulares-, limítalos al modelo de estudio estándar. Si son demasiado jóvenes para trabajar en el laboratorio, asigne otras tareas. A la criada siempre le vendría bien un ayudante, y nada enseña más humildad que lavar la ropa. No todas las lecciones de la vida se aprenden en la academia."
+     ]
+    },
+    {
+     "h": "Transiciones de la maduración"
+    },
+    {
+     "p": "Hay tres etapas liminales por las que atraviesa cada personaje joven, durante las cuales el jugador controlador puede cambiar virtudes y defectos. Estas etapas aparecen entre las edades del hombre, cuando una persona pasa de una edad a la siguiente. La primera etapa de transición es entre los 7 y 8 años, cuando un personaje deja de ser un infante y se convierte en un niño, la segunda entre los 14 y 15 años, cuando el niño se convierte en un adolescente, y la última a los 21 años, cuando el adolescente se convierte en un adulto joven. Al igual que otras transiciones que permiten a los personajes ganar y cambiar virtudes y defectos (ver Grogs, capítulo 5), la maduración natural permite que los personajes cambien a través de transiciones de maduración."
+    },
+    {
+     "p": "Cuando un personaje pasa por una de estas etapas, el jugador puede cambiar las virtudes y los defectos del personaje. Ambos deben ser cambiados por virtudes y defectos de igual valor: Menor reemplazado con menor y mayor reemplazado con mayor. Las virtudes y defectos de la infancia cambian durante las transiciones de maduración. Pueden ser retenidos a través de las dos primeras etapas de transición, de infante a niño y de niño a adolescente, pero deben ser cambiados por la transición final de la Maduración, de adolescente a adulto. Las virtudes y defectos heredados pueden cambiar durante las transiciones, pero también pueden cambiar en cualquier momento antes de que el personaje cumpla 21 años."
+    },
+    {
+     "p": "Las virtudes y los defectos que afectan mecánicamente a los puntos de experiencia no se pueden reemplazar, pero se pueden obtener. Por ejemplo, un niño con Afinidad en Un Arma debe mantener la virtud durante toda su vida, pero no necesariamente debe haberla tenido desde su nacimiento; puede haberla adquirido en su 14 cumpleaños. Maña con habilidad y arte pueden ser reemplazadas, ya que ambas virtudes afectan una puntuación de Habilidad o Arte en lugar de los puntos de experiencia usados para generar la puntuación. Las virtudes y los defectos que afectan mecánicamente a los puntos de construcción de las características pueden ser ganados y reemplazados. Un niño podría reemplazar Características mejoradas con otra virtud en su 21 cumpleaños. Las características deben ser inmediatamente recalculadas correctamente, de acuerdo a las virtudes y defectos perdidos o ganados."
+    },
+    {
+     "p": "Las virtudes y los defectos que afectan al Tamaño pueden ser ganados o reemplazados, siempre y cuando el Tamaño del personaje aumente o permanezca igual, y no disminuya. Por lo tanto, un joven de 21 años podría convertirse de repente en Grande, pero no en Pequeño. Un niño de 14 años podría ganar Pequeño, sin embargo, ya que se supone que su tamaño aumentará de -1 a 0 en su 14 cumpleaños, pero si de repente desarrollara Pequeño, su tamaño se mantendría en -1."
+    },
+    {
+     "p": "Virtudes y defectos que reflejan el transfondo de un personaje sólo se permiten si el personaje experimentó el transfondo sugerido en el juego. Por ejemplo, un personaje sólo puede tomar Enemigos si un enemigo apropiado ya ha emergido en juego. Las virtudes que otorgan puntos de experiencia siguen estando prohibidas para los menores de 21 años."
+    },
+    {
+     "p": "En papel, estos cambios son instantáneos y el personaje se recalcula inmediatamente si es necesario. Haga el cambio durante la primera estación del año de la edad del hombre en la que el personaje está entrando: 8, 15 y 21. Aunque no es tan inmediato como en el papel, en el juego este cambio sigue ocurriendo rápidamente. Un crecimiento repentino o una habilidad no natural con una habilidad particular es bastante natural, especialmente para los niños en la Europa Mítica. Toma aproximadamente una estación para que el cambio ocurra, y otros notarán que el niño está pasando por un cambio dramático, pero no antinatural."
+    }
+   ]
+  },
+  {
+   "id": "a-estandar",
+   "n": "Aprendizaje estándar",
+   "pags": "13",
+   "pdf": 13,
+   "bloques": [
+    {
+     "h": "Un aprendizaje estándar"
+    },
+    {
+     "p": "Los personajes con el Don y herméticos son creados mayoritariamente como magos, empezando a jugar después de su aprendizaje. Aprendices permite a los jugadores crear personajes más jóvenes, que comienzan a jugar durante o incluso antes del aprendizaje. Debido a que este proceso es dinámico, permitiendo una multiplicidad de puntos de partida, Aprendices ofrece un modelo para un aprendizaje estándar que puede ser utilizado como punto de referencia. De acuerdo con la Ley hermética, un estudiante pasa por un período de aprendizaje de 15 años, durante el cual se le debe enseñar una estación al año. Las otras tres estaciones son empleadas a discreción del parens. En términos de juego, el jugador recibe 240 puntos de experiencia para gastar en Habilidades y Artes, y 120 niveles de hechizos. ¿Qué aspecto tiene esto año tras año?"
+    },
+    {
+     "p": "Una convención que se ha convertido en estándar en toda la Orden es que el aprendiz asista a su parens cuando no está siendo instruido. En términos de avance a largo plazo esto significa una estación de puntos de experiencia de Enseñanza y tres estaciones de puntos de experiencia de Exposición. El modelo estándar de aprendizaje asume que el parens tienen una combinación de Comunicación + Enseñanza de 4 y pueden generar una Calidad de Fuente de Enseñanza de 13. Además de los 6 puntos de experiencia obtenidos en tres estaciones de Exposición, un aprendiz gana 19 puntos de experiencia al año durante once años de aprendizaje."
+    },
+    {
+     "p": "En el primer año, el parens abre las artes, por lo que el aprendiz gana experiencia de exposición en cada estación,un total 8 puntos de experiencia."
+    },
+    {
+     "p": "Durante los últimos tres años, el parens enseñan hechizos al aprendiz. Para enseñar 120 niveles de hechizos en tres años el parens del aprendiz necesitan un total de laboratorio aplicable más alto de 40. Así, cada año el aprendiz gana 40 puntos de experiencia para gastar en hechizos. Como aprender hechizos es una actividad de laboratorio, el aprendiz gana 2 puntos de experiencia por exposición en cada estación, para un total de 8 durante el año. Al final de los últimos tres años, el aprendiz ha ganado 120 niveles de hechizos y 24 puntos de experiencia. El total de 15 años de aprendizaje utilizando este modelo es de 241 puntos de experiencia y 120 niveles de hechizos."
+    }
+   ]
+  }
+ ]
+}

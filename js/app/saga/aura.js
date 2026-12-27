@@ -8,6 +8,7 @@ import { S, SEASONS } from './state.js';
 import { falta, field, inp, openModal, pjsSorted, sel, toast } from './core.js';
 import { numv, porElegir } from './rules.js';
 import { ctxId, esAjena } from './alianzactx.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const d10 = () => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % 10; };
 /* a stress die: a 1 rolls again and doubles; a 0 is a botch when there are botch dice, and counts as 10 when there are none */
@@ -135,6 +136,7 @@ function openCalculoAura(f, guarda, sagaAura) {
     const rows = []; let dact = 0, dlat = 0, dadosNuevos = dados, n = 1;
     const una = () => {
       const s = stress(dados), total = s.v + Math.abs(m.mod), r = resultado(fort, total, s.v === 0 && s.pifia > 0);
+      anotaTirada({ n: 'Cambio del aura', d: s, total: total, pifia: s.v === 0 ? s.pifia : 0 });
       if (!r.caso && total >= 21) n++;
       const tot = Math.min(total, 20);
       const rr = r.caso ? r : resultado(fort, tot, false);

@@ -10,8 +10,8 @@
 import { ARTS, artOf, h, R, scrollHint } from '../base.js';
 import { page } from '../views.js';
 import { S, SEASONS } from './state.js';
-import { falta, field, inp, openModal, sagaChanged, sagaCrumbs, sel, statusNote } from './core.js';
-import { canWrite, curSeason, numv, reservaVis, VIS_PRODS, visAnual, visNivel, visNivelTxt, VIS_PROD } from './rules.js';
+import { falta, field, inp, openModal, sagaChanged, sagaCrumbs, sel, statusNote, toast } from './core.js';
+import { puede, SIN_PERMISO, canWrite, curSeason, numv, reservaVis, VIS_PRODS, visAnual, visNivel, visNivelTxt, VIS_PROD } from './rules.js';
 import { openVisEditor, openVisPlata } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { visPermanentes } from './aegis.js';
@@ -50,7 +50,8 @@ function viewVisAlianza(tab) {
 
 // a source of the book comes without its productivity: the moderate one, until the master changes it (a player could not, and it would give no vis)
 const delLibro = filas => anadeFuentesVis(filas.map(x => Object.assign({}, x, { prod: x.prod || 'moderada' })));
-const botonFuente = () => boton('Añadir una fuente de vis', () => openFuenteVis(), 'btn', 'Cualquiera de la saga puede añadirla');
+const acciones = (content, L) => { const l = L.filter(Boolean); if (l.length) content.appendChild(h('div', { class: 'actions' }, l)); };
+const botonFuente = () => boton('Añadir una fuente de vis', () => openFuenteVis(), 'btn');
 function reserva(content, f, V) {
   const perm = visPermanentes(f), anual = f.fin.visf.reduce((t, x) => t + visAnual(x, f.fin), 0), [ca, ce] = curSeason();
   content.appendChild(R.stats({ items: [{ l: 'Vis en reserva', v: String(V.total), s: 'peones' }, { l: 'Técnicas', v: String(V.tec) }, { l: 'Formas', v: String(V.forma) },
@@ -60,23 +61,23 @@ function reserva(content, f, V) {
     document.createTextNode(V.archivo ? ' La reserva suma la del archivo («' + V.archivo.doc.title + '») y los movimientos apuntados en la web.' : '')]));
   const con = visContaminada();
   Object.keys(con).forEach(k => content.appendChild(h('p', { class: 'note vis-con' }, [h('b', { text: 'Vis ' + VIS_NOM[k] + ' en la reserva: ' + peones(con[k]) + '. ' }), VIS_AVISO[k]])));
-  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [botonFuente(), boton('Añadir movimiento de vis', () => openVisEditor(null, ca, ce)), boton('Vender o comprar vis por plata', () => openVisPlata(ca, ce))]));
+  acciones(content, [puede('fuentes') && botonFuente(), puede('vis') && boton('Añadir movimiento de vis', () => openVisEditor(null, ca, ce)), puede('vis') && puede('tesoreria') && boton('Vender o comprar vis por plata', () => openVisPlata(ca, ce))]);
   content.appendChild(h('h2', { class: 'sheet-h', text: 'Reserva por Arte' }));
   content.appendChild(reservaPorArte(V.arte, { simbolo: true }));
 }
 function fuentes(content, f, vt, guarda) {
-  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [botonFuente()].concat(S.owner === true && f.fin.visf.length ? [boton('Editar las fuentes de vis', () => editFinanzas(f, guarda, vt, 'visf'))] : [])));
-  fuentesVis(content, f, guarda, canWrite() ? delLibro : null);
+  acciones(content, [puede('fuentes') && botonFuente(), puede('ficha') && f.fin.visf.length && boton('Editar las fuentes de vis', () => editFinanzas(f, guarda, vt, 'visf'))]);
+  fuentesVis(content, f, puede('ficha') ? guarda : null, puede('fuentes') ? delLibro : null);
 }
 function movimientos(content, V) {
   const A = V.archivo, [ca, ce] = curSeason();
-  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [boton('Añadir movimiento de vis', () => openVisEditor(null, ca, ce), 'btn'), boton('Vender o comprar vis por plata', () => openVisPlata(ca, ce))]));
+  acciones(content, [puede('vis') && boton('Añadir movimiento de vis', () => openVisEditor(null, ca, ce), 'btn'), puede('vis') && puede('tesoreria') && boton('Vender o comprar vis por plata', () => openVisPlata(ca, ce))]);
   // the archive's ledger, which the web's movements follow, or only the web's
   content.appendChild(R.visledger(A && A.ledger ? Object.assign({}, A.ledger, { live: true }) : { id: 'vis-alianza', live: true, rows: [] }));
   if (A) content.appendChild(h('p', { class: 'fh' }, ['La hoja del archivo: ', h('a', { href: '#' + A.doc.id + '--' + A.sheet.id, text: A.doc.title + ' · ' + A.sheet.title }), '.']));
 }
 function permanentes(content, f) {
-  const L = permanentesNodos(f, { propia: true, can: canWrite() && S.owner === true, abre: p => import('./creadoralianza.js').then(m => m.abrirCreador({ id: 'propia', _paso: p })) });
+  const L = permanentesNodos(f, { propia: true, can: puede('ficha'), abre: p => import('./creadoralianza.js').then(m => m.abrirCreador({ id: 'propia', _paso: p })) });
   L.forEach(x => content.appendChild(x));
   // (the ledger only has what is written in it, so nothing is counted twice)
   content.appendChild(L.length ? h('p', { class: 'fh', text: 'No se restan solos de la reserva: apunta cada año el movimiento cuando se lancen.' })
@@ -86,6 +87,7 @@ function permanentes(content, f) {
 /* a new source of vis, by the master or any player: saved at the end of the covenant's list (the movements of the seasons know each
    source by its place in it). It costs no Build Points: those are chosen in the covenant's editor */
 function openFuenteVis() {
+  if (!puede('fuentes')) { toast(SIN_PERMISO); return; }
   const x = { n: '', arte: '', prod: 'moderada', peones: '', est: '3' };
   const nIn = inp('', v => { x.n = v; }, { placeholder: 'El roble del claro, la fuente helada…', maxlength: '80' });
   const aS = sel([['', '—']].concat(ARTS), '', v => { x.arte = v; }), niv = VIS_PROD[visNivel(fichaPropia().f.fin)];

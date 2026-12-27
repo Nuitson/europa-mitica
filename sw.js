@@ -1,13 +1,23 @@
-/* Europa Mítica: keeps the page in this browser so the game aids open without a connection.
-   Network first: online, every file comes fresh from the server (and refreshes the copy); offline, or when the network
-   takes too long, the copy answers. The saga's server (api/api.php) is never cached: its data stay live, and writes
-   (POST) never reach this worker.
-   The hosting tells browsers to keep .js and .css for a month (Cache-Control: max-age=2592000), so «fresh from the
-   server» has to say so: every request asks the server (cache: 'no-cache', a short 304 when nothing changed), and a new
-   version fetches all its files again (cache: 'reload'). When a new version replaces an older one, the open tabs
-   reload once, so they stop running the old files.
+/* Europa Mítica: guarda la web en este navegador para abrirla sin conexión y para que una versión nueva solo descargue lo que cambia.
+
+   Huellas. api/huellas.php da la huella (SHA-1 recortado) de cada archivo de FILES. Cada versión es una caché completa
+   («europa-mitica-v…»). Al instalar una, los archivos que la anterior ya tiene con la misma huella se copian de ella (se comprueba
+   su contenido, así que vale también para cachés sin huellas) y solo se descargan los demás.
+
+   En la web pública. En cada navegación se piden a la vez index.html y las huellas:
+   · si las huellas son las de la copia, esa pestaña se sirve de la copia, sin preguntar al servidor archivo por archivo;
+   · si algo ha cambiado (aunque nadie haya subido CACHE), esa pestaña va entera a la red, y en segundo plano se prepara una caché
+     nueva (solo se descargan los archivos cambiados) que sustituye a la otra cuando está completa; a las demás pestañas se les
+     avisa («nueva-version», gate.js);
+   · cada pestaña se queda con su juego de archivos (la caché vieja no se borra mientras la use alguna): no se mezclan versiones.
+   Sin huellas (el servidor falla) todo sigue como antes: red primero y la copia si no hay red o tarda.
+   En localhost y 127.0.0.1, red primero siempre (ahí se programa).
+
+   El servidor de la saga (api/) nunca se guarda, salvo las imágenes (em-imagenes); libros/ tampoco.
+   The hosting tells browsers to keep .js and .css for a month, so every request that goes to the network asks the server
+   (cache: 'no-cache', a short 304 when nothing changed).
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v650';
+const CACHE = 'europa-mitica-v651';
 const FILES = [
   './',
   'index.html',
@@ -32,6 +42,85 @@ const FILES = [
   'js/app/guiassocietates.js',
   'js/app/blocks.js',
   'js/app/libroguia.js',
+  'js/app/librostexto.js',
+  'js/app/saga/librotexto.js',
+  'js/app/saga/tmcalc_a.js',
+  'data/tm-a.json',
+  'js/app/saga/tmcalc_b.js',
+  'data/tm-b.json',
+  'js/app/saga/tmcalc_c.js',
+  'data/tm-c.json',
+  'js/app/saga/tmcalc_d.js',
+  'data/tm-d.json',
+  'js/app/saga/tmcalc_e.js',
+  'data/tm-e.json',
+  'js/app/saga/tmcalc_f.js',
+  'data/tm-f.json',
+  'js/app/saga/tmcalc_g.js',
+  'data/tm-g.json',
+  'js/app/saga/rfcalc_a.js',
+  'data/rf-a.json',
+  'js/app/saga/rfcalc_b.js',
+  'data/rf-b.json',
+  'js/app/saga/rfcalc_c.js',
+  'data/rf-c.json',
+  'js/app/saga/rfcalc_d.js',
+  'data/rf-d.json',
+  'js/app/saga/apcalc_a.js',
+  'data/ap-a.json',
+  'js/app/saga/apcalc_b.js',
+  'data/ap-b.json',
+  'js/app/saga/apcalc_c.js',
+  'data/ap-c.json',
+  'js/app/saga/apcalc_d.js',
+  'data/ap-d.json',
+  'js/app/saga/ancalc_a.js',
+  'js/app/saga/ancalc_b.js',
+  'js/app/saga/ancalc_c.js',
+  'js/app/saga/ancalc_d.js',
+  'js/app/saga/ancalc_e.js',
+  'js/app/saga/ancalc_f.js',
+  'js/app/saga/ancalc_g.js',
+  'js/app/saga/ancalc_h.js',
+  'js/app/saga/ancalc_i.js',
+  'data/an-a.json',
+  'data/an-b.json',
+  'data/an-c.json',
+  'data/an-d.json',
+  'data/an-e.json',
+  'data/an-f.json',
+  'data/an-g.json',
+  'data/an-h.json',
+  'data/an-i.json',
+  'js/app/saga/hmcalc_a.js',
+  'js/app/saga/hmcalc_b.js',
+  'js/app/saga/hmcalc_c.js',
+  'js/app/saga/hmcalc_d.js',
+  'js/app/saga/hmcalc_e.js',
+  'js/app/saga/hmcalc_f.js',
+  'data/hm-a.json',
+  'data/hm-b.json',
+  'data/hm-c.json',
+  'data/hm-d.json',
+  'data/hm-e.json',
+  'data/hm-f.json',
+  'js/app/saga/rvcalc_a.js',
+  'js/app/saga/rvcalc_b.js',
+  'js/app/saga/rvcalc_c.js',
+  'js/app/saga/rvcalc_d.js',
+  'data/rv-a.json',
+  'data/rv-b.json',
+  'data/rv-c.json',
+  'data/rv-d.json',
+  'data/ib-a.json',
+  'data/ib-b.json',
+  'data/ib-c.json',
+  'data/ib-d.json',
+  'data/ib-e.json',
+  'data/ib-f.json',
+  'data/ib-g.json',
+  'data/ib-h.json',
+  'data/ib-i.json',
   'js/app/dudosos.js',
   'js/app/creation/editor.js',
   'js/app/creation/rules.js',
@@ -44,6 +133,9 @@ const FILES = [
   'js/app/saga/correspondenciamaster.js',
   'viaje/index.html',
   'js/app/main.js',
+  'js/app/carga.js', 'js/app/saga/todo.js',
+  'js/app/saga/historial.js', 'js/app/saga/permisos.js', 'js/app/saga/copias.js', 'js/app/saga/registrotiradas.js', 'js/app/saga/mesa.js', 'js/app/saga/mesacombate.js', 'js/app/saga/agenda.js',
+  'manifest.json', 'img/app/icono-180.png', 'img/app/icono-192.png', 'img/app/icono-512.png', 'img/app/icono-lleno-512.png',
   'js/app/master.js',
   'js/app/saga/alianza.js',
   'js/app/saga/alianzahojas.js',
@@ -369,6 +461,13 @@ const FILES = [
   'data/es/ri-d.json',
   'data/es/ri-e.json',
   'data/es/ri-f.json',
+  'data/es/tm-a.json',
+  'data/es/tm-b.json',
+  'data/es/tm-c.json',
+  'data/es/tm-d.json',
+  'data/es/tm-e.json',
+  'data/es/tm-f.json',
+  'data/es/tm-g.json',
   'data/rd-a.json',
   'data/rd-b.json',
   'data/rd-c.json',
@@ -582,6 +681,12 @@ const FILES = [
   'img/artes/color/vi.png',
   'img/escudo-iberia.svg',
   'img/escudo-provenza.svg',
+  'img/escudo-loch-leglean.svg',
+  'img/escudo-rin.svg',
+  'img/escudo-roma.svg',
+  'img/escudo-tebas.svg',
+  'img/escudo-levante.svg',
+  'img/escudo-novgorod.svg',
   'img/i0.webp',
   'img/i1.webp',
   'img/i2.webp',
@@ -600,43 +705,220 @@ const FILES = [
 ];
 const FONTS = /^(fonts\.googleapis\.com|fonts\.gstatic\.com)$/;
 const TIMEOUT = 4000; // after this, answer from the copy and let the network refresh it in the background
+const PREFIJO = 'europa-mitica-';
+const META = 'em-sw';          // qué caché es la buena y con cuál se sirve cada pestaña
+const FUENTES = 'em-fuentes';  // las fuentes no cambian: no se tiran con cada versión
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(self.location.hostname);
+const RAIZ = new URL('./', self.location.href);
+const URL_HUELLAS = new URL('__huellas.json', RAIZ).href; // (dentro de cada caché: las huellas de lo que guarda)
+const url = f => new URL(f, RAIZ).href;
 
+/* ---------- huellas y lo que se recuerda */
+async function huellas() {
+  try {
+    const res = await fetch(url('api/huellas.php'), { cache: 'no-store' });
+    const h = res.ok ? await res.json() : null;
+    return h && typeof h.v === 'string' && h.f && typeof h.f === 'object' ? h : null;
+  } catch (e) { return null; }
+}
+async function sha(res) {
+  const d = await crypto.subtle.digest('SHA-1', await res.arrayBuffer());
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 10);
+}
+const resumen = f => f ? Object.keys(f).sort().map(k => k + f[k]).join('|') : '';
+const iguales = (a, b) => !!a && !!b && resumen(a) === resumen(b);
+async function corto(f) { return (await sha(new Response(resumen(f)))).slice(0, 8); }
+async function lee(cache, clave) { const r = await (await caches.open(cache)).match(clave); return r ? r.json().catch(() => null) : null; }
+async function pon(cache, clave, dato) { await (await caches.open(cache)).put(clave, new Response(JSON.stringify(dato), { headers: { 'Content-Type': 'application/json' } })); }
+let actualMem = null;
+async function actual() {
+  if (actualMem && await caches.has(actualMem.c)) return actualMem;
+  let d = await lee(META, url('__actual'));
+  if (!d || !(await caches.has(d.c))) d = { c: CACHE };
+  const h = await lee(d.c, URL_HUELLAS);
+  return (actualMem = { c: d.c, f: h && h.f || null });
+}
+async function usa(nombre) { actualMem = null; await pon(META, url('__actual'), { c: nombre }); }
+
+/* ---------- cada pestaña con su juego: { c: caché, red: va a la red, d: resumen de lo que está viendo, t } */
+const pins = new Map();
+async function fija(id, pin) {
+  if (!id) return;
+  pin.t = Date.now();
+  pins.set(id, pin);
+  await pon(META, url('__pin/' + id), pin);
+}
+async function pinDe(id) {
+  if (!id) return null;
+  if (pins.has(id)) return pins.get(id);
+  const p = await lee(META, url('__pin/' + id));
+  if (p) pins.set(id, p);
+  return p;
+}
+/* borra las cachés viejas que ya no usa ninguna pestaña abierta */
+async function limpia() {
+  const vivas = new Set((await self.clients.matchAll({ includeUncontrolled: true, type: 'all' })).map(c => c.id));
+  const meta = await caches.open(META), usadas = new Set([(await actual()).c, construyendo]);
+  for (const req of await meta.keys()) {
+    const id = req.url.split('__pin/')[1];
+    if (!id) continue;
+    const p = await lee(META, req.url);
+    if (p && (vivas.has(id) || Date.now() - p.t < 60000)) usadas.add(p.c);
+    else { await meta.delete(req); pins.delete(id); }
+  }
+  // (las de una versión posterior no se tocan: la estará instalando su sw.js)
+  const num = k => Number((/-v(\d+)/.exec(k) || [])[1]) || 0;
+  await Promise.all((await caches.keys()).filter(k => k.startsWith(PREFIJO) && num(k) <= num(CACHE) && !usadas.has(k)).map(k => caches.delete(k)));
+}
+async function avisa(digest) {
+  for (const c of await self.clients.matchAll({ type: 'window' })) {
+    const p = await pinDe(c.id);
+    if (!p || !digest || p.d !== digest) c.postMessage({ tipo: 'nueva-version' });
+  }
+}
+
+/* ---------- construir una caché: copia de «vieja» lo que no ha cambiado y descarga lo demás.
+   Devuelve si todo está y coincide con las huellas; lanza si la red falla y «todo» pide el juego completo */
+async function construye(nombre, lista, f, vieja, todo) {
+  const nueva = await caches.open(nombre), antes = vieja && vieja !== nombre ? await caches.open(vieja) : null;
+  let bien = true, i = 0;
+  const uno = async nom => {
+    const esperada = f && f[nom];
+    if (antes && esperada) {
+      const copia = await antes.match(url(nom));
+      if (copia && await sha(copia.clone()) === esperada) { await nueva.put(url(nom), copia); return; }
+    }
+    let res = null;
+    try { res = await fetch(url(nom), { cache: 'no-cache' }); } catch (e) { res = null; }
+    if (!res || !res.ok) {
+      // un archivo que no está en las huellas no existe en el servidor: como antes, se sigue sin él
+      if (todo && f && esperada) throw new Error('sin ' + nom);
+      bien = false;
+      return;
+    }
+    if (esperada && await sha(res.clone()) !== esperada) bien = false;
+    await nueva.put(url(nom), res);
+  };
+  const obrero = async () => { while (i < lista.length) await uno(lista[i++]); };
+  await Promise.all(Array.from({ length: 8 }, obrero));
+  return bien;
+}
 self.addEventListener('install', e => {
-  // one missing file must not leave the whole site without a copy; each is checked with the server (an unchanged one comes back as a
-  // short «not modified», not downloaded again)
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'no-cache' })).catch(() => null)))).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const h = await huellas();
+    const habia = (await caches.keys()).filter(k => k.startsWith(PREFIJO) && k !== CACHE);
+    const meta = await lee(META, url('__actual'));
+    const vieja = meta && habia.includes(meta.c) ? meta.c : habia[habia.length - 1];
+    // al actualizar, si la red falla a medias no se instala (se reintenta en otra visita) y la versión anterior sigue entera
+    const bien = await construye(CACHE, FILES, h && h.f, vieja, !!vieja);
+    // solo con un juego completo y comprobado se sirve de la copia; si no, red primero
+    const c = await caches.open(CACHE);
+    if (h && bien && h.v === CACHE) await pon(CACHE, URL_HUELLAS, { f: h.f });
+    else await c.delete(URL_HUELLAS);
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    const viejas = (await caches.keys()).filter(k => k.startsWith('europa-mitica-') && k !== CACHE);
-    await Promise.all(viejas.map(k => caches.delete(k)));
+    const viejas = (await caches.keys()).filter(k => k.startsWith(PREFIJO) && k !== CACHE);
+    await usa(CACHE);
     await self.clients.claim();
     // an update, not the first visit: the open tabs still run the old files; they are told (gate.js shows «Hay una versión nueva»), not
     // reloaded by force, so nobody loses what they are writing
-    if (viejas.length) (await self.clients.matchAll({ type: 'window' })).forEach(c => c.postMessage({ tipo: 'nueva-version' }));
+    if (viejas.length) { const a = await actual(); await avisa(a.f ? await corto(a.f) : ''); }
+    await limpia();
   })());
 });
 
-async function fromNetwork(req, cache) {
-  const res = await fetch(req, { cache: 'no-cache' });
-  if (res.ok || res.type === 'opaque') await cache.put(req, res.clone());
-  return res;
+/* el servidor tiene algo distinto de la copia: se prepara aparte y se cambia entera cuando está completa */
+let preparando = null, construyendo = null;
+function actualiza(h) {
+  if (!h || preparando) return preparando || Promise.resolve();
+  return (preparando = (async () => {
+    // (un sw.js nuevo en el servidor: que lo instale él)
+    if (h.v !== CACHE) { await self.registration.update().catch(() => null); return; }
+    const a = await actual();
+    if (iguales(h.f, a.f)) return;
+    const digest = await corto(h.f), nombre = CACHE + '-' + digest;
+    construyendo = nombre;
+    try {
+      if (await construye(nombre, Object.keys(h.f), h.f, a.c, true)) {
+        await pon(nombre, URL_HUELLAS, { f: h.f });
+        await usa(nombre);
+        await avisa(digest);
+        await limpia();
+      } else await caches.delete(nombre);
+    } catch (e) { await caches.delete(nombre); }
+  })().finally(() => { preparando = null; construyendo = null; }));
 }
-async function networkFirst(e) {
-  const req = e.request, cache = await caches.open(CACHE);
-  const net = fromNetwork(req, cache);
+
+/* ---------- servir */
+/* red primero; escribe: la respuesta refresca la copia (nunca en una caché con huellas lo que ellas cubren) */
+async function redPrimero(e, cache, escribe, copiaDe) {
+  const req = e.request;
+  const net = fetch(req, { cache: 'no-cache' }).then(async res => { if (res.ok && escribe) await cache.put(req, res.clone()); return res; });
   e.waitUntil(net.catch(() => null)); // a late answer still refreshes the copy
   const late = new Promise(ok => setTimeout(ok, TIMEOUT, null));
   try {
     const res = await Promise.race([net, late]);
     if (res) return res;
   } catch (err) { /* offline: the copy answers */ }
-  const copy = await cache.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await cache.match('index.html') : null);
-  return copy || net; // no copy: wait for the network after all, or its error
+  return (await copiaDe()) || net; // no copy: wait for the network after all, or its error
 }
-async function cacheFirst(e) {
-  const cache = await caches.open(CACHE);
-  return (await cache.match(e.request)) || fromNetwork(e.request, cache);
+const clave = u => { const r = u.pathname.slice(RAIZ.pathname.length); return r === '' ? './' : decodeURIComponent(r); };
+
+async function archivo(e, u) {
+  const pin = await pinDe(e.clientId), a = await actual();
+  const nombre = pin && await caches.has(pin.c) ? pin.c : a.c;
+  const cache = await caches.open(nombre);
+  const f = nombre === a.c ? a.f : ((await lee(nombre, URL_HUELLAS)) || {}).f;
+  const cubierto = !!(f && f[clave(u)]);
+  const copia = () => cache.match(e.request, { ignoreSearch: true });
+  // (sin pestaña conocida, red primero)
+  if (!LOCAL && cubierto && pin && !pin.red) return (await copia()) || fetch(e.request, { cache: 'no-cache' });
+  return redPrimero(e, cache, !cubierto || LOCAL, copia);
+}
+
+async function navega(e, u) {
+  e.waitUntil(limpia().catch(() => null));
+  const a = await actual(), cache = await caches.open(a.c), id = e.resultingClientId;
+  const copia = async () => (await cache.match(e.request, { ignoreSearch: true })) || cache.match(url('index.html'));
+  const digest = a.f ? await corto(a.f) : '';
+  if (LOCAL) { await fija(id, { c: a.c, red: true, d: digest }); return redPrimero(e, cache, true, copia); }
+
+  const net = fetch(e.request, { cache: 'no-cache' }).then(r => r, () => null);
+  const hp = huellas();
+  const tarde = ms => new Promise(ok => setTimeout(ok, ms, 'tarde'));
+  const deCopia = async () => { await fija(id, { c: a.c, red: false, d: digest }); return copia(); };
+  const res = await Promise.race([net, tarde(TIMEOUT)]);
+
+  // sin huellas guardadas: como antes (y si ahora hay huellas, se prepara una copia comprobada)
+  if (!a.f) {
+    await fija(id, { c: a.c, red: true, d: '' });
+    e.waitUntil(hp.then(actualiza));
+    if (res && res !== 'tarde') { if (res.ok) e.waitUntil(cache.put(e.request, res.clone())); return res; }
+    return (await copia()) || (await net) || Response.error();
+  }
+  // sin red, lenta o con error: la copia entera
+  if (!res || res === 'tarde' || !res.ok) {
+    e.waitUntil(hp.then(actualiza));
+    return (await deCopia()) || (await net) || Response.error();
+  }
+  const h = await Promise.race([hp, tarde(2500)]);
+  if (h === 'tarde') { e.waitUntil(hp.then(actualiza)); return (await deCopia()) || res; }
+  if (h && iguales(h.f, a.f)) return (await deCopia()) || res;
+  // ha cambiado algo (o las huellas fallan): esta pestaña, entera de la red
+  await fija(id, { c: a.c, red: true, d: h ? await corto(h.f) : '' });
+  if (h) e.waitUntil(actualiza(h));
+  return res;
+}
+async function fuente(e) {
+  const cache = await caches.open(FUENTES);
+  const copy = await cache.match(e.request);
+  if (copy) return copy;
+  const res = await fetch(e.request);
+  if (res.ok || res.type === 'opaque') e.waitUntil(cache.put(e.request, res.clone()).catch(() => null));
+  return res;
 }
 // the saga's images (api/imagen.php?…): an address names one upload, which never changes; kept in their own cache, which a new
 // version of the web does not empty, and looked up by the whole address (never another image's)
@@ -651,9 +933,12 @@ async function imagen(e) {
 }
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  const url = new URL(e.request.url);
-  if (url.origin === location.origin && /\/libros\//.test(url.pathname)) return; // the books' PDFs are big: the browser fetches them itself, never kept here
-  if (url.origin === location.origin && /\/api\/imagen\.php$/.test(url.pathname)) e.respondWith(imagen(e));
-  else if (url.origin === location.origin) e.respondWith(networkFirst(e));
-  else if (FONTS.test(url.hostname)) e.respondWith(cacheFirst(e)); // a font's address never changes its content
+  const u = new URL(e.request.url);
+  if (u.origin === location.origin) {
+    if (/\/libros\//.test(u.pathname)) return; // the books' PDFs are big: the browser fetches them itself, never kept here
+    if (/\/api\/imagen\.php$/.test(u.pathname)) e.respondWith(imagen(e));
+    else if (/\/api\//.test(u.pathname)) return; // la saga, siempre en vivo
+    else if (e.request.mode === 'navigate') e.respondWith(navega(e, u));
+    else e.respondWith(archivo(e, u));
+  } else if (FONTS.test(u.hostname)) e.respondWith(fuente(e)); // a font's address never changes its content
 });

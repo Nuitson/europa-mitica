@@ -1,0 +1,631 @@
+{
+ "fuente": "«Magia Antigua» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "f-heron",
+   "n": "Herón de Alejandría",
+   "pags": "75-76",
+   "pdf": 75,
+   "bloques": [
+    {
+     "h": "Herón de Alejandría"
+    },
+    {
+     "p": "Los antiguos también describen como Mecánicos a los trabajadores milagrosos, algunos de los cuales trabajan por medio de la neumática, como Herón en su Pneumática, otros usando cuerdas y sogas, pensando en imitar los movimientos de los seres vivos, como Herón en sus Autómatas y Equilibrios, ... o usando el agua para dar la hora, como Herón en su Hidria, que parece tener afinidades con la ciencia de los relojes de sol."
+    },
+    {
+     "p": "—Pappus, Libro VIII Colección Matemática"
+    },
+    {
+     "p": "A lo largo de su historia, Alejandría ha sido la encrucijada del Mediterráneo oriental. Durante siglos, el Museo y la Biblioteca Real vieron a eruditos de diferentes culturas reunirse para intercambiar enseñanzas y conocimientos. Herón de Alejandría, que vivió allí en el siglo I d.C., escribió extensamente sobre matemáticas, física, neumática y mecánica. Sus estudios de metafísica, que compartió con sus mejores alumnos, le permitieron derivar ciertos principios subyacentes a la teoría neoplatónica. Esto condujo a la formación de una pequeña orden de mecánicos-magos, conocidos históricamente como los Mecánicos, o trabajadores maravilla de Herón."
+    },
+    {
+     "p": "Según Herón, todos los objetos mecánicos tienen una parte teórica y otra manual, la parte teórica está compuesta por la geometría, aritmética, astronomía y física necesarias para diseñarlos, y la parte manual es la metalurgia, la arquitectura, la carpintería o la pintura necesarias para construirlos."
+    },
+    {
+     "p": "Los Mecánicos imbuyeron los objetos mechanicas con habilidades maravillosas a través de la unión de estas dos partes. Entre los más famosos de estos “mechanicas” estaban un exquisito ruiseñor cantor perteneciente a Justiniano el Grande, y un espectáculo de marionetas automatizado que retrataba la vida de los dioses y los hombres, fabricado por el propio Herón."
+    },
+    {
+     "p": "Los Mecánicos se extendieron por todo el Imperio oriental pero la mayoría de ellos permanecieron en Alejandría, aprovechando su Biblioteca y Museo. Seguían siendo una rareza, ya que su magia requería tanto fondos considerables como un nivel de educación prohibitivo. A medida que el cristianismo crecía en poder, los eruditos neoplatónicos que formaban el núcleo de practicantes del grupo se convirtieron en blanco de persecuciones lo que redujo aún más su número. Los Mecánicos desaparecieron en algún momento del siglo V. Theon y su hija Hipatia, ambos figuras prominentes durante los últimos años de la Biblioteca de Alejandría, estaban entre sus últimos miembros conocidos."
+    },
+    {
+     "p": "Gran parte de sus conocimientos se perdieron durante el siglo IV cuando el Imperio Bizantino destruyó los trabajos de Herón como una herejía pagana. Irónicamente, la Iglesia posteriormente adoptó las obras de Herón que sobrevivieron siglos después, al igual que las de Aristóteles y muchos otros filósofos antiguos. Esto permitió que muchas de sus obras sobrevivieran, preservando algunos de los conocimientos de los Mecánicos."
+    },
+    {
+     "h": "Aumentar la Biblioteca"
+    },
+    {
+     "p": "Los secretos de Herón son desconocidos para la gran Orden de Hermes. Si los magos opinan sobre él, asumen que las obras de Herón son tratados filosóficos mundanos y que los rumores de sus construcciones mágicas son solo eso, rumores. Los magos con acceso a copias incorruptas de los textos de Herón pueden usarlos para redescubrir sus secretos e incorporarlos a la teoría Hermética. Los grupos que no deseen incluir la Mecánica en su juego pueden seguir usando sus textos en historias, ya que las enseñanzas de Herón jugaron un papel importante en el aprendizaje medieval."
+    },
+    {
+     "h": "Libros"
+    },
+    {
+     "p": "Los escritos de Herón son útiles summae y tractatus sobre Artes Liberales y Philosophiae, particularmente sobre los principios de geometría, astronomía y matemáticas. Sin embargo, pocos de los escribas que transcribieron los antiguos pergaminos poseían la Virtud Sobrenatural Mecánica de Herón, lo que hacía que esas copias no tuvieran ningún valor para la investigación de la Mecánica (véase más abajo)."
+    },
+    {
+     "p": "Otros escritores neoplatónicos como Apolonio y Teón fueron Mecánicos de Herón, y sus obras también podrían contener pistas que ayuden a integrar las enseñanzas de Herón en la teoría Hermética."
+    },
+    {
+     "h": "Reliquias del Imperio"
+    },
+    {
+     "p": "Una Mecánica siempre fue una rareza, pero descubrir una en el siglo XIII no es imposible, ya que tienen un valor considerable como objetos de arte. La práctica se extinguió hace casi mil años y la mayoría de las Mecánicas son aún más antiguas, por lo que hay una muy pequeña probabilidad de que alguna Mecánica siga funcionando. Los comerciantes o académicos podrían tratar de vender una que esté rota a una Alianza como una curiosidad. Aunque la reparación de tales objetos es imposible sin la Virtud Mecánica de Herón, su estudio revela que estos artículos poseen una intrincada magia que apunta hacia nuevos potenciales en la teoría Hermética."
+    },
+    {
+     "caja": "Habilidad Mecánica de Herón",
+     "p": [
+      "Conocimiento de lo que es una Mecánica, cómo construirla y cómo usarla. Utilizada principalmente en el laboratorio para construir una Mecánica (ver arriba).",
+      "Especialidades: Inventar la Mecánica, construir el Anima, trabajar con un material determinado. (Sobrenatural)"
+     ]
+    },
+    {
+     "h": "Política de las Casas"
+    },
+    {
+     "p": "Varias casas podrían estar muy interesadas en redescubrir las técnicas de Herón e incorporarlas a la teoría Hermética. Naturalmente, los Bonisagus estarían fascinados con las posibilidades -especialmente la creación de objetos mágicos sensibles. El mago que descubriera una forma de imbuir de inteligencia a un objeto como lo hicieron los seguidores de Herón cosecharía fama instantánea."
+    },
+    {
+     "p": "La Casa Verditius mantiene un virtual estrangulamiento en la creación de autómatas y complejos objetos mágicos en la Orden. La Mecánica de Herón les interesaría mucho, tanto para preservar su monopolio como para incorporar sus técnicas a su propio repertorio. Un método de producir objetos con menos vis sería una bendición para la Casa, así como una grave amenaza los objetos con una naturaleza mutable. Los métodos de Herón para crear objetos mágicos y autómatas no tienen relación con los utilizados por la Casa (Houses of Hermes: Mystery Cults, página 128). La combinación de las dos tradiciones puede resultar fructífera -o ser totalmente imposible."
+    },
+    {
+     "p": "Las posibilidades militares de la Mecánica no se pasan por alto en la Casa Tremere. Los aparatos de Herón son sumamente versátiles, y poseen una flexibilidad desconocida hasta ahora. Tales propiedades los hacen muy útiles para apoyar operaciones prolongadas."
+    }
+   ]
+  },
+  {
+   "id": "f-mecanica",
+   "n": "La Mecánica de Herón",
+   "pags": "76-79",
+   "pdf": 76,
+   "bloques": [
+    {
+     "h": "El arte de Herón: Mecánica"
+    },
+    {
+     "p": "La nueva Virtud sobrenatural mayor, Mecánica de Herón, representa las técnicas mágicas descritas en este capítulo. Un practicante superviviente de esta disciplina podría enseñarla a un personaje con el Don usando las reglas para el aprendizaje de Habilidades Sobrenaturales (ver ArM5, página 248). Dado que cualquier mago debe restar sus puntuaciones de Arte del Total de Estudio, el mago que busque usar estas técnicas procedería de una manera más sabia si intentara integrar los principios de la Mecánica de Herón en la teoría Hermética en lugar de aprenderla."
+    },
+    {
+     "h": "Integrar la Mecánica de Herón en la teoría Hermética"
+    },
+    {
+     "p": "Un mago que intente incorporar los principios subyacentes de la Mecánica de Herón en la teoría Hermética requiere un Avance en la teoría Hermética (ver la Introducción). La integración de la Mecánica de Herón requiere los siguientes dos Avances sugeridos: Objeto Mutable y Objeto Despierto."
+    },
+    {
+     "p": "Antes de comenzar, el mago debe obtener versiones incorruptas de los textos de Herón y de la Mecánica de trabajo. El estudio de estos permite al mago obtener Aprehensión y proporciona un bono único al Total de Laboratorio del mago al inventar un objeto Hermético que imite los efectos de una Mecánica estudiada o una Mecánica descrita en uno de los textos de Herón. La Mecánica proporciona un bonus igual a la magnitud del efecto del objeto. Los textos no corrompidos proporcionan una bonificación igual a su Nivel o Calidad (la que sea menor) para inventar un objeto descrito en el texto. Una Mecánica rota no proporciona Aprehensión. Un anima puede proporcionar varias oportunidades de Aprehensión (una para cada uno de sus efectos) o servir como un Maestro (ver la Introducción) a discreción del Director de Juego."
+    },
+    {
+     "c": "Comprensión de la Mecánica"
+    },
+    {
+     "p": "Un mago puede querer usar una Mecánica además de estudiarla. El mago pasa una estación en el laboratorio investigando el objeto según las reglas de “Investigar un encantamiento” (ArM5, página 159). Si el total del estudio generado excede el nivel del efecto en el objeto, el mago entiende el objeto lo suficiente como para usar el objeto además de que posiblemente provea al investigador de Aprehensión."
+    },
+    {
+     "f": "Estudio de una Mecánica: Total de Laboratorio de Intellego + Vim + dado de estrés vs. hechizo del objeto o nivel de efecto"
+    },
+    {
+     "p": "Este estudio se realiza al mismo tiempo que la primera estación dedicada al estudio de la Mecánica."
+    },
+    {
+     "h": "Virtud Sobrenatural Mayor: Mecánica de Herón"
+    },
+    {
+     "p": "Los discípulos de Herón usaron esta virtud para crear y animar objetos mágico-mecánicos llamados Mecánica. El personaje con esta Virtud debe tener el Don y poseer una Virtud que le permita acceder a las Habilidades Académicas. Comienza con una puntuación de 1 en la Habilidad Mecánica de Herón. La habilidad puede ser mejorada por medio del estudio, la práctica o la enseñanza. La Mecánica puede simular cualquier efecto Creo, Rego, Perdo o Muto con Auram, Aquam, Ignem, Mentem o Terram. La Mecánica ordinaria no puede tener más de un efecto, pero la Mecánica despierta (ver más abajo) puede tener varios."
+    },
+    {
+     "p": "La creación de una Mecánica requiere una estación o más de trabajo en un laboratorio, después de lo cual el Mecánico compara su Inteligencia + Habilidad Mecánica de Herón contra el Nivel de Creación de la Mecánica de (3 x el número de magnitudes de efecto en el objeto). Los Mecánicos también pueden agregar la menor entre sus habilidades de Philosophiae o Artes Liberales al total. También pueden recibir beneficios por Genio inventivo, y hacer uso de la Experimentación Arcana (ver ArM5, páginas 152-154). La frecuencia de uso, la Penetración, los activadores y las condiciones (ver ArM5, páginas 97-98) pueden ser utilizados para modificar el efecto imbuido y también afectan su magnitud final. Las Mecánica son normalmente de tamaño humano o más grandes. Hacer uno lo suficientemente pequeño para ser transportado fácilmente aumenta el Nivel de Creación de la Mecánica en 3, o en 6 si el artículo es lo suficientemente pequeño para sostenerlo en una mano. El nivel de creación de la Mecánica disminuye en 3 si el objeto es del tamaño de un carro o un barco. Los efectos de la Mecánica que requieren un tiempo adicional para ser empleados reducen el Nivel de Creación de la Mecánica en 3. (Estos requieren 15 minutos por magnitud de efecto para ser empleados según las reglas de Lanzamiento Ceremonial en ArM5, página 135.) Estas reducciones nunca pueden reducir el Nivel de Creación por debajo de 3. Si el total excede el Nivel de Creación de la Mecánica, el personaje ha creado el objeto con éxito. El fracaso (debido a la experimentación, por ejemplo) indica que se ha perdido tiempo y la mitad de los materiales. Las auras afectan a la Mecánica y su construcción como a los objetos mágicos (ver ArM5, página 269)."
+    },
+    {
+     "c": "Total de Construcción de"
+    },
+    {
+     "f": "Mecánica de Herón: Inteligencia + Habilidad Mecánica de Herón + (la menor entre Philosophiae y Artes Liberales) + aura"
+    },
+    {
+     "c": "Nivel de Creación de la Mecánica:"
+    },
+    {
+     "f": "(3 x Magnitud del efecto Imbuido) + Modificadores"
+    },
+    {
+     "c": "Coste de Creación de la Mecáni-"
+    },
+    {
+     "f": "ca: 1 Libra Mítica por cada 3 puntos del nivel de creación de la Mecánica"
+    },
+    {
+     "c": "Modificadores del Nivel de Creación de la Mecánica Modificador Efecto"
+    },
+    {
+     "p": "Tiempo adicional para em- -3 plearlo"
+    },
+    {
+     "p": "Una Mecánica no requiere vis para construirse, y no es capaz de replicar hechizos que requieran vis o tengan un Alcance mayor que Voz. La Mecánica cuesta una Libra Mítica por cada tres Niveles de Creación de la Mecánica. Un Mecánico puede crear exactamente una Mecánica en una estación; si su Total no excede el nivel requerido para un objeto, no puede construirlo en absoluto."
+    },
+    {
+     "p": "Una de las ventajas de la Mecánica es su flexibilidad. Con una semana de estudio, un Mecánico puede alterar el efecto de una Mecánica siempre y cuando utilice la misma Forma y Técnica originalmente contenida en el objeto. El nuevo nivel de hechizo o efecto no puede ser más alto que el existente (incluyendo modificaciones por alcance, cargas o uso). Cambiar la función del objeto le cuesta al Mecánico una Libra Mítica para intentarlo y requiere una tirada con éxito de Inteligencia + Mecánica de Herón contra un Factor de Dificultad igual al nivel de creación del nuevo elemento. Si la tirada falla, el objeto no se ve afectado pero el dinero y el tiempo se pierden. Una pifia destruye el objeto."
+    },
+    {
+     "f": "Alterar Mecánica: Inteligencia + Habilidad Mecánica de Herón + (la menor de Philosophiae y Artes Liberales) + aura + dado de estrés vs. Factor de Dificultad"
+    },
+    {
+     "f": "Factor de Dificultad: (3 x Magnitud del nuevo efecto imbuido) + factor de tamaño - facilidad de uso"
+    },
+    {
+     "p": "Es posible crear objetos exquisitamente sofisticados e inteligentes, como el Ruiseñor de Justiniano o la Mula de Latón de Saris. Esto requiere despertar la naturaleza interna, el Anima, inherente a una Mecánica. El objeto en cuestión debe ser un simulacrum de una criatura viviente; de lo contrario, se violan los ideales neoplatónicos utilizados por los Mecánicos, produciendo una Mecánica sin vida."
+    },
+    {
+     "p": "Para construir un simulacrum de un animal, primero hay que elegir una especie, y luego consultar la Tabla de Ejemplo de Tamaño para determinar su tamaño (ArM5, página 279). A continuación, seleccionar un material para"
+    },
+    {
+     "caja": "",
+     "p": [
+      "Tamaño de una carreta o bote -3 Fácil de llevar +3 Tamaño de una mano +6"
+     ]
+    },
+    {
+     "h": "Virtud Sobrenatural Mayor: Mecánica de Herón"
+    },
+    {
+     "p": "la construcción utilizando la Tabla de Materiales (ArM5, página 155). Estos factores determinan la Puntuación de Poder Mágico del Anima. Al diseñar un simulacrum, el Mecánico puede añadir un número de puntos a la Puntuación de Poder Mágico igual a la más baja entre sus Habilidades Philosophiae o Artes Liberales. El coste material de la creación del objeto y el intento de despertar su Anima es un número de Libras Míticas igual a su Poder Mágico."
+    },
+    {
+     "f": "Poder Mágico del Anima: Tamaño + Puntos de base de material + (la menor entre Philosophiae y Artes Liberales)"
+    },
+    {
+     "c": "Coste de la Construcción de"
+    },
+    {
+     "f": "Simulacra: 1 Libra Mítica por cada punto de Poder Mágico"
+    },
+    {
+     "p": "El Poder Mágico determina el total de construcción necesario para construirlo. Dado que se trata de una creación mágica, el Poder Mágico es también la Resistencia mágica del autómata. El Mecánico puede construir un número de Puntos de Poder Mágico por estación igual a su Habilidad de Mecánica de Herón + Inteligencia."
+    },
+    {
+     "p": "Una vez construido el simulacrum, el Mecánico compara su Inteligencia más su Habilidad Mecánica de Herón más la menor de sus Habilidades Philosophiae o Artes Liberales con un Nivel de Despertar Anima de 9 más la magnitud del Poder Mágico potencial del objeto. Al igual que con la Mecánica, se requiere un laboratorio y las auras afectan el proceso. Si el total es insuficiente, el Mecánico puede continuar trabajando durante otra estación, agregando un bono acumulativo +1 a su total por cada estación adicional. El Anima se despierta cuando el total del Mecánico en una estación excede el Nivel de Despertar del Anima. Si se interrumpe el trabajo, el objeto resultará destruido."
+    },
+    {
+     "f": "Total Despertar Anima: Inteligencia + Habilidad Mecánica de Herón + (la menor de Philosophiae y Artes Liberales) + Aura"
+    },
+    {
+     "c": "Nivel de Despertar Anima: 9 +"
+    },
+    {
+     "f": "Magnitud del poder mágico de Anima"
+    },
+    {
+     "p": "Una vez que el Anima despierta, es un ser sensible y posee características mentales y físicas basadas en cualquier criatura que emule. Un número de puntos igual a la magnitud de su Poder Mágico puede ser usado para modificar estas características según la creación del personaje ArM5, página 60. Si la criatura base no posee Inteligencia, obtiene Inteligencia +0. Se obtiene al menos un Rasgo de Personalidad basado en la forma o material del cuerpo del Anima (ver ArM5, página 173) como parte de la personalidad de la nueva criatura -estos no cuestan nada y van de -3 a +3. Por ejemplo, un búho dorado podría tener los rasgos de personalidad de sabio o gula. Una vez despierta, el Anima puede aprender habilidades, incluyendo idiomas, según las reglas de entrenamiento e instrucción (ArM5, página 244-247)."
+    },
+    {
+     "p": "Los Animas no son capaces de moverse o hablar por sí mismos y deben tener estas habilidades imbuidas como efectos constantes. En un simulacrum se puede imbuir un número de efectos igual a los límites dictados por la Tabla de Materiales y Tamaños (basada en el tamaño equivalente) en ArM5, página 155. Naturalmente, el efecto debe ser lógico y el simulacrum debe ser capaz de llevarlo a cabo. Por ejemplo, una tortuga será un mal corredor y un pez no podría volar. Los poderes de locomoción imbuidos en cualquier Mecánica despierta serán en la práctica un efecto Rego Terram de nivel 20 o 25 (base = 2 o 3 , +2 metal, +1 Concentración; +5 autoconcentración; +10 usos ilimitados) dependiendo de si el movimiento se considera “antinatural” o “altamente antinatural”. Como tales, generalmente tienen un nivel de 12 o 15. Los poderes pueden extraerse de los utilizados por los autómatas en las Houses of Hermes: Mystery Cults, página 129. Estos poderes se imbuyen de acuerdo a las reglas para imbuir un solo poder en una Mecánica no despierta, más arriba."
+    },
+    {
+     "p": "El Anima a menudo se ata a su creador como parte de su construcción y tiene un rasgo de personalidad de lealtad +3 , pero esto no es necesario. La mayoría siente gratitud por su despertar y sirve felizmente a su creador. Los Animas no están sujetos a la fatiga. Un Anima no puede convertirse en familiar."
+    },
+    {
+     "c": "Proceso de Integración"
+    },
+    {
+     "p": "Una vez creado un Texto de Laboratorio de Aprehensión, el mago puede comenzar el proceso de integración con la teoría Hermética ideando objetos encantados que dupliquen herméticamente los efectos de la Mecánica. Aunque un mago no puede crear un Objeto despierto antes de hacer el Avance requerido, duplicar las funciones de una Mecánica (que no necesita ser un Objeto despierto) es una fuente aceptable de Puntos de Avance para lograr la integración."
+    },
+    {
+     "p": "Incorporar la capacidad de los Mecánicos para construir objetos encantados sin vis rompe el Límite Menor de la Creación (ArM5, página 129), requiere un Avance Hermético."
+    },
+    {
+     "caja": "Avance Mayor: Objeto mutable",
+     "p": [
+      "Un Objeto mutable se crea como un Objeto Encantamiento menor con la nueva propiedad de Objeto mutable que añade +10 al nivel de efecto del objeto. Si es aplicable, el Total de Laboratorio gana bonificaciones por la forma y el material del objeto (ver ArM5, página 173). Cualquier mago con la Virtud de Manufactura Objeto mutable puede posteriormente alterar el encantamiento del objeto cuando lo necesite. Con una semana de trabajo en el laboratorio y el gasto de un peón de vis Vim, puede alterar el efecto imbuido en el objeto a otro que tenga la misma Forma y Técnica. Cualquier modificación como las condiciones o usos por día también pueden ser cambiados siempre y cuando el nivel final de efecto permanezca igual o inferior (incluyendo el +10 por la propiedad de Objeto Mutable). Por ejemplo, una varita imbuida con el Calor de la Forja, usada continuamente, podría ser alterada a una que contenga el Destello escarlata, utilizable 12 veces al día con una Penetración +5.",
+      "Para Integrar el Objeto Mutable en la Teoría Hermética: Puntos de Avance acumulados sugeridos> 45"
+     ]
+    },
+    {
+     "caja": "Virtud hermética menor: Manufactura Objeto mutable",
+     "p": [
+      "Un mago debe aprender la virtud hermética especial Manufactura Objeto mutable antes de poder crear objetos con la propiedad Objeto mutable descrita anteriormente. Esta Virtud puede ser iniciada como parte de un Misterio, o enseñada a los aprendices durante el aprendizaje. Un segundo avance, que también requiere 45 Puntos de Avance, elimina la necesidad tener la Virtud, como se indica en la Introducción."
+     ]
+    },
+    {
+     "caja": "Avance Mayor: Objeto despierto",
+     "p": [
+      "Si el investigador no ha descubierto ya el Objeto mutable, este descubrimiento requiere un Avance Mayor. Si el investigador ya ha descubierto el Objeto mutable, se basa en el trabajo existente y el descubrimiento se convierte en un Avance Menor que requiere 30 puntos.",
+      "Para Integrar el Objeto Despierto en la Teoría Hermética:",
+      "Puntos de Avance acumulados sugeridos> 45",
+      "Para Integrar el Objeto Despierto si el Objeto Mutable ya Está",
+      "Integrado: Puntos de Avance acumulados sugeridos> 30"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-legado",
+   "n": "El legado de Herón",
+   "pags": "79-81",
+   "pdf": 79,
+   "bloques": [
+    {
+     "h": "Buscar el legado de Herón"
+    },
+    {
+     "p": "La forma más fácil de recuperar el legado de Herón es a través de la recuperación de los objetos y obras escritas que han sobrevivido. El examen de la Mecánica revela pistas sobre quién fabricó el objeto y dónde. Las bibliotecas con copias corruptas de las obras de Herón pueden tener información sobre las copias originales. Armado con estas pistas, un mago decidido puede comenzar su búsqueda de la magia perdida de Herón."
+    },
+    {
+     "h": "Los escritos"
+    },
+    {
+     "p": "Muchos de los escritos de Herón sobrevivieron hasta el siglo XIII, aunque los eruditos atribuyen muchos a Euclides o Ptolomeo. Los ejemplos a continuación proporcionan niveles sugeridos para Summae, pero las calidades dependen de la condición de un libro determinado. Todas las versiones incorruptas de estos textos están en griego. Los textos traducidos al árabe y sus últimas traducciones al latín están uniformemente corrompidos."
+    },
+    {
+     "p": "Automata (Moverse a sí mismo) describe la construcción de milagros (thaumata) para los templos, como estatuas giratorias, ruidos atronadores, voces artificiales y puertas que se abren por sí mismas. Mecánica de Herón Summa Nivel 4."
+    },
+    {
+     "p": "El Teatro de Autómatas describe un teatro de títeres automatizado. La réplica de este objeto era el proyecto favorito de los estudiantes de Herón, pero el original de Herón posee propiedades únicas (ver más abajo). Mecánica de Herón Tractatus Calidad 9."
+    },
+    {
+     "p": "Catoptrica se refiere a la propagación geométrica de la luz, la reflexión y el uso de espejos. En ella, Herón afirma que la visión resulta de los rayos de luz emitidos por los ojos. Cree que estos rayos viajan con una velocidad infinita. La mayoría de los estudiosos atribuyen este libro a Ptolomeo. Tractatus de Philosophiae Calidad 8."
+    },
+    {
+     "p": "Dioptra (llamado así por el objeto de un topógrafo) es una vasta colección de construcciones geométricas útiles para la topografía. Incluye principios de ingeniería para la construcción de túneles así como métodos para transportar y medir el agua. Un capítulo sobre astronomía da un método para encontrar la distancia entre Alejandría y Roma mediante observaciones de un eclipse lunar. Summa de Artes Liberales Nivel 4."
+    },
+    {
+     "p": "Metrica es una colección de volúmenes que tratan de la geometría y la lógica. Los métodos para calcular los volúmenes de las esferas y determinar las raíces de los cubos se intercalan con notas para su uso en la creación de la mechanica. Estas técnicas matemáticas están generalmente perdidas en la Europa Mítica y las fórmulas son esenciales para la comprensión de la Mecánica. Tractatus de Artes Liberales Nivel 7, Mecánica de Herón Tractatus Calidad 10."
+    },
+    {
+     "p": "La Pneumatica es una magnífica colección de más de cien aparatos y máquinas mecánicas populares en el siglo primero. Entre los objetos detallados se encuentran la infame Eolípila (véase más abajo), jarras con truco que reparten vino o agua, pájaros cantores y voces mecánicas, marionetas que se mueven cuando se enciende un fuego en un altar, animales que beben cuando se les ofrece agua, o fuentes mecánicas que dispensan agua bendita después de que se introducen las monedas. Todas funcionan mediante el uso de aire, vapor o mecanismos hidráulicos aumentados por los principios de la mechanica. Los lectores con la Virtud Sobrenatural Mecánica de Herón pueden usar el volumen como Texto de Laboratorio al recrear cualquiera de los objetos descritos -tal texto da un bono al Total de Laboratorio igual a su Calidad para investigar un objeto Hermético equivalente. Mecánica de Herón Tractatus Calidad 7."
+    },
+    {
+     "caja": "Virtud hermética mayor: Objeto despierto",
+     "p": [
+      "Esta virtud confiere la capacidad de despertar objetos imbuidos.",
+      "A través del uso de los principios lógicos desarrollados por Herón, un mago puede despertar el espíritu dormido dentro de un simulacrum. Los magos deben tener mucho cuidado en lo que eligen despertar, ya que la personalidad resultante deriva de su forma y material. Cuando se despierta, el ser resultante tiene uno o más rasgos de personalidad basados en la materia y en el simulacrum del cuerpo, como se ha señalado anteriormente. Al diseñar un simulacrum, un mago puede añadir hasta tantos puntos al Poder Mágico como su puntuación en Teoría Mágica.",
+      "Poder Mágico del Objeto Des-",
+      "pierto: Puntos base del material + Teoría Mágica",
+      "El Poder Mágico determina el nivel necesario para construir el Objeto despertado, y el límite de peones de vis que pueden ser usados para imbuirle efectos de hechizo. Dado que es una creación mágica, el Poder Mágico es también la Resistencia mágica del Objeto Despertado. El objeto requiere tanta vis Vim para abrir el encantamiento como para hacer un objeto encantado (ver ArM5, páginas 153-159) más un peón vis Creo o de la Forma específica por punto de Poder Mágico. Además, construir el simulacra cuesta un número de Libras Míticas igual a sus Puntos de Base Material.",
+      "El Total de Laboratorio para despertar un objeto es Creo + Forma + Inteligencia + Teoría Mágica + modificador de aura, y los puntos que excedan el Nivel de Objeto despertado pueden ser acumulado a lo largo de varias estaciones ininterrumpidas de trabajo como cuando se construye un objeto encantado (ver ArM5, página 153). El material utilizado para construir el cuerpo del simulacra dicta la Forma utilizada, como Terram para un zorro de cobre.",
+      "Total de Laboratorio Objeto",
+      "Despertado: Creo + Forma + Inteligencia + Teoría Mágica + Aura",
+      "Nivel de Objeto Desesperado: Poder Mágico de Objeto despertado + (Tamaño x 5)",
+      "Además, el objeto debe ser encantado también para proporcionarle medios de locomoción, comunicación u otras habilidades según las reglas de los objetos encantados. Una vez despertado, el objeto puede usar a voluntad cualquier efecto imbuido que contenga. Podrán añadirse poderes adicionales más tarde si la Tabla de Material y Tamaño (ArM5, página 155) lo permite. Los poderes pueden ser extraídos de los utilizados por los autómatas en Houses of Hermes: Mystery Cults, página 130. Estos poderes pueden ser imbuidos en cualquier momento antes o después de que el Anima se despierte. Un Objeto despertado puede aprender Habilidades, incluyendo idiomas, según las reglas de entrenamiento e instrucción (ArM5, página 244-248).",
+      "Los Objetos despertados pueden convertirse en familiares, pero esto requiere que el mago despierte el objeto por sí mismo.",
+      "El Objeto despierto no es inicialmente compatible con el Misterio de los Autómatas usado por la Casa Verditius, pero investigaciones posteriores pueden permitir este Avance."
+     ]
+    },
+    {
+     "p": "Belopoeica, la obra más rara de Herón, es una colección de máquinas de guerra con notas sobre su correcta construcción y empleo en asedios. Tractatus de Philosophiae Calidad 7."
+    },
+    {
+     "p": "Mecánica es una serie de tres volúmenes escritos para arquitectos, aparentemente preocupados por mover objetos pesados mediante la construcción de máquinas elevadoras o grúas, simples o complejas. También sirve como texto de instrucción para la Mecánica de Herón. Tractatus de Philosophiae Calidad 8, Summa de Mecánica de Herón Nivel 3."
+    }
+   ]
+  },
+  {
+   "id": "f-objetos",
+   "n": "Los objetos de Herón",
+   "pags": "81-83",
+   "pdf": 81,
+   "bloques": [
+    {
+     "h": "Los objetos de Herón"
+    },
+    {
+     "p": "A lo largo de los siglos, Herón y sus discípulos construyeron cientos de mechanicas, pero la mayoría han desaparecido. Algunas permanecen en manos de coleccionistas que rara vez conocen su verdadero valor. Otros esperan ser descubiertos. Algunos ejemplos de las mechanicas más útiles son los siguientes."
+    },
+    {
+     "c": "Apagador de Fuego"
+    },
+    {
+     "p": "Esta gran bomba contra incendios utiliza la presión hidráulica y las técnicas de Herón para extinguir incluso las llamas mágicas. Los Mecánicos construyeron muchos de estos objetos. Los vigilantes de la antigua Roma y Alejandría los usaban para proteger las ciudades del fuego."
+    },
+    {
+     "c": "Apagar las Llamas"
+    },
+    {
+     "p": "PeIg 19 Pen 0, 12/día A: Voz, D: Mom, O: Grupo El voluminoso carro hace que sea difícil de desplegar, requiriendo dos mulas o caballos de tiro para moverse. Mientras el tanque de agua esté lleno, la bomba puede extinguir cualquier llama sobre la que se dirija su chorro de agua. Apaga un área de cinco pasos con un efecto de Perdo Ignem de nivel 20. Incluso las llamas mágicas se ven afectadas."
+    },
+    {
+     "p": "(Efecto: Base 3, +2 Voz, +2 Grupo; Modificaciones: 12/día +4)"
+    },
+    {
+     "p": "(Nivel: 9)"
+    },
+    {
+     "c": "Eolípila"
+    },
+    {
+     "p": "La Eolípila es el primer objeto conocido que transforma el vapor en movimiento de rotación. Consiste en una esfera hueca montada de manera que puede girar sobre un par de tubos huecos que proporcionan vapor a la esfera desde un caldero. El vapor se escapa de la esfera por uno o más tubos doblados que se proyectan desde su ecuador, haciendo que la esfera gire."
+    },
+    {
+     "p": "Cuando se construye adecuadamente, tiene un efecto hipnotizador sobre cualquier observador, permitiendo a los estudiosos centrar la atención de los estudiantes y a los demagogos reunir a las turbas. Los efectos terminan cuando toda el agua hierve o el usuario pierde el control del objeto."
+    },
+    {
+     "c": "Seducir a la Reunión"
+    },
+    {
+     "p": "CrMe 33 Pen 6, 3/día A: Voz, D: Conc, O: Grupo La Eolípila requiere un extenso montaje. Llevar a ebullición el agua debidamente preparada en el caldero y poner en marcha el objeto arremolinado lleva unos 15 minutos. Una vez iniciado, la Eolípila funciona hasta que toda el agua hierve o se rompe la Concentración del usuario. Los que entran en el área de efecto se vuelven curiosos y se quedan a observar durante la duración del efecto. Una tirada de estrés contra un Factor de Dificultad de 9 usando un rasgo de personalidad apropiado (como Impaciente) puede romper la atracción."
+    },
+    {
+     "p": "(Efecto: Base 4, +2 Voz, +1 Conc, +2 Grupo; Modificaciones: +3 Pen, 3/día +5)"
+    },
+    {
+     "p": "(Nivel: 21)"
+    },
+    {
+     "c": "El Creador de Truenos"
+    },
+    {
+     "p": "Herón diseñó muchos de sus objetos para usarlos en templos y en el teatro. El creador de truenos se usaba tanto para acompañar la entrada como la salida de los dioses durante las obras. Otras versiones tañían como trompetas de bronce, y sonaban cuando las puertas se abrían, anunciando la llegada de sacerdotes, magistrados y emperadores."
+    },
+    {
+     "p": "Los fuelles llenaban una cámara que descargaba un estruendo atronador. En los estrechos confines de un templo o teatro, el efecto era sencillamente impresionante."
+    },
+    {
+     "c": "La Trompeta del Teurgo"
+    },
+    {
+     "p": "CrAu 19 Pen 0, 12/día A: Voz, D: Mom, O: Sala El objeto requiere al menos 15 minutos para recargarse después de cada uso. En su máximo efecto, los objetivos deben hacer una tirada de estrés contra un Factor de Dificultad de 9 o serán incapaces de actuar en el siguiente asalto. El objetivo que falle puede hacer tiradas simples adicionales de Vitalidad en cada asalto contra el mismo Factor de Dificultad, y se recuperará si tiene éxito. Si la primera tirada pifia, el sonido golpea a la víctima hasta dejarla inconsciente."
+    },
+    {
+     "p": "(Efecto: Base 3, +2 Voz, +2 Sala; Modificaciones: 12/día +4)"
+    },
+    {
+     "p": "(Nivel: 12)"
+    },
+    {
+     "h": "Encontrar el rastro de Herón"
+    },
+    {
+     "p": "La investigación revela que los últimos mechanicas conocidos estuvieron en Constantinopla durante el siglo VI. Las historias insinúan que el emperador Justiniano tenía mechanicas a su servicio, o bien practicaba el arte de Herón él mismo. Entre las maravillas mechanicas de su corte estaban los tronos de pilares que se elevaban y caían a su orden, los relojes de sol de relojería, y un glorioso ruiseñor que cantaba por sí mismo. Incluso Santa Sofía, con su innovadora arquitectura, lleva la marca de la mano muerta de Herón."
+    },
+    {
+     "c": "Constantinopla: La Metrópoli en Ruinas"
+    },
+    {
+     "p": "Una vez la ciudad más grande del mundo, Constantinopla ha caído en tiempos difíciles. Distritos enteros están abandonados o destruidos. Dondequiera que el viajero mire, los efectos de la Cuarta Cruzada son evidentes. Los nobles cruzados y los comerciantes italianos han tomado antiguas casas y villas para ellos. Estos extranjeros podrían ser persuadidos para vender sus “viejos trastos romanos”, como mechanica rota o libros sin leer, a los magos. Con suerte, los magos pueden encontrarse obteniendo tesoros de literatura antigua por una miseria de lo que podrían pagar en el Oeste, pobre en libros."
+    },
+    {
+     "p": "Encontrar los artefactos de Justiniano es más difícil. Los magos deben lidiar con charlatanes, ladrones y hombres de la Iglesia demasiado curiosos. La triste verdad es que Justiniano y su corte llevan 800 años muertos, y poco sobrevive de ese tiempo."
+    },
+    {
+     "c": "El Hombre de la Iglesia"
+    },
+    {
+     "p": "El único texto incorrupto disponible en Constantinopla es una copia notablemente bien conservada de los Autómatas de Herón (Summa de Mecánica de Herón Nivel 4, Calidad 7), en el griego original. Está en manos de Monseñor Bertrando de Pepoli, un funcionario adjunto al legado papal. Bertrando está dispuesto a vender el libro pero su precio es irrazonablemente alto. Quiere el rescate de un príncipe en plata, citando su contenido “blasfemo”. Después de todo, cualquiera que esté interesado en un trabajo tan “peligroso” es claramente sospechoso. Las negociaciones son delicadas, ya que Bertrando no tiene reparos en usar el poder del legado para sus propios fines. Si se da cuenta de la verdadera naturaleza de los magos, cambia su tono y rápidamente lo cambia por un insignificante favor mágico -una “ganga” que puede volver para perseguir a los magos."
+    },
+    {
+     "p": "En los márgenes del libro hay un relato de un testigo ocular del entierro de Hipatia de Alejandría; cómo fue enterrada junto a su padre, Theon de Alejandría, en uno de los muchos templos de Serapis de esa ciudad, junto con muchos códices y pergaminos rescatados de la Biblioteca de Alejandría. El relato contiene suficiente información para localizar el templo."
+    },
+    {
+     "c": "El Tesoro de un Mendigo"
+    },
+    {
+     "p": "Las noticias de las investigaciones de los magos llegan a oídos de Basilio el Leproso, el rey sin corona de los innumerables mendigos de Constantinopla. Basilio tiende una trampa a los magos, enviando a uno de sus seguidores a acercarse a los magos. Afirma saber acerca de uno de los “juguetes con joyas” que buscan e incluso puede describir al ruiseñor de Justiniano con precisión."
+    },
+    {
+     "p": "El mendigo lleva a los que le siguen a un barrio en ruinas donde un gran grupo de bandidos tienden una emboscada. El mendigo no sabe nada de la emboscada y los bandidos lo consideran prescindible. Acompañando a los bandidos está el rey mendigo y su posesión más preciada, el Ruiseñor de Justiniano. Basilio está convencido de que estos eruditos pueden convertir los metales básicos en oro y ¡tiene la intención de hacerlos prisioneros hasta que lo hagan rico! El ruiseñor ha convencido al forajido de que sus andrajosos seguidores son mucho más que un rival para algunos “alquimistas inofensivos”."
+    },
+    {
+     "p": "El ruiseñor se queda atrás durante la emboscada, pero cambia de lado si los magos muestran algún poder mágico. Su intención era simplemente huir y buscar la compañía de eruditos y filósofos, pero la aparición de los magos despierta su curiosidad. Si alguno de los magos puede hablar con conocimiento de causa sobre filosofía o historia natural, puede tener un amigo de por vida."
+    },
+    {
+     "c": "Alejandría"
+    },
+    {
+     "p": "La Quinta Cruzada atravesó Egipto y los ejércitos cruzados capturaron a Damietta en 1219. Permanecen allí hasta su derrota en 1221. Los cruzados no vuelven a Egipto hasta 1249 y la Séptima Cruzada."
+    },
+    {
+     "p": "Alejandría puede sorprender a los magos que vienen de las pequeñas ciudades y de las aisladas Alianzas de la Europa Mítica. La ciudad se extiende sobre varios kilómetros cuadrados de ladrillos de barro y piedra. Como Constantinopla, sin embargo, su población ha disminuido desde su apogeo a unos “meros” 50.000 habitantes. Una vasta fortaleza, la Ciudadela, construida en la ubicación del palacio Ptolemaico (y la Biblioteca de Alejandría), domina la ciudad, y numerosas madrasas (colegios religiosos) han hecho de la ciudad uno de los grandes centros de la enseñanza islámica."
+    },
+    {
+     "p": "Una de las Siete Maravillas del Mundo, el Faro de Alejandría todavía guía a los visitantes que llegan en barco al puerto. Los mercados son un hervidero de idiomas desconocidos. Las mercancías llegan desde tan lejos como la India haciendo que la pimienta, la seda y otras rarezas de la mítica Europa sean comparativamente comunes. En una nota más oscura, muchos de los desafortunados de la Cruzada Infantil de 1212 fueron vendidos aquí como esclavos y aún trabajan en la ciudad."
+    },
+    {
+     "p": "Numerosas dificultades acosan a los que buscan la tumba de Hipatia. Aquellos sin conocimiento de los idiomas locales (árabe y copto), o de la propia ciudad, deben contratar traductores y guías. Sin disfraces, los magos se arriesgan a ser descubiertos como “espías francos”. Exhibiciones flagrantes de magia llamarán la atención de los eruditos o hechiceros musulmanes que pueden desear el contenido del templo para ellos mismos. Como corresponde a un importante centro de enseñanza islámica, el Dominio es fuerte en toda la ciudad, con un aura media de cuatro. Es mucho más alto alrededor de las numerosas mezquitas, escuelas y mausoleos."
+    },
+    {
+     "c": "Hipatia de Alejandría"
+    },
+    {
+     "p": "Hipatia nació en el 370 D.C., hija de Theon, quien fue uno de los últimos bibliotecarios de la Biblioteca Real y el Museo de Alejandría y considerado como uno de los hombres más educados de Alejandría. Formó a Hipatia en las artes filosóficas y en la técnica mágica de Herón y ella pronto lo superó en sabiduría. A medida que crecía, Hipatia se convirtió en una conocida conferenciante de la Biblioteca de Alejandría y escribió varios tratados importantes sobre astronomía, astrología y matemáticas. Algunos le atribuyen la invención del astrolabio."
+    },
+    {
+     "p": "La prominencia académica de Hipatia acentuaba el hecho de que era mujer y pagana en una sociedad patriarcal cada vez más cristiana. Poco antes de su muerte, San Cirilo se convirtió en el Patriarca de Alejandría, y pronto derrocó el gobierno imperial de la ciudad. En la primavera del 415 D.C., una turba capturó a Hipatia en la calle, la golpeó, la despellejó con conchas de ostras y arrastró su cuerpo por la ciudad en triunfo."
+    },
+    {
+     "p": "Después de su muerte, sus seguidores la pusieron a descansar junto a su padre en el Templo de Serapis donde habían vivido y estudiado. Los Mecánicos supervivientes habían usado el templo como depósito de lo que podían salvar de los restos de la Biblioteca. Luego huyeron de Alejandría antes de que la turba pudiera capturarlos, dejando atrás un tesoro de antiguas tradiciones. Con los años, el Dominio en Alejandría se hizo más poderoso hasta que subsumió el aura mágica debilitada del templo. Sin embargo, en lugar de ser extinguida, el aura del templo formó una regio a la que solo se puede acceder mientras el Dominio esté débil."
+    },
+    {
+     "caja": "La Biblioteca de Alejandría",
+     "p": [
+      "La Biblioteca de Alejandría era en realidad varias bibliotecas y museos en la ciudad de Alejandría. En la década de 1220 había alcanzado un tamaño mítico a través de las obras recuperadas de los escritores antiguos. La quema apócrifa de la Biblioteca durante la invasión de Julio César fue descrita como la mayor calamidad del mundo antiguo. En realidad, la Biblioteca y su comunidad académica continuaron floreciendo después de que los romanos tomaran el control. Sin embargo, la Biblioteca sufrió las vicisitudes que asolaron al Imperio Romano y la endémica violencia de las turbas de Alejandría. Poco a poco, la Biblioteca fue perdiendo importancia, especialmente después de que Teodosio I hiciera arrasar su complejo más importante, el Serapeum, como un templo pagano en el siglo IV.",
+      "A principios del siglo V, la ciudad de Alejandría cayó bajo el control de Cirilo, el Patriarca de Alejandría. A instigación suya, la turba alejandrina quemó la mayor parte de la biblioteca sobreviviente y asesinó a Hipatia, su última bibliotecaria. Esto marcó el fin de Alejandría como un importante centro de aprendizaje antiguo. Alejandría cayó ante los conquistadores árabes en 686, pero para entonces incluso las ruinas de la Biblioteca habían desaparecido."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-serapis",
+   "n": "El templo de Serapis",
+   "pags": "83-88",
+   "pdf": 83,
+   "bloques": [
+    {
+     "h": "El templo-biblioteca perdido de Serapis"
+    },
+    {
+     "p": "Las pistas y los indicios conducen a los investigadores a la supuesta ubicación de la tumba. El antiguo Templo de Serapis donde vivieron Hipatia y Theon hace tiempo que desapareció. Las casas de ladrillo de barro cubren completamente los terrenos del templo. Mezclados con los ladrillos hay trozos de pilares y piedras del templo destruido. Interrogar a los que viven cerca de allí produce una espantosa letanía sobre apariciones y desapariciones. Muchos describen una horrible aparición sin piel que aúlla maldiciones en una lengua desconocida (que resulta ser el griego antiguo). Los hombres santos locales no han podido hacer nada."
+    },
+    {
+     "p": "La investigación de la zona con hechizos de Intellego determina que pudo haber existido una regio aquí, pero el Dominio local abruma cualquier aura mágica persistente. Debilitar el Dominio podría hacer que la regio mágica reapareciera. Los personajes que comparan las fechas en que se materializa el espectro se dan cuenta de que esto ocurre en los días más desfavorables del calendario musulmán. En esos días, pueden razonar, el Dominio local debe caer por debajo del aura de la regio."
+    },
+    {
+     "p": "Si no se dan cuenta, los hechizos para detectar fantasmas o seres mágicos pueden revelar cuándo reaparece el fantasma. Aunque tales hechizos no ayudan a menos que el Templo de Serapis sea accesible, en esos momentos los hechizos conducen fácilmente a la puerta del antiguo templo."
+    },
+    {
+     "caja": "El ruiseñor de Justiniano",
+     "p": [
+      "Hipatia, una de las últimas Bibliotecarias de Alejandría, creó el Ruiseñor a partir de oro, plata y joyas. Concebido como compañero y animador, la hermosa voz del mechanica despierto cautivaba a todos los que escuchaban sus preciosos tonos. El ruiseñor vigilaba a Theon y su casa, despertándolos con una voz de clarín cuando el fuego o el ladrón amenazaban.",
+      "Después del asesinato de Hipatia, el pájaro llamó la atención del Emperador Justiniano y se convirtió en un juguete utilizado para entretener a la corte imperial. Pasaron siglos mientras el pájaro pasaba de mano en mano, hasta que se perdió durante el saqueo de Constantinopla.",
+      "El ruiseñor puede contar mucho de la tradición de Herón, pero le falta el Don y la comprensión adecuada de la teoría mágica necesaria para poder transmitir los secretos de la Mecánica. Ha visto mucho durante sus siglos de existencia y sabe mucho sobre las verdades que hay detrás de la historia bizantina. El Ruiseñor ama el debate filosófico y puede hablar durante horas sobre Platón y Aristóteles.",
+      "Después de siglos de ser tratado como poco más que una mascota, el ruiseñor se ha vuelto nostálgico del tipo de discurso escolar que disfrutó con su creadora y su familia. El tonto plan del rey mendigo es el resultado de la manipulación del ruiseñor.",
+      "El ruiseñor de Justiniano puede relatar la historia del entierro de Hipatia, incluyendo la ubicación exacta del antiguo templo. También sabe que el Teatro de Herón estaba escondido allí, junto con numerosas mechanicas rescatadas de la Biblioteca de Alejandría. No tiene ni idea de que el templo está embrujado y se horrorizará por la actual situación de su creadora (ver más abajo).",
+      "Poder Mágico: 29 (Auram) Características: Int +1, Per -1, Pre +1, Com +3, Fue -3, Vit +1, Des +2, Rap +2",
+      "Tamaño: -6 Edad: 800+ (n/a)",
+      "Virtudes y defectos: Música encantada;",
+      "Clarividencia",
+      "Rasgos de personalidad: Parlanchín",
+      "+3, Leal +2, Servicial +1 Reputación: Hermosa Voz 3 (Constantinopla)",
+      "Combate: Esquivar: Inic +2, Ataq n/a, Defensa +8, Daños n/a",
+      "Aguante: +4 Penalizaciones por heridas: -1 (1-5),",
+      "-3 (6- 10), -5 (11-15), Incapacitado (16-20)",
+      "Habilidades: Artes Liberales 4 (retórica), Atención 3 (alerta), Pelea 1 (esquivar), Copto 4 (fabricantes), Griego 6 (cortesano), Conocimiento de Área Imperio Oriental 2 (Centros Bizantinos), Música encantada 6 (despertar), Don de Gentes 4 (nobles), Historia 3 (experiencias personales), Latín 5 (escuchar), Liderazgo 3 (intimidación), Conocimiento Mágico 3 (construcciones), Philosophiae 5 (Aristóteles), Clarividencia 3 (intrusos), Cantar 6 (alegre)",
+      "Poderes:",
+      "Volar, 0 puntos, constante, Auram: El ruiseñor puede volar como un pájaro ordinario, aunque sus movimientos están acompañados por un hermoso sonido parecido a un timbre.",
+      "Saludo al amanecer, 2 puntos Auram, Inic 10: El ruiseñor emite un toque de clarín, despertando a todos los que se encuentran en Alcance Voz. Voz del tañido de oro, 0 puntos, constante, Auram: El Ruiseñor puede hablar y cantar usando una pequeña caja de voz y un fuelle, aunque solo en los idiomas que conoce.",
+      "Equipo: Ninguno Vis: Ninguna Apariencia: El ruiseñor está hecho de un reluciente trabajo de relojería de oro y plata con plumas enjoyadas.",
+      "Sus ojos son rubíes gemelos y su voz es una dulce canción."
+     ]
+    },
+    {
+     "c": "Entrar al Templo"
+    },
+    {
+     "p": "La entrada al templo perdido constituye una sombra de su antigua gloria. Construido en la pared de un desvencijado edificio es el dintel del templo destruido. La pálida losa de granito tiene incrustaciones desgastadas de tallas griegas y egipcias alabando a Serapis y prometiendo terribles castigos a aquellos que profanen lo que está bajo su protección. El examen de cualquiera con Conocimiento Mágico, Teoría Mágica o Mecánica de Herón podría desvelar (Factor de Dificultad de 6) que la piedra fue una vez parte de un mechanica mucho más grande."
+    },
+    {
+     "p": "Cuando el aura del Dominio desciende por debajo de 4, la puerta del Templo de Serapis aparece como un fantasmagórico arco de sombras bajo el dintel. Los personajes pueden entrar en la regio automáticamente si llevan un mechanica o llevan signos del Culto de Serapis. Alternativamente, los personajes pueden entrar en la regio como se describe en las reglas de la página 276 de ArM5. La fuerza del aura del Dominio se mantiene por debajo de 4 durante unas pocas horas y luego vuelve a la normalidad, atrapando a cualquiera en su interior hasta la siguiente noche de mal agüero, que puede no ser hasta semanas o meses."
+    },
+    {
+     "c": "El Templo Perdido de Serapis"
+    },
+    {
+     "p": "El templo se encuentra en una pequeña regio mágica de nivel 4, que únicamente contiene el interior del templo. La disposición del templo es de estilo clásico simple. Cuatro braseros eternos, uno en cada esquina, llenan la habitación central, o celda, con una luz roja parpadeante. Como es común en los templos de estilo romano, la celda está sobre un podio de mampostería con dos filas de pilares en su interior. Sobre el altar, en el extremo más alejado del templo, se alza una estatua de Serapis de tres metros de altura. La estatua brilla a la luz por el oro que cubre su musculoso armazón, y su rostro barbudo mira hacia los intrusos."
+    },
+    {
+     "p": "Detrás de la estatua cuelga una cortina de terciopelo que lleva a la cámara sagrada, el aditón, donde los sacerdotes realizaban rituales secretos. Dispersos alrededor de la celda hay numerosos libros y pergaminos, sacados de los innumerables casilleros y estantes que cubren las paredes. Hay varias habitaciones debajo de la celda, a las que se entra por una estrecha escalera."
+    },
+    {
+     "p": "Con un silbido hidráulico, las puertas del gran templo se cierran de golpe detrás de los personajes que entran, y el fantasma de Hipatia se manifiesta, chorreando sangre y gruñendo. Salir de la regio antes de que el Dominio se levante una vez más puede resultar imposible mientras exista Hipatia."
+    },
+    {
+     "p": "El templo tiene muchos objetos que Hipatia puede usar contra los intrusos con su Poder de Mecánica de Mando."
+    },
+    {
+     "c": "Estatua de Serapis"
+    },
+    {
+     "p": "La estatua de Serapis tiene más de tres metros de altura y está hecha de placas de marfil astutamente encajadas sobre un marco de latón. Representa una figura parecida a Zeus vestida con una túnica y una magnífica barba. El pan de oro y las incrustaciones de plata cubren gran parte de la estatua. La estatua contiene una poderosa Trompeta del Teurgo (ver arriba) e Hipatia la usa contra los intrusos inmediatamente. Este mechanica es capaz de sonar cada diez asaltos. Las sombras parpadeantes y la construcción flexible de la estatua hacen que parezca que se mueve ligeramente, pero por lo demás es inerte. Cualquiera que la profane o la saquee descubrirá que Serapis se interesará por él en el futuro."
+    },
+    {
+     "caja": "Serapis",
+     "p": [
+      "Serapis era un dios híbrido cuya adoración unificaba los cultos de varias deidades egipcias y helenísticas. Ptolomeo I lo introdujo a principios del período Ptolomeo en Egipto, aunque el legado de Serapis duró hasta bien entrado el período romano. Se convirtió en el dios supremo de los egipcios, encarnando los principios de la autoridad divina y el sol, con poder sobre la fertilidad, la vida después de la muerte y la curación. Serapis formó un puente entre las religiones griega y egipcia para que ambos pueblos pudieran encontrar un terreno común en su culto. A través de los faraones ptolemaicos y sus sucesores romanos, Serapis fue patrón y protector de la Biblioteca y el Museo Real y muchos de sus edificios eran templos sagrados dedicados a él."
+     ]
+    },
+    {
+     "c": "Braseros Eternos"
+    },
+    {
+     "p": "Dos recipientes de bronce contienen llamas que saltan y no tienen ninguna fuente. Un chorro de fuego no mágico que hace +10 de daño ataca a cualquiera que se aventure a menos de 10 pies de ellos."
+    },
+    {
+     "c": "Puerta del Templo"
+    },
+    {
+     "p": "Cualquiera que se encuentre en la puerta o intente salir del templo corre el riesgo de ser aplastado por uno de los preciados thaumata de Herón: la puerta automatizada del templo. Estas pesadas puertas de bronce se abren o cierran de golpe con una velocidad verdaderamente asombrosa. Aquellos atrapados en el arco de las puertas deben hacer una tirada de estrés de Rapidez - Carga contra un Factor de Dificultad de 9 o ser golpeados por un daño de +15. Las puertas pueden abrirse y cerrarse una vez por asalto."
+    },
+    {
+     "caja": "El Fantasma de Hipatia",
+     "p": [
+      "Algunas décadas después de su muerte, los violentos cataclismos de la política alejandrina destruyeron lo que quedaba de la Biblioteca, despertando a Hipatia de su descanso. Se encontró atrapada en el templo, solo pudo salir cuando el Dominio disminuyó lo suficiente como para exponer el aura mágica del templo. Con el tiempo, la locura se convirtió en una bendición.",
+      "Desaparecido el intelecto, el espíritu de la otrora bella erudita merodea por el templo, buscando cualquier objetivo para su dolor. Su primera prioridad son aquellos que llevan símbolos cristianos. Otros, como los eruditos que no pudieron salvarla, la turba que la mató y los soldados que la traicionaron, son todos víctimas del fantasma vengativo.",
+      "Poder Mágico: 25 (Mentem)",
+      "Características: Int +4, Per +1, Pre +1, Com +2, Fue -2, Vit +1, Des +1, Rap 0 Tamaño: 0 (no físico)",
+      "Edad: n/a (30)",
+      "Virtudes y defectos: Mecánica de Herón; Ofensiva para los animales, Maña con (Mecánica de Herón), Clarividencia; Voluntad de hierro Rasgos: Orgullosa +3, Vengativa +4, Compasiva -2 Reputación: Sabia erudita 4 (Antigua Alejandría), Ramera pagana 3 (Cristianos Alejandrinos)",
+      "Combate:",
+      "Daga: Ini 0, Ataq +6, Defensa +3, Daño +2",
+      "Aguante: +1 Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente",
+      "Penalizaciones por heridas: -1 (1-5),",
+      "-3 (6- 10), -5 (11-15), Inc. (16–20) Habilidades: Artes Liberales 5 (retórica), Atención 2 (alerta), Pelea 2 ( daga), Mando 3 (fantasmas), Mecánica de Herón 9 (frágil), Etiqueta 3 (eruditos), Don de Gentes 3 (estudiantes), Griego 5 (antigua Alejandría), Intriga 3 (conspiración), Latín 4 (antiguo romano), Liderazgo 3 (intimidación), Conocimiento de Área 4 (Roma), Conocimiento Mágico 3 (construcciones), Philosophiae 6 (metafísica), Clarividencia 3 (detalles), Enseñar 4 (metafísica), Teología 2 (debate)",
+      "Poderes:",
+      "Cuerpo fantasmal, 0 puntos, constante, Mentem: Hipatia sabe que es un fantasma y puede volverse invisible, pasar a través de objetos sólidos, ignorar los ataques físicos y aprovechar su forma no corpórea.",
+      "Mecánica de mando, 0 puntos, Ini +10, Vim: Hipatia puede ordenar a cualquier mechanica en su presencia que cumpla sus órdenes. Estas descargan sus efectos o atacan físicamente lo mejor que pueden. La mechanica permanece bajo su control mientras estén en su presencia.",
+      "Agonía de la muerte, 3 puntos, Ini +1, Corpus: La Hipatia puede infligir su agonía a una víctima. La víctima recibe una herida leve y no puede hacer nada excepto retorcerse de agonía hasta que supera una tirada de estrés de Vitalidad contra un Factor de Dificultad de 12.",
+      "Dominio de las fuerzas, 2 puntos, Ini +10, Vim: El fantasma redirige un hechizo o ataque contra otro objetivo. El atacante original debe hacer una tirada de Fuerza contra un Factor de Dificultad de 6 para detener un ataque físico. El mago debe hacer una tirada de Precisión contra un Factor de Dificultad de 6 para abortar su hechizo redirigido. Si la tirada falla, el atacante original debe tirar normalmente para ver si su ataque original alcanza al nuevo objetivo. Refutar, 1 punto, Ini +5, Vim: Hipatia puede anular un efecto mágico. Esto anula el efecto de cualquier hechizo o efecto mágico elegido por Hipatia con un nivel menor o igual a su actual Reserva de Poder Mágico más un dado de estrés. El efecto debe tener una Técnica Creo, Rego, Perdo o Muto o una Forma Aruam, Aquam, Ignem, Mentem o Terram para que ella lo refute.",
+      "Equipo: Ropa elegante, joyas, y una pequeña daga, pero todos son fantasmales y realmente parte de ella. Vis: 5 Mentem en un estuche de pergamino.",
+      "Apariencia: Hipatia fue una vez una mujer hermosa, pero todo lo que queda de ella ahora es un naufragio torturado. Su pelo largo y negro es el único resto de su famoso aspecto.",
+      "Los ojos rojos brillan en su rostro mutilado. Su piel de oliva cuelga en tiras donde sus atacantes la desgarraron con conchas de ostras. Hipatia lleva una larga túnica blanca manchada de sangre y sandalias al antiguo estilo alejandrino."
+     ]
+    },
+    {
+     "c": "El Botín de los Vencedores"
+    },
+    {
+     "p": "Si los magos derrotan a Hipatia, ganan un gran tesoro de sabiduría antigua, pero deben apresurarse a salir antes de quedar atrapados. Muchos de los pergaminos esparcidos por el templo son obras de Herón, incluyendo copias incorruptas de Neumática y Mecánica (Calidad 10 cada una)."
+    },
+    {
+     "p": "También están presentes una docena de mechanicas rotos de varios tipos. Aunque los magos no puedan repararlos, cada uno vale varias Libras Míticas por su material."
+    },
+    {
+     "p": "El frontón debajo del templo contiene las habitaciones que ahora son sepultura de Theon e Hipatia. En su furia, el fantasma destruyó casi todos los cientos de pergaminos y tablillas almacenados allí. No obstante, otras reliquias de la Biblioteca de Alejandría podrían haber sobrevivido a su ira, listas para que los diligentes magos las junten de nuevo."
+    },
+    {
+     "p": "Además de lo que sobreviva a la batalla, otro tesoro espera ser descubierto. En el aditón (cámara sagrada) se encuentra el Teatro de Herón, uno de los más grandes mechanicas jamás construidos."
+    },
+    {
+     "c": "El Teatro De Herón"
+    },
+    {
+     "p": "El teatro automatizado fue la mayor obra maestra de Herón. Adecuadamente sintonizado y preparado, muestra sus propias historias, proyectando sus figuras en una variedad de papeles y escenas. Cuando se inicia, las puertas del teatro se abren y las figuras en miniatura representan eventos dramáticos acompañados de efectos de sonido. Aparentemente impulsado por cuerdas anudadas con pesas, tiene la sorprendente tendencia a improvisar historias por sí mismo. Los estudiosos del teatro podrían estar particularmente perturbados por la aparición de figuras que se asemejan a sí mismos en estas obras espontáneas. Un examen cuidadoso de estas nuevas obras puede dar indicios de eventos que aún no han sucedido. Este objeto fascinaría a cualquier mago que busque un método para romper el Límite Hermético del Tiempo."
+    },
+    {
+     "c": "La Red de Mnemosyne"
+    },
+    {
+     "p": "InIm 60 Pen +20, 1/mes A: Voz, D: Conc, O: Grupo Una vez al mes, el Teatro de Herón puede predecir el futuro de alguien que se encuentre cerca suyo. El objetivo debe estar entre los que miran la obra, y los efectos perduran mientras dura la obra, que suele ser de una hora. El efecto no es Hermético y aparentemente rompe el Límite de Tiempo. Como tal, investigarlo es notablemente difícil."
+    },
+    {
+     "p": "La obra es a menudo altamente alegórica, basada en las figuras y arquetipos míticos disponibles en el montaje de títeres y figurillas del teatro. Interpretar lo que significa una obra puede ser una aventura en sí misma, con los personajes consultando con eruditos, videntes y hombres santos."
+    },
+    {
+     "h": "Complicaciones"
+    },
+    {
+     "p": "En la búsqueda de los restos de la magia de Herón, los buscadores pueden entrar en conflicto con otros que tienen asuntos con Herón o Hipatia."
+    },
+    {
+     "c": "Los Magos de Constantinopla"
+    },
+    {
+     "p": "Varias Alianzas del Tribunal de Tebas mantienen contactos o heredades en Constantinopla. Estos magos tienen un interés propio en la ciudad y en cualquiera que se aventure en ella. Una Alianza, la Tabula de Miguel, ha establecido su Alianza en un mithraeum abandonado en uno de los muchos distritos en ruinas de la ciudad. Actualmente, la Alianza cuenta con media docena de magos, la mayoría de la Casa Jerbiton. Residentes de Constantinopla desde hace mucho tiempo, tienen poco amor por los “Francos”, o cualquier mago que provenga de los reinos responsables de la destrucción de “la Ciudad”."
+    },
+    {
+     "p": "Si esta Alianza descubre a los magos investigadores, exigen los primeros derechos sobre cualquier mechanica o textos encontrados en la ciudad. Esta es una flagrante violación del Código Periférico, pero los magos están presumiblemente lejos de casa y en el terreno de esta Alianza. Si se pueden establecer relaciones amistosas, los magos de la Tabula de Miguel pueden intercambiar cualquier texto o mecánica de Herón que hayan obtenido a lo largo de los años por vis o asistencia para tratar con los cruzados que se entrometen. Mostrando tal interés en estos artículos “sin valor” puede despertar el interés de otros magos en las enseñanzas de Herón. Pueden acabar en una carrera con los Buscadores para hacerse con el control de la tumba de Hipatia."
+    },
+    {
+     "c": "La Hermandad de Shadhali"
+    },
+    {
+     "p": "Cerca del lugar del templo en ruinas está la humilde madrasa de la Hermandad Shadhali. Ahmed Abu al-Abbas al-Mursi enseña el misticismo sufí a sus seguidores aquí. Los Shadhaliyyah son conscientes de que la tumba es un antiguo templo pagano y que el área que la rodea está embrujada. No tienen otra idea de su significado. Si se enteran de la asociación del sitio con la Biblioteca de Alejandría, tal vez quieran hacerse cargo de esa peligrosa información. Estos místicos pueden resultar peligrosos si los magos los provocan con demostraciones de poderes diabólicos, o dañan a inocentes mientras están en Alejandría. Aparte de sus impresionantes habilidades marciales, la Hermandad ejerce una gran influencia a todos los niveles en la ciudad."
+    },
+    {
+     "p": "Los sufíes ven a los magos como orgullosos negadores de la voluntad de Dios, pero si se acercan humildemente pueden decir lo poco que saben. Para más información sobre la secta sufí del Islam, ver Realms of Power: The Divine, página 112."
+    },
+    {
+     "p": "El aura del Dominio que rodea la madrasa tiene una fuerza impresionante de 8, ya que su mezquita contiene las tumbas del fundador de la Hermandad y varios otros santos místicos."
+    },
+    {
+     "h": "Las ramificaciones para la Orden de Hermes"
+    },
+    {
+     "p": "La integración con éxito de las enseñanzas de Herón en la teoría Hermética puede conducir a algunos efectos dramáticos. El más importante es una significativa pérdida de riqueza y estatus para la Casa Verditius. Con la llegada de los Objetos mutables, los magos tienen menos necesidad de numerosos objetos mágicos. Como resultado, menos magos compran tales objetos a la Casa. La Orden en su conjunto se beneficia a medida que los magos individuales ganan poder y flexibilidad. Las Alianzas más pequeñas se benefician particularmente de este cambio, dados sus pobres recursos. La Casa Verditius puede tratar de suprimir o destruir el conocimiento de la técnica de Objeto mutable o tratar de convertirla en un monopolio de la Casa a través de medios legales. La Casa Verditius tiene un capital político considerable y esto puede ser suficiente para que lo utilicen."
+    },
+    {
+     "p": "Aunque las técnicas de Objetos despertados siguen siendo incompatibles con las técnicas de creación de autómatas, los Objetos despertados son excelentes familiares y secuaces para aquellos que pueden pagar por su construcción. Solo las Alianzas y grupos más ricos pueden permitírselos. Si una investigación subsiguiente integra los Objetos despertados con las técnicas existentes de fabricación de autómatas, entonces los Verditius ganarán la habilidad de fabricar servidores mágicos tremendamente poderosos."
+    },
+    {
+     "p": "El heroico mago capaz de integrar la habilidad de los Mecánicos para crear objetos mágicos sin el uso de vis cambiaría completamente el aspecto de la Orden, pero hacerlo requeriría un Avance Hermético -asumiendo que fuera posible."
+    }
+   ]
+  }
+ ]
+}

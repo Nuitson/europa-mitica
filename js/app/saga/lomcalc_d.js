@@ -4,6 +4,7 @@
 import { h } from '../base.js';
 import { dec, linea, sg, tablaDe } from './tradiciones.js';
 import { stress } from './aura.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
 const ent = n => Math.floor(Number(n) || 0);
@@ -154,6 +155,7 @@ const CALC = {
     }, 'Tirada y modificadores: pp. 102-103 (Allied Troops Table). Con menos de 6 no se reúne ningún aliado.', [{ t: 'Tirar el dado simple', f: (v, c, res) => {
       const mod = Number(v.est) + Number(v.prev) + (v.cru ? -3 : 0) + (v.wea ? 1 : 0) + (v.poo ? -1 : 0) + (v.ins ? 3 : 0) + (v.dif ? -2 : 0) + (v.ame ? 1 : 0) + (v.rev ? -2 : 0) + Number(v.sv) + Number(v.sf) + (v.pro ? 3 : 0);
       const d = simple(), t = ent(v.pre) + ent(v.lid) + ent(v.aff) + mod + d, a = ALIADOS.find(x => t >= x[0]);
+      anotaTirada({ n: 'Aliados', tipo: 'simple', dados: [d], total: t });
       res.textContent = 'Dado simple: ' + d + '. Total: ' + t + '. ' + (a ? PROP_ES[a[2]] + ' sobre la fuerza propia: ' + dec(ent(v.core) * a[2]) + ' grupos' + (a[2] > 1 ? ' (' + dec(ent(v.core) * a[2] - ent(v.core)) + ' por encima de la propia)' : ' (no pasa de la fuerza propia)') + '.' : 'Con menos de 6 no acude ningún aliado.');
     } }])],
 
@@ -193,6 +195,7 @@ const CALC = {
         nota('El comandante puede dejar el cálculo a un teniente; si no le gusta su consejo, puede hacer el suyo propio, pero entonces tiene que usarlo aunque sea menor. La ventaja se calcula al empezar la batalla y no cambia hasta que un bando abandona el campo.')];
     }, 'Fórmula de la p. 104; la magia (sumar la mayor magnitud) es de la p. 105.', [{ t: 'Tirar el dado de estrés', f: (v, c, res) => {
       const base = ent(v.int) + ent(v.lore) + ent(v.mag), r = stress(1);
+      anotaTirada({ n: 'Magia en la batalla', d: r, total: base + r.v, pifia: r.v === 0 ? r.pifia : 0 });
       const d = r.v === 0 && r.pifia ? 'pifia (' + r.pifia + ' ceros en el dado de pifia)' : String(r.v);
       const t = base + r.v;
       res.textContent = 'Dado de estrés: ' + d + '. Deployment Total: ' + t + (r.v === 0 && r.pifia ? ' (el libro no dice qué pasa con una pifia aquí: el narrador decide).' : '. Ventaja territorial: ' + sg(t - ent(v.enemy)) + '.');
@@ -292,6 +295,7 @@ const CALC = {
         nota('Un magus metido en la batalla necesita 12; el que aún no está en ella o la observa a distancia, 9. El libro no dice con qué Característica se hace; aquí se usa Stamina, como las tiradas de Concentración de ArM5. Hace falta un ' + Math.max(0, ease - base) + ' o más en el dado.')];
     }, 'Regla de «Magic on the Battlefield», p. 109.', [{ t: 'Tirar el dado de estrés', f: (v, c, res) => {
       const ease = v.mez ? 12 : 9, base = ent(v.sta) + ent(v.con), r = stress(1);
+      anotaTirada({ n: 'Lanzar en la batalla', d: r, total: base + r.v, fd: ease, pifia: r.v === 0 ? r.pifia : 0 });
       res.textContent = r.v === 0 ? (r.pifia ? 'Pifia: ' + r.pifia + (r.pifia === 1 ? ' cero' : ' ceros') + ' en el dado de pifia.' : 'Dado de estrés: 0, sin pifia: total ' + base + '.') + (r.pifia ? '' : base >= ease ? ' Lanza el hechizo.' : ' No lo lanza.')
         : 'Dado de estrés: ' + r.v + '. Total: ' + (base + r.v) + ' contra ' + ease + ': ' + (base + r.v >= ease ? 'lanza el hechizo.' : 'no lo lanza.');
     } }]),
@@ -342,6 +346,7 @@ const CALC = {
       return L;
     }, 'Reglas de «Stockade» y «Making Supply Rolls», pp. 112-113.', [{ t: 'Tirar el dado de estrés', f: (v, c, res) => {
       const s = SUMINISTROS[Number(v.s)], g = garrisonDe(Math.max(0, ent(v.u))), base = s[2] + ent(v.x), ease = 3 + g[2] + Math.max(0, ent(v.a)), bd = 1 + Math.max(0, ent(v.e)), r = stress(bd);
+      anotaTirada({ n: 'Suministros', d: r, total: base + r.v, fd: ease, pifia: r.v === 0 ? r.pifia : 0 });
       if (r.v === 0) { res.textContent = r.pifia ? 'Pifia (' + r.pifia + ' ceros en ' + bd + ' dados): hay una enfermedad dentro del castillo, y la tirada falla.' : 'Dado de estrés: 0 sin pifia: total ' + base + ' contra ' + ease + ': ' + (base >= ease ? 'aguanta.' : 'falla: baja un nivel la calidad de los Supplies.'); return; }
       const t = base + r.v;
       res.textContent = 'Dado de estrés: ' + r.v + '. Total ' + t + ' contra ' + ease + ': ' + (t >= ease ? 'el castillo aguanta.' : s[0] === 'Shoddy' ? 'falla con Supplies Shoddy: el castillo se rinde (salvo que un evento lo evite).' : 'falla: los Supplies bajan un nivel.');
@@ -359,6 +364,8 @@ const CALC = {
     }, 'Fórmulas: Mine Attack Total = Inteligencia + Profession Sapper + dado de estrés; Castle Defense = Inteligencia + Profession Sapper + Defense Bonus + dado de estrés (p. 113). Con foso, las Defenses cuentan un escalón más (p. 113).', [{ t: 'Tirar ataque y defensa', f: (v, c, res) => {
       const q = Math.min(3, Number(v.d) + (v.f ? 1 : 0)), bono = DEFENSAS[q][2] + (v.enc ? 1 : 0);
       const ra = stress(v.tr ? 3 : 1), rd = stress(1), pa = ent(v.int) + ent(v.sap), pd = ent(v.ci) + ent(v.cs) + bono;
+      anotaTirada({ n: 'Asedio: ataque', d: ra, total: pa + ra.v, pifia: ra.v === 0 ? ra.pifia : 0 });
+      anotaTirada({ n: 'Asedio: defensa', d: rd, total: pd + rd.v, pifia: rd.v === 0 ? rd.pifia : 0 });
       const fa = ra.v === 0 && ra.pifia > 0, fd = rd.v === 0 && rd.pifia > 0, ta = pa + ra.v, td = pd + rd.v;
       let m = 'Ataque: ' + (fa ? 'pifia' : ta + ' (dado ' + ra.v + ')') + '. Defensa: ' + (fd ? 'pifia' : td + ' (dado ' + rd.v + ')') + '. ';
       if (fa) m += 'El atacante pifia: la unidad de zapadores muere (o hace falta un evento de rescate).';
@@ -383,6 +390,8 @@ const CALC = {
       const mq = MAQUINAS[Number(v.m)], bono = DEFENSAS[Number(v.d)][2] + (v.enc ? 1 : 0), pa = ent(v.int) + ent(v.sw) + mq[2], pd = ent(v.ci) + ent(v.ce) + bono, g = Math.min(5, Math.max(1, ent(v.g)));
       if (Number(v.m) === 0) { res.textContent = 'La ballista no se usa contra muros: solo mangonel y trebuchet (p. 114).'; return; }
       const ra = stress(1), rd = stress(1), ta = ra.v === 0 ? pa : pa + ra.v, td = rd.v === 0 ? pd : pd + rd.v;
+      anotaTirada({ n: 'Máquina de asedio: ataque', d: ra, total: ta, pifia: ra.v === 0 ? ra.pifia : 0 });
+      anotaTirada({ n: 'Máquina de asedio: defensa', d: rd, total: td, pifia: rd.v === 0 ? rd.pifia : 0 });
       res.textContent = 'Ataque ' + (ra.v === 0 && ra.pifia ? 'pifia' : ta) + ' contra defensa ' + (rd.v === 0 && rd.pifia ? 'pifia' : td) + ': ' + (ra.v === 0 && ra.pifia ? 'el artillero pifia (el libro no da el efecto).' : ta > td ? 'impacto: ' + g + ' niveles de daño; el muro queda en ' + Math.max(0, ent(v.n) - g) + '.' : 'falla.');
     } }]),
     tablaDe('Máquinas de asedio (p. 113)', ['Máquina', 'Init', 'Atk', 'Def', 'Dam', 'Crew', 'Range', 'Mythic Pounds'], MAQUINAS.map(x => [x[0], sg(x[1]), sg(x[2]), x[3], x[4], String(x[5]), x[6], String(x[7])]))],
@@ -430,6 +439,7 @@ const CALC = {
       return [linea('Efecto:', 'ilusión de diez hombres de armas veroneses en los muros (cada uno se mueve y habla, sin palabras inteligibles, y no se aleja de su puesto).'), nota('Con ella los magos de Verona engañaron a los milaneses para que creyeran que todos los muros estaban defendidos (CrIm 30, Voz, Sol, Grupo).')];
     }, 'Hechizos de «Siege Magic», p. 116.', [{ t: 'Tirar el dado simple del comandante', f: (v, c, res) => {
       const t = ent(v.int) + ent(v.lid), d = simple();
+      anotaTirada({ n: 'Resistir la sugestión', tipo: 'simple', dados: [d], total: t + d, fd: 12, exito: t + d >= 12 });
       res.textContent = 'Dado simple: ' + d + '. Total: ' + (t + d) + ' contra 12: ' + (t + d >= 12 ? 'el comandante resiste las sugerencias del hechizo.' : 'el comandante cede a la sugestión de un asedio sin esperanza.');
     } }])]
 };

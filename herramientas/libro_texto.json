@@ -1,0 +1,2712 @@
+{
+ "tm": {
+  "pdf": "libros/en/tmre.pdf",
+  "cabecera": 50,
+  "cabecera_texto": "The Mysteries Revised Edition",
+  "pie": 740,
+  "fuente": "«The Mysteries, Revised Edition» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+  "sangria": 8,
+  "quita_h": "Chapter (One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen|Fourteen|Number)|Appendix [ABC]",
+  "talla_c": 8.8,
+  "grupos": {
+   "a": {
+    "pags": [
+     4,
+     24
+    ],
+    "tabs": [
+     {
+      "id": "misterios",
+      "n": "Qué son los Misterios"
+     },
+     {
+      "id": "casas",
+      "n": "Casas y léxico",
+      "en": "Bonisagus and the Mysteries"
+     },
+     {
+      "id": "ingreso",
+      "n": "Ingresar en un culto",
+      "en": "Secrecy and the Mysteries"
+     },
+     {
+      "id": "pruebas",
+      "n": "Búsquedas, ordalías y sacrificios",
+      "en": "Quests, Ordeals"
+     },
+     {
+      "id": "mecanica",
+      "n": "La Iniciación",
+      "en": "The Mechanics of Initiation"
+     },
+     {
+      "id": "guiones",
+      "n": "Guiones de Iniciación",
+      "en": "The Initiation Script"
+     },
+     {
+      "id": "cultos",
+      "n": "Crear tu culto",
+      "en": "Inventing Your Own Cult"
+     },
+     {
+      "id": "aprendiz",
+      "n": "Aprendices iniciados",
+      "en": "The Initiated Apprentice"
+     },
+     {
+      "id": "narrador",
+      "n": "El narrador y los Misterios",
+      "en": "Storyguides"
+     },
+     {
+      "id": "progreso",
+      "n": "Progreso y antagonistas",
+      "en": "Progression in a Mystery Cult"
+     }
+    ]
+   },
+   "b": {
+    "pags": [
+     25,
+     38
+    ],
+    "tabs": [
+     {
+      "id": "memoria",
+      "n": "El arte de la memoria"
+     },
+     {
+      "id": "ataduras",
+      "n": "Atar hechizos",
+      "en": "New Virtues"
+     },
+     {
+      "id": "musica",
+      "n": "Magia de interpretación",
+      "en": "Performance Magic"
+     },
+     {
+      "id": "planetas",
+      "n": "Magia planetaria",
+      "en": "Planetary Magic"
+     },
+     {
+      "id": "potente",
+      "n": "Magia potente",
+      "en": "Potent Magic"
+     },
+     {
+      "id": "alquimia",
+      "n": "Alquimia vulgar",
+      "en": "Vulgar Alchemy"
+     },
+     {
+      "id": "aguante",
+      "n": "Resistir el lanzamiento",
+      "en": "Withstand Casting"
+     },
+     {
+      "id": "modificadas",
+      "n": "Virtudes modificadas",
+      "en": "Modified Virtues"
+     }
+    ]
+   },
+   "c": {
+    "pags": [
+     39,
+     57
+    ],
+    "tabs": [
+     {
+      "id": "alquimia",
+      "n": "Alquimia hermética"
+     },
+     {
+      "id": "filosofica",
+      "n": "Alquimia filosófica",
+      "en": "Philosophic Alchemy"
+     },
+     {
+      "id": "elixires",
+      "n": "Los elixires",
+      "en": "The Lesser Elixir"
+     },
+     {
+      "id": "galloverde",
+      "n": "Orden del Gallo Verde",
+      "en": "The Order of the Green Cockerel"
+     },
+     {
+      "id": "astrologia",
+      "n": "Astrología: periaptos y celeste",
+      "en": "Hermetic Astrology"
+     },
+     {
+      "id": "duraciones",
+      "n": "Duraciones astrológicas",
+      "en": "Astrological Durations"
+     },
+     {
+      "id": "armilar",
+      "n": "Esfera armilar",
+      "en": "New Enchanted Device"
+     },
+     {
+      "id": "estrella",
+      "n": "Los Magoi de la Estrella",
+      "en": "The Magoi of the Star"
+     },
+     {
+      "id": "correspondencias",
+      "n": "Correspondencias",
+      "en": "Appendix: Astrological"
+     }
+    ]
+   },
+   "d": {
+    "pags": [
+     58,
+     74
+    ],
+    "tabs": [
+     {
+      "id": "adivinacion",
+      "n": "Adivinación y augurio"
+     },
+     {
+      "id": "suenos",
+      "n": "Intérprete de sueños",
+      "en": "Hermetic Dream Interpreter"
+     },
+     {
+      "id": "espiritus",
+      "n": "Potenciación por espíritus",
+      "en": "Hermetic Spirit Magic"
+     },
+     {
+      "id": "familiar",
+      "n": "Familiar espíritu",
+      "en": "Spirit Familiar"
+     },
+     {
+      "id": "alma",
+      "n": "Inscripción en el alma",
+      "en": "Inscription on the Soul"
+     },
+     {
+      "id": "fantasma",
+      "n": "El fantasma viviente",
+      "en": "Living Ghost"
+     }
+    ]
+   },
+   "e": {
+    "pags": [
+     75,
+     101
+    ],
+    "tabs": [
+     {
+      "id": "teurgia",
+      "n": "Teúrgia y nombres de poder"
+     },
+     {
+      "id": "invocacion",
+      "n": "Magia de invocación",
+      "en": "Invocation Magic"
+     },
+     {
+      "id": "demonicos",
+      "n": "Familiar teúrgico",
+      "en": "Theurgic Spirit Familiar"
+     },
+     {
+      "id": "ascension",
+      "n": "Ascensión de los héroes",
+      "en": "Ascendancy to the Hall"
+     },
+     {
+      "id": "synthemata",
+      "n": "Synthemata",
+      "en": "Hermetic Synthemata"
+     },
+     {
+      "id": "talisman",
+      "n": "El Gran Talismán",
+      "en": "The Great Talisman"
+     },
+     {
+      "id": "numerologia",
+      "n": "Numerología",
+      "en": "Arithmetic Magic"
+     },
+     {
+      "id": "geometria",
+      "n": "Geometría",
+      "en": "Hermetic Geometry"
+     },
+     {
+      "id": "arquitectura",
+      "n": "Arquitectura",
+      "en": "Hermetic Architecture"
+     }
+    ]
+   },
+   "f": {
+    "pags": [
+     102,
+     117
+    ],
+    "tabs": [
+     {
+      "id": "sueno",
+      "n": "Magia de sueños"
+     },
+     {
+      "id": "viajar",
+      "n": "Viajar en sueños",
+      "en": "The Path To Lemnos"
+     },
+     {
+      "id": "grimorio",
+      "n": "Grimorio mayor de sueños",
+      "en": "The Greater Dream Grimoire"
+     },
+     {
+      "id": "paisaje",
+      "n": "El paisaje onírico",
+      "en": "The Dream Landscape"
+     },
+     {
+      "id": "volshebnii",
+      "n": "Volshebnii Mechtateli",
+      "en": "The Volshebnii Mechtateli"
+     },
+     {
+      "id": "mercurio",
+      "n": "Magia mercuriana",
+      "en": "Mercurian Magic"
+     },
+     {
+      "id": "caminos",
+      "n": "Caminos neomercurianos",
+      "en": "Neo-Mercurian Road Magic"
+     }
+    ]
+   },
+   "g": {
+    "pags": [
+     118,
+     140
+    ],
+    "tabs": [
+     {
+      "id": "mitra",
+      "n": "La Legión de Mitra"
+     },
+     {
+      "id": "filosofos",
+      "n": "Filósofos de Roma",
+      "en": "The Philosophers of Rome"
+     },
+     {
+      "id": "hermes",
+      "n": "Hijos de Hermes",
+      "en": "The Children of Hermes"
+     },
+     {
+      "id": "samos",
+      "n": "Fraternidad de Samos",
+      "en": "The Mystic Fraternity of Samos"
+     },
+     {
+      "id": "gusano",
+      "n": "Discípulos del Gusano",
+      "en": "The Disciples of the Worm"
+     },
+     {
+      "id": "piedra",
+      "n": "Caballeros de la Piedra Verde",
+      "en": "The Knights of the Green Stone"
+     },
+     {
+      "id": "inmortales",
+      "n": "Magi inmortales",
+      "en": "Immortal Magi"
+     },
+     {
+      "id": "conversion",
+      "n": "Conversión",
+      "en": "Conversion"
+     },
+     {
+      "id": "daimones",
+      "n": "Daimones",
+      "en": "Daimons"
+     }
+    ]
+   }
+  },
+  "tablas": [
+   {
+    "pag": 42,
+    "zona": [
+     215,
+     418,
+     370,
+     585
+    ],
+    "cols": [
+     300
+    ]
+   },
+   {
+    "pag": 56,
+    "zona": [
+     210,
+     58,
+     540,
+     165
+    ],
+    "cols": [
+     260,
+     320,
+     375,
+     428,
+     480
+    ],
+    "sigue": false
+   },
+   {
+    "pag": 56,
+    "zona": [
+     210,
+     224,
+     540,
+     560
+    ],
+    "cols": [
+     268,
+     355,
+     443
+    ],
+    "cab": [
+     "Sign",
+     "First Decan",
+     "Second Decan",
+     "Third Decan"
+    ],
+    "t": "Signs and Decans"
+   },
+   {
+    "pag": 57,
+    "zona": [
+     74,
+     58,
+     400,
+     290
+    ],
+    "cols": [
+     125,
+     182
+    ],
+    "sigue": false
+   },
+   {
+    "pag": 57,
+    "zona": [
+     74,
+     308,
+     400,
+     525
+    ],
+    "cols": [
+     137
+    ],
+    "cab": [
+     "Planet",
+     "Influences"
+    ]
+   },
+   {
+    "pag": 95,
+    "zona": [
+     252,
+     120,
+     405,
+     308
+    ],
+    "cols": [
+     325
+    ],
+    "cab": 2,
+    "t": "Distance Level"
+   },
+   {
+    "pag": 95,
+    "zona": [
+     420,
+     120,
+     570,
+     308
+    ],
+    "cols": [
+     490
+    ],
+    "cab": 2,
+    "t": "Distance Level (11–20)"
+   },
+   {
+    "pag": 97,
+    "zona": [
+     75,
+     58,
+     572,
+     296
+    ],
+    "cols": [
+     145,
+     328,
+     388,
+     452,
+     510
+    ],
+    "cab": 2
+   },
+   {
+    "pag": 135,
+    "zona": [
+     246,
+     375,
+     572,
+     640
+    ],
+    "cols": [
+     290,
+     362,
+     468
+    ],
+    "t": "Recover from Mental Changes as a Comparable Physical Wound"
+   },
+   {
+    "pag": 33,
+    "zona": [
+     248,
+     128,
+     574,
+     655
+    ],
+    "cols": [
+     395
+    ],
+    "cab": [
+     "Shape or material",
+     "Bonus"
+    ]
+   },
+   {
+    "pag": 61,
+    "zona": [
+     74,
+     58,
+     575,
+     640
+    ],
+    "cols": [
+     180,
+     355
+    ]
+   }
+  ],
+  "quita": [
+   [
+    56,
+    210,
+    180,
+    540,
+    222
+   ]
+  ],
+  "entradas": [
+   {
+    "tab": "b-potente",
+    "desde": "A magus cannot learn",
+    "hasta": "The authors of these spells",
+    "t": "Grimoire of Potent Spells",
+    "patron": "([A-Z][A-Za-z’' ]*), ((?:Cr|In|Mu|Pe|Re)(?:An|Aq|Au|Co|He|Ig|Im|Me|Te|Vi)(?:\\(\\w\\w\\))? \\d+(?: \\(gen\\.\\))?), Potency (\\d+), Casting Items: ",
+    "cab": [
+     "Spell",
+     "Arts & level",
+     "Potency",
+     "Casting Items"
+    ]
+   }
+  ]
+ },
+ "rf": {
+  "cabecera": 100,
+  "pie": 740,
+  "sangria": 7,
+  "quita_h": "Cap[íi]tulo (Uno|Dos|Tres|Cuatro|Cinco|Seis|Siete|Ocho|Nueve)",
+  "pdf": "libros/es/rop-f.pdf",
+  "cabecera_texto": "Reinos de Poder: Feérico",
+  "fuente": "«Reinos de Poder: Feérico» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+  "grupos": {
+   "a": {
+    "pags": [
+     9,
+     19
+    ],
+    "tabs": [
+     {
+      "id": "naturaleza",
+      "n": "Naturaleza y cognición"
+     },
+     {
+      "id": "glamour",
+      "n": "Glamour",
+      "en": "Glamour"
+     },
+     {
+      "id": "vitalidad",
+      "n": "Vitalidad",
+      "en": "Guía de cuentos humanos"
+     },
+     {
+      "id": "auras",
+      "n": "Auras feéricas",
+      "en": "Cómo son los seres feéricos"
+     },
+     {
+      "id": "regiones",
+      "n": "Regiones",
+      "en": "Regiones"
+     },
+     {
+      "id": "vis",
+      "n": "Vis feérica",
+      "en": "Vis"
+     }
+    ]
+   },
+   "b": {
+    "pags": [
+     20,
+     44
+    ],
+    "tabs": [
+     {
+      "id": "umbrales",
+      "n": "Llegar al Reino Feérico"
+     },
+     {
+      "id": "aventuras",
+      "n": "Aventuras en el reino",
+      "en": "Aventuras en el reino"
+     },
+     {
+      "id": "creatividad",
+      "n": "Creatividad",
+      "en": "Creatividad en el reino"
+     },
+     {
+      "id": "salir",
+      "n": "Salir del reino",
+      "en": "Saliendo del reino"
+     },
+     {
+      "id": "cuentos",
+      "n": "Hilar cuentos",
+      "en": "Hilando cuentos"
+     },
+     {
+      "id": "arcadia",
+      "n": "Arcadia",
+      "en": "Arcadia"
+     },
+     {
+      "id": "eliseo",
+      "n": "Elíseo",
+      "en": "Elíseo"
+     },
+     {
+      "id": "eudokia",
+      "n": "Eudokia",
+      "en": "Eudokia"
+     },
+     {
+      "id": "elementos",
+      "n": "Elementos de historia",
+      "en": "Elementos de la historia"
+     }
+    ]
+   },
+   "c": {
+    "pags": [
+     103,
+     120
+    ],
+    "tabs": [
+     {
+      "id": "simpatia",
+      "n": "Simpatía y rango"
+     },
+     {
+      "id": "amuletos",
+      "n": "Amuletos",
+      "en": "Amuletos"
+     },
+     {
+      "id": "sangre",
+      "n": "Sangre feérica",
+      "en": "Sangre feérica"
+     },
+     {
+      "id": "cambiantes",
+      "n": "Cambiantes",
+      "en": "Cambiantes"
+     },
+     {
+      "id": "virtudes",
+      "n": "Virtudes y Defectos",
+      "en": "Virtudes y defectos"
+     },
+     {
+      "id": "habilidades",
+      "n": "Habilidades feéricas",
+      "en": "Habilidades feéricas"
+     },
+     {
+      "id": "doctores",
+      "n": "Doctores y homúnculos",
+      "en": "Aprendiendo habilidades feéricas"
+     },
+     {
+      "id": "informidad",
+      "n": "Informidad y llamada",
+      "en": "Informidad Feérica"
+     }
+    ]
+   },
+   "d": {
+    "pags": [
+     136,
+     143
+    ],
+    "tabs": [
+     {
+      "id": "contar",
+      "n": "Contar historias feéricas"
+     },
+     {
+      "id": "diseccion",
+      "n": "Diseccionar historias",
+      "en": "Usar otras historias"
+     },
+     {
+      "id": "trama",
+      "n": "Gancho, giro y resolución",
+      "en": "El gancho"
+     },
+     {
+      "id": "dramatis",
+      "n": "Dramatis personae",
+      "en": "Elementos dramáticos"
+     },
+     {
+      "id": "actos",
+      "n": "Actos",
+      "en": "Actos"
+     },
+     {
+      "id": "bibliografia",
+      "n": "Bibliografía",
+      "en": "Apéndice"
+     }
+    ]
+   }
+  },
+  "talla_versal": 7.6,
+  "resume": [
+   {
+    "grupo": "c",
+    "desde": "Virtudes nuevas y modificadas",
+    "hasta": "Defectos nuevos y modificados",
+    "deja": 1,
+    "n": "Las Virtudes y los Defectos de esta lista están en el compendio."
+   },
+   {
+    "grupo": "c",
+    "desde": "Defectos nuevos y modificados",
+    "hasta": "Habilidades feéricas",
+    "deja": 1,
+    "n": "Las Virtudes y los Defectos de esta lista están en el compendio."
+   }
+  ],
+  "tablas": [
+   {
+    "pag": 117,
+    "zona": [
+     68,
+     132,
+     230,
+     268
+    ],
+    "cols": [
+     100
+    ],
+    "nueva": "-?\\d",
+    "cab": [
+     "Modificación al total de lanzamiento",
+     "Situación de ejemplo"
+    ],
+    "parte": "^(-?\\d)\\s+(.+)$"
+   },
+   {
+    "pag": 139,
+    "t": "Las treinta y seis situaciones dramáticas",
+    "nueva": "\\d",
+    "cab": [
+     "Situación dramática",
+     "Elementos dinámicos"
+    ],
+    "partes": [
+     [
+      [
+       72,
+       385,
+       310,
+       575
+      ],
+      [
+       186
+      ]
+     ],
+     [
+      [
+       312,
+       112,
+       546,
+       575
+      ],
+      [
+       420
+      ]
+     ]
+    ]
+   },
+   {
+    "pag": 22,
+    "zona": [
+     212,
+     122,
+     370,
+     168
+    ],
+    "cols": [
+     305
+    ],
+    "cab": [
+     "Momento",
+     "Puntos de Umbral"
+    ],
+    "sigue": false
+   },
+   {
+    "pag": 30,
+    "zona": [
+     213,
+     491,
+     365,
+     563
+    ],
+    "cols": [
+     265
+    ],
+    "cab": [
+     "Puntuación de Fábula",
+     "1 día feérico dura…"
+    ],
+    "sigue": false
+   },
+   {
+    "pag": 38,
+    "zona": [
+     50,
+     464,
+     230,
+     500
+    ],
+    "cols": [
+     115
+    ],
+    "cab": [
+     "Puntos de Fábula ganados",
+     "Nivel de recompensa"
+    ],
+    "sigue": false
+   },
+   {
+    "pag": 104,
+    "zona": [
+     385,
+     105,
+     520,
+     185
+    ],
+    "cols": [
+     440
+    ],
+    "cab": [
+     "Factor de Dificultad",
+     "Valor del Rasgo"
+    ],
+    "sigue": false,
+    "t": "Influencia simpática"
+   },
+   {
+    "pag": 44,
+    "zona": [
+     50,
+     233,
+     550,
+     425
+    ],
+    "cols": [
+     88,
+     133,
+     175,
+     218,
+     260,
+     303,
+     345,
+     387,
+     430,
+     473
+    ],
+    "cab": [
+     "Segundo dado",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "t": "Descriptores (primer dado en columnas)",
+    "centro": true,
+    "nueva": "\\d"
+   },
+   {
+    "pag": 44,
+    "zona": [
+     50,
+     492,
+     550,
+     678
+    ],
+    "cols": [
+     88,
+     133,
+     175,
+     218,
+     260,
+     303,
+     345,
+     387,
+     430,
+     473
+    ],
+    "cab": [
+     "Segundo dado",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "t": "Objetos (primer dado en columnas)",
+    "centro": true,
+    "nueva": "\\d"
+   }
+  ],
+  "quita": [
+   [
+    117,
+    70,
+    100,
+    230,
+    131
+   ],
+   [
+    139,
+    72,
+    368,
+    310,
+    384
+   ],
+   [
+    22,
+    212,
+    110,
+    370,
+    121
+   ],
+   [
+    30,
+    213,
+    470,
+    365,
+    490
+   ],
+   [
+    38,
+    50,
+    440,
+    230,
+    463
+   ],
+   [
+    104,
+    385,
+    135,
+    520,
+    154
+   ],
+   [
+    19,
+    240,
+    70,
+    372,
+    92
+   ],
+   [
+    44,
+    40,
+    193,
+    560,
+    232
+   ],
+   [
+    44,
+    40,
+    470,
+    560,
+    491
+   ]
+  ],
+  "pega": [
+   "gastados"
+  ]
+ },
+ "ap": {
+  "cabecera": 100,
+  "pie": 740,
+  "sangria": 7,
+  "quita_h": "Cap[íi]tulo (Uno|Dos|Tres|Cuatro|Cinco|Seis|Siete|Ocho|Nueve)",
+  "pdf": "libros/es/app.pdf",
+  "cabecera_texto": "Aprendices",
+  "fuente": "«Aprendices» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+  "grupos": {
+   "a": {
+    "pags": [
+     5,
+     13
+    ],
+    "tabs": [
+     {
+      "id": "introduccion",
+      "n": "Introducción"
+     },
+     {
+      "id": "personajes",
+      "n": "Personajes jóvenes",
+      "en": "Creando personajes jóvenes"
+     },
+     {
+      "id": "virtudes",
+      "n": "Virtudes y Defectos",
+      "en": "Virtudes y defectos"
+     },
+     {
+      "id": "heredados",
+      "n": "Virtudes heredadas e infantiles",
+      "en": "Virtudes que otorgan"
+     },
+     {
+      "id": "habilidades",
+      "n": "Habilidades y maduración",
+      "en": "Habilidades"
+     },
+     {
+      "id": "estandar",
+      "n": "Aprendizaje estándar",
+      "en": "Un aprendizaje estándar"
+     }
+    ]
+   },
+   "b": {
+    "pags": [
+     14,
+     22
+    ],
+    "tabs": [
+     {
+      "id": "nacimiento",
+      "n": "Primeros años"
+     },
+     {
+      "id": "don",
+      "n": "Nacer con el Don",
+      "en": "Nacido con el Don"
+     },
+     {
+      "id": "turbulencia",
+      "n": "La Turbulencia",
+      "en": "Turbulencia"
+     },
+     {
+      "id": "historias",
+      "n": "Personajes e historias",
+      "en": "Personajes e historias"
+     }
+    ]
+   },
+   "c": {
+    "pags": [
+     23,
+     36
+    ],
+    "tabs": [
+     {
+      "id": "encontrar",
+      "n": "Encontrar un aprendiz"
+     },
+     {
+      "id": "artes",
+      "n": "Abrir las Artes",
+      "en": "Abrir las Artes"
+     },
+     {
+      "id": "legales",
+      "n": "Asuntos legales",
+      "en": "Asuntos legales"
+     },
+     {
+      "id": "virtudes",
+      "n": "Enseñar virtudes herméticas",
+      "en": "Enseñando virtudes"
+     },
+     {
+      "id": "estudio",
+      "n": "Estudio",
+      "en": "Estudio"
+     },
+     {
+      "id": "cantationes",
+      "n": "Cantationes",
+      "en": "Cantationes"
+     }
+    ]
+   },
+   "d": {
+    "pags": [
+     37,
+     49
+    ],
+    "tabs": [
+     {
+      "id": "edad",
+      "n": "Mayoría de edad"
+     },
+     {
+      "id": "matrimonio",
+      "n": "Matrimonio",
+      "en": "Matrimonio"
+     },
+     {
+      "id": "alianza",
+      "n": "Alianza y laboratorio",
+      "en": "La vida en la alianza"
+     },
+     {
+      "id": "guerra",
+      "n": "Bellum y fracasos",
+      "en": "Bellum"
+     },
+     {
+      "id": "desafio",
+      "n": "El Desafío",
+      "en": "Fin del aprendizaje"
+     },
+     {
+      "id": "despues",
+      "n": "Después del aprendizaje",
+      "en": "Post-aprendizaje"
+     }
+    ]
+   }
+  },
+  "talla_versal": 7.6,
+  "resume": [
+   {
+    "grupo": "a",
+    "desde": "Virtudes y defectos de Estatus social",
+    "hasta": "Virtudes que otorgan puntos de experiencia",
+    "deja": 2,
+    "n": "Las Virtudes y los Defectos de esta lista están en el compendio."
+   },
+   {
+    "grupo": "a",
+    "desde": "Virtudes y defectos Infantiles",
+    "hasta": "Habilidades",
+    "deja": 3,
+    "n": "Las Virtudes y los Defectos de esta lista están en el compendio."
+   }
+  ],
+  "tablas": [
+   {
+    "pag": 7,
+    "zona": [
+     398,
+     594,
+     545,
+     700
+    ],
+    "cols": [
+     434,
+     468
+    ],
+    "cab": [
+     "Edad",
+     "Modificador de Características",
+     "Modificador de Tamaño"
+    ],
+    "sigue": false,
+    "t": "Tabla de Edad",
+    "parte": "^(.+años)\\s+(-\\d+)$"
+   }
+  ],
+  "quita": [
+   [
+    7,
+    398,
+    575,
+    545,
+    593
+   ],
+   [
+    18,
+    47,
+    101,
+    361,
+    406
+   ]
+  ]
+ },
+ "an": {
+  "cabecera": 100,
+  "pie": 740,
+  "sangria": 7,
+  "quita_h": "Cap[íi]tulo (Uno|Dos|Tres|Cuatro|Cinco|Seis|Siete|Ocho|Nueve)",
+  "talla_versal": 7.6,
+  "pdf": "libros/es/anm.pdf",
+  "cabecera_texto": "Magia Antigua",
+  "fuente": "«Magia Antigua» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+  "grupos": {
+   "a": {
+    "pags": [
+     5,
+     29
+    ],
+    "tabs": [
+     {
+      "id": "introduccion",
+      "n": "Introducción y uso"
+     },
+     {
+      "id": "adan",
+      "n": "El Lenguaje de Adán",
+      "en": "El Lenguaje de Adán"
+     },
+     {
+      "id": "babel",
+      "n": "La torre de Babel",
+      "en": "La Torre de Babel"
+     },
+     {
+      "id": "eden",
+      "n": "El jardín del Edén",
+      "en": "El jardín del Edén"
+     },
+     {
+      "id": "cain",
+      "n": "La marca de Caín",
+      "en": "La marca de Caín"
+     }
+    ]
+   },
+   "b": {
+    "pags": [
+     30,
+     40
+    ],
+    "tabs": [
+     {
+      "id": "necromancia",
+      "n": "Necromancia cananea"
+     },
+     {
+      "id": "hechizos",
+      "n": "Magia Cananea y sus guías",
+      "en": "Virtud Hermética Menor"
+     },
+     {
+      "id": "muertos",
+      "n": "Buscar a los muertos",
+      "en": "Buscar a los muertos"
+     },
+     {
+      "id": "orden",
+      "n": "La Orden y los muertos",
+      "en": "La Orden de Hermes y los muertos"
+     }
+    ]
+   },
+   "c": {
+    "pags": [
+     41,
+     53
+    ],
+    "tabs": [
+     {
+      "id": "defixio",
+      "n": "Magia Defixio"
+     },
+     {
+      "id": "integrar",
+      "n": "Integrar la Defixio",
+      "en": "Cómo integrar la Magia Defixio"
+     },
+     {
+      "id": "encontrar",
+      "n": "Encontrar defixiones",
+      "en": "Encontrar Defixiones"
+     }
+    ]
+   },
+   "d": {
+    "pags": [
+     54,
+     64
+    ],
+    "tabs": [
+     {
+      "id": "culto",
+      "n": "Magia de la fertilidad"
+     },
+     {
+      "id": "ritual",
+      "n": "El Ritual de fertilidad",
+      "en": "El Ritual de fertilidad"
+     },
+     {
+      "id": "cuevas",
+      "n": "Sistemas de cuevas",
+      "en": "Sistemas de cuevas"
+     },
+     {
+      "id": "consecuencias",
+      "n": "Consecuencias",
+      "en": "Consecuencias de la Magia"
+     }
+    ]
+   },
+   "e": {
+    "pags": [
+     65,
+     74
+    ],
+    "tabs": [
+     {
+      "id": "grigori",
+      "n": "Magia Grigori"
+     },
+     {
+      "id": "secretos",
+      "n": "Secretos de los Grigori",
+      "en": "Los secretos de los Grigori"
+     },
+     {
+      "id": "legado",
+      "n": "El legado de los Grigori",
+      "en": "El legado de los Grigori"
+     }
+    ]
+   },
+   "f": {
+    "pags": [
+     75,
+     88
+    ],
+    "tabs": [
+     {
+      "id": "heron",
+      "n": "Herón de Alejandría"
+     },
+     {
+      "id": "mecanica",
+      "n": "La Mecánica de Herón",
+      "en": "El arte de Herón"
+     },
+     {
+      "id": "legado",
+      "n": "El legado de Herón",
+      "en": "Buscar el legado"
+     },
+     {
+      "id": "objetos",
+      "n": "Los objetos de Herón",
+      "en": "Los objetos de Herón"
+     },
+     {
+      "id": "serapis",
+      "n": "El templo de Serapis",
+      "en": "El templo-biblioteca"
+     }
+    ]
+   },
+   "g": {
+    "pags": [
+     89,
+     102
+    ],
+    "tabs": [
+     {
+      "id": "hesperides",
+      "n": "Las Hespérides"
+     },
+     {
+      "id": "coordenadas",
+      "n": "Coordenadas mágicas",
+      "en": "Usar coordenadas"
+     },
+     {
+      "id": "islas",
+      "n": "Las Islas Púrpuras",
+      "en": "Navegar a las Islas"
+     },
+     {
+      "id": "jardin",
+      "n": "El jardín de las Hespérides",
+      "en": "El Jardín de las Hespérides"
+     }
+    ]
+   },
+   "h": {
+    "pags": [
+     103,
+     132
+    ],
+    "tabs": [
+     {
+      "id": "himnos",
+      "n": "Los himnos de Apolo"
+     },
+     {
+      "id": "nombres",
+      "n": "Los nombres de la luz",
+      "en": "Los siete hermosos"
+     },
+     {
+      "id": "coros",
+      "n": "Coros hiperbóreos",
+      "en": "Coros Hiperbóreos"
+     },
+     {
+      "id": "reliquias",
+      "n": "Reliquias y encantamientos",
+      "en": "Reliquias sagradas"
+     },
+     {
+      "id": "integrar",
+      "n": "Integrar la magia hiperbórea",
+      "en": "Integrar la Magia Hiperbórea"
+     },
+     {
+      "id": "basilica",
+      "n": "La basílica de las columnas",
+      "en": "La Basílica"
+     },
+     {
+      "id": "hiperborea",
+      "n": "Hiperbórea Mítica",
+      "en": "Hiperbórea Mítica"
+     }
+    ]
+   },
+   "i": {
+    "pags": [
+     133,
+     143
+    ],
+    "tabs": [
+     {
+      "id": "odin",
+      "n": "La Orden de Odín"
+     },
+     {
+      "id": "norte",
+      "n": "El Norte Mítico",
+      "en": "Descubrimiento"
+     },
+     {
+      "id": "runica",
+      "n": "Magia rúnica",
+      "en": "Nueva Virtud"
+     },
+     {
+      "id": "consecuencias",
+      "n": "Consecuencias",
+      "en": "Consecuencias"
+     }
+    ]
+   }
+  },
+  "ignora_texto": "viene de la página anterior|continúa en la página siguiente",
+  "negrita_entrada": "Capítulo \\d|Información Adicional",
+  "tablas": [
+   {
+    "pag": 17,
+    "t": "Arcos mongoles",
+    "zona": [
+     70,
+     590,
+     575,
+     700
+    ],
+    "cols": [
+     170,
+     222,
+     265,
+     312,
+     355,
+     395,
+     440,
+     490,
+     535
+    ],
+    "cab": [
+     "Arma",
+     "Habilidad",
+     "Inicio",
+     "Ataque",
+     "Defensa",
+     "Daño",
+     "Alcance",
+     "Fuerza",
+     "Carga",
+     "Coste"
+    ],
+    "sigue": false
+   },
+   {
+    "pag": 95,
+    "t": "Armas Guan de melee",
+    "zona": [
+     75,
+     160,
+     575,
+     300
+    ],
+    "cols": [
+     222,
+     290,
+     345,
+     390,
+     428,
+     470,
+     505,
+     538
+    ],
+    "cab": [
+     "Nombre",
+     "Habilidad",
+     "Iniciativa",
+     "Ataque",
+     "Defensa",
+     "Daño",
+     "Fuerza",
+     "Peso",
+     "Coste"
+    ],
+    "nueva": "[A-ZÁÉÍÓÚ]"
+   },
+   {
+    "pag": 95,
+    "t": "Armas de proyectiles Guan",
+    "zona": [
+     75,
+     338,
+     575,
+     368
+    ],
+    "cols": [
+     222,
+     290,
+     345,
+     390,
+     428,
+     470,
+     505,
+     538
+    ],
+    "cab": [
+     "Nombre",
+     "Habilidad",
+     "Iniciativa",
+     "Ataque",
+     "Defensa",
+     "Daño",
+     "Fuerza",
+     "Peso",
+     "Coste"
+    ],
+    "sigue": false
+   }
+  ],
+  "quita": [
+   [
+    17,
+    70,
+    572,
+    575,
+    590
+   ],
+   [
+    95,
+    70,
+    128,
+    575,
+    158
+   ],
+   [
+    95,
+    70,
+    305,
+    575,
+    337
+   ]
+  ]
+ },
+ "hm": {
+  "cabecera": 100,
+  "pie": 740,
+  "sangria": 7,
+  "quita_h": "Cap[íi]tulo (Uno|Dos|Tres|Cuatro|Cinco|Seis|Siete|Ocho|Nueve)",
+  "talla_versal": 7.6,
+  "pdf": "libros/es/hmre.pdf",
+  "cabecera_texto": "Magia Limítrofe|Magia Rival Magia Limítrofe",
+  "talla_c": 8.5,
+  "fuente": "«Magia Limítrofe, edición revisada» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+  "grupos": {
+   "a": {
+    "pags": [
+     6,
+     37
+    ],
+    "tabs": [
+     {
+      "id": "introduccion",
+      "n": "Las tradiciones y la Orden"
+     },
+     {
+      "id": "reglas",
+      "n": "Reglas comunes",
+      "en": "Magia limítrofe"
+     },
+     {
+      "id": "personajes",
+      "n": "Personajes limítrofes",
+      "en": "Creación de Personajes"
+     },
+     {
+      "id": "elementalistas",
+      "n": "Elementalistas",
+      "en": "Elementalistas"
+     },
+     {
+      "id": "formas",
+      "n": "Formas elementalistas",
+      "en": "Formas Elementalistas"
+     },
+     {
+      "id": "tecnicas",
+      "n": "Técnicas elementalistas",
+      "en": "Técnicas Elementalistas"
+     },
+     {
+      "id": "sociedades",
+      "n": "Sociedades elementalistas",
+      "en": "Sociedades Elementalistas"
+     }
+    ]
+   },
+   "b": {
+    "pags": [
+     38,
+     61
+    ],
+    "tabs": [
+     {
+      "id": "brujas",
+      "n": "Brujas rurales"
+     },
+     {
+      "id": "magia",
+      "n": "Magia de bruja",
+      "en": "Magia de Bruja Rural"
+     },
+     {
+      "id": "cocina",
+      "n": "La cocina de la bruja",
+      "en": "Cocina de la Bruja"
+     },
+     {
+      "id": "aquelarres",
+      "n": "Aquelarres",
+      "en": "Aquelarres"
+     },
+     {
+      "id": "integracion",
+      "n": "Integración hermética",
+      "en": "Integración hermética"
+     }
+    ]
+   },
+   "c": {
+    "pags": [
+     62,
+     88
+    ],
+    "tabs": [
+     {
+      "id": "gruagachan",
+      "n": "Gruagachan y entrenamiento"
+     },
+     {
+      "id": "magia",
+      "n": "Magia gruagach",
+      "en": "Magia Gruagach"
+     },
+     {
+      "id": "defensas",
+      "n": "Iniciaciones y defensas",
+      "en": "Iniciaciones de Gruagach con"
+     },
+     {
+      "id": "guias",
+      "n": "Guías de hechizos",
+      "en": "Guías de hechizos"
+     },
+     {
+      "id": "historia",
+      "n": "Gruagachan en la saga",
+      "en": "Gruagachan en tu saga"
+     },
+     {
+      "id": "alternativas",
+      "n": "Otras tradiciones",
+      "en": "Tradiciones alternativas"
+     }
+    ]
+   },
+   "d": {
+    "pags": [
+     89,
+     115
+    ],
+    "tabs": [
+     {
+      "id": "brujos",
+      "n": "Brujos ilustrados"
+     },
+     {
+      "id": "magia",
+      "n": "La magia de los ilustrados",
+      "en": "Magia de los Brujos"
+     },
+     {
+      "id": "guias",
+      "n": "Guías de encantamientos",
+      "en": "Guías de encantamientos"
+     },
+     {
+      "id": "saga",
+      "n": "Brujos ilustrados en la saga",
+      "en": "Peligros mágicos"
+     },
+     {
+      "id": "alternativas",
+      "n": "Alquimistas y sabios",
+      "en": "Tradiciones alternativas"
+     },
+     {
+      "id": "integrar",
+      "n": "Integración hermética",
+      "en": "Integrando la magia"
+     }
+    ]
+   },
+   "e": {
+    "pags": [
+     116,
+     134
+    ],
+    "tabs": [
+     {
+      "id": "caminantes",
+      "n": "Caminantes nocturnos"
+     },
+     {
+      "id": "poderes",
+      "n": "Poderes en detalle",
+      "en": "Poderes en detalle"
+     },
+     {
+      "id": "combate",
+      "n": "Combate y procesiones",
+      "en": "El combate y el espíritu"
+     },
+     {
+      "id": "tradiciones",
+      "n": "Tradiciones locales",
+      "en": "Tradiciones locales"
+     },
+     {
+      "id": "integracion",
+      "n": "Compañeros e integración",
+      "en": "Compañeros Míticos"
+     }
+    ]
+   },
+   "f": {
+    "pags": [
+     135,
+     158
+    ],
+    "tabs": [
+     {
+      "id": "vitkir",
+      "n": "Vitkir como personajes"
+     },
+     {
+      "id": "magia",
+      "n": "La magia vitkar",
+      "en": "Aprender la magia"
+     },
+     {
+      "id": "runas-a",
+      "n": "Runas: de Ansuz a Isa",
+      "en": "Las Runas"
+     },
+     {
+      "id": "runas-b",
+      "n": "Runas: de Jera a Sowilo",
+      "en": "J, Jera"
+     },
+     {
+      "id": "runas-c",
+      "n": "Runas: de Tiwaz a Algiz",
+      "en": "T, Tiwaz"
+     },
+     {
+      "id": "integracion",
+      "n": "Runas modificadas e integración",
+      "en": "Runas modificadas"
+     }
+    ]
+   }
+  },
+  "ignora_texto": "viene de la página anterior|continúa en la página siguiente",
+  "tablas": [
+   {
+    "pag": 26,
+    "t": "Poder y Tamaño en la Invocación",
+    "zona": [
+     375,
+     596,
+     575,
+     712
+    ],
+    "cols": [
+     400,
+     437,
+     461
+    ],
+    "cab": [
+     "Nivel de Poder",
+     "Total",
+     "Tamaño",
+     "Objetivo de ejemplo"
+    ],
+    "nueva": "\\d"
+   },
+   {
+    "pag": 27,
+    "t": "Poder y Tamaño en la Invocación (continuación)",
+    "zona": [
+     60,
+     100,
+     230,
+     230
+    ],
+    "cols": [
+     95,
+     128,
+     153
+    ],
+    "cab": [
+     "Nivel de Poder",
+     "Total",
+     "Tamaño",
+     "Objetivo de ejemplo"
+    ],
+    "nueva": "\\d"
+   }
+  ],
+  "quita": [
+   [
+    26,
+    375,
+    585,
+    575,
+    596
+   ]
+  ]
+ },
+ "rv": {
+  "cabecera": 100,
+  "pie": 740,
+  "sangria": 7,
+  "quita_h": "Cap[íi]tulo (Uno|Dos|Tres|Cuatro|Cinco|Seis|Siete|Ocho|Nueve)",
+  "talla_versal": 6.8,
+  "pdf": "libros/es/rm.pdf",
+  "cabecera_texto": "Magia Rival",
+  "talla_c": 7.8,
+  "fuente": "«Magia Rival» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+  "grupos": {
+   "a": {
+    "pags": [
+     6,
+     43
+    ],
+    "tabs": [
+     {
+      "id": "reglas",
+      "n": "Reglas comunes"
+     },
+     {
+      "id": "amazonas",
+      "n": "La nación amazónica",
+      "en": "La nación amazónica"
+     },
+     {
+      "id": "personajes",
+      "n": "Personajes amazonas",
+      "en": "Personajes"
+     },
+     {
+      "id": "magia",
+      "n": "Magia de las amazonas",
+      "en": "Magia de las amazonas"
+     },
+     {
+      "id": "templo",
+      "n": "Templo y misterios",
+      "en": "Actividades del templo"
+     },
+     {
+      "id": "hechizos",
+      "n": "Hechizos amazónicos",
+      "en": "Hechizos"
+     },
+     {
+      "id": "efectos-nux",
+      "n": "Efectos Nux, Soma, Zoi y Viea",
+      "en": "Efectos Nux"
+     },
+     {
+      "id": "orden",
+      "n": "Las amazonas y la Orden",
+      "en": "Las amazonas y la Orden"
+     }
+    ]
+   },
+   "b": {
+    "pags": [
+     44,
+     69
+    ],
+    "tabs": [
+     {
+      "id": "hermandad",
+      "n": "La Hermandad de Augusto"
+     },
+     {
+      "id": "magia",
+      "n": "Magia virgiliana",
+      "en": "Magia virgiliana"
+     },
+     {
+      "id": "ritos",
+      "n": "Guías de ritos",
+      "en": "Guías de ritos"
+     },
+     {
+      "id": "personajes",
+      "n": "Personajes virgilianos",
+      "en": "Defensas mágicas"
+     },
+     {
+      "id": "corte",
+      "n": "La corte y Virgilio",
+      "en": "La vida en la corte"
+     }
+    ]
+   },
+   "c": {
+    "pags": [
+     70,
+     101
+    ],
+    "tabs": [
+     {
+      "id": "muspelli",
+      "n": "Los Muspelli"
+     },
+     {
+      "id": "patrones",
+      "n": "Patrones Jotun",
+      "en": "Patrones Jotun"
+     },
+     {
+      "id": "personajes",
+      "n": "Personajes muspelli",
+      "en": "Personajes muspelli"
+     },
+     {
+      "id": "utiseta",
+      "n": "Trolldomur y Utiseta",
+      "en": "Trolldomur"
+     },
+     {
+      "id": "habilidades",
+      "n": "Habilidades sobrenaturales",
+      "en": "Habilidades sobrenaturales muspelli"
+     },
+     {
+      "id": "cambiaformas",
+      "n": "Cambiaformas, vista e hilos",
+      "en": "Cambiaformas"
+     },
+     {
+      "id": "raudskinna",
+      "n": "El pacto Raudskinna",
+      "en": "El Pacto Raudskinna"
+     }
+    ]
+   },
+   "d": {
+    "pags": [
+     102,
+     130
+    ],
+    "tabs": [
+     {
+      "id": "soqotra",
+      "n": "Los hechiceros de Soqotra"
+     },
+     {
+      "id": "tribus",
+      "n": "Las cuatro tribus",
+      "en": "Las Cuatro Tribus"
+     },
+     {
+      "id": "poder",
+      "n": "Habilidades y fuentes de poder",
+      "en": "Habilidades mágicas"
+     },
+     {
+      "id": "magia",
+      "n": "La magia soqotrana",
+      "en": "La Magia Soqotrana"
+     },
+     {
+      "id": "recursos",
+      "n": "Recursos",
+      "en": "Avance"
+     },
+     {
+      "id": "orden",
+      "n": "Soqotra y la Orden",
+      "en": "Los hechiceros de Soqotra y"
+     }
+    ]
+   }
+  }
+ },
+ "ib": {
+  "pdf": "libros/es/tdi.pdf",
+  "cabecera": 60,
+  "pie": 760,
+  "sangria": 7,
+  "desfase": 1,
+  "cabecera_texto": "p",
+  "titulos_font": "Argor|BlackmoorLet",
+  "sub_font": "EBGaramond-Medium",
+  "ignora_font": "BookAntiqua|JSL",
+  "talla_c": 9.0,
+  "fuente": "«El Tribunal de Iberia» (CC BY-SA 4.0)",
+  "grupos": {
+   "a": {
+    "pags": [
+     8,
+     62
+    ],
+    "tabs": [
+     {
+      "id": "introduccion",
+      "n": "Introducción"
+     },
+     {
+      "id": "religiones",
+      "n": "Las tres religiones",
+      "en": "II. Historia mítica"
+     },
+     {
+      "id": "emirato",
+      "n": "El emirato omeya",
+      "en": "El emirato omeya"
+     },
+     {
+      "id": "califato",
+      "n": "El califato omeya",
+      "en": "El califato omeya"
+     },
+     {
+      "id": "taifas",
+      "n": "Los reinos de taifas",
+      "en": "Los reinos de taifas"
+     },
+     {
+      "id": "almoravides",
+      "n": "Los almorávides",
+      "en": "La dinastía almorávide"
+     },
+     {
+      "id": "almohades",
+      "n": "Los almohades",
+      "en": "La dinastía almohade"
+     },
+     {
+      "id": "hoy",
+      "n": "La Iberia de 1220",
+      "en": "La Iberia de 1220"
+     }
+    ]
+   },
+   "b": {
+    "pags": [
+     63,
+     97
+    ],
+    "tabs": [
+     {
+      "id": "pobladores",
+      "n": "Los primeros pobladores"
+     },
+     {
+      "id": "transicion",
+      "n": "La Transición",
+      "en": "La Transición"
+     },
+     {
+      "id": "ruptura",
+      "n": "La Ruptura y los saḥirs",
+      "en": "La Ruptura"
+     },
+     {
+      "id": "arabizacion",
+      "n": "La arabización",
+      "en": "La arabización"
+     },
+     {
+      "id": "cisma",
+      "n": "Omeyas, Tytalus y la Guerra del Cisma",
+      "en": "El Tribunal y los omeyas"
+     },
+     {
+      "id": "desintegracion",
+      "n": "La desintegración",
+      "en": "La desintegración"
+     },
+     {
+      "id": "fusion",
+      "n": "La fusión y el éxodo",
+      "en": "El tiempo del"
+     },
+     {
+      "id": "actualidad",
+      "n": "El Tribunal en la actualidad",
+      "en": "El Tribunal de Iberia en la actualidad"
+     }
+    ]
+   },
+   "c": {
+    "pags": [
+     98,
+     114
+    ],
+    "tabs": [
+     {
+      "id": "portugal",
+      "n": "El reino de Portugal"
+     },
+     {
+      "id": "serra",
+      "n": "Serra da Lousã",
+      "en": "Serra da Lousã"
+     },
+     {
+      "id": "norte",
+      "n": "Inverneira y Langobriga",
+      "en": "Inverneira"
+     },
+     {
+      "id": "sur",
+      "n": "Porta Pandere y Resurgens",
+      "en": "Región meridional"
+     }
+    ]
+   },
+   "d": {
+    "pags": [
+     115,
+     146
+    ],
+    "tabs": [
+     {
+      "id": "galicia",
+      "n": "El reino de León y Brigantia"
+     },
+     {
+      "id": "midrash",
+      "n": "Beit Midrash y Lucis",
+      "en": "Beit Midrash"
+     },
+     {
+      "id": "asturias",
+      "n": "Duresca y Mons Vindius",
+      "en": "Asturias"
+     },
+     {
+      "id": "bierzo",
+      "n": "El Bierzo y León",
+      "en": "El Bierzo"
+     }
+    ]
+   },
+   "e": {
+    "pags": [
+     147,
+     176
+    ],
+    "tabs": [
+     {
+      "id": "castilla",
+      "n": "El reino de Castilla y Salionca"
+     },
+     {
+      "id": "pallantia",
+      "n": "Pallantia y sus vecinas",
+      "en": "Pallantia"
+     },
+     {
+      "id": "extremadura",
+      "n": "La Extremadura y Nebula",
+      "en": "La Extremadura"
+     },
+     {
+      "id": "toledo",
+      "n": "Toledo",
+      "en": "Toledo"
+     }
+    ]
+   },
+   "f": {
+    "pags": [
+     177,
+     187
+    ],
+    "tabs": [
+     {
+      "id": "estella",
+      "n": "El reino de Navarra y Tierra Estella"
+     },
+     {
+      "id": "tudela",
+      "n": "Tudela y Albarracín",
+      "en": "Andelos"
+     }
+    ]
+   },
+   "g": {
+    "pags": [
+     188,
+     226
+    ],
+    "tabs": [
+     {
+      "id": "aragon",
+      "n": "El reino de Aragón",
+      "en": "VIII. La corona"
+     },
+     {
+      "id": "gerona",
+      "n": "Gerona",
+      "en": "El condado de Gerona"
+     },
+     {
+      "id": "barcelona",
+      "n": "Barcelona",
+      "en": "El condado de Barcelona"
+     },
+     {
+      "id": "lerida",
+      "n": "Lérida",
+      "en": "El marquesado de Lérida"
+     }
+    ]
+   },
+   "h": {
+    "pags": [
+     227,
+     275
+    ],
+    "tabs": [
+     {
+      "id": "gharb",
+      "n": "El Imperio almohade y al-Gharb"
+     },
+     {
+      "id": "sevilla",
+      "n": "Sevilla",
+      "en": "Sevilla"
+     },
+     {
+      "id": "cordoba",
+      "n": "Córdoba",
+      "en": "Córdoba"
+     },
+     {
+      "id": "granada",
+      "n": "Granada",
+      "en": "Granada"
+     },
+     {
+      "id": "levante",
+      "n": "Jaén, Valencia y Murcia",
+      "en": "Jaén"
+     },
+     {
+      "id": "baleares",
+      "n": "Baleares y África",
+      "en": "El archipiélago balear"
+     }
+    ]
+   },
+   "i": {
+    "pags": [
+     332,
+     333
+    ],
+    "tabs": [
+     {
+      "id": "codigo",
+      "n": "El Código Periférico"
+     }
+    ]
+   }
+  },
+  "quita_h": "\\d+|Sección.*|Capítulo.*",
+  "notas_pie": 8.2,
+  "capitular": [
+   [
+    "ienvenido y bienvenida",
+    "B"
+   ],
+   [
+    "sta sección habla",
+    "E"
+   ],
+   [
+    "a historia y cultura hermética",
+    "L"
+   ],
+   [
+    "os casi ochenta",
+    "L"
+   ],
+   [
+    "l reino de León está",
+    "E"
+   ],
+   [
+    "astilla está gobernada",
+    "C"
+   ],
+   [
+    "n 1220, el monarca",
+    "E"
+   ],
+   [
+    "n el año 1220, la corona",
+    "E"
+   ],
+   [
+    "l-Ándalus es la región",
+    "A"
+   ]
+  ],
+  "titulo_encima": true,
+  "fichas": "js/app/saga/bestiarioiberia.js",
+  "cambia_en": [
+   [
+    "c-portugal",
+    " en serra Montejunto (donde se encuentra Porta Pandere, la",
+    ""
+   ],
+   [
+    "c-portugal",
+    "sistema montañoso que comienza segunda Casa",
+    "sistema montañoso que comienza en serra Montejunto (donde se encuentra Porta Pandere, la segunda Casa"
+   ]
+  ],
+  "indices": {
+   "c-portugal": {
+    "hab": [
+     [
+      "Serra da Lousã",
+      "934 – Act.",
+      "2"
+     ],
+     [
+      "Porta Pandere",
+      "990 – Act.",
+      "13"
+     ],
+     [
+      "Resurgens",
+      "1151 – Act.",
+      "4"
+     ]
+    ],
+    "ruinas": [
+     [
+      "Inverneira",
+      "857 – 907"
+     ],
+     [
+      "Langobriga",
+      "1075 – 1139"
+     ]
+    ]
+   },
+   "d-galicia": {
+    "hab": [
+     [
+      "Brigantia",
+      "780 – Act.",
+      "6"
+     ],
+     [
+      "Duresca",
+      "780 – Act.",
+      "10"
+     ],
+     [
+      "Mare Iacum",
+      "906 – Act.",
+      "5"
+     ],
+     [
+      "Salama",
+      "920 – Act.",
+      "3"
+     ],
+     [
+      "Beit Midrash",
+      "1151 – Act.",
+      "4"
+     ],
+     [
+      "Septima Gemina",
+      "Sin constituir",
+      "5"
+     ]
+    ],
+    "ruinas": [
+     [
+      "Lucis",
+      "780 – 799"
+     ],
+     [
+      "Mons Vindius",
+      "822 – 1016"
+     ],
+     [
+      "Campus Stellae",
+      "836 – 913"
+     ],
+     [
+      "Occelum Durii",
+      "899 – 986 y 1032 – 1158"
+     ],
+     [
+      "Pico Sacro",
+      "920 – 1010"
+     ]
+    ]
+   },
+   "e-castilla": {
+    "hab": [
+     [
+      "Salionca",
+      "780 – Act.",
+      "6"
+     ],
+     [
+      "Laminium",
+      "1012 – Act.",
+      "9"
+     ],
+     [
+      "Durato",
+      "1018 – Act.",
+      "5"
+     ],
+     [
+      "Iššáh",
+      "1025 – Act.",
+      "8"
+     ],
+     [
+      "Pallantia, studium generale",
+      "1151 – Act.",
+      "2"
+     ]
+    ],
+    "ruinas": [
+     [
+      "Tertia",
+      "843 – 1046"
+     ],
+     [
+      "Nebula",
+      "871 – 1017"
+     ],
+     [
+      "Izaro",
+      "899 – 982"
+     ],
+     [
+      "Harra",
+      "934 – 1195"
+     ],
+     [
+      "Aẓm Alfíl",
+      "1012 – 1177"
+     ]
+    ]
+   },
+   "f-estella": {
+    "hab": [
+     [
+      "Barda",
+      "1102 – Act.",
+      "2"
+     ],
+     [
+      "Al-Quṣṣāṣ",
+      "1158 – Act.",
+      "2 (3)"
+     ]
+    ],
+    "ruinas": [
+     [
+      "Secunda",
+      "810 – 848"
+     ],
+     [
+      "Andelos",
+      "1095 – 1165"
+     ]
+    ]
+   },
+   "g-aragon": {
+    "hab": [
+     [
+      "Aedes Saturni",
+      "832 – Act.",
+      "12"
+     ],
+     [
+      "Caium",
+      "899 – Act.",
+      "4"
+     ],
+     [
+      "Mons Niger",
+      "1032 – Act.",
+      "2"
+     ],
+     [
+      "Victrix",
+      "1095 – Act.",
+      "5"
+     ],
+     [
+      "ʿĂrābôt",
+      "1158 – Act.",
+      "3"
+     ]
+    ],
+    "ruinas": [
+     [
+      "Prima",
+      "Sin constituir"
+     ],
+     [
+      "Tremébriga",
+      "871 – 1013"
+     ],
+     [
+      "La Torre No Vista",
+      "915 – 990"
+     ],
+     [
+      "Zaloquia",
+      "927 – 1162"
+     ],
+     [
+      "Qasr al-Surūr",
+      "1026 – 1103"
+     ],
+     [
+      "Praesidium Abditus",
+      "1123 – 1212"
+     ]
+    ]
+   },
+   "h-gharb": {
+    "hab": [
+     [
+      "Barzaj",
+      "836 – Act.",
+      "5"
+     ],
+     [
+      "Dār Malīḥaʾ",
+      "843 – Act.",
+      "8"
+     ],
+     [
+      "Ajabeba",
+      "871 – Act.",
+      "6"
+     ],
+     [
+      "Qasr Dār al-Muchaddad",
+      "878 – Act.",
+      "2"
+     ],
+     [
+      "Al-Minẓār",
+      "1012 – Act.",
+      "4"
+     ],
+     [
+      "Jušjášun",
+      "1075 – Act.",
+      "2"
+     ],
+     [
+      "Ŷezirat Tennyn",
+      "1123 – Act.",
+      "2"
+     ],
+     [
+      "ʾAlif",
+      "1130 – Act.",
+      "0 (2)"
+     ],
+     [
+      "Chazāʾir",
+      "1137 – Act.",
+      "3"
+     ]
+    ],
+    "ruinas": [
+     [
+      "Alma Mater",
+      "810 – 863"
+     ],
+     [
+      "Fafḥṣ al-Luŷŷ",
+      "871 – 1151"
+     ],
+     [
+      "Ipagrum",
+      "871 – 907"
+     ],
+     [
+      "Bayt al-Ḥikma",
+      "913 – 963"
+     ],
+     [
+      "ʿÔlām wā-ʿed",
+      "920 – 1148"
+     ],
+     [
+      "Ribāṭ Ŷibāl al-Raḥma",
+      "927 – 1091"
+     ],
+     [
+      "Ribāṭ al-ʿAbraj",
+      "927 – 930"
+     ],
+     [
+      "Al-Zahrāʾ",
+      "941 – 1000"
+     ],
+     [
+      "Aedes Iris",
+      "983 – 1123"
+     ]
+    ]
+   }
+  }
+ }
+}

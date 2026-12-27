@@ -18,6 +18,7 @@ import { cajaDado, dadosDe, lee, num } from './crepcomun.js';
 import { abreDecision, opPx, opVd, xpDe } from './crepdecide.js';
 import { openDecideCrep } from './crepusculo.js';
 import { VENTANAS_LIM } from './crepefectoslim.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const veces = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
 const copia = v => (v ? JSON.parse(JSON.stringify(v)) : null);
@@ -65,6 +66,7 @@ function opEnv(pjId, inf, uso, ini) {
         const fis = lee(() => dadosDe(F.d, true));
         if (fis === false) return;
         const d = fis || dadoEstres();
+        anotaTirada({ n: 'Envejecimiento del Crepúsculo', pj: id, d: d, total: d.v });
         D.v = d.v; D.txt = (d.caras || [d.v]).join(' → ') + ((d.caras || []).length > 1 ? ' = ' + d.v : ''); pinta();
       });
       box.append(h('p', { class: 'fh', text: 'Dado de estrés sin pifia + edad/10 (hacia arriba)' + (uso ? ' − Condiciones de Vida' : '') + ' + Informidad. El ritual de longevidad no ayuda. Se aplica a la ficha y no sustituye a la tirada del invierno.' + (edad == null ? ' No tiene año de nacimiento: la edad cuenta 0.' : '') }),

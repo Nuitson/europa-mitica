@@ -1,0 +1,957 @@
+{
+ "es": true,
+ "fuente": "«The Mysteries, Revised Edition» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "f-sueno",
+   "n": "Magia de sueños",
+   "pags": "102-104",
+   "pdf": 102,
+   "bloques": [
+    {
+     "h": "Los Misterios de los Sueños"
+    },
+    {
+     "p": "Esta Escuela de Misterios trata de los sueños y de su sustancia, y da al magus el poder de controlar los sueños o incluso de entrar en ellos, y de convertirse en parte de la materia de la que están hechos. Aunque la naturaleza de los sueños sigue siendo un misterio, incluso para los magi Herméticos, este misterio es sorprendentemente poderoso, y las pesadillas de quienes se cruzan con sus adeptos son ciertamente memorables."
+    },
+    {
+     "p": "En el siglo XIII, la Iglesia se ve sacudida por un feroz debate académico sobre la verdadera naturaleza de los sueños, fundado en siglos de indagación erudita. Aunque la interpretación de los sueños sigue siendo popular, los intentos de entrar en ellos y controlarlos son mucho menos frecuentes. En la Novgorod medieval, sin embargo, existía una tradición campesina de visitar a otros en sueños y de intentar controlar los propios."
+    },
+    {
+     "p": "Desde antiguo los sueños se han considerado presagios; su interpretación y comprensión, así como su papel en el pronóstico y la adivinación, se tratan en el Capítulo 7: Adivinación y Augurio. La doctrina Hermética sostiene hoy que los sueños son el resultado del efecto de los humores sobre la mente y el cuerpo. La experimentación ha demostrado que los sueños están íntimamente ligados a la Forma de Mentem, que es al Imaginem de la sustancia onírica lo que el cerebro es a la mente, o el corazón a las emociones. Es decir, la capacidad de soñar es una función de Mentem, y las magias de Mentem permiten entrar en los sueños o controlarlos, pero su sustancia es de Imaginem: no las species físicas de la sensación, sino esencia o nous; una forma idealizada de species."
+    },
+    {
+     "p": "Los sueños están, por tanto, vinculados con todos los reinos sobrenaturales, pues no están limitados, como la existencia mundana, por el tiempo ni por fronteras físicas; al igual que los reinos, son trascendentes: están más allá del tiempo, del espacio y de la lógica de la creación. (Esto ha llevado a algunos pensadores heréticos a afirmar que toda la creación es un sueño en la mente de Dios.) La estrecha relación entre los reinos y los sueños resulta evidente en muchas visiones milagrosas: sueños con los muertos, en los que los fantasmas se manifiestan a través del sueño; sueños enviados por Dios; los caóticos reinos oníricos asociados a las hadas, y los sueños engañosos que envían los demonios para extraviar a los incautos."
+    },
+    {
+     "p": "Los sueños son probablemente lo más cerca que la mayoría de la gente corriente de la Europa Mítica llega a experimentar la magia y El Don."
+    },
+    {
+     "p": "El proceso de controlar o dirigir los propios sueños, llamado sueño lúcido, hunde sus raíces en la antigüedad. En la antigua Roma existieron sin duda varios sistemas de incubación de sueños, que san Juan Crisóstomo mencionaba aún en el siglo IV; él mismo prestaba atención a los sueños de origen divino, pero denunciaba a quienes pretendían obrar magia por medio de ellos."
+    },
+    {
+     "p": "La Iglesia oriental sostiene que las personas no son responsables de sus sueños, pero que deben sentir la debida vergüenza por los sueños pecaminosos o indignos. Esto difiere bastante de las interpretaciones rabínicas judías, según las cuales los actos pecaminosos en sueños pueden ser en realidad augurios y carecen de consecuencias morales. La Iglesia occidental también conoce estas magias oníricas; un papiro gnóstico que contiene un hechizo titulado Receta de Agatocles para enviar un sueño muestra que los herejes que se oponían a la Iglesia primitiva experimentaron con estas ideas, aunque, al parecer, con un éxito muy limitado."
+    },
+    {
+     "h": "Magia Onírica — Virtud Mistérica Hermética Menor"
+    },
+    {
+     "p": "El misterio Hermético de la magia onírica procede de una tradición popular báltica que Raisa de Novgorod integró brillantemente en la teoría Hermética a comienzos del siglo X."
+    },
+    {
+     "c": "El Viaje Espiritual Onírico"
+    },
+    {
+     "p": "Los hechizos mistéricos pueden alterar un sueño para incluir en él un espíritu consciente, como si el espíritu viajara al sueño dejando atrás el cuerpo y las posesiones. Dentro del sueño todo parece real, pero en verdad todo es ilusión: se aplican la lógica y el tiempo de los sueños. Un magus puede usar el viaje espiritual para entrar en sus propios sueños."
+    },
+    {
+     "p": "Mientras se viaja por un sueño, los cuerpos de los viajeros yacen en trance, como si durmieran sin soñar (y se recuperan como si durmieran). Las perturbaciones físicas del cuerpo de un viajero, como sacudirlo o gritarle, exigen tiradas de Concentración (como para mantener un hechizo; consulta ArM5, página 82), y, si se fallan, el viajero despierta del trance y es arrancado del sueño. Si no, el sueño termina cuando el soñador despierta, y todo viajero que esté en él es expulsado. (Es posible salir de un sueño a través de portales, hacia lugares como la imaginación.)"
+    },
+    {
+     "p": "Mientras viaja por un sueño, el magus tiene una Conexión Arcana con su cuerpo: puede abandonar el sueño «despertando» y, por tanto, regresando a su cuerpo. La Conexión Arcana le permite además usar vis del mundo real en sus hechizos, consumiéndola de forma permanente, igual que si lanzase el hechizo en el mundo de la vigilia. Un viajero onírico también puede encontrar y usar vis onírica, pero esta carece de sustancia fuera del sueño."
+    },
+    {
+     "p": "También es posible entrar en un sueño con el cuerpo, pero ese es un Misterio dEl Mayor Grimorio de Sueños."
+    },
+    {
+     "p": "Quienes pretenden viajar al sueño recurren también a los hechizos normales de Mentem que afectan a los sueños o a los soñadores."
+    },
+    {
+     "c": "El Viajero Onírico"
+    },
+    {
+     "p": "El espíritu viajero tiene todas las capacidades de lanzar hechizos y la resistencia mágica de la mente del viajero: en el caso de un magus espiritual, sus cinco Técnicas, la Forma Imaginem (las demás Formas no se tienen en cuenta para un viajero espiritual, como se detalla en el recuadro) y su Parma Magica."
+    },
+    {
+     "p": "Sus Virtudes y Defectos se aplican con normalidad (sujetos a interpretación si fuera necesario). Algunos Defectos que de otro modo serían irremediables, como la falta de algún miembro, se remedian fácilmente con una rápida ilusión de Imaginem."
+    },
+    {
+     "p": "El viajero espiritual no dispone de más equipo mágico que su talismán, del que lo acompaña una copia onírica. El talismán real permanece con el cuerpo."
+    },
+    {
+     "p": "El cuerpo que se deja atrás no puede lanzar hechizos ni resistirse conscientemente. Esto significa que el cuerpo está protegido por sus puntuaciones en las Formas, pero la protección de la Parma Magica «viaja» con el espíritu. Un magus que se prepare para viajar por un sueño puede optar por extender su Parma Magica para cubrir su cuerpo y su espíritu como entidades separadas (usando las reglas de ArM5, página 66), reduciendo en 3 su puntuación efectiva de Parma."
+    },
+    {
+     "c": "Hechizos de Magia Onírica"
+    },
+    {
+     "p": "Este Misterio trata de la sustancia de los sueños y da al magus el poder de entrar en ellos y convertirse en parte de la materia de la que están hechos. Una vez en un sueño, el viajero puede moverse por el mundo onírico que lo rodea e interactuar con él. Si el sueño llega a su fin, todo viajero espiritual que esté en él es expulsado y despierta en el mundo real."
+    },
+    {
+     "p": "La Magia Onírica permite emplear en los hechizos la siguiente nueva Duración y el siguiente nuevo Objetivo."
+    },
+    {
+     "c": "Nueva Duración: Sueño"
+    },
+    {
+     "p": "El hechizo funciona mientras dura un sueño real de un individuo dormido. El hechizo termina si termina el sueño o si el durmiente despierta. El sueño puede ser natural o mantenerse por medios mágicos."
+    },
+    {
+     "p": "Es posible eludir de varias maneras el final de un sueño por el despertar, como atravesar un portal hacia la imaginación."
+    },
+    {
+     "p": "La Duración Sueño equivale a Concentración."
+    },
+    {
+     "c": "Nuevo Objetivo: Sueño"
+    },
+    {
+     "caja": "La materia de los sueños",
+     "p": [
+      "Los sueños son cualitativamente distintos de otros estados mentales; mientras que el deseo, la tristeza o la locura están claramente relacionados con los humores como expresiones directas de Mentem, el contenido de los sueños es siempre materia de la sensación y, por tanto, Imaginem. De ahí que para crear un sueño, entrar en él o cambiarlo desde fuera se use Mentem, pero para producir cambios dentro del sueño se use Imaginem."
+     ]
+    },
+    {
+     "caja": "La magia en los sueños",
+     "p": [
+      "Los viajeros espirituales descubren que la magia en los sueños es extraña y poderosa a la vez, y que la gobierna la Forma Hermética de Imaginem.",
+      "Forma: un viajero espiritual en un sueño lanza un hechizo de cualquier Forma como un hechizo de Imaginem. La magia Espontánea de Imaginem puede producir cualquier efecto: usa las guías de la Forma que correspondería en el mundo real, pero emplea la puntuación del magus en Imaginem, ignorando las demás Formas. Si un magus en forma espiritual conoce un hechizo Formulaico de otra Forma, lo lanza usando su puntuación en Imaginem mientras está dentro de un sueño.",
+      "Por ejemplo, con Creo Ignem 10 «se crea un fuego que causa +15 de daño», así que con Creo Imaginem 10 se puede crear un fuego onírico que cause +15 de daño onírico; Rego Corpus 25 «transporta al instante al objetivo hasta una legua», así que Rego Imaginem 25 puede transportar hasta una legua a un habitante del sueño o a un viajero onírico. Un hechizo de Muto Corpus (Animal) se convierte en Muto Imaginem: el requisito de Animal pasa a ser también de Imaginem y se ignora.",
+      "Duración: la Duración de los hechizos lanzados en sueños se basa en el tiempo onírico, no en el paso del tiempo en el mundo de la vigilia.",
+      "Resistencia Mágica: basada en la Forma",
+      "La Resistencia Mágica usa exclusivamente la Forma Imaginem (y la Parma Magica del magus).",
+      "Rituales oníricos: la Magia Ritual que afecta al mundo de los sueños se puede lanzar de forma espontánea, sin que el magus conozca formalmente un hechizo Ritual, usando las reglas de la Magia Ceremonial.",
+      "Los efectos Rituales Momentáneos dentro de los sueños crean objetos que son reales dentro del sueño, pero que se pierden cuando el soñador despierta o (si afectan al viajero onírico) al regresar al mundo de la vigilia.",
+      "Los rituales oníricos requieren vis onírica. La vis onírica se puede encontrar y recoger en el mundo de los sueños y usarse libremente: toda parece ser de la Forma Imaginem.",
+      "Vis del mundo real: la vis del mundo real solo puede usarse en Rituales conocidos (no Espontáneos), y en ese caso la duración se determina según el tiempo del mundo real, no el onírico. Una duración del mundo real puede hacer que los efectos oníricos persistan a lo largo de un sueño y de un sueño a otro, interrumpiéndose mientras el soñador está despierto y reanudándose cuando vuelve a soñar. Los Rituales Momentáneos lanzados con vis del mundo real se vuelven reales y duran indefinidamente de un sueño a otro (sujetos a cambios, como cualquier otra cosa).",
+      "Los Rituales que usan vis del mundo real pueden emplear vis de la Técnica y la Forma del hechizo en el mundo real, o sustituirla por vis de Imaginem.",
+      "Aura: el aura para la magia obrada dentro de un sueño es del todo ilusoria, y es la que exija el escenario del momento: una catedral onírica tiene un aura Divina, un pozo infernal del mundo de los sueños es Infernal y una alianza del mundo de los sueños es Mágica.",
+      "El aura que rodea el cuerpo del viajero deja de ser relevante una vez dentro del sueño."
+     ]
+    },
+    {
+     "p": "Este nuevo Objetivo, Sueño, permite viajar al sueño de un individuo dormido. El sueño puede inducirse mágicamente, siempre que sea posible soñar. El Objetivo Sueño solo se aplica a hechizos de Mentem."
+    },
+    {
+     "p": "El Objetivo Sueño equivale a Individuo. El Tamaño no importa (como es normal en los hechizos de Mentem), pero además el Sueño queda limitado a un sueño real de un solo durmiente: no es posible obrar magia onírica sobre varios sueños o soñadores a la vez. (Existen hechizos oníricos para reunir a varios viajeros en un mismo sueño.)"
+    },
+    {
+     "c": "El Soñador Lúcido"
+    },
+    {
+     "p": "Mu(In)Me 20 A: Personal, D: Sueño, O: Sueño, Mistérico El magus se acuesta a dormir y lanza este hechizo, deslizándose con facilidad en un sueño con ensoñaciones; salvo que su espíritu consciente aparece en el sueño y puede moverse e interactuar libremente. Puede despertar cuando quiera (y volver a dormirse con normalidad, si así lo desea)."
+    },
+    {
+     "p": "El viajero espiritual aparece en el sueño con su ropa, una copia onírica de su talismán (si lo tiene) y vis onírica equivalente a la vis que lleve sobre su cuerpo. Usar esta vis onírica no afecta a la vis del mundo real que ha dejado atrás; no obstante, el viajero puede usar esa vis del mundo real a través de la Conexión Arcana con su cuerpo."
+    },
+    {
+     "p": "(Base: 15, +1 Duración Sueño)"
+    }
+   ]
+  },
+  {
+   "id": "f-viajar",
+   "n": "Viajar en sueños",
+   "pags": "104-107",
+   "pdf": 104,
+   "bloques": [
+    {
+     "c": "La Senda Hacia Lemnos"
+    },
+    {
+     "p": "Mu(In)Me 30 A: Toque, D: Sueño, O: Sueño, Mistérico El magus toca a un durmiente que está soñando, y el sueño objetivo cambia para incluir el espíritu del lanzador; este cae en trance mientras está en el sueño."
+    },
+    {
+     "p": "El viajero espiritual aparece en el sueño con su ropa, una copia onírica de su talismán (si lo tiene) y vis onírica equivalente a la vis que lleve sobre su cuerpo. El magus tiene una Conexión Arcana con su propio cuerpo y puede usarla para abandonar el sueño antes de que termine el hechizo."
+    },
+    {
+     "p": "(Base: 20, +1 Toque, +1 Duración Sueño)"
+    },
+    {
+     "c": "La Calzada Hacia Lemnos"
+    },
+    {
+     "p": "Mu(In)Me 40 A: Toque, D: Sueño, O: Sueño, Mistérico El magus toca a un durmiente que está soñando (o a sí mismo, como en El Soñador Lúcido), y el sueño objetivo cambia para incluir los espíritus de un grupo de viajeros a los que toca (entre los que puede estar el lanzador). Los cuerpos de los viajeros yacen en trance mientras están en el sueño."
+    },
+    {
+     "p": "Los viajeros espirituales aparecen en el sueño con su ropa, una copia onírica de su talismán (si lo tienen) y vis onírica equivalente a la vis que lleven sobre sus cuerpos. Tienen Conexiones Arcanas con sus propios cuerpos y pueden usarlas para abandonar el sueño antes de que termine el hechizo."
+    },
+    {
+     "p": "(Base: 30, +1 Toque, +1 Duración Sueño)"
+    },
+    {
+     "p": "Ejemplo: Metrodorus, un anciano magus onírico, busca respuesta a ciertos enigmas recientes. Desea buscar dentro de sus sueños y llevar consigo a su cuervo familiar, así que lanza La Calzada Hacia Lemnos para que ambos puedan entrar en el sueño. Aparece al comienzo de su sueño, con su bastón y su cuervo, en una llanura vacía"
+    },
+    {
+     "c": "El Tiempo y el Viaje"
+    },
+    {
+     "p": "La orientación en un sueño es asociativa, no geográfica. Los soñadores encuentran lugares entrando en lugares parecidos: por ejemplo, se puede hallar una aldea campesina entera atravesando una sola choza. Un proceso semejante puede llevar a objetos: una llave puede llevar a una puerta, a través de la cual el soñador puede a su vez entrar en una región completamente distinta (y la puerta puede desaparecer a su espalda al cerrarse). Los objetos creados mágicamente (incluso las ilusiones) son muy reales dentro del sueño y pueden usarse para orientarse por asociación."
+    },
+    {
+     "p": "Ejemplo: Metrodorus quiere elaborar una poción de longevidad mejor. Tras decidir que su juventud anterior al aprendizaje, hace más de un siglo, encierra la clave de su nuevo diseño, resuelve buscar en un sueño su inocencia infantil, largo tiempo olvidada. Por desgracia, el sueño degenera en una retorcida serie de visiones de Tribunales y sodales del pasado. De pronto recuerda el rumor de un arroyo junto a la choza de sus padres, donde solía pescar, y decide lanzar un hechizo para crear un arroyo y remontarlo hasta llegar a la choza en el sueño."
+    },
+    {
+     "p": "El tiempo tampoco es ya lineal ni fijo: un soñador puede saltárselo, haciendo que largos periodos transcurran en un instante, o hacer que un breve momento parezca durar días (o más). Los viajeros que se separan y vuelven a reunirse en un sueño pueden descubrir que cada grupo ha tardado un tiempo distinto en llegar al reencuentro. En los sueños es posible casi cualquier cambio, y se pueden quebrantar la mayoría de las leyes físicas. Además, el tiempo de los sueños guarda poca relación con el del mundo de la vigilia: puede parecer que en un sueño pasan años, mientras que en el mundo real solo transcurren unos instantes."
+    },
+    {
+     "caja": "Vis onírica",
+     "p": [
+      "Se pueden encontrar sueños de todas las cosas, incluidos sueños de vis en bruto (aunque el soñador no tenga ni idea de qué es esa sustancia). Un viajero en un sueño puede usar la vis onírica como vis normal, salvo que no puede tener efecto alguno fuera de los sueños. A los magi les resulta bastante fácil encontrar vis onírica en los sueños. La vis onírica es casi siempre vis de Imaginem (la Forma general de todo lo que hay en un sueño).",
+      "Para tener cualquier efecto más allá de un sueño, incluido persistir de un sueño a otro o trasladar objetos oníricos al mundo real, se necesita vis del mundo real. Para usar vis del mundo real dentro de un sueño, esta debe estar sobre el cuerpo de un viajero (unida por la Conexión Arcana) o ser introducida por un viajero físico (consulta El Mayor Grimorio de Sueños)."
+     ]
+    },
+    {
+     "caja": "Nuevas guías de hechizos",
+     "p": [
+      "Muto Mentem (Sueño, Mistérico)",
+      "El Alcance de estos hechizos es el mayor entre la distancia al soñador y la distancia a los cuerpos de aquellos cuyos espíritus van a entrar en el sueño.",
+      "Nivel 15: cambia el sueño del lanzador para incluir en él su propio espíritu (requisito de Intellego).",
+      "Nivel 20: cambia el sueño de otro para incluir en él el espíritu del lanzador (requisito de Intellego).",
+      "Nivel 25: cambia el sueño de una persona para incluir en él el espíritu de otra (requisito de Intellego).",
+      "Nivel 30: cambia el sueño de una persona para incluir en él un grupo (de hasta diez) espíritus (requisito de Intellego). El número de espíritus incluidos se multiplica por 10 por cada magnitud que se añada a la guía."
+     ]
+    },
+    {
+     "p": "Los viajeros espirituales tampoco duermen en realidad dentro de los sueños: si se acuestan como para dormir, el tiempo pasa a su alrededor en un instante y despiertan en algún momento posterior. Si se olvidan de dormir, no sufren ningún efecto perjudicial. Esto es semejante a los efectos de «…y pasan algunos años…» propios del tiempo onírico. No pueden tener un sueño dentro de un sueño."
+    },
+    {
+     "p": "Puede parecer que dentro del sueño son posibles los cambios permanentes (y, en efecto, caben dentro de la lógica de los sueños, que permite cualquier cambio, incluido deshacer la permanencia), pero todo se pierde cuando los viajeros abandonan el sueño y vuelven al mundo de la vigilia (o cuando el soñador despierta)."
+    },
+    {
+     "p": "Si el narrador representa la caótica sucesión de cambios que ha experimentado en sus propios sueños, y permite que los jugadores invoquen lo mismo para sus desplazamientos deliberados, las aventuras oníricas pueden enriquecerse enormemente. Viajar por la lógica de los sueños se parece también a viajar por Arcadia, y se pueden tomar ideas de los relatos de Faerie."
+    },
+    {
+     "c": "Encuentros en el Sueño"
+    },
+    {
+     "p": "En los sueños se puede encontrar casi cualquier cosa; y la capacidad de crear cosas con las magias de Imaginem y darles solidez (consulta más adelante La magia en los sueños) hace que encontrarlas sea especialmente fácil."
+    },
+    {
+     "p": "Es posible toparse con sueños de animales, de bestias fantásticas o incluso de personas reales. Las personas oníricas son personas tal como las percibe el soñador (no el viajero). Solo saben lo que el soñador sueña que saben, lo cual puede diferir de lo que el soñador pensaría de ellas si estuviera despierto. (En cualquier caso, en verdad está limitado sobre todo a lo que sabe el soñador.)"
+    },
+    {
+     "p": "Las personas oníricas creadas por hechizos lanzados por los viajeros saben lo que el lanzador quiere que sepan (de nuevo, con el límite de lo que sabe el lanzador)."
+    },
+    {
+     "p": "La lógica de los sueños implica también que un magus puede mirar en sus bolsillos y «encontrar algo ahí». Ese «algo encontrado» puede ser casi cualquier objeto corriente. El magus puede buscar otras cosas y hallarlas en bolsas, fardos o incluso tiradas por ahí. El narrador decide al respecto, pero se pueden encontrar cantidades modestas de cosas corrientes, aunque mirar con demasiada frecuencia probablemente haga aparecer algo espantoso. Las cosas halladas así son especialmente efímeras, y desaparecen si el magus deja de prestarles atención. Al fin y al cabo, todo es un sueño."
+    },
+    {
+     "p": "Por suerte para los magi, la mayoría de ellos considera la vis un objeto corriente, de los que un magus podría llevar en sus bolsas. Un magus puede esperar encontrar una modesta cantidad de vis onírica si la busca. Las grandes cantidades de vis onírica o los objetos poco comunes requieren auténticas búsquedas para encontrarlos."
+    },
+    {
+     "c": "El Soñador al Mando (Sueño Lúcido)"
+    },
+    {
+     "p": "Cuando alguien sueña, puede soñar consigo mismo o con otros. El soñador puede sentir que participa en el sueño, o que lo presencia desde lejos, e incluso verse a sí mismo «desde fuera»."
+    },
+    {
+     "p": "Los viajeros oníricos eligen su propio camino y pueden moverse por el sueño hasta lugares de los que el soñador apenas es consciente, y pueden evitar las zonas que el soñador está creando. (Es una cuestión discutible si los viajeros oníricos crean o exploran esos rincones remotos.)"
+    },
+    {
+     "p": "Tal como lo perciben y exploran los viajeros oníricos, el soñador puede estar presente como habitante del sueño (o no), y esta figura del soñador tiene un vínculo variable con el soñador en la vida real. En algunos sueños, la figura del soñador puede ser plana e indiferente, pues el soñador observa desde fuera; en otros, el soñador puede creer que está «ahí», y la figura está atenta y llena de vida."
+    },
+    {
+     "p": "En términos de juego, si el soñador está centrado en sí mismo, trátalo como a un viajero alerta; si se observa a sí mismo desde lejos, trátalo como a un habitante del sueño, parte del paisaje de figuras."
+    },
+    {
+     "p": "El soñador puede ser capaz de cambiar su atención y participar plenamente, aunque hasta entonces lo estuviera viendo desde lejos. Si el soñador se da cuenta de lo que ocurre, quizá pueda tomar el control y remodelar el sueño; es algo difícil de controlar y en gran medida aleatorio, pero puede tener grandes efectos sobre el sueño."
+    },
+    {
+     "p": "Para advertir a los viajeros oníricos como figuras de un sueño y percatarse de las rarezas de sus actos, el soñador debe superar una tirada de Percepción + Atención contra un Factor de Dificultad de 9."
+    },
+    {
+     "p": "Para intentar remodelar el sueño, el soñador debe superar una tirada de Inteligencia contra un Factor de Dificultad de 9. El soñador obtiene bonificaciones a esta tirada si puede obrar magia relacionada con los sueños:"
+    },
+    {
+     "l": [
+      "+3 si el soñador es un magus (o tiene un poder similar)",
+      "+3 si el soñador tiene Magia Onírica",
+      "+3 si el soñador es un Oniromancia Hermética (consulta el Capítulo 7: Adivinación y Augurio)",
+      "+1 por cada otra habilidad sobrenatural relacionada con las ilusiones o los sueños en general (máximo +3). Si tiene éxito, puede remodelar el sueño a su antojo."
+     ]
+    },
+    {
+     "p": "Si es necesario juzgar el alcance real del cambio, considera el total de la tirada como la magnitud de un hechizo onírico lanzado por un viajero onírico espiritual, aunque buena parte de la magnitud se emplea en hacer que el cambio afecte a una zona del paisaje onírico. (Esto puede producir cambios enormes en el paisaje onírico, pero es normal en los sueños.) Los viajeros con Resistencia Mágica suelen resistirse, pero descubren que el paisaje que los rodea ha cambiado."
+    },
+    {
+     "p": "Un soñador con Magia Onírica puede usar auténticos hechizos oníricos si es consciente de la situación."
+    },
+    {
+     "f": "Para percatarse de los viajeros: Dado de estrés + Percepción + Atención contra un Factor de Dificultad de 9"
+    },
+    {
+     "f": "Para remodelar un sueño: Dado de estrés + Inteligencia + Bonificaciones contra un Factor de Dificultad de 9"
+    },
+    {
+     "f": "Magnitud de la remodelación del sueño = Total de la tirada"
+    },
+    {
+     "p": "Si el soñador no llega a percatarse conscientemente de los viajeros, pero estos permanecen en las cercanías de la figura del soñador, el narrador puede considerar apropiado que el soñador cambie el sueño de forma inconsciente. El narrador puede hacer un cambio arbitrario, o tirar para remodelar el sueño como se ha indicado más arriba."
+    },
+    {
+     "c": "El Tiempo y la Experiencia en el Sueño"
+    },
+    {
+     "p": "Los viajeros pueden obtener información al viajar por los sueños, interpretando lo que ven, husmeando en los rincones ocultos del sueño donde aparecen las sombras de la mente o encontrándose con otros seres en el sueño."
+    },
+    {
+     "p": "Sin embargo, el paso del tiempo es ilusorio y no adquieren experiencia real (es decir, no obtienen puntos de juego para Artes y Habilidades)."
+    },
+    {
+     "p": "El trabajo de laboratorio también es imposible en las cambiantes condiciones de los sueños, así que los magi no pueden inventar hechizos (a partir de textos o de un maestro) ni hacer encantamientos. Los hechizos son cosa de ilusión en este mundo de los sueños, y los gobierna Imaginem."
+    },
+    {
+     "c": "Pifias con Hechizos en el Sueño"
+    },
+    {
+     "p": "Los viajeros pueden lanzar hechizos en sueños y, si están en una situación de estrés, pueden pifiarlos. Las pifias con hechizos suelen producir en esa zona del sueño efectos parecidos a una pesadilla, que pueden hacer la zona muy desagradable tanto para los viajeros y los habitantes como para el soñador cuyo sueño resulta afectado."
+    },
+    {
+     "p": "Una pesadilla suficientemente mala puede sobresaltar al soñador hasta despertarlo."
+    },
+    {
+     "p": "Un magus que pifia un hechizo acumula puntos de Informidad reales y debe comprobar el Crepúsculo con normalidad. Si cae en el Crepúsculo, su espíritu es arrojado al Crepúsculo real, y la duración se mide en tiempo del mundo real, no en tiempo onírico."
+    },
+    {
+     "p": "Mientras está en el Crepúsculo, el magus a todos los efectos no está en el sueño (su cuerpo del mundo real sigue en trance). Cuando el Crepúsculo termina, regresa al sueño si es posible. Si el sueño ha terminado, vuelve a su cuerpo y despierta."
+    },
+    {
+     "c": "Fatiga y Heridas"
+    },
+    {
+     "p": "Los espíritus en sueños no experimentan Fatiga, e ignoran toda pérdida de Fatiga (y sus penalizadores). Pueden comer y beber alimentos oníricos, pero no lo necesitan, y no sufren efectos perjudiciales si no lo hacen. Del mismo modo, creen que necesitan respirar, pero si se encuentran sumergidos en agua onírica, descubren que también todo es ilusión."
+    },
+    {
+     "p": "Pueden sufrirse Heridas, pero no son reales, aunque la conmoción y el dolor sí lo son. Si un viajero es herido, debe superar una tirada de"
+    },
+    {
+     "f": "Dado de estrés + Vitalidad + Modificadores contra un Factor de Dificultad igual a la Penalización total por Heridas"
+    },
+    {
+     "p": "Si falla la tirada, despierta a causa de la conmoción y es expulsado del sueño al mundo físico normal. Una herida Incapacitante tiene un Factor de Dificultad de 9, y deja al viajero Incapacitado aunque no sea expulsado del sueño. Si supera la conmoción, la Herida y su Penalización por Herida se acumulan durante el combate, haciendo más difícil superar las conmociones de Heridas posteriores. Aplica a la tirada de Vitalidad los penalizadores de las heridas anteriores, así como los beneficios y penalizadores de las Virtudes y Defectos relacionados con el dolor y las heridas, y también con la voluntad fuerte o débil. Si el viajero sobrevive al encuentro, es fácil recuperarse de las heridas una vez que ha transcurrido suficiente tiempo onírico. Si el viajero despierta, solo fue un sueño."
+    },
+    {
+     "p": "Ejemplo: la maga onírica Morphea está explorando los sueños de un notable local en busca de un demonio. Al entrar en el sueño usa Fantasma de forma humana para crear unos grogs escudo y se pone en marcha. Pronto encuentra al demonio, que aparece y la ataca."
+    },
+    {
+     "p": "Sus grogs fantasmales (bien sólidos en el sueño) aguantan lo peor del ataque mientras ella lanza hechizos por entre ellos. Sin embargo, el demonio arroja varias de sus púas más allá de los grogs y alcanza a Morphea. Sufre dos heridas Medias y debe hacer dos tiradas de Vitalidad contra un Factor de Dificultad de 3 por la primera herida y de 6 por la segunda. Por fortuna tiene Vitalidad +2 y Voluntad de Hierro (+3 a las tiradas de Voluntad), y suma esto como bonificación a sus tiradas para permanecer en el sueño. Saca 7+5 = 12 para la primera herida y 5+5 = 10 para la segunda, así que permanece en el sueño."
+    },
+    {
+     "p": "Sus ataques son muy eficaces y el demonio muere. Morphea evalúa su situación y decide no continuar de inmediato, sino recuperarse. «Algún tiempo después» se ha recuperado por completo de sus heridas, y vuelve a ponerse en marcha. (En este tiempo no ocurre nada importante: es simplemente un ejercicio de tiempo y lógica oníricos. El soñador en cuyo sueño está quizá recuerde vagamente este periodo, pero sin ningún detalle. En el mundo real no pasa el tiempo.)"
+    },
+    {
+     "p": "Como espíritu en un sueño, el viajero espiritual es también vulnerable a las magias que atacan a los espíritus según las guías de Mentem y Vim. (Los viajeros espirituales las perciben como hechizos de Imaginem). Si el atacante usa hechizos de reducción de Poder, parecidos a El olvido eterno del demonio, el viajero espiritual debe usar su puntuación de Imaginem en lugar del Poder. En realidad no pierde su puntuación de Imaginem más allá de la duración de los hechizos, pero si su «Poder» de Imaginem se reduce a cero, se ve forzado a volver al mundo de la vigilia."
+    },
+    {
+     "p": "Si ha perdido la conexión con el mundo de la vigilia, puede ser destruido como cualquier otro espíritu."
+    },
+    {
+     "p": "Ejemplo: Morphea se ha dado cuenta de que se enfrenta a un viajero onírico diabolista, y le ha seguido el rastro hasta el palacio de la memoria del soñador. Lo persigue de sala en sala, hasta que quedan cara a cara."
+    },
+    {
+     "p": "Morphea tiene Vitalidad +2, Perdo +20, Imaginem +20, Parma Magica 3, Penetración 3; conoce un El olvido eterno del demonio de nivel 10 que espera que funcione en esta situación. El magus diabolista tiene las mismas capacidades y un hechizo similar de nivel 10, El olvido eterno del soñador. El soñador tiene un palacio de la memoria con un aura Mágica de nivel 2."
+    },
+    {
+     "p": "El diabolista gana la iniciativa y lanza su hechizo: tirada 9 + (Vitalidad 2 + Perdo 20 + Imaginem 20) + aura 2 = 53, y la Penetración es 53 –10 + Penetración 3 = 46. Esto supera fácilmente la Resistencia Mágica de Morphea (Imaginem 20 + (5 x Parma 3) + aura 2) = 37. Morphea grita mientras el hechizo le drena 10 puntos de su puntuación de Imaginem."
+    },
+    {
+     "p": "Morphea lanza ahora su hechizo, usando su puntuación reducida de Imaginem, 10, para lanzar el hechizo de Perdo Vim. Como esto es un sueño, el narrador coincide con quien interpreta a Morphea en que el hechizo El olvido eterno del demonio, actuando a través de Imaginem, puede afectar a un magus diabolista. Ella lanza su hechizo, y quien la interpreta saca 7 + (2+20+10) +2 = 41, Penetración = 41 –10 +3 = 34, que no llega a igualar la Resistencia Mágica del diabolista. Cacareando de júbilo, este lanza otro hechizo de Olvido, con una tirada de 1+1+10, total de lanzamiento 40+42+2=84. Entre carcajadas de maníaco, contempla cómo Morphea cae abatida."
+    },
+    {
+     "p": "La pérdida de otros 10 puntos de Imaginem la deja en 0, y es expulsada del sueño. Despierta sobresaltada, cubierta de un sudor frío y gritando. (Su puntuación de Imaginem en el mundo real no se ha visto afectada, como comprueba con un rápido hechizo Espontáneo.)"
+    },
+    {
+     "c": "Envejecer en el Sueño"
+    },
+    {
+     "p": "Un viajero espiritual envejece en un sueño, o no, según el tiempo que perciba que transcurre y según decida o no someterse a ese tiempo. Los viajeros oníricos espirituales pueden permanecer sin envejecer si así lo desean. Pueden usar hechizos para rejuvenecerse o envejecerse: en un sueño todo es cuestión de apariencia."
+    },
+    {
+     "p": "Mientras el espíritu está en un sueño, el cuerpo está sujeto a todos los efectos normales, incluido el envejecimiento. Es posible que el cuerpo sea herido, envejezca o incluso muera mientras el espíritu está en un sueño, y que el espíritu permanezca en él. Si un viajero espiritual regresa de un sueño y descubre que su cuerpo ha muerto, su espíritu pasa a la muerte al abandonar el sueño."
+    },
+    {
+     "p": "Es posible que un viajero alcance en un sueño una forma de inmortalidad evanescente, si nunca regresa al mundo de la vigilia. (Normalmente despertaría cuando despierta su soñador, pero si ha salido de un sueño individual por algún portal, puede quedarse.)"
+    }
+   ]
+  },
+  {
+   "id": "f-grimorio",
+   "n": "Grimorio",
+   "pags": "107-110",
+   "pdf": 107,
+   "bloques": [
+    {
+     "h": "El Mayor Grimorio de Sueños — Virtud Mistérica Menor"
+    },
+    {
+     "p": "Esta Virtud requiere la Virtud de Magia Onírica. Enseña a entrar físicamente en el sueño de otro, y a extraer objetos reales de un sueño al mundo de la vigilia, dándoles sustancia. A pocos se les enseña jamás esta peligrosa magia."
+    },
+    {
+     "p": "Viajar físicamente a los sueños es como cruzar a un regio, a diferencia del viaje espiritual. En el sueño se crea un portal que permite al viajero volver a salir."
+    },
+    {
+     "p": "Con el viaje físico, el viajero está sujeto a efectos y amenazas reales y permanentes que le afectarán incluso después de regresar al mundo de la vigilia. En cambio, le resulta fácil recuperar objetos escondidos en el sueño, y tiene una solidez mayor que las creaciones oníricas."
+    },
+    {
+     "p": "Si unos viajeros se encuentran en un sueño, cada uno percibe el encuentro a su manera: en particular, si un viajero físico se encuentra con un viajero espiritual, el viajero físico ve al otro como «real» y dotado de Formas normales, y toda magia que el otro lance se percibe en las categorías de sus Formas «propias». Un viajero espiritual que se encuentra con una viajera física la percibe como materia de los sueños, y todo cuanto ella hace es cosa de ilusión (y de Imaginem)."
+    },
+    {
+     "p": "Ejemplo: Metrodorus, un mago onírico mayor, entra en el sueño de Somnius, donde se encuentra con Morphea, una viajera espiritual. Ambos partieron de la misma sala en la torre de los magi y acordaron encontrarse en un punto de referencia reconocible. Metrodorus ha caminado fatigosamente durante varias horas para llegar hasta allí, y tiene los pies algo doloridos y está molesto."
+    },
+    {
+     "p": "Morphea llega caminando por el aire, sobre escalones oníricos, sin haber tardado nada en absoluto. Metrodorus, dado su propio humor malhumorado, se toma desmedidamente mal la entrada irracionalmente alegre de Morphea y lanza un hechizo de Rego Corpus para bajar a Morphea al suelo (lo lanza con normalidad). Morphea intenta resistirse al hechizo, pero para ello usa su Forma Imaginem, ya que para ella todo es ilusión. Lo consigue, y decide que Metrodorus no está entrando en el espíritu del asunto, así que lanza contra él un hechizo de Muto Imaginem de «hacer crecer orejas de asno». Metrodorus resiste su hechizo con su puntuación en la Forma Corpus, ya que para él se trata de un hechizo de MuCo(An)."
+    },
+    {
+     "c": "Tiempo, viajes y objetos"
+    },
+    {
+     "p": "Los viajeros físicos están sujetos al tiempo y al movimiento normales en su entorno inmediato, pues, de hecho, están despiertos durante toda la experiencia. El mundo onírico es para ellos sólido y sustancial en todos los sentidos."
+    },
+    {
+     "p": "El tiempo onírico no da saltos a su alrededor, y deben caminar, cabalgar o desplazarse mágicamente por el mundo onírico. No tienen capacidad alguna para «encontrar» objetos sobre su persona."
+    },
+    {
+     "p": "La orientación onírica sí se aplica, y los viajeros pueden intentar seguir las conexiones para desplazarse entre lugares."
+    },
+    {
+     "p": "Pueden aplicar la lógica de los sueños al paisaje y a los habitantes del sueño que los rodean, pero la lógica de los sueños no se aplica a los propios viajeros físicos ni a los objetos físicos introducidos en el sueño. Pueden resistirse a los cambios arbitrarios del mundo onírico. Si la soñadora advierte a un viajero físico, puede afectar al paisaje que lo rodea, pero no al viajero en sí."
+    },
+    {
+     "p": "Cuando regresan al mundo real, por lo general el tiempo transcurrido para los viajeros coincide con el tiempo real transcurrido. A veces, como ocurre al viajar a lugares feéricos, el tiempo puede ser más largo o más corto que en el mundo real."
+    },
+    {
+     "p": "Si la soñadora despierta, su sueño deja de existir. Los viajeros físicos que estén en ese sueño son expulsados de él y reaparecen donde abandonaron el mundo real; los objetos del mundo real desaparecen y vuelven a aparecer cuando la durmiente empieza a soñar de nuevo."
+    },
+    {
+     "p": "Es posible esconder objetos reales en un sueño. Los viajeros físicos que encuentren tales objetos pueden recuperarlos fácilmente, sin más que llevárselos; los viajeros espirituales necesitan hechizos y vis del mundo real para ello."
+    },
+    {
+     "c": "Vida e integridad física"
+    },
+    {
+     "p": "Los viajeros físicos están sujetos a todos los efectos normales sobre sus cuerpos: sufren Fatiga y Heridas, y necesitan alimento y sustento normales. También necesitan dormir, por extraño que parezca. Consumir comida onírica es como consumir comida creada por magia pero sin vis: parece alimentar, pero carece de verdadero alimento a largo plazo."
+    },
+    {
+     "p": "Dado que el tiempo pasa a su alrededor, los viajeros físicos pueden recuperar Fatiga y curar Heridas, al mismo ritmo que en el mundo normal. También envejecen con normalidad."
+    },
+    {
+     "c": "El lanzamiento de hechizos"
+    },
+    {
+     "p": "Los viajeros físicos lanzan hechizos con normalidad, respondiendo a las Formas del sueño como si tuvieran Formas Herméticas normales. (Puede ser necesario consultar con el narrador para acordar las Formas de algunos elementos del sueño.)"
+    },
+    {
+     "p": "Los viajeros físicos pueden lanzar hechizos descritos como «lanzados en el mundo real para afectar a los sueños» incluso estando en un sueño, pues siguen siendo personas del mundo real. Esto puede hacerlos mucho más poderosos que los viajeros espirituales."
+    },
+    {
+     "p": "El aura de los lugares oníricos se determina como para los viajeros espirituales, según el entorno del mundo onírico."
+    },
+    {
+     "c": "La vis y los viajeros físicos"
+    },
+    {
+     "p": "Todos los viajeros de los sueños pueden usar cualquier vis como si fuera real. Sin embargo, la verdadera realidad se limita a la vis del mundo real introducida por viajeros físicos. Si se usa vis del mundo real, se pierde para siempre, igual que si se usara en el mundo real."
+    },
+    {
+     "p": "Todo efecto de hechizo provocado o mantenido por vis onírica desaparece al regresar al mundo de la vigilia. Si el viajero pasa del sueño de un soñador al de otro, ese traslado no afecta a los hechizos oníricos."
+    },
+    {
+     "p": "Ten en cuenta que los hechizos rituales Momentáneos de Creo tienen efectos reales en el sueño, y además la magia del hechizo cesa de inmediato, así que la curación real (con el tiempo) es posible, incluso si las heridas se han curado con vis onírica."
+    },
+    {
+     "p": "Ejemplo: Morphea usa un hechizo de Duración Lunar para entrar físicamente en un sueño. Estando allí sufre una Herida Leve. Se remienda con un hechizo curativo de Creo Imaginem, usando algo de vis onírica que encontró tirada por ahí. Esto la hace parecer curada dentro del sueño, pero, como la magia se ha ido, su cuerpo sigue sanando por debajo del encanto. Tras una semana dentro del sueño, hace una tirada de recuperación, y la Herida Leve desaparece de verdad."
+    },
+    {
+     "c": "Hechizos dEl Mayor Grimorio de Sueños"
+    },
+    {
+     "p": "El grimorio mayor de sueños permite viajar físicamente a los objetivos oníricos y transportar objetos reales dentro o fuera de un sueño. El Alcance de estos hechizos es el mayor entre la distancia al objetivo onírico y la distancia a las personas u objetos afectados."
+    },
+    {
+     "c": "Nuevas guías"
+    },
+    {
+     "c": "Creo (Forma) Nivel 15, ritual Mistérico: dar a un objeto"
+    },
+    {
+     "p": "encontrado en los sueños sustancia para que pueda existir en el mundo real. Debe lanzarlo en un sueño un viajero físico como Ritual Momentáneo, usando vis del mundo real. El Tamaño es el normal para la Forma. La Forma es la Forma del objeto en el mundo real, pero solo los viajeros físicos ven el mundo onírico como algo que tiene una Forma distinta de Imaginem). Si el objeto al que se da sustancia está encantado, suma al nivel requerido la suma de todos los niveles de encantamiento, y añade requisitos de Vim y de las Artes usadas en los encantamientos. Si no se hace así, el objeto será mundano al extraerlo. (Requisitos Muto, Mentem)"
+    },
+    {
+     "p": "Ten en cuenta que nadie ha logrado jamás dar sustancia viva a una persona onírica, pues la magia Hermética no puede crear un alma, aunque sí se ha hecho reales a bestias."
+    },
+    {
+     "c": "Sustancia sobre Forma"
+    },
+    {
+     "p": "Cr(Mu)Te(Me) 20 A: Toque, D: Mom, O: Ind, Ritual Mistérico Este hechizo solo puede lanzarlo en un sueño un viajero físico, y el lanzador debe usar vis del mundo real para el ritual. El objeto objetivo puede no parecer cambiado por ahora, pero tiene una realidad que se extiende más allá del sueño, de modo que, si un viajero físico abandona un sueño llevando el objeto, este viaja con él y aparece en el mundo real. Si el hechizo se lanza sin vis del mundo real, el objeto se desvanece al llevarlo al mundo real."
+    },
+    {
+     "p": "(Base 15, +1 Toque)"
+    },
+    {
+     "p": "Rego Corpus Nivel 35, Mistérico: enviar al lanzador a un sueño. El lanzador atraviesa un portal que permanece en el sueño hasta que regresa. (Requisitos Mentem, Muto) El viajero es expulsado de vuelta al mundo real cuando cesa el sueño en el que está."
+    },
+    {
+     "p": "Nivel 40, Mistérico: enviar el cuerpo de otro al sueño de una persona."
+    },
+    {
+     "p": "(Requisitos Mentem, Muto) Existen hechizos parecidos para Animal y Herbam (para plantas y animales vivos)."
+    },
+    {
+     "p": "Nivel 45, Mistérico: enviar los cuerpos de un grupo de personas al sueño de una persona."
+    },
+    {
+     "p": "(Requisitos Mentem, Muto) Existen hechizos parecidos para Animal y Herbam (para plantas y animales vivos)."
+    },
+    {
+     "c": "La Puerta de Morfeo"
+    },
+    {
+     "p": "Re(Mu)Co(Me) 40 A: Toque, D: Mom, O: Sueño, Mistérico El lanzador es transportado corporalmente a través de un portal desde el mundo real a un sueño. Es transportado con todas sus pertenencias y su equipo, igual que si lo transportase un hechizo de Rego Corpus. Permanece allí hasta que termina el sueño en el que está, hasta que sale por el portal por el que entró o hasta que encuentra algún medio de escapar usando un hechizo."
+    },
+    {
+     "p": "En el lugar del sueño por donde entró, el acto de su entrada crea un portal onírico. Al portal solo pueden afectarle hechizos que superen el nivel del ritual de La Puerta de Morfeo. (Se sabe de magi paranoicos que han ideado versiones más poderosas del hechizo para proteger su portal de salida.)"
+    },
+    {
+     "p": "Cualquier viajero físico que esté en este sueño puede marcharse por el portal y, al cruzarlo, aparece junto al cuerpo del soñador. El portal permanece mientras persiste el sueño. Es posible encontrarse con los portales de otros viajeros y salir por ellos."
+    },
+    {
+     "p": "(Base 35, +1 Toque)"
+    },
+    {
+     "c": "Creo Imaginem Nivel 15, ritual Mistérico: dar"
+    },
+    {
+     "p": "a un objeto onírico, de Tamaño –7 o menor, sustancia para que pueda existir en el mundo real."
+    },
+    {
+     "c": "Nivel 20, ritual Mistérico: dar a un objeto"
+    },
+    {
+     "p": "onírico, de Tamaño –5 o menor, sustancia para que pueda existir en el mundo real."
+    },
+    {
+     "c": "Nivel 25, ritual Mistérico: dar a un objeto"
+    },
+    {
+     "p": "onírico, de Tamaño –3 o menor, sustancia para que pueda existir en el mundo real."
+    },
+    {
+     "c": "Nivel 30, ritual Mistérico: dar"
+    },
+    {
+     "p": "a un objeto onírico, de Tamaño –1 o menor, sustancia para que pueda existir en el mundo real."
+    },
+    {
+     "c": "Nivel 35, ritual Mistérico: dar a un objeto"
+    },
+    {
+     "p": "onírico, de Tamaño +1 o menor, sustancia para que pueda existir en el mundo real."
+    },
+    {
+     "p": "Los hechizos de Creo Imaginem para dar sustancia a un objeto debe lanzarlos en un sueño un viajero espiritual como Ritual Momentáneo, usando vis del mundo real (ya sea sobre el cuerpo del mundo real del viajero o introducida por un viajero físico). El magus puede usar vis de Creo, de Imaginem o de la Forma del objeto del mundo real. La vis onírica no basta, pues no puede sostener objetos fuera del sueño. Los modificadores por Tamaño del objetivo se aplican a todas las guías de «dar sustancia», junto con un requisito de Muto. No se necesitan requisitos de Forma para los viajeros oníricos espirituales."
+    },
+    {
+     "p": "Si el objeto al que se da sustancia está encantado, suma al nivel requerido la suma de todos los niveles de encantamiento, y añade requisitos de Vim y de las Artes usadas en los encantamientos. Si no se hace así, el objeto es mundano al extraerlo."
+    },
+    {
+     "p": "Ten en cuenta que nadie ha logrado jamás dar sustancia viva a una persona onírica, pues la magia Hermética no puede crear un alma. Sí se ha hecho reales a bestias."
+    },
+    {
+     "c": "El Tesoro del Oniropompo"
+    },
+    {
+     "p": "CrIm 30 A: Toque, D: Mom, O: Ind, Ritual Mistérico Un objeto pequeño (hasta Tamaño –3: el tamaño de un bebé o un gato) recibe sustancia real y aparece en el mundo real. El hechizo solo puede usarlo un viajero espiritual; como está en un sueño, el hechizo puede de hecho ser un ritual espontáneo, pero debe usar vis del mundo real, ya sea sobre el cuerpo del lanzador, accesible a través de la Conexión Arcana del soñador con su cuerpo, o introducida por un viajero físico."
+    },
+    {
+     "p": "La vis del mundo real debe ser vis de Creo o de Imaginem, o de la Forma del objeto del mundo real creado. La puntuación del lanzador en la Forma del mundo real determina el número de peones de vis de Forma que su cuerpo puede usar, limitado en este ritual por su puntuación en Imaginem, como si fuera un requisito de la Forma del mundo real."
+    },
+    {
+     "p": "Una copia del objeto al que se ha dado sustancia aparece junto al cuerpo en trance del magus que lanza este ritual."
+    },
+    {
+     "p": "(Base 25, +1 Toque)"
+    },
+    {
+     "p": "Rego Terram Nivel 15, Mistérico: enviar un objeto inanimado, con todos sus encantamientos, a un sueño a través de un portal. El hechizo debe tener Alcance suficiente para que el lanzador abarque tanto al soñador como al objeto. El objeto deja de existir en el sueño si el soñador despierta, pero reaparece en el sueño cuando el soñador vuelve a dormirse. (Requisito: Mentem, Muto; requisitos por la(s) Forma(s) del objeto transferido, requisito de Vim si el objeto es mágico. El nivel del hechizo debe igualar al menos el nivel del encantamiento más fuerte del objeto.)"
+    },
+    {
+     "p": "El nivel del hechizo debe aumentarse si el objeto del mundo real es mayor que el tamaño normal para su Forma. Por ejemplo, una barca es un Grupo de objetos de Herbam: aproximadamente diez pasos cúbicos de madera y lino. Esto añade 2 magnitudes al hechizo necesario para enviar una barca a un sueño."
+    },
+    {
+     "c": "El Don del Oniropompo"
+    },
+    {
+     "p": "Re(Mu)Te(Me) 15 A: Toque, D: Mom, O: Sueño, Mistérico Envía a un sueño, a través de un portal, un objeto no mágico de piedra o metal. El lanzador debe estar tocando tanto el objeto como al soñador. El lanzador puede designar en qué lugar del sueño aparece el objeto, si tal lugar se ha preparado mágicamente; de lo contrario, hay que buscar el objeto en el sueño."
+    },
+    {
+     "p": "El lanzador puede lanzar este hechizo estando despierto para enviar objetos a su propio sueño, siempre que se acueste a dormir inmediatamente después de lanzarlo."
+    }
+   ]
+  },
+  {
+   "id": "f-paisaje",
+   "n": "El paisaje onírico",
+   "pags": "110-111",
+   "pdf": 110,
+   "bloques": [
+    {
+     "h": "El paisaje onírico"
+    },
+    {
+     "p": "Existen portales naturales que van de los sueños a la imaginación y la memoria del soñador. Estos portales son escasos y están ocultos, pero algunos magi afirman conocer hechizos que ayudan a encontrarlos. La memoria y la imaginación tienen ambas portales entre sí y de vuelta al sueño, y los portales de regreso suelen ser mucho más fáciles de encontrar que los del sueño."
+    },
+    {
+     "p": "Los viajeros físicos que entran en los sueños dejan además portales que conducen de vuelta a los lugares desde los que entraron."
+    },
+    {
+     "p": "Cualquier viajero de los sueños —viajero espiritual, viajero físico, demonio o ser feérico— puede atravesar los portales oníricos si es capaz de encontrarlos."
+    },
+    {
+     "c": "La imaginación de la mente"
+    },
+    {
+     "p": "En la imaginación se encuentran sueños pasados y extrañas combinaciones de recuerdos y sueños. La imaginación es una tierra muy parecida al sueño, y las reglas dadas para el sueño (tiempo, viajes, etc.) pueden aplicarse también aquí. Sin embargo, la imaginación persiste más allá del dormir, en el tiempo de vigilia, de modo que un viajero que encuentre un portal hacia la imaginación puede permanecer dentro de la mente de una persona despierta, en vez de ser expulsado cuando el soñador despierta."
+    },
+    {
+     "p": "Los espíritus posesores, como fantasmas, demonios e incluso hadas, pueden establecer su morada en la imaginación, desde donde pueden afectar a los sueños y recuerdos, e incluso al comportamiento en vigilia de la persona poseída. Un viajero onírico que entre en la imaginación puede encontrarse con estos espíritus (seres de Imaginem para los viajeros espirituales; de Corpus, Animal u otras formas para los viajeros físicos): se puede negociar con ellos o derrotarlos aquí, y, si son derrotados, la posesión termina. Un espíritu posesor puede haber aprovechado la lógica de los sueños para construirse fortificaciones, lo que puede hacer muy difícil que los exorcistas del mundo real lo exorcicen."
+    },
+    {
+     "c": "La memoria de la mente"
+    },
+    {
+     "p": "En la memoria, un viajero puede encontrar todos los recuerdos de una persona. Una persona normal tiene una memoria desorganizada y sin estructura: los recuerdos aparecen como objetos o personas, pero aislados unos de otros. El viaje entre recuerdos puede ser secuencial, siguiendo el camino que los fue depositando, o aleatorio, como quien revuelve los papeles apilados sobre una mesa."
+    },
+    {
+     "p": "Una persona que tiene la Virtud Arte de la Memoria y ha construido un palacio de la memoria posee un palacio físico en el que puede entrar un viajero procedente de un sueño. Este puede recorrer el palacio, descubrir los loci de la memoria y los objetos que hay en los loci, y leer los recuerdos que contienen. Es como un ladrón en un palacio corriente."
+    },
+    {
+     "p": "Un viajero puede cambiar de sitio los recuerdos mientras invade la memoria de un soñador. Esto puede hacer que al soñador le cueste recordar cosas, o bien el viajero puede recuperar recuerdos perdidos y colocarlos donde sea fácil encontrarlos."
+    },
+    {
+     "p": "También es posible usar la magia onírica para reforzar los recuerdos o incluso hacerlos sólidos. Un recuerdo sólido puede sacarse (robarse) al mundo real. Un recuerdo que se ha hecho sólido y luego se ha extraído se pierde de la mente del soñador."
+    },
+    {
+     "c": "El paisaje de los sueños"
+    },
+    {
+     "p": "Se rumorea que hay portales a otros lugares además de la imaginación y la memoria, e incluso a un paisaje de los sueños o país de los sueños que se extiende más allá de los sueños y entre ellos."
+    },
+    {
+     "p": "Los hechizos dEl Mayor Grimorio de Sueños quizá puedan crear portales al paisaje de los sueños, e incluso crear portales desde el paisaje de los sueños a los sueños de otros con los que allí se tope."
+    },
+    {
+     "p": "Se dice que el paisaje de los sueños compartido puede incluir las personas oníricas de gente real que sueña, que quizá viaje a él sin saberlo; algunos magi oníricos afirman que pueden abrir portales a los sueños de esos soñadores."
+    },
+    {
+     "p": "Los viajeros físicos y los objetos (y la vis) del mundo real no pueden cruzar los portales a este paisaje de los sueños, pero los viajeros espirituales pueden abandonar el sueño en el que están y entrar en el reino más amplio del paisaje de los sueños. Aquí los viajeros oníricos pueden reunirse y conocerse, y quizá compartir creaciones oníricas."
+    },
+    {
+     "p": "Como se trata de un paisaje onírico, se aplican todas las reglas normales sobre las cosas en sueños, salvo que no hay un camino directo de vuelta al mundo de la vigilia, así que las heridas y las perturbaciones del mundo real no fuerzan a los viajeros a salir del paisaje de los sueños. El cuerpo en trance no puede ser despertado mientras su espíritu está en el paisaje de los sueños, y la mente del viajero no es consciente de ningún cambio en su cuerpo: de hecho, su cuerpo podría ser asesinado o morir de muerte natural y no lo sabría hasta que abandonase el paisaje de los sueños y luego saliera del sueño al mundo de la vigilia."
+    },
+    {
+     "p": "Las heridas, incluso las Incapacitantes, se pueden curar si transcurre tiempo onírico fuera de combate, y, si las heridas oníricas matan el cuerpo onírico de un viajero, su cuerpo se desvanece y él pierde temporalmente el conocimiento, pero puede formar otro cuerpo onírico con la magia onírica (Imaginem)."
+    },
+    {
+     "p": "Sin embargo, el espíritu de un viajero puede ser destruido por hechizos oníricos de ataque de Mentem y de Poder y, al carecer de una vía de escape al mundo real, moriría de verdad. (El cuerpo quedaría encerrado en un trance sin mente, indistinguible del que deja el espíritu cuando viaja con normalidad.) Esta es una de las pocas maneras de matar a un magus en sueños."
+    },
+    {
+     "c": "El paisaje de los sueños: ¿sueño o realidad?"
+    },
+    {
+     "p": "Algunos dirían del paisaje de los sueños que todo él es un sueño extendido. Ninguna forma física ha cruzado jamás de un sueño al paisaje de los sueños, y nadie ha hecho pasar nunca vis del mundo real; del mismo modo, la Conexión Arcana normal con el cuerpo en trance del viajero espiritual se pierde mientras está en el paisaje de los sueños. Por tanto, ningún cambio permanente puede hacerse real en el paisaje de los sueños, aunque las formas oníricas y la vis onírica bastan para casi cualquier propósito."
+    },
+    {
+     "p": "Si se abre un portal desde el paisaje de los sueños a un sueño, el viajero no puede llevar consigo vis del mundo real, y por tanto no puede hacer ningún cambio real en ese sueño remoto. ¿Existe de verdad ese sueño remoto, o es en realidad un sueño de un sueño? Los magi oníricos afirman que es real, pero puede no serlo. Algunos incluso aseguran haber concertado citas con otros viajeros oníricos provistos de vis del mundo real sobre el cuerpo del soñador remoto."
+    }
+   ]
+  },
+  {
+   "id": "f-volshebnii",
+   "n": "Volshebnii Mechtateli",
+   "pags": "111-113",
+   "pdf": 111,
+   "bloques": [
+    {
+     "h": "Los Volshebnii Mechtateli"
+    },
+    {
+     "p": "En los sueños comienzan las responsabilidades. Sean soñadores decadentes o idealistas utópicos, los brujos de los sueños tienen una reputación siniestra, como corresponde a un culto que posee de verdad el poder de las pesadillas."
+    },
+    {
+     "h": "La historia de los Volshebnii Mechtateli"
+    },
+    {
+     "p": "Los sueños ejercen una fascinación particular sobre quienes viven en climas septentrionales; las largas noches y la gran bóveda del cielo sobre los bosques de una región del Tribunal de Novgorod alumbraron a una de las teóricas de los sueños más peculiares de todos los tiempos, Raisa de Ex Miscellanea. Fue una niña imaginativa, dada a los vuelos de la fantasía. De aprendiza viajó muchas veces con su parens a una pequeña aldea de la región báltica, donde los lugareños practicaban magias oníricas desconocidas para la Orden. Su maestra se desesperaba tanto por la incapacidad de la muchacha para concentrarse que muchas veces estuvo a punto de dejar de enseñarle, pero El Don era tan fuerte en ella que cedió, y siguió instruyendo a la exasperante chiquilla."
+    },
+    {
+     "p": "La aptitud natural de Raisa con Imaginem era inmensa, y todavía se habla en susurros de su Prueba entre quienes estudian ese Arte. Se celebró ante todo el Tribunal, y fue capaz de superarla con facilidad... para después revelar que no lo había hecho, sino que simplemente había convencido a todos de que había completado la tarea impuesta. A partir de entonces la gente dejó de burlarse tanto de ella: una maga novel capaz de lanzar tales magias dentro de la poderosa Égida del Tribunal merecía sin duda respeto."
+    },
+    {
+     "p": "Sin embargo, el dolor de las burlas que había soportado en su infancia no abandonó a Raisa. Retirada a menudo en su laboratorio, pero sin producir jamás encantamientos y escribiendo libros muy rara vez, sus compañeros de alianza la desdeñaban como un desperdicio de recursos mágicos. Aparte de lanzar encantamientos para ocultar la alianza a los ojos mortales, y de sus muy ocasionales y por desgracia incomprensibles escritos sobre Mentem e Imaginem, parecía tener poco que ofrecer. Se volvió retraída, rara vez se molestaba en asistir a las reuniones y apenas le interesaban las noticias que los demás buscaban con avidez en las visitas de los Gorros Rojos. Salvo por tres visitas a la aldea báltica que la había fascinado de niña, parecía introvertida hasta rozar la locura."
+    },
+    {
+     "p": "Pero un día, cuando un poderoso draco feérico que llevaba mucho tiempo dormido en el bosque cercano atacó la alianza, fue ella quien acudió al rescate. Se decía que a la criatura solo podía derrotársela con las lágrimas de un rinoceronte, que ciertamente son difíciles de encontrar en los bosques de Novgorod. Sin embargo, al salir de su laboratorio, Raisa traía precisamente ese objeto, y cuando le preguntaron dijo que lo había encontrado en sueños. Al recordar extrañas visiones y peculiares sensaciones en sus sueños, sus compañeros de alianza comprendieron de repente que, de algún modo, Raisa había hallado la forma de hacer real la materia de los sueños. Desde aquel día, la tradición de Raisa, los Volshebnii Mechtateli, ha gozado de gran respeto. El nombre deriva de la expresión rusa para «Soñadores Mágicos»; el dominio del latín de Raisa era como mucho mediocre, y sus incomprensibles divagaciones hicieron que el término se malinterpretara como el nombre del culto, en vez de como una descripción de la magia que enseñaba."
+    },
+    {
+     "p": "Los Volshebnii Mechtateli son un ejemplo de la aplicación de la teoría Hermética por un genio en solitario a una idea inspirada en una tradición de magia menor."
+    },
+    {
+     "h": "Los Volshebnii Mechtateli en la actualidad"
+    },
+    {
+     "p": "Aunque la mayor parte de la Orden elige vivir en alianzas, siempre hay quienes participan poco en la vida comunal de los magi, o quienes eligen vivir completamente solos, y se les conoce como eremitas. Si bien este es el estereotipo de los magi oníricos, cerrados y solitarios, muchos otros son extrovertidos, llenos de vida y muy sociables, pero tienen vidas interiores secretas que escapan a la imaginación de sus sodales. De hecho, los Volshebnii Mechtateli son muy sociables, pero muchas de sus reuniones, sus debates y los más extraños de sus ritos se celebran lejos del mundo de la vigilia, en las tierras de los sueños."
+    },
+    {
+     "p": "Aunque viven repartidos geográficamente por los Tribunales de la Orden, en sueños se reúnen, celebran banquetes y tratan de superarse unos a otros creando formas, lugares y seres nuevos y fantásticos de pura fantasía. El Templo Bermellón de los Suspiros Melancólicos, su lugar sagrado, no tiene reflejo en la Tierra; hecho de esmeraldas, flota sobre nubes de color limón suspendidas sobre un mar celeste que jamás rizan ola ni marea. En sus incontables salas se cuentan muchos secretos y se hacen realidad muchos extraños deseos, pero quienes viajan allí rara vez hablan de lo que aprendieron, pues ¿quién puede estar seguro de qué fue real y qué no? Allí abundan los deleites sensuales y las pasiones exóticas, y terribles miedos y seres de pesadilla acechan los pasillos, listos para despedazar el espíritu de los incautos que tropiecen con sus misterios y lo profanen con su presencia."
+    },
+    {
+     "p": "Aunque un Iniciado puede invitar a huéspedes a las Cámaras Exteriores del Patio (conocido como el Adormecimiento), seguir adelante sin Iniciación es profanar el Misterio, y el castigo es un millar de muertes, representadas cada noche en sueños: la primera vez, el soñador es despedazado por su propia pesadilla personal, y así cada noche durante mil noches, al cabo de las cuales la víctima hace tiempo que se ha perdido en la locura."
+    },
+    {
+     "p": "El culto trata tanto con el capricho como con el terror, con la estética y con la corrupción. Como espejos de los deseos mortales, los sueños son lugares terribles más allá de la desesperación, pero hermosos más allá de las palabras. El poder de dar forma a los sueños es una forma de invasión mental que ninguna persona cuerda querría permitir, y a principios del siglo XI varios miembros destacados de los Volshebnii Mechtateli fueron objeto de una Marcha cuando quedó claro que intentaban moldear los sueños, y por tanto las aspiraciones, de varios magi de la Orden. Los brujos de los sueños, como los conocen comúnmente quienes no son miembros, son temidos y odiados quizá más que cualquier otro grupo Hermético, y aunque Durenmar posee muchos textos relacionados con las magias oníricas, a casi todos les están vedados, deliberadamente perdidos en los archivos de esa alianza. Aprender estas magias no es ilegal; solo lo es que un magus las practique sobre sus sodales de la Orden, o las use para interferir con los mundanos. Pero la práctica está, sin duda, desaconsejada."
+    },
+    {
+     "p": "El Templo Bermellón persiste más allá de todos los sueños, y algunos dicen que es un sueño en la mente de un Durmiente Eterno, cuya identidad solo conocen los señores y señoras del culto. Quizá en el santuario interior del Templo se hallen pistas que establezcan la existencia e identidad del soñador, o incluso que permitan despertarlo y que regrese una vez más al mundo. Muchos han especulado sobre la identidad del Soñador Eterno, y los rumores sugieren que se trata de un anciano que sueña, del rey que duerme bajo la colina, o incluso de Tytalus el Fundador, hechizado para siempre en un sueño encantado. La verdad es sin duda tan extraña y sorprendente como nuestros sueños y fantasías más desbocados."
+    },
+    {
+     "h": "La estructura de los Volshebnii Mechtateli"
+    },
+    {
+     "p": "Los Volshebnii Mechtateli no empezaron siendo un Culto Mistérico, sino más bien como una serie de avances mágicos. Pronto los soñadores empezaron a aspirar a cambiar el mundo y, como es propio de los soñadores, su visión utópica empezó a transformarse en materia de pesadilla. Un pequeño grupo de entusiastas de los Volshebnii Mechtateli comenzó a jugar con los sueños de los grandes y poderosos, tanto dentro de la Orden como en el mundo. No conocían más fronteras que la imaginación ni más moral que el deseo, y ¿a quién se le puede hacer daño de verdad en un sueño?"
+    },
+    {
+     "p": "Cuando llegó la reacción, fue rápida y brutal. Probablemente había entonces menos de diez Iniciados oníricos en la Orden, y seis perecieron en una serie de Marchas en las que la locura incurable y la muerte por privación de sueño acabaron con tres de los magi que osaron enfrentarse a ellos. Si el terror puede golpear a un magus poderoso en sus sueños, ¿adónde puede huir este? Cuando terminó el Despertar Brusco (como llama el culto a este periodo), todos los magi oníricos conocidos estaban muertos. Aun así, unos pocos sobrevivieron, ocultando ya sus intereses y sin querer mostrar nunca sus poderes en público. Pasó el tiempo, la Orden volvió a adormecerse, y hoy los brujos de los sueños son un coco con el que se asusta a los aprendices."
+    },
+    {
+     "p": "Pero los Volshebnii Mechtateli siguieron viviendo en sueños, y una joven maga de Loch Leglean, Agnes de Tremere, vio la terrible desgracia que habían causado los sueños. Decidió refundar el grupo, no como una asociación informal que enseñara su especialidad Hermética a cualquiera, sino como un Misterio abierto solo a quienes tuvieran sueños hermosos y esperanzas puras. Tomando como lema del culto reformado «En los sueños comienzan las responsabilidades», imaginó a los Volshebnii Mechtateli al servicio de la Orden, siguiendo un programa que permitiera el florecimiento de una nueva era de belleza y paz."
+    },
+    {
+     "p": "Los sueños cambian deprisa y, aunque el lema permanece, los idealistas rara vez viven sujetos a reglas."
+    },
+    {
+     "p": "El culto apenas tiene jerarquía ni estructura. Solo reconoce dos grados: los Señores (y Señoras) de las Pasiones, que conocen la Virtud Menor de Magia Onírica, y los Monarcas de la Corte Velada, que mantienen el sueño sagrado del Templo Bermellón y pueden entrar en sus cámaras más recónditas, El Santuario de los Sueños Perdidos. La Iniciación se ofrece únicamente en sueños a quienes han demostrado en Imaginem y Mentem, como especialidad, una aptitud que supera con mucho la norma, y por lo general a magi que han pasado la Prueba hace relativamente poco, pues el peso de los años aplasta los sueños de quienes viven demasiado en este valle de lágrimas. Cada magus es Iniciado por un solo individuo, y nunca conoce la verdadera identidad de los demás a los que encuentra mientras está en los reinos de los sueños. Aunque no forma parte de un grado formal, un Iniciado puede persuadir a su mayor para que le enseñe las Virtudes de Magia Potenciada (sueños) o Foco Mágico (sueños), o las de Maña o Afinidad con Imaginem o Mentem. A muchos se les introduce en este secreto en los últimos años de su aprendizaje."
+    },
+    {
+     "caja": "La muerte de las mil pesadillas",
+     "p": [
+      "Este es un destino verdaderamente horrible. Al intruso incauto o insensato que tropieza con el Templo Bermellón lo ataca una criatura que de algún modo encarna su propia pesadilla, la peor y más terrible. Como es su némesis personal, no hay escapatoria para quienes no son Iniciados de la escuela de magia onírica, aunque los Iniciados que decidan intervenir en favor de los magi afligidos pueden usar magias de Imaginem."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-mercurio",
+   "n": "Magia mercuriana",
+   "pags": "114-116",
+   "pdf": 114,
+   "bloques": [
+    {
+     "h": "La Magia Mercuriana"
+    },
+    {
+     "p": "La Orden de Hermes nació del recuerdo del Culto romano de Mercurio. Buena parte de ese saber se perdió para siempre, pero algunos fragmentos sobrevivieron hasta la época de Bonisagus y los Fundadores, incluidos ciertos elementos que se incorporaron al diseño de rituales muy conocidos de la Orden de Hermes, como la Égida del hogar y, sobre todo, la Comunión Entre Magi."
+    },
+    {
+     "p": "El resto más conocido de esa tradición es, con mucho, la técnica mágica representada por la Virtud Magia Mercuriana (ArM5, página 45). Es muy conocida en la Orden y, aunque no todos los interesados en la magia de la tradición madre poseen esta Virtud, es la raíz de la tradición Mercuriana y la parte que por lo general se acepta como auténtica. Más allá de eso, y de lo que se puede reconstruir analizando los fragmentos de magia no Hermética que incorporaron Bonisagus y otros y que se hallan en ciertos hechizos fuera de lo común, todo es incierto. En varias Casas perviven tradiciones relacionadas con las prácticas Mercurianas y, en particular, se sabe que dentro de la Casa Mercere existen grupos que beben de esa herencia, como se expone en Houses of Hermes: True Lineages. Además, hay un Culto Mistérico, los Neomercurianos, que pretende reinventar la tradición."
+    },
+    {
+     "h": "Grupos Mercurianos en la Orden"
+    },
+    {
+     "p": "Hay ahora en la Orden varios grupos que afirman practicar ritos Mercurianos, y muchos que poseen la Virtud Magia Mercuriana sin estar afiliados a ninguno de ellos. El más conocido es el Culto exotérico de Mercurio, formado principalmente por miembros de la Casa Flambeau y algunos magi de la Casa Mercere, que se describe en Houses of Hermes: True Lineages. Además, algunos miembros de la Casa Guernicus tienen también un gran interés en la magia Mercuriana. Otro grupo, los Neomercurianos, es un Culto Mistérico que practica lo que cree una reconstrucción de la auténtica magia Mercuriana."
+    },
+    {
+     "c": "El Culto de Mercurio"
+    },
+    {
+     "p": "Este es un grupo fundado por Priamitus, el aprendiz de Mercere, que llegó a considerar su deber convertirse en sacerdote del Culto de Mercurio y recrear el antiguo sacerdocio dentro de la nueva Orden de Hermes. Los miembros actuales del culto ven en Mercere a Mercurio renacido, y le veneran como la mayor manifestación de su herencia Mercuriana. Muchos de ellos creen que, cuando mueran, ascenderán por el reino Mágico para unirse a él. El Culto de Mercurio es un grupo pagano que no practica la Iniciación ni la tradición Mistérica, sino que enseña de buen grado sus creencias a todo el que quiera adoptar su adoración mediterránea de la naturaleza."
+    },
+    {
+     "p": "Hay otro grupo de Mercurianos activo en 1220 que constituye una auténtica tradición Mistérica, pues solo enseña a los Iniciados sus ritos secretos. Conocido como los Neomercurianos, combina curiosamente la pretensión de haber reconstruido auténticos ritos Mercurianos con el empeño de aplicarlos a los hallazgos del sistema Hermético."
+    },
+    {
+     "h": "Los Neomercurianos"
+    },
+    {
+     "p": "Nadie vivo en 1220 puede afirmar que comprende por completo los antiguos rituales del Culto de Mercurio y, aunque el Culto de Mercurio expresa una tradición Mercuriana, existe también un grupo distinto y rival: los Neomercurianos, un grupo Mistérico."
+    },
+    {
+     "p": "Desde que existe la Orden ha habido quienes han vuelto la mirada a las magias que la precedieron y se han maravillado de lo que cuentan las fábulas. Algunos ven en el sistema de Bonisagus un nuevo amanecer y un giro de algún ciclo cósmico de la historia, pero son pocos; casi todos los Iniciados tratan de aprender la sabiduría del pasado. El pasado inmediato de la tradición mágica, antes de la anarquía de la Edad Oscura a la que los Fundadores pusieron fin, fue el antiguo Culto de Mercurio."
+    },
+    {
+     "p": "Los Neomercurianos tratan de volver a desarrollar lo que creen que fue el antiguo Culto de Mercurio, que consideran el fundamento de la magia Hermética. El culto dista mucho de estar unificado en su Misterio, y varía de un Tribunal a otro; en Roma, Provenza, Levante y Tebas recluta a menudo entre los miembros del actual Culto de Mercurio, pero en otros lugares sus miembros son distintos y con frecuencia hostiles a sus correligionarios, pues no tienen paciencia con el Culto de Mercurio, al que fustigan como una pálida sombra de la verdadera tradición Mercuriana. Sus miembros han desarrollado varios Rituales de Iniciación destinados a desarrollar características Mercurianas en sus Iniciados, e investigan magias de Vim que ayuden en la magia Ritual y en la magia ceremonial en grupo."
+    },
+    {
+     "p": "Como grupo de teóricos, se dividen además entre quienes adoran sinceramente a los dioses, con Mercurio como patrón, y quienes solo ven en los dioses paganos poderosos espíritus mágicos con los que negociar, cuyo poder puede aprovecharse rindiéndoles alabanzas y cuyos altares son poco más que una reserva de poder mágico que explotar."
+    },
+    {
+     "p": "Los Neomercurianos afirman con orgullo que su magia es auténtica y está libre de las innovaciones de Priamitus; pero afirman con igual orgullo que su magia está adaptada para funcionar dentro de las aportaciones teóricas de Bonisagus. Admiten que es una recreación del antiguo culto, pero insisten también en que todos los verdaderos secretos mágicos se perdieron, y sostienen que el actual Culto de Mercurio y la tradición representada por la Virtud Magia Mercuriana son formas degradadas del verdadero poder y espíritu de la magia Mercuriana, que solo sus magias, reconstruidas con todo cariño, representan de verdad."
+    },
+    {
+     "p": "Del mismo modo, buscan los antiguos templos de la antigüedad y los claros mágicos perdidos que aún existen en regios ocultos, e intentan devolverles todo su esplendor. Los Neomercurianos procuran por lo general practicar sus ritos dentro de los límites de los antiguos templos Mercurianos, o de templos de deidades asociadas. Creen que Wotan era la forma germánica de Mercurio, y Odín la nórdica. En tierras celtas se le alababa como Lugh. Grecia lo conoció como Hermes, y en Egipto los templos antaño dedicados a Thot son el lugar preferido para practicar sus ritos."
+    },
+    {
+     "p": "La búsqueda e investigación de lugares antiguos y la implantación de nuevas congregaciones son una preocupación y un objetivo principales de los Neomercurianos."
+    },
+    {
+     "p": "Los Neomercurianos no tienen un sistema de grados o rangos a nivel local, más allá de una sencillísima división en tres:"
+    },
+    {
+     "l": [
+      "Los Mensajeros de Mercurio:"
+     ]
+    },
+    {
+     "p": "servidores sin El Don que desempeñan las tareas vitales de llevar mensajes y recabar información, y que ayudan a descubrir, excavar y restaurar templos perdidos. Los Mensajeros veteranos poseen ingenios encantados menores que les permiten acceder a templos ocultos en regios mágicos."
+    },
+    {
+     "l": [
+      "La Congregación: los Iniciados de a pie, que se esfuerzan por recuperar los secretos perdidos de los antiguos templos, descubrir e investigar antiguas magias y servir a los Sacerdotes mientras aprenden los misterios de los Neomercurianos.",
+      "Los Sacerdotes: un solo Sacerdote es responsable del cuidado de cada templo y de organizar los ritos de la fiesta anual de las Mercuralias, el 15 de mayo, en la que el Sacerdote rocía con agua encantada las manos de la Congregación, como se hacía en la antigüedad. Se organizan de forma laxa en congregaciones con sede en un templo, atendidas por un Sacerdote oficiante. La Iniciación se basa en la aptitud, y el Sacerdote decide en qué orden aprende el Iniciado las Virtudes Mistéricas. A pesar de esta falta de organización local, el Culto Neomercuriano mantiene templos por toda la Europa Mítica, o así se susurra, y se rumorea que posee una excelente red de comunicaciones y una jerarquía de Sacerdotes, todos con la vista puesta en un templo secreto situado en algún lugar de las ruinas de la antigua Roma, fuera de los límites actuales de la ciudad. Solo quienes han contribuido grandemente a la recuperación de los antiguos secretos y han ascendido al rango de Sacerdote conocen la verdad."
+     ]
+    },
+    {
+     "p": "Los miembros conservan, en la medida de lo posible, el vestido, las costumbres y las tradiciones de la Roma imperial, son aficionados a usar el latín clásico frente a formas más modernas de la lengua (aunque son mutuamente inteligibles), y buscan incluso a los autores romanos no mágicos cuyas obras aún circulan en la Orden."
+    },
+    {
+     "p": "A continuación se describen las Virtudes que el culto enseña o en las que Inicia. Los narradores pueden elegir las que consideren más acordes con su propia visión de cómo los Neomercurianos habrían recreado las magias de los Mercurianos; no es necesario usarlas todas si no se desea."
+    },
+    {
+     "l": [
+      "Todos los Iniciados deben poseer (o pasar un año en el Templo aprendiéndola mediante Iniciación y estudio) la Virtud Magia Mercuriana (ArM5, página 46).",
+      "Los Neomercurianos enseñan por Iniciación la Virtud Magia Dramática para el Saber del culto Magia Neomercuriana (una Habilidad de Saber de la organización): mientras realizan las ceremonias y ritos del culto, los Iniciados obtienen los beneficios de la Magia Dramática.",
+      "Enseña por Iniciación la Virtud Teúrgia Hermética, para invocar a antiguos dioses paganos a que asistan a los miembros del culto en bosquecillos sagrados, donde los Sacerdotes de Mercurio esperan cerrar tratos con los dioses antiguos.",
+      "Ensalza las habilidades Adivinatorias de los antiguos romanos, según se refieren en los textos disponibles, de modo que sus miembros procuran aprender Adivinación y Augurio, eligiendo Iniciar los métodos que se consideran más «romanos», como la alectriomancia (o adivinación arrojando grano a una gallina dentro de un círculo trazado en el suelo y observando adónde va).",
+      "Enseña una serie de habilidades especiales de Maestría (mencionadas por primera vez en House of Hermes: True Lineages), que se detallan más abajo en su propio apartado. No requieren Iniciación, solo perspicacia o la enseñanza de un magus que tenga esa habilidad especial.",
+      "Inicia en la Virtud Resistencia al Lanzamiento, para soportar mejor el coste de lanzar hechizos Rituales.",
+      "Inicia en la Virtud Sacrificio Hermético, que permite aprovechar el poder de los antiguos altares.",
+      "Enseña en una estación la Magia de los Caminos:"
+     ]
+    },
+    {
+     "caja": "Mercurio",
+     "p": [
+      "El dios romano Mercurio, a menudo representado como un joven con sandalias aladas, se asociaba ante todo con el comercio, el lucro y los negocios, pero también velaba por los viajeros, los caminos y los ladrones. Las palabras latinas mercator y merx («mercader») están relacionadas con Mercurio. Su fiesta principal, las Mercuralias, se celebraba el 15 de mayo. Los griegos lo conocían como Hermes, y su símbolo es el Caduceo, o vara alada con serpientes entrelazadas."
+     ]
+    },
+    {
+     "caja": "El Culto de los Héroes",
+     "p": [
+      "Como se describe en Houses of Hermes: True Lineages, el Culto de los Héroes es un pequeño grupo no Mistérico formado por fieles del Culto de Mercurio. Creen que los grandes héroes de la antigüedad todavía caminan por la Tierra. Heracles, Arturo, Beowulf, Gilgamesh: dicen que estas figuras legendarias y otras como ellas descendían de los dioses, y los miembros del culto creen que pueden volver a nacer. Los Hijos de Hermes (consulta el Capítulo 14: Cultos Mistéricos) son otro grupo de miembros de un culto mistérico que suscribe esta idea y cree que su líder es en realidad Hermes, la forma griega del dios Mercurio, renacido."
+     ]
+    },
+    {
+     "p": "nuevos Alcances y Objetivos. Una maga con Magia Mercuriana puede aprenderlos por enseñanza; o bien puede ser Iniciada en ella, como en una Virtud Menor."
+    }
+   ]
+  },
+  {
+   "id": "f-caminos",
+   "n": "Caminos neomercurianos",
+   "pags": "116-117",
+   "pdf": 116,
+   "bloques": [
+    {
+     "c": "La Magia de los Caminos neomercuriana: nuevos Alcances y Objetivos"
+    },
+    {
+     "p": "Como creen que el antiguo Culto de Mercurio tenía una responsabilidad mágica sobre las calzadas romanas, los Neomercurianos han desarrollado nuevos Alcances y Objetivos para hechizos Formulaicos y Rituales, pero no para la Magia Espontánea: los Neomercurianos no tienen don para enseñar Magia Espontánea. Camino y Red de Caminos son una parte ampliada de la Virtud Magia Mercuriana."
+    },
+    {
+     "p": "A una maga que tiene Magia Mercuriana puede enseñarle a usar la Magia de los Caminos en una estación alguien que conozca esa magia, sin Virtudes adicionales. (De los personajes iniciales cuyo parens tiene Magia Mercuriana se puede suponer que han aprendido la Magia de los Caminos, con el consentimiento del resto de la compañía.)"
+    },
+    {
+     "p": "Sería posible que un magus sin Magia Mercuriana fuera Iniciado en la Magia de los Caminos como Virtud Menor, pero solo si se Iniciara a sí mismo, o si encontrara a alguien dispuesto a Iniciarlo."
+    },
+    {
+     "c": "Nuevo Alcance: Camino"
+    },
+    {
+     "p": "Una maga puede tomar como objetivo a cualquiera o cualquier cosa que esté en el mismo camino o sendero que ella, siempre que pueda percibirlo de algún modo. Un Camino se define exactamente como en la Virtud Magia Feérica (ArM5, página 92). (A efectos del cálculo del nivel de los hechizos, Camino está al mismo nivel que Voz.)"
+    },
+    {
+     "c": "Nuevo Alcance: Red de Caminos"
+    },
+    {
+     "p": "Una maga puede lanzar hechizos que alcancen a cualquiera o cualquier cosa que esté en un camino o sendero unido a ella por una serie ininterrumpida de caminos o senderos, siempre que pueda percibirlo de algún modo."
+    },
+    {
+     "p": "Los puentes y los vados interrumpen una red de caminos. Los caminos también terminan en patios y lugares así, pero en general forman una extensa red conectada. (A efectos del cálculo del nivel de los hechizos, Red de Caminos está al mismo nivel que Conexión Arcana, y requiere magia ritual.)"
+    },
+    {
+     "c": "Nuevo Objetivo: Camino"
+    },
+    {
+     "p": "El camino y cualquiera o cualquier cosa que esté en él. El tamaño de un Camino se mide normalmente en longitudes: un Camino de tamaño estándar tiene 100 pasos de largo; puede tener cualquier anchura de hasta diez pasos (los caminos más anchos requieren aumentar el Tamaño o reducir la longitud, pero los senderos estrechos no reducen el Tamaño). (A efectos del cálculo del nivel de los hechizos, Camino está al mismo nivel que Habitación.)"
+    },
+    {
+     "c": "Nuevo Objetivo: Red de Caminos"
+    },
+    {
+     "p": "Una red de caminos y cualquiera o cualquier cosa que esté en ella. (La conexión es como en el Alcance Red de Caminos). Una Red de Caminos estándar tiene 10.000 pasos de largo; puede tener cualquier anchura de hasta diez pasos (los caminos más anchos requieren aumentar el Tamaño o reducir la longitud, pero los senderos estrechos no reducen el Tamaño). (A efectos del cálculo del nivel de los hechizos, Red de Caminos está al mismo nivel que Límite, y requiere magia ritual.)"
+    },
+    {
+     "c": "Nuevos hechizos y encantamientos"
+    },
+    {
+     "p": "En estos tiempos en que avanza el Dominio, los Neomercurianos encuentran muchos de sus bosquecillos sagrados confinados en regios. Para que todos los miembros del culto, incluidos los que no tienen El Don, puedan acercarse al lugar sagrado cuando acuden por asuntos del culto, los miembros han creado varios ingenios que permiten tocar, rezar y recibir la visión del sendero que entra en el regio (y así cruzar y penetrar en él)."
+    },
+    {
+     "p": "Para salvar la dificultad de montar un laboratorio Hermético en cada bosquecillo (con el fin de encantar un elemento del propio bosquecillo), la llave suele ser un objeto pequeño, una auténtica llave de madera o de piedra, que se fabrica en otro lugar y se lleva al bosquecillo. Allí se incrusta en algún objeto apropiado ya existente, como un gran árbol, una peña, un pilar de piedra o algo así, que la protege y la oculta a las miradas indiscretas."
+    },
+    {
+     "c": "La Llave del Velo Místico"
+    },
+    {
+     "p": "InVi 30 Pen +0, 24 usos al día A: Toque, D: Conc, O: Visión Este encantamiento infunde un efecto que concede la visión a través de la frontera de un regio."
+    },
+    {
+     "p": "La llave de un bosquecillo se activa normalmente tocando el objeto (o, si está incrustada en un pilar, el pilar) y pronunciando una plegaria designada. El miembro del culto puede ver entonces la frontera del regio mientras se concentra, y así puede cruzar a un regio oculto y al bosquecillo propiamente dicho."
+    },
+    {
+     "p": "(Base 3, +1 Toque, +1 Conc, +4 Visión, +5 niveles por 24 usos)"
+    },
+    {
+     "p": "Algunos magi prefieren ir más allá y crear un efecto de Alcance Voz, que se activa con la plegaria hablada del suplicante: si las palabras llegan al ingenio, también el efecto llega al suplicante. Un ingenio así puede ocultarse muy eficazmente de las miradas indiscretas y, a la vez, tener un profundo efecto en quienes lo activan."
+    },
+    {
+     "c": "Ocultar la llave mística"
+    },
+    {
+     "p": "MuTe(He) 15 A: Toque, D: Conc, O: Parte Este hechizo permite al lanzador ablandar una roca, un pilar, un menhir, un árbol u otro objeto de piedra o madera de modo que pueda moldear una cavidad, esconder un objeto pequeño y luego cerrarla como si nunca se hubiera tocado. Así puede incrustar un objeto bajo la superficie, pero cerca de ella, en un elemento natural de un bosquecillo: es el método preferido para disimular la ubicación de una Llave del Velo Místico. (El miembro del culto toca el pilar o el árbol justo por encima del escondrijo.)"
+    },
+    {
+     "p": "(Base 3, +1 Conc, +1 Parte, +1 piedra, +1 por el requisito para cambiar madera además de piedra)"
+    },
+    {
+     "caja": "Habilidades especiales de Maestría de hechizos del Culto de Mercurio y los Neomercurianos",
+     "p": [
+      "Los magos Mercurianos sobresalen en la Magia Formulaica y Ritual, y han desarrollado una amplia gama de Habilidades de Maestría. Estas Habilidades de Maestría se describieron originalmente en Houses of Hermes: True Lineages, pero se repiten aquí por comodidad.",
+      "Estas Habilidades de Maestría puede aprenderlas cualquier magus que estudie con otro que conozca la habilidad: si un magus ha estudiado con una maga que conoce una determinada Habilidad de Maestría especial, entonces, cada vez que el magus gane un nivel en la Maestría de un hechizo, puede optar por elegir esa habilidad especial en lugar de las de ArM5.",
+      "La mayoría de los magi de True Lineages prefieren compartir este conocimiento especializado solo con sus aprendices, aunque sus métodos pueden quedar escritos en libros que cualquiera puede leer, y no es imposible que un maestro decida enseñar a un alumno con objetivos y lealtades muy parecidos. No obstante, la mayoría siguen siendo secretos del culto, con la excepción del Lanzamiento Ceremonial (detallado en el Capítulo 4: Curiosas magias comunes).",
+      "Los personajes que tomen Hechizos Dominados durante la creación de personajes y que tengan acceso a estas habilidades durante el aprendizaje pueden gastar sus puntos de maestría en ellas si lo desean. Las conocen tanto los fieles del Culto de Mercurio como los miembros de los Neomercurianos.",
+      "Lanzamiento adaptable",
+      "Esta habilidad especial solo puede tomarse para hechizos Generales. El magus puede usar su puntuación de maestría y todas las habilidades especiales asociadas a este hechizo siempre que lance el mismo hechizo a un nivel distinto.",
+      "Lanzamiento Ceremonial",
+      "La maga puede usar métodos ceremoniales al lanzar este hechizo, lo que aumenta el tiempo de lanzamiento y suma sus Artes Liberales y Filosofía a su total. No puede tomarse para hechizos Rituales, que siempre requieren Lanzamiento Ceremonial.",
+      "Lanzamiento disimulado",
+      "Al lanzar este hechizo, el magus puede suprimir o alterar su sigil, para ocultar su identidad o hacer que parezca que el hechizo lo ha lanzado otro. Como esto cambia de verdad su sigil, es imposible que otros reconozcan al magus por él, aunque los magi podrían darse cuenta de que un sigil falso no es auténtico. Cuando el lanzador imita el sigil de otro magus, puede sumar su puntuación de Maestría del hechizo a la tirada que determina lo difícil que es reconocerlo.",
+      "Maestría de laboratorio",
+      "La maga comprende la teoría de este hechizo tan a la perfección que puede sumar su puntuación de maestría del hechizo a su Total de Laboratorio al diseñar efectos que sean similares a él (consulta Hechizos Similares, ArM5, página 101). Esto se añade a la bonificación normal por hechizo similar.",
+      "Aprender de los errores",
+      "La primera vez en una sesión que el magus pifia una tirada para este hechizo o la falla por exactamente 1 punto, gana 5 puntos de experiencia para la maestría de este hechizo. La tirada debe surgir de forma natural en el curso de la historia.",
+      "Lanzamiento vigoroso",
+      "Este hechizo resulta menos agotador para la maga. Si es un Ritual, al lanzarlo pierde Fatiga normal en lugar de Fatiga a largo plazo, y la mitad de niveles de Fatiga, redondeando hacia arriba (pero siempre al menos 1). Si es formulaico, nunca pierde niveles de Fatiga por un total de lanzamiento bajo, aunque el hechizo no tenga éxito."
+     ]
+    },
+    {
+     "h": "Sacrificio Hermético — Virtud Mistérica Hermética Menor"
+    },
+    {
+     "p": "El magus sabe hacer ofrendas de sacrificio en un altar dedicado a deidades paganas. El sacrificio ocupa el lugar de (parte de) la vis necesaria para los hechizos Rituales que invocan a la deidad, lanzados a través del altar. La deidad debe considerar agradable el sacrificio: como mínimo, el animal debe ser puro y sin mácula."
+    },
+    {
+     "p": "Un sacrificio puro y satisfactorio sustituye de uno a seis peones de vis, según la naturaleza del animal. Por regla general, cuanto más raro, noble y difícil de conseguir sea el animal, más vis sustituye. Así, un cordero sin mácula vale un peón, mientras que un león puro vale los seis completos. Las bestias creadas o alteradas mágicamente no son aceptables (y en cualquier caso serían un desperdicio de vis)."
+    },
+    {
+     "p": "Los magi Mercurianos han trabajado largamente para resucitar los antiguos ritos sacrificiales de los antiguos, y esto es lo más cerca que han llegado hasta ahora."
+    },
+    {
+     "p": "Ten en cuenta que el sacrificio implica la cooperación del espíritu invocado, así que las magias que fuerzan al espíritu (como los Nombres Verdaderos) agrian la relación y echan a perder el altar para usos futuros."
+    }
+   ]
+  }
+ ]
+}

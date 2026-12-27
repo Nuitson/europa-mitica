@@ -1,6 +1,7 @@
 /* Las reglas especiales de algunas fuentes de vis de «Alianzas» (cap. VI), con el texto del libro y, donde el libro pide una
    tirada, un botón para hacerla. Solo recuerdan: no cambian los peones ni las cuentas. Las frases se sacaron de visfuentes.js. */
 import { h } from '../base.js';
+import { anotaTirada } from './registrotiradas.js';
 
 export const VIS_REGLAS = {
  "manzanas-de-las-hesperides": {
@@ -96,14 +97,16 @@ export function reglaVis(lib) {
     const n = Math.round(Number(num.value) || 0);
     if (z.tipo === 'pifias') {
       const d = estres(Math.max(1, n)), p = (d.dados || []).filter(x => x === 0).length;
+      anotaTirada({ n: 'Vis: dados de pifia', d: d, total: p });
       res.textContent = 'Tirada: ' + d.txt + ' → ' + (d.pifia ? p + (p === 1 ? ' pifia: a partir de ahora el árbol da una manzana menos al año' : ' pifias: a partir de ahora el árbol da ' + p + ' manzanas menos al año') : 'sin pifias: el árbol sigue igual') + '.';
     } else if (z.tipo === 'dado') {
       const d = estres(1);
+      anotaTirada({ n: 'Vis: tirada', d: d, total: d.pifia ? 0 : d.v });
       res.textContent = 'Tirada: ' + d.txt + ' → ' + (d.pifia ? 'pifia: un desastre en el día a día de la alianza, o los habitantes se dan cuenta (o las dos cosas).' : '+' + d.v + (d.v === 1 ? ' peón' : ' peones') + ' de vis en el taller.');
     } else {
       const fd = alt && alt.checked ? z.fdAlt : z.fd, veces = z.veces || 1, L = [];
       let ok = 0;
-      for (let i = 0; i < veces; i++) { const d = estres(1), t = d.pifia ? 0 : d.v + n, b = !d.pifia && t >= fd; if (b) ok++; L.push((veces > 1 ? (i + 1) + ': ' : '') + d.txt + (d.pifia ? '' : ' + ' + n + ' = ' + t) + (b ? ' supera' : ' falla')); }
+      for (let i = 0; i < veces; i++) { const d = estres(1), t = d.pifia ? 0 : d.v + n, b = !d.pifia && t >= fd; anotaTirada({ n: 'Vis: tirada', d: d, total: t, fd: fd, exito: b }); if (b) ok++; L.push((veces > 1 ? (i + 1) + ': ' : '') + d.txt + (d.pifia ? '' : ' + ' + n + ' = ' + t) + (b ? ' supera' : ' falla')); }
       res.textContent = 'Factor de Dificultad ' + fd + '. ' + L.join('; ') + (veces > 1 ? '. ' + ok + ' de ' + veces + (ok === veces ? ': se forma la vis.' : ': no se forma la vis.') : '.');
     }
   };

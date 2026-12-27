@@ -12,7 +12,7 @@
 import { selectorTextos } from './tarjetalibro.js';
 import { ARTS, artOf, fmt, h } from '../base.js';
 import { avanceEnsenado, avanceLibro, efectosDe, peonesVis } from './virtudesjuego.js';
-import { ABIL_STD, CAT_OF, S, tkey } from './state.js';
+import { ABIL_STD, CAT_OF, claveHab, filaHab, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
 import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, skey, sname, traitLevel } from './rules.js';
 import { hechizoTxt } from './proyectos.js';
@@ -24,6 +24,7 @@ import { openGenerador } from '../generador.js';
 import { limiteActividad } from './combate.js';
 import { vdSobHab } from '../creation/rules.js';
 import { autoGuardado, restaura } from './autoguardado.js';
+import { anotaTirada } from './registrotiradas.js';
 import { conocidosAntes, selectorSimilar, simDe } from './similar.js';
 
 const TIPOS = [
@@ -90,7 +91,7 @@ const sinS = s => tkey(s).replace(/s$/, '');
 function esSobre(pj, c, nombre) {
   if (!nombre) return false;
   if ((CAT_OF[tkey(nombre)] || '') === 'Sobrenaturales') return true;
-  const x = (c.hab || []).find(a => tkey(a.n) === tkey(nombre));
+  const x = filaHab(c.hab || [], nombre);
   if (x && x.cat === 'Sobrenaturales') return true;
   return (Array.isArray(pj && pj.virtudes) ? pj.virtudes : []).some(v => { try { const n = vdSobHab(v, 'virtud'); return !!n && sinS(n) === sinS(nombre); } catch (e) { return false; } });
 }
@@ -213,6 +214,7 @@ function usa(pjId, o, op, a, e) {
   let nota = 'Propuesto por la web para «' + (o.nombre || tipoTxt(o.tipo)) + '».';
   if (op.dado) {
     const t = tiraVis(op.vis.peones);
+    anotaTirada({ n: 'Estudio de vis', pj: pjId, dados: t.caras, total: t.px, pifia: t.pifia });
     rep[0].px = t.px;
     nota += ' Estudio de vis (' + op.vis.peones + ' ' + (op.vis.peones === 1 ? 'peón' : 'peones') + '): ' + t.texto + '.';
     destello(null, 'dado');
@@ -233,7 +235,7 @@ function openObjetivo(pjId, id) {
   const pj = S.pj[pjId], lista = objetivosDe(pj), ex = id ? lista.find(x => x.id === id) : null;
   const d = ex ? Object.assign({}, ex) : { id: newId('obj'), tipo: 'arte', nombre: '', arte: '', meta: '', nivel: '', via: 'inventar', nota: '' };
   const c = calc(pj, entriesOf(pjId));
-  const dl = datalist('dl-obj-hab', c.hab.map(x => x.n).concat(...Object.values(ABIL_STD)));
+  const hay = new Set(c.hab.map(x => claveHab(x.n))), dl = datalist('dl-obj-hab', c.hab.map(x => x.n).concat(Object.values(ABIL_STD).flat().filter(n => !hay.has(claveHab(n)))));
   const box = h('div', { class: 'fx' });
   function draw() {
     box.replaceChildren();

@@ -1,0 +1,1364 @@
+{
+ "fuente": "«Magia Limítrofe, edición revisada» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "f-vitkir",
+   "n": "Vitkir como personajes",
+   "pags": "135-140",
+   "pdf": 135,
+   "bloques": [
+    {
+     "h": "Vitkir"
+    },
+    {
+     "p": "En las frías y lejanas tierras del norte de la Europa Mítica, en los siglos posteriores a la muerte de Cristo, se desarrolló una forma de Magia Limítrofe que se basaba en sencillas tallas e inscripciones, utilizando un alfabeto especial de letras llamado runas. A los que practicaban esta magia se les conocía como los Vitkir (se pronuncia \"VITkear\", en singular vitki, \"VIT-kee\", y como adjetivo vitkar, \"VIT-kahr\"), a partir de una palabra escandinava que significa \" hechiceros\". Su tradición probablemente se originó en la antigua Alemania en el siglo V, y desde allí se extendió a Dinamarca, Escandinavia, Britania, Islandia y otras partes del mundo conocidas sólo por los eruditos de la época como Ultima Thule (\"ULtee-mah THOO-lay\", que en latín significa \"el extremo norte\")."
+    },
+    {
+     "p": "Se dice que hay vitkir que todavía viven en los bordes de la Europa Mítica - hechiceros limítrofes a los que muchos magos se refieren como miembros de la \"Orden de Odín\" - aunque no están tan extendidos como antes. Algunos pueden vivir en áreas remotas y salvajes del norte, usando su magia para sobrevivir al duro clima. Otros pueden vivir dentro o fuera de las comunidades cristianas de Escandinavia, lanzando hechizos que hacen que la gente civilizada tolere su presencia. Algunos pueden haber emigrado o haber sido expulsados hacia el sur, o descender de vitkir que invadieron y se asentaron en Europa durante las incursiones vikingas hace unos cuatrocientos años, y han aprendido o redescubierto la magia de sus antepasados en secreto."
+    },
+    {
+     "h": "Vitkir como Personajes"
+    },
+    {
+     "p": "Los personajes Vitkir están diseñados como los magos, con pocas excepciones. Es decir, deben tener el Don, y deben pasar unos 15 años de su vida aprendiendo de un maestro que los abre a las 24 runas. (Éstas se describen a continuación; tienen un valor inicial de 0 y son Habilidades Aceleradas). Reciben un total de 240 puntos de experiencia por estos años de estudio especializado, de los cuales al menos la mitad deben ser gastados en sus runas mágicas; y 120 niveles de runas escritas, que son esencialmente hechizos. Una puntuación de 10 en una sola runa es el máximo práctico para un personaje que acaba de terminar su aprendizaje. También debes gastar 50 puntos de experiencia para que el personaje aprenda Manofactura: Runas 2, Nórdico Antiguo 3 y Magia Rúnica 1 - estas son las Habilidades mínimas necesarias para estudiar y practicar eficazmente la magia vitkar. No necesitan adquirir Artes Liberales para leer y escribir las runas, siempre y cuando tengan una puntuación de 2 en Manofactura: Runas; y una puntuación de 3 en Nórdico Antiguo es suficiente para entender y componer las inscripciones necesarias."
+    },
+    {
+     "p": "Los personajes Vitkir pueden seleccionar hasta diez Defectos para equilibrar diez Virtudes, y hay varias Virtudes y Defectos nuevos dados en este capítulo que sólo los personajes con el Don pueden tomar. Estas Virtudes y Defectos Sobrenaturales son las mismas que las Virtudes y Defectos Herméticos, pero específicamente se aplican a las runas y a la magia de las runas vitkar. También, muchas Virtudes y Defectos Herméticos pueden ser tomados como Virtudes y Defectos Sobrenaturales que afectarán la magia rúnica del personaje. Todos los personajes vitkir deben tomar la Virtud de estatus social Vitki, y un vitki que fue enseñado por otro vitki gana una Virtud de Vitkar menor gratis apropiada para la especialidad de su maestro, usualmente Maña con Manofactura: Runas, Maña con Runa Mágica, o Maña con (Runa)."
+    },
+    {
+     "caja": "La Orden de Odín",
+     "p": [
+      "La frase \"Orden de Odín\" es usada por los magos para describir su idea de un grupo organizado de hechiceros escandinavos opuestos a la Orden de Hermes. No es generalmente usada por los vitkir. Se remonta a la época de la guerra contra Damhan-Allaidh, cuando había mucho miedo e incertidumbre sobre estos hechiceros y su creciente poder en las Islas Británicas. (Para una historia más detallada de los magos rúnicos anglosajones, véase Ancient Magic, páginas 133-136).",
+      "Desde entonces, los magos no han oído casi nada sobre ellos; si todavía representan una amenaza para la Orden de Hermes es una cuestión que puede hacer que un Tribunal se convierta en una cacofonía de voces a favor y en contra. Es generalmente aceptado que la Orden de Hermes todavía está en guerra con ellos, si alguno de ellos reapareciera, y dado que el juramento establece que \"los enemigos de la Orden son mis enemigos\", se argumenta que los magos tienen la obligación legal de combatirlos. El hecho de que esto signifique o no que un vitkir deba ser asesinado al verlo depende probablemente del juicio del mago que lo encuentre.",
+      "Si en efecto hay un ejército de hechiceros rúnicos que esté reuniéndose e intentando atacar el corazón de la Orden de Hermes desde los helados páramos del norte, los vitkir relativamente aislados que se describen aquí son probablemente tan desconocedores de esto como los magos que supuestamente buscan destruir."
+     ]
+    },
+    {
+     "caja": "Vitkir femeninas",
+     "p": [
+      "Los vitkir son siempre hombres en las historias y relatos sobre ellos, aunque esto se debe probablemente a los papeles que hombres y mujeres suelen desempeñar en la cultura nórdica, más que a que haya alguna razón por la que las mujeres no puedan aprender la magia rúnica. Hay muchos relatos de mujeres que practicaron otros tipos de magia durante el período vikingo, especialmente como videntes místicas y profetas. Es poco probable que los maestros vitkir hayan tomado a niñas como aprendices en años pasados, pero a medida que los vitkir se vuelven más escasos, pueden estar más dispuestos a enseñar a cualquier criatura con el Don que se pueda encontrar.",
+      "Las mujeres vikingas también tenían una forma de magia llamada seithr. Este era un tipo de brujería que la gente común consideraba malvada e impura, y rechazaban a quienes la practicaban. Mientras que la magia de las runas fue vista como un regalo de Odín a los hombres, el seithr fue enseñado por primera vez a las mujeres por una gigante llamada Gullveig, que se decía que era tan malvada que introdujo la codicia entre los dioses. Para conocer las ideas y reglas para diseñar un personaje con este tipo de poder, ver las diferentes formas de magia corrupta y tradiciones infernales limítrofes que se encuentran en Realms of Power: The Infernal."
+     ]
+    },
+    {
+     "caja": "Virtudes Vitkar",
+     "p": [
+      "Mayor, Sobrenatural",
+      "Don Silencioso Focus mayor en runa* Sangre mítica Estudio polivalente*",
+      "Menor, Sobrenatural",
+      "Afinidad con (Runa) Magia cíclica (positiva) Runa muda* Hechizos rápidos* Experimentador Inofensivo para los animales Genio inventivo Estímulo vital Runa dominada* Focus menor en runa* Runas sin nombre* Fuente de vis personal Maña con (Runa)",
+      "Runas secretas* Efectos complementarios Circunstancias especiales",
+      "Gratuita, Estatus social",
+      "Vitki* * Virtudes nuevas o revisadas"
+     ]
+    },
+    {
+     "h": "Virtudes nuevas o revisadas"
+    },
+    {
+     "p": "Los vitkir tienen a su disposición estas virtudes nuevas o revisadas:"
+    },
+    {
+     "c": "Runa muda"
+    },
+    {
+     "p": "Menor, Sobrenatural El vitki es particularmente hábil con una runa. No sufre ninguna penalización a su Total de Lanzamiento cuando no inscribe su nombre o una descripción del efecto en un escritura que incorpore esta runa. Esta Virtud puede ser tomada más de una vez, cada vez con una runa diferente."
+    },
+    {
+     "c": "Hechizos rápidos"
+    },
+    {
+     "p": "Menor, Sobrenatural El personaje puede hacer una runa escrita mucho más rápidamente que otros vitkir, inscribiendo con precisión las runas en la mitad del tiempo normal. También puede hacer un hechizo de runa rápido, de la misma manera que los magos pueden hacer hechizos espontáneos, aunque siempre debe dejar su nombre y la descripción del efecto, ya que no hay tiempo para inscribirlos."
+    },
+    {
+     "c": "Focus mayor en Runa"
+    },
+    {
+     "p": "Mayor, Sobrenatural El vitki tiene un focus mágico en un tipo de magia rúnica, que también se asocia con un material particular. Cada vez que el vitki inscribe runas en el material apropiado para un efecto asociado con el focus, puede duplicar su puntuación en la runa usada para la escritura. (Ver la barra lateral del Focus Mágico Vitkar para una lista de estas clases y los materiales asociados a ellas)."
+    },
+    {
+     "c": "Runa dominada"
+    },
+    {
+     "p": "Menor, Sobrenatural El personaje ha dominado una runa, reduciendo la frecuencia de los accidentes mágicos. Cada vez que inscribe esta runa en una runa escrita, sus dados de pifia se reducen en tres (a un mínimo de un dado), y todas las penalizaciones a sus tiradas de lanzamiento se reducen a la mitad. Puedes tomar esta Virtud más de una vez, cada vez con una runa diferente."
+    },
+    {
+     "c": "Focus menor en Runa"
+    },
+    {
+     "p": "Menor, Sobrenatural El vitki tiene un focus mágico con una runa que se utiliza en un tipo particular de magia rúnica (ver la barra lateral de Focus Mágico Vitkar). Cada vez que el vitki lanza un hechizo de runa con un efecto apropiado al focus y a la runa elegida, e inscribe esta runa en el material asociado al focus, puede doblar la puntuación del vitki en la runa usada para la fórmula."
+    },
+    {
+     "c": "Runas sin nombre"
+    },
+    {
+     "p": "Menor, Sobrenatural El personaje puede lanzar hechizos de runa sin inscribir su nombre en la escritura sin ninguna penalización, aunque no recibe ningún beneficio cuando lo hace. Las runas siguen formando una conexión mágica con él que otros personajes mágicos pueden detectar con sus hechizos y utilizar para identificarlo, pero no es obvio para aquellos que pueden leer la escritura en la piedra."
+    },
+    {
+     "c": "Estudio polivalente"
+    },
+    {
+     "p": "Mayor, Sobrenatural Cuando el vitki está estudiando cualquiera de las runas, también gana un único punto de experiencia en todas las demás runas de ese mismo aett. No podrá poner más de un punto de experiencia de bono en una sola runa durante la misma estación, aunque estudie varias runas, y si estudia las runas de varios aetts, deberá elegir qué grupo de siete runas recibe el bono."
+    },
+    {
+     "c": "Runas secretas"
+    },
+    {
+     "p": "Menor, sobrenatural El personaje puede ocultar las runas que describen el efecto de sus escritos de runa sin sufrir una penalización a su Total de Lanzamiento, y tomando sólo una penalización de -5 cuando no describe el efecto en absoluto. No obtiene ningún beneficio al inscribir las runas normalmente, pero recibe una bonificación cuando exagera las runas. Puede tomar esta virtud dos veces para eliminar la penalización por completo."
+    },
+    {
+     "caja": "Foci magicos Vitkar",
+     "p": [
+      "Un focus mágico vitkar se asocia con hechizos que tienen un propósito particular, como sanar, hacer la guerra o buscar el conocimiento, y está ligado a un material específico en el que las runas deben ser grabadas, como el hueso, el metal o la piedra. Si el hechizo es aplicable al propósito del vitki y usa el material apropiado para la inscripción, puede doblar su puntuación en la runa usada en la fórmula del hechizo. Para un focus Mayor, se puede usar cualquier runa con un efecto aplicable al focus mágico. Un focus Menor está vinculado a una sola runa, elegida cuando el vitki obtiene la Virtud, y los hechizos del vitki deben utilizar esa runa como runa objetivo o como runa de efecto para que se aplique el focus. Al igual que un Focus mágico hermético, un vitki sólo puede tomar un único focus mágico vitkar en la creación de personaje.",
+      "Aquí hay algunos ejemplos de foci mágicos, tomados del poema medieval Sigrdrifumál en el que la valquiria Sigrdrífa le enseña al héroe Sigurðr los siete usos diferentes de la magia de las runas.",
+      "Runas de la victoria (Sigrúnar): Estas runas se utilizan para asegurar el éxito de los vitki en la batalla, y se graban en las armas y armaduras de metal, normalmente en las hojas de las espadas o cuchillos largos. Las runas comúnmente asociadas con este tipo de magia incluyen Tiwaz (T), Othila (O), y Ehwaz (E).",
+      "Runas Ale (Olúnar): Estas runas deben ser marcadas en el cuerno o en el cuero endurecido, como un cuerno para beber, o bien en las uñas del propio vitki. Típicamente dan buena suerte y protegen al vitki contra el veneno u otras formas ocultas de peligro; un foco menor podría estar asociado con Algiz (Z), Naudiz (N), o Perth (P).",
+      "Runas de la fertilidad (Biargrúnar): Estas runas ayudan a asegurar la riqueza y la prosperidad del vitki y su familia, y están grabadas en las monedas que llevan o en las joyas que usan. Las runas comunes para este tipo de magia incluyen Fehu (F), Ingwaz (Ng), y Jera (J).",
+      "Runas de mar (Brimrúnar): Estas runas son tradicionalmente grabadas en un barco, en un carro, o tejidas en una vela: cualquier objeto que sea más grande que un hombre es compatible. Permiten que el vitki influya con sus runas en los viajes y en las condiciones de viaje. Para un focus menor, las runas Laguz (L), Raido (R), o Hagalaz (H) podrían ser apropiadas.",
+      "Runas de Sanar (Limrúnar): Estas runas aceleran la recuperación del dolor y las heridas, sanan las heridas y alivian el dolor. Deben ser grabadas en hueso, ya sea humano o animal. Las runas comúnmente escogidas para un focus menor incluyen Berkanan (B), Dagaz (D), o Wunjo (W).",
+      "Runas de habla (Malrúnar): Estas runas deben ser grabadas en madera: un bastón, un árbol, un cofre, o tal vez una mesa. Dan elocuencia e inspiran a otros, y se usan para mejorar las relaciones del vitki con sus semejantes vitkir o con sus compañeros. Para un focus menor, esto podría incluir las runas Ansuz (A), Gebo (G), o Mannaz (M).",
+      "Runas de la sabiduría (Hugrúnar): Las runas de la sabiduría están grabadas en piedra, y se usan para ayudar al vitki a ganar sabiduría al sentir las propiedades ocultas de su entorno. El focus menor de las runas vitki puede estar asociado con Ihwaz (Y), Sowilo (S), o Kauno (K).",
+      "Runas de Fuerza (Meginrúnar): Las runas de Fuerza están asociadas con la magia de la naturaleza y con fuerzas oscuras y sobrenaturales. Sigrdrífa no enseñó a Sigurðr sobre este tipo de magia rúnica, pero el Sigrdrifumál lo describe como runas que los dioses graban en cosas imposibles, como el aguamiel, el fuego, el corazón o el cielo. Las runas de fuerza podrían ser grabadas sobre la carne, ya que se dice que sólo los dioses están autorizados a grabar runas sobre un cuerpo vivo. Por supuesto que el vitkir con este focus puede elegir ignorar este mandamiento, o en su lugar puede grabar runas de fuerza sobre los muertos. Para un focus menor, Uruz (U), Thurisaz (Th), o Isa (I) podrían ser apropiados."
+     ]
+    },
+    {
+     "c": "Vitki"
+    },
+    {
+     "p": "Gratuita, estatus social El personaje es un hechicero rúnico nórdico, que los magos creen que pertenece a un grupo llamado la Orden de Odín. En algún momento fue respetado y temido por otros hombres que vivían en el norte, pero ahora muy pocos de los suyos saben que su especie existe. Aún es considerado por muchos magos como un enemigo de la Orden de Hermes, y aquellos que descubren lo que es pueden intentar cazarlo y matarlo, o intentar forzarlo a que les enseñe sus secretos mágicos."
+    },
+    {
+     "p": "El Vitkir puede adquirir Habilidades Arcanas, Marciales o Académicas durante o después de su aprendizaje, al igual que los magos Herméticos, siempre y cuando estas Habilidades sean apropiadas a los antecedentes de sus maestros (por ejemplo, es poco probable que un vitki académico enseñe a su aprendiz Arma Grande, y un vitki guerrero probablemente no asegure que sus seguidores estén bien versados en Philosophiae)."
+    },
+    {
+     "p": "Todos los vitkir deben tomar esta como su Virtud de Estatus social, y sólo está disponible para ellos."
+    },
+    {
+     "caja": "Defectos Vitkar",
+     "p": [
+      "Mayor, Sobrenatural",
+      "Don estridente Deficiencia mágica mayor* Adicción a la magia Propenso al Nátt-thel * Magia dolorosa Restricción",
+      "Menor, Sobrenatural",
+      "Magus descuidado Magia cíclica (negativa) Circunstancias adversas Falta de control Deficiencia mágica menor * Ofensivo para los animales Runas de corta duración* Hechizos lentos Vulnerable al poder divino Vulnerable al poder feérico Vulnerable al poder infernal Efectos secundarios Magia extraña * Defectos nuevos o revisados"
+     ]
+    },
+    {
+     "caja": "Los poemas rúnicos",
+     "p": [
+      "Los personajes que estén interesados en aprender sobre la magia vitkir pueden encontrar una fuente de estudio en forma de un \" poema rúnico\" - una de las raras y valiosas obras escritas por los vitkir para enseñar a sus seguidores los fundamentos de la grabación rúnica y su magia. Estos textos nombran cada runa y dan una breve descripción en verso. Los versos son típicamente de cuatro líneas de largo, un verso por cada runa, y describen las propiedades místicas de la runa a través de imágenes. Por ejemplo, \"Riqueza / fuente de discordia entre parientes / y fuego del mar / y camino de la serpiente\" o \"Granizo / grano frío / y lluvia de aguanieve / y enfermedad de las serpientes\". Hay tres textos que se han difundido lo suficiente lejos de los vitkir como para que se puedan encontrar en la Europa Mítica: el Poema Rúnico Islandés y el Poema Rúnico Noruego, ambos con el alfabeto Futhark Joven (ver Las runas, runas modificadas, más adelante en este capítulo, y el Poema rúnico anglosajón, que utiliza el Futhorc y fue traducido al latín por monjes cristianos, aunque con muchas revisiones al texto."
+     ]
+    },
+    {
+     "h": "Defectos nuevos o revisados"
+    },
+    {
+     "p": "Los Vitki también tienen estos defectos nuevos o revisados"
+    },
+    {
+     "c": "Deficiencia mágica mayor"
+    },
+    {
+     "p": "Mayor, Sobrenatural El vitki tiene una deficiencia mágica con todas las runas en un solo aett. Cada vez que una de sus runas escritas incluyan una de estas runas, su Total de Lanzamiento se reduce a la mitad. O bien, el vitki puede tener una grave deficiencia con tres runas, de tal manera que no puede usar esas runas en ninguno de sus hechizos."
+    },
+    {
+     "c": "Deficiencia mágica menor"
+    },
+    {
+     "p": "Menor, Sobrenatural El vitki tiene una deficiencia con tres de las runas. Siempre que una de sus runas escritas incluyan estas runas, su Total de Lanzamiento se reducirá a la mitad. O bien, el vitki puede tener una grave deficiencia con una sola runa, de tal manera que no puede usarla en ninguno de sus hechizos."
+    },
+    {
+     "c": "Propenso al Nátt-thel"
+    },
+    {
+     "p": "Mayor, Sobrenatural El vitki es particularmente susceptible de ser abrumado por el poder de la magia, y sufre los efectos del Nátt-thel (descrito más adelante) cada vez que saque una sola pifia sobrenatural, en lugar de una pifia doble."
+    },
+    {
+     "c": "Runas de corta duración"
+    },
+    {
+     "p": "Mayor, Sobrenatural La magia de las runas del vitki se desvanece de forma natural y, a diferencia de otros hechizos rúnicos, no es permanente mientras la runa no esté dañada. El Director de Juego debe secretamente tirar un dado de estrés ( sin pifia) en la Tabla de Duración de Nátt-thel para determinar cuánto tiempo dura un efecto dado."
+    },
+    {
+     "p": "El vitki puede gastar Confianza o vis para alargar la duración, así como para aumentar su Total de Lanzamiento. El Director de Juego debe añadir 1 a esta tirada de duración por cada peón o punto gastado para este fin durante el lanzamiento."
+    },
+    {
+     "c": "Hechizos lentos"
+    },
+    {
+     "p": "Menor, Sobrenatural Las runas escritas del vitki requieren mucho más tiempo de preparación y ejecución que las de otros vitki, ya que le lleva el doble de tiempo grabarlas. Es imposible para él producir un efecto en un solo asalto, aunque puede manejar un hechizo apresurado en dos asaltos si toma la penalización de -15 y deja su nombre y la descripción del efecto."
+    },
+    {
+     "h": "Nuevas Habilidades"
+    },
+    {
+     "p": "Estas nuevas habilidades también están disponibles:"
+    },
+    {
+     "c": "Manofactura: Runas"
+    },
+    {
+     "p": "El vitki puede grabar o inscribir el alfabeto rúnico en muchas clases diferentes de material, y esta Habilidad describe la habilidad con la que lo hace. Esto puede ser usado para determinar cuanto tiempo duran las runas, y también afecta la habilidad con la que el vitki puede esconder las runas en una runa escrita. Especialidades: Grabar o inscribir un material determinado, ocultar runas."
+    },
+    {
+     "c": "Magia rúnica"
+    },
+    {
+     "p": "Este es el conocimiento de lo que es la magia del vitkir y cómo funciona. Se trata de los detalles técnicos de cada runa, cómo se pueden utilizar y cómo formular una runa escrita. Cualquier persona puede aprender la magia de las runas si tiene acceso a un maestro, pero es de muy poca utilidad para aquellos que no tienen el Don. (Si los jugadores tienen Ancient Magic, esta y la Habilidad de Runa Mágica descrita en la página 140 de ese libro son básicamente lo mismo, y pueden ser sustituidas una por otra). Especialidades: Una sola runa, Enseñar escritos, abrir las runas, leer las runas ocultas. (Arcana)"
+    },
+    {
+     "caja": "El sacrificio de Odín",
+     "p": [
+      "Se dice que Odín originalmente aprendió las runas a través de un ritual especial en el que fue colgado por su cuello de un fresno y apuñalado en el costado con una lanza. Después de nueve días de esta tortura, Odín tuvo una visión en la que vio las runas y comprendió su poder. Muchos vitkir creen que una persona que emprende esta ordalía y tiene éxito puede abrir las runas, tal como lo hace un aprendiz con su maestro. También dicen que si no posee ya el poder, el ritual le da al buscador el Don.",
+      "Un personaje interesado en emprender el sacrificio de Odín debe descubrir algún medio para sobrevivir nueve días sin comida, agua o aire. Debe perforarse el costado con la lanza (sufriendo una herida media) y permanecer colgado del árbol durante nueve días sin ser movido, herido más, o afectado por poderes sobrenaturales. Al finalizar el ritual, debe realizar una tirada de estrés de Inteligencia + Concentración, a la que añade el bono de aura o penalización por Magia. Si alcanza un total de 24 o más, gana el Don, o abre sus Puntuaciones en todas las runas del vitkar si ya tiene el Don, o gana otra Virtud Mayor si ya ha sido abierto a las runas. (Esto no elimina el Nátt-thel de un vitkir ni restaura su Don, aunque podría darle una nueva Habilidad Sobrenatural que puede usar). Un personaje sólo puede realizar este ritual una vez en su vida.",
+      "Se dice que en la antigüedad los dioses sabían cómo elaborar una poción de vis en bruto, aguamiel, hierbas, sangre y otros materiales más exóticos que permitirían a una persona sobrevivir a la ordalía poniéndolo en estado de coma durante nueve días, durante los cuales parecería estar muerto. Si un personaje logra descubrir la receta, experimentará extrañas visiones durante el ritual, y no necesita aplicar penalizaciones por heridas o fatiga en su tirada de Concentración. Cuando despierte de la Inconsciencia, deberá recuperar todos sus niveles de Fatiga como si se tratara de una fatiga de larga duración. La fuerza de la poción también le da un bonus a su Concentración de +1 por cada peón de vis usado para prepararla. Sin embargo, una vez completado el ritual, también debe tirar un dado de pifia por cada peón, como si hubiera pifiado una tirada, y los 0 representan Defectos físicos o mentales permanentes.",
+      "Tales pociones no son fáciles de preparar, y según las leyendas, normalmente requieren buscar a uno de los dioses o el alfar (pronunciado \"ALF-ar\", que significa aproximadamente \"los elfos\") para la Aprehensión mística en los ingredientes apropiados para una persona determinada. Tradicionalmente, este consejo siempre tiene un precio. Los ingredientes pueden incluir conceptos míticos como el aliento de un pez, el rastrojo de la barba de una mujer, la promesa de un mentiroso o las orejas de un pájaro. A menudo la poción debe ir acompañada de un juramento de sangre, un voto solemne de servir a los dioses como ellos lo ordenen. Tal juramento es muy peligroso, ya que las órdenes de los dioses suelen estar a la altura de las misiones heroicas casi suicidas."
+     ]
+    },
+    {
+     "h": "Nátt-thel"
+    },
+    {
+     "p": "(Se pronuncia \"NOT-thull\", con una \"th\" sin pronunciar como en \"thud\")"
+    },
+    {
+     "p": "Los vitkir no entran en el Crepúsculo de los Magos cuando se exponen a la informidad como lo hacen los magos, ya que el Crepúsculo sólo lo experimentan los que estudian la magia Hermética. En cambio, los vitkir experimentan el Náttthel, que viene de una palabra nórdica que significa \"la parte más oscura de la noche\". Durante este período, el vitki pierde el Don, dejándolo vulnerable y humillado, completamente sin su magia y otros poderes asociados a ella."
+    },
+    {
+     "p": "Siempre que un vitki gana 2 o más Puntos de Información de un solo evento, en lugar debido a una exposición prolongada, debe primero sumarlos a su total actual (lo que podría aumentar su Puntuación de Informidad), y luego hacer una tirada de Vitalidad + Concentración. El Factor de Dificultad para esta tirada es la (Puntuación de Informidad x 3) del vitki . El vitki debe concentrarse durante unos dos minutos mientras intenta controlar su magia de esta manera, y cualquier interrupción aumenta la dificultad (el jugador debe añadir el Factor de Dificultad de la Tabla de Concentración en ArM5, página 133)."
+    },
+    {
+     "p": "Evitar el Nátt-thel: Vitalidad +"
+    },
+    {
+     "f": "Concentración + dado de estrés vs. (Puntuación de Informidad x 3)"
+    },
+    {
+     "p": "Si la tirada tiene éxito, no pasa nada más; el vitki recupera el control de su magia. Si la tirada fracasa, o si el vitki es incapaz de concentrarse en evitar el Nátt-thel por alguna razón, todos sus efectos mágicos terminan inmediatamente como si las runas asociadas se hubieran borrado o dañado, y pierde el Don (aunque no las penalizaciones sociales que lo acompañan) y el uso de todas sus Virtudes y Defectos de vitkar hasta que su Nátt-thel haya terminado. Para determinar el tiempo que debe transcurrir antes de que el vitki pueda volver a hacer magia, el Director de Juego debe tirar un dado simple y añadirle la Puntuación de Informidad del personaje, consultando la siguiente tabla para obtener la duración base."
+    },
+    {
+     "c": "Tirada de duración del Nátt-thel:"
+    },
+    {
+     "f": "dado simple + Puntuación de Informidad"
+    },
+    {
+     "c": "Tirada Duración de duración base"
+    },
+    {
+     "p": "0 Momentos 3 Diámetros 6 Solares 9 Lunares 12 Anuales 15 Desconocido* * El Director de Juego debe elegir una duración superior a un año que sea apropiada."
+    },
+    {
+     "p": "La duración de la tirada determina la unidad de medida base del Nátt-thel, y ésta se multiplica por el número de Puntos de Informidad que el vitki obtuvo para desencadenar el episodio."
+    },
+    {
+     "p": "Por ejemplo, un vitki con una Puntuación de Informidad de 3 gana 2 Puntos de Informidad y falla su tirada de Evitar. El Director de Juego secretamente tiró un 6 en la tirada de Duración, que se añade a su Puntuación de Informidad de 3 para obtener una duración base de 9, o Lunares. Ganó 2 Puntos de Informidad, por lo que se quedará sin su Don hasta que hayan pasado dos Lunas."
+    },
+    {
+     "p": "En el momento en que se da cuenta de que ha perdido el control, el vitki puede proyectar parte de su poder en uno o más de sus hechizos rúnicos activos, asegurándose de que sus efectos continúen durante el período en que esté sin su magia. Esto alarga la duración del Nátt-thel, pero garantiza que al menos parte de su magia permanecerá. Esto le da al vitki un Punto de Informidad adicional por cada efecto que desee proteger. Hay que tener en cuenta que estos Puntos de Informidad adicionales pueden aumentar la Puntuación de Informidad del personaje, lo que afectaría a los resultados de la tirada de Duración del Nátt-thel, y que también contribuyen al número de Puntos de Informidad ganados, lo que aumenta el multiplicador y garantiza que el Náttthel dure aún más."
+    }
+   ]
+  },
+  {
+   "id": "f-magia",
+   "n": "La magia vitkar",
+   "pags": "140-142",
+   "pdf": 140,
+   "bloques": [
+    {
+     "h": "Aprender la magia Vitkar"
+    },
+    {
+     "p": "Un vitki puede enseñar sus poderes a un laering (LYE-ring, \"aprendiz\") siempre y cuando el estudiante tenga el Don. Debe pasar una estación instruyendo a su estudiante, lo que le da al nuevo vitki una puntuación de 0 en todas las runas (descritas en Las Runas). Esto se llama \"abrir las runas\", como los magos herméticos \"abren las Artes\". Si el estudiante ya tiene alguna Virtud o Habilidades Sobrenaturales , el Total de Apertura del vitki es su Inteligencia + Magia Rúnica + runa más baja + aura. Si el maestro tiene una puntuación inferior a 2 en cualquiera de las runas cuando se abren, el laering gana un Defecto de Deficiencia mágica menor con esa runa. Las runas pueden abrirse si el maestro está en Náttthel o ha perdido su Don por Nátt-thel, aunque en este caso el laering también gana el Defecto de Propenso al Nátt-thel. Después de unos cinco años aprendiendo del mismo instructor, un laering típicamente gana una Virtud Menor apropiada a la especialidad de su maestro, usualmente una Maña con Runa o Maña con (habilidad). Se puede asumir que las Virtudes Sobrenaturales que se aplican solamente a la magia vitkar se manifiestan después de que el Don ha sido abierto."
+    },
+    {
+     "p": "El Vitkir puede estudiar sus runas de todas las mismas maneras que los magos aprenden la magia Hermética: a través de libros (si aprenden las Habilidades Académicas apropiadas), instrucción, aventura, o exposición. El Vitkir también puede estudiar de vis en bruto, de la misma manera que los magos, aunque puede usar cualquier tipo de vis; no necesita vis de una técnica o Forma en particular. El vitki destila la vis en una poción que incluye hidromiel, algo de la propia sangre del vitki, y otros ingredientes apropiados para la runa que se está estudiando. Cuando se bebe esto, el vitki cae en un estado profundo, parecido a un trance, durante el cual es consciente de lo que le rodea, pero puede no realizar ninguna acción. Esto generalmente dura unos diez días mientras el vitki es testigo de visiones asociadas con la runa. El resto de la estación se dedica a reflexionar sobre estas revelaciones y a aprender de la experiencia."
+    },
+    {
+     "h": "Magia Viktar"
+    },
+    {
+     "p": "¿Sabes cómo escribir, sabes cómo leer, Sabes cómo pintar, sabes cómo probar, Sabes cómo pedir, sabes cómo ofrecer, Sabes cómo enviar, sabes cómo gastar?"
+    },
+    {
+     "p": "— El Havamal, verso 143"
+    },
+    {
+     "p": "Los vitkir aprendieron a aplicar sus conocimientos sobre las runas para crear hechizos y efectos mágicos, utilizando su Don para aprovechar el poder inherente de cada runa. Estas runas se graban en un objetivo usando una runa escrita especial que cambia la naturaleza de ese objetivo para ajustarse a las cualidades de la runa, y este efecto dura mientras dure la runa. Por lo tanto, la duración depende sólo del material utilizado para hacer la escritura; las runas escritas o pintadas sobre la piel o la ropa no mantienen su integridad más de un día como máximo, mientras que las runas grabadas en madera o piedra pueden durar muchos años. Típicamente sólo lleva unos dos minutos escribir una runa escrita, pero grabar una destinada a durar lleva por lo menos una hora."
+    },
+    {
+     "p": "A diferencia de los efectos de la magia hermética, la magia de las runas causa un verdadero y natural cambio en el objetivo - algo que para los magos requeriría un Ritual. Por ejemplo, una runa de sanar dibujada en una persona podría curar de forma natural las heridas de esa persona, mientras que una runa para el daño causaría una lesión duradera. Cuando la runa es destruida, el efecto termina y la naturaleza se reafirma, pero los efectos del hechizo de la runa no se deshacen. Es decir, la herida no se reabre automáticamente y la lesión no desaparece. Esto también significa que como las runas crean un efecto natural, el objetivo del hechizo rúnico no se considera una cosa mágica y no activa la Resistencia Mágica. Un objetivo con Resistencia mágica puede seguir resistiendo los efectos, pero una vez que el efecto se ha manifestado, se convierte en algo real. Esto significa que una espada marcada con runas para causar un gran daño no es una espada mágica respecto al propósito de penetrar el Poder, y un animal invocado con la magia de las runas es un animal real que puede Atacar a una persona que de otra manera estaría a salvo debido a su Resistencia Mágica."
+    },
+    {
+     "p": "La magia de las runas sigue causando informidad a un objetivo a lo largo del tiempo, aunque sus efectos parezcan naturales, como consecuencia de estar expuesto a un efecto mágico constante. El objetivo también experimenta informidad de hechizos rúnicos de nivel 30 o superior, a menos que el vitki se lance el efecto sobre sí mismo. Estos fuertes efectos mágicos son siempre continuos, lo que significa que el objetivo recibe un Punto de Informidad adicional cada estación que el efecto perdura."
+    },
+    {
+     "p": "Las runas también crean una conexión con el vitki que las inscribe. Esto es similar al efecto del hechizo Hermético El cauce de la magia (ArM5, página 240); hace que el objeto con las runas inscritas en él se convierta en una Conexión Arcana con el vitki, pero de tal manera que uno puede mágicamente apuntar al vitki apuntando a las runas - las runas se convierten en parte del vitki, y otro hechicero que toque las runas puede afectar al vitki en Alcance Toque. Al igual que el hechizo Hermético, esta conexión va en ambos sentidos. Además, cualquier cosa convocada por un hechizo rúnico se convierte en una Conexión Arcana permanente con el vitki. Debido a estas vulnerabilidades mágicas asociadas con su magia, los vitki típicamente no dejan los efectos de las runas fuera de su control, y los destruyen tan pronto como han servido a su propósito."
+    },
+    {
+     "h": "Runas escritas Vitkar"
+    },
+    {
+     "p": "Para usar sus runas, el vitkir debe inventar primero una runa escrita. Esta es una fórmula que el vitki desarrolla con anticipación y sigue para producir un efecto mágico, muy similar a los hechizos formulaicos de los Magos Herméticos. Los vitkir suelen conocer muchas runas escritas, ya que no pueden realizar su magia de forma espontánea. Hay tres métodos diferentes que pueden utilizar para cada una de sus runas escritas, cada una de las cuales incluye el nombre del vitki, y también una descripción del efecto, el objetivo del efecto, o ambos."
+    },
+    {
+     "c": "Método I: \"Yo, [nombre], [efecto].\""
+    },
+    {
+     "p": "El vitki describe un efecto que o bien se dirige a sí mismo, o bien se dirige al objeto sobre el que dibuja las runas. Si este objeto es usado o llevado por un objetivo cuando el hechizo es lanzado, se considera parte de ese objetivo y por lo tanto afecta a ese objetivo, pero sólo mientras se estén tocando - si el objeto con las runas es retirado, el hechizo termina. Esta fórmula sólo requiere una única runa, ya que el objetivo está implícito, y la descripción está escrita en primera persona. Por ejemplo, un vitki podría escribir en su bastón: \"Yo, Eirik, grabo en este bastón las runas para mi salud\"."
+    },
+    {
+     "c": "Método II: \"[Nombre] [efecto] [objetivo]\"."
+    },
+    {
+     "p": "Este método se utiliza para afectar algo que no sea el vitki o el objeto en el que están inscritas las runas. El vitki describe un efecto y un objetivo: o bien un objetivo con el que tiene una Conexión Arcana, o bien un objetivo dentro de unos diez pasos del objeto en el que están grabadas las runas. La fórmula está escrita en tercera persona, y típicamente usa dos runas: una para describir el efecto y otra para describir el objetivo. Por ejemplo, un vitki puede envolver uno de los cabellos de su esposa alrededor de un palo y escribir: \"Eirik graba en este palo las runas de la salud de su buena esposa\". El vitki siempre usa la más baja de sus Puntuaciones en estas runas, aunque no es raro tener un hechizo que use este método y una sola runa, cuando la runa se aplica tanto al efecto como al objetivo."
+    },
+    {
+     "c": "Método III: \"[Nombre], [objetivo]\"."
+    },
+    {
+     "p": "Este hechizo de runa no tiene ningún efecto, excepto el de crear una Conexión Arcana sustituta con el objetivo del vitki (y si el objetivo tiene Resistencia Mágica, el nivel del hechizo debe superarla). Esta conexión podrá ser utilizada posteriormente para afectar al objeto sobre el que se graben las runas a distancia, utilizando el Método II. Por ejemplo, \"Eirik graba las runas en este árbol\". El objetivo debe estar a unos diez pasos de las runas cuando el hechizo termine, o si no el lanzador debe tener otra Conexión Arcana con el objetivo mientras lanza."
+    },
+    {
+     "p": "Todos estos métodos utilizan el mismo total: la puntuación más baja del personaje en las runas asociadas, más su Inteligencia, la Magia Rúnica y el modificador del aura. Por comodidad, a esto se le llama el Total de Laboratorio de los vitki, al igual que los magos herméticos, aunque, a diferencia de los magos, los vitkir no necesitan un laboratorio especializado para inventar una escritura."
+    },
+    {
+     "p": "Total de Laboratorio Vitkar: Runa"
+    },
+    {
+     "f": "(más baja) + Inteligencia + Magia Rúnica + Modificador de Aura"
+    },
+    {
+     "p": "La invención de una nueva runa escrita lleva al vitki a una estación de trabajo. Al final de la estación, el vitki gana un número de niveles de hechizos igual a su Total de Laboratorio, que puede gastar en cualquier número de runas escritas que utilicen las runas asociadas. Por ejemplo, si el Total de Laboratorio de un vitki para un conjunto particular de runas es 20, puede aprender una sola runa escrita de nivel 20 para esas runas, o dos runas escritas de nivel 10. No es esencial que las runas se usen de la misma manera en cada escritura, o incluso que todas las runas se usen en cada escritura. Si el vitki es interrumpido durante la estación, hay que tratar esto como si estuviera distraído del estudio, es decir, un vitki que dedica sólo un mes a una runa escrita en lugar de toda la estación recibe sólo un tercio de su Total de Laboratorio."
+    },
+    {
+     "p": "Un vitki también puede aprender runas escritas de un maestro. El vitki recibe un número de niveles de hechizos igual al Total de Laboratorio del maestro para la runa escrita de más alto nivel que se enseña. Estos niveles pueden ser gastados para aprender cualesquiera runas escritas que el maestro conozca, aunque ninguna runa escrita aprendida de esta manera puede tener un nivel más alto que el Total de Laboratorio del estudiante para esas runas."
+    },
+    {
+     "h": "Lanzamiento de hechizos rúnicos"
+    },
+    {
+     "p": "Un vitki puede lanzar cualquier hechizo rúnico para el que conozca una runa escrita. Debe grabar el texto del hechizo rúnico en el objetivo, lo que usualmente lleva unos dos minutos pero puede tardar hasta una hora dependiendo del material y la durabilidad de lo grabado. Hay que tener en cuenta que la durabilidad determina la duración del efecto; las grabaciones apresuradas rara vez duran más de unas pocas horas como máximo."
+    },
+    {
+     "p": "Entonces, se aplica la siguiente fórmula:"
+    },
+    {
+     "p": "Total de Lanzamiento: dado de estrés + Vitalidad + Runa (más baja) + Modificador de Aura"
+    },
+    {
+     "p": "Si el Total de Lanzamiento es al menos igual al nivel de la runa escrita, el hechizo se lanza y el vitki no sufre de Fatiga. Si el Total de Lanzamiento falla por 10 niveles o menos, se lanza pero el vitki pierde un nivel de Fatiga. Si es menor, el vitki pierde un nivel de Fatiga y el hechizo no se lanza. Si el objetivo tiene Resistencia mágica, resta el nivel del hechizo rúnico del Total de lanzamiento y añade la bonificación de Penetración del personaje para determinar el Total de penetración (la misma fórmula que se usa con la magia Hermética)."
+    },
+    {
+     "p": "Hay diversas variaciones de las runas que el vitki puede usar al grabarlas. Cada una modifica el Total de Lanzamiento del vitki. Por ejemplo, el vitki puede elegir no grabar su nombre en la runa escrita, lo que le da una penalización de -5. O, puede simplemente grabar runas individuales para el efecto y el objetivo, en lugar de describirlas completamente en la inscripción, para una penalización de -10. Estas opciones también aceleran el tiempo de lanzamiento, haciendo posible lanzar un hechizo rúnico en un solo asalto."
+    },
+    {
+     "p": "El vitki puede ocultar o encriptar las runas de alguna manera, combinando las tallas de varias runas en un diseño que requiere conocimiento de Manofactura: Runas y una tirada enfrentada de Inteligencia + Magia rúnica para descifrarlas, que da una penalización de -2 al Total de Lanzamiento por ocultar su nombre y una penalización de -5 por ocultar la descripción. Alternativamente, si el vitki se pasa el doble de tiempo lanzando las runas y el jugador hace una tirada de Destreza + Manofactura: runas de 6 o más en un dado simple, puede ocultar las runas de la forma que desee sin penalización. El resultado de la tirada se utiliza para la tirada enfrentada de Inteligencia + Magia rúnica si otro vitki intenta descifrar el significado de sus runas."
+    },
+    {
+     "p": "Si el vitki hace un esfuerzo extra en las runas - por ejemplo coloreándolas, trabajándolas en un patrón intrincado, o deletreando el alfabeto completo de las runas al principio de la escritura - esto le da un bono +1 al Total de Lanzamiento. Esto también aumenta el tiempo de lanzamiento, que suele ser el doble de largo. Por ejemplo, una escritura que tarda una hora en grabarse en una roca tardaría dos horas con un esfuerzo extra. Si se enfatizan las runas que contienen la magia del efecto o del objetivo, repitiéndolas tres veces o coloreándolas o dibujándolas más grandes que las otras runas, el vitki recibe otro bono +1. Esto se puede hacer sin necesidad de tiempo extra, aunque hace imposible ocultar u oscurecer el propósito del hechizo."
+    },
+    {
+     "p": "La vis, lo que los vitki llaman makt (MACK-t, \"poder\"), también puede ser incorporada en un hechizo rúnico. El simple hecho de usar vis mientras se lanza el hechizo aumenta el Total de Lanzamiento del efecto en 2 por peón, de la misma manera que la vis afecta a la magia Hermética. La Técnica o Forma de la vis debe ser apropiada al efecto u objetivo, y el vitki sólo puede usar tantos peones de ese tipo de vis como su puntuación en la runa utilizada en la escritura. Al igual que en la magia hermética, cada peón de vis añade un dado de pifia si el jugador obtiene un 0 en la tirada de lanzamiento."
+    }
+   ]
+  },
+  {
+   "id": "f-runas-a",
+   "n": "Runas: de Ansuz a Isa",
+   "pags": "142-147",
+   "pdf": 142,
+   "bloques": [
+    {
+     "h": "Las Runas"
+    },
+    {
+     "p": "Las Habilidades asociadas a las 24 runas de los vitkir son Habilidades Aceleradas, pero los vitkir siempre se refieren a ellas como \"runas\"."
+    },
+    {
+     "p": "A continuación se describen los efectos asociados a cada una de las runas. La mayoría de estos efectos dan al objetivo un bono o una penalización a las tiradas asociadas a circunstancias particulares; la magnitud del bono o de la penalización se determina por el nivel de efecto, mientras que su aplicabilidad se determina por las cualidades de la runa. El Director de Juego determina si una runa en particular es apropiada para una tirada en particular. Estos bonos o penalizaciones nunca afectan el lanzamiento de otros hechizos rúnicos, y no se acumulan - sólo el bono más grande aplicable se aplica a una tirada dada. (Estos efectos son la versión de la tradición de las defensas mágicas inherentes basadas en sus poderes, y se puede esperar que cada vitki conozca al menos una runa escrita con este tipo de efecto)."
+    },
+    {
+     "p": "Las runas pueden a veces reproducir otros efectos mágicos apropiados a la descripción de una runa, usando las Guías de hechizos herméticos como base. Cuando se calcula el nivel del efecto, una buena regla general es agregar cuatro magnitudes al nivel base del efecto para representar la duración extendida y los parámetros inusuales de alcance y objetivo de la Magia rúnica. Así, un efecto Hermético con un nivel base de 15 sería el nivel 35 cuando se lanza con las runas. Sin embargo, debido a que los hechizos rúnicos son tan diferentes de los hechizos herméticos, algunos efectos - especialmente aquellos que requieren un ritual para ser lanzados - pueden necesitar ser diseñados con niveles aún más altos, y algunos de ellos (a discreción del Director de Juego) no serán posibles con la magia vitkar en absoluto."
+    },
+    {
+     "p": "Las runas se organizan a menudo en tres grupos de ocho letras, llamados aetts (\"OCHO\"), y se escriben normalmente en tres líneas, un aett por fila (ver inserto). Todo el alfabeto de las runas suele llamarse Futhark (\"FOOthark\"), debido a las primeras seis letras: F, U, TH, A, R y K. Para facilitar el uso de este capítulo, sin embargo, las runas se presentan a continuación en orden alfabético, de la A (Ansuz) a la Z (Algiz), y probablemente sea más fácil anotarlas de esta manera en la hoja de personaje también."
+    },
+    {
+     "h": "A, Ansuz, “Boca”"
+    },
+    {
+     "p": "(Pronunciado “AN-sooz”)"
+    },
+    {
+     "p": "Esta runa tiene muchos significados, incluyendo \"boca\" como en fuente del habla y también el comienzo de un río. Se originó como \"dios\", ya que se asocia con los dioses nórdicos que se llaman los Aesir (\"AYS-eyr\"), y simboliza particularmente a Odín, el padre de los dioses, que fue el primero en descubrir el poder de las runas."
+    },
+    {
+     "p": "Cuando se usa para describir un objetivo, Ansuz se refiere más comúnmente a imágenes, específicamente a sonidos. Para los propósitos de Penetración, esta aplicación es un efecto Imaginem. Ansuz también puede afectar la mente a través del habla, un aspecto de Mentem, y en raras circunstancias puede apuntar a la boca humana directamente como un efecto Corpus. También se asocia ocasionalmente con Vim, para dirigirse a los seres sobrenaturales inteligentes que tienen el poder del habla."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Ansuz Yo, (el maestro rúnico), hablo con la voz de Odín."
+    },
+    {
+     "p": "Ansuz General, Método I El vitki recibe una bonificación a todas las tiradas de Habilidad asociadas a un buen discurso y comunicación igual a la magnitud de este efecto. Por ejemplo, un efecto de Nivel 20 le daría un bonus de +4. Esto dura mientras la runa permanezca intacta, aunque no es acumulativo con otras bendiciones; si dos de estos bonos se aplican a una acción dada, el vitki sólo recibe el bono de mayor valor."
+    },
+    {
+     "c": "Yo, (el maestro rúnico), doy comprensión de las voces huecas."
+    },
+    {
+     "p": "Ansuz General, Método I Mientras duren las runas, el objetivo puede oír las palabras pronunciadas por los espíritus y los seres incorpóreos y puede diferenciar entre los ruidos ilusorios y los ruidos reales como si tuviera una puntuación de la magnitud de este efecto en Clarividencia. Las runas son usualmente dibujadas sobre un amuleto hecho de madera o piedra y colocado sobre la piel de la persona, y por lo tanto típicamente duran poco tiempo."
+    },
+    {
+     "caja": "Las Futhark viejas",
+     "p": [
+      "Los tres aetts Futhark viejas llevan el nombre de tres dioses, cada uno asociado con la primera letra de ese aett. Freya era una diosa nórdica del amor y el matrimonio, Heimdall era el dios encargado de cuidar el puente del arco iris que llevaba de la tierra a Asgard, y Tyr era el dios de la justicia y la batalla.",
+      "El Aett de Freya Letra Runa Nombre Significado Efectos",
+      "F f Fehu \"Riqueza\" riqueza, animales domésticos U u Uruz “Uro” resistencia, lo salvaje Th x Thurisaz \"Ogro\" malicia, cambio de forma A a Ansuz \"Boca\" comunicación, Enseñar R r Raido \"Montar\" viaje, conocimiento K k Kauno \"Dolor\" fuego, llagas G g Gebo \"Regalo\" deuda, sacrificio W w Wunjo \"Alegría\" emoción, intoxicación",
+      "El Aett de Heimdall",
+      "Letra Runa Nombre Significado Efectos",
+      "H h Hagalaz “granizo” tiempo, enfermedad N n Naudiz \" Necesidad\" problemas, dificultades I i Isa \"Hielo\" frío, inmovilización J j Jera \"Anual\" cosecha, recompensa Y y Ihwaz \"Tejo\" paciencia, los muertos P p Perth \"Copa\" oportunidad, secretos Z z Algiz \"Alce\" protección, caza S s Sowilo \"Solar\" triunfo, virtud",
+      "El Aett de Tyr",
+      "Letra Runa Nombre Significado Efectos T t Tiwaz \"Tyr\" justicia, batalla B b Berkanan \"Abedul\" salud, juventud E e Ehwaz \"Caballo\" velocidad, relaciones M m Mannaz \"Hombre\" cooperación, deber L l Laguz \"Agua\" océano, barcos Ng q Ingwaz \"Señor\" familia, seguridad D d Dagaz \"Día\" tiempo, crecimiento O o Othila \"Herencia\" tierras, posesiones"
+     ]
+    },
+    {
+     "caja": "Variaciones de lanzamiento rúnico",
+     "p": [
+      "Variación Modificador",
+      "Nombre oculto -2 Sin nombre -5 Descripción oculta -5 Sin descripción -10 Esfuerzo extra +1 Énfasis +1 Vis (Makt) +2/peon* * según sea apropiado al efecto"
+     ]
+    },
+    {
+     "h": "B, Berkanan, \"Abedul\""
+    },
+    {
+     "c": "(Pronunciado \"BAIR-kan-AHN\", con una \"w\" suave después de la \"B\")"
+    },
+    {
+     "p": "El abedul es un árbol de fertilidad; sus ramas están desnudas y no producen flores ni semillas, pero brotan muchos tallos y hojas. En la leyenda nórdica, Odín marcó las runas en nueve ramitas de abedul y luego golpeó a una víbora con ellas, de modo que la mató y fue dividida en nueve partes."
+    },
+    {
+     "p": "La runa de Berkanan se asocia con sanar, y también con la juventud. Cuando se usa como objetivo es usualmente Herbam, aunque también puede afectar a los niños (Corpus), y a los animales jóvenes (Animal)."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Berkanan"
+    },
+    {
+     "c": "(El maestro rúnico) maldice la herida con la sangre que derramó."
+    },
+    {
+     "p": "Berkanan (Mannaz) General, Método II El hechizo se lanza sobre una lanza que ha golpeado y herido a alguien, grabando las runas para sellarlas en la sangre como una Conexión Arcana. El objetivo del hechizo - la persona cuya sangre está en la lanza - recibe tres veces la magnitud del hechizo como penalización a todas sus tiradas de recuperación, mientras dure la runa."
+    },
+    {
+     "c": "Yo, (el maestro rúnico), grabo las runas para cerrar la carne."
+    },
+    {
+     "p": "Berkanan 20, Método I Este hechizo se suele grabar en un amuleto y se coloca dentro de una pieza de la ropa del objetivo. El objetivo cura una herida leve, y mientras las runas duren al menos una semana (el período de recuperación de una herida leve) el efecto es permanente. Si el amuleto es retirado o dañado durante este tiempo, antes de que la herida hubiera sanado naturalmente, el personaje debe hacer una tirada de recuperación inmediata para esa herida (ArM5, página 264). Si esto equivale o excede el Factor de Dificultad de Mejoría, entonces la herida permanece curada. Si la tirada es igual o superior al Factor de Dificultad de Estabilidad, entonces la herida leve se vuelve a abrir. Si esta tirada es menor que el Factor de Dificultad e Estabilidad, entonces la herida empeora, convirtiéndose en una herida media."
+    },
+    {
+     "caja": "Guías de Ansuz",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud del efecto a todas las tiradas de Habilidad asociadas a Comunicación.",
+      "General: El objetivo gana el poder de reconocer ilusiones audibles de menor o igual nivel a este efecto, reconociéndolas de oído de manera muy similar a como las percibe visualmente quien tiene Clarividencia.",
+      "Nivel 10: Le da al objetivo la habilidad de hablar. Si el objetivo no es inteligente, sólo puede repetir lo que se especifica en el efecto.",
+      "Nivel 20: El objetivo obtiene el poder de reconocer la Forma asociada con el Poder de cualquier criatura a unos diez pasos. Esto le dice al vitki qué runas pueden ser usadas para apuntarle.",
+      "Nivel 25: El objetivo obtiene la habilidad de entender intuitivamente los pensamientos superficiales de otros dentro de un área de diez pasos, haciendo posible dar sentido a los idiomas extranjeros.",
+      "Nivel 30: Aumenta o disminuye la comunicación del objetivo en un punto, hasta no más que la puntuación media de un ser de ese tipo. Cada magnitud adicional aumenta el número de puntos o el límite superior, pero nunca más de 5 por encima o por debajo de la puntuación media."
+     ]
+    },
+    {
+     "caja": "Guías de Berkanan",
+     "p": [
+      "General: El objetivo recibe un bonus o una penalización a las tiradas de recuperación igual a (la magnitud del efecto x 3). Esto incluye las lesiones físicas, pero no las enfermedades o los venenos.",
+      "General: El objetivo recibe una bonificación o penalización a todas las tiradas de Habilidad realizadas mientras esté herido.",
+      "Nivel 15: El objetivo no podrá fecundar ni quedar embarazada mientras dure el efecto. Asegura que el objetivo sea potente o fértil durante el tiempo que dure el efecto.",
+      "Nivel 20: Cura una de las heridas del objetivo o su equivalente, o reduce una de las heridas del objetivo en un nivel de gravedad (cambiando una herida grave por una herida media, por ejemplo).",
+      "Nivel 20: Evita que todas las heridas del objetivo sanen de forma natural durante el tiempo que dure el efecto.",
+      "Nivel 25: Cura una herida media del objetivo o reduce una herida en dos niveles de gravedad.",
+      "Nivel 25: Evita que toda las heridas leves o medias de un objetivo sanen de forma natural durante el tiempo que dure el efecto.",
+      "Nivel 30: Cura una herida grave de un objetivo o reduce una de las heridas de un objetivo en tres niveles de gravedad.",
+      "Nivel 30: Evita que todas las heridas leves, medias o graves de un objetivo sanen de forma natural mientras dure el efecto.",
+      "Nivel 35: Cura una herida incapacitante de un objetivo.",
+      "Nivel 35: Evita que las heridas de un objetivo sanen de forma natural mientras dure el hechizo.",
+      "Nivel 40: Cura todas las heridas del objetivo."
+     ]
+    },
+    {
+     "h": "D, Dagaz, \"Día\""
+    },
+    {
+     "p": "(Pronunciado \"DHAH-ghahz\", con la \"D\" seguida de una \"th\" suave y con voz como en \"la\", y la \"gh\" se pronuncia en la parte posterior de la garganta)"
+    },
+    {
+     "p": "Dagaz significa \"día\", como el tiempo que tarda el sol en viajar de un horizonte a otro. Por lo tanto, la runa está asociada con el concepto de tiempo. También representa el sol, la luz y la vida durante los largos y fríos inviernos. Las cosas crecen con el tiempo, por lo que Dagaz también se asocia con el crecimiento de los animales, las plantas y las personas."
+    },
+    {
+     "p": "Como objetivo, Dagaz se consideraría parte de Imaginem o Ignem, afectando específicamente a la luz del día y a las imágenes en movimiento asociadas con el paso del tiempo, pero rara vez se utiliza de esta manera."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Dagaz Yo, (el maestro rúnico), grabo las runas de los gigantes."
+    },
+    {
+     "p": "Dagaz 20, Método I El vitki se hace crecer a sí mismo con el sol, de modo que por la mañana y por la tarde tiene un Tamaño +1 (esencialmente ganando la Virtud Grande), y al mediodía tiene un Tamaño +2. Sin embargo, durante el tiempo que dure el efecto, siempre volverá a su tamaño normal al atardecer, y permanecerá así hasta que el sol vuelva a salir. Durante algunos meses del año en el extremo norte, el sol nunca se pone, y en ese caso el vitki puede permanecer como un gigante durante toda una estación."
+    },
+    {
+     "c": "(El maestro rúnico) maldice con años a los profanadores de la tumba."
+    },
+    {
+     "p": "Dagaz (Mannaz) 30, Método II Estas runas aseguran que cualquier persona que perturbe el suelo o la piedra de sellado de una tumba o sepultura envejezca inmediatamente cinco años y deba hacer una tirada de envejecimiento. Normalmente se escribe en una tablilla que se entierra con el cadáver, para que no pueda ser vista por los posibles profanadores. Un ladrón de tumbas sólo puede ser afectado por esta maldición una vez por cada lanzamiento, aunque puede ser lanzado varias veces sobre la misma piedra."
+    },
+    {
+     "caja": "Guías de Dagaz",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto a las tiradas de Habilidad que impliquen una actividad regular de un día de duración.",
+      "General: El objetivo recibe una bonificación o penalización a Tiradas de Envejecimiento igual a la magnitud del efecto, siempre y cuando la runa dure todo el año.",
+      "Nivel 20: Hace que un objetivo crezca el doble de su tamaño normal con el paso del sol.",
+      "Nivel 20: Hace que un objetivo se reduzca a la mitad de su tamaño normal con el paso del sol.",
+      "Nivel 30: Hace que un objetivo crezca hasta alcanzar su plena madurez en un solo día.",
+      "Nivel 30: Hace que el objetivo envejezca cinco años, siempre que el objetivo ya haya alcanzado la madurez."
+     ]
+    },
+    {
+     "caja": "Guías de Ehwaz",
+     "p": [
+      "General: El objetivo recibe un bono o penalización igual a la magnitud del efecto en todas las tiradas realizadas mientras esté montado, incluyendo las tiradas de Iniciativa, Ataque y Defensa.",
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud del efecto en las tiradas de Habilidad que involucren Rapidez (sin incluir Iniciativa o Defensa).",
+      "General: El objetivo recibe un bono o penalización igual a la magnitud del efecto a todas las tiradas que impliquen confianza y lealtad entre dos individuos, creando un vínculo similar al del caballo y el jinete. Esto es similar a los efectos de la Virtud Amigo verdadero.",
+      "Nivel 20: Doma al objetivo, haciéndolo más leal y sensible a las necesidades del vitki.",
+      "Level 30: Invoca una montura, que obedece las instrucciones del vitki y lo acepta como jinete.",
+      "Nivel 30: Aumenta o disminuye la Rapidez del objetivo en un punto, hasta no más que la puntuación media de un ser de este tipo. Cada magnitud adicional aumenta el número de puntos o el límite superior, pero nunca más de 5 por encima o por debajo de la puntuación media."
+     ]
+    },
+    {
+     "h": "E, Ehwaz, “Cavallo”"
+    },
+    {
+     "p": "(Pronunciado \"AY-vahz\", con la primera sílaba hablada que rima con \"heno\")"
+    },
+    {
+     "p": "Esta runa representa al caballo, una bestia que se destaca por su vitalidad, velocidad y fuerza. Representa una movilidad superior en el combate, así como la estrecha relación entre el caballo y el jinete. Cuando se usa como objetivo, se asocia con el animal, específicamente cuando se trata de caballos u otros animales usados en la batalla."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Ehwaz"
+    },
+    {
+     "p": "(El maestro rúnico) habla de la amistad entre los hombres."
+    },
+    {
+     "p": "Ehwaz (Ansuz) General, Método II Todos los que escuchan las palabras del objetivo sienten confianza y buena voluntad hacia él, mientras las runas perduren. Hay que tener en cuenta que si alguien en esta audiencia tiene Resistencia Mágica, el hechizo aún debe Penetrar y se trata como un efecto Imaginem o Mentem, el que sea más alto. En la antigüedad, los vitkir inscribían estas runas en un bastón llevado por uno de sus seguidores antes de enviarles a negociar con las tribus rivales, para asegurarse de que lo recibirían como amigo. Los efectos de este hechizo son amortiguados en gran medida por los efectos del Don, aunque algunos vitkir creen que mejora un poco las cosas."
+    },
+    {
+     "c": "(El maestro rúnico) domestica al semental salvaje."
+    },
+    {
+     "p": "Ehwaz 20, Método II El vitki toma tres pelos de la cola del caballo y los graba en las runas. Mientras duren las runas, el caballo estará bien dispuesto hacia el vitki y le responderá como si hubieran sido jinete y montura durante años."
+    },
+    {
+     "h": "F, Fehu, “Riqueza”"
+    },
+    {
+     "p": "(Pronunciado “FAY-hoo”)"
+    },
+    {
+     "p": "Fehu es la runa de la riqueza, representada por la buena fortuna y la prosperidad. En contraste con Othila, que se asocia con cosas como la tierra y las reliquias, Fehu es típicamente considerada como una riqueza común - cosas como el ganado y otros animales, centavos de plata o excedentes de granos - pero no herramientas, ropa o armas. En los poemas rúnicos noruegos e islandeses, la riqueza es vista más cínicamente como una \"fuente de discordia entre parientes\", tal vez en referencia a la naturaleza brutal de las incursiones vikingas."
+    },
+    {
+     "p": "Cuando se usa como objetivo, Fehu se asocia normalmente con Animal o Terram, dependiendo del tipo de riqueza afectada por la runa. Puede ser usada para afectar a los animales en general, pero sólo a aquellos que son domesticados y por lo tanto considerados como propiedad."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Fehu Yo, (el maestro rúnico), pido la bendición de Freya."
+    },
+    {
+     "p": "Fehu General, Método I Durante el tiempo que la runa dure, recibes un bono igual a la magnitud del efecto en todas las tiradas que impliquen directamente la búsqueda de riqueza por parte del vitki. Esto puede incluir tiradas asociadas a negocios, como Regatear o Don de Gentes, o tiradas de Atención cuando se busca un tesoro. Freya también tiene asociaciones con la fertilidad, y los niños pueden ser considerados como una forma de riqueza. Por lo tanto, este bono también podría impulsar tiradas de Vitalidad asociadas a una madre que da a luz."
+    },
+    {
+     "c": "(El maestro rúnico) invoca a un buey corpulento."
+    },
+    {
+     "p": "Fehu 35, Método II Estas runas invocan a un buey adulto hasta el vitki, aunque el vitki debe tener un cuerno, pelo, hueso u otra cosa que pertenezca a un buey, que se integra en las runas y se convierte en una Conexión Arcana con el buey que se convoca. El hechizo hace que el buey aparezca cerca, transportado de donde estaba antes. Si el buey está muerto, el hechizo también lo devuelve a la vida, aunque no tiene memoria de ninguna de sus encarnaciones anteriores (esto no funciona con ningún buey que haya tenido una puntuación de Inteligencia o Poder)."
+    },
+    {
+     "p": "El buey es extrañamente dócil, como si hubiera sido criado por el propio vitki, aunque pierde esta cualidad si las runas son destruidas."
+    },
+    {
+     "p": "Hay que tener en cuenta que el buey no desaparece o muere cuando el hechizo termina, y que el hechizo siempre invoca al mismo buey si se utiliza la misma Conexión Arcana."
+    },
+    {
+     "caja": "Guías de Fehu",
+     "p": [
+      "General: El objetivo recibe un bono o penalización igual a la magnitud de este efecto a las tiradas de Habilidad que apoyan al objetivo ganando riqueza: trabajando, apostando, invirtiendo o buscando tesoros.",
+      "Nivel 20: El objetivo gana la habilidad de detectar metales preciosos que se encuentre a unos diez pasos.",
+      "Nivel 25: El objetivo obtiene la habilidad de detectar animales domésticos en un radio de diez pasos.",
+      "Level 35: Invoca riqueza, normalmente en forma de metal precioso o un animal domesticado."
+     ]
+    },
+    {
+     "caja": "Guías de Gebo",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto en todas las tiradas de Habilidad para influir en otros, incluyendo la creación de nuevas relaciones, el cortejo, el encanto de los demás y la negociación.",
+      "Nivel 30: Da al objetivo un sentimiento de deferencia y obligación hacia el vitki.",
+      "Nivel 35: Obliga al objetivo a obedecer una orden simple.",
+      "Nivel 40: Obliga al objetivo a obedecer una orden compleja.",
+      "Nivel 50: Domina completamente la mente y las emociones del objetivo."
+     ]
+    },
+    {
+     "h": "G, Gebo, \"Regalo\""
+    },
+    {
+     "p": "(Pronunciado \"GHAY-boh\", la GH se suena como la \"ch\" en \"loch\", pero más suave)"
+    },
+    {
+     "p": "Aceptar un regalo coloca al receptor bajo ciertas obligaciones en la sociedad nórdica, lo que generalmente implica la necesidad de devolver el favor con otro regalo de valor similar, de modo que ninguna de las partes esté en deuda con la otra. Por lo tanto, aunque esta runa representa la caridad y la generosidad sin límites, también representa un arreglo o promesa que obliga al receptor."
+    },
+    {
+     "p": "Gebo no está asociada con ninguna forma en particular, sino con cualquier objeto físico dado como regalo. También puede ser usada para dirigirse a alguien que esté en deuda con el vitkir, a través de ese sentido de obligación creado por la generosidad del vitkir. En este caso, podría considerarse un efecto Mentem."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Gebo Yo, (el maestro rúnico), soy tres veces bendecido."
+    },
+    {
+     "p": "Gebo 15, Método I El vitki recibe un bono +3 a sus tiradas cuando se encuentra e influye sobre otros. Este es el nivel más común para este efecto, ya que compensa algunos de los efectos sociales negativos del Don. Un vitki siempre se enfrenta al disgusto y hostilidad inicial de los extraños, pero con este impulso mágico al menos no se ve más obstaculizado en sus intentos de convencer a los demás de que tiene buenas intenciones. A menudo es lanzado sin descripción, simplemente inscribiendo la runa de Gebo tres veces para tener suerte. Esto confiere una penalización de -14 al Total de Lanzamiento del vitki, pero es muy sutil y fácil de hacer para un vitkir con un buen conocimiento de Gebo sobre una piedra o un palo antes de que se produzca un evento importante."
+    },
+    {
+     "c": "(El maestro rúnico) da el regalo de la obligación."
+    },
+    {
+     "p": "Gebo 30, Método II El vitki inscribe las runas en una joya que se regala a otro. Mientras la lleva puesta, el objetivo se ve obligado a hacer lo que el vitki dice, generalmente aplazando su juicio en todas las cosas que no son obviamente peligrosas o en contra de sus propios intereses."
+    },
+    {
+     "caja": "Guías de Hagalaz",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto en el Daño.",
+      "General: Produce granizo u otros fenómenos peligrosos para golpear a un objetivo, infligiendo un Daño igual a un dado de estrés + (el Nivel del efecto - 15).",
+      "Nivel 15: Invoca fenómenos meteorológicos severos, como tormentas eléctricas o granizadas.",
+      "Nivel 20: Provoca que los fenómenos meteorológicos se vuelvan más o menos severos.",
+      "Nivel 25: Invoca un fenómeno meteorológico muy severo; por ejemplo, un tornado o una ventisca."
+     ]
+    },
+    {
+     "caja": "Guías de Isa",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto a las tiradas de Habilidad que impliquen hielo o frío: exposición, viaje en invierno o deslizamiento.",
+      "General: Enfria un objetivo, haciendo Daño igual a (el nivel del efecto - 20) y potencialmente congelándolo.",
+      "Nivel 10: Hace que el agua se congele. Si se lanza sobre un blanco, esto hace que se enfríe al tacto; los seres vivos pierden un nivel de Fatiga. Causa que el hielo se derrita.",
+      "Nivel 15: Provoca que el objetivo se sienta deprimido y apático durante el tiempo de duración, anulando otras emociones fuertes.",
+      "Nivel 20: Mantiene a un objetivo totalmente inmóvil.",
+      "Nivel 25: Provoca que la superficie de un objetivo se cubra completamente de hielo."
+     ]
+    },
+    {
+     "h": "H, Hagalaz, “Granizo”"
+    },
+    {
+     "p": "(Pronunciado “HAH-ghah-lahz”)"
+    },
+    {
+     "p": "Hagalaz representa el lado más cruel de la naturaleza, desde las tormentas repentinas hasta las enfermedades debilitantes. Significa granizo, tanto en términos de clima como de proyectiles. Se asocia con gran destrucción y daño, y siempre trae dolor y sufrimiento a su objetivo. En los poemas rúnicos se le llama \"el más blanco de los granos, arremolinado desde la bóveda de los cielos y sacudido por el viento antes de convertirse finalmente en agua\". Es una fuerza poderosa que es difícil de controlar."
+    },
+    {
+     "p": "Cuando se usa como objetivo, Hagalaz es casi siempre parte de Auram o de aspectos específicos de Aquam (frío, lluvia y granizo). También puede afectar a otros tipos de armas de proyectiles, incluyendo Terram (piedras) y Herbam (flechas)."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Hagalaz Yo, (el maestro rúnico), dedico el granizo destructor de cascos."
+    },
+    {
+     "p": "Hagalaz General, Método I Esta runa da al arma en la que está inscrita una bonificación a su Daño igual a la magnitud del efecto. Se dice que el gran martillo de Thor, Mjollnir, que lanzaba a sus enemigos con una mano, llevaba esta runa de forma prominente en la cruceta."
+    },
+    {
+     "c": "(El maestro rúnico) invoco el rayo y el trueno de Thor."
+    },
+    {
+     "p": "Hagalaz 15, Método II Después de hacer esta inscripción, una terrible tormenta eléctrica se reúne en el área que rodea las runas, alcanzando su pico en cualquier momento de una hora a un día dependiendo de la época del año y el número de nubes en el cielo. La tormenta se desata entonces hasta que termina de llover, y después de esto el vitki no tiene más control sobre ella."
+    },
+    {
+     "h": "Yo, Isa, \"Hielo\""
+    },
+    {
+     "p": "(Pronunciado \"EE-sah\")"
+    },
+    {
+     "p": "Isa significa hielo, y simboliza los peligros ocultos que el hielo representa, como resbalar o romperse. Encarna la frialdad, y también las emociones frías. Como objetivo, Isa se asocia con el hielo literal (Aquam), o Ignem cuando afecta la temperatura, o Mentem cuando afecta los sentimientos fríos e implacables de una persona."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Isa (El maestro rúnico) ata a las bestias en su lugar."
+    },
+    {
+     "p": "Isa (Fehu) 20, Método II Este hechizo mantiene a una manada de animales domesticados completamente inmóvil mientras estén a menos de diez pasos de las runas, e impide que se alejen de nuevo."
+    },
+    {
+     "c": "(El maestro rúnico) talla el hielo del norte."
+    },
+    {
+     "p": "Isa 25, Método II Este hechizo crea una resbaladiza capa de hielo situada en el suelo que rodea las runas, que tiene aproximadamente diez pasos de ancho, y que cubre todas las cosas dentro de esa área con una fina capa de escarcha. Este hielo es natural, y se descongelará y derretirá naturalmente con el tiempo, o muy rápidamente en temperaturas más cálidas."
+    }
+   ]
+  },
+  {
+   "id": "f-runas-b",
+   "n": "Runas: de Jera a Sowilo",
+   "pags": "147-152",
+   "pdf": 147,
+   "bloques": [
+    {
+     "h": "J, Jera, \"Anual\""
+    },
+    {
+     "c": "(Pronunciado \"YEH-rah\")"
+    },
+    {
+     "p": "Jera significa la cosecha, y aunque esto implica el otoño, también puede significar la abundancia de la naturaleza durante todo el año. La cosecha es también el resultado final de un duro trabajo durante todo un año, por lo que la runa también tiene connotaciones de prosperidad y abundancia. Como objetivo, Jera casi siempre se asocia con la Forma de Herbam, aunque también puede influir en una cosecha de animales, y puede dirigirse a la salud y el bienestar general de las personas a través de Corpus."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Jera Yo, (el maestro rúnico) bendigo el trabajo."
+    },
+    {
+     "p": "Jera General, Método I El Vitki típicamente graba esta runa en el suelo de su casa. Después de un año, esto le da una bonificación igual a la magnitud del efecto en todas las actividades que ha realizado allí durante el año. Por ejemplo, si pasa el siguiente año estudiando, dedicándose a la misma materia en las cuatro estaciones, al final del mismo recibirá puntos de experiencia adicionales iguales a la magnitud de este efecto. Asimismo, si pasa el tiempo trabajando diligentemente en el campo, recibirá una bonificación a la tirada que determina la calidad de su cosecha. Al tratarse de un efecto continuo, también recibirá un Punto de Informidad, y uno adicional por cada estación si el efecto es poderoso."
+    },
+    {
+     "c": "Yo (el maestro rúnico) bendigo los campos."
+    },
+    {
+     "p": "Jera 5, Método I Estas runas se graban en una piedra que se entierra en un campo en el que se han sembrado granos u otras semillas en crecimiento. Mientras las runas no sean perturbadas, la tierra producirá una cosecha saludable y robusta que es inusualmente resistente a las enfermedades, la sequía y los insectos."
+    },
+    {
+     "caja": "Guías de Jera",
+     "p": [
+      "General: El objetivo recibe un bono o una penalización igual a la magnitud de este efecto a las actividades anuales, siempre y cuando la runa dure todo el año, ganando el bono obtenido al final del año. Por ejemplo: cosecha, estudio, enseñar, trabajo de Manofactura (pero no envejecimiento, que es cubierto por Dagaz).",
+      "General: El objetivo es inmune a las enfermedades sobrenaturales de hasta el nivel de este efecto.",
+      "Nivel 5: Asegura que el objetivo se mantiene sano y fuerte, inmune a las enfermedades y plagas naturales durante el tiempo que dure el efecto.",
+      "Nivel 15: Invoca alimentos y bebidas."
+     ]
+    },
+    {
+     "caja": "Guías de Kauno",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto a todas las tiradas de Habilidad asociadas a enfermedades y dolencias, como el diagnóstico o la curación de otros.",
+      "General: El objetivo recibe una bonificación o penalización a todas las tiradas de Habilidad realizadas mientras está enfermo.",
+      "General: El objetivo recibe un bonus o penalización a las tiradas de recuperación por enfermedad y dolencia igual a (la magnitud de este efecto x 3). Esto no incluye tiradas de recuperación por heridas físicas.",
+      "Nivel 10: Enciende un objetivo extremadamente inflamable, o causa que se caliente al tacto. Esto hace +5 Daño al objetivo o a cualquier cosa que lo toque cada asalto, con el total de Daño dividido por 5 después de la tirada.",
+      "Nivel 15: Enciende un blanco muy inflamable, o causa que se caliente al tacto. Esto hace +5 Daño al objetivo o a cualquier cosa que lo toque cada asalto, con el total de Daño dividido por 2 después de la tirada.",
+      "Nivel 20: Enciende un blanco inflamable o causa que se caliente lo suficiente como para hervir agua. Esto hace +5 Daño al objetivo o a cualquier cosa que lo toque cada asalto.",
+      "Nivel 20: Provoca que el objetivo sufra de llagas dolorosas que duran mientras dure el efecto. Éstas son molestas y desagradables para el objetivo, pero no tienen ningún otro efecto.",
+      "Nivel 25: Enciende un blanco ligeramente inflamable o causa que se caliente lo suficiente como para que brille. Esto hace +10 Daño al objetivo o cualquier cosa que lo toque cada asalto.",
+      "Nivel 25: Infecta al objetivo con una enfermedad menor, que no se curará de forma natural mientras dure el efecto.",
+      "Nivel 30: Enciende un objetivo apenas inflamable o causa que se caliente lo suficiente como para derretir plomo. Hace +15 Daño al objetivo o cualquier cosa que lo toque cada asalto.",
+      "Nivel 30: Infecta al objetivo con una enfermedad grave, que no se curará de forma natural mientras dure el efecto.",
+      "Level 35: Enciende un objetivo o causa que se caliente de forma poco natural. Esto hace +20 Daño al objetivo o a cualquier cosa que lo toque cada asalto.",
+      "Nivel 35: Infecta al objetivo con una enfermedad grave, que no se curará de forma natural mientras dure el efecto.",
+      "Nivel 40: Enciende un objetivo, o causa que se caliente de forma poco natural. Esto hace +25 Daño al objetivo o a cualquier cosa que lo toque cada asalto.",
+      "Nivel 40: Infecta al objetivo con una enfermedad grave, que no se curará de forma natural mientras dure el efecto.",
+      "Level 45: Enciende un objetivo, o causa que se caliente de forma poco natural. Esto hace +30 Daño al objetivo o a cualquier cosa que lo toque cada asalto.",
+      "Nivel 45: Infecta al objetivo con una enfermedad terminal, que no se curará de forma natural mientras dure el efecto."
+     ]
+    },
+    {
+     "h": "K, Kauno, “Dolor”"
+    },
+    {
+     "p": "(Pronunciado “COW-noh”)"
+    },
+    {
+     "p": "En el poema de rúnico anglosajón, Kauno se describe como una antorcha visible desde lejos, mientras que otros poemas rúnicos se refieren a ella como un absceso o forúnculo. Como una llama pálida y brillante también podría referirse a una fiebre, que \"arde donde los príncipes se sientan dentro\". Así, la runa simboliza el calor, el color y la luz de las llamas y el dolor ardiente."
+    },
+    {
+     "p": "Como objetivo, Kauno afecta a cualquier tipo de fuego, así como al calor y la temperatura. Casi siempre se asocia con Ignem al evaluar la Penetración, aunque los efectos que causan las llagas y el dolor suelen ser Corpus o Animal."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Kauno Yo, (el maestro rúnico), veo a través de la oscuridad."
+    },
+    {
+     "p": "Kauno General, Método I Esta runa da al vitki un bonus a las tiradas que impliquen la vista, siempre y cuando la runa esté intacta. Típicamente se graba en una varita o bastón de madera después del anochecer para mejorar la visión nocturna, y tradicionalmente se quema en un fuego a la mañana siguiente."
+    },
+    {
+     "c": "(El maestro rúnico) hace que la fiebre feroz arda con fuerza."
+    },
+    {
+     "p": "Kauno (Mannaz) 30, Método II La persona objetivo está afectada por una enfermedad grave, el equivalente a una herida media. Sin embargo, mientras dure este hechizo, el objetivo puede recuperarse de forma natural; su condición sólo puede permanecer igual o empeorar, ya que la enfermedad es mantenida constantemente por las runas."
+    },
+    {
+     "caja": "Guías de Laguz",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto a las tiradas de Habilidad realizadas mientras está sumergido en el agua o flotando sobre ella.",
+      "Nivel 5: El objetivo gana la habilidad de ver claramente a través del agua.",
+      "Nivel 10: Invoca el agua suficiente para llenar un área de unos diez pasos de ancho y diez de profundidad.",
+      "Nivel 20: El objetivo adquiere la habilidad de sentir la dirección de la gran masa de agua más cercana, o si hay agua a unos diez pasos.",
+      "Nivel 20: El objetivo adquiere la capacidad de respirar agua.",
+      "Nivel 25: Acelera un viaje por mar, haciendo que el barco objetivo o el nadador objetivo viajen por el agua al doble de la velocidad normal.",
+      "Nivel 30: Provoca que las olas derriben un objetivo grande o que arrastren un objetivo pequeño bajo el agua."
+     ]
+    },
+    {
+     "caja": "Guías de Mannaz",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto a las tiradas de Habilidad que involucren Destreza (pero no a las tiradas de Ataque).",
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto para las tiradas de Habilidad que impliquen trabajar con otros, como pelear en grupo o colaborar en un proyecto en un taller.",
+      "Nivel 20: Inspira sentimientos de cooperación y unidad dentro de un grupo de objetivos. Hace que un grupo de luchadores funcione como un grupo entrenado.",
+      "Nivel 30: Aumenta o disminuye la Destreza de un objetivo en un punto, hasta no más que la puntuación media de un ser de ese tipo. Cada magnitud adicional aumenta el número de puntos o el límite superior, pero nunca más de 5 por encima o por debajo de la puntuación media."
+     ]
+    },
+    {
+     "h": "L, Laguz, “Agua”"
+    },
+    {
+     "p": "(Pronunciado “LAH-ghooz”)"
+    },
+    {
+     "p": "Esta runa representa el agua, especialmente del océano. Hay una gran riqueza y poder en el océano, y muchos peligros ocultos que no pueden ser vistos desde la superficie. Como objetivo casi siempre se asocia con Aquam, aunque también puede afectar a cosas que sólo se encuentran bajo el agua, como animales que respiran agua y plantas marinas."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Laguz Yo, (el maestro rúnico) beso a la profundidad traidora."
+    },
+    {
+     "p": "Laguz 20, Método I Durante el tiempo que dure el efecto, el vitki puede respirar cómodamente tanto en el agua como en la tierra."
+    },
+    {
+     "c": "Yo, (el maestro rúnico), domino las olas salvajes."
+    },
+    {
+     "p": "Laguz 25, Método I Las runas están grabadas en una pieza de madera montada en la proa de un barco, lo que asegura que la nave viaje a velocidades increíbles por el agua, duplicando su velocidad de movimiento natural."
+    },
+    {
+     "h": "M, Mannaz, \"Hombre\""
+    },
+    {
+     "p": "(Pronunciado \"MAH-nahz\")"
+    },
+    {
+     "p": "Mannaz significa humanidad, y sugiere unidad y cooperación entre todas las personas. Cuando se usa como objetivo, afecta a la mente o al cuerpo, pero más a menudo al cuerpo, y por lo tanto suele estar vinculado a Corpus más que a Mentem. Se usa con mayor frecuencia para afectar a una persona como blanco de otra runa."
+    },
+    {
+     "p": "Ejemplos de hechizos con la runa Mannaz"
+    },
+    {
+     "c": "Yo, (el maestro rúnico), hago que los hombres estén seguros y firmes."
+    },
+    {
+     "p": "Mannaz 30, Método I Durante la duración de este efecto, la característica de Destreza del objetivo aumenta en 1, pero no a más de 0. no"
+    },
+    {
+     "c": "(El maestro rúnico) lleva a los hombres a la grandeza."
+    },
+    {
+     "p": "Mannaz 20, Método II Todas las personas que luchan a menos de diez pasos de las runas funcionan como un grupo entrenado, incluso si su líder no tiene una puntuación de Liderazgo suficiente. Las runas son típicamente tejidas en una bandera o pintadas en el escudo que lleva el líder."
+    },
+    {
+     "caja": "Guías de Naudiz",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto cuando se encuentra en gran necesidad, como cuando está terriblemente herido o en un estado emocional desesperado.",
+      "General: El objetivo sufre una bonificación o penalización igual a la magnitud de este efecto en todas las tiradas de Habilidad que haya intentado una vez y haya fallado.",
+      "General: Retrasa la resolución de otro efecto sobrenatural no mayor que el nivel de este efecto, posponiéndolo mientras dure esta runa, y lanzándolo cuando se rompa este hechizo. Este hechizo debe incluir las runas para el efecto sostenido así como Naudiz. Por ejemplo, para retrasar un efecto Ansuz de Nivel 20, el hechizo rúnico debe ser Naudiz (Ansuz) 20 o menos.",
+      "General: Enlaza un hechizo rúnico activo de Nivel inferior o igual a éste, de forma que la duración sea igual a la de las runas utilizadas en este hechizo. El hechizo debe incluir las runas para el efecto ligado así como Naudiz. Por ejemplo, para ligar un efecto Fehu (Ansuz) de Nivel 15, el hechizo rúnico debe ser Naudiz (Fehu, Ansuz) 15 o mayor.",
+      "Nivel 20: Provoca en el objetivo una profunda desesperación, lo que le hace incapaz de usar Puntos de confianza mientras dure el hechizo."
+     ]
+    },
+    {
+     "caja": "Guías de Ingwaz",
+     "p": [
+      "General: El objetivo recibe un bono o penalización igual a la magnitud de este efecto a las tiradas de Habilidad que afecten a su familia, hogar o casa.",
+      "Nivel 20: El objetivo obtiene un sentido instintivo de dónde se encuentra su familia, incluyendo la distancia y dirección y su estado emocional actual.",
+      "Nivel 20: El objetivo da a luz con facilidad y el bebé nacerá sano, siempre y cuando se lleve la runa durante todo el embarazo.",
+      "Nivel 35: Invoca a la persona objetivo, transportándola hasta el lanzador."
+     ]
+    },
+    {
+     "caja": "Guías de Othila",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto a todas las tiradas que impliquen una herramienta específica o reliquia familiar, como por ejemplo empuñar la espada de su padre o defender sus tierras. Esto incluye las tiradas de Iniciativa, Ataque y Defensa.",
+      "Nivel 15: Hace que un objeto sea más efectivo para lo que está diseñado para hacer. Por ejemplo, hacer que una espada sea ligera y afilada, o un arado para cultivar la tierra más rápidamente. El objeto funciona como si fuera de una calidad excepcional, y reduce el número de dados de pifia potenciales en dos cuando se usa.",
+      "Nivel 20: Invoca un objetivo hasta el lanzador; debe ser una cosa no viva que sea más pequeña que una persona, como una espada o un cofre."
+     ]
+    },
+    {
+     "h": "N, Naudiz, \"Necesidad\""
+    },
+    {
+     "p": "(Pronunciado \" NOW-thiz)\", con la \"th\" pronunciada como en \" this\")"
+    },
+    {
+     "p": "Naudiz es una runa muy negativa, que significa dificultad, problemas y adversidad, y que a menudo se graba en una uña para indicar una gran necesidad. Se puede usar para señalar cosas que son desesperadas, moribundas o desesperantes, y por eso se asocia generalmente con Mentem o Corpus."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Naudiz Yo, (el maestro rúnico), almaceno energía para mi tiempo de necesidad."
+    },
+    {
+     "p": "General Naudiz, Método I Este efecto vincula otro hechizo rúnico con el objetivo, retrasando su resolución hasta que se dispara. El lanzador describe qué tipo de condiciones hacen que el efecto se active -por lo general esto es cuando está Incapacitado o muerto- y luego graba el hechizo rúnico para el efecto ligado junto a las runas de Naudiz."
+    },
+    {
+     "c": "(El maestro rúnico) trae dificultades al enemigo y a su familia."
+    },
+    {
+     "p": "Naudiz (Ingwaz) 20, Método II Todos los que viven en la estructura objetivo empiezan a sentir una profunda desesperación y autodesprecio, acosados por los conflictos. Mientras duren las runas, sus Puntuaciones de Confianza se reducen en 1. Para la mayoría de los personajes, esto significa que no pueden gastar Puntos de Confianza para aumentar sus totales."
+    },
+    {
+     "h": "Ng, Ingwaz, \"Señor\""
+    },
+    {
+     "p": "(Pronunciado \"ING-vahz\")"
+    },
+    {
+     "p": "Ingwaz se asocia con la paz, la familia y un hogar seguro. Como objetivo, puede afectar a un edificio, una vivienda o una estructura, por lo que suele estar vinculado a Herbam y Terram. También puede afectar a todos aquellos que viven en una casa en particular, lo que hace posible apuntar a ellos grabando runas en el exterior, o apuntar a los miembros de la familia o el hogar del lanzador. Esto es generalmente un efecto de Corpus."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Ingwaz"
+    },
+    {
+     "c": "Yo, (el maestro rúnico), siento mi hogar y mi casa."
+    },
+    {
+     "p": "Ingwaz 20, Método I Después de grabar estas runas, el vitki puede sentir la dirección y distancia aproximadas de sus familiares, y su estado emocional general (es decir, excitado o calmado)."
+    },
+    {
+     "c": "(El maestro rúnico) llama a sus hijos a su lado."
+    },
+    {
+     "p": "Ingwaz 35, Método II Al incorporar una Conexión Arcana al hechizo rúnico, el vitki transporta a un miembro de su familia a las runas, acelerándolo de forma intangible a través de la tierra. La familia puede incluir miembros de la casa del vitki, o parientes de sangre. Este viaje suele durar aproximadamente una hora desde cualquier lugar de Escandinavia, aunque las distancias mayores pueden aumentar el tiempo que tarda la persona en llegar."
+    },
+    {
+     "caja": "Guías de Perth",
+     "p": [
+      "General: El objetivo recibe un bono o penalización igual a la magnitud de este efecto a las tiradas que impliquen pura casualidad, como cuando se juega a los dados. Esto también influye en los eventos regidos por algún elemento de azar, como disparar una flecha en la oscuridad o determinar si una mujer queda embarazada o no.",
+      "General: Siempre que el objetivo tire para una pifia potencial, el número de dados de pifia potencial se reduce o incrementa por la magnitud de este efecto.",
+      "General: Todos los efectos sobrenaturales lanzados sobre el objetivo que son menores o iguales a la mitad del nivel de este efecto son disipados.",
+      "Nivel 10: El objetivo puede sentir las auras mágicas o feéricas a unos diez pasos e identificar su fuerza.",
+      "Nivel 20: El objetivo adquiere la capacidad de sentir e identificar la vis que esté a unos diez pasos.",
+      "Nivel 25: El objetivo puede reconocer el lanzador de cualquier magia activa en las cercanías, o puede obtener una sensación general de los efectos, de forma muy parecida a la lectura de la descripción inscrita de un hechizo rúnico."
+     ]
+    },
+    {
+     "caja": "Guías de Raido",
+     "p": [
+      "General: El objetivo recibe un bono o penalización igual a la magnitud de este efecto en todas las tiradas de Habilidad hechas durante el viaje, como Conocimiento de área, Don de gentes, Montar o Encanto. Esto no incluye el combate a caballo.",
+      "General: El objetivo recibe un bono o penalización igual a la magnitud de este efecto en todas las tiradas de Habilidad naturales asociadas con Vitalidad (pero no con Aguante o lanzando Magia rúnica).",
+      "General: El objetivo recibe un bono o penalización igual a la magnitud de este efecto a su Iniciativa.",
+      "Nivel 15: Repara un arnés o una rueda.",
+      "Nivel 20: Recupera un animal cojo, sanar una herida leve durante el tiempo que dure el efecto. El objetivo gana el poder de sentir en qué dirección está viajando.",
+      "Nivel 30: Acelera un viaje, permitiendo que el objetivo corra y camine al doble de la velocidad normal.",
+      "Nivel 30: Aumenta o disminuye la Vitalidad de un objetivo en 1 punto, hasta no más que la puntuación media de un ser de ese tipo. Cada magnitud adicional aumenta el número de puntos o el límite superior, pero nunca más de 5 por encima o por debajo de la puntuación media.",
+      "Nivel 35: Invoca a un objetivo hasta el lanzador; debe ser una cosa no viva que sea más grande que el lanzador, como un barco o un carro."
+     ]
+    },
+    {
+     "caja": "Guías de Sowilo",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto a las tiradas de Habilidad natural asociadas a Percepción.",
+      "General: El objetivo puede ver a través de ilusiones del nivel de este efecto o menos como si tuviera Clarividencia, incluyendo ver a través de regiones.",
+      "Nivel 10: El objetivo obtiene la capacidad de ver en la oscuridad como si fuera de día. El objetivo puede sentir las auras Divinas o Infernales dentro de unos diez pasos, e identificar su fuerza.",
+      "Nivel 20: Extingue toda la luz a unos diez pasos del objetivo. Hace que el objetivo sea invisible.",
+      "Nivel 25: El objetivo se vuelve más resistente al frío y es inmune a los efectos nocivos de la exposición.",
+      "Nivel 25: Provoca que la luz del sol brille de forma cegadora sobre o desde el objetivo.",
+      "Nivel 30: Aumenta o disminuye la Percepción de un objetivo en 1 punto, hasta no más que la puntuación media de un ser de ese tipo. Cada magnitud adicional aumenta el número de puntos o el límite superior, pero nunca más de 5 por encima o por debajo de la puntuación media."
+     ]
+    },
+    {
+     "h": "O, Othila, \"Herencia\""
+    },
+    {
+     "p": "(Pronunciado \"OH-thih-LAH\", la \"th\" sin vibración como en \" thin)"
+    },
+    {
+     "p": "La runa de Othila significa propiedad, pero bienes materiales específicos, a diferencia del Fehu, que representa la riqueza general. Son cosas que pueden ser transmitidas de generación en generación, como tierras o posesiones, y por lo tanto la runa se utiliza más a menudo como un objetivo vinculado a Terram."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Othila Yo, (el maestro rúnico), afilo mi hacha."
+    },
+    {
+     "p": "Othila General, Método I El vitki recibe un bono igual a la magnitud del efecto a sus Puntuaciones Iniciativa, Ataque y Daño siempre que empuñe un arma en particular."
+    },
+    {
+     "c": "(El maestro rúnico) tiene necesidad de una flecha."
+    },
+    {
+     "p": "Othila (Hagalaz) 20, Método II Este hechizo invoca una flecha con la que el vitki tiene una Conexión Arcana, haciendo que aparezca en algún lugar cercano -dentro de su carcaj, por ejemplo, o quizás en el suelo justo fuera de su tienda. Un vitki puede grabar una runa en cada una de sus flechas para crear una Conexión Arcana con ellas, de modo que pueda llamarlas todas de vuelta a él con este hechizo rúnico."
+    },
+    {
+     "h": "P, Perth, \"Copa\""
+    },
+    {
+     "p": "(Pronunciado \"PAIR-th\", con la última sílaba corta y sin vibración)"
+    },
+    {
+     "p": "Perth es una misteriosa y extraña runa, con muchas interpretaciones diferentes. Quizás la asociación más fuerte es con el destino y el azar, aunque también está ligada al placer y la relajación, como la que se encuentra en una mesa de juego o en un comedor. Así, suele representar un recipiente que contiene secretos, como un cubilete de dados o un cuerno para beber. En el poema rúnico anglosajón representa una pieza en un tablero de juego, un peón."
+    },
+    {
+     "p": "A menudo Perth se utiliza para afectar los reinos sobrenaturales, particularmente el de la Magia. Por lo tanto, está más fuertemente ligada a Vim. Puede apuntar a la vis, y también puede apuntar a otros hechizos y efectos sobrenaturales. No afecta a los seres sobrenaturales y a las criaturas con Poder (estos son Ansuz si son inteligentes, o Uruz si no lo son), aunque puede afectar a sus poderes."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Perth (El maestro rúnico) desafía a su rival y se ríe de su desgracia."
+    },
+    {
+     "p": "Perth (Mannaz) General, Método II El vitki integra en su runa escrita una Conexión Arcana con otro hechicero rúnico, y mientras dure, cada vez que su rival deba tirar por una pifia mágica añade a su reserva un número de dados adicionales igual a la magnitud de este efecto."
+    },
+    {
+     "c": "Yo, (el maestro rúnico), siento el alfar dormido."
+    },
+    {
+     "p": "Perth 20, Método I Mientras la runa dure, el vitki puede sentir vis cuando esté a unos diez pasos de ella. Puede identificarla basándose en sus asociaciones con una sola runa, y también puede decir aproximadamente cuántos peones hay."
+    },
+    {
+     "caja": "Guías de Tiwaz",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto a las tiradas de Personalidad que impliquen emociones positivas como la lealtad o la valentía.",
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto a sus Puntuaciones de Ataque o Defensa.",
+      "General: El objetivo puede aumentar su Puntuación de Confianza en 1, siempre y cuando su Puntuación de Confianza no sea mayor que (la magnitud de este efecto - 3).",
+      "Nivel 15: El objetivo gana la habilidad de sentir la dirección en la que se encuentra la persona más cercana.",
+      "Nivel 20: El objetivo obtiene una comprensión intuitiva de los pensamientos y motivaciones de personas a unos diez pasos, lo que le permite hacer amigos con mayor facilidad o entender la estructura social de una comunidad.",
+      "Nivel 30: El objetivo adquiere la capacidad de decir si las personas que se encuentran a diez pasos creen que están diciendo la verdad o mintiendo.",
+      "Nivel 45: El objetivo puede comprender completamente las mentes y emociones de las personas que se encuentran en un radio de diez pasos y puede predecir con precisión sus acciones y reacciones."
+     ]
+    },
+    {
+     "h": "R, Raido, “Montar”"
+    },
+    {
+     "p": "(Pronunciado “RYE-doh”)"
+    },
+    {
+     "p": "Esta runa generalmente se considera que significa \"montar\", como en la actividad de salir a caballo o en un carro. La palabra raido puede estar relacionada con la antigua palabra nórdica reid, que significa carro o trueno, y por lo tanto puede invocar a Thor, el dios nórdico del trueno, que cabalgaba en un gran carro. Simboliza un viaje, y todas las formas de viaje. También transmite la idea de la preparación para la guerra o el clima severo, y por lo tanto se asocia con los principios de planificación, pensamiento y estrategia."
+    },
+    {
+     "p": "Como objetivo, Raido apunta a una carreta, un barco o una rueda, así como a la tachuela y los arneses de los animales que tiran de una carreta o un carro. Los propios animales suelen asociarse con Ehwaz si son caballos, o con Fehu para otros animales domésticos."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Raido Yo, (el maestro rúnico), oigo el trueno del norte."
+    },
+    {
+     "p": "Raido 20, Método I El vitki puede percibir el camino hacia el norte mientras la runa permanezca intacta."
+    },
+    {
+     "c": "Yo, (el maestro rúnico), le doy ocho patas a mi caballo."
+    },
+    {
+     "p": "Raido 30, Método I Con este hechizo rúnico, que suele grabarse directamente en la silla o en la manta del caballo, el vitki hace que su caballo viaje con extrema rapidez, cubriendo diez pasos con cada uno de ellos."
+    },
+    {
+     "h": "S, Sowilo, \"Solar\""
+    },
+    {
+     "p": "(Pronunciado \"SOH-veel-oh\")"
+    },
+    {
+     "p": "El Sowilo se asocia con la luz y el sol, y se describe como una ayuda para los marineros y una bendición para los viajeros. También tiene matices del bien que triunfa sobre el mal, de la misma manera que la luz triunfa sobre la oscuridad. Como objetivo, Sowilo afecta a la luz, y por lo tanto es parte de la Forma de Ignem. También puede apuntar a la Divinidad y a los seres que tienen el Poder Divino como un subconjunto de Vim."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Sowilo Yo, (el maestro rúnico), paso con toda seguridad a la luz del sol."
+    },
+    {
+     "p": "Sowilo General, Método I El vitki recibe la magnitud de este efecto como un bonus a todas las tiradas de Habilidad basadas en la Percepción."
+    },
+    {
+     "c": "Yo, (el maestro rúnico), invoco la luminosidad del verano."
+    },
+    {
+     "p": "Sowilo 25, Método I Mientras la runa dure, la luz del sol brillará sobre el objetivo. Aquellos que miran directamente a la luz pueden quedar cegados por ella, y se dice que las criaturas de la noche y la maldad no pueden soportar su toque y por lo tanto deben huir de su presencia."
+    }
+   ]
+  },
+  {
+   "id": "f-runas-c",
+   "n": "Runas: de Tiwaz a Algiz",
+   "pags": "152-156",
+   "pdf": 152,
+   "bloques": [
+    {
+     "h": "T, Tiwaz, \"Tyr\""
+    },
+    {
+     "p": "(Pronunciado \"TEE-vahz\")"
+    },
+    {
+     "p": "Tyr es el dios nórdico de la verdad y la batalla, dador de la victoria y protector de los otros dioses. Es leal a sus semejantes y conocido por sacrificar su mano al lobo Fenris para que éste pudiera ser atado. Su runa se asocia con los hombres que luchan por el bien de sus compañeros, y que buscan la verdad. Como objetivo, se asocia principalmente con Mentem y la justicia, en el sentido de que afecta a los pensamientos y motivaciones más profundas de una persona."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Tiwaz"
+    },
+    {
+     "c": "Yo, (el maestro rúnico), lucho por mis compañeros."
+    },
+    {
+     "p": "General de Tiwaz, Método I El vitki suele lanzar este hechizo en la batalla, grabando las runas en su escudo o armadura. Recibe un bono igual a la magnitud de todas sus tiradas de Ataque mientras duren las runas. (En un combate cuerpo a cuerpo, es poco probable que esto sea más que unos pocos asaltos)."
+    },
+    {
+     "c": "Yo, (el maestro rúnico), puedo sentir el arte del mentiroso."
+    },
+    {
+     "p": "Tiwaz 30, Método I Durante el tiempo que dure el efecto, el vitki puede percibir si la gente cree que está diciendo la verdad siempre y cuando esté a unos diez pasos de ellos. (Hay que tener en cuenta que los demonios pueden fácilmente frustrar este efecto)."
+    },
+    {
+     "caja": "Guías de Thurisaz",
+     "p": [
+      "General: El objetivo recibe un bono o penalización igual a la magnitud del efecto sobre las tiradas de Personalidad ligadas a pasiones negativas como la lujuria o la ira.",
+      "General: La Puntuación de Poder del objetivo se reduce en (el nivel de este efecto - 10).",
+      "Nivel 15: Provoca el crecimiento de zarzas espinosas en un área de unos diez pasos de ancho.",
+      "Nivel 15: Destruye las plantas de un área de diez pasos de ancho.",
+      "Nivel 20: Transforma un objetivo vivo en otro ser vivo de aproximadamente el mismo tamaño.",
+      "Nivel 20: Transforma un objetivo no vivo en otra cosa no viva de aproximadamente el mismo tamaño.",
+      "Nivel 30: Transforma un objetivo vivo en una cosa no viva de aproximadamente el mismo tamaño.",
+      "Nivel 30: Transforma un objetivo no vivo en un ser vivo de aproximadamente el mismo tamaño."
+     ]
+    },
+    {
+     "h": "Th, Thurisaz, \"Ogro\""
+    },
+    {
+     "p": "(Pronunciado \" THUR-ee-sahs, con la \"th\" sin vibración como en \" thorn)"
+    },
+    {
+     "p": "Thurisaz se interpreta de muchas maneras diferentes, generalmente con una connotación negativa. Los poemas rúnicos nórdicos e islandeses lo describen como \"gigante\" u \"ogro\", señalando que a estas criaturas les gusta especialmente hacer daño a las mujeres, mientras que el poema anglosajón lo llama \"espina\", por ser agudo y severo. También se dice que la runa se utiliza para evocar a los demonios del inframundo. Su simbolismo es generalmente maligno y peligroso, y debido a su asociación con los trolls y ogros se utiliza a menudo para lanzar hechizos que cambian la forma del lanzador."
+    },
+    {
+     "p": "Cuando se utiliza como objetivo, Thurisaz puede afectar a criaturas sobrenaturales como una especie de magia Vim, siendo estos seres generalmente infernales. También puede apuntar a arbustos espinosos y zarzas como parte de Herbam, o a cualquier cosa de madera que perfore o corte."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Thurisaz (El maestro rúnico) prepara la lanza mataogros."
+    },
+    {
+     "p": "Thurisaz General, Método II El vitki prepara las runas en el asta de una lanza, y la lanza al campo de batalla. Si el efecto penetra su Resistencia Mágica, todas las criaturas sobrenaturales a diez pasos de su camino tienen sus Puntuaciones de Poder reducidas en (el nivel de este efecto - 10). Por ejemplo, en el Nivel 15 sus Puntuaciones de Poder se reducen en 5."
+    },
+    {
+     "c": "Yo, (el maestro rúnico), llamo a la serpiente de las zarzas."
+    },
+    {
+     "p": "Thurisaz 30, Método I Las runas son típicamente grabadas en una rama retorcida, con Thurisaz escrita tres veces para dar énfasis. Cuando la inscripción está completa, la rama se transforma en una serpiente venenosa. Si sufre una herida grave, las runas se rompen y se convierte de nuevo en una simple rama."
+    },
+    {
+     "h": "U, Uruz, \"Uro\""
+    },
+    {
+     "p": "(Pronunciado \"oo-ROOZ\")"
+    },
+    {
+     "p": "Esta runa representa a los uros, una raza de ganado grande y poderosa que deambula por las tierras salvajes de Escandinavia. Julio César los describió como ligeramente más pequeños que el elefante y del mismo color y forma que un toro. Son extraordinariamente fuertes, rápidos y feroces. Cazar con éxito un uro convierte a un niño en un hombre, y la mejor manera de hacerlo es con una trampa de foso. Prueba de la aventura es la exhibición de los enormes cuernos de la bestia, que a menudo son asegurados en las puntas con plata para usarlos como recipientes de beber."
+    },
+    {
+     "p": "Uruz es, por lo tanto, un símbolo de fuerza y vitalidad, así como de hombría y masculinidad. También hay un paralelismo implícito en su defensa contra el cazador y un hombre que defiende su hogar, y en el gran logro del cazador en la superación de la poderosa bestia. Cuando se utiliza como objetivo, Uruz afecta a la forma de los animales, específicamente a los animales salvajes o mágicos. Debido a su conexión con lo salvaje, Uruz también se asocia con la lluvia y el clima salvaje, traducido ocasionalmente como \"llovizna\", y por lo tanto también puede ser parte de Auram."
+    },
+    {
+     "c": "Ejemplos de hechizos con la"
+    },
+    {
+     "c": "runa Uruz Yo, (el maestro rúnico), necesito fuerza para mis pruebas."
+    },
+    {
+     "p": "Uruz General, Método I El vitki recibe un bono igual a la magnitud del efecto a todas las tiradas de Habilidad basada en Fuerza, como cuando levanta o empuja objetos pesados, o cuando nada, trepa o camina a través de ambientes extremadamente duros."
+    },
+    {
+     "c": "Yo, (el maestro rúnico), invoco los uros."
+    },
+    {
+     "p": "Uruz 45, Método II El hechizo rúnico invoca un uro - la bestia salvaje por la cual la runa es nombrada. No está bajo el control del vitki, y probablemente atacará como un toro a cualquiera que parezca amenazarla. El vitki debe tener alguna parte de un uro para poder lanzar el hechizo, que se trabaja en las runas. Si se mata, el cadáver del animal alimentará fácilmente a un centenar de personas, que se sentirán más fuertes y saludables después (quizás representado por un Punto de Confianza), aunque este efecto se deshace si las runas se dañan o si se destruyen."
+    },
+    {
+     "caja": "Guías de Uruz",
+     "p": [
+      "General: El objetivo recibe un bono o penalización igual a la magnitud de este efecto en las tiradas de Habilidad natural que involucren Fuerza (pero no a Daño).",
+      "General: La Carga del objetivo se incrementa o disminuye por la magnitud de este efecto.",
+      "General: El objetivo es inmune a los efectos que apunten a la mente que sean menores que el nivel de este efecto.",
+      "Nivel 30: Aumenta o disminuye la Fuerza del objetivo en un punto, hasta no más que la puntuación media de un ser de ese tipo. Cada magnitud adicional aumenta el número de puntos o el límite superior, pero nunca más de 5 por encima o por debajo de la puntuación media.",
+      "Nivel 30: Invoca un animal salvaje que sea hasta de tamaño -4.",
+      "Nivel 35: Invoca un animal salvaje que sea hasta de tamaño -1.",
+      "Nivel 40: Invoca un animal salvaje que sea hasta de tamaño +2.",
+      "Nivel 45: Invoca un animal salvaje que sea hasta de tamaño +5.",
+      "Nivel 50: Invoca un animal salvaje que sea hasta de tamaño a 8."
+     ]
+    },
+    {
+     "caja": "Guías de Wunjo",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud del efecto sobre todas las tiradas de Habilidad naturales que impliquen Presencia, como contar una historia, encantar a un compañero o liderar un grupo.",
+      "General: Reduce las Penalizaciones por heridas o Fatiga del objetivo en (la magnitud de este efecto x 3).",
+      "Nivel 20: Hace que el objetivo sienta una emoción poderosa.",
+      "Nivel 30: El objetivo puede ignorar todas las Penalizaciones por heridas o Fatiga.",
+      "Nivel 30: Aumenta o disminuye la Presencia del objetivo en 1 punto, hasta no más que la puntuación media de un ser de ese tipo. Cada magnitud adicional aumenta el número de puntos o el límite superior, pero nunca más de 5 por encima o por debajo de la puntuación media."
+     ]
+    },
+    {
+     "h": "W, Wunjo, \"Alegría\""
+    },
+    {
+     "p": "(Pronunciado \"VUN-yoh\")"
+    },
+    {
+     "p": "Esta runa significa comodidad, dicha y alegría. Puede ser una especie de intoxicación, o simplemente la ausencia de sufrimiento, y también tiene connotaciones de gloria y éxito en la batalla. Aquellos que trabajan juntos hacia un objetivo común también caen bajo la influencia de Wunjo. Wunjo se asocia con Mentem, apuntando a las emociones de la gente y de los seres inteligentes solamente."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Wunjo (El maestro rúnico) da el regalo de la alegría."
+    },
+    {
+     "p": "Wunjo (Gebo) 20, Método II Al colocar estas runas en un regalo destinado a otro, el vitki asegura que será recibido con alegría y profunda gratitud, facilitando los asuntos del destinatario de una manera casi intoxicante."
+    },
+    {
+     "c": "Yo, (el maestro rúnico), pinto las runas de frenesí."
+    },
+    {
+     "p": "Wunjo 30, Método I El vitki dibuja la runa Wunjo sobre un guerrero, que no siente dolor o fatiga mientras las runas permanezcan intactas. Puede ignorar toda las penalizaciones por heridas y fatiga, aunque si gasta todos sus niveles de fatiga caerá inconsciente, y aún así puede morir o quedar incapacitado en este estado."
+    },
+    {
+     "h": "Y, Ihwaz, \"Tejo\""
+    },
+    {
+     "p": "(Pronunciado \"EYE-vahz\")"
+    },
+    {
+     "p": "Ihwaz se refiere al tejo, cuya madera se utiliza para hacer arcos largos y que también tiene asociaciones con la muerte y la brujería debido a la práctica tradicional de plantarlo en los cementerios. Cuando se usa como objetivo, puede afectar a cualquier tipo de árbol o arco y debe ser tratado como un efecto Herbam. La runa también se puede utilizar para apuntar a los espíritus de los muertos como un efecto Mentem, o a una tumba como Terram."
+    },
+    {
+     "c": "Ejemplos de hechizos con la"
+    },
+    {
+     "c": "runa Ihwaz Yo, (el maestro rúnico), camino rápidamente a través del bosque oscuro."
+    },
+    {
+     "p": "Ihwaz 15, Método I El vitki adquiere una comprensión intuitiva de las propiedades de los árboles a unos diez pasos, lo que le permite viajar rápidamente a través de un bosque desconocido o percibir la dirección más probable de una planta en particular."
+    },
+    {
+     "c": "Yo, (el maestro rúnico), puedo hablar con las sombras del pasado."
+    },
+    {
+     "p": "Ihwaz 35, Método I Al estar a diez pasos de una tumba, el vitki puede comunicarse mentalmente con el espíritu fantasmal de sus habitantes."
+    },
+    {
+     "caja": "Guías de Ihwaz",
+     "p": [
+      "General: El objetivo recibe una bonificación o penalización igual a la magnitud de este efecto a las tiradas de Habilidad natural asociadas a la Inteligencia, como recordar la tradición o burlar a un oponente.",
+      "General: El objetivo puede sentir la presencia de seres sobrenaturales con Puntuación de Poder menor o igual al nivel de este efecto.",
+      "General: Invoca a un ser sobrenatural con Puntuación de Poder menor o igual que (el nivel de este efecto - 10).",
+      "Nivel 15: El objetivo obtiene la capacidad de sentir las propiedades de las plantas en unos diez pasos.",
+      "Nivel 20: El objetivo puede sentir los cadáveres a unos diez pasos.",
+      "Nivel 25: Anima un cadáver o esqueleto, siempre y cuando no esté protegido por un suelo consagrado.",
+      "Nivel 30: Aumenta o disminuye la Inteligencia de un objetivo en 1 punto, hasta no superar la puntuación media de un ser de este tipo. Cada magnitud adicional aumenta el número de puntos o el límite superior, pero nunca más de 5 por encima o por debajo de la puntuación media.",
+      "Nivel 35: El objetivo puede hablar con los muertos, siempre y cuando se encuentre a menos de diez pasos del cadáver o de la tumba, y no esté protegido por tierra consagrada.",
+      "Nivel 35: Invoca un cadáver o un esqueleto, siempre y cuando no esté protegido por un suelo consagrado.",
+      "Nivel 35: Invoca un árbol."
+     ]
+    },
+    {
+     "caja": "Guías de Algiz",
+     "p": [
+      "General: El Aguante del objetivo se incrementa o disminuye por la magnitud del efecto.",
+      "General: Todos los objetivos sobrenaturales con un Poder menor o igual al nivel de este efecto que estén asociados con la runa secundaria del hechizo son alejados del objetivo.",
+      "Nivel 10: Todas las cosas que son apropiadas para la runa secundaria usada en este hechizo son alejados del objetivo."
+     ]
+    },
+    {
+     "caja": "Las Futhark jóvenes",
+     "p": [
+      "En Dinamarca y Alemania, las Futhark comenzaron a desarrollarse con el tiempo, tanto como para comunicarse como para hacer magia. Muchos de los nombres de las runas y sus significados cambiaron a medida que el lenguaje se condensaba, y los maestros de runas eventualmente se establecieron en un conjunto de 16 runas en lugar de las 24 originales. En vez de tres aetts hechos de ocho runas, en este sistema el primer aett tenía solamente seis runas y los otros dos tenían cinco. Faltan Gebo, Wunjo, Perth, Algiz, Ehwaz, Ingwaz, Dagz y Othila. Esta variación llegó a ser conocida como Futhark joven.",
+      "Letra Runa Nombre Pronunciación Significado Vieja",
+      "F f Fe FAY “Riqueza” Fehu U u Ur OOR “Llovizna” Uruz Th w Thurs THURZ “Ogro” Thurisaz A a Ass AHSS “Dios” Ansuz R r Reidh RAYTH “Montar” Raido K c Kaun cown “Herida” Kauno H j Hagall HAH-gall “Granizo” Hagalaz N n Naudhr NOW-thur “Necesidad” Naudiz I i Iss EES “Hielo” Isa J n Ar AHR “Anual” Jera S s Sol SOHL “Solar” Sowilo T t Tyr TEER “Tyr” Tiwaz B b Bjarkan BYAR-kahn “Abedul” Berkanan M z Madhr mah-THUR “Hombre” Mannaz L l Logr lah-GHUR “Agua” Laguz Y k Yr EAR “Tejo” Ihwaz"
+     ]
+    },
+    {
+     "h": "Z, Algiz, \"Alce\""
+    },
+    {
+     "p": "(Pronunciado \"AHL-ghiz\", con la \"z\" sonando como una \"r\" vibrada)"
+    },
+    {
+     "p": "Esta runa tiene muchos significados, todos los cuales significan algún tipo de protección. A veces se asocia con el alce -que se dice que duerme apoyado en un árbol para poder eludir más fácilmente a los cazadores- y con su cornamenta. La runa en sí misma se ve a menudo como una mano que previene un golpe, y la palabra alu se utiliza a menudo en los hechizos para significar \"protégeme\", quizás refiriéndose a esta runa. Otra interpretación es la de una especie de hierba de juncia que crece en los pantanos, que es tan espinosa que no se puede agarrar. En cualquier caso, esta runa se usa más a menudo con el propósito de proteger un objetivo."
+    },
+    {
+     "p": "Algiz casi nunca se refiere a un objetivo directamente, aunque debido a su simbolismo puede utilizarse para afectar al alce, a una mano o a la hierba, y por lo tanto se asocia con Animal, Corpus o Herbam según sea apropiado."
+    },
+    {
+     "c": "Ejemplos de hechizos con la runa Algiz Yo, (el maestro rúnico) protejo contra los seres de fuego y dolor."
+    },
+    {
+     "p": "Algiz (Kauno) General, Método II El vitki graba las runas en un objeto, como un amuleto o una piedra. Durante la duración del efecto, las criaturas del fuego y los espíritus de la enfermedad con un Poder menor o igual al nivel de este efecto no pueden acercarse a menos de diez pasos de las runas, y no pueden usar sus poderes para afectar nada dentro de ese área."
+    },
+    {
+     "c": "(El maestro rúnico) protege contra las bestias salvajes."
+    },
+    {
+     "p": "Algiz (Uruz) 10, Método II Durante la duración del efecto del hechizo, los animales salvajes no pueden acercarse a menos de diez pasos de la runa."
+    },
+    {
+     "caja": "Eirik Svennson, Guerrero Vitki",
+     "p": [
+      "Características: Int +2, Per 0, Pre -1, Com -1, Fue +2, Vit +2, Des 0, Rap 0 Tamaño: 0 Edad: 29 años Puntuación de confianza: 1 (3)",
+      "Virtudes y defectos: el Don; Vitki; Focus mayor en runa (Sigrunar); Hechizos rápidos, Maña con Othila ( gratuito); Propenso al Natt-thel ; Vulnerable al poder divino Rasgos de personalidad: Valiente +3, Testarudo +2, Leal (a otro vitkir) +1 Combate:",
+      "Espada larga: Inic +2, Ataque +10, Defensa +7, Daño +8 Espada larga (cuando está encantada): Inic +7, Ataque +15, Defensa +12, Daño +8 Aguante: +6 (+11 cuando esté encantado)",
+      "Niveles de Fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-5), -3 (6-10), -5 (11-15), Incapacitado (16-20), Muerto (21+)",
+      "Habilidades: Pelea 2 (esquivando), Socializar 1 (con soldados), Manofactura: Runas 2 (en metal), Liderazgo 2 (en batalla), Nórdico 5 (jerga de los soldados), Nórdico antiguo 3 (escribiendo runas), Magia rúnica 5 (Tiwaz), Un Arma 5 (espada larga)",
+      "Artes: A 0, B 6, D 5, E 0, F 0, G 0, H 0, I 0, J 0, K 0, L 0, M 8, N 0, Ng 0, O 9+2, P 0, R 0, S 0, T 10, Th 0, U 5, W 4, Y 0, Z 10 Equipo: Placas de cuero parcial, espada larga Carga: 0 (4)",
+      "Escrituras conocidas:",
+      "Yo, Eirik Svennson, cerré esta herida. (B 15/+8) Berkanan 15, Método I El objetivo recibe una bonificación de +9 para tiradas para recuperarse de heridas de combate, siempre que la runa permanezca intacta durante todo el período de recuperación.",
+      "Yo, Eirik Svennson, trabajaré bien este día. (D 15/+6) Dagaz 15, Método I El objetivo recibe una bonificación +3 a cualquier actividad realizada durante todo el día.",
+      "Eirik Svennson lleva a los hombres a la grandeza. (M 20/+18)",
+      "Yo, Eirik Svennson, fortalezco la espada de mis antepasados. (O 25/+24) Othila 25, Método I El objetivo recibe una bonificación de +5 a las tiradas de Iniciativa, Ataque y Defensa hechas con una espada particular. Eirik típicamente inscribe las runas en la espada que heredó de su padre, de modo que el efecto dure sólo mientras la empuña (ya que es el objetivo del hechizo, la espada debe ser \"parte de él\" mientras dure).",
+      "Yo, Eirik Svennson, invoco el poder de Tyr. (T 25/+22) Tiwaz 25, Método I El objetivo recibe un bono de +5 a las tiradas de Ataque. Eirik suele inscribir las runas en la espada de otro guerrero, de modo que el efecto sólo perdura mientras él la empuña.",
+      "Yo, Eirik Svennson, invoco la astucia de Tyr. (T 25/+22) Tiwaz 25, Método I El objetivo recibe un bono +5 a las tiradas de Defensa. Eirik típicamente inscribe las runas en la espada de otro guerrero, de modo que el efecto sólo perdura mientras la empuña.",
+      "Yo, Eirik Svennson, llamo a mi casco alu. (Z 25/+22) Algiz 25, Método I El objetivo recibe una bonificación de +5 al Aguante. Eirik suele inscribir las runas en su casco, de modo que el efecto dure sólo mientras lo lleve puesto.",
+      "Eirik Svennson protege contra las bestias de la naturaleza. (Z 10/+7)",
+      "Apariencia: Eirik es un hombre noruego alto, delgado y bien afeitado, de pelo oscuro, que lleva una armadura de malla de cuero y un casco. Sostiene una larga espada tallada con runas a lo largo de la hoja.",
+      "Eirik es un vitki al servicio del rey de Noruega, respondiendo específicamente ante su tío Sven Svennson, un poderoso duque. Como muchos de los vitkir de esta parte de Escandinavia, Eirik es miembro del grupo político conocido como birchfeet (los birkebeiners), que han apoyado a los reyes del norte en los últimos cuarenta años de guerra civil, que acaban de terminar. A sus órdenes se encuentra una unidad de soldados y constructores que su tío ha puesto bajo su autoridad, cuyos líderes ha entrenado él mismo y con los que ha trabajado el tiempo suficiente para que se acostumbren a su Don. Esto no detiene el constante murmullo entre los rangos inferiores, pero hasta ahora esto se ha mantenido bajo control y los veteranos se están acostumbrando poco a poco a él. Su grupo está apostado en las afueras de la ciudad que se convertirá en Trondheim, la capital, para reconstruir sus defensas y protegerse de los problemas. Su tío espera que sea un gran líder y soldado, aunque todavía es un poco ingenuo para apreciar la posición privilegiada que ocupa actualmente en la sociedad nórdica."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-integracion",
+   "n": "Runas modificadas e integración",
+   "pags": "156-158",
+   "pdf": 156,
+   "bloques": [
+    {
+     "h": "Runas modificadas"
+    },
+    {
+     "p": "Después de que los vitkir aprendieran a usar las primeras runas, muchos de ellos viajaron a diferentes partes del mundo y se establecieron allí. Se desarrollaron por sí mismos durante cientos de años en muchas de las orillas opuestas del Mar del Norte, y su alfabeto sufrió cambios notables. Las runas Futhark viejas, descritas anteriormente, se usaron en los primeros hechizos y grabados que dejaron los vitkir, pero con el tiempo los nombres y significados de las runas cambiaron, el lenguaje se hizo más compacto, y los maestros de runas empezaron a usar menos caracteres. Esta variación llegó a conocerse como Futhark joven."
+    },
+    {
+     "p": "En Inglaterra, los vitkir y los colonos nórdicos expandieron el alfabeto en su lugar, eventualmente agregando cuatro runas más y alterando el significado de muchas de las otras, produciendo un conjunto de runas muy diferente llamado el Futhorc. Sus poemas rúnicos fueron entonces editados por los bien intencionados monjes que los tradujeron de la lengua extranjera al latín, eliminando las referencias a los gigantes, demonios y otras ideas espantosas, e integrando al Dios cristiano en muchas de las líneas."
+    },
+    {
+     "p": "El mismo sistema mágico dado en este capítulo puede ser usado para hacer magia con estos otros alfabetos rúnicos, aunque ambos son más débiles que el original del Futhark viejo. La magia del Futhark Joven usa sólo 16 de las 24 runas (como se muestra en el inserto), y por lo tanto requiere menos experiencia para desarrollarse pero también es menos versátil - estos personajes abren menos runas cuando son introducidos por primera vez a la tradición. El Futhorc anglosajón tiene hasta 33 caracteres, por lo que el poder de las runas de viejas se debilita de forma similar al dividirse la experiencia entre todas estas runas adicionales."
+    },
+    {
+     "caja": "El Futhorc anglosajón",
+     "p": [
+      "En Inglaterra, los hechiceros rúnicos extendieron su alfabeto. Los eruditos están de acuerdo en que incluyó las primeras 28 runas, y las últimas cinco también pueden haber sido incluidas dependiendo de la era y el área. Los magos están seguros de que ninguno de estos vitkir permanecen en las Islas Británicas en los años 1200, todos ellos fueron eliminados en la guerra contra Damhan-Alladh hace siglos, aunque todavía pueden quedar restos de su magia.",
+      "Letra Runa Nombre Pronunciación Significado Vieja",
+      "F f Feoh FAY-oh “Riqueza” Fehu",
+      "U u Ur OOR “Uro” Uruz Th w Thorn THORN “Espina” Thurisaz",
+      "O o Os OH-ss “Boca” Ansuz",
+      "R r Rad RAWD “Montar” Raido",
+      "C c Cen CHEN “Antorcha” Kauno Gy g Gyfu GUY-voo “Regalo” Gebo",
+      "W w Wynn WIN “Alegría” Wunjo",
+      "H h Haegl HA-wull “Granizo” Hagalaz",
+      "N n Nyd NID “Necesidad” Naudiz",
+      "I i Is EES “Hielo” Isa",
+      "J j Ger YER “Anual” Jera",
+      "Y I Eoh EE-oh “Tejo” Ihwaz",
+      "P p Peordh POHR-th “Copa” Perth",
+      "X x Eolhx OHLHK “Alce” Algiz",
+      "S s Sigel SEE-wel “Solar” Sowilo",
+      "T t Tir TEER “Estrella” Tiwaz",
+      "B b Beorc BORK “Abedul” Berkanan",
+      "E e Eh EH “Cavallo” Ehwaz",
+      "M m Mann MAHN “Hombre” Mannaz",
+      "L l Lagu LAH-wuh “Agua” Laguz Ng N Ing ING “Héroe” Ingwaz",
+      "D d Daeg DAY “Dia” Dagaz Oe E Ethel EE-thell “Hogar” Othila",
+      "A a Ac AWK “Roble”",
+      "Ae A Aesc ASH “Ceniza”",
+      "Yr y Yr YAHR “Arco”",
+      "Ea q Ear EAR “Grave”",
+      "G G Gar GAR “Lanza”",
+      "K k Calc KAHLK “Tiza”",
+      "Q O Cweorth QUORTH “Remolino de fuego”",
+      "St p Stan STAYN “Piedra”",
+      "Or j Ior OHR “Monstruo marino”"
+     ]
+    },
+    {
+     "h": "Integración hermética"
+    },
+    {
+     "p": "Para los magos que buscan expandir las capacidades de su magia, los vitkir y sus runas pueden ser investigados y convertidos en Virtudes Herméticas como una Avance Mayor. La mecánica sugerida para describir este descubrimiento se puede encontrar en Ancient Magic, páginas 138-140. En esencia, el mago recibe una nueva Duración de Runas y un nuevo Objetivo de Inscripción, que funcionan de manera similar a Anillo y Círculo pero no requieren Penetración. También, a discreción del Director de Juego, los magos que se someten al Sacrificio de Odín (descrito anteriormente) pueden recibir un Descubrimiento automático para el desarrollo de la Magia rúnica Hermética."
+    },
+    {
+     "p": "Hay que tener en cuenta que la Orden de Hermes es generalmente considerada como en guerra con la Orden de Odín - como muchos magos piensan de los vitkir - y lo ha estado desde el siglo IX. Esto puede hacer las cosas difíciles para los magos que deseen aprender de un vitki vivo. Tal vez podrían convencerlo de que se uniera a la Orden de Hermes y prestara juramento, dándole cierto grado de seguridad como miembro de la Casa Ex Miscellanea, pero puede que aún haya quienes en la Orden de Hermes cazen a los vitki simplemente por su ascendencia, y puede que se vea obligado a guardar su secreto mágico."
+    }
+   ]
+  }
+ ]
+}

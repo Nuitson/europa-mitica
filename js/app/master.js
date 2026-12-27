@@ -30,6 +30,9 @@ import { masterTablas } from './saga/tablas.js';
 import { masterViaje } from './saga/viaje.js';
 import { openCombate, openPeligros } from './saga/combate.js';
 import { masterCorrespondencia } from './saga/correspondenciamaster.js';
+import { permisosSec } from './saga/permisos.js';
+import { copiasSec } from './saga/copias.js';
+import { borradasSec, refrescaBorradas } from './saga/historial.js';
 import { botonMenos, conConfianza, openSesionConfianza, puntosDe, puntuacion } from './saga/confianza.js';
 
 /* ================================================================== PANTALLA DEL MÁSTER
@@ -126,7 +129,7 @@ const masterPendiente = () => h('section', { class: 'm-sec' }, [h('h2', { class:
 
 /* ---------- OPCIONES: lo que se ajusta de la saga y casi nunca cambia (solo el máster): sus miembros, la invitación y las copias de
    seguridad, cuál es la alianza principal, la contabilidad de la alianza y las reglas caseras con el material de blogs */
-const O_TABS = [['saga', 'Miembros y copias'], ['alianza', 'Alianza principal'], ['contabilidad', 'Contabilidad y vis'], ['estudio', 'Estudio'], ['oficiales', 'Nuevas reglas oficiales'], ['homebrew', 'Homebrew']];
+const O_TABS = [['saga', 'Miembros y copias'], ['alianza', 'Alianza principal'], ['contabilidad', 'Contabilidad y vis'], ['estudio', 'Estudio'], ['permisos', 'Permisos'], ['oficiales', 'Nuevas reglas oficiales'], ['homebrew', 'Homebrew']];
 function viewOpciones(tab) {
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Opciones', null]]));
@@ -151,6 +154,7 @@ function viewOpciones(tab) {
   else if (cur === 'alianza') content.appendChild(principalSec());   // which covenant is the characters'
   else if (cur === 'contabilidad') { content.appendChild(contabilidadSec()); content.appendChild(visSec()); }   // visSec: how much vis the saga has
   else if (cur === 'estudio') content.appendChild(estudioSec());
+  else if (cur === 'permisos') content.appendChild(permisosSec());   // what the players may do by hand, section by section
   else if (cur === 'oficiales') content.appendChild(reglasOfSec((patch, msg) => writeEstado(patch(), msg), canWrite()));   // the optional rules of the official supplements
   else { content.appendChild(masterHomebrew()); content.appendChild(masterHbContent()); }
 }
@@ -415,7 +419,7 @@ function librosEstado() {
       if (LIBROS.libros[ab]) x.abs[ab] = (x.abs[ab] || 0) + 1;
       x[sh.id === 'virtudes' ? 'v' : 'd']++;
       if (iD >= 0 && String(r[iD] || '').trim()) x.desc++;
-      if (LIBROS.es[ab + '|' + r[iN] + '|' + pag]) x.es++;
+      if (pag.split(/;\s*/).some(q => LIBROS.es[q.split(/\s+/)[0] + '|' + r[iN] + '|' + q])) x.es++;
     });
   }));
   // the books the web knows (data/libros.json) without any entry yet («El Tribunal de Iberia») are listed too
@@ -800,7 +804,7 @@ function masterWeb() {
         catch (e) { toast(e.message || 'No se ha podido asignar.'); s.value = autores['personajes/' + p._id] || ''; }
       });
       const n = entriesOf(p._id).filter(e => !e.paquete).length;
-      const borrar = confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await borrarPj(p._id)) pintaAsignar(); });
+      const borrar = confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await borrarPj(p._id)) { pintaAsignar(); refrescaBorradas(); } });
       asig.appendChild(h('div', { class: 'member pj-row' }, [h('div', { class: 'member-t' }, [h('b', { text: p.nombre }),
         h('small', { text: [p.tipo, p.porElegir === true && p.publicado === false ? 'por elegir' : '', p.jugador ? 'jugador: ' + p.jugador : '', n ? (n === 1 ? '1 estación' : n + ' estaciones') : ''].filter(Boolean).join(' · ') })]), s, borrar]));
     });
@@ -848,6 +852,8 @@ function masterWeb() {
   sec.appendChild(h('h3', { class: 'm-sub', text: 'Copia de seguridad' }));
   sec.appendChild(h('p', { class: 'note', text: 'Una copia de todos los personajes, estaciones y movimientos en un archivo, con las hojas de cálculo de la saga si las tiene. Importarla junta su contenido con el de la saga (las hojas que traiga sustituyen a las que hay); marca la casilla para sustituir todo lo demás.' }));
   sec.appendChild(h('div', { class: 'actions' }, [down, up, file, h('label', { class: 'chk', for: 'm-repl' }, [repl, h('span', { text: 'Sustituir lo que hay' })])]));
+  sec.appendChild(copiasSec());     // the ones the server keeps (saga/copias.js)
+  sec.appendChild(borradasSec());   // deleted sheets (saga/historial.js)
   // the images that nothing names (left over from an import or a save that failed halfway): found by the server, and deleted after asking
   const imgBox = h('div', { class: 'actions' });
   const mb = n => (n / 1048576).toLocaleString('es', { maximumFractionDigits: 1 }) + ' MB';

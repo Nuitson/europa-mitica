@@ -22,6 +22,7 @@ import { pifiaDoble } from './reinosregla.js';
 import { TABLETAS } from './bibliotecalibro.js';
 import { autoGuardado } from './autoguardado.js';
 import { caras, cajaDado, ceros, dadosDe, dadosVerdad, estresN, lee, nota, num, salida, simple, simpleDe } from './crepcomun.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const esMaster = () => S.owner === true && canWrite();
 
@@ -47,6 +48,7 @@ function tiraLanzamiento(o) {
     + (fx.ok ? 'El hechizo tiene éxito' : 'El hechizo no tiene éxito') + (fx.fat ? ' y pierde ' + fx.fat + (fx.fat === 1 ? ' nivel' : ' niveles') + ' de Fatiga' + (o.ritual ? ' (por agotamiento, se recuperan tras una buena noche de sueño)' : '') : ' y no pierde Fatiga') + '.'
     + (herida ? ' Como le quedan ' + Math.max(0, quedan) + ', además: ' + M.HERIDA_NOM[herida] + '.' : '')
     + (fx.ok && pen > 0 ? ' Penetración: ' + pen + ' + su bono de Penetración (' + (habLevel(c, 'Penetración') + numv(pj.penBono)) + ').' : fx.ok ? ' Penetración: 0 o menos con la tirada sola: no atraviesa ninguna Resistencia Mágica, ni de 0.' : '');
+  anotaTirada({ n: 'Hechizo: ' + (x.n || ''), pj: id, d: d, tipo: plano ? 'simple' : 'estres', total: total, mod: punt, fd: nivel, exito: !d.pifia && fx.ok });
   const box = h('div', { class: 'mg-res' }, [h('p', { class: 'note', text: txt })]);
   const acts = h('div', { class: 'actions' });
   if (canWrite() && id && (fx.fat || herida)) {
@@ -132,6 +134,7 @@ function pCrep(ctx) {
     const mia = fis[0] || estres(1), d2 = fis[1] || dadoEstres();
     const mio = mia.pifia ? 0 : mia.v + st.vit + st.conc + st.vim, df = st.inf + st.pts + st.sab + st.aura + d2.v;
     const ok = !mia.pifia && mio >= df;
+    anotaTirada({ n: 'Crepúsculo: evitarlo', pj: id, d: mia, total: mio, fd: df, exito: ok });
     o1.textContent = 'Evitarlo: ' + mio + ' (dado ' + mia.txt + ', Vit ' + st.vit + ', Conc ' + st.conc + ', Vim ' + st.vim + ') contra ' + df + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', SE ' + st.sab + ', aura ' + st.aura + ', dado ' + d2.caras.join('→') + ') → '
       + (ok ? 'lo evita (2 minutos).' : mia.pifia ? 'pifia: entra y no podrá comprenderlo.' : 'entra en Crepúsculo.');
     st.entra = !ok; st.noComp = mia.pifia; b3.hidden = ok; efectos.replaceChildren(); o2.textContent = '';
@@ -143,6 +146,7 @@ function pCrep(ctx) {
     const nd = 1 + st.pts, mia = fis[0] || estres(nd), riv = fis[1] || estres(nd);
     const mio = mia.pifia ? 0 : mia.v + st.int + st.sab, rival = riv.pifia ? 0 : riv.v + st.inf;
     const comprende = !st.noComp && mio >= rival, z = ceros(mia), sobra = Math.max(0, mio - st.sab - rival);
+    anotaTirada({ n: 'Crepúsculo: comprenderlo', pj: id, d: mia, total: mio, fd: rival, exito: comprende });
     const t = M.crepTiempo(st.inf, comprende, sobra, z), extra = fis[2] || simple(), pts = st.pts + extra;
     st.res = { comprende: comprende, pts: pts, extra: extra };
     o2.textContent = 'Comprenderlo: ' + mio + ' (dado ' + mia.txt + ', Int ' + st.int + ', SE ' + st.sab + ') contra ' + rival + ' (Inf ' + st.inf + ', dado ' + riv.txt + (riv.pifia ? ', pifia: 0' : '') + ') → '
@@ -211,7 +215,9 @@ function pCert(ctx) {
   const tot = (k, esAtaque) => {
     const s = S2(k), usaTec = esAtaque ? ataca[k] === 'tec' : ataca[k] !== 'tec', arte = valor(k, usaTec), mal = M.malusFat(E.fat[k]) || 0;
     const d = estres(1), v = vis[k][esAtaque ? 0 : 1];
-    return { t: d.pifia ? 0 : arte + (esAtaque ? s.pre : s.per) + d.v + 2 * v + mal, d: d };
+    const t = d.pifia ? 0 : arte + (esAtaque ? s.pre : s.per) + d.v + 2 * v + mal;
+    anotaTirada({ n: 'Certamen: ' + (esAtaque ? 'ataque' : 'defensa'), pj: k === 'a' ? ctx.id : undefined, pjN: nom(k), d: d, total: t });
+    return { t: t, d: d };
   };
   const nom = k => (k === 'a' ? pj.nombre : lado.b.n || 'Rival');
   const linea = t => log.appendChild(h('li', { text: t }));
@@ -219,6 +225,7 @@ function pCert(ctx) {
   bIni.addEventListener('click', () => {
     const r = { a: estres(1), b: estres(1) };
     const t = { a: r.a.pifia ? 0 : S2('a').rap + S2('a').prec + r.a.v, b: r.b.pifia ? 0 : S2('b').rap + S2('b').prec + r.b.v };
+    for (const k of ['a', 'b']) anotaTirada({ n: 'Certamen: iniciativa', pj: k === 'a' ? ctx.id : undefined, pjN: nom(k), d: r[k], total: t[k] });
     E.orden = t.a >= t.b ? ['a', 'b'] : ['b', 'a'];
     linea('Iniciativa: ' + nom('a') + ' ' + t.a + ', ' + nom('b') + ' ' + t.b + '. Actúa primero ' + nom(E.orden[0]) + '.');
   });
@@ -262,6 +269,7 @@ function pConc(ctx) {
   const b = h('button', { type: 'button', class: 'btn' }, 'Tirar la Concentración');
   b.addEventListener('click', () => {
     const v = calcDf(), d = estres(1), cc = habLevel(c, 'Concentración'), t = d.pifia ? 0 : d.v + numv(car.Vitalidad) + cc, ok = t >= v;
+    anotaTirada({ n: 'Concentración', pj: ctx.id, d: d, total: t, fd: v, exito: ok });
     let s = 'Dado ' + d.txt + ' + Vitalidad ' + sgn(numv(car.Vitalidad)) + ' + Concentración ' + cc + ' = ' + t + ' contra ' + v + ': ' + (ok ? 'mantiene la concentración.' : 'pierde la concentración y el hechizo no tiene éxito.');
     if (!ok && st.estres) { const n = 2 + botchAura(pj, c), dd = Array.from({ length: n }, () => simple() % 10); s += ' Por si pifia (' + n + ' dados de pifia): ' + dd.join(', ') + (dd.includes(0) ? ': pifia, y gana ' + dd.filter(x => x === 0).length + ' Puntos de Informidad.' : ': no pifia.'); }
     out.textContent = s;
@@ -282,6 +290,7 @@ function pRapido(ctx) {
   const b1 = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar la velocidad de lanzamiento');
   b1.addEventListener('click', () => {
     const d = estres(1), rap = numv(car.Rapidez), pr = habLevel(c, 'Precisión'), pen = M.penRapido(v.n), t = d.pifia ? 0 : d.v + rap + pr + pen;
+    anotaTirada({ n: 'Lanzamiento rápido: velocidad', pj: ctx.id, d: d, total: t, fd: v.df || null, exito: v.df ? t >= v.df : null });
     o1.textContent = 'Velocidad: dado ' + d.txt + ' + Rapidez ' + sgn(rap) + ' + Precisión ' + pr + (pen ? ' ' + sgn(pen) + ' (hechizo ' + v.n + ' del asalto)' : '') + ' = ' + t + (v.df ? ' contra ' + v.df + ': ' + (t >= v.df ? 'a tiempo.' : 'tarde: no puede lanzar más hechizos este asalto; puede anular el hechizo sin riesgo.') : '. Compárala con el Factor del narrador (en combate, la Iniciativa del rival).');
   });
   root.append(b1, o1);
@@ -293,6 +302,7 @@ function pRapido(ctx) {
     if (punt0 == null) { o2.textContent = 'Elige una Técnica y una Forma.'; return; }
     const punt = punt0 - 10, bot = 1 + 2 + botchAura(pj, c) - (v.modo === 'dom' ? dom : 0), d = v.modo === 'sin' ? { v: 0, caras: [0], pifia: false, txt: 'sin dado' } : estresN(bot);
     const t = d.pifia ? 0 : v.modo === 'dom' ? punt + d.v : M.espontaneo(punt, d.v, v.modo === 'conf');
+    if (v.modo !== 'sin') anotaTirada({ n: 'Hechizo rápido: ' + v.tec + ' ' + v.forma, pj: ctx.id, d: d, total: t });
     o2.textContent = 'Puntuación ' + punt0 + ' − 10 = ' + punt + (v.modo === 'sin' ? ', entre 5' : v.modo === 'conf' ? ' + dado ' + d.txt + ', entre 2' : ' + dado ' + d.txt) + ' = total de lanzamiento ' + t + (d.pifia ? ' (pifia: ' + ceros(d) + ' Puntos de Informidad)' : '') + '. '
       + (v.modo === 'conf' ? 'Pierde 1 nivel de Fatiga al terminar. ' : '') + 'Como defensa: con la mitad del nivel del hechizo atacante (' + Math.ceil(t / 2) + ' basta para frenar ataques de nivel ' + t * 2 + ') se protege; un total que iguale o supere el nivel del hechizo atacante lo neutraliza.';
   });
@@ -300,7 +310,7 @@ function pRapido(ctx) {
   const fm = { mag: 3 }, o3 = salida(), b3 = h('button', { type: 'button', class: 'btn ghost' }, 'Averiguar la Forma del efecto');
   root.append(nota('Para defenderse con un lanzamiento rápido hay que conocer la Forma del hechizo. Si el lanzador es un magus que habla y gesticula, se sabe sola; con gestos sutiles o en otras circunstancias, Percepción + Atención contra 15 − magnitud.'),
     h('div', { class: 'fld-row' }, [num('magnitud del efecto', 3, x => { fm.mag = numv(x); }).el, b3]), o3);
-  b3.addEventListener('click', () => { const d = estres(1), a = habLevel(c, 'Atención'), t = d.pifia ? 0 : d.v + numv(car['Percepción']) + a, df = 15 - fm.mag; o3.textContent = 'Dado ' + d.txt + ' + Percepción ' + sgn(numv(car['Percepción'])) + ' + Atención ' + a + ' = ' + t + ' contra ' + df + ': ' + (t >= df ? 'reconoce la Forma.' : 'no la reconoce.'); });
+  b3.addEventListener('click', () => { const d = estres(1), a = habLevel(c, 'Atención'), t = d.pifia ? 0 : d.v + numv(car['Percepción']) + a, df = 15 - fm.mag; anotaTirada({ n: 'Averiguar la Forma', pj: ctx.id, d: d, total: t, fd: df, exito: t >= df }); o3.textContent = 'Dado ' + d.txt + ' + Percepción ' + sgn(numv(car['Percepción'])) + ' + Atención ' + a + ' = ' + t + ' contra ' + df + ': ' + (t >= df ? 'reconoce la Forma.' : 'no la reconoce.'); });
   // apuntar
   root.appendChild(h('h4', { class: 'sh-rub', text: 'Apuntar' }));
   root.appendChild(nota('Un hechizo lanzado sobre otra cosa para afectar a alguien de forma indirecta (una roca sobre su cabeza, un foso bajo sus pies) ignora su Resistencia Mágica, pero hay que acertar. Se trata como un Total de Ataque. El objetivo directo Individuo no da bono; cada escalón de objetivo por encima del Individuo, +6.'));
@@ -309,6 +319,7 @@ function pRapido(ctx) {
     h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: true, onchange: ev => { ap.estres = ev.target.checked; } }), h('span', { text: 'Bajo presión (dado de estrés)' })])]));
   b4.addEventListener('click', () => {
     const d = ap.estres ? estres(1) : { v: simple(), caras: [0], pifia: false, txt: '' }, pr = habLevel(c, 'Precisión'), bono = M.bonoApuntar(ap.esc), t = d.pifia ? 0 : d.v + numv(car['Percepción']) + pr + bono - Math.max(0, ap.n);
+    anotaTirada({ n: 'Apuntar', pj: ctx.id, d: d, tipo: ap.estres ? 'estres' : 'simple', total: t });
     o4.textContent = 'Dado ' + (ap.estres ? d.txt : d.v) + ' + Percepción ' + sgn(numv(car['Percepción'])) + ' + Precisión ' + pr + (bono ? ' + ' + bono + ' (escalones)' : '') + (ap.n ? ' − ' + ap.n + ' (objetivos)' : '') + ' = ' + t + '. Compáralo con la Defensa del objetivo como un ataque.';
   });
   root.append(h('div', { class: 'actions' }, b4), o4);
@@ -352,6 +363,7 @@ function pManu(ctx) {
   const b = h('button', { type: 'button', class: 'btn' }, 'Tirar la Precisión');
   b.addEventListener('click', () => {
     const df = pinta(), d = estres(1), pr = habLevel(c, 'Precisión'), cv = numv(car[st.car]), t = d.pifia ? 0 : d.v + cv + pr;
+    anotaTirada({ n: 'Manufactura con Rego', pj: ctx.id, d: d, total: t, fd: df, exito: !d.pifia && t >= df });
     out.textContent = 'Dado ' + d.txt + ' + ' + st.car + ' ' + sgn(cv) + ' + Precisión ' + pr + ' = ' + t + ' contra ' + df + ': '
       + (d.pifia ? 'pifia. «Una pifia consigue que la falla pase desapercibida (es decir, el objeto parece normal), hasta que se haga patente en el momento menos oportuno.»'
         : t >= df ? 'lo consigue: el trabajo queda como lo haría el artesano.' : 'falla. «Un fallo hace que el hechizo produzca una porquería en lugar de algo útil.»');
@@ -398,6 +410,7 @@ function pTableta(ctx) {
   b.addEventListener('click', () => {
     const d = estresN(1 + botchAura(pj, c)), total = d.pifia ? 0 : base() + d.v, margen = total - st.nivel, r = resultadoTableta(margen, st.nivel), z = ceros(d);
     const est = estadoFisico(pj), quedan = est.tr.length - 1 - est.fl, herida = M.heridaPorFatiga(quedan, r.fat), inf = r.inf + z;
+    anotaTirada({ n: 'Tableta de lanzamiento', pj: id, d: d, total: total, fd: st.nivel, exito: r.ok });
     const box = h('div', { class: 'mg-res' }, [h('p', { class: 'note', text: 'Dado de estrés ' + (d.pifia ? d.txt + ' (pifia: el total se queda en 0)' : caras(d)) + ' + ' + base() + ' = ' + total + ' contra nivel ' + st.nivel + ' (' + sgn(margen) + '): '
       + (r.ok ? 'el hechizo sale' : 'el hechizo no sale') + '; pierde ' + r.fat + (r.fat === 1 ? ' nivel' : ' niveles') + ' de Fatiga' + (r.inf ? ' y gana ' + r.inf + (r.inf === 1 ? ' Punto' : ' Puntos') + ' de Informidad' : '') + '.'
       + (z ? ' La pifia da ' + z + (z === 1 ? ' Punto' : ' Puntos') + ' de Informidad más.' : '') + (herida ? ' Como le quedan ' + Math.max(0, quedan) + ' niveles de Fatiga, además: ' + M.HERIDA_NOM[herida] + '.' : '') + (inf >= 2 ? ' Con 2 o más Puntos de Informidad debe tirar para evitar el Crepúsculo.' : '') + ' El hechizo conserva la impronta del autor de la tableta.' })]);

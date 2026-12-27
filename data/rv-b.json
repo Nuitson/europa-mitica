@@ -1,0 +1,1584 @@
+{
+ "fuente": "«Magia Rival» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "b-hermandad",
+   "n": "La Hermandad de Augusto",
+   "pags": "44-48",
+   "pdf": 44,
+   "bloques": [
+    {
+     "h": "Hermandad de Augusto"
+    },
+    {
+     "p": "Más allá de los límites de la Europa mítica hay muchas amenazas para la Orden de Hermes, que desafían la seguridad de la Orden. Pero incluso dentro de su propio territorio existe otra amenaza, una secreta y poderosa fraternidad de hechiceros de la corte que se esconden a plena vista, protegidos por sus poderosos mecenas de la nobleza. La Orden desdeña a la mayoría de los hechiceros de la corte como charlatanes, o Hechiceros Limítrofes ineficaces en el mejor de los casos, y es difícil actuar contra ellos sin interferir con los mundanos más poderosos. Arrogantemente, la Orden los ha desestimado como irrelevantes, meros artistas a sueldo que realizan tareas que están por debajo de la dignidad de cualquier Mago Hermético. Esta es una arrogancia que podría ser la caída de la propia Orden; para los hechiceros de la corte verdaderamente poderosos, unidos por una sociedad secreta que no conoce fronteras nacionales, se confabulan y se preparan para el día en que el nuevo emperador de su elección ascienda al trono de un dominio igual al del Imperio Romano."
+    },
+    {
+     "caja": "¿Es la Hermandad una amenaza?",
+     "p": [
+      "No es de extrañar que un pequeño grupo de magos estudiosos sueñe con regresar al Imperio Romano. Muchos en la Orden de Hermes pueden sentir simpatía por hombres de letras tan tolerantes e instruidos, pero los consideran poco más que soñadores. Sin embargo, el descubrimiento de un almacén perdido durante mucho tiempo de conocimiento mágico en el Reino de Sicilia, donde sus ideas inusuales podrían arraigarse, los ha llevado de soñadores utópicos a un grupo que en realidad podría jugar por el poder. Aunque su magia es limitada, si volviesen las atenciones de sus mundanos seguidores contra la Orden de Hermes, entonces podría producirse un terrible derramamiento de sangre. Aunque su magia puede ser relativamente débil, las espadas y las armas de asedio de sus aliados no lo son. La Orden de Hermes existe por el Código, y el Código prohíbe la guerra contra los mundanos. Si los nobles mundanos tomaran las armas contra la Orden, ¿podría la Orden oponerse a ellos?"
+     ]
+    },
+    {
+     "h": "Secretos de la Hermandad de Augusto"
+    },
+    {
+     "p": "La Hermandad de Augusto es un grupo de potenciales rivales de la Orden de Hermes, que existe en las cortes de la Europa Mítica en 1220. Como sociedad secreta, son peligrosos no sólo por su gran capacidad mágica, sino también por sus intrigas políticas y su invisibilidad para la Orden. Aunque la Orden no sabe casi nada de estos poderosos hechiceros, los Augustinos son muy conscientes de la Orden de Hermes, y la observan con gran desconfianza."
+    },
+    {
+     "p": "La fraternidad mágica no incluye, por supuesto, a la gran mayoría de los hechiceros de la corte, incluso en lugares como la corte de Federico II donde su influencia está arraigada. La mayoría de estos empleados son simplemente charlatanes, o académicos que persiguen la filosofía experimental (ver Art & Academe). ¿Cuán fuerte es la influencia de los pocos verdaderos hechiceros, cuán poderosas son sus conexiones políticas, cuán poderoso es su alcance? Puede haber tan sólo una docena o hasta trescientos hermanos activos (aunque menos comunes debido a un fuerte prejuicio cultural contra las mujeres, algunas damas excepcionales instruidas son admitidas en el grupo)."
+    },
+    {
+     "p": "Los extraños que presencian un rito de estos hechiceros pueden sospechar que son paganos, o al menos herejes. Si bien es cierto que muchos de los hechiceros pueden adoptar en privado puntos de vista panteístas o politeístas, la religión pagana clásica o creencias heréticas como la reencarnación de las almas, el grupo no tiene en realidad ninguna doctrina religiosa en común. Se adhieren a la tolerancia en cuestiones de fe y conciencia, y como tal cruzan las divisiones religiosas. Su aceptación abierta de los candidatos, independientemente de su origen étnico y su educación, les permite funcionar en toda la Europa mítica. De hecho, sus ambiciones son pedagógicas en su dedicación al renacimiento y apoyo de la literatura clásica; mágicas como herederos de los secretos mágicos perdidos de una de las figuras más grandes de la antigüedad pagana, el hechicero-poeta Virgilio; y políticas en el sentido de que se esfuerzan nada menos que por la recreación del Imperio Romano en los días de gloria de Augusto."
+    },
+    {
+     "p": "La Hermandad conoce a la Orden, aunque su información es incompleta. Buscan conocer a la Orden, que se encuentra fuera de la sociedad feudal y que, en última instancia, es probable que intente conservar su autonomía en lugar de servir al imperio de la Hermandad. Aunque instruidos, muchos magos herméticos les parecen unos forajidos incultos e inmorales, al margen de la sociedad feudal que alberga a la Hermandad. Los miembros de la Hermandad se enorgullecen de su aprendizaje y de su Etiqueta, y se sienten como en casa en las cortes de la Europa Mítica. Sin embargo, incluso los hechiceros de la Hermandad son extraños por necesidad, ya que todos sufren de los castigos negativos del Don a la interacción social, y tienen una mente extremadamente displicente e independiente. Mientras que la Hermandad tiende a favorecer a los que tienen el Don Silencioso y características de Comunicación y Presencia extremadamente altas, sus luchas internas han impedido durante décadas cualquier esfuerzo real unido contra la Orden. Recientemente, sin embargo, la Hermandad se ha enterado de la existencia de la Parma Mágica, o mejor dicho, se ha enterado de que no es un hechizo, y ahora están conspirando activamente para aprender el secreto. Sólo cuando hayan logrado aprender y difundir la Parma Mágica entre sus compañeros, podrán esperar enfrentarse a la Orden. Son un grupo pequeño en comparación con la Orden de Hermes, pero extremadamente potente en su propia área de experiencia mágica."
+    },
+    {
+     "h": "Historia de la Hermandad de Augusto"
+    },
+    {
+     "p": "En 1130, Roger II fue declarado rey de Sicilia. Sus antepasados fueron los normandos que habían capturado el sur de Italia, y formaron una nueva aristocracia que gobernaba sobre la población lombarda, árabe y helénica. El área también era religiosamente diversa, con cristianos latinos, cristianos ortodoxos, musulmanes y judíos. Pronto extenderá su soberanía por todo el sur de Italia. La ciudad de Nápoles decidió abrir sus puertas y unirse al reino de Roger. Sin embargo, cuando más tarde estalló una revuelta, la ciudad de Nápoles se unió a los rebeldes. La caballería sarracena de Roger devastó el campo que la rodeaba, y se envió una flota de sesenta barcos para asaltar el puerto, pero Nápoles consiguió resistir con éxito. Finalmente la ciudad optó por someterse, y se negociaron términos notablemente pacíficos que dejaron a la ciudad sin saquear y a su clase dominante al mando e impune."
+    },
+    {
+     "p": "En 1135 Nápoles se levantó de nuevo con los barones del sur, y debido a la leyenda de sus muros inexpugnables se llenó rápidamente de gente que huyó de los combates. El ejército de Roger asedió, pero con el calor del verano se produjo el desastre. Atacado por nubes de moscas y enjambres de alimañas, que fueron seguidos rápidamente por una terrible plaga, el ejército se desintegró y el asedio se levantó. En septiembre de 1136 Roger intentó de nuevo tomar la ciudad a través del puerto con una flota enorme. Justo cuando la derrota de la ciudad parecía inevitable, surgió una tremenda tempestad que dispersó y hundió a la mayor parte de la flota y destruyó a las fuerzas invasoras."
+    },
+    {
+     "p": "En el verano de 1139 el propio Papa dirigió un ejército para atacar el Reino de Sicilia, hasta que fue capturado en una emboscada y obligado a ceder Capua a Roger. Después de despedirse de las tropas bizantinas, imperiales y ahora papales, Roger dirigió su atención a la venganza. Los nobles rebeldes fueron colgados, ahogados o arrojados gritando desde las torres, mientras Roger se vengaba terriblemente de aquellos que le habían traicionado sus juramentos. Finalmente en 1139, Nápoles se sometió una vez más a Roger, de nuevo en condiciones muy favorables. Pero para el rey Roger ya estaba claro que algo extraño, quizás mágico, estaba detrás de la increíble fuerza de la ciudad."
+    },
+    {
+     "c": "La historia de Ludowicus"
+    },
+    {
+     "p": "En agosto de 1139, los ciudadanos de Nápoles tenían motivos para la temer la ira de Roger. Cuando un erudito normando llegó a las puertas y declaró que había venido a buscar la tumba del antiguo poeta romano Virgilio, no se planteó ninguna objeción. Este inglés, Ludowicus, seguramente fracasaría Magia Rivalen una búsqueda tan tonta. Sin embargo, algunos estaban asustados, ¿no decían las leyendas que mientras los huesos de Virgilio durmieran pacíficamente en la ciudad, nunca podría caer en manos de un enemigo, o ser saqueada? Durante los calurosos días de verano, unos curiosos muchachos siguieron al erudito, mientras husmeaba alrededor de las antiguas ruinas romanas, y trepaban sobre pilas de mampostería en ruinas. Fueron los gritos de esos chicos los primeros que despertaron a la multitud: ¡el inglés había desaparecido! Lo habían estado siguiendo, y de repente había desaparecido ante sus ojos, cerca de una colina rocosa, a una milla de la ciudad."
+    },
+    {
+     "p": "La mayoría de la multitud asumió que los chicos estaban mintiendo, pero unos cuantos curiosos y un puñado de soldados decidieron esperar y ver si el erudito regresaba tan misteriosamente como había partido. Poco después de la medianoche, con la luna llena en lo alto, su paciencia fue recompensada y se apoderaron del desafortunado erudito. Ludowicus estaba agarrando un gran libro y cargando un saco que temblaba siniestramente. Nadie vió de dónde venía, y cuando se le interrogó sólo pudo decir \"la tumba\", pero curiosamente fue incapaz de llevar a sus captores allí."
+    },
+    {
+     "p": "Cansada de interrogar al académico asustado, la multitud dirigió su atención al libro, escrito en latín. Pero pocos estaban dispuestos a mirar las palabras en su interior, pues ¿no era Virgilio el más grande de los hechiceros? El saco llamó más la atención. Dentro del saco había un esqueleto humano - Ludowicus había tenido éxito en su búsqueda, y encontró los mismos huesos de Virgilio, el poeta más grande que jamás haya existido."
+    },
+    {
+     "p": "Los ciudadanos de Nápoles tenían motivos para estar nerviosos. Dentro del gran castillo junto al puerto había un curioso huevo de cristal, y dentro había un pequeño modelo de la ciudad. Este fue el paladio hecho por Virgilio cuando era el primer ministro de Marcelo, el gobernador romano de la ciudad. Mientras permaneció a salvo, Nápoles fue inmune a ser tomada por la fuerza. Esta tradición se tomaba tan en serio que los soldados vigilantes la custodiaban día y noche. Era bien sabido que la razón por la que no había moscas en la ciudad se debía a otro talismán creado por el gran mago: la estatuilla de una mosca de bronce que adornaba una de las murallas de la ciudad. Incluso el monte Etna se mantuvo tranquilo hasta tiempos recientes por la estatua de un arquero, que cuando amenazaba entrar en erupción, lanzaba una flecha de puro fuego. Al tocar el volcán, la flecha lo volvía a dejar inactivo, salvando sin duda a la ciudad muchas veces. La estatua estaba ahora rota, su magia se disipó después de que un curioso campesino la golpeara, pero aún quedaban algunas de las obras de Virgilio. Cualquier corte de carne en la gran losa de mármol en el mercado de la carne duraría un mes entero, y todos los productos de ese mercado eran inmunes a los gusanos y a las cosas que se arrastran. ¿O qué decir del rostro curioso de boca abierta, que hasta hace poco tiempo se utilizaba para poner a prueba la fidelidad de las esposas de los ciudadanos? Si una adúltera colocaba sus dedos dentro de la boca, y se enfrentaba a los grandes ojos de la piedra redonda jurando su inocencia de las acusaciones, la boca se cerraba, mordiéndole los dedos y dejándola enfrentarse a la humillación y al desprecio de su agraviado esposo y sus espectadores. Todas estas maravillas y muchas más fueron el legado de la magia de Virgilio, mago y amigo de la ciudad de Nápoles."
+    },
+    {
+     "p": "Mientras la curiosa turba miraba los huesos del saco, el cielo se desgarró por los relámpagos, y los truenos rugieron cuando una poderosa tempestad llegó desde el mar. Ludowicus fue capturado y llevado al Castello dell'Ovo, el Castillo del Huevo, para ser interrogado, mientras los mares se agitaban y los cielos lloraban su rabia ante su sacrilegio."
+    },
+    {
+     "p": "Al abrigo de las murallas, los atemorizados dirigentes de Nápoles exigieron una explicación. En latín suave y practicado, Ludowicus se dirigió a ellos. Confirmó el peor de sus miedos: era un agente de Roger II, vino por encargo del rey, y de hecho había encontrado la tumba. Les habló del epitafio sobre la puerta - \"Mantua fue mi lugar de nacimiento; morí en Calabria; y ahora descanso en Parthenope. \"Canté sobre pastos, granjas y líderes. - inscrito en la piedra y sombreado por un gran laurel. Explicó cómo se había enterado de una antigua leyenda que lo llevó finalmente al lugar correcto."
+    },
+    {
+     "p": "En los primeros días del cristianismo, San Pablo fue llevado prisionero a Roma, donde se enteró de la profecía de Cristo en la Cuarta Égloga de Virgilio mientras estaba en la cárcel. Estaba angustiado de que un hombre tan grande pudiera haber muerto antes de escuchar el Evangelio, así que se dirigió a Nápoles y encontró la tumba de Virgilio a las afueras de la ciudad. Pablo entró, y fue allí confrontado por dos grandes hombres con martillos de plata, que silenciosamente caminaban hacia él con los poderosos martillos de guerra, pero Dios lo protegió y fue capaz de pasar. Dentro de la tumba encontró doce estatuas de bronce con mayales, que lo golpeaban con furia, pero una vez más Dios lo protegió y pudo atravesarlo, para llegar a la sala de mosaicos en la que yacía el sarcófago de Virgilio. La habitación estaba iluminada por una lámpara que todavía ardía después de muchos años (y aún hoy arde, aseguró Ludowicus a los oyentes), y contenía un libro de magia y ciertos documentos dirigidos a Pablo. La carta revelaba que Virgilio había previsto tan claramente la venida de Cristo que había muerto devoto y seguidor del cristianismo, aunque dos décadas antes del nacimiento de Cristo."
+    },
+    {
+     "p": "Los ciudadanos se sorprendieron, pero no dudaron de la veracidad de la historia. Los soldados se apresuraron a entrar de la tormenta - pero no pudieron encontrar la tumba. Incluso al amanecer, cuando la tormenta terminó tan abruptamente como se desató, Ludowicus fue incapaz de volver sobre sus pasos hasta el lugar. Los ciudadanos se enfrentaban ahora a un dilema: si mataban a Ludowicus, el rey Roger se vengaría brutalmente. Sin embargo, los huesos de Virgilio nunca podrían salir de la ciudad. Al final buscaron un compromiso. Dejaron que el mago regresara a Sicilia tomando el libro, pero los huesos fueron colocados en un nicho en el Castillo della Ovo, detrás de una rejilla cerrada del tipo que se encuentra protegiendo Reliquias, y dos soldados se dispusieron para vigilarlos día y noche."
+    },
+    {
+     "p": "Esta es la historia hasta donde la Orden de Hermes la conoce, y algunos eruditos se han preguntado qué mago escondía el seudónimo Ludowicus, y a qué casa pertenecía. Unos pocos se han puesto en camino para ver si la regio de la tumba de Virgilio existe realmente, pero si alguno la ha encontrado no han regresado. Ludowicus no regresó a Nápoles, sino que pasó el resto de sus días en la corte de Roger II, relacionándose con musulmanes, griegos y latinos, mientras leía en silencio los ritos paganos del libro mágico de Virgilio. Se dio cuenta de que había recuperado uno de los más grandes tomos mágicos jamás escritos, y tan pronto como hubo memorizado su contenido, lo arrojó al fuego para que nadie más pudiera leerlo. Sin embargo, el secreto no perecía, pues así como Virgilio escribió sobre el nuevo imperio del divino Augusto, Ludowicus, un humilde hechicero de la corte, soñaba con un nuevo imperio para unir Europa y conquistar el mundo. Fundó una sociedad secreta de hechiceros para llevar a tal Emperador a su destino, y para gobernar como una nueva aristocracia mágica bajo el tirano heroico que ellos mismos se proponen levantar."
+    },
+    {
+     "p": "Tales son los orígenes de la Hermandad de Augusto. Basada en la potente magia que Ludowicus recuperó de la tumba, la sociedad secreta ha desarrollado un sistema de magia que es marcadamente diferente al sistema Hermético, pero todavía poderoso en su propio ámbito especializado."
+    },
+    {
+     "p": "¿Quién era Virgilio, cuyo legado mágico abraza la Hermandad? Todos en la Europa mítica, desde los campesinos hasta los señores, han oído su nombre. Saben que fue un gran mago pagano que vivió justo antes de Cristo, y predijo su nacimiento en uno de sus poemas. Como Merlín, era un gran mago, y sobre todo un gran profeta, que podía ver los acontecimientos en tierras lejanas y recibía visiones del futuro. Uno de los hombres más inteligentes que jamás haya existido, fue engañado por una simple mujer y humillado por sus artimañas, convirtiéndose en una lección objetiva para todos los hombres. Escribió el mayor poema épico de la historia antigua -La Eneida, un relato de la Guerra de Troya y la fundación de Roma- cuya comprensión es necesaria para entender las pretensiones de muchas dinastías de descender del héroe Eneas y sus seguidores. Para el instruido, La Eneida es también el libro utilizado para enseñar latín y gramática. Cualquiera que posea una puntuación en latín o Artes Liberales ha leído muchos de sus pasajes, y se ha visto obligado a interpretarlos en su lengua vernácula, lo que les ha hecho familiarizarse con este libro quizás más que con cualquier otro. Cada persona instruida sabe algo de la vida de Virgilio, y las historias sobre él contadas en posadas, por trovadores en la corte, y en el mercado. En efecto, la biografía de Virgilio aparece en el anverso de casi todos los textos gramaticales utilizados por los aprendices."
+    },
+    {
+     "caja": "¿Qué Virgilio es éste?",
+     "p": [
+      "Se llamaba Vergilius; Virgilio es la forma moderna en castellano. Otros utilizan el Vergil más preciso, mientras que en la Edad Media se le llamaba a menudo Virgilius. Virgilio, como se describe en esta biografía -basada en la Vida de Aelius Donatus, con las historias legendarias tejidas más tarde- no tiene ninguna semejanza con el poeta histórico. Esta representación es exacta parar el Virgilio tal y como fue representado en el siglo XIII, sin embargo, por el siglo XV su leyenda cambió para incluir el diabolismo, la nigromancia, el control de los espíritus, y todo tipo de adiciones fantásticas de los Romances. Estos cuentos salvajes, en los que Virgilio es casi irreconocible, probablemente empiezan a surgir a principios de los años 1200, y por 1300 las historias de Virgilio engañando al diablo, tratando con hadas, y volando a través de los cielos en un barco mágico a una montaña de hierro para robar una gema mágica que contiene un demonio se están volviendo populares entre los narradores de historias. Tener algunas de estas historias circulando en el escenario de tu saga oscurecerá la verdadera magia de Virgilio, y puede ser que algunos mitos fueron deliberadamente difundidos por la Hermandad de Augusto para ocultar sus secretos. En la Europa mítica, Virgilio era un gran mago, a menos que su compañía decida lo contrario."
+     ]
+    },
+    {
+     "c": "La biografía de Virgilio"
+    },
+    {
+     "p": "Publius Vergilius Maro, a quien conocemos como Virgilio, nacido en Mantua de padres humildes. Su padre era un apicultor empleado por un mago invocador. Se casó con la hija del mago y se hizo rico comprando bosques."
+    },
+    {
+     "p": "Virgilio nació no lejos de Mantua. Su madre tuvo un sueño auspicioso de un laurel que brotaba a sus pies. Al día siguiente, mientras caminaba para ver a una amiga, se puso de parto y dio a luz al niño en una zanja. El bebé tenía modales tan suaves que no lloró al nacer. Como era costumbre, en el lugar del nacimiento se plantó un álamo que creció más alto que cualquier otro en la región. Fue rezado por los campesinos invocando el espíritu de Virgilio durante siglos, hasta que una noche desapareció."
+    },
+    {
+     "p": "El niño fue instruido en literatura, tanto griega como latina, y también se dedicó a la medicina y las matemáticas. Con el tiempo llegó a trabajar como mozo de cuadra en los establos del emperador, donde destacó en medicina veterinaria y se le pagó con pan. En dos ocasiones se le dieron regalos molestos al emperador Augusto: uno era un buen potro y el otro una manada de sabuesos españoles. Virgilio predijo los problemas con ambos regalos, y al escuchar esto tan impresionado estaba el emperador que ordenó que la ración de pan del niño se duplicara."
+    },
+    {
+     "p": "Más tarde, el emperador se preocupó de si realmente era el hijo legítimo de su predecesor. Viendo la gran habilidad de Virgilio para adivinar la verdad de tales asuntos, lo llamó a su palacio para consultarle sobre este delicado asunto. Virgilo le dijo que su padre era panadero, y que le daba pan. El emperador, divertido por la broma, otorgó una enorme riqueza al muchacho."
+    },
+    {
+     "p": "Virgilio se convirtió en un gran hombre de tez morena, propenso a la mala salud por muy buenos que fueran sus tratamientos médicos para los demás. Era reservado y recatado, y como una doncella en su conducta, aunque en su juventud fue un hombre apasionado. De joven se enamoró intensamente de una de las hijas del emperador. La chica lo despreció, prefiriendo admiradores más guapos, hasta que un día, molesta por su persistencia, pareció ceder. Ella le ordenó que se acercara a su torre a medianoche, donde bajaría una canasta desde la ventana y haría que sus sirvientes lo subieran para una noche de amor. Virgilio fue a la torre, encontró la canasta y se subió. Fue elevado hasta que colgaba en lo alto de la plaza, y luego la muchacha hizo que ataran la cuerda y se burló de él por la ventana."
+    },
+    {
+     "p": "Por la mañana, la multitud se reunió y se burló de él, y Virgilio se vio obligado a huir de la ira del emperador. Extremadamente enfadado, juró vengarse de su humillación. Lanzó un gran rito sobre la ciudad de Roma, y todas las llamas de la ciudad se apagaron. Por la noche todo el mundo tenía que andar en la oscuridad. Hizo saber que sólo la muchacha podía dar fuego, y se le obligó a desvestirse en el Foro, donde se encontró una llama en sus partes más íntimas. Fue obligada a permanecer de pie todo el día mientras la multitud le aplicaba antorchas a su persona para reavivar cada fuego. Virgilio la humilló como ella lo había humillado a él, pero desde ese día despreció la inconstancia de las mujeres, y sólo aceptó a los jóvenes como amantes. \"Como Virgilio en la canasta\" sigue siendo una forma proverbial de expresar a un hombre traicionado por las artimañas de las mujeres."
+    },
+    {
+     "p": "Le fue restaurado a Virgilio el favor después de la muerte del emperador, y estudió mucho más las artes de la magia. Su padre y sus dos hermanos murieron, e infructuosamente se probó como abogado, pues aunque era más listo que todos los hombres, hablaba muy lentamente y perdía los casos. Sus grandes obras de poesía -las Églogas y los Bucólicos que toda persona instruida lee cuando aprende latín- las escribió cuando aún era joven."
+    },
+    {
+     "p": "Las tierras de su padre habían sido confiscadas y distribuidas a los veteranos de la guerra. Pero después de la finalización de los Bucólicos, que fueron leídos en los teatros con gran aplauso del público, el emperador quedó tan impresionado que restauró las propiedades de la familia de Virgilio, y le dio otra gran fortuna y título de primer ministro del gobernador de Nápoles, Marcelo. Virgilio viajó por todo el sur de Italia y Sicilia, creando muchas obras maravillosas tanto de literatura como de magia, e incluso ayudando en la construcción de carreteras. Pero su magia siempre fue diseñada para ayudar a los ciudadanos y al Estado, en lugar de enriquecerse a sí mismo. Sin embargo, creó un maravilloso jardín de hierbas en su villa, y mágicamente lo protegió para que la lluvia nunca cayera sobre él - incluso los vientos respondieron a su llamada."
+    },
+    {
+     "p": "Virgilio invirtió once años en su obra maestra, La Eneida. Encontró tiempo para hacer un conjunto de estatuas armadas con lanzas que estaban en el techo de un palacio en Roma, cada una de las cuales llevaba el emblema de una provincia romana. Cada vez que estallaba una guerra o rebelión, la estatua golpeaba una campana con su lanza y las tropas eran enviadas inmediatamente. Virgilio también hizo un espejo mágico con el que el emperador podía observar provincias lejanas y averiguar la causa del problema. Virgilio dijo que estos dispositivos mágicos durarían hasta que una virgen diera a luz, y la gente lo elogió pensando que quería decir para siempre, pero dos décadas después de su muerte explotaron con un poderoso rugido, ya que Cristo nació en Belén."
+    },
+    {
+     "p": "En su quincuagésimo segundo año, Virgilio decidió retirarse a Grecia para completar La Eneida. En el camino a Atenas se encontró con el emperador Augusto, que regresaba a Roma desde el este. Augusto le pidió que se uniera a él y regresara a Roma, pero mientras caminaban por el camino a Megara, Virgilio fue golpeado por una insolación. La increíble habilidad profética de Virgilio nunca funcionó en sí mismo. Anteriormente había hecho una maravillosa cabeza parlante de plata, que respondía a todas las preguntas que se le hacían. La cabeza le había asegurado que viviría mucho y bien, siempre y cuando protegiera su cabeza. Pensó que el dispositivo se refería a sí mismo, y se olvidó de usar un sombrero ese fatídico día. Augusto lo llevó a bordo de la galera imperial, donde los mejores médicos lo trataron, y finalmente fue llevado a tierra en Brindisi. Nada funcionó, y murió de una insolación."
+    },
+    {
+     "p": "Mientras yacía muriendo, dictó su voluntad, y luego exigió que la Eneida fuera quemada. Sus amigos lloraron pero estuvieron de acuerdo, pero tan pronto como murió Augusto revocó la orden y terminó las últimas líneas que Virgilio estaba revisando. Es gracias a esta interferencia que hoy tenemos La Eneida."
+    },
+    {
+     "c": "El crecimiento de la Hermandad"
+    },
+    {
+     "p": "Ludowicus trabajó en una de las cortes más fascinantes de la Europa mítica. La corte del rey Roger II reunió a tres grupos religiosos -el cristianismo ortodoxo, el cristianismo latino y el islam- y a los diversos pueblos del sur de Italia. La administración pública que se desarrolló creó un estado complejo, con poder centralizado en la corte de Palermo, y con leyes, finanzas y administración, todo bajo el ojo del rey y sus burócratas. Dentro de los muchos niveles de gobierno civil, la Hermandad fundada por Ludowicus conspiró silenciosamente y su destreza mágica se desarrolló con el patrocinio generoso de sus mecenas reales."
+    },
+    {
+     "p": "Cuando Henry von Hohenstaufen se convirtió en emperador del Sacro Imperio Romano en 1191, marchó hacia el sur, asediando a las fuerzas leales al rey Tancred de Sicilia en Nápoles. Una vez más una peste estalló en el ejército asediante, y una vez más las murallas de la ciudad se mantuvieron mientras el ejército amenazaba con destruirla."
+    },
+    {
+     "p": "Dentro de la propia Hermandad de Augusto estalló un breve y agudo conflicto mágico. Tancred sospechaba del poder de los hechiceros en la corte real, y comenzó a investigar. Una serie de asesinatos y amargas luchas internas se desarrollaron en la Hermandad, y el partido victorioso apoyó a Henry. ¿Cuánto más fácil será refundar la gloria de Roma comenzando con el Sacro Emperador Romano como candidato? Mientras Henry continuaba sus ataques, la Hermandad cambió de bando. Es imposible saber cuán importante fue esto para el resultado político, pero con la muerte de Tancred en 1194 parece probable que uno de los miembros de la Hermandad fuera responsable de lo impensable; Nápoles finalmente cayó en manos de las fuerzas de Henry. A Conrad de Querfurt, uno de los generales de Henry, se le asignó la tarea de inspeccionar las murallas. Durante su inspección, finalmente vio el mágico huevo de vidrio que había defendido la ciudad, el paladio. Conrad se dio cuenta inmediatamente de la causa de la caída de la ciudad - una pequeña grieta estropeó el huevo. Su magia, forjada por Virgilio doce siglos antes, había sido finalmente disipada."
+    },
+    {
+     "p": "Tancred murió de una \"enfermedad\" que quizás fue un asesinato. Su hijo pequeño, de sólo tres años de edad, fue llevado cautivo a Suabia, donde fue cegado, castrado y dejado morir. El emperador Henry se convirtió en rey de Sicilia, y llevó a cabo una violenta campaña de represión, matando a todos los que se oponían a él. El día de Navidad de 1194, el Sacro Emperador Romano Enrique VI fue coronado Rey Enrique I de Sicilia en Palermo, y fue celebrado quemando vivos a todos los que habían asistido a la coronación de Tancred. Sin embargo, por fin la Hermandad de Augusto tuvo a su Emperador, y estaban más que dispuestos a pasar por alto su brutalidad mientras se preparaba para atacar a los bizantinos. Por fin un monarca podría reunificar el Imperio Romano."
+    },
+    {
+     "p": "Henry murió repentinamente de malaria en 1197. Su hijo de tres años, Federico, tomó la corona de Sicilia. La Hermandad se movió para hacerse cargo de su educación, y defender su regencia - este niño, que mostró una inteligencia excepcional y aptitud para el aprendizaje, parecía ser el que estaban esperando. Le trazaron su camino a la gloria, y le juraron que él sería el nuevo Augusto, el gobernante del nuevo imperio. A sus 26 años es Emperador del Sacro Imperio Romano y a la vez Rey de Sicilia en 1220, con el tiempo será conocido como \"Stupor Mundi\" - la maravilla de este mundo."
+    },
+    {
+     "c": "La Hermandad y Federico II"
+    },
+    {
+     "p": "En 1220, una revuelta sarracena ha llevado a muchos musulmanes descontentos a librar una guerra de guerrillas desde las montañas del centro de Sicilia (si tu saga sigue la historia, Federico la reprime con éxito este año). A pesar de ello, la corte del rey Federico II de Sicilia conserva la diversidad étnica y religiosa de los monarcas anteriores. También es un gran entusiasta del aprendizaje de cualquier tipo, y un dedicado mecenas de las artes, incluyendo las artes mágicas. Con la Hermandad ha hecho mucho para animar a los magos de toda Europa a unirse a su corte, y, como era de esperar, dado su papel en su educación, para fomentar un gran renacimiento del interés por la poesía. Junto al verso latino, se está escribiendo algo de poesía en la lengua vernácula siciliana, lo que alimenta un intenso conflicto entre las facciones rivales de la Hermandad en cuanto a la conveniencia de esta innovación. Dentro de cuatro años, sus planes de fundar una universidad darán sus frutos en la Universidad de Nápoles. Con una fuerte tendencia al empirismo, se le conoce por llevar a cabo investigaciones ocasionales en filosofía experimental, aunque su amor por su colección de animales salvajes y su particular pasión por la cetrería a menudo le distraen. Tal vez un resultado menos deseable de su educación es su intenso escepticismo religioso; se dice que se deleita en blasfemias y religiones burlonas, y algunos han susurrado que ha denunciado a Moisés, Jesús y Mahoma como completos fraudes y engañadores de la humanidad. Hasta ahora, sin embargo, no parece tener ninguna mancha infernal, a pesar de las afirmaciones del papado. En 1220 ese conflicto con el Papado parece haber llegado a su fin, ya que es coronado Emperador del Sacro Imperio Romano. La Hermandad se siente triunfante, porque parece que la gloria de la antigua Roma ahora se levantará de nuevo. No tienen ninguna duda de que Federico es el nuevo Augusto que han esperado, y que creen que Virgilio profetizó."
+    },
+    {
+     "caja": "Límites de la magia virgiliana",
+     "p": [
+      "La magia virgiliana tiene los mismos límites que la Magia Hermética, aunque el rito Sortes Virgilianae parece infringir el Límite de las Conexiones Arcanas, ya que se basa en la antigua sabiduría profética de Virgilio que se encuentra en La Eneida. Además, se aplican los siguientes límites:",
+      "• Toda la Magia Virgiliana debe ser lanzada de una manera elaborada y que consuma tiempo, o ritualmente (requiriendo vis) para ritos que tengan un Factor de Dificultad de 33 o más alto.",
+      "• Los hechiceros no pueden crear objetos encantados, incluyendo Rituales de Longevidad y Talismanes, ni pueden atar a los Familiares. Estas Debilidades son parcialmente compensadas por el uso de animaciones (ver más adelante).",
+      "• No pueden lanzar ritos de Alcance Personal, o duración Círculo. La magia virgiliana nunca puede ser lanzada sobre uno mismo.",
+      "• La Magia Virgiliana no puede crear efectos que dañen directamente a un ser humano, aunque el daño indirecto es bastante normal. Este puede ser un defecto en la Teoría Mágica Virgiliana, pero se cree que refleja la personalidad del fundador.",
+      "• Si no se conoce una Escuela específica, no se pueden lanzar ritos asociados con ella o que la requieran como requisito. Se requiere una puntuación de al menos 1 en una Escuela para intentar un rito asociado, así como una puntuación de al menos 1 en ese rito.",
+      "• Los ritos suelen ser más específicos que los equivalentes herméticos: se puede crear un pentagrama de protección de lobos, pero no un pentagrama de protección de bestias.",
+      "• Se debe crear un nuevo rito para cada objetivo Individuo Ciudad o Límite. Un rito para repeler moscas de Nápoles no funcionará en Roma.",
+      "• La magia virgiliana no añade Artes Liberales ni Philosophiae al Total de Lanzamiento Ritual, a diferencia de la Magia Hermética.",
+      "• La magia virgiliana no puede emplear la magia simpática - está fuera de la Teoría Virgiliana."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-magia",
+   "n": "Magia virgiliana",
+   "pags": "48-52",
+   "pdf": 48,
+   "bloques": [
+    {
+     "h": "Magia virgiliana"
+    },
+    {
+     "p": "Como hemos visto, la magia de Virgilio refleja una inusual tradición mágica romana, pero una muy famosa. Virgilio no formó a ningún aprendiz, y no fundó ninguna escuela, pero a partir del legado de su tumba la Hermandad reconstruyó algunos fragmentos de esta tradición perdida. Bonisagus era ciertamente consciente de la obra de Virgilio, como lo fueron más tarde teóricos como Notatus, que era un gramático particularmente ávido, por lo que no es sorprendente que el sistema mágico de la Orden de Hermes derive de algunos elementos de Virgilio. Aunque es una de las tradiciones precursoras de la Magia Hermética, y similar a ésta en algunos aspectos, los sistemas mágicos son ahora muy distintos en la forma en que se enseñan y en su alcance, y la magia virgiliana es mucho más limitada que su equivalente hermético. A quienes practican la magia virgiliana se les llama frecuentemente \"hechiceros\", debido a la práctica de la Hermandad de Augusto de servir como hechiceros de la corte."
+    },
+    {
+     "p": "A diferencia de la Magia Hermética, los hechiceros no aprenden Técnicas y Formas, sino tres Prácticas. Las Prácticas son: Sortes Virgilianae, precursor del misterio de la adivinación hermética (ver The Mysteries Revised Edition, página 58); Vigilo, que se ocupa de la magia de protección; y Animo, que consiste en la animación de objetos y el despertar de sus espíritus mágicos para crear un nuevo tipo de criatura mágica."
+    },
+    {
+     "p": "La Práctica de Vigilo se divide en seis Escuelas: Boreas, Náyades, Prometeo, Piedras, Ninfas Silvanas y Abejas Vigilantes. Una escuela de Vigilo es aproximadamente equivalente en flexibilidad a una combinación específica de Técnica/Forma, como se describe más adelante."
+    },
+    {
+     "p": "La Magia Virgiliana está asociada con el Reino Mágico."
+    },
+    {
+     "h": "Las escuelas y los ritos virgilianos"
+    },
+    {
+     "p": "Las escuelas representan áreas potentes de experiencia mágica. La Escuela de la Práctica de Vigilo permite el lanzamiento de ritos, y la de Práctica de Animo permite que estos y otros efectos de Sortes Virgilianae sean colocados en animaciones. Cada punto en la puntuación en una Escuela es aproximadamente equivalente a una magnitud Hermética - así, por ejemplo, una habilidad de Escuela de Prometeo 8 es aproximadamente equivalente a una puntuación Hermética de nivel 40 (Técnica + Forma apropiada, en este caso quizás Rego Ignem) para calcular Totales de Laboratorios."
+    },
+    {
+     "p": "Una Escuela es un Arte Difícil; es decir, progresa en Puntos de Experiencia como una Habilidad, y sigue las reglas habituales para ello."
+    },
+    {
+     "p": "La magia Virgiliana no emplea Teoría Mágica sino una Habilidad llamada Teoría Virgiliana, la cual, aunque de alcance similar, está directamente asociada con la magia Virgiliana."
+    },
+    {
+     "h": "Las mecánicas de la magia virgiliana"
+    },
+    {
+     "p": "La Magia Virgiliana se divide en tres Prácticas: Sortes Virgilianae, Vigilo y Animo. Sortes Virgilianae y Animo son Habilidades sobrenaturales, mientras que las Escuelas de Vigilo avanzan como Artes Difíciles (Ver Capítulo Uno: Introducción, Artes Difíciles). Las seis Escuelas de la Práctica de Vigilo reflejan cada una un área de magia Virgiliana, equivalente aproximadamente a las Formas Auram, Aquam, Ignem, Terram, Animal y Herbam de la Magia Hermética."
+    },
+    {
+     "p": "Abrir el Don a la Magia Virgiliana da una puntuación de 1 en Sortes Virgilianae, Animo, y una Escuela de Vigilo. Posteriormente, las Escuelas pueden ser aprendidas en cualquier orden, y las nuevas Escuelas de Vigilo se aprenden normalmente, incluso con la práctica."
+    },
+    {
+     "p": "La magia de Sortes Virgilianae se ocupa de los efectos de tipo adivinatorio, utilizando una copia de La Eneida para acceder a la sabiduría profética de Virgilio y aplicándola a la situación actual de cada uno. La magia de Vigilo se puede utilizar para crear protecciones de larga duración, y luego hacer cosas para crear efectos mágicos que surtan efecto cuando se activa la protección. Finalmente, la Práctica de Animo permite la creación de objetos animados y mágicos, pero muy diferentes de los dispositivos encantados de la Magia Hermética."
+    },
+    {
+     "h": "La práctica de Sortes Virgilianae"
+    },
+    {
+     "p": "Es uno de los aspectos más conocidos de la magia de Virgilio, que consiste en abrir una copia de La Eneida al azar, colocar el dedo en la página y leer la línea indicada y la línea siguiente. Aunque la práctica está muy extendida en la Europa Mítica, y toda persona instruida conoce el método, para obtener resultados significativos de él se requiere la comprensión secreta de la magia de Virgilio que sólo la Hermandad posee. Para otras personas, y para aquellos cuyo Don no ha sido abierto a la Magia Virgiliana, el proceso simplemente falla."
+    },
+    {
+     "p": "La Práctica de Sortes Virgilianae es un precursor del misterio de la adivinación hermética. Está representado por una Habilidad sobrenatural. Todos los hechiceros de Virgilio comienzan con una puntuación de Sortes Virgilianae 1, que puede ser mejorada posteriormente."
+    },
+    {
+     "p": "Sortes Virgilianae realizado correctamente requiere una larga ceremonia. El tiempo para realizar la Práctica es de al menos 3 minutos multiplicado por el Factor de Dificultad. También se gasta un nivel de fatiga a largo plazo, lo que requiere un sueño reparador para recuperarse."
+    },
+    {
+     "p": "Esta Práctica es similar en alcance a Intellego Hermético, y un conjunto de Factores de Dificultad se da a continuación para las adivinaciones. Esta magia aparentemente rompe el Límite Hermético de la Conexión Arcana, y es capaz de adivinar hechos sobre objetivos fuera de la Alcance sensorial, pero lo hace utilizando La Eneida para acceder a la antigua sabiduría profética de Virgilio. No rompe el Límite del Tiempo; aunque es capaz de sentir lo que está ocurriendo a distancia, no puede predecir eventos futuros ni responder directamente a preguntas sobre el pasado. Es importante destacar que si una adivinación específica falla, es posible que esa pregunta en particular no se pueda hacer de nuevo ese día."
+    },
+    {
+     "p": "Sortes Virgilianae no puede ser interpretada sin una copia completa de La Eneida. Una peculiaridad de Sortes Virgilianae, como se refleja en el destino de Virgilio, es que nunca puede responder a ninguna pregunta sobre el hechicero mismo."
+    },
+    {
+     "c": "Total de Adivinación de Sortes"
+    },
+    {
+     "p": "Virgilianae: Percepción + Sortes Virgilianae + Modificador de aura + Bonos + dado de estrés vs. Factor de Dificultad"
+    },
+    {
+     "p": "Si la adivinación necesita penetrar la Resistencia mágica, entonces la Penetración se calcula como:"
+    },
+    {
+     "p": "Penetración: Total de Adivinación de Sortes Virgilianae + Habilidad Penetración - Factor de Dificultad"
+    },
+    {
+     "p": "Los siguientes bonos pueden aplicar, basados en el contenido mundano del texto de Virgilio."
+    },
+    {
+     "c": "Pregunta Concerniente a Bono"
+    },
+    {
+     "p": "Personalidades* +3 Barcos +2 Asedios +3 Ciudades +3 Reinos +3 Cartago +5 Roma +5 Troya +5 * Una persona con cualquier Reputación 5 o superior"
+    },
+    {
+     "p": "Múltiples bonos pueden acumularse. Por ejemplo, una pregunta sobre Roma o Troya gana automáticamente una bonificación de +8 a la tirada: +3 para la ciudad, +5 para Roma o Troya."
+    },
+    {
+     "c": "Factores de Dificultad de Sortes"
+    },
+    {
+     "p": "VIRGILIANAE"
+    },
+    {
+     "p": "Factor de Dificultad: 9 Efecto: Obtener una imagen mental de un animal. Obtener un conocimiento intuitivo de una planta (saber si una acción determinada dañaría a una planta). Sentir una propiedad de un incendio. Localizar un incendio. Detectar magia de nivel 50 o superior. Detectar la presencia de un aura mística. Detectar la presencia de vis en bruto."
+    },
+    {
+     "p": "Factor de Dificultad: 12 Efecto: Obtener una imagen del agua dentro de Alcance. Aprender una propiedad natural de un líquido. Sentir una propiedad del aire, como si es seguro respirarlo. Sentir el estado de conciencia de una bestia. Localiza a una persona con la que tengas una Conexión Arcana. Localizar una planta. Conocer información general, o un hecho específico sobre una planta o un artículo hecho de un producto vegetal. Conocer una propiedad visible de una piedra, tierra u objeto metálico (una propiedad que alguien con las habilidades apropiadas podría determinar con sólo mirar). Detectar magia de nivel 30 o superior. Detectar la entrada a una regio, permitiendo el acceso. Determinar el poder y la naturaleza de un aura mística."
+    },
+    {
+     "p": "Factor de Dificultad: 15 Efecto: Percibir el impulso dominante de una bestia. Conocer la edad, el origen y la historia de algo hecho con productos de origen animal. Conocer un hecho específico sobre el cuerpo de un animal. Conocer todas las propiedades mágicas de un líquido. Sentir información muy general sobre un cuerpo humano, como \"¿está enfermo?\" Conocer las propiedades mágicas de un fuego. Adivinar el estado actual de conciencia de un ser inteligente, como \"¿está durmiendo el guardia?\" Adivinar una sola emoción de un ser. Detectar magia de nivel 15 o superior. Calcular la cantidad de vis presente. Discernir el arte de la vis."
+    },
+    {
+     "p": "Factor de Dificultad: 18 Efecto: Conocer todas las propiedades mágicas y mundanas de una mezcla de líquidos. Averiguar toda la información útil sobre un cuerpo. Sentir todas las emociones en un ser, incluyendo las emociones conflictivas y sus fortalezas relativas. Descubrir un hecho que podría ser comprobado por un observador presente en el lugar objetivo mediante una simple observación, como \"¿está la ciudad sitiada\" o \"hay agua en la tinaja\" o incluso \"está Theodoric en su sanctum\"? Descubrir todas las propiedades naturales de una piedra, tierra u objeto metálico. Detectar cualquier magia activa y cualquier rastro de magnitud positiva dejado por la magia anterior. Detectar la impronta de cualquier magia que hayas detectado. Detectar el Don Estridente. Detectar si una criatura o persona tiene una puntuación de Poder místico, y con qué reino está aliada (pero hay que tener en cuenta que los demonios no son discernibles por este método)."
+    },
+    {
+     "p": "Factor de Dificultad: 21 Efecto: Adivinar una sola respuesta de la mente de un objetivo. Detectar el Don en un individuo. Detectar si una declaración hecha en su presencia por otra persona es una mentira."
+    },
+    {
+     "p": "Factor de Dificultad: 24 Efecto: Discernir las propiedades mágicas de un objeto mágico, pero no cómo activarlo. Detectar el Don Silencioso en un individuo."
+    },
+    {
+     "c": "Mejorando Sortes virgilianae"
+    },
+    {
+     "p": "Sortes Virgilianae puede mejorarse con la práctica, o con libros escritos por otro practicante, o con la enseñanza. Pero normalmente se aprende mediante el estudio en profundidad de La Eneida, que es una summa de Nivel 10, Calidad 8 para este propósito."
+    },
+    {
+     "h": "La práctica de Vigilo"
+    },
+    {
+     "p": "Vigilo es la segunda Práctica de Magia Virgiliana. Consta de seis Escuelas que avanzan como Artes Difíciles (Ver Capítulo Uno: Introducción, Artes Difíciles). La Magia de Vigilo se ocupa de las zonas de protección, y supera con creces a la Magia Hermética en este ámbito."
+    },
+    {
+     "p": "La puntuación del hechicero en una Escuela se combina con una puntuación en un rito específico, para generar el Total de Lanzamiento. Cualquier hechicero con una puntuación de al menos 1 en una Escuela tiene suficiente conocimiento para intentar crear cualquier rito dentro de esa Escuela, pero al no disponer de magia espontánea debe haber aprendido el rito apropiado para ser capaz de lanzarlo."
+    },
+    {
+     "c": "Puntuación de Lanzamiento Vigilo:"
+    },
+    {
+     "p": "Comunicación + Escuela + rito + Modificador de Aura versus Factor de Dificultad del rito"
+    },
+    {
+     "c": "Total de Lanzamiento Vigilo:"
+    },
+    {
+     "p": "Puntuación de Lanzamiento + dado de estrés"
+    },
+    {
+     "p": "Total de Penetración de Vigilo: Total de Lanzamiento + Puntuación de Penetración - Factor de Dificultad"
+    },
+    {
+     "p": "Hay que tener en cuenta que el Objetivo: Protecciones de Pentagrama recibe un Bono Multiplicador de Penetración de +5 (ver más adelante)."
+    },
+    {
+     "p": "Para calcular el tiempo de lanzamiento de un rito de Vigilo, se tomará el Factor de Dificultad final y se divide por seis, redondeando al alza. Este es el número de períodos de 15 minutos necesarios para completar el rito. Por ejemplo, un rito de Factor de Dificultad 39 toma 7 x 15 minutos, así que una hora cuarenta y cinco minutos para lanzarlo."
+    },
+    {
+     "c": "Tiempo de lanzamiento de Rito Vigilo:"
+    },
+    {
+     "p": "(Factor de Dificultad/6) x 15 minutos"
+    },
+    {
+     "p": "Los rituales no duran más que cualquier otro rito de Vigilo, pero requieren un gasto de vis igual al Factor de Dificultad dividido por seis, redondeado al alza. Por ejemplo, un rito de Factor de Dificultad 39 requeriría 7 peones de vis apropiado para ser gastado."
+    },
+    {
+     "c": "Gasto vis Requerido de Rito Vigilo:"
+    },
+    {
+     "p": "(Factor de Dificultad/6) peones de las vis apropiada"
+    },
+    {
+     "p": "Lanzar un rito de Vigilo siempre requiere el gasto de un Nivel de Fatiga a Largo Plazo, que sólo se recupera con una buena noche de sueño. La magia de Vigilo es extremadamente agotadora. Si un rito falla, el hechicero puede quedar completamente agotado. Se restará el Total de Lanzamiento + Resistencia del hechicero del Factor de Dificultad del rito intentado, y por cada 3 puntos (redondeado hacia abajo) por debajo del Factor de Dificultad intentado el hechicero consumirá un nivel de Fatiga ordinaria."
+    },
+    {
+     "c": "Pérdida de la fatiga del rito de Vigilo:"
+    },
+    {
+     "p": "Un Nivel de Fatiga de Largo Plazo + si falla (Factor de Dificultad - Total de Lanzamiento + Vitalidad)/3 en Niveles de Fatiga de Largo Plazo normales adicionales."
+    },
+    {
+     "p": "Si no se alcanza el Factor de Dificultad, el rito falla, a diferencia de los hechizos herméticos que pueden fallar hasta por 10 y aún así ser lanzados."
+    },
+    {
+     "p": "Virgilio fue un maestro Elementalista, y de la magia de la fauna y la flora, por lo que las Escuelas son equivalentes a la magia que se basaría en las Formas Herméticas de Auram, Aquam, Ignem, Terram, Herbam y Animal."
+    },
+    {
+     "c": "Las seis escuelas de la práctica de Vigilo"
+    },
+    {
+     "p": "Escuela de Boreas: Trata con la magia relacionada con la forma Auram."
+    },
+    {
+     "p": "Escuela de las Náyades: Trata con la magia relacionada con la forma Aquam."
+    },
+    {
+     "p": "Escuela de Prometeo: Trata con la magia relacionada con la forma Ignem."
+    },
+    {
+     "p": "Escuela de las Piedras: Trata con la magia relacionada con la forma Terram."
+    },
+    {
+     "p": "Escuela de las Ninfas Silvanas: Trata con la magia relacionada con la forma Herbam."
+    },
+    {
+     "p": "Escuela de las Abejas Vigilantes: Trata con la magia relacionada con la forma Animal."
+    },
+    {
+     "p": "Al ser abierto su Don a la Magia Virgiliana, el hechicero elige una Escuela que comienza con una puntuación de 1. Posteriormente, puede aprender las otras Escuelas. Todas las escuelas avanzan como Habilidades, siendo Artes Difíciles (ver Capítulo Uno: Introducción, Artes Difíciles)."
+    },
+    {
+     "p": "Ni siquiera la magia Virgiliana Ritual se beneficia de los bonos de Artes Liberales y Filosofía que gana magos herméticos, y la magia Virgiliana es incompatible con los bonos de magia simpática. Estos defectos representan la naturaleza débil de la Teoría Mágica Virgiliana, que no es un sistema integrado de comprensión mágica como la teoría de la Magia Hermética de Bonisagus. Más bien, es un sistema fragmentario basado en seguir tradiciones antiguas que funcionan, pero que carecen de comprensión de cómo lo hacen. La magia virgiliana es un arte poético, no una ciencia."
+    },
+    {
+     "c": "Diseño de los ritos de Vigilo"
+    },
+    {
+     "p": "Los hechiceros aprenden ritos, y cada rito se aprende como si fuera un Arte, y avanza como un Arte. Así que la magia virgiliana requiere una puntuación individual para cada rito, pero a diferencia de los hechizos herméticos, la puntuación puede mejorarse en cualquier momento con los métodos habituales (practicar, ser enseñado o incluso leer un tractatus sobre este rito específico) sin tener que reinventar una nueva versión del rito cada vez."
+    },
+    {
+     "p": "Los ritos de Vigilo tienen tres partes principales. Crean un área protegida y permanecen hasta que se cumple la condición de disparo, en cuyo momento se produce el efecto mágico."
+    },
+    {
+     "p": "Un rito de Vigilo siempre protege algo, conocido como el área protegida. El área protegida no puede moverse, debe ser un área estática. A diferencia de la mayoría de la Magia Hermética, los ritos de Vigilo no tienen efecto inmediato, sino que están diseñados para invocar un efecto mágico específico cuando se realiza una acción de disparo definida o cuando un objetivo específico entra en la zona de protegida, sólo entonces se lanza la segunda parte del rito sobre el iniciador."
+    },
+    {
+     "p": "Por ejemplo, un rito de la Escuela de Prometeo puede ser lanzado sobre un volcán para evitar que entre en erupción cuando la montaña comienza a agitarse, o un rito de la Escuela de las Abejas Vigilantes puede ser diseñado para hacer aparecer ratas y parásitos sobre un ejército que asedia a una ciudad específica."
+    },
+    {
+     "p": "Este tipo de magia fue incorporada en la Magia Hermética como el ritual Vestir el Hechizo (AM5, pág. 251), pero los ritos de Vigilo Virgilio no son automáticamente rituales. El hechizo de \"mirar\" y el hechizo que lo sostiene se combinan en un solo rito, algo imposible para Magia Hermética."
+    },
+    {
+     "p": "La magia de Vigilo es una parte central de la tradición Virgiliana, y a menudo se basa en el conocimiento teórico del hechicero de la adivinación para crear disparadores elaborados. Los ritos de Vigilo se utilizan para diseñar efectos mágicos que utilizan el mismo formato Alcance/Duración/Objetivo que la Magia Hermética."
+    },
+    {
+     "p": "La Escuela aplicable para un rito está determinada por la naturaleza del efecto desencadenado, no por la naturaleza del área protegida. Así que un rito que convoca ratas si un ejército ataca una ciudad está diseñado con Escuela de las Abejas Vigilantes, por ejemplo, no con Escuela de las Piedras para la ciudad."
+    },
+    {
+     "p": "El Alcance es el Alcance entre el área protegida y el iniciador del efecto mágico (es decir, la persona o cosa que lo activa, en el momento del disparo), no entre el hechicero lanzador (que puede estar al otro lado de la Europa Mítica o incluso muerto) y cualquiera de las dos áreas. Normalmente esto será Toque, ya que el iniciador debe intentar entrar en la sala, o estar dentro de ella, para activarla. El hechicero debe, sin embargo, estar en Alcance de Toque para lanzar el rito de Vigilo en primer lugar."
+    },
+    {
+     "p": "La Duración es el tiempo que dura el efecto mágico desencadenado, no el rito. Los ritos de vigilio persisten siempre hasta que se activa el disparador o se disipan (ver más adelante)."
+    },
+    {
+     "p": "El objetivo del rito debe ser siempre Pentagrama, Sala, Estructura, Límite o Ciudad. Sin embargo, cuando se calcula el Factor de Dificultad del rito, el modificador para el tamaño del Objetivo es el área de área protegida, o el del efecto mágico disparado, el que sea mayor. Un pentagrama que si se rompe llena una habitación con humo viciado (diseñado con Rito de Boreas) sería +3 para la habitación, no el Factor Base de Dificultad para el pentagrama, ya que el área afectada es mayor que el área protegida."
+    },
+    {
+     "p": "Todos los ritos de Vigilo deben tener una acción de activación inequívoca claramente especificada en el momento de su lanzamiento. El disparador debe involucrar al iniciador (persona desencadenante) del rito realizando una acción muy específica dentro de la Alcance del área protegida."
+    },
+    {
+     "p": "Un rito con un Factor de Dificultad final de 33 o superior es automáticamente un ritual, como también lo es uno que utiliza Límite o Ciudad como Objetivo, o Duración de Año."
+    },
+    {
+     "p": "Un rito de Vigilo incluye su efecto mágico, que debe ser para:"
+    },
+    {
+     "l": [
+      "Evitar que algo le ocurra al área vigilada (en términos herméticos, un efecto Rego y Forma).",
+      "Traer algo para afligir al iniciador (un efecto Rego y Forma).",
+      "Destruir algo en el área protegida (un efecto Perdo y Forma).",
+      "Preservar algo en el área protegida (un efecto Creo y Forma)."
+     ]
+    },
+    {
+     "p": "Los ritos de Vigilo deben penetrar la Resistencia Mágica como de costumbre. Si el iniciador tiene una Resistencia Mágica superior a la Penetración del rito, el rito de Vigilo no se activa. Objetivo: los ritos pentagrama tienen un Bono Multiplicador de Penetración +5, y este multiplicador puede llevar a protecciones de muy alta penetración."
+    },
+    {
+     "c": "Alcance, duración y objetivo"
+    },
+    {
+     "p": "El Alcance, la Duración y el Objetivo para los ritos de Vigilo se calculan de forma similar a los de las Guías de los hechizos herméticos, con dos nuevos Objetivos, tres Objetivos no utilizados y un Alcance no utilizado. Cada paso de aumento en Alcance, Duración u Objetivo añade +3 al Factor de Dificultad requerido."
+    },
+    {
+     "p": "El Factor de Dificultad base de un rito en las Guías se da para Toque / Momentáneo /Pentagrama."
+    },
+    {
+     "p": "La magia virgiliana no puede ser lanzada en Alcance Personal, ni en Alcance Voz, ya que las protecciones no tienen voces."
+    },
+    {
+     "p": "La magia Virgilian no utiliza objetivos Círculo, Individuo o Parte."
+    },
+    {
+     "p": "La magia virgiliana puede utilizar los nuevos Objetivos de Pentagrama, equivalentes a Parte, y Ciudad, equivalentes a Límite."
+    },
+    {
+     "c": "Palabras y gestos"
+    },
+    {
+     "p": "Toda la magia virgiliana requiere la declamación en voz atronadora de una serie de estrofas poéticas para invocar el efecto mágico. Lanzar un rito es simplemente imposible si el hechicero no puede hablar, y hacerlo en voz normal da una penalización de -6 al Total de Lanzamiento, hacerlo en voz baja -12. La libertad de movimiento y de gestos es menos importante -si se ve seriamente impedida- se sufre una penalización de -3, pero no se puede obtener ninguna bonificación por gestos extravagantes."
+    },
+    {
+     "caja": "Ejemplo de lanzamiento de un rito",
+     "p": [
+      "Federico tiene la intención de alojarse en el castillo de un barón conocido por su naturaleza avariciosa. Su séquito tiene un cofre lleno de plata, y desea que esté vigilado. Su hechicero de la corte, Tomás, por lo tanto, prepara un rito para sacar la plata de la caja si el pentagrama es penetrado o borrado por alguien que no sea Federico, y las monedas de plata se arremolinan en el aire de forma poco natural, como en un torbellino, haciendo un ruido considerable. La forma apropiada es Terram, y por lo tanto el rito se basa en la Escuela de las Piedras, y utiliza las Guías de esa Escuela (Factor de Dificultad Base de 6 para movimientos altamente antinaturales; +6 para la plata, un metal). Pretende dibujar un pentagrama cuidadosamente construido en las tablas, con versos en latín sobre ladrones consternados. El área protegida es el cofre, y el objetivo es el Pentagrama, mayor que cualquier individuo que intente abrir la caja. El Alcance desde el ladrón hasta la caja en el momento de la activación es Toque, y la duración deseada Diámetro (+3). Así que el pentagrama de la plata en forma de remolino tiene un Factor de Dificultad 15. Pasa una estación trabajando en ello, y gana un total de 14 puntos de experiencia en el rito, que se convierte en el nuevo rito Pentagrama del Remolino de Plata 4, con 4 puntos de experiencia más.",
+      "Tomás tiene Comunicación +3, y Escuela de las Piedras 5, así como rito Pentagrama del Remolino de Plata 4. Desafortunadamente el aura del Castillo es de Dominio 1, así que restamos 3 de su puntuación de lanzamiento, para un total de 9. Por lo tanto, el jugador de Tomás debe sacar un 6 o más en un dado de estrés para tener éxito. Él consigue una tirada afortunada de 1, luego 8 en el dado de estrés, y la trampa funciona como se esperaba.",
+      "Después de su regreso, tiene tiempo para pasar tres estaciones más practicando su rito, ganando 15 puntos más de experiencia en ese rito. Dado que los ritos se aprenden como Artes, él gana una puntuación de Pentagrama del Remolino de Plata 6 (con 4 puntos de experiencia restantes). Todavía necesita 1 o más para tener éxito en un aura neutral, y 4 o más en el aura del castillo."
+     ]
+    },
+    {
+     "caja": "Nuevos objetivos",
+     "p": [
+      "Pentagrama (Objetivo): Un pentagrama es una figura mágica dibujada en el suelo, similar en muchos aspectos a los hechizos de Círculo de la Magia Hermética. La figura no siempre es un pentagrama, también se utilizan hexagramas y otros símbolos, y una tirada de Inteligencia + Teoría Mágica contra un Factor de Dificultad de 12 permitirá identificar la Escuela del rito asociado, tiradas más altas proporcionarán información más específica. Además, siempre presentan versos latinos que aluden a su propósito como parte necesaria de su diseño, por lo que una tirada de Inteligencia + Latín contra un Factor de Dificultad de 9 puede sustituir a la tirada de Teoría Mágica. Si la Habilidad Teoría Virgiliana es conocida, puede ser empleada contra un Factor de Dificultad de 3. La magia Virgiliana con este Objetivo recibe un Bono Multiplicador de Penetración +5. Esta es una característica especial de la Magia Virgiliana.",
+      "Dibujar un pentagrama requiere 15 minutos y una tirada de Destreza + Artes Liberales contra un Factor de Dificultad de 9, debido a su gran complejidad. Si el pentagrama se borra, se rompe o no es claramente visible, falla, aunque esto normalmente desencadena cualquier rito de Vigilo del que forme parte. Como los hechiceros de Virgilio no pueden usar Objetivo Círculo, los pentagramas se usan extensivamente. Pentagrama es equivalente a Parte, y es el Factor de Dificultad base dado en las Guías.",
+      "Ciudad (Objetivo): La magia Virgiliana está diseñada para ser usada en ciudades y áreas urbanas. Este Objetivo representa toda el área de una ciudad, dentro de las murallas; el tamaño de la base es toda la ciudad. Si la ciudad no tiene murallas, los límites tradicionales marcan el borde de la zona afectada. Este objetivo no puede afectar a algo que no es una ciudad, ni siquiera un asentamiento más pequeño. La característica clave es si la gente que vive allí, y en el área circundante, piensen que un asentamiento es una ciudad. Por lo tanto, un rito puede afectar a Roma, Nápoles o París, cada uno de los cuales tiene el área de varios hechizos de Objetivo de Límite, sin necesidad de ningún aumento de tamaño. Los ritos de la ciudad están diseñados para una ciudad específica, especificada en el momento del diseño del rito. Ciudad es equivalente a Límite (añade 12 al Factor de Dificultad de un rito), pero los ritos de Objetivo Ciudad pueden estar ligados a animaciones a pesar de ser rituales."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-ritos",
+   "n": "Guías de ritos",
+   "pags": "52-60",
+   "pdf": 52,
+   "bloques": [
+    {
+     "h": "Guías de ritos de Vigilo"
+    },
+    {
+     "p": "Los ritos de Vigilo sólo se pueden utilizar para crear efectos mágicos que impidan que algo ocurra en la zona de vigilancia, que traigan algo que afecte a la fuerza de activación, que destruyan algo en la zona de vigilancia o que conserven algo en la zona de vigilancia. Cada Guía Básica es el Factor de Dificultad para un rito de Toque/Momentáneo/Pentagrama. Aunque Vigilo no puede utilizar Objetivos Individuo, la base Individuo para cada Escuela se da para permitir el cálculo del tamaño de los Objetivos Mayores."
+    },
+    {
+     "p": "El Factor de Dificultad de de Base se modifica como sigue:"
+    },
+    {
+     "p": "Alcance: Visual +6, Conexión Arcana +9 Duración: Diámetro +3, Solarl/Anillo +6, Lunar +9. Anual añade +12 y debe ser un ritual."
+    },
+    {
+     "p": "Objetivo: Grupo/Sala +3, Estructura +6. Límite o Ciudad añade +9 y debe ser un ritual."
+    },
+    {
+     "p": "Los Objetivos y Tamaños funcionan como para la Magia Hermética (ver ArM5, página 177) con cada incremento añadiendo +3 al Factor de Dificultad."
+    },
+    {
+     "p": "He aquí unos ejemplos de ritos de Vigilo, adaptados a los tipos de magia que el patrón del personaje puede pedir, en lugar de magia que el hechicero puede diseñar para su propio beneficio."
+    },
+    {
+     "c": "Ejemplo ritos de la Escuela de Boreas"
+    },
+    {
+     "p": "\"Así que él habla, y más rápido que sus palabras, calma el mar hinchado\""
+    },
+    {
+     "p": "Escuela de Boreas, Factor de Dificultad 24, ritual A: Toque, D: Solar, O: Límite Diseñado por Tomás de Sicilia, este rito protege una bahía contra el viento y se activa cuando los invasores amenazan. Así, por ejemplo, podría activarse cuando \"los buques de guerra genoveses entran en la bahía\", dejándola en calma y permitiendo que se preparen las defensas."
+    },
+    {
+     "caja": "Guías de ritos de Boreas",
+     "p": [
+      "Estos ritos suelen afectar a los fenómenos del aire, como los vientos o los olores, más que a los gases, que es un concepto moderno. El individuo es un fenómeno único, como un viento, una nube, un rayo. El grupo es varios fenómenos relacionados, como las nubes, los vientos y la lluvia en una tormenta. Un individuo base para este rito es un fenómeno meteorológico que afecta el área dentro de un Límite estándar - un área de 100 pasos de ancho. Los pasos son muy severos, severos, normales, menores.",
+      "General: Protege contra las criaturas del aire de un reino (Divino, Mágico, Feérico o Infernal) cuyo Poder sea menor o igual al Factor de Dificultad del rito (Toque, Anillo, Pentagrama).",
+      "Factor de Dificultad 3: Provoca un fenómeno meteorológico menor: una brisa, una niebla, una llovizna ligera. Controla un fenómeno meteorológico menor.",
+      "Factor de Dificultad 6: Provoca un fenómeno meteorológico normal: una nube, viento, niebla, lluvia de una nube que ya existe. Controla un fenómeno meteorológico normal. Protege algo contra un tipo de fenómeno meteorológico menor.",
+      "Factor de Dificultad 9: Provoca un fenómeno meteorológico severo: truenos ensordecedores, lluvia monzónica, niebla impenetrable, viento de vendaval. Hace que el aire se congele y sea deficiente para respirarlo en el área vigilada. Controla un fenómeno meteorológico severo. Protege algo contra un tipo de fenómeno meteorológico normal.",
+      "Factor de Dificultad 12: Destruye un fenómeno meteorológico menor: una brisa, una niebla, una llovizna ligera en el área protegida. Reduce la intensidad de un fenómeno meteorológico en un solo paso en el área protegida. Controla un fenómeno meteorológico muy severo. Protege algo contra un tipo de fenómeno meteorológico severo.",
+      "Factor de Dificultad 15: Provoca un fenómeno meteorológico muy severo: huracanes, vientos fuertes, rayos, tornados. Destruye un fenómeno meteorológico normal en la zona protegida: una nube, viento, niebla, lluvia de una nube que ya existe. Protege algo contra un tipo de fenómeno meteorológico muy severo.",
+      "Factor de Dificultad 18: Destruye un fenómeno meteorológico severo en la zona vigilada: truenos ensordecedores, lluvia monzónica, niebla impenetrable, viento de vendaval.",
+      "Factor de Dificultad 21: Destruye un fenómeno meteorológico muy severo en la zona protegida: huracanes, vientos fuertes, rayos, tornados."
+     ]
+    },
+    {
+     "p": "(Base 9, Solar +6, Límite +9)"
+    },
+    {
+     "p": "\"Entonces una nube de lluvia azul oscuro se asentó en el cielo.\""
+    },
+    {
+     "p": "Escuela de Boreas, Factor de Dificultad 24, ritual A: Toque, D: Solar, O: Ciudad Cuando un incendio se desata y consume una casa, una lluvia extremadamente fuerte comienza a caer, extinguiendo el fuego antes de que la catástrofe asfixie a la ciudad. El fuego es un peligro muy real en las ciudades medievales, por lo que este rito es extremadamente útil para cualquier gobernante. Como todos los ritos de ciudad, debe ser diseñado para una ciudad específica."
+    },
+    {
+     "p": "(Base 9, Solar +6, Ciudad +9)"
+    },
+    {
+     "p": "\"Deambulamos inseguros, en una niebla oscura\""
+    },
+    {
+     "p": "Escuela de Boreas, Factor de Dificultad 24, ritual A: Toque, D: Solar, O: Ciudad Otro de los ritos de Tomás, este fue diseñado para lidiar con los disturbios urbanos en Palermo. Cuando se desencadenan disturbios en la ciudad, provoca una niebla impenetrable que brota dentro de las murallas, poniendo fin a la violencia en la consiguiente confusión. Como todos los ritos de ciudad, debe ser diseñado para una ciudad específica."
+    },
+    {
+     "p": "(Base 9 , Solar +6, Ciudad +9)"
+    },
+    {
+     "p": "\"Confiamos en las olas, y los vientos nos dan mares tranquilos\""
+    },
+    {
+     "p": "Escuela de Boreas, Factor de Dificultad 30 A: Toque, D: Solar, O: Estructura Protege a un barco contra vientos huracanados, se dispara cuando el barco se encuentra con ellos por primera vez. Si la tormenta dura más allá de la salida o puesta del sol, el barco puede todavía perderse, y el rito no previene la pérdida del barco a causa de la acción de las olas, pero este rito es aún así muy poderoso y se aplica a los barcos importantes antes de que abandonen el puerto. El barco debe usar un ancla, estar varado, o estar inmóvil durante la duración del rito - si el barco se mueve significativamente de su posición, el rito termina. Se emplea a menudo con un lanzamiento del rito Romper el mar tormentoso."
+    },
+    {
+     "p": "(Base 18, Solar +6, Estructura +6)"
+    },
+    {
+     "c": "Ejemplos de ritos de la Escuela de las Náyades"
+    },
+    {
+     "p": "Pentagrama de protección contra el agua Escuela de las Náyades, Factor de Dificultad 18 A: Toque, D: Anillo, O: Pentagrama Protege todo dentro del pentagrama contra el agua mundana."
+    },
+    {
+     "caja": "Guías de ritos de las Náyades",
+     "p": [
+      "Los ritos de esta escuela afectan al agua y a todos los demás líquidos. No pueden afectar los líquidos en un cuerpo, como la sangre. Individuo es un tramo de agua con la misma composición y corriente, como un pequeño estanque, parte de un arroyo o un manantial. Parte es una parte de un individuo. Esta categoría se aplica fácilmente. Grupo es un número de individuos que pueden incluir un río grande donde hay varias corrientes diferentes, un número de ríos fluyendo juntos, o un lago. Sala, Estructura y Límite son normales; el rito afecta a todos los líquidos dentro del área objetivo.",
+      "Una base individuo para la escuela es una piscina de agua de unos 5 pasos (15 pies) de ancho, y 2 pasos de profundidad en el centro. Los líquidos naturales, como el zumo de fruta o el aceite de oliva, tienen una base Individuo 1/10 del tamaño, unos 2 pasos de ancho y 1 paso de profundidad. Los líquidos procesados, como el vino o la cerveza, tienen una base Individuo 1/100 del tamaño, una piscina 1 paso a través y medio paso de profundidad. Los líquidos corrosivos y otros líquidos peligrosos tienen una base Individuo diez veces más pequeña de nuevo, un charco de aproximadamente 1 pie de ancho y 6 pulgadas de profundidad. Los venenos tienen una base Individuo de una sola dosis.",
+      "General: Protege contra las criaturas de agua que pertenecen a un reino (Divino, Mágico, Feérico o Infernal) cuyo Poder sea menor o igual al Factor de Dificultad del rito (Toque, Anillo, Pentagrama).",
+      "Factor de Dificultad 9: Controla un líquido de forma contundente pero tranquila, como por ejemplo con una corriente rápida pero constante.",
+      "Factor de Dificultad 12: Protege contra el agua mundana. Controla un líquido de forma violenta. Seca completamente algo en el área protegida, del tamaño de una casa pequeña, que esté húmeda.",
+      "Factor de Dificultad 15: Controla un líquido de forma extremadamente violenta. Reduce en gran medida la cantidad de líquido en el área protegida sin destruirla por completo.",
+      "Factor de Dificultad 18: Destruye un líquido en el área protegida; pueden requerirse requisitos.",
+      "Factor de Dificultad 21: Destruye una propiedad de un líquido en el área protegida (capacidad de intoxicación del alcohol o salinidad del agua de mar).",
+      "Factor de Dificultad 24: Destruye un pequeño manantial o pozo en el área protegida."
+     ]
+    },
+    {
+     "caja": "Guías de ritos de Prometeo",
+     "p": [
+      "La base Individuo es una hoguera grande o un fuego en el hogar de un gran salón.",
+      "General: Protege contra criaturas de fuego que pertenezcan a un reino (Divino, Mágico, Feérico o Infernal) cuyo Poder sea menor o igual al Factor de Dificultad del rito (Toque, Anillo, Pentagrama).",
+      "Factor de Dificultad 6: Controla el fuego de forma natural (controlar su dirección de propagación). Mueve un fuego rápidamente a través del espacio mientras lo deja arder naturalmente. Reduce en gran medida la cantidad de luz en la zona protegida.",
+      "Factor de Dificultad 9: Controla el fuego de una manera ligeramente antinatural (evita que queme a una persona). Extingue completamente toda la luz en la zona protegida. Reduce el tamaño de todos los incendios en la zona protegida sin extinguirlos.",
+      "Factor de Dificultad 12: Extingue un incendio en la zona protegida, enfriando las cenizas hasta dejarlas solamente calientes. Enfría un objeto en el área protegida.",
+      "Factor de Dificultad 15: Controla el fuego de una manera muy antinatural (moldeado en forma de humanoide danzante). Enfría fuertemente un objeto (helar agua) en el área protegida.",
+      "Factor de Dificultad 18: Destruye un aspecto de un incendio (calor o luz) en el área protegida."
+     ]
+    },
+    {
+     "p": "(Base 12, Anillo +6)"
+    },
+    {
+     "p": "\"Es mejor ahora calmar las olas furiosas\""
+    },
+    {
+     "p": "Escuela de las Náyades, Factor de Dificultad 24 A: Toque, D: Solar, O: Estructura Protege un barco contra la acción de las olas, se activa cuando el barco se encuentra por primera vez con una tormenta severa. Si la tormenta dura más allá de la salida o puesta del sol, el barco puede perderse, y el rito no previene la pérdida del barco por los vendavales, pero este rito es aún así muy potente y se lanza sobre los barcos importantes antes de que abandonen el puerto. Es importante que el barco permanezca inmóvil a menos que sea impulsado por el viento, si el barco se mueve, el rito termina. A menudo se emplea con un lanzamiento del rito \"Confiamos en las olas, y los vientos nos dan mares tranquilos\" por esta razón."
+    },
+    {
+     "p": "(Base 12, Solar +6, Estructura +6)"
+    },
+    {
+     "p": "\"Habíamos puesto rumbo allí cuando el tormentoso Orión, subiendo con la marea, nos llevó a bancos escondidos.\""
+    },
+    {
+     "p": "Escuela de las Náyades, Factor de Dificultad 24, ritual A: Toque, D: Solar, O: Límite Cuando una flota enemiga entra en el puerto, surge una corriente de gran velocidad que expulsa a los barcos de la bahía."
+    },
+    {
+     "p": "(Base 9, Solar +6, Límite +9)"
+    },
+    {
+     "p": "\"Yo soy aquel a quien ves revolviendo las orillas, con todo mi caudal\""
+    },
+    {
+     "p": "Escuela de las Náyades, Factor de Dificultad 27, ritual A: Toque, D: Solar, O: Límite Este rito se realiza en las orillas de los ríos que pasan a través de una ciudad, y se activa a medida que el río se eleva hasta cierto punto, protegiendo contra el agua y evitando que el río se desborde de sus orillas."
+    },
+    {
+     "p": "(Factor de Dificultad Base 15, Solar +6, Límite +9)"
+    },
+    {
+     "c": "Ejemplos ritos de la Escuela de Prometeo"
+    },
+    {
+     "p": "\"Entonces en verdad toda Ilión parecía colapsar en llamas\""
+    },
+    {
+     "p": "Escuela de Prometeo, Factor de Dificultad 12 A: Toque, D: Diám, O: Sala Este rito protector requiere un gran fuego del hogar, y se coloca sobre una sala. Si alguien entra sin dar la contraseña correcta, el fuego se precipita inmediatamente a través de la habitación hacia él, con suerte encendiendo su ropa y causando un daño normal."
+    },
+    {
+     "p": "(Base 6, Diámetro +3, Sala +3)"
+    },
+    {
+     "p": "“Entró a través de ellos, velado en las sombras\""
+    },
+    {
+     "p": "Escuela de Prometeo, Factor de Dificultad 15 A: Toque, D: Diám, O: Estructura Tomando una idea de La Eneida donde Eneas, envuelto en sombras, se mueve a través de Cartago hasta su primer encuentro fatídico con Dido, este rito atenúa en gran medida pero sutilmente toda la luz dentro de un edificio, añadiendo +3 a las tiradas de sigilo. La acción desencadenante suele ser cuando el intruso se envuelve en su capa."
+    },
+    {
+     "p": "(Base 6, Diámetro +3, Estructura +6)"
+    },
+    {
+     "p": "La venganza de Virgilio Escuela de Prometeo, Factor de Dificultad 36, ritual A: Toque, D: Solar: O: Ciudad Imitando una de las hazañas mágicas más conocidas de Virgilio, este rito apaga todos los fuegos de una ciudad cuando se activa, hasta el atardecer o la salida del sol. Se puede utilizar para combatir los incendios que ponen en peligro las ciudades medievales, o para sumergir a toda una ciudad en la oscuridad. Como todos los ritos de ciudad, debe ser diseñado para una ciudad específica."
+    },
+    {
+     "p": "(Base 21, Solar +6, Ciudad +9)"
+    },
+    {
+     "caja": "Guías de ritos de las Piedras",
+     "p": [
+      "La base individuo para esta Escuela depende del material involucrado. Para la arena, la tierra, el barro, la arcilla o sustancias similares, se trata de unos diez pasos cúbicos de material. Para la piedra, es un solo paso cúbico. Para los metales básicos, es un pie cúbico, mientras que para los metales preciosos es una décima parte de eso. Para las piedras preciosas, la base individuo es de una pulgada cúbica de tamaño. Las Guías son para controlar o destruir la tierra, la arena, el barro o la arcilla; se añade +3 para afectar a la piedra o al vidrio, y +6 para el metal o las piedras preciosas. Manipular objetos con gran precisión también puede requerir un Factor de Dificultad más alto.",
+      "General: Protege contra las criaturas de la tierra que pertenecen a un reino (Divino, Mágico, Feérico o Infernal) cuyo Poder sea menor o igual al Factor de Dificultad del rito (Toque, Anillo, Pentagrama).",
+      "Factor de Dificultad 3: Controla o mueve la tierra de una manera ligeramente antinatural.",
+      "Factor de Dificultad 6: Controla o mueve la tierra de una manera muy poco natural. Debilita la tierra en la zona protegida.",
+      "Factor de Dificultad 9: Destruye la tierra en el área protegida.",
+      "Factor de Dificultad 12: Mantiene toda la tierra lejos de su cuerpo, o protege un objetivo contra la tierra. Lanza un proyectil de piedra con suficiente fuerza para causar +5 de daño (incremento de alcance de 20 pasos).",
+      "Factor de Dificultad 15: Lanza un proyectil de piedra con suficiente fuerza para causar +10 de daño (incremento de alcance de 20 pasos). Destruye una propiedad de la tierra de la zona protegida, como su peso o su cohesión.",
+      "Factor de Dificultad 18: Lanza un proyectil de piedra con suficiente fuerza para causar +15 de daño (incremento de alcance de 20 pasos)."
+     ]
+    },
+    {
+     "caja": "Guías de ritos de las Dríadas Silvanas",
+     "p": [
+      "El individuo base para los ritos de esta Escuela es una planta de aproximadamente un paso en cada dirección.",
+      "General: Protege contra las criaturas asociadas con la madera de un reino con un poder menor o igual al Factor de Dificultad del rito (Toque, Anillo, Pentagrama).",
+      "Factor de Dificultad 3: Evita que una planta se enferme en el área protegida.",
+      "Factor de Dificultad 6: Provoca la caída de las hojas de una planta en el área protegida. Preserva una planta muerta de la podredumbre en la zona protegida.",
+      "Factor de Dificultad 9: Desvía un solo ataque con un arma de madera. Controla toda una planta, moviéndola a medida que la diriges, aunque si es una planta con raíces, permanece enraizada. Arruina una cantidad de comida en el área protegida.",
+      "Factor de Dificultad 12: Controla toda una planta, moviéndola a medida que la diriges, y no necesita permanecer enraizada. Convoca a una planta móvil. Destruye una cantidad de madera muerta en el área protegida.",
+      "Factor de Dificultad 15: Hace que una planta o cosa hecha de productos vegetales se mueva con propósito e Inteligencia, sin requerir su control constante. Destruye una planta dentro del área protegida.",
+      "Factor de Dificultad 18: Protege algo contra los productos vegetales mundanos."
+     ]
+    },
+    {
+     "c": "Ejemplo de ritos de la Escuela de las Piedras"
+    },
+    {
+     "p": "Pentagrama contra las espadas Escuela de las Piedras, Factor de Dificultad 24 A: Toque, D: Anillo, O: Pentagrama Protege a todos los que se encuentren en el Pentagrama contra las espadas. Este rito se activa cuando alguien intenta golpear a alguien del Pentagrama con una espada."
+    },
+    {
+     "p": "(Base 12, Anillo +6, metal +6)"
+    },
+    {
+     "p": "\"Y arrebató su brillante espada de la vaina\""
+    },
+    {
+     "p": "Escuela de las Piedras, Factor de Dificultad 27 A: Toque, D: Diám, O: Estructura Protege a todos en la estructura contra las dagas. Este rito se activa cuando alguien intenta golpear a otra persona en el edificio con un cuchillo o una daga."
+    },
+    {
+     "p": "(Base 12, Diámetro +3, Estructura +6, metal +6)"
+    },
+    {
+     "p": "\"¡Muros de Troya, famosos en la guerra!\""
+    },
+    {
+     "p": "Escuela de las Piedras, Factor de Dificultad 30, ritual A: Toque, D: Solar, O: Ciudad Hace que los proyectiles de piedra del asediador se queden cortos respecto a las murallas de la ciudad, protegiendo la ciudad contra la piedra mundana. Se activa cuando un misil de piedra golpea el área protegida, la ciudad. Una único disparo rara vez es suficiente para causar daños graves."
+    },
+    {
+     "p": "(Base 12, Solar +6, Ciudad+9, piedra +3)"
+    },
+    {
+     "c": "Ejemplo de ritos de la escuela de las Dríadas Silvanas"
+    },
+    {
+     "p": "Pentagrama para proteger de las dríadas de los bosques Escuela de las Dríadas Silvanas, Factor de Dificultad 15 A: Toque, D: Anillo, O: Pentagrama El Pentagrama previene cualquier acción contra los que están dentro por parte de seres feéricos de Poder 15 o menos."
+    },
+    {
+     "p": "(Base 15)"
+    },
+    {
+     "p": "La vivienda segura de Bici Escuela de las Dríadas Silvanas, Factor de Dificultad 27 A: Toque, D: Solar, O: Estructura Si se grita una cierta frase, las puertas y contraventanas del edificio se cierran de golpe, con una fuerza igual a la puntuación del lanzador en la Escuela de las Dríadas Silvanas. Se abren sólo para aquellos que saben la contraseña correcta, durante la duración del rito."
+    },
+    {
+     "p": "(Base 15, Solar +6, Estructura +6)"
+    },
+    {
+     "c": "Ejemplo de ritos de la Escuela de las Abejas Vigilantes"
+    },
+    {
+     "p": "Pentagrama contra las Bestias Corruptas Escuela de las Abejas Vigilantes, General A: Toque, D: Anillo, O: Pentagrama El pentagrama protege contra todos los animales con un poder infernal que sea menor que el Factor de Dificultad del rito. Se activa cuando el animal intenta cruzar el límite del pentagrama y evita que la bestia realice cualquier acción que afecte a los que están dentro, incluidos los efectos de hechizos y los ataques a distancia."
+    },
+    {
+     "p": "(Base General)"
+    },
+    {
+     "p": "Pentagrama Contra Lobos Escuela de las Abejas Vigilantes, Factor de Dificultad 3 A: Toque, D: Anillo, O: Pentagrama Protege todo dentro contra los lobos mundanos. Note que esto es mucho más específico que el equivalente hermético, Círculo de Protección de Bestias, pero es un rito trivialmente fácil para cualquier persona con la Escuela de las Abejas Vigilantes. ¡Por supuesto, se ha de haber aprendido el rito correcto para el animal que actualmente le preocupa!"
+    },
+    {
+     "p": "(Base 3)"
+    },
+    {
+     "p": "Pentagrama para aterrorizar al caballo del enemigo Escuela de las Abejas Vigilantes, Factor de Dificultad 15 A: Toque, D: Diám, O: Pentagrama El pentagrama no tiene efecto hasta que es cruzado por un caballo, momento en el cual el caballo es vencido por un terror absoluto y huye, a menos que se haga una tirada de Montar contra un Factor de Dificultad de 12 en cada asalto, posiblemente lanzando al jinete. Este rito ilustra la habilidad de activar un efecto mágico rompiendo una protección, y de usar pentagramas con duraciones diferentes a las del Anillo."
+    },
+    {
+     "p": "(Base 12, Diámetro +3)"
+    },
+    {
+     "p": "\"Incluso el aire no es amable con los pájaros, y se precipitan\""
+    },
+    {
+     "p": "Escuela de las Abejas Vigilantes, Factor de Dificultad 24 A: Con. Arcana, D: Solar, O: Estructura Tomás inventó este rito después de que el halcón favorito de Federico volara durante la venta ambulante. La condición desencadenante es \"si el halcón no está en la casa del halconero jefe a medianoche\". El halcón entonces desarrolla un fuerte deseo de regresar a casa (trayendo algo al área protegida), una sugerencia mental que permanece hasta el amanecer."
+    },
+    {
+     "p": "(Base 3, Conexión Arcana +9, Solar +6, Estructura +6)"
+    },
+    {
+     "caja": "Guías de ritos de las Abejas Vigilantes",
+     "p": [
+      "El Individuo base de esta Escuela es un animal de aproximadamente el mismo tamaño que un poni, Tamaño +1 o menor.",
+      "General: Protege contra animales sobrenaturales de un solo reino con Poder menor o igual al nivel del rito (Toque, Anillo, Pentagrama).",
+      "Factor de Dificultad 3: Protege de un tipo específico de animal (Toque, Anillo, Pentagrama). Implanta una sola sugestión en la mente de un animal. Protege al objetivo de los ataques de un tipo específico de animal (sólo afecta a los animales sin Poder). Protege a un tipo específico de animal de una enfermedad o lesión específica.",
+      "Factor de Dificultad 6: Preserva el cadáver de un animal de la putrefacción. Daña algo hecho de productos de origen animal en el área protegida.",
+      "Factor de Dificultad 9: Calma a un animal. Hace daño superficial a una bestia en el área Protegida (por ejemplo, eliminar su piel).",
+      "Factor de Dificultad 12: Manipula la emociones de un animal. Paraliza a un animal. Destruye algo hecho de animal en el área protegida. Causa dolor a un animal en el área protegida, pero no ningún daño real. Hace que una bestia en el el área protegida pierda un nivel de fatiga.",
+      "Factor de Dificultad 15: Hace a un animal completamente pasivo. Lastima a un animal en el área protegida de manera que le obstaculice, pero no se dañe. (Por ejemplo, hacer que un caballo cojear, que un pájaro pierda su canto, o debilita las escamas de una serpiente. Esto reduce aproximadamente a la mitad la eficacia del objetivo al que se apunta. Se recupera como una Herida Leve.) Destruye el cadáver de un animal en el área protegida. Causa una Herida Ligera a un animal en el área protegida.",
+      "Factor de Dificultad 18: Controla completamente a un animal. Causa una Herida Media a un animal en el área protegida.",
+      "Factor de Dificultad 21: Destruye un sentido menor de una bestia. Causa una Herida Grave a un animal en el área protegida. Lisia una extremidad de una bestia, por lo que la inutiliza pero puede sanar. Envejece a una bestia en el una doceava parte de vida esperanza de vida en el área protegida, pero sólo si la bestia ya ha alcanzado la madurez."
+     ]
+    },
+    {
+     "c": "Aprender los ritos de Vigilo"
+    },
+    {
+     "p": "Los ritos de Vigilo no son, a diferencia de los hechizos formulaicos herméticos, una fórmula cuidadosamente aprendida que se puede emplear con confianza, sino que representan el estudio de un efecto específico, con referencia a aspectos individuales que la magia formulaica hermética, más generalista, descuida. Desafortunadamente, al estar sujetos a influencias astrológicas y campos mágicos variables, tampoco son tan confiables como los hechizos herméticos."
+    },
+    {
+     "p": "Un rito específico puede ser aprendido en cualquier Escuela conocida por el hechicero con una puntuación de al menos 1, y es tratado como un Arte. Por lo tanto, cada rito individual tiene su propia puntuación que se emplea en la fórmula de Total de Lanzamiento. Los ritos se pueden aprender de la misma manera que cualquier habilidad, incluyendo la práctica y la enseñanza. Cuando se practican los ritos, el hechicero no tiene que lanzar el rito final para lograr esto - no hay necesidad de gastar la vis para practicar un rito, o arriesgarse con los dados de pifia. Es igualmente posible practicar Escuelas y la Práctica de Sortes Virgilianae si se dispone de una copia de La Eneida."
+    },
+    {
+     "c": "Investigación de laboratorio"
+    },
+    {
+     "p": "Es posible mejorar un rito más rápidamente experimentando en un laboratorio si está disponible durante una estación. No es necesario gastar vis o lanzar el rito, sino que el enfoque está en entender los principios que subyacen a ese rito específico. La experiencia adquirida depende de la siguiente fórmula:"
+    },
+    {
+     "p": "Experiencia adquirida: Inteligencia + Teoría Virgiliana + bono rito similar + Modificador de Aura"
+    },
+    {
+     "p": "Hay que recordar que los ritos avanzan como Artes y no como Habilidades, utilizando la progresión de la experiencia del Arte. Un rito completamente nuevo se puede aprender de esta manera en cualquier escuela en la que el hechicero tenga una puntuación de al menos 1. Es común que los hechiceros comiencen a aprender un rito que no tienen esperanza de lanzar, y que poco a poco afinen su comprensión, mejorando su puntuación en ese rito hasta que puedan realmente lanzarlo."
+    },
+    {
+     "p": "Un rito similar es aquel que cumple las mismas condiciones de hechizo (ArM5, página 160), y da un bono al nuevo rito igual a la puntuación del rito existente dividida por 5, redondeando hacia arriba."
+    },
+    {
+     "p": "Las escuelas no pueden ser mejoradas por la investigación de laboratorio."
+    },
+    {
+     "h": "La práctica de Animo"
+    },
+    {
+     "p": "La Práctica de Animo se aprende como una Habilidad sobrenatural, llamada simplemente Animo. Uno de los poderes más impresionantes que practican los hechiceros virgilianos es la creación de animaciones, es decir, de objetos (generalmente, pero no siempre, estatuas) que, potenciados por el despertar de su espíritu, han tomado la apariencia de vida. Tales animaciones no son autómatas tal como los entiende la Orden de Hermes. Son el resultado de poderosos ritos que despiertan el espíritu mágico de una obra maestra. La animación puede ser moldeada por otros ritos Virgilianos de la misma manera que otros magos inculcan efectos mágicos en dispositivos encantados. Las animaciones se ven afectadas por las auras como cualquier criatura del reino mágico, y las animaciones poseen Poder Mágico, dándoles algo de Resistencia Mágica."
+    },
+    {
+     "p": "No todas las animaciones son capaces de moverse. Algunas, como la estatua que sostiene un cuerno que repele la erupción del Etna, son completamente estáticos y no responden a todos los estímulos, excepto a los fenómenos contra los que fueron creados. Otros, como los hombres con martillos que custodian la tumba de Virgilio y el jinete de piedra que recorría las calles de Roma para derribar a todos los que rompieron el toque de queda en la antigüedad, son muy móviles."
+    },
+    {
+     "p": "Una forma humana o animal no es necesaria - el Palladium (ver más adelante) que protegía Nápoles de la invasión tenía la forma de un huevo de vidrio con un modelo de la ciudad en su interior. (Un rasguño en el vidrio permitió la caída final de la ciudad, como se observó en la descripción de ese dispositivo y el Castello dell'Ovo.)"
+    },
+    {
+     "c": "Vulnerabilidad"
+    },
+    {
+     "p": "Las animaciones, como criaturas mágicas creadas, son efectos mágicos permanentes. Pero todos tienen una debilidad en el sentido de que el daño físico a una parte del ser, conocido como el principio animador, puede acabar con el efecto y volverlo inerte. Una vez que esta debilidad es conocida y explotada, aunque sea accidentalmente, el espíritu animador es liberado de vuelta al reino mágico, terminando el efecto. El principio de animación es siempre un aspecto de la animación relacionado con el modificador de forma y materiales apropiado para uno de los efectos inculcados. Por ejemplo, una estatua de hierro de un minero con un pico que puede hacer un túnel a través de la roca a la orden del hechicero, se volvería mundana si el pico (+4 destruir la piedra) fuera destruido o dañado. Pero los ataques a su cabeza o cuerpo no tendrían ningún efecto a menos que la estatua fuera completamente destruida o aprisionada. Esta vulnerabilidad inherente nunca puede ser sometida a una protección; si la vulnerabilidad deja de existir por alguna razón, también lo hace la magia de la animación. La naturaleza de la vulnerabilidad, y los modificadores de Forma y Material, son claves para la forma de la animación, y una pista importante en cuanto al principio de animación. Cualquiera que haga una tirada de Percepción + Conocimiento Mágico contra un Factor de Dificultad de 12 puede discernir la vulnerabilidad de la animación e intentar su destrucción, si el personaje sabe buscarla."
+    },
+    {
+     "c": "Percibir la vulnerabilidad en una"
+    },
+    {
+     "p": "animación específica: Percepción + Conocimiento Mágico vs. Factor de Dificultad 12, o Factor de Dificultad 6 si se conoce la habilidad de Animo."
+    },
+    {
+     "p": "Una vez que el espíritu animado ha salido, la animación no puede ser reparada por ningún medio disponible para un hechicero virgiliano. Sin embargo, la mayoría de los no virgilianos, incluyendo a magos herméticos, no saben de la existencia de vulnerabilidades, y es poco probable que las busquen."
+    },
+    {
+     "c": "Preparación de un objeto para la"
+    },
+    {
+     "p": "ANIMACIÓN"
+    },
+    {
+     "p": "La primera etapa es preparar el objeto. El objeto en cuestión debe ser una pieza de Artesanía Excelente, lo que significa que costará al menos cinco veces el coste normal, y debe ser realizada por un Artesano altamente calificado. (Ver City & Guild en la página 67 para una explicación completa sobre cómo se puede construir este tipo de objetos). Cada componente del objeto a animar debe estar encantado, pero cuantos más materiales se empleen, mayor será el potencial."
+    },
+    {
+     "p": "Primero es necesario calcular la el Poder Mágico base de la animación."
+    },
+    {
+     "c": "Poder Mágico base de la animación:"
+    },
+    {
+     "p": "(10 + Tamaño + Puntos Base del Material)/2"
+    },
+    {
+     "p": "Por ejemplo, una estatua de piedra dura de tamaño 0 de un Gladiador es (10 + 0 + 4)/2, para un Poder Mágico base de 7. Hay que tener en cuenta que mientras que se usan los Puntos Base de Material (ver ArM5, página 155), los modificadores de tamaño de esa tabla no lo son. Si se añadiera una espada de bronce a la estatua y un zafiro en la frente, esto añadiría al Poder Mágico - y también el tiempo y la vis requeridos para la preparación. El número de materiales utilizados está limitado por la puntuación del hechicero en Animo."
+    },
+    {
+     "p": "A continuación el objeto a animar debe estar encantado con vis de cualquier tipo que la compañía considere apropiado para el diseño planificado de la animación. Esto siempre requiere al menos una estación, y la vis total necesaria se calcula con el material base modificado por el multiplicador de tamaño, como con un dispositivo encantado (ver ArM5, página 155). La base de la estatua en nuestro ejemplo es 4, multiplicada por 5 para tamaño humano para un total de 20, por lo que se deben usar 20 peones de vis para preparar la estatua. Si se incluyera la espada de bronce y un pequeño zafiro (gema preciosa), el total sería de 55 peones más 15 adicionales para la espada de metal común y 20 para la pequeña gema de valor incalculable. El Poder Mágico base es un impresionante 20 ((10 + 0 + 4 + 5 + 20)/2). Como el Poder Mágico es también el Factor de Dificultad para despertar el objeto, puede ser prudente ser conservador aquí."
+    },
+    {
+     "p": "La vis máxima que se puede utilizar en la preparación por estación es la siguiente"
+    },
+    {
+     "c": "Uso máximo de Vis por estación:"
+    },
+    {
+     "p": "(Animo + Teoría Virgiliana) x2"
+    },
+    {
+     "p": "Es probable que se necesiten varios estaciones de trabajo para preparar el artículo para la animación, pero no es necesario que sean consecutivas para este propósito. El hechicero debe decidir si la animación es estática, como una estatua, o móvil según su forma. Una estatua de un hombre puede caminar o correr, y un caballo puede ser montado o galopar, por ejemplo. El hechicero también puede decidir si los órganos sensoriales representados, como los ojos o las orejas, pueden ser funcionales. Una animación que no se mueve y no es consciente de su entorno es mucho más fácil de hacer."
+    },
+    {
+     "c": "Despertando la animación"
+    },
+    {
+     "p": "Una estación debe dedicarse ahora a una serie de trabajos mágicos para despertar el espíritu del objeto. Si la estatua va a ser móvil, se añadirá 6 al Factor de Dificultad requerido. Para que el objeto pueda utilizar sus órganos sensoriales como si estuviera vivo, éstos deben estar representados en el objeto, y esto añade 6 al Factor de Dificultad (se pueden despertar múltiples sentidos por el coste individual de +6). Los artículos móviles casi por definición requieren al menos ojos para poder ver hacia dónde se dirigen. Despertar el espíritu requiere una tirada contra un Factor de Dificultad de la siguiente manera:"
+    },
+    {
+     "c": "Despertar el Espíritu de la Animación:"
+    },
+    {
+     "p": "Presencia + Animo + Teoría Virgiliana + Modificador de Aura + dado de estrés vs. Factor de Dificultad del Poder Mágico de la animación + Penalizaciones de Complejidad (+6 si es móvil, +6 si es consciente de los alrededores)"
+    },
+    {
+     "p": "Por ejemplo, si el gladiador de piedra (sin adiciones de bronce y zafiro) va a ser despertado, el Factor de Dificultad es 7. Si va a ser enseñado a pelear, se requieren sentidos y movilidad, elevando el Factor de Dificultad a 19. Con la espada de bronce y el zafiro, el Factor de Dificultad sería un formidable 32."
+    },
+    {
+     "caja": "Pseudo-poder",
+     "p": [
+      "Uno de los grandes teóricos de la magia virgiliana fue Argometto, asesinado en las disputas internas de la Hermandad a finales del siglo XII. Él notó que el Poder Mágico de las animaciones Virgilianas difiere de la forma en que el Poder funciona en otras criaturas mágicas, en que la mayoría de los seres poseen Poderes más o menos proporcionales a su poder mágico. Las animaciones pueden poseer un alto poder, pero no tienen poderes mágicos intrínsecos. Argometto teorizó que el Poder de las animaciones puede ser Seudo-Poder, y que refleja el poder \"prestado\" de una entidad en otro lugar, cuya naturaleza sigue siendo desconocida. En otras palabras, los hechiceros pueden no estar creando vida mágica por medio de la animación, sino que crean un cuerpo que una entidad mágica preexistente anima de la misma manera que una entidad Daimonica puede estar en varios lugares a la vez, repartiendo parte de su poder. Si es así, entonces la creencia virgiliana de que están creando \"vida\" a la manera de Dios puede ser una arrogancia peligrosa, y las animaciones pueden tener sus propias agendas. La \"Teoría Mágica\" Virgiliana es demasiado débil para determinar la verdad, pero la investigación hermética bien puede ser capaz de descubrir la realidad. En sus últimos días Argometto estaba paranoico. Expresó su preocupación de que los sirvientes de animación de los hechiceros pudieran ser realmente los peones de otros maestros, manipulando a la Hermandad para fines oscuros. Su muerte en la lucha entre los leales al trono de Nápoles y al Emperador puso fin al debate."
+     ]
+    },
+    {
+     "p": "Si la tirada falla, el hechicero puede intentarlo de nuevo, dedicando otra estación al intento y ganando una bonificación acumulativa de +1 por intento fallido. Si la tirada pifia, el objeto puede ser destruido, animado pero no bajo el control del hechicero, o animado pero desgraciadamente ser habitado por un demonio en lugar de un espíritu mágico. Tales criaturas tienden a causar estragos y traer la ira de la población mundana y poderosos enemigos sobre el hechicero que las creó."
+    },
+    {
+     "p": "Si la tirada tiene éxito y el objeto se despierta, el hechicero conoce automáticamente el Nombre Verdadero de la animación, que es necesario para colocar ritos de Vigilo en ella, y ahora también puede enseñarle habilidades a la animación. Las animaciones nunca aprenderán a hablar; esto puede ser un defecto en la teoría mágica de Virgilio, como implica la leyenda de Virgilio creando una cabeza parlante mágica."
+    },
+    {
+     "p": "La animación debe ser diseñada con 7 puntos divididos entre las características, especialmente si es móvil o con los sentidos despiertos. La base es cero - si una característica no es relevante, se ignora, pero no se puede reducir. Así que a una estatua inmóvil no se le puede dar Destreza -3 para tener más puntos disponibles para Percepción, por ejemplo. El aguante se basa en la sustancia utilizada para crear la animación."
+    },
+    {
+     "p": "Al despertar, a la animación se le puede conceder inmediatamente una única Habilidad General o Marcial con una puntuación de 3, apropiada a su forma y propósito. La animación está ahora completa. Puede funcionar con total independencia del hechicero, pero intentará cumplir con cualquier petición de su creador."
+    },
+    {
+     "c": "Mejoras adicionales"
+    },
+    {
+     "p": "A las animaciones móviles y conscientes se les pueden enseñar habilidades. Esto sigue las reglas normales para el avance, pero la animación debe restar su Poder del Total de Avance en cada estación. Si esto reduce el total a cero o menos, no aprende nada esa estación. La penalización puede ser reducida en 2 puntos por cada peón de vis sacrificado durante la enseñanza, de modo que una animación con un Poder de 7 puede ser enseñada sin penalización a un coste de 4 peones de vis por estación."
+    },
+    {
+     "p": "El total de las puntuaciones de una animación en todas las Habilidades no puede exceder la puntuación de Poder Mágico + Inteligencia de la animación."
+    },
+    {
+     "c": "Límite en las habilidades de animación:"
+    },
+    {
+     "p": "Poder mágico + Inteligencia"
+    },
+    {
+     "p": "Cualquiera puede enseñar una animación, y es común que un hechicero le pida a un conocido que le enseñe a la animación una habilidad que no posee personalmente, como pedirle al capitán de la guardia que enseñe la animación Un arma (espada)."
+    },
+    {
+     "p": "Las animaciones no pueden hablar, como se señaló anteriormente, y por lo tanto no se les puede enseñar a hacerlo, ni se les puede enseñar habilidades que dependan del habla. Sin embargo, se les puede enseñar a entender idiomas. Además, las animaciones no tienen el Don, y por lo tanto no se les puede enseñar ninguna habilidad sobrenatural o magia virgiliana - o, de hecho, cualquier otra forma de magia."
+    },
+    {
+     "c": "Inscripción de magia en las"
+    },
+    {
+     "p": "ANIMACIONES"
+    },
+    {
+     "p": "A menudo se da el caso de que un hechicero desea colocar un efecto mágico dentro de una animación que ha creado - de hecho, este es el propósito principal de la mayoría de las animaciones. La magia puede ser inscrita en el espíritu de una animación de una manera similar a como magos herméticos puede inculcar efectos en dispositivos encantados."
+    },
+    {
+     "p": "El proceso es una actividad de laboratorio estacional, y utiliza el siguiente Total de Laboratorio:"
+    },
+    {
+     "c": "Inscripción del efecto Vigilo en una"
+    },
+    {
+     "p": "animación: Inteligencia + Teoría Virgiliana + Escuela + Animo + Bonos de Material y Forma + Modificador de Aura"
+    },
+    {
+     "c": "Inscripción de un Efecto de adivinación Sortes Virgilianae en una"
+    },
+    {
+     "p": "animación: Inteligencia + Teoría Virgiliana + Sortes Virgilianae + Animo + Bonos de Forma y Material + Modificador de Aura"
+    },
+    {
+     "p": "Límite de efectos inscritos: El Factor de Dificultad no puede exceder el doble de Poder Mágico."
+    },
+    {
+     "p": "A diferencia de un Total de Laboratorio Hermético, donde el total debe superar el Nivel de Efecto, un hechicero que inculca un efecto Vigilo gana un número de puntos hacia la meta igual al Total de Laboratorio por estación, que se acumulan hasta que se alcanza el Factor de Dificultad y se completa el encantamiento."
+    },
+    {
+     "c": "El encantamiento tiene efecto"
+    },
+    {
+     "p": "cuando: acumulación Total de Laboratorio = Factor de Dificultad"
+    },
+    {
+     "p": "Si el hechicero no conoce el rito deseado, puede ser enseñado, siempre y cuando conozca la(s) Escuela(s) apropiada(s)."
+    },
+    {
+     "p": "El número de usos al día se suma al Factor de Dificultad requerido de la siguiente manera:"
+    },
+    {
+     "p": "Factor de Dificultad Usos +3 Dos veces al día"
+    },
+    {
+     "f": "+6 Hasta 6 veces al día"
+    },
+    {
+     "p": "+9 Hasta 24 veces al día +12 Usos ilimitados."
+    },
+    {
+     "p": "Por ejemplo, Tomás quiere inscribir una versión de “Entró a través de ellos, velado en las sombras\" en una animación móvil para envolverla en las sombras. El Factor de Dificultad base es 6, +6 para la Duración Solar, y +3 para el Objetivo Sala. Quiere que el efecto sea utilizable dos veces al día, para otro +3 y un Factor de Dificultad final de 18. Tiene una puntuación de 4 en la Escuela de Prometeo, Teoría Virgiliana 1, una Inteligencia de +1, y está trabajando en un Aura Mágica de 2, por lo que su Total de Laboratorio final es de 4 + 1 + 1 + 1 + 2 = 8. Después de tres estaciones en el laboratorio, la inscripción está completa."
+    },
+    {
+     "c": "Coste de Vis de \"imbuir\" el efecto:"
+    },
+    {
+     "p": "Factor de Dificultad dividido por 6 (redondeado al alza)"
+    },
+    {
+     "p": "Se debe utilizar la vis apropiada como en Magia Hermética, y la animación debe estar en el laboratorio del hechicero durante el tiempo que dure la obra, aunque los ritos inscritos en una animación estática no surten efecto hasta que se instale en el lugar previsto."
+    },
+    {
+     "p": "Los ritos inscritos funcionan como los ritos normales de Vigilo, con tres excepciones:"
+    },
+    {
+     "l": [
+      "Las animaciones pueden emplear efectos de Alcance toque para afectarse a sí mismas.",
+      "Las animaciones móviles pueden usar efectos de Vigilo mientras están en movimiento, si la animación es el área protegida y el rito sólo afecta a la animación en sí. Así que una estatua puede ser encantada con un efecto basado en la Escuela de las Piedras para evitar que las espadas la golpeen, por ejemplo. No podría encantarse con un efecto basado en la Escuela de Boreas para golpear la espada de un atacante (el iniciador) con un rayo, ya que esto afecta a algo más que a la propia animación. Una animación estática podría, de acuerdo con el estándar de Guías de Vigilo.",
+      "En las animaciones estáticas se pueden inscribir efectos con Objetivo: Ciudad u Objetivo: Límite sin requerir automáticamente un ritual, por lo que un área grande puede ser vigilada por una animación no móvil. Si un ritual es requerido por otros aspectos del diseño, se requerirá un ritual igualmente, y la animación deberá tener acceso a vis para activar el rito."
+     ]
+    },
+    {
+     "p": "Los efectos de los ritos se desencadenan de forma normal para el rito en cuestión; por ejemplo, por algo metálico que toca la animación. Los ritos también deben ser lanzados para que puedan ser efectivos más de una vez. Estos disparadores de lanzamiento pueden tomar una de las siguientes cuatro formas. Primero, se puede usar cualquiera de los desencadenantes ambientales estándar; el amanecer o el atardecer es un desencadenante común para los ritos con una Duración Solar. Segundo, pueden dispararse basándose en algo que la animación percibe; esto requiere que los sentidos de la Animación sean despertados. Tercero, pueden ser desencadenados por un efecto de adivinación vinculado. Por último, se pueden lanzar siempre que se active ese efecto; esto es más útil para los ritos con una Duración Momentánea, ya que reajusta automáticamente la protección para hacer frente a cualquier desafío futuro."
+    }
+   ]
+  },
+  {
+   "id": "b-personajes",
+   "n": "Personajes virgilianos",
+   "pags": "60-64",
+   "pdf": 60,
+   "bloques": [
+    {
+     "h": "Defensas mágicas"
+    },
+    {
+     "p": "Los hechiceros virgilianos no tienen Resistencia mágica general, pero tienen algunas defensas mágicas limitadas. Esto se manifiesta como Magias de Confusión. Añade el Bono de Defensa Mágica del hechicero al Factor de Dificultad de las tiradas de Concentración realizadas por los lanzadores de efectos con duración de Concentración que se dirigen al hechicero, y que están cubiertas por una de las habilidades del hechicero. Hay que tener en cuenta que si el hechicero es parte de un Grupo o está dentro de otro efecto de Objetivo Grande, sólo una tirada de Concentración es realizada por el lanzador. Si varios hechiceros con defensas de Magia Confusora están en el Grupo, entonces sólo el mejor Bono de Defensa Mágica será usado para modificar el Factor de Dificultad de la tirada de Concentración. Este es un caso en el que el efecto de las Defensas Mágicas del hechicero puede beneficiar indirectamente a otros personajes."
+    },
+    {
+     "p": "El Bono de Defensa Mágica de un hechicero Virgiliano es igual a su puntuación en una Escuela o Sortes Virgilianae dividida por 5, redondeada al alza. El bono de cada habilidad se aplica a un tipo diferente de magia. Aunque la mayoría de las descripciones se dan en términos de Formas Herméticas, la defensa también se aplica a la magia de otras tradiciones, o criaturas mágicas, si también caen bajo esa Forma."
+    },
+    {
+     "c": "Práctica/Escuela Equiv. Vis"
+    },
+    {
+     "p": "Práctica Animo Vim Escuela de Boreas Auram Escuela de las Náyades Aquam Escuela de Prometeo Ignem Escuela de las Piedras Terram Escuela de las Ninfas Silvanas Herbam Escuela de la Abejas Vigilantes Animal Práctica de Sortes Virgilianae Cualquier Intellego o adivinación"
+    },
+    {
+     "h": "Peligros mágicos"
+    },
+    {
+     "p": "Los hechiceros Virgilianos están expuestos a varios peligros a través del uso de su magia. La magia es un arte peligroso, y a veces las cosas salen mal. Aparte de los riesgos normales de que la magia salga mal, los hechiceros de Virgilio son propensos a llamar la atención de poderosas criaturas sobrenaturales, que no se preocupan por sus mejores intereses en el fondo."
+    },
+    {
+     "h": "Las pifias"
+    },
+    {
+     "p": "Las pifias de los magos causan problemas similares a las de magos herméticos, y las Guías generales que se usan para los hechizos herméticos son aplicables aquí. Las pifias que involucran adivinación dan información engañosa, a menudo peligrosamente. Los ritos de Vigilo pifiados pueden tener una acción desencadenante equivocada que conduce a la catástrofe, o afectar al lanzador en lugar de a la fuerza iniciadora, o incluso causar efectos complementarios imprevistos en el área protegida. Las pifias de Animo son aún más peligrosas - los objetos pueden ser habitados por demonios o enloquecerse, como se describe en esa sección."
+    },
+    {
+     "h": "Destino Fatal"
+    },
+    {
+     "p": "Los hechiceros pueden obtener Puntos de Informidad de todas las fuentes normales de Informidad (ver ArM5, página 248). Al igual que magos herméticos, los hechiceros también ganan 1 Punto de Informidad por cada cero que aparece en los dados de la pifia al usar un rito, Animo o Sortes Virgilianae. Si un hechicero recibe 2 o más Puntos de Informidad de un solo evento, puede sufrir la atención de entidades poderosas."
+    },
+    {
+     "p": "La primera vez que un hechicero obtiene 2 o más Puntos de Informidad de un solo evento, atrae la atención de una entidad poderosa de la misma manera que Eneas y sus seguidores estaban preocupados por las atenciones de Juno, cuya ira nunca lograron aplacar. La entidad es generalmente uno de los espíritus mágicos o de seres feéricos invocados en la magia virgiliana, pero puede incluso ser un ángel o un demonio. El aura predominante en el momento de la pifia, la naturaleza del rito intentado, su motivación y la personalidad del personaje deben ser tenidos en cuenta a la hora de seleccionar un espíritu. El hechicero tiene la oportunidad de lidiar bien con esto - si el personaje es capaz de controlar las fuerzas de su magia, la entidad lo deja tranquilo. Si este intento fracasa, la entidad se involucra profundamente en la vida y el destino de ese personaje, tratando de moldearlo e influir en él para promover sus propios objetivos. Si el personaje logra evitar la atención de la entidad, no ocurre nada negativo excepto la acumulación de Puntos de Informidad."
+    },
+    {
+     "p": "Evitar la atención: Inteligencia + (Conocimiento del Reino) + dado de estrés vs. Puntuación de Informidad + Número de Puntos de Informidad ganados + aura + dado de estrés"
+    },
+    {
+     "p": "Si el jugador no logra evitar la atención de la entidad, la relación del personaje con la entidad se vuelve importante. Si el personaje tiene éxito en una tirada de Engañar a la fatalidad, la entidad podría concederle una pequeña ayuda (ver Favorecidos por la fortuna), pero si el personaje fracasa se gana la enemistad de la entidad (ver Maldecido por la fatalidad)."
+    },
+    {
+     "p": "Engañar A la fatalidad: Comunicación + dado de estrés vs. Puntuación de Informidad + dado de estrés"
+    },
+    {
+     "p": "Una vez que un hechicero ha atraído la atención de una entidad en particular, todas las demás eventos de Destino fatal atraen la atención de la misma entidad, al menos a menos que el hechicero resuelva los problemas en historias. Los dioses son caprichosos, y la misma entidad a menudo bendice o maldice al personaje, de acuerdo con sus planes y caprichos."
+    },
+    {
+     "c": "Favorecidos por la fortuna"
+    },
+    {
+     "p": "Normalmente, los efectos positivos de las tiradas de Engañar a la fatalidad son representados por la obtención de una virtud menor apropiada, o por una ganancia de 5 a 10 PX en un Conocimiento (reino), rito, o habilidad sobrenatural relevante. Ocasionalmente las entidades pueden conceder el conocimiento de los ritos directamente. La primera virtud obtenida es a menudo la habilidad sobrenatural Premoniciones. Virtudes mayores como Guardián espectral, Predestinado, Inmunidad mayor y Toque curativo mayor pueden a veces ser apropiadas, si el evento fue desencadenado por la obtención de un número particularmente grande de Puntos de Informidad."
+    },
+    {
+     "p": "."
+    },
+    {
+     "c": "Maldecido por la fatalidad"
+    },
+    {
+     "p": "Los efectos negativos de las tiradas fallidas de Engañar a la fatalidad están representados por defectos. El defecto menor Visiones es siempre el primero que se gana, mientras que el primer defecto mayor que se gana es el Atormentado por entidad sobrenatural, que refleja el interés de la entidad en el personaje. La entidad a menudo coloca al personaje en situaciones en las que sus propios rasgos de personalidad entran en juego, confiando en sus defectos para dar forma al camino del personaje o hacer que siga un curso de acción que en última instancia termina en tragedia. Esta sutil intromisión en los asuntos mortales nunca controla directamente al personaje, sino que permite que sus propios rasgos lo conduzcan al conflicto y la aventura, y le obliga a tomar decisiones difíciles. Hay que tener en cuenta que, una vez que se ha ganado este defecto, la entidad interfiere incluso cuando el hechicero no pifia su magia ni gana Informidad de ninguna otra manera."
+    },
+    {
+     "p": "Para incidentes posteriores, los siguientes defectos son apropiados: Susceptibilidad al poder, Ambicioso, Maldición de Venus, Enemigos, Propósito elevado, Maleficio menor, Sin Sentido de la dirección, Presuntuoso, Prohibición, Molestias sobrenaturales, Efectos secundarios, Magia extraña, Circunstancias adversas y Voto."
+    },
+    {
+     "c": "Puertas del Averno"
+    },
+    {
+     "p": "Una vez que la Puntuación de Informidad del hechicero llega a 7, el personaje se somete a largos trances visionarios, en los que ve lo que parecen ser los fantasmas mágicos de aquellos que conoció en la Tierra y que han muerto. Su cuerpo yace como en coma, no requiriendo alimento, y su espíritu pasa a un lugar que se asemeja a la representación de Virgilio del inframundo. Aquí él es testigo del castigo de los pecados que la gente comete en la vida, y aquellos a los que él personalmente ha matado o agraviado lo reprenden por sus crímenes. Durante esta visión, que puede durar muchos días, el personaje conversa con las sombras de los muertos. El hechicero suele ganar al menos uno y ocasionalmente varios nuevos defectos relacionados con sus fechorías pasadas contra los muertos. Estos defectos pueden ser eliminados por una historia en la que el personaje busca la expiación llevando a cabo alguna acción. También se rumorea que es posible eliminar los defectos renunciando a la magia, arrepintiéndose verdaderamente y abrazando a la Iglesia."
+    },
+    {
+     "p": "Cuando la Puntuación de Informidad del personaje llega a 10, el personaje se enfrenta a una historia en la que su muerte es inevitable, aunque puede influir en la forma en que la afronta. Los hechiceros de Virgilio temen que sus almas pasen al lugar que ven a través de las Puertas del Averno, pero no hay evidencia de ninguna de las dos maneras; bien pueden enfrentar el mismo juicio que todos los demás."
+    },
+    {
+     "h": "Generación de personajes"
+    },
+    {
+     "p": "Todos los usuarios de la magia Virgiliana deben poseer el Don, el cual es tomado como una virtud gratuita como es habitual. No pueden elegir virtudes o defectos herméticos, con las excepciones de Don silencioso, Inofensivo para los animales, Fuente de vis personal, Efectos complementarios, Propenso al crepúsculo (lo que hace al hechicero susceptible a las Puertas del averno; los hechiceros no experimentan el Crepúsculo), el Don estridente, Vulnerable al poder divino, Vulnerable al poder divino, y Vulnerable al poder infernal."
+    },
+    {
+     "p": "Los hechiceros reciben puntos de experiencia usando las reglas normales de generación de personajes antes del aprendizaje. Los hechiceros de Virgilio a menudo comienzan a aprender magia a una edad avanzada, por lo general después de haber completado extensos estudios y de ser ya conocidos como eruditos, aunque algunos son seleccionados para el aprendizaje ya a los doce años si son excepcionalmente brillantes. Usualmente son localizados por la manifestación del Don de alguna manera incontrolada, y luego son adoptados como asistentes y entrenados por un hechicero existente. Es posible que hayan estudiado Filosofía Experimental - ver Art & Academe, páginas 68 a 78 para más detalles si desea seguir con esta opción. Algunos individuos son atraídos por sus estudios de Virgilio para localizar su tumba por sí mismos, o están claramente tratando de hacerlo a través de una investigación intensiva, y luego son abordados por la Hermandad. Aquellos que se niegan o muestran lealtades conflictivas son asesinados."
+    },
+    {
+     "p": "Después de ser abordados por la Hermandad, los futuros hechiceros son puestos al cuidado de un mentor. Luego se les prepara para la Apertura de su Don, recibiendo una instrucción de 24 puntos de experiencia al año, que se aplican al latín hasta alcanzar un mínimo de 5 y a Artes Liberales hasta alcanzar un mínimo de 4. Esto representa un estudio profundo de la literatura clásica, particularmente de las obras de Virgilio, y una educación gramatical muy completa, así como el currículo general del trivium y del quadrivium. Luego se les enseña Teoría Mágica Virgiliana hasta que alcanzan una puntuación de habilidad de 3. No se puede aprender ninguna otra habilidad durante este período de estudio intensivo, que para muchos es extremadamente arduo. Finalmente, se les enseñan los secretos de la Hermandad - Conocimiento organización: Hermandad de Augusto 1."
+    },
+    {
+     "p": "Al alcanzar los niveles mínimos requeridos en las habilidades enseñadas durante el aprendizaje, el futuro hechicero se prepara para la Apertura de su Don, y es llevado a la tumba de Virgilio en Nápoles. Una reunión de varios hechiceros luego lleva a cabo los ritos para introducirlo formalmente en la Hermandad."
+    },
+    {
+     "c": "Abriendo el Don: La tumba de Virgilio"
+    },
+    {
+     "p": "La ceremonia de apertura es dirigida por el Gran Maestre de la Hermandad o por el maestro del aprendiz. El personaje viaja con su maestro a la ciudad de Nápoles, y es conducido a la tumba de Virgilio y a la regio. Las defensas mágicas son vistas (ver La Tumba de Virgilio, más adelante), pero no atacan si el personaje lleva una varita ceremonial y tiene la Habilidad de Conocimiento organización: Hermandad de Augusto 1, que incluye el conocimiento de las contraseñas y ritos correctos para encaminarse hacia el corazón de la tumba. Al entrar en una cámara con un ataúd vacío y una lámpara encendida, el iniciado es recibido por la asamblea de hechiceros enmascarados y togados que participan en la ceremonia, y jura mantener los ritos de la Hermandad. Hace un sacrificio de incienso rociado en un fuego para el genio del verdadero emperador. Este rito pagano es claramente idolátrico, al igual que las invocaciones a Juno, Mercurio y los espíritus tutelares que le siguen. A medida que las hojas de laurel se amontonan en el fuego, el iniciado respira los vapores y cae en un profundo trance onírico. Cuando se despierta está vestido con nuevas túnicas y acostado en el ataúd, mientras que el hierofante (la persona que conduce la iniciación) lee pasajes seleccionados al azar de los antiguos Oráculos Sibilinos paganos sobre él. Durante un año entero después de esta experiencia, el personaje tiene Visiones (como el defecto en ArM5, página 101)."
+    },
+    {
+     "p": "El personaje, que ahora forma parte de la hermandad, es ayudado a salir del ataúd, y encuentra que casi ha pasado una noche entera. Es llevado a saludar el amanecer fuera de la tumba, y allí recita una antigua oración a Apolo. Presentándole un nuevo ejemplar de La Eneida, la compañía se retira a la villa de Virgilio para festejar y dar la bienvenida al nuevo hermano o hermana a la Hermandad de Augusto. Dentro de la copia del iniciado de La Eneida hay un complejo símbolo mágico, y ahí está escrito su nuevo nombre mágico. El libro será para siempre una Conexión arcana con el hechicero, y una amenaza implícita en caso de que se vea tentado a traicionar los secretos. El personaje tiene ahora las Habilidades Sortes Virgilianae 1 y Animo 1, y abre todas las Escuelas a 0. Ahora puede avanzar libremente en cualquiera de las Prácticas y Escuelas."
+    },
+    {
+     "p": "Este proceso es similar al concepto de abrir las artes en Magia Hermética. El Total de apertura del hierofante es igual a su Total de Laboratorio de Sortes Virgilianae calculado para los efectos Animo."
+    },
+    {
+     "p": "Abriendo el Don: Inteligencia + Teoría Virgiliana + Sortes Virgilianae + Animo + Modificador de Aura"
+    },
+    {
+     "c": "Factor de dificultad de apertura:"
+    },
+    {
+     "p": "Doble de la habilidad sobrenatural del aprendiz + (puntuaciones de arte si procede) + (+ 12 si Don ya está abierto)"
+    },
+    {
+     "p": "Es estándar que el hierofante divinice primero para asegurar la lealtad del candidato a la Hermandad antes de que el candidato sea llevado a cualquier parte cerca de la tumba de Virgilio, así que es extremadamente improbable que cualquier persona cuyo Don ya fue abierto sea llevado para la iniciación."
+    },
+    {
+     "p": "Después de la iniciación, el personaje gana 24 puntos de experiencia por año durante el aprendizaje, que puede ser gastado en magia Virgiliana así como en cualquier otra habilidad que tenga."
+    },
+    {
+     "c": "Entrenamiento"
+    },
+    {
+     "p": "Los hechiceros adquieren el conocimiento de su magia de la misma manera que los magos herméticos. El entrenamiento por un maestro es usualmente la fuente del conocimiento inicial, seguido por las iniciaciones. Pero una vez que se conocen los fundamentos de la tradición, el estudiante estudia a partir de textos. Los textos de hechiceros están escritos siguiendo las reglas normales de ArM5, página 247. Sólo tres estaciones al año están disponibles para el progreso personal - la estación restante debe estar dedicada al apoyo mágico directo al patrón del hechicero, ya sea desarrollando nuevos ritos de Vigilo para satisfacer necesidades específicas, creando una animación para servir de alguna manera, o simplemente dedicando la estación a adivinaciones para su beneficio. Estas tareas deben estar de acuerdo con las habilidades e intereses del hechicero hasta cierto punto, y por lo tanto no son punitivas - las compañías deben permitir una libertad considerable, pero siempre debe recordarse que el hechicero es un empleado pagado, y no tan libre como un mago hermético."
+    },
+    {
+     "caja": "Diseño simplificado de un hechicero",
+     "p": [
+      "Asignar 7 puntos de pirámide a características.",
+      "Asignar hasta 10 puntos en virtudes, y 10 puntos en defectos para equilibrar. No se pueden elegir virtudes o defectos herméticos, con las excepciones de Don silencioso, Inofensivo para los animales, Fuente de vis personal, Efectos complementarios, Propenso al crepúsculo (que hace al hechicero susceptible a las Puertas del averno; los hechiceros no experimentan el Crepúsculo), el Don estridente, Vulnerable al poder divino, Vulnerable al poder feérico, y Vulnerable al poder infernal. La Nueva virtud Maestro generoso es el equivalente virgiliano del Maestro experimentado. Añade el Estatus social gratuito Hechicero de la Corte. Es posible tomar otro estatus social que represente los antecedentes del personaje si así lo desea.",
+      "Asignar una infancia al personaje (ver ArM5, página 62)",
+      "Añadir un número de años de experiencia de preaprendizaje a 15 XP por año.",
+      "Envejece al personaje por 12 años, y comprobar que tiene latín 5, Artes Liberales 4, Teoría Virgiliana 3, y Conocimiento organización: Hermandad de Augusto 1. Esto representa su aprendizaje y una estación en proceso de iniciación. Tiene 288 puntos de experiencia que gastar para representar su entrenamiento. Puede tomar habilidades Académicas y Arcanas, pero puede no aprender Parma mágica. Si la virtud Maestro generoso ha sido tomada, esto añade otros 72 puntos.",
+      "Comienza con una puntuación de 1 en Sortes Virgilianae, 1 en Animo, y todas las escuelas de Vigilo se abren con una puntuación de 0 sin coste alguno. Hay que recordar que los ritos avanzan como las Artes, y las Escuelas son Artes Difíciles; Sortes Virgilianae y Animo son Habilidades sobrenaturales.",
+      "Esto representa a un hechicero de Virgilio recién iniciado. Si desea representar a un hechicero experimentado, se le asignará 30 puntos de experiencia adicionales por año después del aprendizaje, o diez por estación gratuita. La creación de un laboratorio requiere dos estaciones. Si los recursos lo permiten, es probable que el hechicero también haya creado animaciones, y tenga una serie de importantes conexiones políticas y sirvientes."
+     ]
+    },
+    {
+     "caja": "Ejemplo personaje: Bici, Hechicero de la corte",
+     "p": [
+      "Características: Int +3, Per +1, Pre +3, Com +5, Fue -3, Vit 0, Des 0, Rap 0 Edad: 26 (Edad aparente: 26)",
+      "Decrepitud: 0 Puntuación de Informidad: 0 (0)",
+      "Puntuación de Confianza: 1 (3)",
+      "Virtudes y defectos: el Don; el Don silencioso; Maestro generoso, Instruido, Communication notable x 2, Características mejoradas x2, Fuente de vis personal; Lisiado, Juramento de Fidelidad; Negado con (Habilidades marciales), Chantaje, Fisgón, Mentor.",
+      "Rasgos de personalidad: Fisgón +3, Curioso +1.",
+      "Reputación: Hechicero de la corte 1 (área local)",
+      "Aguante: 0 Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-5), -3 (6-10), -5 (11-15), Incapacitado (16-20), Muerto (21+)",
+      "Habilidades: Animo (inscripción) 3, Artes Liberales 4 (rituales), Encanto 2 (persuasión), Derecho civil y canónico 2 (lagunas), Concentración 2 (rituales), Conocimiento del Dominio 1 (ángeles), Etiqueta 2 (nobles), Cultura Feérica 1 (Debilidades), Don de gentes 2 (rumores), Embaucar 2 (mentir a la autoridad), Conocimiento del poder Infernal 2 (Debilidades), Intriga 2 (rumores), Latin 5 (rituales), Hablar: Italiano 5 (insultos), Conocimiento Mágico 2 (bestias), Medicina 2 (curación a largo plazo), Conocimiento: Nobles 2 (nobleza local), Conocimiento organización: Hermandad de Augusto 1 (personalidades), Penetración 4 (escuela de Prometeo), Profesión : Escriba 1 (copiar), Sortes Virgilianae 1 (personajes), Teoría mágica Virgiliana 3 (Animo)",
+      "Escuelas: Escuela de Prometeo 3, Escuela de las Dríadas Silvanas 2; Escuela de las Piedras 1, Escuela de las Náyades 1 Equipo: La Eneida Ritos conocidos:",
+      "\"Entonces en verdad toda Ilión parecía colapsar en llamas\" 3. (Escuela de Prometeo, Factor de Dificultad 12) Total de Lanzamiento +11 \"Entró a través de ellos, velado en las sombras\" 6. (Escuela de Prometeo, Factor de Dificultad 15) Total de Lanzamiento +13 \"Así cesan los fuegos rabiosos su furia, acechando en las vigas, con aparente paz\" 6 (1) (Escuela de Prometeo, Factor de Dificultad 15) Total de Lanzamiento +14 Disparador: Se activa cuando el fuego se propaga más allá del hogar. Efecto: Evita que el fuego queme a cualquier persona en el área afectada, dando tiempo a las personas para extinguir el fuego. Base 9 A: Toque D: Diámetro +3 O: Sala +3 \"El frutal había fructificado; allí colgado, perfeccionado por el suave otoño\" 7. (Escuela de las Ninfas Silvanas, Factor de Dificultad 15) Total de Lanzamiento +14 Efecto: Protege un grupo de diez pequeños árboles frutales de todas las enfermedades con duración Lunar. Base 3 A: Toque D: Luna +9 O: Grupo +3 La vivienda segura de Bici 14 (2). (Escuela de las Dríadas Silvanas, Factor de Dificultad 27) Total de Lanzamiento +19 Apariencia: Bici perdió el uso de sus piernas en un accidente de la infancia, y es empujado en un carro con ruedas por un sirviente cuando viaja por los jardines de su patrón. Le gusta la ropa brillante y siempre usa sombreros elaborados y excéntricos. Tiene un número desconcertante de sombreros ridículos."
+     ]
+    },
+    {
+     "h": "Nuevas virtudes"
+    },
+    {
+     "p": "Las siguientes nuevas virtudes son adecuados para hechiceros Virgilianos."
+    },
+    {
+     "c": "Estatus social gratuita, Hechicero de la corte"
+    },
+    {
+     "p": "El personaje es un hechicero de la corte, y tiene una Reputación (Hechicero de la corte) en círculos mundanos y herméticos, comenzando en el nivel 1. Tiene un empleador, generalmente un noble prominente o incluso un eclesiástico, y puede construir un laboratorio para investigar su magia. La reputación puede actuar como positiva o negativa, dependiendo de la persona de que se trate - los magos herméticos generalmente miran con desprecio a los hechiceros de la corte como pequeños asalariados, que no pueden adherirse a la Orden de Hermes. El hechicero debe pasar al menos una estación al año trabajando para el beneficio de su empleador, a cambio de lo cual se le mantiene en condiciones lujosas, con un modificador de +1 en las condiciones de vida, y varios sirvientes o guardias. Si el empleador puede obtener vis u otros recursos, lo hará para ayudar al hechicero si se le pide. Si se desea, se puede tomar un segundo estatus social que refleje la antigua profesión del personaje, como Sacerdote o Magister en artibus."
+    },
+    {
+     "c": "Virtud menor especial, Maestro"
+    },
+    {
+     "p": "GENEROSO"
+    },
+    {
+     "p": "El maestro del hechicero pasó más tiempo enseñándole la magia de la Hermandad de lo normal. El personaje gana 72 puntos de experiencia adicionales para gastar en ritos, habilidades sobrenaturales y artes de la Hermandad, y el Conocimiento organización: Hermandad de Augusto. Esto equivale aproximadamente a la virtud hermética de Maestro experimentado."
+    },
+    {
+     "h": "Habilidades típicas del hechicero Virgiliano"
+    },
+    {
+     "p": "Los hechiceros virgilianos desempeñan un papel muy específico en la Europa mítica, como funcionarios de los tribunales, en consonancia con los objetivos de la Hermandad. Los practicantes de esta magia están también magníficamente instruidos para los estándares de la Europa Mítica. Dependiendo del estatus social seleccionado por el jugador, es probable que el personaje tenga algún conocimiento de las siguientes habilidades desde antes del aprendizaje: Derecho civil y canónico, Intriga, Etiqueta, Idiomas, Medicina, Filosofía, Profesión (Escriba), Teología y habilidades de Conocimiento relacionadas con la nobleza de su área, ya que éstas son típicas de aquellos que se consideran deseables para ser reclutados en la Hermandad. Después de que su Don es abierto, a menudo estudian Concentración, Penetración y Conocimiento (Reino), además de los poderes de la magia Virgiliana. Todos los magos deben poseer puntuaciones mínimas de Latín 5, Artes liberales 4, Teoría mágica Virgiliana 3, y Conocimiento organización: Hermandad de Augusto 1. Todos los hechiceros deben dedicar al menos una estación al año a trabajar para su patrón (ver más arriba)."
+    },
+    {
+     "caja": "Puertas de bronce de la tumba",
+     "p": [
+      "Animación, no móvil. Poder mágico 9 (tamaño +2, metal común +5; sentidos (tacto) conscientes +5)",
+      "\"Las puertas de la guerra, metal sombrío, estrechadas por las rejas, serán cerradas\"",
+      "Escuela de las Piedras 18. Disparador: Se activa si alguien intenta abrir las puertas sin la contraseña correcta. Efecto: Cierra la puerta.",
+      "Base 9 A: Toque D: Solar +6 O: Grupo +3 \"Cuatro veces se detiene en el umbral de las puertas\"",
+      "Escuela de las Piedras 18. Disparador: Se activa si alguien intenta abrir las puertas sin la contraseña correcta. Efecto: Proteje las puertas contra martillos de piedra o de metal.",
+      "Base 9 A: Toque D: Solar +6 O: Grupo +3 \"Con los ojos ardientes bañados en sangre y fuego, lamed sus mandíbulas silbantes con lenguas parpadeantes.\"",
+      "Escuela de las Abejas Vigilantes 18. Disparador: Se activa si alguien intenta abrir las puertas sin la contraseña correcta. Efecto: Trae a todas las serpientes de la región a las puertas.",
+      "Base 3 A: Toque D: Solar +6 O: Límite +9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-corte",
+   "n": "La corte y Virgilio",
+   "pags": "64-69",
+   "pdf": 64,
+   "bloques": [
+    {
+     "h": "La vida en la corte"
+    },
+    {
+     "p": "Poner una saga en una corte mundana, en lugar de una alianza hermética, es una opción. Los compañeros pueden ser figuras políticas importantes en el área, o miembros influyentes de la propia corte. El enfoque en la política mundana y la interacción con la sociedad llevará a un tipo de saga muy diferente a la de los magos herméticos. Aunque el señor de la corte probablemente siga siendo un personaje del Director de Juego, las historias pueden centrarse en los grandes temas políticos y eclesiásticos de la época, sumergiendo a la compañía en un aspecto de la Europa mítica del que los magos herméticos intentan distanciarse."
+    },
+    {
+     "p": "Aunque este libro no puede detallar los tribunales en su totalidad, las reglas para el diseño de alianzas podrían ser utilizadas para determinar los recursos disponibles."
+    },
+    {
+     "p": "Las cortes nobles no giran en torno a los magos, y los hechiceros son, en el mejor de los casos, funcionarios altamente influyentes, que dependen de su empleador para obtener recursos mágicos y mundanos, y que están a cambio en deuda con él. No todos los hechiceros de la corte tienen que ser de la tradición virgiliana - pueden representar tradiciones de Magia Limítrofe, y una compañía mixta de hechiceros con el Don y sin el Don es muy factible."
+    },
+    {
+     "p": "Como la corte será el centro de la saga, la compañía debe diseñar a su patrón como personaje, y elaborar la genealogía de su dinastía prestando especial atención a la sucesión y a las relaciones políticas y eclesiásticas. El patrocinador puede ser completamente indiferente a los objetivos de la Hermandad, y es muy posible que la mayoría de los personajes no sean conscientes de cuáles son esos objetivos, o de la lealtad del hechicero virgiliano. Después de todo, la Hermandad a menudo busca poner a sus miembros en cortes hostiles al Emperador del Sacro Imperio Romano, para promover sus planes y ganárselos para apoyar a Federico. Tales personajes no suelen llevar a cabo asesinatos o sabotear directamente a la corte, sino que trabajan sutilmente para dirigir los asuntos de una manera que promueva las ambiciones de la Hermandad. El apoyo del patrocinador es el objetivo, no su destrucción, e incluso en los casos en que hay un conflicto directo, el espionaje se enfatiza sobre el asesinato a sangre fría. Al menos la mayor parte del tiempo."
+    },
+    {
+     "h": "El entorno mágico virgiliano"
+    },
+    {
+     "p": "Es totalmente posible que los secretos de la magia de Virgilio puedan ser buscados independientemente de la Hermandad de Augusto por magos herméticos u otros magos altamente instruidos; los mitos son, después de todo, muy conocidos. En esta sección trataremos los artefactos restantes creados por Virgilio, con su tumba, y otros secretos conocidos por la Hermandad que podrían ser descubiertos e investigados por agentes herméticos."
+    },
+    {
+     "h": "La tumba de Virgilio"
+    },
+    {
+     "p": "La tumba de Virgilio es mencionada en casi todas las biografías de Virgilio, y por lo tanto es uno de los sitios mágicos más conocidos en la Europa Mítica. La Hermandad presta considerable atención a los eruditos que la buscan, y por lo general tiene agentes merodeando en las cercanías, así como a los lugareños bien pagados para reportar de los eruditos que hacen preguntas inusuales en el área."
+    },
+    {
+     "p": "Aelius Donatus, en su biografía del poeta del siglo IV, registra el entierro de Virgilio: \"Sus huesos fueron transportados a Nápoles, y enterrados bajo un montículo, que está en el camino a Pozzuoli, a menos de dos millas de la ciudad.\" El sitio es, por lo tanto, uno de los varios afloramientos rocosos en las cercanías. Un aura mágica de 1, presente sólo en la noche, hace que el sitio preciso, que está cerca de una cantera de piedra y con vistas a la carretera, sea bastante fácil de encontrar. La investigación física revela que un camino pavimentado una vez corría hacia la cara del acantilado, quizás pasando por un túnel, pero ahora se detiene abruptamente a unos diez metros del acantilado. Desde este camino se puede entrar en la regio que contiene la tumba, si se utiliza la magia apropiada. El aura del primer nivel de la regio es 5, lo que dificulta a los usuarios de Clarividencia encontrar la entrada."
+    },
+    {
+     "p": "El primer nivel de la regio contiene la misma ladera rocosa, pero incluso si se entra por la noche está iluminada por un sol brillante y mucho más vívido que el mundo mundano - el cielo es de un azul intenso, las plantas son de un verde exuberante, y un gran árbol de laurel se inclina sobre un arco con una puerta de bronce tallada intrincadamente. La puerta muestra doce escenas, una de cada libro de La Eneida. Una placa sobre la puerta lleva la siguiente inscripción:"
+    },
+    {
+     "p": "\"Mantua me dio a luz, los calabreses me secuestraron, ahora me mantiene inmóvil - La ciudad donde está enterrada Partenope; canté a los pastos, a los campos y a los príncipes.\""
+    },
+    {
+     "p": "Desviarse por la colina, o deambular, de repente deposita a los personajes de nuevo en el mundo normal. La única manera de entrar en la tumba es avanzar hacia adelante y abrir las puertas. La investigación mágica, sin embargo, revela algo de interés - el gran árbol de laurel es en cierto sentido consciente, con un poderoso espíritu mágico imbuido en él. Es posible que la magia de Intellego Herbam permita a los intrusos comunicarse con el espíritu del árbol. Tiene un gran respeto por Virgilio y su trabajo; el espíritu del árbol es leal a Virgilio, no a la Hermandad."
+    },
+    {
+     "p": "Las puertas de bronce de la tumba son una animación, y están grabadas con una máscara estilizada de Virgilio."
+    },
+    {
+     "p": "Se necesitan cinco asaltos para que las primeras serpientes se arrastren hasta aquí de una manera anormalmente rápida, pero a su llegada se arrastran desde los huecos del árbol para caer sobre los de abajo, y desde las grietas y hendiduras en la pared de la roca. Frente a unas mil serpientes, que llegan en los próximos quince minutos, la mayoría de los intrusos mundanos se ven obligados a retroceder."
+    },
+    {
+     "p": "Si la puerta se abre, por medio mundanos o mágicos, un pasillo con un hermoso piso de mosaico que parece brillar con colores vibrantes conduce a la entrada. A poca distancia por el pasillo hay dos estatuas plateadas de hombres armados con grandes martillos. A medida que se abre la puerta, comienzan a golpear furiosamente la losa destrozada que hay entre ellos, bloqueando la entrada."
+    },
+    {
+     "p": "Si los hombres con martillo son evadidos o destruidos, el pasillo conduce a un patio subterráneo, pero que se abre a una hermosa noche estrellada en el Mediterráneo. Una luna llena cuelga por encima, y desde algún lugar fuera se oye el zumbido de abejas somnolientas. Alrededor del patio hay una pasarela con columnas, cada una de las cuales es una cariátide de una figura de la Eneida. Las columnas recitan versículos de cada libro. Menos evidentes a la sombra de la pasarela son las doce estatuas de bronce de los antiguos troyanos guerreros portadores de mayales, colocadas en los recovecos de las paredes de piedra. Si no se dan las contraseñas adecuadas, las estatuas se animan y atacan furiosamente a los intrusos hasta que son destruidas."
+    },
+    {
+     "p": "Más allá del patio hay otro pasaje corto con hermosos frescos que se mueven, repitiendo escenas de la vida de Virgilio. Finalmente, una puerta de plomo, que se abre al acercarse, se balancea hacia atrás para revelar la tumba de Virgilio misma - un gran sarcófago de mármol de elegante sencillez que se mantiene abierto y vacío. Está alojado en una sala con murales que representan pastorales idílicas de ninfas y pastores jugueteando en un paraíso arcádico, pero más allá de la propia tumba hay una imagen de una cueva oscura; incluso aquí, en esta celebración de la vida, se puede encontrar la sombra de la muerte."
+    },
+    {
+     "p": "Encima de la tumba, suspendida de una cadena, hay una lámpara de aceite de vidrio ardiente de gran brillo, y justo dentro de la puerta se encuentra la estatua de bronce de un arquero. Si se entra en la tumba sin que se diga la contraseña correcta, el arquero suelta una flecha (Iniciativa +3) que hace añicos la lámpara, y los intrusos se depositan instantáneamente fuera de la regio. Este efecto no está dentro del alcance de la magia Virgiliana actual, y puede producir posibles avances si se estudia."
+    },
+    {
+     "p": "En caso de que se eludan las muchas defensas de la tumba, se puede explorar la cámara sepulcral. La sala está elaboradamente tallada, y la cuidadosa referencias cruzadas de las pinturas, mosaicos y tallas con la poesía de Virgilio le permiten a la sala ser estudiada como un tractatus de calidad 10 sobre cualquier rito de Virgilio, un tractatus de calidad 12 sobre el Conocimiento Mágico, o una summa de calidad 8 y nivel 12 sobre la Teoría Mágica Virgiliana si es que se pasan las estaciones que se requieren para estudiar aquí. La tumba tiene un aura mágica de 7, por lo que inflige Informidadon a los mundanos que pasan mucho tiempo aquí. La Hermandad no sabe que la tumba puede ser estudiada de esta manera; la han tratado puramente como un lugar sagrado para las iniciaciones, y evitan perturbarla tanto como sea posible. Si se enteraran de su potencial, esta política se pondría a prueba."
+    },
+    {
+     "caja": "Los hombres de plata con martillo",
+     "p": [
+      "Animaciones, móvil.",
+      "Poder mágico: 13 (Terram)",
+      "Características: Int 0, Per 0, Pre 0, Com 0, Fue +3, Vit 0, Des +1, Rap 0 Tamaño: 0 Combate:",
+      "Gran Martillo: Inic 0, Ataque +16, Defensa +9, Daño +21 Aguante: +10 (metal blando)",
+      "Niveles de fatiga: No se aplica.",
+      "Penalizaciones por heridas: OK, -1 (1-5), -3 (6-10), -5 (11-15), Incapacitado (16-20), Muerto (21+)",
+      "Habilidades: Arma Grande 8 (martillo) Equipo: Cada estatua está armada con un martillo de madera y una cabeza de piedra.",
+      "Carga: No se aplica Vis: Cada animación requería 30 peones para producirse, y si se destruye contiene 2 peones de vis Terram.",
+      "Apariencia: Las musculosas estatuas están talladas con ropas romanas antiguas apropiadas para herreros, con versos latinos como adornos \"bordados\"."
+     ]
+    },
+    {
+     "caja": "Guerreros troyanos",
+     "p": [
+      "Animaciones, móvil.",
+      "Poder mágico: 13 (Terram)",
+      "Características: Int 0, Per 0, Pre 0, Com 0, Fue +3, Vit 0, Des 0, Rap +1 Tamaño: 0 Combate:",
+      "Mayal: Inic +2, Ataque +10, Defensa +9, Daño +11 Aguante: +12 (Bronce)",
+      "Niveles de fatiga: No se aplica.",
+      "Penalizaciones por heridas: OK, -1 (1-5), -3 (6-10), -5 (11-15), Incapacitado (16-20), Muerto (21+)",
+      "Habilidades: Atención 2 (intrusos), Arma Grande 6 (mayal)",
+      "Equipo: Cada estatua está armada con un mayal de bronce.",
+      "Carga: No se aplica Vis: Cada animación requería 25 peones para crearse, pero si se destruye produce dos peones de vis Terram.",
+      "Apariencia: Las estatuas marciales están talladas con vestimenta troyana antigua y armadas con mayales."
+     ]
+    },
+    {
+     "h": "La magia de Virgilio en Nápoles"
+    },
+    {
+     "p": "Además de la tumba de Virgilio, Nápoles tiene una serie de otros dispositivos mágicos creados por Virgilio que son bien conocidos por la población en general y muestran a los eruditos visitantes. Son, por lo tanto, una fuente de preocupación para la Hermandad de Augusto, ya que los magos interesados a menudo tratan de comprender sus misterios. Una tirada de Inteligencia + Conocimiento Mágico de 9 revela que objetos similares, cuando son sacados de sus ciudades e investigados en los laboratorios herméticos, sólo han mostrado rastros de la antigua magia no hermética y, por lo tanto, son considerados sólo como objetos de superstición popular. De hecho, quitar una animación no móvil de su ubicación disipa automáticamente su encantamiento; una tirada de 15 sugiere esta posibilidad. La única manera de examinar adecuadamente muchos de estos objetos sería construir un laboratorio alrededor de ellos, una propuesta difícil dada su ubicación, y algo que seguramente atraería la atención de la población local y de la Hermandad de Augusto. Sin embargo, estos objetos no se limitan a Nápoles: Roma, Bizancio, París y otras ciudades antiguas también contienen talismanes similares creados con una magia similar."
+    },
+    {
+     "p": "Cada una de las animaciones aquí descritas fue creada por el mismo Virgilio, y posee un espíritu animado. Un hechizo hermético de Intellego que permita la comunicación con la sustancia a partir de la cual se realiza la animación sería una fuente potencialmente útil de investigación para integrar la magia virgiliana en la Teoría de la Magia Hermética. Pero la población mundana y la Hermandad de Augusto se resentirían profundamente de los intentos de interferir con sus guardianes mágicos."
+    },
+    {
+     "p": "Cada uno se describe en términos de la mecánica de la animación, para que sirva de modelo para los diseños de los Directores de Juego o de los propios jugadores."
+    },
+    {
+     "c": "La Musca - La Mosca de bronce"
+    },
+    {
+     "p": "Sobre la gran puerta de Nápoles hay una pequeña estatuilla de bronce de una mosca, más grande que una mano. Este artículo es una animación con un efecto mágico que repele todas las moscas de la ciudad. Se menciona en Policrato de Juan de Salisbury (1159), en el anónimo Apocaylpsis Goliae (c. 1180), en Epistolata de Conrado de Querfurt (1196), y Gervasius de la Imperialia de Otia de Tilsbury (1211). los magos herméticos bien pueden escuchar rumores de ella y buscarla. Bizancio tiene un mosquito y una mosca de diseño similar que se dice que fue creada por Apolonio de Tyana, y se dice que París tenía una estatua mágica de una rata en las alcantarillas que las mantenía alejadas, hasta que fue destruida."
+    },
+    {
+     "p": "Animación, no móvil. Poder mágico 4 (tamaño -8, metal común +5)"
+    },
+    {
+     "p": "\"Pero cuando los enjambres vuelan sin rumbo fuera, se comportan en los cielos y desprecian sus hogares\""
+    },
+    {
+     "p": "Rito de las Abejas Vigilantes 21. Disparador: Se activa al amanecer y al atardecer. Efecto: Repeler todas las moscas de la ciudad de Nápoles."
+    },
+    {
+     "p": "Base 3 A:Toque D:Solar +6 O: Ciudad+9, +3 para 2 usos por día."
+    },
+    {
+     "c": "El Macellum - El bloque de"
+    },
+    {
+     "p": "MÁRMOL EN EL MERCADO DE LA CARNE"
+    },
+    {
+     "p": "El mercado de carne de Nápoles es un antiguo edificio abierto al cielo. Aquí se prepara la comida todos los días. En un extremo hay un bloque de mármol liso que se utiliza como mesa para preparar la carne y que irradia magia. Tiene el efecto de preservar toda la carne del mercado de la descomposición, y es bien conocida por todos los comerciantes del mercado, que atacan con maldad a los extraños que interfieren con ella. Está registrado en el libro De Naturis Rerum de Alejandro de Neckam, escrito en la década de 1190."
+    },
+    {
+     "p": "Animación, no móvil. Poder mágico 8 (tamaño +1, piedra dura +4)"
+    },
+    {
+     "p": "\"Y con su lengua encorvada probó el sabor, y así fue alimentado con comida sagrada\""
+    },
+    {
+     "p": "Rito de las Abejas Vigilantes 21. Disparador: Se activa al amanecer y al atardecer. Efecto: Preservar toda la carne en la construcción del mercado de la descomposición ese día."
+    },
+    {
+     "p": "Base 6 A: Toque D: Solar +6 O: Estructura+6, +3 para 2 usos por día"
+    },
+    {
+     "c": "Ovum Incantum - El Paladio de Nápoles"
+    },
+    {
+     "p": "La más conocida de las animaciones de Virgilio, este pequeño huevo de vidrio todavía se puede ver bajo petición en el Castella dell'Ovo (Castillo del Huevo), la gran fortaleza de Nápoles. Contiene un modelo bellamente trabajado de la ciudad en oro puro, el mar en lapislázuli, todo contenido dentro de un huevo de vidrio, manchado sólo por una fractura del grueso de un cabello. La investigación mágica no revela ningún rastro de magia, pues se trata de una copia falsificada del original, que hace mucho tiempo fue sacado de la ciudad por los agentes de la Hermandad para su investigación. Los agentes de la Hermandad, sin embargo, reportan a aquellos que muestran interés en el artefacto. Está registrado en la Epistolata de Conrad de Querfurt (1196) y es un tema frecuente de historias locales y canciones de juglares en toda la Europa Mítica."
+    },
+    {
+     "p": "Animación, no móvil. Poder mágico 13 (tamaño -8, oro +10, vidrio +1, gema semipreciosa +12)"
+    },
+    {
+     "p": "\"Llévame de nuevo a los griegos: déjame volver a la batalla nuevamente\""
+    },
+    {
+     "p": "Sortes Virgilianae 12. Disparador: Se activa al amanecer todos los días. Efecto: Detecta si la ciudad está actualmente sitiada por un ejército. Si es así, activa el siguiente efecto."
+    },
+    {
+     "p": "Base 15 A: Toque D: Mom, +3 para 2 usos por día (-3 para ciudad, -3 para asedio)"
+    },
+    {
+     "p": "\"Sus pies todos enredados juntos, en un repentino enjambre\""
+    },
+    {
+     "p": "Escuela de las Abejas Vigilantes 21. Disparador: Activado por el rito anterior. Efecto: Hace que todas las ratas de la ciudad se apiñen en el campamento asediado, que poco después será víctima de la enfermedad."
+    },
+    {
+     "p": "Base 3 A: Toque D: Solar +6 O: Ciudad, +9, +3 para dos usos por día \"El mira la flota de Eneas esparcida por todo el océano\""
+    },
+    {
+     "p": "Sortes Virgilianae 18. Disparador: Se activa al amanecer y al atardecer todos los días. Efecto: Detecta si el puerto de la ciudad está siendo atacado por una flota hostil. Si es así, activa los siguientes efectos."
+    },
+    {
+     "p": "Base 18 A: Toque D: Solar, +3 dos usos al día, -3 concierne a una ciudad \"Lanzando estas palabras, una explosión aullante desde el norte, golpea la vela, y eleva los mares al cielo\""
+    },
+    {
+     "p": "Escuela de Boreas 30. Disparador: Activado por el rito anterior. Efecto: Provocar un vendaval de fuerza huracanada en la bahía, destruyendo todos los buques (la flota hostil, como la acción iniciadora)."
+    },
+    {
+     "p": "Base 15 A: Toque D: Solar +6 O: Límite +9 \"Mientras que él habla, y más rápido que su discurso, calma el mar hinchado, dispersa la nube reunida, y trae de vuelta el sol\""
+    },
+    {
+     "p": "Escuela de las Náyades 27. Disparador: Activado por el rito anterior. Efecto: Protege el agua marina mundana (olas y lluvia) encerrada en los muelles y en el puerto, protegiendo a todos los buques en los muelles de la propia ciudad de las olas causadas por la tempestad en la bahía."
+    },
+    {
+     "p": "Base 12 A: Toque D: Solar +6 O: Límite +9"
+    },
+    {
+     "c": "El caballo de bronce"
+    },
+    {
+     "p": "En una plaza de Nápoles se encuentra la estatua de un caballo de bronce encantado por Virgilio. Mientras permanece en su estrado, se dice que ningún caballo de la ciudad puede romperse la espalda. Está registrado en la Epistolata de Conrad de Querfurt (1196)."
+    },
+    {
+     "p": "Animación, no móvil. Poder mágico 9 (tamaño +2, metal común +5)"
+    },
+    {
+     "p": "\"Libres de su arnés, pastan el suelo florido; el amor por los caballos que tenían\""
+    },
+    {
+     "p": "Escuela de las Abejas Vigilantes 21. Disparador: Se activa al amanecer y al atardecer. Efecto: Evita que cualquier caballo de la ciudad se rompa la espalda."
+    },
+    {
+     "p": "Base 3 A: Toque D: Solar +6 O: Ciudad+9. +3 para 2 usos por día."
+    },
+    {
+     "c": "La Puerta Férrea"
+    },
+    {
+     "p": "Virgilio conjuró a todas las serpientes de la ciudad y las atrapó mágicamente bajo la Puerta Férrea, bajo una piedra encantada. Ninguna serpiente puede vivir en la ciudad. Conrado de Querfurt escribe sobre esto en la Epistolata (1196), y también está registrado por Gervasius de Tilsbury en su Otia Imperialia (1211)."
+    },
+    {
+     "p": "Animación, no móvil. Poder mágico 7 (Tamaño 0, piedra dura +4)"
+    },
+    {
+     "p": "\"Cien serpientes silban en el borde\""
+    },
+    {
+     "p": "Escuela de las Abejas Vigilantes 24. Disparador: Se activa al amanecer y al atardecer. Efecto: Cualquier serpiente dentro de la ciudad recibe una sugerencia mental de deslizarse a través de las alcantarillas hasta el nido de serpientes escondido bajo la Puerta Férrea."
+    },
+    {
+     "p": "Base 3 A: Toque D: Mom O: Ciudad+9, +12 para usos ilimitados por día"
+    },
+    {
+     "c": "Villa y jardín de Virgilio"
+    },
+    {
+     "p": "Fuera de la ciudad se encuentra la villa de Virgilio, ahora en ruinas, aunque todavía habitada. El jardín de hierbas aquí está encantado con una pared de aire, y sólo pueden entrar aquellos que conocen el método correcto para pasar la barrera invisible. No llueve nunca en el jardín, sin embargo, a pesar de esto, muchas plantas y flores curativas raras crecen aquí sin ningún rastro de enfermedad, su estación es anormalmente larga. El sitio es cuidadosamente vigilado por la Hermandad, y uno de sus hechiceros más poderosos tiene su hogar aquí. Se menciona en el libro De Naturis Rerum de Alejandro de Neckam (escrito en la década de 1190), en la Otia Imperialia de Gervasius de Tilsbury (1211) y en Fadet Joglar de Guiraut de Calanso (1200)."
+    },
+    {
+     "p": "Una fuente de piedra en el centro del jardín es la animación responsable de estos efectos."
+    },
+    {
+     "p": "Animación, no móvil. Poder mágico 10 (tamaño +5, metal común +4) inscrito con los siguientes efectos."
+    },
+    {
+     "p": "\"Le sonrió con esa misma mirada con la que despejó el cielo de lluvia\""
+    },
+    {
+     "p": "Escuela de Boreas 27. Disparador: Se activa al amanecer y al atardecer. Efecto: Protege el jardín de la villa incluso de las lluvias intensas."
+    },
+    {
+     "p": "Base 9 A: Toque D: Solar +6 O: Límite +9, +3 para 2 usos al día \"Para que las malas hierbas no dañen los ricos cultivos, en el otro, para que la poca humedad no deje la arena estéril\"."
+    },
+    {
+     "p": "Escuela de las Dríadas silvanas 21. Disparador: Se activa al amanecer y al atardecer. Efecto: Protege a todas las plantas de las enfermedades en el jardín de la villa."
+    },
+    {
+     "p": "Base 3 A: Toque D: Solar +6 O: Límite +9, +3 para 2 usos al día \"Ahora Fénix, y el trágico Ulises, los centinelas elegidos, vigilan\""
+    },
+    {
+     "p": "Sortes Virgilianae 27. Disparador: Detecta un intento de entrar en el área protegida por cualquier ser humano excepto a través de la puerta de la villa. Efecto: Activa los Muros de Viento representados por los dos siguientes efectos descritos."
+    },
+    {
+     "p": "Base 18 A: Toque D: Solar +6, +3 para 2 usos al día \"Me hiciste señor de las tormentas y las tempestades\""
+    },
+    {
+     "p": "Escuela de Boreas 24. Disparador: Se activa cuando se activa el rito de detección anterior. Efecto: Trae un viento con fuerza de vendaval, que luego es controlado por el siguiente efecto."
+    },
+    {
+     "p": "Base 9, A: Toque D: Diámetro +3 O: Individuo, +12 usos ilimitados al día \"Que Eolo oficie en su palacio, y sea rey en el santuario cerrado de los vientos.\""
+    },
+    {
+     "p": "Escuela de Boreas 30. Disparador: Se activa cuando se activa el rito anterior. Efecto: Controla la fuerza del viento de vendaval, causando que circule por el jardín actuando como una pared invisible."
+    },
+    {
+     "p": "Base 9, A: Toque D: Diámetro +3 O: Individuo, +6 para efectos antinaturales, +12 usos ilimitados al día"
+    },
+    {
+     "c": "La estatua con el cuerno"
+    },
+    {
+     "p": "Cuando Nápoles está amenazada por una erupción del Etna, esta estatua de mármol sopla su cuerno de bronce y desvía los flujos de lava y las rocas que caen de la ciudad. Los magos pueden aprender de esto de la Epistolata de Conrad de Querfurt (1196), y también es registrada por Gervasius de Tilsbury en su Otia Imperialia (1211)."
+    },
+    {
+     "p": "Animación, no móvil. Poder mágico 7 (Tamaño 0, piedra dura +4)"
+    },
+    {
+     "p": "\"En lo alto, sobre rocas humeantes; y, en lo profundo, en cuevas huecas, resplandecen los fuegos del Etna\""
+    },
+    {
+     "p": "Rito de las Piedras 21. Disparador: Se activa cuando la animación ve una erupción. Efecto: Protégete contra cualquier piedra que entre en la ciudad cuando el Etna esté en erupción, evitando que la lava fluya o que caigan rocas del volcán que entren en la ciudad. Hay que tener en cuenta que está diseñado específicamente para afectar sólo al material del Etna; otros objetos de piedra pueden entrar en la ciudad normalmente."
+    },
+    {
+     "p": "Base 6 A: Toque D: Solar +6 O: Ciudad+9, +3 para dos usos por día."
+    },
+    {
+     "c": "Los baños saludables"
+    },
+    {
+     "p": "Las termas romanas de Nápoles tienen siempre la temperatura adecuada gracias a la magia de Virgilio, y el agua es siempre pura y libre de enfermedades. Se dice que poseen propiedades curativas mágicas debido a la excepcional calidad del agua siempre pura. Una piedra en el suelo del baño es la fuente de la magia."
+    },
+    {
+     "p": "Animación, no móvil. Poder mágico 5 (tamaño -5, piedra dura +4)"
+    },
+    {
+     "p": "\"Templando la mezcla con sus manos celestiales, la vierte en un cuenco, ya coronado, con jugo de hierbas medicinales, preparado para bañar la herida\""
+    },
+    {
+     "p": "Rito de las Piedras 24. Disparador: Se activa al amanecer y al atardecer. Efecto: Destruye toda la suciedad de los Baños, purificando el agua."
+    },
+    {
+     "p": "Base 9 A: Toque D: Solar +6 O: Estructura+6, +3 dos usos al día"
+    },
+    {
+     "c": "Los huesos de Virgilio"
+    },
+    {
+     "p": "Los huesos de Virgilio residen en una hornacina en una torre alta del Castillo dell'Ovo, donde están protegidos por una reja de hierro como la que se encuentran los relicarios protectores, y custodiados día y noche por soldados napolitanos (y una extensa protección puesta en marcha por la Hermandad). Si son perturbados el mar en el puerto se eleva y una terrible tempestad golpea, suficiente para destruir una flota que se acerque a la ciudad. Una vez más, la historia se conoce a través de la Epistolata de Conrad de Querfurt (1196), y Gervasius de Tilsbury en su Otia Imperialia (1211)."
+    },
+    {
+     "p": "De todos los autores mencionados en esta sección, sólo Gervasius de Tilsbury y John de Salisbury relatan la historia del descubrimiento de los huesos de Ludowicus. No son una animación, pero algunos sospechan que en realidad son una Conexión Arcana con el Virgilio Daimónico."
+    },
+    {
+     "h": "La magia de Virgilio en Roma"
+    },
+    {
+     "p": "Casi nada de la magia de Virgilio en la ciudad de Roma se conoce que haya sobrevivido. Se dice que incluían un espejo mágico, el Salvatio Romae, un grupo de estatuas de soldados romanos que advertían de la rebelión en las provincias (y que explotaron el día en que una virgen dio a luz), y un jinete de piedra que cabalgaba por las calles y mataba con una espada a cualquiera que rompiera el toque de queda."
+    },
+    {
+     "c": "La Bocca della verita - El Rostro Mágico"
+    },
+    {
+     "p": "Uno de los objetos más extraños que Virgilio dejó en Roma es la gran cara redonda de piedra conocida como La Bocca Della Verita. Se utilizó en la antigüedad como prueba de la fidelidad de las esposas. Si una mujer era sospechosa de adulterio por su marido, se le hacía jurar que nunca había abrazado a otro hombre, y que ponía sus dedos dentro de la boca. Si ella mentía, la cara los mordía. Se dice que Virgilio lo hizo por rencor tras el asunto de la canasta."
+    },
+    {
+     "p": "Una noble mujer que tenía un amante estaba siendo escoltada aquí un día encadenada, para enfrentarse al juicio, cuando su amante vestido como un loco huyó de la multitud y la abrazó. Su marido se divirtió con esta humillación, y el soldado echó al loco con poco más que risas e insultos. La mujer puso sus dedos en la boca y juró solemnemente que sólo su marido y \"el loco que acabas de ver\" la habían abrazado. La cara fue engañada, y su marido quedó satisfecho, pero Virgilio supo que había sido derrotado una vez más por una mujer. El rostro permanece hasta el día de hoy en la Iglesia de Santa María, pero no ha mordido ningún dedo que se recuerde. (El aura del Dominio posiblemente impide que la magia funcione, o posiblemente las matronas romanas son todas fieles.)"
+    },
+    {
+     "p": "Animación, móvil. Poder mágico 7 (Tamaño 0, piedra dura +4)"
+    },
+    {
+     "p": "\"Sí, pero si los cielos oyen mi pío voto, el saludo de las manos infieles, ni la mitad de falsas que tú!\""
+    },
+    {
+     "p": "Sortes Virgilianae 21. Disparador: Una mujer acusada coloca sus dedos en la boca de la estatua. Efecto: Detecta la verdad de una declaración de ella. Si está mintiendo, entonces la boca se anima y le muerde los dedos para causar un daño de +10."
+    },
+    {
+     "p": "Base 15 A: Toque D: Mom"
+    },
+    {
+     "c": "El sepulcro del emperador"
+    },
+    {
+     "p": "Queda otro artefacto de Virgilio expuesto en Roma: el sepulcro de César. Se trata de un gran obelisco que se encuentra frente a la Basílica de San Pedro, y está rematado por una gran bola de bronce que contiene las cenizas de Julio César, aún protegidas por la magia de protección de Virgilio. Se desconoce la naturaleza exacta de las defensas mágicas, pero la Mirablia Urbis Romae relata la historia."
+    },
+    {
+     "h": "Integrando la magia de Virgilio"
+    },
+    {
+     "p": "La magia virgiliana es la fuente de potenciales avances para el mago que la integre con la teoría de la Magia Hermética."
+    },
+    {
+     "h": "Sortes Virgilianae"
+    },
+    {
+     "p": "Puntos de Avance sugeridos: 45 La Magia Virgiliana aparentemente rompe el Límite de las conexiones arcanas, pero de hecho lo hace utilizando el genio profético de Virgilio, quien de alguna manera desconocida logró romper el Límite del Tiempo, posiblemente directamente por una bendición de lo Divino. Como tal, Sortes Virgilianae es una posibilidad importante para la investigación, pero la investigación en este campo resultará en una versión defectuosa y limitada del equivalente virgiliano."
+    },
+    {
+     "c": "Virtud hermética mayor: Sortes Virgilianae"
+    },
+    {
+     "p": "Una vez integrado en Magia Hermética, el vínculo entre La Eneida y las profecías de Virgilio se rompe permanentemente para la versión integrada de Sortes Virgilianae, de modo que el aparente avance en el Límite de Conexiones Arcanas resulta ilusorio. Sin embargo, el mago llegará a comprender por qué ha sucedido esto, y aprenderá la virtud Mistérica de la Adivinación hermética, como se describe en The mysteries Revised edition, página 58. (Nótese que la versión de Sortes Virgilianae usada por la Hermandad de Augusto sigue siendo sólida, al igual que la virtud Mistérica de la Adivinación Hermética.)"
+    },
+    {
+     "c": "Consecuencias de la integración"
+    },
+    {
+     "p": "Esta virtud Mistérica ya es bien conocida por algunos magos del Culto Mistérico, y pueden quedar descontentos si se hace más ampliamente disponible. El investigador puede enfrentarse a las respuestas de esos grupos o a las ofertas de contratación si sus intereses de investigación son conocidos por la Orden en general."
+    },
+    {
+     "h": "Hechizos de observación mejorados"
+    },
+    {
+     "p": "Puntos de Avance sugeridos: 45 La Magia Hermética carece actualmente de una forma de unir un efecto de Vigilancia y un hechizo sin un ritual separado, Vestir el hechizo, que requiere vis."
+    },
+    {
+     "c": "Virtud hermética menor: Hechizos de vigilancia"
+    },
+    {
+     "p": "El mago es capaz de crear hechizos de Vestir el hechizo que no necesitan ser lanzados como rituales. Un requisito de la forma Vim se agrega al hechizo, y no es necesaria vis a menos que el hechizo sea un ritual de todos modos."
+    },
+    {
+     "c": "Consecuencias de la integración"
+    },
+    {
+     "p": "La principal consecuencia de integrar este efecto es aumentar considerablemente el número de protecciones mágicas disponibles para los magos. Esto hace que las defensas mágicas sean mucho más frecuentes, y cambia lentamente la cultura hermética a medida que los sanctum se vuelven más seguros y las \"trampas\" mágicas más comunes."
+    },
+    {
+     "h": "Bibliografía"
+    },
+    {
+     "p": "En este capítulo se hace referencia a una serie de manuscritos de los siglos XII y XIII que constituyen excelentes fuentes de inspiración. Aquí hay algunas obras modernas útiles."
+    },
+    {
+     "p": "Barbera, Henry. Sicilia Medieval: El Primer Estado Absoluto. Brooklyn, Nueva York: Legas, 2000."
+    },
+    {
+     "p": "Camparetti, Domenico. Vergil en la Edad Media. Londres: Swann Sonnenschein y Co., 1895."
+    },
+    {
+     "p": "Kieckhefer, Richard. Magia en la Edad Media. Cambridge, Inglaterra: Cambridge University Press, 1991."
+    },
+    {
+     "p": "Spargo, John Webster. Virgil el Nigromante: Estudios en las Leyendas Virgulianas. Cambridge, MA: Harvard University Press, 1934."
+    },
+    {
+     "p": "Virgilio. Trans. C Day Lewis. La Eneida. Oxford, Inglaterra: Oxford University Press, 1952."
+    }
+   ]
+  }
+ ]
+}

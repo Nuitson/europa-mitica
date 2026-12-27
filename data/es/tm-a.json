@@ -1,0 +1,926 @@
+{
+ "es": true,
+ "fuente": "«The Mysteries, Revised Edition» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "a-misterios",
+   "n": "Qué son los Misterios",
+   "pags": "4-5",
+   "pdf": 4,
+   "bloques": [
+    {
+     "h": "Los Misterios"
+    },
+    {
+     "p": "¡Te damos la bienvenida a Los Misterios, Edición Revisada!"
+    },
+    {
+     "p": "En este libro se guardan muchos secretos que conocen los magi de la Orden de Hermes. Algunos de esos secretos son de dominio común y los conocen todos los magi. Otros, en cambio, solo se susurran a Iniciados escogidos en cavernas oscuras y santuarios bañados por la luna. Aquí se revelan nuevas Virtudes y Defectos, nuevos hechizos y nuevas sendas hacia la sabiduría arcana para los magi con valor suficiente para emprender la búsqueda del conocimiento oculto. También se describen en estas páginas las sociedades mágicas que florecen dentro de la Orden de Hermes y que proporcionan saber y poder (y ocasiones para historias) a quienes se unen a ellas o se oponen a sus planes. ¡Sigue leyendo para conocer sus magias secretas, sus curiosos poderes, sus ritos insólitos, sus artefactos secretos y sus poderosos hechizos, algunos de los cuales superan los límites conocidos de la magia hermética!"
+    },
+    {
+     "h": "¿Qué son los Misterios?"
+    },
+    {
+     "p": "Un Misterio es, dicho muy sencillamente, un secreto. El término sirve para designar tanto un culto que enseña secretos como los propios secretos. Este segundo sentido, cuando se usa en este libro, suele referirse a extrañas formas de magia que se han adaptado al sistema hermético pero que no son muy conocidas entre los magi herméticos. De hecho, estos secretos solo se enseñan a los Iniciados, aquellos que han demostrado su valía y han ingresado en un Culto Mistérico."
+    },
+    {
+     "p": "La magia hermética es un sistema poderoso y eficaz, pero hay algunas magias, como las bestias del corazón de la Casa Bjornaer y el conocido ritual de Comunión Entre Magi, que no encajan muy bien en el gran marco teórico de Bonisagus. Muchas de ellas son vestigios de tradiciones mágicas más antiguas que nunca se integraron del todo en el marco de la magia hermética. Otras son ideas más recientes, como la Alquimia Hermética, que se desarrolló a partir de conocimientos alquímicos disponibles en traducción latina desde una fecha tan cercana como 1134 y que procede del mundo islámico. Estas «excepciones» a la teoría hermética son la base de muchos Misterios."
+    },
+    {
+     "p": "La Orden de Hermes se divide en 12 Casas, que todos conocen. Cuatro son Verdaderos Linajes: las Casas Bonisagus, Guernicus, Mercere y Tremere. Cuatro —las Casas Flambeau, Jerbiton, Tytalus y Ex Miscellanea— son Societates. Las cuatro restantes son Casas Mistéricas: los seguidores de Criamon, Bjornaer, Merinita y Verditius."
+    },
+    {
+     "p": "A las cuatro Casas Mistéricas se las conoce a veces como los Misterios Exotéricos. Todo aprendiz de la Orden ha oído hablar de ellas y puede contarte algo sobre sus tradiciones y creencias. Aunque comparten algunas semejanzas con los grupos secretos que son el tema de este libro, aquí no se tratan a fondo."
+    },
+    {
+     "p": "Por importantes que sean, los lazos de Casa no son las únicas asociaciones de los magi. Las propias Casas tienen dentro facciones y grupos. Algunos magi miran a sus parentes, y a los parentes de sus parentes, antes que a los demás miembros de sus Casas. Los magi también se reúnen para vivir y trabajar en alianzas, donde la lealtad hacia aquellos con quienes conviven a menudo se impone a otras lealtades. Además, hay facciones y grupos políticos que se juntan en los Tribunales y buscan poder acordando votar unidos en los asuntos de interés común."
+    },
+    {
+     "p": "Por último, sin embargo, están quienes se reúnen en secreto para compartir saberes privados, ocultos a los de fuera. Las actividades y los objetivos de estos grupos de magi son muchos y variados. Quizá lo único que comparten es que cada grupo cuenta con miembros de distintas Casas y que cada uno tiene secretos de los que excluye a los demás. Estos grupos son los Misterios Esotéricos, también llamados Cultos Mistéricos, y son el tema de este libro."
+    },
+    {
+     "p": "A partir de aquí, las referencias a los Misterios, los Cultos Mistéricos o la magia Mistérica aluden siempre a los Misterios Esotéricos, y no a los Misterios Exotéricos de las Casas, salvo que se diga expresamente lo contrario."
+    },
+    {
+     "h": "¿En qué creen los Cultos Mistéricos?"
+    },
+    {
+     "p": "Cada Culto Mistérico tiene su propia visión del mundo. Aunque no todos coinciden ni sostienen las mismas ideas, cada uno enseña una historia mítica particular con la que afirma descender de los cultos mistéricos de la antigüedad. En realidad, sin embargo, hay poca relación directa entre los Cultos Mistéricos del siglo XIII y los cultos antiguos: incluso el moderno Culto de Mercurio desciende solo indirectamente del sacerdocio romano. Otro hilo común a las enseñanzas de todos los Cultos Mistéricos es la idea de que la magia ha cambiado desde la antigüedad y de que los antiguos eran más poderosos y gloriosos que los magi modernos. Aun así, nadie puede demostrar en realidad si la magia se está debilitando, se está fortaleciendo o sigue igual, ni si los magos de antaño eran de verdad más potentes o sencillamente distintos de los de hoy. Aunque la noción de que el mundo está degenerando es una imagen mítica poderosa, muchos han puesto en duda que la magia fuera más poderosa en el pasado. Los Caballeros de la Piedra Verde, por ejemplo, son un Culto Mistérico que rebate esta idea de la decadencia de la magia; un concepto central de su mitología es la idea de una búsqueda destinada a traer plenamente la magia al mundo, que daría lugar a una edad de oro mágica: el encantamiento de la Europa Mítica."
+    },
+    {
+     "p": "Los Cultos Mistéricos no son religiones, y sus pretensiones de verdad no se excluyen entre sí. Incluso en la antigüedad era así: sus revelaciones o sendas de progreso espiritual eran tan solo maneras de relacionarse con los panteones paganos, del mismo modo que un cristiano medieval podía fomentar su crecimiento espiritual peregrinando al santuario de un santo o a Tierra Santa. Algunos Cultos Mistéricos son declaradamente paganos, mientras que otros son místicos o mágicos más que religiosos. Muchos cultos pueden considerarse plenamente compatibles con la fe y la práctica monoteístas."
+    },
+    {
+     "p": "La Iglesia, por su parte, suele mirar con recelo a quienes practican la magia, por razones tanto teológicas como mundanas. A muchas personas sin el Don las aterra la magia estridente, y los problemas que causa el Don son bien conocidos. Uno de los principales motivos por los que las masas ignorantes temen a los magos, a los hechiceros rurales y a los magi herméticos es que muchos ritos antiguos recurren a los nombres de dioses paganos, o incluyen complejas invocaciones a ángeles o espíritus tutelares que la gente inculta y piadosa puede confundir con llamadas a los demonios. (De hecho, los ritos infernales no son desconocidos, y la Corrupción de la Casa Tytalus es un recuerdo demasiado reciente como para que nadie en la Orden de Hermes olvide lo fácil que es resbalar desde la práctica de la verdadera ciencia de la magia hermética hasta las más negras hechicerías del reino Infernal)."
+    },
+    {
+     "p": "Aquí Bonisagus hizo una gran contribución al éxito de la Orden: al crear su sistema de magia hermética, prescindió de la necesidad de invocar espíritus, llamar a deidades paganas o recitar nombres blasfemos. Incluso la oración piadosa quedó fuera del funcionamiento de la magia; aunque algunos en la Orden mantienen una cautelosa proporción de nueve partes de oración por una de lanzamiento de hechizos, la magia hermética es en verdad un sistema «hermético» (cerrado), sin necesidad de acudir a fuerzas externas, que manipula directamente los propios elementos mágicos de la Creación. Aunque este método «secular» de obrar magia es extremadamente potente, algunos han visto en su negativa a tratar con otras inteligencias espirituales —ya sean demonios, ángeles, hadas o espíritus— una de sus mayores restricciones. Dicho esto, incluso la magia hermética corriente contiene a veces nombres, conjuros e invocaciones que es mejor no pronunciar delante de gente piadosa pero ignorante. Por otra parte, los magi santos (véase The Divine, página 66) vuelven a aprender las formas habituales de la magia y la practican de una manera propiamente religiosa y respetuosa."
+    },
+    {
+     "caja": "¡Lo que Los Misterios, Edición Revisada no es!",
+     "p": [
+      "Los Misterios, Edición Revisada trata tanto de la magia medieval «histórica» como de la magia ficticia de la Orden de Hermes. Aunque buena parte de Ars Magica se basa en lo que la gente pensaba en el siglo XIII, nuestro objetivo principal ha sido mantener al lector firmemente asentado en la Orden de Hermes y en la experiencia de juego. Los Cultos Mistéricos de este libro, aunque se inspiran en la leyenda y el pensamiento mágico, son una ficción creada para funcionar en tu saga de Ars Magica. Si buscas un poder oculto real, o ayuda para un trabajo académico, busca en otra parte."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-casas",
+   "n": "Casas y léxico",
+   "pags": "5-8",
+   "pdf": 5,
+   "bloques": [
+    {
+     "h": "Bonisagus y los Misterios"
+    },
+    {
+     "p": "Bonisagus era un entusiasta de los Cultos Mistéricos de la antigüedad, y acogió en la Orden a los cuatro Misterios Exotéricos —los de Criamon, Verditius, Bjornaer y Merinita— pese a su encaje imperfecto con la magia hermética. Trianoma, asimismo, trabajó mucho y duro para unir la Orden, y a pesar de la naturaleza exótica de parte de la magia de los Fundadores, todos los Fundadores de las Casas Mistéricas enseñaron secretos que dieron forma a la teoría hermética."
+    },
+    {
+     "p": "Nuevas magias han seguido entrando en la Orden a medida que otros magi se han incorporado después de los Fundadores, y algunas de sus costumbres se han adoptado y reelaborado para que casen con la teoría hermética, dejando muy atrás sus orígenes de hechicería rural. Algunas han surgido como Virtudes y Defectos comunes entre los magi de la Orden; otras quedaron asociadas a Cultos Mistéricos. Aunque algunos Misterios son tan seculares como la propia magia hermética, otros son adaptaciones a la teoría hermética de ritos más antiguos y contienen elementos religiosos que algunos encuentran desconcertantes. Por ello, el pragmatismo y la discreción reservan estos hechizos y magias a quienes han demostrado su lealtad, su buen juicio y su capacidad para callar."
+    },
+    {
+     "p": "Otro rasgo notable de la magia hermética es que puede obrarla cualquier individuo con el Don que haya dominado los conocimientos adecuados. Además, cualquier magus hermético puede recrear cualquier efecto hermético si tiene tiempo y capacidad; de ahí que muchos magi jóvenes de alianzas en Primavera inventen por su cuenta la Bola de Fuego Abismal si los grimorios de sus alianzas resultan escasos. Pero esto no ocurre con la magia que enseñan los Cultos Mistéricos, cuyos secretos exigen algo más y no pueden reproducirse sin la instrucción correcta y unos ritos de Iniciación a menudo estremecedores."
+    },
+    {
+     "p": "No está del todo establecido por qué las Virtudes mágicas de los Misterios no pueden enseñarse fácilmente a quienes no son Iniciados. En algunos casos, sencillamente requieren una peculiar visión del mundo, una manera extraña y excéntrica de mirar las cosas que no poseen quienes están fuera del culto. Otros Misterios cambian de hecho a los magi Iniciados de algún modo sutil: la Iniciación los vuelve mágicos a ellos mismos, o su Don se altera para admitir nuevas formas de obrar magia. El propio renacimiento traumático de la Iniciación podría explicar por qué algunas magias Mistéricas no son comunes en la Orden. En otros casos no hay más razón para restringir el Misterio que el axioma scientia potentia: «el saber es poder»."
+    },
+    {
+     "p": "No obstante, al igual que las habilidades sobrenaturales, las Virtudes Mistéricas pueden enseñarse a quienes no han sido Iniciados, en las circunstancias adecuadas. Esto suele requerir un Avance Menor (véase Houses of Hermes: True Lineages, página 26). Esto distingue las capacidades Mistéricas de las facultades mágicas intrínsecas, como la Sangre Mítica, que nacen de algún accidente de nacimiento o del Don y no pueden enseñarse de ninguna manera. Aunque una maga Iniciada que enseñe a sus sodales habilidades Mistéricas sin exigirles que se Inicien, o que ponga por escrito su saber y lo envíe por medio de un Redcap a Durenmar, no quebranta el Juramento de Hermes, poca duda cabe de que sus compañeros mystae del culto descargarán sobre ella una terrible venganza. Muchos Cultos Mistéricos respaldan sus espeluznantes juramentos de secreto con amenazas igual de espeluznantes de hechizos que matan a quienes revelen a los de fuera los secretos del culto, aunque sea sin querer."
+    },
+    {
+     "h": "Los Misterios y las Casas"
+    },
+    {
+     "p": "Las actitudes de las Casas hacia los Misterios varían enormemente. Las siguientes pautas son solo eso, pautas. Cada miembro de una Casa es libre de formarse su propia opinión sobre cada Culto Mistérico."
+    },
+    {
+     "c": "Las Casas Mistéricas y los Misterios Esotéricos"
+    },
+    {
+     "p": "Las Casas Mistéricas son las más pequeñas de las 12 Casas de la Orden y tienden a mirar hacia dentro. Sus ritos y ordalías las ligan de un modo en que otros magi no están ligados, salvo quienes acometen la Iniciación en Cultos Mistéricos. A los de fuera, las Casas Mistéricas les parecen cerradas, con magi entregados los unos a los otros; dicen poco sobre sus prácticas."
+    },
+    {
+     "p": "Progresar en una Casa Mistérica requiere a menudo tanta dedicación y esfuerzo como progresar en un Culto Mistérico, así que los miembros de las Casas Mistéricas pueden parecer candidatos improbables para los Cultos Mistéricos. Y, sin embargo, hay quienes están menos entregados y sienten que los atrae otra vocación. Quizá un cambiaformas Bjornaer encuentre algo especial en la alquimia, o una encantadora Verditius anhele atar espíritus a sus fabulosas creaciones. Los de su Casa pueden mirar a estos magi por encima del hombro, o incluso desconfiar de ellos, pero aun así ellos hallan satisfacción personal en una senda alternativa. Es probable que en algún momento de sus carreras los designios enfrentados de la Casa y del culto provoquen una crisis a tales magi: una elección entre lealtades. Aunque difícil, esta tensión puede ser una rica fuente de historias y de desarrollo para el personaje."
+    },
+    {
+     "c": "Las Casas no Mistéricas y los Misterios"
+    },
+    {
+     "p": "Las Casas Mistéricas participan abiertamente en la Orden y se esfuerzan en declarar que sus prácticas son privadas, pero no indecorosas. Los Cultos Mistéricos son más reservados, y muchos magi desconfían más de ellos por lo que los distingue de las Casas Mistéricas. Otros magi, sin embargo, señalan que ellos mismos pueden ingresar en los Cultos Mistéricos, y que quizá esos secretos son privados por lo tentadores y sugerentes que resultan."
+    },
+    {
+     "p": "Muchos magi oyen hablar de las exóticas magias que practican quienes poseen saberes secretos y anhelan probarlas, unirse a ellos; estos magi suelen acabar siendo los reclutas de los Cultos Mistéricos. Otros dan la espalda a los Cultos Mistéricos y preguntan por qué, si los cultos son tan especiales y sus magias tan maravillosas, no han llegado a dominar la Orden. Es una pregunta válida, y la respuesta es que no hay respuesta o, quizá más exactamente, que la respuesta se desconoce. Un magus que se consagra al estudio de las Artes herméticas, la Teoría Mágica y las magias de su Casa puede llegar muy lejos en su especialidad. Un magus que pasa años persiguiendo secretos esquivos puede en efecto descubrir poderes exóticos, pero también puede acabar flojo en las Artes fundamentales de la magia hermética. ¿Cuál es más poderoso? Esto nunca se ha puesto a prueba; quizá los magi de tu saga puedan dar la respuesta."
+    },
+    {
+     "h": "Léxico de los Misterios"
+    },
+    {
+     "p": "La siguiente es una breve guía de los términos de uso común que puedes encontrar en este libro."
+    },
+    {
+     "p": "Legado de la Cábala: un raro Defecto de Historia que solo se puede elegir con permiso del narrador. Un magus con Legado de la Cábala fue Iniciado en un Culto Mistérico Esotérico siendo aún aprendiz, y puede adquirir Virtudes del culto y Defectos de Ordalía dentro de sus límites normales. Véase el capítulo 2: Ingresar en los Misterios, «El aprendiz Iniciado y más allá»."
+    },
+    {
+     "p": "Magias comunes: Virtudes Mistéricas que en otro tiempo fueron secretas y que se siguen enseñando a los Iniciados de los Cultos Mistéricos, pero que han escapado de las garras de los cultos y hoy se conocen bien en toda la Orden. Cualquier personaje puede elegir libremente las Virtudes Mistéricas comunes durante la creación de personaje. Los personajes que conocen tales «secretos» son candidatos probables a que más adelante se les proponga aprender más."
+    },
+    {
+     "f": "Misterios comunes: véase «Magias"
+    },
+    {
+     "p": "comunes»."
+    },
+    {
+     "f": "Culto de Mercurio: designa tanto"
+    },
+    {
+     "p": "al antiguo sacerdocio romano como al grupo hermético moderno que ha adoptado el mismo nombre. A los magi herméticos les gusta vincularse con las leyendas romanas y afirmar que descienden de Roma."
+    },
+    {
+     "p": "Daimon: los daimons son inteligencias espirituales, sobre todo las de héroes paganos y antiguos dioses (hoy caídos). Suelen ser más poderosos que los fantasmas y los elementales, y tienen algunos poderes únicos. Los magi ponen mucho cuidado al deletrear y pronunciar esta palabra («dáimon»), no vaya a creerse que tratan con espíritus infernales («demonios»)."
+    },
+    {
+     "p": "Grado: rango dentro de un Culto Mistérico. No todos los cultos se estructuran con tanta formalidad."
+    },
+    {
+     "p": "Magia esotérica: variantes secretas de la magia hermética corriente que practican quienes pertenecen a Cultos Mistéricos."
+    },
+    {
+     "p": "Eremita: magus que prefiere vivir aislado del resto de la Orden. Un ermitaño."
+    },
+    {
+     "f": "Misterio Exotérico: los Misterios"
+    },
+    {
+     "p": "de las Casas Criamon, Verditius, Merinita y Bjornaer. La Iniciación en estos Misterios equivale a ser miembro de esas Casas."
+    },
+    {
+     "p": "Gnósticos: quienes buscaban la salvación en el conocimiento secreto; religiones mágicas heréticas muy practicadas en los primeros siglos de la era cristiana y exterminadas por la Iglesia."
+    },
+    {
+     "p": "Hierofante: uno de los muchos títulos del jefe de un Culto Mistérico. Estos títulos varían mucho de un culto a otro."
+    },
+    {
+     "f": "Misterios de las Casas: véase «Misterio"
+    },
+    {
+     "p": "Exotérico»."
+    },
+    {
+     "p": "Iniciado: miembro de un Culto Mistérico, o quien está pasando por el rito para llegar a serlo."
+    },
+    {
+     "p": "Iniciación: el proceso de aprender un nuevo Misterio, ingresar en un Culto Mistérico o ascender de rango en él. Esta experiencia cambia la naturaleza del magus de forma mágica y profunda."
+    },
+    {
+     "f": "Guion de Iniciación: documento que"
+    },
+    {
+     "p": "expone los ritos, enseñanzas y requisitos de la Iniciación, y que un Mistagogo utiliza para dirigirla."
+    },
+    {
+     "p": "Mystae: un magus que posee Virtudes Mistéricas."
+    },
+    {
+     "p": "Mistagogo: un magus que dirige la Iniciación o enseña Misterios; a menudo un miembro veterano de un Culto Mistérico. En algunos casos el Mistagogo puede ser el propio Iniciado, si intenta iniciarse a sí mismo."
+    },
+    {
+     "p": "Misterio: término general para las magias secretas de los Cultos Mistéricos. En Ars Magica se representan como Virtudes y Defectos, pero se distinguen de las Virtudes y Defectos normales de un personaje en que se adquieren después de su creación, durante la vida posterior del magus. Normalmente se adquieren mediante historias y aventuras."
+    },
+    {
+     "p": "Culto Mistérico: organización que practica y enseña Misterios y que guarda gran secreto sobre sus miembros, sus rituales y sus verdaderos propósitos. En el capítulo 14: Cultos Mistéricos se describen varios."
+    },
+    {
+     "f": "Misterios Exteriores: los Misterios"
+    },
+    {
+     "p": "más básicos, que conocen todos los Iniciados de un determinado Culto Mistérico. El término se aplica con más propiedad cuando el Misterio Exterior es un requisito para aprender Misterios más avanzados. Muchos cultos enseñan magias que no están tan estrechamente enlazadas."
+    },
+    {
+     "p": "Filosofía: la búsqueda y el amor de la sabiduría. A menudo se usa como palabra en clave para «magia»."
+    },
+    {
+     "p": "Postulante: quien pretende ingresar en un Culto Mistérico pero aún no ha sido Iniciado."
+    },
+    {
+     "p": "Escuela: agrupación flexible de Virtudes Mistéricas relacionadas. Por ejemplo, la escuela de la Astrología Hermética contiene varias Virtudes, todas ellas relativas a la influencia de las estrellas en la magia. Algunos Cultos Mistéricos prefieren una escuela concreta."
+    },
+    {
+     "p": "Secular: mundano, en contraposición a religioso. Cuando se describe la magia hermética como «secular», se subrayan las abstracciones de Bonisagus y el modo en que retiró la invocación de nombres y potestades de las Técnicas y Formas abstractas. La magia secular evita algunas de las prohibiciones de la Iglesia contra la magia."
+    },
+    {
+     "h": "Ingresar en los Misterios"
+    },
+    {
+     "p": "Entremos ahora en la antigua cripta, donde aguardan los misterios de los gusanos. Has llegado hasta aquí con los ojos vendados, despojado de poder, despojado de prestigio y despojado de dignidad, vestido solo con tu mortaja. ¡Dentro esperan los Grandes Secretos, secretos que ni la muerte pudo retener! Mas debo preguntarte: ¿eres digno de contemplarlos?"
+    },
+    {
+     "p": "— Diana de Ex Miscellanea, Mistagoga de los Discípulos del Gusano"
+    },
+    {
+     "p": "Este capítulo describe cómo se Inicia alguien en un Misterio, cómo nace un Culto Mistérico, qué beneficios reporta a sus miembros y la amarga verdad de que el poder siempre tiene un precio."
+    },
+    {
+     "p": "El precio del poder puede adoptar muchas formas. El tiempo que un magus dedica a seguir los ritos místicos de su culto, aprender sus secretos y prepararse para las Ordalías, los Sacrificios y las Búsquedas es el precio más evidente. Un coste de la pertenencia que a menudo se pasa por alto, pero no menos real, son las aventuras e historias necesarias para avanzar en las sendas de los Misterios."
+    }
+   ]
+  },
+  {
+   "id": "a-ingreso",
+   "n": "Ingresar en un culto",
+   "pags": "8-11",
+   "pdf": 8,
+   "bloques": [
+    {
+     "h": "El secreto y los Misterios"
+    },
+    {
+     "p": "El concepto primero y central de todo Culto Mistérico es que el secreto es poder. Parte del atractivo de los Misterios Esotéricos está en que no hablan abiertamente de lo que saben; el velo del secreto se cierra con fuerza a su alrededor, sujeto por juramentos y poderosos rituales concebidos para impedir cualquier revelación. Mientras algunos creen sencillamente que los secretos sagrados no deben decirse en voz alta, otros sostienen que un secreto compartido pierde su potencia, ya sea en sentido figurado o literal."
+    },
+    {
+     "p": "Además, un grupo cuyo alcance y miembros se desconocen puede arrogarse un poder e infundir un temor muy superiores a sus verdaderas capacidades. Un magus que encuentra clavado en la puerta de su sanctum un cuervo todavía vivo que grazna un vil mensaje, o que al despertar descubre sobre su almohada una daga que susurra, sabe en un instante espantoso que se ha topado con un Culto Mistérico."
+    },
+    {
+     "p": "¿En quién puede confiar un magus así? Hasta sus sodales de la alianza podrían ser miembros: ¿no desapareció Lucius tres días en el pasado solsticio? ¿Y qué hay de los viajes nocturnos de Svetlana al Bosque de la Horca? Dijo que iba a recoger vis, pero ¿quién era la vieja bruja encorvada que caminaba con ella bajo los robles? ¿Puede dormir tranquilo ese magus sabiendo que ha enojado a los poderosos, sin conocer siquiera sus nombres?"
+    },
+    {
+     "p": "Además de engendrar el miedo a lo desconocido, el secreto protege a los miembros de un Culto Mistérico. Si los miembros de una orden secreta pregonan su condición, sus enemigos pueden disolver sus reuniones y dar caza a sus miembros mediante la Guerra de Magos. A los desconocidos, en cambio, es más difícil atacarlos."
+    },
+    {
+     "p": "Sin embargo, aun con las ventajas del secreto, algunos Cultos Mistéricos son más secretos que otros. La Fraternidad Mística de Samos, por ejemplo, es un Culto Mistérico que anuncia abiertamente su existencia y atrae reclutas dando indicios de su programa de estudio y reflexión filosófica, e incluso de la naturaleza de las magias que puede revelar. De hecho, en tu saga la existencia y los intereses generales de los Cultos Mistéricos podrían ser secretos a voces o asuntos de debate público. El capítulo 3: Dirigir los Misterios comenta distintas maneras en que los Cultos Mistéricos podrían encajar en tu saga para adaptarse al ambiente y los temas de tu juego."
+    },
+    {
+     "p": "Un Culto Mistérico es más que un grupo de aficionados que cultiva una oscura rama marginal de la magia; es una exploración espiritual y mística que cambia a quien la practica de formas que ni siquiera los principales teóricos de la magia de la Orden de Hermes comprenden del todo. No se trata solo de que los Iniciados no digan qué secretos se les han revelado; en cierto sentido, no pueden decirlo. Esos entendimientos místicos escapan a la expresión del lenguaje."
+    },
+    {
+     "p": "No obstante, aun cuando la información general sobre un culto sea muy conocida, sus secretos se siguen guardando celosamente, y solo un Iniciado puede comprender y usar plenamente sus magias. Así, aunque muchos Quaesitores han observado los ritos de los pitagóricos del Culto de Samos, y muchos magi de la Casa Bonisagus los han estudiado en busca de un avance mágico que permita incorporarlos a la teoría mágica hermética, sin la comprensión espiritual y mística que da la Iniciación resulta sencillamente imposible reproducir los efectos mágicos del culto."
+    },
+    {
+     "p": "Aunque en algunos casos puede que un no Iniciado llegue a aprender una habilidad Mistérica —y de hecho ha ocurrido en el pasado, como demuestra el capítulo 4—, es un asunto incierto y, sin el marco místico de comprensión que proporciona el Saber de la organización del culto, también peligroso. Los Hijos de Hermes, por ejemplo, presentados en el capítulo 14, son un Culto Mistérico que procura aprender los secretos de otros cultos e introducirlos en su propia religión mesiánica."
+    },
+    {
+     "h": "Ingresar en un Culto Mistérico"
+    },
+    {
+     "p": "Si los Cultos Mistéricos envuelven en secreto su propia existencia, ¿cómo llega alguien a saber siquiera de ellos? Aunque la mayoría no busca tener muchos miembros, hay tres caminos principales por los que un magus puede verse envuelto en ritos secretos."
+    },
+    {
+     "p": "Una posibilidad es que un magus tenga noticia de un Misterio concreto y pida ser admitido. El culto examina muy a fondo los motivos de tal hechicero, y le interesan en especial los métodos con que el magus se propone «presentar su solicitud». Los intentos descarados o indiscretos, que atraen sobre el Misterio una atención indeseada, suelen acabar con el suplicante vetado para siempre (llegue o no a saber nunca que es así). Es mucho más útil tener aptitud para la sutileza y la intriga. Las frases cuidadosamente ambiguas dichas en un Tribunal, o las epístolas selladas que un Redcap sobornado lleva a ciertos magi, son vías mucho más fructíferas para dar con un Culto Mistérico."
+    },
+    {
+     "p": "No obstante, una advertencia: incluso enterarse por descuido de detalles sobre un Misterio puede acarrear una oferta formulada en términos muy tajantes, en palabras de Flambeau: «Adjungite nobis an perete!», ¡uníos a nosotros o morid! Quienes prefieran no unirse a un culto determinado harán bien en no ir a buscarlo."
+    },
+    {
+     "p": "Otra manera en que un magus puede entrar en un Misterio Esotérico es a través de su parens. Aunque unos pocos aprendices conocen un Misterio por un parens Iniciado, es mucho más habitual que se deje que un filius que ha superado su Prueba se desarrolle y dé muestras de madurez antes de que su parens se plantee atraerlo más adentro, pues es bien sabido que muchos magi jóvenes «abandonan el nido» tras la Prueba y desarrollan actitudes profundamente ambiguas hacia quienes les enseñaron magia. Dicho esto, si la relación entre una maga y su aprendiz es muy honda y de gran confianza, o si el aprendiz nació bajo presagios peculiares que interesan al Misterio, no es inaudito que a un joven magus se le enseñe el primer nivel de un Misterio —el primer umbral de las enseñanzas del culto— durante el aprendizaje."
+    },
+    {
+     "p": "Las reglas para crear a estos raros aprendices Iniciados (es decir, personajes iniciales que empiezan el juego como miembros de un Culto Mistérico) se encuentran más adelante en este capítulo, bajo el epígrafe «El aprendiz Iniciado y más allá». Sin embargo, dadas las posibilidades para historias que ofrece el proceso de ingresar en un Culto Mistérico y la complejidad de las propias Virtudes Mistéricas, no se recomienda. Es menos gravoso para el jugador y más divertido para la compañía que un personaje encuentre un Culto Mistérico, ingrese en él y se Inicie en el transcurso del juego. Esto tiene además la ventaja de dar al jugador más tiempo para aprender cómo las Virtudes Mistéricas recibidas complementan y amplían las capacidades que ya tiene su personaje."
+    },
+    {
+     "p": "Pero los Cultos Mistéricos no siempre aumentan sus filas esperando a que los posibles Iniciados den con ellos."
+    },
+    {
+     "p": "Quizá la forma más común de entrar en un Culto Mistérico sea por invitación. Y esta suele ser fruto de la reputación del magus: si una maga brilla especialmente en algún campo, posee un artefacto encantado poderoso o antiguo que interese, o ha mostrado aptitud e interés notables por el terreno del que se ocupa un Misterio, ese culto puede decidir abordarla."
+    },
+    {
+     "p": "¿Cómo abordan entonces los Cultos Mistéricos a los posibles reclutas? Una vez más, nada se dice claramente. A menudo es cuestión de insinuaciones, circunloquios y frases cautelosas. Se hacen preguntas raras y se toma nota de las palabras del aspirante a Iniciado. Miembros poderosos del Misterio pueden organizar pruebas para ver si el candidato es adecuado. No son pruebas mundanas, como exámenes, ni ensayos de táctica en los que haya que vencer a criaturas mágicas. Adoptan más bien la forma de sucesos extraños, desafíos morales y situaciones que ponen a prueba la capacidad de guardar silencio. Tales pruebas dan para historias excelentes, y de vez en cuando se puede pedir a quienes ya están Iniciados que ayuden a idearlas y prepararlas para quienes estén siendo considerados."
+    },
+    {
+     "caja": "El rito de Rhiannon",
+     "p": [
+      "Sola en un lugar oscuro y desolado, justo después del ocaso, Rhiannon sentía un miedo atroz. El primer requisito del rito era muy sencillo: debía llegar desnuda. No desnuda físicamente, aunque imaginaba que otros cultos también lo exigían. Lo que debía hacer era no llevar artefactos encantados ni talismanes, llegar sin hechizos que la protegieran y renunciar incluso al amparo de su Parma Magica, que había lanzado cada anochecer desde su Prueba, muchos años atrás. Sentía una vulnerabilidad mayor que la que podía explicar la mera desnudez física, completamente desprotegida, a la espera del Mistagogo; le habían advertido que no usara su magia de ningún modo hasta el amanecer. La Búsqueda que había soportado como una Ordalía para llegar a este momento le parecía un precio pequeño comparado con el miedo que sentía ahora, mientras aguardaba, en esencia indefensa, en una cruel prueba de resistencia. Aunque la asaltaran ruidos extraños, visiones y magia, sabía que debía mantenerse firme: sin hacer caso de trasgos ni de viles demonios, debía esperar al Mistagogo pasara lo que pasara.",
+      "¡Un ruido entre los árboles! ¿Sería algún horror que se acercaba con sigilo? ¿O un Iniciado oculto que velaba por ella y la guardaba de los moradores del bosque? Se estremeció al recordar la historia de Hedvig del Rin, que se presentó la noche equivocada para su admisión. ¿O acaso el Mistagogo se había olvidado de ella, o el culto la había traicionado? Las versiones variaban, pero todas las leyendas coincidían en que unos hombres lobo la atacaron y la devoraron mientras esperaba, un clásico del folclore de la Orden sobre quienes son tan necios como para someterse a la admisión en un Culto Mistérico.",
+      "A lo lejos aullaron los lobos, y los oyó acercarse. Sonrió, pues había oído que los aullidos de lobos que se aproximan eran una treta habitual de los Mistagogos. Winifred de los Cuatro Robles le había contado que la única razón por la que había superado su propia admisión entre los Caballeros de la Piedra Verde era que el miedo la había paralizado y estaba demasiado aterrada para correr.",
+      "Por fin, cuando el miedo abandonó a Rhiannon, un magnífico ciervo entró en el claro, y al llenarse de luz el calvero supo que superaría la prueba y que pronto sería una Iniciada del Misterio."
+     ]
+    },
+    {
+     "p": "Una vez que se ha juzgado digno a un candidato, se le hace una oferta formal. Puede que el candidato aún no sepa el nombre del culto, y quien le hace la oferta puede hacerlo disfrazado o valiéndose de la magia, por ejemplo con un conejo parlante o con palabras que aparecen en oro sobre una pared. Así se protege la identidad de quien la hace. Otras ofertas formales pueden ser más abiertas, o parecerlo. En cualquier caso, si el candidato acepta la oferta se convierte en postulante, alguien que se prepara para la Iniciación en los secretos plenos del Culto Mistérico."
+    },
+    {
+     "p": "Se indica al candidato que acuda a cierto lugar ritual sin contar a nadie sus planes. Puede ser un sitio sagrado para el culto, o simplemente un paraje solitario y sobrecogedor destinado a probar la determinación del postulante. Puede estar muy lejos o dentro de la alianza del magus. El viaje puede exigir una conducta simbólica y mágica significativa para el culto. Sean cuales sean la forma del viaje y el destino, cuando el postulante llega se encuentra con quien lo admitirá en el culto, al que se llama Mistagogo. El viaje para encontrarse con el Mistagogo puede contar más adelante como Búsqueda si exigió una historia, y dar así una bonificación posterior a la primera Iniciación."
+    },
+    {
+     "p": "El tono concreto de la experiencia ritual varía notablemente. La mayoría refleja un tránsito simbólico de la oscuridad a la luz, una experiencia de muerte y renacimiento concebida para dejar huella en la psique de quien busca el poder. Los ritos de cada culto reflejan los principios espirituales propios de esa tradición."
+    },
+    {
+     "p": "La admisión como miembro del culto, y la posterior Iniciación en sus secretos mágicos, es un momento profundo y especial en la vida de un magus, que exige una historia. Es una experiencia intensa, y el tono de la sesión debe ser el de un acontecimiento que cambia una vida, un rito de paso."
+    },
+    {
+     "p": "Tras el viaje del postulante, la llegada del Mistagogo y sus ayudantes marca la segunda fase del ritual. El Mistagogo suele aparecer con cierto esplendor: no se escatiman luz brillante, música ni otros efectos de Imaginem para hacer el momento lo más solemne posible. Pero hay además misterio, pues cada uno de los Iniciados presentes va disfrazado según la tradición y envuelto en magias Imaginem que ocultan su verdadera identidad. Al llegar, saludan al postulante y le plantean una serie de preguntas rituales que pueden referirse a su disposición a soportar dolor, tortura y una muerte horrible, o bien a su progreso espiritual, su comprensión y su compromiso con el culto y la senda mágica que este ha elegido. Si el postulante decide volverse atrás y rechazar el Misterio, se puede lanzar un hechizo de Perdo Mentem para borrar el recuerdo de lo sucedido, y emplear además un hechizo de Creo Mentem para confundirlo con falsos recuerdos de algo de lo más prosaico. Nunca se vuelve a abordar a quienes fallan la prueba, aunque desde luego se los vigila, no vaya a ser que la curiosidad los lleve a traicionar los secretos a los que no se han atrevido."
+    },
+    {
+     "p": "Si supera la prueba, el postulante puede recibir un nuevo nombre mágico que solo conocen él y su Mistagogo. Aunque es un punto débil, puede invocarse para obtener una bonificación simpática en Iniciaciones futuras."
+    },
+    {
+     "p": "El postulante debe ahora dedicar una estación a aprender los secretos del culto, hasta alcanzar una puntuación de 1 o más en la Habilidad Saber del (Culto Mistérico). Algunos cultos permiten que el postulante estudie en libros, o le exigen que reúna por sí mismo una puntuación de al menos 1 a partir de documentos antiguos, pero la mayoría le ofrece una estación de instrucción individual con un maestro experimentado del culto. El conocimiento de los ritos, tradiciones y secretos del culto que se adquiere así es necesario antes de que pueda tener lugar la Iniciación de la primera Virtud Mistérica."
+    },
+    {
+     "p": "Durante la prueba formal y la admisión en el Culto Mistérico, uno de los deberes del Mistagogo es explicar a grandes rasgos al postulante la naturaleza del Misterio que emprende y los requisitos de su primera Iniciación, que llega una vez cumplidos estos. Los requisitos se recogen en un documento llamado Guion de Iniciación, del que se habla más adelante en este capítulo."
+    },
+    {
+     "p": "Una vez que un magus ha sido admitido en un Culto Mistérico y ha aprendido algunos de sus secretos (al obtener una puntuación en Saber del (Culto Mistérico)), está listo para empezar la Iniciación en los Misterios de ese culto."
+    },
+    {
+     "p": "La Iniciación, el proceso por el que se avanza en el Misterio, se representa en términos de juego con la obtención de nuevas Virtudes que no se compensan con Defectos, sino con historias y con servicio al culto. En términos de juego, la Iniciación es una actividad de estación que culmina en un rito especial, a menudo celebrado con una ceremonia ante los Iniciados del culto reunidos, pero a veces con algo tan sencillo como un gesto simbólico entre el Mistagogo y el Iniciado; las prácticas varían según el culto."
+    },
+    {
+     "p": "La culminación de los ritos especiales de Iniciación cambia al magus Iniciado. Le otorga una Virtud Mistérica, ligada al Culto Mistérico en el que ingresa, y en algunos casos le inflige además uno o más Defectos nuevos, que se llaman Defectos de Ordalía. Una Ordalía, una Búsqueda o un Sacrificio es un proceso por el que se pasa como parte de la Iniciación, o antes de ella."
+    },
+    {
+     "p": "La naturaleza del proceso de Iniciación hace que los cambios sean parte auténtica del magus y afecten a su naturaleza esencial. Por eso la magia no puede deshacer los efectos de la Iniciación. Aunque una maga abandone después un Culto Mistérico, no pierde las Virtudes y Defectos que acumuló."
+    },
+    {
+     "p": "Los Iniciados desarrollan a menudo nuevos Rasgos de Personalidad que señalan los efectos de la Iniciación en la maga y reflejan su nueva perspectiva del mundo. Lo habitual es que un rasgo así empiece en +1."
+    },
+    {
+     "p": "Sin embargo, pasar por la Iniciación requiere algo más que una hoja de servicios al culto y el nivel necesario en el correspondiente Saber del (Culto Mistérico). También exige que el candidato cumpla los requisitos propios de la Iniciación de ese culto en la Virtud Mistérica, siguiendo una detallada serie de instrucciones y rituales y sometiéndose a peculiares ritos mágicos. Estos rituales y obligaciones necesarias se llaman Búsquedas, Sacrificios y Ordalías, y se explican en el Guion de Iniciación."
+    },
+    {
+     "caja": "Habilidad revisada: Saber del (Culto Mistérico)",
+     "p": [
+      "El Saber del (Culto Mistérico) es el Saber de una organización aplicado a un culto concreto. Proporciona conocimiento de las leyendas, la historia, la estructura, el funcionamiento y los objetivos del Culto Mistérico en cuestión. Incluye el conocimiento de las magias, los ritos, las contraseñas secretas y el simbolismo del culto, de cómo señalar disimuladamente que se pertenece a él y de cómo averiguar si otro magus es o no miembro. Dos magi con esta Habilidad referida al mismo Culto Mistérico bien pueden mantener una conversación en apariencia inocua sin que los de fuera se den cuenta de que entre las frases inocentes se esconde una segunda conversación secreta. Para evitar que los extraños conozcan los secretos del Misterio, muchos libros especializados de los Cultos Mistéricos exigen una puntuación en esta Habilidad para que un magus descifre su simbolismo. El Saber del (Culto Mistérico) abarca también las ceremonias del culto, que se celebran a menudo cuando sus miembros se reúnen formalmente. Es un conocimiento clave para que un Mistagogo oficie los ritos de Iniciación y guíe al Iniciado a través de las Ordalías, ceremonias y meditaciones hasta obtener nuevas Virtudes.",
+      "El conocimiento de esta Habilidad pasa del Mistagogo al Iniciado, de mystae a mystae, en una cadena de secretos vivos. Algunos cultos también ponen por escrito su saber secreto, pues así se codifica el Misterio y otros pueden compartir la misma visión del culto. Otros prefieren el secreto de una tradición oral. Los cultos pequeños pueden extinguirse por falta de miembros, sobre todo si se los persigue, pero si han confiado parte de su saber a la escritura, quienes descubran y entiendan los textos pueden refundarlos. Algunos cultos corren el riesgo de perder el secreto precisamente por esta razón: para que sus secretos y ritos mágicos no se pierdan para siempre. Algunos magi buscan textos perdidos que contengan el saber secreto de los antiguos, con la esperanza de volver a representar los ritos y rituales que los condujeron al poder.",
+      "En términos de juego, los puntos de experiencia en Saber del (Culto Mistérico) pueden adquirirse como en cualquier otro conocimiento, entre otras vías mediante enseñanza, libros, práctica y exposición. Aprender el Saber del (Culto Mistérico) de otro asegura que maestro y alumno compartan los mismos ritos; aprenderlo en aislamiento puede dar lugar a ritos y rituales variantes (o incluso desviados). De tales discrepancias surgen a veces cismas, y los cultos pueden romperse y fragmentarse.",
+      "Un magus puede desarrollar su Saber del (Culto Mistérico) desde cero, incluso sin instrucción, pero eso significa que ha ideado su propio culto, y su Saber debe tratarse como un Saber del (Culto Mistérico) enteramente nuevo."
+     ]
+    },
+    {
+     "caja": "Saber del (Culto Mistérico) y grados de Iniciación",
+     "p": [
+      "Algunos Cultos Mistéricos tienen una jerarquía muy definida, mientras que otros son de estructura muy informal e irregular, pero existe una pauta general en los requisitos de Saber del (Culto Mistérico). Un nivel o rango de Iniciación en un Culto Mistérico se llama grado, y el número de grados de un culto —o que exista siquiera una estructura formal de grados— varía de un culto a otro.",
+      "La primera Iniciación requiere un solo nivel de Saber del (Culto Mistérico), que explica el significado de lo que se va a aprender y cómo participar en los ritos de Iniciación. Es improbable que se ofrezcan más Iniciaciones a personajes con una puntuación inferior a 3, pero esta basta a la mayoría de los miembros de un culto.",
+      "Normalmente se exige una puntuación de 6 para la Iniciación en el círculo interior; no es necesariamente un requisito para la Iniciación en las Virtudes Mayores, sino para los grados que el culto considera sus secretos más reservados, que a menudo coinciden con las Virtudes Mayores.",
+      "Por último, a quienes deseen llegar a ser Mistagogos e Iniciar a otros también les conviene mucho estudiar el Saber del (Culto Mistérico), pues es un factor importante para que las Iniciaciones salgan bien. Véase el apartado titulado «La mecánica de la Iniciación», más abajo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-pruebas",
+   "n": "Búsquedas, ordalías y sacrificios",
+   "pags": "12-13",
+   "pdf": 12,
+   "bloques": [
+    {
+     "h": "Búsquedas, Ordalías y Sacrificios"
+    },
+    {
+     "p": "El poder tiene un precio es otra de las máximas centrales de todos los Misterios. Ese precio se paga de tres maneras distintas: mediante la"
+    },
+    {
+     "c": "Ordalía de Iniciación, la Búsqueda de Iniciación y el Sacrificio de Iniciación."
+    },
+    {
+     "p": "Una Ordalía de Iniciación es un proceso terrible, como ser marcado a fuego o recibir cicatrices rituales, verse obligado a atravesar sin magia una hoguera rugiente o quedar clavado a un árbol con una lanza durante nueve días. Tales ritos dejan en el Iniciado cicatrices permanentes y mágicas; las heridas mundanas sanan poco a poco, pero el cuerpo o la mente quedan marcados para siempre. Esto se representa con un nuevo Defecto, dictado por la naturaleza de la Ordalía de Iniciación. Suelen ser Defectos Menores, aunque a veces se infligen Defectos Mayores. Los Defectos que nacen de las Ordalías no pueden perderse en el juego ni superarse con magia hermética. Sin duda algunos cultos tienen sus propios Defectos exclusivos, que marcan a quienes han pasado por sus peculiares ritos, pero los narradores deben sentirse libres de usar cualquier Defecto que consideren apropiado al idear Guiones de Iniciación."
+    },
+    {
+     "p": "La Ordalía es un precio terrible, pero tiene beneficios a largo plazo. Quien pasa por una Ordalía como parte de una Iniciación recibe, a diferencia de lo que ocurre con los Sacrificios y las Búsquedas, una bonificación adicional en las Iniciaciones siguientes para aprender más Virtudes del culto. Esto significa que las Ordalías más horrendas suelen llegar pronto en el plan iniciático del culto, y que el progreso posterior se apoya en el precio ya pagado. La mecánica se explica más adelante."
+    },
+    {
+     "p": "La Ordalía suele llevarse a cabo en el momento de la Iniciación y como parte de ella, y forma parte de las actividades de esa estación."
+    },
+    {
+     "p": "Las Búsquedas de Iniciación son quizá el requisito más habitual de los Guiones de Iniciación. Suelen exigir un largo viaje, gran peligro y una serie de desafíos. Las Búsquedas pueden adoptar muchas formas: viajar a una montaña sagrada y hacerse con un huevo de dragón, infiltrarse en una alianza y robar un objeto, derrotar en certamen a un Archimago Tremere, aprender un secreto perdido, superar una prueba semejante a la del final del aprendizaje o entregar un mensaje al otro lado de la Europa Mítica. Una conocida Búsqueda de los Filósofos de Roma exige seducir, sin magia que altere directamente la mente, a las amantes de un príncipe del reino, de un cardenal de la Iglesia y de un señor feérico, todo en una sola estación."
+    },
+    {
+     "p": "Tales Búsquedas son siempre historias; de algún modo suelen reflejar la naturaleza del culto o el tipo de Virtud en la que se produce la Iniciación. A veces se requieren varias Búsquedas para alcanzar el grado de saber necesario para la Iniciación. El magus puede llevar consigo en la historia a sus compañeros y a otros magi, pero debe ser el protagonista principal, y bien puede engañarlos sobre el motivo de su empresa para no revelar el secreto de su misterio."
+    },
+    {
+     "p": "Toda Búsqueda de Iniciación lleva al menos una estación. Si la Búsqueda termina antes, la maga debe pasar el resto de la estación meditando sobre sus experiencias. No es posible ningún otro estudio, aunque se puede conceder experiencia de Exposición en Saber del (Culto Mistérico). Algunas Búsquedas pueden, por supuesto, requerir varias estaciones o, si fracasan al principio, varios intentos para completarlas. El Sacrificio de Iniciación es el requisito menos gravoso de la mayoría de los Guiones de Iniciación. Puede ser un Sacrificio de tiempo, representado por estaciones dedicadas a enseñar a nuevos Iniciados y postulantes en nombre del culto, escribirle libros, inventar hechizos para él o realizar cualquier otra actividad de laboratorio que exija, o puede ser un Sacrificio de enormes cantidades de riqueza mundana, de libros mágicos, del propio talismán o incluso del aprendiz o el familiar. El Guion especifica el Sacrificio exacto que se requiere, y suele estar redactado de modo que, por rica o mágicamente poderosa que sea la maga, el Sacrificio suponga una pérdida real. Los Sacrificios son por lo general lo que menos contribuye al éxito de la Iniciación, y el número de sacrificios que puede pedir un mismo Guion es limitado."
+    },
+    {
+     "p": "Las Búsquedas, Ordalías y Sacrificios varían mucho entre Cultos Mistéricos y según la Iniciación concreta, y deben reflejar la naturaleza mágica y espiritual del culto, así como, de algún modo, la naturaleza de la Iniciación que se confiere. Facilitan el proceso de Iniciación, pues incluso al Mistagogo más poderoso le resulta difícil o imposible conferir la Iniciación mágica a un candidato sin preparar."
+    },
+    {
+     "p": "El Guion de Iniciación de cada Virtud Mistérica exige Búsquedas, Ordalías y Sacrificios específicos, aunque la mayoría de los cultos tiene varios Guiones para cada Iniciación, que reflejan las distintas capacidades de los Mistagogos que las dirigen. Cuanto más poderoso sea el Mistagogo y más sepa del (Culto Mistérico), menos difícil y agotadora será la Iniciación, y más fáciles de cumplir los requisitos del Guion."
+    },
+    {
+     "caja": "Las distracciones y el Iniciado",
+     "p": [
+      "Si una estación de Iniciación se dedica a estudiar con el Mistagogo, se aplican las reglas normales de distracciones del estudio (véase ArM5, página 165).",
+      "Además, por cada mes perdido en distracciones, reduce el Total de Iniciación en un tercio de su cuantía original (redondeando las fracciones hacia arriba); esto puede hacer que la Iniciación fracase y no se obtenga ninguna Virtud (aunque los Defectos de Ordalía se adquieren igualmente), y habrá que repetir la Iniciación.",
+      "Si al Iniciado lo distraen de la reflexión posterior a una Búsqueda culminada con éxito, el desastre es menor: basta con que dedique más tiempo a meditar y considerar."
+     ]
+    },
+    {
+     "h": "El tiempo y la Iniciación"
+    },
+    {
+     "p": "Además del tiempo que ocupen los Sacrificios y Búsquedas de Iniciación, la propia Iniciación (incluidas las Ordalías asociadas) requiere una estación entera. El tiempo puede emplearse en preparativos, como meditación y ayuno, antes de la Ceremonia de Iniciación (apropiado para las Virtudes sin Habilidad asociada), o en estudiar con un tutor. Cuando un magus obtiene una Virtud por Iniciación, la Iniciación y el necesario proceso de reflexión, contemplación, preparación, etc. (y, en el caso de las Habilidades, el estudio con un maestro) cuentan como el estudio de esa estación: no puede realizarse ninguna otra actividad. La estación dedicada a que le enseñen el Saber del (Culto Mistérico) al ingresar en un culto como postulante no cuenta como Ordalía."
+    },
+    {
+     "p": "Un postulante necesita un solo nivel de Saber del (Culto Mistérico) para comprender el significado de lo que va a hacer y los ritos que se necesitarán. Se le puede enseñar cuando el culto lo apruebe, pero en todo caso antes de la primera Iniciación. Puede que primero se le someta a una Ordalía, o que simplemente preste un juramento de secreto. El culto puede imponer cualquier otro requisito que estime oportuno. La segunda Iniciación y las siguientes suelen requerir una puntuación de al menos 3 en Saber del (Culto Mistérico)."
+    },
+    {
+     "p": "Los Cultos Mistéricos suelen organizarse en grados de Iniciación, que corresponden a rangos dentro de la sociedad secreta: cada grado enseña una Virtud Mistérica distinta. Algunos cultos ofrecen una elección de senda, o pueden ser incluso tan informales que el Mistagogo decide libremente en qué Virtud será la siguiente Iniciación."
+    },
+    {
+     "caja": "El tiempo y el Mistagogo",
+     "p": [
+      "El Mistagogo que oficia la Iniciación no necesita dedicarle mucho tiempo, salvo que enseñe una Habilidad Sobrenatural mediante la Iniciación. No obstante, todos los Iniciados requieren cierta supervisión y puesta a prueba, lo que suele suponer para el Mistagogo una distracción de siete días.",
+      "Si se requiere el tiempo del Mistagogo, se indica en la descripción de la Iniciación."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-mecanica",
+   "n": "La Iniciación",
+   "pags": "13-14",
+   "pdf": 13,
+   "bloques": [
+    {
+     "h": "La mecánica de la Iniciación"
+    },
+    {
+     "p": "A diferencia de la creación de personaje, donde las Virtudes y los Defectos se compensan entre sí, el progreso en un Culto Mistérico representa un aumento de poder, con más ganancia que pérdida y sin proporción fija. De hecho, la principal «moneda» de cambio es la unidad de la «historia», en la que las actividades de los personajes recompensan al narrador y, a su vez, a los personajes de los jugadores. Al mismo tiempo, adoptamos la estación como unidad de tiempo, para que se pueda evaluar el progreso de los personajes no jugadores con la misma escala que el de los personajes jugadores. También ampliamos la lista de Defectos para incluir Defectos Herméticos, pues el Sacrificio de Poder es muy apropiado desde el punto de vista mítico."
+    },
+    {
+     "p": "El narrador y la compañía deben colaborar con el jugador del personaje Iniciado para que el proceso de Iniciación resulte místico y para convertirlo en una historia."
+    },
+    {
+     "h": "El Mistagogo"
+    },
+    {
+     "p": "«Mistagogo» es un término técnico para quien enseña un Misterio. Se aplica a cualquier maga que dirija una Iniciación, y es una función más que un título. A un personaje que ingresa en un Culto Mistérico bien puede pedírsele que Inicie en Virtudes Mistéricas a candidatos adecuados cuando su saber sea lo bastante profundo, sobre todo si tiene la suerte de poseer una Presencia alta. En un culto pequeño, el jefe puede dirigir casi todas las Iniciaciones; en cultos mayores con muchos grados, el Mistagogo puede ser sencillamente un Iniciado de rango superior."
+    },
+    {
+     "p": "Normalmente el Mistagogo y el Iniciado son dos personas distintas, y el Mistagogo enseña un Misterio que ya comprende, pero no tiene por qué ser así. Si el Mistagogo intenta descubrir una nueva senda Mistérica, o recuperar y reconstruir una senda perdida a partir de textos descubiertos hace poco, puede que esté intentando Iniciarse a sí mismo."
+    },
+    {
+     "p": "La clave de los ritos místicos del culto es la Habilidad Saber del (Culto Mistérico), que incluye el conocimiento de esos ritos. Los Mistagogos salen de entre quienes tienen el mejor Saber del (Culto Mistérico) disponible y un grado, o rango de Iniciación, superior al de aquellos a quienes Inician."
+    },
+    {
+     "p": "Una Presencia alta facilita la dirección de las Iniciaciones; para obtener los mismos resultados, un Mistagogo con poca Presencia debe apoyarse en niveles más altos de Saber del (Culto Mistérico), o en Guiones de Iniciación más complejos y más difíciles de completar para el candidato."
+    },
+    {
+     "h": "Virtudes obtenidas por Iniciación"
+    },
+    {
+     "p": "Mediante la Iniciación se puede obtener casi cualquier Virtud, aunque no las que dependen de las circunstancias, como Noble Hacendado o Prestigio Hermético, ni de accidentes de nacimiento, como Sangre Feérica o Grande, como dicta el sentido común. (Algunas Virtudes, como Influencia Política, Amor Verdadero y Reliquia, solo son Virtudes si se eligen durante la creación de personaje; se pueden conseguir en el juego normal sin necesidad de Iniciación)."
+    },
+    {
+     "p": "Las Virtudes Herméticas son las preferidas para la Iniciación, junto con las Habilidades Sobrenaturales. (Como se describe en ArM5, página 166, las Habilidades Sobrenaturales pueden enseñarse a cualquiera que tenga el Don, pero al Total de Estudio se le resta la suma de todos los niveles en otras habilidades sobrenaturales y la suma de todas las puntuaciones de Artes; los Cultos Mistéricos pueden evitar las penalizaciones allí descritas mediante rituales de Iniciación y Ordalías, de modo que al cabo de una estación de estudio con un maestro el Iniciado alcanza el nivel 1 en la Habilidad)."
+    },
+    {
+     "h": "Ritos de Iniciación"
+    },
+    {
+     "p": "Para ser Iniciado en una nueva Virtud Mistérica, el Iniciado necesita al menos 1 en Saber del (Culto Mistérico); el Mistagogo también debe conocer ese mismo Saber, pero por lo general necesita un nivel más alto para que la Iniciación tenga éxito. Para conceder al Iniciado una nueva Virtud Mistérica, el Mistagogo genera un Total de Iniciación que determina el éxito o el fracaso de la Iniciación:"
+    },
+    {
+     "f": "Total de Iniciación: Presencia + Saber del (Culto Mistérico) + Bono del Guion"
+    },
+    {
+     "p": "No hay tirada de dado; si el total supera el nivel objetivo requerido, la Iniciación tiene éxito: basta con que el Mistagogo esté debidamente preparado y sea lo bastante hábil. Los Guiones de Iniciación y sus bonos se describen en este capítulo, en «Guiones de Iniciación». El Nivel Objetivo depende del tipo de Virtud en la que se quiera Iniciar, Mayor o Menor:"
+    },
+    {
+     "f": "Para Iniciar en una Virtud Menor que el Mistagogo conoce, el Nivel Objetivo es 15"
+    },
+    {
+     "f": "Para Iniciar en una Virtud Mayor que el Mistagogo conoce, el Nivel Objetivo es 21"
+    },
+    {
+     "p": "El Nivel Objetivo aumenta en el caso improbable de que el Mistagogo no conozca la Virtud en la que se va a Iniciar. Esto ocurre sobre todo cuando una maga decide Iniciarse a sí misma en una Virtud Mistérica, normalmente al crear un nuevo Culto Mistérico o al reconstruir los ritos perdidos de un antiguo Culto Mistérico ya extinguido."
+    },
+    {
+     "f": "Para Iniciar en una nueva Virtud Menor, el Nivel Objetivo es 18"
+    },
+    {
+     "f": "Para Iniciar en una nueva Virtud Mayor, el Nivel Objetivo es 30"
+    },
+    {
+     "p": "Además, si el Iniciado pasó por una Ordalía anterior en una Iniciación anterior, se reducen los Niveles Objetivo de las tres Iniciaciones siguientes. Ganar un Defecto Mayor o perder una Virtud Mayor es una Ordalía Mayor. Que un Defecto Menor pase a Mayor es una Ordalía Media. Ganar un Defecto Menor o perder una Virtud Menor es una Ordalía Menor."
+    },
+    {
+     "f": "Primera Iniciación tras una Ordalía: –3 por una Ordalía Menor, –6 por una Ordalía Media, –9 por una Ordalía Mayor"
+    },
+    {
+     "f": "Segunda Iniciación tras una Ordalía: –2 por una Ordalía Menor, –4 por una Ordalía Media, –6 por una Ordalía Mayor"
+    },
+    {
+     "f": "Tercera Iniciación tras una Ordalía: –1 por una Ordalía Menor, –2 por una Ordalía Media, –3 por una Ordalía Mayor"
+    },
+    {
+     "p": "Solo se cuenta la Ordalía pasada que proporcione la mayor reducción del Nivel Objetivo de una nueva Iniciación. El Nivel Objetivo mínimo es 9, por grande que sea la reducción aplicada."
+    },
+    {
+     "p": "Si el Total de Iniciación del Mistagogo es demasiado bajo, quizá pueda variar y ampliar el Guion para hacerlo más eficaz. Si aun así no basta (por ejemplo, porque no existe ningún Guion), el Mistagogo puede experimentar para intentar mejorarlo."
+    }
+   ]
+  },
+  {
+   "id": "a-guiones",
+   "n": "Guiones de Iniciación",
+   "pags": "15-18",
+   "pdf": 15,
+   "bloques": [
+    {
+     "c": "El Guion de Iniciación"
+    },
+    {
+     "p": "Quienes desean ser iniciados tienen, según creo, la costumbre de acudir primero al «Padre» de los ritos sagrados, para fijar los preparativos que hay que hacer."
+    },
+    {
+     "p": "— Tertuliano"
+    },
+    {
+     "p": "El Guion de Iniciación es un texto escrito (parecido a un Texto de Laboratorio) que describe una Iniciación culminada con éxito y el proceso seguido: los cánticos y métodos, los lugares y momentos y los sacrificios realizados. Si el Guion se sigue con exactitud, confiere su bono al Total de Iniciación."
+    },
+    {
+     "p": "Los componentes típicos de un Guion de Iniciación, con los bonos que aportan, son:"
+    },
+    {
+     "l": [
+      "+3: el Iniciado tiene que viajar lejos para llegar a un lugar especial en un momento especial (un solo bono).",
+      "+3: el Iniciado tiene que completar una Búsqueda determinada. La Búsqueda puede realizarse en cualquier momento anterior a la Iniciación. Puede haber varias Búsquedas. Si la Búsqueda es única y ningún otro buscador semejante podría repetirla, el bono es de +6.",
+      "+9: el Iniciado sufre durante la Iniciación una Ordalía Mayor que le inflige un Defecto Mayor concreto.",
+      "+6: el Iniciado sufre una Ordalía Media que convierte un Defecto Menor concreto en un Defecto Mayor estrechamente relacionado (p. ej., un Defecto de Personalidad de Menor a Mayor).",
+      "+3: el Iniciado sufre durante la Iniciación una Ordalía Menor que le inflige un Defecto Menor concreto.",
+      "+3: el Iniciado tiene una Virtud Menor que es requisito de una Virtud Mayor que la sustituye; por ejemplo, Magia Potenciada Mayor requiere y sustituye a Magia Potenciada Menor. Esto equivale a una Ordalía en la que el Iniciado pierde la Virtud Menor original.",
+      "+1: el Iniciado sacrifica bienes materiales o riquezas (un solo bono).",
+      "+1: el Iniciado sacrifica tiempo (normalmente una estación) sirviendo a otro miembro del culto (un solo bono).",
+      "De +3 a +6: el Iniciado sacrifica algo de gran valor simbólico (su talismán o su familiar, o un poderoso objeto imbuido).",
+      "+3: el Mistagogo sacrifica tiempo, por ejemplo enseñando al Iniciado una Habilidad Sobrenatural. (Cualquier precio que el Mistagogo pida por su tiempo es independiente de la propia Iniciación).",
+      "De +0 a +3 (aunque puede ir de –5 a +5): bono simpático según lo apropiado que sea el rito para la Virtud en la que se Inicia. Los bonos simpáticos deben acordarse con el narrador o la compañía.",
+      "Si se experimenta (véase «Guiones experimentales», más abajo), el bono se determina al final de la experimentación, una vez que se conocen todos los defectos y beneficios. Los Guiones experimentales pueden ser defectuosos e incluir algunas Ordalías sin bono. Solo se concede bono si el componente le cuesta de verdad algo al personaje. Si, por ejemplo, vive muy cerca del «lugar especial» en vez de tener que viajar lejos para llegar a él, el viaje no supone esfuerzo alguno y no es válido. Peor aún, si algún componente no es válido, queda invalidado todo el Guion. El sufrimiento pasajero no aporta beneficio; de hecho, en muchos ritos es solo una parte normal del proceso."
+     ]
+    },
+    {
+     "caja": "Obtener una Habilidad Sobrenatural Mayor mediante Ordalía y enseñanza",
+     "p": [
+      "El Mistagogo necesita un total de Presencia + Saber del (Culto Mistérico) de 9, y debe tener la Virtud en la que va a Iniciar (el Nivel Objetivo es 21). El Guion de Iniciación proporciona un bono de +10 (tiempo del Mistagogo, Ordalía, «lugar especial» y bono de simpatía).",
+      "El Mistagogo debe dedicar una estación entera a enseñar al Iniciado después de la Iniciación, que tiene lugar el Sábado Santo en una antigua cripta situada en una regio bajo una catedral, accesible solo ese día. El Iniciado se somete voluntariamente a un Sacrificio de Poder (Ordalía: Deficiencia en una Forma).",
+      "El «lugar especial» de este ritual es particularmente difícil de penetrar, pues en esas fechas la catedral está muy concurrida y llena de fieles y clérigos, y en una catedral cuesta usar la magia. Esto concede un bono de simpatía adicional de +1 por el lugar y el momento.",
+      "El bono del Guion es de +10 (+3 (enseñanza) +3 (sacrificio) +4 (lugar especial)), que no basta para garantizar el éxito ni siquiera con un total de Presencia + Saber del (Culto Mistérico) de 9. No obstante, si la Iniciación anterior incluyó una Ordalía, la siguiente Iniciación recibiría un bono de +3, suficiente para que esta tenga éxito.",
+      "El Guion exige que el Mistagogo dedique una estación a enseñar después de la ceremonia de Iniciación, durante la cual el vínculo especial de la Iniciación permite al Iniciado aprender la Habilidad y alcanzar el nivel 1 al final del estudio. Cualquier interrupción del estudio debe recuperarse cuanto antes, hasta completar tres meses enteros."
+     ]
+    },
+    {
+     "caja": "Obtener una Virtud Menor mediante Ordalía y Sacrificio",
+     "p": [
+      "El Mistagogo necesita un total de Presencia + Saber del (Culto Mistérico) de 8, y debe tener la Virtud en la que va a Iniciar (el Nivel Objetivo es 15). El Guion de Iniciación proporciona un bono de +7 (Ordalía, Sacrificio y «lugar especial»).",
+      "El Iniciado debe sacrificar varios libros y convencer al Mistagogo de su valor y del dolor que le causa perderlos. La ceremonia se celebra en una cueva escondida en las montañas, el primer día de Capricornio. Los libros se disponen en una pira sacrificial, mezclados con hierbas e inciensos. La pira se enciende con fuego mágico y, mientras los libros arden al rojo blanco, el Iniciado se somete a una Ordalía de fuego hundiendo los brazos en las llamas.",
+      "Hay magia disponible para asegurar que sus brazos sanen y vuelvan a ser útiles, pero no se le permite que la curación mágica le devuelva la apariencia: si las heridas parecen curar demasiado bien, el Mistagogo interviene y les restriega cenizas de la pira. La Iniciada adquiere el Defecto Desfigurado."
+     ]
+    },
+    {
+     "caja": "Obtener una Virtud Menor mediante Búsquedas",
+     "p": [
+      "El Mistagogo necesita un total de Presencia + Saber del (Culto Mistérico) de 6, y debe tener la Virtud en la que va a Iniciar (el Nivel Objetivo es 15). El Guion de Iniciación proporciona un bono de +9 (dos Búsquedas y un «lugar especial»).",
+      "El Iniciado debe completar dos Búsquedas. Primero debe vencer a un monstruo lo bastante poderoso como para impresionar al Mistagogo. Después debe descubrir el emplazamiento secreto de la Iniciación y reunirse allí con el Mistagogo. Ningún miembro del culto lo ayudará en esta tarea. La Iniciación tiene lugar en la víspera de San Juan, en una isla remota, en un antiguo círculo de piedras."
+     ]
+    },
+    {
+     "p": "Las Búsquedas (como «Mata a un monstruo temible») cuentan para una sola Iniciación: una Iniciación posterior que requiera una Búsqueda parecida exige matar a un monstruo nuevo. Las Búsquedas Únicas deben ser muy concretas; por ejemplo, traer la cabeza del Minotauro. Si en tu saga existe una raza de minotauros, deja de ser una Búsqueda Única."
+    },
+    {
+     "p": "El sacrificio de objetos puede repetirse, pero cada objeto significativo solo cuenta una vez. Si un magus ya sacrificó su talismán y un nuevo rito exige un sacrificio semejante, debe fabricarse un nuevo talismán para poder sacrificarlo."
+    },
+    {
+     "c": "Ejemplos de diseño de Guiones de Iniciación"
+    },
+    {
+     "p": "Un Guion de Iniciación requiere que el Mistagogo tenga un mínimo de Presencia + Saber del (Culto Mistérico), tal como especifica el Guion. Un Guion así puede aplicarse a un personaje no jugador anotando simplemente los costes en tiempo (contando cada Búsqueda como una estación) y las Ordalías impuestas."
+    },
+    {
+     "p": "Dados los altos totales necesarios, los Guiones de las Virtudes Mayores a menudo se quedan cortos para proporcionar por sí solos la Iniciación. Ten presente, sin embargo, que las Ordalías anteriores dan un bono al Total de Iniciación, y con él suele conseguirse lo que falta para tener éxito."
+    },
+    {
+     "p": "Ten presente que el proceso de Iniciación depende de la Presencia + Saber del (Culto Mistérico) del Mistagogo, no del Iniciado. Sin embargo, son las Búsquedas, Sacrificios y Ordalías del Iniciado los que rebajan el Nivel Objetivo. Como no hay tirada de dado, o bien el candidato ha cumplido las obligaciones necesarias para alcanzar el total y la Iniciación tiene éxito, o no se intenta; el Mistagogo no va a desperdiciar una estación."
+    },
+    {
+     "c": "Modificar el Guion de Iniciación"
+    },
+    {
+     "caja": "Ejemplo: Darius pasa por la Iniciación",
+     "p": [
+      "Darius filius Xerxes, seguidor de Flambeau, es un Hoplita de la alianza de Semita Errabunda. Otro Hoplita, Pepino, lo ha presentado a la Legión de Mitra, y ya ha sido aceptado como miembro en un cónclave de encapuchados, tras pasar una noche solo en un templo subterráneo, donde se enfrentó a diversas pruebas y distracciones mágicas y resistió con valentía. Su carácter moral es sobresaliente, y desde hace mucho es un devoto servidor de la Orden, como muestran claramente sus Rasgos de Personalidad y su Reputación.",
+      "Tras esta prueba fue admitido formalmente en la Legión y se celebró un gran banquete, al que asistieron otros 25 legionarios, con túnicas de colores que simbolizaban su rango y máscaras ornamentadas. Nada más acabar el banquete le presentaron a su nuevo maestro, que lo instruiría en los secretos básicos del culto. Resultó ser su amigo Pepino, y los dos se retiraron al sanctum de este, donde pasaron juntos el resto de la estación mientras Pepino enseñaba a Darius los ritos secretos y las filosofías de Mitra.",
+      "El narrador ha inventado algunos secretos e ideales que sostiene el culto; ahora se los explica al jugador de Darius, junto con una breve visión general de la naturaleza y el propósito del culto. Espera seguir desarrollando más adelante su idea de los principios místicos y mágicos del culto, a medida que Darius aprenda más.",
+      "El jugador de Darius anota ahora el resultado de la estación de enseñanza y, como Pepino es un maestro consumado, Darius consigue la habilidad Saber de la Legión de Mitra 1, y le sobran 6 puntos de experiencia.",
+      "También se le dice a Darius que se esperará de él que aprenda la Habilidad Enseñanza, para que más adelante pueda servir a la Legión en el mismo cometido, pero por ahora debe preparar su primera Iniciación, que se celebrará cuando haya encontrado tiempo para prepararse como es debido. Ahora es un postulante a la espera de su primera Iniciación.",
+      "La Legión de Mitra está bien organizada en el Tribunal, y elige a Sebastiano, León de Mitra, como Mistagogo que presidirá la Iniciación de Darius. Sebastiano tiene Presencia +3 y Saber de Mitra 7. Su Total de Iniciación antes del bono del Guion es, por tanto, un respetable 10. Él mismo fue Iniciado en la Virtud Voluntad de Hierro como Cuervo; si fuera a enseñársela a Darius necesitaría un total de 15, pues conoce la Virtud Mistérica en la que Inicia. Sin embargo, Darius ya tiene Voluntad de Hierro, así que no sirve. Hace falta otra Iniciación.",
+      "Tras rebuscar en los archivos del templo, Sebastiano descubre un Guion de Iniciación antiguo y poco usado que enseña la Virtud Determinación. Sebastiano no tiene esta Virtud, pero aun así puede Iniciar en ella; el Nivel Objetivo, eso sí, es 18 y no 15. Por suerte, el Guion concede un bono de +12 que, con su Presencia +3 y su Saber de la Legión de Mitra 7, da un Total de Iniciación de 22, más que el Nivel Objetivo requerido de 18. El Guion de Iniciación prescribe un rito mucho más arduo (Total de Iniciación 22) de lo técnicamente necesario para superar el Nivel Objetivo modificado de 15, pero Sebastiano no quiere intentar variar el Guion para facilitarlo. El Nivel Objetivo se reduce en 3, hasta 15, porque es la primera Iniciación de Darius después de la Ordalía anterior. Darius tiene asegurada la Iniciación en la Virtud Determinación si logra cumplir todos los requisitos del Guion.",
+      "El bono del Guion se compone de una Ordalía Menor +3, una Búsqueda +3, el Sacrificio de un talismán +5 y un bono simpático de idoneidad +1. Se han expuesto a Darius los pormenores del Guion como la senda que debe seguir para la Iniciación; se pone a cumplir los requisitos, dolorosamente consciente de que renuncia a mucho para recibir a cambio poco en términos corrientes, al menos por ahora.",
+      "La Ordalía Menor consiste en que Darius debe adquirir el Defecto Condicionado: servir a la Orden de Hermes; esto es poco coste para un magus que ha consagrado su vida a esa causa. Esto y el Sacrificio de su talismán, una lanza larga, tendrán lugar durante la propia ceremonia de Iniciación. Ninguno de los dos exigirá tiempo más allá de la estación que debe dedicar a la Iniciación misma. Por tanto, debe cumplir una Búsqueda y, como sugiere el bono simpático de idoneidad +1, está de algún modo relacionada con la obtención de la seguridad en sí mismo en este caso la Virtud Determinación, en la que va a Iniciarse. La Búsqueda exige que Darius identifique a su némesis, el enemigo más contrario a lo que Darius representa personalmente, a sus metas y aspiraciones, y que lo haya frustrado o engañado personalmente al menos tres veces, y que derrote a esa némesis. Darius ya está empeñado en derrotar a un magus renegado del que escapó por poco (como se detalla en la historia de su personaje).",
+      "Tras varias estaciones de trabajo en el laboratorio y de servicio a su alianza, Darius está por fin listo para emprender su Búsqueda. Decide llevar consigo a una maga compañera de la alianza y a varios grogs y compañeros, pero Darius debe ser la estrella de la historia para que cuente como su Búsqueda; los demás entienden que es una cuenta personal.",
+      "El narrador dirige la aventura y, al final de la historia, la némesis resulta (aparentemente) muerta al caer en una sima. Aunque no se puede comprobar su muerte, Darius lo ha derrotado, y tras unas pocas estaciones más de estudio parte hacia su Iniciación. Le repugna perder su talismán, pero el Guion lo exige, y empieza a planear su sustitución.",
+      "La ceremonia de Iniciación dura unas horas en el templo ante la asamblea reunida, y el estudio posterior ocupa una estación entera, pero al acabarla Darius es un orgulloso y apreciado Cuervo de Mitra. Su jugador anota la Virtud Determinación en su hoja de personaje, reflejo de la recién hallada confianza de Darius y de su seguridad en sí mismo, reforzada místicamente.",
+      "Darius necesita ahora aprender más sobre su culto y alcanzar una puntuación de 3 en la Habilidad Saber de la Legión de Mitra antes de poder ser Iniciado en el segundo grado. Tras varios años más de entrega al deber y de heroicas aventuras, consigue aprender los rudimentos de la Habilidad Enseñanza, para poder instruir en el futuro a nuevos Iniciados. Durante ese tiempo, el culto también le pidió que llevara un mensaje, lo que requirió una historia, y Darius hizo una copia de algunos textos de laboratorio útiles que tenía para dárselos a la Legión, que se lo agradeció. Sobre todo, el estudio de un tractatus que le prestaron y dos estaciones más de enseñanza con Pepino (que recibió vis y un objeto encantado menor a cambio de sus servicios) dieron a Darius una puntuación de 3 en Saber de la Legión de Mitra. Está listo para acometer nuevas Iniciaciones, y el culto lo invita a prepararse para su segundo grado, Novia de Mitra.",
+      "Esta vez Sebastiano puede usar el Guion normal, pues Darius aún no posee la Virtud Perspicaz. El Guion exige una Búsqueda, investigar una posible amenaza contra la Orden y dar muestras claras de buen juicio +3, y hay un bono simpático de idoneidad de +1. Esto da a Sebastiano un Total de Iniciación de 14, menor que el Nivel Objetivo de 15 requerido para la Iniciación en una Virtud Menor conocida, pero el Nivel Objetivo se reduce a 12 por ser la primera Iniciación tras la Ordalía de adquirir el Defecto Condicionado (es también la segunda Iniciación tras la Ordalía que pasó al entrar en el culto, pero esta solo reduciría el Nivel Objetivo a 13, así que no se tiene en cuenta). Siempre que Darius complete la Búsqueda que se le ha encomendado, será Iniciado con éxito en el segundo grado de la Legión."
+     ]
+    },
+    {
+     "p": "Cada vez que un Mistagogo conduce a un Iniciado (aunque sea él mismo) por un rito de Iniciación siguiendo un Guion, puede intentar variarlo. Al final de la Iniciación, si tiene éxito, puede poner por escrito sus acciones exactas como Guion para que otros lo sigan."
+    },
+    {
+     "p": "Hay muchas razones para variar el Guion: puede que no sea válido para este Iniciado, o que su bono no garantice el éxito (sobre todo si este Mistagogo tiene menos carisma que su predecesor). Los Guiones tienden a volverse largos y elaborados con el tiempo, pues lo más fácil es ampliar el original y bastante difícil simplificarlo."
+    },
+    {
+     "p": "Para variar el Guion, el Mistagogo hace una tirada de"
+    },
+    {
+     "f": "Dado de estrés + Inteligencia + Saber del (Culto Mistérico) contra Factor de Dificultad"
+    },
+    {
+     "p": "El Factor de Dificultad es 9 para ampliar el Guion añadiendo un nuevo componente, como una Búsqueda adicional. Un magus con poca Presencia o poco Saber del (Culto Mistérico) puede intentar ampliar así un Guion."
+    },
+    {
+     "p": "El Factor de Dificultad es 12 para modificar un componente, como variar el lugar, el momento o el objeto de una Búsqueda. (Al variar una Búsqueda Única hay que sustituirla por otra Búsqueda Única). No es posible cambiar la Virtud en la que Inicia el Guion, ni modificar un Guion de una Virtud Menor para que Inicie en la Virtud Mayor."
+    },
+    {
+     "p": "El Factor de Dificultad es 15 para quitar un componente del Guion, lo que reduce su bono."
+    },
+    {
+     "p": "El Mistagogo solo puede intentar uno de estos cambios en una Iniciación dada. Si el intento falla, el nuevo Guion de Iniciación no funciona (y el Mistagogo lo sabe sin intentar la Iniciación), pero el Guion original funciona con normalidad. Si tiene éxito, el Guion modificado puede usarse para generar el Total de Iniciación."
+    },
+    {
+     "p": "Si un solo cambio no basta para que el Guion funcione, hace falta otro Guion, o el Mistagogo debe estudiar más Saber del (Culto Mistérico), o experimentar."
+    },
+    {
+     "c": "Guiones experimentales"
+    },
+    {
+     "p": "Si el Mistagogo no tiene ningún Guion de Iniciación, o solo uno insuficiente, puede experimentar para descubrir un nuevo Guion. Esto entraña riesgo e incertidumbre, sin garantía de beneficio al final, pero es la única manera de emprender una nueva Iniciación en tales circunstancias."
+    },
+    {
+     "p": "Determina los componentes del rito de Iniciación (Búsquedas, Ordalía, Sacrificios) que el Mistagogo propone como método para Iniciar en esta Virtud, y suma el bono que tendría este rito. El Mistagogo determina además cuánto riesgo correrá al experimentar: un nivel de Riesgo de 0 a +3."
+    },
+    {
+     "p": "El Iniciado ejecuta los pasos del rito, incluidas todas las Búsquedas, Sacrificios y Ordalías, y después se examina el rito para determinar el éxito o el fracaso."
+    },
+    {
+     "p": "Primero el Mistagogo comprueba si el rito invocó la simpatía correcta con el fin deseado, si tenía el poder de producir un cambio y si la experimentación fue bien o mal:"
+    },
+    {
+     "f": "Tira un dado de estrés + Modificador de Riesgo en"
+    },
+    {
+     "p": "la tabla de Resultados Extraordinarios de ArM5, página 109."
+    },
+    {
+     "l": [
+      "Los resultados de efecto secundario y de beneficios o defectos menores son normalmente Rasgos de Personalidad (positivos o negativos) relacionados con los fines del culto, que afectan al Iniciado y pasan a formar parte de este Guion de Iniciación.",
+      "Los resultados de defecto mayor añaden un Defecto de Ordalía adicional (normalmente Menor), que afecta al Iniciado y pasa a formar parte de este Guion de Iniciación. Un rito defectuoso no ofrece bono de Guion por este Defecto adicional.",
+      "Un resultado de defecto fatal inflige un Defecto de Ordalía pero no proporciona la Virtud de la Iniciación.",
+      "Un beneficio mayor es un aumento o acumulación de la Virtud en la que se Inicia, si es posible (por ejemplo, Foco Mágico Menor/Mayor, o un aumento doble de una Característica), o una segunda Virtud Menor. El beneficio pasa a formar parte de este Guion de Iniciación.",
+      "Un descubrimiento suele traducirse en puntos de experiencia en Saber del (Culto Mistérico) o en la Habilidad en la que se Inicia, para el Mistagogo.",
+      "Un efecto modificado Inicia en una Virtud distinta, relacionada simpáticamente con los fines del culto. El alcance del cambio debe revisarse con el narrador a la luz de las sugerencias de la tabla de Efecto Modificado.",
+      "Un desastre indica que la Iniciación fracasa por completo e inflige un Defecto Mayor tanto al Mistagogo como al Iniciado. En segundo lugar, el Mistagogo debe comprobar la validez del rito."
+     ]
+    },
+    {
+     "f": "Tira un dado simple + Modificador de Riesgo + Inteligencia + Saber del (Culto Mistérico) contra un Factor de Dificultad de (9 + Bono propuesto)"
+    },
+    {
+     "p": "Si experimenta con otro Iniciado en vez de consigo mismo, el Factor de Dificultad sube a (15 + bono deseado). Si la tirada de validez falla, el rito también falla, sin Virtudes, aunque los Defectos de Ordalía se infligen igualmente."
+    },
+    {
+     "p": "En tercer lugar, el narrador examina el rito y concede un bono (o penalización) de simpatía según lo bien que el rito se corresponda con la Virtud final. El bono de simpatía pasa a formar parte del Guion."
+    },
+    {
+     "p": "El Mistagogo genera ahora el Total de Iniciación (sin tirada de dado):"
+    },
+    {
+     "f": "Presencia + Saber del (Culto Mistérico) + Bono del Guion revisado + Modificador de Riesgo"
+    },
+    {
+     "p": "Si iguala o supera el Nivel Objetivo de Iniciación, el rito ha funcionado, se obtienen los beneficios y se puede escribir un Guion para que otros lo sigan, incluidos los defectos, beneficios y modificaciones experimentales. (El bono experimental de Riesgo no pasa al Guion)."
+    },
+    {
+     "caja": "Ejemplo: la Iniciación de Darius, revisitada",
+     "p": [
+      "En la primera Iniciación de Darius, comentada en el ejemplo anterior, el Total de Iniciación era 22 y el Nivel Objetivo modificado, 15. El Guion de Iniciación podría haber sido menos arduo, con un bono hasta 7 puntos menor, y aun así haber tenido éxito. Si Sebastiano hubiera pensado que el sacrificio del talismán era innecesario y probablemente poco útil místicamente para dar a Darius más confianza, podría haber decidido intentar modificar el Guion suprimiendo el requisito de que Darius sacrificara su talismán. Sebastiano tiene Inteligencia +3 y Saber de la Legión de Mitra 7. Tendría, por tanto, un total de 10 más un dado de estrés para intentar superar un Factor de Dificultad de 15 y eliminar un elemento del Guion. Si lo lograra, el bono del Guion sería de +7, y podría registrarlo para usarlo en ritos futuros.",
+      "Si Darius ya hubiera tenido el Defecto Condicionado: servir a la Orden de Hermes antes de ingresar en la Legión de Mitra, Sebastiano podría haber intentado sustituirlo en el Guion de Iniciación por Propósito elevado, tirando contra un Factor de Dificultad de 12."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-cultos",
+   "n": "Crear tu culto",
+   "pags": "18-19",
+   "pdf": 18,
+   "bloques": [
+    {
+     "h": "Inventar tu propio culto"
+    },
+    {
+     "p": "Como los jugadores de Ars Magica son gente creativa e imaginativa, es inevitable que surja la idea de que los personajes creen su propio Culto Mistérico, quizá ligado a un secreto de su alianza. Puede que los magi se hayan establecido en el emplazamiento de una antigua alianza perdida y hayan descubierto unos libros viejos que revelan buena parte de las extrañas magias que allí se practicaban; o puede que hayan descubierto una tradición de hechicería rural que, tras mucho trabajo, y quizá un Avance Hermético, parezca adaptable a la teoría hermética. Ahora desean fundar su propio Culto Mistérico, basado en sus investigaciones, e Iniciar a otros en las Virtudes y Defectos apropiados."
+    },
+    {
+     "p": "Los primeros pasos consisten en que el narrador cree un nuevo Saber del (Culto Mistérico) para el nuevo culto y asigne a los personajes algo de experiencia según su trabajo. Si los nuevos exploradores de la vieja alianza en ruinas de Natura Antiqua, en los Pantanos del Tribunal de Stonehenge, han hallado secretos que parezcan apropiados, se les puede conferir la Habilidad Saber del Culto de Natura Antiqua 0."
+    },
+    {
+     "p": "Nuevas indagaciones y estaciones de estudio, leyendo mohosos libros antiguos, aprendiendo los secretos místicos y poniéndose a idear los ritos y filosofías mágicas apropiados, les darán aumentos en este nuevo Saber de una organización, y a la larga uno de los magi estará listo para experimentar y crear el primer Guion de Iniciación del culto, usando las reglas de Guiones experimentales y autoiniciación de más arriba. En pocas décadas, la Orden de Hermes tendrá un nuevo Culto Mistérico."
+    },
+    {
+     "p": "Crear un nuevo Culto Mistérico debe ser arduo, intrigante y la base de muchas sesiones de juego emocionante, y no en último lugar cuando unos Quaesitores curiosos se enteren de los extraños manejos de la alianza. El narrador puede basar muchas historias en las aventuras de los magi mientras experimentan, investigan y aprenden Virtudes Mistéricas, tanto de las curiosas magias comunes como de las Virtudes Mistéricas establecidas, o cualquier Virtud existente que se considere apropiada para esta nueva senda mística."
+    },
+    {
+     "caja": "Experimentar para descubrir el Guion de una nueva Virtud Menor",
+     "p": [
+      "Lucius de Flambeau ha creado un nuevo culto, la Séptima Ola, un grupo dedicado a redescubrir las magias perdidas de una alianza en ruinas donde reside. La primera Iniciación del nuevo culto está pensada para enseñar la Virtud Afinidad con Arte (Aquam). Lucius actúa como Mistagogo y desea, pero no tiene, la Virtud en cuestión, así que su Nivel Objetivo es 18. Al carecer de Guion de Iniciación, se pone a idear uno nuevo que pueda usarse en futuros rituales de su culto.",
+      "Lucius ha estudiado un libro antiguo sobre las magias que practicaban sus predecesores, y además ha practicado por su cuenta, ideando nuevos cánticos y ritos que ha repetido con su círculo de aspirantes a Iniciados, y ha alcanzado Saber de la Séptima Ola 9. Es carismático para ser un magus, con Presencia +2 e Inteligencia +3.",
+      "Lleva a cabo lo que espera que sea una Búsqueda (descubrir una varita mágica perdida en unas ruinas antiguas custodiadas por fantasmas y presentarla al culto) y viaja al fondo del río más profundo de los Pantanos para comulgar con los espíritus en el equinoccio de primavera (un día que espera que sea propicio, pues la marea alta remontará el río y creará un curioso fenómeno natural llamado macareo). Esto le dará un bono de Guion de +6 si funciona.",
+      "Experimenta consigo mismo, añadiendo un Modificador de Riesgo de +1, y la tirada en la tabla de Resultados Extraordinarios es 6: efecto secundario. Un 3 en la tabla de Efecto Secundario es un defecto menor: adquiere un Rasgo de Personalidad indeseable relacionado con las actividades del culto; por ejemplo, puede volverse demasiado entregado y convertirse en un fanático que protege los Pantanos de toda amenaza y que sirve y protege sin descanso a su nuevo culto.",
+      "Para comprobar la viabilidad del rito propuesto, el jugador de Lucius tira un dado simple y saca un 9, + Modificador de Riesgo 1 + Inteligencia +3 + Saber 9, para un total de 22 contra un Factor de Dificultad de 9 + 6 =15, así que es válido.",
+      "El narrador dictamina que el Rasgo de Personalidad pone al Iniciado más en sintonía con el culto y concede un bono de simpatía de +1, con lo que el bono final del Guion es de +7. Con Presencia +2 + Saber 9 + Guion +7 + Modificador de Riesgo +1 contra Factor de Dificultad 18, tiene éxito.",
+      "Si hubiera fracasado, habría malgastado su tiempo y esfuerzo, y en intentos futuros no podría contar ni la búsqueda ni el supuesto lugar especial.",
+      "Al tener éxito, obtiene la Virtud deseada y además pone por escrito sus acciones y rituales. El siguiente Iniciado se beneficiará de su enseñanza, con un bono de Guion de Iniciación de +7 (el Modificador de Riesgo no contará en las Iniciaciones posteriores). Como la próxima vez ya poseerá la Virtud, los propios alumnos Iniciados de Lucius tendrán un Nivel Objetivo de 15, no de 18.",
+      "Su aprendiz de Mistagoga, una vez Iniciada, desea enseñar a su propio pequeño círculo de Iniciados, pero su Saber del (Culto Mistérico) es solo 6 y su Presencia es 0. Intenta variar el Guion añadiendo al rito una segunda Búsqueda.",
+      "Su jugador tira Inteligencia +3 y Saber de la Séptima Ola 6 contra un Factor de Dificultad de 9 (para añadir un componente). Tiene éxito si evita pifiar la tirada. El rito de Iniciación modificado de la aprendiz de Mistagoga exige más esfuerzo a sus Iniciados, pero funcionará bajo su tutela, y ella pone por escrito el Guion para que futuros Mistagogos se beneficien."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-aprendiz",
+   "n": "Aprendices iniciados",
+   "pags": "19-20",
+   "pdf": 19,
+   "bloques": [
+    {
+     "h": "El aprendiz Iniciado y más allá"
+    },
+    {
+     "p": "Si la compañía está de acuerdo, un aprendiz cuyo parens sea miembro de un Culto Mistérico puede ser Iniciado durante el aprendizaje y obtener una (o, muy rara vez, más) de las Virtudes Mistéricas de ese culto. Todos los miembros iniciales de las Casas Criamon, Merinita, Verditius y Bjornaer han pasado por este proceso, pero no tienen que seguir estas reglas: forma parte del proceso habitual de creación de personajes para los Iniciados de estos Misterios Exotéricos, o de Casa."
+    },
+    {
+     "p": "Para quienes deseen jugar con personajes ya iniciados en un Culto Mistérico Esotérico, la pertenencia al culto del parens se representa con el Defecto de Historia obligatorio Legado de la Cábala, que refleja que otros sospechan que el maestro (y por tanto el aprendiz) participa en actividades ocultas e indecorosas, y por eso no confían del todo en ellos."
+    },
+    {
+     "p": "Una vez superadas la Prueba y la creación de personaje, termina la adquisición de Virtudes y Defectos mediante puntos de personaje: los poderes de la mayoría de los magi crecen con el estudio y la práctica, y normalmente no adquieren más Virtudes. La Iniciación en los Misterios se produce casi siempre mediante historias e interpretación, pero (de nuevo con permiso de la compañía, o para crear un magus no jugador experimentado) un magus al que se hace avanzar varios años más allá del aprendizaje puede usar algunas de esas estaciones para Iniciaciones. Como esto descarta historias interesantes, no se aconseja para los personajes jugadores."
+    },
+    {
+     "p": "La Iniciación con Guion está concebida como un proceso fijo, muy parecido a otras actividades de experiencia (aunque más complejo que otras), de modo que pueda aplicarse como experiencia de trasfondo si es necesario."
+    },
+    {
+     "p": "En las reglas de «La mecánica de la Iniciación» se dan más detalles, pero a continuación va un resumen."
+    },
+    {
+     "p": "Un Guion de Iniciación indica cuántas Búsquedas se requieren y qué Ordalía (Defecto)"
+    },
+    {
+     "p": "se impone. Todo el proceso lleva una estación completa por cada Búsqueda y otra por la propia Iniciación. Además, la Iniciación puede exigir el sacrificio de objetos valiosos para un magus —libros, vis o incluso un objeto imbuido o algo parecido—, y debes asignar estaciones de experiencia de trasfondo a fabricar ese objeto para sacrificarlo (el tiempo empleado es parte importante del coste). Puede que quieras contabilizar también el gasto de vis. Como ocurre con las estaciones de trasfondo asignadas al trabajo de laboratorio (ArM5, página 32), cada estación de Iniciación o de Búsqueda supone que el personaje pierde 10 puntos de experiencia de los 30 anuales; si es posible, sale más a cuenta agrupar las estaciones de Iniciación en años enteros de trasfondo."
+    },
+    {
+     "p": "Si no se dispone de un Guion de Iniciación detallado, puedes crear un Guion esbozado usando las reglas de Ritos de Iniciación de más arriba. Anota la Presencia y el Saber del (Culto Mistérico) del parens y añade suficientes componentes para que el bono del Guion permita al parens alcanzar el Nivel Objetivo de Iniciación. Suele ser apropiado que la primera Iniciación de un postulante incluya una Ordalía, pues además da un bono a las Iniciaciones posteriores."
+    },
+    {
+     "p": "La experimentación para descubrir nuevas sendas Mistéricas no es en realidad materia de las reglas de experiencia de trasfondo, y los personajes jugadores deben pasar por un proceso interpretado completo para lograrlo. Si estás diseñando un fundador de culto como personaje no jugador, conviene que comentes el proceso y estimes el número de intentos fallidos, pero da por hecho el éxito final; ¡de lo contrario no serían los fundadores de la senda que estás creando!"
+    },
+    {
+     "caja": "Legado de la Cábala: Defecto de Historia Hermético Menor",
+     "p": [
+      "Este Defecto se aplica a los magi que empiezan el juego como Iniciados de un Culto Mistérico; no se exige a quienes busquen la Iniciación más tarde mediante acciones en las historias, ni es necesario para pertenecer a una de las cuatro Casas Mistéricas. Permite diseñar un personaje magus con Virtudes de culto como Virtudes normales, dentro de las diez Virtudes y Defectos habituales, algo que de otro modo no es posible. Estas Virtudes y Defectos se contabilizan exactamente como de costumbre: en particular, los Defectos adquiridos ahora no cuentan después como Ordalías pasadas. Ten presente que si una Virtud requiere otra Virtud o Defecto concreto, sigue siendo obligatorio durante la creación de un personaje con Legado de la Cábala.",
+      "El maestro del magus era un iniciado de una cábala Mistérica y le enseñó sus secretos. Durante el aprendizaje quedó marcado por el Misterio. Aunque renuncie a todos los atavíos ocultistas de la sociedad, la mayoría de los magi lo asocia con el Misterio, en especial los propios mystae. Cuando habla un magus con Legado de la Cábala, los magi suelen pensar que habla en nombre de toda su cábala. Cuando actúa, los mystae suelen dar por hecho que actúa como su agente.",
+      "De vez en cuando (rara vez más de una vez cada pocos años) un mystae veterano lo aborda y le ordena realizar una tarea laboriosa o emprender una extraña búsqueda en nombre de la cábala, que suele requerir una estación de actividad. Cumplir bien la tarea aumenta su posición ante los mystae y estrecha los lazos que se le atribuyen con ellos. Negarse o echar a perder la tarea le granjea su ira.",
+      "Este Defecto se parece a una versión Menor del Defecto de Historia Mayor Favores."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-narrador",
+   "n": "El narrador y los Misterios",
+   "pags": "21-23",
+   "pdf": 21,
+   "bloques": [
+    {
+     "h": "Los narradores y los Misterios"
+    },
+    {
+     "p": "¿Qué deberes conlleva pertenecer a un Culto Mistérico? ¿Qué historias inspiran? Este capítulo está escrito pensando sobre todo en los narradores, pero los jugadores pueden hojearlo y encontrar en él mucho de interés."
+    },
+    {
+     "h": "Las responsabilidades de pertenecer a un culto"
+    },
+    {
+     "p": "Al ingresar en el culto y pasar por la Iniciación, el magus asume de inmediato ciertas obligaciones y deberes. Cada culto difiere en sus ideales, fines y ambiciones a largo plazo: mientras que los Hijos de Hermes exigen ante todo el pago de cuotas en vis y la Iniciación de más miembros en el Culto Mistérico, el templo neomercuriano puede exigir un arduo viaje a las arenas de Egipto y participar en la búsqueda de un santuario perdido, o varias estaciones de trabajo cartografiando las energías mágicas de un círculo de piedras en Loch Leglean. Sea cual sea el Culto Mistérico, se espera que el magus participe en el avance de los fines del culto dedicándole tiempo y esfuerzo que normalmente emplearía en sus propias investigaciones. Aunque es imposible generalizar, participar en un Culto Mistérico debe generar historias: no solo las necesarias para ganarse la Iniciación, sino también otras impulsadas por los propósitos del culto y la necesidad de progresar en él."
+    },
+    {
+     "p": "Algunos cultos exigen cuotas anuales. Normalmente no se especifica en la descripción del culto y queda a discreción del narrador. Un solo peón de vis al año es una exigencia simbólica razonable, que se usa para pagar los rituales del culto y financiar el trabajo en objetos encantados que luego se emplean en beneficio de todo el culto. En sagas ricas en vis esta cantidad debe aumentarse de forma considerable. Un donativo de quizá siete o más peones de vis parece apropiado para la Iniciación en un nuevo grado. Algunos cultos casi no tienen interés en el vis; en su lugar, se les sirve de otras maneras."
+    },
+    {
+     "p": "Los narradores deben equilibrar el coste para el personaje con la ralentización de su progreso; estos costes deben ser lo bastante apreciables como para tener algún efecto, pero no tanto como para que la Iniciación deje de ser deseable, ni deben suplantar el hecho de que las nuevas Virtudes se pagan sobre todo con historias, no con riqueza mágica o mundana."
+    },
+    {
+     "p": "El tiempo es otra consideración: el compromiso con un Culto Mistérico se llevará parte del tiempo disponible de la maga, que de otro modo podría elegir pasar en el laboratorio, y además frenará su progreso en comparación con sus sodales no Iniciados. La cantidad exacta de tiempo que exige un Misterio puede variar mucho: si es necesario asistir a una fiesta o ceremonia, el viaje puede ser solo una distracción en la estación de trabajo de laboratorio, pero al menos de vez en cuando se debe pedir al magus que dedique una estación a extraer vis, escribir un libro, enseñar a un nuevo Iniciado, crear un objeto encantado o cumplir otros deberes que favorezcan la causa del culto."
+    },
+    {
+     "p": "Corresponde al narrador asegurarse de que se note el precio del compromiso, pero sin que consuma tanto tiempo que el Iniciado no obtenga ningún beneficio práctico de pertenecer al culto. Tales deberes, si se asumen libre y voluntariamente, deben acabar recompensados con el préstamo de un libro sobre el misterio del culto, o con una estación de enseñanza a cargo del Mistagogo, que permita avanzar en Saber del (Culto Mistérico). Quienes se ofrecen a dedicar tiempo a los asuntos del culto, sobre todo en el tedio del trabajo de laboratorio, se ganan respeto y reciben la oferta de Iniciación antes que quienes buscan poder y privilegios pero no ofrecen a cambio más que el mínimo imprescindible. Esto, sin embargo, no sustituye la necesidad de participar en historias."
+    },
+    {
+     "p": "En conjunto, la inmensa mayoría de la implicación del personaje en el Culto Mistérico debe consistir en participar en historias de verdad que narren sus aventuras."
+    },
+    {
+     "h": "Historias de Misterios"
+    },
+    {
+     "p": "Tales historias pueden tener muchos temas. Además de la obligación de asistir a las Iniciaciones y de participar en las pruebas de los postulantes, muchos Misterios tienen fiestas o ceremonias anuales que exigen asistencia —por ejemplo, la celebración neomercuriana de las Mercuralia—, y los narradores deben hacer que (al menos) la primera asistencia a cada uno de estos actos sea el eje de una historia, para construir así una sensación de ambiente, personas y lugar. «Muestra, no cuentes» es aquí un buen consejo; que el personaje participe en un rito, huela el incienso, sienta las extrañas magias y oiga los cánticos hace que el Misterio sea misterioso y mucho más evocador. Los Cultos Mistéricos deben resultar extraños, diferentes y distintos de las demás facetas de la vida del magus; debe haber un fuerte contraste entre la calidez y familiaridad de la alianza y la extrañeza y sobrecogimiento de participar en los ritos del Misterio."
+    },
+    {
+     "p": "Al diseñar las historias, el narrador debe pensar en cómo llevan al personaje más adentro de los secretos del Culto Mistérico y cómo reflejan el fin último de la escuela."
+    },
+    {
+     "p": "Por ejemplo, los Filósofos de Roma aspiran en último término a la divinidad, pero sus orgías hedonistas y excesos libertinos pueden impedir que eso se advierta hasta que el interesado haya pasado mucho tiempo en el culto, intentando conciliar la temeraria persecución de la sensualidad con las áridas investigaciones académicas en textos del cristianismo primitivo que ese grupo lleva a cabo. Puede contarse una historia en la que, al investigar una catacumba escondida, se hallan varios libros escritos sin duda por un filósofo gnóstico; poco después, sin embargo, aparecen inscripciones que veneran a ese mismo hombre como a un dios. En una historia posterior se encuentra a ese mismo ser en una regio mágica oculta, pero para entonces el joven Filósofo ha hallado documentos que muestran que el misterioso autor y deidad fue en otro tiempo miembro de su propia alianza, y de hecho trabajó en el mismo laboratorio que hoy usa ese Iniciado."
+    },
+    {
+     "p": "A medida que se desprende cada capa del misterio, se presentan nuevos secretos y surgen nuevas preguntas que piden respuesta. El conocimiento creciente que jugador y personaje van teniendo del culto crea de forma natural muchas ideas para historias. La compañía debe convertir el esbozo del Culto Mistérico en algo único, usándolo como guía y pensando en secretos y revelaciones que puedan descubrirse en el transcurso del juego. Cada revelación debe cambiar la forma en que se percibe el culto, ser bastante dramática y hacer que el Iniciado quiera saber más. Estas historias deben enlazar con el esbozo del culto que ofrece este libro, pero ir más allá, explorando y definiendo el papel del culto en la saga y cambiando detalles o incluso apartados enteros para que se ajusten mejor a lo que la compañía quiere hacer con él. La Iniciación en un misterio es un arco argumental menor, pero en una saga bien tramada puede volver a enlazar de formas sorprendentes con los temas y motivos del arco principal."
+    },
+    {
+     "caja": "Los Cultos Mistéricos en la ambientación de Ars Magica",
+     "p": [
+      "Aunque la existencia de los Cultos Mistéricos es parte oficial de la ambientación de Ars Magica, las escuelas descritas en Los Misterios, Edición Revisada existen en su mayoría como tradiciones ocultas dentro de la Orden de Hermes. Los Cultos Mistéricos que aparecen en este libro son ante todo ejemplos y, aunque se puede aludir a ellos en futuros suplementos de Ars Magica, los narradores deben sentirse libres de omitirlos, alterarlos o cambiarlos según haga falta.",
+      "Es muy improbable que en una misma saga se mencione, ni siquiera de pasada, todo el conjunto de Cultos Mistéricos. Que los demás parezcan ausentes no significa que no existan; más bien, por su propia naturaleza, los Cultos Mistéricos son reservados y se ocultan a la vista. Por eso pueden introducirse en una historia en cualquier momento, según se necesite, sin trastocar el trasfondo de la saga: la organización siempre estuvo ahí, pero solo ahora los magi han tenido noticia de su existencia.",
+      "Se anima decididamente a los narradores a cambiar los detalles de los cultos aquí descritos para adaptarlos a sus sagas. Un Culto Mistérico cuyos detalles puede leer cualquiera no es, en fin, muy misterioso. Cambiar cosas evita que los jugadores que han leído a fondo este libro pierdan el interés, y permite que la sensación de secretos asombrosos y enigmas extraños impregne esta parte de la saga, como es debido. También da a las compañías rienda suelta para usar con gran provecho su imaginación y creatividad, y hacer de la saga una expresión de las ideas y deseos de todo el grupo."
+     ]
+    },
+    {
+     "h": "El foco en los personajes"
+    },
+    {
+     "p": "Quizá lo normal en una saga sea que las historias se centren en los miembros de la alianza trabajando juntos para lograr un fin común, resolver un conflicto o derrotar alguna amenaza. Por supuesto, algunas historias se centran en magi o compañeros concretos y los ponen en primer plano —normalmente las que giran en torno a un Defecto de Historia o de Personalidad—, pero incluso entonces la historia suele acabar con sus camaradas de la alianza uniéndose al personaje afectado y buscando juntos una solución. Como mínimo suelen estar al tanto del problema al que se enfrenta su sodalis."
+    },
+    {
+     "p": "A medida que la saga crece, surgen las lealtades de Casa, y los parentes intentan enredar a sus filii en sus propias maquinaciones. Los magi desarrollan proyectos a largo plazo: crear objetos imbuidos mayores o talismanes, o encontrar y vincular familiares —búsquedas que los alejan de los demás magi—, pero la saga se adapta, y los jugadores encuentran dentro de ella personajes que acompañan al magus errante, para que todos los miembros de la compañía sigan activos. Los personajes contraen deudas de favor: los magi que han prestado un servicio vital a un joven magus (como crear un Ritual de Longevidad mejorado) se cobran inevitablemente ese favor más adelante."
+    },
+    {
+     "p": "Introducir personajes jugadores en los Cultos Mistéricos podría parecer que desplaza el equilibrio lejos de la alianza y del juego en compañía. Ciertos personajes adquieren nuevas lealtades fuera de la alianza y están obligados por juramento a no revelar la naturaleza de ese secreto. Puede que se intente descubrirlo, incluso con desafíos formales a duelos de certamen, y aun así se negarán a divulgar sus actividades. La suspicacia puede escalar deprisa hasta la paranoia: no hay que forzarla hasta que cause un problema a la saga."
+    },
+    {
+     "p": "La implicación del personaje en un Culto Mistérico requiere algunas historias centradas en la relación entre el Iniciado y el culto, y en las aventuras que de ella surgen. Algunas de esas aventuras —la búsqueda de un templo perdido, matar un dragón o desenmascarar a un criminal hermético que quebranta claramente el Código— pueden implicar sin dificultad a todos los magi que quieran participar, mientras el personaje que emprende la Búsqueda inventa una tapadera que explique a sus sodales por qué es necesaria. Algunas historias, sin embargo, en especial las de Iniciación, exigen que el magus actúe solo, aunque incluso entonces puede haber reclutado a unos cuantos grogs y compañeros leales afiliados al culto en el nivel más básico, pues muchos cultos aprecian incluso a miembros sin el Don si saben luchar o poseen habilidades útiles."
+    },
+    {
+     "p": "Aunque lo que sabe el jugador no es lo que sabe el personaje, algunas compañías optarán por ocultar a los jugadores de los no Iniciados todo conocimiento de los secretos del Culto Mistérico."
+    },
+    {
+     "caja": "Cómo tratar las historias de Misterios",
+     "p": [
+      "Que los otros jugadores interpreten a compañeros y grogs relacionados con el culto. Si puedes implicar a estos otros personajes en un Culto Mistérico, tendrás ocasión de vivir una aventura en la que todos tengan un papel. Es muy normal jugar aventuras con un solo magus, aunque los jugadores deben cuidar de separar lo que sabe el jugador de lo que sabe el personaje.",
+      "Juego en compañía; narradores de relevo. Un",
+      "Culto Mistérico es una buena ocasión para que otro jugador haga un poco de narrador. Se pueden repartir las responsabilidades e incluso el tiempo de juego, con un grupo que lleve una aventura del Culto Mistérico y otro que lleve una aventura distinta o realice actividades de laboratorio.",
+      "Personajes no jugadores en manos de jugadores. Como en el Tribunal, puedes crear poderosos personajes de historia que formen parte del Culto Mistérico y animar a los jugadores que han quedado al margen a interpretarlos. Aumenta la tensión de un rito iniciático que el Iniciado se encuentre de pronto ante cuatro personajes completamente nuevos con máscaras negras que juzgan sus actos, y es más fácil (y más divertido) repartir cuatro PNJ entre cuatro jugadores que dejárselo todo al narrador.",
+      "Búsquedas anticipadas. Cuando los personajes vayan de aventuras, que piensen en qué querría su culto que hicieran. Quizá puedan aplicar retrospectivamente su experiencia de aventuras a las Búsquedas de Iniciación si hacen cosas significativas para el culto, y luego buscar la Iniciación y el favor dentro de las historias normales en las que participan. Evangelizar. Como los cultos quieren miembros, haz que Iniciar a otros en el culto sea un objetivo importante; quizá incluso se pueda realizar una Búsqueda iniciática en común. Si el personaje consigue que se unan algunos o todos los demás personajes, puedes celebrar los ritos iniciáticos como actividad de grupo, y desaparecen todos los problemas; la alianza puede volverse más cohesionada que nunca. Esto funciona especialmente bien cuando los miembros de la alianza fundan su propio culto.",
+      "Instrucciones. Los cultos que están muy encima de sus miembros pueden dar a los personajes instrucciones que seguir durante las aventuras, en lugar de una Búsqueda Mistérica en solitario. Esto da al Iniciado un objetivo particular que el resto del grupo quizá no conozca. Eso sí, nunca debe incluir matar a otro personaje jugador: una traición así rara vez depara buenas experiencias de juego.",
+      "Ponerse al día después. Puedes decir al jugador del personaje Iniciado que el magus se fue de aventura por su culto, pero dejarla aparte para jugarla en otro momento, cuando haya menos jugadores presentes. El jugador obtiene las Virtudes, pero no tiene memoria del suceso hasta que vuelva atrás y lo juegue.",
+      "Por escrito (blue-booking). Las historias Mistéricas se resuelven mediante correos electrónicos, chat por Internet, llamadas, cartas o relatos entre el narrador y el jugador. Nunca ocupan una sesión, pero los sucesos ocurren, las historias se desarrollan y la trama avanza por un medio de interpretación no tradicional. El jugador lleva un cuaderno en el que anota las historias de su personaje fuera de escena, y no tiene por qué ser azul.",
+      "Hacerlo en secreto. Como se supone que los demás personajes no saben que el personaje está en un culto, ni qué pasa en sus ritos, queda para jugar en privado esas partes con el jugador del miembro del culto y finge que el personaje está haciendo otra cosa en la partida. Aunque es posiblemente la solución más elegante, depende del tiempo que tengas antes de la siguiente sesión, y puede dar problemas si una historia se alarga y deja a los demás personajes jugando con grogs que afrontan amenazas mundanas mientras esperan a que vuelva el personaje mistérico para que la partida en conjunto avance al mismo ritmo narrativo.",
+      "Abstraerlo. Como es una actividad de estación, puedes resolver la Iniciación en el culto igual que otros tipos de estudio. Todos anuncian qué van a hacer esa estación, y luego atiendes a cada personaje por turno, haces las tiradas necesarias y sigues adelante. Así hay menos sabor, pero se cumple el cometido, aunque desbarata el propósito de los Cultos Mistéricos como motor de historias."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-progreso",
+   "n": "Progreso y antagonistas",
+   "pags": "23-24",
+   "pdf": 23,
+   "bloques": [
+    {
+     "h": "El progreso en un Culto Mistérico"
+    },
+    {
+     "p": "La necesidad de repartir la atención entre los jugadores, y de asegurar que cada personaje protagonice un número igual de historias, es el principal criterio para determinar con qué rapidez deben progresar los magi en un Culto Mistérico. En una saga rápida, donde pasan años entre historias, los magi deben tardar muchísimo en alcanzar un grado alto en el Culto Mistérico, y para cuando lo logren deben estar preparados para el formidable poder que se puede conseguir. En una saga lenta puede que nunca llegue a ser posible adentrarse mucho en un misterio, pero la cifra de tres años por Iniciación ofrece una regla aproximada razonable, mientras que en una saga intermedia podrían pasar siete años entre grados de Iniciación. En última instancia, sin embargo, el progreso se mide en historias, no en años, y el número de historias necesario para lograr cada Iniciación lo fijan el narrador y el diseño del Guion de Iniciación."
+    },
+    {
+     "p": "El número de personajes en la partida también limita el progreso; una partida con solo dos jugadores verá avances más rápidos que una con seis. Como siempre, la compañía debe marcar el ritmo a su gusto. Muchas de las Virtudes Mistéricas requieren, sin embargo, una amplia dedicación al trabajo de laboratorio y niveles considerables en las Artes y en Teoría Mágica, u otras Habilidades, lo que también puede resultar decisivo para fijar el ritmo de las Iniciaciones."
+    },
+    {
+     "caja": "Conocimiento misterioso",
+     "p": [
+      "Un viejo y sabio magus conocido de los magi les confía un secreto. Una maga llamada Flora, llevada ante el Tribunal por un delito grave, casi con toda seguridad será declarada culpable y Proscrita mañana, tan sólidas son las pruebas contra ella. Sin embargo, mediante el arte secreto de la Adivinación, que se le enseñó de un modo que no puede revelar como parte de su Iniciación en un antiguo Misterio, ha averiguado que ella es inocente fuera de toda duda. Como no puede confesar su afiliación al culto que le enseñó, y sus poderes fuera de lo común no se admitirán como prueba, nada puede hacer. No obstante, la adivinación le ha proporcionado unas pistas aparentemente contradictorias sobre el verdadero culpable, que al parecer ha falsificado el sigil de lanzamiento de Flora y empleado hechizos de alto nivel para bloquear las magias de Intellego de los Quaesitores.",
+      "¿Podrán los magi de los jugadores hallar pruebas suficientes antes del alba para impedir un error judicial y sacar a la luz al verdadero delincuente?"
+     ]
+    },
+    {
+     "h": "El conocimiento de los jugadores"
+    },
+    {
+     "p": "La siguiente cuestión a la que se enfrenta la compañía es si permitir a todos el acceso a Los Misterios o dejar sus secretos solo a quienes estén dentro de un Culto Mistérico concreto. Ambos enfoques tienen sus ventajas."
+    },
+    {
+     "p": "Con el primero, los jugadores pueden y deben hacerse con un ejemplar, para tomar decisiones de diseño informadas al crear sus personajes, y los grandes misterios pueden servir como metas a largo plazo. Quizá a un jugador le encanten los eruditos hedonistas que forman los Filósofos de Roma y quiera aspirar a la apoteosis en el Salón de los Héroes. Otro se entusiasma con la idea de interpretar a un arqueólogo mágico que descubre secretos perdidos y elige ser miembro de los neomercurianos. De este modo toda la compañía participa en decidir qué misterios intervienen en la saga, y también puede decidir cuáles de los Cultos Mistéricos, si alguno, se vuelven enemigos de la alianza, y adquirir un Gancho apropiado al crear la alianza."
+    },
+    {
+     "p": "Esta es la opción por defecto; es difícil restringir el acceso de los jugadores a los libros, aunque algunos accederán de buen grado a no leer ciertas partes si eso pudiera estropearles el disfrute del juego. Todos deberían tener acceso como mínimo al capítulo 4: Curiosas magias comunes, que presenta nuevas Virtudes y Defectos que, aunque tienen sus raíces en los Cultos Mistéricos, hoy son bastante comunes en la Orden de Hermes. En una partida en compañía, o si te gusta dejar que los jugadores saquen el mejor partido a sus personajes mediante un diseño informado, permitir el acceso a este libro es probablemente lo mejor; pero tendrás que hacer pequeños cambios en los esbozos de los Cultos Mistéricos para asegurarte de que sigan siendo misteriosos."
+    },
+    {
+     "p": "Con la segunda opción, el narrador limita el conocimiento a quienes están implicados en un Misterio concreto, permitiendo quizá que solo se revele una pequeña parte del Misterio cada vez y que el fin último del culto quede oculto a los miembros de grado bajo. De hecho, a tales miembros incluso se les pueden suministrar mitos falsos e información inexacta, y la verdad solo se desvela poco a poco. Si jugáis con un único narrador y solo él suele comprar libros de Ars Magica, esta puede ser una opción divertida, pero puede usarse aunque todos en la compañía hayan leído este libro: basta con declarar vedados los capítulos 5 a 14 y hacer cambios para chasquear a los jugadores que sucumban a la tentación de curiosear."
+    },
+    {
+     "h": "Los Cultos Mistéricos como antagonistas"
+    },
+    {
+     "p": "Quienes llevan relativamente poco tiempo jugando a Ars Magica quizá ya estén abrumados por la abundancia de opciones de que disponen sus personajes, y puede que no estén listos para embarcarse en el proceso de Iniciación en los Misterios Esotéricos. La mayoría de los cultos prefiere reclutar entre magi relativamente maduros, quizá de diez a 30 años después de la Prueba, y algunos, como la Legión de Mitra, exigen una hoja de servicios ejemplar a la Orden, o alguna demostración equivalente de valía, antes de considerar a un personaje como posible postulante. (Hay, no obstante, otras sociedades, como los Hijos de Hermes y los Volshebnii Mechtateli, que prefieren reclutar entre los magi más jóvenes de la Orden). Suele ser prudente dar tiempo al jugador para que se familiarice con las reglas, la ambientación y el trasfondo de la Orden de Hermes antes de animarlo a diseñar personajes que busquen la Iniciación en los Cultos Mistéricos, donde las reglas y opciones se vuelven aún más complejas."
+    },
+    {
+     "p": "Las compañías que aún no estén listas para embarcarse en la Iniciación en los Misterios deberían considerar, sin embargo, otra opción: los Cultos Mistéricos como antagonistas. Son villanos magníficos, y desenmascarar la amenaza de un Culto Mistérico con designios hostiles a la Orden en su conjunto, y a la alianza de los personajes jugadores en particular, puede dar un memorable arco de saga a largo plazo. Los sectarios son reservados, tienen bases ocultas que descubrir y saquear, planes que desbaratar y misteriosos poderes que hay que conocer y contrarrestar."
+    }
+   ]
+  }
+ ]
+}

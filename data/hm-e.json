@@ -1,0 +1,889 @@
+{
+ "fuente": "«Magia Limítrofe, edición revisada» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "e-caminantes",
+   "n": "Caminantes nocturnos",
+   "pags": "116-119",
+   "pdf": 116,
+   "bloques": [
+    {
+     "h": "Caminantes nocturnos"
+    },
+    {
+     "p": "En muchas partes de Europa hay hechiceros rurales sin el Don con la habilidad de permitir que sus espíritus vaguen mientras sus cuerpos están inconscientes o en un estado mental alterado. Estos espíritus pueden volverse materiales estando lejos de sus cuerpos mortales, a veces en forma de animales. Estos hechiceros forman milicias y usan sus poderes para librar batallas de fertilidad, proteger a sus comunidades del mal y guiar a los muertos. En los casos de los menos escrupulosos, también chantajean a sus vecinos y roban sus objetos de valor. Las tradiciones de Caminantes nocturnos de la Europa Mítica tienen diversos nombres, y diferentes poderes y deberes, en cada cultura. Este capítulo examina las habilidades, deberes y enemigos de varias variedades de Magia limítrofe que comparten este poder."
+    },
+    {
+     "p": "Los miembros de la Orden de Hermes familiarizados con este tipo de Magia limítrofe llaman ekstasis al poder de viajar en forma de espíritu, que significa \"extraviarse\". Llaman phantasticum al espíritu extraviado y Caminantes nocturnos a la gente que puede extraviar sus espíritus. Este nombre da la impresión de que toda Magia limítrofe de éxtasis utiliza su poder sólo de noche, lo cual no es cierto. Pero se adapta a la tradición benandanti de los Caminantes nocturnos, a quienes los miembros de la Orden de ascendencia romana se encontraron antes de encontrarse con otros grupos con las mismas capacidades. También sugiere que estos grupos forman una única tradición mágica, lo cual es falso: estos grupos simplemente tienen poderes similares."
+    },
+    {
+     "p": "La Orden no ha encontrado ningún grupo de Caminantes nocturnos cuyos miembros sean lo suficientemente poderosos para ser adoptados en la Casa Ex Miscellanea. Los Caminantes nocturnos a menudo sirven como aliados, enemigos o sirvientes de los magos, pero los miembros de la Orden de Hermes no los consideran sus iguales."
+    },
+    {
+     "h": "Personajes"
+    },
+    {
+     "p": "Los Caminantes nocturnos están diseñados como compañeros convencionales, no como los más poderosos miembros de las otras tradiciones descritas en este libro. Algunas tradiciones de Caminantes nocturnos tienen miembros que se ganan la vida como hechiceros viajeros, pero la mayoría de los Caminantes nocturnos tienen una profesión mundana y realizan sus tareas sólo en momentos excepcionales."
+    },
+    {
+     "h": "Nuevas Virtudes"
+    },
+    {
+     "p": "Los Caminantes nocturnos más poderosos tienen la Virtud mayor Caminante nocturno, que otorga una serie de poderes. Los jugadores que seleccionan la Virtud Caminante nocturno deben adaptar su personaje eligiendo una de las tradiciones regionales descritas en este capítulo - benandanta, Sabueso de Dios, Kresnik, Kudlaki o Taltós - o creando un grupo similar que esté activo en el área alrededor de la alianza. La membresía de cada tradición regional es una Virtud Gratuita."
+    },
+    {
+     "c": "Caminante nocturno"
+    },
+    {
+     "p": "Mayor, Sobrenatural Un personaje con esta virtud es capaz de extraviarse, es decir, puede alejar su espíritu de su cuerpo y hacer que tome forma material en un lugar lejano. Este espíritu separado, en forma sólida o inmaterial, se llama phantasticum. La capacidad de generar un phantasticum permite al personaje aceptar responsabilidades y realizar actos que se describen con más detalle en las siguientes secciones."
+    },
+    {
+     "p": "Esta Virtud incluye todos los poderes siguientes:"
+    },
+    {
+     "l": [
+      "El personaje puede extraviarse mientras está inconsciente, y llevar a otros a extraviarse.",
+      "El personaje conoce un método para forzar la inconsciencia.",
+      "El personaje puede usar la Habilidad de Clarividencia en forma phantastica, y obtiene una puntuación de 1 en esa Habilidad. No puede usarla mientras esté en su cuerpo, a menos que tenga la Virtud de Clarividencia. Si lo hace, tiene una puntuación en Clarividencia que utiliza en ambas situaciones.",
+      "El personaje crea involuntariamente los accesorios habituales de su tradición en forma phantastica. Si estos accesorios incluyen armas tradicionales, estas armas dañan a los enemigos a pesar de su aparente fragilidad.",
+      "El personaje puede hacer su forma espiritual tangible o intangible usando una tirada de Vitalidad + Concentración.",
+      "El personaje puede dañar a los espíritus en forma intangible, como si ambos fueran tangibles.",
+      "La presencia del personaje en forma phantastica causa somnolencia.",
+      "Si la tradición del personaje utiliza formas animales o elementales para viajar, para procesiones o para batallas de fertilidad, el personaje puede hacerlo. Mientras que esté en forma inhumana, el personaje tiene las estadísticas de combate y los sentidos de una criatura de la especie apropiada, pero conserva su Inteligencia e identidad.",
+      "El personaje puede hablar con los que duermen, haciendo que tengan sueños, y puede conversar con personas que estén despiertas, aunque esto es arduo. La Virtud también incluye los siguientes deberes y limitaciones:",
+      "El cuerpo del personaje parece muerto y es terriblemente vulnerable mientras que el phantasticum está ausente.",
+      "El personaje tiene el Defecto Aire Mágico en forma phantastica",
+      "El personaje debe presentarse en cada batalla o procesión, como se describe a continuación, si éstas son parte de la tradición regional del personaje, y lo hace incluso de manera involuntaria.",
+      "Las heridas que el personaje sufre en forma phantastica se reflejan proporcionalmente en la forma de vigilia.",
+      "El personaje no debe describir las batallas o procesiones, en ningún detalle, a los extraños.",
+      "Esta virtud no proporciona Resistencia mágica ni Poder.",
+      "Los personajes en forma phantastica intangible pueden ser dañados por hechizos que afectan a fantasmas o espíritus, y pueden ser vistos con Clarividencia (Factor de Dificultad 9).",
+      "Los personajes en forma phantastica tangible pueden ser dañados por cualquier cosa que pueda dañar las versiones mundanas de su forma."
+     ]
+    },
+    {
+     "c": "Phantasticum versátil"
+    },
+    {
+     "p": "Menor, Sobrenatural Phantasticum versátil es una virtud adquirida por tradiciones cuyos miembros pueden luchar en forma animal o elemental cuando no están en una batalla de fertilidad. Un personaje puede tener un Phantasticum versátil porque todos los miembros de la tradición regional del personaje tienen uno, o porque el personaje tiene poderes superiores a los habituales de la tradición regional. Las tradiciones que requieren esta Virtud de sus miembros se describen a continuación."
+    },
+    {
+     "h": "Virtudes menores relacionadas con tradiciones que se extravían"
+    },
+    {
+     "p": "Algunas tradiciones de los Caminantes nocturnos están asociadas a Magias limítrofes más débiles, que se dan cuando la gente desarrolla versiones incompletas del poder extraviarse. Estas variantes más débiles no tienen la Virtud Caminante nocturno, y pueden ser adquiridas por los grogs."
+    },
+    {
+     "c": "Medio Taltós"
+    },
+    {
+     "p": "Menor, Sobrenatural Un medio Taltós es un Taltós potencial -una variante regional de Caminante nocturno que se describe más adelante- que no pudo derrotar a un Taltós mayor en su batalla iniciática. En el folclore los medio Taltós tienen una variedad de poderes, pero esta Virtud sólo otorga una forma limitada de Clarividencia y la habilidad de afectar entidades espirituales con un rango limitado de objetos físicos. Los personajes de los jugadores medio Taltós se pueden diferenciar seleccionando otras Virtudes Sobrenaturales."
+    },
+    {
+     "p": "La Clarividencia llega sólo con dificultad a los medio Taltós. Deben realizar un ritual simple, que varía según los Taltós y toma un minuto, antes de que puedan usar la Virtud durante un minuto o hasta la conclusión de una batalla, lo que sea más largo. Usar este ritual repetidamente es muy agotador. Cada uso requiere una tirada de Atletismo + Vitalidad contra un Factor de Dificultad de 6, o el medio Taltós perderá un nivel de fatiga."
+    },
+    {
+     "p": "Los medio Taltós pueden afectar a los espíritus con sus armamentos personales. Por lo general, se trata de una espada o un látigo, con un arma más pequeña para emergencias. Estas son armas físicas de naturaleza espiritual. Si un medio Taltós pierde un arma, le lleva un mes de trabajo ocasional crear la Conexión Arcana a una nueva arma necesaria para que sea usada para dañar a los espíritus."
+    },
+    {
+     "c": "Hamr"
+    },
+    {
+     "p": "Menor, Sobrenatural Hamr es un término nórdico para lo que los eruditos herméticos llamarían un phantasticum corpóreo. Los guerreros con hamr tienen la habilidad de entrar en trance a la vista del campo de batalla, para poder enviar su espíritu a la batalla en forma de animal. Un ejemplo es el héroe popular Boðvar Bjarki, que se escondía antes de las batallas pero que no era considerado un cobarde por sus compañeros porque un gran oso blanco aparecería en su lugar, y sufría las heridas del oso después de la batalla."
+    },
+    {
+     "p": "Si el cuerpo del guerrero es encontrado mientras está en trance, está en un estado muy vulnerable. Su cuerpo no despertará hasta que el hamr regrese a él. Si se mata el cuerpo, el hamr se convierte en un fantasma inusual, y hay varios resultados posibles. El hamr puede desaparecer a medida que el personaje muere. O el hamr puede permanecer en el campo de batalla hasta que la batalla haya terminado, cumpliendo el último deseo del fantasma. La mayoría de los hamr son capaces de permanecer en el mundo sólo hasta que la carne de su cuerpo en descomposición cae de los huesos. Pero ocasionalmente el hamr permanece en la Tierra indefinidamente, buscando con determinación a los que mataron al hechicero."
+    },
+    {
+     "p": "Tales nemesis son generalmente inadecuados como personajes de jugador. Sólo su fijación en la venganza les permite permanecer en el mundo, lo que les hace incapaces de ayudar a otros personajes en historias no relacionadas con su venganza. Los Hamr son también notablemente animalistas en su pensamiento, y por lo tanto raramente son capaces de encontrar formas plausibles de trabajar paciente y metódicamente hacia la caída de su enemigo, como los fantasmas antropomórficos a veces pueden hacerlo."
+    },
+    {
+     "p": "El personaje requiere un apoyo que lo coloca en un estado mental disociado. Es la piel de un animal en algunos grupos. En otros es una droga, siendo el alcohol particularmente popular en algunas tradiciones. Estos personajes tardan (10 - Concentración minutos) en entrar en estado de trance y expresar el hamr -mucho más lento que los cambiapieles convencionales- pero no necesitan una estación para reemplazar su accesorio en caso de que éste se pierda o sea robado. Muchos reducen este tiempo llegando a batallas tan severamente ebrios que están al borde de la inconsciencia, lo que acorta el tiempo necesario a tres asaltos (beber, tumbarse, liberar el hamr). Mientras están en estado de trance, no se ven afectados por la embriaguez y el estado de trance no cesa ya que el cuerpo neutraliza la droga."
+    },
+    {
+     "p": "El Hamr puede ser usado para otros propósitos que no sean la batalla. Por ejemplo, el Hamr de pájaro es un excelente explorador. La Virtud Hamr no concede ningún otro poder mágico habitual para la magia de éxtasis."
+    },
+    {
+     "c": "Sonámbulo"
+    },
+    {
+     "p": "Menor, Sobrenatural Los magos herméticos propensos a la especulación sobre estas cosas, particularmente en las casas de Bjornaer y Tremere, han notado que hay una clase de hechiceros limítrofes que caminan dormidos dentro de su hamr, en lugar de entrar en un trance escondido lejos del campo de batalla. El hamr es más grande que un humano, y puede parecer un híbrido de formas humanas y animales. El hechicero está envuelto en el phantasticum, la forma más duradera y combativa. En la batalla, una herida grave puede cortar el hamr tan profundamente que la piel del ser humano es visible a través de la laceración. Los sonámbulos no pueden extraviarse, en el sentido de que su phantasticum pierde el contacto físico con el cuerpo, por lo que carecen prácticamente de todos los poderes de los Caminantes nocturnos."
+    },
+    {
+     "p": "Los sonámbulos, como los hechiceros con un hamr, requieren accesorios y es probable que lleguen a situaciones tensas casi fuera de sus mentes. A menudo ocurre que aquellos que caminan dormidos en su hamr actúan con la ferocidad de su forma animal, y no reconocen a los amigos y familiares que les son queridos en el estado de vigilia."
+    },
+    {
+     "caja": "Nacido con Caput galeatum",
+     "p": [
+      "En la mayoría de las tradiciones, los Caminantes nocturnos potenciales nacen con un Caput galeatum. Es decir, la mayoría de los Caminantes nocturnos nacen con una capucha de membrana amniótica. Esta debe ser conservada, y es entregada al Caminante nocturno por sus padres. En algunas tradiciones, un Caminante nocturno que pierde su Caput galeatum pierde sus poderes hasta que lo recupera. Esta debilidad puede ser tomada como un Defecto de Historia Mayor. En aquellas zonas donde los Caminantes nocturnos son comunes, cuando los padres le dan a su hijo un Caput galeatum, usualmente también le dicen lo poco que saben sobre las batallas nocturnas. El conocimiento de los Caminantes nocturnos es un Conocimiento de (Organización), pero los personajes que no han participado en batallas de fertilidad rara vez tienen una puntuación superior a 1.",
+      "Tener un Caput galeatum, por nacimiento o compra, otorga cualquiera de las siguientes propiedades, cada una comprada como una Virtud. Las Virtudes a base de Caput galeatum se encuentran frecuentemente entre los Caminantes nocturnos, pero no son requeridas para ser miembro de ninguna tradición de Caminante nocturno.",
+      "Inmunidad a Ahogamiento (Mayor, ArM5, página 80). El personaje es inmune al ahogamiento, pero esto no le permite respirar bajo el agua. Él simplemente flota Inconsciente a la orilla más cercana cuando de otra manera se ahogaría.",
+      "Suerte (Menor, ArM5, página 87)",
+      "Confianza en sí mismo (Menor, ArM5, página 77)",
+      "Voluntad de hierro (Menor, ArM5, página 88)",
+      "El hecho de nacer con un Caput galeatum, independientemente de si ha sido conservado, a menudo otorga una de las siguientes Virtudes:",
+      "Zahorí (Menor, ArM5, página 88)",
+      "Clarividencia (Menor, ArM5, página 75)",
+      "Percepción meteorológica (Menor), El personaje tiene una comprensión intuitiva del tiempo, idéntica en efecto al hechizo La Sabiduría del pescador (ArM5, página 195). El personaje sólo necesita concentrarse para usar esta habilidad: no requiere una tirada."
+     ]
+    },
+    {
+     "h": "Virtudes que los Caminantes nocturnos suelen poseer"
+    },
+    {
+     "p": "Las siguientes Virtudes no son requeridas para los Caminantes nocturnos, pero los Caminantes nocturnos individuales a menudo las tienen."
+    },
+    {
+     "c": "Fantasma"
+    },
+    {
+     "p": "Los caminantes nocturnos, cuyos cuerpos mueren mientras su phantasticum está ausente, se ven obligados a vagar por el mundo como fantasmas hasta la hora de su muerte. En al menos una tradición de Caminante nocturno, cada miembro se convierte en uno de los muertos inquietos a menos que se tomen medidas preventivas con sus cadáveres. Estos espíritus se vuelven muy similares a los muertos que combaten los Caminantes nocturnos, y retienen muchas de sus habilidades en vida, incluyendo la habilidad de tomar forma corpórea. Más material sobre personajes de jugadores fantasmagóricos se incluye en Reinos del poder mágico."
+    },
+    {
+     "c": "Toque curativo mayor"
+    },
+    {
+     "p": "Muchos Caminantes nocturnos son sanadores. Algunos tienen poderes sobrenaturales, como el Toque curativo mayor, que les permite mitigar los efectos de ataques infernales. Otros son herboristas o cirujanos hábiles."
+    },
+    {
+     "c": "Sentir el bien y el mal"
+    },
+    {
+     "p": "Los caminantes nocturnos usan esta Habilidad para detectar a sus enemigos cuando están despiertos. En el norte de Italia, también utilizan esta habilidad para romper maldiciones. Las brujas infernales indígenas de esa zona, y de muchas otras, crean maldiciones que requieren pequeños amuletos que han de permanecer cerca de sus víctimas para que el efecto continúe. Mientras patrullan sus aldeas, los Caminantes nocturnos pueden notar estas anclas de maldición y detectar su ubicación. Al día siguiente, cuando despiertan, los Caminantes nocturnos quitan estos amuletos."
+    },
+    {
+     "p": "Algunos caminantes nocturnos rompen maldiciones usando poderes ctónicos, como se describe en el suplemento Realms of Power: The Infernal."
+    },
+    {
+     "h": "Defectos que los Caminantes nocturnos suelen poseer"
+    },
+    {
+     "p": "Los siguientes Defectos son comunes entre los Caminantes nocturnos, pero no son requeridos por ninguna tradición: Compulsión, Secreto oscuro, Protegido, Pasado diabolista (es posible que los Caminantes nocturnos cambien de bando en la mayoría de las tradiciones, pero es difícil.), Condicionado (batallas nocturnas), Enemigos (bruja infernal local), Propósito elevado (lucha contra el mal), Nocturno, Juramento de fidelidad (para el patrón sobrenatural del grupo), Plagado por Entidades sobrenaturales (demonios que buscan venganza por haber sido golpeados, o los muertos que buscan descanso), Molestias sobrenaturales (como antes)."
+    }
+   ]
+  },
+  {
+   "id": "e-poderes",
+   "n": "Poderes en detalle",
+   "pags": "119-122",
+   "pdf": 119,
+   "bloques": [
+    {
+     "h": "Poderes en detalle"
+    },
+    {
+     "p": "El poder mágico que define a estas tradiciones limítrofes, llamadas éxtasis o \"extraviarse\", permite que un mago envíe su espíritu mientras está Inconsciente. Extraviarse es más común en personas que están vagamente ligadas a la sociedad humana: los parias, los niños, los enfermos mentales, los bautizados incorrectamente y los tímidos. Es un poder que surge sin entrenamiento, y no tiene la habilidad correspondiente, porque los personajes no se vuelven mejores en extraviarse con el tiempo a través de la práctica."
+    },
+    {
+     "h": "Éxtasis"
+    },
+    {
+     "p": "La gama de acciones que los personajes pueden realizar mientras sus espíritus están extraviados varía entre las tradiciones que se han desarrollado en diferentes lugares. La siguiente sección incluye las habilidades que se encuentran en todos los grupos que tienen la Virtud Caminante nocturno."
+    },
+    {
+     "c": "Preparación para Extraviarse"
+    },
+    {
+     "p": "Un personaje puede causar que su espíritu se extravíe cuando el personaje está Inconsciente, o en un estado mental alterado. Los personajes suelen extraviarse mientras duermen, pero las enfermedades graves también pueden permitir extraviarse. Los místicos religiosos buscan la experiencia de extraviarse a través del ascetismo, la auto-mortificación, la carencia de sueño y el ayuno, y los personajes de los jugadores pueden imitar este comportamiento. Los magos herméticos pueden lanzar versiones de Llamada de Morfeo para quedarse inconscientes ellos mismos o a otros, por ejemplo (ArM5, página 227)."
+    },
+    {
+     "p": "Los personajes también pueden quedarse inconscientes mediante el consumo de drogas. Cada tradición utiliza preparaciones ligeramente diferentes. Muchos Caminantes nocturnos usan un ungüento que es preocupantemente similar al que los demonios proporcionan a las brujas infernales para permitirles asistir al Sabbat. Independientemente del método exacto, un personaje que usa drogas tarda (10 - Concentración) minutos en llegar a la inconsciencia, con un tiempo mínimo de un minuto. Los personajes que el Caminante nocturno envenena con su droga pueden resistir la inconsciencia con una tirada de Vitalidad contra un Factor de Dificultad de 6."
+    },
+    {
+     "c": "El cuerpo inconsciente"
+    },
+    {
+     "p": "Mientras el espíritu del personaje está ausente, el cuerpo parece muerto. La piel se vacía de todo color y las extremidades se vuelven rígidas. El cuerpo sigue respirando, y su corazón sigue latiendo, pero ambos tienen tan poca potencia que los que carecen de habilidad médica tampoco pueden detectar nada. Aquellos con entrenamiento médico asumirán que sin ayuda inmediata el personaje morirá. Esto no es correcto: Aristóteles registra que algunos antiguos hechiceros griegos, sin ser molestados, pasaron muchos años en esta apariencia de muerte. Los personajes que se extravían por períodos prolongados no mueren de hambre, ni de sed, sino que los músculos de sus cuerpos sin usar se atrofian. En casos extremos, esto puede causar Decrepitud y pérdida de características."
+    },
+    {
+     "p": "Si el cuerpo de un hechicero es perturbado mientras el espíritu está extraviado, el personaje puede morir. El grado en que la perturbación es perjudicial varía ligeramente entre las tradiciones de Caminante nocturno. Los Caminantes nocturnos de Laponia mueren si sus cuerpos son simplemente tocados, mientras que los benandanti sólo mueren si el cuerpo es volteado sobre su cara. Incluso en tradiciones más arraigadas, el Caminante nocturno no siente las sensaciones del cuerpo, por lo que no se da cuenta si el cuerpo es abofeteado, quemado o asesinado."
+    },
+    {
+     "p": "Extraviarse es intensamente arduo. Los personajes que se extravían durante una hora se sienten letárgicos el resto del día: pierden un nivel de fatiga a largo plazo. Los que se extravían durante toda la noche están letárgicos durante el día siguiente: pierden 2 niveles de Fatiga de Largo Plazo. Usualmente un personaje requiere dos noches de descanso para recuperar 2 niveles de Fatiga de Largo Plazo, pero muchas tradiciones de Caminantes nocturnos conocen un método que les permite recuperar un nivel de Fatiga de Largo Plazo perdido, lo que acorta el período de fatiga a una sola noche. Estos métodos se describen en la sección Volviendo a casa, más adelante, y en algunas de las tradiciones regionales."
+    },
+    {
+     "c": "El Phantasticum: Una forma"
+    },
+    {
+     "p": "ESPIRITUAL PERO CORPÓREA"
+    },
+    {
+     "p": "El espíritu que se extravía del cuerpo de un Caminante nocturno es aquella parte que, si el Caminante nocturno muriera en circunstancias desafortunadas, se convertiría en su fantasma. El Phantasticum es capaz de volverse corpóreo o inmaterial a voluntad. Mientras que es inmaterial tiene un aspecto fantasmal, aunque el Caminante nocturno también puede volverse invisible a voluntad. El cambio entre corporeidad e inmaterialidad requiere tres asaltos, y no se puede realizar durante el combate sin una tirada de Vitalidad + Concentración contra un Factor de Dificultad de 15."
+    },
+    {
+     "p": "Algunos Caminantes nocturnos tienen Phantasticum humanos, mientras que otros tienen forma de animales. Muchas tradiciones permiten que un Caminante nocturno cambie a voluntad entre su forma humana y una forma animal en particular, o que utilice poderes particulares y realice ciertas tareas. El cambio entre la forma humana y animal también requiere tres asaltos, y no se puede realizar durante el combate sin una tirada de Vitalidad + Concentración contra un Factor de Dificultad de 15. Los Personajes con Phantasticum animal pueden volverse inmateriales o invisibles de la misma manera que aquellos con Phantasticum humano."
+    },
+    {
+     "p": "La especie del Phantasticum de un personaje a menudo está limitada por su tradición regional. En algunas tradiciones, como los Sabuesos de Dios, el fantasma es el mismo para todos los miembros. En otros se deriva de una estrecha gama de formas nobles, siendo populares el oso, el lobo, el jabalí y el ciervo. En muchas de las tradiciones nórdicas, la forma se asemeja mucho a la psique del ser humano, por lo que se han reportado formas extrañas como las ballenas y las morsas."
+    },
+    {
+     "c": "Clarividencia y Aire Mágico"
+    },
+    {
+     "p": "Mientras está en forma de espíritu, el Caminante nocturno puede usar la Habilidad de Clarividencia. Algunos caminantes nocturnos patrullan sus barrios en forma espiritual. Esto les permite examinar el área circundante cuidadosamente para encontrar criaturas peligrosas y objetos malditos. También les permite espiar a sus vecinos. Los Personajes que deseen usar Clarividencia estando conscientes deben comprarla como una Virtud separada."
+    },
+    {
+     "p": "La presencia de un phantasticum causa malestar en los humanos, incluso si carecen de Virtudes que les permitan sentir el phantasticum en sí. Los animales domésticos son sensibles a la presencia phantastica. Los caballos suelen huir del phantasticum, mientras que los perros defienden sus hogares contra ellos. Los gatos evitan al phantasticum o los tratan como a un ser humano más, por lo que algunos intentan frotarse contra las piernas de un hechicero invisible e intangible."
+    },
+    {
+     "c": "Viaje a través de Extraviarse"
+    },
+    {
+     "p": "Los hechiceros extáticos pueden viajar grandes distancias casi instantáneamente mientras están en forma de espíritu. Diferentes Caminantes nocturnos utilizan diferentes métodos de viaje. Algunos espíritus toman forma humana incorpórea, caminando como en un sueño, o volando a través de la noche como una brisa. Otros adoptan la forma de animales fantasmales que pueden correr a una velocidad sobrenatural hasta el lugar de la batalla. Por lo general no son formas dignas de combate -los gatos, las liebres y los ratones son comunes-, pero algunas milicias tienen lobos y ciervos como miembros."
+    },
+    {
+     "p": "Así como el fantasma de un caballero puede involuntariamente crear un caballo fantasmagórico para montar y una armadura fantasmagórica para vestir, pueden los miembros de algunas milicias de Caminantes nocturnos generan monturas y equipo. Las monturas a menudo incluyen criaturas extrañas como gatos y liebres, pero al menos una milicia tiene jinetes. Algunas milicias usan herramientas agrícolas. La milicia que lucha cerca de Venecia flota en el Adriático en rápidas cáscaras de huevo."
+    },
+    {
+     "p": "El viaje espiritual es, objetivamente, casi instantáneo, pero se experimenta a un ritmo de ensueño. Un personaje puede recordar haber viajado durante una hora por la carretera, o volando, o corriendo a través de un sotobosque montado en el lomo de una liebre. El personaje puede recordar haber tenido conversaciones con sus compañeros de viaje. Esta experiencia de larga duración no altera la rapidez del viaje: es posible llegar al otro lado de Europa en pocos minutos."
+    },
+    {
+     "p": "Un personaje que intenta viajar en espíritu necesita hacer una tirada de Vitalidad + Atletismo, obteniendo el resultado que se muestra en la tabla. Un personaje puede llevar los accesorios habituales de un miembro de la tradición del personaje de Caminante nocturno sin penalización. Llevar cualquier otro objeto aumenta la dificultad de la tirada en +3 por objeto. El personaje no puede llevar objetos más pesados de lo que el personaje podría llevar en forma física. Los objetos que se llevan se vuelven phantasticos, como el equipo del personaje, y se vuelven invisibles si el personaje lo hace."
+    },
+    {
+     "c": "Resultado Ubicación"
+    },
+    {
+     "p": "3 Lugares que el personaje ve diariamente."
+    },
+    {
+     "p": "6 Lugares vistos en la última semana."
+    },
+    {
+     "p": "9 Lugares que el personaje ha visto en el último año. 12 Lugares que el personaje no ha visitado en el último año, pero que ha visitado y conoce la ruta mundana para llegar."
+    },
+    {
+     "p": "15 Lugares en los que el personaje nunca ha estado, pero conoce la ruta mundana para llegar o tiene una Conexión Arcana."
+    },
+    {
+     "p": "Un personaje que falla esta tirada se despierta agotado, pero puede repetir el intento una vez que obtenga mejor información sobre la ruta a su destino."
+    },
+    {
+     "p": "Los siguientes intentos de viaje espiritual son automáticamente exitosos:"
+    },
+    {
+     "l": [
+      "Viajar a la ubicación de la propia caput galeatum, en aquellas tradiciones donde nacen los Caminantes nocturnos con caput galeatum.",
+      "En aquellas tradiciones que son convocados o conducidos a la batalla o procesión, viajando al lugar al que el personaje es convocado o conducido.",
+      "Viajar hacia el Amor Verdadero del personaje, o guiar a otro hacia su Amor Verdadero.",
+      "Siguiendo una ruta conocida, a velocidad convencional. Un Caminante nocturno paseando por su pueblo en forma phantastica, por ejemplo, no necesita tirada."
+     ]
+    },
+    {
+     "c": "Comunicación a través de Extraviarse"
+    },
+    {
+     "p": "Un personaje cuyo phantasticum es corpóreo puede comunicarse normalmente con un grupo de personas en su destino. Esto es arduo, y aumenta el cansancio que el personaje siente después de extraviarse en 1 nivel de fatiga a largo plazo. Durante la conversación, los personajes también pueden utilizar otras habilidades comunicativas, como el Liderazgo o el Encanto."
+    },
+    {
+     "p": "Cuando está en forma de espíritu, el personaje puede conversar con personas Inconscientes. Recuerdan estas conversaciones como sueños. Los mensajes o imágenes simples se recuerdan automáticamente. Los Personajes que intentan recordar conversaciones detalladas deben hacer una tirada de Inteligencia + Concentración contra un Factor de Dificultad de 12."
+    },
+    {
+     "c": "Conducir a otros a"
+    },
+    {
+     "p": "EXTRAVIARSE"
+    },
+    {
+     "p": "Un Caminante nocturno puede llamar a los espíritus de otros desde sus cuerpos y guiarlos. Esto se hace ocasionalmente para convencer a los clérigos escépticos de que los Caminantes nocturnos no son infernales, sino que están luchando contra los esbirros del mal. Para llamar a una persona dispuesta a viajar, el Caminante nocturno debe hacer una tirada de Vitalidad + Liderazgo contra un Factor de Dificultad 3 puntos más alto que el de los viajes personales. En tiradas fallidas, los espíritus no guiados pueden hacer tiradas de Vitalidad + Atletismo para encontrar sus cuerpos, una vez por hora. Los espíritus perdidos se convierten en fantasmas si sus cuerpos mueren. Cuando están en forma de espíritu, los personajes guiados tienen todos los poderes comunes a los Caminantes nocturnos. Sin embargo, no pueden actuar como guías espirituales."
+    },
+    {
+     "p": "Hay un informe singular, de un mago hermético que exploró el lejano norte buscando la Orden de Odín, de un uso inusual para esta habilidad. Dijo que se había encontrado con un guerrero que, en lugar de liderar a sus amigos con este poder, o estrangular a sus enemigos mientras dormían, los sacaba de sus cuerpos para que pudiesen luchar en duelos honorables, pero ininterrumpidos, antes de batallas importantes."
+    },
+    {
+     "caja": "Estadísticas de combate para Animal Phantastica",
+     "p": [
+      "Para diseñar el animal phantasticum de un personaje, utiliza el siguiente sistema.",
+      "Estadísticas de base: Encuentra las estadísticas de las especies animales en el apéndice del Book of Mundane Beasts que se encuentra en los Realms of Power: Magic, o usar las reglas de House of Hermes: Mystery Cults para diseñar el animal mundano. Las estadísticas para las cinco formas más comunes usadas para el combate se dan en un inserto.",
+      "Características: El personaje tiene la misma puntuación de Inteligencia en ambas formas. Para todas las demás Características, si tanto la especie como el personaje tienen una puntuación negativa, utilice la puntuación más baja. Si tanto la especie como el personaje tienen una puntuación positiva, utilice la más alta. Si el personaje y la especie tienen una puntuación positiva y otra negativa, sume las dos Puntuaciones.",
+      "Tamaño: Si el personaje tiene un Virtud o Defecto que afecta al Tamaño, cambia el tamaño de la forma del animal.",
+      "Virtudes y Defectos: Aplicar a la forma animal todas las Virtudes y Defectos relacionados con el cuerpo humano del personaje. Por ejemplo, Tuerto.",
+      "Habilidades: Utilizar las Habilidades Generales de la especie. No se puede acceder a las habilidades humanas en forma animal, excepto a aquellas que se utilizan para conocer o entender. El personaje puede comunicarse con animales de aspecto y dieta similares.",
+      "Experiencia: Los Personajes que pasan períodos prolongados en forma de animal pueden gastar experiencia en las Habilidades de la forma animal. Esto normalmente requiere la Virtud Phantasticum versátil.",
+      "Combate: Las estadísticas de combate deben ser ajustadas para adaptarse a la puntuación de Pelea del personaje."
+     ]
+    },
+    {
+     "p": "Atraer a una persona voluntaria a la forma espiritual, sin salir de la ubicación actual, requiere una tirada de Vitalidad + Liderazgo contra un Factor de Dificultad de 3. Si el personaje falla, la persona que intentaba guiar simplemente no sale de su cuerpo: El objetivo no sufre ningún daño. Ninguna de las tradiciones de Caminante nocturno de las que la Orden es consciente tiene la capacidad de sacar de su cuerpo el phantasticum de una persona involuntaria."
+    },
+    {
+     "caja": "Modificadores del suplemento Alianzas",
+     "p": [
+      "Las sagas que utilicen el suplemento Alianzas pueden simular los efectos de las batallas de fertilidad seleccionando el resultado apropiado en la Tabla de Modificación de Ingresos en la página 79 de ese libro. Esta selección reemplaza la tirada de dado de estrés.",
+      "Resultado de la batalla Efecto",
+      "El bando favorecido fue totalmente derrotado y acosado por el campo. Depresión El bando favorecido huyó. Recesión El lado favorecido se vio obligado a huir del campo en buenas condiciones. Estancamiento El bando favorecido gana el campo. Status Quo El bando favorecido hace huir a sus enemigos, que huyen desordenados. Crecimiento El bando favorecido de los acosa al enemigo que huye durante la noche. Expansión El bando favorecido atrapa y aniquila a todos los miembros de la milicia enemiga. Auge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-combate",
+   "n": "Combate y procesiones",
+   "pags": "122-126",
+   "pdf": 122,
+   "bloques": [
+    {
+     "h": "El combate y el espíritu extraviado"
+    },
+    {
+     "p": "Un phantasticum corpóreo puede entablar combate con enemigos que son materiales, mientras que el phantasticum incorpóreo sólo puede enfrentarse a amenazas inmateriales como fantasmas y espíritus. Cualquier Daño que sufra un phantasticum en forma humana aparece, instantánea e idénticamente, en el cuerpo del Caminante nocturno. El phantasticum cura el Daño al mismo ritmo que el cuerpo. Si el phantasticum pierde un miembro, el cuerpo también lo hace, pero ocasionalmente los hechiceros que han perdido partes del cuerpo en accidentes mundanos tienen phantasticum que los retienen."
+    },
+    {
+     "p": "El cuerpo del hechicero limítrofe refleja también el Daño que sufre el phantasticum animal. Si el phantasticum es más resistente que el humano, el Daño reflejado al cuerpo nunca es fatal hasta que no lo es para el phantasticum. De manera similar, si el phantasticum es mucho más débil que un humano, la muerte del phantasticum mata al cuerpo, y las pequeñas lesiones se magnifican hasta que son equivalentemente dañinas. Un gato phantasticum que sufre una Herida Grave de un corte de tres pulgadas de largo a lo largo de su vientre, puede ser reflejado por una Herida Grave humana de un corte desde las caderas hasta la garganta en el cuerpo."
+    },
+    {
+     "c": "Somnolencia"
+    },
+    {
+     "p": "La presencia de un phantasticum hostil, ya sea material o inmaterial, causa somnolencia. Un personaje sin Resistencia Mágica, que no está en forma de espíritu, que desee permanecer despierto ante un phantasticum debe hacer una tirada de Concentración + Vitalidad contra un Factor de Dificultad de 3. Si el personaje ya está dormido, el efecto hace casi imposible de despertarlo. Ciertos Caminantes nocturnos asesinos entran en la casa de un enemigo de noche, usan su somnolencia para mantener a su enemigo dormido, y lo estrangulan."
+    },
+    {
+     "h": "Batallas de fertilidad"
+    },
+    {
+     "p": "Todos los personajes con la Virtud de Caminante nocturno participan en batallas de fertilidad: batallas en forma espiritual contra las fuerzas del mal, o contra los Caminantes nocturnos de las comunidades cercanas. Las diferentes tradiciones regionales varían la frecuencia de sus batallas, pero la mayoría lo hace cuatro veces al año. Si los Caminantes nocturnos salen victoriosos, los cultivos, la caza y la pesca en su área producen la cantidad normal de alimento. Si los Caminantes nocturnos pierden, las cosechas fallan y la pesca es escasa hasta la próxima batalla. Si hacen huir al enemigo, se asegura una cosecha abundante. Todos los Caminantes nocturnos deben responder a la llamada a la batalla, una acción involuntaria que no requiere entrenamiento."
+    },
+    {
+     "c": "Presentando batalla"
+    },
+    {
+     "p": "Las batallas nocturnas varían ligeramente de una región a otra. En algunos lugares, los Caminantes nocturnos luchan como unidades militares de infantería entrenadas, mientras que en otros los individuos de cada causa se enfrentan en una melé caótica. Los seguidores de algunas tradiciones conservan sus formas animales durante la batalla, y de manera similar, un pequeño número usa monturas dignas de combate, como los caballos."
+    },
+    {
+     "p": "Si el personaje de un jugador es parte de una milicia que está luchando como un grupo disciplinado, entonces el jugador hace tiradas en nombre de ese grupo. Si el personaje del jugador es particularmente formidable, el personaje puede ser la vanguardia. Un personaje no es el líder del grupo a menos que se haya convertido en su líder a través de un evento de la historia."
+    },
+    {
+     "p": "Si los dos bandos están luchando como individuos, el personaje debe buscar y derrotar a los enemigos en el campo de batalla. Una tirada de Percepción + Atención de 9 o más permitirá al personaje buscar un enemigo de similar o menor habilidad, o, si el jugador lo desea, uno de los campeones del anfitrión rival. Un personaje que desea Atacar al capitán del otro ejército siempre puede encontrarlo en el campo: generalmente un banderín marca su posición. Algunos capitanes enemigos lideran sus fuerzas en la batalla, pero la mayoría están protegidos por las filas de sus seguidores. En aquellas zonas donde los Caminantes nocturnos combaten a las fuerzas del mal, los capitanes enemigos suelen ser poderosos fantasmas infernales, diabolistas menores, o demonios menores."
+    },
+    {
+     "p": "Por ejemplo, en una batalla en particular, un personaje con un phantasticum humano usa un ramillete de una hierba sagrada como porra para golpear a un enemigo. El Caminante nocturno corre el riesgo de ser golpeado a cambio. Algunos caminantes nocturnos luchan en forma de animales, y aquellos siervos del mal que no son brujas infernales pueden tener armas inusuales. La lucha continúa hasta que un bando huye del campo. Las heridas recibidas en las batallas nocturnas aparecen en las formas de sueño de los Caminantes nocturnos. Aquellos que han sido golpeados con fuerza pueden sentirse cansados y doloridos durante días, y pueden estar cubiertos de moretones."
+    },
+    {
+     "c": "Muerte en batallas nocturnas"
+    },
+    {
+     "p": "La proporción de caminantes nocturnos que mueren en batallas nocturnas varía de una tradición a otra. Es raro que un benandante muera en las batallas nocturnas, mientras que la tradición justo al sur, los mazzeri, prácticamente todos mueren en batalla. Como factor compensador, los mazzeri tienden a morir en combate sólo cuando alcanzan una edad avanzada y gozan de mala salud. Las tradiciones a menudo equilibran la letalidad con la duración del servicio, razón por la cual algunos miembros de la extremadamente peligrosa tradición de los Taltós se retiran a los quince años, y los sabuesos de Dios transmiten sus poderes a otros cuando han pasado la flor de la vida."
+    },
+    {
+     "p": "Cada tradición tiene un folclore que explica su aparente falta de letalidad. Algunos sabuesos de Dios especulan que sus muertes los convierten en mártires, lo que debilita las fuerzas del mal en el lugar de su martirio. Algunos magos que han estudiado a los benandanti creen que si mueren, se convierten en un sacrificio de fertilidad. Los mazzeri creen que el momento de cada muerte está establecido, por lo que matar a un enemigo antes de que se vea forzado a ello por la compulsión interna que impulsa a esta tradición es a la vez imposible e inmoral de intentarse."
+    },
+    {
+     "p": "En la mayoría de las regiones, las brujas, hechiceros, demonios y muertos infernales no tienen la misma extraña protección contra la muerte que los Caminantes nocturnos. Los Caminantes nocturnos intentan aniquilarlos por completo, y a menudo logran matar a sus oponentes. El número de enemigos disponibles es finito, así que, en algunas tradiciones, una victoria aplastante en un año puede llevar a una serie de victorias más fáciles mientras el enemigo renueva sus tropas."
+    },
+    {
+     "c": "Enemigos"
+    },
+    {
+     "p": "Algunas tradiciones regionales de Caminantes nocturnos combaten a otros Caminantes nocturnos de regiones vecinas, otros combaten a los muertos, y otros se enfrentan a los sirvientes del Infierno."
+    },
+    {
+     "p": "Los Caminantes nocturnos enemigos están diseñados con las mismas reglas que los personajes de los jugadores. Para crear rápidamente un Caminante nocturno enemigo que conserve la forma humana, basta con utilizar cualquier grog adecuado y darle una Habilidad de arma adecuada a la tradición regional requerida. Los enemigos adecuados para un personaje que lucha en forma de bestia pueden ser creados rápidamente tomando las propias estadísticas de combate del jugador y mejorándolas o degradándolas según lo requiera el grado de experiencia del enemigo. Los enemigos en forma de elementos pueden ser representados con estadísticas de los elementales de los Reinos del poder mágico, o puede usar versiones cosméticamente alteradas de las estadísticas dadas para Taltós más adelante en este capítulo."
+    },
+    {
+     "p": "Las estadísticas de los muertos se pueden crear rápidamente de dos maneras. Las estadísticas de cualquier ser humano vivo pueden ser utilizadas para un fantasma, porque cuando se encuentra con el Phantasticum de un Caminante nocturno, el fantasma tiene una apariencia de corporeidad. Los fantasmas son algunas de las criaturas más populares descritas en la línea Ars Magica, y los de cualquier otro suplemento pueden ser considerados como enemigos."
+    },
+    {
+     "p": "Los muertos a los que se enfrentan los Caminantes nocturnos tienen algunas características inusuales, que pueden ser utilizadas para hacerlos distintivos. A menudo se les describe como personas que tienen una sed insaciable. Por eso estropean el vino y, en algunos casos atacan a la gente. Algunos, como el noheir alemán, son los fantasmas de las personas que nacen con caput galeatum. Estos tienen mayor poder, y muestran una mayor persistencia y destructividad que otros muertos."
+    },
+    {
+     "p": "Los siervos del Infierno pueden ser considerados de tres clases. Los Caminantes nocturnos que sirven al mal, llamados malandanti por los benandanti, están diseñados usando ya sea estas reglas, o las reglas dadas en Realms of Power: Infernal. Los demonios menores a los que se enfrentan los Caminantes nocturnos tienden a provenir de las clases más débiles, como los Tentadores, y a ser los servidores de un capitán humano de los malandanti, que puede ser miembro de uno de los grupos infernalistas más potentes descritos en los Realms of Power: Infernal. En aquellas regiones donde el capitán de las fuerzas del mal es particularmente poderoso, el capitán de las fuerzas del bien es igualmente poderoso; debería tener poderes diseñados usando las reglas para aquellos que son ayudados por lo Divino, dados en Realms of Power: Divine. Ningún Caminante nocturno ha afirmado nunca que una batalla se decidiera por el combate entre los dos capitanes: los personajes jugadores deben jugar un papel importante en cualquier batalla nocturna."
+    },
+    {
+     "p": "En algunas regiones, los demonios capitanean las huestes del enemigo. Un personaje capaz de derrotar a un capitán demoníaco puede hacer que su anfitrión asociado huya, otorgando una victoria a las fuerzas del bien. Por lo general es fácil localizar al capitán demoníaco, porque la mayoría ondea un banderín grande y oscuro. Esto permite a sus subordinados saber dónde está su líder, lo que facilita el envío de mensajeros, pero traiciona su ubicación para los heroicos Caminantes nocturnos."
+    },
+    {
+     "caja": "Semilla de historia: Salvando a los falsos acusados",
+     "p": [
+      "Hay un cuento popular que describe una estrategia del Inferno.",
+      "Un Caminante nocturno le cortó la cara a una bruja Infernal durante una batalla de fertilidad, y la reconoció como una mujer de su pueblo. Al despertar, reunió a sus vecinos y entró en su casa. La multitud encontró a la mujer dormida, con un corte en la cara tal como lo describió el Caminante nocturno. Su esfuerzo por linchar a la mujer fue detenido por el sacerdote local. Forzó a un demonio que se escondía en su casa a hacerse visible y a explicar sus acciones. El demonio despegó una fina capa de la cara de la mujer, quitándole el corte, y admitió que uno de sus seguidores había tomado prestada la apariencia de la piadosa mujer.",
+      "Los personajes del jugador pueden descubrir al demonio, en lugar del sacerdote, y tratar de encontrar una manera de salvar a la mujer inocente. Los jugadores incautos pueden ser engañados por artimañas similares, que pueden ser incluso más elaboradas. Por ejemplo, si la mujer era una sirvienta del demonio, entonces esta historia termina con ella feliz y segura, y el Caminante nocturno desacreditado en su comunidad."
+     ]
+    },
+    {
+     "p": "Los capitanes demoníacos son generalmente Poderes Aéreos con una Puntuación de Poder de 20 o menos. Algunos capitanes demoníacos están rodeados por un anillo de guardaespaldas, porque no son físicamente formidables. Otros capitanes, con menos Poder Mágico y más músculos, tienden a liderar sus fuerzas en la lucha."
+    },
+    {
+     "p": "Algunos pocos capitanes demoníacos tienen gran poder, de modo que si interactuaran con la batalla, destruirían casi sin esfuerzo a los Caminantes nocturnos. Por razones poco claras para los Caminantes nocturnos , estas criaturas nunca participan en la batalla más allá de dar órdenes a sus subordinados y retirarse después de su habitual derrota. En algunos casos, esto se debe a que las fuerzas del bien están dirigidas por un ángel que, de manera similar, se niega a entrar en la batalla a menos que su rival lo haga. En la mayoría de los casos, sin embargo, no está claro por qué el demoníaco capitán se contenta con perder batallas estacionales."
+    },
+    {
+     "c": "Reuniones fuera de la"
+    },
+    {
+     "p": "ESTACIÓN"
+    },
+    {
+     "p": "Ocasionalmente, los Caminantes Nocturnos son llamados a luchar contra el mal sin relación con las batallas de la fertilidad o las procesiones de los muertos."
+    },
+    {
+     "p": "Por ejemplo, si el personaje de un jugador descubre que un demonio ha llegado a residir en su pueblo, puede pedir ayuda durante la siguiente reunión estacional y su líder puede organizar una reunión especial para repeler a la criatura. En una noche adecuada, ese capitán aparece en la aldea del personaje del jugador y llama a los otros Caminantes nocturnos para que luchen contra el demonio. Los otros Caminantes Nocturnos no sabrán a cuál de ellos se han reunido para ayudar. Por lo general no saben dónde están, pero pueden ser capaces de reconocer puntos de referencia prominentes o edificios únicos."
+    },
+    {
+     "p": "Los Caminantes Nocturnos raramente se encuentran en la vida despiertos y, debido a que las batallas son como un sueño o una pesadilla, raramente se reconocen entre sí. Para reconocer a otro Caminante nocturno de la milicia se requiere una tirada de Percepción + Atención (15 - la más alta Reputación aplicable de los observados) si se encuentran generalmente en la batalla, o (12 - Reputación) si se encuentran generalmente durante las procesiones pacíficas y sociales. Este Factor de Dificultad se reduce en 3 si los dos Caminantes nocturnos se encuentran al menos una vez al mes durante su vida de vigilia, y en 6 si se encuentran al menos una vez a la semana."
+    },
+    {
+     "p": "Los Caminantes Nocturnos a veces también reconocen a las brujas infernales con las que han luchado si se encuentran en el mundo despierto. El Factor de Dificultad es (18 - Reputación). Algunas brujas infernales pueden tomar la forma de personas inocentes durante las batallas nocturnas, por lo que la mayoría de los Caminantes nocturnos prefieren utilizar métodos sobrenaturales de detección."
+    },
+    {
+     "c": "Volviendo a casa"
+    },
+    {
+     "p": "Mientras están volviendo a casa desde una batalla, los Caminantes nocturnos viajan lentamente a través de sus comunidades en forma invisible e incorpórea. Esto les permite un examen pausado de su vecindario con Clarividencia o Sentir el bien y el mal. Si encuentran objetos malditos o personas heridas, ellos arreglan estos problemas inmediatamente o, más generalmente, recuerdan arreglar el problema durante las horas de vigilia. Los Caminantes nocturnos que regresan a menudo toman alimento espiritual para sufrir la Fatiga a Largo Plazo por un tiempo más breve."
+    },
+    {
+     "caja": "¿De dónde vienen los capitanes?",
+     "p": [
+      "En algunas áreas los capitanes de cada bando de las batallas de fertilidad son criaturas sobrenaturales, pero esto es menos interesante para los jugadores que si su propio bando puede ser liderado en la batalla por un humano - un papel al que el personaje del jugador puede aspirar. El capitán humano es elegido por el patrón sobrenatural del anfitrión, y es escogido por su lealtad a la causa y su habilidad en la batalla. Los personajes que deseen convertirse en capitanes deben estar a la altura de los ideales que el patrocinador favorecer, y desarrollar Habilidades como Liderazgo, Clarividencia, y la Habilidad de combate apropiada para la milicia del personaje. Los capitanes son favorecidos por patrocinadores sobrenaturales con habilidades y objetos más allá de los que cuentan los Caminantes nocturnos promedio.",
+      "Intervenir en las batallas",
+      "Los magos que presencien una batalla nocturna pueden intervenir. Cada uno de los dos bandos está en forma corpórea, y puede ser afectado normalmente por la magia. Si el capitán de las fuerzas del mal es un demonio, los hechizos que normalmente dañan a esa clase de ser siguen siendo efectivos. Los Magos que intervienen regularmente en las batallas nocturnas pueden desarrollar el Defecto Atormentado por entidad sobrenatural, ya que el patrocinador de la hueste del mal intenta destruir a los nuevos aliados de los Caminantes nocturnos.",
+      "Consideraciones de la Saga",
+      "Los jugadores que tienen que jugar regularmente batallas por la fertilidad pueden descubrir que se convierten en un fastidio. En las compañías que se sienten así, la frecuencia de las batallas de fertilidad, y quizás su potencial letal, debería reducirse. La compañía también puede simplemente asumir que el personaje sigue luchando en las batallas sin consecuencias significativas en la mayoría de las ocasiones, y sólo contará historias cuando ocurra algo excepcional. Ocasionalmente pueden incluir semillas de historias relacionados con cosas observadas en una batalla que de otra manera no tendría consecuencias."
+     ]
+    },
+    {
+     "p": "La forma de alimentación espiritual varía entre las tradiciones de los Caminantes nocturnos. Algunas tradiciones afirman que después de las batallas las brujas infernales se deslizan a las bodegas, beben el vino y orinan en él. Esto maldice el vino, de modo que está destinado a ser derramado. Los Caminantes nocturnos protegen el vino deslizándose en la bodega y probándolo primero. Como están en forma espiritual, esta degustación no disminuye la cantidad de vino. Proteger, o estropear, el vino de esta manera levanta el espíritu de los Caminantes nocturnos, para que recuperen más rápidamente la Fatiga perdida en la batalla."
+    },
+    {
+     "p": "En otras regiones, en las noches en que las brujas infernales y los Caminantes nocturnos hacen la guerra, algunas personas dejan cubos de agua en la puerta de su casa. Luchar contra las brujas infernales es un trabajo arduo y sediento, y dejar agua da gracias a los Caminantes nocturnos por su protección. También permite a los Caminantes nocturnos y a las brujas infernales descansar y recuperar un nivel de fatiga perdido. Esto convence a algunas brujas infernales para que no prueben el vino en la bodega de esa casa en particular. En otros casos, mucho más raros, la gente prepara comidas que son consumidas espiritualmente por los Caminantes nocturnos. En muchas de estas comunidades, se piensa que las comidas son para los seres feéricos o los muertos."
+    },
+    {
+     "p": "Muchas de las tradiciones licántropas acosan a las ovejas o al ganado para refrescarse. Este ganado no muere después de que su espíritu haya sido probado, pero muchos pierden su fuerza y ya no son adecuados como animales de arado o de cría. Otras tradiciones cazan ciervos en su lugar, para disminuir el impacto en su comunidad. En algunos casos raros, los animales se fortalecen después de haber sido consumidos espiritualmente."
+    },
+    {
+     "h": "Procesiones"
+    },
+    {
+     "p": "La mayoría de las milicias de Caminantes nocturnos participan en tres clases de procesión: la marcha de los muertos, la inspección de los límites de la comunidad y las celebraciones."
+    },
+    {
+     "c": "Las procesiones de los"
+    },
+    {
+     "p": "MUERTOS"
+    },
+    {
+     "p": "Algunos grupos de Caminantes nocturnos recorren los Caminos de los muertos con los espíritus de los recién fallecidos, y con aquellas almas que no pueden descansar. Esto mantiene los Caminos de los muertos libres de obstrucciones, como los muertos inquietos, lo que permite que los muertos recientes pasen al otro mundo. Las procesiones también regulan los movimientos de los muertos inquietos. Refuerzan los límites, y evitan que los muertos vaguen por los pueblos, excepto en momentos excepcionales como la víspera de Todos los Santos."
+    },
+    {
+     "p": "Los Caminantes Nocturnos, en forma inmaterial, pueden dañar y ser dañados por los muertos fantasmales como si ambos fueran sólidos y estuviesen vivos. Las armas de hierbas de los Caminantes nocturnos son efectivas contra todas las clases de nomuertos. Los Caminantes nocturnos a menudo encuentran innecesario golpear a los muertos: los fantasmas de las áreas donde se encuentran los Caminantes nocturnos recuerdan el folclore que dice que los Caminantes nocturnos pueden golpear a los muertos. Para intimidar a un fantasma, un Caminante nocturno debe hacer una tirada de Presencia + Liderazgo contra un Factor de Dificultad de 6 + la puntuación de Valiente del fantasma. Si el fantasma o el Caminante nocturno está en un grupo, el número de individuos adicionales dispuestos a luchar por cualquiera de los dos lados se añade a la tirada o al Factor de Dificultad."
+    },
+    {
+     "p": "Los Caminantes nocturnos pueden interrogar a los muertos inquietos mientras están en forma fantasmal. Esto requiere una tirada de Presencia + Encanto (para congraciarse) o una tirada de Liderazgo (para amenazar) contra un Factor de Dificultad como se indica a continuación."
+    },
+    {
+     "c": "Dificultad Circunstancias"
+    },
+    {
+     "p": "3 La pregunta puede ser respondida con sí o no."
+    },
+    {
+     "p": "6 La pregunta requiere una respuesta de una frase larga."
+    },
+    {
+     "p": "9 La pregunta requiere una respuesta de hasta seis oraciones."
+    },
+    {
+     "p": "No se requiere tirada para las preguntas que el Caminante nocturno puede responder sólo observando el espíritu. ¿Están en una procesión de muertos felices y piadosos o en una procesión de desdichados azotados por demonios? ¿Tienen heridas que den pistas sobre su manera de morir o sobre la ubicación de sus cuerpos?"
+    },
+    {
+     "p": "El Factor de Dificultades mencionado anteriormente debe ser modificado si el fantasma tiene rasgos de personalidad apropiados. Cada Caminante nocturno puede hacer una pregunta a un fantasma en particular en una noche determinada."
+    },
+    {
+     "c": "Inspeccionando los límites"
+    },
+    {
+     "p": "Algunas procesiones permiten a la milicia patrullar su comunidad, buscando infestaciones del mal y enseñando a los nuevos miembros las fronteras del protectorado de la milicia. Al inspeccionar los límites, el personaje puede desarrollar una comprensión del paisaje místico de su región. Pueden encontrarse con seres feéricos o espíritus mágicos, o se les puede informar de la presencia de grandes fuerzas que el capitán o patrón de la milicia decide no molestar. El patrón sobrenatural también puede ofrecer información útil, como los sitios donde se producen efectos mágicos, la ubicación de hierbas potentes, lugares para cavar en busca de tesoros y las guaridas de depredadores problemáticos."
+    },
+    {
+     "c": "Procesiones de celebración"
+    },
+    {
+     "p": "Algunas tradiciones de Caminante nocturno reúnen a sus miembros para fiestas y procesiones de celebración. Estas pueden ocurrir por sí solas o como complemento de otras procesiones o batallas. Los Caminantes nocturnos a menudo comen los espíritus de los animales durante estas fiestas. La fiesta es un acto de regeneración espiritual que reduce el nivel de fatiga a largo plazo del Caminante nocturno después de despertarse, como se mencionó anteriormente. Los personajes que sufren de Fatiga a Largo Plazo por otras razones, como por ejemplo una enfermedad, pueden igualmente recuperarla realizando los rituales regenerativos de su tradición."
+    },
+    {
+     "caja": "Otras Procesiones de los muertos",
+     "p": [
+      "En la Europa Mítica hay fantasmas alineados con cada Reino. Con la excepción de los fantasmas Divinos, también se encuentran procesiones de cada Reino. Hay personas parecidas a los Caminantes Nocturnos que participan en las procesiones de Feéricas y Fantasmas Infernales, y los mágicos Caminantes Nocturnos descritos en este capítulo vigilan cuidadosamente a estos grupos, reuniéndose a veces para combatirlos si se salen de su ruta designada.",
+      "Las procesiones féricas tienen varias funciones y líderes, pero las más conocidas por los Caminantes nocturnos son lideradas por seres feéricos que llevan nombres como Diana o Perchte o Frau Holle o Ricella o Heriodas. Los numerosos seres feéricos que asumen este papel recogen a los muertos y los conducen, cada año, a los submundos paganos. Sus cargas no están bien contenidas, y a veces provocan daños por un deseo desenfrenado de saborear los últimos placeres del mundo vivo.",
+      "Frau Holle también es conocida por robar niños traviesos y llevárselos para siempre. En algunas ocasiones, una procesión feérica ha sido interrumpida por los Caminantes nocturnos y dispersada para rescatar a un niño. Generalmente, las procesiones se evitan entre sí.",
+      "Hay muchas procesiones infernales. Algunas se forman espontáneamente, cuando muchas personas mueren trágicamente en la misma zona. La peste y la guerra, por ejemplo, pueden crear hordas errantes de fantasmas. Otras procesiones no son espontáneas: son castigos para las almas corruptas. La más conocida de ellas es la dirigida por el demonio Herlichinus, que viste un variopinto traje de tonto. Si se le escapa una carga, el bufón demoníaco envía a un subordinado para que se la devuelva. Los Caminantes nocturnos tratan de evitar que ocurra demasiado daño mientras el demonio busca la sombra que huye, ya sea ayudándolo a salir del mundo, o capturándolo y entregándolo a la procesión."
+     ]
+    },
+    {
+     "h": "Actividades de vigilia"
+    },
+    {
+     "p": "Aunque los Caminantes nocturnos son más poderosos cuando están inconscientes, también cumplen funciones en la vida despierta de sus comunidades."
+    },
+    {
+     "c": "Luchando contra las brujas"
+    },
+    {
+     "p": "INFERNALES MIENTRAS ESTÁN DESPIERTOS Y LOS TABÚES"
+    },
+    {
+     "p": "Los Caminantes nocturnos y las brujas infernales pueden disputar mientras están despiertos, con la bruja maldiciendo personas o cosas y el Caminante nocturno curándolas. El Caminante nocturno puede atacar a la bruja, y la bruja puede maldecir al Caminante nocturno. Pero ninguno de los dos puede hablar, excepto de la manera más general, sobre sus batallas nocturnas. Si alguno de los dos rompe su tabú son terriblemente golpeados, en sus sueños, por los representantes del otro bando. Y las heridas de estas palizas se transmiten a sus formas despiertas. La fuente de este tabú es desconocida, pero ambos lados lo respetan en prácticamente todas las tradiciones."
+    }
+   ]
+  },
+  {
+   "id": "e-tradiciones",
+   "n": "Tradiciones locales",
+   "pags": "126-132",
+   "pdf": 126,
+   "bloques": [
+    {
+     "h": "Tradiciones locales de Caminantes nocturnos"
+    },
+    {
+     "p": "Se anima a los jugadores a utilizar los grupos que aparecen a continuación como material para diseñar nuevas tradiciones autóctonas de la región en la que habita su saga. A menos que se indique lo contrario, estas tradiciones locales sólo requieren la Virtud de Caminante nocturno."
+    },
+    {
+     "h": "Benandanti"
+    },
+    {
+     "p": "Los benandanti (\"buenos caminantes\") se encuentran en el norte de Italia y sirven de modelo para grupos similares en toda Europa. En muchas milicias, las batallas son libradas por hombres y las procesiones son completadas por mujeres, pero los benandanti de cualquier sexo pueden participar en cualquier actividad."
+    },
+    {
+     "c": "Convertirse en un Benandante o un Benandanta"
+    },
+    {
+     "p": "Un Caminante nocturno potencial suele ser invocado a sus deberes. Una figura se le aparece al recluta adolescente y le pide que sirva. Es posible que el adolescente se niegue, pero esto es raro. El reclutador es muy convincente, y la mayoría de los Caminantes nocturnos potenciales saben que si las batallas anuales se pierden o si las procesiones anuales no se realizan, entonces las cosechas fracasarán, las capturas de la pesca serán escasas, y las presas para la caza serán limitadas."
+    },
+    {
+     "p": "Algunos reclutas parten inmediatamente para su primera batalla o procesión, atraídos por su reclutador. Otros deben esperar a la estación apropiada para asistir a su primera ceremonia. En cualquier caso, el personaje ya puede viajar en forma de espíritu. Los personajes reciben una breve instrucción sobre cómo extraviarse durante las visitas nocturnas de su reclutador antes de la primera ceremonia, mientras viajan a su primera ceremonia, o cuando son llevados a casa desde la primera ceremonia."
+    },
+    {
+     "p": "Al seguir al reclutador a la batalla, el nuevo Caminante nocturno promete luchar durante un período de tiempo. A veces esto es tan poco como siete años, pero muchos continúan luchando por el bien de su pueblo toda su vida."
+    },
+    {
+     "c": "Batallas"
+    },
+    {
+     "p": "Los benandanti son llamados a la batalla los jueves de los días de las Témporas - cuatro ayunos estacionales observados por la Iglesia occidental. Las batallas son siempre los jueves. Tienen lugar en la primera semana de marzo, después de Pentecostés, después de la fiesta de la Exaltación de la Cruz (14 de septiembre) y después de la fiesta de Santa Lucía (13 de diciembre, el solsticio de invierno)."
+    },
+    {
+     "p": "El campo de batalla es seleccionado por el capitán de los benandanti en acuerdo con el capitán de las brujas infernales. Los benandanti suelen desplazarse al campo de batalla en vuelos inmateriales. Algunos llegan en forma de gato o ratón, mientras que otros montan liebres, gatos o implementos agrícolas. El campo de batalla suele ser un lugar desolado donde es poco probable que se interrumpa la batalla, pero una milicia de benandanti se encuentra con sus rivales, en forma inmaterial, sobre la Plaza de San Marcos de Venecia."
+    },
+    {
+     "p": "Los benandanti forman una unidad militar alrededor de su capitán, que a veces lleva un banderín para mostrar su rango y posición en el campo de batalla. Se les oponen los malandanti - los \"malos caminantes\" - que suelen ser brujas infernales pero que a veces son fantasmas rebeldes. El capitán de los malandanti también lleva un banderín. Los malandanti organizan fiestas, deportes y bailes mientras esperan la batalla, pero los benandanti no hacen otra cosa que esperar, rezar y hablar de estrategia. Los benandanti luchan en forma humana y están armados con ramos de hinojo, mientras que los malandanti utilizan el sorgo."
+    },
+    {
+     "caja": "Hinojo",
+     "p": [
+      "El hinojo es una hierba muy mágica. Se puede usar como repelente de insectos y de los pequeños demonios responsables de las enfermedades. Algunas personas colocan hinojo sobre sus puertas y ventanas, o en sus bocas de cerradura, para mantener a las brujas fuera de sus casas. Esto es particularmente común en la Noche de San Juan.",
+      "Cuando Prometeo robó el fuego de los dioses y se lo dio a los humanos, lo escondió en un tallo de hinojo. El robo de fuego, según la hipótesis de algunos magos, puede haber cambiado permanentemente la relación entre los reinos de la magia y el feérico, o entre el feérico y los humanos."
+     ]
+    },
+    {
+     "caja": "Semilla de historia: Aristeas",
+     "p": [
+      "Los temores de la Dama del Juego a perder sus tropas por uno de sus homólogos feéricos se hacen realidad cuando un personaje Caminante nocturno se acerca a un poderoso mago experto en extraviarse, quien le pide al personaje que abandone a la Dama por el culto a Apolo. El personaje afirma ser el antiguo poeta griego Aristeas. Los personajes que lo investigan pueden encontrar fácilmente referencias a él en Plinio y Herodoto, diciendo que tenía la habilidad de dejar su cuerpo en forma de cuervo y que tenía visiones de calamidades. También se dice que ha resucitado de la muerte al menos dos veces, y afirma que si los personajes lo matan, simplemente lo hará de nuevo.",
+      "Aristeas ofrece a los personajes algunos de los secretos de la versión de su maestro de la magia feérica a cambio de su lealtad. Aristeas no es un ser feérico en sí mismo: afirma que en los últimos tiempos ha permanecido en forma fantasmal como uno de los cuervos que acompaña al dios Apolo en Arcadia.",
+      "Cuando le llega la noticia, la Dama llama a la milicia del personaje jugador para que se enfrente a Aristeas. Pero primero envía a estos leales sirvientes a un lugar de poder de antes del Titanomaquia -la guerra de los Titanes y los dioses griegos- para encontrar armas mágicas.",
+      "La Señora ha discernido que la forma en que Aristeas se levanta de entre los muertos es no volver nunca a la vida plena. Él sólo permanece como un fantasma corpóreo. Como la mayoría de los phantasticos, Aristeas debería haberse desvanecido cuando la carne se pudrió de sus huesos. Él, sin embargo, tiene un ancla espiritual que le permite seguir regresando al mundo desde el más allá pagano al que su espíritu vuela al morir. Cuando los antiguos griegos carecían de un cuerpo para enterrar, y preocupados de que el espíritu del cuerpo pudiera molestar a su comunidad, enterraban en su lugar una piedra - llamada kolossos - que actuaba como una conexión arcana con el espíritu y lo anclaba en su tumba. Aristeas utiliza sus kolossos como una forma de encontrar su camino de regreso al mundo mundano.",
+      "El kolossos de Aristeas se menciona en Plinio: era una estatua tallada para honrar y conmemorar al propio poeta Aristeas. Se parece a Aristeas con un cuervo saliendo de su boca. Esta estatua ha sido escondida en uno de los lugares de poder del dios Apolo, y está custodiada por algunos de sus monstruosos sirvientes de la antigüedad. Por lo tanto, los personajes tendrán necesidad de las armas de los titanes reunidas en nombre de la Señora, para encontrar y destruir el kolossos."
+     ]
+    },
+    {
+     "c": "Fiestas de la Domina Ludi: La Dama del Juego"
+    },
+    {
+     "p": "Cuando no acompañan a los muertos, las procesiones de muchos Caminantes nocturnos del Mediterráneo y de Europa occidental están dirigidas por una criatura mágica que toma la forma de una mujer humana. La Señora nombra a los capitanes de estos grupos de Caminantes nocturnos, incluyendo a los benandanti, y a veces les otorga poderes mágicos desconocidos para otros Caminantes nocturnos. La Señora no asiste personalmente a las batallas."
+    },
+    {
+     "p": "La Señora es deliberadamente anónima, y prohíbe conjeturas sobre su nombre, apariencia o poderes. Se llama a sí misma \"La Dama del Juego\" y cubre su forma con ropas anodinas, de modo que los Caminantes nocturnos nunca ven sus rasgos. La Dama exige el anonimato porque si un número suficiente de Caminantes nocturnos en una milicia cuentan historias sobre sus actividades, esa milicia se pierde para una de sus contrapartes feéricas."
+    },
+    {
+     "p": "Las milicias perdidas a los Señores o Damas Feéricos rivales ya no luchan contra los sirvientes del Infierno en sus días especiales. En su lugar, se enfrentan a oscuras criaturas feéricas en batallas que parecen importantes, pero que en muchas áreas no lo son. Estos Caminantes nocturnos feéricos pueden seguir siendo útiles como personajes de los jugadores, ya que tienen la capacidad de romper las maldiciones de feéricas e interactuar con los seres feéricos muertos, pero no pueden servir al propósito de la Dama."
+    },
+    {
+     "p": "Después de las fiestas nocturnas de los benandanti, la Dama puede devolver a la vida a los animales comidos. Los benandanti colocan todos los huesos de los animales dentro de las pieles, y su patrona toca la pila, lo que devuelve al animal a la vida. Si falta alguno de los huesos, hay que reemplazarlo con pequeños trozos de aliso. Si alguno de los huesos está roto, el animal resucitado estará débil en la parte del cuerpo apropiada. Aunque haya resucitado correctamente, el ganado que ha sido consumido por la procesión ya no puede trabajar. Algunos Caminantes nocturnos de una tradición en el extremo norte de Europa afirman que los animales regresan mejor y más fuertes por haber sido comidos. (Esta tradición concede al sacrificio la Virtud del Animal transformado descrita en Reinos del poder mágico\")."
+    },
+    {
+     "p": "Se conoce un poco sobre la Dama. Es hermosa, y puede aparecer joven o vieja. Su piel a veces se siente peluda. Puede conversar libremente con cualquier animal, excepto con los burros. Dice que esto se debe a que un burro llevó al Mesías, y por eso están marcados con su cruz, lo que significa que no son sus súbditos."
+    },
+    {
+     "h": "Los sabuesos de Dios"
+    },
+    {
+     "p": "Hay muchas formas de hombre lobo en la Europa Mítica. La mayoría utiliza la forma del lobo para expresar los deseos humanos básicos. Algunos, guiados por espíritus y entrenados dentro de una manada, expresan en cambio las virtudes de los lobos. Son guardianes intrépidos e incansables de su comunidad y su territorio."
+    },
+    {
+     "p": "Los clanes secretos de hombres lobo se encuentran en muchas regiones. La mayoría de los licántropos que sirven a la Orden de Hermes son de una clase más simple que los Caminantes nocturnos. Son personas que toman la forma de un animal, o que toman una forma que tiene los rasgos más fuertes tanto del hombre como del animal. Estos tienen las Virtudes de Cambiapieles o Cambiaformas. Algunos son similares a los Caminantes nocturnos, en el sentido de que tienen la capacidad de proyectar un phantasticum animalista a cierta distancia, después de caer en trance. Estos utilizan la Virtud de Hamr, descrita en la sección de Virtudes. Mucho más raros, y no conocidos públicamente por servir a ninguna alianza, son los Sabuesos de Dios - los hombres lobo encargados de asediar el propio Infierno."
+    },
+    {
+     "c": "Convertirse en un Sabueso de Dios"
+    },
+    {
+     "p": "Hay dos métodos para convertirse en un Sabueso de Dios. Algunos nacen siéndolo: son los nacidos con Caput galeatum o ligeramente deformados al nacer. En la pubertad, estos lobos potenciales son visitados, mientras duermen, por un espíritu que toma la forma de un niño cojo. Él los guía hacia las reuniones de tropas irregulares, pero no participa en la batalla por sí mismo. En algunas comunidades, las personas son engañadas para que se conviertan en lobos."
+    },
+    {
+     "p": "Si alguien brinda por la salud de un hombre lobo, ese Caminante nocturno puede pasar el poder extraviarse a quien hace el brindis. Para ello, el lobo no bebe por el brindis, ni da gracias por ello. En su lugar, sopla tres veces en la boca de la botella de la que procede el vino y dice: \"Como se me hizo a mí, así se te hará a ti\". Normalmente este truco es practicado por lobos ancianos que quieren retirarse de sus tareas. Es posible que los lobos pasen sus deberes a los familiares utilizando este método. Las habilidades y deberes de los Sabuesos de Dios no se transmiten generalmente a los hijos de los hombres lobo en el útero, o mordiendo a una víctima."
+    },
+    {
+     "c": "Batallas"
+    },
+    {
+     "p": "Tres veces al año - la víspera de Santa Lucía, la noche de San Juan y Pentecostés - los Sabuesos de Dios asaltan el Infierno en forma phantastica. Recogen las semillas robadas de la Tierra por los hechiceros al servicio del Infierno, para que se dispersen por el cielo y repongan la fertilidad de la Tierra. Los sabuesos de cada país, y tal vez de cada región, afirman asaltar un Infierno diferente. El Infierno en el que entran los hombres lobo puede ser una regio, y siempre se entra viajando hasta el final del mar."
+    },
+    {
+     "p": "Los Sabuesos de Dios se extravían en forma de lobo. Se enfrentan a centinelas infernales, que usan bastones de hierro como armas. También combaten a los hechiceros, que utilizan palos de escoba envueltos en colas de caballo como armas. En la mayoría de los años, cualquier manada tiene éxito. Los hombres lobo tienen la hipótesis de que una pérdida terrible sufrida por una milicia regional a veces facilita el éxito de otras milicias en ese año. Por eso, las regiones que están cerca y que, por lo tanto, llevan a cabo sus incursiones en momentos similares, pueden tener grados de éxito tan diferentes y cosechas tan distintas."
+    },
+    {
+     "p": "Algunos Sabuesos de Dios tienen la habilidad de luchar en forma de lobo phantastico cuando no viajan o asaltan el Infierno. Estos requieren la Virtud Phantasticum Versátil. Los Sabuesos de Dios inquietan los espíritus de las ovejas, comen la vitalidad del ganado, o cazan animales para refrescarse espiritualmente. Sus procesiones de celebración son cacerías. Los Sabuesos de Dios no tienen una hierba sagrada y se encuentran principalmente en áreas con pobladores de habla alemana, aunque esto incluye áreas con minorías alemanas, como Polonia."
+    },
+    {
+     "caja": "Espino blanco",
+     "p": [
+      "El espino repele a los vampiros por muchas razones. Ovidio afirma que se utiliza para marcar a un joven príncipe como protegido contra los vampiros por la antigua diosa romana Carna. La Corona de Espinas que fue colocada en la frente de Jesús era de espino, y por lo tanto es un símbolo de su sacrificio y majestad. Las espinas pueden ser usadas para pinchar los cuerpos de los muertos, para hacerlos menos capaces de sentir o caminar. Los espinos también se utilizan como setos, para marcar y hacer límites."
+     ]
+    },
+    {
+     "caja": "Asfódelo",
+     "p": [
+      "Algunos mazzeri usan racimos de asfódelo como armas durante batallas phantasticas. El asfódelo está poderosamente conectado a los muertos. Los griegos pensaban que la mayoría de los espíritus del Hades habitaban en los campos de asfódelo. También es sagrado para Perséfone, la reina del inframundo. Los romanos cultivaban asfódelo cerca de los cementerios, porque se consideraba un alimento de los muertos."
+     ]
+    },
+    {
+     "h": "Kresniki y Kudlaki"
+    },
+    {
+     "p": "Los Kresniks y Kudlak son caminantes nocturnos que se encuentran en muchas zonas eslavas, aunque los nombres varían en los dialectos regionales. Cada comunidad tiene un Kresnik como protector, y cada una tiene un hechicero que intenta robar su fertilidad, llamado Kudlak."
+    },
+    {
+     "p": "Vokudlak, de la cual Kudlak es una abreviatura, es una palabra nebulosa que puede significar hechicero, hombre lobo o vampiro. El Vokudlak vivo es un hechicero, y es capaz de maldecir a otros y robar la fertilidad de la cosecha. Es capaz de extraviarse, y su phantasticum suele ser un perro negro, un jabalí o un buey (la forma se elige en la creación del personaje). Este phantasticum es capaz de volar cuando es inmaterial. Si el Kudlak muere se convierte en una especie de vampiro. Entonces continúa en su papel de extractor de la fertilidad de la comunidad, con poderes adicionales. Para evitar que un Kudlak regrese como vampiro, es necesario clavar una estaca de espino a través de su cadáver o cortar los tendones detrás de sus rodillas."
+    },
+    {
+     "c": "Convertirse en un Kresnik o Kudlak"
+    },
+    {
+     "p": "Tanto Kresniki como Kudlaki nacen con caput galeatum, pero el de un Kresnik es claro o blanco, y el de un Kudlak es rojo o negro. En algunas zonas, si una comadrona ve que el caput galeatum es del color equivocado, anunciará en voz alta a través de las ventanas que ha nacido un Kresnik, porque se cree que esto obliga al niño a cambiar de roles. En otras comunidades, un Caminante nocturno nace con una cola vestigial o después de la muerte de su madre."
+    },
+    {
+     "p": "Los Kresniki y los kudalaki suelen ser entrenados en sus roles por los miembros más antiguos de sus tradiciones. La mayoría de los Kresniki son llamados a la batalla por primera vez a la edad de siete años, aunque algunos son llamados a los dieciocho o incluso más raramente a los veintiocho. Se refrescan espiritualmente a través de una variedad de métodos mencionados en otras tradiciones, como la bebida o el festín en forma espiritual."
+    },
+    {
+     "c": "Batallas"
+    },
+    {
+     "p": "Los Kresnik y los Kudlak luchan regularmente. Algunas batallas son estacionales, y si el Kresnik sale victorioso la comunidad prospera, mientras que si el Kudlak gana él prospera y se hace más poderoso. Otras batallas ocurren simplemente porque el espíritu extraviado del Kresnik ve que el Kudlak está a punto de atacar a alguien, e interviene. Los Kresniks suelen adoptar una de las tres formas que tienen los Kudlaks, pero su phantasticum está salpicado de color."
+    },
+    {
+     "p": "A estos personajes se les exige que tomen la Virtud Phantasticum Versátil, porque pueden usar un phantasticum con forma de animal para luchar fuera de las batallas de la fertilidad."
+    },
+    {
+     "p": "Los Kudlaks que derrotan a sus Kresnik tienen la virtud de Rico hasta la próxima batalla, y después de un número suficiente de victorias su Virtud de estatus social mejora. Los Kudlaks poderosos suelen recurrir a los poderes Infernales o feéricos, y utilizan la vida que extraen de su comunidad como un sacrificio o un objeto para el comercio, ganando poderes adicionales. Maldición es particularmente popular. Los Kresniks pueden matar a los Kudlaks si lo desean, pero deben tomar precauciones para evitar que regresen como vampiros. Incluso si el Kudlak es destruido, el Kresnik se enfrentará a un nuevo Kudlak desconocido al año siguiente."
+    },
+    {
+     "p": "Los Kresniks también se reúnen en Navidad y en los Días de las Témporas para librar batallas nocturnas. Los enemigos en las batallas nocturnas varían según la región. En algunas son hordas de hechiceros o vampiros, mientras que en otras son Caminantes nocturnos de países vecinos. A veces, cuando los países vecinos entablan batalla, los Kresniks y kudalks de una región declaran una tregua hasta que repelen a los invasores."
+    },
+    {
+     "caja": "Estadísticas y Habilidades para la transformación en llama",
+     "p": [
+      "Un personaje en forma de bola o rueda de llamas tiene una forma superficialmente similar a un elemental con un Poder de 10. El personaje no tiene la naturaleza mágica de un elemental, y carece de su Puntuación de Poder, pero físicamente tiene las características de tal elemental. Esto da Características de Astucia 0, Percepción -8, Comunicación -8, Presencia 0, Fuerza +4, Vitalidad +2, Destreza +4, Rapidez +2.",
+      "La Inteligencia humana del personaje reemplaza la puntuación de Astucia. Para todas las demás Características, si tanto la forma elemental como la forma humana tienen una puntuación negativa, se utilizará la puntuación más baja. Si tanto la forma elemental como la humana tienen una puntuación positiva, se utilizará la más alta. Si las formas humana y elemental tienen una puntuación positiva y otra negativa, se sumarán las dos Puntuaciones.",
+      "El personaje puede usar cualquiera de las Habilidades de su forma humana que una bola de fuego es físicamente capaz de usar. Esto incluye la habilidad de sentir el calor y la ubicación de los objetos por las diferencias de temperatura. En forma de llama el personaje es capaz de usar Clarividencia para encontrar amigos y enemigos en forma phantastica. La tremenda penalización que sufren los Taltós a la Percepción en forma de fuego les impide servir como líderes efectivos de grupos. Las Habilidades que se basan en el razonamiento y la experiencia del personaje permanecen disponibles. El personaje puede usar la habilidad de Pelea para luchar, y hace Daño de fuego +5.",
+      "Los niveles de heridas no cambian entre las formas, aunque la forma de fuego es invulnerable al fuego mundano y a las armas de madera. Los personajes que golpean un Taltós en forma elemental sin armas, por ejemplo otros Taltós que usan cuernos o dientes, sufren +5 Daño de fuego por cada Ataque (Penetración 0). Si el personaje se extingue completamente, muere.",
+      "Algunos Taltós tienen una sensación de hambre continua y persistente cuando están en forma humana, pero la forma de fuego hace que esto sea mucho más severo (Rasgo de personalidad: Hambre +3)"
+     ]
+    },
+    {
+     "h": "Mazzeru"
+    },
+    {
+     "p": "Los mazzeri son una tradición corsa de Caminantes nocturnos. Algunos luchan contra las brujas infernales o mazzeri de los pueblos de los alrededores, al igual que sus homólogos de otras tierras. Los mazzeri usan tallos de asfódelo como armas. Todos los mazzeri también tienen un deber extra. Son forzados a extraviarse, y cazar, a través de la noche corsa. Algunos toman forma animal, mientras que otros conservan la forma humana y usan armas. En estas visiones, el mazzeru no tiene otra opción que matar a uno o más animales. Luego, al inspeccionar el rostro de cada animal muerto, el mazzeru puede determinar a qué aldeano representa. Aquellos que son asesinados por un mazzeru es probable que mueran en un período de tiempo determinado - tan sólo tres días en algunas aldeas, hasta un año en otras."
+    },
+    {
+     "p": "Hay que tener en cuenta que el mazzeru no puede elegir a quién, o incluso si, matar. Aquellos mazzeri que aceptan esto, y eligen tener sueños perturbadores sin que esto afecte su vida despierta, no ganan un Defecto. Algunos mazzeri se sienten de alguna manera responsables de las muertes que prevén, e intentan evitarlas. Estos mazzeri tienen un Defecto de Historia, y pueden, con algo de cuidado, salvar a aquellos que han cazado en sus sueños."
+    },
+    {
+     "h": "Taltós"
+    },
+    {
+     "p": "Los Taltós descritos aquí son Caminantes nocturnos húngaros. Los Taltós se mencionan brevemente en House of Hermes: Societates en la página 169, y se sugieren como una variante regional de los Pharmacopeians. Esta confusión surge porque el término Taltós se refiere a un papel social - el hechicero errante. Por mucho que sea posible tener tres brujas, cada una con poderes completamente diferentes, de manera similar en la Europa Mítica los personajes que tienen el estilo de vida de un Taltós serán etiquetados como Taltós."
+    },
+    {
+     "p": "Estrictamente, un Taltós era un chamán magiar con toda la gama de poderes comunes a su tradición. Estos son desconocidos en la Europa Mítica. Hungría se convirtió al cristianismo hace siglos, y entre la presión de la Iglesia, la competencia por los aprendices con la Casa Tremere, y el movimiento del Axis Magica de la Casa Criamon, la tradición se ha desvanecido de modo que los modernos Taltós sin el Don tienen cada uno sólo una parte del poder de sus antepasados."
+    },
+    {
+     "c": "Convertirse en un Taltós"
+    },
+    {
+     "p": "Los Taltós son marcados por Dios dentro del útero: esta marca suele aparecer como una deformidad menor, como dedos extras en los pies y en las manos, o por nacer con caput galeatum o con dientes. Los niños Taltós están notablemente más hambrientos que los demás niños, y se sienten particularmente ávidos de productos lácteos, lo cual es un rasgo que continúa en la vida posterior. A la edad de siete años, el joven Taltós entra en coma durante tres días. El coma de un Taltós tiene la apariencia de una fiebre, y el Taltós balbucea palabras desconectadas mientras su espíritu se extravía. El joven Taltós usualmente esconde su cuerpo en algún lugar seguro, pero los Taltós no mueren si sus cuerpos son movidos."
+    },
+    {
+     "p": "Durante el primer coma, que dura tres días, el joven Taltós es visitado por un Taltós más viejo en forma de vaca o caballo. Es usual en algunas áreas que el Taltós iniciador sea del género opuesto al del iniciado. Los dos pelean, y si el joven Taltós fracasa, se convierte en un medio Taltós, como se describe en la sección de Virtudes Menores. Si sale victorioso, el joven Taltós se enfrenta a otras iniciaciones."
+    },
+    {
+     "p": "Las iniciaciones del joven Taltós son arduas y dolorosas. Son búsquedas de visiones que requieren que el niño sea cortado en pedazos, sus huesos contados, y luego hervidos en un caldero para devolverlo a la vida. Afortunadamente este daño no se refleja en el cuerpo mundano. Las búsquedas oníricas también implican trepar a los árboles más altos del bosque mientras son distraídos y ayudados por los espíritus. Esto representa escalar el Gran Árbol que mantiene el mundo unido. No hay ningún registro de que un joven Taltós haya fallado en estas pruebas posteriores, así que o todos los jóvenes Taltós tienen éxito, o algo terrible les pasa a los que fallan."
+    },
+    {
+     "c": "Batallas de Taltós"
+    },
+    {
+     "p": "Se requiere un Taltós completamente iniciado para luchar por la fertilidad de su pueblo. El combate se realiza tres veces al año, o una vez cada siete años, dependiendo del lugar. Los Taltós luchan en forma de caballos, toros o llamas (la forma se selecciona cuando se gana la virtud por primera vez). Entre sus enemigos se encuentran las brujas infernales, los muertos, los diabolistas y los caminantes nocturnos de otras regiones. Las formas animales y elementales de todos los Taltós de una sola milicia son del mismo color, por lo que los compañeros y los enemigos son evidentes cuando las milicias luchan."
+    },
+    {
+     "p": "Las batallas de los Taltós se libran en forma incorpórea en el cielo. Las batallas a menudo perturban las nubes y causan la lluvia. Algunos Taltós pueden usar su phantastica inhumana para el combate fuera de sus batallas de fertilidad, y para causar tormentas. Estos Taltós tienen la virtud del Phantasticum Versátil."
+    },
+    {
+     "p": "Los Taltós se refrescan espiritualmente comiendo enormes cantidades de comida durante el día que sigue al extraviado. Algunos Taltós demandan regalos de comida, particularmente pan y queso, de los campesinos, y amenazan con causar tormentas que destruirían las cosechas si no son apaciguados. En otros lugares, cuando hay una sequía la gente local da regalos a sus Taltós para animarlos a luchar una batalla que causa una tormenta."
+    },
+    {
+     "caja": "Rothiger, Compañero Sabueso de Dios",
+     "p": [
+      "Características: Int 0, Per +1, Pre 0, Com 0, Fue +1, Vit +1, Des 0, Rap +2 Tamaño: 0 Edad: 21 (21)",
+      "Puntuación de confianza: 1 (3)",
+      "Virtudes y defectos: Errante (trabajador agrícola itinerante); Caminante nocturno; Intuición, Phantasticum versátil; Secreto oscuro (es un hombre lobo que no puede controlar sus ganas de matar animales); Compulsión (menor: le encanta matar cosas en forma de lobo, lo que le obliga a migrar a menudo para evitar ser detectado), Propósito elevado (buscó su papel de Caminante nocturno).",
+      "Rasgos de personalidad: Lealtad (manada) +3, Disfruta de la caza +3 Combate:",
+      "Pelea: Inic +2, Ataque +5, Defensa +6, Daño +3 Aguante: +1 Niveles de Fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-5), -3 (6-10), -5 (11-15), Incapacitado (16-20), Muerto (21+) Habilidades: Atletismo 2 (correr), Atención 1 (animales), Regatear 1 (comida y alojamiento), Pelea 3 (cuchillo), Socializar 2 (fiestas agrícolas), Don de gentes 1 (campesinos), Alemán 5 (campesinos), Embaucar 3 (cubrir sus huellas), Caza 1 (caza menor), Conocimiento de la manada 2 (historia), Profesión: jornalero 1 (matanza), Clarividencia* 2 (demonios), Supervivencia 1 (afueras de los asentamientos), Nadar 2 (agua helada).",
+      "* Debido a la virtud Caminante nocturno, y sólo disponible para el phantasticum.",
+      "Equipo: Rothiger lleva ropa de cuero y lana. Lleva un cuchillo de cazador, que utiliza en combate en forma humana.",
+      "Carga:0 (0)",
+      "Apariencia: Un joven en forma con pelo rojo y pecas. A pesar de su edad, Rothiger no ha superado por completo la torpeza de la pubertad, pero sus reacciones son sorprendentemente rápidas.",
+      "Rothiger en forma de lobo",
+      "Características: Int 0, Per 1, Pre -2, Com 0, Fue 0, Vit +3, Des +2, Rap +2 Tamaño: -1 Puntuación de confianza: 1 (3)",
+      "Virtudes y defectos: Características mejoradas (x2), Ferocidad (cuando se tiene hambre), Vigoroso, Oído fino, Compulsión ( matar), Infame Cualidades: Agresivo, Recio, Sentido del olfato agudizado, Animal de manada/Líder de manada, Depredador persecutor, Buen oído, Pelaje espeso, Capacidad vocal Combate:",
+      "Dientes: Inic +2, Ataque +14, Defensa +12, Daño +2 Aguante: +4 Niveles de Fatiga: OK, 0/0, -1/-1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-4), -3 (5-8), -5 (9-12), Incapacitado (13-16)",
+      "Habilidades: Atletismo 5 (carrera de distancia), Atención 3 (olor), Pelea 8* (dientes), Caza 5 ( rastro por olor), Supervivencia 3 (invierno)",
+      "* Los jugadores que busquen Habilidades más allá del máximo humano normal para una edad determinada, debido a la habilidad innata de una forma animal, deben negociar con sus Tropas.",
+      "Rothiger puede ser utilizado como un hombre lobo villano sin cambios estadísticos."
+     ]
+    },
+    {
+     "p": "Los Taltós que continúan en su papel toda su vida son los más adecuados como personajes de jugador, pero muchos Taltós sirven sólo por un breve período. Algunos pierden todas sus habilidades a la edad de quince años. Otros pierden una porción de sus poderes, mientras que algunos los retienen pero dejan de identificarse públicamente como Taltós."
+    }
+   ]
+  },
+  {
+   "id": "e-integracion",
+   "n": "Compañeros e integración",
+   "pags": "132-134",
+   "pdf": 132,
+   "bloques": [
+    {
+     "h": "Compañeros Míticos"
+    },
+    {
+     "p": "Las tradiciones de Caminantes nocturnos que se encuentran en la parte de Europa de la Orden de Hermes varían en poder, y los individuos dentro de cada tradición regional son igualmente diversos. La mayoría de las tradiciones producen personajes adecuados a los roles de grogs o compañeros. Algunas proveen personajes de suficiente poder para ser diseñados como Compañeros Míticos."
+    },
+    {
+     "p": "Sin embargo, se anima a los jugadores a construir sus propias tradiciones, ya sea incorporando la Virtud de Caminante nocturno en un paquete para una nueva tradición, o seleccionando la Virtud de Caminante nocturno como complemento de una de las otras tradiciones que se encuentran en este libro. Algunos mazzerus afirman ser Brujas Rurales durante el día y cazadores de sueños por la noche, por ejemplo, y algunos de los vitkir poseen la habilidad de extraviarse."
+    },
+    {
+     "h": "Integración Hermética"
+    },
+    {
+     "p": "Los miembros de las tradiciones de Caminante nocturno han prestado servicio a la Orden con frecuencia. Las variedades más débiles de Caminante nocturno, que tienen la habilidad de usar Clarividencia y herir a los espíritus, son apreciadas como guardianes. Aquellos que son capaces de viajar de forma rápida e invisible son valorados como exploradores por las casas militantes. Aquellos que pueden tomar forma material a distancia, y regresar con los objetos que roban, son excelentes espías y saboteadores."
+    },
+    {
+     "p": "Aunque los Caminantes nocturnos con el Don podrían ser teóricamente inducidos en la Orden como Compañeros con el Don (ver Houses of Hermes: Societates, página 107) sería difícil que se formaran linajes. Ser Caminante nocturno no se enseña: es algo que el Caminante nocturno simplemente sabe una vez que se une a su tradición. Además, parece haber un mecanismo que divide a aquellos que son llamados a servir como Caminantes nocturnos, y a actuar como guardianes de su comunidad, de aquellos con el Don, cuya mancha sobrenatural les impide integrarse a la sociedad."
+    },
+    {
+     "p": "Hay una interesante, aunque parcial, excepción a este problema. Los Sabuesos de Dios, que son poco entendidos por la Orden de Hermes, tienen la capacidad de pasar su habilidad extravagante a quien quieran, utilizando el ritual de brindis descrito en su sección. El Sabueso pierde el poder después de que su sucesor haga el brindis, pero si los personajes fueron capaces de convencer a una manada de que eran guardianes más hábiles que otros candidatos, es posible que una alianza de magos pueda ser nombrada como Sabuesos, y pasar su Virtud a un solo miembro de cada generación subsiguiente."
+    },
+    {
+     "h": "Integración parcial en curso"
+    },
+    {
+     "p": "La integración del poder de Caminante nocturno en la teoría Hermética está más cerca de lo que la mayoría de los magos imaginan, porque el proceso de incorporación ya ha comenzado. Los magos herméticos asumen que el ritual del certamen desciende de la magia tesaliana dada a Bonisagus por Trianoma o su hermana Viea, pero esto es falso. El ritual del certamen se basa en las batallas espirituales de los Caminantes nocturnos."
+    },
+    {
+     "c": "Los orígenes lapones del"
+    },
+    {
+     "p": "CERTAMEN"
+    },
+    {
+     "p": "Los chamanes de Laponia que se desean daño mutuamente pueden encontrarse en forma phantastica, el phantasticum de cada uno corre hacia el otro y le golpea salvajemente. Sin embargo, las heridas sufridas no aparecen en los cuerpos de los chamanes. En cambio, sufren una creciente fatiga a medida que sus phantasticum son heridos. Si son particularmente apasionados en la batalla, los chamanes pueden forzar a su forma phantastica a estrellarse, lo que deja a un chamán inconsciente y a veces provoca algo similar a una experiencia temporal de Crepúsculo. Las ilusiones construidas durante el certamen son la débil phantastica de los magos herméticos."
+    },
+    {
+     "p": "Las virtudes que permiten a un mago realizar certamen están incluidas, gratis y sin nombre, en el paquete de la Virtud Magus hermético. Se trata de una Virtud Menor para la capacidad de realizar certamen, y una Virtud Mayor para la capacidad de realizar certamen sin desarrollar una Habilidad Sobrenatural específica. Los magos herméticos no tienen una puntuación de certamen, al igual que los Caminantes nocturnos no tienen una puntuación de Caminante nocturno."
+    },
+    {
+     "p": "Un personaje que complete un Avance Mayor puede ampliar la capacidad Hermética para realizar certamen, de modo que abarque los poderes de los verdaderos Caminantes nocturnos. Los Magos de la Casa Tremere ya han conseguido cierta Aprehensión en este campo: los efectos que esta Aprehensión se expresan como su Virtud de la Casa: Focus (Certamen). Esta Virtud puede perderse cuando se integre el Virtud de Caminante nocturno, dependiendo de la investigación realizada. Los personajes Tremere creados después de la integración, a discreción de cada tropa, pueden conservar el Focus certamen, cambiarlo por un Focus alternativo, o perder el Focus y permitir que los personajes Tremere seleccionen Caminante nocturno a costa de dos Virtudes menores añadidas."
+    },
+    {
+     "p": "Estos Caminantes nocturnos herméticos son más y menos versátiles que otras tradiciones de Caminante nocturno. Su forma phantastica, siempre que permanezcan incorpóreos, puede tener casi cualquier forma, como las ilusiones creadas en el ritual del certamen. La forma phantastica corpórea de estos personajes, sin embargo, es siempre una sola forma que refleja su par más alto de Técnica y Forma. Un personaje con el par Creo Animal, por ejemplo, puede tener un animal particular como su forma. Los personajes cuyo par primario no tienen una forma material evidente, como los maestros Mentem e Imaginem, tienen en cambio la forma humana."
+    },
+    {
+     "c": "La Senda de las apariencias"
+    },
+    {
+     "p": "Los magos Criamon Senior que siguen La Senda de las apariencias tienen la habilidad de viajar con los espíritus, pero no pueden generar un phantasticum. Algunos de ellos descienden de una tradición chamánica, pero no militar, nativa de la zona de la Cueva de las Sombras Retorcidas. La prima actual, Muscaria, recibe su nombre del intoxicante hongo que utilizaban, aunque ni ella ni su maestro siguen esa Senda."
+    },
+    {
+     "p": "Los magos Criamon saben que el filósofo y matemático griego Pitágoras fue capaz de parecer estar en dos ciudades distantes al mismo tiempo. Los que están en la Senda de las apariencias hipotetizan un vínculo entre las matemáticas pitagóricas y el éxtasis. La recuperación de las reliquias pitagóricas podría conceder la Aprehensión para el Avance necesario para iniciar a los magos en este poder."
+    },
+    {
+     "p": "Este es un Avance Menor para un investigador que ha dominado la Estación de Paso a través de las apariencias, o un Avance Mayor para uno que no ha hecho esto. Esto permitirá a los Magos de la Senda de las apariencias reemplazar los efectos actuales de la Estación de Paso a través de las apariencias con una variante de la Virtud Caminante nocturno que no requiere batallas espirituales, y permite un phantasticum humano."
+    },
+    {
+     "p": "Los primeros practicantes de este misterio notarán rápidamente la similitud con el certamen, y pueden permitir que esta información llegue a sus compañeros de casa en la Senda del Caminante al revés. Estos violentos magos pueden intentar desarrollar un Caminante nocturno basado en el certamen, como se detalla en la sección anterior."
+    },
+    {
+     "caja": "Arno, un compañero Benandante",
+     "p": [
+      "Características: Int +1, Per 0, Pre 0, Com 0, Fue +2, Vit +1, Des +1, Rap +1 Tamaño: 0 Edad: 21 (21)",
+      "Puntuación de confianza: 1 (3)",
+      "Virtudes y defectos: Artesano; Caminante nocturno; Sentir el bien y el mal, Duro; Secreto oscuro (vive en una comunidad que persigue a los benandanti); Fuertes lazos familiares, Propósito elevado Rasgos de personalidad: Devoto +2, Práctico +1 Combate:",
+      "Garrote y Escudo: Inic +1*, Ataque +9, Defensa +10, Daño +5 *Incluye carga, que es el resultado de una armadura phantastica que Arno no utiliza en las batallas que se libran en la vigilia.",
+      "Aguante: +8 Niveles de Fatiga: OK, 0, -1, -3, -5, Inconsciente Penalizaciones por heridas: -1 (1-5), -2 (6-10), -3 (11-15), Incapacitado (16-20), Muerto (21+)",
+      "Habilidades: Atención 2 (campo de batalla), Atletismo 1 (correr), Regatear 1 (bienes domésticos), Pelea 1 (enemigos sobrenaturales), Socializar 1 (sábados), Manofactura: Herrero 5 (herramientas agrícolas), Don de Gentes 2 (festivales), Conocimiento del pueblo 3 (peligros sobrenaturales), Clarividencia* 3 (fantasmas), Sentir el bien y el mal 3 (brujas infernales), Un Arma 5 ( garrote), Hablar italiano 5 (plebeyos)",
+      "* Debido a la Virtud Caminante nocturno; sólo disponible para el phantasticum.",
+      "Equipo: Arno utiliza un palo de hinojo en las batallas nocturnas, lleva un chaleco con escamas de cuero y un escudo redondo.",
+      "Carga:-1 (3)",
+      "Apariencia: Arno es un joven herrero, y es obvio por su constitución que hace trabajos pesados con sus manos. Mantiene su pelo y su barba cortos por seguridad. Sus ojos son marrones, y su pelo es negro: más negro cuando ha estado trabajando en la forja de su tío.",
+      "Arno es fácilmente rediseñable como un malandanti, un malvado Caminante nocturno. Para representar su recompensa por servir al mal, reemplaza la Virtud Sentir el bien y el mal con la Virtud Bendición de Venus, y mueve los puntos gastados en la habilidad relacionada a Encanto 2 (mujeres), y a Embaucar 2 (mujeres). Los malandanti de la región de Arno usan tallos de sorgo como lanzas, por lo que cambian la especialización de Un Arma Habilidad a lanza. Sus nuevas estadísticas de combate son Lanza corta y escudo: Inic +2*, Ataque +9, Defensa +9, Daño +7, con su Iniciativa penalizada por una armadura phantastica que no usaría durante las horas de vigilia.",
+      "Para usar a Arno como un fantasma débil, simplemente dale un Poder Mágico de 10 para otorgarle una resistencia mágica limitada, y que gaste un punto de Poder cada vez que cambie de inmaterial a sólido. En cualquiera de las dos formas, la lanza de Arno puede dañar a los personajes que están en forma corpórea."
+     ]
+    },
+    {
+     "h": "Semillas de Saga"
+    },
+    {
+     "p": "Los Caminantes nocturnos individuales son más débiles que los Magos Herméticos, y deben tener cuidado para manipular las situaciones de manera que sus poderes les proporcionen una ventaja."
+    },
+    {
+     "c": "Como enemigos"
+    },
+    {
+     "p": "Las milicias de Caminantes nocturnos son lo suficientemente poderosas como para amenazar directamente a los magos jóvenes, pero los enemigos que tienen la habilidad de extraviarse son extremadamente peligrosos en las disputas de larga duración. Los Caminantes nocturnos no tienen ningún poder, por lo que no se mantienen a raya por el Aegis de la alianza. Pueden caminar directamente a través de los muros que la mayoría de las alianzas usan para defender sus suministros, y los Caminantes nocturnos pueden elegir ser invisibles. Son capaces de obtener información, robar pequeños objetos, y realizar sabotajes con una simplicidad que es impresionante."
+    },
+    {
+     "p": "La casa Tremere es consciente del potencial militar de los Caminantes nocturnos, y utilizó algunos de ellos durante la Guerra del Cisma con buenos resultados. Su problema es que ser Caminante nocturno no se puede aprender: por lo tanto, la Casa no puede simplemente entrenar a un ejército capaz de atravesar paredes. Necesitan llegar a acuerdos con grupos preexistentes, y estos son provisionales porque los patrones sobrenaturales de los grupos de Caminantes nocturnos evitan a los magos."
+    },
+    {
+     "p": "Si una Casa militarista llega a conocer la transmisibilidad de la maldición de los Sabuesos de Dios, entonces podría ser capaz de manipular la pertenencia a una manada de Caminantes nocturnos. Usado discretamente, esto podría ser un activo de valor militar decisivo."
+    },
+    {
+     "c": "Como aliados"
+    },
+    {
+     "p": "Los Caminantes nocturnos están en un constante estado de guerra. Esto significa que los magos pueden intercambiar favores con los capitanes de las milicias, o con los Caminantes nocturnos individuales, si pueden ser identificados. Los Caminantes nocturnos no son agentes insurgentes entrenados, por lo que no se puede esperar que realicen misiones que requieran Puntuaciones de Habilidades excepcionales, pero por el simple hecho de espiar, robar o asesinar, son excelentes agentes."
+    },
+    {
+     "p": "Retorno de los Taltós"
+    },
+    {
+     "p": "Los modernos Taltós son un recuerdo de los chamanes magiares de la época pagana. Se decía que eran capaces de predecir el futuro, eran sobrehumanamente fuertes, podían hacer concebir a las mujeres con simples encantamientos, se transformaban en caballos y volaban a través del viento. Podían subir por el Gran Árbol a otros mundos. No podían morir, a menos que tuvieran un heredero o que una retama fuera colocada en sus manos y luego quemada."
+    },
+    {
+     "p": "Ese último poder, -la inmortalidad hasta que el Misterio pase a otro- llegó a conocimiento de la Orden hace unos trescientos años. Magos de muchas casas buscaron a estos hechiceros limítrofes inmortales en todo tipo de lugares inhóspitos, como barcos hundidos y minas derrumbadas. No pudieron ser encontrados, por lo que los Buscadores pasaron a ocuparse de asuntos más productivos."
+    },
+    {
+     "p": "Sólo hace falta un susurro de la presencia de un chamán magiar, atrapado en algún lugar, para que los Buscadores reanuden su caza. La casa Criamon espera en secreto que un chamán Magiar de alguna manera se haya quedado atrapado en el Gran Árbol, y que cuando vuelva a bajar se sorprenda al encontrarse en la Cueva de las Sombras Retorcidas. Aparecería en una sección convenientemente segura, donde se pueda comprobar su opinión sobre el pacifismo."
+    },
+    {
+     "c": "Enemigos o Siervos de la Dama"
+    },
+    {
+     "p": "La Dama del Juego es uno de los espíritus mágicos más poderosos actualmente activos en la Europa Mítica. Ella coordina, y tal vez incluso crea, un vasto ejército personal de soldados mágicos. Es fácil sugerir que ella es simplemente un espíritu de la fertilidad, pero los magos interesados en el Juego siempre han sospechado que ella es algo más. Afirma que es anterior a los dioses olímpicos, pero cualquiera podría afirmarlo. ¿Qué hace la Orden si ella es una figura histórica que no tiene amor por la Orden, como Diedne o Viea, y está esperando un nuevo signo de debilidad?"
+    },
+    {
+     "p": "Los objetivos de la Señora podrían no estar dirigidos a la Orden, sino que podrían afectarla. Por ejemplo, ella odia a los seres feéricos y ayuda efectivamente a difundir el Dominio. Su influencia podría impactar en los lugares de reunión de muchas alianzas. La casa Jerbiton, sin embargo, probablemente buscaría ayudar a la Señora, si ese fuera su objetivo, y la casa Criamon querría hablar con ella en cualquier caso. Ella podría ser una Adulteración - una especie de sombra psíquica de un mago Criamon. O podría ser uno de los Primi desaparecidos que los mesiánicos Criamon creen que deben ser reunidos como parte del proceso que hace que la respuesta al Enigma sea evidente."
+    }
+   ]
+  }
+ ]
+}

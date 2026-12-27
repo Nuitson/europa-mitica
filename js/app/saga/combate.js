@@ -16,6 +16,7 @@ import { destello } from '../efectos.js';
 import { reglaOf } from './reglasoficiales.js';
 import { entrenadosJuntos } from './grupo.js';
 import { tamEf } from './virtudesjuego.js';
+import { anotaTirada } from './registrotiradas.js';
 
 const d10 = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10; };
 const KEYS = ['ligera', 'media', 'grave', 'incapacitado', 'muerto'];   // as HER in rules.js (not read here at load: the modules import each other)
@@ -97,6 +98,8 @@ function openDano(id) {
     const a = estres(1), b = estres(1);
     const da = a.pifia ? 0 : a.v + numv(bono.value), ag = numv(soakDe(pj)) + b.v;
     dano.value = da; agu.value = ag; calc2();
+    anotaTirada({ n: 'Daño recibido', pj: id, d: a, total: da, mod: numv(bono.value) });
+    anotaTirada({ n: 'Aguante', pj: id, d: b, total: ag, mod: numv(soakDe(pj)) });
     out.textContent = 'Daño: dado ' + a.txt + (a.pifia ? ' (pifia: sin daño)' : ' + ' + numv(bono.value) + ' = ' + da) + ' · Aguante: dado ' + b.txt + ' + ' + soakDe(pj) + ' = ' + ag + '. ' + out.textContent;
     destello(tirar, 'dado');
   });
@@ -138,6 +141,7 @@ function openRecuperacion(id) {
       const go = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar');
       go.addEventListener('click', () => {
         const r = tiraRecup(pj, k, med.value, ayuda.value, bono[k]);
+        anotaTirada({ n: 'Recuperación · ' + NOM[k], pj: id, d: r.d, total: r.total });
         out.textContent = r.txt;
         destello(go, 'dado');
         if (can) {
@@ -163,6 +167,18 @@ function limiteActividad(pj) {
   return null;
 }
 
+/* the combat figures of a character or creature, from its sheet */
+function fichaCombate(id) {
+  const pj = conId(id);
+  if (pj.tipo === 'Criatura' && pj.criatura) {   // a creature fights with its first attack and its Soak; its other attacks are on the sheet
+    const k = pj.criatura, a = (k.ataques || [])[0] || {};
+    return { pj: id, nombre: pj.nombre, ini: numv(a.ini), ata: numv(a.ata), def: numv(a.def), dan: numv(a.dan), agu: numv(k.aguante), tam: numv(pj.tam), hab: 0, esc: 0, lid: 0, heridas: {}, fl: 0 };
+  }
+  const cb = (() => { try { return combatePj(pj, calc(pj, entriesOf(id)), equipoDe(pj)); } catch (e) { return null; } })();
+  const m = cb ? cb.mano : null;
+  return { pj: id, nombre: pj.nombre, ini: m ? m.ini : numv(pjCar(pj).Rapidez), ata: m ? m.ata : 0, def: m ? m.def : 0, dan: m ? m.dan : 0, agu: cb ? cb.soak : numv(pjCar(pj).Vitalidad), tam: tamDe(pj), hab: m ? m.hab : 0, esc: m ? numv(m.escudo) : 0, lid: habLevel(calc(pj, entriesOf(id)), 'Liderazgo'), heridas: {}, fl: 0 };
+}
+
 /* ---------------------------------------------------------------- the combat assistant (máster) */
 const CLAVE = 'em:combate';
 function carga() { try { const e = JSON.parse(sessionStorage.getItem(CLAVE)); if (e && Array.isArray(e.c)) return e; } catch (x) { /* none */ } return { c: [], u: [], ronda: 0, orden: [], turno: 0, log: [], n: 1 }; }
@@ -186,16 +202,7 @@ function openCombate() {
   const protegido = c => defensoresDe(c).some(d => !fuera(d)) && c.expuesto !== E.ronda;
   const statsDe = c => { const u = unidadDe(c); return u ? C(u.vang) || c : c; };
   const nuevoId = () => 'c' + (E.n++);
-  function desdePj(id) {
-    const pj = conId(id);
-    if (pj.tipo === 'Criatura' && pj.criatura) {   // a creature fights with its first attack and its Soak; its other attacks are on the sheet
-      const k = pj.criatura, a = (k.ataques || [])[0] || {};
-      return { id: nuevoId(), pj: id, nombre: pj.nombre, ini: numv(a.ini), ata: numv(a.ata), def: numv(a.def), dan: numv(a.dan), agu: numv(k.aguante), tam: numv(pj.tam), hab: 0, esc: 0, lid: 0, heridas: {}, fl: 0 };
-    }
-    const cb = (() => { try { return combatePj(pj, calc(pj, entriesOf(id)), equipoDe(pj)); } catch (e) { return null; } })();
-    const m = cb ? cb.mano : null;
-    return { id: nuevoId(), pj: id, nombre: pj.nombre, ini: m ? m.ini : numv(pjCar(pj).Rapidez), ata: m ? m.ata : 0, def: m ? m.def : 0, dan: m ? m.dan : 0, agu: cb ? cb.soak : numv(pjCar(pj).Vitalidad), tam: tamDe(pj), hab: m ? m.hab : 0, esc: m ? numv(m.escudo) : 0, lid: habLevel(calc(pj, entriesOf(id)), 'Liderazgo'), heridas: {}, fl: 0 };
-  }
+  const desdePj = id => Object.assign({ id: nuevoId() }, fichaCombate(id));
   const box = h('div', { class: 'cbt' });
   let close = null;
   const num = (c, k, ph, w) => inp(String(c[k] == null ? '' : c[k]), v => { c[k] = v === '' ? 0 : Number(v); guarda(); }, { type: 'number', inputmode: 'numeric', 'aria-label': ph, placeholder: ph, style: 'width:' + (w || 4.6) + 'em' });
@@ -211,7 +218,9 @@ function openCombate() {
     const base = defensa ? (proy ? numv(s.hab) + numv(s.esc) : s.def) : s.ata;
     let bono = 0, partes = [];
     if (u && u.bonoPx && u.bono && u.bono.a === (defensa ? 'def' : 'ata')) { bono += u.bonoPx || 0; partes.push('grupo +' + (u.bonoPx || 0)); }
-    return { d: d, total: d.pifia ? 0 : d.v + base + m + bono, base: base, malus: m, partes: partes };
+    const total = d.pifia ? 0 : d.v + base + m + bono;
+    anotaTirada({ n: defensa ? 'Defensa' : 'Ataque', pj: c.pj, pjN: c.nombre, d: d, total: total, mod: base + m + bono, oculta: c.pj ? undefined : true });
+    return { d: d, total: total, base: base, malus: m, partes: partes };
   }
   function bonoGrupo(u) {
     const l = C(u.lider) || C(u.vang), lid = numv(l && l.lid);
@@ -289,6 +298,7 @@ function openCombate() {
     const unid = [];
     E.c.filter(c => !unidadDe(c) || unidadDe(c).vang === c.id).forEach(c => { if (!fuera(c)) unid.push({ id: c.id, nombre: unidadDe(c) ? unidadDe(c).nombre : c.nombre, t: estres(1) }); });
     unid.forEach(x => { const c = C(x.id), s = statsDe(c); x.tot = (x.t.pifia ? 0 : x.t.v) + numv(s.ini) + malus(s); });
+    unid.forEach(x => { const c = C(x.id); anotaTirada({ n: 'Iniciativa', pj: c.pj, pjN: x.nombre, d: x.t, total: x.tot, oculta: c.pj ? undefined : true }); });
     // ties: roll again only among those tied
     const ord = unid.slice().sort((a, b) => b.tot - a.tot);
     const grupos = {}; ord.forEach(x => { (grupos[x.tot] = grupos[x.tot] || []).push(x); });
@@ -418,6 +428,7 @@ function openPeligros(preselect) {
   function tiradaVit(txtAg, k, df) {
     const id = quien.value, d = dadoEstres(), t = d.v + vit(id);
     const ok = t >= df;
+    anotaTirada({ n: 'Vitalidad (' + txtAg + ')', pj: id, d: d, total: t, fd: df, exito: ok });
     res.textContent = (S.pj[id] || {}).nombre + ': Vitalidad ' + sgn(vit(id)) + ' + dado ' + d.v + ' = ' + t + ' contra ' + df + ': ' + (ok ? 'solo una pequeña molestia.' : 'sufre ' + (k ? NOM[k].toLowerCase() : 'una herida') + '.');
     if (!ok && k) { const b = h('button', { type: 'button', class: 'btn', onclick: () => { aplicaHerida(id, k); toast('Herida anotada.'); } }, 'Anotar la herida'); res.appendChild(document.createTextNode(' ')); res.appendChild(b); }
     destello(null, 'dado');
@@ -442,6 +453,8 @@ function openPeligros(preselect) {
   tirarLes.addEventListener('click', () => {
     const id = quien.value, p = conId(id), a = estres(1), b = estres(1);
     const bono = numv(fuente.value) * numv(sup.value), da = a.pifia ? 0 : a.v + bono, ag = soakDe(p) + b.v, k = nivelHerida(da - ag, tamDe(p));
+    anotaTirada({ n: 'Daño (lesión)', pj: id, d: a, total: da, mod: bono });
+    anotaTirada({ n: 'Aguante', pj: id, d: b, total: ag, mod: soakDe(p) });
     res.textContent = p.nombre + ': daño ' + a.txt + (a.pifia ? ' (pifia: sin daño)' : ' + ' + bono + ' = ' + da) + ' contra Aguante ' + soakDe(p) + ' + dado ' + b.v + ' = ' + ag + ': ' + (k ? NOM[k] + '.' : 'sin herida.') + ' Se aplica cada asalto (6 s) en calor y corrosión.';
     if (k) { const bt = h('button', { type: 'button', class: 'btn', onclick: () => { aplicaHerida(id, k); toast('Herida anotada.'); } }, 'Anotar la herida'); res.appendChild(document.createTextNode(' ')); res.appendChild(bt); }
     destello(tirarLes, 'dado');
@@ -489,6 +502,7 @@ function openFatiga(id) {
   const tira = h('button', { type: 'button', class: 'btn ghost' }, 'Tirada de Fatiga (esfuerzo breve)');
   tira.addEventListener('click', () => {
     const d = estres(1), vit = numv(pjCar(pj).Vitalidad), t = (d.pifia ? 0 : d.v) + vit - carga, ok = t >= 6, pierde = d.pifia ? 2 : ok ? 0 : 1;
+    anotaTirada({ n: 'Fatiga', pj: id, d: d, total: t, fd: 6, exito: ok });
     out.textContent = 'Dado ' + d.txt + ' + Vitalidad ' + sgn(vit) + (carga ? ' − Carga ' + carga : '') + ' = ' + t + ' contra 6: ' + (pierde ? 'pierde ' + pierde + (pierde === 1 ? ' nivel' : ' niveles') + ' de Fatiga.' : 'aguanta.');
     if (pierde && can) { const b = h('button', { type: 'button', class: 'btn', onclick: () => { poner(Math.min(tr.length - 1, numv((S.pj[id] || pj).fatiga) + pierde)); b.disabled = true; } }, 'Anotarlo'); out.appendChild(document.createTextNode(' ')); out.appendChild(b); }
     destello(tira, 'dado');
@@ -497,7 +511,7 @@ function openFatiga(id) {
   const activo = h('input', { type: 'checkbox', 'aria-label': 'Sigue activo' });
   const mit = h('input', { type: 'checkbox', 'aria-label': 'Tirada de Vitalidad superada' });
   const vitBtn = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar Vitalidad 9');
-  vitBtn.addEventListener('click', () => { const d = estres(1), t = d.v + numv(pjCar(pj).Vitalidad); mit.checked = t >= 9; out.textContent = 'Vitalidad: dado ' + d.v + ' + ' + numv(pjCar(pj).Vitalidad) + ' = ' + t + (t >= 9 ? ': se recupera en la mitad de tiempo.' : ': tiempo normal.'); destello(vitBtn, 'dado'); });
+  vitBtn.addEventListener('click', () => { const d = estres(1), t = d.v + numv(pjCar(pj).Vitalidad); mit.checked = t >= 9; anotaTirada({ n: 'Vitalidad (descanso)', pj: id, d: d, total: t, fd: 9, exito: t >= 9 }); out.textContent = 'Vitalidad: dado ' + d.v + ' + ' + numv(pjCar(pj).Vitalidad) + ' = ' + t + (t >= 9 ? ': se recupera en la mitad de tiempo.' : ': tiempo normal.'); destello(vitBtn, 'dado'); });
   const desc = conIcono(h('button', { type: 'button', class: 'btn' }, 'Descansar'), 'hoguera');
   desc.addEventListener('click', () => {
     const r = descansa(S.pj[id] || pj, numv(mins.value), activo.checked, mit.checked);
@@ -518,4 +532,4 @@ const REINOS = [['', 'Ninguno'], ['magica', 'Mágico'], ['divina', 'Divino'], ['
 /* the aura against a power of a realm: the modifier and the extra botch dice (Interacción entre reinos) */
 const interaccion = (aura, nivel, poder) => ({ mod: realmMod(aura, nivel, poder), pifia: botchDice(aura, nivel, poder) });
 
-export { descansa, estres, gravedad, interaccion, KEYS, limiteActividad, nivelHerida, openCombate, openDano, openFatiga, openPeligros, openRecuperacion, REINOS, tiraRecup };
+export { descansa, fichaCombate, estres, gravedad, interaccion, KEYS, limiteActividad, nivelHerida, openCombate, openDano, openFatiga, openPeligros, openRecuperacion, REINOS, tiraRecup };

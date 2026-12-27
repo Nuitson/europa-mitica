@@ -3,13 +3,13 @@ import { imgVd } from '../imagenvd.js';
 import { ARTS, ARTS_F, ARTS_T, artVar, avisaEmbed, cancelaEmbed, fmt, h, load, norm, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
 import { conAvances } from '../saga/avances.js';
-import { ABIL_CATS, ABIL_STD, CASAS, CAT_OF, CHARS, S, TIPOS, tkey } from '../saga/state.js';
+import { ABIL_CATS, ABIL_STD, CASAS, CAT_OF, CHARS, claveOficio, filaHab, S, TIPOS, tkey, usoOficio } from '../saga/state.js';
 import { CHAR_DESC, TAM_DESC } from '../saga/state.js';
 import { retratoPj } from '../saga/imagenes.js';
 import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, monogram, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { ESPECIALES } from '../saga/magiaregla.js';
-import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, catHab, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, seccionPj, isRitual, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
+import { abCost, abLvl, afHab, afXp, artCost, artLvl, calc, canWrite, catHab, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, seccionPj, isRitual, manaHab, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
 import { tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
@@ -463,7 +463,7 @@ function viewEditor(id, override, opts) {
       objSel.addEventListener('change', () => {
         vdMutate(() => { x.obj = objSel.value; });
         objSel.classList.toggle('need', !objSel.value);
-        if (kind === 'hab' && x.obj && !d.hab.some(y => tkey(y.n) === tkey(x.obj))) d.hab.push({ n: x.obj, cat: guessCat(x.obj), esp: '', base: 0 });
+        if (kind === 'hab' && x.obj && !filaHab(d.hab, x.obj)) d.hab.push({ n: x.obj, cat: guessCat(x.obj), esp: '', base: 0 });
         drawHab(); drawArts(); refresh();
       });
       objCell = h('label', { class: 'cell vd-o', 'data-l': 'Se aplica a' }, objSel);
@@ -690,8 +690,9 @@ function viewEditor(id, override, opts) {
   const habGrid = h('div', { class: 'hab-grid', id: 'hab-grid', lang: 'es' });
   const espBox = h('div', { class: 'hab-esp' });
   const abDl = datalist('dl-hab', Object.values(ABIL_STD).flat().concat(...Object.values(S.pj).map(p => (p.hab || []).map(x => x.n))));
-  const rowOf = n => d.hab.find(x => tkey(x.n) === tkey(n));
-  const seasonXp = n => { const live = now.hab.find(y => tkey(y.n) === tkey(n)); return live ? live.xp - live.base : 0; };
+  const rowOf = n => filaHab(d.hab, n);
+  const seasonXp = n => { const live = filaHab(now.hab, n); return live ? live.xp - live.base : 0; };
+  const verOficios = new Set();   // the sections of trades that are shown whole
   /* the abilities on screen, by category: the standard list always, then the character's own (languages, lores, crafts…) */
   function habList() {
     const groups = new Map(ABIL_CATS.map(c => [c, []]));
@@ -699,9 +700,13 @@ function viewEditor(id, override, opts) {
     // the supernatural Abilities: only those a virtue of the sheet grants (or that already have px)
     const sob = sobGranted(d);
     const conPx = n => { const r = rowOf(n); return !!(r && numv(r.base) > 0) || seasonXp(n) > 0; };
+    // (a trade the sheet has, written any way, goes by the sheet's name)
+    const mios = new Set(d.hab.filter(x => x.cat !== 'Reputaciones').map(x => claveOficio(x.n)).filter(Boolean));
     Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => {
       if (c === 'Sobrenaturales' && !sob.has(n) && !conPx(n)) return;
-      seen.add(tkey(n)); groups.get(c).push({ n: n, std: true });
+      const of = claveOficio(n);
+      if (of && mios.has(of)) return;
+      seen.add(tkey(n)); groups.get(c).push({ n: n, std: true, oficio: !!of });
     }));
     sob.names.forEach(n => { if (!seen.has(tkey(n)) && !ABIL_STD.Sobrenaturales.some(s => sob.has(s) && tkey(s) === tkey(n))) { seen.add(tkey(n)); groups.get('Sobrenaturales').push({ n: n, std: false, cat: 'Sobrenaturales' }); } });
     const own = [];
@@ -716,7 +721,7 @@ function viewEditor(id, override, opts) {
   }
   function habCell(a, F, cap, cat) {
     const k = tkey(a.n), extra = seasonXp(a.n);
-    const on = F.af.hab.has(k), m = multPx(F, a.n, cat), b = F.mana.hab[k] || 0;
+    const on = afHab(F, a.n), m = multPx(F, a.n, cat), b = manaHab({ fx: F }, a.n);
     const r0 = rowOf(a.n);
     const lv = h('output', { class: 'hg-lv', 'aria-label': 'Nivel de ' + a.n });
     const fa = h('output', { class: 'hg-fa', 'aria-label': 'PX que faltan para el siguiente nivel de ' + a.n });
@@ -747,7 +752,7 @@ function viewEditor(id, override, opts) {
     upd();
     const tags = [m > 1 ? h('small', { class: 'vtag', text: multNum(m), title: multTxt(m) + ': los px de ' + a.n + ' cuentan ' + multNum(m) }) : null, b ? h('small', { class: 'vtag', text: '+' + b, title: 'Maña con ' + a.n + ': +' + b + ' al nivel' }) : null];
     const rm = !a.std && !extra ? h('button', { type: 'button', class: 'hg-x', title: 'Quitar', 'aria-label': 'Quitar ' + a.n, onclick: () => { d.hab = d.hab.filter(x => tkey(x.n) !== k); drawHab(); } }, '×') : null;
-    row.appendChild(h('span', { class: 'hg-n' }, [h('span', { class: 'hg-nt', text: a.n })].concat(tags, [rm])));
+    row.appendChild(h('span', { class: 'hg-n' }, [h('span', { class: 'hg-nt', text: a.n, title: usoOficio(a.n) || null })].concat(tags, [rm])));
     row.appendChild(lv); row.appendChild(fa); row.appendChild(px);
     return row;
   }
@@ -761,7 +766,10 @@ function viewEditor(id, override, opts) {
       const warn = cat === 'Sobrenaturales' ? (!sup ? 'necesita su virtud' : '') : ax && !ax.custos && G_RESTR.includes(g) && !ax.acc.has(g) ? 'necesita virtud' : '';
       habGrid.appendChild(h('div', { class: 'hg-h' }, [h('span', { class: 'hg-t', text: cat }), h('i', { text: 'Nivel' }), h('i', { text: 'Faltan' }), h('i', { text: 'PX' }),
         warn ? h('small', { class: 'vtag warn hg-warn', text: warn, title: cat === 'Sobrenaturales' ? 'Cada habilidad sobrenatural necesita su virtud.' : 'Para ' + CLASE_TXT[ax.cls] + ', las habilidades ' + G_TXT[g] + ' necesitan una virtud: ' + G_HOW[g] + '.' }) : null]));
-      list.forEach(a => habGrid.appendChild(habCell(a, F, cap, cat)));
+      // the trades nobody has are folded away
+      const vacio = a => a.oficio && !seasonXp(a.n), ver = verOficios.has(cat), n = list.filter(vacio).length;
+      list.filter(a => ver || !vacio(a)).forEach(a => habGrid.appendChild(habCell(a, F, cap, cat)));
+      if (n) habGrid.appendChild(h('button', { type: 'button', class: 'btn ghost', 'aria-expanded': ver ? 'true' : 'false', onclick: () => { if (ver) verOficios.delete(cat); else verOficios.add(cat); drawHab(); } }, ver ? 'Ocultar los oficios' : 'Ver los oficios (' + n + ')'));
     });
     drawEsp();
     if (focusKey) { const t = habGrid.querySelector('.hg-row[data-k="' + focusKey + '"] .hg-px'); if (t) setTimeout(() => t.focus(), 0); }
@@ -796,7 +804,9 @@ function viewEditor(id, override, opts) {
     if (ya && !CAT_OF[k]) ya.cat = addCat.value;   // (one it already has: it moves to the section chosen)
     else if (!ya && !CAT_OF[k]) d.hab.push({ n: n, cat: addCat.value, esp: '', base: 0 });
     addName.value = '';
-    drawHab(k);
+    const r = rowOf(n);
+    verOficios.add(r ? r.cat : guessCat(n));
+    drawHab(tkey(r ? r.n : n));
   };
   addName.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); doAdd(); } });
   const addRow = h('div', { class: 'hab-add' }, [addName, addCat, h('button', { type: 'button', class: 'btn ghost', id: 'hab-add', onclick: doAdd }, 'Añadir habilidad')]);

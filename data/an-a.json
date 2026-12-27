@@ -1,0 +1,1030 @@
+{
+ "fuente": "«Magia Antigua» (Atlas Games; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "a-introduccion",
+   "n": "Introducción y uso",
+   "pags": "5-9",
+   "pdf": 5,
+   "bloques": [
+    {
+     "h": "Introducción"
+    },
+    {
+     "p": "E incluso ahora hay mucho aprendizaje en la misma ciudad; pues florecen maestros de varias sectas, y se explican muchos tipos de conocimiento secreto..."
+    },
+    {
+     "p": "—Ammianus Marcellinus, La historia romana, XXII, 16:20"
+    },
+    {
+     "p": "El de Ars Magica es un mundo de esplendor arcaico y secretos antiguos, y nadie es más consciente de ello que los magos de la Orden de Hermes. Donde una vez florecieron poderosos hechiceros en medio de los grandes imperios de la historia, ahora la Europa Mítica está gobernada por los ignorantes, los intolerantes y los temerosos; los pequeños reinos no son sino pálidas sombras de los otrora gloriosos imperios de los egipcios, griegos y romanos."
+    },
+    {
+     "p": "En la edad de oro hubo miles de hechiceros y brujos, innumerables ritos y rituales. Los hechiceros de tiempos pasados dominaban los espíritus salvajes y los elementales de la antigüedad; libraban duelos mágicos en los que llamaban a dioses y ángeles, e invocaban maldiciones y bendiciones que duraban siete generaciones. Los hechiceros filósofos de Grecia y Roma se enfrentaron a maestros espirituales sirios, alquimistas egipcios y brujas bárbaras para obtener conocimientos preciosos e irremplazables."
+    },
+    {
+     "p": "Desgraciadamente, la caída del Imperio Romano y el crecimiento del Dominio, han visto desvanecerse las glorias del pasado; los secretos y la sabiduría que una vez permitieron a los hechiceros ascender a la divinidad u obtener la inmortalidad se perdieron en los siglos de ignorancia, guerra y decadencia conocidos como la Edad Oscura. Los secretos de los antiguos hechiceros se perdieron cuando estos practicantes murieron y se llevaron sus conocimientos a sus tumbas. La continuidad mística de mil años se rompió, para nunca ser reemplazada."
+    },
+    {
+     "h": "Bienvenido a Magia Antigua"
+    },
+    {
+     "p": "Pero no se perdió todo el conocimiento secreto de la antigüedad. Algunos fragmentos sobrevivieron, esperando que los valientes y aventureros los buscaran. Este libro contiene una pequeña porción de la otrora gran hechicería de tiempos pasados. Se incluyen en estas páginas las coordenadas místicas de Ptolomeo, los fetiches de los cultos a la fertilidad, la lengua primitiva de Adán y Eva, los sublimes himnos de los hiperbóreos, detalles de antiguas tablillas de maldición y mucho más."
+    },
+    {
+     "p": "Magia Antigua detalla las prácticas arcanas de nueve tradiciones mágicas distintas, que la mayoría cree que se han perdido en el mundo. Cada uno de los nueve capítulos detalla una forma de magia no hermética, la manera en que los magos herméticos pueden adaptar e integrar este conocimiento en la teoría Hermética, y una serie de ganchos de historias y búsquedas para magos que quieren buscar y descubrir este conocimiento perdido durante siglos."
+    },
+    {
+     "p": "Cada una de las distintas formas de magia en este libro está inspirada en los mitos y leyendas de la Europa Mítica, desde la Geographica de Ptolomeo, hasta los secretos de los Libros de Enoc y las Historias de Heródoto. Estas leyendas han sido adaptadas para encajar en el escenario de la Europa Mítica de Ars Magica. Cada una de ellas incluye un sistema completo para que los personajes herméticos puedan aprender o adaptar la magia antigua a la teoría Hermética en el laboratorio, así como detalles sobre las leyendas que inspiraron la tradición mágica."
+    },
+    {
+     "p": "Magia Antigua es un conjunto de herramientas para los grupos: incluye nuevos tipos de magia para que los personajes de los jugadores la aprendan y la usen, así como leyendas y ganchos de historias para que los Directores de Juego se inspiren en ellas. Apto tanto para jugadores como para Directores de Juego, Magia Antigua trata sobre la búsqueda del conocimiento perdido y la forma en que los magos herméticos pueden usar ese conocimiento."
+    },
+    {
+     "h": "Cómo usar este libro"
+    },
+    {
+     "p": "Dentro de este libro hay una gran cantidad de información sobre la magia del mundo antiguo, que va desde nuevas Virtudes y Defectos, a lenguajes únicos y Habilidades Sobrenaturales, pasando por reliquias místicas, hechizos maravillosos y ritos arcanos. Todo esto está dividido en esta introducción, nueve capítulos y una bibliografía:"
+    },
+    {
+     "p": "Introducción: Lo que está leyendo en este momento, la introducción también detalla el sistema utilizado por los personajes Herméticos que están tratando de integrar los antiguos conocimientos de los siguientes capítulos en la teoría Hermética."
+    },
+    {
+     "c": "Capítulo 1: El Lenguaje de Adán."
+    },
+    {
+     "p": "El primer lenguaje del mundo nombra las cosas más fielmente que las lenguas posteriores, dando a quienes lo hablan conexiones arcanas con cualquier cosa que puedan nombrar. Sin embargo, aprender la lengua no es nada fácil, y puede llevar a los personajes al mismo Jardín del Edén."
+    },
+    {
+     "c": "Capítulo 2: Necromancia Cana-"
+    },
+    {
+     "p": "nea. Los necromantes de la Canaán bíblica podían contactar con casi todos los muertos, sin necesidad de conexiones arcanas específicas."
+    },
+    {
+     "p": "Capítulo 3: Magia Defixio. Las tablillas de maldición del mundo antiguo podían afectar a sus objetivos sin necesidad de una Conexión Arcana."
+    },
+    {
+     "c": "Capítulo 4: Magia de la Fertili-"
+    },
+    {
+     "p": "dad. Las reliquias de un antiguo culto a la fertilidad tienen la clave para afectar los rasgos de los no nacidos, e incluso asegurar que nazcan con el Don."
+    },
+    {
+     "p": "Capítulo 5: Magia Grigori. Los ángeles que engendraron a los Nephilim también les enseñaron secretos mágicos, que los magos de hoy en día podrían aprender para romper el Límite de la Vis."
+    },
+    {
+     "c": "Capítulo 6: El Legado de Herón"
+    },
+    {
+     "p": "de Alejandría. Herón fue un gran ingeniero y hechicero del mundo helenístico, y su legado podría permitir a los magos crear objetos con inteligencia propia."
+    },
+    {
+     "p": "Capítulo 7: Las Hespérides. Las coordenadas de Ptolomeo permiten a los magos establecer conexiones arcanas con cualquier lugar, pero el lugar donde se puede encontrar su secreto puede ser aún más interesante."
+    },
+    {
+     "c": "Capítulo 8: Magia Hiperbórea."
+    },
+    {
+     "p": "Los sabios de Hiperbórea podrían curar y crear objetos encantados sin vis; los magos que estudian sus reliquias podrían ser capaces de reproducir esas y otras grandes hazañas."
+    },
+    {
+     "p": "Capítulo 9: Magia Rúnica. Se cree que los hechiceros rúnicos que atacaron gran parte de Europa y lucharon contra la Orden de Hermes entre los siglos VIII y X se han extinguido, pero sus artefactos pueden permanecer, permitiendo a los magos aprender a realizar cambios mágicos en objetos que, por otro lado, resultan naturales y por lo tanto no se ven afectados por la Resistencia mágica."
+    },
+    {
+     "p": "Información Adicional: Una lista de libros y fuentes utilizadas por los autores como inspiración. Utiliza este recurso para saber más sobre los mitos y leyendas presentados aquí."
+    },
+    {
+     "caja": "Lo que no es Magia Antigua",
+     "p": [
+      "Este libro no es un libro de Misterios para iniciados de sectas y cultos herméticos. Los Misterios Herméticos han sido detallados extensamente en Houses of Hermes: Mystery Cults y The Mysteries Revised Edition. La magia de este libro no puede ser iniciada por un Magus hermético, sino que debe integrarse en la esencia misma de la teoría Hermética. A diferencia de un Misterio Hermético, no existen practicantes vivos de los que aprender la magia antigua, que les ayuden a comprender la tradición de la edad de oro o que les aconsejen cómo superar los muchos obstáculos en el camino hasta encontrar los secretos perdidos. El resultado de descubrir estos secretos puede, sin embargo, ser un nuevo Misterio Hermético, si el grupo así lo desea.",
+      "Además, Magia Antigua no es un libro de aventuras. Aunque contiene numerosos ganchos de historias y semillas de saga, así como lugares para que los personajes los visiten y exploren, se ofrecen más bien como ideas básicas que pueden utilizarse para construir y desarrollar sus propias historias, más que como escenarios ya preparados. En ellos se detallan muchas posibles búsquedas y obstáculos que pueden interponerse entre un Magus hermético y los secretos perdidos del mundo antiguo.",
+      "Por último, aunque este libro está inspirado en leyendas y mitos del mundo real, no es ni una guía de cómo hacer magia real ni un libro de texto para estudiantes. Los relatos contados en este libro han sido adaptados para encajar en el escenario imaginario europeo de Ars Magica. Si buscas más información sobre cualquier contenido de este libro, se ha incluido una bibliografía."
+     ]
+    },
+    {
+     "h": "La Magia Antigua y la Orden de Hermes"
+    },
+    {
+     "p": "La Orden de Hermes es, relativamente hablando, una tradición nueva, que comprende una mezcolanza de métodos y conocimientos arcanos, desde los secretos bárbaros de los druidas hasta los poderosos ritos de los romanos. La mayor parte de lo que constituye la teoría Hermética se basa en los restos existentes de los rituales del Culto de Mercurio. Aparte de las innovaciones que Bonisagus aprendió de Bjornaer y Diedne, la magia hermética deriva de una sola tradición mágica; la mayoría de los fundadores remontan sus linajes al culto romano de Mercurio. La antigua magia de este libro es claramente no Hermética, y precede a la Orden de Hermes, e incluso al Culto de Mercurio, en cientos de años."
+    },
+    {
+     "p": "Los magos de la Orden de Hermes son muy conscientes de la magia otrora poderosa del pasado. Mientras que muchos se burlan de los poderes de los hechiceros de antaño, señalando que la magia Hermética es más versátil que cualquier forma de magia del pasado, otros magos Herméticos buscan lo que queda de esos ritos y rituales largamente perdidos y olvidados. Estos magos, llamados Buscadores, anhelan los secretos de los antiguos, y viajan por el mundo, desde Hibernia hasta el Medio Oriente, buscando pistas y rumores de los antiguos y su magia. Los Buscadores provienen de todas las Casas Herméticas y son un grupo reservado y cauteloso, a menudo sin querer apoyarse los unos a los otros por miedo a que, sin querer, puedan ayudar a un rival a tropezar con un gran secreto."
+    },
+    {
+     "p": "Todas las Casas de Hermes estarían interesadas en aprender uno o más de los secretos olvidados de los antiguos. Mientras que los magos Bonisagus pueden desear expandir y mejorar la teoría de la magia, los Criamon puede desear obtener una mayor comprensión de la esencia de la magia, y los cautelosos Tremere ven el potencial para salvaguardar la Orden de un ataque o colapso. Hay innumerables razones para que los personajes Herméticos vayan en busca de la magia antigua e intenten conciliarla con la teoría Hermética: por el avance personal, la gloria y el prestigio, o para difundir y preservar de manera altruista el conocimiento son solo tres ejemplos."
+    },
+    {
+     "p": "Muchos de los secretos de Magia Antigua alcanzan o incluso rompen los límites de la magia; sin embargo, este conocimiento no puede aprenderse en el laboratorio. Los hechiceros herméticos que deseen hacer uso de estos gloriosos poderes deben aventurarse por el mundo y arriesgar sus vidas en la búsqueda del conocimiento."
+    },
+    {
+     "caja": "Ajustes Históricos",
+     "p": [
+      "Muchas de las tradiciones descritas en este libro están lo bastante detalladas como para permitir interpretar un miembro vivo de la tradición. Aunque las tradiciones están muertas en 1220, al menos en el escenario estándar de Ars Magica, se puede optar por situar la saga en un período anterior, cuando todavía estaban activas. Tendrás que rellenar algunos detalles de las reglas, ya que las tradiciones no han sido escritas como ejemplos completos de tradiciones de magia limítrofe, pero la mayor parte de lo que necesitas está aquí."
+     ]
+    },
+    {
+     "caja": "El proceso de integración",
+     "p": [
+      "1. Encontrar una fuente de magia antigua, como una reliquia, un libro o algo parecido. Esto por lo general implica una búsqueda o aventura de algún tipo.",
+      "2. Investigar la fuente para ganar Aprehensión; esto suele llevar dos o tres estaciones.",
+      "3. Inventar un hechizo u objeto mágico que incorpore la Aprehensión. Un mago debe experimentar mientras hace esto. Si logra inventar el hechizo, gana un número de puntos de avance igual a la magnitud del hechizo u objeto. El hechizo puede romper los límites herméticos, pero si lo hace, no puede ser inventado por otro personaje sin tener acceso al Texto de Laboratorio del inventor, y no puede ser variado de ninguna manera.",
+      "4. Continuar investigando, ganando más puntos de avance, hasta que se alcance o supere el umbral.",
+      "5. Disfrutar de la gloria de haber mejorado la teoría Hermética, o alternativamente, prepararse para las consecuencias políticas de su imprudencia."
+     ]
+    },
+    {
+     "h": "Integración hermética de la magia antigua"
+    },
+    {
+     "p": "Magia Antigua contiene una variedad de magias pre-herméticas y secretos arcanos. Aunque la síntesis completa de estas tradiciones mágicas no es posible, la magia Hermética es lo suficientemente versátil como para integrar muchos de los principios de estas magias, empujando los límites de la teoría de Bonisagus y quizás incluso los límites de la propia magia."
+    },
+    {
+     "c": "El Avance"
+    },
+    {
+     "p": "Un mago lo suficientemente ambicioso como para intentar unificar las diversas magias contenidas en los capítulos de este libro con la teoría Hermética puede intentar lograr un Avance en la misma, alcanzado a través de la investigación y la experimentación. Cualquier mago puede, en cualquier momento, intentar un Avance; no se requiere una puntuación mínima en Arte o Habilidad. Para integrar con éxito la magia en la teoría Hermética, debe acumular un número de puntos de avance determinado por el tipo de Avance que intenta."
+    },
+    {
+     "p": "Cada capítulo de Magia Antigua detalla el número de puntos de avance necesarios para integrar una parte específica de esa magia antigua en la teoría Hermética."
+    },
+    {
+     "p": "Hay tres tipos de Avances: Menor, Mayor y Hermético. Se recomienda variar el número exacto de puntos de avance requeridos, para que los jugadores no sepan el número exacto que se necesita para el Avance."
+    },
+    {
+     "p": "Un Avance Menor es un desarrollo que es inmediatamente útil y aplicable en el marco existente de la magia Hermética, como un nuevo Alcance, Objetivo o Duración. Mejora o añade algo a la teoría existente sin extender realmente los límites de la magia. (Suele requerir unos 30 puntos de avance)."
+    },
+    {
+     "p": "Un Avance Mayor empuja esos límites, pero no los rompe; esto incluye la creación de nuevas Virtudes Herméticas para los personajes con el Don. La incorporación de la magia limítrofe a la teoría Hermética es un Avance Mayor, y dicha incorporación puede enseñarse a otros como virtudes sobrenaturales. (Suele requerir unos 45 puntos de avance)."
+    },
+    {
+     "f": "Un Avance Hermético es una in-"
+    },
+    {
+     "p": "vestigación que rompe uno de los límites Herméticos de la magia, ya sea creando una nueva Habilidad Arcana o proporcionando la habilidad de lanzar hechizos de duración permanente sin vis. Los Avances Herméticos reescriben los libros de teoría; el único Avance Hermético en los últimos 450 años fue el desarrollo de la Parma Mágica de Bonisagus. (Suele requerir unos 60 puntos de avance)."
+    },
+    {
+     "c": "La Aprehensión"
+    },
+    {
+     "p": "La Aprehensión se obtiene del estudio de alguna fuente existente de la magia antigua en cuestión. Cada Aprehensión que el mago obtiene le permite producir un efecto parcialmente Hermético incorporando algún aspecto de esa magia perdida. A medida que produce más de estos efectos, obtiene la comprensión más amplia necesaria para incorporar ese aspecto en la teoría Hermética en su conjunto."
+    },
+    {
+     "p": "Las estaciones que pasa ganando Aprehensión producen Textos de Laboratorio. Cualquier mago puede estudiar estos Textos de Laboratorio en el curso de una estación para obtener la misma Aprehensión para sí mismo, incluso sin acceso directo a la fuente. Sin embargo, los resúmenes de los Textos de Laboratorio no son útiles para este propósito; solo se puede utilizar el conjunto. A efectos de copia, los Textos de Laboratorio que detallan las Aprehensiones tienen un nivel igual al número típico de puntos de avance necesarios para el tipo de Avance en cuestión.Hay tres fuentes de Aprehensión:"
+    },
+    {
+     "c": "textos, reliquias y maestros."
+    },
+    {
+     "p": "Los textos son libros y tomos antiguos, pinturas murales simbólicas u otras fuentes explicativas que describen cómo aprender, realizar o lanzar un efecto mágico. Si el texto contiene la información necesaria para obtener una Habilidad Sobrenatural, un personaje podría usarlo para aprender la Habilidad, según las reglas normales. La mayoría de los magos herméticos, sin embargo, no pueden aprender Habilidades Sobrenaturales debido a las prohibitivas penalizaciones. Alternativamente, el texto puede contener los ritos y prácticas necesarias para realizar un hechizo o ritual mágico asociado con la antigua tradición."
+    },
+    {
+     "p": "Las reliquias son objetos místicos o artículos sagrados encantados por los practicantes de la magia antigua, e incorporan aspectos únicos de esa tradición. Además, una reliquia puede ser un efecto místico continuo causado por la magia de la tradición antigua. Al igual que ocurre con los objetos mágicos herméticos, un mago puede investigar el objeto para aprender sus secretos y desbloquear los métodos utilizados para fabricarlo."
+    },
+    {
+     "p": "Los maestros son individuos que poseen las habilidades sobrenaturales asociadas con la magia antigua, capaces y dispuestos a instruir a un Magus hermético. La naturaleza misma de la magia antigua en este libro significa que no quedan practicantes vivos para enseñar los secretos arcanos de la antigüedad. Sin embargo, la mayoría de los ritualistas que conocían y realizaban las diversas magias eran paganos; sus fantasmas todavía pueden rondar las regiones misteriosas de la Europa Mítica, y se les podría convencer de que enseñaran a un Magus hermético."
+    },
+    {
+     "p": "Por cada estación que un mago pasa investigando una fuente de Aprehensión, hace una tirada de estrés de Inteligencia + Teoría Mágica contra un Factor de Dificultad de 18. La Virtud Genio inventivo añade tres a esta tirada, y algunas fuentes de Aprehensión pueden añadir sus propios modificadores. Si la tirada tiene éxito, el mago gana una Aprehensión. Si falla, no aprende nada por ahora, pero puede intentarlo de nuevo en otra estación. Puede hacer otras cosas antes de volver a su estudio. Con una pifia, el mago cree que obtiene una Aprehensión, pero no es cierto. Se da cuenta de ello si crea un efecto, como se describe a continuación, en un intento de usar la Aprehensión; al terminar, descubre que el producto final es totalmente hermético, o simplemente no funciona."
+    },
+    {
+     "p": "Por lo general, una sola fuente solo puede proporcionar una única Aprehensión, aunque puede haber raras excepciones. La misma fuente proporciona la misma Aprehensión para cualquier mago que la estudie."
+    },
+    {
+     "c": "Crear el Efecto"
+    },
+    {
+     "p": "Una Aprehensión particular permite a un investigador crear un efecto específico. Este efecto puede ser un hechizo o un efecto encantado en un objeto. Podría ser, tal vez, otro proyecto de laboratorio; cualquier cosa que utilice un Total de Laboratorio y cree algo puede ser una consecuencia legítima de la Aprehensión. Sin embargo, los hechizos son de lejos los más comunes, seguidos por los encantamientos de objetos."
+    },
+    {
+     "p": "El investigador no puede elegir el efecto por el que recibe la Aprehensión y, como el nivel del efecto es fijo, la Aprehensión puede ser útil solo para crear un efecto que aún no puede inventar. Por ejemplo, el efecto podría ser de nivel 40, mientras que el investigador tiene un Total de Laboratorio de 32. En ese caso, el investigador tendría que aumentar su Total de Laboratorio antes de poder trabajar en el efecto."
+    },
+    {
+     "p": "El grupo debería decidir qué efectos ofrecen determinadas piezas de Aprehensión, eligiendo las que hagan avanzar la saga sin alterar el equilibrio del juego. Los personajes de los jugadores pueden variar las cosas tanto como quieran una vez que se integren completamente en el sistema, por lo que las restricciones en esta etapa deben ser aceptadas de buen grado."
+    },
+    {
+     "p": "El investigador debe inventar exactamente el efecto inspirado por la Aprehensión. No puede variar Alcance, Duración, u Objetivo, ni cualquier otro parámetro. Como el mago debe experimentar mientras inventa el efecto, el resultado puede ser ligeramente diferente, debido al resultado de las tiradas en la Tabla de Resultados Extraordinarios."
+    },
+    {
+     "p": "Un hechizo se lanza como un hechizo formulaico normal, y los personajes con Magia formulaica flexible pueden variarlo en el momento del lanzamiento de manera normal. El hechizo también puede ser dominado, igualmente de forma normal."
+    },
+    {
+     "p": "El efecto creado puede forzar o romper los límites de la magia, ya que incorpora elementos no herméticos. Fijar el nivel del efecto puede requerir de una decisión por parte del grupo, ya que puede hacer algo para lo cual no hay una guía Hermética."
+    },
+    {
+     "p": "Si el efecto se crea con éxito, el mago gana un número de puntos de avance igual a la magnitud del efecto. Esto se aplica incluso si el efecto final está deformado o tiene un Efecto complementario. Estos puntos se añaden al total de puntos de avance acumulados del mago, que deberá encontrar otra fuente de Aprehensión antes de repetir el procedimiento."
+    },
+    {
+     "p": "El efecto producido de esta manera puede ser reproducido por otros magos Herméticos. Sin embargo, solo pueden hacerlo si tienen acceso a un Texto de Laboratorio que lo describa, y no es posible variar el efecto de ninguna manera; debe ser reproducido exactamente como fue creado inicialmente. Reproducir el efecto de esta manera no otorga puntos de avance a menos que el mago que lo reproduce también obtenga la Aprehensión pertinente, ya sea por investigar el mismo artículo o por leer los Textos de Laboratorio del investigador original. Es posible reproducir el efecto primero, y estudiar los Textos de Laboratorio de Aprehensión después."
+    },
+    {
+     "c": "Después del Avance"
+    },
+    {
+     "p": "Los Avances Menores son utilizables inmediatamente en el juego, y son comprensibles por todos los magos herméticos. Se pueden incorporar nuevos Alcances o Duraciones a nuevos hechizos u objetos, y los Textos de Laboratorio distribuidos para un hechizo pueden ser utilizados por otro Magus hermético sin necesidad de investigar el Avance. Cualquier mago que haya creado un efecto utilizando el Avance puede entonces usar ese Alcance o Duración libremente en sus otros hechizos, y cualquier mago entrenado por ese mago, tanto en Artes como en hechizos, también puede hacerlo."
+    },
+    {
+     "p": "Los Avances Mayores y Herméticos deben ser enseñados a los magos Herméticos personalmente. Una habilidad puede enseñarse de la manera usual, ya sea en persona o a través de libros. El descubridor convierte sus puntos de avance en puntos de experiencia en la nueva Habilidad, de modo que un mago que acumule 50 puntos de avance para integrar una Habilidad comenzaría con una puntuación de 4."
+    },
+    {
+     "p": "Una nueva Virtud puede ser iniciada de acuerdo a las reglas normales de los Misterios. El descubridor obtiene la Virtud cuando completa la integración, y no necesita ser Iniciado. Necesita diseñar un Guión de Iniciación, siguiendo las reglas de The Mysteries Revised Edition."
+    },
+    {
+     "p": "La invención de un Avance Mayor o Hermético que no requiera enseñanza requiere otro Avance Mayor, que puede alcanzarse usando estas reglas o las reglas de investigación original. Si tiene éxito, cualquier mago puede crear un efecto usando el Avance siempre que tenga un Texto de Laboratorio, y luego puede usar el Avance libremente. Como en el caso de los Avances Menores, lo mismo se aplica a cualquier mago al que se le enseñen Artes o hechizos por parte de un mago que entienda el Avance."
+    },
+    {
+     "caja": "Integración e Investigación original",
+     "p": [
+      "Las Casas de Hermes: Castas incluye reglas para la Investigación original, que permite a los magos añadir características a la magia Hermética basadas puramente en su propia inspiración.La integración de la magia antigua tiende a ser más rápida y segura, pero tiene dos desventajas. Primero, el mago sólo puede intentar a los avances sugeridos por la magia antigua en cuestión. En segundo lugar, tiene que salir de su laboratorio y encontrar las fuentes existentes de Aprehensión. Desde la perspectiva del Director de juego, esto puede ser una ventaja, por supuesto.",
+      "Los dos conjuntos de reglas son similares, y ambos enfoques pueden ser tomados para un único Avance. Es decir, los Puntos de Avance de la integración pueden añadirse a los Puntos de Avance de la investigación original para determinar si se ha logrado un Avance."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-adan",
+   "n": "El Lenguaje de Adán",
+   "pags": "10-12",
+   "pdf": 10,
+   "bloques": [
+    {
+     "h": "El Lenguaje de Adán"
+    },
+    {
+     "p": "Y Dios formó de la tierra toda bestia del campo y toda ave de los cielos, y las trajo a Adán para ver cómo las llamaría; y todo lo que Adán llamó a toda criatura viviente, ese fue su nombre."
+    },
+    {
+     "p": "Y dio Adán nombres a todo el ganado, a las aves del cielo y a todas las bestias del campo; pero no se encontró para Adán ninguna ayuda adecuada para él."
+    },
+    {
+     "p": "Y Dios hizo caer un profundo sueño sobre Adán, y este durmió; y tomó una de sus costillas, y cerró la carne en su lugar; Y la costilla que el Señor Dios había tomado del hombre, la hizo mujer, y la trajo al hombre Y dijo Adán: Esto es ahora hueso de mis huesos y carne de mi carne; se llamará mujer, porque fue sacada del hombre."
+    },
+    {
+     "p": "— Génesis 2:19-23"
+    },
+    {
+     "p": "Y Adán llamó a su esposa Eva, porque era la madre de todos los vivos."
+    },
+    {
+     "p": "— Génesis 3:20"
+    },
+    {
+     "p": "Según las leyendas tradicionales sobre el principio del mundo, el primer hombre se llamaba Adán y vivía en un fantástico jardín llamado Edén, creado para él por Dios, donde todas sus necesidades eran atendidas. Dios trajo a todos los animales ante él, y Adán les dio sus nombres. Estas eran las palabras específicas que mejor los describían, términos que significaban “caballo” o “león” o “cuervo” o “salmón”, que abarcaba cada uno la totalidad de la naturaleza esencial de la bestia en unos pocos sonidos específicos y el concepto en la mente de Adán. Incluso podría decirse que el nombre definía a la bestia, que cada nombre tenía un significado místico que determinaba las cualidades de la especie del animal en particular."
+    },
+    {
+     "p": "Sin embargo, a pesar de que todos tenían buenas cualidades, ninguno de los animales resultó ser el compañero perfecto de Adán. Y así Dios creó otro como Adán, una persona que viviera en el jardín como él. Como Adán se llamaba a sí mismo “Hombre”, su compañero se llamaba “Mujer”, y tanto ella como él heredaron todos los rasgos que estos nombres representan. Y con el tiempo, así como Adán se llamó Adán y no solo “Hombre”, también le dio a la “Mujer” un nombre propio: Eva, que significa “madre de todos los vivos”. A partir de esto, Eva desarrolló otros rasgos únicos, no solo los rasgos de una mujer, sino cualidades particulares de su propia identidad, y juntos ella y Adán tenían el control y el dominio de la tierra."
+    },
+    {
+     "p": "Muchos eruditos medievales creen que hay un gran poder en el idioma que hablaba Adán, ya que es el idioma original de todas las cosas, tal vez el idioma hablado por el propio Dios para lograr la creación del universo. El poder de nombrar, de asignar a un ser un nombre que lo describa verdadera y sucintamente, podría considerarse como la primera forma de magia, la magia más antigua de todo el mundo. Descubrir esta lengua perdida, conocida como adámico, es el tema de este capítulo, una búsqueda épica que seguramente le reportará al mago que la realice un lugar en la historia y la leyenda Hermética."
+    },
+    {
+     "p": "El poder de la primera lengua es simple, pero directo. Un personaje que habla con fluidez el adámico -es decir, que tiene por lo menos una puntuación de 5 en la habilidad de Lengua Muerta (adámico)- puede dar a cualquier cosa dentro del alcance de su voz un nuevo nombre, que puede usar como una Conexión Arcana permanente y duradera con ese objetivo a partir de entonces. También tiene una Conexión Arcana con cualquier cosa mundana de la que sepa el nombre (cualquier cosa sin una puntuación de Poder). Para la Penetración, esta segunda conexión se valora como si durara “horas”, aunque a efectos prácticos es permanente."
+    },
+    {
+     "p": "Un personaje con algún conocimiento de adámico recibe un bono +1 a su multiplicador de Penetración cada vez que usa su magia sobre un objetivo con Resistencia mágica, como una forma de magia de simpatía. Para ello, debe nombrar al objetivo mientras esté dentro del alcance de su voz, incorporando este nombre en cualquier ritual que realice para producir el efecto mágico; si no domina el adámico debe tener una Conexión Arcana con el objetivo, al igual que con otros bonos de simpatía. Por ejemplo, un personaje con adámico 1 y una Conexión Arcana que dura horas (+1) tendría un multiplicador de Penetración de +2 al nombrar a su objetivo dentro del Alcance Voz. Un personaje con adámico 5 tendría un multiplicador de Penetración total de +5, ya que al ser fluido en el idioma, siempre tiene una Conexión Arcana duradera con su objetivo."
+    },
+    {
+     "p": "Siempre que un personaje que habla adámico con fluidez nombra algo por primera vez, como un bebé recién nacido, una obra de arte o una tierra recién descubierta, el nombre que le da influye sutilmente en su destino, haciendo que su verdadera naturaleza cambie y se adapte a su imagen de ella. Este derecho de nacimiento es algo que el Director de Juego deberá integrar en algún momento en la historia de una manera sutil que haga que el nombre resulte significativo, como si fuera una profecía divina o una herencia de algún tipo. Sin embargo, aparte de elegir el concepto asociado al nombre, el personaje no tiene un control directo sobre este efecto; esta capacidad simplemente permite al jugador usar los poderes de su personaje para ayudar a crear nuevas historias."
+    },
+    {
+     "caja": "Gancho de historia: El lenguaje de la inocencia",
+     "p": [
+      "Algunos teólogos antiguos y contemporáneos han teorizado que el primer lenguaje del hombre es el de la inocencia pura, de una mente no manchada por el pecado, y han tratado de recrear el primer lenguaje a través de la experimentación, razonando que si un niño nunca escuchara otras palabras, lo que desarrollaría sería un lenguaje basado en el instinto, un facsímil razonable del lenguaje de Adán. Los historiadores romanos escribieron leyendas de un faraón egipcio que tuvo dos hijos criados en el desierto y que, cuando se le convocó, señaló sus bocas y dijo “becos”, la palabra egipcia para el pan, lo que supuestamente demostró que el egipcio era el idioma más antiguo del mundo. Se dice que Federico II, rey de Alemania y Emperador del Sacro Imperio Romano Germánico en 1220, llevó a cabo un experimento similar, pero los resultados no fueron concluyentes ya que los niños desaparecieron después de ser abandonados en el desierto y nunca más se supo de ellos.",
+      "En la Europa Mítica, un niño imaginativo que tiene el Don y es criado sin ninguna otra influencia lingüística desarrolla un lenguaje especial propio en los primeros años de su vida, y este lenguaje es muy similar al adámico. Sin embargo, a medida que crece y aprende a comunicarse con los demás, necesariamente pierde gran parte de la inocencia comparable al estado de Adán antes de que fuera expulsado del jardín, lo que hace imposible que desarrolle su vocabulario más allá de las ideas primitivas asociadas a su infancia.",
+      "Para representar esto en el juego, en lugar de comenzar con una puntuación de 5 en Lenguaje Materno durante la creación del personaje, un niño con el Don y una Inteligencia positiva que fue criado en condiciones controladas o en plena naturaleza puede comenzar con una puntuación de 2 en Lengua Muerta (adámico). Desafortunadamente, no puede desarrollar este lenguaje más allá de esto, ya que a la edad de 5 años ha perdido la inocencia que le permite crear este conocimiento. Al igual que con otras Lenguas Muertas, puede aumentar su comprensión del adámico a través de la instrucción formal, si puede encontrar un maestro. También puede enseñar las bases de su lengua inventada a otros una vez que aprenda a comunicarse con ellos. De esta manera, otros personajes pueden adquirir este conocimiento rudimentario del adámico si lo desean.",
+      "Este método es un buen gancho para un Director de Juego para picar la curiosidad de algún personaje con interés en la magia antigua, y una forma de hacerlo es haciendo que descubra y adopte a un niño que hable adámico de manera intuitiva, tal vez uno de los niños utilizados en el experimento del Rey Federico. De este niño, el personaje puede aprender lo básico del idioma original, y así ganar un ligero aumento en su Habilidad de Penetración, aunque para obtener todos los beneficios deberá acabar dominándolo tarde o temprano a través de alguno de los otros medios descritos en este capítulo."
+     ]
+    },
+    {
+     "h": "Integración Hermética"
+    },
+    {
+     "p": "El adámico no necesita ser integrado en la magia Hermética, porque el aprendizaje del mismo da al personaje el poder de hacer uso de él inmediatamente. Sin embargo, la lengua adámica es extremadamente difícil de estudiar, porque es realmente una lengua muerta. No hay personas vivas que aún la hablen, y no hay registros escritos que sugieran cómo habría sonado. ¿Cómo podrán recuperar entonces el secreto los personajes interesados en hacerlo? En las secciones siguientes se sugieren tres medios para aprender el idioma; cualquiera de ellos podría ser descubierto por los propios personajes o bien sugerido por otros que tengan la hipótesis de que el idioma original del hombre tiene un significado arcano. Cada camino sigue una ruta diferente hacia este conocimiento, pero todos se superponen de diversas maneras."
+    },
+    {
+     "p": "El primer método es reconstruir el lenguaje a partir de fuentes contemporáneas. Así como las cualidades de los ancestros de una persona pueden dilucidarse estudiando su efecto sobre el descendiente, también el adámico puede aprenderse estudiando los diferentes idiomas en los que se ha transformado a lo largo de los años. Esta búsqueda comienza con la historia de la Torre de Babel, la monumental estructura construida para tocar el propio Cielo, frustrada por la intervención de Dios y por la invención de un balbuceo de muchas lenguas diferentes."
+    },
+    {
+     "p": "Un segundo método es buscar el Jardín del Edén, el lugar idílico y atemporal que fue el origen de la humanidad y del que Adán y Eva fueron expulsados para siempre. Los habitantes del jardín pueden todavía hablar el idioma original, y un personaje que encuentre el camino hasta allí podría aprender a hablarlo de ellos. La búsqueda de este lugar requiere que los personajes viajen a Mesopotamia, buscando el lugar donde una vez convergieron cuatro poderosos ríos, y que de alguna manera convenzan a los ángeles guardianes de que los dejen pasar."
+    },
+    {
+     "p": "Finalmente, queda un ser en la tierra que vivió antes de la fragmentación de la lengua y que, por lo tanto, todavía habla adámico: Caín, el primogénito de Adán, que mató a su hermano y a quien Dios maldijo, marcándolo por su crimen y lo condenó a vagar para siempre. El tercer método para aprender el adámico es encontrar a Caín y convencerlo, engañarlo o forzarlo para que enseñe a los personajes el idioma perdido de su padre."
+    }
+   ]
+  },
+  {
+   "id": "a-babel",
+   "n": "La torre de Babel",
+   "pags": "12-18",
+   "pdf": 12,
+   "bloques": [
+    {
+     "h": "La Torre de Babel"
+    },
+    {
+     "p": "Y toda la tierra tenía un solo idioma y una sola lengua."
+    },
+    {
+     "p": "Y sucedió que mientras viajaban desde el este, encontraron una llanura en la tierra de Sinar, y habitaron allí."
+    },
+    {
+     "p": "Y se dijeron unos a otros: “Vamos, hagamos ladrillos y cozámolos bien”. Y tenían ladrillo para la piedra, y baba [betún] para el mortero."
+    },
+    {
+     "p": "Y dijeron: “ Vamos, edifiquemos una ciudad y una torre, cuya cima llegue hasta el cielo, y démonos un nombre, para que no nos dispersemos por toda la faz de la tierra”."
+    },
+    {
+     "p": "Y el Señor bajó a ver la ciudad y la torre que construyeron los hijos de los hombres."
+    },
+    {
+     "p": "Y el Señor dijo: “He aquí que el pueblo es uno, y todos tienen un solo lenguaje, y esto es lo que empiezan a hacer, y ahora no se les impedirá nada de lo que se han imaginado hacer”."
+    },
+    {
+     "p": "“Bajemos y confundamos allí su lenguaje, para que no entiendan el habla de los demás”."
+    },
+    {
+     "p": "Y el Señor los dispersó desde allí sobre la faz de toda la tierra, y dejaron de construir la ciudad."
+    },
+    {
+     "p": "Por eso se llama Babel, porque el Señor confundió allí el lenguaje de toda la tierra, y desde allí los dispersó sobre la faz de la tierra."
+    },
+    {
+     "p": "— Génesis 11:1-9 La Biblia explica el desarrollo de los diferentes idiomas como una maldición, un acto de Dios diseñado para evitar que el pueblo de Babilonia construyera una gran torre para tocar la esfera del Cielo. Tenían los materiales necesarios para construir esta impresionante estructura, y aspiraban a erigirse en ella como dioses rivales sobre el resto del mundo. Pero Dios hizo que se dispersaran en todas las direcciones y cada grupo desarrolló su lenguaje de manera diferente; e incluso el nombre de su ciudad, la palabra bab-ilu que había significado “puerta del dios”, llegó a asociarse con el término balal, “confundir o mezclar”. De este balbuceo de lenguas acabaron surgiendo todas las lenguas que se hablan ahora en la Europa Mítica."
+    },
+    {
+     "p": "Así, un personaje interesado en rastrear la primera lengua hasta la época anterior a la locura de la Torre de Babel debe descubrir las raíces de esa lengua en el habla contemporánea. Estudiando las similitudes encontradas en diferentes lenguas antiguas, el personaje puede reconstruir cómo se debió hablar el adámico."
+    },
+    {
+     "p": "Cuando el pueblo de la antigua Babilonia se dispersó, algunos se fueron al oeste hacia Israel, otros al sur hacia Egipto, y otros al norte hacia las montañas del Cáucaso, mientras que otros se fueron al este y finalmente al norte y al oeste hacia Europa. Esto creó cuatro grupos diferentes de idiomas originales, cada uno con su propia estructura y vocabulario. Estos eran el semítico, llamado así por el hijo de Noé, Shem, del que se desarrollaron el hebreo, el arameo y el árabe; el hamítico, llamado así por el hijo de Noé, Ham, del que descendieron el egipcio y el copto; el escita, relacionado con las lenguas que hablaban los pueblos que vivían en la zona entre los mares Negro y Caspio, descendiente del hijo de Noé, Jafet, y del que se desarrollaron las lenguas eslavas, bálticas y persas; y un cuarto idioma, el idioma de los pueblos nómadas que viajaron alrededor del Mar Caspio hacia el lejano norte y finalmente se asentaron en toda Europa, que fueron el origen último del griego, el latín y los idiomas germánicos. Esta cuarta lengua nunca ha tenido un nombre, pero podría llamarse cainita en honor a Caín, que algunos consideran el padre último de este pueblo nómada."
+    },
+    {
+     "p": "Para descubrir la lengua adámica a través de la investigación, el personaje debe primero llegar a dominar dos de estas cuatro lenguas antiguas a través de la investigación lingüística (ver la barra lateral), y luego desarrollar esas dos lenguas para reconstruir la lengua original que tienen en común. Para la mayoría de los personajes, es probable que estos dos idiomas sean semítico y cainita: es relativamente fácil para un personaje de la Europa Mítica aprender hebreo, árabe, latín y griego, ya que hay una gran cantidad de textos y profesores excelentes disponibles."
+    },
+    {
+     "p": "Sin embargo, antes de que pueda investigar el adámico, el personaje también debe familiarizarse más con la antigua Mesopotamia, para obtener la necesaria puntuación de Conocimiento de (Área) de 5 que es necesaria para desarrollar su investigación lingüística, y esto probablemente requiera un viaje al Levante, ya que aparte de las breves menciones en algunos tractatus de los historiadores romanos, se han escrito muy pocos libros sobre el tema."
+    },
+    {
+     "h": "Buscando la Babilonia perdida"
+    },
+    {
+     "p": "Para obtener un conocimiento suficiente de la cultura de la antigua Babilonia, con el fin de dar a los personajes la necesaria Aprehensión de la mentalidad de la gente que construyó la gran Torre de Babel antes de que se dispersaran por todo el mundo, los personajes deben investigar las ruinas de la otrora gran ciudad y explorar sus alrededores. Esto podría implicar la excavación de artefactos históricos del mundo antiguo bajo los siglos de arena que los cubren, o hablar con los señores de la región para escuchar historias y leyendas, o explorar la zona para tener una idea de cómo vivía la gente en los tiempos más antiguos. Se necesitan unas 15 estaciones de exploración de Babilonia para obtener una puntuación de 5 en Conocimiento de Área (Antigua Mesopotamia) a través de la práctica."
+    },
+    {
+     "p": "En una época, Babilonia abarcaba todo el Creciente Fértil, las tierras de Mesopotamia que rodean los ríos Tigris y Éufrates, y se extendía por el oeste hasta el Mar Mediterráneo en Siria y por el norte hasta Capadocia. Al este, la mayoría de la parte septentrional de la región es montañosa, descendiendo a estepas planas en el sudeste, y espesas marismas en el sur cerca de la confluencia de los dos ríos y el golfo Pérsico."
+    },
+    {
+     "p": "En el centro de la región está la ciudad de Bagdad, que es también el centro religioso y político del Islam, la sede del califato. El Exilarca, el líder espiritual de todos los judíos, también vive allí, y hay muchas colonias cristianas en los alrededores."
+    },
+    {
+     "p": "La ciudad de Babilonia estaba situada a unos 80 kilómetros al sur de Bagdad, y en el siglo XIII la zona está casi totalmente desierta. Hay muchos lechos de ríos secos en toda la región, lo que significa que en un momento dado el suelo era mucho menos árido de lo que es ahora, y Babilonia se encuentra en la llanura directamente en el curso de uno de ellos, que se divide del Éufrates aproximadamente 30 kilómetros al noroeste. Una cuidadosa exploración dentro de la región revela los cursos de al menos cuatro ríos diferentes a lo largo de las tierras entre el Tigris y el Éufrates. Más cerca del golfo Pérsico, donde los dos ríos se unen y se encuentran con el mar, hay pruebas de que hace miles de años la orilla estaba a unos 160 kilómetros al noroeste de su posición actual, tal vez debido a un aumento del nivel de las aguas después del Diluvio Universal."
+    },
+    {
+     "p": "Se pueden descubrir extrañas imágenes de una torre con muchos escalones en los artefactos desenterrados en toda la región, incluyendo tablillas de arcilla, cilindros de piedra con escritura hendida utilizados para sellar oficialmente los documentos, kudurrus o bloques de piedra adornados con relieves e inscripciones, amuletos, bajorrelieves y jarras. La Torre de Babel se muestra como un gran zigurat que suele adoptar un carácter sagrado, a menudo con un sol que brilla en la misma cima, lo que tal vez indica que la cima de la torre habría superado las esferas celestiales. Los magos pueden descubrir que muchos de estos antiguos artefactos contienen un peón o más de vis Terram, si las inscripciones permanecen legibles y los objetos no han sido perturbados."
+    },
+    {
+     "caja": "Investigación Lingüística",
+     "p": [
+      "El proceso de reconstruir un idioma antiguo a partir de los contemporáneos es difícil, pero puede hacerse, aunque requiere una actividad estacional especial. Esto funciona de manera muy parecida al proceso de investigación original, excepto que en lugar de realizar un proyecto mágico en el laboratorio, requiere una estación de estudio, durante la cual el personaje experimenta haciendo coincidir las palabras y la estructura de las frases de un idioma con el otro, sondeando cómo podrían haber sido las palabras más antiguas e inventando nociones lingüísticas para describir las similitudes y diferencias entre ambos. Esto da al personaje dos puntos de experiencia de exposición en la Habilidad del idioma común, pero el personaje debe ser fluido en ambos idiomas derivados, y también debe estar lo suficientemente familiarizado con ambas culturas para entender las condiciones que podrían haberlas hecho cambiar con el tiempo. Esto está representado por una puntuación de Conocimiento de (Área) de 5 requerida para el lugar de nacimiento del idioma común.",
+      "Una vez cumplidos estos requisitos, el personaje también puede experimentar con el idioma perdido en el laboratorio como si estuviera investigando un avance. Por cada dos puntos o fracción de los mismos por los que la puntuación del personaje en los idiomas relacionados supere 5, el jugador puede modificar los resultados de la tirada de experimentación en +1 o -1, hasta un máximo de +3 o -3, pero si saca un 0 todavía debe comprobar si hay una pifia. Si el resultado de esta tirada es “Descubrimiento”, el personaje recibe 15 puntos de experiencia en el idioma común, o quizás suficiente experiencia para aumentar su puntuación al siguiente nivel. Una pifia significa que el personaje ha echado a perder parte de su trabajo, al hacer una conclusión errónea o una traducción equivocada, y no gana experiencia en esa estación y pierde 15 puntos de experiencia en la habilidad compartida; esto representa el hecho de que más tarde debe descubrir su error y rehacer su trabajo para esa estación. Otros resultados, como “Efecto secundario” o “relato asociado”, pueden dar al personaje experiencia en un campo relacionado como Conocimiento de Área o Artes Liberales, o tener otros efectos apropiados a discreción del Director de Juego.",
+      "Por ejemplo, un mago tiene una puntuación de 5 en Lengua Muerta (egipcio) y Lengua Muerta (copto). Le gustaría analizar estas dos lenguas para descubrir un conocimiento práctico del hamítico, la lengua a partir de la cual se desarrollaron estas otras dos lenguas. También tiene un Conocimiento de Área (Antiguo Egipto) 5, lo que indica que entiende cómo habrían influido las condiciones locales en los dos idiomas. Cada estación que pasa examinando sus similitudes gana dos puntos de experiencia en Lengua Muerta (hamítico). Después de solo 38 estaciones de este cuidadoso estudio, se vuelve fluido en la forma perdida del habla. Si experimenta, tiene la oportunidad de ganar 15 puntos de experiencia adicionales en cada estación, por lo que puede valer más la pena arriesgarse a tomar atajos."
+     ]
+    },
+    {
+     "p": "Se dice que la base del gran edificio inacabado permaneció intacta durante años, pero fue completamente demolida por Jerjes casi 500 años antes del nacimiento de Cristo, y que el sitio fue después parcialmente despejado por Alejandro Magno. La zona de la ciudad propiamente dicha se llama a menudo Babel en la lengua local, y está completamente en ruinas, aunque las calles todavía se extienden a unos 30 kilómetros del antiguo palacio de Nabucodonosor, que todavía se puede ver en el horizonte. Las leyendas locales hablan de una maldición sobre el lugar, y dicen que la zona está infestada de serpientes y escorpiones, pero que también es una buena cantera para la gente del valle, y que hay muchos ladrillos fuertes y bien cocidos que todavía yacen ocultos bajo siglos de polvo. Apenas hay una casa en toda la región que no se haya construido con piedras arrancadas de ese lugar. El asentamiento más cercano es una comunidad de 20.000 judíos que viven en un radio de 30 kilómetros de Babel, y realizan su culto en la Sinagoga de Daniel, un gran edificio que se dice fue construido en la antigüedad por el gran profeta, usando las mismas piedras y ladrillos sólidos tomados de las ruinas de la Torre."
+    },
+    {
+     "p": "Debajo del emplazamiento de la antigua ciudad hay un profundo pozo en el que, según las leyendas musulmanas, dos ángeles caídos llamados Harut y Marut cuelgan suspendidos boca abajo por sus pies, cuello y rodillas. Estos ángeles fueron responsables de enseñar magia a los descendientes de Adán y Eva, de acuerdo con los deseos de Dios, pero cuando Dios observó que no tenían compasión por la humanidad, les dio emociones humanas y los envió a la tierra para ser tentados como lo son las personas. Ambos ángeles pecaron y, como penitencia, se les dio la opción de elegir el castigo en esta vida o en la siguiente. Eligieron la primera, y así se quedaron hasta el fin del mundo."
+    },
+    {
+     "p": "Los escombros y los ladrillos supuestamente cubren la gran roca que bloquea la entrada a la fosa. Se dice que una vez un hombre se las arregló para entrar, cavando alrededor de los bordes. Su guía le había advertido que no pronunciara el nombre de Dios en la zona, pero al contemplar la grandeza de los dos ángeles no pudo evitarlo, y Harut y Marut se agitaron tanto que casi rompieron sus cadenas. El hombre y su guía huyeron y nunca más volvieron."
+    },
+    {
+     "p": "De hecho, la fosa y los dos ángeles están escondidos en una regio infernal de nivel 3. En la parte superior del pozo hay un nivel de la regio con un aura infernal de 1, donde el pozo fue sellado una vez. Aunque la piedra ha sido rota, en este nivel el pozo solo contiene miles de escorpiones. En el nivel mundano, solo hay una gruesa losa de piedra, de nueve por nueve pasos, bajo los escombros, y toda la ciudad tiene un débil aura mágica de 1."
+    },
+    {
+     "caja": "Soldado mongol",
+     "p": [
+      "Características: Int -1, Per +1, Pre 0, Com -1, Fue +1, Vit +2, Des +1, Rap +2",
+      "Tamaño: 0 Edad: 30 años",
+      "Virtudes y defectos: Maña con (montar), Maña con (arcos), Guerrero; Temerario; Desfigurado, Infame.",
+      "Rasgos de personalidad: Valiente",
+      "+3, Temerario +3, Leal +3 Reputación: Asesino 4 (local)",
+      "Combate:",
+      "Daga: Ini +0, Ataq +7, Def +6, Daño +4 Arco compuesto (montado): Ini +0,",
+      "Ataq +16, Def +13, Daño +8",
+      "Arco compuesto (a pie): Ini +2, Ataq +13, Def +10, Daño +8 Sable (montado): Ini +4, Ataq +14, Def +12, Daño +7 Sable (a pie): Ini +2, Ataq +11, Def +9, Daño +7 Lanza ( montado):Ini +4, Ataq +11, Def +10, Daño +6 Lanza (a pie): Ini +2, Ataq +8, Def +7, Daño +6 Aguante: +4 (armadura y Vitalidad) Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente",
+      "Penalizaciones por heridas: -1 (1-5),",
+      "-3 (6- 10), -5 (11-15), Incapacitado (20+)",
+      "Habilidades: Manejo de Animales 3 (caballos), Conocimiento de Área Mongolia 3 (geografía), Conocimiento de Área Persia 2 (geografía), Conocimiento de Área Rusia 2 (geografía), Atletismo 3 (correr), Atención 2 (en combate), Regatear 2 (ganado), Arcos 5+2 (compuesto), Pelea 3 (daga), Manufactura Arcos 3, Cazar 3 (rastreo), Lengua viva Mongol 5, Montar 3+2 (batalla), Un Arma 5 (sable), Supervivencia 3 (estepa) Equipo: arco compuesto (Carga +2), armadura parcial de cuero reforzado con metal (Carga +2), sable (Carga +1), dagas, lanza (Carga +1)",
+      "Carga: 2 (3)",
+      "Apariencia: Un guerrero oriental de aspecto feroz a caballo, con la parte superior del cuerpo ligeramente cubierta por una armadura de cuero forrada de piel y un casco de metal parecido a una bellota también bordeado de piel. Lleva un arco en una aljaba en su silla, un sable y una lanza corta con un pequeño gancho en la base de la hoja.",
+      "Aunque hay soldados más jóvenes en el ejército mongol, este soldado representa el mejor ejemplo que los personajes pueden encontrar, el tipo de personaje que lucharía desde el carromato durante un combate en grupo o que podría encontrarse en solitario realizando misiones como explorador o guardia."
+     ]
+    },
+    {
+     "h": "Los invasores mongoles"
+    },
+    {
+     "p": "Las tierras que rodean la antigua Babilonia son un lugar muy peligroso para explorar a mediados del siglo XIII, ya que hay otro poder que converge en ellas: el gran ejército de los mongoles, invasores nómadas del Lejano Oriente. Son guerreros feroces armados lanza, arco y espada, prácticamente criados a caballo y resistentes como las estepas en las que nacieron. Este contingente se ha unido bajo el estandarte de un cacique supremo llamado Genghis Kan, Señor de la Tierra, un brillante táctico, un líder carismático y un despiadado oponente."
+    },
+    {
+     "p": "En 1218, el gobernador de una provincia fronteriza persa se apoderó de una caravana comercial mongola, matando a los conductores. Gengis envió embajadores al sha exigiendo que se le entregara al gobernador para que se vengara, pero estos embajadores fueron humillados por el sha y rechazados, y los líderes de la delegación asesinados por su insolencia. Los mongoles declararon la guerra, y más de 100.000 jinetes mongoles cabalgaron hacia el oeste, eliminando toda resistencia que les salió al paso y evitando las zonas donde no había ninguna. La velocidad y la crueldad del ataque cogió al sha y a sus tropas completamente por sorpresa, y pronto toda Persia se vio sumida en un caos total."
+    },
+    {
+     "p": "Se dice que el califa de Bagdad, que era hostil al sha, envió a Gengis un regimiento de prisioneros cristianos tomados en las Cruzadas como muestra de apoyo. Sin embargo, el ejército mongol no tenía necesidad de infantería, y estos hombres fueron liberados. Aquellos que lograron alcanzar Tierra Santa llevaron consigo las primeras descripciones de los invasores mongoles hasta Europa. Así, los personajes que investiguen el Conocimiento de Área local podían oír hablar de ellos y prepararse."
+    },
+    {
+     "p": "Hacia 1221 el sha huye hacia el mar Caspio, pero es perseguido y pronto es capturado por el ejército mongol, que se acerca a los 200.000 soldados. Entonces, mientras Gengis caza al hijo del sha -ya que los mongoles siempre buscan destruir a los nobles a los que sus enemigos puedan unirse- su gran general Subatei asegura la región y comienza a explorar sus alrededores, enviando una fuerza de 40.000 jinetes en una misión de reconocimiento al Cáucaso."
+    },
+    {
+     "p": "Durante los siguientes quince años, todo el oeste de Persia es una zona de maniobras militares y un campamento fuertemente vigilado, ya que los mon-"
+    },
+    {
+     "caja": "Orlock (General Mongol)",
+     "p": [
+      "Características: Int 0, Per +1, Pre +2 (1), Com +1, Fue 0, Vit +2, Des +1, Rap 0",
+      "Tamaño: 0 Edad: 40 Puntuación de confianza: 2 (5) Virtudes y defectos: Afinidad con Liderazgo, Perspicaz, Características mejoradas, Alentador, Maña con (Liderazgo), Maña con ( Montar), Determinación, Voluntad de hierro, Guerrero; Enemigos (Europa); Extranjero; Voto (lealtad al Gran Kan); Desfigurado (cicatrices), Infame",
+      "Rasgos de personalidad: Resuelto +3,",
+      "Despiadado +5, Astuto +4 Reputación: Asesino 4 (local)",
+      "Combate:",
+      "Daga: Ini +1, Ataq +7, Def +4, Daño +3 Arco compuesto (montado): Ini +2, Ataq +14, Def +9, Daño +7 Arco compuesto (a pie): Ini +5, Ataq +11, Def +6, Daño +7 Sable (montado): Ini +2, Ataq +12, Def +8, Daño +6 Sable (a pie): Ini +1, Ataq +9, Def +5, Daño +6 Lanza (montado): Ini +2, Ataq +9, Def +6, Daño +5 Lanza (a pie): Ini +1, Ataq +6, Def +3, Daño +5 Aguante: +4 (armadura y Vitalidad) Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente",
+      "Penalizaciones por heridas: -1 (1-5),",
+      "-3 (6- 10), -5 (11-15), Incapacitado (20+)",
+      "Habilidades: Manejo de Animales 3 (caballos), Conocimiento de Área Mongolia 3 (geografía), Conocimiento de Área Persia 2 (geografía), Conocimiento de Área Rusia 2 (geografía), Atletismo 3 (correr), Atención 3 (en combate), Arcos 5 (compuestos), Manufactura Arcos 3, Pelea 3 (daga), Don de Gentes 2 (nobles), Embaucar 3 (mentiras elaboradas), Cazar 3 (rastreo), Intriga 3 (alianzas), Liderazgo 6+2 (7) (campo de batalla), Montar 3+2 (en batalla), Artes Liberales 1 (comunicación militar), Manufactura Equipo de asedio 3 (catapultas), Un Arma 3 (sable), Lengua viva mongol 5, Lengua viva persa 3 (negociaciones), Supervivencia (estepa) 3 Equipo: arco compuesto (Carga +2), armadura parcial de cuero reforzado con metal (Carga +2), sable (Carga +1), dagas, lanza (Carga +1)",
+      "Carga: 3 (3)",
+      "Los generales mongoles son expertos en estrategia y tácticas, y la mayoría de sus éxitos pueden atribuirse a su inteligencia militar superior y a su capacidad para evaluar rápidamente la naturaleza del campo de batalla. Patrullan constantemente las fronteras del Imperio y a menudo envían grupos de exploradores en todas las direcciones, vigilando a sus enemigos cuidadosamente para detectar debilidades y familiarizar al ejército con el terreno. También mantienen una excelente red de comunicaciones, utilizando un sistema de señalización a través de grandes distancias, y una serie de puestos a caballo para mantener a las unidades de soldados en contacto con su líder.",
+      "El ejército puede emplear muy bien muchas formas de distracción, como una cortina de humo en el campo de batalla con flechas en llamas, o montar sus caballos en rápidos movimientos de flanqueo a través de terrenos escarpados. Normalmente tienen tantos caballos de repuesto que a menudo pueden enviar fuerzas señuelo de unos pocos hombres que parecen una legión entera. Muchos de sus enemigos son engañados por su retirada organizada, su mejor maniobra, en la que se retiran, arrastrando a sus oponentes detrás de ellos en una larga persecución, agotándolos, y luego de repente dándose la vuelta y atacando."
+     ]
+    },
+    {
+     "caja": "Arcos mongoles",
+     "p": [
+      "Gran parte del poder militar de los mongoles proviene de sus arcos inusualmente potentes, raramente vistos antes en Occidente. Se trata de arcos compuestos doblemente curvados hechos de capas de tendones, cuerno y madera que pueden tener un peso de tiro de más de 45 kilogramos. Un guerrero suele llevar dos, en aljabas especiales en la silla de su caballo: uno es un arco de corto alcance llamado arco de caballo usado para disparar a caballo, y el otro es un arco compuesto de mayor alcance usado para disparar a grandes distancias. Además de las flechas adicionales -normalmente unas 60 para cada tipo de arco- muchos guerreros también llevaban flechas con fines especializados, como flechas para perforar armaduras, flechas aturdidoras romas, flechas llameantes e incluso flechas de señal silbantes.",
+      "En la tabla siguiente, un asterisco (*) indica un arco que requiere dos manos libres para cargar y disparar, dos (**) indican que se deben sumar los valores del arco y la flecha para determinar el modificador final, y tres (***) indican que la flecha causa un daño no letal."
+     ]
+    },
+    {
+     "h": "Arcos mongoles, Continuación"
+    },
+    {
+     "caja": "Chamán espiritual mongol",
+     "p": [
+      "Características: Int +1 (1), Per -1 (1), Pre +2 (1), Com +1, Fue -2 (1), Vit +2 (1), Des -1 (1), Rap +1 (1)",
+      "Tamaño: 0 Edad: 55 años",
+      "Decrepitud: 1 (5) Puntuación de confianza: 1 (3) Virtudes y defectos: Sabio; Invocación (ver Realms of Power: The Infernal, página 114); Guardián espectral (espíritu patrio); Maña con (Montar), Guerrero; Enemigos (Europa); Extranjero; Desfigurado (cicatrices), Infame, Voto (lealtad al Gran Kan)",
+      "Rasgos de personalidad: Resuelto +3,",
+      "Despiadado +5, Perspicaz +4 Reputación: Asesino 4 (local), Adorador de espíritus 3 (Infernal)",
+      "Combate:",
+      "Daga: Ini +1, Ataq +4, Def +4, Daño +1 Arco compuesto (montado): Ini +1, Ataq +12, Def +10, Daño +5 Arco compuesto (a pie): Ini +3, Ataq +9, Def +7, Daño +5 Sable (montado): Ini +3, Ataq +10, Def +9, Daño +4 Sable (a pie): Ini +1, Ataq +7, Def +6, Daño +4 Lanza (montado):Ini +3, Ataq +7, Def +7, Daño +3 Lanza (a pie): Ini +1, Ataq +4, Def +4, Daño +3 Aguante: +4 (armadura y Vitalidad) Niveles de fatiga: OK, 0, -1, -3, -5, Inconsciente",
+      "Penalizaciones por heridas: -1 (1-5),",
+      "-3 (6- 10), -5 (11-15), Inc. (20+)",
+      "Habilidades: Manejo de Animales 3 (caballos), Conocimiento de Área Mongolia 3 (geografía), Conocimiento de Área Persia 2 (geografía), Conocimiento de Área Rusia 2 (geografía), Atletismo 3 (correr), Atención 3 (en combate), Regatear 3 (espíritus), Arcos 5 (compuesto), Manufactura Arcos 2, Pelea 2 (daga), Cultura Feérica 2 (espíritus), Embaucar 2 (mentiras elaboradas), Cazar 2 (rastreo), Conocimiento del Poder Infernal 3 (espíritus), Liderazgo 2 (campo de batalla), Conocimiento Mágico 3 (espíritus), Penetración 4 (espíritus), Montar 3+2 (en batalla), Un Arma 3 (sable), Lengua Viva Mongol 5, Lengua Viva Persa 3 (negociaciones), Supervivencia (estepa)",
+      "3 Artes: Convocatoria 22 Equipo: arco compuesto (Carga +2), armadura parcial de cuero reforzado con metal (Carga +2), sable (Carga +1), dagas, lanza (Carga +1)",
+      "Carga: 3 (3)",
+      "Algunos mongoles del ejército son chamanes tribales versados en el poder del mundo de los espíritus, y pueden convocar a los espíritus para ayudarles a explorar el área, atacar a los enemigos sobrenaturales y espiar a sus oponentes. En el capítulo 11 de Realms of Power: The Infernal, “Ars Goetia”, hay reglas más complejas para invocar espíritus mediante este método,pero para simplificar, puedes asumir que el chamán puede invocar fácilmente a un espíritu Feérico, Mágico o Infernal apropiado de Poder 30 o menos y Regatear con él para convencerlo de que cumpla sus órdenes. Estos espíritus pueden aceptar ser atados a un arma, creando una especie de objeto encantado, o realizar una tarea para el chamán. Los chamanes emplean cualquier tipo de espíritu que sea conveniente para ayudarles a cumplir sus objetivos, incluso los demonios.",
+      "Todos los chamanes tienen un espíritu familiar personal, normalmente un espíritu ancestral asociado a su tierra natal que les sigue y les ayuda. Para ejemplos de este tipo de seres y los poderes que tienen a su disposición, véase The Mysteries: Revised Edition o Realms of Power: Magic."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Arcos mongoles",
+      "cab": [
+       "Arma",
+       "Habilidad",
+       "Inicio",
+       "Ataque",
+       "Defensa",
+       "Daño",
+       "Alcance",
+       "Fuerza",
+       "Carga",
+       "Coste"
+      ],
+      "filas": [
+       [
+        "Arco, compuesto*",
+        "Arco",
+        "-2",
+        "+4",
+        "0",
+        "+7",
+        "30",
+        "-1",
+        "2",
+        "Car."
+       ],
+       [
+        "Arco a caballo*",
+        "Arco",
+        "-2",
+        "+5",
+        "0",
+        "+8",
+        "15",
+        "-1",
+        "2",
+        "Car."
+       ],
+       [
+        "Flecha, normal**",
+        "Arco",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "Est."
+       ],
+       [
+        "Flecha, perforadora**",
+        "Arco",
+        "-1",
+        "-1",
+        "0",
+        "+2",
+        "-15",
+        "+1",
+        "0",
+        "Car."
+       ],
+       [
+        "Flecha, aturdidora**",
+        "Arco",
+        "-1",
+        "-1",
+        "0",
+        "+2***",
+        "0",
+        "0",
+        "0",
+        "Car."
+       ],
+       [
+        "Flecha, llameante**",
+        "Arco",
+        "-4",
+        "-1",
+        "0",
+        "+1",
+        "-15",
+        "0",
+        "0",
+        "Car."
+       ],
+       [
+        "Flecha, silbante **",
+        "Arco",
+        "-1",
+        "-1",
+        "0",
+        "-3",
+        "+10",
+        "0",
+        "0",
+        "Car."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "goles avanzan primero tentativamente hacia Europa y luego la invaden con todas sus fuerzas. Patrullas constantes de exploradores montados vigilan cuidadosamente la frontera occidental del Imperio para detectar amenazas a su ejército y señales de conquista fácil. Partidas para recoger información se abren paso periódicamente a través de Mesopotamia, y los despliegues abiertos de magia o la presencia de soldados fuertemente armados ciertamente atraen su atención, quizás incluso alterando el curso de la historia de Europa si los mongoles se ven obligados a responder."
+    }
+   ]
+  },
+  {
+   "id": "a-eden",
+   "n": "El jardín del Edén",
+   "pags": "18-22",
+   "pdf": 18,
+   "bloques": [
+    {
+     "h": "El jardín del Edén"
+    },
+    {
+     "p": "Y Dios plantó un jardín al este del Edén, y allí puso al hombre que había formado."
+    },
+    {
+     "p": "Y del suelo hizo crecer Dios todo árbol agradable a la vista y bueno para comer; el árbol de la vida también en medio del jardín, y el árbol del conocimiento del bien y del mal."
+    },
+    {
+     "p": "Un río salió del Edén para regar el jardín, y de allí se partió y se convirtió en cuatro partes."
+    },
+    {
+     "p": "El nombre del primero es Pisón, el que rodea toda la tierra de Havilah, donde hay oro; Y el oro de esa tierra es bueno: hay bedelio y piedra de ónix."
+    },
+    {
+     "p": "Y el nombre del segundo río es Gihón, el mismo que rodea toda la tierra de Kashshu."
+    },
+    {
+     "p": "Y el nombre del tercer río es Hiddekel, el que va hacia el este de Asiria. Y el cuarto río es el Éufrates."
+    },
+    {
+     "p": "— Génesis 2:8-14"
+    },
+    {
+     "p": "En la época medieval, el Jardín del Edén es visto como un paraíso idílico, un lugar muy similar al Cielo, donde los problemas y la edad son suprimidos y todas las necesidades humanas son provistas por Dios. Allí, el león se acuesta al lado del cordero y el cazador deja a un lado su arco, ya que no tiene necesidad de cazar. Las leyendas cuentan de hombres y mujeres que han localizado esta tierra bendita en costas lejanas, en bosques oscuros, bajo aguas profundas, o dentro de grandes montañas; pero aquellos que conocen la tradición feérica imaginan que estas historias se refieren a Arcadia, el reino feérico, y no al Edén, el legendario lugar de nacimiento de la humanidad."
+    },
+    {
+     "p": "Sin embargo, así como la gente busca Arcadia, otros pueden anhelar llegar al Edén, especialmente aquellos que desean aprender el idioma adámico, ya que en la Biblia se muestra que la serpiente pudo hablar con Eva, tentándola a comer el fruto del conocimiento, y así provocó la caída del hombre. Fuera del jardín, la mayoría de los animales parecen haber perdido el poder del habla, pero es una hipótesis común que todos ellos podían hablar mientras estaban dentro de la tierra del Edén, y el idioma que hablaban seguramente debía ser el mismo que el de Adán."
+    },
+    {
+     "p": "Los eruditos que están familiarizados con el primer capítulo de la Biblia saben dónde se dice que se encuentra el Edén, ya que el pasaje del Génesis indica con bastante claridad que se encontraba en la unión de cuatro grandes ríos: el Pisón, el Gihon, el Hiddekkel y el Éufrates. De estos nombres, solo el Éufrates sigue en uso, y aquellos que conocen algo de la geografía antigua pueden saber que la ciudad de Babilonia fue construida cerca de sus orillas. A partir de ahí, es solo cuestión de viajar por el río hasta que se encuentre esta confluencia, y allí, presumiblemente, se puede descubrir una entrada a la regio en la que se encuentra el Edén. Los personajes que ya estén explorando el área de la Babilonia perdida y buscando conocimiento de la historia y la geografía de la antigua Mesopotamia también podrían tropezar con los bordes de esta regio en sus viajes."
+    },
+    {
+     "h": "Los guardianes"
+    },
+    {
+     "p": "Y dijo Dios: He aquí que el hombre se ha hecho como uno de nosotros, para conocer el bien y el mal; y ahora, no sea que alargue su mano y tome también del árbol de la vida, y coma y viva para siempre:"
+    },
+    {
+     "p": "Por eso Dios lo expulsó del jardín del Edén, para que labrara la tierra de la que fue tomado."
+    },
+    {
+     "p": "Echó, pues, al hombre, y puso al oriente del jardín del Edén querubines, y una espada encendida que se movía en todas direcciones, para guardar el camino del árbol de la vida."
+    },
+    {
+     "p": "— Génesis 3:22-24"
+    },
+    {
+     "p": "Puede ser que el Edén, como concepto, sea literalmente parte del paraíso, donde las almas justas y santas pasan la eternidad después de la muerte. En la Biblia, el jardín está “al este del Edén”, lo que implica que una vez hubo otras partes del Edén que no eran el jardín. En Ars Magica, esto puede explicarse por el hecho de que el Edén es una regio divina, un pedazo de cielo en la tierra, un lugar que suele permanecer oculto a los ojos mundanos bajo las aguas de un gran mar. Se puede llegar a él pasando por un límite que se encuentra en algún lugar de la parte sur del río Éufrates, viajando hacia el lugar donde una vez se unieron cuatro ríos en uno."
+    },
+    {
+     "p": "La regio tiene tres niveles. El nivel mundano está bajo el agua, en medio del golfo Pérsico. El nivel 1 sigue inundado, pero el suelo es un pantano fangoso y está lo suficientemente cerca como para nadar y vadear de vuelta a la orilla llegado el momento. En el nivel 5, los cuatro ríos están claramente separados, uniéndose para formar una gran isla, cubierta de hierba y matorral. Finalmente, en el nivel 10, la isla es más grande que toda la ciudad de Bagdad, densamente poblada con altos árboles, y raíces y troncos nudosos crean una barrera impenetrable alrededor de todo el perímetro, excepto en el lado este, donde hay una clara abertura de cuarenta pasos. Más allá de esta entrada, puede verse claramente el gran jardín primordial, pero antes de que puedan pasar, los personajes deberán hacer frente a uno de los guardianes."
+    },
+    {
+     "p": "Los guardianes no permiten la entrada a ningún ser humano, a los que llaman “hijos de Adán” e “hijas de Eva”. Tampoco permiten que ningún reptil pase al jardín, o “piel de serpiente”, como los llaman. Hay cuatro guardianes que rodean el Edén, impidiendo que cualquiera que tenga prohibida la entrada pase a la regio desde cualquier dirección, y se lanzarán sobre cualquiera que consiga aparecer dentro de la regio sin pasar por el límite, usando su poder de Expulsar al indigno para expulsarlos inmediatamente al nivel inferior de la regio."
+    },
+    {
+     "p": "Sin embargo, hay una manera de que los personajes humanos accedan al jardín: no se impide a los animales no reptiles ir y venir como quieran, y los personajes que observen la entrada el tiempo suficiente para ver a un animal acercarse y entrar podrán reconocer este hecho. Si los personajes pueden cambiar sus formas a través de la magia de Muto Corpus o las habilidades sobrenaturales apropiadas, tendrán vía libre. El cambio de forma le dice a los guardianes que se identifican con otra forma, comunicándoles que deben ser tratados como animales y no como personas, pero este debe ser un cambio completo o los guardianes ven a través de él; es decir, los personajes no pueden simplemente cambiar su apariencia para parecerse a los animales. También deben permanecer en esta forma durante todo el tiempo que estén en el Edén, ya que si alguno de ellos adopta alguna vez una forma prohibida, los guardianes lo expulsarán inmediatamente."
+    },
+    {
+     "p": "Los guardianes pueden ver dentro del mundo de los espíritus, y evitar que entren todos los humanos no corpóreos (guardianes espectrales, espíritus familiares, etc.), así como todos los seres feéricos y demonios, incluyendo los animales que tienen Poder feérico o infernal. Esto se debe a que los guardianes ven a los seres feéricos como esencialmente asociados a las personas, y los seres feéricos no pueden separarse de la humanidad lo suficiente como para parecer animales reales para los guardianes. Los demonios y personajes con Virtudes Sobrenaturales Infernales son siempre considerados como serpientes y se les niega la entrada sin importar sus formas. Los personajes con Poder Divino pueden entrar y salir cuando lo deseen, y los personajes asociados con los seres feéricos pero que no tienen Poder feérico pueden entrar si adoptan una forma apropiada."
+    },
+    {
+     "caja": "Guardianes del Edén",
+     "p": [
+      "Coro: Querubines Poder divino: 50 (Vim)",
+      "Características: Int +5, Per +5, Pre +5, Com +5, Fue +4, Vit +5, Des +4, Rap +2",
+      "Tamaño: +2 Puntuación de confianza: 3 (7) Virtudes y defectos: Inmunidad mayor (fuego), Clarividencia, Sentir el bien y el mal",
+      "Rasgos de personalidad: Amor por",
+      "Dios +5, Contemplativo +4, Sabio +4, Justo +2",
+      "Combate:",
+      "Espada llameante*: Ini +4, Ataq +17, Def +15, Daño +30 * La espada no se ve afectada por ningún tipo de Resistencia mágica.",
+      "Aguante: +16 Penalizaciones por heridas: –1 (1–5),",
+      "–3 (6– 10), –5 (11–15), Incapacitado (20+)",
+      "Habilidades:",
+      "Conocimiento de Área (Edén) 7 (animales), Conocimiento de Área (Antigua Mesopotamia) 3 (geografía), Atención 7 (acercamiento), Conocimiento del Dominio 4 (ángeles), Etiqueta 6 (humanos), Conocimiento mágico 4 (bestias mágicas), Arma grande 7 (espada), Penetración 7 (mortales), Philosophiae 7 (natural), Clarividencia 7 (ilusiones), Sentir el bien y el mal 7 (demonios), Teología 7 (Edén)",
+      "Poderes:",
+      "Manto angelical, 2 puntos, Ini +12, Corpus: El guardián toma una forma humana, que aparenta ser de carne y hueso.",
+      "Visión divina, 3 puntos, Ini +0, Mentem:",
+      "Puede otorgar temporalmente las virtudes Perspicaz, Creatividad o Alentador.",
+      "Envoltura, 2 o 10 puntos, Ini +10, Vim:",
+      "El guardián protege la mente o el cuerpo del objetivo de todo daño. Vislumbrar, 1 o 5 puntos, Ini +0, Mentem: El guardián puede aparecer en un sueño (o una fantasía) al objetivo. Forma Ardiente, 1 punto, Ini +16, Ignem:",
+      "Puede convertirse en una forma ardiente a voluntad, haciendo +5 de daño a cualquiera que se acerque a menos de metro y medio.",
+      "Expulsar al indigno, 0 puntos, Ini +16, Vim: El guardián obliga al objetivo a volver inmediatamente al siguiente nivel más bajo de la región. Este es un poder milagroso, y por lo tanto no puede ser resistido con Poder u otros tipos de Resistencia Mágica. Equipo: gran espada flamígera Carga: 0 (2)",
+      "Apariencia: Los guardianes aparecen de forma diferente a cada persona que se enfrenta a ellos, siempre tomando una forma que inspira asombro e implica autoridad. Esta suele ser la forma de un ángel, un gran ser humano andrógino con una presencia poderosa, un aura de luz, cuatro pares de alas y una espada flamígera.",
+      "Pueden comunicarse de forma diferente con varios personajes a la vez, pareciendo decir una cosa a un personaje y algo completamente diferente a otro.",
+      "Los guardianes pueden entender cualquier idioma (incluido el adámico), y pueden hablar directamente a la mente de cualquiera que desee hablar con ellos. Su único propósito es prohibir la entrada al Jardín a aquellos a quienes se les ha prohibido la entrada, aunque pueden estar dispuestos a entablar conversación con los personajes que se acercan a la regio, e incluso pueden responder a preguntas sobre el Jardín, y quién puede entrar en él, si se les pregunta. “Ninguno de los hijos de Adán o las hijas de Eva puede entrar”, podrían decir, “ni ninguno de los parientes de la serpiente. Todos los demás animales son bienvenidos”. También pueden advertir a los personajes que no toquen los árboles que crecen en el centro del jardín."
+     ]
+    },
+    {
+     "caja": "Otros Edenes",
+     "p": [
+      "Esta versión del Jardín del Edén no es necesariamente la única versión del Edén que los personajes podrían descubrir. Por ejemplo, puede haber un Edén Mágico, un bosque primigenio en el que se pueden rastrear los primeros animales, plantas y personas. También podría haber una versión infernal del Edén, un jardín tentador lleno de placeres pecaminosos e ilusiones corruptas. Tal jardín podría aparecer en cualquier lugar, pero visitarlo sería peligroso para las almas de los personajes. Incluso podría haber una versión feérica del Edén, una parte de Arcadia hecha realidad a partir de leyendas e historias sobre él, aunque tal paraíso feérico tendría muy poco fundamento en la realidad, y sería imposible que los personajes aprendieran el adámico de sus habitantes. Podría parecer que sí, pero este conocimiento sería como aprender de un sueño, y desaparecería tan pronto como los personajes volvieran al mundo real. Los personajes que busquen el Edén podrían buscar o tropezar primero con una de estas otras versiones del mismo, lo que podría llevarlos a emocionantes y desafiantes aventuras alternativas."
+     ]
+    },
+    {
+     "h": "Los animales"
+    },
+    {
+     "p": "Ahora la serpiente era más sutil que cualquier bestia del campo que Dios había hecho. Y le dijo a la mujer: “Sí, ¿Dios ha dicho que no comeréis de todos los árboles del jardín?”"
+    },
+    {
+     "p": "Y la mujer dijo a la serpiente: “Podemos comer del fruto de los árboles del jardín:"
+    },
+    {
+     "p": "Pero del fruto del árbol que está en medio del jardín, Dios ha dicho: No comeréis de él, ni lo tocareis, para que no muráis”."
+    },
+    {
+     "p": "Y la serpiente dijo a la mujer: “No moriréis:"
+    },
+    {
+     "p": "Porque Dios sabe que el día que comáis de él, se os abrirán los ojos y seréis como dioses, conociendo el bien y el mal”."
+    },
+    {
+     "p": "— Génesis 3:1-5 Dentro de la regio, el Edén es un paraíso mágico, un jardín vibrante lleno de color y vida. Es un lugar atemporal e inmortal, donde el día y la noche transcurren normalmente pero las estaciones nunca cambian. Los años pueden pasar fuera de la regio, pero dentro los habitantes nunca tienen hambre o sed, y de hecho nunca tienen necesidad de nada. No tienen frío ni calor, no necesitan cazar y ninguno de ellos debe dormir, aunque las criaturas nocturnas se agitan cuando el sol se pone y las otras descansan cómodamente hasta el amanecer. Todo es pacífico y tranquilo, y los visitantes que alteran este equilibrio son expulsados por los guardianes."
+    },
+    {
+     "p": "Los magos que entran en forma de animales descubren que ya no tienen el Don mientras están dentro del jardín; no son ofensivos para otros animales, pero tampoco pueden usar magia. Esto no cancela los efectos mágicos que ya están activos sobre ellos, pero no pueden lanzar hechizos, incluyendo la Parma Mágica, y no pueden experimentar como en un laboratorio mágico. Los objetos encantados que traen y que tienen efectos continuos permanecen activos, pero aquellos que deben ser activados por el portador o que se activan en respuesta a condiciones que no sean la noche y el día no funcionan."
+    },
+    {
+     "p": "Todos los animales que habitan en el jardín están bendecidos con el milagroso poder de hablar como los humanos. Si conocen un idioma, descubren que pueden comunicarse con otros a través de palabras y gestos. Todas las bestias que viven en el Edén pueden hablar adámico, pero ninguna de ellas conoce ninguna otra lengua."
+    },
+    {
+     "p": "El poder del jardín no le da a un animal una puntuación de Inteligencia, solo la capacidad de comunicarse y un mayor sentido de la astucia. No tienen un poder sobrenatural ni ningún poder especial. En una época había dos de cada tipo de animal, un macho y una hembra, aunque muchos de ellos se han ido a lo largo de los años, y otros han entrado en el jardín. Todos los animales aquí son básicamente domésticos, aunque no son necesariamente mansos. No son hostiles, sino ambivalentes a los personajes. No tienen sentido del tiempo que pasa, y aunque pueden reconocer a los recién llegados de un día para otro, si los personajes dejan el jardín y regresan, necesitarán volver a presentarse."
+    },
+    {
+     "p": "Las bestias no saben nada del bien o del mal, lo correcto o lo incorrecto, lo virtuoso o lo pecaminoso, y tienen grandes dificultades para entender estos conceptos. El concepto más cercano que los personajes pueden ser capaces de comunicar es el “instintivo”: los animales siguen sus instintos como un comportamiento adecuado, y reconocen que actuar contra sus instintos es impropio. Atacar a los demás es impropio aquí, por ejemplo, porque los instintos de los animales para atacar a los demás están reprimidos; los personajes pueden ser capaces de comunicar la idea de que hay cosas que son apropiadas aquí pero impropias en el mundo exterior, y viceversa."
+    },
+    {
+     "p": "Al hacerse amigos de los animales, los personajes pueden ser capaces de convencerlos de que les enseñen adámico. Esto es difícil, porque las criaturas no necesitan nada de los personajes, y por lo tanto hay poco que los estudiantes puedan ofrecer a cambio. Pueden amenazar a los animales, pero si intentan hacerles daño se encontrarán fuera una vez más. Los animales pueden disfrutar escuchando historias de sus descendientes en el mundo exterior, y pueden estar dispuestos a hablar con los personajes a cambio de historias. También pueden estar dispuestos a enseñar a los personajes si de alguna manera adquieren un sentido de responsabilidad hacia ellos, como si los personajes transmitieran la idea de que los animales y los personajes están relacionados de alguna manera."
+    },
+    {
+     "p": "Lo más probable es que los personajes aprendan el adámico a través de la Exposición, que es un proceso lento, ya que solo les da dos puntos de experiencia por cada estación. Sin embargo, es la forma más segura de descubrir este conocimiento. Si logran convencer a los animales de que interactúen con ellos de manera directa e intensiva a través del habla y los gestos, pueden comenzar a aprender a través de la Práctica, que les da ocho puntos de experiencia por estación, una mejora considerable."
+    },
+    {
+     "caja": "Hablar con los animales",
+     "p": [
+      "Los animales del Reino mundano no suelen tener una puntuación de Habilidad en Lenguaje, a menos que hayan sido entrenados por un humano para simular o reconocer órdenes particulares, e incluso entonces es dudoso que puedan tener una puntuación superior a 1. Sin embargo, la mayoría de los animales pueden comunicarse con fluidez con otros de su especie, y un concepto similar permite que los animales del Edén puedan comunicarse entre sí en adámico.",
+      "Sin embargo, como no tienen puntuación de Inteligencia, efectos como el hechizo La negación de Babel (InMe 25) no tienen sentido con el idioma que hablan los animales a menos que estén diseñados con un requisito de Animal. De la misma manera, los personajes con poderes sobrenaturales que les permiten entender otros idiomas no entienden automáticamente lo que los animales están diciendo."
+     ]
+    },
+    {
+     "h": "Los frutos"
+    },
+    {
+     "p": "Y cuando la mujer vio que el árbol era bueno para comer, y que era agradable a los ojos, y un árbol deseable para ser sabio, tomó de su fruto y comió, y dio también a su marido de él, y él comió."
+    },
+    {
+     "p": "Y fueron abiertos los ojos de ambos, y supieron que estaban desnudos; y cosieron hojas de higuera, y se hicieron delantales."
+    },
+    {
+     "p": "— Génesis 3:6-7"
+    },
+    {
+     "p": "Además de los animales, también hay una cantidad asombrosa de vegetación que crece en el Edén, incluyendo dos árboles únicos que pueden despertar el interés de los personajes. Se encuentran en el centro del jardín, a corta distancia uno del otro: uno de ellos parece ser un granado y el otro aparentemente una higuera. El primero es el Árbol del Conocimiento y el segundo el Árbol de la Vida. De cada uno cuelgan alrededor de una docena de frutos maduros, la mayoría de ellos al alcance incluso de los animales más pequeños."
+    },
+    {
+     "p": "Todos los animales nativos del jardín saben que no deben tocar los frutos de estos árboles, y advierten a otros que se alejen de ellos también. Dicen que no es “apropiado” comer nada aquí, o quitar la fruta de las ramas, e inmediatamente se distancian de cualquier personaje que lo haga. Instintivamente guían a los personajes lejos de la zona, de modo que solo aquellos que lo buscan específicamente o se disponen a explorar el jardín se tropiezan con los árboles."
+    },
+    {
+     "p": "Los personajes inteligentes hallarán el olor embriagador e irresistible. Los frutos los llaman como los deseos más poderosos que han tenido, virtuosos o vulgares, ya que representan todos los deseos más grandes de la humanidad. Se requiere una gran fuerza de voluntad para que los personajes se acerquen a los árboles y no sucumban a la tentación, ya que todos nacieron con el gusto por ellos. El Director de Juego puede pedir tiradas de rasgos de personalidad apropiados si los personajes parecen realmente indecisos, o simplemente dar a los jugadores la posibilidad de elegir cuál de las dos frutas come su personaje. Sin embargo, una vez que inician el camino hacia estos árboles, es casi inevitable que acaben cediendo; la única pregunta es cuál de las dos frutas recogen."
+    },
+    {
+     "p": "Los personajes que comen cualquiera de los dos tipos de fruta desaparecen inmediatamente del jardín, pero el Director de Juego debe esperar a describir lo que le sucede a sus jugadores hasta que todos hayan elegido qué frutas comen sus personajes. Si algunos personajes se resisten, espera a que salgan del Edén para revelar lo que ha ocurrido a sus compañeros. (Mientras tanto, permite a los jugadores de los personajes que probaron la fruta creer que han muerto, abatidos por la ira de Dios; un poco de decepción y arrepentimiento en este punto podría mejorar su valoración de las consecuencias reales cuando se revelen)."
+    },
+    {
+     "p": "El granado es más atractivo para los personajes espirituales, especialmente para los magos que se interesan en actividades esotéricas como el descubrimiento de la lengua adámica. Este es el Árbol del Conocimiento, y a los personajes curiosos, o a los que suelen estudiar o enseñar, les cuesta más difícil resistirse. Comer las jugosas semillas de granada trae consigo una sensación de increíble poder, así como un intenso sentimiento de culpa. Todos los personajes que la toman obtienen una puntuación de Inteligencia si tienen Astucia, o ganan el Don si ya son inteligentes. También reciben 1 punto de informidad más suficientes puntos de informidad adicionales para aumentar su Puntuación de Informidad en 1 (lo que asegura que todos los magos ganen al menos 2 puntos de informidad y deban hacer una tirada para evitar el Crepúsculo)."
+    },
+    {
+     "p": "La higuera es más atractiva para los personajes que se sienten atraídos por lo físico y lo terrenal. Es el Árbol de la Vida, y llama a los personajes que buscan acercarse a la naturaleza. Las tiernas vainas son blandas y las partes internas pegajosas, y el sabor conlleva una sensación de intensa satisfacción y despreocupación, así como un agradable ensueño. Es una experiencia tan abrumadora que el personaje cae en un letargo profundo del que no se puede despertar. Debe superar una tirada de Envejecimiento (que no le hará ganar un Punto de Envejecimiento) para despertar. Si lo logra, aparecerá fuera del jardín y descubrirá que tiene una Puntuación de Poder Mágico igual a (10 - Tamaño). Si ya tenía una Puntuación de Poder no hay otro efecto."
+    },
+    {
+     "p": "En cualquier caso, a un personaje expulsado del jardín por comer el fruto del Conocimiento o de la Vida le resultará imposible entrar en él de nuevo. El personaje también se da cuenta pronto que ha adoptado permanentemente la forma que tenía cuando comió la fruta. Es decir, ha perdido su forma humana (si es que la tenía), y a partir de entonces es solo un animal, aunque con habilidades humanas. Los Magos pueden usar su magia para adoptar una forma humana, usando un hechizo de Muto Animal con un requisito de Corpus, pero ya no es su verdadera forma y por lo tanto este nunca puede ser un cambio permanente."
+    },
+    {
+     "p": "Además, todos los animales de la misma especie que el personaje que comió el fruto son expulsados del Edén, y los guardianes les impiden regresar jamás. Por ejemplo, si un personaje en forma de sabueso come el fruto del Árbol de la Vida, todos los demás canes que viven en el jardín son transportados instantáneamente fuera de la regio al mismo tiempo que el personaje. De la misma manera que a todos los humanos y reptiles se les prohíbe la entrada debido a las acciones de sus antepasados, todos los cánidos serán igualmente castigados por la transgresión del personaje."
+    },
+    {
+     "p": "El hecho de que los personajes hayan probado la fruta prohibida puede tener otras ramificaciones. Teológicamente hablando, podría causar una gran agitación dentro de la Iglesia, ya que los efectos sugieren que el Don nace del pecado original, y refuerzan la idea de que algunos animales tienen alma. Las autoridades religiosas no se toman en serio los informes de los personajes sobre su entrada y salida del Edén, por lo que, aunque puedan difundir nuevas ideas entre los reflexivos personajes asociados a la Orden, es poco probable que tengan un impacto en el dogma o las enseñanzas de la Iglesia."
+    },
+    {
+     "caja": "Otros árboles de poder",
+     "p": [
+      "Puede que el Árbol del Conocimiento y el Árbol de la Vida sean solo dos muestras de los diferentes árboles de poder que se pueden encontrar en el Edén, ya que aunque son los dos únicos mencionados en la Biblia, es lógico que los otros frutos del jardín puedan tener propiedades sobrenaturales por descubrir, ya que no es necesario que los animales coman mientras viven en el Edén. Estos árboles podrían encontrarse en otras partes del jardín, tal vez escondidos de tal manera que los personajes no puedan simplemente tropezar con ellos, pero si los buscan, lleguen a descubrirlos.",
+      "Estos otros árboles podrían incluir una vid llamada el Árbol de la Verdad, con ricas y redondas uvas que producen un vino dulce que es embriagador pero no intoxicante, y una zarza oscura conocida como el Árbol de la Falsedad, con espinosas y punzantes ramas y bayas negras, que produce un jugo pegajoso que puede volver loco a una persona solo por el olor. La degustación de cualquiera de las dos frutas puede cambiar un personaje de la misma manera que el fruto del Árbol del Conocimiento o del Árbol de la Vida, alterándolo según corresponda, dándole quizás Virtudes Divinas o Infernales como la Fe verdadera o la Magia Ctónica (ver Realms of Power: The Infernal, página 123), o quizás Virtudes Mágicas o Feéricas como el Don silencioso o la Sangre feérica."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-cain",
+   "n": "La marca de Caín",
+   "pags": "22-28",
+   "pdf": 22,
+   "bloques": [
+    {
+     "h": "La marca de Caín"
+    },
+    {
+     "p": "Adán conoció a Eva su esposa, la cual concibió y dio a luz a Caín, y dijo: “He obtenido un hombre del Señor”."
+    },
+    {
+     "p": "Y ella volvió a dar a luz a su hermano Abel. Y Abel era pastor de ovejas, pero Caín era labrador de la tierra."
+    },
+    {
+     "p": "Y con el tiempo, Caín trajo del fruto de la tierra una ofrenda al Señor."
+    },
+    {
+     "p": "Y Abel también trajo de los primogénitos de su rebaño y de su grasa. Y el Señor tuvo respeto por Abel y su ofrenda:"
+    },
+    {
+     "p": "Pero no tuvo respeto por Caín y su ofrenda. Y Caín se enfadó mucho, y su rostro decayó."
+    },
+    {
+     "p": "Y el Señor dijo a Caín: “¿Por qué te has enfadado? ¿Por qué se ha decaído tu rostro?"
+    },
+    {
+     "p": "Si haces bien, ¿no serás aceptado? Y si no haces bien, el pecado está a la puerta. Y a ti te será su deseo, y te enseñorearás de él."
+    },
+    {
+     "p": "Y Caín habló con su hermano Abel, y cuando estaban en el campo, Caín se levantó contra su hermano Abel y lo mató."
+    },
+    {
+     "p": "— Génesis 4:1-8"
+    },
+    {
+     "p": "El primogénito de Adán se llamaba Caín, y la maldición que se dice que cayó sobre él es bien conocida en la época medieval, tomada directamente del relato de la Biblia. Sin embargo, muchos de los detalles de la historia son confusos para aquellos que podrían investigarlos, y hay muchos misterios enterrados en estos simples versículos. Por ejemplo, ¿cuál fue la naturaleza exacta de la maldición de Caín? ¿Cuál fue la marca que Dios puso sobre él, y cómo supieron los que la vieron lo que significaba? ¿Quién era la esposa de Caín y de dónde venía?"
+    },
+    {
+     "p": "Esta sección esboza las posibles respuestas a estas preguntas, para hacer posible que los personajes encuentren a Caín y hablen con él, y tal vez convencerlo de que les enseñe su lengua materna."
+    },
+    {
+     "caja": "Semilla de historia: El deseo de la serpiente",
+     "p": [
+      "Los personajes se han encontrado anteriormente con un poderoso y antiguo dragón que tiene algo en su tesoro que los personajes quieren. Está dispuesto a regatear con ellos: si los personajes le traen un trozo de la fruta del Árbol del Conocimiento, les dará lo que pidan, ya que él y sus parientes han sido maldecidos por Dios desde que su antepasado fue expulsado del jardín, y cree que si comiera esta fruta, se le abrirían los ojos y obtendría un alma como la de los humanos, capaz de elegir entre el bien y el mal.",
+      "Esto puede ser un impulso para que los personajes decidan viajar al Edén, y aunque pueden llevarse la fruta con ellos, si se resisten a su atractivo, se dan cuenta de que pierde sus propiedades especiales fuera del jardín. El dragón mantiene su parte del trato si le llevan el fruto, pero descubre que como todo lo demás, se convierte en cenizas en su boca (“...y polvo comerás todos los días de tu vida”, según Génesis 3:14)."
+     ]
+    },
+    {
+     "h": "La maldición de Caín"
+    },
+    {
+     "p": "Y el Señor le dijo a Caín: ¿Dónde está Abel tu hermano? Y él dijo: “No lo sé: ¿Soy el guardián de mi hermano?”"
+    },
+    {
+     "p": "Y dijo: “¿Qué has hecho? La voz de la sangre de tu hermano me grita desde el suelo."
+    },
+    {
+     "p": "Y ahora estás maldito de la tierra, que ha abierto su boca para recibir la sangre de tu hermano por tu mano; Cuando labres la tierra, no te dará su fuerza; serás un fugitivo y un vagabundo en la tierra”."
+    },
+    {
+     "p": "Y Caín dijo al Señor: “Mi castigo es mayor de lo que puedo soportar."
+    },
+    {
+     "p": "He aquí que me has expulsado hoy de la faz de la tierra, y de tu rostro me esconderé, y seré un fugitivo y un vagabundo en la tierra; y sucederá que todo el que me encuentre me matará”."
+    },
+    {
+     "p": "Y el Señor le dijo: “Por lo tanto, el que mate a Caín, se vengará siete veces de él”. Y el Señor puso una marca sobre Caín, para que quien lo encuentre lo mate."
+    },
+    {
+     "p": "— Génesis 4:9-15"
+    },
+    {
+     "p": "Por celos, Caín mató a su hermano y le mintió a Dios. Como castigo por ello, el labrador se vio obligado a convertirse en fugitivo y vagabundo, rechazado por la tierra que había ensuciado con el asesinato de Abel, temblando y gimiendo según algunas traducciones del texto, y fue desterrado de su familia y de la sociedad."
+    },
+    {
+     "p": "Una interpretación de esta maldición es que Caín fue transformado físicamente por ella; que lo convirtió en un monstruo. Como la tierra no le daba su recompensa, se vio obligado a alimentarse de carne y hueso. Podía engendrar hijos y construir una ciudad, pero tenía que alejarse de su padre y de su madre para hacerlo, porque ya no podía soportar la presencia de Dios, que envolvía su hogar. Lo peor de todo es que, a menos que se arrepintiera y expiara su maldad, su pecado nunca podría ser perdonado y no se uniría a Dios en el cielo al morir, sino que se vería obligado a permanecer en la tierra, sin alma, por toda la eternidad."
+    },
+    {
+     "p": "Muchos autores medievales describen el “temblor y los gemidos” que Caín se vio obligado a soportar. Según la historia, Caín se puso a temblar y a gemir, y se agitó, conduciéndose a la locura y al frenesí, y es en este estado en el que protestó ante Dios porque su castigo era demasiado duro; aparte de que su existencia era insoportable, sería un paria, y cualquiera que lo encontrara seguramente lo mataría. Si este iba a ser su destino, ¿por qué Dios no lo mataba directamente? En lugar de explicarlo, Dios le puso una marca como señal para los demás de que no debían causarle daño, y como advertencia de que cualquier persona que fuera a matarlo también sufriría."
+    },
+    {
+     "p": "La Biblia no dice nada más allá de esa simple palabra, “marca”. Es la misma palabra que para “signo”, también se utiliza para describir una sola letra del alfabeto hebreo, así como una marca o una cicatriz, un mensaje de Dios, un mal augurio o un evento astrológico. El símbolo de la palabra “marca” era una simple cruz. También era una antigua costumbre marcar a los criminales en la frente con un símbolo de su crimen, y quizás esta práctica se originó con la marca de Caín. Así, Caín tiene la señal de la cruz en la frente, con costuras como una cicatriz y quemada como un tatuaje en la piel."
+    },
+    {
+     "p": "Algunos eruditos han sugerido que la marca de Caín no era un símbolo físico, sino más bien metafórico, como un aura de maldad sobre él, o una mirada salvaje en sus ojos. Muchos creían que representaba algún tipo de protección sobrenatural, que pretendía mantener a Caín a salvo del daño hasta que finalmente se arrepintiera de sus crímenes. Y algunos otros lo describieron como una manifestación antinatural de estas cualidades en su cuerpo, haciéndole parecer una bestia salvaje, con dientes afilados o cuernos que le crecían en la cabeza. Estas ideas podría confirmarlas la mente de cualquier persona que se encuentre con Caín; pueden percibirlo como un animal depredador al principio, antes de reconocerlo como un hombre."
+    },
+    {
+     "h": "Los hijos de Caín"
+    },
+    {
+     "p": "Y Caín salió de la presencia del Señor, y habitó en la tierra de Nod, al este del Edén."
+    },
+    {
+     "p": "Y conoció Caín a su mujer, la cual concibió y dio a luz a Enoc. Edificó una ciudad y le puso el nombre de su hijo Enoc."
+    },
+    {
+     "p": "De Enoc nació Irad, e Irad engendró a Mehujael, y Mehujael engendró a Matusalén, y Matusalén engendró a Lamec."
+    },
+    {
+     "p": "Y Lamec tomó para él dos esposas: el nombre de una fue Adah, y el nombre de la otra Zillah."
+    },
+    {
+     "p": "Y Ada dio a luz a Jabal, que fue el padre de los que viven en tiendas y de los que tienen ganado."
+    },
+    {
+     "p": "Y el nombre de su hermano era Jubal: era el padre de todos los que tocaban el arpa y el órgano."
+    },
+    {
+     "p": "Y Zillah también dio a luz a Tubalcain, un instructor de todos los artesanos del latón y el hierro: y la hermana de Tubalcain [era] Naamah."
+    },
+    {
+     "p": "Y Lamec dijo a sus esposas: Ada y Zilla: “Escuchad mi voz, esposas de Lamec, escuchad mi discurso, porque he matado a un hombre por haberme herido y a un joven por haberme golpeado."
+    },
+    {
+     "p": "Si Caín será vengado siete veces, Lamec lo será setenta y siete veces”."
+    },
+    {
+     "p": "— Génesis 4:16-24"
+    },
+    {
+     "p": "Una duda desconcertante que deja la Biblia hace referencia a la esposa de Caín, que se menciona en la historia de este, pero cuyo origen nunca se explica. Si Adán y Eva fueron el primer hombre y mujer, ¿de dónde vino la esposa de Caín? Muchos estudiosos de la antigüedad creen que fue Lilith, la primera mujer creada en el Jardín del Edén, que fue expulsada de él antes de que Eva llegara a existir. Muchas historias también describen a Lilith como la madre de todos los demonios tentadores y espíritus oscuros, y una bruja malvada que practicaba magia maligna y secuestraba bebés en plena noche. (Para más información sobre Lilith, ver Realms of Power: The Infernal, página 27.)"
+    },
+    {
+     "p": "Otra posibilidad es que aunque Adán y Eva fueron el primer hombre y la primera mujer, no fueron el único hombre y la única mujer; simplemente fueron el primer hombre y la primera mujer que conocieron a Dios, tuvieron el privilegio de vivir con él en el Jardín del Edén y fueron bendecidos con su favor aunque hubieran pecado contra él. Cuando dejaron el jardín, quizás encontraron a muchas otras personas que ya vivían en el mundo que habían heredado, así como había plantas y animales y todas las demás cosas que Dios creó esparcidas por todo el mundo."
+    },
+    {
+     "p": "En cualquier caso, Caín y su esposa tuvieron un hijo llamado Enoc, y construyeron una ciudad con el mismo nombre en la tierra de Nod, muy al este de Jerusalén. Nadie sabe dónde está esta tierra, pero algunos creen que está en Persia o en las montañas del Cáucaso. Otros sugieren que fue a Europa, a Novgorod, adonde llevaron vagando estos nómadas,tanto hacia el norte como hacia el este. Caín y su esposa también tuvieron muchas hijas, pues se dice que los ángeles que no se unieron con Dios o con el Diablo fueron embaucados por las hijas de Caín, y tuvieron hijos con ellas."
+    },
+    {
+     "p": "El tataranieto de Caín se llamaba Lamec, un hombre que en la Biblia proclama que mató a un hombre y a un niño, y declaraba que si alguien que dañara a Caín sufriera siete veces, los que le hicieran daño a él seguramente sufrirían setenta y siete veces más. Según la biblia apócrifa, esto se debe a que el hombre que mató era Caín, y el niño era su propio hijo. Lamec era cazador, y cuando él y su hijo estaban en el bosque, el muchacho vio un animal salvaje en la maleza, y llamó a su padre para que le disparara. La flecha dio en el blanco, pero luego descubrieron que el blanco no era una bestia, sino su ancestro, a quien reconocieron por la marca en la frente. Furioso, Lamec golpeó al chico con su arco hasta matarlo."
+    },
+    {
+     "p": "Así, Lamec heredó la maldición de su ancestro, ya que al matar a Caín, estaba tan condenado a sufrir la venganza de Dios como lo había estado Caín. Lamec sufrió la misma transformación física que Caín, y le afectó mucho más gravemente, transformándolo en una criatura horrible y salvaje. Huyó de su tierra natal, viajando muy lejos, y se dice que murió en el Gran Diluvio, aunque se desconoce si lo hizo o no, o si transmitió la maldición a alguien más. En cualquier caso, como Caín, Lamec nunca más se menciona en la Biblia."
+    },
+    {
+     "caja": "Escritura en adámico",
+     "p": [
+      "Los personajes que dominen el idioma adámico y que también sepan escribir (es decir, que tengan una puntuación de 1 en Artes Liberales) pueden nombrar objetos o seres por escrito en lugar de pronunciando palabras. Así inscriben los símbolos que significan el nombre de una cosa, que es lo mismo que nombrarla en adámico, creando una Conexión Arcana que el mago puede usar para afectarla de forma más eficaz en el futuro.",
+      "Se podría decir que la marca de Caín significa “Caín” en la lengua adámica, e inscribirla en una cosa es esencialmente lo mismo que nombrarla Caín, siempre y cuando el personaje sea fluido en el lenguaje mágico de Adán y tenga cierta comprensión del antiguo alfabeto del que deriva el símbolo. Esto crea una conexión arcana entre el mago y el objeto, pero también le da al objetivo una asociación profética con Caín, un destino mágico que podría no ser deseable."
+     ]
+    },
+    {
+     "h": "Cómo encontrar a Caín"
+    },
+    {
+     "p": "A Caín le atravesaron el corazón, y debería haber muerto. Sin embargo, no era bienvenido ya en el paraíso, porque nunca se había arrepentido de su crimen, pero también había recibido el juicio y el castigo de Dios directamente, y por lo tanto su alma no podía ser consignada a la condenación eterna. Así, Caín se levantó de donde cayó, convertido en una sombra de sí mismo, vivo y muerto pero ni vivo ni muerto, un hombre que no era un hombre, un ser completamente distinto. Se convirtió en una especie de fantasma, lo suficientemente sólido pero también irreal y de otro mundo, un cadáver viviente obligado a vivir en lugares llenos de miedo y ocultos por la noche. En resumen, se convirtió en ser feérico, una criatura legendaria de la oscuridad y la muerte."
+    },
+    {
+     "p": "La maldición original de Caín era una especie de Sangre feérica, que transmitió a sus descendientes y que lo asoció con el reino feérico mientras aún vivía. Cuando murió, sin embargo, se convirtió en una verdadera criatura feérica, perteneciendo completamente a ese reino. Esta versión de Caín era un tipo de ser feérico muy diferente de las otras de la época. Se podría suponer que Caín fue el primer “ser feérico oscuro” del mundo antiguo."
+    },
+    {
+     "p": "De hecho, parte de la maldición de Caín es que hay hasta siete sombras de Caín sueltas en el mundo, cada una de ellas ligeramente diferente, pero todas ellas malvadas y aterradoras. Todas ellas son Caín: saben lo que él sabía cuando murió, y quieren lo que él quería cuando aún estaba vivo. Así, mientras que solo hay un Caín, puede aparecer en varios lugares a la vez; esta es la venganza séptuple mencionada en la Biblia."
+    },
+    {
+     "p": "Los siete aspectos de Caín suelen viajar por separado, aunque también pueden unirse para crear un conjunto más poderoso, y de hecho siempre lo hacen cuando dos o más de ellos se encuentran en el mismo lugar. En las muchas épocas desde que el Caín original vivió, cada aspecto ha desarrollado un rasgo de personalidad particular, que es su principal razón para matar. Estos se separan del conjunto cuando Caín parece dormir, cada uno persiguiendo su propia forma de asesinato. Por ejemplo, el Caín iracundo caza a aquellos que lo han despreciado, buscando venganza, mientras que el Caín temeroso se esconde en las sombras, atacando desde la oscuridad para que no le vean."
+    },
+    {
+     "p": "La razón principal por la que los personajes podrían buscar a Caín es porque, como hijo de Adán, es un hablante nativo de adámico. De hecho, aunque puede hablar y entender cualquier idioma en virtud de su naturaleza feérica, el adámico es el único idioma en el que tiene fluidez, ya que es el idioma que hablaba cuando estaba vivo. Cuando se le convence de que hable, se comunica en una extraña maraña de palabras y dialectos, a menudo maldiciendo para sí en su propia lengua. A los personajes podría sorprenderles oír sus propios nombres en medio de este torrente de sonidos susurrados si escuchan atentamente, aunque no se hayan presentado. Pueden deducir que muchas de estas palabras se pronuncian en adámico y, al exponerse a la extraña forma de hablar de Caín, pueden adquirir puntos de experiencia en el idioma. Este es un proceso absurdamente lento que puede requerir que los personajes sigan sus pasos a través de toda la Europa Mítica, pero es un método por el cual pueden recuperar el lenguaje original del hombre."
+    },
+    {
+     "p": "Una mejor manera de aprender adámico es convencer a Caín de que les enseñe, ya que aunque es un instructor mediocre, es más rápido que captar una o dos palabras aquí y allá en el curso de una estación. Sin embargo, es poco probable que Caín haga esto, ya que es vengativo y mezquino, y puede tratar a las personas con las que se identifica incluso peor que a las que no le gustan. Sin embargo, algunos eruditos medievales especulan que Caín todavía tiene su alma, ya que Dios le ha dado un castigo diferente al del infierno por sus pecados, y por lo tanto puede ser salvado de la condenación eterna con solo conseguir que se arrepienta. Si Caín entiende eso y cree que funcionará, quizás estaría dispuesto a dar clases a los personajes a cambio de que escuchen sus confesiones. Puede incluso disfrutarlo, ya que le da la oportunidad de presumir de sus hazañas. Los personajes que lo escuchen sin juzgarlo pueden hacerse amigos de él, al menos temporalmente, lo suficiente para aprender lo que necesitan."
+    },
+    {
+     "caja": "Los descendientes de Caín",
+     "p": [
+      "Según la leyenda popular de la Europa Mítica, los gigantes y ogros que son comunes en las historias desde la época medieval hasta los clásicos de la antigüedad son descendientes de Caín, y más en concreto en el poema épico Beowulf, donde la frase se usa para describir tanto a la bestia monstruosa Grendel como a su madre.",
+      "El término “descendiente de Caín” es ambiguo. Podría significar que estas criaturas descendían de las hijas de Caín, de las que se dice que dieron hijos a los ángeles que permanecieron en la tierra. O podría ser que las criaturas sean los demonios de la noche que se dice que son hijos de Lilith, la que podría haber sido esposa de Caín. Alternativamente, podría ser que fueran otros los que heredaron la maldición de Caín, tal vez matando a Lamec, volviéndose así setenta y siete veces más monstruoso que Caín y condenado a sufrir setenta y siete veces su castigo. O tal vez más de uno de estos supuestos sean ciertos al mismo tiempo: tal vez Lamec, el descendiente de Caín y Lilith, tuvo otros hijos con sus dos esposas, criando una raza de monstruos que heredaron la maldición de su antepasado.",
+      "Los nombres de los hijos de Lamec, tal y como están registrados en la Biblia, pueden sugerir otras interpretaciones. Uno de ellos, descrito como un maestro artesano que trabajaba el latón y el hierro, se llama Tubalcain. El sonido “b” es a menudo intercambiable con el sonido “v” en las primeras lenguas europeas, lo que podría sugerir que el nombre de este famoso herrero podría haberse convertido en “Vulcano” con el tiempo."
+     ]
+    },
+    {
+     "caja": "Gancho de historia: Objetos antiguos",
+     "p": [
+      "Los magos Verditius que buscan objetos encantados únicos como parte de una Búsqueda mistérica podrían descubrir un antiguo objeto hecho de latón y marcado “Tuvulcan”, pero escrito en hebreo y que se remonta a la antigüedad, mucho antes de que surgieran las leyendas de la deidad romana. Tal vez esto los lleve a especular que todos o muchos de los dioses y diosas paganos del mundo clásico eran en realidad hijos de Lamec, y descendían directamente de Caín."
+     ]
+    },
+    {
+     "caja": "Caín, el Fugitivo",
+     "p": [
+      "Poder feérico: 10-70 (Corpus)",
+      "Características: Int -2, Per -1, Pre +4, Com +2, Fue +3, Vit +5, Des -1, Rap -1",
+      "Tamaño: 0 Edad: n/a (120)",
+      "Rasgos de personalidad: Asesino +7, sanguinario +3, envidioso +3, temeroso +3, odioso +3, temerario +3, ladrón +3, vengativo +3 Reputación: Asesino 9 (local), Maldecido por Dios 6 (local)",
+      "Combate:",
+      "Esquivar: Ini +1, Ataq n/a, Def +6, Daño n/a Puño y uñas: Ini +1, Ataq +6, Def +7, Daño +4 Mordisco: Ini +2, Ataq +7, Def +6, Daño +8 Garrote: Ini +0, Ataq +8, Def +7, Daño +6 Aguante: +5 (Vitalidad)",
+      "Penalizaciones por heridas: -1 (1-5), -3",
+      "(6- 10), -5 (11-15), Inc. (20+) Habilidades: Manejo de Animales 3 (bueyes), Conocimiento de Área ( cualquiera) 3 (geografía), Conocimiento de Área (antigua Mesopotamia) 8 (geografía), Atletismo 3 (correr), Atención 5 (observar a distancia), Pelea 7 (agarrar), Lengua Muerta (adámico) 5 (términos agrícolas), Embaucar 5 (mentir a la autoridad), Cazar 7 (largas distancias), Un Arma 6 (garrote), Sigilo 6 (esconderse), Supervivencia 8 (desierto), Nadar 3 (ríos), Enseñar 2 (niños)",
+      "Poderes:",
+      "Velocidad desesperada, 3 puntos, Ini +2, Corpus: Caín puede moverse con una velocidad asombrosa cuando es necesario, recorriendo el doble de la distancia que un hombre normal podría mover en el mismo tiempo y añadiendo +7 a su Iniciativa.",
+      "Furia sobrenatural, 3 puntos, Ini +2, Corpus: Cuando entra en una furia asesina, Caín ignora todas las penalizaciones por heridas y añade +4 a su Ataque.",
+      "Golpe de fuerza, 3 puntos, Ini +2, Corpus:",
+      "Caín recurre a un repentino estallido de vigor furioso, aumentando en +4 el daño de su próximo golpe.",
+      "Sombra de Caín, 0 puntos, Ini +2, Corpus:",
+      "Una de las “sombras” de Caín se separa de su cuerpo y se va a otra parte, quitándole 10 puntos de Poder y uno de sus rasgos de personalidad +3. Es a todos los efectos un ser diferente, una entidad especializada de Caín que no es consciente de las acciones de los demás, con su propia agenda y sus propios deseos. Sin embargo, surge del cuerpo de Caín, por lo que Caín no puede usar este poder si está atado o encarcelado.",
+      "Cada una de estas sombras puede unirse a las otras, de modo que es posible que haya dos versiones de Caín en diferentes partes del mundo, una con un Poder de 40 y otra con 30. Cuando todas sus sombras se combinan, tiene su máxima Puntuación de Poder de 70.",
+      "Apariencia: Caín puede aparecer de muchas formas, pero por lo general adopta la guisa de un anciano encorvado con túnica y una capucha sucia y desgastada, con la que cubre una cicatriz negra en forma de cruz marcada en el centro de su frente. La mayor parte del pelo de su cabeza se ha caído, aunque sus cejas son antinaturales y por extraño que parezca, no tiene barba. Tiene señales de una desagradable herida de flecha en el lado derecho del cuello. Los dientes que le quedan son largos y afilados en punta, y sus uñas son como garras. Su piel es pálida y fría, como la de un cadáver.",
+      "Caín no recupera el poder como un ser feérico normal. Debe dormir para recuperar el poder perdido, reponiendo un punto por hora si duerme más de seis horas. Durante este tiempo su cuerpo es indistinguible de un cadáver. Matar y comer un ser vivo también restaura algo de su poder, aproximadamente 1 punto de poder por cada dos puntos de tamaño por encima de -15. Si su Puntuación de Poder ha disminuido respecto a su valor por defecto, cada noche se incrementa en uno. Además, se cura muy rápidamente cuando está Incapacitado, recuperándose completamente de todas las heridas como si fueran Heridas Leves, aunque a menudo dejan cicatrices desagradables en su cuerpo.",
+      "Como otros seres feéricos, Caín no envejece ni sufre de fatiga. Sufre dolor por la exposición a los elementos, pero no necesita calor para sobrevivir y no tiene necesidad de respirar o comer. Puede caminar todo el día y toda la noche sin parar. Si no está durmiendo, debe concentrarse en permanecer en un lugar, o se ve obligado a vagar. Prefiere la noche, ya que entonces se le ve menos, pero también prefiere los asentamientos y las ciudades a la naturaleza.",
+      "Las sombras de Caín vagan por toda la Europa Mítica, pero a menudo se siente atraído por Mesopotamia, su tierra natal. Los personajes que investiguen las ruinas de Babilonia o busquen el Jardín del Edén pueden tropezar con su cuerpo acurrucado dentro de un aura feérica, aparentemente muerto si se realiza cualquier los examen médico y mágico (aparte de su Poder feérico). También podrían descubrirlo acechando en la oscuridad de la noche, observándolos desde la distancia."
+     ]
+    },
+    {
+     "p": "Por otra parte, puede que la única manera de que los personajes aprendan lo que quieren sea obligar a Caín a cooperar, tal vez capturándolo y amenazando con hacerle daño. Caín es especialmente susceptible al Dominio y a las cosas sagradas, ya que las auras divinas hacen que su cabeza y sus miembros tiemblen y su voz se convierta en una serie de gritos y gemidos ininteligibles. El toque de una reliquia sagrada le quema, dejando marcas negras en su piel. Esta tortura puede hacer que se rinda, amargamente pero de forma suplicante, aunque en su fuero interno jurará vengarse y prometerá causar a sus captores todo el sufrimiento que le inflijan y más. Tiene todo el tiempo del mundo para vengarse, y se asegurará de que los que le castiguen acaben sufriendo mucho, mucho más que él."
+    },
+    {
+     "p": "Si algún personaje mata a Caín, heredará la maldición de Caín, como una especie de Maleficio Mayor. Se vuelve retorcido y deforme, expulsado del Dominio con el mismo temblor y gemidos que sufre Caín, y condenado a convertirse en una sombra de sí mismo cuando muera. Además el Caín feérico acabará alzándose del sueño que para él imita la muerte, aunque su deseo de venganza contra su asesino habrá quedado saciado por la transmisión de su maldición. Este proceso de muerte y renacimiento puede llevar solo unos pocos días o muchas generaciones, pero Caín acabará reanudando sus andanzas como si nada hubiera pasado."
+    },
+    {
+     "h": "Conclusiones"
+    },
+    {
+     "p": "Una vez que los personajes hayan aprendido a hablar adámico con fluidez, la información probablemente comenzará a difundirse por toda la Orden, posiblemente atrayendo la atención de estudiosos en círculos más académicos. Dado que supuestamente es el primer idioma del hombre, y presumiblemente el idioma de Dios, los representantes de la Iglesia Cristiana, el judaísmo, el Islam y otras creencias pueden también interesarse, quizás declarando que es un idioma sagrado, que no debe ser profanado por hechiceros y magos para usarlo en sus ritos paganos. Esto podría llevar a un gran conflicto dentro y fuera de la Orden."
+    },
+    {
+     "p": "A medida que más y más magos aprendan el idioma, otra idea que probablemente salga a la superficie es la sugerencia de que la magia hermética incorpore el adámico en lugar del latín, ya que la magia es mucho más poderosa cuando se obra con las palabras del primer idioma. Es poco probable que el adámico pueda reemplazar completamente al latín, ya que todos los grandes libros de la época están escritos en latín, al igual que todos los tomos magistrales de sus predecesores herméticos, pero con el tiempo podría convertirse en una especie de signo secreto entre los magos, utilizado entre los suyos para ayudarles a ocultar sus artes entre la población."
+    },
+    {
+     "p": "Debido a las increíbles ventajas de Penetración que el adámico da a los magos, su conocimiento generalizado podría llevar a la caída de la Orden, ya que anula el valor del Parma Mágica como ecualizador. Por otra parte, también podría asegurar que la magia Hermética alcanzara la supremacía sobre todas las demás formas de magia, ya que los magos tendrían tanto una resistencia superior como una fuerza imparable. En última instancia, es un descubrimiento que transformaría la forma en que se utiliza la magia y cómo perciben a los magos los demás seres sobrenaturales."
+    },
+    {
+     "caja": "Magia en otros idiomas",
+     "p": [
+      "La magia hermética se basa en el latín, porque es la lengua de aprendizaje en la Europa Mítica, y lo ha sido desde antes de que Bonisagus desarrollara su teoría de la magia. Los magos pueden ciertamente lanzar hechizos sin hablar latín, pero sufrirán una penalización en sus Totales de Lanzamiento, como si no incorporaran su voz en absoluto. Para integrar otro idioma en su magia, tienen que realizar una investigación original, experimentando en el laboratorio. Este proceso se basa en las reglas descritas en Las Casas de Hermes: Castas, página 29.",
+      "Al igual que otros medios de adaptar la magia no hermética a la Teoría Mágica, el mago debe comenzar con un proyecto, tal vez inventando un hechizo utilizando otro idioma que hable con fluidez en lugar del latín. Busca lograr un Descubrimiento en la tabla de Resultados Extraordinarios y, cada vez que lo hace, genera un hechizo que puede lanzar usando el nuevo idioma. Puede entonces intentar estabilizar este descubrimiento, y si lo hace recibe un Punto de Avance por cada magnitud del hechizo inventado. Integrar completamente este nuevo lenguaje en la magia Hermética requiere menos trabajo que un Avance Menor, solo 15 Puntos de Avance, y a diferencia de otras formas de investigación original, el mago no obtiene Puntos de Informidad de este procedimiento.",
+      "Adaptar un lenguaje a la Teoría Mágica no es tan oneroso, y es improbable que el resultado sea considerado un verdadero “Avance” por otros investigadores de la Orden de Hermes. Quizás ya se ha hecho antes, y los magos exóticos de tierras más orientales ya han convertido sus hechizos al griego o al árabe, incluso usando esta lengua para enseñar magia a sus aprendices. Una vez que este proceso se ha completado, un personaje con una puntuación de 4 o más en la habilidad de Lenguaje vivo y el conocimiento basado en Artes Liberales del alfabeto asociado puede aprender el hechizo recién traducido de un texto de laboratorio, y a partir de entonces puede inventar sus propios hechizos en ese idioma."
+     ]
+    },
+    {
+     "caja": "El Caín feérico",
+     "p": [
+      "Caín es representado aquí como un ser feérico por varias razones. En primer lugar, Caín es un personaje mítico, aunque aparece en la Biblia, y después de su muerte es principalmente un coco utilizado como un ejemplo aterrador de alguien que cometió un acto terriblemente malvado y sufrió las consecuencias por ello. Es incluso posible que esta versión feérica de Caín surgiera después de la muerte del verdadero Caín, en respuesta a las historias que se cuentan sobre él. En cualquier caso, esta versión de Caín es una figura legendaria, un personaje vivo de un famoso cuento popular. En segundo lugar, Caín es representado como una criatura básicamente amoral; no desea corromper a otros o llevar a la gente al pecado, sino saciar sus propios deseos. Si fuera un demonio, sería imposible para los personajes salvar su alma, y eso respondería de manera concluyente a la pregunta de si Caín había sido abandonado por Dios o no. Interactuar con Caín como demonio sería un pecado mortal y un crimen hermético. Así, esta versión de Caín es moralmente ambigua. Por último, como ser feérico, la apariencia de Caín es mutable, por lo que su maldición no está necesariamente ligada al color de su piel o a su nacionalidad: la idea de Caín como un asesino maldito por Dios puede aparecer en cualquier cultura, y esto deja claro que su marca no está ligada a su raza o tribu. Esta versión de Caín está tomada del mito europeo, pero como criatura feérica podría aparecer fácilmente en una forma diferente reconocible para gente que vive en otras partes del mundo."
+     ]
+    }
+   ]
+  }
+ ]
+}
