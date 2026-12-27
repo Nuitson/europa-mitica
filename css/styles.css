@@ -1497,8 +1497,8 @@ table.lib-t td.num { text-align: right; font-variant-numeric: tabular-nums linin
 .s-car { order: 1; }
 .s-est { order: 2; }
 .s-pers { order: 3; }
-.s-artes { order: 5; }
-.s-hab { order: 6; }
+.s-hab { order: 5; }
+.s-artes { order: 6; }
 .s-vd { order: 7; }
 @container sheet (min-width: 600px) {
   .s-est, .s-pers { flex-basis: calc(50% - 20px); }
@@ -2206,8 +2206,8 @@ body.pres-on { overflow: hidden; }
   .sheet-main > .s-malef, .sheet-main > .s-milagros { order: 5; }
 }
 .s-pers { order: 4; }
-.s-artes { order: 6; }
-.s-hab { order: 7; }
+.s-hab { order: 6; }
+.s-artes { order: 7; }
 .s-vd { order: 8; }
 .her-sum { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--rule); }
 .her-sum.on { background: color-mix(in srgb, var(--neg) 9%, var(--card)); border-color: color-mix(in srgb, var(--neg) 35%, var(--rule)); }
@@ -3799,7 +3799,7 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 
   /* orden de la ficha: lo del juego primero; los efectos en juego, al final */
   .vm-nueva .vmc .s-car { order: 1; } .vm-nueva .vmc .s-est { order: 2; } .vm-nueva .vmc .s-her { order: 3; } .vm-nueva .vmc .s-pers { order: 4; }
-  .vm-nueva .vmc .sheet-main > .forma { order: 5; } .vm-nueva .vmc .s-artes { order: 6; } .vm-nueva .vmc .s-hab { order: 7; } .vm-nueva .vmc .s-vd { order: 8; }
+  .vm-nueva .vmc .sheet-main > .forma { order: 5; } .vm-nueva .vmc .s-hab { order: 6; } .vm-nueva .vmc .s-artes { order: 7; } .vm-nueva .vmc .s-vd { order: 8; }
   .vm-nueva .vmc .sheet-in .sh-sec.s-efectos, .vm-nueva .vmc .sheet-in .s-cic { order: 9; }
   .vm-nueva .vmc .sheet-in .sh-sec:not([class*="s-car"]):not(.s-est):not(.s-her):not(.s-pers):not(.forma):not(.s-artes):not(.s-hab):not(.s-vd):not(.s-efectos):not(.s-cic) { order: 8; }
   .vm-nueva .vmc .sheet-in { gap: 22px; }

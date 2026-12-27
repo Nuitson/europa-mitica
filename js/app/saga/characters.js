@@ -461,7 +461,7 @@ function viewPj(id, tab) {
 
 /* ---------- the sheet (Ficha tab), laid out as a folio: a margin column with who the character is —Characteristics,
    confidence, warping, personality, Virtues and Flaws— and a text block with what they can do —the
-   Arts tabula (Technique × Form, the casting or lab totals in its cells) and the Abilities. Narrow screens stack it all
+   Abilities, the casting card and the Arts tabula (Technique × Form, the casting totals in its cells). Narrow screens stack it all
    in the order it is used at the table (ficha.css). */
 function pjFicha(content, pj, c, id) {
   const fa = formaActiva(pj);
@@ -474,12 +474,12 @@ function pjFicha(content, pj, c, id) {
   if (esMovil() && String(pj.cicatrices || '').trim()) rail2.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', /^(Magus|Maga)$/.test(pj.tipo || '') ? 'Cicatrices del Crepúsculo' : 'Cicatrices'), h('p', { text: String(pj.cicatrices).trim() })]));
   rail2.appendChild(sheetVd(pj, id));
   const hasArts = ARTS.some(a => c.arts[a] > 0);
-  if (hasArts || pj.tipo === 'Magus' || pj.tipo === 'Aprendiz') main.appendChild(sheetArts(pj, c, id));
   const malef = sheetMaleficia(pj, c, id);
   if (malef) main.appendChild(malef);
   const milag = sheetMilagros(pj, c, id);
   if (milag) main.appendChild(milag);
   main.appendChild(sheetAbil(c, id, pj, fa));
+  if (hasArts || pj.tipo === 'Magus' || pj.tipo === 'Aprendiz') main.appendChild(sheetArts(pj, c, id));
   const sheet = h('div', { class: 'sheet' }, h('div', { class: 'sheet-in' }, [rail, main, rail2]));
   content.appendChild(sheet);
 }
