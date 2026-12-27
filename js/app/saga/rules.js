@@ -179,6 +179,13 @@ function estadoFisico(pj) {
   return { her: her, fat: fat, con: con, contusiones: cs.length, total: her + fat + con, fl: fl, piso: piso, tr: tr, n: n, fuera: fuera, muerto: n('muerto') > 0 };
 }
 const malusOf = pj => estadoFisico(pj).total;
+/* why the character cannot cast a spontaneous spell because of the wounds ('' when they can). ArM5, «Actuar cuando se está herido»: with a wound
+   penalty of −1 or worse, no spells that involve losing Fatigue (the ones without fatigue still go); Incapacitated, nothing at all */
+function heridaEspontanea(pj, fat) {
+  const e = estadoFisico(pj);
+  if (e.n('incapacitado')) return 'Incapacitado: no puede realizar actividad alguna.';
+  return fat && e.her < 0 ? 'Herido (' + sgn(e.her) + '): no puede lanzar hechizos que impliquen la pérdida de Fatiga.' : '';
+}
 function estadoTxt(pj) {
   const e = estadoFisico(pj);
   const w = HER.filter(x => e.n(x[0])).map(x => e.n(x[0]) + ' ' + x[1].toLowerCase());
@@ -562,4 +569,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
 const quedaArm = x => !!x && (x.cant === '' || x.cant == null || numv(x.cant) > 0);
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { catHab, auraLab, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { heridaEspontanea, catHab, auraLab, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

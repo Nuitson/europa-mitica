@@ -6,7 +6,7 @@
      (cada uno suma magnitudes), complejidad, nombre, descripción y etiquetas. El nivel sale solo (base + magnitudes: 1 por
      magnitud hasta el nivel 5, 5 a partir de ahí). Se puede rellenar «paso a paso» o en un «formulario» con todo a la vista.
      No tiene maestría: un hechizo nuevo la empieza en 0.
-   o: { tec, forma, totales(t, f) → { form, esp, espSin } | null, labTotal(t, f) → el Total de laboratorio del mago al inventar | null, quien (nombre del personaje), alAnadir(x) → true si se guardó,
+   o: { tec, forma, totales(t, f) → { form, esp, espSin (null: herido, no puede) } | null, labTotal(t, f) → el Total de laboratorio del mago al inventar | null, quien (nombre del personaje), alAnadir(x) → true si se guardó,
         textoAnadir, master, pjId (el mago que sale elegido para «Añadir a los proyectos del mago»), sinProyectos (sin ese botón:
         desde un objetivo, donde el diseño vuelve al objetivo), poder (diseña el poder de una criatura, que se hace como un hechizo:
         sin el total de lanzamiento ni ritual pendiente del máster; saga/criaturaelige.js) }
@@ -255,7 +255,8 @@ function openGenerador(o) {
     const needEsp = tot && L != null ? Math.ceil(2 * L - tot.form - 1e-9) : null;
     if (L != null && tot && !o.poder) {
       if (rit) der.push(tr(k('ritual: cuesta Fatiga')));
-      else if (tot.espSin + 1e-9 >= L) der.push(tr(k('sin fatiga')));
+      else if (tot.espSin != null && tot.espSin + 1e-9 >= L) der.push(tr(k('sin fatiga')));
+      else if (tot.esp == null) der.push(tr(k(tot.espSin == null ? 'incapacitado: no puede lanzar' : 'herido: solo sin fatiga, y no llega')));
       else if (needEsp <= 0) der.push(tr(k('con fatiga, sin dado')));
       else if (needEsp > 50) der.push(tr(k('fuera de alcance')));
       else der.push(tr(k('un'), n_('+' + needEsp, 'dado'), k('en el dado' + (needEsp > 10 ? ' (doblando)' : ''))));
@@ -273,8 +274,9 @@ function openGenerador(o) {
       limites({ nivel: L, alc: g.alc, dur: g.dur, obj: g.obj, ritual: rit }).av.filter(t => !/^Anillo:/.test(t)).forEach(t => det.push(h('p', { class: 'fh', role: 'status', text: '⚠ ' + t })));
       const nAv = det.length;
       if (!o.poder) {
+        const llega = v => (v == null ? '— (herido)' : (v + 1e-9 >= L ? 'sí' : 'no') + ' (hasta ' + fmt(v) + ')');
         if (tot) det.push(h('p', { class: 'gn-puede' }, [h('b', { text: (o.quien || 'El personaje') + ': ' }),
-          'formulaico ' + (tot.form + 1e-9 >= L ? 'sí' : 'no') + ' (' + fmt(tot.form) + ') · espontáneo con fatiga ' + (tot.esp + 1e-9 >= L ? 'sí' : 'no') + ' (hasta ' + fmt(tot.esp) + ') · sin fatiga ' + (tot.espSin + 1e-9 >= L ? 'sí' : 'no') + ' (hasta ' + fmt(tot.espSin) + ').']));
+          'formulaico ' + (tot.form + 1e-9 >= L ? 'sí' : 'no') + ' (' + fmt(tot.form) + ') · espontáneo con fatiga ' + llega(tot.esp) + ' · sin fatiga ' + llega(tot.espSin) + '.']));
         else det.push(h('p', { class: 'fh', text: 'Total de lanzamiento (sin el dado) que hace falta: formulaico ' + L + ' · espontáneo con fatiga ' + L * 2 + ' · sin fatiga ' + L * 5 + '. En el laboratorio, cada estación suma el Total de laboratorio menos el nivel hasta juntar el nivel; con un mago elegido, aquí sale la tirada y las estaciones.' }));
         if (tot && !rit) det.push(h('p', { class: 'fh', text: 'Formulaico: ' + (need <= 0 ? 'se lanza sin fatiga.' : 'sin fatiga hace falta un +' + need + ' en el dado; con 1 nivel de Fatiga, ' + (need > 10 ? 'basta un +' + (need - 10) : 'sirve cualquier dado') + '.') + ' Espontáneo: sin fatiga con el total ÷ 5 y sin dado; con fatiga, (total + dado) ÷ 2.' }));
         if (labFrase) det.push(h('p', { class: 'fh', text: 'Laboratorio: ' + labFrase + '.' }));

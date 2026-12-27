@@ -10,7 +10,7 @@ import { autoGuardado, restaura } from './autoguardado.js';
 import { conFoto, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { gridGrogs } from './grogselegir.js';
-import { esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
+import { heridaEspontanea, esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
@@ -1068,6 +1068,8 @@ function sheetArts(pj, c, id) {
   function draw() {
     const lab = mode === 'Laboratorio', esp = mode === 'Espontáneo';
     const aura = numv(auraIn.value);
+    // wounded: the spontaneous totals that cannot be cast go as «—» (as all of them when dead)
+    const herido = esp && !est.muerto ? heridaEspontanea(pj, ESP.fat) : '', sinTot = est.muerto ? 'Muerto' : herido;
     const cer = esp && ESP.cer && canCer ? ac.sum : 0;
     const roll = esp && ESP.fat ? numv(ESP.tirada) : 0;
     const mt = mtOf(), teo = teoOf();
@@ -1087,17 +1089,18 @@ function sheetArts(pj, c, id) {
     const val = (t, f) => { const sc = lv(t) + lv(f) + low(t, f) + lowF(t, f) + extra + labB(t, f) + (lab ? 0 : carT(t)); return (esp ? (ESP.fat ? (sc + roll) / 2 : sc / 5) : sc) + post(t, f); };
     cellVal = val;
     gBox.hidden = lab;
+    gB.disabled = !!herido; gB.title = herido;
     const vals = ARTS_F.map(f => ARTS_T.map(t => val(t, f)));
     const all = [].concat(...vals), max = Math.max(...all), min = Math.min(...all);
-    const tip = (t, f, v) => { const expr = parts(t, f), pt = postTxt(t, f); return est.muerto ? 'Muerto' : (esp ? '(' + expr + ') ÷ ' + (ESP.fat ? 2 : 5) : expr) + (pt ? ' + ' + pt : '') + ' = ' + decs(v); };
+    const tip = (t, f, v) => { const expr = parts(t, f), pt = postTxt(t, f); return sinTot ? sinTot : (esp ? '(' + expr + ') ÷ ' + (ESP.fat ? 2 : 5) : expr) + (pt ? ' + ' + pt : '') + ' = ' + decs(v); };
     // las tarjetas: cada Arte con su puntuación, Maña, Afinidad y total; abierta, sus totales (con el desglose al tocar)
     const abiertas = new Set([...cards.querySelectorAll('details[open]')].map(d => d.dataset.art));
     cards.replaceChildren(...[['Técnicas', ARTS_T], ['Formas', ARTS_F]].map(([tit, L]) => h('div', { class: 'mx-grupo' }, [h('h4', { class: 'mx-gt', text: tit })].concat(L.map(a => {
       const x = head(a), esT = ARTS_T.includes(a), par = esT ? ARTS_F : ARTS_T, afin = c.fx.af.art.has(a), px = Math.round(c.arts[a] * 100) / 100;
       const filas = par.map(o => {
         const t = esT ? a : o, f = esT ? o : a, v = val(t, f);
-        const ds = h('div', { class: 'mx-ds', hidden: true }, [h('span', { text: tip(t, f, v) }), lab || est.muerto ? null : h('button', { type: 'button', class: 'btn ghost', onclick: () => guiaDeCasilla(t, f, v, esp, pj, c, id) }, 'Qué efectos llegan')]);
-        const b = h('button', { type: 'button', class: 'mx-rb', 'aria-expanded': 'false', title: 'Toca para ver cómo se calcula' }, [h('span', { text: "+ " + o }), h('b', { text: est.muerto ? '—' : decs(v) })]);
+        const ds = h('div', { class: 'mx-ds', hidden: true }, [h('span', { text: tip(t, f, v) }), lab || sinTot ? null : h('button', { type: 'button', class: 'btn ghost', onclick: () => guiaDeCasilla(t, f, v, esp, pj, c, id) }, 'Qué efectos llegan')]);
+        const b = h('button', { type: 'button', class: 'mx-rb', 'aria-expanded': 'false', title: 'Toca para ver cómo se calcula' }, [h('span', { text: "+ " + o }), h('b', { text: sinTot ? '—' : decs(v) })]);
         b.addEventListener('click', () => { ds.hidden = !ds.hidden; b.setAttribute('aria-expanded', String(!ds.hidden)); });
         return h('li', { class: 'mx-r' }, [b, ds]);
       });
@@ -1111,8 +1114,8 @@ function sheetArts(pj, c, id) {
     ARTS_F.forEach((f, i) => tb.appendChild(h('tr', null, [artTh(f, 'row', 'mx-f')].concat(vals[i].map((v, j) => {
       const k = max > min ? (v - min) / (max - min) : 0;
       const expr = parts(ARTS_T[j], f), pt = postTxt(ARTS_T[j], f);
-      const td = h('td', { class: lab ? null : 'mx-go', style: '--k:' + (est.muerto ? 4 : Math.round(4 + k * 24)) + '%', title: est.muerto ? 'Muerto' : (esp ? '(' + expr + ') ÷ ' + (ESP.fat ? 2 : 5) : expr) + (pt ? ' + ' + pt : '') + ' = ' + decs(v) + (lab ? '' : '. Pulsa para ver qué efectos llegan.'), text: est.muerto ? '—' : decs(v) });
-      if (!lab) td.addEventListener('click', () => guiaDeCasilla(ARTS_T[j], f, v, esp, pj, c, id));
+      const td = h('td', { class: lab || herido ? null : 'mx-go', style: '--k:' + (sinTot ? 4 : Math.round(4 + k * 24)) + '%', title: sinTot ? sinTot : (esp ? '(' + expr + ') ÷ ' + (ESP.fat ? 2 : 5) : expr) + (pt ? ' + ' + pt : '') + ' = ' + decs(v) + (lab ? '' : '. Pulsa para ver qué efectos llegan.'), text: sinTot ? '—' : decs(v) });
+      if (!lab && !herido) td.addEventListener('click', () => guiaDeCasilla(ARTS_T[j], f, v, esp, pj, c, id));
       return td;
     })))));
     table.setAttribute('aria-label', (lab ? 'Totales de laboratorio' : esp ? 'Totales de lanzamiento espontáneo' : 'Totales de lanzamiento') + ' por Técnica y Forma');
@@ -1122,7 +1125,7 @@ function sheetArts(pj, c, id) {
     espBox.hidden = !esp;
     if (oscBox) oscBox.hidden = !lab;
     tirIn.disabled = !ESP.fat;
-    if (spend) spend.hidden = !ESP.fat;
+    if (spend) spend.hidden = !ESP.fat || !!heridaEspontanea(pj, true);
     const malTxt = (mal ? ' + malus por heridas y fatiga (' + sgn(mal) + ')' : '') + (efC.lanz ? ' + Defecto de la voz (' + sgn(efC.lanz) + ')' : '');
     const auraTxt = String(aura) === String(castAura(pj, c)) ? castAuraTxt(pj, c) : sgn(aura);
     note.textContent = lab
@@ -1139,6 +1142,7 @@ function sheetArts(pj, c, id) {
     if (!lab && vozGestosTxt().length) note.textContent += ' Sumado' + (esp ? ' después de dividir' : '') + ': ' + vozGestosTxt().join(' + ') + '.';
     if (peones) note.textContent += ' Vis: +' + 2 * peones + ' (' + peones + ' de ' + ESP.visArt + '), solo en las casillas que usan ' + ESP.visArt + (esp ? ', después de dividir' : '') + '.';
     if (!lab && visPedidos() > peones && ESP.visArt) note.textContent += ' De ' + ESP.visArt + ' como mucho ' + visMax(c, reserva, ESP.visArt) + ' (' + visPor(c, reserva, ESP.visArt) + ').';
+    if (herido) note.textContent = herido + (ESP.fat && !heridaEspontanea(pj, false) ? ' Sin fatiga sí puede.' : '');
     if (gasta) {
       const n = visPedidos(), a = ESP.visArt;
       gasta.textContent = n && a ? 'Gastar ' + n + (n === 1 ? ' peón' : ' peones') + ' de ' + a : 'Gastar los peones';
@@ -1166,7 +1170,7 @@ function sheetArts(pj, c, id) {
 function abreGenerador(id, pj, c, pre) {
   const aura = castAura(pj, c), cer = ceremonialOn() && canCeremony(c);
   openGenerador(Object.assign({ quien: pj.nombre, pjId: id, master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: puedo(id) && id ? x => addSpell(id, x) : null,
-    totales: (t, f) => { const tot = spellTotal(pj, c, { tec: t, forma: f }, aura, cer); return tot == null ? null : { form: tot, esp: tot / 2, espSin: tot / 5 }; },
+    totales: (t, f) => { const tot = spellTotal(pj, c, { tec: t, forma: f }, aura, cer); return tot == null ? null : { form: tot, esp: heridaEspontanea(pj, true) ? null : tot / 2, espSin: heridaEspontanea(pj, false) ? null : tot / 5 }; },   // (null: its wounds do not let it)
     // el Total de laboratorio al inventar un hechizo (las estaciones que tardaría: cada una suma el Total menos el nivel)
     labTotal: (t, f) => id ? labTotal(pj, c, t, f, { inventar: true, pjId: id, act: ['Hechizos'] }).total : null }, pre || {}));
 }
