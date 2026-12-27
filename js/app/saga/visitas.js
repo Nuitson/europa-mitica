@@ -5,6 +5,7 @@
    - Laboratorio: con la casilla «Laboratorio», si no tiene el suyo, usa el mejor de los laboratorios vacíos de esa alianza (los de su hoja,
      «Construcciones», filas «lab:id» sin dueño) para sus Totales de Laboratorio (labPrestado, rules.js), con el aura de allí. En cada
      estación se elige en cuál trabaja (invitado.js): avance.labEn = { al, alN, lab, n }, que llega al cálculo como c.labEn (labElegido).
+   Un laboratorio cuenta siempre con el aura de la alianza en cuya hoja está, sea de quien sea (labConSitio).
    Solo depende de state.js: lo importan las reglas sin ciclos. */
 import { S } from './state.js';
 
@@ -31,6 +32,14 @@ function labsDe(id) {
   const d = S.al[id] || {}, vistos = new Set();
   return ((d.rec || {}).pc || []).concat((d.ficha || {}).pc || []).map(r => String((r && r[3]) || '')).filter(x => x.startsWith('lab:')).map(x => x.slice(4))
     .filter(k => S.lab && S.lab[k] && !vistos.has(k) && vistos.add(k)).map(k => Object.assign({}, S.lab[k], { _id: k }));
+}
+/* a laboratory with the covenant it is in ({ …, al, visita }): the one whose sheet has it («lab:id»), whoever its owner is; unchanged if it is in the saga's own */
+function labConSitio(l) {
+  if (!l || !l._id || l.al) return l;
+  const ref = 'lab:' + l._id, esta = o => ((o || {}).pc || []).some(r => r && r[3] === ref);
+  if (esta((S.estado || {}).ficha)) return l;
+  const id = ids().find(x => esta(S.al[x].rec) || esta(S.al[x].ficha));
+  return id ? Object.assign({}, l, { al: id, visita: S.al[id].n || 'otra alianza' }) : l;
 }
 /* the aura of another covenant: the last year of its history, else its own level, else 3 («Alianzas», p. 115) */
 function auraDe(id) {
@@ -59,4 +68,4 @@ function labPrestado(pid) {
   });
   return mejor;
 }
-export { aegisAfecta, auraDe, bibVisitas, invitadoEn, labElegido, labPrestado, labsDe, nivelDe };
+export { aegisAfecta, auraDe, bibVisitas, invitadoEn, labConSitio, labElegido, labPrestado, labsDe, nivelDe };

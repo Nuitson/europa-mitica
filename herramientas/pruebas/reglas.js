@@ -71,6 +71,17 @@ g('Laboratorio', () => {
   es(R.labTotal(pj, c, 'Creo', 'Ignem').total, 10 + 8 + 3 + 5 + 3, 'Técnica + Forma + Inteligencia + Teoría Mágica + aura');
   es(R.labTotal(pj, c, 'Creo', 'Ignem', { horas: 3 }).total, Math.floor(29 * 0.7), 'con 3 horas menos: −30 %');
   es(R.labTotal(pj, c, 'Creo', 'Ignem', { foco: true }).total, 37, 'con Foco mágico');
+  // un laboratorio va con el aura de la alianza en cuya hoja está
+  const calcL = { car: { 'Calidad General': 2 }, esp: {} }, al = inter => ({ naj: { n: 'Nájera', aura: 6, rec: { pc: [['Construcción', 'Laboratorio', '50', 'lab:inv']] }, inter: inter } });
+  const t = (base, id) => [R.labTotal(pj, base, 'Creo', 'Ignem', { pjId: id }).total, R.auraLab(base, id).v];
+  Object.assign(S, { lab: { inv: { n: 'De invitados', dueno: '', calc: calcL }, casa: { n: 'De casa', dueno: 'm2', calc: calcL } }, al: al({ m1: { visita: true, lab: true }, m2: { visita: true, lab: true } }) });
+  es(t(c, 'm1'), [26 + 6 + 2, 6], 'invitado sin laboratorio: el libre de Nájera, con su aura');
+  es(t(c, 'm2'), [26 + 3 + 2, 3], 'el laboratorio de casa: el aura de casa');
+  es(t(Object.assign({}, c, { labEn: { al: 'naj', lab: 'inv' } }), 'm2'), [26 + 6 + 2, 6], 'elegido en la estación el de Nájera: su aura');
+  S.lab.inv.dueno = 'm3'; S.al = al({});
+  es(t(c, 'm3'), [26 + 6 + 2, 6], 'con dueño y en Nájera: el aura de Nájera');
+  es(t(Object.assign({}, c, { labEn: { al: '', lab: '' } }), 'm3'), [26 + 6 + 2, 6], 'el suyo, elegido en la estación: el aura de Nájera');
+  Object.assign(S, { lab: {}, al: {} });
 });
 g('Combate', () => {
   es([0, 1, 5, 6, 11, 16, 21, 99].map(x => B.nivelHerida(x, 0)), [null].concat([0, 0, 1, 2, 3, 4, 4].map(i => B.KEYS[i])), 'Heridas de un personaje de Tamaño 0 (de 5 en 5)');

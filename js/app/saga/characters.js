@@ -16,7 +16,7 @@ import { conFoto, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { gridGrogs } from './grogselegir.js';
 import { openHistorial } from './historial.js';
-import { esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp, heridaEspontanea } from './rules.js';
+import { esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, auraLab, labTotal, labUsado, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp, heridaEspontanea } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
@@ -1090,7 +1090,8 @@ function sheetArts(pj, c, id, soloLab, card) {
   // Magia Ctónica: for a dark or sinister effect its Ability may stand for Teoría Mágica in the lab
   const mtOf = () => ESP.oscuro && mfx.ctonica ? habLvN('Magia ctónica') : habLvN(teo0);
   const teoOf = () => ESP.oscuro && mfx.ctonica ? 'Magia ctónica' : teo0;
-  const labA = magiaAura(pj, c, { tipo: 'magica', nivel: sagaAura() }), labAura = labA.mod;
+  // (the laboratory where it works and the aura of the covenant that laboratory is in)
+  const labU = labUsado(c, id), labS = auraLab(c, id), labA = magiaAura(pj, c, { tipo: 'magica', nivel: labS.v }), labAura = labA.mod;
   const car = pjCar(pj); // in another shape, its Characteristics
   espDe(id);
   const int = numv(car['Inteligencia']);
@@ -1145,9 +1146,9 @@ function sheetArts(pj, c, id, soloLab, card) {
     const low = (t, f) => imp ? Math.min(lv(t), lv(f)) : 0;
     const foco = focoBox && focoOn(pj), lowF = (t, f) => foco ? Math.min(lv(t), lv(f)) : 0;
     const extra = lab ? int + mt + labAura : aura + cer + mal + efC.lanz;
-    const parts = (t, f) => [t + ' ' + lv(t), f + ' ' + lv(f)].concat(imp ? ['acto impío ' + low(t, f)] : []).concat(foco ? ['foco mágico ' + lowF(t, f)] : []).concat(lab ? ['Inteligencia ' + sgn(int), teo + ' ' + mt, 'aura ' + sgn(labAura)].concat(labBonos(labDe(id), t, f).map(([l, v]) => l + ' ' + sgn(v)))
+    const parts = (t, f) => [t + ' ' + lv(t), f + ' ' + lv(f)].concat(imp ? ['acto impío ' + low(t, f)] : []).concat(foco ? ['foco mágico ' + lowF(t, f)] : []).concat(lab ? ['Inteligencia ' + sgn(int), teo + ' ' + mt, 'aura ' + sgn(labAura)].concat(labBonos(labU, t, f).map(([l, v]) => l + ' ' + sgn(v)))
       : [castCar(t) + ' ' + sgn(carT(t)), 'aura ' + sgn(aura)].concat(cer ? ['ceremonial ' + sgn(cer)] : [], mal ? ['malus ' + sgn(mal)] : [], efC.lanz ? ['virtudes ' + sgn(efC.lanz)] : [], esp && ESP.fat ? ['tirada ' + roll] : [])).join(' + ');
-    const labB = (t, f) => lab ? labBonos(labDe(id), t, f).reduce((s, x) => s + x[1], 0) : 0;
+    const labB = (t, f) => lab ? labBonos(labU, t, f).reduce((s, x) => s + x[1], 0) : 0;
     // voice, gestures and vis: on casting totals only, after dividing a spontaneous one. The vis counts only where its Art
     // is the Technique or the Form, and no more than the magus has of it
     // the pawns that count of each Art: in a cell, those of its Technique and those of its Form
@@ -1188,8 +1189,8 @@ function sheetArts(pj, c, id, soloLab, card) {
     table.setAttribute('aria-label', (lab ? 'Totales de laboratorio' : esp ? 'Totales de lanzamiento espontáneo' : 'Totales de lanzamiento') + ' por Técnica y Forma');
     // in the Ficha, nothing is written under the table: only why the spontaneous totals cannot be cast
     note.textContent = !lab ? (herido ? herido + (ESP.fat && !heridaEspontanea(pj, false) ? ' Sin fatiga sí puede.' : '') : '')
-      : 'Laboratorio: Técnica + Forma + Inteligencia (' + sgn(int) + ') + ' + teo + ' (' + mt + ') + aura de la alianza (' + (labA.reino !== 'magica' || labA.lore ? magiaAuraTxt(labA) : sagaAura()) + ')'
-        + (labDe(id) ? ' + su laboratorio (Calidad General y las Especializaciones de la Técnica y la Forma; las de actividades, en cada estación)' : '') + '. Incluye las Mañas; sin dado ni otras virtudes.'
+      : 'Laboratorio: Técnica + Forma + Inteligencia (' + sgn(int) + ') + ' + teo + ' (' + mt + ') + aura de ' + (labS.n || 'la alianza') + ' (' + (labA.reino !== 'magica' || labA.lore ? magiaAuraTxt(labA) : labS.v) + ')'
+        + (labU ? ' + ' + (labDe(id) ? 'su laboratorio' : 'el laboratorio «' + (labU.n || 'Laboratorio') + '»') + ' (Calidad General y las Especializaciones de la Técnica y la Forma; las de actividades, en cada estación)' : '') + '. Incluye las Mañas; sin dado ni otras virtudes.'
         + (foco ? ' Foco mágico: cada casilla suma otra vez el Arte más bajo de los dos (vale solo para lo que entre en el foco).' : '')
         + (imp ? ' Acto impío (Magia Ctónica): cada casilla suma otra vez el Arte más bajo de los dos.' : '');
     note.hidden = !note.textContent;
