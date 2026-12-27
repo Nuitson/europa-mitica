@@ -7,7 +7,7 @@ import { KEYP, S, TIPOS, TIPOS_PL, tkey } from './saga/state.js';
 import { retratoPj } from './saga/imagenes.js';
 import { confirmButton, falta, field, monogram, openModal, pjsSorted, sagaCrumbs, statusNote, toast } from './saga/core.js';
 import { delAnimal, formaTxt } from './saga/virtudesjuego.js';
-import { edadTxt, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, ceremonialOn, ceremonyToggle, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, isRitual, malusOf, numv, REALM_POW, realmMod, refocusCer, sagaAura, sgn, spellTotal, vdCards, vdTreeCards, impioToggle, magiaAura, magiaAuraTxt } from './saga/rules.js';
+import { edadTxt, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, ceremonialOn, ceremonyToggle, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, isRitual, malusOf, numv, REALM_POW, realmMod, refocusCer, sagaSede, sgn, spellTotal, vdCards, vdTreeCards, impioToggle, magiaAura, magiaAuraTxt } from './saga/rules.js';
 import { iconoReino } from './saga/reinos.js';
 import { writeEstado } from './saga/seasons.js';
 import { spellInfo } from './info.js';
@@ -26,6 +26,7 @@ import { ritualesSec } from './saga/rituales.js';
 import { crepPendSec } from './saga/crepusculopend.js';
 import { lanzMaster } from './saga/efectosmagicos.js';
 import { auraReferencia } from './saga/auras.js';
+import { asentarLugar } from './saga/asentar.js';
 import { masterTablas } from './saga/tablas.js';
 import { masterViaje } from './saga/viaje.js';
 import { openCombate, openPeligros } from './saga/combate.js';
@@ -571,7 +572,7 @@ function masterAura() {
   const back = h('button', { type: 'button', class: 'btn ghost', id: 'm-back' }, 'Volver a la alianza');
   back.addEventListener('click', async () => {
     back.disabled = true;
-    if (await writeEstado({ escena: null }, 'De vuelta en la alianza: aura ' + auraTxt('magica', sagaAura()))) { MST.tipo = 'magica'; MST.nivel = sagaAura(); MST.lugar = ''; MST.rTipo = ''; }
+    if (await writeEstado({ escena: null }, 'De vuelta en la alianza: aura ' + auraTxt(sagaSede().tipo, sagaSede().nivel))) { MST.tipo = sagaSede().tipo; MST.nivel = sagaSede().nivel; MST.lugar = ''; MST.rTipo = ''; }
     back.disabled = false;
   });
   const keep = h('button', { type: 'button', class: 'btn ghost', id: 'm-keep' }, 'Guardar lugar');
@@ -594,12 +595,12 @@ function masterAura() {
       const del = canWrite() ? h('button', { type: 'button', class: 'x m-del', 'aria-label': 'Quitar ' + x.n, title: 'Quitar', onclick: async () => {
         await writeEstado({ lugares: places.filter((_, j) => j !== i) }, 'Lugar quitado: ' + x.n);
       } }, '×') : null;
-      box.appendChild(h('span', { class: 'm-pl', role: 'listitem' }, [go, del]));
+      box.appendChild(h('span', { class: 'm-pl', role: 'listitem' }, [go, del].concat(canWrite() ? asentarLugar({ ref: 'n:' + tkey(x.n), n: x.n, tipo: x.tipo, nivel: numv(x.nivel) }, null, 'lnk') : [])));
     });
     sec.appendChild(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Lugares guardados' }), box]));
   }
   sec.appendChild(auraReferencia((tipo, n, lugar) => { MST.tipo = tipo; MST.nivel = n; MST.lugar = lugar; MST.rTipo = ''; nivel.value = String(n); lugar_.value = lugar; draw(); }));
-  sec.appendChild(h('p', { class: 'note', html: 'Tabla de interacción de reinos de <i>Ars Magica</i> 5ª ed., cap. 12 (Reinos): el modificador se suma a los totales de lanzamiento; los medios se redondean hacia arriba. En un aura de otro reino se tira un dado de pifia más por cada punto de aura. El laboratorio usa el aura de la alianza (' + esc(auraTxt('magica', sagaAura())) + ').' }));
+  sec.appendChild(h('p', { class: 'note', html: 'Tabla de interacción de reinos de <i>Ars Magica</i> 5ª ed., cap. 12 (Reinos): el modificador se suma a los totales de lanzamiento; los medios se redondean hacia arriba. En un aura de otro reino se tira un dado de pifia más por cada punto de aura. El laboratorio usa el aura de la alianza (' + esc(auraTxt(sagaSede().tipo, sagaSede().nivel)) + ').' }));
 
   function draw() {
     segs.querySelectorAll('.seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === MST.tipo ? 'true' : 'false'));

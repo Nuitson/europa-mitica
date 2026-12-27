@@ -15,7 +15,7 @@ import { ACT_OCULTOS, ACT_TIPOS, conFuera, otraXp, otrasTxt, S, SEASONS, tkey } 
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
-import { puede, SIN_PERMISO, abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
+import { puede, SIN_PERMISO, abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, sagaSede, auraTxt, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { aplicaRutinas, rutDibujo, rutGuarda, rutinaBox, rutLinea, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -81,7 +81,7 @@ function viewSeasons(slug) {
   const [pa, pe] = sprev(a, e), [na, ne] = snext(a, e);
   // the season large, between the previous and the next one; under it, how many characters have their activity and the button to pass
   const meta = h('div', { class: 'est-meta' }, [isCur ? h('span', { class: 'badge-cur', text: 'Estación actual' }) : h('a', { class: 'chip', href: '#estaciones', text: 'Ir a la actual: ' + sname(ca, ce) }),
-    h('span', { text: 'Aura de la alianza ' + sagaAura() })]);
+    h('span', { text: 'Aura de la alianza: ' + auraTxt(sagaSede().tipo, sagaSede().nivel) })]);
   // the saga's season and the covenant aura are the master's to change
   if (master) meta.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => { const H = S.estado && S.estado.ficha && S.estado.ficha.aura && S.estado.ficha.aura.hist; if (H && H.length) location.hash = '#alianza--propia--aura'; else editAura(); } }, 'Cambiar aura'));
   const hechos = pjs.length - pending;
@@ -256,7 +256,7 @@ async function writeEstado(patch, msg, ops, jugador) {
   for (let i = 0; ; i++) {
     const cambio = typeof patch === 'function' ? patch() : patch;
     // (a player's patch: only the sheet; the server keeps the rest as it was)
-    doc = Object.assign({ aura: sagaAura() }, S.estado || {}, soloFicha ? { ficha: cambio.ficha } : cambio);
+    doc = Object.assign({ aura: sagaSede().nivel }, S.estado || {}, soloFicha ? { ficha: cambio.ficha } : cambio);
     if (!doc.anio || !doc.est) { const [ca, ce] = curSeason(); doc.anio = doc.anio || ca; doc.est = doc.est || ce; }
     ok = await dbWrite(() => {
       if (!ops || !ops.length) return S.db.doc('saga/estado').set(stamp(doc), { si: true });
@@ -302,7 +302,7 @@ async function setCurrent(a, e) {
 async function advanceSeason(a, e) { const [na, ne] = snext(a, e); if (await writeEstado({ anio: na, est: ne }, 'La saga pasa a ' + sname(na, ne))) location.hash = '#estaciones'; }
 // saved as it changes (autoguardado.js); como: where it was, when drawn again after «Deshacer»
 function editAura(como) {
-  const d = { aura: sagaAura() };
+  const d = { aura: sagaSede().nivel };
   const auIn = inp(d.aura, v => { d.aura = v; }, { type: 'number', step: '1', inputmode: 'numeric' });
   let auto = null;
   const close = openModal('Aura de la alianza', [field('Nivel del aura', auIn, 'Se usa por defecto en los totales de lanzamiento y laboratorio de las fichas.', 'req')],

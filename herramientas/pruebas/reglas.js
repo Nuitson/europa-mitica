@@ -66,7 +66,7 @@ g('Lanzar hechizos', () => {
   es([R.realmMod('magica', 4), R.realmMod('divina', 4), R.realmMod('infernal', 4), R.realmMod('feerica', 4)], [4, -12, -4, 2], 'lo que da o quita cada aura a la magia hermética');
   es([R.botchDice('magica', 4), R.botchDice('divina', 4)], [0, 4], 'dados de pifia de más');
 });
-g('Laboratorio', () => {
+g('Laboratorio', async () => {
   const pj = mago(), c = R.calc(pj, []);
   es(R.labTotal(pj, c, 'Creo', 'Ignem').total, 10 + 8 + 3 + 5 + 3, 'Técnica + Forma + Inteligencia + Teoría Mágica + aura');
   es(R.labTotal(pj, c, 'Creo', 'Ignem', { horas: 3 }).total, Math.floor(29 * 0.7), 'con 3 horas menos: −30 %');
@@ -81,6 +81,22 @@ g('Laboratorio', () => {
   S.lab.inv.dueno = 'm3'; S.al = al({});
   es(t(c, 'm3'), [26 + 6 + 2, 6], 'con dueño y en Nájera: el aura de Nájera');
   es(t(Object.assign({}, c, { labEn: { al: '', lab: '' } }), 'm3'), [26 + 6 + 2, 6], 'el suyo, elegido en la estación: el aura de Nájera');
+  // una alianza móvil toma el aura del lugar donde se asienta
+  const AS = await import('../../js/app/saga/asentar.js'), VS = await import('../../js/app/saga/visitas.js');
+  const pon = (f, x, a) => { f.aura = { tipo: x.tipo || 'magica', hist: AS.historiaEn((f.aura || {}).hist, x, a) }; };
+  const naj = S.al.naj; naj.ficha = { vt: [{ id: 'movimiento-erratico-t1' }], aura: { hist: [{ a: 1220, base: 6, act: 6 }] } };
+  es(AS.moviles().map(x => x.id), ['naj'], 'móvil por su Traba');
+  pon(naj.ficha, { ref: 'l1', n: 'Bosque', tipo: 'feerica', nivel: 5 }, 1220);
+  es([t(c, 'm3'), VS.sedeDe('naj').nivel, AS.moviles()[0].lug], [[26 + 3 + 2, 3], 5, 'l1'], 'asentada en un aura feérica 5: +3 al laboratorio');
+  pon(naj.ficha, { ref: 'l1', n: 'Bosque', tipo: 'feerica', nivel: 2 }, 1221);
+  es([t(c, 'm3')[1], naj.ficha.aura.hist.length], [1, 2], 'cambia el aura del lugar: la sigue, sin otra fila');
+  pon(naj.ficha, { ref: 'l2', n: 'Cumbre', tipo: 'magica', nivel: 4 }, 1221);
+  es([t(c, 'm3')[1], naj.ficha.aura.hist.length], [4, 3], 'asentada en otro lugar: su aura');
+  S.estado.ficha = { vt: [{ id: 'movimiento-perpetuo-t3' }] };
+  pon(S.estado.ficha, { ref: 'l3', n: 'Ermita', tipo: 'divina', nivel: 2 }, 1220);
+  es([R.sagaAura(), R.auraNow().tipo, R.auraNow().nivel], [-6, 'divina', 2], 'la de la saga, en un aura divina 2');
+  delete S.estado.ficha;
+  es([R.sagaAura(), R.auraNow().tipo], [3, 'magica'], 'sin asentar, como siempre');
   Object.assign(S, { lab: {}, al: {} });
 });
 g('Combate', () => {

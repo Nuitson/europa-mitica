@@ -11,7 +11,7 @@ import { castCar, homebrewOn } from './homebrew.js';
 import { reglaOf } from './reglasoficiales.js';
 import { route } from '../main.js';
 import { ajustaMalus, carEf, formaActiva, formasOf, humano } from './virtudesjuego.js';
-import { auraDe, labConSitio, labElegido, labPrestado } from './visitas.js';
+import { AURA_X, auraDe, auraFicha, labConSitio, labElegido, labPrestado, realmMod, sedeDe } from './visitas.js';
 import { conRequisitos, reqDe } from './hechizoregla.js';
 
 /* ---------- small helpers */
@@ -24,29 +24,17 @@ function curSeason() {
   if (e && Number(e.anio) && Number(e.est) >= 1 && Number(e.est) <= 4) return [Number(e.anio), Number(e.est)];
   return [DATA.saga.anio, DATA.saga.est];
 }
-/* the covenant's aura: the last year of the history on the covenant's sheet (saga/aura.js), and, before there is one, the number the master set */
-function sagaAura() {
-  const e = S.estado, H = e && e.ficha && e.ficha.aura && e.ficha.aura.hist;
-  if (Array.isArray(H) && H.length) {
-    const r = H.slice().sort((x, y) => numv(x.a) - numv(y.a))[H.length - 1], v = r.act !== '' && r.act != null ? r.act : r.base;
-    if (v !== '' && v != null && isFinite(Number(v))) return Number(v);
-  }
-  return e && e.aura != null && isFinite(Number(e.aura)) ? Number(e.aura) : DATA.saga.aura; }
-/* Realm Interaction Table (ArM5, ch. 12 «Realms»): AURA_X[aura realm][power realm] multiplies the aura level */
+/* the covenant's aura ({ tipo, nivel, lugar, v }, auraFicha in visitas.js): the last year of the history on the covenant's sheet (saga/aura.js), and,
+   before there is one, the number the master set. sagaAura: what it gives to Hermetic magic */
+function sagaSede() { const e = S.estado; return auraFicha(e && e.ficha, e && e.aura != null && isFinite(Number(e.aura)) ? Number(e.aura) : DATA.saga.aura); }
+const sagaAura = () => sagaSede().v;
 const AURA_TIPOS = [['magica', 'Mágica'], ['feerica', 'Feérica'], ['divina', 'Divina'], ['infernal', 'Infernal']];
 const AURA_ADJ = { magica: 'mágica', feerica: 'feérica', divina: 'divina', infernal: 'infernal' };
 const REALM_POW = { magica: 'Magia (hermética)', feerica: 'Feérico', divina: 'Divino', infernal: 'Infernal' };
-const AURA_X = {
-  magica: { magica: 1, feerica: 0.5, divina: 0, infernal: -1 },
-  feerica: { magica: 0.5, feerica: 1, divina: 0, infernal: -1 },
-  divina: { magica: -3, feerica: -4, divina: 1, infernal: -5 },
-  infernal: { magica: -1, feerica: -2, divina: 0, infernal: 1 }
-};
-function realmMod(tipo, nivel, pow) { const x = (AURA_X[tipo] || AURA_X.magica)[pow || 'magica']; const v = x * numv(nivel); return v > 0 ? Math.ceil(v - 1e-9) : Math.round(v); }
 /* one extra botch die per point of a foreign realm's aura; the Divine is not hampered by other auras */
 function botchDice(tipo, nivel, pow) { pow = pow || 'magica'; return (tipo || 'magica') === pow || pow === 'divina' ? 0 : Math.max(0, numv(nivel)); }
 const auraTxt = (tipo, nivel) => (AURA_ADJ[tipo] || 'mágica') + ' ' + numv(nivel);
-/* where the troupe is now: the master's scene aura, or the covenant's (magic) */
+/* where the troupe is now: the master's scene aura, or the covenant's */
 function auraNow() {
   const e = S.estado && S.estado.escena;
   if (e && AURA_X[e.tipo] && isFinite(Number(e.nivel))) {
@@ -59,7 +47,8 @@ function auraNow() {
     }
     return a;
   }
-  return { tipo: 'magica', nivel: sagaAura(), lugar: '', escena: false };
+  const s = sagaSede();
+  return { tipo: s.tipo, nivel: s.nivel, lugar: '', escena: false };
 }
 /* the aura as a character's magic takes it: its realm (Magia Sagrada: Divine) and, with Verdadera Comprensión de los Reinos,
    an aura of another realm lowered by the Lore of that realm (creation/rules.js, magiaFx). a: {tipo, nivel}, the place's by default;
@@ -472,8 +461,8 @@ function labBonos(lab, tec, forma, act) {
 /* the laboratory a character works in: the one chosen for the season (c.labEn, invitado.js); else its own or, without one, the best vacant one of a
    covenant it visits with access to the laboratories (visitas.js) */
 const labUsado = (c, pjId) => (!pjId ? null : c.labEn ? (c.labEn.al ? labElegido(c.labEn) : labConSitio(labDe(pjId))) : labConSitio(labDe(pjId)) || labPrestado(pjId));
-/* and the aura there: { al: the covenant's document, '' for the saga's own, n: its name, v: the level } */
-function auraLab(c, pjId) { const l = labUsado(c, pjId); return l && l.al ? { al: l.al, n: l.visita, v: auraDe(l.al) } : { al: '', n: '', v: sagaAura() }; }
+/* and the aura there: { al: the covenant's document, '' for the saga's own, n: its name, v: what it gives to Hermetic magic, tipo, nivel: its realm and level } */
+function auraLab(c, pjId) { const l = labUsado(c, pjId); const s = l && l.al ? sedeDe(l.al) : sagaSede(); return { al: (l && l.al) || '', n: l && l.al ? l.visita : '', v: s.v, tipo: s.tipo, nivel: s.nivel }; }
 function labTotal(pj, c, tec, forma, o) {
   o = o || {};
   const parts = [];
@@ -610,4 +599,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
 const quedaArm = x => !!x && (x.cant === '' || x.cant == null || numv(x.cant) > 0);
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, labUsado, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea };
+export { afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, labUsado, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, sagaSede, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea };

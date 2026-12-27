@@ -19,6 +19,7 @@ import { PC_CATS, pcFila } from './pcedit.js';
 import { nodosDinero, nodosVis } from './graficasalianza.js';
 import { edificiosEsperados, esTierraFila, faltanGrogsDe, fuentesEsperadas, ingresosPendientes, CAT_FUENTE, ROL_ESP, ROLES_VT, rolesFaltan, VIS_VT } from './reglasalianza.js';
 import { auraVis } from './auravis.js';
+import { asientoDe } from './aura.js';
 import { mezclaTxt, zonaDe } from './nombreslengua.js';
 import { AEGIS_NIVEL, compruebaAegis, creaTextoAegis, esAegis, magnitudDe, nivelAegis, permanentes, visPermanentes } from './aegis.js';
 import { botonImg, campoImg, guardaImagen, imgFila, miniatura, miniFila, retratoDe } from './imagenes.js';
@@ -323,8 +324,8 @@ async function abrirCreador(opts) {
       a.regio = !au.enRegio ? '' : R.length ? R.map((r, i) => 'Nivel ' + (i + 1) + (r.n ? ' (' + r.n + ')' : '') + ': aura ' + tipoNom(r.tipo).toLowerCase() + ' ' + (numv(r.aura) || 0)).join('; ') : 'La alianza está en una regio';
     }
     if (auraTocada && String(d.aura).trim() !== '') {
-      const n = Math.max(0, parseInt(d.aura, 10) || 0), y = anioAct || parseInt(f.fundada, 10) || 0, fila = a.hist.find(x => numv(x.a) === y);
-      if (fila) { fila.act = n; if (fila.base === '' || fila.base == null) fila.base = n; } else a.hist.push({ a: y, base: n, act: n, res: 'Cambiado a mano en la ficha' });
+      const n = Math.max(0, parseInt(d.aura, 10) || 0), y = anioAct || parseInt(f.fundada, 10) || 0, fila = a.hist.filter(x => numv(x.a) === y).pop();
+      if (fila) { fila.act = n; if (fila.base === '' || fila.base == null) fila.base = n; } else a.hist.push(Object.assign({ a: y, base: n, act: n, res: 'Cambiado a mano en la ficha' }, asientoDe(a.hist)));
     }
     return g;
   };

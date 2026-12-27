@@ -3,8 +3,8 @@
    son manuales, así que no leen los personajes, la tesorería, el vis ni las estaciones de la saga (DS() da colecciones vacías)
    y su aura es la suya. Cada vista de la saga empieza con la alianza de la saga (usaAjena(null)). */
 import { S } from './state.js';
-import { sagaAura } from './rules.js';
-import { auraDe } from './visitas.js';
+import { sagaSede } from './rules.js';
+import { sedeDe } from './visitas.js';
 
 let AJ = null;
 const VACIO = { pj: {}, tes: {}, lab: {}, arm: {}, vis: {}, av: {}, cro: {}, li: {}, tx: {} };
@@ -23,9 +23,8 @@ const DS = () => (AJ ? VACIO : S);
 const docAjena = () => (AJ ? S.al[AJ] || null : null);
 // the sheet as it is saved (without normalising)
 const fichaCruda = () => (AJ ? (S.al[AJ] || {}).ficha : S.estado && S.estado.ficha);
-// the aura level: the saga's, or the covenant's (the last year of its aura history, else its own level, else 3: «Alianzas», p. 115)
-function auraCtx() {
-  return AJ ? auraDe(AJ) : sagaAura();
-}
+// the aura as it is, with its realm and, if it is a mobile one, the place where it has settled ({ tipo, nivel, lugar }), and its level: the saga's, or the covenant's (the last year of its aura history, else its own level, else 3: «Alianzas», p. 115)
+const sedeCtx = () => (AJ ? sedeDe(AJ) : sagaSede());
+const auraCtx = () => sedeCtx().nivel;
 
-export { auraCtx, ctxId, docAjena, DS, enCtx, esAjena, fichaCruda, usaAjena };
+export { auraCtx, ctxId, docAjena, DS, enCtx, esAjena, fichaCruda, sedeCtx, usaAjena };

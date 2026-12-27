@@ -41,15 +41,29 @@ function labConSitio(l) {
   const id = ids().find(x => esta(S.al[x].rec) || esta(S.al[x].ficha));
   return id ? Object.assign({}, l, { al: id, visita: S.al[id].n || 'otra alianza' }) : l;
 }
-/* the aura of another covenant: the last year of its history, else its own level, else 3 («Alianzas», p. 115) */
-function auraDe(id) {
-  const d = S.al[id] || {}, H = d.ficha && d.ficha.aura && d.ficha.aura.hist, vale = v => v !== '' && v != null && isFinite(Number(v));
-  if (Array.isArray(H) && H.length) {
-    const r = H.slice().sort((x, y) => (Number(x.a) || 0) - (Number(y.a) || 0))[H.length - 1], v = r.act !== '' && r.act != null ? r.act : r.base;
-    if (vale(v)) return Number(v);
-  }
-  return vale(d.aura) ? Number(d.aura) : 3;
+/* Realm Interaction Table (ArM5, ch. 12 «Realms»): AURA_X[aura realm][power realm] multiplies the aura level */
+const AURA_X = {
+  magica: { magica: 1, feerica: 0.5, divina: 0, infernal: -1 },
+  feerica: { magica: 0.5, feerica: 1, divina: 0, infernal: -1 },
+  divina: { magica: -3, feerica: -4, divina: 1, infernal: -5 },
+  infernal: { magica: -1, feerica: -2, divina: 0, infernal: 1 }
+};
+function realmMod(tipo, nivel, pow) { const x = (AURA_X[tipo] || AURA_X.magica)[pow || 'magica']; const v = x * (Number(nivel) || 0); return v > 0 ? Math.ceil(v - 1e-9) : Math.round(v); }
+/* the row of the aura's history that counts now: the last one of the last year */
+const ultimaAura = H => (Array.isArray(H) && H.length ? H.slice().sort((x, y) => (Number(x.a) || 0) - (Number(y.a) || 0))[H.length - 1] : null);
+/* the aura of a covenant by its sheet: { tipo, nivel, lugar, lug, v }. nivel: the last of its history, else otro. v: what it gives to Hermetic magic.
+   A mobile covenant settled in a place (asentar.js: lugar, and its id in lug) has the realm of that place; any other, magic */
+function auraFicha(f, otro) {
+  const a = (f && f.aura) || {}, r = ultimaAura(a.hist), n = r ? (r.act !== '' && r.act != null ? r.act : r.base) : null;
+  const nivel = n !== '' && n != null && isFinite(Number(n)) ? Number(n) : otro, lugar = (r && r.lugar) || '', tipo = lugar && AURA_X[a.tipo] ? a.tipo : 'magica';
+  return { tipo: tipo, nivel: nivel, lugar: lugar, lug: (r && r.lug) || '', v: tipo === 'magica' ? nivel : realmMod(tipo, nivel, 'magica') };
 }
+/* the aura of another covenant: the last year of its history, else its own level, else 3 («Alianzas», p. 115) */
+function sedeDe(id) {
+  const d = S.al[id] || {};
+  return auraFicha(d.ficha, d.aura !== '' && d.aura != null && isFinite(Number(d.aura)) ? Number(d.aura) : 3);
+}
+const auraDe = id => sedeDe(id).v;
 /* the laboratory chosen for a season (labEn): with the covenant it is in; one with no laboratory still works in that covenant's aura */
 function labElegido(en) {
   const l = en.lab && S.lab ? S.lab[en.lab] : null;
@@ -68,4 +82,4 @@ function labPrestado(pid) {
   });
   return mejor;
 }
-export { aegisAfecta, auraDe, bibVisitas, invitadoEn, labConSitio, labElegido, labPrestado, labsDe, nivelDe };
+export { aegisAfecta, AURA_X, auraDe, auraFicha, bibVisitas, invitadoEn, labConSitio, labElegido, labPrestado, labsDe, nivelDe, realmMod, sedeDe, ultimaAura };

@@ -13,6 +13,7 @@
    - Un lugar tiene el reino y el nivel de su aura (tipo, nivel). «Situar aquí a los jugadores» pone la escena de la saga en ese
      lugar, con su aura (saga/estado → escena, como «Aura de la escena» del máster: cambian los totales de lanzamiento, las
      fichas y los efectos de luz); la escena recuerda la partida y el lugar (par, ref) y sigue al aura si se cambia.
+   - «Asentar alianza», si hay una alianza móvil, la pone en ese lugar, con su aura (asentar.js).
    - Al terminarla, pasa al cronograma de la crónica (cronica/{id}) con su resumen y la imagen que se elija. */
 import { h } from '../base.js';
 import { fechaError, MESES } from '../astro.js';
@@ -20,13 +21,14 @@ import { zoomImg } from '../blocks.js';
 import { S } from './state.js';
 import { defecto, tipoPj } from './imagenes.js';
 import { confirmButton, dbWrite, falta, field, localDel, localPut, openModal, retratoPos, seasonPicker, stamp, toast } from './core.js';
-import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaAura, sname } from './rules.js';
+import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaSede, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, presAcciones, subirFotos } from './galeria.js';
 import { openPremios, porRellenar, seccionEscenas, temporada } from './escenas.js';
 import { viewReglas } from './reglas.js';
 import { viewCalendario } from './calendario.js';
 import { ponOculto } from './registrotiradas.js';
+import { asentarLugar, sigueLugar } from './asentar.js';
 
 const ESTADOS = [['preparacion', 'En preparación'], ['curso', 'En curso'], ['terminada', 'Terminada']];
 const ESTADO_TXT = Object.fromEntries(ESTADOS);
@@ -195,7 +197,7 @@ function marcaEnCurso(pid, p) {
   if (enCursoId() === pid) return writeEstado({ enCurso: null }, null);
   return true;
 }
-const volverAlianza = () => writeEstado({ escena: null }, 'De vuelta en la alianza: aura ' + auraTxt('magica', sagaAura()));
+const volverAlianza = () => writeEstado({ escena: null }, 'De vuelta en la alianza: aura ' + auraTxt(sagaSede().tipo, sagaSede().nivel));
 const auraSel = (tipo, label) => h('select', { 'aria-label': label }, [['', 'Sin aura']].concat(AURA_TIPOS).map(([v, t]) => h('option', { value: v, selected: v === (tipo || '') ? true : null }, t)));
 const nivelIn = (v, label, off) => h('input', { type: 'number', min: '0', max: '10', step: '1', inputmode: 'numeric', value: String(v), 'aria-label': label, disabled: off ? true : null });
 
@@ -471,19 +473,22 @@ function seccion(id, p, k, titulo, una, can) {
     const aqui = k === 'lugares' && aquiEn(id, e);
     let aura = null;
     if (k === 'lugares' && can) {
+      const sitio = () => ({ ref: e.lug || e.id, n: e.n, tipo: e.tipo, nivel: e.nivel }), refs = () => [e.lug, e.id].filter(Boolean);
       const rSel = auraSel(e.tipo, 'Reino del aura de ' + e.n), nv = nivelIn(e.tipo ? e.nivel : 0, 'Nivel del aura de ' + e.n, !e.tipo);
       const cambia = async () => {
         nv.disabled = !rSel.value;
         if (rSel.value) { e.tipo = rSel.value; e.nivel = nivelDe(nv.value); } else { delete e.tipo; delete e.nivel; }
-        // where the players are, the scene follows the place's aura
-        if ((await guardaPar(id, p, e.n + ': ' + auraLugarTxt(e))) && aquiEn(id, e)) await situar(id, e);
+        // where the players are, the scene follows the place's aura; and so does a covenant settled there
+        if (!(await guardaPar(id, p, e.n + ': ' + auraLugarTxt(e)))) return;
+        if (aquiEn(id, e)) await situar(id, e);
+        await sigueLugar(sitio(), refs());
       };
       rSel.addEventListener('change', cambia);
       nv.addEventListener('change', cambia);
       const boton = (t, cls, fn) => h('button', { type: 'button', class: cls, onclick: async ev => { const b = ev.currentTarget; b.disabled = true; if (!(await fn())) b.disabled = false; } }, t);
       aura = h('div', { class: 'par-aura' }, [field('Reino del aura', rSel), field('Nivel', nv),
         aqui ? h('span', { class: 'badge-cur par-aqui', text: 'Los jugadores están aquí' }) : boton('Situar aquí a los jugadores', 'btn', () => situar(id, e)),
-        aqui ? boton('Volver a la alianza', 'btn ghost', volverAlianza) : null]);
+        aqui ? boton('Volver a la alianza', 'btn ghost', volverAlianza) : null].concat(asentarLugar(sitio(), refs())));
     } else if (k === 'lugares') aura = h('p', { class: 'fh', text: (AURA_X[e.tipo] ? 'Aura ' + auraTxt(e.tipo, e.nivel) : 'Sin aura') + (aqui ? ' · los jugadores están aquí' : '') });
     if (porRellenar(p, k, e)) fotos.appendChild(h('small', { class: 'badge-cur esc-falta', text: 'Por rellenar' }));
     ul.appendChild(h('li', { class: 'par-ent' + (gal ? ' visible' : '') + (pantalla ? ' en-pantalla' : '') + (aqui ? ' aqui' : '') }, [fotos, h('div', { class: 'gal-b' }, [nIn, sIn, dIn,

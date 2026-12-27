@@ -125,6 +125,7 @@ creation/sptab.js
 saga/plantillas.js
 astro.js
 saga/alianzaprincipal.js
+saga/asentar.js
 saga/partidas.js
 saga/tablas.js
 saga/viaje.js

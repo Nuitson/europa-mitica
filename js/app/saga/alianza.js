@@ -9,10 +9,10 @@ import { page } from '../views.js';
 import { coordsDe, coordsTxt } from '../astro.js';
 import { S, SEASONS } from './state.js';
 import { confirmButton, datalist, dbWrite, field, fusiona, inp, localPut, openModal, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
-import { puede, SIN_PERMISO, calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, reservaVis, sname, TXT_CALENDARIO, tiempoAlianza, visAnual } from './rules.js';
+import { AURA_TIPOS, puede, SIN_PERMISO, calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, reservaVis, sname, TXT_CALENDARIO, tiempoAlianza, visAnual } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
-import { auraCtx as sagaAura, ctxId, docAjena, enCtx, esAjena, usaAjena } from './alianzactx.js';
+import { auraCtx as sagaAura, ctxId, docAjena, enCtx, esAjena, sedeCtx, usaAjena } from './alianzactx.js';
 import { basico, calcFin, calcHab, generar, graficoHabitantes, hojasDe, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 import { detalleSituacion } from '../situacion.js';
 import { FONDOS, fondoDe, pcCapacidad, pcEditor, pcFila, pcFondos, pcProblemas, pcTotal } from './pcedit.js';
@@ -715,7 +715,7 @@ function viewFicha(tab, id, ext) {
   const mapa = url ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', class: 'cov-mapa', text: 'Ver en Google Maps' }) : null;
   const aj = AJ ? datosAjena(dA, can) : { filas: [], porque: '', notasM: '' };
   const dl = [['Año actual', sname(a, e)], ['Fundada', f.fundada ? String(f.fundada) : ''], ['Estación de la fundación', f.estacion || ''], ['Lugar', f.lugar || mapa ? [f.lugar || '', f.lugar && mapa ? ' · ' : '', mapa] : ''],
-    ['Coordenadas', co ? coordsTxt(co) : ''], ['Tribunal', tribName(trib).replace(/^(el|los) /, '')],
+    ['Asentada en', sedeCtx().lugar], ['Coordenadas', co ? coordsTxt(co) : ''], ['Tribunal', tribName(trib).replace(/^(el|los) /, '')],
     ['Condiciones de vida', 'Magi ' + sg(vida.magi.mod) + ' · Compañeros ' + sg(vida.comp.mod) + ' · Grogs ' + sg(vida.grogs.mod)],
     ['Lealtad predominante', hab.consejo ? sg(hab.pred) : ''],
     ['Tiempo', tiempoDe() ? (tiempoDe().tipo === 'expansion' ? 'Expansión temporal' : 'Contracción temporal') + (tiempoDe().cuanto ? ': ' + tiempoDe().cuanto : '') : ''],
@@ -735,7 +735,7 @@ function viewFicha(tab, id, ext) {
         return guarda(g, null, img ? 'Foto cambiada' : 'Foto quitada', cid);
       });
     })()),
-    h('div', { class: 'hoja-mods' }, [big('Aura', 'Mágica ' + sagaAura()), big('Regio', f.aura.regio || '—'), big('Aegis', f.aegis || '—')]),
+    h('div', { class: 'hoja-mods' }, [big('Aura', AURA_TIPOS.find(x => x[0] === sedeCtx().tipo)[1] + ' ' + sagaAura()), big('Regio', f.aura.regio || '—'), big('Aegis', f.aegis || '—')]),
     h('div', { class: 'hoja-datos' }, [h('dl', { class: 'hoja-dl' }, [].concat(...dl.map(([x, v]) => [h('dt', { class: 'lab', text: x }), Array.isArray(v) ? h('dd', null, v.filter(Boolean)) : h('dd', { text: v })]))),
       h('div', { class: 'hoja-aura' }, (() => { const g = auraVis(); g.update({ nivel: sagaAura(), tipo: f.aura.tipo || 'magica', enRegio: !!f.aura.enRegio, regiones: f.aura.regiones || [] }); return g.el; })())])]));
   // the warnings, all in one style (the ones of the editor, with the button that mends them); to those, what the rules of the Boons and Hooks and of the

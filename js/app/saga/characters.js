@@ -1091,7 +1091,7 @@ function sheetArts(pj, c, id, soloLab, card) {
   const mtOf = () => ESP.oscuro && mfx.ctonica ? habLvN('Magia ctónica') : habLvN(teo0);
   const teoOf = () => ESP.oscuro && mfx.ctonica ? 'Magia ctónica' : teo0;
   // (the laboratory where it works and the aura of the covenant that laboratory is in)
-  const labU = labUsado(c, id), labS = auraLab(c, id), labA = magiaAura(pj, c, { tipo: 'magica', nivel: labS.v }), labAura = labA.mod;
+  const labU = labUsado(c, id), labS = auraLab(c, id), labA = magiaAura(pj, c, { tipo: labS.tipo, nivel: labS.nivel }), labAura = labA.mod;
   const car = pjCar(pj); // in another shape, its Characteristics
   espDe(id);
   const int = numv(car['Inteligencia']);
@@ -1189,7 +1189,7 @@ function sheetArts(pj, c, id, soloLab, card) {
     table.setAttribute('aria-label', (lab ? 'Totales de laboratorio' : esp ? 'Totales de lanzamiento espontáneo' : 'Totales de lanzamiento') + ' por Técnica y Forma');
     // in the Ficha, nothing is written under the table: only why the spontaneous totals cannot be cast
     note.textContent = !lab ? (herido ? herido + (ESP.fat && !heridaEspontanea(pj, false) ? ' Sin fatiga sí puede.' : '') : '')
-      : 'Laboratorio: Técnica + Forma + Inteligencia (' + sgn(int) + ') + ' + teo + ' (' + mt + ') + aura de ' + (labS.n || 'la alianza') + ' (' + (labA.reino !== 'magica' || labA.lore ? magiaAuraTxt(labA) : labS.v) + ')'
+      : 'Laboratorio: Técnica + Forma + Inteligencia (' + sgn(int) + ') + ' + teo + ' (' + mt + ') + aura de ' + (labS.n || 'la alianza') + ' (' + (labS.tipo !== 'magica' || labA.reino !== 'magica' || labA.lore ? magiaAuraTxt(labA) : labS.v) + ')'
         + (labU ? ' + ' + (labDe(id) ? 'su laboratorio' : 'el laboratorio «' + (labU.n || 'Laboratorio') + '»') + ' (Calidad General y las Especializaciones de la Técnica y la Forma; las de actividades, en cada estación)' : '') + '. Incluye las Mañas; sin dado ni otras virtudes.'
         + (foco ? ' Foco mágico: cada casilla suma otra vez el Arte más bajo de los dos (vale solo para lo que entre en el foco).' : '')
         + (imp ? ' Acto impío (Magia Ctónica): cada casilla suma otra vez el Arte más bajo de los dos.' : '');
