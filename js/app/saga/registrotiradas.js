@@ -8,6 +8,12 @@ import { h } from '../base.js';
 import { KEYP, S } from './state.js';
 
 const OCULTO_K = 'em:tirar-oculto:' + KEYP;
+// the other windows of this saga in this browser read a new roll at once (twice: a read already on its way may not have it)
+const CANAL = typeof BroadcastChannel === 'function' ? new BroadcastChannel('em-tiradas:' + KEYP) : null;
+const relee = () => (S.db && S.db._poll ? S.db._poll() : null);
+if (CANAL) CANAL.onmessage = () => { Promise.resolve(relee()).then(relee); };
+/* while a panel is on screen, the rolls from other devices are looked for this often */
+const CADA_MS = 4000;
 /* el máster tira «en abierto» u «oculto» (se recuerda en este navegador, para todas sus ventanas) */
 export function tirandoOculto() { try { return localStorage.getItem(OCULTO_K) === '1'; } catch (e) { return false; } }
 export function ponOculto(v) { try { if (v) localStorage.setItem(OCULTO_K, '1'); else localStorage.removeItem(OCULTO_K); } catch (e) { /* dura lo que la página */ } }
@@ -35,7 +41,8 @@ export function anotaTirada(t) {
     const p = t.pifia != null ? numero(t.pifia) : ceros;
     if (p) x.pifia = p;
     if (t.oculta != null ? t.oculta : S.owner === true && (tirandoOculto() || esPnj(pj))) x.oculta = true;
-    S.db.doc('tiradas/' + idTiempo()).set(x, { callado: true }).catch(() => { /* sin registro, la tirada vale igual */ });
+    S.db.doc('tiradas/' + idTiempo()).set(x, { callado: true }).then(() => { if (CANAL) CANAL.postMessage(1); })
+      .catch(() => { /* sin registro, la tirada vale igual */ });
   } catch (e) { /* nunca estropea la tirada */ }
 }
 
@@ -58,7 +65,8 @@ export function panelTiradas(limpia) {
     pinta();
   }) : () => {};
   pinta();
-  return { el: ul, pinta: pinta, suelta: suelta };
+  const reloj = setInterval(() => { if (!document.hidden) relee(); }, CADA_MS);
+  return { el: ul, pinta: pinta, suelta: () => { clearInterval(reloj); suelta(); } };
 }
 function fila(x) {
   const fallo = x.exito === false, dado = (x.dados || []).join(x.pifia || (x.dados || [])[0] === 0 ? ' · ' : ' → ');
