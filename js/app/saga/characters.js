@@ -33,6 +33,12 @@ import { sheetMilagros } from './milagros.js';
 import { openHechizoAsist } from './hechizoasist.js';
 import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
+import { GESTOS_D, VOCES, selDibujo } from './seldibujo.js';
+import { auraSel } from './aurasel.js';
+import { botonMarca } from './botonmarca.js';
+import { pjHistoria } from './historia.js';
+import { icoFatiga, icono, pintaMalus } from './saludicono.js';
+import { conDescripcion, descripcionDe, ocultaDescripcion } from './hechizotip.js';
 import { nivelHerida, openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, openCriatura, pjCriatura, pjCriaturaPoderes, poderDe } from './criaturas.js';
 import { pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
@@ -314,8 +320,8 @@ function viewPj(id, tab) {
   // the objectives are in Avance (an old link to their tab lands there, on them)
   const aObjetivos = tab === 'objetivos';
   if (aObjetivos) tab = 'avance';
-  const TABS = [['ficha', 'Ficha'], ['poderes', 'Poderes'], ['hechizos', 'Hechizos'], ['equipo', 'Combate y equipo'], ['efectos', 'Efectos mágicos'], ['varias', 'Reglas varias'], ['avance', 'Avance'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['notas', 'Notas']]
-    .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos')
+  const TABS = [['ficha', 'Ficha'], ['historia', 'Historia'], ['poderes', 'Poderes'], ['hechizos', 'Magia'], ['equipo', 'Combate y equipo'], ['efectos', 'Efectos mágicos'], ['varias', 'Reglas varias'], ['avance', 'Avance'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['notas', 'Notas']]
+    .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || ARTS.some(a => c.arts[a] > 0) || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos')
     .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio')
     // a creature: its sheet, its powers (with the Might it loses), its equipment and notes
     // (a person of the Bestiary with Might, Malachi, has its powers on a character's sheet: tipo is not «Criatura», its «criatura» holds them)
@@ -324,7 +330,7 @@ function viewPj(id, tab) {
     .filter(t => pj.tipo !== 'Criatura' || ['ficha', 'poderes', 'equipo', 'efectos', 'notas'].includes(t[0]) || (t[0] === 'virtudes' && tieneVD(pj.criatura)))
     .map(t => (t[0] === 'virtudes' && pj.tipo === 'Criatura' ? ['virtudes', 'Virtudes y cualidades'] : t));
   const cur = TABS.some(t => t[0] === tab) ? tab : 'ficha';
-  const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + pj.nombre }, TABS.map(([k, t]) => h('a', { class: 'tab', href: '#pj--' + id + '--' + k, 'aria-current': k === cur ? 'page' : null, text: t + (k === 'avance' && entries.length ? ' · ' + entries.length : k === 'hechizos' && (pj.hechizos || []).length ? ' · ' + pj.hechizos.length : '') })));
+  const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + pj.nombre }, TABS.map(([k, t]) => h('a', { class: 'tab', href: '#pj--' + id + '--' + k, 'aria-current': k === cur ? 'page' : null, text: t + (k === 'avance' && entries.length ? ' · ' + entries.length : '') })));
   const tabsWrap = h('div', { class: 'tabs-wrap' }, tabs);
   // the header is the same, complete, in every tab. Once it has gone up out of the screen, a strip (photo, name, personality, role, age and description
   // in two lines) takes its place: it sticks under the top, with the tabs just below it
@@ -353,35 +359,40 @@ function viewPj(id, tab) {
   if (cur === 'ficha' && pj.tipo === 'Criatura') pjCriatura(content, pj, id, { hurt: sheetHurt });
   else if (cur === 'poderes') pjCriaturaPoderes(content, pj, id);
   else if (cur === 'ficha') pjFicha(content, pj, c, id);
+  else if (cur === 'historia') pjHistoria(content, pj, id, puedo(id));
   else if (cur === 'avance') { pjAvance(content, id, entries, c); if (aObjetivos) setTimeout(() => { const o = document.getElementById('objetivos'); if (o) o.scrollIntoView({ block: 'start' }); }, 0); }
-  else if (cur === 'laboratorio') pjLab(content, id, pj);
+  else if (cur === 'laboratorio') {
+    pjLab(content, id, pj);
+    if (ARTS.some(a => c.arts[a] > 0) || pj.tipo === 'Magus' || pj.tipo === 'Aprendiz') {
+      const acts = content.querySelector('.lab-acts'), tabla = sheetArts(pj, c, id, true);
+      if (acts) acts.after(tabla); else content.prepend(tabla);
+    }
+  }
   else if (cur === 'hechizos') {
     const main = h('div', { class: 'sheet-main' });
-    const aura = castAura(pj, c), cer = ceremonialOn() && canCeremony(c);
+    espDe(id);
     const ms = s => domLvl(c, s);
     const anyM = true;   // the Mastery column is always there: every spell has its Ability (ArM5, «Spell Mastery»)
     const hz = pj.hechizos || [];
-    if (hz.length) {
+    // (a magus, or whoever has Arts, has them and the casting card even with no spells yet: for the spontaneous ones)
+    if (hz.length || ARTS.some(a => c.arts[a] > 0) || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) {
       // rituals a player picked, waiting for the master (saga/rituales.js)
       const pend = hz.map((s, i) => [s, i]).filter(([s]) => s && s.pendiente);
       if (pend.length) main.appendChild(h('div', { class: 'note rit-note' }, [h('p', { text: (pend.length === 1 ? 'Un ritual está pendiente' : pend.length + ' rituales están pendientes') + ' de que lo apruebe el máster.' }),
         h('ul', { class: 'rit-list' }, pend.map(([s, i]) => h('li', null, [h('b', { text: s.n }), ritBotones(id, i, s)])))]));
-      main.appendChild(ceremonyToggle(c, refocusCer));
-      const foco = focoToggle(pj, refocusCer);
-      if (foco) main.appendChild(foco);
-      const imp = impioToggle(pj, refocusCer);
-      if (imp) main.appendChild(imp);
       // how each level is made: Base + the magnitudes of Range, Duration, Target and complexity (info.js, spellDiseno)
       // the name, then the figures used at the table (level, mastery, casting total), then the Art; how it is made and its notes open with the «+» of each row
       const cols = ['Hechizo', 'Nivel', 'Maestría', 'Lanzamiento', 'Técnica', 'Forma', 'Base', 'Alcance', 'Duración', 'Objetivo', 'Complejidad', 'Magnitudes', 'Notas'];
       const tabla = h('div', { class: 'sp-tabla' });
-      // voice and gestures add to every spell; the vis only to the spell it is spent on (spellCasting)
-      const cast = spellCasting(id, pj, c, hz, aura, cer, () => drawTabla());
+      // the Arts and, under them, the casting card
+      let repinta = () => {};
+      const cast = tarjetaLanzamiento(id, pj, c, () => repinta());
       const drawTabla = () => {
-        const muertoH = estadoFisico(pj).muerto;
+        ocultaDescripcion();
+        const muertoH = estadoFisico(pj).muerto, cer = cast.cer();
         const rows = hz.map((s, i) => {
           const m = ms(s);
-          const tot = spellTotal(pj, c, s, aura, cer, focoOn(pj));
+          const tot = spellTotal(pj, c, s, cast.au.mod(), cer, focoOn(pj));
           const slow = isRitual(s) || cer ? 'Lanzamiento: ' + ceremonyTime(s) : '';
           const dz = spellDiseno(s), mag = v => (v == null ? '' : ' (+' + v + ')');
           const nv = s.nivel != null && s.nivel !== '' ? String(s.nivel) : '';
@@ -389,19 +400,42 @@ function viewPj(id, tab) {
           const r = [(s.n || '') + (s.pendiente ? ' · pendiente de aprobar' : ''), nivel, String(m), tot == null ? '' : muertoH ? '—' : String(tot + cast.extra(i)), s.tec || '', s.forma || '',
             dz.base != null ? String(dz.base) : '—', (s.alc || '') + mag(dz.a), (s.dur || '') + mag(dz.d), (s.obj || '') + mag(dz.o),
             dz.base == null ? '—' : (dz.comp ? sgn(dz.comp) : '0') + (dz.compTxt ? ' (' + dz.compTxt + ')' : ''),
-            dz.mags != null ? String(dz.mags) : '—', [s.nota || '', slow, espTxt(s)].filter(Boolean).join(' · ')];
+            dz.mags != null ? String(dz.mags) : '—', [s.nota || '', slow].filter(Boolean).join(' · ')];
           return r;
         });
-        tabla.replaceChildren(R.table({ id: 'pjh-' + id, _k: 'pjh', cols: cols, rows: rows, filters: [4, 5, 1], num: [1, 2, 3, 6, 10, 11], art: [4, 5], sort: 1, more: [6, 7, 8, 9, 10, 11, 12], tip: (i, ci) => (ci === 3 ? cast.desglose(i) : ''), search: rows.length > 8, info: i => spellInfo(id, i) }));
+        tabla.replaceChildren(R.table({ id: 'pjh-' + id, _k: 'pjh', cols: cols, rows: rows, filters: [4, 5, 1], num: [1, 2, 3, 6, 10, 11], art: [4, 5], sort: 1, more: [6, 7, 8, 9, 10, 11, 12], tip: (i, ci) => (ci === 3 ? cast.desglose(i) : ''), search: rows.length > 8, info: i => spellInfo(id, i),
+          // the whole spell under the pointer (on its name), and its description when its row is opened
+          fila: (i, tr) => {
+            const td = tr.firstChild, marca = marcaMaestria(hz[i], ms(hz[i]));
+            if (marca) { td.appendChild(marca); tr.classList.add('sp-dominado'); }
+            conDescripcion(td, Object.assign({}, hz[i], { dominio: espNombres(hz[i]).join(', ') }));
+            td.addEventListener('click', ocultaDescripcion);
+          },
+          detalle: i => h('div', null, [detalleHechizo(hz[i]), maestriaDe(id, pj, c, hz, i, ms(hz[i]), () => drawTabla())]),
+          pick: eligeDe(cast, tabla) }));
       };
-      main.appendChild(cast.node);
+      const artes = sheetArts(pj, c, id, false, cast);
+      main.append(artes.node, plegable(cast.node, id, 'lanzamiento'));
       drawTabla();
       main.appendChild(tabla);
-      main.appendChild(maestriaPanel(id, pj, c, hz, ms, () => drawTabla()));
-      main.appendChild(h('p', { class: 'fh info-hint', text: 'Pulsa el nombre de un hechizo para ver su descripción.' }));
-      const bd = magiaAura(pj, c).botch;
-      main.appendChild(h('p', { class: 'note', text: 'Lanzamiento: Técnica + Forma (con sus Mañas) + ' + castCarTxt() + ' + aura (' + castAuraTxt(pj, c) + ')' + ' + maestría' + (malusOf(pj) ? ' + malus por heridas y fatiga (' + sgn(malusOf(pj)) + ')' : '') + ' + voz y gestos + vis (en el hechizo elegido, de cada Arte no más peones que su puntuación)' + (cer ? ' + Artes Liberales + Filosofía (ceremonial)' : hz.some(isRitual) ? '; los rituales suman además Artes Liberales + Filosofía' : '') + (imp && impioOn() ? ' + el Arte más bajo otra vez (acto impío)' : '') + ', sin dado. Un hechizo formulaico se lanza sin fatiga si el total más el dado iguala su nivel.' + (bd ? ' En esta aura se tiran ' + bd + ' dados de pifia más.' : '') }));
-      main.appendChild(h('p', { class: 'note', text: 'Ceremonial y rituales: 15 minutos por magnitud. En ArM5 el lanzamiento ceremonial es para hechizos espontáneos; con un formulaico hace falta la maestría Lanzamiento ceremonial (Houses of Hermes: Societates p. 60). La casilla se recuerda en este navegador.' }));
+      const guia = guiaEspontanea(pj, c, id, cast);
+      main.appendChild(guia.node);
+      main.appendChild(h('p', { class: 'fh info-hint', text: 'Pulsa la fila de un hechizo para elegirlo para lanzar (o quitarlo); su nombre abre la descripción.' }));
+      const notaLz = h('p', { class: 'note' });
+      const ponNota = () => { const bd = magiaAura(pj, c, ESP.aura).botch, cer = cast.cer(), imp = !!magiaFx(pj).ctonica; notaLz.textContent = 'Lanzamiento: Técnica + Forma (con sus Mañas) + ' + castCarTxt() + ' + aura (' + cast.au.txt() + ')' + ' + maestría' + (malusOf(pj) ? ' + malus por heridas y fatiga (' + sgn(malusOf(pj)) + ')' : '') + ' + voz y gestos + vis (en el hechizo elegido, de cada Arte no más peones que su puntuación)' + (cer ? ' + Artes Liberales + Filosofía (ceremonial)' : hz.some(isRitual) ? '; los rituales suman además Artes Liberales + Filosofía' : '') + (imp && impioOn() ? ' + el Arte más bajo otra vez (acto impío)' : '') + ', sin dado. Un hechizo formulaico se lanza sin fatiga si el total más el dado iguala su nivel.' + (bd ? ' En esta aura se tiran ' + bd + ' dados de pifia más.' : ''); };
+      ponNota();
+      main.appendChild(notaLz);
+      const notaCer = h('p', { class: 'note', text: 'Ceremonial y rituales: 15 minutos por magnitud. En ArM5 el lanzamiento ceremonial es para hechizos espontáneos; con un formulaico hace falta la maestría Lanzamiento ceremonial (Houses of Hermes: Societates p. 60). El botón se recuerda en este navegador.' });
+      main.appendChild(notaCer);
+      const deFormulaico = [tabla, main.querySelector('.info-hint'), notaLz, notaCer];
+      const segun = () => {
+        const esp = cast.modo() === 'Espontáneo';
+        deFormulaico.forEach(x => { x.hidden = esp; });
+        guia.node.hidden = !esp;
+        if (esp) guia.pinta();
+      };
+      segun();
+      repinta = () => { artes.pinta(); drawTabla(); ponNota(); segun(); };
     } else main.appendChild(h('p', { class: 'note', text: 'Sin hechizos todavía.' }));
     if (/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) main.appendChild(cifrasPanel(id, pj));
     main.appendChild(h('div', { class: 'actions' }, [
@@ -476,13 +510,11 @@ function pjFicha(content, pj, c, id) {
   // the personality and the Twilight Scars are in the header, beside the description (viewPj)
   if (esMovil() && String(pj.cicatrices || '').trim()) rail2.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', /^(Magus|Maga)$/.test(pj.tipo || '') ? 'Cicatrices del Crepúsculo' : 'Cicatrices'), h('p', { text: String(pj.cicatrices).trim() })]));
   rail2.appendChild(sheetVd(pj, id));
-  const hasArts = ARTS.some(a => c.arts[a] > 0);
   const malef = sheetMaleficia(pj, c, id);
   if (malef) main.appendChild(malef);
   const milag = sheetMilagros(pj, c, id);
   if (milag) main.appendChild(milag);
   main.appendChild(sheetAbil(c, id, pj, fa));
-  if (hasArts || pj.tipo === 'Magus' || pj.tipo === 'Aprendiz') main.appendChild(sheetArts(pj, c, id));
   const sheet = h('div', { class: 'sheet' }, h('div', { class: 'sheet-in' }, [rail, main, rail2]));
   content.appendChild(sheet);
 }
@@ -549,13 +581,7 @@ function sheetHurt(pj, id, o) {
   // the laboratory routines of the season in course: their fatigue floor and recovery penalty already count; the rest is told here
   if (can && id) aplicaRutinas(id);
   { const rs = rutinaEst(pj); if (rs) sec.appendChild(h('div', { class: 'note warn her-rut' }, [h('b', { text: 'Rutinas de laboratorio de esta estación (' + (rs.rut || []).join(', ') + ')' }), h('ul', null, rutinaLineas(rs).map(t => h('li', { text: t })))])); }
-  const paint = () => {
-    sum.innerHTML = '';
-    sum.classList.toggle('on', !!(e.total || e.fuera));
-    sum.appendChild(h('b', { class: e.total || e.fuera ? 'neg' : null, text: e.fuera ? '—' : e.total ? sgn(e.total) : '0' }));
-    sum.appendChild(h('span', null, [h('span', { class: 'her-k', text: e.fuera || (sinMalus.length ? 'Sin malus, por ' + sinMalus.join(', ') : 'Malus a las tiradas') }),
-      h('small', { text: e.total ? [e.her ? 'heridas ' + sgn(e.her) : '', e.fat ? 'fatiga ' + sgn(e.fat) : '', e.con ? 'contusiones ' + sgn(e.con) : ''].filter(Boolean).join(', ') + '; no se aplica a la absorción' : sinMalus.length ? 'Las heridas y la fatiga se siguen apuntando y volverán a contar cuando acabe el hechizo' : 'Sin heridas ni cansancio que resten' })]));
-  };
+  const paint = () => pintaMalus(sum, e, sinMalus);
   paint();
   const ins = {};
   // the damage received: minus the Soak, by ranges of 5 + Size (Tabla de Daño), it adds the wound it makes
@@ -596,13 +622,14 @@ function sheetHurt(pj, id, o) {
     const inp = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', class: 'her-in', value: String(e.n(k)), 'aria-label': 'Heridas: ' + n.toLowerCase(), disabled: can ? null : true });
     ins[k] = inp;
     inp.addEventListener('input', () => {
+      inp.closest('li').classList.toggle('on', Math.round(numv(inp.value)) > 0);
       const hw = {};
       HER.forEach(([kk]) => { hw[kk] = Math.max(0, Math.round(numv(ins[kk].value))); });
       e = estadoFisico(Object.assign({}, S.pj[id] || pj, { heridas: hw }));
       paint();
       saveHurt(id, { heridas: hw });
     });
-    ul.appendChild(h('li', { class: e.n(k) ? 'on' : null }, [h('span', null, [n, ' ', h('small', { text: rng[i] + (pen ? ' · ' + sgn(pen) + ' cada una' : i === 3 ? ' · no puede actuar' : '') })]), inp]));
+    ul.appendChild(h('li', { class: 'her-' + k + (e.n(k) ? ' on' : '') }, [icono(k), h('span', null, [n, ' ', h('small', { text: rng[i] + (pen ? ' · ' + sgn(pen) + ' cada una' : i === 3 ? ' · no puede actuar' : '') })]), inp]));
   });
   colW.appendChild(ul);
   // fatigue: the current level of the track
@@ -616,7 +643,8 @@ function sheetHurt(pj, id, o) {
       paint();
       saveHurt(id, { fatiga: i });
     });
-    fl.appendChild(h('label', { class: 'fat-l' + (i === e.fl ? ' on' : ''), title: lv.t ? 'Se recupera con ' + lv.t + ' de descanso' : null }, [rb, h('span', null, [lv.n, lv.t ? h('small', { class: 'fat-t', text: lv.t + ' de descanso' }) : null]),
+    const ik = icoFatiga(e.tr, i);
+    fl.appendChild(h('label', { class: 'fat-l fat-' + ik + (i === e.fl ? ' on' : ''), title: lv.t ? 'Se recupera con ' + lv.t + ' de descanso' : null }, [rb, icono(ik), h('span', null, [lv.n, lv.t ? h('small', { class: 'fat-t', text: lv.t + ' de descanso' }) : null]),
       h('small', { text: lv.p === null ? 'no puede actuar' : lv.p ? sgn(lv.p) : 'sin malus' })]));
   });
   colF.appendChild(fl);
@@ -670,7 +698,7 @@ function cabWatch(top, el) {
   CABOBS = new IntersectionObserver(es => es.forEach(en => top.classList.toggle('on', !en.isIntersecting && en.boundingClientRect.bottom <= off + 4)), { rootMargin: '-' + off + 'px 0px 0px 0px' });
   CABOBS.observe(el);
 }
-const ESP = { fat: true, tirada: '', cer: false, oscuro: false, voz: 0, gestos: 0, vis: '', visArt: '', visT: '', visF: '', hz: '', pj: null };
+const ESP = { fat: true, tirada: '', oscuro: false, voz: 0, gestos: 0, aura: null, visA: {}, hz: '', pj: null };
 /* voice and gestures (ArM5, Casting Spells) and vis to boost the total (+2 a pawn, of the spell's Technique or Form,
    taken from the magus's own stock: pj.vis {Arte: peones}). For spontaneous spells they are added after dividing, as the
    saga's sheets (TruBros) do. */
@@ -704,60 +732,48 @@ function openVisPj(id, re) {
 }
 /* Spell Mastery (ArM5, «Spell Mastery»): the Ability of each spell, its level and the special abilities: one for each level.
    The px come from the seasons' rows «Maestría: <hechizo>» (rules.js, calc); the level the sheet gives is the starting one. */
-function maestriaPanel(id, pj, c, hz, ms, redraw) {
-  const box = h('details', { class: 'sp-dom' });
-  const sumario = h('summary');
-  const body = h('div');
-  const dominados = () => hz.map((s, i) => [s, i]).filter(([s]) => s && String(s.n || '').trim() && ms(s) > 0);
-  const hechos = s => (Array.isArray(s.domEsp) ? s.domEsp : []);
-  const guarda = async (i, lista, msg) => {
+/* spell mastery, inside the list of spells: the mark of each row and, in its opened detail, the level and the special abilities */
+const EXPLICA_MAESTRIA = 'Cada hechizo tiene su propia Habilidad de maestría, que se estudia como cualquier otra. Con 1 o más se dice que está dominado: su puntuación se suma al lanzamiento y resta dados de pifia. Por cada nivel se elige una habilidad especial, que vale solo para ese hechizo. Para subirla, en el reparto de una estación pon la fila «Maestría: nombre del hechizo» (Práctica: lanzarlo una y otra vez vale Calidad 5; también se estudia de un libro sobre ese hechizo).';
+const especiales = s => (Array.isArray(s.domEsp) ? s.domEsp : []);
+// the special abilities of a spell, by name («penetración ×2»)
+const espNombres = s => ESPECIALES.map(e => { const n = especiales(s).filter(k => k === e.k).length; return n ? e.n + (n > 1 ? ' ×' + n : '') : ''; }).filter(Boolean);
+// under the name of the spell: what it has mastered and what is still to be chosen
+function marcaMaestria(s, lv) {
+  const nombres = espNombres(s), quedan = lv - especiales(s).length;
+  if (!lv && !nombres.length) return null;
+  return h('span', { class: 'sp-dom-marca' }, [h('span', { class: 'sp-dom-n', title: 'Hechizo dominado, maestría ' + lv }, '★ ' + lv),
+    ...nombres.map(n => h('span', { class: 'sp-dom-e', text: n })),
+    quedan > 0 ? h('span', { class: 'sp-dom-e falta', text: quedan + (quedan === 1 ? ' habilidad por elegir' : ' habilidades por elegir') }) : null]);
+}
+function maestriaDe(id, pj, c, hz, i, lv, redraw) {
+  const s = hz[i], esp = especiales(s), cuenta = k => esp.filter(y => y === k).length, quedan = lv - esp.length, xp = domXp(c, s);
+  const guarda = async lista => {
     const live = S.pj[id] || pj, nueva = JSON.parse(JSON.stringify(live.hechizos || []));
-    const j = nueva.findIndex(y => y && y.n === hz[i].n);
+    const j = nueva.findIndex(y => y && y.n === s.n);
     if (j < 0) { toast('No se encuentra el hechizo en la ficha: edítala y vuelve a probar.'); return; }
     if (lista.length) nueva[j].domEsp = lista; else delete nueva[j].domEsp;
     const datos = stamp({ hechizos: nueva }, false);
-    if (await dbWrite(() => S.db.doc('personajes/' + id).update(datos), msg)) { hz[i].domEsp = lista.length ? lista : undefined; localPut('pj', id, Object.assign({}, live, datos)); draw(); redraw(); }
+    if (await dbWrite(() => S.db.doc('personajes/' + id).update(datos), 'Habilidades de ' + s.n + ' guardadas')) { s.domEsp = lista.length ? lista : undefined; localPut('pj', id, Object.assign({}, live, datos)); redraw(); }
   };
-  const draw = () => {
-    const L = dominados();
-    const faltan = L.reduce((t, [s]) => t + Math.max(0, ms(s) - hechos(s).length), 0);
-    sumario.textContent = 'Hechizos dominados y sus habilidades especiales' + (L.length ? ' (' + L.length + ')' : '') + (faltan ? ' · ' + faltan + (faltan === 1 ? ' por elegir' : ' por elegir') : '');
-    if (faltan) box.open = true;
-    const kids = [h('p', { class: 'fh', text: 'Cada hechizo tiene su propia Habilidad de maestría, que se estudia como cualquier otra. Con 1 o más se dice que está dominado: su puntuación se suma al lanzamiento y resta dados de pifia. Por cada nivel se elige una habilidad especial, que vale solo para ese hechizo. Para subirla, en el reparto de una estación pon la fila «Maestría: nombre del hechizo» (Práctica: lanzarlo una y otra vez vale Calidad 5; también se estudia de un libro sobre ese hechizo).' })];
-    if (!L.length) kids.push(h('p', { class: 'note', text: 'Ningún hechizo está dominado todavía.' }));
-    L.forEach(([s, i]) => {
-      const lv = ms(s), xp = domXp(c, s), esp = hechos(s), cuenta = k => esp.filter(y => y === k).length;
-      const quedan = lv - esp.length;
-      const setK = (k, veces) => { const nueva = esp.filter(y => y !== k).concat(Array.from({ length: veces }, () => k)); guarda(i, nueva, 'Habilidades de ' + s.n + ' guardadas'); };
-      const checks = ESPECIALES.map(e => {
-        const mk = (n, rot) => { const ok = cuenta(e.k) >= n, bloq = !puedo(id) || (!ok && quedan <= 0) || (n === 2 && cuenta(e.k) < 1);
-          const c1 = h('input', { type: 'checkbox', checked: ok ? true : null, disabled: bloq ? true : null, 'aria-label': rot + ' de ' + s.n }); c1.addEventListener('change', () => setK(e.k, c1.checked ? n : n - 1)); return h('label', { class: 'chk', title: e.t }, [c1, h('span', { text: rot })]); };
-        return e.dos ? h('span', null, [mk(1, e.n), mk(2, e.n + ' (2.ª vez)')]) : mk(1, e.n);
-      });
-      kids.push(h('div', { class: 'sp-dom-fila' }, [
-        h('p', null, [h('b', { text: s.n }), ' · maestría ' + lv + ' (' + fmt(xp) + ' px; para la ' + (lv + 1) + ': ' + abCost(lv + 1) + ') · ' + (quedan > 0 ? quedan + (quedan === 1 ? ' habilidad por elegir' : ' habilidades por elegir') : quedan < 0 ? 'hay ' + (-quedan) + ' de más' : 'habilidades elegidas')]),
-        h('div', { class: 'actions' }, checks)]));
-    });
-    body.replaceChildren(...kids);
+  const setK = (k, veces) => guarda(esp.filter(y => y !== k).concat(Array.from({ length: veces }, () => k)));
+  const boton = (e, n, rot) => {
+    const ok = cuenta(e.k) >= n, bloq = !puedo(id) || !String(s.n || '').trim() || (!ok && quedan <= 0) || (n === 2 && cuenta(e.k) < 1);
+    return botonMarca('maestria', rot, '', { puesto: ok, apagado: bloq, title: e.t, onChange: on => setK(e.k, on ? n : n - 1) });
   };
-  draw();
-  box.append(sumario, body);
-  return box;
+  const estado = !lv ? 'Sin dominar todavía.' + (xp ? ' (' + fmt(xp) + ' px; para la 1: ' + abCost(1) + ')' : '')
+    : 'Maestría ' + lv + ' (' + fmt(xp) + ' px; para la ' + (lv + 1) + ': ' + abCost(lv + 1) + ') · ' + (quedan > 0 ? quedan + (quedan === 1 ? ' habilidad por elegir' : ' habilidades por elegir') : quedan < 0 ? 'hay ' + (-quedan) + ' de más' : 'habilidades elegidas');
+  return h('div', { class: 'sp-desc sp-dom' }, [h('h4', { title: EXPLICA_MAESTRIA, text: 'Dominio del hechizo' }), h('p', { text: estado }),
+    lv || esp.length ? h('div', { class: 'mk-fila' }, ESPECIALES.flatMap(e => (e.dos ? [boton(e, 1, e.n), boton(e, 2, e.n + ' (2.ª vez)')] : [boton(e, 1, e.n)]))) : h('p', { class: 'fh', text: EXPLICA_MAESTRIA })]);
 }
-const espTxt = s => (Array.isArray(s.domEsp) && s.domEsp.length ? 'Dominado: ' + s.domEsp.map(k => { const e = ESPECIALES.find(y => y.k === k); return e ? e.n.replace(/^Lanzamiento /, '').toLowerCase() : k; }).join(', ') : '');
 const decs = v => Number.isInteger(v) ? String(v) : (Math.round(v * 10) / 10).toFixed(1).replace('.', ',').replace(/,0$/, '');
 /* the casting controls are shared by the Arts tabula and the Hechizos tab. The vis chosen belongs to one character:
    it starts empty on another one */
-function espDe(id) { if (ESP.pj !== id) { ESP.pj = id; ESP.vis = ''; ESP.visArt = ''; ESP.visT = ''; ESP.visF = ''; ESP.hz = ''; } }
-const visPedidos = () => Math.max(0, Math.round(numv(ESP.vis)));
+function espDe(id) { if (ESP.pj !== id) { ESP.pj = id; ESP.aura = null; ESP.visA = {}; ESP.hz = ''; } }
+const visPedidos = a => Math.max(0, Math.round(numv(ESP.visA[a])));   // the Arts tabula: pawns asked of each Art, several at once
 const vozGestosTxt = () => [ESP.voz ? 'voz ' + sgn(ESP.voz) : '', ESP.gestos ? 'gestos ' + sgn(ESP.gestos) : ''].filter(Boolean);
 function vozGestos(onChange) {
-  const sel = (label, list, k) => {
-    const s = h('select', { 'aria-label': label }, list.map(([n, t]) => h('option', { value: String(n), text: t, selected: n === ESP[k] ? true : null })));
-    s.addEventListener('change', () => { ESP[k] = Number(s.value); onChange(); });
-    return s;
-  };
-  return [sel('Voz', VOZ, 'voz'), sel('Gestos', GESTOS, 'gestos')];
+  const sel = (label, list, dib, k) => selDibujo(label, list, dib, ESP[k], v => { ESP[k] = v; onChange(); });
+  return [sel('Voz', VOZ, VOCES, 'voz'), sel('Gestos', GESTOS, GESTOS_D, 'gestos')];
 }
 /* vis when casting (ArM5 core, «Using Raw Vis»): of the Technique or the Form, +2 a pawn, and of each Art no more pawns
    than the magus's score in it (a Puissant bonus is for totals, not for this limit). Both Arts may be used at once, each
@@ -779,7 +795,7 @@ async function gastarVis(id, gasto, para) {
   const datos = stamp({ vis: nueva }, false);
   const msg = 'Gastados ' + lista.map(([a, n]) => n + (n === 1 ? ' peón' : ' peones') + ' de ' + a + ' (le quedan ' + (nueva[a] || 0) + ')').join(' y ') + (para ? ' en «' + para + '»' : '');
   const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(datos), msg);
-  if (ok) { ESP.vis = ''; ESP.visT = ''; ESP.visF = ''; localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos)); }
+  if (ok) { ESP.visA = {}; localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos)); }
   return ok;
 }
 function visReserva(id, pj) {
@@ -788,28 +804,38 @@ function visReserva(id, pj) {
     h('span', { text: arts.length ? arts.map(a => a + ' ' + r[a]).join(' · ') : 'sin peones' }),
     puedo(id) ? h('button', { type: 'button', class: 'lnk', onclick: () => openVisPj(id) }, 'Editar') : null]);
 }
-/* the Hechizos tab: voice and gestures for every spell, and the vis spent on one of them, of its Technique and of its
-   Form, each up to its limit. extra(i): what to add to the casting total of the spell i */
+/* «Propiedades de lanzamiento», the card of the Magia tab: the tabs Formulaico · Espontáneo, aura, voice and
+   gestures, what of the Virtues changes a total, the spell to cast, the vis spent and the roll. extra(i): what it adds to the casting
+   total of the spell i */
 /* Estímulo Vital (Life Boost, ArM5 p. 44): +5 to the casting total of a formulaic spell for each level of Fatigue spent, decided before rolling; more levels than the
    character has are spent too, at the risk of a wound. State by character (it survives the repaint that spending the Fatigue makes):
    { hz: the spell it is for, n: the levels asked, gastado: the levels already spent for this casting, on: whether it adds now, extra: the levels over what he had, dano: the damage result } */
 const EV = {};
 const evDe = id => EV[id] || (EV[id] = { hz: '', n: 1, gastado: 0, on: false, extra: 0, dano: null });
 const tieneEstimulo = pj => [].concat(pj.virtudes || []).some(x => x && typeof x === 'object' && [x.n, x.en].some(n => /^(estimulo-vital|life-boost)$/.test(tkey(n || ''))));
-function spellCasting(id, pj, c, hz, aura, cer, onChange) {
+function tarjetaLanzamiento(id, pj, c, onChange) {
   espDe(id);
-  const reserva = visOf(pj);
+  const MODES = ['Formulaico', 'Espontáneo'];
+  let mode = load('castgrid:pj-cg');
+  if (!MODES.includes(mode)) mode = 'Formulaico';
+  const hz = pj.hechizos || [];
+  const cer = () => ceremonialOn() && canCeremony(c);
+  const reserva = visOf(pj), visArts = Object.keys(reserva);
   const artsDe = x => (x ? [...new Set([artOf(x.tec), artOf(x.forma)].filter(Boolean))] : []);
   const elegido = () => (ESP.hz === '' ? null : hz[Number(ESP.hz)] || null);
   if (!elegido()) ESP.hz = '';
-  const pedido = k => Math.max(0, Math.round(numv(ESP[k])));
-  // what the chosen spell takes: the pawns of each Art (asked, and as many as count), a Ritual's own and the bonus
+  const au = auraSel(pj, c, ESP.aura, v => { ESP.aura = v; cambia(); });
+  const aura = au.mod;
+  // the pawns of each Art that count (asked, and no more than the limit), and those asked
+  const usa = a => Math.min(visPedidos(a), visMax(c, reserva, a));
+  const aGastar = () => visArts.filter(a => visPedidos(a) > 0);
+  // what the chosen spell takes: the pawns of its Arts, a Ritual's own and the bonus
   function cuenta() {
     const x = elegido();
-    const por = artsDe(x).map((a, n) => { const k = n ? 'visF' : 'visT', max = visMax(c, reserva, a), q = pedido(k); return { a: a, k: k, max: max, q: q, n: Math.min(q, max) }; });
+    const por = artsDe(x).map(a => ({ a: a, max: visMax(c, reserva, a), q: visPedidos(a), n: usa(a) }));
     const n = por.reduce((t, y) => t + y.n, 0), max = por.reduce((t, y) => t + y.max, 0);
     const need = x && isRitual(x) ? magnitude(x) : 0;
-    return { x: x, por: por, n: n, max: max, need: need, bonus: 2 * Math.max(0, n - need), pasado: por.filter(y => y.q > y.max) };
+    return { x: x, por: por, n: n, max: max, need: need, bonus: 2 * Math.max(0, n - need) };
   }
   const ev = evDe(id), conEv = tieneEstimulo(pj);
   // another spell: it starts again (a new casting)
@@ -820,61 +846,93 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
   const extra = i => sumandos(i).reduce((n, x) => n + x[1], 0);
   // the tooltip of a casting total: the Arts and the Characteristic always, the rest only when it adds or takes away
   const desglose = i => {
-    const p = hz[i] && spellParts(pj, c, hz[i], aura, cer, focoOn(pj));
+    const p = hz[i] && spellParts(pj, c, hz[i], aura(), cer(), focoOn(pj));
     if (!p || estadoFisico(pj).muerto) return '';
     const todos = p.concat(sumandos(i));
     return todos.filter((x, n) => n < 3 || x[1]).map(([l, v], n) => l + ' ' + (n < 2 ? v : sgn(v))).join('\n') + '\n= ' + todos.reduce((t, x) => t + x[1], 0);
   };
-  const hzSel = h('select', { 'aria-label': 'Hechizo en el que se gasta la vis' }, [h('option', { value: '', text: 'Elige el hechizo' })]
-    .concat(hz.map((x, i) => h('option', { value: String(i), text: x.n || 'Sin nombre', selected: String(i) === ESP.hz ? true : null }))));
-  const campos = h('span', { class: 'sp-cast-vis' });
   const res = h('p', { class: 'sh-aside sp-cast-res', 'aria-live': 'polite' });
-  const gasta = puedo(id) ? h('button', { type: 'button', class: 'btn ghost', id: 'vis-gasta-hz' }) : null;
-  // one field for each Art of the chosen spell, with its limit
-  function fill() {
-    campos.replaceChildren(...cuenta().por.map(y => {
-      const ip = h('input', { type: 'number', min: '0', max: String(y.max), step: '1', inputmode: 'numeric', value: ESP[y.k], placeholder: '0', class: 'aura-in', 'data-art': y.a, disabled: y.max ? null : true });
-      ip.addEventListener('input', () => { ESP[y.k] = ip.value; cambia(); });
-      return h('label', { class: 'sh-aura' }, ['Peones de ' + y.a + ' ', ip, h('small', { class: 'fh', text: 'máx. ' + y.max + ' (' + visPor(c, reserva, y.a) + ')' })]);
-    }));
-  }
-  const lanza = estandarte({ k: 'lanzar', t: 'Lanzar el hechizo' });
+  // one field for each Art in the reserve: a combination of them can be spent at once
+  const visIns = visArts.map(a => {
+    const max = visMax(c, reserva, a);
+    const ip = h('input', { type: 'number', min: '0', max: String(max), step: '1', inputmode: 'numeric', value: ESP.visA[a] || '', placeholder: '0', class: 'aura-in', 'data-art': a, disabled: max ? null : true, 'aria-label': 'Peones de ' + a });
+    ip.addEventListener('input', () => { ESP.visA[a] = ip.value; cambia(); });
+    return h('label', { class: 'sh-aura', title: 'Como mucho ' + max + ' (' + visPor(c, reserva, a) + ')' }, [a + ' ', ip, h('small', { class: 'fh', text: 'máx. ' + max })]);
+  });
+  const gasta = puedo(id) && id && visArts.length ? h('button', { type: 'button', class: 'btn ghost', id: 'vis-gasta' }) : null;
+  const porQue = h('small', { class: 'fh vis-porque', 'aria-live': 'polite' });
+  if (gasta) gasta.addEventListener('click', async () => {
+    gasta.disabled = true;
+    const v = cuenta();
+    if (!(await gastarVis(id, Object.fromEntries(aGastar().map(a => [a, visPedidos(a)])), mode === 'Formulaico' && v.x ? v.x.n : ''))) gasta.disabled = false;
+  });
+  // the chosen spell, at the top of the formulaic tab: its name, its total and how to let it go
+  const elNombre = h('b', { class: 'lz-el-n' }), elDatos = h('span', { class: 'lz-el-d' }), elTotal = h('span', { class: 'lz-el-t' });
+  const quitar = h('button', { type: 'button', class: 'btn ghost lz-el-q', onclick: () => elegir(Number(ESP.hz)) }, '✕ Quitar');
+  const banner = h('div', { class: 'lz-el' }, [h('div', { class: 'lz-el-c' }, [h('span', { class: 'lz-k', text: 'Hechizo elegido' }), elNombre, elDatos]), elTotal, quitar, res]);
+  const sinVis = h('span', { class: 'fh' });
   function draw() {
-    const v = cuenta(), x = v.x, parts = vozGestosTxt();
+    const esp = mode === 'Espontáneo';
+    // with a spell chosen, only the vis of its Technique and its Form
+    const suyas = !esp && elegido() ? artsDe(elegido()) : null;
+    visArts.forEach((a, i) => {
+      const fuera = !!suyas && !suyas.includes(a);
+      visIns[i].hidden = fuera;
+      if (fuera && ESP.visA[a]) { ESP.visA[a] = ''; visIns[i].querySelector('input').value = ''; }
+    });
+    sinVis.textContent = !visArts.length ? (visBox ? '' : 'Sin vis en su reserva.') : suyas && !suyas.some(a => visArts.includes(a)) ? 'No tiene vis de ' + suyas.join(' ni de ') + '.' : '';
+    sinVis.hidden = !sinVis.textContent;
+    const v = cuenta(), x = esp ? null : v.x, parts = vozGestosTxt();
+    elTotal.textContent = '';
     const gastados = v.por.filter(y => y.n).map(y => y.n + ' de ' + y.a).join(' y ');
     let txt = '';
     if (x) {
-      const nombre = '«' + (x.n || 'Sin nombre') + '»', tot = spellTotal(pj, c, x, aura, cer, focoOn(pj)), lv = Number(x.nivel);
+      const nombre = '«' + (x.n || 'Sin nombre') + '»', tot = spellTotal(pj, c, x, aura(), cer(), focoOn(pj)), lv = Number(x.nivel);
       if (v.bonus) parts.push('vis +' + v.bonus + ' (' + gastados + ')');
       if (evPlus(Number(ESP.hz))) parts.push('Estímulo vital +5×' + ev.gastado + ' (+' + 5 * ev.gastado + ')');
       if (tot != null && estadoFisico(pj).muerto) txt = nombre + ': lanzamiento —. Está muerto.';
       else if (tot != null) {
         const t = tot + extra(Number(ESP.hz));
+        elTotal.textContent = t;
         txt = nombre + ': lanzamiento ' + t + (x.nivel !== '' && x.nivel != null && isFinite(lv) ? ' contra nivel ' + lv + ' (margen ' + sgn(t - lv) + ')' : '') + (parts.length ? ', con ' + parts.join(' + ') : '') + '.';
       } else txt = nombre + ' no tiene Técnica y Forma: edítalo para calcularlo.';
       if (v.need) txt += ' Es un ritual: necesita ' + v.need + (v.need === 1 ? ' peón' : ' peones') + ' para lanzarlo, que no suman'
         + (v.max < v.need ? '; ahora no puede reunirlos (su máximo es ' + v.max + ').' : v.n < v.need ? '; le faltan ' + (v.need - v.n) + ' por poner.' : '.');
-      v.pasado.forEach(y => { txt += ' De ' + y.a + ' como mucho ' + y.max + ' (' + visPor(c, reserva, y.a) + ').'; });
-    } else txt = parts.length ? 'Sumado a todos los hechizos: ' + parts.join(' + ') + '.' : 'Para gastar vis, elige el hechizo: solo vale la de su Técnica y su Forma, y de cada una no más peones que su puntuación en ese Arte.';
+    } else txt = !hz.length ? '' : 'Pulsa un hechizo de la lista de abajo para lanzarlo.' + (parts.length ? ' Sumado a todos: ' + parts.join(' + ') + '.' : '');
+    banner.classList.toggle('on', !!x);
+    if (x) { pintaLanzar(lanza, artOf(x.tec), artOf(x.forma)); lanza.pon(isRitual(x) ? 'Lanzar el ritual' : 'Lanzar el hechizo', x.n || 'Sin nombre'); }
+    elNombre.textContent = x ? x.n || 'Sin nombre' : !hz.length ? 'Sin hechizos todavía' : 'Ningún hechizo elegido';
+    elDatos.textContent = x ? [x.tec, x.forma, x.nivel !== '' && x.nivel != null ? 'nivel ' + x.nivel : ''].filter(Boolean).join(' · ') : '';
+    elDatos.hidden = !x; elTotal.hidden = !x || elTotal.textContent === ''; quitar.hidden = !x;
     res.textContent = txt;
     res.title = x ? desglose(Number(ESP.hz)) : '';
-    if (x) pintaLanzar(lanza, artOf(x.tec), artOf(x.forma));
-    lanza.pon(x && isRitual(x) ? 'Lanzar el ritual' : 'Lanzar el hechizo', x ? x.n || 'Sin nombre' : 'Ningún hechizo elegido');
+    // why the vis cannot be spent: over the limit of an Art, or Arts that the spell does not use
+    const L = aGastar(), de = X => L.filter(a => X.includes(a));
+    const pasa = L.filter(a => visPedidos(a) > visMax(c, reserva, a)).map(a => 'De ' + a + ' como mucho ' + visMax(c, reserva, a) + ' (' + visPor(c, reserva, a) + ').');
+    if (!x) [['Técnicas', de(ARTS_T)], ['Formas', de(ARTS_F)]].forEach(([n, X]) => { if (X.length > 1) pasa.push('Un hechizo solo aprovecha la vis de su Técnica y la de su Forma: deja una sola de las ' + n + '.'); });
+    if (x && v.need && L.length && v.n < v.need) pasa.push('El ritual necesita ' + v.need + ' peones.');
+    porQue.textContent = pasa.join(' ');
     if (gasta) {
-      gasta.textContent = v.n ? 'Gastar ' + v.por.filter(y => y.n).map(y => y.n + ' de ' + y.a).join(' y ') : 'Gastar los peones';
-      gasta.disabled = !(v.n && !v.pasado.length && v.n >= v.need);
+      gasta.textContent = L.length ? 'Gastar ' + L.map(a => visPedidos(a) + ' de ' + a).join(' y ') : 'Gastar los peones';
+      gasta.disabled = !L.length || !!pasa.length;
     }
+    seg.querySelectorAll('button').forEach(b => { b.setAttribute('aria-selected', String(b.dataset.m === mode)); b.tabIndex = b.dataset.m === mode ? 0 : -1; });
+    fatSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.f === '1') === ESP.fat ? 'true' : 'false'));
+    tirIn.disabled = !ESP.fat;
+    if (spend) spend.hidden = !ESP.fat || !!heridaEspontanea(pj, true);
+    espFila.hidden = !esp;
+    banner.hidden = esp; lanzarFila.hidden = esp || !x; lanzadoBox.hidden = esp;
+    if (evFila) evFila.hidden = esp || (!x && !ev.gastado && !ev.extra);
   }
   const cambia = () => { draw(); onChange(); };
-  hzSel.addEventListener('change', () => { ESP.hz = hzSel.value; ESP.visT = ''; ESP.visF = ''; fill(); cambia(); });
-  if (gasta) gasta.addEventListener('click', async () => {
-    const v = cuenta();
-    if (!v.x) return;
-    gasta.disabled = true;
-    if (!(await gastarVis(id, Object.fromEntries(v.por.map(y => [y.a, y.n])), v.x.n))) gasta.disabled = false;
-  });
-  fill();
-  draw();
+  // chooses the spell i to cast, or lets it go if it was the chosen one
+  function elegir(i) {
+    ESP.hz = ESP.hz === String(i) ? '' : String(i);
+    if (ESP.hz !== '') { mode = 'Formulaico'; store('castgrid:pj-cg', mode); }
+    lanzado.replaceChildren(); reqSel.value = '';
+    cambia();
+    if (ev.pinta) ev.pinta();
+  }
   // «Estímulo vital»: a switch with the levels of Fatigue to spend (only for who has the Virtue)
   let evBox = null;
   if (conEv) {
@@ -930,7 +988,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
       if (puedo(id) && id) saveHurt(id, { fatiga: Math.min(5, e.fl + n) });   // (the sheet is painted again; the state is kept above)
       cambia(); pintaEv();
     });
-    evBox = h('div', { class: 'sh-esp fx sp-ev' }, [btn, h('label', { class: 'sh-aura' }, ['Niveles de Fatiga ', niv]), nuevo, nota, danoBox]);
+    evBox = h('div', { class: 'sp-ev' }, [btn, h('label', { class: 'sh-aura' }, ['Niveles de Fatiga ', niv]), nuevo, nota, danoBox]);
     pintaEv();
     ev.pinta = pintaEv;
   }
@@ -939,16 +997,19 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
   const talSel = sint.length ? sel([['', 'Sin sintonización del talismán']].concat(sint.map((t, i) => [String(i), '+' + t.b + ' ' + t.para + ' (' + t.obj + ')'])), '', () => {}, { 'aria-label': 'Sintonización del talismán' }) : null;
   const reqSel = sel([['', 'Sin requisito de lanzamiento']].concat(ARTS.filter(a => true)), '', () => {}, { 'aria-label': 'Requisito de lanzamiento (Arte)' });
   const dadoDano = () => { const r = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % 10; }; let m = 1, v = r(); const tir = [v]; while (v === 1) { m *= 2; v = r(); tir.push(v); } if (v === 0) v = 10; return { v: v * m, tir: tir, m: m }; };
-  const regioX = h('input', { type: 'checkbox', 'aria-label': 'En una regio extraña' }), visInf = h('input', { type: 'checkbox', 'aria-label': 'Con vis Infernal' });
-  const calma = h('input', { type: 'checkbox', 'aria-label': 'Con calma, sin presión' }), lanzado = h('div');
+  const mkCalma = botonMarca('calma', 'Con calma', 'Sin presión: dado simple, sin pifia');
+  const mkRegio = botonMarca('regio', 'Regio extraña', '×2 dados de pifia', { title: 'Sin embargo, cualquier poder utilizado en una regio extraña hace que tires el doble de dados de pifia que tirarías normalmente.' });
+  const mkInf = botonMarca('infernal', 'Vis Infernal', '×2 dados de pifia', { title: 'Como poco, utilizar vis Infernal duplica el número de dados de pifia cuando se lanzan hechizos, y obliga a tirar en la tabla de Resultados Extraordinarios cuando se utiliza en objetos encantados.' });
+  const calma = mkCalma.caja, regioX = mkRegio.caja, visInf = mkInf.caja;
+  const lanza = estandarte({ k: 'lanzar', t: 'Lanzar el hechizo' }), lanzado = h('div');
   lanza.addEventListener('click', () => {
     const x = elegido();
     if (!x) { lanzado.replaceChildren(h('p', { class: 'note', text: 'Elige primero el hechizo.' })); return; }
     const xr = reqSel.value ? Object.assign({}, x, { req: (Array.isArray(x.req) ? x.req : []).concat([reqSel.value]) }) : x;
-    const tot = spellTotal(pj, c, xr, aura, cer, focoOn(pj));
+    const tot = spellTotal(pj, c, xr, aura(), cer(), focoOn(pj));
     if (tot == null) { lanzado.replaceChildren(h('p', { class: 'note', text: 'El hechizo no tiene Técnica y Forma.' })); return; }
     if (estadoFisico(pj).muerto) { lanzado.replaceChildren(h('p', { class: 'note', text: 'Está muerto: no puede lanzar.' })); return; }
-    lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n, regioExtrana: regioX.checked, visInfernal: visInf.checked }));
+    lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n, regioExtrana: regioX.checked, visInfernal: visInf.checked, aura: ESP.aura }));
     if (conEv && evPlus(Number(ESP.hz))) lanzado.appendChild(h('p', { class: 'fh' }, 'Con Estímulo vital +5×' + ev.gastado + ' (+' + 5 * ev.gastado + ') ya sumado al lanzamiento; los ' + ev.gastado + (ev.gastado === 1 ? ' nivel' : ' niveles') + ' de Fatiga están gastados. El Estímulo vital queda listo para el siguiente lanzamiento.'));
     if (conEv && ev.gastado) { const antes = ev.extra; Object.assign(ev, { gastado: 0, on: false, extra: 0, dano: ev.dano && !ev.dano.hecho && ev.dano.k ? ev.dano : null }); if (!ev.dano && antes) ev.dano = null; cambia(); if (ev.pinta) ev.pinta(); }
     // what it does stays on whoever it is cast on (efectosmagicos.js)
@@ -960,15 +1021,62 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
       lanzado.append(tira, sal);
     }
   });
-  const node = h('div', { class: 'sp-cast' }, [h('div', { class: 'sh-esp sh-cast fx' }, [...vozGestos(cambia), hzSel, campos, gasta]), res,
-    evBox,
-    h('div', { class: 'sh-esp fx' }, [reqSel, lanza, h('label', { class: 'chk' }, [calma, h('span', { text: 'Con calma (sin presión: dado simple, sin pifia)' })]), h('label', { class: 'chk', title: 'Sin embargo, cualquier poder utilizado en una regio extraña hace que tires el doble de dados de pifia que tirarías normalmente.' }, [regioX, h('span', { text: 'En una regio extraña (×2 dados de pifia)' })]), h('label', { class: 'chk', title: 'Como poco, utilizar vis Infernal duplica el número de dados de pifia cuando se lanzan hechizos, y obliga a tirar en la tabla de Resultados Extraordinarios cuando se utiliza en objetos encantados.' }, [visInf, h('span', { text: 'Con vis Infernal (×2 dados de pifia)' })]), talSel]), lanzado, visReserva(id, pj)]);
-  return { node: node, extra: extra, desglose: desglose };
+  // the tabs go first, so they stay put whatever each one shows
+  const seg = h('div', { class: 'lz-tabs', role: 'tablist', 'aria-label': 'Tipo de lanzamiento' });
+  const pon = m => { mode = m; store('castgrid:pj-cg', m); cambia(); };
+  MODES.forEach(m => seg.appendChild(h('button', { type: 'button', class: 'lz-tab', role: 'tab', 'data-m': m, onclick: () => pon(m) }, m)));
+  seg.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    pon(MODES[1 - MODES.indexOf(mode)]);
+    seg.querySelector('[data-m="' + mode + '"]').focus();
+  });
+  // spontaneous spells: effort and the die (the ceremony is with the Virtues, as for the formulaic ones)
+  const fatSeg = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Esfuerzo' });
+  [['Con fatiga', true], ['Sin fatiga', false]].forEach(([t, v]) => fatSeg.appendChild(h('button', { type: 'button', class: 'seg', 'data-f': v ? '1' : '0', onclick: () => { ESP.fat = v; cambia(); } }, t)));
+  const tirIn = h('input', { type: 'number', id: 'esp-tirada', step: '1', inputmode: 'numeric', value: ESP.tirada, class: 'aura-in' });
+  tirIn.addEventListener('input', () => { ESP.tirada = tirIn.value; cambia(); });
+  const est = estadoFisico(pj), nextF = Math.min(est.tr.length - 1, est.fl + 1);
+  const spend = puedo(id) && id && est.fl < est.tr.length - 1 ? h('button', { type: 'button', class: 'btn ghost', id: 'esp-gasta',
+    onclick: () => { saveHurt(id, { fatiga: nextF }); toast('Fatiga marcada: ' + est.tr[nextF].n.toLowerCase() + '.'); } }, 'Marcar el nivel de fatiga') : null;
+  const fila = (k, kids, cls) => h('div', { class: 'lz-row' + (cls ? ' ' + cls : '') }, [h('span', { class: 'lz-k', text: k }), h('div', { class: 'lz-v' }, kids)]);
+  const virtudes = [ceremonyToggle(c, cambia), focoToggle(pj, cambia), impioToggle(pj, cambia)].filter(Boolean);
+  const visBox = id ? visReserva(id, pj) : null;
+  const espFila = fila('Espontáneo', [fatSeg, h('label', { class: 'sh-aura', for: 'esp-tirada' }, ['Tirada ', tirIn]), spend]);
+  const evFila = evBox ? fila('Estímulo vital', [evBox]) : null;
+  const lanzarFila = fila('Lanzar', [h('div', { class: 'mk-fila' }, [mkCalma, mkRegio, mkInf]), reqSel, talSel, lanza]);
+  const lanzadoBox = h('div', { class: 'lz-res' }, [lanzado]);
+  const node = h('section', { class: 'sh-sec s-lanz sp-cast', 'aria-labelledby': 'sh-lanz' }, [shHead('sh-lanz', 'Propiedades de lanzamiento'), h('div', { class: 'lz-card fx' }, [
+    seg,
+    banner,
+    fila('Aura', [au.el]),
+    fila('Voz y gestos', vozGestos(cambia)),
+    virtudes.length ? fila('Virtudes', [h('div', { class: 'mk-fila' }, virtudes)]) : null,
+    espFila,
+    fila('Vis', [...visIns, sinVis, gasta, porQue, visBox], 'sh-cast'),
+    evFila, lanzarFila, lanzadoBox])]);
+  draw();
+  return { node: node, extra: extra, desglose: desglose, redibuja: draw, modo: () => mode, au: au, cer: cer, elegido: () => (ESP.hz === '' ? -1 : Number(ESP.hz)), elegir: elegir, banner: banner };
 }
-function sheetArts(pj, c, id) {
-  const MODES = ['Lanzamiento', 'Espontáneo', 'Laboratorio'];
-  let mode = load('castgrid:pj-cg');
-  if (!MODES.includes(mode)) mode = 'Lanzamiento';
+// the description of a spell, under its data in the opened row
+function detalleHechizo(x) {
+  const d = descripcionDe(x), parrafos = t => String(t || '').split(/\n+/).filter(p => p.trim()).map(p => h('p', { text: p.trim() }));
+  return h('div', { class: 'sp-desc' }, [h('h4', { text: 'Descripción' }),
+    ...(d.txt ? parrafos(d.txt) : [h('p', { class: 'fh', text: 'Este hechizo no está en el catálogo y su texto no trae descripción.' })]),
+    d.base ? h('p', { class: 'fh', text: d.base }) : null]);
+}
+// the rows of a list of spells choose the one of the casting card (R.table, pick)
+function eligeDe(cast, caja) {
+  return { esta: i => cast.elegido() === i, pulsa: i => {
+    cast.elegir(i);
+    const b = caja.querySelector('[data-pick="' + i + '"]');
+    if (b) b.focus({ preventScroll: true });
+    if (cast.elegido() === i) cast.banner.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  } };
+}
+/* the Arts tabula. In the Magia tab (cast: its casting card), the casting totals, over that card; soloLab: the Lab Totals, in the Laboratorio tab */
+function sheetArts(pj, c, id, soloLab, card) {
+  let mode = 'Laboratorio';   // (with a casting card, its tab)
   // Magia Sagrada: its Ability instead of Teoría Mágica, and the covenant's aura as Divine magic takes it
   const mfx = magiaFx(pj), teo0 = mfx.teoria;
   const habLvN = n => { const x = c.hab.find(y => tkey(y.n) === tkey(n)); return (x ? abLvl(x.xp) : 0) + manaHab(c, n); };
@@ -977,60 +1085,20 @@ function sheetArts(pj, c, id) {
   const teoOf = () => ESP.oscuro && mfx.ctonica ? 'Magia ctónica' : teo0;
   const labA = magiaAura(pj, c, { tipo: 'magica', nivel: sagaAura() }), labAura = labA.mod;
   const car = pjCar(pj); // in another shape, its Characteristics
+  espDe(id);
   const int = numv(car['Inteligencia']);
   const carT = t => numv(car[castCar(t)]); // Vitalidad, or with the homebrew rule the Technique's Characteristic
-  const carNote = () => castCar('Creo') === 'Vitalidad' ? 'Vitalidad (' + sgn(numv(car['Vitalidad'])) + ')' : castCarTxt();
   const lv = a => artLvl(c.arts[a]) + manaArt(c, a);
   const est = estadoFisico(pj), mal = est.total, efC = efectosDe(pj);
   const ac = academic(c), canCer = ac.xp > 0;
   const sec = h('section', { class: 'sh-sec s-artes', 'aria-labelledby': 'sh-artes' });
-  const seg = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Totales que se muestran' });
-  const auraIn = h('input', { type: 'number', id: 'aura-in', value: String(castAura(pj, c)), step: '1', inputmode: 'numeric', class: 'aura-in' });
-  const auraBox = h('label', { class: 'sh-aura', for: 'aura-in' }, ['Aura ', auraIn]);
-  // the matrix can be folded away; it stays as it was left, on this device (base.js, store)
-  const verMx = h('button', { type: 'button', class: 'btn ghost mx-ver', 'aria-controls': 'mx-frame' });
-  sec.appendChild(h('div', { class: 'sh-arts-h' }, [shHead('sh-artes', 'Artes'), h('div', { class: 'sh-arts-tools fx' }, [seg, auraBox, verMx])]));
-  // under the buttons, for spontaneous spells: effort, the die and the ceremony
-  const fatSeg = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Esfuerzo' });
-  [['Con fatiga', true], ['Sin fatiga', false]].forEach(([t, v]) => fatSeg.appendChild(h('button', { type: 'button', class: 'seg', 'data-f': v ? '1' : '0', onclick: () => { ESP.fat = v; draw(); } }, t)));
-  const tirIn = h('input', { type: 'number', id: 'esp-tirada', step: '1', inputmode: 'numeric', value: ESP.tirada, class: 'aura-in' });
-  const tirBox = h('label', { class: 'sh-aura', for: 'esp-tirada' }, ['Tirada ', tirIn]);
-  const cerIn = h('input', { type: 'checkbox', id: 'esp-cer', checked: ESP.cer && canCer ? true : null, disabled: canCer ? null : true });
-  const cerBox = h('label', { class: 'chk cer', for: 'esp-cer' }, [cerIn, h('span', { text: 'Ceremonial' }),
-    h('small', { class: 'fh', text: canCer ? sgn(ac.sum) + ' (Artes Liberales ' + ac.al + ', Filosofía ' + ac.fi + ') · 15 min por magnitud' : 'Sin Artes Liberales ni Filosofía' })]);
-  const nextF = Math.min(est.tr.length - 1, est.fl + 1);
-  const spend = puedo(id) && id && est.fl < est.tr.length - 1 ? h('button', { type: 'button', class: 'btn ghost', id: 'esp-gasta',
-    onclick: () => { saveHurt(id, { fatiga: nextF }); toast('Fatiga marcada: ' + est.tr[nextF].n.toLowerCase() + '.'); } }, 'Marcar el nivel de fatiga') : null;
-  const espBox = h('div', { class: 'sh-esp fx' }, [fatSeg, tirBox, cerBox, spend]);
-  sec.appendChild(espBox);
-  // casting (formulaic or spontaneous): voice, gestures and the vis spent, from the magus's own stock
+  sec.appendChild(h('div', { class: 'sh-arts-h' }, [shHead('sh-artes', soloLab ? 'Totales de laboratorio' : 'Artes')]));
   espDe(id);
   const reserva = visOf(pj);
-  const visArts = Object.keys(reserva);
-  if (!visArts.includes(ESP.visArt)) ESP.visArt = visArts[0] || '';
-  const visIn = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', value: ESP.vis, placeholder: '0', class: 'aura-in', 'aria-label': 'Peones de vis' });
-  const visSel = h('select', { 'aria-label': 'Arte de la vis', disabled: visArts.length ? null : true },
-    visArts.length ? visArts.map(a => h('option', { value: a, text: a + ' (' + reserva[a] + ')', selected: a === ESP.visArt ? true : null })) : [h('option', { value: '', text: 'Sin vis en su reserva' })]);
-  const gasta = puedo(id) && id ? h('button', { type: 'button', class: 'btn ghost', id: 'vis-gasta' }) : null;
-  const castBox = h('div', { class: 'sh-esp sh-cast fx' }, [...vozGestos(() => draw()), h('label', { class: 'sh-aura' }, ['Peones de vis ', visIn]), visSel, gasta]);
-  sec.appendChild(castBox);
-  visIn.addEventListener('input', () => { ESP.vis = visIn.value; draw(); });
-  visSel.addEventListener('change', () => { ESP.visArt = visSel.value; draw(); });
-  if (gasta) gasta.addEventListener('click', async () => {
-    gasta.disabled = true;
-    if (!(await gastarVis(id, { [ESP.visArt]: visPedidos() }))) gasta.disabled = false;
-  });
-  // the magus's own vis, under the totals
-  const visBox = id ? visReserva(id, pj) : null;
   // Magia Ctónica: the sinful act (every mode) and, in the lab, a dark effect
   const impBox = impioToggle(pj, () => draw());
-  const oscIn = h('input', { type: 'checkbox', id: 'lab-oscuro', checked: ESP.oscuro ? true : null });
-  oscIn.addEventListener('change', () => { ESP.oscuro = oscIn.checked; draw(); });
-  const oscBox = mfx.ctonica ? h('label', { class: 'chk cer', for: 'lab-oscuro' }, [oscIn, h('span', { text: 'Efecto oscuro' }), h('small', { class: 'fh', text: 'Magia ctónica (' + habLvN('Magia ctónica') + ') en lugar de ' + teo0 + ' (' + habLvN(teo0) + ')' })]) : null;
+  const oscBox = mfx.ctonica ? botonMarca('oscuro', 'Efecto oscuro', 'Magia ctónica (' + habLvN('Magia ctónica') + ') en lugar de ' + teo0 + ' (' + habLvN(teo0) + ')', { id: 'lab-oscuro', puesto: ESP.oscuro, onChange: on => { ESP.oscuro = on; draw(); } }) : null;
   const focoBox = focoToggle(pj, () => draw());
-  if (focoBox || impBox || oscBox) sec.appendChild(h('div', { class: 'sh-esp fx' }, [focoBox, impBox, oscBox]));
-  tirIn.addEventListener('input', () => { ESP.tirada = tirIn.value; draw(); });
-  cerIn.addEventListener('change', () => { ESP.cer = cerIn.checked; draw(); });
   const head = a => {
     const L = artLvl(c.arts[a]), b = manaArt(c, a), px = Math.round(c.arts[a] * 100) / 100, nxt = (L + 1) * (L + 2) / 2;
     const flags = [b ? 'Maña +' + b : '', c.fx.af.art.has(a) ? 'Afinidad' : ''].filter(Boolean);
@@ -1049,34 +1117,21 @@ function sheetArts(pj, c, id) {
   const tb = h('tbody');
   table.appendChild(tb);
   const frame = h('div', { class: 'mx-frame', id: 'mx-frame' }, table);
+  // (in the Laboratorio tab, what of the Virtues changes a Lab Total goes over its table)
+  if (soloLab && (focoBox || impBox || oscBox)) sec.appendChild(h('div', { class: 'sh-esp fx mk-fila' }, [focoBox, impBox, oscBox]));
   sec.appendChild(frame);
   // vista móvil: en lugar de la cuadrícula, una tarjeta por Arte (css: solo se ve en pantallas estrechas con la vista móvil)
   const cards = h('div', { class: 'mx-cards' });
   sec.appendChild(cards);
   const note = h('p', { class: 'sh-aside mx-note' });
   sec.appendChild(note);
-  const ponMx = abierta => {
-    frame.hidden = !abierta; note.hidden = !abierta;
-    verMx.setAttribute('aria-expanded', String(abierta));
-    verMx.textContent = abierta ? 'Ocultar la matriz' : 'Mostrar la matriz';
-  };
-  verMx.addEventListener('click', () => { const abrir = frame.hidden; store('ficha:matriz', abrir ? null : '0'); ponMx(abrir); });
-  ponMx(load('ficha:matriz') !== '0');
-  // the same, without the mouse: a Technique and a Form, and the guide up to what the table says
-  const gT = h('select', { 'aria-label': 'Técnica' }, ARTS_T.map(a => h('option', { value: a, text: a }))), gF = h('select', { 'aria-label': 'Forma' }, ARTS_F.map(a => h('option', { value: a, text: a })));
-  const gB = h('button', { type: 'button', class: 'btn ghost', onclick: () => { const t = gT.value, f = gF.value; const v = cellVal(t, f); guiaDeCasilla(t, f, v, mode === 'Espontáneo', pj, c, id); } }, 'Qué efectos llegan');
-  // the spell generator, with this Technique and Form and what the magus reaches (formulaic and spontaneous)
-  const gD = conIcono(h('button', { type: 'button', class: 'btn ghost', onclick: () => abreGenerador(id, pj, c, { tec: gT.value, forma: gF.value }) }, 'Diseñar un hechizo'), 'pluma');
-  const gBox = h('div', { class: 'sh-esp fx' }, [h('span', { class: 'fl', text: 'Guía' }), gT, gF, gB, gD]);
-  sec.appendChild(gBox);
-  let cellVal = () => 0;
-  if (visBox) sec.appendChild(visBox);
   function draw() {
+    if (card) mode = card.modo();
     const lab = mode === 'Laboratorio', esp = mode === 'Espontáneo';
-    const aura = numv(auraIn.value);
+    const aura = card ? card.au.mod() : 0;
     // wounded: the spontaneous totals that cannot be cast go as «—» (as all of them when dead)
     const herido = esp && !est.muerto ? heridaEspontanea(pj, ESP.fat) : '', sinTot = est.muerto ? 'Muerto' : herido;
-    const cer = esp && ESP.cer && canCer ? ac.sum : 0;
+    const cer = card && card.cer() ? ac.sum : 0;
     const roll = esp && ESP.fat ? numv(ESP.tirada) : 0;
     const mt = mtOf(), teo = teoOf();
     const imp = impBox && impioOn();
@@ -1088,14 +1143,13 @@ function sheetArts(pj, c, id) {
     const labB = (t, f) => lab ? labBonos(labDe(id), t, f).reduce((s, x) => s + x[1], 0) : 0;
     // voice, gestures and vis: on casting totals only, after dividing a spontaneous one. The vis counts only where its Art
     // is the Technique or the Form, and no more than the magus has of it
-    const peones = lab || !ESP.visArt ? 0 : Math.min(visPedidos(), visMax(c, reserva, ESP.visArt));
-    const conVis = (t, f) => peones > 0 && (t === ESP.visArt || f === ESP.visArt);
-    const post = (t, f) => lab ? 0 : ESP.voz + ESP.gestos + (conVis(t, f) ? 2 * peones : 0);
-    const postTxt = (t, f) => lab ? '' : vozGestosTxt().concat(conVis(t, f) ? ['vis +' + 2 * peones] : []).join(' + ');
-    const val = (t, f) => { const sc = lv(t) + lv(f) + low(t, f) + lowF(t, f) + extra + labB(t, f) + (lab ? 0 : carT(t)); return (esp ? (ESP.fat ? (sc + roll) / 2 : sc / 5) : sc) + post(t, f); };
-    cellVal = val;
-    gBox.hidden = lab;
-    gB.disabled = !!herido; gB.title = herido;
+    // the pawns that count of each Art: in a cell, those of its Technique and those of its Form
+    const usa = a => Math.min(visPedidos(a), visMax(c, reserva, a));
+    const puestos = lab ? [] : ARTS.filter(a => usa(a) > 0);
+    const peones = (t, f) => lab ? 0 : usa(t) + usa(f);
+    const post = (t, f) => lab ? 0 : ESP.voz + ESP.gestos + 2 * peones(t, f);
+    const postTxt = (t, f) => lab ? '' : vozGestosTxt().concat(peones(t, f) ? ['vis +' + 2 * peones(t, f)] : []).join(' + ');
+    const val = (t, f) => lab ? lv(t) + lv(f) + low(t, f) + lowF(t, f) + extra + labB(t, f) : totalCasilla(pj, c, t, f, aura, cer, esp);
     const vals = ARTS_F.map(f => ARTS_T.map(t => val(t, f)));
     const all = [].concat(...vals), max = Math.max(...all), min = Math.min(...all);
     const tip = (t, f, v) => { const expr = parts(t, f), pt = postTxt(t, f); return sinTot ? sinTot : (esp ? '(' + expr + ') ÷ ' + (ESP.fat ? 2 : 5) : expr) + (pt ? ' + ' + pt : '') + ' = ' + decs(v); };
@@ -1125,38 +1179,14 @@ function sheetArts(pj, c, id) {
       return td;
     })))));
     table.setAttribute('aria-label', (lab ? 'Totales de laboratorio' : esp ? 'Totales de lanzamiento espontáneo' : 'Totales de lanzamiento') + ' por Técnica y Forma');
-    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === mode ? 'true' : 'false'));
-    fatSeg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', (x.dataset.f === '1') === ESP.fat ? 'true' : 'false'));
-    auraBox.hidden = lab;
-    espBox.hidden = !esp;
-    if (oscBox) oscBox.hidden = !lab;
-    tirIn.disabled = !ESP.fat;
-    if (spend) spend.hidden = !ESP.fat || !!heridaEspontanea(pj, true);
-    const malTxt = (mal ? ' + malus por heridas y fatiga (' + sgn(mal) + ')' : '') + (efC.lanz ? ' + Defecto de la voz (' + sgn(efC.lanz) + ')' : '');
-    const auraTxt = String(aura) === String(castAura(pj, c)) ? castAuraTxt(pj, c) : sgn(aura);
-    note.textContent = lab
-      ? 'Laboratorio: Técnica + Forma + Inteligencia (' + sgn(int) + ') + ' + teo + ' (' + mt + ') + aura de la alianza (' + (labA.reino !== 'magica' || labA.lore ? magiaAuraTxt(labA) : sagaAura()) + ')'
+    // in the Ficha, nothing is written under the table: only why the spontaneous totals cannot be cast
+    note.textContent = !lab ? (herido ? herido + (ESP.fat && !heridaEspontanea(pj, false) ? ' Sin fatiga sí puede.' : '') : '')
+      : 'Laboratorio: Técnica + Forma + Inteligencia (' + sgn(int) + ') + ' + teo + ' (' + mt + ') + aura de la alianza (' + (labA.reino !== 'magica' || labA.lore ? magiaAuraTxt(labA) : sagaAura()) + ')'
         + (labDe(id) ? ' + su laboratorio (Calidad General y las Especializaciones de la Técnica y la Forma; las de actividades, en cada estación)' : '') + '. Incluye las Mañas; sin dado ni otras virtudes.'
-      : esp ? (ESP.fat
-        ? 'Espontáneo con fatiga: (Técnica + Forma + ' + carNote() + ' + aura (' + auraTxt + ')' + (cer ? ' + Artes Liberales y Filosofía (' + sgn(cer) + ')' : '') + malTxt + ' + tirada (' + (String(ESP.tirada).trim() === '' ? 'sin poner, cuenta 0' : roll) + ')) ÷ 2. Cuesta un nivel de fatiga.'
-        : 'Espontáneo sin fatiga: (Técnica + Forma + ' + carNote() + ' + aura (' + auraTxt + ')' + (cer ? ' + Artes Liberales y Filosofía (' + sgn(cer) + ')' : '') + malTxt + ') ÷ 5, sin tirada.')
-        + ' Sin redondear: el hechizo sale si el resultado llega a su nivel. Incluye las Mañas; sin otras virtudes.'
-      : 'Lanzamiento: Técnica + Forma + ' + carNote() + ' + aura (' + auraTxt + ')' + malTxt + '. Incluye las Mañas; sin dado ni otras virtudes.';
-    if (foco) note.textContent += ' Foco mágico: cada casilla suma otra vez el Arte más bajo de los dos (vale solo para lo que entre en el foco).';
-    if (imp) note.textContent += ' Acto impío (Magia Ctónica): cada casilla suma otra vez el Arte más bajo de los dos.';
-    castBox.hidden = lab;
-    if (!lab && vozGestosTxt().length) note.textContent += ' Sumado' + (esp ? ' después de dividir' : '') + ': ' + vozGestosTxt().join(' + ') + '.';
-    if (peones) note.textContent += ' Vis: +' + 2 * peones + ' (' + peones + ' de ' + ESP.visArt + '), solo en las casillas que usan ' + ESP.visArt + (esp ? ', después de dividir' : '') + '.';
-    if (!lab && visPedidos() > peones && ESP.visArt) note.textContent += ' De ' + ESP.visArt + ' como mucho ' + visMax(c, reserva, ESP.visArt) + ' (' + visPor(c, reserva, ESP.visArt) + ').';
-    if (herido) note.textContent = herido + (ESP.fat && !heridaEspontanea(pj, false) ? ' Sin fatiga sí puede.' : '');
-    if (gasta) {
-      const n = visPedidos(), a = ESP.visArt;
-      gasta.textContent = n && a ? 'Gastar ' + n + (n === 1 ? ' peón' : ' peones') + ' de ' + a : 'Gastar los peones';
-      gasta.disabled = !n || !a || n > visMax(c, reserva, a);
-    }
+        + (foco ? ' Foco mágico: cada casilla suma otra vez el Arte más bajo de los dos (vale solo para lo que entre en el foco).' : '')
+        + (imp ? ' Acto impío (Magia Ctónica): cada casilla suma otra vez el Arte más bajo de los dos.' : '');
+    note.hidden = !note.textContent;
   }
-  MODES.forEach(m => seg.appendChild(h('button', { type: 'button', class: 'seg', 'data-m': m, onclick: () => { mode = m; store('castgrid:pj-cg', m); draw(); } }, m)));
-  auraIn.addEventListener('input', draw);
   // crosshair: the Technique and Form of the cell under the pointer
   const clear = () => table.querySelectorAll('.hl').forEach(x => x.classList.remove('hl'));
   table.addEventListener('mouseover', e => {
@@ -1170,7 +1200,8 @@ function sheetArts(pj, c, id) {
   });
   table.addEventListener('mouseleave', clear);
   draw();
-  return plegable(sec, id, 'artes');
+  if (soloLab) return h('div', { class: 'sheet sheet-lab' }, plegable(sec, id, 'artes-lab'));
+  return { node: plegable(sec, id, 'artes'), pinta: draw };
 }
 /* the button of the season's activity: still to choose, with the sign of the season; chosen, with its picture and its name */
 function botonActividad(id, has, a, e, corto) {   // (corto: the phone's, without the season in its text)
@@ -1180,13 +1211,43 @@ function botonActividad(id, has, a, e, corto) {   // (corto: the phone's, withou
 }
 /* the generator, with what this character can cast: the formulaic total, and what the spontaneous ones reach */
 function abreGenerador(id, pj, c, pre) {
-  const aura = castAura(pj, c), cer = ceremonialOn() && canCeremony(c);
+  espDe(id);
+  const aura = magiaAura(pj, c, ESP.aura).mod, cer = ceremonialOn() && canCeremony(c);
   openGenerador(Object.assign({ quien: pj.nombre, pjId: id, master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: puedo(id) && id ? x => addSpell(id, x) : null,
     totales: (t, f) => { const tot = spellTotal(pj, c, { tec: t, forma: f }, aura, cer); return tot == null ? null : { form: tot, esp: heridaEspontanea(pj, true) ? null : tot / 2, espSin: heridaEspontanea(pj, false) ? null : tot / 5 }; },   // (null: its wounds do not let it)
     // el Total de laboratorio al inventar un hechizo (las estaciones que tardaría: cada una suma el Total menos el nivel)
     labTotal: (t, f) => id ? labTotal(pj, c, t, f, { inventar: true, pjId: id, act: ['Hechizos'] }).total : null }, pre || {}));
 }
 /* a cell of the totals table: the guide of its Technique and Form, up to the level it reaches */
+// the casting total of a Technique and a Form (no spell): formulaic, or spontaneous (divided, the die with Fatigue); voice,
+// gestures and vis after dividing
+function totalCasilla(pj, c, t, f, aura, cer, esp) {
+  const lv = a => artLvl(c.arts[a]) + manaArt(c, a), bajo = Math.min(lv(t), lv(f)), reserva = visOf(pj);
+  const sc = lv(t) + lv(f) + (magiaFx(pj).ctonica && impioOn() ? bajo : 0) + (focoOn(pj) ? bajo : 0) + aura + cer
+    + estadoFisico(pj).total + efectosDe(pj).lanz + numv(pjCar(pj)[castCar(t)]);
+  const post = ESP.voz + ESP.gestos + 2 * [t, f].reduce((n, a) => n + Math.min(visPedidos(a), visMax(c, reserva, a)), 0);
+  return (esp ? (ESP.fat ? (sc + numv(ESP.tirada)) / 2 : sc / 5) : sc) + post;
+}
+/* «Guía», in the Magia tab while the casting card is on Espontáneo: a Technique and a Form, what the character reaches with them,
+   the guide of effects up to there and the spell generator. Gives { node, pinta() } */
+function guiaEspontanea(pj, c, id, cast) {
+  const op = L => L.map(a => h('option', { value: a, text: a }));
+  const gT = h('select', { 'aria-label': 'Técnica' }, op(ARTS_T)), gF = h('select', { 'aria-label': 'Forma' }, op(ARTS_F));
+  const total = h('b', { class: 'sp-guia-t' }), por = h('span', { class: 'fh', 'aria-live': 'polite' });
+  const valor = () => totalCasilla(pj, c, gT.value, gF.value, cast.au.mod(), cast.cer() ? academic(c).sum : 0, true);
+  const gB = h('button', { type: 'button', class: 'btn ghost', onclick: () => guiaDeCasilla(gT.value, gF.value, valor(), true, pj, c, id) }, 'Qué efectos llegan');
+  const gD = conIcono(h('button', { type: 'button', class: 'btn ghost', onclick: () => abreGenerador(id, pj, c, { tec: gT.value, forma: gF.value }) }, 'Diseñar un hechizo'), 'pluma');
+  const pinta = () => {
+    const est = estadoFisico(pj), no = est.muerto ? 'Muerto' : heridaEspontanea(pj, ESP.fat);
+    total.textContent = no ? '—' : decs(valor());
+    por.textContent = no || (ESP.fat ? 'Nivel que alcanza, con fatiga.' : 'Nivel que alcanza, sin fatiga.');
+    gB.disabled = !!no;
+  };
+  gT.addEventListener('change', pinta); gF.addEventListener('change', pinta);
+  const node = h('section', { class: 'sh-sec s-artes sp-guia', 'aria-labelledby': 'sh-guia' }, [shHead('sh-guia', 'Guía'),
+    h('div', { class: 'sh-esp fx' }, [gT, gF, total, por, gB, gD])]);
+  return { node: node, pinta: pinta };
+}
 function guiaDeCasilla(t, f, v, esp, pj, c, id) {
   const que = esp ? (ESP.fat ? 'Espontáneo con fatiga: el nivel que alcanzas es el total ÷ 2 (' + decs(v) + '), y cuesta un nivel de fatiga.' : 'Espontáneo sin fatiga: el nivel que alcanzas es el total ÷ 5 (' + decs(v) + '), sin tirada.')
     : 'Un hechizo formulaico de este nivel sale con el total de lanzamiento (' + decs(v) + ', sin el dado); con el dado de estrés puede llegar algo más.';
@@ -1209,22 +1270,14 @@ function sheetAbil(c, id, pj, fa) {
   }
   const car = pjCar(pj), e = estadoFisico(pj);
   const ctxHab = { c: c, car: car, malus: e.total, pj: pj };
-  const note = h('p', { class: 'sh-aside hab-roll', 'aria-live': 'polite' });
   const block = h('div');
   const bar = h('div', { class: 'hab-cars', role: 'group', 'aria-label': 'Sumar una característica a las habilidades' });
   // supernatural Abilities belong to a realm (chosen on the virtue that grants them): the aura of the place adds or takes
   // as it does to that realm's powers
   const an = auraNow();
   const sob = n => { const r = habReino(pj, n); return r ? { reino: r, aura: habAura(pj, an.tipo, an.nivel, r) } : null; };
-  const anySob = c.hab.some(x => habLv(c, x) >= 1 && sob(x.n));
   const draw = () => {
     const cv = habCar ? numv(car[habCar]) : 0;
-    note.hidden = !habCar;
-    note.textContent = !habCar ? '' : 'Tiradas con ' + habCar + ' (' + sgn(cv) + ')'
-      + (e.total ? ' y el malus por heridas y fatiga (' + sgn(e.total) + ')' : ', sin malus por heridas ni fatiga')
-      + ': nivel + característica' + (e.total ? ' + malus' : '') + ', sin el dado.' + (e.fuera ? ' ' + e.fuera + '.' : '')
-      + (anySob ? ' Las sobrenaturales suman además el aura según su reino (' + (an.escena && an.lugar ? an.lugar + ', ' : '') + 'aura ' + auraTxt(an.tipo, an.nivel) + ').' : '')
-      + ' Pulsa ' + CAR_INI[habCar] + ' otra vez para ver solo los niveles.';
     // Cambiaformas has its animals' button next to the specialty's
     const ce = espCtl(id), cf = cfCtl(id, c, pj);
     const ctl = !cf ? ce : x => { const a = ce ? ce(x) : null, b = cf(x); return a && b ? h('span', null, [a, b]) : a || b; };
@@ -1234,7 +1287,7 @@ function sheetAbil(c, id, pj, fa) {
   CHARS.forEach(n => bar.appendChild(h('button', { type: 'button', class: 'hab-car', 'data-car': n, title: n + ' ' + sgn(numv(car[n])), 'aria-label': 'Sumar ' + n + ' (' + sgn(numv(car[n])) + ')',
     onclick: () => { habCar = habCar === n ? '' : n; draw(); } }, CAR_INI[n])));
   draw();
-  [note, cfAviso(id, c, pj), block, more, bar].forEach(x => { if (x) sec.appendChild(x); });
+  [cfAviso(id, c, pj), block, more, bar].forEach(x => { if (x) sec.appendChild(x); });
   sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openGuiaHabilidades(ctxHab) }, 'Guía de Habilidades del libro'));
   return sec;
 }

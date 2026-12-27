@@ -7,7 +7,7 @@
    version fetches all its files again (cache: 'reload'). When a new version replaces an older one, the open tabs
    reload once, so they stop running the old files.
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v637';
+const CACHE = 'europa-mitica-v650';
 const FILES = [
   './',
   'index.html',
@@ -213,7 +213,14 @@ const FILES = [
   'js/app/saga/bestiariocg.js',
   'js/app/saga/equipolom.js',
   'js/app/saga/iconos.js',
+  'js/app/saga/iconosdatos.js',
   'js/app/saga/iconosvd.js',
+  'js/app/saga/seldibujo.js',
+  'js/app/saga/botonmarca.js',
+  'js/app/saga/saludicono.js',
+  'js/app/saga/historia.js',
+  'js/app/saga/aurasel.js',
+  'js/app/saga/reinos.js',
   'js/app/saga/revision.js',
   'js/app/saga/pnjlugar.js',
   'js/app/saga/art-academe.js',
@@ -287,13 +294,13 @@ const FILES = [
   'js/app/saga/labwork.js',
   'js/app/saga/similar.js',
   'js/app/saga/laboratory.js',
+  'js/app/saga/labmenus.js',
+  'js/app/saga/labplano.js',
+  'js/app/saga/labplanodibujos.js',
   'js/app/saga/library.js',
   'js/app/saga/pjfile.js',
   'js/app/saga/rules.js',
   'js/app/saga/seasons.js',
-  'js/app/saga/labmenus.js',
-  'js/app/saga/labplano.js',
-  'js/app/saga/labplanodibujos.js',
   'js/app/saga/correspondencia.js',
   'js/app/saga/actividades.js',
   'js/app/saga/copialibro.js',

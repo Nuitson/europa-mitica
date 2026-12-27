@@ -8,6 +8,7 @@ import { retratoPj } from './saga/imagenes.js';
 import { confirmButton, falta, field, monogram, openModal, pjsSorted, sagaCrumbs, statusNote, toast } from './saga/core.js';
 import { delAnimal, formaTxt } from './saga/virtudesjuego.js';
 import { edadTxt, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, ceremonialOn, ceremonyToggle, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, isRitual, malusOf, numv, REALM_POW, realmMod, refocusCer, sagaAura, sgn, spellTotal, vdCards, vdTreeCards, impioToggle, magiaAura, magiaAuraTxt } from './saga/rules.js';
+import { iconoReino } from './saga/reinos.js';
 import { writeEstado } from './saga/seasons.js';
 import { spellInfo } from './info.js';
 import { GENERO_TXT } from './creation/rules.js';
@@ -536,13 +537,13 @@ function masterAura() {
   sec.appendChild(nowP);
 
   const segs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Tipo de aura' });
-  AURA_TIPOS.forEach(([k, t]) => segs.appendChild(h('button', { type: 'button', class: 'seg', 'data-t': k, onclick: () => { MST.tipo = k; draw(); } }, t)));
+  AURA_TIPOS.forEach(([k, t]) => segs.appendChild(h('button', { type: 'button', class: 'seg', 'data-t': k, onclick: () => { MST.tipo = k; draw(); } }, [iconoReino(k), t])));
   const nivel = h('input', { type: 'number', id: 'm-nivel', min: '0', max: '10', step: '1', inputmode: 'numeric', value: String(MST.nivel) });
   nivel.addEventListener('input', () => { const n = parseInt(nivel.value, 10); MST.nivel = isFinite(n) ? Math.max(0, Math.min(10, n)) : 0; draw(); });
   const lugar = lugar_ = h('input', { type: 'text', id: 'm-lugar', value: MST.lugar || '', placeholder: 'Por ejemplo, la iglesia de Boltaña', autocomplete: 'off' });
   lugar.addEventListener('input', () => { MST.lugar = lugar.value; });
   const rSegs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Reino del segundo poder' });
-  [['', 'Ninguno']].concat(AURA_TIPOS).forEach(([k, t]) => rSegs.appendChild(h('button', { type: 'button', class: 'seg', 'data-r': k, onclick: () => { MST.rTipo = k; draw(); } }, t)));
+  [['', 'Ninguno']].concat(AURA_TIPOS).forEach(([k, t]) => rSegs.appendChild(h('button', { type: 'button', class: 'seg', 'data-r': k, onclick: () => { MST.rTipo = k; draw(); } }, [iconoReino(k), t])));
   const rNivel = h('input', { type: 'number', min: '0', max: '10', step: '1', inputmode: 'numeric', value: String(MST.rNivel), 'aria-label': 'Nivel del segundo reino' });
   rNivel.addEventListener('input', () => { const n = parseInt(rNivel.value, 10); MST.rNivel = isFinite(n) ? Math.max(0, Math.min(10, n)) : 0; draw(); });
   const prev = h('select', { 'aria-label': 'Cuál prevalece' }, [['auto', 'La más fuerte'], ['a', 'La primera (la de arriba)'], ['b', 'La segunda']].map(([v, t]) => h('option', { value: v, text: t, selected: MST.prev === v ? '' : null })));

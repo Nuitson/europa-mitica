@@ -34,9 +34,10 @@ function contenido(t) {
   return [h('b', { text: t.n || 'Sin nombre' }),
     h('div', { class: 'hz-pop-h' }, [chipsTefo(t), h('span', { class: 'info-lv', text: 'nivel ' + (t.nivel || '?') }), rdt ? h('span', { class: 'hz-pop-r', text: rdt }) : null, t.ritual || (cat && cat.rit) ? h('span', { class: 'hz-pop-r', text: 'ritual' }) : null]),
     ...(desc ? parrafos(desc) : [h('p', { class: 'fh', text: 'Este hechizo no está en el catálogo y su texto no trae descripción.' })]),
+    ...(t.dominio ? [h('p', { class: 'fh', text: 'Dominado: ' + t.dominio })] : []),
     ...(nota && nota !== desc ? [h('p', { class: 'fh', text: 'Nota: ' + nota })] : [])];
 }
-function muestra(el, t) {
+function muestra(el, pinta) {
   if (DE === el) return;
   if (!POP) {
     POP = h('div', { class: 'hz-pop', id: 'hz-pop', role: 'tooltip', hidden: true });
@@ -46,7 +47,7 @@ function muestra(el, t) {
   }
   document.body.appendChild(POP);
   DE = el;
-  POP.replaceChildren(...contenido(t));
+  POP.replaceChildren(...pinta());
   POP.classList.toggle('larga', POP.textContent.length > 900);
   POP.hidden = false;
   const r = el.getBoundingClientRect(), w = POP.offsetWidth, alto = POP.offsetHeight, W = window.innerWidth, H = window.innerHeight;
@@ -55,15 +56,17 @@ function muestra(el, t) {
   POP.style.left = Math.max(8, Math.min(r.left + 28, W - w - 8)) + 'px';
   POP.style.top = y + 'px';
 }
-function conDescripcion(el, t) {
-  el.addEventListener('pointerenter', ev => { if (ev.pointerType !== 'touch') muestra(el, t); });
+// the same box for anything else: pinta() gives what it says
+function conCaja(el, pinta) {
+  el.addEventListener('pointerenter', ev => { if (ev.pointerType !== 'touch') muestra(el, pinta); });
   el.addEventListener('pointerleave', () => { if (DE === el) ocultaDescripcion(); });
   // (only with the keyboard: a click also gives the focus)
-  el.addEventListener('focusin', ev => { if (ev.target.matches(':focus-visible')) muestra(el, t); });
+  el.addEventListener('focusin', ev => { if (ev.target.matches(':focus-visible')) muestra(el, pinta); });
   el.addEventListener('focusout', () => { if (DE === el) ocultaDescripcion(); });
   const foco = el.querySelector('input, button');
   if (foco) foco.setAttribute('aria-describedby', 'hz-pop');
   return el;
 }
+const conDescripcion = (el, t) => conCaja(el, () => contenido(t));
 
-export { botonArte, chipsTefo, conDescripcion, descripcionDe, filtroArtes, ocultaDescripcion };
+export { botonArte, conCaja, chipsTefo, conDescripcion, descripcionDe, filtroArtes, ocultaDescripcion };

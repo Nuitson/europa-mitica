@@ -27,13 +27,13 @@ const esMaster = () => S.owner === true && canWrite();
 
 const arteDe = (c, a) => artLvl(c.arts[a]) + manaArt(c, a);
 const cars = pj => pjCar(pj);
-const botchAura = (pj, c) => numv(magiaAura(pj, c).botch);
+const botchAura = (pj, c, a) => numv(magiaAura(pj, c, a).botch);   // a: an aura chosen on the sheet; the place's without one
 
 /* =================================================================== la tirada de un hechizo de la ficha */
 /* x: el hechizo; punt: su puntuación de lanzamiento con todo (aura, voz, gestos, vis…); ritual: Magia Ritual; calma: sin presión; vis: peones gastados */
 function tiraLanzamiento(o) {
   const { pj, id, c, x, punt } = o, nivel = numv(x.nivel), dom = domLvl(c, x);
-  const oro = Math.max(0, numv(pj.familiar && pj.familiar.lazos && pj.familiar.lazos.oro)), bot0 = Math.max(1, 1 + botchAura(pj, c) + (o.vis || 0) - oro) - dom, bot = pifiaDoble(bot0, (o.regioExtrana ? 1 : 0) + (o.visInfernal ? 1 : 0));
+  const oro = Math.max(0, numv(pj.familiar && pj.familiar.lazos && pj.familiar.lazos.oro)), bot0 = Math.max(1, 1 + botchAura(pj, c, o.aura) + (o.vis || 0) - oro) - dom, bot = pifiaDoble(bot0, (o.regioExtrana ? 1 : 0) + (o.visInfernal ? 1 : 0));
   let d, plano = false;
   if (o.ritual) d = estresN(bot);
   else if (o.calma && !dom) { d = { v: simple(), caras: [0], pifia: false, dados: [] }; d.caras = [d.v]; plano = true; }

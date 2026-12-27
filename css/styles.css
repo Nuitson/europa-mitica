@@ -1611,9 +1611,9 @@ table.lib-t td.num { text-align: right; font-variant-numeric: tabular-nums linin
 /* computer screens (the sheet is 1160 px or more: windows from about 1230 px): the page grows and the side columns take the margins, always the same:
    left, Characteristics, state and wounds; right, effects in play, Virtues and Flaws. From 1400 px on they are 310 px wide; below,
    the columns and the gaps narrow a little so that the three still fit, with the text at its size (a creature has only the left one) */
-.page:has(.sheet) { max-width: 1620px; }
+.page:has(.sheet), .page:has(> .pj-head) { max-width: 1620px; }   /* (a character: the same width in every tab, so nothing moves) */
 @container sheet (min-width: 1160px) {
-  .sheet:not(.sheet-cr) > .sheet-in { grid-template-columns: clamp(266px, 22.2cqw, 310px) minmax(0, 1fr) clamp(266px, 22.2cqw, 310px); grid-template-rows: auto; gap: 0 clamp(26px, 3.15cqw, 44px); }
+  .sheet:not(.sheet-cr) > .sheet-in { grid-template-columns: clamp(282px, 23.5cqw, 322px) minmax(0, 1fr) clamp(282px, 23.5cqw, 322px); grid-template-rows: auto; gap: 0 clamp(26px, 3.15cqw, 44px); }
   .sheet-rail-r { grid-column: 3; grid-row: 1; margin-top: 0; }
   .sheet-main { grid-column: 2; grid-row: 1; }
 }
@@ -1627,16 +1627,16 @@ table.lib-t td.num { text-align: right; font-variant-numeric: tabular-nums linin
 .vd-more { align-self: flex-start; font: italic 400 16px/1.3 var(--f-body); }
 
 /* Characteristics: the four ArM5 pairs as two columns of a ledger */
-.sheet .sh-chars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 26px; background: none; border: 0; border-top: 1px solid var(--rule-2); border-radius: 0; overflow: visible; }
-.sheet .sh-chars > div { background: none; padding: 8px 0 7px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 8px; border-bottom: 1px solid var(--rule); }
-.sheet .sh-chars .l { font: 400 17px/1.25 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.sheet .sh-chars { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 0 10px; background: none; border: 0; border-top: 1px solid var(--rule-2); border-radius: 0; overflow: visible; }
+.sheet .sh-chars > div { background: none; padding: 8px 0 7px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 4px; border-bottom: 1px solid var(--rule); }
+.sheet .sh-chars .l { font: 400 16px/1.25 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--ink-2); white-space: nowrap; }
+.sheet .sh-chars .dat-ico { width: 1em; height: 1em; margin-right: .2em; }
 .sheet .sh-chars .v { font: 500 26px/1 var(--f-body); font-variant-numeric: tabular-nums lining-nums; color: var(--ink); text-align: right; }
 .sheet .sh-chars .v.neg { color: var(--neg); }
 .sheet .sh-chars .d { grid-column: 1 / -1; font: italic 400 14px/1.2 var(--f-body); color: var(--ink-3); }
 .sheet .sh-chars .d:empty { display: none; }
 .sheet .sh-chars .alt .v { color: var(--blood-ink); }
-@container sheet (min-width: 1160px) and (max-width: 1399.98px) {   /* narrower side columns: room for «Comunicación» and for the rest of each fatigue level */
-  .sheet .sheet-rail .sh-chars { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 12px; }
+@container sheet (min-width: 1160px) and (max-width: 1399.98px) {   /* narrower side columns: room for the rest of each fatigue level */
   .sheet .sheet-rail .fat-l { flex-wrap: nowrap; }
   .sheet .sheet-rail .fat-l > span { min-width: 0; }
   .sheet .sheet-rail .fat-l .fat-t { display: block; margin-left: 0; white-space: normal; }
@@ -1719,7 +1719,6 @@ table.mx { width: 100%; table-layout: fixed; border-collapse: separate; border-s
 .hab-car:hover { border-color: var(--blood); color: var(--blood-ink); }
 .hab-car[aria-pressed="true"] { background: var(--blood); border-color: var(--blood); color: #fff8f0; }
 .hab-car:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.hab-roll { margin-top: 0; }
 /* importing a character: what the file brings, and the warnings */
 .imp-list { margin: 4px 0 12px; padding-left: 20px; }
 .note.warn { color: var(--ink-2); border-left: 3px solid var(--gold); padding-left: 10px; }
@@ -1815,6 +1814,10 @@ button.eq-slot:hover { border-color: var(--gold); }
 .ab-ico { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.18em; margin-right: 6px; color: var(--blood); opacity: .85; }
 .ab-ico svg { width: 100%; height: 100%; display: block; }
 .abil h4 .ab-ico { width: 1.15em; height: 1.15em; }
+/* el dibujo de cada dato de la ficha: Características, Confianza, Informidad… (iconosdatos.js) */
+.dat-ico { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.18em; margin-right: .35em; color: var(--blood); opacity: .85; }
+.dat-ico svg { width: 100%; height: 100%; display: block; }
+button:not(.info-btn) .dat-ico { color: inherit; }
 .her-rut ul { margin: 6px 0 0 18px; padding: 0; }
 .her-rut li { margin: 2px 0; }
 .eq-2m { color: var(--ink-3); }
@@ -2307,13 +2310,39 @@ body.pres-on { overflow: hidden; }
 .s-hab { order: 6; }
 .s-artes { order: 7; }
 .s-vd { order: 8; }
-.her-sum { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--rule); }
-.her-sum.on { background: color-mix(in srgb, var(--neg) 9%, var(--card)); border-color: color-mix(in srgb, var(--neg) 35%, var(--rule)); }
-.her-sum > b { font: 500 34px/1 var(--f-body); font-variant-numeric: tabular-nums lining-nums; color: var(--ink-3); min-width: 1.6em; text-align: center; }
-.her-sum > b.neg { color: var(--neg); }
-.her-sum > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.her-sum .her-k { font: 400 17px/1.25 var(--f-body); color: var(--ink); }
-.her-sum small { font: italic 400 14px/1.3 var(--f-body); color: var(--ink-3); }
+/* el cuadro de los maluses (saludicono.js): su color y su dibujo según lo mal que esté */
+.her-sum { --sal: #4f9a5d; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--sal) 45%, var(--rule)); background: linear-gradient(135deg, color-mix(in srgb, var(--sal) 16%, var(--card)), var(--card) 75%); }
+.her-sum.tocado { --sal: #d29a2e; }
+.her-sum.mal { --sal: #dd6b2c; }
+.her-sum.critico, .her-sum.fuera { --sal: #c8382e; }
+.her-sum.muerto { --sal: #8b8480; }
+.her-sum .her-cara { width: 46px; height: 46px; border-radius: 50%; background: color-mix(in srgb, var(--sal) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--sal) 55%, transparent); color: var(--sal); }
+.her-sum .her-cara svg { width: 28px; height: 28px; }
+.her-sum > b { font: 700 38px/1 var(--f-body); font-variant-numeric: tabular-nums lining-nums; color: var(--sal); text-align: right; }
+.her-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.her-sum .her-k { font: 600 16px/1.2 var(--f-body); color: var(--ink); }
+.her-sum small { font: italic 400 13px/1.3 var(--f-body); color: var(--ink-3); }
+.her-barra { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; }
+.her-barra i { display: block; height: 100%; background: var(--sal); border-radius: 999px; transition: width .25s; }
+.her-partes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.her-parte { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 6px; border: 1px solid color-mix(in srgb, var(--sal) 45%, var(--rule)); border-radius: 999px; font: 500 12.5px/1.5 var(--f-ui); color: var(--ink); }
+.her-parte .sal-ic { width: 16px; height: 16px; color: var(--sal); }
+.her-parte .sal-ic svg { width: 16px; height: 16px; }
+/* los dibujos de cada herida y de cada nivel de fatiga, cada uno con su color */
+.sal-ic { flex: none; display: inline-grid; place-items: center; }
+.sal-ic svg { width: 19px; height: 19px; }
+.her-ligera, .fat-aliento { --sal: #c9a63a; }
+.her-media, .fat-cansado { --sal: #d9892b; }
+.her-grave, .fat-fatigado { --sal: #dd5f2c; }
+.her-incapacitado, .fat-aturdido { --sal: #c8382e; }
+.her-muerto, .fat-inconsciente { --sal: #a79d98; }
+.fat-descansado { --sal: #4f9a5d; }
+.her-list li > .sal-ic, .fat-l > .sal-ic { width: 32px; height: 32px; margin-right: 8px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--sal) 45%, transparent); color: var(--sal); }
+.fat-l > .sal-ic { margin-right: 0; } .sheet .her-list li > .sal-ic.sal-ic { flex: 0 0 32px; width: 32px; height: 32px; }
+.her-list li.on > .sal-ic, .fat-l.on > .sal-ic { background: var(--sal); border-color: var(--sal); color: #fff; }
+.her-list li > span:not(.sal-ic) { flex: 1 1 auto; min-width: 0; }
+.fat-l > span.sal-ic { flex: none; }
+.fat-l > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .her-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 32px; }
 .her-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 @container sheet (min-width: 600px) and (max-width: 899.98px) {
@@ -2326,12 +2355,11 @@ body.pres-on { overflow: hidden; }
 .her-list li.on > span { color: var(--neg); }
 .sheet .her-list input.her-in { width: 64px; flex: none; text-align: center; min-height: 36px; }
 .fat-list { display: block; }
-.fat-l { display: flex; align-items: center; gap: 10px; padding: 6px 4px 5px; border-bottom: 1px solid var(--rule); font: 400 17px/1.25 var(--f-body); cursor: pointer; border-radius: 4px; }
-.fat-l input { width: 18px; height: 18px; margin: 0; accent-color: var(--blood); flex: none; }
-.fat-l span { flex: 1 1 auto; }
+.fat-l { position: relative; display: flex; align-items: center; gap: 10px; padding: 6px 4px 5px; border-bottom: 1px solid var(--rule); font: 400 17px/1.25 var(--f-body); cursor: pointer; border-radius: 4px; }
+.fat-l > span:not(.sal-ic) { flex: 1 1 auto; }
 .fat-l small { font: italic 400 14px/1 var(--f-body); color: var(--ink-3); white-space: nowrap; }
 .fat-l.on { background: color-mix(in srgb, var(--blood) 8%, transparent); }
-.fat-l.on span { font-weight: 600; }
+.fat-l.on > span:not(.sal-ic) { font-weight: 600; }
 .fat-l:has(input:disabled) { cursor: default; }
 .fat-l:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; }
 
@@ -2342,6 +2370,56 @@ body.pres-on { overflow: hidden; }
 .fx .sh-esp input.aura-in:disabled { opacity: .45; }
 .sh-esp .chk.cer { text-transform: none; letter-spacing: 0; font: 400 16px/1.3 var(--f-body); color: var(--ink); }
 .sh-esp .btn[hidden] { display: none; }
+/* «Propiedades de lanzamiento»: la tarjeta con las pestañas Formulaico · Espontáneo y lo que cambia los totales */
+.lz-card { border: 1px solid var(--rule-2); border-radius: 12px; background: var(--card); overflow: hidden; }
+.lz-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 8px 8px 0; background: var(--paper); border-bottom: 1px solid var(--rule-2); }
+.lz-tab { font: 500 13px/1.2 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); background: none; border: 1px solid var(--rule); border-bottom: 0; border-radius: 9px 9px 0 0; padding: 11px 4px 10px; margin-bottom: -1px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+.lz-tab:hover { color: var(--ink); background: color-mix(in srgb, var(--blood) 10%, transparent); }
+.lz-tab[aria-selected="true"] { font-weight: 700; color: var(--blood-ink); background: var(--card); border-color: var(--rule-2); box-shadow: inset 0 3px 0 var(--blood); }
+.lz-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
+.lz-row { display: grid; grid-template-columns: 8em minmax(0, 1fr); align-items: center; gap: 6px 14px; padding: 12px 16px; }
+.lz-row + .lz-row { border-top: 1px solid var(--rule); }
+.lz-row[hidden], .lz-v > [hidden] { display: none; }
+.lz-k { font: 500 11.5px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.lz-v { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; min-width: 0; min-height: 38px; }
+.fx .lz-card input.aura-in { width: 76px; }
+.fx .lz-card input.aura-in:disabled { opacity: .45; }
+.lz-card .chk.cer { text-transform: none; letter-spacing: 0; font: 400 16px/1.3 var(--f-body); color: var(--ink); }
+.lz-card .sh-vis { flex-basis: 100%; margin: 0; }
+.fx .lz-v select { width: auto; max-width: 100%; }
+.lz-card .lz-v > .chk { text-transform: none; letter-spacing: 0; font: 400 16px/1.3 var(--f-body); color: var(--ink); }
+.lz-card .sp-cast-res { flex-basis: 100%; }
+.lz-card .sp-cast-res:empty { display: none; }
+.lz-card .sp-ev { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.lz-card .sp-ev > p, .lz-card .sp-ev > .ev-dano { flex-basis: 100%; margin: 0; }
+.lz-res > div:not(:empty) { padding: 12px 16px; border-top: 1px solid var(--rule); }
+/* el aura de «Propiedades de lanzamiento» (aurasel.js): el dibujo del editor de alianzas, de dónde sale, su reino y su nivel */
+.au-sel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; min-width: 0; }
+.au-sel .av { margin: 0; }
+.au-sel .av-svg { width: 104px; overflow: visible; }
+.au-sel .av-num { dominant-baseline: central; transform: translateY(-9px); }
+.au-datos { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+.au-origen { font: italic 400 14.5px/1.3 var(--f-body); color: var(--ink-3); }
+/* los reinos, con su dibujo (reinos.js) */
+select.rn-oculto { display: none !important; }
+.rn-sel { display: inline-block; vertical-align: middle; }
+.rn-sel[hidden] { display: none; }
+.rn-sel .vg-b { min-width: 9.5em; }
+.rn-sel .vg-b:disabled { opacity: .5; cursor: default; }
+.rn-sel .vg-ic { width: 32px; height: 27px; }
+.rn-sel .vg-m .vg-ic { width: 44px; height: 37px; }
+.au-ctl .rn-sel { margin-right: 6px; }
+.rn-ico { display: inline-block; width: 24px; height: 20px; margin-right: 6px; vertical-align: -5px; }
+.rn-ico svg { display: block; width: 100%; height: 100%; }
+.seg[aria-pressed="true"] .rn-ico { color: inherit !important; }
+.au-ctl { display: flex; align-items: center; gap: 6px; }
+.fx .au-ctl select { width: auto; margin-right: 6px; }
+.fx .au-ctl input.aura-in { width: 62px; text-align: center; }
+.au-paso { width: 38px; height: 38px; font: 500 20px/1 var(--f-body); color: var(--ink); background: var(--card); border: 1px solid var(--rule-2); border-radius: 6px; cursor: pointer; }
+.au-paso:hover { border-color: var(--blood); }
+.au-datos .lnk[hidden] { display: none; }
+.sheet-lab { margin: 18px 0; }
+@container sheet (max-width: 599.98px) { .lz-row { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; } .lz-tab { font-size: 11.5px; letter-spacing: .02em; } }
 
 /* ---------- descriptions on click (info.js) */
 .info-btn { appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; color: inherit; font: inherit; text-align: left;
@@ -2760,6 +2838,15 @@ a.reglas-b { display: flex; align-items: center; text-decoration: none; }
 .fat-l .fat-t { margin-left: 8px; font-size: 13px; }
 /* casting: voice, gestures and vis (saga/characters.js, sheetArts); the magus's own vis under the totals */
 .sh-cast select { width: auto !important; max-width: 100%; flex: 0 1 auto; }
+.sh-cast .vis-porque { flex-basis: 100%; }
+.sh-cast .vis-porque:empty { display: none; }
+/* voz y gestos al lanzar, con un dibujo de cada tipo (seldibujo.js) */
+.vg-sel { min-width: 0; max-width: 100%; }
+.vg-sel .vg-b { min-height: 44px; }
+.vg-ic { flex: none; display: block; width: 36px; height: 30px; color: var(--blood); }
+.vg-ic svg { display: block; width: 100%; height: 100%; }
+.vg-m .vg-ic { width: 48px; height: 40px; }
+.vg-m .tema-o { min-height: 52px; }
 .sh-vis { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 8px; font: 400 15.5px/1.4 var(--f-body); color: var(--ink-2); }
 .sh-vis-l { font: 500 12px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 @media print { .sh-cast, .sh-vis .lnk { display: none; } }
@@ -2768,8 +2855,6 @@ a.reglas-b { display: flex; align-items: center; text-decoration: none; }
 .sp-cast .sh-vis { margin-top: 0; }
 .sp-cast-res { margin: 0; }
 @media print { .sp-cast { display: none; } }
-.sp-cast-vis { display: contents; }
-.sp-cast-vis small { margin: 0; }
 
 .del-list { margin: 8px 0 12px 20px; line-height: 1.6; }
 .trib-box { display: grid; gap: 6px; }
@@ -3933,7 +4018,7 @@ summary.con-dib .img-vd { display: inline-block; vertical-align: middle; margin-
   .vm-nueva .vmc .vm-plegada > .sh-h.vm-plg::after, .vm-nueva .vmc .vm-plegada > .sh-arts-h > .sh-h.vm-plg::after { content: '⌄'; }
   .vm-nueva .vmc .sh-arts-h > .sh-h.vm-plg { flex: 1 1 100%; }
   .vm-nueva .vmc .sh-sec.vm-plegada > :not(.sh-h):not(.sh-arts-h), .vm-nueva .vmc .sh-vdcol.vm-plegada > :not(.sh-h), .vm-nueva .vmc .sh-sec.vm-plegada .sh-arts-tools { display: none; }
-  .vm-nueva .vmc .sh-plg, .vm-nueva .vmc .mx-ver { display: none; }
+  .vm-nueva .vmc .sh-plg { display: none; }
 
   /* Artes: una tarjeta por Arte, en lugar de la cuadrícula Técnica × Forma */
   .vm-nueva .vmc .mx-frame { display: none; }
@@ -4493,3 +4578,101 @@ body.gate-on > .letra-fijo { display: inline-flex; right: 14px; }
 svg { --letra: 1; }
 html.embed .letra-btn, body.pres-on > .letra-fijo { display: none !important; }
 @media print { :root { --letra: 1 !important; } .letra-btn, .letra-panel { display: none !important; } }
+/* las opciones de sí o no, como botones con dibujo (botonmarca.js) */
+.mk-fila { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; }
+.lz-card .lz-v > .mk-fila { flex-basis: 100%; }
+.mk { position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; max-width: 24em; padding: 8px 14px 8px 10px; border: 1px solid var(--rule-2); border-radius: 12px; cursor: pointer; text-align: left; user-select: none; }
+.mk:hover { border-color: var(--blood); }
+.mk input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.mk:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mk-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink-3); }
+.mk-ic svg { width: 24px; height: 24px; }
+.mk-t { display: grid; gap: 2px; min-width: 0; }
+.mk-n { font: 600 15px/1.2 var(--f-body); color: var(--ink); text-transform: none; letter-spacing: 0; }
+.mk-d { font: italic 400 12.5px/1.25 var(--f-body); color: var(--ink-3); text-transform: none; letter-spacing: 0; }
+.mk:has(input:checked) { border-color: var(--blood); background: color-mix(in srgb, var(--blood) 14%, transparent); box-shadow: inset 0 0 0 1px var(--blood); }
+.mk:has(input:checked) .mk-ic { background: var(--blood); color: #fff; }
+.mk:has(input:disabled) { opacity: .5; cursor: default; border-style: dashed; }
+.mk:has(input:disabled):hover { border-color: var(--rule-2); }
+/* el hechizo elegido, arriba de la tarjeta */
+.lz-el { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 14px 16px; border-bottom: 1px solid var(--rule); }
+.lz-el[hidden], .lz-el > [hidden], .lz-el-c > [hidden] { display: none; }
+.lz-el.on { background: color-mix(in srgb, var(--blood) 13%, transparent); box-shadow: inset 4px 0 0 var(--blood); }
+.lz-el-c { flex: 1 1 14em; display: grid; gap: 3px; min-width: 0; }
+.lz-el-n { font: 700 24px/1.15 var(--f-body); color: var(--ink); }
+.lz-el:not(.on) .lz-el-n { font-weight: 400; font-size: 18px; color: var(--ink-3); }
+.lz-el:not(.on) .lz-k { display: none; }
+.lz-el-d { font: 500 12px/1.3 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.lz-el-t { font: 700 44px/1 var(--f-body); color: var(--blood-ink); }
+.lz-el > .sp-cast-res { flex-basis: 100%; margin: 0; }
+/* la lista de hechizos: la fila que se pulsa queda elegida */
+.dt tr.dt-elegible { cursor: pointer; }
+.dt tr.dt-elegible:hover td { background: color-mix(in srgb, var(--blood) 8%, transparent); }
+.dt tr.dt-elegida td { background: color-mix(in srgb, var(--blood) 18%, transparent); }
+.dt tr.dt-elegida td:first-child { box-shadow: inset 4px 0 0 var(--blood); }
+.dt-pick { appearance: none; display: inline-grid; place-items: center; width: 30px; height: 30px; margin: 0 8px 0 0; padding: 0; vertical-align: middle; border: 1px solid var(--rule-2); border-radius: 50%; background: none; color: var(--ink-3); cursor: pointer; }
+.dt-pick:hover { border-color: var(--blood); color: var(--blood-ink); }
+.dt-pick[aria-pressed="true"] { background: var(--blood); border-color: var(--blood); color: #fff; }
+@media print { .mk, .dt-pick { display: none !important; } }
+.sp-tabla { margin-top: 16px; }
+/* «Propiedades de lanzamiento», compacta: lo mismo en el mismo sitio, con menos aire */
+.lz-card .lz-tabs { padding-top: 6px; }
+.lz-card .lz-tab { padding: 7px 4px 6px; }
+.lz-card .lz-row { padding: 6px 14px; gap: 4px 12px; }
+.lz-card .lz-v { gap: 6px 14px; min-height: 32px; }
+.lz-card .au-sel { gap: 6px 16px; }
+.lz-card .au-datos { gap: 3px; }
+.lz-card .au-ctl .vg-b, .lz-card .vg-sel .vg-b { min-height: 34px; padding-top: 2px; padding-bottom: 2px; }
+.lz-card .au-paso { width: 32px; height: 34px; }
+.fx .lz-card input.aura-in { min-height: 34px; height: 34px; padding-top: 2px; padding-bottom: 2px; }
+.lz-card .vg-ic svg { max-height: 28px; }
+.fx .lz-card .lz-v select, .lz-card .lz-v .btn { min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
+.lz-card .mk-fila { gap: 6px; }
+.lz-card .mk { min-height: 40px; gap: 8px; padding: 4px 12px 4px 6px; border-radius: 10px; }
+.lz-card .mk-ic { width: 28px; height: 28px; }
+.lz-card .mk-ic svg { width: 19px; height: 19px; }
+.lz-card .mk-t { gap: 0; }
+.lz-card .mk-n { font-size: 14px; }
+.lz-card .mk-d { font-size: 12px; }
+.lz-card .sh-vis { margin: 0; }
+.lz-el { padding: 7px 14px; gap: 4px 14px; }
+.lz-el-c { gap: 0; }
+.lz-el-n { font-size: 20px; }
+.lz-el-t { font-size: 34px; }
+.lz-el:not(.on) .lz-el-n { font-size: 16px; }
+/* la descripción en la fila abierta de la lista de hechizos */
+.sp-desc { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rule); max-width: 72ch; text-align: left; }
+.sp-desc h4 { margin: 0 0 4px; font: 500 11.5px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.sp-desc p { margin: 0 0 6px; }
+/* el dominio de un hechizo en la lista: su marca bajo el nombre y sus habilidades especiales en la fila abierta */
+.sp-dom-marca { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 0 38px; font: 500 11.5px/1.4 var(--f-ui); }
+.sp-dom-n { padding: 1px 7px; border-radius: 999px; background: var(--blood); color: #fff; }
+.sp-dom-e { padding: 0 7px; border: 1px solid var(--rule-2); border-radius: 999px; color: var(--ink-2); }
+.sp-dom-e.falta { border-style: dashed; border-color: var(--blood); color: var(--blood-ink); }
+.sp-dom .mk { min-height: 38px; gap: 8px; padding: 3px 12px 3px 5px; }
+.sp-dom .mk-ic { width: 26px; height: 26px; }
+.sp-dom .mk-ic svg { width: 17px; height: 17px; }
+.sp-dom .mk-n { font-size: 14px; }
+/* la guía de la magia espontánea, en la pestaña Magia; y lo de los formulaicos, que se esconde con ella */
+.sp-guia[hidden], .sp-tabla[hidden], .sheet-main > p[hidden] { display: none; }
+/* (on a phone the Magia tab keeps the order: Arts, casting card, list) */
+.vm-nueva .vmc .sheet-hz .sheet-main > .s-artes { order: 2; }
+.sp-guia-t { font: 700 30px/1 var(--f-body); color: var(--blood-ink); }
+/* la pestaña «Historia» (historia.js) */
+.hi { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.hi-lado { display: grid; gap: 12px; justify-items: center; }
+.hi-foto { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; border-radius: 12px; border: 1px solid var(--rule-2); background: var(--card); }
+.hi-main { display: grid; gap: 26px; min-width: 0; }
+.hi-grupo .sh-h { margin: 0 0 8px; }
+.hi-grupo dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 0; }
+.hi-dato { padding: 8px 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); min-width: 0; overflow-wrap: anywhere; }
+.hi-dato dt { font: 500 11.5px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.hi-dato dd { margin: 3px 0 0; font: 400 17px/1.35 var(--f-body); color: var(--ink); }
+.hi-nombres { list-style: none; margin: 0; padding: 0; }
+.hi-nada { font-style: italic; font-size: 15px; color: var(--ink-3); }
+.hi-grupo > p { max-width: 70ch; margin: 0 0 8px; }
+@media (max-width: 760px) { .hi { grid-template-columns: minmax(0, 1fr); } .hi-foto { max-width: 320px; } }
+.hi-nota { font-style: italic; font-size: 14px; color: var(--ink-3); }
+.hi-rels { display: grid; gap: 10px; }
+.hi-rel { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; align-items: start; padding: 10px; border: 1px solid var(--rule); border-radius: 10px; }
+.hi-rel > .lnk { align-self: center; justify-self: start; }

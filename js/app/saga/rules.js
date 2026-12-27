@@ -1,5 +1,6 @@
 /* Reglas de ArM5 para las fichas: formas, heridas y fatiga, totales de hechizos y experiencia. */
 import { artOf, ARTS, ARTS_T, DATA, DOCS, h, load, R, store, toNum } from '../base.js';
+import { botonMarca } from './botonmarca.js';
 import { page } from '../views.js';
 import { archivoDe, CASAS, CAT_OF, catLengua, catOficio, KEYP, S, SEASONS, tkey } from './state.js';
 import { dbWrite, localPut, stamp } from './core.js';
@@ -104,17 +105,13 @@ function focoBonus(pj, c, t, f) {
 function focoToggle(pj, onChange) {
   const v = focoVd(pj);
   if (!v) return null;
-  const box = h('input', { type: 'checkbox', class: 'foco-in', checked: focoOn(pj) ? true : null });
-  box.addEventListener('change', () => { store(focoKey(pj), box.checked ? '1' : null); onChange(); });
-  return h('label', { class: 'chk cer' }, [box, h('span', { text: 'Foco mágico' }),
-    h('small', { class: 'fh', text: 'Si entra en tu foco' + (v.obj || v.nota ? ' (' + (v.obj || String(v.nota).split(' · ')[0]) + ')' : '') + ': suma otra vez el Arte más bajo (la Técnica o la Forma)' })]);
+  return botonMarca('foco', 'Foco mágico', 'Si entra en tu foco' + (v.obj || v.nota ? ' (' + (v.obj || String(v.nota).split(' · ')[0]) + ')' : '') + ': suma otra vez el Arte más bajo',
+    { puesto: focoOn(pj), clase: 'foco-in', title: 'Suma otra vez el Arte más bajo (la Técnica o la Forma)', onChange: on => { store(focoKey(pj), on ? '1' : null); onChange(); } });
 }
 function impioToggle(pj, onChange) {
   if (!magiaFx(pj).ctonica) return null;
-  const box = h('input', { type: 'checkbox', class: 'impio-in', checked: impioOn() ? true : null });
-  box.addEventListener('change', () => { store(KEYP + 'impio', box.checked ? '1' : null); onChange(); });
-  return h('label', { class: 'chk cer' }, [box, h('span', { text: 'Acto impío' }),
-    h('small', { class: 'fh', text: 'Magia Ctónica: un acto deliberadamente malvado al lanzar suma otra vez el Arte más bajo (la Técnica o la Forma)' })]);
+  return botonMarca('impio', 'Acto impío', 'Magia Ctónica: suma otra vez el Arte más bajo',
+    { puesto: impioOn(), clase: 'impio-in', title: 'Un acto deliberadamente malvado al lanzar suma otra vez el Arte más bajo (la Técnica o la Forma)', onChange: on => { store(KEYP + 'impio', on ? '1' : null); onChange(); } });
 }
 function castAura(pj, c) { return magiaAura(pj, c).mod; }
 function magiaAuraTxt(r) {
@@ -264,10 +261,8 @@ function ceremonialOn() { return load(KEYP + 'ceremonial') === '1'; }
 function refocusCer() { route(true); const b = page.querySelector('.cer-in'); if (b) b.focus({ preventScroll: true }); }
 function ceremonyToggle(c, onChange) {
   const a = academic(c), ok = a.xp > 0;
-  const box = h('input', { type: 'checkbox', class: 'cer-in', checked: ok && ceremonialOn() ? true : null, disabled: ok ? null : true });
-  box.addEventListener('change', () => { store(KEYP + 'ceremonial', box.checked ? '1' : null); onChange(); });
-  return h('label', { class: 'chk cer' }, [box, h('span', { text: 'Lanzamiento ceremonial' }),
-    h('small', { class: 'fh', text: ok ? sgn(a.sum) + ' (Artes Liberales ' + a.al + ', Filosofía ' + a.fi + ') · 15 min por magnitud' : 'Sin Artes Liberales ni Filosofía: no puede lanzar ceremonialmente' })]);
+  return botonMarca('ceremonial', 'Lanzamiento ceremonial', ok ? sgn(a.sum) + ' (Artes Liberales ' + a.al + ', Filosofía ' + a.fi + ') · 15 min por magnitud' : 'Sin Artes Liberales ni Filosofía: no puede',
+    { puesto: ok && ceremonialOn(), apagado: !ok, clase: 'cer-in', onChange: on => { store(KEYP + 'ceremonial', on ? '1' : null); onChange(); } });
 }
 function numv(v) { const n = typeof v === 'number' ? v : toNum(v); return isFinite(n) ? n : 0; }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }

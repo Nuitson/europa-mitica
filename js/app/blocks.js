@@ -419,11 +419,16 @@ R.artstock = b => { const vals = b.live ? liveStock(b.v) : b.v; return h('div', 
 
 /* ---------------------------------------------------------------- data table */
 const MAS_ABIERTAS = new Map();
+const ESTADOS = new Map();
+const VARITA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20L15 9M13 7l4 4M18 3v4M16 5h4M9 3v3M7.5 4.5h3M20 13v3M18.500 14.500h3"/></svg>';
 R.table = (b, ctx) => {
   // a table that changes with the saga (its library of lab texts, with what the seasons did): rows and a footer from saga/library.js
   const live = R.tableRows && R.tableRows(b, ctx);
   if (live) b = Object.assign({}, b, live);
-  const st = { q: '', f: {}, sort: null, dir: 1 };
+  // b.pick = { esta(i), pulsa(i) }: a row is chosen by pressing it; such a table keeps its filters and order when painted again
+  const visto = b.pick && ESTADOS.get(b.id);
+  const st = visto || { q: '', f: {}, sort: null, dir: 1 };
+  if (b.pick) ESTADOS.set(b.id, st);
   const W = window.EM_WEB;
   // administrators can change any cell of the shared aids' tables (the changes are kept on the server: api «ayudasEscribir»)
   const canEdit = !!(W && W.user && W.user.admin && !W.offline && ctx && ctx.doc && !ctx.doc.web && !ctx.doc.saga);
@@ -573,6 +578,14 @@ R.table = (b, ctx) => {
         }
         tr.appendChild(td);
       });
+      if (b.pick) {
+        const si = b.pick.esta(o.i), nom = String(o.r[0] || 'la fila');
+        const pb = h('button', { type: 'button', class: 'dt-pick', 'data-pick': o.i, 'aria-pressed': String(si), 'aria-label': (si ? 'Quitar ' : 'Elegir ') + nom, title: si ? 'Elegido: pulsa para quitarlo' : 'Elegir para lanzar', onclick: () => b.pick.pulsa(o.i), html: VARITA });
+        if (tr.firstChild) tr.firstChild.prepend(pb);
+        tr.classList.add('dt-elegible'); tr.classList.toggle('dt-elegida', si);
+        tr.addEventListener('click', e => { if (!editing && !e.target.closest('button, a, input, select, label')) b.pick.pulsa(o.i); });
+      }
+      if (b.fila) b.fila(o.i, tr);   // b.fila(i, tr): what else a row needs (a tooltip…)
       if (more.size) {
         const abierta = abiertas.has(o.i), nom = String(o.r[0] || 'la fila');
         const bt = h('button', { type: 'button', class: 'dt-mas', 'aria-expanded': String(abierta), 'aria-label': (abierta ? 'Cerrar' : 'Abrir') + ' el detalle de ' + nom, title: abierta ? 'Cerrar el detalle' : 'Abrir el detalle',
@@ -584,7 +597,7 @@ R.table = (b, ctx) => {
           const dl = h('dl', { class: 'dt-det' });
           [...more].forEach(ci => { const v = o.r[ci]; if (v == null || v === '' || v === '—') return; dl.appendChild(h('div', null, [h('dt', { text: b.cols[ci] }), h('dd', { html: br(v) })])); });
           if (!dl.childNodes.length) dl.appendChild(h('div', null, h('dd', { class: 'fh', text: 'Sin más datos.' })));
-          frag.appendChild(h('tr', { class: 'dt-more' }, h('td', { colspan: nCol }, dl)));
+          frag.appendChild(h('tr', { class: 'dt-more' }, h('td', { colspan: nCol }, [dl, b.detalle ? b.detalle(o.i) : null])));   // b.detalle(i): more, under the row's data
         }
         return;
       }
@@ -596,7 +609,11 @@ R.table = (b, ctx) => {
     clear.hidden = !(st.q || Object.values(st.f).some(Boolean));
     if (masTodas) { masTodas.setAttribute('aria-expanded', String(todas)); masTodas.textContent = todas ? '−' : '+'; }
   }
-  if (b.sort != null && b.group == null) { st.sort = b.sort; }
+  if (!visto && b.sort != null && b.group == null) { st.sort = b.sort; }
+  if (visto) {
+    if (input) input.value = st.q;
+    selects.forEach(s => { s.value = st.f[s.id.slice(s.id.lastIndexOf('-') + 1)] || ''; });
+  }
   draw();
   wrap._reset = () => { st.q = ''; st.f = {}; draw(); };
   if (b.foot) wrap.appendChild(b.foot());
