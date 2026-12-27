@@ -12,7 +12,7 @@ import { openModal, sel } from './core.js';
 import { esMagico, numv, quedaArm } from './rules.js';
 import { efectoTxt, labCalc } from './laboratory.js';
 import { areaDe, PINTA, TIPOS_CAMARA } from './labplano.js';
-import { DIB, enCuadro, FUERA, SUELO, VD_DIB } from './labplanodibujos.js';
+import { DIB, enCuadro, FUERA, OBJETOS, queObjeto, SUELO, VD_DIB } from './labplanodibujos.js';
 
 /* ---------- los iconos de las ocho Características */
 const SV = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
@@ -72,12 +72,18 @@ function despliega(o) {
   // (Escape folds the list, not the window)
   panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); abre(false); } });
   pinta();
-  return { boton: boton, panel: panel };
+  return { boton: boton, panel: panel, pinta: pinta };
 }
 /* qué es una habitación, con el dibujo que lleva en el esquema */
 function eligeCamara(t, de, alElegir) {
   const q = k => TIPOS_CAMARA.find(x => x[0] === k) || TIPOS_CAMARA[TIPOS_CAMARA.length - 1];
   return despliega({ valor: q(t)[0], ops: TIPOS_CAMARA.map(x => x[0]), cont: k => [dibujo(q(k)[2]), h('span', { class: 'lab-cam-t', text: q(k)[1] })], dice: k => de + q(k)[1], nombre: de, alElegir: alElegir, cls: 'lab-cam' });
+}
+/* qué es un objeto mágico, con su dibujo: '' es lo que diga su nombre. o: el objeto; pinta(), al cambiarle el nombre */
+function eligeObjeto(o, alElegir) {
+  const q = k => OBJETOS[k || queObjeto(o)];
+  return despliega({ valor: OBJETOS[o.dib] ? o.dib : '', ops: [''].concat(Object.keys(OBJETOS)), nombre: 'Qué objeto es', alElegir: alElegir, cls: 'lab-cam',
+    cont: k => [dibujo(q(k)[2]), h('span', { class: 'lab-cam-t' }, k ? q(k)[0] : [q(k)[0] + ' ', h('small', { text: 'por su nombre' })])], dice: k => 'Qué objeto es: ' + q(k)[0] });
 }
 /* el botón con el Tamaño elegido y, al pulsarlo, la lista con todos. → { boton, panel } */
 function eligeTam(valor, alElegir) {
@@ -91,7 +97,7 @@ function eligeTam(valor, alElegir) {
 
 /* ---------- la ventana de elegir, común a las cuatro
    o: { titulo, ayuda, items: () => [{ n, grupo, k (tipo, en la ficha), meta, desc, fx, aviso, def, fijo (por qué no se puede quitar), no (por qué no se puede elegir), varias, dib, key }],
-        filtros: [{ l, ops, f: (item, valor) => bool }], cuenta: item => cuántos hay, pon: (item, cuántos), cifras: () => { L, cls, msg } | null, arriba, vacio, unica: elegir una cierra la ventana } */
+        filtros: [{ l, ops, f: (item, valor) => bool }], cuenta: item => cuántos hay, pon: (item, cuántos) → el motivo, si no se puede; cifras: () => { L, cls, msg } | null, arriba, vacio, unica: elegir una cierra la ventana } */
 function abreFichas(o) {
   const st = { q: '', solo: false, v: (o.filtros || []).map(() => '') };
   const ul = h('ul', { class: 'vdt-list labt' + (o.dibujos ? ' labt-dib' : '') }), bal = h('div', { class: 'vdt-bal', 'aria-live': 'polite' }), count = h('p', { class: 'vdt-count', 'aria-live': 'polite' });
@@ -108,7 +114,9 @@ function abreFichas(o) {
     const li = h('li', { class: 'vdt-it' + (it.def ? ' def' : '') + (it.no ? ' blq' : '') });
     const cb = h('input', { type: 'checkbox', class: 'vdt-cb', disabled: it.fijo || it.no ? true : null });
     const num = h('b', { 'aria-live': 'polite' });
-    const paso = d => h('button', { type: 'button', class: 'vdt-pg', 'aria-label': (d > 0 ? 'Uno más de ' : 'Uno menos de ') + it.n, onclick: () => { o.pon(it, Math.max(0, o.cuenta(it) + d)); pinta(); if (!o.cuenta(it)) cb.focus(); } }, d > 0 ? '+' : '−');
+    // (what may not be done is said in its card)
+    const no = h('p', { class: 'vdt-lock', role: 'alert', hidden: true }), cambia = n => { const m = o.pon(it, n); no.hidden = typeof m !== 'string'; no.textContent = no.hidden ? '' : m; };
+    const paso = d => h('button', { type: 'button', class: 'vdt-pg', 'aria-label': (d > 0 ? 'Uno más de ' : 'Uno menos de ') + it.n, onclick: () => { cambia(Math.max(0, o.cuenta(it) + d)); pinta(); if (!o.cuenta(it)) cb.focus(); } }, d > 0 ? '+' : '−');
     const pasos = it.varias ? h('span', { class: 'labt-n' }, [paso(-1), num, paso(1)]) : null;
     function pinta() {
       const n = o.cuenta(it), on = n > 0 || !!it.fijo;
@@ -117,7 +125,7 @@ function abreFichas(o) {
       if (pasos) { pasos.hidden = !n; num.textContent = n; }
       cifras();
     }
-    cb.addEventListener('change', () => { o.pon(it, cb.checked ? 1 : 0); if (o.unica && cb.checked) { if (o.alCerrar) o.alCerrar(); close(); return; } pinta(); });
+    cb.addEventListener('change', () => { cambia(cb.checked ? 1 : 0); if (o.unica && cb.checked) { if (o.alCerrar) o.alCerrar(); close(); return; } pinta(); });
     const desc = String(it.desc || '').trim();
     let dEl = null;
     if (desc.length > 170) {
@@ -126,7 +134,7 @@ function abreFichas(o) {
       dEl = h('button', { type: 'button', class: 'vdt-d', 'aria-expanded': 'false', onclick: () => { abierta = !abierta; txt.textContent = abierta ? desc : corto; mas.textContent = abierta ? ' Leer menos' : ' Leer entera'; dEl.setAttribute('aria-expanded', String(abierta)); } }, [txt, mas]);
     } else if (desc) dEl = h('p', { class: 'vdt-d', text: desc });
     const cuerpo = [h('div', { class: 'vdt-h' }, [h('b', { text: it.n }), pasos]), it.k || it.meta ? h('div', { class: 'vdt-m' }, [it.k ? h('span', { class: 'k', text: it.k }) : null, it.meta ? h('span', { text: it.meta }) : null]) : null,
-      dEl, it.fx ? h('p', { class: 'vdt-fx', text: it.fx }) : null, it.aviso || it.fijo || it.no ? h('p', { class: 'vdt-lock', text: it.fijo || it.no || it.aviso }) : null];
+      dEl, it.fx ? h('p', { class: 'vdt-fx', text: it.fx }) : null, it.aviso || it.fijo || it.no ? h('p', { class: 'vdt-lock', text: it.fijo || it.no || it.aviso }) : null, no];
     if (it.dib) cuerpo.unshift(dibujo(it.dib));
     if (it.img) li.classList.add('labt-img');
     li.append(cb, ...(it.img ? [it.img] : []), h('div', { class: 'vdt-b' }, cuerpo));
@@ -232,7 +240,7 @@ function openLabArmeria(d, nuevo, quita, alCerrar) {
     pon: (it, n) => {
       const x = it.x, m = RE_NV.exec(String(x.nota || ''));
       if (!n) quita(d.obj.find(o => o.arm === x._id));
-      else nuevo({ n: x.n || '', tipo: 'objeto', arm: x._id, nivel: numv(x.nivel) || (m && Number(m[2])) || '', artes: m ? m[1].replace(/\s/, '') : '', nota: x.nota || '' });
+      else nuevo({ n: x.n || '', tipo: 'objeto', arm: x._id, clase: x.tipo || '', nivel: numv(x.nivel) || (m && Number(m[2])) || '', artes: m ? m[1].replace(/\s/, '') : '', nota: x.nota || '' });
     }
   });
 }
@@ -261,21 +269,32 @@ function openLabHechizos(d, pjId, nuevo, quita, alCerrar) {
 
 /* ---------- otros elementos: muebles, instrumentos, seres… que solo cambian el esquema (d.extras) */
 const ELEMENTOS = [
-  ['Muebles', [['banco', 'Mesa de trabajo'], ['escritorio', 'Escritorio'], ['atril', 'Atril'], ['estanteria', 'Estantería'], ['armario', 'Armario'], ['cama', 'Cama'], ['sofa', 'Diván'], ['trono', 'Trono'], ['cofre', 'Cofre'], ['cajas', 'Cajas'], ['encerado', 'Encerado'], ['pedestal', 'Pedestal'], ['pila', 'Pila de agua']]],
-  ['Instrumentos', [['alambique', 'Alambique'], ['caldero', 'Caldero'], ['balanza', 'Balanza'], ['orbe', 'Orbe'], ['astrolabio', 'Astrolabio'], ['mapa', 'Mapa'], ['mecanismo', 'Mecanismo'], ['espejo', 'Espejo'], ['herramientas', 'Herramientas'], ['ingredientes', 'Ingredientes'], ['especimenes', 'Especímenes'], ['telar', 'Telar'], ['forja', 'Forja'], ['quirurgica', 'Mesa quirúrgica'], ['potro', 'Potro de tortura']]],
+  ['Muebles', [['banco', 'Mesa de trabajo'], ['escritorio', 'Escritorio'], ['atril', 'Atril'], ['estanteria', 'Estantería'], ['armario', 'Armario'], ['cama', 'Cama'], ['sofa', 'Diván'], ['trono', 'Trono'], ['cofre', 'Cofre'], ['cajas', 'Cajas'], ['encerado', 'Encerado'], ['pedestal', 'Pedestal'], ['pila', 'Pila de agua'], ['adornos', 'Adornos y muestras'], ['basura', 'Basura']]],
+  ['Instrumentos', [['alambique', 'Alambique'], ['caldero', 'Caldero'], ['balanza', 'Balanza'], ['orbe', 'Orbe'], ['astrolabio', 'Astrolabio'], ['mapa', 'Mapa'], ['mecanismo', 'Mecanismo'], ['espejo', 'Espejo'], ['herramientas', 'Herramientas'], ['ingredientes', 'Ingredientes'], ['especimenes', 'Especímenes'], ['telar', 'Telar'], ['forja', 'Forja'], ['cartas', 'Cartas astronómicas'], ['observatorio', 'Observatorio'], ['tablillas', 'Tablillas de cera'], ['quirurgica', 'Mesa quirúrgica'], ['potro', 'Potro de tortura']]],
   ['Arquitectura', [['chimenea', 'Chimenea'], ['brasero', 'Brasero'], ['ventana', 'Ventana'], ['balcon', 'Balcón'], ['muro', 'Muro'], ['altar', 'Altar'], ['estatua', 'Estatua'], ['monolito', 'Monolito'], ['pozo', 'Pozo'], ['aljibe', 'Aljibe'], ['estanque', 'Estanque'], ['aguacorriente', 'Agua corriente'], ['rueda', 'Rueda'], ['tumba', 'Tumba'], ['retrato', 'Retrato']]],
   ['Plantas, animales y gente', [['maceta', 'Maceta'], ['arbol', 'Árbol'], ['hongos', 'Hongos'], ['jaula', 'Jaula'], ['redil', 'Redil'], ['familiar', 'Familiar'], ['bestia', 'Bestia'], ['persona', 'Persona'], ['ayudante', 'Ayudante'], ['sirviente', 'Sirviente'], ['guardia', 'Guardia']]],
   ['Magia', [['circulo', 'Círculo mágico'], ['runas', 'Runas'], ['magico', 'Objeto mágico'], ['fuentevis', 'Fuente de vis'], ['portal', 'Portal']]]
 ];
-function openLabElementos(d, alCerrar) {
+/* sitio: { cabe: extras => si caben, espacio: () => los m² (modeloLab), no: qué hacer si no caben } */
+function openLabElementos(d, alCerrar, sitio) {
   const L = ELEMENTOS.flatMap(([g, E]) => E.map(([t, n]) => ({ t: t, n: n, grupo: g, dib: t, varias: true })));
   const mio = it => d.extras.find(x => x.t === it.t);
+  let clave = '', E = null;   // the space, worked out again only when something has changed
+  const espacio = () => { const k = JSON.stringify(d.extras); if (k !== clave) { clave = k; E = sitio.espacio(); } return E; };
   abreFichas({
     titulo: 'Otros elementos', ayuda: 'Salen en el esquema. No dan puntos ni bonos.', dibujos: true, alCerrar: alCerrar,
     items: () => L, cuenta: it => { const x = mio(it); return x ? Math.max(1, Math.round(numv(x.q)) || 1) : 0; },
     filtros: [{ l: 'Tipo', ops: [['', 'Todos']].concat(ELEMENTOS.map(q => q[0])), f: (it, v) => it.grupo === v }],
-    pon: (it, n) => { const x = mio(it); if (!n) d.extras.splice(d.extras.indexOf(x), 1); else if (x) x.q = Math.min(12, n); else d.extras.push({ t: it.t, n: it.n, q: n, nota: '' }); }
+    cifras: () => { const e = espacio(), q = Math.max(0, e.tope - e.ocupado); return { cls: q < 1 ? 'over' : 'under', L: [['Ocupado en la sala', Math.round(e.ocupado) + ' / ' + Math.round(e.tope) + ' m²']], msg: q < 1 ? 'Casi no queda sitio' : 'Quedan unos ' + Math.floor(q) + ' m²' }; },
+    pon: (it, n) => {
+      const x = mio(it), q = Math.min(12, n);
+      if (!n) { if (x) d.extras.splice(d.extras.indexOf(x), 1); return null; }
+      const L = x ? d.extras.map(y => (y === x ? Object.assign({}, x, { q: q }) : y)) : d.extras.concat({ t: it.t, n: it.n, q: q, nota: '' });
+      if ((!x || q > (Math.round(numv(x.q)) || 1)) && !sitio.cabe(L)) return (x ? 'No cabe otro. ' : 'No cabe. ') + sitio.no;
+      if (x) x.q = q; else d.extras.push(L[L.length - 1]);
+      return null;
+    }
   });
 }
 
-export { conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeTam, hechizosDe, icoLab, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj };
+export { conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeObjeto, eligeTam, hechizosDe, icoLab, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj };

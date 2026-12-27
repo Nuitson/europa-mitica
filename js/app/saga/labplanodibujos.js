@@ -29,6 +29,10 @@ const pentagrama = (q, f) => { const P = [0, 1, 2, 3, 4].map(i => [q * Math.sin(
 const engranaje = (x, y, q, f) => { let s = ''; for (let i = 0; i < 8; i++) s += '<rect x="-2" y="' + (-q - 3) + '" width="4" height="5" fill="' + f + '" stroke="' + INK + '" stroke-width="1" transform="rotate(' + i * 45 + ')"/>'; return '<g transform="translate(' + x + ' ' + y + ')">' + s + c(0, 0, q, f) + c(0, 0, q / 3, PER) + '</g>'; };
 const barras = (w, d) => { let s = r(-w / 2, -d / 2, w, d, '#d9cbb0'); for (let x = -w / 2 + 6; x < w / 2; x += 6) s += p('M' + x + ' ' + -d / 2 + 'V' + d / 2, null, PIE2, 1.5); return s; };
 
+// el mueble compacto que puede hacer las veces de cada uno: [dibujo, qué es]
+const COMPACTOS = { escritorio: ['k_escritorio', 'mesa abatible con taburete'], estanteria: ['k_estanteria', 'librería alta y estrecha'], alambique: ['k_alambique', 'alambique de sobremesa'], caldero: ['k_caldero', 'caldero pequeño en un trípode'],
+  ingredientes: ['k_ingredientes', 'balda de tarros en la pared'], atril: ['k_atril', 'atril de pared'], cama: ['k_cama', 'catre'], armario: ['k_armario', 'arcón'], banco: ['k_banco', 'banco de trabajo estrecho'], sofa: ['k_sofa', 'butaca'],
+  especimenes: ['k_especimenes', 'balda de frascos'], herramientas: ['k_herramientas', 'herramientas colgadas'], chimenea: ['k_chimenea', 'estufa'], adornos: ['k_adornos', 'repisa'], pila: ['k_pila', 'aguamanil'], jaula: ['k_jaula', 'jaula pequeña'], tablillas: ['k_tablillas', 'atril de tablillas'] };
 const DIB = {
   // ---- el equipo del laboratorio estándar
   circulo: [64, 64, () => c(0, 0, 31, 'none') + pentagrama(31)],
@@ -49,6 +53,24 @@ const DIB = {
   adornos: [48, 16, () => mesa(48, 16) + c(-16, 0, 4.5, PER) + punto(-17.5, -.5, 1.1, NEG) + punto(-14.5, -.5, 1.1, NEG) + p('M-6 4L-3 -5L1 4Z', '#7fb2a6') + c(8, 0, 4, '#a9756e') + p('M15 4Q15 -4 21 -4', null, PER, 3)],
   observatorio: [24, 24, () => silla(0, 0, 0).replace('translate(0 0)', 'translate(0 1) scale(1.3)')],
   chimenea: [46, 22, () => r(-23, -11, 46, 22, PIE2) + r(-15, -7, 30, 18, '#f7cf5d') + llama(0, 3, .95) + p('M-10 8H10', null, INK, 2.5)],
+  // ---- los muebles compactos, para un laboratorio bien aprovechado: otros más pequeños, no los mismos encogidos (COMPACTOS)
+  k_escritorio: [42, 38, () => '<g transform="translate(0 -8)">' + r(-21, -11, 42, 20, MAD) + p('M-21 -7H21', null, INK, .9) + p('M-15 9V-7M15 9V-7', null, MAD2, 1) + r(-9, -5, 13, 12, PER) + p('M-6 -1H1M-6 2H0', null, INK, .8) + c(13, 0, 2.6, NEG) + c(0, 19, 7, MAD) + c(0, 19, 4, 'none') + '</g>'],
+  k_estanteria: [32, 13, () => r(-16, -6.5, 32, 13, MAD) + ['#7c2f22', '#38566e', '#a57c2d', '#5b7040', '#59406e'].map((f, i) => r(-13.5 + i * 5.6, -3.5, 4.4, 8, f, ' stroke-opacity=".6"')).join('')],
+  k_alambique: [36, 20, () => mesa(36, 20) + c(-9, 0, 6, VID) + p('M-4 -2Q3 -7 8 -1', null, '#5b8f93', 2.4) + matraz(11, 2, '#d9b04a')],
+  k_caldero: [24, 24, () => p('M0 0L0 -12M0 0L10.4 6M0 0L-10.4 6', null, INK, 3) + c(0, 0, 10, '#b4683a') + c(0, 0, 7, '#4f7a50') + punto(-2, -2, 1.6, '#9cc48a') + punto(2.4, 2, 1.9, '#9cc48a')],
+  k_ingredientes: [36, 9, () => r(-18, -4.5, 36, 9, MAD2) + ['#6f9a58', '#c99a3a', '#5b86a0', PER, '#7a5a90', '#b7694a'].map((f, i) => c(-14 + i * 5.6, 0, 2.5, f)).join('')],
+  k_atril: [15, 12, () => r(-7.5, -6, 15, 12, MAD) + p('M-5.5 4V-3.5L0 -2.5L5.5 -3.5V4L0 5Z', PER) + p('M0 -2.5V5', null, INK, .8)],
+  k_cama: [28, 58, () => r(-14, -29, 28, 58, MAD2) + r(-12, -27, 24, 54, '#8a7a55') + r(-9, -25, 18, 9, PER) + p('M-12 -10Q0 -7 12 -10', null, '#5e5238', 1.3)],
+  k_armario: [22, 15, () => r(-11, -7.5, 22, 15, MAD2) + p('M-11 -1H11', null, INK, 1.2) + r(-2, -3, 4, 4, MET)],
+  k_banco: [38, 19, () => mesa(38, 19) + c(-11, 0, 5, VID) + matraz(0, 1, '#c77a86') + r(7, -6, 9, 12, ORO)],
+  k_sofa: [24, 22, () => r(-12, -11, 24, 22, '#8f2a20', ' rx="4"') + r(-7, -6, 14, 14, '#b9463a', ' rx="3"')],
+  k_especimenes: [34, 10, () => r(-17, -5, 34, 10, MAD) + ['#c7dfbd', '#d8c2a0', '#e0b8b0', '#bcd6dc', '#c7dfbd'].map((f, i) => c(-12.5 + i * 6.2, 0, 2.7, f)).join('')],
+  k_herramientas: [32, 8, () => r(-16, -4, 32, 8, MAD2) + p('M-11 -2V3M-13 -2H-9', null, NEG, 1.8) + p('M-3 -2L1 3M1 -2L-3 3', null, MET, 1.5) + p('M9 -2V3', null, MET, 2)],
+  k_chimenea: [24, 22, () => c(0, 0, 10.5, PIE2) + c(0, 0, 6.5, '#f7cf5d') + llama(0, 1, .6)],
+  k_adornos: [24, 11, () => mesa(24, 11) + c(-6, 0, 3.4, PER) + punto(-7.2, -.4, .9, NEG) + punto(-4.8, -.4, .9, NEG) + c(6, 0, 3.2, '#a9756e')],
+  k_pila: [17, 15, () => c(0, 0, 7.4, MET) + c(0, 0, 5, AGUA)],
+  k_jaula: [26, 24, () => barras(26, 24) + p('M-13 -12H13V12H-13Z', null, NEG, 2.2)],
+  k_tablillas: [24, 13, () => mesa(24, 13) + r(-9, -4.5, 8, 9, '#8b6b3a') + r(1, -4.5, 8, 9, '#8b6b3a')],
   // ---- los Distintivos que no son del equipo estándar
   aguacorriente: [80, 22, () => p('M-40 -4Q-28 -12 -16 -4T8 -4T32 -4L40 -6V8Q30 0 20 8T-4 8T-28 8L-40 8Z', AGUA, '#2f6a88') + p('M-30 0Q-22 -5 -14 0M-2 1Q6 -4 14 1M22 0Q28 -4 34 0', null, '#fff', 1.1)],
   aljibe: [42, 42, () => c(0, 0, 20, PIE) + c(0, 0, 15, AGUA) + p('M-8 -2Q-4 -6 0 -2T8 -2M-6 5Q-2 1 2 5', null, '#fff', 1.1)],
@@ -127,6 +149,62 @@ const DIB = {
   columnas: [66, 50, () => r(-26, -20, 52, 40, '#8f2a20', op(.75)) + r(-21, -15, 42, 30, 'none').replace(INK, ORO) + [[-28, -20], [28, -20], [-28, 20], [28, 20]].map(q => c(q[0], q[1], 5.5, '#ded5c8')).join('')],
   vestibulo: [30, 30, () => r(-12, -9, 24, 18, '#a98256') + p('M-8 -5H8M-8 0H8M-8 5H8', null, INK, .8)]
 };
+
+/* ---- los objetos mágicos, cada uno como lo que es: clave: [nombre, palabras que lo dicen, ancho, fondo, dibujo] o, si ya tiene dibujo arriba,
+   [nombre, palabras, dibujo de DIB]. Lo que cabe en la mano va sobre un pie y se ve más grande de lo que es; lo demás, a su tamaño */
+const pie = c(0, 0, 13, '#a98256') + c(0, 0, 10.5, PER);
+const OBJETOS = {
+  lampara: ['Lámpara', 'l[áa]mparas?|l[áa]mparilla|farol(?:illo)?|linterna|candil|antorcha|tea', 28, 28, () => pie + halo(9, '#ffd84a', .6) + p('M-8 2Q-8 -4 0 -4Q4 -4 9 -7L8 -2Q6 6 0 6Q-7 6 -8 2Z', ORO) + llama(9, -8, .5)],
+  vela: ['Vela', 'velas?|cirio|candelabro|palmatoria', 28, 28, () => pie + r(-3, -5, 6, 13, '#fff') + llama(0, -8, .6)],
+  varita: ['Varita', 'varitas?|vara|cetro|batuta', 34, 12, () => p('M-15 2L12 -2', null, MAD2, 3.6) + c(13, -2, 3.4, VIO)],
+  baston: ['Bastón', 'bast[óo]n|b[áa]culo|cayado|p[ée]rtiga', 62, 14, () => p('M-29 1H22', null, MAD2, 4) + p('M22 1Q31 1 30 -4Q28 -8 23 -4', null, MAD2, 3.4) + punto(26, -2, 2, VIO)],
+  anillo: ['Anillo', 'anillos?|sortija|sello', 28, 28, () => pie + '<circle cy="2" r="5.500" fill="none" stroke="' + ORO + '" stroke-width="3"/>' + p('M0 -8L4 -4L0 0L-4 -4Z', ROJO)],
+  amuleto: ['Amuleto o collar', 'amuletos?|colgante|collar|medall[óo]n|talism[áa]n|broche|rosario|pendientes?|brazalete|pulsera|torques', 28, 28, () => pie + p('M-7 -7Q-7 3 0 4T7 -7', null, ORO, 1.8) + c(0, 6, 3.6, VIO)],
+  corona: ['Corona o diadema', 'corona|diadema|tiara', 28, 28, () => pie + p('M-8 6L-9 -5L-4 0L0 -8L4 0L9 -5L8 6Z', ORO) + punto(0, 3, 1.8, ROJO)],
+  libro: ['Libro', 'libros?|tomo|grimorio|c[óo]dice|tratado|diario', 28, 28, () => pie + p('M0 -5Q-5 -8 -10 -6V6Q-5 4 0 7Q5 4 10 6V-6Q5 -8 0 -5Z', PER) + p('M0 -5V7M-7 -3L-3 -2M-7 0L-3 1M7 -3L3 -2M7 0L3 1', null, INK, 1)],
+  pergamino: ['Pergamino', 'pergaminos?|rollo|carta|mapa|plano', 28, 28, () => pie + r(-7, -6, 14, 12, '#dfd1a0') + p('M-8 -7H8M-8 7H8', null, MAD2, 3) + p('M-4 -2H4M-4 1H4', null, INK, .9)],
+  pluma: ['Pluma', 'plumas?|c[áa]lamo|tintero|estilo', 28, 28, () => pie + p('M-7 8L-3 2Q0 -8 9 -9Q8 0 -2 4Z', '#fff') + p('M-7 8L6 -6', null, INK, 1)],
+  copa: ['Copa o cáliz', 'copas?|c[áa]liz|grial|jarras?|jarr[óo]n|cuenco|vaso|plato', 28, 28, () => pie + p('M-6 -8H6Q6 1 1.500 2V6H5V8H-5V6H-1.500V2Q-6 1 -6 -8Z', ORO)],
+  frasco: ['Frasco o poción', 'frascos?|botellas?|botell[íi]n|redoma|vial|poci[óo]n|elixir|ampolla|ung[üu]ento', 28, 28, () => pie + p('M-2.500 -9H2.500V-3L7 5Q7 8 4 8H-4Q-7 8 -7 5L-2.500 -3Z', VID) + p('M-5.500 3H5.500L7 5Q7 8 4 8H-4Q-7 8 -7 5Z', VIO)],
+  cofre: ['Cofre o caja', 'cofres?|cofrecillo|cajas?|cajita|arc[óo]n|arca|arqueta|ba[úu]l', 'cofre'],
+  bolsa: ['Bolsa', 'bolsas?|bols[óo]n|saco|saquito|morral|zurr[óo]n|alforjas?|mochila', 28, 28, () => pie + p('M-3 -5Q-10 2 -7 7H7Q10 2 3 -5L5 -9H-5Z', '#a98256') + p('M-4 -5H4', null, ORO, 2)],
+  capa: ['Capa o túnica', 'capas?|manto|t[úu]nica|toga|ropas?|vestido|h[áa]bito|cintur[óo]n|cinto|guantes?|sombrero|capucha|gorro|vestiduras', 34, 30, () => p('M-5 -13H5L15 12Q0 17 -15 12Z', '#5b4a86') + p('M0 -12V14M-7 -4L-9 12M7 -4L9 12', null, '#3b2f60', 1.2) + punto(0, -11, 2.2, ORO)],
+  botas: ['Botas', 'botas?|zapatos?|sandalias?|calzado|chinelas', 28, 28, () => pie + [-5, 5].map(x => p('M' + (x - 3) + ' -8H' + (x + 2) + 'V2Q' + (x + 4) + ' 6 ' + (x + 1) + ' 8H' + (x - 3) + 'Z', MAD2)).join('')],
+  mascara: ['Máscara', 'm[áa]scaras?|antifaz|careta', 28, 28, () => pie + p('M-8 -6Q0 -10 8 -6Q8 5 0 9Q-8 5 -8 -6Z', '#fff') + e(-3.5, -2, 2, 1.4, NEG) + e(3.5, -2, 2, 1.4, NEG) + p('M-3 4Q0 6 3 4', null, ROJO, 1.4)],
+  llave: ['Llave', 'llaves?|cerradura|candado', 28, 28, () => pie + '<circle cx="-5" r="4" fill="none" stroke="' + ORO + '" stroke-width="2.400"/>' + p('M-1 0H9M6 0V4M9 0V4', null, ORO, 2.4)],
+  campana: ['Campana', 'campanas?|campanilla|cascabel|gong', 28, 28, () => pie + p('M-8 6Q-5 3 -5 -3Q-5 -8 0 -8T5 -3Q5 3 8 6Z', ORO) + c(0, 7.5, 2, MAD2)],
+  musica: ['Instrumento musical', 'la[úu]d|arpa|lira|flautas?|vihuela|tambor|cuerno|trompeta|c[íi]tara', 40, 22, () => p('M-18 0Q-17 -10 -6 -8Q2 -6 4 -2V2Q2 6 -6 8Q-17 10 -18 0Z', MAD) + c(-8, 0, 3, NEG) + r(3, -2, 15, 4, MAD2) + p('M-14 -1H17M-14 1H17', null, PER, .7)],
+  reloj: ['Reloj', 'reloj|clepsidra', 28, 28, () => pie + p('M-6 -8H6L1 0L6 8H-6L-1 0Z', VID) + p('M-4 7Q0 2 4 7Z', ORO) + p('M-7 -8.500H7M-7 8.500H7', null, MAD2, 2.4)],
+  gema: ['Piedra o gema', 'piedras?|gemas?|cristal(?:es)?|joyas?|perla|rub[íi]|esmeralda|zafiro|diamante|[áa]mbar|amatista|guijarro', 28, 28, () => pie + p('M-7 -3L-3 -8H3L7 -3L0 8Z', '#7ec0ff') + p('M-7 -3H7M-3 -8L0 -3L3 -8M0 -3V8', null, '#2f6a88', 1)],
+  figurilla: ['Figurilla', 'figurillas?|figura|estatuilla|mu[ñn]ec[oa]|[íi]dolo|t[óo]tem', 28, 28, () => pie + c(0, -5, 3.4, '#b9ada0') + p('M-5 8Q-6 -1 0 -1T5 8Z', '#b9ada0')],
+  calavera: ['Calavera o hueso', 'calaveras?|cr[áa]neo|huesos?|colmillo|garra', 28, 28, () => pie + p('M-7 -1Q-7 -9 0 -9T7 -1Q7 3 4 4V8H-4V4Q-7 3 -7 -1Z', '#efe8de') + punto(-2.8, -2, 2, NEG) + punto(2.8, -2, 2, NEG)],
+  herramienta: ['Herramienta', 'martillo|tenazas?|cincel|sierra|punz[óo]n|agujas?|tijeras?|herramientas?|pala|azada', 28, 28, () => pie + p('M-6 7L3 -3', null, MAD2, 3) + p('M-2 -7L7 2L9 -1L1 -9Z', MET)],
+  cuerda: ['Cuerda', 'cuerdas?|soga|cadenas?|l[áa]tigo|red', 28, 28, () => c(0, 0, 11, 'none').replace(INK, '#a98256').replace('1.3', '4') + c(0, 0, 6, 'none').replace(INK, '#8a6a44').replace('1.3', '4') + p('M8 7L13 11', null, '#a98256', 3.4)],
+  espada: ['Espada', 'espadas?|sable|cimitarra|estoque|mandoble|gladio', 42, 14, () => p('M-9 -2.500H15L20 0L15 2.500H-9Z', '#cfd3da') + p('M-9 -6V6', null, ORO, 3) + p('M-10 0H-18', null, MAD2, 3.6) + punto(-19, 0, 2.2, ORO)],
+  daga: ['Daga o cuchillo', 'dagas?|pu[ñn]al|cuchillos?|navaja|hoz', 28, 28, () => pie + '<g transform="rotate(-45)">' + p('M-2 -2H7L10 0L7 2H-2Z', '#cfd3da') + p('M-2 -4V4', null, ORO, 2) + p('M-3 0H-9', null, MAD2, 3) + '</g>'],
+  hacha: ['Hacha o maza', 'hachas?|mazas?|alabarda|mangual|garrote', 42, 20, () => p('M-19 0H16', null, MAD2, 3.4) + p('M8 -2Q6 -9 12 -10Q20 -6 18 0Q14 -2 8 -2Z', MET)],
+  lanza: ['Lanza', 'lanzas?|jabalina|tridente|pica', 80, 10, () => p('M-38 0H26', null, MAD2, 3) + p('M24 -4L38 0L24 4L27 0Z', '#cfd3da')],
+  arco: ['Arco o ballesta', 'arcos?|ballestas?|flechas?|virotes?|carcaj|honda', 60, 18, () => p('M-28 6Q-16 -9 0 -6T28 6', null, MAD2, 3.2) + p('M-28 6H28', null, INK, 1) + p('M0 8V-9M-3 -6L0 -10L3 -6', null, MET, 1.6)],
+  escudo: ['Escudo', 'escudos?|rodela|broquel|adarga', 30, 30, () => c(0, 0, 14, '#8f2a20') + '<circle r="11" fill="none" stroke="' + ORO + '" stroke-width="2"/>' + c(0, 0, 4, MET)],
+  armadura: ['Armadura o yelmo', 'armaduras?|coraza|cota|loriga|yelmo|casco|peto|celada', 32, 28, () => p('M-14 -9L-6 -12Q0 -7 6 -12L14 -9L11 -1L9 -3V12H-9V-3L-11 -1Z', '#b8bdc6') + p('M0 -8V12M-8 3H8M-8 7H8', null, '#6d727c', 1.2)],
+  alfombra: ['Alfombra o tapiz', 'alfombras?|tapiz|tapices|estera|manta|estandarte|bandera', 60, 40, () => r(-29, -19, 58, 38, '#8f2a20') + r(-24, -14, 48, 28, 'none').replace(INK, ORO) + p('M0 -9L12 0L0 9L-12 0Z', ORO) + p('M-29 -16H-32M-29 -8H-32M-29 0H-32M-29 8H-32M-29 16H-32M29 -16H32M29 -8H32M29 0H32M29 8H32M29 16H32', null, ORO, 1.4)],
+  escoba: ['Escoba', 'escobas?|plumero|fregona', 58, 16, () => p('M-28 0H10', null, MAD2, 3) + p('M9 -3L27 -7V7L9 3Z', '#d9b04a') + p('M13 0H26M13 -2L26 -4M13 2L26 4', null, '#8a6414', .9)],
+  automata: ['Autómata o sirviente', 'aut[óo]matas?|esqueletos?|g[óo]lem|sirvientes?|homúnculo|criado|guardi[áa]n', 26, 22, () => e(0, 2, 11, 6, '#d8d3c4') + p('M-7 0V4M-3 -2V7M3 -2V7M7 0V4', null, NEG, 1.2) + c(0, -2, 5.5, '#efe8de') + punto(-2, -3, 1.4, VIO) + punto(2, -3, 1.4, VIO)],
+  atril: ['Atril', 'facistol|atril(?:es)?', 'atril'], maceta: ['Maceta', 'macet(?:a|as|ero|eros)|tiesto|planta|flor', 'maceta'], espejo: ['Espejo', 'espejos?', 'espejo'], caldero: ['Caldero', 'calderos?|marmita|olla|puchero', 'caldero'],
+  orbe: ['Orbe', 'orbes?|esferas?|bolas?', 'orbe'], alambique: ['Alambique', 'alambiques?|destilador|retorta', 'alambique'], balanza: ['Balanza', 'balanzas?|b[áa]scula', 'balanza'], astrolabio: ['Astrolabio', 'astrolabios?|br[úu]jula|sextante', 'astrolabio'],
+  brasero: ['Brasero', 'braseros?|pebetero|incensario|estufa', 'brasero'], chimenea: ['Chimenea', 'chimeneas?|hogar', 'chimenea'], forja: ['Forja', 'forja|fragua|horno|yunque', 'forja'], telar: ['Telar', 'telar|rueca', 'telar'],
+  estatua: ['Estatua', 'estatuas?|busto', 'estatua'], trono: ['Trono o silla', 'tronos?|sillas?|sill[óo]n|asiento|taburete', 'trono'], mesa: ['Mesa', 'mesas?|escritorio|banco|tablero', 'banco'], cama: ['Cama', 'camas?|lecho|jerg[óo]n', 'cama'],
+  estanteria: ['Estantería', 'estanter[íi]as?|librer[íi]a|estante', 'estanteria'], armario: ['Armario', 'armarios?|alacena', 'armario'], fuente: ['Fuente o pila', 'fuentes?|pila|pileta|aguamanil', 'pila'], altar: ['Altar', 'altar', 'altar'],
+  puerta: ['Puerta o portal', 'puertas?|portal|arco de piedra', 'portal'], retrato: ['Cuadro', 'cuadros?|retratos?|lienzo', 'retrato'], mecanismo: ['Mecanismo', 'mecanismos?|m[áa]quina|artilugio|ingenio', 'mecanismo'], jaula: ['Jaula', 'jaulas?', 'jaula'],
+  otro: ['Otro', '', 'magico']
+};
+Object.keys(OBJETOS).forEach(k => { const o = OBJETOS[k]; if (o.length > 3) { DIB['ob_' + k] = [o[2], o[3], o[4]]; o[2] = 'ob_' + k; } });
+/* qué es un objeto mágico por su nombre o, si no lo dice, por su nota (la primera palabra que lo diga) o por su clase en la armería */
+const DE_CLASE = { 'Arma mágica': 'espada', 'Escudo mágico': 'escudo', 'Armadura mágica': 'armadura' };
+const RE_OBJ = Object.keys(OBJETOS).filter(k => OBJETOS[k][1]).map(k => [k, new RegExp('(?:^|[^a-záéíóúüñ])(?:' + OBJETOS[k][1] + ')(?![a-záéíóúüñ])', 'i')]);
+const porTexto = t => RE_OBJ.map(([k, re]) => { const m = re.exec(t || ''); return m && [m.index, k]; }).filter(Boolean).sort((a, b) => a[0] - b[0]).map(q => q[1])[0];
+const queObjeto = o => porTexto(o.n) || DE_CLASE[o.clase] || porTexto(o.nota) || 'otro';
+const dibObjeto = o => (OBJETOS[o.dib] || OBJETOS[queObjeto(o)])[2];
 
 /* ---- lo que se pinta en el suelo: [radio, dibujo] */
 const SUELO = {
@@ -229,4 +307,4 @@ VD_DIB['Entorno Natural'] = FUERA.arbol; VD_DIB['Entorno Idílico'] = FUERA.flor
 const enCuadro = t => [Math.max(DIB[t][0], DIB[t][1]) / 2 + 3, DIB[t][2]];
 [['Grandes Almacenes', 'alacena'], ['Estudio', 'vitrinas'], ['Entrada Majestuosa', 'columnas'], ['Infestado', 'criatura']].forEach(([n, t]) => { VD_DIB[n] = enCuadro(t); });
 
-export { DIB, enCuadro, FUERA, SUELO, VD_DIB };
+export { COMPACTOS, DIB, dibObjeto, enCuadro, FUERA, OBJETOS, queObjeto, SUELO, VD_DIB };

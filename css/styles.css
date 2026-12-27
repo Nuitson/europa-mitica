@@ -1294,6 +1294,10 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .lab-ico { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -.42em; margin-right: .4em; color: var(--blood); }
 .lab-ico svg { width: 100%; height: 100%; display: block; }
 .stat .l:has(.lab-ico) { white-space: nowrap; letter-spacing: .04em; }
+.lab-esp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; padding: 9px 16px; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; }
+.lab-esp-l { font: 500 11.5px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-right: 4px; }
+.lab-esp-c { padding: 1px 10px; border: 1px solid var(--rule); border-radius: 999px; font: 400 16px/1.5 var(--f-body); }
+.stats .stat[tabindex], .lab-esp { cursor: help; }
 .lab-formas { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 8px; }
 .lab-forma { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 4px 8px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); color: var(--ink-2); font: 500 12.5px/1.2 var(--f-ui); text-align: center; cursor: pointer; }
 .lab-forma:hover { border-color: var(--blood); }
@@ -1325,6 +1329,9 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 @media (max-width: 560px) { .lab-tam-f { grid-template-columns: minmax(0, 1fr); } }
 .lab-habs, .lab-exs { display: flex; flex-direction: column; gap: 8px; }
 .lab-hab { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) 74px minmax(0, 1.5fr) 32px; gap: 8px; align-items: center; }
+.lab-hab-n { grid-column: 1 / -1; margin: 0; }
+.lab-hab-q { display: flex; align-items: center; gap: 8px; }
+.lab-hab-q svg { width: 34px; height: 34px; flex: none; }
 .lab-hab-h span { font: 500 11px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .lab-ex { display: grid; grid-template-columns: 40px minmax(0, 1.2fr) 74px minmax(0, 1.5fr) 32px; gap: 8px; align-items: center; }
 .lab-hab > *, .lab-ex > * { min-width: 0; }
@@ -1355,6 +1362,9 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .lab-da-b.vacio { border-style: dashed; color: var(--blood-ink); }
 .lab-da-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
 .labt-ico svg { width: 100%; height: 100%; display: block; }
+/* what a magic item is, in its card */
+.lab-ed .lab-vd-c > .lab-tams { flex: 1 0 100%; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); max-height: 340px; overflow-y: auto; }
+.lab-cam-t small { color: var(--ink-2); font-style: italic; }
 .labt-dib { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
 .labt-dib .vdt-it { align-items: center; }
 .labt-dib .vdt-b { display: flex; align-items: center; gap: 12px; }
@@ -1363,6 +1373,11 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .lab-res { display: flex; flex-direction: column; gap: 8px; }
 /* el esquema del laboratorio (labplano.js): un pergamino con sus colores, también con el tema oscuro, y la leyenda debajo */
 .lp { display: flex; flex-direction: column; gap: 10px; }
+.lp-sitio { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 400 15.5px/1.35 var(--f-body); color: var(--ink-2); }
+.lp-sitio b { color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.lp-no { padding: 10px 14px; border-left: 4px solid var(--blood); border-radius: 4px; background: var(--blood-soft); }
+.lp-no[hidden] { display: none; }
+.lp-no p { margin: 3px 0 0; }
 .lp-plano { border: 1px solid #b48f5f; border-radius: 10px; padding: 10px; background: radial-gradient(circle at 50% 45%, #ecd9b6, #d9bd90 75%, #c9a874); }
 .lp-svg { display: block; width: 100%; height: auto; max-height: min(86vh, 860px); margin: 0 auto; }
 .lp-svg .lp-e { cursor: help; transition: filter .12s; }

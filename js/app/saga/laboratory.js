@@ -25,8 +25,9 @@ import { LAB_COMUNES, LAB_DISPOSICION, LAB_EJ_OBJ, LAB_ESTANDAR, LAB_HECHIZOS, L
 import { anotaInformidad } from './informidad.js';
 import { ampliable, campoImg, conFoto, guardaFoto, guardaImagen, miniatura } from './imagenes.js';
 import { autoGuardado, restaura } from './autoguardado.js';
-import { camarasDe, esquemaLab, FORMAS_SALA, TIPOS_CAMARA } from './labplano.js';
-import { conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeTam, hechizosDe, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj } from './labmenus.js';
+import { camarasDe, esquemaLab, faltaSitio, FORMAS_SALA, habitacionesVd, modeloLab, TIPOS_CAMARA } from './labplano.js';
+import { conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeObjeto, eligeTam, hechizosDe, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj } from './labmenus.js';
+import { conCaja, ocultaDescripcion } from './hechizotip.js';
 
 let LD = null, LD_P = null;
 /* las reglas del libro: se piden la primera vez que hacen falta; al llegar, se vuelve a pintar */
@@ -39,6 +40,9 @@ function labData() {
 const PTS = { Mayor: 3, Menor: 1 };
 const tipoTxt = d => d.clase + ' ' + (d.valor || '').toLowerCase() + ' de ' + d.cat.toLowerCase().replace('sobrenatural', 'lo sobrenatural');
 const artesDe = D => D.tecnicas.concat(D.formas);
+// the box over a Virtue or Flaw of a laboratory (hechizotip.js): what it is, what it changes and the book's text
+const conTextoVd = (el, d) => conCaja(el, () => [h('b', { text: d.n }), h('div', { class: 'hz-pop-h' }, [h('span', { class: 'info-lv', text: tipoTxt(d) }), efectoTxt(d) ? h('span', { class: 'hz-pop-r', text: efectoTxt(d) }) : null]),
+  ...String(d.txt || '').split(/\n+/).filter(p => p.trim()).map(p => h('p', { text: p.trim() }))]);
 /* los ajustes que dependen de algo («+(Inteligencia + Teoría Mágica del ayudante) Calidad General»): [[texto, Característica]] */
 const variables = d => (d.var || []).map(t => /^\+\((.+)\) (Calidad General|Seguridad)$/.exec(t)).filter(Boolean).map(m => [m[1], m[2]]);
 /* Calefacción Mágica e Iluminación Mágica funcionan como la de Calidad o la Excesiva (x.alt), sin su Mantenimiento ni su sitio */
@@ -174,6 +178,34 @@ function efectoTxt(d) {
 const fmt = v => v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0';
 const espTxt = esp => Object.keys(esp).sort((a, b) => esp[b] - esp[a]).map(k => k + ' ' + esp[k]).join(', ');
 
+/* ---------- la barra de Características: lo que hace cada una sale al pasar el ratón (o con el teclado) por su casilla */
+const PUNTOS_TXT = p => p ? 'Virtudes ' + p.virtudes + ' − Defectos ' + p.defectos + ' = ' + p.neto + ' puntos, de ' + p.limite + ' que caben (Tamaño + Perfeccionamiento).' : 'Sumados al otro (Tamaño + Perfeccionamiento) dan los puntos de Virtudes y Defectos que caben.';
+function explicaCar(k, v, puntos) {
+  const a = Math.abs(v);
+  if (k === 'Tamaño' || k === 'Perfeccionamiento') return [PUNTOS_TXT(puntos), k === 'Tamaño' && puntos && puntos.ocupado !== v ? 'Entre paréntesis, el Tamaño ocupado.' : ''];
+  if (k === 'Calidad General') return ['Se suma a todos sus Totales de Laboratorio (no al enseñar ni al escribir).'];
+  if (k === 'Mantenimiento') return ['Su coste de construcción y anual cambia con él (Alianzas, sección 5: Riqueza y Pobreza).'];
+  if (k === 'Seguridad') return [v > 0 ? v + ' dado(s) de pifia menos en el laboratorio.' : v < 0 ? 'Laboratorio inseguro: cada estación, un dado simple ≤ ' + a + ' puede ser un accidente, y tira ' + a + ' dado(s) de pifia más.'
+    : 'Positiva, quita dados de pifia en el laboratorio. Negativa, lo hace inseguro: accidentes y más dados de pifia.'];
+  if (k === 'Informidad') return [v > 0 ? 'Cada estación, un dado simple ≤ ' + v + ' tuerce lo que salga de su trabajo (efecto secundario o modificado).' : 'Por encima de 0, cada estación puede torcer lo que salga de su trabajo (efecto secundario o modificado).'];
+  if (k === 'Salubridad') return [fmt(v) + ' a las tiradas de recuperación de heridas, y ' + fmt(Math.floor(v / 2)) + ' a las Condiciones de Vida si pasa allí medio año.'];
+  if (k === 'Estética') return [v ? a * 5 + ' puntos de experiencia en una Reputación apropiada.' : 'Cada punto, positivo o negativo, da 5 puntos de experiencia en una Reputación apropiada.'];
+  return [];
+}
+const conAyuda = (el, titulo, valor, textos) => {
+  el.tabIndex = 0;
+  return conCaja(el, () => [h('b', { text: titulo }), valor ? h('div', { class: 'hz-pop-h' }, [h('span', { class: 'info-lv', text: valor })]) : null, ...textos.filter(Boolean).map(t => h('p', { text: t }))].filter(Boolean));
+};
+/* barra y, debajo, las Especializaciones; ocupado: el Tamaño ocupado, si se enseña entre paréntesis */
+function barraLab(claves, car, esp, puntos, ocupado) {
+  const barra = conIconos(R.stats({ items: claves.map(k => ({ l: k, v: fmt(numv(car[k])) + (k === 'Tamaño' && ocupado != null ? ' (' + fmt(ocupado) + ')' : '') })) }));
+  barra.querySelectorAll('.stat').forEach((el, i) => conAyuda(el, claves[i], fmt(numv(car[claves[i]])), explicaCar(claves[i], numv(car[claves[i]]), puntos)));
+  const ks = Object.keys(esp).sort((a, b) => esp[b] - esp[a]);
+  const caja = h('div', { class: 'lab-esp' }, [h('span', { class: 'lab-esp-l', text: 'Especializaciones' })].concat(ks.length ? ks.map(k => h('span', { class: 'lab-esp-c' }, [k + ' ', h('b', { text: fmt(numv(esp[k])) })])) : [h('span', { class: 'fh', text: 'ninguna' })]));
+  conAyuda(caja, 'Especializaciones', ks.length ? espTxt(esp) : '', ['Las de un Arte se suman a los Totales de Laboratorio con ese Arte (no a los de avance).', 'Las de una actividad se suman cuando se hace esa actividad.']);
+  return [barra, caja];
+}
+
 /* ---------- el plano del laboratorio: una imagen subida con la saga (lab.plano = { id }), como las de la crónica;
    va en la hoja de Laboratorio del libro (pág. 181), y la que ningún otro laboratorio usa se borra con él */
 const PLANO_MAX = 1600, SUBIDOS = {};
@@ -226,6 +258,7 @@ function pjLab(content, id, pj) {
   const disenar = conIcono(h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjeto({ pjId: id }) }, 'Diseñar un objeto mágico'), 'anillo'), asist = h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabAsist(id) }, 'Asistentes de laboratorio');
   const imprimir = h('button', { type: 'button', class: 'btn ghost', title: 'Las dos hojas de Laboratorio de «Alianzas», rellenas con su laboratorio y su sanctum, en una pestaña nueva', onclick: () => import('./hojasimp.js').then(m => m.imprimirLab(id)) }, 'Imprimir la hoja de laboratorio');
   if (mio) content.appendChild(h('div', { class: 'actions lab-acts' }, [
+    lab ? h('button', { type: 'button', class: 'btn', onclick: () => openLabEditor(lab._id, id) }, 'Editar el laboratorio') : null,
     h('button', { type: 'button', class: 'btn', onclick: () => openLabEditor(null, id) }, 'Crear un laboratorio'),
     h('button', { type: 'button', class: 'btn', onclick: () => openLabChooser(id) }, 'Elegir un laboratorio'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLab(id) }, 'Generar un laboratorio'), disenar, asist, imprimir]));
@@ -244,20 +277,9 @@ function pjLab(content, id, pj) {
   { const f = ampliable(miniatura(lab.img || null, 'laboratorio', 'img-l', 'Imagen del laboratorio'), lab.n || 'Laboratorio');
     content.appendChild(h('div', { class: 'lab-foto' }, mio ? conFoto(f, lab.n || 'el laboratorio', lab.img, 'laboratorio', guardaFoto('laboratorios', 'lab', lab._id)) : f)); }
   if (lab.ejemplo) content.appendChild(h('p', { class: 'fh', text: 'Copiado del laboratorio de ejemplo «' + lab.ejemplo + '» de Alianzas.' }));
-  content.appendChild(conIconos(R.stats({ items: (D ? D.car : Object.keys(car)).map(k => ({ l: k, v: k === 'Tamaño' && c.puntos && c.puntos.ocupado !== numv(lab.tam) ? fmt(numv(car[k])) + ' (' + fmt(c.puntos.ocupado) + ')' : fmt(numv(car[k])) })) })));
+  content.append(...barraLab(D ? D.car : Object.keys(car), car, esp, c.puntos, c.puntos && c.puntos.ocupado !== numv(lab.tam) ? c.puntos.ocupado : null));
   if (c.puntos) content.appendChild(h('p', { class: 'fh', text: 'Virtudes ' + c.puntos.virtudes + ' − Defectos ' + c.puntos.defectos + ' = ' + c.puntos.neto + ' puntos, de ' + c.puntos.limite + ' que caben (Tamaño + Perfeccionamiento). Entre paréntesis, el Tamaño ocupado.' }));
   esquemaSec(content, lab, D, pj);
-  // lo que hace en sus totales
-  const efectos = [];
-  if (numv(car['Calidad General'])) efectos.push('Calidad General ' + fmt(numv(car['Calidad General'])) + ' a todos sus Totales de Laboratorio (no al enseñar ni al escribir).');
-  const ks = Object.keys(esp);
-  if (ks.length) efectos.push('Especializaciones: ' + espTxt(esp) + '. Las de un Arte se suman a los Totales de Laboratorio con ese Arte (no a los de avance); las de una actividad, cuando se hace esa actividad.');
-  if (numv(car['Seguridad'])) efectos.push(numv(car['Seguridad']) > 0 ? 'Seguridad ' + fmt(numv(car['Seguridad'])) + ': ' + numv(car['Seguridad']) + ' dado(s) de pifia menos en el laboratorio.' : 'Seguridad ' + fmt(numv(car['Seguridad'])) + ': laboratorio inseguro; cada estación, un dado simple ≤ ' + Math.abs(numv(car['Seguridad'])) + ' puede ser un accidente, y tira ' + Math.abs(numv(car['Seguridad'])) + ' dado(s) de pifia más.');
-  if (numv(car['Salubridad'])) efectos.push('Salubridad ' + fmt(numv(car['Salubridad'])) + ' a las tiradas de recuperación de heridas, y ' + fmt(Math.floor(numv(car['Salubridad']) / 2)) + ' a las Condiciones de Vida si pasa allí medio año.');
-  if (numv(car['Informidad']) > 0) efectos.push('Informidad ' + fmt(numv(car['Informidad'])) + ': cada estación, un dado simple ≤ ' + numv(car['Informidad']) + ' tuerce lo que salga de su trabajo (efecto secundario o modificado).');
-  if (numv(car['Estética'])) efectos.push('Estética ' + fmt(numv(car['Estética'])) + ': ' + Math.abs(numv(car['Estética'])) * 5 + ' puntos de experiencia en una Reputación apropiada.');
-  if (numv(car['Mantenimiento'])) efectos.push('Mantenimiento ' + fmt(numv(car['Mantenimiento'])) + ': su coste de construcción y anual cambia (Alianzas, sección 5: Riqueza y Pobreza).');
-  if (efectos.length) { content.appendChild(h('h3', { text: 'Lo que hace en su trabajo' })); content.appendChild(h('ul', { class: 'lab-ef-l' }, efectos.map(t => h('li', { text: t })))); }
   // virtudes y defectos
   content.appendChild(h('h3', { text: 'Virtudes y defectos' }));
   if ((lab.vd || []).length) {
@@ -265,7 +287,8 @@ function pjLab(content, id, pj) {
       const d = D && D.vd.find(v => v.n === x.n) && efectivo(D.vd.find(v => v.n === x.n), x, D);
       const o = x.por && (lab.obj || []).find(z => z.id === x.por);
       const extra = [o ? 'Por ' + (o.n || 'un objeto') + ', sin ocupar sitio' : '', COMO[x.n] ? 'Como ' + comoDe(x) + ', sin Mantenimiento' : '', x.dist ? 'Distintivo: ' + x.dist : '', (x.sel || []).filter(Boolean).length ? 'Especialización: ' + x.sel.filter(Boolean).join(', ') : '', x.nota || ''].filter(Boolean).join(' · ');
-      return h('li', { class: d && d.clase === 'Defecto' ? 'def' : null }, [dibujoVd(x.n), h('b', { text: x.n }), d ? h('span', { class: 'vtag', text: tipoTxt(d) }) : null, d ? h('span', { class: 'lab-ef', text: efectoTxt(d) }) : null, extra ? h('span', { class: 'fh', text: extra }) : null]);
+      const li = h('li', { class: d && d.clase === 'Defecto' ? 'def' : null, tabindex: d ? '0' : null }, [dibujoVd(x.n), h('b', { text: x.n }), d ? h('span', { class: 'vtag', text: tipoTxt(d) }) : null, d ? h('span', { class: 'lab-ef', text: efectoTxt(d) }) : null, extra ? h('span', { class: 'fh', text: extra }) : null]);
+      return d ? conTextoVd(li, d) : li;
     })));
   } else content.appendChild(h('p', { class: 'note', text: 'Ninguno: un laboratorio estándar.' }));
   // objetos mágicos y hechizos
@@ -354,6 +377,7 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
   const lista = h('div', { class: 'lab-vds' }), res = h('div', { class: 'lab-res' });
   const draw = () => { drawList(); drawObjs(); drawHab(); drawExtras(); drawRes(); };
   function drawList() {
+    ocultaDescripcion();
     lista.innerHTML = '';
     if (!d.vd.length) { lista.appendChild(h('p', { class: 'note', text: 'Ninguna: un laboratorio estándar.' })); return; }
     d.vd.forEach((x, i) => {
@@ -377,11 +401,13 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
       if (dd.n === 'Estudio') ctl.push(field('Estética', sel([['1', '+1'], ['2', '+2'], ['3', '+3']], String(x.val || 1), v => { x.val = Number(v); drawRes(); })));
       if (dd.n === 'Sin Decorar') ctl.push(field('Pierde 1 punto', sel([['', '— la más alta —']].concat(D.actividades.concat(artesDe(D))), (x.sel || [])[0] || '', v => { x.sel = [v]; drawRes(); })));
       ctl.push(field('Nota', inp(x.nota || '', v => { x.nota = v; }, { placeholder: 'Detalle: de qué es, dónde…' })));
-      lista.appendChild(h('div', { class: 'lab-vd' }, [
+      const fila = h('div', { class: 'lab-vd' }, [
         h('div', { class: 'lab-vd-h' }, [dibujoVd(dd.n), h('b', { text: dd.n }), h('span', { class: 'vtag', text: tipoTxt(dd) }), h('span', { class: 'lab-ef', text: efectoTxt(dd) }),
           x.por ? h('span', { class: 'vtag', text: 'por ' + ((d.obj.find(o => o.id === x.por) || {}).n || 'un objeto') + ', sin ocupar sitio' })
             : h('button', { type: 'button', class: 'lnk', onclick: () => { d.vd.splice(i, 1); draw(); } }, 'Quitar')]),
-        h('div', { class: 'lab-vd-c' }, ctl)]));
+        h('div', { class: 'lab-vd-c' }, ctl)]);
+      conTextoVd(fila.firstChild, efectivo(dd, x, D));
+      lista.appendChild(fila);
     });
   }
   const CARS = D.car.filter(k => k !== 'Tamaño' && k !== 'Perfeccionamiento'), ESPS = D.actividades.concat(artesDe(D));
@@ -399,18 +425,22 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
       const otorga = h('div', { class: 'fld lab-da' }, [h('span', { class: 'fl', text: 'Virtud o Defecto que otorga' }), h('div', { class: 'lab-da-f' }, [
         h('button', { type: 'button', class: 'lab-da-b' + (o.vd ? '' : ' vacio'), onclick: () => openLabVdObj(o, d, D, elige, draw) }, da ? [dibujoVd(da.n), h('span', { class: 'lab-da-t' }, [h('b', { text: da.n }), h('span', { class: 'vtag', text: tipoTxt(da) }), h('span', { class: 'lab-ef', text: efectoTxt(da) })])] : [h('span', { text: o.vd || 'Elegir virtud o defecto' })]),
         o.vd ? h('button', { type: 'button', class: 'lnk', onclick: () => { elige(''); draw(); } }, 'Quitarla') : null])]);
+      // what it is, for its drawing: by its name, or the one chosen
+      const tit = h('b', { text: o.n || 'Sin nombre' });
+      const cosa = (o.tipo || 'objeto') === 'objeto' ? eligeObjeto(o, v => { if (v) o.dib = v; else delete o.dib; drawRes(); }) : null;
       const ctl = [
-        field('Nombre', inp(o.n || '', v => { o.n = v; }, { placeholder: 'El Facistol de Hespera' })),
+        field('Nombre', inp(o.n || '', v => { o.n = v; tit.textContent = v || 'Sin nombre'; if (cosa) cosa.pinta(); drawRes(); }, { placeholder: 'El Facistol de Hespera' })),
         field('Qué es', sel(TIPOS, o.tipo || 'objeto', v => { o.tipo = v; draw(); })),
         field('Nivel del efecto', inp(o.nivel == null ? '' : o.nivel, v => { o.nivel = v; pinta(); drawRes(); }, { type: 'number', step: '5', inputmode: 'numeric' })),
         field('Diseño (Artes)', inp(o.artes || '', v => { o.artes = v; drawRes(); }, { placeholder: 'ReHe 15 (Base 10, +1 Concentración)' })),
+        cosa ? h('div', { class: 'fld lab-cosa' }, [h('span', { class: 'fl', text: 'Qué objeto es' }), cosa.boton]) : null, cosa ? cosa.panel : null,
         otorga,
         field('Características', inp(modsTxt(o.car), v => { o.car = leeMods(v, CARS); pinta(); drawRes(); }, { placeholder: 'Calidad General +1, Seguridad +1' })),
         field('Especializaciones', inp(modsTxt(o.esp), v => { o.esp = leeMods(v, ESPS); pinta(); drawRes(); }, { placeholder: 'Herbam +2, Experimentación +1' }))];
       if (o.tipo === 'hechizo') ctl.push(field('Lo que cuesta lanzarlo a menudo', sel([['Informidad', '+1 Informidad'], ['Seguridad', '−1 Seguridad']], o.pena || 'Informidad', v => { o.pena = v; drawRes(); })));
       ctl.push(field('Nota', inp(o.nota || '', v => { o.nota = v; }, { placeholder: 'Qué hace, dónde está…' })));
       objLista.appendChild(h('div', { class: 'lab-vd' }, [
-        h('div', { class: 'lab-vd-h' }, [h('b', { text: o.n || 'Sin nombre' }), h('span', { class: 'vtag', text: (TIPOS.find(t => t[0] === (o.tipo || 'objeto')) || TIPOS[0])[1] }), gasto,
+        h('div', { class: 'lab-vd-h' }, [tit, h('span', { class: 'vtag', text: (TIPOS.find(t => t[0] === (o.tipo || 'objeto')) || TIPOS[0])[1] }), gasto,
           h('button', { type: 'button', class: 'lnk', onclick: () => { quitaObj(o); draw(); } }, 'Quitar')]),
         h('div', { class: 'lab-vd-c' }, ctl)]));
     });
@@ -418,31 +448,58 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
   const meteObj = o => { d.obj.push(Object.assign({ id: 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), n: '', tipo: 'objeto', car: {}, esp: {} }, o)); };
   const nuevoObj = o => { meteObj(o); draw(); };
   const quitaObj = o => { d.vd = d.vd.filter(x => x.por !== o.id); d.obj = d.obj.filter(x => x !== o); };
+  // whether something more fits: with it (x: what changes of the laboratory) nothing else is left out of the plan
+  const sinSitio = x => faltaSitio(Object.assign({}, d, x), D, pj.sanctum);
+  const cabe = x => sinSitio(x) <= sinSitio({});
+  // a number that takes up space (m², how many): what is written or, if it does not fit, the most that does, and why
+  const conSitio = (de, a, prueba) => { if (a <= de || prueba(a)) return a; let lo = de, hi = a; while (hi - lo > 1) { const m = Math.floor((lo + hi) / 2); if (prueba(m)) lo = m; else hi = m; } return lo; };
+  const NO_CABE = 'Quita antes otra cosa o una habitación, o sube el Tamaño o el Perfeccionamiento.';
   // the rooms: those the plan would draw by itself, until one is added, changed or taken away; then they are the laboratory's own
   const habs = h('div', { class: 'lab-habs' });
   const misHab = () => { if (!Array.isArray(d.camaras)) d.camaras = camarasDe(d, D, pj.sanctum); return d.camaras; };
+  // the rooms that are a Virtue: which one each is, and what to say of one whose Virtue or Flaw does not match
+  const HAB_DICE = { dormitorio: ['Vivienda', 'Dormir en el propio laboratorio es la Virtud Vivienda, y no la tiene.'], galeria: ['Estudio', 'Un cuarto para exponer sus posesiones es la Virtud Estudio, y no la tiene.'] };
+  const diceHab = (x, i, V) => {
+    const v = V.find(q => q.i === i), f = HAB_DICE[x.t];
+    if (v) return h('p', { class: 'note lab-hab-n', text: 'Es la Virtud ' + v.vd + (v.t === 'almacen' && numv(x.sup) < v.sup ? ': ocupa ' + v.sup + ' m² como poco.' : v.vd === 'Estudio' ? ': no le quita sitio al laboratorio.' : '.') });
+    if (x.t === 'almacen' && d.vd.some(q => q.n === 'Sin Almacenes')) return h('p', { class: 'note lab-hab-n', text: 'Tiene el Defecto Sin Almacenes: no sale en el esquema.' });
+    if (!f || V.some(q => q.vd === f[0])) return null;
+    return h('p', { class: 'note lab-hab-n' }, [f[1] + ' ', h('button', { type: 'button', class: 'lnk', onclick: () => { d.vd.push({ n: f[0] }); draw(); } }, 'Añadir ' + f[0])]);
+  };
   function drawHab() {
-    const L = Array.isArray(d.camaras) ? d.camaras : camarasDe(d, D, pj.sanctum);
-    habs.replaceChildren(...(L.length ? [h('div', { class: 'lab-hab lab-hab-h', 'aria-hidden': 'true' }, ['Qué es', 'Nombre', 'm²', 'Descripción', ''].map(t => h('span', { text: t })))] : [h('p', { class: 'note', text: 'Ninguna: solo la sala del laboratorio y su entrada.' })]).concat(L.map((x, i) => {
+    const L = Array.isArray(d.camaras) ? d.camaras : camarasDe(d, D, pj.sanctum), V = habitacionesVd(d, D, pj.sanctum);
+    const deVd = V.filter(v => v.i < 0).map(v => { const t = TIPOS_CAMARA.find(q => q[0] === v.t); return h('div', { class: 'lab-hab lab-hab-v' }, [h('span', { class: 'lab-hab-q' }, [dibujo(t[2]), v.t === 'almacen' ? v.vd : t[1]]),
+      h('span', { text: 'Por la Virtud ' + v.vd }), h('span', { text: v.sup ? Math.round(v.sup) + ' m²' : '—' }), h('span', { text: v.sup ? (v.vd === 'Estudio' ? 'No le quita sitio al laboratorio' : '') : 'Con este Tamaño, una cama y un armario en la propia sala' })]); });
+    habs.replaceChildren(...(L.length || deVd.length ? [h('div', { class: 'lab-hab lab-hab-h', 'aria-hidden': 'true' }, ['Qué es', 'Nombre', 'm²', 'Descripción', ''].map(t => h('span', { text: t })))] : [h('p', { class: 'note', text: 'Ninguna: solo la sala del laboratorio y su entrada.' })]).concat(deVd, L.map((x, i) => {
       const cambia = (k, v) => { misHab()[i][k] = v; drawRes(); }, de = 'Habitación ' + (i + 1) + ': ';
       const tipo = eligeCamara(x.t, de, v => {
           const antes = TIPOS_CAMARA.find(t => t[0] === x.t), t = TIPOS_CAMARA.find(q => q[0] === v), y = misHab()[i];
           // (a name or a size nobody has written goes with the kind)
           if (!y.n || (antes && y.n === antes[1])) y.n = v === 'otra' ? '' : t[1];
-          if (antes && numv(y.sup) === antes[3]) y.sup = t[3];
+          if (antes && numv(y.sup) === antes[3] && (t[3] <= antes[3] || cabe({ camaras: d.camaras.map(z => (z === y ? Object.assign({}, y, { sup: t[3] }) : z)) }))) y.sup = t[3];
           y.t = v; drawHab(); drawRes();
           habs.querySelectorAll('.lab-cam')[i].focus({ preventScroll: true });
       });
       return h('div', { class: 'lab-hab' }, [tipo.boton,
         inp(x.n, v => cambia('n', v), { 'aria-label': de + 'nombre', placeholder: 'Nombre' }),
-        inp(x.sup, v => cambia('sup', v), { type: 'number', min: '1', max: '60', step: '1', inputmode: 'numeric', 'aria-label': de + 'metros cuadrados', placeholder: 'm²' }),
+        h('input', { type: 'number', value: x.sup, min: '2', max: '60', step: '1', inputmode: 'numeric', 'aria-label': de + 'metros cuadrados', placeholder: 'm²', onchange: ev => {
+          const M = Array.isArray(d.camaras) ? d.camaras : L, pide = Math.min(60, Math.max(2, Math.round(numv(ev.target.value)) || 2)), hay = Math.max(2, Math.round(numv(M[i].sup)) || 2);
+          const va = conSitio(hay, pide, n => cabe({ camaras: M.map((z, j) => (j === i ? Object.assign({}, z, { sup: n }) : z)) }));
+          ev.target.value = va; cambia('sup', va);
+          if (va < pide) falta(ev.target, 'No caben ' + pide + ' m²: como mucho, ' + va + '. ' + NO_CABE);
+        } }),
         inp(x.d, v => cambia('d', v), { 'aria-label': de + 'descripción', placeholder: 'Descripción' }),
-        h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (x.n || 'la habitación'), onclick: () => { misHab().splice(i, 1); drawHab(); drawRes(); } }, '×'), tipo.panel]);
+        h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (x.n || 'la habitación'), onclick: () => { misHab().splice(i, 1); drawHab(); drawRes(); } }, '×'), diceHab(x, i, V), tipo.panel]);
     })));
     deSerie.hidden = !Array.isArray(d.camaras);
   }
+  // the size a new room may have (0: none fits)
+  const cabeHab = () => { if (sinSitio({})) return 0; const L = Array.isArray(d.camaras) ? d.camaras : camarasDe(d, D, pj.sanctum); return [6, 4, 2].find(n => cabe({ camaras: L.concat({ n: '', t: 'otra', sup: n, d: '' }) })) || 0; };
+  const noHab = h('p', { class: 'fh', hidden: true, text: 'No cabe otra habitación. ' + NO_CABE });
   const masHab = h('button', { type: 'button', class: 'btn ghost', onclick: () => {
-    misHab().push({ n: '', t: 'otra', sup: 6, d: '' }); drawHab(); drawRes();
+    const m2 = cabeHab();
+    if (!m2) { falta(masHab, 'No cabe otra habitación. ' + NO_CABE); return; }
+    misHab().push({ n: '', t: 'otra', sup: m2, d: '' }); drawHab(); drawRes();
     const F = habs.querySelectorAll('.lab-hab .lab-cam'); if (F.length) F[F.length - 1].focus();
   } }, 'Añadir una habitación');
   const deSerie = h('button', { type: 'button', class: 'lnk', onclick: () => { delete d.camaras; drawHab(); drawRes(); masHab.focus(); } }, (pj.sanctum && (pj.sanctum.camaras || []).length) ? 'Volver a las de su sanctum' : 'Volver a las de siempre');
@@ -451,7 +508,12 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
   function drawExtras() {
     extras.replaceChildren(...(d.extras.length ? d.extras.map(x => h('div', { class: 'lab-ex' }, [dibujo(x.t), 
       inp(x.n, v => { x.n = v; drawRes(); }, { 'aria-label': 'Nombre', placeholder: 'Nombre' }),
-      inp(x.q || 1, v => { x.q = v; drawRes(); }, { type: 'number', min: '1', max: '12', step: '1', inputmode: 'numeric', 'aria-label': 'Cuántos: ' + (x.n || 'elemento') }),
+      h('input', { type: 'number', value: x.q || 1, min: '1', max: '12', step: '1', inputmode: 'numeric', 'aria-label': 'Cuántos: ' + (x.n || 'elemento'), onchange: ev => {
+        const pide = Math.min(12, Math.max(1, Math.round(numv(ev.target.value)) || 1));
+        const va = conSitio(Math.max(1, Math.round(numv(x.q)) || 1), pide, n => cabe({ extras: d.extras.map(z => (z === x ? Object.assign({}, x, { q: n }) : z)) }));
+        ev.target.value = x.q = va; drawRes();
+        if (va < pide) falta(ev.target, 'No caben ' + pide + ': como mucho, ' + va + '. ' + NO_CABE);
+      } }),
       inp(x.nota || '', v => { x.nota = v; drawRes(); }, { 'aria-label': 'Nota de ' + (x.n || 'elemento'), placeholder: 'Nota' }),
       h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (x.n || 'el elemento'), onclick: () => { d.extras = d.extras.filter(y => y !== x); drawExtras(); drawRes(); } }, '×')])) : [h('p', { class: 'note', text: 'Ninguno.' })]));
   }
@@ -465,14 +527,13 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
   // the plan, drawn again a moment after the last change (d: what is in the editor)
   const esq = esquemaLab();
   let tEsq = 0;
-  const pintaEsq = () => esq.update({ lab: d, D: D, sc: pj.sanctum });
+  const pintaEsq = () => { esq.update({ lab: d, D: D, sc: pj.sanctum }); masHab.disabled = !cabeHab(); noHab.hidden = !masHab.disabled; };
   function drawRes() {
     clearTimeout(tEsq); tEsq = setTimeout(pintaEsq, tEsq ? 250 : 0);
     res.innerHTML = '';
     const c = labCalc(d, D);
-    res.appendChild(conIconos(R.stats({ items: D.car.map(k => ({ l: k, v: fmt(c.car[k]) })) })));
+    res.append(...barraLab(D.car, c.car, c.esp, c.puntos));
     res.appendChild(h('p', { class: 'fh', text: 'Puntos: Virtudes ' + c.puntos.virtudes + ' − Defectos ' + c.puntos.defectos + ' = ' + c.puntos.neto + ' de ' + c.puntos.limite + ' (Tamaño + Perfeccionamiento). Tamaño ocupado ' + fmt(c.puntos.ocupado) + '.' }));
-    res.appendChild(h('p', null, [h('b', { text: 'Especializaciones: ' }), document.createTextNode(Object.keys(c.esp).length ? espTxt(c.esp) : 'ninguna')]));
     if (Object.keys(c.todas).filter(k => c.todas[k] > 0).length > Object.keys(c.esp).filter(k => c.esp[k] > 0).length || (d.descartes || []).length) {
       res.appendChild(h('div', { class: 'lab-desc' }, [h('span', { class: 'fh', text: 'Las que cuentan, si sobran (pulsa para descartar o recuperar): ' })].concat(Object.keys(c.todas).filter(k => c.todas[k] > 0).map(k => {
         const fuera = (d.descartes || []).includes(k) || c.sobran.includes(k);
@@ -505,13 +566,13 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
     sub('Forma y tamaño'), formas,
     h('div', { class: 'fld-row lab-tam-f' }, [
       h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Tamaño base' }), tamano.boton]),
-      field('Perfeccionamiento', inp(d.perf, v => { d.perf = v; drawList(); drawRes(); }, { type: 'number', step: '1', inputmode: 'numeric' }))]), tamano.panel,
+      field('Perfeccionamiento', inp(d.perf, v => { d.perf = v; drawList(); drawHab(); drawRes(); }, { type: 'number', step: '1', inputmode: 'numeric' }))]), tamano.panel,
     sub('Virtudes y defectos'), lista, fila([h('button', { type: 'button', class: 'btn', onclick: () => openLabVd(d, D, draw) }, 'Elegir virtudes y defectos')]),
     sub('Objetos mágicos y hechizos'), objLista,
     fila([bArm, bHz, h('button', { type: 'button', class: 'btn ghost', onclick: () => nuevoObj({}) }, 'Escribir un objeto'), h('button', { type: 'button', class: 'btn ghost', onclick: () => nuevoObj({ tipo: 'hechizo' }) }, 'Escribir un hechizo')]),
     faltan ? h('p', { class: 'fh', text: faltan }) : null,
-    sub('Habitaciones'), habs, fila([masHab, deSerie]),
-    sub('Otros elementos'), extras, fila([h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabElementos(d, draw) }, 'Añadir elementos')]),
+    sub('Habitaciones'), habs, fila([masHab, deSerie]), noHab,
+    sub('Otros elementos'), extras, fila([h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabElementos(d, draw, { cabe: L => cabe({ extras: L }), espacio: () => modeloLab(d, D, pj.sanctum).espacio, no: NO_CABE }) }, 'Añadir elementos')]),
     sub('Descripción'),
     field('Rasgos de personalidad', inp(d.rasgos, v => { d.rasgos = v; }, { placeholder: 'Extravagante +1…' })),
     field('Distintivos y foco', inp(d.foco, v => { d.foco = v; }, { placeholder: 'Un gran caldero de cobre en el centro…' })),
