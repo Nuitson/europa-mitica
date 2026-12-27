@@ -8,6 +8,7 @@
    Las reuniones van en concilio/{id} (las escriben los másteres) y los votos en votos/{reunión}--{propuesta}--{miembro}: el
    servidor solo deja votar a un jugador por los suyos y no enseña a los demás jugadores un voto secreto. */
 import { h, R } from '../base.js';
+import { conIcono } from '../estandarte.js';
 import { S, SEASONS } from './state.js';
 import { confirmButton, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, toast } from './core.js';
 import { curSeason, numv } from './rules.js';
@@ -97,7 +98,7 @@ async function borraVoto(a, p, m) {
 /* ---------- the page */
 function viewConcilio(content, f, can) {
   const g = f.gob, master = can;
-  if (master) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => convocar(f) }, 'Convocar una reunión')]));
+  if (master) content.appendChild(h('div', { class: 'actions' }, [conIcono(h('button', { type: 'button', class: 'btn', onclick: () => convocar(f) }, 'Convocar una reunión'), 'lacre')]));
   const sv = g.miembros.filter(puedeVotar);
   if (!sv.length) { content.appendChild(h('p', { class: 'note', text: 'Para votar hacen falta miembros que puedan hacerlo: se apuntan en la pestaña Gobierno, con la cuenta que vota por cada uno.' })); }
   if (g.forma === 'autocracia') content.appendChild(h('p', { class: 'note', text: 'En una autocracia no existen las votaciones, y aunque el resto de miembros de la alianza puede hacer sugerencias al líder, la decisión final recae en manos de este último.' }));

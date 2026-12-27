@@ -7,6 +7,7 @@
    (Tamaño, Características físicas, armas naturales, Absorción) cuando el animal está en él; si no, solo el nombre (y el Tamaño de la
    lista, si lo hay) y el máster completa el resto. Las Habilidades siguen siendo las del personaje. */
 import { h } from '../base.js';
+import { conIcono, iconoAnimal } from '../estandarte.js';
 import { S, tkey } from './state.js';
 import { dbWrite, inp, localPut, openModal, stamp, toast } from './core.js';
 import { calc, canWrite, entriesOf, formaActiva, formasOf, habLevel, numv, setForma } from './rules.js';
@@ -114,6 +115,7 @@ function openCambiaformas(id) {
       kids.push(h('ul', { class: 'cf-lista' }, an.map(a => {
         const f = formasOf(pj).find(x => x.id === 'cf-' + tkey(a)), t = f && f.tam != null ? ' (' + tamTxt(numv(f.tam)) + ')' : '';
         const b = f && can && (!act || act.id === f.id) ? h('button', { type: 'button', class: 'btn ghost forma-btn', onclick: async e => { const bt = e.currentTarget; bt.disabled = true; await setForma(id, act ? null : f.id); dibuja(); } }, act ? 'Volver a forma humana' : 'Transformarse en ' + a.toLowerCase()) : null;
+        if (b && !act) conIcono(b, iconoAnimal(a));
         const q = master && can ? h('button', { type: 'button', class: 'lnk', onclick: async e => { const bt = e.currentTarget; if (!window.confirm('¿Quitar «' + a + '» de los animales de ' + pj.nombre + '?')) return; bt.disabled = true; await olvida(id, a); dibuja(); } }, 'Quitar') : null;
         return h('li', null, [h('b', { text: a + t }), ' ', b, ' ', q]);
       })));
@@ -124,7 +126,9 @@ function openCambiaformas(id) {
       sl.innerHTML = detalleOptsHtml('skinchanger');
       otra.hidden = true;
       sl.addEventListener('change', () => { otra.hidden = sl.value !== '__otra'; if (!otra.hidden) otra.focus(); });
-      const ok = h('button', { type: 'button', class: 'btn' }, 'Elegir este animal');
+      const ok = conIcono(h('button', { type: 'button', class: 'btn' }, 'Elegir este animal'), 'huella');
+      const suDibujo = () => conIcono(ok, iconoAnimal(sl.value === '__otra' ? otra.value : sl.value));
+      sl.addEventListener('change', suDibujo); otra.addEventListener('input', suDibujo);
       ok.addEventListener('click', async () => {
         const v = sl.value === '__otra' ? otra.value.trim() : sl.value;
         if (!v) { toast('Elige un animal de la lista o escribe el nombre.'); return; }

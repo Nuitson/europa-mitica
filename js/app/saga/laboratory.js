@@ -12,6 +12,7 @@
    herramientas/laboratorio_alianzas.py). El cálculo se guarda con el laboratorio (calc), y de ahí lo leen los Totales de
    Laboratorio de la ficha y de las estaciones (saga/rules.js: labDe, labBonos). */
 import { h, R } from '../base.js';
+import { conIcono } from '../estandarte.js';
 import { S } from './state.js';
 import { confirmButton, dbWrite, falta, field, inp, localPut, openModal, sagaChanged, sel, shrinkImage, stamp, toast } from './core.js';
 import { zoomImg } from '../blocks.js';
@@ -228,7 +229,7 @@ function esquemaSec(content, lab, D, pj) {
 function pjLab(content, id, pj) {
   const D = labData(), lab = labDe(id), mio = canWrite();
   // the enchanted-item generator, with this magus's Lab Totals (objetos.js)
-  const disenar = h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjeto({ pjId: id }) }, 'Diseñar un objeto mágico'), asist = h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabAsist(id) }, 'Asistentes de laboratorio');
+  const disenar = conIcono(h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjeto({ pjId: id }) }, 'Diseñar un objeto mágico'), 'anillo'), asist = h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabAsist(id) }, 'Asistentes de laboratorio');
   const imprimir = h('button', { type: 'button', class: 'btn ghost', title: 'Las dos hojas de Laboratorio de «Alianzas», rellenas con su laboratorio y su sanctum, en una pestaña nueva', onclick: () => import('./hojasimp.js').then(m => m.imprimirLab(id)) }, 'Imprimir la hoja de laboratorio');
   if (mio) content.appendChild(h('div', { class: 'actions lab-acts' }, [
     h('button', { type: 'button', class: 'btn', onclick: () => openLabEditor(null, id) }, 'Crear un laboratorio'),

@@ -6,6 +6,7 @@
    - tiraLanzamiento: la tirada de un hechizo de la ficha con su coste de Fatiga, las pifias y la Informidad que dan.
    Las reglas y las tablas están en magiaregla.js; aquí solo la pantalla y las tiradas. */
 import { h, fmt } from '../base.js';
+import { estandarte } from '../estandarte.js';
 import { ARTS_F, ARTS_T } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
@@ -122,7 +123,7 @@ function pCrep(ctx) {
   root.appendChild(h('div', { class: 'fld-row' }, campos.map(([l, k]) => num(l, st[k], v => { st[k] = numv(v); }).el)));
   const caja = (l, k, ph) => cajaDado(F, k, l, ph);
   root.appendChild(dadosVerdad([caja('Evitarlo: tu dado', 'evi', 'p. ej. 1 6'), caja('Evitarlo: el del Crepúsculo', 'evi2', 'p. ej. 4'), caja('Comprenderlo: tu dado', 'com', 'p. ej. 0 3 5'), caja('Comprenderlo: el del Crepúsculo', 'riv', 'p. ej. 7'), caja('Dado simple (Informidad)', 'sim', '1 a 10')]));
-  const b1 = h('button', { type: 'button', class: 'btn' }, 'Tirar para evitarlo'), b2 = h('button', { type: 'button', class: 'btn ghost' }, 'No resistir: entra en Crepúsculo'), b3 = h('button', { type: 'button', class: 'btn' }, 'Comprender el Crepúsculo');
+  const b1 = estandarte({ k: 'crepusculo', t: 'Tirar para evitarlo', d: 'Resistir el Crepúsculo' }), b2 = h('button', { type: 'button', class: 'btn ghost' }, 'No resistir: entra en Crepúsculo'), b3 = estandarte({ k: 'crepusculo', t: 'Comprender el Crepúsculo', d: 'Ya está dentro: lo que saque decide cómo vuelve' });
   b3.hidden = true;
   const o1 = salida(), o2 = salida();
   b1.addEventListener('click', () => {

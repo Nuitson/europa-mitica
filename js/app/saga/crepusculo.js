@@ -10,6 +10,7 @@
    místicas; el hechizo, en el catálogo (creation/sptab.js) o diseñándolo (generador.js). Todo es opcional: el máster pulsa «Aplicar».
    La ventana es la misma de los demás Crepúsculos (crepdecide.js); aquí van los efectos de este. */
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
+import { conIcono } from '../estandarte.js';
 import { S, tkey } from './state.js';
 import { falta, field, inp, sel } from './core.js';
 import { calc, entriesOf, numv } from './rules.js';
@@ -65,7 +66,7 @@ function openDecideCrep(pjId, o) {
     const aMano = () => { D.hz = { n: '', tec: ARTS_T[0], forma: ARTS_F[0], nivel: String(nivelesDe(pts)), nota: '' }; pinta(); ctl.nom.focus(); };
     function pinta() {
       const bs = h('div', { class: 'actions' }, [ctl.hz = h('button', { type: 'button', class: 'btn', onclick: buscar }, 'Buscar en la biblioteca general'),
-        h('button', { type: 'button', class: 'btn', onclick: disenar }, 'Diseñar un hechizo'), D.hz ? h('button', { type: 'button', class: 'lnk', onclick: () => { D.hz = null; pinta(); ctl.hz.focus(); } }, 'Quitar') : h('button', { type: 'button', class: 'lnk', onclick: aMano }, 'Escribirlo a mano')]);
+        conIcono(h('button', { type: 'button', class: 'btn', onclick: disenar }, 'Diseñar un hechizo'), 'pluma'), D.hz ? h('button', { type: 'button', class: 'lnk', onclick: () => { D.hz = null; pinta(); ctl.hz.focus(); } }, 'Quitar') : h('button', { type: 'button', class: 'lnk', onclick: aMano }, 'Escribirlo a mano')]);
       const pie = h('p', { class: 'fh', text: 'Un hechizo formulaico de magnitud ' + pts + ' (nivel de ' + (5 * pts - 4) + ' a ' + 5 * pts + '). No tiene por qué poder lanzarlo.' });
       ctl.nom = ctl.nv = null;
       if (!D.hz) { box.replaceChildren(bs, pie); return; }

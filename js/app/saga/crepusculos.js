@@ -10,6 +10,7 @@
    Al acabar la tirada, el máster decide lo que deja en la misma ventana que el Crepúsculo de los magi (crepefectos.js); si tira un jugador, le llega el aviso.
    Las tiradas se pueden hacer con dados físicos («Dados de verdad», crepcomun.js) y los Puntos de Informidad y de Confianza se anotan en la ficha. */
 import { h } from '../base.js';
+import { estandarte } from '../estandarte.js';
 import { S, tkey } from './state.js';
 import { inp, openModal, toast } from './core.js';
 import { abLvl, auraNow, calc, canWrite, entriesOf, habLevel, numv, pjCar } from './rules.js';
@@ -116,7 +117,7 @@ function pVit(ctx) {
     pos.replaceChildren(h('p', { class: 'note', text: 'Sufre la Vituperación durante ' + durante + (pifio ? ' (pifió al intentar evitarla: no gana Puntos de Confianza)' : '') + '. Cuando acaba, tira el envejecimiento y crece su Confianza.' }),
       decidir(id, { tipo: 'vit', comprende: false, pts: st.pts, dat: { inf: st.infMod, pifio: !!pifio, uso: e <= 6 }, txt: 'la sufre durante ' + durante + (pifio ? ' (pifió al evitarla)' : '') }), anota(st, id, 0, 'Vituperación') || '');
   };
-  const b1 = h('button', { type: 'button', class: 'btn' }, 'Tirar para evitarla'), b2 = h('button', { type: 'button', class: 'btn ghost' }, 'No resistir: sufrirla');
+  const b1 = estandarte({ k: 'crepusculo', t: 'Tirar para evitarla', d: 'Resistir la Vituperación' }), b2 = h('button', { type: 'button', class: 'btn ghost' }, 'No resistir: sufrirla');
   b1.addEventListener('click', () => {
     const fis = lee(() => [dadosDe(F.evi), dadosDe(F.evi2, true)]);
     if (!fis) return;
@@ -156,7 +157,7 @@ function pAsc(ctx) {
     } else cuerpo.push(nota('Encarna ' + (p.ascensoVirtud && p.ascensoVirtud.n ? 'la virtud «' + p.ascensoVirtud.n + '»' : 'una virtud (la que elija con el narrador)') + ': suma su Informidad (' + st.inf + ') a un Rasgo de personalidad de esa virtud, hasta la monomanía. Quien pasa una estación con él se ve influido como por la Influencia Santa con ese Rasgo, y el aura donde pasa una estación toma el Temperamento de esa virtud (puede haber Cisma).'));
     formaBox.replaceChildren(...cuerpo);
   };
-  const b1 = h('button', { type: 'button', class: 'btn' }, 'Tirar la Ascensión');
+  const b1 = estandarte({ k: 'crepusculo', t: 'Tirar la Ascensión', d: 'Presencia y Concentración contra lo divino' });
   b1.addEventListener('click', () => {
     const fis = lee(() => [dadosDe(F.mio), dadosDe(F.riv, true)]);
     if (!fis) return;
@@ -201,7 +202,7 @@ function pFee(ctx) {
     nota('El Rango Feérico es su Rasgo de Simpatía positivo más alto más el negativo más bajo.'), simpatiaCaja(id, pj, () => { st.rango = rangoFeerico(S.pj[id] || pj); rang.i.value = st.rango; }),
     campos(st, [['Puntuación de Informidad (antes de estos puntos)', 'inf'], ['Puntos ganados ahora', 'pts'], ['Percepción', 'per'], ['Alerta', 'alerta'], ['Concentración', 'conc']]), h('div', { class: 'fld-row' }, rang.el), casillaYa(st, id),
     dadosVerdad([cajaDado(F, 'act', 'Actuar: tu dado', 'p. ej. 1 6'), cajaDado(F, 'res', 'Resolverla: tu dado', 'p. ej. 0 3 5')]));
-  const b1 = h('button', { type: 'button', class: 'btn ghost' }, 'Actuar mientras dura'), b2 = h('button', { type: 'button', class: 'btn' }, 'Resolver la Llamada');
+  const b1 = h('button', { type: 'button', class: 'btn ghost' }, 'Actuar mientras dura'), b2 = estandarte({ k: 'crepusculo', t: 'Resolver la Llamada', d: 'Lo que las hadas le dejan' });
   b1.addEventListener('click', () => {
     const fis = lee(() => dadosDe(F.act));
     if (fis === false) return;
@@ -272,7 +273,7 @@ function pCat(ctx) {
     pos.replaceChildren(o2, ...(e || []), anota(st, id, 0, 'Catarsis extática') || '');
     st.horas = null; extasis();
   };
-  const b1 = h('button', { type: 'button', class: 'btn' }, 'Tirar para evitarla'), b2 = h('button', { type: 'button', class: 'btn ghost' }, 'Abrazarla (sin tirar)');
+  const b1 = estandarte({ k: 'crepusculo', t: 'Tirar para evitarla', d: 'Resistir la Catarsis' }), b2 = h('button', { type: 'button', class: 'btn ghost' }, 'Abrazarla (sin tirar)');
   b1.addEventListener('click', () => {
     const fis = lee(() => dadosDe(F.evi));
     if (fis === false) return;

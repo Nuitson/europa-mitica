@@ -1,5 +1,6 @@
 /* La pantalla del máster. */
 import { ABBR, artOf, DOCS, esc, h, LIBROS, load, R, scrollHint, store, toNum } from './base.js';
+import { estandarte } from './estandarte.js';
 import { castCarTxt, HB_KEY, hbActive, hbGroups, hbOn, HOMEBREW, homebrewOf, homebrewOn } from './saga/homebrew.js';
 import { page } from './views.js';
 import { KEYP, S, TIPOS, TIPOS_PL, tkey } from './saga/state.js';
@@ -119,7 +120,7 @@ function viewMaster(tab, sub) {
 /* «Pendiente de mover y asignar»: tools taken out of where they were (the armoury), until they get a place of their own */
 const masterPendiente = () => h('section', { class: 'm-sec' }, [h('h2', { class: 'm-h', text: 'Pendiente de mover y asignar' }),
   h('p', { class: 'fh', text: 'Herramientas que estaban en la armería y que aún no tienen su sitio.' }),
-  h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openCombate() }, 'Asistente de combate'),
+  h('div', { class: 'actions' }, [estandarte({ k: 'combate', t: 'Asistente de combate', d: 'Iniciativa, turnos y ataques de todos', onclick: () => openCombate() }),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openPeligros() }, 'Peligros y viajes')])]);
 
 /* ---------- OPCIONES: lo que se ajusta de la saga y casi nunca cambia (solo el máster): sus miembros, la invitación y las copias de

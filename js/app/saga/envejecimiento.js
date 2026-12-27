@@ -9,6 +9,7 @@
    Se guarda en el personaje (campo env): { pts: {Característica: puntos}, tot, rit: {mod} | null, hist: [{ a, die, edad, mod, rit, total, res, car, crisis, antes }] }.
    La web tira y el máster puede repetir la tirada o poner otro dado: cada tirada guarda cómo estaba el personaje («antes») para deshacerla. */
 import { h } from '../base.js';
+import { estandarte } from '../estandarte.js';
 import { destello } from '../efectos.js';
 import { CHARS, S } from './state.js';
 import { datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
@@ -239,7 +240,7 @@ function openEnvejecimiento(anio) {
     const out = h('div');
     const dadoIn = inp('', () => {}, { type: 'number', min: '1', inputmode: 'numeric', placeholder: 'dado', 'aria-label': 'Poner el dado a mano', style: 'width:5.5em' });
     const rit = inp(env.rit ? env.rit.mod : '', () => {}, { type: 'number', inputmode: 'numeric', placeholder: 'Ritual', 'aria-label': 'Modificador del Ritual de Longevidad', style: 'width:5.5em' });
-    const go = h('button', { type: 'button', class: 'btn' }, 'Tirar');
+    const go = estandarte({ k: 'envejecimiento', t: 'Tirar', d: 'El paso del año', compacto: true });
     go.addEventListener('click', async () => {
       // the ritual written here is part of the roll
       const r0 = String(rit.value).trim(), prev = envDe(p).rit ? numv(envDe(p).rit.mod) : null;

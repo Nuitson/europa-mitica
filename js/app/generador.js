@@ -14,6 +14,7 @@
    mago elegido: un objetivo «Inventar un hechizo» con el hechizo entero (saga/proyectos.js). */
 import { destello } from './efectos.js';
 import { ABBR, apaga, ARTS_F, ARTS_T, artChip, h, load, norm, store } from './base.js';
+import { conIcono } from './estandarte.js';
 import { openModal, toast } from './saga/core.js';
 import { conAvances, ritualAvance } from './saga/avances.js';
 import { anadirProyecto, magosProyecto } from './saga/proyectos.js';
@@ -106,7 +107,7 @@ function openGuiaRapida(o) {
   const acts = [];
   const ficha = h('a', { class: 'btn ghost', href: '#guias-hechizos--' + o.forma.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') + '--' + g.id, text: 'Abrir la guía entera' });
   acts.push(ficha);
-  if (o.onGenerar) acts.push(h('button', { type: 'button', class: 'btn', onclick: () => { close(); o.onGenerar(); } }, 'Diseñar un hechizo'));
+  if (o.onGenerar) acts.push(conIcono(h('button', { type: 'button', class: 'btn', onclick: () => { close(); o.onGenerar(); } }, 'Diseñar un hechizo'), 'pluma'));
   const close = openModal('Guía de ' + o.tec + ' ' + o.forma, body, acts);
   ficha.addEventListener('click', () => close());
   const card = document.querySelector('.modal-card');

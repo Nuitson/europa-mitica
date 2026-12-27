@@ -5,6 +5,7 @@
    - «Peligros y viajes»: venenos, enfermedades, carencias, calor, caídas e impactos, y distancias de viaje.
    Las heridas y la fatiga se anotan en la ficha del personaje (pj.heridas, pj.fatiga) con saveHurt. */
 import { apaga, h } from '../base.js';
+import { conIcono } from '../estandarte.js';
 import { S } from './state.js';
 import { field, inp, openModal, pjsSorted, sel, toast } from './core.js';
 import { AURA_TIPOS, botchDice, calc, canWrite, entriesOf, estadoFisico, fatTrack, HER, habLevel, numv, pjCar, realmMod, rutinaEst, saveHurt, sgn } from './rules.js';
@@ -497,7 +498,7 @@ function openFatiga(id) {
   const mit = h('input', { type: 'checkbox', 'aria-label': 'Tirada de Vitalidad superada' });
   const vitBtn = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar Vitalidad 9');
   vitBtn.addEventListener('click', () => { const d = estres(1), t = d.v + numv(pjCar(pj).Vitalidad); mit.checked = t >= 9; out.textContent = 'Vitalidad: dado ' + d.v + ' + ' + numv(pjCar(pj).Vitalidad) + ' = ' + t + (t >= 9 ? ': se recupera en la mitad de tiempo.' : ': tiempo normal.'); destello(vitBtn, 'dado'); });
-  const desc = h('button', { type: 'button', class: 'btn' }, 'Descansar');
+  const desc = conIcono(h('button', { type: 'button', class: 'btn' }, 'Descansar'), 'hoguera');
   desc.addEventListener('click', () => {
     const r = descansa(S.pj[id] || pj, numv(mins.value), activo.checked, mit.checked);
     poner(r.fl);

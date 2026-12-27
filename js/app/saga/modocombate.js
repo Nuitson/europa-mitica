@@ -3,6 +3,7 @@
    Los del libro básico (Combate, pp. 253-258) salen siempre; los de las nuevas reglas oficiales, si el máster las tiene encendidas (reglasoficiales.js). La
    casilla se recuerda en esta pestaña del navegador, personaje a personaje: no cambia nada de la saga ni lo que ven los demás. */
 import { h } from '../base.js';
+import { EMBLEMA_COMBATE } from '../estandarte.js';
 import { S } from './state.js';
 import { inp, openModal, sel, toast } from './core.js';
 import { canWrite, estadoFisico, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
@@ -17,11 +18,6 @@ import { plegable } from './sobreui.js';
 /* ------------------------------------------------------------------ la casilla */
 const CLAVE = id => 'em:modo-combate:' + id;
 export const enCombate = id => { try { return sessionStorage.getItem(CLAVE(id)) === '1'; } catch (e) { return false; } };
-/* the emblem of the button: two swords behind a shield; out of combat they stand almost together and, in it, they cross (css: .mc-em) */
-const ESPADA = '<path class="ac1" d="M32 3l3.200 5V41H32z"/><path class="ac2" d="M32 3l-3.200 5V41H32z"/><path class="or" d="M23.500 40.500h17l1.500 2-1.500 2h-17l-1.500-2z"/><path class="cu" d="M30.200 44.500h3.600v9h-3.600z"/><circle class="or" cx="32" cy="55.500" r="2.800"/>';
-const EMBLEMA = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="es es-i">' + ESPADA + '</g><g class="es es-d">' + ESPADA + '</g>'
-  + '<path class="bo" d="M32 18c4.500 2.600 9 3.600 14 3.600 0 13-3.500 22.400-14 28.400-10.500-6-14-15.400-14-28.400 5 0 9.500-1 14-3.600z"/><path class="ca" d="M32 21.200c3.700 2 7.300 2.900 11.200 3.100-.4 10.300-3.400 17.500-11.200 22.500z"/><path class="ca2" d="M32 21.200c-3.700 2-7.300 2.900-11.200 3.100.4 10.300 3.400 17.500 11.200 22.500z"/>'
-  + '<path class="or" d="M30.500 25.500h3v6h6v3h-6v8h-3v-8h-6v-3h6z"/></svg>';
 export function casillaCombate(id, alCambiar) {
   const b = h('b'), t = h('small');
   const dice = on => { b.textContent = on ? 'En combate' : 'Entrar en combate'; t.textContent = on ? 'Pulsa para salir y volver a la ficha' : 'Pone la ficha en combate y enseña sus movimientos'; };
@@ -31,7 +27,7 @@ export function casillaCombate(id, alCambiar) {
     alCambiar(ev.target.checked);
   } });
   dice(enCombate(id));
-  return h('label', { class: 'mc-sw', for: 'mc-sw' }, [cb, h('span', { class: 'mc-em', 'aria-hidden': 'true', html: EMBLEMA }), h('span', { class: 'mc-tx' }, [b, t])]);
+  return h('label', { class: 'mc-sw', for: 'mc-sw' }, [cb, h('span', { class: 'mc-em', 'aria-hidden': 'true', html: EMBLEMA_COMBATE }), h('span', { class: 'mc-tx' }, [b, t])]);
 }
 
 /* ------------------------------------------------------------------ contusiones (Lords of Men, pp. 131-132): pj.contusiones, una lista de { n, r (ya dejó su herida) } */

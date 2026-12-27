@@ -6,6 +6,7 @@ import { tarjetaCupo } from './tarjetaavance.js';
 import { cartasEn } from './correspondencia.js';
 import { enlaceMarca, marcadasDe, openMarcar, quitaMarca, revisionDe, tomaDestino } from './revision.js';
 import { ABBR, artHref, artOf, ARTS, ARTS_T, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
+import { estandarte, estandarteEstacion } from '../estandarte.js';
 import { condiciones } from './condiciones.js';
 import { efectosDe, estudioTxt, peonesVis } from './virtudesjuego.js';
 import { ESTUDIO_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
@@ -90,11 +91,11 @@ function viewSeasons(slug) {
       h('span', { style: 'width:' + Math.round(100 * hechos / pjs.length) + '%' }))]) : null;
   const actions = h('div', { class: 'est-acc' });
   if (canWrite()) {
-    if (isCur && master) actions.appendChild(h('button', { type: 'button', class: 'btn est-pasar', onclick: () => openPasar(a, e) }, 'Pasar a ' + sname(na, ne) + ' ›'));
+    if (isCur && master) actions.appendChild(estandarteEstacion(e, { t: 'Pasar a ' + sname(na, ne), d: 'Avanza el tiempo para toda la saga', onclick: () => openPasar(a, e) }));
     else if (!isCur && master) actions.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => setCurrent(a, e) }, 'Marcar como estación actual'));
     if (e === 4) {
       const faltan = pendientes(a).length;
-      actions.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openEnvejecimiento(a) }, 'Envejecimiento' + (faltan ? ' (' + faltan + ' por tirar)' : '')));
+      actions.appendChild(estandarte({ k: 'envejecimiento', t: 'Envejecimiento', d: faltan ? faltan + ' por tirar' : 'Todos tirados', compacto: true, onclick: () => openEnvejecimiento(a) }));
     }
   }
   page.appendChild(h('section', { class: 'est-hero est-' + e }, [

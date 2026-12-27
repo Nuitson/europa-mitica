@@ -2,6 +2,8 @@
 import { hechosDe } from './actosregla.js';
 import { botonSobre } from './correspondencia.js';
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, load, R, scrollHint, signed, store } from '../base.js';
+import { conIcono, estandarte, pintaLanzar, tejaEstacion } from '../estandarte.js';
+import { dibujoDe, nombreTipo } from './elegiractividad.js';
 import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, otrasTxt, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
@@ -243,7 +245,7 @@ function viewPj(id, tab) {
     const has = S.av[id + '--' + ca + '-' + ce];
     if (pj.tipo === 'Criatura') acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openCriatura(id) }, 'Editar criatura'));
     else {
-      acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, (has ? 'Editar la actividad de ' : 'Elegir actividad de ') + sname(ca, ce)));
+      acts.push(botonActividad(id, has, ca, ce));
       if (S.owner === true || !fichaCerrada(pj)) acts.push(h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Editar ficha' }));
     }
   }
@@ -304,7 +306,7 @@ function viewPj(id, tab) {
   const vmRol = [pj.tipo, pj.casa].filter(Boolean).join(' · '), vmEx = [pj.activo === false ? 'Fuera de juego' : '', pj.enterrado ? 'Enterrado' : '', formaTxt(pj), pj.publicado === false ? 'Sin publicar' : ''].filter(Boolean);
   idBox.appendChild(h('div', { class: 'vm-rol', text: [vmRol].concat(vmEx).filter(Boolean).join(' · ') }));
   const vmAct = puedo(id) ? (pj.tipo === 'Criatura' ? h('button', { type: 'button', class: 'btn vm-act', onclick: () => openCriatura(id) }, 'Editar criatura')
-    : h('button', { type: 'button', class: 'btn vm-act', title: sname(ca, ce), onclick: () => openXpEditor(id, ca, ce) }, S.av[id + '--' + ca + '-' + ce] ? 'Editar actividad' : 'Elegir actividad')) : null;
+    : botonActividad(id, S.av[id + '--' + ca + '-' + ce], ca, ce, true)) : null;
   const vmCab = vmCabecera(head, actsBox, vmRol, vmAct);
   page.appendChild(head);
   // the laboratory: for the magi (and anyone who has one assigned)
@@ -402,7 +404,7 @@ function viewPj(id, tab) {
     } else main.appendChild(h('p', { class: 'note', text: 'Sin hechizos todavía.' }));
     if (/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) main.appendChild(cifrasPanel(id, pj));
     main.appendChild(h('div', { class: 'actions' }, [
-      puedo(id) ? h('button', { type: 'button', class: 'btn', onclick: () => abreGenerador(id, pj, c) }, 'Diseñar un hechizo') : null,
+      puedo(id) ? conIcono(h('button', { type: 'button', class: 'btn', onclick: () => abreGenerador(id, pj, c) }, 'Diseñar un hechizo'), 'pluma') : null,
       h('a', { class: 'btn ghost', href: '#guias-hechizos', text: 'Guías de hechizos' }),
       puedo(id) && (S.owner === true || !fichaCerrada(pj)) ? h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Añadir o cambiar hechizos' }) : null]));
     // wide screens: the side columns of the Ficha tab (wounds, fatigue, state and resistance on the left; the magical effects not added to the figures on the right); narrow, all in one column
@@ -578,7 +580,7 @@ function sheetHurt(pj, id, o) {
     };
     dIn.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); aplicar(); } });
     sec.appendChild(h('div', { class: 'her-dano' }, [h('label', { for: 'her-dano-' + id, text: 'Daño recibido' }),
-      h('div', { class: 'her-dano-in' }, [dIn, h('button', { type: 'button', class: 'btn', onclick: aplicar }, 'Aplicar herida')]), dOut]));
+      h('div', { class: 'her-dano-in' }, [dIn, conIcono(h('button', { type: 'button', class: 'btn', onclick: aplicar }, 'Aplicar herida'), 'gota')]), dOut]));
   }
   // wounds: one count per range
   const span = (a, b) => b == null ? a + '+' : a === b ? String(a) : a + '–' + b;
@@ -835,6 +837,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
       return h('label', { class: 'sh-aura' }, ['Peones de ' + y.a + ' ', ip, h('small', { class: 'fh', text: 'máx. ' + y.max + ' (' + visPor(c, reserva, y.a) + ')' })]);
     }));
   }
+  const lanza = estandarte({ k: 'lanzar', t: 'Lanzar el hechizo' });
   function draw() {
     const v = cuenta(), x = v.x, parts = vozGestosTxt();
     const gastados = v.por.filter(y => y.n).map(y => y.n + ' de ' + y.a).join(' y ');
@@ -854,6 +857,8 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     } else txt = parts.length ? 'Sumado a todos los hechizos: ' + parts.join(' + ') + '.' : 'Para gastar vis, elige el hechizo: solo vale la de su Técnica y su Forma, y de cada una no más peones que su puntuación en ese Arte.';
     res.textContent = txt;
     res.title = x ? desglose(Number(ESP.hz)) : '';
+    if (x) pintaLanzar(lanza, artOf(x.tec), artOf(x.forma));
+    lanza.pon(x && isRitual(x) ? 'Lanzar el ritual' : 'Lanzar el hechizo', x ? x.n || 'Sin nombre' : 'Ningún hechizo elegido');
     if (gasta) {
       gasta.textContent = v.n ? 'Gastar ' + v.por.filter(y => y.n).map(y => y.n + ' de ' + y.a).join(' y ') : 'Gastar los peones';
       gasta.disabled = !(v.n && !v.pasado.length && v.n >= v.need);
@@ -934,7 +939,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
   const reqSel = sel([['', 'Sin requisito de lanzamiento']].concat(ARTS.filter(a => true)), '', () => {}, { 'aria-label': 'Requisito de lanzamiento (Arte)' });
   const dadoDano = () => { const r = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % 10; }; let m = 1, v = r(); const tir = [v]; while (v === 1) { m *= 2; v = r(); tir.push(v); } if (v === 0) v = 10; return { v: v * m, tir: tir, m: m }; };
   const regioX = h('input', { type: 'checkbox', 'aria-label': 'En una regio extraña' }), visInf = h('input', { type: 'checkbox', 'aria-label': 'Con vis Infernal' });
-  const calma = h('input', { type: 'checkbox', 'aria-label': 'Con calma, sin presión' }), lanza = h('button', { type: 'button', class: 'btn' }, 'Lanzar el hechizo'), lanzado = h('div');
+  const calma = h('input', { type: 'checkbox', 'aria-label': 'Con calma, sin presión' }), lanzado = h('div');
   lanza.addEventListener('click', () => {
     const x = elegido();
     if (!x) { lanzado.replaceChildren(h('p', { class: 'note', text: 'Elige primero el hechizo.' })); return; }
@@ -1060,7 +1065,7 @@ function sheetArts(pj, c, id) {
   const gT = h('select', { 'aria-label': 'Técnica' }, ARTS_T.map(a => h('option', { value: a, text: a }))), gF = h('select', { 'aria-label': 'Forma' }, ARTS_F.map(a => h('option', { value: a, text: a })));
   const gB = h('button', { type: 'button', class: 'btn ghost', onclick: () => { const t = gT.value, f = gF.value; const v = cellVal(t, f); guiaDeCasilla(t, f, v, mode === 'Espontáneo', pj, c, id); } }, 'Qué efectos llegan');
   // the spell generator, with this Technique and Form and what the magus reaches (formulaic and spontaneous)
-  const gD = h('button', { type: 'button', class: 'btn ghost', onclick: () => abreGenerador(id, pj, c, { tec: gT.value, forma: gF.value }) }, 'Diseñar un hechizo');
+  const gD = conIcono(h('button', { type: 'button', class: 'btn ghost', onclick: () => abreGenerador(id, pj, c, { tec: gT.value, forma: gF.value }) }, 'Diseñar un hechizo'), 'pluma');
   const gBox = h('div', { class: 'sh-esp fx' }, [h('span', { class: 'fl', text: 'Guía' }), gT, gF, gB, gD]);
   sec.appendChild(gBox);
   let cellVal = () => 0;
@@ -1165,6 +1170,12 @@ function sheetArts(pj, c, id) {
   table.addEventListener('mouseleave', clear);
   draw();
   return plegable(sec, id, 'artes');
+}
+/* the button of the season's activity: still to choose, with the sign of the season; chosen, with its picture and its name */
+function botonActividad(id, has, a, e, corto) {   // (corto: the phone's, without the season in its text)
+  const t = has ? has.tipo || (has.aventura ? 'Aventura' : '') : '', que = has ? (t ? nombreTipo(t) : String(has.actividad || '').trim() || 'Sin tipo de actividad') : 'Pendiente de elegir';
+  return h('button', { type: 'button', class: 'btn btn-act' + (has ? ' hecha' : '') + (corto ? ' vm-act' : ''), title: corto ? sname(a, e) : null, onclick: () => openXpEditor(id, a, e) }, [has ? dibujoDe(t) : tejaEstacion(e),
+    h('span', { class: 'btn-act-t' }, [h('span', { text: corto ? (has ? 'Editar actividad' : 'Elegir actividad') : (has ? 'Editar la actividad de ' : 'Elegir actividad de ') + sname(a, e) }), h('small', { text: que })])]);
 }
 /* the generator, with what this character can cast: the formulaic total, and what the spontaneous ones reach */
 function abreGenerador(id, pj, c, pre) {
@@ -1380,7 +1391,7 @@ function pjAvance(content, id, entries, c) {
     const [ca, ce] = curSeason();
     const oa = h('input', { type: 'number', value: String(ca), min: '1000', max: '1500', inputmode: 'numeric', 'aria-label': 'Año' });
     const oe = h('select', { 'aria-label': 'Estación' }, SEASONS.map((s, i) => h('option', { value: i + 1, selected: i + 1 === ce ? true : null }, s)));
-    content.appendChild(h('div', { class: 'actions fx' }, [h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, 'Elegir actividad de ' + sname(ca, ce)),
+    content.appendChild(h('div', { class: 'actions fx' }, [botonActividad(id, S.av[id + '--' + ca + '-' + ce], ca, ce),
       h('span', { class: 'other-season' }, [h('span', { class: 'fh', text: 'u otra estación:' }), oe, oa,
         h('button', { type: 'button', class: 'btn ghost', onclick: () => openXpEditor(id, parseInt(oa.value, 10) || ca, Number(oe.value)) }, 'Abrir')])]));
   }

@@ -14,6 +14,7 @@
      jugadores mientras no se lo muestre, y sale de ella al apagar los dos. Los personajes de los jugadores que salen a su
      lado se guardan en galeria.pres. Cuando una ventana cambia la galería, las demás de este navegador la leen al momento. */
 import { h, load, store } from '../base.js';
+import { estandarte } from '../estandarte.js';
 import { lightbox, zoomImg } from '../blocks.js';
 import { KEYP, S } from './state.js';
 import { defecto, retratoDe, tipoPj } from './imagenes.js';
@@ -131,7 +132,7 @@ function presAcciones() {
   const n = enPantallaN();
   const vacia = h('button', { type: 'button', class: 'btn ghost', disabled: n ? null : true, onclick: async ev => { ev.currentTarget.disabled = true; if (await vaciaPantalla()) toast('La pantalla, vacía'); } },
     'Quitar todo de la pantalla' + (n ? ' · ' + n : ''));
-  return h('div', { class: 'gal-row pres-row' }, [h('button', { type: 'button', class: 'btn', onclick: abrePresentacion }, 'Modo presentación'), vacia]);
+  return h('div', { class: 'gal-row pres-row' }, [estandarte({ k: 'presentacion', t: 'Modo presentación', d: 'Abre la pantalla que ven los jugadores', onclick: abrePresentacion }), vacia]);
 }
 // the players' characters at the side of the presentation
 function jugadoresPres(pres) {

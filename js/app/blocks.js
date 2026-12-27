@@ -3,6 +3,7 @@ import { efectosDe } from './guias.js';
 import { openGenerador } from './generador.js';
 import { openGeneradorMagia } from './generadormagia.js';
 import { LIBROS, ABBR, artChip, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, esc, fmt, h, ICON, IMG, inertOthers, load, norm, opify, R, signed, store, tipOn, toNum } from './base.js';
+import { conIcono } from './estandarte.js';
 import { cell, field, openModal, sel, toast } from './saga/core.js';
 import { resetIndex } from './search.js';
 import { canWrite } from './saga/rules.js';
@@ -87,7 +88,7 @@ function guiaTools(n, tec, forma, docId) {
   const niv = h('select', { 'aria-label': 'Nivel más alto' }, [h('option', { value: '', text: 'Todos los niveles' })].concat([5, 10, 15, 20, 25, 30, 40].map(v => h('option', { value: String(v), text: 'Hasta el nivel ' + v }))));
   const info = h('span', { class: 'gl-cnt', 'aria-live': 'polite' });
   const D = DISENO[docId];
-  const dis = h('button', { type: 'button', class: 'btn ghost gl-dis' }, D ? D[1] : 'Diseñar un hechizo');
+  const dis = conIcono(h('button', { type: 'button', class: 'btn ghost gl-dis' }, D ? D[1] : 'Diseñar un hechizo'), 'pluma');
   dis.addEventListener('click', () => D ? openGeneradorMagia(D[0], { a: tec, b: forma }) : openGenerador({ tec: artOf(tec), forma: artOf(forma) }));
   const bar = h('div', { class: 'gl-tools' }, [q, niv, dis, info]);
   function aplica() {
