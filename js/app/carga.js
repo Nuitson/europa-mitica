@@ -175,6 +175,7 @@ saga/criaturareglad.js
 saga/criaturaasistd.js
 saga/criaturaasista.js
 saga/criaturaelige.js
+saga/traspaso.js
 saga/equipolom.js
 saga/laboratoriolibro.js
 saga/generadores.js

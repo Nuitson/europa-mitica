@@ -1,6 +1,6 @@
 /* Punto de entrada: rutas y arranque. js/gate.js lo importa cuando los datos están listos. */
 import { DOCS, h, load, store } from './base.js';
-import { abreReglas, abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreCitiesGuilds, abreReinoMagico, abreLibroTexto, abreHechizos, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, renderTree } from './tree.js';
+import { abreTraspaso, abreReglas, abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreCitiesGuilds, abreReinoMagico, abreLibroTexto, abreHechizos, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, renderTree } from './tree.js';
 import { LIBROS_TEXTO } from './librostexto.js';
 import { focusPending, ladoInvitado, page, pendingFocus, viewDoc, viewHome, viewSaga } from './views.js';
 import { cargada, cargaSaga } from './carga.js';
@@ -11,7 +11,7 @@ import { iniciaEfectos } from './efectos.js';
 // como currentRaw de saga/rules.js, sin cargar la saga
 const currentRaw = () => { const r = location.hash.replace(/^#/, ''); try { return decodeURIComponent(r); } catch (e) { return r; } };
 // las páginas de ayudas (tree.js) y su módulo en saga/
-const PAGINAS = { reglas: 'librosreglas', bestiario: 'bestiarioasist', cronologia: 'casas', orden: 'orden', hechizos: 'hechizossaga' };
+const PAGINAS = { reglas: 'librosreglas', bestiario: 'bestiarioasist', cronologia: 'casas', orden: 'orden', hechizos: 'hechizossaga', traspaso: 'traspasoia' };
 ['bonisagus', 'guernicus', 'mercere', 'tremere', 'nohermetica', 'jerbiton', 'tytalus', 'exmiscellanea', 'agencias', 'misterios', 'bjornaer', 'criamon', 'merinita', 'verditius',
   'reino-infernal', 'reino-divino', 'art-academe', 'lords-of-men', 'cities-guilds', 'reino-magico', 'flambeau', 'tradiciones', 'magiaprovenza'].forEach(p => { PAGINAS[p] = p; });
 Object.keys(LIBROS_TEXTO).forEach(p => { PAGINAS[p] = 'librotexto'; });
@@ -79,6 +79,7 @@ function route(keep) {
   if (!doc && parts[0] === 'reino-magico') { abreReinoMagico(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'flambeau') { abreFlambeau(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'cronologia') { abreCronologia(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
+  if (!doc && parts[0] === 'traspaso') { abreTraspaso().then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'orden') { abreOrden().then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'tradiciones') { abreTradiciones(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'magiaprovenza') { abreMagiaProvenza(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }

@@ -91,6 +91,13 @@ function bestiarioCard() {
     h('div', { class: 'dm', text: 'Una pestaña por reino' })]));
 }
 
+/* sheets in another format, brought with an AI (saga/traspasoia.js) */
+function traspasoCard() {
+  return h('a', { class: 'dcard', href: '#traspaso' }, h('div', { class: 'in' }, [
+    h('div', { class: 'dt1', text: 'Traer fichas con una IA' }),
+    h('div', { class: 'db', text: 'El archivo de instrucciones para ChatGPT, Gemini, Claude, Copilot u otra IA: lee tus fichas en PDF, foto, Excel, Word o una carpeta de Drive y devuelve un JSON que se importa aquí.' }),
+    h('div', { class: 'dm', text: 'Oficiales o de aficionados' })]));
+}
 /* every spell of the web (saga/hechizossaga.js) */
 function hechizosCard() {
   return h('a', { class: 'dcard', href: '#hechizos' }, h('div', { class: 'in' }, [
@@ -240,7 +247,7 @@ function viewHome(q) {
     h('p', { text: 'Material de consulta compartido por todas las sagas: guías para diseñar hechizos, maleficios y ritos feéricos, el compendio de virtudes y defectos, la pantalla del jugador, las tablas de artesanía y el Bestiario del libro.' })]));
   DATA.tree.filter(n => !n.saga).forEach(top => {
     const sec = folderSection(top), grid = sec.querySelector('.docs');
-    if (top.f === 'Ayudas de juego') { (grid || sec).insertBefore(reglasCard(), grid ? grid.firstChild : null); (grid || sec).appendChild(hechizosCard()); (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(noHermeticaCard()); (grid || sec).appendChild(ordenCard()); (grid || sec).appendChild(reinoMagicoCard()); (grid || sec).appendChild(lordsOfMenCard()); (grid || sec).appendChild(artAcademeCard()); (grid || sec).appendChild(reinoInfernalCard()); (grid || sec).appendChild(reinoDivinoCard()); (grid || sec).append(...librosTextoCards()); }
+    if (top.f === 'Ayudas de juego') { (grid || sec).insertBefore(reglasCard(), grid ? grid.firstChild : null); (grid || sec).appendChild(hechizosCard()); (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(noHermeticaCard()); (grid || sec).appendChild(ordenCard()); (grid || sec).appendChild(reinoMagicoCard()); (grid || sec).appendChild(lordsOfMenCard()); (grid || sec).appendChild(artAcademeCard()); (grid || sec).appendChild(reinoInfernalCard()); (grid || sec).appendChild(reinoDivinoCard()); (grid || sec).append(...librosTextoCards()); (grid || sec).appendChild(traspasoCard()); }
     folders.appendChild(sec);
   });
   if (q) input.value = q;

@@ -6,6 +6,7 @@ import { h } from '../base.js';
 import { S, SEASONS, tkey } from './state.js';
 import { dbWrite, localDel, localPut, openModal, stamp, toast } from './core.js';
 import { canWrite, clone, entriesOf, newId, sname } from './rules.js';
+import { leeFichas, leeJson, revisa } from './traspaso.js';
 
 const FORMATO = 'europa-mitica/personaje/1';
 const MAX_BYTES = 12 * 1024 * 1024;
@@ -82,7 +83,8 @@ function leerArchivo(d) {
 const idAv = (pid, e) => pid + '--' + (e.paquete ? e.paquete.key : e.anio + '-' + e.est);
 function rid(n) { const a = 'abcdefghijklmnopqrstuvwxyz0123456789'; const r = new Uint32Array(n); crypto.getRandomValues(r); return Array.from(r, x => a[x % 36]).join(''); }
 
-async function crearPj(x, pnj) {
+// callado: without the message of each one (several at once: saga/traspaso.js)
+async function crearPj(x, pnj, callado) {
   const pid = newId(x.p.nombre);
   const pj = clone(x.p);
   // like a new one: a player's starts unpublished, for them and the master only (api/lib.php, leer)
@@ -103,7 +105,7 @@ async function crearPj(x, pnj) {
     const part = ops.slice(i, i + MAX_OPS);
     const last = i + MAX_OPS >= ops.length;
     const ok = await dbWrite(() => { const b = S.db.batch(); part.forEach(([, ruta, datos]) => b.set(ruta, datos)); return b.commit(); },
-      last ? x.p.nombre + ' importado' + (x.estaciones.length ? ' con ' + (x.estaciones.length === 1 ? '1 estación' : x.estaciones.length + ' estaciones') : '') + '.' : null);
+      last && !callado ? x.p.nombre + ' importado' + (x.estaciones.length ? ' con ' + (x.estaciones.length === 1 ? '1 estación' : x.estaciones.length + ' estaciones') : '') + '.' : null);
     if (!ok) {
       if (i) toast(x.p.nombre + ' se ha creado, pero faltan estaciones: ' + (ops.length - i) + ' cambios no se han guardado. Bórralo y vuelve a importarlo.');
       return i ? pid : null;
@@ -167,22 +169,37 @@ function importDialog(x, pnj) {
 /* the «Importar personaje» button and its hidden file field; o.pnj: that of the page of the PNJ (only the master has it) */
 function importButton(o) {
   const pnj = !!(o && o.pnj);
-  const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, 'aria-label': 'Archivo del personaje' });
+  const file = h('input', { type: 'file', accept: 'application/json,.json,.txt', multiple: true, hidden: true, 'aria-label': 'Archivo del personaje' });
   file.addEventListener('change', async () => {
-    const f = file.files && file.files[0];
+    const L = [...file.files];
     file.value = '';
-    if (!f) return;
+    if (!L.length) return;
     if (!canWrite()) { toast('No tienes permiso para crear personajes en esta saga.'); return; }
-    if (f.size > MAX_BYTES) { toast('El archivo es demasiado grande para ser un personaje.'); return; }
-    let x;
-    try {
-      let d;
-      try { d = JSON.parse(await f.text()); } catch (e) { throw new Error('Ese archivo no es un personaje exportado.'); }
-      x = leerArchivo(d);
-    } catch (e) { toast(e.message); return; }
-    importDialog(x, pnj);
+    const textos = await textosDe(L);
+    if (!textos.length) return;
+    // one character exported by the web: its own window; what an AI made (saga/traspaso.js) or several, the one that goes through them
+    const d = textos.length === 1 ? leeJson(textos[0].t).docs : [];
+    if (d.length === 1 && typeof d[0].formato === 'string' && !d[0].formato.startsWith('europa-mitica/traspaso/')) {
+      let x;
+      try { x = leerArchivo(d[0]); } catch (e) { toast(e.message); return; }
+      importDialog(x, pnj);
+      return;
+    }
+    const r = await leeFichas(textos, leerArchivo);
+    if (!r.fichas.length) { toast(r.errores[0] || 'Ese archivo no trae ningún personaje.'); return; }
+    const close = openModal(pnj ? 'Importar PNJ' : 'Importar personajes', revisa(r, { pnj: pnj, crear: (x, n) => crearPj(x, n, true), hecho: (ids, todas) => { if (todas && ids.length === 1) { close(); location.hash = '#pj--' + ids[0]; } } }),
+      [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
   });
-  return [h('button', { type: 'button', class: 'btn ghost', onclick: () => file.click() }, pnj ? 'Importar PNJ' : 'Importar personaje'), file];
+  return [h('button', { type: 'button', class: 'btn ghost', onclick: () => file.click() }, pnj ? 'Importar PNJ' : 'Importar personaje'), file, h('a', { class: 'btn ghost', href: '#traspaso', title: 'PDF, foto, Excel, Drive… con una IA' }, 'Traer de otro formato')];
+}
+// the files as text: [{ n: name, t: text }]; the ones too big are left out, saying so
+async function textosDe(L) {
+  const out = [];
+  for (const f of L) {
+    if (f.size > MAX_BYTES) { toast('«' + f.name + '» es demasiado grande para ser un personaje.'); continue; }
+    out.push({ n: f.name, t: await f.text() });
+  }
+  return out;
 }
 
 /* ---------- replace: the character that is here becomes the one in the file (same id, so links and the player stay).
@@ -225,7 +242,7 @@ async function reemplazarPj(id, x) {
   return true;
 }
 
-function reemplazarDialog(id, x) {
+function reemplazarDialog(id, x, F) {
   const viejo = S.pj[id], n = x.estaciones.length, antes = entriesOf(id).length;
   const nuevas = new Set(x.estaciones.map(e => id + '--' + e.anio + '-' + e.est));
   const sobran = entriesOf(id).filter(e => !nuevas.has(e._id)).length;
@@ -236,7 +253,10 @@ function reemplazarDialog(id, x) {
       h('li', { text: 'Estaciones: ' + n + ' del archivo (ahora ' + antes + ')' + (sobran ? '; se borran ' + sobran + ' que el archivo no trae' : '') }),
       h('li', { text: x.retrato ? 'Retrato: el del archivo' : 'Retrato: se queda el que tiene' })]),
     h('p', { class: 'note warn', text: 'Lo que hay ahora de este personaje se pierde. Si dudas, pulsa antes «Exportar» para guardarlo.' }),
-    x.malas ? h('p', { class: 'note warn', text: (x.malas === 1 ? 'Una estación' : x.malas + ' estaciones') + ' del archivo no se importan: sin año o estación válidos, o repetidas.' }) : null];
+    x.malas ? h('p', { class: 'note warn', text: (x.malas === 1 ? 'Una estación' : x.malas + ' estaciones') + ' del archivo no se importan: sin año o estación válidos, o repetidas.' }) : null,
+    // what an AI made (saga/traspaso.js): the names the web does not know and what the AI was not sure of
+    F && F.sinCasar.length ? h('p', { class: 'note', text: 'Nombres que no están en la web, se copian tal cual: ' + F.sinCasar.map(s => s.n).join(', ') + '. Para elegir el suyo, tráelo desde «Importar».' }) : null,
+    F && F.dudas.length ? h('details', null, [h('summary', { text: 'Dudas de la IA (' + F.dudas.length + ')' }), h('ul', { class: 'imp-list' }, F.dudas.map(t => h('li', { text: t })))]) : null];
   const go = h('button', { type: 'button', class: 'btn' }, 'Reemplazar');
   const close = openModal('Reemplazar personaje', body, [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
@@ -256,15 +276,11 @@ function replaceButton(id) {
     if (!f) return;
     if (!canWrite() || S.owner !== true) { toast('Solo el máster puede reemplazar un personaje.'); return; }
     if (f.size > MAX_BYTES) { toast('El archivo es demasiado grande para ser un personaje.'); return; }
-    let x;
-    try {
-      let d;
-      try { d = JSON.parse(await f.text()); } catch (e) { throw new Error('Ese archivo no es un personaje exportado.'); }
-      x = leerArchivo(d);
-    } catch (e) { toast(e.message); return; }
-    reemplazarDialog(id, x);
+    const r = await leeFichas([{ n: '', t: await f.text() }], leerArchivo);
+    if (r.fichas.length !== 1) { toast(r.fichas.length ? 'Ese archivo trae ' + r.fichas.length + ' personajes: para reemplazar a este tiene que traer uno.' : r.errores[0] || 'Ese archivo no trae ningún personaje.'); return; }
+    reemplazarDialog(id, r.fichas[0].x, r.fichas[0]);
   });
   return [h('button', { type: 'button', class: 'btn ghost', title: 'Sustituye por completo este personaje (ficha y estaciones) por el de un archivo exportado', onclick: () => file.click() }, 'Reemplazar con un archivo'), file];
 }
 
-export { borrarPj, exportPj, importButton, replaceButton };
+export { borrarPj, crearPj, exportPj, importButton, leerArchivo, replaceButton, textosDe };
