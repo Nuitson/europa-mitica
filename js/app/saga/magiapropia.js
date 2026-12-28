@@ -2,46 +2,43 @@
    (milagros.js). Los poderes, con sus fórmulas y sus páginas, están en magiapropiadatos.js; aquí se pintan, se tiran y se guardan.
    - Arriba, los efectos guardados en la ficha (pj.efPropios: [{ p: el poder, n: su nombre, v: lo elegido }]): uno se pulsa y ya está listo para lanzar.
    - El poder se elige con tarjetas; lo suyo, con fichas. Se ve el total con su desglose, el factor y el dado que hace falta.
-   - «Diseñar»: las runas (openDisenaRuna, con las guías del libro) y los sueños (generadormagia.js, con las guías de Intellego); en los demás, el efecto es lo que se
-     elige en las fichas. «Guardar» lo deja en la ficha con un nombre.
+   - «Diseñar»: las runas (openDisenaRuna, con las guías del libro) y, con generadormagia.js y su tarjetón, las tradiciones con guías (p.disena); en los demás, el efecto es
+     lo que se elige en las fichas. «Guardar» lo deja en la ficha con un nombre.
    Lo elegido y la última tirada se recuerdan mientras la página está abierta (ST), porque la ficha se vuelve a pintar al anotar la Fatiga. */
 import { ARTS_T, h } from '../base.js';
 import { S } from './state.js';
 import { confirmar, dbWrite, localPut, openModal, stamp, toast } from './core.js';
-import { auraNow, botchDice, canWrite, esMio, estadoFisico, habAura, numv, saveHurt, sgn } from './rules.js';
+import { auraNow, botchDice, canWrite, esMio, estadoFisico, fichaCerrada, habAura, numv, saveHurt, sgn } from './rules.js';
 import { habReino } from '../creation/rules.js';
 import { estres } from './combate.js';
 import { anotaTirada } from './registrotiradas.js';
 import { anotaInformidad } from './informidad.js';
 import { ICONOS } from './iconos.js';
 import { tarjetasSel } from './tarjetasel.js';
-import { fila, mas, num, plegable } from './sobreui.js';
+import { cifras, fichas, fila, mas, num, plegable } from './sobreui.js';
 import { guiaDe, nivelDe } from '../guias.js';
 import { openGeneradorMagia } from '../generadormagia.js';
-import { formasDeRunas, generico, otras, personaje, poderesDe, resuelve, RUNAS, suma, tieneMagiaPropia, valores } from './magiapropiadatos.js';
+import { dadoQueFalta, entero, formasDeRunas, generico, otras, personaje, poderesDe, resuelve, RUNAS, suma, tieneMagiaPropia, valores } from './magiapropiadatos.js';
+import { tradicionesDe } from './magiapropiatrad.js';
+import { openArtesPropias } from './artespropias.js';
 
 const ST = {};
 const NIVELES_APRENDIZ = 120;   // las runas escritas con que se acaba el aprendizaje (HMRE, p. 138)
 const txt = (o, ...a) => (typeof o === 'function' ? o(...a) : o);
 
-/* elegir una entre pocas, en fichas pequeñas (por dentro, botones de radio) */
-let nf = 0;
-function fichas(label, op, valor, on) {
-  const id = 'mp-' + (++nf);
-  return h('div', { class: 'mp-g', role: 'radiogroup', 'aria-labelledby': id }, [h('span', { class: 'mp-l', id, text: label }),
-    h('div', { class: 'mp-fs' }, op.map(o => h('label', { class: 'mp-f' + (o.runa ? ' mp-runa' : '') }, [h('input', { type: 'radio', name: id, value: String(o[0]), checked: String(o[0]) === String(valor) ? true : null, onchange: () => on(o[0]) }),
-      o.runa ? h('i', { 'aria-hidden': 'true', text: o.runa }) : null, h('span', { text: o[1] }), o[2] != null && o[2] !== '' ? h('small', { text: String(o[2]) }) : null])))]);
-}
 const marca = (label, v, on) => { const c = h('input', { type: 'checkbox', checked: v ? true : null }); c.addEventListener('change', () => on(c.checked)); return h('label', { class: 'sob-c' }, [c, ' ' + label]); };
 const texto = (label, v, on, ph) => { const i = h('input', { type: 'text', value: v || '', maxlength: '120', placeholder: ph || '', 'aria-label': label }); i.addEventListener('input', () => on(i.value)); return h('label', { class: 'sob-f mp-txt' }, [h('span', { text: label }), i]); };
 
 /* la sección, o null si no tiene ningún poder que se lance aquí */
 export function sheetMagiaPropia(pj, c, id) {
   if (!tieneMagiaPropia(pj, c)) return null;
-  const cuerpo = h('div'), sec = h('section', { class: 'sh-sec s-mpropia sob', 'aria-labelledby': 'sh-mpropia' }, [h('h3', { class: 'sh-h', id: 'sh-mpropia', text: 'Magia no hermética' }), cuerpo]);
+  const cuerpo = h('div'), artes = h('div', { class: 'mp-artes' }), sec = h('section', { class: 'sh-sec s-mpropia sob', 'aria-labelledby': 'sh-mpropia' }, [h('h3', { class: 'sh-h', id: 'sh-mpropia', text: 'Magia no hermética' }), artes, cuerpo]);
   const x = personaje(pj, c), L = poderesDe(pj, c), sueltas = otras(c), st = ST[id || '-'] = ST[id || '-'] || { p: '', v: {}, mod: 0, mult: 1, res: {} };
   const puede = !!id && canWrite() && esMio(id), e = estadoFisico(pj), an = auraNow();
   const guardados = () => ((S.pj[id] || pj).efPropios || []).filter(g => g && g.n && L.some(p => p.id === g.p));
+
+  /* las Artes de su tradición, si tiene: se ponen todas de una vez */
+  if (puede && (S.owner === true || !fichaCerrada(pj))) artes.append(...tradicionesDe(x).map(t => h('button', { type: 'button', class: 'btn ghost', onclick: () => openArtesPropias(id, t) }, t.n)));
 
   /* el aura y los dados de pifia, según el reino del poder; la Magia Ctónica de las sorginak está en sintonía también con el Infernal (F&F, p. 93) */
   const entorno = p => {
@@ -59,7 +56,7 @@ export function sheetMagiaPropia(pj, c, id) {
 
   function pinta() {
     const p = L.find(y => y.id === st.p) || L[0];
-    if (!p) { cuerpo.replaceChildren(h('p', { class: 'note', text: 'Cargando…' })); return; }
+    if (!p) { cuerpo.replaceChildren(h('p', { class: 'note', text: sueltas.length ? 'Cargando…' : 'Pon sus Artes para poder lanzar.' })); return; }
     st.p = p.id;
     let v = st.v[p.id] = valores(p, st.v[p.id], x);
     const ent = entorno(p), aura = st.aura != null ? st.aura : ent.aura, sinDado = () => !!(p.sinDado && p.sinDado(v)), falta = () => p.runas && !v.r1;
@@ -80,7 +77,7 @@ export function sheetMagiaPropia(pj, c, id) {
     const campo = o => {
       if (o.si && !o.si(v, x)) return null;
       const l = txt(o.l, v);
-      if (o.op) return fichas(l, o.op, v[o.k], z => cambia(o.k, z));
+      if (o.op) return fichas(l, typeof o.op === 'function' ? o.op(x) : o.op, v[o.k], z => cambia(o.k, z));
       if (o.chk) return marca(l, v[o.k], z => cambia(o.k, z));
       if (o.txt) return texto(l, v[o.k], z => retoca(o.k, z), txt(o.ph, v));
       return num(l, v[o.k], z => retoca(o.k, Math.max(o.min != null ? o.min : -Infinity, Math.min(o.max ? Math.max(0, o.max(v, x)) : Infinity, Math.round(z)))), o.min);
@@ -94,9 +91,9 @@ export function sheetMagiaPropia(pj, c, id) {
     const total = () => {
       if (falta()) { tot.replaceChildren(); return; }
       if (sinDado()) { tot.replaceChildren(...p.texto(v, x).map(t => h('p', { text: t })), p.coste ? h('p', { class: 'fh', text: p.coste(v, x) }) : ''); return; }
-      const s = calcula(), d = s.fd == null ? null : Math.ceil((s.fd - s.mas) / s.por) - s.base, cu = [p.coste ? p.coste(v, x) : '', p.fatiga && p.fatiga(v) ? 'Fatiga: ' + p.fatiga(v) + (p.fatAl ? ' ' + p.fatAl : '') + (p.largo ? ' (a largo plazo)' : '') : ''].filter(Boolean);
-      tot.replaceChildren(h('p', { class: 'mp-num' }, [h('span', null, ['Total ', h('b', { text: String(s.base * s.por + s.mas) })]), s.fd == null ? null : h('span', null, ['Factor ', h('b', { text: String(s.fd) })]), d == null ? null : h('span', { class: d > 10 ? 'mp-lejos' : '' }, d <= 0 ? 'Sale, salvo pifia' : ['Un ', h('b', { text: String(d) }), ' en el dado'])].filter(Boolean)),
-        h('p', { class: 'fh', text: s.partes.filter((z, i) => z[1] || i < 2).map(z => z[0] + ' ' + (sgn(z[1]) || '0')).join(' · ') + (s.por > 1 ? ' · × ' + s.por : '') + (s.mas ? ' · Penetración ' + sgn(s.mas) : '') }), cu.length ? h('p', { class: 'fh', text: cu.join(' · ') + '.' }) : '');
+      const s = calcula(), cu = [p.coste ? p.coste(v, x) : '', p.fatiga && p.fatiga(v) ? 'Fatiga: ' + p.fatiga(v) + (p.fatAl ? ' ' + p.fatAl : '') + (p.largo ? ' (a largo plazo)' : '') : ''].filter(Boolean);
+      tot.replaceChildren(cifras(entero(s.base * s.por) + s.mas, s.fd, s.fd == null ? null : dadoQueFalta(s)),
+        h('p', { class: 'fh', text: s.partes.filter((z, i) => z[1] || i < 2).map(z => z[0] + ' ' + (sgn(z[1]) || '0')).join(' · ') + (s.por > 1 ? ' · × ' + s.por : s.por < 1 ? ' · ÷ ' + Math.round(1 / s.por) : '') + (s.mas ? ' · Penetración ' + sgn(s.mas) : '') }), cu.length ? h('p', { class: 'fh', text: cu.join(' · ') + '.' }) : '');
     };
     nodos.push(tot);
 
@@ -120,7 +117,7 @@ export function sheetMagiaPropia(pj, c, id) {
       if (R.ceros >= 2 && x.hab('Magia Extática') && puede) acts.push(h('button', { type: 'button', class: 'btn', onclick: () => import('./crepusculos.js').then(m => m.openCrepNoHerm(id, 'cat', { pts: R.ceros, ya: !R.inf })) }, 'Resolver la Catarsis'));
       if (r.pon && r.sale) { const k = Object.keys(r.pon)[0], sig = L.find(y => y.id === k); if (sig) acts.push(h('button', { type: 'button', class: 'btn', onclick: () => { st.p = k; pinta(); } }, sig.n)); }
       out.replaceChildren(h('div', { class: 'mp-res' + (d.pifia ? ' mp-pifia' : r.sale ? ' mp-ok' : '') }, [
-        h('p', { class: 'mp-num' }, [h('b', { text: d.pifia ? 'Pifia' : String(r.total) }), h('span', { text: 'Dado ' + d.txt + (s.fd == null ? '' : ' · contra ' + s.fd) }), r.pen != null ? h('span', null, ['Penetración ', h('b', { text: String(r.pen) })]) : null].filter(Boolean)),
+        h('p', { class: 'mp-num' }, [h('b', { text: d.pifia ? 'Pifia' : String(r.total) }), h('span', { text: 'Dado ' + d.txt + (s.fd == null ? '' : ' · contra ' + s.fd) }), r.pen != null ? h('span', null, ['Penetración ', h('b', { text: String(r.pen).replace('-', '−') })]) : null].filter(Boolean)),
         ...r.l.map(t => h('p', { text: t })), acts.length ? h('div', { class: 'actions' }, acts) : null].filter(Boolean)));
     };
     const guardaB = h('span', { class: 'mp-guarda' }), abreGuardar = () => {
@@ -136,7 +133,7 @@ export function sheetMagiaPropia(pj, c, id) {
     if (!falta() && !sinDado()) botones.push(h('button', { type: 'button', class: 'btn', disabled: e.fuera ? true : null, title: e.fuera || null, onclick: lanza }, 'Lanzar'));
     if (p.runas) botones.push(h('button', { type: 'button', class: 'btn' + (falta() ? '' : ' ghost'), onclick: () => openDisenaRuna(x, { aura, malus: e.total, puede, niveles: G.filter(g => g.p === p.id).reduce((s, g) => s + numv(g.v && g.v.niv), 0),
       alUsar: (n, d) => { if (n && puede) guardaEfecto(p, n, d).then(pinta); else { st.v[p.id] = Object.assign({}, v, d); st.ef = ''; st.res[p.id] = null; pinta(); } } }) }, 'Diseñar runas'));
-    if (p.disena) botones.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => openGeneradorMagia(p.disena, { a: 'Intellego', b: 'Mentem', total: calcula().base, alUsar: (n, d) => { v.niv = n; if (d.n) v.cu = d.n; st.v[p.id] = v; st.ef = ''; st.res[p.id] = null; pinta(); } }) }, 'Diseñar la visión'));
+    if (p.disena) botones.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => { const z = calcula(); openGeneradorMagia(p.disena.trad, { a: p.disena.a(v), b: p.disena.b(v), total: entero(z.base * z.por), falta: n => dadoQueFalta(suma(p, Object.assign({}, v, { niv: n }), x, { aura, malus: e.total, mod: st.mod })), alUsar: (n, d) => { p.disena.usa(v, n, d); st.v[p.id] = v; st.ef = ''; st.res[p.id] = null; pinta(); } }); } }, p.disena.btn));
     nodos.push(fila(botones.concat(guardaB)), out);
 
     /* ------- lo que casi nunca se toca */
@@ -149,6 +146,7 @@ export function sheetMagiaPropia(pj, c, id) {
   }
 
   pinta();
+  L.filter(p => p.carga).forEach(p => { const q = p.carga(); if (q) q.then(pinta, () => toast('No se pudo cargar la lista de ' + p.n + '.')); });
   // las demás Habilidades Sobrenaturales, con la Característica y los factores de su libro
   if (sueltas.length) import('./habilidades.js').then(async m => {
     try { await m.cargar(); } catch (err) { /* sin el libro: la Característica y el factor se eligen */ }

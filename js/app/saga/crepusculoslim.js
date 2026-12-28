@@ -12,21 +12,14 @@ import { cajaDado, dadosDe, dadosVerdad, lee, nota, num, salida, simple, simpleD
 import { anota, base, campos, casillaYa, dado, decidir, formula, tieneVd, veces } from './crepusculos.js';
 import { elReino, gleipnirTxt, magicas, REINOS, SABER, sagradaDe } from './crepefectoslim.js';
 import { anotaTirada } from './registrotiradas.js';
+import { RE_TRAD } from './magiapropiatrad.js';
 
 const LIC = ' (Atlas Games), licencia CC BY-SA 4.0.';
 const HM = 'Resumen propio de «Hedge Magic, Revised Edition», ', RM = 'Resumen propio de «Rival Magic», ';
 
 /* ------------------------------------------------------------------ quién es de cada tradición */
 const tieneHab = (c, re) => (c.hab || []).some(x => re.test(tkey(x.n)) && numv(x.xp) > 0);
-const RE = {
-  bruja: /^(bruja-rural|folk-witch|luna-sin-dolor|painless-moon|luna-aspera|harsh-moon|bruja-popular-bien-entrenada|well-trained-folk-witch|bruja-rural-mal-entrenada|poorly-trained-folk-witch)$/,
-  gruagach: /^(dar|give|tomar|take|maestro-gruagach|gruagach-master|.*-gruagach|propenso-a-la-transmutacion|transformation-prone|magia-de-cailleach|cailleach-magic|dominio-del-tatuaje|tattoo-mastery|sin-magia-de-tatuajes|no-tattoo-magic|magia-del-tatuaje-debil|weak-tattoo-magic|flexible-gruagach-magic|magia-gruagach-flexible)$/,
-  erudito: /^(rogar-a-los-poderes.*|entreat-the-.*powers|mathematicus-.*|propenso-a-la-intervencion|intervention-prone|hechicero-natural|natural-magician|hechicero-de-encantamientos|charm-magician|hechicero-de-laboratorio|laboratory-magician|succurro|tueor|vulnero|fortunam|salutem|magicam)$/,
-  vitki: /^(propenso-al-natt-thel|natt-thel-prone|runa-habil|deft-rune|focus-(mayor|menor)-en-runa|(major|minor)-rune-focus|hechizos-rapidos-runas|fast-caster-runes|runa-dominada|mastered-rune|runas-sin-nombre|nameless-runes|runas-secretas|secret-runes|runas-de-corta-duracion|short-lived-runes|vitki)$/,
-  amazona: /^(hechicera-amazona|amazon-sorceress)$/, augusto: /^(mago-de-la-corte|court-wizard|sortes-virgilianae)$/,
-  muspelli: /^(muspelli|valgaldrar|sjonhverfing|spadomur|fuego-salvaje|wildfire|aliento-de-invierno|winter-?s-breath|ojo-de-tormenta|storm-?s-eye|hilos-del-destino|threads-of-fate)$/,
-  soqotra: /^(hechicero-socotri(-veterano)?|(senior-)?soqotran-sorcerer)$/
-};
+const RE = RE_TRAD;
 const KOLDUN = /koldun|koldov/;
 const esKoldun = (pj, c) => (pj.virtudes || []).concat(pj.defectos || []).some(x => x && KOLDUN.test(tkey((x.n || '') + ' ' + (x.en || '')))) || (c.hab || []).some(x => KOLDUN.test(tkey(x.n))) || KOLDUN.test(tkey(pj.concepto || ''));
 /* [[etiqueta, tipo]] */

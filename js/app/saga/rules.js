@@ -308,11 +308,24 @@ const artCost = l => l * (l + 1) / 2;
 const abCost = l => 5 * l * (l + 1) / 2;
 function artLvl(xp) { let l = 0; while (artCost(l + 1) <= xp + 1e-9) l++; return l; }
 function abLvl(xp) { let l = 0; while (abCost(l + 1) <= xp + 1e-9) l++; return l; }
-/* the accelerated Abilities advance as an Art (El Tribunal de Iberia, p. 309; HoH: Societates, p. 145), and so do the runes (HMRE, p. 139).
+/* the accelerated Abilities advance as an Art (El Tribunal de Iberia, p. 309; HoH: Societates, p. 145), and so do the runes (HMRE, p. 139) and the easy Arts of the hedge and rival
+   traditions (magiapropiatrad.js, ARTES_TRAD).
    The Abjuración of the holy Methods (RoP: Divine) has the name of the distaurnanja's one, but it is a normal Ability: L, the character's Abilities, tells them apart */
-const RE_ACEL = /^(sihr|tillasm|tempestiario|ataduras-de-proteccion|abjuracion|desterrar|destierro|(alquimia|astrologia|fisica|narracion|viajes?)-salomonic[ao]s?|runa-.+)$/;
+const RE_ACEL = /^(sihr|tillasm|tempestiario|ataduras-de-proteccion|abjuracion|desterrar|destierro|(alquimia|astrologia|fisica|narracion|viajes?)-salomonic[ao]s?|runa-.+|elementalista-(invocacion|controlar|adivinacion|refinacion)|gruagach-(bendicion|maldicion|transformacion|vision)|fortunam|magicam|salutem|alala|ma-at|papaios|api|kardia|nux|soma|zoi|cetro|rito-.+|ars-goetia-.+)$/;
+/* the same Art under the names people give it on the sheet («Vocal: Alala», «Forma gruagach: Visión», «Invocar (goético)», «Magia del olíbano»…): the tkey the web uses for it */
+const TRAD_ALIAS = { dar: 'gruagach-dar', tomar: 'gruagach-tomar', 'magia-olibano': 'magia-olibanum', 'llamar-tormenta': 'invocar-tormentas', 'cabalgar-tormenta': 'cabalgar-tormentas', 'luchar-tormenta': 'luchar-con-tormentas', 'nigromancia-cananea': 'necromancia-cananea', curacion: 'sanar', 'curacion-animal': 'sanar-animal' };
+const ELEM_ALIAS = { invocar: 'invocacion', control: 'controlar', adivinar: 'adivinacion', refinar: 'refinacion' }, GOE_ALIAS = { invocacion: 'invocar', ablar: 'ablacion', atar: 'atadura', dominar: 'mando', mandar: 'mando' };
+function claveTrad(n) {
+  let k = tkey(n), m;
+  if ((m = /^(?:forma|tecnica|arte)-gruagach-(.+)$/.exec(k))) return 'gruagach-' + m[1];
+  if ((m = /^(?:forma|tecnica|vocal|consonante)-(succurro|tueor|vulnero|fortunam|magicam|salutem|alala|ma-at|papaios|api|kardia|nux|soma|zoi|cetro)$/.exec(k))) return m[1];
+  if ((m = /^(invocar|invocacion|control|controlar|adivinar|adivinacion|refinar|refinacion)-(?:teurgic|filosofic|medic|elemental)[a-z]*$/.exec(k))) return 'elementalista-' + (ELEM_ALIAS[m[1]] || m[1]);
+  if ((m = /^(invocar|invocacion|ablar|ablacion|atar|atadura|dominar|mandar|mando)-goetic[oa]$/.exec(k))) return 'ars-goetia-' + (GOE_ALIAS[m[1]] || m[1]);
+  if (/^magia-de-?l?-|^(llamar|cabalgar|luchar)-/.test(k)) k = k.replace(/-(del|de|en|con)(?=-)/g, '').replace(/-(la|el)(?=-)/g, '').replace(/-tormentas$/, '-tormenta');
+  return TRAD_ALIAS[k] || k;
+}
 function acelerada(n, L) {
-  const k = tkey(n);
+  const k = claveTrad(n);
   return RE_ACEL.test(k) && !(k === 'abjuracion' && (L || []).some(x => x && /^(invocacion|pureza)$/.test(tkey(x.n))));
 }
 const costeHab = (n, l, L) => (acelerada(n, L) ? artCost : abCost)(l);
@@ -442,7 +455,7 @@ function habLevel(c, name) {
     const L = c.hab.filter(x => tkey(x.n) === tkey(name) || (x.cat !== 'Reputaciones' && claveOficio(x.n) === of));
     return Math.max(0, ...L.map(x => abLvl(x.xp))) + Math.max(manaHab(c, name), ...L.map(x => manaHab(c, x.n)));
   }
-  const k = tkey(name), kc = tkey(habCanon(name)), hb = c.hab.find(x => tkey(x.n) === k) || c.hab.find(x => HAB_ALIAS[k] && tkey(x.n) === HAB_ALIAS[k]) || c.hab.find(x => tkey(habCanon(x.n)) === kc);
+  const k = tkey(name), kc = tkey(habCanon(name)), hb = c.hab.find(x => tkey(x.n) === k) || c.hab.find(x => HAB_ALIAS[k] && tkey(x.n) === HAB_ALIAS[k]) || c.hab.find(x => tkey(habCanon(x.n)) === kc) || c.hab.find(x => x.cat !== 'Reputaciones' && claveTrad(x.n) === claveTrad(name));
   return (hb ? nivelHab(hb.n, hb.xp, c.hab) : 0) + manaHab(c, name);
 }
 /* Lab Total (ArM5 p. 102): Technique + Form (with their Puissant Art) + Intelligence + Magic Theory + the covenant's aura.
@@ -633,4 +646,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
 const quedaArm = x => !!x && (x.cant === '' || x.cant == null || numv(x.cant) > 0);
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { acelerada, costeHab, nivelHab, visPropia, visSuma, tipoVis, VIS_TIPOS, afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, labUsado, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, sagaSede, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea };
+export { claveTrad, acelerada, costeHab, nivelHab, visPropia, visSuma, tipoVis, VIS_TIPOS, afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, labUsado, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, sagaSede, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea };

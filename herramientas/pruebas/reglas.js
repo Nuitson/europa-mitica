@@ -236,6 +236,20 @@ g('Magia no hermética: totales, factores y penetración', () => {
   es(tira('e-robar', H([['Robo de emociones', 75]], { car: { Presencia: 3 } }), { ras: 3, ver: true }, 0), [8, 12, 0, false, null, 0], 'robar un amor verdadero, 12; una pifia no sale');
   es([MP.tieneMagiaPropia(mago(), R.calc(mago(), [])), MP.tieneMagiaPropia(sor, R.calc(sor, []))], [false, true], 'solo sale a quien tiene un poder');
 });
+g('Magia no hermética: las tradiciones con Artes propias', () => {
+  const P = id => MP.PODERES.find(p => p.id === id), H = (L, mas) => mago(Object.assign({ hab: L.map(([n, base]) => ({ n, cat: 'Sobrenaturales', base })) }, mas));
+  const X = pj => MP.personaje(pj, R.calc(pj, [])), hace = (id, pj, v0) => { const x = X(pj), p = P(id), v = MP.valores(p, v0, x), s = MP.suma(p, v, x, { aura: 0, malus: 0, mod: 0 }); return [s.base, s.fd]; };
+  const sabe = pj => MP.poderesDe(pj, R.calc(pj, [])).map(p => p.id), suelta = pj => MP.otras(R.calc(pj, [])).map(h => h.n);
+  const gru = H([['Dar', 50], ['Forma gruagach: Transformación', 36]]), ama = H([['Vocal: Alala', 21], ['Consonante: Soma', 21]]), goe = H([['Invocar (goético)', 105], ['Dominar (goético)', 91]]);
+  es([gru, ama, goe].map(pj => R.calc(pj, []).hab.filter(h => h.cat === 'Sobrenaturales').map(h => nivel(R.calc(pj, []), h.n))), [[4, 8], [6, 6], [14, 13]], 'las Artes, con su tabla, también con los nombres de la ficha');
+  es([gru, ama, goe].map(suelta), [[], [], []], 'y no salen además como poder suelto');
+  es([sabe(gru), sabe(ama)], [['gr-lanzar'], ['am-canto']], 'cada una lanza lo suyo');
+  es(['Magia del olíbano', 'Magia de la mirra', 'Luchar en la tormenta', 'Luchar con Tormentas', 'Invocar (teúrgico)', 'Forma: Salutem', 'Magia Ctónica', 'Mal de Ojo'].map(R.claveTrad), ['magia-olibanum', 'magia-mirra', 'luchar-con-tormentas', 'luchar-con-tormentas', 'elementalista-invocacion', 'salutem', 'magia-ctonica', 'mal-de-ojo'], 'un nombre por Arte');
+  const caz = H([['Arte de presa: Vampiros', 75], ['Matar', 75], ['Escudriñar', 50]], { car: { Percepción: 1, Destreza: 2 } });
+  es([hace('ca-escudrinar', caz, { que: 3, alc: 1, mor: true }), hace('ca-matar', caz, { dat: 3 }), hace('ca-matar', caz, { dat: 9, mor: true })], [[10, 14], [12, 10], [12, 15]], 'cazador: mortal a la vista, 14; el arma, 25 menos 5 por dato, hasta 5 (15 si es mortal)');
+  const sol = H([['Viajes salomónicos', 28]], { car: { Presencia: 1 } });
+  es(hace('sa-naranj', sol, { fue: 4, niv: 15, rit: 'r', vis: 9 }), [20, 15], 'naranj: Presencia 1 + 7 + 4, y 4 peones de más: con los 3 del ritual, su puntuación');
+});
 g('Alcances, Duraciones y Objetivos de los Misterios y otras Virtudes', () => {
   const de = (...v) => RM.misteriosDe(mago({ virtudes: v.map(n => ({ n })) })).map(o => o.k), seg = t => ({ luna: 3, ano: 4 })[t] ?? null;
   es([de(), de('Magia Feérica'), de('Magia Feérica', 'Hechizos Cadentes', 'Perpetuidad'), de('Magia Sensorial'), de('Magia Ctónica')], [[], ['feerica'], ['feerica', 'cadentes', 'perpetuidad'], ['sensorial'], ['ctonica']], 'salen de sus Virtudes');

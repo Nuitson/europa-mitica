@@ -26,7 +26,7 @@ import { openInformidad } from './informidad.js';
 import { filasFicha } from './resistencia.js';
 import { domadasDe } from './doma.js';
 import { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento, usaMagia } from './magiaasist.js';
-import { sheetMaleficia } from './maleficia.js';
+import { sheetMaleficia, tieneMaleficia } from './maleficia.js';
 import { sheetMagiaPropia } from './magiapropia.js';
 import { tieneMagiaPropia } from './magiapropiadatos.js';
 import { plegable } from './sobreui.js';
@@ -34,7 +34,7 @@ import { esMovil, vmBotonVista, vmCabecera, vmOn, vmPestana, vmPlegables, vmTabl
 import { crepBotones } from './crepusculos.js';
 import { rangoFeerico, simpatiaDe } from './crepefectos.js';
 import { filasLim } from './crepefectoslim.js';
-import { sheetMilagros } from './milagros.js';
+import { sheetMilagros, tieneMilagros } from './milagros.js';
 import { openHechizoAsist } from './hechizoasist.js';
 import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
@@ -328,7 +328,7 @@ function viewPj(id, tab) {
   const aObjetivos = tab === 'objetivos';
   if (aObjetivos) tab = 'avance';
   const TABS = [['ficha', 'Ficha'], ['historia', 'Historia'], ['poderes', 'Poderes'], ['hechizos', 'Magia'], ['equipo', 'Combate y equipo'], ['efectos', 'Efectos mágicos'], ['varias', 'Reglas varias'], ['avance', 'Avance'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['notas', 'Notas']]
-    .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || ARTS.some(a => c.arts[a] > 0) || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos' || (pj.tipo !== 'Criatura' && tieneMagiaPropia(pj, c)))
+    .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || ARTS.some(a => c.arts[a] > 0) || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos' || (pj.tipo !== 'Criatura' && (tieneMagiaPropia(pj, c) || tieneMaleficia(c) || tieneMilagros(pj, c) || formasOf(pj).length > 0)))
     .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio')
     // a creature: its sheet, its powers (with the Might it loses), its equipment and notes
     // (a person of the Bestiary with Might, Malachi, has its powers on a character's sheet: tipo is not «Criatura», its «criatura» holds them)
@@ -373,8 +373,9 @@ function viewPj(id, tab) {
   }
   else if (cur === 'hechizos') {
     const main = h('div', { class: 'sheet-main' });
-    const propia = pj.tipo !== 'Criatura' && sheetMagiaPropia(pj, c, id);   // la de su tradición: saḥirs, tempestiarios, sorginak, vitkir…
-    if (propia) main.appendChild(propia);
+    // la que no es hermética, de cualquier reino, delante: la de su tradición (saḥirs, vitkir, gruagachan, feérica…), los maleficia y los milagros
+    const propias = pj.tipo === 'Criatura' ? [] : [sheetMagiaPropia(pj, c, id), sheetMaleficia(pj, c, id), sheetMilagros(pj, c, id)].filter(Boolean), propia = propias.length > 0 || formasOf(pj).length > 0;
+    main.append(...propias);
     espDe(id);
     const ms = s => domLvl(c, s);
     const anyM = true;   // the Mastery column is always there: every spell has its Ability (ArM5, «Spell Mastery»)
@@ -494,8 +495,8 @@ function viewPj(id, tab) {
     else content.appendChild(h('p', { class: 'note', text: 'Sin notas.' }));
   }
   page.appendChild(content);
-  // the shapes of a Cambiapieles or Cambiaformas: the floating buttons at the side, in Ficha and in Combate y equipo
-  if ((cur === 'ficha' || cur === 'equipo') && pj.tipo !== 'Criatura' && puedo(id)) { const ff = formaFlota(id, pj); if (ff) page.insertBefore(ff, content); }
+  // the shapes of a Cambiapieles or Cambiaformas: the floating buttons at the side, in Ficha, in Magia and in Combate y equipo
+  if ((cur === 'ficha' || cur === 'equipo' || cur === 'hechizos') && pj.tipo !== 'Criatura' && puedo(id)) { const ff = formaFlota(id, pj); if (ff) page.insertBefore(ff, content); }
   vmPlegables(content, id);   // vista móvil: secciones plegables y tablas en tarjetas
   vmTablas(content, id);
   document.title = pj.nombre + ' — Europa Mítica';
@@ -516,10 +517,6 @@ function pjFicha(content, pj, c, id) {
   // the personality and the Twilight Scars are in the header, beside the description (viewPj)
   if (esMovil() && String(pj.cicatrices || '').trim()) rail2.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', /^(Magus|Maga)$/.test(pj.tipo || '') ? 'Cicatrices del Crepúsculo' : 'Cicatrices'), h('p', { text: String(pj.cicatrices).trim() })]));
   rail2.appendChild(sheetVd(pj, id));
-  const malef = sheetMaleficia(pj, c, id);
-  if (malef) main.appendChild(malef);
-  const milag = sheetMilagros(pj, c, id);
-  if (milag) main.appendChild(milag);
   main.appendChild(sheetAbil(c, id, pj, fa));
   const sheet = h('div', { class: 'sheet' }, h('div', { class: 'sheet-in' }, [rail, main, rail2]));
   content.appendChild(sheet);

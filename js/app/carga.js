@@ -103,7 +103,6 @@ guias.js
 generadormagia.js
 creation/generos.js
 saga/avances.js
-saga/rdomisterio.js
 saga/tarjetaavance.js
 saga/condiciones.js
 saga/bibliotecalibro.js
@@ -125,6 +124,7 @@ saga/eligerasgo.js
 saga/sobrenatural.js
 saga/finanzaslibro.js
 saga/alianza.js
+saga/rdomisterio.js
 creation/vdtab.js
 creation/sptab.js
 saga/plantillas.js
@@ -171,6 +171,8 @@ saga/textoobjeto.js
 saga/libros.js
 saga/crepusculo.js
 saga/reinosregla.js
+saga/magiapropiatrad.js
+saga/artespropias.js
 saga/crepusculoslim.js
 saga/crepdecide.js
 saga/criaturadatos.js

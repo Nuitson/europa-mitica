@@ -1,16 +1,16 @@
 /* Los poderes no herméticos que se lanzan desde la ficha (magiapropia.js los pinta y los tira). Cada poder:
    { id, n, ic, lib (libro y página), tiene(x), reino, ops, partes(v, x) → [[rótulo, número]], fd(v, x) → número o null, res(t, fd, v, x, ok) → { l: [líneas], pen, fat, vis }, … }
    - x: el personaje en la tirada (personaje(), abajo): car(característica), hab(Habilidad), mejor(expresión), virtud(clave), runa(nombre).
-   - ops: lo que se elige. { k, l, op: [[valor, texto, detalle]], v } en fichas · { k, l, num: true, v, min, max(v, x) } · { k, l, chk: true } · { k, l, txt: true };
+   - ops: lo que se elige. { k, l, op: [[valor, texto, detalle]], v } en fichas (op puede ser x => lista, para las Artes que tiene) · { k, l, num: true, v, min, max(v, x) } · { k, l, chk: true } · { k, l, txt: true };
      con si(v, x) solo sale a veces y con mas: true va en «Más opciones».
    - aura: false si el poder no es mágico (no suma el aura) · dado: false si no se tira · pif(v, x): dados de pifia de más · fatiga(v): niveles que cuesta siempre.
    - pen: true si el resultado tiene que penetrar la Resistencia Mágica: Total − Factor + Penetración × multiplicador (ArM5, p. 135).
+   - penSola: la Penetración es solo Total − Factor · disena: { trad, btn, a(v), b(v), usa(v, nivel, diseño) }, su diseñador de generadormagia.js · carga(): lo que haya que traer antes.
    Las fórmulas son las de los libros que dice «lib», traducidos en Ayudas; aquí no hay ninguna propia. */
-import { artLvl, habLevel, manaArt, numv, pjCar } from './rules.js';
+import { artLvl, claveTrad, habLevel, manaArt, numv, pjCar } from './rules.js';
 import { tkey } from './state.js';
+import { CON_REINO, PODERES_TRAD, RE_APARTE_TRAD, REINOS, techo, TIRADA_LIBRO, tradicionesDe, uno } from './magiapropiatrad.js';
 
-const techo = (a, b) => Math.ceil(a / b);
-const uno = (n, s, p) => n + ' ' + (n === 1 ? s : p);
 /* las 24 runas del futhark (HMRE, pp. 143-151), con su signo */
 export const RUNAS = { Ansuz: 'ᚨ', Berkanan: 'ᛒ', Dagaz: 'ᛞ', Ehwaz: 'ᛖ', Fehu: 'ᚠ', Gebo: 'ᚷ', Hagalaz: 'ᚺ', Isa: 'ᛁ', Jera: 'ᛃ', Kauno: 'ᚲ', Laguz: 'ᛚ', Mannaz: 'ᛗ', Naudiz: 'ᚾ', Ingwaz: 'ᛜ', Othila: 'ᛟ', Perth: 'ᛈ', Raido: 'ᚱ', Sowilo: 'ᛊ',
   Tiwaz: 'ᛏ', Thurisaz: 'ᚦ', Uruz: 'ᚢ', Wunjo: 'ᚹ', Ihwaz: 'ᛇ', Algiz: 'ᛉ' };
@@ -55,7 +55,7 @@ export function personaje(pj, c) {
     pj, c, car: k => numv(car[k]), hab: n => habLevel(c, n), art: a => artLvl(numv(c.arts[a])) + manaArt(c, a),
     virtud: re => vds.some(v => re.test(tkey(v.n)) || re.test(tkey(v.en))),
     vdDe: re => vds.filter(v => re.test(tkey(v.n)) || re.test(tkey(v.en))),
-    con: re => c.hab.some(h => h.xp > 0 && h.cat !== 'Reputaciones' && re.test(tkey(h.n))),
+    con: re => c.hab.some(h => h.xp > 0 && h.cat !== 'Reputaciones' && (re.test(tkey(h.n)) || re.test(claveTrad(h.n)))),
     // la mejor Habilidad cuyo nombre case: { n, v }
     mejor: re => c.hab.filter(h => h.cat !== 'Reputaciones' && re.test(tkey(h.n))).map(h => ({ n: h.n, v: habLevel(c, h.n) })).sort((a, b) => b.v - a.v)[0] || { n: '', v: 0 }
   };
@@ -71,8 +71,6 @@ const VIS_TORMENTA = { 3: 1, 6: 2, 12: 4 };
 const divina = x => x.con(/^(invocacion|pureza)$/);
 const BLASFEMIA = { k: 'bla', l: 'Acción blasfema a sabiendas (+6)', chk: true, si: (v, x) => x.magiaCtonica };
 const blasfemia = v => (v.bla ? [['Acción blasfema', 6]] : []);
-const REINOS = [['mag', 'Mágico'], ['fee', 'Feérico'], ['inf', 'Infernal'], ['div', 'Divino']];
-const CON_REINO = { mag: /^(con|conocimiento)-magico$/, fee: /^((con|conocimiento)-(del-poder-)?feerico|cultura-feerica)$/, inf: /^(con|conocimiento)-(del-poder-)?infernal$/, div: /^((con|conocimiento)-(del-poder-)?divino|conocimiento-del-dominio)$/ };
 
 /* ocultar u omitir el nombre y la descripción, con las Virtudes del vitki (HMRE, pp. 121-122): Runa hábil no penaliza, Runas sin nombre perdona el nombre, Runas secretas
    oculta sin penalización y omite con −5, y Runa dominada lo deja en la mitad */
@@ -205,7 +203,7 @@ export const PODERES = [
     ops: [{ k: 'ef', l: 'Efecto', op: [[9, 'Calmar'], [12, 'Enamorar'], [15, 'Amotinar'], [24, 'Conmover al Diablo']], v: 9 }, { k: 'fd', l: 'Otro factor de dificultad', num: true, v: 0, min: 0, mas: true }],
     partes: (v, x) => [['Comunicación', x.car('Comunicación')], ['Música Encantada', x.hab('Música Encantada')]], fd: v => v.fd || Number(v.ef), coste: () => 'Si pifia la tirada de música, no hay efecto',
     res: (t, fd, v, x, ok) => ({ l: [ok ? 'La música los mueve. Con letra, solo a quien la entienda.' : 'No los conmueve.'] }), malo: 'Provoca una emoción no deseada.' },
-  { id: 'i-suenos', n: 'Interpretar un sueño', ic: 'luna', hab: 'Interpretación de Sueños', lib: 'Realms of Power: The Divine, pp. 137-138', reino: 'divina', tiene: x => x.con(/^interpretacion-de-suenos$/), pen: true, disena: 'sueno',
+  { id: 'i-suenos', n: 'Interpretar un sueño', ic: 'luna', hab: 'Interpretación de Sueños', lib: 'Realms of Power: The Divine, pp. 137-138', reino: 'divina', tiene: x => x.con(/^interpretacion-de-suenos$/), pen: true, disena: { trad: 'sueno', btn: 'Diseñar la visión', a: () => 'Intellego', b: () => 'Mentem', usa: (v, n, d) => { v.niv = n; if (d.n) v.cu = d.n; } },
     ops: [{ k: 'cu', l: 'La pregunta', txt: true, ph: () => 'qué quiere saber' }, { k: 'niv', l: 'Nivel del Intellego equivalente', num: true, v: 10, min: 1 }],
     partes: (v, x) => [['Inteligencia', x.car('Inteligencia')], ['Interpretación de Sueños', x.hab('Interpretación de Sueños')]].concat(x.hab('Augurios') ? [['Premoniciones', x.hab('Augurios')]] : []), fd: v => v.niv,
     coste: (v, x) => 'Al despertar, medita ' + uno(Math.max(1, 6 - x.hab('Interpretación de Sueños')), 'hora', 'horas'), res: (t, fd, v, x, ok) => ({ l: [ok ? 'El sueño responde.' : 'El sueño calla.'] }) },
@@ -228,17 +226,20 @@ export const PODERES = [
   { id: 'v-augurios', n: 'Premoniciones', ic: 'ojo_vidente', hab: 'Augurios', lib: 'Ars Magica 5, «Habilidades»', tiene: x => x.con(/^(augurios|premoniciones)$/),
     ops: [{ k: 'que', l: 'El peligro', op: [[3, 'Mortal, ahora'], [9, 'Mortal, en una semana'], [15, 'Leve, ahora']], v: 3 }, { k: 'fd', l: 'Otro factor de dificultad', num: true, v: 0, min: 0, mas: true }],
     partes: (v, x) => [['Percepción', x.car('Percepción')], ['Premoniciones', x.hab('Augurios')]], fd: v => v.fd || Number(v.que),
-    res: (t, fd, v, x, ok) => ({ l: [t >= fd + 3 ? 'Lo presiente e intuye qué clase de peligro es.' : ok ? 'Presiente que algo va mal.' : 'No nota nada.'] }) }
+    res: (t, fd, v, x, ok) => ({ l: [t >= fd + 3 ? 'Lo presiente e intuye qué clase de peligro es.' : ok ? 'Presiente que algo va mal.' : 'No nota nada.'] }) },
+  /* los de las tradiciones con Artes propias y los demás reinos (magiapropiatrad.js) */
+  ...PODERES_TRAD
 ];
 
-/* las Habilidades Sobrenaturales que ya se usan en otra parte de la ficha (Maleficia, Milagros, las formas) o no se tiran solas */
-const RE_APARTE = /^(encantamiento|libertinaje|diableria|consumicion|corrupcion|maldicion|fantasma|psicomaquia|efusion|abjuracion.*|bendicion|maldecir|ceremonia.*|magia-ctonica|magia-sagrada|intervencion|invocacion|meditacion|pureza|trascendencia|comprension|maravillas|ayuda-del-santo|ars-notoria|cambiaformas|conjuracion|runa-.*|magia-runica|tempestiario|sihr|ataduras-de-proteccion|mal-de-ojo|magia-extatica|vuelo|robo-de-emociones|musica-encantada|interpretacion-de-suenos|segunda-vista|clarividencia|sentir-lo-santo-y-lo-profano|sentir-el-bien-y-el-mal|augurios|premoniciones)$/;
-export const otras = c => c.hab.filter(h => h.xp > 0 && h.cat === 'Sobrenaturales' && !RE_APARTE.test(tkey(h.n)));
+/* las Habilidades Sobrenaturales que ya se usan en otra parte de la ficha (Maleficia, Milagros) o no se tiran solas */
+const RE_APARTE = /^(encantamiento|libertinaje|diableria|consumicion|corrupcion|maldicion|fantasma|psicomaquia|efusion|abjuracion.*|bendicion|maldecir|ceremonia.*|magia-ctonica|magia-sagrada|intervencion|invocacion|meditacion|pureza|trascendencia|comprension|maravillas|ayuda-del-santo|ars-notoria|conjuracion|runa-.*|magia-runica|tempestiario|sihr|ataduras-de-proteccion|mal-de-ojo|magia-extatica|vuelo|robo-de-emociones|musica-encantada|interpretacion-de-suenos|segunda-vista|clarividencia|sentir-lo-santo-y-lo-profano|sentir-el-bien-y-el-mal|augurios|premoniciones)$/;
+export const otras = c => c.hab.filter(h => h.xp > 0 && h.cat === 'Sobrenaturales' && !RE_APARTE.test(tkey(h.n)) && !RE_APARTE_TRAD.test(claveTrad(h.n)));
 const CARS = ['Inteligencia', 'Percepción', 'Fuerza', 'Vitalidad', 'Presencia', 'Comunicación', 'Destreza', 'Rapidez'];
 /* cualquier otra Habilidad Sobrenatural: su Característica y los factores de dificultad que da su libro (data/habilidades.json); lo que el libro no fija se elige */
-export function generico(hab, e) {
-  const fds = ((e && e.df) || []).filter(d => Number.isFinite(Number(d[1]))), car = CARS.find(k => String((e && e.car) || '').startsWith(k)) || '';
-  return { id: 'g-' + tkey(hab), n: hab, ic: '', hab, lib: (e && e.lib) || 'Ars Magica 5, «Habilidades»', tiene: () => true, pen: true, generico: true,
+export function generico(hab, e0) {
+  const e = Object.assign({}, e0, TIRADA_LIBRO[tkey(hab)]);
+  const fds = (e.df || []).filter(d => Number.isFinite(Number(d[1]))), car = CARS.find(k => String(e.car || '').startsWith(k)) || '';
+  return { id: 'g-' + tkey(hab), n: hab, ic: '', hab, lib: e.lib || 'Ars Magica 5, «Habilidades»', tiene: () => true, pen: true, generico: true,
     ops: [car ? null : { k: 'car', l: 'Característica', op: CARS.map(k => [k, k]), v: 'Presencia' }, fds.length ? { k: 'fd0', l: 'Para', op: fds.map(d => [Number(d[1]), d[0]]).filter((d, i, L) => L.findIndex(y => y[0] === d[0]) === i), v: Number(fds[0][1]) } : null,
       { k: 'fd', l: fds.length ? 'Otro factor de dificultad' : 'Factor de dificultad', num: true, v: fds.length ? 0 : 9, min: 0, mas: fds.length > 0 }].filter(Boolean),
     partes: (v, x) => [[car || v.car, x.car(car || v.car)], [hab, x.hab(hab)]], fd: v => v.fd || Number(v.fd0) || 0, res: (t, fd, v, x, ok) => ({ l: [ok ? 'Lo consigue.' : 'No lo consigue.'] }) };
@@ -246,12 +247,14 @@ export function generico(hab, e) {
 
 export const poderesDe = (pj, c) => { const x = personaje(pj, c); return PODERES.filter(p => p.tiene(x)); };
 /* ¿tiene algo que lanzar aquí? (la pestaña «Magia» sale con esto) */
-export const tieneMagiaPropia = (pj, c) => poderesDe(pj, c).length > 0 || otras(c).length > 0;
+export const tieneMagiaPropia = (pj, c) => poderesDe(pj, c).length > 0 || otras(c).length > 0 || tradicionesDe(personaje(pj, c)).length > 0;
 
 /* lo que se elige, con lo que falte por defecto y dentro de sus límites */
 export function valores(p, v0, x) {
   const v = Object.assign({}, v0);
   p.ops.forEach(o => { if (v[o.k] == null) v[o.k] = o.v != null ? o.v : o.chk ? false : o.txt ? '' : 0; });
+  // las fichas que dependen del personaje (op es una función): si lo elegido no está entre ellas, la primera que puntúe
+  p.ops.forEach(o => { if (typeof o.op !== 'function') return; const L = o.op(x); if (L.length && !L.some(y => String(y[0]) === String(v[o.k]) && (v0 && v0[o.k] != null || typeof y[2] !== 'number' || y[2] > 0))) v[o.k] = (L.find(y => y[2] > 0) || L[0])[0]; });
   p.ops.forEach(o => {
     if (o.si && !o.si(v, x) && (o.chk || o.num || (p.runas && o.k === 'nom'))) v[o.k] = o.chk ? false : o.k === 'nom' ? 0 : o.v || 0;
     if (o.num) { v[o.k] = Math.round(numv(v[o.k])); if (o.min != null) v[o.k] = Math.max(o.min, v[o.k]); if (o.max) v[o.k] = Math.min(v[o.k], Math.max(0, o.max(v, x))); }
@@ -261,14 +264,18 @@ export function valores(p, v0, x) {
 /* la suma sin el dado y el factor. a: { aura, malus, mod } → { partes, base, por, mas, fd } */
 export function suma(p, v, x, a) {
   const partes = p.partes(v, x).concat(p.aura === false || !a.aura ? [] : [['Aura', a.aura]], a.malus ? [['Heridas y fatiga', a.malus]] : [], a.mod ? [['Otros', a.mod]] : []);
-  return { partes, base: partes.reduce((s, z) => s + z[1], 0), por: p.por ? p.por(v) : 1, mas: p.mas && typeof p.mas === 'function' ? p.mas(v, x) : 0, fd: p.fd(v, x) };
+  return { partes, base: partes.reduce((s, z) => s + z[1], 0), por: p.por ? p.por(v, x) : 1, mas: p.mas && typeof p.mas === 'function' ? p.mas(v, x) : 0, fd: p.fd(v, x) };
 }
+/* las mitades y los quintos se redondean hacia arriba, como todo en Ars Magica 5 */
+export const entero = n => Math.ceil(Math.round(n * 1000) / 1000);
+/* el dado que hace falta para llegar al factor */
+export const dadoQueFalta = s => Math.floor((s.fd - s.mas - 1) / s.por + 1e-9) + 1 - s.base;
 /* lo que sale con un dado: total, éxito, penetración, Fatiga y lo que pasa. d: { v, pifia, ceros } · m: el multiplicador de penetración */
 export function resuelve(p, v, x, s, d, m) {
-  const total = d.pifia ? 0 : (s.base + d.v) * s.por + s.mas, ok = !d.pifia && (s.fd == null || total >= s.fd);
+  const total = d.pifia ? 0 : entero((s.base + d.v) * s.por) + s.mas, ok = !d.pifia && (s.fd == null || total >= s.fd);
   const r = d.pifia ? { l: [p.malo || 'Pifia: el narrador decide qué sale mal.'], fat: p.runas ? 1 : 0 } : p.res(total, s.fd, v, x, ok);
-  const sale = r.sale != null ? r.sale : ok, conPen = sale && !d.pifia && (typeof p.pen === 'function' ? p.pen(v) : p.pen);
+  const sale = r.sale != null ? r.sale : ok, conPen = sale && !d.pifia && s.fd != null && (typeof p.pen === 'function' ? p.pen(v) : p.pen);
   const mult = Math.max(0, m == null ? 1 : m) + (p.mult ? p.mult(v) : 0);
-  return { total, ok, sale, l: r.l, pon: r.pon || null, pen: conPen ? total - s.fd + x.hab('Penetración') * mult + (p.penMas ? p.penMas(v) : 0) : null,
+  return { total, ok, sale, l: r.l, pon: r.pon || null, pen: conPen ? total - s.fd + (p.penSola ? 0 : x.hab('Penetración') * mult) + (p.penMas ? p.penMas(v) : 0) : null,
     fat: (p.fatiga ? p.fatiga(v) : 0) + (r.fat || 0) + (d.pifia && p.fatPifia ? d.ceros : 0) };
 }
