@@ -29,6 +29,7 @@ import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { cierraPend, entregasDe, openPasar } from './estacion.js';
 import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
 import { panelMaestro, propuestaDe } from './objetivos.js';
+import { proyectosAlianza } from './anadir.js';
 import { daExposicion, dibujo, dibujoDe, fichaDe, grupo, gruposActividad, nombreTipo, pliega, resumenTxt, seguirCon, tarjeta as tarjetaAct } from './elegiractividad.js';
 import { confAventura, ponConf, puedeGanar, puntosDe } from './confianza.js';
 import { aventurasDe, diasAventura, mesesPerdidos, premioTxt } from './escenas.js';
@@ -395,7 +396,7 @@ function openXpEditor(pjId, anio, est, pre) {
   let rutAhora = {};
   const invi = invitadoBox(d, pjId, existing, base, () => { lab.setRut(rutAhora); mejora.draw(); act.draw(d.tipo); ponMatriz(); });
   // at the service of his covenant or of the one that has him as a guest (servicio.js): fewer activities, and what he makes is for it
-  if (d.serv) d.serv = { al: d.serv.al || '', n: d.serv.n, pg: (d.serv.pg == null ? d.serv.al : d.serv.pg) || '', pgN: d.serv.pgN || d.serv.n };
+  if (d.serv) d.serv = { al: d.serv.al || '', n: d.serv.n, pg: (d.serv.pg == null ? d.serv.al : d.serv.pg) || '', pgN: d.serv.pgN || d.serv.n, ...(d.serv.proy ? { proy: d.serv.proy } : {}) };
   const paraQuien = () => { base.serv = d.serv ? d.serv.n : ''; base.servAl = d.serv ? d.serv.al || '' : ''; };
   base.estSel = () => skey(Number(d.anio), Number(d.est));   // (the season on the window, that may change)
   paraQuien();
@@ -1093,10 +1094,12 @@ function openXpEditor(pjId, anio, est, pre) {
       if (p) at.push(tarjetaAct({ clase: 'act-atajo', img: 'objetivo', n: p.n, da: 'Propuesta para su objetivo: ' + nombreTipo(p.op.tipo), hay: p.op.actividad + (p.op.dado ? ' (la web tira el dado al elegirla)' : p.op.reparto.length && p.op.px ? ' · ' + fmt(p.op.px) + ' px' : ''), clic: () => { close(); p.usa(); } }));
     }
     aventuras().forEach(v => at.push(tarjetaAct({ clase: 'act-atajo', img: 'aventura', n: 'La aventura «' + v.n + '»', da: 'La experiencia de la estación sale de ella', hay: numv(v.px) ? v.px + ' px para repartir' : '', puesta: !!pr && pr.partida === v.partida, clic: () => { if (!pr || pr.partida !== v.partida) fuente('av:' + v.partida); aPaso(2); } })));
+    // the projects of the saga's covenant, at its service (anadir.js)
+    const PA = existing || !d.serv || d.serv.al ? [] : proyectosAlianza().filter(p => mago || !/^Laboratorio/.test(p.pre.tipo)).map(p => tarjetaAct({ clase: 'act-atajo', v: p.pre.tipo, n: p.n, da: p.da, hay: p.hay, clic: () => { close(); openXpEditor(pjId, d.anio, d.est, Object.assign({}, p.pre, { serv: Object.assign({}, d.serv, { proy: p.clave }) })); } }));
     pasoBox.replaceChildren(...[h('div', { class: 'act-cab' }, [h('div', { class: 'act-cab-t' }, h('h3', { text: '¿Qué hace esta estación?' })), d.tipo || pr ? h('button', { type: 'button', class: 'btn ghost', onclick: () => aPaso(2) }, 'Volver sin cambiarla') : null]),
       heridas ? h('p', { class: 'fh', style: 'color:var(--gold)', text: heridas.txt }) : null,
       !existing && sigue(pj) ? h('p', { class: 'note', text: 'Sigue un paquete de experiencia: si no eliges nada, lo recibe al pasar de estación.' }) : null,
-      at.length ? grupo('Atajos', at) : null, ...gruposActividad(x)].filter(Boolean));
+      PA.length ? grupo('Proyectos de la alianza', PA) : null, at.length ? grupo('Atajos', at) : null, ...gruposActividad(x)].filter(Boolean));
   }
   function aPaso(n, sinFoco) {
     paso = n;

@@ -241,6 +241,7 @@ function openEncEditor(id, como) {
     if (artOf(d.tec)) out.tec = artOf(d.tec);
     if (artOf(d.forma)) out.forma = artOf(d.forma);
     ['base', 'nivel'].forEach(k => { if (String(d[k] == null ? '' : d[k]).trim() !== '') out[k] = numv(d[k]); });
+    if (ex && S.tx[id] && S.tx[id].encargo) out.encargo = S.tx[id].encargo;   // (a project of the covenant: anadir.js)
     if (ex && ex.creado) out.creado = ex.creado;
     return out;
   };

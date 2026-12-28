@@ -4318,6 +4318,8 @@ summary.con-dib .img-vd { display: inline-block; vertical-align: middle; margin-
 .act-t { display: flex; gap: 12px; align-items: flex-start; text-align: left; min-height: 64px; padding: 11px 13px 11px 11px; border: 1px solid color-mix(in srgb, var(--g, var(--rule-2)) 45%, var(--rule-2)); border-radius: 10px; background: color-mix(in srgb, var(--g, var(--card)) 9%, var(--card)); color: var(--ink); cursor: pointer; font: 400 15.5px/1.35 var(--f-body); overflow-wrap: anywhere; }
 .act-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .act-img { flex: none; width: 56px; height: 56px; display: block; }
+.anade-g .act-img { border-radius: 8px; object-fit: cover; }
+.anade-g .act-da { min-height: 1.3em; }
 .act-t:disabled .act-img { filter: grayscale(.85); opacity: .55; }
 .act-c-estudiar { --g: var(--in); } .act-c-persona { --g: var(--he); } .act-c-cuenta { --g: var(--gold); } .act-c-lab { --g: var(--mu); } .act-c-libros { --g: var(--an); } .act-c-oficio { --g: var(--re); } .act-c-otras { --g: var(--aq); } .act-c-atajos { --g: var(--blood); }
 .act-t b { font: 600 17.5px/1.25 var(--f-body); }

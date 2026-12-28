@@ -41,7 +41,7 @@ const DIBUJO = {
   'Laboratorio: crear o montar un laboratorio': 'crear-lab', 'Laboratorio: mejorar el laboratorio': 'mejorar-lab', 'Laboratorio: crear un objeto mágico': 'objeto', 'Laboratorio: fijar una Conexión Arcana': 'conexion',
   'Traducir textos de laboratorio': 'traducir', 'Escribir un libro': 'escribir', 'Copiar un libro': 'copiar', 'Enseñanza': 'aprender', 'Aventura': 'aventura'
 };
-const COLOR = { 'Estudiar': 'estudiar', 'Con otra persona': 'persona', 'Por su cuenta': 'cuenta', 'Laboratorio': 'lab', 'Libros': 'libros', 'Oficio y sociedad': 'oficio', 'Otras': 'otras', 'Atajos': 'atajos' };
+const COLOR = { 'Estudiar': 'estudiar', 'Con otra persona': 'persona', 'Por su cuenta': 'cuenta', 'Laboratorio': 'lab', 'Libros': 'libros', 'Oficio y sociedad': 'oficio', 'Otras': 'otras', 'Atajos': 'atajos', 'Proyectos de la alianza': 'atajos' };
 // (beside its name, so for a screen reader it says nothing)
 const dibujo = n => h('img', { class: 'act-img', src: 'img/actividades/' + n + '.svg', alt: '', width: '56', height: '56' });
 /* the activities of the new official rules (actosregla.js) borrow the picture of the most similar one */

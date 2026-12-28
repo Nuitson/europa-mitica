@@ -371,6 +371,7 @@ function openLibroEditor(id, pre, onSaved, como) {
       const snap = foto(), out = libroDoc(d);
       if (out.error) return false;
       if (ex.creado) out.creado = ex.creado;
+      if (S.li[id] && S.li[id].encargo) out.encargo = S.li[id].encargo;   // (a project of the covenant: anadir.js)
       if (!(await dbWrite(() => S.db.doc('libros/' + id).set(stamp(out, false)), null))) return false;
       localPut('li', id, out);
       return snap;

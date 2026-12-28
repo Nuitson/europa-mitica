@@ -257,6 +257,7 @@ function openTextEditor(id, como) {
     const out = { n: String(d.n || '').trim(), tec: artOf(d.tec), forma: artOf(d.forma), nivel: parseInt(d.nivel, 10), alc: String(d.alc || '').trim(), dur: String(d.dur || '').trim(), obj: String(d.obj || '').trim(),
       idioma: String(d.idioma || '').trim() || 'Latín', autor: String(d.autor || '').trim(), prop: String(d.prop || '').trim(), nota: String(d.nota || '').trim() };
     ['cat', 'ritual', 'agotado', 'errores', 'hoja', 'pag', 'req'].forEach(k => { if (d[k]) out[k] = d[k]; });
+    if (ex && S.tx[id] && S.tx[id].encargo) out.encargo = S.tx[id].encargo;   // (a project of the covenant: anadir.js)
     if (d.img && d.img.id) out.img = { id: d.img.id };
     if (ex && ex.creado) out.creado = ex.creado;
     return out;
