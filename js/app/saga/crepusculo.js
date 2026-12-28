@@ -62,7 +62,7 @@ function openDecideCrep(pjId, o) {
         D.hz = on ? Object.assign({ n: e.n, tec: e.tec, forma: e.forma, nivel: gen ? String(nivelesDe(pts)) : e.nivel, alc: e.alc || '', dur: e.dur || '', obj: e.obj || '', nota: '', cat: e.id }, e.rit ? { ritual: true } : {}) : null;
         pinta();
       } });
-    const disenar = () => openGenerador({ quien: pj.nombre, master: true, sinProyectos: true, textoAnadir: 'Elegir este hechizo', alAnadir: x => { D.hz = x; pinta(); return true; } });
+    const disenar = () => openGenerador({ quien: pj.nombre, pj, master: true, sinProyectos: true, textoAnadir: 'Elegir este hechizo', alAnadir: x => { D.hz = x; pinta(); return true; } });
     const aMano = () => { D.hz = { n: '', tec: ARTS_T[0], forma: ARTS_F[0], nivel: String(nivelesDe(pts)), nota: '' }; pinta(); ctl.nom.focus(); };
     function pinta() {
       const bs = h('div', { class: 'actions' }, [ctl.hz = h('button', { type: 'button', class: 'btn', onclick: buscar }, 'Buscar en la biblioteca general'),

@@ -1,6 +1,7 @@
 /* Las descripciones al pulsar: hechizos, virtudes y defectos. */
 import { afectaDe, afectaTxt } from './saga/afecta.js';
 import { magAvance } from './saga/avances.js';
+import { leeMisterio, magMisterio } from './saga/rdomisterio.js';
 import { artChip, artOf, h, LIBROS, norm, toNum } from './base.js';
 import { S, tkey } from './saga/state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './saga/core.js';
@@ -48,28 +49,36 @@ const DUR_M = { momentaneo: 0, momentanea: 0, mom: 0, concentracion: 1, conc: 1,
 const OBJ_M = { individuo: 0, individual: 0, ind: 0, circulo: 0, gusto: 0, parte: 1, tacto: 1, grupo: 2, habitacion: 2, sala: 2, olfato: 2, estructura: 3, oido: 3, limite: 4, vista: 4 };
 // the words of a design note that are a Range, a Duration or a Target (the rest is complexity)
 const DIS_PAL = /^(toque|ojo|ocular|voz|vista|conexion|conc|concentracion|diam|diametro|solar|sol|anillo|lunar|luna|anual|ano|individuo|individual|circulo|gusto|parte|tacto|grupo|habitacion|sala|olfato|estructura|oido|limite|personal|momentaneo)\b/;
+// the same in English, for the notes of the untranslated books («+2 Road, +2 Sun»); read only in spells with something of a Mystery
+const DIS_EN = /^(touch|eye|voice|sight|arcane conn|concentration|diameter|ring|sun|moon|year|individual|group|room|structure|boundary|momentary|road|bloodline|until|while|fire|bargain|performance|hours|line|arcane circle)\b/;
 const nivelDe = (base, mags) => { let l = base; for (let i = 0; i < mags; i++) l = l < 5 ? l + 1 : l + 5; return l; };
 const dato = v => v !== '' && v != null && isFinite(Number(v));
 function spellDiseno(s) {
   const e = spellCat(s), nota = String((e && e.base) || '');
   const mb = /base:?\s*(\d+)/i.exec(nota);
   const base = dato(s.base) ? Number(s.base) : mb ? Number(mb[1]) : null;
-  const terms = [...nota.matchAll(/([+−-])\s*(\d+)\s+([^,;)]+)/g)].map(m => ({ v: Number(m[2]) * (m[1] === '+' ? 1 : -1), l: m[3].replace(/[.\s]+$/, '').trim() }));
+  // (a Mystery's own, «+2 Camino», are its Range, Duration or Target too)
+  const suyos = ['alc', 'dur', 'obj'].map(x => [x, (leeMisterio(x, s[x]) || {}).p]).filter(y => y[1]);
+  // (and in their notes, two terms without a comma, «+1 Performance +2 changing images», are two)
+  const terms = [...nota.matchAll(suyos.length ? /([+−-])\s*(\d+)\s+((?:(?!\s\+\s*\d)[^,;)])+)/g : /([+−-])\s*(\d+)\s+([^,;)]+)/g)].map(m => ({ v: Number(m[2]) * (m[1] === '+' ? 1 : -1), l: m[3].replace(/[.\s]+$/, '').trim() }));
   const k = v => norm(v).replace(/\.+$/, '').trim();
   const esEsp = t => /^especial/.test(k(t.l));
   const esp = terms.filter(esEsp).reduce((x, t) => x + t.v, 0);
   let a = ALC_M[k(s.alc)], d = DUR_M[k(s.dur)], o = OBJ_M[k(s.obj)];
   if (a == null) a = magAvance('alc', s.alc); if (d == null) d = magAvance('dur', s.dur); if (o == null) o = magAvance('obj', s.obj);   // (those the saga has discovered)
+  // those of a Mystery or of a Virtue of another book (rdomisterio.js)
+  if (a == null) a = magMisterio('alc', s.alc); if (d == null) d = magMisterio('dur', s.dur, x => DUR_M[k(x)]); if (o == null) o = magMisterio('obj', s.obj);
   // «Especial»: the note's «+4 Especial» is that Duration or Target
   if (d == null && /^especial/.test(k(s.dur)) && terms.some(esEsp)) d = esp;
   else if (o == null && /^especial/.test(k(s.obj)) && terms.some(esEsp)) o = esp;
-  const compT = terms.filter(t => !DIS_PAL.test(k(t.l)) && !esEsp(t));
+  const esNiv = t => /^niveles\b/.test(k(t.l)), niv = suyos.length ? terms.filter(esNiv).reduce((x, t) => x + t.v, 0) : 0;   // («+5 niveles Poder 5»: levels, not magnitudes)
+  const compT = terms.filter(t => !DIS_PAL.test(k(t.l)) && !esEsp(t) && !(suyos.length && (DIS_EN.test(k(t.l)) || esNiv(t))) && !suyos.some(([x, p]) => { const q = (leeMisterio(x, t.l) || {}).p; return q && (q === p || (x === 'dur' && q.m === p.m)); }));
   const comp = dato(s.comp) ? Number(s.comp) : compT.reduce((x, t) => x + t.v, 0);
   // what the complexity is for: «tamaño, antinatural» (with each figure when they are not all 1)
   const compTxt = dato(s.comp) ? '' : compT.map(t => (compT.every(u => u.v === 1) ? '' : (t.v > 0 ? '+' : '−') + Math.abs(t.v) + ' ') + t.l).join(', ');
   const ok = base != null && a != null && d != null && o != null;
   const mags = ok ? a + d + o + comp : null;
-  return { base, a: a == null ? null : a, d: d == null ? null : d, o: o == null ? null : o, comp, compTxt, mags, nivel: ok ? nivelDe(base, mags) : null };
+  return { base, a: a == null ? null : a, d: d == null ? null : d, o: o == null ? null : o, comp, compTxt, mags, nivel: ok ? nivelDe(base, mags) + niv : null };
 }
 /* the catalogue entry of a character's spell: the one linked by hand, else by name (with or without what is in brackets) */
 function spellCat(s) {

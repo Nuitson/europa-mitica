@@ -6,7 +6,8 @@
      (cada uno suma magnitudes), complejidad, nombre, descripción y etiquetas. El nivel sale solo (base + magnitudes: 1 por
      magnitud hasta el nivel 5, 5 a partir de ahí). Se puede rellenar «paso a paso» o en un «formulario» con todo a la vista.
      No tiene maestría: un hechizo nuevo la empieza en 0.
-   o: { tec, forma, totales(t, f) → { form, esp, espSin (null: herido, no puede) } | null, labTotal(t, f) → el Total de laboratorio del mago al inventar | null, quien (nombre del personaje), alAnadir(x) → true si se guardó,
+   o: { tec, forma, totales(t, f) → { form, esp, espSin (null: herido, no puede) } | null, labTotal(t, f, { obj }) → el Total de laboratorio del mago al inventar | null, quien (nombre del personaje),
+        pj y c (su ficha y su cálculo: de sus Virtudes salen los Alcances, Duraciones y Objetivos de sus Misterios, saga/rdomisterio.js; sin pj, los de todas), alAnadir(x) → true si se guardó,
         textoAnadir, master, pjId (el mago que sale elegido para «Añadir a los proyectos del mago»), sinProyectos (sin ese botón:
         desde un objetivo, donde el diseño vuelve al objetivo), poder (diseña el poder de una criatura, que se hace como un hechizo:
         sin el total de lanzamiento ni ritual pendiente del máster; saga/criaturaelige.js) }
@@ -17,6 +18,7 @@ import { ABBR, apaga, ARTS_F, ARTS_T, artChip, h, load, norm, store } from './ba
 import { conIcono } from './estandarte.js';
 import { openModal, toast } from './saga/core.js';
 import { conAvances, ritualAvance } from './saga/avances.js';
+import { comoMisterio, duracionTxt, gruposMisterio, misteriosDe, paramDe, RECURRENTE } from './saga/rdomisterio.js';
 import { anadirProyecto, magosProyecto } from './saga/proyectos.js';
 import { limites } from './saga/hechizoregla.js';
 import { afectaTxt, baseAfecta, vale } from './saga/afecta.js';
@@ -35,8 +37,8 @@ const baseTxt = forma => { const b = basesDe(forma)[0]; const t = b ? b.x.replac
 const DISTANCIA = { 'Personal': 'el propio lanzador', 'Toque': 'lo que toca', 'Ojo': 'lo que mira', 'Voz': 'hasta donde llega su voz', 'Vista': 'todo lo que ve', 'Conexión Arcana': 'a cualquier distancia, con una conexión' };
 /* a quién alcanza cada Objetivo (tamaños base de hechizoregla.js: un Grupo son diez individuos, una Sala cien, una Estructura diez salas, un Límite cien metros de diámetro) */
 const AFECTADOS = { 'Individuo': '1 individuo', 'Círculo': 'lo que cabe en un círculo', 'Parte': 'una parte de un individuo', 'Grupo': 'hasta ~10 individuos', 'Habitación': 'todos en una habitación (~100)', 'Sala': 'todos en una sala (~100)', 'Estructura': 'toda una estructura (~1000)', 'Límite': 'todo un lugar (~100 m)' };
-const afectados = obj => { const n = String(obj).replace(/\s*\(.*$/, ''), d = AFECTADOS[n] || AFECTADOS[(/como ([^)]+)\)/.exec(obj) || [])[1]]; return 'Afecta a: ' + (d || n); };
-const distancia = alc => { const n = String(alc).replace(/\s*\(.*$/, ''), d = DISTANCIA[n] || DISTANCIA[(/como ([^)]+)\)/.exec(alc) || [])[1]]; return 'Alcance ' + n + (d ? ' (' + d + ')' : ''); };
+const afectados = obj => { const n = String(obj).replace(/\s*\(.*$/, ''), d = AFECTADOS[n] || AFECTADOS[(/como ([^)]+)\)/.exec(obj) || [])[1]] || (comoMisterio('obj', n) ? n + ' (como ' + comoMisterio('obj', n) + ')' : ''); return 'Afecta a: ' + (d || n); };
+const distancia = alc => { const n = String(alc).replace(/\s*\(.*$/, ''), d = DISTANCIA[n] || DISTANCIA[(/como ([^)]+)\)/.exec(alc) || [])[1]] || (comoMisterio('alc', n) ? 'como ' + comoMisterio('alc', n) : ''); return 'Alcance ' + n + (d ? ' (' + d + ')' : ''); };
 
 /* ---------------------------------------------------------------- los efectos de una guía, como fichas */
 /* tope: el nivel más alto que se puede lanzar (null: sin límite); pick(entrada, efecto): al elegir una, o null para solo mirar */
@@ -128,11 +130,17 @@ function botonMinimizar(res) {
 const PASOS = ['Artes', 'Efecto', 'Alcance, duración y objetivo', 'Nombre y descripción'];
 function openGenerador(o) {
   o = o || {};
-  const g = { tec: o.tec || '', forma: o.forma || '', base: null, guia: '', alc: 'Personal', dur: 'Momentáneo', obj: 'Individuo', comp: 0, compTxt: '', n: '', desc: '', etq: null, ritual: false };
+  const g = { tec: o.tec || '', forma: o.forma || '', base: null, guia: '', alc: 'Personal', dur: 'Momentáneo', cond: '', dur2: 'Momentáneo', obj: 'Individuo', comp: 0, compTxt: '', rec: 0, n: '', desc: '', etq: null, ritual: false };
   let modo = load('gen:modo') === 'formulario' ? 'formulario' : 'pasos', paso = o.tec && o.forma ? 1 : 0;
   const ALCANCES = conAvances(ALC_L, 'alc'), DURACIONES = conAvances(DUR_L, 'dur'), OBJETIVOS = conAvances(OBJ_L, 'obj');   // (with those the saga has discovered)
-  const magsTot = () => mag(ALCANCES, g.alc) + mag(DURACIONES, g.dur) + mag(OBJETIVOS, g.obj) + g.comp;
-  const soloRit = n => SOLO_RITUAL.has(n) || ritualAvance(n), ritualForzado = () => soloRit(g.dur) || soloRit(g.obj);
+  // those of his Mysteries and other Virtues (saga/rdomisterio.js), each group under the Virtue that gives it; a creature's power has none
+  const MIST = o.poder ? [] : misteriosDe(o.pj, o.c), GR = { alc: gruposMisterio(MIST, 'alc'), dur: gruposMisterio(MIST, 'dur'), obj: gruposMisterio(MIST, 'obj') };
+  const LISTA = { alc: ALCANCES, dur: DURACIONES, obj: OBJETIVOS }, propio = (k, n) => (LISTA[k].some(x => x[0] === n) ? null : paramDe(MIST, k, n));
+  const magDe = k => { const p = propio(k, g[k]); return p ? p.m + (p.seg ? mag(DURACIONES, g.dur2) : 0) : mag(LISTA[k], g[k]); };
+  const durTxt = () => { const p = propio('dur', g.dur); return p ? duracionTxt(p, g.cond, g.dur2) : g.dur; };
+  const magsTot = () => magDe('alc') + magDe('dur') + magDe('obj') + g.comp + g.rec;
+  const soloRit = (k, n) => { const p = propio(k, n); return p ? !!p.rit || (!!p.seg && n === g[k] && soloRit('dur', g.dur2)) : k !== 'alc' && (SOLO_RITUAL.has(n) || ritualAvance(n)); };
+  const ritualForzado = () => soloRit('dur', g.dur) || soloRit('obj', g.obj) || soloRit('alc', g.alc) || g.rec > 0;
   const esRitual = () => g.ritual || ritualForzado();
   const nivelBruto = () => (g.base == null ? null : nivelDe(g.base, magsTot()));
   const nivel = () => { const l = nivelBruto(); return l == null ? null : esRitual() ? Math.max(20, arrib5(l)) : l; };
@@ -181,10 +189,27 @@ function openGenerador(o) {
 
   /* 3 Alcance, duración, objetivo y complejidad */
   const selRDO = (lab, lista, k) => {
-    const s = h('select', { 'aria-label': lab }, lista.map(([n, m]) => h('option', { value: n, text: n + ' (+' + m + ')' + (soloRit(n) ? ' · ritual' : ''), selected: n === g[k] ? true : null })));
-    s.addEventListener('change', () => { g[k] = s.value; drawRes(); });
+    const op = (n, t, rit) => h('option', { value: n, text: t + (rit ? ' · ritual' : ''), selected: n === g[k] ? true : null });
+    const s = h('select', { 'aria-label': lab }, lista.map(([n, m]) => op(n, n + ' (+' + m + ')', soloRit(k, n))).concat(GR[k].map(([m, ps]) => [m, ps.filter(p => propio(k, p.n))]).filter(x => x[1].length).map(([m, ps]) =>
+      h('optgroup', { label: m.n }, ps.map(p => op(p.n, p.n + (p.cond ? ' [condición]' : '') + ' (+' + p.m + (p.seg ? ' y otra Duración' : '') + ')', p.rit))))));
+    s.addEventListener('change', () => { g[k] = s.value; drawMist(); drawRes(); });
     return h('label', null, [h('span', { class: 'fl', text: lab }), s]);
   };
+  // what the ones of a Mystery ask for (a condition, a second Duration) and what they do, with their book
+  const condIn = h('input', { type: 'text', maxlength: '80', placeholder: 'Toque el hierro, diga su nombre…', 'aria-label': 'Condición de la Duración' });
+  condIn.addEventListener('input', () => { g.cond = condIn.value.replace(/[[\]]/g, ''); drawRes(); });
+  const dur2S = h('select', { 'aria-label': 'Segunda Duración' }, DURACIONES.map(([n, m]) => h('option', { value: n, text: n + ' (+' + m + ')' + (soloRit('dur', n) ? ' · ritual' : '') })));
+  dur2S.addEventListener('change', () => { g.dur2 = dur2S.value; drawRes(); });
+  const condL = h('label', { class: 'gn-ancho' }, [h('span', { class: 'fl', text: 'Condición' }), condIn]), dur2L = h('label', null, [h('span', { class: 'fl', text: 'Al activarse, dura' }), dur2S]);
+  const mistFila = h('div', { class: 'gn-fila', hidden: true }), mistTxt = h('div', { 'aria-live': 'polite' });
+  function drawMist() {
+    const d = propio('dur', g.dur);
+    const f = [d && d.cond && condL, d && d.seg && dur2L].filter(Boolean);
+    mistFila.replaceChildren(...f); mistFila.hidden = !f.length;
+    mistTxt.replaceChildren(...['alc', 'dur', 'obj'].map(k => propio(k, g[k])).filter(Boolean).map(p => h('p', { class: 'fh' }, [h('b', { text: p.n }), ': ' + p.t + '. Como ' + p.como + ' (' + p.o.ref + ').'])));
+  }
+  const recS = MIST.some(m => m.recurrente) ? h('select', { 'aria-label': 'Hechizo recurrente' }, RECURRENTE.map(([n, m]) => h('option', { value: String(m), text: n + (m ? ' (+' + m + ') · ritual' : '') }))) : null;
+  if (recS) recS.addEventListener('change', () => { g.rec = Number(recS.value); drawRes(); });
   const compIn = h('input', { type: 'number', inputmode: 'numeric', value: '0', style: 'width:6em', 'aria-label': 'Magnitudes de complejidad' });
   const compT = h('input', { type: 'text', placeholder: 'Tamaño, requisito de Rego, antinatural…', maxlength: '80', 'aria-label': 'Qué añade complejidad' });
   compIn.addEventListener('input', () => { g.comp = Math.max(0, parseInt(compIn.value, 10) || 0); drawRes(); });
@@ -205,6 +230,7 @@ function openGenerador(o) {
   const sRdo = h('section', { class: 'gn-s' }, [sAfecta, h('h3', { text: 'Alcance, duración y objetivo' }),
     h('p', { class: 'fh', text: 'Cada uno suma las magnitudes que dice entre paréntesis.' }),
     h('div', { class: 'gn-fila' }, [selRDO('Alcance', ALCANCES, 'alc'), selRDO('Duración', DURACIONES, 'dur'), selRDO('Objetivo', OBJETIVOS, 'obj')]),
+    mistFila, mistTxt, recS ? h('div', { class: 'gn-fila' }, [h('label', null, [h('span', { class: 'fl', text: 'Recurrente (Hechizos Cadentes)' }), recS])]) : null,
     h('div', { class: 'gn-fila' }, [h('label', null, [h('span', { class: 'fl', text: 'Magnitudes de complejidad' }), compIn]), h('label', { class: 'gn-ancho' }, [h('span', { class: 'fl', text: 'Qué las añade' }), compT])]),
     h('p', { class: 'fh', text: 'Como regla general, en el caso de que el hechizo aumentara su poder, cada requisito sumaría al menos una magnitud al nivel del hechizo.' })]);
 
@@ -238,13 +264,13 @@ function openGenerador(o) {
   let detAbierto = false;
   function drawRes() {
     ritIn.checked = esRitual(); ritIn.disabled = ritualForzado();
-    ritNota.textContent = ritualForzado() ? (soloRit(g.dur) ? 'Un ' + que + ' con esta duración debe ser un ritual.' : 'Un ' + que + ' con este objetivo debe ser un ritual.') : !esRitual() ? ''
+    ritNota.textContent = ritualForzado() ? 'Un ' + que + (soloRit('dur', g.dur) ? ' con esta duración' : soloRit('obj', g.obj) ? ' con este objetivo' : soloRit('alc', g.alc) ? ' con este alcance' : ' recurrente') + ' debe ser un ritual.' : !esRitual() ? ''
       : o.poder ? 'Un efecto ritual es un Poder Ritual: como poco de nivel 20.' : 'Los hechizos rituales tardan más en lanzarse que los formulaicos y requieren el uso de vis. Un jugador necesita que el máster lo apruebe.';
     const L = nivel(), b = nivelBruto();
     res.replaceChildren(minBtn);
     if (!g.tec || !g.forma) { res.appendChild(h('p', { class: 'fh', text: 'Elige la Técnica y la Forma para empezar.' })); drawEtq(); return; }
     // el tarjetón: el nivel y si se lanza sin fatigarse; debajo la composición y, debajo, el texto de la base, la distancia y las magnitudes
-    const tot = o.totales ? o.totales(g.tec, g.forma) : null, labT = o.labTotal && L != null ? o.labTotal(g.tec, g.forma) : null;
+    const tot = o.totales ? o.totales(g.tec, g.forma) : null, labT = o.labTotal && L != null ? o.labTotal(g.tec, g.forma, { obj: g.obj }) : null;
     const rit = esRitual(), need = tot && L != null ? Math.ceil(L - tot.form - 1e-9) : null;
     const labFrase = labT == null || L == null ? '' : labT <= L ? 'no se puede inventar (Total ' + labT + ', no supera ' + L + ')' : plural(Math.ceil(L / (labT - L)), 'estación', 'estaciones') + ' en el laboratorio (Total ' + labT + ')';
     // la cabecera, en una línea: «Nivel N» a la izquierda y, a la derecha, lo que cuesta lanzarlo de forma ESPONTÁNEA (sin fatiga, o el dado que hace falta con fatiga) y las estaciones de laboratorio
@@ -266,13 +292,15 @@ function openGenerador(o) {
     res.appendChild(h('div', { class: 'gn-niv gn-cab' }, [izq, h('span', { class: 'gn-der' }, der)]));
     if (b == null) { res.appendChild(h('p', { class: 'gn-lin', text: 'Elige un efecto de la guía (o escribe su base a mano) para ver el nivel.' })); drawEtq(); ok(); return; }
     const mm = m => '+' + m;
-    res.appendChild(h('p', { class: 'gn-lin gn-comp', text: 'Base ' + g.base + ' + ' + g.dur + ' ' + mm(mag(DURACIONES, g.dur)) + ' + ' + g.alc + ' ' + mm(mag(ALCANCES, g.alc)) + ' + ' + g.obj + ' ' + mm(mag(OBJETIVOS, g.obj))
+    res.appendChild(h('p', { class: 'gn-lin gn-comp', text: 'Base ' + g.base + ' + ' + durTxt() + ' ' + mm(magDe('dur')) + ' + ' + g.alc + ' ' + mm(magDe('alc')) + ' + ' + g.obj + ' ' + mm(magDe('obj'))
+      + (g.rec ? ' + recurrente ' + mm(g.rec) : '')
       + (g.comp ? ' + ' + plural(g.comp, 'magnitud', 'magnitudes') + ' de más' : '') + ' = ' + b + (rit && L !== b ? ' · ritual: ' + L : '') }));
     const txtBase = g.guia ? g.guia : g.base != null ? 'base escrita a mano' : '';
     res.appendChild(h('p', { class: 'gn-lin gn-base', title: g.guia || null }, [h('span', { class: 'gn-bt', text: txtBase }), h('span', { class: 'gn-d', text: ' · ' + distancia(g.alc) + ' · ' + afectados(g.obj) })]));
     const det = [];
     if (L != null) {
       limites({ nivel: L, alc: g.alc, dur: g.dur, obj: g.obj, ritual: rit }).av.filter(t => !/^Anillo:/.test(t)).forEach(t => det.push(h('p', { class: 'fh', role: 'status', text: '⚠ ' + t })));
+      ['alc', 'dur', 'obj'].forEach(k => { const p = propio(k, g[k]), t = p && p.av ? p.av(g) : ''; if (t && !det.some(e => e.textContent === '⚠ ' + t)) det.push(h('p', { class: 'fh', role: 'status', text: '⚠ ' + t })); });
       const nAv = det.length;
       if (!o.poder) {
         const llega = v => (v == null ? '— (herido)' : (v + 1e-9 >= L ? 'sí' : 'no') + ' (hasta ' + fmt(v) + ')');
@@ -343,7 +371,7 @@ function openGenerador(o) {
   sigue.addEventListener('click', () => { if (pasoOk(paso)) { paso = Math.min(secs.length - 1, paso + 1); vista(); const f = secs[paso].querySelector('input,select,textarea'); if (f) f.focus(); } });
 
   const hechizo = () => {
-    const L = nivel(), x = { n: g.n.trim(), tec: g.tec, forma: g.forma, nivel: L, alc: g.alc, dur: g.dur, obj: g.obj, base: g.base, comp: g.comp, nota: g.compTxt.trim() };
+    const L = nivel(), x = { n: g.n.trim(), tec: g.tec, forma: g.forma, nivel: L, alc: g.alc, dur: durTxt(), obj: g.obj, base: g.base, comp: g.comp + g.rec, nota: [g.compTxt.trim(), g.rec ? 'recurrente, ' + RECURRENTE.find(x => x[1] === g.rec)[0].toLowerCase() : ''].filter(Boolean).join(', ') };
     if (g.desc.trim()) x.desc = g.desc.trim();
     if (esRitual()) { x.ritual = true; if (!o.master && !o.poder) x.pendiente = true; }
     const et = etqAct();

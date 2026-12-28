@@ -8,7 +8,7 @@ const es = (sale, debe, que) => { const a = JSON.stringify(sale), b = JSON.strin
 document.getElementById('web').innerHTML = /<body[^>]*>([\s\S]*)<\/body>/.exec(await (await fetch('index.html')).text())[1];
 window.EM_DATA = { data: await (await fetch('data/ayudas.json')).json(), hech: await (await fetch('data/hechizos.json')).json(), img: {} };
 window.EM_WEB = { guest: true, saga: null, rol: null, uid: null, user: null, db: null, assets: null, api: () => Promise.reject(new Error('sin servidor')), blobUrl: () => null, entrar: () => {}, refresh: () => {} };
-const [R, C, B, V, E, ST, TR, PF, LB, TO] = await Promise.all(['saga/rules.js', 'creation/rules.js', 'saga/combate.js', 'saga/envejecimiento.js', 'saga/equipo.js', 'saga/state.js', 'saga/traspaso.js', 'saga/pjfile.js', 'saga/library.js', 'saga/textoobjeto.js'].map(m => import('../../js/app/' + m)));
+const [R, C, B, V, E, ST, TR, PF, LB, TO, RM, IN] = await Promise.all(['saga/rules.js', 'creation/rules.js', 'saga/combate.js', 'saga/envejecimiento.js', 'saga/equipo.js', 'saga/state.js', 'saga/traspaso.js', 'saga/pjfile.js', 'saga/library.js', 'saga/textoobjeto.js', 'saga/rdomisterio.js', 'info.js'].map(m => import('../../js/app/' + m)));
 const S = ST.S;
 S.estado = { anio: 1220, est: 1, aura: 3 };
 
@@ -235,6 +235,19 @@ g('Magia no hermética: totales, factores y penetración', () => {
     [[], ['Corpus', 'Mentem', 'Aquam', 'Ignem'], ['Corpus', 'llagas y dolor; moribundos']], 'runas: cada una con sus Formas; con dos, las del objetivo delante y sin repetir');
   es(tira('e-robar', H([['Robo de emociones', 75]], { car: { Presencia: 3 } }), { ras: 3, ver: true }, 0), [8, 12, 0, false, null, 0], 'robar un amor verdadero, 12; una pifia no sale');
   es([MP.tieneMagiaPropia(mago(), R.calc(mago(), [])), MP.tieneMagiaPropia(sor, R.calc(sor, []))], [false, true], 'solo sale a quien tiene un poder');
+});
+g('Alcances, Duraciones y Objetivos de los Misterios y otras Virtudes', () => {
+  const de = (...v) => RM.misteriosDe(mago({ virtudes: v.map(n => ({ n })) })).map(o => o.k), seg = t => ({ luna: 3, ano: 4 })[t] ?? null;
+  es([de(), de('Magia Feérica'), de('Magia Feérica', 'Hechizos Cadentes', 'Perpetuidad'), de('Magia Sensorial'), de('Magia Ctónica')], [[], ['feerica'], ['feerica', 'cadentes', 'perpetuidad'], ['sensorial'], ['ctonica']], 'salen de sus Virtudes');
+  es(RM.misteriosDe(mago({ hab: [{ n: 'Magia Feérica', base: 5 }] })).map(o => o.k), ['feerica'], 'o de la Habilidad del Misterio');
+  RM.ORIGENES.forEach(o => es((e => !!e && de(e.n).includes(o.k))(C.vdEntry({ en: o.vd[0] }, 'virtud')), true, 'la Virtud «' + o.n + '» está en el compendio'));
+  const m = (k, t) => RM.magMisterio(k, t, seg);
+  es([m('alc', 'Camino'), m('obj', 'Linaje'), m('dur', 'Año + 1'), m('dur', 'Un año y un día'), m('dur', 'Hasta que [toque el hierro]'), m('dur', 'Hasta que no [hable]'), m('dur', 'Mientras esté despierto')], [2, 3, 4, 4, 4, 2, 1], 'las magnitudes, también escritas a mano');
+  es([m('dur', 'Acuerdo + Luna'), m('dur', 'Si [alguien la toca] + Año'), m('dur', 'Acuerdo'), m('dur', 'Sol'), m('alc', 'Voz')], [6, 8, null, null, null], 'con segunda Duración, las dos; las comunes no son suyas');
+  es(IN.spellDiseno({ n: 'x', base: 4, alc: 'Camino', dur: 'Hasta que [amanezca]', obj: 'Línea de Sangre', cat: '-' }).nivel, 45, 'el nivel en la ficha: base 4 y 9 magnitudes');
+  es(IN.spellDiseno(IN.hechCat().byKey.get('la-fragancia-del-depredador')[0]).nivel, 20, 'en el catálogo, «+2 Olor» es su Objetivo, no complejidad');
+  const bj = mago({ virtudes: [{ n: 'Magia Sensorial' }], hab: [{ n: 'Teoría Mágica', base: 75 }, { n: 'Bestia Interior', base: 30 }] }), lt = obj => R.labTotal(bj, R.calc(bj, []), 'Creo', 'Ignem', { inventar: true, hz: { obj } }).total;
+  es(lt('Olor') - lt('Grupo'), 3, 'la Magia Sensorial suma la Bestia Interior al inventar');
 });
 
 let bien = 0, mal = 0;

@@ -1226,10 +1226,10 @@ function botonActividad(id, has, a, e, corto) {   // (corto: the phone's, withou
 function abreGenerador(id, pj, c, pre) {
   espDe(id);
   const aura = magiaAura(pj, c, ESP.aura).mod, cer = ceremonialOn() && canCeremony(c);
-  openGenerador(Object.assign({ quien: pj.nombre, pjId: id, master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: puedo(id) && id ? x => addSpell(id, x) : null,
+  openGenerador(Object.assign({ quien: pj.nombre, pj, c, pjId: id, master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: puedo(id) && id ? x => addSpell(id, x) : null,
     totales: (t, f) => { const tot = spellTotal(pj, c, { tec: t, forma: f }, aura, cer); return tot == null ? null : { form: tot, esp: heridaEspontanea(pj, true) ? null : tot / 2, espSin: heridaEspontanea(pj, false) ? null : tot / 5 }; },   // (null: its wounds do not let it)
     // el Total de laboratorio al inventar un hechizo (las estaciones que tardaría: cada una suma el Total menos el nivel)
-    labTotal: (t, f) => id ? labTotal(pj, c, t, f, { inventar: true, pjId: id, act: ['Hechizos'] }).total : null }, pre || {}));
+    labTotal: (t, f, hz) => id ? labTotal(pj, c, t, f, { inventar: true, hz, pjId: id, act: ['Hechizos'] }).total : null }, pre || {}));
 }
 /* a cell of the totals table: the guide of its Technique and Form, up to the level it reaches */
 // the casting total of a Technique and a Form (no spell): formulaic, or spontaneous (divided, the die with Fatigue); voice,

@@ -162,7 +162,7 @@ function opciones(pjId, o, a, e) {
       let porque = 'Su total de laboratorio con la Técnica y la Forma debe llegar al nivel' + (o.nivel ? ' ' + o.nivel : ' del hechizo') + '; si no, se acumula por estaciones.', ok = true;
       if (x && artOf(x.tec) && artOf(x.forma) && niv) {
         const sim = simDe(conocidosAntes(pjId, pj, null, skey(a, e)), x, o.sim);
-        const LT = labTotal(pj, c, x.tec, x.forma, { inventar: true, sim: sim, pjId: pjId, act: ['Hechizos'] }).total, pts = LT - niv;
+        const LT = labTotal(pj, c, x.tec, x.forma, { inventar: true, hz: x, sim: sim, pjId: pjId, act: ['Hechizos'] }).total, pts = LT - niv;
         const lleva = Object.values(S.av || {}).filter(y => y && y.pj === pjId && y.lab && y.lab.tipo === 'inventar' && y.lab.proyecto === o.id).reduce((s, y) => s + (numv(y.lab.puntos) || 0), 0);
         const falta = Math.max(0, niv - lleva), est = pts > 0 ? Math.ceil(falta / pts) : 0;
         porque = 'Proyecto: ' + hechizoTxt(x) + '. Total de Laboratorio ' + LT + (sim ? ' (con «' + sim.n + '» como hechizo similar)' : '') + (pts > 0 ? ': suma ' + pts + ' puntos por estación' + (lleva ? ' y lleva ' + lleva + ' de ' + niv : '') + (est <= 1 ? '; lo termina en una estación.' : '; le quedan unas ' + est + ' estaciones.') : ': no supera el nivel ' + niv + ', así que todavía no puede inventarlo.');
@@ -259,7 +259,7 @@ function openObjetivo(pjId, id) {
         if (t) { d.hechizo = deTexto(t); d.nombre = t.n; d.nivel = numv(t.nivel) || d.nivel; if (d.via === 'inventar') d.via = 'aprender'; }
         draw();
       }, { rotulo: 'Elegir un texto', vacio: 'Ninguno: elige uno de la biblioteca para ver su tarjeta.', titulo: 'Elige el texto de la biblioteca' }) : null;
-      const gen = h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerador({ master: S.owner === true, quien: pj.nombre, sinProyectos: true, textoAnadir: 'Usar en el objetivo',
+      const gen = h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerador({ master: S.owner === true, pj, quien: pj.nombre, sinProyectos: true, textoAnadir: 'Usar en el objetivo',
         alAnadir: x => { d.hechizo = x; d.nombre = x.n; d.nivel = numv(x.nivel) || d.nivel; d.texto = ''; if (d.via === 'aprender') d.via = 'inventar'; draw(); return true; } }) }, 'Crear el hechizo con el generador');
       const dz = d.hechizo ? h('p', { class: 'fh' }, ['Hechizo: ' + (d.hechizo.n || d.nombre) + ' · ' + hechizoTxt(d.hechizo) + ' ', h('button', { type: 'button', class: 'lnk', onclick: () => { d.hechizo = null; d.texto = ''; draw(); } }, 'Quitar')])
         : h('p', { class: 'fh', text: 'Elígelo del catálogo (escribe su nombre y elígelo de la lista), de un texto de la biblioteca o créalo con el generador: al usar la propuesta en una estación, el laboratorio se abre con él.' });

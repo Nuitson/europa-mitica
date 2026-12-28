@@ -103,6 +103,7 @@ guias.js
 generadormagia.js
 creation/generos.js
 saga/avances.js
+saga/rdomisterio.js
 saga/tarjetaavance.js
 saga/condiciones.js
 saga/bibliotecalibro.js

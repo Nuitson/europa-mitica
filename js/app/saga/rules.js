@@ -444,10 +444,11 @@ function habLevel(c, name) {
   return (hb ? nivelHab(hb.n, hb.xp, c.hab) : 0) + manaHab(c, name);
 }
 /* Lab Total (ArM5 p. 102): Technique + Form (with their Puissant Art) + Intelligence + Magic Theory + the covenant's aura.
-   From another magus' lab text, Adept Laboratory Student adds 6 and Weak Scholar takes 6; inventing without a text,
+   hz: the spell invented, for the Heartbeast of Sensory Magic. From another magus' lab text, Adept Laboratory Student adds 6 and Weak Scholar takes 6; inventing without a text,
    Creative Block takes 3 (ArM5 p. 73, 52 and 61). mod: what the player adds (lab, familiar, specialty…); sim: the similar spell the magus knows.
    Returns { total, parts: [[label, value]] } */
-const LAB_VD = { aplicado: ['adept-laboratory-student', 'estudiante-aplicado'], malEst: ['weak-scholar', 'mal-estudiante'], bloqueo: ['creative-block', 'bloqueo-creativo'] };
+const LAB_VD = { aplicado: ['adept-laboratory-student', 'estudiante-aplicado'], malEst: ['weak-scholar', 'mal-estudiante'], bloqueo: ['creative-block', 'bloqueo-creativo'], sensorial: ['sensory-magic', 'magia-sensorial'] };
+const SENSORIALES = ['sabor', 'textura', 'olor', 'sonido', 'espectaculo'];   // (los Objetivos de la Magia Sensorial: rdomisterio.js)
 const hasVd = (pj, keys) => (pj.virtudes || []).concat(pj.defectos || []).some(x => x && (keys.includes(tkey(x.en)) || keys.includes(tkey(x.n))));
 /* the magus' laboratory (laboratorios/{id} with «dueno» = his id; saga/laboratory.js keeps its calculation in «calc») */
 function labDe(pjId) {
@@ -486,6 +487,7 @@ function labTotal(pj, c, tec, forma, o) {
   if (o.ajeno && hasVd(pj, LAB_VD.aplicado)) add('Estudiante Aplicado', 6);
   if (o.ajeno && hasVd(pj, LAB_VD.malEst)) add('Mal estudiante', -6);
   if (o.inventar && hasVd(pj, LAB_VD.bloqueo)) add('Bloqueo Creativo', -3);
+  if (o.inventar && o.hz && SENSORIALES.includes(tkey(o.hz.obj)) && hasVd(pj, LAB_VD.sensorial)) add('Bestia Interior', habLevel(c, 'Bestia Interior'));   // (Magia Sensorial: Cultos Mistéricos, pág. 55)
   if (o.foco) add('Foco mágico', focoBonus(pj, c, tec, forma));
   if (o.sim) add('hechizo similar («' + o.sim.n + '»)', Math.ceil(numv(o.sim.nivel) / 5));   // (ArM5 p. 160: similar.js)
   add('Experimentación', numv(o.exp));   // dado simple + riesgo de la experimentación arcana (labwork.js)

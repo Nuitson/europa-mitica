@@ -3,6 +3,7 @@ import { imgVd } from '../imagenvd.js';
 import { ARTS, ARTS_F, ARTS_T, artVar, avisaEmbed, cancelaEmbed, fmt, h, load, norm, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
 import { conAvances } from '../saga/avances.js';
+import { gruposMisterio, misteriosDe } from '../saga/rdomisterio.js';
 import { ABIL_CATS, ABIL_STD, CASAS, CAT_OF, CHARS, claveOficio, filaHab, S, TIPOS, tkey, usoOficio } from '../saga/state.js';
 import { CHAR_DESC, TAM_DESC } from '../saga/state.js';
 import { retratoPj } from '../saga/imagenes.js';
@@ -843,6 +844,10 @@ function viewEditor(id, override, opts) {
   const dlAlc = datalist('dl-alc', ['Personal', 'Toque', 'Ojo', 'Voz', 'Vista', 'Conexión Arcana'].concat(conAvances([], 'alc').map(y => y[0])));
   const dlDur = datalist('dl-dur', ['Momentáneo', 'Concentración', 'Diámetro', 'Sol', 'Anillo', 'Luna', 'Año'].concat(conAvances([], 'dur').map(y => y[0])));
   const dlObj = datalist('dl-obj', ['Individuo', 'Círculo', 'Parte', 'Grupo', 'Habitación', 'Estructura', 'Límite'].concat(conAvances([], 'obj').map(y => y[0])));
+  // and those of the Mysteries and Virtues the sheet has now (rdomisterio.js)
+  const ponMisterios = () => { const M = misteriosDe(d); [['dl-alc', 'alc'], ['dl-dur', 'dur'], ['dl-obj', 'obj']].forEach(([id, k]) => { const dl = document.getElementById(id); if (!dl) return;
+    dl.querySelectorAll('[data-mist]').forEach(o => o.remove());
+    gruposMisterio(M, k).forEach(([o, ps]) => ps.forEach(p => dl.appendChild(h('option', { value: p.n, label: p.n + ' · ' + o.n, 'data-mist': '1' })))); }); };
   // the names to pick from as one writes: not the rituals (they are in the spell window, behind «Mostrar rituales»)
   const dlHech = hechCat().list.length ? datalist('dl-hech', hechCat().list.filter(x => !x.rit).map(x => x.n)) : null;
   /* a name picked from the catalogue fills in what the row is missing */
@@ -923,7 +928,7 @@ function viewEditor(id, override, opts) {
       if (focusLast && i === d.hechizos.length - 1) setTimeout(() => nameIn.focus(), 0);
     });
     spBox.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'lnk', onclick: () => (hechCat().list.length ? openSpells() : aMano()) }, '+ Añadir hechizo'),
-      h('button', { type: 'button', class: 'lnk', onclick: () => openGenerador({ master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: x => { d.hechizos.push(x); drawSp(); return true; } }) }, '+ Diseñar un hechizo nuevo')]));
+      h('button', { type: 'button', class: 'lnk', onclick: () => openGenerador({ master: S.owner === true, pj: d, textoAnadir: 'Añadir a la ficha', alAnadir: x => { d.hechizos.push(x); drawSp(); return true; } }) }, '+ Diseñar un hechizo nuevo')]));
     refresh();
   }
   const aMano = () => { d.hechizos.push({ n: '', tec: '', forma: '', nivel: '', alc: '', dur: '', obj: '', nota: '' }); drawSp(true); };
@@ -982,6 +987,7 @@ function viewEditor(id, override, opts) {
   function doRefresh() {
     if (!f.isConnected) return;
     syncCasa();
+    ponMisterios();
     if (!orig && !esPnj) { try { const o = clone(d); delete o._retUrl; store(DRAFT_KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } }
     if (!showRules) return;
     const r = creationCheck(d);
