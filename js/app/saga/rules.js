@@ -560,6 +560,23 @@ function reservaVis() {
   const total = ARTS.reduce((t, a) => t + o[a], 0), tec = ARTS_T.reduce((t, a) => t + o[a], 0);
   return { arte: o, total: total, tec: tec, forma: total - tec, archivo: A };
 }
+/* the types of movement of vis: the list to choose from, and the type of any movement as it was written ([type, note]), so that the old
+   ones, written by hand, are grouped without changing them: what is not a type (the name of an object, of a trade…) is its note */
+const VIS_TIPOS = ['Recolección', 'Extracción', 'Partida', 'Reparto de vis', 'Aegis', 'Ritual', 'Laboratorio', 'Estudio', 'Comercio', 'Compra de libros', 'Otro'];
+const VIS_TIPO_AUTO = ['Impuesto de vis', 'Pago de vis', 'Puntos de Construcción', 'Reserva', 'Venta por plata', 'Compra por plata'];   // (only the web writes them)
+// [type, what is that type and nothing more, what is of that type but says something else, kept as its note]
+const VIS_TIPO_RE = [['Recolección', /^((recoleccion|recolectar|recoger)(-de)?(-vis)?(-y)?-?)+$/], ['Extracción', /^(extraer|extraccion)(-de|-el)?(-vis)?$/],
+  ['Reparto de vis', /^reparto(-de)?(-la)?(-vis)?$/], ['Aegis', /^(consumo-)?aegis$/], ['Compra de libros', /^compras?(-de)?(-un)?-libros?$/],
+  ['Reserva', /^reservas?(-de-vis)?$/], ['Comercio', /^(intercambio|acuerdo-comercial|compra|venta)$/, /^(intercambio|venta|compra|deuda)(-|$)/],
+  ['Ritual', null, /^ritual-/], ['Laboratorio', /^objetos?$/, /^(varitas?|estandarte)-/], ['Otro', /^(movimiento)?$/]];
+function tipoVis(tipo, nota) {
+  const t = String(tipo || '').trim(), k = tkey(t), n = String(nota || '').trim(), igual = VIS_TIPOS.concat(VIS_TIPO_AUTO).find(x => tkey(x) === k);
+  if (igual) return [igual, n];
+  const r = VIS_TIPO_RE.find(x => x[1] && x[1].test(k));
+  if (r) return [r[0], n];
+  const c = VIS_TIPO_RE.find(x => x[2] && x[2].test(k));
+  return [c ? c[0] : 'Otro', t + (n ? ' · ' + n : '')];
+}
 const visNivelTxt = fin => (VIS_NIVELES.find(v => v[0] === visNivel(fin)) || ['', 'Vis moderada'])[1];
 function visEst(x) { const e = String(x && x.est != null ? x.est : '').trim(); return e === '0' ? 0 : Math.round(numv(e)) || 3; }
 function visDeTabla(x, fin) { return x && String(x.peones == null ? '' : x.peones).trim() === '' && VIS_PROD.moderada[x.prod] ? VIS_PROD[visNivel(fin)][x.prod] : null; }
@@ -599,4 +616,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
 const quedaArm = x => !!x && (x.cant === '' || x.cant == null || numv(x.cant) > 0);
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, labUsado, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, sagaSede, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea };
+export { tipoVis, VIS_TIPOS, afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, labUsado, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, sagaSede, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea };

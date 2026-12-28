@@ -33,6 +33,13 @@ g('Experiencia: la ficha con sus estaciones', () => {
   const m = R.calc(mago({ hechizos: [{ n: 'Palpabunt', maestria: 1 }] }), [est([{ r: 'Maestría: Palpabunt', px: 10 }], 1219, 1)]);
   es(R.traitLevel(m, 'Maestría: Palpabunt').lv, 2, 'la Maestría de un hechizo suma a la que tenía');
 });
+g('Vis: el tipo de cada movimiento', () => {
+  es(['Recolección de Vis', 'recoger vis', 'Recolección de vis y recoger vis', 'Extraer el vis', 'Reparto de la vis', 'Compras Libros', 'INtercambio', 'Consumo aegis', ''].map(t => R.tipoVis(t)[0]),
+    ['Recolección', 'Recolección', 'Recolección', 'Extracción', 'Reparto de vis', 'Compra de libros', 'Comercio', 'Aegis', 'Otro'], 'los repetidos, en uno');
+  es(R.tipoVis('Estandarte de Arazas', ''), ['Laboratorio', 'Estandarte de Arazas'], 'el nombre de un objeto es su nota');
+  es(R.tipoVis('El regalo a Uria', 'Presencia'), ['Otro', 'El regalo a Uria · Presencia'], 'lo que no es un tipo, delante de su nota');
+  es(R.tipoVis('Pago de vis', 'x'), ['Pago de vis', 'x'], 'los que pone la web se quedan');
+});
 g('Oficios: da igual cómo se escriban', () => {
   const formas = ['Escriba', 'Profesión: Escriba', 'Profesión (Escriba)', 'Profesion escriba'];
   formas.forEach(f => { const c = R.calc(mago({ hab: [{ n: f, base: 30 }] }), []); es(formas.map(x => nivel(c, x)), [3, 3, 3, 3], 'escrito «' + f + '»'); });

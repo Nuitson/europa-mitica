@@ -5,7 +5,7 @@ import { avanceNiveles, cuentaPx, selectorLibros, topeSumma } from './tarjetalib
 import { tarjetaCupo } from './tarjetaavance.js';
 import { cartasEn } from './correspondencia.js';
 import { enlaceMarca, marcadasDe, openMarcar, quitaMarca, revisionDe, tomaDestino } from './revision.js';
-import { ABBR, artHref, artOf, ARTS, ARTS_T, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
+import { ABBR, artHref, artOf, ARTS, ARTS_T, artVar, esc, fmt, h, R, signed, toNum } from '../base.js';
 import { estandarte, estandarteEstacion } from '../estandarte.js';
 import { condiciones } from './condiciones.js';
 import { efectosDe, estudioTxt, peonesVis } from './virtudesjuego.js';
@@ -15,7 +15,7 @@ import { ACT_OCULTOS, ACT_TIPOS, conFuera, otraXp, otrasTxt, S, SEASONS, tkey } 
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
-import { puede, SIN_PERMISO, abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, sagaSede, auraTxt, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
+import { puede, SIN_PERMISO, abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, sagaSede, auraTxt, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, VIS_TIPOS, visDeEstacion } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { aplicaRutinas, rutDibujo, rutGuarda, rutinaBox, rutLinea, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -1372,11 +1372,8 @@ function openVisEditor(id, anio, est) {
   if (S.owner !== true && canWrite() && !puede('vis', ex)) { toast(SIN_PERMISO); return; }
   const d = ex ? clone(ex) : { anio: anio, est: est, tipo: '', nota: '', v: {} };
   d.v = d.v || {};
-  const types = [];
-  const rv = DOCS['reserva-vis'];
-  if (rv) rv.sheets.forEach(s => s.blocks.forEach(b => { if (b.t === 'visledger') b.rows.forEach(r => { if (r.tp) types.push(r.tp); }); }));
-  Object.values(S.vis).forEach(v => { if (v.tipo) types.push(v.tipo); });
-  const dl = datalist('dl-vis', types);
+  // (a movement whose type is not in the list keeps it)
+  const tipos = [['', 'Elige…']].concat((d.tipo && !VIS_TIPOS.includes(d.tipo) ? [d.tipo] : []).concat(VIS_TIPOS).map(t => [t, t]));
   const aviso = h('p', { class: 'note', text: VIS_AVISO[d.reino] || '' });
   const net = h('div', { class: 'rep-total' });
   const upd = () => { net.textContent = 'Neto: ' + (signed(visNet(d)) || '0') + ' peones'; };
@@ -1413,9 +1410,9 @@ function openVisEditor(id, anio, est) {
     if (k === ultimo) return;
     ultimo = k; quita(); dibujaGrid(); upd(); pintaFuentes();
   };
-  const body = [seasonPicker(d), field('Tipo de movimiento', inp(d.tipo, v => { d.tipo = v; refrescaFuentes(); }, { list: dl, placeholder: 'Recolección, Aegis, reparto…' })),
+  const body = [seasonPicker(d), field('Tipo de movimiento', sel(tipos, d.tipo || '', v => { d.tipo = v; refrescaFuentes(); })),
     fuentesBox,
-    field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Opcional' })),
+    field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Para qué o de quién: el objeto, el mago…' })),
     field('Origen de la vis', sel(VIS_REINOS, d.reino || '', v => { d.reino = v; aviso.textContent = VIS_AVISO[v] || ''; }), 'Si no viene de un aura mágica puede estar manchada. Marca igual el origen en lo que gastes, para que la reserva contaminada cuadre.'), aviso,
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Peones por Arte (en negativo si salen)' }), grid, net])];
   body[0].addEventListener('change', refrescaFuentes); body[0].addEventListener('input', refrescaFuentes);
@@ -1429,7 +1426,7 @@ function openVisEditor(id, anio, est) {
   const arts = () => { const v = {}; ARTS.forEach(a => { const n = numv(d.v[a]); if (n) v[a] = n; }); return v; };
   const valida = () => (Object.keys(arts()).length ? null : [grid, 'Indica los peones de al menos un Arte.']);
   const sale = () => {
-    const out = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: String(d.tipo || '').trim() || 'Movimiento', nota: String(d.nota || '').trim(), v: arts() }, !ex);
+    const out = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: String(d.tipo || '').trim() || 'Otro', nota: String(d.nota || '').trim(), v: arts() }, !ex);
     if (VIS_NOM[d.reino]) out.reino = d.reino;
     if (marcadas.size) out.fuentes = [...marcadas.keys()];   // the sources it collects: «Pasar a…» does not propose them again
     if (ex && ex.creado) out.creado = ex.creado;
