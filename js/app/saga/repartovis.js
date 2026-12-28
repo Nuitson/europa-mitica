@@ -7,14 +7,15 @@
      la reserva de cada mago (pj.vis). «Deshacer el reparto» quita el movimiento y devuelve los peones. */
 import { ABBR, ARTS, artOf, artVar, h } from '../base.js';
 import { S, tkey } from './state.js';
-import { confirmButton, dbWrite, falta, field, inp, localDel, localPut, openModal, pjsSorted, seasonPicker, sel, stamp, toast } from './core.js';
+import { confirmButton, dbWrite, falta, field, inp, localDel, localPut, openModal, pjsSorted, stamp, toast } from './core.js';
+import { estacionTarjetas, tarjetasSel } from './tarjetasel.js';
 import { curSeason, numv, reservaVis, sname } from './rules.js';
 import { permanentes, magnitudDe, visPermanentes } from './aegis.js';
 import { disenoDe, objetivosDe } from './objetivos.js';
 import { pagosDe } from './gobierno.js';
 import { fichaPropia } from './alianza.js';
 
-/* [clave, nombre, qué hace, de dónde sale] */
+/* [clave, nombre, qué hace, de dónde sale]; el dibujo de cada una, en IC_MODO */
 const MODOS = [
   ['mitad', 'A medias: mitad alianza, mitad magos', 'La alianza se queda el 50 % y el resto se reparte a partes iguales.', ''],
   ['derecho', 'Derecho a vis: se reparte lo que sobra', 'La alianza aparta lo que necesita y el excedente se reparte a partes iguales.', '«Alianzas», págs. 22 y 46'],
@@ -23,6 +24,7 @@ const MODOS = [
   ['peticion', 'Todo es de la alianza: a petición', 'Nadie recibe nada por derecho: el concilio concede a cada mago lo que pide.', '«Alianzas», pág. 46'],
   ['impuesto', 'La vis es de cada mago: impuesto anual', 'Los magos entregan a la alianza los peones que cuestan el Aegis y los demás hechizos permanentes.', '«Alianzas», pág. 46']
 ];
+const IC_MODO = { mitad: 'balanza', derecho: 'copa', servicios: 'baston', estipendio: 'monedas', peticion: 'charla', impuesto: 'corona' };
 const modoDe = k => MODOS.find(m => m[0] === k) || MODOS[0];
 const peones = n => n + (n === 1 ? ' peón' : ' peones');
 const suma = v => Object.values(v || {}).reduce((t, n) => t + n, 0);
@@ -114,9 +116,10 @@ const fichas = v => h('span', { class: 'vv' }, ARTS.filter(a => v[a]).map(a => h
 const proyectosTxt = w => { const L = ARTS.filter(a => w[a]).sort((a, b) => w[b] - w[a]); return L.length ? 'Proyectos: ' + L.join(', ') : 'Sin proyectos con Artes: del Arte que más haya'; };
 const ultimoModo = () => { const L = Object.values(S.vis || {}).filter(v => v.reparto).sort((x, y) => ord(y.anio, y.est) - ord(x.anio, x.est)); return L.length ? modoDe(L[0].reparto.modo)[0] : 'mitad'; };
 
-function openRepartoVis() {
+// (anio, est: los de la ventana desde la que se abre; si no, la estación en curso)
+function openRepartoVis(anio, est0) {
   if (S.owner !== true) { toast('El reparto lo hace el máster: cambia la reserva de todos los magos.'); return; }
-  const [a, e] = curSeason(), f = fichaPropia().f, M = magosDe(), d = { anio: a, est: e, modo: ultimoModo(), que: 'reserva', guarda: visPermanentes(f) };
+  const [a, e] = curSeason(), f = fichaPropia().f, M = magosDe(), d = { anio: Number(anio) || a, est: Number(est0) || e, modo: ultimoModo(), que: 'reserva', guarda: visPermanentes(f) };
   if (!M.length) { toast('No hay ningún mago en la saga.'); return; }
   let v = {}, cuenta = {}, total = {};   // v: { id: { Arte: n } }; cuenta: los pagos o las estaciones de cada mago, cambiados a mano
   const dentro = () => M.filter(m => m.si), imp = () => d.modo === 'impuesto';
@@ -174,16 +177,16 @@ function openRepartoVis() {
   const pintaOpciones = () => {
     const [, , que, libro] = modoDe(d.modo), w = pesosAlianza(f, d.anio, d.est);
     opciones.replaceChildren(...[h('p', { class: 'fh', text: que + (libro ? ' (' + libro + ')' : '') }),
-      imp() ? null : field('Qué vis se reparte', sel([['reserva', 'Toda la reserva'], ['cosecha', 'Solo la recogida este año']], d.que, x => { d.que = x; rehaz(); })),
+      imp() ? null : tarjetasSel('Qué vis se reparte', [{ v: 'reserva', n: 'Toda la reserva', ic: 'jarra' }, { v: 'cosecha', n: 'Solo la recogida este año', ic: 'hoja' }], d.que, x => { d.que = x; rehaz(); }),
       d.modo === 'derecho' || imp() ? field(imp() ? 'Peones que necesita la alianza' : 'Peones que aparta la alianza', inp(String(d.guarda), x => { d.guarda = Math.max(0, Math.round(numv(x)) || 0); rehaz(); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'De entrada, los de sus hechizos permanentes en un año.') : null,
       d.modo === 'mitad' || d.modo === 'derecho' || imp() ? h('p', { class: 'fh', text: 'La alianza. ' + proyectosTxt(w) + '.' }) : null].filter(Boolean));
   };
   const todo = () => { pintaOpciones(); rehaz(); };
   quien.replaceChildren(...M.map(m => h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: m.si ? true : null, onchange: ev => { m.si = ev.target.checked; rehaz(); } }), h('span', { text: m.n })])));
-  const est = seasonPicker(d);
+  const est = estacionTarjetas(d);
   est.addEventListener('change', () => { cuenta = {}; todo(); });
   const ok = h('button', { type: 'button', class: 'btn' }, 'Repartir');
-  const close = openModal('Repartir la vis', [field('Modalidad', sel(MODOS.map(m => [m[0], m[1]]), d.modo, x => { d.modo = x; cuenta = {}; todo(); })), opciones, est,
+  const close = openModal('Repartir la vis', [tarjetasSel('Modalidad', MODOS.map(m => { const [n, da] = m[1].split(': '); return { v: m[0], n: n, da: da.replace(/^./, c => c.toUpperCase()), ic: IC_MODO[m[0]] }; }), d.modo, x => { d.modo = x; cuenta = {}; todo(); }), opciones, est,
     h('details', { class: 'hj-g' }, [h('summary', { text: 'Magos que entran' }), quien]), lista, cola, nota],
   [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   todo();

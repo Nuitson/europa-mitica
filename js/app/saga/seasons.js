@@ -30,6 +30,7 @@ import { cierraPend, entregasDe, openPasar } from './estacion.js';
 import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
 import { panelMaestro, propuestaDe } from './objetivos.js';
 import { proyectosAlianza } from './anadir.js';
+import { estacionTarjetas, tarjetasSel } from './tarjetasel.js';
 import { daExposicion, dibujo, dibujoDe, fichaDe, grupo, gruposActividad, nombreTipo, pliega, resumenTxt, seguirCon, tarjeta as tarjetaAct } from './elegiractividad.js';
 import { confAventura, ponConf, puedeGanar, puntosDe } from './confianza.js';
 import { aventurasDe, diasAventura, mesesPerdidos, premioTxt } from './escenas.js';
@@ -1377,6 +1378,7 @@ function openXpEditor(pjId, anio, est, pre) {
 const aplicaExtra = L => L.forEach(([k, id, doc]) => { if (doc) localPut(k, id, doc); else localDel(k, id); });
 
 /* ---------- vis / treasury editors */
+const VIS_ICONO = { 'Recolección': 'hoja', Partida: 'mapa', Ritual: 'vela', Comercio: 'monedas', 'Reparto de vis': 'personas' };
 function openVisEditor(id, anio, est) {
   const ex = id ? S.vis[id] : null;
   // a sharing-out among the magi has its own window: changed here, their vis would no longer match
@@ -1385,7 +1387,7 @@ function openVisEditor(id, anio, est) {
   const d = ex ? clone(ex) : { anio: anio, est: est, tipo: '', nota: '', v: {} };
   d.v = d.v || {};
   // (a movement whose type is not in the list keeps it)
-  const tipos = [['', 'Elige…']].concat((d.tipo && !VIS_TIPOS.includes(d.tipo) ? [d.tipo] : []).concat(VIS_TIPOS).map(t => [t, t]));
+  const tipos = VIS_TIPOS.concat(d.tipo && !VIS_TIPOS.includes(d.tipo) ? [d.tipo] : []);
   const aviso = h('p', { class: 'note', text: VIS_AVISO[d.reino] || '' });
   const net = h('div', { class: 'rep-total' });
   const upd = () => { net.textContent = 'Neto: ' + (signed(visNet(d)) || '0') + ' peones'; };
@@ -1422,11 +1424,13 @@ function openVisEditor(id, anio, est) {
     if (k === ultimo) return;
     ultimo = k; quita(); dibujaGrid(); upd(); pintaFuentes();
   };
-  const tipoF = sel(tipos, d.tipo || '', v => { d.tipo = v; refrescaFuentes(); });
-  const body = [seasonPicker(d), field('Tipo de movimiento', tipoF, null, 'req'),
+  // («Reparto de vis» opens «Repartir la vis», the master's, which also gives it to each magus; written here it would only leave the covenant)
+  const tipoF = tarjetasSel('Tipo de movimiento', tipos.map(t => ({ v: t, n: t, ic: VIS_ICONO[t] })).concat(!ex && S.owner === true ? [{ n: 'Reparto de vis', ic: VIS_ICONO['Reparto de vis'],
+    clic: () => { close(); import('./repartovis.js').then(m => m.openRepartoVis(d.anio, d.est)); } }] : []), d.tipo || '', v => { d.tipo = v; refrescaFuentes(); }, { req: true });
+  const body = [estacionTarjetas(d), tipoF,
     fuentesBox,
     field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Para qué o de quién: el objeto, el mago…' })),
-    field('Origen de la vis', sel(VIS_REINOS, d.reino || '', v => { d.reino = v; aviso.textContent = VIS_AVISO[v] || ''; }), 'Si no viene de un aura mágica puede estar manchada. Marca igual el origen en lo que gastes, para que la reserva contaminada cuadre.'), aviso,
+    tarjetasSel('Origen de la vis', VIS_REINOS.map(([v, t]) => ({ v: v, n: t, ic: { feerica: 'hoja', divina: 'sol', infernal: 'cuernos' }[v] || 'estrella4' })), d.reino || '', v => { d.reino = v; aviso.textContent = VIS_AVISO[v] || ''; }, { nota: 'Si no viene de un aura mágica puede estar manchada. Marca igual el origen en lo que gastes, para que la reserva contaminada cuadre.' }), aviso,
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Peones por Arte (en negativo si salen)' }), grid, net])];
   body[0].addEventListener('change', refrescaFuentes); body[0].addEventListener('input', refrescaFuentes);
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
