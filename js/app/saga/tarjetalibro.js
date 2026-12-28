@@ -6,6 +6,8 @@
      botón de editarlo y el de apuntarlo en los textos que quiere estudiar (anadir.js).
    - pjEstudiar(content, pjId): esa lista, en tarjetas, en la pestaña Avance del personaje.
    - cuadricula(items, dibuja, o): la lista de tarjetas con su buscador. */
+import { MATERIALES, TAMANOS } from '../formamaterial.js';
+import { objetoTexto } from './textoobjeto.js';
 import { ABBR, artOf, artVar, ARTS_F, ARTS_T, h } from '../base.js';
 import { iconoHab } from './iconos.js';
 import { botonArte, chipsTefo, descripcionDe } from './hechizotip.js';
@@ -173,11 +175,11 @@ function abreLibro(l) {
   const close = openModal(txt(l.n) || 'Libro', cuerpo, [edit, foto, plan, mas, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
 }
 function abreTexto(t) {
-  const enc = t.clase === 'enc', D = descripcionDe(t), C = D.cat || {};
+  const enc = t.clase === 'enc', D = descripcionDe(t), C = D.cat || {}, O = enc ? objetoTexto(t) : null;
   const cuerpo = [textoTarjeta(t, { grande: true }),
     D.txt ? h('section', { class: 'bk-desc-hz' }, [h('h3', { class: 'sh-h', text: 'Descripción' }), ...D.txt.split(/\n+/).filter(s => s.trim()).map(s => h('p', { text: s.trim() })), D.base ? h('p', { class: 'fh', text: D.base }) : null].filter(Boolean))
       : enc ? null : h('p', { class: 'fh', text: 'Este hechizo no está en el catálogo y su texto no trae descripción.' }),
-    filas(enc ? [['Tipo', t.tipo], ['Técnica', t.tec], ['Forma', t.forma], ['Base', t.base], ['Nivel', t.nivel], ['Alcance', t.alc], ['Duración', t.dur], ['Objetivo', t.obj], ['Extra', t.extra], ['Usos al día', t.usos], ['Autor', t.autor], ['Propietario', t.prop]]
+    filas(enc ? [['Tipo', t.tipo], ['Objeto', O.cosa], ['Material', O.mat < 0 ? '' : MATERIALES[O.mat][0]], ['Tamaño', O.tam < 0 ? '' : TAMANOS[O.tam][0]], ['Técnica', t.tec], ['Forma', t.forma], ['Base', t.base], ['Nivel', t.nivel], ['Alcance', t.alc], ['Duración', t.dur], ['Objetivo', t.obj], ['Extra', t.extra], ['Usos al día', t.usos], ['Autor', t.autor], ['Propietario', t.prop]]
       : [['Técnica', t.tec], ['Forma', t.forma], ['Nivel', t.nivel], ['Alcance', t.alc || C.alc], ['Duración', t.dur || C.dur], ['Objetivo', t.obj || C.obj], ['Idioma', t.idioma], ['Autor', t.autor], ['Notas cifradas de', t.cifra], ['Propietario', t.prop], ['Agotado por', lista(t.agotado)], ['Ritual', t.ritual || C.rit ? 'Sí' : '']]),
     t.nota ? h('p', { class: 'bk-nota', text: t.nota }) : null].filter(Boolean);
   const id = t.doc || (t.clase === 'enc' ? t._id : null);

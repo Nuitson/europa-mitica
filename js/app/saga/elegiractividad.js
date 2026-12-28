@@ -153,7 +153,7 @@ function seguirCon(x, anio, est) {
     const o = u.obj;
     if (o && !o.fin && o.proyecto && (!o.enc || o.enc === 'imbuido')) {
       const w = { proyecto: o.proyecto };
-      ['n', 'mat', 'tam', 'cap', 'tal', 'fym', 'sim', 'otros', 'clase', 'base', 'cob', 'st', 'tec', 'forma', 'nivel', 'efecto', 'texto'].forEach(k => { if (o[k] != null) w[k] = clone(o[k]); });
+      ['n', 'mat', 'tam', 'cap', 'tal', 'fym', 'sim', 'otros', 'clase', 'base', 'cob', 'st', 'tec', 'forma', 'nivel', 'efecto', 'texto', 'cosa'].forEach(k => { if (o[k] != null) w[k] = clone(o[k]); });
       p = { obj: w, reparto: expo }; que = '«' + o.n + '»' + (o.prep ? ': ya preparado, falta su efecto' : ': lleva ' + o.acumulado + ' de ' + o.nivel + ' puntos');
     }
   } else if (u.mon ? u.mon.fase === 1 : t === 'Laboratorio: mejorar el laboratorio' || t === 'Laboratorio: extraer vis' || t === 'Laboratorio') p = { reparto: expo, actividad: t === 'Laboratorio' ? u.actividad : '' };

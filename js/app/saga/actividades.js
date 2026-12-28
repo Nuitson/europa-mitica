@@ -15,7 +15,7 @@
      (estacion.js).
    - Crear un objeto mágico (avance/{id}.obj: {n, clase, efecto, tec, forma, nivel…, fin}): terminado, entra igual en la armería
      (armeria/obj-{id}), en la pestaña de su clase (arma, escudo, armadura u otro objeto mágicos). Con un texto de la biblioteca
-     (obj.texto: el id de textos/{id}, clase 'enc'; textoN, su nombre) el efecto se hace en una estación si el Total llega al nivel.
+     (obj.texto: el id de textos/{id}, clase 'enc'; textoN, su nombre; cosa: qué objeto es, que tiene que ser como el del texto: textoobjeto.js) el efecto se hace en una estación si el Total llega al nivel.
    - Domar una criatura (avance/{id}.dom): doma.js. Entrenar en grupo (avance/{id}.grupo): grupo.js.
    Antes de que entren se pregunta si son de uso común o el mago los guarda en secreto (uso: 'comun' | 'secreto', en obj o ca y en
    lo de la armería): lo secreto solo lo reciben su jugador y los másteres (api/lib.php, armeriaOculta y estacionesReservadas). */
@@ -43,6 +43,7 @@ import { grupoPanel, TIPO_GRUPO } from './grupo.js';
 import { cifrasDe, conTextoEnc, encDeTipo, encSirve, esEnc, esTalisman, suTexto, txProblems } from './library.js';
 import { selectorTextos } from './tarjetalibro.js';
 import { tarjetasSel } from './tarjetasel.js';
+import { distintoTexto, objetoTexto } from './textoobjeto.js';
 import { copiaFuera, copiaPanel, copiasDe, copiasOps, TIPO_COPIA } from './copialibro.js';
 
 const TIPO_CA = 'Laboratorio: fijar una Conexión Arcana';
@@ -465,11 +466,23 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     if (!String(w.n || '').trim() || (antes && w.n === antes.n)) w.n = t.n || '';
     Object.assign(w, { texto: t._id, tec: artOf(t.tec), forma: artOf(t.forma), nivel: numv(t.nivel), enc: encDeTipo(t.tipo), efecto: [t.n, t.alc, t.dur, t.obj, t.extra, String(t.usos || '').trim() ? 'usos al día: ' + t.usos : ''].map(v => String(v || '').trim()).filter(Boolean).join(', '), sim: '', visArte: '' });
     if (esTalisman(t)) w.tal = true;
+    ponCosa(w, t);
+  }
+  /* the item of the text, all of it at once; one already prepared (cur) is what it is: only checked */
+  function ponCosa(w, t, sinTocar) {
+    const o = objetoTexto(t), cur = w.proyecto ? objProyectos().get(w.proyecto) : null;
+    if (cur && cur.prep) { w.cosa = cur.cosa || (cur.texto === t._id ? o.cosa : cur.n) || ''; w.fym = o.fym; return; }
+    w.cosa = o.cosa;
+    if (sinTocar) return;
+    // (what it does not say goes back to the usual, not to that of another text)
+    Object.assign(w, { mat: o.mat < 0 ? 1 : o.mat, tam: o.tam < 0 ? 1 : o.tam, cap: o.cap, fym: o.fym, clase: o.cosa ? claseDeNombre(o.cosa) : '', base: '', cob: '', st: null });
   }
   function calcObj() {
     const w = d.obj, cur = w.proyecto ? objProyectos().get(w.proyecto) : null, conTx = w.modo === 'texto' && !(cur && cur.empezado), tx = textoObj(w, cur), x = cur && cur.empezado ? cur : w, nivel = nivelObj(x), enc = encDe(w, cur), MT = mtObj(), cap = cabeDe(w), av = [];
     const base0 = { cur, x, nivel, enc, MT, cap, av, pts: 0, acc: cur ? cur.acc : 0, vis: 0, gasto: null, cargas: 0, LT: 0, partes: [] };
     if (conTx && !tx && !(cur && !cur.prep)) return null;
+    // (what the item is made of: not known in a prepared one written before, nor asked of a charged one)
+    if (tx) distintoTexto(objetoTexto(tx), { cosa: w.cosa, mat: enc === 'cargas' || (cur && cur.mat == null) ? null : w.mat, tam: enc === 'cargas' || (cur && cur.tam == null) ? null : w.tam }).forEach(t => av.push(t));
     // the season that opens it: its Vim, and nothing else
     if (enc === 'imbuido' && !w.abierto && !(cur && cur.prep)) {
       if (cap > 2 * MT && !w.tal) av.push('Prepararlo cuesta ' + cap + ' peones de Vim y en una estación solo puede usar ' + 2 * MT + ' (Teoría Mágica × 2): no puede prepararlo.');
@@ -529,17 +542,20 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     if (w.modo == null) w.modo = w.texto ? 'texto' : '';
     if (!eligeTx || (w.texto && !LT2.some(t => t._id === w.texto))) { w.texto = ''; w.modo = ''; }
     const conTx = w.modo === 'texto', tx = conTx ? textoObj(w, cur) : null;
+    // (a text that came already chosen, from a project of the covenant: its item too. An entry saved before this keeps its own)
+    const O = tx ? objetoTexto(tx) : null;
+    if (tx && w.cosa == null) ponCosa(w, tx, !!(origId && S.av[origId] && S.av[origId].obj && S.av[origId].obj.texto === tx._id));
     const D = cur || conTx ? [] : disenos();
     if (abiertos.length || cur) box.appendChild(field('Objeto', sel([['', 'Un objeto nuevo']].concat(abiertos.concat(cur && cur.fin ? [cur] : []).map(p => [p.proyecto, llevaTxt(p)])), w.proyecto, v => {
       const p = v ? P2.get(v) : null;
       w.proyecto = v;
       ['mat', 'tam', 'cap', 'tal', 'fym', 'sim', 'otros', 'clase', 'base', 'cob', 'st', 'tec', 'forma', 'nivel', 'efecto'].forEach(k => { if (p && p[k] != null) w[k] = clone(p[k]); });
-      w.texto = (p && p.texto) || ''; w.modo = w.texto ? 'texto' : '';
+      w.cosa = null; w.texto = (p && p.texto) || ''; w.modo = w.texto ? 'texto' : '';
       w.tipo = ''; draw(tipo);
     })));
     if (eligeTx) {
       box.appendChild(tarjetasSel('¿Cómo lo hace?', [{ v: '', n: 'Sin texto', ic: 'varita', da: 'Crea el efecto por su cuenta' }, { v: 'texto', n: 'Con un texto', ic: 'pergamino', da: LT2.length ? 'En una estación, si su Total llega al nivel' : 'La biblioteca no tiene ninguno que le sirva' }],
-        w.modo, v => { w.modo = v; if (!v) w.texto = ''; draw(tipo); }));
+        w.modo, v => { w.modo = v; if (!v) { w.texto = ''; w.cosa = null; } draw(tipo); }));
       if (conTx) box.appendChild(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Texto de encantamiento' }), selectorTextos(LT2, w.texto, v => { const t = LT2.find(y => y._id === v); if (t) ponTexto(w, t); else w.texto = ''; draw(tipo); },
         { pj: pjId, rotulo: 'Elegir un texto', titulo: 'Elige el texto de encantamiento', vacio: 'Ninguno elegido.', sin: 'La biblioteca no tiene textos de encantamientos que le sirvan.', marca: t => { const n = labTotal(pj, base, t.tec, t.forma, optsTexto(t)).total; return n < numv(t.nivel) ? 'Total ' + n + ': no llega' : ''; } })]));
       if (conTx && !tx) { box.appendChild(h('details', {}, [h('summary', { text: 'Encantar con un texto' }), fh(OBJ_TXT.texto)])); return; }
@@ -565,18 +581,19 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     const val = campoValores(w, n => { if (nI && !String(w.n || '').trim()) { w.n = n; nI.value = n; if (!w.clase) w.clase = w.tipo; } });
     const ponClase = v => { w.tipo = v; claseS.value = v; val.ve(); };
     if (nI) nI.addEventListener('change', () => val.deNombre(w.n));
-    if (!cur && w.n) val.deNombre(w.n);
+    if (tx && w.cosa) val.deNombre(w.cosa); else if (!cur && w.n) val.deNombre(w.n);
+    if (tx) box.appendChild(field('Qué objeto es', inp(w.cosa, v => { w.cosa = v; fymS.draw(); upd(); }, { placeholder: 'Pico de bronce, varita de tejo…' }), O.cosa ? 'Como el del texto: ' + O.cosa : 'El texto no lo dice'));
     box.appendChild(h('div', { class: 'fld-row' }, [field('Qué es', claseS, 'Decide en qué pestaña de la armería entra'), w.uso ? field('En la armería', sel(USOS, w.uso, v => { w.uso = v; }), usoTxt(pj.nombre)) : null].filter(Boolean)));
     box.appendChild(val);
     // what it is made of: how much vis it holds (a charged item holds none)
     if (enc !== 'cargas') {
       const capI = inp(w.cap == null ? '' : w.cap, v => { w.cap = v; upd(); }, { type: 'number', min: '0', inputmode: 'numeric' }), ph = () => { capI.placeholder = String(cabeDe(Object.assign({}, w, { cap: '' }))); };
       ph();
-      box.appendChild(h('div', { class: 'fld-row tri' }, [field('Material', sel(MATERIALES.map((m, i) => [i, m[0] + ' (' + m[1] + ')']), w.mat, v => { w.mat = Number(v); ph(); upd(); })), field('Tamaño', sel(TAMANOS.map((t, i) => [i, t[0] + ' (×' + t[1] + '): ' + t[2]]), w.tam, v => { w.tam = Number(v); ph(); upd(); })),
+      box.appendChild(h('div', { class: 'fld-row tri' }, [field('Material', sel(MATERIALES.map((m, i) => [i, m[0] + ' (' + m[1] + ')']), w.mat, v => { w.mat = Number(v); ph(); upd(); }), tx ? (O.mat < 0 ? 'El texto no lo dice: elígelo' : 'El del texto') : null), field('Tamaño', sel(TAMANOS.map((t, i) => [i, t[0] + ' (×' + t[1] + '): ' + t[2]]), w.tam, v => { w.tam = Number(v); ph(); upd(); }), tx ? (O.tam < 0 ? 'El texto no lo dice: elígelo' : 'El del texto') : null),
         field('Peones que caben', capI, 'Material × tamaño. Cámbialo si es un objeto compuesto' + (enc === 'imbuido' ? ', un talismán o ya lleva otros efectos.' : '.'))]));
       if (enc === 'imbuido') box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.tal ? true : null, onchange: ev => { w.tal = ev.target.checked; ph(); upd(); } }), h('span', { text: 'Es su talismán (+5 al imbuirlo; caben hasta su Técnica más alta + su Forma más alta, ' + artesMax() + ')' })]));
     }
-    const fymS = selectorFym({ lista: () => w.fym, tope: mtObj, objeto: () => (cur ? cur.n : w.n), cambia: () => upd() });
+    const fymS = selectorFym({ lista: () => w.fym, tope: mtObj, objeto: () => (tx && w.cosa) || (cur ? cur.n : w.n), cambia: () => upd() });
     const X = sigue ? cur : w, sims = (pj.hechizos || []).filter(s => s && s.n && artOf(s.tec) && artOf(s.tec) === artOf(X.tec) && artOf(s.forma) === artOf(X.forma));
     if (!prep) {
       box.appendChild(h('details', { class: 'ob-bonos', open: w.fym.length ? true : null }, [h('summary', { text: 'Bonos por forma y material' }), fymS.el]));
@@ -692,7 +709,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       const n = r.cur ? r.cur.n : String(w.n || '').trim() || 'Objeto encantado';
       return { out: { obj: { proyecto: w.proyecto || ('o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), n: n, efecto: r.x === r.cur ? r.cur.efecto || '' : String(w.efecto || '').trim(),
         tec: artOf(r.x.tec) || '', forma: artOf(r.x.forma) || '', nivel: r.nivel, total: r.LT, puntos: r.pts, acumulado: r.acc, fin: !!r.fin, clase: w.tipo, enc: r.enc, fym: r.prep ? [] : w.fym,
-        ...(r.enc === 'cargas' ? { cargas: r.cargas, piezas: Math.max(1, Math.min(r.cargas, numv(w.piezas) || 1)) } : Object.assign({ mat: numv(w.mat), tam: numv(w.tam) }, r.prep && w.tal ? { cap: r.vis } : String(w.cap == null ? '' : w.cap).trim() !== '' ? { cap: r.cap } : {})), ...(r.prep ? { prep: true } : {}), ...(tx ? { texto: tx._id, textoN: String(tx.n || '') } : {}), ...(w.abierto ? { abierto: true } : {}), ...(w.tal && r.enc === 'imbuido' ? { tal: true } : {}),
+        ...(r.enc === 'cargas' ? { cargas: r.cargas, piezas: Math.max(1, Math.min(r.cargas, numv(w.piezas) || 1)) } : Object.assign({ mat: numv(w.mat), tam: numv(w.tam) }, r.prep && w.tal ? { cap: r.vis } : String(w.cap == null ? '' : w.cap).trim() !== '' ? { cap: r.cap } : {})), ...(r.prep ? { prep: true } : {}), ...(tx ? { texto: tx._id, textoN: String(tx.n || ''), cosa: String(w.cosa || '').trim() } : {}), ...(w.abierto ? { abierto: true } : {}), ...(w.tal && r.enc === 'imbuido' ? { tal: true } : {}),
         ...(w.sim && !r.prep ? { sim: w.sim } : {}), ...(numv(w.otros) && !r.prep ? { otros: Math.round(numv(w.otros)) } : {}), ...(guardaValores(w) || {}), ...(r.gasto && Object.values(r.gasto)[0] ? { gasto: w.gastar ? r.gasto : null } : {}) } }, add: [], uso: r.fin ? { k: 'obj', que: n, v: w.uso || '' } : null };
     }
     if (tipo === TIPO_CA) {

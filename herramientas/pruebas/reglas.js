@@ -8,7 +8,7 @@ const es = (sale, debe, que) => { const a = JSON.stringify(sale), b = JSON.strin
 document.getElementById('web').innerHTML = /<body[^>]*>([\s\S]*)<\/body>/.exec(await (await fetch('index.html')).text())[1];
 window.EM_DATA = { data: await (await fetch('data/ayudas.json')).json(), hech: await (await fetch('data/hechizos.json')).json(), img: {} };
 window.EM_WEB = { guest: true, saga: null, rol: null, uid: null, user: null, db: null, assets: null, api: () => Promise.reject(new Error('sin servidor')), blobUrl: () => null, entrar: () => {}, refresh: () => {} };
-const [R, C, B, V, E, ST, TR, PF, LB] = await Promise.all(['saga/rules.js', 'creation/rules.js', 'saga/combate.js', 'saga/envejecimiento.js', 'saga/equipo.js', 'saga/state.js', 'saga/traspaso.js', 'saga/pjfile.js', 'saga/library.js'].map(m => import('../../js/app/' + m)));
+const [R, C, B, V, E, ST, TR, PF, LB, TO] = await Promise.all(['saga/rules.js', 'creation/rules.js', 'saga/combate.js', 'saga/envejecimiento.js', 'saga/equipo.js', 'saga/state.js', 'saga/traspaso.js', 'saga/pjfile.js', 'saga/library.js', 'saga/textoobjeto.js'].map(m => import('../../js/app/' + m)));
 const S = ST.S;
 S.estado = { anio: 1220, est: 1, aura: 3 };
 
@@ -39,6 +39,11 @@ g('Encantar con un texto de laboratorio', () => {
   es([LB.conTextoEnc('cargas', 31, 20).cargas, LB.conTextoEnc('cargas', 15, 20).cargas], [7, 0], 'un quinto del Total, hacia arriba');
   const t = { tipo: 'Talismán', tec: 'Creo', forma: 'Ignem', nivel: 10, autor: 'Prueba ex Bonisagus' };
   es([LB.encSirve(mago(), t), LB.encSirve(mago({ nombre: 'Otra' }), t), LB.encSirve(mago(), { tipo: 'Encantamiento Menor', tec: 'Creo' })], [true, false, false], 'el de un talismán, solo a su autor; sin nivel, a nadie');
+  const p = TO.objetoTexto({ n: 'El Pico de los enanos' });
+  es([p.cosa, p.mat, p.tam, p.fym.map(x => x.b)], ['Pico de bronce', 4, -1, [3, 4]], 'el objeto de la hoja, por su nombre, con sus bonos');
+  es(TO.objetoTexto({ n: 'El Pico de los enanos', cosa: 'Pala', tam: 'Medio' }), { cosa: 'Pala', mat: -1, tam: 2, cap: '', fym: [] }, 'los campos del texto mandan');
+  es([TO.distintoTexto(p, { cosa: 'pico grande de Bronce', mat: '4', tam: 1 }).length, TO.distintoTexto(p, { cosa: 'Pico de hierro', mat: 1, tam: 1 }).length, TO.distintoTexto(TO.objetoTexto({ n: 'x' }), { cosa: '', mat: 1, tam: 1 }).length], [0, 2, 0], 'la forma y el material, como en el original');
+  es(['Studiosus Amicum', 'Incendior Homines', 'El Horno de Vulcano', 'Vara de los Ayudantes', 'Primer Hermano', 'Macetero Prodigioso', 'Perdición de Gelu', 'La Miel Preservada', 'La perdición del bosque', 'El desafío a Urano'].map(n => TO.objetoTexto({ n: n }).fym.reduce((s, x) => s + x.b, 0)), [7, 4, 8, 4, 3, 8, 4, 2, 4, 5], 'los bonos de la hoja están en la tabla');
   es([R.textosEst({ obj: { texto: 'a' } }), R.textosEst({ obj: { texto: 'a', prep: true } })], [['a'], []], 'ocupa el texto, salvo al preparar el objeto');
 });
 g('Vis: el tipo de cada movimiento', () => {
