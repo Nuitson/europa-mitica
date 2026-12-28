@@ -10,7 +10,7 @@ import { ARTS, fmt, h, norm } from '../base.js';
 import { ABIL_CATS, CHARS, S } from './state.js';
 import { toast } from './core.js';
 import { conConfianza, puntuacion } from './confianza.js';
-import { abLvl, artLvl, auraLab, calc, curSeason, entriesOf, habLevel, HER, malusOf, humano, manaArt, manaHab, numv, pjCar, quedaArm, sgn, spellTotal, domLvl } from './rules.js';
+import { nivelHab, abLvl, artLvl, auraLab, calc, curSeason, entriesOf, habLevel, HER, malusOf, humano, manaArt, manaHab, numv, pjCar, quedaArm, sgn, spellTotal, domLvl } from './rules.js';
 import { GENERO_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { combate, equipoDe, ropaTxt } from './equipo.js';
 import { spellCat } from '../info.js';
@@ -223,7 +223,7 @@ function valores(J, pj, id) {
     if (i === rows.length - 1 && list.length > rows.length) { put(rows[i][col || 0], 'y ' + (list.length - i) + ' más: ver la web'); return; }
     fill(rows[i], x);
   });
-  filas(J.hab, habs, (r, x) => { put(r[0], fmt(x.xp)); put(r[1], x.n); put(r[2], x.esp); put(r[3], abLvl(x.xp) + manaHab(c, x.n)); }, 1);
+  filas(J.hab, habs, (r, x) => { put(r[0], fmt(x.xp)); put(r[1], x.n); put(r[2], x.esp); put(r[3], nivelHab(x.n, x.xp, c.hab) + manaHab(c, x.n)); }, 1);
   // page 2: Personality, Reputations, wounds, equipment
   filas(J.pers, (pj.personalidad || []).filter(t => t && String(t.n || '').trim()), (r, t) => { put(r[0], t.n); put(r[1], sgn(numv(t.v))); });
   filas(J.rep, c.hab.filter(x => x.xp > 0 && x.cat === 'Reputaciones'), (r, x) => { put(r[0], x.n); put(r[1], x.esp); put(r[2], abLvl(x.xp)); });

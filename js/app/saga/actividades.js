@@ -26,7 +26,7 @@ import { vdEntry } from '../creation/rules.js';
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { conFuera, otraXp, S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
-import { visPropia, visSuma, esMagico, abCost, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, lectoresTexto, multPx, numv, pjCar, skey, sname, traitLevel } from './rules.js';
+import { costeHab, visPropia, visSuma, esMagico, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, lectoresTexto, multPx, numv, pjCar, skey, sname, traitLevel } from './rules.js';
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
 import { llegaSobre, malusSobre } from './sobrenatural.js';
 import * as P from './pasoregla.js';
@@ -59,7 +59,7 @@ const OBJ_TXT = { menor: 'Un objeto con un encantamiento menor no se prepara: ll
 const CA_TXT = 'Un magus que posea una Conexión Arcana activa puede hacerla permanente empleando una estación de trabajo en el laboratorio y gastando un peón de vis Vim. La conexión debe estar activa al principio de la estación, sin que sea necesario que permanezca activa durante todo ese tiempo.';
 const SPELL_KEYS = ['n', 'tec', 'forma', 'nivel', 'alc', 'dur', 'obj', 'cat', 'ritual', 'base', 'comp', 'desc', 'etq'];
 const spellOf = t => { const s = {}; SPELL_KEYS.forEach(k => { if (t[k] != null && t[k] !== '' && t[k] !== false) s[k] = t[k]; }); s.nivel = numv(s.nivel); return s; };
-const costo = (tema, lv) => (artOf(tema) ? artCost(lv) : abCost(lv));
+const costo = (tema, lv) => (artOf(tema) ? artCost(lv) : costeHab(tema, lv));
 const eid = (pjId, a, e) => pjId + '--' + a + '-' + e;
 const nombre = id => (S.pj[id] && S.pj[id].nombre) || 'Alguien';
 const esMago = pj => /^(Magus|Maga|Aprendiz)$/.test((pj && pj.tipo) || '');
@@ -144,7 +144,7 @@ function entrenadores(pjId, a, e, propio) {
 }
 /* what a trainee gets: the trainer's score + 3, up to that score */
 function delEntreno(sId, sEntry, tId, a, e, tema) {
-  const ct = baseDe(tId, eid(tId, a, e)), cs = baseDe(sId, sEntry), lv = docLevel(ct, tema), ts = traitLevel(cs, tema), ma = malusSobre(S.pj[sId], cs, tema, ct.hab), calidad = Math.max(0, lv + 3 - (ma ? ma.pen : 0)), lim = Math.max(0, abCost(lv) - ts.xp);
+  const ct = baseDe(tId, eid(tId, a, e)), cs = baseDe(sId, sEntry), lv = docLevel(ct, tema), ts = traitLevel(cs, tema), ma = malusSobre(S.pj[sId], cs, tema, ct.hab), calidad = Math.max(0, lv + 3 - (ma ? ma.pen : 0)), lim = Math.max(0, costeHab(tema, lv, ct.hab) - ts.xp);
   return { lv: lv, mana: manaDocTxt(ct, tema), ts: ts, ma: ma, calidad: calidad, lim: lim, raw: Math.max(0, Math.min(calidad, lim)) };
 }
 

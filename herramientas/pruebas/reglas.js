@@ -208,6 +208,35 @@ g('Elegir la actividad: las tarjetas salen también cuando la alianza tiene vis'
   S.pj = {}; S.vis = {};
 });
 
+const MP = await import('../../js/app/saga/magiapropiadatos.js');
+g('Habilidades aceleradas: suben como un Arte', () => {
+  const H = L => mago({ hab: L.map(([n, base]) => ({ n, cat: 'Sobrenaturales', base })) }), niv = (L, n) => nivel(R.calc(H(L), []), n);
+  es([niv([['Tempestiario', 30]], 'Tempestiario'), niv([['Siḥr', 75]], 'Siḥr'), niv([['Runa: Hagalaz', 45]], 'Runa: Hagalaz')], [7, 11, 9], 'con la tabla de las Artes');
+  es([niv([['Abjuración', 105]], 'Abjuración'), niv([['Abjuración', 105], ['Invocación', 5]], 'Abjuración')], [14, 6], 'la Abjuración de los Métodos santos, no');
+  es([niv([['Mal de Ojo', 75]], 'Mal de Ojo'), niv([['Magia Rúnica', 30]], 'Magia Rúnica')], [5, 3], 'las demás, como siempre');
+});
+g('Magia no hermética: totales, factores y penetración', () => {
+  const P = id => MP.PODERES.find(p => p.id === id), H = (L, mas) => mago(Object.assign({ hab: L.map(([n, base]) => ({ n, cat: 'Sobrenaturales', base })) }, mas));
+  const tira = (id, pj, v0, dado, a, m) => { const x = MP.personaje(pj, R.calc(pj, [])), p = P(id), v = MP.valores(p, v0, x), s = MP.suma(p, v, x, Object.assign({ aura: 0, malus: 0, mod: 0 }, a)), r = MP.resuelve(p, v, x, s, dado ? { v: dado, pifia: false, ceros: 0 } : { v: 0, pifia: true, ceros: 1 }, m); return [s.base, s.fd, r.total, r.sale, r.pen, r.fat]; };
+  const tem = H([['Tempestiario', 30], ['Precisión', 15]], { artes: { Auram: 56 }, car: { Comunicación: 1, Fuerza: 0, Percepción: 1 } });
+  es(tira('t-invocar', tem, { tam: 6, dur: 9 }, 5), [10, 15, 15, true, null, 0], 'invocar: Com 1 + 7 + Auram 10 ÷ 5; provincial y solar, 15');
+  es([tira('t-atacar', tem, { at: 6 }, 1)[0], tira('t-atacar', tem, { at: 12 }, 5)[0], tira('t-atacar', tem, { at: 12 }, 5)[4]], [11, 9, 2], 'atacar: con Precisión, menos el rayo, que tiene que penetrar');
+  const sah = H([['Siḥr', 66], ['Penetración', 15]], { car: { Presencia: 3 } });
+  es(tira('s-invocar', sah, { pod: 15, q: 2 }, 6), [14, 15, 20, true, 11, 2], 'invocar un yinnī: penetración 5 + Penetración 2 + 4, y dos de Fatiga');
+  const dis = H([['Abjuración', 105], ['Ataduras de Protección', 45], ['Penetración', 15]], { car: { Vitalidad: 2 } });
+  es([tira('d-abjurar', dis, { ca: true }, 5)[2], tira('d-atar', dis, { ca: true, vis: 9 }, 5)[2]], [46, 54], 'la conexión arcana dobla: en la abjuración también la Penetración, en la atadura no; vis, la mitad de la puntuación como mucho');
+  const sor = H([['Mal de Ojo', 75]], { car: { Comunicación: 1 }, virtudes: [{ n: 'Magia Ctónica de las sorginak' }] });
+  es([tira('o-ojo', sor, { gra: 12, dur: 3, ret: 6 }, 9)[1], tira('o-ojo', sor, { gra: 6, dur: 0, ret: -12, bla: true }, 1)[0]], [21, 12], 'el Príncipe Verrugoso, 21; la blasfemia, +6');
+  const vit = H([['Runa: Hagalaz', 45], ['Runa: Tiwaz', 10]], { car: { Vitalidad: 2 }, virtudes: [{ n: 'Runa dominada', obj: 'Hagalaz' }] });
+  es([tira('r-runas', vit, { r1: 'Hagalaz', r2: 'Tiwaz', niv: 15 }, 9), tira('r-runas', vit, { r1: 'Hagalaz', niv: 20 }, 1), tira('r-runas', vit, { r1: 'Hagalaz', niv: 25 }, 1)],
+    [[6, 15, 15, true, 0, 0], [11, 20, 12, true, -8, 1], [11, 25, 12, false, null, 1]], 'runas: la más baja; hasta 10 por debajo salen con Fatiga');
+  es(tira('r-runas', vit, { r1: 'Hagalaz', niv: 20, nom: -5, des: -5 }, 1)[0], 6, 'Runa dominada: las penalizaciones, a la mitad');
+  es([Object.keys(MP.RUNAS).filter(r => !(MP.FORMAS_RUNA[r] || []).length), MP.formasDeRunas(['Mannaz', 'Isa']).map(f => f[0]), MP.formasDeRunas(['Kauno', 'Naudiz'])[1]],
+    [[], ['Corpus', 'Mentem', 'Aquam', 'Ignem'], ['Corpus', 'llagas y dolor; moribundos']], 'runas: cada una con sus Formas; con dos, las del objetivo delante y sin repetir');
+  es(tira('e-robar', H([['Robo de emociones', 75]], { car: { Presencia: 3 } }), { ras: 3, ver: true }, 0), [8, 12, 0, false, null, 0], 'robar un amor verdadero, 12; una pifia no sale');
+  es([MP.tieneMagiaPropia(mago(), R.calc(mago(), [])), MP.tieneMagiaPropia(sor, R.calc(sor, []))], [false, true], 'solo sale a quien tiene un poder');
+});
+
 let bien = 0, mal = 0;
 const res = document.getElementById('res');
 for (const [n, fn] of casos) {

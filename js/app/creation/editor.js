@@ -9,7 +9,7 @@ import { retratoPj } from '../saga/imagenes.js';
 import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, monogram, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { ESPECIALES } from '../saga/magiaregla.js';
-import { abCost, abLvl, afHab, afXp, artCost, artLvl, calc, canWrite, catHab, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, seccionPj, isRitual, manaHab, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
+import { acelerada, costeHab, nivelHab, afHab, afXp, artCost, artLvl, calc, canWrite, catHab, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, seccionPj, isRitual, manaHab, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
 import { tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
@@ -729,14 +729,14 @@ function viewEditor(id, override, opts) {
     const row = h('div', { class: 'hg-row', 'data-k': k });
     const upd = () => {
       const r = rowOf(a.n), paid = r ? Math.max(0, numv(r.base)) : 0;
-      const eff = afXp(paid, m) + extra, L = abLvl(eff), next = abCost(L + 1);
+      const eff = afXp(paid, m) + extra, L = nivelHab(a.n, eff, d.hab), next = costeHab(a.n, L + 1, d.hab);
       // what is still to be typed in this box for the next level (with Affinity or Lingüista, in px before they are multiplied)
       const need = m > 1 ? Math.max(1, Math.floor((next - extra - 1) / m) + 1 - paid) : next - eff;
       lv.textContent = String(L + b);
       fa.textContent = fmt(need);
       lv.title = (b ? L + ' + ' + b + ' de Maña · ' : '') + fmt(eff) + ' px' + (m > 1 && paid ? ' (' + fmt(paid) + ' ' + multNum(m) + (extra ? ' + ' + fmt(extra) + ' de estaciones' : '') + ')' : extra ? ' (' + fmt(paid) + ' iniciales + ' + fmt(extra) + ' de estaciones)' : '');
       fa.title = 'Faltan ' + fmt(need) + ' px para el nivel ' + (L + 1);
-      const over = showRules && L > cap + (on ? 2 : 0);
+      const over = showRules && !acelerada(a.n) && L > cap + (on ? 2 : 0);
       lv.classList.toggle('over', over);
       if (over) lv.title += ' · pasa del límite por edad (' + (cap + (on ? 2 : 0)) + ')';
       row.classList.toggle('zero', !eff && !b);

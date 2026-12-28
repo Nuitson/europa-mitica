@@ -9,7 +9,7 @@ import { esc, fmt, h } from '../base.js';
 import { accessOf, vdEffects, vdEntry, vdFx } from '../creation/rules.js';
 import { ABIL_STD, CAT_OF, claveHab, filaHab, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
-import { abLvl, afXp, calc, canWrite, curSeason, entriesOf, estadoFisico, habCanon, multNum, multPx, multTxt, newId, numv, skey, sname } from './rules.js';
+import { nivelHab, afXp, calc, canWrite, curSeason, entriesOf, estadoFisico, habCanon, multNum, multPx, multTxt, newId, numv, skey, sname } from './rules.js';
 import { cartasEn } from './correspondencia.js';
 
 let DATOS = null;
@@ -177,7 +177,7 @@ async function openPaquete(pjId, avId) {
     lista.replaceChildren(...L.map(r => {
       if (modo === 'seguir') return h('span', { html: esc(r.r) + ' ' + fmt(r.px) + ' px en ' + P.a * 4 + ' estaciones' + porque(r) });
       const x = base.hab.find(y => tkey(y.n) === tkey(r.r)), xp = x ? x.xp : 0;
-      return h('span', { html: esc(r.r) + ' +' + fmt(r.px) + porque(r) + ' · nivel ' + abLvl(xp) + ' → ' + abLvl(xp + r.px) });
+      return h('span', { html: esc(r.r) + ' +' + fmt(r.px) + porque(r) + ' · nivel ' + nivelHab(r.r, xp, base.hab) + ' → ' + nivelHab(r.r, xp + r.px, base.hab) });
     }));
     const av = [];
     if (P.req && !(P.base === 'abogado' && tieneVd(pj, ['Jurista', 'Jurist']))) {

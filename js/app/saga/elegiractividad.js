@@ -180,7 +180,7 @@ function resumenTxt(base, filas, o) {
   filas.forEach(f => { const k = artOf(f.r) || String(f.r).trim(); suma.set(k, (suma.get(k) || 0) + numv(f.px)); });
   const out = [...suma].filter(([, px]) => px).map(([r, px]) => {
     if (/^informidad$/i.test(r)) return (px < 0 ? '' : '+') + fmt(px) + ' de Informidad';
-    const t = traitLevel(base, r), d = t.art ? artLvl(t.xp + px) : abLvl(t.xp + px);
+    const t = traitLevel(base, r), d = t.art || t.acel ? artLvl(t.xp + px) : abLvl(t.xp + px);
     return r + ' ' + t.lv + (d !== t.lv ? ' → ' + d : '') + ' (' + (px < 0 ? '−' : '+') + fmt(Math.abs(px)) + ' px)';
   });
   const L = o.lab, a = o.act || {};

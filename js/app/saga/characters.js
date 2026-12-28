@@ -16,7 +16,7 @@ import { conFoto, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { gridGrogs } from './grogselegir.js';
 import { openHistorial } from './historial.js';
-import { esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, auraLab, labTotal, labUsado, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp, heridaEspontanea } from './rules.js';
+import { costeHab, nivelHab, esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, auraLab, labTotal, labUsado, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp, heridaEspontanea } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
@@ -27,6 +27,8 @@ import { filasFicha } from './resistencia.js';
 import { domadasDe } from './doma.js';
 import { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento, usaMagia } from './magiaasist.js';
 import { sheetMaleficia } from './maleficia.js';
+import { sheetMagiaPropia } from './magiapropia.js';
+import { tieneMagiaPropia } from './magiapropiadatos.js';
 import { plegable } from './sobreui.js';
 import { esMovil, vmBotonVista, vmCabecera, vmOn, vmPestana, vmPlegables, vmTablas } from './vistamovil.js';
 import { crepBotones } from './crepusculos.js';
@@ -326,7 +328,7 @@ function viewPj(id, tab) {
   const aObjetivos = tab === 'objetivos';
   if (aObjetivos) tab = 'avance';
   const TABS = [['ficha', 'Ficha'], ['historia', 'Historia'], ['poderes', 'Poderes'], ['hechizos', 'Magia'], ['equipo', 'Combate y equipo'], ['efectos', 'Efectos mágicos'], ['varias', 'Reglas varias'], ['avance', 'Avance'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['notas', 'Notas']]
-    .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || ARTS.some(a => c.arts[a] > 0) || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos')
+    .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || ARTS.some(a => c.arts[a] > 0) || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos' || (pj.tipo !== 'Criatura' && tieneMagiaPropia(pj, c)))
     .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio')
     // a creature: its sheet, its powers (with the Might it loses), its equipment and notes
     // (a person of the Bestiary with Might, Malachi, has its powers on a character's sheet: tipo is not «Criatura», its «criatura» holds them)
@@ -375,6 +377,8 @@ function viewPj(id, tab) {
   }
   else if (cur === 'hechizos') {
     const main = h('div', { class: 'sheet-main' });
+    const propia = pj.tipo !== 'Criatura' && sheetMagiaPropia(pj, c, id);   // la de su tradición: saḥirs, tempestiarios, sorginak, vitkir…
+    if (propia) main.appendChild(propia);
     espDe(id);
     const ms = s => domLvl(c, s);
     const anyM = true;   // the Mastery column is always there: every spell has its Ability (ArM5, «Spell Mastery»)
@@ -441,9 +445,10 @@ function viewPj(id, tab) {
       };
       segun();
       repinta = () => { artes.pinta(); drawTabla(); ponNota(); segun(); };
-    } else main.appendChild(h('p', { class: 'note', text: 'Sin hechizos todavía.' }));
+    } else if (!propia) main.appendChild(h('p', { class: 'note', text: 'Sin hechizos todavía.' }));
+    const soloPropia = propia && !hz.length && !ARTS.some(a => c.arts[a] > 0) && !/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '');   // (sin Artes no hay hechizo hermético que diseñar)
     if (/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) main.appendChild(cifrasPanel(id, pj));
-    main.appendChild(h('div', { class: 'actions' }, [
+    if (!soloPropia) main.appendChild(h('div', { class: 'actions' }, [
       puedo(id) ? conIcono(h('button', { type: 'button', class: 'btn', onclick: () => abreGenerador(id, pj, c) }, 'Diseñar un hechizo'), 'pluma') : null,
       h('a', { class: 'btn ghost', href: '#guias-hechizos', text: 'Guías de hechizos' }),
       puedo(id) && (S.owner === true || !fichaCerrada(pj)) ? h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Añadir o cambiar hechizos' }) : null]));
@@ -1086,7 +1091,7 @@ function sheetArts(pj, c, id, soloLab, card) {
   let mode = 'Laboratorio';   // (with a casting card, its tab)
   // Magia Sagrada: its Ability instead of Teoría Mágica, and the covenant's aura as Divine magic takes it
   const mfx = magiaFx(pj), teo0 = mfx.teoria;
-  const habLvN = n => { const x = c.hab.find(y => tkey(y.n) === tkey(n)); return (x ? abLvl(x.xp) : 0) + manaHab(c, n); };
+  const habLvN = n => { const x = c.hab.find(y => tkey(y.n) === tkey(n)); return (x ? nivelHab(x.n, x.xp, c.hab) : 0) + manaHab(c, n); };
   // Magia Ctónica: for a dark or sinister effect its Ability may stand for Teoría Mágica in the lab
   const mtOf = () => ESP.oscuro && mfx.ctonica ? habLvN('Magia ctónica') : habLvN(teo0);
   const teoOf = () => ESP.oscuro && mfx.ctonica ? 'Magia ctónica' : teo0;
@@ -1261,7 +1266,7 @@ function guiaDeCasilla(t, f, v, esp, pj, c, id) {
     : 'Un hechizo formulaico de este nivel sale con el total de lanzamiento (' + decs(v) + ', sin el dado); con el dado de estrés puede llegar algo más.';
   openGuiaRapida({ tec: t, forma: f, tope: v, que: que, onGenerar: () => abreGenerador(id, pj, c, { tec: t, forma: f }) });
 }
-const habLv = (c, x) => abLvl(x.xp) + manaHab(c, x.n);
+const habLv = (c, x) => nivelHab(x.n, x.xp, c.hab) + manaHab(c, x.n);
 /* the floating buttons of the Abilities, one per Characteristic by its initials: pressing one turns each Ability into
    its roll (level + that Characteristic + the wound and fatigue malus, without the die); pressing it again goes back
    to the levels. The choice is kept while the page is open, so it survives the redraws of the sheet. */
@@ -1422,7 +1427,7 @@ function abilBlock(c, mod, sob, ctl, info, muerto, mag) {
   c.hab.forEach(x => { if (habLv(c, x) >= 1) (groups[x.cat || 'Otras'] = groups[x.cat || 'Otras'] || []).push(x); });
   const order = ABIL_CATS.filter(g => groups[g]).concat(Object.keys(groups).filter(g => !ABIL_CATS.includes(g)));
   return h('div', { class: 'abil' + (mod == null ? '' : ' abil-tira') }, order.map(g => h('section', null, [h('h4', null, [iconoCat(g), g])].concat(groups[g].sort((x, y) => x.n.localeCompare(y.n, 'es')).map(x => {
-    const L = abLvl(x.xp), need = abCost(L + 1) - x.xp, b = manaHab(c, x.n), mg = mag ? mag(x.n) : { v: 0, de: [] }, lv = L + b + mg.v, so = sob ? sob(x.n) : null;
+    const L = nivelHab(x.n, x.xp, c.hab), need = costeHab(x.n, L + 1, c.hab) - x.xp, b = manaHab(c, x.n), mg = mag ? mag(x.n) : { v: 0, de: [] }, lv = L + b + mg.v, so = sob ? sob(x.n) : null;
     const roll = mod == null ? null : lv + mod + (so ? so.aura : 0);
     const tags = [b ? 'Maña ' + sgn(b) : '', mg.v ? 'Hechizo ' + sgn(mg.v) : '', x.af ? 'Afinidad' : '', x.mult === 1.25 || x.mult > 1.5 ? 'Lingüista' : '', so ? REINO_POW_TXT[so.reino] + (mod == null ? '' : ' · aura ' + sgn(so.aura)) : ''].filter(Boolean);
     return h('div', { 'data-base': String(L), title: fmt(x.xp) + ' px · faltan ' + fmt(need) + ' para el nivel ' + (L + 1) + (b ? ' · ' + L + ' + ' + b + ' de Maña' : '') + (mg.v ? ' · ' + sgn(mg.v) + ' por ' + mg.de.join(', ') : '') + (so ? ' · reino ' + REINO_POW_TXT[so.reino] + ': el aura le da ' + sgn(so.aura) : '') }, [

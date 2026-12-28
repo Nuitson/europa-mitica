@@ -9,7 +9,7 @@ import { artOf, ARTS, h, norm } from '../base.js';
 import { hechCat } from '../info.js';
 import { vdEntry, vdFx, vdIndex, vdNormalize } from '../creation/rules.js';
 import { ABIL_STD, CASAS, CHARS, claveHab, claveOficio, S, tkey } from './state.js';
-import { abCost, abLvl, artCost, artLvl, calc, catHab, curSeason, habCanon, multPx, numv } from './rules.js';
+import { costeHab, nivelHab, abCost, artCost, artLvl, calc, catHab, curSeason, habCanon, multPx, numv } from './rules.js';
 import { cargar as cargaHab } from './habilidades.js';
 import { equipoDeLibro } from './equipo.js';
 import { nombreCanon } from './hechizoregla.js';
@@ -374,10 +374,10 @@ function convierte(o, donde) {
       n = (/^craft$/i.test(n) ? 'Manufactura' : /^(profession|oficio)$/i.test(n) ? 'Profesión' : n) + ' (' + m[1] + ')'; esp = m[2] || '';
     }
     const cat0 = catDe(txt(de(q, 'cat', 'categoria', 'category'))), r = habDe(n, cat0), mas = num(de(q, 'mas', 'más', 'bono')) || 0;
-    const xp = xpDe(v, px, tot, abCost, totH, t => F.avisos.push(r.n + ' ' + v + ': los ' + t + ' px de la ficha no cuadran con esa puntuación; se deja la puntuación.'));
+    const xp = xpDe(v, px, tot, l => costeHab(r.n, l), totH, t => F.avisos.push(r.n + ' ' + v + ': los ' + t + ' px de la ficha no cuadran con esa puntuación; se deja la puntuación.'));
     const cat = catHab(r.n, r.cat || cat0 || ''), k = claveHab(r.n), ya = hab.get(k);
-    if (ya) { if (xp > ya.xp) { ya.xp = xp; ya.v = abLvl(xp); } if (!ya.esp) ya.esp = esp; return; }
-    hab.set(k, { n: r.n, esp, cat, xp, v: abLvl(xp), mas });
+    if (ya) { if (xp > ya.xp) { ya.xp = xp; ya.v = nivelHab(r.n, xp); } if (!ya.esp) ya.esp = esp; return; }
+    hab.set(k, { n: r.n, esp, cat, xp, v: nivelHab(r.n, xp), mas });
     if (!r.sabida && cat === 'Otras') F.habPropias = (F.habPropias || []).concat(r.n);
   });
   lista(de(o, 'reputaciones', 'reputations')).forEach(y => { const q = isObj(y) ? y : { n: y }, n = txt(de(q, ...NOM)), [v, px, tot] = par2(q); if (n) hab.set('rep:' + tkey(n), { n, esp: txt(de(q, 'ambito', 'ámbito', 'tipo', 'type')), cat: 'Reputaciones', xp: xpDe(v == null ? 1 : v, px, tot, abCost, false, () => {}), v: v == null ? 1 : v }); });
@@ -399,7 +399,7 @@ function convierte(o, donde) {
   const fx = calc(p, []).fx;
   p.hab.forEach(x => {
     if (x.cat === 'Reputaciones') return;
-    const xp = Math.max(0, x.base - (ganado.get(claveHab(x.n)) || 0)), con = (n, cat) => ({ n, cat, esp: x.esp, base: sinAfinidad(xp, multPx(fx, n, cat), abLvl) });
+    const xp = Math.max(0, x.base - (ganado.get(claveHab(x.n)) || 0)), con = (n, cat) => ({ n, cat, esp: x.esp, base: sinAfinidad(xp, multPx(fx, n, cat), px => nivelHab(n, px)) });
     x.base = con(x.n, x.cat).base;
     // la que la web no conoce puede ser un lugar, una lengua o un oficio sin decirlo: se elige en la revisión
     if (tipo !== 'Criatura' && (F.habPropias || []).includes(x.n)) F.sinCasar.push({ que: 'Habilidad', n: x.n, det: '', x, orig: Object.assign({}, x),
@@ -452,7 +452,7 @@ function convierte(o, donde) {
   if (tipo !== 'Criatura') {
     const c = calc(p, estaciones.map((e, i) => Object.assign({ _id: 't' + i }, e)), null, true), mal = [];
     ARTS.forEach(a => { const v = artLvl(art[a] || 0), w = artLvl(c.arts[a]); if (v !== w) mal.push(a + ' ' + w + ' (en la ficha, ' + v + ')'); });
-    [...hab.values()].forEach(x => { if (x.cat === 'Reputaciones') return; const y = c.hab.find(z => claveHab(z.n) === claveHab(x.n) && z.cat !== 'Reputaciones'), w = y ? abLvl(y.xp) : 0; if (w !== x.v) mal.push(x.n + ' ' + w + ' (en la ficha, ' + x.v + ')'); });
+    [...hab.values()].forEach(x => { if (x.cat === 'Reputaciones') return; const y = c.hab.find(z => claveHab(z.n) === claveHab(x.n) && z.cat !== 'Reputaciones'), w = y ? nivelHab(y.n, y.xp) : 0; if (w !== x.v) mal.push(x.n + ' ' + w + ' (en la ficha, ' + x.v + ')'); });
     if (mal.length) F.avisos.push('No cuadran con las estaciones que trae: ' + mal.join(', ') + '.');
     F.cuadra = !mal.length;
     F.cuenta = [hab.size, crudasA.length];

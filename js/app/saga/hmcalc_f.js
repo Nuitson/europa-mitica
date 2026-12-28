@@ -14,6 +14,7 @@ const RUNAS_B = [['Jera', igual('a actividades anuales; inmune a enfermedades so
 const RUNAS_C = [['Tiwaz', m => '±' + m + ' a emociones positivas y a Ataque o Defensa; +1 a la Confianza si no pasa de ' + (m - 3) + '.'], ['Thurisaz', (m, n) => '±' + m + ' a pasiones negativas; o reduce el Poder en ' + Math.max(0, n - 10) + '.'],
   ['Uruz', (m, n) => '±' + m + ' con Fuerza y a la Carga; inmune a efectos mentales de nivel menor que ' + n + '.'], ['Wunjo', m => '±' + m + ' con Presencia; o reduce en ' + 3 * m + ' las penalizaciones por heridas y fatiga.'],
   ['Ihwaz', (m, n) => '±' + m + ' con Inteligencia; siente seres de Poder ' + n + ' o menos; invoca uno de Poder ' + Math.max(0, n - 10) + ' o menos.'], ['Algiz', (m, n) => '±' + m + ' al Aguante; aleja seres de Poder ' + n + ' o menos (según la runa secundaria).']];
+export const RUNAS = RUNAS_A.concat(RUNAS_B, RUNAS_C);   // (el efecto general de cada runa: magiapropia.js)
 const runas = L => () => [calc('Efecto general de una runa', [{ k: 'r', l: 'Runa', op: L.map((r, i) => [i, r[0]]) }, { k: 'n', l: 'Nivel del efecto', v: 20, min: 0 }], v => {
   const n = ent(v.n), m = Math.ceil(n / 5);
   return info([linea('Magnitud ' + m + ':', L[Number(v.r)][1](m, n))]);

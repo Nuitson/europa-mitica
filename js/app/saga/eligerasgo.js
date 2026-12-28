@@ -62,7 +62,7 @@ function openEligeRasgo(o) {
 
   /* the figures of a trait: before (with what the other rows give it) and after the px of this row */
   const cifras = x => {
-    const art = x.tipo === 'arte', coste = art ? artCost : abCost, nivel = art ? artLvl : abLvl;
+    const art = x.tipo === 'arte', acel = !art && traitLevel(base, x.n).acel, coste = art || acel ? artCost : abCost, nivel = art || acel ? artLvl : abLvl;
     const xp = numv(traitLevel(base, x.n).xp) + numv(enOtras.get(x.k)), mas = numv(st.px) > 0 ? numv(o.efectivos(numv(st.px), x.n)) : 0;
     const lv = nivel(xp), lv2 = nivel(xp + mas), de = coste(lv2), a = coste(lv2 + 1), pct = v => Math.max(0, Math.min(100, (v - de) / (a - de) * 100));
     return { xp, mas, lv, lv2, falta: a - xp - mas, falta0: coste(lv + 1) - xp, antes: pct(xp), luego: pct(xp + mas) };

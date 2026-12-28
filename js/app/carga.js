@@ -57,6 +57,8 @@ saga/resistencia.js
 saga/doma.js
 saga/magiaasist.js
 saga/maleficia.js
+saga/magiapropia.js
+saga/magiapropiadatos.js
 saga/sobreui.js
 saga/vistamovil.js
 saga/crepusculos.js
@@ -112,6 +114,8 @@ saga/invitado.js
 saga/servicio.js
 saga/matrizlab.js
 saga/estacion.js
+saga/anadir.js
+saga/tarjetasel.js
 saga/escenas.js
 saga/actividades.js
 saga/copialibro.js
@@ -125,9 +129,8 @@ creation/sptab.js
 saga/plantillas.js
 astro.js
 saga/alianzaprincipal.js
-saga/asentar.js
-saga/repartovis.js
 saga/partidas.js
+saga/asentar.js
 saga/tablas.js
 saga/viaje.js
 saga/correspondenciamaster.js
@@ -162,7 +165,8 @@ saga/pasoregla.js
 saga/labregla.js
 saga/proyectos.js
 saga/similar.js
-saga/anadir.js
+formamaterial.js
+saga/textoobjeto.js
 saga/libros.js
 saga/crepusculo.js
 saga/reinosregla.js
@@ -192,12 +196,11 @@ saga/aegis.js
 saga/fichaalianza.js
 saga/graficasalianza.js
 saga/documentos.js
+fymselector.js
 saga/actosbase.js
 saga/agencia.js
 saga/menciones.js
 saga/pasoasist.js
-formamaterial.js
-fymselector.js
 saga/pcedit.js
 saga/hojasimp.js
 saga/alianzaviabilidad.js

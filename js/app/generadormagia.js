@@ -4,13 +4,14 @@
    - maleficio: Método (Libertinaje o Encantamiento) × Poder infernal (guías de maleficios), con los alcances, duraciones y objetivos infernales (RoP: Infernal,
      p. 103) y el Ars Goetia (Invocar, Ablación, Atadura y Mando, con sus calculadoras del libro).
    - milagro: Método santo (Invocación, Meditación o Pureza) × Poder (RoP: Divine, pp. 46-49), con los alcances, duraciones y objetivos santos (p. 68).
+   - sueno: las guías de Intellego para la Interpretación de Sueños (RoP: Divine, pp. 137-138), que la ficha abre con «Diseñar la visión».
    - rito: Método (Evocación, Encantamiento o Empatía) × Técnica feérica (guías de hechicería feérica); los ritos son siempre espontáneos.
    Cada diseño se puede copiar como texto; el nivel que sale es el que hay que igualar con el Total de lanzamiento de la ficha (Maleficia, Milagros).
    La ficha lo abre con «Diseñar maleficio» y «Diseñar milagro» (openGeneradorMagia(trad, { a, b, alUsar })): «Usar este nivel» le devuelve el nivel y el Método y el Poder. */
 import { DOCS, h, norm } from './base.js';
 import { openModal, toast } from './saga/core.js';
 import { afectados, botonMinimizar, distancia, fichasDeEfectos } from './generador.js';
-import { ALCANCES, DURACIONES, nivelDe, OBJETIVOS, paresDoc } from './guias.js';
+import { ALCANCES, DURACIONES, indice, nivelDe, OBJETIVOS, paresDoc } from './guias.js';
 
 const mag = (lista, v) => { const x = lista.find(y => y[0] === v); return x ? x[1] : 0; };
 const cargar = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -58,6 +59,16 @@ const TRADICIONES = {
         });
         Object.keys(filas).forEach(m => { pares[m + '|' + POD_TAB[t.id]] = { a: m, b: POD_TAB[t.id], cats: [{ nombre: '', nota: '', lead: '', ref: '', entradas: filas[m] }] }; });
       });
+      return { pares: pares };
+    }
+  },
+  sueno: {
+    titulo: 'Diseñar una visión en sueños', etA: 'Técnica', etB: 'Forma', fuente: 'Realms of Power: The Divine, pp. 137-138; guías de Intellego del libro básico',
+    alc: ALCANCES.filter(x => x[0] !== 'Conexión Arcana').concat([['Conexión Arcana (como Toque)', 1]]), dur: [['Momentáneo', 0]], obj: OBJETIVOS,
+    nota: 'El factor es el nivel del hechizo de Intellego equivalente, Momentáneo y sin ritual. Tener una conexión arcana con el objetivo cuenta como Toque, y el Objetivo Límite no pide ritual (RoP: Divine, p. 138). El nivel que sale es el que tiene que igualar la tirada de Inteligencia + Interpretación de Sueños.',
+    async carga() {
+      const P = indice().pares, pares = {};
+      Object.keys(P).filter(k => P[k].tec === 'Intellego').forEach(k => { pares[k] = { a: 'Intellego', b: P[k].forma, cats: P[k].cats }; });
       return { pares: pares };
     }
   },

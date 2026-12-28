@@ -29,12 +29,12 @@ const pags = p => (p ? 'p. ' + String(p).replace('-', '–') : '');
 function deSaga() {
   const out = [], L = x => out.push(Object.assign({ g: 'saga', txt: [] }, x));
   if (invitado() || !M()) return out;
-  const { abLvl, claseArm, quedaArm, sname } = M().reglas, { sagaIndex } = M().characters;
+  const { nivelHab, claseArm, quedaArm, sname } = M().reglas, { sagaIndex } = M().characters;
   Object.keys(S.pj).forEach(id => {
     const p = S.pj[id];
     L({ n: p.nombre || 'Sin nombre', sub: (p.pnj ? 'PNJ' : 'Personaje') + (p.tipo ? ' · ' + p.tipo : '') + (p.casa ? ' · ' + p.casa : ''), href: '#pj--' + id, sinFoco: true,
       txt: [[p.sub, p.jugador, p.concepto].filter(Boolean).join(' · ')].concat([].concat(p.virtudes || [], p.defectos || []).map(v => [v.n, v.obj].filter(Boolean).join(': ')),
-        (p.hab || []).map(x => x.n + ' ' + abLvl(x.xp) + (x.esp ? ' (' + x.esp + ')' : ''))).filter(Boolean) });
+        (p.hab || []).map(x => x.n + ' ' + nivelHab(x.n, x.xp, p.hab) + (x.esp ? ' (' + x.esp + ')' : ''))).filter(Boolean) });
   });
   // the spells on the sheets and the seasons (the season has its own place on the Avance tab)
   sagaIndex(e => { if (e.focus) L({ n: e.t, sub: e.sub, href: e.href, foco: e.focus }); else if (/--hechizos$/.test(e.href)) { const n = e.t.split(' · '); L({ n: n[0], sub: e.sub, href: e.href, txt: [n.slice(1).join(' · ')], busca: n[0] }); } });

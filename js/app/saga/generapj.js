@@ -14,7 +14,7 @@
 import { ABBR, ARTS, ARTS_F, ARTS_T, h, norm } from '../base.js';
 import { CASAS, CHARS, S, tkey } from './state.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { abLvl, artCost, artLvl, catHab, curSeason, guessCat, newId, numv } from './rules.js';
+import { costeHab, nivelHab, artCost, artLvl, catHab, curSeason, guessCat, newId, numv } from './rules.js';
 import { aBorrador, cargarPlantillas } from './plantillas.js';
 import { campoImg, guardaImagen, tipoPj } from './imagenes.js';
 import { hechCat } from '../info.js';
@@ -55,7 +55,7 @@ const ROL_COMP_DE = { especialista: 'especialistas', artesano: 'especialistas' }
    Teaching + that Ability. { pts, hab: 'Profesión (herrero) 5', profesor: the cost as a teacher, when it has Teaching } */
 const NO_ESP = /^(pelea|un arma|arma grande|arco|arrojadiza|atenci[oó]n|atletismo|ense[nñ]anza)$|lengua|lat[ií]n|griego|[áa]rabe|hebreo/i;
 function pcEspecialista(doc) {
-  const hs = (doc.hab || []).filter(x => x && x.cat !== 'Reputaciones' && x.cat !== 'Marciales').map(x => [String(x.n || ''), abLvl(numv(x.base)), catHab(x.n, x.cat)]).filter(x => x[1] > 0);
+  const hs = (doc.hab || []).filter(x => x && x.cat !== 'Reputaciones' && x.cat !== 'Marciales').map(x => [String(x.n || ''), nivelHab(x.n, numv(x.base), doc.hab), catHab(x.n, x.cat)]).filter(x => x[1] > 0);
   const top = L => L.sort((a, b) => b[1] - a[1])[0];
   const mejor = top(hs.filter(x => /^(Manufacturas|Profesiones)$/.test(x[2]) || /^oficio/i.test(x[0]))) || top(hs.filter(x => !NO_ESP.test(x[0].trim())));
   if (!mejor) return { pts: 0, hab: '', profesor: 0 };
@@ -84,13 +84,12 @@ function ponLengua(d, lengua) {
   const x = (d.hab || []).find(q => q && /^\(lenguaje/i.test(q.n));
   if (x) { x.n = lengua; x.cat = 'Idiomas vivos'; }
 }
-const habXp = l => 5 * l * (l + 1) / 2;
 
 /* px into Abilities, one level at a time, to the one that has least of them (the cheapest next level) */
 function subeHab(d, nombres, xp) {
   const lista = nombres.map(n => d.hab.find(x => norm(x.n) === norm(n)) || (d.hab.push({ n: n, cat: guessCat(n), esp: '', base: 0 }), d.hab[d.hab.length - 1]));
   for (let i = 0; i < 400 && lista.length; i++) {
-    const x = lista.slice().sort((a, b) => abLvl(numv(a.base)) - abLvl(numv(b.base)))[0], l = abLvl(numv(x.base)), coste = habXp(l + 1) - numv(x.base);
+    const x = lista.slice().sort((a, b) => nivelHab(a.n, numv(a.base)) - nivelHab(b.n, numv(b.base)))[0], l = nivelHab(x.n, numv(x.base)), coste = costeHab(x.n, l + 1) - numv(x.base);
     if (coste > xp) break;
     x.base = numv(x.base) + coste; xp -= coste;
   }
@@ -267,7 +266,7 @@ function vistaHumano(d, esp) {
   const [ca] = curSeason();
   const filas = [['Concepto', d.concepto], ['Género', SEXO[d.genero] || '—'], ['Edad', (ca - numv(d.nacimiento)) + ' años'], ['Características', CHARS.map(c => ABR[c] + ' ' + sg(numv(d.car[c]))).join(', ')]];
   if (d.tipo === 'Magus') filas.push(['Artes', top(ARTS.map(a => [a, artLvl(numv(d.artes[a]))]), 6)]);
-  filas.push(['Habilidades', top(d.hab.filter(x => x.cat !== 'Reputaciones').map(x => [x.n, abLvl(numv(x.base))]), 6)]);
+  filas.push(['Habilidades', top(d.hab.filter(x => x.cat !== 'Reputaciones').map(x => [x.n, nivelHab(x.n, numv(x.base), d.hab)]), 6)]);
   if (esp) { const c = pcEspecialista(d); filas.push(['Puntos de Construcción', c.pts ? c.pts + ' como especialista (su Habilidad de especialista, ' + c.hab + ')' + (c.profesor ? '; ' + c.profesor + ' como profesor (Comunicación + Enseñanza + ' + c.hab + ')' : '') : 'ninguno: no tiene una Habilidad de especialista']); }
   // (all of them, as the sheet names them; the Gift and the free status of a magus go without saying)
   const vds = L => L.filter(x => !/^(El Don|Magus Hermético)$/i.test(x.n)).map(x => vdLabel(x, d.genero) + (x.detalle ? ' (' + x.detalle + ')' : '')).join(', ') || '—';

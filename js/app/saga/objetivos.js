@@ -14,7 +14,7 @@ import { ARTS, artOf, fmt, h } from '../base.js';
 import { avanceEnsenado, avanceLibro, efectosDe, peonesVis } from './virtudesjuego.js';
 import { ABIL_STD, CAT_OF, claveHab, filaHab, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
-import { visPropia, abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, skey, sname, traitLevel } from './rules.js';
+import { costeHab, nivelHab, visPropia, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, skey, sname, traitLevel } from './rules.js';
 import { hechizoTxt } from './proyectos.js';
 import { openXpEditor } from './seasons.js';
 import { destello } from '../efectos.js';
@@ -34,8 +34,8 @@ const TIPOS = [
 ];
 const tipoTxt = t => (TIPOS.find(x => x[0] === t) || TIPOS[TIPOS.length - 1])[1];
 const objetivosDe = pj => ((pj && pj.objetivos) || []).filter(o => o && o.tipo);
-const costo = (nombre, lv) => (artOf(nombre) ? artCost(lv) : abCost(lv));
-const nivelDe = (nombre, xp) => (artOf(nombre) ? artLvl(xp) : abLvl(xp));
+const costo = (nombre, lv) => (artOf(nombre) ? artCost(lv) : costeHab(nombre, lv));
+const nivelDe = (nombre, xp) => (artOf(nombre) ? artLvl(xp) : nivelHab(nombre, xp));
 const rasgoDe = o => (o.tipo === 'arte' ? artOf(o.arte) || o.arte : o.tipo === 'hab' ? o.nombre : '');
 
 /* the spell of an objective as the laboratory and the sheet keep it (labwork.js): the one chosen in the objective (from the

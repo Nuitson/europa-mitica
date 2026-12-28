@@ -3812,6 +3812,41 @@ summary.con-dib .img-vd { display: inline-block; vertical-align: middle; margin-
 .sob .sob-campos { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 8px; align-items: flex-end; }
 .sob .sob-campos > p, .sob .sob-campos > .sob-c { flex: 1 1 100%; }
 
+/* ficha: «Magia no hermética» (saga/magiapropia.js): lo que se elige en fichas pequeñas, el total en grande y el resultado */
+.s-mpropia .tjs { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+.mp-g { margin: 10px 0; }
+.mp-l { display: block; margin: 0 0 4px; font: 500 12.5px/1.3 var(--f-ui); color: var(--ink-2); }
+.mp-fs { display: flex; flex-wrap: wrap; gap: 6px; }
+.mp-f { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 11px; border: 1px solid var(--rule-2); border-radius: 9px; background: var(--card); color: var(--ink); font: 500 14.5px/1.2 var(--f-body); letter-spacing: 0; text-transform: none; cursor: pointer; }
+.mp-f input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.mp-f small { font: 400 12.5px/1.2 var(--f-body); color: var(--ink-3); }
+.mp-f i { font: 400 19px/1 'Segoe UI Historic', 'Noto Sans Runic', serif; color: var(--blood); }
+.mp-f:hover { border-color: var(--blood); }
+.mp-f:has(input:checked), .mp-f[aria-pressed="true"] { border-color: var(--blood); box-shadow: 0 0 0 1px var(--blood); background: color-mix(in srgb, var(--blood) 9%, var(--card)); }
+.mp-f:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mp-uno { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.mp-runas { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.mp-runas i { font: 400 38px/1 'Segoe UI Historic', 'Noto Sans Runic', serif; color: var(--blood); white-space: nowrap; }
+.mp-runas b, .mp-runas small { display: block; }
+.mp-runas small { font-size: 14px; color: var(--ink-3); }
+.sob .mp-txt input { width: min(22em, 80vw); }
+.mp-num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 22px; margin: 8px 0 2px; }
+.mp-num b { font: 700 24px/1.1 var(--f-head); }
+.mp-lejos b { color: var(--blood-ink); }
+.mp-tot .fh, .mp-dres .fh { margin: 2px 0; }
+.mp-res { margin: 8px 0; padding: 6px 12px; border: 1px solid var(--rule-2); border-left: 4px solid var(--ink-3); border-radius: 8px; background: var(--card); }
+.mp-res.mp-ok { border-left-color: #3b7a3b; }
+.mp-res.mp-pifia { border-left-color: var(--blood); }
+.mp-res p { margin: 3px 0; }
+.mp-guarda { display: inline-flex; gap: 6px; align-items: center; }
+.mp-guarda input { width: 12em; }
+.mp-guias { display: grid; gap: 6px; max-height: 300px; overflow: auto; padding: 2px; }
+.mp-guia { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 7px 10px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); color: var(--ink); text-align: left; text-transform: none; letter-spacing: 0; font: 400 14.5px/1.35 var(--f-body); cursor: pointer; }
+.mp-guia small { margin-left: 6px; font: 400 12px/1 var(--f-ui); color: var(--ink-3); white-space: nowrap; }
+.mp-cat { margin: 6px 0 0; font: 600 13px/1.3 var(--f-ui); color: var(--ink-2); }
+.mp-guia b { font: 700 16px/1.2 var(--f-head); color: var(--blood-ink); }
+.mp-guia[aria-checked="true"] { border-color: var(--blood); box-shadow: 0 0 0 1px var(--blood); background: color-mix(in srgb, var(--blood) 9%, var(--card)); }
+
 /* secciones de la ficha que se pliegan (Artes, Maleficia, Milagros): el botón «^» junto al título; plegadas, solo queda el nombre */
 .sh-tit { display: flex; align-items: center; gap: 8px; }
 .sh-plg { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border: 1px solid var(--rule-2); border-radius: 50%; background: transparent; color: var(--blood-ink); cursor: pointer; }
