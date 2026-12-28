@@ -122,7 +122,7 @@ function borradorPersona(e, op) {
   const conPoder = numv(c.poder) > 0 && !!c.reino;
   const magus = !!P.artes && vd.some(x => /^el don$/i.test(x.n));
   const grog = !magus && (vd.some(x => /habitante de la alianza|^grog|^campesino/i.test(x.n)) && (P.confianza == null || vd.some(x => /habitante de la alianza|^grog/i.test(x.n))));
-  const t = { n: e.nombre, grupo: magus ? 'magus' : grog ? 'grog' : 'companero', nombre: e.concepto || e.nombre, edad: P.edad,
+  const t = { n: e.nombre, grupo: magus ? 'magus' : grog ? 'grog' : 'companero', nombre: e.concepto || e.nombre, casa: magus ? e.casa || '' : '', edad: P.edad,
     car: Object.assign({}, e.car), tam: numv(e.tam), vd: vd,
     hab: (c.habilidades || []).map(x => ({ n: habCanon(x.n), v: numv(x.v), esp: String(x.esp || '').replace(/\s*;\s*[+\-−–]\s*\d+\s*$/, '') })),
     rep: repsDe(c.reputaciones), pers: rasgosDe(c.rasgos), informidad: P.informidad };
@@ -230,7 +230,7 @@ function plantillaCriatura(elegido, sustituye, filtro) {
   if (!filtro || filtro === 'magica') body.push(h('h4', { text: 'De «Reinos de Poder: La Magia»' }), h('div', { class: 'actions' }, MAGIA.map(e => boton(e, poderTxt(e) + ' · p. ' + e.pag))));
   if (!filtro || filtro === 'feerica') body.push(h('h4', { text: 'De «Reinos de Poder: Feérico»' }), h('div', { class: 'actions' }, FEERICO.map(e => boton(e, poderTxt(e) + ' · p. ' + e.pag))));
   if (!filtro || filtro === 'divina') body.push(h('h4', { text: 'De «Realms of Power: The Divine»' }), h('div', { class: 'actions' }, DIVINO.map(e => boton(e, poderTxt(e) + ' · p. ' + e.pag))));
-  if (!filtro || filtro === 'infernal') body.push(h('h4', { text: 'De «Realms of Power: The Infernal»' }), h('div', { class: 'actions' }, INFERNAL.map(e => boton(e, poderTxt(e) + ' · p. ' + e.pag))));
+  if (!filtro || filtro === 'infernal') body.push(h('h4', { text: 'De «Realms of Power: The Infernal»' }), h('div', { class: 'actions' }, INFERNAL.filter(e => !e.mago).map(e => boton(e, poderTxt(e) + ' · p. ' + e.pag))));
   if (!filtro || filtro === 'animal') body.push(h('h4', { text: 'Bestias' }), h('div', { class: 'actions' }, ANIMALES.map(e => boton(e, e.lat + ' · Tamaño ' + sgn(e.tam)))));
   const close = openModal('Empezar desde una plantilla', body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
 }
@@ -471,14 +471,14 @@ const tribMago = m => (m.id.startsWith('tdi-') ? 'iberia' : m.id.startsWith('ff-
 const tribNom = k => { const t = TRIBUNALES.find(x => x[0] === k); return t ? t[1].charAt(0).toUpperCase() + t[1].slice(1) : ''; };
 const etiquetasMago = m => ['Casa ' + m.casa, tribMago(m) ? 'Tribunal: ' + tribNom(tribMago(m)) : '', m.grupo === 'aprendiz' ? 'Aprendiz' : ''].filter(Boolean);
 function tarjetaMago(m, ctx) {
-  // the ones with no Arts (mago: true) keep their character sheet, with its buttons
+  // the ones written as a character sheet (mago: true: the two with no Arts, and Releganta) keep it, with its buttons
   if (m.mago) return tarjeta(m, ctx, etiquetasMago(m));
   const etiq = etiquetasMago(m), pie = LIBRO_DE(m).replace(/[«»]/g, '') + ', p. ' + m.pag;
   return cartaBase(m.nombre, etiq, [m.concepto, frase(m.apariencia)].filter(Boolean).join('. '), pie,
     () => ventana(m.nombre, etiq.join(' · ') + ' · ' + pie, detalleMago(m), cierra => [botonPnj(() => m, Object.assign({}, ctx, { cerrar: cierra }), null, undefined, añadeMago), botonPartida(m, ctx, añadeMago)]));
 }
 /* the magi of the books, by their sections (the Houses in «Cultos Mistéricos», the kingdoms in «El Tribunal de Iberia») */
-const LIBROS_MAGOS = [['«Casas de Hermes: Cultos Mistéricos»', MAGOS, MAGOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA_MAGOS.concat(IBERIA.filter(e => e.mago)), IBERIA_SECS], ['«Faith & Flame: The Provençal Tribunal»', PROVENZA.filter(e => e.mago), PROVENZA_SECS], ['«Casas de Hermes: Castas»', CASTAS_MAGOS, CASTAS_SECS]];
+const LIBROS_MAGOS = [['«Casas de Hermes: Cultos Mistéricos»', MAGOS, MAGOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA_MAGOS.concat(IBERIA.filter(e => e.mago)), IBERIA_SECS], ['«Faith & Flame: The Provençal Tribunal»', PROVENZA.filter(e => e.mago), PROVENZA_SECS], ['«Casas de Hermes: Castas»', CASTAS_MAGOS, CASTAS_SECS], ['«Realms of Power: The Infernal»', INFERNAL.filter(e => e.mago), [['personajes', 'Magia negra', 'Falsa magia: el Don falso']]]];
 function pMagos(ctx) {
   const todos = LIBROS_MAGOS.reduce((a, [, L]) => a.concat(L), []);
   const root = h('div');

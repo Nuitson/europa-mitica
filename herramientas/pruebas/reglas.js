@@ -250,6 +250,15 @@ g('Alcances, Duraciones y Objetivos de los Misterios y otras Virtudes', () => {
   es(lt('Olor') - lt('Grupo'), 3, 'la Magia Sensorial suma la Bestia Interior al inventar');
 });
 
+const BA = await import('../../js/app/saga/bestiarioasist.js'), BI = await import('../../js/app/saga/bestiarioinfernal.js');
+g('Bestiario: los magi, en «Magos»', () => {
+  const donde = n => BA.indiceBestiario().filter(x => x.n.startsWith(n)).map(x => x.k);
+  es([donde('Releganta'), donde('Nicolai'), donde('Malachi')], [['magos'], ['mundano'], ['infernal']], 'Releganta es maga; los demás personajes infernales siguen en su reino');
+  const rel = BA.borradorPersona(BI.INFERNAL.find(e => e.id === 'rpi-releganta'));
+  es([rel.tipo, rel.casa, rel.artes.Perdo > 0, rel.hechizos.length], ['Magus', 'Flambeau', true, 7], 'se añade como maga de Flambeau, con sus Artes y hechizos');
+  es(rel.virtudes.filter(v => v.casaGratis).map(v => v.n + ' ' + (v.obj || '')), ['Maña con Arte Perdo'], 'su Maña con Perdo es la gratuita de la Casa');
+});
+
 let bien = 0, mal = 0;
 const res = document.getElementById('res');
 for (const [n, fn] of casos) {
