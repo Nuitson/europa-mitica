@@ -145,16 +145,12 @@ function grupoOps(b, doc, apunta) {
 const CL = id => 'em:grupo-combate:' + id;
 const leeEst = id => { try { return JSON.parse(sessionStorage.getItem(CL(id))) || {}; } catch (e) { return {}; } };
 const guardaEst = (id, x) => { try { sessionStorage.setItem(CL(id), JSON.stringify(x)); } catch (e) { /* sin memoria: dura lo que la página */ } };
-/* the figures of someone in the group, with the wounds and fatigue apart (mal): of a creature, those of its first attack */
+/* the figures of someone in the group, with the wounds and fatigue apart (mal): of a creature, those of the attack in use */
 function cifras(id) {
   const p = Object.assign({ _id: id }, S.pj[id]), f = estadoFisico(p), c = base(id);
   const o = { id, n: p.nombre, fuera: f.fuera || (f.muerto ? 'Muerto' : ''), mal: numv(f.total), her: numv(f.her) + numv(f.con), fl: f.fl, niv: f.tr.length - 1 };
-  if (p.tipo === 'Criatura') {
-    const k = p.criatura || {}, a = (k.ataques || [])[0] || {}, hab = (k.habilidades || []).find(x => tkey(habCanon(x.n)) === 'pelea');
-    return Object.assign(o, { ini: numv(a.ini), ata: numv(a.ata), def: numv(a.def), dan: numv(a.dan), agu: numv(k.aguante), hab: hab ? numv(hab.v) : 0, arma: a.n || 'sin ataques', ico: 'lobo' });
-  }
   const cb = combate(p, c, equipoDe(p)), m = cb.mano;
-  return Object.assign(o, { ini: m.ini, ata: numv(m.ata), def: m.def, dan: numv(m.dan), agu: cb.soak, hab: numv(m.hab), arma: m.w.n || m.w.t, ico: m.w.natural ? 'pelea' : icoArmaDe(m.w) });
+  return Object.assign(o, { ini: numv(m.ini), ata: numv(m.ata), def: numv(m.def), dan: numv(m.dan), agu: cb.soak, hab: numv(m.hab), arma: m.w.n || m.w.t, ico: m.w.libro ? 'lobo' : m.w.natural ? 'pelea' : icoArmaDe(m.w) });
 }
 /* the groups it can fight in: the trained ones and its tamed animals that have a sheet */
 function opciones(id) {

@@ -7,7 +7,7 @@ import { EMBLEMA_COMBATE } from '../estandarte.js';
 import { S } from './state.js';
 import { inp, openModal, sel, toast } from './core.js';
 import { canWrite, estadoFisico, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
-import { magiaCriatura, tamEf } from './virtudesjuego.js';
+import { tamEf } from './virtudesjuego.js';
 import { estres, nivelHerida } from './combate.js';
 import { cajaDado, dadosDe, dadosVerdad, lee, num } from './crepcomun.js';
 import { ICONOS } from './iconos.js';
@@ -80,28 +80,27 @@ const suma = L => L.reduce((s, x) => s + x[1], 0);
 const RESISTE = { fza: 'Defensa, Evasión o dado de estrés + Fuerza + Pelea + Tamaño', des: 'Defensa, Evasión o dado de estrés + Destreza + Pelea + Tamaño', jin: 'Defensa, Evasión o dado de estrés + Destreza + Montar' };
 
 function movimientos(x) {
-  const { pj, c, eq, cb, id } = x, m = cb.mano, w = m.w, car = cb.car, mg = pj.tipo === 'Criatura' && !eq.armas.length ? magiaCriatura(pj).x : null, ef = mg ? Object.assign({}, cb.ef, Object.fromEntries(['ini', 'ata', 'def', 'dan'].map(k => [k, numv(cb.ef[k]) + mg[k]]))) : cb.ef, H = n => numv(habLevel(c, n)), pel = H('Pelea'), tam = numv(tamEf(pj)), carga = cb.carga, L = [];
+  const { pj, c, eq, cb, id } = x, m = cb.mano, w = m.w, car = cb.car, ef = cb.ef, H = n => numv(habLevel(c, n)), pel = H('Pelea'), tam = numv(tamEf(pj)), carga = cb.carga, L = [];
   const mon = cb.forma ? 0 : Math.min(3, Math.max(0, H('Montar'))), of = reglaOf, nom = w.n || w.t, proy = PROY(w), fa = cb.forma, des = w.hab === 'Pelea',   // (fa: in an animal's shape it fights with natural weapons)
     virt = k => (ef[k] ? [[cb.vt.slice(3).trim(), numv(ef[k])]] : []);
-  const cr = pj.tipo === 'Criatura' && pj.criatura ? (pj.criatura.ataques || []).filter(a => a && String(a.n || '').trim() && /\d/.test(String(a.ata || ''))) : [];
-  const cifra = v => numv(String(v == null ? '' : v).replace('−', '-').replace('–', '-'));
-  const nat = cr.length && !eq.armas.length;   // una criatura lucha con sus armas naturales: sus cifras ya son totales
+  // una criatura lucha con los ataques de su ficha (equipo.js, eqCriatura): sus cifras ya son totales. Con uno que no golpea («Esquivar»), ataca con el primero que sí
+  const cr = cb.armas.filter(r => r.w.libro && r.ata != null), nat = !!w.libro && cr.length > 0, mA = nat && m.ata == null ? cr[0] : m, defFicha = !!w.libro && m.def != null;
   const gr = bonoDeGrupo(id), delGrupo = k => (gr && gr.a === k ? [['grupo', gr.v]] : []);   // (the vanguard of a trained group: grupo.js)
-  const pAta = (nat ? [[cr[0].n, cifra(cr[0].ata)]].concat(virt('ata')) : [['Des', car('Destreza')], [w.hab, m.hab]].concat(w.ata ? [['arma', w.ata]] : [], virt('ata'))).concat(delGrupo('ata'));
-  const pDef = (nat ? [[cr[0].n, cifra(cr[0].def)]].concat(virt('def')) : [['Rap', car('Rapidez')], [m.habDef.n, m.habDef.v]].concat(m.habDef.arma ? [['arma', m.habDef.arma]] : [], m.escudo ? [['escudo', m.escudo]] : [], virt('def'))).concat(delGrupo('def'));
-  const pPel = nat ? pAta : des ? pAta : [['Des', car('Destreza')], ['Pelea', pel]].concat(virt('ata'), delGrupo('ata')), dPel = nat ? cifra(cr[0].dan) + numv(ef.dan) : des ? m.dan : car('Fuerza') + numv(ef.dan);
+  const pAta = (nat ? [[mA.w.t, mA.ata]] : [['Des', car('Destreza')], [w.hab, m.hab]].concat(w.ata ? [['arma', w.ata]] : [], virt('ata'))).concat(delGrupo('ata'));
+  const pDef = (defFicha ? [[w.t, m.def]] : [['Rap', car('Rapidez')], [m.habDef.n, m.habDef.v]].concat(m.habDef.arma ? [['arma', m.habDef.arma]] : [], m.escudo ? [['escudo', m.escudo]] : [], virt('def'))).concat(delGrupo('def'));
+  const pPel = nat ? pAta : des ? pAta : [['Des', car('Destreza')], ['Pelea', pel]].concat(virt('ata'), delGrupo('ata')), dPel = nat ? mA.dan : des ? m.dan : car('Fuerza') + numv(ef.dan);
   const add = o => { if (o.dan === null) o.sinDan = true; L.push(o); };   // (a natural weapon that only grabs does no damage)
   const sinCarga = !nat && (w.hab === 'Arco' || /honda|sling/i.test(w.t));
-  const habM = nat ? pel : numv(m.hab), habD = nat ? pel : m.habDef.v;
+  const habM = numv(mA.hab), habD = m.habDef.v;
 
   // atacar
-  if (nat) cr.forEach((a, i) => add({ k: 'ata' + i, g: 'ata', n: String(a.n).trim(), ico: 'huella', tl: 'Ataque', partes: [['total de su ficha', cifra(a.ata)]].concat(virt('ata')), esf: 'si', hab: pel, sit: 'ata', contra: 'Defensa', dan: cifra(a.dan) + numv(ef.dan), txt: 'Un ataque con su arma natural.' }));
+  cr.forEach((r, i) => add({ k: 'ata' + i, g: 'ata', n: r.w.t, ico: 'huella', tl: 'Ataque', partes: [['total de su ficha', r.ata]], esf: 'si', hab: numv(r.hab), sit: 'ata', contra: 'Defensa', dan: r.dan, txt: 'Un ataque de su ficha.' + (r.dan == null ? (r.w.raw.dan && !/^n\/?a$/i.test(r.w.raw.dan) ? ' Daño: ' + r.w.raw.dan + '.' : ' No hace daño.') : '') }));
   if (!nat && fa) cb.armas.forEach((r, i) => { if (r.w.natural && r.ata != null) add({ k: 'ata' + i, g: 'ata', n: r.w.t, ico: 'huella', tl: 'Ataque', partes: [['Des', car('Destreza')], [r.w.hab, r.hab]].concat(r.w.ata ? [['arma', r.w.ata]] : [], virt('ata')), esf: 'si', hab: numv(r.hab), sit: 'ata', contra: 'Defensa', dan: r.dan, sinDan: r.dan == null, txt: 'Un ataque con su arma natural.' + (r.w.d ? ' ' + r.w.d + '.' : '') + (r.dan == null ? ' No hace daño.' : '') }); });
   if (!nat && !w.natural) add({ k: 'ata', g: 'ata', n: des ? 'Atacar a puñetazos' : proy ? 'Disparar: ' + nom : 'Atacar: ' + nom, ico: des ? 'pelea' : proy ? 'arco' : 'espada', tl: 'Ataque', partes: pAta, esf: 'si', hab: habM, mon: mon, proy: proy, sit: proy ? 'proy' : 'ata', contra: 'Defensa', dan: m.dan, arma: des ? null : w,
     txt: proy ? (of('lom-trabado-sin-tiro') ? 'No se puede disparar si estás trabado cuerpo a cuerpo: antes tienes que retirarte. ' : '') + 'Quien se defiende de un proyectil no suma el arma: solo su Habilidad y el escudo. Cada incremento de alcance completo después del primero resta 3.' + (w.alc ? ' El de esta arma es de ' + w.alc + ' pasos.' : '') : 'Si tu Ataque supera su Defensa, la diferencia es la Ventaja y se suma al Daño.' });
-  if (of('lom-movimiento')) add({ k: 'carga', g: 'ata', n: 'Carga a pie', ico: 'flecha', regla: 'lom-movimiento', tl: 'Ataque', partes: pAta.concat([['carga', habM]]), esf: 'fijo', dificil: habM, arma: des || nat || w.natural ? null : w, sit: 'ata', contra: 'Defensa', dan: nat ? cifra(cr[0].dan) + numv(ef.dan) : m.dan,
+  if (of('lom-movimiento')) add({ k: 'carga', g: 'ata', n: 'Carga a pie', ico: 'flecha', regla: 'lom-movimiento', tl: 'Ataque', partes: pAta.concat([['carga', habM]]), esf: 'fijo', dificil: habM, arma: des || nat || w.natural ? null : w, sit: 'ata', contra: 'Defensa', dan: mA.dan,
     no: sinCarga ? 'No se puede cargar con un arco, una honda o una ballesta.' : '', txt: 'Avanzas hasta ' + 4 * Math.max(0, 10 + car('Rapidez') - carga) + ' pasos y atacas en el mismo asalto. Gasta un nivel de Fatiga y suma tu Habilidad de combate al Ataque; por terreno difícil no la suma. Si vas más rápido que deprisa, correr puede costar otro nivel.' });
-  if (of('lom-montado') && !nat && !fa) add({ k: 'cargam', g: 'ata', n: 'Carga a caballo', ico: 'herradura', regla: 'lom-montado', tl: 'Ataque', partes: pAta.concat([['carga', habM], ['a caballo', mon]]), dificil: habM, arma: des || w.natural ? null : w, sit: 'ata', contra: 'Defensa', dan: nat ? cifra(cr[0].dan) + numv(ef.dan) : m.dan,
+  if (of('lom-montado') && !nat && !fa) add({ k: 'cargam', g: 'ata', n: 'Carga a caballo', ico: 'herradura', regla: 'lom-montado', tl: 'Ataque', partes: pAta.concat([['carga', habM], ['a caballo', mon]]), dificil: habM, arma: des || w.natural ? null : w, sit: 'ata', contra: 'Defensa', dan: mA.dan,
     no: sinCarga ? 'No se puede cargar con un arco, una honda o una ballesta.' : '', txt: 'La Fatiga la gasta el caballo y el jinete no puede hacer un sobresfuerzo. Si aciertas a alguien más pequeño que el caballo, tiene que resistir el impacto contra tu Daño (sin restar su Aguante) + el Tamaño del caballo, o cae.' });
   { const libre = des || nat || /porra|garrote|clava|bast[oó]n|club|staff|cudgel/i.test(w.t || ''), con = of('lom-contusiones');
     if (!proy) add({ k: 'ref', g: 'ata', n: 'Refriega (sin matar)', ico: 'pelea', regla: con ? 'lom-contusiones' : '', tl: 'Ataque', partes: pAta.concat(libre ? [] : [['golpear con cuidado', -3]]), esf: 'si', hab: habM, sit: 'ata', contra: 'Defensa', noletal: true, dan: libre || con ? (nat ? dPel : m.dan) : m.dan - numv(w.dan),
@@ -149,7 +148,7 @@ function movimientos(x) {
   }
 
   // moverse y el orden
-  add({ k: 'ini', g: 'mov', n: 'Iniciativa', ico: 'pergamino', tl: 'Iniciativa', partes: nat ? [[cr[0].n, cifra(cr[0].ini)]].concat(virt('ini')) : [['Rap', car('Rapidez')]].concat(w.ini ? [['arma', w.ini]] : [], carga ? [['Carga', -carga]] : [], virt('ini')), txt: 'Se tira una vez para todo el combate. Con una Iniciativa alta puedes esperar y actuar más tarde en el asalto.' });
+  add({ k: 'ini', g: 'mov', n: 'Iniciativa', ico: 'pergamino', tl: 'Iniciativa', partes: w.libro && m.ini != null ? [[w.t, m.ini]] : [['Rap', car('Rapidez')]].concat(w.ini ? [['arma', w.ini]] : [], carga ? [['Carga', -carga]] : [], virt('ini')), txt: 'Se tira una vez para todo el combate. Con una Iniciativa alta puedes esperar y actuar más tarde en el asalto.' });
   if (of('lom-movimiento')) {
     const p = Math.max(0, 10 + car('Rapidez') - carga), mv = (k, n, x4, t) => add({ k: k, g: 'mov', n: n, ico: 'huella', regla: 'lom-movimiento', sin: p * x4 + ' pasos', txt: t + ' Moverse es una acción: no se ataca en ese asalto. Por terreno difícil, ' + Math.ceil(p * x4 / 2) + ' pasos y un dado de pifia más. Si está trabado en combate, antes tiene que retirarse.' });
     mv('andar', 'Andar', 1, 'Casi nunca se anda en combate.'); mv('deprisa', 'Ir deprisa', 2, 'El paso normal en el campo de batalla.'); mv('correr', 'Correr', 4, 'Muy rápido, pero cansa: puede pedir una tirada de Fatiga.');
@@ -353,7 +352,7 @@ export function panelCombate(x) {
         h('span', { class: 'mc-v' }, [h('i', { text: m.sin ? '' : m.tl }), h('strong', { text: chip(m, fis) })])]));
     })));
   });
-  if (reglaOf('lom-contusiones') && x.id) sec.appendChild(contusionesSec(x.id, x.can, x.pj.tipo === 'Criatura' && x.pj.criatura && String(x.pj.criatura.aguante == null ? '' : x.pj.criatura.aguante).trim() ? numv(x.pj.criatura.aguante) + numv(x.cb.ef.ag) : numv(x.cb.soak), numv(tamEf(x.pj))));
+  if (reglaOf('lom-contusiones') && x.id) sec.appendChild(contusionesSec(x.id, x.can, numv(x.cb.soak), numv(tamEf(x.pj))));
   sec.appendChild(h('p', { class: 'fh', text: 'Sin el dado; el malus por heridas y fatiga ya está restado. Pulsa un movimiento para leerlo y tirar.' + (S.owner === true ? ' Las reglas de combate de otros libros se encienden en «Opciones», «Nuevas reglas oficiales».' : '') }));
   return plegable(sec, x.id, 'movimientos', '#mc-h', true);   // (all of them at once, besides each group)
 }

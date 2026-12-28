@@ -9,10 +9,11 @@ import { ARTS_F, avisaEmbed, cancelaEmbed, fmt, h } from '../base.js';
 import { page } from '../views.js';
 import { ABIL_CATS, CAT_OF, catOficio, CHARS, S, tkey } from './state.js';
 import { allSeen, cell, dbWrite, falta, field, inp, localPut, openModal, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
-import { auraNow, auraTxt, canWrite, esMio, estadoFisico, newId, numv, realmMod, saveHurt, seccionPj, sgn } from './rules.js';
+import { auraNow, auraTxt, canWrite, esMio, newId, numv, realmMod, saveHurt, seccionPj, sgn } from './rules.js';
 import { resistencias } from './resistencia.js';
 import { domaDeCria } from './doma.js';
 import { magiaCriatura, rasgosEf } from './virtudesjuego.js';
+import { equipoFicha, partesFicha } from './criaturavd.js';
 import { autoGuardado } from './autoguardado.js';
 import { campoImg, conFoto, guardaImagen, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
 import { destello } from '../efectos.js';
@@ -94,8 +95,8 @@ function confianzaBloque(pj, id, c, can) {
 
 /* ---------------------------------------------------------------- the sheet */
 /* the sheet, laid out like a character's (characters.js, pjFicha): on the left the Characteristics, the state (Power, Magic
-   Resistance, Reserve, Size…), wounds and fatigue, personality and the Qualities, Virtues and Flaws; on the right combat, the
-   powers (each one summed up, with its whole text on demand), the abilities and the rest */
+   Resistance, Reserve, Size…), wounds and fatigue, personality and the Qualities, Virtues and Flaws; on the right the abilities
+   and the rest. Its powers have their tab, and its combat (attacks, Soak, Fatigue, notes) is in «Combate y equipo» (equipo.js) */
 const shH = (k, t) => h('h3', { class: 'sh-h', id: k, text: t });
 const ledger = (cls, rows) => h('ul', { class: 'sh-ledger ' + (cls || '') }, rows.map(r => h('li', { title: r.title || null }, [
   h('span', null, [r.l].concat(r.n ? [' ', h('small', { text: r.n })] : [])), ' ',
@@ -186,9 +187,9 @@ function pjCriatura(content, pj, id, ayuda) {
   const rasMag = rasgosEf(Object.assign({}, pj, { personalidad: [] }));   // the Traits a spell gives it
   if (rasMag.length) rail.appendChild(sec('sh-pers2', 's-pers', 'Rasgos por hechizos', [ledger('sh-pers2', rasMag.map(t => ({ l: t.n, v: sgn(t.v), neg: t.v < 0, title: t.de.join(', ') })))]));
   // Qualities, Virtues and Flaws: one line for each of its parts («Cualidades: …. Virtudes: ….»)
-  if (c.cualidades) {
-    const partes = String(c.cualidades).split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ][^:.]{1,40}: )/).map(x => /^([A-ZÁÉÍÓÚÑ][^:.]{1,40}): ([\s\S]*)$/.exec(x) || [null, '', x]);
-    rail.appendChild(sec('sh-cual', 's-vd', 'Cualidades, Virtudes y Defectos', partes.map(m => h('p', { class: 'cr-cual' }, [m[1] ? h('b', { text: m[1] + ': ' }) : null, m[2]].filter(Boolean)))));
+  if (partesFicha(c.cualidades, c.ataques).ficha.length) {
+    const partes = partesFicha(c.cualidades, c.ataques).ficha;
+    rail.appendChild(sec('sh-cual', 's-vd', 'Cualidades, Virtudes y Defectos', partes.map(([l, t]) => h('p', { class: 'cr-cual' }, [l ? h('b', { text: l + ': ' }) : null, t].filter(Boolean)))));
   }
   // abilities, by category like a character's
   if (c.habilidades.length) {
@@ -198,19 +199,7 @@ function pjCriatura(content, pj, id, ayuda) {
     main.appendChild(sec('sh-hab', 's-hab', 'Habilidades', [h('div', { class: 'abil' }, orden.map(g => h('section', null, [h('h4', { text: g })].concat(grupos[g].slice().sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'))
       .map(x => h('div', null, [h('span', null, [x.n, x.esp ? h('em', { text: ' (' + x.esp + ')' }) : null].filter(Boolean)), h('span', { class: 'ab-r' }, h('b', { text: String(numv(x.v)) }))]))))))]));
   }
-  // combat
-  // the wounds and fatigue take their malus off Initiative, Attack and Defence (not off Damage nor Soak)
-  const est = estadoFisico(pj), cb = [], mal = est.total || 0;
-  const fig = (a, k) => (est.muerto ? '—' : a[k] == null || a[k] === 'n/a' ? 'n/a' : /^[-+−]?\d+$/.test(String(a[k]).trim()) ? sgn(numv(String(a[k]).replace('−', '-')) + (k === 'dan' ? 0 : mal) + mg[k]) : String(a[k]));
-  if (c.ataques.length) cb.push(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, h('tr', null, ['Ataque', 'Ini', 'Atq', 'Def', 'Daño'].map(t => h('th', { scope: 'col', text: t })))),
-    h('tbody', null, c.ataques.map(a => h('tr', null, [h('td', { text: a.n }), ...['ini', 'ata', 'def', 'dan'].map(k => h('td', { class: 'num' + (mal && k !== 'dan' ? ' neg' : ''), text: fig(a, k) }))])))])));
-  if (est.muerto) cb.push(h('p', { class: 'sh-aside', text: 'Muerto: sus totales ya no cuentan.' }));
-  else if (mal && c.ataques.length) cb.push(h('p', { class: 'sh-aside', text: 'Iniciativa, Ataque y Defensa llevan ya el malus de ' + sgn(mal) + ' por heridas y fatiga.' }));
-  if (!est.muerto && ['ini', 'ata', 'def', 'dan', 'ag'].some(k => mg[k])) cb.push(h('p', { class: 'sh-aside', text: 'Con lo que suman los hechizos que tiene encima: ' + [['ini', 'Iniciativa'], ['ata', 'Ataque'], ['def', 'Defensa'], ['dan', 'Daño'], ['ag', 'Aguante']].filter(x => mg[x[0]]).map(x => x[1] + ' ' + sgn(mg[x[0]])).join(', ') + '.' }));
-  cb.push(ledger('sh-com', [{ l: 'Aguante', v: est.muerto ? '—' : sgn(numv(c.aguante) + mg.ag) }].concat(c.fatiga ? [{ l: 'Fatiga', s: c.fatiga }] : []).concat(c.carga ? [{ l: 'Carga', v: String(c.carga) }] : [])));
-  cb.push(h('p', { class: 'sh-aside', text: 'Heridas con Tamaño ' + sgn(tam) + ': ' + heridasTxt(tam) }));
-  main.appendChild(sec('sh-com', 's-com', 'Combate', cb));
-  const extra = [['Reputaciones', c.reputaciones], ['Equipo', c.equipo], ['Vis', c.vis], ['Apariencia', c.apariencia]].filter(x => String(x[1] || '').trim());
+  const extra = [['Reputaciones', c.reputaciones], ['Equipo', equipoFicha(c)], ['Vis', c.vis], ['Vínculo', c.vinculo], ['Apariencia', c.apariencia]].filter(x => String(x[1] || '').trim());
   if (extra.length) main.appendChild(sec('sh-desc', 's-desc', 'Descripción', extra.map(([t, v]) => h('p', null, [h('b', { text: t + ': ' }), v]))));
   content.appendChild(h('div', { class: 'sheet sheet-cr' }, h('div', { class: 'sheet-in' }, [rail, main])));
   if (!total && !c.ataques.length && !c.poderes.length) content.appendChild(h('p', { class: 'note', text: 'Ficha sin datos: pulsa «Editar criatura» para rellenarla.' }));
@@ -289,15 +278,18 @@ function viewCriatura(id, base, opts) {
   page.appendChild(h('h1', { class: 'doc-title', text: titulo }));
   if (!canWrite()) { page.appendChild(statusNote() || h('p', { class: 'note', text: 'No tienes permiso para guardar cambios.' })); return; }
   if (id && !esMio(id)) { page.append(h('p', { class: 'note', text: 'Solo cambias tus personajes: este es de otra persona.' }), h('p', null, h('a', { class: 'btn', href: '#pj--' + id, text: 'Volver a la ficha' }))); return; }
-  const src = base ? JSON.parse(JSON.stringify({ nombre: base.nombre, concepto: base.concepto || '', tam: base.tam, car: base.car, criatura: base.c })) : orig;
+  const src = base ? JSON.parse(JSON.stringify({ nombre: base.nombre, concepto: base.concepto || '', tam: base.tam, car: base.car, criatura: base.c, notas: (base.c && base.c.notas) || '' })) : orig;
   const c = datosDe(src || {}), car = Object.assign({}, (src && src.car) || {});
   if (opts.ser === 'animal' && !base) c.animal = true;
   if (opts.papel) c.papel = opts.papel;
   const reinos = opts.ser ? [opts.ser] : c.crea && c.crea.reino === 'animal' || (c.animal && !c.reino) ? ['animal'] : ['magica', 'feerica', 'infernal', 'divina'];
   const d = { nombre: src ? src.nombre : '', concepto: src ? src.concepto || '' : '', tam: src ? numv(src.tam) : 0, c: c, car: car };
+  if (base && src.notas) d.notas = src.notas;
   let auto = null;
   const num = (get, set, l) => inp(String(get() == null || get() === '' ? '' : get()), v => set(v === '' ? '' : Number(v)), { type: 'number', inputmode: 'numeric', 'aria-label': l });
   const cero = (o, k, l) => num(() => o[k], v => { o[k] = v === '' ? 0 : v; }, l);
+  // a figure that some books do not give as a number («n/a», «variable», «1-5»): a number is kept as one, the rest as it is written
+  const cifraLibre = (o, k, l) => inp(o[k] == null ? '' : String(o[k]), v => { const t = v.trim(); o[k] = t === '' ? 0 : /^[-+−–]?\d+$/.test(t) ? Number(t.replace(/[−–]/, '-')) : t; }, { type: 'text', autocomplete: 'off', placeholder: '0', 'aria-label': l });
   const txt = (o, k, ph, l) => inp(o[k] || '', v => { o[k] = v; }, { placeholder: ph, 'aria-label': l });
   const area = (k, ph) => h('textarea', { rows: 3, placeholder: ph, oninput: ev => { c[k] = ev.target.value; } }, c[k] || '');
   const rejilla = (...l) => h('div', { class: 'fgrid' }, l);
@@ -339,10 +331,10 @@ function viewCriatura(id, base, opts) {
     field('Forma', sel([['', '—']].concat(ARTS_F.map(x => [x, x])), c.forma || '', v => { c.forma = v; })), field('Bono de Penetración', cero(c, 'penBono'))));
   seccionF('car', 'Características', h('div', { class: 'fgrid chars-in' }, CHARS.map(k => field(k, cero(car, k)))), rejilla(field('Tamaño', cero(d, 'tam'))),
     h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!c.animal, onchange: ev => { c.animal = ev.target.checked; } }), ' Es un animal: Astucia en vez de Inteligencia, y puede salirse de −5 a +5']));
-  // repeating rows: cols, [key, label, 'n' (a number), 't' (a text) or 'a' (a long text), placeholder]
+  // repeating rows: cols, [key, label, 'n' (a number), 'x' (a number or a text), 't' (a text) or 'a' (a long text), placeholder]
   const filas = (cls, lista, vacio, cols) => {
     const cuerpo = h('div', { class: 'rowlist' });
-    const ctl = (x, [k, l, tipo, ph]) => (tipo === 'n' ? cero(x, k, l) : tipo === 'a' ? h('textarea', { rows: 2, placeholder: ph, 'aria-label': l, oninput: ev => { x[k] = ev.target.value; } }, x[k] || '') : txt(x, k, ph, l));
+    const ctl = (x, [k, l, tipo, ph]) => (tipo === 'n' ? cero(x, k, l) : tipo === 'x' ? cifraLibre(x, k, l) : tipo === 'a' ? h('textarea', { rows: 2, placeholder: ph, 'aria-label': l, oninput: ev => { x[k] = ev.target.value; } }, x[k] || '') : txt(x, k, ph, l));
     const dib = () => cuerpo.replaceChildren(...[lista.length ? h('div', { class: 'lrow head ' + cls, 'aria-hidden': 'true' }, cols.filter(q => q[2] !== 'a').map(q => h('span', { text: q[1] }))) : null,
       ...lista.map((x, i) => h('div', { class: 'lrow ' + cls }, cols.map(q => { const e = cell(q[1], ctl(x, q)); if (q[2] === 'a') e.classList.add('larga'); return e; })
         .concat([h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar', onclick: () => { lista.splice(i, 1); dib(); } }, '×')]))),
@@ -351,9 +343,9 @@ function viewCriatura(id, base, opts) {
     return cuerpo;
   };
   seccionF('combate', 'Combate', rejilla(field('Aguante', cero(c, 'aguante')), field('Carga', txt(c, 'carga', '0 (0)')), field('Niveles de Fatiga (o «n/a» si no se cansa)', txt(c, 'fatiga', 'OK, 0/0, −1/−1, −3, −5, Inconsciente'), null, 'w2')),
-    h('h4', { text: 'Ataques' }), filas('cr-ata', c.ataques, { n: '', ini: 0, ata: 0, def: 0, dan: 0 }, [['n', 'Ataque', 't', 'Mordisco'], ['ini', 'Iniciativa', 'n'], ['ata', 'Ataque', 'n'], ['def', 'Defensa', 'n'], ['dan', 'Daño', 'n']]));
+    h('h4', { text: 'Ataques' }), filas('cr-ata', c.ataques, { n: '', ini: 0, ata: 0, def: 0, dan: 0 }, [['n', 'Ataque', 't', 'Mordisco'], ['ini', 'Iniciativa', 'x'], ['ata', 'Ataque', 'x'], ['def', 'Defensa', 'x'], ['dan', 'Daño', 'x']]));
   seccionF('hab', 'Habilidades', filas('cr-hab', c.habilidades, { n: '', v: 0, esp: '' }, [['n', 'Habilidad', 't', 'Pelea'], ['v', 'Nivel', 'n'], ['esp', 'Especialidad', 't', 'especialidad']]));
-  seccionF('poderes', 'Poderes', filas('cr-pdr', c.poderes, { n: '', coste: 0, ini: 0, forma: '', desc: '' }, [['n', 'Poder', 't', 'Aullido terrorífico'], ['coste', 'Coste', 'n'], ['ini', 'Iniciativa', 'n'], ['forma', 'Forma', 't', 'Forma'], ['desc', 'Qué hace', 'a', 'Qué hace']]));
+  seccionF('poderes', 'Poderes', filas('cr-pdr', c.poderes, { n: '', coste: 0, ini: 0, forma: '', desc: '' }, [['n', 'Poder', 't', 'Aullido terrorífico'], ['coste', 'Coste', 'x'], ['ini', 'Iniciativa', 'x'], ['forma', 'Forma', 't', 'Forma'], ['desc', 'Qué hace', 'a', 'Qué hace']]));
   seccionF('vd', 'Virtudes y personalidad', field('Cualidades, Virtudes y Defectos', area('cualidades', 'Ninguna / Ferocidad, Vigoroso…')),
     rejilla(field('Confianza', txt(c, 'confianza', '1 (3)')), field('Ferocidad (solo animales: cuándo puede gastar Confianza)', txt(c, 'ferocidad', 'cuando está acorralado'), null, 'w2')),
     field('Rasgos de personalidad', area('rasgos', 'Líder +3, Leal +2')), field('Reputaciones', area('reputaciones', 'Ninguna')));
@@ -450,8 +442,10 @@ async function guardaCriatura(id, d, c, opts, callado) {
     cualidades: String(c.cualidades || '').trim(), rasgos: String(c.rasgos || '').trim(), reputaciones: String(c.reputaciones || '').trim(), equipo: String(c.equipo || '').trim(), vis: String(c.vis || '').trim(), apariencia: String(c.apariencia || '').trim(), penBono: numv(c.penBono) };
   if (c.crea) crit.crea = c.crea;
   if (c.papel) crit.papel = c.papel;
+  if (String(c.vinculo || '').trim()) crit.vinculo = c.vinculo;
   const doc = Object.assign({}, orig || (opts.pnj ? { activo: true, publicado: false, pnj: true } : { activo: true, publicado: S.owner === true }), { nombre: nombre, tipo: 'Criatura', concepto: String(d.concepto || '').trim(), car: d.car, tam: numv(d.tam), criatura: crit, poder: crit.reino && poder > 0 ? { reino: crit.reino, puntos: poder } : null, penBono: crit.penBono });
   if (!orig && opts.retrato) doc.retrato = opts.retrato;
+  if (!orig && d.notas) doc.notas = d.notas;   // (of the book's creature it starts from)
   const pid = id || newId(nombre);
   const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, !orig)), callado ? null : id ? 'Criatura guardada' : opts.pnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : 'Criatura creada');
   if (!ok) return null;

@@ -46,7 +46,7 @@ import { icoFatiga, icono, pintaMalus } from './saludicono.js';
 import { conDescripcion, descripcionDe, ocultaDescripcion } from './hechizotip.js';
 import { nivelHerida, openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, pjCriatura, pjCriaturaPoderes, poderDe, viewCriatura } from './criaturas.js';
-import { pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
+import { equipoFicha, pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
 import { dejaEfecto, efNota, openLanzar, pjEfectos } from './efectosmagicos.js';
 import { openNuevo } from './nuevo.js';
 import { viewCreacion } from './criaturaasist.js';
@@ -55,7 +55,7 @@ import { openXpEditor, viewSeasons } from './seasons.js';
 import { viewAnalisis } from './analisis.js';
 import { borrarPj, exportPj, importButton, replaceButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
-import { combate, viewEquipo } from './equipo.js';
+import { combate, conHabs, viewEquipo } from './equipo.js';
 import { botones as ritBotones } from './rituales.js';
 import { crepEstadoNota, crepPendNota } from './crepusculopend.js';
 import { conMarcas } from './revision.js';
@@ -489,9 +489,9 @@ function viewPj(id, tab) {
     // what they carry: weapons, shield, armour, clothing, backpack and purse (saga/equipo.js)
     // a creature: its own Abilities (by level, in its sheet) count for the weapons it carries; what its sheet says it carries, above
     if (pj.tipo === 'Criatura') {
-      const k = pj.criatura || {};
-      if (String(k.equipo || '').trim()) content.appendChild(h('p', { class: 'note', text: 'De su ficha: ' + String(k.equipo).trim() }));
-      viewEquipo(content, Object.assign({}, pj, { hab: (k.habilidades || []).filter(x => x && x.n).map(x => ({ n: x.n, esp: x.esp || '', base: abCost(numv(x.v)) })) }), id, { editVis: () => openVisPj(id), hurt: sheetHurt });
+      const lleva = equipoFicha(pj.criatura);
+      if (lleva) content.appendChild(h('p', { class: 'note', text: 'De su ficha: ' + lleva }));
+      viewEquipo(content, conHabs(pj), id, { editVis: () => openVisPj(id), hurt: sheetHurt });
     } else viewEquipo(content, pj, id, { editVis: () => openVisPj(id), hurt: sheetHurt, estado: (p, cc, i) => sheetState(p, cc, i) });
   } else {
     if (pj.notas) String(pj.notas).split(/\n+/).forEach(p => content.appendChild(h('p', { text: p })));

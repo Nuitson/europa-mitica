@@ -233,6 +233,7 @@ function valores(J, pj, id) {
   const eq = equipoDe(pj), cb = combate(pj, c, eq), Fc = cb.car;
   if (J.armas) filas(J.armas, cb.armas, (r, a) => {
     const w = a.w;
+    if (w.libro) { [w.t, '', '', '', a.ini, '', a.hab, '', a.ata, '', a.hab, '', a.def, '', '', a.dan, '', ''].forEach((v, i) => put(r[i], typeof v === 'number' ? num(v) : v == null ? '—' : v)); return; }   // (of a creature, only its totals)
     [w.n || w.t, Fc('Rapidez'), w.ini, cb.carga, a.ini, Fc('Destreza'), a.hab, w.ata, a.ata, Fc('Rapidez'), a.hab, w.def + a.escudo, a.def, Fc('Fuerza'), w.dan, a.dan, w.peso, w.alc]
       .forEach((v, i) => put(r[i], typeof v === 'number' ? num(v) : v));
   });

@@ -430,7 +430,9 @@ const HAB_ALIAS = { 'sabiduria-enigmatica': 'sab-enigmatica', 'sab-enigmatica': 
 const HAB_CANON = { 'conocimiento-del-poder-infernal': 'Con. infernal', 'conocimiento-infernal': 'Con. infernal', 'conocimiento-magico': 'Con. mágico', 'conocimiento-divino': 'Con. divino', 'conocimiento-del-dominio': 'Con. divino',
   'conocimiento-del-poder-divino': 'Con. divino', 'conocimiento-feerico': 'Con. feérico', 'conocimiento-del-poder-feerico': 'Con. feérico', 'derecho-civil-y-canonico': 'Ley civil y canónica', 'philosophiae': 'Filosofía',
   'conocimiento-de-la-iglesia': 'Iglesia', 'conocimiento-de-la-orden-de-hermes': 'Orden de Hermes', 'clarividencia': 'Segunda vista', 'sabiduria-enigmatica': 'Sab. Enigmática', 'parma-magica': 'Parma Mágica',
-  'conocimiento-de-la-casa-merinita': 'Merinita', 'conocimiento-de-organizacion-merinita': 'Merinita', 'con-merinita': 'Merinita' };
+  'conocimiento-de-la-casa-merinita': 'Merinita', 'conocimiento-de-organizacion-merinita': 'Merinita', 'con-merinita': 'Merinita',
+  // (the weapon Abilities, that the combat figures look up by name)
+  'arma-arrojadiza': 'Arrojadiza', 'armas-arrojadizas': 'Arrojadiza', 'thrown-weapon': 'Arrojadiza', 'arcos': 'Arco', 'bows': 'Arco', 'brawl': 'Pelea', 'single-weapon': 'Un arma', 'great-weapon': 'Arma grande' };
 // (the book's «Artes Liberales (corrupta)»: the Flaw «Habilidades corruptas» says it, the name stays the Ability's)
 const habCanon = n => { const t = String(n || '').replace(/\s*\((?:corrupta|corrupto)\)\s*$/i, '').trim(); return HAB_CANON[tkey(t)] || t; };
 // (a trade counts however it is written; with it twice on the sheet, the higher one, not the sum)

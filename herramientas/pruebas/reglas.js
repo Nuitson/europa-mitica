@@ -259,6 +259,21 @@ g('Bestiario: los magi, en «Magos»', () => {
   es(rel.virtudes.filter(v => v.casaGratis).map(v => v.n + ' ' + (v.obj || '')), ['Maña con Arte Perdo'], 'su Maña con Perdo es la gratuita de la Casa');
 });
 
+const CEQ = await import('../../js/app/saga/equipo.js'), CVD = await import('../../js/app/saga/criaturavd.js'), BF = await import('../../js/app/saga/bestiariofeerico.js');
+g('Criaturas: el combate, en «Combate y equipo»', () => {
+  const pj = x => Object.assign({ tipo: 'Criatura', car: { Fuerza: 5, Vitalidad: 1, Destreza: 2, Rapidez: 3 }, criatura: { aguante: 4, habilidades: [{ n: 'Pelea', v: 5 }, { n: 'Arma arrojadiza', v: 3 }],
+    ataques: [{ n: 'Esquivar', ini: 3, ata: 'n/a', def: 9, dan: 'n/a' }, { n: 'Mordisco', ini: 2, ata: 11, def: 9, dan: 0 }, { n: 'Arrojar rocas', ini: 1, ata: 6, def: '–1', dan: 8 }] } }, x);
+  const de = (x, i) => { const cb = CEQ.combate(pj(x)), m = i == null ? cb.mano : cb.armas[i]; return [m.w.t, m.ini, m.ata, m.def, m.dan, m.hab, cb.soak]; };
+  es(de(), ['Mordisco', 2, 11, 9, 0, 5, 4], 'sus cifras son totales: no se les suman las Características ni la Habilidad; en uso, el primero que golpea');
+  es([de({ formaArma: 0 }), de({ formaArma: 2 })], [['Esquivar', 3, null, 9, null, 5, 4], ['Arrojar rocas', 1, 6, -1, 8, 3, 4]], 'el que se elige; «n/a» no es una cifra');
+  es(de({ equipo: { armas: [{ t: 'Maza', hab: 'Pelea', ini: 1, ata: 3, def: 0, dan: 8 }], armadura: { t: 'x', prot: 2, peso: 0 } } }), ['Maza', 4, 10, 8, 13, 5, 6], 'el arma que lleva se calcula, y la armadura se suma a su Aguante');
+  const c = { cualidades: 'Virtudes y Defectos: Duro. Aguante: +4 (pelaje). Combate: Garras: Ini 0, Ataq +3. Orden: Ira. · Heridas: –1 (1–5), –3 (6–10), –5 (11–15), Incapacitado (16–20), Muerto (21+)', equipo: 'Un collar. Armas naturales: Garras.' };
+  es(CVD.partesFicha(c.cualidades).ficha.map(x => x[0]), ['Virtudes y Defectos', 'Orden'], 'la Ficha no enseña el combate');
+  es(CVD.notasCombate(c).map(x => x[0]), ['Aguante', 'Combate', 'Armas naturales'], 'lo enseña «Combate y equipo», sin las heridas de siempre');
+  es(CVD.equipoFicha(c), 'Un collar', 'las armas naturales no son equipo');
+  es(BF.FEERICO.filter(e => (e.c.ataques || []).some(a => /^(\(|\+|tamaño|2 [^x])/i.test(a.n))).map(e => e.id), [], 'los nombres de los ataques, bien cortados');
+});
+
 let bien = 0, mal = 0;
 const res = document.getElementById('res');
 for (const [n, fn] of casos) {
