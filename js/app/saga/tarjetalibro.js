@@ -305,14 +305,14 @@ function cuadricula(items, dibuja, o) {
 }
 
 /* ---------- the selector: instead of a drop-down, the card of what is chosen and a window with all of them as cards.
-   items: the books or texts ({ _id | doc … }); valor: the id chosen; onChange(id); o: { texto: true for lab texts, id: item → id, vacio, titulo, rotulo } */
+   items: the books or texts ({ _id | doc … }); valor: the id chosen; onChange(id); o: { texto: true for lab texts, id: item → id, marca: item → what its card says, vacio, titulo, rotulo } */
 function selector(items, valor, onChange, o) {
   o = o || {};
   const idDe = o.id || (x => x._id);
   // o.pj: the character that will study it; what he wants to study goes first, and says so
   const suyo = x => !!o.pj && quiere(o.pj, o.texto ? 'tx' : 'li', x._id);
   if (o.pj) items = items.filter(suyo).concat(items.filter(x => !suyo(x)));
-  const dibuja = (x, op) => (o.texto ? textoTarjeta : libroTarjeta)(x, suyo(x) ? Object.assign({ marca: 'Quiero estudiarlo' }, op) : op);
+  const dibuja = (x, op) => { const m = (o.marca && o.marca(x)) || (suyo(x) ? 'Quiero estudiarlo' : ''); return (o.texto ? textoTarjeta : libroTarjeta)(x, m ? Object.assign({ marca: m }, op) : op); };
   const root = h('div', { class: 'bk-sel' });
   const slot = h('div', { class: 'bk-sel-slot' });
   const btn = h('button', { type: 'button', class: 'btn ghost', 'aria-haspopup': 'dialog' });

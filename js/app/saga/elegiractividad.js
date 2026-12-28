@@ -153,7 +153,7 @@ function seguirCon(x, anio, est) {
     const o = u.obj;
     if (o && !o.fin && o.proyecto && (!o.enc || o.enc === 'imbuido')) {
       const w = { proyecto: o.proyecto };
-      ['n', 'mat', 'tam', 'cap', 'tal', 'fym', 'sim', 'otros', 'clase', 'base', 'cob', 'st', 'tec', 'forma', 'nivel', 'efecto'].forEach(k => { if (o[k] != null) w[k] = clone(o[k]); });
+      ['n', 'mat', 'tam', 'cap', 'tal', 'fym', 'sim', 'otros', 'clase', 'base', 'cob', 'st', 'tec', 'forma', 'nivel', 'efecto', 'texto'].forEach(k => { if (o[k] != null) w[k] = clone(o[k]); });
       p = { obj: w, reparto: expo }; que = '«' + o.n + '»' + (o.prep ? ': ya preparado, falta su efecto' : ': lleva ' + o.acumulado + ' de ' + o.nivel + ' puntos');
     }
   } else if (u.mon ? u.mon.fase === 1 : t === 'Laboratorio: mejorar el laboratorio' || t === 'Laboratorio: extraer vis' || t === 'Laboratorio') p = { reparto: expo, actividad: t === 'Laboratorio' ? u.actividad : '' };
@@ -198,7 +198,7 @@ function resumenTxt(base, filas, o) {
   if (a.reg) out.push(a.reg.res);
   if (a.esc) out.push(a.esc.fin ? 'termina «' + a.esc.n + '»' : '«' + a.esc.n + '»: ' + a.esc.acumulado + ' de ' + a.esc.total + ' puntos');
   if (a.cop) { const x = copiaTxt(a); out.push(x.charAt(0).toLowerCase() + x.slice(1)); }
-  if (a.obj) { out.push(a.obj.fin ? 'termina «' + a.obj.n + '»' : a.obj.prep ? 'prepara «' + a.obj.n + '»' : '«' + a.obj.n + '»: ' + a.obj.acumulado + ' de ' + a.obj.nivel + ' puntos'); }
+  if (a.obj) { out.push(a.obj.fin ? 'termina «' + a.obj.n + '»' + (a.obj.texto ? ' con un texto' : '') : a.obj.prep ? 'prepara «' + a.obj.n + '»' : '«' + a.obj.n + '»: ' + a.obj.acumulado + ' de ' + a.obj.nivel + ' puntos'); }
   const gasto = Object.assign({}, a.obj && a.obj.gasto, a.reg && a.reg.gasto);
   if (a.ca && a.ca.vis) gasto.Vim = 1;
   if (o.vis) gasto[o.vis.arte] = o.vis.peones;

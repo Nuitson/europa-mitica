@@ -327,8 +327,8 @@ function lectoresDe(libro, anio, est, pjId) {
   return !libro ? [] : Object.values(S.av || {}).filter(e => e && e.pj !== pjId && Number(e.anio) === Number(anio) && Number(e.est) === Number(est) && librosUsados(e).includes(libro) && S.pj[e.pj])
     .map(e => S.pj[e.pj].nombre || 'otro personaje');
 }
-/* the same for a lab text, which is taken by whoever learns from it, deciphers it or translates it. textosEst: the ids a season's work uses */
-const textosEst = e => { const l = e && e.lab; return l && /^(aprender|descifrar|traducir)$/.test(l.tipo || '') ? (Array.isArray(l.textos) ? l.textos.map(x => (x && x.id) || x) : l.texto ? [l.texto] : []) : []; };
+/* the same for a lab text, which is taken by whoever learns from it, deciphers it, translates it or enchants an item with it (not while he only prepares the item). textosEst: the ids a season's work uses */
+const textosEst = e => { const l = e && e.lab, o = e && e.obj; return o && o.texto && !o.prep ? [o.texto] : l && /^(aprender|descifrar|traducir)$/.test(l.tipo || '') ? (Array.isArray(l.textos) ? l.textos.map(x => (x && x.id) || x) : l.texto ? [l.texto] : []) : []; };
 function lectoresTexto(id, anio, est, pjId) {
   return !id ? [] : Object.values(S.av || {}).filter(e => e && e.pj !== pjId && Number(e.anio) === Number(anio) && Number(e.est) === Number(est) && S.pj[e.pj] && textosEst(e).includes(id))
     .map(e => S.pj[e.pj].nombre || 'otro personaje');

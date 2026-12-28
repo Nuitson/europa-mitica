@@ -14,7 +14,8 @@
      conexión entra en la armería (armeria/ca-{id}): al guardar si la estación ya ha pasado, si no al pasar de estación
      (estacion.js).
    - Crear un objeto mágico (avance/{id}.obj: {n, clase, efecto, tec, forma, nivel…, fin}): terminado, entra igual en la armería
-     (armeria/obj-{id}), en la pestaña de su clase (arma, escudo, armadura u otro objeto mágicos).
+     (armeria/obj-{id}), en la pestaña de su clase (arma, escudo, armadura u otro objeto mágicos). Con un texto de la biblioteca
+     (obj.texto: el id de textos/{id}, clase 'enc'; textoN, su nombre) el efecto se hace en una estación si el Total llega al nivel.
    - Domar una criatura (avance/{id}.dom): doma.js. Entrenar en grupo (avance/{id}.grupo): grupo.js.
    Antes de que entren se pregunta si son de uso común o el mago los guarda en secreto (uso: 'comun' | 'secreto', en obj o ca y en
    lo de la armería): lo secreto solo lo reciben su jugador y los másteres (api/lib.php, armeriaOculta y estacionesReservadas). */
@@ -25,7 +26,7 @@ import { vdEntry } from '../creation/rules.js';
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { conFuera, otraXp, S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
-import { visPropia, visSuma, esMagico, abCost, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, multPx, numv, pjCar, skey, sname, traitLevel } from './rules.js';
+import { visPropia, visSuma, esMagico, abCost, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, lectoresTexto, multPx, numv, pjCar, skey, sname, traitLevel } from './rules.js';
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
 import { llegaSobre, malusSobre } from './sobrenatural.js';
 import * as P from './pasoregla.js';
@@ -39,6 +40,9 @@ import { MATERIALES, TAMANOS } from '../formamaterial.js';
 import { fymDe, fymSuma, selectorFym } from '../fymselector.js';
 import { domaPanel, TIPO_DOMA } from './doma.js';
 import { grupoPanel, TIPO_GRUPO } from './grupo.js';
+import { cifrasDe, conTextoEnc, encDeTipo, encSirve, esEnc, esTalisman, suTexto, txProblems } from './library.js';
+import { selectorTextos } from './tarjetalibro.js';
+import { tarjetasSel } from './tarjetasel.js';
 import { copiaFuera, copiaPanel, copiasDe, copiasOps, TIPO_COPIA } from './copialibro.js';
 
 const TIPO_CA = 'Laboratorio: fijar una Conexión Arcana';
@@ -49,6 +53,7 @@ const ENCS = [['menor', 'Encantamiento menor', 'Un solo efecto, sin prepararlo, 
 const OBJ_TXT = { menor: 'Un objeto con un encantamiento menor no se prepara: lleva un solo efecto y se hace en una estación, con un Total de Laboratorio de al menos el doble del nivel del efecto. El vis del efecto no puede pasar del que cabe en el objeto por su material y su tamaño, y después no admite más poderes.',
   cargas: 'Los objetos con cargas no cuestan vis y se hacen siempre en una estación. Por cada 5 puntos (o fracción) en que el Total de Laboratorio supera el nivel del efecto se obtiene una carga; si lo iguala, una; si no llega, no se puede. No se eligen usos al día: se gastan como se quiera hasta que se acaban. Las cargas se pueden repartir entre objetos idénticos, de cualquier material y tamaño (que siguen dando sus bonos).',
   imbuido: 'Un objeto imbuido se prepara en una estación con tantos peones de vis Vim como los puntos de su material por el multiplicador de su tamaño, sin pasar de Teoría Mágica × 2. Luego, cada estación acumula los puntos en que el Total de Laboratorio supera el nivel del efecto, y lo imbuye cuando llegan al nivel. Los peones de sus efectos no pueden pasar de los que se usaron al prepararlo.',
+  texto: 'Con un Texto de Laboratorio el efecto se reproduce en una única estación si el Total de Laboratorio llega a su nivel. El objeto tiene la misma forma y el mismo material que el del texto, y sus características no se cambian. El de un encantamiento menor no sirve para un objeto imbuido, ni al revés. Con cargas, salen tantas como un quinto del Total, hacia arriba. No se usan textos ajenos de talismanes (ArM5, pág. 161).',
   vis: 'El efecto cuesta un peón de vis de su Técnica o de su Forma por cada 10 niveles o fracción, y se gasta en la primera estación.' };
 const CA_TXT = 'Un magus que posea una Conexión Arcana activa puede hacerla permanente empleando una estación de trabajo en el laboratorio y gastando un peón de vis Vim. La conexión debe estar activa al principio de la estación, sin que sea necesario que permanezca activa durante todo ese tiempo.';
 const SPELL_KEYS = ['n', 'tec', 'forma', 'nivel', 'alc', 'dur', 'obj', 'cat', 'ritual', 'base', 'comp', 'desc', 'etq'];
@@ -445,9 +450,26 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
   const cabeDe = w => (String(w.cap == null ? '' : w.cap).trim() !== '' ? Math.max(0, numv(w.cap)) : w.tal ? artesMax() : MATERIALES[numv(w.mat)][1] * TAMANOS[numv(w.tam)][1]);
   const nivelObj = x => Math.max(0, Math.round(numv(x.nivel)));
   const simObj = (w, x) => (pj.hechizos || []).find(s => s && s.n === w.sim && artOf(s.tec) === artOf(x.tec) && artOf(s.forma) === artOf(x.forma));
+  /* with a lab text of the library (ArM5 p. 161; library.js, encSirve and conTextoEnc). textosObj: those that serve him for this item, the ones nobody else uses
+     this season; the one already chosen stays, with its warning. One deleted since is made again from what the entry kept */
+  const lectoresObj = t => lectoresTexto(t._id, a(), e(), pjId);
+  function textosObj(w, cur) {
+    const L = Object.keys(S.tx || {}).filter(id => esEnc(S.tx[id])).map(id => Object.assign({}, S.tx[id], { _id: id })), o = ((origId && S.av[origId]) || {}).obj;
+    if (o && o.texto && !L.some(t => t._id === o.texto)) L.push({ _id: o.texto, clase: 'enc', n: o.textoN || o.n, tec: o.tec, forma: o.forma, nivel: o.nivel, autor: o.tal ? pj.nombre : '', tipo: o.tal ? 'Talismán' : { cargas: 'Objeto con Cargas', imbuido: 'Encantamiento Mayor' }[o.enc] || 'Encantamiento Menor' });
+    return L.filter(t => encSirve(pj, t) && (!cur || encDeTipo(t.tipo) === 'imbuido') && (t._id === w.texto || !lectoresObj(t).length)).sort((x, y) => String(x.n).localeCompare(String(y.n), 'es'));
+  }
+  const textoObj = (w, cur) => (w.modo === 'texto' && w.texto && !(cur && cur.empezado) ? textosObj(w, cur).find(t => t._id === w.texto) || null : null);
+  const optsTexto = t => ({ pjId: pjId, ajeno: !suTexto(pj, t), act: ['Objetos', 'Textos'] });
+  function ponTexto(w, t) {
+    const antes = w.texto && S.tx[w.texto];
+    if (!String(w.n || '').trim() || (antes && w.n === antes.n)) w.n = t.n || '';
+    Object.assign(w, { texto: t._id, tec: artOf(t.tec), forma: artOf(t.forma), nivel: numv(t.nivel), enc: encDeTipo(t.tipo), efecto: [t.n, t.alc, t.dur, t.obj, t.extra, String(t.usos || '').trim() ? 'usos al día: ' + t.usos : ''].map(v => String(v || '').trim()).filter(Boolean).join(', '), sim: '', visArte: '' });
+    if (esTalisman(t)) w.tal = true;
+  }
   function calcObj() {
-    const w = d.obj, cur = w.proyecto ? objProyectos().get(w.proyecto) : null, x = cur && cur.empezado ? cur : w, nivel = nivelObj(x), enc = encDe(w, cur), MT = mtObj(), cap = cabeDe(w), av = [];
+    const w = d.obj, cur = w.proyecto ? objProyectos().get(w.proyecto) : null, conTx = w.modo === 'texto' && !(cur && cur.empezado), tx = textoObj(w, cur), x = cur && cur.empezado ? cur : w, nivel = nivelObj(x), enc = encDe(w, cur), MT = mtObj(), cap = cabeDe(w), av = [];
     const base0 = { cur, x, nivel, enc, MT, cap, av, pts: 0, acc: cur ? cur.acc : 0, vis: 0, gasto: null, cargas: 0, LT: 0, partes: [] };
+    if (conTx && !tx && !(cur && !cur.prep)) return null;
     // the season that opens it: its Vim, and nothing else
     if (enc === 'imbuido' && !w.abierto && !(cur && cur.prep)) {
       if (cap > 2 * MT && !w.tal) av.push('Prepararlo cuesta ' + cap + ' peones de Vim y en una estación solo puede usar ' + 2 * MT + ' (Teoría Mágica × 2): no puede prepararlo.');
@@ -456,10 +478,19 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     }
     if (!artOf(x.tec) || !artOf(x.forma) || !nivel) return null;
     const meses = Math.max(0, Math.min(3, Number(hooks.meses()) || 0)), mengua = n => (meses ? Math.floor(n * (3 - meses) / 3) : n);
-    const L = labTotal(pj, base, x.tec, x.forma, { pjId: pjId, inventar: true, act: ['Objetos'], cont: ininterrumpida(pjId, a(), e(), w.proyecto) }), partes = L.parts.slice();
+    const L = labTotal(pj, base, x.tec, x.forma, tx ? optsTexto(tx) : { pjId: pjId, inventar: true, act: ['Objetos'], cont: ininterrumpida(pjId, a(), e(), w.proyecto) }), partes = L.parts.slice();
     const f = fymSuma(w.fym, MT), s = simObj(w, x), mas = (t, v) => { if (v) partes.push([t, v]); return v; };
     const LT = L.total + mas('forma y material', f.vale) + mas('hechizo similar', s ? Math.ceil(numv(s.nivel) / 5) : 0) + mas('su talismán', enc === 'imbuido' && w.tal ? 5 : 0) + mas('otros bonos', Math.round(numv(w.otros)));
     const out = Object.assign(base0, { LT, partes, vis: enc === 'cargas' ? 0 : Math.ceil(nivel / 10) });
+    // with a text: the whole effect this season if the Total (what the months left give of it) reaches the level
+    const cT = tx ? conTextoEnc(enc, mengua(LT), nivel) : null;
+    if (tx) {
+      out.tx = tx; out.LTm = mengua(LT);
+      txProblems(pj, tx, base, cifrasDe(pjId, origId, skey(a(), e())), habLevel).filter(() => !suTexto(pj, tx)).forEach(t => av.push('El texto ' + t + '.'));
+      { const L2 = lectoresObj(tx); if (L2.length) av.push('El texto lo usa ' + L2.join(', ') + ' esta estación, y un texto solo lo usa un personaje por estación.'); }
+      if (!cT.llega) av.push('El Total de Laboratorio (' + out.LTm + (meses ? ', con los meses perdidos' : '') + ') tiene que llegar al nivel del texto (' + nivel + ').');
+    }
+    if (tx && enc === 'cargas') { Object.assign(out, { cargas: cT.cargas, pts: nivel, acc: nivel, fin: cT.llega }); return out; }
     if (enc === 'cargas') {
       if (LT < nivel) av.push('El Total de Laboratorio (' + LT + ') tiene que llegar al nivel del efecto (' + nivel + ').');
       out.cargas = LT < nivel ? 0 : Math.max(1, Math.ceil(mengua(LT - nivel) / 5)); out.pts = nivel; out.acc = nivel; out.fin = LT >= nivel;
@@ -468,8 +499,8 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     if (out.vis > 2 * MT) av.push('El efecto pide ' + out.vis + ' peones de vis y en una estación solo puede usar ' + 2 * MT + ' (Teoría Mágica × 2).');
     // (an entry of before says nothing of what the item is made of)
     if ((!cur || cur.cap != null || cur.mat != null) && out.vis > cap) av.push('El efecto pide ' + out.vis + (out.vis === 1 ? ' peón' : ' peones') + ' de vis y en el objeto ' + (cap === 1 ? 'solo cabe 1.' : 'solo caben ' + cap + '.'));
-    const pts = mengua(Math.max(0, LT - nivel));
-    if (enc === 'menor') {
+    const pts = tx ? (cT.llega ? nivel : 0) : mengua(Math.max(0, LT - nivel));
+    if (tx) { /* (its own warnings, above) */ } else if (enc === 'menor') {
       if (LT < 2 * nivel) av.push('Un encantamiento menor se hace en una estación: el Total de Laboratorio (' + LT + ') tiene que llegar al doble del nivel (' + 2 * nivel + '). Con este Total, el efecto más alto es de nivel ' + Math.max(0, Math.floor(LT / 2)) + '.');
       else if (pts < nivel) av.push('Con los meses de la aventura no le da tiempo: hace ' + pts + ' puntos de los ' + nivel + ', y un encantamiento menor no se puede seguir en otra estación.');
     } else if (LT <= nivel) av.push('El Total de Laboratorio (' + LT + ') tiene que superar el nivel del efecto (' + nivel + ').');
@@ -483,7 +514,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
   function ponDiseno(w, x) {
     const e = x.efecto || {}, i = MATERIALES.findIndex(m => m[0] === x.material), j = TAMANOS.findIndex(t => t[0] === x.tamano);
     Object.assign(w, { proyecto: '', n: x.n || '', efecto: [e.n, (x.desc || '').split('\n')[0]].filter(Boolean).join(': '), tec: e.tec || '', forma: e.forma || '', nivel: numv(e.nivel) || '', enc: x.tipo || 'menor', mat: Math.max(0, i), tam: Math.max(0, j),
-      cap: x.tipo !== 'cargas' && i >= 0 && numv(x.capacidad) !== MATERIALES[i][1] * TAMANOS[Math.max(0, j)][1] ? numv(x.capacidad) : '', tal: !!x.talisman, fym: fymDe(x.fym), clase: '', tipo: '', base: '', cob: '', st: null, abierto: false });
+      cap: x.tipo !== 'cargas' && i >= 0 && numv(x.capacidad) !== MATERIALES[i][1] * TAMANOS[Math.max(0, j)][1] ? numv(x.capacidad) : '', tal: !!x.talisman, fym: fymDe(x.fym), clase: '', tipo: '', base: '', cob: '', st: null, abierto: false, texto: '', modo: '' });
   }
   function drawObjeto() {
     const viejo = d.obj && !d.obj.enc && d.obj.proyecto, w = d.obj = Object.assign({ proyecto: '', n: '', efecto: '', tec: '', forma: '', nivel: '', mat: 1, tam: 1, fym: [], sim: '', otros: '', abierto: !!viejo }, viejo ? { enc: 'imbuido', gastar: false } : { enc: 'menor' }, d.obj || {});
@@ -493,23 +524,36 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     const P2 = objProyectos(), abiertos = [...P2.values()].filter(p => !p.fin), cur = w.proyecto ? P2.get(w.proyecto) : null;
     if (!esMago(pj)) box.appendChild(h('p', { class: 'note', text: 'Encantar objetos es trabajo de laboratorio de un magus.' }));
     const llevaTxt = p => 'Continuar «' + p.n + '» · ' + (p.empezado ? 'lleva ' + p.acc + ' de ' + nivelObj(p) : 'ya preparado, falta su efecto');
-    const D = cur ? [] : disenos();
+    // with a text or without it: chosen until the effect is under way
+    const eligeTx = !(cur && cur.empezado), LT2 = eligeTx ? textosObj(w, cur) : [];
+    if (w.modo == null) w.modo = w.texto ? 'texto' : '';
+    if (!eligeTx || (w.texto && !LT2.some(t => t._id === w.texto))) { w.texto = ''; w.modo = ''; }
+    const conTx = w.modo === 'texto', tx = conTx ? textoObj(w, cur) : null;
+    const D = cur || conTx ? [] : disenos();
     if (abiertos.length || cur) box.appendChild(field('Objeto', sel([['', 'Un objeto nuevo']].concat(abiertos.concat(cur && cur.fin ? [cur] : []).map(p => [p.proyecto, llevaTxt(p)])), w.proyecto, v => {
       const p = v ? P2.get(v) : null;
       w.proyecto = v;
       ['mat', 'tam', 'cap', 'tal', 'fym', 'sim', 'otros', 'clase', 'base', 'cob', 'st', 'tec', 'forma', 'nivel', 'efecto'].forEach(k => { if (p && p[k] != null) w[k] = clone(p[k]); });
+      w.texto = (p && p.texto) || ''; w.modo = w.texto ? 'texto' : '';
       w.tipo = ''; draw(tipo);
     })));
+    if (eligeTx) {
+      box.appendChild(tarjetasSel('¿Cómo lo hace?', [{ v: '', n: 'Sin texto', ic: 'varita', da: 'Crea el efecto por su cuenta' }, { v: 'texto', n: 'Con un texto', ic: 'pergamino', da: LT2.length ? 'En una estación, si su Total llega al nivel' : 'La biblioteca no tiene ninguno que le sirva' }],
+        w.modo, v => { w.modo = v; if (!v) w.texto = ''; draw(tipo); }));
+      if (conTx) box.appendChild(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Texto de encantamiento' }), selectorTextos(LT2, w.texto, v => { const t = LT2.find(y => y._id === v); if (t) ponTexto(w, t); else w.texto = ''; draw(tipo); },
+        { pj: pjId, rotulo: 'Elegir un texto', titulo: 'Elige el texto de encantamiento', vacio: 'Ninguno elegido.', sin: 'La biblioteca no tiene textos de encantamientos que le sirvan.', marca: t => { const n = labTotal(pj, base, t.tec, t.forma, optsTexto(t)).total; return n < numv(t.nivel) ? 'Total ' + n + ': no llega' : ''; } })]));
+      if (conTx && !tx) { box.appendChild(h('details', {}, [h('summary', { text: 'Encantar con un texto' }), fh(OBJ_TXT.texto)])); return; }
+    }
     if (D.length) box.appendChild(field('Desde un diseño', sel([['', '—']].concat(D.map((o, i) => [String(i), o.nombre || o.objeto.n])), '', v => { if (v !== '') { ponDiseno(w, D[Number(v)].objeto); draw(tipo); } }), 'Los que guardó en sus proyectos el generador de objetos.'));
     const enc = encDe(w, cur), prep = enc === 'imbuido' && !w.abierto && !(cur && cur.prep), sigue = !!(cur && cur.empezado);
     const res = h('div', { 'aria-live': 'polite' });
     let nI = null;
     if (!cur) {
       nI = inp(w.n, v => { w.n = v; if (!w.clase) ponClase(claseDeNombre(v)); fymS.draw(); }, { placeholder: 'Un anillo de plata, un bastón…' });
-      box.appendChild(h('div', { class: 'fld-row' }, [field('Objeto', nI, null, 'w2'), field('Clase de encantamiento', sel(ENCS.map(x => x.slice(0, 2)), enc, v => { w.enc = v; draw(tipo); }), ENCS.find(x => x[0] === enc)[2], 'w2')]));
+      box.appendChild(h('div', { class: 'fld-row' }, [field('Objeto', nI, null, 'w2'), field('Clase de encantamiento', sel(ENCS.map(x => x.slice(0, 2)), enc, v => { w.enc = v; draw(tipo); }, tx ? { disabled: true } : {}), tx ? 'La del texto' : ENCS.find(x => x[0] === enc)[2], 'w2')]));
       if (enc === 'imbuido') box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.abierto ? true : null, onchange: ev => { w.abierto = ev.target.checked; draw(tipo); } }), h('span', { text: 'Ya está preparado: esta estación le imbuye el efecto' })]));
     }
-    if (!sigue && !prep) {
+    if (!sigue && !prep && !tx) {
       box.appendChild(field('Efecto', inp(w.efecto, v => { w.efecto = v; }, { placeholder: 'Lanza de llamas, una vez al día…' })));
       box.appendChild(h('div', { class: 'fld-row tri' }, [field('Técnica', sel([['', '—']].concat(ARTS_T), w.tec, v => { w.tec = v; draw(tipo); })),
         field('Forma', sel([['', '—']].concat(ARTS_F), w.forma, v => { w.forma = v; draw(tipo); })),
@@ -556,8 +600,8 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     function upd() {
       const r = calcObj(), x = sigue ? cur : w, k = !prep && artOf(x.tec) && artOf(x.forma) ? clave(artOf(x.tec), artOf(x.forma)) : '';
       const vk = JSON.stringify(r && r.gasto); if (vk !== visAntes) { visAntes = vk; drawVis(r); }
-      const mx = prep ? '' : matrizLab(pj, base, pjId, { opts: { inventar: true, act: ['Objetos'] }, usado: r ? new Map([[k, r.nivel]]) : new Map(), marca: k ? new Set([k]) : new Set(),
-        titulo: 'Matriz de laboratorio de ' + pj.nombre + (sigue ? '' : ' (pulsa una casilla para elegir Técnica y Forma)'), pick: sigue ? null : (t, f) => { w.tec = t; w.forma = f; draw(tipo); } });
+      const mx = prep ? '' : matrizLab(pj, base, pjId, { opts: tx ? optsTexto(tx) : { inventar: true, act: ['Objetos'] }, usado: r ? new Map([[k, r.nivel]]) : new Map(), marca: k ? new Set([k]) : new Set(),
+        titulo: 'Matriz de laboratorio de ' + pj.nombre + (sigue || tx ? '' : ' (pulsa una casilla para elegir Técnica y Forma)'), pick: sigue || tx ? null : (t, f) => { w.tec = t; w.forma = f; draw(tipo); } });
       if (!r) { res.replaceChildren(fh('Elige la Técnica, la Forma y el nivel del efecto.'), mx); return; }
       const cuando = skey(a(), e()) < skey(...curSeason()) ? 'al guardar' : 'cuando pase', peones = r.vis + (r.vis === 1 ? ' peón' : ' peones');
       // how much vis it takes, against what fits in the item and what may be used in a season
@@ -572,8 +616,9 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       const fLT = ['Total de Laboratorio de ' + tefo(r.x), r.LT, r.partes.map(([t, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + t + ' ' + Math.abs(v)).join('')];
       const visT = sigue ? ' El vis se gastó en la primera estación.' : ' Vis: ' + peones + ' de ' + r.x.tec + ' o ' + r.x.forma + '.';
       const entra = d.serv ? 'el objeto es para' + deServ().slice(3) + '.' : 'el objeto entra en la armería. Al guardar se pregunta si es de uso común o secreto.';
-      if (enc === 'cargas') { res.replaceChildren(tarjetaCuenta({ titulo: 'Cargas del objeto', dato: 'Una por cada 5 puntos o fracción. Sin vis', mal: r.LT < r.nivel, filas: [fLT, ['Nivel del efecto', conSigno(-r.nivel)], ['Lo que lo supera', r.LT - r.nivel, meses3() ? 'Con los meses perdidos cuenta menos' : '']], total: ['Cargas', r.cargas] }), mx, warn(r.av) || h('div', null, [okLine(r.cargas + (r.cargas === 1 ? ' carga' : ' cargas') + ', esta estación: ' + cuando + ', ' + entra), piezas(r)])); return; }
-      const cEf = enc === 'menor' ? tarjetaPuntos({ titulo: 'Encantamiento menor', directo: true, gana: r.LT, total: 2 * r.nivel, uni: ['', ''], mal: r.av.length > 0, filas: [fLT], meta: 'Tiene que llegar al doble del nivel (' + r.nivel + ')', res: r.LT < 2 * r.nivel ? '⚠ Le faltan ' + (2 * r.nivel - r.LT) + ' al Total: el efecto más alto que puede hacer es de nivel ' + Math.max(0, Math.floor(r.LT / 2)) + '.' : r.av.length ? null : '✓ Llega: se hace en una estación.' })
+      if (enc === 'cargas') { res.replaceChildren(tarjetaCuenta({ titulo: 'Cargas del objeto', dato: tx ? 'Con el texto, una por cada 5 puntos del Total o fracción. Sin vis' : 'Una por cada 5 puntos o fracción. Sin vis', mal: tx ? !r.fin : r.LT < r.nivel, filas: tx ? [fLT].concat(r.LTm !== r.LT ? [['Con los meses perdidos', r.LTm]] : []) : [fLT, ['Nivel del efecto', conSigno(-r.nivel)], ['Lo que lo supera', r.LT - r.nivel, meses3() ? 'Con los meses perdidos cuenta menos' : '']], total: ['Cargas', r.cargas] }), mx, warn(r.av) || h('div', null, [okLine(r.cargas + (r.cargas === 1 ? ' carga' : ' cargas') + ', esta estación: ' + cuando + ', ' + entra), piezas(r)])); return; }
+      const cEf = tx ? tarjetaPuntos({ titulo: 'Con el texto de laboratorio', directo: true, gana: r.LTm, total: r.nivel, uni: ['', ''], mal: r.av.length > 0, filas: [fLT].concat(r.LTm !== r.LT ? [['Con los meses perdidos', r.LTm]] : []), meta: 'Tiene que llegar al nivel del texto', res: !r.fin ? '⚠ Le faltan ' + (r.nivel - r.LTm) + ' al Total.' : r.av.length ? null : '✓ Llega: se hace en una estación.' })
+        : enc === 'menor' ? tarjetaPuntos({ titulo: 'Encantamiento menor', directo: true, gana: r.LT, total: 2 * r.nivel, uni: ['', ''], mal: r.av.length > 0, filas: [fLT], meta: 'Tiene que llegar al doble del nivel (' + r.nivel + ')', res: r.LT < 2 * r.nivel ? '⚠ Le faltan ' + (2 * r.nivel - r.LT) + ' al Total: el efecto más alto que puede hacer es de nivel ' + Math.max(0, Math.floor(r.LT / 2)) + '.' : r.av.length ? null : '✓ Llega: se hace en una estación.' })
         : tarjetaPuntos({ titulo: 'Avance del encantamiento', antes: r.cur && r.cur.empezado ? r.cur.acc : 0, gana: r.pts, total: r.nivel, mal: !r.pts, meta: 'Puntos que hacen falta: el nivel del efecto', filas: [fLT, ['Nivel del efecto', conSigno(-r.nivel)]].concat(r.pts !== Math.max(0, r.LT - r.nivel) ? [['Meses perdidos', conSigno(r.pts - Math.max(0, r.LT - r.nivel))]] : []) });
       const mal = warn(r.av);
       res.replaceChildren(...[par([cEf, cVis]), fh(visT.trim()), mx, mal || (r.fin ? okLine('Lo termina esta estación: ' + cuando + ', ' + entra) : null)].filter(Boolean));
@@ -584,7 +629,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       w.piezas = n;
       return r.cargas > 1 ? field('Repartidas entre', sel(Array.from({ length: r.cargas }, (z, i) => [i + 1, i ? (i + 1) + ' objetos idénticos' : 'Un solo objeto']), n, v => { w.piezas = Number(v); }), 'Flechas, pociones…') : '';
     }
-    box.appendChild(h('details', {}, [h('summary', { text: 'Encantar un objeto: ' + ENCS.find(x => x[0] === enc)[1].toLowerCase() }), fh(OBJ_TXT[enc])].concat(enc === 'cargas' ? [] : [fh(OBJ_TXT.vis)])));
+    box.appendChild(h('details', {}, [h('summary', { text: 'Encantar un objeto: ' + ENCS.find(x => x[0] === enc)[1].toLowerCase() }), fh(OBJ_TXT[enc])].concat(tx ? [fh(OBJ_TXT.texto)] : []).concat(enc === 'cargas' ? [] : [fh(OBJ_TXT.vis)])));
     upd();
   }
 
@@ -641,12 +686,13 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     }
     if (tipo === TIPO_OBJ) {
       const r = calcObj(), w = d.obj;
-      if (!r) return { error: 'Elige la Técnica, la Forma y el nivel del efecto.' };
+      if (!r) return { error: w.modo === 'texto' ? 'Elige el texto de encantamiento.' : 'Elige la Técnica, la Forma y el nivel del efecto.' };
+      const tx = textoObj(w, r.cur);
       if (r.av.length) return { error: 'No se cumplen los requisitos: ' + r.av[0] };
       const n = r.cur ? r.cur.n : String(w.n || '').trim() || 'Objeto encantado';
       return { out: { obj: { proyecto: w.proyecto || ('o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), n: n, efecto: r.x === r.cur ? r.cur.efecto || '' : String(w.efecto || '').trim(),
         tec: artOf(r.x.tec) || '', forma: artOf(r.x.forma) || '', nivel: r.nivel, total: r.LT, puntos: r.pts, acumulado: r.acc, fin: !!r.fin, clase: w.tipo, enc: r.enc, fym: r.prep ? [] : w.fym,
-        ...(r.enc === 'cargas' ? { cargas: r.cargas, piezas: Math.max(1, Math.min(r.cargas, numv(w.piezas) || 1)) } : Object.assign({ mat: numv(w.mat), tam: numv(w.tam) }, r.prep && w.tal ? { cap: r.vis } : String(w.cap == null ? '' : w.cap).trim() !== '' ? { cap: r.cap } : {})), ...(r.prep ? { prep: true } : {}), ...(w.abierto ? { abierto: true } : {}), ...(w.tal && r.enc === 'imbuido' ? { tal: true } : {}),
+        ...(r.enc === 'cargas' ? { cargas: r.cargas, piezas: Math.max(1, Math.min(r.cargas, numv(w.piezas) || 1)) } : Object.assign({ mat: numv(w.mat), tam: numv(w.tam) }, r.prep && w.tal ? { cap: r.vis } : String(w.cap == null ? '' : w.cap).trim() !== '' ? { cap: r.cap } : {})), ...(r.prep ? { prep: true } : {}), ...(tx ? { texto: tx._id, textoN: String(tx.n || '') } : {}), ...(w.abierto ? { abierto: true } : {}), ...(w.tal && r.enc === 'imbuido' ? { tal: true } : {}),
         ...(w.sim && !r.prep ? { sim: w.sim } : {}), ...(numv(w.otros) && !r.prep ? { otros: Math.round(numv(w.otros)) } : {}), ...(guardaValores(w) || {}), ...(r.gasto && Object.values(r.gasto)[0] ? { gasto: w.gastar ? r.gasto : null } : {}) } }, add: [], uso: r.fin ? { k: 'obj', que: n, v: w.uso || '' } : null };
     }
     if (tipo === TIPO_CA) {

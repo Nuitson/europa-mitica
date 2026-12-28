@@ -9,6 +9,7 @@ import { S } from './state.js';
 import { dbWrite, localPut, openModal, pjsSorted, stamp } from './core.js';
 import { canWrite, curSeason, esMio, newId, numv, puede as permiso, skey, sname } from './rules.js';
 import { retratoPj } from './imagenes.js';
+import { encDeTipo } from './library.js';
 
 const txt = v => (v == null ? '' : String(v).trim());
 const esMago = p => /^(Magus|Maga|Aprendiz)$/.test((p && p.tipo) || '');
@@ -46,9 +47,9 @@ function encargoVa(clave, tipo) {
 /* the season each project asks for, as what the window starts from (seasons.js, openXpEditor) */
 function preDe(t, x) {
   if (t === 'li') return { tipo: 'Copiar un libro', cop: { modo: 'detallada', proyecto: '', libros: [{ id: x._id, copias: 1 }] } };
-  const enc = x.clase === 'enc', k = enc ? txt(x.tipo) : '';
+  const enc = x.clase === 'enc';
   return { tipo: 'Laboratorio: crear un objeto mágico', obj: { n: enc ? txt(x.n) : 'Objeto de «' + txt(x.n) + '»', efecto: (enc ? [x.alc, x.dur, x.obj, x.extra, txt(x.usos) ? 'usos al día: ' + txt(x.usos) : ''] : [x.n, x.alc, x.dur, x.obj]).map(txt).filter(Boolean).join(', '),
-    tec: x.tec || '', forma: x.forma || '', nivel: numv(x.nivel) || '', enc: /carga|poci|ung/i.test(k) ? 'cargas' : /mayor|imbuido|talism/i.test(k) ? 'imbuido' : 'menor' } };
+    tec: x.tec || '', forma: x.forma || '', nivel: numv(x.nivel) || '', enc: (enc && encDeTipo(x.tipo)) || 'menor', ...(enc ? { texto: x._id } : {}) } };   // (an enchantment starts with its text: actividades.js)
 }
 /* those still to do, for a season at the service of the covenant: [{ clave, n, da, hay, pre }] */
 function proyectosAlianza() {

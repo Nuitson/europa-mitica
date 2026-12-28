@@ -8,7 +8,7 @@ const es = (sale, debe, que) => { const a = JSON.stringify(sale), b = JSON.strin
 document.getElementById('web').innerHTML = /<body[^>]*>([\s\S]*)<\/body>/.exec(await (await fetch('index.html')).text())[1];
 window.EM_DATA = { data: await (await fetch('data/ayudas.json')).json(), hech: await (await fetch('data/hechizos.json')).json(), img: {} };
 window.EM_WEB = { guest: true, saga: null, rol: null, uid: null, user: null, db: null, assets: null, api: () => Promise.reject(new Error('sin servidor')), blobUrl: () => null, entrar: () => {}, refresh: () => {} };
-const [R, C, B, V, E, ST, TR, PF] = await Promise.all(['saga/rules.js', 'creation/rules.js', 'saga/combate.js', 'saga/envejecimiento.js', 'saga/equipo.js', 'saga/state.js', 'saga/traspaso.js', 'saga/pjfile.js'].map(m => import('../../js/app/' + m)));
+const [R, C, B, V, E, ST, TR, PF, LB] = await Promise.all(['saga/rules.js', 'creation/rules.js', 'saga/combate.js', 'saga/envejecimiento.js', 'saga/equipo.js', 'saga/state.js', 'saga/traspaso.js', 'saga/pjfile.js', 'saga/library.js'].map(m => import('../../js/app/' + m)));
 const S = ST.S;
 S.estado = { anio: 1220, est: 1, aura: 3 };
 
@@ -32,6 +32,14 @@ g('Experiencia: la ficha con sus estaciones', () => {
   es(R.calc(pj, [est([{ r: 'Informidad', px: 2, auto: 1 }], 1219, 1)]).inf, 2, 'la Informidad no es experiencia');
   const m = R.calc(mago({ hechizos: [{ n: 'Palpabunt', maestria: 1 }] }), [est([{ r: 'Maestría: Palpabunt', px: 10 }], 1219, 1)]);
   es(R.traitLevel(m, 'Maestría: Palpabunt').lv, 2, 'la Maestría de un hechizo suma a la que tenía');
+});
+g('Encantar con un texto de laboratorio', () => {
+  es(['Encantamiento Menor', 'Encantamiento Mayor', 'Objeto con Cargas', 'Poción o ungüento', 'Talismán', 'Familiar', ''].map(LB.encDeTipo), ['menor', 'imbuido', 'cargas', 'cargas', 'imbuido', '', 'menor'], 'la clase que dice su tipo');
+  es([LB.conTextoEnc('menor', 20, 20), LB.conTextoEnc('menor', 19, 20)], [{ llega: true, cargas: 0 }, { llega: false, cargas: 0 }], 'basta con llegar al nivel');
+  es([LB.conTextoEnc('cargas', 31, 20).cargas, LB.conTextoEnc('cargas', 15, 20).cargas], [7, 0], 'un quinto del Total, hacia arriba');
+  const t = { tipo: 'Talismán', tec: 'Creo', forma: 'Ignem', nivel: 10, autor: 'Prueba ex Bonisagus' };
+  es([LB.encSirve(mago(), t), LB.encSirve(mago({ nombre: 'Otra' }), t), LB.encSirve(mago(), { tipo: 'Encantamiento Menor', tec: 'Creo' })], [true, false, false], 'el de un talismán, solo a su autor; sin nivel, a nadie');
+  es([R.textosEst({ obj: { texto: 'a' } }), R.textosEst({ obj: { texto: 'a', prep: true } })], [['a'], []], 'ocupa el texto, salvo al preparar el objeto');
 });
 g('Vis: el tipo de cada movimiento', () => {
   es(['Recolección de Vis', 'recoger vis', 'Recolección de vis y recoger vis', 'Extraer el vis', 'Reparto de la vis', 'Compra de un libro', 'INtercambio', ''].map(t => R.tipoVis(t)[0]),
