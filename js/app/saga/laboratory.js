@@ -20,7 +20,7 @@ import { puede, SIN_PERMISO, canWrite, labDe, numv, sgn } from './rules.js';
 import { openGenerarLab } from './generadores.js';
 import { openObjeto } from '../objetos.js';
 import { openLabAsist } from './labasist.js';
-import { sanctumSec } from './sanctum.js';
+import { sanctumSec, sanctumTextos } from './sanctum.js';
 import { LAB_COMUNES, LAB_DISPOSICION, LAB_EJ_OBJ, LAB_ESTANDAR, LAB_HECHIZOS, LAB_INTRO, LAB_OBJETOS, LAB_PRINCIPIOS, LAB_VIDA } from './laboratoriolibro.js';
 import { anotaInformidad } from './informidad.js';
 import { ampliable, campoImg, conFoto, guardaFoto, guardaImagen, miniatura } from './imagenes.js';
@@ -248,11 +248,13 @@ function esquemaSec(content, lab, D, pj) {
   if (!D) return;
   const e = esquemaLab();
   e.update({ lab: lab, D: D, sc: pj && pj.sanctum });
-  content.append(h('h3', { text: lab ? 'Esquema del laboratorio' : 'Esquema de un laboratorio estándar' }), e.el);
+  content.append(h('h2', { class: 'sh-h', text: lab ? 'Esquema del laboratorio' : 'Esquema de un laboratorio estándar' }), e.el);
 }
 
-/* ---------- la pestaña «Laboratorio» de la ficha */
-function pjLab(content, id, pj) {
+/* ---------- la pestaña «Laboratorio» de la ficha, en las tres columnas de la ficha (.sheet, css): a la izquierda, los valores del
+   laboratorio y el sanctum (quién puede pasar); en el centro, la matriz (matriz: el elemento, de characters.js) y el dibujo; a la
+   derecha, las Virtudes y Defectos y los objetos. Los textos del libro van los últimos, en dos columnas, sea cual sea el ancho */
+function pjLab(content, id, pj, matriz) {
   const D = labData(), lab = labDe(id), mio = puede('laboratorios', lab || { dueno: id });
   // the enchanted-item generator, with this magus's Lab Totals (objetos.js)
   const disenar = conIcono(h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjeto({ pjId: id }) }, 'Diseñar un objeto mágico'), 'anillo'), asist = h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabAsist(id) }, 'Asistentes de laboratorio');
@@ -263,55 +265,59 @@ function pjLab(content, id, pj) {
     h('button', { type: 'button', class: 'btn', onclick: () => openLabChooser(id) }, 'Elegir un laboratorio'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLab(id) }, 'Generar un laboratorio'), disenar, asist, imprimir]));
   else content.appendChild(h('div', { class: 'actions lab-acts' }, [disenar, asist, imprimir]));
-  if (!lab) {
-    content.appendChild(h('p', { class: 'note', text: (pj.nombre || 'Este magus') + ' no tiene laboratorio asignado: sus Totales de Laboratorio son los de uno estándar (todo a 0). ' +
-      (mio ? 'Crea uno a su medida o elige uno de la alianza o de los ejemplos del libro.' : '') }));
-    content.appendChild(h('p', { class: 'fh', text: 'Las reglas son las de Alianzas, sección 9 (Laboratorio).' }));
-    esquemaSec(content, null, D, pj);
-    sanctumSec(content, id, pj);
-    content.appendChild(labTextos(id));
-    return;
+  const izq = h('div', { class: 'sheet-rail' }), centro = h('div', { class: 'sheet-main' }), der = h('div', { class: 'sheet-rail sheet-rail-r' });
+  const sec = (col, cls, titulo, nodos) => { const s = h('section', { class: 'lb-sec ' + cls }, [titulo ? h('h2', { class: 'sh-h', text: titulo }) : null].concat(nodos || [])); col.appendChild(s); return s; };
+  const c = (lab && lab.calc) || {}, car = c.car || {}, esp = c.esp || {}, claves = D ? D.car : Object.keys(car);
+  // izquierda: los valores
+  const val = sec(izq, 'lb-val', lab ? lab.n || 'Laboratorio' : 'Laboratorio estándar');
+  if (lab) {
+    const f = ampliable(miniatura(lab.img || null, 'laboratorio', 'img-l', 'Imagen del laboratorio'), lab.n || 'Laboratorio');
+    val.appendChild(h('div', { class: 'lab-foto' }, mio ? conFoto(f, lab.n || 'el laboratorio', lab.img, 'laboratorio', guardaFoto('laboratorios', 'lab', lab._id)) : f));
+    if (lab.ejemplo) val.appendChild(h('p', { class: 'fh', text: 'Copiado del laboratorio de ejemplo «' + lab.ejemplo + '» de Alianzas.' }));
+  } else val.appendChild(h('p', { class: 'note', text: (pj.nombre || 'Este magus') + ' no tiene laboratorio asignado: sus Totales de Laboratorio son los de uno estándar (todo a 0). ' +
+    (mio ? 'Crea uno a su medida o elige uno de la alianza o de los ejemplos del libro.' : '') }));
+  if (claves.length) val.append(...barraLab(claves, car, esp, c.puntos, c.puntos && c.puntos.ocupado !== numv(lab.tam) ? c.puntos.ocupado : null));
+  if (c.puntos) val.appendChild(h('p', { class: 'fh', text: 'Virtudes ' + c.puntos.virtudes + ' − Defectos ' + c.puntos.defectos + ' = ' + c.puntos.neto + ' puntos, de ' + c.puntos.limite + ' que caben (Tamaño + Perfeccionamiento). Entre paréntesis, el Tamaño ocupado.' }));
+  if (lab) {
+    // lo que no sale de la lista (lo que una ficha tenga distinto del libro)
+    const ajustes = [lab.ajuste, lab.espAjuste].map(o => Object.keys(o || {}).filter(k => numv(o[k])).map(k => k + ' ' + fmt(numv(o[k])))).flat();
+    if (ajustes.length) val.appendChild(h('p', { class: 'fh', text: 'Ajustes que no salen de la lista: ' + ajustes.join(', ') + '.' }));
+    if (mio) val.appendChild(h('div', { class: 'actions' }, confirmButton('Dejar el laboratorio', 'Pulsa otra vez: quedará libre en la alianza', () => asignar(lab._id, '', 'Laboratorio libre'))));
   }
-  const c = lab.calc || {}, car = c.car || {}, esp = c.esp || {};
-  content.appendChild(h('h2', { class: 'lab-n', text: lab.n || 'Laboratorio' }));
-  { const f = ampliable(miniatura(lab.img || null, 'laboratorio', 'img-l', 'Imagen del laboratorio'), lab.n || 'Laboratorio');
-    content.appendChild(h('div', { class: 'lab-foto' }, mio ? conFoto(f, lab.n || 'el laboratorio', lab.img, 'laboratorio', guardaFoto('laboratorios', 'lab', lab._id)) : f)); }
-  if (lab.ejemplo) content.appendChild(h('p', { class: 'fh', text: 'Copiado del laboratorio de ejemplo «' + lab.ejemplo + '» de Alianzas.' }));
-  content.append(...barraLab(D ? D.car : Object.keys(car), car, esp, c.puntos, c.puntos && c.puntos.ocupado !== numv(lab.tam) ? c.puntos.ocupado : null));
-  if (c.puntos) content.appendChild(h('p', { class: 'fh', text: 'Virtudes ' + c.puntos.virtudes + ' − Defectos ' + c.puntos.defectos + ' = ' + c.puntos.neto + ' puntos, de ' + c.puntos.limite + ' que caben (Tamaño + Perfeccionamiento). Entre paréntesis, el Tamaño ocupado.' }));
-  esquemaSec(content, lab, D, pj);
-  // virtudes y defectos
-  content.appendChild(h('h3', { text: 'Virtudes y defectos' }));
-  if ((lab.vd || []).length) {
-    content.appendChild(h('ul', { class: 'lab-vd-l' }, lab.vd.map(x => {
+  sanctumSec(sec(izq, 'lb-sanc'), id, pj);
+  // centro: la matriz y el dibujo
+  if (matriz) sec(centro, 'lb-mat', '', [matriz]);
+  const dib = sec(centro, 'lb-dib');
+  esquemaSec(dib, lab, D, pj);
+  if (lab) {
+    { const src = planoSrc(lab); if (src) { const img = h('img', { src: src, alt: 'Plano de ' + (lab.n || 'el laboratorio'), loading: 'lazy' }); zoomImg(img, src); dib.appendChild(h('h2', { class: 'sh-h', text: 'Plano del laboratorio' })); dib.appendChild(h('figure', { class: 'cro-img' }, img)); } }
+    if (lab.desc) sec(centro, 'lb-desc', 'Descripción', String(lab.desc).split(/\n{2,}/).map(p => h('p', { text: p })));
+  }
+  // derecha: virtudes y defectos
+  const secVd = sec(der, 'lb-vd', 'Virtudes y defectos');
+  if (lab && (lab.vd || []).length) {
+    secVd.appendChild(h('ul', { class: 'lab-vd-l' }, lab.vd.map(x => {
       const d = D && D.vd.find(v => v.n === x.n) && efectivo(D.vd.find(v => v.n === x.n), x, D);
       const o = x.por && (lab.obj || []).find(z => z.id === x.por);
       const extra = [o ? 'Por ' + (o.n || 'un objeto') + ', sin ocupar sitio' : '', COMO[x.n] ? 'Como ' + comoDe(x) + ', sin Mantenimiento' : '', x.dist ? 'Distintivo: ' + x.dist : '', (x.sel || []).filter(Boolean).length ? 'Especialización: ' + x.sel.filter(Boolean).join(', ') : '', x.nota || ''].filter(Boolean).join(' · ');
       const li = h('li', { class: d && d.clase === 'Defecto' ? 'def' : null, tabindex: d ? '0' : null }, [dibujoVd(x.n), h('b', { text: x.n }), d ? h('span', { class: 'vtag', text: tipoTxt(d) }) : null, d ? h('span', { class: 'lab-ef', text: efectoTxt(d) }) : null, extra ? h('span', { class: 'fh', text: extra }) : null]);
       return d ? conTextoVd(li, d) : li;
     })));
-  } else content.appendChild(h('p', { class: 'note', text: 'Ninguno: un laboratorio estándar.' }));
-  // objetos mágicos y hechizos
-  const objs = (lab.obj || []).filter(o => o && o.n);
-  if (objs.length) {
-    const TIPO = { objeto: 'Objeto mágico', ritual: 'Hechizo Ritual', hechizo: 'Hechizo no Ritual' };
-    content.appendChild(h('h3', { text: 'Objetos mágicos y hechizos' }));
-    content.appendChild(h('ul', { class: 'lab-vd-l' }, objs.map(o => h('li', null, [h('b', { text: o.n }), h('span', { class: 'vtag', text: TIPO[o.tipo] || TIPO.objeto }),
-      h('span', { class: 'lab-ef', text: [o.vd ? 'Da ' + o.vd : '', modsTxt(o.car), modsTxt(o.esp), o.tipo === 'hechizo' ? (o.pena === 'Seguridad' ? '−1 Seguridad' : '+1 Informidad') + ' por lanzarlo a menudo' : ''].filter(Boolean).join('; ') }),
-      [o.artes, o.nota].filter(Boolean).length ? h('span', { class: 'fh', text: [o.artes, o.nota].filter(Boolean).join(' · ') }) : null]))));
+  } else secVd.appendChild(h('p', { class: 'note', text: 'Ninguno: un laboratorio estándar.' }));
+  if (lab) {
+    // objetos mágicos y hechizos
+    const objs = (lab.obj || []).filter(o => o && o.n);
+    if (objs.length) {
+      const TIPO = { objeto: 'Objeto mágico', ritual: 'Hechizo Ritual', hechizo: 'Hechizo no Ritual' };
+      sec(der, 'lb-vd', 'Objetos mágicos y hechizos', [h('ul', { class: 'lab-vd-l' }, objs.map(o => h('li', null, [h('b', { text: o.n }), h('span', { class: 'vtag', text: TIPO[o.tipo] || TIPO.objeto }),
+        h('span', { class: 'lab-ef', text: [o.vd ? 'Da ' + o.vd : '', modsTxt(o.car), modsTxt(o.esp), o.tipo === 'hechizo' ? (o.pena === 'Seguridad' ? '−1 Seguridad' : '+1 Informidad') + ' por lanzarlo a menudo' : ''].filter(Boolean).join('; ') }),
+        [o.artes, o.nota].filter(Boolean).length ? h('span', { class: 'fh', text: [o.artes, o.nota].filter(Boolean).join(' · ') }) : null])))]);
+    }
+    if (lab.rasgos) sec(der, 'lb-vd', 'Rasgos de personalidad', [h('p', { text: lab.rasgos })]);
+    if (lab.foco) sec(der, 'lb-vd', 'Distintivos y foco', [h('p', { text: lab.foco })]);
   }
-  // lo que no sale de la lista (lo que una ficha tenga distinto del libro)
-  const ajustes = [lab.ajuste, lab.espAjuste].map(o => Object.keys(o || {}).filter(k => numv(o[k])).map(k => k + ' ' + fmt(numv(o[k])))).flat();
-  if (ajustes.length) content.appendChild(h('p', { class: 'fh', text: 'Ajustes que no salen de la lista: ' + ajustes.join(', ') + '.' }));
-  if (lab.rasgos) { content.appendChild(h('h3', { text: 'Rasgos de personalidad' })); content.appendChild(h('p', { text: lab.rasgos })); }
-  if (lab.foco) { content.appendChild(h('h3', { text: 'Distintivos y foco' })); content.appendChild(h('p', { text: lab.foco })); }
-  if (lab.desc) { content.appendChild(h('h3', { text: 'Descripción' })); String(lab.desc).split(/\n{2,}/).forEach(p => content.appendChild(h('p', { text: p }))); }
-  { const src = planoSrc(lab); if (src) { const img = h('img', { src: src, alt: 'Plano de ' + (lab.n || 'el laboratorio'), loading: 'lazy' }); zoomImg(img, src); content.appendChild(h('h3', { text: 'Plano del laboratorio' })); content.appendChild(h('figure', { class: 'cro-img' }, img)); } }
-  if (mio) content.appendChild(h('div', { class: 'actions' }, [
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabEditor(lab._id, id) }, 'Editar el laboratorio'),
-    confirmButton('Dejar el laboratorio', 'Pulsa otra vez: quedará libre en la alianza', () => asignar(lab._id, '', 'Laboratorio libre'))]));
-  sanctumSec(content, id, pj);
-  content.appendChild(labTextos(id));
+  const textos = h('div', { class: 'lb-textos' }, [labTextos(id), sanctumTextos()]);
+  content.appendChild(h('div', { class: 'sheet sheet-labo' }, h('div', { class: 'sheet-in' }, [izq, centro, der, textos])));
 }
 /* the book's chapter on the standard laboratory, its layout, its principles and the life in it, and the magic items and
    spells for it («Alianzas», págs. 143–146 y 164–165). id: the magus, who may take La Corona de Hermes from here */

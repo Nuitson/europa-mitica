@@ -369,11 +369,7 @@ function viewPj(id, tab) {
   else if (cur === 'historia') pjHistoria(content, pj, id, puedo(id));
   else if (cur === 'avance') { pjAvance(content, id, entries, c); if (aObjetivos) setTimeout(() => { const o = document.getElementById('objetivos'); if (o) o.scrollIntoView({ block: 'start' }); }, 0); }
   else if (cur === 'laboratorio') {
-    pjLab(content, id, pj);
-    if (ARTS.some(a => c.arts[a] > 0) || pj.tipo === 'Magus' || pj.tipo === 'Aprendiz') {
-      const acts = content.querySelector('.lab-acts'), tabla = sheetArts(pj, c, id, true);
-      if (acts) acts.after(tabla); else content.prepend(tabla);
-    }
+    pjLab(content, id, pj, ARTS.some(a => c.arts[a] > 0) || pj.tipo === 'Magus' || pj.tipo === 'Aprendiz' ? sheetArts(pj, c, id, true) : null);
   }
   else if (cur === 'hechizos') {
     const main = h('div', { class: 'sheet-main' });

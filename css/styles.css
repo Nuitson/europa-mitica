@@ -2429,6 +2429,33 @@ select.rn-oculto { display: none !important; }
 .au-paso:hover { border-color: var(--blood); }
 .au-datos .lnk[hidden] { display: none; }
 .sheet-lab { margin: 18px 0; }
+/* the Laboratorio tab on the sheet's columns: its values and the sanctum · the Lab Totals and the plan · Virtues and Flaws. Narrow, one column in
+   the order of use. The book's texts (.lb-textos) are always the last: under the middle column or, without three columns, under everything */
+.sheet-labo { margin-top: 18px; }
+.sheet-labo .sheet-lab { margin: 0; }
+.lb-sec > :first-child, .lb-sec > .sh-h:first-child { margin-top: 0; }
+.lb-sec > .sh-h { margin: 0 0 12px; }
+.lb-sec > * + .sh-h { margin-top: 26px; }
+.lb-mat { order: 1; } .lb-val { order: 2; } .lb-dib { order: 3; } .lb-desc { order: 4; } .lb-vd { order: 5; } .lb-sanc { order: 6; }
+.lb-textos { order: 7; flex: 1 1 100%; min-width: 0; display: grid; gap: 22px 28px; align-items: start; }
+.lb-textos > * { min-width: 0; }
+.lb-textos h3 { margin: 0 0 10px; }
+.lb-textos details + details { margin-top: 5px; }
+.lb-val > * + * { margin-top: 10px; }
+@container sheet (min-width: 600px) { .lb-textos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container sheet (min-width: 900px) {
+  .sheet-labo .lb-sec { order: 0; }
+  .sheet-labo > .sheet-in { grid-template-rows: auto 1fr auto; }
+  .sheet-labo .lb-textos { grid-column: 1 / -1; grid-row: 3; margin-top: 34px; }
+  .sheet-labo .sheet-rail .stats { grid-template-columns: minmax(0, 1fr); }
+  .sheet-labo .sheet-rail .stat { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 14px; }
+  .sheet-labo .sheet-rail .stat .v { font-size: 23px; margin: 0; white-space: nowrap; }
+}
+@container sheet (min-width: 1160px) {
+  .sheet.sheet-labo > .sheet-in { grid-template-rows: auto 1fr; }
+  .sheet-labo .sheet-rail { grid-row: 1 / span 2; }
+  .sheet-labo .lb-textos { grid-column: 2; grid-row: 2; }
+}
 @container sheet (max-width: 599.98px) { .lz-row { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; } .lz-tab { font-size: 11.5px; letter-spacing: .02em; } }
 
 /* ---------- descriptions on click (info.js) */

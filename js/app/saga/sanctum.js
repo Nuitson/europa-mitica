@@ -3,7 +3,7 @@
    Se guarda en la ficha, pj.sanctum = { donde, lugar, marca, nombres, ante, camaras: [{ n, sup, d }], pasan: [{ q, como }], def: [{ n, tipo, capa, efecto, pen }], nota }:
    nombres, los que se añaden a la marca del sanctum; camaras, sus cámaras con su superficie, como en la hoja de Laboratorio del libro (pág. 181).
    «Comprobar un intruso» dice qué defensas lo detienen: la Parma no resiste lo mundano, y la magia ha de superar su Resistencia
-   Mágica con la Penetración. Se pinta al final de la pestaña Laboratorio (laboratory.js). */
+   Mágica con la Penetración. Se pinta en la columna izquierda de la pestaña Laboratorio, y los textos del libro (sanctumTextos), al final (laboratory.js). */
 import { h } from '../base.js';
 import { S, tkey } from './state.js';
 import { datalist, dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
@@ -118,10 +118,13 @@ function openIntruso(id) {
   const close = openModal('Comprobar un intruso · ' + (pj ? pj.nombre : ''), body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 
+/* the book's texts at the end of the Laboratory tab */
+const sanctumTextos = () => { const t = textos(); t.prepend(h('h3', { text: 'El sanctum en «Alianzas»' })); return t; };
+
 /* the section of the Laboratory tab */
 function sanctumSec(content, id, pj, redraw) {
   const sc = pj.sanctum, mio = canWrite();
-  content.appendChild(h('h3', { text: 'Sanctum' }));
+  content.appendChild(h('h2', { class: 'sh-h', text: 'Sanctum' }));
   if (!sc) content.appendChild(h('p', { class: 'note', text: 'Sin apuntar: dónde está, quién puede pasar y sus defensas.' }));
   else {
     const lin = [];
@@ -139,7 +142,6 @@ function sanctumSec(content, id, pj, redraw) {
   if (mio) acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => openSanctum(id, redraw) }, sc ? 'Editar el sanctum' : 'Apuntar el sanctum'));
   if (sc && (sc.def || []).length) acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => openIntruso(id) }, 'Comprobar un intruso'));
   if (acts.length) content.appendChild(h('div', { class: 'actions' }, acts));
-  content.appendChild(textos());
 }
 
-export { contraIntruso, DONDE, openIntruso, openSanctum, sanctumSec };
+export { contraIntruso, DONDE, openIntruso, openSanctum, sanctumSec, sanctumTextos };
