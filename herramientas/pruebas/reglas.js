@@ -34,9 +34,11 @@ g('Experiencia: la ficha con sus estaciones', () => {
   es(R.traitLevel(m, 'Maestría: Palpabunt').lv, 2, 'la Maestría de un hechizo suma a la que tenía');
 });
 g('Vis: el tipo de cada movimiento', () => {
-  es(['Recolección de Vis', 'recoger vis', 'Recolección de vis y recoger vis', 'Extraer el vis', 'Reparto de la vis', 'Compras Libros', 'INtercambio', 'Consumo aegis', ''].map(t => R.tipoVis(t)[0]),
-    ['Recolección', 'Recolección', 'Recolección', 'Extracción', 'Reparto de vis', 'Compra de libros', 'Comercio', 'Aegis', 'Otro'], 'los repetidos, en uno');
+  es(['Recolección de Vis', 'recoger vis', 'Recolección de vis y recoger vis', 'Extraer el vis', 'Reparto de la vis', 'Compra de un libro', 'INtercambio', ''].map(t => R.tipoVis(t)[0]),
+    ['Recolección', 'Recolección', 'Recolección', 'Extracción', 'Reparto de vis', 'Comercio', 'Comercio', 'Otro'], 'los repetidos, en uno');
   es(R.tipoVis('Estandarte de Arazas', ''), ['Laboratorio', 'Estandarte de Arazas'], 'el nombre de un objeto es su nota');
+  es(R.tipoVis('Aegis', ''), ['Ritual', 'Aegis'], 'el Aegis es un ritual');
+  es([R.visPropia({ vis: { Creo: 3 } }, 'Creo'), R.visSuma({ Creo: 3 }, 'Creo', -3), R.visSuma({ Creo: 3 }, 'Vim', 2)], [3, {}, { Creo: 3, Vim: 2 }], 'la reserva del mago');
   es(R.tipoVis('El regalo a Uria', 'Presencia'), ['Otro', 'El regalo a Uria · Presencia'], 'lo que no es un tipo, delante de su nota');
   es(R.tipoVis('Pago de vis', 'x'), ['Pago de vis', 'x'], 'los que pone la web se quedan');
 });

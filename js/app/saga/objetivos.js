@@ -14,7 +14,7 @@ import { ARTS, artOf, fmt, h } from '../base.js';
 import { avanceEnsenado, avanceLibro, efectosDe, peonesVis } from './virtudesjuego.js';
 import { ABIL_STD, CAT_OF, claveHab, filaHab, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, skey, sname, traitLevel } from './rules.js';
+import { visPropia, abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, skey, sname, traitLevel } from './rules.js';
 import { hechizoTxt } from './proyectos.js';
 import { openXpEditor } from './seasons.js';
 import { destello } from '../efectos.js';
@@ -130,8 +130,8 @@ function opciones(pjId, o, a, e) {
         porque: (l.tipo === 'Tractatus' ? 'Tractatus de calidad ' + l.calidad + '. Solo se lee una vez.' : 'Summa de nivel ' + l.nivel + ' y calidad ' + l.calidad + '.') + (lee ? '' : ' Necesita ' + idi + ' 4 o más y Artes Liberales para leerlo.') + nota });
     });
     if (arte) {
-      const stock = visDe(r), pe = peonesVis(pj, pr.lv);
-      if (stock >= pe) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura() + efectosDe(pj).visDado, dado: true, vis: { arte: r, peones: pe }, porque: 'Dado de estrés + aura ' + sagaAura() + '; gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' (1 por cada 5 niveles; la reserva tiene ' + stock + ' de ' + r + '). Con un 0 en el dado hay pifia: ' + pe + (pe === 1 ? ' dado' : ' dados') + '. Se tira al usarla.' });
+      const stock = visDe(r) + visPropia(pj, r), pe = peonesVis(pj, pr.lv);
+      if (stock >= pe) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura() + efectosDe(pj).visDado, dado: true, vis: { arte: r, peones: pe }, porque: 'Dado de estrés + aura ' + sagaAura() + '; gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' (1 por cada 5 niveles; entre la suya y la de la alianza hay ' + stock + ' de ' + r + '). Con un 0 en el dado hay pifia: ' + pe + (pe === 1 ? ' dado' : ' dados') + '. Se tira al usarla.' });
     }
     // teachers: another character with a higher score
     pjsSorted(false).filter(p => p._id !== pjId).forEach(p => {

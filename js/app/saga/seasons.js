@@ -15,7 +15,7 @@ import { ACT_OCULTOS, ACT_TIPOS, conFuera, otraXp, otrasTxt, S, SEASONS, tkey } 
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
-import { puede, SIN_PERMISO, abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, sagaSede, auraTxt, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, VIS_TIPOS, visDeEstacion } from './rules.js';
+import { puede, SIN_PERMISO, abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, sagaSede, auraTxt, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visPropia, visSuma, VIS_TIPOS, visDeEstacion } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { aplicaRutinas, rutDibujo, rutGuarda, rutinaBox, rutLinea, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -675,6 +675,9 @@ function openXpEditor(pjId, anio, est, pre) {
          Art), the formula (stress die + aura + Virtues) and the die the player rolled; the px go to the reparto by themselves */
       const w = d.visEst = Object.assign({ arte: '', dado: '', bono: !!(existing && existing.visEst) }, d.visEst || {});   // (saved: only bono: false is written)
       const e = efectosDe(pj), aura = sagaAura(), stock = reservaVis().arte;
+      // (what this season has already spent counts as still there: the magus's part, visEst.mago, and the covenant's movement)
+      const gastado = existing && existing.visEst && existing.visEst.arte ? existing.visEst : null, movV = gastado && Object.values(conFuera('vis')).find(x => x.auto === 'estudio-' + origId);
+      const suya = a => visPropia(S.pj[pjId] || pj, a) + (gastado && gastado.arte === a ? numv(gastado.mago) : 0), comun = a => numv(stock[a]) - (movV ? numv((movV.v || {})[a]) : 0);
       const virN = e.it.filter(x => /experimentador|obtuso/i.test(x.n)).map(x => x.n).join(', ') || 'Virtud';
       const peonesDe = a => peonesVis(pj, traitLevel(base, a).lv), mas = peonesVis(pj, 5) > 1 ? '; un tercio más por Despilfarrador de vis' : '';
       const visTxt = h('p', { class: 'fh', 'aria-live': 'polite' }), formula = h('p', { class: 'vis-formula', 'aria-live': 'polite' }), visCupo = h('div', { 'aria-live': 'polite' });
@@ -682,10 +685,10 @@ function openXpEditor(pjId, anio, est, pre) {
       const calcVis = () => {
         const a = w.arte;
         if (!a) { visTxt.hidden = false; visTxt.textContent = 'Elige el Arte que estudia: la vis tiene que ser de ese Arte.'; formula.textContent = ''; visCupo.replaceChildren(); ponFuentePx(null); return; }
-        const pe = peonesDe(a), hay = numv(stock[a]) + (existing && existing.visEst && existing.visEst.arte === a && !existing.signif ? numv(existing.visEst.peones) : 0);
+        const pe = peonesDe(a), hay = suya(a) + Math.max(0, comun(a));
         visTxt.hidden = !d.signif;
         visTxt.textoArtes = a + ' ' + traitLevel(base, a).lv + ': gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' de vis de ' + a + ' (1 por cada 5 puntos del Arte, o fracción' + mas + ').' +
-          (d.signif ? ' Con el significato no se gasta vis de la reserva.' : ' La reserva tiene ' + hay + (hay >= pe ? '.' : ': no basta.'));
+          (d.signif ? ' Con el significato no se gasta vis de la reserva.' : ' Su reserva tiene ' + suya(a) + ' y la de la alianza, ' + comun(a) + (hay >= pe ? '.' : ': no basta.'));
         const vir = e.visDado, bo = presente() ? e.visCond : 0, dado = String(w.dado).trim() === '' ? null : Math.max(0, Math.round(numv(w.dado)));
         const partes = ['dado de estrés' + (dado != null ? ' (' + dado + ')' : ''), 'aura ' + aura].concat(vir ? [signed(vir).replace(/^\+/, '') + ' (' + virN + ')'] : [], bo ? [bo + ' (Bono de Estudio)'] : []);
         const px = dado == null ? null : Math.max(0, dado + aura + vir + bo);
@@ -693,7 +696,7 @@ function openXpEditor(pjId, anio, est, pre) {
         // (with the die, the card of the px says where they come from)
         formula.textContent = [px != null && !ajena() ? '' : 'PX = ' + partes.join(' + ').replace(/\+ [−-]/g, '− ') + (px != null ? ' = ' + px + ' px en ' + a : '') + '.', pifia].filter(Boolean).join(' ');
         formula.hidden = !formula.textContent;
-        visCupo.replaceChildren(...(d.signif ? [] : [tarjetaCupo({ titulo: 'Vis de ' + a + ' que gasta', uni: ['peón', 'peones'], usa: pe, cabe: hay, tope: ['En la reserva', '1 por cada 5 puntos de ' + a + ' ' + traitLevel(base, a).lv + ', o fracción' + mas], res: hay >= pe ? '✓ Basta: en la reserva queda' + (hay - pe === 1 ? ' 1.' : 'n ' + (hay - pe) + '.') : '⚠ No basta: falta' + (pe - hay === 1 ? ' 1 peón.' : 'n ' + (pe - hay) + ' peones.') })]));
+        visCupo.replaceChildren(...(d.signif ? [] : [tarjetaCupo({ titulo: 'Vis de ' + a + ' que gasta', uni: ['peón', 'peones'], usa: pe, cabe: hay, tope: ['Suya ' + suya(a) + ' · alianza ' + comun(a), '1 por cada 5 puntos de ' + a + ' ' + traitLevel(base, a).lv + ', o fracción' + mas], res: hay >= pe ? '✓ Basta: ' + (suya(a) >= pe ? 'sale de su reserva.' : (suya(a) ? 'salen ' + suya(a) + ' de su reserva y ' : 'no tiene suya: ') + (pe - suya(a)) + ' de la alianza.') : '⚠ No basta: falta' + (pe - hay === 1 ? ' 1 peón.' : 'n ' + (pe - hay) + ' peones.') })]));
         ponFuentePx(px == null ? null : { r: a, px: px, filas: [['Dado de estrés', dado], ['Aura', signed(aura)]].concat(vir ? [[virN, signed(vir)]] : [], bo ? [['Bono de Estudio', signed(bo)]] : [], dado + aura + vir + bo < 0 ? [['Mínimo', '0']] : []) });
         if (px != null) {
           let f = ajena() ? null : filaVis();
@@ -703,7 +706,7 @@ function openXpEditor(pjId, anio, est, pre) {
       };
       condRecalcula = calcVis;
       if (!/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) kids.push(h('p', { class: 'note', text: 'Estudiar vis es cosa de magi y aprendices: solo sirve para las Artes.' }));
-      const opsArte = [['', '— Elige el Arte —']].concat(ARTS.map(a => [a, (ARTS_T.includes(a) ? 'Técnica · ' : 'Forma · ') + a + ' ' + traitLevel(base, a).lv + ' · ' + numv(stock[a]) + ' en reserva']));
+      const opsArte = [['', '— Elige el Arte —']].concat(ARTS.map(a => [a, (ARTS_T.includes(a) ? 'Técnica · ' : 'Forma · ') + a + ' ' + traitLevel(base, a).lv + ' · tiene ' + suya(a) + ', la alianza ' + comun(a)]));
       kids.push(h('div', { class: 'fld-row' }, [field('Arte que estudia', sel(opsArte, w.arte, v => { w.arte = v; ponPresente(false); presTema = temaEst(); calcVis(); calc3(); ponCond(); }, { 'aria-label': 'Arte que estudia' }), null, 'req'),
         field('Tu dado de estrés', inp(w.dado, v => { w.dado = v; calcVis(); }, { type: 'number', min: '0', step: '1', inputmode: 'numeric', placeholder: 'Tira y escríbelo', 'aria-label': 'Dado de estrés' }), 'Con un 1, vuelve a tirar y dobla; un 0 puede ser pifia.', 'req')]),
         visTxt, visCupo, formula);
@@ -1063,7 +1066,8 @@ function openXpEditor(pjId, anio, est, pre) {
   // deleting the season also undoes its lab work (spells on the sheet, texts in the library)
   if (existing) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
     let local = [], extra = [], conf = null;
-    // and the vis it spent goes back to the reserve
+    // and the vis it spent goes back to the reserve it came from
+    const vE = (S.av[origId] || existing).visEst, visPj = vE && numv(vE.mago) > 0 ? visSuma((S.pj[pjId] || pj).vis, vE.arte, numv(vE.mago)) : null;
     const visV = Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'estudio-' + origId), visX = Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'extrae-' + origId), tesL = Object.keys(conFuera('tes')).find(k => conFuera('tes')[k].auto === 'libro-' + origId);
     if (await dbWrite(() => {
       const b = S.db.batch(); b.delete('avance/' + origId); if (visV) b.delete('vis/' + visV); if (visX) b.delete('vis/' + visX); if (tesL) b.delete('tesoreria/' + tesL);
@@ -1073,8 +1077,9 @@ function openXpEditor(pjId, anio, est, pre) {
       // one student less: the others of the class get their px again
       local = local.concat(recalcAlumnos(b, [existing.apr && existing.apr.maestro, /^(Enseñar|Entrenar)$/.test(existing.tipo) ? pjId : null, existing.entr && existing.entr.maestro], Number(existing.anio), Number(existing.est), new Map([[origId, null]])));
       conf = confAventura(b, pjId, (S.av[origId] || existing).confAv, 0);   // (the Confidence of its adventure is taken back)
+      if (visPj) b.update('personajes/' + pjId, stamp({ vis: visPj }, false));
       return b.commit();
-    }, 'Actividad borrada')) { localDel('av', origId); if (visV) localDel('vis', visV); if (visX) localDel('vis', visX); if (tesL) localDel('tes', tesL); applyLocal(local); aplicaExtra(extra); ponConf(pjId, conf); close(); aplicaRutinas(pjId); }
+    }, 'Actividad borrada')) { localDel('av', origId); if (visV) localDel('vis', visV); if (visX) localDel('vis', visX); if (tesL) localDel('tes', tesL); applyLocal(local); aplicaExtra(extra); ponConf(pjId, conf); if (visPj) localPut('pj', pjId, Object.assign({}, S.pj[pjId], { vis: visPj })); close(); aplicaRutinas(pjId); }
   }));
   const close = openModal('Actividad de la estación · ' + pj.nombre, body, actions);
   // the whole screen
@@ -1313,19 +1318,25 @@ function openXpEditor(pjId, anio, est, pre) {
     }
     guardando = save.disabled = true;
     // moved to another season: the new entry and the removal of the old one go in one request, never half of it
-    let local = [], visDoc = null, visRef = null, visBorra = null, visDoc2 = null, visRef2 = null, visBorra2 = null, tesDoc = null, tesRef = null, tesBorra = null, extra = [], conf = null;
+    let local = [], visDoc = null, visRef = null, visBorra = null, visDoc2 = null, visRef2 = null, visBorra2 = null, tesDoc = null, tesRef = null, tesBorra = null, extra = [], conf = null, visPj = null;
     const ok = await dbWrite(() => {
       const b = S.db.batch();
-      b.set('avance/' + id, stamp(out, !existing));
-      // the vis studied (proposed by objetivos.js): one pawn spent, written with the entry so it is never half done
-      // the vis studied: its pawns leave the reserve in the same request (one movement per entry, changed or removed with it)
+      // the vis studied: its pawns leave the magus's reserve (visEst.mago says how many) and, what he lacks, the covenant's (one movement per
+      // entry), in the same request; changed or given back with the entry
       { const viejo = Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'estudio-' + origId) || Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'estudio-' + id);
-        const ve = out.tipo === 'Estudio: vis' && !out.signif && out.visEst && (!futura || viejo) ? out.visEst : null;
-        if (ve) {
-          visDoc = stamp(Object.assign({}, viejo ? conFuera('vis')[viejo] : {}, { anio: out.anio, est: out.est, tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + ve.arte, v: { [ve.arte]: -ve.peones }, auto: 'estudio-' + id }), !viejo);
+        const vE = existing && (S.av[origId] || existing).visEst, ya = vE && numv(vE.mago) > 0 ? vE : null;
+        const ve = out.tipo === 'Estudio: vis' && !out.signif && out.visEst && (!futura || viejo || ya) ? out.visEst : null;
+        if (ya) visPj = visSuma((S.pj[pjId] || pj).vis, ya.arte, numv(ya.mago));
+        // (one paid by the covenant alone, as all were before, stays so)
+        const deAlianza = viejo && !ya && ve && numv((conFuera('vis')[viejo].v || {})[ve.arte]) < 0;
+        const suyos = ve && !deAlianza ? Math.min(ve.peones, visPropia(visPj ? { vis: visPj } : S.pj[pjId] || pj, ve.arte)) : 0;
+        if (suyos) { ve.mago = suyos; visPj = visSuma(visPj || (S.pj[pjId] || pj).vis, ve.arte, -suyos); }
+        if (ve && ve.peones > suyos) {
+          visDoc = stamp(Object.assign({}, viejo ? conFuera('vis')[viejo] : {}, { anio: out.anio, est: out.est, tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + ve.arte, v: { [ve.arte]: suyos - ve.peones }, auto: 'estudio-' + id }), !viejo);
           visRef = viejo ? { id: viejo } : S.db.collection('vis').doc(); b.set('vis/' + visRef.id, visDoc);
         } else if (viejo) { b.delete('vis/' + viejo); visBorra = viejo; }
       }
+      b.set('avance/' + id, stamp(out, !existing));
       // the vis extracted from the aura (Laboratorio: extraer vis): its pawns enter the reserve in the same request
       { const v2 = Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'extrae-' + origId) || Object.keys(conFuera('vis')).find(k => conFuera('vis')[k].auto === 'extrae-' + id), pe = out.lab && out.lab.tipo === 'extraer' ? ((!futura || v2) ? numv(out.lab.peones) : 0) : 0;
         if (pe > 0 && !(out.serv && out.serv.al)) {
@@ -1356,10 +1367,11 @@ function openXpEditor(pjId, anio, est, pre) {
       local = local.concat(recalcAlumnos(b, tIds, out.anio, out.est, cambios));
       if (existing && id !== origId) local = local.concat(recalcAlumnos(b, tIds, Number(existing.anio), Number(existing.est), cambios));
       conf = confAventura(b, pjId, (S.av[origId] || existing || {}).confAv, out.confAv);
+      if (visPj) b.update('personajes/' + pjId, stamp({ vis: visPj }, false));
       return b.commit();
     }, 'Actividad guardada: ' + sname(out.anio, out.est));
     guardando = save.disabled = false;
-    if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); if (visDoc) localPut('vis', visRef.id, visDoc); if (visBorra) localDel('vis', visBorra); if (visDoc2) localPut('vis', visRef2.id, visDoc2); if (visBorra2) localDel('vis', visBorra2); if (tesDoc) localPut('tes', tesRef.id, tesDoc); if (tesBorra) localDel('tes', tesBorra); applyLocal(local); aplicaExtra(extra); ponConf(pjId, conf); close(); aplicaRutinas(pjId); }
+    if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); if (visDoc) localPut('vis', visRef.id, visDoc); if (visBorra) localDel('vis', visBorra); if (visDoc2) localPut('vis', visRef2.id, visDoc2); if (visBorra2) localDel('vis', visBorra2); if (tesDoc) localPut('tes', tesRef.id, tesDoc); if (tesBorra) localDel('tes', tesBorra); applyLocal(local); aplicaExtra(extra); ponConf(pjId, conf); if (visPj) localPut('pj', pjId, Object.assign({}, S.pj[pjId], { vis: visPj })); close(); aplicaRutinas(pjId); }
   });
 }
 const aplicaExtra = L => L.forEach(([k, id, doc]) => { if (doc) localPut(k, id, doc); else localDel(k, id); });
@@ -1410,7 +1422,8 @@ function openVisEditor(id, anio, est) {
     if (k === ultimo) return;
     ultimo = k; quita(); dibujaGrid(); upd(); pintaFuentes();
   };
-  const body = [seasonPicker(d), field('Tipo de movimiento', sel(tipos, d.tipo || '', v => { d.tipo = v; refrescaFuentes(); })),
+  const tipoF = sel(tipos, d.tipo || '', v => { d.tipo = v; refrescaFuentes(); });
+  const body = [seasonPicker(d), field('Tipo de movimiento', tipoF, null, 'req'),
     fuentesBox,
     field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Para qué o de quién: el objeto, el mago…' })),
     field('Origen de la vis', sel(VIS_REINOS, d.reino || '', v => { d.reino = v; aviso.textContent = VIS_AVISO[v] || ''; }), 'Si no viene de un aura mágica puede estar manchada. Marca igual el origen en lo que gastes, para que la reserva contaminada cuadre.'), aviso,
@@ -1424,7 +1437,7 @@ function openVisEditor(id, anio, est) {
   let auto = null;
   const close = openModal(ex ? 'Movimiento de vis' : 'Nuevo movimiento de vis', body, actions, () => (auto ? auto.alCerrar() : ''));
   const arts = () => { const v = {}; ARTS.forEach(a => { const n = numv(d.v[a]); if (n) v[a] = n; }); return v; };
-  const valida = () => (Object.keys(arts()).length ? null : [grid, 'Indica los peones de al menos un Arte.']);
+  const valida = () => (!d.tipo && !ex ? [tipoF, 'Elige el tipo de movimiento.'] : Object.keys(arts()).length ? null : [grid, 'Indica los peones de al menos un Arte.']);
   const sale = () => {
     const out = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: String(d.tipo || '').trim() || 'Otro', nota: String(d.nota || '').trim(), v: arts() }, !ex);
     if (VIS_NOM[d.reino]) out.reino = d.reino;

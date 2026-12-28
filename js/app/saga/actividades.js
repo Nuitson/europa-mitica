@@ -25,7 +25,7 @@ import { vdEntry } from '../creation/rules.js';
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { conFuera, otraXp, S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
-import { esMagico, abCost, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, multPx, numv, pjCar, skey, sname, traitLevel } from './rules.js';
+import { visPropia, visSuma, esMagico, abCost, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, multPx, numv, pjCar, skey, sname, traitLevel } from './rules.js';
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
 import { llegaSobre, malusSobre } from './sobrenatural.js';
 import * as P from './pasoregla.js';
@@ -740,14 +740,14 @@ function entregasPendientes(a, e) {
   porEntregar(a, e).forEach(([k, x]) => {
     const pj = S.pj[x.pj]; if (!pj) return;
     const docs = [], txt = [], aqui = !(x.serv && x.serv.al), paga = !(x.serv && x.serv.pg);   // (for another covenant, or paid by it: servicio.js)
-    let pide = null;   // an object nobody has said of whether it is for common use: asked in the window of the season (estacion.js)
+    let estudia = false, pide = null;   // an object nobody has said of whether it is for common use: asked in the window of the season (estacion.js)
     if (aqui && librosFin(x) && !conFuera('li')['esc-' + k]) { const l = libroDe(pj, k, x); docs.push(['libros', 'li', 'esc-' + k, l]); txt.push('libro «' + (l.n || '') + '»'); }
     if (aqui && !copiaFuera(x)) { const L = copiasDe(pj, k, x).filter(([i]) => !conFuera('li')[i]); L.forEach(([i, l]) => docs.push(['libros', 'li', i, l])); if (L.length) txt.push((L.length === 1 ? 'una copia' : L.length + ' copias') + ' de ' + [...new Set(L.map(([, l]) => '«' + l.n + '»'))].join(', ')); }
     if (aqui && x.obj && x.obj.fin && !conFuera('arm')['obj-' + k]) { docs.push(['armeria', 'arm', 'obj-' + k, y => objetoDe(pj, k, y)]); txt.push('objeto «' + (x.obj.n || '') + '»'); if (!x.obj.uso) pide = pj.nombre; }
     if (gastoDe(x) && !conFuera('vis')['obj-' + k]) { docs.push(['vis', 'vis', 'obj-' + k, visObjDe(pj, k, x)]); txt.push(Object.entries(gastoDe(x)).map(([a1, n]) => (n < 0 ? 'saca ' : 'gasta ') + Math.abs(n) + ' de vis de ' + a1).join(', ') + (!x.obj || x.obj.fin ? '' : ' en un objeto')); }
     if (paga && x.ca && x.ca.vis && !conFuera('vis')['ca-' + k]) { docs.push(['vis', 'vis', 'ca-' + k, visCaDe(pj, k, x)]); txt.push('1 peón de Vim de la Conexión Arcana'); }
-    if (x.tipo === 'Estudio: vis' && !x.signif && x.visEst && !vis.some(v => v.auto === 'estudio-' + k)) {
-      docs.push(['vis', 'vis', null, { anio: Number(x.anio), est: Number(x.est), tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + x.visEst.arte, v: { [x.visEst.arte]: -x.visEst.peones }, auto: 'estudio-' + k }]);
+    if (x.tipo === 'Estudio: vis' && !x.signif && x.visEst && !numv(x.visEst.mago) && !vis.some(v => v.auto === 'estudio-' + k)) {
+      estudia = true;   // (from his own reserve and, what he lacks, from the covenant's: worked out when it is handed over)
       txt.push(x.visEst.peones + ' de vis de ' + x.visEst.arte + ' estudiado');
     }
     if (aqui && x.lab && x.lab.tipo === 'extraer' && numv(x.lab.peones) > 0 && !vis.some(v => v.auto === 'extrae-' + k)) {
@@ -758,14 +758,21 @@ function entregasPendientes(a, e) {
       docs.push(['cronica', 'cro', 'av-' + k, avanceDoc(pj, x)]); txt.push('Avance ' + CATS_AV[avanceDe(x).cat][0] + ' «' + avanceDe(x).titulo + '»');
       if (vdAvance(pj, k, x)) docs.push(['virtudes', 'vd', 'av-' + k, vdAvance(pj, k, x)]);
     }
-    if (!docs.length) return;
-    out.push({ tag: docs.every(d => d[0] === 'cronica' || d[0] === 'virtudes') ? 'Avances de la magia' : 'Libros y vis', k: k, txt: pj.nombre + ': ' + txt.join(', '), pide: pide, run: async uso => {
+    if (!docs.length && !estudia) return;
+    out.push({ tag: !estudia && docs.every(d => d[0] === 'cronica' || d[0] === 'virtudes') ? 'Avances de la magia' : 'Libros y vis', k: k, txt: pj.nombre + ': ' + txt.join(', '), pide: pide, run: async uso => {
       // (the entry as it is now: another delivery may have just changed it)
-      const x1 = S.av[k] || x, y = pide && uso ? Object.assign({}, x1, { obj: Object.assign({}, x1.obj, { uso: uso }) }) : x1;
+      const x1 = S.av[k] || x; let y = pide && uso ? Object.assign({}, x1, { obj: Object.assign({}, x1.obj, { uso: uso }) }) : x1;
       const hechos = docs.map(([col, key, kid, d]) => [col, key, kid || S.db.collection(col).doc().id, stamp(typeof d === 'function' ? d(y) : d, true)]);
+      let visPj = null;
+      if (estudia) {
+        const { arte, peones } = y.visEst, live = S.pj[x.pj] || pj, suyos = Math.min(peones, visPropia(live, arte));
+        if (suyos) { visPj = visSuma(live.vis, arte, -suyos); y = Object.assign({}, y, { visEst: Object.assign({}, y.visEst, { mago: suyos }) }); }
+        if (peones > suyos) hechos.push(['vis', 'vis', S.db.collection('vis').doc().id, stamp({ anio: Number(x.anio), est: Number(x.est), tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + arte, v: { [arte]: suyos - peones }, auto: 'estudio-' + k }, true)]);
+      }
       if (y !== x1) hechos.push(['avance', 'av', k, stamp(y, false)]);
-      if (!(await dbWrite(() => { const b = S.db.batch(); hechos.forEach(([col, , kid, d]) => b.set(col + '/' + kid, d)); return b.commit(); }, null))) return false;
+      if (!(await dbWrite(() => { const b = S.db.batch(); hechos.forEach(([col, , kid, d]) => b.set(col + '/' + kid, d)); if (visPj) b.update('personajes/' + x.pj, stamp({ vis: visPj }, false)); return b.commit(); }, null))) return false;
       hechos.forEach(([, key, kid, d]) => localPut(key, kid, d));
+      if (visPj) localPut('pj', x.pj, Object.assign({}, S.pj[x.pj], { vis: visPj }));
       return true;
     } });
   });
