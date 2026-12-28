@@ -14,12 +14,12 @@ require __DIR__ . '/lib.php';
 
 function cuenta(string $nombre): array {
     $u = usuarioPorNombre($nombre);
-    if (!$u) { fwrite(STDERR, "No hay ninguna cuenta «$nombre».\n"); exit(1); }
+    if (!$u) { fwrite(STDERR, "No hay ninguna cuenta «{$nombre}».\n"); exit(1); }
     return $u;
 }
 function saga(string $id): array {
     $s = sagaPorId($id);
-    if (!$s) { fwrite(STDERR, "No hay ninguna saga «$id». Las que hay: " . implode(', ', array_column(consulta('SELECT id FROM sagas')->fetchAll(), 'id')) . "\n"); exit(1); }
+    if (!$s) { fwrite(STDERR, "No hay ninguna saga «{$id}». Las que hay: " . implode(', ', array_column(consulta('SELECT id FROM sagas')->fetchAll(), 'id')) . "\n"); exit(1); }
     return $s;
 }
 function ponerRol(array $u, array $s, string $rol): void {
