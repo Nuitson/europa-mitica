@@ -45,7 +45,7 @@ import { pjHistoria } from './historia.js';
 import { icoFatiga, icono, pintaMalus } from './saludicono.js';
 import { conDescripcion, descripcionDe, ocultaDescripcion } from './hechizotip.js';
 import { nivelHerida, openDano, openFatiga, openRecuperacion } from './combate.js';
-import { criaturasSorted, openCriatura, pjCriatura, pjCriaturaPoderes, poderDe } from './criaturas.js';
+import { criaturasSorted, pjCriatura, pjCriaturaPoderes, poderDe, viewCriatura } from './criaturas.js';
 import { pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
 import { dejaEfecto, efNota, openLanzar, pjEfectos } from './efectosmagicos.js';
 import { openNuevo } from './nuevo.js';
@@ -255,7 +255,7 @@ function viewPj(id, tab) {
   // from the seasons: only the master reopens it: «Reabrir la ficha»)
   if (puedo(id)) {
     const has = S.av[id + '--' + ca + '-' + ce];
-    if (pj.tipo === 'Criatura') acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openCriatura(id) }, 'Editar criatura'));
+    if (pj.tipo === 'Criatura') acts.push(h('a', { class: 'btn', href: '#pj--' + id + '--editar', text: 'Editar criatura' }));
     else {
       acts.push(botonActividad(id, has, ca, ce));
       if (S.owner === true || !fichaCerrada(pj)) acts.push(h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Editar ficha' }));
@@ -319,7 +319,7 @@ function viewPj(id, tab) {
   // vista móvil: cabecera compacta (retrato, nombre, «Magus · Casa», «Elegir actividad» y «⋯» con el resto de botones); en escritorio no se ve
   const vmRol = [pj.tipo, pj.casa].filter(Boolean).join(' · '), vmEx = [pj.activo === false ? 'Fuera de juego' : '', pj.enterrado ? 'Enterrado' : '', formaTxt(pj), pj.publicado === false ? 'Sin publicar' : ''].filter(Boolean);
   idBox.appendChild(h('div', { class: 'vm-rol', text: [vmRol].concat(vmEx).filter(Boolean).join(' · ') }));
-  const vmAct = puedo(id) ? (pj.tipo === 'Criatura' ? h('button', { type: 'button', class: 'btn vm-act', onclick: () => openCriatura(id) }, 'Editar criatura')
+  const vmAct = puedo(id) ? (pj.tipo === 'Criatura' ? h('a', { class: 'btn vm-act', href: '#pj--' + id + '--editar', text: 'Editar criatura' })
     : botonActividad(id, S.av[id + '--' + ca + '-' + ce], ca, ce, true)) : null;
   const vmCab = vmCabecera(head, actsBox, vmRol, vmAct);
   page.appendChild(head);
@@ -1545,7 +1545,7 @@ function sagaRoute(raw) {
   if (/^pn?j-nuevo--/.test(raw)) { viewCreacion(raw.split('--')[1], { pnj: raw.startsWith('pnj') }); return true; }
   if (raw === 'pnj') { viewPnjs(); return true; }
   if (raw === 'pnj-nuevo') { viewEditor(null, null, { pnj: true }); return true; }
-  if (raw.startsWith('pj--')) { const p = raw.split('--'); if (p[2] === 'reglas') viewCreacion(p[3], { id: p[1] }); else if (p[2] === 'editar' && S.pj[p[1]] && S.pj[p[1]].tipo === 'Criatura') { viewPj(p[1]); openCriatura(p[1]); } else if (p[2] === 'editar') viewEditor(p[1]); else viewPj(p[1], p[2]); return true; }
+  if (raw.startsWith('pj--')) { const p = raw.split('--'); if (p[2] === 'reglas') viewCreacion(p[3], { id: p[1] }); else if (p[2] === 'editar' && S.pj[p[1]] && S.pj[p[1]].tipo === 'Criatura') viewCriatura(p[1]); else if (p[2] === 'editar') viewEditor(p[1]); else viewPj(p[1], p[2]); return true; }
   return false;
 }
 

@@ -5,14 +5,15 @@
    Se sirve de lo que ya hay: las heridas y la fatiga de la ficha, la Resistencia (resistencia.js) y el asistente de combate.
    Una criatura nueva puede hacerse en su página de creación con las reglas de su reino o del Bestiario (criaturaasist.js),
    que quedan en criatura.crea para rehacerla. */
-import { ARTS_F, avisaEmbed, fmt, h } from '../base.js';
+import { ARTS_F, avisaEmbed, cancelaEmbed, fmt, h } from '../base.js';
+import { page } from '../views.js';
 import { ABIL_CATS, CAT_OF, catOficio, CHARS, S, tkey } from './state.js';
-import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { auraNow, auraTxt, canWrite, estadoFisico, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
+import { allSeen, cell, dbWrite, falta, field, inp, localPut, openModal, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
+import { auraNow, auraTxt, canWrite, esMio, estadoFisico, newId, numv, realmMod, saveHurt, seccionPj, sgn } from './rules.js';
 import { resistencias } from './resistencia.js';
 import { domaDeCria } from './doma.js';
 import { magiaCriatura, rasgosEf } from './virtudesjuego.js';
-import { autoGuardado, restaura } from './autoguardado.js';
+import { autoGuardado } from './autoguardado.js';
 import { campoImg, conFoto, guardaImagen, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
 import { destello } from '../efectos.js';
 import { confianzaDe, FEROCIDAD } from './bestiarioregla.js';
@@ -273,121 +274,139 @@ function pjCriaturaPoderes(content, pj0, id) {
 }
 
 /* ---------------------------------------------------------------- the editor */
-/* id: the creature to edit (null: a new one); base: for a new one, a creature or beast of the book to start from (bestiariodatos.js);
-   opts, for a new one from «Nuevo personaje» / «Nuevo PNJ» (nuevo.js): { pnj, papel ('magus', 'companero' o 'grog'), ser ('animal' o el
-   reino) }: a PNJ is born unpublished, the templates are only those of that kind and only the rules of its realm are offered.
-   One that exists is saved as it changes (autoguardado.js); re: { como, antes } when it is drawn again from what is saved */
-function openCriatura(id, base, opts, re) {
+/* A page, as the creation of a character or of a creature (the same sections and the bar at the bottom), not a window.
+   id: the creature to edit (#pj--{id}--editar), or null: a new one, over the creation page it was asked from; base: for a new one, a
+   creature or beast of the book to start from (bestiariodatos.js); opts, for a new one from «Nuevo personaje» / «Nuevo PNJ» (nuevo.js):
+   { pnj, papel ('magus', 'companero' o 'grog'), ser ('animal' o el reino) }: a PNJ is born unpublished, the templates are only those of
+   that kind and only the rules of its realm are offered. One that exists is saved as it changes (autoguardado.js) */
+function viewCriatura(id, base, opts) {
   const orig = id ? S.pj[id] : null;
-  if (id && !orig) return;
   opts = (!id && opts) || {};
+  const seccion = (orig ? orig.pnj : opts.pnj) ? ['PNJ', '#pnj'] : orig ? seccionPj(orig) : ['Personajes', '#personajes'];
+  const titulo = orig ? 'Editar ' + orig.nombre : opts.pnj ? 'Nuevo PNJ: ' + (opts.ser === 'animal' ? 'animal' : 'criatura') : opts.ser === 'animal' ? 'Nuevo animal' : 'Nueva criatura';
+  page.replaceChildren(sagaCrumbs(orig ? [seccion, [orig.nombre, '#pj--' + id], ['Editar', null]] : [seccion, [titulo, null]]));
+  if (id && !orig) { page.appendChild(h('h1', { class: 'doc-title', text: S.status === 'ready' || allSeen() ? 'Criatura no encontrada' : 'Cargando…' })); const n = statusNote(); if (n) page.appendChild(n); return; }
+  page.appendChild(h('h1', { class: 'doc-title', text: titulo }));
+  if (!canWrite()) { page.appendChild(statusNote() || h('p', { class: 'note', text: 'No tienes permiso para guardar cambios.' })); return; }
+  if (id && !esMio(id)) { page.append(h('p', { class: 'note', text: 'Solo cambias tus personajes: este es de otra persona.' }), h('p', null, h('a', { class: 'btn', href: '#pj--' + id, text: 'Volver a la ficha' }))); return; }
   const src = base ? JSON.parse(JSON.stringify({ nombre: base.nombre, concepto: base.concepto || '', tam: base.tam, car: base.car, criatura: base.c })) : orig;
   const c = datosDe(src || {}), car = Object.assign({}, (src && src.car) || {});
   if (opts.ser === 'animal' && !base) c.animal = true;
   if (opts.papel) c.papel = opts.papel;
   const reinos = opts.ser ? [opts.ser] : c.crea && c.crea.reino === 'animal' || (c.animal && !c.reino) ? ['animal'] : ['magica', 'feerica', 'infernal', 'divina'];
   const d = { nombre: src ? src.nombre : '', concepto: src ? src.concepto || '' : '', tam: src ? numv(src.tam) : 0, c: c, car: car };
-  const num = (get, set, ph, w) => inp(String(get() == null || get() === '' ? '' : get()), v => set(v === '' ? '' : Number(v)), { type: 'number', inputmode: 'numeric', placeholder: ph, 'aria-label': ph, style: 'width:' + (w || 5) + 'em' });
-  const txt = (get, set, ph, w) => inp(get() || '', v => set(v), { placeholder: ph, 'aria-label': ph, style: w ? 'width:' + w + 'em' : null });
-  const area = (k, ph) => h('textarea', { rows: 2, placeholder: ph, oninput: ev => { c[k] = ev.target.value; } }, c[k] || '');
-  const body = [];
+  let auto = null;
+  const num = (get, set, l) => inp(String(get() == null || get() === '' ? '' : get()), v => set(v === '' ? '' : Number(v)), { type: 'number', inputmode: 'numeric', 'aria-label': l });
+  const cero = (o, k, l) => num(() => o[k], v => { o[k] = v === '' ? 0 : v; }, l);
+  const txt = (o, k, ph, l) => inp(o[k] || '', v => { o[k] = v; }, { placeholder: ph, 'aria-label': l });
+  const area = (k, ph) => h('textarea', { rows: 3, placeholder: ph, oninput: ev => { c[k] = ev.target.value; } }, c[k] || '');
+  const rejilla = (...l) => h('div', { class: 'fgrid' }, l);
+  const form = h('form', { class: 'pj-form fx', novalidate: true });
+  form.addEventListener('submit', ev => ev.preventDefault());
+  const seccionF = (k, t, ...l) => form.appendChild(h('section', { class: 'fs', id: 'fs-' + k }, [h('h3', { text: t }), ...l]));
   // a new one can start from the book's Bestiary; what is written already gives way to it
   if (!id) {
     const escrito = () => !!(String(d.nombre || '').trim() || String(d.concepto || '').trim() || c.ataques.length || c.habilidades.length || c.poderes.length);
-    body.push(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./bestiarioasist.js').then(m => m.plantillaCriatura(e => { close(); openCriatura(null, e, opts); }, escrito(), opts.ser)) }, 'Empezar desde una plantilla'),
-      h('span', { class: 'fh', text: base ? (base.origen === 'reglas' ? 'Hecha paso a paso con las reglas de su reino. Repásala antes de crearla.' : 'Plantilla: «' + base.nombre + '» del Bestiario del libro. Cámbiala a tu gusto antes de crearla.') : opts.ser === 'animal' ? 'Una de las bestias del Bestiario del libro.' : opts.ser ? 'Una de las criaturas de su reino del Bestiario del libro.' : 'Una criatura o una bestia del Bestiario del libro.' })]));
+    page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./bestiarioasist.js').then(m => m.plantillaCriatura(e => openCriatura(null, e, opts), escrito(), opts.ser)) }, 'Empezar desde una plantilla'),
+      h('span', { class: 'fh', text: base ? 'Plantilla: «' + base.nombre + '» del Bestiario del libro. Cámbiala a tu gusto antes de crearla.' : opts.ser === 'animal' ? 'Una de las bestias del Bestiario del libro.' : opts.ser ? 'Una de las criaturas de su reino del Bestiario del libro.' : 'Una criatura o una bestia del Bestiario del libro.' })]));
   }
   // one that is really a person of the book (Nicolai, Malachi…, added as a creature before they were characters): the master can make it a character
   if (id && S.owner === true) {
     const caja = h('div', { class: 'actions' });
-    body.push(caja);
+    page.appendChild(caja);
     import('./bestiarioasist.js').then(m => {
       if (!S.pj[id] || !m.esPersona(m.deSaga(id))) return;
-      caja.append(h('button', { type: 'button', class: 'btn ghost', onclick: () => convertirEnPersonaje(id, async () => { if (auto) await auto.ya(); }, () => close()) }, 'Convertir en personaje'),
+      caja.append(h('button', { type: 'button', class: 'btn ghost', onclick: () => convertirEnPersonaje(id, async () => { if (auto) await auto.ya(); }) }, 'Convertir en personaje'),
         h('span', { class: 'fh', text: 'Esta ficha es una persona del libro: como personaje lleva su edad, Decrepitud, Informidad, Confianza, Habilidades, Virtudes y Defectos' + (numv(c.poder) > 0 ? ', su Poder y sus Poderes' : '') + ' en su sitio.' }));
     }).catch(() => {});
   }
-  // step by step with the rules of its realm (Reinos de Poder); the result replaces what is written, and the creation stays with the creature
   // the creation page with the rules of its realm or of the Bestiary (criaturaasist.js): for this one (what it makes is saved into its
   // sheet), or for a new one, with what is written here
-  const conReglas = reino => import('./criaturaasist.js').then(async m => { if (auto) await auto.ya(); close(); m.irACreacion(reino, { id: id, pnj: opts.pnj, papel: c.papel || opts.papel,
+  const conReglas = reino => import('./criaturaasist.js').then(async m => { if (auto) await auto.ya(); m.irACreacion(reino, { id: id, pnj: opts.pnj, papel: c.papel || opts.papel,
     pista: id ? null : m.pistaDe({ nombre: d.nombre, concepto: d.concepto, car: car, tam: d.tam, criatura: c }) }); });
   const conReino = (reino, nom) => h('button', { type: 'button', class: 'btn ghost', onclick: () => conReglas(reino) }, (c.crea && c.crea.reino === reino ? 'Rehacer' : 'Crear') + ' con las reglas del ' + nom);
   const REINO_N = { magica: 'Reino Mágico', feerica: 'Reino Feérico', infernal: 'Reino Infernal', divina: 'Reino Divino', animal: 'Bestiario' };
-  if (reinos.length) body.push(h('div', { class: 'actions' }, reinos.map(k => conReino(k, REINO_N[k])).concat([
-    h('span', { class: 'fh', text: reinos[0] === 'animal' ? 'En la página de creación, como la de un personaje: sus Características, Cualidades y armas naturales, con el combate calculado y la comprobación de las reglas del Bestiario.'
-      : 'En la página de creación, como la de un personaje: su Poder, sus Cualidades o Virtudes y Defectos, sus poderes con su coste, Iniciativa y Penetración, y los toques finales, con los puntos comprobados.' })])));
+  page.appendChild(h('div', { class: 'actions' }, reinos.map(k => conReino(k, REINO_N[k]))));
+
   const nIn = inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Lobo mágico, Lord Marsyne…' });
-  body.push(field('Nombre', nIn, null, 'req'));
   // its photo: of a new one, with the rest; of one that exists, kept as soon as it is chosen (also with the camera of its sheet)
-  const ret = {}, fotoBox = h('div');
+  const ret = {}, fotoBox = h('div', { class: 'w3' });
   const pintaFoto = () => { const p = S.pj[id] || orig; fotoBox.replaceChildren(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Foto' }), conFoto(retratoDe(p, 'img-l'), p.nombre, p.retrato, tipoPj(p), async img => { const ok = await guardaRetrato(id)(img); if (ok) pintaFoto(); return ok; })])); };
   if (id) pintaFoto(); else fotoBox.appendChild(campoImg(ret, 'animal', 'Foto'));
-  body.push(fotoBox);
-  body.push(field('En una frase', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Qué es y qué papel juega' })));
-  body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Reino ', sel(REINOS, c.reino || '', v => { c.reino = v; })]), h('label', { class: 'fh' }, ['Poder ', num(() => c.poder, v => { c.poder = v; }, 'Poder')]),
-    h('label', { class: 'fh' }, ['Forma ', sel([['', '—']].concat(ARTS_F.map(x => [x, x])), c.forma || '', v => { c.forma = v; })]), h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!c.animal, onchange: ev => { c.animal = ev.target.checked; } }), ' animal (Astucia en vez de Inteligencia)'])]));
-  body.push(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Características (los animales pueden salirse de −5 a +5)' }),
-    h('div', { class: 'fld-row' }, CHARS.map(k => h('label', { class: 'fh' }, [ABR[k] + ' ', num(() => car[k], v => { car[k] = v === '' ? 0 : v; }, ABR[k], 4.5)])))]));
-  body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Tamaño ', num(() => d.tam, v => { d.tam = v === '' ? 0 : v; }, 'Tamaño')]), h('label', { class: 'fh' }, ['Edad ', txt(() => c.edad, v => { c.edad = v; }, 'n/a', 7)]),
-    h('label', { class: 'fh' }, ['Confianza ', txt(() => c.confianza, v => { c.confianza = v; }, '1 (3)', 6)]), h('label', { class: 'fh' }, ['Aguante ', num(() => c.aguante, v => { c.aguante = v === '' ? 0 : v; }, 'Aguante')]),
-    h('label', { class: 'fh' }, ['Carga ', txt(() => c.carga, v => { c.carga = v; }, '0 (0)', 7)]), h('label', { class: 'fh' }, ['Bono de Penetración ', num(() => c.penBono, v => { c.penBono = v === '' ? 0 : v; }, '0')])]));
-  body.push(field('Niveles de Fatiga (o «n/a» si no se cansa)', txt(() => c.fatiga, v => { c.fatiga = v; }, 'OK, 0/0, −1/−1, −3, −5, Inconsciente')));
-  // repeating rows
-  const rows = (titulo, lista, vacio, cols) => {
-    const box = h('div', { class: 'fld' }, [h('span', { class: 'fl', text: titulo })]), cuerpo = h('div');
-    const dib = () => {
-      cuerpo.replaceChildren();
-      lista.forEach((x, i) => cuerpo.appendChild(h('div', { class: 'rep-row' }, cols.map(([k, ph, tipo, w]) => (tipo === 'n' ? num(() => x[k], v => { x[k] = v === '' ? 0 : v; }, ph, w || 5) : txt(() => x[k], v => { x[k] = v; }, ph, w))).concat([h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar', onclick: () => { lista.splice(i, 1); dib(); } }, '×')]))));
-    };
+  seccionF('concepto', 'Concepto', rejilla(field('Nombre', nIn, null, 'req'),
+    field('En una frase', txt(d, 'concepto', 'Qué es y qué papel juega'), null, 'w2'), field('Edad', txt(c, 'edad', 'n/a')), fotoBox));
+  seccionF('poder', 'Poder', rejilla(field('Reino', sel(REINOS, c.reino || '', v => { c.reino = v; })), field('Puntuación de Poder', num(() => c.poder, v => { c.poder = v; })),
+    field('Forma', sel([['', '—']].concat(ARTS_F.map(x => [x, x])), c.forma || '', v => { c.forma = v; })), field('Bono de Penetración', cero(c, 'penBono'))));
+  seccionF('car', 'Características', h('div', { class: 'fgrid chars-in' }, CHARS.map(k => field(k, cero(car, k)))), rejilla(field('Tamaño', cero(d, 'tam'))),
+    h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!c.animal, onchange: ev => { c.animal = ev.target.checked; } }), ' Es un animal: Astucia en vez de Inteligencia, y puede salirse de −5 a +5']));
+  // repeating rows: cols, [key, label, 'n' (a number), 't' (a text) or 'a' (a long text), placeholder]
+  const filas = (cls, lista, vacio, cols) => {
+    const cuerpo = h('div', { class: 'rowlist' });
+    const ctl = (x, [k, l, tipo, ph]) => (tipo === 'n' ? cero(x, k, l) : tipo === 'a' ? h('textarea', { rows: 2, placeholder: ph, 'aria-label': l, oninput: ev => { x[k] = ev.target.value; } }, x[k] || '') : txt(x, k, ph, l));
+    const dib = () => cuerpo.replaceChildren(...[lista.length ? h('div', { class: 'lrow head ' + cls, 'aria-hidden': 'true' }, cols.filter(q => q[2] !== 'a').map(q => h('span', { text: q[1] }))) : null,
+      ...lista.map((x, i) => h('div', { class: 'lrow ' + cls }, cols.map(q => { const e = cell(q[1], ctl(x, q)); if (q[2] === 'a') e.classList.add('larga'); return e; })
+        .concat([h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar', onclick: () => { lista.splice(i, 1); dib(); } }, '×')]))),
+      h('button', { type: 'button', class: 'lnk', onclick: () => { lista.push(Object.assign({}, vacio)); dib(); const f = [...cuerpo.querySelectorAll('.lrow:not(.head)')].pop(); if (f) f.querySelector('input').focus(); } }, '+ Añadir')].filter(Boolean));
     dib();
-    box.appendChild(cuerpo);
-    box.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => { lista.push(Object.assign({}, vacio)); dib(); } }, '+ Añadir'));
-    return box;
+    return cuerpo;
   };
-  body.push(rows('Ataques (Iniciativa, Ataque, Defensa, Daño)', c.ataques, { n: '', ini: 0, ata: 0, def: 0, dan: 0 }, [['n', 'Mordisco', 't', 12], ['ini', 'Ini', 'n', 4.5], ['ata', 'Atq', 'n', 4.5], ['def', 'Def', 'n', 4.5], ['dan', 'Daño', 'n', 4.5]]));
-  body.push(rows('Habilidades', c.habilidades, { n: '', v: 0, esp: '' }, [['n', 'Pelea', 't', 14], ['v', 'Nivel', 'n', 4.5], ['esp', 'especialidad', 't', 12]]));
-  body.push(rows('Poderes (coste de Poder, iniciativa, Forma)', c.poderes, { n: '', coste: 0, ini: 0, forma: '', desc: '' }, [['n', 'Aullido terrorífico', 't', 14], ['coste', 'Coste', 'n', 4.5], ['ini', 'Ini', 'n', 4.5], ['forma', 'Forma', 't', 8], ['desc', 'Qué hace', 't', 22]]));
-  body.push(field('Cualidades, Virtudes y Defectos', area('cualidades', 'Ninguna / Ferocidad, Vigoroso…')));
-  body.push(field('Ferocidad (solo animales: cuándo puede gastar Confianza)', txt(() => c.ferocidad, v => { c.ferocidad = v; }, 'cuando está acorralado')));
-  body.push(field('Rasgos de personalidad', area('rasgos', 'Líder +3, Leal +2')));
-  body.push(field('Reputaciones', area('reputaciones', 'Ninguna')));
-  body.push(field('Equipo', area('equipo', 'Ninguno')));
-  body.push(field('Vis', area('vis', '4 peones de vis Animal en la cabeza')));
-  body.push(field('Apariencia', area('apariencia', 'Cómo se muestra y qué quiere')));
+  seccionF('combate', 'Combate', rejilla(field('Aguante', cero(c, 'aguante')), field('Carga', txt(c, 'carga', '0 (0)')), field('Niveles de Fatiga (o «n/a» si no se cansa)', txt(c, 'fatiga', 'OK, 0/0, −1/−1, −3, −5, Inconsciente'), null, 'w2')),
+    h('h4', { text: 'Ataques' }), filas('cr-ata', c.ataques, { n: '', ini: 0, ata: 0, def: 0, dan: 0 }, [['n', 'Ataque', 't', 'Mordisco'], ['ini', 'Iniciativa', 'n'], ['ata', 'Ataque', 'n'], ['def', 'Defensa', 'n'], ['dan', 'Daño', 'n']]));
+  seccionF('hab', 'Habilidades', filas('cr-hab', c.habilidades, { n: '', v: 0, esp: '' }, [['n', 'Habilidad', 't', 'Pelea'], ['v', 'Nivel', 'n'], ['esp', 'Especialidad', 't', 'especialidad']]));
+  seccionF('poderes', 'Poderes', filas('cr-pdr', c.poderes, { n: '', coste: 0, ini: 0, forma: '', desc: '' }, [['n', 'Poder', 't', 'Aullido terrorífico'], ['coste', 'Coste', 'n'], ['ini', 'Iniciativa', 'n'], ['forma', 'Forma', 't', 'Forma'], ['desc', 'Qué hace', 'a', 'Qué hace']]));
+  seccionF('vd', 'Virtudes y personalidad', field('Cualidades, Virtudes y Defectos', area('cualidades', 'Ninguna / Ferocidad, Vigoroso…')),
+    rejilla(field('Confianza', txt(c, 'confianza', '1 (3)')), field('Ferocidad (solo animales: cuándo puede gastar Confianza)', txt(c, 'ferocidad', 'cuando está acorralado'), null, 'w2')),
+    field('Rasgos de personalidad', area('rasgos', 'Líder +3, Leal +2')), field('Reputaciones', area('reputaciones', 'Ninguna')));
+  seccionF('final', 'Toques finales', field('Equipo', area('equipo', 'Ninguno')), field('Vis', area('vis', '4 peones de vis Animal en la cabeza')), field('Apariencia', area('apariencia', 'Cómo se muestra y qué quiere')));
+
   // a new one is created with its button; one that exists is saved as it changes
-  const save = id ? null : h('button', { type: 'button', class: 'btn' }, 'Crear criatura');
+  const save = id ? null : h('button', { type: 'button', class: 'btn' }, opts.pnj ? 'Crear PNJ' : 'Crear criatura');
   if (save) save.addEventListener('click', async () => {
     if (!String(d.nombre || '').trim()) { falta(nIn, 'Ponle un nombre.'); return; }
     save.disabled = true;
     if (!await guardaImagen(ret)) { save.disabled = false; return; }
     if (ret.img && ret.img.id) opts = Object.assign({}, opts, { retrato: { id: ret.img.id } });
     const pid = await guardaCriatura(id, d, c, opts);
-    if (pid) { close(); location.hash = trasCrear(pid); } else save.disabled = false;
+    if (pid) location.hash = trasCrear(pid); else save.disabled = false;
   });
-  let auto = null;
-  if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
-  const close = openModal(id ? 'Editar criatura' : opts.pnj ? 'Nuevo PNJ: ' + (opts.ser === 'animal' ? 'animal' : 'criatura') : opts.ser === 'animal' ? 'Nuevo animal' : 'Nueva criatura', body,
-    [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, id ? 'Cerrar' : 'Cancelar')].filter(Boolean), () => (auto ? auto.alCerrar() : ''));
-  const caja = [...document.querySelectorAll('.modal')].pop();
-  const card = caja && caja.querySelector('.modal-card'); if (card) card.classList.add('env-card');
+  const salir = ev => {
+    if (cancelaEmbed()) { ev.preventDefault(); return; }
+    const m = auto ? auto.alCerrar() : '';
+    if (m) { ev.preventDefault(); toast(m); nIn.focus(); }
+  };
+  const bar = h('div', { class: 'form-bar' }, [save, h('a', { class: 'btn ghost', href: id ? '#pj--' + id : seccion[1], text: id ? 'Cerrar' : 'Cancelar', onclick: salir })].filter(Boolean));
+  form.appendChild(bar);
+  page.appendChild(form);
+  document.title = titulo + ' — Europa Mítica';
   if (!id) return;
-  if (re && re.como) restaura(caja, re.como);
-  auto = autoGuardado({ caja: caja, foto: () => JSON.stringify(d), rutas: ['personajes/' + id], cierra: () => close(),
+  auto = autoGuardado({ caja: form, foto: () => JSON.stringify(d), rutas: ['personajes/' + id], cierra: () => { location.hash = '#pj--' + id; },
     valida: () => (!String(d.nombre || '').trim() ? [nIn, 'Ponle un nombre.'] : null),
     guardar: async () => {
       // (someone else deleted it: not made again)
-      if (!S.pj[id]) { auto.apaga(); close(); toast('Otra persona lo ha borrado.'); return false; }
+      if (!S.pj[id]) { auto.apaga(); toast('Otra persona lo ha borrado.'); location.hash = seccion[1]; return false; }
       return !!(await guardaCriatura(id, d, c, opts, true));
     },
-    recargar: como => { if (S.pj[id]) openCriatura(id, null, null, { como: como, antes: () => close() }); else close(); } });
+    // drawn again from what is saved (after «Deshacer»): the same scroll and field
+    recargar: () => {
+      const y = window.scrollY, campos = () => [...page.querySelectorAll('.pj-form input, .pj-form select, .pj-form textarea, .pj-form button')], i = campos().indexOf(document.activeElement);
+      viewCriatura(id);
+      window.scrollTo(0, y);
+      const f = campos()[i];
+      if (f) f.focus({ preventScroll: true });
+    } });
+  bar.append(auto.deshacer, auto.estado);
+}
+/* a new creature from one of the book: over the creation page it was asked from */
+function openCriatura(id, base, opts) {
+  viewCriatura(id, base, opts);
+  window.scrollTo(0, 0);
 }
 
 
 /* «Convertir en personaje» of a creature that is a person of the book (bestiarioasist.js, esPersona): asks whether to make a new character
    (the creature stays) or to replace this sheet (the same id, so the games and letters that name it keep working; it keeps its PNJ,
-   published, active, portrait and player). antes(): saves what the editor has; cierra(): closes the editor */
-function convertirEnPersonaje(id, antes, cierra) {
+   published, active, portrait and player). antes(): saves what the editor has */
+function convertirEnPersonaje(id, antes) {
   const orig = S.pj[id];
   if (!orig) return;
   let modo = 'nueva';
@@ -413,8 +432,9 @@ function convertirEnPersonaje(id, antes, cierra) {
     if (!ok) { go.disabled = false; return; }
     localPut('pj', pid, d);
     close();
-    if (cierra) cierra();
-    location.hash = '#pj--' + pid + '--editar';
+    // (replaced: its editor is at the same address, so the page is asked for again)
+    const destino = '#pj--' + pid + '--editar';
+    if (location.hash === destino) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = destino;
   });
 }
 
@@ -449,4 +469,4 @@ async function guardaCriatura(id, d, c, opts, callado) {
 const TRAS = {};
 const trasCrear = pid => TRAS[pid] || '#pj--' + pid;
 
-export { criaturasSorted, datosDe, esCriatura, guardaCriatura, heridasTxt, openCriatura, pjCriatura, trasCrear, pjCriaturaPoderes, poderDe, recupera, reservaDe };
+export { criaturasSorted, datosDe, esCriatura, guardaCriatura, heridasTxt, openCriatura, pjCriatura, trasCrear, pjCriaturaPoderes, poderDe, recupera, reservaDe, viewCriatura };
