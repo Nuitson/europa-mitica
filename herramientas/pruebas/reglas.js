@@ -197,6 +197,17 @@ g('Reparto de la vis entre los magos', () => {
   es(s(RV.reparte({ Creo: 3 }, { n: 0, w: {} }, [{ id: 'a', n: 5, w: {} }]).magos.a), 3, 'no da más de lo que hay');
 });
 
+const EA = await import('../../js/app/saga/elegiractividad.js');
+g('Elegir la actividad: las tarjetas salen también cuando la alianza tiene vis', () => {
+  const pj = mago({ vis: { Ignem: 3 } }), A = { maestros: [], reglas: {} };
+  S.pj = { prueba: pj }; S.vis = { v1: { anio: 1219, est: 1, tipo: 'Recolección', v: { Creo: 9 } } };
+  const nada = new Proxy(A, { get: (o, k) => (k in o ? o[k] : []) });
+  const L = EA.gruposActividad({ pjId: 'prueba', base: R.calc(pj, []), mago: true, libros: () => ({ sumas: [], tratL: [], ocupados: [] }), lab: { hay: () => new Proxy({}, { get: () => [] }) }, act: { hay: () => nada }, elige: () => {} });
+  const vis = L.map(x => x.querySelector('[data-tipo="Estudio: vis"]')).find(Boolean);
+  es([!!vis, /Creo/.test(vis ? vis.textContent : '')], [true, true], 'estudiar vis dice de qué Artes hay bastante');
+  S.pj = {}; S.vis = {};
+});
+
 let bien = 0, mal = 0;
 const res = document.getElementById('res');
 for (const [n, fn] of casos) {

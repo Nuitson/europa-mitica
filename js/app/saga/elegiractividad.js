@@ -6,7 +6,7 @@ import { artOf, fmt, h, load, store } from '../base.js';
 import { invitadoEn, labsDe } from './visitas.js';
 import { domaTxt } from './doma.js';
 import { sirve } from './servicio.js';
-import { ACT_OCULTOS, ACT_TIPOS, KEYP } from './state.js';
+import { ACT_OCULTOS, ACT_TIPOS, KEYP, S } from './state.js';
 import { actoAlcance, actoDe, actoSigue } from './actosregla.js';
 import { libroDeRegla } from './reglasoficiales.js';
 import { ayudaTxt, textosDesc } from './library.js';
