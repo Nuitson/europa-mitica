@@ -1,6 +1,6 @@
-/* «Textos que quiero estudiar»: el botón «+» de los hechizos y los libros de la biblioteca los apunta en la lista de un personaje de quien mira.
-   personajes/{id}.estudiar = [{ t: 'li' (libros) o 'tx' (textos de hechizos), id }]. La lista sale en su pestaña Avance (pjEstudiar, en
-   tarjetalibro.js) y, al elegir qué estudia en una estación, esos van los primeros (labwork.js y los selectores de libro de seasons.js).
+/* «Textos que quiero estudiar»: el botón «+» de los hechizos, los encantamientos y los libros de la biblioteca los apunta en la lista de un personaje de quien mira.
+   personajes/{id}.estudiar = [{ t: 'li' (libros) o 'tx' (textos de hechizos y de encantamientos), id }]. La lista sale en su pestaña Avance (pjEstudiar, en
+   tarjetalibro.js) y, al elegir qué estudia en una estación, esos van los primeros, menos los encantamientos, que no se aprenden (labwork.js y los selectores de libro de seasons.js).
    conMas(tarjeta, t, x): la tarjeta con su botón. botonEstudiar(t, x): el de la ventana del libro o del texto. quiere(pjId, t, id): si está. */
 import { h } from '../base.js';
 import { S } from './state.js';
@@ -9,7 +9,7 @@ import { canWrite, esMio } from './rules.js';
 
 const txt = v => (v == null ? '' : String(v).trim());
 const esMago = p => /^(Magus|Maga|Aprendiz)$/.test((p && p.tipo) || '');
-/* my characters that can study it: a spell, only the magi; a creature studies nothing */
+/* my characters that can study it: a spell or an enchantment, only the magi; a creature studies nothing */
 const quienes = t => pjsSorted(false).filter(p => esMio(p._id) && !p.enterrado && p.tipo !== 'Criatura' && (t === 'li' || esMago(p)));
 const estudiarDe = id => ((S.pj[id] || {}).estudiar || []).filter(f => f && f.t && f.id);
 const quiere = (pjId, t, id) => estudiarDe(pjId).some(f => f.t === t && f.id === id);
@@ -36,7 +36,8 @@ async function pulsa(t, x, alCambiar) {
   const b = h('button', { type: 'button', class: 'btn', onclick: async () => { b.disabled = true; await cambia(id, t, x); recuerda(id); b.disabled = false; pinta(); alCambiar(); } });
   function pinta() {
     const ya = quiere(id, t, x._id), n = (S.pj[id] || {}).nombre || 'El personaje';
-    nota.textContent = ya ? n + ' lo tiene en su lista: le sale el primero al elegir qué estudia en una estación.' : 'Al elegir qué estudia en una estación, le saldrá el primero.';
+    nota.textContent = x.clase === 'enc' ? (ya ? n + ' lo tiene en su lista, en la pestaña Avance de su ficha.' : 'Saldrá en su lista, en la pestaña Avance de su ficha.')
+      : ya ? n + ' lo tiene en su lista: le sale el primero al elegir qué estudia en una estación.' : 'Al elegir qué estudia en una estación, le saldrá el primero.';
     b.textContent = ya ? 'Quitar de la lista' : 'Añadir a la lista';
     b.className = ya ? 'btn ghost' : 'btn';
   }
@@ -45,8 +46,8 @@ async function pulsa(t, x, alCambiar) {
     [b, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 
-/* what is studied: spells, and the books that teach an Art or an Ability (not those of an allied library) */
-const puede = (t, x) => !!S.db && canWrite() && !!x._id && !x.aliada && (t === 'tx' ? x.clase !== 'enc' : !!S.li[x._id] && /^(Summa|Tractatus|Realia)$/.test(x.tipo || 'Summa') && !!txt(x.tema)) && quienes(t).length > 0;
+/* what is studied: spells, enchantments, and the books that teach an Art or an Ability (not those of an allied library) */
+const puede = (t, x) => !!S.db && canWrite() && !!x._id && !x.aliada && (t === 'tx' || (!!S.li[x._id] && /^(Summa|Tractatus|Realia)$/.test(x.tipo || 'Summa') && !!txt(x.tema))) && quienes(t).length > 0;
 const deQuien = (t, x) => quienes(t).filter(p => quiere(p._id, t, x._id)).map(p => p.nombre);
 
 /* the round button of a card: + or, if one of mine has it on the list, ✓ */

@@ -1466,7 +1466,7 @@ function pjAvance(content, id, entries, c) {
     const obj = h('section', { class: 'sh-sec av-obj', id: 'objetivos', 'aria-labelledby': 'av-obj-h' }, [h('h3', { class: 'sh-h', id: 'av-obj-h', text: 'Objetivos' })]);
     pjObjetivos(obj, id);
     content.appendChild(obj);
-    // the spells and books he wants to study, from the «+» of the library (saga/anadir.js)
+    // the spells, enchantments and books he wants to study, from the «+» of the library (saga/anadir.js)
     const est2 = h('section', { class: 'sh-sec', id: 'estudiar', 'aria-labelledby': 'av-est-h' }, [h('h3', { class: 'sh-h', id: 'av-est-h', text: 'Textos que quiero estudiar' })]);
     pjEstudiar(est2, id);
     content.appendChild(est2);

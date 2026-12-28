@@ -4,7 +4,7 @@
    - ponLibro(hueco, l) / ponTexto(hueco, t): la tarjeta, compacta, bajo un selector; sin libro elegido, el hueco se vacía.
    - abreLibro(l) / abreTexto(t): la tarjeta grande con todos sus datos (un hechizo, con su descripción) y, para quien puede escribir, el
      botón de editarlo y el de apuntarlo en los textos que quiere estudiar (anadir.js).
-   - pjEstudiar(content, pjId): esa lista, en la pestaña Avance del personaje.
+   - pjEstudiar(content, pjId): esa lista, en tarjetas, en la pestaña Avance del personaje.
    - cuadricula(items, dibuja, o): la lista de tarjetas con su buscador. */
 import { ABBR, artOf, artVar, ARTS_F, ARTS_T, h } from '../base.js';
 import { iconoHab } from './iconos.js';
@@ -17,7 +17,7 @@ import { dibujoArte, dibujoLibro, dibujoTexto, urlImagen } from './imagenlibro.j
 import { cambiaImg, guardaFoto } from './imagenes.js';
 import { zoomImg } from '../blocks.js';
 import { libroLabel, libroPts, libroProblemas, openLibroEditor } from './libros.js';
-import { openTextEditor, txList } from './library.js';
+import { esEnc, openTextEditor, txList } from './library.js';
 
 const lista = v => (Array.isArray(v) ? v.join(', ') : String(v || ''));
 const txt = v => (v == null ? '' : String(v).trim());
@@ -187,18 +187,20 @@ function abreTexto(t) {
   const close = openModal(txt(t.n) || 'Texto', cuerpo, [edit, foto, mas, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
 }
 
-/* «Textos que quiero estudiar» of a character: the spells and books put there with the «+» of the library */
+/* «Textos que quiero estudiar» of a character: the spells, enchantments and books put there with the «+» of the library, as cards */
 function pjEstudiar(content, pjId) {
   const pj = S.pj[pjId], L = estudiarDe(pjId), M = new Map(L.some(f => f.t === 'tx') ? txList().map(t => [t._id, t]) : []);
   const c = L.length ? calc(pj, entriesOf(pjId)) : null, sabe = new Set((pj.hechizos || []).map(s => tkey(s.n)));
-  const hecho = (t, x) => (t === 'tx' ? (sabe.has(tkey(x.n)) ? 'Ya lo conoce' : '') : x.tipo === 'Tractatus' || x.tipo === 'Realia' ? (entriesOf(pjId).some(e => e.libro === x._id) ? 'Ya lo ha estudiado' : '')
+  const hecho = (t, x) => (t === 'tx' ? (x.clase !== 'enc' && sabe.has(tkey(x.n)) ? 'Ya lo conoce' : '') : x.tipo === 'Tractatus' || x.tipo === 'Realia' ? (entriesOf(pjId).some(e => e.libro === x._id) ? 'Ya lo ha estudiado' : '')
     : numv(x.nivel) && traitLevel(c, x.tema).lv >= numv(x.nivel) ? 'Ya no le enseña nada' : '');
-  const X = L.map(f => [f.t, f.t === 'li' ? (S.li[f.id] ? Object.assign({ _id: f.id }, S.li[f.id]) : null) : M.get(f.id)]).filter(z => z[1]);
-  content.appendChild(h('p', { class: 'sh-aside', text: X.length ? 'Al elegir qué estudia en una estación, estos salen los primeros.' : 'Todavía no hay ninguno. Se añaden con el «+» de los hechizos y los libros de la biblioteca, y salen los primeros al elegir qué estudia en una estación.' }));
-  if (X.length) content.appendChild(h('ul', { class: 'est-l' }, X.map(([t, x]) => { const ya = hecho(t, x); return h('li', null, [
-    h('span', { class: 'hz-n' }, [h('button', { type: 'button', class: 'info-btn', onclick: () => (t === 'li' ? abreLibro(x) : abreTexto(x)) }, txt(x.n) || 'Sin título'), t === 'tx' ? chipsTefo(x) : null,
-      h('span', { class: 'fh', text: [t === 'tx' ? 'nivel ' + (x.nivel || '?') : (x.tipo || 'Summa') + ' de ' + x.tema + (x.nivel && x.tipo === 'Summa' ? ', nivel ' + x.nivel : '') + (x.calidad ? ', calidad ' + x.calidad : ''), ya].filter(Boolean).join(' · ') })]),
-    canWrite() && esMio(pjId) ? h('button', { type: 'button', class: 'lnk', 'aria-label': 'Quitar «' + txt(x.n) + '» de la lista', onclick: () => cambia(pjId, t, x) }, 'Quitar') : null]); })));
+  const X = L.map(f => [f.t, f.t === 'li' ? (S.li[f.id] ? Object.assign({ _id: f.id }, S.li[f.id]) : null) : M.get(f.id) || (esEnc(S.tx[f.id]) ? Object.assign({ _id: f.id }, S.tx[f.id]) : null)]).filter(z => z[1]);
+  content.appendChild(h('p', { class: 'sh-aside', text: !X.length ? 'Todavía no hay ninguno. Se añaden con el «+» de los hechizos, los encantamientos y los libros de la biblioteca.'
+    : X.some(([, x]) => x.clase !== 'enc') ? 'Al elegir qué estudia en una estación, los hechizos y los libros de esta lista salen los primeros.' : 'Los encantamientos que ha apuntado en la biblioteca.' }));
+  const quita = canWrite() && esMio(pjId);
+  if (X.length) content.appendChild(h('div', { class: 'bk-grid' }, X.map(([t, x]) => {
+    const o = { marca: hecho(t, x), onClick: () => (t === 'li' ? abreLibro(x) : abreTexto(x)) }, c = t === 'li' ? libroTarjeta(x, o) : textoTarjeta(x, o);
+    return quita ? h('div', { class: 'bk-caja' }, [c, h('button', { type: 'button', class: 'bk-mas', title: 'Quitar de la lista', 'aria-label': 'Quitar «' + txt(x.n) + '» de la lista', onclick: () => cambia(pjId, t, x) }, '×')]) : c;
+  })));
 }
 
 /* the kind of a book's subject: Técnica, Forma or the category of the Ability (Generales, Sobrenaturales…) */
