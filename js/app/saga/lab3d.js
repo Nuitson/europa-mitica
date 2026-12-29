@@ -11,6 +11,7 @@ import { h } from '../base.js';
 import { ICONO } from './labiconos.js';
 import { FUERA, SUELO } from './labplanodibujos.js';
 import { cristal, llama, MODELOS, Pieza, vela } from './lab3dmodelos.js';
+import { muros, sitios } from './lab3dsitios.js';
 
 const RAD = Math.PI / 180, ALTO = 2.5, BAJO = .3, TAB = 1.15;
 /* muro y suelo: [textura, color]; h: alto del muro; dientes: lo desigual de su borde; base: sobre qué se apoya */
@@ -111,6 +112,7 @@ function vistaLab(sitio, op) {
     if (D.lujo && ['torre', 'casa', 'nube'].includes(D.tipo)) suelo = ['marmol', '#efe4cf'];
     const gestos = n => D.gestos.filter(q => q.g === n), hay = n => gestos(n).length > 0, sill = gestos('sillares')[0];
     if (sill && D.tipo === 'torre') muro = ['sillares', '#b9ab9c'];
+    const mu = muros(D); if (muro && mu.color) muro = [muro[0], mu.color];
     cosas = []; enMuro = []; luces = 0; marcado = []; R = D.R / U;
     const fijos = [];
     const de = (F, g) => { g = ((g % 360) + 360) % 360; const i = Math.floor(g); return (F[i] + (F[i + 1] - F[i]) * (g - i)) / U; };
@@ -163,11 +165,11 @@ function vistaLab(sitio, op) {
     });
     // ---- los muros, con el hueco de la puerta
     const enPuerta = g => D.entrada && D.tipo !== 'raso' && ((g - D.entrada.a) % 360 + 360) % 360 < D.entrada.b - D.entrada.a;
-    const roto = gestos('derrumbe')[0], diente = g => (tp.dientes ? (azar(Math.floor(g / 6)) * .6 + azar(Math.floor(g / 3)) * .4) * tp.dientes : 0) + (D.ruina ? azar(Math.floor(g / 7) + 40) * 1.15 + azar(Math.floor(g / 3)) * .25 : 0) + (roto && Math.abs(g - 150) < 14 ? 1.7 - Math.abs(g - 150) * .05 : 0);
+    const roto = gestos('derrumbe')[0], diente = g => (mu.dientes ? (azar(Math.floor(g / 9) + 70) * .7 + azar(Math.floor(g / 3) + 5) * .3) * mu.dientes : 0) + (tp.dientes ? (azar(Math.floor(g / 6)) * .6 + azar(Math.floor(g / 3)) * .4) * tp.dientes : 0) + (D.ruina ? azar(Math.floor(g / 7) + 40) * 1.15 + azar(Math.floor(g / 3)) * .25 : 0) + (roto && Math.abs(g - 150) < 24 ? 2.1 - Math.abs(g - 150) * .06 : 0);
     const altura = g => Math.max(.45, alto - diente(g)), oscura = c => '#' + new T.Color(c).multiplyScalar(.42).getHexString();
     if (muro) {
-      const cl = D.tipo === 'hielo' || D.tipo === 'mental' ? { transparent: true, opacity: D.tipo === 'hielo' ? .86 : .6 } : {};
-      anillo(rho, g => rho(g) + TM, 0, altura, con(muro, cl), toon({ color: oscura(muro[1]), side: T.DoubleSide }), enPuerta);
+      const cl = D.tipo === 'hielo' || D.tipo === 'mental' ? { transparent: true, opacity: D.tipo === 'hielo' ? .86 : .6 } : mu.cl || {};
+      anillo(rho, g => rho(g) + TM, 0, altura, con(muro, cl), toon(Object.assign({ color: oscura(muro[1]), side: T.DoubleSide }, mu.cl)), enPuerta);
     }
     // ---- sobre qué se apoya
     const conFuera = D.fuera.length > 0 || ['cerca', 'laberinto', 'regio'].some(hay), base = hay('tierra') && !['hielo', 'nube'].includes(D.tipo) ? 'tierra' : tp.base, SF = g => rho(g) + TM, ANCHO = conFuera || base !== 'torre' ? 1.9 : .5;
@@ -175,7 +177,9 @@ function vistaLab(sitio, op) {
     const terreno = (t, col, y, extra, canto, lleno) => { const r = g => SF(g) + (extra || ANCHO) + Math.sin(g * RAD * 5) * .12 + Math.sin(g * RAD * 3 + 1) * .14; plancha(r, y, con([t, col]), 0, 360, lleno ? null : g => rho(g)); faldon(r, y, y - .5, g => r(g) * .97, con(['roca', canto || '#8a6a4a'])); };
     // «Elevado»: en lo alto de una torre, con sus pisos, sus ventanas y la escalera que sube por fuera; el suelo queda abajo, H metros, y pequeño
     const H = D.elevado && ['torre', 'prado', 'plaza', 'tierra'].includes(base) && D.tipo !== 'raso' && !hay('tierra') ? 8.5 : 0;
-    if (H) {
+    const S = sitios({ G, D, R, T, P, SF, azar, con, faldon, plancha, terreno, anillo, planta, hay, toon, halo, altura, alto, enPuerta, muro, base, elevado: H, MODELOS, Pieza });
+    if (S.suelo) { /* ya está */ }
+    else if (H) {
       const mt = muro[0] === 'entramado' || muro[0] === 'corteza' ? muro : [muro[0], '#' + new T.Color(muro[1]).multiplyScalar(.9).getHexString()], q = PAISAJE[D.paisaje] || ['hierba', '#86a854'];
       const fuste = y => g => SF(g) * (.9 + .12 * Math.pow(-y / H, 3)), rs = g => R * 1.9 + Math.sin(g * RAD * 5) * .16 + Math.sin(g * RAD * 3 + 1) * .2;
       faldon(g => SF(g) + .02, .01, -.35, g => SF(g) + .02, con(mt)); faldon(g => SF(g) + .02, -.35, -.8, fuste(-.8), con(mt));
@@ -200,7 +204,6 @@ function vistaLab(sitio, op) {
     else if (base === 'torre' || base === 'prado') { const q = PAISAJE[D.paisaje] || ['hierba', '#86a854']; terreno(q[0], q[1], -.02); }
     else if (base === 'plaza') terreno('losas', '#c9bca6', -.02, 1.3, '#7d7268');
     else if (base === 'nieve') terreno('hielo', '#f2fafd', -.02, 1.7, '#8fbdd0');
-    else if (base === 'tierra') { anillo(SF, g => SF(g) + 1.3 + Math.sin(g * RAD * 4) * .14, -.5, g => altura(g) * .96 - azar(Math.floor(g / 5) + 9) * .16, con(['roca', '#7a5a3c']), con([conFuera && D.paisaje === 'arbol' ? 'hierba' : 'roca', conFuera ? '#8f9a58' : '#5e452e']), enPuerta, .06); if (conFuera) terreno('hierba', '#86a854', -.04, 3); }
     else if (base === 'mar' || base === 'fondo') {
       const r = g => R * 1.12 + 1.5 + Math.sin(g * RAD * 6) * .1, mar = base === 'mar';
       plancha(r, mar ? -.75 : -.02, con(mar ? ['hielo', '#4aa7d0'] : ['arena', '#d8cc9a']), 0, 360, mar ? null : g => rho(g)); faldon(r, mar ? -.75 : -.02, mar ? -1.3 : -.55, g => r(g) * .98, con(['roca', mar ? '#2f6ea8' : '#a08a5c']));
@@ -261,8 +264,8 @@ function vistaLab(sitio, op) {
     });
     const Y0 = H ? -H : base === 'mar' ? -.75 : base === 'ruedas' ? -.92 : base === 'isla' || base === 'nada' ? -.6 : base === 'tierra' ? 0 : -.02;
     D.fuera.forEach((q, i) => {
-      const g = Math.atan2(q.y, q.x) / RAD, aire = /^(nube|ave|bruma|viento|eco|brujula)$/.test(q.k), r = Math.hypot(q.x, q.y) / U + (H ? (aire ? .5 : R * .35) : base === 'tierra' && !aire ? 1.3 : base === 'isla' ? .9 : .1), rd = q.k === 'rueda', [x, z] = P(rd ? SF(g) + .1 : r, g), y = aire && H && q.k !== 'eco' ? 1 - azar(i) * H * .7 : aire ? { ave: 1.8 + azar(i) * 1.1, nube: -.2 + azar(i) * .5, bruma: .3, viento: 1.2, eco: 1, brujula: .8 }[q.k] : Y0, f = MODELOS['f_' + q.k];
-      if (f) { const p = new Pieza(500 + i * 7); f(p); planta(p, q.e, x, y, z, q.k === 'pico' || q.k === 'peligro' || rd ? Math.atan2(x, z) : azar(i) * 6, q.s * (rd ? 1.2 : .9 + azar(i + 2) * .35) * (aire ? 1.2 : 1)); }
+      const g = Math.atan2(q.y, q.x) / RAD, sf = S.fuera && !/^(ave|nube)$/.test(q.k) ? S.fuera(q, i) : null, aire = /^(nube|ave|bruma|viento|eco|brujula)$/.test(q.k), r = sf && sf.r ? sf.r : Math.hypot(q.x, q.y) / U + (H ? (aire ? .5 : R * .35) : base === 'tierra' && !aire ? 1.3 : base === 'isla' ? .9 : .1), rd = q.k === 'rueda', [x, z] = P(rd ? SF(g) + .1 : r, g), y = aire && H && q.k !== 'eco' ? 1 - azar(i) * H * .7 : aire ? { ave: 1.8 + azar(i) * 1.1, nube: -.2 + azar(i) * .5, bruma: .3, viento: 1.2, eco: 1, brujula: .8 }[q.k] + (sf ? sf.y : 0) : sf ? sf.y : Y0, f = MODELOS['f_' + q.k];
+      if (f) { const p = new Pieza(500 + i * 7); f(p); planta(p, q.e, x, y, z, q.k === 'pico' || q.k === 'peligro' || rd ? Math.atan2(x, z) : azar(i) * 6, (sf && sf.k || 1) * q.s * (rd ? 1.2 : .9 + azar(i + 2) * .35) * (aire ? 1.2 : 1), sf && sf.muro ? { muro: g } : null); }
       else cartel('f_' + q.k === 'f_brujula' ? 'brujula' : ICONO[q.k] != null ? q.k : 'f_' + q.k, FUERA[q.k][1](), FUERA[q.k][0], 1.2 * q.s, q.e, x, y, z);
     });
 
@@ -311,10 +314,12 @@ function vistaLab(sitio, op) {
     cosas.forEach(o => { const e = o.userData.e; if (!e || ya.has(e) || !e.n) return; if (o.isSprite) { v.copy(o.position); v.y += o.scale.y / 2; } else { caja.setFromObject(o); caja.getCenter(v); v.y = o.userData.y || Math.min(caja.max.y, 2.4) + .12; if (o.userData.c) { v.x = o.userData.c[0]; v.z = o.userData.c[1]; } if (Math.hypot(v.x, v.z) < .3 && caja.max.x - caja.min.x > R * 1.4) return; }
       const s = new T.Sprite(new T.SpriteMaterial({ map: numero(e.n, COLN[e.k] || COLN.cam), transparent: true, depthTest: false, sizeAttenuation: false })); s.userData.mapaPropio = true; s.position.copy(v); s.scale.setScalar(.03); s.renderOrder = 9; s.userData.num = e; s.raycast = () => {}; const w = enMuro.find(z => z[0] === o); if (w) enMuro.push([s, w[1]]); G.add(s); ya.set(e, s); });
     G.userData.numeros = ya;
-    const todo = new T.Box3().setFromObject(G); RT = Math.max(-todo.min.x, todo.max.x, -todo.min.z, todo.max.z) + .1; ALZA = H; YC = H ? -H * .43 : Math.min(.5, (todo.max.y + Math.max(-1.5, todo.min.y)) / 2 - .35);
+    const todo = new T.Box3().setFromObject(G); RT = Math.max(-todo.min.x, todo.max.x, -todo.min.z, todo.max.z) + .1; ALZA = H || S.H; YC = ALZA ? -ALZA * .43 : Math.min(.5, (todo.max.y + Math.max(-1.5, todo.min.y)) / 2 - .35);
     funde(G, fijos);
     const luz = 1 - D.oscuro; cielo.intensity = 1.5 * (.35 + .65 * luz); sol.intensity = 2.3 * (.2 + .8 * luz); cielo.color.set(D.oscuro ? '#9aa8e0' : D.tipo === 'agua' ? '#cfeeff' : D.tipo === 'mental' ? '#eadcff' : '#fff6e4');
     sol.position.set(R * .9, R * 2 + 4, R * .55); const s = sol.shadow.camera, k = R + 2.6; s.left = s.bottom = -k; s.right = s.top = k; s.near = .5; s.far = R * 4 + 14; s.updateProjectionMatrix();
+    // «Inestable»: all of it, on one side (but the ground)
+    if (mu.ladea) { G.rotation.set(mu.ladea * .5, 0, mu.ladea); (S.nivel || []).forEach(o => o.quaternion.copy(G.quaternion).invert()); G.userData.aparte.rotation.copy(G.rotation); [G, G.userData.aparte].forEach(o => o.updateMatrixWorld(true)); }
     return G;
   }
   /* what stands still, melted: one mesh for each material and, for what hangs on the walls, for each stretch of 15 degrees of them (they hide with it).
@@ -379,7 +384,7 @@ function vistaLab(sitio, op) {
   function resalta(e) {
     const n = e ? e.n : 0; if (n === sobre) return; sobre = n;
     marcado.forEach(o => o.removeFromParent()); marcado = [];   // (its ink, drawn again in gold over the other; the geometry is its own)
-    if (n && mundo) cosas.forEach(o => { if (o.userData.e.n === n && o.visible) o.traverse(x => { if (x.isMesh && x.material === MAT.t) { const m2 = new T.Mesh(x.geometry, trazoOn); m2.matrixAutoUpdate = false; m2.matrix.copy(x.matrixWorld); m2.renderOrder = 2; marcado.push(m2); } }); });
+    if (n && mundo) cosas.forEach(o => { if (o.userData.e.n === n && o.visible) o.traverse(x => { if (x.isMesh && x.material === MAT.t) { const m2 = new T.Mesh(x.geometry, trazoOn); m2.matrixAutoUpdate = false; m2.matrix.copy(mundo.matrixWorld).invert().multiply(x.matrixWorld); m2.renderOrder = 2; marcado.push(m2); } }); });
     marcado.forEach(o => mundo.add(o));
     mundo && mundo.userData.numeros.forEach((s, q) => { s.scale.setScalar(q.n === n ? .05 : .03); s.renderOrder = q.n === n ? 10 : 9; });
     lienzo.style.cursor = n ? 'help' : ''; pide();
@@ -427,7 +432,7 @@ function vistaLab(sitio, op) {
         if (mundo) quita();
         mundo = levanta(m); esc.add(mundo); re.shadowMap.needsUpdate = true;
         lienzo.setAttribute('aria-label', 'Laboratorio en 3D. Flechas para girarlo, + y − para acercarlo. ' + m.leyenda.map(x => x.n + ', ' + x.nom).join('; ') + '.');
-        const k = m.id + m.tres.tipo + Math.round(R * 4) + '|' + ALZA, c = camara; mide();
+        const k = m.id + m.tres.tipo + Math.round(R * 4) + '|' + ALZA + '|' + Math.round(RT), c = camara; mide();
         if (k !== clave) { clave = k; encuadra(); if (c && c.clave === k) { cam.position.copy(c.p); control.target.copy(c.t); control.update(); } }   // (while editing, the view stays where it was)
       }
       mide(); pide();

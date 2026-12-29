@@ -551,7 +551,7 @@ function trazaLab(lab, D, sc, intento, comp, pasillo) {
     if (P.s) pisar(e, P.s[0], P.s[1]);
     if (P.f) alrededor.push([e, P.f[0], P.f[1]]);
     const en = d => { capas.encima += g_(e, d); };
-    if (P.g) tres.gestos.push({ g: P.g, n: x.n, e: e, t: (x.nota || '') + ' ' + (x.sel || []).join(' ') });
+    tres.gestos.push({ g: P.g || '', n: x.n, e: e, t: (x.nota || '') + ' ' + (x.sel || []).join(' ') });
     switch (P.g) {
       case 'paisaje': { const q = paisaje(x); alrededor.push([e, q, x.n === 'Entorno Natural' ? 12 : 7]); if (x.n === 'Entorno Idílico') alrededor.push([e, 'flor', 6]); break; }
       case 'movil': if (barco) { capas.muro += g_(e, trazo(aro(T + 9), '#7a4a2a', 7)); marca(e, ...pol(rho(150) + T + 9, 150)); } else alrededor.push([e, 'rueda', 4]); break;
