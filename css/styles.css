@@ -1314,6 +1314,7 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .lab-forma[aria-pressed="true"] { border-color: var(--blood); box-shadow: inset 0 0 0 1px var(--blood); background: color-mix(in srgb, var(--blood) 8%, var(--card)); color: var(--ink); }
 .lab-forma-d { display: block; width: 62px; height: 42px; color: var(--blood); }
 .lab-forma-d svg { width: 100%; height: 100%; display: block; fill: color-mix(in srgb, var(--gold) 22%, transparent); stroke: currentColor; stroke-width: .09; stroke-linejoin: round; }
+.lab-forma-d .lab-tipo-d { stroke-width: 2; }
 /* the base size: a button that unfolds the list, each with something as big as it */
 .lab-tam-f { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); align-items: start; }
 .lab-tam-b, .lab-tam { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 12px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
@@ -1393,6 +1394,30 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .lp-svg { display: block; width: 100%; height: auto; max-height: min(86vh, 860px); margin: 0 auto; }
 .lp-svg .lp-e { cursor: help; transition: filter .12s; }
 .lp-svg .lp-e.on { filter: brightness(1.12) drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #d2a63c); }
+.lp-tipo { font-family: var(--f-ui); }
+.lp-vistas[hidden] { display: none !important; }
+.lp-vistas { display: inline-flex; border: 1px solid var(--rule-2); border-radius: 8px; overflow: hidden; }
+.lp-mandos { display: inline-flex; gap: 8px; margin-left: auto; }
+.lp-bnum { min-height: 34px; padding: 4px 12px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); color: var(--ink-2); font: 500 13px/1.2 var(--f-ui); cursor: pointer; }
+.lp-bnum[aria-pressed="true"] { border-color: var(--blood); box-shadow: inset 0 0 0 1px var(--blood); color: var(--ink); }
+.lp-bnum:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lp.sin-num .lp-n, .lp.sin-num .lp-g li b { display: none; }
+.lp-vistas button { min-height: 32px; padding: 4px 14px; border: 0; background: var(--card); color: var(--ink-2); font: 500 13px/1.2 var(--f-ui); cursor: pointer; }
+.lp-vistas button + button { border-left: 1px solid var(--rule-2); }
+.lp-vistas button[aria-pressed="true"] { background: var(--blood); color: #fff; }
+.lp-vistas button:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+/* la maqueta en 3D (lab3d.js), sobre el mismo pergamino */
+.lp-3d { position: relative; height: clamp(320px, min(74vh, 105vw), 720px); border: 1px solid #b48f5f; border-radius: 10px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #f0e0c0, #dcc295 75%, #c9a874); }
+.lp-3d[hidden] { display: none; }
+.lp-3d canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.lp-3d canvas:active { cursor: grabbing; }
+.lp-3d canvas:focus-visible { outline: 3px solid var(--blood); outline-offset: -3px; }
+.lp-3d:fullscreen, .lp-3d.lleno { height: 100%; border: 0; border-radius: 0; }
+.lp-3d.lleno { position: fixed; inset: 0; z-index: 1000; }
+.lp-3d-g { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; padding: 9px; border: 1px solid #b48f5f; border-radius: 8px; background: #f7ead0; color: #6e1f16; cursor: pointer; }
+.lp-3d-g svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.lp-3d .lp-tip { pointer-events: none; max-height: calc(100% - 8px); overflow: hidden; }
+.lab-ed-r .lp-3d { height: min(62vh, 560px); }
 .lp-ley { columns: 210px; column-gap: 24px; }
 .lp-g { margin: 0 0 10px; }
 .lp-g h4 { margin: 0 0 3px; break-after: avoid; }

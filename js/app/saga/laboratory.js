@@ -25,7 +25,7 @@ import { LAB_COMUNES, LAB_DISPOSICION, LAB_EJ_OBJ, LAB_ESTANDAR, LAB_HECHIZOS, L
 import { anotaInformidad } from './informidad.js';
 import { ampliable, campoImg, conFoto, guardaFoto, guardaImagen, miniatura } from './imagenes.js';
 import { autoGuardado, restaura } from './autoguardado.js';
-import { camarasDe, esquemaLab, faltaSitio, FORMAS_SALA, habitacionesVd, modeloLab, TIPOS_CAMARA } from './labplano.js';
+import { camarasDe, esquemaLab, faltaSitio, FORMAS_SALA, habitacionesVd, modeloLab, TIPOS_CAMARA, TIPOS_LAB, tipoLab } from './labplano.js';
 import { conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeObjeto, eligeTam, hechizosDe, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj } from './labmenus.js';
 import { conCaja, ocultaDescripcion } from './hechizotip.js';
 
@@ -530,11 +530,18 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
   const drawFormas = () => formas.replaceChildren(...[['', 'Automática', null]].concat(FORMAS_SALA).map(([k, n, f]) => h('button', { type: 'button', class: 'lab-forma', 'aria-pressed': String((d.forma || '') === k), title: k ? null : 'Circular, o la que digan sus Virtudes y Defectos',
     onclick: () => { if (k) d.forma = k; else delete d.forma; drawFormas(); drawRes(); formas.querySelector('[aria-pressed="true"]').focus(); } }, [h('span', { class: 'lab-forma-d', 'aria-hidden': 'true', html: f ? contorno(f) : '<svg viewBox="-1.7 -1.15 3.4 2.3"><path d="M1 0A1 1 0 11-1 0A1 1 0 111 0Z" stroke-dasharray=".22 .16"/></svg>' }), h('span', { text: n })])));
   drawFormas();
+  // what it is made of: only its looks; a Virtue or Flaw that says it (Al Raso, Volador…) has the last word
+  const tipos = h('div', { class: 'lab-formas', role: 'group', 'aria-label': 'Tipo de laboratorio' }), dTipo = t => '<svg class="lab-tipo-d" viewBox="0 0 48 44" aria-hidden="true">' + t + '</svg>';
+  const drawTipos = () => { const a = tipoLab(Object.assign({}, d, { tipo: '' }), pj.sanctum); tipos.replaceChildren(...[['', a.fijo ? a.n : 'Automático', 0, '<circle cx="24" cy="22" r="16" stroke-dasharray="5 4"/>']].concat(a.fijo ? [] : TIPOS_LAB).map(([k, n, , t]) => h('button', { type: 'button', class: 'lab-forma', 'data-k': k, 'aria-pressed': String((a.fijo ? '' : d.tipo || '') === k), title: k ? null : a.fijo ? 'Lo dicen sus Virtudes y Defectos' : 'El que digan sus Virtudes, sus Defectos y su sanctum: ' + a.n,
+    onclick: () => { if (k) d.tipo = k; else if (!a.fijo) delete d.tipo; drawTipos(); drawRes(); tipos.querySelector('[aria-pressed="true"]').focus(); } }, [h('span', { class: 'lab-forma-d', 'aria-hidden': 'true', html: dTipo(t) }), h('span', { text: n })]))); };
+  drawTipos();
   const tamano = eligeTam(d.tam, n => { d.tam = n; drawHab(); drawRes(); });
   // the plan, drawn again a moment after the last change (d: what is in the editor)
   const esq = esquemaLab();
-  let tEsq = 0;
-  const pintaEsq = () => { esq.update({ lab: d, D: D, sc: pj.sanctum }); masHab.disabled = !cabeHab(); noHab.hidden = !masHab.disabled; };
+  let tEsq = 0, tipoAntes = '';
+  // (drawn again only when its Virtues and Flaws change what it is)
+  const drawTiposSi = () => { const a = tipoLab(Object.assign({}, d, { tipo: '' }), pj.sanctum).n; if (a !== tipoAntes) { tipoAntes = a; if (!tipos.contains(document.activeElement)) drawTipos(); } };
+  const pintaEsq = () => { drawTiposSi(); esq.update({ lab: d, D: D, sc: pj.sanctum }); masHab.disabled = !cabeHab(); noHab.hidden = !masHab.disabled; };
   function drawRes() {
     clearTimeout(tEsq); tEsq = setTimeout(pintaEsq, tEsq ? 250 : 0);
     res.innerHTML = '';
@@ -570,7 +577,7 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
   const sub = t => h('h3', { class: 'lab-sub', text: t }), fila = L => h('div', { class: 'lab-add' }, L);
   const izq = h('div', { class: 'lab-ed-f' }, [
     field('Nombre del laboratorio', nIn, null, 'req'),
-    sub('Forma y tamaño'), formas,
+    sub('Tipo de laboratorio'), tipos, sub('Forma y tamaño'), formas,
     h('div', { class: 'fld-row lab-tam-f' }, [
       h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Tamaño base' }), tamano.boton]),
       field('Perfeccionamiento', inp(d.perf, v => { d.perf = v; drawList(); drawHab(); drawRes(); }, { type: 'number', step: '1', inputmode: 'numeric' }))]), tamano.panel,

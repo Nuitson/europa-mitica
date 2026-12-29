@@ -13,7 +13,7 @@
      o, si no, las del plano del libro. La forma de la sala, la que se elija (lab.forma, FORMAS_SALA) o la de sus Virtudes y Defectos.
    - lab.extras ([{ t, n, q, nota }]) son otros muebles y figuras de adorno, sin puntos: t, un dibujo de DIB.
    Cada cosa lleva su número, su línea en la leyenda y su tooltip, con el texto del libro. Todo es determinista: el mismo laboratorio sale
-   siempre igual. modeloLab() da { svg, leyenda, noCabe, espacio }; esquemaLab(), el elemento con la leyenda y los tooltips; los dibujos, en labplanodibujos.js. */
+   siempre igual. modeloLab() da { svg, tres, leyenda, noCabe, espacio }; esquemaLab(), el elemento con la leyenda y los tooltips; los dibujos, en labplanodibujos.js. */
 import { esc, h, tipOn } from '../base.js';
 import { efectivo, efectoTxt, labCalc, modsTxt, tipoTxt } from './laboratory.js';
 import { COMPACTOS, DIB, dibObjeto, FUERA, SUELO } from './labplanodibujos.js';
@@ -125,6 +125,26 @@ const FORMAS = {
 /* las que se eligen en el editor (lab.forma): [clave, nombre, ρ]; sin ninguna, la que digan sus Virtudes y Defectos o la circular */
 const FORMAS_SALA = [['circular', 'Circular', FORMAS.circulo], ['ovalada', 'Ovalada', FORMAS.ovalo], ['cuadrada', 'Cuadrada', FORMAS.poligono(4)], ['rectangular', 'Rectangular', FORMAS.rectangulo], ['alargada', 'Alargada', FORMAS.larga],
   ['pentagonal', 'Pentagonal', FORMAS.poligono(5)], ['hexagonal', 'Hexagonal', FORMAS.poligono(6)], ['octogonal', 'Octogonal', FORMAS.poligono(8)], ['cruz', 'En cruz', FORMAS.cruz], ['irregular', 'Irregular (cueva)', FORMAS.cueva]];
+/* el tipo de laboratorio: de qué está hecho y qué lo rodea. Los de siempre se eligen en el editor (lab.tipo, solo el aspecto: ni puntos ni reglas);
+   los demás solo salen de sus Virtudes y Defectos, que mandan. [clave, nombre, forma de partida al elegirlo, dibujo de la tarjeta] */
+const TIPOS_LAB = [
+  ['torre', 'Torre', FORMAS.circulo, '<path d="M14 40V14H34V40Z"/><path d="M11 14V6H16V9H21.5V6H26.5V9H32V6H37V14Z"/><path d="M21 40V32Q24 28 27 32V40M24 18V24"/>'],
+  ['casa', 'Casa', FORMAS.rectangulo, '<path d="M10 40V22H38V40Z"/><path d="M6 23L24 7L42 23Z"/><path d="M20 40V29H28V40M13 27H17V32H13ZM31 27H35V32H31Z"/>'],
+  ['salon', 'Salón', FORMAS.poligono(8), '<path d="M7 40V36H41V40Z"/><path d="M6 17L24 6L42 17Z"/><path d="M10 36V17H15V36M21.5 36V17H26.5V36M33 36V17H38V36"/>'],
+  ['cripta', 'Cripta', FORMAS.cruz, '<path d="M4 12H44V41H4Z"/><path d="M11 41V27Q11 17 24 17T37 27V41Z"/><path d="M24 22V33M19.5 26H28.5M4 12L10 7M15 12L21 7M26 12L32 7M37 12L43 7"/>'],
+  ['cueva', 'Cueva', FORMAS.cueva, '<path d="M3 41L9 22L17 15L25 6L34 14L40 25L45 41Z"/><path d="M13 41Q12 26 24 24T35 41Z"/><path d="M19 25L21 31L23 24M27 24L28.5 29L31 26"/>']
+];
+const NOMBRE_TIPO = { raso: 'Al raso', hielo: 'Caverna de hielo', mental: 'Construcción mental', viviente: 'Viviente', agua: 'Bajo el agua', barco: 'Barco', carro: 'Laboratorio móvil', nube: 'Volador' };
+function tipoLab(lab, sc) {
+  lab = lab || {}; sc = sc || {};
+  const V = lab.vd || [], hay = n => V.some(x => x.n === n), texto = String(lab.desc || '') + ' ' + V.map(x => x.nota || '').join(' ');
+  const k = hay('Al Raso') ? 'raso' : hay('Caverna de Hielo') ? 'hielo' : hay('Construcción Mental') ? 'mental' : hay('Viviente') ? 'viviente' : hay('Subacuático') ? 'agua'
+    : hay('Móvil') ? (/barco|nave|nav[ií]o|galera|buque/i.test(texto) ? 'barco' : 'carro') : hay('Volador') ? 'nube' : '';
+  if (k) return { k: k, n: NOMBRE_TIPO[k], fijo: true };
+  const t = TIPOS_LAB.find(q => q[0] === lab.tipo) || TIPOS_LAB.find(q => q[0] === (hay('Subterráneo') ? (/cueva|caverna|gruta/i.test(texto) ? 'cueva' : 'cripta') : lab.forma === 'irregular' ? 'cueva' : hay('Palaciego') ? 'salon'
+    : sc.donde === 'torre' || hay('Elevado') ? 'torre' : sc.donde === 'cabana' || hay('Edificio Dedicado') ? 'casa' : 'torre'));
+  return { k: t[0], n: t[1] };
+}
 const choca = (a, b, m) => {   // two turned rectangles { x, y, w, d, g } closer than m
   const ejes = [a.g, a.g + 90, b.g, b.g + 90], dx = b.x - a.x, dy = b.y - a.y;
   return ejes.every(g => {
@@ -203,13 +223,14 @@ function trazaLab(lab, D, sc, intento, comp) {
   const tiene = n => vds.some(x => x.n === n || (/Mágica$/.test(x.n) && x.alt === n)), cuantos = n => vds.filter(x => x.n === n).length;
   const luzM = vds.find(x => x.n === 'Iluminación Mágica');
   const texto = String(lab.desc || '') + ' ' + vds.map(x => x.nota || '').join(' ');
+  const tipo = tipoLab(lab, sc), delTipo = !tipo.fijo && TIPOS_LAB.find(q => q[0] === lab.tipo);
   const raso = tiene('Al Raso'), sotano = tiene('Subterráneo'), hielo = tiene('Caverna de Hielo');
   const barco = tiene('Móvil') && /barco|nave|nav[ií]o|galera|buque/i.test(texto);
 
   // ---- la sala y sus cámaras
   const area = areaDe(car['Tamaño']), elegida = FORMAS_SALA.find(q => q[0] === lab.forma);
   const forma = elegida ? elegida[2] : tiene('Forma Inadecuada') ? FORMAS.larga : tiene('Construcción Propicia') ? FORMAS.poligono(/pent[aá]/i.test(texto) ? 5 : /oct[aóo]g/i.test(texto) ? 8 : 6) : tiene('Viviente') || tiene('Construcción Mental') ? FORMAS.viva
-    : hielo || (sotano && /cueva|caverna|gruta/i.test(texto)) ? FORMAS.cueva : barco ? FORMAS.casco : FORMAS.circulo;
+    : hielo || (sotano && /cueva|caverna|gruta/i.test(texto)) ? FORMAS.cueva : barco ? FORMAS.casco : delTipo ? delTipo[2] : FORMAS.circulo;
   const aPie = !tiene('Elevado') && !sotano && !tiene('Volador') && sc.donde !== 'torre' && (tiene('Edificio Dedicado') || tiene('Vulnerable') || tiene('Móvil') || sc.donde === 'cabana');
   const suyas = Array.isArray(lab.camaras) ? lab.camaras.filter(Boolean) : null, propias = delSanctum(sc);
   let cams = [];
@@ -300,6 +321,8 @@ function trazaLab(lab, D, sc, intento, comp) {
   const dentro = (x, y, m) => Math.hypot(x, y) <= rl(Math.atan2(y, x) / RAD) - m;
   const cabe = (o, m) => { const cs = Math.cos(o.g * RAD), sn = Math.sin(o.g * RAD); return [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]].every(([a, b]) => { const u = a * o.w / 2, v = b * o.d / 2; return dentro(o.x + u * cs - v * sn, o.y + u * sn + v * cs, m); }); };
 
+  // ---- lo mismo, sin dibujar: con esto se levanta la vista en 3D (lab3d.js). Medidas en px del plano (U por metro); e, su entrada en la leyenda
+  const tres = { tipo: tipo.k, U: U, piezas: [], suelo: [], fuera: [], camaras: [], tabiques: [], puertas: [], gestos: [] };
   // ---- lo que se numera: { n, k: grupo, nom, tip }
   const entradas = [];
   const apunta = (grupo, nom, t) => { const x = { n: 0, k: grupo, nom: nom, tip: t }; entradas.push(x); return x; };
@@ -392,6 +415,7 @@ function trazaLab(lab, D, sc, intento, comp) {
       puestos.push(o);
       ocupa += m2; c[0]++;
       capas.cosas += g_(x, '<rect x="' + -w / 2 + '" y="' + -d / 2 + '" width="' + w + '" height="' + d + '" fill="#fff" fill-opacity="0"/>' + (cls === 'lp-mag' && dib !== 'runas' ? '<ellipse rx="' + n1(w / 2 + 5) + '" ry="' + n1(d / 2 + 5) + '" fill="#8656cf" fill-opacity=".3"/>' : '') + f(o.g), 'translate(' + n1(o.x) + ' ' + n1(o.y) + ') rotate(' + n1(o.g) + ') scale(' + s + ')', cls);
+      tres.piezas.push({ e: x, k: dib, x: o.x, y: o.y, w: w, d: d, g: o.g, s: s, mag: cls === 'lp-mag', foco: cls === 'lp-foco' });
       marca(x, o.x, o.y, o);
       return o;
     }
@@ -463,6 +487,7 @@ function trazaLab(lab, D, sc, intento, comp) {
       if (!best) continue;
       const o = { x: best[1], y: best[2], w: q * 1.5 * s, d: q * 1.5 * s, g: 0 };
       puestos.push(o);
+      tres.suelo.push({ e: x, k: dib, x: o.x, y: o.y, r: q * s, g: Math.round(azar(dib + i) * 50 - 25) });
       capas.suelo += g_(x, f(), 'translate(' + n1(o.x) + ' ' + n1(o.y) + ') rotate(' + (dib === 'aviso' || dib === 'figura' || dib === 'calavera' || dib === 'arena' ? 0 : Math.round(azar(dib + i) * 50 - 25)) + ') scale(' + (Math.round(s * 100) / 100) + ')');
       marca(x, o.x, o.y, o);
     }
@@ -482,6 +507,7 @@ function trazaLab(lab, D, sc, intento, comp) {
     if (P.s) pisar(e, P.s[0], P.s[1]);
     if (P.f) alrededor.push([e, P.f[0], P.f[1]]);
     const en = d => { capas.encima += g_(e, d); };
+    if (P.g) tres.gestos.push({ g: P.g, n: x.n, e: e, t: (x.nota || '') + ' ' + (x.sel || []).join(' ') });
     switch (P.g) {
       case 'paisaje': { const q = paisaje(x); alrededor.push([e, q, x.n === 'Entorno Natural' ? 12 : 7]); if (x.n === 'Entorno Idílico') alrededor.push([e, 'flor', 6]); break; }
       case 'movil': if (barco) { capas.muro += g_(e, trazo(aro(T + 9), '#7a4a2a', 7)); marca(e, ...pol(rho(150) + T + 9, 150)); } else alrededor.push([e, 'rueda', 4]); break;
@@ -494,6 +520,7 @@ function trazaLab(lab, D, sc, intento, comp) {
         break;
       }
       case 'alfombra': { const [px, py] = oFoco ? [oFoco.x, oFoco.y] : pol(R * .06, 180), q = x.n === 'Palaciego' ? 78 : 58;
+        Object.assign(tres.gestos[tres.gestos.length - 1], { x: px, y: py, r: Math.min(q, .43 * rho(-60)) });
         capas.suelo = g_(e, '<circle cx="' + n1(px) + '" cy="' + n1(py) + '" r="' + n1(Math.min(q, .43 * rho(-60))) + '" fill="#8f2a20" fill-opacity=".72" stroke="#d2a63c" stroke-width="4"/><circle cx="' + n1(px) + '" cy="' + n1(py) + '" r="' + n1(Math.min(q, .43 * rho(-60)) - 9) + '" fill="none" stroke="#d2a63c" stroke-width="1.5" stroke-dasharray="6 4"/>') + capas.suelo; break; }
       case 'cuadricula': { let s = ''; for (let v = -Math.ceil(R / U) * U; v <= R; v += U) s += 'M' + v + ' ' + -R + 'V' + R + 'M' + -R + ' ' + v + 'H' + R; capas.suelo = '<g clip-path="url(#' + id + 'c)">' + g_(e, trazo(s, '#8a6414', 1.2, ' opacity=".42"')) + '</g>' + capas.suelo; marca(e, ...pol(rl(172) * .66, 172)); break; }
       case 'plaga': {
@@ -517,7 +544,7 @@ function trazaLab(lab, D, sc, intento, comp) {
       case 'derrumbe': { const g0 = 150; let s = trazo(linea(vuelta(g => rho(g) + T / 2, g0 - 9, g0 + 9)), '#dcc7a0', T + 2); for (let i = 0; i < 16; i++) { const g = g0 - 10 + mod(i * 7.7, 20), q = pol(rho(g) + T / 2 - 4 - mod(i * 5.3, 26) + 8, g); s += '<path d="M' + n1(q[0]) + ' ' + n1(q[1]) + 'l6 -4l5 4l-3 6l-6 1z" fill="' + (i % 2 ? '#6d625b' : '#93877d') + '" stroke="#1d1614"/>'; } en(s); marca(e, ...pol(rho(g0) - 12, g0)); break; }
       case 'puntas': { const [s] = porMuro(30, 4, g => { if (puertas.some(d => difA(d, g) < 9)) return ''; const a = pol(rl(g - 2) + 1, g - 2), b = pol(rl(g + 2) + 1, g + 2), q = pol(rl(g) - 11, g); return '<path d="' + linea([a, q, b]) + 'Z" fill="#2f2725"/>'; }); en(s); marca(e, ...pol(rl(155) - 8, 155)); break; }
       case 'vigas': { let s = ''; for (let v = -R + 34; v < R - 10; v += 62) s += 'M' + -R + ' ' + v + 'H' + R; capas.encima += '<g clip-path="url(#' + id + 'c)">' + g_(e, trazo(s, '#7a4a2a', 7, ' opacity=".34"')) + '</g>'; marca(e, -.62 * R, 34 + 62 * Math.floor(R / 62) - R + 62); break; }
-      case 'foco': if (oFoco) { const q = Math.max(oFoco.w, oFoco.d) / 2 + 12; let s = '<circle cx="' + n1(oFoco.x) + '" cy="' + n1(oFoco.y) + '" r="' + n1(q) + '" fill="#d2a63c" fill-opacity=".2" stroke="#d2a63c" stroke-width="2"/>'; for (let g = 0; g < 360; g += 20) { const a = pol(q + 3, g), b = pol(q + (g % 40 ? 9 : 15), g); s += trazo(linea([[oFoco.x + a[0], oFoco.y + a[1]], [oFoco.x + b[0], oFoco.y + b[1]]]), '#d2a63c', 2.4); } capas.suelo = g_(e, s) + capas.suelo; marca(e, oFoco.x - q, oFoco.y - q * .7); } break;
+      case 'foco': if (oFoco) { const q = Math.max(oFoco.w, oFoco.d) / 2 + 12; Object.assign(tres.gestos[tres.gestos.length - 1], { x: oFoco.x, y: oFoco.y, r: q }); let s = '<circle cx="' + n1(oFoco.x) + '" cy="' + n1(oFoco.y) + '" r="' + n1(q) + '" fill="#d2a63c" fill-opacity=".2" stroke="#d2a63c" stroke-width="2"/>'; for (let g = 0; g < 360; g += 20) { const a = pol(q + 3, g), b = pol(q + (g % 40 ? 9 : 15), g); s += trazo(linea([[oFoco.x + a[0], oFoco.y + a[1]], [oFoco.x + b[0], oFoco.y + b[1]]]), '#d2a63c', 2.4); } capas.suelo = g_(e, s) + capas.suelo; marca(e, oFoco.x - q, oFoco.y - q * .7); } break;
       case 'agua': { let s = ''; for (let i = 0; i < 26; i++) { const g = i * ORO, q = pol(rl(g) * Math.sqrt(mod(i * .618, 1)) * .93, g); s += '<circle cx="' + n1(q[0]) + '" cy="' + n1(q[1]) + '" r="' + (2 + i % 4) + '" fill="#fff" fill-opacity=".55" stroke="#2f6a88"/>'; } capas.suelo = g_(e, '<path d="' + aro(0) + '" fill="#5fa3c4" fill-opacity=".55"/>') + capas.suelo; en(s); marca(e, ...pol(rl(170) * .72, 170)); break; }
       default:
     }
@@ -531,30 +558,32 @@ function trazaLab(lab, D, sc, intento, comp) {
   if (car['Estética'] !== 0) {
     const v = car['Estética'], e = carE('Estética', v > 0 ? 'La cenefa del suelo: cuanto más rica, más Estética.' : 'El suelo gastado y con manchas: cuantas más, menos Estética.');
     if (v < 0) pisar(e, 'mancha', Math.min(6, -v));
-    else if (!raso) { const f = d => linea(vuelta(g => rl(g) - d, c1 + 2, (cams.length ? c0 : 0) + 358)); capas.suelo = g_(e, trazo(f(9), '#a9762c', 1.6 + Math.min(3, v * .5)) + (v >= 3 ? trazo(f(16), '#a9762c', 5, ' stroke-dasharray="1 9" stroke-linecap="round"') : '') + (v >= 6 ? trazo(f(23), '#8f2a20', 2) : '')) + capas.suelo; const q = pol(rl(200) - 12, 200); marca(e, q[0], q[1]); }
+    else if (!raso) { tres.cenefa = { e: e, v: v }; const f = d => linea(vuelta(g => rl(g) - d, c1 + 2, (cams.length ? c0 : 0) + 358)); capas.suelo = g_(e, trazo(f(9), '#a9762c', 1.6 + Math.min(3, v * .5)) + (v >= 3 ? trazo(f(16), '#a9762c', 5, ' stroke-dasharray="1 9" stroke-linecap="round"') : '') + (v >= 6 ? trazo(f(23), '#8f2a20', 2) : '')) + capas.suelo; const q = pol(rl(200) - 12, 200); marca(e, q[0], q[1]); }
   }
 
   // ---- las cámaras: suelo, muebles, tabiques y puertas
   if (cams.length) {
     let tab = '';
+    const muro = L => { tres.tabiques.push(L); return linea(L); };
     const hueco = (g, Q) => { const d = 13 / (Q * rho(g)) / RAD; return [g - d, g + d]; };
     cams.forEach((q, i) => {
       const Q = Qs[i], [a, b] = arcos[i], m = (a + b) / 2, L = vuelta(g => rho(g), a, b, 1).concat(vuelta(g => rho(g) * Q, a, b, 1).reverse()), re = rho(m), en = enseres[i], [cx, cy] = en ? [en.x, en.y] : pol(re * (1 + Q) / 2 + 2, m);
       let s = '<path d="' + linea(L) + 'Z" fill="' + (tiene('Construcción Mental') ? '#e6d8ff' : '#e3cba4') + '"/>';
       if (en && q[3] === 'escalera') { const t = Math.max(6, en.r); for (let g = 0; g < 360; g += 30) s += trazo(linea([[cx, cy], [cx + t * Math.cos(g * RAD), cy + t * Math.sin(g * RAD)]]), '#3a1a10', 1.3); s += '<circle cx="' + n1(cx) + '" cy="' + n1(cy) + '" r="' + n1(t) + '" fill="none" stroke="#3a1a10" stroke-width="2"/><circle cx="' + n1(cx) + '" cy="' + n1(cy) + '" r="4" fill="#1d1614"/>'; }
       else if (en) s += '<g transform="translate(' + n1(cx) + ' ' + n1(cy) + ') rotate(' + n1(en.g) + ')">' + DIB[en.dib][2]() + '</g>';
+      tres.camaras.push({ e: eCam[i], k: en && q[3] === 'escalera' ? 'escalera' : en ? en.dib : '', x: cx, y: cy, g: en ? en.g : 0, r: en && en.r, suelo: L });
       capas.camaras += g_(eCam[i], s);
       marca(eCam[i], ...pol(re * Q + 13, a + (b - a) * (b - a > 20 ? .2 : .5)), { x: cx, y: cy, w: 1, d: 1, g: 0 });
       // its walls: the inner one, with the gap of its door, and those at its sides (between the entrance and the meeting room, with a way through)
       let g0 = a;
-      puertas.filter(g => g > a && g < b).forEach(g => { const [u, v] = hueco(g, Q); if (u > g0) tab += linea(vuelta(z => rho(z) * Q, g0, u, 2).concat([pol(rho(u) * Q, u)])); g0 = v; });
-      if (b > g0) tab += linea(vuelta(z => rho(z) * Q, g0, b, 2).concat([pol(rho(b) * Q, b)]));
-      if (!i) tab += linea([pol(rho(a) * Q - 3, a), pol(rho(a) - 1, a)]);
+      puertas.filter(g => g > a && g < b).forEach(g => { const [u, v] = hueco(g, Q); if (u > g0) tab += muro(vuelta(z => rho(z) * Q, g0, u, 2).concat([pol(rho(u) * Q, u)])); g0 = v; });
+      if (b > g0) tab += muro(vuelta(z => rho(z) * Q, g0, b, 2).concat([pol(rho(b) * Q, b)]));
+      if (!i) tab += muro([pol(rho(a) * Q - 3, a), pol(rho(a) - 1, a)]);
       const q1 = Math.min(Q, i < cams.length - 1 ? Qs[i + 1] : 1), comun = porSala && ((i === iSala && iEnt === i + 1) || (i === iEnt && iSala === i + 1));
-      tab += comun ? linea([pol(rho(b) * q1 - 3, b), pol(rho(b) * (q1 + (1 - q1) * .4), b)]) + linea([pol(rho(b) * (q1 + (1 - q1) * .85), b), pol(rho(b) - 1, b)]) : linea([pol(rho(b) * q1 - 3, b), pol(rho(b) - 1, b)]);
+      tab += comun ? muro([pol(rho(b) * q1 - 3, b), pol(rho(b) * (q1 + (1 - q1) * .4), b)]) + muro([pol(rho(b) * (q1 + (1 - q1) * .85), b), pol(rho(b) - 1, b)]) : muro([pol(rho(b) * q1 - 3, b), pol(rho(b) - 1, b)]);
     });
     capas.camaras += trazo(tab, '#2f2725', 10, ' stroke-linecap="round"');
-    puertas.forEach(g => { const Q = qEn(g), [a, b] = hueco(g, Q), p = pol(rho(a) * Q, a), q = pol(rho(b) * Q, b), L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = pol(-L, g + 18); capas.camaras += trazo('M' + n1(p[0]) + ' ' + n1(p[1]) + 'l' + n1(n[0]) + ' ' + n1(n[1]), '#8a3f22', 4) + trazo('M' + n1(p[0] + n[0]) + ' ' + n1(p[1] + n[1]) + 'A' + n1(L) + ' ' + n1(L) + ' 0 0 0 ' + n1(q[0]) + ' ' + n1(q[1]), '#3a1a10', 1, ' stroke-dasharray="3 3"'); });
+    puertas.forEach(g => { const Q = qEn(g), [a, b] = hueco(g, Q), p = pol(rho(a) * Q, a), q = pol(rho(b) * Q, b), L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = pol(-L, g + 18); tres.puertas.push({ a: p, b: q, f: [p[0] + n[0], p[1] + n[1]] }); capas.camaras += trazo('M' + n1(p[0]) + ' ' + n1(p[1]) + 'l' + n1(n[0]) + ' ' + n1(n[1]), '#8a3f22', 4) + trazo('M' + n1(p[0] + n[0]) + ' ' + n1(p[1] + n[1]) + 'A' + n1(L) + ' ' + n1(L) + ' 0 0 0 ' + n1(q[0]) + ' ' + n1(q[1]), '#3a1a10', 1, ' stroke-dasharray="3 3"'); });
   }
   // the door of the laboratory, in the outer wall: in its entrance or staircase or, in the open air, by itself beside the mark
   {
@@ -564,6 +593,7 @@ function trazaLab(lab, D, sc, intento, comp) {
     const P0 = [pol(rho(a) - 1, a), pol(rho(b) - 1, b)], P1 = [pol(rho(a) + T + 1, a), pol(rho(b) + T + 1, b)], L = Math.hypot(P1[1][0] - P1[0][0], P1[1][1] - P1[0][1]), dx = (P1[1][0] - P1[0][0]) / L, dy = (P1[1][1] - P1[0][1]) / L;
     // (outwards: across the opening, on the side away from the centre)
     const sg0 = (dy * P1[0][0] - dx * P1[0][1]) >= 0 ? 1 : -1, nx = dy * sg0, ny = -dx * sg0;
+    tres.entrada = { e: e, a: a, b: b, gran: gran, x: P1[0][0], y: P1[0][1], x2: P1[1][0], y2: P1[1][1], nx: nx, ny: ny, como: ['Impenetrable', 'Oculto', 'Vulnerable'].filter(tiene) };
     // a leaf from its hinge, open outwards, and the arc of its swing
     const hoja = (h0, ux, uy, l) => { const f = [h0[0] + l * (nx * .94 + ux * .34), h0[1] + l * (ny * .94 + uy * .34)], c = [h0[0] + l * ux, h0[1] + l * uy];
       return '<path d="M' + n1(f[0]) + ' ' + n1(f[1]) + 'A' + n1(l) + ' ' + n1(l) + ' 0 0 ' + ((f[0] - h0[0]) * (c[1] - h0[1]) - (f[1] - h0[1]) * (c[0] - h0[0]) > 0 ? 1 : 0) + ' ' + n1(c[0]) + ' ' + n1(c[1]) + '" fill="none" stroke="#3a1a10" stroke-width="1.2" stroke-dasharray="3 3"/>' + trazo(linea([h0, f]), '#3a1a10', 7, ' stroke-linecap="round"') + trazo(linea([h0, f]), '#b0562f', 4.4, ' stroke-linecap="round"'); };
@@ -577,6 +607,7 @@ function trazaLab(lab, D, sc, intento, comp) {
     const [mx, my] = pol(raso ? rho(entrada) : rl(entrada) - 2, entrada), eM = x => eVd.find(q => q.x.n === x), sinM = eM('Sin Marca de Sanctum');
     if (sc.marca === false || sinM) { if (sinM) { capas.encima += g_(sinM.e, '<g transform="translate(' + n1(mx) + ' ' + n1(my) + ')"><circle r="15" fill="#fff" fill-opacity="0"/><path d="M-12 0L0 -12L12 0L0 12Z" fill="none" stroke="#a82a1e" stroke-width="2" stroke-dasharray="4 3"/><path d="M-7 -7L7 7M7 -7L-7 7" stroke="#a82a1e" stroke-width="2.6"/></g>'); marca(sinM.e, mx, my, { x: mx, y: my, w: 26, d: 26, g: 0 }); } }
     else { const e = apunta('cam', 'Marca de Sanctum', tip('Marca de Sanctum', '', sc.nombres ? 'Con ' + sc.nombres : '', 'Los sancta deben estar claramente señalizados con el símbolo de un círculo inscrito en un cuadrado cruzado por dos líneas diagonales y con el nombre de su propietario. («Alianzas», pág. 140)'));
+      tres.marca = { e: e, x: mx, y: my, g: entrada };
       capas.encima += g_(e, '<g transform="translate(' + n1(mx) + ' ' + n1(my) + ')"><path d="M-14 0L0 -14L14 0L0 14Z" fill="#f4e6c6" fill-opacity=".75" stroke="#1d1614" stroke-width="1.8"/><circle r="9.9" fill="none" stroke="#1d1614" stroke-width="1.5"/><path d="M-14 0H14M0 -14V14" stroke="#1d1614" stroke-width="1.5"/></g>'); marca(e, mx, my, { x: mx, y: my, w: 26, d: 26, g: 0 }); }
     const [ex, ey] = iEnt >= 0 ? pol(rho(arcos[iEnt][0] / 2 + arcos[iEnt][1] / 2) + T / 2, arcos[iEnt][0] / 2 + arcos[iEnt][1] / 2) : pol(rho(gPuerta) + T / 2, gPuerta), gE = gPuerta;
     [['Impenetrable', '<rect x="-24" y="-9" width="48" height="18" fill="#8d8279" stroke="#1d1614" stroke-width="1.6"/><path d="M-24 0H24M-12 -9V0M8 -9V0M-2 0V9M15 0V9" stroke="#1d1614" stroke-width="1.4"/>'], ['Oculto', '<rect x="-22" y="-9" width="44" height="18" rx="4" fill="#4a403a" stroke="#f4e6c6" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M-4 -3Q-4 -6 0 -6T4 -3Q4 -1 0 1M0 4.6V5" stroke="#f4e6c6" stroke-width="2" fill="none" stroke-linecap="round"/>'], ['Vulnerable', '<rect x="-20" y="-9" width="40" height="18" fill="#dcc7a0"/><path d="M-20 -9V9M20 -9V9" stroke="#a82a1e" stroke-width="3"/><path d="M0 14V-10M-5 -4L0 -10L5 -4" stroke="#a82a1e" stroke-width="2.4" fill="none" transform="rotate(180)"/>']]
@@ -589,7 +620,7 @@ function trazaLab(lab, D, sc, intento, comp) {
     const cola = [], tot = Math.max(...alrededor.map(q => q[2]));
     for (let i = 0; i < tot; i++) alrededor.forEach(q => { if (i < q[2]) cola.push(q); });
     const n = cola.length, sE = (R < 130 ? .8 : 1) * (n > 22 ? .8 : 1);
-    cola.forEach(([x, dib], i) => { const g = 100 + i * 360 / n, q = pol(rho(g) + T + extra + 21 * sE + (i % 2 ? 6 : 0), g); capas.fuera += g_(x, FUERA[dib][1](), 'translate(' + n1(q[0]) + ' ' + n1(q[1]) + ') scale(' + (Math.round(sE * 100) / 100) + ')'); marca(x, q[0], q[1], { x: q[0], y: q[1], w: 26, d: 26, g: 0 }); });
+    cola.forEach(([x, dib], i) => { const g = 100 + i * 360 / n, q = pol(rho(g) + T + extra + 21 * sE + (i % 2 ? 6 : 0), g); tres.fuera.push({ e: x, k: dib, x: q[0], y: q[1], s: sE }); capas.fuera += g_(x, FUERA[dib][1](), 'translate(' + n1(q[0]) + ' ' + n1(q[1]) + ') scale(' + (Math.round(sE * 100) / 100) + ')'); marca(x, q[0], q[1], { x: q[0], y: q[1], w: 26, d: 26, g: 0 }); });
   }
   // las luces
   if (luces.n) {
@@ -598,6 +629,9 @@ function trazaLab(lab, D, sc, intento, comp) {
     capas.luces = g_(luces.e, s);
     if (q) marca(luces.e, q[0] * .97, q[1] * .97);
   }
+  const muestra = f => Array.from({ length: 361 }, (_, g) => f(g));
+  Object.assign(tres, { rho: muestra(rho), rl: muestra(rl), T: T, R: R, c0: c0, c1: cams.length ? c1 : c0, luces: { e: luces.e, n: luces.n, col: luces.col }, oscuro: oscuro, invisible: tiene('Invisible'), rampas: puertas,
+    ruina: tiene('Ruinoso') || tiene('Destrozado'), lujo: tiene('Palaciego') || tiene('Opulento'), elevado: tiene('Elevado') || tiene('Cima Montañosa'), paisaje: raso || tiene('Entorno Natural') ? paisaje(vds.find(x => x.n === 'Entorno Natural') || {}) : '' });
   if (tiene('Invisible')) capas.cosas = '<g opacity=".32">' + capas.cosas + '</g>';
 
   // ---- lo que no se puede situar, en sellos
@@ -656,7 +690,7 @@ function trazaLab(lab, D, sc, intento, comp) {
     sellos.sort((a, b) => a.n - b.n).forEach((x, i) => {
       const fila = Math.floor(i / por), enF = Math.min(por, sellos.length - fila * por), cx = (x0 + x1) / 2 + (i % por - (enF - 1) / 2) * rS * 2.6, cy = yF + rS + 6 * z + fila * rS * 2.5, col = { vir: '#a9762c', def: '#a82a1e', mag: '#6a3fb4' }[x.k] || '#6d625b';
       let b = ''; for (let g = 0; g < 360; g += 15) { const q = pol(rS * (g % 30 ? 1.06 : .95), g); b += (g ? 'L' : 'M') + n1(cx + q[0]) + ' ' + n1(cy + q[1]); }
-      pie += g_(x, '<path d="' + b + 'Z" fill="' + col + '" stroke="#3a1a10" stroke-width="' + n1(z) + '" stroke-linejoin="round"/><circle cx="' + n1(cx) + '" cy="' + n1(cy) + '" r="' + n1(rS * .74) + '" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="' + n1(z) + '"/>' + txt(cx, cy + 6 * z, x.n, '#fff', 18 * z));
+      pie += g_(x, '<path d="' + b + 'Z" fill="' + col + '" stroke="#3a1a10" stroke-width="' + n1(z) + '" stroke-linejoin="round"/><circle cx="' + n1(cx) + '" cy="' + n1(cy) + '" r="' + n1(rS * .74) + '" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="' + n1(z) + '"/>' + txt(cx, cy + 6 * z, x.n, '#fff', 18 * z, ' class="lp-n"'));
     });
     yF += Math.ceil(sellos.length / por) * rS * 2.5 + 10 * z;
   }
@@ -675,7 +709,7 @@ function trazaLab(lab, D, sc, intento, comp) {
     + capas.piso + capas.suelo + '<g filter="url(#' + id + 's)">' + capas.camaras + '</g><g filter="url(#' + id + 's)">' + capas.cosas + '</g>' + capas.encima
     + (oscuro ? '<path d="' + aro(0) + '" fill="#0d1026" fill-opacity="' + oscuro + '" pointer-events="none"/>' : '') + (capas.luces || '') + numeros + pie + '</svg>';
   svg = svg.replace(/data-e="(\d+)"/g, (_, i) => 'data-n="' + entradas[i].n + '" data-tip="' + esc(entradas[i].tip) + '"');
-  return { svg: svg, leyenda: enOrden, noCabe: noCabe, pena: pena, piezas: piezas, espacio: { compactos: nComp,  total: area + aFuera(), sala: aSala, hab: area + aFuera() - aSala, ocupado: ocupa, tope: tope } };
+  return { id: lab._id || '', svg: svg, tres: tres, tipo: tipo, leyenda: enOrden, noCabe: noCabe, pena: pena, piezas: piezas, espacio: { compactos: nComp,  total: area + aFuera(), sala: aSala, hab: area + aFuera() - aSala, ocupado: ocupa, tope: tope } };
 }
 
 /* cuántas cosas del laboratorio no tienen sitio: para saber si algo más cabe (el editor) */
@@ -683,20 +717,49 @@ const faltaSitio = (lab, D, sc) => modeloLab(lab, D, sc).noCabe.reduce((s, x) =>
 const lista = L => (L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' y ' + L[L.length - 1]);
 const GRUPOS = [['cam', 'Cámaras'], ['equ', 'Equipo necesario'], ['ele', 'Otros elementos'], ['vir', 'Virtudes'], ['def', 'Defectos'], ['mag', 'Objetos mágicos y hechizos'], ['car', 'Características que se ven']];
 /* el esquema con su leyenda y sus tooltips: al señalar algo se marca también en el otro sitio. d: { lab, D, sc } */
+const K_NUM = 'em-lab-numeros';
+/* the schema that is in 3D, { id, el }: when the page is drawn again the new one goes on in 3D; once it has really gone (lab3d.js says so), it starts in 2D */
+let en3 = null;
 function esquemaLab() {
   const plano = h('div', { class: 'lp-plano' }), ley = h('div', { class: 'lp-ley' }), pie = h('p', { class: 'fh' }), sitio = h('div', { class: 'lp-sitio' }), no = h('div', { class: 'lp-no', role: 'status' });
   const el = tipOn(h('div', { class: 'lp' }, [sitio, no, plano, ley, pie]), { clase: 'lp-tip', bajo: true });
-  const senala = n => el.querySelectorAll('[data-n]').forEach(x => x.classList.toggle('on', n != null && x.dataset.n === n));
+  const senala = n => { el.querySelectorAll('[data-n]').forEach(x => x.classList.toggle('on', n != null && x.dataset.n === n)); if (v3) v3.senala(n == null ? 0 : Number(n)); };
+  // the two views: the plan, always the first, and the 3D one (lab3d.js, loaded when it is asked for and closed on going back to the plan).
+  // The numbers can be hidden in both and in the legend: that is kept in this browser
+  let v3 = null, m = null, vista = 'plano', pide = 0, num_ = true;
+  try { num_ = localStorage.getItem(K_NUM) !== '0'; } catch (e) { /* sin almacén */ }
+  const bot = [['plano', '2D'], ['3d', '3D']].map(([k, t]) => h('button', { type: 'button', 'data-v': k, onclick: () => { vista = k; en3 = k === '3d' ? { id: m.id, el: el } : null; pinta(); } }, t));
+  const vistas = h('div', { class: 'lp-vistas', role: 'group', 'aria-label': 'Vista del laboratorio' }, bot), sitio3 = h('div', { class: 'lp-3d', hidden: true });
+  const bNum = h('button', { type: 'button', class: 'lp-bnum', title: 'Mostrar u ocultar los números', onclick: () => { num_ = !num_; try { localStorage.setItem(K_NUM, num_ ? '1' : '0'); } catch (e) { /* sin almacén */ } conNum(); } }, 'Números');
+  const conNum = () => { el.classList.toggle('sin-num', !num_); bNum.setAttribute('aria-pressed', String(num_)); if (v3) v3.numeros(num_); };
+  const mandos = h('div', { class: 'lp-mandos' }, [bNum, vistas]);
+  plano.before(sitio3); sitio.append(mandos); conNum();
+  const marcaBot = v => bot.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  const enPlano = () => { plano.hidden = false; sitio3.hidden = true; marcaBot('plano'); textoPie(false); };
+  const textoPie = en3 => { const sellos = m.leyenda.filter(x => x.sello).length; pie.textContent = en3 ? 'Arrastra para girarlo; rueda o dos dedos para acercarte. Toca algo para saber qué es.'
+    : 'A escala. Al pasar el ratón por el esquema o por la leyenda sale lo que es cada cosa.' + (sellos ? ' Los sellos de abajo son lo que no tiene un sitio en la planta.' : ''); };
+  async function pinta() {
+    const yo = ++pide;
+    if (vista !== '3d') { enPlano(); if (v3) { v3.cierra(); v3 = null; } return; }
+    if (!v3) {
+      enPlano(); marcaBot('3d');
+      try { const M = await import('./lab3d.js'); if (yo !== pide) return; v3 = M.vistaLab(sitio3, { senala: n => senala(n ? String(n) : null), ido: () => { if (en3 && en3.el === el) en3 = null; } }); v3.numeros(num_); }
+      catch (e) { if (yo !== pide) return; console.warn('Laboratorio en 3D:', e); vista = 'plano'; vistas.hidden = true; enPlano(); return; }
+    }
+    plano.hidden = true; sitio3.hidden = false; marcaBot('3d'); textoPie(true); v3.pon(m);
+  }
   const de = ev => { const x = ev.target.closest && ev.target.closest('[data-n]'); return x ? x.dataset.n : null; };
   el.addEventListener('pointerover', ev => senala(de(ev)));
   el.addEventListener('pointerleave', () => senala(null));
   el.addEventListener('focusin', ev => senala(de(ev)));
   el.addEventListener('focusout', () => senala(null));
   const update = d => {
-    const m = modeloLab(d.lab, d.D, d.sc);
+    const nuevo = !m;
+    m = modeloLab(d.lab, d.D, d.sc);
+    if (nuevo && en3 && en3.id === m.id && !en3.el.isConnected) { vista = '3d'; en3 = { id: m.id, el: el }; }
     plano.innerHTML = m.svg;
     const E = m.espacio, r = v => Math.round(v) + ' m²', dato = (t, v) => h('span', {}, [t + ' ', h('b', { text: v })]);
-    sitio.replaceChildren(dato('Superficie', r(E.total)), dato('Sala', r(E.sala)), dato('Habitaciones', r(E.hab)), dato('Cosas en la sala', r(E.ocupado) + ' de ' + r(E.tope)), ...(E.compactos ? [dato('Muebles compactos', String(E.compactos))] : []));
+    sitio.replaceChildren(h('b', { class: 'lp-tipo', text: m.tipo.n }), dato('Superficie', r(E.total)), dato('Sala', r(E.sala)), dato('Habitaciones', r(E.hab)), dato('Cosas en la sala', r(E.ocupado) + ' de ' + r(E.tope)), ...(E.compactos ? [dato('Muebles compactos', String(E.compactos))] : []), mandos);
     no.hidden = !m.noCabe.length;
     no.replaceChildren(...(m.noCabe.length ? [h('b', { text: m.noCabe.length === 1 ? 'No cabe una cosa' : 'No caben ' + m.noCabe.length + ' cosas' }), h('p', { text: lista(m.noCabe.map(x => x.nom)) + '.' }),
       h('p', { class: 'fh', text: 'No salen en el esquema. Para que quepan, quita otras cosas o habitaciones, o sube el Tamaño o el Perfeccionamiento.' })] : []));
@@ -704,10 +767,9 @@ function esquemaLab() {
       const L = m.leyenda.filter(x => x.k === k);
       return L.length ? h('div', { class: 'lp-g lp-g-' + k }, [h('h4', { text: t }), h('ul', {}, L.map(x => h('li', { tabindex: '0', 'data-n': String(x.n), 'data-tip': x.tip }, [h('b', { text: String(x.n) }), ' ' + x.nom])))]) : null;
     }).filter(Boolean));
-    const sellos = m.leyenda.filter(x => x.sello).length;
-    pie.textContent = 'A escala. Al pasar el ratón por el esquema o por la leyenda sale lo que es cada cosa.' + (sellos ? ' Los sellos de abajo son lo que no tiene un sitio en la planta.' : '');
+    pinta();
   };
   return { el: el, update: update };
 }
 
-export { areaDe, camarasDe, esquemaLab, faltaSitio, FORMAS_SALA, habitacionesVd, modeloLab, PINTA, TIPOS_CAMARA };
+export { areaDe, camarasDe, esquemaLab, faltaSitio, FORMAS_SALA, habitacionesVd, modeloLab, PINTA, TIPOS_CAMARA, TIPOS_LAB, tipoLab };
