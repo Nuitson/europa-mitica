@@ -4,7 +4,7 @@
 const RAD = Math.PI / 180;
 
 function sitios(c) {
-  const { G, D, R, T, P, SF, azar, con, faldon, plancha, terreno, anillo, planta, hay, toon, halo, altura, alto, enPuerta, muro, base, elevado, MODELOS, Pieza } = c;
+  const { G, D, R, T, P, SF, azar, con, faldon, plancha, terreno, anillo, planta, hay, toon, halo, altura, alto, enPuerta, enPaso, muro, base, elevado, MODELOS, Pieza } = c;
   const de = n => D.gestos.find(q => q.n === n), g0 = D.entrada ? (D.entrada.a + D.entrada.b) / 2 : 0, junto = (g, d) => Math.abs(((g - g0 + 180) % 360 + 360) % 360 - 180) < d;
   const llano = ['torre', 'prado', 'plaza'].includes(base) && !elevado && D.tipo !== 'raso', onda = (g, a) => Math.sin(g * RAD * 7 + 1) * a + Math.sin(g * RAD * 13) * a * .6 + (azar(Math.round(g / 9)) - .5) * a;
   const luz = col => new T.MeshBasicMaterial({ color: col, side: T.DoubleSide }), velo = (col, o) => new T.MeshBasicMaterial({ color: col, transparent: true, opacity: o, depthWrite: false, side: T.DoubleSide });
@@ -83,7 +83,7 @@ function sitios(c) {
   if (base === 'tierra' && !elevado) {
     // under the ground: a block of earth higher than the walls, with the grass, the trees and a house on it
     const h = g => alto + .75 + Math.sin(g * RAD * 4) * .08, r = g => SF(g) + 2.3 + onda(g, .1), p2 = [[-1.5, -.9, '#5a4334'], [-.9, .1, '#6e5038'], [.1, 1.4, '#83603f']];
-    anillo(SF, g => r(g) - .02, -1.5, h, con(['roca', '#83603f']), con(['hierba', '#86a854']), enPuerta, .06);
+    anillo(SF, g => r(g) - .02, -1.5, h, con(['roca', '#83603f']), con(['hierba', '#86a854']), enPaso, .06); plancha(r, -.02, con(['roca', '#a08a5c']), 0, 360, SF);
     p2.forEach(([a, b, col], i) => { if (i < 2) faldon(r, b > .04 ? .04 : b, a, r, con(['roca', col])); });
     for (let i = 0; i < 13; i++) { const g = i * 27.7, p = new Pieza(39 + i), [x, z] = P(SF(g) + .7 + azar(i) * 1.1, g); if (junto(g, 14)) continue; if (i % 5 === 2) casa(p, 0, 0, 0, 1, i); else if (i % 5 === 4) p.r(.22, '#9a9088', 0, .1, 0); else p.en(0, 0, 0, i, .8, () => MODELOS.f_arbol(p)); planta(p, null, x, h(g), z, 0, 1, { muro: g }); }
     Object.assign(sale, { suelo: true, fuera: q => ({ y: h(0), muro: true }) });

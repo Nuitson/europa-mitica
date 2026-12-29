@@ -363,6 +363,27 @@ function trazaLab(lab, D, sc, intento, comp, pasillo) {
   let aSala = 0, ocupa = 0;   // the floor of the room and what stands on it, in m²
   for (let g = 0; g < 360; g++) aSala += rl(g) ** 2 * RAD / 2 / (U * U);
   const perf = Math.max(0, car['Perfeccionamiento']), tope = aSala * Math.min(LLENO_MAX, (tiene('Angosto') ? .75 : LLENO) + perf * LLENO_PERF);
+  // the guards, always at the entrance: at both sides of its door, in its chamber or, without one, against the wall of the laboratory;
+  // where there is no room left inside, outside. They keep their place before the furniture
+  const guardias = [];
+  {
+    const n = vds.filter(x => ((PINTA[x.n] || {}).m || [])[1] === 'puerta').length + (Array.isArray(lab.extras) ? lab.extras : []).reduce((t, x) => t + (x && x.t === 'guardia' ? Math.min(12, Math.max(1, Math.round(num(x.q)) || 1)) : 0), 0);
+    const [w, d] = DIB.guardia, cs = Math.cos(gPuerta * RAD), sn = Math.sin(gPuerta * RAD), r0 = rho(gPuerta), paso = tiene('Entrada Majestuosa') ? 30 : 19, en = iEnt >= 0 && enseres[iEnt];
+    const mueble = en && (en.dib && DIB[en.dib] ? { x: en.x, y: en.y, w: DIB[en.dib][0], d: DIB[en.dib][1], g: en.g } : { x: en.x, y: en.y, w: 2 * (en.r || 0), d: 2 * (en.r || 0), g: 0 });
+    const enCuarto = (x, y) => { const g = Math.atan2(y, x) / RAD, h = Math.hypot(x, y), [a, b] = arcos[iEnt], z = mod(g - a, 360), m = 6 / h / RAD; return z > m && z < b - a - m && h < rho(g) - 2 && h > rho(g) * Qs[iEnt] + 6; };
+    const vale = o => (iEnt < 0 ? cabe(o, 1) : [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [0, 1]].every(([a, b]) => { const u = a * o.w / 2, v = b * o.d / 2, c = Math.cos(o.g * RAD), z = Math.sin(o.g * RAD); return enCuarto(o.x + u * c - v * z, o.y + u * z + v * c); }) && !(mueble && choca(o, mueble, 1)));
+    const C = [];
+    for (let v = 6; v <= 90; v += 3) for (let u = d / 2 + 2; u <= 80; u += 3) for (const l of [1, -1]) C.push([Math.hypot(v, u * 1.4) + (v < w / 2 + 9 ? 60 : 0), r0 - u, v * l]);
+    C.sort((a, b) => a[0] - b[0]);
+    const sitio = (u, v) => ({ x: u * cs - v * sn, y: u * sn + v * cs, w: w, d: d, g: gPuerta + 90 });
+    for (let i = 0; i < n; i++) {
+      const libre = o => !guardias.some(q => choca(o, q, 2)) && !(iEnt < 0 && puestos.some(q => choca(o, q, 1)));
+      const c = C.find(q => { const o = sitio(q[1], q[2]); return vale(o) && libre(o); });
+      const o = c ? sitio(c[1], c[2]) : (() => { const k = guardias.filter(q => q.fuera).length, v = (k % 2 ? -1 : 1) * (paso + w / 2 + 6 + (w + 3) * (k >> 1)), g = gPuerta + v / r0 / RAD, [x, y] = pol(rho(g) + (raso ? 3 : 15) + d / 2 + 4, g); return { x: x, y: y, w: w, d: d, g: g + 90, fuera: true }; })();
+      guardias.push(o);
+    }
+    if (iEnt < 0) puestos.push(...guardias.filter(o => !o.fuera));
+  }
   let golpe = 0;
   // «Angosto»: el pasillo, con sus dos paredes de muro a muro, los tabiques de través, hasta el muro, y la entrada de cada cuarto
   // en las puntas: junto a la puerta y al fondo.
@@ -449,17 +470,16 @@ function trazaLab(lab, D, sc, intento, comp, pasillo) {
   function coloca(x, dib, modo, ang, fr, esc_, clave, cls, c) {
     const [w, d, f] = DIB[dib], s = esc_ || 1, m2 = w * d * s * s / (U * U);
     let modos = [modo];
-    if (modo === 'puerta') { const g = (entrada == null ? 90 : entrada) + (puestos.filter(q => q.guardia).length ? 24 : -24); ang = g; fr = .72; modos = ['libre']; }
+    const puesto = dib === 'guardia' && guardias.shift();
     if (modo === 'muro') modos.push('libre');
-    if (ocupa + m2 > tope) return null;
+    if (!puesto && ocupa + m2 > tope) return null;
     for (const m of modos) {
-      const o = busca(w * s, d * s, m, ang, fr, clave || dib);
+      const o = puesto || busca(w * s, d * s, m, ang, fr, clave || dib);
       if (!o) continue;
-      if (modo === 'puerta') o.guardia = true;
-      puestos.push(o);
-      ocupa += m2; c[0]++;
+      if (!puesto) { puestos.push(o); ocupa += m2; }
+      c[0]++;
       capas.cosas += g_(x, '<rect x="' + -w / 2 + '" y="' + -d / 2 + '" width="' + w + '" height="' + d + '" fill="#fff" fill-opacity="0"/>' + (cls === 'lp-mag' && dib !== 'runas' ? '<ellipse rx="' + n1(w / 2 + 5) + '" ry="' + n1(d / 2 + 5) + '" fill="#8656cf" fill-opacity=".3"/>' : '') + f(o.g), 'translate(' + n1(o.x) + ' ' + n1(o.y) + ') rotate(' + n1(o.g) + ') scale(' + s + ')', cls);
-      tres.piezas.push({ e: x, k: dib, x: o.x, y: o.y, w: w, d: d, g: o.g, s: s, mag: cls === 'lp-mag', foco: cls === 'lp-foco' });
+      tres.piezas.push({ e: x, k: dib, x: o.x, y: o.y, w: w, d: d, g: o.g, s: s, mag: cls === 'lp-mag', foco: cls === 'lp-foco', fuera: !!o.fuera });
       marca(x, o.x, o.y, o);
       return o;
     }
