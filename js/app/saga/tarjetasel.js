@@ -16,7 +16,7 @@ function tarjetasSel(rotulo, ops, valor, onChange, o) {
   return h('div', { class: 'fld tjs-f', role: 'radiogroup', 'aria-labelledby': id, 'aria-required': o.req ? 'true' : null }, [
     h('span', { class: 'fl', id: id }, [rotulo, o.req ? h('abbr', { class: 'req-m', title: 'Obligatorio' }, ' *') : null]),
     h('div', { class: 'tjs' }, ops.map(x => (x.clic ? h('button', { type: 'button', class: 'tjs-o', onclick: x.clic }, dentro(x))
-      : h('label', { class: 'tjs-o' }, [h('input', { type: 'radio', name: id, value: x.v, checked: String(x.v) === String(valor) ? true : null, onchange: () => onChange(x.v) })].concat(dentro(x)))))),
+      : h('label', { class: 'tjs-o' + (/^m-/.test(x.ic) ? ' sin-ico' : '') }, [h('input', { type: 'radio', name: id, value: x.v, checked: String(x.v) === String(valor) ? true : null, onchange: () => onChange(x.v) })].concat(dentro(x)))))),
     o.nota ? h('span', { class: 'fh', text: o.nota }) : null]);
 }
 /* la estación en tarjetas y el año (d: { anio, est }), como seasonPicker (core.js) */

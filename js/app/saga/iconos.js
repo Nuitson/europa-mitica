@@ -104,6 +104,10 @@ const ICONOS = {
   ajedrez: SV('<path d="M8 20h8M9 20l1-6h4l1 6"/><path d="M10 14c-2-1-2-5 0-6a2.5 2.5 0 114 0c2 1 2 5 0 6"/>')
 };
 
+/* los de las magias no herméticas («m-…»): grabados de img/iconos-magia.svg, que solo se baja al verlos. Los nombres son los id de ese archivo */
+const MAGIA = 'copa-serpiente boca-fuego flor-marchita diablo tridente muneco espectro garra-corazon mal-ojo circulo-vela hoz-espiritu demonio-cadenas mando-demonio corazon-ojo manzana lapida-clavo cuernos-nudo calavera-vela mano-tumba sello-salomon ojo-lampara genio pacto palma bolsa-candado alma-fuera bota-alada mano-difusa escoba piedra-runica hombre-lobo fantasma-farol senda-luna fantasmas voz-suenos robar-corazon laud sueno piedra-rostro abeja tercer-ojo alas-bien-mal cuervo elementos mano-llama cuenco-ojo mortero-hierbas pata-hoja brazo-tatuado pergamino-sello hacha-arpa templo libro-dados drago mascara-humo baston-bola huso hoguera viento-norte ojo-presa escudo-presa estaca saquito astrolabio zodiaco lira setas espinas libro-halo angel ojo-espiral sirena lupa zorro-pajaro oracion meditacion azucena bendicion espada-alada paloma horquilla-agua zarza langosta soplo mascaras cuerno-pajaro manos-luz corazon-alado lampara-halo piel-lobo caldero';
+MAGIA.split(' ').forEach(k => { ICONOS['m-' + k] = '<svg class="ic-magia" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><use href="img/iconos-magia.svg#' + k + '"/></svg>'; });
+
 /* the name of an Ability → its drawing (the first rule that fits wins) */
 const POR_NOMBRE = [
   [/ajedrez/, 'ajedrez'], [/atencion/, 'ojo'], [/atletismo/, 'pesa'], [/cazar/, 'cuerno'], [/cirugia/, 'tijeras'], [/medicina/, 'mortero'], [/concentracion/, 'vela'], [/precision/, 'diana'],

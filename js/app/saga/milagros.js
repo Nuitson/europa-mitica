@@ -19,6 +19,7 @@ const METODOS = [['Invocación', 'Invocation', 'Comunicación', ['Abjuración', 
   ['Pureza', 'Purity', 'Vitalidad', ['Abjuración', 'Maldición', 'Intervención', 'Trascendencia'], 'Merkavah']];
 const PODERES = [['Abjuración', 'Adjuration'], ['Bendición', 'Blessing'], ['Maldición', 'Malediction'], ['Maldecir', 'Cursing'], ['Intervención', 'Intervention'], ['Trascendencia', 'Transcendence'],
   ['Comprensión', 'Understanding'], ['Maravillas', 'Wonders']];
+const IC = { Invocación: 'm-corazon-alado', Meditación: 'm-meditacion', Pureza: 'm-azucena', Abjuración: 'm-palma', Bendición: 'm-bendicion', Maldición: 'm-langosta', Maldecir: 'm-langosta', Intervención: 'm-espada-alada', Trascendencia: 'm-paloma', Comprensión: 'm-lampara-halo', Maravillas: 'm-zarza' };
 const COSTE = { Invocación: 'Coste: 1 punto de Confianza o de Fe.', Meditación: 'Una hora de meditación (Vitalidad cada diez minutos contra 6).', Pureza: 'Coste: un nivel de Fatiga duradero o una herida leve.' };
 const TRAGEDIA = ['', 'Tragedia menor: una Habilidad a la mitad, un Defecto menor, una herida leve, tres dados de pifia más en todo o un Punto de Deformación.',
   'Tragedia mayor: pierde una Habilidad, un Defecto mayor, una herida grave, una tragedia menor para siempre o un punto de Decrepitud.',
@@ -103,7 +104,7 @@ export function sheetMilagros(pj, c, id) {
     const dibuja = () => {
       poder();
       const elige = (k, x) => { v[k] = x; out.replaceChildren(); dibuja(); };
-      const principal = modo() ? [fichas('Método', mets.map(m => [m[0], nomMet(c, m), lvl(c, m)]), v.met, x => elige('met', x)), podsDe().length ? fichas('Poder', podsDe().map(p => [p[0], p[0], lvl(c, p)]), v.pod, x => elige('pod', x)) : h('p', { class: 'note', text: 'No tiene ningún Poder que use este Método.' }), fila([num('Nivel', v.niv, x => { v.niv = Math.max(1, x); pinta(); }, 1)])]
+      const principal = modo() ? [tarjetasSel('Método', mets.map(m => ({ v: m[0], n: nomMet(c, m), ic: IC[m[0]], da: String(lvl(c, m)) })), v.met, x => elige('met', x)), podsDe().length ? tarjetasSel('Poder', podsDe().map(p => ({ v: p[0], n: p[0], ic: IC[p[0]], da: String(lvl(c, p)) })), v.pod, x => elige('pod', x)) : h('p', { class: 'note', text: 'No tiene ningún Poder que use este Método.' }), fila([num('Nivel', v.niv, x => { v.niv = Math.max(1, x); pinta(); }, 1)])]
         : [fichas('Oportunidad', cortas(OPORTUNIDAD), v.tie, x => elige('tie', x)), fichas('Necesidad', cortas(NECESIDAD), v.nec, x => elige('nec', x)), fila([num('Nivel que se pide', v.niv, x => { v.niv = Math.max(1, x); pinta(); }, 1)])];
       const ops = [num('Aura (bonificación)', v.aura, x => { v.aura = x; pinta(); })];
       if (!modo()) ops.push(num('Concentración', v.con, x => { v.con = x; pinta(); }));
@@ -122,7 +123,7 @@ export function sheetMilagros(pj, c, id) {
       campos.replaceChildren(...principal, info, fila(botones), out, mas('Más opciones', ops));
       pinta();
     };
-    if (mets.length) { const que = h('div'), pon = () => que.replaceChildren(tarjetasSel('Qué hace', [{ v: 'rezar', n: 'Rezar por un milagro', ic: 'rezo' }, { v: 'poder', n: 'Usar un Poder santo', ic: 'halo' }], v.modo, x => { v.modo = x; out.replaceChildren(); pon(); dibuja(); })); if (!fe) v.modo = 'poder'; pon(); sec.appendChild(que); }
+    if (mets.length) { const que = h('div'), pon = () => que.replaceChildren(tarjetasSel('Qué hace', [{ v: 'rezar', n: 'Rezar por un milagro', ic: 'm-oracion' }, { v: 'poder', n: 'Usar un Poder santo', ic: 'm-manos-luz' }], v.modo, x => { v.modo = x; out.replaceChildren(); pon(); dibuja(); })); if (!fe) v.modo = 'poder'; pon(); sec.appendChild(que); }
     sec.append(campos);
     dibuja();
   });

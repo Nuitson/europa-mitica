@@ -10,12 +10,14 @@ import { toast } from './core.js';
 import { auraNow, canWrite, estadoFisico, habAura, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
 import { estres } from './combate.js';
 import { anotaInformidad } from './informidad.js';
-import { chk, cifras, fichas, fila, mas, num, plegable } from './sobreui.js';
+import { chk, cifras, fila, mas, num, plegable } from './sobreui.js';
+import { tarjetasSel } from './tarjetasel.js';
 import { openGeneradorMagia } from '../generadormagia.js';
 import { anotaTirada } from './registrotiradas.js';
 
 const METODOS = [['Libertinaje', 'Debauchery', 'Vitalidad'], ['Encantamiento', 'Incantation', 'Comunicación']];
 const PODERES = [['Consumición', 'Consumption'], ['Diablería', 'Diablerie'], ['Efusión', 'Effusion'], ['Maldición', 'Malediction'], ['Fantasma', 'Phantasm'], ['Psicomaquia', 'Psychomachia']];
+const IC = { Libertinaje: 'm-copa-serpiente', Encantamiento: 'm-boca-fuego', Consumición: 'm-flor-marchita', Diablería: 'm-diablo', Efusión: 'm-tridente', Maldición: 'm-muneco', Fantasma: 'm-espectro', Psicomaquia: 'm-garra-corazon' };
 const lvl = (c, par) => Math.max(habLevel(c, par[0]), habLevel(c, par[1]));
 const RE_DON_FALSO = /^(the-false-gift|don-falso|el-don-falso)$/;
 
@@ -78,11 +80,12 @@ export function sheetMaleficia(pj, c, id) {
     num('Ceremonia (Método de los demás)', v.cer, x => { v.cer = Math.max(0, x); pinta(); }, 0), num('Sacrificio', v.sac, x => { v.sac = Math.max(0, x); pinta(); }, 0),
     num('Jerarquía', v.jer, x => { v.jer = Math.max(0, x); pinta(); }, 0), estCk,
     h('p', { class: 'fh', text: 'Total = Característica del Método (Vitalidad con Libertinaje, Comunicación con Encantamiento) + Método + Poder + aura infernal + Confianza (+3) + vis (+2) + Ceremonia + sacrificio, más el dado de estrés (RoP: Infernal, p. 102). Cada diez niveles que faltan son una pifia y un Punto de Informidad.' })]);
-  // el Método y el Poder, en fichas; «Diseñar maleficio» abre el generador con ellos y, al usar el nivel, los vuelve a poner aquí
+  // el Método y el Poder, en tarjetas; «Diseñar maleficio» abre el generador con ellos y, al usar el nivel, los vuelve a poner aquí
   const arriba = h('div');
   const nivF = num('Nivel', v.niv, x => { v.niv = Math.max(1, x); pinta(); }, 1);
   const elige = (k, x) => { v[k] = x; out.replaceChildren(); dibuja(); };
-  const dibuja = () => { arriba.replaceChildren(fichas('Método', mets.map(m => [m[0], m[0], lvl(c, m)]), v.m, x => elige('m', x)), fichas('Poder', pods.map(p => [p[0], p[0], lvl(c, p)]), v.p, x => elige('p', x))); pinta(); };
+  const tarjetas = L => L.map(p => ({ v: p[0], n: p[0], ic: IC[p[0]], da: String(lvl(c, p)) }));
+  const dibuja = () => { arriba.replaceChildren(tarjetasSel('Método', tarjetas(mets), v.m, x => elige('m', x)), tarjetasSel('Poder', tarjetas(pods), v.p, x => elige('p', x))); pinta(); };
   const disenar = () => openGeneradorMagia('maleficio', { a: v.m, b: v.p, total: total().t, alUsar: (n, d) => {
     if (mets.some(m => m[0] === d.a)) v.m = d.a;
     if (pods.some(p => p[0] === d.b)) v.p = d.b;
