@@ -12,7 +12,8 @@ import { openModal, sel } from './core.js';
 import { esMagico, numv, quedaArm } from './rules.js';
 import { efectoTxt, labCalc } from './laboratory.js';
 import { areaDe, PINTA, TIPOS_CAMARA } from './labplano.js';
-import { DIB, enCuadro, FUERA, OBJETOS, queObjeto, SUELO, VD_DIB } from './labplanodibujos.js';
+import { OBJETOS, queObjeto } from './labplanodibujos.js';
+import { estiloIcono, ICONO } from './labiconos.js';
 
 /* ---------- los iconos de las ocho Características */
 const SV = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
@@ -169,13 +170,11 @@ function abreFichas(o) {
   draw();
   if (matchMedia('(hover: hover)').matches) q.focus();
 }
-/* one drawing of the plan by itself */
-const cuadro = ([q, f]) => h('span', { class: 'labt-ico', 'aria-hidden': 'true', html: '<svg viewBox="' + [-q, -q, 2 * q, 2 * q].join(' ') + '">' + f() + '</svg>' });
-const dibujo = t => cuadro(enCuadro(t));
-/* the picture of a Virtue or a Flaw: its own (VD_DIB) or what it puts in the plan */
+/* the icon of a thing of the plan, or of a Virtue or a Flaw: its own or that of what it puts in the plan (labiconos.js) */
+const dibujo = t => (ICONO[t] == null ? null : h('span', { class: 'labt-ico', 'aria-hidden': 'true' }, [h('span', { class: 'labt-dibujo', style: estiloIcono(t) })]));
 function dibujoVd(n) {
   const P = PINTA[n] || {}, t = P.m || P.s || P.f;
-  return VD_DIB[n] ? cuadro(VD_DIB[n]) : !t ? null : P.m ? dibujo(t[0]) : cuadro((P.s ? SUELO : FUERA)[t[0]]);
+  return dibujo(ICONO[n] != null || !t ? n : t[0]);
 }
 
 /* ---------- lo común a las dos ventanas de Virtudes y Defectos: el orden, la ficha de cada una y los filtros */

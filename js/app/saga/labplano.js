@@ -391,7 +391,7 @@ function trazaLab(lab, D, sc, intento, comp) {
       if (modo === 'puerta') o.guardia = true;
       puestos.push(o);
       ocupa += m2; c[0]++;
-      capas.cosas += g_(x, '<rect x="' + -w / 2 + '" y="' + -d / 2 + '" width="' + w + '" height="' + d + '" fill="#fff" fill-opacity="0"/>' + (cls === 'lp-mag' && dib !== 'runas' ? '<ellipse rx="' + n1(w / 2 + 5) + '" ry="' + n1(d / 2 + 5) + '" fill="#8656cf" fill-opacity=".3"/>' : '') + f(), 'translate(' + n1(o.x) + ' ' + n1(o.y) + ') rotate(' + n1(o.g) + ') scale(' + s + ')', cls);
+      capas.cosas += g_(x, '<rect x="' + -w / 2 + '" y="' + -d / 2 + '" width="' + w + '" height="' + d + '" fill="#fff" fill-opacity="0"/>' + (cls === 'lp-mag' && dib !== 'runas' ? '<ellipse rx="' + n1(w / 2 + 5) + '" ry="' + n1(d / 2 + 5) + '" fill="#8656cf" fill-opacity=".3"/>' : '') + f(o.g), 'translate(' + n1(o.x) + ' ' + n1(o.y) + ') rotate(' + n1(o.g) + ') scale(' + s + ')', cls);
       marca(x, o.x, o.y, o);
       return o;
     }

@@ -218,6 +218,7 @@ saga/hechizossaga.js
 objetosalianzas.js
 saga/sanctumlibro.js
 saga/labplanodibujos.js
+saga/labiconos.js
 saga/reglasalianza.js
 /* precarga:fin */
 `;
