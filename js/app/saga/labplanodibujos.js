@@ -204,7 +204,6 @@ const dibObjeto = o => (OBJETOS[o.dib] || OBJETOS[queObjeto(o)])[2];
 /* ---- lo que se pinta en el suelo: [radio, dibujo] */
 const SUELO = {
   flechas: [22, () => p('M-20 0H20M-15 -5L-20 0L-15 5M15 -5L20 0L15 5M0 -20V20M-5 -15L0 -20L5 -15M-5 15L0 20L5 15', null, '#8a6414', 1.8, op(.75))],
-  apretado: [22, () => p('M-22 0H-6M-11 -5L-6 0L-11 5M22 0H6M11 -5L6 0L11 5M0 -20V-6M0 20V6', null, ROJO, 1.8, op(.75))],
   piedras: [16],
   charco: [22, () => p('M-20 2Q-18 -10 -4 -9T14 -8Q24 0 14 8T-8 10Q-19 11 -20 2Z', AGUA, '#3f7f9e', 1.2, op(.65)) + p('M-9 0Q-4 -4 1 0', null, '#fff', 1.2)],
   mancha: [18],

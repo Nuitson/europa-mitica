@@ -95,7 +95,7 @@ function vistaLab(sitio, op) {
   control.enableDamping = !quieto.matches; control.dampingFactor = .12; control.screenSpacePanning = false; control.minPolarAngle = .02; control.maxPolarAngle = 1.32; control.zoomToCursor = true;
   // on the page, the wheel and a vertical finger keep moving the page: the wheel zooms once the model has been touched; full screen, always
   control.enableZoom = false;
-  const cielo = new T.HemisphereLight('#fff6e4', '#8a6a4a', 1.5), sol = new T.DirectionalLight('#fff0d2', 2.3); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.bias = -.0006; sol.shadow.normalBias = .03;
+  const cielo = new T.HemisphereLight('#fff6e4', '#8a6a4a', 1.5), sol = new T.DirectionalLight('#fff0d2', 2.3); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.bias = -.0006; sol.shadow.normalBias = .06;
   esc.add(cielo, sol, sol.target);
   const C = { uCorte: { value: new T.Vector2(0, 1) } };   // towards the camera, on the ground
   const MAT = { n: toon({ vertexColors: true }), t: new T.MeshBasicMaterial({ color: '#23160f', side: T.BackSide }), l: new T.MeshBasicMaterial({ vertexColors: true }), v: toon({ vertexColors: true, transparent: true, opacity: .42, depthWrite: false }) };
@@ -187,8 +187,9 @@ function vistaLab(sitio, op) {
     else if (base === 'isla' || base === 'nada') { const c = base === 'isla' ? ['roca', '#8a7360'] : ['estrellas', '#7a52c4']; const q = base === 'isla' ? ['hierba', '#86a854'] : ['estrellas', '#a98ae0']; terreno(q[0], q[1], -.02, .75, c[1]); faldon(g => (SF(g) + .7) * .96, -.45, -.9, g => SF(g) * .82, con(c)); faldon(g => SF(g) * .82, -.9, -2.4, g => SF(g) * .12 + azar(Math.floor(g / 12)) * .3, con(c)); const p = new Pieza(6); if (base === 'isla') for (let i = 0; i < 7; i++) { const [x, z] = P(R * 1.05 + azar(i) * .5, i * 51); p.en(x, -1.1 - azar(i + 3), z, i, 1.6, () => MODELOS.f_nube(p)); } planta(p, null, 0, 0, 0); }
 
     // ---- los tabiques y las puertas de dentro
+    const cT = D.tipo === 'casa' || D.tipo === 'barco' || D.tipo === 'carro' ? '#8a5530' : D.tipo === 'hielo' ? '#8cc8e0' : D.tipo === 'mental' ? '#9a78d8' : D.tipo === 'cueva' ? '#7a5c3e' : D.tipo === 'salon' ? '#cbb999' : '#7d736c';
     if (D.tabiques.length) {
-      const p = new Pieza(11), cT = D.tipo === 'casa' || D.tipo === 'barco' || D.tipo === 'carro' ? '#8a5530' : D.tipo === 'hielo' ? '#8cc8e0' : D.tipo === 'mental' ? '#9a78d8' : D.tipo === 'cueva' ? '#7a5c3e' : D.tipo === 'salon' ? '#cbb999' : '#7d736c';
+      const p = new Pieza(11);
       D.tabiques.forEach(L => {
         for (let i = 0; i < L.length - 1; i++) { const a = L[i], b = L[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) / U; if (l < .01) continue; const x = (a[0] + b[0]) / 2 / U, z = (a[1] + b[1]) / 2 / U, ry = -Math.atan2(b[1] - a[1], b[0] - a[0]); p.b(l + .06, TAB, .2, cT, x, 0, z, { ry: ry, st: L.length > 2 }); p.b(l + .08, .07, .26, '#3a2a22', x, TAB, z, { ry: ry, st: true }); }
       });
@@ -215,6 +216,7 @@ function vistaLab(sitio, op) {
     // ---- los muebles, la gente y los objetos
     D.piezas.forEach((q, i) => {
       const x = q.x / U, z = q.y / U, w = q.w / U, d = q.d / U, p = new Pieza(100 + i * 17), f = MODELOS[q.k], de_mano = /^ob_/.test(q.k) || q.k === 'magico';
+      if (q.k === 'pared') { p.b(w, TAB, .2, cT); p.b(w + .02, .07, .26, '#3a2a22', 0, TAB, 0, { st: true }); planta(p, q.e, x, 0, z, -q.g * RAD); return; }   // («Angosto»)
       if (!f) { cartel(q.k, '', 32, Math.max(.7, Math.sqrt(w * d) * 1.3) * q.s, q.e, x, .5 * q.s, z); return; }
       if (de_mano && !/alfombra|automata|armadura/.test(q.k)) {
         p.c(.24, .28, .07, '#c4bab0'); p.c(.13, .16, .42, '#9a9088', 0, .07); p.c(.23, .18, .06, '#c4bab0', 0, .49); planta(p, q.e, x, 0, z, 0, q.s, { fantasma: D.invisible });

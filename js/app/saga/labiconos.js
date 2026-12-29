@@ -14,7 +14,7 @@ const ICONO = {
   columnas: 90, ob_lampara: 91, ob_vela: 92, ob_varita: 93, ob_baston: 94, ob_anillo: 95, ob_amuleto: 96, ob_corona: 97, ob_libro: 98, ob_pergamino: 99, ob_pluma: 100,
   ob_copa: 101, ob_frasco: 102, ob_bolsa: 103, ob_capa: 104, ob_botas: 105, ob_mascara: 106, ob_llave: 107, ob_campana: 108, ob_musica: 109, ob_reloj: 110, ob_gema: 111,
   ob_figurilla: 112, ob_calavera: 113, ob_herramienta: 114, ob_cuerda: 115, ob_espada: 116, ob_daga: 117, ob_hacha: 118, ob_lanza: 119, ob_arco: 120, ob_escudo: 121,
-  ob_armadura: 122, ob_alfombra: 123, ob_escoba: 124, ob_automata: 125, flechas: 126, apretado: 127, piedras: 128, charco: 129, mancha: 130, chispa: 131, quemado: 132,
+  ob_armadura: 122, ob_alfombra: 123, ob_escoba: 124, ob_automata: 125, flechas: 126, Angosto: 127, piedras: 128, charco: 129, mancha: 130, chispa: 131, quemado: 132,
   papeles: 133, grieta: 134, tela: 135, copo: 136, basurero: 137, fuego: 138, caos: 139, huellas: 140, prohibido: 141, calavera: 142, arena: 143, figura: 144,
   ilusion: 145, aviso: 146, moscas: 147, cristales: 148, libre: 149, pico: 150, nube: 151, cienaga: 152, bruma: 153, brujula: 154, peligro: 155, ave: 156, eco: 157,
   viento: 158, 'Entorno Natural': 159, 'Entorno Idílico': 160, 'Móvil': 161, 'Edificio Dedicado': 162, 'Sumamente Organizado': 163, 'Decoración de Calidad': 164,
