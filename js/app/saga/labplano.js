@@ -160,6 +160,12 @@ const areaDe = tam => Math.max(12, M2 + M2_PUNTO * tam);
 const PARTE_HAB = .5, LLENO = .6, SALA_MIN = 26, CON_ENTRADA = 30, M2_ENTRADA = 2.6, M2_GRANDES = 12;
 /* el Perfeccionamiento: cada punto deja llenar algo más el suelo (hasta LLENO_MAX) y cambiar dos muebles por otros más pequeños (COMPACTOS), que
    solo se usan si sin ellos algo no cabe */
+/* y, antes que eso, subir cosas, también solo si falta sitio: con +1, a baldas en la pared; con +2, a una viga; con +3, a un altillo, más largo con
+   cada punto. Lo que se sube no ocupa suelo: queda para los muebles de las Virtudes. Primero, lo corriente (el equipo y los otros elementos) */
+const SUBE = { pared: [1, 'en una balda alta'], techo: [2, 'colgado de una viga'], altillo: [3, 'en el altillo'] };
+const DONDE_SUBE = { estanteria: 'pared', ingredientes: 'pared', herramientas: 'pared', especimenes: 'pared', tablillas: 'pared', adornos: 'pared', hongos: 'pared', vacia: 'pared', caldero: 'techo', maceta: 'techo', jaula: 'techo',
+  cofre: 'altillo', tesoro: 'altillo', cajas: 'altillo', saco: 'altillo', armario: 'altillo', cama: 'altillo', sofa: 'altillo', roto: 'altillo' };
+const ALTOS = /^(estanteria|k_estanteria|armario|chimenea|k_chimenea|espejo|forja|trono|portal|ventana|mapa|encerado|arbol|estatua|monolito|telar|techo|balcon|muro|aguacorriente|rueda|potro|mecanismo|observatorio|bestiamayor|vacia|hongos|especimenes|herramientas)$/;
 const LLENO_PERF = .03, LLENO_MAX = .8, COMPACTOS_PERF = 2;
 /* «Angosto»: el pasillo, de pared a pared, y los cuartos a sus lados: [cuánto se aparta de la puerta, cuántos tabiques de través (dos, a los dos lados)],
    del mejor al más sencillo. Se queda el primero con el que cabe lo mismo que sin él (calculaLab) */
@@ -209,20 +215,34 @@ function calculaLab(lab, D, sc) {
   // when something is left out, other ways of arranging the room, and the one that leaves out the least
   let mejor = null;
   for (let i = 0; i < 8; i++) { const m = trazaLab(lab, D, sc, i); if (!mejor || m.pena < mejor.pena) mejor = m; if (!m.pena || (m.espacio.ocupado > m.espacio.tope * .98 && m.noCabe.every(x => !x.mueb))) break; }
+  // still something out: up go as few things as is enough, as high as its Refinement allows; first the ordinary ones
+  const perf = Math.max(0, Math.round(labCalc(lab || {}, D).car['Perfeccionamiento']));
+  let alto = null;
+  if (mejor.pena && perf && mejor.tres.tipo !== 'raso') {
+    const S = mejor.subibles, prueba = L => {
+      if (!L.length) return;
+      for (let i = 0; i < 5 && mejor.pena; i++) { const a = { n: perf, L: new Map(L.map(q => [q.id, q])) }, m = trazaLab(lab, D, sc, i, null, null, a); if (m.pena < mejor.pena) { mejor = m; alto = a; } }
+    };
+    let antes = 0;
+    for (const suyo of [false, true]) for (let n = 1; n <= Math.min(perf, 3) && mejor.pena; n++) {
+      const L = S.filter(q => SUBE[q.a][0] <= n && (suyo || q.comun));
+      if (L.length > antes) { antes = L.length; prueba(L); }
+    }
+  }
   // still something out: the compact furniture its Refinement allows, as little as is enough (first where the usual one does not fit, then the
   // k that save the most space)
-  const max = mejor.pena ? Math.max(0, Math.round(labCalc(lab || {}, D).car['Perfeccionamiento'])) * COMPACTOS_PERF : 0;
+  const max = mejor.pena ? perf * COMPACTOS_PERF : 0;
   if (max && mejor.piezas.length) {
     const P = mejor.piezas.slice().sort((a, b) => b[1] - a[1]).map(q => q[0]), tope = Math.min(max, P.length);
     for (let k = 0; mejor.pena; k = k ? Math.min(tope, k * 2) : 1) {
-      for (let i = 0; i < 4 && mejor.pena; i++) { const m = trazaLab(lab, D, sc, i, { max: max, ya: new Set(P.slice(0, k)) }); if (m.pena < mejor.pena) mejor = m; }
+      for (let i = 0; i < 4 && mejor.pena; i++) { const m = trazaLab(lab, D, sc, i, { max: max, ya: new Set(P.slice(0, k)) }, null, alto); if (m.pena < mejor.pena) mejor = m; }
       if (k >= tope) break;
     }
   }
-  if (((lab || {}).vd || []).some(x => x.n === 'Angosto')) for (const q of PASILLOS) { const m = trazaLab(lab, D, sc, 1, null, q); if (m.pena <= mejor.pena && m.conPasillo) return m; }
+  if (((lab || {}).vd || []).some(x => x.n === 'Angosto')) for (const q of PASILLOS) { const m = trazaLab(lab, D, sc, 1, null, q, alto); if (m.pena <= mejor.pena && m.conPasillo) return m; }
   return mejor;
 }
-function trazaLab(lab, D, sc, intento, comp, pasillo) {
+function trazaLab(lab, D, sc, intento, comp, pasillo, alto) {
   lab = lab || {}; sc = sc || {};
   const id = 'lp' + (++uid), calc = labCalc(lab, D), car = calc.car, vds = (lab.vd || []).filter(x => D.vd.some(v => v.n === x.n));
   const tiene = n => vds.some(x => x.n === n || (/Mágica$/.test(x.n) && x.alt === n)), cuantos = n => vds.filter(x => x.n === n).length;
@@ -424,9 +444,12 @@ function trazaLab(lab, D, sc, intento, comp, pasillo) {
     const u1 = libreHasta(t => hay(t, v0), 0, 2), u0 = libreHasta(t => hay(t, v0), 0, -2);
     puestos.push(caja((u0 + u1) / 2, v0, u1 - u0, ANCHO_PASILLO - 8));
   }
-  function busca(w, d, modo, ang, fr, clave) {
+  // what is up: { x, y, w, d, g }, over the furniture that is not tall
+  const arriba = [];
+  function busca(w, d, modo, ang, fr, clave, dib) {
     const ladeo = (azar(clave) - .5) * 2 * desorden, sep = tiene('Angosto') ? 1 : Math.max(1.5, 4 - perf * .5);
-    const libre = o => !puestos.some(q => choca(o, q, sep));
+    const sube = dib === '^', alta = !sube && ALTOS.test(dib || '');
+    const libre = o => !puestos.some(q => !(sube && q.bajo) && choca(o, q, sep)) && !((sube || alta) && arriba.some(q => choca(o, q, 1)));
     if (modo === 'muro') {
       const pref = ang == null ? 20 + (golpe++) * ORO : ang;
       for (let i = 0; i <= 90; i++) {
@@ -458,8 +481,62 @@ function trazaLab(lab, D, sc, intento, comp, pasillo) {
   const quiere = (x, n) => { const c = cuenta.get(x) || [0, 0]; c[1] += n; cuenta.set(x, c); return c; };
   const piezas = [];   // what could be compact: [key, m² it saves]
   let nComp = 0;
+  const subibles = [];   // what could go up: { id, a: where, w, d, comun }
+  let nAlto = 0, altillo = null;
+  // the loft and the beam, before the furniture: the loft against the wall, as long as what goes on it, with its ladder
+  if (alto) {
+    const L = [...alto.L.values()].filter(q => q.a === 'altillo').map(q => ({ id: q.id, w: Math.max(q.w, q.d), d: Math.min(q.w, q.d), gira: q.d > q.w })), max = 100 + 60 * (alto.n - 3);
+    for (; L.length && !altillo; L.pop()) {
+      const w = L.reduce((t, q) => t + q.w + 4, 30), d = Math.max(34, ...L.map(q => q.d)) + 8;
+      if (w > max && L.length > 1) continue;
+      for (const g of [212, 160, 110, 60]) {
+        const o = busca(w, d, 'muro', g, null, 'altillo', '^');
+        if (!o) continue;
+        const cs = Math.cos(o.g * RAD), sn = Math.sin(o.g * RAD), en = (u, v) => [o.x + u * cs - v * sn, o.y + u * sn + v * cs], [ex, ey] = en(-w / 2 + 14, d / 2 + 12), esc_ = { x: ex, y: ey, w: 20, d: 22, g: o.g };
+        if (!cabe(esc_, 1) || puestos.some(q => choca(esc_, q, 1))) continue;
+        let u = -w / 2 + 28;
+        altillo = Object.assign(o, { sitios: new Map(L.map(q => { const [x, y] = en(u + q.w / 2, -(d - q.d) / 2 + 3); u += q.w + 4; return [q.id, { x: x, y: y, g: o.g + (q.gira ? 90 : 0) }]; })) });
+        arriba.push(o); puestos.push(esc_); tres.altillo = { x: o.x, y: o.y, w: w, d: d, g: o.g };
+        capas.alto = '<g transform="translate(' + n1(o.x) + ' ' + n1(o.y) + ') rotate(' + n1(o.g) + ')"><rect x="' + n1(-w / 2) + '" y="' + n1(-d / 2) + '" width="' + n1(w) + '" height="' + n1(d) + '" fill="#b5703c" fill-opacity=".28" stroke="#5e3520" stroke-width="2" stroke-dasharray="6 4"/>'
+          + '<path d="M' + n1(-w / 2 + 6) + ' ' + n1(d / 2 - 4) + 'v24M' + n1(-w / 2 + 22) + ' ' + n1(d / 2 - 4) + 'v24' + [2, 8, 14, 20].map(z => 'M' + n1(-w / 2 + 6) + ' ' + n1(d / 2 - 4 + z) + 'h16').join('') + '" fill="none" stroke="#7f4a28" stroke-width="2.4"/></g>';
+        break;
+      }
+    }
+  }
+  // a place along a beam from wall to wall
+  function enViga(w, d) {
+    for (const fr of [.08, -.3, .42]) {
+      const y = R * fr, V = tres.vigas || [], v = V.find(q => q.y === y);
+      if (!v && V.length >= Math.max(1, alto.n - 1)) continue;
+      let a = 0, b = 0; while (dentro(a - 2, y, 0) && a > -2 * R) a -= 2; while (dentro(b + 2, y, 0) && b < 2 * R) b += 2;
+      for (let i = 0; i < 40; i++) {
+        const o = { x: (a + b) / 2 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 12, y: y, w: w, d: d, g: 0 };
+        if (o.x - w / 2 < a + 8 || o.x + w / 2 > b - 8 || !cabe(o, 2) || arriba.some(q => choca(o, q, 3)) || puestos.some(q => q.bajo === false && choca(o, q, 1))) continue;
+        if (!v) (tres.vigas = V).push({ y: y, a: a, b: b });
+        return o;
+      }
+    }
+    return null;
+  }
+  function aLoAlto(x, dib, q, ang, cls, c) {
+    const [w, d, f] = DIB[dib], o = q.a === 'altillo' ? altillo && altillo.sitios.get(q.id) : q.a === 'techo' ? enViga(w, d) : busca(w, d, 'muro', ang == null ? 200 : ang, null, q.id, '^');
+    if (!o) return null;
+    Object.assign(o, { w: w, d: d });
+    if (q.a !== 'altillo') arriba.push(o);
+    c[0]++; nAlto++; x.alto = SUBE[q.a][1];
+    capas.alto = (capas.alto || '') + g_(x, '<rect x="' + (-w / 2 - 2) + '" y="' + (-d / 2 - 2) + '" width="' + (w + 4) + '" height="' + (d + 4) + '" rx="3" fill="#fff" fill-opacity="0"/><g opacity=".82">' + f(o.g) + '</g><rect x="' + (-w / 2 - 2) + '" y="' + (-d / 2 - 2) + '" width="' + (w + 4) + '" height="' + (d + 4) + '" rx="3" fill="none" stroke="#1d1614" stroke-width="1.6" stroke-dasharray="4 3"/>', 'translate(' + n1(o.x) + ' ' + n1(o.y) + ') rotate(' + n1(o.g) + ')', cls);
+    (tres.altos = tres.altos || []).push({ e: x, k: dib, a: q.a, x: o.x, y: o.y, w: w, d: d, g: o.g });
+    marca(x, o.x, o.y, o);
+    return o;
+  }
   function pon(x, dib, modo, ang, fr, esc_, clave, cls) {
     const c = quiere(x, 1), K = (esc_ || 1) === 1 && COMPACTOS[dib], id_ = entradas.indexOf(x) + '|' + (clave || dib);
+    if ((esc_ || 1) === 1 && DONDE_SUBE[dib] && !/^lp-(foco|dist)$/.test(cls || '')) {
+      const q = { id: id_, a: DONDE_SUBE[dib], w: DIB[dib][0], d: DIB[dib][1], comun: x.k === 'equ' || x.k === 'ele' || x.k === 'def' };
+      subibles.push(q);
+      const o = alto && alto.L.has(id_) && aLoAlto(x, dib, q, modo === 'muro' ? ang : null, cls, c);
+      if (o) return o;
+    }
     if (K) piezas.push([id_, DIB[dib][0] * DIB[dib][1] - DIB[K[0]][0] * DIB[K[0]][1]]);
     const queda = K && comp && nComp < comp.max, o = (queda && comp.ya.has(id_) ? null : coloca(x, dib, modo, ang, fr, esc_, clave, cls, c));
     if (o || !queda) return o;
@@ -474,9 +551,10 @@ function trazaLab(lab, D, sc, intento, comp, pasillo) {
     if (modo === 'muro') modos.push('libre');
     if (!puesto && ocupa + m2 > tope) return null;
     for (const m of modos) {
-      const o = puesto || busca(w * s, d * s, m, ang, fr, clave || dib);
+      const o = puesto || busca(w * s, d * s, m, ang, fr, clave || dib, dib);
       if (!o) continue;
       if (!puesto) { puestos.push(o); ocupa += m2; }
+      o.bajo = !ALTOS.test(dib);
       c[0]++;
       capas.cosas += g_(x, '<rect x="' + -w / 2 + '" y="' + -d / 2 + '" width="' + w + '" height="' + d + '" fill="#fff" fill-opacity="0"/>' + (cls === 'lp-mag' && dib !== 'runas' ? '<ellipse rx="' + n1(w / 2 + 5) + '" ry="' + n1(d / 2 + 5) + '" fill="#8656cf" fill-opacity=".3"/>' : '') + f(o.g), 'translate(' + n1(o.x) + ' ' + n1(o.y) + ') rotate(' + n1(o.g) + ') scale(' + s + ')', cls);
       tres.piezas.push({ e: x, k: dib, x: o.x, y: o.y, w: w, d: d, g: o.g, s: s, mag: cls === 'lp-mag', foco: cls === 'lp-foco', fuera: !!o.fuera });
@@ -540,6 +618,19 @@ function trazaLab(lab, D, sc, intento, comp, pasillo) {
   });
   equipo.map((q, i) => { const [w, d] = DIB[q[2]]; return [intento ? -w * d : i, q]; }).sort((a, b) => a[0] - b[0]).forEach(([, q]) => pon(eq[q[0]], q[2], q[3], q[4], q[5], 1, q[0]));
   conM.forEach(q => { const m = PINTA[q.x.n].m; for (let i = 1; i < m[2]; i++) if (!pon(q.e, m[0], m[1], null, null, 1, q.x.n + i)) break; });
+
+  // the floor won by going up, for the Virtues its points still allow: a marked place for each
+  if (nAlto && calc.puntos && ![...cuenta.values()].some(c => c[0] < c[1])) {
+    const e = apunta('car', 'Sitio para otra Virtud', tip('Sitio para otra Virtud', 'Perfeccionamiento ' + sg(car['Perfeccionamiento']), '', 'Quedan puntos libres (Tamaño + Perfeccionamiento): al subir cosas, aquí cabe el mueble de una Virtud nueva.'));
+    for (let i = 0; i < Math.min(3, Math.round(car['Perfeccionamiento']), calc.puntos.limite - calc.puntos.neto); i++) {
+      const w = 48, d = 26, m2 = w * d / (U * U), o = ocupa + m2 <= tope && (busca(w, d, 'muro', 200, null, 'hueco') || busca(w, d, 'libre', 200, .6, 'hueco'));
+      if (!o) break;
+      o.bajo = true; puestos.push(o); ocupa += m2; (tres.huecos = tres.huecos || []).push({ e: e, x: o.x, y: o.y, w: w, d: d, g: o.g });
+      capas.suelo += g_(e, '<rect x="-24" y="-13" width="48" height="26" rx="4" fill="#d2a63c" fill-opacity=".22" stroke="#a9762c" stroke-width="2" stroke-dasharray="5 4"/><path d="M0 -6V6M-6 0H6" stroke="#a9762c" stroke-width="2.4"/>', 'translate(' + n1(o.x) + ' ' + n1(o.y) + ') rotate(' + n1(o.g) + ')');
+      marca(e, o.x, o.y, o);
+    }
+    if (!tres.huecos) entradas.pop();
+  }
 
   // ---- el suelo y los alrededores
   const pisar = (x, dib, n) => {
@@ -719,6 +810,7 @@ function trazaLab(lab, D, sc, intento, comp, pasillo) {
   });
   const pesa = x => { const q = EQUIPO.find(z => eq[z[0]] === x.e); return !q ? 3 : q[0] === 'escritorio' ? 4 : 2; };
   const pena = noCabe.reduce((s, x) => s + (x.mueb ? 1.5 : x.e ? x.faltan * pesa(x) : 0), 0);
+  entradas.filter(x => x.alto).forEach(x => { x.nom += ': ' + x.alto; x.tip += '<span>' + esc('No ocupa suelo, gracias al Perfeccionamiento: ' + x.alto + '.') + '</span>'; });
   entradas.filter(x => x.compacto).forEach(x => { x.nom += ': ' + x.compacto; x.tip += '<span>' + esc('Un mueble más pequeño, gracias al Perfeccionamiento: ' + x.compacto + '.') + '</span>'; });
   const sellos = entradas.filter(x => !fuera.has(x) && !marcas.some(m => m.x === x));
   // the numbers, in the order of the legend
@@ -778,10 +870,10 @@ function trazaLab(lab, D, sc, intento, comp, pasillo) {
     + capas.fuera + capas.muro
     + (conMuro ? trazo(aro(T / 2), '#1d1614', T + 3, ' filter="url(#' + id + 's)"') + trazo(aro(T / 2), 'url(#' + id + 'm)', T) : '')
     + '<path d="' + aro(1) + '" fill="' + piso + '"' + (infinito ? ' fill-opacity=".85"' : '') + '/><path d="' + aro(1) + '" fill="url(#' + id + 'p)"/>'
-    + capas.piso + capas.suelo + '<g filter="url(#' + id + 's)">' + capas.camaras + '</g><g filter="url(#' + id + 's)">' + capas.cosas + '</g>' + capas.encima
+    + capas.piso + capas.suelo + '<g filter="url(#' + id + 's)">' + capas.camaras + '</g><g filter="url(#' + id + 's)">' + capas.cosas + '</g>' + (capas.alto ? '<g filter="url(#' + id + 's)">' + capas.alto + '</g>' : '') + capas.encima
     + (oscuro ? '<path d="' + aro(0) + '" fill="#0d1026" fill-opacity="' + oscuro + '" pointer-events="none"/>' : '') + (capas.luces || '') + numeros + pie + '</svg>';
   svg = svg.replace(/data-e="(\d+)"/g, (_, i) => 'data-n="' + entradas[i].n + '" data-tip="' + esc(entradas[i].tip) + '"');
-  return { id: lab._id || '', svg: svg, tres: tres, conPasillo: paredes.length > 1, tipo: tipo, leyenda: enOrden, noCabe: noCabe, pena: pena, piezas: piezas, espacio: { compactos: nComp,  total: area + aFuera(), sala: aSala, hab: area + aFuera() - aSala, ocupado: ocupa, tope: tope } };
+  return { id: lab._id || '', svg: svg, tres: tres, conPasillo: paredes.length > 1, tipo: tipo, leyenda: enOrden, noCabe: noCabe, pena: pena, piezas: piezas, subibles: subibles, espacio: { compactos: nComp, altos: nAlto,  total: area + aFuera(), sala: aSala, hab: area + aFuera() - aSala, ocupado: ocupa, tope: tope } };
 }
 
 /* cuántas cosas del laboratorio no tienen sitio: para saber si algo más cabe (el editor) */

@@ -261,6 +261,40 @@ function vistaLab(sitio, op) {
       const HF = { chimenea: .5, k_chimenea: .4, forja: 1, brasero: 1, caldero: .2 }[q.k]; if (HF) { halo(x, HF, z, 1.9 * q.s, '#ff9a3a'); if (luces++ < 2) { const pl = new T.PointLight('#ff9540', 2.2, 4, 1.6); pl.position.set(x * .92, HF + .5, z * .92); G.add(pl); } }
     });
     function halo(x, y, z, tam, col) { const s = new T.Sprite(new T.SpriteMaterial({ map: brillo(), color: col, transparent: true, opacity: .5, depthWrite: false })); s.position.set(x, y, z); s.scale.setScalar(tam); s.raycast = () => {}; G.add(s); return s; }
+    // ---- lo que está en alto, gracias al Perfeccionamiento: baldas en la pared, vigas con cosas colgadas y un altillo con su escalera
+    const MA = '#b5703c', MB = '#7f4a28', MC = '#5e3520', YV = Math.max(2.3, alto - .15), YA = 1.75, FR = ['#4aa7d0', '#a970ff', '#58b84a', '#e0b040', '#c8453a'];
+    (D.vigas || []).forEach((v, i) => { const p = new Pieza(950 + i); p.b((v.b - v.a) / U, .15, .15, MB, (v.a + v.b) / 2 / U, YV, v.y / U); if (alto < YV) [v.a + 4, v.b - 4].forEach(x => p.b(.14, YV, .14, MC, x / U, 0, v.y / U)); planta(p, null, 0, 0, 0); });
+    if (D.altillo) {
+      const q = D.altillo, w = q.w / U, d = q.d / U, p = new Pieza(960), n = Math.max(3, Math.round(w / .24));
+      for (let i = 0; i < n; i++) p.b(w / n - .012, .08, d, i % 2 ? MA : '#a9662e', -w / 2 + (i + .5) * w / n, YA, 0, { st: true });
+      p.b(w, .13, .1, MC, 0, YA - .05, d / 2); [-1, 1].forEach(s => { p.b(.1, .13, d, MC, s * (w / 2 - .05), YA - .05, 0); p.b(.12, YA, .12, MC, s * (w / 2 - .06), 0, d / 2 - .06); p.b(.12, YA, .12, MC, s * (w / 2 - .06), 0, -d / 2 + .06); });
+      const x0 = -w / 2 + .62; p.barra([x0, YA + .42, d / 2], [w / 2, YA + .42, d / 2], .03, MB); for (let i = 0, k = Math.max(2, Math.round((w - .62) / .25)); i <= k; i++) { const x = x0 + (w / 2 - x0) * i / k; p.barra([x, YA + .08, d / 2], [x, YA + .42, d / 2], .02, MB); }
+      const xe = -w / 2 + .35, y1 = YA + .4, z0 = d / 2 + .52, z1 = d / 2 + .04; [-.2, .2].forEach(s => p.barra([xe + s, 0, z0], [xe + s, y1, z1], .03, '#d9a25a')); for (let i = 1; i < 8; i++) { const k = i / 8; p.barra([xe - .2, k * y1, z0 + (z1 - z0) * k], [xe + .2, k * y1, z0 + (z1 - z0) * k], .024, '#d9a25a'); }
+      planta(p, null, q.x / U, 0, q.y / U, -q.g * RAD);
+    }
+    (D.altos || []).forEach((q, i) => {
+      const x = q.x / U, z = q.y / U, w = q.w / U, d = q.d / U, p = new Pieza(970 + i * 13), f = MODELOS[q.k], y0 = Math.max(.75, Math.min(1.5, alto - .8));
+      if (q.a === 'altillo') { if (f) p.en(0, 0, 0, 0, q.k === 'armario' ? .55 : 1, () => f(p, q.k === 'armario' ? w / .55 : w, q.k === 'armario' ? d / .55 : d)); planta(p, q.e, x, YA + .08, z, -q.g * RAD); return; }
+      if (q.a === 'techo') {
+        const k = .8, yb = YV - (q.k === 'maceta' ? 1 : 1.25);
+        p.en(0, 0, 0, 0, k, () => (q.k === 'caldero' ? (p.torno([[0, 0], [.3, .05], [.44, .25], [.42, .5], [.36, .6], [.4, .66]], '#3f3f47'), p.c(.35, .35, .03, '#8fe03a', 0, .56, 0, { m: 'l', n: 12 })) : f && f(p, w, d)));
+        [[-.8, 0], [.8, 0]].forEach(([s]) => p.barra([s * w * .38 * k, .5 * k, 0], [0, YV - yb, 0], .014, '#3a2a22', { st: true })); planta(p, q.e, x, yb, z); return;
+      }
+      if (q.k === 'herramientas') { p.b(w, .07, .05, MC, 0, y0 + .5, -d / 2 + .05); for (let j = 0, n = Math.max(3, Math.round(w / .19)); j < n; j++) { const u = -w / 2 + .1 + j * (w - .2) / (n - 1); p.barra([u, y0 + .5, -d / 2 + .1], [u, y0 + .12, -d / 2 + .1], .02, MA); if (j % 2) p.b(.17, .1, .06, '#7b7f8a', u, y0 + .08, -d / 2 + .1); else p.k(.07, .2, '#a9afb8', u, y0 - .04, -d / 2 + .1, { rx: Math.PI }); } planta(p, q.e, x, 0, z, -q.g * RAD); return; }
+      const libros = q.k === 'estanteria' || q.k === 'tablillas', h = Math.min(d, .34), zb = -d / 2 + h / 2;
+      [0, 1].forEach(b => {
+        const y = y0 + b * .44; if (b && y + .3 > Math.max(alto, 1.6)) return;
+        p.b(w, .05, h, MA, 0, y, zb); [-1, 1].forEach(s => p.barra([s * w * .4, y - .2, -d / 2 + .03], [s * w * .4, y, -d / 2 + h * .85], .02, MC));
+        if (libros) for (let j = 0, n = Math.floor((w - .1) / .072); j < n; j++) { if ((j + b * 3) % 9 === 8) continue; p.b(.062, .23 + azar(i * 31 + j + b * 9) * .09, .19, FR[(j * 3 + b) % 5], -w / 2 + .09 + j * .072, y + .05, zb); }
+        else if (q.k !== 'vacia') for (let j = 0, n = Math.floor(w / .19); j < n; j++) { const u = -w / 2 + .11 + j * (w - .22) / Math.max(1, n - 1), c = FR[(j + b * 2) % 5]; if (q.k === 'hongos') { p.c(.03, .04, .1, '#f0e2c6', u, y + .05, zb); p.k(.09, .1, '#c8453a', u, y + .13, zb); } else { p.c(.07, .07, .16, c, u, y + .05, zb, { n: 9 }); p.c(.055, .055, .035, MC, u, y + .21, zb, { n: 9 }); } }
+      });
+      planta(p, q.e, x, 0, z, -q.g * RAD);
+    });
+    (D.huecos || []).forEach((q, i) => {   // the place for one more Virtue
+      const p = new Pieza(990 + i), w = q.w / U, d = q.d / U, R2 = (a, b, l, eje) => { const n = Math.round(l / .16); for (let j = 0; j < n; j += 2) eje ? p.b(.04, .015, .15, '#e0b040', a, 0, b + (j + .5) * l / n, { m: 'l' }) : p.b(.15, .015, .04, '#e0b040', a + (j + .5) * l / n, 0, b, { m: 'l' }); };
+      R2(-w / 2, -d / 2, w); R2(-w / 2, d / 2, w); R2(-w / 2, -d / 2, d, 1); R2(w / 2, -d / 2, d, 1); p.b(.24, .015, .05, '#e0b040', 0, 0, 0, { m: 'l' }); p.b(.05, .015, .24, '#e0b040', 0, 0, 0, { m: 'l' });
+      planta(p, q.e, q.x / U, .02, q.y / U, -q.g * RAD);
+    });
     // ---- por el suelo y por los alrededores
     D.suelo.forEach((q, i) => {
       const x = q.x / U, z = q.y / U, r = q.r / U;
