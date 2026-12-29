@@ -173,7 +173,30 @@ function vistaLab(sitio, op) {
     const conFuera = D.fuera.length > 0 || ['cerca', 'laberinto', 'regio'].some(hay), base = hay('tierra') && !['hielo', 'nube'].includes(D.tipo) ? 'tierra' : tp.base, SF = g => rho(g) + TM, ANCHO = conFuera || base !== 'torre' ? 1.9 : .5;
     const faldon = (r, y0, y1, r2, mat) => { const V = [], Q = []; let l = 0; for (let g = 0; g < 360; g += 3) { const a = P(r(g), g), b = P(r(g + 3), g + 3), c = P(r2(g + 3), g + 3), d = P(r2(g), g), s = Math.hypot(b[0] - a[0], b[1] - a[1]); [[a, y0, l], [b, y0, l + s], [c, y1, l + s], [a, y0, l], [c, y1, l + s], [d, y1, l]].forEach(([w, y, u]) => { V.push(w[0], y, w[1]); Q.push(u / 2, y / 2); }); l += s; } return malla(V, Q, mat); };
     const terreno = (t, col, y, extra, canto, lleno) => { const r = g => SF(g) + (extra || ANCHO) + Math.sin(g * RAD * 5) * .12 + Math.sin(g * RAD * 3 + 1) * .14; plancha(r, y, con([t, col]), 0, 360, lleno ? null : g => rho(g)); faldon(r, y, y - .5, g => r(g) * .97, con(['roca', canto || '#8a6a4a'])); };
-    if (base === 'torre' && !conFuera) { faldon(SF, .01, D.elevado ? -3 : -1.3, g => SF(g) + .1, con(muro)); }
+    // «Elevado»: en lo alto de una torre, con sus pisos, sus ventanas y la escalera que sube por fuera; el suelo queda abajo, H metros, y pequeño
+    const H = D.elevado && ['torre', 'prado', 'plaza', 'tierra'].includes(base) && D.tipo !== 'raso' && !hay('tierra') ? 8.5 : 0;
+    if (H) {
+      const mt = muro[0] === 'entramado' || muro[0] === 'corteza' ? muro : [muro[0], '#' + new T.Color(muro[1]).multiplyScalar(.9).getHexString()], q = PAISAJE[D.paisaje] || ['hierba', '#86a854'];
+      const fuste = y => g => SF(g) * (.9 + .12 * Math.pow(-y / H, 3)), rs = g => R * 1.9 + Math.sin(g * RAD * 5) * .16 + Math.sin(g * RAD * 3 + 1) * .2;
+      faldon(g => SF(g) + .02, .01, -.35, g => SF(g) + .02, con(mt)); faldon(g => SF(g) + .02, -.35, -.8, fuste(-.8), con(mt));
+      for (let y = -.8; y > -H + .01; y -= 1.1) faldon(fuste(y), y, Math.max(-H, y - 1.1), fuste(Math.max(-H, y - 1.1)), con(mt));
+      plancha(rs, -H, con([q[0], q[1]]), 0, 360); faldon(rs, -H, -H - .6, g => rs(g) * .96, con(['roca', '#8a6a4a']));
+      const p = new Pieza(41);
+      [-2.7, -5, -7.3].forEach((y, k) => {
+        for (let g = 0; g < 360; g += 10) { const a = P(fuste(y)(g) + .03, g), b = P(fuste(y)(g + 10) + .03, g + 10); p.barra([a[0], y, a[1]], [b[0], y, b[1]], .07, '#5e534c', { n: 4, st: true }); }
+        for (let i = 0; i < 7; i++) { const g = i * 51.4 + k * 25, [x, z] = P(fuste(y + 1.1)(g), g); p.en(x, y + .55, z, -g * RAD + Math.PI / 2, 1, () => { p.b(.5, .95, .1, '#5e534c', 0, 0, 0); p.b(.34, .75, .06, '#ffd98a', 0, .1, .04, { m: 'l' }); p.b(.05, .75, .06, '#3a2a22', 0, .1, .06, { st: true }); }); }
+      });
+      // the stairs, from the door to the ground
+      if (D.entrada) {
+        const g0 = (D.entrada.a + D.entrada.b) / 2, n = 62, a = P(SF(g0) + .4, g0); p.b(1.3, .12, .85, '#a3978c', a[0], -.14, a[1], { ry: -g0 * RAD + Math.PI / 2 });
+        for (let i = 1; i <= n; i++) { const g = g0 + 8 + i * 6.4, y = -i * H / n, w = P(fuste(y)(g) + .34, g); p.b(.52, .1, .7, i % 2 ? '#b3a79b' : '#9a9088', w[0], y, w[1], { ry: -g * RAD + Math.PI / 2, st: true }); if (i % 3 === 0) { const o = P(fuste(y)(g) + .66, g); p.b(.06, .5, .06, '#5e3520', o[0], y + .1, o[1], { st: true }); } }
+      }
+      // what is seen from up there: a hamlet, some trees, a road; and clouds on the way
+      for (let i = 0; i < 15; i++) { const g = i * 137.5, [x, z] = P(R * (1.42 + azar(i) * .36), g); if (i % 4 === 0) p.en(x, -H, z, azar(i) * 6, .5, () => { p.b(.8, .5, .6, '#ead9b4'); p.c(.02, .62, .42, '#a3422a', 0, .5, 0, { n: 4, ry: Math.PI / 4 }); p.b(.16, .28, .04, '#5e3520', 0, 0, .3, { st: true }); }); else p.en(x, -H, z, i, .42 + azar(i + 4) * .2, () => MODELOS.f_arbol(p)); }
+      for (let i = 0; i < 5; i++) { const [x, z] = P(R * (1.35 + azar(i + 60) * .4), 20 + i * 72); p.en(x, -H * (.3 + azar(i + 30) * .35), z, i, 1.5 + azar(i) * .6, () => MODELOS.f_nube(p)); }
+      planta(p, null, 0, 0, 0);
+    }
+    else if (base === 'torre' && !conFuera) { faldon(SF, .01, -1.3, g => SF(g) + .1, con(muro)); }
     else if (base === 'torre' || base === 'prado') { const q = PAISAJE[D.paisaje] || ['hierba', '#86a854']; terreno(q[0], q[1], -.02); }
     else if (base === 'plaza') terreno('losas', '#c9bca6', -.02, 1.3, '#7d7268');
     else if (base === 'nieve') terreno('hielo', '#f2fafd', -.02, 1.7, '#8fbdd0');
@@ -236,9 +259,9 @@ function vistaLab(sitio, op) {
       if (MODELOS[q.k]) { const p = new Pieza(300 + i); MODELOS[q.k](p); planta(p, q.e, x, .01, z, q.g * RAD, r / .4); if (q.k === 'fuego') halo(x, .25, z, 1.1, '#ff9a3a'); }
       else { const aire = q.k === 'volutas' || q.k === 'vaho'; cartel(q.k, SUELO[q.k][1](), SUELO[q.k][0], r * 2.2, q.e, x, aire ? .55 : .03 + i * .0012, z, !aire, q.g * RAD); }
     });
-    const Y0 = base === 'mar' ? -.75 : base === 'ruedas' ? -.92 : base === 'isla' || base === 'nada' ? -.6 : base === 'tierra' ? 0 : -.02;
+    const Y0 = H ? -H : base === 'mar' ? -.75 : base === 'ruedas' ? -.92 : base === 'isla' || base === 'nada' ? -.6 : base === 'tierra' ? 0 : -.02;
     D.fuera.forEach((q, i) => {
-      const g = Math.atan2(q.y, q.x) / RAD, aire = /^(nube|ave|bruma|viento|eco|brujula)$/.test(q.k), r = Math.hypot(q.x, q.y) / U + (base === 'tierra' && !aire ? 1.3 : base === 'isla' ? .9 : .1), rd = q.k === 'rueda', [x, z] = P(rd ? SF(g) + .1 : r, g), y = aire ? { ave: 1.8 + azar(i) * 1.1, nube: -.2 + azar(i) * .5, bruma: .3, viento: 1.2, eco: 1, brujula: .8 }[q.k] : Y0, f = MODELOS['f_' + q.k];
+      const g = Math.atan2(q.y, q.x) / RAD, aire = /^(nube|ave|bruma|viento|eco|brujula)$/.test(q.k), r = Math.hypot(q.x, q.y) / U + (H ? (aire ? .5 : R * .35) : base === 'tierra' && !aire ? 1.3 : base === 'isla' ? .9 : .1), rd = q.k === 'rueda', [x, z] = P(rd ? SF(g) + .1 : r, g), y = aire && H && q.k !== 'eco' ? 1 - azar(i) * H * .7 : aire ? { ave: 1.8 + azar(i) * 1.1, nube: -.2 + azar(i) * .5, bruma: .3, viento: 1.2, eco: 1, brujula: .8 }[q.k] : Y0, f = MODELOS['f_' + q.k];
       if (f) { const p = new Pieza(500 + i * 7); f(p); planta(p, q.e, x, y, z, q.k === 'pico' || q.k === 'peligro' || rd ? Math.atan2(x, z) : azar(i) * 6, q.s * (rd ? 1.2 : .9 + azar(i + 2) * .35) * (aire ? 1.2 : 1)); }
       else cartel('f_' + q.k === 'f_brujula' ? 'brujula' : ICONO[q.k] != null ? q.k : 'f_' + q.k, FUERA[q.k][1](), FUERA[q.k][0], 1.2 * q.s, q.e, x, y, z);
     });
@@ -266,8 +289,8 @@ function vistaLab(sitio, op) {
         case 'puntas': cadaMuro(28, 4, e, p2 => p2.k(.12, .55, '#2f2725', 0, 1.1, .12, { rx: 1.4, n: 5 })); break;
         case 'galeria': { for (let g = 72; g < 200; g += 4) { if (enCam(g) || enCam(g + 4) || !libre(g, 5)) continue; const p2 = new Pieza(g), a = P(rl(g) * .82, g), b = P(rl(g + 4) * .82, g + 4), c = P(rl(g) - .03, g), l = Math.hypot(b[0] - a[0], b[1] - a[1]), an = Math.hypot(c[0] - a[0], c[1] - a[1]), r = -g * RAD - Math.PI / 2; p2.b(l + .04, .07, an, '#b5703c', 0, 1.62, an / 2, { st: true }); p2.b(l + .04, .06, .05, '#7f4a28', 0, 2.2, an); p2.b(.05, .56, .05, '#7f4a28', 0, 1.66, an); if (g % 12 < 4) p2.b(.09, 1.62, .09, '#7f4a28', 0, 0, an - .05); planta(p2, e, c[0], 0, c[1], r, 1, { muro: g }); } break; }
         case 'almenas': for (let g = 0; g < 360; g += 8) { if (enPuerta(g)) continue; const p2 = new Pieza(g + 1), [x, z] = P(rho(g) + TM / 2, g); p2.b(.36, .42, TM + .04, '#9a9088'); planta(p2, e, x, altura(g), z, -g * RAD - Math.PI / 2, 1, { muro: g }); } break;
-        case 'cerca': aro(.95, (g, a, b) => { if (enPuerta(g) || enPuerta(g - 5) || enPuerta(g + 5)) return; p.b(.08, .6, .08, '#7f4a28', a[0], 0, a[1], { ry: -g * RAD }); [.22, .46].forEach(y => p.barra([a[0], y, a[1]], [b[0], y, b[1]], .025, '#b5703c', { n: 5, st: true })); }); planta(p, e, 0, 0, 0); break;
-        case 'laberinto': [0, 1].forEach(i => { for (let g = i * 23; g < 360; g += 4) if ((g - i * 23) % 52 < 41 && !enPuerta(g)) { const a = P(SF(g) + .4 + i * .5, g), b = P(SF(g + 4) + .4 + i * .5, g + 4); p.b(Math.hypot(b[0] - a[0], b[1] - a[1]) + .03, .7, .14, i ? '#9a9088' : '#7d736c', (a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, { ry: -Math.atan2(b[1] - a[1], b[0] - a[0]), st: true }); } }); planta(p, e, 0, 0, 0); break;
+        case 'cerca': aro(.95, (g, a, b) => { if (enPuerta(g) || enPuerta(g - 5) || enPuerta(g + 5)) return; p.b(.08, .6, .08, '#7f4a28', a[0], 0, a[1], { ry: -g * RAD }); [.22, .46].forEach(y => p.barra([a[0], y, a[1]], [b[0], y, b[1]], .025, '#b5703c', { n: 5, st: true })); }); planta(p, e, 0, -H, 0); break;
+        case 'laberinto': [0, 1].forEach(i => { for (let g = i * 23; g < 360; g += 4) if ((g - i * 23) % 52 < 41 && !enPuerta(g)) { const a = P(SF(g) + .4 + i * .5, g), b = P(SF(g + 4) + .4 + i * .5, g + 4); p.b(Math.hypot(b[0] - a[0], b[1] - a[1]) + .03, .7, .14, i ? '#9a9088' : '#7d736c', (a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, { ry: -Math.atan2(b[1] - a[1], b[0] - a[0]), st: true }); } }); planta(p, e, 0, -H, 0); break;
         case 'regio': aro(.45 + .3 * D.gestos.filter(z => z.g === 'regio').indexOf(q), (g, a, b) => { if (g % 9 < 6) p.barra([a[0], .06, a[1]], [b[0], .06, b[1]], .03, '#a970ff', { m: 'l', n: 5 }); }); planta(p, e, 0, 0, 0); break;
         case 'cuadricula': { const L = []; for (let v = -Math.ceil(R); v <= R; v++) L.push(v); L.forEach(v => { const f = o => { let a = null, b = null; for (let w = -R; w <= R; w += .1) { const x = o ? w : v, z = o ? v : w; if (Math.hypot(x, z) < rl(Math.atan2(z, x) / RAD) - .05) { if (a == null) a = w; b = w; } } if (a != null && b - a > .3) p.b(o ? b - a : .03, .006, o ? .03 : b - a, '#b98a2c', o ? (a + b) / 2 : v, .012, o ? v : (a + b) / 2, { st: true }); }; f(0); f(1); }); planta(p, e, 0, 0, 0); break; }
         case 'plaga': if (/herbam|musgo|planta|enredad|hongo|hiedra/i.test(q.t)) cadaMuro(34, 5, e, (p2, i) => { let x = 0, y = 0; const n = 4 + i % 4; for (let j = 0; j < n; j++) { const x2 = x + (azar(i * 9 + j) - .5) * .3, y2 = y + .32; p2.barra([x, y, .03], [x2, y2, .03], .02, '#3f6a30', { st: true, n: 5 }); p2.e(.1 + azar(i + j) * .06, j % 2 ? '#4f9a3a' : '#2f6b2a', x2, y2, .06, { k: [1, .8, .5] }); x = x2; y = y2; } }); break;
@@ -288,7 +311,7 @@ function vistaLab(sitio, op) {
     cosas.forEach(o => { const e = o.userData.e; if (!e || ya.has(e) || !e.n) return; if (o.isSprite) { v.copy(o.position); v.y += o.scale.y / 2; } else { caja.setFromObject(o); caja.getCenter(v); v.y = o.userData.y || Math.min(caja.max.y, 2.4) + .12; if (o.userData.c) { v.x = o.userData.c[0]; v.z = o.userData.c[1]; } if (Math.hypot(v.x, v.z) < .3 && caja.max.x - caja.min.x > R * 1.4) return; }
       const s = new T.Sprite(new T.SpriteMaterial({ map: numero(e.n, COLN[e.k] || COLN.cam), transparent: true, depthTest: false, sizeAttenuation: false })); s.userData.mapaPropio = true; s.position.copy(v); s.scale.setScalar(.03); s.renderOrder = 9; s.userData.num = e; s.raycast = () => {}; const w = enMuro.find(z => z[0] === o); if (w) enMuro.push([s, w[1]]); G.add(s); ya.set(e, s); });
     G.userData.numeros = ya;
-    const todo = new T.Box3().setFromObject(G); RT = Math.max(-todo.min.x, todo.max.x, -todo.min.z, todo.max.z) + .1; YC = Math.min(.5, (todo.max.y + Math.max(-1.5, todo.min.y)) / 2 - .35);
+    const todo = new T.Box3().setFromObject(G); RT = Math.max(-todo.min.x, todo.max.x, -todo.min.z, todo.max.z) + .1; ALZA = H; YC = H ? -H * .43 : Math.min(.5, (todo.max.y + Math.max(-1.5, todo.min.y)) / 2 - .35);
     funde(G, fijos);
     const luz = 1 - D.oscuro; cielo.intensity = 1.5 * (.35 + .65 * luz); sol.intensity = 2.3 * (.2 + .8 * luz); cielo.color.set(D.oscuro ? '#9aa8e0' : D.tipo === 'agua' ? '#cfeeff' : D.tipo === 'mental' ? '#eadcff' : '#fff6e4');
     sol.position.set(R * .9, R * 2 + 4, R * .55); const s = sol.shadow.camera, k = R + 2.6; s.left = s.bottom = -k; s.right = s.top = k; s.near = .5; s.far = R * 4 + 14; s.updateProjectionMatrix();
@@ -322,15 +345,20 @@ function vistaLab(sitio, op) {
   function brillo() { if (halito) return halito; const c = document.createElement('canvas'), q = c.getContext('2d'); c.width = c.height = 64; const g = q.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(.4, 'rgba(255,255,255,.28)'); g.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = g; q.fillRect(0, 0, 64, 64); return (halito = new T.CanvasTexture(c)); }
 
   /* ---------- la cámara y el dibujo */
-  let RT = 5, YC = .3;   // all of it, with what is around, and where its middle is
+  let RT = 5, YC = .3, ALZA = 0;   // all of it, with what is around, and where its middle is
   const lejos = () => { const a = Math.min(1, cam.aspect * .92); return RT * .97 / Math.tan(cam.fov / 2 * RAD) / Math.max(.45, a) * .98; };
-  function encuadra() { const d = lejos(); control.target.set(0, YC, 0); cam.position.set(d * .28, YC + d * .72, d * .62); control.minDistance = 1.6; control.maxDistance = d * 1.7; control.update(); }
+  function encuadra() { const d = ALZA ? Math.max(lejos(), (ALZA + 5) * .67 / Math.tan(cam.fov / 2 * RAD)) : lejos(); control.target.set(0, YC, 0); if (ALZA) cam.position.set(d * .3, YC + d * .52, d * .78); else cam.position.set(d * .28, YC + d * .72, d * .62); control.minDistance = 1.6; control.maxDistance = d * 1.7; antes = 0; control.update(); }
   function mide() { const w = sitio.clientWidth, a = sitio.clientHeight; if (!w || !a) return; yo.puesta = true; re.setSize(w, a, false); cam.aspect = w / a; cam.updateProjectionMatrix(); pide(); }
   const corte = new T.Vector2();
+  let antes = 0;   // how far the camera was
   function pinta() {
     cuadro = 0;
     if (!mundo || !visto || sitio.hidden) return;
     const mueve = control.update();   // (its damping goes on until it stops)
+    // «Elevado»: coming closer goes up to the laboratory, and going away, down to the whole tower
+    const dist = cam.position.distanceTo(control.target);
+    if (ALZA && antes && Math.abs(dist - antes) > .001) { const t = control.target, k = Math.min(1, Math.abs(1 - dist / antes) * 2.2), dy = ((dist < antes ? .3 : YC) - t.y) * k; t.y += dy; cam.position.y += dy; }
+    antes = dist;
     corte.set(cam.position.x - control.target.x, cam.position.z - control.target.z).normalize(); if (!isFinite(corte.x)) corte.set(0, 1);
     C.uCorte.value.copy(corte);
     enMuro.forEach(([o, g]) => { o.visible = Math.cos(g * RAD) * corte.x + Math.sin(g * RAD) * corte.y < .02; if (o.userData.num) o.userData.tras = !o.visible; });
@@ -338,7 +366,7 @@ function vistaLab(sitio, op) {
     re.render(esc, cam);
     if (mueve) cuadro = requestAnimationFrame(pinta);
   }
-  control.addEventListener('change', () => { const t = control.target, l = Math.hypot(t.x, t.z), q = R; if (l > q) { t.x *= q / l; t.z *= q / l; } t.y = Math.min(1.2, Math.max(-1, t.y)); camara = { clave: clave, p: cam.position.clone(), t: t.clone() }; pide(); });
+  control.addEventListener('change', () => { const t = control.target, l = Math.hypot(t.x, t.z), q = R; if (l > q) { t.x *= q / l; t.z *= q / l; } t.y = Math.min(1.2, Math.max(-1 - ALZA, t.y)); camara = { clave: clave, p: cam.position.clone(), t: t.clone() }; pide(); });
   const ro = new ResizeObserver(mide), io = new IntersectionObserver(L => { visto = L[L.length - 1].isIntersecting; if (visto) pide(); else if (yo.puesta && !sitio.isConnected) op.ido(); });
   ro.observe(sitio); io.observe(sitio);
   const yo = { sitio: sitio, desde: Date.now(), puesta: false, cierra: () => { ro.disconnect(); io.disconnect(); cancelAnimationFrame(cuadro); cuadro = -1; if (mundo) quita(); control.dispose(); re.dispose(); re.forceContextLoss(); } };
@@ -399,7 +427,7 @@ function vistaLab(sitio, op) {
         if (mundo) quita();
         mundo = levanta(m); esc.add(mundo); re.shadowMap.needsUpdate = true;
         lienzo.setAttribute('aria-label', 'Laboratorio en 3D. Flechas para girarlo, + y − para acercarlo. ' + m.leyenda.map(x => x.n + ', ' + x.nom).join('; ') + '.');
-        const k = m.id + m.tres.tipo + Math.round(R * 4), c = camara; mide();
+        const k = m.id + m.tres.tipo + Math.round(R * 4) + '|' + ALZA, c = camara; mide();
         if (k !== clave) { clave = k; encuadra(); if (c && c.clave === k) { cam.position.copy(c.p); control.target.copy(c.t); control.update(); } }   // (while editing, the view stays where it was)
       }
       mide(); pide();

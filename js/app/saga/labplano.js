@@ -683,7 +683,7 @@ function trazaLab(lab, D, sc, intento, comp, pasillo) {
   }
   const muestra = f => Array.from({ length: 361 }, (_, g) => f(g));
   Object.assign(tres, { rho: muestra(rho), rl: muestra(rl), T: T, R: R, c0: c0, c1: cams.length ? c1 : c0, luces: { e: luces.e, n: luces.n, col: luces.col }, oscuro: oscuro, invisible: tiene('Invisible'), rampas: puertas,
-    ruina: tiene('Ruinoso') || tiene('Destrozado'), lujo: tiene('Palaciego') || tiene('Opulento'), elevado: tiene('Elevado') || tiene('Cima Montañosa'), paisaje: raso || tiene('Entorno Natural') ? paisaje(vds.find(x => x.n === 'Entorno Natural') || {}) : '' });
+    ruina: tiene('Ruinoso') || tiene('Destrozado'), lujo: tiene('Palaciego') || tiene('Opulento'), elevado: tiene('Elevado'), paisaje: raso || tiene('Entorno Natural') ? paisaje(vds.find(x => x.n === 'Entorno Natural') || {}) : '' });
   if (tiene('Invisible')) capas.cosas = '<g opacity=".32">' + capas.cosas + '</g>';
 
   // ---- lo que no se puede situar, en sellos
