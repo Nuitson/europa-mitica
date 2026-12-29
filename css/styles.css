@@ -2351,6 +2351,7 @@ body.pres-on { overflow: hidden; }
 .her-list li.on > .sal-ic, .fat-l.on > .sal-ic { background: var(--sal); border-color: var(--sal); color: #fff; }
 .her-list li > span:not(.sal-ic) { flex: 1 1 auto; min-width: 0; }
 .fat-l > span.sal-ic { flex: none; }
+.fat-l > .sal-ic svg { width: 24px; height: 24px; }   /* el hombre, más grande que los dibujos de las heridas */
 .fat-l > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .her-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 32px; }
 .her-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
