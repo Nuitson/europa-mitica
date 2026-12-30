@@ -1120,6 +1120,138 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
     });
 }
 
+/* ---------- «Dar»: un objeto del equipo de un personaje a otro de la partida en curso (el menú del objeto, js/app/saga/equipo.js). Lo hace el
+   servidor porque un jugador no puede escribir la ficha de otro. Se mueve el objeto guardado, con todos sus campos, nunca el de la petición */
+/* los personajes de la partida en curso, {id: true}; null si no hay partida. La misma regla que miembrosPartida (saga/partidapjs.js): los marcados
+   en «Jugadores de la partida» (saga/estado, galeria.pres) y los elegidos para ella (mesa/j-{cuenta}); sin marcar ni elegir, los que tienen jugador */
+function miembrosEnCurso(string $saga): ?array {
+    $e = estadoSaga($saga);
+    $par = $e->enCurso->par ?? null;
+    if (!is_string($par) || $par === '') return null;
+    $pjs = $e->galeria->pres->pjs ?? null;
+    $todos = [];
+    foreach (consulta("SELECT ruta, datos FROM docs WHERE saga = ? AND ruta LIKE 'personajes/%'", [$saga]) as $f) {
+        $d = json_decode((string) $f['datos']);
+        if ($d instanceof stdClass) $todos[substr($f['ruta'], 11)] = $d;
+    }
+    $elegidos = [];
+    foreach (consulta("SELECT datos FROM docs WHERE saga = ? AND ruta LIKE 'mesa/j-%'", [$saga]) as $f) {
+        $d = json_decode((string) $f['datos']);
+        if ($d instanceof stdClass && ($d->par ?? null) === $par && is_string($d->pj ?? null) && isset($todos[$d->pj])) $elegidos[] = $d->pj;
+    }
+    $marcados = [];
+    if (is_array($pjs)) $marcados = array_filter($pjs, 'is_string');
+    elseif (!$elegidos) foreach ($todos as $id => $d)
+        if (is_scalar($d->jugador ?? null) && trim((string) $d->jugador) !== '' && ($d->activo ?? null) !== false && !(($d->porElegir ?? null) === true && ($d->publicado ?? null) === false)) $marcados[] = (string) $id;
+    $o = [];
+    foreach (array_merge($marcados, $elegidos) as $id) if (isset($todos[$id]) && ($todos[$id]->tipo ?? '') !== 'Criatura') $o[$id] = true;
+    return $o;
+}
+/* un valor para comparar: sin mirar el orden de las claves, y 1 igual que 1.0 (la web no los distingue) */
+function comparable($v) {
+    if ($v instanceof stdClass) { $o = array_map('comparable', (array) $v); ksort($o, SORT_STRING); return (object) $o; }
+    if (is_array($v)) return array_map('comparable', $v);
+    return is_int($v) || is_float($v) ? (float) $v : $v;
+}
+function mismoDato($a, $b): bool { return json_encode(comparable($a)) === json_encode(comparable($b)); }
+// cuántos hay de una cosa de la mochila, como lo lee la web (equipoDe)
+function cuantos(stdClass $x): int {
+    $n = $x->cant ?? null;
+    if (is_string($n)) $n = str_replace(',', '.', trim($n));
+    return is_numeric($n) ? max(1, (int) round((float) $n)) : 1;
+}
+// lo mismo salvo cuántos: se juntan en un montón
+function mismoMonton(stdClass $a, stdClass $b): bool { $a = clone $a; $b = clone $b; unset($a->cant, $b->cant); return mismoDato($a, $b); }
+// si hay arma, escudo o armadura (equipoDe: con tipo o nombre)
+function hayPieza($x): bool { return $x instanceof stdClass && (trim((string) ($x->t ?? '')) !== '' || trim((string) ($x->n ?? '')) !== ''); }
+
+function dar(array $saga, array $u, array $p, string $rol): array {
+    $de = $p['de'] ?? null; $para = $p['para'] ?? null; $lista = $p['lista'] ?? null; $pos = $p['pos'] ?? null; $objeto = $p['objeto'] ?? null; $cant = $p['cant'] ?? 1; $suya = $p['suya'] ?? null;
+    foreach ([$de, $para] as $id) if (!is_string($id) || !preg_match('/^[A-Za-z0-9_.\-]{1,120}$/D', $id)) throw new Fallo('peticion', 'Personaje no válido.');
+    if (!in_array($lista, ['mochila', 'armas', 'escudo', 'armadura'], true) || !is_int($pos) || $pos < 0 || !($objeto instanceof stdClass) || !is_int($cant) || $cant < 1) throw new Fallo('peticion', 'Petición no válida.');
+    if ($de === $para) throw new Fallo('peticion', 'Ya lo lleva.');
+    copiaDiaria($saga['id']);
+    $t = ahora();
+    return transaccion(function () use ($saga, $u, $rol, $de, $para, $lista, $pos, $objeto, $cant, $suya, $t) {
+        $s = $saga['id'];
+        bloquear($s);
+        $ocultos = ocultosPara($s, $rol, $u['id']);
+        $fd = personajeDe($s, $de); $fp = personajeDe($s, $para);
+        if (!$fd || !$fp || isset($ocultos[$de]) || isset($ocultos[$para])) throw new Fallo('no_encontrado', 'Ese personaje ya no está.');
+        if ($rol !== 'master' && !esPropio($s, $u['id'], $de)) throw new Fallo('permiso', 'Solo puedes dar lo que llevan tus personajes.');
+        $miembros = miembrosEnCurso($s);
+        if ($miembros === null) throw new Fallo('permiso', 'No hay partida en curso.');
+        if (!isset($miembros[$de]) || !isset($miembros[$para])) throw new Fallo('permiso', 'Los dos tienen que estar en la partida.');
+        $a = json_decode((string) $fd['datos']); $b = json_decode((string) $fp['datos']);
+        $ya = 'Ya no lleva ese objeto: otra persona lo ha cambiado.';
+        if (!($a instanceof stdClass) || !($b instanceof stdClass) || !(($a->equipo ?? null) instanceof stdClass)) throw new Fallo('conflicto', $ya);
+        $ea = $a->equipo;
+        $eb = ($b->equipo ?? null) instanceof stdClass ? $b->equipo : new stdClass();
+        // (la reliquia de la Virtud que quien recibe aún no tiene guardada: se guarda, o al recibir otra dejaría de salirle)
+        if (in_array($suya, ['Reliquia', 'Reliquia poderosa'], true) && empty($eb->rel)) {
+            $eb->mochila = is_array($eb->mochila ?? null) ? $eb->mochila : [];
+            $eb->mochila[] = (object) ['n' => $suya, 'cant' => 1, 'peso' => 0, 'd' => '', 'ars' => ''];
+            $eb->rel = true;
+        }
+        if ($lista === 'escudo' || $lista === 'armadura') {
+            $dado = $ea->$lista ?? null;
+            if (!hayPieza($dado) || !mismoDato($dado, $objeto)) throw new Fallo('conflicto', $ya);
+            if (hayPieza($eb->$lista ?? null)) throw new Fallo('conflicto', $lista === 'escudo' ? 'Ya lleva escudo.' : 'Ya lleva armadura.');
+            $ea->$lista = null;
+            $eb->$lista = $dado;
+        } else {
+            $L = is_array($ea->$lista ?? null) ? $ea->$lista : [];
+            $k = isset($L[$pos]) && mismoDato($L[$pos], $objeto) ? $pos : null;
+            if ($k === null) foreach ($L as $i => $x) if (mismoDato($x, $objeto)) { $k = $i; break; }
+            if ($k === null || !($L[$k] instanceof stdClass)) throw new Fallo('conflicto', $ya);
+            $dado = $L[$k];
+            $M = is_array($eb->$lista ?? null) ? $eb->$lista : [];
+            if ($lista === 'mochila') {
+                $hay = cuantos($dado);
+                if ($cant > $hay) throw new Fallo('conflicto', 'Ya no lleva tantos.');
+                if ($cant < $hay) { $dado = clone $dado; $dado->cant = $cant; $L[$k]->cant = $hay - $cant; }
+                else array_splice($L, $k, 1);
+                $junto = false;
+                foreach ($M as $y) if ($y instanceof stdClass && mismoMonton($y, $dado)) { $y->cant = cuantos($y) + $cant; $junto = true; break; }
+                if (!$junto) $M[] = $dado;
+            } else {
+                if (count(array_filter($M, 'hayPieza')) >= 8) throw new Fallo('conflicto', 'Ya lleva 8 armas.');
+                array_splice($L, $k, 1);
+                $M[] = $dado;
+                // (en la mano sigue la misma arma: quitada una anterior, sube un puesto; como el «Quitar» de la web)
+                $antes = is_numeric($ea->enUso ?? null) ? max(0, (int) round((float) $ea->enUso)) : 0;
+                $enUso = $k < $antes ? $antes - 1 : $antes;
+                if ($enUso >= count($L)) $enUso = max(0, count($L) - 1);
+                if ($enUso !== $antes) $ea->enUso = $enUso;
+            }
+            $ea->$lista = $L;
+            $eb->$lista = $M;
+        }
+        $b->equipo = $eb;
+        // (una pieza única de la armería que dice que la lleva quien la da pasa a decir que la lleva quien la recibe: marcarArsenal)
+        $ars = $dado->ars ?? null;
+        if (is_string($ars) && preg_match('/^[A-Za-z0-9_.\-]{1,120}$/D', $ars)) {
+            $x = json_decode((string) consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$s, 'armeria/' . $ars])->fetchColumn());
+            if ($x instanceof stdClass) {
+                $n = $x->cant ?? null;
+                $n = $n === null || $n === '' ? 1 : (float) (is_string($n) ? str_replace(',', '.', $n) : $n);
+                $quien = (string) ($a->nombre ?? '');
+                if ($n <= 1 && $quien !== '' && trim((string) ($x->donde ?? '')) === $quien) {
+                    $x->donde = (string) ($b->nombre ?? '');
+                    $x->actualizado = $t; $x->por = $u['id'];
+                    guardarDoc($s, 'armeria/' . $ars, json_encode($x, JSON_OUT), $t);
+                }
+            }
+        }
+        foreach ([[$de, $a, $fd], [$para, $b, $fp]] as [$id, $d, $f]) {
+            $d->actualizado = $t; $d->por = $u['id'];
+            apunta($s, 'personajes/' . $id, (string) $f['datos'], $u['id'], $t, true);
+            guardarDoc($s, 'personajes/' . $id, json_encode($d, JSON_OUT), $t);
+        }
+        return ['ok' => true, 'rev' => subirRev($s), 't' => $t, 'saltadas' => []];
+    });
+}
+
 /* Lo que un jugador puede cambiar: sus personajes (los que creó o los que el máster le asignó: docs.autor), los grogs de reserva,
    que lleva cualquiera, y los animales domados que son leales a unos u otros (domadaPor); de ellos, la ficha y las estaciones
    (avance/{personaje}--{año}-{estación}). De los demás personajes solo se
@@ -1806,6 +1938,7 @@ function atender(array $p) {
             case 'asignar': [$s] = acceso($p, 'master'); return asignar($s, $p);
             case 'autores': [$s] = acceso($p, 'master'); return autores($s);
             case 'elegirGrog': [$s, , $u] = acceso($p); return elegirGrog($s, $u, $p);
+            case 'dar': [$s, $rol, $u] = acceso($p); return dar($s, $u, $p, $rol);
             case 'mios': [$s, $rol, $u] = acceso($p); return mios($s, $rol, $u['id']);
             default: return ['error' => 'accion', 'mensaje' => 'Acción desconocida.'];
         }

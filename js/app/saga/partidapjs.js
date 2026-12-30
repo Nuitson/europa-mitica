@@ -79,13 +79,17 @@ function tarjeta(pj, quien) {
 let DOCS = [], SUELTA = null;
 const suelta = () => { if (SUELTA) SUELTA(); SUELTA = null; };
 // who has chosen whom for this game, in the order they did
-const elegidosDe = id => DOCS.filter(d => d.par === id && S.pj[d.pj]).sort((a, b) => (a.t || 0) - (b.t || 0));
+const elegidosDe = (id, docs = DOCS) => docs.filter(d => d.par === id && S.pj[d.pj]).sort((a, b) => (a.t || 0) - (b.t || 0));
 const firmaDe = id => JSON.stringify(elegidosDe(id).map(d => [d.pj, d.quien]));
-// those ticked first, then those chosen; with nothing ticked (null), only those chosen, and without them those of the sheets
-function lista(id) {
-  const pres = galeria().pres, E = elegidosDe(id), todos = pjsSorted(true);
+/* who plays a game (docs: the mesa/j-* documents): those ticked first, then those chosen; with nothing ticked (null), only those chosen,
+   and without them those of the sheets. Also the menu of an object, to hand it to another (equipo.js); the server has the same rule (lib.php, miembrosEnCurso) */
+function miembrosPartida(id, docs) {
+  const pres = galeria().pres, E = elegidosDe(id, docs), todos = pjsSorted(true);
   const marcados = pres.pjs || !E.length ? jugadoresPres(pres) : [];
-  const L = [...new Set(marcados.map(p => p._id).concat(E.map(d => d.pj)))].map(x => todos.find(p => p._id === x)).filter(Boolean);
+  return [...new Set(marcados.map(p => p._id).concat(E.map(d => d.pj)))].map(x => todos.find(p => p._id === x)).filter(Boolean);
+}
+function lista(id) {
+  const E = elegidosDe(id), L = miembrosPartida(id, DOCS);
   return L.length ? h('div', { class: 'ppj-lista' }, L.map(p => tarjeta(p, E.filter(d => d.pj === p._id).map(d => String(d.quien || '')).filter(Boolean))))
     : h('p', { class: 'note', text: 'Marca quién juega en «Jugadores de la partida», en la pestaña «Partida».' });
 }
@@ -109,4 +113,4 @@ function viewPjsPartida(content, id) {
   SUELTA = () => { fuera = true; soltar(); };
 }
 
-export { viewPjsPartida };
+export { miembrosPartida, retrato, viewPjsPartida };

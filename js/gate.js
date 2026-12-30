@@ -493,9 +493,25 @@ function makeDb(ses) {
   const STAMP = new Set(['actualizado', 'por', 'creado']);
   // a list whose elements are objects with distinct ids: by id (null if it is not one)
   const porId = a => { if (!Array.isArray(a)) return null; const m = new Map(); for (const x of a) { if (!isObj(x) || x.id == null || x.id === '' || m.has(String(x.id))) return null; m.set(String(x.id), x); } return m; };
+  /* the backpack and the weapons (no ids): as things in a bag. Mine, plus what theirs added over base and mine does not have already, minus what
+     theirs took from base and mine left as it was; so what someone has just handed over (lib.php, dar) is not lost when this sheet is saved */
+  const BOLSA = /(^|\.)equipo\.(mochila|armas)$/;
+  function bolsa(base, mine, theirs) {
+    const cuenta = a => a.reduce((m, x) => { const k = JSON.stringify(x); return m.set(k, (m.get(k) || 0) + 1); }, new Map());
+    const B = cuenta(base), M = cuenta(mine), T = cuenta(theirs), de = (m, k) => m.get(k) || 0;
+    const quitar = new Map(), poner = new Map(), out = [];
+    B.forEach((n, k) => quitar.set(k, Math.max(0, Math.min(n - de(T, k), de(M, k) - de(T, k)))));
+    T.forEach((n, k) => poner.set(k, Math.max(0, n - de(B, k) - Math.max(0, de(M, k) - de(B, k)))));
+    mine.forEach(x => { const k = JSON.stringify(x); if (de(quitar, k)) quitar.set(k, de(quitar, k) - 1); else out.push(x); });
+    theirs.forEach(x => { const k = JSON.stringify(x); if (de(poner, k)) { poner.set(k, de(poner, k) - 1); out.push(x); } });
+    return out;
+  }
   function merge(base, mine, theirs, clashes, path) {
     if (same(mine, base)) return theirs;
     if (same(theirs, base) || same(theirs, mine)) return mine;
+    // (a sheet that had no equipment yet)
+    if (base === undefined && path === 'equipo') base = { armas: [], mochila: [], escudo: null, armadura: null };
+    if (BOLSA.test(path) && Array.isArray(mine) && Array.isArray(theirs)) return bolsa(Array.isArray(base) ? base : [], mine, theirs);
     if (isObj(base) && isObj(mine) && isObj(theirs)) {
       const o = {};
       new Set([...Object.keys(base), ...Object.keys(mine), ...Object.keys(theirs)]).forEach(k => {
@@ -541,6 +557,14 @@ function makeDb(ses) {
     docs.forEach((d, p) => { if (!dentro.has(p) && !p.startsWith('retratos/')) imgsDe(d).forEach(id => usadas.add(id)); });
     return [...fuera].filter(id => !dentro.has(id) && !usadas.has(id) && docs.has(id)).map(id => ({ op: 'delete', ruta: id, suelta: true }));
   }
+  // read again now (a read overlapped by a write of this page is dropped: again, a moment later)
+  async function relee() {
+    const f0 = frescos;
+    for (let k = 0; k < 5 && frescos === f0; k++) {
+      try { if (busyPoll) await busyPoll; await poll(true); } catch (e) { /* tried again with what there is */ }
+      if (frescos === f0) await new Promise(res => setTimeout(res, 150 * (k + 1)));
+    }
+  }
   // (o.callado: a cleanup of the page's own, not a change of the user's: nobody is told, so «Deshacer» does not see it)
   async function write(ops, o) {
     let r, extra = [];
@@ -570,13 +594,8 @@ function makeDb(ses) {
         if (e.code === 'unavailable') setOnline(false);
         if (e.code !== 'conflicto' || vez >= 3 || mias.some(op => op.op === 'delete' && op.si)) throw mapErr(e);
       } finally { wseq++; }
-      // someone saved one of them meanwhile: read again (a read overlapped by another write of this page is dropped: again, a moment
-      // later) and merge
-      const f0 = frescos;
-      for (let k = 0; k < 5 && frescos === f0; k++) {
-        try { if (busyPoll) await busyPoll; await poll(true); } catch (e) { /* tried again with what there is */ }
-        if (frescos === f0) await new Promise(res => setTimeout(res, 150 * (k + 1)));
-      }
+      // someone saved one of them meanwhile: read again and merge
+      await relee();
       fusionado = true;
       clashes.length = 0;
       ops = mias.map((op, i) => {
@@ -638,6 +657,19 @@ function makeDb(ses) {
       onSnapshot: (cb, err) => { const s = { kind: 'col', path: path, cb: cb, err: err }; subs.add(s); if (loaded) setTimeout(() => deliver(s), 0); else poll(); return () => subs.delete(s); }
     }),
     onConnection: cb => { connSubs.add(cb); return () => connSubs.delete(cb); },
+    // an object handed from one character to another (lib.php, dar: a player cannot write another's sheet); then read again, so this page shows it
+    dar: async datos => {
+      let r;
+      wseq++;
+      try { r = await call('dar', datos); }
+      catch (e) {
+        if (e.code === 'unavailable') setOnline(false);
+        if (e.code === 'conflicto') relee();
+        throw mapErr(e);
+      } finally { wseq++; }
+      await relee();
+      return r;
+    },
     // several changes in one request, so a retry never repeats only half of them
     batch: () => { const ops = []; return { set: (p, d, opts) => { ops.push(Object.assign({ op: 'set', ruta: p, datos: clean(d) }, opts && opts.si ? { si: true } : {})); }, update: (p, d, opts) => { ops.push(Object.assign({ op: 'update', ruta: p, datos: clean(d) }, opts && opts.si ? { si: true } : {})); }, delete: (p, opts) => { ops.push(Object.assign({ op: 'delete', ruta: p }, opts && opts.si ? { si: true } : {})); }, commit: () => write(ops) }; },
     onWrite: cb => { writeSubs.add(cb); return () => writeSubs.delete(cb); },

@@ -4,10 +4,11 @@
    The tables are ArM5's (core book, weapons, shields and armour), as the sheets' «Data» tab has them. */
 import { ARTS, artVar, h, norm } from '../base.js';
 import { S, tkey } from './state.js';
+import { menuContexto } from './menucontexto.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './core.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { activos, delAnimal, efectosDe, formaAbs, formaActiva, habMagica, magiaCriatura, modsEfectos, tamEf } from './virtudesjuego.js';
-import { abCost, calc, canWrite, entriesOf, estadoFisico, habCanon, habLevel, numv, pjCar, quedaArm, saveHurt, sgn } from './rules.js';
+import { abCost, calc, canWrite, entriesOf, esMio, estadoFisico, habCanon, habLevel, numv, pjCar, quedaArm, saveHurt, sgn } from './rules.js';
 import { ARMAS_LOM, ARMADURAS_LOM, SURCOATS_LOM, YELMOS_LOM } from './equipolom.js';
 import { ICONOS } from './iconos.js';
 import { esMovil } from './vistamovil.js';
@@ -316,9 +317,28 @@ function enVivo(id, close, o, re) {
     recargar: como => { if (!S.pj[id]) { close(); return; } o.abre({ como: como, antes: () => close() }); } });
   return a;
 }
+/* what the editor's «Quitar» does (and the one of the menu): out of list k ('armas', 'mochila', 'escudo', 'armadura') of the equipment as it is now,
+   the one at pos that says cur (claveDe). null: it is no longer there (said); else { ok: saved, i: where it was } */
+async function quita(id, k, pos, cur) {
+  if (!S.pj[id]) { toast('Otra persona lo ha borrado.'); return null; }
+  const e2 = equipoDe(S.pj[id]), lista = k === 'armas' || k === 'mochila';
+  let i = null, msg = k === 'escudo' ? 'Sin escudo' : 'Sin armadura';
+  if (lista) i = sitio(e2[k], pos, cur, claveDe[k]);
+  if (lista ? i < 0 : cur != null && (!e2[k] || claveDe[k](e2[k]) !== cur)) { toast('Otra persona lo ha quitado.'); return null; }
+  if (k === 'mochila') { msg = e2.mochila[i].n + ' fuera de la mochila'; e2.mochila.splice(i, 1); }
+  else if (k === 'armas') {
+    msg = 'Arma quitada';
+    e2.armas.splice(i, 1);
+    // (the one in hand stays the same weapon: one before it gone, it moves up one)
+    if (i < e2.enUso) e2.enUso--;
+    if (e2.enUso >= e2.armas.length) e2.enUso = Math.max(0, e2.armas.length - 1);
+  } else e2[k] = null;
+  return { ok: await guardar(id, e2, msg), i: i };
+}
 // a weapon or a thing of a list, by what it says (as equipoDe leaves it): where it is now, at pos if it is still there; -1 if it is gone
 const claveArma = w => JSON.stringify(equipoDe({ equipo: { armas: [w] } }).armas[0] || null);
 const claveObjeto = x => JSON.stringify(equipoDe({ equipo: { mochila: [x] } }).mochila[0] || null);
+const claveDe = { armas: claveArma, mochila: claveObjeto, escudo: x => JSON.stringify(equipoDe({ equipo: { escudo: x } }).escudo), armadura: x => JSON.stringify(equipoDe({ equipo: { armadura: x } }).armadura) };
 function sitio(list, pos, cur, clave) {
   if (pos != null && list[pos] && clave(list[pos]) === cur) return pos;
   return list.findIndex(x => clave(x) === cur);
@@ -329,6 +349,13 @@ function sitio(list, pos, cur, clave) {
 async function usaNatural(id, i, n) {
   const pj = S.pj[id];
   if (pj && await dbWrite(() => S.db.doc('personajes/' + id).update(stamp({ formaArma: i }, false)), n + ': arma natural en uso')) localPut('pj', id, Object.assign({}, S.pj[id] || pj, { formaArma: i }));
+}
+// the carried weapon i in the hand (nn: the natural weapons of the shape or of the creature, which go before)
+async function enLaMano(id, i, n, nn) {
+  if (nn) { await empuna(id, i, n); return; }
+  const e2 = equipoDe(S.pj[id]);
+  e2.enUso = i;
+  await guardar(id, e2, n + ' en la mano');
 }
 // a hybrid shape: a carried weapon in the hand (i: its place in the equipment)
 async function empuna(id, i, n) {
@@ -437,15 +464,10 @@ function openArma(id, eq, i, re) {
   });
   if (del) del.addEventListener('click', async () => {
     if (auto) await auto.apaga();   // (what was pending is not saved over the removal)
-    if (!S.pj[id]) { toast('Otra persona lo ha borrado.'); close(); return; }
-    const e2 = equipoDe(S.pj[id]), k = sitio(e2.armas, pos, cur, claveArma);
-    if (k < 0) { toast('Otra persona lo ha quitado.'); close(); return; }
-    e2.armas.splice(k, 1);
-    // (the one in hand stays the same weapon: one before it gone, it moves up one)
-    if (k < e2.enUso) e2.enUso--;
-    if (e2.enUso >= e2.armas.length) e2.enUso = Math.max(0, e2.armas.length - 1);
-    if (await guardar(id, e2, 'Arma quitada')) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); }
-    else { close(); const e = equipoDe(S.pj[id]); if (e.armas[k]) openArma(id, e, k); }
+    const r = await quita(id, 'armas', pos, cur);
+    if (!r) { close(); return; }
+    if (r.ok) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); }
+    else { close(); const e = equipoDe(S.pj[id]); if (e.armas[r.i]) openArma(id, e, r.i); }
   });
 }
 function openEscudo(id, eq, re) {
@@ -483,9 +505,9 @@ function openEscudo(id, eq, re) {
   });
   if (del) del.addEventListener('click', async () => {
     if (auto) await auto.apaga();   // (what was pending is not saved over the removal)
-    if (!S.pj[id]) { toast('Otra persona lo ha borrado.'); close(); return; }
-    const e2 = equipoDe(S.pj[id]); e2.escudo = null;
-    if (await guardar(id, e2, 'Sin escudo')) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); }
+    const r = await quita(id, 'escudo');
+    if (!r) { close(); return; }
+    if (r.ok) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); }
     else { close(); const e = equipoDe(S.pj[id]); if (e.escudo) openEscudo(id, e); }
   });
 }
@@ -571,9 +593,9 @@ function openArmadura(id, eq, re) {
   });
   if (del) del.addEventListener('click', async () => {
     if (auto) await auto.apaga();   // (what was pending is not saved over the removal)
-    if (!S.pj[id]) { toast('Otra persona lo ha borrado.'); close(); return; }
-    const e2 = equipoDe(S.pj[id]); e2.armadura = null;
-    if (await guardar(id, e2, 'Sin armadura')) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); }
+    const r = await quita(id, 'armadura');
+    if (!r) { close(); return; }
+    if (r.ok) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); }
     else { close(); const e = equipoDe(S.pj[id]); if (e.armadura) openArmadura(id, e); }
   });
 }
@@ -606,12 +628,10 @@ function openObjeto(id, eq, i, re) {
   });
   if (del) del.addEventListener('click', async () => {
     if (auto) await auto.apaga();   // (what was pending is not saved over the removal)
-    if (!S.pj[id]) { toast('Otra persona lo ha borrado.'); close(); return; }
-    const e2 = equipoDe(S.pj[id]), k = sitio(e2.mochila, pos, cur, claveObjeto);
-    if (k < 0) { toast('Otra persona lo ha quitado.'); close(); return; }
-    e2.mochila.splice(k, 1);
-    if (await guardar(id, e2, x.n + ' fuera de la mochila')) { close(); marcarArsenal(x.ars, '', S.pj[id].nombre); }
-    else { close(); const e = equipoDe(S.pj[id]); if (e.mochila[k]) openObjeto(id, e, k); }
+    const r = await quita(id, 'mochila', pos, cur);
+    if (!r) { close(); return; }
+    if (r.ok) { close(); marcarArsenal(x.ars, '', S.pj[id].nombre); }
+    else { close(); const e = equipoDe(S.pj[id]); if (e.mochila[r.i]) openObjeto(id, e, r.i); }
   });
   if (!(re && re.como)) setTimeout(() => nIn.focus(), 30);
 }
@@ -652,6 +672,78 @@ const miniIco = k => { const s = h('span', { class: 'eq-mini', 'aria-hidden': 't
 /* an Ability that needs both hands (a great weapon, a bow or a crossbow): it is not carried with a shield */
 const dosManos = w => !!w && !w.libro && (w.hab === 'Arma grande' || w.hab === 'Arco');
 
+/* ---------- the menu of an object (right button, or a long press: menucontexto.js): edit it, take it in hand, hand it to another of the game, remove it */
+const trazo = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+const ICO_MENU = {
+  editar: trazo('<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>'),
+  dar: trazo('<circle cx="17" cy="7" r="3"/><path d="M12.5 20c0-4 2-6 4.5-6s4.5 2 4.5 6"/><path d="M2.5 12h9M8.500 8.500L12 12l-3.500 3.500"/>'),
+  quitar: trazo('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>')
+};
+const dibujo = svg => { const s = h('span', { class: 'ab-ico' }); s.innerHTML = svg || ''; return s; };
+// the object the menu was opened on, in the equipment as it is now: { e, i }; null if it is gone (said)
+function hallar(id, lista, pos, cur) {
+  if (!S.pj[id]) { toast('Otra persona lo ha borrado.'); return null; }
+  const e = equipoDe(S.pj[id]), deLista = lista === 'armas' || lista === 'mochila', i = deLista ? sitio(e[lista], pos, cur, claveDe[lista]) : null;
+  if (deLista ? i >= 0 : e[lista] && claveDe[lista](e[lista]) === cur) return { e: e, i: i };
+  toast('Otra persona lo ha quitado.');
+  return null;
+}
+/* to another character: the server moves it (lib.php, dar), since a player cannot write another's sheet. What goes is the object as it is saved, with
+   everything it has; one not saved yet (the Relic of the Virtue) is saved first. cant: how many, from the backpack */
+async function daObjeto(id, para, lista, pos, cur, cant) {
+  if (!hallar(id, lista, pos, cur)) return;
+  const guardado = () => {
+    const e = S.pj[id].equipo || {};
+    if (lista === 'escudo' || lista === 'armadura') return e[lista] && claveDe[lista](e[lista]) === cur ? { x: e[lista], i: 0 } : null;
+    const L = Array.isArray(e[lista]) ? e[lista] : [], i = sitio(L, pos, cur, claveDe[lista]);
+    return i < 0 ? null : { x: L[i], i: i };
+  };
+  let g = guardado();
+  const eq = equipoDe(S.pj[id]);
+  if (!g || (eq.rel && !(S.pj[id].equipo || {}).rel)) { if (!(await guardar(id, eq, null))) return; g = guardado(); }
+  if (!g) { toast('Otra persona lo ha quitado.'); return; }
+  const otro = S.pj[para], suya = otro && objetoReliquia(otro);   // (the one who gets it keeps the Relic it has not saved yet)
+  try {
+    await S.db.dar(Object.assign({ de: id, para: para, lista: lista, pos: g.i, objeto: g.x }, lista === 'mochila' ? { cant: cant } : null, suya ? { suya: suya.n } : null));
+    toast(((otro && otro.nombre) || 'Sin nombre') + ' lleva ahora: ' + (g.x.n || g.x.t) + (cant > 1 ? ' ×' + cant : ''));
+  } catch (e) { toast(e.message || 'No se ha podido dar.'); }
+}
+// «Dar»: the others of the running game, or why not
+async function opcionesDar(id, lista, pos, cur, cant) {
+  const par = S.estado && S.estado.enCurso && S.estado.enCurso.par;
+  let no = par ? '' : 'No hay partida en curso', otros = [], retrato = null;
+  if (par) {
+    const [m, s] = await Promise.all([import('./partidapjs.js'), S.db.collection('mesa').get()]);   // (on demand: no cycle of imports)
+    const L = m.miembrosPartida(par, s.docs.filter(d => d.id.startsWith('j-')).map(d => d.data()));
+    otros = L.filter(p => p._id !== id); retrato = m.retrato;
+    no = !L.some(p => p._id === id) ? 'No está en la partida' : otros.length ? '' : 'No hay nadie más';
+  }
+  const a = (n, k) => ({ n: n, ico: dibujo(ICO_MENU.dar), no: !!no, sub: no, hijos: no ? null : otros.map(p => {
+    const e = equipoDe(p), lleno = lista === 'escudo' && e.escudo ? 'Ya lleva escudo' : lista === 'armadura' && e.armadura ? 'Ya lleva armadura' : lista === 'armas' && e.armas.length >= 8 ? 'Ya lleva 8 armas' : '';
+    return { n: p.nombre || 'Sin nombre', sub: lleno, no: !!lleno, ico: retrato(p), hace: () => daObjeto(id, p._id, lista, pos, cur, k) };
+  }) });
+  return cant > 1 ? [a('Dar una', 1), a('Dar todas', cant)] : [a('Dar', 1)];
+}
+// lista: 'mochila', 'armas', 'escudo' or 'armadura'; pos: its place in the list. eq: what counts in the fight, nn its natural weapons
+function menuObjeto(el, id, lista, pos, eqR, eq) {
+  const x = pos == null ? eqR[lista] : eqR[lista][pos], cur = claveDe[lista](x), nn = eq.naturales || 0;
+  menuContexto(el, async () => {
+    const abre = { mochila: openObjeto, armas: openArma, escudo: openEscudo, armadura: openArmadura }[lista];
+    const L = [{ n: 'Editar', ico: dibujo(ICO_MENU.editar), hace: () => { const a = hallar(id, lista, pos, cur); if (a) { if (a.i == null) abre(id, a.e); else abre(id, a.e, a.i); } } }];
+    if (lista === 'armas' && pos + nn !== eq.enUso) {
+      const no = !!eq.escudo && dosManos(x);
+      L.push({ n: 'En la mano', ico: dibujo(ICONOS.mano), no: no, sub: no ? 'Es de dos manos: no se lleva con escudo' : '',
+        hace: () => { const a = hallar(id, lista, pos, cur); if (a) enLaMano(id, a.i, x.n || x.t, nn); } });
+    }
+    L.push(...await opcionesDar(id, lista, pos, cur, lista === 'mochila' ? x.cant : 1));
+    L.push({ n: lista === 'mochila' ? 'Sacar de la mochila' : 'Quitar', ico: dibujo(ICO_MENU.quitar), hace: async () => {
+      const r = await quita(id, lista, pos, cur);
+      if (r && r.ok) marcarArsenal(x.ars, '', S.pj[id].nombre);
+    } });
+    return L;
+  });
+}
+
 /* ---------- the tab */
 /* opts.editVis: opens the editor of the magus's vis (saga/characters.js, openVisPj) */
 /* the virtues and flaws that count in a fight: those whose effect touches it (virtudesjuego.js), with what they do */
@@ -688,6 +780,7 @@ function viewEquipo(content, pj, id, opts) {
   const eqR = equipoDe(pj), c = calc(pj, entriesOf(id)), cb = combate(pj, c, eqR), eq = cb.eq, fa = cb.forma, cr = cb.agLibro != null, nn = eq.naturales || 0, enMano = (fa ? fa.id + ':' : '') + eq.enUso;
   const can = !!id && canWrite() && !!S.db;
   const btn = (t, f, cls) => can ? h('button', { type: 'button', class: cls || 'lnk', onclick: f }, t) : null;
+  const conMenu = can && esMio(id);
   const wrap = h('div', { class: 'sheet-main eq' });   // the centre of the sheet's columns (the side ones are below, where the three are put together)
 
   // 1. in use: the slots and the figures they give, like a game's character screen
@@ -709,6 +802,11 @@ function viewEquipo(content, pj, id, opts) {
     cr && nn ? sNat() : slot('mano', 'En la mano', eq.armas.length ? (w.n || w.t) : 'Sin armas', eq.armas.length ? [w.n ? w.t : '', w.hab, w.ars ? 'del arsenal' : ''].filter(Boolean).join(' · ') : 'Pelea, a puñetazos',
       [['Ini', fig(w.ini)], ['Ata', fig(w.ata)], ['Def', fig(w.def)], ['Daño', fig(w.dan)]], () => eligeMano(id, eqR), eq.armas.length ? icoArmaDe(w) : 'pelea'),
     sEsc(), sArm()]);
+  if (conMenu) {   // (the three slots come in this order: hand, shield, armour)
+    if (eq.enUso >= nn && eq.armas[eq.enUso]) menuObjeto(slots.children[0], id, 'armas', eq.enUso - nn, eqR, eq);
+    if (eq.escudo) menuObjeto(slots.children[1], id, 'escudo', null, eqR, eq);
+    if (eq.armadura) menuObjeto(slots.children[2], id, 'armadura', null, eqR, eq);
+  }
   // the wounds and fatigue: their malus goes into Initiative, Attack and Defence (not into Soak nor Damage), as the dice will need it
   const e = estadoFisico(pj), mal = e.total || 0, malTxt = mal ? ' · heridas y fatiga ' + sgn(mal) : '';
   // dead: every total reads «—»
@@ -802,13 +900,14 @@ function viewEquipo(content, pj, id, opts) {
       h('td', { class: 'num', text: '—' }), h('td', { class: 'num', text: '—' }), can ? h('td') : null].flat())).concat(cb.armas.slice(nn).map((r, i) => h('tr', { class: i + nn === eq.enUso ? 'on' : null }, [
       h('td', null, can ? h('input', { type: 'radio', name: 'eq-mano-' + id, checked: i + nn === eq.enUso ? true : null, 'aria-label': 'En la mano: ' + (r.w.n || r.w.t),
         disabled: eq.escudo && dosManos(r.w) ? true : null, title: eq.escudo && dosManos(r.w) ? 'Es de dos manos: no se lleva con escudo' : null,
-        onchange: () => { if (nn) { empuna(id, i, r.w.n || r.w.t); return; } const e2 = equipoDe(S.pj[id]); e2.enUso = i; guardar(id, e2, (r.w.n || r.w.t) + ' en la mano'); } }) : (i + nn === eq.enUso ? '✋' : '')),
+        onchange: () => enLaMano(id, i, r.w.n || r.w.t, nn) }) : (i + nn === eq.enUso ? '✋' : '')),
       h('th', { scope: 'row' }, [miniIco(icoArmaDe(r.w)), h('b', { text: r.w.n || r.w.t }), r.w.n && r.w.t ? h('small', { text: ' ' + r.w.t }) : null, r.w.ars ? h('small', { class: 'eq-ars', text: ' del arsenal' }) : null, r.w.d ? h('div', { class: 'note', text: r.w.d }) : null]),
       h('td', null, [miniIco(icoAbil(r.w.hab)), r.w.hab + ' ' + r.hab, dosManos(r.w) ? h('small', { class: 'eq-2m', text: ' · dos manos' }) : null]), h('td', { class: 'num', text: fd(r.ini + mal) }), h('td', { class: 'num', text: fd(r.ata + mal) }), h('td', { class: 'num', text: fd(r.def + mal) }),
       h('td', { class: 'num', text: fd(r.dan) }), h('td', { class: 'num', text: r.w.alc ? r.w.alc + ' p' : '—' }), h('td', { class: 'num', text: String(r.w.peso) }),
       can ? h('td', { class: 'act' }, btn('Editar', () => openArma(id, eqR, i))) : null]))));
     sw.appendChild(h('div', { class: 'tw' }, h('table', { class: 'grid eq-armas' }, [h('thead', null, h('tr', null, ['', 'Arma', 'Habilidad', 'Ini', 'Ata', 'Def', 'Daño', 'Alcance', 'Carga'].concat(can ? [''] : [])
       .map(t => h('th', { scope: 'col', text: t })))), tb])));
+    if (conMenu) [...tb.children].slice(nn).forEach((tr, i) => menuObjeto(tr, id, 'armas', i, eqR, eq));
   } else sw.appendChild(h('p', { class: 'note', text: cr ? 'Su ficha no da ataques.' : 'No lleva armas: pelea a puñetazos (Pelea).' }));
   if (can) sw.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openArma(id, eqR, null) }, 'Añadir arma'));
   wrap.appendChild(sw);
@@ -833,6 +932,7 @@ function viewEquipo(content, pj, id, opts) {
   const grid = h('ul', { class: 'eq-inv' });
   eq.mochila.forEach((x, i) => grid.appendChild(h('li', null, h(can ? 'button' : 'div', { type: can ? 'button' : null, class: 'eq-cell', title: x.d || null, onclick: can ? () => openObjeto(id, eqR, i) : null },
     [h('b', { text: x.n }), x.cant > 1 ? h('span', { class: 'eq-cant', text: '×' + x.cant }) : null, x.ars ? h('small', { class: 'eq-ars', text: 'del arsenal' }) : null, x.peso ? h('small', { text: 'carga ' + x.peso * x.cant }) : null, x.d ? h('small', { class: 'd', text: x.d }) : null]))));
+  if (conMenu) eq.mochila.forEach((x, i) => menuObjeto(grid.children[i].firstChild, id, 'mochila', i, eqR, eq));
   const vacias = can ? Math.max(1, 12 - eq.mochila.length) : 0;
   for (let i = 0; i < vacias; i++) grid.appendChild(h('li', null, h('button', { type: 'button', class: 'eq-cell vacia', 'aria-label': 'Meter algo en la mochila', onclick: () => openObjeto(id, eqR, null) }, '+')));
   if (!eq.mochila.length && !can) sm.appendChild(h('p', { class: 'note', text: 'Vacía.' }));

@@ -17,7 +17,7 @@
    The hosting tells browsers to keep .js and .css for a month, so every request that goes to the network asks the server
    (cache: 'no-cache', a short 304 when nothing changed).
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v716';
+const CACHE = 'europa-mitica-v717';
 const FILES = [
   './',
   'index.html',
@@ -320,6 +320,7 @@ const FILES = [
   'js/app/saga/iconosvd.js',
   'js/app/saga/seldibujo.js',
   'js/app/saga/desplegable.js',
+  'js/app/saga/menucontexto.js',
   'js/app/saga/iconosdesplegable.js',
   'js/app/saga/tarjetasel.js',
   'js/app/saga/textoobjeto.js',

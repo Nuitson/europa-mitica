@@ -5420,6 +5420,16 @@ select.dd-oculto { display: none !important; }
 .dd-o[aria-disabled="true"] .dd-n, .dd-o[aria-disabled="true"] .dd-ic { opacity: .5; }
 .dd-o[aria-disabled="true"] .dd-s { color: var(--gold); }
 .dd-nada { display: block; padding: 10px 8px; color: var(--ink-3); }
+/* el menú del botón derecho (saga/menucontexto.js): el mismo dibujo que el desplegable */
+.dd-m.ctx { display: flex; z-index: 200; width: max-content; min-width: 210px; max-width: min(300px, calc(100vw - 16px)); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow-y: auto; overscroll-behavior: contain; }
+.ctx:focus { outline: none; }
+.ctx > *, .ctx-h > * { flex: none; }
+.ctx .dd-o { content-visibility: visible; }
+.ctx-h { padding-left: 18px; }
+.ctx .dd-o[aria-expanded]::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 4px 0 auto; border: solid var(--ink-3); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+.ctx .dd-o[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(225deg); }
+.ctx .dd-ic > img.ppj-ret { width: 32px; height: 32px; border-width: 1px; border-radius: 50%; }
+@media (any-pointer: coarse) { .menu-pulsable, .menu-pulsable * { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }
 /* un campo de texto con sugerencias */
 .fx input.dd-in:not([type=checkbox]):not([type=file]) { padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238c7a68' stroke-width='1.6'%3E%3Cpath d='M1.500 1.500L6 6l4.500-4.500'/%3E%3C/svg%3E"); background-position: right 9px center; background-size: 12px 8px; background-repeat: no-repeat; }
 /* donde el desplegable no ocupa toda la fila */
