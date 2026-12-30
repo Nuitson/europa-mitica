@@ -36,7 +36,7 @@ import { crepBotones } from './crepusculos.js';
 import { rangoFeerico, simpatiaDe } from './crepefectos.js';
 import { filasLim } from './crepefectoslim.js';
 import { openMilagros, sheetMilagros, tieneMilagros } from './milagros.js';
-import { botonMenosFe, feDe, fePuntos } from './fe.js';
+import { botonComunion, botonMenosFe, comulga, comunionDe, feDe, fePuntos } from './fe.js';
 import { iconoDato } from './iconosdatos.js';
 import { openHechizoAsist } from './hechizoasist.js';
 import { danoDe } from './hechizoregla.js';
@@ -572,6 +572,7 @@ function sheetState(pj, c, id) {
     // pressed, the window to spend them (confianza.js); the score counts Determinación, Personalidad Heroica and Poca Determinación
     { l: 'Confianza', n: conConfianza(pj) ? puntosDe(pj) + (puntosDe(pj) === 1 ? ' Punto' : ' Puntos') : '', v: String(conConfianza(pj) ? puntuacion(pj).v : numv(pj.confianza)), info: conConfianza(pj) && id ? () => openConfianza(id) : null, ctl: conConfianza(pj) && id ? botonMenos(id) : null }].concat(
     hay ? [{ l: 'Fe', n: quedan + (quedan === 1 ? ' Punto' : ' Puntos') + (fe.porReliquia ? ' · reliquia' : ''), v: String(fe.v), info: id ? () => import('./reinosasist.js').then(m => m.openReinos(id, 'fe')) : null, ctl: id ? botonMenosFe(id) : null }] : [],
+    comulga(pj) ? [{ l: h('span', null, [h('span', null, iconoDato('fe')), 'Comunión']), n: 'Punto de Fe', v: String(comunionDe(pj)), ctl: id ? botonComunion(id) : null, title: 'Se gasta como la Confianza; no da Resistencia Mágica (Lo Divino, pp. 74-75)' }] : [],
     filasFicha(pj, c, id),
     hay && id ? [{ l: [h('span', null, iconoDato('milagros')), 'Milagros'], n: 'Fe + Concentración', v: sgn(fe.v + habLevel(c, 'Concentración')), info: () => openMilagros(id) }] : [],
     [{ l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) }], filasLim(pj))));   // the experience written down is in Avance

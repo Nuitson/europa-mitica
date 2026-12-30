@@ -37,4 +37,30 @@ function botonMenosFe(id) {
   return b;
 }
 
-export { botonMenosFe, feDe, fePuntos, gastaFe };
+/* The Faith Point of communion (RoP: The Divine, pp. 74-75): one at most, spent like Confidence, no Magic Resistance, and no other until it is spent.
+   Not the pagans, the agnostics (the «Religión» of the Historia tab) or those of the infernal (in mortal sin, without the state of grace it asks for).
+   pj.comunion: not written yet, 1; 0, spent */
+const NO_COMULGA = /pagan|agnost|\bate[oa]\b|judi|jud[ií]o|musulm|islam|excomulg/;
+const DIABOLICO = /infernal|diabol|chthonic|ctonic|demoniac/;
+const llano = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function comulga(pj) {
+  if (!pj || pj.tipo === 'Criatura' || NO_COMULGA.test(llano(pj.historia && pj.historia.religion)) || (pj.poder && pj.poder.reino === 'infernal')) return false;
+  return !(pj.virtudes || []).concat(pj.defectos || []).some(x => { const t = llano(x && typeof x === 'object' ? (x.n || '') + ' ' + (x.en || '') : x); return /\bpagan/.test(t) || DIABOLICO.test(t); });
+}
+const comunionDe = pj => (!comulga(pj) ? 0 : pj.comunion != null && !numv(pj.comunion) ? 0 : 1);
+/* «−» spends the point; «+», once spent, takes communion again */
+function botonComunion(id) {
+  const pj = S.pj[id];
+  if (!pj || !comulga(pj) || !canWrite()) return null;
+  const tiene = comunionDe(pj), que = tiene ? 'Gastar el Punto de Fe de la comunión (+3 a la tirada)' : 'Comulgar: recupera el Punto de Fe';
+  const b = h('button', { type: 'button', class: 'esp-btn conf-menos', 'aria-label': que, title: que }, tiene ? '−' : '+');
+  b.addEventListener('click', async () => {
+    b.disabled = true;
+    const patch = { comunion: tiene ? 0 : 1 };
+    if (await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(patch, false)), tiene ? 'Punto de Fe de la comunión gastado: +3 a la tirada' : 'Comunión: un Punto de Fe')) localPut('pj', id, Object.assign({}, S.pj[id], patch));
+    else b.disabled = false;
+  });
+  return b;
+}
+
+export { botonComunion, botonMenosFe, comulga, comunionDe, feDe, fePuntos, gastaFe };

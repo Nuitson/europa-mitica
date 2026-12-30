@@ -13,7 +13,7 @@ const APARTADOS = [
   ['Personalidad y textos', ['nombre', 'sub', 'concepto', 'notas', 'personalidad', 'reputaciones', 'aparenta', 'impronta', 'sigil']]
 ];
 const RESTO = 'Otros datos';
-const NOM = { tam: 'Tamaño', confianza: 'Confianza', fe: 'Puntos de Fe', nombre: 'Nombre', sub: 'Subtítulo', concepto: 'Concepto', notas: 'Notas', aparenta: 'Aparenta', fatiga: 'Fatiga', cicatrices: 'Cicatrices', impronta: 'Impronta', sigil: 'Voto sigil', jugador: 'Jugador', casa: 'Casa', tipo: 'Tipo', nacimiento: 'Nacimiento', retrato: 'Retrato' };
+const NOM = { tam: 'Tamaño', confianza: 'Confianza', fe: 'Puntos de Fe', comunion: 'Comunión', nombre: 'Nombre', sub: 'Subtítulo', concepto: 'Concepto', notas: 'Notas', aparenta: 'Aparenta', fatiga: 'Fatiga', cicatrices: 'Cicatrices', impronta: 'Impronta', sigil: 'Voto sigil', jugador: 'Jugador', casa: 'Casa', tipo: 'Tipo', nacimiento: 'Nacimiento', retrato: 'Retrato' };
 const obj = v => !!v && typeof v === 'object';
 const vacio = v => v == null || v === '' || (obj(v) && !Object.keys(v).length);
 const igual = (a, b) => (vacio(a) && vacio(b)) || (obj(a) && obj(b) ? [...new Set([...Object.keys(a), ...Object.keys(b)])].every(k => igual(a[k], b[k])) : a === b);

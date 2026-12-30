@@ -10,7 +10,7 @@ import { pjsSorted, portraitSrc, retratoPos } from './core.js';
 import { conConfianza, puntosDe, puntuacion } from './confianza.js';
 import { galeria, jugadoresPres } from './galeria.js';
 import { defecto, tipoPj } from './imagenes.js';
-import { feDe, fePuntos } from './fe.js';
+import { comulga, comunionDe, feDe, fePuntos } from './fe.js';
 import { iconoDato } from './iconosdatos.js';
 import { resistencias } from './resistencia.js';
 import { calc, entriesOf, estadoFisico, habLevel, HER, sgn } from './rules.js';
@@ -39,6 +39,7 @@ function fuerzas(pj) {
   const c = calc(pj, entriesOf(pj._id)), fe = feDe(pj).v, n = fePuntos(pj);
   const chip = (txt, mas, tit) => h('li', { class: 'ppj-rasgo', title: tit || null }, [h('span', { text: txt }), mas ? h('small', { text: ' ' + mas }) : null]);
   const L = fe ? [chip('Fe ' + fe, 'quedan ' + n)] : [];
+  if (comulga(pj)) L.push(chip('Comunión ' + comunionDe(pj), '', 'Punto de Fe de la comunión'));
   resistencias(pj, c).filter(r => r.k !== 'hermetica2').forEach(r => L.push(chip('Resistencia Mágica ' + r.total, r.k === 'hermetica' ? '+ Forma' : '', r.n)));
   if (fe) L.push(h('li', { class: 'ppj-rasgo', title: 'Fe + Concentración' }, [h('span', null, iconoDato('milagros')), 'Milagros ' + sgn(fe + habLevel(c, 'Concentración'))]));
   return L.length ? h('ul', { class: 'ppj-chips', 'aria-label': 'Fe, Resistencia Mágica y milagros' }, L) : null;
