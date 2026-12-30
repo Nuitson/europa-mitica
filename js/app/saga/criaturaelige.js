@@ -23,10 +23,9 @@ import { openGenerador } from '../generador.js';
 import { ALCANCES, DURACIONES, OBJETIVOS } from '../guias.js';
 import { conAvances } from './avances.js';
 import { hechCat, spellDiseno } from '../info.js';
-import { accessOf, FX_OBJ, G_HOW, G_RESTR, G_TXT, grpOf, objOptionsHtml, SLOT_TXT, sobGranted, vdEffects, vdEntry, vdFind, vdFx, vdIndex, vdLabel, vdNota, vdOptionsHtml, vdSlots } from '../creation/rules.js';
+import { accessOf, accesoTxt, detalleOptsHtml, LISTAS_DETALLE, FX_OBJ, G_HOW, G_RESTR, G_TXT, grpOf, objOptionsHtml, SLOT_TXT, sobGranted, vdEffects, vdEntry, vdFind, vdFx, vdIndex, vdLabel, vdNota, vdOptionsHtml, vdSlots } from '../creation/rules.js';
 
 const limpio = v => String(v == null ? '' : v).trim();
-const yLista = l => (l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l.join(''));
 
 /* ---------------------------------------------------------------- Virtudes y Defectos */
 /* virtud o defecto: el de la fila o, en las creaciones de antes (que solo guardaban el tipo), el que dice su tipo */
@@ -124,9 +123,8 @@ export function efectoVD(x, clase) {
   const f = vdFx(x, clase);
   let t = EFECTO[f] || '';
   if (!t) {
-    const a = accessOf({ tipo: 'Compañero', virtudes: clase === 'virtud' ? [x] : [], defectos: clase === 'defecto' ? [x] : [] });
-    const g = a ? [...a.acc] : [];
-    if (g.length) t = 'le deja comprar Habilidades ' + yLista(g.map(k => G_TXT[k])) + '.';
+    const a = accesoTxt(x, clase);
+    if (a) t = 'le deja comprar ' + a.replace('habilidades', 'Habilidades') + '.';
   }
   return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
 }
@@ -225,6 +223,14 @@ export function bloqueVD(o) {
     } else if (huecos.length) {
       const ctl = huecos.map((s, j) => {
         const key = j ? 'obj2' : 'obj', cur = limpio(x[key]), lbl = 'Elige ' + (SLOT_TXT[s.k] || s.w.toLowerCase());
+        if (s.k === 'lista' && LISTAS_DETALLE[s.lista].cerrada) {
+          const sl = h('select', { 'aria-label': lbl, title: lbl });
+          sl.innerHTML = detalleOptsHtml(s.lista);
+          sl.value = ([...sl.options].find(op => tkey(op.value) === tkey(cur)) || sl.options[0]).value;
+          sl.classList.toggle('need', !sl.value);
+          sl.addEventListener('change', () => { x[key] = sl.value; rehaz('obj'); });
+          return sl;
+        }
         if (s.k === 'txt' || s.k === 'lista') {
           const ti = inp(cur, v => { x[key] = v.trim(); ti.classList.toggle('need', !v.trim()); cambio(); }, { 'aria-label': lbl, title: lbl, placeholder: s.w, autocomplete: 'off', class: cur ? null : 'need' });
           return ti;
@@ -265,7 +271,7 @@ export function bloqueVD(o) {
       pts,
       h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (vdLabel(x) || 'fila'), onclick: () => { const i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); dibuja(); cambio(); } }, '×'),
       desc || eff ? h('p', { class: 'vd-desc', title: full.length > 220 ? full : null }, [desc ? document.createTextNode(desc + (eff ? ' ' : '')) : null, eff ? h('b', { text: eff }) : null]) : null]);
-    if (foco) setTimeout(() => { const t = foco.el === 'otra' ? otra : foco.el === 'valor' ? valSel : nameSel; if (t && t.isConnected) t.focus(); }, 0);
+    if (foco) setTimeout(() => { const t = foco.el === 'obj' ? objCell.querySelector('select') : foco.el === 'otra' ? otra : foco.el === 'valor' ? valSel : nameSel; if (t && t.isConnected) t.focus(); }, 0);
     return row;
   }
   function dibuja(foco) {
@@ -368,10 +374,11 @@ export function bloqueHab(o) {
       if (!l.length) return;
       const g = grpOf(cat);
       // las que no son Generales piden una Virtud o un Defecto que las permita («Reinos de Poder: La Magia», Estación)
-      const aviso = ax && !ax.custos && G_RESTR.includes(g) && !ax.acc.has(g) ? 'necesita virtud' : '';
+      const cerrado = ax && !ax.libre.has(g) && G_RESTR.includes(g) && !ax.acc.has(g), algunas = cerrado ? l.filter(a => ax.hab.has(tkey(a.n))).map(a => a.n) : [];
+      const aviso = algunas.length ? 'solo algunas' : cerrado ? 'necesita virtud' : '';
       rejilla.appendChild(h('div', { class: 'hg-h' }, [h('span', { class: 'hg-t', text: cat }), h('i', { text: 'Nivel' }), h('i', { text: 'Faltan' }), h('i', { text: 'PX' }),
-        aviso ? h('small', { class: 'vtag warn hg-warn', text: aviso, title: 'Para comprar Habilidades ' + G_TXT[g] + ' necesita una Virtud o un Defecto que las permita: ' + G_HOW[g] + '.' }) : null]));
-      const motivo = a => (cat === 'Sobrenaturales' && !sob.has(a.n) ? 'Habilidad Sobrenatural: necesita la Virtud que la da (elígela en Virtudes y Defectos).' : aviso ? 'Para comprar Habilidades ' + G_TXT[g] + ' necesita una Virtud o un Defecto que las permita: ' + G_HOW[g] + '.' : '');
+        aviso ? h('small', { class: 'vtag warn hg-warn', text: aviso, title: 'Para comprar Habilidades ' + G_TXT[g] + ' necesita una Virtud o un Defecto que las permita: ' + G_HOW[g] + '.' + (algunas.length ? ' Las suyas permiten solo: ' + algunas.join(', ') + '.' : '') }) : null]));
+      const motivo = a => (cat === 'Sobrenaturales' && !sob.has(a.n) ? 'Habilidad Sobrenatural: necesita la Virtud que la da (elígela en Virtudes y Defectos).' : cerrado && !ax.hab.has(tkey(a.n)) ? 'Para comprar Habilidades ' + G_TXT[g] + ' necesita una Virtud o un Defecto que las permita: ' + G_HOW[g] + '.' : '');
       // los oficios que no tiene van plegados
       const ver = verOficios.has(cat), n = l.filter(a => a.oficio).length;
       l.filter(a => ver || !a.oficio).forEach(a => rejilla.appendChild(celda(a, F, cat, motivo(a))));
