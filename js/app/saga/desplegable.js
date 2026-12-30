@@ -10,6 +10,7 @@ import { dibujoDe } from './iconosdesplegable.js';
 const LARGA = 10;   // with more options than these, a search box
 const nativo = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
 const HECHOS = new WeakMap();   // control → its drop-down
+const signo = t => t.replace(/−/g, '-');   // («-3», typed with the keyboard's hyphen, finds «−3»)
 let num = 0;
 
 // (the text is put apart from h(): it would add the symbol of the Arts by itself)
@@ -45,7 +46,7 @@ function menuDe(o) {
   const oyentes = f => { document[f]('pointerdown', fuera, true); document[f]('scroll', mueve, true); window[f]('resize', mueve); if (window.visualViewport) window.visualViewport[f]('resize', mueve); };
   // the names first; what the second line says only when no name fits
   function filtra(q) {
-    const w = norm(q).split(/\s+/).filter(Boolean), pon = de => ops.forEach(b => { b.hidden = !w.every(x => b._k[de].includes(x)); });
+    const w = signo(norm(q)).split(/\s+/).filter(Boolean), pon = de => ops.forEach(b => { b.hidden = !w.every(x => b._k[de].includes(x)); });
     pon(0); if (w.length && ops.every(b => b.hidden)) pon(1);
     grupos.forEach(g => { g.hidden = ![...g.querySelectorAll('.dd-o')].some(b => !b.hidden); });
     nada.hidden = ops.some(b => !b.hidden);
@@ -57,7 +58,7 @@ function menuDe(o) {
     ops = L.map((x, i) => {
       const b = h('button', { type: 'button', role: 'option', tabindex: '-1', id: lid + '-' + i, class: 'dd-o' + (x.v === '' ? ' vacia' : ''), style: x.color ? '--a:' + x.color : null, 'aria-selected': String(x.v === v), 'aria-disabled': x.no ? 'true' : null,
         title: x.sub && x.sub.length > 90 ? x.sub : null, onclick: () => { if (!x.no) { cierra(true); o.elige(x.v); } } }, cara(x));
-      b._k = [norm(x.n + ' ' + (x.g || '')), norm(x.n + ' ' + (x.sub || ''))]; b._n = norm(x.n);
+      b._k = [signo(norm(x.n + ' ' + (x.g || ''))), signo(norm(x.n + ' ' + (x.sub || '')))]; b._n = norm(x.n);
       if (x.g !== gn) { gn = x.g; g = gn ? h('div', { role: 'group', 'aria-label': gn }, tx('dd-g', gn)) : null; if (g) { grupos.push(g); lista.append(g); } }
       (g || lista).append(b);
       return b;

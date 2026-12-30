@@ -5409,6 +5409,12 @@ select.dd-oculto { display: none !important; }
 .dd-o .dd-ic > img, .dd-o .dd-ic > img.img-mini.img-vd { width: 32px; height: 32px; }
 .dd-o .dd-ic > .er-a:only-child { width: 26px; height: 26px; }
 .dd-s { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 1px; font-size: 13.5px; line-height: 1.3; color: var(--ink-3); }
+/* the Size (saga/tamanos.js): wide drawings, as in the laboratories */
+.dd-ic:has(> .dd-tam), .dd-o .dd-ic:has(> .dd-tam) { width: 64px; height: 40px; }
+.dd-ic > .dd-tam, .dd-o .dd-ic > .dd-tam, .dd-ic .dd-tam svg, .dd-o .dd-ic .dd-tam svg { width: 64px; height: 40px; }
+.dd-tam .r { fill: color-mix(in srgb, var(--gold) 24%, transparent); }
+.dd-tam .f { fill: var(--card); }
+.fld-tam { max-width: 26em; }
 .dd-tag { flex: none; font: 500 11.5px/1 var(--f-ui); color: var(--ink-3); }
 .dd-o:hover, .dd-o:focus, .dd-o.foco { outline: none; background: color-mix(in srgb, var(--a, var(--blood)) 14%, var(--card)); }
 .dd-o:focus-visible, .dd-o.foco { box-shadow: inset 0 0 0 2px var(--a, var(--blood)); }

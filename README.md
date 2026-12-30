@@ -117,6 +117,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/desplegable.js   los desplegables con dibujo, buscador y segunda línea: desplegables(raíz) cambia los <select> y los <input list> de dentro
   saga/iconosdesplegable.js  el dibujo de cada opción, según el data-dd del control
   saga/menucontexto.js  el menú del botón derecho (o de mantener pulsado): menuContexto(el, opciones), con acciones que se despliegan
+  saga/tamanos.js       el Tamaño de un ser, de −10 a +10, con un ejemplo y su dibujo en cada uno: el desplegable de los editores de personajes y de criaturas
   creation/pestanas.js  las pestañas de un editor a toda página (personajes y criaturas): al crear, pasos con «Anterior» y «Siguiente»
   creation/vdtab.js     la pestaña para elegir virtudes y defectos: buscador, filtros, páginas, casillas y las propias de la saga; sin El Don no se ven ni se pueden elegir las herméticas (ni «Magus Hermético» fuera de los magos, ni Rico o Pobre en magos y grogs: `vdBloqueo` y `oculta`)
   creation/generos.js   las virtudes y defectos en femenino (el neutro, en -e, sale de ahí), según el género de la ficha

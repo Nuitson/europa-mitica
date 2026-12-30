@@ -55,6 +55,7 @@ saga/tarjetalibro.js
 saga/informidad.js
 saga/resistencia.js
 saga/doma.js
+saga/lazos.js
 saga/magiaasist.js
 saga/maleficia.js
 saga/magiapropia.js
@@ -65,6 +66,7 @@ saga/crepusculos.js
 saga/crepefectos.js
 saga/crepefectoslim.js
 saga/milagros.js
+saga/fe.js
 saga/hechizoasist.js
 saga/magiaregla.js
 saga/seldibujo.js
@@ -78,7 +80,6 @@ saga/efectosmagicos.js
 saga/nuevo.js
 saga/criaturaasist.js
 saga/confianza.js
-saga/fe.js
 saga/analisis.js
 saga/pjfile.js
 saga/hojapdf.js
@@ -134,6 +135,7 @@ saga/plantillas.js
 saga/filtros.js
 creation/pestanas.js
 saga/desplegable.js
+saga/tamanos.js
 astro.js
 saga/alianzaprincipal.js
 saga/partidas.js
@@ -193,6 +195,7 @@ saga/criaturaasistd.js
 saga/criaturaasista.js
 saga/criaturaelige.js
 saga/traspaso.js
+saga/menucontexto.js
 saga/equipolom.js
 saga/laboratoriolibro.js
 saga/generadores.js

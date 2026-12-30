@@ -8,6 +8,8 @@
 import { ARTS_F, avisaEmbed, cancelaEmbed, fmt, h } from '../base.js';
 import { page } from '../views.js';
 import { ABIL_CATS, CAT_OF, catOficio, CHARS, S, tkey } from './state.js';
+import { desplegables } from './desplegable.js';
+import { eligeTamano } from './tamanos.js';
 import { allSeen, cell, dbWrite, falta, field, inp, localPut, openModal, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
 import { auraNow, auraTxt, canWrite, domaDeCria, domasAhora, duenoDe, esMio, newId, numv, realmMod, saveHurt, seccionPj, sgn, auraOculta } from './rules.js';
 import { resistencias } from './resistencia.js';
@@ -336,7 +338,7 @@ function viewCriatura(id, base, opts) {
     field('En una frase', txt(d, 'concepto', 'Qué es y qué papel juega'), null, 'w2'), field('Edad', txt(c, 'edad', 'n/a')), fotoBox));
   seccionF('poder', 'Poder', rejilla(field('Reino', sel(REINOS, c.reino || '', v => { c.reino = v; })), field('Puntuación de Poder', num(() => c.poder, v => { c.poder = v; })),
     field('Forma', sel([['', '—']].concat(ARTS_F.map(x => [x, x])), c.forma || '', v => { c.forma = v; })), field('Bono de Penetración', cero(c, 'penBono'))));
-  seccionF('car', 'Características', h('div', { class: 'fgrid chars-in' }, CHARS.map(k => field(k, cero(car, k)))), rejilla(field('Tamaño', cero(d, 'tam'))),
+  seccionF('car', 'Características', h('div', { class: 'fgrid chars-in' }, CHARS.map(k => field(k, cero(car, k)))), desplegables(h('div', { class: 'fld-tam' }, field('Tamaño', eligeTamano(d.tam, v => { d.tam = v; })))),
     h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!c.animal, onchange: ev => { c.animal = ev.target.checked; } }), ' Es un animal: Astucia en vez de Inteligencia, y puede salirse de −5 a +5']));
   // repeating rows: cols, [key, label, 'n' (a number), 'x' (a number or a text), 't' (a text) or 'a' (a long text), placeholder]
   const filas = (cls, lista, vacio, cols) => {

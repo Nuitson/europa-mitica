@@ -9,6 +9,7 @@ import { ICONOS, iconoCat, iconoHab } from './iconos.js';
 import { iconoDato, claveDato } from './iconosdatos.js';
 import { iconoReino } from './reinos.js';
 import { guessCat } from './rules.js';
+import { opcionTamano } from './tamanos.js';
 import { ABIL_CATS, CASAS, CHARS } from './state.js';
 
 const SV = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
@@ -64,6 +65,7 @@ const DE = {
   hab: v => ({ ico: iconoHab(v, guessCat(v)) }), 'cat-hab': v => ({ ico: iconoCat(v) }),
   alcance: tabla(ALC, '', () => ico('estrella4')), duracion: tabla(DUR, '', () => ico('estrella4')), objetivo: tabla(OBJ, '', () => ico('estrella4')),
   hechizo: v => { const e = hechizo(v); return e ? Object.assign(arte(e.forma), { sub: [e.tec + ' ' + e.forma, String(e.nivel) === 'Gen' ? 'nivel general' : 'nivel ' + e.nivel].join(' · ') }) : { ico: ico('pergamino') }; },
+  tam: v => opcionTamano(v),
   lugar: () => ({ ico: img('vt', 'castillo') }), orden: () => ({ ico: ico('orden') }), nivel: () => ({ ico: ico('nivel') }),
   clase: v => ({ ico: imgVd({ n: '' }, v, v === 'defecto' ? 'maldicion' : 'laurel') }),
   uso: v => ({ ico: ico((USO.find(([r]) => r.test(norm(v))) || [0, 'estrella4'])[1]) })
