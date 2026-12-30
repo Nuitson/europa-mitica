@@ -15,6 +15,7 @@ import { domaDeCria } from './doma.js';
 import { magiaCriatura, rasgosEf } from './virtudesjuego.js';
 import { equipoFicha, partesFicha } from './criaturavd.js';
 import { autoGuardado } from './autoguardado.js';
+import { dejaEn, montaPestanas } from '../creation/pestanas.js';
 import { campoImg, conFoto, guardaImagen, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
 import { destello } from '../efectos.js';
 import { confianzaDe, FEROCIDAD } from './bestiarioregla.js';
@@ -354,7 +355,7 @@ function viewCriatura(id, base, opts) {
   // a new one is created with its button; one that exists is saved as it changes
   const save = id ? null : h('button', { type: 'button', class: 'btn' }, opts.pnj ? 'Crear PNJ' : 'Crear criatura');
   if (save) save.addEventListener('click', async () => {
-    if (!String(d.nombre || '').trim()) { falta(nIn, 'Ponle un nombre.'); return; }
+    if (!String(d.nombre || '').trim()) { tabs.ir('concepto'); falta(nIn, 'Ponle un nombre.'); return; }
     save.disabled = true;
     if (!await guardaImagen(ret)) { save.disabled = false; return; }
     if (ret.img && ret.img.id) opts = Object.assign({}, opts, { retrato: { id: ret.img.id } });
@@ -364,9 +365,12 @@ function viewCriatura(id, base, opts) {
   const salir = ev => {
     if (cancelaEmbed()) { ev.preventDefault(); return; }
     const m = auto ? auto.alCerrar() : '';
-    if (m) { ev.preventDefault(); toast(m); nIn.focus(); }
+    if (m) { ev.preventDefault(); toast(m); tabs.ir('concepto', nIn); }
   };
-  const bar = h('div', { class: 'form-bar' }, [save, h('a', { class: 'btn ghost', href: id ? '#pj--' + id : seccion[1], text: id ? 'Cerrar' : 'Cancelar', onclick: salir })].filter(Boolean));
+  // its parts, as tabs (steps for a new one), as in the editor of characters
+  const tabs = montaPestanas({ form: form, pasos: !id, valida: k => (k === 'concepto' && !String(d.nombre || '').trim() ? [nIn, 'Ponle un nombre.'] : null),
+    partes: [...form.querySelectorAll(':scope > .fs')].map(s => ({ k: s.id.slice(3), t: s.querySelector('h3').textContent, els: [s] })) });
+  const bar = h('div', { class: 'form-bar' }, [...tabs.botones, save, h('a', { class: 'btn ghost', href: id ? '#pj--' + id : seccion[1], text: id ? 'Cerrar' : 'Cancelar', onclick: salir })].filter(Boolean));
   form.appendChild(bar);
   page.appendChild(form);
   document.title = titulo + ' — Europa Mítica';
@@ -381,6 +385,7 @@ function viewCriatura(id, base, opts) {
     // drawn again from what is saved (after «Deshacer»): the same scroll and field
     recargar: () => {
       const y = window.scrollY, campos = () => [...page.querySelectorAll('.pj-form input, .pj-form select, .pj-form textarea, .pj-form button')], i = campos().indexOf(document.activeElement);
+      dejaEn(tabs.actual());
       viewCriatura(id);
       window.scrollTo(0, y);
       const f = campos()[i];

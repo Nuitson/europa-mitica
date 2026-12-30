@@ -1,7 +1,7 @@
 /* Creación de personajes: el compendio de virtudes y defectos y las reglas de creación. */
 import { artOf, ARTS, ARTS_F, ARTS_T, DATA, DOCS, esc, h, norm } from '../base.js';
 import { ABIL_STD, CASAS, CAT_OF, catOficio, CHARS, claveHab, KEYP, S, tkey, VD_CATS } from '../saga/state.js';
-import { acelerada, nivelHab, abCost, abLvl, afHab, afXp, artLvl, calc, curSeason, guessCat, multPx, numv, sgn } from '../saga/rules.js';
+import { acelerada, nivelHab, abCost, abLvl, maeIni, afHab, afXp, artLvl, calc, curSeason, guessCat, multPx, numv, sgn } from '../saga/rules.js';
 import { GEN_F } from './generos.js';
 
 /* ---------- the character's grammatical gender (pj.genero: 'm', 'f' or 'n'; none means the compendium's masculine).
@@ -871,50 +871,53 @@ function creationCheck(d) {
   const valV = x => valorOf(x, 'virtud'), valD = x => valorOf(x, 'defecto');
   const catV = x => norm(catOf(x, 'virtud')), catD = x => norm(catOf(x, 'defecto'));
   const fx = vdEffects(d);
-  const errors = [], avisos = [], lines = [];
+  const errors = [], avisos = [], lines = [], items = [];
+  // each one also goes into items with the part of the editor it is about and what mends it there («parte» or «parte:arreglo», creation/editor.js)
+  const anota = (lista, n, donde, t) => { const [k, fix] = donde.split(':'); lista.push(t); items.push({ n: n, k: k, fix: fix || '', t: t }); };
+  const mal = (donde, t) => anota(errors, 'error', donde, t), avisa = (donde, t) => anota(avisos, 'aviso', donde, t);
   // 1. virtues and flaws: start with 0 points; flaws give them (major 3, minor 1), virtues spend them
   const pv = V.reduce((s, x) => s + vdPts(valV(x)), 0), pd = D.reduce((s, x) => s + vdPts(valD(x)), 0);
   const vdCap = cls === 'grog' ? 3 : cls === 'otro' ? null : 10;
-  if (vdCap != null && pd > vdCap) errors.push('Los defectos suman ' + pd + ' puntos y el máximo para ' + CLASE_TXT[cls] + ' es ' + vdCap + '.');
-  if (pv > pd) errors.push('Las virtudes cuestan ' + pv + (pv === 1 ? ' punto' : ' puntos') + ' y los defectos solo dan ' + pd + '.');
+  if (vdCap != null && pd > vdCap) mal('vd', 'Los defectos suman ' + pd + ' puntos y el máximo para ' + CLASE_TXT[cls] + ' es ' + vdCap + '.');
+  if (pv > pd) mal('vd', 'Las virtudes cuestan ' + pv + (pv === 1 ? ' punto' : ' puntos') + ' y los defectos solo dan ' + pd + '.');
   const gift = hasV('don');
-  if (isMagic(cls) && !gift) errors.push('Falta El Don, obligatorio y gratuito para los magos.');
+  if (isMagic(cls) && !gift) mal('vd:don', 'Falta El Don, obligatorio y gratuito para los magos.');
   if (cls === 'grog') {
-    if (V.some(x => valV(x) === 'Mayor') || D.some(x => valD(x) === 'Mayor')) avisos.push('Según el reglamento, los grogs no llevan virtudes ni defectos mayores.');
-    if (gift) avisos.push('Según el reglamento, un grog nunca tiene el Don.');
-    if (D.some(x => catD(x) === 'historia')) avisos.push('Según el reglamento, los grogs no llevan defectos de Historia.');
+    if (V.some(x => valV(x) === 'Mayor') || D.some(x => valD(x) === 'Mayor')) avisa('vd', 'Según el reglamento, los grogs no llevan virtudes ni defectos mayores.');
+    if (gift) avisa('vd', 'Según el reglamento, un grog nunca tiene el Don.');
+    if (D.some(x => catD(x) === 'historia')) avisa('vd', 'Según el reglamento, los grogs no llevan defectos de Historia.');
   }
-  if (cls === 'companero' && gift) avisos.push('Un compañero con el Don solo tiene sentido si va a acabar siendo mago.');
+  if (cls === 'companero' && gift) avisa('vd', 'Un compañero con el Don solo tiene sentido si va a acabar siendo mago.');
   const nMinor = D.filter(x => valD(x) === 'Menor').length;
-  if (nMinor > 5) avisos.push('Hay ' + nMinor + ' defectos menores; el reglamento permite cinco como mucho.');
+  if (nMinor > 5) avisa('vd', 'Hay ' + nMinor + ' defectos menores; el reglamento permite cinco como mucho.');
   const story = D.filter(x => catD(x) === 'historia').length;
-  if (story > 1) avisos.push('Hay ' + story + ' defectos de Historia; lo normal es uno como mucho.');
+  if (story > 1) avisa('vd', 'Hay ' + story + ' defectos de Historia; lo normal es uno como mucho.');
   const pers = D.filter(x => catD(x) === 'personalidad');
   // «Alianzas» (pág. 59): «se suele hacer una excepción con los grogs. Un grog con dos Defectos Menores de Personalidad muy dispares
   // puede convertirse en un personaje claramente definido dentro de la saga».
-  if (pers.filter(x => valD(x) === 'Mayor').length > 1 || pers.length > 2) avisos.push('Demasiados defectos de Personalidad: ' + (cls === 'grog' ? 'un grog lleva dos como mucho («Alianzas»: «Un grog con dos Defectos Menores de Personalidad muy dispares puede convertirse en un personaje claramente definido dentro de la saga»).' : 'como mucho uno mayor y dos en total.'));  const hermV = V.filter(x => /^herm/.test(catV(x))), hermD = D.filter(x => /^herm/.test(catD(x)));
+  if (pers.filter(x => valD(x) === 'Mayor').length > 1 || pers.length > 2) avisa('vd', 'Demasiados defectos de Personalidad: ' + (cls === 'grog' ? 'un grog lleva dos como mucho («Alianzas»: «Un grog con dos Defectos Menores de Personalidad muy dispares puede convertirse en un personaje claramente definido dentro de la saga»).' : 'como mucho uno mayor y dos en total.'));  const hermV = V.filter(x => /^herm/.test(catV(x))), hermD = D.filter(x => /^herm/.test(catD(x)));
   if ((hermV.length || hermD.length) && !gift) {
     const t = 'Las virtudes y defectos herméticos solo los llevan personajes con el Don (ArM5 p. 36).';
-    if (cls === 'companero' || cls === 'grog') errors.push(t); else avisos.push(t);
+    if (cls === 'companero' || cls === 'grog') mal('vd', t); else avisa('vd', t);
   }
-  if (cls === 'companero' && gift && (hermV.length || hermD.length)) avisos.push('Un compañero con el Don solo lleva las herméticas de capacidad intrínseca, no las de trasfondo o formación (ArM5 p. 36).');
-  if (cls !== 'mago' && cls !== 'aprendiz' && hasV('magus')) avisos.push('«Magus Hermético» es solo para magos herméticos.');
-  if ((cls === 'grog' || isMagic(cls)) && hasD('pobre')) avisos.push('Pobre es solo para compañeros.');
-  if (cls === 'grog' && hasV('rico')) avisos.push('Rico es solo para compañeros.');
-  if (cls === 'mago' && hermV.filter(x => valV(x) === 'Mayor').length > 1) avisos.push('Un mago solo puede llevar una virtud hermética mayor.');
-  if (cls === 'mago' && !hermD.length) avisos.push('Según el reglamento, un mago debería llevar al menos un defecto hermético.');
+  if (cls === 'companero' && gift && (hermV.length || hermD.length)) avisa('vd', 'Un compañero con el Don solo lleva las herméticas de capacidad intrínseca, no las de trasfondo o formación (ArM5 p. 36).');
+  if (cls !== 'mago' && cls !== 'aprendiz' && hasV('magus')) avisa('vd', '«Magus Hermético» es solo para magos herméticos.');
+  if ((cls === 'grog' || isMagic(cls)) && hasD('pobre')) avisa('vd', 'Pobre es solo para compañeros.');
+  if (cls === 'grog' && hasV('rico')) avisa('vd', 'Rico es solo para compañeros.');
+  if (cls === 'mago' && hermV.filter(x => valV(x) === 'Mayor').length > 1) avisa('vd', 'Un mago solo puede llevar una virtud hermética mayor.');
+  if (cls === 'mago' && !hermD.length) avisa('vd:defherm', 'Según el reglamento, un mago debería llevar al menos un defecto hermético.');
   if (cls !== 'otro' && !V.some(x => catV(x) === 'estatus social') && !D.some(x => catD(x) === 'estatus social')) {
-    avisos.push(cls === 'mago' ? 'Falta el estatus social: los magos llevan «Magus Hermético», que es gratuito.' : 'Falta el estatus social: todos los personajes llevan uno (hay gratuitos, como Campesino o Habitante de la Alianza).');
+    avisa('vd:estatus', cls === 'mago' ? 'Falta el estatus social: los magos llevan «Magus Hermético», que es gratuito.' : 'Falta el estatus social: todos los personajes llevan uno (hay gratuitos, como Campesino o Habitante de la Alianza).');
   }
-  if (cls === 'mago' && hasV('rico')) avisos.push('Según el reglamento, un mago no puede ser Rico.');
+  if (cls === 'mago' && hasV('rico')) avisa('vd', 'Según el reglamento, un mago no puede ser Rico.');
   const pendR = (d.hechizos || []).filter(x => x && x.pendiente).length;
-  if (pendR) avisos.push(pendR === 1 ? 'Un ritual está pendiente de que lo apruebe el máster.' : pendR + ' rituales están pendientes de que los apruebe el máster.');
+  if (pendR) avisa('hz:rituales', pendR === 1 ? 'Un ritual está pendiente de que lo apruebe el máster.' : pendR + ' rituales están pendientes de que los apruebe el máster.');
   const vars = casaVariantes(d), cv = vars.find(v => v.k === d.linaje);
-  if (vars.length > 1 && !cv) avisos.push('Elige la variante de la casa ' + String(d.casa || '').trim() + ': cada una da una virtud gratuita distinta.');
-  if (cv && cv.aviso) avisos.push(cv.aviso);
+  if (vars.length > 1 && !cv) avisa('datos:variante', 'Elige la variante de la casa ' + String(d.casa || '').trim() + ': cada una da una virtud gratuita distinta.');
+  if (cv && cv.aviso) avisa('datos', cv.aviso);
   // the House's free ones the compendium lacks (Ex Miscellanea's traditions) come from the House books
   const unknown = V.filter(x => !x.casaGratis && !vdEntry(x, 'virtud') && !legacyObj(x.n)).map(x => x.n).concat(D.filter(x => !x.casaGratis && !vdEntry(x, 'defecto')).map(x => x.n));
-  if (unknown.length) avisos.push('No están en el compendio (revisa el nombre y el valor): ' + unknown.join(', ') + '.');
+  if (unknown.length) avisa('vd', 'No están en el compendio (revisa el nombre y el valor): ' + unknown.join(', ') + '.');
   // Maña, Afinidad and Característica Notable/Mediocre need their target, once per target
   const noObj = [], twice = [], seenObj = new Set();
   [[V, fxV, 'virtud'], [D, fxD, 'defecto']].forEach(([L, F, clase]) => L.forEach((x, i) => {
@@ -922,7 +925,7 @@ function creationCheck(d) {
       // the other brackets to fill: the realm, the Form, the beings…
       const sl = vdSlots(x, clase);
       const sinLista = sl.find(s => s.k === 'lista' && s.lista !== 'compulsion' && !String(x.obj || '').trim());
-      if (sinLista) errors.push('Elige ' + sinLista.w + ' de «' + x.n + '»' + (sinLista.lista === 'skinchanger' ? ': el animal en que se transforma' : '') + ' (columna «Se aplica a»).');
+      if (sinLista) mal('vd:aplica', 'Elige ' + sinLista.w + ' de «' + x.n + '»' + (sinLista.lista === 'skinchanger' ? ': el animal en que se transforma' : '') + ' (columna «Se aplica a»).');
       else if (sl.some((s, j) => !String((j ? x.obj2 : x.obj) || '').trim())) noObj.push('«' + x.n + '»');
       return;
     }
@@ -934,12 +937,12 @@ function creationCheck(d) {
   }));
   // the Merinita Outer Mystery needs a character touched by faeries: without a faerie Virtue or Flaw, one Warping Point (ArM5 p. 148)
   if (cls === 'mago' && isMerinita(d) && d.linaje !== 'naturaleza' && !V.concat(D).some(x => vdKeyOf(x, 'virtud') !== 'faerie-magic' && /feeric|faerie|hada/.test(tkey((x.en || '') + ' ' + x.n))) && numv(d.informidad) < 1)
-    avisos.push('Un Merinita sin virtud ni defecto feérico empieza con un punto de Informidad (sus maestros se lo dan para la Magia Feérica).');
+    avisa('otros:informidad', 'Un Merinita sin virtud ni defecto feérico empieza con un punto de Informidad (sus maestros se lo dan para la Magia Feérica).');
   const noReino = V.filter(x => vdSobHab(x, 'virtud') && !vdReinoFijo(x) && !REINO_POW_TXT[x.reino]).map(x => '«' + x.n + '»');
-  if (noReino.length) avisos.push('Elige el reino de ' + noReino.join(', ') + ': su habilidad sobrenatural suma o resta el aura según el reino.');
-  if (noObj.length) avisos.push('Elige a qué se aplica' + (noObj.length > 1 ? 'n ' : ' ') + noObj.join(', ') + ' (columna «Se aplica a»).');
-  if (twice.length) avisos.push('Solo se puede coger una vez para lo mismo: ' + twice.join(', ') + '.');
-  lines.push({ k: 'vd', l: 'Virtudes y defectos', s: 'Def.', short: pd + (vdCap != null ? '/' + vdCap : '') + ' · Virt. ' + pv + '/' + pd,
+  if (noReino.length) avisa('vd:aplica', 'Elige el reino de ' + noReino.join(', ') + ': su habilidad sobrenatural suma o resta el aura según el reino.');
+  if (noObj.length) avisa('vd:aplica', 'Elige a qué se aplica' + (noObj.length > 1 ? 'n ' : ' ') + noObj.join(', ') + ' (columna «Se aplica a»).');
+  if (twice.length) avisa('vd', 'Solo se puede coger una vez para lo mismo: ' + twice.join(', ') + '.');
+  lines.push({ k: 'vd', n: pv, m: pd, l: 'Virtudes y defectos', s: 'Def.', short: pd + (vdCap != null ? '/' + vdCap : '') + ' · Virt. ' + pv + '/' + pd,
     txt: 'defectos ' + pd + (vdCap != null ? ' de ' + vdCap : '') + ' · virtudes ' + pv + ' de ' + pd,
     st: (vdCap != null && pd > vdCap) || pv > pd ? 'over' : pv < pd ? 'under' : 'ok' });
   // 2. characteristics: 7 points; +1 costs 1, +2 costs 3, +3 costs 6, negatives give the same back.
@@ -954,10 +957,10 @@ function creationCheck(d) {
     if (b > 3 || b < -3) outR.push(n + ' ' + sgn(v));
     if ((adj > 0 && b < 3) || (adj < 0 && b > -3)) badAdj.push(n + ' (' + sgn(v) + ')');
   });
-  if (cSpent > cBudget) errors.push('Las características cuestan ' + cSpent + ' puntos y hay ' + cBudget + '.');
-  if (outR.length) avisos.push('Fuera del rango normal de −3 a +3: ' + outR.join(', ') + '. Por encima hace falta Característica Notable y por debajo, Característica Mediocre.');
-  if (badAdj.length) avisos.push('Característica Notable y Mediocre se aplican a una característica que ya está en +3 o −3 antes de la virtud: ' + badAdj.join(', ') + '.');
-  lines.push({ k: 'car', l: 'Características', s: 'Car.', short: cSpent + '/' + cBudget, txt: cSpent + ' de ' + cBudget + ' puntos', st: cSpent > cBudget ? 'over' : cSpent < cBudget ? 'under' : 'ok' });
+  if (cSpent > cBudget) mal('car', 'Las características cuestan ' + cSpent + ' puntos y hay ' + cBudget + '.');
+  if (outR.length) avisa('car', 'Fuera del rango normal de −3 a +3: ' + outR.join(', ') + '. Por encima hace falta Característica Notable y por debajo, Característica Mediocre.');
+  if (badAdj.length) avisa('car', 'Característica Notable y Mediocre se aplican a una característica que ya está en +3 o −3 antes de la virtud: ' + badAdj.join(', ') + '.');
+  lines.push({ k: 'car', n: cSpent, m: cBudget, l: 'Características', s: 'Car.', short: cSpent + '/' + cBudget, txt: cSpent + ' de ' + cBudget + ' puntos', st: cSpent > cBudget ? 'over' : cSpent < cBudget ? 'under' : 'ok' });
   // 3. experience by where it comes from: each source (childhood, the apprenticeship, a virtue…) pays only for what its
   //    rule allows (ArM5, cap. 3 and the virtues' own text); repartoPx matches the px written on the sheet to them
   const habT = t => !t.art && !t.ms;
@@ -983,14 +986,14 @@ function creationCheck(d) {
     if (cls === 'mago') {
       pool('Aprendizaje de magus (15 años)', 240 + (hasV('maestro') ? 60 : 0) - (hasD('malMaestro') ? 60 : 0), null, () => true, 7);
       spBudget = 120 + (hasV('maestro') ? 30 : 0) - (hasD('malMaestro') ? 30 : 0);
-      if (age != null && age < ea + 15) avisos.push('Con ' + age + ' años y el aprendizaje empezado a los ' + ea + ', aún no habría pasado el Guantelete (el aprendizaje dura 15 años).');
+      if (age != null && age < ea + 15) avisa('datos', 'Con ' + age + ' años y el aprendizaje empezado a los ' + ea + ', aún no habría pasado el Guantelete (el aprendizaje dura 15 años).');
       shared = age != null ? Math.max(0, age - (ea + 15)) * 30 : 0;
     } else {
       // the year of the apprenticeship the sheet says it is in (1st to 15th): the px are those of the years completed;
       // without it, the years since it began
       const anio = parseInt(cr.anioAprendizaje, 10);
       const yrs = anio >= 1 ? Math.min(15, anio) - 1 : age != null ? Math.max(0, Math.min(15, age - ea)) : 0;
-      if (anio >= 1 && age != null && age - ea + 1 !== Math.min(15, anio)) avisos.push('Con ' + age + ' años y el aprendizaje empezado a los ' + ea + ', estaría en su ' + Math.max(1, age - ea + 1) + '.º año de aprendizaje, y la ficha dice el ' + Math.min(15, anio) + '.º.');
+      if (anio >= 1 && age != null && age - ea + 1 !== Math.min(15, anio)) avisa('cr', 'Con ' + age + ' años y el aprendizaje empezado a los ' + ea + ', estaría en su ' + Math.max(1, age - ea + 1) + '.º año de aprendizaje, y la ficha dice el ' + Math.min(15, anio) + '.º.');
       pool('Aprendizaje (' + yrs + (yrs === 1 ? ' año cumplido' : ' años cumplidos') + (anio >= 1 ? ', en su ' + Math.min(15, anio) + '.º año' : '') + ')', 19 * Math.min(yrs, 12) + 6 * Math.max(0, yrs - 12), null, () => true, 7);
       spBudget = 40 * Math.max(0, yrs - 12);
     }
@@ -1039,11 +1042,11 @@ function creationCheck(d) {
   });
   ARTS.forEach(a => { const b = Math.max(0, numv(d.artes && d.artes[a])); artXp += b; if (b) targets.push({ n: a, px: b, art: true }); });
   // spell mastery: a score bought like an Ability (1 = 5 px, 2 = 15, 3 = 30); Hechizos dominados pays the first 50
-  const msXp = (d.hechizos || []).filter(x => String(x.n || '').trim()).reduce((s, x) => s + abCost(Math.max(0, Math.round(numv(x.maestria)))), 0);
+  const msXp = (d.hechizos || []).filter(x => String(x.n || '').trim()).reduce((s, x) => s + maeIni(x), 0);
   const msBonus = hasV('dominados') ? 50 : 0;
   if (msXp > msBonus) targets.push({ n: 'Maestría de hechizos', px: msXp - msBonus, ms: true });
   const xpSpent = targets.reduce((s, t) => s + t.px, 0);
-  if (!isMagic(cls) && cls !== 'otro' && artXp > 0) errors.push('Solo los magos y los aprendices tienen Artes.');
+  if (!isMagic(cls) && cls !== 'otro' && artXp > 0) mal('art', 'Solo los magos y los aprendices tienen Artes.');
   const spSpent = (d.hechizos || []).filter(x => String(x.n || '').trim()).reduce((s, x) => s + Math.max(0, numv(x.nivel)), 0);
   const overSp = Math.max(0, spSpent - spBudget);
   // after the Gauntlet: points for px or spell levels; the spells that do not fit their budget take theirs first
@@ -1054,17 +1057,17 @@ function creationCheck(d) {
   const usedShared = sharedXp + overSp;
   const native = (d.hab || []).some(x => (x.cat || guessCat(x.n)) === 'Idiomas vivos' && numv(x.base) >= 75);
   if (cls !== 'otro') {
-    if (overSp > shared) errors.push('Los hechizos suman ' + spSpent + ' niveles y el presupuesto es de ' + spBudget + (shared ? ' (+' + shared + ' tras el Guantelete)' : '') + '.');
-    if (overXp) errors.push((xpSpent > xpBudget + Math.max(0, shared - overSp) ? 'La experiencia gastada (' + xpSpent + ' px) supera el presupuesto. ' : '')
+    if (overSp > shared) mal('hz', 'Los hechizos suman ' + spSpent + ' niveles y el presupuesto es de ' + spBudget + (shared ? ' (+' + shared + ' tras el Guantelete)' : '') + '.');
+    if (overXp) mal('cr', (xpSpent > xpBudget + Math.max(0, shared - overSp) ? 'La experiencia gastada (' + xpSpent + ' px) supera el presupuesto. ' : '')
       + 'Estos px no tienen de dónde salir con las reglas de reparto: ' + sinOrigen.map(t => t.n + ' (' + t.px + ' px)').join(', ') + '. Mira «De dónde sale cada px».');
-    if (!native && !(preset && !preset.nativa) && !hasD('feral')) avisos.push('Falta la lengua materna, a nivel 5 (sus 75 px ya están en el presupuesto).');
-    lines.push({ k: 'px', l: 'Experiencia', s: 'PX', short: xpSpent + '/' + xpBudget, txt: xpSpent + ' de ' + xpBudget + ' px', st: overXp ? 'over' : xpSpent < xpBudget ? 'under' : 'ok' });
-    if (isMagic(cls)) lines.push({ k: 'hz', l: 'Hechizos', s: 'Hechizos', short: spSpent + '/' + spBudget, txt: spSpent + ' de ' + spBudget + ' niveles', st: overSp > shared ? 'over' : spSpent < spBudget ? 'under' : 'ok' });
-    if (shared) lines.push({ k: 'post', l: 'Tras el Guantelete', s: 'Post', short: usedShared + '/' + shared, txt: usedShared + ' de ' + shared + ' puntos (PX o niveles)', st: overSp > shared || overXp ? 'over' : usedShared < shared ? 'under' : 'ok' });
-    if (msBonus) lines.push({ k: 'ms', l: 'Maestría de hechizos', s: 'Maest.', short: Math.min(msXp, msBonus) + '/' + msBonus,
+    if (!native && !(preset && !preset.nativa) && !hasD('feral')) avisa('cr:lengua', 'Falta la lengua materna, a nivel 5 (sus 75 px ya están en el presupuesto).');
+    lines.push({ k: 'px', n: xpSpent, m: xpBudget, l: 'Experiencia', s: 'PX', short: xpSpent + '/' + xpBudget, txt: xpSpent + ' de ' + xpBudget + ' px', st: overXp ? 'over' : xpSpent < xpBudget ? 'under' : 'ok' });
+    if (isMagic(cls)) lines.push({ k: 'hz', n: spSpent, m: spBudget, l: 'Hechizos', s: 'Hechizos', short: spSpent + '/' + spBudget, txt: spSpent + ' de ' + spBudget + ' niveles', st: overSp > shared ? 'over' : spSpent < spBudget ? 'under' : 'ok' });
+    if (shared) lines.push({ k: 'post', n: usedShared, m: shared, l: 'Tras el Guantelete', s: 'Post', short: usedShared + '/' + shared, txt: usedShared + ' de ' + shared + ' puntos (PX o niveles)', st: overSp > shared || overXp ? 'over' : usedShared < shared ? 'under' : 'ok' });
+    if (msBonus) lines.push({ k: 'ms', n: Math.min(msXp, msBonus), m: msBonus, l: 'Maestría de hechizos', s: 'Maest.', short: Math.min(msXp, msBonus) + '/' + msBonus,
       txt: Math.min(msXp, msBonus) + ' de ' + msBonus + ' px' + (msXp > msBonus ? ' (y ' + (msXp - msBonus) + ' de la experiencia)' : ''), st: msXp < msBonus ? 'under' : 'ok' });
     // the px of a source with a rule that are left: nothing else may use them
-    reparto.pools.forEach(p => { if (p.regla && p.pri <= 3 && p.used < p.px && !(p.n === 'Lengua materna' && !native)) avisos.push('Quedan ' + (p.px - p.used) + ' de los ' + p.px + ' px de «' + p.n + '» sin gastar: solo valen para ' + p.regla + '.'); });
+    reparto.pools.forEach(p => { if (p.regla && p.pri <= 3 && p.used < p.px && !(p.n === 'Lengua materna' && !native)) avisa('cr', 'Quedan ' + (p.px - p.used) + ' de los ' + p.px + ' px de «' + p.n + '» sin gastar: solo valen para ' + p.regla + '.'); });
   }
   // 4. limits on abilities (Affinity lets one pass the age cap by 2)
   const cap = abilityCap(age);
@@ -1074,17 +1077,17 @@ function creationCheck(d) {
     const on = afHab(fx, x.n), L = nivelHab(x.n, afXp(numv(x.base), multPx(fx, x.n, x.cat)), d.hab);
     if (!acelerada(x.n, d.hab) && L > cap + (on ? 2 : 0)) over.push(x.n + ' ' + L);   // (an accelerated Ability goes up as an Art, with no limit by age: HMRE, p. 139)
   });
-  if (over.length && cls !== 'otro') avisos.push('Con ' + (age == null ? '?' : age) + ' años, ninguna habilidad debería pasar de ' + cap + ' al crear el personaje (' + (cap + 2) + ' con Afinidad): ' + over.join(', ') + '.');
+  if (over.length && cls !== 'otro') avisa('hab', 'Con ' + (age == null ? '?' : age) + ' años, ninguna habilidad debería pasar de ' + cap + ' al crear el personaje (' + (cap + 2) + ' con Afinidad): ' + over.join(', ') + '.');
   const ax = accessOf(d);
   if (ax) {
     const used = {};
     (d.hab || []).forEach(x => { const c = grpOf(x.cat || guessCat(x.n)); if (numv(x.base) > 0 && G_RESTR.includes(c) && !ax.acc.has(c)) (used[c] = used[c] || []).push(x.n); });
     let gs = Object.keys(used).sort((a, b) => used[b].length - used[a].length);
     if (ax.custos) gs = gs.slice(1); // Custos opens one group, the player's choice
-    gs.forEach(g => avisos.push(used[g].join(', ') + ': las habilidades ' + G_TXT[g] + ' necesitan una virtud que las permita (' + G_HOW[g] + (ax.custos ? '; Custos solo abre un grupo' : '') + ').'));
+    gs.forEach(g => avisa('hab', used[g].join(', ') + ': las habilidades ' + G_TXT[g] + ' necesitan una virtud que las permita (' + G_HOW[g] + (ax.custos ? '; Custos solo abre un grupo' : '') + ').'));
   }
   const sobre = (d.hab || []).filter(x => numv(x.base) > 0 && (x.cat || guessCat(x.n)) === 'Sobrenaturales');
-  if (sobre.length && !V.some(x => catV(x) === 'sobrenatural')) avisos.push(sobre.map(x => x.n).join(', ') + ': las habilidades sobrenaturales necesitan su virtud sobrenatural.');
+  if (sobre.length && !V.some(x => catV(x) === 'sobrenatural')) avisa('hab', sobre.map(x => x.n).join(', ') + ': las habilidades sobrenaturales necesitan su virtud sobrenatural.');
   // 5. each spell at most Technique + Form + Intelligence + Magic Theory + 3 (Arts as the sheet counts them, Puissant included)
   if (isMagic(cls)) {
     const { teo, cap } = spellCap(d);
@@ -1095,38 +1098,38 @@ function creationCheck(d) {
       const lab = cap(t, f);
       if (lv > lab) big.push('«' + s.n + '» (' + lv + ', máximo ' + lab + ')');
     });
-    if (big.length) avisos.push('Hechizos por encima de Técnica + Forma + Inteligencia + ' + teo + ' + 3: ' + big.join(', ') + '.');
+    if (big.length) avisa('hz', 'Hechizos por encima de Técnica + Forma + Inteligencia + ' + teo + ' + 3: ' + big.join(', ') + '.');
   }
-  if (cls !== 'otro' && !(d.personalidad || []).some(t => String(t.n || '').trim())) avisos.push('Faltan los rasgos de personalidad: tres, con valores de −3 a +3.');
+  if (cls !== 'otro' && !(d.personalidad || []).some(t => String(t.n || '').trim())) avisa('car:rasgos', 'Faltan los rasgos de personalidad: tres, con valores de −3 a +3.');
   // 6. what the book recommends for new characters (Creación detallada, pp. 58-65): the Abilities a magus needs, how far an Art may go,
   //    the age to start at
   const habLv = key => { const x = (d.hab || []).find(a => tkey(a.n) === key); return x ? abLvl(afXp(numv(x.base), multPx(fx, x.n, x.cat))) : 0; };
   const acad = (d.hab || []).filter(x => numv(x.base) > 0 && (x.cat || guessCat(x.n)) === 'Académicas' && !/^(latin|griego|hebreo|arabe)$/.test(tkey(x.n)));
-  if (acad.length && Math.max(habLv('latin'), habLv('griego'), habLv('hebreo'), habLv('arabe')) < 3) avisos.push('Según el libro, un Conocimiento Académico (' + acad.map(x => x.n).join(', ') + ') pide 3 puntos como mínimo en Latín, Griego, Hebreo o Árabe.');
+  if (acad.length && Math.max(habLv('latin'), habLv('griego'), habLv('hebreo'), habLv('arabe')) < 3) avisa('hab', 'Según el libro, un Conocimiento Académico (' + acad.map(x => x.n).join(', ') + ') pide 3 puntos como mínimo en Latín, Griego, Hebreo o Árabe.');
   if (cls === 'mago') {
     const parma = habLv('parma-magica'), teo = habLv('teoria-magica'), lat = habLv('latin'), al = habLv('artes-liberales');
     const falta = [];
     if (parma < 1) falta.push('Parma Mágica 1');
     if (teo < 1) falta.push('Teoría Mágica 1');
     if (lat < 1) falta.push('Latín 1');
-    if (falta.length) avisos.push('Según el libro, un magus necesita como mínimo ' + falta.join(', ') + ': con menos no lo admiten en la Orden.');
+    if (falta.length) avisa('hab:minimos', 'Según el libro, un magus necesita como mínimo ' + falta.join(', ') + ': con menos no lo admiten en la Orden.');
     else {
-      if (lat < 4 || al < 1) avisos.push('Con Latín menor de 4 o sin Artes Liberales, no puede leer los libros de la Orden (Latín ' + lat + ', Artes Liberales ' + al + ').');
-      if (lat < 5) avisos.push('Con Latín menor de 5 no puede escribir libros (Latín ' + lat + ').');
-      if (teo < 3) avisos.push('Una Teoría Mágica por debajo de 3 es mediocre y no deja construir un laboratorio propio (tiene ' + teo + ').');
+      if (lat < 4 || al < 1) avisa('hab', 'Con Latín menor de 4 o sin Artes Liberales, no puede leer los libros de la Orden (Latín ' + lat + ', Artes Liberales ' + al + ').');
+      if (lat < 5) avisa('hab', 'Con Latín menor de 5 no puede escribir libros (Latín ' + lat + ').');
+      if (teo < 3) avisa('hab', 'Una Teoría Mágica por debajo de 3 es mediocre y no deja construir un laboratorio propio (tiene ' + teo + ').');
     }
-    if (parma > 1 && age != null && age <= ea + 16) avisos.push('Parma Mágica ' + parma + ' nada más acabar el aprendizaje es raro: es lo último que se enseña (y el secreto final, solo tras jurar el Código).');
+    if (parma > 1 && age != null && age <= ea + 16) avisa('hab', 'Parma Mágica ' + parma + ' nada más acabar el aprendizaje es raro: es lo último que se enseña (y el secreto final, solo tras jurar el Código).');
     const post = age != null ? Math.max(0, age - (ea + 15)) : 0, tope = 10 + Math.floor(post / 4), alto = [];
     ARTS.forEach(a => { const b = numv(d.artes && d.artes[a]); if (b) { const L = artLvl(afXp(b, fx.af.art.has(a))); if (L > tope) alto.push(a + ' ' + L); } });
-    if (alto.length) avisos.push('Un Arte no debería pasar de ' + tope + ' (10 más 1 por cada cuatro años tras el aprendizaje' + (post ? '; ' + post + ' años' : '') + '): ' + alto.join(', ') + '. Pasarse de 55 px en un Arte es sobreespecializarse.');
+    if (alto.length) avisa('art', 'Un Arte no debería pasar de ' + tope + ' (10 más 1 por cada cuatro años tras el aprendizaje' + (post ? '; ' + post + ' años' : '') + '): ' + alto.join(', ') + '. Pasarse de 55 px en un Arte es sobreespecializarse.');
   }
-  if (age != null && age > 35) avisos.push('Con ' + age + ' años hay que tirar el envejecimiento de cada año desde los 36 antes de empezar a jugar (hasta ' + (age - 35) + ' tiradas), y puede morir antes; si pasa, se vuelve un año atrás. El editor de envejecimiento de la ficha lo hace.');
-  if (cls === 'companero' && age != null && age >= 30) avisos.push('Los compañeros conviene crearlos jóvenes (menos de 30 años): un compañero adulto corre el riesgo de morir de viejo sin haber llegado a jugar una docena de veces.');
+  if (age != null && age > 35) avisa('datos', 'Con ' + age + ' años hay que tirar el envejecimiento de cada año desde los 36 antes de empezar a jugar (hasta ' + (age - 35) + ' tiradas), y puede morir antes; si pasa, se vuelve un año atrás. El editor de envejecimiento de la ficha lo hace.');
+  if (cls === 'companero' && age != null && age >= 30) avisa('datos', 'Los compañeros conviene crearlos jóvenes (menos de 30 años): un compañero adulto corre el riesgo de morir de viejo sin haber llegado a jugar una docena de veces.');
   if (age != null && age < 14) {
     const mod = age < 8 ? -4 : age < 10 ? -3 : age < 12 ? -2 : -1;
-    avisos.push('Es un niño de ' + age + ' años: se aplica ' + mod + ' a todas las Características mientras tanto (6-7: −4, 8-9: −3, 10-11: −2, 12-13: −1), y un niño de siete años no es más fuerte que un adulto aunque tenga Fuerza +3. Adapta con sentido común las virtudes y defectos.');
+    avisa('datos', 'Es un niño de ' + age + ' años: se aplica ' + mod + ' a todas las Características mientras tanto (6-7: −4, 8-9: −3, 10-11: −2, 12-13: −1), y un niño de siete años no es más fuerte que un adulto aunque tenga Fuerza +3. Adapta con sentido común las virtudes y defectos.');
   }
-  return { cls, age, lines, errors, avisos, parts, reparto: reparto.pools, sinOrigen, xpBudget, xpSpent, spBudget, spSpent, shared, cBudget, cSpent, vdCap, pv, pd, cap, unknown, msXp, msBonus };
+  return { cls, age, lines, errors, avisos, items, parts, reparto: reparto.pools, sinOrigen, xpBudget, xpSpent, spBudget, spSpent, shared, cBudget, cSpent, vdCap, pv, pd, cap, unknown, msXp, msBonus };
 }
 
 /* ---------- drop-down options */
@@ -1182,4 +1185,4 @@ function vdEffTxt(x, clase, f) {
   return acc ? 'Permite habilidades ' + acc.map(g => G_TXT[g]).join(', ').replace(/, ([^,]*)$/, ' y $1') + ' al crearlo.' : '';
 }
 
-export { ANIMALES_FORMA, tamTxt, tipoSangreDe, sangreUnica, tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, etqChips, VD_ETQ, spellCap, pideNota, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };
+export { ANIMALES_FORMA, bookAbbr, tamTxt, tipoSangreDe, sangreUnica, tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, etqChips, VD_ETQ, spellCap, pideNota, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };

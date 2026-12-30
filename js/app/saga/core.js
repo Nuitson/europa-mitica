@@ -341,6 +341,23 @@ function sel(options, value, on, attrs) {
   s.addEventListener('change', () => on(s.value, s));
   return s;
 }
+/* a small number, with − and + at its sides; it can also be typed, or changed with the arrows. o: { min, max, rotulo, txt(n) → how it is written, id };
+   a saved one out of the limits stays until it is changed. { el, pon(n) } */
+function pasos(valor, on, o) {
+  let v = Number(valor) || 0;
+  const txt = o.txt || String, lim = n => Math.max(o.min, Math.min(o.max, n));
+  const ctl = h('input', { type: 'text', inputmode: 'numeric', role: 'spinbutton', class: 'paso-n', autocomplete: 'off', id: o.id || null, 'aria-label': o.rotulo, 'aria-valuemin': String(o.min), 'aria-valuemax': String(o.max) });
+  const bot = d => h('button', { type: 'button', class: 'hg-b', tabindex: '-1', 'aria-label': (d < 0 ? 'Bajar: ' : 'Subir: ') + o.rotulo, onclick: () => cambia(v + d) }, d < 0 ? '−' : '+');
+  const menos = bot(-1), mas = bot(1);
+  const pinta = () => { ctl.value = txt(v); ctl.setAttribute('aria-valuenow', String(v)); ctl.setAttribute('aria-valuetext', txt(v)); menos.disabled = v <= o.min; mas.disabled = v >= o.max; };
+  function cambia(n) { n = lim(n); if (n !== v) { v = n; on(v); } pinta(); }
+  ctl.addEventListener('focus', () => ctl.select());
+  ctl.addEventListener('change', () => { const m = /[+-]?\d+/.exec(ctl.value.replace(/[−–]/g, '-')); cambia(m ? Number(m[0]) : v); });
+  ctl.addEventListener('keydown', e => { const n = { ArrowUp: v + 1, ArrowDown: v - 1 }[e.key]; if (n != null) { e.preventDefault(); cambia(n); ctl.dispatchEvent(new Event('input', { bubbles: true })); } });
+  pinta();
+  // (the field first: its label takes there, not to «−»; styles.css puts each in its place)
+  return { el: h('span', { class: 'paso' }, [ctl, menos, mas]), pon: n => { v = Number(n) || 0; pinta(); } };
+}
 function datalist(id, values) {
   let dl = document.getElementById(id);
   if (dl) dl.remove();
@@ -431,4 +448,4 @@ function pjsSorted(includeInactive) {
     .sort((a, b) => (TIPOS.indexOf(a.tipo) + 9) % 9 - (TIPOS.indexOf(b.tipo) + 9) % 9 || String(a.nombre).localeCompare(String(b.nombre), 'es'));
 }
 
-export { allSeen, cell, confirmButton, confirmar, datalist, dbWrite, deshaz, falta, fusiona, field, marcaError, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, portraitSrc, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };
+export { pasos, allSeen, cell, confirmButton, confirmar, datalist, dbWrite, deshaz, falta, fusiona, field, marcaError, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, portraitSrc, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };

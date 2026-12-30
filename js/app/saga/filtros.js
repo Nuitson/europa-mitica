@@ -1,4 +1,4 @@
-/* Una lista de tarjeta que se puede buscar, filtrar y ordenar como una hoja de cálculo. lista(cols) devuelve { el, pon(items, vacio) }:
+/* Una lista de tarjeta que se puede buscar, filtrar y ordenar como una hoja de cálculo. lista(cols) devuelve { el, pon(items, vacio), limpia() (quita los filtros) }:
    cols = [{ k: 'Nivel', t: 'texto' | 'lista' | 'num' }] (k es la propiedad y su nombre) e items = [{ el, v: { Nivel: 5, … } }].
    - Buscar: las palabras en cualquier propiedad.
    - Ordenar por una propiedad, hacia arriba o hacia abajo (sin elegir, el orden de la lista).
@@ -46,6 +46,7 @@ function lista(todas, opc) {
     const nf = Object.values(st.f).filter(f => (f && typeof f === 'object' ? !vacioV(f.min) || !vacioV(f.max) : !vacioV(f))).length;
     insignia.textContent = nf ? String(nf) : '';
   }
+  const quita = () => { st.q = ''; st.ord = ''; st.dir = 1; st.f = {}; pintaBarra(); aplica(); };
   function pintaBarra() {
     if (items.length < 2) { bar.replaceChildren(); bar.hidden = true; return; }
     bar.hidden = false;
@@ -76,12 +77,12 @@ function lista(todas, opc) {
       }
     });
     const limpia = h('button', { type: 'button', class: 'lnk', text: 'Quitar filtros' });
-    limpia.addEventListener('click', () => { st.q = ''; st.ord = ''; st.dir = 1; st.f = {}; pintaBarra(); aplica(); });
+    limpia.addEventListener('click', quita);
     panel = h('div', { class: 'flt-panel', hidden: st.abierto ? null : true }, campos.concat(limpia));
     const abre = h('button', { type: 'button', class: 'btn ghost flt-abre', 'aria-expanded': st.abierto ? 'true' : 'false' }, ['Filtros ', insignia]);
     abre.addEventListener('click', () => { st.abierto = !st.abierto; panel.hidden = !st.abierto; abre.setAttribute('aria-expanded', st.abierto ? 'true' : 'false'); });
     bar.replaceChildren(h('div', { class: 'flt-fila' }, [q, ord, dir, campos.length ? abre : null, n].filter(Boolean)), campos.length ? panel : null);
   }
-  return { el: el, activo: activo, pon(its, sinNada) { items = its.map((x, i) => Object.assign({ i: i }, x)); if (sinNada) vacio = sinNada; pintaBarra(); aplica(); } };
+  return { el: el, activo: activo, limpia: quita, pon(its, sinNada) { items = its.map((x, i) => Object.assign({ i: i }, x)); if (sinNada) vacio = sinNada; pintaBarra(); aplica(); } };
 }
 export { lista };

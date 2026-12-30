@@ -1,6 +1,6 @@
 /* El dibujo de cada reino de aura (mágica, feérica, divina, infernal), en toda la web. Todo desplegable cuyas opciones son reinos se
    cambia solo por uno con dibujos (seldibujo.js): el <select> sigue ahí, escondido, con su valor y sus avisos de cambio, así que ninguna
-   pantalla tiene que saber nada. iconoReino(k) da el dibujo suelto, para un botón. */
+   pantalla tiene que saber nada. Donde ya manda desplegable.js (.con-dd), los pone él. iconoReino(k) da el dibujo suelto, para un botón. */
 import { h } from '../base.js';
 import { selDibujo } from './seldibujo.js';
 
@@ -43,7 +43,7 @@ function pinta(s) {
 }
 const estado = s => { const dd = HECHOS.get(s); if (dd) { dd.hidden = s.hidden; dd.firstChild.disabled = s.disabled; } };
 function mejora(s) {
-  if (HECHOS.has(s) || s.multiple || !s.parentNode || !deReinos(s)) return;
+  if (HECHOS.has(s) || s.multiple || !s.parentNode || s.closest('.con-dd') || !deReinos(s)) return;
   // a value set from the code shows in the drawing too
   Object.defineProperty(s, 'value', { configurable: true, get() { return nativo.get.call(this); }, set(v) { nativo.set.call(this, v); const dd = HECHOS.get(this); if (dd) dd.pon(nativo.get.call(this)); } });
   s.classList.add('rn-oculto');

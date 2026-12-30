@@ -355,7 +355,9 @@ function acelerada(n, L) {
 const costeHab = (n, l, L) => (acelerada(n, L) ? artCost : abCost)(l);
 const nivelHab = (n, xp, L) => (acelerada(n, L) ? artLvl : abLvl)(xp);
 /* the xp a spell's Mastery Ability has (what its sheet level is worth + the seasons') and its level */
-function domXp(c, s) { const k = tkey(s.n || ''); return c && c.dom && k in c.dom ? c.dom[k] : abCost(Math.max(0, Math.round(numv(s.maestria)))); }
+/* the starting px of a spell's Mastery: those of its level (maestria), plus the ones left over towards the next (maestriaMas) */
+const maeIni = s => abCost(Math.max(0, Math.round(numv(s.maestria)))) + Math.max(0, numv(s.maestriaMas));
+function domXp(c, s) { const k = tkey(s.n || ''); return c && c.dom && k in c.dom ? c.dom[k] : maeIni(s); }
 function domLvl(c, s) { return abLvl(domXp(c, s)); }
 // (the seasons of each character, by id: made again only when the saga's seasons change, as S.av is then a new object)
 let IDX_AV = null, IDX_PJ = null;
@@ -419,7 +421,7 @@ const esperaSt = e => {
 function calc(pj, entries, skip, todo) {
   const fx = vdEffects(pj);
   const dom = {};
-  (pj.hechizos || []).forEach(x => { if (x && x.n) dom[tkey(x.n)] = abCost(Math.max(0, Math.round(numv(x.maestria)))); });
+  (pj.hechizos || []).forEach(x => { if (x && x.n) dom[tkey(x.n)] = maeIni(x); });
   const arts = {};
   ARTS.forEach(a => { arts[a] = afXp(numv(pj.artes && pj.artes[a]), fx.af.art.has(a)); });
   const hab = new Map();
@@ -453,6 +455,11 @@ function calc(pj, entries, skip, todo) {
       hab.get(k).xp += px;
     });
   });
+  // the px added or taken by hand in the sheet's editor, on top of the starting ones and the seasons' (hab[].aj, artesAj, hechizos[].maestriaAj, informidadAj); never under 0
+  (pj.hab || []).forEach(x => { const aj = x && x.n ? numv(x.aj) : 0, r = aj ? hab.get(tkey(x.n)) : null; if (r) { r.aj = aj; r.xp = Math.max(0, r.xp + aj); } });
+  ARTS.forEach(a => { const aj = numv(pj.artesAj && pj.artesAj[a]); if (aj) arts[a] = Math.max(0, arts[a] + aj); });
+  (pj.hechizos || []).forEach(x => { const aj = x && x.n ? numv(x.maestriaAj) : 0; if (aj) dom[tkey(x.n)] = Math.max(0, dom[tkey(x.n)] + aj); });
+  if (numv(pj.informidadAj)) inf = Math.max(0, inf + numv(pj.informidadAj));
   return { arts, hab: [...hab.values()], inf, total, fx, dom };
 }
 /* Puissant (Maña): +2 to an Ability, +3 to an Art, whenever it is used */
@@ -676,4 +683,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
 const quedaArm = x => !!x && (x.cant === '' || x.cant == null || numv(x.cant) > 0);
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { claveTrad, acelerada, costeHab, nivelHab, visPropia, visSuma, tipoVis, VIS_TIPOS, afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, labUsado, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, faltaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, sagaSede, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea, auraOculta, auraRevelada, auraVistaCon, cifraParte, veloAura };
+export { claveTrad, acelerada, costeHab, nivelHab, visPropia, visSuma, tipoVis, VIS_TIPOS, afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, labUsado, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, maeIni, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, faltaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, sagaSede, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea, auraOculta, auraRevelada, auraVistaCon, cifraParte, veloAura };

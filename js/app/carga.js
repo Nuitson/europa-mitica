@@ -130,6 +130,9 @@ saga/rdomisterio.js
 creation/vdtab.js
 creation/sptab.js
 saga/plantillas.js
+saga/filtros.js
+creation/pestanas.js
+saga/desplegable.js
 astro.js
 saga/alianzaprincipal.js
 saga/partidas.js
@@ -216,11 +219,11 @@ saga/pcedit.js
 saga/hojasimp.js
 saga/alianzaviabilidad.js
 saga/imagenvt.js
+saga/iconosdesplegable.js
 saga/reglas.js
 saga/calendario.js
 saga/partidapjs.js
 saga/tiradas.js
-saga/filtros.js
 saga/librosnombres.js
 saga/alianzaazar.js
 saga/hechizossaga.js

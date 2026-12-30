@@ -48,6 +48,12 @@ g('Encantar con un texto de laboratorio', () => {
   es(['Studiosus Amicum', 'Incendior Homines', 'El Horno de Vulcano', 'Vara de los Ayudantes', 'Primer Hermano', 'Macetero Prodigioso', 'Perdición de Gelu', 'La Miel Preservada', 'La perdición del bosque', 'El desafío a Urano'].map(n => TO.objetoTexto({ n: n }).fym.reduce((s, x) => s + x.b, 0)), [7, 4, 8, 4, 3, 8, 4, 2, 4, 5], 'los bonos de la hoja están en la tabla');
   es([R.textosEst({ obj: { texto: 'a' } }), R.textosEst({ obj: { texto: 'a', prep: true } })], [['a'], []], 'ocupa el texto, salvo al preparar el objeto');
 });
+g('Creación: cada aviso, con su parte del editor y su arreglo', () => {
+  const r = C.creationCheck(mago({ nacimiento: 1195 })), de = f => r.items.filter(i => i.fix === f).map(i => i.k);
+  es([de('don'), de('estatus'), de('defherm'), de('variante'), de('rasgos'), de('lengua')], [['vd'], ['vd'], ['vd'], ['datos'], ['car'], ['cr']], 'a su pestaña');
+  es([r.items.filter(i => i.n === 'error').map(i => i.t), r.items.filter(i => i.n === 'aviso').map(i => i.t)], [r.errors, r.avisos], 'los mismos que en las listas de siempre');
+  es(r.lines.every(l => Number.isFinite(l.n) && Number.isFinite(l.m)), true, 'cada cuenta lleva sus dos cifras');
+});
 g('Vis: el tipo de cada movimiento', () => {
   es(['Recolección de Vis', 'recoger vis', 'Recolección de vis y recoger vis', 'Extraer el vis', 'Reparto de la vis', 'Compra de un libro', 'INtercambio', ''].map(t => R.tipoVis(t)[0]),
     ['Recolección', 'Recolección', 'Recolección', 'Extracción', 'Reparto de vis', 'Comercio', 'Comercio', 'Otro'], 'los repetidos, en uno');
@@ -306,6 +312,17 @@ g('Criaturas: el combate, en «Combate y equipo»', () => {
   es(CVD.notasCombate(c).map(x => x[0]), ['Aguante', 'Combate', 'Armas naturales'], 'lo enseña «Combate y equipo», sin las heridas de siempre');
   es(CVD.equipoFicha(c), 'Un collar', 'las armas naturales no son equipo');
   es(BF.FEERICO.filter(e => (e.c.ataques || []).some(a => /^(\(|\+|tamaño|2 [^x])/i.test(a.n))).map(e => e.id), [], 'los nombres de los ataques, bien cortados');
+});
+
+g('Ajuste de px a mano: suma o resta sobre los iniciales y las estaciones', () => {
+  const pj = mago({ hab: [{ n: 'Escriba', base: 10, aj: 5 }, { n: 'Sigilo', base: 5, aj: -50 }], artesAj: { Creo: -3, Perdo: 7 } }), sin = Object.assign({}, pj, { artesAj: null, hab: pj.hab.map(x => ({ n: x.n, base: x.base })) });
+  const L = [est([{ r: 'Escriba', px: 20 }, { r: 'Creo', px: 4 }], 1219, 1)], c = R.calc(pj, L), c0 = R.calc(sin, L), xp = n => c.hab.find(x => x.n === n).xp;
+  es([xp('Escriba'), xp('Sigilo')], [35, 0], 'en las Habilidades, y nunca bajo 0');
+  es([c.arts.Creo - c0.arts.Creo, c.arts.Perdo - c0.arts.Perdo], [-3, 7], 'en las Artes');
+  es(c.total, c0.total, 'no cuenta como ganado en estaciones');
+  const hz = [{ n: 'Palpabunt', maestria: 1, maestriaMas: 3, maestriaAj: 2 }, { n: 'Mechero', maestriaAj: -9 }], m = R.calc(mago({ hechizos: hz, informidad: 5, informidadAj: 4 }), [est([{ r: 'Maestría: Palpabunt', px: 5 }, { r: 'Informidad', px: 6 }], 1219, 1)]);
+  es([R.domXp(m, hz[0]), R.domLvl(m, hz[0]), R.domXp(m, hz[1])], [15, 2, 0], 'en la Maestría de los hechizos');
+  es(m.inf, 15, 'en la Informidad');
 });
 
 let bien = 0, mal = 0;

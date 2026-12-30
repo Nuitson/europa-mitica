@@ -8,6 +8,7 @@
         unica (se elige uno y se cierra), titulo, mag (sale ya filtrada por esa magnitud, y al cerrarse vuelven los filtros de antes: saga/crepusculo.js) } */
 import { ABBR, ARTS_F, ARTS_T, h, norm } from '../base.js';
 import { openModal } from '../saga/core.js';
+import { desplegables } from '../saga/desplegable.js';
 import { ETQ, etiquetas } from '../guias.js';
 
 const PAGE = 60;
@@ -129,7 +130,7 @@ function openSpellTab(o) {
 
   const done = h('button', { type: 'button', class: 'btn' }, 'Listo');
   const mano = h('button', { type: 'button', class: 'btn ghost' }, 'Escribir uno a mano');
-  const close = openModal(o.titulo || (o.poder ? 'Hechizos como poderes' : 'Hechizos'), [fbar, help, ul, more], [o.aMano ? mano : null, done].filter(Boolean), cierra);
+  const close = openModal(o.titulo || (o.poder ? 'Hechizos como poderes' : 'Hechizos'), [desplegables(fbar), help, ul, more], [o.aMano ? mano : null, done].filter(Boolean), cierra);
   done.addEventListener('click', () => { cierra(); close(); });
   mano.addEventListener('click', () => { cierra(); close(); o.aMano(); });
   const box = document.body.lastElementChild;

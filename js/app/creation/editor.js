@@ -1,4 +1,5 @@
-/* El editor de personajes. */
+/* El editor de personajes: por pestañas (pestanas.js; al crear, por pasos), con los puntos siempre arriba, cada aviso en su pestaña con el
+   botón que lo arregla, y las Virtudes, los Defectos y los hechizos plegados en una línea que se abre al pulsarla. */
 import { imgVd } from '../imagenvd.js';
 import { ARTS, ARTS_F, ARTS_T, artVar, avisaEmbed, cancelaEmbed, fmt, h, load, norm, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
@@ -7,10 +8,10 @@ import { gruposMisterio, misteriosDe } from '../saga/rdomisterio.js';
 import { ABIL_CATS, ABIL_STD, CASAS, CAT_OF, CHARS, claveOficio, filaHab, S, TIPOS, tkey, usoOficio } from '../saga/state.js';
 import { CHAR_DESC, TAM_DESC } from '../saga/state.js';
 import { retratoPj } from '../saga/imagenes.js';
-import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, monogram, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
+import { allSeen, cell, confirmButton, datalist, dbWrite, falta, field, inp, localPut, monogram, pasos, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { ESPECIALES } from '../saga/magiaregla.js';
-import { acelerada, costeHab, nivelHab, afHab, afXp, artCost, artLvl, calc, canWrite, catHab, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, seccionPj, isRitual, manaHab, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
+import { abCost, abLvl, maeIni, acelerada, costeHab, nivelHab, afHab, afXp, artCost, artLvl, calc, canWrite, catHab, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, seccionPj, isRitual, manaHab, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
 import { tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
@@ -21,6 +22,10 @@ import { openGenerador } from '../generador.js';
 import { openPlantillas, tomaPlantilla } from '../saga/plantillas.js';
 import { grupoDe, openNuevo, tomaEleccion } from '../saga/nuevo.js';
 import { autoGuardado } from '../saga/autoguardado.js';
+import { lista } from '../saga/filtros.js';
+import { dejaEn, montaPestanas } from './pestanas.js';
+import { desplegables } from '../saga/desplegable.js';
+import { iconoCat, iconoHab } from '../saga/iconos.js';
 import { ESTATUS, nombresLugares, sitioDe } from '../saga/pnjlugar.js';
 
 /* ---------- editor */
@@ -77,7 +82,7 @@ function viewEditor(id, override, opts) {
   // one row per ability (older forms allowed the same name twice): their px add up
   d.hab = d.hab.filter(x => x && typeof x === 'object').reduce((acc, x) => {
     const o = acc.find(y => String(x.n || '').trim() && tkey(y.n) === tkey(x.n));
-    if (o) { o.base = numv(o.base) + numv(x.base); if (!o.esp && x.esp) o.esp = x.esp; } else acc.push(x);
+    if (o) { o.base = numv(o.base) + numv(x.base); if (numv(x.aj)) o.aj = numv(o.aj) + numv(x.aj); if (!o.esp && x.esp) o.esp = x.esp; } else acc.push(x);
     return acc;
   }, []);
   d.car = d.car || {}; d.artes = d.artes || {};
@@ -90,16 +95,19 @@ function viewEditor(id, override, opts) {
   d.creacion = Object.assign({ lengua: '', tierra: '', infancia: '', edadAprendizaje: 10, infAplicada: [], nativaAuto: false }, d.creacion || {});
   if (!Array.isArray(d.creacion.infAplicada)) d.creacion.infAplicada = [];
   const entries = id ? entriesOf(id) : [];
-  const showRules = !orig || !entries.length;
-  const now = calc(d, entries);
+  const conEst = entries.length > 0, showRules = !orig || !conEst;
+  // (without what was added or taken by hand, which this form changes)
+  const now = calc(Object.assign({}, d, { artesAj: null, hab: d.hab.map(x => Object.assign({}, x, { aj: 0 })) }), entries);
   now.hab.filter(x => x.implicit).forEach(x => d.hab.push({ n: x.n, cat: x.cat, esp: '', base: 0 }));
   // what the seasons added on top of the starting px (fixed while the form is open)
   const artExtra = {};
   ARTS.forEach(a => { artExtra[a] = now.arts[a] - afXp(numv(d.artes[a]), now.fx.af.art.has(a)); });
+  // (the seasons alone: the Mastery of each spell and the Informidad they gave)
+  const deEst = calc({ hechizos: [], hab: [], virtudes: [], defectos: [] }, entries);
   EDITOR = { d: d, isNew: !orig };
   const [ca] = curSeason();
   page.appendChild(h('h1', { class: 'doc-title', text: orig ? 'Editar ' + orig.nombre : nuevoTxt }));
-  page.appendChild(h('p', { class: 'doc-blurb', text: entries.length ? 'Los PX de este formulario son los iniciales, anteriores a las ' + entries.filter(e => e.paquete || pasadaSt(e)).length + ' estaciones ya pasadas; lo que se gane después se reparte en Estaciones. La columna «Actual» incluye esas estaciones' + (entries.some(e => !e.paquete && !pasadaSt(e)) ? ' (las planeadas que aún no han pasado no cuentan)' : '') + '.'
+  page.appendChild(h('p', { class: 'doc-blurb', text: entries.length ? 'Cada habilidad, cada Arte, la Maestría de cada hechizo y la Informidad dicen sus px iniciales, los ganados en las estaciones ya pasadas (' + entries.filter(e => e.paquete || pasadaSt(e)).length + ') y los actuales. Para añadir o quitar px, escribe en «Ajuste» o cambia «Actuales»: las estaciones no se tocan' + (entries.some(e => !e.paquete && !pasadaSt(e)) ? ' (las planeadas que aún no han pasado no cuentan)' : '') + '.'
     : 'Rellena la ficha con las reglas de creación de Ars Magica: la página va comprobando los puntos mientras escribes. Lo que se gane después se reparte en cada estación.' }));
   if (restored) page.appendChild(h('p', { class: 'note draft-note' }, ['Se ha recuperado el personaje que dejaste a medias. ',
     h('button', { type: 'button', class: 'lnk', onclick: () => { store(DRAFT_KEY, null); viewEditor(null, blankPj()); } }, 'Empezar de cero')]));
@@ -109,7 +117,7 @@ function viewEditor(id, override, opts) {
     h('span', { class: 'fh', text: 'Las del libro básico y las de la saga del mismo tipo: grogs, compañeros o un magus de cada Casa.' })]));
   // reached by a link, without choosing what to create: the window of the two buttons opens over the page («Cancelar» goes back)
   if (!orig && !override && !elec && !dePlantilla && !restored) queueMicrotask(() => openNuevo({ pnj: esPnj, alCancelar: () => (history.length > 1 ? history.back() : (location.hash = seccion[1])) }));
-  const f = h('form', { class: 'pj-form fx', id: 'pj-form', novalidate: true });
+  const f = desplegables(h('form', { class: 'pj-form fx', id: 'pj-form', novalidate: true }));   // (every drop-down in it, with its pictures: data-dd says of what)
   f.addEventListener('submit', ev => ev.preventDefault());
   // a PNJ asked for from a game goes into it when it is saved (saga/partidas.js)
   if (!orig && esPnj) import('../saga/partidas.js').then(m => {
@@ -123,6 +131,8 @@ function viewEditor(id, override, opts) {
     f.before(nota);
   });
   const meta = {};
+  // the rules of a section, folded: they are there for whoever needs them
+  const regla = t => h('details', { class: 'regla' }, [h('summary', { text: 'Ver la regla' }), h('p', { class: 'fh', text: t })]);
   const sec = (t, kids, key) => { const m = key ? h('span', { class: 'sec-meta', id: 'sm-' + key }) : null; if (m) meta[key] = m; return h('section', { class: 'fs', id: key ? 'fs-' + key : null }, [h('h3', null, [document.createTextNode(t), m])].concat(kids)); };
   // datos
   const casaDl = datalist('dl-casas', CASAS);
@@ -131,7 +141,7 @@ function viewEditor(id, override, opts) {
   const drawAge = () => { const a = ageOf(d); ageNote.textContent = a != null ? a + ' años en ' + ca : ''; };
   drawAge();
   // the House's variant (branch, lineage, school or tradition): it decides the free virtue
-  const linSel = h('select', { id: 'pj-linaje' });
+  const linSel = h('select', { id: 'pj-linaje', 'data-dd': 'variante' });
   const linFld = field('Variante de la casa', linSel, 'Rama, linaje, escuela o tradición: cada una da su virtud gratuita.', 'w2');
   const drawLin = () => {
     const vars = casaVariantes(d);
@@ -153,7 +163,7 @@ function viewEditor(id, override, opts) {
   drawLin();
   // the House: a magus's or an apprentice's Hermetic House; a companion or a grog has none, unless a noble virtue or flaw
   // (Noble Menor, Noble Hacendado, Gran Noble, Caballero, Bastardo): then it is the noble house he belongs to
-  const casaIn = inp(d.casa, v => { d.casa = v; const ch = ensureHouse(d); drawLin(); if (ch) { drawVd(); drawHab(); } }, { list: casaDl, autocomplete: 'off', id: 'pj-casa' });
+  const casaIn = inp(d.casa, v => { d.casa = v; const ch = ensureHouse(d); drawLin(); if (ch) { drawVd(); drawHab(); } }, { list: casaDl, autocomplete: 'off', id: 'pj-casa', 'data-dd': 'casa' });
   const casaFld = field('Casa', casaIn, 'Un mago recibe gratis la virtud de su casa.');
   syncCasa = () => {
     const herm = ['Magus', 'Aprendiz'].includes(d.tipo), noble = !herm && esNoble(d);
@@ -161,7 +171,7 @@ function viewEditor(id, override, opts) {
     const fl = casaFld.querySelector('.fl'), fh = casaFld.querySelector('.fh');
     if (fl) fl.textContent = herm ? 'Casa' : 'Casa nobiliaria';
     if (fh) fh.textContent = herm ? 'Un mago recibe gratis la virtud de su casa.' : 'Su linaje o casa noble, por su virtud o defecto de nobleza.';
-    if (herm) casaIn.setAttribute('list', 'dl-casas'); else casaIn.removeAttribute('list');
+    if (herm) casaIn.setAttribute('list', 'dl-casas'); else { casaIn.removeAttribute('list'); delete casaIn.dataset.lista; }
     casaIn.placeholder = herm ? '' : 'Los Abarca, la casa de Urgel…';
   };
   syncCasa();
@@ -171,23 +181,23 @@ function viewEditor(id, override, opts) {
   const resFld = field('De reserva', h('span', { class: 'chk' }, [h('input', { type: 'checkbox', id: 'pj-reserva', checked: d.reserva ? true : null, onchange: ev => { if (ev.target.checked) d.reserva = true; else delete d.reserva; } }), h('span', { text: 'Grog de reserva: lo puede llevar cualquier jugador' })]), 'Personajes de Reserva (ArM5, pág. 320; «Alianzas», pág. 58). «Jugador» queda como quien suele llevarlo.');
   resFld.title = TXT_RESERVA;
   resFld.hidden = d.tipo !== 'Grog';
-  f.appendChild(sec('Datos', [h('div', { class: 'fgrid' }, [
-    field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { required: true, placeholder: 'Nombre ex Casa', id: 'pj-nombre', autocomplete: 'off' }), null, 'w2'),
+  f.appendChild(sec('Datos', [h('p', { class: 'fh' }, ['Los campos con ', h('span', { class: 'req-m', text: '*' }), ' son obligatorios.']), h('div', { class: 'fgrid' }, [
+    field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { required: true, placeholder: 'Nombre ex Casa', id: 'pj-nombre', autocomplete: 'off' }), null, 'w2 req'),
     field('Epíteto o apodo', inp(d.sub, v => { d.sub = v; }, { placeholder: 'fili de…' })),
-    field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; resFld.hidden = v !== 'Grog'; syncCasa(); ensureGift(d); syncAnio(); drawLin(); drawVd(); drawHab(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo' })),
+    field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; resFld.hidden = v !== 'Grog'; syncCasa(); ensureGift(d); syncAnio(); drawLin(); drawVd(); drawHab(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo', 'data-dd': 'tipo' })),
     // the gender of the names of the virtues and flaws on the sheet: «Compasivo», «Compasiva», «Compasive»
     // (hombre or mujer is asked for every character: the inhabitants of a covenant are counted by it; the names of the virtues and flaws follow it)
-    field('Género', sel([['', 'Elige…'], ['m', 'Hombre'], ['f', 'Mujer'], ['n', 'Neutro']], d.genero || '', v => { d.genero = v; drawVd(); const e = document.getElementById('pj-genero'); if (e) e.removeAttribute('aria-invalid'); }, { id: 'pj-genero' }), 'Hombre o mujer. También pone en masculino o femenino los nombres de las virtudes y los defectos (el neutro, en -e).', 'req'),
+    field('Género', sel([['', 'Elige…'], ['m', 'Hombre'], ['f', 'Mujer'], ['n', 'Neutro']], d.genero || '', v => { d.genero = v; drawVd(); const e = document.getElementById('pj-genero'); if (e) e.removeAttribute('aria-invalid'); }, { id: 'pj-genero', 'data-dd': 'genero' }), 'Hombre o mujer. También pone en masculino o femenino los nombres de las virtudes y los defectos (el neutro, en -e).', 'req'),
     casaFld,
     linFld,
     field('Jugador', inp(d.jugador, v => { d.jugador = v; })),
     resFld,
-    h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Año de nacimiento' }), inp(d.nacimiento, v => { d.nacimiento = parseInt(v, 10) || ''; drawAge(); drawHab(); }, { type: 'number', inputmode: 'numeric', id: 'pj-nac' }), ageNote]),
+    h('label', { class: 'fld req' }, [h('span', { class: 'fl' }, ['Año de nacimiento', h('abbr', { class: 'req-m', title: 'Obligatorio' }, ' *')]), inp(d.nacimiento, v => { d.nacimiento = parseInt(v, 10) || ''; drawAge(); drawHab(); }, { type: 'number', inputmode: 'numeric', id: 'pj-nac', 'aria-required': 'true' }), ageNote]),
     field('En juego', h('span', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.activo !== false ? true : null, onchange: ev => { d.activo = ev.target.checked; } }), h('span', { text: 'Activo en la saga' })])),
     // a PNJ belongs to a place or covenant, with a standing there: the side panel and the PNJ page group them by both (pnjlugar.js)
-    esPnj ? field('Lugar o alianza', inp(d.lugar || '', v => { const t = String(v).trim(); if (t) d.lugar = t; else delete d.lugar; }, { list: datalist('dl-lugares', nombresLugares()), autocomplete: 'off', placeholder: sitioAuto.n || 'Arazas, Zaragoza…' }), sitioAuto.n ? 'Vacío, sale en ' + sitioAuto.n + ', que lo tiene en su hoja de Habitantes.' : 'El índice y la página de PNJ los agrupan por lugar o alianza.') : null,
-    esPnj ? field('Estatus', sel([['', 'Automático (' + ESTATUS.find(x => x[0] === sitioAuto.est)[1] + ')']].concat(ESTATUS), d.estatus || '', v => { if (v) d.estatus = v; else delete d.estatus; }), 'Su grupo dentro de ese lugar. En automático, el de la hoja de Habitantes de su alianza o, si no está en ella, el de su tipo.') : null,
-    field('Concepto', h('textarea', { rows: 2, oninput: ev => { d.concepto = ev.target.value; } }, d.concepto || ''), null, 'w3')])]));
+    esPnj ? field('Lugar o alianza', inp(d.lugar || '', v => { const t = String(v).trim(); if (t) d.lugar = t; else delete d.lugar; }, { 'data-dd': 'lugar', list: datalist('dl-lugares', nombresLugares()), autocomplete: 'off', placeholder: sitioAuto.n || 'Arazas, Zaragoza…' }), sitioAuto.n ? 'Vacío, sale en ' + sitioAuto.n + ', que lo tiene en su hoja de Habitantes.' : 'El índice y la página de PNJ los agrupan por lugar o alianza.') : null,
+    esPnj ? field('Estatus', sel([['', 'Automático (' + ESTATUS.find(x => x[0] === sitioAuto.est)[1] + ')']].concat(ESTATUS), d.estatus || '', v => { if (v) d.estatus = v; else delete d.estatus; }, { 'data-dd': 'estatus' }), 'Su grupo dentro de ese lugar. En automático, el de la hoja de Habitantes de su alianza o, si no está en ella, el de su tipo.') : null,
+    field('Concepto', h('textarea', { rows: 2, oninput: ev => { d.concepto = ev.target.value; } }, d.concepto || ''), null, 'w3')])], 'datos'));
   // creation rules
   const panel = h('div', { class: 'cc-panel', id: 'cc-panel' });
   if (showRules) {
@@ -197,19 +207,18 @@ function viewEditor(id, override, opts) {
     lenIn.addEventListener('change', () => { renameSlot(d, 'lengua', cr.lengua, lenIn.value.trim()); cr.lengua = lenIn.value.trim(); drawHab(); });
     const tieIn = inp(cr.tierra, () => {}, { placeholder: 'Sobrarbe, Ribagorza, Jaca…', id: 'cr-tierra' });
     tieIn.addEventListener('change', () => { renameSlot(d, 'tierra', cr.tierra, tieIn.value.trim()); cr.tierra = tieIn.value.trim(); drawHab(); });
-    const preSel = sel([['', '— Ninguno —']].concat(presets.map(p => [p.n, p.n + ' · ' + p.resumen])), cr.infancia, v => { applyPreset(d, v); drawHab(); }, { id: 'cr-infancia' });
+    const preSel = sel([['', '— Ninguno —']].concat(presets.map(p => [p.n, p.n + ' · ' + p.resumen])), cr.infancia, v => { applyPreset(d, v); drawHab(); }, { id: 'cr-infancia', 'data-dd': 'infancia' });
     // one made from a template already has its childhood in its abilities: no childhood package
     if (cr.plantilla) { preSel.disabled = true; preSel.title = 'Hecho desde una plantilla: no lleva paquete de infancia'; }
     eaField = field('Edad al empezar el aprendizaje', inp(cr.edadAprendizaje, v => { cr.edadAprendizaje = parseInt(v, 10) || 10; syncAnio(); refresh(); }, { type: 'number', min: '5', max: '30', inputmode: 'numeric', id: 'cr-ea' }), 'Magos y aprendices; el aprendizaje dura 15 años.');
     eaField.hidden = !isMagic(CLASE[d.tipo]);
     // an apprentice: the year of the apprenticeship he is in; his px are those of the years completed, and his age follows
-    const anioIn = h('select', { id: 'cr-anio' }, Array.from({ length: 15 }, (_, i) => h('option', { value: String(i + 1) }, (i + 1) + '.º año')));
-    anioIn.addEventListener('change', () => {
-      cr.anioAprendizaje = Number(anioIn.value);
+    const anioIn = pasos(cr.anioAprendizaje || 1, n => {
+      cr.anioAprendizaje = n;
       d.nacimiento = ca - ((parseInt(cr.edadAprendizaje, 10) || 10) + cr.anioAprendizaje - 1);
       const nac = document.getElementById('pj-nac'); if (nac) nac.value = String(d.nacimiento);
       drawAge(); drawHab();
-    });
+    }, { min: 1, max: 15, txt: n => n + '.º año', rotulo: 'Año del aprendizaje', id: 'cr-anio' });
     // with no year written, the one his age says (and the first for a new one)
     syncAnio = () => {
       anioField.hidden = d.tipo !== 'Aprendiz';
@@ -220,9 +229,9 @@ function viewEditor(id, override, opts) {
         if (!orig) { cr.anioAprendizaje = 1; d.nacimiento = ca - ea; const nac = document.getElementById('pj-nac'); if (nac) nac.value = String(d.nacimiento); drawAge(); }
         else cr.anioAprendizaje = a != null ? Math.max(1, Math.min(15, a - ea + 1)) : 1;
       }
-      anioIn.value = String(Math.min(15, cr.anioAprendizaje));
+      anioIn.pon(Math.min(15, cr.anioAprendizaje));
     };
-    anioField = field('Año del aprendizaje', anioIn, 'En qué año está: le cuentan los px de los años ya cumplidos. Al cambiarlo, cambia su año de nacimiento.');
+    anioField = field('Año del aprendizaje', anioIn.el, 'En qué año está: le cuentan los px de los años ya cumplidos. Al cambiarlo, cambia su año de nacimiento.');
     syncAnio();
     f.appendChild(sec('Creación', [
       h('div', { class: 'fgrid' }, [field('Lengua materna', lenIn, 'Se empieza con ella a 5; sus 75 px van aparte.'), field('Tierra natal', tieIn, 'Su conocimiento de área.'),
@@ -281,7 +290,7 @@ function viewEditor(id, override, opts) {
     });
     retKids.push(h('div', { class: 'ret-ctl' }, [field('Subir retrato', fi, 'JPG o PNG; se reduce y se guarda con la página.'), rm]));
   } else retKids.push(h('p', { class: 'fh', text: 'Solo quien puede editar la página sube retratos.' }));
-  f.appendChild(sec('Retrato', [h('div', { class: 'ret-row' }, retKids)]));
+  f.appendChild(sec('Retrato', [h('div', { class: 'ret-row' }, retKids)], 'ret'));
   // characteristics (the value shown is the final one; Característica Notable/Mediocre move it by one and are not paid)
   const carIns = {}, carHints = {};
   const tamHint = h('span', { class: 'fh car-adj' });
@@ -298,7 +307,7 @@ function viewEditor(id, override, opts) {
     tamHint.textContent = t ? ef.tamPor.join(', ') + ' ' + sgn(t) + ': en la ficha, Tamaño ' + sgn(tf) + ' (heridas de ' + Math.max(1, 5 + tf) + ' en ' + Math.max(1, 5 + tf) + ' puntos).' : '';
   };
   f.appendChild(sec('Características', [
-    showRules ? h('p', { class: 'fh', text: '7 puntos: +1 cuesta 1, +2 cuesta 3 y +3 cuesta 6; −1 da 1 punto, −2 da 3 y −3 da 6. Característica Notable y Mediocre suben o bajan un punto más sin coste.' }) : null,
+    showRules ? regla('7 puntos: +1 cuesta 1, +2 cuesta 3 y +3 cuesta 6; −1 da 1 punto, −2 da 3 y −3 da 6. Característica Notable y Mediocre suben o bajan un punto más sin coste.') : null,
     h('p', { class: 'fh', text: TAM_DESC + ' Pasa el ratón (o mantén pulsado) sobre una Característica para ver qué mide.' }),
     h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Tamaño' }), inp(d.tam != null ? d.tam : 0, v => { d.tam = parseInt(v, 10) || 0; drawCarHints(); }, { type: 'number', min: '-5', max: '5', inputmode: 'numeric', style: 'width:5em', 'aria-label': 'Tamaño' }), h('span', { class: 'fh', text: 'Normal 0. Se suma al que dan Grande, Pequeño, Enano o Sangre de Gigantes. Las heridas son de 5 + Tamaño.' }), tamHint]),
     h('div', { class: 'fgrid chars-in' }, CHARS.map(n => {
@@ -314,7 +323,7 @@ function viewEditor(id, override, opts) {
     d.personalidad.forEach((t, i) => {
       const nameIn = inp(t.n, v => { persSuelta(t); t.n = v; }, { 'aria-label': 'Rasgo', placeholder: i === 0 ? 'Valiente, leal, curiosa…' : 'Rasgo' });
       persBox.appendChild(h('div', { class: 'lrow pers' }, [cell('Rasgo', nameIn),
-        cell('Valor', sel([6, 5, 4, 3, 2, 1, 0, -1, -2, -3].map(v => [v, sgn(v)]), t.v || 0, v => { persSuelta(t); t.v = Number(v); }, { 'aria-label': 'Valor del rasgo' })),
+        cell('Valor', pasos(t.v || 0, v => { persSuelta(t); t.v = v; }, { min: -3, max: 6, txt: sgn, rotulo: 'Valor del rasgo' }).el),
         h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar rasgo', onclick: () => { persSuelta(d.personalidad[i]); d.personalidad.splice(i, 1); drawPers(); refresh(); } }, '×')]));
       if (focusLast && i === d.personalidad.length - 1) setTimeout(() => nameIn.focus(), 0);
     });
@@ -366,7 +375,7 @@ function viewEditor(id, override, opts) {
     });
   }
   persSyncFn = persSync;
-  f.appendChild(sec('Personalidad', [h('p', { class: 'fh', text: 'Tres rasgos que lo definan, de −3 a +3. Al elegir un Defecto de Personalidad se pregunta si añadirlo aquí: +1 si es Menor, +3 si es Mayor; después se puede cambiar a mano.' }), persBox]));
+  f.appendChild(sec('Personalidad', [regla('Tres rasgos que lo definan, de −3 a +3. Al elegir un Defecto de Personalidad se pregunta si añadirlo aquí: +1 si es Menor, +3 si es Mayor; después se puede cambiar a mano.'), persBox], 'per'));
   // virtues & flaws: drop-downs from the compendium that fill the row and apply what the page knows of them
   const vdBox = h('div', { class: 'vd-cols' });
   /* keep the characteristics in step with Característica Notable/Mediocre */
@@ -392,11 +401,8 @@ function viewEditor(id, override, opts) {
     // given by another virtue or flaw at no cost: its name is fixed, or one of a few
     const gr = vdGrantOf(d, x);
     const fixedName = !!gr && gr.opts.length === 1;
-    const pts = h('span', { class: 'vd-pts', title: 'Puntos' });
-    const drawPts = () => { const v = valorOf(x, clase); pts.textContent = v === 'Mayor' ? '3' : v === 'Menor' ? '1' : v ? '0' : '·'; };
-    drawPts();
     // type: narrows the list of names
-    const tipoSel = h('select', { 'aria-label': 'Tipo', disabled: locked || (gr && gr.opts.length) ? true : null }, [h('option', { value: '' }, 'Todos los tipos')].concat(idx.cats[clase].map(c => h('option', { value: c }, c))));
+    const tipoSel = h('select', { 'aria-label': 'Tipo', 'data-dd': 'tipo-' + clase, disabled: locked || (gr && gr.opts.length) ? true : null }, [h('option', { value: '' }, 'Todos los tipos')].concat(idx.cats[clase].map(c => h('option', { value: c }, c))));
     if (tipo && !idx.cats[clase].includes(tipo)) tipoSel.appendChild(h('option', { value: tipo }, tipo));
     tipoSel.value = tipo;
     tipoSel.addEventListener('change', () => {
@@ -407,7 +413,7 @@ function viewEditor(id, override, opts) {
       afterVd({ k: k, i: i, el: 'name' });
     });
     // name: the compendium's entries, or one typed by hand
-    const nameSel = h('select', { 'aria-label': 'Nombre', disabled: locked || fixedName ? true : null });
+    const nameSel = h('select', { 'aria-label': 'Nombre', 'data-dd': clase, disabled: locked || fixedName ? true : null });
     if (gr && gr.opts.length > 1) {
       // one of the few the grant allows
       nameSel.appendChild(h('option', { value: '' }, '— Elige ' + (clase === 'virtud' ? 'la virtud' : 'el defecto') + ' —'));
@@ -442,7 +448,7 @@ function viewEditor(id, override, opts) {
       afterVd({ k: k, i: i, el: v === '__otra' ? 'other' : need ? 'obj' : 'name' });
     });
     let before = null;
-    const other = inp(manual ? x.n : '', v => { x.n = v; delete x.en; drawPts(); }, { 'aria-label': 'Nombre escrito a mano', placeholder: 'Escribe el nombre', class: 'vd-other', autocomplete: 'off' });
+    const other = inp(manual ? x.n : '', v => { x.n = v; delete x.en; }, { 'aria-label': 'Nombre escrito a mano', placeholder: 'Escribe el nombre', class: 'vd-other', autocomplete: 'off' });
     other.hidden = !manual;
     other.addEventListener('focus', () => { before = vdEffects(d).car; });
     other.addEventListener('change', () => {
@@ -456,7 +462,7 @@ function viewEditor(id, override, opts) {
     // what it applies to (Maña, Afinidad, Característica Notable/Mediocre)
     let objCell;
     if (kind) {
-      const objSel = h('select', { 'aria-label': 'Se aplica a', class: vdTarget(x, fxk) ? null : 'need' });
+      const objSel = h('select', { 'aria-label': 'Se aplica a', 'data-dd': kind === 'hab' ? 'hab' : null, class: vdTarget(x, fxk) ? null : 'need' });
       objSel.innerHTML = objOptionsHtml(kind, d);
       const cur = vdTarget(x, fxk);
       if (cur && ![...objSel.options].some(o => o.value === cur)) objSel.appendChild(h('option', { value: cur }, cur));
@@ -477,7 +483,7 @@ function viewEditor(id, override, opts) {
         if (s.k === 'lista') {
           // a list with its sources, and «Otra…» to write it by hand (Compulsión: Bebida, Juego, Avaricia…)
           const L = LISTAS_DETALLE[s.lista], enLista = L.grupos.some(([, l]) => l.some(([v]) => v === cur));
-          const sl = h('select', { 'aria-label': lbl, title: lbl, class: cur ? null : 'need' });
+          const sl = h('select', { 'aria-label': lbl, title: lbl, 'data-dd': 'detalle', class: cur ? null : 'need' });
           sl.innerHTML = detalleOptsHtml(s.lista);
           const ti = inp(enLista ? '' : cur, v => { x[key] = v.trim(); ti.classList.toggle('need', !v.trim()); }, { 'aria-label': 'Otra: ' + s.w, placeholder: 'Escríbela', autocomplete: 'off', class: 'vd-otra' + (cur && !enLista ? '' : ' need') });
           ti.hidden = !(cur && !enLista);
@@ -498,7 +504,7 @@ function viewEditor(id, override, opts) {
           ti.addEventListener('change', () => refresh());
           return ti;
         }
-        const sl = h('select', { 'aria-label': lbl, title: lbl, class: cur ? null : 'need' });
+        const sl = h('select', { 'aria-label': lbl, title: lbl, 'data-dd': s.k === 'hab' ? 'hab' : null, class: cur ? null : 'need' });
         sl.innerHTML = objOptionsHtml(s.k, d);
         if (cur && ![...sl.options].some(o => o.value === cur)) sl.appendChild(h('option', { value: cur }, cur));
         sl.value = cur;
@@ -528,9 +534,9 @@ function viewEditor(id, override, opts) {
         const was = x.valor;
         x.valor = v;
         // free or not changes whether «Otorgada por» shows
-        if ((was === 'Gratuita') !== (v === 'Gratuita')) afterVd({ k: k, i: i, el: 'valor' }); else { drawPts(); refresh(); }
+        if ((was === 'Gratuita') !== (v === 'Gratuita')) afterVd({ k: k, i: i, el: 'valor' }); else { refresh(); }
       }
-    }, { 'aria-label': 'Valor', disabled: locked ? true : null });
+    }, { 'aria-label': 'Valor', 'data-dd': 'valor', disabled: locked ? true : null });
     const notaIn = inp(x.nota, v => { x.nota = v; }, { 'aria-label': 'Nota', placeholder: 'Nota o página' });
     const eff = named ? vdEffTxt(x, clase, fxk) : '';
     // the name as the sheet will show it in the character's gender («Compasiva»), when it changes
@@ -568,7 +574,7 @@ function viewEditor(id, override, opts) {
         if (v) x.por = v; else delete x.por;
         delete x.og;
         afterVd({ k: k, i: d[k].indexOf(x), el: 'name' });
-      }, { 'aria-label': 'Otorgada por' })]);
+      }, { 'aria-label': 'Otorgada por', 'data-dd': 'por' })]);
     }
     // what this one gives that the player took out
     const lost = (x.sinOtorgar || []).length ? h('button', { type: 'button', class: 'lnk vd-evo', onclick: () => { delete x.sinOtorgar; afterVd(); } }, 'Volver a añadir lo que otorga') : null;
@@ -583,19 +589,55 @@ function viewEditor(id, override, opts) {
     const detBtn = named ? h('button', { type: 'button', class: 'lnk vd-detbtn' + (falta ? ' warn' : ''), 'aria-expanded': String(!detBox.hidden) }, tieneDet ? 'Nota' : falta ? 'Falta la nota' : '+ nota') : null;
     detTa.addEventListener('input', () => { x.detalle = detTa.value; if (detBtn) { const ok = !!detTa.value.trim(); detBtn.textContent = ok ? 'Nota' : pideNota(Object.assign({}, x, { detalle: '' }), clase) ? 'Falta la nota' : '+ nota'; detBtn.classList.toggle('warn', !ok && detBtn.textContent === 'Falta la nota'); } });
     if (detBtn) detBtn.addEventListener('click', () => { detBox.hidden = !detBox.hidden; detBtn.setAttribute('aria-expanded', String(!detBox.hidden)); if (!detBox.hidden) detTa.focus(); });
-    const row = h('div', { class: 'lrow vd' + (locked ? ' locked' : '') + (kind || slots.length || sobHab ? '' : ' noobj') }, [
+    const row = h('div', { class: 'lrow vd' + (kind || slots.length || sobHab ? '' : ' noobj') }, [
       h('label', { class: 'cell vd-t', 'data-l': 'Tipo' }, tipoSel),
-      h('div', { class: 'cell vd-n', 'data-l': clase === 'virtud' ? 'Virtud' : 'Defecto' }, [named ? h('div', { class: 'vd-sel' }, [imgVd(x, clase), nameSel]) : nameSel, other, evoBtn, lost, porCtl, detBtn]),
+      h('div', { class: 'cell vd-n', 'data-l': clase === 'virtud' ? 'Virtud' : 'Defecto' }, [nameSel, other, evoBtn, lost, porCtl, detBtn]),
       objCell,
       h('label', { class: 'cell vd-v', 'data-l': 'Valor' }, valSel),
       h('label', { class: 'cell vd-nota', 'data-l': 'Nota' }, notaIn),
-      pts,
-      locked ? h('span', { class: 'lock', title: 'Obligatorio para los magos', text: 'oblig.' }) : h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (vdLabel(x) || 'fila'), onclick: () => { vdMutate(() => { dropGranted(x); d[k].splice(i, 1); }); afterVd(); } }, '×'),
       desc || eff || asTxt ? h('p', { class: 'vd-desc', title: full.length > 220 ? full : null }, [asTxt ? h('i', { text: asTxt }) : null, desc ? document.createTextNode(desc + (eff ? ' ' : '')) : null, eff ? h('b', { text: eff }) : null]) : null,
       named ? detBox : null]);
-    vdFilas.set(x, row);
     if (focus && focus.el !== 'obj') setTimeout(() => { const t = focus.el === 'other' ? other : focus.el === 'valor' ? valSel : nameSel; if (t && !t.disabled) t.focus(); }, 0);
     return row;
+  }
+  /* each one in a line: what it is, what it costs and what it does. Pressed, it opens its fields (vdRow), made only then; one that still
+     lacks something (its name, what it applies to, its realm) comes open */
+  const vdAbre = new WeakMap();
+  const incompleta = (x, clase) => {
+    if (!String(x.n || '').trim()) return true;
+    const fxk = vdFx(x, clase);
+    if (FX_OBJ[fxk] ? !vdTarget(x, fxk) : vdSlots(x, clase).some((sl, j) => !String((j ? x.obj2 : x.obj) || '').trim())) return true;
+    return !vdReinoFijo(x) && !!vdSobHab(x, clase) && !x.reino;
+  };
+  function vdCard(it, seccion, focus) {
+    const x = it.x, clase = it.clase, k = clase === 'virtud' ? 'virtudes' : 'defectos';
+    const fila = () => d[k].indexOf(x);
+    const locked = clase === 'virtud' && vdFx(x, 'virtud') === 'don' && isMagic(CLASE[d.tipo]);
+    if (focus) vdAbre.set(x, true); else if (!vdAbre.has(x) && incompleta(x, clase)) vdAbre.set(x, true);
+    const cab = h('button', { type: 'button', class: 'pl-cab' }), cuerpo = h('div', { class: 'pl-cuerpo' });
+    const card = h('div', { class: 'pl vd-card' + (it.depth ? ' sub' : '') + (locked ? ' locked' : '') }, [h('div', { class: 'pl-top' }, [cab,
+      locked ? h('span', { class: 'lock', title: 'Obligatorio para los magos', text: 'oblig.' })
+        : h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (vdLabel(x) || 'fila'), onclick: () => { vdMutate(() => { dropGranted(x); d[k].splice(fila(), 1); }); afterVd(); } }, '×')]), cuerpo]);
+    const pintaCab = () => {
+      const named = !!String(x.n || '').trim(), v = valorOf(x, clase), gr = vdGrantOf(d, x), e = named ? vdEntry(x, clase) : null, canon = e ? vdIndex().canon.get(e.dk) || e : null;
+      const eff = named ? vdEffTxt(x, clase, vdFx(x, clase)) : '', desc = canon ? canon.resumen || canon.desc || '' : '';
+      const por = gr ? 'Otorgada por «' + vdLabel(gr.parent.x, d.genero) + '»' : x.casaGratis ? 'Gratuita por la casa ' + String(d.casa || '').trim() : '';
+      const mal = !named ? 'Sin elegir' : incompleta(x, clase) ? 'Falta elegir a qué se aplica' : pideNota(x, clase) && !String(x.detalle || '').trim() ? 'Falta la nota' : '';
+      cab.replaceChildren(named ? imgVd(x, clase) : h('span'), h('span', { class: 'pl-n' }, [h('b', { text: named ? vdLabel(x, d.genero) : clase === 'virtud' ? 'Virtud nueva' : 'Defecto nuevo' }),
+        clase !== seccion ? h('small', { class: 'vtag', text: clase === 'virtud' ? 'Virtud' : 'Defecto' }) : null, mal ? h('small', { class: 'vtag warn', text: mal }) : null,
+        h('span', { class: 'pl-d', text: [por, String(x.detalle || '').trim(), eff || desc].filter(Boolean).join(' · ') })]),
+        h('span', { class: 'pl-v', text: v === 'Mayor' ? 'Mayor · 3' : v === 'Menor' ? 'Menor · 1' : v || '—' }));
+    };
+    const pinta = () => {
+      const si = vdAbre.get(x) === true;
+      card.classList.toggle('abierta', si); cab.setAttribute('aria-expanded', String(si)); cuerpo.hidden = !si;
+      if (si && !cuerpo.firstChild) cuerpo.appendChild(vdRow(k, clase, x, fila(), focus || null));
+    };
+    cab.addEventListener('click', () => { vdAbre.set(x, vdAbre.get(x) !== true); pinta(); });
+    ['input', 'change'].forEach(ev => cuerpo.addEventListener(ev, pintaCab));
+    pintaCab(); pinta();
+    vdFilas.set(x, card);
+    return card;
   }
   /* a granted one taken out by hand stays out (the one that grants it remembers it) */
   function dropGranted(y) {
@@ -613,19 +655,11 @@ function viewEditor(id, override, opts) {
     [['virtudes', 'Virtudes', 'virtud'], ['defectos', 'Defectos', 'defecto']].forEach(([k, t, clase]) => {
       const n = d[k].filter(x => String(x.n || '').trim()).length;
       const list = h('div', { class: 'rowlist' }, [h('h4', { text: t + (n ? ' · ' + n : '') })]);
-      if (tree[clase].length) list.appendChild(h('div', { class: 'lrow vd head', 'aria-hidden': 'true' }, ['Tipo', clase === 'virtud' ? 'Virtud' : 'Defecto', 'Se aplica a', 'Valor', 'Nota', 'Pts.', ''].map(s => h('span', { text: s }))));
-      // each one with what it grants under it, even a flaw under a virtue (it still counts as a flaw)
-      tree[clase].forEach(it => {
-        const k2 = it.clase === 'virtud' ? 'virtudes' : 'defectos', i2 = d[k2].indexOf(it.x);
-        const row = vdRow(k2, it.clase, it.x, i2, focus && focus.k === k2 && focus.i === i2 ? focus : null);
-        if (it.depth) {
-          row.classList.add('sub');
-          row.style.setProperty('--depth', String(Math.min(it.depth, 3)));
-          const nc = row.querySelector('.vd-n');
-          if (it.clase !== clase && nc) nc.insertBefore(h('span', { class: 'vd-kind', text: it.clase === 'virtud' ? 'Virtud' : 'Defecto' }), nc.firstChild);
-        }
-        list.appendChild(row);
-      });
+      // each one with what it grants after it, even a flaw under a virtue (it still counts as a flaw)
+      if (tree[clase].length) list.appendChild(h('div', { class: 'vd-cards' }, tree[clase].map(it => {
+        const k2 = it.clase === 'virtud' ? 'virtudes' : 'defectos';
+        return vdCard(it, clase, focus && focus.k === k2 && focus.i === d[k2].indexOf(it.x) ? focus : null);
+      })));
       list.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => { d[k].push({ n: '', cat: '', valor: '', nota: '' }); drawVd({ k: k, i: d[k].length - 1, el: 'name' }); } }, clase === 'virtud' ? '+ Añadir virtud' : '+ Añadir defecto'));
       vdBox.appendChild(list);
     });
@@ -683,16 +717,57 @@ function viewEditor(id, override, opts) {
     }
   };
   const vdOpen = h('div', { class: 'actions vd-open' }, h('button', { type: 'button', class: 'btn', id: 'vd-open', onclick: () => openVdTab(vdTab) }, 'Elegir virtudes y defectos'));
-  f.appendChild(sec('Virtudes y defectos', [h('p', { class: 'fh', text: (showRules ? 'Se empieza con 0 puntos: cada defecto mayor da 3 y cada menor 1; cada virtud mayor cuesta 3 y cada menor 1. Magos y compañeros, hasta 10 puntos de defectos; grogs, hasta 3. El Don es gratuito y obligatorio para los magos. ' : '') +
-    '«Elegir virtudes y defectos» abre el compendio con buscador y filtros: marca la casilla de cada una para añadirla. Aquí abajo eliges a qué se aplican las Mañas, Afinidades y Características Notables, cambias el valor o escribes notas; el valor y la página se rellenan solos, y lo que da experiencia se aplica a la ficha.' }),
+  f.appendChild(sec('Virtudes y defectos', [regla((showRules ? 'Se empieza con 0 puntos: cada defecto mayor da 3 y cada menor 1; cada virtud mayor cuesta 3 y cada menor 1. Magos y compañeros, hasta 10 puntos de defectos; grogs, hasta 3. El Don es gratuito y obligatorio para los magos. ' : '') +
+    '«Elegir virtudes y defectos» abre el compendio con buscador y filtros: marca la casilla de cada una para añadirla. Aquí, pulsa una para elegir a qué se aplica, cambiar el valor o escribir notas; el valor y la página se rellenan solos, y lo que da experiencia se aplica a la ficha.'),
     vdOpen, vdBox], 'vd'));
   // abilities: every standard Ability plus this character's own, in balanced columns. Only the px are typed;
   // the level and the px missing for the next one follow (Affinity: the px count ×1.5; Puissant: +2 on the level)
-  const habGrid = h('div', { class: 'hab-grid', id: 'hab-grid', lang: 'es' });
-  const espBox = h('div', { class: 'hab-esp' });
+  const habGrid = h('div', { class: 'hab-grid' + (conEst ? ' con-est' : ''), id: 'hab-grid', lang: 'es' });
   const abDl = datalist('dl-hab', Object.values(ABIL_STD).flat().concat(...Object.values(S.pj).map(p => (p.hab || []).map(x => x.n))));
   const rowOf = n => filaHab(d.hab, n);
+  /* a character with seasons: its px in boxes, the starting ones, the seasons', what is added or taken by hand and the ones it has now. Writing the
+     last changes the adjustment. o: { n, est, u ('puntos', if they are not px), m (Affinity), ini(), ponIni(v), aj(), ponAj(v), nivel(px), coste(nivel), mana, luego(eff) }
+     → { menos, lv, mas, cajas: [iniciales, estaciones, ajuste, actuales, faltan], upd() } */
+  const COLS = [['Iniciales', 'Los px con los que empezó, antes de las estaciones'], ['Estaciones', 'Los px ganados en las estaciones ya pasadas'], ['Ajuste', 'Los que añades o quitas a mano: 5 los añade, −5 los quita'], ['Actuales', 'Los px que tiene ahora: iniciales, estaciones y ajuste'], ['Faltan', 'Los px que faltan para el siguiente nivel']];
+  function pxCajas(o) {
+    const num = (rot, min) => h('input', { type: 'number', step: '1', min: min, inputmode: 'numeric', class: 'hg-px', placeholder: '0', 'aria-label': rot + ' de ' + o.n });
+    const u = o.u || 'px', U = o.u ? 'Puntos' : 'PX';
+    const ini = num(U + ' iniciales', '0'), aj = num('Ajuste de ' + u, null), act = num(U + ' actuales', '0');
+    const est = h('output', { class: 'hg-fa', 'aria-label': U + ' de estaciones de ' + o.n }), fa = h('output', { class: 'hg-fa', 'aria-label': U + ' que faltan para el siguiente nivel de ' + o.n }), lv = h('output', { class: 'hg-lv', 'aria-label': 'Nivel de ' + o.n });
+    const sin = () => afXp(Math.max(0, numv(o.ini())), o.m) + o.est, total = () => Math.max(0, sin() + numv(o.aj()));
+    const a = v => { o.ponAj(Math.max(-sin(), v)); upd(); refresh(); };
+    const salta = n => { const L = o.nivel(total()) + n; a((L <= 0 ? 0 : o.coste(L)) - sin()); };
+    const bot = n => h('button', { type: 'button', class: 'hg-b', 'aria-label': (n < 0 ? 'Bajar un nivel ' : 'Subir un nivel ') + o.n, title: n < 0 ? 'Bajar un nivel' : 'Subir un nivel', onclick: () => salta(n) }, n < 0 ? '−' : '+');
+    const menos = bot(-1), mas = bot(1);
+    function upd() {
+      const eff = total(), L = o.nivel(eff), v = numv(o.aj()), pon = (c, x) => { if (document.activeElement !== c) c.value = x ? String(x) : ''; };
+      est.textContent = fmt(o.est); pon(ini, numv(o.ini())); pon(aj, v); pon(act, eff);
+      lv.textContent = String(L + o.mana); fa.textContent = fmt(o.coste(L + 1) - eff); menos.disabled = eff <= 0;
+      lv.title = act.title = fmt(eff) + ' ' + u + ': ' + fmt(numv(o.ini())) + ' iniciales' + (o.m > 1 || o.m === true ? ' (' + multTxt(o.m === true ? 1.5 : o.m) + ')' : '') + ' + ' + fmt(o.est) + ' de estaciones' + (v ? ' ' + (v > 0 ? '+ ' : '− ') + fmt(Math.abs(v)) + ' de ajuste' : '') + (o.mana ? ' · nivel ' + L + ' + ' + o.mana + ' de Maña' : '');
+      aj.classList.toggle('mas', v > 0); aj.classList.toggle('menos', v < 0); est.classList.toggle('nada', !o.est);
+      o.luego(eff);
+    }
+    ini.addEventListener('input', () => { o.ponIni(Math.max(0, numv(ini.value))); upd(); });
+    aj.addEventListener('input', () => a(numv(aj.value)));
+    act.addEventListener('input', () => { if (act.value.trim()) a(Math.max(0, numv(act.value)) - sin()); });
+    [ini, aj, act].forEach(c => c.addEventListener('blur', () => setTimeout(upd, 0)));
+    return { menos, lv, mas, cajas: [ini, est, aj, act, fa], upd };
+  }
+  /* the same boxes on their own, each with its label (a spell's Mastery, the Informidad) */
+  function pxFicha(titulo, c) {
+    return h('div', { class: 'px-ficha con-est', role: 'group', 'aria-label': titulo }, [
+      h('div', { class: 'px-cab' }, [h('span', { class: 'fl', text: titulo }), c.menos, c.lv, c.mas]),
+      h('div', { class: 'px-celdas' }, c.cajas.map((el, i) => h('label', null, [h('i', { text: ['Iniciales', 'Estaciones', 'Ajuste', 'Actuales', 'Faltan'][i] }), el])))]);
+  }
+  // the Mastery of a spell today: with its seasons and its adjustment
+  const maeEst = x => deEst.dom[tkey(x.n || '')] || 0;
+  const maeNiv = x => abLvl(Math.max(0, maeIni(x) + maeEst(x) + numv(x.maestriaAj)));
   const seasonXp = n => { const live = filaHab(now.hab, n); return live ? live.xp - live.base : 0; };
+  // the bar over them: a search, and only the ones the character has
+  let habQ = '', habMias = false;
+  const habBusca = h('input', { type: 'search', id: 'hab-q', placeholder: 'Buscar una habilidad…', 'aria-label': 'Buscar una habilidad', autocomplete: 'off', oninput: ev => { habQ = ev.target.value; drawHab(); } });
+  const habSolo = h('label', { class: 'chk' }, [h('input', { type: 'checkbox', id: 'hab-mias', onchange: ev => { habMias = ev.target.checked; drawHab(); } }), h('span', { text: 'Solo las que tengo' })]);
+  const habVe = a => { const q = norm(habQ).split(/\s+/).filter(Boolean), t = norm(a.n), x = rowOf(a.n); return q.every(w => t.includes(w)) && (!habMias || !!(x && (numv(x.base) > 0 || numv(x.aj) > 0 || !a.std)) || seasonXp(a.n) > 0); };
   const verOficios = new Set();   // the sections of trades that are shown whole
   /* the abilities on screen, by category: the standard list always, then the character's own (languages, lores, crafts…) */
   function habList() {
@@ -700,7 +775,7 @@ function viewEditor(id, override, opts) {
     const seen = new Set();
     // the supernatural Abilities: only those a virtue of the sheet grants (or that already have px)
     const sob = sobGranted(d);
-    const conPx = n => { const r = rowOf(n); return !!(r && numv(r.base) > 0) || seasonXp(n) > 0; };
+    const conPx = n => { const r = rowOf(n); return !!(r && (numv(r.base) > 0 || numv(r.aj) > 0)) || seasonXp(n) > 0; };
     // (a trade the sheet has, written any way, goes by the sheet's name)
     const mios = new Set(d.hab.filter(x => x.cat !== 'Reputaciones').map(x => claveOficio(x.n)).filter(Boolean));
     Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => {
@@ -728,6 +803,25 @@ function viewEditor(id, override, opts) {
     const fa = h('output', { class: 'hg-fa', 'aria-label': 'PX que faltan para el siguiente nivel de ' + a.n });
     const px = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', class: 'hg-px', placeholder: '0', 'aria-label': 'PX de ' + a.n, value: r0 && numv(r0.base) ? String(numv(r0.base)) : '' });
     const row = h('div', { class: 'hg-row', 'data-k': k });
+    const pon = v => {
+      let r = rowOf(a.n);
+      if (!r && v) { r = { n: a.n, cat: a.std ? (CAT_OF[k] || guessCat(a.n)) : cat, esp: '', base: 0 }; d.hab.push(r); }
+      if (r) r.base = v;
+      upd();
+    };
+    // the px to write for a total: what the seasons gave counts already, and with Affinity each one is worth more
+    const pxPara = total => { let p = Math.max(0, Math.floor((total - extra - 1) / m) + 1); while (afXp(p, m) + extra < total) p++; return total <= extra ? 0 : p; };
+    const salta = n => {
+      const r = rowOf(a.n), L = nivelHab(a.n, afXp(r ? Math.max(0, numv(r.base)) : 0, m) + extra, d.hab) + n;
+      const v = L <= 0 ? 0 : pxPara(costeHab(a.n, L, d.hab));
+      px.value = v ? String(v) : ''; pon(v); refresh();
+    };
+    const menos = h('button', { type: 'button', class: 'hg-b', 'aria-label': 'Bajar un nivel ' + a.n, title: 'Bajar un nivel', onclick: () => salta(-1) }, '−');
+    const mas = h('button', { type: 'button', class: 'hg-b', 'aria-label': 'Subir un nivel ' + a.n, title: 'Subir un nivel', onclick: () => salta(1) }, '+');
+    // its speciality, in the same row once it has px. One the saved sheet already has is fixed: only the master changes it
+    const g0 = orig && S.pj[id] && (S.pj[id].hab || []).find(x => tkey(x.n) === k), fija = !!(g0 && String(g0.esp || '').trim()) && S.owner !== true;
+    const esp = inp((r0 || {}).esp, v => { let r = rowOf(a.n); if (!r) { r = { n: a.n, cat: CAT_OF[k] || guessCat(a.n), esp: '', base: 0 }; d.hab.push(r); } r.esp = v; },
+      { class: 'hg-esp', placeholder: 'Especialidad', 'aria-label': 'Especialidad de ' + a.n, readonly: fija ? true : null, title: fija ? 'Solo el máster puede cambiarla' : null });
     const upd = () => {
       const r = rowOf(a.n), paid = r ? Math.max(0, numv(r.base)) : 0;
       const eff = afXp(paid, m) + extra, L = nivelHab(a.n, eff, d.hab), next = costeHab(a.n, L + 1, d.hab);
@@ -741,61 +835,50 @@ function viewEditor(id, override, opts) {
       lv.classList.toggle('over', over);
       if (over) lv.title += ' · pasa del límite por edad (' + (cap + (on ? 2 : 0)) + ')';
       row.classList.toggle('zero', !eff && !b);
+      menos.disabled = !paid;
+      esp.hidden = !(paid || extra || String((r || {}).esp || '').trim());
     };
-    px.addEventListener('input', () => {
-      const v = Math.max(0, numv(px.value));
-      let r = rowOf(a.n);
-      if (!r && v) { r = { n: a.n, cat: a.std ? (CAT_OF[k] || guessCat(a.n)) : cat, esp: '', base: 0 }; d.hab.push(r); }
-      if (r) r.base = v;
-      upd();
-    });
-    px.addEventListener('change', drawEsp);
+    px.addEventListener('input', () => pon(Math.max(0, numv(px.value))));
     upd();
+    const fila = () => { let r = rowOf(a.n); if (!r) { r = { n: a.n, cat: a.std ? (CAT_OF[k] || guessCat(a.n)) : cat, esp: '', base: 0 }; d.hab.push(r); } return r; };
+    const cajas = conEst ? pxCajas({ n: a.n, est: extra, m: m, mana: b, ini: () => (rowOf(a.n) || {}).base, ponIni: v => { if (v || rowOf(a.n)) fila().base = v; }, aj: () => (rowOf(a.n) || {}).aj, ponAj: v => { if (v) fila().aj = v; else if (rowOf(a.n)) delete rowOf(a.n).aj; },
+      nivel: x => nivelHab(a.n, x, d.hab), coste: L => costeHab(a.n, L, d.hab), luego: eff => { row.classList.toggle('zero', !eff && !b); esp.hidden = !(eff || String((rowOf(a.n) || {}).esp || '').trim()); } }) : null;
+    if (cajas) cajas.upd();
     const tags = [m > 1 ? h('small', { class: 'vtag', text: multNum(m), title: multTxt(m) + ': los px de ' + a.n + ' cuentan ' + multNum(m) }) : null, b ? h('small', { class: 'vtag', text: '+' + b, title: 'Maña con ' + a.n + ': +' + b + ' al nivel' }) : null];
     const rm = !a.std && !extra ? h('button', { type: 'button', class: 'hg-x', title: 'Quitar', 'aria-label': 'Quitar ' + a.n, onclick: () => { d.hab = d.hab.filter(x => tkey(x.n) !== k); drawHab(); } }, '×') : null;
-    row.appendChild(h('span', { class: 'hg-n' }, [h('span', { class: 'hg-nt', text: a.n, title: usoOficio(a.n) || null })].concat(tags, [rm])));
-    row.appendChild(lv); row.appendChild(fa); row.appendChild(px);
+    row.appendChild(h('span', { class: 'hg-n' }, [h('span', { class: 'hg-nt', title: usoOficio(a.n) || null }, [iconoHab(a.n, a.cat), a.n])].concat(tags, [rm])));
+    if (cajas) row.append(cajas.menos, cajas.lv, cajas.mas, ...cajas.cajas, esp); else row.append(menos, lv, mas, fa, px, esp);
     return row;
   }
   function drawHab(focusKey) {
     const F = vdEffects(d), cap = abilityCap(ageOf(d)), ax = accessOf(d);
     const sup = (d.virtudes || []).some(x => x && String(x.n || '').trim() && norm(catOf(x, 'virtud')) === 'sobrenatural');
     habGrid.innerHTML = '';
-    habList().forEach((list, cat) => {
+    let hay = 0;
+    habList().forEach((todas, cat) => {
+      const list = todas.filter(habVe);
       if (!list.length) return;
+      hay += list.length;
       const g = grpOf(cat);
       const warn = cat === 'Sobrenaturales' ? (!sup ? 'necesita su virtud' : '') : ax && !ax.custos && G_RESTR.includes(g) && !ax.acc.has(g) ? 'necesita virtud' : '';
-      habGrid.appendChild(h('div', { class: 'hg-h' }, [h('span', { class: 'hg-t', text: cat }), h('i', { text: 'Nivel' }), h('i', { text: 'Faltan' }), h('i', { text: 'PX' }),
+      habGrid.appendChild(h('div', { class: 'hg-h' }, [h('span', { class: 'hg-t' }, [iconoCat(cat), cat]), h('i', { text: 'Nivel' }), ...(conEst ? COLS.map(([t, x]) => h('i', { text: t, title: x })) : [h('i', { text: 'Faltan' }), h('i', { text: 'PX' })]),
         warn ? h('small', { class: 'vtag warn hg-warn', text: warn, title: cat === 'Sobrenaturales' ? 'Cada habilidad sobrenatural necesita su virtud.' : 'Para ' + CLASE_TXT[ax.cls] + ', las habilidades ' + G_TXT[g] + ' necesitan una virtud: ' + G_HOW[g] + '.' }) : null]));
       // the trades nobody has are folded away
-      const vacio = a => a.oficio && !seasonXp(a.n), ver = verOficios.has(cat), n = list.filter(vacio).length;
+      const vacio = a => !habQ.trim() && a.oficio && !seasonXp(a.n), ver = verOficios.has(cat), n = list.filter(vacio).length;
       list.filter(a => ver || !vacio(a)).forEach(a => habGrid.appendChild(habCell(a, F, cap, cat)));
       if (n) habGrid.appendChild(h('button', { type: 'button', class: 'btn ghost', 'aria-expanded': ver ? 'true' : 'false', onclick: () => { if (ver) verOficios.delete(cat); else verOficios.add(cat); drawHab(); } }, ver ? 'Ocultar los oficios' : 'Ver los oficios (' + n + ')'));
     });
-    drawEsp();
+    if (!hay) {
+      const q = habQ.trim();
+      habGrid.appendChild(h('p', { class: 'fh', text: q ? 'Ninguna habilidad se llama así.' : 'Todavía no tiene ninguna habilidad.' }));
+      if (q && !habMias) habGrid.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => { addName.value = q; const c = guessCat(q); if (c !== 'Otras') addCat.value = c; addName.focus(); } }, 'Añadir «' + q + '»'));
+    }
     if (focusKey) { const t = habGrid.querySelector('.hg-row[data-k="' + focusKey + '"] .hg-px'); if (t) setTimeout(() => t.focus(), 0); }
     refresh();
   }
-  /* specialties, for the abilities that have px */
-  function drawEsp() {
-    espBox.innerHTML = '';
-    const list = [];
-    habList().forEach(l => l.forEach(a => { const r = rowOf(a.n); if ((r && (numv(r.base) > 0 || String(r.esp || '').trim())) || seasonXp(a.n) > 0) list.push(a); }));
-    if (!list.length) return;
-    espBox.appendChild(h('h4', { text: 'Especialidades' }));
-    espBox.appendChild(h('p', { class: 'fh', text: 'También se ponen desde la ficha, con «+ esp.» junto a cada habilidad. Una vez guardada, una especialidad solo la puede cambiar el máster.' }));
-    // the specialties the saved sheet already has are fixed: only the master changes them
-    const guardada = n => { const s = orig && S.pj[id] && (S.pj[id].hab || []).find(x => tkey(x.n) === tkey(n)); return s ? String(s.esp || '').trim() : ''; };
-    espBox.appendChild(h('div', { class: 'esp-grid' }, list.map(a => {
-      const fija = !!guardada(a.n) && S.owner !== true;
-      const ip = inp((rowOf(a.n) || {}).esp, v => { let r = rowOf(a.n); if (!r) { r = { n: a.n, cat: CAT_OF[tkey(a.n)] || guessCat(a.n), esp: '', base: 0 }; d.hab.push(r); } r.esp = v; },
-        { placeholder: 'Especialidad', 'aria-label': 'Especialidad de ' + a.n, readonly: fija ? true : null, title: fija ? 'Solo el máster puede cambiarla' : null });
-      return h('label', { class: 'esp-row' + (fija ? ' fija' : '') }, [h('span', { text: a.n }), ip]);
-    })));
-  }
   // add an ability of one's own: a language, a homeland, a craft…
-  const addName = h('input', { type: 'text', list: abDl, id: 'hab-new', placeholder: 'Idioma, tierra, oficio…', 'aria-label': 'Nueva habilidad', autocomplete: 'off' });
-  const addCat = sel(ABIL_CATS, 'Idiomas vivos', () => {}, { id: 'hab-new-cat', 'aria-label': 'Categoría de la nueva habilidad' });
+  const addName = h('input', { type: 'text', list: abDl, 'data-dd': 'hab', id: 'hab-new', placeholder: 'Idioma, tierra, oficio…', 'aria-label': 'Nueva habilidad', autocomplete: 'off' });
+  const addCat = sel(ABIL_CATS, 'Idiomas vivos', () => {}, { id: 'hab-new-cat', 'data-dd': 'cat-hab', 'aria-label': 'Categoría de la nueva habilidad' });
   addName.addEventListener('input', () => { const g = guessCat(addName.value); if (g !== 'Otras') addCat.value = g; });
   const doAdd = () => {
     const n = addName.value.trim();
@@ -805,22 +888,24 @@ function viewEditor(id, override, opts) {
     if (ya && !CAT_OF[k]) ya.cat = addCat.value;   // (one it already has: it moves to the section chosen)
     else if (!ya && !CAT_OF[k]) d.hab.push({ n: n, cat: addCat.value, esp: '', base: 0 });
     addName.value = '';
+    habQ = ''; habBusca.value = ''; habMias = false; habSolo.querySelector('input').checked = false;   // (the new one, in sight)
     const r = rowOf(n);
     verOficios.add(r ? r.cat : guessCat(n));
     drawHab(tkey(r ? r.n : n));
   };
   addName.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); doAdd(); } });
   const addRow = h('div', { class: 'hab-add' }, [addName, addCat, h('button', { type: 'button', class: 'btn ghost', id: 'hab-add', onclick: doAdd }, 'Añadir habilidad')]);
-  f.appendChild(sec('Habilidades', [h('p', { class: 'fh', text: 'Escribe los PX de cada habilidad: el nivel y lo que falta para el siguiente salen solos (nivel L = 5·L·(L+1)/2 px: 1 = 5, 2 = 15, 3 = 30, 4 = 50, 5 = 75). Con Afinidad los PX cuentan ×1,5 y la Maña suma +2 al nivel.' + (entries.length ? ' Con estaciones registradas, el nivel incluye lo ganado en ellas.' : '') }),
-    habGrid, addRow, espBox], 'hab'));
+  f.appendChild(sec('Habilidades', [regla('Escribe los PX de cada habilidad: el nivel y lo que falta para el siguiente salen solos (nivel L = 5·L·(L+1)/2 px: 1 = 5, 2 = 15, 3 = 30, 4 = 50, 5 = 75). Con Afinidad los PX cuentan ×1,5 y la Maña suma +2 al nivel.' + (entries.length ? ' «Actuales» suma los iniciales, los de las estaciones y el ajuste; − y + cambian el ajuste.' : '')),
+    h('div', { class: 'hab-bar' }, [habBusca, habSolo]), habGrid, addRow,
+    h('p', { class: 'fh', text: 'La especialidad sale bajo cada habilidad con px. Una vez guardada, solo la puede cambiar el máster.' })], 'hab'));
   // arts
   const showArts = () => isMagic(CLASE[d.tipo]) || ARTS.some(a => numv(d.artes[a]) > 0 || now.arts[a] > 0);
-  const artBox = h('div', { class: 'arts-in' });
+  const artBox = h('div', { class: 'arts-in' + (conEst ? ' con-est' : '') });
   function drawArts() {
     const F = vdEffects(d);
     artBox.innerHTML = '';
     [['Técnicas', ARTS_T], ['Formas', ARTS_F]].forEach(([t, list]) => {
-      const g = h('div', { class: 'ag' }, [h('h4', { text: t }), h('div', { class: 'arow head', 'aria-hidden': 'true' }, [h('span'), h('span', { text: 'Nivel' }), h('span', { text: 'PX ini.' }), h('span', { text: 'Actual' })])]);
+      const g = h('div', { class: 'ag' }, [h('h4', { text: t }), h('div', { class: 'arow head', 'aria-hidden': 'true' }, [h('span')].concat((conEst ? [['Nivel']].concat(COLS) : [['Nivel'], ['PX ini.'], ['Actual']]).map(([t, x]) => h('span', { text: t, title: x || null }))))]);
       list.forEach(a => {
         const on = F.af.art.has(a), b = F.mana.art[a] || 0;
         const act = h('span', { class: 'act-lv' + (b ? ' boost' : '') });
@@ -831,16 +916,22 @@ function viewEditor(id, override, opts) {
         px.addEventListener('input', () => { d.artes[a] = Math.max(0, numv(px.value)); lv.value = String(artLvl(afXp(d.artes[a], on))); updAct(); });
         updAct();
         const tg = [on ? h('small', { class: 'vtag', text: '×1,5', title: 'Afinidad: los px cuentan ×1,5' }) : null, b ? h('small', { class: 'vtag', text: '+' + b, title: 'Maña con ' + a }) : null];
+        if (conEst) {
+          const c = pxCajas({ n: a, est: artExtra[a], m: on, mana: b, ini: () => d.artes[a], ponIni: v => { d.artes[a] = v; }, aj: () => (d.artesAj || {})[a], nivel: artLvl, coste: artCost, luego: () => {},
+            ponAj: v => { const A = Object.assign({}, d.artesAj); if (v) A[a] = v; else delete A[a]; if (Object.keys(A).length) d.artesAj = A; else delete d.artesAj; } });
+          c.upd();
+          g.appendChild(h('div', { class: 'arow', style: '--a:' + artVar(a) }, [h('span', { class: 'an' }, [a].concat(tg)), c.menos, c.lv, c.mas, ...c.cajas]));
+          return;
+        }
         g.appendChild(h('div', { class: 'arow', style: '--a:' + artVar(a) }, [h('span', { class: 'an' }, [a].concat(tg)), lv, px, act]));
       });
       artBox.appendChild(g);
     });
   }
-  artSec = sec('Artes', [h('p', { class: 'fh', text: 'Nivel y PX iniciales: el nivel L de un Arte cuesta L·(L+1)/2 px (5 = 15, 10 = 55, 15 = 120). Con Afinidad los PX cuentan ×1,5 y la Maña suma +3 en «Actual».' }), artBox], 'art');
+  artSec = sec('Artes', [regla('Nivel y PX iniciales: el nivel L de un Arte cuesta L·(L+1)/2 px (5 = 15, 10 = 55, 15 = 120). Con Afinidad los PX cuentan ×1,5 y la Maña suma +3 en «Actual».'), artBox], 'art');
   artSec.hidden = !showArts();
   f.appendChild(artSec);
   // spells
-  const spBox = h('div', { class: 'rowlist' });
   const dlAlc = datalist('dl-alc', ['Personal', 'Toque', 'Ojo', 'Voz', 'Vista', 'Conexión Arcana'].concat(conAvances([], 'alc').map(y => y[0])));
   const dlDur = datalist('dl-dur', ['Momentáneo', 'Concentración', 'Diámetro', 'Sol', 'Anillo', 'Luna', 'Año'].concat(conAvances([], 'dur').map(y => y[0])));
   const dlObj = datalist('dl-obj', ['Individuo', 'Círculo', 'Parte', 'Grupo', 'Habitación', 'Estructura', 'Límite'].concat(conAvances([], 'obj').map(y => y[0])));
@@ -862,75 +953,107 @@ function viewEditor(id, override, opts) {
     if (e.rit && !isRitual(x)) x.ritual = true;
     return true;
   }
+/* each spell in a line; pressed, it opens its fields, made only then. The bar over them searches, sorts and filters (saga/filtros.js) */
+  const spAbre = new WeakSet();
+  const spLista = lista([{ k: 'Nombre', t: 'texto' }, { k: 'Técnica', t: 'lista' }, { k: 'Forma', t: 'lista' }, { k: 'Nivel', t: 'num' }, { k: 'Maestría', t: 'num' }]);
+  function spCampos(x, cuerpo) {
+    const nameIn = inp(x.n, v => { x.n = v; if (x.cat && x.cat !== '-') delete x.cat; }, { 'aria-label': 'Hechizo', placeholder: dlHech ? 'Nombre (o elige del catálogo)' : 'Nombre del hechizo', list: dlHech, 'data-dd': 'hechizo' });
+    nameIn.addEventListener('change', () => { if (fromCat(x, nameIn.value)) drawSp(); });
+    // how its level is made (info.js, spellDiseno): Base + the magnitudes of Range, Duration, Target and complexity.
+    // The catalogue gives the base and the complexity; for a spell of one's own (or to correct them) they are written here
+    const dzOut = h('span', { class: 'sp-dz-t', 'aria-live': 'polite' });
+    const drawDz = () => {
+      const dz = spellDiseno(x), nv = String(x.nivel == null ? '' : x.nivel).trim();
+      dzOut.textContent = '';
+      if (dz.base == null) { dzOut.textContent = String(x.n || '').trim() ? 'Escribe la base de su guía para ver de dónde sale el nivel.' : ''; return; }
+      const falta = [[dz.a, 'alcance'], [dz.d, 'duración'], [dz.o, 'objetivo']].filter(([v]) => v == null).map(([, t]) => t);
+      if (falta.length) { dzOut.textContent = 'Base ' + dz.base + '; no sé las magnitudes de su ' + falta.join(', ') + '.'; return; }
+      const pz = [[x.alc, dz.a], [x.dur, dz.d], [x.obj, dz.o]].map(([t, v]) => (t || '—') + ' +' + v).concat(dz.comp ? ['complejidad ' + sgn(dz.comp) + (dz.compTxt ? ' (' + dz.compTxt + ')' : '')] : []);
+      dzOut.append('Base ' + dz.base + ' + ' + dz.mags + (dz.mags === 1 ? ' magnitud' : ' magnitudes') + ' (' + pz.join(', ') + ') = nivel ' + dz.nivel + (nv && Number(nv) !== dz.nivel ? '; en la ficha pone ' + nv + '. ' : '.'));
+      if (Number(nv) !== dz.nivel) dzOut.append(h('button', { type: 'button', class: 'lnk', onclick: () => { x.nivel = dz.nivel; drawSp(); } }, 'Poner nivel ' + dz.nivel));
+    };
+    const cat0 = spellDiseno(Object.assign({}, x, { base: '', comp: '' }));
+    const bIn = inp(x.base == null ? '' : x.base, v => { x.base = v; drawDz(); }, { type: 'number', min: '1', inputmode: 'numeric', class: 'sp-dz-n', style: 'width:5.5em;flex:none', 'aria-label': 'Base de ' + (x.n || 'el hechizo'), placeholder: cat0.base != null ? String(cat0.base) : '' });
+    const cIn = inp(x.comp == null ? '' : x.comp, v => { x.comp = v; drawDz(); }, { type: 'number', inputmode: 'numeric', class: 'sp-dz-n', style: 'width:5.5em;flex:none', 'aria-label': 'Magnitudes de complejidad de ' + (x.n || 'el hechizo'), placeholder: cat0.base != null ? String(cat0.comp) : '0' });
+    cuerpo.appendChild(h('div', { class: 'lrow sp' + (conEst ? ' sin-mae' : '') }, [
+      cell('Hechizo', nameIn),
+      cell('Técnica', sel([['', '—']].concat(ARTS_T), x.tec, v => { x.tec = v; }, { 'aria-label': 'Técnica' })),
+      cell('Forma', sel([['', '—']].concat(ARTS_F), x.forma, v => { x.forma = v; }, { 'aria-label': 'Forma' })),
+      cell('Nivel', inp(x.nivel, v => { x.nivel = v; drawDz(); }, { type: 'number', inputmode: 'numeric', 'aria-label': 'Nivel' })),
+      conEst ? null : cell('Maestría', inp(x.maestria || '', v => { x.maestria = v; }, { type: 'number', min: '0', max: '10', inputmode: 'numeric', 'aria-label': 'Maestría', placeholder: '0' })),
+      cell('Alcance', inp(x.alc, v => { x.alc = v; drawDz(); }, { 'aria-label': 'Alcance', list: dlAlc, 'data-dd': 'alcance' })),
+      cell('Duración', inp(x.dur, v => { x.dur = v; drawDz(); }, { 'aria-label': 'Duración', list: dlDur, 'data-dd': 'duracion' })),
+      cell('Objetivo', inp(x.obj, v => { x.obj = v; drawDz(); }, { 'aria-label': 'Objetivo', list: dlObj, 'data-dd': 'objetivo' })),
+      cell('Notas', inp(x.nota, v => { x.nota = v; }, { 'aria-label': 'Notas' }))].filter(Boolean)));
+    // with seasons, its Mastery goes by px, like an Ability
+    const mae = conEst ? pxCajas({ n: 'Maestría', get est() { return maeEst(x); }, m: 1, mana: 0, nivel: abLvl, coste: abCost, luego: () => { espCnt.textContent = cuentaEsp(); },
+      ini: () => maeIni(x), ponIni: v => { const L = abLvl(v), q = v - abCost(L); if (L) x.maestria = L; else delete x.maestria; if (q) x.maestriaMas = q; else delete x.maestriaMas; },
+      aj: () => x.maestriaAj, ponAj: v => { if (v) x.maestriaAj = v; else delete x.maestriaAj; } }) : null;
+    if (mae) { cuerpo.appendChild(pxFicha('Maestría', mae)); nameIn.addEventListener('input', mae.upd); }
+    cuerpo.appendChild(h('div', { class: 'sp-dz' }, [h('label', null, [h('span', { text: 'Base' }), bIn]), h('label', null, [h('span', { text: 'Complejidad' }), cIn]), dzOut]));
+    drawDz();
+    // the special abilities of a mastered spell: one for each level of the Ability (Magia Hermética)
+    const espN = k => (Array.isArray(x.domEsp) ? x.domEsp : []).filter(y => y === k).length;
+    const espSet = (k, veces) => { x.domEsp = (Array.isArray(x.domEsp) ? x.domEsp : []).filter(y => y !== k).concat(Array.from({ length: veces }, () => k)); espCnt.textContent = cuentaEsp(); };
+    const cuentaEsp = () => { const n = (Array.isArray(x.domEsp) ? x.domEsp.length : 0), m = maeNiv(x); return n + ' de ' + m + (n > m ? ' (más de las que da la Maestría)' : ''); };
+    const espCnt = h('small', { class: 'fh', text: cuentaEsp() });
+    if (mae) mae.upd();
+    const espBox = h('div', { class: 'actions' }, ESPECIALES.map(e => {
+      const mk = (n, rot) => { const c1 = h('input', { type: 'checkbox', checked: espN(e.k) >= n ? true : null, 'aria-label': rot }); c1.addEventListener('change', () => espSet(e.k, c1.checked ? n : n - 1)); return h('label', { class: 'chk', title: e.t }, [c1, h('span', { text: rot })]); };
+      return e.dos ? h('span', null, [mk(1, e.n), mk(2, e.n + ' (2.ª vez)')]) : mk(1, e.n);
+    }));
+    cuerpo.appendChild(h('details', { class: 'sp-desc', open: Array.isArray(x.domEsp) && x.domEsp.length ? true : null }, [h('summary', { text: 'Habilidades especiales del hechizo dominado' }), h('p', { class: 'fh', text: 'Una por cada nivel de la Maestría: ' }), espBox, espCnt]));
+    // requirements of the spell (Hermetic Spells): the lowest Art of each kind counts
+    const reqLista = () => (Array.isArray(x.req) ? x.req : []);
+    const reqBox = h('div', { class: 'actions' });
+    const drawReq = () => {
+      reqBox.replaceChildren(...reqLista().map(a => h('button', { type: 'button', class: 'chip', title: 'Quitar el requisito de ' + a, onclick: () => { x.req = reqLista().filter(y => y !== a); drawReq(); } }, a + ' ×')),
+        sel([['', 'Añadir un requisito…']].concat(ARTS_T.concat(ARTS_F).filter(a => !reqLista().includes(a) && a !== x.tec && a !== x.forma)), '', v => { if (v) { x.req = reqLista().concat([v]); drawReq(); } }, { 'data-dd': 'requisito', 'aria-label': 'Añadir un requisito a ' + (x.n || 'el hechizo') }));
+    };
+    drawReq();
+    cuerpo.appendChild(h('details', { class: 'sp-desc', open: reqLista().length ? true : null }, [h('summary', { text: 'Requisitos' + (reqLista().length ? ' (' + reqLista().join(', ') + ')' : '') }), h('p', { class: 'fh', text: 'La mayoría de los hechizos utilizan una combinación de dos Artes: una Forma y una Técnica. Sin embargo, algunos hechizos utilizan más de dos. Debes utilizar el Arte que tenga menor puntuación respecto al requisito, teniendo en cuenta que si el requisito es una Forma solo se comparan las Formas, y si es una Técnica solo se comparan las Técnicas. Los requisitos que aparecen en las estadísticas del hechizo se aplicarán cuando aprendas, inventes o lances el hechizo, pero no se aplicará para determinar la Resistencia Mágica del defensor.' }), reqBox]));
+    const catE = spellCat(x);
+    const ta = h('textarea', { rows: '3', 'aria-label': 'Descripción de ' + (x.n || 'el hechizo'), placeholder: catE ? 'Se muestra la del manual; escribe aquí solo si en vuestra saga funciona distinto.' : 'Qué hace el hechizo: hace falta si es inventado o de un libro que no está en el catálogo.' });
+    ta.value = x.desc || '';
+    ta.addEventListener('input', () => { x.desc = ta.value; });
+    cuerpo.appendChild(h('details', { class: 'sp-desc', open: String(x.desc || '').trim() ? true : null }, [
+      h('summary', { text: String(x.desc || '').trim() ? 'Descripción propia' : catE ? 'Descripción: la del manual, «' + catE.n + '»' : 'Añadir una descripción' }), ta]));
+    // a ritual a player picked: waiting for the master, who approves it here (or removes it with ×)
+    if (x.pendiente) cuerpo.appendChild(h('p', { class: 'sp-pend' }, [h('span', { text: 'Ritual pendiente de aprobar por el máster.' }),
+      S.owner === true ? h('button', { type: 'button', class: 'lnk', onclick: () => { delete x.pendiente; drawSp(); } }, 'Aprobarlo') : null]));
+    return nameIn;
+  }
+  function spCard(x, foco) {
+    if (foco) spAbre.add(x);
+    const cab = h('button', { type: 'button', class: 'pl-cab' }), cuerpo = h('div', { class: 'pl-cuerpo' });
+    const card = h('div', { class: 'pl sp-card' }, [h('div', { class: 'pl-top' }, [cab,
+      h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (x.n || 'hechizo'), onclick: () => { d.hechizos.splice(d.hechizos.indexOf(x), 1); drawSp(); } }, '×')]), cuerpo]);
+    const pintaCab = () => {
+      const arte = a => (a ? h('span', { class: 'pl-arte', style: '--a:' + artVar(a), text: a }) : null), m = maeNiv(x);
+      const mal = !String(x.n || '').trim() ? 'Sin nombre' : !x.tec || !x.forma ? 'Falta la Técnica o la Forma' : '';
+      cab.replaceChildren(h('span', { class: 'pl-n' }, [h('b', { text: String(x.n || '').trim() || 'Hechizo nuevo' }), m > 0 ? h('small', { class: 'vtag', text: 'Maestría ' + m }) : null,
+        x.pendiente ? h('small', { class: 'vtag warn', text: 'Ritual pendiente' }) : null, mal ? h('small', { class: 'vtag warn', text: mal }) : null,
+        h('span', { class: 'pl-d' }, [arte(x.tec), arte(x.forma), h('span', { text: [x.alc, x.dur, x.obj].filter(Boolean).join(' · ') })])]),
+        h('span', { class: 'pl-v', text: String(x.nivel == null ? '' : x.nivel).trim() ? 'Nivel ' + x.nivel : '—' }));
+    };
+    const pinta = () => {
+      const si = spAbre.has(x);
+      card.classList.toggle('abierta', si); cab.setAttribute('aria-expanded', String(si)); cuerpo.hidden = !si;
+      if (si && !cuerpo.firstChild) { const n = spCampos(x, cuerpo); if (foco) setTimeout(() => n.focus(), 0); }
+    };
+    cab.addEventListener('click', () => { if (spAbre.has(x)) spAbre.delete(x); else spAbre.add(x); pinta(); });
+    ['input', 'change', 'click'].forEach(ev => cuerpo.addEventListener(ev, pintaCab));
+    pintaCab(); pinta();
+    return card;
+  }
   function drawSp(focusLast) {
-    spBox.innerHTML = '';
-    if (d.hechizos.length) spBox.appendChild(h('div', { class: 'lrow sp head', 'aria-hidden': 'true' }, ['Hechizo', 'Técnica', 'Forma', 'Nivel', 'Maestría', 'Alcance', 'Duración', 'Objetivo', 'Notas', ''].map(t => h('span', { text: t }))));
-    d.hechizos.forEach((x, i) => {
-      const nameIn = inp(x.n, v => { x.n = v; if (x.cat && x.cat !== '-') delete x.cat; }, { 'aria-label': 'Hechizo', placeholder: dlHech ? 'Nombre (o elige del catálogo)' : 'Nombre del hechizo', list: dlHech });
-      nameIn.addEventListener('change', () => { if (fromCat(x, nameIn.value)) drawSp(); });
-      // how its level is made (info.js, spellDiseno): Base + the magnitudes of Range, Duration, Target and complexity.
-      // The catalogue gives the base and the complexity; for a spell of one's own (or to correct them) they are written here
-      const dzOut = h('span', { class: 'sp-dz-t', 'aria-live': 'polite' });
-      const drawDz = () => {
-        const dz = spellDiseno(x), nv = String(x.nivel == null ? '' : x.nivel).trim();
-        dzOut.textContent = '';
-        if (dz.base == null) { dzOut.textContent = String(x.n || '').trim() ? 'Escribe la base de su guía para ver de dónde sale el nivel.' : ''; return; }
-        const falta = [[dz.a, 'alcance'], [dz.d, 'duración'], [dz.o, 'objetivo']].filter(([v]) => v == null).map(([, t]) => t);
-        if (falta.length) { dzOut.textContent = 'Base ' + dz.base + '; no sé las magnitudes de su ' + falta.join(', ') + '.'; return; }
-        const pz = [[x.alc, dz.a], [x.dur, dz.d], [x.obj, dz.o]].map(([t, v]) => (t || '—') + ' +' + v).concat(dz.comp ? ['complejidad ' + sgn(dz.comp) + (dz.compTxt ? ' (' + dz.compTxt + ')' : '')] : []);
-        dzOut.append('Base ' + dz.base + ' + ' + dz.mags + (dz.mags === 1 ? ' magnitud' : ' magnitudes') + ' (' + pz.join(', ') + ') = nivel ' + dz.nivel + (nv && Number(nv) !== dz.nivel ? '; en la ficha pone ' + nv + '. ' : '.'));
-        if (Number(nv) !== dz.nivel) dzOut.append(h('button', { type: 'button', class: 'lnk', onclick: () => { x.nivel = dz.nivel; drawSp(); } }, 'Poner nivel ' + dz.nivel));
-      };
-      const cat0 = spellDiseno(Object.assign({}, x, { base: '', comp: '' }));
-      const bIn = inp(x.base == null ? '' : x.base, v => { x.base = v; drawDz(); }, { type: 'number', min: '1', inputmode: 'numeric', class: 'sp-dz-n', style: 'width:5.5em;flex:none', 'aria-label': 'Base de ' + (x.n || 'el hechizo'), placeholder: cat0.base != null ? String(cat0.base) : '' });
-      const cIn = inp(x.comp == null ? '' : x.comp, v => { x.comp = v; drawDz(); }, { type: 'number', inputmode: 'numeric', class: 'sp-dz-n', style: 'width:5.5em;flex:none', 'aria-label': 'Magnitudes de complejidad de ' + (x.n || 'el hechizo'), placeholder: cat0.base != null ? String(cat0.comp) : '0' });
-      spBox.appendChild(h('div', { class: 'lrow sp' }, [
-        cell('Hechizo', nameIn),
-        cell('Técnica', sel([['', '—']].concat(ARTS_T), x.tec, v => { x.tec = v; }, { 'aria-label': 'Técnica' })),
-        cell('Forma', sel([['', '—']].concat(ARTS_F), x.forma, v => { x.forma = v; }, { 'aria-label': 'Forma' })),
-        cell('Nivel', inp(x.nivel, v => { x.nivel = v; drawDz(); }, { type: 'number', inputmode: 'numeric', 'aria-label': 'Nivel' })),
-        cell('Maestría', inp(x.maestria || '', v => { x.maestria = v; }, { type: 'number', min: '0', max: '10', inputmode: 'numeric', 'aria-label': 'Maestría', placeholder: '0' })),
-        cell('Alcance', inp(x.alc, v => { x.alc = v; drawDz(); }, { 'aria-label': 'Alcance', list: dlAlc })),
-        cell('Duración', inp(x.dur, v => { x.dur = v; drawDz(); }, { 'aria-label': 'Duración', list: dlDur })),
-        cell('Objetivo', inp(x.obj, v => { x.obj = v; drawDz(); }, { 'aria-label': 'Objetivo', list: dlObj })),
-        cell('Notas', inp(x.nota, v => { x.nota = v; }, { 'aria-label': 'Notas' })),
-        h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (x.n || 'hechizo'), onclick: () => { d.hechizos.splice(i, 1); drawSp(); } }, '×')]));
-      spBox.appendChild(h('div', { class: 'sp-dz' }, [h('label', null, [h('span', { text: 'Base' }), bIn]), h('label', null, [h('span', { text: 'Complejidad' }), cIn]), dzOut]));
-      drawDz();
-      // the special abilities of a mastered spell: one for each level of the Ability (Magia Hermética)
-      const espN = k => (Array.isArray(x.domEsp) ? x.domEsp : []).filter(y => y === k).length;
-      const espSet = (k, veces) => { x.domEsp = (Array.isArray(x.domEsp) ? x.domEsp : []).filter(y => y !== k).concat(Array.from({ length: veces }, () => k)); espCnt.textContent = cuentaEsp(); };
-      const cuentaEsp = () => { const n = (Array.isArray(x.domEsp) ? x.domEsp.length : 0), m = Math.max(0, Math.round(numv(x.maestria))); return n + ' de ' + m + (n > m ? ' (más de las que da la Maestría)' : ''); };
-      const espCnt = h('small', { class: 'fh', text: cuentaEsp() });
-      const espBox = h('div', { class: 'actions' }, ESPECIALES.map(e => {
-        const mk = (n, rot) => { const c1 = h('input', { type: 'checkbox', checked: espN(e.k) >= n ? true : null, 'aria-label': rot }); c1.addEventListener('change', () => espSet(e.k, c1.checked ? n : n - 1)); return h('label', { class: 'chk', title: e.t }, [c1, h('span', { text: rot })]); };
-        return e.dos ? h('span', null, [mk(1, e.n), mk(2, e.n + ' (2.ª vez)')]) : mk(1, e.n);
-      }));
-      spBox.appendChild(h('details', { class: 'sp-desc', open: Array.isArray(x.domEsp) && x.domEsp.length ? true : null }, [h('summary', { text: 'Habilidades especiales del hechizo dominado' }), h('p', { class: 'fh', text: 'Una por cada nivel de la Maestría: ' }), espBox, espCnt]));
-      // requirements of the spell (Hermetic Spells): the lowest Art of each kind counts
-      const reqLista = () => (Array.isArray(x.req) ? x.req : []);
-      const reqBox = h('div', { class: 'actions' });
-      const drawReq = () => {
-        reqBox.replaceChildren(...reqLista().map(a => h('button', { type: 'button', class: 'chip', title: 'Quitar el requisito de ' + a, onclick: () => { x.req = reqLista().filter(y => y !== a); drawReq(); } }, a + ' ×')),
-          sel([['', 'Añadir un requisito…']].concat(ARTS_T.concat(ARTS_F).filter(a => !reqLista().includes(a) && a !== x.tec && a !== x.forma)), '', v => { if (v) { x.req = reqLista().concat([v]); drawReq(); } }, { 'aria-label': 'Añadir un requisito a ' + (x.n || 'el hechizo') }));
-      };
-      drawReq();
-      spBox.appendChild(h('details', { class: 'sp-desc', open: reqLista().length ? true : null }, [h('summary', { text: 'Requisitos' + (reqLista().length ? ' (' + reqLista().join(', ') + ')' : '') }), h('p', { class: 'fh', text: 'La mayoría de los hechizos utilizan una combinación de dos Artes: una Forma y una Técnica. Sin embargo, algunos hechizos utilizan más de dos. Debes utilizar el Arte que tenga menor puntuación respecto al requisito, teniendo en cuenta que si el requisito es una Forma solo se comparan las Formas, y si es una Técnica solo se comparan las Técnicas. Los requisitos que aparecen en las estadísticas del hechizo se aplicarán cuando aprendas, inventes o lances el hechizo, pero no se aplicará para determinar la Resistencia Mágica del defensor.' }), reqBox]));
-      const catE = spellCat(x);
-      const ta = h('textarea', { rows: '3', 'aria-label': 'Descripción de ' + (x.n || 'el hechizo'), placeholder: catE ? 'Se muestra la del manual; escribe aquí solo si en vuestra saga funciona distinto.' : 'Qué hace el hechizo: hace falta si es inventado o de un libro que no está en el catálogo.' });
-      ta.value = x.desc || '';
-      ta.addEventListener('input', () => { x.desc = ta.value; });
-      spBox.appendChild(h('details', { class: 'sp-desc', open: String(x.desc || '').trim() ? true : null }, [
-        h('summary', { text: String(x.desc || '').trim() ? 'Descripción propia' : catE ? 'Descripción: la del manual, «' + catE.n + '»' : 'Añadir una descripción' }), ta]));
-      // a ritual a player picked: waiting for the master, who approves it here (or removes it with ×)
-      if (x.pendiente) spBox.appendChild(h('p', { class: 'sp-pend' }, [h('span', { text: 'Ritual pendiente de aprobar por el máster.' }),
-        S.owner === true ? h('button', { type: 'button', class: 'lnk', onclick: () => { delete x.pendiente; drawSp(); } }, 'Aprobarlo') : null]));
-      if (focusLast && i === d.hechizos.length - 1) setTimeout(() => nameIn.focus(), 0);
-    });
-    spBox.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'lnk', onclick: () => (hechCat().list.length ? openSpells() : aMano()) }, '+ Añadir hechizo'),
-      h('button', { type: 'button', class: 'lnk', onclick: () => openGenerador({ master: S.owner === true, pj: d, textoAnadir: 'Añadir a la ficha', alAnadir: x => { d.hechizos.push(x); drawSp(); return true; } }) }, '+ Diseñar un hechizo nuevo')]));
+    if (focusLast) spLista.limpia();   // (the new one, in sight)
+    spLista.pon(d.hechizos.map((x, i) => ({ el: spCard(x, focusLast && i === d.hechizos.length - 1),
+      v: { get Nombre() { return x.n; }, get Técnica() { return x.tec; }, get Forma() { return x.forma; }, get Nivel() { return x.nivel; }, get Maestría() { return maeNiv(x) || ''; } } })), 'Todavía no tiene hechizos.');
     refresh();
   }
+  const spBots = h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => (hechCat().list.length ? openSpells() : aMano()) }, 'Elegir hechizos'),
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerador({ master: S.owner === true, pj: d, textoAnadir: 'Añadir a la ficha', alAnadir: x => { d.hechizos.push(x); drawSp(); return true; } }) }, '+ Diseñar un hechizo nuevo')]);
   const aMano = () => { d.hechizos.push({ n: '', tec: '', forma: '', nivel: '', alc: '', dur: '', obj: '', nota: '' }); drawSp(true); };
   /* the window with the whole catalogue: what is ticked there goes onto the sheet at once */
   const isCatOf = (x, e) => x.cat === e.id || (!x.cat && spellCat(x) === e);
@@ -954,16 +1077,18 @@ function viewEditor(id, override, opts) {
       }
     });
   }
-  f.appendChild(sec('Hechizos', [showRules ? h('p', { class: 'fh', text: 'Magos: 120 niveles al acabar el aprendizaje, y ninguno por encima de Técnica + Forma + Inteligencia + Teoría Mágica + 3. La maestría se paga como una habilidad (1 = 5 px, 2 = 15, 3 = 30); Hechizos dominados da 50 px para ella.' }) : null, spBox], 'hz'));
+  f.appendChild(sec('Hechizos', [showRules ? regla('Magos: 120 niveles al acabar el aprendizaje, y ninguno por encima de Técnica + Forma + Inteligencia + Teoría Mágica + 3. La maestría se paga como una habilidad (1 = 5 px, 2 = 15, 3 = 30); Hechizos dominados da 50 px para ella.') : null, spBots, spLista.el], 'hz'));
   // the rest
+  const infCajas = conEst ? pxCajas({ n: 'Informidad', u: 'puntos', est: deEst.inf, m: 1, mana: 0, nivel: abLvl, coste: abCost, luego: () => {},
+    ini: () => d.informidad, ponIni: v => { d.informidad = v; }, aj: () => d.informidadAj, ponAj: v => { if (v) d.informidadAj = v; else delete d.informidadAj; } }) : null;
+  if (infCajas) infCajas.upd();
   f.appendChild(sec('Otros', [h('div', { class: 'fgrid' }, [
-    field('Informidad (puntos iniciales)', inp(d.informidad || 0, v => { d.informidad = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' })),
+    infCajas ? h('div', { class: 'w3' }, pxFicha('Informidad (puntos)', infCajas)) : field('Informidad (puntos iniciales)', inp(d.informidad || 0, v => { d.informidad = numv(v); }, { type: 'number', id: 'pj-inf', min: '0', inputmode: 'numeric' })),
     field('Puntuación de Confianza', inp(d.confianza != null ? d.confianza : 1, v => { d.confianza = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Normalmente 1. Los grogs no tienen Confianza.'),
     field('Puntos de Confianza', inp(d.confPts != null ? d.confPts : 3, v => { d.confPts = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Se empieza con 3; se gastan para +3 a una tirada.'),
     /^(Magus|Maga)$/.test(d.tipo || '') || String(d.cicatrices || '').trim() ? field(/^(Magus|Maga)$/.test(d.tipo || '') ? 'Cicatrices del Crepúsculo' : 'Cicatrices', h('textarea', { rows: 3, oninput: ev => { d.cicatrices = ev.target.value; } }, d.cicatrices || ''), 'Efectos permanentes de un Crepúsculo del mago (como una Virtud o Defecto menor), si los hay.') : null,
-    field('Notas: historia, familia, equipo…', h('textarea', { rows: 6, oninput: ev => { d.notas = ev.target.value; } }, d.notas || ''), null, 'w3')])]));
-  // save bar with the live budget
-  const chips = scrollHint(h('div', { class: 'cc-chips', 'aria-live': 'polite' }));
+    field('Notas: historia, familia, equipo…', h('textarea', { rows: 6, oninput: ev => { d.notas = ev.target.value; } }, d.notas || ''), null, 'w3')])], 'otros'));
+  const puntos = showRules ? scrollHint(h('div', { class: 'pj-puntos', 'aria-live': 'polite' })) : null;
   const save = h('button', { type: 'button', class: 'btn', id: 'pj-save' }, orig ? 'Guardar cambios' : 'Crear personaje');
   // a sheet that exists saves itself as it goes (autoGuardado, below): «Cerrar» goes back to it, with what is pending saved first
   let auto = null;
@@ -971,15 +1096,73 @@ function viewEditor(id, override, opts) {
     if (cancelaEmbed()) { ev.preventDefault(); return; }
     if (!auto) return;
     const m = auto.alCerrar();
-    if (m) { ev.preventDefault(); toast(m); const n = document.getElementById('pj-nombre'); if (n) n.focus(); }
+    if (m) { ev.preventDefault(); const e = faltaDato(); if (e) { tabs.ir('datos'); falta(e[0], e[1]); } else toast(m); }
   };
-  const bar = h('div', { class: 'form-bar' }, [showRules ? chips : null, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: orig ? 'Cerrar' : 'Cancelar', onclick: salir })]);
-  if (orig) bar.appendChild(confirmButton('Borrar personaje', entries.length ? 'Pulsa otra vez: se borra con sus ' + entries.length + ' estaciones' : 'Pulsa otra vez para borrar', async () => {
+  /* what the sheet cannot be saved without: [the field, the reason, its name], or null */
+  const faltaDato = () => (!String(d.nombre || '').trim() ? [f.querySelector('#pj-nombre'), 'El personaje necesita un nombre.', 'el nombre'] : !d.genero ? [f.querySelector('#pj-genero'), 'Elige si es hombre o mujer.', 'el género']
+    : !(parseInt(d.nacimiento, 10) > 0) ? [f.querySelector('#pj-nac'), 'Escribe su año de nacimiento: de él sale la edad.', 'el año de nacimiento'] : null);
+  const motivo = h('button', { type: 'button', class: 'lnk form-motivo', hidden: true, onclick: () => { const e = faltaDato(); if (e) { tabs.ir('datos'); falta(e[0], e[1]); } } });
+  let creando = false;
+  const pintaCrear = () => { if (orig) return; const e = faltaDato(); save.disabled = !!e || creando; motivo.hidden = !e; motivo.textContent = e ? 'Para crearlo falta ' + e[2] : ''; };
+  // the parts, as tabs (steps for a new one), each with its warnings on top
+  const PARTES = [['datos', 'Datos', ['datos', 'ret']], ['cr', 'Creación', ['cr']], ['car', 'Características', ['car', 'per']], ['vd', 'Virtudes y defectos', ['vd']], ['hab', 'Habilidades', ['hab']], ['art', 'Artes', ['art']], ['hz', 'Hechizos', ['hz']], ['otros', 'Otros', ['otros']]].filter(p => p[0] !== 'cr' || showRules);
+  const cajaAv = {};
+  const oculta = { art: () => artSec.hidden, hz: () => !isMagic(CLASE[d.tipo]) && !d.hechizos.length && !tieneDon(d) && !!CLASE[d.tipo] };
+  const tabs = montaPestanas({ form: f, pasos: !orig, cabecera: puntos, valida: k => (k === 'datos' ? faltaDato() : null), partes: PARTES.map(([k, t, L]) => {
+    cajaAv[k] = h('div', { class: 'cov-avisos' });
+    const els = L.map(x => f.querySelector('#fs-' + x)); els[0].querySelector('h3').after(cajaAv[k]);
+    return { k: k, t: t, els: els, oculta: oculta[k] };
+  }) });
+  // the compendium, showing only one type (with the name it gives it)
+  const abreVd = (clase, tipo) => openVdTab(Object.assign({}, vdTab, { filtro: { clase: clase, tipo: vdIndex().cats[clase].find(c => norm(c) === tipo) || '' } }));
+  const habDe = k => Object.values(ABIL_STD).flat().find(n => tkey(n) === k);
+  /* what mends each warning (creation/rules.js, creationCheck: items[].fix): [the button, what it does] */
+  const ARREGLOS = {
+    don: () => ['Añadir El Don', () => { vdMutate(() => ensureGift(d)); afterVd(); }],
+    defherm: () => ['Elegir un defecto hermético', () => abreVd('defecto', 'hermetica')],
+    estatus: () => {
+      const e = d.tipo === 'Magus' ? vdFind('Hermetic Magus', 'virtud') || vdFind('Magus Hermético', 'virtud') : null;
+      return e ? ['Poner ' + vdGen(e.n, d.genero), () => vdTab.toggle(e, true)] : ['Elegir su estatus', () => abreVd('virtud', 'estatus social')];
+    },
+    aplica: () => ['Elegirlo', () => { d.virtudes.concat(d.defectos).forEach(x => { if (incompleta(x, d.virtudes.includes(x) ? 'virtud' : 'defecto')) vdAbre.set(x, true); }); drawVd(); tabs.ir('vd', () => vdBox.querySelector('.need')); }],
+    variante: () => ['Elegir la variante', () => tabs.ir('datos', linSel)],
+    lengua: () => { const l = String(d.creacion.lengua || '').trim(); return l ? ['Poner ' + l + ' a 5', () => { const x = rowOf(l); addXp(d, l, 'Idiomas vivos', Math.max(0, 75 - (x ? numv(x.base) : 0))); drawHab(); }] : ['Escribir su lengua', () => tabs.ir('cr', f.querySelector('#cr-lengua'))]; },
+    rasgos: () => ['Escribir un rasgo', () => { if (!d.personalidad.length) { d.personalidad.push({ n: '', v: 0 }); drawPers(); } tabs.ir('car', persBox.querySelector('input')); }],
+    minimos: () => ['Subirlas a 1', () => { ['parma-magica', 'teoria-magica', 'latin'].map(habDe).filter(Boolean).forEach(n => { const x = rowOf(n); if (!x || numv(x.base) < 5) addXp(d, n, CAT_OF[tkey(n)] || guessCat(n), 5 - (x ? numv(x.base) : 0)); }); drawHab(); }],
+    informidad: () => ['Poner 1 punto', () => { d.informidad = 1; const i = f.querySelector('#pj-inf'); if (i) i.value = '1'; refresh(); }]
+  };
+  const ICO_AV = { error: '✖', aviso: '!' };
+  let avAntes = '';
+  function pintaAvisos(items) {
+    const ks = PARTES.map(p => p[0]).filter(k => !(oculta[k] && oculta[k]())), por = {}, cuenta = {};
+    items.forEach(i => { const k = ks.includes(i.k) ? i.k : 'datos'; (por[k] = por[k] || []).push(i); });
+    ks.forEach(k => { if (por[k]) cuenta[k] = { n: por[k].length, mal: por[k].some(i => i.n === 'error') }; });
+    tabs.avisos(cuenta);
+    // (drawn again only when they change: this runs at every key)
+    const ahora = JSON.stringify([por, d.tipo, d.genero, d.creacion.lengua]);
+    if (ahora === avAntes) return;
+    avAntes = ahora;
+    Object.keys(cajaAv).forEach(k => cajaAv[k].replaceChildren(...(por[k] || []).sort((a, b) => (a.n === 'error' ? 0 : 1) - (b.n === 'error' ? 0 : 1)).map(i => {
+      const fx = i.fix && ARREGLOS[i.fix] ? ARREGLOS[i.fix]() : null;
+      return h('div', { class: 'cov-aviso cv-' + i.n }, [h('span', { class: 'cv-ico', 'aria-hidden': 'true', text: ICO_AV[i.n] }), h('div', null, h('p', { text: i.t })), fx ? h('button', { type: 'button', class: 'btn', onclick: fx[1] }, fx[0]) : null]);
+    })));
+  }
+  /* the points, always in sight under the tabs: each one a bar that takes to its part, and how many warnings there are */
+  function pintaPuntos(r) {
+    const A = { px: 'cr', post: 'cr', ms: 'hz' }, n = r.errors.length, m = r.avisos.length;
+    puntos.replaceChildren(...r.lines.map(l => h('button', { type: 'button', class: 'pj-pt st-' + l.st, title: l.l + ': ' + l.txt, onclick: () => tabs.ir(A[l.k] || l.k) }, [h('span', { class: 'pj-pt-l' }, [h('b', { text: l.s }), ' ' + l.short]),
+      h('span', { class: 'cv-bar' + (l.st === 'over' ? ' bad' : ''), 'aria-hidden': 'true' }, h('span', { class: 'cv-bar-h', style: 'width:' + (l.m > 0 ? Math.max(0, Math.min(100, l.n / l.m * 100)) : l.n > 0 ? 100 : 0) + '%' }))])),
+      n || m ? h('button', { type: 'button', class: 'cc-chip st-' + (n ? 'over' : 'warn'), title: 'Ir al primero', onclick: () => { const p = r.items.find(i => i.n === 'error') || r.items[0]; tabs.ir(p.k, null); } },
+        [n ? n + (n === 1 ? ' error' : ' errores') : '', m ? m + (m === 1 ? ' aviso' : ' avisos') : ''].filter(Boolean).join(' · ')) : h('span', { class: 'cc-chip st-ok', text: '✔ Todo cuadra' }));
+  }
+  const bar = h('div', { class: 'form-bar' }, [...tabs.botones, save, motivo, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: orig ? 'Cerrar' : 'Cancelar', onclick: salir })]);
+  // (deleting, away from the bar: at the end of the last part)
+  if (orig) f.querySelector('#fs-otros').appendChild(h('div', { class: 'pj-borrar' }, confirmButton('Borrar personaje', entries.length ? 'Pulsa otra vez: se borra con sus ' + entries.length + ' estaciones' : 'Pulsa otra vez para borrar', async () => {
     // (no saving in the middle: a save after the delete would bring the sheet back)
     if (auto) { await auto.ya(); await auto.apaga(); auto.estado.remove(); auto.deshacer.remove(); auto = null; }
     if (await borrarPj(id)) location.hash = seccion[1];
     else arranca();
-  }));
+  })));
   f.appendChild(bar);
   // live check
   let rt = null;
@@ -988,13 +1171,13 @@ function viewEditor(id, override, opts) {
     if (!f.isConnected) return;
     syncCasa();
     ponMisterios();
+    tabs.pinta();
+    pintaCrear();
     if (!orig && !esPnj) { try { const o = clone(d); delete o._retUrl; store(DRAFT_KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } }
     if (!showRules) return;
     const r = creationCheck(d);
     drawPanel(panel, r);
-    chips.innerHTML = '';
-    r.lines.forEach(l => chips.appendChild(h('button', { type: 'button', class: 'cc-chip st-' + l.st, title: l.l + ': ' + l.txt, onclick: () => { const t = document.getElementById('fs-cr'); if (t) t.scrollIntoView({ block: 'start' }); } }, [h('b', { text: l.s }), ' ' + l.short])));
-    if (r.errors.length || r.avisos.length) chips.appendChild(h('span', { class: 'cc-chip st-' + (r.errors.length ? 'over' : 'warn'), text: (r.errors.length ? r.errors.length + (r.errors.length === 1 ? ' error' : ' errores') : '') + (r.errors.length && r.avisos.length ? ' · ' : '') + (r.avisos.length ? r.avisos.length + (r.avisos.length === 1 ? ' aviso' : ' avisos') : '') }));
+    pintaPuntos(r); pintaAvisos(r.items);
     const byK = {}; r.lines.forEach(l => { byK[l.k] = l; });
     const setMeta = (k, l) => { if (meta[k]) { meta[k].textContent = l ? l.txt : ''; meta[k].className = 'sec-meta' + (l ? ' st-' + l.st : ''); } };
     setMeta('car', byK.car); setMeta('vd', byK.vd); setMeta('hab', byK.px); setMeta('art', byK.px); setMeta('hz', byK.hz);
@@ -1013,9 +1196,9 @@ function viewEditor(id, override, opts) {
     delete out._retUrl;
     out.nombre = name;
     // abilities without px or specialty are not stored when the sheet lists them anyway (standard ones, or learnt in a season)
-    out.hab = out.hab.filter(x => String(x.n || '').trim()).map(x => ({ n: String(x.n).trim(), cat: catHab(x.n, x.cat), esp: String(x.esp || '').trim(), base: numv(x.base) }))
-      .filter(x => x.base > 0 || x.esp || x.cat !== guessCat(x.n) || !(CAT_OF[tkey(x.n)] || now.hab.some(y => y.implicit && tkey(y.n) === tkey(x.n))));
-    out.hechizos = out.hechizos.filter(x => String(x.n || '').trim()).map(x => { const m = Math.max(0, Math.round(numv(x.maestria))); const o = Object.assign({}, x); if (Array.isArray(o.req) && !o.req.length) delete o.req; if (m) o.maestria = m; else delete o.maestria; if (Array.isArray(o.domEsp) && o.domEsp.length && m) o.domEsp = o.domEsp.slice(); else delete o.domEsp; if (String(o.desc || '').trim()) o.desc = String(o.desc).trim(); else delete o.desc; return o; });
+    out.hab = out.hab.filter(x => String(x.n || '').trim()).map(x => ({ n: String(x.n).trim(), cat: catHab(x.n, x.cat), esp: String(x.esp || '').trim(), base: numv(x.base), ...(numv(x.aj) ? { aj: numv(x.aj) } : {}) }))
+      .filter(x => x.base > 0 || x.aj || x.esp || x.cat !== guessCat(x.n) || !(CAT_OF[tkey(x.n)] || now.hab.some(y => y.implicit && tkey(y.n) === tkey(x.n))));
+    out.hechizos = out.hechizos.filter(x => String(x.n || '').trim()).map(x => { const m = Math.max(0, Math.round(numv(x.maestria))); const o = Object.assign({}, x); if (Array.isArray(o.req) && !o.req.length) delete o.req; if (m) o.maestria = m; else delete o.maestria; ['maestriaMas', 'maestriaAj'].forEach(k => { if (!numv(o[k])) delete o[k]; }); if (Array.isArray(o.domEsp) && o.domEsp.length && maeNiv(x)) o.domEsp = o.domEsp.slice(); else delete o.domEsp; if (String(o.desc || '').trim()) o.desc = String(o.desc).trim(); else delete o.desc; return o; });
     out.virtudes = cleanVd(out.virtudes);
     out.defectos = cleanVd(out.defectos);
     out.personalidad = (out.personalidad || []).filter(t => String(t.n || '').trim()).map(t => (t.auto === 'vd' ? { n: String(t.n).trim(), v: numv(t.v), auto: 'vd', vd: t.vd } : { n: String(t.n).trim(), v: numv(t.v) }));   // (auto: the trait a Personality Flaw made)
@@ -1058,14 +1241,14 @@ function viewEditor(id, override, opts) {
   }
   save.addEventListener('click', async () => {
     const name = String(d.nombre || '').trim();
-    if (!name) { toast('El personaje necesita un nombre.'); const n = document.getElementById('pj-nombre'); if (n) n.focus(); return; }
-    if (!d.genero) { toast('Elige si es hombre o mujer.'); const n = document.getElementById('pj-genero'); if (n) n.focus(); return; }
+    const err = faltaDato();
+    if (err) { tabs.ir('datos'); falta(err[0], err[1]); return; }
     const pid = id || newId(name);
     const out = salida(pid, name);
     const sinForma = await formasDeVirtudes(out);   // (the animal of a Cambiapieles has its form: saga/cambiaformas.js)
-    save.disabled = true;
+    creando = true; save.disabled = true;
     const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(out, !orig)), orig ? 'Ficha guardada' : esPnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : out.publicado === false ? 'Personaje creado: solo lo veis tú y el máster hasta que lo publiques' : 'Personaje creado');
-    save.disabled = false;
+    creando = false; save.disabled = false;
     if (ok && sinForma.length) toast('«' + sinForma.join('», «') + '» no está en el Bestiario: su forma solo lleva el nombre; el máster puede completar su Tamaño, Características y armas.');
     if (ok) {
       if (!orig && !esPnj) store(DRAFT_KEY, null);
@@ -1088,7 +1271,7 @@ function viewEditor(id, override, opts) {
       caja: f,
       // (_retUrl and _otra are only for the form: left out, with no copy of the sheet each time)
       foto: () => JSON.stringify(d, (k, v) => (k === '_retUrl' || k === '_otra' ? undefined : v)),
-      valida: () => (!String(d.nombre || '').trim() ? [document.getElementById('pj-nombre'), 'El personaje necesita un nombre.'] : !d.genero ? [document.getElementById('pj-genero'), 'Elige si es hombre o mujer.'] : !(parseInt(d.nacimiento, 10) > 0) ? [document.getElementById('pj-nac'), 'Escribe su año de nacimiento: de él sale la edad.'] : null),
+      valida: faltaDato,
       guardar: async () => {
         // someone else deleted the sheet meanwhile: it is not made again
         if (!S.pj[id]) { if (auto) auto.apaga(); toast('Otra persona lo ha borrado.'); location.hash = seccion[1]; return false; }
@@ -1104,6 +1287,7 @@ function viewEditor(id, override, opts) {
       // drawn again from what is saved (after «Deshacer»): the same scroll and field
       recargar: () => {
         const y = window.scrollY, L = [...f.querySelectorAll('input, select, textarea, button')], i = L.indexOf(document.activeElement);
+        dejaEn(tabs.actual());
         viewEditor(id);
         window.scrollTo(0, y);
         const nf = document.getElementById('pj-form'), L2 = nf ? [...nf.querySelectorAll('input, select, textarea, button')] : [];
@@ -1119,11 +1303,10 @@ function viewEditor(id, override, opts) {
   document.title = (orig ? 'Editar ' + orig.nombre : nuevoTxt) + ' — Europa Mítica';
 }
 function drawPanel(panel, r) {
+  const det = panel.querySelector('details'), abierto = !det || det.open;   // (it stays as the user left it)
   panel.innerHTML = '';
   panel.appendChild(h('div', { class: 'cc-lines' }, r.lines.map(l => h('div', { class: 'cc-line st-' + l.st }, [h('span', { class: 'l', text: l.l }), h('span', { class: 'v', text: l.txt }),
     h('span', { class: 'm', text: l.st === 'over' ? 'te pasas' : l.st === 'under' ? 'sin gastar del todo' : 'justo' })]))));
-  if (r.errors.length || r.avisos.length) panel.appendChild(h('ul', { class: 'cc-issues' }, r.errors.map(t => h('li', { class: 'err', text: t })).concat(r.avisos.map(t => h('li', { class: 'warn', text: t })))));
-  else panel.appendChild(h('p', { class: 'cc-ok', text: 'Todo cuadra con las reglas de creación.' }));
   // each source of experience, its rule, how much of it is used and on what; and what no source may pay for
   const rep = (r.reparto || []).map(p => h('li', { class: 'cc-src' + (p.used < p.px ? (p.regla ? ' left' : ' free') : '') }, [
     h('div', { class: 'cc-src-h' }, [h('b', { text: p.n }), h('span', { class: 'cc-src-n', text: p.used + ' / ' + p.px + ' px' })]),
@@ -1133,7 +1316,7 @@ function drawPanel(panel, r) {
     h('span', { class: 'cc-src-n', text: r.sinOrigen.reduce((s, t) => s + t.px, 0) + ' px' })]),
     h('small', { text: 'Ninguna fuente de experiencia puede pagar estos px con sus reglas: quítalos o cámbialos de sitio.' }),
     h('span', { class: 'cc-src-i', text: r.sinOrigen.map(t => t.n + ' ' + t.px).join(' · ') })]));
-  panel.appendChild(h('details', { class: 'cc-more', open: r.sinOrigen && r.sinOrigen.length ? true : null }, [h('summary', { text: 'De dónde sale cada px' }),
+  panel.appendChild(h('details', { class: 'cc-more', open: abierto ? true : null }, [h('summary', { text: 'De dónde sale cada px' }),
     h('ul', { class: 'cc-srcs' }, rep),
     h('ul', null, (r.spBudget ? [h('li', { text: 'Hechizos: ' + r.spBudget + ' niveles' })] : []).concat(r.shared ? [h('li', { text: 'Años tras el Guantelete: ' + r.shared + ' puntos para PX o niveles de hechizo (30 por año)' })] : [],
       r.msBonus ? [h('li', { text: 'Hechizos dominados: ' + r.msBonus + ' px para maestría de hechizos' })] : [],
@@ -1154,7 +1337,7 @@ function addXp(d, n, cat, px) {
 }
 function dropEmpty(d, names) {
   const ks = names.map(tkey);
-  d.hab = d.hab.filter(x => !(numv(x.base) <= 0 && !String(x.esp || '').trim() && ks.includes(tkey(x.n))));
+  d.hab = d.hab.filter(x => !(numv(x.base) <= 0 && !numv(x.aj) && !String(x.esp || '').trim() && ks.includes(tkey(x.n))));
 }
 function applyPreset(d, name) {
   const cr = d.creacion;
@@ -1181,7 +1364,7 @@ function renameSlot(d, slot, oldVal, newVal) {
   if (tkey(from) !== tkey(to)) {
     const row = d.hab.find(x => tkey(x.n) === tkey(from)), dest = d.hab.find(x => tkey(x.n) === tkey(to));
     // the new name is already on the sheet: its row takes this one's px, so the package's px stay where it will look for them
-    if (row && dest && row !== dest) { dest.base = numv(dest.base) + numv(row.base); if (!dest.esp && row.esp) dest.esp = row.esp; d.hab.splice(d.hab.indexOf(row), 1); }
+    if (row && dest && row !== dest) { dest.base = numv(dest.base) + numv(row.base); if (numv(row.aj)) dest.aj = numv(dest.aj) + numv(row.aj); if (!dest.esp && row.esp) dest.esp = row.esp; d.hab.splice(d.hab.indexOf(row), 1); }
     else if (row) row.n = to;
     (cr.infAplicada || []).forEach(it => { if (it.slot === slot) it.n = to; });
   }

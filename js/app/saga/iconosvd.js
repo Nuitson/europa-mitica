@@ -76,7 +76,7 @@ function busca(s, el) {
 const icono = x => { const i = imgVd(x.e, x.clase); i.classList.add('vd-ico'); i.setAttribute('aria-hidden', 'true'); return i; };
 const esIcono = n => !!n && n.nodeType === 1 && n.classList.contains('vd-ico');
 // its row already has the big one, and this is its name
-const yaTiene = el => { const f = el.closest('li,tr,label,.info-head,.vd-sel,.lrow,.con-dib,.m-vd-h,.modal-h'); return !!(f && f.querySelector('.img-vd:not(.vd-ico),.labt-ico')); };
+const yaTiene = el => { const f = el.closest('.vd-card,li,tr,label,.info-head,.vd-sel,.lrow,.con-dib,.m-vd-h,.modal-h'); return !!(f && f.querySelector('.img-vd:not(.vd-ico),.labt-ico')); };
 
 function marca(t) {
   const el = t.parentElement;

@@ -4,7 +4,7 @@
    - Penetración de una criatura: Poder − 5 × puntos de Poder gastados + bono. De un personaje: tirada de efecto − dificultad + bono.
      Un magus: Total de Lanzamiento − nivel del hechizo + bono (el aura ya está en el Lanzamiento: no se aplica dos veces).
    Se guarda en la ficha: pj.fe (Puntos de Fe), pj.reliquia, pj.poder = { reino, puntos }, pj.penBono. */
-import { AURA_TIPOS, artLvl, auraNow, auraOculta, auraTxt, calc, canWrite, entriesOf, habLevel, manaArt, numv, realmMod, sgn } from './rules.js';
+import { AURA_TIPOS, artLvl, auraNow, auraOculta, auraTxt, calc, canWrite, domLvl, entriesOf, habLevel, manaArt, numv, realmMod, sgn } from './rules.js';
 import { ABBR, artVar, h, fmt } from '../base.js';
 import { S } from './state.js';
 import { efectosDe } from './virtudesjuego.js';
@@ -144,13 +144,13 @@ function openResistencia(pjId, re) {
   const res = h('p', { class: 'note', 'aria-live': 'polite' });
   // Arcane Connections and sympathetic magic multiply the Penetration Ability; a mastered spell with the Penetración special ability adds to it
   const pn = { con: 0, af: new Set(), hz: '' };
-  const hzDom = (pj.hechizos || []).map((s, i) => [i, s]).filter(([, s]) => numv(s.maestria) > 0);
-  const domDe = () => { const s = pn.hz === '' ? null : (pj.hechizos || [])[Number(pn.hz)]; return s && Array.isArray(s.domEsp) && s.domEsp.includes('penetracion') ? Math.max(0, Math.round(numv(s.maestria))) : 0; };
+  const hzDom = (pj.hechizos || []).map((s, i) => [i, s]).filter(([, s]) => domLvl(c, s) > 0);
+  const domDe = () => { const s = pn.hz === '' ? null : (pj.hechizos || [])[Number(pn.hz)]; return s && Array.isArray(s.domEsp) && s.domEsp.includes('penetracion') ? domLvl(c, s) : 0; };
   const mult = () => multiplicador(pn.con, [...pn.af]);
   const conSel = sel(CONEXION.map((x, i) => [i, x.n + (x.b ? ' (+' + x.b + ')' : '')]), 0, v => { pn.con = Number(v); conNota.textContent = CONEXION[pn.con].ej; calcP(); }, { 'aria-label': 'Conexión Arcana' });
   const conNota = h('small', { class: 'fh' });
   const afBox = h('details', { class: 'vdr' }, [h('summary', { text: 'Magia afín (cada una suma al multiplicador)' })].concat(AFINES.map(a => h('label', { class: 'chk' }, [h('input', { type: 'checkbox', onchange: ev => { if (ev.target.checked) pn.af.add(a.k); else pn.af.delete(a.k); calcP(); } }), h('span', { text: a.n + ' (+' + a.b + ')' })]))));
-  const hzSel = sel([['', 'Ninguno']].concat(hzDom.map(([i, s]) => [i, (s.n || 'Sin nombre') + ' (' + s.maestria + ')'])), '', v => { pn.hz = v; calcP(); }, { 'aria-label': 'Hechizo dominado' });
+  const hzSel = sel([['', 'Ninguno']].concat(hzDom.map(([i, s]) => [i, (s.n || 'Sin nombre') + ' (' + domLvl(c, s) + ')'])), '', v => { pn.hz = v; calcP(); }, { 'aria-label': 'Hechizo dominado' });
   const multBox = h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Multiplicador de la Habilidad de Penetración (solo hechizos)' }),
     h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Conexión Arcana del objetivo ', conSel]), h('label', { class: 'fh' }, ['Hechizo dominado ', hzSel])]), conNota, afBox,
     h('p', { class: 'fh', text: 'Solo cuenta una Conexión Arcana a la vez; las afines se acumulan (ninguna da más de +2). Con una Conexión Arcana y el multiplicador, la Penetración sube mucho: una conexión imperecedera es ×5.' })]);

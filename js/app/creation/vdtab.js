@@ -9,6 +9,7 @@ import { S, tkey, VD_CATS } from '../saga/state.js';
 import { confirmButton, dbWrite, field, openModal, sel, stamp, toast } from '../saga/core.js';
 import { newId, puede } from '../saga/rules.js';
 import { imgVd } from '../imagenvd.js';
+import { desplegables } from '../saga/desplegable.js';
 import { autoGuardado } from '../saga/autoguardado.js';
 import { etqChips, FX_OBJ, PROPIAS, SLOT_TXT, VD_ETQ, vdEffTxt, vdEntry, vdFx, vdGen, vdIndex, vdSlots } from './rules.js';
 
@@ -324,7 +325,7 @@ function openVdTab(o) {
   }
   const tiposOps = () => [['', 'Todos los tipos']].concat(fijo ? [[FIJO, fijo.l]] : [], CATS.map(c => [c, c]));
   const fClase = sel([['', 'Virtudes y defectos'], ['virtud', 'Solo virtudes'], ['defecto', 'Solo defectos']], st.clase, v => cambia('clase', fClase, v), { 'aria-label': 'Virtudes o defectos' });
-  const fTipo = sel(tiposOps(), st.tipo, v => cambia('tipo', fTipo, v), { 'aria-label': 'Tipo' });
+  const fTipo = sel(tiposOps(), st.tipo, v => cambia('tipo', fTipo, v), { 'aria-label': 'Tipo', 'data-dd': 'tipo-virtud' });
   function fillTipos() {
     if (st.tipo && !CATS.includes(st.tipo) && !(fijo && st.tipo === FIJO)) st.tipo = '';
     fTipo.innerHTML = '';
@@ -379,7 +380,7 @@ function openVdTab(o) {
     h('div', { class: 'vdt-cnt' }, [count, pagTop]), aviso]);
   const help = h('p', { class: 'fh vdt-help', text: 'Marca la casilla para elegir una virtud o un defecto, y desmárcala para quitarlo. Pulsa la descripción para leerla entera. De entrada se ve el Libro básico, y las propias de la saga si las hay: añade otros libros en «Libros». Si falta alguna, créala con «Crear virtud o defecto»: solo existirá en esta saga.' });
   const rules = o.reglas || vdRules(o.clase ? o.clase() : 'otro');
-  const formBox = h('section', { class: 'vdt-new', 'aria-labelledby': 'vdt-new-h' });
+  const formBox = desplegables(h('section', { class: 'vdt-new', 'aria-labelledby': 'vdt-new-h' }));
   formBox.hidden = true;
   const newBtn = h('button', { type: 'button', class: 'btn ghost', onclick: () => openForm(null) }, 'Crear virtud o defecto');
   newBtn.hidden = !puede('virtudes');
@@ -417,7 +418,7 @@ function openVdTab(o) {
     formBox.innerHTML = '';
     const err = h('p', { class: 'vdt-err', role: 'alert' });
     const nIn = h('input', { type: 'text', value: x.n || '', maxlength: '80', autocomplete: 'off', disabled: fixed ? true : null });
-    const vSel = h('select');
+    const vSel = h('select', { 'data-dd': 'valor' });
     const addTxt = h('span');
     function fillVals() {
       if (!VALS[x.clase].includes(x.valor)) x.valor = 'Menor';
@@ -427,8 +428,8 @@ function openVdTab(o) {
       addTxt.textContent = 'Añadir' + lo() + ' a ' + (o.quien || 'este personaje');
     }
     vSel.addEventListener('change', () => { x.valor = vSel.value; });
-    const cSel = sel([['virtud', 'Virtud'], ['defecto', 'Defecto']], x.clase, v => { x.clase = v; fillVals(); }, { disabled: fixed ? true : null });
-    const tSel = sel(CATS.map(c => [c, c]), x.cat || 'General', v => { x.cat = v; });
+    const cSel = sel([['virtud', 'Virtud'], ['defecto', 'Defecto']], x.clase, v => { x.clase = v; fillVals(); }, { 'data-dd': 'clase', disabled: fixed ? true : null });
+    const tSel = sel(CATS.map(c => [c, c]), x.cat || 'General', v => { x.cat = v; }, { 'data-dd': 'tipo-virtud' });
     x.cat = tSel.value;
     fillVals();
     const dIn = h('textarea', { rows: '6', maxlength: '4000' });
@@ -538,7 +539,7 @@ function openVdTab(o) {
 
   const done = h('button', { type: 'button', class: 'btn' }, 'Listo');
   // (a form of one that exists: what it has pending is saved as the window closes; if it cannot be, the window asks)
-  const close = openModal(o.titulo || 'Virtudes y defectos', [fbar, help, rules, formBox, ul, pagBot], [sum, newBtn, done], () => (fAuto ? fAuto.alCerrar() : '') || vuelve());
+  const close = openModal(o.titulo || 'Virtudes y defectos', [desplegables(fbar), help, rules, formBox, ul, pagBot], [sum, newBtn, done], () => (fAuto ? fAuto.alCerrar() : '') || vuelve());
   done.addEventListener('click', () => { if (fAuto && fAuto.alCerrar()) { close.ask(); return; } vuelve(); close(); });
   const box = document.body.lastElementChild;
   if (box && box.classList.contains('modal')) box.classList.add('vd-tab');
